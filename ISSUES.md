@@ -8966,7 +8966,13 @@ pm run check:settings: every choice through its select. Best guesses to
       default undecided, `programme_undecided`; `levelReading` the by-level guess: the planet and up screened, life and
       mind oscillating). In the app, READING (`#reading=`): the gravity question draws both by default, or one. Found on the
       way: the app had drawn only the oscillating Green function while the core read screened.
-- [ ] The books' sentences that choose one reading, listed and reworded where they choose.
+- [x] (28 Nov 21:xx) Listed: `make -C sherlock field-readings` (sherlock/fieldreading.py, bld/sherlock/field-readings.md):
+      125 sentences in 43 documents, 74 oscillating, 49 screened, 2 comparing both. The programme speaks with two voices:
+      the papers mostly oscillating (27 to 4: the Helmholtz form), the books too (36 to 11), but the Field Atlas mostly
+      screened (15 to 2: its theory chapters on Green's functions), the course too (11 to 4), the level texts mixed (8
+      to 5); the app's gravity question was oscillating, the core screened, until today. A finding, not yet a fix.
+- [ ] AUTHOR: with the reading undecided, reword the choosing sentences to say which reading they use and why (or say
+      "in the oscillating reading"); the list above is the worklist, document by document.
 - [x] (28 Nov 21:xx) The hall's doors in the book's words: each door carries the philosophy volume's own reading of that
       thinker (its section title); two more lit where the book reads a thinker in the model's terms: Heraclitus ("P10's
       kernels depend on elapsed time; the response is history-laden": P10's retarded kernel) and Aristotle ("E_body ⊗

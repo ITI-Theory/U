@@ -16,7 +16,7 @@ NEXTKB_URL := https://www.qrg.northwestern.edu/nextkb/nextkb_files_20190107.zip
 NEXTKB_ZIP := $(RAW)/nextkb_files_20190107.zip
 NEXTKB_SHA := 5489856b64c9db1c69965ecb6a9a82382ddffd3fdf76c571b8bbde97405d7b79
 
-.PHONY: export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
+.PHONY: field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
 
 help:
 	$(info Sherlock (ISS-055), outputs in bld/sherlock/)
@@ -65,6 +65,7 @@ help:
 	$(info   side        each document beside the model, row by row (bld/usc/side/index.html; ISS-136))
 	$(info   graph       the claim graphs: what rests on a refuted claim, each document's ledger (bld/usc/graph/*.svg; ISS-136))
 	$(info   usm-data    the app's data from the model: W8 and the mechanisms, the hall's doors (apps/.../public/model/; ISS-141))
+	$(info   field-readings where a publication chooses the field equation's reading (bld/sherlock/field-readings.md; ISS-142))
 	$(info   contract    the visualisation contract: the core's concepts against the Soma Machine (shown, missing, unbacked; ISS-127))
 	$(info   verification the verification report from the export (docs/VERIFICATION.md, bld/usc/verification.html; ISS-141))
 	$(info   all         fetch lean-gen rules-gen lean affidavits)
@@ -234,6 +235,9 @@ graph: export
 # The app's data from the model (ISS-141): the core's W8 and the mechanisms, written by the export, into the
 # Soma Machine's public/model/ (committed, generated: do not edit).
 APPDIR := ../apps/instrument/visuals/soma-field-operator
+field-readings:
+	cd .. && $(PYTHON) sherlock/fieldreading.py
+
 usm-data: export
 	mkdir -p $(APPDIR)/public/model
 	cp ../bld/usc/core.json $(APPDIR)/public/model/core.json
