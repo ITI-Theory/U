@@ -7253,6 +7253,20 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
           derived tethered to its class, open a ghost, refuted cracked, inconsistent flickering); USM
           reads the census, so it cannot overclaim;
       (9) the book as an impulse (Ch. 19): reading inside USM, the text a source J(t), scrolling is time.
+- [ ] (author, 28 Nov 16:xx: "move the 'final' refactor of USM to USC ... where you have some choices, where possible
+      implement both with option in settings ... so the question has a screen reference ... we can always remove them
+      later ... would massively speed things up AND maintain my control") The USM refactor under USC. Instead of
+      rounds of "have we covered everything" with H-AL, coverage is computed: every idea (the chats once modelled,
+      ISS-126; this issue's boxes: the eye, the HUD, the cathedral of ISS-077, Pilot2ATC and SpaceEngine's layouts,
+      philosophy (1)-(9)) is a row of the visualisation contract, and USM's views are its witnesses (shown, missing,
+      wrong, unbacked). A choice is not decided in a chat: both are built as options in the settings (as EYE and HUD
+      already are), each declared once in the USM model (sherlock/Usm, the settings generated from it, ISS-141), each
+      with a screen reference (the URL hash that shows it) next to the question. The author decides by looking; the
+      decision is the option's default, recorded; a losing option is removed when he says so. Rules: options are
+      independent (one test per option, not per combination); a display option never changes what a level shows (the
+      theorem already planned above); one Lean process and one browser check at a time. Order: the course and the
+      Atlas (the Atlas's screenshots then follow the refactor as a delta), the chat prototype, the core and the
+      contract, then the refactor; ideas from the chats join as deltas.
 
 ## ISS-128: Equations: every Pandoc equation matched to its Lean — OPEN
 {{Tags area.sherlock, area.proofs, area.papers}}
@@ -7625,6 +7639,22 @@ and their verdicts change: that is the witness.
       Understated: the level hierarchy (formal, proved: hierarchy_4_lt_8, hierarchy_8_lt_11) and the screened
       response (yukawa_solves, its limit to Newton: proved, not derived under assumptions). Unrecorded: Einstein's
       measurement (Rainville et al. 2005), sourced, not in the model.
+- [ ] (28 Nov, found by the Lean model, TTheory/Course.lean: the label check) The course (Part2/book/field-atlas-textbook)
+      has no ledger: its 98 labelled sentences and table rows, less 21 that mention a label without making a claim (the
+      label table, the exercises and their answers, chapter 15's account of the labels), are 77 claims: 41 agree, 9
+      understated, 22 unrecorded, 4 unbacked, 0 contradicted (with .Dyadic). (1) Out of date: chapter 6, "the smooth
+      update tends to Hopfield's sign rule as beta -> infinity (Lean proof open)": proved (P11 eq. 4, the softmax
+      limit); chapter 8, "so the result is not yet kernel-verified ... waiting for its last formal step" and
+      "coupling lowers the energy of matching states (Lean proof incomplete)": dyadic_energy_coupling_lowers and its
+      real form are proved (the sorries closed in October). (2) Unbacked: the Hopfield capacity 0.14N (chapter 6) and
+      Vicsek ordering (chapter 9), labelled derived: textbook results, say sourced with the reference; chapter 11, "the
+      programme's field equations reduce to general relativity where gravity has been tested" (derived): no Lean says
+      so, and COID-GRAV-1 has the sign open: open-hypothesis until the reduction is written; chapter 12, "the spatial
+      vacuum is pressureless and electrically neutral": neutrality proved (P22), pressureless open (P22's w = 0), as in
+      the physics volume. (3) Understated: the Kramers asymmetry (chapter 7, P10), 11 = 7 + 3 + 1 (chapter 13, P11),
+      the trace split and its norms (chapter 13, P24), 7/11 and 3/11 (chapter 14, P21, P22): kernel-checked
+      arithmetic, labelled derived. (4) Unrecorded: 22 textbook measurements labelled empirical-result, rightly; the
+      model holds no measurements (ISS-141's data modules would record them as cited).
 
 ## ISS-131: Writing up USC: what it did, how it works, how to use it — IN-PROGRESS
 {{Tags area.sherlock, area.papers, area.books}}
@@ -8626,6 +8656,9 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       counts it: 213 claims, 134 kernel-verified, 42 open, 35 refuted, 2 inconsistent.
       TTheory/Books/Background.lean: Book 0, each entry's verdict and label a claim, chained to the chapters, the
       fishing and the 1905 backtest (ISS-130).
+- [x] (28 Nov 16:30) The course: TTheory/Course.lean, the textbook's 77 labelled claims (sentences and summary-table
+      rows, extracted; a mention of a label is not a claim), chained to the chapters or open, with #labels; the dyadic
+      row in TTheory/Course/Dyadic.lean, apart. TTheory imports it; the census unchanged. Next: the Field Atlas.
 - [x] Step 2, the scale: the whole NextKB taxonomy (103,321 genls; 333,488 isa; 26,154 disjointWith) generated in the
       A + C form, measured (build time, memory, coercion search); then P1 against it. disjointWith and individuals
       with several types still to design.

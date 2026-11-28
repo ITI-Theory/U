@@ -49,6 +49,7 @@ import TTheory.Books.PsychiatryASD
 import TTheory.Books.SocialScience
 import TTheory.Books.Philosophy
 import TTheory.Books.Background
+import TTheory.Course
 
 /-!
 # [T]-Theory
@@ -153,4 +154,7 @@ the book's own evidence labels against the computed states (`TTheory.Labels`).
 * `TTheory.Books.Background`: Book 0, each entry's verdict and label.
 
 Each book's counts are its `#labels` line, not copied here.
+
+**The course.** `TTheory.Course`: the textbook's labelled claims, chapter by chapter (the dyadic
+coupling in `.Dyadic`, apart: DyadicField).
 -/
