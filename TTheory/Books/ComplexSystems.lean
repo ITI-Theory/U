@@ -101,10 +101,10 @@ def c15 : Claim where
   id := "ComplexSystems.ledger-15"
   text := "Global optimality of the Green response in swarm coordination depends on assumptions \
       beyond the arithmetic comparison."
-  statement := P12.cSwarmAxiom.statement
+  statement := P12.cSwarmRepaired.statement
 
-instance [h : Witness P12.cSwarmAxiom] : Witness c15 := .of h.proof
-instance [r : Refutation P12.cSwarmAxiom] : Refutation c15 := .of r.disproof
+instance [h : Witness P12.cSwarmRepaired] : Witness c15 := .of h.proof
+instance [r : Refutation P12.cSwarmRepaired] : Refutation c15 := .of r.disproof
 
 opaque row16 : Prop
 

@@ -1,3 +1,6 @@
+import Mathlib
+import EmotionOntology
+
 /-!
 # FieldAxioms.lean — Soma-Field Paper: AI-Evaluated Test Suite
 
@@ -48,16 +51,29 @@ If an axiom feels wrong on re-reading — flag it. That IS the test passing.
 --      (opaque = "I assert this exists; proof deferred")
 -- ============================================================
 
+set_option autoImplicit false
+
+noncomputable section
+
 -- Core field types
 opaque EmotionState    : Type   -- ℝ^16 field vector e ∈ [-1,1]^16
 opaque CouplingMatrix  : Type   -- W ∈ ℝ^{16×16}, diagonal +0.8 default
 opaque Propagator      : Type   -- G̃(ω) ∈ ℂ, frequency-domain transfer fn
-opaque RGScale         : Type   -- μ ∈ ℝ_{>0}, resolution / depth of processing
+/-- μ ∈ ℝ_{>0}, resolution / depth of processing: as its comment says, the positive reals. -/
+abbrev RGScale := {μ : ℝ // 0 < μ}
+instance : Nonempty RGScale := ⟨⟨1, one_pos⟩⟩
 opaque WindingNumber   : Type   -- n ∈ ℤ, topological charge of a field config
 opaque TherapyOp       : Type   -- a therapeutic intervention as an operator
 
+-- Each type is assumed inhabited, so the stubs below can be declared (an assumption, like the rest).
+@[instance] axiom EmotionState.nonempty : Nonempty EmotionState
+@[instance] axiom CouplingMatrix.nonempty : Nonempty CouplingMatrix
+@[instance] axiom Propagator.nonempty : Nonempty Propagator
+@[instance] axiom WindingNumber.nonempty : Nonempty WindingNumber
+@[instance] axiom TherapyOp.nonempty : Nonempty TherapyOp
+
 -- Helper predicates and functions (stubs; real defs would go in src/)
-opaque isPole            : Propagator → ℂ → Prop
+opaque isPole            : (ℂ → ℂ) → ℂ → Prop   -- a pole of the propagator, as a function of ω
 opaque percept           : EmotionState → ℂ
 opaque somaticPropagator : CouplingMatrix → EmotionState → (ℂ → ℂ)
 opaque isLocalMin        : (EmotionState → ℝ) → EmotionState → Prop
@@ -212,6 +228,9 @@ axiom GoldstoneAfterimagePersists
 -- § 3  Formalisation axioms
 -- ============================================================
 
+-- helpers of the next axiom (were a `where` block, which an axiom cannot have)
+opaque representsSameEmotion {α β : Type} : String → α → β → Prop
+
 /--
 [LEAN-1] ✓ PROMOTED — see `src/FieldProofs.lean`.
 
@@ -240,9 +259,6 @@ axiom EmotionLangIsUniversal
     (term_name : String) :
     ∃ (t₁ : r₁) (t₂ : r₂),
         representsSameEmotion term_name t₁ t₂
-  where
-    opaque EmotionLang : Type → Type := fun _ => PUnit
-    opaque representsSameEmotion : String → α → β → Prop
 
 
 /--
@@ -327,6 +343,10 @@ axiom HRVIsSomaFieldSpectralDensity
 -- § 5  The abductive loop — meta-axiom
 -- ============================================================
 
+-- helpers of the next axiom (were a `where` block, which an axiom cannot have)
+opaque typeSignatureMatches : Type → Type → Prop
+opaque allTheoremsTransfer {α β : Type} : (α ≃ β) → Prop
+
 /--
 [META-1] Mathematical co-identification is abduction (Peirce, 1878) applied
 to the typeverse. The full loop is:
@@ -358,9 +378,6 @@ axiom CoIdentificationIsAbduction :
       typeSignatureMatches observation hypothesis →
       ∃ (proof : observation ≃ hypothesis),
           allTheoremsTransfer proof
-  where
-    opaque typeSignatureMatches : Type → Type → Prop
-    opaque allTheoremsTransfer  : (α ≃ β) → Prop
 
 
 -- ============================================================
@@ -412,6 +429,9 @@ axiom CTheoremHoldsForSomaField
 -- § 7  Quantum extensions (new co-identifications, 19 May 2026)
 -- ============================================================
 
+-- helpers of the next axiom (were a `where` block, which an axiom cannot have)
+opaque quboEnergy : CouplingMatrix → EmotionState → EmotionState → ℝ
+
 /--
 [QUANT-1] The soma-field Hamiltonian H(e) = ½eᵀWe − bᵀe is in QUBO
 (Quadratic Unconstrained Binary Optimization) format — the exact input
@@ -440,9 +460,10 @@ axiom SomaFieldIsQUBO
     ∃ (Q : CouplingMatrix) (h_vec : EmotionState),
         ∀ config : EmotionState,
           hopfieldH W b config = quboEnergy Q h_vec config
-  where
-    opaque quboEnergy : CouplingMatrix → EmotionState → EmotionState → ℝ
 
+
+-- helpers of the next axiom (were a `where` block, which an axiom cannot have)
+opaque isQuantumTunneling : TherapyOp → ℝ → Prop
 
 /--
 [QUANT-2] Topologically protected trauma (THERAPY-2) and topological
@@ -482,8 +503,6 @@ axiom QuantumTunnelingChangesWindingNumber
     ∃ (t : TherapyOp),
         isQuantumTunneling t Γ ∧
         windingNumber (applyTherapy t trauma) = zeroWinding
-  where
-    opaque isQuantumTunneling : TherapyOp → ℝ → Prop
 
 
 -- ============================================================

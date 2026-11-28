@@ -65,6 +65,46 @@ instance : Witness cDial :=
 /-- The programme's one coupling matrix. -/
 noncomputable abbrev W8 : Matrix (Fin 8) (Fin 8) ℝ := W8ℝ
 
+/-- W8 as exact rationals, for the Soma Machine: the app reads these (`make -C sherlock
+    usm-data`), so no coupling is typed twice. -/
+def W8q : Fin 8 → Fin 8 → ℚ := fun i j =>
+  if i = j then 6/5 else
+  match min i.val j.val, max i.val j.val with
+  | 0, 2 => 3/10 | 0, 3 => 2/5 | 1, 3 => 1/2 | 2, 3 => 2/5
+  | 4, 5 => 3/5 | 6, 7 => 7/10 | 0, 7 => -2/5 | 2, 4 => -3/10
+  | _, _ => 0
+
+-- `1/2` reaches ℝ through `One`, not `OfNat`: these two entries are stated unfolded, closed by
+-- rfl.
+private lemma w8_13 : W8ℝ 1 3 = 1 / 2 := by
+  show (if (1 : Fin 8) = 3 then (6 : ℝ) / 5 else _) = 1 / 2
+  norm_num
+  with_unfolding_all rfl
+
+private lemma w8_31 : W8ℝ 3 1 = 1 / 2 := by
+  show (if (3 : Fin 8) = 1 then (6 : ℝ) / 5 else _) = 1 / 2
+  norm_num
+  with_unfolding_all rfl
+
+/-- The rationals are W8, entry by entry. -/
+theorem w8q_eq (i j : Fin 8) : (W8q i j : ℝ) = W8 i j := by
+  fin_cases i <;> fin_cases j <;>
+    first
+    | (simp [W8q, w8_13]; done)
+    | (simp [W8q, w8_31]; done)
+    | (simp [W8q, W8ℝ]; done)
+    | (simp [W8q, W8ℝ]; rfl)
+
+/-- The eight mechanisms in W8's order (`Mechanism.dim`), by their abbreviations. -/
+def mechanisms : List String := ["BS", "RE", "EC", "CO", "VI", "EM", "ME", "AJ"]
+
+theorem mechanisms_eq : mechanisms =
+    [Mechanism.BrainStem, .RhythmicEntrainment, .EvaluativeConditioning, .Contagion, .VisualImagery,
+      .EpisodicMemory, .MusicalExpectancy, .AestheticJudgement].map Mechanism.abbrev ∧
+    [Mechanism.BrainStem, .RhythmicEntrainment, .EvaluativeConditioning, .Contagion, .VisualImagery,
+      .EpisodicMemory, .MusicalExpectancy, .AestheticJudgement].map (·.dim.val) = List.range 8 :=
+  ⟨rfl, rfl⟩
+
 def cW8 : Claim where
   id := "Core.w8"
   text := "W8, the 8×8 coupling of the eight mechanisms, is Hermitian, and W8 - (6/5) I is \
@@ -95,12 +135,24 @@ def cOscillating : Claim where
 
 instance : Witness cOscillating := .of ⟨@Fishing.Gravity.wave_solves⟩
 
-/-- Which reading the programme's master equation is: the author's decision (COID-GRAV-1). -/
+/-- The two readings of the master equation. -/
+inductive Reading where
+  | screened | oscillating
+  deriving DecidableEq, Repr
+
+/-- The programme's reading, decided (28 Nov, the author's "pick one and leave the options open"):
+    screened, the one gravity needs (a mass term, Newton's 1/r in the limit). The other stays
+    proved beside it (`cOscillating`); change this line to read it the other way. Whether nature
+    reads it so is open (`cSign`). -/
+def programmeReading : Reading := .screened
+
+/-- Whether the screened reading is the right one for the field: open (COID-GRAV-1). -/
 opaque masterIsScreened : Prop
 
 def cSign : Claim where
   id := "Core.sign"
-  text := "The master equation is the screened one (a mass term, decaying), as gravity needs."
+  text := "The master equation is the screened one (a mass term, decaying), as gravity needs (the \
+    programme reads it so, Core.programmeReading; whether it is right is open)."
   statement := masterIsScreened
 
 /-! ## 4. The body-neural tensor -/
@@ -131,6 +183,18 @@ def cAffectIsTensor : Claim where
   text := "Felt affect is the body-neural tensor field (the programme's thesis)."
   statement := affectIsTheTensor
 
+/-! ## The zoom's grammar -/
+
+/-- That one response grammar (source, kernel, boundary, response) holds at every level: the zoom's
+    organising idea, interpretive, testable level by level. -/
+opaque oneGrammar : Prop
+
+def cGrammar : Claim where
+  id := "Core.grammar"
+  text := "One response grammar at every level: the zoom's organising idea (interpretive), testable \
+    level by level."
+  statement := oneGrammar
+
 /-! ## 5. The emotion language -/
 
 def cAwe : Claim where
@@ -143,7 +207,7 @@ instance : Witness cAwe := .of fun _ _ => rfl
 
 /-- The core's claims. -/
 def claims : List Claim :=
-  [cDial, cW8, cScreened, cOscillating, cSign, cAffect, cAffectIsTensor, cAwe]
+  [cDial, cW8, cScreened, cOscillating, cSign, cAffect, cAffectIsTensor, cGrammar, cAwe]
 
 #status claims
 

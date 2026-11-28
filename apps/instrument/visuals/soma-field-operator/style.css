@@ -1173,3 +1173,17 @@ body.screen-poked::after { content: ''; position: fixed; inset: 0; z-index: 9999
 .eye-settings { display: contents; }
 .levels-shell .eye-hud { left: 384px; bottom: 96px; }
 .atlas-capture .eye-aperture { display: none; }
+
+/* W8 (w8.js, ISS-127): the mechanisms' couplings as a grid in the BRECVEMA inspector. */
+.w8-grid { margin: 4px 0 8px; overflow-x: auto; }
+.w8-table { border-collapse: collapse; font: 10px/1.2 monospace; color: #d8e6ff; }
+.w8-table th { padding: 2px 4px; color: #ff3bce; font-weight: bold; }
+.w8-table td { width: 30px; height: 18px; padding: 1px 2px; text-align: center; border: 1px solid rgba(255,255,255,0.08); }
+
+/* One state, two screens (two-screens.js, ISS-127). */
+.two-screens { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); width: min(760px, 70vw); display: grid;
+  grid-template-columns: 1fr 1fr; gap: 0; z-index: 30; background: rgba(4, 10, 24, 0.88); border: 1px solid #5ee7ff55; }
+.two-screens__side { padding: 8px 12px; font: 12px/1.4 monospace; color: #d8e6ff; }
+.two-screens__side + .two-screens__side { border-left: 1px solid #5ee7ff55; }
+.two-screens__side h3 { margin: 0 0 4px; font-size: 11px; color: #ff3bce; letter-spacing: 0.1em; }
+.two-screens__side small { color: #8aa; }

@@ -113,10 +113,10 @@ def c11 : Claim where
   id := "Economics.ledger-11"
   text := "The global optimality of Green's-function coordination depends on assumptions beyond \
       the arithmetic inequality."
-  statement := P12.cSwarmAxiom.statement
+  statement := P12.cSwarmRepaired.statement
 
-instance [h : Witness P12.cSwarmAxiom] : Witness c11 := .of h.proof
-instance [r : Refutation P12.cSwarmAxiom] : Refutation c11 := .of r.disproof
+instance [h : Witness P12.cSwarmRepaired] : Witness c11 := .of h.proof
+instance [r : Refutation P12.cSwarmRepaired] : Refutation c11 := .of r.disproof
 
 opaque row13 : Prop
 

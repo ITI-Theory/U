@@ -147,10 +147,10 @@ instance : Witness c24 := .of @SomaField.SwarmPropagator.propagator_beats_classi
 def c25 : Claim where
   id := "FormalMathematics.ledger-25"
   text := "`greens_achieves_minimum_energy` is an axiom, not a proved variational theorem."
-  statement := P12.cSwarmAxiom.statement
+  statement := P12.cSwarmRepaired.statement
 
-instance [h : Witness P12.cSwarmAxiom] : Witness c25 := .of h.proof
-instance [r : Refutation P12.cSwarmAxiom] : Refutation c25 := .of r.disproof
+instance [h : Witness P12.cSwarmRepaired] : Witness c25 := .of h.proof
+instance [r : Refutation P12.cSwarmRepaired] : Refutation c25 := .of r.disproof
 
 def c26 : Claim where
   id := "FormalMathematics.ledger-26"

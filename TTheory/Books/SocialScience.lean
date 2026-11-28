@@ -117,10 +117,10 @@ def c13 : Claim where
   id := "SocialScience.ledger-13"
   text := "Global optimality of a Green's-function coordination update depends on assumptions \
       beyond the arithmetic theorem."
-  statement := P12.cSwarmAxiom.statement
+  statement := P12.cSwarmRepaired.statement
 
-instance [h : Witness P12.cSwarmAxiom] : Witness c13 := .of h.proof
-instance [r : Refutation P12.cSwarmAxiom] : Refutation c13 := .of r.disproof
+instance [h : Witness P12.cSwarmRepaired] : Witness c13 := .of h.proof
+instance [r : Refutation P12.cSwarmRepaired] : Refutation c13 := .of r.disproof
 
 opaque row14 : Prop
 

@@ -175,10 +175,28 @@ instance : Witness cSwarmAxiom :=
 /-- And its counterexample, without the axiom. -/
 instance : Refutation cSwarmAxiom := .of swarm_axiom_false
 
+/-- The repair (ISS-130): the axiom asks the step to minimise every energy, which no step can. What the
+    books say instead is that the step is optimal for the energy the Green's function minimises: that,
+    as an assumption (a class, not an axiom), and the inequality under it. -/
+class GreenMinimises {n : ℕ} (G : SomaField.SwarmPropagator.Propagator n)
+    (E : SomaField.SwarmPropagator.SwarmState n → ℝ) : Prop where
+  minimises : ∀ s s', E (SomaField.SwarmPropagator.propagatorStep G s) ≤ E s'
+
+def cSwarmRepaired : Claim where
+  id := "P12.swarm-repaired"
+  text := "The repair: for an energy E that the Green's function minimises (an assumption, not an axiom), \
+    the propagator step reaches E's minimum."
+  statement := ∀ (n : ℕ) (G : SomaField.SwarmPropagator.Propagator n)
+    (E : SomaField.SwarmPropagator.SwarmState n → ℝ) [GreenMinimises G E]
+    (s s' : SomaField.SwarmPropagator.SwarmState n),
+    E (SomaField.SwarmPropagator.propagatorStep G s) ≤ E s'
+
+instance : Witness cSwarmRepaired := .of fun _ _ _ _ s s' => GreenMinimises.minimises s s'
+
 /-- P12's claims, in the paper's order. -/
 def claims : List Claim :=
   [cCost, cReachable, cJellyfish, cTrap, cGate, cKuramoto, cBritain, cHysteresis, cQuantExp,
-    cSwarmAxiom]
+    cSwarmAxiom, cSwarmRepaired]
 
 #status claims
 

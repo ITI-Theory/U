@@ -131,6 +131,22 @@ def lean() -> int:
     return 0
 
 
+SELECT_ID = re.compile(r'<select id="([\w-]+)"')
+
+
+def choices(js: str) -> list[tuple[str, str]]:
+    """The settings' choices: main.js's loop over `['#select', key, NAME_CHOICES, storage]`, and each list's ids
+    in the module main.js imports it from."""
+    loop = re.search(r"for \(const \[id, key, choices, storage\] of \[(.*)\]\) \{", js)[1]
+    out = []
+    for sel, name in re.findall(r"\['#([\w-]+)', '\w+', (\w+_CHOICES)", loop):
+        mod = re.search(r"import \{[^}]*\b" + name + r"\b[^}]*\} from '\./([\w-]+\.js)'", js)[1]
+        src = (APP / mod).read_text(encoding="utf-8")
+        body = re.search(r"export const " + name + r" = \[(.*?)\n\];", src, re.S)[1]
+        out += [(sel, i) for i in re.findall(r"\{ id: '([\w-]+)'", body)]
+    return out
+
+
 def features() -> int:
     """The USM as a model (ISS-127): the page's controls, the levels with their rows and papers, all papers."""
     html = (APP / "index.html").read_text(encoding="utf-8")
@@ -173,6 +189,10 @@ def features() -> int:
         shot = atlas_dir / "figures" / "app" / "voyage" / f"{pl['id']}.png"
         plates.append(f"({s(pl['id'])}, {s(m[1] if m else '')}, {'true' if shot.exists() else 'false'})")
     L += [",\n".join(rows), "]", "",
+          "/-- The page's settings (its selects: the eye, the HUD, W8, ...). -/",
+          "def settings : List String := " + strs(re.findall(SELECT_ID, html)), "",
+          "/-- Each setting's choices (main.js's settings loop: the select, its `*_CHOICES` list): (setting, choice). -/",
+          "def choices : List (String × String) := [" + ", ".join(f"({s(a)}, {s(b)})" for a, b in choices(js)) + "]", "",
           "/-- The mind-body explorer's stops (explorer.js). -/",
           f"def stops : List String := {strs(stops)}", "",
           "/-- The Field Atlas's plates (the voyage, the palace, the city of code, the sectors' worlds): (id, the",

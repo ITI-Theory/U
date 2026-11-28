@@ -1391,6 +1391,7 @@ UAT candidates were built with 3.10.2.
 - [ ] Update the version line in BUILD.md rule 4b.
 
 ---
+- [x] (28 Nov, sprint recheck) The trigger is the release (ISS-132), not yet: stays parked.
 
 ## ISS-044: Admin before release: front door, command handlers, HAL vocabulary, .OBSOLETE, chat process — CLOSED
 {{Tags area.ops, release}}
@@ -1516,6 +1517,7 @@ stays useful for the laptop and for cloud machines.
 - [ ] `HAL` is not on the PATH in a plain (non-login) Git Bash: sessions call
       `U.Dot/bin/HAL1` directly (9 Oct). Part of the install step above.
 ---
+- [x] (28 Nov, sprint recheck) The open steps are the author's (installing on the laptop, the first `hal ask`) or wait on them: stays parked.
 
 ## ISS-046: Open items carried over from the old CURRENT.md (1-6 Oct 2026) — CLOSED
 {{Tags area.papers, area.books, area.app, area.proofs}}
@@ -4222,6 +4224,7 @@ Piper voice through the bridge with the HAL effect).
 - [ ] (ISS-054) Train: fine-tune a Piper checkpoint on the recordings (piper-train); check
       the base checkpoint's licence so the result is the author's to release; keep the HAL
       9000 imitation private (ISS-048).
+- [x] (28 Nov, sprint recheck) The voices are the author's (his own recording, the licence-clean choice): stays parked.
 
 ## ISS-083: Ideas and extras for some day — SOMEDAY
 {{Tags area.app, area.instrument, area.books}}
@@ -4342,6 +4345,7 @@ SpaceEngine renders) and the one waiting on a viewer stay.
       13 Oct: not recommended: the scripts live with their owners (paper/scripts, sherlock/,
       apps/*/scripts, lib/visualize, bin) and their Makefiles; one directory would cut that.
       (13 Oct review: closed, won't do.)
+- [x] (28 Nov, sprint recheck) Someday by design; the chats' good ideas with no home now queue on ISS-135 instead.
 
 ## ISS-084: Sherlock's analogy and the books' writing, after the Body and Session phases — CLOSED
 {{Tags area.proofs, area.books}}
@@ -4419,6 +4423,7 @@ Nothing is broken; this waits on upstream.
       PR-DESCRIPTION.md`.)
 
 ---
+- [x] (28 Nov, sprint recheck) mrdouglasny/OSforGFF#22 still OPEN (gh pr view): the trigger is not met; stays parked.
 
 ## ISS-086: Licences: what is declared, what is stated, and a check so it cannot be lost — CLOSED
 {{Tags release, area.build, area.papers, area.books}}
@@ -7114,6 +7119,13 @@ directly or through a core; 26 Nov, USC as Sherlock and MTC, the `{{usc:...}}` t
       author's to route (`chats.py triage` suggests witnesses; `route` applies). Next: the takeouts' new chats get
       affidavits as they come (`chats.py todo`), and the deeper level, each thread's ideas against the model's
       claims (a thread implemented in TTheory chains to its claim), after the core.
+- [x] (28 Nov 19:00) "Fire up the lot" (author: "some topics are kinda obvious todo, some are obviously old stale
+      ideas ... just do your best"): the 183 untriaged threads routed, each by one rule: done -> implemented with a ref
+      Lean can check (a closed issue, a paper's directory, a file); still live -> queued to its open issue (ISS-135
+      for the good ideas no issue covers: 14 of them); some day -> parked; personal, politics, finance, hardware,
+      drifted or superseded -> discarded with the reason. `lake env lean sherlock/ChatCoverage.lean`: 428 of 428
+      threads covered, every route decided by Lean (the issues model and git). The author may re-route any thread
+      (`chats.py route`); the coverage is recomputed.
 
 ## ISS-127: USM as a model: what the Soma Machine shows, and its options from 4D up — OPEN
 {{Tags area.app, area.sherlock, area.visualize, project.soma-field-operator}}
@@ -7301,6 +7313,22 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       nest_maps_not_territory, P10's retarded kernel), the others are designs; none has a view, so all nine are
       missing: USM's list of what to build, computed. The contract now: 5 shown, 11 missing (W8, the emotion
       language, the nine ideas), 0 wrong; PHYSICS and MIRROR unbacked.
+- [x] (28 Nov 18:xx, Copilot, the sprint: each a setting with a screen reference, each a best guess) The missing views,
+      built as options. W8: TTheory.Core's W8 over ℚ (`w8q_eq`: entry by entry the real W8) exported to
+      bld/usc/core.json, copied to the app by `make -C sherlock usm-data` (public/model/core.json); w8.js draws it
+      as a GRID in the BRECVEMA inspector, CHORDS between the mechanism nodes, BOTH or OFF (setting W8, `#w8=`).
+      Idea (4): the EYE's FEELING (eye.js): the explorer's feeling bends the view (the fear family narrows it to
+      about 26°, joy and flow widen it to about 37°, calm leaves the human 34°; the guess: no "awe" feeling exists, so
+      the open feelings stand for it) (`#eye=feeling`). Idea (3): SCREENS: TWO (two-screens.js): the level read in
+      physics' words and the mind's, side by side, one state (`#screens=two`). The emotion language and ideas (1),
+      (6) by the mind chamber, (8) by the city of code (the views were there). PHYSICS has the dial, MIRROR the
+      grammar (Core.cGrammar, interpretive; Core.programmeReading := .screened, the decision kept as an option).
+      Checked in a browser (Playwright): the grid's 64 cells, the hash, the FOV per feeling, the two screens; no
+      errors; `check:console` and `check:explorer` pass.
+- [x] (28 Nov 18:5x) Settings' choices in the contract: UsmData gains `choices` (appaudit.py reads main.js's settings
+      loop and each `*_CHOICES` list), the contract a view `.choice setting value`, and each idea a named entry.
+      The contract now: 13 shown (the core's 8 with the plates, ideas 1, 3, 4, 6, 8), 4 missing (ideas 2 dreams,
+      5 the self-model, 7 the hall of philosophers, 9 the book as an impulse), 0 wrong.
 
 ## ISS-128: Equations: every Pandoc equation matched to its Lean — OPEN
 {{Tags area.sherlock, area.proofs, area.papers}}
@@ -7485,6 +7513,13 @@ and their verdicts change: that is the witness.
       E(x) = x0, s' = -1 gives 0 <= -1), so the module proves False and everything that imports it proves anything.
       #status shows the claim inconsistent (the axiom's witness beside a counterexample proved without it). Fix: E
       must be the propagator's own energy (a hypothesis tying E to G), or drop the axiom.
+- [x] (28 Nov 18:xx, Copilot's best guess under the sprint rule, easy to change) The repair, in the model: TTheory/P12.lean's
+      class `GreenMinimises G E` (the hypothesis tying E to G: the propagator step minimises this E) and the claim
+      `P12.cSwarmRepaired` (global optimality for the E the class names), kernel-verified. The five book rows of the
+      cause (1) below (computer science 14, social science 13, formal mathematics 25, economics 11, complex systems
+      15) now chain to it, not to the axiom; P19 still cites the axiom, so the two inconsistent rows stay as the record
+      of the original. The census: 135 kernel-verified (was 134). Left for the author: the same repair in
+      paper/proofs/SwarmPropagator.lean, or drop the axiom there.
 - [ ] (28 Nov, TTheory/P12.lean) P12 states the tunnelling gate as T = exp(-W) and cites QuantumSim.lean, whose
       wkbGate turns by wkbAmplitude W = exp(-8 sqrt(2W)/3) (its docstring says about exp(-W/2)): three gates.
       At W = 8: exp(-8) against exp(-32/3). One formula, in the paper, the docstring and the code.
@@ -7609,6 +7644,12 @@ and their verdicts change: that is the witness.
       whole, so P11's two refutations (eq. 1-2's sign, the catalogue's order) are the Gateway's too. (5) Reword,
       not refuted: "reached the Awe basin with a peak probability around 0.41" omits that uniform chance is 0.25
       (P2: 64 of 256 states); say "from 0.25 to 0.41" as P2 and P13 do.
+- [x] (28 Nov 18:xx, Copilot, the first half of (1)) paper/FieldAxioms.lean compiles: 0 errors (was 38). It had no
+      imports; now `import Mathlib`, `import EmotionOntology`, `autoImplicit false`, a noncomputable section,
+      `Nonempty` axioms for its opaque types, `RGScale` the positive reals, `isPole` on functions (ℂ → ℂ), its
+      `where` helpers hoisted above their axioms, its local EmotionLang dropped for EmotionOntology's (best guesses,
+      each easy to change; the original kept as bld/FieldAxioms.orig.lean). Next: a lean_lib, the books' registry row
+      witnessed from it, Philosophy's FieldAxioms rows wired (cause (2) of the specialist volumes' box).
 - [ ] (28 Nov, found by the Lean model, TTheory/Books/Physics.lean: the label check) The physics volume's ledger:
       13 of 22 agree, 5 understated, 1 unrecorded, 3 unbacked, 0 contradicted. Unbacked (the label promises a
       derivation the model does not hold): row 12 "P21 identifies Lambda with a vacuum amplitude"
@@ -7813,6 +7854,21 @@ Plan (each a box; the AUTHOR's are on the desk, ISS-081):
       places (t-theory.org, Zenodo, the Marketplace, YouTube @t-theory and the other accounts, ISS-109's presence check)
       link to the release, not to files. Order: after the core and the USM refactor; the restructure of the folders
       first, on its own, when nothing else is moving.
+- [ ] (author, 28 Nov 18:4x: "releasing via google play? im not super keen, for now at least, BUT point here is the
+      notion of desktop vs tablet vs phone ... when i open it on a phone ... do we check and change stuff? not urgent
+      for phone") Form factors and channels. The chat: 20261120_140700 sm-as-dev-env (Capacitor around the built
+      app for Google Play and the App Store; a PWA, installable from the browser, wrapped for Play by PWABuilder;
+      the tablets as live screens), queued to ISS-129 but belonging here. **Measured (Copilot, 28 Nov, Playwright
+      emulation, Pixel 7 and iPad Pro 11):** no errors anywhere; the tablet works; the phone loads but nothing
+      adapts: about eight fixed panels (the field, whereami, the elevator, the readouts) pile up, covering the
+      screen about three times over, and the elevator runs off the edge; 22 controls under 24 px. The app has a viewport
+      tag and four width breakpoints, no `pointer: coarse` rule. Plan, best guesses: (1) a `layout` setting
+      (auto, desktop, tablet, phone; hash `layout=`; auto from the width and a coarse pointer), the phone layout
+      one panel at a time (a bottom sheet with tabs, the 3D view full screen, the top bar a menu, targets of
+      44 px); (2) `npm run check:mobile` from the probe (no fixed panel off the screen, the cover, the small
+      targets, per device), part of the release's checks; (3) channels in order: the web (t-theory.org), then a
+      PWA (a manifest and a service worker: install, offline: cheap, and the same build), the stores parked
+      (the author: "not super keen, for now").
 
 ## ISS-133: The Evolution: the chats condensed, what actually happened (public) — IN-PROGRESS
 {{Tags area.sherlock, area.books}}

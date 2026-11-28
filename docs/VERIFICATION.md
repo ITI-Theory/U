@@ -22,7 +22,7 @@ by `lib/format/model.lua`. Nothing here is typed.
 
 ## The papers
 
-213 claims: 134 kernel-verified, 0 derived under assumptions, 0
+214 claims: 135 kernel-verified, 0 derived under assumptions, 0
 frontier, 42 open, 35 refuted, 2 inconsistent.
 
 ### What the model refutes
@@ -139,10 +139,10 @@ Lean, or weaken the label); *contradicted*, a claim the model refutes.
 | Atlas              | 146  | 104   | 4           | 32         | 5        | 1            |
 | Background         | 29   | 25    | 2           | 1          | 1        | 0            |
 | ClinicalPsychology | 22   | 19    | 2           | 0          | 1        | 0            |
-| ComplexSystems     | 21   | 16    | 1           | 0          | 2        | 2            |
-| ComputerScience    | 25   | 14    | 2           | 2          | 6        | 1            |
-| Economics          | 20   | 14    | 4           | 0          | 1        | 1            |
-| FormalMathematics  | 22   | 17    | 1           | 2          | 1        | 1            |
+| ComplexSystems     | 21   | 17    | 1           | 0          | 2        | 1            |
+| ComputerScience    | 25   | 15    | 2           | 2          | 6        | 0            |
+| Economics          | 20   | 15    | 4           | 0          | 1        | 0            |
+| FormalMathematics  | 22   | 18    | 1           | 2          | 1        | 0            |
 | Gateway            | 20   | 15    | 3           | 1          | 1        | 0            |
 | Geophysics         | 20   | 13    | 0           | 1          | 6        | 0            |
 | Law                | 24   | 21    | 1           | 2          | 0        | 0            |
@@ -152,9 +152,9 @@ Lean, or weaken the label); *contradicted*, a claim the model refutes.
 | Philosophy         | 53   | 37    | 8           | 1          | 7        | 0            |
 | Physics            | 22   | 13    | 5           | 1          | 3        | 0            |
 | PsychiatryASD      | 22   | 19    | 1           | 1          | 1        | 0            |
-| SocialScience      | 19   | 17    | 1           | 0          | 0        | 1            |
+| SocialScience      | 19   | 18    | 1           | 0          | 0        | 0            |
 | Course             | 76   | 41    | 9           | 22         | 4        | 0            |
-| **All**            | 603  | 427   | 50          | 71         | 48       | 7            |
+| **All**            | 603  | 432   | 50          | 71         | 48       | 2            |
 
 ## Reproducing it
 

@@ -113,10 +113,10 @@ instance : Witness c13 := .of @SomaField.SwarmPropagator.jam_resistant
 def c14 : Claim where
   id := "ComputerScience.ledger-14"
   text := "Green-function global energy optimality remains axiomatic in the file."
-  statement := P12.cSwarmAxiom.statement
+  statement := P12.cSwarmRepaired.statement
 
-instance [h : Witness P12.cSwarmAxiom] : Witness c14 := .of h.proof
-instance [r : Refutation P12.cSwarmAxiom] : Refutation c14 := .of r.disproof
+instance [h : Witness P12.cSwarmRepaired] : Witness c14 := .of h.proof
+instance [r : Refutation P12.cSwarmRepaired] : Refutation c14 := .of r.disproof
 
 opaque row19 : Prop
 

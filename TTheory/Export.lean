@@ -195,3 +195,18 @@ elab "#export " p:str : command => liftTermElabM do
 end TTheory.Export
 
 #export "bld/usc/model.json"
+
+open Lean in
+/-- The core's data for the Soma Machine (ISS-141: the app's data generated from the model): W8
+    as exact rationals in the mechanisms' order; `make -C sherlock usm-data` copies it into the
+    app. -/
+def coreData : Json :=
+  let w8 := (List.finRange 8).map fun i => (List.finRange 8).map fun j =>
+    let q := TTheory.Core.W8q i j
+    Json.arr #[toJson q.num, toJson q.den]
+  Json.mkObj [
+    ("generated", toJson "by `lake env lean TTheory/Export.lean` from TTheory.Core; do not edit"),
+    ("mechanisms", toJson TTheory.Core.mechanisms), ("w8", toJson w8)]
+
+open Lean in
+#eval IO.FS.writeFile "bld/usc/core.json" (coreData.pretty ++ "\n")

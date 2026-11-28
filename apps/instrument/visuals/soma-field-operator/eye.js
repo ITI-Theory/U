@@ -18,7 +18,13 @@ import * as THREE from 'three';
 export const EYE_CHOICES = [
   { id: 'human', label: 'HUMAN (APERTURE WHILE ZOOMING)' },
   { id: 'pinhole', label: 'PINHOLE (POINT CAMERA)' },
+  { id: 'feeling', label: 'FEELING (THE CAMERA IS THE SUBJECT)' },
 ];
+
+// FEELING (ISS-127, the philosophy ideas, (4) "the camera is the subject"): the eye is the human one,
+// and the feeling the explorer is set to bends it: the fear family narrows the view (a tunnel), the open
+// feelings widen it, calm leaves it. A display option: what the level shows does not change.
+const FOV_BY_FEEL = { fight: 0.72, flight: 0.62, freeze: 0.56, vigilance: 0.66, grief: 0.86, calm: 1, flow: 1.18, joy: 1.14 };
 export const HUD_CHOICES = [
   { id: 'scale', label: 'SCALE' },
   { id: 'flight', label: 'FLIGHT' },
@@ -66,7 +72,7 @@ export function sayTime(text) {
  * compare); `level` the active level (label, length_scale, response_time); `badge` its evidence
  * label.
  */
-export function createEye({ camera, getState, level, badge }) {
+export function createEye({ camera, getState, level, badge, feel = () => 'calm' }) {
   const aperture = document.createElement('div');
   aperture.className = 'eye-aperture';
   aperture.setAttribute('aria-hidden', 'true');
@@ -81,13 +87,14 @@ export function createEye({ camera, getState, level, badge }) {
   const flightList = panel.querySelector('.eye-hud__flight');
 
   let lastText = '';
+  let feelFactor = 1;
   let lastHud = null;
   const euler = new THREE.Euler();
 
   /** How far the viewer still is from the scale shown: 0 native, 1 a whole level away (or more). */
   function peering() {
     const s = getState();
-    if (s.eye !== 'human') return 0;
+    if (s.eye !== 'human' && s.eye !== 'feeling') return 0;
     return Math.min(1, Math.abs(s.scale - s.visualScale));
   }
 
@@ -95,15 +102,19 @@ export function createEye({ camera, getState, level, badge }) {
   function apply(nativeFov) {
     const s = getState();
     const p = peering();
-    const fov = nativeFov * (1 - (1 - NARROWEST) * p);
+    // the feeling's factor, eased so a change of feeling is felt, not cut
+    const target = s.eye === 'feeling' ? (FOV_BY_FEEL[feel()] ?? 1) : 1;
+    feelFactor += (target - feelFactor) * 0.06;
+    const fov = nativeFov * (1 - (1 - NARROWEST) * p) * feelFactor;
     if (Math.abs(camera.fov - fov) > 1e-4) {
       camera.fov = fov;
       camera.updateProjectionMatrix();
     }
     // One round aperture fits one picture; side-by-side views keep only the narrowing.
     const single = !s.stereoSbs && !s.compare;
-    aperture.style.opacity = single ? p.toFixed(3) : '0';
-    aperture.style.setProperty('--eye-open', `${(70 - 34 * p).toFixed(1)}%`);
+    const tunnel = Math.max(0, 1 - feelFactor) * 1.6;
+    aperture.style.opacity = single ? Math.min(1, Math.max(p, tunnel)).toFixed(3) : '0';
+    aperture.style.setProperty('--eye-open', `${(70 - 34 * Math.max(p, tunnel)).toFixed(1)}%`);
   }
 
   function row(term, value) {
@@ -122,7 +133,8 @@ export function createEye({ camera, getState, level, badge }) {
     if (panel.hidden) return;
     const l = level();
     const p = peering();
-    const mode = s.eye !== 'human' ? 'PINHOLE (A POINT CAMERA)'
+    const mode = s.eye === 'feeling' && p <= 0.02 ? `FEELING: ${String(feel()).toUpperCase()} (FOV ×${feelFactor.toFixed(2)})`
+      : s.eye !== 'human' && s.eye !== 'feeling' ? 'PINHOLE (A POINT CAMERA)'
       : p > 0.02 ? `REMOTE APERTURE: ${s.scale < s.visualScale ? 'MICROSCOPE' : 'TELESCOPE'}`
       : 'CO-MOVING: YOUR SIZE IS THIS SCALE';
     const moving = Math.abs(s.scale - s.visualScale) > 0.02;

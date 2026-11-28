@@ -39,6 +39,10 @@ inductive View where
   | switch (id : String)
   /-- an Atlas plate: captured from the app, at an explorer stop the app has -/
   | plate (id : String)
+  /-- a setting of the page (a select: the eye, the HUD, W8) -/
+  | setting (id : String)
+  /-- one choice of a setting (the eye's FEELING, the screens' TWO) -/
+  | choice (setting value : String)
   deriving DecidableEq, Repr
 
 /-- Does the app have the view (its model, `UsmData`)? -/
@@ -48,6 +52,8 @@ def View.inApp : View → Bool
     levels.all fun l => UsmData.rows.any fun x => x.level == l && x.row == r
   | .level l r => UsmData.rows.any fun x => x.level == l && x.row == r
   | .switch t => UsmData.toggles.any (·.1 == t)
+  | .setting t => UsmData.settings.contains t
+  | .choice t v => UsmData.settings.contains t && UsmData.choices.contains (t, v)
   | .plate p =>
     UsmData.plates.any fun x => x.1 == p && x.2.2 && UsmData.stops.contains x.2.1
 
@@ -57,14 +63,15 @@ structure Entry where
   views : List View
 
 /-- The contract, concept by concept. An empty list of views: none declared yet (missing). -/
-def eDial : Entry := ⟨Core.cDial, [.everyLevel "physical"]⟩
-def eW8 : Entry := ⟨Core.cW8, []⟩
+def eDial : Entry := ⟨Core.cDial, [.everyLevel "physical", .switch "lens-physics"]⟩
+def eW8 : Entry := ⟨Core.cW8, [.choice "w8-mode" "grid", .choice "w8-mode" "chords"]⟩
 def eScreened : Entry := ⟨Core.cScreened, [.everyLevel "field", .switch "lens-response"]⟩
 def eOscillating : Entry := ⟨Core.cOscillating, [.everyLevel "field", .switch "lens-response"]⟩
 def eAffect : Entry := ⟨Core.cAffect, [.everyLevel "field", .everyLevel "mind", .switch "t-theory"]⟩
-def eAwe : Entry := ⟨Core.cAwe, []⟩
+def eAwe : Entry := ⟨Core.cAwe, [.plate "mind-chamber"]⟩
+def eGrammar : Entry := ⟨Core.cGrammar, [.switch "lens-mirror"]⟩
 
-def entries : List Entry := [eDial, eW8, eScreened, eOscillating, eAffect, eAwe]
+def entries : List Entry := [eDial, eW8, eScreened, eOscillating, eAffect, eAwe, eGrammar]
 
 /-- Is a concept visualised: every view declared for it is in the app. -/
 def visualised (e : Entry) : Prop := e.views ≠ [] ∧ e.views.all View.inApp = true
@@ -78,16 +85,20 @@ def claimOf (e : Entry) (decl : Bool) : Claim where
   statement := if decl then visualised e else noViewYet e.concept.id
 
 def cDial := claimOf eDial true
-def cW8 := claimOf eW8 false
+def cW8 := claimOf eW8 true
 def cScreened := claimOf eScreened true
 def cOscillating := claimOf eOscillating true
 def cAffect := claimOf eAffect true
-def cAwe := claimOf eAwe false
+def cAwe := claimOf eAwe true
+def cGrammar := claimOf eGrammar true
 
 instance : Witness cDial := .of (show visualised eDial by unfold visualised; decide)
 instance : Witness cScreened := .of (show visualised eScreened by unfold visualised; decide)
 instance : Witness cOscillating := .of (show visualised eOscillating by unfold visualised; decide)
 instance : Witness cAffect := .of (show visualised eAffect by unfold visualised; decide)
+instance : Witness cW8 := .of (show visualised eW8 by unfold visualised; decide)
+instance : Witness cAwe := .of (show visualised eAwe by unfold visualised; decide)
+instance : Witness cGrammar := .of (show visualised eGrammar by unfold visualised; decide)
 
 /-! ## The Atlas's plates
 
@@ -111,8 +122,8 @@ instance : Witness cPlates :=
 
 Nine ideas for showing the philosophy volume in USM. Three rest on a theorem (the threshold, the
 self-model that never completes, memory as a wake), so their concept is that claim; the others are
-designs, so their concept is open. None has a view yet: each is missing until USM shows it, which
-makes them USM's list of what to build. -/
+designs, so their concept is open. Each idea's entry declares its views; an idea with none is missing
+until USM shows it, which makes them USM's list of what to build. -/
 
 opaque dreamsAreBlends : Prop
 opaque twoScreensOneState : Prop
@@ -124,26 +135,55 @@ opaque bookIsAnImpulse : Prop
 def idea (n : Nat) (text : String) (st : Prop) : Claim :=
   { id := s!"Idea.{n}", text := text, statement := st }
 
-def ideas : List Claim :=
-  [ idea 1 "The threshold as a sea surface: modes below move unseen, a crossing breaks into light."
-      Books.cThreshold.statement,
-    idea 2 "Dreams: warmer, looser, the surface porous; attractors rise and blend." dreamsAreBlends,
-    idea 3 "Neutral monism as one state, two screens: physics left, mind right, one state."
-      twoScreensOneState,
-    idea 4 "The camera is the subject: fear narrows the view, awe widens it." cameraIsTheSubject,
-    idea 5 "The self-model that never completes: USM inside USM, floor under floor."
-      (Nonempty (type_of% @SomaPhilosophy.nest_maps_not_territory.{0})),
-    idea 6 "Memory as a wake: nothing ripples ahead of now." P10.cRetarded.statement,
-    idea 7 "A hall of philosophers: a door each, with its claim's live state." hallOfPhilosophers,
-    idea 8 "Epistemic light: every element as bright as its computed state." epistemicLight,
-    idea 9 "The book as an impulse: the text a source J(t), scrolling is time." bookIsAnImpulse ]
+/-- (1) the mind chamber's gold threshold plane; (3) the SCREENS setting's TWO; (4) the EYE's FEELING;
+    (6) the mind chamber's echoes (the memory kernel); (8) the city of code's towers coloured by state. -/
+def eIdea1 : Entry := ⟨idea 1 "The threshold as a sea surface: modes below move unseen, a crossing breaks \
+  into light." Books.cThreshold.statement, [.plate "mind-chamber"]⟩
+def eIdea2 : Entry := ⟨idea 2 "Dreams: warmer, looser, the surface porous; attractors rise and blend."
+  dreamsAreBlends, []⟩
+def eIdea3 : Entry := ⟨idea 3 "Neutral monism as one state, two screens: physics left, mind right, one state."
+  twoScreensOneState, [.choice "screens-mode" "two"]⟩
+def eIdea4 : Entry := ⟨idea 4 "The camera is the subject: fear narrows the view, awe widens it."
+  cameraIsTheSubject, [.choice "eye-mode" "feeling"]⟩
+def eIdea5 : Entry := ⟨idea 5 "The self-model that never completes: USM inside USM, floor under floor."
+  (Nonempty (type_of% @SomaPhilosophy.nest_maps_not_territory.{0})), []⟩
+def eIdea6 : Entry := ⟨idea 6 "Memory as a wake: nothing ripples ahead of now." P10.cRetarded.statement,
+  [.plate "mind-chamber"]⟩
+def eIdea7 : Entry := ⟨idea 7 "A hall of philosophers: a door each, with its claim's live state."
+  hallOfPhilosophers, []⟩
+def eIdea8 : Entry := ⟨idea 8 "Epistemic light: every element as bright as its computed state."
+  epistemicLight, [.plate "city"]⟩
+def eIdea9 : Entry := ⟨idea 9 "The book as an impulse: the text a source J(t), scrolling is time."
+  bookIsAnImpulse, []⟩
 
-/-- Each idea, visualised: no view declared yet, so open (missing) until USM shows it. -/
-def ideaClaims : List Claim :=
-  ideas.map fun c => claimOf ⟨c, []⟩ false
+def ideaEntries : List Entry :=
+  [eIdea1, eIdea2, eIdea3, eIdea4, eIdea5, eIdea6, eIdea7, eIdea8, eIdea9]
+
+def cIdea1 := claimOf eIdea1 true
+def cIdea2 := claimOf eIdea2 false
+def cIdea3 := claimOf eIdea3 true
+def cIdea4 := claimOf eIdea4 true
+def cIdea5 := claimOf eIdea5 false
+def cIdea6 := claimOf eIdea6 true
+def cIdea7 := claimOf eIdea7 false
+def cIdea8 := claimOf eIdea8 true
+def cIdea9 := claimOf eIdea9 false
+
+instance : Witness cIdea1 := .of (show visualised eIdea1 by unfold visualised; decide)
+instance : Witness cIdea3 := .of (show visualised eIdea3 by unfold visualised; decide)
+instance : Witness cIdea4 := .of (show visualised eIdea4 by unfold visualised; decide)
+instance : Witness cIdea6 := .of (show visualised eIdea6 by unfold visualised; decide)
+instance : Witness cIdea8 := .of (show visualised eIdea8 by unfold visualised; decide)
+
+def ideaClaims : List Claim := [cIdea1, cIdea2, cIdea3, cIdea4, cIdea5, cIdea6, cIdea7, cIdea8, cIdea9]
+
+/-- Every idea that declares views has them all in the app. -/
+theorem ideas_shown :
+    (ideaEntries.filter (!·.views.isEmpty)).all (fun e => e.views.all View.inApp) = true := by
+  decide
 
 def claims : List Claim :=
-  [cDial, cW8, cScreened, cOscillating, cAffect, cAwe, cPlates] ++ ideaClaims
+  [cDial, cW8, cScreened, cOscillating, cAffect, cAwe, cGrammar, cPlates] ++ ideaClaims
 
 #status claims
 

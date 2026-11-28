@@ -97,6 +97,8 @@
         <div id="eye-settings" class="eye-settings" title="The eye: HUMAN feels the zoom as a change of size (an aperture while zooming, wide on arrival); PINHOLE is a point camera. The HUD's instruments: the scale, the camera's flight, both, or none.">
           <div class="control select-control"><label for="eye-mode">EYE</label><select id="eye-mode" aria-label="The eye"></select></div>
           <div class="control select-control"><label for="hud-mode">HUD</label><select id="hud-mode" aria-label="The HUD's instruments"></select></div>
+          <div class="control select-control" title="W8, the couplings between the eight music-affect mechanisms, from the Lean model: a grid in the BRECVEMA inspector, chords between the mechanism nodes, both, or off."><label for="w8-mode">W8</label><select id="w8-mode" aria-label="W8, the mechanisms' couplings"></select></div>
+          <div class="control select-control" title="One state, two screens: the level read in physics' words (left) and the mind's (right), side by side."><label for="screens-mode">SCREENS</label><select id="screens-mode" aria-label="One or two screens"></select></div>
         </div>
         <button id="library-toggle" class="mode-button" type="button" aria-pressed="false">MORE INFORMATION</button>
         <section id="library-panel" class="library-panel" aria-label="More information" hidden>
@@ -174,6 +176,8 @@
             <button type="button" data-mechanism="M" title="Musical expectancy">M</button>
             <button type="button" data-mechanism="A" title="Aesthetic judgement">A</button>
           </div>
+          <p class="inspector-kicker" title="TTheory.Core.W8q, proved equal entry by entry to the programme's W8; generated, not typed">COUPLING W8 (FROM THE LEAN MODEL)</p>
+          <div id="w8-grid" class="w8-grid" aria-label="W8: the couplings between the mechanisms"></div>
           <article class="mechanism-detail" aria-live="polite">
             <h2 id="mechanism-name">Brainstem reflex</h2>
             <p id="mechanism-effect">Fast sensory salience enters the field as a transient source.</p>

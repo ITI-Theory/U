@@ -29,6 +29,8 @@ import { createGallery } from './gallery.js';
 import { createScribe } from './scribe.js';
 import { createQuestionTours } from './questions.js';
 import { createEye, EYE_CHOICES, HUD_CHOICES, loadChoice } from './eye.js';
+import { W8_CHOICES, loadCore, renderGrid, createChords } from './w8.js';
+import { TWO_SCREENS_CHOICES, createTwoScreens } from './two-screens.js';
 import { createTimeAxis } from './time-axis.js';
 import { createDimensionDynamics } from './dynamics.js';
 import { createPanelManager } from './panels.js';
@@ -710,6 +712,24 @@ for (const [index, anchor] of mechanismAnchors.entries()) {
 }
 brecvemaLayer.visible = false;
 
+// W8 (w8.js): the couplings between the eight mechanisms, from the Lean model's export. The grid sits in the
+// BRECVEMA inspector, the chords between the nodes above; the setting chooses which (applyW8).
+const w8Grid = document.querySelector('#w8-grid');
+const twoScreens = createTwoScreens();
+let w8Chords = null;
+function applyW8() {
+  const grid = state.w8 === 'grid' || state.w8 === 'both';
+  const chords = state.w8 === 'chords' || state.w8 === 'both';
+  if (w8Grid) w8Grid.hidden = !grid;
+  if (w8Chords) w8Chords.visible = chords;
+}
+loadCore(import.meta.env.BASE_URL).then(core => {
+  if (w8Grid) renderGrid(w8Grid, core);
+  w8Chords = createChords(THREE, mechanismAnchors, core);
+  brecvemaLayer.add(w8Chords);
+  applyW8();
+});
+
 function ring(radius, color, y) {
   const ringGeometry = new THREE.TorusGeometry(radius, 0.018, 8, 72);
   const ringMaterial = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.85 });
@@ -1275,6 +1295,8 @@ function readHashState() {
     art: params.get('art'),
     eye: params.get('eye'),
     hud: params.get('hud'),
+    w8: params.get('w8'),
+    screens: params.get('screens'),
   };
 }
 
@@ -1300,6 +1322,10 @@ const state = {
   // The eye and the HUD's instruments (eye.js, ISS-127): settings, saved, and in the hash when not the default.
   eye: loadChoice('usm-eye', EYE_CHOICES, 'human'),
   hud: loadChoice('usm-hud', HUD_CHOICES, 'scale'),
+  // W8, the mechanisms' couplings (w8.js, ISS-127): GRID, CHORDS, both or off; a setting, like the eye.
+  w8: loadChoice('usm-w8', W8_CHOICES, 'grid'),
+  // One state, two screens (two-screens.js, ISS-127): the level read in physics' words and the mind's, side by side.
+  screens: loadChoice('usm-screens', TWO_SCREENS_CHOICES, 'one'),
   developerSources: false,
   libraryOpen: false,
   viewMode: '3d',
@@ -1720,6 +1746,8 @@ function applyHashState({ render = true } = {}) {
   }
   if (EYE_CHOICES.some(choice => choice.id === hashState.eye)) state.eye = hashState.eye;
   if (HUD_CHOICES.some(choice => choice.id === hashState.hud)) state.hud = hashState.hud;
+  if (W8_CHOICES.some(choice => choice.id === hashState.w8)) state.w8 = hashState.w8;
+  if (TWO_SCREENS_CHOICES.some(choice => choice.id === hashState.screens)) state.screens = hashState.screens;
   if (hashState.hasDim && ['4', '8', '11'].includes(hashState.dim)) {
     state.level = Number(hashState.dim);
   }
@@ -2390,6 +2418,8 @@ function hashForState() {
   params.set('reader', state.reader);
   if (state.eye !== 'human') params.set('eye', state.eye);
   if (state.hud !== 'scale') params.set('hud', state.hud);
+  if (state.w8 !== 'grid') params.set('w8', state.w8);
+  if (state.screens !== 'one') params.set('screens', state.screens);
   if (state.eraId) params.set('era', state.eraId);
   if (state.questionId) params.set('q', state.questionId);
   if (state.compare) params.set('compare', '1');
@@ -2553,6 +2583,9 @@ function updateScaleReadout() {
   const mirrorReading = plate.claims?.mind === 'INTERPRETIVE' ? 'Interpretive contour available with claim boundary.' : '';
   const reading = state.tTheory ? [primaryReading, state.lenses.has('mirror') ? mirrorReading : '', explanation.draft ? 'DRAFT.' : ''].filter(Boolean).join(' ') : physicalReading;
   const badge = (isPhysical ? plate.claims?.physical : isFeeling ? plate.claims?.field : plate.claims?.mind) ?? badgeForLevel(plate);
+  twoScreens.show(state.screens === 'two' && state.tTheory);
+  twoScreens.render({ label: plate.label, physical: physicalReading, mind: plate.atlas_rows?.mind ?? integrationReading,
+    physicalBadge: plate.claims?.physical, mindBadge: plate.claims?.mind });
   const route = getScalePath(state.route);
   const edge = pathEdgesFor(route).find(candidate => candidate?.from === plate.id)
     ?? pathEdgesFor(route).find(candidate => candidate?.to === plate.id);
@@ -2704,7 +2737,7 @@ displayPreset.addEventListener('change', () => {
   persistDisplaySections();
   updateScaleReadout();
 });
-for (const [id, key, choices, storage] of [['#eye-mode', 'eye', EYE_CHOICES, 'usm-eye'], ['#hud-mode', 'hud', HUD_CHOICES, 'usm-hud']]) {
+for (const [id, key, choices, storage] of [['#eye-mode', 'eye', EYE_CHOICES, 'usm-eye'], ['#hud-mode', 'hud', HUD_CHOICES, 'usm-hud'], ['#w8-mode', 'w8', W8_CHOICES, 'usm-w8'], ['#screens-mode', 'screens', TWO_SCREENS_CHOICES, 'usm-screens']]) {
   const select = document.querySelector(id);
   for (const choice of choices) select.add(new Option(choice.label, choice.id));
   select.value = state[key];
@@ -2718,6 +2751,12 @@ for (const [id, key, choices, storage] of [['#eye-mode', 'eye', EYE_CHOICES, 'us
     writeHashState();
   });
   addEventListener('hashchange', () => { select.value = state[key]; });
+  // the hash is applied to the state by its own listener: read it after that, not before
+  if (key === 'screens') select.addEventListener('change', updateScaleReadout);
+  if (key === 'w8') {
+    select.addEventListener('change', applyW8);
+    addEventListener('hashchange', () => setTimeout(() => { select.value = state.w8; applyW8(); }));
+  }
 }
 readerRegisterSelect.addEventListener('change', () => {
   state.reader = readerRegisterSelect.value;
@@ -2953,7 +2992,7 @@ sherlockPanel.innerHTML = '<p class="sherlock-panel__tally"></p><details class="
 document.body.append(sherlockPanel);
 panelManager.registerPanel(sherlockPanel, { id: 'sherlock', title: 'SHERLOCK', dockLabel: 'SHERLOCK', minWidth: 260, minHeight: 70 });
 // The eye and the HUD (eye.js, ISS-127): the zoom felt as a change of size; where you are, and what size.
-eye = createEye({ camera, getState: () => state, level: activeLevel, badge: badgeForLevel });
+eye = createEye({ camera, getState: () => state, level: activeLevel, badge: badgeForLevel, feel: () => explorer.feel });
 panelManager.registerPanel(eye.panel, { id: 'eye-hud', title: 'HUD', dockLabel: 'HUD', minWidth: 240, minHeight: 90 });
 // The elevator (elevator.js, ISS-052): the zoom as floors; STEP OUT into the explorer.
 document.body.append(elevator.element);
