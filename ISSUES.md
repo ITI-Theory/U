@@ -7101,6 +7101,19 @@ directly or through a core; 26 Nov, USC as Sherlock and MTC, the `{{usc:...}}` t
       as well ... circular development?") Copilot: yes, as compilers bootstrap; the books' prose needs a citation
       of prompts (STAMP:Pn) the grammar does not have yet. Each grammar change is checked against every chat and
       book (make tags, chats, the books) so the loop converges.
+- [x] (28 Nov 18:50) The chats in the native form, the prototype on this chat (author, 28 Nov: "a small prototyping
+      phase ... building a USC on chats ... then fire up the lot"). `python sherlock/chats.py claims` makes every
+      chat's threads claims of the model (bld/sherlock/lean/ChatClaims.lean, private; one module, one Lean process):
+      a thread's route is a statement Lean decides against the issues model (implemented with an issue: it is in the
+      model; queued: the issue is live) or, for a commit, a tag or a path, against what git said (the refs table,
+      data); parked and discarded are decided, untriaged is open. `lake env lean sherlock/ChatCoverage.lean` (13 s):
+      kernel-verified is covered, open is untriaged, refuted is a route that does not hold (re-route it). This chat's
+      affidavit brought up to date (prompts 37-118: 32 threads, routed to their issues, files and commits): 52
+      threads, 48 covered, 4 open. All chats: 428 threads, 245 covered, 183 untriaged, 0 broken. Throughput: the
+      affidavits exist for all 360 chats, so the backlog is not reading but routing: the 183 untriaged threads, the
+      author's to route (`chats.py triage` suggests witnesses; `route` applies). Next: the takeouts' new chats get
+      affidavits as they come (`chats.py todo`), and the deeper level, each thread's ideas against the model's
+      claims (a thread implemented in TTheory chains to its claim), after the core.
 
 ## ISS-127: USM as a model: what the Soma Machine shows, and its options from 4D up — OPEN
 {{Tags area.app, area.sherlock, area.visualize, project.soma-field-operator}}

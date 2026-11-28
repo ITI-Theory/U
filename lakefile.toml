@@ -175,6 +175,13 @@ srcDir = "sherlock"
 [[lean_lib]]
 name = "TTheory"
 
+# The chats' threads as claims (ISS-126, the native form): generated from Me/chats' affidavits and ISSUES.md by
+# `python sherlock/chats.py claims` into the git-ignored bld/ (private, never committed); read with
+# `lake env lean sherlock/ChatCoverage.lean`. Not a default target.
+[[lean_lib]]
+name = "ChatClaims"
+srcDir = "bld/sherlock/lean"
+
 # OpenCyc as native Lean (ISS-141): generated whole by `lake exe cyc-native` (in sherlock/) into the
 # git-ignored bld/opencyc. Not a default target: `lake build OpenCycNative`.
 [[lean_lib]]
