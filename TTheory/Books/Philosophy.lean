@@ -5,6 +5,7 @@ Authors: Alistair Johnson
 -/
 import TTheory.Books.Common
 import TTheory.P10
+import TTheory.Core
 import BRECVEMAField
 import BRECVEMAVariational
 import CosmologicalConstant
@@ -39,13 +40,14 @@ namespace TTheory.Books.Philosophy
 open TTheory TTheory.Label TTheory.Books
 
 
-opaque row1 : Prop
-
 def c1 : Claim where
   id := "Philosophy.ledger-1"
   text := "Affect can be modelled as a body-neural tensor field $E_{\\text{body}}\\otimes \
       E_{\\text{neural}}$."
-  statement := row1
+  statement := Core.cAffect.statement
+
+instance [h : Witness Core.cAffect] : Witness c1 := .of h.proof
+instance [r : Refutation Core.cAffect] : Refutation c1 := .of r.disproof
 
 
 def c2 : Claim where

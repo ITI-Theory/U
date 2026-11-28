@@ -1,0 +1,150 @@
+/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
+import TTheory.P10
+import TTheory.P20
+import TTheory.P24
+import EmotionOntology
+
+/-!
+# The [T]-Theory core: each concept once
+
+The papers each state the theory from their own side; the chapters (`TTheory.P1` ... `TTheory.P26`)
+model what each says. The core states each concept of the theory once, so that the chapters, the
+books and the Soma Machine's views (the visualisation contract, ISS-127) can point to one place:
+
+1. **The dial.** A ladder of scale levels, in order, each with a characteristic length that grows
+   with the level. The universal ladder (`ScaleLevel`, 21 levels, `10^(3n-35)` m) is one; P11's
+   catalogue, whose sizes do not increase, is refuted (`P11.catalogue`), and this is its repair.
+2. **The coupling, W8.** The programme's one 8×8 coupling matrix (`W8ℝ`): Hermitian, and its G₂
+   split `W8 = (6/5) I + δW` with `δW` traceless.
+3. **The field equation.** The master equation's two readings: with a mass term (screened, the
+   Yukawa response, Newton's `1/r` as `k → 0`) and with a wavenumber (oscillating). Both are proved
+   to have their solutions; which one the programme means is open (`COID-GRAV-1`, the author's).
+4. **The body-neural tensor.** Affect as `E_body ⊗ E_neural`: a state space of dimension
+   `n_body · n_neural`. That the programme's affect is this tensor is the modelling choice.
+5. **The emotion language.** In every interpreter of `EmotionLang`, awe is the blend of fear and
+   surprise: a definition, so the same in all of them.
+-/
+
+namespace TTheory.Core
+
+open TTheory TensorProduct
+
+/-! ## 1. The dial -/
+
+/-- A ladder: scale levels in order, each with a characteristic length that grows with the level. -/
+class Ladder (L : Type) [LinearOrder L] where
+  length : L → ℝ
+  length_strictMono : StrictMono length
+
+/-- The universal ladder: level `n` is `10^(3n-35)` m. -/
+noncomputable instance : Ladder SomaField.Universal.ScaleLevel where
+  length := SomaField.Universal.characteristicLength
+  length_strictMono := by
+    intro a b h
+    unfold SomaField.Universal.characteristicLength
+    apply Real.exp_lt_exp.mpr
+    have h10 : 0 < Real.log 10 := Real.log_pos (by norm_num)
+    have hab : (a.val : ℝ) < b.val := by exact_mod_cast h
+    exact mul_lt_mul_of_pos_left (by linarith) h10
+
+def cDial : Claim where
+  id := "Core.dial"
+  text := "The dial: the universal ladder's 21 levels in order, each 10^(3n-35) m, longer than the \
+    one below (the repair of P11's catalogue order)."
+  statement := StrictMono SomaField.Universal.characteristicLength
+
+instance : Witness cDial :=
+  .of (Ladder.length_strictMono (L := SomaField.Universal.ScaleLevel))
+
+/-! ## 2. The coupling, W8 -/
+
+/-- The programme's one coupling matrix. -/
+noncomputable abbrev W8 : Matrix (Fin 8) (Fin 8) ℝ := W8ℝ
+
+def cW8 : Claim where
+  id := "Core.w8"
+  text := "W8, the 8×8 coupling of the eight mechanisms, is Hermitian, and W8 - (6/5) I is \
+    traceless (the G₂ split)."
+  statement := W8.IsHermitian ∧
+    Matrix.trace (W8 - (6 / 5 : ℝ) • (1 : Matrix (Fin 8) (Fin 8) ℝ)) = 0
+
+instance : Witness cW8 := .of ⟨W8ℝ_isHermitian, brecvema_G2_decomposition⟩
+
+/-! ## 3. The field equation -/
+
+def cScreened : Claim where
+  id := "Core.screened"
+  text := "With a mass term, (∇² - k²) G = -δ: the screened response e^{-kr}/r solves it, does not \
+    oscillate, and is Newton's 1/r as k → 0."
+  statement := Nonempty (type_of% @Fishing.Gravity.yukawa_solves) ∧
+    Nonempty (type_of% @Fishing.Gravity.yukawa_not_oscillating) ∧
+    Nonempty (type_of% @Fishing.Gravity.newton_limit)
+
+instance : Witness cScreened :=
+  .of ⟨⟨@Fishing.Gravity.yukawa_solves⟩, ⟨@Fishing.Gravity.yukawa_not_oscillating⟩,
+    ⟨@Fishing.Gravity.newton_limit⟩⟩
+
+def cOscillating : Claim where
+  id := "Core.oscillating"
+  text := "With a wavenumber, (∇² + k²) G = -δ: the wave cos(kr)/r solves it."
+  statement := Nonempty (type_of% @Fishing.Gravity.wave_solves)
+
+instance : Witness cOscillating := .of ⟨@Fishing.Gravity.wave_solves⟩
+
+/-- Which reading the programme's master equation is: the author's decision (COID-GRAV-1). -/
+opaque masterIsScreened : Prop
+
+def cSign : Claim where
+  id := "Core.sign"
+  text := "The master equation is the screened one (a mass term, decaying), as gravity needs."
+  statement := masterIsScreened
+
+/-! ## 4. The body-neural tensor -/
+
+/-- The body's field and the neural field, as real spaces of `nb` and `nn` components. -/
+abbrev Body (nb : ℕ) := Fin nb → ℝ
+abbrev Neural (nn : ℕ) := Fin nn → ℝ
+
+/-- Affect: the tensor product of the two. -/
+abbrev Affect (nb nn : ℕ) := Body nb ⊗[ℝ] Neural nn
+
+theorem affect_finrank (nb nn : ℕ) : Module.finrank ℝ (Affect nb nn) = nb * nn := by
+  simp [Affect, Body, Neural, Module.finrank_tensorProduct]
+
+def cAffect : Claim where
+  id := "Core.affect"
+  text := "Affect as a body-neural tensor field E_body ⊗ E_neural: a state space of dimension \
+    n_body · n_neural."
+  statement := ∀ nb nn : ℕ, Module.finrank ℝ (Affect nb nn) = nb * nn
+
+instance : Witness cAffect := .of affect_finrank
+
+/-- That the programme's affect is this tensor: the modelling choice, not a theorem. -/
+opaque affectIsTheTensor : Prop
+
+def cAffectIsTensor : Claim where
+  id := "Core.affect-is-tensor"
+  text := "Felt affect is the body-neural tensor field (the programme's thesis)."
+  statement := affectIsTheTensor
+
+/-! ## 5. The emotion language -/
+
+def cAwe : Claim where
+  id := "Core.awe"
+  text := "In every interpreter of the emotion language, awe is the blend of fear and surprise."
+  statement := ∀ (r : Type) [EmotionLang r],
+    (Emotion.awe : r) = EmotionLang.blend EmotionLang.fear EmotionLang.surprise
+
+instance : Witness cAwe := .of fun _ _ => rfl
+
+/-- The core's claims. -/
+def claims : List Claim :=
+  [cDial, cW8, cScreened, cOscillating, cSign, cAffect, cAffectIsTensor, cAwe]
+
+#status claims
+
+end TTheory.Core

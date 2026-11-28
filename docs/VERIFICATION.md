@@ -149,12 +149,12 @@ Lean, or weaken the label); *contradicted*, a claim the model refutes.
 | MusicArts          | 20   | 12    | 2           | 1          | 5        | 0            |
 | Neuroscience       | 20   | 15    | 2           | 3          | 0        | 0            |
 | PPE                | 22   | 15    | 2           | 1          | 4        | 0            |
-| Philosophy         | 53   | 37    | 7           | 1          | 8        | 0            |
+| Philosophy         | 53   | 37    | 8           | 1          | 7        | 0            |
 | Physics            | 22   | 13    | 5           | 1          | 3        | 0            |
 | PsychiatryASD      | 22   | 19    | 1           | 1          | 1        | 0            |
 | SocialScience      | 19   | 17    | 1           | 0          | 0        | 1            |
 | Course             | 76   | 41    | 9           | 22         | 4        | 0            |
-| **All**            | 603  | 427   | 49          | 71         | 49       | 7            |
+| **All**            | 603  | 427   | 50          | 71         | 48       | 7            |
 
 ## Reproducing it
 

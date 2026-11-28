@@ -49,6 +49,7 @@ import TTheory.Books.PsychiatryASD
 import TTheory.Books.SocialScience
 import TTheory.Books.Philosophy
 import TTheory.Books.Background
+import TTheory.Core
 import TTheory.Course
 import TTheory.Atlas
 
@@ -132,6 +133,10 @@ line: `lake env lean TTheory/Census.lean`.
   the category error shown in the native form that replaces the design it describes.
 * `TTheory.P26`: Compose once, play live: the registry score's shape checked; T1 never fires,
   T2 not at 0.74, and the file is not the appendix (P8): refuted; the listener's experience open.
+
+**The core.** `TTheory.Core`: each concept once (the dial, W8, the field equation's two readings,
+the body-neural tensor, the emotion language), for the chapters, the books and the Soma Machine's
+views to point to.
 
 **The books.** A book restates the papers: its claims chain to the chapters, and `#labels` holds
 the book's own evidence labels against the computed states (`TTheory.Labels`).

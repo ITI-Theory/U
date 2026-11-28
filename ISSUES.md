@@ -8735,6 +8735,16 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       a copy built without the export shows a note instead of failing. Checked in the physics PDF (page 194: the
       table within the margins, states as code so programme-refs does not read "P2" as a citation). The course and
       the Atlas (Part2, no ledger section) to follow, as an appendix each, when the author says where.
+- [x] (28 Nov 19:10) The core: TTheory/Core.lean, each concept once. (1) The dial: a `Ladder` class (levels in order,
+      lengths strictly increasing), the universal ladder an instance (10^(3n-35) m; proved), the repair of P11's
+      catalogue order. (2) W8: the programme's W8ℝ, Hermitian, with its traceless G₂ split. (3) The field equation's
+      two readings, each with its solution (screened: Yukawa, not oscillating, Newton as k -> 0; oscillating: the
+      wave), and which one the programme means open (COID-GRAV-1, the author's). (4) The body-neural tensor: Affect =
+      E_body ⊗ E_neural, of dimension n_body · n_neural (Mathlib's tensor product), and the thesis that felt affect is
+      it, open. (5) The emotion language: awe is the blend of fear and surprise in every interpreter. 6 kernel-verified,
+      2 open. Philosophy's row 1, the opening thesis with no Lean (ISS-130), now chains to Core.affect: understated,
+      not unbacked. Next: the chapters and the books point to the core where they restate it; the visualisation
+      contract on the core's concepts (ISS-127).
 - [x] Step 2, the scale: the whole NextKB taxonomy (103,321 genls; 333,488 isa; 26,154 disjointWith) generated in the
       A + C form, measured (build time, memory, coercion search); then P1 against it. disjointWith and individuals
       with several types still to design.
