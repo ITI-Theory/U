@@ -7619,6 +7619,12 @@ and their verdicts change: that is the witness.
           (economics 1, 3, 4; PPE 11), the shared row "Lean checks formal statements, not their interpretation"
           (interpretive, kernel-verified by P20). Philosophy 40, labelled open-hypothesis, is derived in the
           model under the moduli-space axiom.
+- [ ] (28 Nov, found by the Lean model, TTheory/Books/Background.lean) Book 0's verdicts against the model: 25 agree,
+      2 understated, 1 unrecorded, 1 unbacked, 0 contradicted. Unbacked: "qualitative process theory: not a row, a
+      tool of the compiler" is labelled derived-under-assumptions; a tool is not a derivation: interpretive.
+      Understated: the level hierarchy (formal, proved: hierarchy_4_lt_8, hierarchy_8_lt_11) and the screened
+      response (yukawa_solves, its limit to Newton: proved, not derived under assumptions). Unrecorded: Einstein's
+      measurement (Rainville et al. 2005), sourced, not in the model.
 
 ## ISS-131: Writing up USC: what it did, how it works, how to use it — IN-PROGRESS
 {{Tags area.sherlock, area.papers, area.books}}
@@ -8609,6 +8615,17 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       (`[EmotionLang r]`, data, was read as an assumption); the census unchanged (131 kv, 41 open, 35 refuted, 2
       inconsistent). The findings are ISS-130's specialist-volumes box. Next: the small books, then the course
       and the Field Atlas.
+- [x] (28 Nov 15:45) P1 against native OpenCyc: TTheory/P1/Cyc.lean rewritten on bld/opencyc (author: "EmotionCyc
+      ... a very, very early effort ... too old already?"). An anchor is a constant with its fact as a proof under
+      `[UniversalVocabularyMt]`, taken from the part that holds it (Fear from part 70, the brainstem from parts 2
+      and 24), so the claims are kernel-verified in UniversalVocabularyMt: they hold under OpenCyc's facts. A wrong
+      name is an unknown constant (Anxiety and PrefrontalCortex are none). 30 s, no Aesop search (the first form
+      took an Aesop search over all of UniversalVocabularyMt per anchor). EmotionCyc (11 Oct: strings, Holds
+      sentences) is superseded in form, kept as history (the programme's Lean, not edited); its finding stands (25
+      of Interpreter 4's 28 names are not OpenCyc's). TTheory now imports it (through Background) and the census
+      counts it: 213 claims, 134 kernel-verified, 42 open, 35 refuted, 2 inconsistent.
+      TTheory/Books/Background.lean: Book 0, each entry's verdict and label a claim, chained to the chapters, the
+      fishing and the 1905 backtest (ISS-130).
 - [x] Step 2, the scale: the whole NextKB taxonomy (103,321 genls; 333,488 isa; 26,154 disjointWith) generated in the
       A + C form, measured (build time, memory, coercion search); then P1 against it. disjointWith and individuals
       with several types still to design.

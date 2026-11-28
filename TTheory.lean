@@ -48,6 +48,7 @@ import TTheory.Books.ComplexSystems
 import TTheory.Books.PsychiatryASD
 import TTheory.Books.SocialScience
 import TTheory.Books.Philosophy
+import TTheory.Books.Background
 
 /-!
 # [T]-Theory
@@ -72,6 +73,8 @@ line: `lake env lean TTheory/Census.lean`.
 `Dist/PAPERS.yaml`. The plan and its state: ISSUES.md, ISS-141.
 
 * `TTheory.P1`: The Soma-Field, a wave-based model of emotional dynamics.
+* `TTheory.P1.Cyc`: P1's feelings, anatomy and nervous systems in native OpenCyc, kernel-verified
+  in `UniversalVocabularyMt`.
 * `TTheory.P2`: Quantum topology and trauma, attractor reachability (QUANT-EXP-1).
 * `TTheory.P3`: Mathematical co-identification, run on its own row COID-ENG-2 (`TTheory.Method`
   is the method itself: rows, the target check, the negative control).
@@ -147,6 +150,7 @@ the book's own evidence labels against the computed states (`TTheory.Labels`).
 * `TTheory.Books.PsychiatryASD`: psychiatry and autism.
 * `TTheory.Books.SocialScience`: social science (row 5 in `.Dyadic`, apart: DyadicField).
 * `TTheory.Books.Philosophy`: philosophy, Appendix A (rows 36-37 in `.Dyadic`, apart: DyadicField).
+* `TTheory.Books.Background`: Book 0, each entry's verdict and label.
 
 Each book's counts are its `#labels` line, not copied here.
 -/
