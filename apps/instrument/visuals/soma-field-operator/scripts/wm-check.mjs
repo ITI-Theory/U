@@ -1,6 +1,6 @@
 // wm-check.mjs: the layout tree (layout-tree.js, ISS-143), the author's two examples of 28 Nov and the
 // window manager's moves. Usage: node scripts/wm-check.mjs. Exit 1 on a failure.
-import { parse, print, tiles, borders, add, remove, resize, viewUrl, LAYOUTS, VIEWS } from '../layout-tree.js';
+import { parse, print, tiles, borders, add, remove, resize, viewUrl, tileMessage, LAYOUTS, VIEWS } from '../layout-tree.js';
 
 let failed = 0;
 const ok = (cond, what) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${what}`); if (!cond) failed++; };
@@ -56,7 +56,7 @@ ok(bs.length === 2 && bs[0].split === 'v' && near(bs[0].at, 0.5) && bs[1].split 
   && bs[1].path.join() === '1', 'borders: the top/bottom one at 1/2, the row\'s at 1/2');
 
 // malformed strings say where
-for (const bad of ['v(cockpit,', 'v()', 'h(level,thought)x', 'v(level*0,thought)', 'V(level)']) {
+for (const bad of ['v(cockpit,', 'v()', 'h(level,thought)x', 'v(level*0,thought)', 'V(level)', 'h(level@,thought)']) {
   let msg = '';
   try { parse(bad); } catch (e) { msg = e.message; }
   ok(/^layout: .* at \d+/.test(msg), `malformed "${bad}": ${msg}`);
@@ -74,6 +74,16 @@ const [cockpit, , thought] = tiles(desk);
 ok(viewUrl(base, cockpit) === 'http://127.0.0.1:5173/index.html?screen=cockpit&tile=cockpit', viewUrl(base, cockpit));
 ok(viewUrl(base, thought).includes('link=mood&tile=thought#voyage=thought'), viewUrl(base, thought));
 ok(viewUrl(base, { id: 'app:ableton', view: 'app:ableton' }) === null, 'an outside app has no address');
+
+// a leaf on another device (view@device): kept in the tree and its tiles, carried by the relay as a message
+const dev = parse('h(level,thought@tablet1*2)');
+ok(print(dev) === 'h(level,thought@tablet1*2)', `a device leaf prints back: ${print(dev)}`);
+const [, onTablet] = tiles(dev);
+ok(onTablet.device === 'tablet1' && near(onTablet.w, 2 / 3), 'its tile names the device and keeps its share');
+const msg = tileMessage(onTablet);
+ok(msg?.type === 'tile' && msg.device === 'tablet1' && msg.hash.startsWith('voyage=thought') && msg.link === 'mood', `the relay message: ${JSON.stringify(msg)}`);
+ok(tileMessage(tiles(parse('level'))[0]) === null, 'a tile on this screen has no relay message');
+ok(print(parse(print(dev))) === print(dev), 'a device leaf round-trips');
 
 console.log(failed ? `wm check: ${failed} FAILED` : 'wm check: PASS');
 process.exit(failed ? 1 : 0);

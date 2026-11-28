@@ -9089,8 +9089,14 @@ becomes the tree drawn); (e) devices: a leaf on a tablet goes through the relay.
       window is moved, not opened twice; the invisible Windows borders compensated, so tiles meet edge to edge.
       Tested: a real window placed within a pixel of its tile on the 4K monitor; the bridge's dry plan; a foreign
       address 400, a foreign origin 403. The real desk with Ableton: author UAT `hw-tiles`.
-- [ ] Devices: a leaf on a tablet (through the relay); a tour step that switches the layout; the phone and tablet
-      layouts of ISS-132 as small trees.
+- [x] (29 Nov 00:xx, Copilot) Devices: a leaf on a tablet through the relay. A leaf `view@device`
+      (`h(level,thought@tablet1)`; best guess for the syntax, easy to change: `DEVICE` in layout-tree.js), a device
+      joining with `?device=<name>` (remembered; screens.js), the relay carrying a `tile` message (relay.py's TYPES
+      gain `tile`, and `poke`, which screens.js already answered but the relay refused), the tiles page showing the
+      tile as a placeholder with SEND AGAIN, AS WINDOWS and TILE MY DESKTOP leaving it to the relay. Tested end to end:
+      a real relay, the machine joined as tablet1, the tiles page sending, the tablet reopening on the thought with
+      `link=mood` and its relay kept (`npm run check:tiles`: 29 ok; `check:wm`: 39 ok). A real tablet: author UAT.
+- [ ] A tour step that switches the layout; the phone and tablet layouts of ISS-132 as small trees.
 - [ ] Linux adapter (i3, sway or Hyprland), for the Linux mini PC.
 - [ ] (author, 28 Nov 20:xx: "there is a panel manager or similar in neovim as well ... there is tiling inside a panel,
       as well as panels themselves") Tiling inside a tile: three levels (the desktop, a window's tiles, a tile's own

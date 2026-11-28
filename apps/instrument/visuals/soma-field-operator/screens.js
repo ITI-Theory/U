@@ -71,6 +71,32 @@ function sharedState(hash) {
 }
 
 // hooks: { applyShared(sharedQuery), setCameraMode(mode), setFx(value) }
+// A device (ISS-143): a tablet or second machine joins the relay with ?device=<name> (remembered); a layout tile
+// sent to that name (`thought@tablet1`) opens here, on this device's own origin, with the relay kept.
+const DEVICE_KEY = 'soma-device';
+export const device = (() => {
+  const q = new URLSearchParams(location.search).get('device');
+  if (q && /^[a-z0-9][a-z0-9-]{0,23}$/.test(q)) { try { localStorage.setItem(DEVICE_KEY, q); } catch { /* private mode */ } return q; }
+  try { return localStorage.getItem(DEVICE_KEY) || ''; } catch { return ''; }
+})();
+
+/** Open a tile sent through the relay: this machine's page, the tile's role, link and view. */
+export function tileAddress(href, m) {
+  const url = new URL('./index.html', href);
+  const here = new URL(href);
+  for (const k of ['relay', 'token', 'device']) if (here.searchParams.get(k)) url.searchParams.set(k, here.searchParams.get(k));
+  if (m.screen && m.screen !== 'level') url.searchParams.set('screen', m.screen);
+  if (m.link === 'mood') url.searchParams.set('link', 'mood');
+  if (/^[\w:-]{1,40}$/.test(m.tile ?? '')) url.searchParams.set('tile', m.tile);
+  url.hash = String(m.hash ?? '');
+  return url.toString();
+}
+
+function openTile(m) {
+  const next = tileAddress(location.href, m);
+  if (next !== location.href) location.assign(next);
+}
+
 export function createScreens(hooks) {
   const channel = 'BroadcastChannel' in globalThis ? new BroadcastChannel(CHANNEL) : null;
   let lastShared = sharedState(location.hash);
@@ -155,6 +181,8 @@ export function createScreens(hooks) {
     } else if (data.type === 'poke') {
       hooks.poke?.(Number(data.strength));
       flash();
+    } else if (data.type === 'tile' && device && data.device === device) {
+      openTile(data);
     }
   }
   // every window answers a poke visibly, whatever it shows (the engine room too): its edge flashes

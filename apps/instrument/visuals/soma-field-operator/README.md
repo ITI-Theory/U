@@ -162,6 +162,10 @@ renderers: the page itself (PANELS), AS WINDOWS (this browser's windows, placed 
 and TILE MY DESKTOP: MOTHER's bridge (`POST /wm`, `apps/instrument/mother/wm.py`) opens each view
 as a browser app window titled `USM · <tile>` and each outside app as itself, and places them all
 on this monitor with Win32 (no tiling manager to install; an open window is moved, not opened twice).
+A leaf may live on another device: `h(level,thought@tablet1)`. The tablet opens the Soma Machine once with
+`?device=tablet1&relay=<url>&token=<token>` (the relay: `python apps/instrument/mother/relay.py --lan`; the name is
+remembered); the tiles page shows that tile as a placeholder and sends it through the relay (a `tile` message), and the
+tablet opens the view with its role and link, keeping its relay. AS WINDOWS and TILE MY DESKTOP leave device tiles to it.
 Checks: `npm run check:wm` (the tree), `npm run check:tiles` (the page).
 
 ## LAYOUT: desktop, tablet, phone

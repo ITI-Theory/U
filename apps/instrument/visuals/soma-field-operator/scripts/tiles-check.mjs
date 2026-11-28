@@ -3,6 +3,7 @@
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
 import { fileURLToPath } from 'node:url';
+import { spawn } from 'node:child_process';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const server = await createServer({ root, server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
@@ -93,6 +94,33 @@ await app.goto(`${base}/index.html?screen=engine&tile=engine`);
 await app.waitForTimeout(8000);
 ok(await app.title() === 'USM · engine', `a tile's window title: ${await app.title()}`);
 ok(await app.getAttribute('.engine-room__tiles', 'href') === './tiles.html', 'the Engine Room links TILES');
+
+// a leaf on another device (ISS-143); the tablet starts on the human level, the thought voyage takes it off it
+// (the machine rewrites voyage= into its own state, as a local frame does): a real relay, a machine that joined as tablet1, and the tiles page sending
+const relayPort = 18766 + Math.floor(Math.random() * 500);
+const relayProc = spawn('python', [fileURLToPath(new URL('../../../mother/relay.py', import.meta.url)), '--port', String(relayPort)],
+  { env: { ...process.env, RELAY_TOKEN: 'tilecheck' }, stdio: 'ignore' });
+const relayUrl = `http://127.0.0.1:${relayPort}`;
+for (let k = 0; k < 40; k++) { try { if ((await fetch(`${relayUrl}/health`)).ok) break; } catch { /* starting */ } await new Promise(r => setTimeout(r, 250)); }
+await app.close();
+const tablet = await browser.newPage({ viewport: { width: 1024, height: 768 } });
+await tablet.addInitScript(() => sessionStorage.setItem('zusf-abstract-acknowledged', 'true'));
+await tablet.goto(`${base}/index.html?device=tablet1&relay=${encodeURIComponent(relayUrl)}&token=tilecheck`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+let listening = 0;
+for (let k = 0; k < 60 && !listening; k++) { await tablet.waitForTimeout(500); listening = (await (await fetch(`${relayUrl}/health`)).json()).listeners; }
+ok(listening > 0, `the tablet joined the relay (${listening} listening)`);
+await page.evaluate(r => localStorage.setItem('soma-relay', JSON.stringify(r)), { url: relayUrl, token: 'tilecheck' });
+await page.goto(`${base}/tiles.html?wm=${encodeURIComponent('h(level,thought@tablet1)')}`);
+await page.waitForTimeout(1500);
+const awayName = await page.locator('[data-tile="thought"] .wm-tile__away strong').textContent();
+ok(/ on TABLET1$/.test(awayName), `a device tile: a placeholder naming the device: ${awayName}`);
+ok(await page.locator('[data-tile="thought"] iframe').count() === 0, 'a device tile: no frame here');
+ok(/sent to tablet1 \([1-9]\d* listening\)/.test(await page.textContent('#wm-status')), `sent: ${await page.textContent('#wm-status')}`);
+await tablet.waitForURL(/tile=thought/, { timeout: 10000 }).catch(() => {});
+const there = new URL(tablet.url());
+ok(there.searchParams.get('tile') === 'thought' && there.searchParams.get('link') === 'mood' && !there.hash.includes('human-vertebrate'), `the tablet opened it: ${there.search}${there.hash.slice(0, 30)}`);
+ok(there.searchParams.get('relay') === relayUrl && there.searchParams.get('device') === 'tablet1', 'the tablet keeps its relay and its name');
+relayProc.kill();
 await browser.close();
 await server.close();
 console.log(failed ? `tiles check: ${failed} FAILED` : 'tiles check: PASS');

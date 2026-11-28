@@ -4,8 +4,9 @@
 // borders; SPLIT on a tile divides it; × closes it; ADD puts a view in the row beneath the main tile.
 // The tree is the page's address (?wm=...), so any layout is a link. The same tree opens AS WINDOWS
 // (this browser's windows, placed on this screen) or TILE MY DESKTOP (the bridge places real windows,
-// Ableton Live too: apps/instrument/mother/wm.py).
-import { VIEWS, LAYOUTS, parse, print, tiles, borders, add, remove, resize, viewUrl } from './layout-tree.js';
+// Ableton Live too: apps/instrument/mother/wm.py). A leaf `view@device` lives on another device (a tablet that
+// joined the relay with ?device=<name>): here it is a placeholder, and the relay carries it there.
+import { VIEWS, LAYOUTS, parse, print, tiles, borders, add, remove, resize, viewUrl, tileMessage } from './layout-tree.js';
 
 const STORE = 'usm-wm';
 const $ = sel => document.querySelector(sel);
@@ -13,6 +14,24 @@ const area = $('#wm-tiles');
 const treeInput = $('#wm-tree');
 const status = $('#wm-status');
 const say = text => { status.textContent = text; };
+const relay = () => { try { const r = JSON.parse(localStorage.getItem('soma-relay') || 'null'); return r?.url && r?.token ? r : null; } catch { return null; } };
+const sent = new Map(); // tile id -> the message last sent, so a drag does not resend
+
+/** Send a device's tile through the relay (the same relay the screens use). */
+async function sendTile(t, { force = false } = {}) {
+  const m = tileMessage(t);
+  const r = relay();
+  if (!m || !r) return null;
+  const key = JSON.stringify(m);
+  if (!force && sent.get(t.id) === key) return null;
+  sent.set(t.id, key);
+  try {
+    const response = await fetch(`${r.url}/send?token=${encodeURIComponent(r.token)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: key });
+    const body = await response.json();
+    return response.ok ? body.delivered : null;
+  } catch { sent.delete(t.id); return null; }
+}
+
 const bridge = () => { try { return (localStorage.getItem('mother-bridge-url') || 'http://127.0.0.1:8765').replace(/\/$/, ''); } catch { return 'http://127.0.0.1:8765'; } };
 
 function initialTree() {
@@ -52,8 +71,17 @@ function tileElement(t) {
     <button type="button" data-act="close" title="Close this tile">×</button></div></div>`;
   el.querySelector('span').textContent = `${v?.title ?? t.view.toUpperCase()} · ${t.id}`;
   const frame = el.querySelector('.wm-tile__frame');
-  const url = viewUrl(location.href, t);
-  if (url) {
+  const url = t.device ? null : viewUrl(location.href, t);
+  if (t.device) {
+    const away = document.createElement('div');
+    away.className = 'wm-tile__app wm-tile__away';
+    away.innerHTML = `<strong></strong><p></p><button type="button" data-act="send">SEND AGAIN</button>`;
+    away.querySelector('strong').textContent = `${v?.title ?? t.view.toUpperCase()} on ${t.device.toUpperCase()}`;
+    away.querySelector('p').textContent = relay()
+      ? `Sent through the relay to the device that joined as ${t.device} (open the Soma Machine there with ?device=${t.device}).`
+      : `No relay yet: set one in the Engine Room (python apps/instrument/mother/relay.py --lan), then open the Soma Machine on the device with ?device=${t.device}.`;
+    frame.append(away);
+  } else if (url) {
     const iframe = document.createElement('iframe');
     iframe.title = v.title;
     iframe.allow = 'fullscreen; autoplay; midi';
@@ -80,8 +108,10 @@ function render() {
   for (const [id, el] of frames) if (!ids.has(id)) { el.remove(); frames.delete(id); }
   for (const t of ts) {
     let el = frames.get(t.id);
-    if (el && el.dataset.view !== t.view) { el.remove(); el = null; }
-    if (!el) { el = tileElement(t); el.dataset.view = t.view; frames.set(t.id, el); area.append(el); }
+    const where = `${t.view}@${t.device ?? ''}`;
+    if (el && el.dataset.view !== where) { el.remove(); el = null; }
+    if (!el) { el = tileElement(t); el.dataset.view = where; frames.set(t.id, el); area.append(el); }
+    if (t.device) sendTile(t).then(n => { if (n != null) say(`${t.id} sent to ${t.device} (${n} listening).`); });
     el.dataset.path = t.path.join('.');
     Object.assign(el.style, { left: `${t.x * 100}%`, top: `${t.y * 100}%`, width: `${t.w * 100}%`, height: `${t.h * 100}%` });
   }
@@ -148,6 +178,10 @@ area.addEventListener('click', e => {
   const el = button.closest('.wm-tile');
   const path = el.dataset.path ? el.dataset.path.split('.').map(Number) : [];
   if (button.dataset.act === 'close') apply(remove(tree, path), `Closed ${el.dataset.tile}.`);
+  if (button.dataset.act === 'send') {
+    const t = tiles(tree).find(x => x.id === el.dataset.tile);
+    sendTile(t, { force: true }).then(n => say(n == null ? 'Not sent: no relay (the Engine Room sets one).' : `${t.id} sent to ${t.device} (${n} listening).`));
+  }
   if (button.dataset.act === 'split') {
     const view = $('#wm-view').value;
     apply(add(tree, view, { rule: 'split', target: path, aspect: area.clientWidth / Math.max(1, area.clientHeight) }), `Split ${el.dataset.tile}: ${view}.`);
@@ -187,6 +221,7 @@ $('#wm-windows').addEventListener('click', async () => {
   let opened = 0;
   const apps = [];
   for (const t of tiles(tree, box)) {
+    if (t.device) continue; // the relay carries it to its device
     const url = viewUrl(location.href, t);
     if (!url) { apps.push(VIEWS[t.view]?.title ?? t.view); continue; }
     const w = window.open(url, `usm-tile-${t.id}`,
@@ -202,7 +237,7 @@ $('#wm-desktop').addEventListener('click', async () => {
   const body = {
     // the monitor this page is on: the bridge takes the one nearest this point (physical pixels)
     point: { x: Math.round((screenX + outerWidth / 2) * dpr), y: Math.round((screenY + outerHeight / 2) * dpr) },
-    tiles: tiles(tree).map(t => ({ id: t.id, view: t.view, x: t.x, y: t.y, w: t.w, h: t.h,
+    tiles: tiles(tree).filter(t => !t.device).map(t => ({ id: t.id, view: t.view, x: t.x, y: t.y, w: t.w, h: t.h,
       url: viewUrl(location.href, t), app: VIEWS[t.view]?.app ?? null })),
   };
   say('The bridge is placing the windows…');

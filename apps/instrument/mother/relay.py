@@ -13,6 +13,7 @@ Usage:
   python relay.py            # this machine only (http://127.0.0.1:8766)
   python relay.py --lan      # tablets on the home network: prints the address and token
 Then, on each device, open the app with ?relay=http://<this machine>:8766&token=<token>
+(add &device=<name> to name it, so a layout's `view@<name>` tile is sent to it: ISS-143)
 (the app must be reachable too: npm run start -- --host). The Engine Room's RELAY panel
 sets the same and remembers it per browser.
 """
@@ -28,7 +29,8 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-TYPES = {"view", "hello", "step", "tour-end", "fx", "camera"}
+# poke: a poke reaches every screen (ISS-120); tile: a layout tile sent to a device (ISS-143)
+TYPES = {"view", "hello", "step", "tour-end", "fx", "camera", "poke", "tile"}
 MAX_BYTES = 8192
 TOKEN = os.environ.get("RELAY_TOKEN") or secrets.token_urlsafe(9)
 clients: list[queue.Queue] = []

@@ -4,6 +4,8 @@
 // weight. Written as a string, which is also the screen reference (?wm=...):
 //   v(cockpit,h(level,thought))        the outside view on top, the level and the thought beneath
 //   v(cockpit*2,h(level,app:ableton))  the same, the top twice as tall, Ableton beside the level
+//   h(level,thought@tablet1)           a leaf on another device: `view@device` (a tablet that joined the relay
+//                                      with ?device=tablet1): sent there, not placed here
 // Three renderers read the same tree: PANELS (tiles.html, frames in one page), WINDOWS (browser
 // windows placed on this screen) and TILING (the bridge places real windows, outside apps too).
 // Pure: no DOM, so the check runs it in Node (scripts/wm-check.mjs).
@@ -36,6 +38,7 @@ export const LAYOUTS = {
 };
 
 const NAME = /^[a-z0-9][a-z0-9:-]*/;
+const DEVICE = /^@([a-z0-9][a-z0-9-]{0,23})/;
 
 /** Parse a tree string. Throws on a malformed string, naming where. */
 export function parse(text) {
@@ -70,6 +73,8 @@ export function parse(text) {
       return { split, kids };
     }
     i += m[0].length;
+    const d = DEVICE.exec(s.slice(i));
+    if (d) { i += d[0].length; return { view: m[0], device: d[1] }; }
     return { view: m[0] };
   };
   const root = node();
@@ -82,7 +87,7 @@ const fmtW = w => (w === 1 || w === undefined ? '' : `*${+w.toFixed(3)}`);
 
 /** The string of a tree (the inverse of parse, weights rounded to three places). */
 export function print(node) {
-  if (node.view) return node.view;
+  if (node.view) return node.device ? `${node.view}@${node.device}` : node.view;
   return `${node.split}(${node.kids.map(k => print(k) + fmtW(k.w)).join(',')})`;
 }
 
@@ -95,7 +100,7 @@ export function tiles(root, box = { x: 0, y: 0, w: 1, h: 1 }) {
     if (node.view) {
       seen[node.view] = (seen[node.view] ?? 0) + 1;
       const id = seen[node.view] === 1 ? node.view : `${node.view}-${seen[node.view]}`;
-      out.push({ id, view: node.view, path, ...b });
+      out.push({ id, view: node.view, ...(node.device ? { device: node.device } : {}), path, ...b });
       return;
     }
     const total = node.kids.reduce((a, k) => a + (k.w ?? 1), 0);
@@ -212,4 +217,11 @@ export function viewUrl(base, tile) {
   url.searchParams.set('tile', tile.id);
   if (v.view) url.hash = v.view;
   return url.toString();
+}
+
+/** A device's view, as the relay carries it (`type: 'tile'`): the device builds the address on its own origin. */
+export function tileMessage(tile) {
+  const v = VIEWS[tile.view];
+  if (!v || v.app || !tile.device) return null;
+  return { type: 'tile', device: tile.device, tile: tile.id, screen: v.screen ?? 'level', link: v.link ?? 'shared', hash: v.view ?? '' };
 }
