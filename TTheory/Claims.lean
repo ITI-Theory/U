@@ -68,7 +68,7 @@ private def axiomsOf (e : Expr) : MetaM (Array Name) := do
       unless out.contains a do out := out.push a
   return out
 
-private partial def listElems (e : Expr) : MetaM (List Expr) := do
+partial def listElems (e : Expr) : MetaM (List Expr) := do
   let e ← whnf e
   match e.getAppFnArgs with
   | (``List.cons, #[_, h, t]) => return h :: (← listElems t)
@@ -100,7 +100,7 @@ private unsafe def evalStringUnsafe (e : Expr) : MetaM String :=
 /-- A string computed rather than written (a row's id with a suffix): evaluated, for display. -/
 @[implemented_by evalStringUnsafe] private opaque evalString (e : Expr) : MetaM String
 
-private def strField (field : Name) (c : Expr) : MetaM String := do
+def strField (field : Name) (c : Expr) : MetaM String := do
   let e := mkApp (mkConst field) c
   match ← whnf e with
   | .lit (.strVal s) => return s
@@ -108,7 +108,7 @@ private def strField (field : Name) (c : Expr) : MetaM String := do
 
 /-- A claim's state, computed from its witness or refutation: an index (0 kernel-verified,
     1 derived under assumptions, 2 frontier, 3 open, 4 refuted, 5 inconsistent) and the words. -/
-private def stateOf (c : Expr) : MetaM (Nat × String) := do
+def stateOf (c : Expr) : MetaM (Nat × String) := do
   let receipt := fun (ax : Array Name) => (ax.filter (fun a => !standardAxioms.contains a)).toList
   let ctx ← contextOf c
   let inCtx := if ctx.isEmpty then "" else s!" in {ctx}"

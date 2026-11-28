@@ -31,6 +31,8 @@ import TTheory.P24
 import TTheory.P25
 import TTheory.SH1
 import TTheory.P26
+import TTheory.Labels
+import TTheory.Books.Gateway
 
 /-!
 # [T]-Theory
@@ -110,4 +112,10 @@ line: `lake env lean TTheory/Census.lean`.
   the category error shown in the native form that replaces the design it describes.
 * `TTheory.P26`: Compose once, play live: the registry score's shape checked; T1 never fires,
   T2 not at 0.74, and the file is not the appendix (P8): refuted; the listener's experience open.
+
+**The books.** A book restates the papers: its claims chain to the chapters, and `#labels` holds
+the book's own evidence labels against the computed states (`TTheory.Labels`).
+
+* `TTheory.Books.Gateway`: The Green Propagator: its ledger, 15 of 20 labels agreeing, 3 understated,
+  1 unrecorded, 1 disagreeing (FieldAxioms.lean, which does not compile); P11 included whole.
 -/

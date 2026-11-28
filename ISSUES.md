@@ -7512,6 +7512,19 @@ and their verdicts change: that is the witness.
       differs from the appendix's table (P8) in safety (t = 0.7-0.9: 0.1, 0.2, 0.5 against 2, 4, 7), curiosity
       (0.8, 0.9), fear (0.8) and language (0.7: 0.05 against 1). Decide which is the score, and generate the
       other from it (ISS-141: the YAML from the model). Same family as P8's threshold items.
+- [ ] (28 Nov, found by the Lean model, TTheory/Books/Gateway.lean: the label check) The Gateway book's Evidence
+      Ledger against the model (#labels): 15 of 20 labels agree, 3 understated, 1 unrecorded, 1 disagrees.
+      (1) Disagrees: "FieldAxioms.lean functions as an axiom registry; results depending on it are
+      assumption-bound" (derived-under-assumptions). paper/FieldAxioms.lean is in no lean_lib, nothing imports
+      it, and it does not compile (38 errors: Inhabited/Nonempty for its opaque types; its header says "Lean
+      kernel: not invoked"). No result rests on it. Make it compile and build it, or say it is a list of claims
+      written in Lean syntax, not a registry. (2) Understated, could be kernel-verified: the Hopfield attractors
+      (P1 descent, P3), the fractions 7/11 and 3/11 as arithmetic (P21, P22), co-identification needing strict
+      criteria (P3's negative control). (3) Unrecorded: "no real sorry remains" (empirical-result): true for
+      TTheory (the census: 0 frontier), not yet recorded for paper/proofs. (4) Inherited: the book includes P11
+      whole, so P11's two refutations (eq. 1-2's sign, the catalogue's order) are the Gateway's too. (5) Reword,
+      not refuted: "reached the Awe basin with a peak probability around 0.41" omits that uniform chance is 0.25
+      (P2: 64 of 256 states); say "from 0.25 to 0.41" as P2 and P13 do.
 
 ## ISS-131: Writing up USC: what it did, how it works, how to use it — IN-PROGRESS
 {{Tags area.sherlock, area.papers, area.books}}
@@ -8459,6 +8472,11 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       TTheory/Census.lean, 78 s): 209 claims, 131 kernel-verified, 0 derived, 0 frontier, 41 open, 35 refuted,
       2 inconsistent (SwarmPropagator's axiom, cited by P12 and P19). With the two dial modules (which cannot
       share the environment: Physlib against OSforGFF), 211: 132 kernel-verified, 36 refuted.
+- [x] (28 Nov 14:05) The books begin. TTheory/Labels.lean: #labels, a document's evidence labels (an
+      inductive Label, not strings) against the computed states: agrees, understated, unrecorded, disagrees.
+      TTheory/Books/Gateway.lean: the gateway book, its 20 ledger rows chained to the paper chapters (P1, P2,
+      P3, P11, P20, P21, P22) and P11's claims (included whole): 15 agree, 3 understated, 1 unrecorded, 1
+      disagrees (ISS-130). A paper finding now reaches the book on the next build.
 - [x] Step 2, the scale: the whole NextKB taxonomy (103,321 genls; 333,488 isa; 26,154 disjointWith) generated in the
       A + C form, measured (build time, memory, coercion search); then P1 against it. disjointWith and individuals
       with several types still to design.
