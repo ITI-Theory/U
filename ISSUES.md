@@ -7988,6 +7988,12 @@ use this as a concrete use case".
      otherwise the SVG opens in the browser or the Soma Machine. The same export feeds the books' model column,
      the verification report and the README panel (ISS-141's documents): one export, many viewers. When: with
      those documents, after the books; the chat spans join it after the chat prototype.
+   - [x] (28 Nov 17:30) The export: TTheory/Export.lean (`make -C sherlock export`, 50 s) writes bld/usc/model.json:
+     763 claims (the named ones and those a list builds, a method row's, each id once, homed in its chapter), each
+     with its id, text, computed state, file and line, the claims it rests on and the programme's Lean its witness
+     names (file and line); and the 18 ledgers, each row's labels and verdict. lib/format/model.lua lays it out
+     (`.model-totals`, `.model-labels`, `.model-ledger`, `.model-refuted`): nothing typed. Next on it: the text
+     spans (the ledger row's and the sentence's line in the document), then the viewers (a)-(d).
 4. **Write: the steering window, in Neovim (the concrete case).** Today the author types to the coding agent in
    a VS Code window; spelling and logic slips go through as typed. In Neovim:
    - [ ] Compose in a buffer (usc-vim, `Me/chats/drafts/`), `spell` on (en_GB); `]s` and `z=` fix words.
@@ -8675,6 +8681,11 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       (P1-P26, SH1), the books (Gateway, Physics, the specialist volumes, Philosophy, Background), the course and the
       Atlas. Next: the documents from the model (ISS-136's export, the verification report, the README panel, the
       books' model column), then the chat prototype (ISS-126) and the core.
+- [x] (28 Nov 17:30) The verification report: sherlock/report/verification.md, laid out from the export by
+      lib/format/model.lua (`make -C sherlock verification` -> bld/usc/verification.md and .html): the papers'
+      states (the census's, 213 claims), every refuted and inconsistent claim in its own words, and every document's
+      labels by verdict (603 rows: 427 agree, 49 understated, 71 unrecorded, 49 unbacked, 7 contradicted). Where it
+      is published (a committed copy, the README's panel, SH1's next version) is the author's call.
 - [x] Step 2, the scale: the whole NextKB taxonomy (103,321 genls; 333,488 isa; 26,154 disjointWith) generated in the
       A + C form, measured (build time, memory, coercion search); then P1 against it. disjointWith and individuals
       with several types still to design.

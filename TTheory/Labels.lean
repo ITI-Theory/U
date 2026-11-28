@@ -39,7 +39,7 @@ inductive Label where
 open Lean Meta Elab Command
 
 /-- The verdict for one label: 0 agrees, 1 understated, 2 unrecorded, 3 unbacked, 4 contradicted. -/
-private def verdict (label : Name) (k : Nat) (inCtx : Bool) : Nat :=
+def verdict (label : Name) (k : Nat) (inCtx : Bool) : Nat :=
   if k ≥ 2 && k != 3 then 4 else
   match label with
   | ``Label.kernelVerified => if k == 0 && !inCtx then 0 else 3
@@ -49,10 +49,10 @@ private def verdict (label : Name) (k : Nat) (inCtx : Bool) : Nat :=
     if k == 0 && inCtx then 0 else if k == 3 then 2 else if k == 0 then 1 else 0
   | _ => if k == 3 then 0 else 1
 
-private def verdictWords : Nat → String
+def verdictWords : Nat → String
   | 0 => "agrees" | 1 => "understated" | 2 => "unrecorded" | 3 => "UNBACKED" | _ => "CONTRADICTED"
 
-private def labelWords : Name → String
+def labelWords : Name → String
   | ``Label.kernelVerified => "kernel-verified"
   | ``Label.derivedUnderAssumptions => "derived-under-assumptions"
   | ``Label.simulated => "simulated"

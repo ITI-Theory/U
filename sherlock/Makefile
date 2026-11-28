@@ -16,7 +16,7 @@ NEXTKB_URL := https://www.qrg.northwestern.edu/nextkb/nextkb_files_20190107.zip
 NEXTKB_ZIP := $(RAW)/nextkb_files_20190107.zip
 NEXTKB_SHA := 5489856b64c9db1c69965ecb6a9a82382ddffd3fdf76c571b8bbde97405d7b79
 
-.PHONY: usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
+.PHONY: export verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
 
 help:
 	$(info Sherlock (ISS-055), outputs in bld/sherlock/)
@@ -60,6 +60,8 @@ help:
 	$(info   clinical    sentences claiming a clinical effect with no hedge or evidence label (bld/sherlock/clinical.md; seconds))
 	$(info   readings    sentences read as OpenCyc facts through NextKB's FrameNet translations, checked (bld/sherlock/readings.md; ISS-088))
 	$(info   skyline     OpenCyc's facts per microtheory for the city's horizon (bld/sherlock/skyline.json; after lean-gen, seconds))
+	$(info   export      the [T]-Theory model as JSON: every claim's state, every ledger's verdicts (bld/usc/model.json; ISS-136))
+	$(info   verification the verification report from the export (bld/usc/verification.md and .html; ISS-141))
 	$(info   all         fetch lean-gen rules-gen lean affidavits)
 	@:
 
@@ -197,6 +199,18 @@ fishing: backtests
 # USC's one command for every editor (ISS-132): compiler-style findings in bld/sherlock/usc.txt.
 usc:
 	$(PYTHON) usc.py check
+
+# The [T]-Theory model as JSON (ISS-136): every claim's computed state and every ledger's verdicts, for
+# every viewer. After `lake build TTheory` (module by module after a change to Claims or Labels).
+export:
+	cd .. && LEAN_NUM_THREADS=2 lake env lean TTheory/Export.lean
+
+# The verification report (ISS-141): laid out from the export by lib/format/model.lua, nothing typed.
+verification: export
+	cd .. && pandoc sherlock/report/verification.md --lua-filter=lib/format/model.lua -t gfm -s \
+	  -o bld/usc/verification.md
+	cd .. && pandoc sherlock/report/verification.md --lua-filter=lib/format/model.lua -s \
+	  -o bld/usc/verification.html
 
 # U's issues as a Lean model (ISS-126): generated from ISSUES.md into bld/, checked by IssueQueries.
 issues:
