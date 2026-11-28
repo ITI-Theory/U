@@ -6,20 +6,25 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (28 Nov 2026, morning; updated 07:00)
+## Now (28 Nov 2026, updated 17:00)
 
 Three layers: USF (the theory: papers and books), USM (the Soma Machine, the theory made visible) and
 USC (the Universal Semantic Compiler: Sherlock plus the meta-theory compiler). The author's order:
 **USC first, USF points, then USM correctness**; Neovim in USM later (ISS-129). Every layer has a Lean
 model and a make target in `sherlock/`; how to use them is `docs/SHERLOCK.md`, "USC: the working record".
 
-- **[T]-Theory as a Lean model (ISS-141, overnight 27-28 Nov).** Every paper has a chapter (P1-P26, SH1;
-  `TTheory.lean`). `lake env lean TTheory/Census.lean`: 209 claims, 131 kernel-verified, 41 open, 35 refuted,
-  2 inconsistent (SwarmPropagator's `greens_achieves_minimum_energy` proves False). Each refutation is an
-  ISS-130 box ("found by the Lean model"). OpenCyc native: the generator now writes genlMt links as instance
-  fields (`extends` never finished at UniversalVocabularyMt's scale) and file names unique ignoring case.
-  All of OpenCyc builds natively (28 Nov 13:45): 681 microtheories, import in 19 s, facts and inheritance
-  resolved by instance search.
+- **[T]-Theory as a Lean model (ISS-141).** Every publication is modelled (`TTheory.lean`): the papers
+  (P1-P26, SH1), the books (`TTheory/Books/`: Gateway, Physics, the specialist volumes, Philosophy,
+  Background), the course (`TTheory.Course`) and the Field Atlas (`TTheory.Atlas`). A book's labels are
+  checked against the computed states by `#labels` (agree, understated, unrecorded, UNBACKED,
+  CONTRADICTED); each module's line is its counts. `lake env lean TTheory/Census.lean`: 213 claims, 134
+  kernel-verified, 42 open, 35 refuted, 2 inconsistent (SwarmPropagator's axiom proves False). P1's words are
+  anchored in native OpenCyc (`TTheory/P1/Cyc.lean`, kernel-verified in UniversalVocabularyMt). Modules that
+  cannot share the environment stand apart (`.Dial`, `.Scales`: Physlib; `.Dyadic`: DyadicField's root J).
+  Findings: ISS-130 ("found by the Lean model"). Next: the documents from the model (ISS-136's export, the
+  verification report, the README panel, the books' model column), the chat prototype (ISS-126: this chat
+  first), the core (one dial, one W8, one field equation, the body-neural tensor), the visualisation
+  contract, then USM's refactor under USC (ISS-127: every choice an option with a screen reference).
 - **USC (ISS-126).** The chats (349, 6507 prompts, each with an affidavit), ISSUES.md (131 issues, 820
   boxes), the `{{usc:...}}` tags (120, classes IDEA, LOOSE_END, DECISION, QUESTION, written where the
   thing was said, kept across re-exports) and the linker. `python sherlock/chats.py ideas` writes
