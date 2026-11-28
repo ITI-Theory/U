@@ -6,25 +6,29 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (28 Nov 2026, updated 17:00)
+## Now (28 Nov 2026, updated 19:40)
 
 Three layers: USF (the theory: papers and books), USM (the Soma Machine, the theory made visible) and
 USC (the Universal Semantic Compiler: Sherlock plus the meta-theory compiler). The author's order:
 **USC first, USF points, then USM correctness**; Neovim in USM later (ISS-129). Every layer has a Lean
 model and a make target in `sherlock/`; how to use them is `docs/SHERLOCK.md`, "USC: the working record".
 
-- **[T]-Theory as a Lean model (ISS-141).** Every publication is modelled (`TTheory.lean`): the papers
-  (P1-P26, SH1), the books (`TTheory/Books/`: Gateway, Physics, the specialist volumes, Philosophy,
-  Background), the course (`TTheory.Course`) and the Field Atlas (`TTheory.Atlas`). A book's labels are
-  checked against the computed states by `#labels` (agree, understated, unrecorded, UNBACKED,
-  CONTRADICTED); each module's line is its counts. `lake env lean TTheory/Census.lean`: 213 claims, 134
-  kernel-verified, 42 open, 35 refuted, 2 inconsistent (SwarmPropagator's axiom proves False). P1's words are
-  anchored in native OpenCyc (`TTheory/P1/Cyc.lean`, kernel-verified in UniversalVocabularyMt). Modules that
-  cannot share the environment stand apart (`.Dial`, `.Scales`: Physlib; `.Dyadic`: DyadicField's root J).
-  Findings: ISS-130 ("found by the Lean model"). Next: the documents from the model (ISS-136's export, the
-  verification report, the README panel, the books' model column), the chat prototype (ISS-126: this chat
-  first), the core (one dial, one W8, one field equation, the body-neural tensor), the visualisation
-  contract, then USM's refactor under USC (ISS-127: every choice an option with a screen reference).
+- **[T]-Theory as a Lean model (ISS-141).** Every publication is modelled (`TTheory.lean`): the papers, the books
+  (`TTheory/Books/`), the course (`TTheory.Course`), the Field Atlas (`TTheory.Atlas`), and the core
+  (`TTheory.Core`: the dial, W8, the field equation's two readings, the body-neural tensor, the emotion
+  language, each once). `#labels` checks a document's labels against the computed states; the census
+  (`lake env lean TTheory/Census.lean`) is the papers'. Build module by module after a change to Claims or
+  Labels (in parallel Lean crashes). Findings: ISS-130.
+- **USC's outputs from the model.** `make -C sherlock export` (bld/usc/model.json: every claim's state, place,
+  what it rests on, the programme's Lean it names; every ledger's verdicts), `spans` (where each row is
+  written), `graph` (SVG: what rests on a refuted claim; each ledger), `verification` (docs/VERIFICATION.md,
+  linked from README's "Sherlocked"), `contract` (the core's concepts against the Soma Machine: shown, missing,
+  unbacked). Each book, the course (appendix G) and the Atlas (back matter) lay out their ledger against the
+  model at build time (lib/format/model.lua). usc.nvim: `:UscModel`, `:UscLean`, `:UscBack`.
+- **The chats, native (ISS-126).** `python sherlock/chats.py claims` then `lake env lean
+  sherlock/ChatCoverage.lean`: every thread's route decided against the issues model and git (428 threads,
+  245 covered, 183 untriaged: the author's to route). Next: the VS Code and HTML viewers (ISS-136), the Atlas's
+  plates in the contract, the chapters pointing to the core, then USM's refactor under USC (ISS-127).
 - **USC (ISS-126).** The chats (349, 6507 prompts, each with an affidavit), ISSUES.md (131 issues, 820
   boxes), the `{{usc:...}}` tags (120, classes IDEA, LOOSE_END, DECISION, QUESTION, written where the
   thing was said, kept across re-exports) and the linker. `python sherlock/chats.py ideas` writes
