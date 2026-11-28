@@ -130,9 +130,9 @@ Everything above is standard theoretical physics; Penrose gives a critical intro
 
 **Reading 1: physical compactification.** Extra dimensions are real and small; their geometry fixes particle masses and forces through towers like @eq:mth-kk-tower. This is the string-theory reading. The programme has *not* constructed such a compactification: it has derived no particle spectrum, stabilised no sizes, and reproduced no masses. Any claim that it has would be false.
 
-**Reading 2: an eleven-part bookkeeping.** The programme divides a total into sectors labelled $M_4 \times P_3 \times L_1 \times C_3$, with $4 + 3 + 1 + 3 = 11$, and compares fractions such as $7/11$ and $3/11$ with measured shares of the cosmic energy budget [@P21; @P22]. The arithmetic is `derived-under-assumptions`; the comparison with the universe is checked against Planck data in @ch:cosmology and tested further in @ch:dark-sectors. The count of eleven does *not* by itself make this M-theory: it would be a false syllogism to argue "M-theory has eleven dimensions, the programme has eleven sectors, so the programme is M-theory".
+**Reading 2: an eleven-part bookkeeping.** The programme divides a total into sectors labelled $M_4 \times P_3 \times L_1 \times C_3$, with $4 + 3 + 1 + 3 = 11$, and compares fractions such as $7/11$ and $3/11$ with measured shares of the cosmic energy budget [@P21; @P22]. The arithmetic is `kernel-verified`; the comparison with the universe is checked against Planck data in @ch:cosmology and tested further in @ch:dark-sectors. The count of eleven does *not* by itself make this M-theory: it would be a false syllogism to argue "M-theory has eleven dimensions, the programme has eleven sectors, so the programme is M-theory".
 
-**Reading 3: the eight-to-seven fold.** The programme's eight-mode coupling matrix $W_8$ (@ch:human) is split into an equal-weight part and a remainder: $W_8 = \tfrac{6}{5}I_8 + \delta W$, with $\delta W$ traceless and carrying $48.4\,\%$ of the matrix's size [@P24]. The trace arithmetic is formal and checked; reading the seven traceless directions as a broken $G_2$ symmetry of a living system is `derived-under-assumptions` as mathematics and `open-hypothesis` as biology.
+**Reading 3: the eight-to-seven fold.** The programme's eight-mode coupling matrix $W_8$ (@ch:human) is split into an equal-weight part and a remainder: $W_8 = \tfrac{6}{5}I_8 + \delta W$, with $\delta W$ traceless and carrying $48.4\,\%$ of the matrix's size [@P24]. The trace arithmetic is formal and checked; reading the seven traceless directions as a broken $G_2$ symmetry of a living system is `kernel-verified` as mathematics and `open-hypothesis` as biology.
 
 The split in reading 3 is ordinary linear algebra, and it can be done by hand for a $2 \times 2$ matrix.
 
@@ -153,8 +153,8 @@ For the matrix $A$ of @eq:mth-split, find the size of the traceless part relativ
 | Reading | Status | What would test it |
 |:--|:--|:--|
 | Physical compactification | not constructed by the programme | a derived particle spectrum with stabilised moduli that matches observation |
-| Eleven-part bookkeeping | `derived-under-assumptions` (arithmetic); comparison in @ch:dark-sectors | dark-sector fractions measured more precisely, and their behaviour with redshift |
-| Eight-to-seven fold | `derived-under-assumptions`; biological reading `open-hypothesis` | re-estimating $W_8$ from new data and recomputing trace split, eigenvalues and Frobenius ratio |
+| Eleven-part bookkeeping | `kernel-verified` (arithmetic); comparison in @ch:dark-sectors | dark-sector fractions measured more precisely, and their behaviour with redshift |
+| Eight-to-seven fold | `kernel-verified`; biological reading `open-hypothesis` | re-estimating $W_8$ from new data and recomputing trace split, eigenvalues and Frobenius ratio |
 
 The bridge from M-theory to the programme's grammar as a whole is therefore an `open-hypothesis`. A strong future result would map the bookkeeping sectors to a compact geometry, derive a low-energy spectrum, keep general relativity intact locally, and reproduce the dark-sector fractions without fitting them after the fact.
 

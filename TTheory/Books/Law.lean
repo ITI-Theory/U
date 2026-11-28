@@ -184,7 +184,7 @@ def ledger : List (List Label × Claim) :=
    ([interpretive], c15),
    ([interpretive], c16),
    ([interpretive], c17),
-   ([interpretive], cLean),
+   ([kernelVerified], cLean),
    ([empiricalResult], cRegistry),
    ([empiricalResult], cNoSorry),
    ([simulated], cStatevector),

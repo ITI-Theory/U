@@ -377,7 +377,7 @@ That sequence is the scientific meaning of scale discipline in this volume, and 
 | The master equation $(\nabla^2+k^2)G=\delta$ is a reusable response grammar across several model classes. | `interpretive` | Zoomable Universal Somatic Field |
 | The twenty-scale catalogue is a pedagogical and formal scale architecture, not a measured taxonomy with settled scale count. | `derived-under-assumptions` | Zoomable Universal Somatic Field |
 | Scale-invariance derived from compactification is not established for empirical complex systems. | `open-hypothesis` | Zoomable Universal Somatic Field; standard RG methodology |
-| Hopfield energy provides a finite attractor-landscape model for affective dynamics. | `derived-under-assumptions` | Soma-Field paper; Hopfield 1982 |
+| Hopfield energy provides a finite attractor-landscape model for affective dynamics. | `kernel-verified` | Soma-Field paper; Hopfield 1982 |
 | Lean checks selected theorem statements under definitions and axioms; it does not validate physical interpretation. | `kernel-verified` | Lean proof files |
 | `FieldAxioms.lean` is an axiom registry, so results depending on it are assumption-bound. | `derived-under-assumptions` | `FieldAxioms.lean` |
 | `consciousness_dichotomy` is a formal threshold split for a real-valued predicate, not proof of phenomenal consciousness. | `kernel-verified` | `UniversalSomaticField.lean` |

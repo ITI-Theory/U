@@ -21,7 +21,7 @@
     dyadicEnergy     — Hopfield energy of the combined system
     dyadicPropagatorMatrix — (λ·I₁₆ − W_AB), W_AB = block [W8, J; Jᵀ, W8]
 
-  Status: STUB — definitions present, theorems marked sorry.
+  Status: definitions and theorems, no `sorry` (the last ones closed in October 2026).
   This file is the foundation for the SQ (social intelligence quotient)
   row in the IQ/EQ/AQ/SQ table of soma-field-patient-pov.md.
 -/

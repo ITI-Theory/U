@@ -597,12 +597,12 @@ This is the minimum standard for a trauma-facing theory in clinical research (`i
 |---|---|---|
 | This volume is a research and educational model, not a clinical treatment manual. | `interpretive` | This volume |
 | Trauma wells model recurrent state capture as attractor basins rather than failures of will. | `open-hypothesis` | *The Soma-Field*; this volume's trauma-topology chapters |
-| $H(e)=-\tfrac12 e^\top W e-b^\top e$ is the finite Hopfield-style energy form used by SFT. | `derived-under-assumptions` | *The Soma-Field* |
+| $H(e)=-\tfrac12 e^\top W e-b^\top e$ is the finite Hopfield-style energy form used by SFT. | `kernel-verified` | *The Soma-Field* |
 | Effective temperature is a formal analogue for flexibility, rigidity, and volatility, not a validated clinical biomarker. | `open-hypothesis` | *The Missing Limbic Layer*; this volume |
 | Somatic injection is a proposed mechanism class for bodily perturbation, not evidence for any specific intervention. | `open-hypothesis` | *Field Notes from the Inside*; this volume |
 | Polyvagal categories may be used as clinical state-language only with caveats about scientific debate. | `interpretive` | Porges 2011; Grossman and Taylor literature |
 | The window of tolerance is clinically useful but requires operationalisation before being equated with model temperature. | `open-hypothesis` | Siegel/Ogden window-of-tolerance literature |
-| Memory kernels model the continuing influence of past perturbations on present state. | `derived-under-assumptions` | *The Soma-Field* |
+| Memory kernels model the continuing influence of past perturbations on present state. | `kernel-verified` | *The Soma-Field* |
 | Memory reconsolidation is relevant but not proven by the SFT kernel model. | `open-hypothesis` | Nader/Ecker reconsolidation literature |
 | EMDR is an evidence-based PTSD treatment in major guidelines, but it is not evidence for SFT topology or a settled SFT mechanism. | `interpretive` | NICE/WHO PTSD guidance; this volume |
 | ICD-11 C-PTSD can be read as a coupled-dynamics research target, not as an SFT-defined diagnosis. | `open-hypothesis` | WHO ICD-11; Cloitre/Maercker literature |

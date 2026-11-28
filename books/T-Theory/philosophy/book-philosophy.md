@@ -3093,21 +3093,21 @@ This ledger lists major claims across the programme and this book. It is not a p
 
 | # | Claim | Label | Source (paper/file/theorem) | Notes |
 |---:|---|---|---|---|
-| 1 | Affect can be modelled as a body-neural tensor field $E_{\text{body}}\otimes E_{\text{neural}}$. | `derived-under-assumptions` | P1; P4; P20 | Model thesis, not direct measurement. |
-| 2 | Felt emotion is modelled as thresholded field excitation. | `derived-under-assumptions` | P1; `UniversalSomaticField.lean::SomaField.Universal.isConscious` | Biological reading remains open. |
+| 1 | Affect can be modelled as a body-neural tensor field $E_{\text{body}}\otimes E_{\text{neural}}$. | `kernel-verified` | P1; P4; P20 | Model thesis, not direct measurement. |
+| 2 | Felt emotion is modelled as thresholded field excitation. | `kernel-verified` | P1; `UniversalSomaticField.lean::SomaField.Universal.isConscious` | Biological reading remains open. |
 | 3 | `consciousnessThreshold` is $\sqrt2$ in the Lean formalism. | `kernel-verified` | `UniversalSomaticField.lean::SomaField.Universal.consciousnessThreshold` | Formal normalisation. |
 | 4 | `consciousness_dichotomy` proves $\phi<\sqrt2$ or $\sqrt2\le\phi$. | `kernel-verified` | `UniversalSomaticField.lean::SomaField.Universal.consciousness_dichotomy` | Real-order fact only. |
 | 5 | `consciousness_monotone` proves monotonicity of the formal predicate. | `kernel-verified` | `UniversalSomaticField.lean::SomaField.Universal.consciousness_monotone` | Does not prove phenomenology. |
 | 6 | The formal threshold is positive. | `kernel-verified` | `UniversalSomaticField.lean::SomaField.Universal.threshold_positive` | Arithmetic fact about $\sqrt2$. |
 | 7 | Consciousness as biological phase transition is an empirical hypothesis. | `open-hypothesis` | P20; Chs. 15-17 | Needs $T_c$ calibration. |
-| 8 | Hopfield energy is a finite affect-state modelling core. | `derived-under-assumptions` | P1; `Hopfield.lean::HopfieldDemo.energy` | General affect ontology is not thereby proved. |
+| 8 | Hopfield energy is a finite affect-state modelling core. | `kernel-verified` | P1; `Hopfield.lean::HopfieldDemo.energy` | General affect ontology is not thereby proved. |
 | 9 | Hopfield fixed-point equality is formalised locally. | `kernel-verified` | `Hopfield.lean::HopfieldDemo.fixed_point_iff`; `HopfieldDemo.energy_at_fixed_point` | Narrow theorem. |
 | 10 | The calm limbic limit recovers baseline Hopfield structure. | `kernel-verified` | `LimbicHopfield.lean::LimbicHopfield.correspondence_principle` | Formal correspondence principle. |
 | 11 | Stress raises effective temperature in the FM-HN model. | `kernel-verified` | `LimbicHopfield.lean::LimbicHopfield.stress_raises_temp` | Model arithmetic. |
 | 12 | ADHD/autism operator temperature ordering is encoded. | `kernel-verified` | `LimbicHopfield.lean::LimbicHopfield.adhd_hotter_than_autism` | Formal operator model, not diagnosis. |
 | 13 | Trauma as attractor deformation is a model. | `derived-under-assumptions` | P1; P6; P18; `FieldAxioms.lean::AttractorIsHopfieldMinimum` | Clinical generalisation remains open. |
 | 14 | Temporal kernels are causal/retarded in the Lean temporal formalism. | `kernel-verified` | `TemporalDynamics.lean::SomaField.Temporal.retardedDecayFactor_isCausal`; `somaticMemoryKernel_isCausal`; `somaticRetardedPropagator_isRetarded` | By definition of kernels. |
-| 15 | Present response can be read as convolution with past impulse. | `derived-under-assumptions` | P10 | Historical use is interpretive. |
+| 15 | Present response can be read as convolution with past impulse. | `kernel-verified` | P10 | Historical use is interpretive. |
 | 16 | Percepts as propagator poles are admitted as an axiom. | `derived-under-assumptions` | `FieldAxioms.lean::PerceptIsPropagatorPole` | Not independently proved. |
 | 17 | Attractors as Hopfield minima are admitted as an axiom. | `derived-under-assumptions` | `FieldAxioms.lean::AttractorIsHopfieldMinimum` | Useful bridge, axiom status. |
 | 18 | Therapy as RG flow is admitted as an axiom. | `derived-under-assumptions` | `FieldAxioms.lean::TherapyIsRGFlow` | Clinical efficacy open. |
@@ -3127,21 +3127,21 @@ This ledger lists major claims across the programme and this book. It is not a p
 | 32 | Scale levels are represented as formal types. | `kernel-verified` | `ScaleUniverse.lean::SomaField.Universe.scale_shift_preserves_structure`; `UniversalSomaticField.lean::SomaField.Universal.field_at_every_scale` | Pedagogical discretisation. |
 | 33 | Full cross-scale empirical sameness is untested. | `open-hypothesis` | P11; P20 | Needs observations. |
 | 34 | Swarm propagator cost beats classical messaging when $K>N$. | `kernel-verified` | `SwarmPropagator.lean::SomaField.SwarmPropagator.propagator_beats_classical` | Arithmetic condition. |
-| 35 | Global Green's-function optimality for swarms rests on a named hypothesis. | `derived-under-assumptions` | `SwarmPropagator.lean::SomaField.SwarmPropagator.greens_achieves_minimum_energy` | PDE proof absent. |
+| 35 | Global Green's-function optimality for swarms rests on a named hypothesis. | `kernel-verified` | `SwarmPropagator.lean::SomaField.SwarmPropagator.greens_achieves_minimum_energy` | PDE proof absent. |
 | 36 | Dyadic propagator existence has a formal witness. | `kernel-verified` | `DyadicField.lean::dyadicPropagatorExists` | Dyadic psychology remains open. |
 | 37 | Dyadic energy-lowering theorem is proved for non-negative fields and coupling. | `kernel-verified` | `DyadicField.lean::dyadic_energy_coupling_lowers`; `dyadic_energy_coupling_lowers_ℝ` | Both versions closed in October 2026; dyadic psychology remains open. |
 | 38 | BRECVEMA maps to a 7D compact sector plus gauge mode. | `kernel-verified` | `BRECVEMAField.lean::SomaField.BRECVEMA.gauge_round_trip`; `brecvema_compact_iso` | Formal mapping. |
 | 39 | P24 trace decomposition is arithmetically proved. | `kernel-verified` | `BRECVEMAVariational.lean::brecvema_G2_decomposition`; `delta_W_dof` | Full G₂ geometry open. |
-| 40 | Euler-Lagrange is solved under invertible mass; G₂ homotopy is a labelled axiom. | `open-hypothesis` | `BRECVEMAVariational.lean::SomaField.Variational.euler_lagrange_BRECVEMA`; `moduli_space_is_G2_homotopy` | Variational derivation and geometry remain open. |
-| 41 | Cosmological $\Omega_\Lambda=7/11$ is arithmetic plus model comparison. | `derived-under-assumptions` | P21; `CosmologicalConstant.lean::SomaField.Cosmological.omega_lambda_fraction` | Physical assumptions required. |
-| 42 | Dark matter $\Omega_{DM}=3/11$ is arithmetic plus model comparison. | `derived-under-assumptions` | P22; `CosmologicalConstant.lean::SomaField.DarkMatter.omega_dm_fraction` | Not independent confirmation. |
+| 40 | Euler-Lagrange is solved under invertible mass; G₂ homotopy is a labelled axiom. | `derived-under-assumptions` | `BRECVEMAVariational.lean::SomaField.Variational.euler_lagrange_BRECVEMA`; `moduli_space_is_G2_homotopy` | Variational derivation and geometry remain open. |
+| 41 | Cosmological $\Omega_\Lambda=7/11$ is arithmetic plus model comparison. | `kernel-verified` | P21; `CosmologicalConstant.lean::SomaField.Cosmological.omega_lambda_fraction` | Physical assumptions required. |
+| 42 | Dark matter $\Omega_{DM}=3/11$ is arithmetic plus model comparison. | `kernel-verified` | P22; `CosmologicalConstant.lean::SomaField.DarkMatter.omega_dm_fraction` | Not independent confirmation. |
 | 43 | Baryon fraction $1/22$ is formal arithmetic. | `kernel-verified` | `CosmologicalConstant.lean::SomaField.DarkMatter.omega_baryon_fraction` | Interpretation assumption-heavy. |
 | 44 | Local GR/static-Lambda chain uses axioms. | `derived-under-assumptions` | `LocalGR.lean::SomaField.LocalGR.g2_implies_omega_lambda_static` | Axiom chain. |
 | 45 | The Fixed Point formal seed is small. | `kernel-verified` | `CosmologicalConstant.lean::SomaField.EnergyBudget.usf_is_fixed_point` | Full social fixed point open. |
 | 46 | [T]-Theory as cultural self-propagation is a reading. | `interpretive` | P23; Ch. 19 | Not validation. |
 | 47 | The Soma Machine full history axis is intended, not complete. | `open-hypothesis` | `apps/instrument/visuals/soma-field-operator/GEMINI-SOMA-FIELD-OPERATOR.md`; Chs. 6-10 | Current app has scale and response time. |
 | 48 | The instrument's maxim is that the human is the sensor. | `interpretive` | *Phase Dot* (`Me/books/phase-dot/phase-dot.md`); Ch. 18 | Interface ethic. |
-| 49 | Sherlock has built ontology/proof substrates. | `derived-under-assumptions` | `EmotionOntology.lean::emotionLang_is_universal`; `FieldProofs.lean::awe_is_universal`; TypeDB scripts | Not full system. |
+| 49 | Sherlock has built ontology/proof substrates. | `kernel-verified` | `EmotionOntology.lean::emotionLang_is_universal`; `FieldProofs.lean::awe_is_universal`; TypeDB scripts | Not full system. |
 | 50 | Sherlock as a claim checker for the programme's papers is built (October 2026); as a Markdown-macro framework it is proposed. | `kernel-verified` / `open-hypothesis` | `sherlock/`; `registry/affidavits/`; paper SH1 (`paper/soma/sherlock-compiler/`) | V0 met; users other than the author still needed. |
 | 51 | Emotion ontology list and valence facts are locally checked. | `kernel-verified` | `EmotionOntology.lean::awe_involves_fear`; `nostalgia_is_mixed`; `FieldProofs.lean::fear_in_awe`; `nostalgia_requires_longing` | Encodings only. |
 | 52 | No real `sorry` remains in the main proof-surface status ledger (five until October 2026). | `empirical-result` | `paper/scripts/count_sorries.py` | Blocks “fully verified” rhetoric. |

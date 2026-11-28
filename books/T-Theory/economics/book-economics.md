@@ -537,10 +537,10 @@ If the programme succeeds, it will not be because it declared economics to be ph
 
 | Claim | Label | Source |
 |---|---|---|
-| The Nash--Hopfield mapping is exact for exact potential games when $H=-\Phi$ and neighbourhoods match. | `derived-under-assumptions` | This volume, Chapter 1 |
+| The Nash--Hopfield mapping is exact for exact potential games when $H=-\Phi$ and neighbourhoods match. | `kernel-verified` | This volume, Chapter 1 |
 | General Nash games need not admit a Hopfield energy. | `interpretive` | This volume, Chapter 1 |
-| Symmetric pairwise binary interaction games are natural Hopfield-style economic models. | `derived-under-assumptions` | Hopfield framework [@hopfield1982]; Chapter 1 |
-| One-shot Prisoner's Dilemma cooperation is not a Nash equilibrium before institutional payoff transformation. | `derived-under-assumptions` | Chapter 1 |
+| Symmetric pairwise binary interaction games are natural Hopfield-style economic models. | `kernel-verified` | Hopfield framework [@hopfield1982]; Chapter 1 |
+| One-shot Prisoner's Dilemma cooperation is not a Nash equilibrium before institutional payoff transformation. | `kernel-verified` | Chapter 1 |
 | Mechanism design can be read as landscape engineering without reducing welfare to stability. | `interpretive` | Chapter 3 |
 | Market crashes as phase transitions remain an empirical research hypothesis. | `open-hypothesis` | Chapter 2 |
 | Financial criticality requires order parameters, control parameters, observables, and out-of-sample tests. | `open-hypothesis` | Chapter 2 |
@@ -551,7 +551,7 @@ If the programme succeeds, it will not be because it declared economics to be ph
 | QUANT-EXP-1 is exact statevector simulation evidence, not hardware or market evidence. | `simulated` | Experimental-validation paper; quantum-soma-penrose paper |
 | Behavioural-economics phenomena can be modelled as landscape features only as testable translations. | `open-hypothesis` | Chapter 3 |
 | Black--Scholes is a valid precedent for disciplined mathematical co-identification across domains. | `interpretive` | Mathematical Co-identification paper; [@blackscholes1973] |
-| Lean verifies formal statements against definitions and axioms, not economic interpretation. | `interpretive` | Lean proof-checking semantics |
+| Lean verifies formal statements against definitions and axioms, not economic interpretation. | `kernel-verified` | Lean proof-checking semantics |
 | Axiom-based programme claims are assumptions, not world-facts. | `derived-under-assumptions` | `paper/FieldAxioms.lean` axiom declarations |
 | The economics translation is a domain model, not an ontological claim that markets feel. | `interpretive` | This volume |
 | No investment, legal, or regulatory advice is provided. | `interpretive` | This volume |

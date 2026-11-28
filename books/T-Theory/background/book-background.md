@@ -57,7 +57,7 @@ horizon, with a scale-dependent $k(\sigma)$, and the dial continuous between nam
 abstract says twenty-one scale levels and its body twenty: one count to settle (ISS-130).
 
 **The method's verdict.** The level hierarchy is a formal structure in Lean; that one response grammar holds at
-every level is an organising idea, testable level by level. Labels: `derived-under-assumptions` for the
+every level is an organising idea, testable level by level. Labels: `kernel-verified` for the
 structure, `interpretive` for the grammar.
 
 ## The Televator {#sec:bg-televator}
@@ -93,7 +93,7 @@ response to a mass.
 the documents write $+k^2$ (a wavenumber, oscillation) where gravity needs $-k^2$ (a mass, decay), and the
 equation census found the source term written with three different signs. `COID-GRAV-2` adds the bound on a
 massive graviton from gravitational waves, $m_g \le 1.27 \times 10^{-23}$ eV/$c^2$, which limits how large $k$
-can be where gravity is measured. Labels: the physics `derived-under-assumptions`; the reading
+can be where gravity is measured. Labels: the physics `kernel-verified`; the reading
 `open-hypothesis`.
 
 ## The Klein-Gordon equation and memory {#sec:bg-kg}

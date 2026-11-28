@@ -182,12 +182,12 @@ In the programme's dyadic model, the coupling links Safety to Safety with $J = 0
 
 The co-identification paper models therapeutic attunement as coupling of this kind [@P3]: two eight-mode landscapes joined by $J$ into a sixteen-dimensional one, whose response has poles both at each person's own modes and at new coupled modes that belong to the pair. In the language of @ch:atoms, the coupled poles are the pair's shared resonances; the paper reads them as co-regulated states, available to both people only through the coupling. The swarm paper extends the same propagator to many agents [@P19], and @ch:flocks follows it to flocks.
 
-The Lean file `DyadicField.lean` states that, for non-negative states and non-negative $J$, coupling never raises the combined energy, the conclusion of @ex:groups-shared-calm. The main theorem's proof is complete except for one supporting lemma, which splits the sixteen-dimensional sum into its four blocks and is still marked `sorry`. So the result is not yet `kernel-verified`; it is ordinary algebra, true by inspection, waiting for its last formal step [@D2].
+The Lean file `DyadicField.lean` states that, for non-negative states and non-negative $J$, coupling never raises the combined energy, the conclusion of @ex:groups-shared-calm. The main theorem's proof is complete, including the supporting lemma that splits the sixteen-dimensional sum into its four blocks (its last `sorry` closed in October 2026), so the result is `kernel-verified`: ordinary algebra, now checked by the kernel [@D2].
 
 | Claim | Label |
 |:--|:--|
 | Coupled oscillators phase-lock above a threshold; crowds show a Kuramoto transition | `empirical-result` |
-| Coupling lowers the energy of matching states in two coupled landscapes | `derived-under-assumptions` (Lean proof incomplete) |
+| Coupling lowers the energy of matching states in two coupled landscapes | `kernel-verified` |
 | Interpersonal attunement is coupling between two somatic landscapes | `open-hypothesis` |
 | Co-regulated states are the coupled poles of the dyadic propagator | `interpretive` |
 | A crowd has a single mind or mood of its own | not claimed |

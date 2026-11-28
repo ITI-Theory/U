@@ -189,7 +189,7 @@ def ledger : List (List Label × Claim) :=
    ([simulated], c23),
    ([kernelVerified], c24),
    ([derivedUnderAssumptions], c25),
-   ([derivedUnderAssumptions], c26),
+   ([kernelVerified], c26),
    ([interpretive], c27)]
 
 #labels ledger

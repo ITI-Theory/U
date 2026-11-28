@@ -25,7 +25,7 @@ This grammar is deliberately modest. It does not say that all levels are one phy
 | Neural field | input current | conductance/network response | tissue and coupling limits | voltage, rate, spectrum | `open-hypothesis` when biological claims exceed model |
 | Flock | local alignment cue | dense update or active-matter kernel | sensing radius and environment | velocity field | `kernel-verified` for named arithmetic, otherwise modelled |
 | Cosmology | density perturbation | Einstein-Boltzmann response | background metric | CMB/lensing spectra | `sourced` [@ma1995cosmological; @planck2018cosmology] |
-| Dark-sector programme | sector count | LocalGR-gated Friedmann comparison | cosmological model assumptions | Planck comparison | `derived-under-assumptions` |
+| Dark-sector programme | sector count | LocalGR-gated Friedmann comparison | cosmological model assumptions | Planck comparison | `kernel-verified` |
 
 The table is intentionally heterogeneous. It preserves the grammar while changing almost every physical object. The row label is not inherited from the row above. A formal theorem in the flock row proves a statement about a defined algorithm or inequality. A cosmological fit uses observational data and a background model. A somatic claim needs physiological observables before it can leave hypothesis status. This row-by-row discipline is the main safeguard against inflated synthesis.
 

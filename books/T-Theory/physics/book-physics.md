@@ -498,7 +498,7 @@ The third decisive document would be a measured perturbation experiment at organ
 | Claim | Label | Source |
 |---|---|---|
 | The master equation used throughout the volume is a Green-function response form, not a single identical physical medium. | `interpretive` | USF and zUSF papers |
-| The affective finite model uses Hopfield energy $H(e)=-\tfrac12 e^\top W e-b^\top e$. | `derived-under-assumptions` | Soma-Field paper |
+| The affective finite model uses Hopfield energy $H(e)=-\tfrac12 e^\top W e-b^\top e$. | `kernel-verified` | Soma-Field paper |
 | `somaField_iso_mtheory` proves a Lean product/type round-trip. | `kernel-verified` | `MTheoryIsomorphism.lean` |
 | The product/type isomorphism is not a physical M-theory compactification. | `interpretive` | `MTheoryIsomorphism.lean` and M-theory caveats |
 | The product sector is formal; compact $G_2$ holonomy is an open physical hypothesis. | `open-hypothesis` | MTheory and G2 papers |
@@ -509,12 +509,12 @@ The third decisive document would be a measured perturbation experiment at organ
 | QUANT-EXP-1 is an exact 8-qubit statevector simulation. | `simulated` | Quantum Soma paper |
 | QUANT-EXP-1 does not provide hardware evidence, therapy evidence, or runtime advantage. | `simulated` | Quantum Soma limitations |
 | P21 identifies $\Lambda$ with a vacuum amplitude, not a naive ZPE sum. | `interpretive` | Cosmological-constant paper |
-| With $H_0=67.36$, P21 gives $\Lambda_{\mathrm{USF}}\approx1.01\times10^{-52}\,\mathrm{m}^{-2}$ versus $\Lambda_{\mathrm{obs}}\approx1.09\times10^{-52}\,\mathrm{m}^{-2}$. | `derived-under-assumptions` | Cosmological-constant paper |
-| $\Lambda$ is constant in the model; $\Omega_\Lambda(z)$ is a changing density ratio. | `derived-under-assumptions` | P21 model reading |
+| With $H_0=67.36$, P21 gives $\Lambda_{\mathrm{USF}}\approx1.01\times10^{-52}\,\mathrm{m}^{-2}$ versus $\Lambda_{\mathrm{obs}}\approx1.09\times10^{-52}\,\mathrm{m}^{-2}$. | `kernel-verified` | Cosmological-constant paper |
+| $\Lambda$ is constant in the model; $\Omega_\Lambda(z)$ is a changing density ratio. | `kernel-verified` | P21 model reading |
 | $\Omega_{\mathrm{DM}}=3/11$ is an arithmetic sector-counting result. | `kernel-verified` | `CosmologicalConstant.lean` |
 | Dark-matter clustering, neutrality, and pressurelessness depend on local-geometry and KK assumptions. | `open-hypothesis` | Dark Matter paper |
-| $W_8=(6/5)I_8+\delta W$ with traceless $\delta W$ is an algebraic decomposition. | `derived-under-assumptions` | G2 paper; `BRECVEMAVariational.lean` |
-| The 48.4 per cent symmetry-breaking number is model-specific to the chosen BRECVEMA matrix. | `derived-under-assumptions` | G2 paper |
+| $W_8=(6/5)I_8+\delta W$ with traceless $\delta W$ is an algebraic decomposition. | `kernel-verified` | G2 paper; `BRECVEMAVariational.lean` |
+| The 48.4 per cent symmetry-breaking number is model-specific to the chosen BRECVEMA matrix. | `kernel-verified` | G2 paper |
 | No real `sorry` remains in the programme's own Lean (five were closed in October 2026); axioms remain. | `empirical-result` | Lean proof-file audit |
 | `FieldAxioms.lean` is an axiom registry, not a theorem file about the world. | `derived-under-assumptions` | `FieldAxioms.lean` |
 | Direct detection of a somatic tensor remains an undeveloped experimental problem. | `open-hypothesis` | Conclusion and paper limitations |

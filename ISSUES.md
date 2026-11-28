@@ -7717,6 +7717,22 @@ and their verdicts change: that is the witness.
           two and sourced (with the source) for the third. Computer science 22, "Sherlock is built as a
           neuro-symbolic compiler" (kernel-verified), is a fact about software, not a theorem: sourced. Sherlock's
           own advert, caught by Sherlock.
+      (28 Nov 22:5x, applied; the author: "Raise them, each listed in ISS-130") Understated rows raised to what
+      the model proves: kernel-verified where proved outright, derived-under-assumptions where it rests on a named
+      class; a two-label row keeps its open part. 51 rows, book and Lean together: Atlas (eleven-dimensions-m-
+      theory-8, eleven-dimensions-m-theory-9, synthesis-response-grammar-21, stellar-to-cosmic-140);
+      ClinicalPsychology (ledger-3, ledger-8); ComplexSystems (ledger-5); ComputerScience (ledger-3, ledger-13);
+      Economics (ledger-1, ledger-3, ledger-4); FormalMathematics (ledger-26); Gateway (attractors, fractions, co-
+      identification); MusicArts (ledger-3, ledger-13); Neuroscience (ledger-5, ledger-6); PPE (ledger-3,
+      ledger-11); Philosophy (ledger-1, ledger-2, ledger-8, ledger-15, ledger-35, ledger-40, ledger-41, ledger-42,
+      ledger-49); Physics (ledger-2, ledger-13, ledger-14, ledger-17, ledger-18); PsychiatryASD (ledger-11);
+      SocialScience (ledger-3); Course (molecules-32, human-34, human-38, eleven-dimensions-67, eleven-
+      dimensions-68, eleven-dimensions-69, eleven-dimensions-70, dark-sectors-73, dark-sectors-75); Background
+      (zoom-structure, green-physics); Economics: Books (lean); Law: Books (lean). Out of date, fixed: the course,
+      ch. 6 ("Lean proof open": proved) and ch. 8 (the dyadic energy: its last sorry closed in October; the
+      paragraph and the row now kernel-verified), DyadicField.lean's header ("theorems marked sorry"). Result, every
+      ledger: **522 agree, 0 understated, 0 unbacked**, 79 unrecorded (measurements the model does not hold), 2 contradicted
+      (P11's catalogue order).
       (4) Unbacked, no Lean: philosophy 1, "affect can be modelled as a body-neural tensor field E_body (x)
           E_neural", the programme's opening thesis: nothing in the chapters or paper/proofs models the tensor
           product (the [T]-Theory core's first job, ISS-141). Also complex systems 2 (the master equation as a

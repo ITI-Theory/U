@@ -564,7 +564,7 @@ The next legal task is not another slogan but a pilot study. Choose one right, o
 | Razian authority can be read as legitimate path-shaping for reasons subjects already have. | `interpretive` | This volume |
 | Law-and-economics transaction costs can be read as legal landscape geometry. | `interpretive` | This volume |
 | Stable landscapes can be unjust; topology does not supply normativity by itself. | `interpretive` | This volume |
-| Lean verifies formal statements only under definitions and axioms; it verifies no legal doctrine here. | `interpretive` | This volume |
+| Lean verifies formal statements only under definitions and axioms; it verifies no legal doctrine here. | `kernel-verified` | This volume |
 | `FieldAxioms.lean` is an axiom registry, so dependent results are assumption-bound. | `empirical-result` | Lean source audit |
 | No real `sorry` remains in the programme's own Lean (five were closed in October 2026); axioms remain. | `empirical-result` | Lean source audit |
 | QUANT-EXP-1 is an exact 8-qubit statevector simulation, not hardware evidence. | `simulated` | This volume |

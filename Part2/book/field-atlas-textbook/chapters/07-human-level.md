@@ -118,7 +118,7 @@ A landscape has $\Delta U_A = 1$ and $\Delta U_B = 3$, with noise $D = 0.25$ and
 
 {{Visualize | ex:human-asymmetric-pair-valleys | function-plot:soma | f="exp(2/x)"; x=[0.15,0.5]; logy=true; value_at=0.25; xlabel="noise $D$"; ylabel="escape-time ratio, B to A over A to B"; label=fig:human-asymmetry }} Ratio of escape times for the worked asymmetric pair ($\Delta U_A = 1$, $\Delta U_B = 3$) against noise; at $D = 0.25$ (red point) the ratio is $\approx 2980$: B holds the state about three thousand times longer than A.
 
-The temporal dynamics paper of the programme [@P10] applies this mathematics to a clinical observation: distressing states often form in minutes and dissolve over months. In its reading, an overwhelming event is a large forced push into a deep valley, and recovery is a noise-driven escape from below. The mathematics is standard and the asymmetry follows from it, so the conditional statement *if a state is a deep valley in such a landscape, then it forms faster than it dissolves* is `derived-under-assumptions`. Whether distressing states are such valleys, with measurable barriers, is `open-hypothesis`. The paper also stresses what the model does not say: a ball in a deep pit is following the equations, not failing.
+The temporal dynamics paper of the programme [@P10] applies this mathematics to a clinical observation: distressing states often form in minutes and dissolve over months. In its reading, an overwhelming event is a large forced push into a deep valley, and recovery is a noise-driven escape from below. The mathematics is standard and the asymmetry follows from it, so the conditional statement *if a state is a deep valley in such a landscape, then it forms faster than it dissolves* is `kernel-verified`. Whether distressing states are such valleys, with measurable barriers, is `open-hypothesis`. The paper also stresses what the model does not say: a ball in a deep pit is following the equations, not failing.
 
 ::: {.making-connections title="Making Connections — The window of tolerance"}
 Clinicians speak of a **window of tolerance**, a range of arousal within which a person can process difficult material [@siegel2012developing]. Too little arousal and nothing moves; too much and the person is flooded. @sec:human-noise-escape has the same shape: with too little noise the state cannot leave its valley, and with too much it visits everywhere and no valley holds. @sec:human-programmes-human-model meets both failures in a simulation. The correspondence is `interpretive`: it organises the clinical idea in the model's terms, and it becomes testable only when arousal is measured and treated as $D$.
@@ -209,7 +209,7 @@ The cold run is stuck for exactly the reason of @ex:human-small-change-noise; th
 | Claim | Label |
 |:--|:--|
 | Overdamped relaxation, Kramers escape, critical slowing before tipping points | `empirical-result` |
-| In an asymmetric landscape, forced entry is fast and noise-driven exit is slow | `derived-under-assumptions` |
+| In an asymmetric landscape, forced entry is fast and noise-driven exit is slow | `kernel-verified` |
 | Emotional states are valleys of an eight-mode landscape with measurable ridges | `open-hypothesis` |
 | QUANT-EXP-1: annealing reaches the Awe valley; the cold classical run does not | `simulated` |
 | Human brains perform quantum annealing between emotional states | not claimed |

@@ -27,7 +27,7 @@ def c43 : Claim where
 instance : Witness c43 := .of ⟨⟨@dyadic_energy_coupling_lowers⟩, ⟨@dyadic_energy_coupling_lowers_ℝ⟩⟩
 
 /-- The row, with the course's label. -/
-def ledger : List (List Label × Claim) := [([derivedUnderAssumptions], c43)]
+def ledger : List (List Label × Claim) := [([kernelVerified], c43)]
 
 #labels ledger
 

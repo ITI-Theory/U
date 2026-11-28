@@ -6,7 +6,7 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (28 Nov 2026, updated 22:00)
+## Now (28 Nov 2026, updated 23:00)
 
 Three layers: USF (the theory: papers and books), USM (the Soma Machine, the theory made visible) and
 USC (the Universal Semantic Compiler: Sherlock plus the meta-theory compiler). The author's mandate (28 Nov):
@@ -18,10 +18,12 @@ plough on, every design choice a best guess built as options in the settings, ea
   Census: 135 kernel-verified, 42 open, 35 refuted, 2 inconsistent (the papers'); the export (bld/usc/model.json)
   798 claims. Build module by module after a change (never `lake build TTheory` after Claims or Labels); at most
   two Lean processes.
-- **USF (ISS-130).** The swarm repair in the model (`P12.GreenMinimises`, `cSwarmRepaired`; five book rows
-  re-chained; the paper's axiom itself is the author's). `paper/FieldAxioms.lean` compiles and is a lean_lib: the
-  books' registry row is derived under its sixteen named axioms; Philosophy's ledger 0 unbacked (was 8), Gateway's
-  0 unbacked. The field equation's reading: four options, undecided the default (`Core.programmeReading`).
+- **USF (ISS-130).** Tonight, with the author's answers: the swarm axiom repaired in the paper itself (a theorem under
+  `GreenMinimises`, no axiom): **no claim inconsistent** any more (census: 135 kernel-verified, 42 open, 37 refuted, 0
+  inconsistent). Every ledger: **0 unbacked** (31 relabelled: interpretive, sourced with sources, open-hypothesis), the
+  51 understated rows raised to what the model proves; 2 contradicted left (P11's catalogue order: the dial, AUTHOR).
+  FieldAxioms a lean_lib (the registry row derived under its sixteen axioms). The field equation's reading undecided,
+  an edition setting for the books (`lib/format/fieldreading.lua`); the choosing sentences: `make -C sherlock field-readings`.
 - **USM (ISS-127, ISS-142).** The visualisation contract (`make -C sherlock contract`): every core concept and
   philosophy idea shown, decided by Lean against the app's model (UsmData, now with each setting's choices).
   New settings, each with a hash: W8 (grid, chords), EYE FEELING, SCREENS TWO, READING (the gravity question's
@@ -44,6 +46,8 @@ plough on, every design choice a best guess built as options in the settings, ea
   (`#tour=for-practitioners`) ends there. The field equation's readings across the publications:
   `make -C sherlock field-readings` (the papers and books mostly oscillating, the Atlas and course screened).
 - **The chats (ISS-126).** All 183 untriaged threads routed; ChatCoverage 428 of 428.
+- **USC's language server (ISS-129).** `sherlock/usc_lsp.py` (standard library only; `make -C sherlock usc-lsp`):
+  findings as diagnostics, hover a claim id, complete claim ids, go to a claim's Lean; usc.nvim starts it for .usc.
 - **The big bang (ISS-132).** December; "[T]-Theory Explorer"; the release umbrella on ITI-Theory/T (four
   artefacts: USF, USM, USC, [T]-Theory), after the USM refactor.
 

@@ -362,8 +362,8 @@ The electromagnetic nervous system is therefore a proposal about scale. A neuron
 | CEMI proposes that the endogenous EM field integrates conscious information and causally influences firing. | `open-hypothesis` | McFadden CEMI papers |
 | Ephaptic coupling gives a physical route by which extracellular fields can influence neural excitability. | `empirical-result` | Anastassiou et al. and Jefferys references pending bibliography |
 | CEMI is treated here as a possible neural projection of the somatic field, not as a completed USF reduction. | `interpretive` | This volume's neuroscience framing |
-| Hopfield networks define attractor memory through an energy landscape. | `derived-under-assumptions` | Hopfield 1982; The Missing Limbic Layer |
-| Modern Hopfield networks connect high-capacity attractor retrieval to attention-like operations. | `derived-under-assumptions` | Ramsauer et al. 2020; The Missing Limbic Layer |
+| Hopfield networks define attractor memory through an energy landscape. | `kernel-verified` | Hopfield 1982; The Missing Limbic Layer |
+| Modern Hopfield networks connect high-capacity attractor retrieval to attention-like operations. | `kernel-verified` | Ramsauer et al. 2020; The Missing Limbic Layer |
 | FM-HN reduces to standard Hopfield dynamics under the encoded zero-field/calm limit. | `kernel-verified` | `LimbicHopfield.correspondence_principle` |
 | The biological interpretation of $\Phi(t)$ as limbic-somatic field state is unvalidated. | `open-hypothesis` | The Missing Limbic Layer |
 | Arnold tongue width is proposed as an operational analogue of attentional bandwidth. | `open-hypothesis` | Book neuroscience framing; FM-HN research programme |

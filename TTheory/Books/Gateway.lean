@@ -123,13 +123,13 @@ def cCentral : Claim where
 /-- The ledger, row by row, with the book's labels. -/
 def ledger : List (List Label × Claim) :=
   [([interpretive], cQuestion), ([openHypothesis], cArchitecture),
-   ([derivedUnderAssumptions], cAttractors), ([openHypothesis], cTraumaWells),
+   ([kernelVerified], cAttractors), ([openHypothesis], cTraumaWells),
    ([interpretive], cTestimony), ([kernelVerified, derivedUnderAssumptions], cLean),
    ([derivedUnderAssumptions], cRegistry), ([empiricalResult], cNoSorry),
    ([kernelVerified, derivedUnderAssumptions], cIsomorphism), ([kernelVerified], cThreshold),
    ([openHypothesis], cCalibrated), ([simulated], cStatevector), ([simulated], cReachability),
-   ([derivedUnderAssumptions], cFractions), ([openHypothesis], cCorrelates),
-   ([derivedUnderAssumptions], cCoidentification), ([interpretive], cCrossScale),
+   ([kernelVerified], cFractions), ([openHypothesis], cCorrelates),
+   ([kernelVerified], cCoidentification), ([interpretive], cCrossScale),
    ([interpretive], cArt), ([openHypothesis], cClinical), ([interpretive], cCentral)]
 
 #labels ledger

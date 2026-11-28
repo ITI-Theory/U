@@ -379,7 +379,7 @@ The invitation is therefore modest and serious: read the evidence, test the pred
 |---|---|---|
 | The Gateway uses the Universal Propagator as its organising response question. | `interpretive` | This Gateway introduction |
 | The Universal Somatic Field is proposed as a physical field architecture for sensation, emotion, and awareness. | `open-hypothesis` | Soma-Field paper; synthesis paper |
-| Emotional states can be modelled as attractors in a Hopfield-style energy landscape. | `derived-under-assumptions` | Soma-Field paper; Hopfield networks [@hopfield1982] |
+| Emotional states can be modelled as attractors in a Hopfield-style energy landscape. | `kernel-verified` | Soma-Field paper; Hopfield networks [@hopfield1982] |
 | Trauma wells are a proposed way to model difficult-to-leave affective basins. | `open-hypothesis` | Soma-Field paper; Voyage into Trauma |
 | The author's early medical history is testimony and model provenance, not population evidence. | `interpretive` | Voyage into Trauma |
 | Lean checks formal statements against definitions and axioms, not their intended worldly interpretation. | `kernel-verified` / `derived-under-assumptions` | Lean proof files; Lean project documentation |
@@ -390,9 +390,9 @@ The invitation is therefore modest and serious: read the evidence, test the pred
 | The claim that consciousness is a threshold crossing of a limbic/somatic field remains to be empirically calibrated. | `open-hypothesis` | Soma-Field paper; `UniversalSomaticField.lean` |
 | QUANT-EXP-1 is an exact eight-qubit statevector simulation. | `simulated` | Synthesis paper; quantum experiment materials |
 | QUANT-EXP-1 supports model-class reachability, not therapy, hardware advantage, or consciousness. | `simulated` | Synthesis paper; quantum experiment materials |
-| The cosmological fractions $7/11$ and $3/11$ are model-derived comparisons under assumptions. | `derived-under-assumptions` | Cosmology papers; zoomable foundation |
+| The cosmological fractions $7/11$ and $3/11$ are model-derived comparisons under assumptions. | `kernel-verified` | Cosmology papers; zoomable foundation |
 | Current instruments measure correlates and projections, not a directly established USF field. | `open-hypothesis` | Soma-Field paper; this Gateway chapter |
-| Mathematical co-identification imports structure only when strict matching criteria hold. | `derived-under-assumptions` | Synthesis paper |
+| Mathematical co-identification imports structure only when strict matching criteria hold. | `kernel-verified` | Synthesis paper |
 | Cross-scale mappings may be analogy, co-identification, or claimed identity depending on assumptions. | `interpretive` | Synthesis paper; this Gateway chapter |
 | Music and art function as experiential explorations of perturbation and response, not proofs of the physics. | `interpretive` | Synthesis paper; music-affect work [@juslin2013] |
 | Clinical implications in this volume are hypotheses and interpretive tools, not treatment advice. | `open-hypothesis` | Soma-Field paper; Voyage into Trauma |

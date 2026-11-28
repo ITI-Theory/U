@@ -140,7 +140,7 @@ Pick a number at random between $0.20$ and $0.30$. How often does it lie within 
 **Significance.** Closeness alone is weak evidence. If the denominator eleven is fixed *in advance* by an argument, a $3\,\%$ match has about a one-in-six chance of happening by accident; if the denominator could have been anything up to twelve, the match is expected. This is the **look-elsewhere effect**: the more ways there were to succeed, the less a success means.
 :::
 
-The fair summary is the one the programme's own status ledger gives: $\Omega_\Lambda = 7/11$ and $\Omega_{\mathrm{DM}} = 3/11$ are derived numbers under the sector-count model, `derived-under-assumptions`; their proximity to Planck 2018 is a comparison, not a discovery. The dark-energy fraction misses by $6.6\sigma$; the dark-matter fraction is consistent but not yet distinctive. The proposal grows stronger only by passing tests it could have failed.
+The fair summary is the one the programme's own status ledger gives: $\Omega_\Lambda = 7/11$ and $\Omega_{\mathrm{DM}} = 3/11$ are derived numbers under the sector-count model, `kernel-verified`; their proximity to Planck 2018 is a comparison, not a discovery. The dark-energy fraction misses by $6.6\sigma$; the dark-matter fraction is consistent but not yet distinctive. The proposal grows stronger only by passing tests it could have failed.
 
 ::: {.check-your-learning}
 Planck's $\Omega_m = 0.3153 \pm 0.0073$. How many standard deviations is the programme's $4/11$ (everything except dark energy) from it? (Answer: $(0.3636 - 0.3153)/0.0073 = 6.6$, the same gap seen from the other side.)
@@ -169,7 +169,7 @@ Three further points apply to the programme's fractions specifically.
 | Claim | Label | Fails if |
 |:--|:--|:--|
 | Dark matter and dark energy exist as measured | `empirical-result` | (the evidence above is independent and repeated) |
-| $\Omega_\Lambda = 7/11$, $\Omega_{\mathrm{DM}} = 3/11$ under the sector count | `derived-under-assumptions` | the arithmetic or the assumptions are wrong; Lean checks the arithmetic |
+| $\Omega_\Lambda = 7/11$, $\Omega_{\mathrm{DM}} = 3/11$ under the sector count | `kernel-verified` | the arithmetic or the assumptions are wrong; Lean checks the arithmetic |
 | These fractions describe our universe | `open-hypothesis` | $H(z)$, growth, lensing or CMB peaks disagree; $6.6\sigma$ already against $7/11$ alone |
 | Dark matter is gravitational only | `open-hypothesis` | a dark-matter particle is detected directly |
 

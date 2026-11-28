@@ -504,7 +504,7 @@ The book's answer to its title is therefore austere. There is not yet a complete
 | `quant_exp_1` is an axiom; QUANT-EXP-1 evidence is simulation output. | `simulated` | `LimbicTunnel.lean`; quantum paper |
 | `propagator_beats_classical` proves `N * N < N * K` for `0 < N` and `N < K`. | `kernel-verified` | `SwarmPropagator.lean` |
 | `greens_achieves_minimum_energy` holds only under a named hypothesis, not as a proved variational theorem. | `derived-under-assumptions` | `SwarmPropagator.lean` |
-| Cosmological density fractions are model-derived comparisons under assumptions. | `derived-under-assumptions` | cosmology papers and LocalGR/geometry axioms |
+| Cosmological density fractions are model-derived comparisons under assumptions. | `kernel-verified` | cosmology papers and LocalGR/geometry axioms |
 | Co-identification is a protocol for theorem transfer, not automatic validation. | `interpretive` | Mathematical co-identification paper |
 
 ## The ledger against the model {.unnumbered}

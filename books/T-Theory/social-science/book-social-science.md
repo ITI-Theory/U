@@ -535,7 +535,7 @@ Society is not a pendulum clock, a flock, a magnet, or a neural network. It is m
 |---|---|---|
 | The Rapport Propagator is a proposed social interaction kernel for dyadic and group coupling. | `open-hypothesis` | This volume; social-intelligence paper |
 | The book works mainly at $\sigma=8$ to $\sigma=11$, from embodied persons to regional/institutional fields. | `interpretive` | Universal Somatic Field scale language; this volume |
-| Hopfield energy and Langevin notation provide the finite affective model imported into social readings. | `derived-under-assumptions` | Soma-Field paper; synthesis paper |
+| Hopfield energy and Langevin notation provide the finite affective model imported into social readings. | `kernel-verified` | Soma-Field paper; synthesis paper |
 | Rapport as Huygens/Kuramoto-like locking is a structured modelling proposal, not a completed empirical identity. | `open-hypothesis` | social-intelligence paper; Kuramoto literature |
 | The dyadic propagator $G_{AB}(\lambda)$ is defined from a block coupling matrix $W_{AB}$. | `derived-under-assumptions` | social-intelligence paper |
 | Real interpersonal rapport requires measurement beyond the formal dyadic operator. | `open-hypothesis` | This volume |

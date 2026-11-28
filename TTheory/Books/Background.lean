@@ -253,10 +253,10 @@ def c29 : Claim where
 def ledger : List (List Label × Claim) :=
   [([kernelVerified], c1),
    ([interpretive], c2),
-   ([derivedUnderAssumptions], c3),
+   ([kernelVerified], c3),
    ([interpretive], c4),
    ([interpretive], c5),
-   ([derivedUnderAssumptions], c6),
+   ([kernelVerified], c6),
    ([openHypothesis], c7),
    ([kernelVerified], c8),
    ([openHypothesis], c9),

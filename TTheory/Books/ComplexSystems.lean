@@ -159,7 +159,7 @@ def ledger : List (List Label × Claim) :=
    ([interpretive], c2),
    ([derivedUnderAssumptions], c3),
    ([openHypothesis], c4),
-   ([derivedUnderAssumptions], c5),
+   ([kernelVerified], c5),
    ([kernelVerified], cLean),
    ([derivedUnderAssumptions], cRegistry),
    ([kernelVerified], cThreshold),

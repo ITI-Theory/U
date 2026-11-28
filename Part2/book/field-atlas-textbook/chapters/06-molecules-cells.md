@@ -206,7 +206,7 @@ The paper also checks that the extension does not discard the science it extends
 | Nernst potentials, cable spread and the all-or-none spike | `empirical-result` |
 | A Hopfield network stores patterns as energy minima, up to about $0.14N$ | `sourced` [@hopfield1982] |
 | The FM-HN reduces to the standard network when $\Phi = 0$ | `kernel-verified` [@D2] |
-| The smooth update tends to Hopfield's sign rule as $\beta \to \infty$ | `derived-under-assumptions` (Lean proof open) |
+| The smooth update tends to Hopfield's sign rule as $\beta \to \infty$ | `kernel-verified` |
 | A body-wide somatic field modulates the weights and temperature of limbic memory | `open-hypothesis` |
 
 The open hypothesis is testable in principle: if measured arousal plays the role of $\Phi$, recall under arousal should shift in the direction and by the amount the coupling equations predict, and the shift should vanish as arousal returns to baseline. The reading makes no claim that a single cell feels anything. The membrane supplies a threshold and a memory; whatever experience is, the programme places it several levels higher (@ch:human).

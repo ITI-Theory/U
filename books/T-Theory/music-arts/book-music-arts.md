@@ -479,7 +479,7 @@ The physics of music and affect, then, is not a reduction of art to equations. I
 |---|---|---|
 | BRECVEMA is treated as a mechanism taxonomy, not a mood list. | `interpretive` | Juslin's BRECVEMA account [@juslin2013]; music-affect paper |
 | The finite music-affect model uses a 16-component somatic/cognitive affect state. | `interpretive` | *A Dynamical Field Model of Music-Induced Affect* |
-| The model uses Hopfield/Langevin-style energy and response dynamics. | `derived-under-assumptions` | Music-affect paper; Hopfield background [@hopfield1982] |
+| The model uses Hopfield/Langevin-style energy and response dynamics. | `kernel-verified` | Music-affect paper; Hopfield background [@hopfield1982] |
 | Brainstem reflex maps to a transient forcing term $J(t)$. | `open-hypothesis` | Soma Machine MVP mechanism table |
 | Rhythmic entrainment maps to damping and phase locking. | `open-hypothesis` | Soma Machine MVP; music-affect paper |
 | Evaluative conditioning maps to bias-vector shifts. | `open-hypothesis` | Soma Machine MVP; BRECVEMA reading |
@@ -489,7 +489,7 @@ The physics of music and affect, then, is not a reduction of art to equations. I
 | Musical expectancy maps to transient wells and barriers $\Delta V$. | `open-hypothesis` | Music-affect paper; Meyer and Huron expectancy tradition |
 | Aesthetic judgement maps to appraisal and bias update. | `open-hypothesis` | Soma Machine MVP; Juslin BRECVEMA |
 | The music-affect pilot is exploratory and not confirmatory. | `empirical-result` | Music-affect paper pilot fill |
-| *The Tensor* defines an artwork as an emotional score rendered through a medium. | `derived-under-assumptions` | *The Tensor* |
+| *The Tensor* defines an artwork as an emotional score rendered through a medium. | `kernel-verified` | *The Tensor* |
 | The score is not the viewer's actual felt state. | `interpretive` | *The Tensor* |
 | Art as guided attractor traversal is a field-aesthetic thesis. | `interpretive` | This volume's synthesis of embedded papers |
 | The Soma Machine MVP is non-medical and educational. | `interpretive` | Soma Machine MVP |

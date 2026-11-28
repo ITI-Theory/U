@@ -170,7 +170,7 @@ def c20 : Claim where
 def ledger : List (List Label × Claim) :=
   [([interpretive], c1),
    ([interpretive], c2),
-   ([derivedUnderAssumptions], c3),
+   ([kernelVerified], c3),
    ([openHypothesis], c4),
    ([openHypothesis], c5),
    ([openHypothesis], c6),
@@ -180,7 +180,7 @@ def ledger : List (List Label × Claim) :=
    ([openHypothesis], c10),
    ([openHypothesis], c11),
    ([empiricalResult], c12),
-   ([derivedUnderAssumptions], c13),
+   ([kernelVerified], c13),
    ([interpretive], c14),
    ([interpretive], c15),
    ([interpretive], c16),

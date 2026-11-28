@@ -23,7 +23,7 @@ by `lib/format/model.lua`. Nothing here is typed.
 ## The papers
 
 214 claims: 135 kernel-verified, 0 derived under assumptions, 0
-frontier, 42 open, 35 refuted, 2 inconsistent.
+frontier, 42 open, 37 refuted, 0 inconsistent.
 
 ### What the model refutes
 
@@ -43,9 +43,9 @@ proves False.
 - `P12.gate`: FM-HN USF 2026: the tunnelling gate T = exp(-W), the WKB
   gate of QuantumSim.lean. (`refuted`)
 - `P12.swarm-axiom`: greens_achieves_minimum_energy
-  (SwarmPropagator.lean): the propagator step achieves the
-  minimum-energy coordination state.
-  (`inconsistent: witnessed and refuted, which has no instance`)
+  (SwarmPropagator.lean), as first stated: the propagator step achieves
+  the minimum-energy coordination state for every energy at once.
+  (`refuted`)
 - `P13.classical-limit`: Corollary (Classical Limit): as β → ∞ the 2020
   update converges pointwise to the 1982 sign update; the 1982 network
   is the cold limit of the FM-HN under calm conditions. (`refuted`)
@@ -73,8 +73,9 @@ proves False.
   the field's Green's function, G_ij = G(p_i, p_j), with G(x, x') =
   e^{ik\|x-x'\|}/(4π\|x-x'\|). (`refuted`)
 - `P19.optimality`: greens_achieves_minimum_energy
-  (SwarmPropagator.lean): stated as an axiom pending PDE scaffolding.
-  (`inconsistent: witnessed and refuted, which has no instance`)
+  (SwarmPropagator.lean), as P19 states it: global optimality for every
+  energy, an axiom pending PDE scaffolding (since repaired in the
+  module: P12.swarm-repaired). (`refuted`)
 - `P2.tables`: Quantum occupancy is stable at 0.408-0.410 across
   B8/B10/B12 (the bootstrap table); the noise-equivalence table gives
   the quantum peak at each barrier: the two agree where both report.
@@ -136,25 +137,25 @@ Lean, or weaken the label); *contradicted*, a claim the model refutes.
 
 | Document           | Rows | Agree | Understated | Unrecorded | Unbacked | Contradicted |
 |--------------------|------|-------|-------------|------------|----------|--------------|
-| Atlas              | 146  | 104   | 4           | 32         | 5        | 1            |
-| Background         | 29   | 25    | 2           | 1          | 1        | 0            |
-| ClinicalPsychology | 22   | 20    | 2           | 0          | 0        | 0            |
-| ComplexSystems     | 21   | 18    | 1           | 0          | 1        | 1            |
-| ComputerScience    | 25   | 16    | 2           | 2          | 5        | 0            |
-| Economics          | 20   | 16    | 4           | 0          | 0        | 0            |
-| FormalMathematics  | 22   | 19    | 1           | 2          | 0        | 0            |
-| Gateway            | 20   | 16    | 3           | 1          | 0        | 0            |
-| Geophysics         | 20   | 14    | 0           | 1          | 5        | 0            |
-| Law                | 24   | 22    | 1           | 1          | 0        | 0            |
-| MusicArts          | 20   | 12    | 2           | 1          | 5        | 0            |
-| Neuroscience       | 20   | 15    | 2           | 3          | 0        | 0            |
-| PPE                | 22   | 16    | 2           | 1          | 3        | 0            |
-| Philosophy         | 53   | 44    | 8           | 1          | 0        | 0            |
-| Physics            | 22   | 14    | 5           | 1          | 2        | 0            |
-| PsychiatryASD      | 22   | 20    | 1           | 1          | 0        | 0            |
-| SocialScience      | 19   | 18    | 1           | 0          | 0        | 0            |
-| Course             | 76   | 41    | 9           | 22         | 4        | 0            |
-| **All**            | 603  | 450   | 50          | 70         | 31       | 2            |
+| Atlas              | 146  | 110   | 0           | 35         | 0        | 1            |
+| Background         | 29   | 28    | 0           | 1          | 0        | 0            |
+| ClinicalPsychology | 22   | 22    | 0           | 0          | 0        | 0            |
+| ComplexSystems     | 21   | 20    | 0           | 0          | 0        | 1            |
+| ComputerScience    | 25   | 22    | 0           | 3          | 0        | 0            |
+| Economics          | 20   | 20    | 0           | 0          | 0        | 0            |
+| FormalMathematics  | 22   | 20    | 0           | 2          | 0        | 0            |
+| Gateway            | 20   | 19    | 0           | 1          | 0        | 0            |
+| Geophysics         | 20   | 16    | 0           | 4          | 0        | 0            |
+| Law                | 24   | 23    | 0           | 1          | 0        | 0            |
+| MusicArts          | 20   | 19    | 0           | 1          | 0        | 0            |
+| Neuroscience       | 20   | 17    | 0           | 3          | 0        | 0            |
+| PPE                | 22   | 21    | 0           | 1          | 0        | 0            |
+| Philosophy         | 53   | 52    | 0           | 1          | 0        | 0            |
+| Physics            | 22   | 21    | 0           | 1          | 0        | 0            |
+| PsychiatryASD      | 22   | 21    | 0           | 1          | 0        | 0            |
+| SocialScience      | 19   | 19    | 0           | 0          | 0        | 0            |
+| Course             | 76   | 52    | 0           | 24         | 0        | 0            |
+| **All**            | 603  | 522   | 0           | 79         | 0        | 2            |
 
 ## Reproducing it
 

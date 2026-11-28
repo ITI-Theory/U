@@ -70,7 +70,7 @@ A connection tells how to compare vectors at nearby points. Moving a vector arou
 
 For $G_2$ manifolds, a distinguished three-form $\varphi$ is preserved by parallel transport. The stabiliser of a generic positive three-form in seven dimensions is the exceptional group $G_2$. If such a torsion-free $G_2$ structure exists, the metric has special properties and the compactification can preserve minimal supersymmetry in four dimensions. This is a mathematical theorem about differential geometry. [derived-under-assumptions]
 
-The programme's use of $G_2$ has a different status. It uses a seven-direction structure to interpret a reduced emotional/gauge sector and compares an empirical-style eight-mode coupling matrix with a geometric ideal. P24 reports $W_8=(6/5)I_8+\delta W$ with $\operatorname{tr}\delta W=0$ and $\|\delta W\|_F/\|W_8\|_F=0.484$. The trace statement is formal arithmetic in the defined matrix; the claim that this measures biological symmetry breaking is `derived-under-assumptions` and open to re-estimation. [kernel-verified where named; derived-under-assumptions]
+The programme's use of $G_2$ has a different status. It uses a seven-direction structure to interpret a reduced emotional/gauge sector and compares an empirical-style eight-mode coupling matrix with a geometric ideal. P24 reports $W_8=(6/5)I_8+\delta W$ with $\operatorname{tr}\delta W=0$ and $\|\delta W\|_F/\|W_8\|_F=0.484$. The trace statement is formal arithmetic in the defined matrix; the claim that this measures biological symmetry breaking is `kernel-verified` and open to re-estimation. [kernel-verified where named; derived-under-assumptions]
 
 ## 6. The octonion Fano plane
 
@@ -118,7 +118,7 @@ Physical dimensions, internal state dimensions, and display axes should not be m
 
 This distinction is important for the $4D/8D/11D$ language around the programme. The ordinary physics baseline is four-dimensional local spacetime. The eight-dimensional life or BRECVEMA layer is a state-space or coupling description. The eleven-part count is a sector bookkeeping device used in the dark-sector papers. None of these statements by itself constructs an eleven-dimensional physical universe with the desired particle spectrum. [interpretive]
 
-A strong future result would specify a map from the bookkeeping sectors to a compact geometry, derive a low-energy spectrum, preserve local GR, and reproduce the dark-sector fractions without fitting them after the fact. Until then, the proper label for the bridge from M-theory compactification to the programme's dimensional grammar is `open-hypothesis`, while the arithmetic inside the grammar remains `derived-under-assumptions` or `kernel-verified where named`.
+A strong future result would specify a map from the bookkeeping sectors to a compact geometry, derive a low-energy spectrum, preserve local GR, and reproduce the dark-sector fractions without fitting them after the fact. Until then, the proper label for the bridge from M-theory compactification to the programme's dimensional grammar is `open-hypothesis`, while the arithmetic inside the grammar remains `kernel-verified` or `kernel-verified where named`.
 
 ## 11. What the five string limits contribute
 

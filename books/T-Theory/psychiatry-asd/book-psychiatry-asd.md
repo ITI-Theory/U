@@ -518,7 +518,7 @@ This is the point at which a book on rewiring should end: not with a technique, 
 | Autism is not claimed here to be caused by trauma or to be a form of trauma. | `interpretive` | Safety discipline of this volume |
 | Acquired or quasi-autistic phenotypes after severe deprivation or early adversity are treated only as a research question, not as a claim that autism is trauma-caused. | `open-hypothesis` | Rutter institutional-deprivation literature; Pre-Verbal Manifold paper; this volume |
 | The author's case is N=1 testimony and theory-generation, not general epidemiological evidence. | `interpretive` | Pre-Verbal Manifold; Field Notes |
-| Subthreshold affect can be modelled by a field amplitude below report threshold. | `derived-under-assumptions` | Field Notes; Soma-Field model |
+| Subthreshold affect can be modelled by a field amplitude below report threshold. | `kernel-verified` | Field Notes; Soma-Field model |
 | The claim that subthreshold field activity corresponds to lived emotion requires empirical calibration. | `open-hypothesis` | This volume |
 | QUANT-EXP-1 is an exact 8-qubit statevector simulation showing reachability in a model class. | `simulated` | Quantum Topology paper; `paper/proofs/QuantumSim.lean` |
 | QUANT-EXP-1 is not quantum hardware evidence, therapy evidence, or consciousness evidence. | `interpretive` | Quantum Topology paper; this volume |

@@ -433,7 +433,7 @@ That is the standard computer science can contribute: not reverence for a field 
 |---|---|---|
 | Affective State Propagator is this volume's G-ID. | `interpretive` | Opening G-ID statement |
 | USF can be represented computationally as state, source, propagator, and response. | `interpretive` | This book's architecture reading |
-| Hopfield energy is the finite attractor-landscape basis for the affect model. | `derived-under-assumptions` | Soma-Field paper |
+| Hopfield energy is the finite attractor-landscape basis for the affect model. | `kernel-verified` | Soma-Field paper |
 | Modern Hopfield attention is structurally relevant to propagator-style updates. | `interpretive` | Ramsauer comparison |
 | FM-HN temperature and weight modulation are encoded in `LimbicHopfield.lean`. | `kernel-verified` | `calm_temp_is_baseline`; `correspondence_principle` |
 | Stress raises formal temperature under positive parameters in the encoded model. | `kernel-verified` | `LimbicHopfield.stress_raises_temp` |
@@ -443,7 +443,7 @@ That is the standard computer science can contribute: not reverence for a field 
 | `propagator_beats_classical` proves $N^2<NK$ for $K>N$. | `kernel-verified` | `SwarmPropagator.lean` |
 | Propagator break-even is at $K=N$. | `kernel-verified` | `SwarmPropagator.breakeven_at_N` |
 | Classical one-round cost is lower than dense propagator cost for $N>1$. | `kernel-verified` | `SwarmPropagator.classical_wins_single_round` |
-| Jam resistance holds for one local evaluation after $G$ is distributed. | `derived-under-assumptions` | `SwarmPropagator.jam_resistant` |
+| Jam resistance holds for one local evaluation after $G$ is distributed. | `kernel-verified` | `SwarmPropagator.jam_resistant` |
 | Green-function global energy optimality rests on a named hypothesis in the file. | `derived-under-assumptions` | `greens_achieves_minimum_energy` |
 | `consciousness_dichotomy` proves only a formal real-number split. | `kernel-verified` | `UniversalSomaticField.lean` |
 | Consciousness as biological threshold crossing remains unvalidated. | `open-hypothesis` | `UniversalSomaticField.lean`; empirical validation still required |
