@@ -7280,6 +7280,15 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       theorem already planned above); one Lean process and one browser check at a time. Order: the course and the
       Atlas (the Atlas's screenshots then follow the refactor as a delta), the chat prototype, the core and the
       contract, then the refactor; ideas from the chats join as deltas.
+- [x] (28 Nov 19:30) The contract, first form: TTheory/Contract.lean (`make -C sherlock contract`). Each concept of the
+      core (TTheory.Core) declares the views that must show it (every level's physical, field or mind row; a switch of
+      the page) and Lean decides each against the app's model (UsmData): shown (kernel-verified), missing (open: no
+      view declared; a new concept is missing until shown), wrong (refuted: a declared view the app lacks). Now: the
+      dial, both readings of the field equation and the body-neural tensor shown; W8 and the emotion language missing
+      (no view of the coupling, nor of the emotion spheres, in the app's model). Switches no concept claims: the
+      display styles and the developer's paths have their reason (a display option never changes what a level shows,
+      Usm.visible_display); PHYSICS and MIRROR are unbacked: give each its concept, or a reason. Next: the Atlas's
+      plates as entries (each plate's claim against its view), and the philosophy ideas (1)-(9) as concepts.
 
 ## ISS-128: Equations: every Pandoc equation matched to its Lean — OPEN
 {{Tags area.sherlock, area.proofs, area.papers}}

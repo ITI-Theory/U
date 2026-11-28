@@ -16,7 +16,7 @@ NEXTKB_URL := https://www.qrg.northwestern.edu/nextkb/nextkb_files_20190107.zip
 NEXTKB_ZIP := $(RAW)/nextkb_files_20190107.zip
 NEXTKB_SHA := 5489856b64c9db1c69965ecb6a9a82382ddffd3fdf76c571b8bbde97405d7b79
 
-.PHONY: export spans graph verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
+.PHONY: export spans graph contract verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
 
 help:
 	$(info Sherlock (ISS-055), outputs in bld/sherlock/)
@@ -63,6 +63,7 @@ help:
 	$(info   export      the [T]-Theory model as JSON: every claim's state, every ledger's verdicts (bld/usc/model.json; ISS-136))
 	$(info   spans       where each modelled row is in its document, for the editors and the HTML (bld/usc/spans.json; ISS-136))
 	$(info   graph       the claim graphs: what rests on a refuted claim, each document's ledger (bld/usc/graph/*.svg; ISS-136))
+	$(info   contract    the visualisation contract: the core's concepts against the Soma Machine (shown, missing, unbacked; ISS-127))
 	$(info   verification the verification report from the export (docs/VERIFICATION.md, bld/usc/verification.html; ISS-141))
 	$(info   all         fetch lean-gen rules-gen lean affidavits)
 	@:
@@ -216,6 +217,11 @@ spans: export
 graph: export
 	$(PYTHON) graph.py
 	cd ../bld/usc/graph && for f in *.dot; do npx --yes @hpcc-js/wasm-graphviz-cli "$$f" > "$${f%.dot}.svg"; done
+
+# The visualisation contract (ISS-127): the core's concepts against the Soma Machine's model; shown, missing,
+# wrong, and the switches no concept claims (unbacked).
+contract: usm
+	cd .. && lake build UsmData && LEAN_NUM_THREADS=2 lake env lean TTheory/Contract.lean
 
 # The verification report (ISS-141): laid out from the export by lib/format/model.lua, nothing typed;
 # docs/VERIFICATION.md is the published copy (README's panel links to it).
