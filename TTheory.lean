@@ -52,6 +52,7 @@ import TTheory.Books.Background
 import TTheory.Core
 import TTheory.Course
 import TTheory.Atlas
+import TTheory.Hall
 
 /-!
 # [T]-Theory
@@ -165,4 +166,7 @@ Each book's counts are its `#labels` line, not copied here.
 coupling in `.Dyadic`, apart: DyadicField).
 `TTheory.Atlas`: the Field Atlas's labelled claims; its plates' rows wait for the Soma Machine's
 views (the visualisation contract).
+
+**The hall of philosophers.** `TTheory.Hall`: a door for each thinker on the Soma Machine's philosophy band,
+each with what the model reads in that thinker; a dark door is a thinker not yet read.
 -/

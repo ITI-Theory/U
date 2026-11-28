@@ -64,7 +64,7 @@ help:
 	$(info   spans       where each modelled row is in its document, for the editors and the HTML (bld/usc/spans.json; ISS-136))
 	$(info   side        each document beside the model, row by row (bld/usc/side/index.html; ISS-136))
 	$(info   graph       the claim graphs: what rests on a refuted claim, each document's ledger (bld/usc/graph/*.svg; ISS-136))
-	$(info   usm-data    the app's data from the model: W8 and the mechanisms (apps/.../public/model/core.json; ISS-141))
+	$(info   usm-data    the app's data from the model: W8 and the mechanisms, the hall's doors (apps/.../public/model/; ISS-141))
 	$(info   contract    the visualisation contract: the core's concepts against the Soma Machine (shown, missing, unbacked; ISS-127))
 	$(info   verification the verification report from the export (docs/VERIFICATION.md, bld/usc/verification.html; ISS-141))
 	$(info   all         fetch lean-gen rules-gen lean affidavits)
@@ -237,6 +237,7 @@ APPDIR := ../apps/instrument/visuals/soma-field-operator
 usm-data: export
 	mkdir -p $(APPDIR)/public/model
 	cp ../bld/usc/core.json $(APPDIR)/public/model/core.json
+	cd .. && python sherlock/appaudit.py hall
 
 # The visualisation contract (ISS-127): the core's concepts against the Soma Machine's model; shown, missing,
 # wrong, and the switches no concept claims (unbacked).

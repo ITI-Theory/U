@@ -1,0 +1,178 @@
+// settings-check.mjs: the settings that carry the philosophy ideas and the field equation's readings
+// (ISS-127, ISS-142), each choice set through its select and seen: its hash (the screen reference) and what it
+// does on the screen. READING: which curves the gravity question draws. DREAM: the veil, the lens, the room, WAKE.
+// SCREENS: the two-screen panel. Usage: node scripts/settings-check.mjs [--idle] (with --idle, waits out DRIFT).
+import { chromium } from 'playwright';
+import { createServer } from 'vite';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const server = await createServer({ root, server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
+await server.listen();
+const base = `http://127.0.0.1:${server.httpServer.address().port}`;
+const browser = await chromium.launch({ channel: 'chromium', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
+const errors = [];
+page.on('pageerror', e => errors.push((e.stack ?? String(e)).split('\n').slice(0, 3).join(' <- ')));
+await page.addInitScript(() => sessionStorage.setItem('zusf-abstract-acknowledged', 'true'));
+
+let failed = 0;
+const ok = (cond, what) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${what}`); if (!cond) failed++; };
+// the settings panel is closed: set a select as the page would
+const choose = (id, value) => page.evaluate(([id, value]) => {
+  const s = document.querySelector(id); s.value = value; s.dispatchEvent(new Event('change'));
+}, [id, value]);
+const hashHas = key => page.evaluate(k => new URLSearchParams(location.hash.slice(1)).get(k), key);
+
+await page.goto(`${base}/index.html#q=gravity-time-bending`);
+await page.waitForTimeout(9000);
+
+// READING
+const drawn = () => page.evaluate(() => document.querySelector('.gravity-question-green')?.dataset.reading);
+ok(await drawn() === 'undecided' && await hashHas('reading') === null, 'READING: undecided by default, not in the hash');
+for (const r of ['screened', 'oscillating', 'by-level', 'undecided']) {
+  await choose('#reading-mode', r);
+  await page.waitForTimeout(300);
+  ok(await drawn() === r && await hashHas('reading') === (r === 'undecided' ? null : r), `READING ${r}: drawn, hash ${await hashHas('reading')}`);
+}
+
+// DREAM
+const dream = () => page.evaluate(() => ({
+  dreaming: document.body.classList.contains('is-dreaming'),
+  lens: !document.querySelector('.dream-lens').hidden,
+  lensText: document.querySelector('.dream-lens p').textContent,
+  room: !document.querySelector('.dream-room').hidden,
+}));
+ok(Object.values(await dream()).filter(v => v === true).length === 0, 'DREAM: awake by default');
+await choose('#dream-mode', 'state');
+await page.waitForTimeout(300);
+ok((await dream()).dreaming && await hashHas('dream') === 'state', 'DREAM state: the machine dreams; hash dream=state');
+await choose('#dream-mode', 'lens');
+await page.waitForTimeout(300);
+let d = await dream();
+ok(!d.dreaming && d.lens && /dreamt: .*porous/.test(d.lensText), `DREAM lens: "${d.lensText.slice(0, 70)}..."`);
+await choose('#dream-mode', 'place');
+await page.waitForTimeout(1500);
+d = await dream();
+const lit = await page.evaluate(() => {
+  const c = document.querySelector('.dream-room canvas');
+  const px = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+  let s = 0; for (let i = 0; i < px.length; i += 4) s += px[i] + px[i + 1] + px[i + 2];
+  return s / (px.length / 4) / 3;
+});
+const words = await page.locator('.dream-room__words span').count();
+ok(d.room && lit > 30, `DREAM place: the room open, drawn (mean ${lit.toFixed(0)} of 255), ${words} words rising`);
+if (process.env.DREAM_SHOT) await page.screenshot({ path: process.env.DREAM_SHOT });
+await page.keyboard.press('Escape');
+await page.waitForTimeout(400);
+d = await dream();
+ok(!d.room && await page.inputValue('#dream-mode') === 'off' && await hashHas('dream') === null, 'DREAM: Esc wakes (the room shut, the setting AWAKE, the hash cleared)');
+await page.goto(`${base}/index.html#dream=lens`);
+await page.waitForTimeout(7000);
+ok((await dream()).lens, 'DREAM: the screen reference #dream=lens opens the lens');
+await choose('#dream-mode', 'idle');
+await page.waitForTimeout(300);
+ok(!(await dream()).dreaming, 'DREAM drift: awake while in use');
+if (process.argv.includes('--idle')) {
+  await page.waitForTimeout(47000);
+  ok((await dream()).dreaming, 'DREAM drift: dreaming after 45 s alone');
+  await page.mouse.move(300, 300);
+  await page.waitForTimeout(200);
+  ok(!(await dream()).dreaming, 'DREAM drift: a touch wakes it');
+}
+await choose('#dream-mode', 'off');
+
+// SCREENS
+await choose('#screens-mode', 'two');
+await page.waitForTimeout(300);
+ok(await page.locator('.two-screens').isVisible() && await hashHas('screens') === 'two', 'SCREENS two: the panel, hash screens=two');
+await choose('#screens-mode', 'one');
+
+// HALL
+await page.goto(`${base}/index.html`);
+await page.waitForTimeout(7000);
+await choose('#hall-mode', 'map');
+await page.waitForTimeout(800);
+const mapInfo = () => page.evaluate(() => ({
+  shown: !document.querySelector('.hall-map').hidden,
+  doors: document.querySelectorAll('.hall-map li[data-id]').length,
+  lit: document.querySelectorAll('.hall-map li.is-kernel-verified').length,
+  mine: document.querySelectorAll('.hall-map__mine li').length,
+  room: !document.querySelector('.hall-room').hidden,
+}));
+let h = await mapInfo();
+ok(h.shown && !h.room && h.doors >= 18 && h.lit >= 5 && await hashHas('hall') === 'map', `HALL map: ${h.doors} doors, ${h.lit} lit; hash hall=map`);
+await page.click('.hall-map li[data-id="spinoza"] .hall-map__star');
+await page.fill('.hall-map__add input[name="name"]', 'Field realism');
+await page.fill('.hall-map__add input[name="claim"]', 'the field is real at every scale');
+await page.click('.hall-map__add button');
+h = await mapInfo();
+const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('usm-philosophies')));
+ok(h.mine === 2 && stored.stars.includes('spinoza') && stored.own[0]?.name === 'Field realism', 'HALL: your philosophies: Spinoza starred, one of your own, kept');
+await choose('#hall-mode', 'hall');
+await page.waitForTimeout(2500);
+h = await mapInfo();
+const door0 = await page.evaluate(() => document.querySelector('.hall-room').dataset.door);
+await page.keyboard.press('ArrowUp'); await page.keyboard.press('ArrowUp');
+await page.waitForTimeout(1200);
+const door2 = await page.evaluate(() => [document.querySelector('.hall-room').dataset.door, document.querySelector('.hall-room__card h3').textContent]);
+const hallLit = await page.evaluate(() => {
+  const c = document.querySelector('.hall-room__canvas');
+  const g = document.createElement('canvas'); g.width = 64; g.height = 36;
+  const x = g.getContext('2d'); x.drawImage(c, 0, 0, 64, 36);
+  const px = x.getImageData(0, 0, 64, 36).data; let s = 0;
+  for (let i = 0; i < px.length; i += 4) s += px[i] + px[i + 1] + px[i + 2];
+  return s / (px.length / 4) / 3;
+});
+if (process.env.HALL_SHOT) await page.screenshot({ path: process.env.HALL_SHOT });
+ok(h.room && !h.shown && door0 === 'russell' && door2[0] === 'parmenides', `HALL 3D: the entrance at Russell, two doors on: ${door2[1]}`);
+ok(hallLit > 3, `HALL 3D: drawn (mean ${hallLit.toFixed(1)} of 255)`);
+await choose('#hall-mode', 'both');
+await page.waitForTimeout(500);
+h = await mapInfo();
+ok(h.room && h.shown, 'HALL both: the hall and the map');
+await page.keyboard.press('Escape');
+await page.waitForTimeout(300);
+h = await mapInfo();
+ok(!h.room && !h.shown && await page.inputValue('#hall-mode') === 'off' && await hashHas('hall') === null, 'HALL: Esc leaves (closed, the hash cleared)');
+
+// BOOK
+await choose('#book-mode', 'side');
+await page.waitForTimeout(1200);
+const bookInfo = () => page.evaluate(() => {
+  const p = document.querySelector('.book-panel');
+  return { shown: !p.hidden, paras: Number(p.dataset.paragraphs ?? 0), impulses: Number(p.dataset.impulses ?? 0),
+    current: Number(p.dataset.current ?? -1), followed: p.dataset.followed ?? '', mode: p.dataset.mode };
+});
+let b0 = await bookInfo();
+ok(b0.shown && b0.paras >= 100 && await hashHas('book') === 'side', `BOOK side: the panel, ${b0.paras} paragraphs; hash book=side`);
+for (let k = 1; k <= 20; k++) {
+  await page.evaluate(k => { document.querySelector('.book-panel__text').scrollTop = k * 150; }, k);
+  await page.waitForTimeout(120);
+}
+let b1 = await bookInfo();
+ok(b1.impulses >= 5, `BOOK side: scrolling is time: ${b1.impulses} paragraphs crossed the line, each an impulse`);
+await choose('#book-mode', 'cinema');
+await page.waitForTimeout(800);
+const c0 = (await bookInfo()).current;
+await page.waitForTimeout(5200);
+const c1 = await bookInfo();
+ok(c1.mode === 'cinema' && c0 === b1.current + 1 && c1.impulses > b1.impulses, `BOOK cinema: it plays itself, from the paragraph read on (${b1.current} then ${c0})`);
+await page.evaluate(() => { location.hash = 'level=society-city&book=follow'; });
+await page.waitForTimeout(1500);
+let f = await bookInfo();
+const names = await page.evaluate(k => document.querySelector(`.book-panel__text p[data-k="${k}"]`)?.textContent ?? '', f.current);
+ok(f.mode === 'follow' && f.followed === 'yes' && /societ|cit/i.test(names), `BOOK follow: at Society / City the paragraph naming it opens (${f.current})`);
+await page.evaluate(() => { location.hash = 'level=quantum-foam&book=follow'; });
+await page.waitForTimeout(1200);
+f = await bookInfo();
+ok(f.followed === 'none', 'BOOK follow: at Quantum Foam no paragraph names it, and it says so');
+if (process.env.BOOK_SHOT) { await choose('#book-mode', 'side'); await page.waitForTimeout(600); await page.screenshot({ path: process.env.BOOK_SHOT }); }
+await choose('#book-mode', 'off');
+ok(!(await bookInfo()).shown && await hashHas('book') === null, 'BOOK: closed, the hash cleared');
+
+ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
+await browser.close();
+await server.close();
+console.log(failed ? `settings check: ${failed} FAILED` : 'settings check: PASS');
+process.exit(failed ? 1 : 0);

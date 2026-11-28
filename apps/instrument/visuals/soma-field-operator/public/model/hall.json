@@ -1,0 +1,167 @@
+{
+ "generated": "by sherlock/appaudit.py hall from TTheory.Hall; do not edit",
+ "doors": [
+  {
+   "text": "Russell: the band's thinkers fall into his History's three books in time order.",
+   "order": 0,
+   "name": "Russell",
+   "id": "russell",
+   "claim": "Hall.russell",
+   "book": "entrance",
+   "state": "kernel-verified"
+  },
+  {
+   "text": "Heraclitus: everything flows: a field in time (not yet read by the model).",
+   "order": 0,
+   "name": "Heraclitus",
+   "id": "heraclitus",
+   "claim": "Hall.heraclitus",
+   "book": "ancient",
+   "state": "open"
+  },
+  {
+   "text": "Parmenides: what is, is one (not yet read by the model).",
+   "order": 1,
+   "name": "Parmenides",
+   "id": "parmenides",
+   "claim": "Hall.parmenides",
+   "book": "ancient",
+   "state": "open"
+  },
+  {
+   "text": "Socrates: the examined life (not yet read by the model).",
+   "order": 2,
+   "name": "Socrates",
+   "id": "socrates",
+   "claim": "Hall.socrates",
+   "book": "ancient",
+   "state": "open"
+  },
+  {
+   "text": "Plato: forms behind appearances (not yet read by the model).",
+   "order": 3,
+   "name": "Plato",
+   "id": "plato",
+   "claim": "Hall.plato",
+   "book": "ancient",
+   "state": "open"
+  },
+  {
+   "text": "Aristotle: form in matter; the soul as the form of a body (not yet read by the model).",
+   "order": 4,
+   "name": "Aristotle",
+   "id": "aristotle",
+   "claim": "Hall.aristotle",
+   "book": "ancient",
+   "state": "open"
+  },
+  {
+   "text": "Augustine: time as the mind's distension (not yet read by the model).",
+   "order": 5,
+   "name": "Augustine",
+   "id": "augustine",
+   "claim": "Hall.augustine",
+   "book": "catholic",
+   "state": "open"
+  },
+  {
+   "text": "Aquinas: the soul as the form of the body (not yet read by the model).",
+   "order": 6,
+   "name": "Aquinas",
+   "id": "aquinas",
+   "claim": "Hall.aquinas",
+   "book": "catholic",
+   "state": "open"
+  },
+  {
+   "text": "Ockham: do not multiply entities (not yet read by the model).",
+   "order": 7,
+   "name": "Ockham",
+   "id": "ockham",
+   "claim": "Hall.ockham",
+   "book": "catholic",
+   "state": "open"
+  },
+  {
+   "text": "Descartes: two substances, mind and body (not yet read by the model).",
+   "order": 8,
+   "name": "Descartes",
+   "id": "descartes",
+   "claim": "Hall.descartes",
+   "book": "modern",
+   "state": "open"
+  },
+  {
+   "text": "Spinoza: one state, two descriptions. Equal states have equal body and mind descriptions (parallelism), and the body description does not fix the mind's (monism without reduction).",
+   "order": 9,
+   "name": "Spinoza",
+   "id": "spinoza",
+   "claim": "Hall.spinoza",
+   "book": "modern",
+   "state": "kernel-verified"
+  },
+  {
+   "text": "Locke: the mind's ideas from experience (not yet read by the model).",
+   "order": 10,
+   "name": "Locke",
+   "id": "locke",
+   "claim": "Hall.locke",
+   "book": "modern",
+   "state": "open"
+  },
+  {
+   "text": "Leibniz: monads, each mirroring the whole (not yet read by the model).",
+   "order": 11,
+   "name": "Leibniz",
+   "id": "leibniz",
+   "claim": "Hall.leibniz",
+   "book": "modern",
+   "state": "open"
+  },
+  {
+   "text": "Hume: the self as a bundle of perceptions (not yet read by the model).",
+   "order": 12,
+   "name": "Hume",
+   "id": "hume",
+   "claim": "Hall.hume",
+   "book": "modern",
+   "state": "open"
+  },
+  {
+   "text": "Kant: an appearance is the observer's categories applied to the thing in itself; the same categories give the same appearance, and different things in themselves can look the same.",
+   "order": 13,
+   "name": "Kant",
+   "id": "kant",
+   "claim": "Hall.kant",
+   "book": "modern",
+   "state": "kernel-verified"
+  },
+  {
+   "text": "Hegel: the dialectic: a state, its opposite, their synthesis (not yet read by the model).",
+   "order": 14,
+   "name": "Hegel",
+   "id": "hegel",
+   "claim": "Hall.hegel",
+   "book": "modern",
+   "state": "open"
+  },
+  {
+   "text": "Gabriel: a field of sense zoomed to another scale keeps its rules and its rationality, and zooming twice is zooming once.",
+   "order": 15,
+   "name": "Gabriel",
+   "id": "gabriel",
+   "claim": "Hall.gabriel",
+   "book": "after",
+   "state": "kernel-verified"
+  },
+  {
+   "text": "Cantor (and Russell's rule): no level holds a complete model of itself, and the level above represents every part of it: maps nest forever, the territory never does.",
+   "order": 16,
+   "name": "Cantor",
+   "id": "cantor",
+   "claim": "Hall.cantor",
+   "book": "after",
+   "state": "kernel-verified"
+  }
+ ]
+}

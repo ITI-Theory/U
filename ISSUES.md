@@ -7329,6 +7329,9 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       loop and each `*_CHOICES` list), the contract a view `.choice setting value`, and each idea a named entry.
       The contract now: 13 shown (the core's 8 with the plates, ideas 1, 3, 4, 6, 8), 4 missing (ideas 2 dreams,
       5 the self-model, 7 the hall of philosophers, 9 the book as an impulse), 0 wrong.
+- [x] (28 Nov 20:3x) The contract after ISS-142's options: READING's screened and oscillating choices declared for the two
+      readings; DREAM, HALL and BOOK for ideas (2), (7), (9). Now 16 shown, 1 missing (idea 5, the self-model that never
+      completes: USM inside USM), 0 wrong.
 
 ## ISS-128: Equations: every Pandoc equation matched to its Lean — OPEN
 {{Tags area.sherlock, area.proofs, area.papers}}
@@ -7650,6 +7653,13 @@ and their verdicts change: that is the witness.
       `where` helpers hoisted above their axioms, its local EmotionLang dropped for EmotionOntology's (best guesses,
       each easy to change; the original kept as bld/FieldAxioms.orig.lean). Next: a lean_lib, the books' registry row
       witnessed from it, Philosophy's FieldAxioms rows wired (cause (2) of the specialist volumes' box).
+- [x] (28 Nov 20:3x, Copilot) The rest of (1) and cause (2) below: FieldAxioms is a lean_lib (lakefile: srcDir paper);
+      Books.Common's cRegistry is now its sixteen named axioms (each available, the witness using each), so the row
+      every book shares is derived under assumptions with its receipt naming them, as the books label it; Philosophy's
+      rows 13, 16-19, 21, 22 cite their FieldAxioms names, checked (import FieldAxioms). Measured (#labels):
+      Gateway 16 agree, 3 understated, 1 unrecorded, 0 unbacked, 0 contradicted (was 1 disagreeing); Philosophy
+      Appendix A 44 agree, 8 understated, 1 unrecorded, 0 unbacked, 0 contradicted (was 39 and 8 unbacked). The
+      other books' registry rows point to the same claim. The generator (philskel) no longer skips FieldAxioms.
 - [ ] (28 Nov, found by the Lean model, TTheory/Books/Physics.lean: the label check) The physics volume's ledger:
       13 of 22 agree, 5 understated, 1 unrecorded, 3 unbacked, 0 contradicted. Unbacked (the label promises a
       derivation the model does not hold): row 12 "P21 identifies Lambda with a vacuum amplitude"
@@ -8929,9 +8939,24 @@ development result"). The answers, each now a rule:
    a packaged app (the stores of ISS-132's form-factors box: a local install, not only a channel).
 
 Plan, each a box when started:
-- [ ] Ideas (2), (7), (9) as their options (settings with a hash each), checked against the contract (ISS-127).
-- [ ] `programmeReading` as four options, undecided the default; the books' sentences that choose one, listed.
-- [ ] The philosophy track: philosophers' claims as a layer; the user's chosen philosophies at the top level.
+- [x] (28 Nov 20:3x, Copilot) Ideas (2), (7), (9) as their options, each a setting with a hash, each choice declared in the
+      contract (ISS-127: now 16 of 17 shown, only (5) missing): DREAM (dream.js: STATE, DRIFT after 45 s alone, LENS, PLACE
+      the dream room); HALL (hall.js: the 3D hall, the quiet map, both; doors from TTheory.Hall, 18 doors, 5 lit:
+      Russell, Spinoza, Kant, Gabriel, Cantor; a dark door is a thinker not yet read, the list of what to model next);
+      BOOK (book.js: SIDE, your scrolling the impulses; CINEMA, it plays itself; FOLLOW, the scene opens the paragraph
+      naming its level; philosophy chapters 4 and 19, 121 paragraphs, each as strong as its labels, scripts/impulse.py;
+      J(t) and φ = K * J drawn live). 
+pm run check:settings: every choice through its select. Best guesses to
+      review: the dream's look, the hall's corridor, which chapters the book reads, impulse strength by label.
+- [x] (28 Nov 20:0x) `programmeReading` as four options (Core.Reading: screened, oscillating, byLevel, undecided; the
+      default undecided, `programme_undecided`; `levelReading` the by-level guess: the planet and up screened, life and
+      mind oscillating). In the app, READING (`#reading=`): the gravity question draws both by default, or one. Found on the
+      way: the app had drawn only the oscillating Green function while the core read screened.
+- [ ] The books' sentences that choose one reading, listed and reworded where they choose.
+- [x] (28 Nov 20:3x, first form) The philosophy track: the hall's map keeps YOUR PHILOSOPHIES (a thinker starred, or your
+      own named with what it says), on this machine.
+- [ ] The track's second form: the levels read through your chosen philosophies (a lens per door), and yours as a layer
+      in the model once written in an install.
 - [ ] A user's layer: the DSL edited in an install (the VS Code extension, Neovim; later a packaged app), saved as
       `.aff`, compiled by USC; the browser shows it read-only.
 - [ ] The therapist's tour: a question, a flight plan through the model's answers, ending in the REPL with a

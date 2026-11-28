@@ -164,6 +164,27 @@ as a browser app window titled `USM · <tile>` and each outside app as itself, a
 on this monitor with Win32 (no tiling manager to install; an open window is moved, not opened twice).
 Checks: `npm run check:wm` (the tree), `npm run check:tiles` (the page).
 
+## The philosophy settings: READING, DREAM, HALL
+
+Each is a select in SETTINGS with its own hash (the screen reference), and each choice is declared in the
+visualisation contract (`TTheory/Contract.lean`), so Lean decides that the app shows it (ISS-142).
+
+- **READING** (`#reading=`): which reading of the field equation the gravity question draws: UNDECIDED (both,
+  the default: the programme's choice is not to choose, `Core.programmeReading`), SCREENED (∇² − k²: e^(−kr)/r),
+  OSCILLATING (∇² + k²: cos(kr)/r), BY LEVEL (each level its own; gravity's levels screened, `Core.levelReading`).
+- **DREAM** (`#dream=`, `dream.js`): idea (2). STATE, the whole machine dreams (a warm veil, attractors rising
+  and blending); DRIFT, the same after 45 s alone, any touch wakes it; LENS, the level read as a dream
+  (interpretive); PLACE, the dream room (metaballs rising through a porous surface, the level's words floating
+  up; WAKE or Esc).
+- **HALL** (`#hall=`, `hall.js`): idea (7), the hall of philosophers, from the model (`TTheory.Hall`, exported to
+  `public/model/hall.json` by `make -C sherlock usm-data`): a door for each thinker on the philosophy band, lit
+  as bright as the claim the model reads in them (a dark door: a thinker not yet read). THE HALL is a 3D corridor
+  (arrows or the wheel to walk, click a door), THE MAP the same quietly, with YOUR PHILOSOPHIES: star a thinker,
+  or add your own (kept on this machine; not in the model until written in an install).
+
+Check: `npm run check:settings` (each choice through its select: the hash and what it shows; `--idle` also
+waits out DRIFT).
+
 ## Atriums: the hub standard
 
 Every elevator exit opens into an atrium, a hub with routes going off it (ISS-103). The first is

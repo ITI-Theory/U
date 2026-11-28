@@ -47,6 +47,12 @@ rev = "v4.33.0"
 name = "EmotionOntology"
 srcDir = "paper/proofs"
 
+# The field axioms' registry (paper/FieldAxioms.lean; compiles since 28 Nov, ISS-130): its axioms are what the
+# books' "assumption-bound" rows rest on (TTheory.Books.Common's cRegistry, Philosophy's rows).
+[[lean_lib]]
+name = "FieldAxioms"
+srcDir = "paper"
+
 # The emotions anchored to OpenCyc as types (ISS-063, D12). Not a default target:
 # it imports all of UniversalVocabularyMt from Sherlock's package.
 [[lean_lib]]

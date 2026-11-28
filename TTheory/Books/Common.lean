@@ -7,6 +7,7 @@ import TTheory.Labels
 import TTheory.P2
 import TTheory.P11
 import TTheory.P20
+import FieldAxioms
 
 /-!
 # The books' common claims
@@ -20,18 +21,35 @@ namespace TTheory.Books
 
 open TTheory
 
-opaque axiomRegistry : Prop
 opaque noSorry : Prop
 opaque consciousnessCalibrated : Prop
+
+/-- The registry's axioms (paper/FieldAxioms.lean, a library since 28 Nov, ISS-130), each named: the
+    statement is that each is available, and its witness uses each, so the claim's receipt lists them all
+    (derived under assumptions, as the books label it). -/
+def registryAxioms : Prop :=
+  Nonempty (type_of% @PerceptIsPropagatorPole) ∧ Nonempty (type_of% @AttractorIsHopfieldMinimum) ∧
+  Nonempty (type_of% @TherapyIsRGFlow) ∧ Nonempty (type_of% @TopologicalTraumaRequiresTopologicalIntervention) ∧
+  Nonempty (type_of% @GoldstoneAfterimagePersists) ∧ Nonempty (type_of% @EmotionLangIsUniversal) ∧
+  Nonempty (type_of% @AesopImplementsCoIdentification) ∧
+  Nonempty (type_of% @HypnopompicStateOptimisesCoIdentification) ∧
+  Nonempty (type_of% @HRVIsSomaFieldSpectralDensity) ∧ Nonempty (type_of% @CoIdentificationIsAbduction) ∧
+  Nonempty (type_of% @DyadicPropagatorExists) ∧ Nonempty (type_of% @CTheoremHoldsForSomaField) ∧
+  Nonempty (type_of% @SomaFieldIsQUBO) ∧ Nonempty (type_of% @QuantumTunnelingChangesWindingNumber) ∧
+  Nonempty (type_of% @TopologyIsPhysicsLevelInvariant) ∧ Nonempty (type_of% @WindingFunctorPreservesTopology)
 
 def cRegistry : Claim where
   id := "Books.registry"
   text := "FieldAxioms.lean is an axiom registry; results depending on it are assumption-bound."
-  statement := axiomRegistry
+  statement := registryAxioms
 
-/-! `paper/FieldAxioms.lean` is in no library, nothing imports it, and it does not compile (38
-errors: its types are declared without being inhabited). No result rests on it, so the label
-`derived-under-assumptions` has nothing to point to. -/
+instance : Witness cRegistry := .of
+  ⟨⟨@PerceptIsPropagatorPole⟩, ⟨@AttractorIsHopfieldMinimum⟩, ⟨@TherapyIsRGFlow⟩,
+   ⟨@TopologicalTraumaRequiresTopologicalIntervention⟩, ⟨@GoldstoneAfterimagePersists⟩, ⟨@EmotionLangIsUniversal⟩,
+   ⟨@AesopImplementsCoIdentification⟩, ⟨@HypnopompicStateOptimisesCoIdentification⟩,
+   ⟨@HRVIsSomaFieldSpectralDensity⟩, ⟨@CoIdentificationIsAbduction⟩, ⟨@DyadicPropagatorExists⟩,
+   ⟨@CTheoremHoldsForSomaField⟩, ⟨@SomaFieldIsQUBO⟩, ⟨@QuantumTunnelingChangesWindingNumber⟩,
+   ⟨@TopologyIsPhysicsLevelInvariant⟩, ⟨@WindingFunctorPreservesTopology⟩⟩
 
 def cNoSorry : Claim where
   id := "Books.no-sorry"

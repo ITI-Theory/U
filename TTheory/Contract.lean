@@ -65,8 +65,9 @@ structure Entry where
 /-- The contract, concept by concept. An empty list of views: none declared yet (missing). -/
 def eDial : Entry := ⟨Core.cDial, [.everyLevel "physical", .switch "lens-physics"]⟩
 def eW8 : Entry := ⟨Core.cW8, [.choice "w8-mode" "grid", .choice "w8-mode" "chords"]⟩
-def eScreened : Entry := ⟨Core.cScreened, [.everyLevel "field", .switch "lens-response"]⟩
-def eOscillating : Entry := ⟨Core.cOscillating, [.everyLevel "field", .switch "lens-response"]⟩
+def eScreened : Entry := ⟨Core.cScreened, [.everyLevel "field", .switch "lens-response", .choice "reading-mode" "screened"]⟩
+def eOscillating : Entry := ⟨Core.cOscillating, [.everyLevel "field", .switch "lens-response",
+  .choice "reading-mode" "oscillating"]⟩
 def eAffect : Entry := ⟨Core.cAffect, [.everyLevel "field", .everyLevel "mind", .switch "t-theory"]⟩
 def eAwe : Entry := ⟨Core.cAwe, [.plate "mind-chamber"]⟩
 def eGrammar : Entry := ⟨Core.cGrammar, [.switch "lens-mirror"]⟩
@@ -135,12 +136,15 @@ opaque bookIsAnImpulse : Prop
 def idea (n : Nat) (text : String) (st : Prop) : Claim :=
   { id := s!"Idea.{n}", text := text, statement := st }
 
-/-- (1) the mind chamber's gold threshold plane; (3) the SCREENS setting's TWO; (4) the EYE's FEELING;
-    (6) the mind chamber's echoes (the memory kernel); (8) the city of code's towers coloured by state. -/
+/-- Each idea's views: (1) the mind chamber's gold threshold plane; (2) DREAM's four readings (a state, a
+    drift, a lens, a place); (3) the SCREENS setting's TWO; (4) the EYE's FEELING; (5) none yet; (6) the mind
+    chamber's echoes (the memory kernel); (7) HALL's 3D hall and quiet map (TTheory.Hall's doors); (8) the city
+    of code's towers coloured by state; (9) BOOK's three readings (beside, cinema, follow). -/
 def eIdea1 : Entry := ⟨idea 1 "The threshold as a sea surface: modes below move unseen, a crossing breaks \
   into light." Books.cThreshold.statement, [.plate "mind-chamber"]⟩
 def eIdea2 : Entry := ⟨idea 2 "Dreams: warmer, looser, the surface porous; attractors rise and blend."
-  dreamsAreBlends, []⟩
+  dreamsAreBlends, [.choice "dream-mode" "state", .choice "dream-mode" "idle", .choice "dream-mode" "lens",
+    .choice "dream-mode" "place"]⟩
 def eIdea3 : Entry := ⟨idea 3 "Neutral monism as one state, two screens: physics left, mind right, one state."
   twoScreensOneState, [.choice "screens-mode" "two"]⟩
 def eIdea4 : Entry := ⟨idea 4 "The camera is the subject: fear narrows the view, awe widens it."
@@ -150,30 +154,33 @@ def eIdea5 : Entry := ⟨idea 5 "The self-model that never completes: USM inside
 def eIdea6 : Entry := ⟨idea 6 "Memory as a wake: nothing ripples ahead of now." P10.cRetarded.statement,
   [.plate "mind-chamber"]⟩
 def eIdea7 : Entry := ⟨idea 7 "A hall of philosophers: a door each, with its claim's live state."
-  hallOfPhilosophers, []⟩
+  hallOfPhilosophers, [.choice "hall-mode" "hall", .choice "hall-mode" "map"]⟩
 def eIdea8 : Entry := ⟨idea 8 "Epistemic light: every element as bright as its computed state."
   epistemicLight, [.plate "city"]⟩
 def eIdea9 : Entry := ⟨idea 9 "The book as an impulse: the text a source J(t), scrolling is time."
-  bookIsAnImpulse, []⟩
+  bookIsAnImpulse, [.choice "book-mode" "side", .choice "book-mode" "cinema", .choice "book-mode" "follow"]⟩
 
 def ideaEntries : List Entry :=
   [eIdea1, eIdea2, eIdea3, eIdea4, eIdea5, eIdea6, eIdea7, eIdea8, eIdea9]
 
 def cIdea1 := claimOf eIdea1 true
-def cIdea2 := claimOf eIdea2 false
+def cIdea2 := claimOf eIdea2 true
 def cIdea3 := claimOf eIdea3 true
 def cIdea4 := claimOf eIdea4 true
 def cIdea5 := claimOf eIdea5 false
 def cIdea6 := claimOf eIdea6 true
-def cIdea7 := claimOf eIdea7 false
+def cIdea7 := claimOf eIdea7 true
 def cIdea8 := claimOf eIdea8 true
-def cIdea9 := claimOf eIdea9 false
+def cIdea9 := claimOf eIdea9 true
 
 instance : Witness cIdea1 := .of (show visualised eIdea1 by unfold visualised; decide)
+instance : Witness cIdea2 := .of (show visualised eIdea2 by unfold visualised; decide)
 instance : Witness cIdea3 := .of (show visualised eIdea3 by unfold visualised; decide)
 instance : Witness cIdea4 := .of (show visualised eIdea4 by unfold visualised; decide)
 instance : Witness cIdea6 := .of (show visualised eIdea6 by unfold visualised; decide)
+instance : Witness cIdea7 := .of (show visualised eIdea7 by unfold visualised; decide)
 instance : Witness cIdea8 := .of (show visualised eIdea8 by unfold visualised; decide)
+instance : Witness cIdea9 := .of (show visualised eIdea9 by unfold visualised; decide)
 
 def ideaClaims : List Claim := [cIdea1, cIdea2, cIdea3, cIdea4, cIdea5, cIdea6, cIdea7, cIdea8, cIdea9]
 

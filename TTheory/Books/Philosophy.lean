@@ -6,6 +6,7 @@ Authors: Alistair Johnson
 import TTheory.Books.Common
 import TTheory.P10
 import TTheory.Core
+import FieldAxioms
 import BRECVEMAField
 import BRECVEMAVariational
 import CosmologicalConstant
@@ -29,8 +30,8 @@ Source: `books/T-Theory/philosophy/book-philosophy.md`, Appendix A. Each row's S
 programme's Lean as `File.lean::Name`; every name cited is checked to exist with the type it has
 (`Nonempty (type_of% @Name)`, witnessed by the name: for a theorem, its statement; for a
 definition, that it is defined), so a row's state is its citations' state, and a theorem resting
-on an axiom says so. Names in FieldAxioms.lean (which does not compile) are not checked: those
-rows are open. Rows " + ", ".join(str(x[0]) for x in alone) + " (DyadicField) are in
+on an axiom says so. Names in FieldAxioms.lean (a library since 28 Nov, ISS-130) are its axioms:
+those rows are derived under them. Rows " + ", ".join(str(x[0]) for x in alone) + " (DyadicField) are in
 `TTheory.Books.Philosophy.Dyadic`: DyadicField's root `J` clashes with SchwartzNuclear's
 (through OSforGFF), so they cannot share an environment with this module.
 -/
@@ -140,13 +141,12 @@ def c12 : Claim where
 instance : Witness c12 := .of ⟨@LimbicHopfield.adhd_hotter_than_autism⟩
 
 
-/-- Cited, not checked: AttractorIsHopfieldMinimum. -/
-opaque row13 : Prop
-
 def c13 : Claim where
   id := "Philosophy.ledger-13"
   text := "Trauma as attractor deformation is a model."
-  statement := row13
+  statement := Nonempty (type_of% @AttractorIsHopfieldMinimum)
+
+instance : Witness c13 := .of ⟨@AttractorIsHopfieldMinimum⟩
 
 
 def c14 : Claim where
@@ -170,40 +170,36 @@ instance [h : Witness P10.cRetarded] : Witness c15 := .of h.proof
 instance [r : Refutation P10.cRetarded] : Refutation c15 := .of r.disproof
 
 
-/-- Cited, not checked: PerceptIsPropagatorPole. -/
-opaque row16 : Prop
-
 def c16 : Claim where
   id := "Philosophy.ledger-16"
   text := "Percepts as propagator poles are admitted as an axiom."
-  statement := row16
+  statement := Nonempty (type_of% @PerceptIsPropagatorPole)
 
+instance : Witness c16 := .of ⟨@PerceptIsPropagatorPole⟩
 
-/-- Cited, not checked: AttractorIsHopfieldMinimum. -/
-opaque row17 : Prop
 
 def c17 : Claim where
   id := "Philosophy.ledger-17"
   text := "Attractors as Hopfield minima are admitted as an axiom."
-  statement := row17
+  statement := Nonempty (type_of% @AttractorIsHopfieldMinimum)
 
+instance : Witness c17 := .of ⟨@AttractorIsHopfieldMinimum⟩
 
-/-- Cited, not checked: TherapyIsRGFlow. -/
-opaque row18 : Prop
 
 def c18 : Claim where
   id := "Philosophy.ledger-18"
   text := "Therapy as RG flow is admitted as an axiom."
-  statement := row18
+  statement := Nonempty (type_of% @TherapyIsRGFlow)
 
+instance : Witness c18 := .of ⟨@TherapyIsRGFlow⟩
 
-/-- Cited, not checked: TopologicalTraumaRequiresTopologicalIntervention. -/
-opaque row19 : Prop
 
 def c19 : Claim where
   id := "Philosophy.ledger-19"
   text := "Topological trauma requiring topological intervention is an axiom."
-  statement := row19
+  statement := Nonempty (type_of% @TopologicalTraumaRequiresTopologicalIntervention)
+
+instance : Witness c19 := .of ⟨@TopologicalTraumaRequiresTopologicalIntervention⟩
 
 
 opaque row20 : Prop
@@ -214,22 +210,20 @@ def c20 : Claim where
   statement := row20
 
 
-/-- Cited, not checked: CoIdentificationIsAbduction. -/
-opaque row21 : Prop
-
 def c21 : Claim where
   id := "Philosophy.ledger-21"
   text := "Co-identification as abduction is formalised axiomatically."
-  statement := row21
+  statement := Nonempty (type_of% @CoIdentificationIsAbduction)
 
+instance : Witness c21 := .of ⟨@CoIdentificationIsAbduction⟩
 
-/-- Cited, not checked: AesopImplementsCoIdentification. -/
-opaque row22 : Prop
 
 def c22 : Claim where
   id := "Philosophy.ledger-22"
   text := "Aesop/co-identification is only weakly encoded."
-  statement := row22
+  statement := Nonempty (type_of% @AesopImplementsCoIdentification)
+
+instance : Witness c22 := .of ⟨@AesopImplementsCoIdentification⟩
 
 
 

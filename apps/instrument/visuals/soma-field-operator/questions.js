@@ -141,10 +141,29 @@ function orderedQuestions(questions) {
 
 // Radial profiles in units of GM/r0 against x = r/r0, where r0 is the zero-gravity radius
 // (attraction balanced by Lambda: Lambda c^2 / 3 = GM / r0^3). GR, weak field:
-// Phi = -(1/x + x^2/2). The programme's Green function of (nabla^2 + k^2) G = delta, real part:
-// -cos(kappa x)/x with kappa = k r0 = 1 for the picture. Both tend to Newton's -1/x as x -> 0.
+// Phi = -(1/x + x^2/2). The programme's Green function, in its two readings (TTheory.Core):
+// oscillating, (nabla^2 + k^2) G = delta, real part -cos(kappa x)/x; screened, (nabla^2 - k^2) G = delta,
+// -exp(-kappa x)/x; kappa = k r0 = 1 for the picture. All tend to Newton's -1/x as x -> 0.
 export function greenProfiles(x, kappa = 1) {
-  return { newton: -1 / x, gr: -(1 / x + (x * x) / 2), green: -Math.cos(kappa * x) / x };
+  return { newton: -1 / x, gr: -(1 / x + (x * x) / 2), green: -Math.cos(kappa * x) / x, screened: -Math.exp(-kappa * x) / x };
+}
+
+// READING (ISS-142, the author: "neither of us can decide ... let's do 3, and hedge as well as an option"):
+// which reading of the field equation the gravity question draws. Core.programmeReading is undecided,
+// so both are drawn by default; BY LEVEL reads gravity's levels screened (Core.levelReading).
+export const READING_CHOICES = [
+  { id: 'undecided', label: 'UNDECIDED (BOTH)' },
+  { id: 'screened', label: 'SCREENED (∇² − k²)' },
+  { id: 'oscillating', label: 'OSCILLATING (∇² + k²)' },
+  { id: 'by-level', label: 'BY LEVEL' },
+];
+let reading = 'undecided';
+const readingCurves = () => ({ undecided: ['green', 'screened'], screened: ['screened'], oscillating: ['green'],
+  'by-level': ['screened'] })[reading] ?? ['green', 'screened'];
+/** Set the reading and redraw every gravity question's profile on the page. */
+export function setReading(id) {
+  reading = READING_CHOICES.some(c => c.id === id) ? id : 'undecided';
+  document.querySelectorAll('.gravity-question-green').forEach(drawGreenProfiles);
 }
 
 function drawGreenProfiles(canvas) {
@@ -183,11 +202,15 @@ function drawGreenProfiles(canvas) {
   };
   curve('newton', 'rgba(234,245,255,0.55)', [6, 6]);
   curve('gr', '#14e5ff', []);
-  curve('green', '#ff3bce', []);
+  const shown = readingCurves();
+  if (shown.includes('green')) curve('green', '#ff3bce', []);
+  if (shown.includes('screened')) curve('screened', '#f6c75a', [2, 4]);
   ctx.font = '700 14px Space Mono, monospace';
   ctx.fillStyle = '#14e5ff'; ctx.fillText('GR + Λ', px(2.0), py(greenProfiles(2.0).gr) + 18);
-  ctx.fillStyle = '#ff3bce'; ctx.fillText('Green, −cos(kr)/r', px(1.75), py(greenProfiles(1.75).green) - 10);
+  if (shown.includes('green')) { ctx.fillStyle = '#ff3bce'; ctx.fillText('Green, −cos(kr)/r', px(1.75), py(greenProfiles(1.75).green) - 10); }
+  if (shown.includes('screened')) { ctx.fillStyle = '#f6c75a'; ctx.fillText('screened, −e^(−kr)/r', px(1.45), py(greenProfiles(1.45).screened) + 22); }
   ctx.fillStyle = 'rgba(234,245,255,0.75)'; ctx.fillText('Newton −1/r', px(0.62), py(-1 / 0.62) + 20);
+  canvas.dataset.reading = reading;
 }
 
 function createGravityScene(scene, THREE) {

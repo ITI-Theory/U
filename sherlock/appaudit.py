@@ -211,6 +211,24 @@ def features() -> int:
     return 0
 
 
+def hall() -> int:
+    """The hall of philosophers for the app (ISS-142, idea 7): the doors (bld/usc/hall-doors.json, from
+    TTheory.Hall) with each claim's computed state (bld/usc/model.json); a claim the export does not list
+    (a thinker not yet read) is open. Writes the app's public/model/hall.json."""
+    usc = U / "bld" / "usc"
+    doors = json.loads((usc / "hall-doors.json").read_text(encoding="utf-8"))["doors"]
+    states = {c["id"]: c["state"] for c in json.loads((usc / "model.json").read_text(encoding="utf-8"))["claims"]}
+    for d in doors:
+        d["state"] = states.get(d["claim"], "open")
+    out = APP / "public" / "model" / "hall.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"generated": "by sherlock/appaudit.py hall from TTheory.Hall; do not edit",
+                               "doors": doors}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    lit = sum(d["state"] != "open" for d in doors)
+    print(f"hall: {len(doors)} doors, {lit} lit -> {out}")
+    return 0
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
@@ -222,6 +240,8 @@ def main() -> int:
         return lean()
     if cmd == "features":
         return features()
+    if cmd == "hall":
+        return hall()
     print(__doc__)
     return 1
 

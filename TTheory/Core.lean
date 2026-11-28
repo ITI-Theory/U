@@ -135,16 +135,30 @@ def cOscillating : Claim where
 
 instance : Witness cOscillating := .of ⟨@Fishing.Gravity.wave_solves⟩
 
-/-- The two readings of the master equation. -/
+/-- The readings of the master equation: the two proved above, each level its own, or none chosen. -/
 inductive Reading where
   | screened | oscillating
+  /-- each level reads it its own way (`levelReading`) -/
+  | byLevel
+  /-- not chosen: both stay, and the books say so where they choose one -/
+  | undecided
   deriving DecidableEq, Repr
 
-/-- The programme's reading, decided (28 Nov, the author's "pick one and leave the options open"):
-    screened, the one gravity needs (a mass term, Newton's 1/r in the limit). The other stays
-    proved beside it (`cOscillating`); change this line to read it the other way. Whether nature
-    reads it so is open (`cSign`). -/
-def programmeReading : Reading := .screened
+/-- The readings a user can pick (USM's READING setting, ISS-142). -/
+def readings : List Reading := [.undecided, .screened, .oscillating, .byLevel]
+
+/-- `byLevel`'s map, a best guess (ISS-142, easy to change): gravity's levels (the planet and up, where
+    the field must give Newton's 1/r) screened; the levels of life and mind, where the field's modes ring,
+    oscillating. -/
+def levelReading (sector : String) : Reading :=
+  if sector ∈ ["earth", "cosmos"] then .screened else .oscillating
+
+/-- The programme's reading (author, 28 Nov 19:xx: "neither of us can decide ... let's do 3, and hedge as
+    well as an option ... if we genuinely can't decide ... then that's our decision"): undecided. Both
+    readings stay proved (`cScreened`, `cOscillating`); whether nature reads it screened is open (`cSign`). -/
+def programmeReading : Reading := .undecided
+
+theorem programme_undecided : programmeReading = .undecided ∧ readings.length = 4 := ⟨rfl, rfl⟩
 
 /-- Whether the screened reading is the right one for the field: open (COID-GRAV-1). -/
 opaque masterIsScreened : Prop
@@ -152,7 +166,7 @@ opaque masterIsScreened : Prop
 def cSign : Claim where
   id := "Core.sign"
   text := "The master equation is the screened one (a mass term, decaying), as gravity needs (the \
-    programme reads it so, Core.programmeReading; whether it is right is open)."
+    programme leaves it undecided, Core.programmeReading; whether it is right is open)."
   statement := masterIsScreened
 
 /-! ## 4. The body-neural tensor -/

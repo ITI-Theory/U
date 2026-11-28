@@ -32,7 +32,8 @@ export function createPokeFx() {
     g.clearRect(0, 0, innerWidth, innerHeight);
     for (let i = pokes.length - 1; i >= 0; i--) {
       const p = pokes[i];
-      const t = (now - p.born) / 1000;
+      // a poke fired between frames is stamped after this frame's time: its age is never below zero
+      const t = Math.max(0, (now - p.born) / 1000);
       if (t > 2.6) { pokes.splice(i, 1); continue; }
       const R = Math.hypot(innerWidth, innerHeight) * 0.42;
       // the impulse: a bright dot falling in from above

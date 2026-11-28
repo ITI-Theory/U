@@ -27,10 +27,13 @@ import { createVeil } from './veil.js';
 let elevatorVeil = null;
 import { createGallery } from './gallery.js';
 import { createScribe } from './scribe.js';
-import { createQuestionTours } from './questions.js';
+import { createQuestionTours, READING_CHOICES, setReading } from './questions.js';
 import { createEye, EYE_CHOICES, HUD_CHOICES, loadChoice } from './eye.js';
 import { W8_CHOICES, loadCore, renderGrid, createChords } from './w8.js';
 import { TWO_SCREENS_CHOICES, createTwoScreens } from './two-screens.js';
+import { DREAM_CHOICES, createDream } from './dream.js';
+import { HALL_CHOICES, createHall } from './hall.js';
+import { BOOK_CHOICES, createBook } from './book.js';
 import { createTimeAxis } from './time-axis.js';
 import { createDimensionDynamics } from './dynamics.js';
 import { createPanelManager } from './panels.js';
@@ -720,6 +723,26 @@ brecvemaLayer.visible = false;
 // BRECVEMA inspector, the chords between the nodes above; the setting chooses which (applyW8).
 const w8Grid = document.querySelector('#w8-grid');
 const twoScreens = createTwoScreens();
+// The book's paragraphs as impulses: each pokes the field as hard as its evidence labels let it (book.js).
+const book = createBook({ base: import.meta.env.BASE_URL, onImpulse: strength => firePoke(strength) });
+// LEAVE the hall: closed, as if chosen in the settings.
+const hall = createHall({ base: import.meta.env.BASE_URL, onClose: () => {
+  state.hall = 'off';
+  try { localStorage.setItem('usm-hall', 'off'); } catch { /* strict mode */ }
+  const select = document.querySelector('#hall-mode');
+  if (select) select.value = 'off';
+  hall.set('off');
+  writeHashState();
+} });
+// WAKE in the dream room: back to awake, as if chosen in the settings.
+const dream = createDream({ onWake: () => {
+  state.dream = 'off';
+  try { localStorage.setItem('usm-dream', 'off'); } catch { /* strict mode */ }
+  const select = document.querySelector('#dream-mode');
+  if (select) select.value = 'off';
+  dream.set('off');
+  writeHashState();
+} });
 let w8Chords = null;
 function applyW8() {
   const grid = state.w8 === 'grid' || state.w8 === 'both';
@@ -1301,6 +1324,10 @@ function readHashState() {
     hud: params.get('hud'),
     w8: params.get('w8'),
     screens: params.get('screens'),
+    reading: params.get('reading'),
+    dream: params.get('dream'),
+    hall: params.get('hall'),
+    book: params.get('book'),
   };
 }
 
@@ -1330,6 +1357,14 @@ const state = {
   w8: loadChoice('usm-w8', W8_CHOICES, 'grid'),
   // One state, two screens (two-screens.js, ISS-127): the level read in physics' words and the mind's, side by side.
   screens: loadChoice('usm-screens', TWO_SCREENS_CHOICES, 'one'),
+  // The field equation's reading the gravity question draws (questions.js, ISS-142): undecided, both.
+  reading: loadChoice('usm-reading', READING_CHOICES, 'undecided'),
+  // Dreams (dream.js, ISS-142, idea 2): awake, a state, a drift when idle, a lens, a place.
+  dream: loadChoice('usm-dream', DREAM_CHOICES, 'off'),
+  // The hall of philosophers (hall.js, ISS-142, idea 7): closed, the 3D hall, the quiet map, both.
+  hall: loadChoice('usm-hall', HALL_CHOICES, 'off'),
+  // The book as an impulse (book.js, ISS-142, idea 9): closed, beside (your scrolling), cinema, follow.
+  book: loadChoice('usm-book', BOOK_CHOICES, 'off'),
   developerSources: false,
   libraryOpen: false,
   viewMode: '3d',
@@ -1752,6 +1787,10 @@ function applyHashState({ render = true } = {}) {
   if (HUD_CHOICES.some(choice => choice.id === hashState.hud)) state.hud = hashState.hud;
   if (W8_CHOICES.some(choice => choice.id === hashState.w8)) state.w8 = hashState.w8;
   if (TWO_SCREENS_CHOICES.some(choice => choice.id === hashState.screens)) state.screens = hashState.screens;
+  if (READING_CHOICES.some(choice => choice.id === hashState.reading)) state.reading = hashState.reading;
+  if (DREAM_CHOICES.some(choice => choice.id === hashState.dream)) state.dream = hashState.dream;
+  if (HALL_CHOICES.some(choice => choice.id === hashState.hall)) state.hall = hashState.hall;
+  if (BOOK_CHOICES.some(choice => choice.id === hashState.book)) state.book = hashState.book;
   if (hashState.hasDim && ['4', '8', '11'].includes(hashState.dim)) {
     state.level = Number(hashState.dim);
   }
@@ -2424,6 +2463,10 @@ function hashForState() {
   if (state.hud !== 'scale') params.set('hud', state.hud);
   if (state.w8 !== 'grid') params.set('w8', state.w8);
   if (state.screens !== 'one') params.set('screens', state.screens);
+  if (state.reading !== 'undecided') params.set('reading', state.reading);
+  if (state.dream !== 'off') params.set('dream', state.dream);
+  if (state.hall !== 'off') params.set('hall', state.hall);
+  if (state.book !== 'off') params.set('book', state.book);
   if (state.eraId) params.set('era', state.eraId);
   if (state.questionId) params.set('q', state.questionId);
   if (state.compare) params.set('compare', '1');
@@ -2590,6 +2633,8 @@ function updateScaleReadout() {
   twoScreens.show(state.screens === 'two' && state.tTheory);
   twoScreens.render({ label: plate.label, physical: physicalReading, mind: plate.atlas_rows?.mind ?? integrationReading,
     physicalBadge: plate.claims?.physical, mindBadge: plate.claims?.mind });
+  dream.render({ label: plate.label, mind: plate.atlas_rows?.mind ?? integrationReading });
+  book.follow(plate.id);
   const route = getScalePath(state.route);
   const edge = pathEdgesFor(route).find(candidate => candidate?.from === plate.id)
     ?? pathEdgesFor(route).find(candidate => candidate?.to === plate.id);
@@ -2741,7 +2786,7 @@ displayPreset.addEventListener('change', () => {
   persistDisplaySections();
   updateScaleReadout();
 });
-for (const [id, key, choices, storage] of [['#eye-mode', 'eye', EYE_CHOICES, 'usm-eye'], ['#hud-mode', 'hud', HUD_CHOICES, 'usm-hud'], ['#w8-mode', 'w8', W8_CHOICES, 'usm-w8'], ['#screens-mode', 'screens', TWO_SCREENS_CHOICES, 'usm-screens']]) {
+for (const [id, key, choices, storage] of [['#eye-mode', 'eye', EYE_CHOICES, 'usm-eye'], ['#hud-mode', 'hud', HUD_CHOICES, 'usm-hud'], ['#w8-mode', 'w8', W8_CHOICES, 'usm-w8'], ['#screens-mode', 'screens', TWO_SCREENS_CHOICES, 'usm-screens'], ['#reading-mode', 'reading', READING_CHOICES, 'usm-reading'], ['#dream-mode', 'dream', DREAM_CHOICES, 'usm-dream'], ['#hall-mode', 'hall', HALL_CHOICES, 'usm-hall'], ['#book-mode', 'book', BOOK_CHOICES, 'usm-book']]) {
   const select = document.querySelector(id);
   for (const choice of choices) select.add(new Option(choice.label, choice.id));
   select.value = state[key];
@@ -2757,6 +2802,27 @@ for (const [id, key, choices, storage] of [['#eye-mode', 'eye', EYE_CHOICES, 'us
   addEventListener('hashchange', () => { select.value = state[key]; });
   // the hash is applied to the state by its own listener: read it after that, not before
   if (key === 'screens') select.addEventListener('change', updateScaleReadout);
+  if (key === 'book') {
+    book.set(state.book);
+    book.follow(activeLevel().id);
+    select.addEventListener('change', () => { book.set(state.book); book.follow(activeLevel().id); });
+    addEventListener('hashchange', () => setTimeout(() => { select.value = state.book; book.set(state.book); book.follow(activeLevel().id); }));
+  }
+  if (key === 'hall') {
+    hall.set(state.hall);
+    select.addEventListener('change', () => hall.set(state.hall));
+    addEventListener('hashchange', () => setTimeout(() => { select.value = state.hall; hall.set(state.hall); }));
+  }
+  if (key === 'dream') {
+    dream.set(state.dream);
+    select.addEventListener('change', () => dream.set(state.dream));
+    addEventListener('hashchange', () => setTimeout(() => { select.value = state.dream; dream.set(state.dream); }));
+  }
+  if (key === 'reading') {
+    setReading(state.reading);
+    select.addEventListener('change', () => setReading(state.reading));
+    addEventListener('hashchange', () => setTimeout(() => { select.value = state.reading; setReading(state.reading); }));
+  }
   if (key === 'w8') {
     select.addEventListener('change', applyW8);
     addEventListener('hashchange', () => setTimeout(() => { select.value = state.w8; applyW8(); }));

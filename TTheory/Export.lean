@@ -210,3 +210,16 @@ def coreData : Json :=
 
 open Lean in
 #eval IO.FS.writeFile "bld/usc/core.json" (coreData.pretty ++ "\n")
+
+open Lean in
+/-- The hall of philosophers' doors for the Soma Machine (ISS-142, idea 7): each door's thinker, place and
+    claim id; `sherlock/appaudit.py hall` adds each claim's state from model.json. -/
+def hallData : Json :=
+  Json.mkObj [
+    ("generated", toJson "by `lake env lean TTheory/Export.lean` from TTheory.Hall; do not edit"),
+    ("doors", Json.arr (TTheory.Hall.doors.map fun d => Json.mkObj [("id", toJson d.id), ("name", toJson d.name),
+      ("order", toJson d.order), ("book", toJson d.book), ("claim", toJson d.claim.id),
+      ("text", toJson d.claim.text)]).toArray)]
+
+open Lean in
+#eval IO.FS.writeFile "bld/usc/hall-doors.json" (hallData.pretty ++ "\n")

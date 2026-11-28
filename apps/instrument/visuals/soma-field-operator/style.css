@@ -1188,3 +1188,78 @@ body.screen-poked::after { content: ''; position: fixed; inset: 0; z-index: 9999
 .two-screens__side + .two-screens__side { border-left: 1px solid #5ee7ff55; }
 .two-screens__side h3 { margin: 0 0 4px; font-size: 11px; color: #ff3bce; letter-spacing: 0.1em; }
 .two-screens__side small { color: #8aa; }
+
+/* Dreams (dream.js, ISS-142, idea 2): STATE and DRIFT veil the whole machine; LENS reads the level as a dream;
+   PLACE is the dream room. */
+.dream-veil { position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: 0; transition: opacity 4s ease;
+  backdrop-filter: sepia(.32) saturate(1.35) hue-rotate(-16deg) blur(1.1px);
+  background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(40,10,40,.55) 100%); }
+body.is-dreaming .dream-veil { opacity: 1; }
+.dream-veil i { position: absolute; width: 34vmin; height: 34vmin; border-radius: 50%; mix-blend-mode: screen; filter: blur(28px);
+  background: radial-gradient(circle, rgba(255,150,90,.32), transparent 70%); animation: dream-rise 26s linear infinite; }
+.dream-veil i:nth-child(1) { left: 12%; animation-delay: -3s; }
+.dream-veil i:nth-child(2) { left: 38%; animation-delay: -11s; background: radial-gradient(circle, rgba(255,59,206,.26), transparent 70%); }
+.dream-veil i:nth-child(3) { left: 61%; animation-delay: -17s; }
+.dream-veil i:nth-child(4) { left: 80%; animation-delay: -7s; background: radial-gradient(circle, rgba(246,199,90,.28), transparent 70%); }
+@keyframes dream-rise { from { top: 105%; transform: translateX(0) scale(.8); } 50% { transform: translateX(6vmin) scale(1.15); } to { top: -40%; transform: translateX(-4vmin) scale(.9); } }
+.dream-lens { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); width: min(620px, 70vw); z-index: 45; padding: 10px 14px;
+  font: 12px/1.5 monospace; color: #ffe9d6; background: rgba(46,16,44,.82); border: 1px solid rgba(255,150,90,.5); border-radius: 10px;
+  box-shadow: 0 0 28px rgba(255,120,80,.25); }
+.dream-lens h3 { margin: 0 0 4px; font-size: 11px; letter-spacing: .12em; color: #ffb37a; }
+.dream-lens small { color: #c9a; }
+.dream-room { position: fixed; inset: 0; z-index: 5000; background: #1a0a1e; overflow: hidden; }
+.dream-room canvas { position: absolute; inset: 0; width: 100%; height: 100%; filter: blur(6px) saturate(1.2); }
+.dream-room__words span { position: absolute; bottom: -10%; font: 700 clamp(14px, 2vw, 26px) 'Space Mono', monospace; letter-spacing: .12em;
+  color: rgba(255,233,214,.75); text-transform: uppercase; text-shadow: 0 0 18px rgba(255,120,80,.8); animation: dream-word 32s linear infinite; }
+@keyframes dream-word { from { bottom: -10%; opacity: 0; } 15% { opacity: .9; } 85% { opacity: .6; } to { bottom: 110%; opacity: 0; } }
+.dream-room__say { position: absolute; left: 24px; top: 20px; margin: 0; font: 700 13px/1.4 monospace; letter-spacing: .12em; color: #ffd2a8; opacity: 1; text-shadow: 0 0 10px rgba(0,0,0,.8); }
+.dream-room__wake { position: absolute; right: 24px; top: 14px; left: auto; bottom: auto; width: auto; height: auto; margin: 0; padding: 8px 12px; font: 700 12px monospace; letter-spacing: .1em;
+  color: #ffe9d6; background: rgba(0,0,0,.35); border: 1px solid rgba(255,179,122,.6); border-radius: 4px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .dream-veil i, .dream-room__words span { animation: none; } }
+/* The hall of philosophers (hall.js, ISS-142, idea 7): the 3D hall, the quiet map, your philosophies. */
+.hall-room { position: fixed; inset: 0; z-index: 5000; background: #05070e; }
+.hall-room__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hall-room__say { position: absolute; left: 24px; top: 20px; margin: 0; font: 700 13px/1.4 monospace; letter-spacing: .1em; color: #f6c75a; text-shadow: 0 0 10px #000; }
+.hall-room__exit { position: absolute; right: 24px; top: 14px; left: auto; bottom: auto; width: auto; height: auto; margin: 0; padding: 8px 12px;
+  font: 700 12px monospace; letter-spacing: .1em; color: #eaf5ff; background: rgba(0,0,0,.4); border: 1px solid rgba(246,199,90,.6); border-radius: 4px; cursor: pointer; }
+.hall-room__card { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); width: min(640px, 80vw); padding: 12px 16px;
+  font: 13px/1.5 monospace; color: #eaf5ff; background: rgba(11,16,32,.88); border: 1px solid rgba(246,199,90,.45); border-radius: 8px; }
+.hall-room__card h3 { margin: 0 0 4px; font-size: 14px; letter-spacing: .12em; color: #f6c75a; }
+.hall-room__card p { margin: 0 0 6px; }
+.hall-room__card small { color: #8aa0c0; letter-spacing: .06em; }
+.hall-map { position: fixed; right: 16px; top: 160px; z-index: 5001; width: min(380px, 92vw); max-height: calc(100vh - 190px); overflow: auto; padding: 12px 14px;
+  font: 12px/1.45 monospace; color: #d8e6ff; background: rgba(8,12,24,.94); border: 1px solid rgba(20,229,255,.35); border-radius: 8px; }
+.hall-map h2 { margin: 0 0 4px; font-size: 13px; letter-spacing: .14em; color: #ff3bce; }
+.hall-map h3 { margin: 12px 0 4px; font-size: 11px; letter-spacing: .14em; color: #14e5ff; }
+.hall-map ul { list-style: none; margin: 0; padding: 0; }
+.hall-map__count, .hall-map__hint { margin: 0 0 6px; color: #8aa0c0; }
+.hall-map__door { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 8px; align-items: baseline; padding: 6px 0; border-top: 1px solid rgba(234,245,255,.08); }
+.hall-map__door p { grid-column: 2 / 4; margin: 0; color: #aeb8ce; }
+.hall-map__door strong { color: #eaf5ff; letter-spacing: .06em; }
+.hall-map__door em { font-style: normal; font-size: 10px; letter-spacing: .1em; color: #5c6680; }
+.hall-map__door.is-kernel-verified em { color: #f6c75a; }
+.hall-map__door.is-refuted em, .hall-map__door.is-inconsistent em { color: #ff3b5c; }
+.hall-map__door.is-yours em { color: #ff3bce; }
+.hall-map__star, .hall-map__drop { padding: 0 4px; font: 14px monospace; color: #f6c75a; background: none; border: 0; cursor: pointer; }
+.hall-map__add { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 6px; margin: 6px 0; }
+.hall-map__add input, .hall-map__add button { font: 11px monospace; color: #eaf5ff; background: #121a2e; border: 1px solid rgba(20,229,255,.35); border-radius: 3px; padding: 4px 6px; }
+/* The book as an impulse (book.js, ISS-142, idea 9). */
+.book-panel { position: fixed; left: 16px; top: 160px; z-index: 46; width: min(400px, 92vw); height: min(72vh, calc(100vh - 190px)); display: flex; flex-direction: column;
+  font: 12px/1.5 monospace; color: #d8e6ff; background: rgba(8,12,24,.94); border: 1px solid rgba(255,59,206,.4); border-radius: 8px; overflow: hidden; }
+.book-panel header { display: flex; align-items: center; gap: 8px; padding: 8px 12px 4px; }
+.book-panel header strong { color: #ff3bce; letter-spacing: .12em; font-size: 12px; }
+.book-panel__mode { flex: 1; color: #8aa0c0; font-size: 10px; letter-spacing: .08em; }
+.book-panel__pause { font: 700 10px monospace; color: #eaf5ff; background: #121a2e; border: 1px solid rgba(20,229,255,.4); border-radius: 3px; padding: 2px 8px; cursor: pointer; }
+.book-panel__trace { width: calc(100% - 24px); height: 64px; margin: 0 12px; background: rgba(0,0,0,.35); border-radius: 4px; }
+.book-panel__legend { margin: 2px 12px 6px; font-size: 10px; color: #8aa0c0; }
+.book-panel__legend .j { color: #ff3bce; } .book-panel__legend .phi { color: #14e5ff; }
+.book-panel__text { position: relative; flex: 1; overflow-y: auto; padding: 4px 14px 45%; scroll-behavior: auto; }
+.book-panel__text h3 { margin: 14px 0 6px; font-size: 12px; letter-spacing: .1em; color: #f6c75a; }
+.book-panel__text h4 { margin: 12px 0 4px; font-size: 11px; letter-spacing: .08em; color: #14e5ff; }
+.book-panel__text p { margin: 0 0 10px; color: #aeb8ce; transition: color .4s, background .4s; padding: 2px 4px; border-radius: 4px; }
+.book-panel__text p.is-current { color: #eaf5ff; background: rgba(255,59,206,.12); box-shadow: inset 3px 0 0 #ff3bce; }
+.book-panel__label { display: inline-block; padding: 0 5px; font-size: 9px; letter-spacing: .06em; border-radius: 3px; color: #05070e; background: #8aa0c0; }
+.book-panel__label.is-kernel-verified { background: #f6c75a; } .book-panel__label.is-interpretive { background: #b47cff; }
+.book-panel__label.is-open-hypothesis { background: #5c6680; color: #eaf5ff; } .book-panel__label.is-derived-under-assumptions { background: #ffa040; }
+.book-panel__line { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed rgba(255,59,206,.35); pointer-events: none; display: none; }
+.book-panel[data-mode="side"] .book-panel__line { display: block; }

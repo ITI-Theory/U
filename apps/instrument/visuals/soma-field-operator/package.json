@@ -6,7 +6,7 @@
   "scripts": {
     "start": "vite --host 127.0.0.1",
     "prestart": "npm run generate",
-    "generate": "python scripts/generate.py",
+    "generate": "python scripts/generate.py && python scripts/impulse.py",
     "prebuild": "npm run generate",
     "build": "vite build",
     "precapture": "npm run generate",
@@ -17,7 +17,8 @@
     "check:console": "node scripts/console-check.mjs",
     "check:poke": "node scripts/poke-check.mjs",
     "check:wm": "node scripts/wm-check.mjs",
-    "check:tiles": "node scripts/tiles-check.mjs"
+    "check:tiles": "node scripts/tiles-check.mjs",
+    "check:settings": "node scripts/settings-check.mjs"
   },
   "dependencies": {
     "@codemirror/lang-markdown": "^6.5.2",
