@@ -16,7 +16,7 @@ NEXTKB_URL := https://www.qrg.northwestern.edu/nextkb/nextkb_files_20190107.zip
 NEXTKB_ZIP := $(RAW)/nextkb_files_20190107.zip
 NEXTKB_SHA := 5489856b64c9db1c69965ecb6a9a82382ddffd3fdf76c571b8bbde97405d7b79
 
-.PHONY: export spans graph contract verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
+.PHONY: export spans side graph contract verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
 
 help:
 	$(info Sherlock (ISS-055), outputs in bld/sherlock/)
@@ -62,6 +62,7 @@ help:
 	$(info   skyline     OpenCyc's facts per microtheory for the city's horizon (bld/sherlock/skyline.json; after lean-gen, seconds))
 	$(info   export      the [T]-Theory model as JSON: every claim's state, every ledger's verdicts (bld/usc/model.json; ISS-136))
 	$(info   spans       where each modelled row is in its document, for the editors and the HTML (bld/usc/spans.json; ISS-136))
+	$(info   side        each document beside the model, row by row (bld/usc/side/index.html; ISS-136))
 	$(info   graph       the claim graphs: what rests on a refuted claim, each document's ledger (bld/usc/graph/*.svg; ISS-136))
 	$(info   contract    the visualisation contract: the core's concepts against the Soma Machine (shown, missing, unbacked; ISS-127))
 	$(info   verification the verification report from the export (docs/VERIFICATION.md, bld/usc/verification.html; ISS-141))
@@ -211,6 +212,17 @@ export:
 # Where each modelled row is in its document (ISS-136): bld/usc/spans.json, for the viewers.
 spans: export
 	$(PYTHON) spans.py
+
+# Each document beside the model (ISS-136 (c)): bld/usc/side/<document>.html and an index, laid out by
+# lib/format/model.lua from the export and the spans (nothing typed).
+side: spans
+	mkdir -p ../bld/usc/side
+	cd .. && pandoc sherlock/report/side-index.md --lua-filter=lib/format/model.lua -s --eol=lf \
+	  -o bld/usc/side/index.html
+	cd .. && for l in $$($(PYTHON) -c "import json;print(' '.join(x['name'] for x in json.load(open('bld/usc/model.json',encoding='utf-8'))['ledgers']))"); do \
+	  d=$$(echo $$l | sed -e 's/^TTheory\.Books\.//' -e 's/^TTheory\.//' -e 's/\.ledger$$//'); \
+	  pandoc sherlock/report/side.md --lua-filter=lib/format/model.lua -s --mathjax --eol=lf \
+	    -M side-ledger=$$l -M title="$$d: the ledger beside the model" -o bld/usc/side/$$d.html; done
 
 # The claim graphs (ISS-136): what rests on a refuted claim, and each document's ledger; DOT rendered to
 # SVG by Graphviz compiled to WebAssembly (npx, nothing installed).

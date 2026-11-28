@@ -13,11 +13,14 @@
 --       one ledger, row by row: the labels, the model's state, the verdict
 --   ::: {.model-refuted modules="TTheory.P"} :::
 --       the refuted and inconsistent claims, each with its words
+--   ::: {.model-side ledger="TTheory.Books.Physics.ledger"} :::  (or the metadata side-ledger)
+--       side by side (ISS-136 (c)): each row's line in the document, and its claim's Lean with its state
+--       and verdict; needs `model-spans` (bld/usc/spans.json) and the sources at their paths
 --
 -- A state is a name (it may hold module names such as TTheory.P2.Record), so it is set as code: the
 -- programme-refs filter, which runs later, must not read "P2" in it as a citation.
 
-local data, by_name, missing = nil, {}, nil
+local data, by_name, missing, spans, side_ledger = nil, {}, nil, nil, nil
 
 local function load(meta)
   local path = meta["model-data"] and pandoc.utils.stringify(meta["model-data"])
@@ -32,6 +35,13 @@ local function load(meta)
   data = pandoc.json.decode(f:read("a"), false)
   f:close()
   for _, c in ipairs(data.claims) do by_name[c.name] = c end
+  side_ledger = meta["side-ledger"] and pandoc.utils.stringify(meta["side-ledger"])
+  local sp = meta["model-spans"] and pandoc.utils.stringify(meta["model-spans"])
+  local g = sp and io.open(sp, "r")
+  if g then
+    spans = pandoc.json.decode(g:read("a"), false)
+    g:close()
+  end
 end
 
 local function need()
@@ -165,7 +175,82 @@ local function absent()
     .. "copy (make -C sherlock export).") } } }
 end
 
-local RENDER = { ["model-totals"] = totals, ["model-labels"] = labels, ["model-ledger"] = ledger,
+local files = {}
+local function lines_of(path)
+  if files[path] == nil then
+    local f = io.open(path, "r")
+    local t = {}
+    if f then
+      for l in f:lines() do t[#t + 1] = l end
+      f:close()
+    end
+    files[path] = t
+  end
+  return files[path]
+end
+
+-- The claim's Lean: its declaration and what follows it (its witness), up to the next declaration.
+local function lean_of(c)
+  if not (c.at and type(c.at.file) == "string" and c.at.line) then return "" end
+  local L, out = lines_of(c.at.file), {}
+  local i = math.floor(c.at.line)
+  while i <= #L and #out < 30 do
+    local l = L[i]
+    if #out > 0 and (l:match("^def ") or l:match("^opaque ") or l:match("^/%-%-") or l:match("^end ")) then break end
+    out[#out + 1] = l
+    i = i + 1
+  end
+  while #out > 0 and out[#out]:match("^%s*$") do out[#out] = nil end
+  return table.concat(out, "\n")
+end
+
+local function side(div)
+  need()
+  local name = div.attributes["ledger"] or side_ledger
+  if not spans then error("model.lua: .model-side needs the metadata field model-spans") end
+  local at = {}
+  for _, s in ipairs(spans.spans) do
+    if s.ledger == name then at[math.floor(s.row)] = s end
+  end
+  for _, l in ipairs(data.ledgers) do
+    if l.name == name then
+      local rows = {}
+      for i, r in ipairs(l.rows) do
+        local c = by_name[r.claim] or {}
+        local s = at[i]
+        local text = s and (lines_of(s.file)[math.floor(s.line)] or "") or ""
+        text = text:gsub("^%s*|", ""):gsub("|%s*$", ""):gsub("%s*|%s*", " · ")
+        local where = s and (s.file .. ":" .. string.format("%d", s.line)) or "?"
+        local left = pandoc.Blocks { pandoc.Para(inlines(text)),
+                                     pandoc.Para { pandoc.Emph { pandoc.Str(where) } } }
+        local head = pandoc.Para { pandoc.Code(r.id), pandoc.Str(":"), pandoc.Space(),
+                                   pandoc.Strong { pandoc.Str(r.verdict) }, pandoc.Space(),
+                                   pandoc.Str("(labelled " .. table.concat(r.labels, ", ") .. "; the model:"),
+                                   pandoc.Space(), pandoc.Code(c.state or "?"), pandoc.Str(")") }
+        local right = pandoc.Blocks { head, pandoc.CodeBlock(lean_of(c), pandoc.Attr("", { "lean" })) }
+        rows[#rows + 1] = { left, right }
+      end
+      local aligns, widths = { pandoc.AlignDefault, pandoc.AlignDefault }, { 0.45, 0.55 }
+      local headers = { { pandoc.Plain { pandoc.Str("The document") } }, { pandoc.Plain { pandoc.Str("The model") } } }
+      return pandoc.Blocks { pandoc.utils.from_simple_table(pandoc.SimpleTable({}, aligns, widths, headers, rows)) }
+    end
+  end
+  error("model.lua: no ledger " .. tostring(name) .. " in the export")
+end
+
+-- The side-by-side pages, one per ledger: <document>.html, linked from an index.
+local function side_index()
+  need()
+  local items = {}
+  for _, l in ipairs(data.ledgers) do
+    local doc = document(l)
+    items[#items + 1] = { pandoc.Plain { pandoc.Link(doc, doc .. ".html"),
+                                         pandoc.Str(" (" .. string.format("%d", #l.rows) .. " rows)") } }
+  end
+  return pandoc.Blocks { pandoc.BulletList(items) }
+end
+
+local RENDER = { ["model-side-index"] = side_index, ["model-side"] = side, ["model-totals"] = totals, ["model-labels"] = labels, ["model-ledger"] = ledger,
                  ["model-refuted"] = refuted }
 
 return {
