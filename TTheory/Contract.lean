@@ -137,7 +137,7 @@ def idea (n : Nat) (text : String) (st : Prop) : Claim :=
   { id := s!"Idea.{n}", text := text, statement := st }
 
 /-- Each idea's views: (1) the mind chamber's gold threshold plane; (2) DREAM's four readings (a state, a
-    drift, a lens, a place); (3) the SCREENS setting's TWO; (4) the EYE's FEELING; (5) none yet; (6) the mind
+    drift, a lens, a place); (3) the SCREENS setting's TWO; (4) the EYE's FEELING; (5) SELF's nest (the machine inside itself, the last floor empty); (6) the mind
     chamber's echoes (the memory kernel); (7) HALL's 3D hall and quiet map (TTheory.Hall's doors); (8) the city
     of code's towers coloured by state; (9) BOOK's three readings (beside, cinema, follow). -/
 def eIdea1 : Entry := ⟨idea 1 "The threshold as a sea surface: modes below move unseen, a crossing breaks \
@@ -150,7 +150,7 @@ def eIdea3 : Entry := ⟨idea 3 "Neutral monism as one state, two screens: physi
 def eIdea4 : Entry := ⟨idea 4 "The camera is the subject: fear narrows the view, awe widens it."
   cameraIsTheSubject, [.choice "eye-mode" "feeling"]⟩
 def eIdea5 : Entry := ⟨idea 5 "The self-model that never completes: USM inside USM, floor under floor."
-  (Nonempty (type_of% @SomaPhilosophy.nest_maps_not_territory.{0})), []⟩
+  (Nonempty (type_of% @SomaPhilosophy.nest_maps_not_territory.{0})), [.choice "self-mode" "nest"]⟩
 def eIdea6 : Entry := ⟨idea 6 "Memory as a wake: nothing ripples ahead of now." P10.cRetarded.statement,
   [.plate "mind-chamber"]⟩
 def eIdea7 : Entry := ⟨idea 7 "A hall of philosophers: a door each, with its claim's live state."
@@ -167,7 +167,7 @@ def cIdea1 := claimOf eIdea1 true
 def cIdea2 := claimOf eIdea2 true
 def cIdea3 := claimOf eIdea3 true
 def cIdea4 := claimOf eIdea4 true
-def cIdea5 := claimOf eIdea5 false
+def cIdea5 := claimOf eIdea5 true
 def cIdea6 := claimOf eIdea6 true
 def cIdea7 := claimOf eIdea7 true
 def cIdea8 := claimOf eIdea8 true
@@ -177,6 +177,7 @@ instance : Witness cIdea1 := .of (show visualised eIdea1 by unfold visualised; d
 instance : Witness cIdea2 := .of (show visualised eIdea2 by unfold visualised; decide)
 instance : Witness cIdea3 := .of (show visualised eIdea3 by unfold visualised; decide)
 instance : Witness cIdea4 := .of (show visualised eIdea4 by unfold visualised; decide)
+instance : Witness cIdea5 := .of (show visualised eIdea5 by unfold visualised; decide)
 instance : Witness cIdea6 := .of (show visualised eIdea6 by unfold visualised; decide)
 instance : Witness cIdea7 := .of (show visualised eIdea7 by unfold visualised; decide)
 instance : Witness cIdea8 := .of (show visualised eIdea8 by unfold visualised; decide)

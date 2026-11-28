@@ -171,6 +171,24 @@ if (process.env.BOOK_SHOT) { await choose('#book-mode', 'side'); await page.wait
 await choose('#book-mode', 'off');
 ok(!(await bookInfo()).shown && await hashHas('book') === null, 'BOOK: closed, the hash cleared');
 
+// SELF
+await choose('#self-mode', 'nest');
+await page.waitForTimeout(14000);
+const floors = await page.evaluate(() => document.querySelector('.self-model iframe')?.getAttribute('src') ?? '');
+const f1 = page.frames().find(fr => /selffloor=1/.test(fr.url()));
+const f2 = page.frames().find(fr => /selffloor=2/.test(fr.url()));
+const empty = f2 ? await f2.evaluate(() => document.querySelector('.self-model__empty')?.textContent ?? '').catch(() => '') : '';
+ok(/selffloor=1/.test(floors) && await hashHas('self') === 'nest', 'SELF nest: floor 1, a live copy of the machine; hash self=nest');
+ok(Boolean(f1) && Boolean(f2), 'SELF: floor 1 holds floor 2 (maps nest)');
+ok(/never here/.test(empty), 'SELF: the last floor is empty and says why (no floor holds the whole of itself)');
+const others = await page.evaluate(() => ({ book: document.querySelector('.book-panel').hidden, hall: document.querySelector('.hall-map').hidden,
+  sel: document.querySelector('#book-mode').value, hash: location.hash }));
+ok(others.book && others.hall, `SELF leaves the other settings alone (book ${others.sel}; ${others.hash.slice(0, 90)})`);
+if (process.env.SELF_SHOT) await page.screenshot({ path: process.env.SELF_SHOT });
+await choose('#self-mode', 'off');
+await page.waitForTimeout(300);
+ok(await page.locator('.self-model iframe').count() === 0 && await hashHas('self') === null, 'SELF off: the copies gone, the hash cleared');
+
 ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
 await browser.close();
 await server.close();

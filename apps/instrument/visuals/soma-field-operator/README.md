@@ -182,6 +182,15 @@ visualisation contract (`TTheory/Contract.lean`), so Lean decides that the app s
   (arrows or the wheel to walk, click a door), THE MAP the same quietly, with YOUR PHILOSOPHIES: star a thinker,
   or add your own (kept on this machine; not in the model until written in an install).
 
+- **BOOK** (`#book=`, `book.js`): idea (9), the book as an impulse: the philosophy volume's chapters 4 and 19,
+  paragraph by paragraph (`public/model/impulse.json`, `scripts/impulse.py`, run by `npm run generate`), each an
+  impulse as strong as its evidence labels. SIDE: the paragraph crossing the reading line pokes the field (your
+  scrolling is time); CINEMA: it plays itself; FOLLOW: the scene opens the paragraph naming its level. Above the
+  text, J(t) and the response φ = K * J, live.
+- **SELF** (`#self=nest`, `self-model.js`): idea (5), the machine inside itself: a live copy in a frame, which holds
+  another, smaller; the copies stop at the second floor and the last frame is empty, saying why (no floor holds the
+  whole of itself, `nest_maps_not_territory`). Not stored: two copies are two whole machines.
+
 Check: `npm run check:settings` (each choice through its select: the hash and what it shows; `--idle` also
 waits out DRIFT).
 

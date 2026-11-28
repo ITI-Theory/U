@@ -1263,3 +1263,11 @@ body.is-dreaming .dream-veil { opacity: 1; }
 .book-panel__label.is-open-hypothesis { background: #5c6680; color: #eaf5ff; } .book-panel__label.is-derived-under-assumptions { background: #ffa040; }
 .book-panel__line { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed rgba(255,59,206,.35); pointer-events: none; display: none; }
 .book-panel[data-mode="side"] .book-panel__line { display: block; }
+/* The self-model (self-model.js, ISS-142, idea 5): the machine inside itself, floor under floor. Each copy is a
+   whole machine drawn at 1600 x 900 and shrunk, so a floor down is the same picture, smaller. */
+.self-model { position: fixed; right: 18px; bottom: 60px; z-index: 44; width: 480px; height: 300px; margin: 0;
+  border: 1px solid rgba(20,229,255,.5); border-radius: 6px; background: #05070e; overflow: hidden; box-shadow: 0 0 30px rgba(20,229,255,.18); }
+.self-model iframe { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; border: 0; transform: scale(.3); transform-origin: 0 0; pointer-events: none; }
+.self-model figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 3px 8px; font: 10px/1.4 monospace; letter-spacing: .08em;
+  color: #14e5ff; background: rgba(5,7,14,.85); }
+.self-model__empty { margin: 0; padding: 70px 34px; font: 13px/1.6 monospace; color: #8aa0c0; text-align: center; }

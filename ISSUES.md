@@ -7332,6 +7332,9 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
 - [x] (28 Nov 20:3x) The contract after ISS-142's options: READING's screened and oscillating choices declared for the two
       readings; DREAM, HALL and BOOK for ideas (2), (7), (9). Now 16 shown, 1 missing (idea 5, the self-model that never
       completes: USM inside USM), 0 wrong.
+- [x] (28 Nov 20:5x) Idea (5): SELF (self-model.js, `#self=nest`): the machine inside itself, a live copy holding a
+      smaller one, the last floor empty and saying why (`nest_maps_not_territory`). The contract: **17 shown, 0 missing,
+      0 wrong**: every core concept and every philosophy idea is visualised, decided by Lean against the app's model.
 
 ## ISS-128: Equations: every Pandoc equation matched to its Lean — OPEN
 {{Tags area.sherlock, area.proofs, area.papers}}
