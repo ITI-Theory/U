@@ -157,7 +157,27 @@ def features() -> int:
     for cp in sorted((U / "registry" / "concepts").glob("*.yaml")):
         c = yaml.safe_load(cp.read_text(encoding="utf-8")) or {}
         concepts.append(f'  ({s(c.get("id", cp.stem))}, {s(c.get("label", ""))}, {strs(c.get("levels") or [])}, {strs(str(x) for x in c.get("papers") or [])})')
+    # The explorer's stops (explorer.js `STOPS`) and the Field Atlas's plates (atlas.yaml: each plate's view, and
+    # whether its capture exists): the visualisation contract checks each plate against them (ISS-127).
+    ex = (APP / "explorer.js").read_text(encoding="utf-8")
+    stops = re.findall(r"'([\w-]+)'", re.search(r"export const STOPS = \[([^\]]*)\]", ex)[1])
+    atlas_dir = U / "Part2" / "book" / "field-atlas"
+    atlas = yaml.safe_load((atlas_dir / "atlas.yaml").read_text(encoding="utf-8")) or {}
+    every = [pl for stop in (atlas.get("voyage") or {}).get("stops") or [] for pl in stop.get("plates") or []]
+    every += (atlas.get("palace") or {}).get("plates") or []
+    every += (atlas.get("code_city") or {}).get("plates") or []
+    every += [sec["world"] for sec in atlas.get("sectors") or [] if sec.get("world")]
+    plates = []
+    for pl in every:
+        m = re.search(r"voyage=([\w-]+)", pl.get("view", ""))
+        shot = atlas_dir / "figures" / "app" / "voyage" / f"{pl['id']}.png"
+        plates.append(f"({s(pl['id'])}, {s(m[1] if m else '')}, {'true' if shot.exists() else 'false'})")
     L += [",\n".join(rows), "]", "",
+          "/-- The mind-body explorer's stops (explorer.js). -/",
+          f"def stops : List String := {strs(stops)}", "",
+          "/-- The Field Atlas's plates (the voyage, the palace, the city of code, the sectors' worlds): (id, the",
+          "    explorer stop its view opens, captured). -/",
+          "def plates : List (String × String × Bool) := [" + ", ".join(plates) + "]", "",
           "/-- The concept registry, shown on its levels in the Sherlock panel: (id, label, levels, papers). -/",
           "def concepts : List (String × String × List String × List String) := [\n" + ",\n".join(concepts) + "\n]", "",
           "/-- Other things the app shows that cite papers: its questions and tours, (kind/id, papers). -/",

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTheory.Core
+import TTheory.Atlas
 import UsmData
 
 /-!
@@ -36,6 +37,8 @@ inductive View where
   | level (level row : String)
   /-- a switch of the page -/
   | switch (id : String)
+  /-- an Atlas plate: captured from the app, at an explorer stop the app has -/
+  | plate (id : String)
   deriving DecidableEq, Repr
 
 /-- Does the app have the view (its model, `UsmData`)? -/
@@ -45,6 +48,8 @@ def View.inApp : View → Bool
     levels.all fun l => UsmData.rows.any fun x => x.level == l && x.row == r
   | .level l r => UsmData.rows.any fun x => x.level == l && x.row == r
   | .switch t => UsmData.toggles.any (·.1 == t)
+  | .plate p =>
+    UsmData.plates.any fun x => x.1 == p && x.2.2 && UsmData.stops.contains x.2.1
 
 /-- A concept's entry: the core claim and the views declared for it. -/
 structure Entry where
@@ -84,7 +89,25 @@ instance : Witness cScreened := .of (show visualised eScreened by unfold visuali
 instance : Witness cOscillating := .of (show visualised eOscillating by unfold visualised; decide)
 instance : Witness cAffect := .of (show visualised eAffect by unfold visualised; decide)
 
-def claims : List Claim := [cDial, cW8, cScreened, cOscillating, cAffect, cAwe]
+/-! ## The Atlas's plates
+
+Each row of the Field Atlas that captions a plate (`TTheory.Atlas.plateRows`) is the plate's
+claim; its view is the plate itself, captured from the app at a stop the app has. -/
+
+/-- The plates whose view the app does not have (none, when every plate is shown). -/
+def platesMissing : List String :=
+  (Atlas.plateRows.filter fun r => !(View.plate r.2).inApp).map (·.2)
+
+def cPlates : Claim where
+  id := "Contract.atlas-plates"
+  text := "Every plate of the Field Atlas is a view of the Soma Machine: captured from the app, \
+    at an explorer stop the app has."
+  statement := Atlas.plateRows.all (fun r => (View.plate r.2).inApp) = true
+
+instance : Witness cPlates :=
+  .of (show Atlas.plateRows.all (fun r => (View.plate r.2).inApp) = true by decide)
+
+def claims : List Claim := [cDial, cW8, cScreened, cOscillating, cAffect, cAwe, cPlates]
 
 #status claims
 
@@ -104,5 +127,7 @@ def unclaimed : List String :=
     !declared.contains t && !(reasons.map (·.1)).contains t
 
 #eval unclaimed
+
+#eval platesMissing
 
 end TTheory.Contract

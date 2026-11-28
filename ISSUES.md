@@ -7289,6 +7289,13 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       display styles and the developer's paths have their reason (a display option never changes what a level shows,
       Usm.visible_display); PHYSICS and MIRROR are unbacked: give each its concept, or a reason. Next: the Atlas's
       plates as entries (each plate's claim against its view), and the philosophy ideas (1)-(9) as concepts.
+- [x] (28 Nov 20:50) The Atlas's plates in the contract: the app's model (UsmData, `appaudit.py features`) gains the
+      explorer's stops (explorer.js STOPS) and the Atlas's 31 plates (atlas.yaml: the voyage, the palace, the city of
+      code, the sectors' worlds; each plate's stop and whether its capture exists); the Atlas model keeps each
+      plate-caption row's plate id (TTheory.Atlas.plateRows). Contract.atlas-plates, decided by Lean: every plate the
+      Atlas captions is captured from the app at a stop the app has (kernel-verified; `platesMissing` lists any that
+      fail). When USM changes, a plate whose stop goes or whose capture is missing turns it refuted: the Atlas follows
+      USM as a delta.
 
 ## ISS-128: Equations: every Pandoc equation matched to its Lean — OPEN
 {{Tags area.sherlock, area.proofs, area.papers}}

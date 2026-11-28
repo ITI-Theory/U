@@ -1245,6 +1245,37 @@ def c151 : Claim where
       same system."
   statement := row151
 
+/-- The rows that caption a plate, with the plate's id (atlas.yaml): the visualisation contract
+    checks each against the Soma Machine (ISS-127). -/
+def plateRows : List (Claim × String) :=
+  [(c12, "city"),
+   (c14, "city-floor"),
+   (c15, "city-beams"),
+   (c38, "heart-atrium"),
+   (c40, "wayin"),
+   (c47, "great-hall"),
+   (c51, "cave-outside"),
+   (c57, "thoughts"),
+   (c61, "limbic"),
+   (c65, "thought"),
+   (c68, "mind-chamber"),
+   (c69, "the-course"),
+   (c74, "neuron"),
+   (c77, "soma"),
+   (c81, "memory"),
+   (c84, "landscape"),
+   (c88, "dyad"),
+   (c93, "path"),
+   (c98, "ureter-1"),
+   (c99, "ureter-2"),
+   (c100, "ureter-3"),
+   (c101, "ureter-4"),
+   (c102, "pain-path"),
+   (c105, "score-mind"),
+   (c106, "score-river"),
+   (c107, "score-body"),
+   (c108, "score-session")]
+
 /-- The Atlas's labelled claims, in the order of its parts. -/
 def ledger : List (List Label × Claim) :=
   [([sourced], c1),
