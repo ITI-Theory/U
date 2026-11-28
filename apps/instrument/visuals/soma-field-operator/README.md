@@ -174,6 +174,12 @@ LEVELS rail, WHERE you are, or any open panel), every target at least 44 px. Che
 (Pixel 7 upright and on its side, iPad Pro 11, a desktop: nothing fixed off the screen, the cover, one sheet per
 tab, the targets).
 
+**Installable, offline.** The built machine is a PWA: `public/manifest.webmanifest` (its name, its icons in
+`public/icons`) and `public/sw.js` (the page and its model from the network when there is one, kept for offline; the
+hashed assets from the cache). Chrome, Edge and Android offer INSTALL; on iOS, Share > Add to Home Screen. The service
+worker is registered by the built machine only, in its own window. Check: `npm run check:pwa` (builds, then the
+manifest, the worker in control, a reload with the network off).
+
 ## The philosophy settings: READING, DREAM, HALL
 
 Each is a select in SETTINGS with its own hash (the screen reference), and each choice is declared in the

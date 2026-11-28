@@ -51,6 +51,12 @@ import { anchorsForLevel } from './renderers/lib/anchors.js';
 const tileName = new URLSearchParams(location.search).get('tile');
 if (tileName && /^[\w:-]+$/.test(tileName)) document.title = `USM · ${tileName}`;
 
+// Installable and offline (ISS-132, public/sw.js): the built machine only, in its own window (not a tile's or a
+// self-model's frame, not the dev server).
+if (import.meta.env.PROD && 'serviceWorker' in navigator && window.top === window) {
+  addEventListener('load', () => navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => { /* not allowed here */ }));
+}
+
 // Every renderers/*.js module registers itself through its default export
 // ({ id, create }); adding a renderer never requires editing this file.
 const rendererModules = import.meta.glob(['./renderers/*.js', '!./renderers/index.js'], { eager: true });

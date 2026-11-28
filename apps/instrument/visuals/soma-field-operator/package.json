@@ -19,7 +19,8 @@
     "check:wm": "node scripts/wm-check.mjs",
     "check:tiles": "node scripts/tiles-check.mjs",
     "check:settings": "node scripts/settings-check.mjs",
-    "check:mobile": "node scripts/mobile-check.mjs"
+    "check:mobile": "node scripts/mobile-check.mjs",
+    "check:pwa": "npm run build && node scripts/pwa-check.mjs"
   },
   "dependencies": {
     "@codemirror/lang-markdown": "^6.5.2",

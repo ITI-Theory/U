@@ -7889,6 +7889,11 @@ Plan (each a box; the AUTHOR's are on the desk, ISS-081):
       check:mobile` (Pixel 7 both ways, iPad Pro 11, a desktop): nothing fixed off the screen; the cover 0.53 of the
       screen on a Pixel 7 (was about 3); one sheet per tab. Next: the PWA (a manifest, a service worker); the phone tree as
       ISS-143's PANELS renderer later; a look on a real phone (author).
+- [x] (28 Nov 21:xx) (3), the PWA: a manifest (`[T]-Theory: the Soma Machine`, standalone, icons from the app's mark),
+      a service worker (the network first for the page and the model, kept for offline; hashed assets from the cache),
+      registered by the built machine in its own window. `npm run check:pwa`: the manifest, its icons, the worker in
+      control, the machine loading again offline. Install on the author's phone and tablets: UAT (author). The stores stay
+      parked until a packaged app carries the REPL (ISS-142 (7)).
 
 ## ISS-133: The Evolution: the chats condensed, what actually happened (public) — IN-PROGRESS
 {{Tags area.sherlock, area.books}}
