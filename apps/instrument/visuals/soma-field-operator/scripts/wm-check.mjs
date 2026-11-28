@@ -1,6 +1,8 @@
 // wm-check.mjs: the layout tree (layout-tree.js, ISS-143), the author's two examples of 28 Nov and the
 // window manager's moves. Usage: node scripts/wm-check.mjs. Exit 1 on a failure.
 import { parse, print, tiles, borders, add, remove, resize, viewUrl, tileMessage, LAYOUTS, VIEWS } from '../layout-tree.js';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 let failed = 0;
 const ok = (cond, what) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${what}`); if (!cond) failed++; };
@@ -56,7 +58,7 @@ ok(bs.length === 2 && bs[0].split === 'v' && near(bs[0].at, 0.5) && bs[1].split 
   && bs[1].path.join() === '1', 'borders: the top/bottom one at 1/2, the row\'s at 1/2');
 
 // malformed strings say where
-for (const bad of ['v(cockpit,', 'v()', 'h(level,thought)x', 'v(level*0,thought)', 'V(level)', 'h(level@,thought)']) {
+for (const bad of ['v(cockpit,', 'v()', 'h(level,thought)x', 'v(level*0,thought)', 'V(level)', 'h(level@,thought)', 'level{h(a,b)', 'level{}']) {
   let msg = '';
   try { parse(bad); } catch (e) { msg = e.message; }
   ok(/^layout: .* at \d+/.test(msg), `malformed "${bad}": ${msg}`);
@@ -84,6 +86,33 @@ const msg = tileMessage(onTablet);
 ok(msg?.type === 'tile' && msg.device === 'tablet1' && msg.hash.startsWith('voyage=thought') && msg.link === 'mood', `the relay message: ${JSON.stringify(msg)}`);
 ok(tileMessage(tiles(parse('level'))[0]) === null, 'a tile on this screen has no relay message');
 ok(print(parse(print(dev))) === print(dev), 'a device leaf round-trips');
+
+// tiling inside a tile (leaf{tree}): the same language, carried whole to the leaf's owner
+const nest = parse('v(cockpit,level{h(field*2,v(controls,sherlock))}@tablet1*3)');
+ok(print(nest) === 'v(cockpit,level{h(field*2,v(controls,sherlock))}@tablet1*3)', `an inside prints back: ${print(nest)}`);
+const [, inner] = tiles(nest);
+ok(inner.inside === 'h(field*2,v(controls,sherlock))' && inner.device === 'tablet1' && near(inner.h, 3 / 4), 'its tile carries the inside, the device and its share');
+ok(tileMessage(inner).inside === inner.inside, 'the relay carries the inside');
+ok(new URL(viewUrl(base, tiles(parse('level{v(controls,field)}'))[0])).searchParams.get('inside') === 'v(controls,field)', 'the address carries it (?inside=)');
+const deep = parse('app:nvim{v(chat,lean{h(goal,proof)})}');
+// the bridge starts an outside app with its inside (mother/wm.py), and takes nothing but a layout tree
+const py = spawnSync('python', ['-c', `
+import json, sys
+sys.path.insert(0, ${JSON.stringify(fileURLToPath(new URL('../../../mother/', import.meta.url)))})
+import wm
+cfg = wm.apps()["nvim"] | {"exe": "neovide"}
+out = {"cmd": wm.launch_command(cfg, {"inside": "v(chat*2,h(ideas,term))"}), "plain": wm.launch_command(cfg, {})}
+try:
+    wm.arrange([{"id": "x", "app": "nvim", "inside": 'v(a,b)" & calc'}], dry=True)
+    out["bad"] = "accepted"
+except ValueError as e:
+    out["bad"] = str(e)
+print(json.dumps(out))`], { encoding: 'utf8' });
+const probe = JSON.parse(py.stdout || '{}');
+ok(JSON.stringify(probe.cmd) === JSON.stringify(['neovide', '--', '-c', 'UscLayout v(chat*2,h(ideas,term))']), `Neovim started laid out: ${JSON.stringify(probe.cmd)}${py.stderr ? ' ' + py.stderr.slice(-200) : ''}`);
+ok(JSON.stringify(probe.plain) === '["neovide"]', 'without an inside, as before');
+ok(/an inside is a layout tree/.test(probe.bad ?? ''), `anything else refused: ${probe.bad}`);
+ok(print(deep) === 'app:nvim{v(chat,lean{h(goal,proof)})}' && tiles(parse(tiles(deep)[0].inside))[1].inside === 'h(goal,proof)', 'insides nest');
 
 console.log(failed ? `wm check: ${failed} FAILED` : 'wm check: PASS');
 process.exit(failed ? 1 : 0);

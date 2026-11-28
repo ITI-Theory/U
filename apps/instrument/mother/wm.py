@@ -43,7 +43,8 @@ def apps() -> dict[str, dict]:
         "obs": {"exe": _first(r"C:\Program Files\obs-studio\bin\64bit\obs64.exe"), "title": r"^OBS "},
         "spaceengine": {"exe": _first(r"C:\Program Files*\Steam\steamapps\common\SpaceEngine\system\SpaceEngine.exe",
                                       r"C:\SpaceEngine\system\SpaceEngine.exe"), "title": r"SpaceEngine"},
-        "nvim": {"exe": shutil.which("neovide"), "title": r"Neovide|nvim"},
+        # a tile's inside (`app:nvim{v(chat,ideas)}`) starts Neovim laid out so (usc.nvim :UscLayout)
+        "nvim": {"exe": shutil.which("neovide"), "title": r"Neovide|nvim", "inside": ["--", "-c", "UscLayout {inside}"]},
     }
     try:
         local = json.loads((HERE / "mother.local.json").read_text(encoding="utf-8-sig")).get("apps") or {}
@@ -51,8 +52,21 @@ def apps() -> dict[str, dict]:
         local = {}
     for name, cfg in local.items():
         if isinstance(cfg, dict):
-            known[name] = {**known.get(name, {}), **{k: v for k, v in cfg.items() if k in ("exe", "title", "args")}}
+            known[name] = {**known.get(name, {}), **{k: v for k, v in cfg.items() if k in ("exe", "title", "args", "inside")}}
     return known
+
+
+# a tile's inside: the layout language only (layout-tree.js), so it is safe as one argument
+INSIDE = re.compile(r"^[a-z0-9:(),*.{}@-]{1,200}$")
+
+
+def launch_command(cfg: dict, t: dict) -> list[str]:
+    """How the bridge starts an outside app's tile: its exe and args, and its inside if it reads one."""
+    cmd = [cfg["exe"], *cfg.get("args", [])]
+    inside = t.get("inside")
+    if inside and cfg.get("inside"):
+        cmd += [a.replace("{inside}", inside) for a in cfg["inside"]]
+    return cmd
 
 
 def browser() -> str | None:
@@ -196,6 +210,8 @@ def arrange(tiles: list[dict], point: dict | None = None, monitor: int | None = 
                 raise ValueError(f"not an app this bridge starts: {t['app']!r}")
         elif not LOCAL_URL.match(str(t.get("url") or "")):
             raise ValueError(f"a view from a local address only: {t.get('url')!r}")
+        if t.get("inside") is not None and not INSIDE.match(str(t["inside"])):
+            raise ValueError(f"an inside is a layout tree: {t['inside']!r}")
     if monitor is not None:
         area = monitors()[int(monitor)]
     elif point:
@@ -204,7 +220,8 @@ def arrange(tiles: list[dict], point: dict | None = None, monitor: int | None = 
         area = next(m for m in monitors() if m["primary"])
     rects = {r["id"]: r for r in plan(tiles, area)}
     if dry:
-        return {"monitor": area, "plan": list(rects.values())}
+        commands = {t["id"]: launch_command(known[t["app"]], t) for t in tiles if t.get("app") and known[t["app"]].get("exe")}
+        return {"monitor": area, "plan": list(rects.values()), "commands": commands}
     started, notes = [], []
     if launch:
         exe = browser()
@@ -216,7 +233,7 @@ def arrange(tiles: list[dict], point: dict | None = None, monitor: int | None = 
                 if not cfg.get("exe"):
                     notes.append(f"{t['app']}: not installed here (set apps.{t['app']}.exe in mother.local.json)")
                     continue
-                subprocess.Popen([cfg["exe"], *cfg.get("args", [])], cwd=str(Path(cfg["exe"]).parent))
+                subprocess.Popen(launch_command(cfg, t), cwd=str(Path(cfg["exe"]).parent))
             elif exe:
                 subprocess.Popen([exe, f"--app={t['url']}", "--new-window"])
             else:

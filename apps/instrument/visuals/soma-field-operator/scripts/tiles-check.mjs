@@ -109,6 +109,17 @@ await app.goto(`${base}/index.html?screen=engine&tile=engine`);
 await app.waitForTimeout(8000);
 ok(await app.title() === 'USM · engine', `a tile's window title: ${await app.title()}`);
 ok(await app.getAttribute('.engine-room__tiles', 'href') === './tiles.html', 'the Engine Room links TILES');
+// tiling inside a tile: the machine docks its own panels by the inside tree, `field` left clear for the canvas
+await app.goto(`${base}/index.html?tile=level&inside=${encodeURIComponent('h(field*2,v(controls,sherlock))')}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+await app.waitForFunction(() => document.body.dataset.inside !== undefined, null, { timeout: 30000 }).catch(() => {});
+ok(await app.evaluate(() => document.body.dataset.inside) === 'controls sherlock', `docked: ${await app.evaluate(() => document.body.dataset.inside)}`);
+const dockBox = sel => app.evaluate(s => { const r = document.querySelector(`[data-panel-id="${s}"]`).getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; }, sel);
+const ctl = await dockBox('controls'), sh = await dockBox('sherlock');
+ok(near(ctl.x, 1280 * 2 / 3, 2) && near(ctl.y, 0, 2) && near(ctl.w, 1280 / 3, 2) && near(ctl.h, 400, 2), `controls: the right third, top half ${JSON.stringify(ctl)}`);
+ok(near(sh.x, 1280 * 2 / 3, 2) && near(sh.y, 400, 2) && near(sh.h, 400, 2), `sherlock: beneath it ${JSON.stringify(sh)}`);
+await app.setViewportSize({ width: 1000, height: 700 });
+await app.waitForFunction(() => innerWidth === 1000 && Math.abs(document.querySelector('[data-panel-id="controls"]').getBoundingClientRect().width - 1000 / 3) < 2, null, { timeout: 8000 }).catch(() => {});
+ok(near((await dockBox('controls')).w, 1000 / 3, 2), 'docked panels follow the window');
 
 // a leaf on another device (ISS-143); the tablet starts on the human level, the thought voyage takes it off it
 // (the machine rewrites voyage= into its own state, as a local frame does): a real relay, a machine that joined as tablet1, and the tiles page sending

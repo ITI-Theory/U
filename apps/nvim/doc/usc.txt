@@ -22,6 +22,12 @@ COMMANDS                                                        *usc-commands*
                      model claim id for its words and state, complete claim ids, go to a claim's Lean.
 :UscLayer            Check this layer (a guest's claims, a .usc file): compiled to Lean against the
                      model, each claim's computed state as a diagnostic at its line (ISS-142).
+:UscLayout {tree}    This tab laid out as the Soma Machine's tiles are (ISS-143): `h(` side by side,
+                     `v(` stacked, `*2` twice the share, e.g. `:UscLayout v(chat*2,h(ideas,term))`.
+                     A leaf opens `chat` (the newest chat in Me/chats/Inbox), `ideas`, `issues`,
+                     `current` (docs/agent/CURRENT.md), `census` (TTheory/Census.lean) or `term`;
+                     any other name an empty scratch buffer. The tiles page's `app:nvim{...}` tile
+                     starts Neovide with it (MOTHER's bridge), so the config must load usc.nvim.
 :UscModel            The Lean model beside the text (|usc-model|): toggles the marks.
 :UscLean[!]          The claim on the cursor's line, at its Lean, in a split; with ! the programme's
                      Lean its witness names (the quickfix list when there are several).

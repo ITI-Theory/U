@@ -1,3 +1,5 @@
+import { parse, tiles } from './layout-tree.js';
+
 const STORAGE_KEY = 'soma-machine-panel-layout-v1';
 const MIN_SIZE = { width: 220, height: 120 };
 
@@ -285,5 +287,32 @@ export function createPanelManager({ clean = false, onCleanChange = () => {} } =
       .map(rect => ({ left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom, width: rect.width, height: rect.height }));
   }
 
-  return { registerPanel, setCleanMode, resetLayout, visiblePanelRects, isClean: () => cleanMode };
+  // Tiling inside the window (ISS-143): `?inside=h(field*2,v(controls,sherlock))`, the layout language, its leaves
+  // this window's panel ids; a leaf that is not a panel (`field`) is left clear, so the canvas shows there. Docked
+  // panels fill their tiles and follow the window's size; the rest float as before.
+  let docked = null;
+  function layoutDocked() {
+    if (!docked) return;
+    for (const t of tiles(docked, { x: 0, y: 0, w: innerWidth, h: innerHeight })) {
+      const entry = panels.get(t.id);
+      if (!entry) continue;
+      const el = entry.element;
+      el.hidden = false;
+      el.classList.remove('wm-minimized');
+      el.classList.add('wm-docked');
+      entry.dockButton.hidden = true;
+      Object.assign(el.style, { left: `${Math.round(t.x)}px`, top: `${Math.round(t.y)}px`, width: `${Math.round(t.w)}px`,
+        height: `${Math.round(t.h)}px`, right: 'auto', bottom: 'auto', transform: 'none' });
+      dispatchResize(entry);
+    }
+  }
+  function dockInside(text) {
+    docked = parse(text);
+    layoutDocked();
+    const ids = tiles(docked).map(t => t.id);
+    return { docked: ids.filter(id => panels.has(id)), clear: ids.filter(id => !panels.has(id)) };
+  }
+  addEventListener('resize', () => layoutDocked());
+
+  return { registerPanel, setCleanMode, resetLayout, visiblePanelRects, dockInside, isClean: () => cleanMode };
 }

@@ -3197,6 +3197,13 @@ function renderSherlock(level) {
   }));
 }
 panelManager.registerPanel(compareCards, { id: 'compare-examples', title: 'COMPARE EXAMPLES', dockLabel: 'COMPARE', minWidth: 340, minHeight: 230 });
+// a tile's own tiling (ISS-143: `level{h(field*2,v(controls,sherlock))}` arrives as ?inside=): the panels docked so
+{
+  const inside = new URLSearchParams(location.search).get('inside');
+  if (inside) {
+    try { document.body.dataset.inside = panelManager.dockInside(inside).docked.join(' '); } catch (error) { console.warn(error.message); }
+  }
+}
 
 // Several windows on one machine (screens.js): level, cockpit and engine room.
 screens = createScreens({

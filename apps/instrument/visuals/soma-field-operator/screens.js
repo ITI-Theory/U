@@ -88,6 +88,7 @@ export function tileAddress(href, m) {
   if (m.screen && m.screen !== 'level') url.searchParams.set('screen', m.screen);
   if (m.link === 'mood') url.searchParams.set('link', 'mood');
   if (/^[\w:-]{1,40}$/.test(m.tile ?? '')) url.searchParams.set('tile', m.tile);
+  if (typeof m.inside === 'string' && m.inside.length <= 200) url.searchParams.set('inside', m.inside);
   url.hash = String(m.hash ?? '');
   return url.toString();
 }

@@ -9107,3 +9107,12 @@ becomes the tree drawn); (e) devices: a leaf on a tablet goes through the relay.
       may carry its inside, handed to its owner, e.g. `app:nvim{v(chat,lean)}` (Neovim started with those splits,
       usc.nvim opening the chat and its Lean side by side, ISS-129) or `level{h(field,inspector)}` (the page's panels
       docked, not floating). The tree's string gains `{...}` after a leaf; each owner reads only its own part.
+- [x] (29 Nov 01:xx, Copilot) Tiling inside a tile, as above: `leaf{tree}` in layout-tree.js (nested, with a device:
+      `level{h(field*2,v(controls,sherlock))}@tablet1*3`), carried by the address (`?inside=`), the relay and the
+      bridge. Owners: the Soma Machine docks its panels on the tree (`panels.js` `dockInside`; `field` or any name not
+      a panel left clear for the canvas; the docked panels follow the window); Neovim: usc.nvim `:UscLayout` (the same
+      language in Lua; leaves `chat`, `ideas`, `issues`, `current`, `census`, `term`, else a scratch buffer: best
+      guesses, `M.leaves` in apps/nvim/lua/usc/layout.lua), started by the bridge as `neovide -- -c "UscLayout ..."`
+      (an inside must be a layout tree, else refused). Checks: `check:wm` 51 ok, `check:tiles` 37 ok, the Neovim
+      layout check 12 ok (`nvim --headless --clean -l apps/nvim/tests/layout_check.lua`). An open Neovide is moved,
+      not relaid (as any open window). Edgy.nvim-style docked panels inside Neovim: not needed so far.

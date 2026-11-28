@@ -166,6 +166,10 @@ A leaf may live on another device: `h(level,thought@tablet1)`. The tablet opens 
 `?device=tablet1&relay=<url>&token=<token>` (the relay: `python apps/instrument/mother/relay.py --lan`; the name is
 remembered); the tiles page shows that tile as a placeholder and sends it through the relay (a `tile` message), and the
 tablet opens the view with its role and link, keeping its relay. AS WINDOWS and TILE MY DESKTOP leave device tiles to it.
+A leaf may carry its own tiling, `leaf{tree}`, read only by its owner: `level{h(field*2,v(controls,sherlock))}`
+opens the machine with `?inside=`, its panels docked on that tree (`field`, or any name not a panel, left clear for
+the canvas; `panels.js` `dockInside`), and `app:nvim{v(chat*2,h(ideas,term))}` starts Neovide laid out by usc.nvim's
+`:UscLayout` (TILE MY DESKTOP; `wm.py` takes nothing but a layout tree as the inside).
 Checks: `npm run check:wm` (the tree), `npm run check:tiles` (the page).
 
 ## LAYOUT: desktop, tablet, phone

@@ -6,6 +6,8 @@ html, body, main { width: 100%; min-height: 100%; margin: 0; background: var(--i
 canvas { display: block; width: 100vw; height: 100vh; }
 .wm-panel { min-width: 220px; min-height: 120px; }
 .wm-panel.wm-minimized { display: none !important; }
+/* docked by a tile's inside tree (panels.js dockInside): the tile is the size, whatever the panel's own rules */
+.wm-panel.wm-docked { position: fixed; min-width: 0 !important; min-height: 0 !important; max-width: none !important; max-height: none !important; overflow: auto; box-sizing: border-box; }
 .wm-panel > .wm-titlebar { position: sticky; top: -1px; z-index: 2; display: flex; align-items: center; gap: 7px; min-height: 22px; margin: -8px -8px 10px; padding: 3px 5px 3px 8px; color: var(--text); border-bottom: 1px solid rgba(20,229,255,.32); background: linear-gradient(90deg, rgba(20,229,255,.16), rgba(255,59,206,.12)); cursor: grab; user-select: none; font: 700 9px/1 'Space Mono', monospace; letter-spacing: .08em; }
 .wm-panel > .wm-titlebar:active { cursor: grabbing; }
 .wm-titlebar__grip { width: 18px; height: 10px; opacity: .72; background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 5px); }

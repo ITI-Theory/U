@@ -31,4 +31,8 @@ vim.opt.runtimepath:append(vim.fn.expand("~/prj/git/ITI-Theory/U/apps/nvim"))
 Then `:UscCheck` in any file of the clone. Set `$USC_U` to the clone to use the commands on files
 outside it (the chats).
 
+`:UscLayout v(chat*2,h(ideas,term))` lays out the tab in the Soma Machine's layout language; a tiles-page
+tile `app:nvim{v(chat*2,h(ideas,term))}` starts Neovide so (ISS-143). Its check, from the clone:
+`nvim --headless --clean -l apps/nvim/tests/layout_check.lua`.
+
 © Alistair Johnson. Code Apache-2.0.

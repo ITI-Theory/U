@@ -6,6 +6,9 @@
 //   v(cockpit*2,h(level,app:ableton))  the same, the top twice as tall, Ableton beside the level
 //   h(level,thought@tablet1)           a leaf on another device: `view@device` (a tablet that joined the relay
 //                                      with ?device=tablet1): sent there, not placed here
+//   v(cockpit,level{h(field*2,v(controls,sherlock))})  tiling inside a tile: `leaf{tree}`, the same language,
+//                                      read only by the leaf's owner (the Soma Machine docks its panels so,
+//                                      `field` the canvas left clear: panels.js; an outside app its own splits)
 // Three renderers read the same tree: PANELS (tiles.html, frames in one page), WINDOWS (browser
 // windows placed on this screen) and TILING (the bridge places real windows, outside apps too).
 // Pure: no DOM, so the check runs it in Node (scripts/wm-check.mjs).
@@ -77,9 +80,17 @@ export function parse(text) {
       return { split, kids };
     }
     i += m[0].length;
+    const leaf = { view: m[0] };
+    if (s[i] === '{') {
+      i++;
+      leaf.inside = node();
+      leaf.inside.w = weight();
+      if (s[i] !== '}') fail('}');
+      i++;
+    }
     const d = DEVICE.exec(s.slice(i));
-    if (d) { i += d[0].length; return { view: m[0], device: d[1] }; }
-    return { view: m[0] };
+    if (d) { i += d[0].length; leaf.device = d[1]; }
+    return leaf;
   };
   const root = node();
   root.w = weight();
@@ -91,7 +102,7 @@ const fmtW = w => (w === 1 || w === undefined ? '' : `*${+w.toFixed(3)}`);
 
 /** The string of a tree (the inverse of parse, weights rounded to three places). */
 export function print(node) {
-  if (node.view) return node.device ? `${node.view}@${node.device}` : node.view;
+  if (node.view) return node.view + (node.inside ? `{${print(node.inside)}${fmtW(node.inside.w)}}` : '') + (node.device ? `@${node.device}` : '');
   return `${node.split}(${node.kids.map(k => print(k) + fmtW(k.w)).join(',')})`;
 }
 
@@ -104,7 +115,7 @@ export function tiles(root, box = { x: 0, y: 0, w: 1, h: 1 }) {
     if (node.view) {
       seen[node.view] = (seen[node.view] ?? 0) + 1;
       const id = seen[node.view] === 1 ? node.view : `${node.view}-${seen[node.view]}`;
-      out.push({ id, view: node.view, ...(node.device ? { device: node.device } : {}), path, ...b });
+      out.push({ id, view: node.view, ...(node.device ? { device: node.device } : {}), ...(node.inside ? { inside: print(node.inside) } : {}), path, ...b });
       return;
     }
     const total = node.kids.reduce((a, k) => a + (k.w ?? 1), 0);
@@ -219,6 +230,7 @@ export function viewUrl(base, tile) {
   if (v.screen && v.screen !== 'level') url.searchParams.set('screen', v.screen);
   if (v.link === 'mood') url.searchParams.set('link', 'mood');
   url.searchParams.set('tile', tile.id);
+  if (tile.inside) url.searchParams.set('inside', tile.inside);
   if (v.view) url.hash = v.view;
   return url.toString();
 }
@@ -227,5 +239,5 @@ export function viewUrl(base, tile) {
 export function tileMessage(tile) {
   const v = VIEWS[tile.view];
   if (!v || v.app || !tile.device) return null;
-  return { type: 'tile', device: tile.device, tile: tile.id, screen: v.screen ?? 'level', link: v.link ?? 'shared', hash: v.view ?? '' };
+  return { type: 'tile', device: tile.device, tile: tile.id, screen: v.screen ?? 'level', link: v.link ?? 'shared', hash: v.view ?? '', ...(tile.inside ? { inside: tile.inside } : {}) };
 }

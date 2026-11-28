@@ -412,6 +412,7 @@ function M.setup(opts)
   cmd("UscRank", function(a) M.rank(a.args) end, { nargs = 1, complete = function() return { "0", "1", "2", "3" } end })
   cmd("UscLayer", M.layer, {})
   cmd("UscLsp", function() M.lsp() end, {})
+  cmd("UscLayout", function(a) require("usc.layout").apply(a.args, root()) end, { nargs = 1 })
   vim.filetype.add({ extension = { usc = "usc" } })
   vim.api.nvim_create_autocmd("FileType", {
     group = vim.api.nvim_create_augroup("usc-lsp", { clear = true }), pattern = "usc",

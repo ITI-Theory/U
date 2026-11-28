@@ -108,7 +108,7 @@ function render() {
   for (const [id, el] of frames) if (!ids.has(id)) { el.remove(); frames.delete(id); }
   for (const t of ts) {
     let el = frames.get(t.id);
-    const where = `${t.view}@${t.device ?? ''}`;
+    const where = `${t.view}{${t.inside ?? ''}}@${t.device ?? ''}`;
     if (el && el.dataset.view !== where) { el.remove(); el = null; }
     if (!el) { el = tileElement(t); el.dataset.view = where; frames.set(t.id, el); area.append(el); }
     if (t.device) sendTile(t).then(n => { if (n != null) say(`${t.id} sent to ${t.device} (${n} listening).`); });
@@ -255,7 +255,7 @@ $('#wm-desktop').addEventListener('click', async () => {
     // the monitor this page is on: the bridge takes the one nearest this point (physical pixels)
     point: { x: Math.round((screenX + outerWidth / 2) * dpr), y: Math.round((screenY + outerHeight / 2) * dpr) },
     tiles: tiles(tree).filter(t => !t.device).map(t => ({ id: t.id, view: t.view, x: t.x, y: t.y, w: t.w, h: t.h,
-      url: viewUrl(location.href, t), app: VIEWS[t.view]?.app ?? null })),
+      url: viewUrl(location.href, t), app: VIEWS[t.view]?.app ?? null, inside: t.inside ?? null })),
   };
   say('The bridge is placing the windows…');
   try {
