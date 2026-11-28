@@ -125,6 +125,12 @@ ok(h.mine === 2 && stored.stars.includes('spinoza') && stored.own[0]?.name === '
 const layerRows = await page.evaluate(() => [...document.querySelectorAll('.hall-map__layers li[data-claim]')].map(li => li.querySelector('strong').textContent + ' ' + li.querySelector('em').textContent));
 ok(layerRows.length >= 5 && layerRows.some(r => /past-in-the-room PROVED/.test(r)) && layerRows.some(r => /bilateral-recall NOT YET READ/.test(r)),
   `HALL: a guest's layer listed, read only (${layerRows.length} claims)`);
+await choose('#hall-mode', 'lens');
+await page.waitForTimeout(600);
+const lensText = await page.evaluate(() => { const l = document.querySelector('.hall-lens'); return l && !l.hidden ? l.textContent : ''; });
+ok(/THROUGH YOUR PHILOSOPHIES/.test(lensText) && /One state, two descriptions/.test(lensText) && /Field realism/.test(lensText) && await hashHas('thinkers') === 'lens',
+  'HALL lens: the level through your philosophies (Spinoza starred, one of your own); hash thinkers=lens');
+await choose('#hall-mode', 'map');
 await choose('#hall-mode', 'hall');
 await page.waitForTimeout(2500);
 h = await mapInfo();

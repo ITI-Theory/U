@@ -1290,3 +1290,7 @@ body.layout-phone .screen-role, body.layout-phone .wm-dock, body.layout-phone .w
 body.layout-phone .screen-fullscreen { top: 8px; bottom: auto; right: 8px; }.hall-map h4 { margin: 8px 0 2px; font-size: 11px; letter-spacing: .08em; color: #ff3bce; }
 .book-panel__source { display: flex; align-items: center; gap: 6px; margin: 0 12px 6px; font-size: 10px; letter-spacing: .08em; color: #8aa0c0; }
 .book-panel__source select { flex: 1; min-width: 0; font: 11px monospace; color: #eaf5ff; background: #121a2e; border: 1px solid rgba(255,59,206,.4); border-radius: 3px; padding: 2px 4px; }
+.hall-lens { position: fixed; right: 16px; bottom: 96px; z-index: 46; width: min(420px, 92vw); max-height: 46vh; overflow: auto; padding: 10px 14px;
+  font: 12px/1.5 monospace; color: #d8e6ff; background: rgba(8,12,24,.92); border: 1px solid rgba(246,199,90,.45); border-radius: 8px; }
+.hall-lens h3 { margin: 0 0 6px; font-size: 11px; letter-spacing: .12em; color: #f6c75a; }
+.hall-lens p { margin: 0 0 6px; } .hall-lens strong { color: #f6c75a; letter-spacing: .06em; } .hall-lens small { color: #8aa0c0; }

@@ -626,7 +626,7 @@ TOUR_KEYS = {"level", "path", "lens", "dim", "model", "reader", "era", "compare"
              "kf", "tw", "pv", "ca", "cs", "cp", "kx", "ab", "ap", "tower", "floor", "uo", "uv", "palace", "pf", "hall", "cave", "choices", "golf", "band", "bhz", "lfly", "led", "glass", "art",
              # the philosophy settings (ISS-142): a tour can open the hall, the book, a dream, a reading, the self-model
              "thinkers", "book", "dream", "reading", "self"}
-TOUR_FIXED = {"thinkers": {"off", "hall", "map", "both"}, "book": {"off", "side", "cinema", "follow"},
+TOUR_FIXED = {"thinkers": {"off", "hall", "map", "both", "lens"}, "book": {"off", "side", "cinema", "follow"},
               "dream": {"off", "state", "idle", "lens", "place"}, "reading": {"undecided", "screened", "oscillating", "by-level"},
               "self": {"off", "nest"},
               "lens": {"on", "off"}, "dim": {"4", "8", "11"}, "reader": {"cookie", "general", "specialist"},

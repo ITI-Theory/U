@@ -2659,6 +2659,7 @@ function updateScaleReadout() {
     physicalBadge: plate.claims?.physical, mindBadge: plate.claims?.mind });
   dream.render({ label: plate.label, mind: plate.atlas_rows?.mind ?? integrationReading });
   book.follow(plate.id);
+  hall.level({ label: plate.label, physical: physicalReading, mind: plate.atlas_rows?.mind ?? integrationReading, time: plate.response_time });
   const route = getScalePath(state.route);
   const edge = pathEdgesFor(route).find(candidate => candidate?.from === plate.id)
     ?? pathEdgesFor(route).find(candidate => candidate?.to === plate.id);

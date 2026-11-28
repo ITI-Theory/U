@@ -22,7 +22,7 @@ const FIXED = {
   compare: ['0', '1'], contours: ['0', '1'], labels: ['on', 'off'], ui: ['clean'],
   // The mind explorer (explorer.js): its stops, feelings and the RESOURCE switch.
   voyage: VOYAGE_STOPS, feel: Object.keys(FEELINGS), resource: ['0', '1'], kr: ['0', '0.5', '1'], kc: ['mind', 'river', 'body', 'session', 'cave'], tw: ['0', '1'], kx: ['0', '1', '2', '3', '4'], ab: ['a', 'b'], ap: ['auto', 'co', 'manual'], uo: ['1', '2', '3', '4'], uv: ['in', 'out', 'both'],
-  thinkers: ['off', 'hall', 'map', 'both'], book: ['off', 'side', 'cinema', 'follow'], dream: ['off', 'state', 'idle', 'lens', 'place'],
+  thinkers: ['off', 'hall', 'map', 'both', 'lens'], book: ['off', 'side', 'cinema', 'follow'], dream: ['off', 'state', 'idle', 'lens', 'place'],
   reading: ['undecided', 'screened', 'oscillating', 'by-level'], self: ['off', 'nest'],
   palace: ['0', '1'], hall: ['0', '1'], cave: ['0', '1'], choices: ['0', '1'], golf: ['0', '1'],
   band: ['delta', 'theta', 'alpha', 'beta', 'gamma'], lfly: ['0', '1'], led: ['0', '1'], glass: ['0', '1'], art: ['pencil', 'retro', 'distort'],

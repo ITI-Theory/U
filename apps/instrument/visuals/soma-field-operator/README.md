@@ -196,7 +196,10 @@ visualisation contract (`TTheory/Contract.lean`), so Lean decides that the app s
   `public/model/hall.json` by `make -C sherlock usm-data`): a door for each thinker on the philosophy band, lit
   as bright as the claim the model reads in them (a dark door: a thinker not yet read). THE HALL is a 3D corridor
   (arrows or the wheel to walk, click a door), THE MAP the same quietly, with YOUR PHILOSOPHIES: star a thinker,
-  or add your own (kept on this machine; not in the model until written in an install).
+  or add your own (kept on this machine; not in the model until written in an install). LENS (`#thinkers=lens`):
+  each level read through your philosophies, a line per starred thinker (the readings rest on the lit doors' theorems:
+  Spinoza's parallelism, Kant's appearance, Cantor's nesting, Gabriel's zoom, Heraclitus' kernel, Aristotle's tensor;
+  an unread thinker in the book's words), interpretive.
 
 - **BOOK** (`#book=`, `book.js`): idea (9), the book as an impulse: the philosophy volume's chapters 4 and 19,
   paragraph by paragraph (`public/model/impulse.json`, `scripts/impulse.py`, run by `npm run generate`), each an

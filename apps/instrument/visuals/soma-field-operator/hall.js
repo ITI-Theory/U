@@ -12,7 +12,21 @@ export const HALL_CHOICES = [
   { id: 'hall', label: 'THE HALL (3D: A DOOR EACH, LIT BY ITS STATE)' },
   { id: 'map', label: 'THE MAP (QUIET: THINKER, CLAIM, STATE)' },
   { id: 'both', label: 'HALL + MAP' },
+  { id: 'lens', label: 'LENS: EACH LEVEL THROUGH YOUR PHILOSOPHIES' },
 ];
+
+/** The level as each lit door reads it (the philosophy track's second form): a template per thinker whose
+ *  reading rests on a theorem (the door's claim), filled with the level's own rows; interpretive, said so. A
+ *  thinker the model does not yet read says the book's words for them, and that the model does not read them yet. */
+export const LENSES = {
+  spinoza: l => `One state, two descriptions: at ${l.label}, "${l.physical}" and "${l.mind}" describe the same state; the body's words do not fix the mind's.`,
+  kant: l => `What ${l.label} shows is an appearance: the instrument's categories applied to something in itself; two different states could look the same here.`,
+  cantor: l => `${l.label} has no complete model of itself; the floor above maps every part of it, and is itself incomplete.`,
+  gabriel: l => `${l.label} is a field of sense at its scale: zoom in or out and its rules and rationality stay; only the scale changes.`,
+  heraclitus: l => `At ${l.label} the response is history-laden: what happens now depends on what came before, never on what comes after${l.time ? ` (its response time: ${l.time})` : ''}.`,
+  aristotle: l => `At ${l.label} form and matter are one organised state: the body's side and the neural side coupled, not a mind laid over stuff.`,
+  russell: l => `${l.label} has a place in the history of responses: each thinker an impulse into a medium, read in time order.`,
+};
 
 const MINE_KEY = 'usm-philosophies';
 const BOOKS = [['entrance', 'THE ENTRANCE'], ['ancient', 'ANCIENT'], ['catholic', 'CATHOLIC'], ['modern', 'MODERN'], ['after', 'AFTER RUSSELL']];
@@ -72,13 +86,18 @@ export function createHall({ base = '', onClose } = {}) {
   map.setAttribute('aria-label', 'The hall of philosophers: the map');
   map.hidden = true;
   // THE HALL
+  const lens = document.createElement('aside');
+  lens.className = 'hall-lens';
+  lens.setAttribute('aria-label', 'This level through your philosophies');
+  lens.hidden = true;
+  let level = null;
   const room = document.createElement('section');
   room.className = 'hall-room';
   room.setAttribute('aria-label', 'The hall of philosophers');
   room.hidden = true;
   room.innerHTML = '<p class="hall-room__say">THE HALL OF PHILOSOPHERS · a door each, as bright as its claim stands · ↑ ↓ or the wheel to walk, click a door</p>'
     + '<button type="button" class="hall-room__exit">LEAVE (Esc)</button><article class="hall-room__card" aria-live="polite"><h3></h3><p></p><small></small></article>';
-  document.body.append(room, map);
+  document.body.append(room, map, lens);
 
   let renderer = null, scene = null, camera = null, raf = 0, at = 0, target = 0;
   const meshes = [];
@@ -214,6 +233,38 @@ export function createHall({ base = '', onClose } = {}) {
     });
   }
 
+  function renderLens() {
+    if (mode !== 'lens' || !level) return;
+    const mine = loadMine();
+    const starred = doors.filter(d => mine.stars.includes(d.id));
+    lens.replaceChildren();
+    const h = document.createElement('h3');
+    h.textContent = `${level.label.toUpperCase()} · THROUGH YOUR PHILOSOPHIES`;
+    lens.append(h);
+    if (!starred.length && !mine.own.length) {
+      const p = document.createElement('p');
+      p.textContent = 'No philosophy chosen: star a thinker in the hall\'s map (HALL: THE MAP), or add your own.';
+      lens.append(p);
+    }
+    for (const d of starred) {
+      const p = document.createElement('p');
+      const b = document.createElement('strong');
+      b.textContent = d.name;
+      p.append(b, ' ', LENSES[d.id] ? LENSES[d.id](level) : `${d.text} The model does not read ${d.name} yet.`);
+      lens.append(p);
+    }
+    for (const o of mine.own) {
+      const p = document.createElement('p');
+      const b = document.createElement('strong');
+      b.textContent = o.name;
+      p.append(b, ' ', `${o.claim || 'your own'}; at ${level.label}: yours to read (not in the model).`);
+      lens.append(p);
+    }
+    const s = document.createElement('small');
+    s.textContent = 'INTERPRETIVE · each reading rests on its door\'s claim (TTheory.Hall); the level\'s rows are the model\'s';
+    lens.append(s);
+  }
+
   map.addEventListener('click', e => {
     const star = e.target.closest('.hall-map__star');
     const drop = e.target.closest('.hall-map__drop');
@@ -249,10 +300,14 @@ export function createHall({ base = '', onClose } = {}) {
 
   return {
     ready,
+    /** The level shown now (its label, rows, response time), for LENS. */
+    level(l) { level = l; renderLens(); },
     get mode() { return mode; },
     set(next) {
       mode = HALL_CHOICES.some(c => c.id === next) ? next : 'off';
       map.hidden = !(mode === 'map' || mode === 'both');
+      lens.hidden = mode !== 'lens';
+      renderLens();
       document.body.classList.toggle('hall-with-map', mode === 'both');
       openRoom(mode === 'hall' || mode === 'both');
     },
