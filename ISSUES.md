@@ -8990,6 +8990,12 @@ pm run check:settings: every choice through its select. Best guesses to
       five states at their lines). The example (layers/example-practitioner.usc): 3 proved, 2 open. Not `.aff`: an
       affidavit records a document; a layer adds claims. Next: the browser shows a layer read-only; a layer's own Lean
       witnesses (a guest proving a hypothesis).
+- [x] (28 Nov 21:xx, first form; the words a best guess) The practitioner's tour: registry/tours/for-practitioners.yaml (`#tour=for-practitioners`),
+      seven stops: the frozen state, the barrier, the memory kernel (each kernel-verified in the model), two people in step,
+      the hall's map, then where to add your own: a layer in an install (`usc.py layer`, USC: Check this Layer,
+      `:UscLayer`). The tour language gains the philosophy keys (thinkers, book, dream, reading, self; docs/TOUR-LANGUAGE.md).
+      Found on the way: the HALL setting's hash `hall=` clashed with the explorer's atrium (`hall=1`); now `thinkers=`,
+      checked side by side.
 - [ ] The therapist's tour: a question, a flight plan through the model's answers, ending in the REPL with a
       starter model (her method against the field's terms), assisted.
 

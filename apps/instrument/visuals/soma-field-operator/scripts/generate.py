@@ -623,8 +623,13 @@ def load_questions(examples: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 TOUR_KEYS = {"level", "path", "lens", "dim", "model", "reader", "era", "compare", "contours", "q", "labels", "ui",
              "voyage", "phi", "feel", "resource", "kv", "st", "bpm", "kr", "kd", "kt", "kw", "km", "kc",
-             "kf", "tw", "pv", "ca", "cs", "cp", "kx", "ab", "ap", "tower", "floor", "uo", "uv", "palace", "pf", "hall", "cave", "choices", "golf", "band", "bhz", "lfly", "led", "glass", "art"}
-TOUR_FIXED = {"lens": {"on", "off"}, "dim": {"4", "8", "11"}, "reader": {"cookie", "general", "specialist"},
+             "kf", "tw", "pv", "ca", "cs", "cp", "kx", "ab", "ap", "tower", "floor", "uo", "uv", "palace", "pf", "hall", "cave", "choices", "golf", "band", "bhz", "lfly", "led", "glass", "art",
+             # the philosophy settings (ISS-142): a tour can open the hall, the book, a dream, a reading, the self-model
+             "thinkers", "book", "dream", "reading", "self"}
+TOUR_FIXED = {"thinkers": {"off", "hall", "map", "both"}, "book": {"off", "side", "cinema", "follow"},
+              "dream": {"off", "state", "idle", "lens", "place"}, "reading": {"undecided", "screened", "oscillating", "by-level"},
+              "self": {"off", "nest"},
+              "lens": {"on", "off"}, "dim": {"4", "8", "11"}, "reader": {"cookie", "general", "specialist"},
               "compare": {"0", "1"}, "contours": {"0", "1"}, "labels": {"on", "off"}, "ui": {"clean"},
               # The mind explorer (explorer.js; same lists as STOPS and FEELINGS there).
               "voyage": {"worlds", "human", "body", "wayin", "brain", "limbic", "thought", "neuron", "network", "landscape", "dyad", "tunnel", "ureter", "flight", "score"},

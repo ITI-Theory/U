@@ -1336,7 +1336,8 @@ function readHashState() {
     screens: params.get('screens'),
     reading: params.get('reading'),
     dream: params.get('dream'),
-    hall: params.get('hall'),
+    // the hall of philosophers: not `hall`, which is the explorer's atrium (hall=1)
+    thinkers: params.get('thinkers'),
     book: params.get('book'),
     self: params.get('self'),
     layout: params.get('layout'),
@@ -1805,7 +1806,7 @@ function applyHashState({ render = true } = {}) {
   if (TWO_SCREENS_CHOICES.some(choice => choice.id === hashState.screens)) state.screens = hashState.screens;
   if (READING_CHOICES.some(choice => choice.id === hashState.reading)) state.reading = hashState.reading;
   if (DREAM_CHOICES.some(choice => choice.id === hashState.dream)) state.dream = hashState.dream;
-  if (HALL_CHOICES.some(choice => choice.id === hashState.hall)) state.hall = hashState.hall;
+  if (HALL_CHOICES.some(choice => choice.id === hashState.thinkers)) state.hall = hashState.thinkers;
   if (BOOK_CHOICES.some(choice => choice.id === hashState.book)) state.book = hashState.book;
   if (SELF_CHOICES.some(choice => choice.id === hashState.self)) state.self = hashState.self;
   if (LAYOUT_CHOICES.some(choice => choice.id === hashState.layout)) state.layout = hashState.layout;
@@ -2483,7 +2484,7 @@ function hashForState() {
   if (state.screens !== 'one') params.set('screens', state.screens);
   if (state.reading !== 'undecided') params.set('reading', state.reading);
   if (state.dream !== 'off') params.set('dream', state.dream);
-  if (state.hall !== 'off') params.set('hall', state.hall);
+  if (state.hall !== 'off') params.set('thinkers', state.hall);
   if (state.book !== 'off') params.set('book', state.book);
   if (state.self !== 'off') params.set('self', state.self);
   if (state.layout !== 'auto') params.set('layout', state.layout);

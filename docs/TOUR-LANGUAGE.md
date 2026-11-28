@@ -98,6 +98,11 @@ With `ui=clean` the tour card becomes a HUD line at the bottom of the window.
 | `resource` | `1`: a resource (the therapist's driving term J(t)) pulls the memories and tilts the landscape towards SAFE; `0` removes it |
 | `palace` | `1`: the mind palace at the brain stop (the zoom dial's 21 levels as floors); `0` closes it |
 | `pf` | with `palace=1`: ride to floor 1 (quantum foam) to 21 (cosmic web) |
+| `thinkers` | the hall of philosophers (ISS-142): `hall` (3D), `map` (quiet, with your philosophies), `both`, `off`. Not `hall`, which is the explorer's atrium (`hall=1`) |
+| `book` | the book as an impulse: `side` (your scrolling), `cinema` (it plays itself), `follow` (the scene opens its paragraph), `off` |
+| `dream` | dreams: `state`, `idle` (after 45 s alone), `lens`, `place` (the dream room), `off` |
+| `reading` | the field equation's reading the gravity question draws: `undecided` (both), `screened`, `oscillating`, `by-level` |
+| `self` | `nest`: the machine inside itself, floor under floor; `off` |
 
 The mind-body explorer is a simple 2D voyage inside a person, over the level view; `dim`
 adds its layers (4: anatomy, 8: electrical activity, 11: the field). The preset tour

@@ -101,7 +101,7 @@ const mapInfo = () => page.evaluate(() => ({
   room: !document.querySelector('.hall-room').hidden,
 }));
 let h = await mapInfo();
-ok(h.shown && !h.room && h.doors >= 18 && h.lit >= 5 && await hashHas('hall') === 'map', `HALL map: ${h.doors} doors, ${h.lit} lit; hash hall=map`);
+ok(h.shown && !h.room && h.doors >= 18 && h.lit >= 5 && await hashHas('thinkers') === 'map', `HALL map: ${h.doors} doors, ${h.lit} lit; hash thinkers=map`);
 await page.click('.hall-map li[data-id="spinoza"] .hall-map__star');
 await page.fill('.hall-map__add input[name="name"]', 'Field realism');
 await page.fill('.hall-map__add input[name="claim"]', 'the field is real at every scale');
@@ -134,7 +134,12 @@ ok(h.room && h.shown, 'HALL both: the hall and the map');
 await page.keyboard.press('Escape');
 await page.waitForTimeout(300);
 h = await mapInfo();
-ok(!h.room && !h.shown && await page.inputValue('#hall-mode') === 'off' && await hashHas('hall') === null, 'HALL: Esc leaves (closed, the hash cleared)');
+ok(!h.room && !h.shown && await page.inputValue('#hall-mode') === 'off' && await hashHas('thinkers') === null, 'HALL: Esc leaves (closed, the hash cleared)');
+await page.goto(`${base}/index.html#voyage=brain&hall=1&thinkers=map`);
+await page.waitForTimeout(7000);
+h = await mapInfo();
+ok(h.shown && await hashHas('hall') === '1' && await hashHas('thinkers') === 'map', 'HALL beside the explorer\'s atrium: #hall=1 (the great hall) and #thinkers=map both kept');
+await choose('#hall-mode', 'off');
 
 // BOOK
 await choose('#book-mode', 'side');

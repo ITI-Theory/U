@@ -192,7 +192,7 @@ visualisation contract (`TTheory/Contract.lean`), so Lean decides that the app s
   and blending); DRIFT, the same after 45 s alone, any touch wakes it; LENS, the level read as a dream
   (interpretive); PLACE, the dream room (metaballs rising through a porous surface, the level's words floating
   up; WAKE or Esc).
-- **HALL** (`#hall=`, `hall.js`): idea (7), the hall of philosophers, from the model (`TTheory.Hall`, exported to
+- **HALL** (`#thinkers=`, `hall.js`; not `hall=`, the explorer's atrium): idea (7), the hall of philosophers, from the model (`TTheory.Hall`, exported to
   `public/model/hall.json` by `make -C sherlock usm-data`): a door for each thinker on the philosophy band, lit
   as bright as the claim the model reads in them (a dark door: a thinker not yet read). THE HALL is a 3D corridor
   (arrows or the wheel to walk, click a door), THE MAP the same quietly, with YOUR PHILOSOPHIES: star a thinker,

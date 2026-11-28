@@ -1,0 +1,35 @@
+id: for-practitioners
+title: 'For practitioners: what the model holds for your work, and how to add your own'
+summary: A practitioner's question ("what has [T]-Theory got for me?") as a flight plan through what the
+  model holds (each stop with its evidence label), ending where you add your own reading, as a layer, in an
+  install. Not medical advice; the model's claims are about its definitions, not about any client.
+steps:
+- view: voyage=limbic&dim=8
+  say: You asked what [T]-Theory has for your work. Here are four things the model holds, each with how far it
+    stands, and then how to add your own.
+  label: interpretive
+- view: voyage=landscape&feel=freeze
+  say: First, a frozen state does not move by itself. In the model, escape first needs energy put in; this is
+    proved about the model's landscape, not measured in a person.
+  label: kernel-verified
+- view: voyage=landscape&feel=freeze&resource=1
+  say: Second, the higher the walls around a state, the longer one stays there, and not a little longer but
+    exponentially longer, Kramers' escape time.
+  label: kernel-verified
+- view: voyage=thought&dim=11
+  say: Third, old events shape the present response, never the future. The model's memory kernel is causal;
+    what you read into that, the past in the room, is your reading.
+  label: kernel-verified
+- view: voyage=dyad&dim=4
+  say: Fourth, two people fall into step when their coupling is stronger than the difference in their rhythms;
+    that is standard synchronisation physics.
+  label: empirical-result
+- view: voyage=worlds&thinkers=map
+  say: In the hall of philosophers each thinker's door is as bright as the model reads them. Star the ones whose
+    philosophy is yours.
+  label: interpretive
+- view: voyage=worlds&thinkers=off
+  say: What is not here yet is yours to add. Write your reading as a layer, in an install, the VS Code extension
+    or Neovim, and the model computes each of your claims, proved, open or refuted. The browser reads; your
+    install writes.
+  label: interpretive
