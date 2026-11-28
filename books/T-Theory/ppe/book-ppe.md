@@ -593,18 +593,18 @@ Such studies would also protect the programme from its own language. Words like 
 | Claim | Label | Source |
 |---|---|---|
 | The Mandate Consensus Propagator is a PPE response-kernel framing. | `interpretive` | This volume |
-| The scale range for this volume runs from personal agency to markets and institutions. | `derived-under-assumptions` | Universal Somatic Field paper; Green Propagator section |
+| The scale range for this volume runs from personal agency to markets and institutions. | `interpretive` | Universal Somatic Field paper; Green Propagator section |
 | Preference can be modelled as a gradient in an affective energy landscape. | `derived-under-assumptions` | Soma-Field paper; rationality chapter |
 | Rationality-as-landscape-navigation is a philosophical interpretation, not a Lean theorem. | `interpretive` | Chapter 1 |
 | Field health does not settle theories of well-being. | `open-hypothesis` | Chapter 1 |
 | Capabilities can be analogised to accessible valued basins plus feasible paths. | `interpretive` | Chapter 1 and 3; Sen in prose |
-| Institutions can be modelled as constraints on social attractor space. | `derived-under-assumptions` | Law as Field Constraint |
+| Institutions can be modelled as constraints on social attractor space. | `interpretive` | Law as Field Constraint |
 | Rights-as-topological-invariants is promising but not operationally proved. | `open-hypothesis` | Law paper; political chapter caution |
 | Rule-of-law-as-ergodicity is an interpretive political mapping. | `interpretive` | Law paper, qualified in this volume |
 | Democratic mandate as propagated collective signal is a PPE analogy. | `interpretive` | Green Propagator; political chapter |
 | Nash equilibria can be represented by Hopfield stationary-point or minimum structure only for suitable game classes. | `derived-under-assumptions` | Soma-game-theory paper, qualified here |
 | Market crashes as phase transitions remain a testable economic hypothesis. | `open-hypothesis` | Soma-game-theory paper; economics chapter |
-| Regulation as a source term is a modelling proposal constrained by legitimacy and rights. | `derived-under-assumptions` | Law and game-theory papers; political/economic chapters |
+| Regulation as a source term is a modelling proposal constrained by legitimacy and rights. | `interpretive` | Law and game-theory papers; political/economic chapters |
 | Arrow's theorem blocks simple preference aggregation under its stated axioms. | `interpretive` | Social choice discussion |
 | Sen's liberal paradox and capability approach constrain welfare readings. | `interpretive` | Social choice discussion |
 | Lived-experience material is testimony and hypothesis, not clinical validation. | `interpretive` | Field Notes from the Inside; clinical caution in this volume |

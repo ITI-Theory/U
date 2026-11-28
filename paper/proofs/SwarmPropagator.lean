@@ -227,11 +227,21 @@ minimises the field energy functional:
 subject to the boundary conditions imposed by the swarm geometry.
 
 PROOF OBLIGATION: Requires PDE theory (Sobolev spaces, Lax-Milgram).
-The analytical statement is given in the companion paper §4. -/
+The analytical statement is given in the companion paper §4.
 
-axiom greens_achieves_minimum_energy {n : ℕ} (G : Propagator n) (s : SwarmState n)
-    (E : SwarmState n → ℝ) :
+Repaired 28 Nov 2026 (ISS-130). This was an axiom stated for every function `E` at once, which no step can
+satisfy (one agent, `G = 0`, `E x = x 0`, `s' = -1` gives `0 ≤ -1`): the module proved `False`. The hypothesis
+is now explicit: `E` is an energy the Green's function minimises (`GreenMinimises G E`). Proving that
+hypothesis for the swarm's field energy above is the proof obligation; the inequality follows from it. -/
+
+/-- The assumption: the propagator step minimises this energy (a hypothesis, not an axiom). -/
+class GreenMinimises {n : ℕ} (G : Propagator n) (E : SwarmState n → ℝ) : Prop where
+  minimises : ∀ s s' : SwarmState n, E (propagatorStep G s) ≤ E s'
+
+theorem greens_achieves_minimum_energy {n : ℕ} (G : Propagator n) (s : SwarmState n)
+    (E : SwarmState n → ℝ) [GreenMinimises G E] :
     -- G minimises E subject to swarm constraints
-    ∀ s' : SwarmState n, E (propagatorStep G s) ≤ E s'
+    ∀ s' : SwarmState n, E (propagatorStep G s) ≤ E s' :=
+  GreenMinimises.minimises s
 
 end SomaField.SwarmPropagator

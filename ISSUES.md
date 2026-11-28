@@ -7382,6 +7382,11 @@ the main UI, a Kanban of tasks and chats in plain files), 29 Aug (the barebone N
 (the Soma Machine as the development environment; MOTHER's chat in Neovim with a live outline). Also VS
 Code and Neovim plugins (18 Nov).
 
+- [x] (28 Nov 22:3x, first form; standard library only, the author: "keep it local") USC's language server:
+      sherlock/usc_lsp.py (`make -C sherlock usc-lsp` checks it as an editor uses it): the findings (usc.txt, ledger.txt,
+      layer.txt) as diagnostics, hover on a model claim id (its words, its computed state, what it rests on), completion of
+      claim ids (after `rests-on:` in a layer), go to a claim's Lean. Neovim: usc.nvim starts it for .usc files, `:UscLsp`
+      elsewhere (headless: attached, hover answers). VS Code keeps its own reading of the same files (no client library).
 - [ ] One USC server, two thin clients: a language server whose diagnostics are the fishing (errors first,
       then warnings: open assumptions, untriaged threads, malformed tags), for VS Code and Neovim alike.
 - [x] (27 Nov, author: "never used... so start barebones?") The barebones profile: U.Dot `nvim-usc/init.lua`
@@ -7526,6 +7531,13 @@ and their verdicts change: that is the witness.
       15) now chain to it, not to the axiom; P19 still cites the axiom, so the two inconsistent rows stay as the record
       of the original. The census: 135 kernel-verified (was 134). Left for the author: the same repair in
       paper/proofs/SwarmPropagator.lean, or drop the axiom there.
+- [x] (28 Nov 22:4x; the author: "Repair it as in the model") The repair in the paper itself: SwarmPropagator.lean's axiom is
+      now `class GreenMinimises G E` and `theorem greens_achieves_minimum_energy ... [GreenMinimises G E]` (no axiom; the
+      PDE obligation is proving the class for the swarm's field energy). P12.swarm-axiom (the first statement) refuted,
+      P12.swarm-repaired the module's own theorem; P19.optimality refuted. **No claim is inconsistent any more** (census: 135
+      kernel-verified, 42 open, 37 refuted, 0 inconsistent). The prose that called it an axiom says so no more (the paper
+      md, computer science 157/184/263/343/447, formal mathematics 75/96/506, philosophy 2830 and row 35, and their Lean
+      mirrors); Moriarty's planted "axiom called proved" moved to quant_exp_1 (philosophy row 27): caught (41 to 43).
 - [ ] (28 Nov, TTheory/P12.lean) P12 states the tunnelling gate as T = exp(-W) and cites QuantumSim.lean, whose
       wkbGate turns by wkbAmplitude W = exp(-8 sqrt(2W)/3) (its docstring says about exp(-W/2)): three gates.
       At W = 8: exp(-8) against exp(-32/3). One formula, in the paper, the docstring and the code.
@@ -7688,6 +7700,16 @@ and their verdicts change: that is the witness.
       (2) Unbacked, FieldAxioms: the shared row "FieldAxioms.lean is an axiom registry" in seven books (law has it
           as empirical-result, unrecorded), and philosophy rows 13, 16-19, 21, 22, which cite only FieldAxioms
           names. One repair: make FieldAxioms compile (the Gateway box), and they check.
+      (28 Nov 22:4x, applied; the author: "Yes, apply, each change listed"; all 31 unbacked rows, book and Lean together:)
+      interpretive: music and the arts 2, 14, 16-18; computer science 1, 19-21; PPE 2, 7, 13; complex systems 2; geophysics
+      3 and 5 (scope and requirements, not science); Background's QP row; the Atlas's Sector III rows (Engineered Agent
+      Network, the projection rule); physics 12 (it describes P21's choice). sourced, with the source: geophysics 1 and 4
+      [@aki2002quantitative], 12 [@dieterich1979modeling; @ruina1983slip; @scholz2019mechanics]; the Atlas's synthesis rows
+      string and membrane [@morse1953methods] and cosmology [@ma1995cosmological; @planck2018cosmology] (two entries added to
+      paper/bibliography.bib); the course's Hopfield capacity [@hopfield1982] and Vicsek [@vicsek1995novel; @toner1995long];
+      computer science 22 (software, paper SH1). open-hypothesis: the course's GR reduction and pressureless vacuum, physics
+      16. Result, every ledger: **0 unbacked** (was 31), 471 agree, 51 understated, 79 unrecorded, 2 contradicted (both P11's
+      catalogue order, the author's decision on the dial).
       (3) Unbacked, the label: statements that are not derivations labelled derived-under-assumptions. Design and
           policy (music and the arts 14, 16-18: "the MVP is non-medical", "the body grid is a design map";
           computer science 19-21; PPE 7, 13); naming and scope (computer science 1, PPE 2); standard science
@@ -8984,8 +9006,9 @@ pm run check:settings: every choice through its select. Best guesses to
       are rules of method, not readings: their doors stay dark until the book reads them so.
 - [x] (28 Nov 20:3x, first form) The philosophy track: the hall's map keeps YOUR PHILOSOPHIES (a thinker starred, or your
       own named with what it says), on this machine.
-- [ ] The track's second form: the levels read through your chosen philosophies (a lens per door), and yours as a layer
-      in the model once written in an install.
+- [x] (28 Nov 22:4x) The track's second form: HALL's LENS (`#thinkers=lens`): each level read through your chosen
+      philosophies, a line per starred thinker, resting on the lit doors' theorems (best guesses for the words, easy to change:
+      hall.js LENSES); an unread thinker in the book's words; yours named, "yours to read". Yours as a layer: layers/ (above).
 - [x] (28 Nov 21:xx, Copilot; the language a best guess, easy to change) A user's layer: `layers/*.usc` (layers/README.md), a
       line language (layer:, by:, claim ID: TEXT, rests-on: MODEL-ID, why:), compiled by `python sherlock/usc.py layer FILE`
       (sherlock/layer.py) to Lean against the model (bld/layers/), each claim's state computed: resting on a model claim it

@@ -183,7 +183,7 @@ The honest difficulty is coincidence. Simple fractions are dense: for almost any
 | Expansion, the CMB, acoustic peaks, flatness, $\Omega$ values from Planck | `empirical-result` |
 | $7/11$, $3/11$, $1/22$ and their discrepancy bounds | `kernel-verified` [@D2] |
 | The cosmic budget divides in proportion to the $7 + 3 + 1$ dimension blocks | `open-hypothesis` |
-| The spatial vacuum is pressureless and electrically neutral | `derived-under-assumptions` (simplified model) |
+| The spatial vacuum is pressureless and electrically neutral | `open-hypothesis` |
 | Dark matter will never be detected non-gravitationally | `open-hypothesis` (a test of the above) |
 | The universe as a whole is a conscious subject | not claimed |
 

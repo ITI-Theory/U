@@ -478,7 +478,7 @@ The physics of music and affect, then, is not a reduction of art to equations. I
 | Claim | Label | Source |
 |---|---|---|
 | BRECVEMA is treated as a mechanism taxonomy, not a mood list. | `interpretive` | Juslin's BRECVEMA account [@juslin2013]; music-affect paper |
-| The finite music-affect model uses a 16-component somatic/cognitive affect state. | `derived-under-assumptions` | *A Dynamical Field Model of Music-Induced Affect* |
+| The finite music-affect model uses a 16-component somatic/cognitive affect state. | `interpretive` | *A Dynamical Field Model of Music-Induced Affect* |
 | The model uses Hopfield/Langevin-style energy and response dynamics. | `derived-under-assumptions` | Music-affect paper; Hopfield background [@hopfield1982] |
 | Brainstem reflex maps to a transient forcing term $J(t)$. | `open-hypothesis` | Soma Machine MVP mechanism table |
 | Rhythmic entrainment maps to damping and phase locking. | `open-hypothesis` | Soma Machine MVP; music-affect paper |
@@ -490,11 +490,11 @@ The physics of music and affect, then, is not a reduction of art to equations. I
 | Aesthetic judgement maps to appraisal and bias update. | `open-hypothesis` | Soma Machine MVP; Juslin BRECVEMA |
 | The music-affect pilot is exploratory and not confirmatory. | `empirical-result` | Music-affect paper pilot fill |
 | *The Tensor* defines an artwork as an emotional score rendered through a medium. | `derived-under-assumptions` | *The Tensor* |
-| The score is not the viewer's actual felt state. | `derived-under-assumptions` | *The Tensor* |
+| The score is not the viewer's actual felt state. | `interpretive` | *The Tensor* |
 | Art as guided attractor traversal is a field-aesthetic thesis. | `interpretive` | This volume's synthesis of embedded papers |
-| The Soma Machine MVP is non-medical and educational. | `derived-under-assumptions` | Soma Machine MVP |
-| The MVP's body grid is a design map pending body-map audit. | `derived-under-assumptions` | Soma Machine MVP |
-| Cross-scale mirror profiles must not assert non-human human emotion. | `derived-under-assumptions` | Soma Machine MVP |
+| The Soma Machine MVP is non-medical and educational. | `interpretive` | Soma Machine MVP |
+| The MVP's body grid is a design map pending body-map audit. | `interpretive` | Soma Machine MVP |
+| Cross-scale mirror profiles must not assert non-human human emotion. | `interpretive` | Soma Machine MVP |
 | [T]-Theory art propagation is not validation of physical claims. | `interpretive` | This volume's labelled-practice argument |
 | Clinical or therapeutic uses require independent evidence beyond this volume. | `open-hypothesis` | Music-affect limitations; embedded trauma-material caution |
 

@@ -154,7 +154,7 @@ A precise architectural statement must include setup. Distributing or learning $
 
 The jam-resistance theorem is similarly bounded. `jam_resistant` is proved by `rfl`: `propagatorStep G s = G.mulVec s`. The interpretation is that after $G$ is already local, no further communication round is needed for that update, so a jammer affecting later message rounds has no target. This is a valid statement about the encoded update. It is not a claim that the system is immune to sensor spoofing, stale $G$, corrupted initial distribution, actuator faults, or adversarial state injection `derived-under-assumptions`.
 
-The global optimality claim is weaker in the current proof surface. The file states `greens_achieves_minimum_energy` as an axiom requiring PDE theory such as Sobolev spaces and Lax-Milgram machinery. That is a valuable proof obligation, not a completed theorem. A careful book should say exactly this: the arithmetic complexity comparison is checked; global field-energy optimality is assumed pending analytic formalisation `derived-under-assumptions`.
+The global optimality claim is weaker in the current proof surface. The file proves `greens_achieves_minimum_energy` only under a named hypothesis (`GreenMinimises`: the field energy is one the Green's function minimises); proving that hypothesis requires PDE theory such as Sobolev spaces and Lax-Milgram machinery. That is a valuable proof obligation, not a completed theorem. A careful book should say exactly this: the arithmetic complexity comparison is checked; global field-energy optimality is assumed pending analytic formalisation `derived-under-assumptions`.
 
 For multi-agent AI, the useful lesson is not that every swarm should use a dense Green matrix. It is that coordination architecture should be honest about where global structure is represented. A transformer uses an attention matrix. A graph neural network uses adjacency and message-passing layers. A distributed optimisation system uses synchronisation primitives. A market-making system uses shared price signals. A drone formation may use local neighbour rules, central planning, or broadcast fields. The propagator pattern is one explicit point in this design space.
 
@@ -181,7 +181,7 @@ The same distinction matters in multi-agent AI. A central coordinator can hide $
 | `propagator_beats_classical` proves $N^2<NK$ under $K>N$. | `kernel-verified` | `SwarmPropagator.lean` |
 | Break-even at $K=N$ and classical win at $K=1$ constrain the claim. | `kernel-verified` | `SwarmPropagator.lean` |
 | Jam resistance holds only after $G$ is distributed and for the encoded update. | `derived-under-assumptions` | `jam_resistant` |
-| Global minimum-energy optimality is currently axiomatic in the proof surface. | `derived-under-assumptions` | `greens_achieves_minimum_energy` |
+| Global minimum-energy optimality rests on a named hypothesis in the proof surface. | `derived-under-assumptions` | `greens_achieves_minimum_energy` |
 | Multi-agent applications require empirical benchmarks with setup and storage costs. | `open-hypothesis` | This chapter |
 
 # Lean, Operator Data Architecture, and Sherlock
@@ -260,7 +260,7 @@ The third pattern is the correspondence test. If an extended model claims to inc
 
 The fourth pattern is the falsifier harness. A field-theoretic model often sounds persuasive because it unifies many phenomena. Software should make it easier to break. For a Hopfield/FM-HN module, falsifiers might include absence of hysteresis, failure of transition predictions, no advantage over stronger baselines, or poor calibration of threshold variables. For a swarm propagator, falsifiers include regimes where recomputing $G$ erases the advantage, where sparse message passing wins, or where stale kernels destabilise coordination. For an Operator display, a falsifier is any user-visible claim whose source cannot be resolved.
 
-The fifth pattern is the claim compiler. Instead of writing badges by hand, the project should compile them. A claim source file would state the proposition, source paper, theorem dependency, simulation dependency, and label. The compiler would verify paths, theorem names, paper IDs, and allowed label transitions. If a claim cites `greens_achieves_minimum_energy`, the compiler would mark it as assumption-dependent because that declaration is an axiom. If a claim cites `propagator_beats_classical`, it could mark the arithmetic comparison as `kernel-verified` while requiring the prose to include $K>N$.
+The fifth pattern is the claim compiler. Instead of writing badges by hand, the project should compile them. A claim source file would state the proposition, source paper, theorem dependency, simulation dependency, and label. The compiler would verify paths, theorem names, paper IDs, and allowed label transitions. If a claim cites `greens_achieves_minimum_energy`, the compiler would mark it as assumption-dependent because that theorem rests on a named hypothesis. If a claim cites `propagator_beats_classical`, it could mark the arithmetic comparison as `kernel-verified` while requiring the prose to include $K>N$.
 
 This is where Sherlock becomes a build tool. The minimal Sherlock need not understand all of philosophy. It can start as a static analyser for research claims. Input: Markdown, Lean declarations, YAML registries, simulation manifests. Output: unresolved theorem names, claims whose labels are too strong, missing sources, unlinked simulations, unembedded proof obligations, and suggested Moriarty questions. Such a tool would be valuable even before it had natural-language sophistication. It would make the repository harder to accidentally exaggerate. Built in October 2026 in this form: frozen affidavits with templates, the ledger against the Lean, values across documents, and the checks in the release gate `kernel-verified`; the Markdown macros and suggested Moriarty questions are not built `open-hypothesis`.
 
@@ -340,7 +340,7 @@ For ML researchers, MCI resembles representation alignment with proof obligation
 
 The Lean proofs appendix is part of the reading stack, but this book does not embed it. Its role here is to orient the proof surface: what files exist, what kinds of statements they establish, and how a reader can rebuild or inspect the project. A computing reader should use it as a map, then check theorem names in the `.lean` files themselves. The authoritative status is always the source: theorem, axiom, imported result, placeholder, or `sorry`.
 
-The most important habit is to read theorem names with their dependency shape. `propagator_beats_classical` is an arithmetic comparison. `correspondence_principle` is an algebraic reduction at zero limbic field. `consciousness_dichotomy` is a real-number dichotomy over a defined threshold. `greens_achieves_minimum_energy` is an axiom. Those statuses are not rhetorical details; they are the difference between proof, assumption, and research programme.
+The most important habit is to read theorem names with their dependency shape. `propagator_beats_classical` is an arithmetic comparison. `correspondence_principle` is an algebraic reduction at zero limbic field. `consciousness_dichotomy` is a real-number dichotomy over a defined threshold. `greens_achieves_minimum_energy` holds under a named hypothesis. Those statuses are not rhetorical details; they are the difference between proof, assumption, and research programme.
 
 # Reading The Soma-Field Model
 
@@ -431,7 +431,7 @@ That is the standard computer science can contribute: not reverence for a field 
 
 | Claim | Label | Source |
 |---|---|---|
-| Affective State Propagator is this volume's G-ID. | `derived-under-assumptions` | Opening G-ID statement |
+| Affective State Propagator is this volume's G-ID. | `interpretive` | Opening G-ID statement |
 | USF can be represented computationally as state, source, propagator, and response. | `interpretive` | This book's architecture reading |
 | Hopfield energy is the finite attractor-landscape basis for the affect model. | `derived-under-assumptions` | Soma-Field paper |
 | Modern Hopfield attention is structurally relevant to propagator-style updates. | `interpretive` | Ramsauer comparison |
@@ -444,15 +444,15 @@ That is the standard computer science can contribute: not reverence for a field 
 | Propagator break-even is at $K=N$. | `kernel-verified` | `SwarmPropagator.breakeven_at_N` |
 | Classical one-round cost is lower than dense propagator cost for $N>1$. | `kernel-verified` | `SwarmPropagator.classical_wins_single_round` |
 | Jam resistance holds for one local evaluation after $G$ is distributed. | `derived-under-assumptions` | `SwarmPropagator.jam_resistant` |
-| Green-function global energy optimality remains axiomatic in the file. | `derived-under-assumptions` | `greens_achieves_minimum_energy` |
+| Green-function global energy optimality rests on a named hypothesis in the file. | `derived-under-assumptions` | `greens_achieves_minimum_energy` |
 | `consciousness_dichotomy` proves only a formal real-number split. | `kernel-verified` | `UniversalSomaticField.lean` |
 | Consciousness as biological threshold crossing remains unvalidated. | `open-hypothesis` | `UniversalSomaticField.lean`; empirical validation still required |
 | `FieldAxioms.lean` is an axiom registry with twenty axiom declarations. | `derived-under-assumptions` | `FieldAxioms.lean` |
 | No real `sorry` remains in the programme's own Lean (five were closed in October 2026); axioms remain. | `empirical-result` | Lean source inspection |
-| Operator runtime fields are visual controls, not measurements. | `derived-under-assumptions` | Operator README and runtime contract |
-| Operator source authority should live outside browser renderers. | `derived-under-assumptions` | Operator README |
-| Cross-scale affect display requires substrate retyping. | `derived-under-assumptions` | `operator-theory.yaml` |
-| Sherlock is built as a neuro-symbolic compiler for the programme's papers (paper SH1). | `kernel-verified` | `sherlock/`; `registry/affidavits/`; paper SH1 (`paper/soma/sherlock-compiler/`) |
+| Operator runtime fields are visual controls, not measurements. | `interpretive` | Operator README and runtime contract |
+| Operator source authority should live outside browser renderers. | `interpretive` | Operator README |
+| Cross-scale affect display requires substrate retyping. | `interpretive` | `operator-theory.yaml` |
+| Sherlock is built as a neuro-symbolic compiler for the programme's papers (paper SH1). | `sourced` | `sherlock/`; `registry/affidavits/`; paper SH1 (`paper/soma/sherlock-compiler/`) |
 | AI-assisted discovery accelerates search but does not change justification. | `interpretive` | Mathematical co-identification paper |
 | Alignment as landscape compatibility is a research framing. | `open-hypothesis` | This book |
 | A generated claim graph is the natural next computing deliverable. | `open-hypothesis` | This book |

@@ -480,18 +480,18 @@ The geological soma, then, is not a final doctrine. It is an invitation to make 
 
 | Claim | Label | Source |
 |---|---|---|
-| Seismic observations can be represented using elastic Green's functions that map source perturbations to receiver response. | `derived-under-assumptions` | Standard seismology; this volume's Green Propagator chapter |
+| Seismic observations can be represented using elastic Green's functions that map source perturbations to receiver response. | `sourced` [@aki2002quantitative] | Standard seismology; this volume's Green Propagator chapter |
 | The scalar Helmholtz equation is a pedagogical special case, not a complete model of heterogeneous elastic crust. | `interpretive` | This volume's hardening of the programme claim |
-| The [T]-Theory seismic propagator mapping is strongest at equation level and does not imply biological identity. | `derived-under-assumptions` | Geographic Somatic Field; Zoomable Universal Somatic Field; this volume |
-| Moment-tensor waveform modelling is a native example of source convolved with Green's functions. | `derived-under-assumptions` | Standard source representation theory |
-| Attenuation, anisotropy, scattering, and boundary conditions must be included before geological claims are operational. | `derived-under-assumptions` | Standard seismological modelling practice |
+| The [T]-Theory seismic propagator mapping is strongest at equation level and does not imply biological identity. | `interpretive` | Geographic Somatic Field; Zoomable Universal Somatic Field; this volume |
+| Moment-tensor waveform modelling is a native example of source convolved with Green's functions. | `sourced` [@aki2002quantitative] | Standard source representation theory |
+| Attenuation, anisotropy, scattering, and boundary conditions must be included before geological claims are operational. | `interpretive` | Standard seismological modelling practice |
 | Gutenberg-Richter statistics constrain any tectonic criticality model. | `empirical-result` | Earthquake catalogues and statistical seismology |
 | The programme has not yet supplied a full derivation of $b\approx1$ from a specified geological universality class. | `open-hypothesis` | This volume's audit of programme evidence boundaries |
 | Omori-Utsu aftershock decay must be derived or modelled explicitly rather than named as a solved result. | `open-hypothesis` | This volume's audit of programme overclaim |
 | Rate-and-state friction is the required translation layer for fault memory and nucleation claims. | `interpretive` | This volume's geophysical hardening |
 | Geological WKB nucleation should be read as an effective rare-transition proposal, not literal quantum tunnelling. | `open-hypothesis` | Seismic Propagation and Tectonic Criticality; this volume |
 | $\hbar_{\text{geo}}$ is an effective action/noise scale requiring operational estimation. | `open-hypothesis` | Seismic Propagation and Tectonic Criticality; conclusion |
-| Fault-zone memory can be modelled through evolving friction, damage, roughness, permeability, mineralogy, and stress variables. | `derived-under-assumptions` | Standard fault mechanics; this volume |
+| Fault-zone memory can be modelled through evolving friction, damage, roughness, permeability, mineralogy, and stress variables. | `sourced` [@dieterich1979modeling; @ruina1983slip; @scholz2019mechanics] | Standard fault mechanics; this volume |
 | "Strata as memory" is a useful geological analogy when preservation and erasure mechanisms are specified. | `interpretive` | Seismic Propagation and Tectonic Criticality; this volume |
 | Pre-seismic electromagnetic anomaly claims require prospective blinded controls and are not present evidence for the programme. | `open-hypothesis` | This volume's testing chapter |
 | Aftershock spatial kernels should be anisotropic and fault-aware; the scalar Yukawa form is only a first approximation. | `open-hypothesis` | Seismic Propagation and Tectonic Criticality; this volume |

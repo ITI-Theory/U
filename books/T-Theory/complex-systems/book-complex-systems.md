@@ -374,7 +374,7 @@ That sequence is the scientific meaning of scale discipline in this volume, and 
 | Claim | Label | Source |
 |---|---|---|
 | The scale-invariant propagator is this book's guiding G-ID, but physical invariance across all substrates is not established. | `open-hypothesis` | Zoomable Universal Somatic Field |
-| The master equation $(\nabla^2+k^2)G=\delta$ is a reusable response grammar across several model classes. | `derived-under-assumptions` | Zoomable Universal Somatic Field |
+| The master equation $(\nabla^2+k^2)G=\delta$ is a reusable response grammar across several model classes. | `interpretive` | Zoomable Universal Somatic Field |
 | The twenty-scale catalogue is a pedagogical and formal scale architecture, not a measured taxonomy with settled scale count. | `derived-under-assumptions` | Zoomable Universal Somatic Field |
 | Scale-invariance derived from compactification is not established for empirical complex systems. | `open-hypothesis` | Zoomable Universal Somatic Field; standard RG methodology |
 | Hopfield energy provides a finite attractor-landscape model for affective dynamics. | `derived-under-assumptions` | Soma-Field paper; Hopfield 1982 |

@@ -169,7 +169,7 @@ def c20 : Claim where
 /-- The ledger, row by row, with the book's labels. -/
 def ledger : List (List Label × Claim) :=
   [([interpretive], c1),
-   ([derivedUnderAssumptions], c2),
+   ([interpretive], c2),
    ([derivedUnderAssumptions], c3),
    ([openHypothesis], c4),
    ([openHypothesis], c5),
@@ -181,11 +181,11 @@ def ledger : List (List Label × Claim) :=
    ([openHypothesis], c11),
    ([empiricalResult], c12),
    ([derivedUnderAssumptions], c13),
-   ([derivedUnderAssumptions], c14),
+   ([interpretive], c14),
    ([interpretive], c15),
-   ([derivedUnderAssumptions], c16),
-   ([derivedUnderAssumptions], c17),
-   ([derivedUnderAssumptions], c18),
+   ([interpretive], c16),
+   ([interpretive], c17),
+   ([interpretive], c18),
    ([interpretive], c19),
    ([openHypothesis], c20)]
 

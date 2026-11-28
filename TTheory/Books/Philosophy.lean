@@ -319,7 +319,7 @@ instance : Witness c34 := .of ⟨@SomaField.SwarmPropagator.propagator_beats_cla
 
 def c35 : Claim where
   id := "Philosophy.ledger-35"
-  text := "Global Green's-function optimality for swarms is axiomatic."
+  text := "Global Green's-function optimality for swarms rests on a named hypothesis."
   statement := Nonempty (type_of% @SomaField.SwarmPropagator.greens_achieves_minimum_energy)
 
 instance : Witness c35 := .of ⟨@SomaField.SwarmPropagator.greens_achieves_minimum_energy⟩

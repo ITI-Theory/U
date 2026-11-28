@@ -143,7 +143,7 @@ The flock is the programme's clearest example of its central picture: a disturba
 | Claim | Label |
 |:--|:--|
 | Starlings interact with about seven neighbours; turns cross flocks as waves at $20$–$40\,\mathrm{m\,s^{-1}}$ | `empirical-result` |
-| Vicsek-type models order below a critical noise; moving agents can order in two dimensions | `derived-under-assumptions` |
+| Vicsek-type models order below a critical noise; moving agents can order in two dimensions | `sourced` [@vicsek1995novel; @toner1995long] |
 | A single propagator step costs $N^2$ against $NK$, with break-even at $K = N$ | `kernel-verified` [@D2] |
 | Propagator coordination outperforms iterative consensus in deployed swarms | `open-hypothesis` |
 | A flock's turn and a person's emotional response share one response grammar | `interpretive` |

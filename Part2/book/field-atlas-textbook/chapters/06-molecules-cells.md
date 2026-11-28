@@ -204,7 +204,7 @@ The paper also checks that the extension does not discard the science it extends
 | Claim | Label |
 |:--|:--|
 | Nernst potentials, cable spread and the all-or-none spike | `empirical-result` |
-| A Hopfield network stores patterns as energy minima, up to about $0.14N$ | `derived-under-assumptions` |
+| A Hopfield network stores patterns as energy minima, up to about $0.14N$ | `sourced` [@hopfield1982] |
 | The FM-HN reduces to the standard network when $\Phi = 0$ | `kernel-verified` [@D2] |
 | The smooth update tends to Hopfield's sign rule as $\beta \to \infty$ | `derived-under-assumptions` (Lean proof open) |
 | A body-wide somatic field modulates the weights and temperature of limbic memory | `open-hypothesis` |

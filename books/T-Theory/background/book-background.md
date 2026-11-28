@@ -353,7 +353,7 @@ which process) without their numbers [@forbus1984qp].
 **In [T]-Theory.** The compiler's front end uses it to read a sentence about change into facts without
 guessing.
 
-**The method's verdict.** Not a row: a tool of the compiler. Label `derived-under-assumptions`.
+**The method's verdict.** Not a row: a tool of the compiler. Label `interpretive`.
 
 **Where it was discussed.** The conversations' threads on these ideas, as the record has them now:
 

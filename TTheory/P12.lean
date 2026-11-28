@@ -20,8 +20,9 @@ P12 sets benchmarks beside the programme's theorems: each benchmark names the Le
 here each such claim is witnessed by that Lean. Its numbers are checked (Britain 1939, the Kuramoto
 order parameter). Two things do not hold: the tunnelling gate P12 states is not the gate the cited
 Lean uses, and the variational axiom of the module P12 cites for its cost comparison,
-`SwarmPropagator.greens_achieves_minimum_energy`, is inconsistent: it says the propagator's step
-minimises every function at once.
+`SwarmPropagator.greens_achieves_minimum_energy`, was inconsistent: it said the propagator's step
+minimises every function at once. Repaired in the module (28 Nov, ISS-130): a theorem under the named hypothesis
+`GreenMinimises G E`, no axiom; the first statement stays here, refuted.
 -/
 
 namespace TTheory.P12
@@ -63,7 +64,7 @@ theorem kuramoto_le_one {n : ℕ} (θ : Fin n → ℝ) : ‖∑ j, Complex.exp (
 theorem kuramoto_locked {n : ℕ} (φ : ℝ) : ‖∑ _j : Fin n, Complex.exp (φ * I)‖ = n := by
   simp [Complex.norm_exp_ofReal_mul_I]
 
-/-! ## The swarm module's variational axiom
+/-! ## The swarm module's variational axiom, as first stated
 
 "`axiom greens_achieves_minimum_energy (G) (s) (E : SwarmState n → ℝ) : ∀ s', E (propagatorStep G s)
 ≤ E s'`": for every function `E`. One agent, `G = 0`, `E(x) = x₀` and `s' = -1` give `0 ≤ -1`. -/
@@ -161,37 +162,31 @@ def cHysteresis : Claim where
 
 def cSwarmAxiom : Claim where
   id := "P12.swarm-axiom"
-  text := "greens_achieves_minimum_energy (SwarmPropagator.lean): the propagator step achieves the \
-    minimum-energy coordination state."
+  text := "greens_achieves_minimum_energy (SwarmPropagator.lean), as first stated: the propagator step achieves \
+    the minimum-energy coordination state for every energy at once."
   statement := ∀ (n : ℕ) (G : SomaField.SwarmPropagator.Propagator n)
     (s : SomaField.SwarmPropagator.SwarmState n) (E : SomaField.SwarmPropagator.SwarmState n → ℝ)
     (s' : SomaField.SwarmPropagator.SwarmState n),
     E (SomaField.SwarmPropagator.propagatorStep G s) ≤ E s'
 
-/-- The axiom, as the module states it. -/
-instance : Witness cSwarmAxiom :=
-  .of fun _ G s E s' => SomaField.SwarmPropagator.greens_achieves_minimum_energy G s E s'
-
-/-- And its counterexample, without the axiom. -/
+/-- Its counterexample. (The module stated it as an axiom, so the claim was witnessed and refuted at once,
+    inconsistent; since the repair of 28 Nov the module no longer states it, and the claim is refuted.) -/
 instance : Refutation cSwarmAxiom := .of swarm_axiom_false
 
-/-- The repair (ISS-130): the axiom asks the step to minimise every energy, which no step can. What the
-    books say instead is that the step is optimal for the energy the Green's function minimises: that,
-    as an assumption (a class, not an axiom), and the inequality under it. -/
-class GreenMinimises {n : ℕ} (G : SomaField.SwarmPropagator.Propagator n)
-    (E : SomaField.SwarmPropagator.SwarmState n → ℝ) : Prop where
-  minimises : ∀ s s', E (SomaField.SwarmPropagator.propagatorStep G s) ≤ E s'
+open SomaField.SwarmPropagator (GreenMinimises) in
 
 def cSwarmRepaired : Claim where
   id := "P12.swarm-repaired"
-  text := "The repair: for an energy E that the Green's function minimises (an assumption, not an axiom), \
-    the propagator step reaches E's minimum."
+  text := "The repair (now the module's own theorem): for an energy E that the Green's function minimises \
+    (GreenMinimises, an assumption, not an axiom), the propagator step reaches E's minimum."
   statement := ∀ (n : ℕ) (G : SomaField.SwarmPropagator.Propagator n)
     (E : SomaField.SwarmPropagator.SwarmState n → ℝ) [GreenMinimises G E]
     (s s' : SomaField.SwarmPropagator.SwarmState n),
     E (SomaField.SwarmPropagator.propagatorStep G s) ≤ E s'
 
-instance : Witness cSwarmRepaired := .of fun _ _ _ _ s s' => GreenMinimises.minimises s s'
+/-- The repaired theorem in the module itself (ISS-130): no axiom, the hypothesis named. -/
+instance : Witness cSwarmRepaired :=
+  .of fun _ G E _ s s' => SomaField.SwarmPropagator.greens_achieves_minimum_energy G s E s'
 
 /-- P12's claims, in the paper's order. -/
 def claims : List Claim :=

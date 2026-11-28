@@ -148,8 +148,8 @@ instance : Witness cConsensus := .of fun _ G hc hs => consensus_forces_average G
 
 def cOptimality : Claim where
   id := "P19.optimality"
-  text := "greens_achieves_minimum_energy (SwarmPropagator.lean): stated as an axiom pending PDE \
-    scaffolding."
+  text := "greens_achieves_minimum_energy (SwarmPropagator.lean), as P19 states it: global optimality for \
+    every energy, an axiom pending PDE scaffolding (since repaired in the module: P12.swarm-repaired)."
   statement := P12.cSwarmAxiom.statement
 
 instance [h : Witness P12.cSwarmAxiom] : Witness cOptimality := .of h.proof

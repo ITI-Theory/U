@@ -508,11 +508,11 @@ The third decisive document would be a measured perturbation experiment at organ
 | Consciousness as a calibrated limbic phase transition remains unmeasured. | `open-hypothesis` | USF/zUSF papers |
 | QUANT-EXP-1 is an exact 8-qubit statevector simulation. | `simulated` | Quantum Soma paper |
 | QUANT-EXP-1 does not provide hardware evidence, therapy evidence, or runtime advantage. | `simulated` | Quantum Soma limitations |
-| P21 identifies $\Lambda$ with a vacuum amplitude, not a naive ZPE sum. | `derived-under-assumptions` | Cosmological-constant paper |
+| P21 identifies $\Lambda$ with a vacuum amplitude, not a naive ZPE sum. | `interpretive` | Cosmological-constant paper |
 | With $H_0=67.36$, P21 gives $\Lambda_{\mathrm{USF}}\approx1.01\times10^{-52}\,\mathrm{m}^{-2}$ versus $\Lambda_{\mathrm{obs}}\approx1.09\times10^{-52}\,\mathrm{m}^{-2}$. | `derived-under-assumptions` | Cosmological-constant paper |
 | $\Lambda$ is constant in the model; $\Omega_\Lambda(z)$ is a changing density ratio. | `derived-under-assumptions` | P21 model reading |
 | $\Omega_{\mathrm{DM}}=3/11$ is an arithmetic sector-counting result. | `kernel-verified` | `CosmologicalConstant.lean` |
-| Dark-matter clustering, neutrality, and pressurelessness depend on local-geometry and KK assumptions. | `derived-under-assumptions` | Dark Matter paper |
+| Dark-matter clustering, neutrality, and pressurelessness depend on local-geometry and KK assumptions. | `open-hypothesis` | Dark Matter paper |
 | $W_8=(6/5)I_8+\delta W$ with traceless $\delta W$ is an algebraic decomposition. | `derived-under-assumptions` | G2 paper; `BRECVEMAVariational.lean` |
 | The 48.4 per cent symmetry-breaking number is model-specific to the chosen BRECVEMA matrix. | `derived-under-assumptions` | G2 paper |
 | No real `sorry` remains in the programme's own Lean (five were closed in October 2026); axioms remain. | `empirical-result` | Lean proof-file audit |

@@ -112,7 +112,7 @@ instance : Witness c13 := .of @SomaField.SwarmPropagator.jam_resistant
 
 def c14 : Claim where
   id := "ComputerScience.ledger-14"
-  text := "Green-function global energy optimality remains axiomatic in the file."
+  text := "Green-function global energy optimality rests on a named hypothesis in the file."
   statement := P12.cSwarmRepaired.statement
 
 instance [h : Witness P12.cSwarmRepaired] : Witness c14 := .of h.proof
@@ -169,7 +169,7 @@ def c25 : Claim where
 
 /-- The ledger, row by row, with the book's labels. -/
 def ledger : List (List Label × Claim) :=
-  [([derivedUnderAssumptions], c1),
+  [([interpretive], c1),
    ([interpretive], c2),
    ([derivedUnderAssumptions], c3),
    ([interpretive], c4),
@@ -187,10 +187,10 @@ def ledger : List (List Label × Claim) :=
    ([openHypothesis], cCalibrated),
    ([derivedUnderAssumptions], cRegistry),
    ([empiricalResult], cNoSorry),
-   ([derivedUnderAssumptions], c19),
-   ([derivedUnderAssumptions], c20),
-   ([derivedUnderAssumptions], c21),
-   ([kernelVerified], c22),
+   ([interpretive], c19),
+   ([interpretive], c20),
+   ([interpretive], c21),
+   ([sourced], c22),
    ([interpretive], c23),
    ([openHypothesis], c24),
    ([openHypothesis], c25)]

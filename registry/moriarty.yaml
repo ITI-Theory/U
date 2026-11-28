@@ -7,9 +7,9 @@
 faults:
   - id: axiom-called-proved
     what: an axiom called a kernel-checked theorem
-    file: books/T-Theory/formal-mathematics/book-formal-mathematics.md
-    find: "| `greens_achieves_minimum_energy` is an axiom, not a proved variational theorem. | `derived-under-assumptions` |"
-    replace: "| `greens_achieves_minimum_energy` is a kernel-checked theorem. | `kernel-verified` |"
+    file: books/T-Theory/philosophy/book-philosophy.md
+    find: "| 27 | `quant_exp_1` as an axiom does not encode the full benchmark. | `derived-under-assumptions` |"
+    replace: "| 27 | `quant_exp_1` is a kernel-checked theorem. | `kernel-verified` |"
     expect: caught
   - id: wrong-lean-name
     what: a Lean name that does not exist (the booklet's old misspelling)

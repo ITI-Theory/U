@@ -156,7 +156,7 @@ def c21 : Claim where
 /-- The ledger, row by row, with the book's labels. -/
 def ledger : List (List Label × Claim) :=
   [([openHypothesis], c1),
-   ([derivedUnderAssumptions], c2),
+   ([interpretive], c2),
    ([derivedUnderAssumptions], c3),
    ([openHypothesis], c4),
    ([derivedUnderAssumptions], c5),

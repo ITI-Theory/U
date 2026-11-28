@@ -322,9 +322,10 @@ reduces the number of classical rounds required.
 ## Formal Proof Status
 
 The core arithmetic complexity theorems are Lean 4 verified. The global optimality result (`greens_achieves_minimum_energy` in
-`SwarmPropagator.lean`) is stated as an axiom pending PDE scaffolding
-in Mathlib; this paper gives the analytical motivation rather than a
-kernel-checked proof.
+`SwarmPropagator.lean`) is proved under a named hypothesis (`GreenMinimises`: the field energy is one the Green's function minimises); proving that hypothesis
+for the swarm's field energy needs PDE scaffolding in Mathlib, and this paper gives the analytical
+motivation rather than a kernel-checked proof of it. (An earlier version stated it as an axiom for every
+energy at once, which is false; corrected 28 November 2026.)
 
 ---
 

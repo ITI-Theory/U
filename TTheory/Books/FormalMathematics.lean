@@ -146,7 +146,7 @@ instance : Witness c24 := .of @SomaField.SwarmPropagator.propagator_beats_classi
 
 def c25 : Claim where
   id := "FormalMathematics.ledger-25"
-  text := "`greens_achieves_minimum_energy` is an axiom, not a proved variational theorem."
+  text := "`greens_achieves_minimum_energy` holds only under a named hypothesis, not as a proved variational theorem."
   statement := P12.cSwarmRepaired.statement
 
 instance [h : Witness P12.cSwarmRepaired] : Witness c25 := .of h.proof

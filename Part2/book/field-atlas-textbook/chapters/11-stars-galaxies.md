@@ -194,7 +194,7 @@ The programme does not alter that astrophysics. Its papers keep Einstein's gravi
 |:--|:--|
 | Stellar temperatures, distances, lifetimes, GPS clock corrections, black-hole ringdowns | `empirical-result` |
 | Spiral galaxies have flat rotation curves that require unseen mass | `empirical-result` |
-| The programme's field equations reduce to general relativity where gravity has been tested | `derived-under-assumptions` |
+| The programme's field equations reduce to general relativity where gravity has been tested | `open-hypothesis` |
 | Stars, black holes and galaxies are resonators in one response grammar | `interpretive` |
 | Stars or black holes are alive or aware | not claimed |
 

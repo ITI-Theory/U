@@ -279,7 +279,7 @@ def ledger : List (List Label × Claim) :=
    ([interpretive], c26),
    ([kernelVerified], Books.cLean),
    ([derivedUnderAssumptions], c28),
-   ([derivedUnderAssumptions], c29)]
+   ([interpretive], c29)]
 
 #labels ledger
 
