@@ -7765,6 +7765,20 @@ Plan (each a box; the AUTHOR's are on the desk, ISS-081):
       Neovim); USF as its test suite (every paper and book a case, the 22 Nov chat's public benchmark: `make
       clean all`, offline, no AI model, proves it all, and a regression run across versions). For another user,
       their own corpus is their test suite; [T]-Theory is the one shipped.
+- [ ] (author, 28 Nov 17:xx: "if we are going to bundle up the lean module into a lib, that means a release, preferably
+      in git ... can we bundle USM+USF+USC somehow ... a zip, lib file ... the plugins ... 3 artifacts for US*, plus one
+      for t-theory? i have the T repo ... make it a repo with other repos underneath - U, Dist and later usc/sherlock
+      ... T/U or T/T.Dot ... supporting sites, youtube etc.") The release as GitHub Releases on ITI-Theory/T, the
+      umbrella: T holds U, Dist, the Dot repos and later sherlock as git submodules (a clone of T with
+      `--recurse-submodules` is the whole programme; the folders on disk become T/U, T/Dist, T/Dot, so the
+      workspaces, U.Dot's links and HAL's paths move once, together). Each release (the id of ISS-140, `2026.12`) has
+      four artefacts with that id: USF (the papers and books, the PDFs and their DOIs: Dist's bundle), USM (the Soma
+      Machine as a static site zip, the version t-theory.org serves), USC (the editor plugins: the VSIX and usc.nvim,
+      and the Lean libraries: TTheory's model with its export, OpenCyc native, as Lake packages with their .olean
+      cache, ISS-140), and [T]-Theory (all three plus MANIFEST and VERIFICATION.md: one download). The supporting
+      places (t-theory.org, Zenodo, the Marketplace, YouTube @t-theory and the other accounts, ISS-109's presence check)
+      link to the release, not to files. Order: after the core and the USM refactor; the restructure of the folders
+      first, on its own, when nothing else is moving.
 
 ## ISS-133: The Evolution: the chats condensed, what actually happened (public) — IN-PROGRESS
 {{Tags area.sherlock, area.books}}
@@ -8001,6 +8015,12 @@ use this as a concrete use case".
      with the label's verdict at the end of the line, `:UscLean[!]` opens the claim's Lean (! the programme's Lean
      its witness names), `:UscBack` goes from a claim's Lean to the lines that state it; `:help usc-model`. Tested
      headless: the physics book's 22 rows marked, row 12 (UNBACKED) to Physics.lean's c12 and back.
+   - [x] (28 Nov 18:20) (d) The pictures, first two: sherlock/graph.py (`make -C sherlock graph`) writes DOT from the
+     export and renders SVG with Graphviz compiled to WebAssembly (`npx @hpcc-js/wasm-graphviz-cli`; nothing to
+     install, no Graphviz on this machine): bld/usc/graph/reach.svg, what rests on a refuted or inconsistent claim
+     (SwarmPropagator's axiom reaches five books and P19; P11's catalogue the Atlas and complex systems; P16's eq. 1
+     rests on P11's), and one graph per document's ledger. Still to do: the class diagrams of the Lean structures and
+     USC's own pipeline; (b) VS Code; (c) the HTML side by side.
 4. **Write: the steering window, in Neovim (the concrete case).** Today the author types to the coding agent in
    a VS Code window; spelling and logic slips go through as typed. In Neovim:
    - [ ] Compose in a buffer (usc-vim, `Me/chats/drafts/`), `spell` on (en_GB); `]s` and `z=` fix words.
