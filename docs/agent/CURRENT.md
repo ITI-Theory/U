@@ -6,7 +6,7 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (28 Nov 2026, updated 20:50)
+## Now (28 Nov 2026, updated 22:00)
 
 Three layers: USF (the theory: papers and books), USM (the Soma Machine, the theory made visible) and
 USC (the Universal Semantic Compiler: Sherlock plus the meta-theory compiler). The author's mandate (28 Nov):
@@ -36,8 +36,13 @@ plough on, every design choice a best guess built as options in the settings, ea
 - **Design chat (ISS-142, 28 Nov).** The curious public first; two usages (the theory, and drifting in it); every
   idea in all its readings; not deciding the reading is the decision; guests extend [T]-Theory through a tour that
   ends in a REPL; the flight sim is how one moves, not what USM is; the browser reads, an install works.
-- **Phones and the stores (ISS-132).** Measured: the tablet works, the phone piles eight panels; plan: a layout
-  setting (a phone tree), a mobile check, then a PWA; the stores when a packaged app carries the REPL.
+- **Phones and the stores (ISS-132).** LAYOUT (auto, desktop, tablet, phone: one thing at a time, a tab bar;
+  `check:mobile`) and the PWA (installable, offline; `check:pwa`). The stores when a packaged app carries the REPL.
+- **Guests extend the model (ISS-142).** Layers: `layers/*.usc`, `python sherlock/usc.py layer FILE` (VS Code: USC:
+  Check this Layer, extension 0.4.0; Neovim `:UscLayer`): a guest's claims compiled to Lean against the model, each
+  state computed; the public ones listed read-only in the hall's map. The practitioner's tour
+  (`#tour=for-practitioners`) ends there. The field equation's readings across the publications:
+  `make -C sherlock field-readings` (the papers and books mostly oscillating, the Atlas and course screened).
 - **The chats (ISS-126).** All 183 untriaged threads routed; ChatCoverage 428 of 428.
 - **The big bang (ISS-132).** December; "[T]-Theory Explorer"; the release umbrella on ITI-Theory/T (four
   artefacts: USF, USM, USC, [T]-Theory), after the USM refactor.
