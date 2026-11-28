@@ -26,7 +26,8 @@ STATE = ["kernel-verified", "derived", "frontier", "open", "refuted", "inconsist
 
 
 def q(s):
-    return '"' + str(s).replace("\\", "\\\\").replace('"', '\\"') + '"'
+    s = str(s).replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
+    return '"' + s + '"'
 
 
 def node(c):
@@ -53,6 +54,34 @@ def legend():
 def write(name, lines):
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{name}.dot").write_text("\n".join(lines) + "\n}\n", encoding="utf-8", newline="\n")
+
+
+PIPELINE = ["export", "spans", "side", "graph", "contract", "verification", "usm", "issues", "chats"]
+
+
+def pipeline():
+    """The targets of sherlock/Makefile that make the model's outputs, their prerequisites (parsed, not
+    typed) and each one's line of `make -C sherlock help`."""
+    import re
+    mk = (ROOT / "sherlock" / "Makefile").read_text(encoding="utf-8")
+    helps = {m.group(1): m.group(2).strip() for m in re.finditer(r"\$\(info\s+(\S+)\s+(.*?)\)\s*$", mk, re.M)}
+    deps = {}
+    for m in re.finditer(r"^([\w-]+):([^=\n]*)$", mk, re.M):
+        if m.group(1) in PIPELINE:
+            deps[m.group(1)] = [d for d in m.group(2).split() if d in PIPELINE]
+    lines = header("USC's pipeline: make -C sherlock <target>")
+    lines.insert(len(lines), "  node [shape=box, style=\"rounded,filled\", fillcolor=\"#e8eef8\"];")
+    for t in PIPELINE:
+        if t in deps:
+            import textwrap
+            help_ = "\n".join(textwrap.wrap(re.sub(r"\s*\(.*$", "", helps.get(t, "")), 42))
+            lines.append(f"  {q(t)} [label={q(t + chr(10) + help_)}];")
+    lines.append("  \"TTheory\" [label=\"lake build TTheory\\n(the model: every publication, the core)\", fillcolor=\"#c8ecc8\"];")
+    lines.append("  \"TTheory\" -> \"export\";")
+    for t, ds in deps.items():
+        for d in ds:
+            lines.append(f"  {q(d)} -> {q(t)};")
+    return lines
 
 
 def main():
@@ -106,6 +135,38 @@ def main():
         lines += [f"  {q(a)} -> {q(b)};" for a, b in sorted(edges)]
         write(doc, lines + legend())
         docs += 1
+    # The model's structures and classes, each with its fields, grouped: the claims, the method, the core and
+    # the chapters' contexts (the classes a claim may rest on).
+    lines = header("The model's structures and classes")
+    lines[1] = lines[1].replace("rankdir=LR", "rankdir=TB")
+    groups = {"claims": [], "method": [], "core": [], "contexts": []}
+    for st in model.get("structures", []):
+        n = st["name"]
+        g = ("method" if ".Method." in n else "core" if ".Core." in n
+             else "claims" if n.count(".") == 1 else "contexts")
+        groups[g].append(st)
+    titles = {"claims": "claims", "method": "the method (P3)", "core": "the core",
+              "contexts": "the chapters' contexts"}
+    for g, sts in groups.items():
+        lines.append(f"  subgraph {q('cluster_' + g)} {{ label={q(titles[g])}; fontsize=10;")
+        for st in sts:
+            safe = lambda x: (x.replace("\\", "/").replace('"', "'").replace("|", "/").replace("{", "(")
+                              .replace("}", ")").replace("<", "‹").replace(">", "›"))
+            # DOT's record syntax: a left-justified line ends in \l; written out, not through q()
+            fields = "".join(safe(f"{f['name']} : {f['type'][:48]}") + "\\l" for f in st["fields"])
+            kind = "class " if st["class"] else ""
+            label = "{" + safe(kind + st["name"].replace("TTheory.", "")) + "|" + fields + "}"
+            fill = "#e8e0f4" if st["class"] else "#f4f4e8"
+            lines.append(f"    {q(st['name'])} [shape=record, style=filled, fillcolor={q(fill)}, label=\"{label}\"];")
+        # a grid: rows of three, held by invisible edges
+        for i in range(len(sts) - 3):
+            lines.append(f"    {q(sts[i]['name'])} -> {q(sts[i + 3]['name'])} [style=invis];")
+        lines.append("  }")
+    write("classes", lines)
+
+    # USC's own pipeline: the targets of sherlock/Makefile that make the model's outputs, and what each needs.
+    write("pipeline", pipeline())
+
     print(f"{OUT.relative_to(ROOT).as_posix()}: reach.dot ({len(bad)} refuted or inconsistent, {inherited} of "
           f"them inherited from another; {reached} other claims resting on them) and {docs} documents")
     return 0

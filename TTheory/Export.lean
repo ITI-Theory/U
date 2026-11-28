@@ -116,6 +116,20 @@ def ledgerJson (n : Name) : MetaM Json := do
       ("labels", toJson (labels.map labelWords)), ("verdict", toJson (verdictWords v))])
   return Json.mkObj [("name", toJson n.toString), ("at", ← place n), ("rows", Json.arr rows)]
 
+/-- A structure or class of the model: its fields and their types, for the class diagrams. -/
+def structureJson (n : Name) : MetaM Json := do
+  let env ← getEnv
+  let some info := getStructureInfo? env n | return Json.null
+  let mut fields : Array Json := #[]
+  for f in info.fieldNames do
+    let some proj := (getProjFnForField? env n f) | continue
+    -- printed inside the projection's binders, so its variables are named
+    let ty ← forallTelescopeReducing (← getConstInfo proj).type fun _ b => do
+      return toString (← ppExpr b)
+    fields := fields.push (Json.mkObj [("name", toJson f.toString), ("type", toJson ty)])
+  return Json.mkObj [("name", toJson n.toString), ("class", toJson (isClass env n)),
+    ("at", ← place n), ("fields", Json.arr fields)]
+
 /-- `#export path`: the model as JSON. -/
 elab "#export " p:str : command => liftTermElabM do
   let env ← getEnv
@@ -157,7 +171,17 @@ elab "#export " p:str : command => liftTermElabM do
     cj := cj.push j
   let mut lj : Array Json := #[]
   for n in ledgers do lj := lj.push (← ledgerJson n)
+  -- The model's own structures and classes (TTheory, and the USM and chat models it reads).
+  let mut sj : Array Json := #[]
+  let roots := [`TTheory, `Usm, `Chat, `Issue]
+  let mut structs : Array Name := #[]
+  for (n, _) in env.constants.toList do
+    if roots.contains n.getRoot && !n.isInternal && isStructure env n then structs := structs.push n
+  for n in structs.qsort (·.toString < ·.toString) do
+    let j ← structureJson n
+    unless j.isNull do sj := sj.push j
   let out := Json.mkObj [("claims", Json.arr cj), ("ledgers", Json.arr lj),
+    ("structures", Json.arr sj),
     ("counts", Json.mkObj [("kernel_verified", toJson counts[0]!),
       ("derived", toJson counts[1]!), ("frontier", toJson counts[2]!), ("open", toJson counts[3]!),
       ("refuted", toJson counts[4]!), ("inconsistent", toJson counts[5]!)])]

@@ -8050,8 +8050,12 @@ use this as a concrete use case".
    - [x] (28 Nov 20:10) (c) The HTML side by side, done: `make -C sherlock side` -> bld/usc/side/index.html and one page
      per document (18): each ledger row's own line in the document (with its file:line) beside the claim's Lean (its
      declaration and witness, read from the file) with the model's state and the label's verdict; laid out by
-     lib/format/model.lua (`.model-side`, `.model-side-index`), nothing typed. Still to do in (d): the class diagrams
-     of the Lean structures and USC's own pipeline as pictures.
+     lib/format/model.lua (`.model-side`, `.model-side-index`), nothing typed.
+   - [x] (28 Nov 20:30) (d) The rest of the pictures, done: the export lists the model's structures and classes with
+     their fields (printed by Lean), and `make -C sherlock graph` draws them (bld/usc/graph/classes.svg: the claims,
+     the method, the core, the chapters' contexts) and USC's own pipeline (pipeline.svg: the targets and their
+     prerequisites parsed from sherlock/Makefile, each with its help line; nothing typed). ISS-136's viewers (a)-(d)
+     are all in; the chat spans join when the chats' threads chain to claims.
 4. **Write: the steering window, in Neovim (the concrete case).** Today the author types to the coding agent in
    a VS Code window; spelling and logic slips go through as typed. In Neovim:
    - [ ] Compose in a buffer (usc-vim, `Me/chats/drafts/`), `spell` on (en_GB); `]s` and `z=` fix words.
