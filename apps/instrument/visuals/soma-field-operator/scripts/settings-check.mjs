@@ -96,7 +96,7 @@ await page.waitForTimeout(800);
 const mapInfo = () => page.evaluate(() => ({
   shown: !document.querySelector('.hall-map').hidden,
   doors: document.querySelectorAll('.hall-map li[data-id]').length,
-  lit: document.querySelectorAll('.hall-map li.is-kernel-verified').length,
+  lit: document.querySelectorAll('.hall-map li[data-id].is-kernel-verified').length,
   mine: document.querySelectorAll('.hall-map__mine li').length,
   room: !document.querySelector('.hall-room').hidden,
 }));
@@ -109,6 +109,9 @@ await page.click('.hall-map__add button');
 h = await mapInfo();
 const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('usm-philosophies')));
 ok(h.mine === 2 && stored.stars.includes('spinoza') && stored.own[0]?.name === 'Field realism', 'HALL: your philosophies: Spinoza starred, one of your own, kept');
+const layerRows = await page.evaluate(() => [...document.querySelectorAll('.hall-map__layers li[data-claim]')].map(li => li.querySelector('strong').textContent + ' ' + li.querySelector('em').textContent));
+ok(layerRows.length >= 5 && layerRows.some(r => /past-in-the-room PROVED/.test(r)) && layerRows.some(r => /bilateral-recall NOT YET READ/.test(r)),
+  `HALL: a guest's layer listed, read only (${layerRows.length} claims)`);
 await choose('#hall-mode', 'hall');
 await page.waitForTimeout(2500);
 h = await mapInfo();

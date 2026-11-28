@@ -28,11 +28,13 @@ export function stateGlow(state) {
   })[state] ?? { color: 0x3a4258, intensity: 0.14, word: 'NOT YET READ' };
 }
 
+/** The doors, and the guests' layers last checked in an install (sherlock/layer.py), which the map lists. */
 export async function loadHall(base = '') {
   try {
     const r = await fetch(`${base}model/hall.json`);
-    return r.ok ? (await r.json()).doors ?? [] : [];
-  } catch { return []; }
+    const j = r.ok ? await r.json() : {};
+    return { doors: j.doors ?? [], layers: j.layers ?? [] };
+  } catch { return { doors: [], layers: [] }; }
 }
 
 export function loadMine() {
@@ -60,6 +62,7 @@ function labelTexture(text, color = '#eaf5ff') {
 
 export function createHall({ base = '', onClose } = {}) {
   let doors = [];
+  let layers = [];
   let mode = 'off';
   let mine = loadMine();
 
@@ -185,6 +188,7 @@ export function createHall({ base = '', onClose } = {}) {
       ${starred.length || mine.own.length ? '' : '<p class="hall-map__hint">Star the thinkers whose philosophy is yours, or add your own.</p>'}
       <form class="hall-map__add"><input name="name" placeholder="a philosophy" maxlength="40" aria-label="Your philosophy's name" /><input name="claim" placeholder="what it says" maxlength="160" aria-label="What it says" /><button type="submit">ADD</button></form>
       <p class="hall-map__hint">Yours stay on this machine; to put one in the model, write it in an install (the VS Code extension or Neovim).</p></section>
+      ${layers.length ? `<section class="hall-map__layers"><h3>LAYERS, FROM AN INSTALL</h3><p class="hall-map__hint">Guests' claims beside the model's, checked by Lean in an install (layers/, USC: Check this Layer); here, read only.</p>${layers.map((l, k) => `<h4 data-layer="${k}"></h4><ul>${l.claims.map((c, j) => `<li class="hall-map__door is-${String(c.state).split(' ')[0]}" data-layer="${k}" data-claim="${j}"><span></span><strong></strong><em>${stateGlow(String(c.state).startsWith('kernel-verified') ? 'kernel-verified' : c.state).word}</em><p></p></li>`).join('')}</ul>`).join('')}</section>` : ''}
       ${BOOKS.map(([b, title]) => {
         const here = doors.filter(d => d.book === b);
         return here.length ? `<section><h3>${title}</h3><ul>${here.map(entry).join('')}</ul></section>` : '';
@@ -193,6 +197,15 @@ export function createHall({ base = '', onClose } = {}) {
       const d = doors.find(x => x.id === li.dataset.id);
       li.querySelector('strong').textContent = d.name;
       li.querySelector('p').textContent = d.text;
+    });
+    map.querySelectorAll('h4[data-layer]').forEach(h => {
+      const l = layers[Number(h.dataset.layer)];
+      h.textContent = `${l.layer}${l.by ? ` · ${l.by}` : ''}`;
+    });
+    map.querySelectorAll('li[data-claim]').forEach(li => {
+      const c = layers[Number(li.dataset.layer)].claims[Number(li.dataset.claim)];
+      li.querySelector('strong').textContent = c.id;
+      li.querySelector('p').textContent = `${c.text}${c.rests_on ? ` (rests on ${c.rests_on})` : ' (their hypothesis)'}`;
     });
     map.querySelectorAll('li[data-own]').forEach(li => {
       const o = mine.own[Number(li.dataset.own)];
@@ -232,7 +245,7 @@ export function createHall({ base = '', onClose } = {}) {
     if (step) { e.preventDefault(); e.stopImmediatePropagation(); walkTo(target + step); }
   }, { capture: true });
 
-  const ready = loadHall(base).then(d => { doors = d; renderMap(); if (mode === 'hall' || mode === 'both') openRoom(true); });
+  const ready = loadHall(base).then(d => { doors = d.doors; layers = d.layers; renderMap(); if (mode === 'hall' || mode === 'both') openRoom(true); });
 
   return {
     ready,

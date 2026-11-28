@@ -180,8 +180,10 @@ theorem brecvema_G2_decomposition :
              W8ℝ, if_true]
   norm_num
 
-/-- Corollary: The symmetry-breaking δW has 7 independent degrees of freedom
-    (tracelessness removes 1 from 8), consistent with the 7D compact sector X₇. -/
+/-- Corollary: W8ℝ = (6/5)·I₈ + δW with δW traceless (what this theorem proves). Counting (ISS-130): δW's
+    diagonal has seven free entries (eight summing to zero), the "seven independent eigenvalue directions"; as a
+    symmetric traceless 8×8 matrix δW has 35 degrees of freedom, not 7. Reading the seven as the 7D compact sector
+    X₇ is interpretive. -/
 theorem delta_W_dof :
     ∃ (delta_W : Matrix (Fin 8) (Fin 8) ℝ),
       (∀ i j, W8ℝ i j = (6/5 : ℝ) * (if i = j then 1 else 0) + delta_W i j) ∧

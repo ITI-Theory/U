@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 (preview)
+
+- **Layers: your claims beside [T]-Theory's** (ISS-142). A `.usc` file is a small language of claims (layer, by,
+  claim, rests-on, why), highlighted. **USC: Check this Layer** compiles it to Lean against the model and shows each
+  claim's computed state at its line in Problems: resting on a model claim it stands or falls with it; with nothing
+  to rest on it is your hypothesis, open. The layer reads the model; it never changes it. Example and how-to:
+  `layers/` in the repository. The same as usc.nvim's `:UscLayer`.
+- The Soma Machine in the tab is the new one: the philosophy settings (DREAM, HALL, BOOK, SELF, READING), the
+  window manager's tiles (`tiles.html`), the phone layout, and the practitioner's tour.
 ## 0.3.0 (preview)
 
 - **The model beside the text** (ISS-136): every publication of the programme is a Lean model; in a book, the

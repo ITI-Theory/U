@@ -222,10 +222,20 @@ def hall() -> int:
         d["state"] = states.get(d["claim"], "open")
     out = APP / "public" / "model" / "hall.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"generated": "by sherlock/appaudit.py hall from TTheory.Hall; do not edit",
-                               "doors": doors}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    # the guests' layers last checked in an install (bld/layers/*.json, sherlock/layer.py): the browser lists them
+    # only the public ones, in U's layers/: a private layer (one kept in Me, say) is checked but never published
+    public = (U / "layers").resolve()
+
+    def is_public(layer: dict) -> bool:
+        f = Path(layer.get("file", ""))
+        f = (f if f.is_absolute() else U / f).resolve()
+        return f.is_relative_to(public)
+
+    layers = [l for l in (json.loads(f.read_text(encoding="utf-8")) for f in sorted((U / "bld" / "layers").glob("*.json"))) if is_public(l)]
+    out.write_text(json.dumps({"generated": "by sherlock/appaudit.py hall from TTheory.Hall and bld/layers; do not edit",
+                               "doors": doors, "layers": layers}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     lit = sum(d["state"] != "open" for d in doors)
-    print(f"hall: {len(doors)} doors, {lit} lit -> {out}")
+    print(f"hall: {len(doors)} doors, {lit} lit, {len(layers)} layers -> {out}")
     return 0
 
 

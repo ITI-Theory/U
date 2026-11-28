@@ -193,6 +193,11 @@ def run(argv: list[str]) -> int:
         st = states.get(c.id, "not compiled")
         kind = "error" if st.startswith(("refuted", "inconsistent", "not compiled")) else "warning" if st.startswith(("open", "frontier")) else "note"
         emit(f"{rel}:{c.line}: {kind}: {c.id} [{st}]" + (f" (rests on {c.rests_on})" if c.rests_on else " (your hypothesis)"))
+    # the layer as data, for the browser (read-only: the hall's map lists it; `appaudit.py hall` gathers bld/layers)
+    (OUT / f"{module_name(layer.name)}.json").write_text(json.dumps({
+        "layer": layer.name, "by": layer.by, "file": rel,
+        "claims": [{"id": c.id, "text": c.text, "rests_on": c.rests_on, "state": states.get(c.id, "not compiled"), "line": c.line}
+                   for c in layer.claims]}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     tally = re.search(r"^\d+ kernel-verified,.*$", text, re.M)
     emit(f"layer {layer.name}: {tally[0] if tally else 'no #status line'}")
     return 1 if lean_errors or r.returncode else 0

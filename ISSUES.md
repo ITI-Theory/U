@@ -7705,6 +7705,10 @@ and their verdicts change: that is the witness.
           `end Emotion`). Fix the citations, or move the theorems into their namespaces. delta_W_dof's docstring,
           "7 independent degrees of freedom (tracelessness removes 1 from 8)": the theorem shows only that
           W8 - (6/5)I is traceless; traceless 8x8 matrices have 63 degrees of freedom (7 counts the diagonal).
+          (28 Nov 21:4x, done) The book's Appendix A now cites `BRECVEMAVariational.lean::brecvema_G2_decomposition`,
+          `EmotionOntology.lean::emotionLang_is_universal` and `::awe_involves_fear` (no namespace: where they are);
+          `delta_W_dof`'s docstring says what it proves (δW traceless), and counts right: seven free diagonal entries (the
+          seven eigenvalue directions), 35 degrees of freedom for a symmetric traceless 8×8; X₇ as a reading, interpretive.
       (6) Namespace hygiene: DyadicField.lean declares everything at the root, J included, and SchwartzNuclear
           (through OSforGFF) declares a root J too, so DyadicField cannot share an environment with
           USF_OSAxioms or P14: its rows (philosophy 36-37, social science 5) are in standalone modules. Put
@@ -8988,8 +8992,11 @@ pm run check:settings: every choice through its select. Best guesses to
       stands or falls with it, else the writer's hypothesis, open. Findings in compiler style (bld/sherlock/layer.txt): VS
       Code "USC: Check this Layer" (the .usc language highlighted; smoke test 26 ok), Neovim `:UscLayer` (headless: the
       five states at their lines). The example (layers/example-practitioner.usc): 3 proved, 2 open. Not `.aff`: an
-      affidavit records a document; a layer adds claims. Next: the browser shows a layer read-only; a layer's own Lean
-      witnesses (a guest proving a hypothesis).
+      affidavit records a document; a layer adds claims.
+- [x] (28 Nov 21:5x) The browser shows the layers read only: layer.py writes each checked layer as bld/layers/*.json,
+      `appaudit.py hall` (make -C sherlock usm-data) gathers them into hall.json, and the hall's map lists them (LAYERS, FROM
+      AN INSTALL), each claim with its state. VS Code extension 0.4.0 (CHANGELOG; VSIX packaged, 29.75 MB: the app's gallery
+      and the scribe's books, not today's additions). Next: a layer's own Lean witnesses (a guest proving a hypothesis).
 - [x] (28 Nov 21:xx, first form; the words a best guess) The practitioner's tour: registry/tours/for-practitioners.yaml (`#tour=for-practitioners`),
       seven stops: the frozen state, the barrier, the memory kernel (each kernel-verified in the model), two people in step,
       the hall's map, then where to add your own: a layer in an install (`usc.py layer`, USC: Check this Layer,

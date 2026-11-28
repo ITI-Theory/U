@@ -1287,4 +1287,4 @@ body.layout-phone.phone-menu-open .levels-bar, body.layout-phone.phone-menu-open
   background: rgba(5,7,14,.97); z-index: 390; }
 body.layout-phone .levels-bar button, body.layout-phone .explorer__bar button { min-height: 44px; }
 body.layout-phone .screen-role, body.layout-phone .wm-dock, body.layout-phone .wm-clean-hint { display: none !important; }
-body.layout-phone .screen-fullscreen { top: 8px; bottom: auto; right: 8px; }
+body.layout-phone .screen-fullscreen { top: 8px; bottom: auto; right: 8px; }.hall-map h4 { margin: 8px 0 2px; font-size: 11px; letter-spacing: .08em; color: #ff3bce; }

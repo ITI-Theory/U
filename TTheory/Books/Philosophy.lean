@@ -335,8 +335,6 @@ instance : Witness c38 := .of ⟨⟨@SomaField.BRECVEMA.gauge_round_trip⟩,
     ⟨@SomaField.BRECVEMA.brecvema_compact_iso⟩⟩
 
 
--- Cited as SomaField.Variational.brecvema_G2_decomposition; the name is at the root.
--- Cited as SomaField.Variational.delta_W_dof; the name is at the root.
 def c39 : Claim where
   id := "Philosophy.ledger-39"
   text := "P24 trace decomposition is arithmetically proved."
@@ -421,7 +419,6 @@ def c48 : Claim where
   statement := row48
 
 
--- Cited as Emotion.emotionLang_is_universal; the name is at the root.
 def c49 : Claim where
   id := "Philosophy.ledger-49"
   text := "Sherlock has built ontology/proof substrates."
@@ -441,8 +438,6 @@ def c50 : Claim where
   statement := row50
 
 
--- Cited as Emotion.awe_involves_fear; the name is at the root.
--- Cited as Emotion.nostalgia_is_mixed; the name is at the root.
 def c51 : Claim where
   id := "Philosophy.ledger-51"
   text := "Emotion ontology list and valence facts are locally checked."

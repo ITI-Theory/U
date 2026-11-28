@@ -2,7 +2,7 @@
   "name": "t-theory-explorer",
   "displayName": "[T]-Theory Explorer",
   "description": "All of [T]-Theory in one package: the papers and books, the Soma Machine (a mind-body explorer in 3D) and the compiler (USC and Sherlock), whose findings appear as compiler errors.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "preview": true,
   "publisher": "iti-theory",
   "author": "Alistair Johnson",

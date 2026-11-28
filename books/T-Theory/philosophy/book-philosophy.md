@@ -3131,7 +3131,7 @@ This ledger lists major claims across the programme and this book. It is not a p
 | 36 | Dyadic propagator existence has a formal witness. | `kernel-verified` | `DyadicField.lean::dyadicPropagatorExists` | Dyadic psychology remains open. |
 | 37 | Dyadic energy-lowering theorem is proved for non-negative fields and coupling. | `kernel-verified` | `DyadicField.lean::dyadic_energy_coupling_lowers`; `dyadic_energy_coupling_lowers_ℝ` | Both versions closed in October 2026; dyadic psychology remains open. |
 | 38 | BRECVEMA maps to a 7D compact sector plus gauge mode. | `kernel-verified` | `BRECVEMAField.lean::SomaField.BRECVEMA.gauge_round_trip`; `brecvema_compact_iso` | Formal mapping. |
-| 39 | P24 trace decomposition is arithmetically proved. | `kernel-verified` | `BRECVEMAVariational.lean::SomaField.Variational.brecvema_G2_decomposition`; `delta_W_dof` | Full G₂ geometry open. |
+| 39 | P24 trace decomposition is arithmetically proved. | `kernel-verified` | `BRECVEMAVariational.lean::brecvema_G2_decomposition`; `delta_W_dof` | Full G₂ geometry open. |
 | 40 | Euler-Lagrange is solved under invertible mass; G₂ homotopy is a labelled axiom. | `open-hypothesis` | `BRECVEMAVariational.lean::SomaField.Variational.euler_lagrange_BRECVEMA`; `moduli_space_is_G2_homotopy` | Variational derivation and geometry remain open. |
 | 41 | Cosmological $\Omega_\Lambda=7/11$ is arithmetic plus model comparison. | `derived-under-assumptions` | P21; `CosmologicalConstant.lean::SomaField.Cosmological.omega_lambda_fraction` | Physical assumptions required. |
 | 42 | Dark matter $\Omega_{DM}=3/11$ is arithmetic plus model comparison. | `derived-under-assumptions` | P22; `CosmologicalConstant.lean::SomaField.DarkMatter.omega_dm_fraction` | Not independent confirmation. |
@@ -3141,9 +3141,9 @@ This ledger lists major claims across the programme and this book. It is not a p
 | 46 | [T]-Theory as cultural self-propagation is a reading. | `interpretive` | P23; Ch. 19 | Not validation. |
 | 47 | The Soma Machine full history axis is intended, not complete. | `open-hypothesis` | `apps/instrument/visuals/soma-field-operator/GEMINI-SOMA-FIELD-OPERATOR.md`; Chs. 6-10 | Current app has scale and response time. |
 | 48 | The instrument's maxim is that the human is the sensor. | `interpretive` | *Phase Dot* (`Me/books/phase-dot/phase-dot.md`); Ch. 18 | Interface ethic. |
-| 49 | Sherlock has built ontology/proof substrates. | `derived-under-assumptions` | `EmotionOntology.lean::Emotion.emotionLang_is_universal`; `FieldProofs.lean::awe_is_universal`; TypeDB scripts | Not full system. |
+| 49 | Sherlock has built ontology/proof substrates. | `derived-under-assumptions` | `EmotionOntology.lean::emotionLang_is_universal`; `FieldProofs.lean::awe_is_universal`; TypeDB scripts | Not full system. |
 | 50 | Sherlock as a claim checker for the programme's papers is built (October 2026); as a Markdown-macro framework it is proposed. | `kernel-verified` / `open-hypothesis` | `sherlock/`; `registry/affidavits/`; paper SH1 (`paper/soma/sherlock-compiler/`) | V0 met; users other than the author still needed. |
-| 51 | Emotion ontology list and valence facts are locally checked. | `kernel-verified` | `EmotionOntology.lean::Emotion.awe_involves_fear`; `nostalgia_is_mixed`; `FieldProofs.lean::fear_in_awe`; `nostalgia_requires_longing` | Encodings only. |
+| 51 | Emotion ontology list and valence facts are locally checked. | `kernel-verified` | `EmotionOntology.lean::awe_involves_fear`; `nostalgia_is_mixed`; `FieldProofs.lean::fear_in_awe`; `nostalgia_requires_longing` | Encodings only. |
 | 52 | No real `sorry` remains in the main proof-surface status ledger (five until October 2026). | `empirical-result` | `paper/scripts/count_sorries.py` | Blocks “fully verified” rhetoric. |
 | 53 | The evidence-label method is a philosophical contribution. | `interpretive` | `apps/instrument/visuals/soma-field-operator/GEMINI-SOMA-FIELD-OPERATOR.md`; this book | Survives physical failure. |
 | 54 | Russellian neutral-monist reading is a philosophical bridge. | `interpretive` | Chs. 10, 15-17 | Not a Lean theorem. |
