@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 (preview)
+
+- **The model beside the text** (ISS-136): every publication of the programme is a Lean model; in a book, the
+  course or the Atlas, each modelled line has a bar in its claim's state colour (kernel-verified, derived, open,
+  refuted, inconsistent) and the verdict of its evidence label after the line; the hover gives the claim and what
+  it rests on. **USC: Lean to the Side** opens the claim's Lean beside the text; **USC: Back to the Text** goes from
+  a claim's Lean to the lines that state it. From `bld/usc/model.json` and `spans.json` (`make -C sherlock spans`),
+  reloaded when they change. The same as usc.nvim's `:UscModel`, `:UscLean`, `:UscBack`.
+
 ## 0.2.0 (preview)
 
 - Renamed **[T]-Theory Explorer** (was Sherlock & the Soma Machine): the theory, the Soma Machine and the

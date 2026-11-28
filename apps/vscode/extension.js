@@ -363,6 +363,9 @@ function activate(ctx) {
     }
   }
 
+  // The Lean model beside the text (ISS-136): marks, hover, Lean to the side and back (model.js).
+  require('./model').activate(ctx, vscode, folder);
+
   const lenses = new Lenses();
   ctx.subscriptions.push(
     vscode.languages.registerCodeLensProvider([{ language: 'lean4' }, { pattern: '**/*.lean' }, { language: 'markdown' }], lenses),

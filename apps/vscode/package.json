@@ -2,7 +2,7 @@
   "name": "t-theory-explorer",
   "displayName": "[T]-Theory Explorer",
   "description": "All of [T]-Theory in one package: the papers and books, the Soma Machine (a mind-body explorer in 3D) and the compiler (USC and Sherlock), whose findings appear as compiler errors.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "preview": true,
   "publisher": "iti-theory",
   "author": "Alistair Johnson",
@@ -34,7 +34,8 @@
     "workspaceContains:bld/sherlock/usc.txt",
     "onLanguage:lean4",
     "onLanguage:markdown",
-    "onLanguage:affidavit"
+    "onLanguage:affidavit",
+    "workspaceContains:bld/usc/spans.json"
   ],
   "contributes": {
     "commands": [
@@ -87,6 +88,26 @@
         "command": "ttheory.catalogue",
         "title": "Open a Paper or Book…",
         "category": "[T]-Theory"
+      },
+      {
+        "command": "usc.model",
+        "title": "Model Beside the Text (toggle)",
+        "category": "USC"
+      },
+      {
+        "command": "usc.modelReload",
+        "title": "Reload the Model",
+        "category": "USC"
+      },
+      {
+        "command": "usc.lean",
+        "title": "Lean to the Side",
+        "category": "USC"
+      },
+      {
+        "command": "usc.back",
+        "title": "Back to the Text",
+        "category": "USC"
       }
     ],
     "menus": {

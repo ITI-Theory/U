@@ -40,6 +40,11 @@ All of [T]-Theory in one package, in three parts:
 - Affidavits (`.aff`) open as their own language, and `{{usc:...}}` tags are
   highlighted in Markdown.
 
+- **The model beside the text**: in a book, the course or the Atlas, each line a claim of the Lean model
+  covers has a bar in its state's colour and its label's verdict after it (agrees, understated, unrecorded,
+  UNBACKED, CONTRADICTED); hover for the claim. **USC: Lean to the Side** and **USC: Back to the Text** jump
+  between a claim's text and its Lean (`make -C sherlock spans` builds what they read).
+
 ## Neovim
 
 The same commands are in Neovim: `usc.nvim`, in the repository at `apps/nvim`

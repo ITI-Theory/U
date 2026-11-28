@@ -8043,6 +8043,10 @@ use this as a concrete use case".
      (SwarmPropagator's axiom reaches five books and P19; P11's catalogue the Atlas and complex systems; P16's eq. 1
      rests on P11's), and one graph per document's ledger. Still to do: the class diagrams of the Lean structures and
      USC's own pipeline; (b) VS Code; (c) the HTML side by side.
+   - [x] (28 Nov 19:55) (b) VS Code, done: apps/vscode/model.js (0.3.0): the same marks (a bar in the state's colour,
+     the verdict after the line), a hover with the claim and what it rests on, "USC: Lean to the Side" and "USC: Back
+     to the Text", reloaded when spans.json changes. Smoke test in a throwaway VS Code: 18 ok (the physics book's 22
+     lines, row 12 back to its line).
 4. **Write: the steering window, in Neovim (the concrete case).** Today the author types to the coding agent in
    a VS Code window; spelling and logic slips go through as typed. In Neovim:
    - [ ] Compose in a buffer (usc-vim, `Me/chats/drafts/`), `spell` on (en_GB); `]s` and `z=` fix words.

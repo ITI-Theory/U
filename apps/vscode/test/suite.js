@@ -24,6 +24,17 @@ async function run() {
   const aff = await vscode.workspace.openTextDocument({ language: 'affidavit', content: 'threads:\n  - {id: x, disposition: queued}\n' });
   ok('an .aff document opens as affidavit', aff.languageId === 'affidavit');
 
+  for (const c of ['usc.model', 'usc.lean', 'usc.back']) ok(`command ${c}`, cmds.includes(c));
+  const model = require(path.join(ext.extensionPath, 'model.js'));
+  const fs = require('fs');
+  const mj = path.join(ws, 'bld', 'usc', 'model.json'), sj = path.join(ws, 'bld', 'usc', 'spans.json');
+  if (fs.existsSync(mj) && fs.existsSync(sj)) {
+    const idx = model.buildIndex(JSON.parse(fs.readFileSync(mj, 'utf8')), JSON.parse(fs.readFileSync(sj, 'utf8')));
+    const rows = idx.byFile.get('books/T-Theory/physics/book-physics.md');
+    ok(`the model beside the physics book (${rows ? rows.size : 0} lines)`, rows && rows.size >= 20);
+    const c12 = idx.claims.get('TTheory.Books.Physics.c12');
+    ok('Physics row 12 back to its line', model.statedAt(idx, c12.name).some(p => p.file.endsWith('book-physics.md')));
+  }
   ok('stopFor still finds a stop', require(path.join(ext.extensionPath, 'extension.js')).stopFor('the amygdala and the limbic system') === 'limbic');
   const cat = require(path.join(ext.extensionPath, 'extension.js')).catalogue(ext.extensionPath);
   ok(`the catalogue: papers, datasets and books (${cat.length})`, ['paper', 'dataset', 'book'].every(k => cat.some(i => i.kind === k)));
