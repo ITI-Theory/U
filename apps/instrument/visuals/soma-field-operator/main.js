@@ -35,6 +35,7 @@ import { DREAM_CHOICES, createDream } from './dream.js';
 import { HALL_CHOICES, createHall } from './hall.js';
 import { BOOK_CHOICES, createBook } from './book.js';
 import { SELF_CHOICES, createSelfModel } from './self-model.js';
+import { LAYOUT_CHOICES, createLayoutMode } from './layout-mode.js';
 import { createTimeAxis } from './time-axis.js';
 import { createDimensionDynamics } from './dynamics.js';
 import { createPanelManager } from './panels.js';
@@ -725,6 +726,7 @@ brecvemaLayer.visible = false;
 const w8Grid = document.querySelector('#w8-grid');
 const twoScreens = createTwoScreens();
 const selfModel = createSelfModel();
+const layoutMode = createLayoutMode();
 // The book's paragraphs as impulses: each pokes the field as hard as its evidence labels let it (book.js).
 const book = createBook({ base: import.meta.env.BASE_URL, onImpulse: strength => firePoke(strength) });
 // LEAVE the hall: closed, as if chosen in the settings.
@@ -1331,6 +1333,7 @@ function readHashState() {
     hall: params.get('hall'),
     book: params.get('book'),
     self: params.get('self'),
+    layout: params.get('layout'),
   };
 }
 
@@ -1370,6 +1373,8 @@ const state = {
   book: loadChoice('usm-book', BOOK_CHOICES, 'off'),
   // The self-model (self-model.js, ISS-142, idea 5): the machine inside itself. A copy never stores it.
   self: 'off',
+  // The form factor (layout-mode.js, ISS-132): auto from the screen, or desktop, tablet, phone.
+  layout: loadChoice('usm-layout', LAYOUT_CHOICES, 'auto'),
   developerSources: false,
   libraryOpen: false,
   viewMode: '3d',
@@ -1797,6 +1802,7 @@ function applyHashState({ render = true } = {}) {
   if (HALL_CHOICES.some(choice => choice.id === hashState.hall)) state.hall = hashState.hall;
   if (BOOK_CHOICES.some(choice => choice.id === hashState.book)) state.book = hashState.book;
   if (SELF_CHOICES.some(choice => choice.id === hashState.self)) state.self = hashState.self;
+  if (LAYOUT_CHOICES.some(choice => choice.id === hashState.layout)) state.layout = hashState.layout;
   if (hashState.hasDim && ['4', '8', '11'].includes(hashState.dim)) {
     state.level = Number(hashState.dim);
   }
@@ -2474,6 +2480,7 @@ function hashForState() {
   if (state.hall !== 'off') params.set('hall', state.hall);
   if (state.book !== 'off') params.set('book', state.book);
   if (state.self !== 'off') params.set('self', state.self);
+  if (state.layout !== 'auto') params.set('layout', state.layout);
   if (state.eraId) params.set('era', state.eraId);
   if (state.questionId) params.set('q', state.questionId);
   if (state.compare) params.set('compare', '1');
@@ -2793,7 +2800,7 @@ displayPreset.addEventListener('change', () => {
   persistDisplaySections();
   updateScaleReadout();
 });
-for (const [id, key, choices, storage] of [['#eye-mode', 'eye', EYE_CHOICES, 'usm-eye'], ['#hud-mode', 'hud', HUD_CHOICES, 'usm-hud'], ['#w8-mode', 'w8', W8_CHOICES, 'usm-w8'], ['#screens-mode', 'screens', TWO_SCREENS_CHOICES, 'usm-screens'], ['#reading-mode', 'reading', READING_CHOICES, 'usm-reading'], ['#dream-mode', 'dream', DREAM_CHOICES, 'usm-dream'], ['#hall-mode', 'hall', HALL_CHOICES, 'usm-hall'], ['#book-mode', 'book', BOOK_CHOICES, 'usm-book'], ['#self-mode', 'self', SELF_CHOICES, 'usm-self']]) {
+for (const [id, key, choices, storage] of [['#eye-mode', 'eye', EYE_CHOICES, 'usm-eye'], ['#hud-mode', 'hud', HUD_CHOICES, 'usm-hud'], ['#w8-mode', 'w8', W8_CHOICES, 'usm-w8'], ['#screens-mode', 'screens', TWO_SCREENS_CHOICES, 'usm-screens'], ['#reading-mode', 'reading', READING_CHOICES, 'usm-reading'], ['#dream-mode', 'dream', DREAM_CHOICES, 'usm-dream'], ['#hall-mode', 'hall', HALL_CHOICES, 'usm-hall'], ['#book-mode', 'book', BOOK_CHOICES, 'usm-book'], ['#self-mode', 'self', SELF_CHOICES, 'usm-self'], ['#layout-mode', 'layout', LAYOUT_CHOICES, 'usm-layout']]) {
   const select = document.querySelector(id);
   for (const choice of choices) select.add(new Option(choice.label, choice.id));
   select.value = state[key];
@@ -2809,6 +2816,11 @@ for (const [id, key, choices, storage] of [['#eye-mode', 'eye', EYE_CHOICES, 'us
   addEventListener('hashchange', () => { select.value = state[key]; });
   // the hash is applied to the state by its own listener: read it after that, not before
   if (key === 'screens') select.addEventListener('change', updateScaleReadout);
+  if (key === 'layout') {
+    layoutMode.set(state.layout);
+    select.addEventListener('change', () => layoutMode.set(state.layout));
+    addEventListener('hashchange', () => setTimeout(() => { select.value = state.layout; layoutMode.set(state.layout); }));
+  }
   if (key === 'self') {
     selfModel.set(state.self);
     select.addEventListener('change', () => selfModel.set(state.self));

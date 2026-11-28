@@ -7883,6 +7883,12 @@ Plan (each a box; the AUTHOR's are on the desk, ISS-081):
       PWA (a manifest and a service worker: install, offline: cheap, and the same build), the stores parked
       (the author: "not super keen, for now"). (28 Nov 19:xx, ISS-142 (7): the browser reads, an install works; a
       packaged app is how a guest without VS Code gets the REPL, so the stores return when that is built.)
+- [x] (28 Nov 21:xx, Copilot; best guesses: the thresholds, the tabs) (1) and (2) of the plan above: LAYOUT (layout-mode.js,
+      `#layout=`): AUTO from the screen, or DESKTOP, TABLET, PHONE. PHONE: the view full screen, the top bar folded into MENU,
+      a tab bar bringing up one sheet at a time (CARD, DO, LEVELS, WHERE, each open panel), targets 44 px. `npm run
+      check:mobile` (Pixel 7 both ways, iPad Pro 11, a desktop): nothing fixed off the screen; the cover 0.53 of the
+      screen on a Pixel 7 (was about 3); one sheet per tab. Next: the PWA (a manifest, a service worker); the phone tree as
+      ISS-143's PANELS renderer later; a look on a real phone (author).
 
 ## ISS-133: The Evolution: the chats condensed, what actually happened (public) — IN-PROGRESS
 {{Tags area.sherlock, area.books}}

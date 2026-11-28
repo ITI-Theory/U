@@ -18,7 +18,8 @@
     "check:poke": "node scripts/poke-check.mjs",
     "check:wm": "node scripts/wm-check.mjs",
     "check:tiles": "node scripts/tiles-check.mjs",
-    "check:settings": "node scripts/settings-check.mjs"
+    "check:settings": "node scripts/settings-check.mjs",
+    "check:mobile": "node scripts/mobile-check.mjs"
   },
   "dependencies": {
     "@codemirror/lang-markdown": "^6.5.2",

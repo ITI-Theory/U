@@ -164,6 +164,16 @@ as a browser app window titled `USM · <tile>` and each outside app as itself, a
 on this monitor with Win32 (no tiling manager to install; an open window is moved, not opened twice).
 Checks: `npm run check:wm` (the tree), `npm run check:tiles` (the page).
 
+## LAYOUT: desktop, tablet, phone
+
+LAYOUT (SETTINGS, `#layout=`, `layout-mode.js`; ISS-132): AUTO picks the form factor from the screen (a phone: short
+side under 600 px or under 700 px wide; a tablet: touch and under 1300 px wide; else a desktop), or choose one.
+DESKTOP and TABLET are the machine as it was. PHONE shows one thing at a time: the view full screen, the top bar
+folded into MENU, and a tab bar along the bottom bringing up one sheet (the stop's CARD, its controls DO, the
+LEVELS rail, WHERE you are, or any open panel), every target at least 44 px. Check: `npm run check:mobile`
+(Pixel 7 upright and on its side, iPad Pro 11, a desktop: nothing fixed off the screen, the cover, one sheet per
+tab, the targets).
+
 ## The philosophy settings: READING, DREAM, HALL
 
 Each is a select in SETTINGS with its own hash (the screen reference), and each choice is declared in the
