@@ -7525,6 +7525,15 @@ and their verdicts change: that is the witness.
       whole, so P11's two refutations (eq. 1-2's sign, the catalogue's order) are the Gateway's too. (5) Reword,
       not refuted: "reached the Awe basin with a peak probability around 0.41" omits that uniform chance is 0.25
       (P2: 64 of 256 states); say "from 0.25 to 0.41" as P2 and P13 do.
+- [ ] (28 Nov, found by the Lean model, TTheory/Books/Physics.lean: the label check) The physics volume's ledger:
+      13 of 22 agree, 5 understated, 1 unrecorded, 3 unbacked, 0 contradicted. Unbacked (the label promises a
+      derivation the model does not hold): row 12 "P21 identifies Lambda with a vacuum amplitude"
+      (derived-under-assumptions; P21's derivation is not in Lean, its w = -1 is open), row 16 "dark-matter
+      clustering, neutrality and pressurelessness depend on local-geometry and KK assumptions" (P22's w = 0 is a
+      placeholder, neutrality holds by definition), row 20 FieldAxioms.lean (as the Gateway). Understated (could
+      be kernel-verified): the Hopfield energy (P2's recap = P1), the Lambda numbers (P21), Lambda constant with
+      Omega_Lambda(z) changing (proved), the W8 decomposition and its 48.4% (P24). The volume includes nine
+      papers and carries their 15 refutations.
 
 ## ISS-131: Writing up USC: what it did, how it works, how to use it — IN-PROGRESS
 {{Tags area.sherlock, area.papers, area.books}}
@@ -8477,6 +8486,10 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       TTheory/Books/Gateway.lean: the gateway book, its 20 ledger rows chained to the paper chapters (P1, P2,
       P3, P11, P20, P21, P22) and P11's claims (included whole): 15 agree, 3 understated, 1 unrecorded, 1
       disagrees (ISS-130). A paper finding now reaches the book on the next build.
+- [x] (28 Nov 14:27) The verdict split: unbacked (the label stronger than the state: add the Lean or weaken the
+      label) and contradicted (the model refutes it). TTheory/Books/Common.lean: the rows the ledgers share,
+      written once. TTheory/Books/Physics.lean: 13 agree, 5 understated, 1 unrecorded, 3 unbacked; with its
+      nine papers 66 kv, 23 open, 15 refuted.
 - [x] Step 2, the scale: the whole NextKB taxonomy (103,321 genls; 333,488 isa; 26,154 disjointWith) generated in the
       A + C form, measured (build time, memory, coercion search); then P1 against it. disjointWith and individuals
       with several types still to design.

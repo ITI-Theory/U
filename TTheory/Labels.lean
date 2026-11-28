@@ -21,8 +21,10 @@ What agrees with what:
   source's record); open is **unrecorded** (no record in the model yet), not a disagreement.
 * `open-hypothesis`, `interpretive`: open. Proved is **understated**.
 
-Refuted, inconsistent or frontier against any label is a **disagreement**, and so is a stronger
-label than the state (`kernel-verified` on a claim that holds only in a context, or has no witness).
+Two ways to disagree. **Contradicted**: the model refutes the claim (or it is inconsistent, or a
+frontier), whatever the label. **Unbacked**: the label is stronger than the state, a proof
+promised that the model does not hold (`kernel-verified` on a claim that holds only in a context,
+`derived-under-assumptions` on one with no witness): add the Lean, or weaken the label.
 A row may carry two labels (`kernel-verified / derived-under-assumptions`): it agrees if either
 does.
 -/
@@ -36,9 +38,9 @@ inductive Label where
 
 open Lean Meta Elab Command
 
-/-- The verdict for one label: 0 agrees, 1 understated, 2 unrecorded, 3 disagrees. -/
+/-- The verdict for one label: 0 agrees, 1 understated, 2 unrecorded, 3 unbacked, 4 contradicted. -/
 private def verdict (label : Name) (k : Nat) (inCtx : Bool) : Nat :=
-  if k ≥ 2 && k != 3 then 3 else
+  if k ≥ 2 && k != 3 then 4 else
   match label with
   | ``Label.kernelVerified => if k == 0 && !inCtx then 0 else 3
   | ``Label.derivedUnderAssumptions =>
@@ -48,7 +50,7 @@ private def verdict (label : Name) (k : Nat) (inCtx : Bool) : Nat :=
   | _ => if k == 3 then 0 else 1
 
 private def verdictWords : Nat → String
-  | 0 => "agrees" | 1 => "understated" | 2 => "unrecorded" | _ => "DISAGREES"
+  | 0 => "agrees" | 1 => "understated" | 2 => "unrecorded" | 3 => "UNBACKED" | _ => "CONTRADICTED"
 
 private def labelWords : Name → String
   | ``Label.kernelVerified => "kernel-verified"
@@ -67,7 +69,7 @@ elab "#labels " t:term : command => liftTermElabM do
   let e ← instantiateMVars (← Term.elabTermEnsuringType t
     (mkApp (mkConst ``List [Level.zero]) pairTy))
   let mut lines : Array MessageData := #[]
-  let mut counts : Array Nat := #[0, 0, 0, 0]
+  let mut counts : Array Nat := #[0, 0, 0, 0, 0]
   for p in ← listElems e do
     let args := (← whnf p).getAppArgs
     let c := args[3]!
@@ -77,12 +79,12 @@ elab "#labels " t:term : command => liftTermElabM do
     let id ← strField ``TTheory.Claim.id c
     let (k, state) ← stateOf c
     let inCtx := (state.splitOn " in [").length > 1
-    let v := (labels.map (verdict · k inCtx)).foldl min 3
+    let v := (labels.map (verdict · k inCtx)).foldl min 4
     counts := counts.modify v (· + 1)
     let ls := " / ".intercalate (labels.map labelWords).toList
     lines := lines.push m!"{id}: {verdictWords v} (labelled {ls}; the model: {state})"
   logInfo (MessageData.joinSep lines.toList "\n" ++
     m!"\n{counts[0]!} agree, {counts[1]!} understated, {counts[2]!} unrecorded, " ++
-    m!"{counts[3]!} disagree")
+    m!"{counts[3]!} unbacked, {counts[4]!} contradicted")
 
 end TTheory

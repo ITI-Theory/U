@@ -3,11 +3,8 @@ Copyright (c) 2026 Alistair Johnson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
-import TTheory.Labels
-import TTheory.P2
+import TTheory.Books.Common
 import TTheory.P3
-import TTheory.P11
-import TTheory.P20
 import TTheory.P22
 
 /-!
@@ -26,7 +23,7 @@ refutations.
 
 namespace TTheory.Books.Gateway
 
-open TTheory TTheory.Label
+open TTheory TTheory.Label TTheory.Books
 
 /-! ## Readings and hypotheses
 
@@ -37,9 +34,6 @@ opaque organisingQuestion : Prop
 opaque physicalArchitecture : Prop
 opaque traumaWells : Prop
 opaque testimony : Prop
-opaque axiomRegistry : Prop
-opaque noSorry : Prop
-opaque consciousnessCalibrated : Prop
 opaque correlatesOnly : Prop
 opaque crossScaleKinds : Prop
 opaque artExplores : Prop
@@ -87,60 +81,6 @@ def cLean : Claim where
 
 instance [r : Refutation P20.cFieldEverywhere] : Witness cLean :=
   .of ⟨SomaField.Universal.scale_invariance_inhabited, r.disproof⟩
-
-def cRegistry : Claim where
-  id := "Gateway.registry"
-  text := "FieldAxioms.lean functions as an axiom registry; results depending on it are \
-    assumption-bound."
-  statement := axiomRegistry
-
-/-! `paper/FieldAxioms.lean` is in no library, nothing imports it, and it does not compile (38
-errors: its types are declared without being inhabited). No result rests on it, so the label
-`derived-under-assumptions` has nothing to point to: `#labels` reports the row as disagreeing. -/
-
-def cNoSorry : Claim where
-  id := "Gateway.no-sorry"
-  text := "No real sorry remains in the programme's own Lean (five were closed in October 2026); \
-    axioms remain."
-  statement := noSorry
-
-def cIsomorphism : Claim where
-  id := "Gateway.isomorphism"
-  text := "The M-theory isomorphism is a type/product isomorphism, not by itself a physical \
-    compactification proof (P11)."
-  statement := P11.cEleven.statement
-
-instance [h : Witness P11.cEleven] : Witness cIsomorphism := .of h.proof
-
-def cThreshold : Claim where
-  id := "Gateway.threshold"
-  text := "The consciousness threshold theorem is formal arithmetic over a defined predicate (P20)."
-  statement := P20.cConsciousness.statement
-
-instance [h : Witness P20.cConsciousness] : Witness cThreshold := .of h.proof
-
-def cCalibrated : Claim where
-  id := "Gateway.calibrated"
-  text := "The claim that consciousness is a threshold crossing of a limbic/somatic field remains \
-    to be empirically calibrated."
-  statement := consciousnessCalibrated
-
-def cStatevector : Claim where
-  id := "Gateway.statevector"
-  text := "QUANT-EXP-1 is an exact eight-qubit statevector simulation: 2⁸ = 256 basis states, 64 \
-    of them Awe-dominant (P2), the anneal shifting occupancy towards them."
-  statement := (2 : ℕ) ^ 8 = 256 ∧ P2.cShift.statement
-
-instance [h : Witness P2.cShift] : Witness cStatevector := .of ⟨by norm_num, h.proof⟩
-
-def cReachability : Claim where
-  id := "Gateway.reachability"
-  text := "QUANT-EXP-1 supports model-class reachability: cold classical escape zero in the \
-    tested runs, the quantum simulation reaching the Awe basin with peak probability around 0.41."
-  statement := P2.cColdRun.statement ∧ P2.cShift.statement
-
-instance [h : Witness P2.cColdRun] [g : Witness P2.cShift] : Witness cReachability :=
-  .of ⟨h.proof, g.proof⟩
 
 def cFractions : Claim where
   id := "Gateway.fractions"

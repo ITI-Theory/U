@@ -32,7 +32,9 @@ import TTheory.P25
 import TTheory.SH1
 import TTheory.P26
 import TTheory.Labels
+import TTheory.Books.Common
 import TTheory.Books.Gateway
+import TTheory.Books.Physics
 
 /-!
 # [T]-Theory
@@ -116,6 +118,8 @@ line: `lake env lean TTheory/Census.lean`.
 **The books.** A book restates the papers: its claims chain to the chapters, and `#labels` holds
 the book's own evidence labels against the computed states (`TTheory.Labels`).
 
-* `TTheory.Books.Gateway`: The Green Propagator: its ledger, 15 of 20 labels agreeing, 3 understated,
-  1 unrecorded, 1 disagreeing (FieldAxioms.lean, which does not compile); P11 included whole.
+* `TTheory.Books.Common`: the rows the books' ledgers share, written once.
+* `TTheory.Books.Gateway`: The Green Propagator: 15 of 20 labels agree, 3 understated, 1 unrecorded,
+  1 unbacked (FieldAxioms.lean, which does not compile); P11 included whole.
+* `TTheory.Books.Physics`: 13 of 22 agree, 5 understated, 1 unrecorded, 3 unbacked; nine papers.
 -/
