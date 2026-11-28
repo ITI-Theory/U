@@ -97,6 +97,12 @@ textbook edition) is built the same way:
 10. **Secrets never enter the repository** (ignored `*.local*` files and
    environment variables only).
 
+**The field equation's reading is an edition setting** (ISS-142). The programme leaves it undecided;
+`lib/format/fieldreading.lua` (in every book's, the course's and the Atlas's defaults) tags each sentence that
+chooses one, from `bld/sherlock/field-readings.json` (`make -C sherlock field-readings`). The default edition
+(`field-reading: undecided`) names each sentence's reading; `make html PANDOC="pandoc -M field-reading=screened"`
+(or `oscillating`) builds an edition that reads it one way and marks the sentences in the other.
+
 ## Standard targets (every project Makefile)
 
 | Target | Builds |

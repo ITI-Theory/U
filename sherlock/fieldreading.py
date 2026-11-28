@@ -4,10 +4,15 @@ chooses one is now a place to look at. This lists, publication by publication, e
 equation one way: OSCILLATING (∇² + k², the Helmholtz form, cos(kr)/r, a wave) or SCREENED (∇² − k², the Yukawa
 form, e^(−kr)/r, a mass term). A sentence with both is a comparison, not a choice, and is listed as BOTH.
 
-    python sherlock/fieldreading.py        writes bld/sherlock/field-readings.md and prints the counts
+    python sherlock/fieldreading.py        writes bld/sherlock/field-readings.md (and .json for the books), prints the counts
+
+The books' filter (lib/format/fieldreading.lua) reads the JSON and tags each choosing sentence by the edition's
+reading (metadata `field-reading`: undecided, the default, names each sentence's reading; screened or oscillating
+marks the sentences in the other reading). A build chooses: `make ... PANDOC="pandoc -M field-reading=screened"`.
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -16,6 +21,7 @@ U = Path(__file__).resolve().parents[1]
 SOURCES = ["paper/soma/**/*.md", "books/T-Theory/**/*.md", "Part2/book/**/*.md", "registry/levels/*.md"]
 SKIP = re.compile(r"OBSOLETE|/bld/|/_|/\.|\.ORIG\.", re.I)
 OUT = U / "bld" / "sherlock" / "field-readings.md"
+JSON = U / "bld" / "sherlock" / "field-readings.json"   # for the books' filter (lib/format/fieldreading.lua)
 
 OSC = re.compile(r"nabla\^\{?2\}?\s*\+\s*k\^\{?2|∇²\s*\+\s*k²|Helmholtz|\\cos\s*\(?\s*k\s*r|cos\(kr\)", re.I)
 SCR = re.compile(r"nabla\^\{?2\}?\s*-\s*k\^\{?2|∇²\s*[−-]\s*k²|Yukawa|\bscreened\b|e\^\{-k\s*r\}|e\^\{-kr\}|e\^\(−kr\)|mass term", re.I)
@@ -39,8 +45,10 @@ def sentences(path: Path):
             para.append(line.strip())
             continue
         if para:
-            for s in SENTENCE.split(" ".join(para)):
-                yield start, s
+            # a heading names a topic, it does not choose a reading
+            if not para[0].startswith("#"):
+                for s in SENTENCE.split(" ".join(para)):
+                    yield start, s
             para = []
 
 
@@ -69,6 +77,10 @@ def main() -> int:
         out.append("")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(out), encoding="utf-8", newline="\n")
+    # each choosing sentence as plain text (no markup, no maths markers), what the filter matches on
+    plain = lambda s: re.sub(r"\s+", " ", re.sub(r"[*_`$\\{}]|\[@[^\]]*\]", "", s)).strip()
+    JSON.write_text(json.dumps([{"file": r[0], "line": r[1], "kind": r[2].lower(), "text": plain(r[3])} for r in rows],
+                               ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"field readings: {len(rows)} sentences in {len(by_doc)} documents: {counts['OSCILLATING']} oscillating, "
           f"{counts['SCREENED']} screened, {counts['BOTH']} both -> {OUT.relative_to(U).as_posix()}")
     return 0

@@ -1288,3 +1288,5 @@ body.layout-phone.phone-menu-open .levels-bar, body.layout-phone.phone-menu-open
 body.layout-phone .levels-bar button, body.layout-phone .explorer__bar button { min-height: 44px; }
 body.layout-phone .screen-role, body.layout-phone .wm-dock, body.layout-phone .wm-clean-hint { display: none !important; }
 body.layout-phone .screen-fullscreen { top: 8px; bottom: auto; right: 8px; }.hall-map h4 { margin: 8px 0 2px; font-size: 11px; letter-spacing: .08em; color: #ff3bce; }
+.book-panel__source { display: flex; align-items: center; gap: 6px; margin: 0 12px 6px; font-size: 10px; letter-spacing: .08em; color: #8aa0c0; }
+.book-panel__source select { flex: 1; min-width: 0; font: 11px monospace; color: #eaf5ff; background: #121a2e; border: 1px solid rgba(255,59,206,.4); border-radius: 3px; padding: 2px 4px; }

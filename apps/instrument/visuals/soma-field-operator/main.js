@@ -734,7 +734,10 @@ const twoScreens = createTwoScreens();
 const selfModel = createSelfModel();
 const layoutMode = createLayoutMode();
 // The book's paragraphs as impulses: each pokes the field as hard as its evidence labels let it (book.js).
-const book = createBook({ base: import.meta.env.BASE_URL, onImpulse: strength => firePoke(strength) });
+const book = createBook({ base: import.meta.env.BASE_URL, onImpulse: strength => firePoke(strength),
+  // what else it can read: every book and paper the machine carries (the scribe's copies), FOLLOW by the levels
+  sources: (scribeIndex?.files ?? []).filter(f => f.kind === 'book' || f.kind === 'paper'),
+  levels: registryLevels.map(({ id, label }) => ({ id, label })) });
 // LEAVE the hall: closed, as if chosen in the settings.
 const hall = createHall({ base: import.meta.env.BASE_URL, onClose: () => {
   state.hall = 'off';

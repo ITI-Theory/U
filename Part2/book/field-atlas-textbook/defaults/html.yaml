@@ -52,6 +52,7 @@ filters:
   - ../../../lib/format/registry.lua
   - ../../../lib/format/unicode-glyphs.lua
   - ../../../lib/format/model.lua
+  - ../../../lib/format/fieldreading.lua
   - ../../../lib/format/programme-refs.lua
   - filters/atlas-crossref.lua
   - filters/course-numbering.lua
@@ -65,6 +66,7 @@ filters:
   - ../../../lib/format/licence.lua
 metadata:
   model-data: ../../../bld/usc/model.json
+  field-readings: ../../../bld/sherlock/field-readings.json
   visualize-manifest: ../../../bld/textbook/visualize/manifest.json
   visualize-src: ../visualize
   lean-root: ../../../paper/proofs

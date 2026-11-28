@@ -18,6 +18,19 @@ await page.addInitScript(() => sessionStorage.setItem('zusf-abstract-acknowledge
 
 let failed = 0;
 const ok = (cond, what) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${what}`); if (!cond) failed++; };
+
+// BOOK's parser in the browser is the twin of scripts/impulse.py: the same chapters read the same way
+{
+  const { parseBook } = await import('../book.js');
+  const { readFileSync } = await import('node:fs');
+  const py = JSON.parse(readFileSync(new URL('../public/model/impulse.json', import.meta.url), 'utf8'));
+  const md = readFileSync(new URL('../../../../../books/T-Theory/philosophy/book-philosophy.md', import.meta.url), 'utf8');
+  const js = parseBook(md).filter(c => /^(4|19)\. /.test(c.title));
+  const pyN = py.chapters.map(c => c.paragraphs.length).join(), jsN = js.map(c => c.paragraphs.length).join();
+  const same = js.length === 2 && js.every((c, k) => c.paragraphs.every((p, j) => Math.abs(p.strength - py.chapters[k].paragraphs[j]?.strength) <= 0.011 /* Python rounds half to even */
+    && p.labels.join() === py.chapters[k].paragraphs[j]?.labels.join()));
+  ok(pyN === jsN && same, `BOOK: parseBook reads chapters 4 and 19 as impulse.py does (${jsN} paragraphs; labels and strengths equal)`);
+}
 // the settings panel is closed: set a select as the page would
 const choose = (id, value) => page.evaluate(([id, value]) => {
   const s = document.querySelector(id); s.value = value; s.dispatchEvent(new Event('change'));
@@ -178,6 +191,15 @@ ok(f.followed === 'none', 'BOOK follow: at Quantum Foam no paragraph names it, a
 if (process.env.BOOK_SHOT) { await choose('#book-mode', 'side'); await page.waitForTimeout(600); await page.screenshot({ path: process.env.BOOK_SHOT }); }
 await choose('#book-mode', 'off');
 ok(!(await bookInfo()).shown && await hashHas('book') === null, 'BOOK: closed, the hash cleared');
+// any book: the SOURCE picker reads the physics volume (the scribe's copy), remembered
+await choose('#book-mode', 'side');
+await page.evaluate(() => { const s = document.querySelector('.book-panel__source select'); s.value = [...s.options].find(o => /book-physics\.md$/.test(o.value)).value; s.dispatchEvent(new Event('change')); });
+await page.waitForTimeout(1500);
+const phys = await page.evaluate(() => ({ src: document.querySelector('.book-panel').dataset.source, n: Number(document.querySelector('.book-panel').dataset.paragraphs), kept: localStorage.getItem('usm-book-source') }));
+ok(/book-physics\.md$/.test(phys.src) && phys.n > 50 && phys.kept === phys.src, `BOOK: SOURCE reads any book: the physics volume, ${phys.n} paragraphs, remembered`);
+await page.evaluate(() => { const s = document.querySelector('.book-panel__source select'); s.value = 'impulse'; s.dispatchEvent(new Event('change')); });
+await page.waitForTimeout(800);
+await choose('#book-mode', 'off');
 
 // SELF
 await choose('#self-mode', 'nest');

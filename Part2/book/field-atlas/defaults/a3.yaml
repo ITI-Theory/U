@@ -23,6 +23,7 @@ filters:
   - ../../../lib/format/registry.lua
   - ../../../lib/format/unicode-glyphs.lua
   - ../../../lib/format/model.lua
+  - ../../../lib/format/fieldreading.lua
   - ../../../lib/format/programme-refs.lua
   - ../../../lib/format/plates.lua
   - ../../../lib/format/columns.lua
@@ -31,4 +32,5 @@ filters:
   - ../../../lib/format/licence.lua
 metadata:
   model-data: ../../../bld/usc/model.json
+  field-readings: ../../../bld/sherlock/field-readings.json
   programme-papers: ../../../registry/papers.yaml

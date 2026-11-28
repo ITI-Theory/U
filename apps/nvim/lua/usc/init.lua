@@ -21,6 +21,8 @@
 --   :UscRecall {words}  didn't I think about ...? every thread of every chat, any state, best first, in a split
 --   :UscBrowse          there was something else: what was it for, which kind, then the list; opens the chat there
 --   :UscRank {0-3}      rate the thread :UscBrowse last opened (sort by cool)
+--   :UscLsp             USC's language server on this buffer (by itself for .usc): hover a claim id, complete
+--                       claim ids, go to a claim's Lean (sherlock/usc_lsp.py)
 --   :UscLayer           check this layer (a guest's claims, .usc; ISS-142): compiled to Lean against the model,
 --                       each claim's computed state as a diagnostic at its line (sherlock/usc.py layer)
 --
@@ -382,6 +384,16 @@ function M.layer()
     end))
 end
 
+-- USC's language server (sherlock/usc_lsp.py; ISS-129): hover a model claim id for its words and state, complete
+-- claim ids after `rests-on:`, go to a claim's Lean, the findings as diagnostics. Started for layers (.usc) by
+-- itself; :UscLsp attaches it to any buffer (elsewhere usc.nvim's own diagnostics already show the findings).
+function M.lsp(buf)
+  local r = root()
+  if not r then return vim.notify("USC: not inside the U repository", vim.log.levels.WARN) end
+  return vim.lsp.start({ name = "usc", cmd = { "python", r .. "/sherlock/usc_lsp.py" }, root_dir = r },
+    { bufnr = buf or vim.api.nvim_get_current_buf() })
+end
+
 function M.setup(opts)
   M.app_url = (opts or {}).app_url or M.app_url
   local cmd = vim.api.nvim_create_user_command
@@ -399,6 +411,12 @@ function M.setup(opts)
   cmd("UscBrowse", M.browse, {})
   cmd("UscRank", function(a) M.rank(a.args) end, { nargs = 1, complete = function() return { "0", "1", "2", "3" } end })
   cmd("UscLayer", M.layer, {})
+  cmd("UscLsp", function() M.lsp() end, {})
+  vim.filetype.add({ extension = { usc = "usc" } })
+  vim.api.nvim_create_autocmd("FileType", {
+    group = vim.api.nvim_create_augroup("usc-lsp", { clear = true }), pattern = "usc",
+    callback = function(ev) M.lsp(ev.buf) end,
+  })
   local model = require("usc.model")
   cmd("UscModel", function() model.toggle(root()) end, {})
   cmd("UscModelReload", function() model.reload(root()) end, {})

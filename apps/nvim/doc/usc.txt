@@ -18,6 +18,8 @@ COMMANDS                                                        *usc-commands*
                      the compiler), which kind (a loose end, an offer left, queued), then the
                      list; the chat opens where the thread starts.
 :UscRank {0-3}       Rate the thread :UscBrowse last opened; the picker lists the highest first.
+:UscLsp              USC's language server on this buffer (started by itself for .usc files): hover a
+                     model claim id for its words and state, complete claim ids, go to a claim's Lean.
 :UscLayer            Check this layer (a guest's claims, a .usc file): compiled to Lean against the
                      model, each claim's computed state as a diagnostic at its line (ISS-142).
 :UscModel            The Lean model beside the text (|usc-model|): toggles the marks.

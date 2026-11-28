@@ -27,6 +27,7 @@ filters:
   - ../../paper/filters/strip-keywords.lua
   - ../../lib/format/macros.lua
   - ../../lib/format/model.lua
+  - ../../lib/format/fieldreading.lua
   - ../../lib/format/unicode-glyphs.lua
   - ../../lib/format/programme-refs.lua
   - type: citeproc
@@ -38,6 +39,7 @@ bibliography: ../../paper/bibliography.bib
 csl: ../../paper/apa-7th.csl
 metadata:
   model-data: ../../bld/usc/model.json
+  field-readings: ../../bld/sherlock/field-readings.json
   programme-papers: ../../registry/papers.yaml
   fractal-manifest: defaults/fractal-manifest.yaml
   visualize-manifest: ../../bld/books/visualize/manifest.json
