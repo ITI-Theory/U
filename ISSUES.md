@@ -7868,7 +7868,8 @@ Plan (each a box; the AUTHOR's are on the desk, ISS-081):
       44 px); (2) `npm run check:mobile` from the probe (no fixed panel off the screen, the cover, the small
       targets, per device), part of the release's checks; (3) channels in order: the web (t-theory.org), then a
       PWA (a manifest and a service worker: install, offline: cheap, and the same build), the stores parked
-      (the author: "not super keen, for now").
+      (the author: "not super keen, for now"). (28 Nov 19:xx, ISS-142 (7): the browser reads, an install works; a
+      packaged app is how a guest without VS Code gets the REPL, so the stores return when that is built.)
 
 ## ISS-133: The Evolution: the chats condensed, what actually happened (public) — IN-PROGRESS
 {{Tags area.sherlock, area.books}}
@@ -8875,3 +8876,63 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
 - [ ] cite_check: a document's claims against the model (the affidavits' successor).
 - [ ] The binary: `lean_exe sherlock` (`--json`, `--lsp`); the editors call it.
 - [ ] The YAML and the app's data generated from the model; `Usm` reads it.
+
+## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — OPEN
+{{Tags area.app, area.sherlock, area.theory}}
+{{Fields date.created=2026-11-28, date.start=2026-11-28, date.end=, epic=ISS-132-big-bang}}
+
+**The design chat, 28 Nov 19:xx** (the author's offer: "a 5-min design chat ... things that might massively steer the
+development result"). The answers, each now a rule:
+
+1. **Audience:** the curious public first: wonder first, the maths one click away. This steers the defaults, the
+   phone layout (ISS-132) and how much text a first screen carries.
+2. **Two usages** (author: "one viz theory, two, daydreaming ... drifting big small, in mind, in reality ... around
+   my thoughts ... it almost becomes a mindfulness/artistic feeling ... as it is all abstract. And that's neat"): USM
+   visualises the books and papers, and USM is a place to drift in. Neither is the other's mode; a screen serves both.
+3. **Visualisation has more than one answer** (author: "it's visualization ... so we really do need more than one
+   option, same as for an equation"): ideas with several readings are built in all of them, as settings.
+   - Idea (2) dreams, all three: a STATE of the whole machine (a setting; or it drifts in when idle), a PLACE (a dream
+     room, the cathedral and palace standard), a LENS (any level read as a dream, beside PHYSICS and MIRROR).
+   - Idea (7) the hall of philosophers, both: a 3D hall (a door each, glowing by the claim's computed state) and a
+     quiet map (philosopher, claim, state, chapter). Plus a **philosophy track** (author: "so why not ... physicists?
+     ... more as link/ref to 'why' we have multiple universes etc, and so we can explore 'what' a philosopher means"):
+     at the top level the user sets their own philosophies (the author's as the default, new ones allowed), and USM
+     reads the levels through them.
+   - Idea (9) the book as an impulse, all three: the book in a side panel, each paragraph a pulse into the field as
+     you scroll (your reading drives the machine); CINEMA-like, the book plays itself; and the reverse, wherever you
+     go the paragraph that claims it opens.
+4. **The field equation's reading: not deciding is the decision** (author: "neither of us can decide ... lets do 3,
+   and hedge as well as an option ... if we genuinely can't decide ... then that's our decision"). Core's
+   `programmeReading` becomes four options: screened, oscillating, by level (the dial decides), undecided; the
+   default undecided, and the books say so where they choose one.
+5. **Others extend [T]-Theory from inside USM** (author: "why can't she use a repl/neovim to extend t-theory
+   herself ... load up a DSL, or just one if one covers all 15 academic disciplines, let them query the model
+   (already done) ... and MODIFY T-THEORY"). The persona: a therapist, in a view, asks "I'm doing EMDR and deep
+   trauma therapy: what has [T]-Theory got for me?". The answer is not only text: a **tour** (a flight plan) through
+   what the model holds for her, that ends in a **REPL**, where, assisted, she adds her ideas as code; text to code
+   works as well, this is the reverse. What exists: querying (the model export, the Sherlock panel); the DSL (the
+   affidavit `.aff`, readable Lean, and the 20 Nov chat's "a therapist's Gestalt against CBT as process theory
+   (string diagrams, series and parallel)", ISS-131's design spans (2)); MOTHER `/shell` and Neovim (ISS-129) for the
+   author; the layers (design span (8): a user's claims are a layer of their own, never mixed into the papers').
+   What is missing: the path inside USM (the tour that ends in the REPL; an editor in the page for a user with no
+   install, vim keys optional; her model saved as her layer; USC compiling it to Lean on a machine, the browser
+   checking only its form); and the wiring diagrams (string diagrams) as an editor of the same DSL.
+6. **USM also behaves like an abstract flight and space simulator** (author: "that's why I want the USM to ALSO
+   behave like an abstract space/flight sim ... it's all there"): flight plans (tours, the route drawer), the HUD,
+   autopilot, the Televator; SpaceEngine and Pilot2ATC's layouts (ISS-127). Against ISS-052 (9 Oct: "not a flight
+   simulator ... a mind and thought explorer"): the identity stays the mind explorer; the flight simulator is how
+   one moves and plans in it, abstract, never a toy cockpit. (Author, 28 Nov 19:xx: confirmed.)
+7. **Where a guest works** (author, 28 Nov 19:xx: "a browser only option is great, but lacks the power to get real
+   WORK done, readonly basically, that's the diff ... that's why I have been looking at google play, etc, as a way to
+   install stuff locally"). The browser reads: the tours, the queries, the model, a guest's layer shown. Work (the
+   REPL, editing the DSL, USC compiling to Lean) needs an install: the VS Code extension or Neovim today, and later
+   a packaged app (the stores of ISS-132's form-factors box: a local install, not only a channel).
+
+Plan, each a box when started:
+- [ ] Ideas (2), (7), (9) as their options (settings with a hash each), checked against the contract (ISS-127).
+- [ ] `programmeReading` as four options, undecided the default; the books' sentences that choose one, listed.
+- [ ] The philosophy track: philosophers' claims as a layer; the user's chosen philosophies at the top level.
+- [ ] A user's layer: the DSL edited in an install (the VS Code extension, Neovim; later a packaged app), saved as
+      `.aff`, compiled by USC; the browser shows it read-only.
+- [ ] The therapist's tour: a question, a flight plan through the model's answers, ending in the REPL with a
+      starter model (her method against the field's terms), assisted.
