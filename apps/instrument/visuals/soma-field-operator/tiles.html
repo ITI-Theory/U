@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>USM · tiles</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='%2305070e' stroke='%2314e5ff' stroke-width='6'/%3E%3Cpath d='M16 36c10-22 22 22 32 0' fill='none' stroke='%23ff3bce' stroke-width='6'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./tiles.css" />
+  </head>
+  <body>
+    <header class="wm-bar" aria-label="The layout">
+      <strong class="wm-bar__name">USM TILES</strong>
+      <label>LAYOUT <select id="wm-layout" aria-label="A named layout"></select></label>
+      <label class="wm-bar__tree">TREE <input id="wm-tree" type="text" spellcheck="false" aria-label="The layout as a tree" title="h( ) side by side, v( ) stacked, *2 twice the share; e.g. v(cockpit,h(level,thought))" /></label>
+      <label>VIEW <select id="wm-view" aria-label="The view to add"></select></label>
+      <button type="button" id="wm-add" title="Add the view: it joins the row beneath the main tile (SPLIT on a tile puts it there instead)">ADD</button>
+      <span class="wm-bar__sep"></span>
+      <button type="button" id="wm-windows" title="Open each tile as its own window, placed on this screen">AS WINDOWS</button>
+      <button type="button" id="wm-desktop" title="The bridge places real windows on this monitor, outside apps (Ableton Live) too">TILE MY DESKTOP</button>
+      <a href="./index.html" class="wm-bar__home">THE MACHINE</a>
+      <output id="wm-status" class="wm-bar__status" aria-live="polite"></output>
+    </header>
+    <main id="wm-tiles" class="wm-tiles" aria-label="The tiles"></main>
+    <script type="module" src="./tiles.js"></script>
+  </body>
+</html>

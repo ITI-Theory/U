@@ -8936,3 +8936,57 @@ Plan, each a box when started:
       `.aff`, compiled by USC; the browser shows it read-only.
 - [ ] The therapist's tour: a question, a flight plan through the model's answers, ending in the REPL with a
       starter model (her method against the field's terms), assisted.
+
+## ISS-143: Layouts as trees: one language for panels, windows, apps and devices — OPEN
+{{Tags area.app, area.instrument}}
+{{Fields date.created=2026-11-28, date.start=, date.end=, epic=ISS-132-big-bang}}
+
+**Author, 28 Nov 19:28:** "if you look at v3 of pilot2atc, looks like they moved to a panel view. doesn't look as
+nice, but easier ... i also discussed having regular chrome in USM. tldr, no, but if the USM window is fixed as always
+at back ... we can get a similar effect ... BUT, if we use tiling windows ... we don't have to. Say ... a 4k screen, top
+half to be my 'outside view', and bottom left is say, level info, bottom right is my thought ... in a good WM, i add a
+new window (thought), auto goes say to top half, bottom split to 3 ... this time i want to add an ableton live window?
+... App launches a new USM window, resizes the cockpit window to top half, window in bottom left is split in to 2, 2/3
+width etc. this way, i get full multiwindow, multi app, across devices and surely solve an open thread?"
+
+What exists: window roles and layout profiles (screens.js, ISS-069: the inverted T, the simulator, the author's desk),
+placement by Chrome's Window Management API, the relay for tablets, the desk overview (ISS-100); the 3D glass cockpit
+parked (ISS-083); panels inside the page (the wm-panel windows).
+
+**Opinion (Copilot, 28 Nov).** Yes: it closes the multi-window thread, and the trick is to make the layout data, not
+code. A layout is a tree: a split (horizontal or vertical, with ratios) whose leaves are a USM role (cockpit, level,
+thought, elevator, Sherlock), an outside app (`app:ableton`, `app:spaceengine`, `app:nvim`) or a device (`tablet:1`).
+One tree, three renderers, a setting choosing: (1) PANELS: the tree as a CSS grid inside one page (Pilot2ATC v3's
+panel view; the phone and tablet layouts of ISS-132 are small trees); (2) WINDOWS: each leaf a Chrome `--app` window
+(no browser chrome), placed by the Window Management API (today's profiles, as trees); (3) TILING: the leaves handed to
+the OS's tiling manager (on Windows komorebi or GlazeWM, on Linux i3, sway or Hyprland), which also places Ableton and
+the rest; the manager does the splitting, USM only says what goes where. Adding a leaf re-splits its parent (the
+"Ableton joins, bottom left splits 2/3" case). The always-at-the-back USM window is then not needed.
+Design points left: (a) launching an outside app needs the local bridge (MOTHER's, which has the shell): an install,
+not the browser, as ISS-142 (7); (b) a USM window needs a stable title (`USM · thought`) so the tiling manager's rules
+find it; (c) which manager on Windows (best guess: komorebi, its CLI `komorebic` and title rules; GlazeWM as the
+second adapter); (d) the layout's name and tree saved per machine, a tour step may switch layouts (ISS-100's overview
+becomes the tree drawn); (e) devices: a leaf on a tablet goes through the relay.
+
+- [x] (28 Nov 20:xx, Copilot; the author: "you do the WM") The tree: `layout-tree.js` (parse, print, tiles, borders,
+      add by the stack rule or a split, remove, resize, each view's address), the author's two examples as its
+      check (`npm run check:wm`: 34 ok). Named layouts as trees (ISS-069's three, the author's 4K desk, WITH ABLETON).
+- [x] (28 Nov 20:xx) Renderer PANELS: `tiles.html` (ISS-143's page; Engine Room TILES ▸): the tree as tiles of live
+      frames, ADD, SPLIT, ×, gutters to drag, the tree editable as text, the address `?wm=` holding it; a moved tile
+      keeps its frame. `npm run check:tiles`: 25 ok (with the machine: a tile's window title, the Engine Room's link), no page errors.
+- [x] (28 Nov 20:xx) Renderer WINDOWS: AS WINDOWS on the tiles page (each tile a browser window on this screen).
+- [x] (28 Nov 20:xx) Renderer TILING: `POST /wm` (mother/wm.py): Win32, no manager to install (best guess, easy to
+      change: komorebi or GlazeWM as later adapters if wanted). A view opens as a Chrome app window titled
+      `USM · <tile>` (main.js names a tile's window), an outside app from its list (Ableton Live found here), an open
+      window is moved, not opened twice; the invisible Windows borders compensated, so tiles meet edge to edge.
+      Tested: a real window placed within a pixel of its tile on the 4K monitor; the bridge's dry plan; a foreign
+      address 400, a foreign origin 403. The real desk with Ableton: author UAT `hw-tiles`.
+- [ ] Devices: a leaf on a tablet (through the relay); a tour step that switches the layout; the phone and tablet
+      layouts of ISS-132 as small trees.
+- [ ] Linux adapter (i3, sway or Hyprland), for the Linux mini PC.
+- [ ] (author, 28 Nov 20:xx: "there is a panel manager or similar in neovim as well ... there is tiling inside a panel,
+      as well as panels themselves") Tiling inside a tile: three levels (the desktop, a window's tiles, a tile's own
+      panels: Neovim's splits, built in, edgy.nvim's docked panels; USM's own panels, panels.js). One language: a leaf
+      may carry its inside, handed to its owner, e.g. `app:nvim{v(chat,lean)}` (Neovim started with those splits,
+      usc.nvim opening the chat and its Lean side by side, ISS-129) or `level{h(field,inspector)}` (the page's panels
+      docked, not floating). The tree's string gains `{...}` after a leaf; each owner reads only its own part.

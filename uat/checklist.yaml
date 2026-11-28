@@ -222,6 +222,10 @@ steps:
     kind: manual
     title: "Screens: a LAYOUT on the real monitors; a tablet through the relay; the overview on the real desk (ISS-100)"
     do: "Engine Room LAYOUT; make relay LAN=1; open a tablet with ?relay=…&token=…; the overview on the 32-inch screen with the tablets"
+  - id: hw-tiles
+    kind: manual
+    title: "Tiles on the real desk: the layout tree as real windows, Ableton Live among them (ISS-143)"
+    do: "run_bridge.ps1; Engine Room TILES ▸; LAYOUT WITH ABLETON; TILE MY DESKTOP: the outside view on the top half, the level and Ableton bottom left, the thought bottom right, edge to edge; drag a gutter, TILE MY DESKTOP again: the windows follow; is the panel look (Pilot2ATC v3) enough, or should a tile lose its title bar?"
   - id: hw-projector
     kind: manual
     title: "The 3D projector: every stop in true 3D and 3D side by side, on the 100-inch screen (ISS-052, ISS-027)"

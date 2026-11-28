@@ -1,0 +1,33 @@
+/* tiles.html (ISS-143): the layout tree as tiles in one page (the PANELS renderer). */
+:root { --ink: #05070e; --cyan: #14e5ff; --pink: #ff3bce; --gold: #f6c75a; --text: #eaf5ff; --bar: 34px; --gap: 6px; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--ink); color: var(--text); font-family: 'Space Mono', ui-monospace, monospace; }
+
+.wm-bar { position: fixed; inset: 0 0 auto 0; height: var(--bar); display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 11px; letter-spacing: .08em; background: #0b1020; border-bottom: 1px solid rgba(20,229,255,.3); z-index: 10; white-space: nowrap; overflow-x: auto; }
+.wm-bar__name { color: var(--pink); }
+.wm-bar label { display: flex; align-items: center; gap: 5px; color: #aeb8ce; }
+.wm-bar select, .wm-bar input, .wm-bar button, .wm-bar__home { font: inherit; color: var(--text); background: #121a2e; border: 1px solid rgba(20,229,255,.4); border-radius: 3px; padding: 3px 7px; }
+.wm-bar__tree input { width: 34ch; }
+.wm-bar__tree input[aria-invalid="true"] { border-color: var(--pink); }
+.wm-bar button:hover, .wm-bar__home:hover { border-color: var(--cyan); }
+.wm-bar__home { text-decoration: none; }
+.wm-bar__sep { flex: 0 0 8px; }
+.wm-bar__status { color: var(--gold); overflow: hidden; text-overflow: ellipsis; }
+
+.wm-tiles { position: fixed; inset: var(--bar) 0 0 0; }
+.wm-tile { position: absolute; display: flex; flex-direction: column; padding: calc(var(--gap) / 2); }
+.wm-tile__frame { flex: 1; display: flex; flex-direction: column; min-height: 0; border: 1px solid rgba(20,229,255,.35); border-radius: 4px; overflow: hidden; background: #070a16; }
+.wm-tile__head { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; padding: 2px 6px; font-size: 10px; letter-spacing: .1em; color: var(--gold); background: #0b1020; }
+.wm-tile__head span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wm-tile__head button { font: inherit; color: var(--text); background: transparent; border: 1px solid rgba(234,245,255,.25); border-radius: 3px; padding: 0 6px; cursor: pointer; }
+.wm-tile__head button:hover { border-color: var(--cyan); }
+.wm-tile iframe { flex: 1; width: 100%; border: 0; background: #070a16; }
+.wm-tile__app { flex: 1; display: grid; place-content: center; gap: 8px; padding: 16px; text-align: center; font-size: 12px; line-height: 1.5; color: #aeb8ce; background: repeating-linear-gradient(45deg, #0b1020 0 12px, #090d1a 12px 24px); }
+.wm-tile__app strong { color: var(--cyan); font-size: 16px; letter-spacing: .12em; }
+
+.wm-gutter { position: absolute; z-index: 5; }
+.wm-gutter--h { width: 10px; margin-left: -5px; cursor: col-resize; }
+.wm-gutter--v { height: 10px; margin-top: -5px; cursor: row-resize; }
+.wm-gutter:hover, .wm-gutter.is-dragging { background: rgba(20,229,255,.35); }
+/* while dragging, the frames must not swallow the pointer */
+body.wm-dragging iframe { pointer-events: none; }

@@ -153,6 +153,16 @@ line ends; otherwise it waits long enough to read.
   H-AL notebooks as a source: NotebookLM has no system prompt, so the guide
   is how the notebook learns the format and the allowed ids.
 
+## Window layouts (`POST /wm`)
+
+The Soma Machine's tiles page (`tiles.html`, ISS-143) sends its layout tree's tiles, as fractions of a
+monitor, to `POST /wm`; `wm.py` opens what is not open yet (a view as a Chrome or Edge app window titled
+`USM · <tile>`, an outside app from its list) and places every window with Win32, edge to edge on the
+monitor the page is on. Only views from a local address and the listed apps are accepted (Ableton Live,
+OBS, SpaceEngine, Neovide); add or correct one in `mother.local.json`:
+`"apps": {"ableton": {"exe": "C:\\...\\Ableton Live 12 Suite.exe", "title": "Ableton Live"}}`.
+`python wm.py monitors` lists the monitors; `{"dry": true}` in the request returns the plan only.
+
 ## Notes
 
 - Every question carries the view (level, scale, response time, path, model,

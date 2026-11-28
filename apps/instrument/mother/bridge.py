@@ -1137,6 +1137,25 @@ class Handler(BaseHTTPRequestHandler):
             except Exception as error:
                 self._json(502, {"error": f"OBS: {type(error).__name__}: {error}"})
             return
+        if self.path == "/wm":
+            # the TILING renderer (ISS-143, wm.py): the layout tree's tiles placed as real windows
+            if not self._origin_ok():
+                self._json(403, {"error": "local origins only"})
+                return
+            try:
+                import wm
+                length = int(self.headers.get("Content-Length", "0"))
+                data = json.loads(self.rfile.read(min(length, 20000)) or b"{}")
+                tiles = data.get("tiles") or []
+                if not isinstance(tiles, list) or not 0 < len(tiles) <= 16:
+                    raise ValueError("between 1 and 16 tiles")
+                self._json(200, wm.arrange(tiles, point=data.get("point"), monitor=data.get("monitor"),
+                                           dry=bool(data.get("dry"))))
+            except ValueError as error:
+                self._json(400, {"error": str(error)})
+            except Exception as error:
+                self._json(500, {"error": f"{type(error).__name__}: {error}"})
+            return
         if self.path == "/speak":
             if not self._origin_ok():
                 self._json(403, {"error": "local origins only"})

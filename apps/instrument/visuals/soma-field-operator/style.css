@@ -431,7 +431,8 @@ body.t-theory-off .equation-wall .equation-notes span:nth-child(2) { display: no
 .engine-room__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 3vh; }
 .engine-room fieldset { margin: 0; padding: 12px 14px; border: 1px solid rgba(20,229,255,.35); background: rgba(5,7,14,.6); }
 .engine-room legend { padding: 0 6px; color: #f6c75a; font-weight: 700; letter-spacing: .12em; font-size: 11px; }
-.engine-room button { margin: 4px 6px 4px 0; padding: 8px 10px; color: #eaf5ff; border: 1px solid rgba(234,245,255,.3); background: transparent; font: 700 11px/1 'Space Mono', monospace; letter-spacing: .06em; cursor: pointer; }
+.engine-room button, .engine-room__tiles { margin: 4px 6px 4px 0; padding: 8px 10px; color: #eaf5ff; border: 1px solid rgba(234,245,255,.3); background: transparent; font: 700 11px/1 'Space Mono', monospace; letter-spacing: .06em; cursor: pointer; }
+.engine-room__tiles { display: inline-block; text-decoration: none; }
 .engine-room button.active { color: #05070e; background: var(--cyan); border-color: var(--cyan); }
 .engine-room__fx { width: 75%; vertical-align: middle; }
 .engine-room__fx-value { margin-left: 8px; color: var(--cyan); }

@@ -1,0 +1,79 @@
+// wm-check.mjs: the layout tree (layout-tree.js, ISS-143), the author's two examples of 28 Nov and the
+// window manager's moves. Usage: node scripts/wm-check.mjs. Exit 1 on a failure.
+import { parse, print, tiles, borders, add, remove, resize, viewUrl, LAYOUTS, VIEWS } from '../layout-tree.js';
+
+let failed = 0;
+const ok = (cond, what) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${what}`); if (!cond) failed++; };
+const near = (a, b) => Math.abs(a - b) < 1e-9;
+const rect = (t, id) => t.find(x => x.id === id);
+
+// 1. "a 4k screen, top half my outside view, bottom left level info, bottom right my thought"
+const desk = parse('v(cockpit,h(level,thought))');
+let t = tiles(desk);
+ok(t.length === 3, 'three tiles');
+ok(near(rect(t, 'cockpit').h, 0.5) && near(rect(t, 'cockpit').w, 1), 'the outside view: the top half');
+ok(near(rect(t, 'level').x, 0) && near(rect(t, 'level').y, 0.5) && near(rect(t, 'level').w, 0.5), 'the level: bottom left');
+ok(near(rect(t, 'thought').x, 0.5) && near(rect(t, 'thought').w, 0.5), 'the thought: bottom right');
+ok(print(desk) === 'v(cockpit,h(level,thought))', 'printed as written');
+
+// "i add a new window ... bottom split to 3"
+const three = add(desk, 'body');
+t = tiles(three);
+ok(print(three) === 'v(cockpit,h(level,thought,body))', `stack: ${print(three)}`);
+ok(t.filter(x => near(x.y, 0.5)).every(x => near(x.w, 1 / 3)), 'the bottom row in thirds; the top unchanged');
+
+// "add an Ableton Live window ... the window in the bottom left is split in two, 2/3 width"
+const music = add(desk, 'app:ableton', { rule: 'split', target: [1, 0], share: 1 / 3 });
+t = tiles(music);
+ok(near(rect(t, 'level').w, 0.5 * 2 / 3) && near(rect(t, 'app:ableton').w, 0.5 / 3), 'split: the level keeps 2/3, Ableton 1/3');
+ok(near(rect(t, 'thought').w, 0.5) && near(rect(t, 'cockpit').h, 0.5), 'split: the other tiles unchanged');
+ok(print(parse(print(music))) === print(music), `round trip: ${print(music)}`);
+
+// a tall tile splits beneath, a wide one beside
+const tall = add(parse('h(level,thought)'), 'body', { rule: 'split', target: [1], aspect: 1 });
+ok(tall.kids[1].split === 'v', 'split: a tall tile splits beneath');
+
+// remove collapses; the root alone
+const back = remove(music, [1, 0, 1]);
+ok(print(back) === 'v(cockpit,h(level,thought))', `remove: ${print(back)}`);
+ok(print(remove(parse('v(cockpit,level)'), [1])) === 'cockpit', 'remove: a split of one is its child');
+ok(remove(parse('cockpit'), []) === null, 'remove: the last tile leaves nothing');
+ok(print(add(parse('cockpit'), 'level')) === 'v(cockpit,level)', 'stack: a second view goes beneath the first');
+
+// weights and resize
+const weighted = parse('v(cockpit*2,h(level,thought))');
+ok(near(rect(tiles(weighted), 'cockpit').h, 2 / 3), 'a weight: the top twice as tall');
+const moved = resize(desk, [], 0, 0.1);
+ok(near(rect(tiles(moved), 'cockpit').h, 0.6), 'resize: the border moves by 0.1');
+ok(near(rect(tiles(resize(desk, [], 0, 2)), 'cockpit').h, 0.95), 'resize: never below 5%');
+
+// two of the same view: distinct ids
+ok(tiles(parse('h(level,level)')).map(x => x.id).join() === 'level,level-2', 'two levels: level, level-2');
+
+// the gutters: one between the top and the row, one inside the row
+const bs = borders(desk);
+ok(bs.length === 2 && bs[0].split === 'v' && near(bs[0].at, 0.5) && bs[1].split === 'h' && near(bs[1].at, 0.5)
+  && bs[1].path.join() === '1', 'borders: the top/bottom one at 1/2, the row\'s at 1/2');
+
+// malformed strings say where
+for (const bad of ['v(cockpit,', 'v()', 'h(level,thought)x', 'v(level*0,thought)', 'V(level)']) {
+  let msg = '';
+  try { parse(bad); } catch (e) { msg = e.message; }
+  ok(/^layout: .* at \d+/.test(msg), `malformed "${bad}": ${msg}`);
+}
+
+// every named layout parses and names only known views
+for (const [id, l] of Object.entries(LAYOUTS)) {
+  const ts = tiles(parse(l.tree));
+  ok(ts.every(x => VIEWS[x.view]) && near(ts.reduce((a, x) => a + x.w * x.h, 0), 1), `layout ${id}: known views, the screen covered`);
+}
+
+// addresses: a role, a mood link, the tile's name; outside apps have none
+const base = 'http://127.0.0.1:5173/tiles.html';
+const [cockpit, , thought] = tiles(desk);
+ok(viewUrl(base, cockpit) === 'http://127.0.0.1:5173/index.html?screen=cockpit&tile=cockpit', viewUrl(base, cockpit));
+ok(viewUrl(base, thought).includes('link=mood&tile=thought#voyage=thought'), viewUrl(base, thought));
+ok(viewUrl(base, { id: 'app:ableton', view: 'app:ableton' }) === null, 'an outside app has no address');
+
+console.log(failed ? `wm check: ${failed} FAILED` : 'wm check: PASS');
+process.exit(failed ? 1 : 0);

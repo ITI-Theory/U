@@ -148,6 +148,22 @@ while one slider moves them all. A fresh start (no address of its own) goes, aft
 abstract, to the main screen's view: the jellyfish human with the level elevator
 (`voyage=human`).
 
+## Tiles: the layout as a tree
+
+`tiles.html` (ISS-143; the Engine Room's WINDOWS links it) lays out views the way a tiling
+window manager does. A layout is a tree (`layout-tree.js`): `h(...)` side by side, `v(...)`
+stacked, `*2` twice the share, a leaf a view (`cockpit`, `level`, `thought`, `body`, `score`,
+`human`, `limbic`, `engine`, `maintenance`) or an outside app (`app:ableton`, `app:obs`,
+`app:spaceengine`, `app:nvim`). `tiles.html?wm=v(cockpit,h(level,thought))` puts the outside view
+on the top half, the level bottom left and the thought bottom right; the address always holds the
+tree, so every layout is a link. ADD puts a view in the row beneath the main tile (the bottom splits
+to three); SPLIT on a tile divides it; × closes it; the gutters drag. The same tree has three
+renderers: the page itself (PANELS), AS WINDOWS (this browser's windows, placed on this screen),
+and TILE MY DESKTOP: MOTHER's bridge (`POST /wm`, `apps/instrument/mother/wm.py`) opens each view
+as a browser app window titled `USM · <tile>` and each outside app as itself, and places them all
+on this monitor with Win32 (no tiling manager to install; an open window is moved, not opened twice).
+Checks: `npm run check:wm` (the tree), `npm run check:tiles` (the page).
+
 ## Atriums: the hub standard
 
 Every elevator exit opens into an atrium, a hub with routes going off it (ISS-103). The first is

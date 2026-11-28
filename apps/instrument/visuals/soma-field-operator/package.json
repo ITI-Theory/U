@@ -15,7 +15,9 @@
     "check:televator": "node scripts/televator-check.mjs",
     "check:rooms": "node scripts/rooms-check.mjs",
     "check:console": "node scripts/console-check.mjs",
-    "check:poke": "node scripts/poke-check.mjs"
+    "check:poke": "node scripts/poke-check.mjs",
+    "check:wm": "node scripts/wm-check.mjs",
+    "check:tiles": "node scripts/tiles-check.mjs"
   },
   "dependencies": {
     "@codemirror/lang-markdown": "^6.5.2",

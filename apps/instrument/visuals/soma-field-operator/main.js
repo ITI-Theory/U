@@ -42,6 +42,10 @@ import { createRooms } from './rooms.js';
 import { createConsole } from './console.js';
 import { anchorsForLevel } from './renderers/lib/anchors.js';
 
+// A tile of a layout (ISS-143, layout-tree.js): the window's title names it, so a tiling manager finds it.
+const tileName = new URLSearchParams(location.search).get('tile');
+if (tileName && /^[\w:-]+$/.test(tileName)) document.title = `USM · ${tileName}`;
+
 // Every renderers/*.js module registers itself through its default export
 // ({ id, create }); adding a renderer never requires editing this file.
 const rendererModules = import.meta.glob(['./renderers/*.js', '!./renderers/index.js'], { eager: true });
