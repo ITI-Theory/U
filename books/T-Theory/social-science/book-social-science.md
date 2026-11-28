@@ -554,6 +554,13 @@ Society is not a pendulum clock, a flock, a magnet, or a neural network. It is m
 | A valid social extension requires independent operationalisation of variables such as trust, rapport, and coupling. | `open-hypothesis` | This volume |
 | A plural-method research programme is required: sensors, surveys, networks, experiments, ethnography, and history. | `interpretive` | This volume |
 
+## The ledger against the model {.unnumbered}
+
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.SocialScience`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed. Row 5 (the dyadic propagator) is checked in a module of its own (`TTheory.Books.SocialScience.Dyadic`: DyadicField cannot share the model's environment) and is not in this table.
+
+::: {.model-ledger ledger="TTheory.Books.SocialScience.ledger"}
+:::
+
 # [T]-Theory Cheatsheet
 
 This volume reads society through the programme's response grammar: bodies couple into dyads, dyads into groups, groups into networks, and networks into places and institutions. The core social-science caution is that a shared equation does not erase the difference between physiology, meaning, power, and history. Treat every mapping as labelled: analogy, co-identification, or identity only where measurement earns it.

@@ -498,6 +498,13 @@ The physics of music and affect, then, is not a reduction of art to equations. I
 | [T]-Theory art propagation is not validation of physical claims. | `interpretive` | This volume's labelled-practice argument |
 | Clinical or therapeutic uses require independent evidence beyond this volume. | `open-hypothesis` | Music-affect limitations; embedded trauma-material caution |
 
+## The ledger against the model {.unnumbered}
+
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.MusicArts`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
+
+::: {.model-ledger ledger="TTheory.Books.MusicArts.ledger"}
+:::
+
 # [T]-Theory Cheatsheet
 
 The music-arts reading of [T]-Theory is simple: a musical or artistic event is a labelled perturbation, a listener or viewer is a body-field with memory and thresholds, and the aesthetic episode is the response trajectory. Use the labels before using the poetry: sourced mechanism, proposed parameter, renderer, design map, pilot evidence, or open hypothesis.

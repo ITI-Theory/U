@@ -359,3 +359,10 @@ guessing.
 
 ::: {.chronicle concept="OpenCyc,OpenCycInLean,NextKB,Lake,LeanModelOfDocument,Sherlock,USC,MTC,Moriarty,EpistemicGrades,CombineModels" flat="true"}
 :::
+
+# The ledger against the model {.unnumbered}
+
+Each entry's verdict and label, above, against the state the Lean model computes for it (`TTheory.Books.Background`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
+
+::: {.model-ledger ledger="TTheory.Books.Background.ledger"}
+:::

@@ -3149,6 +3149,13 @@ This ledger lists major claims across the programme and this book. It is not a p
 | 54 | Russellian neutral-monist reading is a philosophical bridge. | `interpretive` | Chs. 10, 15-17 | Not a Lean theorem. |
 | 55 | The programme needs threshold calibration, replication, hardware or empirical runs, and Sherlock V0. | `open-hypothesis` | Ch. 18 | Future success conditions. |
 
+## The ledger against the model {.unnumbered}
+
+Each row of Appendix A's ledger: its labels against the state the Lean model computes for it (`TTheory.Books.Philosophy`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed. Rows 36 and 37 (DyadicField) are checked in a module of their own (`TTheory.Books.Philosophy.Dyadic`: DyadicField cannot share the model's environment) and are not in this table.
+
+::: {.model-ledger ledger="TTheory.Books.Philosophy.ledger"}
+:::
+
 # Appendix B: Sherlock Source Note
 
 This appendix records the evidential status of the Sherlock material used in Chapters 13 and 14. The imported chats and UAT notes are historical AI/chat research material. They document the evolution of concepts, vocabulary, proposed workflows, author corrections, AI overclaims, and release practices. They are not, by themselves, authority for scientific, formal, clinical, or historical claims.

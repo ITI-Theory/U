@@ -26,6 +26,7 @@ filters:
   - filters/ttheory-direct.lua
   - ../../paper/filters/strip-keywords.lua
   - ../../lib/format/macros.lua
+  - ../../lib/format/model.lua
   - ../../lib/format/unicode-glyphs.lua
   - ../../lib/format/programme-refs.lua
   - type: citeproc
@@ -37,4 +38,5 @@ bibliography: ../../paper/bibliography.bib
 csl: ../../paper/apa-7th.csl
 template: format/gateway-template.tex
 metadata:
+  model-data: ../../bld/usc/model.json
   programme-papers: ../../registry/papers.yaml

@@ -520,6 +520,13 @@ The third decisive document would be a measured perturbation experiment at organ
 | Direct detection of a somatic tensor remains an undeveloped experimental problem. | `open-hypothesis` | Conclusion and paper limitations |
 | Perturbative cosmology for P21/P22 remains to be done. | `open-hypothesis` | P21/P22 falsification sections |
 
+## The ledger against the model {.unnumbered}
+
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.Physics`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
+
+::: {.model-ledger ledger="TTheory.Books.Physics.ledger"}
+:::
+
 # [T]-Theory Cheatsheet
 
 The cheatsheet gives the compact version of the field vocabulary used in this book: propagators, scale levels, evidence labels, and the distinction between formal theorem, model assumption, simulation, and empirical result. Read it as a map of claims, not as a substitute for the boundary conditions and caveats in the chapters above.

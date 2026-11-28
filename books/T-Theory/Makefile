@@ -9,6 +9,8 @@ BOOK_TEX := ../../lib/format/licence.lua ../../registry/licences.yaml ../../lib/
 # {{AddPaper}} (canonical c: and fractal f: papers). Without these an edited paper never rebuilt
 # the volumes (14 Oct: P2's corrections missing from the omnibus).
 BOOK_TEX += $(wildcard */*.md) $(wildcard ../../paper/soma/*/*.md)
+# The Lean model's export (ISS-141): each book's "ledger against the model" (lib/format/model.lua).
+BOOK_TEX += ../../lib/format/model.lua $(wildcard ../../bld/usc/model.json)
 PANDOC ?= pandoc
 ifeq ($(OS),Windows_NT)
 GS ?= gswin64c

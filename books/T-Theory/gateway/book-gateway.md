@@ -398,6 +398,13 @@ The invitation is therefore modest and serious: read the evidence, test the pred
 | Clinical implications in this volume are hypotheses and interpretive tools, not treatment advice. | `open-hypothesis` | Soma-Field paper; Voyage into Trauma |
 | The Gateway's central public claim is that feeling can be approached as a field problem. | `interpretive` | This Gateway conclusion |
 
+## The ledger against the model {.unnumbered}
+
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.Gateway`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
+
+::: {.model-ledger ledger="TTheory.Books.Gateway.ledger"}
+:::
+
 {{AddPage}}
 
 # Technical Foundation: The Zoomable Universal Somatic Field

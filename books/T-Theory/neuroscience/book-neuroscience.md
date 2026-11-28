@@ -379,6 +379,13 @@ The electromagnetic nervous system is therefore a proposal about scale. A neuron
 | Field neuroscience should be tested by response functions, perturbation recovery, and multimodal prediction. | `open-hypothesis` | This volume's research programme |
 | The programme can fail if field variables add no predictive power beyond standard models. | `interpretive` | Falsification discipline of this volume |
 
+## The ledger against the model {.unnumbered}
+
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.Neuroscience`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
+
+::: {.model-ledger ledger="TTheory.Books.Neuroscience.ledger"}
+:::
+
 # [T]-Theory Cheatsheet
 
 This cheatsheet is a compact orientation to the larger [T]-Theory vocabulary. For neuroscience, read every term through measurement: field means response variable, attractor means inferred state-space basin, temperature means effective flexibility/noise, and proof means only what the formal statement says under its definitions and assumptions.

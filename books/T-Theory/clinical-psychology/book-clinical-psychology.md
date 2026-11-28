@@ -618,6 +618,13 @@ This is the minimum standard for a trauma-facing theory in clinical research (`i
 | Clinical translation requires measurement reliability, preregistration, adverse-event monitoring, and incremental validity. | `interpretive` | This volume |
 | A field model is useful only if it remains falsifiable and does not override testimony. | `interpretive` | This volume |
 
+## The ledger against the model {.unnumbered}
+
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.ClinicalPsychology`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
+
+::: {.model-ledger ledger="TTheory.Books.ClinicalPsychology.ledger"}
+:::
+
 # [T]-Theory Cheatsheet
 
 The clinical-psychology reading of [T]-Theory is this: trauma may be modelled as constrained motion in an embodied affective field, but the model is currently a research scaffold and educational map. Treat every clinical mechanism as `open-hypothesis`, every formal result as limited to its definitions, and every first-person case as testimony.

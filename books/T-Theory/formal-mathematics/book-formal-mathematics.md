@@ -507,6 +507,13 @@ The book's answer to its title is therefore austere. There is not yet a complete
 | Cosmological density fractions are model-derived comparisons under assumptions. | `derived-under-assumptions` | cosmology papers and LocalGR/geometry axioms |
 | Co-identification is a protocol for theorem transfer, not automatic validation. | `interpretive` | Mathematical co-identification paper |
 
+## The ledger against the model {.unnumbered}
+
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.FormalMathematics`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed. Rows 1-5 (the scale universe) are checked in a module of their own (`TTheory.Books.FormalMathematics.Scales`: Physlib cannot share the model's environment) and are not in this table.
+
+::: {.model-ledger ledger="TTheory.Books.FormalMathematics.ledger"}
+:::
+
 # [T]-Theory Cheatsheet
 
 The cheat sheet should be read as a compact glossary, not as a proof certificate. For this mathematics volume, every slogan on the sheet must be routed back to one of four surfaces: a named Lean theorem, an explicit axiom, a simulation/model result, or an open interpretation.

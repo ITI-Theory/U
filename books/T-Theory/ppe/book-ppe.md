@@ -615,6 +615,13 @@ Such studies would also protect the programme from its own language. Words like 
 | Consciousness and Russellian metaphysics are intentionally deferred to the philosophy volume. | `interpretive` | Scope note in this volume |
 | A PPE claim ledger is the recommended next research instrument. | `open-hypothesis` | Conclusion |
 
+## The ledger against the model {.unnumbered}
+
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.PPE`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
+
+::: {.model-ledger ledger="TTheory.Books.PPE.ledger"}
+:::
+
 # [T]-Theory Cheatsheet
 
 This volume's rule of thumb is simple: draw the landscape, label the mapping, then do the PPE work. Philosophy asks whether the basin is worth wanting; politics asks who may reshape it and under what authority; economics asks how incentives, information, and scarcity move agents through it. No field diagram replaces those questions, but a good one can make them answerable together.

@@ -457,6 +457,13 @@ That is the standard computer science can contribute: not reverence for a field 
 | Alignment as landscape compatibility is a research framing. | `open-hypothesis` | This book |
 | A generated claim graph is the natural next computing deliverable. | `open-hypothesis` | This book |
 
+## The ledger against the model {.unnumbered}
+
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.ComputerScience`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
+
+::: {.model-ledger ledger="TTheory.Books.ComputerScience.ledger"}
+:::
+
 # [T]-Theory Cheatsheet
 
 The cheatsheet is a compact navigation aid for the computing volume. Read it as an index of equations, scales, operators, and evidence boundaries, not as a replacement for theorem files, simulations, or the evidence ledger above.

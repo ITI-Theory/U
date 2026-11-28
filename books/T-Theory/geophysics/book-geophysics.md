@@ -501,6 +501,13 @@ The geological soma, then, is not a final doctrine. It is an invitation to make 
 | The geological programme should first be tested in laboratory, induced, and well-instrumented systems before major tectonic claims. | `open-hypothesis` | This volume's proposed research path |
 | The book's central geological thesis is a disciplined response-and-memory framework, not deterministic earthquake prediction. | `interpretive` | This volume |
 
+## The ledger against the model {.unnumbered}
+
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.Geophysics`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
+
+::: {.model-ledger ledger="TTheory.Books.Geophysics.ledger"}
+:::
+
 # [T]-Theory Cheatsheet
 
 The booklet gives the compact visual vocabulary for this volume's place in the wider programme. Read it as a map of terms, not as an additional source of evidence: the evidential status of each geological claim is given in the ledger above.

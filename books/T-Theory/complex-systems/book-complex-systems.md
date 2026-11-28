@@ -395,6 +395,13 @@ That sequence is the scientific meaning of scale discipline in this volume, and 
 | Mathematical co-identification authorises theorem transfer only when type signature, boundary conditions, symmetries, and assumptions match. | `interpretive` | Soma-Field Research Programme; Mathematical Co-identification method |
 | The programme's strongest near-term tests are within-domain predictions before cross-scale ontological claims. | `open-hypothesis` | Complex-systems validation methodology |
 
+## The ledger against the model {.unnumbered}
+
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.ComplexSystems`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
+
+::: {.model-ledger ledger="TTheory.Books.ComplexSystems.ledger"}
+:::
+
 # [T]-Theory Cheatsheet
 
 The cheatsheet is a compact orientation aid for the full programme. Read it as a map of terms and operators, not as a substitute for the evidence labels above. In this complex-systems volume, every entry should be mentally prefixed by the appropriate assumption gate: what is proved, what is model-derived, what is simulated, what is measured, what is interpretive, and what remains open.

@@ -531,6 +531,13 @@ This is the point at which a book on rewiring should end: not with a technique, 
 | `paper/FieldAxioms.lean` is an axiom registry; results depending on it are not world-proofs. | `derived-under-assumptions` | `paper/FieldAxioms.lean` |
 | The formal proof surface remains incomplete; claims of total verification would be inaccurate. | `interpretive` | `BRECVEMAVariational.lean`; `DyadicField.lean`; `SomaField.lean`; `SomaNetwork.lean` |
 
+## The ledger against the model {.unnumbered}
+
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.PsychiatryASD`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
+
+::: {.model-ledger ledger="TTheory.Books.PsychiatryASD.ledger"}
+:::
+
 # [T]-Theory Cheatsheet
 
 This volume's shorthand is simple: think in response dynamics, not moral failure. A state may be unreachable, a transition costly, a synchrony band narrow, a body out of register with a story, or an environment badly tuned to a person's field. Those formulations are models and hypotheses, not diagnoses or treatment instructions. Use them only to increase respect, precision, consent, and testability.

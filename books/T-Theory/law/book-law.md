@@ -572,6 +572,13 @@ The next legal task is not another slogan but a pilot study. Choose one right, o
 | Institutional substrate matters: rights require carriers, procedures, funding, and enforcement. | `interpretive` | Physical Substrate reading; this volume |
 | A legal propagator could be estimated as institutional impulse response. | `open-hypothesis` | USF reading; this volume |
 
+## The ledger against the model {.unnumbered}
+
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.Law`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
+
+::: {.model-ledger ledger="TTheory.Books.Law.ledger"}
+:::
+
 # [T]-Theory Cheatsheet
 
 For legal readers: [T]-Theory treats a system by asking how an impulse propagates through a structured field. In law, that means asking how norms, rights, judgments, regulations, and constitutional constraints reshape the paths available to people and institutions. The field language in this volume is interpretive unless labelled otherwise; it is a research vocabulary, not legal advice.

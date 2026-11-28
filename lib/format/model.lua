@@ -13,15 +13,21 @@
 --       one ledger, row by row: the labels, the model's state, the verdict
 --   ::: {.model-refuted modules="TTheory.P"} :::
 --       the refuted and inconsistent claims, each with its words
+--
+-- A state is a name (it may hold module names such as TTheory.P2.Record), so it is set as code: the
+-- programme-refs filter, which runs later, must not read "P2" in it as a citation.
 
-local data, by_name = nil, {}
+local data, by_name, missing = nil, {}, nil
 
 local function load(meta)
   local path = meta["model-data"] and pandoc.utils.stringify(meta["model-data"])
   if not path then return end
   local f = io.open(path, "r")
   if not f then
-    error("model.lua: no export at " .. path .. " (run: make -C sherlock export)")
+    -- A book builds without the model: the place shows what is missing, and the build says so.
+    missing = path
+    io.stderr:write("model.lua: no export at " .. path .. " (run: make -C sherlock export)\n")
+    return
   end
   data = pandoc.json.decode(f:read("a"), false)
   f:close()
@@ -29,7 +35,9 @@ local function load(meta)
 end
 
 local function need()
-  if not data then error("model.lua: a model div needs the metadata field model-data") end
+  if not data and not missing then
+    error("model.lua: a model div needs the metadata field model-data")
+  end
 end
 
 local function inlines(text)
@@ -90,9 +98,10 @@ local function cells(values)
   return row
 end
 
-local function table_of(headers, rows)
-  local aligns, widths = {}, {}
-  for i = 1, #headers do aligns[i] = pandoc.AlignDefault; widths[i] = 0 end
+-- Relative widths, so a cell wraps (code breaks at . - : by breakable-tokens.lua) inside the page.
+local function table_of(headers, rows, widths)
+  local aligns = {}
+  for i = 1, #headers do aligns[i] = pandoc.AlignDefault end
   return pandoc.utils.from_simple_table(pandoc.SimpleTable({}, aligns, widths, cells(headers), rows))
 end
 
@@ -114,7 +123,8 @@ local function labels(div)
   rows[#rows + 1] = cells { "**All**", int(n), int(sum[1]), int(sum[2]), int(sum[3]), int(sum[4]),
                             int(sum[5]) }
   return pandoc.Blocks { table_of({ "Document", "Rows", "Agree", "Understated", "Unrecorded",
-                                    "Unbacked", "Contradicted" }, rows) }
+                                    "Unbacked", "Contradicted" }, rows,
+                                  { 0.22, 0.09, 0.09, 0.14, 0.14, 0.13, 0.15 }) }
 end
 
 local function ledger(div)
@@ -125,10 +135,11 @@ local function ledger(div)
       local rows = {}
       for _, r in ipairs(l.rows) do
         local c = by_name[r.claim] or {}
-        rows[#rows + 1] = cells { "`" .. r.id .. "`", table.concat(r.labels, ", "), c.state or "?",
-                                  r.verdict }
+        rows[#rows + 1] = cells { "`" .. r.id .. "`", table.concat(r.labels, ", "),
+                                  "`" .. (c.state or "?") .. "`", r.verdict }
       end
-      return pandoc.Blocks { table_of({ "Row", "Labelled", "The model", "Verdict" }, rows) }
+      return pandoc.Blocks { table_of({ "Row", "Labelled", "The model", "Verdict" }, rows,
+                                      { 0.25, 0.25, 0.33, 0.15 }) }
     end
   end
   error("model.lua: no ledger " .. tostring(name) .. " in the export")
@@ -141,12 +152,17 @@ local function refuted(div)
     if wanted(c, ps) and c.k >= 4 then
       local line = pandoc.Inlines { pandoc.Code(c.id), pandoc.Str(":"), pandoc.Space() }
       line:extend(inlines(c.text))
-      line:extend { pandoc.Space(), pandoc.Str("("), pandoc.Emph(inlines(c.state)), pandoc.Str(")") }
+      line:extend { pandoc.Space(), pandoc.Str("("), pandoc.Code(c.state), pandoc.Str(")") }
       items[#items + 1] = { pandoc.Plain(line) }
     end
   end
   if #items == 0 then return pandoc.Blocks { pandoc.Para(inlines("None.")) } end
   return pandoc.Blocks { pandoc.BulletList(items) }
+end
+
+local function absent()
+  return pandoc.Blocks { pandoc.Para { pandoc.Emph { pandoc.Str("The model's export was not built for this "
+    .. "copy (make -C sherlock export).") } } }
 end
 
 local RENDER = { ["model-totals"] = totals, ["model-labels"] = labels, ["model-ledger"] = ledger,
@@ -156,7 +172,11 @@ return {
   { Meta = function(meta) load(meta) end },
   { Div = function(div)
       for cls, f in pairs(RENDER) do
-        if div.classes:includes(cls) then return f(div) end
+        if div.classes:includes(cls) then
+          need()
+          if missing then return absent() end
+          return f(div)
+        end
       end
     end },
 }

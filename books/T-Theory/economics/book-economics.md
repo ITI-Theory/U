@@ -558,6 +558,13 @@ If the programme succeeds, it will not be because it declared economics to be ph
 | Empirical validation should use controlled games, agent-based tests, and market/institutional datasets with negative controls. | `open-hypothesis` | This volume |
 | Stability, efficiency, justice, and legitimacy remain distinct evaluative criteria. | `interpretive` | This volume |
 
+## The ledger against the model {.unnumbered}
+
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.Economics`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
+
+::: {.model-ledger ledger="TTheory.Books.Economics.ledger"}
+:::
+
 # [T]-Theory Cheatsheet
 
 [T]-Theory names a programme in which field dynamics, energy landscapes, propagators, and typed formal proofs are used to model emotional, social, and physical systems under explicit evidence labels. For economics, the safe cheat sheet is: exact potential games can be written as energy landscapes; general games cannot be assumed to do so; markets may show critical-like dynamics only when measured variables support that model; behavioural and institutional effects can be read as landscape deformations when this adds testable content; no market or policy recommendation follows from the formalism alone.

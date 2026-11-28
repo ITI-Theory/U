@@ -61,7 +61,7 @@ help:
 	$(info   readings    sentences read as OpenCyc facts through NextKB's FrameNet translations, checked (bld/sherlock/readings.md; ISS-088))
 	$(info   skyline     OpenCyc's facts per microtheory for the city's horizon (bld/sherlock/skyline.json; after lean-gen, seconds))
 	$(info   export      the [T]-Theory model as JSON: every claim's state, every ledger's verdicts (bld/usc/model.json; ISS-136))
-	$(info   verification the verification report from the export (bld/usc/verification.md and .html; ISS-141))
+	$(info   verification the verification report from the export (docs/VERIFICATION.md, bld/usc/verification.html; ISS-141))
 	$(info   all         fetch lean-gen rules-gen lean affidavits)
 	@:
 
@@ -205,10 +205,11 @@ usc:
 export:
 	cd .. && LEAN_NUM_THREADS=2 lake env lean TTheory/Export.lean
 
-# The verification report (ISS-141): laid out from the export by lib/format/model.lua, nothing typed.
+# The verification report (ISS-141): laid out from the export by lib/format/model.lua, nothing typed;
+# docs/VERIFICATION.md is the published copy (README's panel links to it).
 verification: export
 	cd .. && pandoc sherlock/report/verification.md --lua-filter=lib/format/model.lua -t gfm -s \
-	  -o bld/usc/verification.md
+	  --template=sherlock/report/gfm.template --shift-heading-level-by=1 -o docs/VERIFICATION.md
 	cd .. && pandoc sherlock/report/verification.md --lua-filter=lib/format/model.lua -s \
 	  -o bld/usc/verification.html
 
