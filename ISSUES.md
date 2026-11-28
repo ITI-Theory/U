@@ -7655,6 +7655,17 @@ and their verdicts change: that is the witness.
       the trace split and its norms (chapter 13, P24), 7/11 and 3/11 (chapter 14, P21, P22): kernel-checked
       arithmetic, labelled derived. (4) Unrecorded: 22 textbook measurements labelled empirical-result, rightly; the
       model holds no measurements (ISS-141's data modules would record them as cited).
+- [ ] (28 Nov, found by the Lean model, TTheory/Atlas.lean: the label check) The Field Atlas (Part2/book/field-atlas):
+      151 labelled sentences, less 5 (the city of code's ring legends and sentences about the labels), are 146 claims:
+      104 agree, 4 understated, 32 unrecorded, 5 unbacked, 1 contradicted. (1) Contradicted: sector IV, "the Universal
+      Somatic Field paper provides the catalogue" (derived): P11's catalogue order is refuted (ISS-130 P11). (2) Unbacked:
+      the synthesis table's string, membrane and cosmology rows (derived; textbook physics: sourced); sector III's
+      Engineered Agent Network and its projection rule (derived; a modelling choice: interpretive). (3) Understated: the
+      trace statement and the 7 + 3 + 1 arithmetic (theory 4), the LocalGR-gated comparison and the 7/11, 3/11 numbers
+      (synthesis, sector V): kernel-checked arithmetic. (4) Unrecorded: 32, the plates' `sourced` anatomy and the
+      explorer's `simulated` moving parts (the avalanche rule, the 49-cell network, the landscape, the dyad, the path of
+      a thought): they are USM's, so their witnesses are USM's views (ISS-127, the visualisation contract), and the
+      Atlas model is that contract's first draft.
 
 ## ISS-131: Writing up USC: what it did, how it works, how to use it — IN-PROGRESS
 {{Tags area.sherlock, area.papers, area.books}}
@@ -8659,6 +8670,11 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
 - [x] (28 Nov 16:30) The course: TTheory/Course.lean, the textbook's 77 labelled claims (sentences and summary-table
       rows, extracted; a mention of a label is not a claim), chained to the chapters or open, with #labels; the dyadic
       row in TTheory/Course/Dyadic.lean, apart. TTheory imports it; the census unchanged. Next: the Field Atlas.
+- [x] (28 Nov 16:50) The Field Atlas: TTheory/Atlas.lean, its 146 labelled claims (plates and prose), the theory's
+      chained, the plates' open until USM witnesses them (ISS-127). Every publication is now in the model: the papers
+      (P1-P26, SH1), the books (Gateway, Physics, the specialist volumes, Philosophy, Background), the course and the
+      Atlas. Next: the documents from the model (ISS-136's export, the verification report, the README panel, the
+      books' model column), then the chat prototype (ISS-126) and the core.
 - [x] Step 2, the scale: the whole NextKB taxonomy (103,321 genls; 333,488 isa; 26,154 disjointWith) generated in the
       A + C form, measured (build time, memory, coercion search); then P1 against it. disjointWith and individuals
       with several types still to design.

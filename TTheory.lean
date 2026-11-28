@@ -50,6 +50,7 @@ import TTheory.Books.SocialScience
 import TTheory.Books.Philosophy
 import TTheory.Books.Background
 import TTheory.Course
+import TTheory.Atlas
 
 /-!
 # [T]-Theory
@@ -157,4 +158,6 @@ Each book's counts are its `#labels` line, not copied here.
 
 **The course.** `TTheory.Course`: the textbook's labelled claims, chapter by chapter (the dyadic
 coupling in `.Dyadic`, apart: DyadicField).
+`TTheory.Atlas`: the Field Atlas's labelled claims; its plates' rows wait for the Soma Machine's
+views (the visualisation contract).
 -/
