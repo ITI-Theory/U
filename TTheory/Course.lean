@@ -291,6 +291,14 @@ def c39 : Claim where
   text := "Emotional states are valleys of an eight-mode landscape with measurable ridges"
   statement := row39
 
+def c40 : Claim where
+  id := "Course.human-40"
+  text := "QUANT-EXP-1: annealing reaches the Awe valley; the cold classical run does not"
+  statement := Books.cReachability.statement
+
+instance [h : Witness Books.cReachability] : Witness c40 := .of h.proof
+instance [r : Refutation Books.cReachability] : Refutation c40 := .of r.disproof
+
 opaque row42 : Prop
 
 def c42 : Claim where
@@ -574,6 +582,15 @@ def c79 : Claim where
       `open-hypothesis`."
   statement := row79
 
+def c88 : Claim where
+  id := "Course.evidence-88"
+  text := "In the eight-mode model, cold classical dynamics stays trapped; quantum annealing \
+      reaches the target basin in the tested cases"
+  statement := Books.cReachability.statement
+
+instance [h : Witness Books.cReachability] : Witness c88 := .of h.proof
+instance [r : Refutation Books.cReachability] : Refutation c88 := .of r.disproof
+
 opaque row89 : Prop
 
 def c89 : Claim where
@@ -595,6 +612,15 @@ def c91 : Claim where
   text := "The grammar claims a shared *form* of description, not a shared *substance*: \
       `interpretive` as an organising idea, and testable only row by row."
   statement := row91
+
+def c92 : Claim where
+  id := "Course.evidence-92"
+  text := "QUANT-EXP-1 is a `simulated` result about a model; its biological reading is an \
+      `open-hypothesis` and it makes no clinical claim."
+  statement := Books.cReachability.statement
+
+instance [h : Witness Books.cReachability] : Witness c92 := .of h.proof
+instance [r : Refutation Books.cReachability] : Refutation c92 := .of r.disproof
 
 opaque row97 : Prop
 
@@ -641,7 +667,7 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], c37),
    ([derivedUnderAssumptions], c38),
    ([openHypothesis], c39),
-   ([simulated], Books.cReachability),
+   ([simulated], c40),
    ([empiricalResult], c42),
    ([openHypothesis], c44),
    ([interpretive], c45),
@@ -677,11 +703,11 @@ def ledger : List (List Label × Claim) :=
    ([openHypothesis], c76),
    ([openHypothesis], c77),
    ([derivedUnderAssumptions, openHypothesis], c79),
-   ([simulated], Books.cReachability),
+   ([simulated], c88),
    ([interpretive], c89),
    ([openHypothesis], c90),
    ([interpretive], c91),
-   ([simulated, openHypothesis], Books.cReachability),
+   ([simulated, openHypothesis], c92),
    ([empiricalResult], c97)]
 
 #labels ledger

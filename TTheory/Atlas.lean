@@ -497,12 +497,32 @@ def c62 : Claim where
       paper's reading of Russell's theory of types `interpretive`."
   statement := row62
 
+def c63 : Claim where
+  id := "Atlas.emotion-and-thought-63"
+  text := "The threshold itself is the one formal fact here: Lean checks that every amplitude is \
+      either below the model's threshold or at or above it (`consciousness_dichotomy`), an order \
+      fact about real numbers and nothing more `kernel-verified`."
+  statement := Books.cThreshold.statement
+
+instance [h : Witness Books.cThreshold] : Witness c63 := .of h.proof
+instance [r : Refutation Books.cThreshold] : Refutation c63 := .of r.disproof
+
 opaque row64 : Prop
 
 def c64 : Claim where
   id := "Atlas.emotion-and-thought-64"
   text := "That crossing it is becoming conscious is the hypothesis `open-hypothesis`."
   statement := row64
+
+def c65 : Claim where
+  id := "Atlas.emotion-and-thought-65"
+  text := "::: {.plate id=\"thought\"} Emotion and thought as types of one field: swells of the \
+      sub-threshold sea rise through the threshold plane into emotions, and the strongest on to \
+      thoughts at the cortex level (`interpretive`; the threshold order fact is `kernel-verified`)."
+  statement := Books.cThreshold.statement
+
+instance [h : Witness Books.cThreshold] : Witness c65 := .of h.proof
+instance [r : Refutation Books.cThreshold] : Refutation c65 := .of r.disproof
 
 opaque row66 : Prop
 
@@ -1147,6 +1167,15 @@ def c142 : Claim where
   text := "A picture of the scale, not a survey map (`interpretive`)."
   statement := row142
 
+def c143 : Claim where
+  id := "Atlas.open-questions-143"
+  text := "**`simulated` Independent replication of QUANT-EXP-1.** The present result is an exact \
+      8-qubit statevector simulation of an annealing-style reachability problem."
+  statement := Books.cStatevector.statement
+
+instance [h : Witness Books.cStatevector] : Witness c143 := .of h.proof
+instance [r : Refutation Books.cStatevector] : Refutation c143 := .of r.disproof
+
 opaque row144 : Prop
 
 def c144 : Claim where
@@ -1188,6 +1217,15 @@ def c148 : Claim where
   text := "**`open-hypothesis` The eightfold mode structure.** The eight named modes are a useful \
       model grammar, not a proven taxonomy of affective state."
   statement := row148
+
+def c149 : Claim where
+  id := "Atlas.open-questions-149"
+  text := "**`kernel-verified`/`derived-under-assumptions` Proof-surface closure.** Lean 4 checks \
+      formal statements under definitions and axioms."
+  statement := Books.cLean.statement
+
+instance [h : Witness Books.cLean] : Witness c149 := .of h.proof
+instance [r : Refutation Books.cLean] : Refutation c149 := .of r.disproof
 
 opaque row150 : Prop
 
@@ -1266,9 +1304,9 @@ def ledger : List (List Label × Claim) :=
    ([sourced], c60),
    ([openHypothesis], c61),
    ([interpretive], c62),
-   ([kernelVerified], Books.cThreshold),
+   ([kernelVerified], c63),
    ([openHypothesis], c64),
-   ([interpretive, kernelVerified], Books.cThreshold),
+   ([interpretive, kernelVerified], c65),
    ([interpretive], c66),
    ([interpretive], c67),
    ([interpretive], c68),
@@ -1346,13 +1384,13 @@ def ledger : List (List Label × Claim) :=
    ([derivedUnderAssumptions], c140),
    ([openHypothesis], c141),
    ([interpretive], c142),
-   ([simulated], Books.cStatevector),
+   ([simulated], c143),
    ([openHypothesis], c144),
    ([openHypothesis], c145),
    ([openHypothesis], c146),
    ([openHypothesis], c147),
    ([openHypothesis], c148),
-   ([kernelVerified, derivedUnderAssumptions], Books.cLean),
+   ([kernelVerified, derivedUnderAssumptions], c149),
    ([openHypothesis], c150),
    ([openHypothesis], c151)]
 
