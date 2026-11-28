@@ -7218,6 +7218,42 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
 - [ ] The dual clock (21 Nov): the level's true period beside a visual tempo an eye can follow, one
       waveform shape per level, the live trace in the HUD.
 
+- [ ] (author, 28 Nov 14:3x: "run usc on usm to make sure that it doesnt just "fit" usf, but the right
+      concepts in USF/T-T are actually visualized in the USM ... where do we specify this?") The visualisation
+      contract. Where: in Lean, on the concepts of the [T]-Theory core (ISS-141's layer after the books: one dial,
+      one W8, one field equation), not in the .md. Default: every core concept is to be visualised, with explicit
+      opt-outs ("not visualised, because ..."), so a new concept is missing until shown. USM's model (Usm/Basic)
+      supplies witnesses: a view that shows a concept, its declared visual grammar expressing it (the grammar check,
+      13 model terms), a test or screenshot behind it. USC on USM, like #labels: shown; missing (a concept, no view);
+      wrong (a view the model contradicts: a threshold that never fires, a plate claiming more than the model);
+      unbacked (USM shows what USF does not have). The documents: the `{{Visualize ...}}` tags are the figure-level
+      contract already (each declares what a figure shows, with expect_ checks); they gain a pointer to a USM view,
+      checked against the core, rendered as a deep link in HTML and the online PDF, a printed reference ("USM: Scale
+      dial > Organism") plus the link in print; local PDFs link to stable published URLs. Build it with the core;
+      meanwhile the books' visual concepts (the Atlas first) are noted as they are modelled.
+- [ ] (author, 28 Nov 15:xx: "philosopy <-> USM ... dreams, thoughts, emotions in UI ... be bold here pls")
+      Philosophy made visible, each a row of the visualisation contract with its label; for the USM phase:
+      (1) the threshold as a sea surface (consciousness_dichotomy): modes below move other currents unseen,
+          a crossing breaks into light; the line is hard, the experience above it varies;
+      (2) dream mode: temperature up, coupling loosened, the surface porous; attractors rise and blend
+          (the blend operator, awe = blend fear surprise); waking hardens it and keeps one or two
+          cross-domain matches (hypnopompic co-identification; INTERPRETIVE, marked as such);
+      (3) neutral monism as one state, two screens: physics grammar left, mind grammar right, both
+          declared over the 13 model terms so the app proves they read one state; drag the divider;
+      (4) the camera is the subject: fear narrows the field of view, awe widens it, grief desaturates,
+          the pre-verbal blurs focus; as the score's language mode falls the UI's labels melt into
+          texture (with an accessibility override);
+      (5) the self-model that never completes (no_complete_self_model): USM rendering USM, floor under
+          floor, never closing, the theorem behind the Droste zoom;
+      (6) memory as a wake (P10's retarded kernel): nothing ripples ahead of now; reconsolidation is
+          steering back through the wake;
+      (7) a hall of philosophers: a door each (Ockham the labels, Hume the kernel, Kant the scope line,
+          Russell the two screens, Godel and Cantor the regress), each with its claim's live state;
+      (8) epistemic light: every element's brightness from its computed state (kernel-verified solid,
+          derived tethered to its class, open a ghost, refuted cracked, inconsistent flickering); USM
+          reads the census, so it cannot overclaim;
+      (9) the book as an impulse (Ch. 19): reading inside USM, the text a source J(t), scrolling is time.
+
 ## ISS-128: Equations: every Pandoc equation matched to its Lean — OPEN
 {{Tags area.sherlock, area.proofs, area.papers}}
 {{Fields date.created=2026-11-27, date.start=, date.end=, epic=}}
@@ -7396,7 +7432,7 @@ and their verdicts change: that is the witness.
       twenty-scale catalogue puts Scale 14, Black Holes and Compact Objects (10^3-10^10 m), after Scale 13,
       Stellar (10^11 m): the only step where the length falls. Move it, or say why compact objects sit there.
 - [ ] (28 Nov, found by the Lean model, TTheory/P12.lean: CRITICAL) paper/proofs/SwarmPropagator.lean, the module
-      P12 cites for its cost comparison, has xiom greens_achieves_minimum_energy (G) (s) (E : SwarmState n -> R) :
+      P12 cites for its cost comparison, has `axiom greens_achieves_minimum_energy (G) (s) (E : SwarmState n -> R) :
       forall s', E (propagatorStep G s) <= E s': for every function E at once. That is false (one agent, G = 0,
       E(x) = x0, s' = -1 gives 0 <= -1), so the module proves False and everything that imports it proves anything.
       #status shows the claim inconsistent (the axiom's witness beside a counterexample proved without it). Fix: E
@@ -7404,8 +7440,8 @@ and their verdicts change: that is the witness.
 - [ ] (28 Nov, TTheory/P12.lean) P12 states the tunnelling gate as T = exp(-W) and cites QuantumSim.lean, whose
       wkbGate turns by wkbAmplitude W = exp(-8 sqrt(2W)/3) (its docstring says about exp(-W/2)): three gates.
       At W = 8: exp(-8) against exp(-32/3). One formula, in the paper, the docstring and the code.
-- [ ] (28 Nov, TTheory/P12.lean) UniversalSomaticField.lean has xiom sft_iso_modal_hott : True and
-      xiom sft_grounds_hoffman : True: vacuous, they assert nothing; the names suggest results that are not
+- [ ] (28 Nov, TTheory/P12.lean) UniversalSomaticField.lean has `axiom sft_iso_modal_hott : True and
+      `axiom sft_grounds_hoffman : True: vacuous, they assert nothing; the names suggest results that are not
       there. State them, or mark them as placeholders where they are cited.
 - [ ] (28 Nov, found by the Lean model, TTheory/P13.lean: refuted) The missing limbic layer (P13), Corollary
       (Classical Limit): "as beta -> infinity, the 2020 update converges pointwise to the 1982 sign update" and
@@ -7534,6 +7570,55 @@ and their verdicts change: that is the witness.
       be kernel-verified): the Hopfield energy (P2's recap = P1), the Lambda numbers (P21), Lambda constant with
       Omega_Lambda(z) changing (proved), the W8 decomposition and its 48.4% (P24). The volume includes nine
       papers and carries their 15 refutations.
+- [ ] (28 Nov, found by the Lean model, TTheory/Books/*.lean: the label check) The specialist volumes' ledgers
+      against the model; each book's #labels line (agree, understated, unrecorded, unbacked, contradicted):
+      formal mathematics 17 1 2 1 1 (rows 1-5 in .Scales: 4 agree, 1 understated); neuroscience 15 2 3 0 0;
+      computer science 14 2 2 6 1; economics 14 4 0 1 1; PPE 15 2 1 4 0; geophysics 13 0 1 6 0; law 21 1 2 0 0;
+      music and the arts 12 2 1 5 0; clinical psychology 19 2 0 1 0; complex systems 16 1 0 2 2; psychiatry
+      and autism 19 1 1 1 0; social science 17 2 0 0 1 (with .Dyadic); philosophy, Appendix A, 39 7 1 8 0
+      (with .Dyadic). Most disagreements have a few causes, each fixed once:
+      (1) Contradicted, one axiom: the global-optimality rows (formal mathematics 25, computer science 14,
+          economics 11, complex systems 15, social science 13) rest on SwarmPropagator's
+          greens_achieves_minimum_energy, which the model shows inconsistent (P12). The books are honest (they
+          say "axiomatic", "depends on assumptions"), but the assumption itself fails: one repair in
+          SwarmPropagator (the author's decision, above) clears all five. Complex systems 3 (the twenty-scale
+          catalogue) inherits P11's refuted order.
+      (2) Unbacked, FieldAxioms: the shared row "FieldAxioms.lean is an axiom registry" in seven books (law has it
+          as empirical-result, unrecorded), and philosophy rows 13, 16-19, 21, 22, which cite only FieldAxioms
+          names. One repair: make FieldAxioms compile (the Gateway box), and they check.
+      (3) Unbacked, the label: statements that are not derivations labelled derived-under-assumptions. Design and
+          policy (music and the arts 14, 16-18: "the MVP is non-medical", "the body grid is a design map";
+          computer science 19-21; PPE 7, 13); naming and scope (computer science 1, PPE 2); standard science
+          (geophysics 1, 3, 4, 5, 12: elastic Green's functions, moment tensors). Say interpretive for the first
+          two and sourced (with the source) for the third. Computer science 22, "Sherlock is built as a
+          neuro-symbolic compiler" (kernel-verified), is a fact about software, not a theorem: sourced. Sherlock's
+          own advert, caught by Sherlock.
+      (4) Unbacked, no Lean: philosophy 1, "affect can be modelled as a body-neural tensor field E_body (x)
+          E_neural", the programme's opening thesis: nothing in the chapters or paper/proofs models the tensor
+          product (the [T]-Theory core's first job, ISS-141). Also complex systems 2 (the master equation as a
+          reusable grammar) and music and the arts 2 (the 16-component state).
+      (5) Miscited names (philosophy, Appendix A): row 39's SomaField.Variational.brecvema_G2_decomposition and
+          .delta_W_dof are at the root (after `end SomaField.Variational`); rows 49 and 51's
+          Emotion.emotionLang_is_universal, .awe_involves_fear, .nostalgia_is_mixed are at the root (after
+          `end Emotion`). Fix the citations, or move the theorems into their namespaces. delta_W_dof's docstring,
+          "7 independent degrees of freedom (tracelessness removes 1 from 8)": the theorem shows only that
+          W8 - (6/5)I is traceless; traceless 8x8 matrices have 63 degrees of freedom (7 counts the diagonal).
+      (6) Namespace hygiene: DyadicField.lean declares everything at the root, J included, and SchwartzNuclear
+          (through OSforGFF) declares a root J too, so DyadicField cannot share an environment with
+          USF_OSAxioms or P14: its rows (philosophy 36-37, social science 5) are in standalone modules. Put
+          DyadicField in a namespace and they rejoin.
+      (7) Formal mathematics row 3, nineteen_scales_have_real_types, is `field_layer_real_type_count = 19 := rfl`
+          with the count defined as the literal 19: it proves nothing about the layers (the count is right; two
+          are checked here by rfl, the others are not decidable). Benchmark.lean, cited for the four-model
+          benchmark (computer science 8, psychiatry and autism 16), is noncomputable over the reals: Lean cannot
+          run it, so the simulation is the Python's, and the label simulated should cite that.
+      (8) Understated (could be kernel-verified), across the volumes: the Hopfield energy rows (clinical
+          psychology 3, complex systems 5, computer science 3, music and the arts 3, neuroscience 5-6, philosophy
+          8, PPE 3), the memory kernel as a causal convolution (clinical psychology 8, philosophy 15: P10's
+          retarded kernel), the Nash-Hopfield mapping for exact potential games and the Prisoner's Dilemma
+          (economics 1, 3, 4; PPE 11), the shared row "Lean checks formal statements, not their interpretation"
+          (interpretive, kernel-verified by P20). Philosophy 40, labelled open-hypothesis, is derived in the
+          model under the moduli-space axiom.
 
 ## ISS-131: Writing up USC: what it did, how it works, how to use it — IN-PROGRESS
 {{Tags area.sherlock, area.papers, area.books}}
@@ -7832,6 +7917,30 @@ use this as a concrete use case".
    universes, parked).
    - [ ] `usc.py graph` -> bld/sherlock/thoughts.dot (and .svg): the links model drawn, one product at a time.
    - [ ] The reference: the chronicle data as HTML pages (the same Lua as the books, HTML output).
+   - [ ] (author, 28 Nov 15:xx: "a markdown file (and or pdf) with a set of txt highlighted and in a split window
+     see the lean that goes with it ... or a picture of the lean with viz class diagrams ... visualizing USC ...
+     pipeline as well ... linking chat with thoughts") Text beside its Lean, from one export. Lean writes the
+     model once (bld/usc/model.json): every claim with its id, computed state, Lean declaration and range
+     (`findDeclarationRanges?`), the text span it models (paper or book file and line: the ledger row, the
+     `{{Visualize}}` or equation tag, ISS-128), its chain edges (which claims it rests on, its contexts), and,
+     after the chat prototype (ISS-126), the chat thread it came from. Every viewer reads that file; none
+     recomputes:
+     (a) Neovim (usc.nvim): in a book or paper, the lines a claim models are highlighted in its state's colour
+         (the epistemic light, ISS-127 (8)); the cursor on one opens its Lean in a split (lean.nvim's infoview
+         beside it), `gd` from the Lean back to the text, a third split for the chat it came from;
+     (b) VS Code (apps/vscode): the same, as decorations, a hover and "Lean to the side";
+     (c) HTML (the books' Lua, HTML output): text left, Lean right, as Lean's leanblueprint does for LaTeX
+         (statements linked to declarations, a dependency graph coloured by status); our states are the
+         census's, not blueprint's; the PDF carries links to it (ISS-127's deep links), not a live split;
+     (d) pictures, generated: the claim graph (DOT/Mermaid: nodes by state, edges the chains, assumption
+         classes as their own nodes, so an axiom's reach is visible: the SwarmPropagator's, FieldAxioms');
+         class diagrams of the Lean structures and classes (Claim, Witness, Refutation, EmotionLang, the
+         contexts) read from the environment; and USC's own pipeline (sources, fishing, claims, chains,
+         #status and #labels, census, reports) drawn from the lake modules and make targets (ISS-139).
+     In Neovim an image needs a terminal that shows them (WezTerm, Kitty; Windows Terminal's sixel, to try);
+     otherwise the SVG opens in the browser or the Soma Machine. The same export feeds the books' model column,
+     the verification report and the README panel (ISS-141's documents): one export, many viewers. When: with
+     those documents, after the books; the chat spans join it after the chat prototype.
 4. **Write: the steering window, in Neovim (the concrete case).** Today the author types to the coding agent in
    a VS Code window; spelling and logic slips go through as typed. In Neovim:
    - [ ] Compose in a buffer (usc-vim, `Me/chats/drafts/`), `spell` on (en_GB); `]s` and `z=` fix words.
@@ -8470,7 +8579,7 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
 - [x] (28 Nov 06:43) SH1 as a chapter: its counts (251 = 237+9+4+1 = 129+69+4+5+44; 42 in the table) and two
       examples (1 - tanh 1 < 0.24 via P6; Fin 21) checked; a contradiction contained (an inconsistent
       microtheory has no instance) and the percept/pole category error, both in the native form. 4 kv. SH1's
-      Method still describes OpenCyc as xiom ... : Holds mt phi facts with a Holds semantics file; the
+      Method still describes OpenCyc as `axiom ... : Holds mt phi facts with a Holds semantics file; the
       model is now native classes (this issue): its next revision should say so (and docs/SHERLOCK.md's
       "Where it is going").
 - [x] (28 Nov 06:53) P26 as a chapter, the last paper: the registry's keyframes (hundredths) and the renderer's
@@ -8490,15 +8599,25 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       label) and contradicted (the model refutes it). TTheory/Books/Common.lean: the rows the ledgers share,
       written once. TTheory/Books/Physics.lean: 13 agree, 5 understated, 1 unrecorded, 3 unbacked; with its
       nine papers 66 kv, 23 open, 15 refuted.
+- [x] (28 Nov 15:30) The specialist volumes: TTheory/Books/ FormalMathematics, Neuroscience, ComputerScience,
+      Economics, PPE (shares the economics rows), Geophysics, Law, MusicArts, ClinicalPsychology, ComplexSystems,
+      PsychiatryASD, SocialScience and Philosophy (Appendix A: every `File.lean::Name` cited is checked as
+      `Nonempty (type_of% @Name)`, a theorem by its statement, a definition by its existence), each with its
+      #labels line, imported by TTheory (the counts are the #labels lines, not copied). Three modules stand
+      apart, as the dials do: FormalMathematics.Scales (Physlib), Philosophy.Dyadic and SocialScience.Dyadic
+      (DyadicField's root J against SchwartzNuclear's). Claims fix: a context is a Prop-valued class only
+      (`[EmotionLang r]`, data, was read as an assumption); the census unchanged (131 kv, 41 open, 35 refuted, 2
+      inconsistent). The findings are ISS-130's specialist-volumes box. Next: the small books, then the course
+      and the Field Atlas.
 - [x] Step 2, the scale: the whole NextKB taxonomy (103,321 genls; 333,488 isa; 26,154 disjointWith) generated in the
       A + C form, measured (build time, memory, coercion search); then P1 against it. disjointWith and individuals
       with several types still to design.
       (28 Nov 05:08) The native build, measured: generation 17 s (681 microtheories, 434,072 facts, 9,394
       inherited, 38 genlMt links dropped for cycles). Phase 1 (201 fact parts, 2,000 facts each) built clean in about
-      2 h with two sequential loops (20-55 s a part). Phase 2 stalled on UniversalVocabularyMt, which xtends its
-      145 parts (about 290,000 fields): 54 CPU minutes at 2.7 GB without finishing. xtends copies every inherited
+      2 h with two sequential loops (20-55 s a part). Phase 2 stalled on UniversalVocabularyMt, which `extends its
+      145 parts (about 290,000 fields): 54 CPU minutes at 2.7 GB without finishing. `extends copies every inherited
       field, superlinearly: 10 parents of 500 fields 73 s; 20 of 500 a heartbeat timeout at 183 s. The generator now
-      writes genlMt links and parts as instance fields («genlMt P», «part j», ttribute [instance]): 20 of 500
+      writes genlMt links and parts as instance fields («genlMt P», «part j», `attribute [instance]): 20 of 500
       in 17 s, 145 parts in 10 s, and a fact resolves through the chain ([Child] : P.fact). Full rebuild started
       (one sequential loop, bld/all.log).
       (28 Nov 07:23) Measured: the vocabulary (35 modules) and all 201 fact parts rebuilt clean (05:08-07:20,

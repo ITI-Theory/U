@@ -71,17 +71,6 @@ def cTestimony : Claim where
     evidence."
   statement := testimony
 
-def cLean : Claim where
-  id := "Gateway.lean"
-  text := "Lean checks formal statements against definitions and axioms, not their intended \
-    worldly interpretation: the 'field equation at every scale' type-checks, and its reading, an \
-    actual field equation, is refuted (P20)."
-  statement := (∀ n, Nonempty (SomaField.Universal.FieldEquation n)) ∧
-    P20.cFieldEverywhere.denial
-
-instance [r : Refutation P20.cFieldEverywhere] : Witness cLean :=
-  .of ⟨SomaField.Universal.scale_invariance_inhabited, r.disproof⟩
-
 def cFractions : Claim where
   id := "Gateway.fractions"
   text := "The cosmological fractions 7/11 and 3/11 are model-derived comparisons under \

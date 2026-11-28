@@ -1,0 +1,188 @@
+/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
+import TTheory.Books.Common
+import TTheory.P4
+import TTheory.P12
+import TTheory.P16
+import TTheory.P17
+import TTheory.P19
+
+/-!
+# Complex systems · the fractal programme's volume
+
+A book restates the papers: each ledger row is chained to the chapter that carries it, to the
+programme's Lean as stated there (`type_of%`), or to the books' common claims; open rows are
+readings, hypotheses and sourced results the model does not record.
+
+Source: `books/T-Theory/complex-systems/book-complex-systems.md`. Includes: P11, P16, P19, P17, P1,
+P4.
+-/
+
+namespace TTheory.Books.ComplexSystems
+
+open TTheory TTheory.Label TTheory.Books
+
+opaque row1 : Prop
+
+def c1 : Claim where
+  id := "ComplexSystems.ledger-1"
+  text := "The scale-invariant propagator is this book's guiding G-ID, but physical invariance \
+      across all substrates is not established."
+  statement := row1
+
+opaque row2 : Prop
+
+def c2 : Claim where
+  id := "ComplexSystems.ledger-2"
+  text := "The master equation $(\\nabla^2+k^2)G=\\delta$ is a reusable response grammar across \
+      several model classes."
+  statement := row2
+
+def c3 : Claim where
+  id := "ComplexSystems.ledger-3"
+  text := "The twenty-scale catalogue is a pedagogical and formal scale architecture, not a \
+      measured taxonomy with settled scale count."
+  statement := P11.cCatalogue.statement
+
+instance [h : Witness P11.cCatalogue] : Witness c3 := .of h.proof
+instance [r : Refutation P11.cCatalogue] : Refutation c3 := .of r.disproof
+
+opaque row4 : Prop
+
+def c4 : Claim where
+  id := "ComplexSystems.ledger-4"
+  text := "Scale-invariance derived from compactification is not established for empirical \
+      complex systems."
+  statement := row4
+
+def c5 : Claim where
+  id := "ComplexSystems.ledger-5"
+  text := "Hopfield energy provides a finite attractor-landscape model for affective dynamics."
+  statement := P2.cRecap.statement
+
+instance [h : Witness P2.cRecap] : Witness c5 := .of h.proof
+instance [r : Refutation P2.cRecap] : Refutation c5 := .of r.disproof
+
+opaque row9 : Prop
+
+def c9 : Claim where
+  id := "ComplexSystems.ledger-9"
+  text := "Consciousness or collective transition as a calibrated phase transition remains a \
+      testable proposal."
+  statement := row9
+
+opaque row12 : Prop
+
+def c12 : Claim where
+  id := "ComplexSystems.ledger-12"
+  text := "Geographic landscape as boundary condition is a productive modelling proposal."
+  statement := row12
+
+opaque row13 : Prop
+
+def c13 : Claim where
+  id := "ComplexSystems.ledger-13"
+  text := "Dialect spread, parakeet dynamics, and lake acoustics are candidate \
+      co-identifications, not demonstrated ontological identity."
+  statement := row13
+
+def c14 : Claim where
+  id := "ComplexSystems.ledger-14"
+  text := "The swarm propagator's $O(N^2)$ arithmetic comparison holds under its encoded cost \
+      assumptions."
+  statement := type_of% @SomaField.SwarmPropagator.propagator_beats_classical
+
+instance : Witness c14 := .of @SomaField.SwarmPropagator.propagator_beats_classical
+
+def c15 : Claim where
+  id := "ComplexSystems.ledger-15"
+  text := "Global optimality of the Green response in swarm coordination depends on assumptions \
+      beyond the arithmetic comparison."
+  statement := P12.cSwarmAxiom.statement
+
+instance [h : Witness P12.cSwarmAxiom] : Witness c15 := .of h.proof
+instance [r : Refutation P12.cSwarmAxiom] : Refutation c15 := .of r.disproof
+
+opaque row16 : Prop
+
+def c16 : Claim where
+  id := "ComplexSystems.ledger-16"
+  text := "Gestalt principles can be read as basin and coupling phenomena in a field model."
+  statement := row16
+
+def c17 : Claim where
+  id := "ComplexSystems.ledger-17"
+  text := "Topological-obstruction language requires an explicit state space and invariant before \
+      it becomes more than analogy."
+  statement := P17.cImpasse.statement
+
+instance [h : Witness P17.cImpasse] : Witness c17 := .of h.proof
+instance [r : Refutation P17.cImpasse] : Refutation c17 := .of r.disproof
+
+opaque row18 : Prop
+
+def c18 : Claim where
+  id := "ComplexSystems.ledger-18"
+  text := "Power-law observations alone do not establish criticality or USF scale invariance."
+  statement := row18
+
+opaque row19 : Prop
+
+def c19 : Claim where
+  id := "ComplexSystems.ledger-19"
+  text := "A strong RG claim requires explicit variables, coarse-graining maps, beta functions or \
+      learned transformations, and held-out prediction."
+  statement := row19
+
+opaque row20 : Prop
+
+def c20 : Claim where
+  id := "ComplexSystems.ledger-20"
+  text := "Mathematical co-identification authorises theorem transfer only when type signature, \
+      boundary conditions, symmetries, and assumptions match."
+  statement := row20
+
+opaque row21 : Prop
+
+def c21 : Claim where
+  id := "ComplexSystems.ledger-21"
+  text := "The programme's strongest near-term tests are within-domain predictions before \
+      cross-scale ontological claims."
+  statement := row21
+
+/-- The ledger, row by row, with the book's labels. -/
+def ledger : List (List Label × Claim) :=
+  [([openHypothesis], c1),
+   ([derivedUnderAssumptions], c2),
+   ([derivedUnderAssumptions], c3),
+   ([openHypothesis], c4),
+   ([derivedUnderAssumptions], c5),
+   ([kernelVerified], cLean),
+   ([derivedUnderAssumptions], cRegistry),
+   ([kernelVerified], cThreshold),
+   ([openHypothesis], c9),
+   ([simulated], cStatevector),
+   ([simulated], cReachability),
+   ([interpretive], c12),
+   ([openHypothesis], c13),
+   ([kernelVerified], c14),
+   ([derivedUnderAssumptions], c15),
+   ([interpretive], c16),
+   ([openHypothesis], c17),
+   ([interpretive], c18),
+   ([openHypothesis], c19),
+   ([interpretive], c20),
+   ([openHypothesis], c21)]
+
+#labels ledger
+
+/-- The book's claims: its ledger, and the included papers'. -/
+def claims : List Claim :=
+  ledger.map (·.2) ++ P11.claims ++ P16.claims ++ P19.claims ++ P17.claims ++ P1.claims ++ P4.claims
+
+#status claims
+
+end TTheory.Books.ComplexSystems

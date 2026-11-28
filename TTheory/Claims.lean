@@ -82,15 +82,17 @@ private partial def contextsIn (stmt : Expr) : MetaM (List Name) :=
     let mut out : List Name := []
     for x in xs do
       let d ← x.fvarId!.getDecl
-      if d.binderInfo.isInstImplicit then
+      if d.binderInfo.isInstImplicit && (← isProp d.type) then
         if let some n := (← whnfR d.type).getAppFn.constName? then
           if n != `Fact then out := out ++ [n]
     match (← whnf body).getAppFnArgs with
     | (``And, #[a, b]) => return (out ++ (← contextsIn a) ++ (← contextsIn b)).eraseDups
     | _ => return out
 
-/-- The microtheories a claim's statement quantifies over: its instance-implicit binders' classes,
-    through conjunctions. `Fact` is not one: it is a hypothesis (`0 < k`) passed as an instance. -/
+/-- The microtheories a claim's statement quantifies over: its instance-implicit binders' classes
+    of assumptions (`Prop`-valued), through conjunctions. `Fact` is not one: it is a hypothesis
+    (`0 < k`) passed as an instance; nor is a class of data (`[EmotionLang r]`, every interpreter):
+    a statement over every instance of it is universal, not assumed. -/
 private def contextOf (c : Expr) : MetaM (List Name) := do
   contextsIn (← whnf (mkApp (mkConst ``TTheory.Claim.statement) c))
 

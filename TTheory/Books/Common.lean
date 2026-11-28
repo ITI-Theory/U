@@ -49,7 +49,8 @@ instance [h : Witness P11.cEleven] : Witness cIsomorphism := .of h.proof
 
 def cThreshold : Claim where
   id := "Books.threshold"
-  text := "consciousness_dichotomy: the consciousness threshold theorem is formal arithmetic over a \
+  text := "consciousness_dichotomy: the consciousness threshold theorem is formal arithmetic over \
+      a \
     defined predicate, an order split around √2 (P20)."
   statement := P20.cConsciousness.statement
 
@@ -77,5 +78,16 @@ def cReachability : Claim where
 
 instance [h : Witness P2.cColdRun] [g : Witness P2.cShift] : Witness cReachability :=
   .of ⟨h.proof, g.proof⟩
+
+def cLean : Claim where
+  id := "Books.lean"
+  text := "Lean checks formal statements against definitions and axioms, not their intended \
+    worldly interpretation: the 'field equation at every scale' type-checks, and its reading, an \
+    actual field equation, is refuted (P20)."
+  statement := (∀ n, Nonempty (SomaField.Universal.FieldEquation n)) ∧
+    P20.cFieldEverywhere.denial
+
+instance [r : Refutation P20.cFieldEverywhere] : Witness cLean :=
+  .of ⟨SomaField.Universal.scale_invariance_inhabited, r.disproof⟩
 
 end TTheory.Books

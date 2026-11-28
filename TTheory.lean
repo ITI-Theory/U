@@ -35,6 +35,19 @@ import TTheory.Labels
 import TTheory.Books.Common
 import TTheory.Books.Gateway
 import TTheory.Books.Physics
+import TTheory.Books.FormalMathematics
+import TTheory.Books.Neuroscience
+import TTheory.Books.ComputerScience
+import TTheory.Books.Economics
+import TTheory.Books.PPE
+import TTheory.Books.Geophysics
+import TTheory.Books.Law
+import TTheory.Books.MusicArts
+import TTheory.Books.ClinicalPsychology
+import TTheory.Books.ComplexSystems
+import TTheory.Books.PsychiatryASD
+import TTheory.Books.SocialScience
+import TTheory.Books.Philosophy
 
 /-!
 # [T]-Theory
@@ -119,7 +132,21 @@ line: `lake env lean TTheory/Census.lean`.
 the book's own evidence labels against the computed states (`TTheory.Labels`).
 
 * `TTheory.Books.Common`: the rows the books' ledgers share, written once.
-* `TTheory.Books.Gateway`: The Green Propagator: 15 of 20 labels agree, 3 understated, 1 unrecorded,
-  1 unbacked (FieldAxioms.lean, which does not compile); P11 included whole.
-* `TTheory.Books.Physics`: 13 of 22 agree, 5 understated, 1 unrecorded, 3 unbacked; nine papers.
+* `TTheory.Books.Gateway`: The Green Propagator, the gateway volume; P11 included whole.
+* `TTheory.Books.Physics`: physics; nine papers.
+* `TTheory.Books.FormalMathematics`: formal mathematics (rows 1-5 in `.Scales`, apart: Physlib).
+* `TTheory.Books.Neuroscience`: neuroscience.
+* `TTheory.Books.ComputerScience`: computer science.
+* `TTheory.Books.Economics`: economics.
+* `TTheory.Books.PPE`: philosophy, politics and economics (shares the economics rows).
+* `TTheory.Books.Geophysics`: geophysics.
+* `TTheory.Books.Law`: law.
+* `TTheory.Books.MusicArts`: music and the arts.
+* `TTheory.Books.ClinicalPsychology`: clinical psychology.
+* `TTheory.Books.ComplexSystems`: complex systems.
+* `TTheory.Books.PsychiatryASD`: psychiatry and autism.
+* `TTheory.Books.SocialScience`: social science (row 5 in `.Dyadic`, apart: DyadicField).
+* `TTheory.Books.Philosophy`: philosophy, Appendix A (rows 36-37 in `.Dyadic`, apart: DyadicField).
+
+Each book's counts are its `#labels` line, not copied here.
 -/

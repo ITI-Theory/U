@@ -1,0 +1,190 @@
+/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
+import TTheory.Books.Common
+import TTheory.P4
+import TTheory.P16
+
+/-!
+# Geophysics · the fractal programme's volume
+
+A book restates the papers: each ledger row is chained to the chapter that carries it, to the
+programme's Lean as stated there (`type_of%`), or to the books' common claims; open rows are
+readings, hypotheses and sourced results the model does not record.
+
+Source: `books/T-Theory/geophysics/book-geophysics.md`. Includes: P16, P11, P1, P4, P20.
+-/
+
+namespace TTheory.Books.Geophysics
+
+open TTheory TTheory.Label TTheory.Books
+
+opaque row1 : Prop
+
+def c1 : Claim where
+  id := "Geophysics.ledger-1"
+  text := "Seismic observations can be represented using elastic Green's functions that map \
+      source perturbations to receiver response."
+  statement := row1
+
+opaque row2 : Prop
+
+def c2 : Claim where
+  id := "Geophysics.ledger-2"
+  text := "The scalar Helmholtz equation is a pedagogical special case, not a complete model of \
+      heterogeneous elastic crust."
+  statement := row2
+
+opaque row3 : Prop
+
+def c3 : Claim where
+  id := "Geophysics.ledger-3"
+  text := "The [T]-Theory seismic propagator mapping is strongest at equation level and does not \
+      imply biological identity."
+  statement := row3
+
+opaque row4 : Prop
+
+def c4 : Claim where
+  id := "Geophysics.ledger-4"
+  text := "Moment-tensor waveform modelling is a native example of source convolved with Green's \
+      functions."
+  statement := row4
+
+opaque row5 : Prop
+
+def c5 : Claim where
+  id := "Geophysics.ledger-5"
+  text := "Attenuation, anisotropy, scattering, and boundary conditions must be included before \
+      geological claims are operational."
+  statement := row5
+
+opaque row6 : Prop
+
+def c6 : Claim where
+  id := "Geophysics.ledger-6"
+  text := "Gutenberg-Richter statistics constrain any tectonic criticality model."
+  statement := row6
+
+opaque row7 : Prop
+
+def c7 : Claim where
+  id := "Geophysics.ledger-7"
+  text := "The programme has not yet supplied a full derivation of $b\\approx1$ from a specified \
+      geological universality class."
+  statement := row7
+
+opaque row8 : Prop
+
+def c8 : Claim where
+  id := "Geophysics.ledger-8"
+  text := "Omori-Utsu aftershock decay must be derived or modelled explicitly rather than named \
+      as a solved result."
+  statement := row8
+
+opaque row9 : Prop
+
+def c9 : Claim where
+  id := "Geophysics.ledger-9"
+  text := "Rate-and-state friction is the required translation layer for fault memory and \
+      nucleation claims."
+  statement := row9
+
+opaque row10 : Prop
+
+def c10 : Claim where
+  id := "Geophysics.ledger-10"
+  text := "Geological WKB nucleation should be read as an effective rare-transition proposal, not \
+      literal quantum tunnelling."
+  statement := row10
+
+opaque row11 : Prop
+
+def c11 : Claim where
+  id := "Geophysics.ledger-11"
+  text := "$\\hbar_{\\text{geo}}$ is an effective action/noise scale requiring operational \
+      estimation."
+  statement := row11
+
+opaque row12 : Prop
+
+def c12 : Claim where
+  id := "Geophysics.ledger-12"
+  text := "Fault-zone memory can be modelled through evolving friction, damage, roughness, \
+      permeability, mineralogy, and stress variables."
+  statement := row12
+
+opaque row13 : Prop
+
+def c13 : Claim where
+  id := "Geophysics.ledger-13"
+  text := "\"Strata as memory\" is a useful geological analogy when preservation and erasure \
+      mechanisms are specified."
+  statement := row13
+
+opaque row14 : Prop
+
+def c14 : Claim where
+  id := "Geophysics.ledger-14"
+  text := "Pre-seismic electromagnetic anomaly claims require prospective blinded controls and \
+      are not present evidence for the programme."
+  statement := row14
+
+opaque row15 : Prop
+
+def c15 : Claim where
+  id := "Geophysics.ledger-15"
+  text := "Aftershock spatial kernels should be anisotropic and fault-aware; the scalar Yukawa \
+      form is only a first approximation."
+  statement := row15
+
+opaque row19 : Prop
+
+def c19 : Claim where
+  id := "Geophysics.ledger-19"
+  text := "The geological programme should first be tested in laboratory, induced, and \
+      well-instrumented systems before major tectonic claims."
+  statement := row19
+
+opaque row20 : Prop
+
+def c20 : Claim where
+  id := "Geophysics.ledger-20"
+  text := "The book's central geological thesis is a disciplined response-and-memory framework, \
+      not deterministic earthquake prediction."
+  statement := row20
+
+/-- The ledger, row by row, with the book's labels. -/
+def ledger : List (List Label × Claim) :=
+  [([derivedUnderAssumptions], c1),
+   ([interpretive], c2),
+   ([derivedUnderAssumptions], c3),
+   ([derivedUnderAssumptions], c4),
+   ([derivedUnderAssumptions], c5),
+   ([empiricalResult], c6),
+   ([openHypothesis], c7),
+   ([openHypothesis], c8),
+   ([interpretive], c9),
+   ([openHypothesis], c10),
+   ([openHypothesis], c11),
+   ([derivedUnderAssumptions], c12),
+   ([interpretive], c13),
+   ([openHypothesis], c14),
+   ([openHypothesis], c15),
+   ([simulated], cStatevector),
+   ([kernelVerified], cLean),
+   ([derivedUnderAssumptions], cRegistry),
+   ([openHypothesis], c19),
+   ([interpretive], c20)]
+
+#labels ledger
+
+/-- The book's claims: its ledger, and the included papers'. -/
+def claims : List Claim :=
+  ledger.map (·.2) ++ P16.claims ++ P11.claims ++ P1.claims ++ P4.claims ++ P20.claims
+
+#status claims
+
+end TTheory.Books.Geophysics
