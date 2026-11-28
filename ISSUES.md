@@ -8459,7 +8459,7 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       TTheory/Census.lean, 78 s): 209 claims, 131 kernel-verified, 0 derived, 0 frontier, 41 open, 35 refuted,
       2 inconsistent (SwarmPropagator's axiom, cited by P12 and P19). With the two dial modules (which cannot
       share the environment: Physlib against OSforGFF), 211: 132 kernel-verified, 36 refuted.
-- [ ] Step 2, the scale: the whole NextKB taxonomy (103,321 genls; 333,488 isa; 26,154 disjointWith) generated in the
+- [x] Step 2, the scale: the whole NextKB taxonomy (103,321 genls; 333,488 isa; 26,154 disjointWith) generated in the
       A + C form, measured (build time, memory, coercion search); then P1 against it. disjointWith and individuals
       with several types still to design.
       (28 Nov 05:08) The native build, measured: generation 17 s (681 microtheories, 434,072 facts, 9,394
@@ -8479,6 +8479,12 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       metavariables"). The generator now makes file names unique ignoring case (the later gets `_2`) and turns
       autoImplicit off in microtheory files, so an unknown parent is an error. Parts unchanged (cached). Phase 2
       restarted from the generated import order (bld/mts2.log).
+      (28 Nov 13:45) DONE: all 681 microtheories built clean (10:09-13:39, about 18 s each, one Lean process),
+      and `lake build OpenCycNative` (the root, importing everything) in 8.4 s, peak 865 MB. Importing all of
+      OpenCyc in a file takes 19 s; a fact resolves through the parts (`[UniversalVocabularyMt] : Fear ⊆
+      Displeasure`) and through inheritance by instance search alone (`[BiologyMt]`, via BaseKB). Whole-build
+      cost from scratch: about 2 h (vocabulary and parts) plus 3.5 h (microtheories). Next: P1's Cyc anchors
+      against native OpenCyc (TTheory.P1.Cyc), and disjointWith across microtheories.
 - [ ] The chats' threads: a thread's state (implemented, queued) from a witness in the model, not routed by hand.
 - [ ] (author, 27 Nov: "in the chats there was talk of external data sets to compare against etc. for the FMHN ...
       so the idea would be that discussion has the lean for that, and is then available somewhere else") A dataset

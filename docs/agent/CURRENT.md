@@ -17,8 +17,9 @@ model and a make target in `sherlock/`; how to use them is `docs/SHERLOCK.md`, "
   `TTheory.lean`). `lake env lean TTheory/Census.lean`: 209 claims, 131 kernel-verified, 41 open, 35 refuted,
   2 inconsistent (SwarmPropagator's `greens_achieves_minimum_energy` proves False). Each refutation is an
   ISS-130 box ("found by the Lean model"). OpenCyc native: the generator now writes genlMt links as instance
-  fields (`extends` never finished at UniversalVocabularyMt's scale); the full rebuild runs one module at a
-  time (bld/all.log).
+  fields (`extends` never finished at UniversalVocabularyMt's scale) and file names unique ignoring case.
+  All of OpenCyc builds natively (28 Nov 13:45): 681 microtheories, import in 19 s, facts and inheritance
+  resolved by instance search.
 - **USC (ISS-126).** The chats (349, 6507 prompts, each with an affidavit), ISSUES.md (131 issues, 820
   boxes), the `{{usc:...}}` tags (120, classes IDEA, LOOSE_END, DECISION, QUESTION, written where the
   thing was said, kept across re-exports) and the linker. `python sherlock/chats.py ideas` writes
