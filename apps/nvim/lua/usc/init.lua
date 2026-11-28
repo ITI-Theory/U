@@ -22,6 +22,14 @@
 --   :UscBrowse          there was something else: what was it for, which kind, then the list; opens the chat there
 --   :UscRank {0-3}      rate the thread :UscBrowse last opened (sort by cool)
 --
+--   :UscModel           the Lean model beside the text (ISS-136): in a book, the course or the Atlas, each
+--                       modelled line marked in its claim's state colour, the label's verdict at the end
+--                       (on by default; toggles); from bld/usc/model.json and spans.json (make -C sherlock spans)
+--   :UscLean[!]         the claim on the cursor's line, at its Lean, in a split; ! the programme's Lean
+--                       its witness names (quickfix when several)
+--   :UscBack            from a claim's Lean, the lines that state it (quickfix when several)
+--   :UscModelReload     read the export again after a rebuild
+--
 -- The app opens on a local dev server when one runs (make app-start), else the public site.
 -- On a local page a tower floor has PROVE: the MOTHER bridge (make mother-bridge) runs Lean.
 
@@ -370,6 +378,11 @@ function M.setup(opts)
   cmd("UscRecall", function(a) M.recall(a.fargs) end, { nargs = "+" })
   cmd("UscBrowse", M.browse, {})
   cmd("UscRank", function(a) M.rank(a.args) end, { nargs = 1, complete = function() return { "0", "1", "2", "3" } end })
+  local model = require("usc.model")
+  cmd("UscModel", function() model.toggle(root()) end, {})
+  cmd("UscModelReload", function() model.reload(root()) end, {})
+  cmd("UscLean", function(a) model.lean(a.bang) end, { bang = true })
+  cmd("UscBack", model.back, {})
   vim.api.nvim_create_autocmd("BufReadPost", {
     group = vim.api.nvim_create_augroup("sherlock", { clear = true }),
     callback = function(ev)
@@ -378,6 +391,7 @@ function M.setup(opts)
         if r then read_findings(r) end
       end
       apply(ev.buf)
+      require("usc.model").mark(ev.buf, root())
     end,
   })
 end

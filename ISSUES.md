@@ -7994,6 +7994,13 @@ use this as a concrete use case".
      names (file and line); and the 18 ledgers, each row's labels and verdict. lib/format/model.lua lays it out
      (`.model-totals`, `.model-labels`, `.model-ledger`, `.model-refuted`): nothing typed. Next on it: the text
      spans (the ledger row's and the sentence's line in the document), then the viewers (a)-(d).
+   - [x] (28 Nov 18:00) The spans: sherlock/spans.py (`make -C sherlock spans`) places all 603 ledger rows in their
+     documents (bld/usc/spans.json): a book's ledger row, Philosophy's Appendix A, Background's verdict paragraph,
+     the course's and the Atlas's sentences by their words in document order (their shared rows are now their own
+     claims, chained). (a) Neovim, done: usc.nvim's `:UscModel` marks each modelled line in its claim's state colour
+     with the label's verdict at the end of the line, `:UscLean[!]` opens the claim's Lean (! the programme's Lean
+     its witness names), `:UscBack` goes from a claim's Lean to the lines that state it; `:help usc-model`. Tested
+     headless: the physics book's 22 rows marked, row 12 (UNBACKED) to Physics.lean's c12 and back.
 4. **Write: the steering window, in Neovim (the concrete case).** Today the author types to the coding agent in
    a VS Code window; spelling and logic slips go through as typed. In Neovim:
    - [ ] Compose in a buffer (usc-vim, `Me/chats/drafts/`), `spell` on (en_GB); `]s` and `z=` fix words.

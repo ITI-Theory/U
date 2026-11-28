@@ -2,7 +2,8 @@
 
 Sherlock, USC (the Universal Semantic Compiler) and the Soma Machine in Neovim: the sibling of the VS
 Code extension in `apps/vscode`. Its findings appear as diagnostics; it tags lines where things were said;
-it opens a file's view in the Soma Machine. Help: `:help usc`.
+it opens a file's view in the Soma Machine; it shows the Lean model beside the text (each modelled line in its
+claim's state colour, `:UscLean` to its Lean, `:UscBack` back). Help: `:help usc`.
 
 It needs a clone of [ITI-Theory/U](https://github.com/ITI-Theory/U) (the commands run its `sherlock/`
 tools) and Neovim 0.10 or later. No AI model is involved.

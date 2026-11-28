@@ -18,6 +18,11 @@ COMMANDS                                                        *usc-commands*
                      the compiler), which kind (a loose end, an offer left, queued), then the
                      list; the chat opens where the thread starts.
 :UscRank {0-3}       Rate the thread :UscBrowse last opened; the picker lists the highest first.
+:UscModel            The Lean model beside the text (|usc-model|): toggles the marks.
+:UscLean[!]          The claim on the cursor's line, at its Lean, in a split; with ! the programme's
+                     Lean its witness names (the quickfix list when there are several).
+:UscBack             From a claim's Lean, the lines of the documents that state it.
+:UscModelReload      Read the model's export again after a rebuild.
 :SherlockLoad        Sherlock's findings (bld/sherlock/ledger.txt) as diagnostics.
 :SherlockQuickfix    The same findings in the quickfix list.
 :SherlockCheck       Rerun Sherlock's ledger (slow: Lean judges every cited name).
@@ -25,6 +30,15 @@ COMMANDS                                                        *usc-commands*
 :SherlockProve [n]   Ask Lean about a declaration (#check, #print axioms).
 :SomaView            This file in the Soma Machine (a Lean file's tower, a document's stop).
 :SomaTower [n]       A declaration's tower floor.
+
+THE MODEL BESIDE THE TEXT                                       *usc-model*
+
+Every publication of the programme is modelled in Lean (TTheory). In a book, the course or the Atlas,
+each line a claim models gets a sign in its claim's state colour (highlight groups UscKernelVerified,
+UscDerived, UscFrontier, UscOpen, UscRefuted, UscInconsistent) and, at the end of the line, the verdict
+of the document's label against that state (agrees, understated, unrecorded, UNBACKED, CONTRADICTED).
+It reads `bld/usc/model.json` and `bld/usc/spans.json`, built by `make -C sherlock spans`; nothing is
+computed in the editor. Where there is no export the marks are simply absent.
 
 WHERE IT WORKS                                                  *usc-root*
 
