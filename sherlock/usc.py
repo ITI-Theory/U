@@ -16,6 +16,7 @@
     python sherlock/usc.py make --dead       # targets nothing calls: not the help, another rule, the docs, bin/, CI or HAL
     python sherlock/usc.py git               # every repo: LF everywhere (index and working copy), .gitattributes, strays
     python sherlock/usc.py new REV1 [REV2]   # what's new between two commits or tags: issues opened, closed, boxes ticked
+    python sherlock/usc.py layer FILE.usc    # a guest's layer of claims, compiled to Lean against the model (layer.py, ISS-142)
 
 Each finding is one line, `path:line: error|warning: message`, the form VS Code's problem matchers,
 Vim's quickfix list and the extension (apps/vscode) read. Errors: the {{usc:...}} tags that break the
@@ -662,6 +663,9 @@ def main() -> int:
         return make_check()
     if len(sys.argv) >= 3 and sys.argv[1] == "new":
         return whats_new(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "HEAD")
+    if len(sys.argv) >= 2 and sys.argv[1] == "layer":
+        import layer
+        return layer.run(sys.argv[2:])
     if len(sys.argv) >= 2 and sys.argv[1] == "git":
         return git_check()
     if len(sys.argv) >= 2 and sys.argv[1] == "coverage":

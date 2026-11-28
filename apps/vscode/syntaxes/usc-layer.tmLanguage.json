@@ -1,0 +1,63 @@
+{
+  "scopeName": "source.usc-layer",
+  "name": "USC layer",
+  "patterns": [
+    {
+      "match": "#.*$",
+      "name": "comment.line.number-sign.usc"
+    },
+    {
+      "match": "^(layer|by)(:)\\s*(.*)$",
+      "captures": {
+        "1": {
+          "name": "keyword.other.usc"
+        },
+        "2": {
+          "name": "punctuation.separator.usc"
+        },
+        "3": {
+          "name": "entity.name.namespace.usc"
+        }
+      }
+    },
+    {
+      "match": "^(claim)\\s+([a-z0-9-]+)\\s*(:)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.usc"
+        },
+        "2": {
+          "name": "entity.name.function.usc"
+        },
+        "3": {
+          "name": "punctuation.separator.usc"
+        }
+      }
+    },
+    {
+      "match": "^\\s+(rests-on)(:)\\s*(\\S+)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.usc"
+        },
+        "2": {
+          "name": "punctuation.separator.usc"
+        },
+        "3": {
+          "name": "variable.other.constant.usc"
+        }
+      }
+    },
+    {
+      "match": "^\\s+(why)(:)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.usc"
+        },
+        "2": {
+          "name": "punctuation.separator.usc"
+        }
+      }
+    }
+  ]
+}

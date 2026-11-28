@@ -8982,8 +8982,14 @@ pm run check:settings: every choice through its select. Best guesses to
       own named with what it says), on this machine.
 - [ ] The track's second form: the levels read through your chosen philosophies (a lens per door), and yours as a layer
       in the model once written in an install.
-- [ ] A user's layer: the DSL edited in an install (the VS Code extension, Neovim; later a packaged app), saved as
-      `.aff`, compiled by USC; the browser shows it read-only.
+- [x] (28 Nov 21:xx, Copilot; the language a best guess, easy to change) A user's layer: `layers/*.usc` (layers/README.md), a
+      line language (layer:, by:, claim ID: TEXT, rests-on: MODEL-ID, why:), compiled by `python sherlock/usc.py layer FILE`
+      (sherlock/layer.py) to Lean against the model (bld/layers/), each claim's state computed: resting on a model claim it
+      stands or falls with it, else the writer's hypothesis, open. Findings in compiler style (bld/sherlock/layer.txt): VS
+      Code "USC: Check this Layer" (the .usc language highlighted; smoke test 26 ok), Neovim `:UscLayer` (headless: the
+      five states at their lines). The example (layers/example-practitioner.usc): 3 proved, 2 open. Not `.aff`: an
+      affidavit records a document; a layer adds claims. Next: the browser shows a layer read-only; a layer's own Lean
+      witnesses (a guest proving a hypothesis).
 - [ ] The therapist's tour: a question, a flight plan through the model's answers, ending in the REPL with a
       starter model (her method against the field's terms), assisted.
 

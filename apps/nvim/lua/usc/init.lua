@@ -21,6 +21,8 @@
 --   :UscRecall {words}  didn't I think about ...? every thread of every chat, any state, best first, in a split
 --   :UscBrowse          there was something else: what was it for, which kind, then the list; opens the chat there
 --   :UscRank {0-3}      rate the thread :UscBrowse last opened (sort by cool)
+--   :UscLayer           check this layer (a guest's claims, .usc; ISS-142): compiled to Lean against the model,
+--                       each claim's computed state as a diagnostic at its line (sherlock/usc.py layer)
 --
 --   :UscModel           the Lean model beside the text (ISS-136): in a book, the course or the Atlas, each
 --                       modelled line marked in its claim's state colour, the label's verdict at the end
@@ -60,7 +62,7 @@ local findings = {}
 local function read_findings(r)
   findings = {}
   local lines = {}
-  for _, name in ipairs({ "ledger.txt", "usc.txt" }) do
+  for _, name in ipairs({ "ledger.txt", "usc.txt", "layer.txt" }) do
     local file = r .. "/bld/sherlock/" .. name
     if vim.fn.filereadable(file) == 1 then vim.list_extend(lines, vim.fn.readfile(file)) end
   end
@@ -362,6 +364,24 @@ function M.rank(n)
   vim.notify(vim.trim(w.stdout or w.stderr or ""))
 end
 
+-- :UscLayer (ISS-142): a guest's layer, compiled to Lean against the model; its claims' states as diagnostics.
+function M.layer()
+  local r = root()
+  local file = vim.api.nvim_buf_get_name(0)
+  if not r or not file:match("%.usc$") then return vim.notify("USC: open a layer (.usc) inside U first", vim.log.levels.WARN) end
+  vim.cmd("silent write")
+  vim.notify("USC: compiling the layer against the model (a minute: Lean loads the model)")
+  vim.system({ "python", "sherlock/usc.py", "layer", file }, { cwd = r, text = true, env = { PYTHONIOENCODING = "utf-8" } },
+    vim.schedule_wrap(function(res)
+      read_findings(r)
+      for _, b in ipairs(vim.api.nvim_list_bufs()) do
+        if vim.api.nvim_buf_is_loaded(b) then apply(b) end
+      end
+      local last = vim.split(vim.trim(res.stdout or ""), "\n")
+      vim.notify("USC: " .. (last[#last] or "the layer checked"), res.code == 0 and vim.log.levels.INFO or vim.log.levels.WARN)
+    end))
+end
+
 function M.setup(opts)
   M.app_url = (opts or {}).app_url or M.app_url
   local cmd = vim.api.nvim_create_user_command
@@ -378,6 +398,7 @@ function M.setup(opts)
   cmd("UscRecall", function(a) M.recall(a.fargs) end, { nargs = "+" })
   cmd("UscBrowse", M.browse, {})
   cmd("UscRank", function(a) M.rank(a.args) end, { nargs = 1, complete = function() return { "0", "1", "2", "3" } end })
+  cmd("UscLayer", M.layer, {})
   local model = require("usc.model")
   cmd("UscModel", function() model.toggle(root()) end, {})
   cmd("UscModelReload", function() model.reload(root()) end, {})

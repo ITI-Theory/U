@@ -1,0 +1,22 @@
+# An example of a guest's layer (ISS-142): a practitioner reads [T]-Theory for their own work, and adds to it.
+# Check it with:  python sherlock/usc.py layer layers/example-practitioner.usc
+# A claim that rests on a model claim stands or falls with it; a claim with no rests-on is the writer's own
+# hypothesis, open until someone gives it a witness. The layer reads the model; it never changes it.
+
+layer: example-practitioner
+by: an example (not a person; write your own layer beside it)
+
+claim past-in-the-room: Old events shape the present response, never the future.
+  rests-on: P10.retarded
+  why: the retarded kernel is this practitioner's reading of "the past is in the room"
+
+claim stuck-needs-energy: A frozen state does not move by itself: escape first needs energy.
+  rests-on: P7.freeze
+
+claim higher-walls-longer-stays: The higher the barrier around a state, the longer one stays: exponentially longer.
+  rests-on: P10.kramers
+
+claim swinging: Hyperarousal and shutdown alternate in a cycle.
+  rests-on: P7.limit-cycle
+
+claim bilateral-recall: Bilateral attention during recall lowers the barrier for a while.

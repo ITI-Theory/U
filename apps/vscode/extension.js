@@ -156,7 +156,8 @@ function folder() { return vscode.workspace.workspaceFolders?.[0]; }
 // The findings files: Sherlock's ledger and USC's (sherlock/usc.py check; ISS-132), same format.
 function findingFiles() {
   return [['Sherlock', vscode.workspace.getConfiguration('sherlock').get('ledgerFile')],
-          ['USC', vscode.workspace.getConfiguration('usc').get('findingsFile')]];
+          ['USC', vscode.workspace.getConfiguration('usc').get('findingsFile')],
+          ['Layer', vscode.workspace.getConfiguration('usc').get('layerFindingsFile')]];
 }
 
 function loadFindings(diags) {
@@ -442,6 +443,24 @@ function activate(ctx) {
         done.dispose();
         const n = reload();
         vscode.window.setStatusBarMessage(`USC: ${n} finding${n === 1 ? '' : 's'} in Problems`, 6000);
+      });
+    }),
+    // USC: Check this Layer (ISS-142): a guest's claims (.usc), compiled to Lean against the model; each claim's
+    // computed state at its line in Problems.
+    vscode.commands.registerCommand('usc.layer', async () => {
+      const w = folder();
+      const ed = vscode.window.activeTextEditor;
+      if (!w || !ed || !ed.document.fileName.endsWith('.usc')) return vscode.window.showWarningMessage('USC: open a layer (.usc) in the U workspace first.');
+      await ed.document.save();
+      const rel = path.relative(w.uri.fsPath, ed.document.fileName).split(path.sep).join('/');
+      const cmd = `${vscode.workspace.getConfiguration('usc').get('layerCommand')} "${rel}"`;
+      const task = new vscode.Task({ type: 'shell' }, w, 'USC: layer', 'usc', new vscode.ShellExecution(cmd, { env: { PYTHONIOENCODING: 'utf-8' } }));
+      const exec = await vscode.tasks.executeTask(task);
+      const done = vscode.tasks.onDidEndTaskProcess(e => {
+        if (e.execution !== exec) return;
+        done.dispose();
+        reload();
+        vscode.window.setStatusBarMessage('USC: the layer checked; each claim\'s state is in Problems', 6000);
       });
     }),
     vscode.commands.registerCommand('usc.tag', tagSelection),

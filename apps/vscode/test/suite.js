@@ -39,6 +39,19 @@ async function run() {
   const cat = require(path.join(ext.extensionPath, 'extension.js')).catalogue(ext.extensionPath);
   ok(`the catalogue: papers, datasets and books (${cat.length})`, ['paper', 'dataset', 'book'].every(k => cat.some(i => i.kind === k)));
   ok('a published paper has its DOI', cat.some(i => i.kind === 'paper' && /^10\.5281\/zenodo\./.test(i.doi)));
+
+  // A guest's layer (ISS-142): the language, the command, and each claim's computed state in Problems at its line
+  // (bld/sherlock/layer.txt from `python sherlock/usc.py layer layers/example-practitioner.usc`).
+  ok('command usc.layer', cmds.includes('usc.layer'));
+  ok('the USC layer language', langs.includes('usc-layer'));
+  const layerUri = vscode.Uri.file(path.join(ws, 'layers', 'example-practitioner.usc'));
+  const layerDoc = await vscode.workspace.openTextDocument(layerUri);
+  ok('a .usc file opens as a USC layer', layerDoc.languageId === 'usc-layer');
+  if (fs.existsSync(path.join(ws, 'bld', 'sherlock', 'layer.txt'))) {
+    const ld = vscode.languages.getDiagnostics(layerUri).filter(d => d.source === 'Layer');
+    ok(`the layer's states in Problems (${ld.length})`, ld.some(d => /past-in-the-room \[kernel-verified\]/.test(d.message) && d.range.start.line === 8));
+    ok('a hypothesis is open, as a warning', ld.some(d => /bilateral-recall \[open\]/.test(d.message) && d.severity === vscode.DiagnosticSeverity.Warning));
+  }
   console.log(results.join('\n'));
 }
 
