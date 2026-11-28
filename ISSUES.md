@@ -8967,6 +8967,11 @@ pm run check:settings: every choice through its select. Best guesses to
       mind oscillating). In the app, READING (`#reading=`): the gravity question draws both by default, or one. Found on the
       way: the app had drawn only the oscillating Green function while the core read screened.
 - [ ] The books' sentences that choose one reading, listed and reworded where they choose.
+- [x] (28 Nov 21:xx) The hall's doors in the book's words: each door carries the philosophy volume's own reading of that
+      thinker (its section title); two more lit where the book reads a thinker in the model's terms: Heraclitus ("P10's
+      kernels depend on elapsed time; the response is history-laden": P10's retarded kernel) and Aristotle ("E_body ⊗
+      E_neural is a model of coupled organisation": the core's tensor). 7 of 18 lit. Ockham's and Locke's labelled sentences
+      are rules of method, not readings: their doors stay dark until the book reads them so.
 - [x] (28 Nov 20:3x, first form) The philosophy track: the hall's map keeps YOUR PHILOSOPHIES (a thinker starred, or your
       own named with what it says), on this machine.
 - [ ] The track's second form: the levels read through your chosen philosophies (a lens per door), and yours as a layer

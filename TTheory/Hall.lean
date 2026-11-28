@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTheory.Claims
+import TTheory.P10
+import TTheory.Core
 import SomaPhilosophy
 
 /-!
@@ -13,7 +15,7 @@ A door for each thinker on the Soma Machine's philosophy band (`SomaPhilosophy.T
 `registry/eras.yaml`, in Russell's three books), and for the two the programme's philosophy file also models
 (Gabriel's fields of sense, Cantor's diagonal). Each door's claim is what [T]-Theory reads in that thinker;
 its state is computed, so the door glows as bright as its claim stands. A thinker the model does not yet read
-has an open claim: the dark doors are the list of what to model next. The app's hall and its quiet map read
+has an open claim (in the book's words for that thinker): the dark doors are the list of what to model next. The app's hall and its quiet map read
 these doors (`hallData` in `TTheory.Export`, merged with the states by `sherlock/appaudit.py hall`).
 -/
 
@@ -81,27 +83,48 @@ def cRussell : Claim where
 
 instance : Witness cRussell := .of book_monotone
 
+/-- Heraclitus, as the book reads him: "P10's kernels depend on elapsed time; the response is history-laden, not a
+    timeless classification" (derived-under-assumptions): the memory kernel's causality. -/
+def cHeraclitus : Claim where
+  id := "Hall.heraclitus"
+  text := "Heraclitus: flow, fire, and the law of change. The response is history-laden: the kernel depends on \
+    elapsed time and nothing ripples ahead of now (P10's retarded kernel)."
+  statement := P10.cRetarded.statement
+
+instance [h : Witness P10.cRetarded] : Witness cHeraclitus := .of h.proof
+instance [r : Refutation P10.cRetarded] : Refutation cHeraclitus := .of r.disproof
+
+/-- Aristotle, as the book reads him: "E_body ⊗ E_neural is a model of coupled organisation": the body-neural
+    tensor of the core, form and matter as one organised state. -/
+def cAristotle : Claim where
+  id := "Hall.aristotle"
+  text := "Aristotle: hylomorphism and organised nature. Body and neural organisation coupled as one state, \
+    E_body ⊗ E_neural (the core's body-neural tensor)."
+  statement := Core.cAffect.statement
+
+instance [h : Witness Core.cAffect] : Witness cAristotle := .of h.proof
+
 abbrev door (t : Thinker) (id name : String) (c : Claim) : Door :=
   { id, name, order := t.order, book := bookName t.book, claim := c }
 
 /-- The doors, in the band's order; Gabriel and Cantor after it, Russell at the entrance. -/
 def doors : List Door :=
   [ { id := "russell", name := "Russell", order := 0, book := "entrance", claim := cRussell },
-    door .heraclitus "heraclitus" "Heraclitus" (unread "heraclitus" "Heraclitus" "everything flows: a field in time"),
-    door .parmenides "parmenides" "Parmenides" (unread "parmenides" "Parmenides" "what is, is one"),
-    door .socrates "socrates" "Socrates" (unread "socrates" "Socrates" "the examined life"),
-    door .plato "plato" "Plato" (unread "plato" "Plato" "forms behind appearances"),
-    door .aristotle "aristotle" "Aristotle" (unread "aristotle" "Aristotle" "form in matter; the soul as the form of a body"),
-    door .augustine "augustine" "Augustine" (unread "augustine" "Augustine" "time as the mind's distension"),
-    door .aquinas "aquinas" "Aquinas" (unread "aquinas" "Aquinas" "the soul as the form of the body"),
-    door .ockham "ockham" "Ockham" (unread "ockham" "Ockham" "do not multiply entities"),
-    door .descartes "descartes" "Descartes" (unread "descartes" "Descartes" "two substances, mind and body"),
+    door .heraclitus "heraclitus" "Heraclitus" cHeraclitus,
+    door .parmenides "parmenides" "Parmenides" (unread "parmenides" "Parmenides" "the attractor of permanence"),
+    door .socrates "socrates" "Socrates" (unread "socrates" "Socrates" "ethical perturbation and civic response"),
+    door .plato "plato" "Plato" (unread "plato" "Plato" "forms, education, and the politics of order"),
+    door .aristotle "aristotle" "Aristotle" cAristotle,
+    door .augustine "augustine" "Augustine" (unread "augustine" "Augustine" "inwardness under authority"),
+    door .aquinas "aquinas" "Aquinas" (unread "aquinas" "Aquinas" "the great integration"),
+    door .ockham "ockham" "Ockham" (unread "ockham" "Ockham" "liberty, nominalism, and the loosening of the field"),
+    door .descartes "descartes" "Descartes" (unread "descartes" "Descartes" "certainty by separation"),
     door .spinoza "spinoza" "Spinoza" cSpinoza,
-    door .locke "locke" "Locke" (unread "locke" "Locke" "the mind's ideas from experience"),
-    door .leibniz "leibniz" "Leibniz" (unread "leibniz" "Leibniz" "monads, each mirroring the whole"),
-    door .hume "hume" "Hume" (unread "hume" "Hume" "the self as a bundle of perceptions"),
+    door .locke "locke" "Locke" (unread "locke" "Locke" "experience and moderate liberty"),
+    door .leibniz "leibniz" "Leibniz" (unread "leibniz" "Leibniz" "monads and pre-established order"),
+    door .hume "hume" "Hume" (unread "hume" "Hume" "bundle, habit, and the edge of dissolution"),
     door .kant "kant" "Kant" cKant,
-    door .hegel "hegel" "Hegel" (unread "hegel" "Hegel" "the dialectic: a state, its opposite, their synthesis"),
+    door .hegel "hegel" "Hegel" (unread "hegel" "Hegel" "history as structured response"),
     { id := "gabriel", name := "Gabriel", order := 15, book := "after", claim := cGabriel },
     { id := "cantor", name := "Cantor", order := 16, book := "after", claim := cCantor } ]
 

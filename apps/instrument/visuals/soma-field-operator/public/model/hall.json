@@ -11,16 +11,16 @@
    "state": "kernel-verified"
   },
   {
-   "text": "Heraclitus: everything flows: a field in time (not yet read by the model).",
+   "text": "Heraclitus: flow, fire, and the law of change. The response is history-laden: the kernel depends on elapsed time and nothing ripples ahead of now (P10's retarded kernel).",
    "order": 0,
    "name": "Heraclitus",
    "id": "heraclitus",
    "claim": "Hall.heraclitus",
    "book": "ancient",
-   "state": "open"
+   "state": "kernel-verified"
   },
   {
-   "text": "Parmenides: what is, is one (not yet read by the model).",
+   "text": "Parmenides: the attractor of permanence (not yet read by the model).",
    "order": 1,
    "name": "Parmenides",
    "id": "parmenides",
@@ -29,7 +29,7 @@
    "state": "open"
   },
   {
-   "text": "Socrates: the examined life (not yet read by the model).",
+   "text": "Socrates: ethical perturbation and civic response (not yet read by the model).",
    "order": 2,
    "name": "Socrates",
    "id": "socrates",
@@ -38,7 +38,7 @@
    "state": "open"
   },
   {
-   "text": "Plato: forms behind appearances (not yet read by the model).",
+   "text": "Plato: forms, education, and the politics of order (not yet read by the model).",
    "order": 3,
    "name": "Plato",
    "id": "plato",
@@ -47,16 +47,16 @@
    "state": "open"
   },
   {
-   "text": "Aristotle: form in matter; the soul as the form of a body (not yet read by the model).",
+   "text": "Aristotle: hylomorphism and organised nature. Body and neural organisation coupled as one state, E_body ⊗ E_neural (the core's body-neural tensor).",
    "order": 4,
    "name": "Aristotle",
    "id": "aristotle",
    "claim": "Hall.aristotle",
    "book": "ancient",
-   "state": "open"
+   "state": "kernel-verified"
   },
   {
-   "text": "Augustine: time as the mind's distension (not yet read by the model).",
+   "text": "Augustine: inwardness under authority (not yet read by the model).",
    "order": 5,
    "name": "Augustine",
    "id": "augustine",
@@ -65,7 +65,7 @@
    "state": "open"
   },
   {
-   "text": "Aquinas: the soul as the form of the body (not yet read by the model).",
+   "text": "Aquinas: the great integration (not yet read by the model).",
    "order": 6,
    "name": "Aquinas",
    "id": "aquinas",
@@ -74,7 +74,7 @@
    "state": "open"
   },
   {
-   "text": "Ockham: do not multiply entities (not yet read by the model).",
+   "text": "Ockham: liberty, nominalism, and the loosening of the field (not yet read by the model).",
    "order": 7,
    "name": "Ockham",
    "id": "ockham",
@@ -83,7 +83,7 @@
    "state": "open"
   },
   {
-   "text": "Descartes: two substances, mind and body (not yet read by the model).",
+   "text": "Descartes: certainty by separation (not yet read by the model).",
    "order": 8,
    "name": "Descartes",
    "id": "descartes",
@@ -101,7 +101,7 @@
    "state": "kernel-verified"
   },
   {
-   "text": "Locke: the mind's ideas from experience (not yet read by the model).",
+   "text": "Locke: experience and moderate liberty (not yet read by the model).",
    "order": 10,
    "name": "Locke",
    "id": "locke",
@@ -110,7 +110,7 @@
    "state": "open"
   },
   {
-   "text": "Leibniz: monads, each mirroring the whole (not yet read by the model).",
+   "text": "Leibniz: monads and pre-established order (not yet read by the model).",
    "order": 11,
    "name": "Leibniz",
    "id": "leibniz",
@@ -119,7 +119,7 @@
    "state": "open"
   },
   {
-   "text": "Hume: the self as a bundle of perceptions (not yet read by the model).",
+   "text": "Hume: bundle, habit, and the edge of dissolution (not yet read by the model).",
    "order": 12,
    "name": "Hume",
    "id": "hume",
@@ -137,7 +137,7 @@
    "state": "kernel-verified"
   },
   {
-   "text": "Hegel: the dialectic: a state, its opposite, their synthesis (not yet read by the model).",
+   "text": "Hegel: history as structured response (not yet read by the model).",
    "order": 14,
    "name": "Hegel",
    "id": "hegel",
