@@ -7296,6 +7296,11 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       Atlas captions is captured from the app at a stop the app has (kernel-verified; `platesMissing` lists any that
       fail). When USM changes, a plate whose stop goes or whose capture is missing turns it refuted: the Atlas follows
       USM as a delta.
+- [x] (28 Nov 21:00) The philosophy ideas (1)-(9) above are concepts of the contract: (1) the threshold, (5) the
+      self-model that never completes and (6) memory as a wake rest on theorems (consciousness_dichotomy,
+      nest_maps_not_territory, P10's retarded kernel), the others are designs; none has a view, so all nine are
+      missing: USM's list of what to build, computed. The contract now: 5 shown, 11 missing (W8, the emotion
+      language, the nine ideas), 0 wrong; PHYSICS and MIRROR unbacked.
 
 ## ISS-128: Equations: every Pandoc equation matched to its Lean — OPEN
 {{Tags area.sherlock, area.proofs, area.papers}}

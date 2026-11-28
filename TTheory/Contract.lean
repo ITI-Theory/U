@@ -107,7 +107,43 @@ def cPlates : Claim where
 instance : Witness cPlates :=
   .of (show Atlas.plateRows.all (fun r => (View.plate r.2).inApp) = true by decide)
 
-def claims : List Claim := [cDial, cW8, cScreened, cOscillating, cAffect, cAwe, cPlates]
+/-! ## Philosophy in the Soma Machine (ISS-127, the author's "be bold", 28 Nov)
+
+Nine ideas for showing the philosophy volume in USM. Three rest on a theorem (the threshold, the
+self-model that never completes, memory as a wake), so their concept is that claim; the others are
+designs, so their concept is open. None has a view yet: each is missing until USM shows it, which
+makes them USM's list of what to build. -/
+
+opaque dreamsAreBlends : Prop
+opaque twoScreensOneState : Prop
+opaque cameraIsTheSubject : Prop
+opaque hallOfPhilosophers : Prop
+opaque epistemicLight : Prop
+opaque bookIsAnImpulse : Prop
+
+def idea (n : Nat) (text : String) (st : Prop) : Claim :=
+  { id := s!"Idea.{n}", text := text, statement := st }
+
+def ideas : List Claim :=
+  [ idea 1 "The threshold as a sea surface: modes below move unseen, a crossing breaks into light."
+      Books.cThreshold.statement,
+    idea 2 "Dreams: warmer, looser, the surface porous; attractors rise and blend." dreamsAreBlends,
+    idea 3 "Neutral monism as one state, two screens: physics left, mind right, one state."
+      twoScreensOneState,
+    idea 4 "The camera is the subject: fear narrows the view, awe widens it." cameraIsTheSubject,
+    idea 5 "The self-model that never completes: USM inside USM, floor under floor."
+      (Nonempty (type_of% @SomaPhilosophy.nest_maps_not_territory.{0})),
+    idea 6 "Memory as a wake: nothing ripples ahead of now." P10.cRetarded.statement,
+    idea 7 "A hall of philosophers: a door each, with its claim's live state." hallOfPhilosophers,
+    idea 8 "Epistemic light: every element as bright as its computed state." epistemicLight,
+    idea 9 "The book as an impulse: the text a source J(t), scrolling is time." bookIsAnImpulse ]
+
+/-- Each idea, visualised: no view declared yet, so open (missing) until USM shows it. -/
+def ideaClaims : List Claim :=
+  ideas.map fun c => claimOf ⟨c, []⟩ false
+
+def claims : List Claim :=
+  [cDial, cW8, cScreened, cOscillating, cAffect, cAwe, cPlates] ++ ideaClaims
 
 #status claims
 
