@@ -9096,7 +9096,10 @@ becomes the tree drawn); (e) devices: a leaf on a tablet goes through the relay.
       tile as a placeholder with SEND AGAIN, AS WINDOWS and TILE MY DESKTOP leaving it to the relay. Tested end to end:
       a real relay, the machine joined as tablet1, the tiles page sending, the tablet reopening on the thought with
       `link=mood` and its relay kept (`npm run check:tiles`: 29 ok; `check:wm`: 39 ok). A real tablet: author UAT.
-- [ ] A tour step that switches the layout; the phone and tablet layouts of ISS-132 as small trees.
+- [x] (29 Nov 00:xx, Copilot) A tour step that switches the layout: `layout: <name>` (docs/TOUR-LANGUAGE.md), checked
+      by tour.js and generate.py alike (the names read from layout-tree.js, not copied); the step reaches the tiles page
+      through the screens' channel or the relay. ISS-132's form factors as trees (best guess): `phone` = `level` (one
+      view), `tablet` = `h(level*2,thought)`. `npm run check:tiles`: 33 ok.
 - [ ] Linux adapter (i3, sway or Hyprland), for the Linux mini PC.
 - [ ] (author, 28 Nov 20:xx: "there is a panel manager or similar in neovim as well ... there is tiling inside a panel,
       as well as panels themselves") Tiling inside a tile: three levels (the desktop, a window's tiles, a tile's own

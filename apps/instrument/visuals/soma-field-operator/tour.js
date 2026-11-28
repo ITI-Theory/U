@@ -10,6 +10,7 @@ import { FEELINGS, STOPS as VOYAGE_STOPS } from './explorer.js';
 import { companion } from './who.js';
 import { parseVia, styleProblem } from './transitions.js';
 import { createVeil } from './veil.js';
+import { LAYOUTS } from './layout-tree.js';
 
 export const EVIDENCE_LABELS = ['kernel-verified', 'derived-under-assumptions', 'simulated', 'empirical-result', 'interpretive', 'open-hypothesis'];
 const TOUR_KEYS = new Set(['level', 'path', 'lens', 'dim', 'model', 'reader', 'era', 'compare', 'contours', 'q', 'labels', 'ui',
@@ -49,6 +50,7 @@ export function stageProblems(step) {
   if (step.voice !== undefined && !VOICES.includes(step.voice)) problems.push(`voice ${step.voice} not one of ${VOICES.join(', ')}`);
   if (step.pause !== undefined && !(Number.isFinite(step.pause) && step.pause >= 0 && step.pause <= 30)) problems.push(`pause ${step.pause} not in 0..30 seconds`);
   if (step.overview !== undefined && ![0, 1].includes(step.overview)) problems.push(`overview ${step.overview} not 0 or 1`);
+  if (step.layout !== undefined && !LAYOUTS[step.layout]) problems.push(`layout ${step.layout} not one of ${Object.keys(LAYOUTS).join(', ')}`);
   if (step.via !== undefined && parseVia(step.via).problem) problems.push(parseVia(step.via).problem);
   if (styleProblem(step.style)) problems.push(styleProblem(step.style));
   if (step.abstract !== undefined && !(Number.isInteger(step.abstract) && step.abstract >= 0 && step.abstract <= ABSTRACT_PARAGRAPHS)) problems.push(`abstract ${step.abstract} not in 0..${ABSTRACT_PARAGRAPHS}`);
@@ -327,7 +329,7 @@ export function createTourPlayer({ voice, narration }) {
     } else showView(step.view);
     stage.setOverlay(step.overlay ?? null);
     // Other windows (screens.js) show the line as a HUD.
-    dispatchEvent(new CustomEvent('soma-tour-step', { detail: { title: tour.title, count: countEl.textContent, label: step.label ?? '', labelText: step.label ? LABEL_TEXT[step.label] : '', say: step.say, index, views: tour.steps.map(s => s.view) } }));
+    dispatchEvent(new CustomEvent('soma-tour-step', { detail: { title: tour.title, count: countEl.textContent, label: step.label ?? '', labelText: step.label ? LABEL_TEXT[step.label] : '', say: step.say, index, views: tour.steps.map(s => s.view), layout: step.layout ?? null } }));
     stage.setAbstract(Number.isInteger(step.abstract) ? step.abstract : null);
     stage.setOverview(step.overview === 1);
     (POKES[step.poke] ?? []).forEach((strength, number) => {

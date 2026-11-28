@@ -28,13 +28,17 @@ export const VIEWS = {
   'app:nvim': { title: 'NEOVIM', app: 'nvim' },
 };
 
-/** Named layouts, as trees: the author's of 28 Nov, and ISS-069's three profiles for one screen. */
+/** Named layouts, as trees: the author's of 28 Nov, ISS-069's three profiles for one screen, ISS-132's form factors.
+ * A tour step may switch to one (`layout: desk`; tour.js, generate.py read these names). */
 export const LAYOUTS = {
   desk4k: { title: 'OUTSIDE VIEW + LEVEL + THOUGHT', tree: 'v(cockpit,h(level,thought))' },
   music: { title: 'WITH ABLETON', tree: 'v(cockpit,h(h(level*2,app:ableton),thought))' },
   invertedT: { title: 'INVERTED T', tree: 'v(level*2,h(engine,level,cockpit))' },
   sim: { title: 'SIMULATOR', tree: 'v(level*2,h(cockpit,level,engine))' },
   desk: { title: 'THE DAY (THE DESK)', tree: 'v(human*2,h(thought,body,score))' },
+  // ISS-132's form factors as trees (best guess): a phone shows one view; a tablet in landscape the level and the thought
+  tablet: { title: 'TABLET', tree: 'h(level*2,thought)' },
+  phone: { title: 'PHONE (ONE VIEW)', tree: 'level' },
 };
 
 const NAME = /^[a-z0-9][a-z0-9:-]*/;

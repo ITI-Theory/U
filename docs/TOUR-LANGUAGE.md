@@ -66,6 +66,11 @@ Preset tours in `registry/tours/` may be longer spoken presentations (for exampl
   opens: `weak`, `strong`, or `twice` (two strong pokes two seconds apart, to
   show that the second one lands differently). The state panel shows the
   response at the human, dyad, whole-brain and neuron levels (theory lens on).
+- `layout:` switches the tiles page (`tiles.html`, ISS-143) to a named layout
+  at this step: `desk4k`, `music`, `invertedT`, `sim`, `desk`, `tablet`,
+  `phone` (the names and their trees: `LAYOUTS` in `layout-tree.js`). The step
+  reaches the tiles page through the screens' channel, or the relay from
+  another machine; without a tiles page open it does nothing.
 - `via:` how the step is arrived at, for the picture and the sound together:
   `kind [seconds"s"] [on sync]`, the kinds `cut`, `fade`, `dive`, `doorway`,
   `elevator`, `tube`, `wormhole`, the syncs `now`, `beat`, `bar`, `phrase`

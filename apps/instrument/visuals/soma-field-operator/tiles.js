@@ -188,6 +188,23 @@ area.addEventListener('click', e => {
   }
 });
 
+// A tour step may switch the layout (`layout: desk`, ISS-143): the step reaches this page as it reaches every
+// screen, through the screens' channel and, from another machine, the relay.
+function onScreenMessage(data) {
+  if (data?.type !== 'step' || !data.layout) return;
+  const l = LAYOUTS[data.layout];
+  if (l && (!tree || print(tree) !== print(parse(l.tree)))) apply(parse(l.tree), `The tour: ${l.title}.`);
+}
+if ('BroadcastChannel' in globalThis) new BroadcastChannel('soma-screens').addEventListener('message', e => onScreenMessage(e.data));
+{
+  const r = relay();
+  if (r && 'EventSource' in globalThis) {
+    new EventSource(`${r.url}/events?token=${encodeURIComponent(r.token)}`).addEventListener('message', e => {
+      try { onScreenMessage(JSON.parse(e.data)); } catch { /* not ours */ }
+    });
+  }
+}
+
 $('#wm-add').addEventListener('click', () => {
   const view = $('#wm-view').value;
   apply(tree ? add(tree, view) : parse(view), `Added ${view}.`);

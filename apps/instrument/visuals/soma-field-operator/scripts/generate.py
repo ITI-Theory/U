@@ -676,6 +676,13 @@ def via_errors(via: Any, reg: dict[str, Any]) -> list[str]:
     return []
 
 
+def tour_layouts() -> set[str]:
+    """The named layouts a step may switch to: layout-tree.js LAYOUTS (ISS-143), read, not copied."""
+    text = (Path(__file__).resolve().parents[1] / "layout-tree.js").read_text(encoding="utf-8")
+    block = text.split("export const LAYOUTS = {", 1)[1].split("\n};", 1)[0]
+    return set(re.findall(r"^  (\w+): \{ title:", block, re.M))
+
+
 def tour_stage_errors(step: dict[str, Any], abstract_paragraphs: int) -> list[str]:
     """Same rules as tour.js stageProblems: a known overlay, an abstract paragraph and a pause in range,
     a `via:` in the transition grammar and a `style:` of a few words."""
@@ -695,6 +702,8 @@ def tour_stage_errors(step: dict[str, Any], abstract_paragraphs: int) -> list[st
         problems.append(f"poke {step['poke']!r} not in {sorted(TOUR_POKES)}")
     if step.get("overview") is not None and step["overview"] not in (0, 1):
         problems.append(f"overview {step['overview']!r} not 0 or 1")
+    if step.get("layout") is not None and step["layout"] not in tour_layouts():
+        problems.append(f"layout {step['layout']!r} not in {sorted(tour_layouts())}")
     pause = step.get("pause")
     if pause is not None and not (isinstance(pause, (int, float)) and not isinstance(pause, bool) and 0 <= pause <= 30):
         problems.append(f"pause {pause!r} must be 0 to 30 seconds")

@@ -79,6 +79,21 @@ ok(Object.keys(await boxes()).length === 4, 'the tiles stay');
 await page.selectOption('#wm-layout', 'desk');
 ok(await tree() === 'v(human*2,h(thought,body,score))', `LAYOUT the day: ${await tree()}`);
 
+// a tour step may switch the layout (ISS-143): the step on the screens' channel, as a tour's window sends it
+await page.evaluate(() => new BroadcastChannel('soma-screens').postMessage({ type: 'step', say: 'x', layout: 'tablet' }));
+await page.waitForTimeout(300);
+ok(await tree() === 'h(level*2,thought)', `a step's layout: ${await tree()}`);
+ok((await page.textContent('#wm-status')).startsWith('The tour: TABLET'), 'the status names it');
+await page.evaluate(() => new BroadcastChannel('soma-screens').postMessage({ type: 'step', say: 'x', layout: 'nope' }));
+await page.waitForTimeout(200);
+ok(await tree() === 'h(level*2,thought)', 'an unknown layout changes nothing');
+const rules = await page.evaluate(async () => {
+  const { stageProblems } = await import('./tour.js');
+  return [stageProblems({ layout: 'desk' }), stageProblems({ layout: 'nope' })];
+});
+ok(rules[0].length === 0 && /layout nope not one of .*phone/.test(rules[1][0] ?? ''), `the tour's rule: ${rules[1][0]}`);
+await page.selectOption('#wm-layout', 'desk');
+
 // TILE MY DESKTOP with no bridge says so
 await page.route(/:8765\/wm/, r => r.abort());
 await page.click('#wm-desktop');
