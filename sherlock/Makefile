@@ -208,9 +208,9 @@ export:
 # The verification report (ISS-141): laid out from the export by lib/format/model.lua, nothing typed;
 # docs/VERIFICATION.md is the published copy (README's panel links to it).
 verification: export
-	cd .. && pandoc sherlock/report/verification.md --lua-filter=lib/format/model.lua -t gfm -s \
+	cd .. && pandoc sherlock/report/verification.md --lua-filter=lib/format/model.lua --eol=lf -t gfm -s \
 	  --template=sherlock/report/gfm.template --shift-heading-level-by=1 -o docs/VERIFICATION.md
-	cd .. && pandoc sherlock/report/verification.md --lua-filter=lib/format/model.lua -s \
+	cd .. && pandoc sherlock/report/verification.md --lua-filter=lib/format/model.lua --eol=lf -s \
 	  -o bld/usc/verification.html
 
 # U's issues as a Lean model (ISS-126): generated from ISSUES.md into bld/, checked by IssueQueries.

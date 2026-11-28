@@ -25,6 +25,7 @@ variables:
 filters:
   - ../../../lib/format/registry.lua
   - ../../../lib/format/unicode-glyphs.lua
+  - ../../../lib/format/model.lua
   - ../../../lib/format/programme-refs.lua
   - ../../../lib/format/plates.lua
   - ../../../lib/format/columns.lua
@@ -32,4 +33,5 @@ filters:
   - type: citeproc
   - ../../../lib/format/licence.lua
 metadata:
+  model-data: ../../../bld/usc/model.json
   programme-papers: ../../../registry/papers.yaml

@@ -1,0 +1,6 @@
+# The Atlas against the model
+
+The Atlas labels its claims, in its prose and under its plates. The programme models them in Lean 4: each labelled claim is a claim of the model (`TTheory.Atlas`), chained to the paper that carries it where it carries theory, and its state is computed from a witness or a refutation, never set by hand. Most of the Atlas's claims are about its own pictures: what anatomy or physics supplies (`sourced`), what is drawn for the eye (`interpretive`) and what the explorer simulates (`simulated`). Those stay open in the model until the Soma Machine's views are checked against them. The table gives each claim's labels against the model's state, with the verdict: *agrees*; *understated*, when the model proves more than the label says; *unrecorded*, a measured, sourced or simulated result the model does not hold; *unbacked*, a label stronger than the model's state; *contradicted*, a claim the model refutes. It is generated when the book is built: nothing in it is typed. The whole programme's report is `docs/VERIFICATION.md`.
+
+::: {.model-ledger ledger="TTheory.Atlas.ledger"}
+:::

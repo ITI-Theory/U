@@ -38,6 +38,7 @@ input-files:
   - appendices/D-answer-key.md
   - appendices/E-figure-credits.md
   - appendices/F-atlas-crossref.md
+  - appendices/G-model.md
   - appendices/Z-references.md
 output-file: ../../../bld/textbook/html/index.html
 resource-path:
@@ -50,6 +51,7 @@ css:
 filters:
   - ../../../lib/format/registry.lua
   - ../../../lib/format/unicode-glyphs.lua
+  - ../../../lib/format/model.lua
   - ../../../lib/format/programme-refs.lua
   - filters/atlas-crossref.lua
   - filters/course-numbering.lua
@@ -62,6 +64,7 @@ filters:
   - type: citeproc
   - ../../../lib/format/licence.lua
 metadata:
+  model-data: ../../../bld/usc/model.json
   visualize-manifest: ../../../bld/textbook/visualize/manifest.json
   visualize-src: ../visualize
   lean-root: ../../../paper/proofs
