@@ -8,7 +8,7 @@ lang: en-GB
 abstract: |
   We present the Zoomable Universal Somatic Field (zUSF), a scale-invariant
   field-theoretic architecture in which a single structural equation —
-  the Helmholtz Green's function $(\nabla^2 + k^2)G(x,x') = \delta(x-x')$ —
+  the Helmholtz Green's function $(\nabla^2 + k^2)G(x,x') = -\delta(x-x')$ —
   governs field propagation across twenty-one scale levels, from quantum
   foam ($10^{-35}$ m) to the observable universe ($10^{26}$ m). The central
   identification is that the Simple Harmonic Oscillator required by string
@@ -98,7 +98,7 @@ changes at each scale; the equation does not.
 This is not the observation that "waves are everywhere" — a qualitative
 truism — but a precise structural claim: the Green's function of any substrate
 with a characteristic oscillation frequency $k$ satisfies the Helmholtz
-equation $(\nabla^2 + k^2)G = \delta$, and the solutions of this equation
+equation $(\nabla^2 + k^2)G = -\delta$, and the solutions of this equation
 have the same form regardless of the physical medium. The propagator $G$ is
 the medium's impulse response: its answer to the question *what happens at
 $x$ given a unit perturbation at $x'$?*
@@ -135,7 +135,7 @@ of this paper.
 
 The foundational equation is the Helmholtz Green's function equation:
 
-$$(\nabla^2 + k^2)\, G(x, x') = \delta(x - x') \tag{1}$$
+$$(\nabla^2 + k^2)\, G(x, x') = -\delta(x - x') \tag{1}$$
 
 {{Visualize | the-master-equation | function-plot:wave | f="cos(k*x)/(4*pi*x)"; vary=k:1,2,4; x=[0.2,10]; xlabel="separation $|x-x'|$"; ylabel="$\mathrm{Re}\,G$"; label=fig:zsf-master-equation-green }} Equation (1) represented by the same free-space Green-function profile used immediately below: varying $k$ changes the oscillation while the $1/|x-x'|$ envelope keeps the response localised around the source.
 
@@ -155,7 +155,9 @@ point source at $x'$. Three properties are immediate:
 2. **Decay**: $|G| \sim 1/r$ as $r = |x-x'| \to \infty$ (radiation condition).
 3. **SHO structure**: For fixed $x$, the function $x' \mapsto G(x, x')$
    satisfies $(\partial^2/\partial {x'}^2 + k^2) G = \delta$ — the harmonic
-   oscillator equation in the source variable.
+   oscillator equation in the source variable. (The sign differs from (1) by convention only: in one dimension
+   $G = \sin(k|x|)/(2k)$ has a slope jump of $+1$, so $+\delta$; in three, (2) has a flux of $-1$, so $-\delta$
+   [the Lean model of this paper, `TTheory.P11`; corrected 28 November 2026].)
 
 Property 3 is the central structural identification: **the Green's function is the SHO**.
 The SHO of string theory, required at every worldsheet point, is the substrate's
@@ -183,7 +185,7 @@ the formal field-equation type is inhabited at every scale level.
 `FieldEquation σ` is inhabited. $\square$
 
 ![The 20-step scale dial: each level coloured from violet (Planck) to yellow
-(cosmic). The master equation $(\nabla^2+k^2)G=\delta$ is invariant across
+(cosmic). The master equation $(\nabla^2+k^2)G=-\delta$ is invariant across
 all levels; only $k$ changes.](figures/FA_universal_dial.png){height=70%}
 
 ## 2.3  Log-Sum-Exp and the Correspondence Limit
@@ -1257,7 +1259,7 @@ available simulation or experimental platforms.
 
 The equation is simple. The implications are large.
 
-$$\boxed{(\nabla^2 + k^2)\, G(x, x') = \delta(x - x')}$$
+$$\boxed{(\nabla^2 + k^2)\, G(x, x') = -\delta(x - x')}$$
 
 {{Visualize | conclusion | function-plot:wave | f="cos(k*x)/(4*pi*x)"; vary=k:1,3,5; x=[0.2,8]; xlabel="separation $|x-x'|$"; ylabel="$G$"; label=fig:zsf-conclusion-master-equation }} The closing boxed equation returns to the same Helmholtz Green-function shape: a source-centred response whose oscillation scale changes with $k$ while the envelope decays with distance.
 

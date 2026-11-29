@@ -44,7 +44,7 @@ The identification is exact.  The consequences are testable.
 At scale 10–12 (crustal thickness to tectonic plate scale), the Helmholtz
 equation governs seismic wave propagation:
 
-$$(\nabla^2 + k_\text{seis}^2)\, G_\text{seis}(x, x') = \delta(x - x')$$
+$$(\nabla^2 + k_\text{seis}^2)\, G_\text{seis}(x, x') = -\delta(x - x')$$
 
 where $k_\text{seis} = \omega / v_p$ is determined by the P-wave velocity
 $v_p$ of the crustal medium and the frequency $\omega$.  The Green's

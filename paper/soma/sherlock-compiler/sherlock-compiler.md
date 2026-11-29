@@ -434,7 +434,7 @@ question is about, and the consensus makes the question say.
 
 The fourth exhibit is a long paper, P11, *The Zoomable Universal Somatic
 Field*, frozen at commit `3c97a44`. It claims that one equation, the
-Helmholtz Green's function equation $(\nabla^2 + k^2) G = \delta$, governs
+Helmholtz Green's function equation $(\nabla^2 + k^2) G = -\delta$, governs
 propagation at every scale from the Planck length to the observable
 universe, and it walks through a catalogue of scales, each ending in a
 sentence beginning "Same as always."

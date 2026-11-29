@@ -523,7 +523,7 @@ Somatic Field. The model specification now includes:
 | Property | Object | Key formula |
 |---|---|---|
 | Spatial structure | Attractor landscape | $V[\Phi] = -\frac{1}{2}\Phi \cdot W \cdot \Phi$ (Hopfield) |
-| Spatial propagation | Green's function $G(x,x')$ | $(\nabla^2 + k^2)G = \delta^3(x-x')$ |
+| Spatial propagation | Green's function $G(x,x')$ | $(\nabla^2 + k^2)G = -\delta^3(x-x')$ |
 | Temporal propagation | Retarded propagator $G_R(x,t;x',t')$ | $(\Box + k^2)G_R = \delta^4(x-x')$, $G_R=0$ for $t<t'$ |
 | Memory | Memory kernel $K(\tau)$ | $K_0 e^{-\tau/\tau_m}$ |
 | Transition rate | Kramers formula | $\langle T\rangle = \frac{2\pi}{\omega_A \omega_B} e^{\Delta V/D}$ |

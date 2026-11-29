@@ -14,7 +14,7 @@ abstract: |
   self-aware physical system.  The derivation is inductive: we do not import
   M-theory and claim isomorphism; we count functional degrees of freedom and
   discover the isomorphism as a theorem.  The governing equation at every
-  scale is the Helmholtz Green's function $(\nabla^2 + k^2)G = \delta$, with
+  scale is the Helmholtz Green's function $(\nabla^2 + k^2)G = -\delta$, with
   the wavenumber $k$ varying across scale and the form of the equation
   invariant.  At the cosmological limit, this identifies the Green's function
   of spacetime — the gravitational wave propagator — as a special case of the
@@ -53,7 +53,7 @@ that a model derived from clinical observation of emotion turned out to
 
 The governing equation of the Universal Somatic Field (USF) is:
 
-$$(\nabla^2 + k^2)\, G(x, x') = \delta(x - x') \tag{1}$$
+$$(\nabla^2 + k^2)\, G(x, x') = -\delta(x - x') \tag{1}$$
 
 where $G(x, x')$ is the Green's function of the field at scale $\sigma$,
 $k = k(\sigma)$ is the wavenumber at that scale, and the equation holds in

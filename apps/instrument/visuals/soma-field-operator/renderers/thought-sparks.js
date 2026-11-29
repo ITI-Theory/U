@@ -100,7 +100,9 @@ export const thoughtSparksRenderer = {
     return {
       group,
       update(state, time, pulse) {
-        const humanScale = state.tTheory && (state.scale === 7 || state.scale === 8 || (state.visualScale >= 6.6 && state.visualScale <= 8.4));
+        // the mind row (11D): main.js rendererState chooses this renderer only there, with the [T]-Theory lens on; at
+        // 4D and 8D its INTERPRETIVE badge leaked into the physical and field rows (the app audit, ISS-127)
+        const humanScale = state.rendererId === 'thought-sparks' && state.tTheory && (state.scale === 7 || state.scale === 8 || (state.visualScale >= 6.6 && state.visualScale <= 8.4));
         group.visible = humanScale;
         if (!humanScale) return;
         const dt = Math.min(0.08, Math.max(0.004, time - lastTime || 0.016));

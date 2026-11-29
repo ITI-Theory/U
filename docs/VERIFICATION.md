@@ -22,7 +22,7 @@ by `lib/format/model.lua`. Nothing here is typed.
 
 ## The papers
 
-214 claims: 135 kernel-verified, 0 derived under assumptions, 0
+216 claims: 137 kernel-verified, 0 derived under assumptions, 0
 frontier, 42 open, 37 refuted, 0 inconsistent.
 
 ### What the model refutes
@@ -137,10 +137,10 @@ Lean, or weaken the label); *contradicted*, a claim the model refutes.
 
 | Document           | Rows | Agree | Understated | Unrecorded | Unbacked | Contradicted |
 |--------------------|------|-------|-------------|------------|----------|--------------|
-| Atlas              | 146  | 110   | 0           | 35         | 0        | 1            |
+| Atlas              | 146  | 110   | 1           | 35         | 0        | 0            |
 | Background         | 29   | 28    | 0           | 1          | 0        | 0            |
 | ClinicalPsychology | 22   | 22    | 0           | 0          | 0        | 0            |
-| ComplexSystems     | 21   | 20    | 0           | 0          | 0        | 1            |
+| ComplexSystems     | 21   | 20    | 1           | 0          | 0        | 0            |
 | ComputerScience    | 25   | 22    | 0           | 3          | 0        | 0            |
 | Economics          | 20   | 20    | 0           | 0          | 0        | 0            |
 | FormalMathematics  | 22   | 20    | 0           | 2          | 0        | 0            |
@@ -155,7 +155,7 @@ Lean, or weaken the label); *contradicted*, a claim the model refutes.
 | PsychiatryASD      | 22   | 21    | 0           | 1          | 0        | 0            |
 | SocialScience      | 19   | 19    | 0           | 0          | 0        | 0            |
 | Course             | 76   | 52    | 0           | 24         | 0        | 0            |
-| **All**            | 603  | 522   | 0           | 79         | 0        | 2            |
+| **All**            | 603  | 522   | 2           | 79         | 0        | 0            |
 
 ## Reproducing it
 

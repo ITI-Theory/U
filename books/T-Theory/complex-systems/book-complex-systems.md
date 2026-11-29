@@ -16,7 +16,7 @@ abstract: |
 
 **G-ID:** *Scale-Invariant Propagator — $G$ invariant under renormalisation-group flow, where invariance means preservation of a declared response form under specified coarse-graining, not an established physical identity across all substrates* `open-hypothesis`.
 
-For complex-systems science, a propagator is a disciplined way to ask what a disturbance does after it enters a medium. In the simplest field-theoretic notation, a source $J$ produces a response $\phi$ through a kernel $G$: $\phi = G * J$, or, in a common spatial idealisation, $(\nabla^2+k^2)G(x,x')=\delta(x-x')$. The same grammar appears in diffusion, wave propagation, linear response, network Green functions, seismic inversions, and susceptibility near critical points. The attraction of the Universal Somatic Field (USF) framework is that it treats this response grammar as the organising object of the programme `interpretive`.
+For complex-systems science, a propagator is a disciplined way to ask what a disturbance does after it enters a medium. In the simplest field-theoretic notation, a source $J$ produces a response $\phi$ through a kernel $G$: $\phi = G * J$, or, in a common spatial idealisation, $(\nabla^2+k^2)G(x,x')=-\delta(x-x')$. The same grammar appears in diffusion, wave propagation, linear response, network Green functions, seismic inversions, and susceptibility near critical points. The attraction of the Universal Somatic Field (USF) framework is that it treats this response grammar as the organising object of the programme `interpretive`.
 
 The book works mainly across mesoscopic and collective scales: organism, dyad, swarm, city, institution, and culture. In the programme's notation this is roughly the band from animal and interpersonal dynamics through geographic and social organisation, while remembering that the exact twenty-scale discretisation is pedagogical rather than a measured taxonomy `derived-under-assumptions`. The zoom note is therefore: this is the complex-systems volume for scales where local interaction, coarse-graining, feedback, topology, and long-range correlation matter more than microscopic substrate detail.
 
@@ -374,7 +374,7 @@ That sequence is the scientific meaning of scale discipline in this volume, and 
 | Claim | Label | Source |
 |---|---|---|
 | The scale-invariant propagator is this book's guiding G-ID, but physical invariance across all substrates is not established. | `open-hypothesis` | Zoomable Universal Somatic Field |
-| The master equation $(\nabla^2+k^2)G=\delta$ is a reusable response grammar across several model classes. | `interpretive` | Zoomable Universal Somatic Field |
+| The master equation $(\nabla^2+k^2)G=-\delta$ is a reusable response grammar across several model classes. | `interpretive` | Zoomable Universal Somatic Field |
 | The twenty-scale catalogue is a pedagogical and formal scale architecture, not a measured taxonomy with settled scale count. | `derived-under-assumptions` | Zoomable Universal Somatic Field |
 | Scale-invariance derived from compactification is not established for empirical complex systems. | `open-hypothesis` | Zoomable Universal Somatic Field; standard RG methodology |
 | Hopfield energy provides a finite attractor-landscape model for affective dynamics. | `kernel-verified` | Soma-Field paper; Hopfield 1982 |

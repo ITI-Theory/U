@@ -101,6 +101,16 @@ await page.waitForTimeout(300);
 ok(await page.locator('.two-screens').isVisible() && await hashHas('screens') === 'two', 'SCREENS two: the panel, hash screens=two');
 await choose('#screens-mode', 'one');
 
+// USF MODEL: the catalogue as a ladder with a branch (P11's repair) beside the paper's order
+await page.evaluate(() => { location.hash = 'model=universal-20-branch&level=compact-object'; });
+await page.waitForTimeout(1500);
+const branch = await page.evaluate(() => ({ sel: document.querySelector('#implementation').value, scale: document.querySelector('.scale-readout, #scale-readout')?.textContent ?? document.body.innerText.match(/13b \/ [^\n]+/)?.[0] ?? '' }));
+ok(branch.sel === 'universal-20-branch' && /13b/.test(branch.scale), `USF MODEL universal-20-branch: compact objects a branch beside Stellar (${branch.scale.trim().slice(0, 40)})`);
+await page.evaluate(() => { location.hash = 'model=universal-21&level=compact-object'; });
+await page.waitForTimeout(1500);
+const orig = await page.evaluate(() => document.querySelector('.scale-readout, #scale-readout')?.textContent ?? document.body.innerText.match(/14 \/ [^\n]+/)?.[0] ?? '');
+ok(/14/.test(orig), `USF MODEL universal-21: the paper's order, compact objects at 14 (${orig.trim().slice(0, 40)})`);
+
 // HALL
 await page.goto(`${base}/index.html`);
 await page.waitForTimeout(7000);
@@ -225,6 +235,11 @@ await choose('#self-mode', 'off');
 await page.waitForTimeout(300);
 ok(await page.locator('.self-model iframe').count() === 0 && await hashHas('self') === null, 'SELF off: the copies gone, the hash cleared');
 
+// a hidden element is not drawn (a class's display once overrode `hidden`: the BOOK panel, the two screens' card and
+// the phone's tabs showed with their settings off, and the audit read their INTERPRETIVE at 4D; ISS-127)
+const drawnHidden = await page.evaluate(() => [...document.querySelectorAll('[hidden]')]
+  .filter(el => el.getClientRects().length > 0).map(el => `${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]}`));
+ok(drawnHidden.length === 0, `nothing hidden is drawn${drawnHidden.length ? ': ' + drawnHidden.join(', ') : ''}`);
 ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
 await browser.close();
 await server.close();

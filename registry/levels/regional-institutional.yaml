@@ -6,7 +6,7 @@ response_time: 10^8 s
 response_time_basis: institutional change (years)
 substrate: regional geography and institutional constraints
 field: cultural and geographic propagation
-equation: (\nabla^2+k_{\mathrm{geo}}^2)G_{\mathrm{geo}}=\delta
+equation: (\nabla^2+k_{\mathrm{geo}}^2)G_{\mathrm{geo}}=-\delta
 explain:
   cookie:
     text: Regions and institutions can guide or block how changes travel. This is a map of constraints, not a claim that a
@@ -22,7 +22,7 @@ atlas_rows:
   physical: Regional geography, infrastructure, institutions, and bounded administrative constraints.
   field: Cultural/geographic propagation through constraint boundaries and institutional channels.
   mind: Institutional memory means persistent rules, procedures, and allowed transitions; it is not a feeling institution.
-  equation_setting: (\nabla^2+k_{\mathrm{geo}}^2)G_{\mathrm{geo}}=\delta
+  equation_setting: (\nabla^2+k_{\mathrm{geo}}^2)G_{\mathrm{geo}}=-\delta
 claims:
   physical: SOURCED
   field: SOURCED

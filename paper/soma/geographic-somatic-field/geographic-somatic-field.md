@@ -14,7 +14,7 @@ abstract: |
   wave through a coupled population, and the formation and migration of ring-necked
   parakeet murmurations as an active-matter velocity field. Both phenomena occupy
   Scales 7–9 on the Universal Somatic Field scale dial and are represented by the
-  same $(\nabla^2 + k^2)G = \delta$ propagator form with substrate-appropriate
+  same $(\nabla^2 + k^2)G = -\delta$ propagator form with substrate-appropriate
   boundary conditions. The Thames Valley acts as a geographic wave-guide: its
   north-south topographic boundaries (Chilterns, North Downs) channel propagation
   along the east-west axis, selecting which patterns can survive long-range
@@ -32,7 +32,7 @@ abstract: |
 The Universal Somatic Field [@johnsonzsf2026] formalises a scale-indexed Helmholtz
 Green's function equation:
 
-$$(\nabla^2 + k^2)\, G(x, x') = \delta(x - x') \tag{1}$$
+$$(\nabla^2 + k^2)\, G(x, x') = -\delta(x - x') \tag{1}$$
 
 {{Visualize | introduction | function-plot:wave | f="cos(k*x)/(4*pi*x)"; vary=k:1,2,4; x=[0.2,10]; xlabel="separation $|x-x'|$"; ylabel="$\mathrm{Re}\,G$" }} The real part of the free-space Green's function, equation (1), at three illustrative wavenumbers $k$: an oscillation whose envelope decays as $1/|x-x'|$ — the same propagator form this paper evaluates at Scales 7-10 with geography-specific boundary conditions.
 

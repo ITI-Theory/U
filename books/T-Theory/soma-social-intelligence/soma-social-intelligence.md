@@ -161,7 +161,7 @@ that optimise for different coupling regimes — not deficits.
 This paper occupies scales 9–10 of the 20-scale USF catalogue.  The master
 equation is unchanged from the astrophysics foundation paper:
 
-$$(\nabla^2 + k^2)\, G(x, x') = \delta(x - x')$$
+$$(\nabla^2 + k^2)\, G(x, x') = -\delta(x - x')$$
 
 The foundation paper proved this at scale 19.  This paper proves it operative
 at scales 9–10 by demonstrating that dyadic rapport, group cohesion, and

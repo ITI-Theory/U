@@ -62,8 +62,11 @@ structure Entry where
   concept : Claim
   views : List View
 
-/-- The contract, concept by concept. An empty list of views: none declared yet (missing). -/
-def eDial : Entry := ⟨Core.cDial, [.everyLevel "physical", .switch "lens-physics"]⟩
+/-- The contract, concept by concept. An empty list of views: none declared yet (missing).
+    The dial, and the catalogue as a ladder with a branch (P11.cCatalogueRepaired: the USF MODEL universal-20-branch;
+    the paper's order stays as universal-21). -/
+def eDial : Entry := ⟨Core.cDial, [.everyLevel "physical", .switch "lens-physics",
+  .choice "implementation" "universal-20-branch", .choice "implementation" "universal-21"]⟩
 def eW8 : Entry := ⟨Core.cW8, [.choice "w8-mode" "grid", .choice "w8-mode" "chords"]⟩
 def eScreened : Entry := ⟨Core.cScreened, [.everyLevel "field", .switch "lens-response", .choice "reading-mode" "screened"]⟩
 def eOscillating : Entry := ⟨Core.cOscillating, [.everyLevel "field", .switch "lens-response",

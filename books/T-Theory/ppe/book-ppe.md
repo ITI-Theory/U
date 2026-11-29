@@ -16,7 +16,7 @@ abstract: |
 
 **G-ID:** *The Mandate Consensus Propagator — collective decision kernel in democratic field theory* `interpretive`. In this PPE volume the propagator is not introduced as a physical claim about parliament, price, or preference. It is the response grammar by which an impulse at one location in a social field -- a policy, argument, shock, rule, tax, court judgment, protest, or offer -- changes the feasible trajectories of agents elsewhere. The useful question is therefore: what does the field do after it is perturbed, and which assumptions must hold before a theorem from one domain travels to another?
 
-The zoom note is Scale 7 to Scale 13: person, dyad, institution, market, and mandate. At Scale 7, the language is agency, preference, and well-being. At Scale 10 to 12 it is coordination, exchange, and welfare. At Scale 12 to 14 it is institution, law, legitimacy, and collective action. The same formal template, $(\nabla^2+k^2)G=\delta$, is used here as a scale-indexed modelling scaffold `derived-under-assumptions`, not as an ontological identity between subjective life and the state.
+The zoom note is Scale 7 to Scale 13: person, dyad, institution, market, and mandate. At Scale 7, the language is agency, preference, and well-being. At Scale 10 to 12 it is coordination, exchange, and welfare. At Scale 12 to 14 it is institution, law, legitimacy, and collective action. The same formal template, $(\nabla^2+k^2)G=-\delta$, is used here as a scale-indexed modelling scaffold `derived-under-assumptions`, not as an ontological identity between subjective life and the state.
 
 # Introduction: PPE as the hardest translation problem
 

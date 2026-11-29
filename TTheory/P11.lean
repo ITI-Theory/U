@@ -127,6 +127,16 @@ instance : Refutation cSource := .of fun h => by
   have := tendsto_nhds_unique (h 0) (flux_limit 0)
   norm_num at this
 
+/-- The repair (the author, 28 Nov: "write the source as −δ in eq. (1), as P10 does"): eq. (2)'s `G` unchanged,
+    the source `−δ`: the flux out of a small sphere tends to `−1`, which is what `−δ` asks. -/
+def cSourceRepaired : Claim where
+  id := "P11.eq1-2-repaired"
+  text := "(∇² + k²) G = −δ (1, repaired as P10 writes it), with G = e^{ik|x-x'|}/(4π|x-x'|) (2): a unit \
+    source at x', the flux out of a small sphere −1."
+  statement := ∀ k : ℝ, Tendsto (fun r => 4 * π * r ^ 2 * deriv (green k) r) (𝓝[>] 0) (𝓝 (-1))
+
+instance : Witness cSourceRepaired := .of flux_limit
+
 def cCorrespondence : Claim where
   id := "P11.eq4"
   text := "lim_{β→∞} softmax(β·z)_i = 1[i = argmax z]: the correspondence limit (every entry below \
@@ -186,9 +196,23 @@ def cCatalogue : Claim where
 instance : Refutation cCatalogue :=
   .of (by show ¬ catalogue.Pairwise (· < ·); decide)
 
-/-- P11's claims, in the paper's order. -/
+/-- The repair (the author, 28 Nov: compact objects "a branch, not a step on the ladder ... can this be an
+    option"): the ladder without Scale 14 climbs strictly by length; Black Holes and Compact Objects is a branch
+    off it (beside Stellar). The paper's order stays as the other option (the Soma Machine's CATALOGUE setting). -/
+def ladder : List ℤ := catalogue.eraseIdx 14
+
+def cCatalogueRepaired : Claim where
+  id := "P11.catalogue-repaired"
+  text := "The twenty-scale catalogue as a ladder with a branch: without Black Holes and Compact Objects (a \
+    branch beside Stellar) it climbs from the quantum foam to the observable universe, each scale larger."
+  statement := ladder.Pairwise (· < ·) ∧ catalogue[14]? = some 13
+
+instance : Witness cCatalogueRepaired :=
+  .of (show ladder.Pairwise (· < ·) ∧ catalogue[14]? = some 13 by decide)
+
+/-- P11's claims, in the paper's order; the repairs after their claims. -/
 def claims : List Claim :=
-  [cSource, cCorrespondence, cEleven, cTrauma, cCatalogue, cLedger, cFMHN]
+  [cSource, cSourceRepaired, cCorrespondence, cEleven, cTrauma, cCatalogue, cCatalogueRepaired, cLedger, cFMHN]
 
 #status claims
 

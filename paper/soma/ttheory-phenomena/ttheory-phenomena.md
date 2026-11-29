@@ -68,7 +68,7 @@ physics [@schreiber2013]. This is stated as a hypothesis, not a theorem.
 
 The master field equation of the USF at any scale $n$ is:
 
-$$(\nabla^2 + k^2(n))\,G(x, x') = \delta(x - x')$$
+$$(\nabla^2 + k^2(n))\,G(x, x') = -\delta(x - x')$$
 
 {{Visualize | the-greens-function-is-substrate-independent | function-plot:wave | f="cos(k*x)/(4*pi*x)"; x=[0.5,12]; k=2; xlabel="distance from the source $r$"; ylabel="Re $G(r)$ (illustrative $k$)" }} The standard outgoing free-space solution of the Helmholtz equation above (real part, illustrative wavenumber $k$): the same structural form the text treats as unchanged across carriers, only $k$ and the coupling constant differing.
 
@@ -224,7 +224,7 @@ knowledge that both are governed by the same master equation.
 
 The stone is in the water. The field is already propagating.
 
-$$\boxed{(\nabla^2 + k^2)\,G = \delta}$$
+$$\boxed{(\nabla^2 + k^2)\,G = -\delta}$$
 
 {{Visualize | conclusion | function-plot:wave | f="cos(k*x)/(4*pi*x)"; x=[0.5,12]; k=2; value_at=1; expect_value="-0.033115"; xlabel="distance from source $r$"; ylabel="illustrative Re $G(r)$" }} The closing Helmholtz equation shown as the same illustrative outgoing Green's-function profile used earlier: a damped oscillatory response away from a source. The renderer checked the plotted value at $r=1$ for this illustrative $k=2$ curve; this is a visual map of the equation's structural form, not evidence about cultural propagation.
 

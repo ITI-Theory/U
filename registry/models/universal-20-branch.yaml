@@ -1,0 +1,57 @@
+# The universal catalogue as a ladder with a branch (the author, 28 Nov: compact objects "a branch, not a step on
+# the ladder ... can this be an option"; ISS-130). P11's twenty-scale order puts compact objects (10^3-10^10 m)
+# after Stellar (10^11 m), the one step where length falls (TTheory.P11: refuted); here the ladder climbs strictly
+# by length and compact objects branch off beside Stellar (13b): TTheory.P11.cCatalogueRepaired. The paper's
+# order stays as universal-21, the other option (the USF MODEL setting).
+id: universal-20-branch
+label: 0-19 + 13b / Ladder with a branch
+description: The universal catalogue climbing strictly by length; compact objects
+  a branch beside Stellar (13b).
+paths:
+- micro-to-life
+- animal-to-flock
+- geological-to-stellar
+- galactic-to-cosmic
+levels:
+- coordinate: 0
+  level: quantum-foam
+- coordinate: 1
+  level: string-boundary
+- coordinate: 2
+  level: nuclear
+- coordinate: 3
+  level: atomic
+- coordinate: 4
+  level: molecular
+- coordinate: 5
+  level: cellular-synaptic
+- coordinate: 6
+  level: whole-brain-cemi
+- coordinate: 7
+  level: human-vertebrate
+- coordinate: 8
+  level: animal-swarm
+- coordinate: 9
+  level: society-city
+- coordinate: 10
+  level: geological
+- coordinate: 11
+  level: planetary
+- coordinate: 12
+  level: orbital-system
+- coordinate: 13
+  level: stellar
+- coordinate: 13b
+  level: compact-object
+- coordinate: 14
+  level: galactic-disc
+- coordinate: 15
+  level: galactic-halo
+- coordinate: 16
+  level: galaxy-cluster
+- coordinate: 17
+  level: cosmic-filaments
+- coordinate: 18
+  level: observable-universe
+- coordinate: 19
+  level: cosmic-web

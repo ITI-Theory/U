@@ -88,7 +88,7 @@ oscillators? — is deferred.
 
 ## The Identification
 
-The Green's function of the Helmholtz equation $(\nabla^2 + k^2) G = \delta$
+The Green's function of the Helmholtz equation $(\nabla^2 + k^2) G = -\delta$
 satisfies:
 
 $$G(x, x') = \frac{e^{ik|x-x'|}}{4\pi|x-x'|}$$
@@ -130,7 +130,7 @@ are the Fourier modes of the Green's function's dependence on the source
 position. The string spectrum is the spectrum of the propagator.
 
 **3. Scale invariance is encoded.** The Green's function equation
-$(\nabla^2 + k^2) G = \delta$ is represented at every scale (with $k$ varying)
+$(\nabla^2 + k^2) G = -\delta$ is represented at every scale (with $k$ varying)
 in the model. One equation form. Twenty scale levels.
 
 ---
@@ -209,7 +209,7 @@ is type-encoded in `UniversalSomaticField.scaleNames`:
 | 15 | Galactic | Dark matter halo | Gravitational lensing kernel |
 | 19 | Cosmological | Observable universe | Gravitational wave propagator |
 
-At every level, the structural equation is $(\nabla^2 + k^2(n)) G = \delta$.
+At every level, the structural equation is $(\nabla^2 + k^2(n)) G = -\delta$.
 The boundary conditions and wavenumber $k(n)$ change; the equation does not.
 
 ---

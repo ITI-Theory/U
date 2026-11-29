@@ -171,7 +171,7 @@ with $\tau_m=1/(kv_s)$. Present response is then shaped by convolution with past
 
 The propagator vocabulary generalises the model. The spatial master equation is the Helmholtz-style Green's-function equation,
 
-$$(\nabla^2+k^2)G(x,x')=\delta(x-x'),$$
+$$(\nabla^2+k^2)G(x,x')=-\delta(x-x'),$$
 
 {{Visualize | what-t-theory-claims | function-plot:soma | f="sin(k*abs(x))/(2*k)"; vary=k:0.5,1,2; x=[-10,10]; xlabel="$x-x'$"; ylabel="$\mathrm{Re}\,G$" }} The one-dimensional free-space reduction of the equation above, $\mathrm{Re}\,G(x-x')=\sin(k|x-x'|)/(2k)$, at three wavenumbers $k$: the propagator oscillates faster for a larger $k$. Boundary conditions, dimensionality, and substrate are suppressed in this reduction.
 

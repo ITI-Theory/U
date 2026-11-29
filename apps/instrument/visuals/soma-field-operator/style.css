@@ -2,6 +2,9 @@
 
 :root { --ink: #05070e; --cyan: #14e5ff; --violet: #8f47ff; --pink: #ff3bce; --emf: #56f0a2; --gold: #f6c75a; --text: #eaf5ff; }
 * { box-sizing: border-box; }
+/* `hidden` always hides, whatever a class's display says: the BOOK panel, the two screens' card and the phone's tabs
+   showed while hidden (the app audit's INTERPRETIVE at 4D and 8D, ISS-127); settings-check fails on any such element */
+[hidden] { display: none !important; }
 html, body, main { width: 100%; min-height: 100%; margin: 0; background: var(--ink); overflow: hidden; }
 canvas { display: block; width: 100vw; height: 100vh; }
 .wm-panel { min-width: 220px; min-height: 120px; }
