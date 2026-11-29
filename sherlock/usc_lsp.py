@@ -28,7 +28,7 @@ U = Path(__file__).resolve().parents[1]
 MODEL = U / "bld" / "usc" / "model.json"
 FINDINGS = [("USC", U / "bld" / "sherlock" / "usc.txt"), ("Sherlock", U / "bld" / "sherlock" / "ledger.txt"),
             ("Layer", U / "bld" / "sherlock" / "layer.txt"), ("Equations", U / "bld" / "sherlock" / "equations-match.txt"),
-            ("AI use", U / "bld" / "sherlock" / "ai-use.txt")]
+            ("AI use", U / "bld" / "sherlock" / "ai-use.txt"), ("USM links", U / "bld" / "sherlock" / "usm-links.txt")]
 FINDING = re.compile(r"^(.+?):(\d+)(?::(\d+))?:\s*(error|warning|note|info):\s*(.*)$")
 SEVERITY = {"error": 1, "warning": 2, "note": 3, "info": 3}
 WORD = re.compile(r"[A-Za-z0-9_.\-]+")

@@ -39,9 +39,18 @@ local CONCEPTS = {
   generic = true, wave = true, quantum = true, neural = true, soma = true,
   earth = true, cosmic = true,
 }
-local LAYOUT = { label = true, width = true, height = true, opener = true, display = true }
+local LAYOUT = { label = true, width = true, height = true, opener = true, display = true, usm = true }
 
 local manifest_path, src_prefix, lean_root = nil, "visualize", nil
+-- `usm=<view>` (ISS-127): the Soma Machine view that shows the figure's concept, a link after the caption in every
+-- format (HTML, the online PDF, print: the place named and the address), checked by `make -C sherlock usm-links`
+local usm_base = "https://www.t-theory.org/"
+
+local function usm_place(view)
+  local level, dim, voyage = view:match("level=([%w%-]+)"), view:match("dim=(%d+)"), view:match("voyage=([%w%-]+)")
+  local name = ((voyage or level or "the Soma Machine"):gsub("%-", " ")):gsub("^%l", string.upper)
+  return dim and (name .. ", " .. dim .. "D") or name
+end
 local specs = {}
 local info = {}   -- id -> { vary, primitive, concept }: what the HTML extras need
 
@@ -162,7 +171,14 @@ local function visualize(para, seen)
   local id = "viz-" .. pandoc.utils.sha1(table.concat(canon, "\n")):sub(1, 12)
   specs[#specs + 1] = { id = id, context = context, primitive = primitive, concept = concept,
     params = render, caption = pandoc.utils.stringify(caption), document = document_name() }
-  info[id] = { vary = render.vary, primitive = primitive, concept = concept }
+  info[id] = { vary = render.vary, primitive = primitive, concept = concept, usm = params.usm }
+  if params.usm then
+    if not params.usm:match("^[%w%-_.=&]+$") then fail("usm= is a Soma Machine view (key=value&...): '" .. params.usm .. "'") end
+    caption = caption:clone()
+    caption:extend({ pandoc.Space(), pandoc.Link({ pandoc.Str("(in"), pandoc.Space(), pandoc.Str("the"), pandoc.Space(),
+      pandoc.Str("Soma"), pandoc.Space(), pandoc.Str("Machine:"), pandoc.Space(), pandoc.Str(usm_place(params.usm) .. ")") },
+      usm_base .. "#" .. params.usm) })
+  end
 
   local attrs = {}
   if params.width then attrs.width = params.width end
@@ -235,7 +251,8 @@ local function fig_extras(fig)
     out[#out + 1] = pandoc.Para({ pandoc.Image(caption, (src:gsub("%.png$", "-sweep.png")), "", pandoc.Attr("", { "visualize-sweep" })) })
     out[#out + 1] = pandoc.Para(caption)
   end
-  local view = MOVING[i.primitive] and MOVING[i.primitive](i.concept)
+  -- an explicit usm= is in the caption already; the "see it move" default only for figures without one
+  local view = not i.usm and MOVING[i.primitive] and MOVING[i.primitive](i.concept)
   if view then
     out[#out + 1] = pandoc.Para({ pandoc.Str("See"), pandoc.Space(), pandoc.Str("it"), pandoc.Space(), pandoc.Str("move:"), pandoc.Space(),
       pandoc.Str("in"), pandoc.Space(), pandoc.Str("the"), pandoc.Space(), pandoc.Str("Soma"), pandoc.Space(), pandoc.Str("Machine,"), pandoc.Space(),
@@ -323,6 +340,7 @@ function Pandoc(doc)
   if m["visualize-manifest"] then manifest_path = pandoc.utils.stringify(m["visualize-manifest"]) end
   if m["visualize-src"] then src_prefix = pandoc.utils.stringify(m["visualize-src"]) end
   if m["lean-root"] then lean_root = pandoc.utils.stringify(m["lean-root"]) end
+  if m["usm-base"] then usm_base = pandoc.utils.stringify(m["usm-base"]) end
   if m["visualize-show"] then
     show_mode = pandoc.utils.stringify(m["visualize-show"])
     if show_mode ~= "all" and show_mode ~= "selected" and show_mode ~= "none" then

@@ -24,7 +24,7 @@ $$\dot\theta = \omega, \qquad \omega = 2\pi f = \frac{2\pi}{T}.$$
 
 A resting heart at $1.2\,\mathrm{Hz}$, for example, has $\omega = 2\pi\times1.2 = 7.5\,\mathrm{rad\,s^{-1}}$. The description throws away the size and shape of each cycle and keeps only its timing. This is a good approximation for a **self-sustained oscillator**, one that has its own energy supply and returns to its preferred cycle after a disturbance, unlike the damped oscillators of @ch:response. When such oscillators are coupled weakly, the coupling cannot change the shape of their cycles much; it can only nudge their timing. The whole story of synchronisation is then a story about phases.
 
-{{Visualize | sec:groups-describing-rhythm-phase | function-plot:neural | f="2*pi*1.2*x"; x=[0,1]; value_at=1; xlabel="time $t$ (s)"; ylabel="phase $\theta$ (rad)"; height=26% }} For the chapter's resting-heart example at $1.2\,\mathrm{Hz}$, phase rises at a constant rate of $\omega = 7.5\,\mathrm{rad\,s^{-1}}$: after one second the oscillator has advanced $1.2$ cycles, or about $7.5$ radians of unwrapped phase.
+{{Visualize | sec:groups-describing-rhythm-phase | function-plot:neural | f="2*pi*1.2*x"; x=[0,1]; value_at=1; xlabel="time $t$ (s)"; ylabel="phase $\theta$ (rad)"; height=26%; usm=level=dyad&dim=8 }} For the chapter's resting-heart example at $1.2\,\mathrm{Hz}$, phase rises at a constant rate of $\omega = 7.5\,\mathrm{rad\,s^{-1}}$: after one second the oscillator has advanced $1.2$ cycles, or about $7.5$ radians of unwrapped phase.
 
 ::: {.check-your-learning}
 A person walks at two steps per second. What are the period and angular frequency of the stepping rhythm? (Answer: $T = 0.5\,\mathrm{s}$, $\omega = 4\pi = 12.6\,\mathrm{rad\,s^{-1}}$.)

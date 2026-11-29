@@ -36,7 +36,7 @@ Charcoal from an ancient hearth contains $30\,\%$ of the carbon-14 found in livi
 **Significance.** The fire burned about ten thousand years ago, near the end of the last ice age. Radiocarbon ages are corrected with calibration curves, because the production of carbon-14 in the atmosphere has varied; the correction is a few per cent at this age.
 :::
 
-{{Visualize | ex:earth-dating-charcoal | function-plot:earth | f="2^(-x/T14)"; T14=5730; x=[0,20000]; value_at=9950; expect_value=0.30; hline="0.30, 0.25"; vline="9950, 11460"; xlabel="time (years)"; ylabel="fraction of carbon-14 remaining"; height=24% }} Carbon-14 decay from the law above, using the worked charcoal example. The red point marks the chapter's $30\,\%$ sample at about $9950$ years; the dotted guides show $25\,\%$ at exactly two half-lives, $11\,460$ years.
+{{Visualize | ex:earth-dating-charcoal | function-plot:earth | f="2^(-x/T14)"; T14=5730; x=[0,20000]; value_at=9950; expect_value=0.30; hline="0.30, 0.25"; vline="9950, 11460"; xlabel="time (years)"; ylabel="fraction of carbon-14 remaining"; height=24%; usm=level=geological&dim=4 }} Carbon-14 decay from the law above, using the worked charcoal example. The red point marks the chapter's $30\,\%$ sample at about $9950$ years; the dotted guides show $25\,\%$ at exactly two half-lives, $11\,460$ years.
 
 ::: {.check-your-learning}
 What fraction of the Earth's original uranium-238 is left today? (Answer: $2^{-4.54/4.47} = 0.49$, about half: the Earth is almost exactly one uranium-238 half-life old.)

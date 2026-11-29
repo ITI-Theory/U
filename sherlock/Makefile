@@ -16,7 +16,7 @@ NEXTKB_URL := https://www.qrg.northwestern.edu/nextkb/nextkb_files_20190107.zip
 NEXTKB_ZIP := $(RAW)/nextkb_files_20190107.zip
 NEXTKB_SHA := 5489856b64c9db1c69965ecb6a9a82382ddffd3fdf76c571b8bbde97405d7b79
 
-.PHONY: usc-lsp layer-check equations-match ai-use cover-letters counts-check axioms field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
+.PHONY: usc-lsp layer-check equations-match ai-use cover-letters counts-check axioms usm-links field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
 
 help:
 	$(info Sherlock (ISS-055), outputs in bld/sherlock/)
@@ -70,6 +70,7 @@ help:
 	$(info   ai-use      each paper's AI-use declaration, and the commits it is written from (bld/sherlock/ai-use.md; ISS-137))
 	$(info   cover-letters each paper's cover letter, from its affidavit and its model (bld/sherlock/cover-letters/; ISS-137))
 	$(info   counts-check lib/format/counts.lua on its fixture: a count in prose read from the build that made it (ISS-131))
+	$(info   usm-links   every figure's usm= view is one the Soma Machine has (bld/sherlock/usm-links.txt; ISS-127))
 	$(info   axioms      the axioms: what each assumes, which document says it, what rests on it (docs/AXIOMS.md; ISS-141))
 	$(info   layer-check the layer compiler on a layer of every kind: a guest's proof, sorry, a disproof (sherlock/layer.py; ISS-142))
 	$(info   field-readings where a publication chooses the field equation's reading (bld/sherlock/field-readings.md; ISS-142))
@@ -278,6 +279,9 @@ contract: usm
 
 # The verification report (ISS-141): laid out from the export by lib/format/model.lua, nothing typed;
 # docs/VERIFICATION.md is the published copy (README's panel links to it).
+usm-links:
+	cd .. && $(PYTHON) sherlock/usm_links.py
+
 axioms:
 	cd .. && $(PYTHON) sherlock/axioms.py
 	cd .. && pandoc sherlock/report/axioms.md --lua-filter=lib/format/axioms.lua --eol=lf -t gfm -s \

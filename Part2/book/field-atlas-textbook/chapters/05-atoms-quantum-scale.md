@@ -22,7 +22,7 @@ Light is an electromagnetic wave, as @ch:fields described, but it delivers its e
 
 $$E = hf = \frac{hc}{\lambda},$$
 
-{{Visualize | sec:atoms-light-arrives-packets | function-plot:quantum | f="1240/x"; x=[380,750]; xlabel="wavelength $\lambda$ (nm)"; ylabel="photon energy $E$ (eV)"; value_at=656; expect_value=1.89 }} Photon energy across the visible spectrum, $E=hc/\lambda$ with $hc=1240$ eV nm: violet photons carry about 3.3 eV, red about 1.7; hydrogen's red line at 656 nm, 1.89 eV.
+{{Visualize | sec:atoms-light-arrives-packets | function-plot:quantum | f="1240/x"; x=[380,750]; xlabel="wavelength $\lambda$ (nm)"; ylabel="photon energy $E$ (eV)"; value_at=656; expect_value=1.89; usm=level=atomic&dim=4 }} Photon energy across the visible spectrum, $E=hc/\lambda$ with $hc=1240$ eV nm: violet photons carry about 3.3 eV, red about 1.7; hydrogen's red line at 656 nm, 1.89 eV.
 
 where $h = 6.626\times10^{-34}\,\mathrm{J\,s}$ is **Planck's constant**. At atomic scales the joule is inconveniently large, so energies are quoted in **electronvolts**: $1\,\mathrm{eV} = 1.602\times10^{-19}\,\mathrm{J}$, the energy an electron gains crossing one volt. In these units the product $hc$ takes a value worth memorising:
 

@@ -64,6 +64,7 @@ $$N(t) = N_0\,e^{-t/\tau}$$ {#eq:decay}
 |---|---|
 | `label=fig:name` | numbered figure, referable as `@fig:name` |
 | `opener=true` | chapter banner: full text width, at most a third of the page (use a wide `aspect`) |
+| `usm=<view>` | the Soma Machine view that shows the figure's concept (`level=stellar&dim=4`, as a tour's view): after the caption, "(in the Soma Machine: Stellar, 4D)", linked to the view (`usm-base`, default t-theory.org); checked by `make -C sherlock usm-links` |
 | `width=70%` | width on the page |
 | `height=40%` | height cap (percent of text height; default 32 % in the A4 book) |
 | `aspect=1.6` | drawing width / height |

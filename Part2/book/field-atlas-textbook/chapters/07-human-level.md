@@ -22,7 +22,7 @@ Landscapes and stability (@sec:m-vec-stability); exponentials (@sec:m-change-exp
 
 $$\gamma\dot{x} = -U'(x) + F(t),$$
 
-{{Visualize | sec:human-state-landscape | energy-landscape:soma | U="x^4/4 - x^2/2 - F*x"; vary=F:0,0.2,0.4; x=[-2,2]; xlabel="state $x$"; ylabel="$U(x)-Fx$" }} A steady push $F$ tilts the landscape: the state slides to the bottom of the tilted valley; past a critical push, about 0.38 here, the shallower valley vanishes and the state must move to the other.
+{{Visualize | sec:human-state-landscape | energy-landscape:soma | U="x^4/4 - x^2/2 - F*x"; vary=F:0,0.2,0.4; x=[-2,2]; xlabel="state $x$"; ylabel="$U(x)-Fx$"; usm=level=human-vertebrate&dim=8 }} A steady push $F$ tilts the landscape: the state slides to the bottom of the tilted valley; past a critical push, about 0.38 here, the shallower valley vanishes and the state must move to the other.
 
 where $x$ is the state, $U(x)$ is a **landscape** whose downhill slope is the restoring force, $\gamma$ is a friction coefficient, and $F(t)$ is any outside push. The state slides downhill and stops at the bottom of a valley. Near a valley floor the landscape is a parabola, $U \approx \tfrac12kx^2$, where $k = U''$ is the **curvature**. The equation becomes $\gamma\dot{x} = -kx$, so a displacement dies away as $e^{-t/\tau}$ with **relaxation time**
 

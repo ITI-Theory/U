@@ -7264,7 +7264,7 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
 - [ ] The dual clock (21 Nov): the level's true period beside a visual tempo an eye can follow, one
       waveform shape per level, the live trace in the HUD.
 
-- [ ] (author, 28 Nov 14:3x: "run usc on usm to make sure that it doesnt just "fit" usf, but the right
+- [x] (author, 28 Nov 14:3x: "run usc on usm to make sure that it doesnt just "fit" usf, but the right
       concepts in USF/T-T are actually visualized in the USM ... where do we specify this?") The visualisation
       contract. Where: in Lean, on the concepts of the [T]-Theory core (ISS-141's layer after the books: one dial,
       one W8, one field equation), not in the .md. Default: every core concept is to be visualised, with explicit
@@ -7277,7 +7277,12 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       checked against the core, rendered as a deep link in HTML and the online PDF, a printed reference ("USM: Scale
       dial > Organism") plus the link in print; local PDFs link to stable published URLs. Build it with the core;
       meanwhile the books' visual concepts (the Atlas first) are noted as they are modelled.
-- [ ] (author, 28 Nov 15:xx: "philosopy <-> USM ... dreams, thoughts, emotions in UI ... be bold here pls")
+      (29 Nov 03:xx, Copilot) Both parts: the contract (TTheory/Contract.lean, 28 Nov; 17 of 17 shown) and the documents'
+      pointers: a figure's `usm=<view>` (lib/format/visualize.lua, docs/VISUALIZE.md) puts "(in the Soma Machine: Stellar,
+      4D)" after its caption, linked to the view on t-theory.org, in HTML, the online PDF and print alike; every such view
+      checked by the tour language's rules (`make -C sherlock usm-links`, its findings in the editors). First pass: the
+      course's nine level chapters (atoms to the dark sectors), each chapter's first figure; the course builds (156 figures).
+- [x] (author, 28 Nov 15:xx: "philosopy <-> USM ... dreams, thoughts, emotions in UI ... be bold here pls")
       Philosophy made visible, each a row of the visualisation contract with its label; for the USM phase:
       (1) the threshold as a sea surface (consciousness_dichotomy): modes below move other currents unseen,
           a crossing breaks into light; the line is hard, the experience above it varies;
@@ -7299,6 +7304,9 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
           derived tethered to its class, open a ghost, refuted cracked, inconsistent flickering); USM
           reads the census, so it cannot overclaim;
       (9) the book as an impulse (Ch. 19): reading inside USM, the text a source J(t), scrolling is time.
+      (29 Nov, Copilot) All nine shown: the contract's ideas 1-9 (TTheory/Contract.lean, kernel-verified against the app's
+      model), each a setting with its hash (READING, DREAM, the two screens, EYE FEELING, SELF, the hall, epistemic light,
+      BOOK; docs/USM.md).
 - [ ] (author, 28 Nov 16:xx: "move the 'final' refactor of USM to USC ... where you have some choices, where possible
       implement both with option in settings ... so the question has a screen reference ... we can always remove them
       later ... would massively speed things up AND maintain my control") The USM refactor under USC. Instead of
