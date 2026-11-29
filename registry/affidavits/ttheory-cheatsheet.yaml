@@ -4,8 +4,8 @@ document: CS1
 title: '[T]-Theory Cheatsheet'
 source:
   file: books/T-Theory/booklet/booklet_body.md
-  commit: db050b07
-  sha256: 08da38a1b8aea7ea7074005ad88459908b02b4c51208d51d1eb721f1ba47636a
+  commit: ff45798c
+  sha256: d0237d8dff7d22254cc7fe298f05cbe7c6f1fa81cf477943cd98e80aac15d345
 lean: []
 microtheories: {}
 claims:
@@ -181,7 +181,7 @@ claims:
   disposition: fixed 29 Nov (ISS-130, the cheatsheet corrected; it read λ₁, which is 0 for every graph)
 - id: CS15
   quote: Gutenberg-Richter $b \approx 1$ is empirical; read as a universality class (proposed).
-  lines: [182, 193]
+  lines: [177]
   kind: ledger
   finding: b is said to be empirical and the universality-class reading proposed (no class with b = 3 beta/2 = 1 is named; mean field gives 3/4), as the geophysics book says
   verdict: consistent
@@ -202,8 +202,8 @@ claims:
   ledger: sherlock/Fishing/Games.lean (potential_max_nash, no_energy); ISS-126
   disposition: fixed 29 Nov (ISS-130, the cheatsheet corrected; it read the identity unqualified, false in general)
 - id: CS17
-  quote: is modelled (physlib's oscillator), proposed as the lowest-order
-  lines: [148]
+  quote: proposed as the lowest-order term of the $G_2$ moduli metric of $X_7$, open, flat in the Lean
+  lines: [124]
   kind: ledger
   finding: omega^2 = k/m is physlib's oscillator in the Lean (modelled); the moduli metric is now G2's of X_7, open and flat in the Lean (X7_is_7D_product), not a Calabi-Yau threefold's
   verdict: consistent
