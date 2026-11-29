@@ -77,6 +77,20 @@ WHERE IT WORKS                                                  *usc-root*
 
 Inside a clone of ITI-Theory/U, or anywhere when $USC_U names one (a chat in another folder).
 
+CREDITS                                                         *usc-credits*
+
+The tools this plugin calls build OpenCyc in Lean from NextKB. As NextKB's licence asks:
+
+    This work includes data from NextKB, which was compiled by the
+    Qualitative Reasoning Group at Northwestern University. NextKB is
+    freely available under the Creative Commons Attribution 4.0 license
+    from http://qrg.northwestern.edu/nextkb/index.html. The included data
+    was created by contributors to the Qualitative Reasoning Group,
+    contributors to Cycorp's OpenCyc, University of California at
+    Berkeley's FrameNet project, the VerbNet project, and Princeton
+    University's WordNet project. For details of attributions, please see
+    http://www.qrg.northwestern.edu/nextkb/license.html
+
 SETUP                                                           *usc-setup*
 
 The plugin sets itself up on load. To call setup yourself: >lua

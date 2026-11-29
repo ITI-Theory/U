@@ -8603,6 +8603,9 @@ generated, not in git ... so we must export as artifacts ... am i right?"
 
 ---
 
+      (29 Nov 07:10, Copilot) The editor extensions, done: the credit text verbatim in a Credits section of the VS Code
+      extension's README (its Marketplace and Extensions page) and of usc.nvim's (README, `:help usc-credits`). Left: the
+      sherlock binary and the OpenCyc library's release, when they exist (ISS-141, ISS-140).
 ## ISS-141: [T]-Theory as a Lean model: Lean the source, every "how many" a theorem — OPEN
 
 {{Tags area.sherlock, area.theory}}
