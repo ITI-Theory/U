@@ -1,0 +1,56 @@
+# Sherlock affidavit: The Field Atlas, How to Read (ISS-139: the Atlas's counts against the registry and the other documents).
+id: atlas-how-to-read
+document: ATLAS
+title: The Field Atlas, How to Read
+source:
+  file: Part2/book/field-atlas/front/1-how-to-read.md
+  commit: 8743f5e
+  sha256: 5905e07655ff23b1833c4792e96efc6677758550825831ed5769c500c3d50aa4
+lean: []
+microtheories: {}
+claims:
+- id: H1
+  quote: The ladder has thirty-one levels.
+  lines:
+  - 5
+  kind: cross-paper
+  finding: 'The Atlas (ISS-139): the five sectors'' levels, 5 + 4 + 10 + 5 + 7 = 31 (as the ladder''s table), the registry''s
+    31, the course (chapters 1 and 4) and the models'' registry'
+  verdict: consistent
+  label: kernel-verified
+  lean: null
+  check:
+  - template: sum
+    args:
+    - 5
+    - 4
+    - 10
+    - 5
+    - 7
+    - 31
+  values:
+  - quantity: Atlas-Levels
+    value: 31
+  disposition: none
+- id: H2
+  quote: The five book sectors are numbered I--V, as the app's canonical model labels them,
+  lines:
+  - 7
+  kind: cross-paper
+  finding: 'The Atlas (ISS-139): five sectors, I to V, as listed in the paragraph above it'
+  verdict: consistent
+  label: kernel-verified
+  lean: null
+  check:
+  - template: sum
+    args:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 5
+  values:
+  - quantity: Atlas-Sectors
+    value: 5
+  disposition: none

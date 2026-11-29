@@ -8411,7 +8411,7 @@ registry 1 of 1. Outside U, not yet: the org page and Dist's README.
       claim yet.
 - [x] P26, Gateway, The Evolution. (29 Nov: all three have their affidavits: compose-once-play-live, ttheory-gateway,
       ttheory-evolution; coverage: the papers 27 of 27, the books 17 of 17.)
-- [~] The course (20 chapters) and the Field Atlas (13): their numbers are already recomputed by verify_answers.py;
+- [x] The course (20 chapters) and the Field Atlas (13): their numbers are already recomputed by verify_answers.py;
       the affidavits add the cross-document values.
       (29 Nov 03:xx, Copilot) Four more chapters: M2, M3, 10 and 11 (registry/affidavits/ttheory-course-{m2,m3,ch10,ch11}):
       their arithmetic kernel-checked (521 of 521) and two values across chapters, both agreeing: carbon-14's half-life
@@ -8419,8 +8419,9 @@ registry 1 of 1. Outside U, not yet: the org page and Dist's README.
       9950" (1.74 is log2 3.33 rounded; 5730 x 1.737 = 9953). Then the rest: chapters 2, 3, 5-9 and M1, M4-M6, the
       worked answers a rational template can state (ratios, sums, rounding within its stated figures; roots and exponentials
       stay verify_answers.py's), and a third value across chapters: the k = 200, m = 0.50 oscillator's 20 rad/s (chapter 2,
-      M4), agreeing. **The course: 21 of 21**; 560 of 560 checks kernel-checked. The Atlas: 11 of 16 (left: How to read, The
-      mind palace, theory 1, 2 and the glossary).
+      M4), agreeing. **The course: 21 of 21**; 560 of 560 checks kernel-checked. The Atlas: 13 of 16 with How to read (31 levels,
+      five sectors: 5 + 4 + 10 + 5 + 7) and The mind palace (the universal-21 model's 21 floors); its theory 1, 2 and the
+      glossary state no count or value (definitions and derivations: the equation match reads them, 0 errors). 562 of 562.
 - [x] Coverage in `usc.py check`: a warning per uncovered document, so the editor shows it.
       (29 Nov 03:xx, Copilot) `coverage_findings`: one warning per document no affidavit freezes (Dist's files aside, another
       repository's), in `usc.py check`, so VS Code and Neovim show it at the document's first line. Today: 72 of 96 covered

@@ -1,0 +1,26 @@
+# Sherlock affidavit: The Field Atlas, The Mind Palace (ISS-139: the Atlas's counts against the registry and the other documents).
+id: atlas-mind-palace
+document: ATLAS
+title: The Field Atlas, The Mind Palace
+source:
+  file: Part2/book/field-atlas/front/3-the-mind-palace.md
+  commit: 7b5e1a1
+  sha256: 75be6433d031418abc4a92520aafcfc7cf7e2d20e6e9158e7eb4ab875c59c53d
+lean: []
+microtheories: {}
+claims:
+- id: P1
+  quote: the zoom dial's 21 levels as floors, quantum foam at the bottom and the cosmic web at the top
+  lines:
+  - 10
+  kind: cross-paper
+  finding: 'The Atlas (ISS-139): the universal-21 model''s 21 levels (registry/models/universal-21.yaml), as P11 and P10 count
+    them; the papers that count twenty use the older ladder (ISS-130, the dial)'
+  verdict: consistent
+  label: sourced
+  lean: null
+  ledger: registry/models/universal-21.yaml
+  values:
+  - quantity: USF-ScaleLevelCount
+    value: 21
+  disposition: none
