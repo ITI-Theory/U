@@ -12,7 +12,9 @@ What it gives a document:
   * hover: on a model claim id (`P10.retarded`, `Books.registry`, `Hall.spinoza` ...) or a claim's Lean name
     (`TTheory.P10.cRetarded`): its words and its computed state, from the model's export (bld/usc/model.json);
   * completion: model claim ids, after `rests-on:` in a layer (.usc) and anywhere a claim id is being typed;
-  * definition: from a claim id to its Lean declaration.
+  * definition: from a claim id to its Lean declaration;
+  * logic checked as typed (ISS-136): an ISS-NNN that does not exist and a paper id past the catalogue are errors at
+    their place; a line asking "didn't I ...?" gets `usc recall`'s best match in place (on open and save).
 Nothing is computed here: the states are the kernel's (the export), the findings the tools'.
 """
 from __future__ import annotations
@@ -29,6 +31,8 @@ MODEL = U / "bld" / "usc" / "model.json"
 FINDINGS = [("USC", U / "bld" / "sherlock" / "usc.txt"), ("Sherlock", U / "bld" / "sherlock" / "ledger.txt"),
             ("Layer", U / "bld" / "sherlock" / "layer.txt"), ("Equations", U / "bld" / "sherlock" / "equations-match.txt"),
             ("AI use", U / "bld" / "sherlock" / "ai-use.txt"), ("USM links", U / "bld" / "sherlock" / "usm-links.txt")]
+RECALL_STOP = {"think", "thought", "about", "the", "that", "this", "with", "already", "ever", "say", "said", "talk",
+               "talked", "mention", "mentioned", "have", "something", "anything", "once", "before", "and", "for", "was"}
 FINDING = re.compile(r"^(.+?):(\d+)(?::(\d+))?:\s*(error|warning|note|info):\s*(.*)$")
 SEVERITY = {"error": 1, "warning": 2, "note": 3, "info": 3}
 WORD = re.compile(r"[A-Za-z0-9_.\-]+")
@@ -61,6 +65,10 @@ class Server:
         self.published: set[str] = set()        # the keys last published that way, so a fixed file is cleared
         self.stamps: tuple = ()
         self.docs: dict[str, str] = {}          # uri -> text
+        self.live: dict[str, list] = {}         # uri -> diagnostics computed from the text as typed (ISS-136)
+        self.recalled: dict[str, list] = {}     # uri -> "didn't I ...?" answered in place (on open and save)
+        self.issue_ids: set[str] = set()
+        self.paper_ids: set[str] = set()
         self.shutdown = False
 
     # --- the data -----------------------------------------------------------------------------------------
@@ -108,7 +116,53 @@ class Server:
     def publish(self, uri: str) -> None:
         self.load_findings()
         self.notify("textDocument/publishDiagnostics",
-                    {"uri": uri, "diagnostics": self.findings.get(key(uri_to_path(uri)), [])})
+                    {"uri": uri, "diagnostics": self.findings.get(key(uri_to_path(uri)), []) + self.live.get(uri, []) + self.recalled.get(uri, [])})
+
+    # --- logic checked as typed (ISS-136) ------------------------------------------------------------------
+    def load_ids(self) -> None:
+        if not self.issue_ids and (U / "ISSUES.md").exists():
+            self.issue_ids = set(re.findall(r"(?m)^## (ISS-\d+)\b", (U / "ISSUES.md").read_text(encoding="utf-8")))
+        if not self.paper_ids:
+            reg = U / "registry" / "papers.yaml"
+            self.paper_ids = set(re.findall(r"(?m)^\s*-?\s*id:\s*(P\d+|SH1)\b", reg.read_text(encoding="utf-8"))) if reg.exists() else set()
+
+    def check_live(self, uri: str, text: str) -> None:
+        """An issue that does not exist, a paper id past the catalogue: errors at the place, as a compiler's. (P3 and
+        the like are also the theory's dimension names, M4 + P3 + L1 + C3: only an id no paper can have is flagged.)"""
+        self.load_ids()
+        top = max((int(x[1:]) for x in self.paper_ids if x[1:].isdigit()), default=0)
+        out = []
+        for n, line in enumerate(text.split("\n")):
+            for m in re.finditer(r"\bISS-(\d+)\b", line):
+                if self.issue_ids and m.group(0) not in self.issue_ids:
+                    out.append(self.diag(n, m.start(), m.end(), 1, f"{m.group(0)}: no such issue (ISSUES.md)"))
+            for m in re.finditer(r"\bP(\d{1,3})\b", line):
+                if top and int(m.group(1)) > top:
+                    out.append(self.diag(n, m.start(), m.end(), 1, f"{m.group(0)}: no such paper (the catalogue ends at P{top})"))
+        self.live[uri] = out
+
+    def recall_in_place(self, uri: str, text: str) -> None:
+        """A line asking "didn't I ...?" answered where it stands: `usc recall`'s best match, as information."""
+        import subprocess
+        out = []
+        for n, line in enumerate(text.split("\n")):
+            m = re.search(r"didn'?t I ([^?]{3,120})\?", line, re.I)
+            if not m:
+                continue
+            words = [w for w in re.findall(r"[A-Za-z][\w-]{2,}", m.group(1)) if w.lower() not in RECALL_STOP][:6]
+            if not words:
+                continue
+            r = subprocess.run([sys.executable, str(U / "sherlock" / "usc.py"), "recall", *words], cwd=U, capture_output=True,
+                               text=True, encoding="utf-8", errors="replace", env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"})
+            hit = " ".join(x.strip() for x in r.stdout.splitlines()[:2])
+            if hit:
+                out.append(self.diag(n, m.start(), m.end(), 3, f"recall: {hit}", source="USC recall"))
+        self.recalled[uri] = out
+
+    @staticmethod
+    def diag(line: int, start: int, end: int, severity: int, message: str, source: str = "USC live") -> dict:
+        return {"range": {"start": {"line": line, "character": start}, "end": {"line": line, "character": end}},
+                "severity": severity, "source": source, "message": message}
 
     def republish_all(self) -> None:
         if self.load_findings():
@@ -200,13 +254,21 @@ class Server:
         elif method == "textDocument/didOpen":
             doc = params["textDocument"]
             self.docs[doc["uri"]] = doc["text"]
+            self.check_live(doc["uri"], doc["text"])
+            self.recall_in_place(doc["uri"], doc["text"])
             self.publish(doc["uri"])
         elif method == "textDocument/didChange":
             changes = params.get("contentChanges") or []
             if changes:
-                self.docs[params["textDocument"]["uri"]] = changes[-1].get("text", "")
+                uri = params["textDocument"]["uri"]
+                self.docs[uri] = changes[-1].get("text", "")
+                self.check_live(uri, self.docs[uri])
+                self.publish(uri)
         elif method == "textDocument/didSave":
             self.stamps = ()  # the tools may have run: read the findings again
+            uri = params["textDocument"]["uri"]
+            if uri in self.docs:
+                self.recall_in_place(uri, self.docs[uri])
             self.republish_all()
             self.publish(params["textDocument"]["uri"])
         elif method == "textDocument/didClose":
@@ -317,6 +379,17 @@ def check() -> int:
     wkb_all = got.get(path_to_uri(wkb), [])
     ok(sum(d["source"] == "USC" for d in wkb_all) >= 5 and done["files"] == len(got),
        f"publishAll: every file's findings unopened ({done['files']} files, WKB.lean {len(wkb_all)}), then usc/published")
+    # logic checked as typed (ISS-136): a missing issue and an impossible paper are errors; "didn't I ...?" answered
+    draft = U / "bld" / "lsp-draft.md"
+    text = "See ISS-999, ISS-143 and P42; M4 + P3 + L1 + C3.\nDidn't I think about tiling windows on the desktop?\n"
+    send({"jsonrpc": "2.0", "method": "textDocument/didOpen", "params": {"textDocument": {"uri": path_to_uri(draft), "languageId": "markdown", "version": 1, "text": text}}})
+    while (m := recv()).get("method") != "textDocument/publishDiagnostics" or m["params"]["uri"] != path_to_uri(draft):
+        pass
+    ds = m["params"]["diagnostics"]
+    errs = sorted(d["message"].split(":")[0] for d in ds if d["severity"] == 1)
+    ok(errs == ["ISS-999", "P42"], f"as typed: the missing issue and the impossible paper are errors, ISS-143 and P3 are not ({errs})")
+    ok(any(d["source"] == "USC recall" and d["range"]["start"]["line"] == 1 for d in ds),
+       f"didn't I ...? answered in place ({next((d['message'][:70] for d in ds if d['source'] == 'USC recall'), 'nothing')})")
     request(2, "shutdown", {})
     send({"jsonrpc": "2.0", "method": "exit"})
     proc.wait(timeout=10)

@@ -8288,8 +8288,12 @@ use this as a concrete use case".
 4. **Write: the steering window, in Neovim (the concrete case).** Today the author types to the coding agent in
    a VS Code window; spelling and logic slips go through as typed. In Neovim:
    - [ ] Compose in a buffer (usc-vim, `Me/chats/drafts/`), `spell` on (en_GB); `]s` and `z=` fix words.
-   - [ ] Logic checked as typed, like a compiler: an ISS-NNN that does not exist, a paper id unknown, and "didn't
+   - [x] Logic checked as typed, like a compiler: an ISS-NNN that does not exist, a paper id unknown, and "didn't
      I ...?" answered in place (`usc recall` on the line, shown as virtual text): the language server (ISS-129).
+     (29 Nov 03:xx, Copilot) In sherlock/usc_lsp.py, for every open document in VS Code and Neovim alike: an ISS-NNN not
+     in ISSUES.md and a paper id past the catalogue (P42; P3 and the like are also the theory's dimension names, so only
+     an id no paper can have) are errors at their place, as typed; a line asking "didn't I ...?" gets `usc recall`'s best
+     match as information on that line (on open and save, about a second). `make -C sherlock usc-lsp` checks both.
    - [ ] Tag while writing (`<space>ui`): the prompt is tagged before it is sent ("chats at chat time").
    - [ ] Send from Neovim to the agent (the Copilot CLI in a terminal split, or VS Code's chat through a command),
      so the draft, the tags and the prompt are one file in the record.
