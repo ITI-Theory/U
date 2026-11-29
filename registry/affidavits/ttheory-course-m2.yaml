@@ -1,0 +1,49 @@
+# Sherlock affidavit: [T]-Theory: A Course, Change (ISS-139: the course's cross-chapter values).
+id: ttheory-course-m2
+document: COURSE
+title: '[T]-Theory: A Course, Change'
+source:
+  file: Part2/book/field-atlas-textbook/chapters/m2-change.md
+  commit: d297d0d
+  sha256: df3c7f770bdb773d1effe978b0864c9c7dd65597a094d7760a198fe3c8b39b8a
+lean: []
+microtheories: {}
+claims:
+- id: M1
+  quote: $\tau = 5730/0.693 = 8270$ years.
+  lines:
+  - 112
+  kind: cross-paper
+  finding: 'The course (ISS-139): 5730/0.693 = 8268.4, so 8270 to three figures; carbon-14''s half-life, 5730 years, as chapter
+    10'
+  verdict: confirmed
+  label: kernel-verified
+  lean: null
+  check:
+  - template: rel-between
+    args:
+    - 8270
+    - 5730000/693
+    - 0
+    - 1/1000
+  values:
+  - quantity: C14-HalfLife-Years
+    value: 5730
+  disposition: none
+- id: M2
+  quote: $10\,000/5730 = 1.75$ half-lives
+  lines:
+  - 112
+  kind: internal-arithmetic
+  finding: 'The course (ISS-139): 10000/5730 = 1.745, 1.75 to three figures'
+  verdict: confirmed
+  label: kernel-verified
+  lean: null
+  check:
+  - template: rel-between
+    args:
+    - 1.75
+    - 10000/5730
+    - 0
+    - 1/200
+  disposition: none

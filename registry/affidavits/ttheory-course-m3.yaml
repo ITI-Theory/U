@@ -1,0 +1,38 @@
+# Sherlock affidavit: [T]-Theory: A Course, Accumulation (ISS-139: the course's cross-chapter values).
+id: ttheory-course-m3
+document: COURSE
+title: '[T]-Theory: A Course, Accumulation'
+source:
+  file: Part2/book/field-atlas-textbook/chapters/m3-accumulation.md
+  commit: d297d0d
+  sha256: 1cc93a5b9a425773b3bafa6ab4e9d7542b13d81d426b563ee8e5fef3320c8e66
+lean: []
+microtheories: {}
+claims:
+- id: A1
+  quote: $I = 3.83 \times 10^{26}/2.81 \times 10^{23} = 1360\,\mathrm{W\,m^{-2}}$.
+  lines:
+  - 170
+  kind: cross-paper
+  finding: 'The course (ISS-139): 3.83e26 / 2.81e23 = 1363, so 1360; the solar constant as measured (1361); the Sun''s luminosity,
+    3.83e26 W, as chapter 11'
+  verdict: confirmed
+  label: kernel-verified
+  lean: null
+  check:
+  - template: rel-between
+    args:
+    - 1360
+    - 383000/281
+    - 0
+    - 1/200
+  - template: rel-between
+    args:
+    - 2.81e23
+    - 2.81236e23
+    - 0
+    - 1/500
+  values:
+  - quantity: Sun-Luminosity-W
+    value: 3.83e+26
+  disposition: none

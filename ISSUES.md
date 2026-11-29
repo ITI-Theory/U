@@ -8409,9 +8409,14 @@ registry 1 of 1. Outside U, not yet: the org page and Dist's README.
       licences): 47 of 86 covered, 439 of 439 checks. registry.py now rejects a value that is not a number in `check`
       (it crashed the report). The other front doors (SHERLOCK.md, the Neovim README, PITCH.md) make no countable
       claim yet.
-- [ ] P26, Gateway, The Evolution. (29 Nov: P26 has its affidavit, registry/affidavits/compose-once-play-live.yaml; Gateway and The Evolution left.)
-- [ ] The course (20 chapters) and the Field Atlas (13): their numbers are already recomputed by verify_answers.py;
+- [x] P26, Gateway, The Evolution. (29 Nov: all three have their affidavits: compose-once-play-live, ttheory-gateway,
+      ttheory-evolution; coverage: the papers 27 of 27, the books 17 of 17.)
+- [~] The course (20 chapters) and the Field Atlas (13): their numbers are already recomputed by verify_answers.py;
       the affidavits add the cross-document values.
+      (29 Nov 03:xx, Copilot) Four more chapters: M2, M3, 10 and 11 (registry/affidavits/ttheory-course-{m2,m3,ch10,ch11}):
+      their arithmetic kernel-checked (521 of 521) and two values across chapters, both agreeing: carbon-14's half-life
+      (5730 years: M2, 10) and the Sun's luminosity (3.83e26 W: M3, 11). One rounding noted: chapter 10's "5730 x 1.74 =
+      9950" (1.74 is log2 3.33 rounded; 5730 x 1.737 = 9953). The course: 10 of 21; the Atlas: 0 of 13.
 - [x] Coverage in `usc.py check`: a warning per uncovered document, so the editor shows it.
       (29 Nov 03:xx, Copilot) `coverage_findings`: one warning per document no affidavit freezes (Dist's files aside, another
       repository's), in `usc.py check`, so VS Code and Neovim show it at the document's first line. Today: 72 of 96 covered

@@ -1,0 +1,32 @@
+# Sherlock affidavit: [T]-Theory: A Course, Stars and Galaxies (ISS-139: the course's cross-chapter values).
+id: ttheory-course-ch11
+document: COURSE
+title: '[T]-Theory: A Course, Stars and Galaxies'
+source:
+  file: Part2/book/field-atlas-textbook/chapters/11-stars-galaxies.md
+  commit: b57f1e8
+  sha256: de87fd35c6f17ed782af331c407007a16e9d9c485b9162ed24fe902e394882f6
+lean: []
+microtheories: {}
+claims:
+- id: S1
+  quote: $3.83\times10^{26}/(3.00\times10^{8})^2 = 4.3\times10^{9}\,\mathrm{kg\,s^{-1}}$.
+  lines:
+  - 114
+  kind: cross-paper
+  finding: 'The course (ISS-139): L/c^2 = 3.83e26 / 9.00e16 = 4.26e9 kg/s, so 4.3e9 to two figures; the luminosity as chapter
+    M3'
+  verdict: confirmed
+  label: kernel-verified
+  lean: null
+  check:
+  - template: rel-between
+    args:
+    - 4300000000
+    - 38300000000/9
+    - 0
+    - 1/50
+  values:
+  - quantity: Sun-Luminosity-W
+    value: 3.83e+26
+  disposition: none
