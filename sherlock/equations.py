@@ -28,8 +28,10 @@ LANG = re.compile(r"\.(de|fr|it|es)\.md$")
 
 
 def sources() -> list[Path]:
-    fs = sorted((U / "paper" / "soma").glob("*/*.md")) + sorted((U / "books" / "T-Theory").glob("**/*.md"))
+    fs = sorted((U / "paper" / "soma").glob("*/*.md")) + sorted((U / "books" / "T-Theory").glob("**/*.md")) \
+        + sorted((U / "Part2" / "book").glob("**/*.md"))  # the course and the Field Atlas too (ISS-128)
     return [f for f in fs if not LANG.search(f.name) and "OBSOLETE" not in str(f) and f.name.upper() == f.name.upper()
+            and not any(part.startswith(".") for part in f.relative_to(U).parts)  # scratch folders (.rewrite-scratch)
             and not f.name.startswith(("README", "PAPER2_", "CHANGELOG"))]
 
 
