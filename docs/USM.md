@@ -10,6 +10,9 @@ described; the details live in the app's [README](../apps/instrument/visuals/som
 - From the repository: `cd apps/instrument/visuals/soma-field-operator && npm run start` (an install works: the
   bridge, the tiles on your desktop, the layers you write). Installable as an app from the browser (a PWA).
 
+**The editor.** Neovim is the Soma Machine's editor (MOTHER's `/shell`) and USC's first face: [docs/NEOVIM.md](NEOVIM.md),
+a cheatsheet for someone new to it (`HAL usc issues` to start).
+
 ## What you see
 
 | Where | What it shows | Described in |

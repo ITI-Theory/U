@@ -28,6 +28,8 @@ Or with no plugin manager, in `init.lua`:
 vim.opt.runtimepath:append(vim.fn.expand("~/prj/git/ITI-Theory/U/apps/nvim"))
 ```
 
+New to Neovim: [docs/NEOVIM.md](../../docs/NEOVIM.md), the keys this work needs on one page.
+
 Then `:UscCheck` in any file of the clone. Set `$USC_U` to the clone to use the commands on files
 outside it (the chats).
 

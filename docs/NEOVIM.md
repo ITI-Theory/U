@@ -1,0 +1,96 @@
+# Neovim in the Soma Machine: a cheatsheet
+
+Neovim is the Soma Machine's editor (MOTHER's `/shell`) and USC's first face: the issues, the chats and the model's
+marks, all from the keyboard. This page is for someone who has never used it, and only the keys this work needs; it
+grows as they are needed (the last section). Inside Neovim, `:help usc` has every USC command in full.
+
+## Start and stop
+
+| To | Do |
+|:--|:--|
+| start, on the issues | in Git Bash: `HAL usc issues` (your `author` view) |
+| start, on the newest chat | `HAL usc chat` |
+| start, nothing open | `HAL usc` |
+| quit everything | `:qa` then Enter (`:qa!` to quit without saving) |
+| lost, or stuck | press `Esc` (twice if need be): back to normal mode, where everything below works |
+
+Paste into Git Bash with `Shift+Insert` or a right-click (in VS Code's terminal, `Ctrl+V`).
+
+## The one idea: modes
+
+Neovim's keys do different things in different modes.
+
+| Mode | What it is for | Get in | Get out |
+|:--|:--|:--|:--|
+| normal | moving and commands (where you start) | `Esc` | |
+| insert | typing text | `i` (before the cursor), `a` (after), `o` (a new line below) | `Esc` |
+| command | the line at the bottom, after a colon | `:` | Enter runs it, `Esc` cancels |
+| visual | selecting lines | `V` (whole lines), `v` (characters) | `Esc` |
+
+## Moving
+
+| Key | Moves |
+|:--|:--|
+| `h` `j` `k` `l` (or the arrows) | left, down, up, right |
+| `w` / `b` | a word forward / back |
+| `0` / `$` | the start / end of the line |
+| `gg` / `G` | the top / bottom of the file |
+| `Ctrl+d` / `Ctrl+u` | half a screen down / up |
+| `/word` Enter, then `n` / `N` | search for a word, the next / previous match |
+| `:4071` Enter | go to line 4071 |
+| `Ctrl+o` | back to where you were |
+
+## Windows
+
+| Key | Does |
+|:--|:--|
+| `Ctrl+w` then `w` | to the next window (the outline, ISSUES.md) |
+| `Ctrl+w` then `h` / `l` | to the window on the left / right |
+| `Ctrl+w` then `q` | close this window |
+| `za` | fold or unfold the group under the cursor (the outline) |
+
+## Editing, a little
+
+| Key | Does |
+|:--|:--|
+| `x` | delete the character under the cursor |
+| `r` then a key | replace one character (`r` `x` on the space in `[ ]` ticks a box) |
+| `dd` / `p` | cut the line / put it below the cursor (how a view's order is changed) |
+| `u` / `Ctrl+r` | undo / redo |
+| `:w` Enter | save |
+
+## USC
+
+The leader key is the space bar: `Space` `u` `o` means press them one after another.
+
+| Key or command | Does |
+|:--|:--|
+| `Space u o`, `:UscIssues [view]` | the issues' outline beside ISSUES.md, sliced by a view (`docs/agent/views/`) |
+| in the outline: Enter, `v`, `g`, `s`, `f`, `e`, `R`, `q` | go to the box; another view; group by; sort by; filter; edit the view's order; read again; close |
+| `Space u C`, `:UscChat` | the newest chat, its outline beside it, both following the file as it is saved |
+| `Space u d`, `:UscDraft` | a new prompt in a draft (spelling on); `:UscSend` sends it to Copilot |
+| `Win+H` (in insert mode) | Windows voice typing: think aloud into a draft |
+| `Space u i` | tag the line (or the selected lines) as an idea, where it was said |
+| `Space u l` | the ideas list from the chats |
+| `Space u c` | USC's checks as messages at their lines (`]d` / `[d` to the next / previous) |
+| `:UscRecall words` | "didn't I think about ...?": every chat thread, best match first |
+| `:UscBrowse` | "there was something else": pick by product, kind, then the thread |
+| `:UscModel` | the Lean model's marks beside a book's lines (`:UscLean` to the claim's Lean, `:UscBack` back) |
+
+## Where the servers fit
+
+Nothing to start by hand. `HAL usc ...` starts Neovim in the terminal; the USC commands call `sherlock/usc.py` when
+used. USC's language server (`sherlock/usc_lsp.py`, the same one VS Code uses) starts by itself for `.usc` files;
+`:UscLsp` turns it on elsewhere. Later, a Neovim started with `--listen` can be told by the Soma Machine "open this
+file at this line", and Neovide is a nicer window for the same Neovim.
+
+## Learning more
+
+`:Tutor` (Neovim's own lesson, about 30 minutes, inside Neovim); `:help usc`; `:help` anything.
+
+## Learned on the way
+
+Added as it comes up, dated.
+
+- 29 Nov: `usc-vim` was nowhere to be found; it is `HAL usc` now. A pasted line in Git Bash: `Shift+Insert`.
+- 29 Nov: in VS Code, `Ctrl+Shift+O` in ISSUES.md and the issue's number finds any issue.

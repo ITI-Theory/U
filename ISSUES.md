@@ -9434,4 +9434,14 @@ Findings, as the author meets them:
       it lives, his notes under it: the issues in Neovim, the UAT, the Soma Machine, chats incl. Gemini and AI Mode's
       takeout, H-AL and MOTHER, thinking aloud, music), What lives here, Home admin (pointing to its docs; the old
       walkthrough was already there). Under USC now: `usc.py make` checks its make targets, links and HAL commands.
+- [x] (29 Nov 18:4x, the author, never used Neovim: "pls add a neovim section ... as we go ... maybe a cheatsheet ...
+      add a small overview [in Me], but add the bigger overview to USM, it lives there") docs/NEOVIM.md (U; linked from
+      docs/USM.md, apps/nvim/README.md, Me's README): start and stop, modes, moving, windows, a little editing, USC's
+      keys and commands, where the servers fit, and "Learned on the way" (dated, grows). Me's README: a short "use
+      Neovim" section. usc-vim gained `Space u o` (the outline), `Space u C` (the chat), `Space u d` (a draft) (U.Dot).
+- [ ] Later, in the same way: tidy Me (folders without a README: chats, film, writers, books, tasks, status, Ops,
+      bin, docs; what is current, what goes to archive/), then U's front doors. The author's own notes elsewhere
+      (AJ-WiKi's Tech.md; years ago a ~/readme folder of *.readme text files): how they meet Me's README, when wanted.
+- [ ] The stray "make: *** No targets specified and no makefile found" printed whenever Git Bash starts (a login
+      shell runs `make` somewhere in the bash start-up: U.Dot bash/ or T.Dot).
 
