@@ -4,8 +4,8 @@ document: CS1
 title: '[T]-Theory Cheatsheet'
 source:
   file: books/T-Theory/booklet/booklet_body.md
-  commit: f708afa3
-  sha256: bbd267b52246898d34194ea0ffbb3d459766f137c2de7b085dddf0f1e5015bfc
+  commit: d1bac4e8
+  sha256: e109e30f4c7826f342f636a0d910f56babe73051e837eca13804ce541eb5fcc8
 lean: []
 microtheories: {}
 claims:
