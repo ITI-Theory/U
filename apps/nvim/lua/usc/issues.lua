@@ -2,7 +2,8 @@
 -- file ... for a task or a process, such as UAT, or this mini-wrap"): the issues as an outline beside ISSUES.md, each
 -- issue with its boxes under it, sliced by a view (docs/agent/views/NAME.md: a filter, a grouping, a sort, and a hand
 -- order of its own). ISSUES.md is never reordered. Keys in the outline:
---   <CR> the box (or issue) in ISSUES.md    v another view    g group by    s sort by    f filter    e edit the view
+--   <CR> the box (or issue) in ISSUES.md    x tick or untick it    n a dated note under it
+--   v another view    g group by    s sort by    f filter    e edit the view
 --   R read again    q close    za fold a group
 -- The slicing is sherlock/issue_views.py's (`usc.py view`): nothing is parsed here.
 local M = {}
@@ -31,7 +32,7 @@ function M.lines(d)
   add(d.title, nil, "title")
   add(("view %s · group %s · sort %s · %d boxes in %d issues"):format(d.name, d.group, d.sort, d.counts.boxes, d.counts.issues), nil, "meta")
   add("filter: " .. table.concat(d.filter, "  |  "), nil, "meta")
-  add("<CR> go  v view  g group  s sort  f filter  e edit the view  R reload  q close  za fold", nil, "meta")
+  add("<CR> go  x tick  n note  v view  g group  s sort  f filter  e edit the view  R reload  q close  za fold", nil, "meta")
   for _, w in ipairs(d.warnings or {}) do add("! " .. w, nil, "warn") end
   for _, g in ipairs(d.groups) do
     local n = 0
@@ -113,6 +114,60 @@ function M.go()
   vim.cmd("normal! zt")
 end
 
+-- The box the cursor's outline line stands for, checked against ISSUES.md as it is now (the outline may be older).
+local function box_here()
+  local row = vim.api.nvim_win_get_cursor(S.win)[1]
+  local line = S.at and S.at[row]
+  local text = vim.api.nvim_buf_get_lines(S.out, row - 1, row, false)[1] or ""
+  local words = text:match("^    %[.%] (.-)…?$")
+  if not (line and words) then return vim.notify("USC: put the cursor on a box (a [ ] line)", vim.log.levels.WARN) end
+  local file = S.root .. "/ISSUES.md"
+  local buf = vim.fn.bufadd(file)
+  vim.fn.bufload(buf)
+  local now = vim.api.nvim_buf_get_lines(buf, line - 1, line, false)[1] or ""
+  local probe = words:gsub("^%b() ", ""):sub(1, 24)
+  if not (now:match("^%s*%- %[[ x]%]") and now:find(probe, 1, true)) then
+    M.refresh()
+    return vim.notify("USC: ISSUES.md has changed since the outline was read; read again and try once more", vim.log.levels.WARN)
+  end
+  return buf, line, now
+end
+
+-- Save ISSUES.md after a change, unless it held unsaved edits of yours (then it is left for you to :w).
+local function save(buf, was_modified, what)
+  if was_modified then return vim.notify("USC: " .. what .. " (ISSUES.md had unsaved edits: save it with :w)") end
+  vim.api.nvim_buf_call(buf, function() vim.cmd("silent write") end)
+  vim.notify("USC: " .. what .. ", saved")
+end
+
+--- x: tick the box (or untick it), in ISSUES.md.
+function M.toggle()
+  local buf, line, now = box_here()
+  if not buf then return end
+  local was = vim.bo[buf].modified
+  local new = now:match("^%s*%- %[x%]") and now:gsub("%[x%]", "[ ]", 1) or now:gsub("%[ %]", "[x]", 1)
+  vim.api.nvim_buf_set_lines(buf, line - 1, line, false, { new })
+  save(buf, was, (new:match("%[x%]") and "ticked" or "unticked") .. " the box at line " .. line)
+end
+
+--- n: a note under the box, dated and signed, typed in ISSUES.md (insert mode at its end; Esc and :w when done).
+function M.note()
+  local buf, line = box_here()
+  if not buf then return end
+  local last = line
+  local lines = vim.api.nvim_buf_get_lines(buf, line, -1, false)
+  for _, l in ipairs(lines) do
+    if l:match("^      %S") then last = last + 1 else break end
+  end
+  local stamp = ("      (%s, the author) "):format(os.date("%d %b %H:%M"):gsub("^0", ""))
+  vim.api.nvim_buf_set_lines(buf, last, last, false, { stamp })
+  local w = other_win()
+  vim.api.nvim_set_current_win(w)
+  vim.api.nvim_win_set_buf(w, buf)
+  vim.api.nvim_win_set_cursor(w, { last + 1, #stamp })
+  vim.cmd("startinsert!")
+end
+
 local function pick(what, choices, current, apply)
   vim.ui.select(choices, { prompt = what .. " (now " .. current .. ")" }, function(c) if c then apply(c) end end)
 end
@@ -120,6 +175,8 @@ end
 local function keys(buf)
   local map = function(lhs, fn, desc) vim.keymap.set("n", lhs, fn, { buffer = buf, desc = "USC issues: " .. desc }) end
   map("<CR>", M.go, "go to the box in ISSUES.md")
+  map("x", M.toggle, "tick or untick the box")
+  map("n", M.note, "a dated note under the box (Esc, then :w)")
   map("v", function() pick("View", S.data.views, S.name, function(c) M.set({ name = c }) end) end, "another view")
   map("g", function() pick("Group by", S.data.group_choices, S.group, function(c) M.set({ group = c }) end) end, "group by")
   map("s", function() pick("Sort by", S.data.sort_choices, S.sort, function(c) M.set({ sort = c }) end) end, "sort by")

@@ -66,7 +66,8 @@ The leader key is the space bar: `Space` `u` `o` means press them one after anot
 | Key or command | Does |
 |:--|:--|
 | `Space u o`, `:UscIssues [view]` | the issues' outline beside ISSUES.md, sliced by a view (`docs/agent/views/`) |
-| in the outline: Enter, `v`, `g`, `s`, `f`, `e`, `R`, `q` | go to the box; another view; group by; sort by; filter; edit the view's order; read again; close |
+| in the outline: Enter, `x`, `n` | go to the box in ISSUES.md; tick or untick it (saved); a dated note under it (type, `Esc`, `:w`) |
+| in the outline: `v`, `g`, `s`, `f`, `e`, `R`, `q` | another view; group by; sort by; filter; edit the view's order; read again; close |
 | `Space u C`, `:UscChat` | the newest chat, its outline beside it, both following the file as it is saved |
 | `Space u d`, `:UscDraft` | a new prompt in a draft (spelling on); `:UscSend` sends it to Copilot |
 | `Win+H` (in insert mode) | Windows voice typing: think aloud into a draft |

@@ -27,6 +27,28 @@ ok(vim.api.nvim_buf_get_name(here):match("ISSUES%.md$") ~= nil and vim.api.nvim_
   and vim.api.nvim_buf_get_lines(here, target - 1, target, false)[1]:match("^%s*%- %[.%]") ~= nil,
   "<CR> on a box goes to its line in ISSUES.md (" .. target .. ")")
 
+-- x ticks the box in ISSUES.md and saves; x again unticks it; n adds a dated note under it. The file ends as it began.
+local file_md = root .. "/ISSUES.md"
+local before = vim.fn.readfile(file_md)
+vim.api.nvim_set_current_win(S.win)
+vim.api.nvim_win_set_cursor(S.win, { row, 0 })
+issues.toggle()
+local ticked = vim.fn.readfile(file_md)[target]
+issues.toggle()
+local unticked = vim.fn.readfile(file_md)[target]
+ok(ticked ~= before[target] and ticked:match("^%s*%- %[[ x]%]") ~= nil and unticked == before[target], "x flips the box in ISSUES.md (saved), x again flips it back")
+vim.api.nvim_set_current_win(S.win)
+vim.api.nvim_win_set_cursor(S.win, { row, 0 })
+issues.note()
+vim.cmd("stopinsert")
+local nb = vim.api.nvim_get_current_buf()
+local noted = vim.api.nvim_get_current_line()
+ok(noted:match("^      %(%d+ %a+ %d%d:%d%d, the author%) $") ~= nil, "n opens a dated note under the box: " .. vim.trim(noted))
+vim.api.nvim_buf_set_lines(nb, vim.api.nvim_win_get_cursor(0)[1] - 1, vim.api.nvim_win_get_cursor(0)[1], false, {})
+vim.api.nvim_buf_call(nb, function() vim.cmd("silent write") end)
+ok(table.concat(vim.fn.readfile(file_md), "\n") == table.concat(before, "\n"), "ISSUES.md as it began")
+vim.wait(5000, function() return false end, 200)
+
 local done = false
 issues.set({ group = "product" }, function() done = true end)
 ok(wait_for(function() return done end) and S.data.group == "product"

@@ -30,6 +30,7 @@ COMMANDS                                                        *usc-commands*
                      starts Neovide with it (MOTHER's bridge), so the config must load usc.nvim.
 :UscIssues [view]    The issues as an outline beside ISSUES.md, each with its boxes, sliced by a view
                      (|usc-views|; default `author`, what needs the author). <CR> goes to the box;
+                     x ticks or unticks the box (saved), n adds a dated note under it;
                      v another view, g group by, s sort by, f filter, e edit the view, R read again.
 :UscChat [file]      A chat as it grows (the newest in Me/chats/Inbox by default), with its outline in a
                      split: the threads from its affidavit with what became of each, then every prompt
