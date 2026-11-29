@@ -8433,7 +8433,11 @@ registry 1 of 1. Outside U, not yet: the org page and Dist's README.
       depends on what it reads (the affidavits, chats.py), and both books are up to date after one build.
 - [ ] A build ledger still, for what Make cannot know: when a promised target last built successfully (a target can
       be up to date and still broken).
-- [ ] Targets as nodes in the links graph (target, outputs, document, product).
+- [~] Targets as nodes in the links graph (target, outputs, document, product).
+      (29 Nov 04:xx, Copilot) In: `make -C sherlock links` has the targets as nodes (284 in six Makefiles), each part of its
+      product (U 118, USC 62, USF 104: the app's are U's, it has no Makefile), and the edges from the issues and the 17 front-door
+      documents that name one; LinkQueries counts them and the 168 targets nothing names. Left: the outputs (Make's `-p`
+      database knows each rule's target files).
 - [x] (27 Nov) P26, Gateway and The Evolution under Sherlock: every paper (27) and every book (17) has an affidavit;
       50 of 86 documents, 447 of 447 checks.
 - [x] (27 Nov) The values report wired in: `usc.py check` warns on every quantity quoted differently (5, all from

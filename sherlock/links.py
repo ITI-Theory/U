@@ -2,8 +2,8 @@
 
   python sherlock/links.py      bld/sherlock/lean/Links.lean (private: the chats' edges)
 
-Nodes: the papers (Dist/PAPERS.yaml), U's issues (ISSUES.md), the chats (Me/chats/Inbox and Phase Dot's, Me/chats/phase-dot) and the method's rows
-(sherlock/Fishing, backtests). Edges are only what the sources say: an issue that names a paper, another issue
+Nodes: the papers (Dist/PAPERS.yaml), U's issues (ISSUES.md), the chats (Me/chats/Inbox and Phase Dot's, Me/chats/phase-dot), the method's rows
+(sherlock/Fishing, backtests), and (ISS-139) the Make targets with the product each serves and the front-door documents. Edges are only what the sources say: an issue that names a paper, another issue
 or a chat; a chat thread routed to an issue (its affidavit); a tag's ref; a row that names an issue or a paper.
 Lean checks that every edge lands (LinkQueries.lean) and lists what nothing links to.
 """
@@ -62,6 +62,37 @@ def main() -> int:
                 edges.add((rid, r, "cites"))
             for pid in set(re.findall(r"\b(P\d+|SH1)\b", body)) & pids:
                 edges.add((rid, pid, "cites"))
+    # Make targets as nodes (ISS-139): each target with the product it serves; an issue or a front-door document that
+    # names a target (`make [-C DIR] TARGET`) links to it. Only defined targets: a promised one that is not is usc's error.
+    import usc
+    product = {"": "U", "sherlock": "USC", "paper": "USF", "books/T-Theory": "USF", "Part2/book/field-atlas-textbook": "USF",
+               "Part2/book/field-atlas": "USF"}
+    defined = {d: {x for x in usc._targets(d) if not x.startswith(".")} for d in usc.MAKE_DIRS}
+    tid = lambda d, x: f"make -C {d} {x}" if d else f"make {x}"
+    nodes += [("product", q) for q in sorted(set(product.values()))]
+    for d, ts in defined.items():
+        for x in sorted(ts):
+            nodes.append(("target", tid(d, x)))
+            edges.add((tid(d, x), product[d], "part-of"))
+    MAKE = re.compile(r"make(?:\s+-C\s+([\w./-]+))?\s+([a-z][\w.-]*)")
+    def named_targets(body: str) -> set[str]:
+        out = set()
+        for m in MAKE.finditer(body):
+            d, x = (m[1] or "").rstrip("/"), m[2]
+            if d in defined and x in defined[d]:
+                out.add(tid(d, x))
+        return out
+    for k in range(1, len(parts) - 1, 2):
+        for target in named_targets(parts[k + 1]):
+            edges.add((parts[k], target, "names"))
+    docs = [U / "README.md"] + sorted((U / "docs").glob("*.md")) + [U / "apps" / "vscode" / "README.md", U / "apps" / "nvim" / "README.md",
+            U / "apps" / "instrument" / "visuals" / "soma-field-operator" / "README.md"]
+    for f in docs:
+        if f.exists():
+            rel = f.relative_to(U).as_posix()
+            nodes.append(("document", rel))
+            for target in named_targets(f.read_text(encoding="utf-8")):
+                edges.add((rel, target, "names"))
     tags = OUT / "Tags.lean"
     if tags.exists():
         for file, ref in re.findall(r'file := "chats/Inbox/(20\d{6}_\d{6})[^"]*".*?ref := "(ISS-\d+)"', tags.read_text(encoding="utf-8")):
