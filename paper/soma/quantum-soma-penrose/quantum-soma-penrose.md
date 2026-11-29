@@ -180,6 +180,10 @@ $\lambda = 0.45$, giving barrier height $= 2.025$ above the Fear basin.
 A follow-up sweep computed $T^*(\text{barrier})$: the classical noise temperature required
 to match quantum Awe-basin occupancy across barrier strengths
 $W[\mathrm{Fear},\mathrm{Awe}] \in \{-6, -7, \ldots, -14\}$.
+Every barrier here is annealed the same way ($\Gamma: 5 \to 0$, 400 steps), so these occupancies
+differ from the B8/B10/B12 sweep and its bootstrap below, which scale the anneal with the
+barrier ($\Gamma = |W|/2$; 300, 400 and 500 steps): at $W = -8$ and $-12$ those give 0.410 and
+0.409, these 0.416 and 0.398. They are two runs, not one run reported twice.
 
 | Barrier strength | $T^*$ | Quantum peak occupancy |
 |---|---|---|

@@ -13,16 +13,19 @@ abstract: |
   five Osterwalder–Schrader (OS) axioms under the stated $m \leftrightarrow k$
   identification. The present paper develops the programme for proving OS axioms
   for the *interacting* USF — the theory with Hopfield coupling $\kappa > 0$
-  between field modes. Depending on the chosen Hopfield lift, the interaction
-  is quadratic in the single-component reduction and may require quartic or
-  higher multi-component control. We identify the key proof obligations: (i) a uniform lower
+  between field modes. With the Hopfield potential as written here,
+  $V = -\tfrac12\sum_{ab}W_{ab}\phi^a\phi^b$, the interaction is quadratic in any number
+  of components, so below the critical coupling the theory stays Gaussian (a free
+  field per eigenmode of $W$); a trauma phase with wells needs a quartic lift, and
+  that lift is the constructive $\phi^4$ programme. We identify the key proof obligations: (i) a uniform lower
   bound on the Euclidean action; (ii) stability of reflection positivity
   (OS3) under $\kappa$-perturbation via the Glimm–Jaffe framework;
   (iii) an ultraviolet regularisation scheme compatible with the Hopfield
   weight matrix; and (iv) the thermodynamic limit. We state precise
   mathematical conjectures and outline a Lean 4 formalisation strategy.
-  Provisional reductions for obligations (i) and (ii) are given in the body;
-  (iii), (iv), and the multi-component interacting theory remain open.
+  Reductions for obligations (i) and (ii) in the quadratic case are given in the
+  body (checked in Lean in the programme's model); (iii), (iv) and the quartic lift
+  remain open.
 keywords:
   - interacting quantum field theory
   - Hopfield coupling
@@ -83,10 +86,13 @@ $$
 {{Visualize | motivation-and-context | function-plot:soma | f="-0.5*W*x^2"; vary=W:0.5,1,2; x=[-2,2]; value_at=1; expect_value=-0.25; xlabel="$\phi$"; ylabel="interaction density"; label=fig:intqft-quadratic-interaction }} The quadratic interaction term contributes a negative density proportional to $W\phi^2$; the program checked the $W=0.5$, $\phi=1$ value.
 
 
-which is a mass renormalisation: $k^2 \to k^2 - \kappa W$. For the
-multi-component case, the Hopfield lift can generate polynomial terms in the
-field components. Whether this lies in the same constructive universality
-class as $\phi^4$ is a proof obligation, not an established result.
+which is a mass renormalisation: $k^2 \to k^2 - \kappa W$. The multi-component
+$V$ above is a quadratic form too ($V[t\phi] = t^2 V[\phi]$ for any number of components):
+diagonalising $W$ gives independent free fields of mass$^2$ $k^2 - \kappa\lambda_i$, one per
+eigenvalue $\lambda_i$ of $W$, so the multi-component theory is Gaussian as well. Only a
+Hopfield lift with higher-order terms (a quartic double well, as in `LimbicTunnel.lean`)
+leaves the Gaussian class; whether that lift lies in the constructive universality
+class of $\phi^4$ is a proof obligation, not an established result.
 
 ---
 
@@ -106,31 +112,34 @@ for constants $c_\kappa > 0$ and $C_\kappa < \infty$ depending on $\kappa$.
 
 **Proof strategy.** Below $\kappa_c$, the effective mass $k^2 - \kappa W_{\max} > 0$
 and the theory is in the Gaussian basin. The lower bound follows from
-completing the square in the action. At $\kappa = \kappa_c$ the theory
-undergoes a phase transition (spontaneous symmetry breaking), corresponding
-in USF terms to the model's attractor transition.
+completing the square in the action. At $\kappa = \kappa_c$ the Gaussian description
+ends; with a quartic lift the theory there undergoes a phase transition (spontaneous
+symmetry breaking), corresponding in USF terms to the model's attractor transition.
 
 {{Visualize | obligation-1-action-lower-bound-stability | function-plot:quantum | f="sqrt(where(k^2-x*W>0, k^2-x*W, 0))"; k=2; W=1; x=[0,6]; vline="4"; value_at=4; expect_value=0 }} The effective mass $k_\text{eff}=\sqrt{k^2-\kappa W_{\max}}$ against the Hopfield coupling $\kappa$, at illustrative $k=2$, $W_{\max}=1$: it falls to zero exactly at the critical coupling $\kappa_c=k^2/W_{\max}=4$ (checked), the phase transition the text describes; the model's single-vacuum Gaussian description does not extend past this point, shown here as a flat zero.
 
 ### 2.2 Obligation 2: Stability of OS3 under perturbation
 
 **Conjecture 2.** If $\mu_0$ satisfies OS3 and $V$ is a polynomial
-interaction bounded below, then the perturbed measure
+interaction bounded below (in finite volume, with a cutoff), then the perturbed measure
 $d\mu_\kappa \propto e^{-\kappa V[\phi]}\,d\mu_0$ satisfies OS3 for
-$\kappa$ in a neighbourhood of 0.
+$\kappa$ in a neighbourhood of 0. For the quadratic $V$ this density does not exist in
+infinite volume (Gaussian measures of different mass are mutually singular); there
+$\mu_\kappa$ is defined directly as the GFF at $k_\text{eff}$.
 
 **Proof strategy.** This is the core result of the Glimm–Jaffe programme
 [@glimm1987quantum, Ch. 8]. For $\phi^4_4$ theory it requires ultraviolet
-renormalisation (see §2.3). For the Hopfield-USF, the interaction $V$ is
-quadratic in single-component fields but quartic in multi-component fields.
-The quadratic case admits a direct spectral argument; the quartic case
-requires the full Glimm–Jaffe machinery.
+renormalisation (see §2.3). For the Hopfield-USF as written, the interaction $V$ is
+quadratic in single- and multi-component fields alike, and admits a direct spectral
+argument (diagonalise $W$); a quartic lift requires the full Glimm–Jaffe machinery.
 
 **Current status.** The quadratic (single-component, $V = -\frac{W}{2}\phi^2$)
 case is handled by mass renormalisation: $k_{\text{eff}}^2 = k^2 - \kappa W > 0$.
-OS3 holds by the free-field result with $k_{\text{eff}}$.
+OS3 holds by the free-field result with $k_{\text{eff}}$. The multi-component quadratic
+case follows mode by mode below $\kappa_c = k^2/W_{\max}$ (each eigenmode a GFF of
+positive mass), up to formalising the product of independent GFFs.
 
-For the multi-component Hopfield theory the proof is *open*.
+For a quartic Hopfield lift the proof is *open*.
 
 ### 2.3 Obligation 3: Ultraviolet regularisation
 
@@ -171,21 +180,22 @@ extend `USF_OSAxioms.lean` with:
 
 ```lean
 -- Effective mass after Hopfield coupling (single-component, below κ_c)
-noncomputable def k_eff (k κ W : ℝ) (hk : 0 < k) (hκ : 0 < κ) (hW : 0 < W)
-    (hbelow : κ * W < k^2) : {m : ℝ // 0 < m} :=
-  ⟨Real.sqrt (k^2 - κ * W), by positivity⟩
+noncomputable def kEff (k κ W : ℝ) : ℝ := Real.sqrt (k ^ 2 - κ * W)
 
 -- OS axioms for the single-component interacting USF below critical coupling
-theorem interacting_USF_satisfies_OS_axioms_below_critical
-    (k κ W : ℝ) [Fact (0 < k)] [Fact (0 < κ)] [Fact (0 < W)]
-    (hbelow : κ * W < k^2) :
-    SatisfiesAllOS (μ_GFF (k_eff k κ W).val) :=
-  gaussianFreeField_satisfies_all_OS_axioms (k_eff k κ W).val
+theorem below_critical (k κ W : ℝ) (h : κ * W < k ^ 2) :
+    haveI : Fact (0 < kEff k κ W) := ⟨Real.sqrt_pos.mpr (by linarith)⟩
+    SatisfiesAllOS (μ_GFF 4 (kEff k κ W)) :=
+  haveI : Fact (0 < kEff k κ W) := ⟨Real.sqrt_pos.mpr (by linarith)⟩
+  gaussianFreeField_satisfies_all_OS_axioms_dim4 _
 ```
 
-This would close Obligations 1–2 for the single-component case once added to
-the repository and checked. The multi-component case requires new machinery
-not yet available in Lean 4's Mathlib.
+`μ_GFF` takes the dimension first, and the effective mass's positivity is an
+instance. This is checked in the programme's Lean model (`TTheory.P15.below_critical`)
+and closes Obligations 1–2 for the single-component case; moving it into
+`USF_OSAxioms.lean` is a copy. The quadratic multi-component case needs the
+product of independent GFF measures; a quartic lift needs new machinery not yet
+available in Lean 4's Mathlib.
 
 ---
 
@@ -194,8 +204,12 @@ not yet available in Lean 4's Mathlib.
 At $\kappa = \kappa_c = k^2/W_{\max}$, the effective mass vanishes and the
 theory is critical. In USF terms this is the *trauma attractor transition*:
 below $\kappa_c$ the field is in the Gaussian (healthy) phase with unique
-vacuum; at $\kappa_c$ the correlation length diverges; above $\kappa_c$ the
-symmetry breaks and the field settles into an attractor (trauma basin).
+vacuum; at $\kappa_c$ the correlation length diverges. Above $\kappa_c$ the quadratic
+action has negative mass$^2$ and is unbounded below: it has no minimum, so no attractor
+(`TTheory.P15.no_attractor`). A trauma basin needs a quartic term that bounds the
+action again, such as the double well of `LimbicTunnel.lean`; with it, above $\kappa_c$
+the symmetry breaks and the field settles into one of the wells. That lift is the
+$\phi^4$ programme of section 5.
 
 This phase structure is an interpretive analogy for clinical phenomenology
 within the scale-dependent USF architecture [@johnson2026usf]:
@@ -204,7 +218,7 @@ within the scale-dependent USF architecture [@johnson2026usf]:
 |---|---|---|---|
 | Healthy | $\kappa < \kappa_c$ | Gaussian, unique vacuum | Flexible emotional regulation |
 | Critical | $\kappa = \kappa_c$ | Diverging correlations | Threshold/tipping point |
-| Trauma | $\kappa > \kappa_c$ | Broken symmetry, attractor | Trauma fixation, hypervigilance |
+| Trauma | $\kappa > \kappa_c$ (with a quartic lift) | Broken symmetry, attractor | Trauma fixation, hypervigilance |
 
 ---
 
@@ -218,10 +232,11 @@ representation inherits OS0–OS4 through imported OSforGFF theorems in its
 stated Lean 4 formalisation.
 
 **Reduced (this paper):** the single-component Hopfield USF below critical
-coupling reduces formally to a positive effective mass. A checked Lean theorem
-for that reduction is proposed, not yet present in the proof surface.
+coupling reduces to a positive effective mass, checked in the programme's Lean
+model (`TTheory.P15.below_critical`); the multi-component quadratic theory reduces
+the same way, mode by mode.
 
-**Open:** Multi-component Hopfield USF OS axioms require the full Glimm–Jaffe
+**Open:** OS axioms for a quartic Hopfield lift (the one a trauma phase needs) require the full Glimm–Jaffe
 programme. This is mathematically hard (analogous to constructive $\phi^4_4$ control) but
 physically motivated: it would give a rigorous foundation for the FM-HN
 model of emotional dynamics with multiple coupled modes.
@@ -231,8 +246,8 @@ non-Abelian gauge theory over the USF target space — connects to the
 Yang–Mills mass gap problem.
 
 The present paper establishes the *proof programme* and reduces the easiest
-case (single-component, subcritical) to mass renormalisation. Full closure of
-the multi-component case is designated the central open problem of the SFT
+case (subcritical, quadratic) to mass renormalisation. Full closure of
+the quartic lift is designated the central open problem of the SFT
 programme.
 
 ---

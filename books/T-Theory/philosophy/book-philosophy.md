@@ -1854,7 +1854,7 @@ So the nesting is real and unlimited, but it is a nesting of maps. The palace in
 | No real `sorry` placeholder remains across the proof surface (five until October 2026). | `empirical-result` | `paper/scripts/count_sorries.py` |
 | `LimbicHopfield.lean` proves algebraic correspondence facts for its definitions, not a full neurobiological theory. | `kernel-verified` | `paper/proofs/LimbicHopfield.lean` |
 | `QuantumSim.lean` proves positive two-state WKB-gate reachability. | `kernel-verified` | `paper/proofs/QuantumSim.lean` |
-| QUANT-EXP-1 remains simulation evidence, not hardware, runtime advantage, therapy, or consciousness. | `simulated` | Quantum Soma and the Penrose Gap (P2); Experimental Validation (P12); `paper/proofs/QuantumSim.lean` |
+| QUANT-EXP-1 remains simulation evidence, not hardware, runtime advantage, therapy, or consciousness. | `simulated` | Quantum Topology and Trauma (P2); Experimental Validation (P12); `paper/proofs/QuantumSim.lean` |
 | The specification gap — the kernel checks statements, not meanings — is the chapter's governing philosophical reading. | `interpretive` | Chapter analysis; `paper/proofs/UniversalSomaticField.lean`; `paper/FieldAxioms.lean` |
 | No level holds a complete model of itself (Cantor); the level above represents every part of the one below; the floors nest as maps without end. | `kernel-verified` | `paper/proofs/SomaPhilosophy.lean` (`no_complete_self_model`, `level_up_represents`, `nest_maps_not_territory`) |
 | Universes inside universes nest as maps, never as the territory; an "is" across levels reads as "is modelled by". | `interpretive` | Chapter analysis; Leibniz, Russell, Hofstadter |

@@ -28,10 +28,11 @@ CLASS_SCORE = {"A": 3, "B": 2, "C": 1, "D": 0, "E": 0}
 LABEL_SCORE = {"kernel-verified": 3, "empirical-result": 3, "simulated": 2, "derived-under-assumptions": 1, "interpretive": 0, "open-hypothesis": 0}
 
 # the programme's numbers against observation (CosmologicalConstant.lean; Planck 2018 values and
-# their published 1-sigma errors)
+# their published 1-sigma errors; Planck quotes none for Omega_DM alone, so it borrows Omega_m's, as the course
+# and P3 do: ISS-130, Cosmo-DarkMatter-Sigma)
 NUMBERS = [
     ("Omega_Lambda (dark energy)", 7 / 11, 0.6847, 0.0073, "CosmologicalConstant.lean: Omega_Lambda_USF = 7/11"),
-    ("Omega_DM (dark matter)", 3 / 11, 0.2645, 0.0057, "CosmologicalConstant.lean: Omega_DM_USF = 3/11"),
+    ("Omega_DM (dark matter)", 3 / 11, 0.2645, 0.0073, "CosmologicalConstant.lean: Omega_DM_USF = 3/11"),
     ("Omega_b (baryons)", 1 / 22, 0.0493, 0.0006, "CosmologicalConstant.lean: Omega_b_USF = 1/22"),
 ]
 

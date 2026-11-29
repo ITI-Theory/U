@@ -232,14 +232,20 @@ and applying the companion zero-stress lemmas. It is a by-definition algebraic
 result about the modulation equations.
 
 **Corollary (Classical Limit):** As $\beta \to \infty$ (cold, calm, $T \to 0$),
-the 2020 update converges pointwise to the 1982 `sign` update:
+the softmax weights concentrate on the best-matching stored pattern:
 
 $$\lim_{\beta \to \infty} \text{softmax}(\beta \cdot z)_i = \mathbf{1}[i = \arg\max z]$$
 
-For binary patterns with $z \in \{-1, +1\}$, $\arg\max z = \text{sign}(z)$.
-The 1982 Hopfield Network is therefore the cold limit of the FM-HN under calm
-somatic conditions. The Lean proof obligation for this limit is listed as
-`softmax_limit_argmax` in `LimbicHopfield.lean` (requiring real analysis scaffolding).
+so the 2020 update becomes **nearest-pattern retrieval**: from any state it returns
+the stored pattern that best matches it, in one step. The 1982 network also reaches
+the nearest pattern from inside that pattern's basin, which is the sense in which it
+is the cold limit of the FM-HN under calm somatic conditions. The two are not the
+same update everywhere: the 1982 energy is even and stores each pattern's mirror
+image too (from the state $(1,-1,-1,-1)$ with the one pattern $(1,1,1,1)$, the 1982
+update goes to the mirror $(-1,-1,-1,-1)$, the 2020 update to the pattern, at every
+$\beta$). $\arg\max z$ picks an index, not a sign vector. The limit is proved in
+the model (`TTheory.P13.cold_limit`); in `LimbicHopfield.lean` it is still listed as
+`softmax_limit_argmax`.
 
 {{Visualize | the-correspondence-principle | function-plot:soma | f="1/(1 + exp(-beta*x))"; vary=beta:1,4,32; x=[-3,3]; value_at=0.5; expect_value=0.6225; xlabel="score difference $z_1 - z_2$"; ylabel="$\mathrm{softmax}(\beta z)_1$" }} With two candidates the softmax weight on the first is a smooth step. As $\beta$ grows (colder, calmer) the step sharpens towards the 1982 rule: all weight on the larger score. The program checked $0.6225$ at $\beta = 1$, $z_1 - z_2 = 0.5$.
 
@@ -264,8 +270,9 @@ attractor) and $\xi^-$ (trauma attractor) separated by a barrier of height $W$.
 `LimbicTunnel.gradient_traps_near_neg1` proves the trapping sign near the negative
 well; the broader `classical_trapped` statement is a placeholder-shaped proof
 obligation and should not be treated as an established flow theorem.
-FM-HN dynamics escape $\xi^-$ with probability bounded below by
-$\Theta(W) = \exp(-8\sqrt{2W}/3)$ (`LimbicTunnel.wkbAmplitude_pos`).
+FM-HN dynamics are hypothesised to escape $\xi^-$ at a rate of the order of the WKB factor
+$\Theta(W) = \exp(-8\sqrt{2W}/3)$, which is positive for every barrier
+(`LimbicTunnel.wkbProbability_pos`); that it bounds the escape probability from below is not proved.
 
 Computational support for this prediction for $W \in \{8, 10, 12\}$ is documented
 in QUANT-EXP-1 [@johnson2026c]: a fast transverse-field anneal raised the occupancy of the
@@ -310,10 +317,13 @@ is cold (difficult to perturb) AND the barrier is tall. This is a model configur
 The FM-HN prediction is specific: limbic modulation would need to raise $\Phi$ to the
 point where $\beta(\Phi)$ drops below the WKB threshold for the given $W$.
 For $W = 12$ (QUANT-EXP-1 maximum barrier), this requires
-$\Phi_\text{min} \approx \sigma^{-1}(T_\text{WKB} - T_0)$.
+$\Phi_\text{min} \approx \sigma^{-1}(T_\text{WKB} - T_0)$, where $T_\text{WKB}$ is the temperature at
+which thermal escape over the barrier, $e^{-W/T}$, is as likely as tunnelling through it, $\Theta(W)$:
+$T_\text{WKB} = 3W/(8\sqrt{2W}) \approx 0.92$ for $W = 12$ (a definition for this estimate, in the
+model's units).
 
 Formal barrier height: `LimbicHopfield.cptsdBarrierW = 12.0`.
-WKB amplitude: `LimbicTunnel.wkbAmplitude 12` (approximately $2.1\times10^{-6}$ in
+WKB tunnelling probability: `LimbicTunnel.wkbProbability 12` (approximately $2.1\times10^{-6}$ in
 the numerical note in `LimbicTunnel.lean`).
 
 The three operators satisfy: `LimbicHopfield.adhd_hotter_than_autism` —
@@ -337,8 +347,9 @@ The 2020 network correctly generalises the storage and retrieval mechanism to
 continuous states and exponential capacity. It remains incomplete in the same
 way: $\beta$ is fixed.
 
-The FM-HN is the completion. Under $\Phi = 0$ and $\beta \to \infty$, it is
-provably identical to the 1982 network. Under $\Phi = 0$ with finite $\beta$,
+The FM-HN is the completion. Under $\Phi = 0$ and $\beta \to \infty$, it becomes
+nearest-pattern retrieval, which the 1982 network also reaches from inside a basin
+(the corollary above; the two differ on mirror images). Under $\Phi = 0$ with finite $\beta$,
 it is the 2020 network. The FM-HN adds one thing only: $\Phi$ varies, and
 $\beta$ and $W$ vary with it.
 
@@ -371,7 +382,9 @@ proof surface, per the current status ledger) using Mathlib. The companion file
 - `lse_ge_max` — substantive log-sum-exp inequality lemma
 
 Proof obligations pending real-analysis scaffolding:
-`softmax_limit_argmax`, `energy_descent_modern`, `correspondence_limit`.
+`softmax_limit_argmax` (proved in the model, `TTheory.P13.cold_limit`), `correspondence_limit`;
+and `energy_descent_modern`, stated as a strict decrease, which fails at every fixed point:
+Ramsauer et al. prove $E_{20}(\xi_{t+1}) \le E_{20}(\xi_t)$, and that is the form to prove.
 
 ---
 

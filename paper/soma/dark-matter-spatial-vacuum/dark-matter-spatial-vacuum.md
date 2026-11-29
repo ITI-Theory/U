@@ -117,8 +117,8 @@ All three leading-order predictions from dimensional counting:
 
 The three largest components of the cosmic energy budget are each predicted
 to within a single-digit percentage from a single integer decomposition
-(7, 3, 1) of 11 spacetime dimensions. The Calabi-Yau moduli geometry
-introduces corrections of order $\mathcal{O}(\alpha')$ to each sector,
+(7, 3, 1) of 11 spacetime dimensions. The $G_2$ moduli geometry of $X_7$ (open)
+would introduce corrections of order $\mathcal{O}(\alpha')$ to each sector,
 as proposed for the $\Lambda$ sector in the companion paper.
 
 ---
@@ -288,7 +288,7 @@ $$\Omega_\Lambda + \Omega_\text{DM} + \Omega_b + \Omega_\nu + \Omega_r
 
 The discrepancy of $\sim 4.5\%$ has two contributions:
 
-1. **Calabi-Yau moduli corrections** (as proposed in the companion
+1. **$G_2$ moduli corrections** (as proposed in the companion
   cosmological-constant paper): the $\mathcal{O}(\alpha')$
    geometry of $X_7$ adjusts each sector by $\sim 7\%$. For $\Lambda$ this
    shifts $7/11 \to 0.6847$ (a 7.1\% low leading-order discrepancy). For dark
@@ -404,7 +404,7 @@ astronomically small in isolation.
 What elevates this from coincidence to a physical argument is the
 **structural reason** for the integer 3: these are precisely the three
 non-compact spatial dimensions of 11D spacetime, already fixed by the
-companion cosmological-constant model's Calabi-Yau compactification structure.
+companion cosmological-constant model's $G_2$ compactification structure.
 The integer 3 is not a fit parameter;
 it is the number of non-compact spatial dimensions in the same M-theory
 framework used to derive $\Lambda$ in that companion model. The model matches

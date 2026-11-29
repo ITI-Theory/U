@@ -1013,7 +1013,9 @@ programme's cosmological budget.
 
 - `COID-COSMO-1`: the published $\Omega_\Lambda = 7/11 = 0.636$ lies 6.6σ below
   Planck 2018 ($0.6847 \pm 0.0073$; rule 3) [@planck2018cosmology]. Its negative control records that
-  $\Omega_c = 3/11$ passes at 1.4σ by the same counting, so a pass in one row
+  $\Omega_c = 3/11$ passes at about one standard deviation by the same counting
+  (1.1σ: the gap $0.0082$ over $0.0073$, the matter fraction's uncertainty, borrowed
+  because Planck quotes none for $\Omega_c$ alone), so a pass in one row
   does not save another.
 - `COID-COSMO-3`: reading the fractions as fixed at every epoch would need a
   single equation of state, hence a constant deceleration parameter and no

@@ -145,9 +145,9 @@ and psychology.
 equation (assumed, an axiom in the Lean, not derived). The cosmological constant $\Lambda \equiv \langle\mathrm{tr}\,\Phi\rangle_0$ —
 the vacuum expectation of the somatic tensor trace.
 
-**SHO derivation:** $\omega^2 = k/m$ is derived (not postulated) as the lowest-order
-term of the Calabi-Yau moduli metric (the curled-up dimensions' shapes). This constrains
-the compactification geometry.
+**SHO:** $\omega^2 = k/m$ is modelled (physlib's oscillator), proposed as the lowest-order
+term of the $G_2$ moduli metric of $X_7$ (the curled-up dimensions' shapes; open, flat in
+the Lean). This would constrain the compactification geometry.
 
 **Organism hierarchy:**
 $$11D \xrightarrow{\text{project}} 7D \xrightarrow{\text{project}} 4D$$
@@ -156,8 +156,9 @@ A rock is a 4D organism. A jellyfish is a 7D organism. A human is an 11D organis
 # V · The 20-Scale Map
 
 The same Helmholtz equation governs all 20 scales. Coupling constants $k(\sigma)$
-are derived via the Zoom Operator $\Lambda$ from the Calabi-Yau moduli geometry —
-they are not free parameters.
+are to come via the Zoom Operator $\Lambda$ from the $G_2$ moduli geometry of $X_7$
+(open) — the programme's claim is that they are not free parameters. Gravity's $k$ is the cosmic
+one ($\sigma \ge 18$, $k \approx H_0/c$): a local $k$ would be a graviton mass the waves exclude.
 
 - **$\sigma\;0$** Planck / quantum foam — $\hbar_\text{geo}$, $\tau_m \sim 10^{-43}$ s
 - **$\sigma\;1$–$2$** Nuclear / atomic — ion channel gating, $\tau_m \sim 10^{-23}$ s
@@ -178,7 +179,7 @@ they are not free parameters.
 - **$\sigma\;19$** Observable universe — cosmological, $\Lambda \equiv \langle\mathrm{tr}\,\Phi\rangle_0$, $\tau_m \sim 10^{10}$ yr
 
 **Geological memory** ($\sigma = 15$\textendash$17$): fault zone geometry encodes past ruptures
-as Hopfield patterns. Gutenberg-Richter $b \approx 1$ derived from universality class.
+as Hopfield patterns. Gutenberg-Richter $b \approx 1$ is empirical; read as a universality class (proposed).
 
 # VI · Key Identifications Across All Domains
 
@@ -189,7 +190,7 @@ as Hopfield patterns. Gutenberg-Richter $b \approx 1$ derived from universality 
 - **Rapport $\equiv$ Huygens frequency locking** — $\dot\phi_1 - \dot\phi_2 \to 0$; coupling must exceed locking threshold $\kappa_\text{min}$
 - **Social Intelligence SQ $\equiv$ spectral gap** — $\text{SQ} \equiv \lambda_2(\hat{L}_{ij})$, the Fiedler value; measures synchronisation rate
 - **Market crash $\equiv$ somatic phase transition** — $T \to T_c^+$, $\xi \to \infty$; systemic risk = proximity to critical point
-- **Gutenberg-Richter $b \approx 1$ $\equiv$ universality class** — derived, not empirically fitted
+- **Gutenberg-Richter $b \approx 1$ as a universality class** — a proposed reading of an empirical $b$, not derived
 - **Music $\equiv$ field perturbation** — tempo = Arnold tongue driving; timbre = field direction; resolution = attractor basin entry
 - **Somatic therapy efficiency** — $\eta_\text{som}/\eta_\text{cog} \approx \kappa_\text{EC}^{-1}$; bypasses decoupled EC junction
 - **Optimal regulation $\equiv$ WKB problem** — minimum intervention strength = barrier height in energy landscape

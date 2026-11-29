@@ -336,7 +336,11 @@ Session-level summary (same run):
 - duration: 114.88 s,
 - total transitions: 14,
 - threshold events: 111,
-- nearest-attractor occupancy: regulated_calm 5594 samples, grief 45 samples.
+- nearest-attractor occupancy: regulated_calm 5594 samples, grief 45 samples. These
+  are 5639 of the 5744 samples that 114.88 s at 50 Hz gives; the other 105 (2.1 s) are
+  in neither count. Either they were excluded (a dropout under the exclusion policy
+  above) or the field sat nearest a third state; the session log has to say which, and
+  the next pilot reports every sample.
 
 These values are treated as pilot evidence only and should not be interpreted as
 confirmatory without multi-session and multi-operator replication.

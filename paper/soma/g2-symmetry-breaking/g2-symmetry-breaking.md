@@ -11,7 +11,7 @@ abstract: |
   uniquely as $W_8 = W_{G_2} + \delta W$, where $W_{G_2} = \tfrac{6}{5} I_8$ is the
   $G_2$-invariant component and $\delta W$ is a traceless symmetry-breaking term.
   The $G_2$-symmetric limit $W_{G_2}$ corresponds to perfectly balanced emotional
-  processing — all eight BRECVEMA mechanisms equally coupled, no directional
+  processing — all eight BRECVEMA mechanisms equally self-coupled and mutually uncoupled, no directional
   anisotropy. The model matrix $W_8$ (coupling values chosen by the author,
   informed by the mechanism account of Juslin et al. [@juslin2010mechanisms]; not
   measured couplings) is $48.4\%$ symmetry-broken from this ideal:
@@ -74,7 +74,8 @@ $$W_{G_2} = \frac{6}{5} I_8$$
 
 {{Visualize | the-g₂-symmetric-limit | matrix-heatmap:soma | matrix="[[1.2,0,0,0,0,0,0,0],[0,1.2,0,0,0,0,0,0],[0,0,1.2,0,0,0,0,0],[0,0,0,1.2,0,0,0,0],[0,0,0,0,1.2,0,0,0],[0,0,0,0,0,1.2,0,0],[0,0,0,0,0,0,1.2,0],[0,0,0,0,0,0,0,1.2]]"; matrix2="[[1.2,0,0.3,0.4,0,0,0,-0.4],[0,1.2,0,0.5,0,0,0,0],[0.3,0,1.2,0.4,-0.3,0,0,0],[0.4,0.5,0.4,1.2,0,0,0,0],[0,0,-0.3,0,1.2,0.6,0,0],[0,0,0,0,0.6,1.2,0,0],[0,0,0,0,0,0,1.2,0.7],[-0.4,0,0,0,0,0,0.7,1.2]]"; rows="BS,RE,EC,CO,VI,EM,ME,AJ"; cols="BS,RE,EC,CO,VI,EM,ME,AJ"; titles="$W_{G_2}=\frac{6}{5} I_8$, $W_8$ (the model matrix)"; diff=true; diff_title="$\delta W$"; expect_sum=9.6 }} The decomposition from the Decomposition section below as three $8\times8$ grids, in the BS/RE/EC/CO/VI/EM/ME/AJ order the text uses: the $G_2$-symmetric ideal (left, diagonal, sum $48/5=9.6$ checked), the model's $W_8$ (middle, from the table of author-chosen coupling values), and their difference $\delta W$ (right) — the traceless symmetry-breaking term the next section analyses.
 
-This is the $G_2$-symmetric attractor: all eight mechanisms are equally coupled,
+This is the $G_2$-symmetric attractor: all eight mechanisms are equally self-coupled and
+mutually uncoupled (the ideal has no off-diagonal entries),
 no mechanism is privileged. In the $G_2$-symmetric limit, the emotional field has
 maximal symmetry — no directional anisotropy, no preferred emotional mode.
 
@@ -108,9 +109,9 @@ $\delta W$ is traceless by construction: $\mathrm{tr}(\delta W) = \mathrm{tr}(W_
 
 **Key numerical results:**
 
-$$\|\delta W\|_F = 1.876, \quad \|W_8\|_F = 3.877$$
+$$\|\delta W\|_F = 1.876, \quad \|W_8\|_F = 3.878$$
 
-{{Visualize | the-decomposition-of-w₈ | data-points:soma | points="1:1.876,2:3.877"; names="$\|\delta W\|_F$, $\|W_8\|_F$"; fit=none; expect_n=2; xlabel="norm"; ylabel="Frobenius norm" }} The two Frobenius norms quoted in the equation, plotted on the same scale: the symmetry-breaking part is smaller than the full model matrix. The program checked that both quoted numbers are present in the plotted data.
+{{Visualize | the-decomposition-of-w₈ | data-points:soma | points="1:1.876,2:3.878"; names="$\|\delta W\|_F$, $\|W_8\|_F$"; fit=none; expect_n=2; xlabel="norm"; ylabel="Frobenius norm" }} The two Frobenius norms quoted in the equation, plotted on the same scale: the symmetry-breaking part is smaller than the full model matrix. The program checked that both quoted numbers are present in the plotted data.
 
 $$\frac{\|\delta W\|_F}{\|W_8\|_F} = 0.484 \quad (48.4\%\text{ symmetry broken})$$
 
@@ -148,9 +149,9 @@ processing. Its non-zero entries correspond to:
 The decomposition suggests a speculative, non-clinical model of therapeutic change:
 
 **Healthy processing** corresponds to $\|\delta W\|_F \to 0$ — the emotional coupling
-approaching the $G_2$-symmetric ideal. Each coupling relaxes toward $\tfrac{6}{5}$:
-the strongest couplings weaken, the weakest strengthen, the negative couplings
-(BS–AJ, EC–VI) return to zero.
+approaching the $G_2$-symmetric ideal. Each self-coupling stays at $\tfrac{6}{5}$ and each
+coupling between mechanisms relaxes toward zero: the positive couplings weaken, the
+negative ones (BS–AJ, EC–VI) rise, and all of them return to zero.
 
 **Trauma** corresponds to a large $\|\delta W\|_F$ with specific anisotropies amplified:
 deep trauma strengthens the BS–AJ anti-correlation (arousal blocks aesthetic experience)
@@ -172,7 +173,7 @@ $G_2$ attractor); clinical goals and efficacy require evidence.
 | $W_{G_2} = (6/5) I_8$ defined | `BRECVEMAVariational.lean` | definition used in theorem |
 | $\delta W = W_8 - W_{G_2}$ traceless | `BRECVEMAVariational.lean` | proved (`brecvema_G2_decomposition`, `norm_num`) |
 | $G_2$-invariant matrix = $\lambda I_n$ | Schur's lemma | interpretation requires Lie-theory formalisation |
-| $\text{moduli\_space\_is\_G2\_homotopy}$ | `BRECVEMAVariational.lean` | open formalisation (gauge constraint derivation) |
+| $\text{moduli\_space\_is\_G2\_homotopy}$ | `BRECVEMAVariational.lean` | open formalisation (gauge constraint derivation); its hypotheses (trace 0, the AJ row summing to 0) do not hold for $W_8$ (trace $48/5$, no row sums to zero), so as stated it never applies to the model matrix |
 
 The numerical decomposition ($\|\delta W\|_F / \|W_8\|_F = 0.484$) is computed
 exactly using the rational matrix entries; Python floating-point is used only for

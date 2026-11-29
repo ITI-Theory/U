@@ -34,7 +34,7 @@ total energy budget from pure M-theory dimensional counting — no free paramete
 
 ## The Simple Harmonic Oscillator Is Not Postulated
 
-One subtlety worth highlighting for the technically-trained reader: in most formulations of string theory, the worldsheet action is postulated to contain a kinetic term for the string coordinates that leads to harmonic oscillators on quantisation. The USF framework derives this rather than postulating it. The SHO structure emerges from the lowest-order term in the Taylor expansion of the Calabi-Yau moduli metric around a background somatic field configuration. This is a calculational result, not an assumption, and it constrains the moduli geometry to a restricted class — which may be testable against other moduli-space calculations.
+One subtlety worth highlighting for the technically-trained reader: in most formulations of string theory, the worldsheet action is postulated to contain a kinetic term for the string coordinates that leads to harmonic oscillators on quantisation. The USF framework proposes to derive this rather than postulate it: the SHO structure would emerge from the lowest-order term in the Taylor expansion of the $G_2$ moduli metric around a background somatic field configuration. That metric is open (flat in the Lean, where the oscillator is modelled with physlib), so this is a programme, not yet a calculational result; if it holds, it constrains the moduli geometry to a restricted class — which may be testable against other moduli-space calculations.
 
 ## What This Book Offers the Physicist
 

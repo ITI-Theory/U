@@ -45,9 +45,10 @@ abstract: |
   The Field-Modulated Hopfield Network (FM-HN) provides a falsifiable
   computational model in which the limbic field controls the inverse
   temperature $\beta$ of the associative memory network at runtime; under
-  zero somatic stress the FM-HN reduces exactly to the classical 1982
-  Hopfield network (Correspondence Principle, Lean 4 kernel-checked under the
-  model definitions).
+  zero somatic stress the FM-HN reduces exactly to the standard Hopfield
+  network at its baseline temperature and weights (Correspondence Principle, Lean 4
+  kernel-checked under the model definitions), and in the cold limit to the
+  nearest-pattern retrieval the classical 1982 network performs inside each basin.
 
   Multi-agent coordination is shown to reduce from $O(N \cdot K)$ to
   $O(N^2)$ with $K=1$ when agents are treated as a macroscopic brane
@@ -315,14 +316,14 @@ structure FieldEquation (n : ScaleLevel) where
   G : ℝ → ℝ → ℝ
 ```
 
-**Remark on the choice of 20 levels.** The dial is continuous: equation (1)
-holds at every scale, not only at the 20 named positions. The 20 levels are a
-pedagogical discretization, not a fundamental quantity. The choice is motivated
+**Remark on the choice of 21 levels.** The dial is continuous: equation (1)
+holds at every scale, not only at the 21 named positions (levels 0 to 20, 20 steps
+between them). The 21 levels are a pedagogical discretization, not a fundamental quantity. The choice is motivated
 by two considerations. First, the observable span from the Planck length
 ($\ell_P \approx 10^{-35}$ m) to the Hubble radius ($c/H_0 \approx 10^{26}$ m)
 is 61 decades; at a resolution of approximately 3 decades per step — the
 minimum at which the substrate changes qualitatively — this gives
-$\lceil 61/3 \rceil = 21$ positions (levels 0 through 20). Second, the 20
+$61/3 \approx 20$ steps, so 21 positions (levels 0 through 20). Second, the 20
 steps coincide with five major qualitative phase transitions at which the
 governing physics changes character, each spanning approximately four steps:
 
@@ -371,7 +372,7 @@ a change in one forces a change in the other.](figures/FA_dual_scaling.png){widt
 
 # The Twenty-Scale Catalogue
 
-This section instantiates equation (1) at each of the twenty scale levels.
+This section instantiates equation (1) at each of the twenty-one scale levels (0 to 20).
 For each level we state: the physical substrate, the Green's function
 interpretation, the mind matrix, and the equation parameters. The pattern
 is invariant: only the labels change.
@@ -803,7 +804,7 @@ condition is met dynamically is an empirical question.
 **Same as always.** The gravitational wave propagator at Scale 20 is formally
 identical to the Coulomb propagator at Scale 3 (both are $1/r$ forms of
 equation (1) with $k=0$) and to the synaptic transfer function at Scale 5.
-One equation. Twenty scales.
+One equation. Twenty-one scales.
 
 ## The Cosmic Energy Ledger
 
@@ -937,16 +938,21 @@ $$T(t) = T_0, \quad W(t) = W_0 \tag{15}$$
 
 
 Both coupling terms vanish; the FM-HN reduces to the standard Hopfield network
-with temperature $T_0$. As $T_0 \to 0$ ($\beta \to \infty$):
+with temperature $T_0$. As $T_0 \to 0$ ($\beta \to \infty$) its softmax update becomes
+nearest-pattern retrieval (`TTheory.P13.cold_limit`), which the 1982 update,
+$\text{sign}(W_0 \cdot s)$, also reaches from inside a stored pattern's basin:
 
-$$\text{FM-HN update} \to \text{sign}(W_0 \cdot s) = \text{HN-1982 update}$$
+$$\text{FM-HN update} \to \xi^{\arg\max_\mu \langle \xi^\mu, s\rangle} \quad\text{(the 1982 update agrees inside each basin)}$$
 
-{{Visualize | correspondence-principle | function-plot:neural | f="tanh(beta*x)"; vary=beta:1,4,20; x=[-2,2]; xlabel="local field $W_0\cdot s$"; ylabel="update" }} The correspondence principle at work, with a soft (tanh) update as an illustration: as the temperature falls ($\beta=1/T_0$ grows) it becomes the sign function, the Hopfield (1982) update, as proved in Lean (`calm_temp_is_baseline`, `calm_weight_is_baseline`).
+The two are not one update everywhere: the 1982 energy is even and also stores each
+pattern's mirror image, which the 2020 update does not ([@johnsonlimbic2026]).
+
+{{Visualize | correspondence-principle | function-plot:neural | f="tanh(beta*x)"; vary=beta:1,4,20; x=[-2,2]; xlabel="local field $W_0\cdot s$"; ylabel="update" }} A soft single-unit update (tanh) as an illustration of cooling: as the temperature falls ($\beta=1/T_0$ grows) it becomes the sign function, the Hopfield (1982) unit update. The baselines are proved in Lean (`calm_temp_is_baseline`, `calm_weight_is_baseline`); the softmax limit in the model (`TTheory.P13.cold_limit`).
 
 Proof: `calm_temp_is_baseline` and `calm_weight_is_baseline` by `simp`. $\square$
 
 This is the Einstein-Newton relationship for neural architectures: the 1982
-network is the low-temperature, calm-somatic limit of the FM-HN, just as
+network's retrieval is the low-temperature, calm-somatic limit of the FM-HN, just as
 Newtonian mechanics is the low-velocity limit of special relativity.
 
 ## 7.3  Neurodivergent Operator Modifications
@@ -1132,8 +1138,8 @@ The framework is falsified if any of the following is observed:
 - Classical Langevin dynamics escape the barrier in the QUANT-EXP-1 protocol at
   a reproducible non-zero rate (falsifies the current classical-trapping model;
   the Lean `classical_trapped` declaration is only a placeholder theorem)
-- The FM-HN under zero stress produces different output than the classical
-  1982 network (contradicts `correspondence_principle`)
+- The FM-HN under zero stress produces different output than the standard
+  Hopfield network at its baseline $T_0$, $W_0$ (contradicts `correspondence_principle`)
 - The propagator coordination protocol fails to reduce to $O(1)$ application
   steps (contradicts `jam_resistant`)
 - Two systems with type-mismatched scale parameters successfully couple

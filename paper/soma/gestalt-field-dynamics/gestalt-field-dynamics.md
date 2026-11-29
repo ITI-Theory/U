@@ -197,7 +197,7 @@ $$\frac{d\mathbf{e}}{dt} = -\nabla H(\mathbf{e}) = W\mathbf{e} + \mathbf{b}$$
 
 {{Visualize | proof-2-lyapunov-stability-of-the-fixed-gestalt | vector-field:soma | u="-x + 0.6*y + 0.2"; v="0.6*x - y + 0.1"; potential="0.5*(x^2 + y^2) - 0.6*x*y - 0.2*x - 0.1*y"; x=[-1.5,2]; y=[-1.5,2]; xlabel="$e_1$"; ylabel="$e_2$" }} The flow $d\mathbf{e}/dt = W\mathbf{e} + \mathbf{b}$ for the same two modes over the shaded energy: every arrow runs downhill into the one basin at $\mathbf{e}^* = -W^{-1}\mathbf{b} = (0.406, 0.344)$, the model's fixed Gestalt.
 
-Here $W$ is required to be symmetric ($W = W^\top$), which ensures the gradient $\nabla H$ is well-defined; when $W$ is additionally negative semi-definite, $H(\mathbf{e})$ is bounded from below, a necessary precondition for stable attractor dynamics.
+Here $W$ is required to be symmetric ($W = W^\top$), which makes the flow a gradient flow: $-\nabla H(\mathbf{e})$ equals $W\mathbf{e} + \mathbf{b}$ only when $W$ is symmetric (the gradient itself always exists). When $W$ is additionally negative definite, $H(\mathbf{e})$ is bounded from below (mode by mode, $H \geq -|\mathbf{b}|^2/(2\lambda_{\min})$, with $\lambda_{\min}$ the smallest of $-W$'s eigenvalues), a necessary precondition for stable attractor dynamics. Negative semi-definite is not enough with the linear term unless $\mathbf{b}$ lies in the range of $W$: with $W = 0$ and $\mathbf{b} = 1$, $H(\mathbf{e}) = -e$ has no lower bound.
 
 To show why a fixed Gestalt can be represented as a stable attractor basin, we
 select $H(\mathbf{e})$ as a candidate Lyapunov function. For

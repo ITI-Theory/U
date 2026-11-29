@@ -212,7 +212,7 @@ classical Langevin process with a transverse-field annealing term — produces a
 registered low-noise classical dynamics did not reach. This upgrades the formal
 correspondence from a structural claim to a testable computational prediction. See the
 companion paper
-*Quantum Soma and the Penrose Gap* (doi:10.5281/zenodo.20351230) for the full results
+*Quantum Topology and Trauma: From The Emperor's New Mind to a Testable Model of Attractor Reachability* (doi:10.5281/zenodo.20351230) for the full results
 and theoretical implications.
 
 One further consequence follows. The clinical phenomena of alexithymia — difficulty
@@ -1362,7 +1362,7 @@ and current result status.
 | SF-1 | Sections 2-3 derivation of field/propagator structure | structural derivation complete |
 | SF-2 | Energy formulation + instrument runtime equations | predictive structure complete |
 | SF-3 | Threshold operator definition + clinical interpretation sections | predictive mapping complete |
-| SF-4 | Barrier analysis; companion paper *Quantum Soma and the Penrose Gap* (doi:10.5281/zenodo.20351230) | **simulation-supported (QUANT-EXP-1 PASS)** |
+| SF-4 | Barrier analysis; companion paper *Quantum Topology and Trauma: From The Emperor's New Mind to a Testable Model of Attractor Reachability* (doi:10.5281/zenodo.20351230) | **simulation-supported (QUANT-EXP-1 PASS)** |
 | SF-5 | QUANT-EXP-1 experiment outputs (see supplementary archive, doi:10.5281/zenodo.20351230) | **simulation-supported: cold 0/200, CI [0.000, 0.019]; quantum peak 0.408–0.410; all hardening checks PASS** |
 
 This matrix is intended for reviewer navigation and is updated as companion results

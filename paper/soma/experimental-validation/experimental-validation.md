@@ -74,7 +74,7 @@ space) and attempting to reach `musicalAwePattern` (ME+AJ-dominant awe attractor
 | Hopfield 1982 | `sign(W·e)` | None (classical) |
 | Hopfield 2016 | `x³` polynomial activation [@krotov2016dense] | None (classical) |
 | Hopfield 2020 | `softmax(β·W·e)` attention [@ramsauer2020hopfield] | None (classical) |
-| FM-HN USF 2026 | Limbic β modulation + WKB gate | `T = exp(-W)` |
+| FM-HN USF 2026 | Limbic β modulation + WKB gate | $T = \exp(-8\sqrt{2W}/3)$ |
 
 The metric is: final L1 distance from `musicalAwePattern` after `K_MAX = 2000`
 iterations.  Classical models converge, but to the wrong attractor.  The FM-HN
@@ -298,7 +298,9 @@ Under the four-model framework, QUANT-EXP-1 is a comparison between:
 - **FM-HN USF 2026 + WKB Gate** (quantum-adjacent simulation branch)
 
 The simulation represents a WKB-like gate that samples amplitude through the
-barrier in the model. The USF tunnelling gate $T = \exp(-W)$ is a WKB-motivated
+barrier in the model. The USF tunnelling gate $T = \exp(-8\sqrt{2W}/3)$, the WKB
+probability through the double well of `LimbicTunnel.lean` (`wkbProbability`, the
+formula `QuantumSim.lean`'s `wkbGate` uses; at $W = 8$, $e^{-32/3}$), is a WKB-motivated
 approximation inside the computational model, not evidence that hardware or
 biological tissue implements the gate.
 

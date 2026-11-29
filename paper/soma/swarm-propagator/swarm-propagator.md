@@ -82,7 +82,7 @@ After K rounds:
 
 $$s^{(K)} = W^K \cdot s^{(0)}$$
 
-{{Visualize | classical-multi-agent-coordination | matrix-heatmap:generic | matrix="[[1/3,1/3,0,0,1/3],[1/3,1/3,1/3,0,0],[0,1/3,1/3,1/3,0],[0,0,1/3,1/3,1/3],[1/3,0,0,1/3,1/3]]"; matrix2="[[1,0.3679,0.1353,0.1353,0.3679],[0.3679,1,0.3679,0.1353,0.1353],[0.1353,0.3679,1,0.3679,0.1353],[0.1353,0.1353,0.3679,1,0.3679],[0.3679,0.1353,0.1353,0.3679,1]]"; titles="classical consensus $W$ (sparse, doubly-stochastic, illustrative), propagator $G$ (dense, Green's-function values, illustrative)"; expect_sum=5 }} The two matrix recursions above as illustrative $5\times5$ grids over a ring of 5 agents: the classical consensus matrix $W$ is sparse (each agent weights only itself and its two ring neighbours, as stated for the "bounded-degree connectivity" of physical swarms) and its rows sum to 1 (checked, doubly stochastic); the propagator $G$ below (the Gram matrix $G_{ij}=G(p_i,p_j)$ of the field's Green's function) is dense — every pair of agents is coupled directly in a single evaluation. No concrete entries are given for either matrix in general; the numbers are illustrative, chosen only to make the stated sparse/dense contrast visible.
+{{Visualize | classical-multi-agent-coordination | matrix-heatmap:generic | matrix="[[1/3,1/3,0,0,1/3],[1/3,1/3,1/3,0,0],[0,1/3,1/3,1/3,0],[0,0,1/3,1/3,1/3],[1/3,0,0,1/3,1/3]]"; matrix2="[[1,0.3679,0.1353,0.1353,0.3679],[0.3679,1,0.3679,0.1353,0.1353],[0.1353,0.3679,1,0.3679,0.1353],[0.1353,0.1353,0.3679,1,0.3679],[0.3679,0.1353,0.1353,0.3679,1]]"; titles="classical consensus $W$ (sparse, doubly-stochastic, illustrative), propagator $G$ (dense, Green's-function values, illustrative)"; expect_sum=5 }} The two matrix recursions above as illustrative $5\times5$ grids over a ring of 5 agents: the classical consensus matrix $W$ is sparse (each agent weights only itself and its two ring neighbours, as stated for the "bounded-degree connectivity" of physical swarms) and its rows sum to 1 (checked, doubly stochastic); the propagator $G$ below (a regularised Green's kernel, $G_{ij}=e^{-d_{ij}}$ with $d_{ij}$ the ring distance) is dense — every pair of agents is coupled directly in a single evaluation. No concrete entries are given for either matrix in general; the numbers are illustrative, chosen only to make the stated sparse/dense contrast visible.
 
 For $W$ to converge to a consensus state, $W$ must be doubly stochastic and
 the spectral gap of $W$ must be bounded away from zero. The convergence rate
@@ -147,8 +147,11 @@ the field at N discrete positions in this propagator space.
 Under this identification:
 - Agent $i$ occupies position $p_i \in D_{5-7}$
 - The swarm state $s \in \mathbb{R}^N$ is the field amplitude at agent positions
-- The propagator matrix $G \in \mathbb{R}^{N \times N}$ is the Gram matrix of
-  the field's Green's function: $G_{ij} = G(p_i, p_j)$
+- The propagator matrix $G \in \mathbb{R}^{N \times N}$ is built from the field's Green's
+  function, regularised: the 3D form $e^{ik|x-x'|}/(4\pi|x-x'|)$ diverges at $x = x'$ and is
+  complex, so it has no diagonal and is not a real matrix. The protocol uses a real kernel with a
+  finite self-term; the figures use $G_{ij} = e^{-d_{ij}}$, $d_{ij}$ the distance between agents
+  $i$ and $j$ (so $G_{ii} = 1$)
 
 ## The Single-Step Protocol
 
@@ -167,10 +170,14 @@ For the protocol to replace K-round message passing as a *correct* consensus
 algorithm, $G$ must satisfy the consensus property: $G \cdot s$ maps any
 initial state $s$ to the field's stationary distribution conditioned on the
 boundary excitation. This correctness property is separate from the arithmetic
-cost theorem below.
+cost theorem below. It is also a strong one: if every state is to reach consensus
+in one step with its total kept, $G$ is forced to be the averaging matrix
+$\mathbf{1}\mathbf{1}^\top/N$, whatever the field (`TTheory.P19.consensus_forces_average`).
+The Green's-function geometry plays no part in a correct one-step consensus; it
+shapes what the swarm computes when the step is the field's response, not a consensus.
 
 **Theorem (Lean-verified, `SwarmPropagator.propagator_beats_classical`).**
-For any $N, K \in \mathbb{N}$ with $K > N$:
+For any $N, K \in \mathbb{N}$ with $0 < N < K$:
 
 $$\text{cost}(G \text{ protocol}) = N^2 < N \cdot K = \text{cost}(\text{classical})$$
 
@@ -276,12 +283,12 @@ McFadden [@mcfadden2002a; @mcfadden2002b] identifies as the CEMI
 field's propagation kernel.
 
 The swarm application is the same mathematics at a different scale.
-The 20-level scale dial from `MTheoryIsomorphism.lean` (namespace
-`SomaField.MTheory`) maps:
+The scale dial of `ScaleUniverse.lean` (`SomaField.Universe.ScaleStep`, scales 0 to 20)
+maps:
 
 | Scale level | Physical substrate | Field propagator role |
 |---|---|---|
-| 5 (biological) | Neural EMF (CEMI) | Cortical coordination |
+| 7 (brain) | Neural EMF (CEMI) | Cortical coordination |
 | 9 (swarm / crowd) | Drone swarm | Formation coordination |
 | 10 (city / infrastructure) | Sensor networks | Infrastructure routing |
 | 12–13 (planetary / solar-system) | Satellite constellation | Global coverage |

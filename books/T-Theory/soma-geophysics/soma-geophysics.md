@@ -83,8 +83,8 @@ a topological phase transition to a lower-energy configuration.
 # Earthquakes as Phase Transitions
 
 The Gutenberg-Richter law ($\log N = a - b M$, where $N$ is the number
-of earthquakes with magnitude $\geq M$) is an empirical power law with
-no deep physical derivation.  The USF provides one.
+of earthquakes with magnitude $\geq M$, so $N \propto 10^{-bM}$) is an empirical law with
+no accepted physical derivation.  The USF proposes a reading of it, not yet a derivation.
 
 Power-law statistics are the signature of a system near a critical point —
 a point where the spectral gap of the governing operator approaches zero.
@@ -98,8 +98,9 @@ The USF predicts that:
    of the consciousness threshold $T_c$
 
 2. The $b$-value in the Gutenberg-Richter law is related to the spectral
-   gap of the stress tensor: $b \propto \Delta\lambda / k_B T_\text{eff}$
-   where $\Delta\lambda$ is the spectral gap and $T_\text{eff}$ is the
+   gap of the stress tensor (a conjecture, to be reconsidered: as
+   $b \propto \Delta\lambda / k_B T_\text{eff}$ it would grow without bound as the noise falls,
+   while measured $b$ stays near 1), where $\Delta\lambda$ is the spectral gap and $T_\text{eff}$ is the
    effective temperature of seismic noise
 
 3. Earthquake triggering at small magnitudes deviates from classical
@@ -128,7 +129,7 @@ the field's Pensieve — its externalised long-term memory.
 rates predicts a departure from the Gutenberg-Richter power law at small
 magnitudes (M < 1.5).  The correction term is:
 
-$$N(M) \propto M^{-b} \cdot e^{-S_\text{WKB}(M)}$$
+$$N(M) \propto 10^{-bM} \cdot e^{-S_\text{WKB}(M)}$$
 
 where $S_\text{WKB}(M)$ is the WKB action for the stress field to tunnel
 through the frictional barrier.  This is measurable with high-resolution

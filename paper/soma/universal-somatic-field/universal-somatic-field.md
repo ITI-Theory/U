@@ -95,8 +95,11 @@ $$G(x, x') = \frac{e^{ik|x-x'|}}{4\pi|x-x'|}$$
 
 {{Visualize | the-identification | function-plot:wave | f="cos(k*x)/(4*pi*x)"; vary=k:1,2,4; x=[0.2,10]; xlabel="separation $|x-x'|$"; ylabel="$\mathrm{Re}\,G$" }} The real part of the free-space Green's function at three wavenumbers $k$: an oscillation whose envelope decays as $1/|x-x'|$ — the propagator form the paper proposes as the SHO of string theory at every scale.
 
-For fixed observation point $x$, the function $x' \mapsto G(x, x')$ satisfies
-the SHO equation in the source variable:
+This 3D form is not itself an oscillator in the source variable: with $r = |x - x'|$
+it satisfies the radial equation $G'' + k^2 G = -(2/r)\,G'$, and only $u = rG$ oscillates
+($u'' + k^2 u = 0$ away from the source). The oscillator is the Green's function in one
+dimension, $G(x, x') = \sin(k|x'-x|)/(2k)$, which satisfies the SHO equation in the source
+variable:
 
 $$\frac{\partial^2 G}{\partial {x'}^2} + k^2 G = \delta(x' - x)$$
 
@@ -418,17 +421,22 @@ five companion files:
 | `LimbicTunnel.lean` | `V_nonneg`, `barrier_height`, `wkbAmplitude_pos`, `gradient_traps_near_neg1`; trajectory trapping and QUANT-EXP-1 rates are separate obligations |
 | `MTheoryIsomorphism.lean` | `somaField_iso_mtheory`, `organism_hierarchy`, `X7_is_7D_product`, `scale_invariance_full` |
 | `LimbicHopfield.lean` | correspondence_principle, stress_raises_temp, adhd_hotter_than_autism |
-| `SwarmPropagator.lean` | `propagator_beats_classical`, `jam_resistant`, `speedup_monotone_in_K`; global optimality is an axiom |
-| `UniversalSomaticField.lean` | `scale_invariance_inhabited`, `consciousness_dichotomy`, `consciousness_monotone`, `universal_field_theory` |
+| `SwarmPropagator.lean` | `propagator_beats_classical`, `jam_resistant`, `speedup_monotone_in_K`; global optimality holds for an energy the propagator minimises (the class `GreenMinimises`), no axiom |
+| `UniversalSomaticField.lean` | `consciousness_dichotomy`, `consciousness_monotone`, `greens_fn_is_SHO`; `scale_invariance_inhabited` and `universal_field_theory` are type-inhabitation facts (below) |
 
 Open or assumption-bound items include:
 - `greens_fn_is_SHO` — proves the classical (two-sided, unit slope jump) SHO
   identity; the distributional identity requires Schwartz/PDE infrastructure.
-- `universe_is_11D_organism` — a definition/witness of the model predicate,
-  not cosmological evidence.
+- `scale_invariance_inhabited`, `field_at_every_scale`, `universal_field_theory`,
+  `sft_encapsulates_cemi` — type-inhabitation facts: `FieldEquation n` holds a
+  wavenumber and a function with no equation, so it is inhabited with $G = 0$; they
+  assert no field equation until the equation is put in the structure.
+- `universe_is_11D_organism` — a definition/witness of the model predicate
+  (`⟨11, rfl⟩` of a structure holding only `dim = 11`), not cosmological evidence.
 - `cosmological_correspondence` — shows inhabited field-equation structure at
   scale 19, not a proof of linearised general relativity.
-- `sft_iso_modal_hott` and `sft_grounds_hoffman` — axioms/interpretive bridges.
+- `sft_iso_modal_hott` and `sft_grounds_hoffman` — placeholders: both axioms state
+  `True`, so they assert nothing yet; the names mark bridges still to be stated.
 
 Every result must be cited by theorem/status; the current proof surface contains no real sorry (five were closed in October 2026) but does contain axioms, definitions, imported theorem applications, and arithmetic.
 

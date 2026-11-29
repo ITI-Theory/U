@@ -19,7 +19,7 @@ abstract: |
   gives $\Lambda_\text{USF} \approx H_0^2/c^2 \approx 0.49\,\Lambda_\text{obs}$;
   including the compact-dimension fraction (7 compact / 11 total) refines this to
   $\Lambda_\text{USF} = (21/11)H_0^2/c^2 \approx 0.93\,\Lambda_\text{obs}$ — a 7.1\%
-  discrepancy attributed here to open Calabi-Yau/$G_2$ moduli geometry. Because
+  discrepancy attributed here to open $G_2$ moduli geometry of $X_7$. Because
   $H_0$ cancels in the ratio, this is equivalently the dimensionless comparison
   $\Omega_\Lambda = 7/11$ against the observed 0.6847, given the measured $H_0$. The full
   physical cosmological correspondence requires linearised general relativity in Mathlib.
@@ -113,7 +113,7 @@ $$k(\sigma) = k_0\,/\,\Lambda_Z^\sigma$$
 where $\Lambda_Z$ is the scale factor of the zoom step. At $\sigma=19$:
 $$k_{19} = k_P / \Lambda_Z^{19} = H_0/c$$
 
-{{Visualize | derivation-of-phi_0-sim-m_textpl-from-compactification | log-scale:cosmic | items="Planck wavenumber $k_P$=6.19e34, Hubble wavenumber $H_0/c$=7.29e-27"; range=[-27,35]; unit="m$^{-1}$" }} The endpoint relation in the equation spans about 61 decades, from the Planck wavenumber to the Hubble wavenumber. This is the same scale gap that the nineteen zoom steps bridge.
+{{Visualize | derivation-of-phi_0-sim-m_textpl-from-compactification | log-scale:cosmic | items="Planck wavenumber $k_P$=6.19e34, Hubble wavenumber $H_0/c$=7.28e-27"; range=[-27,35]; unit="m$^{-1}$" }} The endpoint relation in the equation spans about 61 decades, from the Planck wavenumber to the Hubble wavenumber. This is the same scale gap that the nineteen zoom steps bridge.
 
 The **field amplitude** transforms under the zoom as:
 $$\Phi_0^{(\sigma)} = \Phi_0^{(0)} \cdot (k_\sigma/k_0)^{\Delta_\Phi}$$
@@ -195,21 +195,24 @@ $$\frac{\Lambda_\text{USF}}{\Lambda_\text{obs}} = \frac{7/11}{\Omega_\Lambda}
 
 {{Visualize | dark-energy-fraction-from-compact-dimension-counting | function-plot:cosmic | f="(7/11)/x"; x=[0.55,0.85]; value_at=0.6847; expect_value=0.929; xlabel="dark-energy density parameter $\Omega_\Lambda$"; ylabel="$\Lambda_\text{USF}/\Lambda_\text{obs}$" }} The refined ratio above, $(7/11)/\Omega_\Lambda$: the program checked that at the measured $\Omega_\Lambda=0.6847$ it is the stated 0.929, 93\% of the observed value — up from 49\% before the compact-dimension correction.
 
-This uses the exact Planck 2018 TT,TE,EE+lowE+lensing baseline and is 7.1\% low.
+This uses the exact Planck 2018 TT,TE,EE+lowE+lensing baseline and is 7.1\% low. Against
+Planck's uncertainty ($0.6847 \pm 0.0073$) that is $6.6\sigma$: the leading-order count misses the
+measurement; it does not agree with it within errors.
 
 The 7.1\% discrepancy is assigned here to an open compactification-geometry
 correction: the actual metric data on $X_7$ may depart from simple
 dimension-counting by $\sim 7\%$, consistent with possible
 $\mathcal{O}(\alpha')$ corrections in string compactifications.
-This is the content of the open axiom `calabi_yau_rg_coefficients`, not a
-computed correction.
+It is not a computed correction, and no Lean statement carries it yet: the open axiom
+`calabi_yau_rg_coefficients` asserts a rigid attractor and scale factors above 1, nothing
+about the size of a correction.
 
 **Note on $\Omega_\Lambda(t)$.** The parameter
 $\Omega_\Lambda(t) = \rho_\Lambda/\rho_\text{crit}(t)$ is time-dependent.
 The ratio 7/11 is the constant topological partition of vacuum energy,
-not the dynamic density ratio. The 7.1\% agreement between 7/11 and the
-current $\Omega_\Lambda^\text{obs} = 0.6847$ is an empirical consistency
-check: $\rho_\Lambda$ is constant while $\rho_\text{crit}(t)$ varies.
+not the dynamic density ratio. Comparing 7/11 with the current
+$\Omega_\Lambda^\text{obs} = 0.6847$ is an empirical test, and at 7.1\% ($6.6\sigma$) the
+leading-order count misses it: $\rho_\Lambda$ is constant while $\rho_\text{crit}(t)$ varies.
 
 ---
 
@@ -241,8 +244,8 @@ using Lean 4 [@leanprover2021]:
 
 2. **Moduli geometry coefficients.** The factor $3\Omega_\Lambda \approx 2.05$
    requires computing the projection of the 11D USF onto $M_4$ through the
-   Calabi-Yau fibre. This is the content of the open axiom
-   `calabi_yau_rg_coefficients`.
+   Calabi-Yau fibre. The open axiom `calabi_yau_rg_coefficients` names this step
+   but does not yet state it (it asserts a rigid attractor and scale factors above 1).
 
 3. **Renormalisation and propagator finiteness.** The USF 1-loop effective
    action needs to be shown UV-finite at the compactification cutoff
@@ -292,7 +295,7 @@ in \S2.4 up to the remaining 7.1\%. In the USF framework:
   somatic field vacuum energy that couples to the 4D metric (the rest couples
   to the compact dimensions and is not observable as $\Lambda$).
 
-A precise derivation requires the Calabi-Yau moduli metric, which determines
+A precise derivation requires the $G_2$ moduli metric of $X_7$ (open), which determines
 how the 11D energy density projects onto $M_4$.
 
 ## Testable predictions and current observational status
@@ -311,7 +314,7 @@ $\Lambda$ is a classical USF condensate; it would require either a dynamical
 | DESI BAO only | $-0.990\pm0.050$ | $0.2\sigma$ | **YES** |
 | DESI + CMB + Pantheon+ | $-0.990\pm0.130$ | $0.1\sigma$ | **YES** |
 | DESI + CMB + Union3 | $-0.640\pm0.110$ | $3.3\sigma$ | Tension |
-| DESI + CMB + DES SN5YR | $-0.727\pm0.067$ | $4.1\sigma$ | **NO** (1:4029 odds) |
+| DESI + CMB + DES SN5YR | $-0.727\pm0.067$ | $4.1\sigma$ | **NO** (two-sided $p \approx 4\times10^{-5}$, about 1 in 24,000) |
 
 In this table the strongest tension appears in the DES SN5YR supernova
 combination, while Pantheon+ gives $w_0 = -0.990$, indistinguishable from
@@ -356,7 +359,7 @@ The derivation sidesteps the fine-tuning problem: $\Lambda$ is not
 the sum of vacuum fluctuations but the amplitude of a compactification-scale
 classical condensate. The compact-dimension fraction $7/11$ brings the
 estimate to 93\% of $\Lambda_\text{obs}$, a 7.1\% discrepancy attributed to the
-open Calabi-Yau moduli correction. Since $H_0$ cancels, this is the prediction
+open $G_2$ moduli correction. Since $H_0$ cancels, this is the prediction
 $\Omega_\Lambda = 7/11$ given the measured $H_0$.
 
 The primary remaining formal obligation is linearised GR in Mathlib.

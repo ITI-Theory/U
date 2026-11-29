@@ -12,7 +12,7 @@ Four technical advances are recorded in this volume that deserve highlighting fo
 
 **The cosmological constant.** The derivation of $\Lambda$ as the vacuum expectation value of the somatic tensor trace is the most speculative result in the volume, but it is also the one with the most potential significance. If the cosmological constant is determined by the somatic field vacuum — by the thermal noise in the empty universe — then the cosmological constant problem becomes a question about somatic field thermodynamics. The numbers do not yet work at the level of precision required, but the functional form is correct.
 
-**The SHO derivation.** The simple harmonic oscillator structure of the string worldsheet action is derived, not postulated, as the lowest-order term in the Taylor expansion of the Calabi-Yau moduli metric. This constrains the moduli geometry and is independently testable against other moduli-space calculations.
+**The SHO proposal.** The simple harmonic oscillator structure of the string worldsheet action is modelled (physlib's oscillator), and proposed as the lowest-order term in the Taylor expansion of the $G_2$ moduli metric of the seven compact dimensions; that metric is open, and flat in the Lean. If it holds, it constrains the moduli geometry and is independently testable against other moduli-space calculations.
 
 **The quantum tunnelling experiment.** The D-Wave quantum annealing result — that the somatic Hopfield network reaches the correct attractor via quantum tunnelling in 3/3 barrier cases, while classical simulation achieves it in 0/48 — is the cleanest experimental confirmation in the volume. The quantum mechanism for emotional transitions is real, at least in the model system.
 
@@ -20,7 +20,7 @@ Four technical advances are recorded in this volume that deserve highlighting fo
 
 The framework opens three classes of problems that the physics community is better positioned to address than any other.
 
-**Compactification geometry.** The coupling constants of the somatic field are determined by the moduli geometry of the Calabi-Yau compactification. Computing them from first principles requires control over the moduli space metric at a level that current string phenomenology has not achieved. This is a string theory problem.
+**Compactification geometry.** The coupling constants of the somatic field are proposed to be determined by the moduli geometry of the $G_2$ compactification (open). Computing them from first principles requires control over the moduli space metric at a level that current string phenomenology has not achieved. This is a string theory problem.
 
 **Field detection.** Designing an instrument that couples directly to the somatic tensor components — rather than to its electromagnetic projection — requires understanding the tensor symmetry group and constructing a sensor that transforms appropriately under the relevant symmetry. This is an experimental physics problem.
 

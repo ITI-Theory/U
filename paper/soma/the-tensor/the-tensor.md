@@ -135,9 +135,14 @@ rate ($\dot{H} < 0$) signals return and may allow the score velocity to increase
 The rendering system should treat $\dot{H}$ as the primary cardiac control signal
 and instantaneous BPM as a secondary state indicator.
 
-The model equation is
+The model has one coupling per direction. The screen reaches the viewer with strength
+$\lambda$, always; the viewer reaches the score through the resonance knob $\kappa_r$:
 
-$$\dot{\mathbf{e}}_V = -\nabla H_V(\mathbf{e}_V) + \kappa_r \cdot \lambda \cdot S(t) + \eta_V$$
+$$\dot{\mathbf{e}}_V = -\nabla H_V(\mathbf{e}_V) + \lambda \cdot S(t) + \eta_V, \qquad
+S(t) = \mathcal{R}\big((1-\kappa_r)\,\mathbf{e}^*(t) + \kappa_r\,\mathbf{e}_V(t)\big)$$
+
+so at $\kappa_r = 0$ the score alone drives what is rendered (projection) and the screen
+still reaches the viewer.
 
 {{Visualize | the-somatic-loop | process-diagram:soma | steps="screen signal $S(t)$, viewer field $\mathbf{e}_V$, measured signals, resonance knob $\kappa_r$"; layout=cycle; expect_steps=4 }} The somatic loop: the screen drives the viewer's estimated field, measured signals update the estimate, and the resonance knob feeds it back into what is rendered. A model and a design for the player, not a measured effect.
 
@@ -206,8 +211,8 @@ LANGUAGE  9    9    8    7    5    3    1  ≠ 1    3    7    9
 PREVERBAL 1    1    1    2    3    5    7    9    6    3    1
 
   ≠ = threshold crossing event
-  THRESHOLD 1 at t ≈ 0.52: Safety<2, Fear>7 → AWE begins rise  (field tips)
-  THRESHOLD 2 at t ≈ 0.71: Language<1, PREVERBAL≥9 → GRIEF opens fully
+  THRESHOLD 1 at t ≈ 0.52: Safety≤2, Fear≥7 → AWE begins rise  (field tips)
+  THRESHOLD 2 at t ≈ 0.74: Language≤1, PREVERBAL≥9 → GRIEF opens fully
               (the encounter; the deepest attractor)
 ```
 
@@ -257,7 +262,7 @@ down. What was being told is now being felt.
 
 **Threshold 1** $t \approx 0.52$
 
-The first instanton-like score event. Safety $< 2$, Fear $> 7$. The field tips. This is the
+The first instanton-like score event. Safety $\le 2$, Fear $\ge 7$ (its peak). The field tips. This is the
 moment when fear passes its threshold into something larger: the beginning of
 awe. The two are close — they activate the same somatic substrate. The difference
 is the interpretation. The rendering system holds here until the crossing completes.
@@ -297,7 +302,7 @@ needs to speak.
 
 **Threshold 2** $t \approx 0.74$
 
-The second instanton-like score event. Language $= 0$, Pre-verbal $= 9$. The encounter.
+The second instanton-like score event. Language at its floor ($1$), Pre-verbal $= 9$. The encounter.
 This threshold does not go to a higher activation — it goes to a deeper
 quality. Grief opens fully: not sadness, but the affect of having arrived at
 the oldest loss, the one that precedes memory. The field is in a state that

@@ -98,7 +98,7 @@ The argument has three movements and several extensions:
 |---|---|---|
 | *Mathematical Co-identification* (2026) | Method | Names and formalises the procedure |
 | *The Soma-Field* (2026) | Model | Applies it to emotional dynamics |
-| *Quantum Soma and the Penrose Gap* (2026) | Computational test | Tests the central reachability claim |
+| *Quantum Topology and Trauma: From The Emperor's New Mind to a Testable Model of Attractor Reachability* (2026) | Computational test | Tests the central reachability claim |
 | *Field Notes from the Inside* (2026) | Lived case | Primary-source clinical grounding |
 | *A Dynamical Field Model of Music-Induced Affect* (2026) | Extension | Demonstrates domain generality |
 | *The Tensor* (2026) | Extension | Applies the framework to abstract film |
@@ -339,19 +339,19 @@ The prediction was registered in the Zenodo v1 deposit of the Soma-Field paper
 
 ## The Experiment
 
-*Quantum Soma and the Penrose Gap* (Johnson, 2026c) reports QUANT-EXP-1: an exact
+*Quantum Topology and Trauma: From The Emperor's New Mind to a Testable Model of Attractor Reachability* (Johnson, 2026c) reports QUANT-EXP-1: an exact
 8-qubit statevector simulation on a 256-dimensional Hilbert space, implementing the
 Soma-Field Hopfield Hamiltonian with a transverse-field quantum annealing schedule.
 
 The experimental design:
 
-- **System**: 8-qubit Hopfield model encoding four emotional modes (Fear, Calm,
-  Awe, Grief) plus sub-modes. Coupling matrix $W$ set to produce a topological
+- **System**: 8-qubit Hopfield model encoding eight emotional modes (Safety, Fear,
+  Curiosity, Awe, Grief, Language, Pre-verbal, Shame). Coupling matrix $W$ set to produce a topological
   barrier between Fear and Awe.
 - **Quantum dynamics**: Transverse-field annealing with schedule
   $H(s) = (1-s)H_X + s H_{\text{problem}}$, $s \in [0,1]$.
 - **Classical baseline**: Overdamped Langevin dynamics at low temperature
-  ($T_{\text{eff}} = 0.01$), same starting state, same landscape.
+  ($T = 0.02$), same starting state, same landscape.
 - **Primary outcome**: Peak Awe-dominant occupancy (quantum) versus success rate
   of cold-classical crossings.
 
@@ -361,16 +361,16 @@ Results are presented against the pre-registered barrier ladder:
 
 | Barrier strength | Classical cold rate | Classical cold CI [95\%] | Quantum peak |
 |---|---|---|---|
-| $W = -6$ | 0.000 | [0.000, 0.019] | 0.389 |
-| $W = -8$ | 0.000 | [0.000, 0.019] | 0.408 |
+| $W = -8$ | 0.000 | [0.000, 0.019] | 0.410 |
 | $W = -10$ | 0.000 | [0.000, 0.019] | 0.408 |
 | $W = -12$ | 0.000 | [0.000, 0.019] | 0.409 |
-| $W = -14$ | 0.000 | [0.000, 0.019] | 0.416 |
 
 Bootstrap confidence intervals (n = 200 seeds) estimate that the classical cold success
 rate is bounded above by 1.9\% at all tested barrier strengths under the registered
 protocol. Quantum peak occupancy
-is stable at 0.389–0.416 across the full range.
+is stable at 0.408–0.410 across the three (the anneal scaled with the barrier,
+$\Gamma = |W|/2$). A follow-up with one anneal for every barrier ($\Gamma = 5$) gives
+between 0.390 and 0.417 for $W = -6$ to $-14$, falling as the barrier grows past $-7$ (Johnson, 2026c, the noise-equivalence curve).
 
 **Pre-registered hardening protocol — all checks passed:**
 
@@ -603,7 +603,7 @@ archived at the following Zenodo records (open access):
 |---|---|
 | *The Soma-Field* | [10.5281/zenodo.20350515](https://doi.org/10.5281/zenodo.20350515) |
 | *Mathematical Co-identification* | [10.5281/zenodo.20287981](https://doi.org/10.5281/zenodo.20287981) |
-| *Quantum Soma and the Penrose Gap* | [10.5281/zenodo.20351230](https://doi.org/10.5281/zenodo.20351230) |
+| *Quantum Topology and Trauma: From The Emperor's New Mind to a Testable Model of Attractor Reachability* | [10.5281/zenodo.20351230](https://doi.org/10.5281/zenodo.20351230) |
 
 The unreviewed papers (*Field Notes from the Inside*, *Music-Induced Affect*,
 *The Tensor*, and this synthesis document) will be deposited on Zenodo as part of
@@ -620,11 +620,9 @@ computational abilities. *Proceedings of the National Academy of Sciences*, 79(8
 Johnson, A. (2026a). *Mathematical Co-identification: A Method for Structural Import
 Across Scientific Domains*. Zenodo. https://doi.org/10.5281/zenodo.20287981
 
-Johnson, A. (2026b). *The Soma-Field: A Wave-Based Model of Emotional Dynamics and
-Its Clinical Implications*. Zenodo. https://doi.org/10.5281/zenodo.20350515
+Johnson, A. (2026b). *The Soma-Field: A Wave-Based Model of Emotional Dynamics*. Zenodo. https://doi.org/10.5281/zenodo.20350515
 
-Johnson, A. (2026c). *Quantum Soma and the Penrose Gap: Topological Reachability in
-the Emotional Attractor Landscape*. Zenodo. https://doi.org/10.5281/zenodo.20351230
+Johnson, A. (2026c). *Quantum Topology and Trauma: From The Emperor's New Mind to a Testable Model of Attractor Reachability*. Zenodo. https://doi.org/10.5281/zenodo.20351230
 
 Johnson, A. (2026d). *Field Notes from the Inside: A Patient-Constructed Model of
 Emotional Dynamics*. Preprint.

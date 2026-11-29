@@ -32,7 +32,7 @@ The framework opens several mathematical problems that are of independent intere
 
 **Renormalisation of the USF Lagrangian.** The one-loop corrections to the USF propagator have not been computed. The theory may be renormalisable, super-renormalisable, or non-renormalisable; the answer depends on the symmetry group and the dimensionality of the somatic manifold. This is a standard but non-trivial QFT calculation.
 
-**Moduli space geometry.** The coupling constants of the somatic field are determined by the Calabi-Yau moduli space metric. Computing them from first principles requires a detailed calculation in the specific compactification geometry. This is a string phenomenology problem that connects the USF framework to the broader programme of moduli stabilisation.
+**Moduli space geometry.** The coupling constants of the somatic field are proposed to be determined by the $G_2$ moduli space metric of the seven compact dimensions (open; flat in the Lean). Computing them from first principles requires a detailed calculation in the specific compactification geometry. This is a string phenomenology problem that connects the USF framework to the broader programme of moduli stabilisation.
 
 ## The Invitation to the Mathematical Community
 

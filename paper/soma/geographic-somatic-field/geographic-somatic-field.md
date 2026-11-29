@@ -13,7 +13,7 @@ abstract: |
   Kingdom, are presented: the spread of Estuary English as a structural contagion
   wave through a coupled population, and the formation and migration of ring-necked
   parakeet murmurations as an active-matter velocity field. Both phenomena occupy
-  Scales 7–9 on the Universal Somatic Field scale dial and are represented by the
+  Scales 8–10 of the Universal Somatic Field's catalogue (P11) and are represented by the
   same $(\nabla^2 + k^2)G = -\delta$ propagator form with substrate-appropriate
   boundary conditions. The Thames Valley acts as a geographic wave-guide: its
   north-south topographic boundaries (Chilterns, North Downs) channel propagation
@@ -21,7 +21,7 @@ abstract: |
   transmission and which decay. A third example — the Klöntalersee basin in Glarus,
     Switzerland — models the parabolic resonator structure of a glacially
   carved valley as an acoustic Green's function evaluator at the geological scale
-  ($10^5$ m). The framework extends the Universal Somatic Field to geography as a
+  (geological in kind; the basin itself is about 3 km long). The framework extends the Universal Somatic Field to geography as a
   modelling exercise: the same formal operator can be evaluated wherever fields
   propagate through bounded media, but substrate equivalence remains a hypothesis.
 ---
@@ -58,7 +58,8 @@ A wave-guide is a physical medium whose boundary conditions preferentially
 support certain propagation modes and suppress others. A metal microwave
 wave-guide, an optical fibre, and a submarine canyon are all wave-guides at
 different scales. The Thames Valley between Heathrow Airport and central London
-is a geographic wave-guide at Scale 9 ($10^3$ m).
+is a geographic wave-guide between Scale 9 (society and city, $10^3$ m) and Scale 10
+(geological, $10^5$ m): its length, some 30 km, is $10^{4.5}$ m.
 
 Its boundary conditions are:
 - **North wall**: the Chiltern Hills, rising 200–260 m above the valley floor,
@@ -69,9 +70,11 @@ Its boundary conditions are:
   the highest population density in the United Kingdom outside central London
 
 The Green's function of the corridor selects which propagation modes survive.
-Patterns with a characteristic wavelength shorter than the corridor width decay
-within a few kilometres. Patterns with a wavelength matched to the corridor
-geometry propagate with low loss to the east and west.
+In a corridor of width $a$ the $n$-th transverse mode travels along it only when its
+wavelength is below $2a/n$; above that it is cut off and decays within a few
+kilometres. So short patterns are the ones the valley channels east and west with
+low loss, and patterns longer than about twice the width (here some 60 km) die away:
+the walls hold what fits between them.
 
 ## 2.2  Estuary English: A Structural Contagion Wave
 
@@ -118,7 +121,7 @@ Staines and King George VI reservoirs are large-scale collective phenomena
 exhibiting the same global coherence as starling murmurations: fluid,
 topologically connected shapes with no central controller.
 
-On the USF model, this is **Scale 7** (Animal Swarms): the regime where
+On the USF model, this is **Scale 8** (Animal Swarms, P11's catalogue): the regime where
 discrete agents dissolve into a continuous active-matter velocity field.
 The governing equation is the Toner-Tu model:
 
@@ -145,13 +148,13 @@ vegetation; $N$ = flock size ($\sim 10^4$ at peak roost).
 
 ## 2.4  The Same Equation: Two Scales, One Corridor
 
-Both Estuary English (Scale 9, $10^3$ m) and the parakeet murmuration
-(Scale 7, $10^0$–$10^1$ m) are modelled by equation (1) with different
+Both Estuary English (between Scales 9 and 10, $10^{4.5}$ m) and the parakeet murmuration
+(Scale 8, the swarm: birds $10^0$–$10^1$ m apart, the formation $10^2$ m across) are modelled by equation (1) with different
 wavenumbers and boundary conditions:
 
 | Feature | Estuary English | Parakeet murmuration |
 |---|---|---|
-| Scale | 9 (societal) | 7 (animal swarm) |
+| Scale | 9 to 10 (societal; ~30 km) | 8 (animal swarm; the formation ~100 m) |
 | Characteristic length | ~30 km propagation | ~100 m formation |
 | Physical agents | Individual speakers | Individual birds |
 | State variable | Phonological variant $s_i$ | Velocity vector $\mathbf{v}_i$ |
@@ -178,7 +181,7 @@ long, 0.5 km wide — with near-vertical limestone walls rising 1,000 m on the
 south side (the Glärnisch massif). The north side descends more gradually toward
 the Glarus valley floor.
 
-At Scale 10 (geological, $10^5$ m), the lake basin is a **natural acoustic
+Geological in kind (Scale 10 in P11's catalogue) though $10^{3.5}$ m long, the lake basin is a **natural acoustic
 Green's function evaluator**. A parabolic boundary reflects incoming waves and
 focuses them at the focal point of the parabola. Acoustic measurements in such
 valleys consistently show anomalously long reverberation times compared to
@@ -190,7 +193,7 @@ geological formation immediately adjacent to the lake, provides the tectonic
 counterpart: older Verrucano units rest above younger flysch, with tens of
 kilometres of northward transport recorded. This is not a literal seismic wave;
 it is a long-timescale deformation record that can be compared with the same
-Green's-function language at Scale 10 ($10^5$ m).
+Green's-function language at Scale 10 (geological; the overthrust's tens of kilometres, $10^{4}$–$10^{5}$ m).
 
 **Equation parameters:** acoustic: $k = \omega/c_\text{air} \approx 2\pi f/340$
 m$^{-1}$ (e.g., $f=100$ Hz: $k \approx 1.8$ m$^{-1}$); seismic: $k = \omega/v_P$
@@ -208,7 +211,7 @@ physical interpretation of "source" and "response."
 ## 4.1  Geographic Boundary Conditions as Scale Selectors
 
 The central insight of this paper is that geographic features function as
-boundary conditions on the Green's function equation at Scale 7–10. Mountain
+boundary conditions on the Green's function equation at Scales 8–10. Mountain
 ranges, valley floors, coastlines, and reservoir complexes select which
 propagation modes survive long-range transmission. This is a proposed shared boundary-condition formalism; substrate equivalence remains a modelling assumption.
 
@@ -221,10 +224,10 @@ the intrinsic properties of the propagating pattern.
 
 ## 4.2  Relation to the Universal Somatic Field
 
-This paper adds Scales 7–10 to the USF's empirical base. The existing papers
+This paper adds Scales 8–10 to the USF's empirical base. The existing papers
 in this collection establish the framework at Scale 5 (cellular/neural),
-Scale 6 (brain/CEMI), Scale 8 (organism), and Scales 13–20 (stellar to
-cosmological). The geographic scale (7–10) was the missing middle — the regime
+Scale 6 (brain/CEMI), Scale 7 (organism), and Scales 13–20 (stellar to
+cosmological), in P11's catalogue. The geographic scale (8–10) was the missing middle — the regime
 where biological agents aggregate into collective phenomena and where physical
 geography provides the boundary conditions.
 
@@ -258,11 +261,11 @@ architecture [@johnsonlimbic2026]; it remains an interpretive hypothesis.
 
 The Thames Valley supports two simultaneous examples that can be modelled as
 scale-invariant field propagation: Estuary English as a structural contagion
-wave at Scale 9, and ring-necked parakeet murmurations as an active-matter
-velocity field at Scale 7. Both are represented by the Green's function of the valley's geographic
+wave between Scales 9 and 10, and ring-necked parakeet murmurations as an active-matter
+velocity field at Scale 8. Both are represented by the Green's function of the valley's geographic
 wave-guide, evaluated at their respective wavenumbers. The Klöntalersee basin
-provides a third example at Scale 10: a parabolic acoustic resonator whose
-seismic counterpart records a ten-million-year wave.
+provides a third example at Scale 10: a parabolic acoustic resonator beside a
+deformation record of some ten million years (section 3: not a literal seismic wave).
 
 In all three cases, the formal operator is the same. The substrate, the
 wavenumber, and the physical interpretation of source and response differ.

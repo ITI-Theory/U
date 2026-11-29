@@ -69,8 +69,8 @@ the axioms supports:
 3. **OS2 — Euclidean invariance**: rotation and translation symmetry;
 4. **OS3 — Reflection positivity**: existence of a physical Hilbert space
    via Wick rotation;
-5. **OS4 — Clustering**: exponential decay of connected correlators at large
-   separation.
+5. **OS4 — Clustering**: connected correlators vanish (the generating functional
+   factorises) at large separation; the axiom states no rate.
 
 The present paper addresses this question for the free-field model. We apply
 OSforGFF Lean results to the free Gaussian model under the stated $m \leftrightarrow k$
@@ -176,9 +176,10 @@ $$
 
 
 Under the identification $m \leftrightarrow k$, the free-field USF is
-represented by the Gaussian Free Field. The formal covariance kernels coincide;
-identifying this representation with the physical USF remains a model
-assumption.
+represented by the Gaussian Free Field. The formal covariance kernels coincide at
+$p = 2\pi\xi$: OSforGFF writes its propagator $1/((2\pi)^2|\xi|^2 + m^2)$, with momentum
+as a frequency $\xi$ (`TTheory.P14.propagators_coincide`). Identifying this
+representation with the physical USF remains a model assumption.
 
 ### 4.2 The Lean 4 proof
 
@@ -224,7 +225,7 @@ other files of the repository contained were closed in October 2026.
 | OS1 Regularity | Polynomial bounds on $Z[f]$ | bundled in `freefield_USF_satisfies_OS_axioms` |
 | OS2 Euclidean invariance | $Z$ invariant under $E(4)$ | bundled in `freefield_USF_satisfies_OS_axioms` |
 | OS3 Reflection positivity | OS reconstruction positivity condition | `USF_OS3_ReflectionPositivity`, imported from OSforGFF |
-| OS4 Clustering | Exponential decay at large separation | `USF_OS4_Clustering`, imported from OSforGFF |
+| OS4 Clustering | Factorisation at large separation (no rate) | `USF_OS4_Clustering`, imported from OSforGFF |
 
 All five are established via `SatisfiesAllOS (μ_GFF k)` with
 `k` playing the role of the GFF mass parameter.
@@ -250,15 +251,17 @@ observables.
 ### 5.2 Connection to the retarded propagator
 
 The temporal dynamics companion paper [@johnson2026temporal] contains a Lean
-theorem for the model retarded propagator:
+theorem for the model's damped retarded kernel:
 
 $$
-G_R(t) = \theta(t)\,e^{-\gamma t}\,\sin(\omega t)/\omega,
+G_R(\tau) = \theta(\tau)\,e^{-k v_s \tau},
 $$
 
-{{Visualize | connection-to-the-retarded-propagator | function-plot:quantum | f="where(x>=0, exp(-gamma*x)*sin(omega*x)/omega, 0)"; gamma=0.3; omega=4; x=[-2,10]; xlabel="time $t$ (illustrative $\gamma=0.3$, $\omega=4$)"; ylabel="$G_R(t)$" }} The retarded propagator above, illustrative: zero for $t<0$ (the stated causal support) and a damped oscillation for $t\geq0$ — the Minkowski-side kernel compared, under the free-field identification, with the Euclidean GFF propagator's analytic continuation.
+{{Visualize | connection-to-the-retarded-propagator | function-plot:quantum | f="where(x>=0, exp(-kv*x), 0)"; kv=0.5; x=[-2,10]; xlabel="time $\tau$ (illustrative $k v_s=0.5$)"; ylabel="$G_R(\tau)$" }} The retarded kernel above, illustrative: zero for $\tau<0$ (the causal support the Lean proves) and a damped decay for $\tau\geq0$ — the Minkowski-side kernel compared, under the free-field identification, with the Euclidean GFF propagator's analytic continuation.
 
-causal ($G_R(t) = 0$ for $t < 0$) and bounded. This retarded propagator is compared with the Minkowski continuation of the
+causal ($G_R(\tau) = 0$ for $\tau < 0$) and bounded (`somaticRetardedPropagator_isRetarded`).
+The underdamped form $\theta(t)\,e^{-\gamma t}\sin(\omega t)/\omega$, which changes sign, is causal
+for the same reason (the step $\theta$), but its theorem is not in the Lean. This retarded propagator is compared with the Minkowski continuation of the
 Euclidean GFF propagator under $t_E \to it$. The two proof surfaces are thus
 complementary under the free-field identification:
 
@@ -273,13 +276,17 @@ retarded kernel.
 
 ### 5.3 OS4 and the Somatic Memory Kernel
 
-The clustering axiom (OS4) states that connected two-point functions decay
-exponentially at large Euclidean separation:
+The clustering axiom (OS4) states that connected two-point functions vanish at
+large Euclidean separation; it gives no rate. For the free field the covariance
+decays exponentially: OSforGFF's `GFFPropagator.decayBound` gives the rate $k/2$
+(`TTheory.P14.covariance_decays`), and the standard 4D free-field form
 
 $$
 \langle\phi(x)\phi(0)\rangle_{\text{conn}} \sim e^{-k|x|}
-\quad\text{as }|x|\to\infty.
+\quad\text{as }|x|\to\infty
 $$
+
+is true but not proved here.
 
 {{Visualize | os4-and-the-somatic-memory-kernel | function-plot:quantum | f="exp(-k*x)"; vary=k:0.5,1,2; x=[0,8]; xlabel="Euclidean separation $|x|$"; ylabel="$\langle\phi(x)\phi(0)\rangle_\text{conn}$" }} The clustering decay above at three illustrative rates $k$: the connected correlator falls off exponentially, faster for larger $k$ — the OS4 property identified with the Somatic Memory Kernel's decay rate $k=1/\tau_m$.
 
@@ -287,6 +294,8 @@ In the USF context this motivates the Somatic Memory Kernel
 $K(\tau) = K_0\,e^{-\tau/\tau_m}\,\theta(\tau)$ introduced in the temporal
 dynamics paper. The model identifies the clustering rate with $k = 1/\tau_m$,
 so longer model memory corresponds to smaller $k$ (longer correlation length).
+The kernel is the field's Euclidean correlation; read as a memory in real time it
+needs the Wick rotation ($\tau \to it$), which this identification does not perform.
 Clinical interpretation remains hypothetical.
 
 ---
@@ -309,8 +318,12 @@ coupling strength. Proving OS axioms for the interacting theory would require:
 
 1. **Perturbative stability** (OS3 under $\kappa$-perturbation): the
    Glimm–Jaffe framework [@glimm1987quantum] for $\phi^4$ theory provides the
-   template. The Hopfield interaction is quartic in field space, placing it in
-   the same universality class.
+   template once the interaction has a quartic term. The Hopfield potential as
+   the companion paper writes it, $V = -\tfrac12\sum_{ab} W_{ab}\phi^a\phi^b$, is quadratic
+   in any number of components (`TTheory.P14.hopfieldV_quadratic`): that theory
+   stays Gaussian and needs no Glimm–Jaffe. A trauma phase with wells needs a
+   quartic term (e.g. the double well of `LimbicTunnel.lean`), and that lift is
+   the $\phi^4$ programme.
 
 2. **Constructive bounds**: establishing Euclidean path-integral convergence
    with the Hopfield weight matrix as interaction kernel.

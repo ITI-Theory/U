@@ -258,18 +258,19 @@ transition between attractor basins take?
 In the overdamped Kramers escape problem (which applies when the field's
 effective temperature is low and the dynamics are diffusive rather than ballistic),
 the mean first-passage time $\langle T \rangle$ from attractor basin A to
-attractor basin B is:
+attractor basin B, with friction $\gamma$, is:
 
-$$\langle T \rangle = \frac{2\pi}{\omega_A \omega_B}\,e^{\Delta V / D}$$
+$$\langle T \rangle = \frac{2\pi\gamma}{\omega_A \omega_B}\,e^{\Delta V / D}$$
 
-{{Visualize | transition-rate-in-the-time-domain | function-plot:soma | f="2*pi*exp(x)"; x=[0,6]; logy=true; xlabel="barrier height over diffusion, $\Delta V/D$"; ylabel="$\langle T \rangle$ (model units, $\omega_A\omega_B=1$)" }} The Kramers mean first-passage time, illustrated with $\omega_A\omega_B = 1$: the escape time grows exponentially with the barrier-to-diffusion ratio — the formal basis for the asymmetry between fast trauma formation (a small effective barrier, driven from above) and slow dissolution (the full barrier, from below).
+{{Visualize | transition-rate-in-the-time-domain | function-plot:soma | f="2*pi*exp(x)"; x=[0,6]; logy=true; xlabel="barrier height over diffusion, $\Delta V/D$"; ylabel="$\langle T \rangle$ (model units, $\gamma/(\omega_A\omega_B)=1$)" }} The Kramers mean first-passage time, illustrated with $\gamma/(\omega_A\omega_B) = 1$: the escape time grows exponentially with the barrier-to-diffusion ratio — the formal basis for the asymmetry between fast trauma formation (a small effective barrier, driven from above) and slow dissolution (the full barrier, from below).
 
 where $\omega_A$ is the frequency of oscillation at the bottom of basin A
 (the curvature of the well), $\omega_B$ is the magnitude of the imaginary
 frequency at the saddle point between A and B (the curvature at the transition
 state), $\Delta V$ is the barrier height (the energy difference between the
 saddle and the bottom of A), and $D$ is the diffusion coefficient (proportional
-to the field temperature $T_\text{field}$).
+to the field temperature $T_\text{field}$). The friction $\gamma$ stands in the numerator: in the
+overdamped limit a more viscous field crosses more slowly (with unit mass, as here).
 
 In the somatic field, this formula gives the expected time to make a spontaneous
 emotional transition from state A to state B without external perturbation.
@@ -526,7 +527,7 @@ Somatic Field. The model specification now includes:
 | Spatial propagation | Green's function $G(x,x')$ | $(\nabla^2 + k^2)G = -\delta^3(x-x')$ |
 | Temporal propagation | Retarded propagator $G_R(x,t;x',t')$ | $(\Box + k^2)G_R = \delta^4(x-x')$, $G_R=0$ for $t<t'$ |
 | Memory | Memory kernel $K(\tau)$ | $K_0 e^{-\tau/\tau_m}$ |
-| Transition rate | Kramers formula | $\langle T\rangle = \frac{2\pi}{\omega_A \omega_B} e^{\Delta V/D}$ |
+| Transition rate | Kramers formula | $\langle T\rangle = \frac{2\pi\gamma}{\omega_A \omega_B} e^{\Delta V/D}$ |
 | Phase transition | Consciousness threshold | Spectral gap opens at $T_c$ |
 | Scale invariance | Zoom Operator $\Lambda$ | $k \mapsto k(\sigma)$ for $\sigma \in \{0,\ldots,20\}$ |
 
