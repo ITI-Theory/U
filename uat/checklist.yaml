@@ -226,6 +226,14 @@ steps:
     kind: manual
     title: "Tiles on the real desk: the layout tree as real windows, Ableton Live among them (ISS-143)"
     do: "run_bridge.ps1; Engine Room TILES ▸; LAYOUT WITH ABLETON; TILE MY DESKTOP: the outside view on the top half, the level and Ableton bottom left, the thought bottom right, edge to edge; drag a gutter, TILE MY DESKTOP again: the windows follow; is the panel look (Pilot2ATC v3) enough, or should a tile lose its title bar?"
+  - id: hw-tablet-tile
+    kind: manual
+    title: "A tile on a tablet through the relay, and a tour step that switches the layout (ISS-143)"
+    do: "python apps/instrument/mother/relay.py --lan; on the tablet open the Soma Machine with ?device=tablet1&relay=<address>&token=<token>; on the desk, tiles.html?wm=h(level,thought@tablet1): the tablet turns to the thought; a tour with a `layout: desk` step switches the tiles page; does a tablet tile feel like part of the desk?"
+  - id: hw-linux-tiles
+    kind: manual
+    title: "Tiles on the Linux mini PC: i3 tiles the tree, sway or Hyprland place the windows (ISS-143)"
+    do: "On the mini PC (i3, sway or Hyprland running), the bridge, then TILE MY DESKTOP from tiles.html: the windows where their tiles are; under i3 add a window and see i3 keep tiling; and app:nvim{v(chat*2,h(ideas,term))} opens Neovide laid out (usc.nvim loaded)."
   - id: hw-projector
     kind: manual
     title: "The 3D projector: every stop in true 3D and 3D side by side, on the 100-inch screen (ISS-052, ISS-027)"

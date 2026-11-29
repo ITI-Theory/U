@@ -9086,9 +9086,12 @@ pm run check:settings: every choice through its select. Best guesses to
 - [ ] The therapist's tour: a question, a flight plan through the model's answers, ending in the REPL with a
       starter model (her method against the field's terms), assisted.
 
-## ISS-143: Layouts as trees: one language for panels, windows, apps and devices — OPEN
+## ISS-143: Layouts as trees: one language for panels, windows, apps and devices — CLOSED
 {{Tags area.app, area.instrument}}
-{{Fields date.created=2026-11-28, date.start=, date.end=, epic=ISS-132-big-bang}}
+{{Fields date.created=2026-11-28, date.start=2026-11-28, date.end=2026-11-29, epic=ISS-132-big-bang}}
+
+Closed 29 Nov 02:xx (Copilot): every box done; what only real hardware can show is author UAT (`uat/checklist.yaml`: the desk with
+Ableton, `hw-tiles`; a tablet through the relay; the Linux mini PC).
 
 **Author, 28 Nov 19:28:** "if you look at v3 of pilot2atc, looks like they moved to a panel view. doesn't look as
 nice, but easier ... i also discussed having regular chrome in USM. tldr, no, but if the USM window is fixed as always
