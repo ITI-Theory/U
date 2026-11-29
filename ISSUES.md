@@ -1490,10 +1490,12 @@ the Soma Machine in a full-screen browser may replace the tablet setup. HAL
 stays useful for the laptop and for cloud machines.
 
 **For the author:**
-- [ ] Install on the laptop, in Git Bash: `~/prj/git/ITI-Theory/U.Dot/bin/HAL1 -n init`,
+- [x] Install on the laptop, in Git Bash: `~/prj/git/ITI-Theory/U.Dot/bin/HAL1 -n init`,
       read the `[would]` lines, then without `-n`. It backs up `~/.bashrc`
       (`~/.bashrc.bak-<date>`), makes it one `source` line, writes three wrappers
       into `~/.local/bin` and adds `T.Dot\bin` to the Windows user PATH.
+      (29 Nov 21:5x, Copilot, found done) Installed 27 Nov 02:09: ~/.bashrc.bak-20261127-020952, ~/.bashrc one
+      `source` line, HAL, HAL0 and HAL1 in ~/.local/bin; `HAL copilot start` and `HAL copilot save` work.
 - [ ] First real `HAL hal ask "..."` (uses one NotebookLM chat credit).
 
 **Next HAL work:**
@@ -1514,8 +1516,10 @@ stays useful for the laptop and for cloud machines.
 - [x] Me/chats/Makefile hard-codes `BASE_DIR := /c/Users/alist`; use `$(HOME)`.
       Done 9 Oct (Me d61bd47): `BASE_DIR` from `$(HOME)`, forward slashes.
 
-- [ ] `HAL` is not on the PATH in a plain (non-login) Git Bash: sessions call
+- [x] `HAL` is not on the PATH in a plain (non-login) Git Bash: sessions call
       `U.Dot/bin/HAL1` directly (9 Oct). Part of the install step above.
+      (29 Nov 21:5x, Copilot) Done with the install: a Git Bash window (interactive, login or not) finds
+      ~/.local/bin/HAL. Only a bare `bash -c '...'` (no ~/.bashrc read) does not, as for any command.
 - [x] (28 Nov, sprint recheck) The open steps are the author's (installing on the laptop, the first `hal ask`) or wait on them: stays parked.
 
 ---
@@ -4222,9 +4226,9 @@ other work.
       twice on the spine" (spine "[T] Background", as "[T] 13 Law"); "lets do both ... transform the chats into
       something usable". Was: Background reading, the chats by concept, as the course's companion: yes or no; title
       (Copilot proposes "[T]-Theory: Background").
-- [ ] desk: (30 Nov, Copilot, overnight) ISS-121 (the Televator) and ISS-122 (the rooms) are OPEN with no open box
+- [ ] desk: (29 Nov 21:5x, Copilot) ISS-121 (the Televator) and ISS-122 (the rooms) are OPEN with no open box
       left: close both? Copilot's guess: yes (a new box reopens either when wanted).
-- [ ] desk: (30 Nov, Copilot, overnight) The chats' threads now point at an issue that holds them: 26 boxes in 17
+- [ ] desk: (29 Nov 21:5x, Copilot) The chats' threads now point at an issue that holds them: 26 boxes in 17
       issues say "queued here from the chats" (`HAL usc issues overnight`). Each: do it there, or route it (implemented,
       parked, discarded). Copilot's guess: read them as they come up in each issue's own work, not in one sitting.
 
@@ -9599,7 +9603,7 @@ Findings, as the author meets them:
 - [x] (29 Nov 19:5x, the author: "whats the easiest way to fire a sandbox ... docker is too much ... lets add sandbox
       to HAL") `HAL usc sandbox [reset|remove]`: a throwaway copy of U (a git worktree, U-sandbox; 5 s, 53 MB), opened
       in usc-vim, whose bottom line says SANDBOX.
-- [ ] (30 Nov, Copilot, from `usc.py gaps` G8: ISS-129 closed without naming them) Queued from the chats for Neovim
+- [ ] (29 Nov 21:4x, Copilot, from `usc.py gaps` G8: ISS-129 closed without naming them) Queued from the chats for Neovim
       as the front end, to pick up as and when they are wanted (the Arch way), or to route elsewhere:
       20260513_190707 neovim-tablets: Neovim and make on the tablets and the notebook.
       20260726_201838 kanban-files: a Kanban of tasks, chats and to-dos in plain files with front matter (the views,

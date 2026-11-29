@@ -1,10 +1,9 @@
 ---
 title: What the night's drill-down raised
-# The sweep of 29-30 Nov (`python sherlock/usc.py gaps`, checks G1-G8): the decisions it left on the desk, then the
+# The sweep of 29 Nov evening (`python sherlock/usc.py gaps`, checks G1-G8): the decisions it left on the desk, then the
 # chats' threads written into their issues, by area. Reorder by moving lines (dd, p).
 filter:
   - open text:"usc.py gaps" status:live
-  - open text:"Copilot, overnight" status:live
 group: manual
 sort: manual
 ---
