@@ -46,7 +46,7 @@ Neovim's keys do different things in different modes.
 |:--|:--|
 | `Space h` | a heading in this file, by typing: in ISSUES.md type `081` for ISS-081 (Enter goes there) |
 | `gO` | every heading of this file in a list beside it (Neovim's own outline; Enter goes there) |
-| `Space e` | the files, as a tree from this file: `l` or Enter opens, `h` goes up, `q` closes |
+| `Space e` | the files, as a tree from this file: `l` or Enter opens, `h` goes up, `q` closes. The list is editable (rename, new, delete), and only `=` then `y` applies an edit to disk; a delete goes to a trash folder |
 | `Space f` | a file anywhere, by typing part of its name |
 | `Space /` | text in every file (type; the matches update as you type) |
 | `Space b` | the files you have open |
@@ -121,6 +121,8 @@ Added as it comes up, dated.
 - 29 Nov: barebones was the start, like Arch: plugins come as the work needs them. The first four (mini.nvim:
   files, pick, clue; render-markdown; lean.nvim and plenary) are installed by `usc-vim` itself the first time, pinned in
   U.Dot/nvim-usc/nvim-pack-lock.json; `:lua vim.pack.update()` updates them.
+- 29 Nov: the file tree asked "pending file system actions ... Close without synchronization?": a key had edited
+  the list. `y` closes and throws the edit away (nothing on disk changed); edits reach the disk only with `=` and a yes.
 
 - 29 Nov: `usc-vim` was nowhere to be found; it is `HAL usc` now. A pasted line in Git Bash: `Shift+Insert`.
 - 29 Nov: in VS Code, `Ctrl+Shift+O` in ISSUES.md and the issue's number finds any issue.
