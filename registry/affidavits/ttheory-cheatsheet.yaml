@@ -4,8 +4,8 @@ document: CS1
 title: '[T]-Theory Cheatsheet'
 source:
   file: books/T-Theory/booklet/booklet_body.md
-  commit: af544a0
-  sha256: 4168732ac7430b14a7b01a8fa53d05f8f13367d521c6b361b61a3ac1ddc88807
+  commit: db050b07
+  sha256: 08da38a1b8aea7ea7074005ad88459908b02b4c51208d51d1eb721f1ba47636a
 lean: []
 microtheories: {}
 claims:
@@ -180,18 +180,15 @@ claims:
     ISS-126
   disposition: fixed 29 Nov (ISS-130, the cheatsheet corrected; it read λ₁, which is 0 for every graph)
 - id: CS15
-  quote: Gutenberg-Richter $b \approx 1$ derived from universality class.
-  lines:
-  - 181
-  - 192
+  quote: Gutenberg-Richter $b \approx 1$ is empirical; read as a universality class (proposed).
+  lines: [182, 193]
   kind: ledger
-  finding: b = 3β/2 (magnitude is log moment), so b = 1 needs a moment exponent β = 2/3; no class is named, and mean field
-    gives b = 3/4; the geophysics book's own premises send b to 0 at criticality
-  verdict: unclear
-  label: derived-under-assumptions
+  finding: b is said to be empirical and the universality-class reading proposed (no class with b = 3 beta/2 = 1 is named; mean field gives 3/4), as the geophysics book says
+  verdict: consistent
+  label: interpretive
   lean: null
   ledger: sherlock/Fishing/Seismic.lean (b_from_moment, mean_field, gap_kills_b); ISS-126
-  disposition: open (USC fishing, 27 Nov)
+  disposition: fixed 30 Nov (ISS-130 sprint, db050b07; it read 'derived from universality class')
 - id: CS16
   quote: Hopfield minimum** for potential games (symmetric couplings)
   lines:
@@ -205,20 +202,16 @@ claims:
   ledger: sherlock/Fishing/Games.lean (potential_max_nash, no_energy); ISS-126
   disposition: fixed 29 Nov (ISS-130, the cheatsheet corrected; it read the identity unqualified, false in general)
 - id: CS17
-  quote: term of the Calabi-Yau moduli metric (the curled-up dimensions' shapes). This constrains
-  lines:
-  - 148
-  - 149
-  - 159
+  quote: is modelled (physlib's oscillator), proposed as the lowest-order
+  lines: [148]
   kind: ledger
-  finding: in the Lean ω² = k/m is physlib's harmonic oscillator; no Calabi-Yau metric is in paper/proofs; the compact space
-    is G₂ (open) elsewhere and a flat ℝ³ × ℝ × ℝ³ in the Lean (X7_is_7D_product); Calabi-Yau threefolds are 6-dimensional
-  verdict: contradicted
+  finding: omega^2 = k/m is physlib's oscillator in the Lean (modelled); the moduli metric is now G2's of X_7, open and flat in the Lean (X7_is_7D_product), not a Calabi-Yau threefold's
+  verdict: consistent
   label: sourced
   lean: null
   ledger: paper/proofs/MTheoryIsomorphism.lean (trajectory_equationOfMotion); paper/proofs/BRECVEMAVariational.lean (moduli_space_is_G2_homotopy,
     an axiom); ISS-126
-  disposition: open (USC fishing, 27 Nov)
+  disposition: fixed 30 Nov (ISS-130 sprint, db050b07; it read 'derived ... Calabi-Yau moduli metric')
 - id: CS18
   quote: high $\beta$ $\Rightarrow$ the same trauma wells hold longer on
   lines:

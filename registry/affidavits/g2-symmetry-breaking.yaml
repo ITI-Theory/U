@@ -7,32 +7,25 @@ document: P24
 title: "G2 Symmetry Breaking in the Universal Somatic Field: The Biological Emotional Attractor and Geometric Ideal"
 source:
   file: paper/soma/g2-symmetry-breaking/g2-symmetry-breaking.md
-  commit: 3c94873
-  sha256: 539d00a5ac9b4d8e507dd290b322185e24dd2f61fe12fa33bad4f5167911c26a
+  commit: db050b07
+  sha256: bcb640d0494ca2acabe5b7d2705365afc40828cfe1b2595f0401394377ddb985
 lean: []
 microtheories: {}
 claims:
   - id: G1
     levels: [whole-brain-cemi]
-    quote: '\|W_8\|_F = 3.877'
-    lines: [109]
+    quote: \|W_8\|_F = 3.878
+    lines: [112]
     kind: internal-arithmetic
-    finding: >-
-      recomputing the Frobenius norm from the paper's own W_8 entries (diagonal
-      6/5, off-diagonal 3/10, 2/5, 1/2, 2/5, 3/5, 7/10, -2/5, -3/10, each
-      appearing symmetrically) gives sum-of-squares 376/25 = 15.04, so
-      ||W_8||_F = sqrt(15.04) = 3.878143886..., which rounds to 3.878, not the
-      stated 3.877 (||dW||_F = 1.876 is correct); a last-digit slip
-    verdict: contradicted
+    finding: recomputing the Frobenius norm from the paper's own W_8 entries gives sum-of-squares 376/25 = 15.04, so ||W_8||_F = sqrt(15.04) = 3.878143886..., which rounds to 3.878, as the paper now says (||dW||_F = 1.876 is correct)
+    verdict: confirmed
     label: kernel-verified
     lean: null
-    check:
-      - {template: diff, args: [3.878143886, 3.877, 0.001143886]}
-      - {template: rel-between, args: [3.878143886, 3.877, 0.0002, 0.0004]}
+    check: [{args: [3.878143886, 3.878, 0, 0.0001], template: rel-between}]
     values:
       - {quantity: G2Sym-W8FrobeniusNormStated, value: 3.877}
       - {quantity: G2Sym-W8FrobeniusNormComputed, value: 3.878143886}
-    disposition: open
+    disposition: fixed 30 Nov (ISS-130 sprint, db050b07; it read 3.877)
   - id: G2
     levels: [whole-brain-cemi]
     quote: '= 0.484 \quad (48.4\%\text{ symmetry broken})'

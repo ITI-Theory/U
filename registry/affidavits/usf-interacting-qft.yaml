@@ -8,8 +8,8 @@ document: P15
 title: "Osterwalder–Schrader Axioms for the Interacting Universal Somatic Field: Reflection Positivity under Hopfield Coupling"
 source:
   file: paper/soma/usf-interacting-qft/usf-interacting-qft.md
-  commit: d308978
-  sha256: a3f6faca67809bcb3a6cec90ac7654dd8fc6e89e42952c79c65914d8e12a5bb4
+  commit: db050b07
+  sha256: 80fc8494dc9ac538a61ea51d4ab3aba74dc173e52b5131bb533aedcdc0918f86
 lean: []
 microtheories: {}
 claims:
@@ -116,22 +116,17 @@ claims:
       - {quantity: InteractingQFT-PhaseTableRowCount, value: 3}
     disposition: none
   - id: I7
-    quote: 'not yet present in the proof surface'
-    lines: [160, 165, 170, 177, 211, 212, 213]
+    quote: coupling reduces to a positive effective mass, checked in the programme's Lean
+    lines: [235]
     kind: ledger
-    finding: >-
-      the paper explicitly marks the proposed single-component interacting
-      theorem as a future Lean addition; a source search finds
-      k_eff and interacting_USF_satisfies_OS_axioms_below_critical only in this
-      paper text, not in the Lean source tree, so the paper's status statement
-      is internally consistent and ready for a later ledger check
+    finding: the single-component theorem now compiles in the programme's model (TTheory.P15.below_critical, with kEff); USF_OSAxioms.lean does not have it yet, as section 3 says
     verdict: confirmed
     label: sourced
     lean: null
-    ledger: "source grep for k_eff and interacting_USF_satisfies_OS_axioms_below_critical; no Lean process run"
+    ledger: TTheory/P15.lean (below_critical, kEff)
     values:
       - {quantity: InteractingQFT-ProposedLeanDeclarationCount, value: 2}
-    disposition: none
+    disposition: fixed 30 Nov (ISS-130 sprint, db050b07; it read 'not yet present in the proof surface')
 
 # TYPING CANDIDATES (not registered as findings here):
 # - "Hopfield coupling" / "weight matrix": lookup.py has no Hopfield constant; likely map the coupling relation to Coupling-Configuration only with care, since OpenCyc's hits are physical connections, not neural-network weights.

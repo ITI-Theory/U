@@ -8,8 +8,8 @@ document: P16
 title: "The Geographic Somatic Field: Scale-Invariant Wave Propagation in Human Landscapes"
 source:
   file: paper/soma/geographic-somatic-field/geographic-somatic-field.md
-  commit: 6ce4ac7
-  sha256: e6b01808648138eaa3dcb5bf76cb35e3b25f3853b0f60a02be8fb1b68b725b57
+  commit: db050b07
+  sha256: 37b3fe4c2b0e3ae1a8443b1464b20c6d51639119b58230eaf39ec5e8073c20aa
 lean: []
 microtheories: {}
 claims:
@@ -80,21 +80,16 @@ claims:
       - {quantity: Geographic-ParakeetAlignmentWavenumber, value: 0.142857142857}
     disposition: none
   - id: G5
-    quote: 'Scale | 9 (societal) | 7 (animal swarm)'
-    lines: [146, 148, 149, 152, 153, 154, 155, 161]
+    quote: '| Scale | 9 to 10 (societal; ~30 km) | 8 (animal swarm; the formation ~100 m) |'
+    lines: [157]
     kind: internal-arithmetic
-    finding: >-
-      the comparison table's two phenomenon columns are at distinct scale
-      numbers, 9 and 7, separated by two scale steps, matching the section title
-      "Two Scales, One Corridor"
+    finding: 'the comparison table now places its two phenomena on P11''s catalogue: the parakeets at Scale 8 (swarms), the dialect between 9 and 10 (~30 km, 10^4.5 m); still two scales apart in kind, one corridor'
     verdict: confirmed
     label: kernel-verified
     lean: null
-    check: [{template: diff, args: [9, 7, 2]}]
-    values:
-      - {quantity: Geographic-EstuaryScale, value: 9}
-      - {quantity: Geographic-ParakeetScale, value: 7}
-    disposition: none
+    check: [{args: [9.5, 8, 1.5], template: diff}]
+    values: [{quantity: Geographic-EstuaryScale, value: 9.5}, {quantity: Geographic-ParakeetScale, value: 8}]
+    disposition: fixed 30 Nov (ISS-130 sprint, db050b07; it read 9 and 7, P16's own numbering)
   - id: G6
     quote: 'f=100$ Hz: $k \approx 1.8$ m$^{-1}$'
     lines: [195, 196]

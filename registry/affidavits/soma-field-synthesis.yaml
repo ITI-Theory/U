@@ -12,8 +12,8 @@ document: P4
 title: "The Soma-Field Research Programme: Method, Model, and Computational Test"
 source:
   file: paper/soma/soma-field-synthesis/soma-field-synthesis.md
-  commit: ed3c524
-  sha256: 6375e8766fdbd550225a066163904bd19caeb4a62febdacb921c1cf0b8cdae61
+  commit: db050b07
+  sha256: 7649e61320676e3b8be3b1fbe594174e04087ccb7ed9c003848719dbe62b9bfa
 lean: []
 microtheories: {}
 claims:
@@ -173,22 +173,16 @@ claims:
       - {quantity: QSoma-SpectralGapB12, value: 0.0085}
     disposition: none
   - id: Y10
-    quote: 'is stable at 0.389'
-    lines: [360, 366, 370, 371]
+    quote: is stable at 0.408–0.410 across the three
+    lines: [371]
     kind: internal-arithmetic
-    finding: >-
-      the claim that quantum peak occupancy "is stable at 0.389-0.416 across the full
-      range" is exactly the span of the five Results-table values in the order given
-      (0.389, 0.408, 0.408, 0.409, 0.416), which are themselves nondecreasing, so the
-      quoted bounds are the sequence's own minimum and maximum
+    finding: 'the table now gives P2''s bootstrap values for B8, B10 and B12 (0.410, 0.408, 0.409; the anneal scaled with the barrier): their range is 0.408-0.410, as stated; the fixed-anneal curve (0.390-0.417) is named as a separate run'
     verdict: confirmed
     label: kernel-verified
     lean: null
-    check: [{template: monotone, args: [0.389, 0.408, 0.408, 0.409, 0.416]}]
-    values:
-      - {quantity: Synth-QuantumPeakRangeMin, value: 0.389}
-      - {quantity: Synth-QuantumPeakRangeMax, value: 0.416}
-    disposition: none
+    check: [{args: [0.408, 0.409, 0.41], template: monotone}]
+    values: [{quantity: Synth-QuantumPeakRangeMin, value: 0.408}, {quantity: Synth-QuantumPeakRangeMax, value: 0.41}]
+    disposition: fixed 30 Nov (ISS-130 sprint, db050b07; it read 0.389-0.416 from a table mixing two runs)
   - id: Y11
     quote: 'quantum peak 0.408'
     lines: [368, 375]

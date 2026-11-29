@@ -5,8 +5,8 @@ document: P13
 title: "The Missing Limbic Layer: A Somatic Field Extension of Hopfield Networks via the Correspondence Principle"
 source:
   file: paper/soma/missing-limbic-layer/missing-limbic-layer.md
-  commit: 6e0496f
-  sha256: 5c8562dc6b2249117de6ee58b89b2b6e9484f0b89a7debb9f22879038f7d2ff3
+  commit: db050b07
+  sha256: 94e5185b96ab133eed87ed0bbfa54f7e1d996d11659e514fa61593c9f6177ce8
 lean: []
 microtheories: {}
 claims:
@@ -191,14 +191,12 @@ claims:
 #   20) and "Mapping them to clinical labels remains a hypothesis rather than a
 #   diagnostic claim." (line 361).
   - id: M13
-    quote: '`softmax_limit_argmax`, `energy_descent_modern`, `correspondence_limit`.'
-    lines: [212, 343]
+    quote: '`softmax_limit_argmax` (proved in the model, `TTheory.P13.cold_limit`), `correspondence_limit`;'
+    lines: [385]
     kind: ledger
-    finding: >-
-      the three cited theorems do not exist in the programme's Lean; LimbicHopfield.lean
-      names them only in a comment (make -C sherlock ledger)
+    finding: the list names the obligations as pending, softmax_limit_argmax with its proof in the model and energy_descent_modern restated as <=; the names themselves still have no declaration in LimbicHopfield.lean (make -C sherlock ledger)
     verdict: contradicted
     label: kernel-verified
     lean: null
     ledger: make -C sherlock ledger (bld/sherlock/ledger.md)
-    disposition: open
+    disposition: reworded 30 Nov (ISS-130 sprint, db050b07); the names stay undeclared until the file proves them

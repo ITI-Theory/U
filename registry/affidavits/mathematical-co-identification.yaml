@@ -14,8 +14,8 @@ document: P3
 title: "Mathematical Co-identification: A Method for Structural Import Across Scientific Domains"
 source:
   file: paper/soma/mathematical-co-identification/mathematical-co-identification.md
-  commit: 13a3fb3
-  sha256: 34c1489a148454ce05d198f5083c90256db9523a107503665d9c89590af713b1
+  commit: db050b07
+  sha256: 710203e91326121c7f4c790b5a885902f8f4d114ecea8759e6a5bdfafd9d01ff
 lean: []
 microtheories: {}
 claims:
@@ -302,15 +302,12 @@ claims:
       - {quantity: Rainville2005-Precision, value: 4e-7}
     disposition: none
   - id: C16
-    quote: 'Its negative control records that $\Omega_c = 3/11$ passes at 1.4σ by the same counting,'
-    lines: [1015, 1016]
+    quote: passes at about one standard deviation by the same counting
+    lines: [1016]
     kind: cross-paper
-    finding: >-
-      the protocol as code (ISS-139): 1.4 sigma with the dark-matter fraction's own uncertainty; the course (ch. 14,
-      D2) says about one (1.1), borrowing the matter fraction's: one number to settle
+    finding: 'one number now, as the course (ch. 14): 1.1 sigma, the gap 0.0082 over 0.0073, the matter fraction''s uncertainty, borrowed because Planck quotes none for Omega_c alone'
     verdict: not-provable
     label: sourced
     lean: null
-    values:
-      - {quantity: Cosmo-DarkMatter-Sigma, value: 1.4}
-    disposition: none
+    values: [{quantity: Cosmo-DarkMatter-Sigma, value: 1.1}]
+    disposition: fixed 30 Nov (ISS-130 sprint, db050b07; it read 1.4 sigma, from an unsourced 0.0057)

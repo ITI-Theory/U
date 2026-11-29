@@ -10,24 +10,21 @@ document: P19
 title: "Single-Step Multi-Agent Coordination via Green's Function Propagators: A Macroscopic Brane Projection Framework"
 source:
   file: paper/soma/swarm-propagator/swarm-propagator.md
-  commit: 401efc1
-  sha256: a7c4f1ba95e76d686db516073d313fc8bb213008f2a5a48937fcb1973202f5a5
+  commit: db050b07
+  sha256: 7e68a316d913d92c452a061fc761270d9759df5900b2a71060bbdaa81af4a6e7
 lean: []
 microtheories: {}
 claims:
   - id: S1
-    quote: 'proved by `Rat.div_lt_div_right`'
-    lines: [201]
+    quote: proved by `div_lt_div_of_pos_right`
+    lines: [220]
     kind: ledger
-    finding: >-
-      the paper claims `speedup_monotone_in_K` is kernel-checked by
-      `Rat.div_lt_div_right`, but that declaration does not exist in the
-      current Mathlib (`make -C sherlock ledger`)
-    verdict: contradicted
+    finding: the cited lemma is the one speedup_monotone_in_K's proof uses, and the module compiles
+    verdict: consistent
     label: kernel-verified
     lean: null
     ledger: make -C sherlock ledger (bld/sherlock/ledger.md)
-    disposition: open
+    disposition: fixed 12 Oct (0cd00a1; it read Rat.div_lt_div_right), re-frozen 30 Nov
   - id: S2
     quote: K = O(N) in the
     lines: [37, 38, 87, 88, 90]
@@ -138,19 +135,16 @@ claims:
     check: [{template: diff, args: [7, 4, 3]}]
     disposition: none
   - id: S8
-    quote: 20-level scale dial
-    lines: [267]
+    quote: (`SomaField.Universe.ScaleStep`, scales 0 to 20)
+    lines: [286]
     kind: cross-paper
-    finding: >-
-      a 20-level scale dial, as P20 and P21 say, where the programme's Lean has
-      ScaleLevel := Fin 21 (UniversalSomaticField.lean) and P11 has 21
-    verdict: contradicted
+    finding: the dial is ScaleUniverse.lean's ScaleStep, 21 levels (0 to 20), as P11 and the Lean have it; the brain/CEMI at 7
+    verdict: consistent
     label: kernel-verified
     lean: null
-    check: [{template: ne, args: [20, 21]}]
-    values:
-      - {quantity: USF-ScaleLevelCount, value: 20}
-    disposition: open
+    check: [{args: [21, 21], template: eq}]
+    values: [{quantity: USF-ScaleLevelCount, value: 21}]
+    disposition: fixed 30 Nov (ISS-130 sprint, db050b07; it read a 20-level dial from MTheoryIsomorphism.lean)
   - id: S9
     quote: '**50×**'
     lines: [182, 183, 184, 185]
