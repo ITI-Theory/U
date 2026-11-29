@@ -6,8 +6,13 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (29 Nov 2026, 20:45: the user phase, ISS-144; the author works in the tools, Copilot fixes what gets in the way)
+## Now (29 Nov 2026, 22:00: the user phase, ISS-144; the author works in the tools, Copilot fixes what gets in the way)
 
+- **The drill-down (29 Nov evening).** `python sherlock/usc.py gaps` sweeps the issues and the chats' threads (G1-G8:
+  threads queued but never written in, waiting with a parked issue, concepts no live issue owns, boxes that say done,
+  issues never moved, homeless ideas with a home, chats grown past their affidavit, issues closed without naming a
+  thread): all at 0. Every chat has an affidavit covering all its prompts (481 threads; the long June chat's 722-1183
+  read in full). The decisions: `HAL usc issues overnight` (two on the desk, ISS-081; 26 threads written into 17 issues).
 - **The admin in Neovim (ISS-144).** `HAL usc issues` opens usc-vim on the issues' outline (views in docs/agent/views:
   `author`, `uat`; a view is a filter, a grouping, a sort and its own order). The six jobs all built, the author
   trying them: find an issue (`Space h`, `:UscIssue 81`), what needs me (the `author` view), read one item (ISS-081
@@ -57,4 +62,5 @@ audio. Details in ISS-118 and ISS-120 and `registry/studio/standard.yaml`.
 1. USM: the rest of ISS-127's unrouted ideas (the sherlock-glasses, flying-abstract, heat maps, the dimensions as a
    view); USC's screen: Moriarty's findings, the regression run across versions (ISS-132).
 2. USF: ISS-130's per-paper refutations (P2-P26): each a repair or a rewording, the author's call; P11's next version.
-3. USC: models of what a document describes (ISS-126); the sherlock binary (ISS-141); the unrouted chat threads.
+3. USC: models of what a document describes (ISS-126); the sherlock binary (ISS-141); the chats' threads written into
+   their issues (the `overnight` view), each done there or routed.
