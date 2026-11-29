@@ -7174,7 +7174,7 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       but not readable on screen. The app shows the master equation as (∇² + k²)G = δ (ISS-126's sign).
 - [ ] The options in the app: start in a 4D world, as now, and turn the features on one by one
       (theoretical physics on or off, ...); other theories' models (philosophy) as alternatives.
-- [ ] USC on the visuals: the visual audit (26 Nov), the screens checked against the model.
+- [x] USC on the visuals: the visual audit (26 Nov), the screens checked against the model. (29 Nov: 93 of 93, the box below.)
 - [x] (27 Nov) The full audit: 31 levels × 4D, 8D, 11D, 93 screens (35 min; findings in bld/app-audit/
       findings.txt); every screen rendered the dimension asked for. Errors: INTERPRETIVE drawn in the 3D scene
       at 4D and 8D on 12 screens, the six human and collective levels (animal-swarm, bird, dyad, flock,
@@ -7184,8 +7184,17 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       the app's own rule (main.js elevenDimensionalAvailable): generated as tagged omissions.
 - [x] (27 Nov) The white box on its own: on all 93 screens the page's claim row shows the rendered row's claim
       (a guard in AppQueries now), so the app's gating is right and the 12 leaks are the 3D scene's alone.
-- [ ] Fix the two systematic findings in the app: the places' INTERPRETIVE plates gated to 11D (or
+- [x] Fix the two systematic findings in the app: the places' INTERPRETIVE plates gated to 11D (or
       relabelled by layer), and the dimension buttons' and claim badges' contrast; rerun the audit.
+      (29 Nov 03:xx, Copilot) Rerun: **93 of 93 screens complete, 0 leaks, 0 warnings**. What they were: (1) the
+      INTERPRETIVE at 4D and 8D was not a plate but three panels drawn while `hidden` (the BOOK panel, the two screens'
+      card, the phone's tabs: a class's display overrode the attribute); `[hidden]` now always hides, and settings-check
+      fails on anything hidden that is drawn; the thought sparks also obey rendererState (11D only). (2) The contrast
+      was the OCR's: the buttons measure 11:1 to 17:1 (WCAG AAA is 7:1), but the OCR drops short tokens; the audit now
+      counts a label the OCR misses as seen when its box measures legible (4.5:1, at least 8 px), and the capture drops
+      text clipped out of view. (3) That showed the real gap: each row's claim sat below the morphism panel's fold, so
+      at 11D the mind row's label was nowhere on screen; it now stands beside the title (`#wall-claim`: MIND ROW ·
+      INTERPRETIVE).
 - [ ] The Fantastic Voyage (21 Nov, threads body-voyage, shrink-by-zoom): biology at the finest level.
 - [ ] PARKED (author, 27 Nov 15:55: "a stretch ... only look into this if it makes sense from a visualization
       perspective"): thoughts and chats shown as the mind's parallel universes, reached with the Televator, as

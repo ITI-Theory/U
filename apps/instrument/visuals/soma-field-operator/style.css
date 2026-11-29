@@ -75,6 +75,8 @@ h1 { margin: 0 0 17px; color: var(--text); font: 800 22px/1 'Syne', sans-serif; 
 .claim-badge { display: inline-block; margin: 0; padding: 3px 5px; color: var(--ink); background: var(--cyan); font: 700 8px/1 'Space Mono', monospace; }
 .claim-badge.sourced { background: var(--pink); }
 .claim-badge.model-derived { background: #f6c75a; }
+.wall-claim { display: inline-block; margin: 2px 0 6px; padding: 3px 7px; color: var(--ink); background: var(--cyan); font: 700 11px/1.2 'Space Mono', monospace; letter-spacing: .06em; }
+.wall-claim[data-claim="sourced"] { background: var(--pink); } .wall-claim[data-claim="interpretive"] { background: #b47cff; } .wall-claim[data-claim="formal"] { background: #f6c75a; }
 .display-config { display: grid; grid-template-columns: 54px 1fr; gap: 6px; align-items: center; margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(255,59,206,.26); }
 .display-config > label { color: var(--pink); font-size: 7px; }
 .display-config select { padding: 4px; font-size: 7px; }

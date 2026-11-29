@@ -1652,6 +1652,12 @@ for (const key of Object.keys(state.style)) {
   });
 }
 const wallTitle = document.querySelector('#wall-title');
+// the rendered row's claim beside the title, always in view (the app audit, ISS-127: the claim row sat below the
+// panel's fold, so at 11D the mind row's label was nowhere on screen)
+const wallClaim = document.createElement('p');
+wallClaim.id = 'wall-claim';
+wallClaim.className = 'wall-claim';
+wallTitle?.after(wallClaim);
 const equationKicker = document.querySelector('.equation-kicker');
 const wallArchitecture = document.querySelector('#wall-architecture');
 const wallState = document.querySelector('#wall-state');
@@ -2720,6 +2726,13 @@ function updateScaleReadout() {
   wallTitle.textContent = state.tTheory
     ? `${displayLevel}D / ${plate.label}`
     : `PHYSICS BASELINE / ${plate.label}`;
+  {
+    const row = !state.tTheory ? 'physical' : { 4: 'physical', 8: 'field', 11: 'mind' }[displayLevel] ?? 'physical';
+    const claim = String(plate.claims?.[row] ?? '').toUpperCase();
+    wallClaim.textContent = claim ? `${row.toUpperCase()} ROW · ${claim}` : '';
+    wallClaim.dataset.claim = claim.toLowerCase();
+    wallClaim.hidden = !claim;
+  }
   wallArchitecture.dataset.tex = isHuman ? '\\mathcal{M}_{11}=M_4\\times P_3\\times L_1\\times C_3' : isFeeling ? '\\mathcal{M}_8=M_4\\times P_3\\times L_1' : '\\mathcal{M}_4';
   wallState.dataset.tex = '\\mathrm{Substrate}=\\text{' + plate.substrate.replace(/ /g, '\\;') + '}';
   wallDynamics.dataset.tex = !state.tTheory
