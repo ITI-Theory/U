@@ -681,9 +681,20 @@ def app_state() -> int:
     APP_MODEL.mkdir(parents=True, exist_ok=True)
     out = APP_MODEL / "usc.json"
     out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    # The claims themselves, for the USC screen (ISS-132, `?screen=usc`): each with its computed state, the label its
+    # document gives it and the verdict, what it rests on, and its words (the model's own text, already public).
+    rows = {r["claim"]: r for l in model["ledgers"] for r in l["rows"]}
+    claims = []
+    for c in model["claims"]:
+        r = rows.get(c["name"], {})
+        claims.append({"id": c["id"], "name": c["name"], "state": c["state"], "labels": r.get("labels", []),
+                       "verdict": r.get("verdict", ""), "rests_on": c.get("rests_on", []),
+                       "module": (c.get("at") or {}).get("module", ""), "text": " ".join(str(c.get("text", "")).split())[:400]})
+    (APP_MODEL / "claims.json").write_text(json.dumps({"generated": data["generated"], "claims": claims}, ensure_ascii=False,
+                                                      separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     c = data["claims"]
     print(f"usc app: {c['total']} claims ({c['kernel_verified']} kernel-verified, {c['refuted']} refuted), "
-          f"{data['ledgers']['rows']} ledger rows, {len(axioms)} axioms -> {out.relative_to(U).as_posix()}")
+          f"{data['ledgers']['rows']} ledger rows, {len(axioms)} axioms -> {out.relative_to(U).as_posix()} and claims.json")
     return 0
 
 

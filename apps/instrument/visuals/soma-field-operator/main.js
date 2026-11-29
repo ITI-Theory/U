@@ -43,6 +43,7 @@ import { createPanelManager, DOCK_CHOICES } from './panels.js';
 import { DRAWER_CHOICES, createRouteDrawer } from './route-drawer.js';
 import { HEART_CHOICES, createHeartbeatPoke } from './heartbeat-poke.js';
 import { createScreens, createEngineRoom, createMaintenanceDeck, screenRole, LINKED_KEYS } from './screens.js';
+import { createUscScreen } from './usc-screen.js';
 import { createExplorer, LEVEL_STOPS, STOPS as VOYAGE_STOPS } from './explorer.js';
 import { createElevator } from './elevator.js';
 import { createTelevator } from './televator.js';
@@ -3342,6 +3343,11 @@ if (screenRole === 'engine') {
 if (screenRole === 'maintenance') {
   abstractSplash.hidden = true;
   createMaintenanceDeck({ reminders: registryReminders });
+}
+// USC's own screen (ISS-132: the Soma Machine as USC's GUI, `?screen=usc`): the claims and their computed states.
+if (screenRole === 'usc') {
+  abstractSplash.hidden = true;
+  createUscScreen();
 }
 const examplesByLevel = new Map();
 for (const example of registryExamples) {

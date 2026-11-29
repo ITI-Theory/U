@@ -50,7 +50,7 @@ export function setRelay(value) {
 export const SHARED_KEYS = ['level', 'path', 'lens', 'dim', 'model', 'reader', 'era', 'compare', 'contours', 'labels', 'styleoff',
   'voyage', 'phi', 'feel', 'resource', 'kv', 'st', 'bpm', 'kr', 'kd', 'kt', 'kw', 'km', 'kc',
   'kf', 'tw', 'pv', 'ca', 'cs', 'cp', 'kx', 'ap', 'uo'];
-export const ROLES = ['level', 'cockpit', 'engine', 'maintenance'];
+export const ROLES = ['level', 'cockpit', 'engine', 'maintenance', 'usc'];
 // ?link=mood (the overview's screens, ISS-100): a window shares only the field's state (the
 // limbic field and the feeling), never the place or the dimension, so each keeps its own view
 // while one slider moves them all.
@@ -208,7 +208,7 @@ export function createScreens(hooks) {
   roleButton.type = 'button';
   roleButton.className = 'screen-role';
   roleButton.textContent = `ROLE: ${screenRole.toUpperCase()}`;
-  roleButton.title = 'Turn this window into another role: level, cockpit, engine room, maintenance';
+  roleButton.title = 'Turn this window into another role: level, cockpit, engine room, maintenance, USC';
   roleButton.addEventListener('click', () => {
     const url = new URL(location.href);
     url.searchParams.set('screen', ROLES[(ROLES.indexOf(screenRole) + 1) % ROLES.length]);
@@ -420,7 +420,7 @@ export const USC_STATES = [
   ['open', 'OPEN', 'rgba(234,245,255,.32)'], ['refuted', 'REFUTED', '#ff5470'], ['inconsistent', 'INCONSISTENT', '#f6c75a'],
 ];
 
-async function renderUsc(body, base = '') {
+export async function renderUsc(body, base = '') {
   let usc = null;
   try {
     const r = await fetch(`${base}model/usc.json`);

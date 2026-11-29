@@ -8020,6 +8020,12 @@ Plan (each a box; the AUTHOR's are on the desk, ISS-081):
       Neovim); USF as its test suite (every paper and book a case, the 22 Nov chat's public benchmark: `make
       clean all`, offline, no AI model, proves it all, and a regression run across versions). For another user,
       their own corpus is their test suite; [T]-Theory is the one shipped.
+      (29 Nov 06:50, Copilot; a first form, easy to change) The GUI: `?screen=usc`, a screen role like the Engine Room
+      (usc-screen.js; in the role button's cycle and the layouts' leaves as `usc`): USC's state on top (the bar, the
+      ledgers, the axioms, each tool's findings), then all 800 claims with their computed state, their document's label
+      and the verdict, filtered by state, document and words (public/model/claims.json, from `usc.py app`). tiles-check
+      opens it (every claim; OPEN off; a refuted claim found; the app's panels hidden). Left: Moriarty's findings, the
+      HUD's labels, the regression run across versions.
 - [ ] (author, 28 Nov 17:xx: "if we are going to bundle up the lean module into a lib, that means a release, preferably
       in git ... can we bundle USM+USF+USC somehow ... a zip, lib file ... the plugins ... 3 artifacts for US*, plus one
       for t-theory? i have the T repo ... make it a repo with other repos underneath - U, Dist and later usc/sherlock

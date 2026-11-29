@@ -21,6 +21,7 @@ described; the details live in the app's [README](../apps/instrument/visuals/som
 | The hall of philosophers | a door per thinker, as bright as the model reads them; the layers guests have written | README: The philosophy settings |
 | The screens and tiles | several windows, a tablet through the relay, the layout as a tree (`tiles.html`), real windows on Windows and Linux | README: Tiles |
 | The Engine Room | the relay, the bridge, MOTHER and H-AL; USC: THE MODEL'S STATE (the claims by state, the ledgers, the axioms, the findings; public/model/usc.json from `usc.py app`) | README: MOTHER / H-AL terminal |
+| USC (`?screen=usc`) | the Soma Machine as USC's GUI: every claim with its computed state, its document's label and the verdict, filtered by state, document and words (public/model/claims.json from `usc.py app`) | ISS-132 |
 
 ## How it is kept true
 

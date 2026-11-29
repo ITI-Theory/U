@@ -1347,3 +1347,26 @@ body.layout-phone .screen-fullscreen { top: 8px; bottom: auto; right: 8px; }.hal
 .engine-room__usc-legend, .engine-room__usc-findings { margin: 4px 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 10px; }
 .engine-room__usc-legend i { display: inline-block; width: 9px; height: 9px; margin-right: 4px; vertical-align: -1px; }
 .engine-room__usc-body > p:not(.engine-room__usc-total) { margin: 4px 0; font-size: 11px; line-height: 1.4; }
+
+/* USC's own screen (?screen=usc, ISS-132): the claims and their computed states; the app's machinery hidden. */
+.screen-usc :is(.wm-panel, .wm-dock, .tour-card, .wm-clean-hint, .levels-bar, .whereami, .route-drawer, .eye-hud, .dual-clock) { display: none !important; }
+.usc-screen { position: fixed; z-index: 130; inset: 0; overflow: auto; padding: 4vh 4vw; color: #eaf5ff; background: radial-gradient(circle at 80% 0%, rgba(86,240,162,.10), transparent 50%), rgba(5,7,14,.95); font: 13px/1.5 'Space Mono', monospace; }
+.usc-screen h1 { margin: 0 0 4px; font-size: 28px; letter-spacing: .2em; color: var(--cyan); }
+.usc-screen__kicker { margin: 0; color: var(--violet); font-size: 10px; letter-spacing: .16em; }
+.usc-screen__hint { max-width: 80ch; color: rgba(234,245,255,.7); font-size: 11px; }
+.usc-screen__state { max-width: 900px; margin: 10px 0; font-size: 11px; }
+.usc-screen__filters { position: sticky; top: -4vh; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0; background: rgba(5,7,14,.96); }
+.usc-screen__states { display: flex; flex-wrap: wrap; gap: 4px; }
+.usc-screen__states button { width: auto; min-height: 0; margin: 0; padding: 4px 8px; color: #eaf5ff; border: 1px solid var(--state); background: transparent; font-size: 10px; cursor: pointer; }
+.usc-screen__states button[aria-pressed="true"] { color: #05070e; background: var(--state); }
+.usc-screen__doc, .usc-screen__find { width: auto; margin: 0; padding: 4px 6px; color: #eaf5ff; border: 1px solid rgba(20,229,255,.45); background: rgba(5,7,14,.9); font: inherit; font-size: 11px; }
+.usc-screen__find { min-width: 24ch; }
+.usc-screen__count { color: var(--gold); font-size: 11px; }
+.usc-screen__list { margin: 6px 0 0; padding: 0; list-style: none; }
+.usc-screen__list li { margin: 0 0 6px; padding: 6px 10px; border-left: 3px solid var(--state, rgba(234,245,255,.3)); background: rgba(234,245,255,.03); }
+.usc-screen__head { margin: 0; font-size: 11px; }
+.usc-screen__head b { color: #eaf5ff; }
+.usc-screen__st { color: var(--state); }
+.usc-screen__label { color: rgba(234,245,255,.6); }
+.usc-screen__text { margin: 2px 0 0; color: rgba(234,245,255,.86); font-size: 12px; }
+.usc-screen__more { color: var(--gold); border-left-color: transparent !important; }

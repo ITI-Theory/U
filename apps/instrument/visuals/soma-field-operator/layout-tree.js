@@ -25,6 +25,7 @@ export const VIEWS = {
   limbic: { title: 'THE LIMBIC HINGE', view: 'level=whole-brain-cemi&voyage=limbic&dim=8&phi=0.6', link: 'mood' },
   engine: { title: 'THE ENGINE ROOM', screen: 'engine', link: 'shared' },
   maintenance: { title: 'MAINTENANCE', screen: 'maintenance', link: 'shared' },
+  usc: { title: 'USC: THE CLAIMS AND THEIR STATES', screen: 'usc', link: 'shared' },
   'app:ableton': { title: 'ABLETON LIVE', app: 'ableton' },
   'app:spaceengine': { title: 'SPACEENGINE', app: 'spaceengine' },
   'app:obs': { title: 'OBS', app: 'obs' },

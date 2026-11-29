@@ -119,6 +119,26 @@ ok(await app.getAttribute('.engine-room__tiles', 'href') === './tiles.html', 'th
   ok(usc.text.includes(`${want.claims.total} claims`) && usc.text.includes(`KERNEL-VERIFIED ${want.claims.kernel_verified}`) && usc.spans === states,
     `the Engine Room shows USC's state: ${usc.text.slice(0, 80)} (${usc.spans} states)`);
 }
+// USC's own screen (ISS-132, ?screen=usc): every claim with its state; the filters narrow it
+{
+  const { readFileSync } = await import('node:fs');
+  const all = JSON.parse(readFileSync(new URL('../public/model/claims.json', import.meta.url), 'utf8')).claims;
+  await app.goto(`${base}/index.html?screen=usc`);
+  await app.waitForFunction(() => document.querySelectorAll('.usc-screen__list li').length > 0, null, { timeout: 30000 });
+  const count = () => app.evaluate(() => document.querySelector('.usc-screen__count').textContent);
+  const first = await count();
+  await app.click('.usc-screen__states button[data-state="open"]');
+  const noOpen = await count();
+  const refuted = all.filter(c => c.state.startsWith('refuted'));
+  await app.fill('.usc-screen__find', refuted[0].id);
+  const found = await app.evaluate(() => ({ n: document.querySelectorAll('.usc-screen__list li[data-state]').length,
+    state: document.querySelector('.usc-screen__list li[data-state]')?.dataset.state }));
+  const machinery = await app.evaluate(() => [...document.querySelectorAll('.wm-panel, .levels-bar')].filter(e => e.getClientRects().length).length);
+  const opens = all.filter(c => !/^(kernel-verified|derived|frontier|refuted|inconsistent)/.test(c.state)).length;
+  ok(first === `${all.length} of ${all.length}` && noOpen === `${all.length - opens} of ${all.length}`,
+    `the USC screen: every claim (${first}); OPEN off leaves ${noOpen}`);
+  ok(found.n >= 1 && found.state === 'refuted' && machinery === 0, `the USC screen finds ${refuted[0].id} (refuted); the app's panels hidden`);
+}
 // tiling inside a tile: the machine docks its own panels by the inside tree, `field` left clear for the canvas
 await app.goto(`${base}/index.html?tile=level&inside=${encodeURIComponent('h(field*2,v(controls,sherlock))')}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
 await app.waitForFunction(() => document.body.dataset.inside !== undefined, null, { timeout: 30000 }).catch(() => {});
