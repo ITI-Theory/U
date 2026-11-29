@@ -92,7 +92,7 @@ human-scale emotional operators to a galaxy.
 **Hopfield energy landscape:**
 $$H(\mathbf{e}) = -\tfrac{1}{2}\mathbf{e}^\top W\mathbf{e}$$
 
-Emotional states are attractor basins; trauma wells are deep narrow minima;
+Emotional states are attractor basins; trauma wells are deep minima (depth holds them, not narrowness);
 therapeutic change is landscape modification.
 
 **FM-HN Correspondence Principle** *(Lean 4 kernel-verified)*:
@@ -105,8 +105,8 @@ network. The 1982 and 2020 Hopfield networks are both limiting cases.
 opens at $|\phi| > T_c$. Below: diffusive dynamics, no stable attractors, no experience.
 Above: ordered phase, stable phenomenal states (qualia = attractor basin topology).
 
-**Kramers mean first-passage time:**
-$$\langle T \rangle = \frac{2\pi}{\omega_A\,\omega_B}\,e^{\Delta V / D}$$
+**Kramers mean first-passage time** (overdamped, friction $\gamma$):
+$$\langle T \rangle = \frac{2\pi\gamma}{\omega_A\,\omega_B}\,e^{\Delta V / D}$$
 
 **Trauma asymmetry:** formation time $\ll$ dissolution time. Formation: barrier
 crossed from above (external forcing). Escape: from inside the well, exponentially
@@ -141,8 +141,8 @@ matrices. Thoughts are eigenvalues; social dynamics are matrix commutators.
 boundary spacetimes. The limbic system is the physical thickness between biology
 and psychology.
 
-**Cosmological limit:** $\kappa_\text{bio} \to 0$ recovers the linearised Einstein
-equation. The cosmological constant $\Lambda \equiv \langle\mathrm{tr}\,\Phi\rangle_0$ —
+**Cosmological limit:** $\kappa_\text{bio} \to 0$ is taken to give the linearised Einstein
+equation (assumed, an axiom in the Lean, not derived). The cosmological constant $\Lambda \equiv \langle\mathrm{tr}\,\Phi\rangle_0$ —
 the vacuum expectation of the somatic tensor trace.
 
 **SHO derivation:** $\omega^2 = k/m$ is derived (not postulated) as the lowest-order
@@ -168,7 +168,7 @@ they are not free parameters.
 - **$\sigma\;7$** Whole brain — global somatic field, emotional state, $\tau_m \sim$ min–hr
 - **$\sigma\;8$** Dyadic — two-person field, rapport, therapy session, $\tau_m \sim$ hr
 - **$\sigma\;9$** Group / swarm — collective field, team coordination, $\tau_m \sim$ hr–days
-- **$\sigma\;10$** Community — social trust network, $\text{SQ} \equiv \lambda_1(\hat{L}_{ij})$, $\tau_m \sim$ yr
+- **$\sigma\;10$** Community — social trust network, $\text{SQ} \equiv \lambda_2(\hat{L}_{ij})$ (the Fiedler value), $\tau_m \sim$ yr
 - **$\sigma\;11$** Regional — dialect spread, cultural identity, $\tau_m \sim$ decade
 - **$\sigma\;12$** National — institutional field, law, $\tau_m \sim$ decade
 - **$\sigma\;13$** Civilisational — economic attractor landscape, $\tau_m \sim$ century
@@ -183,11 +183,11 @@ as Hopfield patterns. Gutenberg-Richter $b \approx 1$ derived from universality 
 # VI · Key Identifications Across All Domains
 
 - **SHO $\equiv$ Green's function** — the "vibrating string" IS the field's impulse response; derivation, not postulate
-- **Nash equilibrium $\equiv$ Hopfield minimum** — $\text{Nash}(G) = \arg\min H(\mathbf{e})$; game theory = attractor dynamics
+- **Nash equilibrium $\equiv$ Hopfield minimum** for potential games (symmetric couplings) — $\text{Nash}(G) = \arg\min H(\mathbf{e})$; there, game theory = attractor dynamics
 - **Rights $\equiv$ topological invariants** — stable under continuous deformation of legal landscape; cannot be removed without topological transition
 - **Rule of law $\equiv$ ergodicity** — $\bar{f}_\text{time} = \bar{f}_\text{ensemble}$; power protects some agents from visiting accountability regions
 - **Rapport $\equiv$ Huygens frequency locking** — $\dot\phi_1 - \dot\phi_2 \to 0$; coupling must exceed locking threshold $\kappa_\text{min}$
-- **Social Intelligence SQ $\equiv$ spectral gap** — $\text{SQ} \equiv \lambda_1(\hat{L}_{ij})$; measures synchronisation rate
+- **Social Intelligence SQ $\equiv$ spectral gap** — $\text{SQ} \equiv \lambda_2(\hat{L}_{ij})$, the Fiedler value; measures synchronisation rate
 - **Market crash $\equiv$ somatic phase transition** — $T \to T_c^+$, $\xi \to \infty$; systemic risk = proximity to critical point
 - **Gutenberg-Richter $b \approx 1$ $\equiv$ universality class** — derived, not empirically fitted
 - **Music $\equiv$ field perturbation** — tempo = Arnold tongue driving; timbre = field direction; resolution = attractor basin entry
@@ -209,7 +209,7 @@ barrier too steep for classical gradient descent. Requires somatic entry or WKB 
 rapid transitions between attractors. The same high $T$ that causes dysregulation
 also enables escape from trauma wells (Anti-Freeze mechanism).
 
-**Co-occurrence** (ASC $\cap$ CPTSD): high $\beta$ $\Rightarrow$ deeper trauma wells on
+**Co-occurrence** (ASC $\cap$ CPTSD): high $\beta$ $\Rightarrow$ the same trauma wells hold longer on
 adverse input. Not coincidence — structural consequence of the field architecture.
 
 **Therapeutic intervention = optimal control** on field trajectory. Find $J_\text{therapy}(x,t)$
