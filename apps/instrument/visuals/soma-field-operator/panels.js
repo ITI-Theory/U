@@ -34,11 +34,21 @@ function hashWithClean(clean) {
   return `#${params.toString()}`;
 }
 
+// The dock's place (ISS-127, "the HUD's other blocks: the left rail"; SpaceEngine's and Pilot2ATC v2's): BOTTOM, as
+// before, the minimised panels along the bottom; RAIL, every panel a button down the left edge, lit while open, a
+// click opening or minimising it, the panels kept clear of it. A display option: what a level shows never changes.
+export const DOCK_CHOICES = [
+  { id: 'bottom', label: 'BOTTOM (THE MINIMISED)' },
+  { id: 'rail', label: 'RAIL (LEFT, EVERY PANEL)' },
+];
+const RAIL_WIDTH = 40;
+
 export function createPanelManager({ clean = false, onCleanChange = () => {} } = {}) {
   const panels = new Map();
   const layout = readLayout();
   let topZ = 80;
   let cleanMode = Boolean(clean);
+  let dockMode = 'bottom';
 
   const dock = document.createElement('nav');
   dock.className = 'wm-dock';
@@ -75,7 +85,8 @@ export function createPanelManager({ clean = false, onCleanChange = () => {} } =
   function clampPanel(element) {
     const rect = element.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    const x = clamp(rect.left, 0, Math.max(0, innerWidth - rect.width));
+    const minX = dockMode === 'rail' && !element.classList.contains('wm-docked') ? RAIL_WIDTH : 0;
+    const x = clamp(rect.left, minX, Math.max(minX, innerWidth - rect.width));
     const y = clamp(rect.top, 0, Math.max(0, innerHeight - rect.height));
     element.style.left = `${Math.round(x)}px`;
     element.style.top = `${Math.round(y)}px`;
@@ -99,11 +110,21 @@ export function createPanelManager({ clean = false, onCleanChange = () => {} } =
     dispatchEvent(new CustomEvent('panel-resize', { detail }));
   }
 
+  const isOpen = entry => !entry.element.hidden && !entry.element.classList.contains('wm-minimized');
+
+  /** A panel's dock button: on the bottom dock while minimised; on the rail whenever the panel is in use, lit if open. */
+  function syncButton(entry) {
+    const minimised = entry.element.classList.contains('wm-minimized');
+    const docked = entry.element.classList.contains('wm-docked');
+    entry.dockButton.hidden = dockMode === 'rail' ? docked || (entry.element.hidden && !minimised) : !minimised;
+    entry.dockButton.setAttribute('aria-pressed', String(dockMode === 'rail' && isOpen(entry)));
+  }
+
   function setMinimized(id, minimized) {
     const entry = panels.get(id);
     if (!entry) return;
     entry.element.classList.toggle('wm-minimized', minimized);
-    entry.dockButton.hidden = !minimized;
+    syncButton(entry);
     save(id);
     dispatchResize(entry);
   }
@@ -221,6 +242,7 @@ export function createPanelManager({ clean = false, onCleanChange = () => {} } =
     element.addEventListener('pointerdown', () => bringToFront(entry.id));
     new MutationObserver(() => {
       if (!element.hidden && !element.classList.contains('wm-minimized')) bringToFront(entry.id);
+      syncButton(entry);
     }).observe(element, { attributes: true, attributeFilter: ['hidden'] });
     addTitleBar(entry, options.title, options.closeable !== false);
     if (options.resizable !== false) addResizeHandle(entry);
@@ -229,12 +251,15 @@ export function createPanelManager({ clean = false, onCleanChange = () => {} } =
     entry.dockButton.textContent = options.dockLabel ?? options.title;
     entry.dockButton.hidden = true;
     entry.dockButton.addEventListener('click', () => {
+      if (dockMode === 'rail' && isOpen(entry)) return setMinimized(entry.id, true);
       setMinimized(entry.id, false);
       bringToFront(entry.id);
       if (element.hidden) element.hidden = false;
     });
     dock.append(entry.dockButton);
     applySaved(entry);
+    syncButton(entry);
+    if (dockMode === 'rail') requestAnimationFrame(() => clampPanel(element));
     return entry;
   }
 
@@ -243,11 +268,12 @@ export function createPanelManager({ clean = false, onCleanChange = () => {} } =
       delete layout[entry.id];
       entry.element.classList.remove('wm-minimized');
       entry.element.classList.remove('wm-front');
-      entry.dockButton.hidden = true;
       for (const prop of ['left', 'top', 'right', 'bottom', 'width', 'height', 'transform', 'zIndex']) entry.element.style[prop] = '';
+      syncButton(entry);
       dispatchResize(entry);
     }
     writeLayout(layout);
+    if (dockMode === 'rail') requestAnimationFrame(() => { for (const entry of panels.values()) clampPanel(entry.element); });
   }
 
   function setCleanMode(on, { writeHash = true } = {}) {
@@ -300,7 +326,7 @@ export function createPanelManager({ clean = false, onCleanChange = () => {} } =
       el.hidden = false;
       el.classList.remove('wm-minimized');
       el.classList.add('wm-docked');
-      entry.dockButton.hidden = true;
+      syncButton(entry);
       Object.assign(el.style, { left: `${Math.round(t.x)}px`, top: `${Math.round(t.y)}px`, width: `${Math.round(t.w)}px`,
         height: `${Math.round(t.h)}px`, right: 'auto', bottom: 'auto', transform: 'none' });
       dispatchResize(entry);
@@ -314,5 +340,15 @@ export function createPanelManager({ clean = false, onCleanChange = () => {} } =
   }
   addEventListener('resize', () => layoutDocked());
 
-  return { registerPanel, setCleanMode, resetLayout, visiblePanelRects, dockInside, isClean: () => cleanMode };
+  function setDockMode(mode) {
+    dockMode = DOCK_CHOICES.some(choice => choice.id === mode) ? mode : 'bottom';
+    dock.classList.toggle('wm-dock--rail', dockMode === 'rail');
+    document.body.classList.toggle('wm-rail', dockMode === 'rail');
+    for (const entry of panels.values()) {
+      syncButton(entry);
+      clampPanel(entry.element);
+    }
+  }
+
+  return { registerPanel, setCleanMode, resetLayout, visiblePanelRects, dockInside, setDockMode, isClean: () => cleanMode };
 }

@@ -7257,7 +7257,7 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       when not the default. A link still jumps (putting yourself somewhere); only a zoom peers. Checked with
       Playwright: no console errors; Human to Whole Brain reads MICROSCOPE, 34 to 15 degrees; Human to Animal
       Swarm TELESCOPE, 13.6 degrees; panels stay clear of the aperture.
-- [ ] More options, as the author expects: the eye's narrowest field and the aperture's look; the HUD's
+- [x] More options, as the author expects: the eye's narrowest field and the aperture's look; the HUD's
       other blocks (the left rail, the bottom bar of SpaceEngine and Pilot2ATC v2, the route drawer); each
       first an option in the USM model (sherlock/Usm), with the theorem that a display option never changes
       what the levels show.
@@ -7265,6 +7265,14 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       instrument's ring and cross-hairs, SOFT a 60% narrowest field and a faint edge) and HUD ▸ BAR (`#hud=bar`: every
       instrument in one line along the bottom, the dock and the hints lifted above it); both settings, so in the USM
       model's settings (UsmData) under its display theorem. check:settings. Left: the left rail and the route drawer.
+      (29 Nov 05:10, Copilot; best guesses, easy to change) Both done, so the box is ticked. DOCK ▸ RAIL (`#dock=rail`,
+      panels.js): SpaceEngine's and Pilot2ATC v2's left rail. A levels tape would repeat the elevator, so the rail is the
+      dock moved to the left edge: every panel in use is a button, lit while open, and a click opens or minimises it. The
+      panels are kept clear of the rail and RESET LAYOUT sits at its foot. DRAWER ▸ ROUTE (`#drawer=route`,
+      route-drawer.js): Pilot2ATC's flight plan. The path that PLAY PATH steps through is shown as waypoints on the right
+      edge, each with its length and its now, the current one lit and the next marked; a waypoint goes there, and the
+      tab folds the drawer to a strip. Both are off by default, in the USM model's settings (UsmData, `make -C sherlock
+      usm`), and check:settings checks them (9 checks); tiles, wm and mobile still pass.
 - [x] The dual clock (21 Nov): the level's true period beside a visual tempo an eye can follow, one
       waveform shape per level, the live trace in the HUD.
       (29 Nov 03:xx, Copilot; best guesses, easy to change: the mapping, the shapes, off by default) SETTINGS ▸ CLOCK

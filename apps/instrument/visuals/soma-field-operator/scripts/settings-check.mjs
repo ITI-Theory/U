@@ -260,6 +260,53 @@ ok(bar.look === 'reticle', `APERTURE: the reticle reaches the eye (${bar.look})`
 await page.evaluate(() => { location.hash = 'level=stellar&dim=4&hud=scale&aperture=round'; });
 await page.waitForTimeout(800);
 
+// DOCK ▸ RAIL and DRAWER ▸ ROUTE (ISS-127): the panels as buttons down the left edge, the path as a flight plan
+await choose('#dock-mode', 'rail');
+await choose('#drawer-mode', 'route');
+await page.waitForTimeout(800);
+const rail = await page.evaluate(() => {
+  const dock = document.querySelector('.wm-dock'); const r = dock.getBoundingClientRect();
+  const shown = [...dock.querySelectorAll('.wm-dock__button')].filter(b => !b.hidden);
+  const lit = shown.filter(b => b.getAttribute('aria-pressed') === 'true');
+  const lefts = [...document.querySelectorAll('.wm-panel')].filter(p => !p.hidden && !p.classList.contains('wm-minimized') && p.getClientRects().length)
+    .map(p => p.getBoundingClientRect().left);
+  return { rail: dock.classList.contains('wm-dock--rail'), x: r.x, w: r.width, h: r.height, shown: shown.length, lit: lit.length,
+    first: lit[0]?.textContent, minLeft: Math.min(...lefts), hash: location.hash };
+});
+ok(rail.rail && rail.x <= 1 && rail.w <= 40 && rail.h > 300 && /dock=rail/.test(rail.hash), `DOCK RAIL: down the left edge (${Math.round(rail.w)}×${Math.round(rail.h)}), in the hash`);
+ok(rail.shown >= 3 && rail.lit >= 3, `DOCK RAIL: every panel in use a button, the open ones lit (${rail.lit} of ${rail.shown})`);
+ok(rail.minLeft >= 34, `DOCK RAIL: the panels kept clear of it (the leftmost at ${Math.round(rail.minLeft)} px)`);
+const railToggle = await page.evaluate(async () => {
+  const b = [...document.querySelectorAll('.wm-dock__button')].find(x => !x.hidden && x.getAttribute('aria-pressed') === 'true');
+  const label = b.textContent; b.click(); await new Promise(r => setTimeout(r, 100));
+  const closed = b.getAttribute('aria-pressed') === 'false' && !b.hidden; b.click(); await new Promise(r => setTimeout(r, 100));
+  return { label, closed, reopened: b.getAttribute('aria-pressed') === 'true' };
+});
+ok(railToggle.closed && railToggle.reopened, `DOCK RAIL: a click minimises ${railToggle.label} and a second opens it, its button staying`);
+const route = await page.evaluate(() => {
+  const d = document.querySelector('.route-drawer'); const r = d.getBoundingClientRect();
+  const items = [...d.querySelectorAll('li')];
+  return { hidden: d.hidden, right: innerWidth - r.right, n: items.length, current: d.querySelector('.is-current .route-drawer__name')?.textContent,
+    next: d.querySelector('.is-next .route-drawer__name')?.textContent, head: d.querySelector('.route-drawer__head').textContent };
+});
+ok(!route.hidden && route.right <= 1 && route.n >= 10 && route.current === 'Stellar' && /STEP \d+ OF \d+/.test(route.head),
+  `DRAWER ROUTE: the path as waypoints on the right edge (${route.n}; at ${route.current}, next ${route.next}): ${route.head.slice(0, 60)}`);
+const went = await page.evaluate(async () => {
+  const li = document.querySelector('.route-drawer .is-next'); const name = li.querySelector('.route-drawer__name').textContent;
+  li.click(); await new Promise(r => setTimeout(r, 400));
+  return { name, now: document.querySelector('.route-drawer .is-current .route-drawer__name')?.textContent, hash: location.hash };
+});
+ok(went.now === went.name && !/level=stellar/.test(went.hash), `DRAWER ROUTE: a waypoint goes there (${went.name})`);
+await page.evaluate(() => { document.querySelector('.route-drawer__tab').click(); });
+const folded = await page.evaluate(() => document.querySelector('.route-drawer__body').getClientRects().length === 0);
+ok(folded, 'DRAWER ROUTE: the tab folds it to a strip');
+await choose('#dock-mode', 'bottom');
+await choose('#drawer-mode', 'off');
+await page.waitForTimeout(500);
+const back = await page.evaluate(() => ({ rail: document.querySelector('.wm-dock').classList.contains('wm-dock--rail'),
+  drawer: document.querySelector('.route-drawer').hidden, hash: location.hash }));
+ok(!back.rail && back.drawer && !/dock=|drawer=/.test(back.hash), 'DOCK BOTTOM and DRAWER OFF: as before, out of the hash');
+
 // a hidden element is not drawn (a class's display once overrode `hidden`: the BOOK panel, the two screens' card and
 // the phone's tabs showed with their settings off, and the audit read their INTERPRETIVE at 4D; ISS-127)
 const drawnHidden = await page.evaluate(() => [...document.querySelectorAll('[hidden]')]

@@ -39,7 +39,8 @@ import { CLOCK_CHOICES, createDualClock } from './dual-clock.js';
 import { LAYOUT_CHOICES, createLayoutMode } from './layout-mode.js';
 import { createTimeAxis } from './time-axis.js';
 import { createDimensionDynamics } from './dynamics.js';
-import { createPanelManager } from './panels.js';
+import { createPanelManager, DOCK_CHOICES } from './panels.js';
+import { DRAWER_CHOICES, createRouteDrawer } from './route-drawer.js';
 import { createScreens, createEngineRoom, createMaintenanceDeck, screenRole, LINKED_KEYS } from './screens.js';
 import { createExplorer, LEVEL_STOPS, STOPS as VOYAGE_STOPS } from './explorer.js';
 import { createElevator } from './elevator.js';
@@ -733,6 +734,14 @@ brecvemaLayer.visible = false;
 const w8Grid = document.querySelector('#w8-grid');
 const twoScreens = createTwoScreens();
 const dualClock = createDualClock();
+// The route drawer (route-drawer.js, ISS-127): the path as a flight plan; a waypoint goes there as the path's buttons do.
+const routeDrawer = createRouteDrawer({
+  zoom: () => activeZoom(),
+  levelOf: id => levelsById.get(id),
+  current: () => state.levelId,
+  playing: () => state.transport.playing,
+  go: step => { setPathStep(step); writeHashState(); },
+});
 const selfModel = createSelfModel();
 const layoutMode = createLayoutMode();
 // The book's paragraphs as impulses: each pokes the field as hard as its evidence labels let it (book.js).
@@ -1348,6 +1357,8 @@ function readHashState() {
     self: params.get('self'),
     clock: params.get('clock'),
     layout: params.get('layout'),
+    dock: params.get('dock'),
+    drawer: params.get('drawer'),
   };
 }
 
@@ -1392,6 +1403,10 @@ const state = {
   clock: loadChoice('usm-clock', CLOCK_CHOICES, 'off'),
   // The form factor (layout-mode.js, ISS-132): auto from the screen, or desktop, tablet, phone.
   layout: loadChoice('usm-layout', LAYOUT_CHOICES, 'auto'),
+  // The dock's place (panels.js, ISS-127): along the bottom (the minimised panels) or the left rail (every panel).
+  dock: loadChoice('usm-dock', DOCK_CHOICES, 'bottom'),
+  // The route drawer (route-drawer.js, ISS-127): off, or the path as a flight plan on the right edge.
+  drawer: loadChoice('usm-drawer', DRAWER_CHOICES, 'off'),
   developerSources: false,
   libraryOpen: false,
   viewMode: '3d',
@@ -1829,6 +1844,8 @@ function applyHashState({ render = true } = {}) {
   if (SELF_CHOICES.some(choice => choice.id === hashState.self)) state.self = hashState.self;
   if (CLOCK_CHOICES.some(choice => choice.id === hashState.clock)) state.clock = hashState.clock;
   if (LAYOUT_CHOICES.some(choice => choice.id === hashState.layout)) state.layout = hashState.layout;
+  if (DOCK_CHOICES.some(choice => choice.id === hashState.dock)) state.dock = hashState.dock;
+  if (DRAWER_CHOICES.some(choice => choice.id === hashState.drawer)) state.drawer = hashState.drawer;
   if (hashState.hasDim && ['4', '8', '11'].includes(hashState.dim)) {
     state.level = Number(hashState.dim);
   }
@@ -2509,6 +2526,8 @@ function hashForState() {
   if (state.self !== 'off') params.set('self', state.self);
   if (state.clock !== 'off') params.set('clock', state.clock);
   if (state.layout !== 'auto') params.set('layout', state.layout);
+  if (state.dock !== 'bottom') params.set('dock', state.dock);
+  if (state.drawer !== 'off') params.set('drawer', state.drawer);
   if (state.eraId) params.set('era', state.eraId);
   if (state.questionId) params.set('q', state.questionId);
   if (state.compare) params.set('compare', '1');
@@ -2623,6 +2642,7 @@ function syncTransportPosition() {
   pathBack.disabled = state.transport.position === 0;
   pathNext.disabled = state.transport.position === zoom.scales.length - 1;
   pathTransportReadout.textContent = `${state.transport.playing ? 'PLAYING' : 'STOPPED'} / ${state.transport.bpm} BPM / ${zoom.label} STEP ${state.transport.position + 1} OF ${zoom.scales.length}`;
+  routeDrawer.update();
 }
 
 function setPathStep(position) {
@@ -2658,6 +2678,7 @@ function toggleTransport() {
 function updateScaleReadout() {
   const plate = activeLevel();
   dualClock?.level(plate);
+  routeDrawer.update();
   state.scale = levelSigma(plate.id);
   const displayLevel = activeDimensionLevel();
   const isHuman = displayLevel === 11;
@@ -2837,7 +2858,7 @@ displayPreset.addEventListener('change', () => {
   persistDisplaySections();
   updateScaleReadout();
 });
-for (const [id, key, choices, storage] of [['#eye-mode', 'eye', EYE_CHOICES, 'usm-eye'], ['#hud-mode', 'hud', HUD_CHOICES, 'usm-hud'], ['#aperture-mode', 'aperture', APERTURE_CHOICES, 'usm-aperture'], ['#w8-mode', 'w8', W8_CHOICES, 'usm-w8'], ['#screens-mode', 'screens', TWO_SCREENS_CHOICES, 'usm-screens'], ['#reading-mode', 'reading', READING_CHOICES, 'usm-reading'], ['#dream-mode', 'dream', DREAM_CHOICES, 'usm-dream'], ['#hall-mode', 'hall', HALL_CHOICES, 'usm-hall'], ['#book-mode', 'book', BOOK_CHOICES, 'usm-book'], ['#self-mode', 'self', SELF_CHOICES, 'usm-self'], ['#clock-mode', 'clock', CLOCK_CHOICES, 'usm-clock'], ['#layout-mode', 'layout', LAYOUT_CHOICES, 'usm-layout']]) {
+for (const [id, key, choices, storage] of [['#eye-mode', 'eye', EYE_CHOICES, 'usm-eye'], ['#hud-mode', 'hud', HUD_CHOICES, 'usm-hud'], ['#aperture-mode', 'aperture', APERTURE_CHOICES, 'usm-aperture'], ['#w8-mode', 'w8', W8_CHOICES, 'usm-w8'], ['#screens-mode', 'screens', TWO_SCREENS_CHOICES, 'usm-screens'], ['#reading-mode', 'reading', READING_CHOICES, 'usm-reading'], ['#dream-mode', 'dream', DREAM_CHOICES, 'usm-dream'], ['#hall-mode', 'hall', HALL_CHOICES, 'usm-hall'], ['#book-mode', 'book', BOOK_CHOICES, 'usm-book'], ['#self-mode', 'self', SELF_CHOICES, 'usm-self'], ['#clock-mode', 'clock', CLOCK_CHOICES, 'usm-clock'], ['#layout-mode', 'layout', LAYOUT_CHOICES, 'usm-layout'], ['#dock-mode', 'dock', DOCK_CHOICES, 'usm-dock'], ['#drawer-mode', 'drawer', DRAWER_CHOICES, 'usm-drawer']]) {
   const select = document.querySelector(id);
   for (const choice of choices) select.add(new Option(choice.label, choice.id));
   select.value = state[key];
@@ -2857,6 +2878,16 @@ for (const [id, key, choices, storage] of [['#eye-mode', 'eye', EYE_CHOICES, 'us
     layoutMode.set(state.layout);
     select.addEventListener('change', () => layoutMode.set(state.layout));
     addEventListener('hashchange', () => setTimeout(() => { select.value = state.layout; layoutMode.set(state.layout); }));
+  }
+  if (key === 'dock') {
+    // the panel manager is made further down; it reads state.dock when it is
+    select.addEventListener('change', () => panelManager?.setDockMode(state.dock));
+    addEventListener('hashchange', () => setTimeout(() => { select.value = state.dock; panelManager?.setDockMode(state.dock); }));
+  }
+  if (key === 'drawer') {
+    routeDrawer.set(state.drawer);
+    select.addEventListener('change', () => routeDrawer.set(state.drawer));
+    addEventListener('hashchange', () => setTimeout(() => { select.value = state.drawer; routeDrawer.set(state.drawer); }));
   }
   if (key === 'clock') {
     dualClock.set(state.clock);
@@ -3095,6 +3126,7 @@ panelManager = createPanelManager({
     writeHashState();
   },
 });
+panelManager.setDockMode(state.dock);
 document.addEventListener('keydown', event => {
   if (event.defaultPrevented || event.key.toLowerCase() !== 'l' || !state.uiClean) return;
   if (event.target?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
