@@ -7516,21 +7516,28 @@ and their verdicts change: that is the witness.
       the philosophy book 166, 583, 729; P14 287 is right in its setting (add the Wick-rotation remark).
       Claims CS10, T10, P9, E10; Lean `kernel_euclidean`, `kernel_not_mode`, `rest_mode`.
 - [ ] The pre-verbal claim follows the kernel: cheatsheet 224-225, the soma-field paper 1320, P18. CS19.
-- [ ] "deep narrow minima" becomes "deep minima": cheatsheet 95. CS11; Lean `Fishing.Kramers.narrower_faster`.
+- [x] "deep narrow minima" becomes "deep minima": cheatsheet 95. CS11; Lean `Fishing.Kramers.narrower_faster`.
+      (29 Nov 07:40, Copilot) Done in the cheatsheet (d13a117); CS11 re-frozen, its verdict now consistent (`make -C sherlock check`: 562 of 562).
 - [ ] Kramers' friction γ in the formula: cheatsheet 108-109, P10 263. CS12, T11.
+      (29 Nov 07:40, Copilot) The cheatsheet done (d13a117: 2πγ/(ω_A ω_B), "overdamped, friction γ"); CS12 re-frozen.
+      Left: P10 263, at P10's next version (T11).
 - [ ] WKB: the 2m in the exponent (or m = 1/2 stated), and "probability", not "amplitude": cheatsheet
       115-116, the geophysics book 212-215, conclusion-geophysics 15, kappa-geophysics 31; in the Lean,
       LimbicTunnel's `wkbAmplitude` renamed (an alias kept). CS13, G7; Lean `Fishing.WKB.action_integral`.
-- [ ] SQ ≡ λ₁ becomes λ₂, the Fiedler value: cheatsheet 171, 190. CS14; Lean `Fishing.Networks.lowest_is_zero`.
+- [x] SQ ≡ λ₁ becomes λ₂, the Fiedler value: cheatsheet 171, 190. CS14; Lean `Fishing.Networks.lowest_is_zero`.
+      (29 Nov 07:40, Copilot) Done in the cheatsheet (d13a117); CS14 re-frozen, its verdict now consistent (`make -C sherlock check`: 562 of 562).
 - [ ] Gutenberg-Richter: name the class with β = 2/3 or say b is empirical; N ∝ M^{-b} becomes 10^{-bM}; the
       premise b ∝ Δλ/T reconsidered: cheatsheet 181, 192; kappa-geophysics 21; soma-geophysics 85-131. CS15.
-- [ ] Nash ≡ Hopfield minimum "for potential games (symmetric couplings)": cheatsheet 186. CS16.
+- [x] Nash ≡ Hopfield minimum "for potential games (symmetric couplings)": cheatsheet 186. CS16.
+      (29 Nov 07:40, Copilot) Done in the cheatsheet (d13a117); CS16 re-frozen, its verdict now consistent (`make -C sherlock check`: 562 of 562).
 - [ ] Calabi-Yau: G₂ (open), and flat in the Lean; ω² = k/m "modelled" (physlib), not "derived": cheatsheet
       148-149, 159; conclusion-formal-mathematics 35; conclusion-physics 15; kappa-physics 37; P21 231, 295,
       359; P22 120, 291. CS17.
-- [ ] High β: "the same wells hold longer", not "deeper wells": cheatsheet 212. CS18; Lean
+- [x] High β: "the same wells hold longer", not "deeper wells": cheatsheet 212. CS18; Lean
       `Fishing.Clinical.dwell_grows_with_beta`.
-- [ ] The linearised Einstein limit is assumed (an axiom), not recovered: cheatsheet 144-145. CS21.
+      (29 Nov 07:40, Copilot) Done in the cheatsheet (d13a117); CS18 re-frozen, its verdict now consistent (`make -C sherlock check`: 562 of 562).
+- [x] The linearised Einstein limit is assumed (an axiom), not recovered: cheatsheet 144-145. CS21.
+      (29 Nov 07:40, Copilot) Done in the cheatsheet (d13a117); CS21 re-frozen, its verdict now consistent (`make -C sherlock check`: 562 of 562).
 - [ ] Ω_Λ = 7/11 as zeroth order; "95.5%" is 1 - 1/22, a shortfall (closure makes it curvature, > 23σ); 15/22
       pre-registered or not (desk: the fractions): cheatsheet 15, 20; P21 144, 360; P22 466; the philosophy
       book 208, 899; the physics book 160, 214. CS3; rows COSMO-1, 2, 3.
