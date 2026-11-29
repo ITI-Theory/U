@@ -174,11 +174,12 @@ def browse() -> int:
     import yaml
     import chats
     items = []
+    status = {k: v["status"] for k, v in chats.issues().items()}
     for a in chats.all_affs():
         aff = yaml.safe_load(a.read_text(encoding="utf-8")) or {}
         for t in aff.get("threads") or []:
             d = t.get("disposition", "untriaged")
-            if d not in ("untriaged", "queued"):
+            if d not in ("untriaged", "queued") or chats.followed(t, status):
                 continue
             own = set(t.get("concepts") or [])
             cs = own | set(aff.get("concepts") or [])
@@ -267,8 +268,9 @@ CARD = re.compile(r"^- \[[ x]\] (.*?)\s*<!-- (\S+) (\S+) -->\s*$")
 
 
 def _column(t: dict, status: dict) -> str:
+    import chats
     d, ref = t.get("disposition", "untriaged"), str(t.get("ref", ""))
-    if d in ("implemented", "discarded"):
+    if d in ("implemented", "discarded") or chats.followed(t, status):
         return "Done"
     if d == "parked":
         return "Paused"

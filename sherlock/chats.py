@@ -298,6 +298,16 @@ def issues() -> dict[str, dict]:
     return found
 
 
+def followed(t: dict, status: dict[str, str]) -> list[str]:
+    """A thread queued to issues that have all closed is implemented by them (ISS-141: a thread's state from a witness
+    in the model, not routed by hand). The issues it followed to their close, or [] (not queued, or one still open).
+    status: issue id -> its ISSUES.md status. A route by hand (implemented, discarded, parked) still overrides it."""
+    if t.get("disposition") != "queued":
+        return []
+    ids = re.findall(r"ISS-\d+", str(t.get("ref", "") or ""))
+    return ids if ids and all(str(status.get(i, "")).startswith("CLOSED") for i in ids) else []
+
+
 def witness_holds(ref: str) -> bool:
     """A ref is a witness if some part of it exists: an issue, a commit or tag, a path in a repo."""
     import subprocess
@@ -361,9 +371,7 @@ def triage() -> int:
         disp, ref = t.get("disposition", "untriaged"), str(t.get("ref", ""))
         if disp in ("implemented", "queued") and not witness_holds(ref):
             errors.append(f"{where}: error: {t['id']}: {disp}, but the witness does not hold: {ref!r}")
-        for iid in re.findall(r"ISS-\d+", ref):
-            if disp == "queued" and iid in known and known[iid]["status"] == "CLOSED":
-                warnings.append(f"{where}: warning: {t['id']}: queued on {iid}, which is CLOSED: implemented now?")
+        # A thread queued to issues that have all closed is implemented by them (followed): nothing to route.
         if disp != "untriaged":
             continue
         best = sorted(((cos(t["vec"], v), iid) for iid, v in ivec.items()), reverse=True)[:2]
@@ -560,6 +568,7 @@ def chronicle() -> int:
     thread is its affidavit's topic, its date, its prompts and its disposition."""
     import yaml
     months: dict[str, list] = {}
+    status = {k: v["status"] for k, v in issues().items()}
     private = ops = dupes = 0
     held: list[str] = []
     # The chats, and Phase Dot's conversations (Me/chats/affidavits/phase-dot: the origin, April-May 2026).
@@ -587,7 +596,7 @@ def chronicle() -> int:
                 dupes += 1
                 continue
             ps = th.get("prompts") or []
-            d = th.get("disposition", "untriaged")
+            d = "implemented" if followed(th, status) else th.get("disposition", "untriaged")
             ref = ""
             if isinstance(d, dict):
                 d, ref = next(iter(d.items()))
@@ -666,8 +675,9 @@ def claims_module(name: str, chat: dict, aff: dict, known: dict[str, dict]) -> t
     """A chat's threads as claims of the model (TTheory.Claims; ISS-126, the native form): each thread's route is a
     statement Lean decides against the issues model (bld/sherlock/lean/Issues.lean) or, for a commit, a tag or a
     path, against what git says (the refs table, data). Covered: implemented (its ref holds), queued to a live issue,
-    parked or discarded with its reason. Open: untriaged. Refuted: a ref that does not hold, or a thread queued to
-    an issue that is no longer live (route it again)."""
+    queued to issues that have all closed (implemented by them: the issue's status is the witness), parked or
+    discarded with its reason. Open: untriaged. Refuted: a ref that does not hold, or a thread queued to an issue
+    that is parked or on hold (route it again)."""
     stamp = stamp_of(chat["file"])
     L = [f"/-! `{chat['file']}` and its affidavit. -/", "", f"namespace ChatClaims.{name}", "", "open TTheory", ""]
     refs, body, counts = {}, [], {"covered": 0, "open": 0, "broken": 0}
@@ -685,7 +695,12 @@ def claims_module(name: str, chat: dict, aff: dict, known: dict[str, dict]) -> t
             body += head + ["  statement := True", "", f"instance : Witness {c} := .of trivial", ""]
             counts["covered"] += 1
             continue
-        if d == "queued" and iss:
+        if d == "queued" and iss and all(known[f"ISS-{m:03d}"]["status"].startswith("CLOSED") for m in iss):
+            # Followed to its close: implemented by its issue (followed()), witnessed by the issue's own status.
+            n, ok = iss[0], True
+            stmt = f"Issues.iss{n:03d}.status = .closed"
+            head[2] = f"  text := {s(t.get('topic', '') + ' (queued: ' + ref + '; implemented: the issue closed)')}"
+        elif d == "queued" and iss:
             n = iss[0]
             ok = known[f"ISS-{n:03d}"]["status"] in LIVE
             stmt = f"Issues.iss{n:03d}.live = true"

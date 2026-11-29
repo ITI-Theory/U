@@ -9079,7 +9079,13 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       Displeasure`) and through inheritance by instance search alone (`[BiologyMt]`, via BaseKB). Whole-build
       cost from scratch: about 2 h (vocabulary and parts) plus 3.5 h (microtheories). Next: P1's Cyc anchors
       against native OpenCyc (TTheory.P1.Cyc), and disjointWith across microtheories.
-- [ ] The chats' threads: a thread's state (implemented, queued) from a witness in the model, not routed by hand.
+- [x] The chats' threads: a thread's state (implemented, queued) from a witness in the model, not routed by hand.
+      (29 Nov 04:45, Copilot) `chats.followed()`: a thread queued to issues that have all closed is implemented by
+      them, its witness the issue's own status in the issues model (`Issues.iss128.status = .closed`, by decide), not
+      a route. Read the same way everywhere: the chats' claims (ChatCoverage: 428 kernel-verified, the thread queued
+      to ISS-128 no longer refuted), the board (Done), `usc.py browse` (no longer open), the chronicle (implemented),
+      and triage (no longer asks "implemented now?"). A route by hand still overrides it. Untriaged threads still need
+      the author or the agent: their witness is a judgement, not a fact the model holds.
 - [ ] (author, 27 Nov: "in the chats there was talk of external data sets to compare against etc. for the FMHN ...
       so the idea would be that discussion has the lean for that, and is then available somewhere else") A dataset
       comparison is written once in Lean, in its own module, where the chat discussed it (the module names the chat
