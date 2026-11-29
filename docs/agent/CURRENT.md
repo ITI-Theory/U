@@ -25,8 +25,8 @@ choice a best guess, an option where it can be, easy to change, reported. Beep: 
   laid out by `:UscLayout`), Linux (i3 tiles the tree; sway, Hyprland placed). ISS-143 closed. Tours: the
   practitioners' ends with `layers/starter-method.usc`; `twenty-one-questions` (the levels' hooks, ISS-124).
 - **USC (ISS-129, ISS-137, ISS-131, ISS-142).** One server, two thin clients: VS Code's Problems from
-  `sherlock/usc_lsp.py` as Neovim's. A layer's own proofs (`states:`/`proof:`/`disproof:`; `make layer-check`).
-  `make ai-use` (0 of 31 papers declare AI use; the evidence per paper), `make cover-letters` (from affidavit and
+  `sherlock/usc_lsp.py` as Neovim's. A layer's own proofs (`states:`/`proof:`/`disproof:`; `make -C sherlock layer-check`).
+  `make -C sherlock ai-use` (0 of 31 papers declare AI use; the evidence per paper), `make -C sherlock cover-letters` (from affidavit and
   model), `lib/format/counts.lua` (a count in prose from its build), the film's script (`make film-script`).
 
 **Rules that stand (author, 18-19 Oct):** music is made in Ableton Live, never outside it; the music
