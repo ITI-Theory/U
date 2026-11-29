@@ -201,7 +201,13 @@ run at a time, so run the targets one after another.
 | `python usc.py check` (`make -C sherlock usc`) | every editor's findings in seconds: tag errors, the books' citations, untriaged tags, open assumptions |
 | `python usc.py recall WORD ...` | "didn't I think about ...?": every thread, any state, best first; `--text` searches the chats' text |
 | `python usc.py browse`, `where`, `rank` | the picker's data (`:UscBrowse`), a thread's chat and line, the author's 0-3 rating |
-| `python usc.py board [STAMP]`, `board --apply` | the thoughts as a Kanban board (Me/chats/board.md); moved cards become routes |
+| `python usc.py board [STAMP] [--issues]`, `board --apply` | the thoughts as a Kanban board (Me/chats/board.md); `--issues` adds the issues by status; moved cards become routes |
+| `python usc.py cite [FILE ...]` (`make -C sherlock cite`) | a document's claims against the model, at their lines: contradicted and unbacked are errors (`bld/sherlock/cite.txt`, in the editors) |
+| `python usc.py graph [USF\|USM\|USC]` | the links model drawn, one product at a time (`bld/sherlock/thoughts-*.dot`) |
+| `python usc.py app` | USC's state for the Engine Room, counts only (`public/model/usc.json`; run by `make usm-data`) |
+| `python usc.py how` (`make -C sherlock how`) | how USC works, as Lean: `sherlock/UscHow.lean`'s steps, their order and targets proved against the Makefile |
+| `python chats.py outline FILE` | one chat's prompts and its threads' fates as JSON (`:UscChat`'s outline) |
+| `make -C sherlock chat-pages` | the chats as a reference: a page per chat, its threads and their fates (`bld/usc/chats/`) |
 
 **Tagging a line.** Put the tag on its own line, where the thing was said: in a chat (`Me/chats/Inbox`) or in
 `ISSUES.md`, the only places allowed until the builds strip tags (ISS-081):
