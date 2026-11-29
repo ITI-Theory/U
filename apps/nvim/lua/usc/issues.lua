@@ -1,0 +1,174 @@
+-- :UscIssues [VIEW] (the author, 29 Nov: "an issue outline/tree ... sorted by a sort order that is separate to the .md
+-- file ... for a task or a process, such as UAT, or this mini-wrap"): the issues as an outline beside ISSUES.md, each
+-- issue with its boxes under it, sliced by a view (docs/agent/views/NAME.md: a filter, a grouping, a sort, and a hand
+-- order of its own). ISSUES.md is never reordered. Keys in the outline:
+--   <CR> the box (or issue) in ISSUES.md    v another view    g group by    s sort by    f filter    e edit the view
+--   R read again    q close    za fold a group
+-- The slicing is sherlock/issue_views.py's (`usc.py view`): nothing is parsed here.
+local M = {}
+
+local ns = vim.api.nvim_create_namespace("usc-issues")
+local S = { name = "author", group = "", sort = "", filter = "" }
+
+local function run(args, on_done)
+  local cmd = { "python", "sherlock/usc.py", "view" }
+  vim.list_extend(cmd, args)
+  vim.system(cmd, { cwd = S.root, text = true, env = { PYTHONIOENCODING = "utf-8" } }, vim.schedule_wrap(function(res)
+    local ok, data = pcall(vim.json.decode, res.stdout or "")
+    if not ok or type(data) ~= "table" then
+      return vim.notify("USC: the view failed: " .. vim.trim(res.stderr or ""), vim.log.levels.ERROR)
+    end
+    on_done(data)
+  end))
+end
+
+local function cut(s, n) return #s > n and (s:sub(1, n - 1) .. "…") or s end
+
+--- The outline's lines, and for each the ISSUES.md line it goes to.
+function M.lines(d)
+  local L, at, kind = {}, {}, {}
+  local function add(text, line, k) L[#L + 1] = text; at[#L] = line; kind[#L] = k end
+  add(d.title, nil, "title")
+  add(("view %s · group %s · sort %s · %d boxes in %d issues"):format(d.name, d.group, d.sort, d.counts.boxes, d.counts.issues), nil, "meta")
+  add("filter: " .. table.concat(d.filter, "  |  "), nil, "meta")
+  add("<CR> go  v view  g group  s sort  f filter  e edit the view  R reload  q close  za fold", nil, "meta")
+  for _, w in ipairs(d.warnings or {}) do add("! " .. w, nil, "warn") end
+  for _, g in ipairs(d.groups) do
+    local n = 0
+    for _, r in ipairs(g.rows) do n = n + #r.boxes end
+    add("", nil, nil)
+    add(("%s (%d)"):format(g.title, n), nil, "group")
+    for _, r in ipairs(g.rows) do
+      add(("  %s %s [%s]"):format(r.iid, cut(r.title, 70), r.status), r.line, "issue")
+      for _, b in ipairs(r.boxes) do
+        add(("    [%s] %s"):format(b.done and "x" or " ", cut(b.text, 150)), b.line, b.done and "done" or b.author and "author" or "box")
+      end
+    end
+  end
+  return L, at, kind
+end
+
+local HL = { title = "Title", meta = "Comment", warn = "DiagnosticWarn", group = "Statement", issue = "Identifier",
+             done = "Comment", author = "DiagnosticInfo" }
+
+local function draw(d)
+  if not (S.out and vim.api.nvim_buf_is_valid(S.out)) then return end
+  S.data = d
+  S.name, S.group, S.sort = d.name, d.group, d.sort
+  local L, at, kind = M.lines(d)
+  S.at = at
+  vim.bo[S.out].modifiable = true
+  vim.api.nvim_buf_set_lines(S.out, 0, -1, false, L)
+  vim.bo[S.out].modifiable = false
+  vim.api.nvim_buf_clear_namespace(S.out, ns, 0, -1)
+  for i, k in pairs(kind) do
+    if HL[k] then
+      local to = k == "issue" and (L[i]:find(" ", 3) or -1) or -1
+      vim.api.nvim_buf_add_highlight(S.out, ns, HL[k], i - 1, 0, to)
+    end
+  end
+end
+
+--- Read the view again (after ISSUES.md or the view's file changed, or a new choice); on_done(data) when drawn.
+function M.refresh(on_done)
+  if not S.root then return end
+  local args = { S.name }
+  if S.group ~= "" then vim.list_extend(args, { "--group", S.group }) end
+  if S.sort ~= "" then vim.list_extend(args, { "--sort", S.sort }) end
+  if S.filter ~= "" then vim.list_extend(args, { "--filter", S.filter }) end
+  run(args, function(d) draw(d); if on_done then on_done(d) end end)
+end
+
+--- Change the view, the grouping, the sort or the filter (each optional); "" returns to the view's own.
+function M.set(opts, on_done)
+  if opts.name then S.name, S.group, S.sort, S.filter = opts.name, "", "", "" end
+  if opts.group then S.group = opts.group end
+  if opts.sort then S.sort = opts.sort end
+  if opts.filter then S.filter = opts.filter end
+  M.refresh(on_done)
+end
+
+-- The window beside the outline (the one ISSUES.md is shown in, else any other), made if there is none.
+local function other_win()
+  for _, w in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+    if w ~= S.win and vim.api.nvim_buf_get_name(vim.api.nvim_win_get_buf(w)):match("ISSUES%.md$") then return w end
+  end
+  for _, w in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+    if w ~= S.win and vim.api.nvim_win_get_config(w).relative == "" then return w end
+  end
+  vim.cmd("rightbelow vsplit")
+  local w = vim.api.nvim_get_current_win()
+  vim.api.nvim_set_current_win(S.win)
+  return w
+end
+
+function M.go()
+  local line = S.at and S.at[vim.api.nvim_win_get_cursor(S.win)[1]]
+  if not line then return end
+  local w = other_win()
+  vim.api.nvim_set_current_win(w)
+  local file = S.root .. "/ISSUES.md"
+  if vim.fs.normalize(vim.api.nvim_buf_get_name(0)) ~= vim.fs.normalize(file) then vim.cmd.edit(vim.fn.fnameescape(file)) end
+  vim.api.nvim_win_set_cursor(w, { math.min(line, vim.api.nvim_buf_line_count(0)), 0 })
+  vim.cmd("normal! zt")
+end
+
+local function pick(what, choices, current, apply)
+  vim.ui.select(choices, { prompt = what .. " (now " .. current .. ")" }, function(c) if c then apply(c) end end)
+end
+
+local function keys(buf)
+  local map = function(lhs, fn, desc) vim.keymap.set("n", lhs, fn, { buffer = buf, desc = "USC issues: " .. desc }) end
+  map("<CR>", M.go, "go to the box in ISSUES.md")
+  map("v", function() pick("View", S.data.views, S.name, function(c) M.set({ name = c }) end) end, "another view")
+  map("g", function() pick("Group by", S.data.group_choices, S.group, function(c) M.set({ group = c }) end) end, "group by")
+  map("s", function() pick("Sort by", S.data.sort_choices, S.sort, function(c) M.set({ sort = c }) end) end, "sort by")
+  map("f", function()
+    vim.ui.input({ prompt = "Filter (tokens; empty: the view's own): ", default = S.filter }, function(v)
+      if v then M.set({ filter = vim.trim(v) }) end
+    end)
+  end, "filter")
+  map("e", function()
+    local w = other_win()
+    vim.api.nvim_set_current_win(w)
+    vim.cmd.edit(vim.fn.fnameescape(S.root .. "/" .. S.data.file))
+  end, "edit the view (its order: move lines)")
+  map("R", function() M.refresh() end, "read again")
+  map("q", function() vim.api.nvim_win_close(S.win, true) end, "close")
+end
+
+function M.open(root, name)
+  if not root then return vim.notify("USC: not inside the U repository (set $USC_U)", vim.log.levels.WARN) end
+  S.root = root
+  if name and name ~= "" then S.name, S.group, S.sort, S.filter = name, "", "", "" end
+  if not (S.out and vim.api.nvim_buf_is_valid(S.out) and S.win and vim.api.nvim_win_is_valid(S.win)) then
+    vim.cmd("topleft 84vnew")
+    S.out, S.win = vim.api.nvim_get_current_buf(), vim.api.nvim_get_current_win()
+    vim.bo[S.out].buftype, vim.bo[S.out].bufhidden, vim.bo[S.out].swapfile = "nofile", "wipe", false
+    vim.bo[S.out].shiftwidth = 2
+    pcall(vim.api.nvim_buf_set_name, S.out, "usc-issues")
+    vim.wo[S.win].wrap, vim.wo[S.win].number, vim.wo[S.win].cursorline = false, false, true
+    vim.wo[S.win].foldmethod, vim.wo[S.win].foldlevel = "indent", 99
+    keys(S.out)
+    vim.api.nvim_create_autocmd("BufWritePost", {
+      group = vim.api.nvim_create_augroup("usc-issues", { clear = true }),
+      pattern = { "ISSUES.md", "*/docs/agent/views/*.md" },
+      callback = function() if S.out and vim.api.nvim_buf_is_valid(S.out) then M.refresh() end end,
+    })
+  end
+  M.refresh()
+  return S
+end
+
+--- The views there are, for completion.
+function M.names(root)
+  local out = {}
+  for name, kind in vim.fs.dir((root or S.root or "") .. "/docs/agent/views") do
+    if kind == "file" and name:match("%.md$") then out[#out + 1] = name:gsub("%.md$", "") end
+  end
+  table.sort(out)
+  return out
+end
+
+M.state = S
+return M

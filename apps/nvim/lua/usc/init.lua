@@ -408,6 +408,7 @@ M.home_keys = {
   { "ui", function() M.ideas() end, "USC: the ideas list" },
   { "ud", function() require("usc.draft").new(root()) end, "USC: a new prompt, drafted here and sent (:UscSend)" },
   { "uC", function() require("usc.chat").open(root()) end, "USC: the chat as it grows, with its outline" },
+  { "uo", function() require("usc.issues").open(root()) end, "USC: the issues' outline, by a view (author first)" },
   { "uw", function() require("usc.layout").apply("v(current*2,h(issues,term))", root()) end, "USC: the work layout" },
 }
 
@@ -421,7 +422,7 @@ function M.home()
     local model = require("usc.model")
     if not model.on then model.toggle(r) end
   end
-  vim.notify("USC home: <leader>um the model, ul its Lean, ub back, uc check, uv the Soma Machine, ui ideas, ud a draft, uC the chat, uw the work layout")
+  vim.notify("USC home: <leader>um the model, ul its Lean, ub back, uc check, uv the Soma Machine, ui ideas, ud a draft, uC the chat, uo the issues, uw the work layout")
 end
 
 function M.setup(opts)
@@ -446,6 +447,8 @@ function M.setup(opts)
   cmd("UscLayer", M.layer, {})
   cmd("UscLsp", function() M.lsp() end, {})
   cmd("UscLayout", function(a) require("usc.layout").apply(a.args, root()) end, { nargs = 1 })
+  cmd("UscIssues", function(a) require("usc.issues").open(root(), a.args) end,
+    { nargs = "?", complete = function() return require("usc.issues").names(root()) end })
   cmd("UscChat", function(a) require("usc.chat").open(root(), a.args) end, { nargs = "?", complete = "file" })
   cmd("UscDraft", function() draft.new(root()) end, {})
   cmd("UscSend", function(a) draft.send(a.args) end, { nargs = "?", complete = function() return vim.tbl_keys(draft.senders) end })

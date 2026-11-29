@@ -28,6 +28,9 @@ COMMANDS                                                        *usc-commands*
                      `current` (docs/agent/CURRENT.md), `census` (TTheory/Census.lean) or `term`;
                      any other name an empty scratch buffer. The tiles page's `app:nvim{...}` tile
                      starts Neovide with it (MOTHER's bridge), so the config must load usc.nvim.
+:UscIssues [view]    The issues as an outline beside ISSUES.md, each with its boxes, sliced by a view
+                     (|usc-views|; default `author`, what needs the author). <CR> goes to the box;
+                     v another view, g group by, s sort by, f filter, e edit the view, R read again.
 :UscChat [file]      A chat as it grows (the newest in Me/chats/Inbox by default), with its outline in a
                      split: the threads from its affidavit with what became of each, then every prompt
                      with its time; <CR> goes there. Both follow the file as HAL copilot save rewrites it.
@@ -40,7 +43,7 @@ COMMANDS                                                        *usc-commands*
                      The editor's home, as the Soma Machine's shell starts Neovim (MOTHER /shell): the
                      model's marks on, docs/agent/CURRENT.md open, and the models one key away:
                      <leader>um the model, ul a claim's Lean (uL the programme's), ub back, uc check,
-                     uv the Soma Machine, ui the ideas, ud a new draft, uC the chat, uw the work layout. Set only
+                     uv the Soma Machine, ui the ideas, ud a new draft, uC the chat, uo the issues, uw the work layout. Set only
                      by home().
 :UscModel            The Lean model beside the text (|usc-model|): toggles the marks.
 :UscLean[!]          The claim on the cursor's line, at its Lean, in a split; with ! the programme's
@@ -63,6 +66,21 @@ UscDerived, UscFrontier, UscOpen, UscRefuted, UscInconsistent) and, at the end o
 of the document's label against that state (agrees, understated, unrecorded, UNBACKED, CONTRADICTED).
 It reads `bld/usc/model.json` and `bld/usc/spans.json`, built by `make -C sherlock spans`; nothing is
 computed in the editor. Where there is no export the marks are simply absent.
+
+VIEWS OF THE ISSUES                                             *usc-views*
+
+A view is a file in docs/agent/views/NAME.md: a filter, a grouping and a sort over ISSUES.md's boxes, as a GitHub
+Projects view is, and a hand order of its own for a task or a process (UAT, a wrap-up). ISSUES.md is never
+reordered. Its front matter: >yaml
+    filter:            # alternatives; each a space-separated AND of tokens
+      - open author status:live
+    group: manual      # manual (the body's ## headings) | product | status | tag | issue
+    sort: manual       # manual (the body's order) | issue | created | open
+<
+Tokens: open, done, author, status:OPEN (or live), issue:ISS-NNN, tag:area.app, product:USM, text:"a phrase";
+`-` negates. The body: `## Group`, then `- ISS-NNN` (the issue) or `- ISS-NNN: words` (its box holding the words),
+in the order wanted; move the lines (dd, p) and save: the outline follows. Boxes the filter finds that the body
+does not place come last, "Not yet placed". In the shell: `python sherlock/usc.py view NAME` (JSON).
 
 THE STEERING WINDOW                                             *usc-draft*
 

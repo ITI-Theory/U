@@ -8387,6 +8387,16 @@ use this as a concrete use case".
      Done with only an open issue refused; reverted, git clean): a card moved to another column becomes a `route` (a move to Done needs a
      ref, to Backlog an issue: written on the card; a move without one is reported, not applied). Rearranging the file
      in Neovim (`dd`, `p`) is the triage.
+   - [x] (author, 29 Nov 17:1x: "in neovim do we have an issue/chat browser/search ... does it have an issue outline/tree
+     ... sorted by a sort order that is separate to the .md file? ... a sort order for a task or a process, such as UAT,
+     or this mini-wrap"; and, on the order: "can we [have] all 3 (and more)? some sort of ui selection ... where i slice by
+     label (his GitHub Projects' views) ... or a higher level filter") Views of the issues, done the same day: a view is
+     docs/agent/views/NAME.md (a filter, a grouping, a sort, and a hand order in its body; ISSUES.md never reordered),
+     sliced by sherlock/issue_views.py (`usc.py view`); `:UscIssues [view]` (`<leader>uo`) the outline beside ISSUES.md,
+     <CR> to the box, v view, g group, s sort, f filter, e edit the order (save: the outline follows). The first view,
+     `author`: 56 boxes in 19 issues in six groups (confirm and tick, quick decisions, in Neovim, last night's guesses,
+     reading, hands-on). Headless check apps/nvim/tests/issues_check.lua (8 ok). The parser shared with the Lean export
+     (chats.parse_issues). Next: a higher-level scope beyond U's issues (personal, astro: other sources), when wanted.
    - [x] One board per chat as well as one for all (zooming: a chat's own thoughts), and the issues' boxes on the same
      columns (ISSUES.md's statuses map: OPEN, SOMEDAY to Backlog; IN-PROGRESS to In progress; PARKED, ON-HOLD to
      Paused; CLOSED to Done). (29 Nov 04:00, Copilot) `usc.py board [STAMP] [--issues]`: a chat's own board was

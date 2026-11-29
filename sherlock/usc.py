@@ -20,6 +20,7 @@
     python sherlock/usc.py cite [FILE ...]   # a document's claims against the model, at their lines -> bld/sherlock/cite.txt
     python sherlock/usc.py app               # USC's state for the Engine Room (counts only) -> apps/.../public/model/usc.json
     python sherlock/usc.py how               # sherlock/Makefile's targets as Lean, for UscHow's account (-> bld/sherlock/lean/UscTargets.lean)
+    python sherlock/usc.py view [NAME] [--group G] [--sort S] [--filter T]  # the issues sliced for a task (docs/agent/views; issue_views.py)
     python sherlock/usc.py git               # every repo: LF everywhere (index and working copy), .gitattributes, strays
     python sherlock/usc.py new REV1 [REV2]   # what's new between two commits or tags: issues opened, closed, boxes ticked
     python sherlock/usc.py layer FILE.usc    # a guest's layer of claims, compiled to Lean against the model (layer.py, ISS-142)
@@ -987,6 +988,9 @@ def main() -> int:
         return build_run(sys.argv[2:])
     if len(sys.argv) >= 2 and sys.argv[1] == "builds":
         return builds()
+    if len(sys.argv) >= 2 and sys.argv[1] == "view":
+        import issue_views
+        return issue_views.main(sys.argv[2:])
     if len(sys.argv) >= 2 and sys.argv[1] == "how":
         return how()
     if len(sys.argv) >= 2 and sys.argv[1] == "app":

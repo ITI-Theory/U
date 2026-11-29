@@ -1,0 +1,56 @@
+-- :UscIssues' check: nvim --headless --clean -l apps/nvim/tests/issues_check.lua (from U).
+-- The author view opens as an outline; <CR> goes to the box in ISSUES.md; regrouping and a view's own order work.
+-- A scratch view (docs/agent/views/zz-check.md) is written and removed; ISSUES.md is only read.
+vim.opt.rtp:prepend(vim.fn.getcwd() .. "/apps/nvim")
+local usc = require("usc")
+usc.setup()
+local issues = require("usc.issues")
+local failed = 0
+local function ok(cond, what) print((cond and "ok   " or "FAIL ") .. what); if not cond then failed = failed + 1 end end
+local function wait_for(fn) return vim.wait(30000, fn, 100) end
+
+local root = usc.root()
+local S = issues.open(root, "author")
+ok(wait_for(function() return S.data ~= nil end), "the author view is built (usc.py view)")
+local L = vim.api.nvim_buf_get_lines(S.out, 0, -1, false)
+ok(L[1] == "What needs the author" and vim.tbl_contains(L, "") and #S.data.groups >= 6, ("%d groups, %d boxes"):format(#S.data.groups, S.data.counts.boxes))
+ok(#S.data.warnings == 0, "every placement in author.md finds its box")
+
+local row = 0
+for i, l in ipairs(L) do if row == 0 and l:match("^    %[.%] ") then row = i end end
+vim.api.nvim_set_current_win(S.win)
+vim.api.nvim_win_set_cursor(S.win, { row, 0 })
+issues.go()
+local target = S.at[row]
+local here = vim.api.nvim_get_current_buf()
+ok(vim.api.nvim_buf_get_name(here):match("ISSUES%.md$") ~= nil and vim.api.nvim_win_get_cursor(0)[1] == target
+  and vim.api.nvim_buf_get_lines(here, target - 1, target, false)[1]:match("^%s*%- %[.%]") ~= nil,
+  "<CR> on a box goes to its line in ISSUES.md (" .. target .. ")")
+
+local done = false
+issues.set({ group = "product" }, function() done = true end)
+ok(wait_for(function() return done end) and S.data.group == "product"
+  and vim.tbl_contains(vim.tbl_map(function(g) return g.title end, S.data.groups), "USM"), "regrouped by product (g)")
+
+local file = root .. "/docs/agent/views/zz-check.md"
+local function write(order)
+  vim.fn.writefile(vim.list_extend({ "---", "title: Check", "filter:", "  - open issue:ISS-081", "group: manual", "sort: manual", "---", "", "## First" }, order), file)
+end
+write({ "- ISS-081: Calibrate the stereo", "- ISS-081: Pages in, by hand" })
+done = false
+issues.set({ name = "zz-check" }, function() done = true end)
+wait_for(function() return done end)
+local first = S.data.groups[1].rows
+ok(S.data.groups[1].title == "First" and first[1].boxes[1].text:match("Calibrate") and first[2].boxes[1].text:match("Pages in"),
+  "a view's own order: Calibrate, then Pages")
+write({ "- ISS-081: Pages in, by hand", "- ISS-081: Calibrate the stereo" })
+done = false
+issues.refresh(function() done = true end)
+wait_for(function() return done end)
+first = S.data.groups[1].rows
+ok(first[1].boxes[1].text:match("Pages in") and first[2].boxes[1].text:match("Calibrate"), "lines moved in the view, the outline follows")
+ok(S.data.groups[#S.data.groups].title == "Not yet placed", "the rest of the desk: Not yet placed")
+vim.fn.delete(file)
+
+print(failed == 0 and "issues check: PASS" or ("issues check: %d FAILED"):format(failed))
+vim.cmd(failed == 0 and "qa!" or "cq!")

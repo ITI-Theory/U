@@ -206,6 +206,7 @@ run at a time, so run the targets one after another.
 | `python usc.py graph [USF\|USM\|USC]` | the links model drawn, one product at a time (`bld/sherlock/thoughts-*.dot`) |
 | `python usc.py app` | USC's state for the Engine Room, counts only (`public/model/usc.json`; run by `make -C sherlock usm-data`) |
 | `python usc.py how` (`make -C sherlock how`) | how USC works, as Lean: `sherlock/UscHow.lean`'s steps, their order and targets proved against the Makefile |
+| `python usc.py view [NAME] [--group G] [--sort S] [--filter T]` | the issues sliced by a view (`docs/agent/views/NAME.md`), JSON for `:UscIssues`; `--list` lists the views |
 | `python chats.py outline FILE` | one chat's prompts and its threads' fates as JSON (`:UscChat`'s outline) |
 | `make -C sherlock chat-pages` | the chats as a reference: a page per chat, its threads and their fates (`bld/usc/chats/`) |
 
