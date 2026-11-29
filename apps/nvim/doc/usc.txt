@@ -28,6 +28,9 @@ COMMANDS                                                        *usc-commands*
                      `current` (docs/agent/CURRENT.md), `census` (TTheory/Census.lean) or `term`;
                      any other name an empty scratch buffer. The tiles page's `app:nvim{...}` tile
                      starts Neovide with it (MOTHER's bridge), so the config must load usc.nvim.
+:UscChat [file]      A chat as it grows (the newest in Me/chats/Inbox by default), with its outline in a
+                     split: the threads from its affidavit with what became of each, then every prompt
+                     with its time; <CR> goes there. Both follow the file as HAL copilot save rewrites it.
 :UscDraft            A new prompt for the coding agent, composed here (|usc-draft|): a dated file in
                      Me/chats/drafts (or $USC_DRAFTS), spelling on in en_GB.
 :UscSend [to]        Send this draft's prompt (the text below its front matter, tags and all) to the
@@ -37,7 +40,7 @@ COMMANDS                                                        *usc-commands*
                      The editor's home, as the Soma Machine's shell starts Neovim (MOTHER /shell): the
                      model's marks on, docs/agent/CURRENT.md open, and the models one key away:
                      <leader>um the model, ul a claim's Lean (uL the programme's), ub back, uc check,
-                     uv the Soma Machine, ui the ideas, ud a new draft, uw the work layout. Set only
+                     uv the Soma Machine, ui the ideas, ud a new draft, uC the chat, uw the work layout. Set only
                      by home().
 :UscModel            The Lean model beside the text (|usc-model|): toggles the marks.
 :UscLean[!]          The claim on the cursor's line, at its Lean, in a split; with ! the programme's

@@ -7473,8 +7473,14 @@ Code and Neovim plugins (18 Nov).
       require('usc').home()"`: usc.nvim loaded whatever the user's config, the model's marks on, docs/agent/CURRENT.md
       open, and `<leader>u` keys for the model, a claim's Lean and back, the check, the Soma Machine view, the ideas and
       the work layout (`:UscLayout`), set only there. Check: apps/nvim/tests/home_check.lua (10 ok).
-- [ ] (from the description: the 20 Nov chat) MOTHER's chat in Neovim with a live outline: the chat as a buffer,
+- [x] (from the description: the 20 Nov chat) MOTHER's chat in Neovim with a live outline: the chat as a buffer,
       its threads outlined as it grows (`chats.py`'s model), tagging (`:UscIdea`) and recall (`:UscRecall`) at chat time.
+      (29 Nov 06:00, Copilot) `:UscChat [FILE]` (`<leader>uC` at home; apps/nvim/lua/usc/chat.lua): the newest chat
+      (or FILE) as a buffer, its outline in a split from `chats.py outline` (its affidavit's threads with their fate,
+      the closed-issue rule applied, then every prompt with its time); <CR> goes there. Both follow the file as HAL
+      copilot save rewrites it (a watch on the folder; the chat keeps to its end if the cursor was there). :UscIdea and
+      :UscRecall work in it as anywhere; :UscDraft and :UscSend (ISS-136) write and send the next prompt. Headless check:
+      apps/nvim/tests/chat_check.lua (a made-up chat: built, <CR>, a prompt saved later reaches both).
 - [x] (27 Nov) The chats' threads queued here: 20261120_140700 sm-as-dev-env, mother-neovim and
       plugin-strategy; 20261118_215825 vscode-plugin.
 

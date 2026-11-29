@@ -23,6 +23,7 @@ chats are queried in Lean (Chat/Query.lean) instead of grepped.
                                                 # with --grep or --by, searched and printed instead
     python sherlock/chats.py tag                # a {{usc:...}} tag in the original for every routed thread
     python sherlock/chats.py chronicle          # The Evolution's data, month by month -> bld/sherlock/chronicle.json
+    python sherlock/chats.py outline FILE       # one chat's outline for the editors: its prompts and its threads' fates (JSON)
     python sherlock/chats.py claims [FILE ...]  # each thread as a claim Lean decides (ISS-126, the native form)
                                                 # -> bld/sherlock/lean/ChatClaims.lean; read: sherlock/ChatCoverage.lean
 
@@ -750,6 +751,28 @@ def claims_lean(files: list[str]) -> int:
     return 0
 
 
+def outline(path: Path) -> dict:
+    """One chat's outline (ISS-129, MOTHER's chat in Neovim): its prompts (number, time, line, the first words) and,
+    when it has an affidavit, its threads with what became of each (followed() applied) and the line of their first
+    prompt. For usc.nvim's :UscChat, rebuilt as the chat grows; the affidavit is read, never written."""
+    chat = parse(path)
+    by_index = {p["index"]: p for p in chat["prompts"]}
+    threads = []
+    aff = aff_for(path)
+    if aff.exists():
+        status = {k: v["status"] for k, v in issues().items()}
+        for t in (yaml.safe_load(aff.read_text(encoding="utf-8")) or {}).get("threads") or []:
+            ps = t.get("prompts") or []
+            d = "implemented" if followed(t, status) else str(t.get("disposition", "untriaged"))
+            threads.append({"id": t.get("id", ""), "topic": " ".join(str(t.get("topic", "")).split()), "disposition": d,
+                            "ref": str(t.get("ref", "") or ""), "prompts": [ps[0], ps[-1]] if ps else [],
+                            "line": by_index.get(ps[0], {}).get("line", 0) if ps else 0})
+    return {"file": chat["file"], "title": chat["title"], "date": chat["date"], "affidavit": aff.exists(),
+            "prompts": [{"index": p["index"], "time": p["time"], "line": p["line"], "text": p["text"][:120]}
+                        for p in chat["prompts"]],
+            "threads": threads}
+
+
 def chat_files(given: list[str]) -> list[Path]:
     return [Path(f).resolve() for f in given] if given else sorted(INBOX.glob("*.md")) + sorted(PHASEDOT.glob("*.md"))
 
@@ -758,7 +781,7 @@ def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("command", choices=["parse", "lean", "todo", "route", "triage", "issues", "ideas", "tag", "chronicle",
-                                       "claims"])
+                                       "claims", "outline"])
     ap.add_argument("files", nargs="*")
     ap.add_argument("--by", default="", help="ideas: group the search by kind, product or date")
     ap.add_argument("--grep", default="", help="ideas: only threads whose topic or id contains this")
@@ -775,6 +798,12 @@ def main() -> int:
         return chronicle()
     if a.command == "claims":
         return claims_lean(a.files)
+    if a.command == "outline":
+        if len(a.files) != 1:
+            print("usage: chats.py outline FILE")
+            return 1
+        print(json.dumps(outline(Path(a.files[0]).resolve()), ensure_ascii=False))
+        return 0
     if a.command == "route":
         if len(a.files) not in (3, 4):
             print("usage: chats.py route STAMP THREAD DISPOSITION [REF]")
