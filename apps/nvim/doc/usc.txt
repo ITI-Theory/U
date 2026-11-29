@@ -81,7 +81,8 @@ reordered. Its front matter: >yaml
     group: manual      # manual (the body's ## headings) | product | status | tag | issue
     sort: manual       # manual (the body's order) | issue | created | open
 <
-Tokens: open, done, author, status:OPEN (or live), issue:ISS-NNN, tag:area.app, product:USM, text:"a phrase";
+Tokens: open, done, author, status:OPEN (or live), issue:ISS-NNN, tag:area.app, product:USM, text:"a phrase",
+word:uat (a whole word);
 `-` negates. The body: `## Group`, then `- ISS-NNN` (the issue) or `- ISS-NNN: words` (its box holding the words),
 in the order wanted; move the lines (dd, p) and save: the outline follows. Boxes the filter finds that the body
 does not place come last, "Not yet placed". In the shell: `python sherlock/usc.py view NAME` (JSON).

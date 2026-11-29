@@ -16,7 +16,8 @@ The body is read when the group or the sort is `manual`. `## Heading` starts a g
 words. Boxes the filter finds but the body does not place are listed last, under "Not yet placed".
 
 Tokens: open, done, author (a box that starts with AUTHOR or Author, or whose note does), status:OPEN (or live: OPEN
-and IN-PROGRESS), issue:ISS-NNN, tag:area.app, product:USF|USM|USC|Release, text:word or text:"a phrase"; a `-`
+and IN-PROGRESS), issue:ISS-NNN, tag:area.app, product:USF|USM|USC|Release, text:"a phrase" (anywhere in the
+box), word:uat (a whole word: not inside "equation"); a `-`
 before a token negates it. With no filter: `open status:live`.
 
     python sherlock/usc.py view [NAME] [--group G] [--sort S] [--filter "TOKENS"]   # JSON for usc.nvim's :UscIssues
@@ -86,6 +87,8 @@ def token_holds(tok: str, issue: dict, box: dict) -> bool:
         return val.upper() in (p.upper() for p in products(issue))
     if key == "text":
         return val.lower() in f"{box['note']} {box['text']}".lower()
+    if key == "word":
+        return re.search(rf"\b{re.escape(val)}\b", f"{box['note']} {box['text']}", re.I) is not None
     raise ValueError(f"unknown token {tok!r}")
 
 
