@@ -1185,6 +1185,20 @@ body.screen-poked::after { content: ''; position: fixed; inset: 0; z-index: 9999
 .eye-settings { display: contents; }
 .levels-shell .eye-hud { left: 384px; bottom: 96px; }
 .atlas-capture .eye-aperture { display: none; }
+.eye-aperture[data-look="reticle"] { background:
+  linear-gradient(rgba(94,231,255,.5), rgba(94,231,255,.5)) center / 1px 34% no-repeat,
+  linear-gradient(90deg, rgba(94,231,255,.5), rgba(94,231,255,.5)) center / 34% 1px no-repeat,
+  radial-gradient(circle at 50% 50%, transparent calc(var(--eye-open) - 1.2%), rgba(94,231,255,.7) calc(var(--eye-open) - .8%), rgba(5,7,14,.9) var(--eye-open)); }
+.eye-aperture[data-look="soft"] { background: radial-gradient(circle at 50% 50%, transparent calc(var(--eye-open) - 4%), rgba(5,7,14,.55) calc(var(--eye-open) + 14%)); }
+/* HUD BAR: the instruments in one line along the bottom (SpaceEngine, Pilot2ATC v2), above the dock */
+.eye-hud.eye-hud--bar { left: 0 !important; right: 0 !important; top: auto !important; bottom: 0 !important; width: auto !important; height: auto !important; min-height: 0 !important; min-width: 0 !important;
+  display: flex; gap: 22px; align-items: center; padding: 5px 14px; border-left: 0; border-right: 0; transform: none !important; }
+.eye-hud.eye-hud--bar > .wm-titlebar { display: none; }
+body:has(.eye-hud--bar:not([hidden])) :is(.wm-dock, .wm-clean-hint) { bottom: 40px; }
+body:has(.eye-hud--bar:not([hidden])) .field-note { bottom: 66px; }
+.eye-hud.eye-hud--bar dl { display: flex; gap: 18px; }
+.eye-hud.eye-hud--bar dl + dl:not([hidden]) { margin: 0; padding: 0 0 0 18px; border-top: 0; border-left: 1px solid rgba(94,231,255,.25); }
+.eye-hud.eye-hud--bar dl > div { display: flex; gap: 6px; white-space: nowrap; }
 
 /* W8 (w8.js, ISS-127): the mechanisms' couplings as a grid in the BRECVEMA inspector. */
 .w8-grid { margin: 4px 0 8px; overflow-x: auto; }

@@ -28,7 +28,7 @@ let elevatorVeil = null;
 import { createGallery } from './gallery.js';
 import { createScribe } from './scribe.js';
 import { createQuestionTours, READING_CHOICES, setReading } from './questions.js';
-import { createEye, EYE_CHOICES, HUD_CHOICES, loadChoice } from './eye.js';
+import { createEye, EYE_CHOICES, HUD_CHOICES, APERTURE_CHOICES, loadChoice } from './eye.js';
 import { W8_CHOICES, loadCore, renderGrid, createChords } from './w8.js';
 import { TWO_SCREENS_CHOICES, createTwoScreens } from './two-screens.js';
 import { DREAM_CHOICES, createDream } from './dream.js';
@@ -1336,6 +1336,7 @@ function readHashState() {
     glass: params.get('glass'),
     art: params.get('art'),
     eye: params.get('eye'),
+    aperture: params.get('aperture'),
     hud: params.get('hud'),
     w8: params.get('w8'),
     screens: params.get('screens'),
@@ -1372,6 +1373,7 @@ const state = {
   // The eye and the HUD's instruments (eye.js, ISS-127): settings, saved, and in the hash when not the default.
   eye: loadChoice('usm-eye', EYE_CHOICES, 'human'),
   hud: loadChoice('usm-hud', HUD_CHOICES, 'scale'),
+  aperture: loadChoice('usm-aperture', APERTURE_CHOICES, 'round'),
   // W8, the mechanisms' couplings (w8.js, ISS-127): GRID, CHORDS, both or off; a setting, like the eye.
   w8: loadChoice('usm-w8', W8_CHOICES, 'grid'),
   // One state, two screens (two-screens.js, ISS-127): the level read in physics' words and the mind's, side by side.
@@ -1816,6 +1818,7 @@ function applyHashState({ render = true } = {}) {
     state.reader = hashState.reader;
   }
   if (EYE_CHOICES.some(choice => choice.id === hashState.eye)) state.eye = hashState.eye;
+  if (APERTURE_CHOICES.some(choice => choice.id === hashState.aperture)) state.aperture = hashState.aperture;
   if (HUD_CHOICES.some(choice => choice.id === hashState.hud)) state.hud = hashState.hud;
   if (W8_CHOICES.some(choice => choice.id === hashState.w8)) state.w8 = hashState.w8;
   if (TWO_SCREENS_CHOICES.some(choice => choice.id === hashState.screens)) state.screens = hashState.screens;
@@ -2496,6 +2499,7 @@ function hashForState() {
   params.set('reader', state.reader);
   if (state.eye !== 'human') params.set('eye', state.eye);
   if (state.hud !== 'scale') params.set('hud', state.hud);
+  if (state.aperture !== 'round') params.set('aperture', state.aperture);
   if (state.w8 !== 'grid') params.set('w8', state.w8);
   if (state.screens !== 'one') params.set('screens', state.screens);
   if (state.reading !== 'undecided') params.set('reading', state.reading);
@@ -2833,7 +2837,7 @@ displayPreset.addEventListener('change', () => {
   persistDisplaySections();
   updateScaleReadout();
 });
-for (const [id, key, choices, storage] of [['#eye-mode', 'eye', EYE_CHOICES, 'usm-eye'], ['#hud-mode', 'hud', HUD_CHOICES, 'usm-hud'], ['#w8-mode', 'w8', W8_CHOICES, 'usm-w8'], ['#screens-mode', 'screens', TWO_SCREENS_CHOICES, 'usm-screens'], ['#reading-mode', 'reading', READING_CHOICES, 'usm-reading'], ['#dream-mode', 'dream', DREAM_CHOICES, 'usm-dream'], ['#hall-mode', 'hall', HALL_CHOICES, 'usm-hall'], ['#book-mode', 'book', BOOK_CHOICES, 'usm-book'], ['#self-mode', 'self', SELF_CHOICES, 'usm-self'], ['#clock-mode', 'clock', CLOCK_CHOICES, 'usm-clock'], ['#layout-mode', 'layout', LAYOUT_CHOICES, 'usm-layout']]) {
+for (const [id, key, choices, storage] of [['#eye-mode', 'eye', EYE_CHOICES, 'usm-eye'], ['#hud-mode', 'hud', HUD_CHOICES, 'usm-hud'], ['#aperture-mode', 'aperture', APERTURE_CHOICES, 'usm-aperture'], ['#w8-mode', 'w8', W8_CHOICES, 'usm-w8'], ['#screens-mode', 'screens', TWO_SCREENS_CHOICES, 'usm-screens'], ['#reading-mode', 'reading', READING_CHOICES, 'usm-reading'], ['#dream-mode', 'dream', DREAM_CHOICES, 'usm-dream'], ['#hall-mode', 'hall', HALL_CHOICES, 'usm-hall'], ['#book-mode', 'book', BOOK_CHOICES, 'usm-book'], ['#self-mode', 'self', SELF_CHOICES, 'usm-self'], ['#clock-mode', 'clock', CLOCK_CHOICES, 'usm-clock'], ['#layout-mode', 'layout', LAYOUT_CHOICES, 'usm-layout']]) {
   const select = document.querySelector(id);
   for (const choice of choices) select.add(new Option(choice.label, choice.id));
   select.value = state[key];

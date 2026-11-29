@@ -29,8 +29,19 @@ export const HUD_CHOICES = [
   { id: 'scale', label: 'SCALE' },
   { id: 'flight', label: 'FLIGHT' },
   { id: 'both', label: 'SCALE + FLIGHT' },
+  // BAR (ISS-127, "the bottom bar of SpaceEngine and Pilot2ATC v2"): every instrument in one line along the bottom
+  { id: 'bar', label: 'BAR (ALONG THE BOTTOM)' },
   { id: 'off', label: 'OFF' },
 ];
+
+// The aperture's look (ISS-127, "the eye's narrowest field and the aperture's look"): ROUND, the vignette as before;
+// RETICLE, an instrument's ring and cross-hairs; SOFT, a wider narrowest field and a faint edge. Display only.
+export const APERTURE_CHOICES = [
+  { id: 'round', label: 'ROUND (40% AT THE NARROWEST)' },
+  { id: 'reticle', label: 'RETICLE (RING AND CROSS-HAIRS)' },
+  { id: 'soft', label: 'SOFT (60%, A FAINT EDGE)' },
+];
+const NARROWEST_BY_APERTURE = { round: 0.4, reticle: 0.4, soft: 0.6 };
 
 // How narrow the view gets at the start of a one-level zoom (a fraction of the native field).
 const NARROWEST = 0.4;
@@ -105,7 +116,9 @@ export function createEye({ camera, getState, level, badge, feel = () => 'calm' 
     // the feeling's factor, eased so a change of feeling is felt, not cut
     const target = s.eye === 'feeling' ? (FOV_BY_FEEL[feel()] ?? 1) : 1;
     feelFactor += (target - feelFactor) * 0.06;
-    const fov = nativeFov * (1 - (1 - NARROWEST) * p) * feelFactor;
+    const narrowest = NARROWEST_BY_APERTURE[s.aperture] ?? NARROWEST;
+    aperture.dataset.look = s.aperture ?? 'round';
+    const fov = nativeFov * (1 - (1 - narrowest) * p) * feelFactor;
     if (Math.abs(camera.fov - fov) > 1e-4) {
       camera.fov = fov;
       camera.updateProjectionMatrix();
@@ -127,6 +140,7 @@ export function createEye({ camera, getState, level, badge, feel = () => 'calm' 
     // The setting shows or hides the panel when it changes; its close button may hide it meanwhile.
     if (s.hud !== lastHud) {
       panel.hidden = s.hud === 'off';
+      panel.classList.toggle('eye-hud--bar', s.hud === 'bar');
       lastHud = s.hud;
       lastText = '';
     }
@@ -147,8 +161,8 @@ export function createEye({ camera, getState, level, badge, feel = () => 'calm' 
     const heading = (360 - deg(euler.y) + 360) % 360;
     const flightText = row('HDG', `${String(heading).padStart(3, '0')}°`) + row('PITCH', `${deg(euler.x)}°`)
       + row('ROLL', `${deg(euler.z)}°`) + row('FOV', `${camera.fov.toFixed(1)}°`);
-    const showScale = s.hud === 'scale' || s.hud === 'both';
-    const showFlight = s.hud === 'flight' || s.hud === 'both';
+    const showScale = s.hud === 'scale' || s.hud === 'both' || s.hud === 'bar';
+    const showFlight = s.hud === 'flight' || s.hud === 'both' || s.hud === 'bar';
     const text = `${s.hud}|${scaleText}|${flightText}`;
     if (text === lastText) return;
     lastText = text;

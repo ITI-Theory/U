@@ -7261,6 +7261,10 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       other blocks (the left rail, the bottom bar of SpaceEngine and Pilot2ATC v2, the route drawer); each
       first an option in the USM model (sherlock/Usm), with the theorem that a display option never changes
       what the levels show.
+      (29 Nov 04:xx, Copilot; best guesses, easy to change) Two done: APERTURE (`#aperture=`: ROUND as before, RETICLE an
+      instrument's ring and cross-hairs, SOFT a 60% narrowest field and a faint edge) and HUD ▸ BAR (`#hud=bar`: every
+      instrument in one line along the bottom, the dock and the hints lifted above it); both settings, so in the USM
+      model's settings (UsmData) under its display theorem. check:settings. Left: the left rail and the route drawer.
 - [x] The dual clock (21 Nov): the level's true period beside a visual tempo an eye can follow, one
       waveform shape per level, the live trace in the HUD.
       (29 Nov 03:xx, Copilot; best guesses, easy to change: the mapping, the shapes, off by default) SETTINGS ▸ CLOCK
