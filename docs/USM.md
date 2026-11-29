@@ -1,0 +1,37 @@
+# USM: the Soma Machine, how to use it and what it shows
+
+USM, the Universal Soma Machine, is [T]-Theory made visible: one field from the whole person to the cosmos, each
+level with what the model holds about it. This page says how to open it, what you see, and where each part is
+described; the details live in the app's [README](../apps/instrument/visuals/soma-field-operator/README.md).
+
+## Open it
+
+- In a browser: [t-theory.org](https://www.t-theory.org) (reads: the tours, the model, the levels).
+- From the repository: `cd apps/instrument/visuals/soma-field-operator && npm run start` (an install works: the
+  bridge, the tiles on your desktop, the layers you write). Installable as an app from the browser (a PWA).
+
+## What you see
+
+| Where | What it shows | Described in |
+|---|---|---|
+| The levels (the elevator, the [T]-Elevator) | 21 levels from the quantum foam to the observable universe; at each, 4D (the physical row), 8D (the field), 11D (the mind), each row with its claim | README: Runtime contract, Splash-page layers |
+| The explorer's stops | the whole person: the body, the brain, thought, the dyad, the score | README: Atriums |
+| The tours | guided flights, each step a view and a sentence with its evidence label; the practitioners' tour ends where you add your own | [docs/TOUR-LANGUAGE.md](TOUR-LANGUAGE.md) |
+| SETTINGS | every option with its screen reference in the address (`#reading=`, `#thinkers=`, `#book=`, `#dream=`, `#self=`, `#layout=`); the USF MODEL (the catalogue as a branch, or the paper's order) | README: The philosophy settings, LAYOUT |
+| The hall of philosophers | a door per thinker, as bright as the model reads them; the layers guests have written | README: The philosophy settings |
+| The screens and tiles | several windows, a tablet through the relay, the layout as a tree (`tiles.html`), real windows on Windows and Linux | README: Tiles |
+| The Engine Room | the relay, the bridge, MOTHER and H-AL | README: MOTHER / H-AL terminal |
+
+## How it is kept true
+
+- **The visualisation contract** (`TTheory/Contract.lean`): every core concept of the theory has a declared view,
+  checked in Lean against what the app has (`make -C sherlock contract`).
+- **The app audit** (`make -C sherlock app-audit`, ISS-127): every level at 4D, 8D and 11D captured; what the page
+  says and what the screen shows (OCR, and measured contrast) checked in Lean: nothing from a higher row leaks into
+  a lower one, and each row's claim is on screen.
+- **The checks** (`npm run check:*` in the app): settings, mobile, tiles, the window manager, the rooms, and more.
+
+The Soma Machine is a research and teaching instrument. Its body and mind views are models and illustrations,
+**not medical advice**.
+
+The other two products: [USF](USF.md), the theory it shows; [USC](SHERLOCK.md), the compiler that checks both.

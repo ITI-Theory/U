@@ -7852,8 +7852,11 @@ ISS-130) is written up where each part belongs, with its numbers taken from the 
       `[349]{.count of="bld/…/x.json" at="chats.#"}` keeps the prose's number when the build agrees, sets the build's and
       says so when not (`counts-strict: true` stops the build), names the file when it is not built; docs/BUILD.md;
       `make -C sherlock counts-check` (a fixture). SH1's next version puts K15's sizes in such spans.
-- [ ] (queued from 20261121_171224 document-triad) Document all three layers, not only USC: USF (the theory's
+- [x] (queued from 20261121_171224 document-triad) Document all three layers, not only USC: USF (the theory's
       own guide), USM (how to use the app and what it shows), USC (docs/SHERLOCK.md, done).
+      (29 Nov 02:xx, Copilot) docs/USF.md (where each part is, how to read a claim: label, computed state, repairs as
+      options, the undecided reading, the equation match) and docs/USM.md (how to open it, what each part shows, how it
+      is kept true: the contract, the app audit, the checks); both point, not copy; linked from README's table.
 
 ## ISS-132: EPIC: the big bang: three products, one package (USF, USM, USC) — IN-PROGRESS
 {{Tags area.release, area.app, area.sherlock}}

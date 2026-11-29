@@ -13,8 +13,8 @@ across many domains, with every claim labelled by its evidence (a proof checks a
 
 | | What it is | Where |
 |:--|:--|:--|
-| **USF**, the theory | the papers and books | `paper/`, `books/`, `Part2/`; DOIs in [`Dist/PAPERS.yaml`](https://github.com/ITI-Theory/Dist/blob/main/PAPERS.yaml) |
-| **USM**, the Soma Machine | the theory made visible, from the whole person to the cosmos | [t-theory.org](https://www.t-theory.org); `apps/` |
+| **USF**, the theory | the papers and books | `paper/`, `books/`, `Part2/`; DOIs in [`Dist/PAPERS.yaml`](https://github.com/ITI-Theory/Dist/blob/main/PAPERS.yaml); the guide: [docs/USF.md](docs/USF.md) |
+| **USM**, the Soma Machine | the theory made visible, from the whole person to the cosmos | [t-theory.org](https://www.t-theory.org); `apps/`; the guide: [docs/USM.md](docs/USM.md) |
 | **USC**, the Universal Semantic Compiler | Sherlock and its tools: what documents claim, checked in Lean | `sherlock/`, [docs/SHERLOCK.md](docs/SHERLOCK.md); `apps/vscode` ([T]-Theory Explorer), `apps/nvim` (usc.nvim) |
 
 **Where to start reading:** *[T]-Theory: Background* (Book 0, what to know first; draft), *[T]-Theory: A
