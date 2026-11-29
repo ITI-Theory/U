@@ -41,6 +41,7 @@ import { createTimeAxis } from './time-axis.js';
 import { createDimensionDynamics } from './dynamics.js';
 import { createPanelManager, DOCK_CHOICES } from './panels.js';
 import { DRAWER_CHOICES, createRouteDrawer } from './route-drawer.js';
+import { HEART_CHOICES, createHeartbeatPoke } from './heartbeat-poke.js';
 import { createScreens, createEngineRoom, createMaintenanceDeck, screenRole, LINKED_KEYS } from './screens.js';
 import { createExplorer, LEVEL_STOPS, STOPS as VOYAGE_STOPS } from './explorer.js';
 import { createElevator } from './elevator.js';
@@ -734,6 +735,8 @@ brecvemaLayer.visible = false;
 const w8Grid = document.querySelector('#w8-grid');
 const twoScreens = createTwoScreens();
 const dualClock = createDualClock();
+// The heart as a poke at the human scale (heartbeat-poke.js, ISS-127): made once POKE is defined, below.
+let heartbeat = null;
 // The route drawer (route-drawer.js, ISS-127): the path as a flight plan; a waypoint goes there as the path's buttons do.
 const routeDrawer = createRouteDrawer({
   zoom: () => activeZoom(),
@@ -1359,6 +1362,7 @@ function readHashState() {
     layout: params.get('layout'),
     dock: params.get('dock'),
     drawer: params.get('drawer'),
+    heart: params.get('heart'),
   };
 }
 
@@ -1407,6 +1411,8 @@ const state = {
   dock: loadChoice('usm-dock', DOCK_CHOICES, 'bottom'),
   // The route drawer (route-drawer.js, ISS-127): off, or the path as a flight plan on the right edge.
   drawer: loadChoice('usm-drawer', DRAWER_CHOICES, 'off'),
+  // The heart (heartbeat-poke.js, ISS-127): off, or a poke each heartbeat at the levels where a person is.
+  heart: loadChoice('usm-heart', HEART_CHOICES, 'off'),
   developerSources: false,
   libraryOpen: false,
   viewMode: '3d',
@@ -1846,6 +1852,7 @@ function applyHashState({ render = true } = {}) {
   if (LAYOUT_CHOICES.some(choice => choice.id === hashState.layout)) state.layout = hashState.layout;
   if (DOCK_CHOICES.some(choice => choice.id === hashState.dock)) state.dock = hashState.dock;
   if (DRAWER_CHOICES.some(choice => choice.id === hashState.drawer)) state.drawer = hashState.drawer;
+  if (HEART_CHOICES.some(choice => choice.id === hashState.heart)) state.heart = hashState.heart;
   if (hashState.hasDim && ['4', '8', '11'].includes(hashState.dim)) {
     state.level = Number(hashState.dim);
   }
@@ -2528,6 +2535,7 @@ function hashForState() {
   if (state.layout !== 'auto') params.set('layout', state.layout);
   if (state.dock !== 'bottom') params.set('dock', state.dock);
   if (state.drawer !== 'off') params.set('drawer', state.drawer);
+  if (state.heart !== 'off') params.set('heart', state.heart);
   if (state.eraId) params.set('era', state.eraId);
   if (state.questionId) params.set('q', state.questionId);
   if (state.compare) params.set('compare', '1');
@@ -2858,7 +2866,7 @@ displayPreset.addEventListener('change', () => {
   persistDisplaySections();
   updateScaleReadout();
 });
-for (const [id, key, choices, storage] of [['#eye-mode', 'eye', EYE_CHOICES, 'usm-eye'], ['#hud-mode', 'hud', HUD_CHOICES, 'usm-hud'], ['#aperture-mode', 'aperture', APERTURE_CHOICES, 'usm-aperture'], ['#w8-mode', 'w8', W8_CHOICES, 'usm-w8'], ['#screens-mode', 'screens', TWO_SCREENS_CHOICES, 'usm-screens'], ['#reading-mode', 'reading', READING_CHOICES, 'usm-reading'], ['#dream-mode', 'dream', DREAM_CHOICES, 'usm-dream'], ['#hall-mode', 'hall', HALL_CHOICES, 'usm-hall'], ['#book-mode', 'book', BOOK_CHOICES, 'usm-book'], ['#self-mode', 'self', SELF_CHOICES, 'usm-self'], ['#clock-mode', 'clock', CLOCK_CHOICES, 'usm-clock'], ['#layout-mode', 'layout', LAYOUT_CHOICES, 'usm-layout'], ['#dock-mode', 'dock', DOCK_CHOICES, 'usm-dock'], ['#drawer-mode', 'drawer', DRAWER_CHOICES, 'usm-drawer']]) {
+for (const [id, key, choices, storage] of [['#eye-mode', 'eye', EYE_CHOICES, 'usm-eye'], ['#hud-mode', 'hud', HUD_CHOICES, 'usm-hud'], ['#aperture-mode', 'aperture', APERTURE_CHOICES, 'usm-aperture'], ['#w8-mode', 'w8', W8_CHOICES, 'usm-w8'], ['#screens-mode', 'screens', TWO_SCREENS_CHOICES, 'usm-screens'], ['#reading-mode', 'reading', READING_CHOICES, 'usm-reading'], ['#dream-mode', 'dream', DREAM_CHOICES, 'usm-dream'], ['#hall-mode', 'hall', HALL_CHOICES, 'usm-hall'], ['#book-mode', 'book', BOOK_CHOICES, 'usm-book'], ['#self-mode', 'self', SELF_CHOICES, 'usm-self'], ['#clock-mode', 'clock', CLOCK_CHOICES, 'usm-clock'], ['#layout-mode', 'layout', LAYOUT_CHOICES, 'usm-layout'], ['#dock-mode', 'dock', DOCK_CHOICES, 'usm-dock'], ['#drawer-mode', 'drawer', DRAWER_CHOICES, 'usm-drawer'], ['#heart-mode', 'heart', HEART_CHOICES, 'usm-heart']]) {
   const select = document.querySelector(id);
   for (const choice of choices) select.add(new Option(choice.label, choice.id));
   select.value = state[key];
@@ -2883,6 +2891,10 @@ for (const [id, key, choices, storage] of [['#eye-mode', 'eye', EYE_CHOICES, 'us
     // the panel manager is made further down; it reads state.dock when it is
     select.addEventListener('change', () => panelManager?.setDockMode(state.dock));
     addEventListener('hashchange', () => setTimeout(() => { select.value = state.dock; panelManager?.setDockMode(state.dock); }));
+  }
+  if (key === 'heart') {
+    select.addEventListener('change', () => heartbeat?.set(state.heart));
+    addEventListener('hashchange', () => setTimeout(() => { select.value = state.heart; heartbeat?.set(state.heart); }));
   }
   if (key === 'drawer') {
     routeDrawer.set(state.drawer);
@@ -2992,6 +3004,13 @@ function firePoke(strength = state.limbic, { remote = false } = {}) {
   fieldAudio.poke({ level: activeLevel() });
 }
 document.querySelector('#poke').addEventListener('click', () => firePoke());
+// HEART ▸ BEAT: each heartbeat a gentle poke where a person is; this screen's own (not sent to the others).
+heartbeat = createHeartbeatPoke({
+  bpm: () => explorer.loop.bpm,
+  here: () => screenRole === 'level' && organismLevelIds.has(state.levelId) && !explorer.open,
+  poke: () => firePoke(0.3, { remote: true }),
+});
+heartbeat.set(state.heart);
 // The button opens the explorer at the close-up of the level being shown (brain,
 // neuron), else at the jellyfish human, ready to dive; the elevator's STEP OUT too.
 document.querySelector('#explorer-open').addEventListener('click', () => openExplorerAt(LEVEL_STOPS[state.levelId] ?? 'human'));

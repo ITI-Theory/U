@@ -307,6 +307,20 @@ const back = await page.evaluate(() => ({ rail: document.querySelector('.wm-dock
   drawer: document.querySelector('.route-drawer').hidden, hash: location.hash }));
 ok(!back.rail && back.drawer && !/dock=|drawer=/.test(back.hash), 'DOCK BOTTOM and DRAWER OFF: as before, out of the hash');
 
+// HEART ▸ BEAT (ISS-127): a poke each heartbeat where a person is, none where none is
+const pokesOver = async (hash, ms) => {
+  await page.evaluate(h => { location.hash = h; }, hash);
+  await page.waitForTimeout(600);
+  const a = await page.evaluate(() => Number(document.body.dataset.pokes ?? 0));
+  await page.waitForTimeout(ms);
+  return (await page.evaluate(() => Number(document.body.dataset.pokes ?? 0))) - a;
+};
+const humanBeats = await pokesOver('level=human-vertebrate&dim=4&heart=beat', 3000);
+const starBeats = await pokesOver('level=stellar&dim=4&heart=beat', 2000);
+const offBeats = await pokesOver('level=human-vertebrate&dim=4&heart=off', 2000);
+ok(humanBeats >= 2 && humanBeats <= 6, `HEART BEAT: the heart pokes the field at the human scale (${humanBeats} in 3 s)`);
+ok(starBeats === 0 && offBeats === 0, `HEART BEAT: none at the star (${starBeats}), none when off (${offBeats})`);
+
 // a hidden element is not drawn (a class's display once overrode `hidden`: the BOOK panel, the two screens' card and
 // the phone's tabs showed with their settings off, and the audit read their INTERPRETIVE at 4D; ISS-127)
 const drawnHidden = await page.evaluate(() => [...document.querySelectorAll('[hidden]')]

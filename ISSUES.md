@@ -7216,6 +7216,11 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       (heartbeat-poke); the dimensions as a view: 4D, the 3D EMF, the limbic 1D, the mind's 3D as a sideways
       shift at every level (20261126_140957 dimensions); USC in the Engine Room: a SheerLuck view, a REPL,
       axState (20261120_140700 usc-in-sm). Each becomes an option in the USM model first (`make -C sherlock usm`).
+      (29 Nov 05:25, Copilot) Options so far: the HUD's bottom bar and the movable panels (HUD ▸ BAR, the window
+      manager), the somatic rhythm per scale with a live trace (CLOCK ▸ DUAL), the heartbeat as a constant poke at the
+      human scale (HEART ▸ BEAT, heartbeat-poke.js: the somatic loop's rate, the strap's when connected; checked). Still
+      open: the sherlock-glasses, flying-abstract, heat maps, the body scan and cymatics, the dimensions as a sideways
+      view, and USC in the Engine Room.
 - [x] (27 Nov) Also queued here: 20261006_190130 app-explorer, 20261008_190711 app-design, 20261027_221653
       wireframe-terrain.
 - [x] (28 Nov 01:xx; the author: "read that in detail ... make sure you get the chats on zooming and the
