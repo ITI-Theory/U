@@ -6,7 +6,7 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (29 Nov 2026, updated 07:15; the author asleep, Copilot ploughing on as asked)
+## Now (29 Nov 2026, updated 08:20; the author asleep, Copilot ploughing on as asked)
 
 Three layers: USF (the theory), USM (the Soma Machine), USC (Sherlock and its tools); guides for each:
 [docs/USF.md](../USF.md), [docs/USM.md](../USM.md), [docs/SHERLOCK.md](../SHERLOCK.md). The mandate stands: every
@@ -16,7 +16,10 @@ choice a best guess, an option where it can be, easy to change, reported. Beep: 
   12 derived, 469 open, 37 refuted, **0 inconsistent**. Every ledger: 524 agree, **0 understated, 0 unbacked, 0
   contradicted**, 79 unrecorded; the same at each document's lines (`make -C sherlock cite`, in both editors). P11
   repaired as options (-δ in 3D; the catalogue a branch, `P11.CatalogueAsBranch`). Equation match: 0 errors. The
-  ledger judge: 1 disagreement, the planted Moriarty fault.
+  ledger judge: 1 disagreement, the planted Moriarty fault. The fishing's corrections (ISS-130), first pass: the cheatsheet's
+  seven (deep minima, Kramers' γ, SQ = λ₂, Nash for potential games, high β holds the same wells longer, the Einstein
+  limit assumed, WKB's 2m) and the geophysics book's WKB; CS11-CS18, CS21, G7 re-frozen, consistent; `make -C sherlock
+  check` 562 of 562. The sorry-count re-freeze is planned in its box (P2, P13, P14, P20 together).
 - **USM (ISS-127, ISS-132, ISS-142).** The audit: 93 of 93 screens, 0 leaks. New settings, each off by default and in
   the USM model: DOCK ▸ RAIL (every panel a button down the left edge), DRAWER ▸ ROUTE (the path as a flight plan),
   HEART ▸ BEAT (a poke each heartbeat at the human scale), with CLOCK, HUD ▸ BAR and APERTURE from earlier. USC in the
