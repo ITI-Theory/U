@@ -194,6 +194,14 @@ def cBounded : Claim where
 /-- `W = 0`, `b = 1`: `H(e) = -e`. Negative definite suffices (`bounded_definite`). -/
 instance : Refutation cBounded := .of not_bounded
 
+def cBoundedRepaired : Claim where
+  id := "P17.bounded-repaired"
+  text := "When W is negative definite, H(e) is bounded from below, mode by mode H ≥ -|b|²/(2λ_min); \
+    semi-definite is not enough with the linear term (the next version, ISS-130)."
+  statement := ∀ l β x : ℝ, 0 < l → -(β ^ 2 / (2 * l)) ≤ l * x ^ 2 / 2 - β * x
+
+instance : Witness cBoundedRepaired := .of fun _ _ _ hl => bounded_definite hl
+
 def cWinding : Claim where
   id := "P17.winding"
   text := "The angle field round a defect: circulation 2π (n = 1) with the defect inside the loop, \
@@ -225,7 +233,7 @@ def cImpasse : Claim where
   statement := impasseIsWinding
 
 /-- P17's claims, in the paper's order. -/
-def claims : List Claim := [cPole, cLyapunov, cBounded, cImpasse, cWinding, cFold]
+def claims : List Claim := [cPole, cLyapunov, cBounded, cBoundedRepaired, cImpasse, cWinding, cFold]
 
 #status claims
 

@@ -50,14 +50,17 @@ As β → ∞:
 For stored patterns that are well-separated (‖xₙ − xₘ‖ >> 0):
   Xᵀ · softmax(β · X · ξ)  →  xₙ*   where n* = argmax_n ⟨xₙ, ξ⟩
 
-This is exactly the 1982 update rule (nearest-pattern recall).
+This is nearest-pattern retrieval, which the 1982 update also reaches from inside a
+pattern's basin; the two differ on mirror images (the 1982 energy is even). Proved in the
+model as `TTheory.P13.cold_limit` (ISS-130).
 
 ─────────────────────────────────────────────────────────────────────────────
 
 PROOF OBLIGATIONS:
 
   1. `softmax_limit_argmax`    — softmax(β·z) → 𝟙[argmax] as β → ∞
-  2. `energy_descent_modern`   — E₂₀(ξ_{t+1}) < E₂₀(ξ_t) for each update step
+  2. `energy_descent_modern`   — E₂₀(ξ_{t+1}) ≤ E₂₀(ξ_t) for each update step (Ramsauer et
+                                 al.; a strict < fails at every fixed point)
   3. `correspondence_limit`    — FM-HN update → HN-1982 update as β → ∞
   4. `modulation_resets`       — under φ = 0 (calm), FM-HN = standard HN
   5. `trauma_escape`           — under high φ, FM-HN escapes local minima

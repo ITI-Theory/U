@@ -91,7 +91,8 @@ def aweState : QuantumState 2 := ![0, 1]
 
 /-- The tunnelling gate for a barrier of height W.
     Connects to `wkbProbability` from LimbicTunnel.lean:
-      T = exp(-∫√(2mV) dx) ≈ exp(-W/2)  (WKB approximation)
+      T = exp(-2∫√(2mV) dx) = exp(-8√(2W)/3)  (the WKB probability through the double well;
+      the paper P12 writes the same, ISS-130)
 
     The gate maps: |fear⟩ → cos(T)|fear⟩ + i·sin(T)|awe⟩
     This is a Rabi rotation in the {fear, awe} subspace. -/

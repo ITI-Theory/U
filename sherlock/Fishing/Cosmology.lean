@@ -7,7 +7,7 @@ import CosmologicalConstant
 
 The cheatsheet's numerical hits: Ω_Λ = 7/11, Ω_c = 3/11 and, in the Lean
 (paper/proofs/CosmologicalConstant.lean), Ω_b = 1/22, "95.5% of the total mass-energy". The σ
-distances were found on 15 Oct (ISS-106: Ω_Λ 6.6σ, Ω_b 6.4σ, Ω_DM 1.4σ). This catch is the
+distances were found on 15 Oct (ISS-106: Ω_Λ 6.6σ, Ω_b 6.4σ, Ω_DM 1.1σ with Ω_m's uncertainty, borrowed). This catch is the
 unstated premise: Friedmann's closure, Ω_Λ + Ω_m + Ω_r + Ω_K = 1.
 
 1. `budget_short`: the budget sums to 21/22, so the "95.5%" is 1 - 1/22, a shortfall rather than a success.
@@ -62,7 +62,7 @@ def published : Method.Row :=
        ⟨"7/11 is the full value, not zeroth order", .open_ "P21 calls it zeroth order; no correction derived (ISS-106)"⟩]
      prediction := "Ω_Λ = 7/11 = 0.6364"
      disconfirmation := "Planck-class data more than 5σ from 7/11"
-     negativeControl := ⟨"Ω_DM = 3/11 passes (1.4σ) by the same counting: a pass of one row does not save another",
+     negativeControl := ⟨"Ω_DM = 3/11 passes (1.1σ) by the same counting: a pass of one row does not save another",
        .cited "ISS-106, 15 Oct"⟩ } : Method.Row).test
     "Planck 2018: Ω_Λ = 0.6847 ± 0.0073, 7/11 is 6.6σ below (published_misses)" false
 

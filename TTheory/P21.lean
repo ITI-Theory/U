@@ -81,6 +81,14 @@ def cHubble : Claim where
 /-- It is `7.2816 × 10⁻²⁷`: `7.28`. -/
 instance : Refutation cHubble := .of fun h => absurd hubble_wavenumber.2 (not_lt.mpr h.1)
 
+def cHubbleRepaired : Claim where
+  id := "P21.hubble-wavenumber-repaired"
+  text := "Hubble wavenumber H₀/c = 7.28e-27 m⁻¹ (the next version, ISS-130)."
+  statement := 7.275e-27 ≤ hOverC ∧ hOverC < 7.285e-27
+
+instance : Witness cHubbleRepaired :=
+  .of (by show (7.275e-27 : ℚ) ≤ hOverC ∧ hOverC < 7.285e-27; norm_num [hOverC])
+
 def cPartition : Claim where
   id := "P21.partition"
   text := "Ω_vac = N_compact/N_total = 7/11 ≈ 0.6364 (omega_lambda_fraction), 7.1% below the \
@@ -103,6 +111,14 @@ instance : Refutation cConsistency := .of fun h => by
   have h' : (0.6847 : ℝ) - 7 / 11 ≤ 3 * 0.0073 := h
   have := Fishing.Cosmology.published_misses
   linarith
+
+def cConsistencyRepaired : Claim where
+  id := "P21.consistency-repaired"
+  text := "Comparing 7/11 with Ω_Λ = 0.6847 is an empirical test, and at 7.1% (6.6σ against Planck's \
+    ± 0.0073) the leading-order count misses it (the next version, ISS-130)."
+  statement := 6.5 * 0.0073 < (0.6847 : ℝ) - 7 / 11
+
+instance : Witness cConsistencyRepaired := .of Fishing.Cosmology.published_misses
 
 /-- That the USF condensate has `w = -1` exactly: `usf_equation_of_state` states only that some
     `w = -1` and a constant `7/11` exist (the paper says so). -/
@@ -127,7 +143,8 @@ def cCorrection : Claim where
 
 /-- P21's claims, in the paper's order. -/
 def claims : List Claim :=
-  [cNumbers, cHubble, cPartition, cConsistency, cCorrection, cEquationOfState]
+  [cNumbers, cHubble, cHubbleRepaired, cPartition, cConsistency, cConsistencyRepaired, cCorrection,
+    cEquationOfState]
 
 #status claims
 

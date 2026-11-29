@@ -111,6 +111,23 @@ instance : Refutation cRelax := .of fun h => by
   simp at this
   norm_num at this
 
+def cNormWRepaired : Claim where
+  id := "P24.norm-w8-repaired"
+  text := "‖W₈‖_F = 3.878 (to three places; the next version, ISS-130)."
+  statement := (3.8775 : ℝ) ^ 2 ≤ 15.04 ∧ (15.04 : ℝ) < 3.8785 ^ 2
+
+instance : Witness cNormWRepaired :=
+  .of (by show (3.8775 : ℝ) ^ 2 ≤ 15.04 ∧ (15.04 : ℝ) < 3.8785 ^ 2; norm_num)
+
+def cRelaxRepaired : Claim where
+  id := "P24.relax-repaired"
+  text := "Each self-coupling stays at 6/5 and each coupling between mechanisms relaxes toward zero: \
+    the G₂ ideal (6/5) I₈ is equally self-coupled and mutually uncoupled (the next version, ISS-130)."
+  statement := ∀ i j : Fin 8, ((6 / 5 : ℝ) • (1 : Matrix (Fin 8) (Fin 8) ℝ)) i j = if i = j then 6 / 5 else 0
+
+instance : Witness cRelaxRepaired := .of fun i j => by
+  by_cases h : i = j <;> simp [h, Matrix.one_apply]
+
 def cHolonomy : Claim where
   id := "P24.holonomy"
   text := "moduli_space_is_G2_homotopy (open formalisation): the G₂-holonomy target for the \
@@ -133,7 +150,8 @@ def cSchur : Claim where
   statement := schurG2
 
 /-- P24's claims, in the paper's order. -/
-def claims : List Claim := [cSchur, cDecomposition, cNorms, cNormW, cRelax, cHolonomy]
+def claims : List Claim :=
+  [cSchur, cDecomposition, cNorms, cNormW, cNormWRepaired, cRelax, cRelaxRepaired, cHolonomy]
 
 #status claims
 

@@ -43,7 +43,8 @@ theory. The OS axioms guarantee:
 - OS1: Polynomial regularity bounds on Z[f]
 - OS2: Euclidean invariance (rotation + translation)
 - OS3: Reflection positivity (the Osterwalder-Schrader condition for physical Hilbert space)
-- OS4: Clustering = exponential decay = the Memory Kernel K(τ) = K₀·exp(-τ/τ_m)·θ(τ)
+- OS4: Clustering: correlations factorise at large separation (no rate; OSforGFF's
+  `GFFPropagator.decayBound` gives the free covariance's decay, rate k/2)
 
 OS3 Reflection Positivity is the key condition: it guarantees that the Euclidean
 field theory has a physical Hilbert space interpretation via Wick rotation. The USF
@@ -84,8 +85,9 @@ theorem USF_OS3_ReflectionPositivity (k : ℝ) [Fact (0 < k)] :
     OS3_ReflectionPositivity (μ_GFF 4 k) :=
   (gaussianFreeField_satisfies_all_OS_axioms_dim4 k).os3
 
-/-- OS4: The free-field USF satisfies Clustering — the exponential decay
-    K(τ) = K₀·exp(-τ/τ_m)·θ(τ) proved in TemporalDynamics.lean. -/
+/-- OS4: The free-field USF satisfies Clustering: correlations factorise at large separation.
+    The axiom states no rate; it is not the Memory Kernel K(τ) = K₀·exp(-τ/τ_m)·θ(τ), which is
+    the field's Euclidean correlation read in real time (a Wick rotation, ISS-130). -/
 theorem USF_OS4_Clustering (k : ℝ) [Fact (0 < k)] :
     OS4_Clustering (μ_GFF 4 k) :=
   (gaussianFreeField_satisfies_all_OS_axioms_dim4 k).os4_clustering

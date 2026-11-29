@@ -53,7 +53,7 @@ At swarm scale:      G is the Jellyfish formation kernel (SwarmPropagator.lean)
 At geological scale: G is the viscoelastic Earth response
 At cosmic scale:     G is the gravitational wave propagator (linearised GR)
 
-One equation. Eleven orders of magnitude.
+One equation. Sixty-one orders of magnitude.
 
 -/
 
@@ -66,8 +66,10 @@ open Real
 /-- A scale level: integer from 0 (Planck/quantum foam) to 20 (observable universe). -/
 abbrev ScaleLevel := Fin 21
 
-/-- The characteristic length at scale n (in metres, as log₁₀).
-    Scale 0 ≈ 10⁻³⁵ m (Planck).  Scale 20 ≈ 10²⁶ m (Hubble radius). -/
+/-- A uniform characteristic length at scale n: 10^(3n - 35) m, three decades a step, so
+    Scale 0 = 10⁻³⁵ m (Planck) and Scale 20 = 10²⁵ m (the documents' span ends at 10²⁶ m).
+    The named scales (`scaleNames`) are not uniform and agree with it only at 0 and 1: one
+    dial for both is ISS-130's open box. -/
 noncomputable def characteristicLength (n : ScaleLevel) : ℝ :=
   Real.exp (Real.log 10 * (n.val * 3 - 35))
 
@@ -259,7 +261,8 @@ theorem sft_encapsulates_cemi :
 /-- Schreiber Modal HoTT: physics is formalised in dependent type theory.
     SFT arrives at the same 11D structure from the bottom up (trauma science),
     where Schreiber arrives top-down (category theory / M-theory).
-    The isomorphism is `MTheoryIsomorphism.somaField_iso_mtheory`. -/
+    The isomorphism is `MTheoryIsomorphism.somaField_iso_mtheory`.
+    Placeholder: it states `True`, so it asserts nothing yet (ISS-130). -/
 axiom sft_iso_modal_hott :
     -- The SFT 11D decomposition is structurally isomorphic to M-theory 11D
     -- Proved in MTheoryIsomorphism.lean for the type-level structure
@@ -268,7 +271,8 @@ axiom sft_iso_modal_hott :
 /-- Hoffman Conscious Agents: spacetime is a "user interface" over a deeper
     structure of conscious agents. SFT provides the physical substrate that
     Hoffman's model lacks: spacetime (D₁–D₄) is real and causal; consciousness
-    is a phase transition of the field over it, not a replacement for it. -/
+    is a phase transition of the field over it, not a replacement for it.
+    Placeholder: it states `True`, so it asserts nothing yet (ISS-130). -/
 axiom sft_grounds_hoffman :
     -- SFT provides the physical anchor for Hoffman's interface layer
     -- by identifying conscious percepts as poles in the field propagator
