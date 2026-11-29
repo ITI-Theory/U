@@ -6415,12 +6415,18 @@ picture and sound if they can be.
       words.
       The voice (author 18 Oct 20:47, by ear from four: "Isabella, YES YES"): Kokoro bf_isabella at 0.9, a
       planetarium narrator, relaxed, no effects (MOTHER interview.py's default too).
-- [ ] (author 18 Oct 20:44) The film's SCRIPT, printed like a play: "if I want to read this in myself,
+- [x] (author 18 Oct 20:44) The film's SCRIPT, printed like a play: "if I want to read this in myself,
       bingo, there is the film script." From the compiled film (the tour, its places and timings, the
       score's chapters and lines, the transitions and the music's cues): scene headings (the place, the
       time), the narration as the reader speaks it, cues in the margin (CUT, FADE, WORMHOLE, the drop),
       the noir cards as act breaks. Built like the books (pandoc, a Lua filter, a template; no script
       writes markup); a PDF to read from, and a recording made from it can replace the voice.
+      (29 Nov 02:xx, Copilot) `make film-script FILM=bld/film/<tour>.<score>.<viewer>.timeline.json`: a pandoc reader
+      (lib/format/film-script-reader.lua) reads the compiled timeline as pandoc's document; pandoc writes the HTML
+      (lib/format/film-script.css) and the PDF (xelatex; lib/format/film-script.lua sets the cue in the margin, an act
+      to a page). Scenes with their times, the move into each in the margin (ELEVATOR, 2 s, on the bar), the
+      narration with when the voice speaks it. Best guess, easy to change (`ACT_BREAKS`): an act begins at each CUT
+      (film-be-the-size: 9 acts, 35 scenes). The noir cards wait for the noir look (the box above).
 - [x] (18 Oct 22:xx: `make film-render FILM=... [FROM TO FPS AUDIO]`, scripts/render-film.mjs: the page gets a virtual clock (performance.now, Date.now, timers, requestAnimationFrame, the running CSS and Web Animations), frozen when the film starts and stepped 1/fps a frame; a new place loads in real time while the clock waits; the picture clean (ui=clean, labels off, atlas=1); FILM can now seek (soma-film-seek). Tested on the grand tour: 3 s at 3840 x 2160, 90 frames, about 0.24 s a frame (a 90-minute film about 11 hours, so in parts), headless on the GPU (Intel Iris Xe through ANGLE; the NVIDIA needs Windows' graphics setting for Chrome). Left: the zoom fader's thin line at the left edge in atlas mode) The film rendered frame by frame on this GPU (offered 18 Oct): the clock stepped, each frame drawn at
       4K with full detail however long it takes, ffmpeg joining them with the sound; smooth 4K fractal
       flights the laptop cannot do live, for FILM and for show-film.
@@ -6551,7 +6557,9 @@ three realisations (the film, the orchestra, the printed score).
       map in full, its code not), the movement titles (by feeling until he names them).
 - [ ] When the film is recorded: its numbers (length, frames, the cuts landing on Live's beats) into the
       paper; the beat landing is untested until Live's playhead runs (ISS-117).
-- [ ] Sherlock's affidavit for P26 (`make -C sherlock`), as for the other papers.
+- [x] Sherlock's affidavit for P26 (`make -C sherlock`), as for the other papers.
+      (29 Nov, found done) registry/affidavits/compose-once-play-live.yaml (ISS-139: frozen at b544d6c, three claims;
+      `python sherlock/registry.py`: OK), and its Lean model TTheory/P26.lean.
 
 ## ISS-120: The studio, done professionally: the standard track, Live and Serum 2, the console — OPEN
 

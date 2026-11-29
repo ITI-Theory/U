@@ -154,6 +154,17 @@ app-publish:
 # long it takes, ffmpeg joining them. make film-render FILM=bld/film/<x>.timeline.json [FROM=s TO=s]
 # [FPS=30] [AUDIO=wav]; bld/film/render/<name>/<name>.mp4. About 0.25 s a frame at 4K on this laptop.
 .PHONY: film-render
+# The film's script, printed like a play (ISS-117): the compiled timeline read by a pandoc reader
+# (lib/format/film-script-reader.lua), so pandoc writes it as it does the books: HTML and a PDF to read from.
+# make film-script FILM=bld/film/<tour>.<score>.<viewer>.timeline.json  ->  .script.html and .script.pdf beside it
+.PHONY: film-script
+film-script:
+	pandoc -f lib/format/film-script-reader.lua "$(FILM)" -s --embed-resources --css lib/format/film-script.css \
+	  -o "$(FILM:.timeline.json=.script.html)"
+	pandoc -f lib/format/film-script-reader.lua "$(FILM)" -s --pdf-engine=xelatex --lua-filter=lib/format/film-script.lua \
+	  -V geometry:a4paper,left=24mm,right=58mm,top=22mm,bottom=24mm,marginparwidth=40mm,marginparsep=6mm \
+	  -V fontsize=11pt -V linestretch=1.3 -V header-includes='\usepackage{xcolor}' -o "$(FILM:.timeline.json=.script.pdf)"
+
 film-render:
 	cd $(APP_DIR) && node scripts/render-film.mjs --film "$(abspath $(FILM))" $(if $(FROM),--from $(FROM),) $(if $(TO),--to $(TO),) $(if $(FPS),--fps $(FPS),) $(if $(AUDIO),--audio "$(abspath $(AUDIO))",)
 
