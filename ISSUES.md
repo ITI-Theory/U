@@ -9392,3 +9392,33 @@ becomes the tree drawn); (e) devices: a leaf on a tablet goes through the relay.
       (an inside must be a layout tree, else refused). Checks: `check:wm` 51 ok, `check:tiles` 37 ok, the Neovim
       layout check 12 ok (`nvim --headless --clean -l apps/nvim/tests/layout_check.lua`). An open Neovide is moved,
       not relaid (as any open window). Edgy.nvim-style docked panels inside Neovim: not needed so far.
+
+## ISS-144: The user phase: the author works inside the tools, starting with the admin in Neovim — IN-PROGRESS
+{{Tags area.sherlock, area.ops, area.app}}
+{{Fields date.created=2026-11-29, date.start=2026-11-29, date.end=, epic=ISS-132-big-bang}}
+
+**Author, 29 Nov 17:58:** "lets do this in usm, not here. thats the long term goal, so i reckon start now, a bit of
+pain whilst we sort that out, but its a one off ... forget the actual issues for now (use [them] as a use case for the
+system) and get the 'admin' in neovim done right. and then ... all your questions will be easier to answer ... this is
+actually a new phase in the development, right?" Yes: the last phase built USC and rolled it out, the author steering
+from the chat; in this one the author is the user, working in the tools (Neovim first, inside USM's shell; later the
+same views in the Soma Machine's USC screen, one engine: `usc.py view`), and Copilot fixes what gets in the way. The
+chat stays alongside (help pasted, findings told). Thinking aloud while working (the author: "a voice recorder would
+be easiest") is the record of how the tools are used: `:UscDraft` and Windows voice typing (Win+H) into it.
+
+Done when the author finds each of these easy, one key each, tested by using it on the issues:
+
+- [ ] 1. Find any issue (as VS Code's outline does: Ctrl+Shift+O there).
+- [ ] 2. See what needs me (the `author` view).
+- [ ] 3. Read one item cleanly (not 200 lines with done and open mixed; ISS-081 reordered 29 Nov as a first step).
+- [ ] 4. Decide, tick or add a note.
+- [ ] 5. See what changed since yesterday (`usc.py new`).
+- [ ] 6. Move between a chat and its issue.
+
+Findings, as the author meets them:
+
+- [ ] (29 Nov 18:1x) The README's "Working on this repo" tells a developer or an AI how to start a session; nothing
+      tells a user how to start the three products (USC in Neovim: `usc-vim`, then `:UscIssues`; USM: the app; USF:
+      the books), where to run them (Git Bash; no Live Server; no Google login), or the Gemini / AI Mode side of the
+      chats beside Copilot's (`HAL copilot start`).
+

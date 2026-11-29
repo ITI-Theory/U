@@ -6,7 +6,8 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (29 Nov 2026, updated 08:20; the author asleep, Copilot ploughing on as asked)
+## Now (29 Nov 2026, 18:15: a new phase, ISS-144: the author works inside the tools, the admin in Neovim first;
+below, the night's state at 08:20; the author asleep, Copilot ploughing on as asked)
 
 Three layers: USF (the theory), USM (the Soma Machine), USC (Sherlock and its tools); guides for each:
 [docs/USF.md](../USF.md), [docs/USM.md](../USM.md), [docs/SHERLOCK.md](../SHERLOCK.md). The mandate stands: every
