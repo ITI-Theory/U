@@ -7439,9 +7439,9 @@ its two signs (ISS-126) are exactly the error this would catch.
       3c97a44): the next P11 version and its affidavit carry -δ (Dist/PAPERS.yaml: P11 needs a new version already).
 - [x] (27 Nov) The chats' threads queued here: 20261123_171439 equations.
 
-## ISS-129: Neovim as the front end: the Soma Machine as an Emacs, chats at chat time — OPEN
+## ISS-129: Neovim as the front end: the Soma Machine as an Emacs, chats at chat time — CLOSED
 {{Tags area.app, area.sherlock, area.ops}}
-{{Fields date.created=2026-11-27, date.start=, date.end=, epic=}}
+{{Fields date.created=2026-11-27, date.start=2026-11-27, date.end=2026-11-29, epic=}}
 
 **Author, 27 Nov:** "we can see the models in the usm already... we need neovim setup so the whole usm is
 like an emacs ... and neovim used for chats too... so can do at chat time". The chats: 26 Jul (Neovim as
