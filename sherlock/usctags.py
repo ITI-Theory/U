@@ -149,9 +149,10 @@ def main() -> int:
         print(f"tags: {len(tags)} tags in {len(fs)} files")
     for p in ps:
         print("  !!", p)
-    # The findings in compiler style, for editors (U.Dot nvim sherlock.lua; ISS-129): path:line: error: message.
+    # The findings in compiler style: path:line: error: message. Its own file: usc.txt is `usc.py check`'s, which
+    # holds these and more (the bait, coverage), and the editors read; writing it here once dropped the rest.
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    (OUT.parent / "usc.txt").write_text("".join(re.sub(r"^(.*?:\d+): ", r"\1: error: ", q) + "\n" for q in ps),
+    (OUT.parent / "tags.txt").write_text("".join(re.sub(r"^(.*?:\d+): ", r"\1: error: ", q) + "\n" for q in ps),
                                        encoding="utf-8", newline="\n")
     return 1 if ps else 0
 

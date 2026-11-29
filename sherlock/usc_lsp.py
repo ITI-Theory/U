@@ -6,7 +6,7 @@ speaks LSP (Neovim's built-in client, VS Code, Helix, Emacs...). Standard librar
 
 What it gives a document:
   * diagnostics: the findings USC, Sherlock and the last layer check wrote (bld/sherlock/usc.txt, ledger.txt,
-    layer.txt, equations-match.txt, ai-use.txt: `path:line: error|warning|note: message`), at their lines, refreshed
+    layer.txt, equations-match.txt, ai-use.txt, cite.txt: `path:line: error|warning|note: message`), at their lines, refreshed
     when a document is opened or saved, or when those files change; a client that asks (initializationOptions
     `publishAll`, as VS Code's does) gets every file's, open or not, then a `usc/published` notification;
   * hover: on a model claim id (`P10.retarded`, `Books.registry`, `Hall.spinoza` ...) or a claim's Lean name
@@ -30,7 +30,8 @@ U = Path(__file__).resolve().parents[1]
 MODEL = U / "bld" / "usc" / "model.json"
 FINDINGS = [("USC", U / "bld" / "sherlock" / "usc.txt"), ("Sherlock", U / "bld" / "sherlock" / "ledger.txt"),
             ("Layer", U / "bld" / "sherlock" / "layer.txt"), ("Equations", U / "bld" / "sherlock" / "equations-match.txt"),
-            ("AI use", U / "bld" / "sherlock" / "ai-use.txt"), ("USM links", U / "bld" / "sherlock" / "usm-links.txt")]
+            ("AI use", U / "bld" / "sherlock" / "ai-use.txt"), ("USM links", U / "bld" / "sherlock" / "usm-links.txt"),
+            ("Cite", U / "bld" / "sherlock" / "cite.txt")]
 RECALL_STOP = {"think", "thought", "about", "the", "that", "this", "with", "already", "ever", "say", "said", "talk",
                "talked", "mention", "mentioned", "have", "something", "anything", "once", "before", "and", "for", "was"}
 FINDING = re.compile(r"^(.+?):(\d+)(?::(\d+))?:\s*(error|warning|note|info):\s*(.*)$")

@@ -16,7 +16,7 @@ NEXTKB_URL := https://www.qrg.northwestern.edu/nextkb/nextkb_files_20190107.zip
 NEXTKB_ZIP := $(RAW)/nextkb_files_20190107.zip
 NEXTKB_SHA := 5489856b64c9db1c69965ecb6a9a82382ddffd3fdf76c571b8bbde97405d7b79
 
-.PHONY: chat-pages usc-lsp layer-check equations-match ai-use cover-letters counts-check axioms usm-links field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
+.PHONY: cite chat-pages usc-lsp layer-check equations-match ai-use cover-letters counts-check axioms usm-links field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
 
 help:
 	$(info Sherlock (ISS-055), outputs in bld/sherlock/)
@@ -63,6 +63,7 @@ help:
 	$(info   export      the [T]-Theory model as JSON: every claim's state, every ledger's verdicts (bld/usc/model.json; ISS-136))
 	$(info   spans       where each modelled row is in its document, for the editors and the HTML (bld/usc/spans.json; ISS-136))
 	$(info   side        each document beside the model, row by row (bld/usc/side/index.html; ISS-136))
+	$(info   cite        each document's claims against the model, at their lines (bld/sherlock/cite.txt; ISS-141))
 	$(info   chat-pages  the chats as a reference: a page per chat, its threads and their fates (bld/usc/chats/index.html; ISS-136))
 	$(info   graph       the claim graphs: what rests on a refuted claim, each document's ledger (bld/usc/graph/*.svg; ISS-136))
 	$(info   usm-data    the app's data from the model: W8 and the mechanisms, the hall's doors (apps/.../public/model/; ISS-141))
@@ -234,6 +235,11 @@ side: spans
 	  d=$$(echo $$l | sed -e 's/^TTheory\.Books\.//' -e 's/^TTheory\.//' -e 's/\.ledger$$//'); \
 	  pandoc sherlock/report/side.md --lua-filter=lib/format/model.lua -s --mathjax --eol=lf \
 	    -M side-ledger=$$l -M title="$$d: the ledger beside the model" -o bld/usc/side/$$d.html; done
+
+# cite_check (ISS-141): every document's claims against the model, the label's verdict at the row's line, as
+# findings the editors show (usc_lsp reads cite.txt). From the export and spans already built (`make spans`).
+cite:
+	$(PYTHON) usc.py cite
 
 # The chats as a reference (ISS-136): a page per chat, its threads and what became of them, laid out by
 # lib/format/chats.lua from the chronicle (public by design: nothing quoted; private chats stay in bld/).

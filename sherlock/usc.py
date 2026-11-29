@@ -17,6 +17,7 @@
     python sherlock/usc.py run [-C DIR] TARGET ...  # make it, and record the run (ok or not, when, at which commit)
     python sherlock/usc.py builds            # the build ledger: each target's last success, and those whose last run failed
     python sherlock/usc.py graph [USF|USM|USC]  # the links model drawn, one product at a time -> bld/sherlock/thoughts-*.dot
+    python sherlock/usc.py cite [FILE ...]   # a document's claims against the model, at their lines -> bld/sherlock/cite.txt
     python sherlock/usc.py git               # every repo: LF everywhere (index and working copy), .gitattributes, strays
     python sherlock/usc.py new REV1 [REV2]   # what's new between two commits or tags: issues opened, closed, boxes ticked
     python sherlock/usc.py layer FILE.usc    # a guest's layer of claims, compiled to Lean against the model (layer.py, ISS-142)
@@ -585,6 +586,53 @@ PRODUCT_OF_AREA = {"area.app": "USM", "area.instrument": "USM", "area.art": "USM
                    "area.papers": "USF", "area.theory": "USF", "area.proofs": "USF", "area.books": "USF"}
 
 
+CITE_SEVERITY = {"contradicted": "error", "unbacked": "error", "understated": "warning", "unrecorded": "note"}
+
+
+def cite(files: list[str]) -> int:
+    """cite_check (ISS-141): a document's claims against the model, the affidavits' successor. Every ledger row the
+    spans place in a document (bld/usc/spans.json) is judged by the export (bld/usc/model.json): the label's verdict
+    at the row's line (contradicted and unbacked are errors, understated a warning, unrecorded a note), and a claim
+    the kernel refuted or found inconsistent noted where it is stated. Nothing is computed here; rebuild the export
+    and spans (`make -C sherlock spans`) after the model changes. With no FILE: every document -> bld/sherlock/cite.txt."""
+    import json
+    bld = U / "bld" / "usc"
+    if not (bld / "model.json").exists() or not (bld / "spans.json").exists():
+        print("cite: no export here; run `make -C sherlock spans` first", file=sys.stderr)
+        return 2
+    model = json.loads((bld / "model.json").read_text(encoding="utf-8"))
+    spans = json.loads((bld / "spans.json").read_text(encoding="utf-8"))["spans"]
+    claims = {c["name"]: c for c in model["claims"]}
+    rows = {(l["name"], r["claim"]): r for l in model["ledgers"] for r in l["rows"]}
+    wanted = {Path(f).resolve() for f in files}
+    found, seen, counts = [], set(), {}
+    for s in spans:
+        path = (U / s["file"]).resolve()
+        if wanted and path not in wanted:
+            continue
+        seen.add(path)
+        r, c = rows.get((s["ledger"], s["claim"]), {}), claims.get(s["claim"], {})
+        verdict, state = str(r.get("verdict", "")), str(c.get("state", "absent from the model"))
+        counts[verdict] = counts.get(verdict, 0) + 1
+        what = f"{s['id']}: labelled {', '.join(r.get('labels') or ['(none)'])}; the model: {state} ({s['claim']})"
+        if verdict.lower() in CITE_SEVERITY:
+            found.append(f"{s['file']}:{s['line']}: {CITE_SEVERITY[verdict.lower()]}: {verdict}: {what}")
+        elif state.startswith(("refuted", "inconsistent")):
+            found.append(f"{s['file']}:{s['line']}: note: {state}, as its label says: {what}")
+    for f in sorted(wanted - seen):
+        print(f"cite: {f}: no claim of the model is placed here (no ledger row's span)")
+    if not files:
+        out = U / "bld" / "sherlock" / "cite.txt"
+        out.write_text("".join(x + "\n" for x in found), encoding="utf-8", newline="\n")
+    else:
+        for x in found:
+            print(x)
+    errors = sum(1 for x in found if ": error: " in x)
+    print(f"cite: {sum(counts.values())} rows in {len(seen)} documents (" + ", ".join(f"{v} {k}" for k, v in sorted(counts.items()))
+          + f"); {len(found)} findings, {errors} errors" + ("" if files else " -> bld/sherlock/cite.txt"))
+    return 1 if errors else 0
+
+
 def graph(only: str = "") -> int:
     """The links model drawn (ISS-136): bld/sherlock/thoughts-<product>.dot, one product at a time (USF, USM, USC): its
     issues (by their tags' areas), and what links to them or from them: chats, papers, the method's rows, Make targets.
@@ -819,6 +867,8 @@ def main() -> int:
         return build_run(sys.argv[2:])
     if len(sys.argv) >= 2 and sys.argv[1] == "builds":
         return builds()
+    if len(sys.argv) >= 2 and sys.argv[1] == "cite":
+        return cite(sys.argv[2:])
     if len(sys.argv) >= 2 and sys.argv[1] == "graph":
         return graph(sys.argv[2] if len(sys.argv) > 2 else "")
     if len(sys.argv) >= 2 and sys.argv[1] == "board":

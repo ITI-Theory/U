@@ -9090,7 +9090,14 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       QUANT-EXP-1, P2's dataset. How the data itself enters Lean (a pinned file and its summary as rationals, as the
       fishing does) to be designed with the author.
 - [ ] The equations: each paper's equations as Lean (the proofs' own where they exist), chapter by chapter.
-- [ ] cite_check: a document's claims against the model (the affidavits' successor).
+- [x] cite_check: a document's claims against the model (the affidavits' successor). (29 Nov 04:30, Copilot)
+      `python sherlock/usc.py cite [FILE ...]` (`make -C sherlock cite`): every ledger row the spans place in a
+      document, judged by the export at its line: contradicted and unbacked are errors, understated a warning,
+      unrecorded a note, a refuted or inconsistent claim noted where it is stated; a file the model places nothing in
+      is said so. All documents -> bld/sherlock/cite.txt, which the language server shows in both editors: today 603
+      rows in 59 documents, 524 agree, 79 unrecorded notes, 0 errors (the error path tested on a made-up export).
+      Fixed on the way: `usctags.py check` overwrote usc.txt with its tag errors alone (dropping the bait and
+      coverage findings the editors read); it writes tags.txt now.
 - [ ] The binary: `lean_exe sherlock` (`--json`, `--lsp`); the editors call it.
 - [ ] The YAML and the app's data generated from the model; `Usm` reads it.
 
