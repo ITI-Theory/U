@@ -4249,6 +4249,7 @@ Piper voice through the bridge with the HAL effect).
 - [ ] (ISS-054) Train: fine-tune a Piper checkpoint on the recordings (piper-train); check
       the base checkpoint's licence so the result is the author's to release; keep the HAL
       9000 imitation private (ISS-048).
+      (29 Nov) The same wish in a chat of 18 Feb: 20260218_014444 custom-voice-tts (routed here from ISS-111).
 - [x] (28 Nov, sprint recheck) The voices are the author's (his own recording, the licence-clean choice): stays parked.
 
 ## ISS-083: Ideas and extras for some day — SOMEDAY
@@ -6082,9 +6083,11 @@ Facts and Copilot's view:
       only. Private material goes to HAL only, e.g. the last film (ISS-107: the mix and the
       film stay out of the repository and Dist). Today: MOTHER's H-AL persona answers only in
       API mode (the local bridge), so only the author has it; keep it so, and say so in the app.
-- [ ] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
+- [x] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
       or to route elsewhere (implemented, parked, discarded):
       20260218_014444 custom-voice-tts: A model for text to speech with a custom voice.
+      (29 Nov 22:xx, Copilot) Routed parked to ISS-082 (the voices; the author, 13 Oct: "all issues re my voice etc,
+      they can be moved to someday"): it is that issue's voice training.
 
 ## ISS-112: A universe from a score: SpaceEngine, Ableton, one clock — OPEN
 
