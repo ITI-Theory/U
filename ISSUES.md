@@ -7967,6 +7967,11 @@ and their verdicts change: that is the witness.
       Swarms, 8 organism, 9 societal, 10 geological. The Lean dial (ScaleUniverse.ScaleStep): 5 Cellular, 6 Axon,
       7 Brain/CEMI, 8 Organism, 9 Swarm, 10 City, 11 Geological, 12 Planetary, 13 Solar system. One dial, in Lean
       (ScaleStep), and every paper and the app read it (the YAML generated from it).
+      (29 Nov 23:5x, Copilot) A fourth: the cheatsheet's "20-Scale Map" (σ 0 to 19: 8 dyadic, 9 group, 10
+      community, 11 regional, 12 national, 13 civilisational, 14 species, 15-17 geological, 18 galactic, 19 the
+      observable universe), and in it a slip: σ 1-2 "Nuclear / atomic — ion channel gating, τ_m ~ 10⁻²³ s" (ion
+      channels gate in milliseconds, at the molecular scale). Left for the one-dial decision; when the dial is
+      chosen, the map is generated from it.
 - [ ] (28 Nov, found by the Lean model, TTheory/P20.lean: refuted) The Universal Somatic Field (P20) and its Lean:
       (1) "For fixed x, x' -> G(x, x') [= e^{ik|x-x'|}/(4pi|x-x'|)] satisfies the SHO equation d2G/dx'2 + k^2 G =
       delta(x' - x)": the 3D G satisfies the radial equation G'' + k^2 G = -(2/r) G' (proved), not the
