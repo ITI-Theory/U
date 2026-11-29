@@ -217,6 +217,49 @@ function M.open(root, name)
   return S
 end
 
+--- Go to an issue by its id (ISS-81, ISS-081 or 81): its heading in ISSUES.md, in the window beside the outline or this one.
+function M.jump(root, id)
+  local n = tonumber(tostring(id):match("(%d+)"))
+  if not n then return end
+  local file = (root or S.root) .. "/ISSUES.md"
+  local want = ("## ISS-%03d:"):format(n)
+  for i, l in ipairs(vim.fn.readfile(file)) do
+    if l:sub(1, #want) == want then
+      if S.win and vim.api.nvim_win_is_valid(S.win) and vim.api.nvim_get_current_win() == S.win then
+        vim.api.nvim_set_current_win(other_win())
+      end
+      vim.cmd.edit(vim.fn.fnameescape(file))
+      vim.api.nvim_win_set_cursor(0, { i, 0 })
+      vim.cmd("normal! zt")
+      return i
+    end
+  end
+  vim.notify(("USC: no ISS-%03d in ISSUES.md"):format(n), vim.log.levels.WARN)
+end
+
+--- :UscNew [since] (ISS-144 job 5): what changed since yesterday (or a date, a commit, a tag), in a split;
+--- <CR> on an ISS-NNN goes to that issue.
+function M.new(root, since)
+  if not root then return vim.notify("USC: not inside the U repository", vim.log.levels.WARN) end
+  since = (since and since ~= "") and since or "yesterday"
+  vim.notify("USC: what's new since " .. since .. " (a few seconds)")
+  vim.system({ "python", "sherlock/usc.py", "new", since }, { cwd = root, text = true, env = { PYTHONIOENCODING = "utf-8" } },
+    vim.schedule_wrap(function(res)
+      local lines = vim.split(vim.trim((res.stdout or "") .. (res.stderr or "")), "\n")
+      vim.cmd("botright 20new")
+      local buf = vim.api.nvim_get_current_buf()
+      vim.bo[buf].buftype, vim.bo[buf].bufhidden, vim.bo[buf].swapfile = "nofile", "wipe", false
+      vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
+      vim.bo[buf].modifiable = false
+      pcall(vim.api.nvim_buf_set_name, buf, "usc-new: since " .. since)
+      vim.keymap.set("n", "<CR>", function()
+        local id = vim.api.nvim_get_current_line():match("ISS%-%d+")
+        if id then vim.cmd("wincmd p"); M.jump(root, id) end
+      end, { buffer = buf, desc = "USC: go to the issue on this line" })
+      vim.keymap.set("n", "q", "<Cmd>close<CR>", { buffer = buf })
+    end))
+end
+
 --- The views there are, for completion.
 function M.names(root)
   local out = {}

@@ -74,5 +74,13 @@ ok(first[1].boxes[1].text:match("Pages in") and first[2].boxes[1].text:match("Ca
 ok(S.data.groups[#S.data.groups].title == "Not yet placed", "the rest of the desk: Not yet placed")
 vim.fn.delete(file)
 
+-- :UscIssue 81 goes to the issue's heading; :UscNew shows what changed, <CR> on an ISS id goes to it
+vim.cmd("UscIssue 81")
+ok(vim.api.nvim_get_current_line():match("^## ISS%-081:") ~= nil, ":UscIssue 81 goes to ISS-081")
+issues.new(root, "yesterday")
+ok(wait_for(function() return vim.api.nvim_buf_get_name(0):match("usc%-new") ~= nil end), ":UscNew opens what changed since yesterday")
+local nl = vim.api.nvim_buf_get_lines(0, 0, -1, false)
+ok(nl[1]:match("^What's new, yesterday") ~= nil, nl[1])
+
 print(failed == 0 and "issues check: PASS" or ("issues check: %d FAILED"):format(failed))
 vim.cmd(failed == 0 and "qa!" or "cq!")

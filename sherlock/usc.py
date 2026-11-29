@@ -22,7 +22,7 @@
     python sherlock/usc.py how               # sherlock/Makefile's targets as Lean, for UscHow's account (-> bld/sherlock/lean/UscTargets.lean)
     python sherlock/usc.py view [NAME] [--group G] [--sort S] [--filter T]  # the issues sliced for a task (docs/agent/views; issue_views.py)
     python sherlock/usc.py git               # every repo: LF everywhere (index and working copy), .gitattributes, strays
-    python sherlock/usc.py new REV1 [REV2]   # what's new between two commits or tags: issues opened, closed, boxes ticked
+    python sherlock/usc.py new REV1 [REV2]   # what's new between two commits, tags or dates (yesterday, 2026-11-28): issues, boxes, affidavits, chats
     python sherlock/usc.py layer FILE.usc    # a guest's layer of claims, compiled to Lean against the model (layer.py, ISS-142)
 
 Each finding is one line, `path:line: error|warning: message`, the form VS Code's problem matchers,
@@ -887,17 +887,12 @@ def _issues_at(rev: str) -> dict:
     return out
 
 
-def _affidavits_at(rev: str) -> dict:
-    """The registry's affidavits at a commit: document -> its frozen commit and its claims (id -> verdict and label)."""
+def _blobs(repo: Path, rev: str, names: list[str]) -> dict[str, str]:
+    """Files at a commit, read by one git process (cat-file --batch): name -> text."""
     import subprocess
-    import yaml
-    names = subprocess.run(["git", "ls-tree", "-r", "--name-only", rev, "registry/affidavits"], cwd=U, capture_output=True,
-                           text=True, encoding="utf-8").stdout.split()
-    names = [n for n in names if n.endswith(".yaml")]
-    # One git process for all of them (cat-file --batch): a header line, the blob, a newline, per file.
-    raw = subprocess.run(["git", "cat-file", "--batch"], cwd=U, input="".join(f"{rev}:{n}\n" for n in names).encode(),
+    raw = subprocess.run(["git", "-C", str(repo), "cat-file", "--batch"], input="".join(f"{rev}:{n}\n" for n in names).encode(),
                          capture_output=True).stdout
-    blobs, pos = {}, 0
+    out, pos = {}, 0
     for n in names:
         end = raw.index(b"\n", pos)
         head = raw[pos:end].split()
@@ -905,8 +900,32 @@ def _affidavits_at(rev: str) -> dict:
             pos = end + 1
             continue
         size = int(head[2])
-        blobs[n] = raw[end + 1:end + 1 + size].decode("utf-8", errors="replace")
+        out[n] = raw[end + 1:end + 1 + size].decode("utf-8", errors="replace")
         pos = end + 1 + size + 1
+    return out
+
+
+def _rev(rev: str, repo: Path | None = None) -> str:
+    """A commit, a tag, or a date ("yesterday", "3 days ago", "2026-11-28"): the last commit before the date."""
+    import subprocess
+    repo = repo or U
+    ok = subprocess.run(["git", "-C", str(repo), "rev-parse", "-q", "--verify", f"{rev}^{{commit}}"], capture_output=True, text=True)
+    if ok.returncode == 0:
+        return rev
+    when = "1 day ago" if rev == "yesterday" else rev
+    found = subprocess.run(["git", "-C", str(repo), "rev-list", "-1", f"--before={when}", "HEAD"], capture_output=True, text=True).stdout.strip()
+    if not found:
+        raise SystemExit(f"usc new: {rev!r} is neither a commit nor a date git knows")
+    return found
+
+
+def _affidavits_at(rev: str) -> dict:
+    """The registry's affidavits at a commit: document -> its frozen commit and its claims (id -> verdict and label)."""
+    import subprocess
+    import yaml
+    names = subprocess.run(["git", "ls-tree", "-r", "--name-only", rev, "registry/affidavits"], cwd=U, capture_output=True,
+                           text=True, encoding="utf-8").stdout.split()
+    blobs = _blobs(U, rev, [n for n in names if n.endswith(".yaml")])
     out = {}
     for n, text in blobs.items():
         try:
@@ -939,13 +958,14 @@ def whats_new(rev1: str, rev2: str = "HEAD") -> int:
     """Before and after (ISS-140): the issues model at two commits or tags, compared, with the links between issues, the
     registry's affidavits (claims added, removed, changed; documents frozen again) and the chats' routes. The models are
     generated, not stored, but their sources are in git, so any two versions can be compared without keeping snapshots."""
+    label1, rev1, rev2 = rev1, _rev(rev1), _rev(rev2)
     a, b = _issues_at(rev1), _issues_at(rev2)
     new = [i for i in b if i not in a]
     closed = [i for i in b if i in a and b[i]["status"].startswith("CLOSED") and not a[i]["status"].startswith("CLOSED")]
     moved = [i for i in b if i in a and b[i]["status"] != a[i]["status"] and i not in closed]
     ticked = sum(max(0, b[i]["done"] - a[i]["done"]) for i in b if i in a) + sum(b[i]["done"] for i in new)
     added = sum(max(0, (b[i]["open"] + b[i]["done"]) - (a[i]["open"] + a[i]["done"])) for i in b if i in a) + sum(b[i]["open"] + b[i]["done"] for i in new)
-    print(f"What's new, {rev1} to {rev2}:")
+    print(f"What's new, {label1}" + ("" if label1 == rev1 else f" ({rev1[:7]})") + f" to {rev2}:")
     print(f"  {len(new)} issues opened" + "".join(f"\n    {i}: {b[i]['title'][:90]} ({b[i]['status']})" for i in new))
     print(f"  {len(closed)} closed" + "".join(f"\n    {i}: {b[i]['title'][:90]}" for i in closed))
     print(f"  {len(moved)} changed status" + "".join(f"\n    {i}: {a[i]['status']} -> {b[i]['status']}" for i in moved))
@@ -967,11 +987,7 @@ def _routes_at(me_rev: str) -> dict:
     names = subprocess.run(["git", "-C", str(me), "ls-tree", "-r", "--name-only", me_rev, "chats/affidavits"],
                            capture_output=True, text=True, encoding="utf-8").stdout.split()
     out = {}
-    for n in names:
-        if not n.endswith(".aff"):
-            continue
-        text = subprocess.run(["git", "-C", str(me), "show", f"{me_rev}:{n}"], capture_output=True, text=True,
-                              encoding="utf-8", errors="replace").stdout
+    for n, text in _blobs(me, me_rev, [n for n in names if n.endswith(".aff")]).items():
         try:
             aff = yaml.safe_load(text) or {}
         except yaml.YAMLError:

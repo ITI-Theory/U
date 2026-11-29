@@ -447,6 +447,8 @@ function M.setup(opts)
   cmd("UscLayer", M.layer, {})
   cmd("UscLsp", function() M.lsp() end, {})
   cmd("UscLayout", function(a) require("usc.layout").apply(a.args, root()) end, { nargs = 1 })
+  cmd("UscNew", function(a) require("usc.issues").new(root(), a.args) end, { nargs = "?" })
+  cmd("UscIssue", function(a) require("usc.issues").jump(root(), a.args) end, { nargs = 1 })
   cmd("UscIssues", function(a) require("usc.issues").open(root(), a.args) end,
     { nargs = "?", complete = function() return require("usc.issues").names(root()) end })
   cmd("UscChat", function(a) require("usc.chat").open(root(), a.args) end, { nargs = "?", complete = "file" })

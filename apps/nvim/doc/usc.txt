@@ -32,6 +32,9 @@ COMMANDS                                                        *usc-commands*
                      (|usc-views|; default `author`, what needs the author). <CR> goes to the box;
                      x ticks or unticks the box (saved), n adds a dated note under it;
                      v another view, g group by, s sort by, f filter, e edit the view, R read again.
+:UscIssue {n}         Straight to issue n (81, ISS-081) in ISSUES.md.
+:UscNew [since]      What changed since yesterday (or a date, a commit, a tag): issues opened and closed,
+                     boxes ticked, affidavits changed, chats routed; <CR> on an ISS number goes there.
 :UscChat [file]      A chat as it grows (the newest in Me/chats/Inbox by default), with its outline in a
                      split: the threads from its affidavit with what became of each, then every prompt
                      with its time; <CR> goes there. Both follow the file as HAL copilot save rewrites it.
