@@ -13,6 +13,7 @@ grows as they are needed (the last section). Inside Neovim, `:help usc` has ever
 | start, nothing open | `HAL usc` |
 | quit everything | `:qa` then Enter (`:qa!` to quit without saving) |
 | lost, or stuck | press `Esc` (twice if need be): back to normal mode, where everything below works |
+| try things without fear | `HAL usc sandbox`: a throwaway copy of U (U-sandbox), Neovim says SANDBOX at the bottom; `HAL usc sandbox reset` puts it back, `remove` deletes it |
 
 Paste into Git Bash with `Shift+Insert` or a right-click (in VS Code's terminal, `Ctrl+V`).
 
