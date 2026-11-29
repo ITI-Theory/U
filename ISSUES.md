@@ -8617,7 +8617,11 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       BFSS 2, LocalGeometry 2, UniversalSomaticField 2, G2Compactification, BRECVEMAVariational, RG, SwarmPropagator,
       LimbicTunnel's quant_exp_1).
 - [ ] The SpaceTime clash: OSforGFF beside physlib (our patch in lean/patches/v4.33 renames, or upstream).
-- [ ] The 14 axioms as a chapter of the model: what each assumes, which paper states it, what rests on it.
+- [x] The 14 axioms as a chapter of the model: what each assumes, which paper states it, what rests on it.
+      (29 Nov 03:xx, Copilot) docs/AXIOMS.md (make -C sherlock axioms: sherlock/axioms.py gathers, lib/format/axioms.lua lays
+      out, no markup written by a script): 13 axioms in paper/proofs today (not 14), 3 of them asserting only True, 6
+      with something resting on them (the Lean that uses each, from the towers; the model's claims whose state names it); and
+      FieldAxioms' 20 named assumptions with their own words. Each with where it is and the documents that name it.
 - [x] (27 Nov) Individuals and disjointness, both ways (the author: "explore"): TTheory/Experiments/Individuals.lean,
       on NextKB's FemaleHuman, HumanAdult ⊑ HomoSapiens and HumanAdult disjoint from Embryo. Every collection a type:
       works, but a second type for Anna needs a second term and an identity axiom, disjointness a ≠ through a common
