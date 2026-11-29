@@ -8814,8 +8814,11 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
 - [ ] Retire Method.Row (sherlock/Method, MethodQueries, the fishing rows) once nothing uses it.
 - [ ] P3's other registered rows: COID-BS-HEAT-1 (Black-Scholes to the heat equation, the worked external
       example: the transform proved), COID-PROP-1, COID-RG-5.
-- [ ] Building: `lake build TTheory` runs modules in parallel (it does not honour LEAN_NUM_THREADS for
+- [x] Building: `lake build TTheory` runs modules in parallel (it does not honour LEAN_NUM_THREADS for
       jobs), so with another Lean build running it exceeds two processes; build one module per command.
+      (29 Nov 03:xx, Copilot) `make lean-seq [MODULES="TTheory.P11 ..."]` (sherlock/lean_seq.py): the TTheory modules in
+      import order, one `lake build` each, so one Lean process; with MODULES, those and what imports them (after a
+      change); `--plan` prints the order; bld/lean-seq.log, stopping at the first failure. docs/LEAN.md.
 - [x] (28 Nov 03:xx) P4 as a chapter (5f7d40f): its three movements are P3's, P1's and P2's claims, witnessed by
       their witnesses (a chain: they stand or fall with them); two of its numbers refuted against P2 (ISS-130).
       P2 gained its two tables as data, and its claim that they agree is refuted. #status names the contexts of a

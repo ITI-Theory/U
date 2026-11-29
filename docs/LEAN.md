@@ -61,4 +61,6 @@ Third-party material keeps its own licence, and its header says so:
   the equations as Lean (the paper's own proofs imported, not restated), and at the end its claims and
   `#status`.
 - **Notation** of the programme's own (`⊑`, `⊔`, `⊓`) is `scoped` to the namespace that defines it.
-- **At most two Lean processes at a time** on this machine (the author, 13 Oct).
+- **At most two Lean processes at a time** on this machine (the author, 13 Oct). `lake build TTheory` runs modules in parallel (Lake
+  has no jobs limit); `make lean-seq` builds the model one module at a time, imports first (`MODULES="TTheory.P11"`:
+  that module and what imports it), so it counts as one process.

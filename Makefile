@@ -43,6 +43,7 @@ help:
 	$(info   atlas           build the Field Atlas A3 edition)
 	$(info   atlas-html      build the Field Atlas HTML edition)
 	$(info   lean            build Lean proofs)
+	$(info   lean-seq        the Lean model one module at a time, imports first [MODULES="TTheory.P11 ..."]: one Lean process)
 	$(info   lean-update     update Lean dependencies, apply patches, rebuild)
 	$(info   visualize-library  every {{Visualize}} figure in one file (bld/visualize/library.pdf; ISS-051))
 	$(info   visualize-coverage which display equations have a figure (bld/visualize/coverage.md; ISS-051))
@@ -129,6 +130,12 @@ vol3:
 
 lean:
 	LEAN_NUM_THREADS=2 lake build
+
+# The Lean model one module at a time, imports first (ISS-141): one Lean process, so the judge or another build can
+# run beside it; MODULES="TTheory.P11 ..." builds those and what imports them. Log: bld/lean-seq.log.
+.PHONY: lean-seq
+lean-seq:
+	$(PYTHON) sherlock/lean_seq.py $(MODULES)
 
 # After a dependency change: lake update, re-apply lean/patches/v4.33, cache get, build
 lean-update:
