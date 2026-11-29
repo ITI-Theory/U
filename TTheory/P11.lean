@@ -99,8 +99,8 @@ theorem trauma_flow {W x : ℝ} (hW : 0 < W) (h1 : -1 < x) (h0 : x < 0) :
 
 /-- "`Θ(W) = exp(-8√(2W)/3) > 0`" (11, 12) is `LimbicTunnel`'s WKB amplitude. -/
 theorem theta_is_wkb (W : ℝ) :
-    SomaField.LimbicTunnel.wkbAmplitude W = Real.exp (-(8 * Real.sqrt (2 * W) / 3)) := by
-  unfold SomaField.LimbicTunnel.wkbAmplitude SomaField.LimbicTunnel.wkbAction
+    SomaField.LimbicTunnel.wkbProbability W = Real.exp (-(8 * Real.sqrt (2 * W) / 3)) := by
+  unfold SomaField.LimbicTunnel.wkbProbability SomaField.LimbicTunnel.wkbAction
   congr 1; ring
 
 /-! ## The twenty-scale catalogue and the cosmic ledger
@@ -176,7 +176,7 @@ def cTrauma : Claim where
 
 instance : Witness cTrauma :=
   .of ⟨fun _ _ hW h1 h0 => trauma_flow hW h1 h0, fun W => by
-    rw [← theta_is_wkb]; exact SomaField.LimbicTunnel.wkbAmplitude_pos W⟩
+    rw [← theta_is_wkb]; exact SomaField.LimbicTunnel.wkbProbability_pos W⟩
 
 def cLedger : Claim where
   id := "P11.ledger"

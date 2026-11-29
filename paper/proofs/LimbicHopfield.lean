@@ -266,7 +266,7 @@ theorem adhd_hotter_than_autism (T_base : ℝ) (hT : 0 < T_base) :
 
 The C-PTSD operator (barrier W = 12) is the high-barrier case of LimbicTunnel.lean.
 Under classical dynamics (high β, FM-HN calm mode), the network is trapped:
-  wkbAmplitude 12 ≈ exp(−13.06) ≈ 2.1 × 10⁻⁶  (classically negligible)
+  wkbProbability 12 ≈ exp(−13.06) ≈ 2.1 × 10⁻⁶  (classically negligible)
 
 Under limbic modulation (φ > 0, β drops), the barrier effectively decreases:
   effective barrier W_eff(φ) = W · (1 − α·φ)
@@ -274,7 +274,7 @@ Under limbic modulation (φ > 0, β drops), the barrier effectively decreases:
 At sufficient φ, W_eff drops below the tunnelling threshold and the
 network escapes the trauma attractor. This is QUANT-EXP-1 in equation form.
 
-Connection: `LimbicTunnel.wkbAmplitude` quantifies escape probability.
+Connection: `LimbicTunnel.wkbProbability` quantifies escape probability.
             `LimbicHopfield.modulatedBeta` quantifies when classical barriers melt.
             Together they bracket the transition from classical to quantum dynamics. -/
 

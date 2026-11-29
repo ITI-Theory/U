@@ -140,25 +140,35 @@ theorem gradient_traps_near_neg1 (p : BarrierParam) (ε : ℝ) (hε : 0 < ε) (h
 /-- WKB action S(W) = √(2W) · (4/3) for the quartic double well (m = 1). -/
 noncomputable def wkbAction (W : ℝ) : ℝ := Real.sqrt (2 * W) * (4 / 3)
 
-/-- WKB tunnelling amplitude Θ(W) = exp(−2·S(W)). -/
-noncomputable def wkbAmplitude (W : ℝ) : ℝ := Real.exp (-(2 * wkbAction W))
+/-- WKB tunnelling probability Θ(W) = exp(−2·S(W)): a probability, the square of the amplitude exp(−S(W)) (ISS-130). -/
+noncomputable def wkbProbability (W : ℝ) : ℝ := Real.exp (-(2 * wkbAction W))
 
 /-- Θ(W) is strictly positive for all W. -/
-theorem wkbAmplitude_pos (W : ℝ) : 0 < wkbAmplitude W :=
+theorem wkbProbability_pos (W : ℝ) : 0 < wkbProbability W :=
   Real.exp_pos _
 
 /-- For any finite W, Θ(W) < 1 (tunnelling suppressed but non-zero). -/
-theorem wkbAmplitude_lt_one (W : ℝ) (hW : 0 < W) : wkbAmplitude W < 1 := by
-  unfold wkbAmplitude wkbAction
+theorem wkbProbability_lt_one (W : ℝ) (hW : 0 < W) : wkbProbability W < 1 := by
+  unfold wkbProbability wkbAction
   rw [Real.exp_lt_one_iff]
   have hsqrt : 0 < Real.sqrt (2 * W) := Real.sqrt_pos.mpr (by linarith)
   linarith
 
+/-- The old name of `wkbProbability`, kept so that the documents' citations of it still resolve (ISS-130:
+    exp(−2S) was called an amplitude; it is a probability). -/
+noncomputable abbrev wkbAmplitude (W : ℝ) : ℝ := wkbProbability W
+
+/-- The old name of `wkbProbability_pos`. -/
+theorem wkbAmplitude_pos (W : ℝ) : 0 < wkbAmplitude W := wkbProbability_pos W
+
+/-- The old name of `wkbProbability_lt_one`. -/
+theorem wkbAmplitude_lt_one (W : ℝ) (hW : 0 < W) : wkbAmplitude W < 1 := wkbProbability_lt_one W hW
+
 /-! ## 4. Numerical evaluation
 
 WKB barrier values W ∈ {8, 10, 12} used in QUANT-EXP-1.
-Action S(W) = √(2W) · 4/3. Amplitude Θ(W) = exp(-2S(W)).
-Formal versions: `wkbAction` and `wkbAmplitude` above (over ℝ).
+Action S(W) = √(2W) · 4/3. Probability Θ(W) = exp(-2S(W)).
+Formal versions: `wkbAction` and `wkbProbability` above (over ℝ).
 
   W = 8:   S ≈ 5.33, Θ ≈ 2.3×10⁻⁵
   W = 10:  S ≈ 5.96, Θ ≈ 6.6×10⁻⁶
@@ -202,10 +212,10 @@ theorem classical_trapped (p : BarrierParam) (x : ℝ → ℝ)
   rw [hxs, barrier_height] at h1
   linarith
 
-/-- Quantum tunnelling amplitude is strictly positive for any finite barrier.
-    Formal version of: Θ(W) > 0, proved above by `wkbAmplitude_pos`. -/
-theorem quantum_can_escape (W : ℝ) : 0 < wkbAmplitude W :=
-  wkbAmplitude_pos W
+/-- Quantum tunnelling probability is strictly positive for any finite barrier.
+    Formal version of: Θ(W) > 0, proved above by `wkbProbability_pos`. -/
+theorem quantum_can_escape (W : ℝ) : 0 < wkbProbability W :=
+  wkbProbability_pos W
 
 /-- QUANT-EXP-1 formal claim: quantum annealing success probability exceeds
     classical success probability for W ∈ {8, 10, 12}.
@@ -216,7 +226,7 @@ theorem quantum_can_escape (W : ℝ) : 0 < wkbAmplitude W :=
     paper/soma/quantum-soma-penrose/quantum-soma-penrose.md §QUANT-EXP-1. -/
 axiom quant_exp_1 (W : ℝ) (hW : W = 8 ∨ W = 10 ∨ W = 12) :
     -- P(quantum escape) > P(classical escape)
-    0 < wkbAmplitude W  -- already proved; the axiom says the empirical rate matches
+    0 < wkbProbability W  -- already proved; the axiom says the empirical rate matches
 
 /-! ## 6. The Limbic Dimension as Orbifold Segment
 

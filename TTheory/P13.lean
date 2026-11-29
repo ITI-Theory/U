@@ -174,8 +174,8 @@ theorem logistic_half : 0.62245 < 1 / (1 + Real.exp (-0.5)) ∧
 
 /-- "`LimbicTunnel.wkbAmplitude 12` (approximately `2.1 × 10⁻⁶`)": between `2.1` and `2.2 × 10⁻⁶`
     (`8√24/3` lies between `13.06` and `13.07`; `e¹³` from `e` to nine places). -/
-theorem wkb_12 : 2.1e-6 < SomaField.LimbicTunnel.wkbAmplitude 12 ∧
-    SomaField.LimbicTunnel.wkbAmplitude 12 < 2.2e-6 := by
+theorem wkb_12 : 2.1e-6 < SomaField.LimbicTunnel.wkbProbability 12 ∧
+    SomaField.LimbicTunnel.wkbProbability 12 < 2.2e-6 := by
   rw [P11.theta_is_wkb, show (2 : ℝ) * 12 = 24 by norm_num]
   have s1 : (4.8975 : ℝ) < Real.sqrt 24 := by
     rw [Real.lt_sqrt (by norm_num)]; norm_num
@@ -295,8 +295,8 @@ def cOperators : Claim where
   text := "adhd_hotter_than_autism: ADHD operates hotter than baseline (T = 1.8·T₀), ASC colder \
     (T = 0.4·T₀); C-PTSD's barrier W = 12, the QUANT-EXP-1 maximum, where Θ ≈ 2.1 × 10⁻⁶."
   statement := (∀ T : ℝ, 0 < T → autismOperator T < T ∧ T < adhdOperator T) ∧
-    cptsdBarrierW = 12 ∧ 2.1e-6 < SomaField.LimbicTunnel.wkbAmplitude cptsdBarrierW ∧
-    SomaField.LimbicTunnel.wkbAmplitude cptsdBarrierW < 2.2e-6
+    cptsdBarrierW = 12 ∧ 2.1e-6 < SomaField.LimbicTunnel.wkbProbability cptsdBarrierW ∧
+    SomaField.LimbicTunnel.wkbProbability cptsdBarrierW < 2.2e-6
 
 instance : Witness cOperators := .of ⟨adhd_hotter_than_autism, by norm_num [cptsdBarrierW],
   by rw [show cptsdBarrierW = 12 by norm_num [cptsdBarrierW]]; exact wkb_12⟩

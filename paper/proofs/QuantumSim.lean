@@ -90,13 +90,13 @@ def aweState : QuantumState 2 := ![0, 1]
 /-! ## 3. The WKB Tunnelling Gate -/
 
 /-- The tunnelling gate for a barrier of height W.
-    Connects to `wkbAmplitude` from LimbicTunnel.lean:
+    Connects to `wkbProbability` from LimbicTunnel.lean:
       T = exp(-∫√(2mV) dx) ≈ exp(-W/2)  (WKB approximation)
 
     The gate maps: |fear⟩ → cos(T)|fear⟩ + i·sin(T)|awe⟩
     This is a Rabi rotation in the {fear, awe} subspace. -/
 noncomputable def wkbGate (W : ℝ) : QuantumOperator 2 :=
-  let T := SomaField.LimbicTunnel.wkbAmplitude W
+  let T := SomaField.LimbicTunnel.wkbProbability W
   let c := Real.cos T
   let s := Real.sin T
   !![⟨c, 0⟩,   ⟨0, -s⟩;
@@ -120,18 +120,18 @@ theorem fear_awe_orthogonal : innerProduct fearState aweState = 0 := by
     This is the formal statement of quantum advantage: the tunnelling gate
     creates overlap with the awe basin from a pure fear initial state.
 
-    Proof: the (1,0) entry of wkbGate is i·sin(wkbAmplitude W).
-    For W > 0, wkbAmplitude W > 0 (proved in LimbicTunnel.lean),
-    so sin(wkbAmplitude W) > 0, giving non-zero awe component. -/
+    Proof: the (1,0) entry of wkbGate is i·sin(wkbProbability W).
+    For W > 0, wkbProbability W > 0 (proved in LimbicTunnel.lean),
+    so sin(wkbProbability W) > 0, giving non-zero awe component. -/
 theorem wkbGate_creates_awe (W : ℝ) (hW : 0 < W) :
     (applyOperator (wkbGate W) fearState 1) ≠ 0 := by
-  have hamp : 0 < SomaField.LimbicTunnel.wkbAmplitude W :=
-    SomaField.LimbicTunnel.wkbAmplitude_pos W
-  have hlt1 : SomaField.LimbicTunnel.wkbAmplitude W < 1 :=
-    SomaField.LimbicTunnel.wkbAmplitude_lt_one W hW
-  have hlt_pi : SomaField.LimbicTunnel.wkbAmplitude W < Real.pi :=
+  have hamp : 0 < SomaField.LimbicTunnel.wkbProbability W :=
+    SomaField.LimbicTunnel.wkbProbability_pos W
+  have hlt1 : SomaField.LimbicTunnel.wkbProbability W < 1 :=
+    SomaField.LimbicTunnel.wkbProbability_lt_one W hW
+  have hlt_pi : SomaField.LimbicTunnel.wkbProbability W < Real.pi :=
     lt_trans hlt1 (by linarith [Real.pi_gt_three])
-  have hsin : 0 < Real.sin (SomaField.LimbicTunnel.wkbAmplitude W) :=
+  have hsin : 0 < Real.sin (SomaField.LimbicTunnel.wkbProbability W) :=
     Real.sin_pos_of_pos_of_lt_pi hamp hlt_pi
   simp only [applyOperator, wkbGate, fearState, Fin.sum_univ_two]
   intro h

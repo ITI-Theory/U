@@ -32,13 +32,13 @@ open TTheory Complex
 /-! ## The benchmarks' theorems, as cited -/
 
 /-- "The FM-HN USF 2026 ... tunnelling gate `T = exp(-W)`": the gate of `QuantumSim`, which P12
-    cites for the MNIST and QUANT-EXP-1 benchmarks, turns by `wkbAmplitude W = exp(-8√(2W)/3)`; at
+    cites for the MNIST and QUANT-EXP-1 benchmarks, turns by `wkbProbability W = exp(-8√(2W)/3)` (then named wkbAmplitude); at
     `W = 8` that is `exp(-32/3)`, not `exp(-8)`. -/
-theorem gate_at_8 : SomaField.LimbicTunnel.wkbAmplitude 8 = Real.exp (-(32 / 3)) := by
+theorem gate_at_8 : SomaField.LimbicTunnel.wkbProbability 8 = Real.exp (-(32 / 3)) := by
   rw [P11.theta_is_wkb, show (2 : ℝ) * 8 = 4 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
   norm_num
 
-theorem gates_differ : Real.exp (-8) ≠ SomaField.LimbicTunnel.wkbAmplitude 8 := by
+theorem gates_differ : Real.exp (-8) ≠ SomaField.LimbicTunnel.wkbProbability 8 := by
   rw [gate_at_8]
   intro h
   have := Real.exp_injective h
@@ -83,7 +83,7 @@ theorem swarm_axiom_false : ¬ ∀ (n : ℕ) (G : SomaField.SwarmPropagator.Prop
 def cGate : Claim where
   id := "P12.gate"
   text := "FM-HN USF 2026: the tunnelling gate T = exp(-W), the WKB gate of QuantumSim.lean."
-  statement := ∀ W : ℝ, 0 < W → Real.exp (-W) = SomaField.LimbicTunnel.wkbAmplitude W
+  statement := ∀ W : ℝ, 0 < W → Real.exp (-W) = SomaField.LimbicTunnel.wkbProbability W
 
 /-- Refuted at `W = 8`: the cited gate turns by `exp(-32/3)`. -/
 instance : Refutation cGate := .of fun h => gates_differ (h 8 (by norm_num))

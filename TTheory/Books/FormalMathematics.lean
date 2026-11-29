@@ -125,10 +125,10 @@ def c22 : Claim where
   id := "FormalMathematics.ledger-22"
   text := "`LimbicTunnel` proves quartic-potential and WKB positivity facts."
   statement := (∀ (p : SomaField.LimbicTunnel.BarrierParam) x, 0 ≤ SomaField.LimbicTunnel.V p x) ∧
-    ∀ W, 0 < SomaField.LimbicTunnel.wkbAmplitude W
+    ∀ W, 0 < SomaField.LimbicTunnel.wkbProbability W
 
 instance : Witness c22 :=
-  .of ⟨SomaField.LimbicTunnel.V_nonneg, SomaField.LimbicTunnel.wkbAmplitude_pos⟩
+  .of ⟨SomaField.LimbicTunnel.V_nonneg, SomaField.LimbicTunnel.wkbProbability_pos⟩
 
 opaque row23 : Prop
 

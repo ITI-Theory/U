@@ -420,14 +420,14 @@ def abstract : List (String × Claim) :=
 
 /-! ## A finding in the programme's Lean
 
-`LimbicTunnel.quant_exp_1` is an axiom whose statement, `0 < wkbAmplitude W`, the same file proves
-(`wkbAmplitude_pos`); its comment says "the axiom says the empirical rate matches", which the
+`LimbicTunnel.quant_exp_1` is an axiom whose statement, `0 < wkbProbability W` (once `wkbAmplitude`), the same file proves
+(`wkbProbability_pos`); its comment says "the axiom says the empirical rate matches", which the
 statement does not say. As an axiom it adds nothing: the run's numbers are the fields of `Record`
 above. -/
 
 /-- The axiom's statement, proved without it. -/
 theorem quant_exp_1_is_a_theorem (W : ℝ) (_ : W = 8 ∨ W = 10 ∨ W = 12) :
-    0 < SomaField.LimbicTunnel.wkbAmplitude W :=
-  SomaField.LimbicTunnel.wkbAmplitude_pos W
+    0 < SomaField.LimbicTunnel.wkbProbability W :=
+  SomaField.LimbicTunnel.wkbProbability_pos W
 
 end TTheory.P2
