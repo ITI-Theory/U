@@ -1,0 +1,27 @@
+id: twenty-one-questions
+title: 'Twenty-one questions: from the foam upward'
+summary: >-
+  The 21 levels from the quantum foam to the cosmic web, each stop a question and its answer, the lines the author
+  sings (ISS-124, the hook), read from each scene (registry/scenes.yaml), never copied here.
+steps:
+- {scene: foam, words: hook}
+- {scene: be-the-boundary, words: hook}
+- {scene: be-the-nucleus, words: hook}
+- {scene: be-the-atom, words: hook}
+- {scene: be-the-molecule, words: hook}
+- {scene: be-the-cell, words: hook}
+- {scene: be-the-brain, words: hook}
+- {scene: you-are-here, words: hook}
+- {scene: be-the-flock, words: hook}
+- {scene: be-the-city, words: hook}
+- {scene: be-the-rock, words: hook}
+- {scene: be-the-planet, words: hook}
+- {scene: be-the-orbits, words: hook}
+- {scene: be-the-star, words: hook}
+- {scene: be-the-remnant, words: hook}
+- {scene: be-the-galaxy, words: hook}
+- {scene: be-the-halo, words: hook}
+- {scene: be-the-cluster, words: hook}
+- {scene: be-the-filaments, words: hook}
+- {scene: be-the-universe, words: hook}
+- {scene: be-the-web, words: hook}

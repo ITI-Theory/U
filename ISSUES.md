@@ -6840,8 +6840,12 @@ the theme instead of inventing notes); 3 the orchestration and the printed score
       forbids automated systems on its library: Me/music's options.py retired with its outputs; orchestra
       `--themes` maps a section to the author's own MIDI (Me/music/bld/mine/themes.yaml); the deck's lead offers his
       own MIDI only.
-- [ ] A tour through the 21 levels (level 1 Quantum Foam upward), each stop a question and an answer (Copilot's
+- [x] A tour through the 21 levels (level 1 Quantum Foam upward), each stop a question and an answer (Copilot's
       text, the author's voice). The first stop, the foam: the text given to the author 20 Oct.
+      (29 Nov 02:xx, Copilot) The tour `twenty-one-questions` (registry/tours/): the 21 levels from the foam to the cosmic
+      web, each step `{scene: <id>, words: hook}`: the scene's question and answer (registry/scenes.yaml, every level's
+      already written), read at generation, never copied (`words: hook`, docs/TOUR-LANGUAGE.md). The author's voice:
+      the boxes below.
 - [ ] AUTHOR, in Live: the foam's four lines recorded twice (spoken; half-sung), each converted to MIDI, exported
       to Me/music/bld/mine (foam-spoken.mid, foam-sung.mid); the recordings kept (they prove the theme is his).
 - [x] (20 Oct 14:xx, Me/music: hook.py, hooks.yaml, `make hook-*`; the author: "we just taught Sherlock to sing,

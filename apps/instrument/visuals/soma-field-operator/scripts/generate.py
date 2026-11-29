@@ -1439,10 +1439,20 @@ def load_tours(questions: list[dict[str, Any]], models: list[dict[str, Any]], er
         if not isinstance(words, dict):
             errors.append(f"{where}: scene {step['scene']!r} has no words for {user!r} yet")
             return step
-        out = {"view": sc["view"], "say": spoken_text(words.get("say", "")), "label": words.get("label")}
+        say = spoken_text(words.get("say", ""))
+        if step.get("words") == "hook":
+            # `words: hook` (ISS-124): the scene's question and its answer, the song's lines, instead of its narration
+            hook = words.get("hook") or {}
+            if not (hook.get("question") and hook.get("answer")):
+                errors.append(f"{where}: scene {step['scene']!r} has no hook (question and answer) yet")
+            else:
+                say = " ".join(hook["question"]) + " " + " ".join(hook["answer"])
+        elif step.get("words") is not None:
+            errors.append(f"{where}: words {step['words']!r}: only `hook` (or nothing, the narration)")
+        out = {"view": sc["view"], "say": say, "label": words.get("label")}
         if sc.get("poke"):
             out["poke"] = sc["poke"]
-        out.update({k: v for k, v in step.items() if k != "user"})
+        out.update({k: v for k, v in step.items() if k not in ("user", "words")})
         return out
 
     for path in sorted(tour_dir.glob("*.yaml")) + generated:

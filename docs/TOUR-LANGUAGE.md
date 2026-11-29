@@ -42,6 +42,10 @@ title: Weighing the dark
 A tour can instead reuse a preset with a single line, `tour: <preset-id>`.
 Steps written after it are added to the end of the preset.
 
+A preset step may name a scene instead, `- {scene: <id>}` (`registry/scenes.yaml`): the scene's view, its words
+for the tour's user and their label, never copied into the tour; with `words: hook` the step says the scene's
+question and its answer, the lines the author sings (`twenty-one-questions`, ISS-124).
+
 Use two to five steps. Each `say` line is one sentence in plain language;
 mathematics belongs in the answer, not in the tour.
 
