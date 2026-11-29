@@ -16,7 +16,7 @@ NEXTKB_URL := https://www.qrg.northwestern.edu/nextkb/nextkb_files_20190107.zip
 NEXTKB_ZIP := $(RAW)/nextkb_files_20190107.zip
 NEXTKB_SHA := 5489856b64c9db1c69965ecb6a9a82382ddffd3fdf76c571b8bbde97405d7b79
 
-.PHONY: how cite chat-pages usc-lsp layer-check equations-match ai-use cover-letters counts-check axioms usm-links field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
+.PHONY: devgraph footprint how cite chat-pages usc-lsp layer-check equations-match ai-use cover-letters counts-check axioms usm-links field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
 
 help:
 	$(info Sherlock (ISS-055), outputs in bld/sherlock/)
@@ -261,6 +261,16 @@ chat-pages:
 graph: export
 	$(PYTHON) graph.py
 	cd ../bld/usc/graph && for f in *.dot; do npx --yes @hpcc-js/wasm-graphviz-cli "$$f" > "$${f%.dot}.svg"; done
+
+# T-Theory's development graph (ISS-136, author 29 Nov): every thread of the USF, USM and USC chats with what
+# became of it, dead ends and refuted claims included; one graph per product, rendered as above.
+devgraph:
+	cd .. && $(PYTHON) sherlock/devgraph.py
+	cd ../bld/sherlock && for f in development-*.dot; do npx --yes @hpcc-js/wasm-graphviz-cli "$$f" > "$${f%.dot}.svg"; done
+
+# Meta-Sherlock (ISS-126, author 30 Nov): the chats' promises ranked, what is unbuilt -> bld/sherlock/footprint.md
+footprint:
+	cd .. && $(PYTHON) sherlock/footprint.py
 
 # The app's data from the model (ISS-141): the core's W8 and the mechanisms, written by the export, into the
 # Soma Machine's public/model/ (committed, generated: do not edit).

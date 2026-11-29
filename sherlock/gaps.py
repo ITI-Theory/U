@@ -9,6 +9,8 @@ threads ... that might highlight some area that we have not addressed yet"). A s
   G6  an idea waiting in ISS-135 that a live issue now looks like the home for
   G7  a chat whose later prompts no thread of its affidavit covers (the chat grew after its affidavit)
   G8  a thread queued to an issue that closed without ever naming it (ISS-141 counts it implemented; was it dropped?)
+  G9  a thread queued to a live issue that only a routing box names ("queued here", `chats.py route`): the routing
+      counted as the work (author, 30 Nov: the body voyage passed G1 for eight days so; footprint.py ranks them)
 
     python sherlock/usc.py gaps     # -> bld/sherlock/gaps.json and gaps.txt (findings, `path:line: note: ...`)
 
@@ -32,6 +34,7 @@ OUT = U / "bld" / "sherlock"
 LIVE = ("OPEN", "IN-PROGRESS")
 WAITING = ("PARKED", "ON-HOLD", "SOMEDAY")
 DONE_SAID = re.compile(r"(?:\bDONE\b|\bDone[,.:;]|\(done\b|\bdone (?:on|in|by) \d|\bdone\)|—\s*done\b)")
+ROUTING = re.compile(r"queued here|threads queued|chats\.py route|left unrouted|so none is lost|routed here", re.I)
 
 
 def camel_words(name: str) -> str:
@@ -70,7 +73,7 @@ def sweep() -> dict:
     docs = [chats.words(t["topic"]) for t in threads] + [chats.words(x["text"]) for i in issues for x in i["items"]]
     df = Counter(w for d in docs for w in set(d))
     n = len(docs)
-    found = {k: [] for k in ("G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8")}
+    found = {k: [] for k in ("G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9")}
 
     # G1, G2: queued threads
     for t in threads:
@@ -93,9 +96,18 @@ def sweep() -> dict:
                                         "line": i["line"]})
                 continue
             b = bodies[iid]
-            if t["id"] and (t["id"] in b or f"{t['stamp']} {t['id']}" in b):
-                continue
             tv = vector(chats.words(t["topic"]), df, n)
+            work = [x for x in i["items"] if not ROUTING.search(x["text"])]
+            if t["id"] and (t["id"] in b or f"{t['stamp']} {t['id']}" in b):
+                # named: but by a box of its own, or only by the routing that sent it here (G9)? (prose counts as its own)
+                at = next((x["line"] for x in i["items"] if t["id"] in x["text"]), None)
+                if at is None or any(t["id"] in x["text"] for x in work):
+                    continue
+                best = max((cos(tv, vector(chats.words(x["text"]), df, n)) for x in work), default=0.0)
+                if best < 0.30:
+                    found["G9"].append({"issue": iid, "stamp": t["stamp"], "thread": t["id"], "topic": t["topic"], "best": round(best, 2),
+                                        "line": at})
+                continue
             best = max((cos(tv, vector(chats.words(x["text"]), df, n)) for x in i["items"]), default=0.0)
             if best >= 0.30:
                 continue
@@ -176,6 +188,9 @@ def findings(data: dict) -> list[str]:
     for g in f["G8"]:
         out.append(f"ISSUES.md:{g['line']}: note: G8 {g['issue']} closed without naming thread {g['stamp']} {g['thread']}, still "
                    f"queued to it (counted as implemented by ISS-141's rule): {g['topic'][:100]}")
+    for g in f["G9"]:
+        out.append(f"ISSUES.md:{g['line']}: note: G9 {g['issue']}: thread {g['stamp']} {g['thread']} is named only by the routing "
+                   f"box; no box of its own, none with its words ({g['best']}): {g['topic'][:90]}")
     for g in f["G3"]:
         out.append(f"Me/chats/affidavits/concepts.yaml:1: note: G3 {g['concept']}: in {g['threads']} chat threads, named by no live "
                    f"issue ({g['meaning'][:80]})")
@@ -192,5 +207,6 @@ def main() -> int:
     print(f"gaps: {data['threads']} threads, {data['issues']} issues: G1 {len(f['G1'])} queued but uncovered, G2 {len(f['G2'])} "
           f"waiting with a parked issue, G3 {len(f['G3'])} areas without an owner, G4 {len(f['G4'])} boxes that say done, "
           f"G5 {len(f['G5'])} issues never moved, G6 {len(f['G6'])} ideas with a likely home, G7 {len(f['G7'])} chats grown past "
-          f"their affidavit, G8 {len(f['G8'])} closed without naming a queued thread -> bld/sherlock/gaps.txt")
+          f"their affidavit, G8 {len(f['G8'])} closed without naming a queued thread, G9 {len(f['G9'])} named only by their "
+          f"routing -> bld/sherlock/gaps.txt")
     return 0
