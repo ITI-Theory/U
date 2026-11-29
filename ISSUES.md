@@ -7221,6 +7221,11 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       human scale (HEART ▸ BEAT, heartbeat-poke.js: the somatic loop's rate, the strap's when connected; checked). Still
       open: the sherlock-glasses, flying-abstract, heat maps, the body scan and cymatics, the dimensions as a sideways
       view, and USC in the Engine Room.
+      (29 Nov 05:40) USC in the Engine Room, its first part: a fieldset USC: THE MODEL'S STATE (screens.js) with the
+      claims as a bar in the epistemic light's colours (800: 282 kernel-verified, 12 derived, 469 open, 37 refuted),
+      the ledgers' verdicts, the axioms and what they reach (the axState), and each tool's findings. It reads
+      public/model/usc.json, written by `usc.py app` in `make -C sherlock usm-data` (counts only, no dates).
+      tiles-check reads it back. A REPL is MOTHER's terminal already; a SheerLuck view of one claim is still to come.
 - [x] (27 Nov) Also queued here: 20261006_190130 app-explorer, 20261008_190711 app-design, 20261027_221653
       wireframe-terrain.
 - [x] (28 Nov 01:xx; the author: "read that in detail ... make sure you get the chats on zooming and the

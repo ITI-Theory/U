@@ -1340,3 +1340,10 @@ body.layout-phone .screen-fullscreen { top: 8px; bottom: auto; right: 8px; }.hal
   font: 12px/1.5 monospace; color: #d8e6ff; background: rgba(8,12,24,.92); border: 1px solid rgba(246,199,90,.45); border-radius: 8px; }
 .hall-lens h3 { margin: 0 0 6px; font-size: 11px; letter-spacing: .12em; color: #f6c75a; }
 .hall-lens p { margin: 0 0 6px; } .hall-lens strong { color: #f6c75a; letter-spacing: .06em; } .hall-lens small { color: #8aa0c0; }
+
+/* USC in the Engine Room (ISS-127): the model's state, the claims as a bar in the epistemic light's colours. */
+.engine-room__usc-total { margin: 4px 0; font-size: 13px; }
+.engine-room__usc-bar { display: flex; height: 14px; margin: 6px 0; border: 1px solid rgba(234,245,255,.2); }
+.engine-room__usc-legend, .engine-room__usc-findings { margin: 4px 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 10px; }
+.engine-room__usc-legend i { display: inline-block; width: 9px; height: 9px; margin-right: 4px; vertical-align: -1px; }
+.engine-room__usc-body > p:not(.engine-room__usc-total) { margin: 4px 0; font-size: 11px; line-height: 1.4; }

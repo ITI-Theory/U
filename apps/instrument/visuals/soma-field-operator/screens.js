@@ -413,6 +413,39 @@ export function createMaintenanceDeck({ reminders = [] } = {}) {
   return { refresh: render };
 }
 
+// USC in the Engine Room (ISS-127, the chats' usc-in-sm: "a SheerLuck view ... axState"): the model's state, read from
+// public/model/usc.json (sherlock/usc.py app). The states in the epistemic light's order, solid to cracked.
+export const USC_STATES = [
+  ['kernel_verified', 'KERNEL-VERIFIED', '#56f0a2'], ['derived', 'DERIVED', '#5ee7ff'], ['frontier', 'FRONTIER', '#a78bfa'],
+  ['open', 'OPEN', 'rgba(234,245,255,.32)'], ['refuted', 'REFUTED', '#ff5470'], ['inconsistent', 'INCONSISTENT', '#f6c75a'],
+];
+
+async function renderUsc(body, base = '') {
+  let usc = null;
+  try {
+    const r = await fetch(`${base}model/usc.json`);
+    usc = r.ok ? await r.json() : null;
+  } catch {
+    usc = null;
+  }
+  if (!usc?.claims) return;
+  const c = usc.claims;
+  const bar = USC_STATES.filter(([k]) => c[k] > 0)
+    .map(([k, label, colour]) => `<span style="flex:${c[k]};background:${colour}" title="${label}: ${c[k]}"></span>`).join('');
+  const legend = USC_STATES.map(([k, label, colour]) => `<li><i style="background:${colour}"></i>${label} <b>${c[k] ?? 0}</b></li>`).join('');
+  const l = usc.ledgers ?? {};
+  const verdicts = Object.entries(l).filter(([k]) => !['documents', 'rows'].includes(k)).map(([k, v]) => `${v} ${k}`).join(', ');
+  const f = Object.entries(usc.findings ?? {}).map(([tool, s]) => `<li>${tool.toUpperCase()} <b>${s.error}</b> errors, ${s.warning} warnings${s.note ? `, ${s.note} notes` : ''}</li>`).join('');
+  const a = usc.axioms ?? {};
+  body.innerHTML = `
+    <p class="engine-room__usc-total"><b>${c.total}</b> claims</p>
+    <div class="engine-room__usc-bar" role="img" aria-label="The claims by state">${bar}</div>
+    <ul class="engine-room__usc-legend">${legend}</ul>
+    <p>LEDGERS: ${l.rows ?? 0} labelled rows in ${l.documents ?? 0} documents: ${verdicts || 'none'}.</p>
+    <p>AXIOMS: ${a.total ?? 0}, ${a.reach_claims ?? 0} reaching claims, ${a.trivial ?? 0} trivial.</p>
+    <ul class="engine-room__usc-findings">${f}</ul>`;
+}
+
 // The engine room: one page with every setting, for its own window or tablet.
 export function createEngineRoom({ screens, setParam, readParams, styleKeys }) {
   const room = document.createElement('section');
@@ -485,8 +518,13 @@ export function createEngineRoom({ screens, setParam, readParams, styleKeys }) {
         <div class="engine-room__banks">Bridge not checked.</div>
         <button type="button" data-fuel="refresh">CHECK BRIDGE</button>
       </fieldset>
+      <fieldset class="engine-room__usc"><legend>USC: THE MODEL'S STATE</legend>
+        <p class="engine-room__hint">What the compiler says of [T]-Theory now: every claim's state as the Lean kernel computed it, the documents' labels against it, the axioms and what they reach, and the tools' findings. From public/model/usc.json (<code>make -C sherlock usm-data</code>); MOTHER's terminal asks it more.</p>
+        <div class="engine-room__usc-body">Not built here.</div>
+      </fieldset>
     </div>`;
   document.body.append(room);
+  renderUsc(room.querySelector('.engine-room__usc-body'));
   const fxInput = room.querySelector('.engine-room__fx');
   const names = displayNames();
   for (const input of room.querySelectorAll('[data-name]')) {

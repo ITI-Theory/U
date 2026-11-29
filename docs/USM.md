@@ -20,7 +20,7 @@ described; the details live in the app's [README](../apps/instrument/visuals/som
 | SETTINGS | every option with its screen reference in the address (`#reading=`, `#thinkers=`, `#book=`, `#dream=`, `#self=`, `#layout=`, `#clock=`: the dual clock; `#hud=bar`, `#aperture=`; `#dock=rail`: every panel a button down the left edge; `#drawer=route`: the path as a flight plan on the right; `#heart=beat`: a poke each heartbeat at the human scale); the USF MODEL (the catalogue as a branch, or the paper's order) | README: The philosophy settings, LAYOUT |
 | The hall of philosophers | a door per thinker, as bright as the model reads them; the layers guests have written | README: The philosophy settings |
 | The screens and tiles | several windows, a tablet through the relay, the layout as a tree (`tiles.html`), real windows on Windows and Linux | README: Tiles |
-| The Engine Room | the relay, the bridge, MOTHER and H-AL | README: MOTHER / H-AL terminal |
+| The Engine Room | the relay, the bridge, MOTHER and H-AL; USC: THE MODEL'S STATE (the claims by state, the ledgers, the axioms, the findings; public/model/usc.json from `usc.py app`) | README: MOTHER / H-AL terminal |
 
 ## How it is kept true
 

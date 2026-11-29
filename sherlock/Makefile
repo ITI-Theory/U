@@ -287,6 +287,7 @@ usm-data: export
 	mkdir -p $(APPDIR)/public/model
 	cp ../bld/usc/core.json $(APPDIR)/public/model/core.json
 	cd .. && python sherlock/appaudit.py hall
+	$(PYTHON) usc.py app
 
 # The visualisation contract (ISS-127): the core's concepts against the Soma Machine's model; shown, missing,
 # wrong, and the switches no concept claims (unbacked).

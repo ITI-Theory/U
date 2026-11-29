@@ -109,6 +109,16 @@ await app.goto(`${base}/index.html?screen=engine&tile=engine`);
 await app.waitForTimeout(8000);
 ok(await app.title() === 'USM · engine', `a tile's window title: ${await app.title()}`);
 ok(await app.getAttribute('.engine-room__tiles', 'href') === './tiles.html', 'the Engine Room links TILES');
+// USC in the Engine Room (ISS-127): the model's state from public/model/usc.json, the bar's spans its states
+{
+  const { readFileSync } = await import('node:fs');
+  const want = JSON.parse(readFileSync(new URL('../public/model/usc.json', import.meta.url), 'utf8'));
+  const usc = await app.evaluate(() => ({ text: document.querySelector('.engine-room__usc-body')?.textContent.replace(/\s+/g, ' ') ?? '',
+    spans: document.querySelectorAll('.engine-room__usc-bar span').length }));
+  const states = ['kernel_verified', 'derived', 'frontier', 'open', 'refuted', 'inconsistent'].filter(k => want.claims[k] > 0).length;
+  ok(usc.text.includes(`${want.claims.total} claims`) && usc.text.includes(`KERNEL-VERIFIED ${want.claims.kernel_verified}`) && usc.spans === states,
+    `the Engine Room shows USC's state: ${usc.text.slice(0, 80)} (${usc.spans} states)`);
+}
 // tiling inside a tile: the machine docks its own panels by the inside tree, `field` left clear for the canvas
 await app.goto(`${base}/index.html?tile=level&inside=${encodeURIComponent('h(field*2,v(controls,sherlock))')}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
 await app.waitForFunction(() => document.body.dataset.inside !== undefined, null, { timeout: 30000 }).catch(() => {});

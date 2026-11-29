@@ -18,6 +18,7 @@
     python sherlock/usc.py builds            # the build ledger: each target's last success, and those whose last run failed
     python sherlock/usc.py graph [USF|USM|USC]  # the links model drawn, one product at a time -> bld/sherlock/thoughts-*.dot
     python sherlock/usc.py cite [FILE ...]   # a document's claims against the model, at their lines -> bld/sherlock/cite.txt
+    python sherlock/usc.py app               # USC's state for the Engine Room (counts only) -> apps/.../public/model/usc.json
     python sherlock/usc.py git               # every repo: LF everywhere (index and working copy), .gitattributes, strays
     python sherlock/usc.py new REV1 [REV2]   # what's new between two commits or tags: issues opened, closed, boxes ticked
     python sherlock/usc.py layer FILE.usc    # a guest's layer of claims, compiled to Lean against the model (layer.py, ISS-142)
@@ -635,6 +636,43 @@ def cite(files: list[str]) -> int:
     return 1 if errors else 0
 
 
+APP_MODEL = U / "apps" / "instrument" / "visuals" / "soma-field-operator" / "public" / "model"
+
+
+def app_state() -> int:
+    """USC in the Engine Room (ISS-127, the chats' usc-in-sm: "a SheerLuck view ... axState"): the model's state as the
+    app shows it, counts only (nothing private, no dates, so the file changes only when the state does): the claims by
+    computed state, the ledgers' verdicts, the axioms and what they reach, and the tools' findings by severity. From the
+    export and the findings already built (`make -C sherlock usm-data` runs it after the export)."""
+    import json
+    model = json.loads((U / "bld" / "usc" / "model.json").read_text(encoding="utf-8"))
+    verdicts: dict[str, int] = {}
+    for l in model["ledgers"]:
+        for r in l["rows"]:
+            verdicts[r["verdict"]] = verdicts.get(r["verdict"], 0) + 1
+    ax_path = U / "bld" / "sherlock" / "axioms.json"
+    axioms = json.loads(ax_path.read_text(encoding="utf-8"))["axioms"] if ax_path.exists() else []
+    findings = {}
+    for name, f in [("usc", "usc.txt"), ("sherlock", "ledger.txt"), ("cite", "cite.txt"), ("equations", "equations-match.txt")]:
+        path = U / "bld" / "sherlock" / f
+        if path.exists():
+            sev = re.findall(r"^\S.*?:\d+: (error|warning|note): ", path.read_text(encoding="utf-8"), re.M)
+            findings[name] = {s: sev.count(s) for s in ("error", "warning", "note")}
+    data = {"generated": "by `python sherlock/usc.py app` from the model's export; do not edit",
+            "claims": {"total": len(model["claims"]), **model["counts"]},
+            "ledgers": {"documents": len(model["ledgers"]), "rows": sum(verdicts.values()), **dict(sorted(verdicts.items()))},
+            "axioms": {"total": len(axioms), "reach_claims": sum(1 for a in axioms if a.get("claims")),
+                       "trivial": sum(1 for a in axioms if a.get("trivial"))},
+            "findings": findings}
+    APP_MODEL.mkdir(parents=True, exist_ok=True)
+    out = APP_MODEL / "usc.json"
+    out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    c = data["claims"]
+    print(f"usc app: {c['total']} claims ({c['kernel_verified']} kernel-verified, {c['refuted']} refuted), "
+          f"{data['ledgers']['rows']} ledger rows, {len(axioms)} axioms -> {out.relative_to(U).as_posix()}")
+    return 0
+
+
 def graph(only: str = "") -> int:
     """The links model drawn (ISS-136): bld/sherlock/thoughts-<product>.dot, one product at a time (USF, USM, USC): its
     issues (by their tags' areas), and what links to them or from them: chats, papers, the method's rows, Make targets.
@@ -869,6 +907,8 @@ def main() -> int:
         return build_run(sys.argv[2:])
     if len(sys.argv) >= 2 and sys.argv[1] == "builds":
         return builds()
+    if len(sys.argv) >= 2 and sys.argv[1] == "app":
+        return app_state()
     if len(sys.argv) >= 2 and sys.argv[1] == "cite":
         return cite(sys.argv[2:])
     if len(sys.argv) >= 2 and sys.argv[1] == "graph":
