@@ -1,0 +1,40 @@
+# Sherlock affidavit: [T]-Theory: A Course, Atoms (ISS-139: the course's worked answers, kernel-checked).
+id: ttheory-course-ch05
+document: COURSE
+title: '[T]-Theory: A Course, Atoms'
+source:
+  file: Part2/book/field-atlas-textbook/chapters/05-atoms-quantum-scale.md
+  commit: b57f1e8
+  sha256: fbf80de259d2596dbc3c3810354ef9f49cb9c651b76b1b950a28baa19d7fa1ac
+lean: []
+microtheories: {}
+claims:
+- id: Q1
+  quote: $E = 13.606\,(1/4 - 1/9) = 13.606\times0.13889 = 1.8897\,\mathrm{eV}$, so $\lambda = 1239.84/1.8897 = 656.11\,\mathrm{nm}$.
+  lines:
+  - 76
+  kind: internal-arithmetic
+  finding: 'The course (ISS-139): 1/4 - 1/9 = 5/36 = 0.138889; 1239.84/1.8897 = 656.10 nm (the Balmer alpha line from the
+    Rydberg energy)'
+  verdict: confirmed
+  label: kernel-verified
+  lean: null
+  check:
+  - template: diff
+    args:
+    - 1/4
+    - 1/9
+    - 5/36
+  - template: rel-between
+    args:
+    - 0.13889
+    - 5/36
+    - 0
+    - 1/10000
+  - template: rel-between
+    args:
+    - 656.11
+    - 12398400/18897
+    - 0
+    - 1/10000
+  disposition: none

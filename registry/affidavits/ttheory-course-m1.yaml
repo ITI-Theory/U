@@ -1,0 +1,33 @@
+# Sherlock affidavit: [T]-Theory: A Course, Numbers, Units and Scale (ISS-139: the course's worked answers, kernel-checked).
+id: ttheory-course-m1
+document: COURSE
+title: '[T]-Theory: A Course, Numbers, Units and Scale'
+source:
+  file: Part2/book/field-atlas-textbook/chapters/m1-numbers-units-scale.md
+  commit: d297d0d
+  sha256: 4fc79187a77242506b642021c8297c680af0ac8c86cce9e2ffae361e58ad6c95
+lean: []
+microtheories: {}
+claims:
+- id: N1
+  quote: \dfrac{8}{1.06} \times 10^{-6-(-10)} = 7.5 \times 10^{4}$, about seventy-five thousand atoms.
+  lines:
+  - 40
+  kind: internal-arithmetic
+  finding: 'The course (ISS-139): 8/1.06 = 7.55, 7.5 to two figures; -6 - (-10) = 4'
+  verdict: confirmed
+  label: kernel-verified
+  lean: null
+  check:
+  - template: rel-between
+    args:
+    - 7.5
+    - 800/106
+    - 0
+    - 1/100
+  - template: diff
+    args:
+    - -6
+    - -10
+    - 4
+  disposition: none

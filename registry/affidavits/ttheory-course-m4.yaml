@@ -1,0 +1,51 @@
+# Sherlock affidavit: [T]-Theory: A Course, Oscillation (ISS-139: the course's worked answers, kernel-checked).
+id: ttheory-course-m4
+document: COURSE
+title: '[T]-Theory: A Course, Oscillation'
+source:
+  file: Part2/book/field-atlas-textbook/chapters/m4-oscillation.md
+  commit: d297d0d
+  sha256: 250b032c7eb2889635c1b0509341b89d4a37c6cd4091e47e07fad5f60506959e
+lean: []
+microtheories: {}
+claims:
+- id: O1
+  quote: $\omega_0 = \sqrt{200/0.50} = 20\,\mathrm{rad\,s^{-1}}$
+  lines:
+  - 42
+  kind: cross-paper
+  finding: 'The course (ISS-139): 200/0.50 = 400 = 20 squared; the same oscillator, and the same 20 rad/s, as chapter 2'
+  verdict: confirmed
+  label: kernel-verified
+  lean: null
+  check:
+  - template: eq
+    args:
+    - 400
+    - 2000/5
+  values:
+  - quantity: Oscillator-k200-m0.5-Omega0
+    value: 20
+  disposition: none
+- id: O2
+  quote: $|z| = \sqrt{9 + 16} = 5$
+  lines:
+  - 98
+  kind: internal-arithmetic
+  finding: 'The course (ISS-139): 9 + 16 = 25 = 5 squared; and 53.1 + 90 = 143.1 degrees (multiplying by i turns by a right
+    angle)'
+  verdict: confirmed
+  label: kernel-verified
+  lean: null
+  check:
+  - template: sum
+    args:
+    - 9
+    - 16
+    - 25
+  - template: sum
+    args:
+    - 53.1
+    - 90
+    - 143.1
+  disposition: none

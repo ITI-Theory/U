@@ -8416,7 +8416,11 @@ registry 1 of 1. Outside U, not yet: the org page and Dist's README.
       (29 Nov 03:xx, Copilot) Four more chapters: M2, M3, 10 and 11 (registry/affidavits/ttheory-course-{m2,m3,ch10,ch11}):
       their arithmetic kernel-checked (521 of 521) and two values across chapters, both agreeing: carbon-14's half-life
       (5730 years: M2, 10) and the Sun's luminosity (3.83e26 W: M3, 11). One rounding noted: chapter 10's "5730 x 1.74 =
-      9950" (1.74 is log2 3.33 rounded; 5730 x 1.737 = 9953). The course: 10 of 21; the Atlas: 0 of 13.
+      9950" (1.74 is log2 3.33 rounded; 5730 x 1.737 = 9953). Then the rest: chapters 2, 3, 5-9 and M1, M4-M6, the
+      worked answers a rational template can state (ratios, sums, rounding within its stated figures; roots and exponentials
+      stay verify_answers.py's), and a third value across chapters: the k = 200, m = 0.50 oscillator's 20 rad/s (chapter 2,
+      M4), agreeing. **The course: 21 of 21**; 560 of 560 checks kernel-checked. The Atlas: 11 of 16 (left: How to read, The
+      mind palace, theory 1, 2 and the glossary).
 - [x] Coverage in `usc.py check`: a warning per uncovered document, so the editor shows it.
       (29 Nov 03:xx, Copilot) `coverage_findings`: one warning per document no affidavit freezes (Dist's files aside, another
       repository's), in `usc.py check`, so VS Code and Neovim show it at the document's first line. Today: 72 of 96 covered

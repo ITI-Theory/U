@@ -47,3 +47,21 @@ claims:
     - 0.2
     - 10/50
   disposition: none
+- id: R3
+  quote: $\omega_0 = \sqrt{200/0.50} = 20.0\,\mathrm{rad\,s^{-1}}$
+  lines:
+  - 40
+  kind: cross-paper
+  finding: 'The course (ISS-139): 200/0.50 = 400 = 20 squared; the same oscillator, and the same 20 rad/s, as chapter M4'
+  verdict: confirmed
+  label: kernel-verified
+  lean: null
+  check:
+  - template: eq
+    args:
+    - 400
+    - 2000/5
+  values:
+  - quantity: Oscillator-k200-m0.5-Omega0
+    value: 20
+  disposition: none

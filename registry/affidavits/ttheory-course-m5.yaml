@@ -1,0 +1,49 @@
+# Sherlock affidavit: [T]-Theory: A Course, Vectors, Fields and Matrices (ISS-139: the course's worked answers, kernel-checked).
+id: ttheory-course-m5
+document: COURSE
+title: '[T]-Theory: A Course, Vectors, Fields and Matrices'
+source:
+  file: Part2/book/field-atlas-textbook/chapters/m5-vectors-matrices.md
+  commit: b01d50a
+  sha256: 80c0039353327c6b7845eb3d9f067e905fd549193c58c909c21d1c046767554b
+lean: []
+microtheories: {}
+claims:
+- id: V1
+  quote: $\lambda^2 - 4\lambda + 3 = 0$ gives $\lambda = 1$ and $\lambda = 3$.
+  lines:
+  - 130
+  kind: internal-arithmetic
+  finding: 'The course (ISS-139): the roots sum to the trace, 1 + 3 = 4 (and multiply to 3)'
+  verdict: confirmed
+  label: kernel-verified
+  lean: null
+  check:
+  - template: sum
+    args:
+    - 1
+    - 3
+    - 4
+  disposition: none
+- id: V2
+  quote: with magnitude $\sqrt{0.25 + 0.04} = 0.54\,\mathrm{K\,m^{-1}}$
+  lines:
+  - 68
+  kind: internal-arithmetic
+  finding: 'The course (ISS-139): 0.5 squared + 0.2 squared = 0.25 + 0.04 = 0.29, and 0.54 squared = 0.2916'
+  verdict: confirmed
+  label: kernel-verified
+  lean: null
+  check:
+  - template: sum
+    args:
+    - 0.25
+    - 0.04
+    - 0.29
+  - template: rel-between
+    args:
+    - 0.2916
+    - 0.29
+    - 0
+    - 1/100
+  disposition: none

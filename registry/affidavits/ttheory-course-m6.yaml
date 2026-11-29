@@ -1,0 +1,71 @@
+# Sherlock affidavit: [T]-Theory: A Course, Chance (ISS-139: the course's worked answers, kernel-checked).
+id: ttheory-course-m6
+document: COURSE
+title: '[T]-Theory: A Course, Chance'
+source:
+  file: Part2/book/field-atlas-textbook/chapters/m6-chance.md
+  commit: d297d0d
+  sha256: 6d1a35f9bb8a73116d0ed2d45e61ae200b764f17fdcae4e4677946a1cfb30714
+lean: []
+microtheories: {}
+claims:
+- id: P1
+  quote: $\langle X \rangle = (1 + 2 + 3 + 4 + 5 + 6)/6 = 3.5$. $\langle X^2 \rangle = (1 + 4 + 9 + 16 + 25 + 36)/6 = 15.17$.
+    So $\sigma^2 = 15.17 - 12.25 = 2.92$
+  lines:
+  - 36
+  kind: internal-arithmetic
+  finding: 'The course (ISS-139): 21/6 = 3.5; 91/6 = 15.167; 15.17 - 12.25 = 2.92 (exactly 35/12 = 2.917)'
+  verdict: confirmed
+  label: kernel-verified
+  lean: null
+  check:
+  - template: sum
+    args:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 21
+  - template: eq
+    args:
+    - 3.5
+    - 21/6
+  - template: rel-between
+    args:
+    - 15.17
+    - 91/6
+    - 0
+    - 1/1000
+  - template: diff
+    args:
+    - 15.17
+    - 12.25
+    - 2.92
+  disposition: none
+- id: P2
+  quote: The mean is $100 \times 0.5 = 50$, and $\sigma = \sqrt{100} \times 0.5 = 5$. Sixty heads is $2\sigma$ above the mean.
+  lines:
+  - 92
+  kind: internal-arithmetic
+  finding: 'The course (ISS-139): 100 x 0.5 = 50; 10 x 0.5 = 5; 60 - 50 = 10 = 2 sigma'
+  verdict: confirmed
+  label: kernel-verified
+  lean: null
+  check:
+  - template: eq
+    args:
+    - 50
+    - 100/2
+  - template: eq
+    args:
+    - 5
+    - 10/2
+  - template: diff
+    args:
+    - 60
+    - 50
+    - 10
+  disposition: none
