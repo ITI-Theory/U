@@ -12,8 +12,8 @@
 ::: numerical-hits
 **Numerical hits (Planck 2018)**
 
-- $\Omega_\Lambda = 7/11$ **(93.2%)**: dark energy as compactified vacuum
-- $\Omega_c = 3/11$ **(97.1%)**: dark matter as spatial vacuum; gravity only;
+- $\Omega_\Lambda = 7/11$ **(92.9%)**: dark energy as compactified vacuum
+- $\Omega_c = 3/11$ **(96.9%)**: dark matter as spatial vacuum; gravity only;
 	no direct detection possible
 - $w = -1$ exact: live knife-edge test, DESI DR1 and Euclid
 

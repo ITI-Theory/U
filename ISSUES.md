@@ -7679,6 +7679,9 @@ and their verdicts change: that is the witness.
 - [ ] Ω_Λ = 7/11 as zeroth order; "95.5%" is 1 - 1/22, a shortfall (closure makes it curvature, > 23σ); 15/22
       pre-registered or not (desk: the fractions): cheatsheet 15, 20; P21 144, 360; P22 466; the philosophy
       book 208, 899; the physics book 160, 214. CS3; rows COSMO-1, 2, 3.
+      (29 Nov 23:5x, Copilot) Arithmetic only, the framing stays yours: the cheatsheet's panel gave 7/11 as 93.2%
+      and 3/11 as 97.1% of Planck's values; they are 92.9% (P21: 0.929) and 96.9% (P22: 3.1% high). Corrected; no
+      affidavit held them.
 - [x] Gravity's k is the cosmic mode (σ ≥ 18): wherever k(σ) is given per scale (cheatsheet 158-160). Row GRAV-2.
       (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) The cheatsheet's 20-scale map says
       it: gravity's k is the cosmic one (σ ≥ 18, k ≈ H₀/c); a local k would be a graviton mass the waves exclude
