@@ -12,8 +12,8 @@ document: P4
 title: "The Soma-Field Research Programme: Method, Model, and Computational Test"
 source:
   file: paper/soma/soma-field-synthesis/soma-field-synthesis.md
-  commit: 6775240
-  sha256: 96adba5ba50a8c4178d781b596d0c0ef2c79b710b89301472b120be80ddb42a0
+  commit: ed3c524
+  sha256: 6375e8766fdbd550225a066163904bd19caeb4a62febdacb921c1cf0b8cdae61
 lean: []
 microtheories: {}
 claims:
@@ -41,20 +41,12 @@ claims:
     quote: 'the current repository still contains seven real'
     lines: [196, 211, 213, 214]
     kind: cross-paper
-    finding: >-
-      the verification-threshold section states that "the current repository still
-      contains seven real `sorry` markers", but five other programme affidavits agree
-      the count is five (USF-SorryCount, quoted by soma-field-paper F4,
-      experimental-validation X12, universal-somatic-field U10, and usf-euclidean-qft
-      E5/E6) — this synthesis document gives a different sorry count from every other
-      paper in the programme that states one
+    finding: 'the verification-threshold section says the repository "still contains seven real `sorry` markers"; it has none (five were closed in October 2026; count_sorries.py and the Lean export count 0; every other paper that states a count says none): stale, to correct at the synthesis''s next version'
     verdict: contradicted
     label: kernel-verified
     lean: null
-    check: [{template: ne, args: [7, 5]}]
-    values:
-      - {quantity: Synth-SorryCountStated, value: 7}
-      - {quantity: USF-SorryCount, value: 5}
+    check: [{args: [7, 0], template: ne}]
+    values: [{quantity: Synth-SorryCountStated, value: 7}, {quantity: USF-SorryCount, value: 0}]
     disposition: open
   - id: Y3
     quote: 'spans six papers'

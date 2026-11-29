@@ -10,8 +10,8 @@ document: P14
 title: "The Universal Somatic Field as a Euclidean Quantum Field Theory: Osterwalder\u2013Schrader Axiom Verification via Lean 4"
 source:
   file: paper/soma/usf-euclidean-qft/usf-euclidean-qft.md
-  commit: 77ecb57
-  sha256: 6335f6272323dd016479234902c93b1c718761ba0c401e565a75cf40cca42fb3
+  commit: 641f3b4
+  sha256: be7c20fdc062b5d0cb95b7d43f430dc1a4771f76a7e532a12e48c172527f5f3b
 lean: []
 microtheories: {}
 claims:
@@ -95,39 +95,27 @@ claims:
       - {quantity: OSQFT-GffLeanLineCount, value: 32000}
     disposition: none
   - id: E5
-    quote: 'five real sorries'
-    lines: [13, 205, 318]
+    quote: no real sorry left
+    lines: [13, 216, 217, 333]
     kind: internal-duplicate-mismatch
-    finding: >-
-      the repository-wide sorry count is stated as "five real sorries" in
-      the abstract (line 13) and the Conclusion (line 318), and as "five
-      real `sorry`s in other files" in Section 4.2 (line 205) — all three
-      restatements of this count agree on five, and are consistent with the
-      same section's statement that `USF_OSAxioms.lean` itself contains no
-      `sorry`
+    finding: 'the abstract, Section 4.2 and the Conclusion agree: no real sorry left in the repository (the five closed in October 2026), and USF_OSAxioms.lean has none'
     verdict: confirmed
     label: kernel-verified
     lean: null
-    check: [{template: eq, args: [5, 5]}]
-    values:
-      - {quantity: USF-SorryCount, value: 5}
-    disposition: none
+    check: [{args: [0, 0], template: eq}]
+    values: [{quantity: USF-SorryCount, value: 0}]
+    disposition: '29 Nov: re-frozen at the document''s latest version (ISS-130, the sorry count and QUANT-EXP-1 restated together)'
   - id: E6
-    quote: 'five real sorries'
-    lines: [13, 318]
+    quote: no real sorry left
+    lines: [13, 333]
     kind: cross-paper
-    finding: >-
-      this paper's own repository-wide sorry count ("five real sorries",
-      abstract and Conclusion) agrees with the USF-SorryCount=5 already
-      agreed across the corpus (experimental-validation claim X12,
-      universal-somatic-field claim U10)
+    finding: the paper's count (none left) agrees with USF-SorryCount 0 across the programme (experimental-validation X12, universal-somatic-field U10, soma-field-paper F4)
     verdict: confirmed
     label: kernel-verified
     lean: null
-    check: [{template: eq, args: [5, 5]}]
-    values:
-      - {quantity: USF-SorryCount, value: 5}
-    disposition: none
+    check: [{args: [0, 0], template: eq}]
+    values: [{quantity: USF-SorryCount, value: 0}]
+    disposition: '29 Nov: re-frozen at the document''s latest version (ISS-130, the sorry count and QUANT-EXP-1 restated together)'
   - id: E7
     quote: '\mathbb{R}^4'
     lines: [101, 120, 213]

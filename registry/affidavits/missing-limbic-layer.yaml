@@ -5,8 +5,8 @@ document: P13
 title: "The Missing Limbic Layer: A Somatic Field Extension of Hopfield Networks via the Correspondence Principle"
 source:
   file: paper/soma/missing-limbic-layer/missing-limbic-layer.md
-  commit: e3747df
-  sha256: 11aa557e5b07eb3b799fe9964d12c267b93b195227e3a3d2481d68e775999db2
+  commit: 6e0496f
+  sha256: 5c8562dc6b2249117de6ee58b89b2b6e9484f0b89a7debb9f22879038f7d2ff3
 lean: []
 microtheories: {}
 claims:
@@ -101,18 +101,16 @@ claims:
     check: [{template: eq, args: [0.14, 0.14]}]
     disposition: none
   - id: M9
-    quote: 'reached the target in 3/3 barrier cases; the cold classical baseline achieved 0/48.'
-    lines: [241, 242, 365]
+    quote: Awe-dominant states from 0.25 to 0.41, while a cold classical Langevin run from the Fear basin reached Awe in 0 of 200 runs
+    lines: [271, 272, 273, 396]
     kind: internal-duplicate-mismatch
-    finding: the QUANT-EXP-1 counts (3/3 quantum-adjacent, 0/48 cold classical) are restated identically in the Falsifiability section and the Conclusion
+    finding: QUANT-EXP-1's figures (the Awe-dominant occupancy 0.25 to 0.41 under a fast anneal; 0 of 200 cold classical runs) stated alike in the Falsifiability section and the Conclusion
     verdict: consistent
     label: kernel-verified
     lean: null
-    check: [{template: eq, args: [1, 1]}, {template: eq, args: [0, 0]}]
-    values:
-      - {quantity: FMHN-ReachabilityQuantumSuccessRate, value: 3/3}
-      - {quantity: FMHN-ReachabilityClassicalSuccessRate, value: 0/48}
-    disposition: none
+    check: [{args: [0.25, 0.41], template: lt}, {args: [0, 0], template: eq}]
+    values: [{quantity: QuantExp1-AweOccupancyBaseline, value: 0.25}, {quantity: QuantExp1-AweOccupancyAnneal, value: 0.41}, {quantity: FMHN-ReachabilityClassicalSuccessRate, value: 0/200}]
+    disposition: '29 Nov: re-frozen at the document''s latest version (ISS-130, the sorry count and QUANT-EXP-1 restated together)'
   - id: M10
     levels: [whole-brain-cemi, human-vertebrate]
     concepts: [limbic-tunnelling]

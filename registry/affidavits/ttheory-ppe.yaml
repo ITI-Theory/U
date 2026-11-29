@@ -4,8 +4,8 @@ document: BOOK-ppe
 title: '[T]-Theory: PPE'
 source:
   file: books/T-Theory/ppe/book-ppe.md
-  commit: 7ec7efa
-  sha256: de52702dc5be738a41c954533fcd2ad0c9361fd1726ae4a5c81d76d0429b7a73
+  commit: 8743f5e
+  sha256: 8d8ed9749b6e86d2b5640a3adb890f83e7116880baa1b4f688c8a0a50cbee325
 lean: []
 microtheories: {}
 claims:
@@ -150,13 +150,12 @@ claims:
     - 5
   disposition: none
 - id: PPE8
-  quote: '| Five real `sorry`s remain project-wide; no global no-sorries claim is made. | `interpretive` | Method chapter |'
-  lines:
-  - 614
+  quote: '| No real `sorry` remains in the programme''s own Lean (five were closed in October 2026); axioms remain, so no global "everything is proved" claim is made. | `empirical-result` | Method chapter |'
+  lines: [614]
   kind: ledger
-  finding: true of the source (five `sorry` markers, in BRECVEMAVariational 2, DyadicField 2, SomaNetwork 1) but incomplete as a measure, since the Lean export (towers.json) shows 20 declarations resting on sorry, including ScaleUniverse's, which depend on one transitively; the sentence should say both
+  finding: 'true: count_sorries.py and the Lean export (towers.json) count 0; the axioms remain, as the row says'
   verdict: consistent
   label: kernel-verified
   lean: null
   ledger: bld/sherlock/towers.json
-  disposition: open
+  disposition: '29 Nov: re-frozen at the document''s latest version (ISS-130, the sorry count and QUANT-EXP-1 restated together)'

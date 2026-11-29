@@ -4,8 +4,8 @@ document: BOOK-physics
 title: '[T]-Theory: Physics'
 source:
   file: books/T-Theory/physics/book-physics.md
-  commit: 7ec7efa
-  sha256: 5fa187c0c655e5f25333f3ae2c02663405bffdd3931b496dc34f8ec80c440db1
+  commit: 8743f5e
+  sha256: d2f417d657c3b5713ae31f6cf03a597b5d06ce8b224303bf05f738c2d23b8be8
 lean: []
 microtheories: {}
 claims:
@@ -50,12 +50,8 @@ claims:
     - 3
   disposition: none
 - id: Y3
-  quote: so $\Lambda_{\mathrm{USF}}/\Lambda_{\mathrm{obs}}=(7/11)/0.6847\approx0.93$ [@planck2018cosmology] `derived-under-assumptions`. The agreement is at the 7.1 per cent level. It is a comparison, not a precision cosmological fit.
-  lines:
-  - 201
-  - 202
-  - 208
-  - 212
+  quote: so $\Lambda_{\mathrm{USF}}/\Lambda_{\mathrm{obs}}=(7/11)/0.6847\approx0.93$ [@planck2018cosmology] `derived-under-assumptions`. The agreement is at the 7.1 per cent level.
+  lines: [214]
   kind: internal-arithmetic
   finding: the cosmology section states Lambda_USF/Lambda_obs=(7/11)/0.6847≈0.93 and a 7.1 percent discrepancy; recomputing the fractional discrepancy gives about 7.06 percent
   verdict: consistent
@@ -119,13 +115,12 @@ claims:
   - quantity: USF-CosmologicalConstantObserved
     value: '1.09e-52'
 - id: Y6
-  quote: '| Five real `sorry`s remain project-wide. | `interpretive` | Lean proof-file audit |'
-  lines:
-  - 496
+  quote: '| No real `sorry` remains in the programme''s own Lean (five were closed in October 2026); axioms remain. | `empirical-result` | Lean proof-file audit |'
+  lines: [518]
   kind: ledger
-  finding: true of the source (five `sorry` markers, in BRECVEMAVariational 2, DyadicField 2, SomaNetwork 1) but incomplete as a measure, since the Lean export (towers.json) shows 20 declarations resting on sorry, including ScaleUniverse's, which depend on one transitively; the sentence should say both
+  finding: 'true: count_sorries.py and the Lean export (towers.json) count 0; nothing rests on a sorry'
   verdict: consistent
   label: kernel-verified
   lean: null
   ledger: bld/sherlock/towers.json
-  disposition: open
+  disposition: '29 Nov: re-frozen at the document''s latest version (ISS-130, the sorry count and QUANT-EXP-1 restated together)'

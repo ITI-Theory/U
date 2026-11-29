@@ -9,8 +9,8 @@ document: P1
 title: "The Soma-Field: A Wave-Based Model of Emotional Dynamics and Its Clinical Implications"
 source:
   file: paper/soma/soma-field-paper/soma-field-paper.md
-  commit: 25d893e
-  sha256: 0aa35626da09190cd97203248e95977fa1ce557a2391085a6a4125811afc4105
+  commit: 255e458
+  sha256: c90cd713a31de12b701168e6dd3a5c685aae8424ac89a15fb89a67f56f5c27aa
 lean: []
 microtheories: {}
 claims:
@@ -80,23 +80,16 @@ claims:
       - {quantity: USF-NonCompactDimensionCount, value: 4}
     disposition: none
   - id: F4
-    quote: 'The repository has five real sorries'
-    lines: [1245, 2594]
+    quote: No real sorry remains in the repository's own Lean (five were closed in October 2026)
+    lines: [1280, 2655, 2656]
     kind: cross-paper
-    finding: >-
-      the Limitations section states "the repository has five real sorries"
-      and Appendix C.9 restates "the five real project-wide `sorry` markers
-      recorded in the proof-status ledger" — the same count stated twice in
-      this paper, and it agrees with the cross-paper USF-SorryCount already
-      quoted (as 5) by the experimental-validation and universal-somatic-field
-      affidavits
+    finding: no real sorry remains (five closed in October 2026), stated in the QFT status update and again in Appendix C.9; count_sorries.py and the Lean export count 0
     verdict: confirmed
     label: kernel-verified
     lean: null
-    check: [{template: eq, args: [5, 5]}]
-    values:
-      - {quantity: USF-SorryCount, value: 5}
-    disposition: none
+    check: [{args: [0, 0], template: eq}]
+    values: [{quantity: USF-SorryCount, value: 0}]
+    disposition: '29 Nov: re-frozen at the document''s latest version (ISS-130, the sorry count and QUANT-EXP-1 restated together)'
   - id: F5
     quote: 'Section 6 describes the Soma-Field'
     lines: [112, 113, 941, 1024]

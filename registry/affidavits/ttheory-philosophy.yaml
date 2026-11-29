@@ -4,8 +4,8 @@ document: BOOK-philosophy
 title: '[T]-Theory: Philosophy'
 source:
   file: books/T-Theory/philosophy/book-philosophy.md
-  commit: 7ec7efa
-  sha256: a360e569a62ad076f93baf34580e7cfb5c03a15910cbcc47ef0b5277e42e2e4e
+  commit: 8743f5e
+  sha256: 9e05deab58a17a73bc0cf18a64d7cfafab3134a4a7fe6c31cfb3c7e6ecbca26b
 lean: []
 microtheories: {}
 claims:
@@ -91,16 +91,15 @@ claims:
   - quantity: USF-DarkEnergyFraction-Planck2018
     value: 0.6847
 - id: P5
-  quote: '| The Lean surface contains axioms and five real `sorry`s; the whole programme is not fully verified. | `empirical-result` | `paper/FieldAxioms.lean`; `paper/proofs/BRECVEMAVariational.lean`; `paper/proofs/DyadicField.lean`; `paper/proofs/SomaNetwork.lean` |'
-  lines:
-  - 287
+  quote: '| The Lean surface contains axioms and placeholder theorems (no real `sorry` since October 2026); the whole programme is not fully verified. | `empirical-result` | `paper/FieldAxioms.lean`; `paper/scripts/count_sorries.py` |'
+  lines: [289]
   kind: ledger
-  finding: true of the source (five `sorry` markers, in BRECVEMAVariational 2, DyadicField 2, SomaNetwork 1) but incomplete as a measure, since the Lean export (towers.json) shows 20 declarations resting on sorry, including ScaleUniverse's, which depend on one transitively; the sentence should say both
+  finding: 'true: no real sorry (count_sorries.py 0; the Lean export 0, nothing rests on one), axioms and placeholders remain'
   verdict: consistent
   label: kernel-verified
   lean: null
   ledger: bld/sherlock/towers.json
-  disposition: open
+  disposition: '29 Nov: re-frozen at the document''s latest version (ISS-130, the sorry count and QUANT-EXP-1 restated together)'
 - id: P6
   quote: The Phase Dot preface is the source record's governing witness. It says that, after a 7,000-franc legal bill in February 2026, Johnson spent four months under a blanket with a phone, typing to machines while earlier hospital memories returned. It also reports an early childhood hospital admission and later speech delay as family testimony, not remembered experience. The stated aim was survival through triggered freezes, not the planned production of papers, proofs, and an app. That origin is discovery context. It can explain urgency, metaphors, and attention; it cannot justify equations or empirical claims.
   lines:
@@ -118,9 +117,8 @@ claims:
     - 4
   disposition: none
 - id: P7
-  quote: '| The build practice is run/build/inspect/fix/rerun/commit/package. | `empirical-result` | `Part2/book/phase-dot/phase-dot.md`; `paper/scripts/paper_status.py`; `paper/scripts/package_papers.py` |'
-  lines:
-  - 402
+  quote: '| The build practice is run/build/inspect/fix/rerun/commit/package. | `empirical-result` | `Me/books/phase-dot/phase-dot.md`; `paper/scripts/paper_status.py`; `paper/scripts/package_papers.py` |'
+  lines: [404]
   kind: internal-count
   finding: 'the build-practice row lists six steps: run, build, inspect, fix, rerun, commit/package'
   verdict: confirmed
@@ -136,12 +134,10 @@ claims:
     - 1
     - 1
     - 6
-  disposition: none
+  disposition: '29 Nov: re-frozen at the document''s latest version (ISS-130, the sorry count and QUANT-EXP-1 restated together)'
 - id: P8
-  quote: (\nabla^2+k^2)G(x,x')=\delta(x-x'),
-  lines:
-  - 174
-  - 180
+  quote: (\nabla^2+k^2)G(x,x')=-\delta(x-x'),
+  lines: [174]
   kind: ledger
   finding: the stationary Helmholtz form and the time-dependent Klein-Gordon form with one letter k for two physics, as in
     the cheatsheet (CS9)

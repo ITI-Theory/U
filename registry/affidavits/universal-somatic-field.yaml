@@ -4,8 +4,8 @@ document: P20
 title: "The Universal Somatic Field: Green's Functions as Scale-Invariant Oscillators across Twenty Scale Levels"
 source:
   file: paper/soma/universal-somatic-field/universal-somatic-field.md
-  commit: 401efc1
-  sha256: e11b7d4fb63338b33df0591088ad60661685219441391a46a13ea57f3d03a067
+  commit: 8743f5e
+  sha256: adf53da2c60e074be5ba2bee2a3b44e45b2f65ad7b5b5dbd7dbf84d110db8827
 lean: []
 microtheories: {}
 claims:
@@ -129,19 +129,16 @@ claims:
       - {quantity: USF-FormalisationFileCount, value: 5}
     disposition: none
   - id: U10
-    quote: five real sorries
-    lines: [424, 579]
+    quote: the current proof surface contains no real sorry
+    lines: [433, 592, 593]
     kind: internal-duplicate-mismatch
-    finding: >-
-      the proof-surface sorry count (5) is restated unchanged near the end
-      of the paper ("still contains five real `sorry`s")
+    finding: no real sorry remains on the proof surface (five closed in October 2026), stated twice; count_sorries.py and the Lean export count 0
     verdict: consistent
     label: kernel-verified
     lean: null
-    check: [{template: eq, args: [5, 5]}]
-    values:
-      - {quantity: USF-SorryCount, value: 5}
-    disposition: none
+    check: [{args: [0, 0], template: eq}]
+    values: [{quantity: USF-SorryCount, value: 0}]
+    disposition: '29 Nov: re-frozen at the document''s latest version (ISS-130, the sorry count and QUANT-EXP-1 restated together)'
   - id: U11
     quote: '\mathbb{R}^8$ is a time-dependent vector in the'
     lines: [452, 484, 488, 539]

@@ -13,8 +13,8 @@ document: P12
 title: "Experimental Benchmarks for the Universal Somatic Field Framework: Four-Model Comparison, MNIST Prototype, Macroscopic Synchronisation Analogies, and the God-Knob Hysteresis Test"
 source:
   file: paper/soma/experimental-validation/experimental-validation.md
-  commit: c9a42c0
-  sha256: 0420422619605c76fc82e5ff2f3e4b28b95d4211f1207479eb0418efdcca4eb9
+  commit: f40d138
+  sha256: 42474040041b6511b5c61ba9d026c1bf11c7a8bbacfbddc97f390dca98e9494e
 lean: []
 microtheories: {}
 claims:
@@ -65,18 +65,15 @@ claims:
       - {quantity: ExpVal-MacroscopicAnalogyCount, value: 3}
     disposition: none
   - id: X4
-    quote: '(W ∈ {8, 10, 12})'
-    lines: [290, 291]
+    quote: barriers W ∈ {8, 10, 12}
+    lines: [291]
     kind: internal-count
-    finding: >-
-      the three listed barrier values W ∈ {8, 10, 12} number exactly three,
-      matching the stated numerator of the "3/3 barrier cases" reachability
-      count
+    finding: the barrier values at which QUANT-EXP-1's anneal is reported, W ∈ {8, 10, 12}, number three
     verdict: confirmed
     label: kernel-verified
     lean: null
     check: [{template: eq, args: [3, 3]}]
-    disposition: none
+    disposition: '29 Nov: re-frozen at the document''s latest version (ISS-130, the sorry count and QUANT-EXP-1 restated together)'
   - id: X5
     quote: 'presents five benchmark designs'
     lines: [14, 22, 321]
@@ -155,50 +152,38 @@ claims:
       - {quantity: ExpVal-MnistPrototypeDimension, value: 20}
     disposition: none
   - id: X10
-    quote: '3/3 barrier cases'
-    lines: [290]
+    quote: from 0.25 to 0.41
+    lines: [290, 291]
     kind: cross-paper
-    finding: >-
-      the stated 3/3 quantum-adjacent reachability rate for QUANT-EXP-1
-      matches FMHN-ReachabilityQuantumSuccessRate (3/3) quoted for the same
-      experiment in missing-limbic-layer.yaml M9
+    finding: a fast transverse-field anneal raises the Awe-dominant occupancy from the 0.25 chance baseline to 0.41, the figures missing-limbic-layer M9 states
     verdict: consistent
     label: kernel-verified
     lean: null
-    check: [{template: eq, args: [1, 1]}]
-    values:
-      - {quantity: FMHN-ReachabilityQuantumSuccessRate, value: 3/3}
-    disposition: none
+    check: [{args: [0.25, 0.41], template: lt}]
+    values: [{quantity: QuantExp1-AweOccupancyBaseline, value: 0.25}, {quantity: QuantExp1-AweOccupancyAnneal, value: 0.41}]
+    disposition: '29 Nov: re-frozen at the document''s latest version (ISS-130, the sorry count and QUANT-EXP-1 restated together)'
   - id: X11
-    quote: 'failed in 0/48 runs'
+    quote: reaches Awe in 0 of 200 runs
     lines: [292]
     kind: cross-paper
-    finding: >-
-      the stated 0/48 cold-classical-baseline failure rate for QUANT-EXP-1
-      matches FMHN-ReachabilityClassicalSuccessRate (0/48) quoted for the
-      same experiment in missing-limbic-layer.yaml M9
+    finding: the cold classical Langevin run from the Fear basin reaches Awe in 0 of 200 runs, as missing-limbic-layer M9 states
     verdict: consistent
     label: kernel-verified
     lean: null
-    check: [{template: eq, args: [0, 0]}]
-    values:
-      - {quantity: FMHN-ReachabilityClassicalSuccessRate, value: 0/48}
-    disposition: none
+    check: [{args: [0, 0], template: eq}]
+    values: [{quantity: FMHN-ReachabilityClassicalSuccessRate, value: 0/200}]
+    disposition: '29 Nov: re-frozen at the document''s latest version (ISS-130, the sorry count and QUANT-EXP-1 restated together)'
   - id: X12
-    quote: 'five remaining real'
+    quote: no remaining real
     lines: [35, 36]
     kind: cross-paper
-    finding: >-
-      the "five remaining real `sorry`s project-wide" count matches
-      USF-SorryCount (5) quoted in universal-somatic-field.yaml U10 ("five
-      real sorries")
+    finding: 'no real sorry remains project-wide (five were closed in October 2026): paper/scripts/count_sorries.py and the Lean export (towers.json) both count 0'
     verdict: consistent
     label: kernel-verified
     lean: null
-    check: [{template: eq, args: [5, 5]}]
-    values:
-      - {quantity: USF-SorryCount, value: 5}
-    disposition: none
+    check: [{args: [0, 0], template: eq}]
+    values: [{quantity: USF-SorryCount, value: 0}]
+    disposition: '29 Nov: re-frozen at the document''s latest version (ISS-130, the sorry count and QUANT-EXP-1 restated together)'
 
 # TYPING: "QUANT-EXP-1" is treated throughout as the name of a published
 # experiment/result (an event or exhibit), not a physical quantity or a
