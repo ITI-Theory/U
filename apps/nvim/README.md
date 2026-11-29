@@ -35,4 +35,8 @@ outside it (the chats).
 tile `app:nvim{v(chat*2,h(ideas,term))}` starts Neovide so (ISS-143). Its check, from the clone:
 `nvim --headless --clean -l apps/nvim/tests/layout_check.lua`.
 
+In the Soma Machine's shell (MOTHER's `/shell`, the Neovim profile) Neovim starts at home: `require('usc').home()`,
+the model's marks on, the current work open, the models one key away (`<leader>um`, `ul`, `ub`, ...; `:help usc`).
+Its check: `nvim --headless --clean -l apps/nvim/tests/home_check.lua`.
+
 © Alistair Johnson. Code Apache-2.0.

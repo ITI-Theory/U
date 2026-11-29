@@ -394,6 +394,33 @@ function M.lsp(buf)
     { bufnr = buf or vim.api.nvim_get_current_buf() })
 end
 
+-- The editor's home (ISS-129: "the whole USM like an emacs"): what the Soma Machine's shell starts Neovim with
+-- (MOTHER /shell, the Neovim profile). The model's marks on, the models one key away (<leader>u...: buffer-free,
+-- set only here, so a user's own maps elsewhere are untouched), and the current work open.
+M.home_keys = {
+  { "um", function() require("usc.model").toggle(root()) end, "USC: the model beside the text (toggle)" },
+  { "ul", function() require("usc.model").lean(false) end, "USC: this line's claim, at its Lean" },
+  { "uL", function() require("usc.model").lean(true) end, "USC: the programme's Lean its witness names" },
+  { "ub", function() require("usc.model").back() end, "USC: from the Lean back to the documents" },
+  { "uc", function() M.usc_check() end, "USC: check (the findings as diagnostics)" },
+  { "uv", function() M.view() end, "USC: this file in the Soma Machine" },
+  { "ui", function() M.ideas() end, "USC: the ideas list" },
+  { "uw", function() require("usc.layout").apply("v(current*2,h(issues,term))", root()) end, "USC: the work layout" },
+}
+
+function M.home()
+  for _, k in ipairs(M.home_keys) do
+    vim.keymap.set("n", "<leader>" .. k[1], k[2], { desc = k[3] })
+  end
+  local r = root()
+  if r then
+    vim.cmd.edit(vim.fn.fnameescape(r .. "/docs/agent/CURRENT.md"))
+    local model = require("usc.model")
+    if not model.on then model.toggle(r) end
+  end
+  vim.notify("USC home: <leader>um the model, ul its Lean, ub back, uc check, uv the Soma Machine, ui ideas, uw the work layout")
+end
+
 function M.setup(opts)
   M.app_url = (opts or {}).app_url or M.app_url
   local cmd = vim.api.nvim_create_user_command

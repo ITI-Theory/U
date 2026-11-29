@@ -7424,7 +7424,11 @@ Code and Neovim plugins (18 Nov).
       [note]` (tag the lines as an IDEA where it was said; asks for what is missing) and `:UscIdeas`; it finds
       U from a chat in Me ($USC_U or ~/prj/git/ITI-Theory/U). Tested headless (U.Dot 337dae9).
 - (moved to ISS-081, 27 Nov) first use: `usc-vim` on a chat in Me/chats/Inbox, `<space>ui` on a good line.…
-- [ ] The Soma Machine's shell (MOTHER `/shell`) as the editor's home, the models one key away.
+- [x] The Soma Machine's shell (MOTHER `/shell`) as the editor's home, the models one key away.
+      (29 Nov 02:xx, Copilot) The shell's Neovim profile starts `nvim --cmd "set rtp^=<U>/apps/nvim" -c "lua
+      require('usc').home()"`: usc.nvim loaded whatever the user's config, the model's marks on, docs/agent/CURRENT.md
+      open, and `<leader>u` keys for the model, a claim's Lean and back, the check, the Soma Machine view, the ideas and
+      the work layout (`:UscLayout`), set only there. Check: apps/nvim/tests/home_check.lua (10 ok).
 - [x] (27 Nov) The chats' threads queued here: 20261120_140700 sm-as-dev-env, mother-neovim and
       plugin-strategy; 20261118_215825 vscode-plugin.
 

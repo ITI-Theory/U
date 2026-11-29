@@ -477,7 +477,9 @@ def shell_profiles() -> dict[str, dict]:
             "label": "Neovim",
             "enabled": bool(nvim),
             "hint": "" if nvim else "install Neovim, e.g. scoop install neovim",
-            "argv": [nvim] if nvim else None,
+            # the editor's home (ISS-129): usc.nvim on the path whatever the user's config, the models one key away
+            "argv": [nvim, "--cmd", "set runtimepath^=" + (DEFAULT_SHELL_CWD / "apps" / "nvim").as_posix(),
+                     "-c", "lua require('usc').home()"] if nvim else None,
         },
         "python": {
             "label": "Python (mother venv)",
