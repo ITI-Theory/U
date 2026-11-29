@@ -38,13 +38,30 @@ NOT_LEAN_LINE = "<!-- not-lean -->"
 HYPOTHETICAL = re.compile(r"\b(theorem|lemma|definition|axiom)\s+(called|named)\s+`", re.I)
 MODULES = {".".join(f.relative_to(d).with_suffix("").parts)
            for d in (U / "sherlock", U / "paper" / "proofs") for f in d.rglob("*.lean") if ".lake" not in f.parts}
+
+
+def model_modules() -> set[str]:
+    """The publications' Lean model (TTheory/): its modules and the namespaces they open, which a book cites as its
+    model (`TTheory.Books.SocialScience`, `...SocialScience.Dyadic`): a module, not a declaration to resolve."""
+    out = set()
+    for f in (U / "TTheory").rglob("*.lean"):
+        mod = ".".join(f.relative_to(U).with_suffix("").parts)
+        out.add(mod)
+        for ns in re.findall(r"^\s*namespace\s+([\w.]+)", f.read_text(encoding="utf-8"), re.M):
+            out.add(ns if ns.startswith("TTheory.") else f"{mod}.{ns}")
+    return out
+
+
+MODULES |= model_modules()
 SHERLOCK_SRC = "\n".join(p.read_text(encoding="utf-8") for p in (U / "sherlock").rglob("*.lean")
                          if ".lake" not in p.parts)
 
 
 def looks_lean(n: str) -> bool:
     # snake_case with an underscore, or Module.name; not files, Python modules or symbols like T_c
+    # a dotted name with a lowercase root is a setting, an API or a file (sherlock.codeLens, pandoc.read, local.mk)
     return (("_" in n or "." in n) and not NOT_LEAN.search(n) and not n.startswith(".")
+            and not ("." in n and n[0].islower())
             and not re.fullmatch(r"[A-Za-z]_[A-Za-z0-9]{1,3}", n))
 
 

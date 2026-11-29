@@ -317,13 +317,24 @@ async function main() {
             const visible = r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && Number(cs.opacity) > 0.05
               && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth && !el.closest('[hidden]');
             if (!visible) continue;
+            // on screen, not only in the page: clipped by every scrolling or clipping ancestor (a panel's rows below its
+            // fold are in the DOM but not seen; ISS-127)
+            let clip = { l: Math.max(0, r.left), t: Math.max(0, r.top), r: Math.min(innerWidth, r.right), b: Math.min(innerHeight, r.bottom) };
+            for (let a = el.parentElement; a && clip.r - clip.l > 1 && clip.b - clip.t > 1; a = a.parentElement) {
+              const ac = getComputedStyle(a);
+              if (ac.overflowX === 'visible' && ac.overflowY === 'visible') continue;
+              const ar = a.getBoundingClientRect();
+              clip = { l: Math.max(clip.l, ar.left), t: Math.max(clip.t, ar.top), r: Math.min(clip.r, ar.right), b: Math.min(clip.b, ar.bottom) };
+            }
+            if (clip.r - clip.l <= 1 || clip.b - clip.t <= 1) continue;
             const key = `${own}@${Math.round(r.x)},${Math.round(r.y)}`;
             if (seen.has(key)) continue;
             seen.add(key);
             out.push({ text: own, tag: el.tagName.toLowerCase(), id: el.id || null, cls: el.className && typeof el.className === 'string' ? el.className.split(' ')[0] : null,
               box: [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)] });
           }
-          return { render: window.__somaLastRender ?? null, tTheory: document.querySelector('#t-theory-toggle')?.getAttribute('aria-pressed') ?? null, items: out };
+          return { render: window.__somaLastRender ?? null, tTheory: document.querySelector('#t-theory-toggle')?.getAttribute('aria-pressed') ?? null,
+            viewport: { width: innerWidth, height: innerHeight }, items: out };
         });
         await writeFile(path.join(args.out, `${stem}.dom.json`), JSON.stringify(dom, null, 1));
         manifest.audit.push(record(level, { dim, file: `${stem}.png`, dom: `${stem}.dom.json`, rendered: dom.render, sha256: sha256(buffer) }));

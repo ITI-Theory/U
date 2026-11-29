@@ -57,7 +57,7 @@ developer setting; reader mode must not display them.
 `apps/instrument/visuals/soma-field-operator/generated/app-data.js` exports:
 
 - `levels`: array of level records.
-- `paths`: array of path records with parsed `edge_records`.
+- `paths`: array of path records with parsed `edge_records`. <!-- not-lean -->
 - `models`: array of model records; coordinates are model-local.
 - `eras`: ordered time-axis records from `eras.yaml`.
 - `lenses`: lens catalogue.
@@ -73,7 +73,7 @@ Run `npm run generate` in the operator app or `make operator-generate` from `U/`
 
 ## What's Different? tours
 
-Question records drive the app question drawer, deep links (`#q=<id>`), and the Field Atlas "What's Different?" section. The `badge` field uses the six evidence labels from `docs/agent/THEORY-STATUS.md` (`kernel-verified`, `derived-under-assumptions`, `simulated`, `empirical-result`, `interpretive`, `open-hypothesis`). `view` may set `compare`, `contours`, and `lens`; `mother_prompt` pre-fills MOTHER but never auto-sends.
+Question records drive the app question drawer, deep links (`#q=<id>`), and the Field Atlas "What's Different?" section. The `badge` field uses the six evidence labels from `docs/agent/THEORY-STATUS.md` (`kernel-verified`, `derived-under-assumptions`, `simulated`, `empirical-result`, `interpretive`, `open-hypothesis`). `view` may set `compare`, `contours`, and `lens`; `mother_prompt` pre-fills MOTHER but never auto-sends. <!-- not-lean -->
 
 ## Time axis
 

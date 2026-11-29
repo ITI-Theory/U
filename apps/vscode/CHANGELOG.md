@@ -7,6 +7,9 @@
   claim's computed state at its line in Problems: resting on a model claim it stands or falls with it; with nothing
   to rest on it is your hypothesis, open. The layer reads the model; it never changes it. Example and how-to:
   `layers/` in the repository. The same as usc.nvim's `:UscLayer`.
+- A claim of your own may say what it states in Lean (`states:`) and prove it (`proof:`) or disprove it
+  (`disproof:`): the kernel computes its state, and a Lean error shows at the line you wrote. The Lean lines are
+  highlighted as Lean.
 - The Soma Machine in the tab is the new one: the philosophy settings (DREAM, HALL, BOOK, SELF, READING), the
   window manager's tiles (`tiles.html`), the phone layout, and the practitioner's tour.
 ## 0.3.0 (preview)

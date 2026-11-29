@@ -12,7 +12,15 @@ claim past-in-the-room: Old events shape the present response, never the future.
   rests-on: P10.retarded
   why: why you read it so (optional)
 claim my-idea: Something you think, not yet shown.
+claim my-theorem: Something you can show.
+  states: ∀ a b : Nat, 0 < b → a < a + b
+  proof: by intro a b h; omega
 ```
+
+A claim of your own may also say what it states, in Lean (`states:`, over the model: its definitions are open), and
+give its witness (`proof:`, a Lean term or `by` tactics): the kernel checks it, so it is kernel-verified, or through
+`sorry` a frontier, or on axioms of its own derived under assumptions. `disproof:` proves its negation instead
+(refuted). A Lean error is reported at the line you wrote. These Lean lines take no `#` comments.
 
 Check a layer: `python sherlock/usc.py layer layers/my-reading.usc` (or, in VS Code, USC: Check this Layer; in
 Neovim, `:UscLayer`). It is compiled to Lean (`bld/layers/`) and each claim's state appears at its line. The ids a

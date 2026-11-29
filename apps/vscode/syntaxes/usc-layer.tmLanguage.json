@@ -3,6 +3,20 @@
   "name": "USC layer",
   "patterns": [
     {
+      "match": "^\\s+(states|proof|disproof)(:)\\s*(.*)$",
+      "captures": {
+        "1": {
+          "name": "keyword.other.usc"
+        },
+        "2": {
+          "name": "punctuation.separator.usc"
+        },
+        "3": {
+          "name": "meta.embedded.line.lean4"
+        }
+      }
+    },
+    {
       "match": "#.*$",
       "name": "comment.line.number-sign.usc"
     },

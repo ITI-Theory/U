@@ -7367,8 +7367,15 @@ its two signs (ISS-126) are exactly the error this would catch.
       range 10⁻³⁵ m → 10²⁶ m in the cheatsheet (7); the memory kernel's decay e^{-τ/τₘ} in P10 (163, 178, 180,
       240), P14 (usf-euclidean-qft.md:287), the cheatsheet (40) and the philosophy book (166, 583, 729). 58 places,
       12 Lean witnesses, in bld/sherlock/equations.md.
-- [ ] The match, equation by equation: the Lean states operators pointwise (f'' + (2/r) f' ± k² f), the documents
-      as ∇² ± k²; a normal form for both, then a mismatch is an error.
+- [x] (29 Nov 01:xx, Copilot) The match, equation by equation: the Lean states operators pointwise (f'' + (2/r) f' ± k² f), the documents
+      as ∇² ± k²; a normal form for both, then a mismatch is an error. `equations.py` `normal_form`: the operator
+      (the Laplacian's and k²'s signs), 3D or 1D, the source's sign; the Lean's radial form reduces to the same (the
+      report marks each Lean witness's operator against its class). The source's sign is ruled by the model, not by
+      the script: a rule applies only while its claim is kernel-verified (P11.eq1-2-repaired: -δ in 3D; the 1D
+      oscillator +δ). `make -C sherlock equations-match` (its own check first: 13 ok): 0 errors, 1 warning (the
+      physics book's deliberate "±δ" on conventions). On its first run it found ten +δ the first pass had missed
+      (fixed, ISS-130 P11), and that the census's class pattern missed k's macro subscripts (k_\text{seis},
+      k_{\mathrm{CEMI}}): fixed.
 - [ ] The cheatsheet first; then the papers through their affidavits.
 - [x] (27 Nov) The chats' threads queued here: 20261123_171439 equations.
 
@@ -7518,6 +7525,16 @@ and their verdicts change: that is the witness.
       same in every document that copies them (the equations census, bld/sherlock/equations.md). (2) The
       twenty-scale catalogue puts Scale 14, Black Holes and Compact Objects (10^3-10^10 m), after Scale 13,
       Stellar (10^11 m): the only step where the length falls. Move it, or say why compact objects sit there.
+- [x] (29 Nov 00:xx, Copilot; the author, 28 Nov 23:xx: "sign: write the source as -δ"; "catalogue: compact objects as
+      a branch, as an option") Both repaired in the model, the originals kept refuted: `P11.eq1-2-repaired`
+      (`cSourceRepaired`: (∇² + k²)G = -δ, the flux of -1) and `P11.catalogue-repaired` (`cCatalogueRepaired`: the
+      ladder without Scale 14, compact objects a branch at "13b"), kernel-verified; the Atlas row and complex systems'
+      row rechained to it. The sign written -δ in every 3D place (32: the 22 of the first pass, and ten more the
+      equation match found behind subscripts, k_seis, k(n), k_{13}, including three registry levels the app shows);
+      the 1D oscillator keeps +δ, with the reason in the text (P11 and the physics book). The catalogue as an option:
+      registry/models/universal-20-branch.yaml, the app's default USF MODEL (universal-21, the paper's order, the
+      other), both declared in the visualisation contract's dial (17/17). Export: P11 2 refuted, 2 repaired and
+      kernel-verified; 0 inconsistent anywhere.
 - [ ] (28 Nov, found by the Lean model, TTheory/P12.lean: CRITICAL) paper/proofs/SwarmPropagator.lean, the module
       P12 cites for its cost comparison, has `axiom greens_achieves_minimum_energy (G) (s) (E : SwarmState n -> R) :
       forall s', E (propagatorStep G s) <= E s': for every function E at once. That is false (one agent, G = 0,
@@ -9042,6 +9059,14 @@ pm run check:settings: every choice through its select. Best guesses to
       `:UscLayer`). The tour language gains the philosophy keys (thinkers, book, dream, reading, self; docs/TOUR-LANGUAGE.md).
       Found on the way: the HALL setting's hash `hall=` clashed with the explorer's atrium (`hall=1`); now `thinkers=`,
       checked side by side.
+- [x] (29 Nov 01:xx, Copilot; the keys a best guess, easy to change) A layer's own Lean witnesses: a claim of the writer's
+      may say what it states in Lean (`states:`, over the model) and prove it (`proof:`, a term or `by` tactics) or
+      disprove it (`disproof:`); layer.py compiles them to a theorem and a Witness (or Refutation) on her own
+      proposition, so the kernel computes the state: kernel-verified, frontier through sorry, derived under her own
+      axioms, refuted, open with no proof. A Lean error is reported at the layer line it came from (the generated
+      Lean's lines mapped back). `make -C sherlock layer-check` (`layer.py --check`: a layer of every kind, 10 ok, one
+      Lean process); the example layer unchanged (3 kernel-verified, 2 open); layers/README.md; the VS Code grammar
+      highlights the Lean lines as Lean (CHANGELOG 0.4.0).
 - [ ] The therapist's tour: a question, a flight plan through the model's answers, ending in the REPL with a
       starter model (her method against the field's terms), assisted.
 
