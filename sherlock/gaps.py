@@ -7,6 +7,7 @@ threads ... that might highlight some area that we have not addressed yet"). A s
   G4  an open box whose own text says it is done (to tick, or to say what is left)
   G5  a live issue that has never moved: no box ticked, created more than 30 days ago
   G6  an idea waiting in ISS-135 that a live issue now looks like the home for
+  G7  a chat whose later prompts no thread of its affidavit covers (the chat grew after its affidavit)
 
     python sherlock/usc.py gaps     # -> bld/sherlock/gaps.json and gaps.txt (findings, `path:line: note: ...`)
 
@@ -68,7 +69,7 @@ def sweep() -> dict:
     docs = [chats.words(t["topic"]) for t in threads] + [chats.words(x["text"]) for i in issues for x in i["items"]]
     df = Counter(w for d in docs for w in set(d))
     n = len(docs)
-    found = {k: [] for k in ("G1", "G2", "G3", "G4", "G5", "G6")}
+    found = {k: [] for k in ("G1", "G2", "G3", "G4", "G5", "G6", "G7")}
 
     # G1, G2: queued threads
     for t in threads:
@@ -133,6 +134,18 @@ def sweep() -> dict:
         if score >= 0.20:
             found["G6"].append({"line": x["line"], "text": " ".join(x["text"].split())[:120], "home": home,
                                 "home_title": by_id[home]["title"], "score": round(score, 2)})
+    # G7: the prompts after the last one any thread covers (a chat that grew after its affidavit)
+    for a in chats.all_affs():
+        f = chats.chat_for(a)
+        if not f.exists():
+            continue
+        aff = yaml.safe_load(a.read_text(encoding="utf-8")) or {}
+        last = max((p for th in aff.get("threads") or [] for p in (th.get("prompts") or [])), default=0)
+        if last == 0:  # its threads record no prompts (a short chat, one topic): nothing to measure against
+            continue
+        total = len(chats.parse(f)["prompts"])
+        if total - last >= 5:
+            found["G7"].append({"stamp": chats.stamp_of(a.stem), "file": f.name, "covered_to": last, "prompts": total})
     return {"threads": len(threads), "issues": len(issues), "found": found}
 
 
@@ -152,6 +165,9 @@ def findings(data: dict) -> list[str]:
     for g in f["G6"]:
         out.append(f"ISSUES.md:{g['line']}: note: G6 ISS-135: an idea that {g['home']} looks like the home for ({g['score']}): "
                    f"{g['text'][:90]}")
+    for g in f["G7"]:
+        out.append(f"Me/chats/affidavits/{g['file'][:-3]}.aff:1: note: G7 {g['stamp']}: prompts {g['covered_to'] + 1} to "
+                   f"{g['prompts']} are in no thread (the chat grew after its affidavit)")
     for g in f["G3"]:
         out.append(f"Me/chats/affidavits/concepts.yaml:1: note: G3 {g['concept']}: in {g['threads']} chat threads, named by no live "
                    f"issue ({g['meaning'][:80]})")
@@ -167,5 +183,6 @@ def main() -> int:
     f = data["found"]
     print(f"gaps: {data['threads']} threads, {data['issues']} issues: G1 {len(f['G1'])} queued but uncovered, G2 {len(f['G2'])} "
           f"waiting with a parked issue, G3 {len(f['G3'])} areas without an owner, G4 {len(f['G4'])} boxes that say done, "
-          f"G5 {len(f['G5'])} issues never moved, G6 {len(f['G6'])} ideas with a likely home -> bld/sherlock/gaps.txt")
+          f"G5 {len(f['G5'])} issues never moved, G6 {len(f['G6'])} ideas with a likely home, G7 {len(f['G7'])} chats grown past "
+          f"their affidavit -> bld/sherlock/gaps.txt")
     return 0
