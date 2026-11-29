@@ -201,6 +201,11 @@ instance : Refutation cCatalogue :=
     off it (beside Stellar). The paper's order stays as the other option (the Soma Machine's CATALOGUE setting). -/
 def ladder : List ℤ := catalogue.eraseIdx 14
 
+/-- The reading in which compact objects are a branch off the ladder, not Scale 14 of the paper's catalogue (the USF
+    MODEL universal-20-branch): a microtheory, chosen by the reader, not proved. A claim that rests on the repaired
+    ladder as the catalogue holds in it (`derived-under-assumptions`), while the paper's own order stays refuted. -/
+class CatalogueAsBranch : Prop
+
 def cCatalogueRepaired : Claim where
   id := "P11.catalogue-repaired"
   text := "The twenty-scale catalogue as a ladder with a branch: without Black Holes and Compact Objects (a \

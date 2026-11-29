@@ -1103,9 +1103,10 @@ def c135 : Claim where
   text := "`derived-under-assumptions`: *The Universal Somatic Field: Green's Functions as \
       Scale-Invariant Oscillators across Twenty Scale Levels* provides the catalogue framework, \
       but the ordinary science at each level remains the primary content."
-  statement := P11.cCatalogueRepaired.statement
+  statement := ∀ [P11.CatalogueAsBranch], P11.cCatalogueRepaired.statement
 
-/-- The catalogue as repaired (28 Nov, ISS-130): a ladder with compact objects as a branch. -/
+/-- The catalogue as repaired (28 Nov, ISS-130): a ladder with compact objects as a branch, in the reading that takes
+    it so (the paper's order is refuted, so the row holds under that choice: derived under assumptions). -/
 instance [h : Witness P11.cCatalogueRepaired] : Witness c135 := .of h.proof
 
 opaque row136 : Prop

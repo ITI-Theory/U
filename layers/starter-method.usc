@@ -1,0 +1,29 @@
+# A starter layer (ISS-142): your method, set against the field's terms. Copy it, rename it, make it yours.
+# Check it:  python sherlock/usc.py layer layers/starter-method.usc   (VS Code: USC: Check this Layer; Neovim: :UscLayer)
+# Assisted: with USC's language server (VS Code, or usc.nvim's :UscLsp), hover a model claim id for its words and
+# state, and after `rests-on:` the model's claim ids complete as you type.
+#
+# Three kinds of claim:
+#   rests-on: a model claim     yours stands or falls with it (its state is the model's)
+#   nothing                     your hypothesis, open until someone gives it a witness
+#   states: + proof:            what it says in Lean, and its proof: the kernel checks it
+
+layer: starter-method
+by: a starter (not a person; write your own name)
+
+# What your method does, in the field's terms: which state it works on, and why that state holds.
+claim the-state-holds: The state the method works on holds because leaving it takes energy.
+  rests-on: P7.freeze
+  why: replace with the state your method addresses, and the model claim that says why it holds
+
+claim higher-barrier-longer-stay: The higher the barrier around the state, the longer one stays in it.
+  rests-on: P10.kramers
+
+# How your method acts: your hypothesis, in your words, until it has a witness.
+claim the-method-lowers-the-barrier: During the method the barrier around the state is lower for a while.
+  why: your clinical reading; open until it is measured or proved
+
+# A step you can prove yourself: if the method halves the barrier, the expected stay shrinks (Kramers' e^(ΔV/D)).
+claim halving-the-barrier-shortens-the-stay: Halving the barrier shortens the expected stay.
+  states: ∀ ΔV D : ℝ, 0 < ΔV → 0 < D → Real.exp (ΔV / 2 / D) < Real.exp (ΔV / D)
+  proof: by intro ΔV D hV hD; exact Real.exp_lt_exp.mpr (div_lt_div_of_pos_right (by linarith) hD)

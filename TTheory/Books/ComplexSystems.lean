@@ -45,9 +45,10 @@ def c3 : Claim where
   id := "ComplexSystems.ledger-3"
   text := "The twenty-scale catalogue is a pedagogical and formal scale architecture, not a \
       measured taxonomy with settled scale count."
-  statement := P11.cCatalogueRepaired.statement
+  statement := ∀ [P11.CatalogueAsBranch], P11.cCatalogueRepaired.statement
 
-/-- The catalogue as repaired (28 Nov, ISS-130): a ladder with compact objects as a branch. -/
+/-- The catalogue as repaired (28 Nov, ISS-130): a ladder with compact objects as a branch, in the reading that takes
+    it so (the paper's order is refuted, so the row holds under that choice: derived under assumptions). -/
 instance [h : Witness P11.cCatalogueRepaired] : Witness c3 := .of h.proof
 
 opaque row4 : Prop

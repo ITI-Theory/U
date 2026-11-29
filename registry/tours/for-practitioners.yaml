@@ -29,7 +29,8 @@ steps:
     philosophy is yours.
   label: interpretive
 - view: voyage=worlds&thinkers=off
-  say: What is not here yet is yours to add. Write your reading as a layer, in an install, the VS Code extension
-    or Neovim, and the model computes each of your claims, proved, open or refuted. The browser reads; your
+  say: What is not here yet is yours to add. In an install, the VS Code extension or Neovim, start from the starter
+    layer, your method set against the field's terms; the editor completes the model's claims as you type, and the
+    model computes each of yours, proved, open or refuted, even a step you prove yourself. The browser reads; your
     install writes.
   label: interpretive

@@ -9102,8 +9102,14 @@ pm run check:settings: every choice through its select. Best guesses to
       Lean's lines mapped back). `make -C sherlock layer-check` (`layer.py --check`: a layer of every kind, 10 ok, one
       Lean process); the example layer unchanged (3 kernel-verified, 2 open); layers/README.md; the VS Code grammar
       highlights the Lean lines as Lean (CHANGELOG 0.4.0).
-- [ ] The therapist's tour: a question, a flight plan through the model's answers, ending in the REPL with a
+- [x] The therapist's tour: a question, a flight plan through the model's answers, ending in the REPL with a
       starter model (her method against the field's terms), assisted.
+      (29 Nov 02:xx, Copilot) The practitioners' tour (registry/tours/for-practitioners.yaml: the question, four answers
+      with their labels, the hall) now ends by handing over `layers/starter-method.usc`: a method set against the
+      field's terms, every kind of claim in it (two resting on the model, her hypothesis, and a step she proves
+      herself: halving the barrier shortens the stay, kernel-verified); assisted by the language server in the editor
+      (completion of the model's claim ids, hover with their states: VS Code and Neovim alike). The REPL is the editor
+      and `usc.py layer` (the browser reads; an install writes: ISS-142 (7)). The hall lists it (2 layers).
 
 ## ISS-143: Layouts as trees: one language for panels, windows, apps and devices — CLOSED
 {{Tags area.app, area.instrument}}

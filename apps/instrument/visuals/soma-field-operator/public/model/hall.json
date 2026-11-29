@@ -206,6 +206,41 @@
      "line": 22
     }
    ]
+  },
+  {
+   "layer": "starter-method",
+   "by": "a starter (not a person; write your own name)",
+   "file": "layers/starter-method.usc",
+   "claims": [
+    {
+     "id": "the-state-holds",
+     "text": "The state the method works on holds because leaving it takes energy.",
+     "rests_on": "P7.freeze",
+     "state": "kernel-verified",
+     "line": 15
+    },
+    {
+     "id": "higher-barrier-longer-stay",
+     "text": "The higher the barrier around the state, the longer one stays in it.",
+     "rests_on": "P10.kramers",
+     "state": "kernel-verified",
+     "line": 19
+    },
+    {
+     "id": "the-method-lowers-the-barrier",
+     "text": "During the method the barrier around the state is lower for a while.",
+     "rests_on": null,
+     "state": "open",
+     "line": 23
+    },
+    {
+     "id": "halving-the-barrier-shortens-the-stay",
+     "text": "Halving the barrier shortens the expected stay.",
+     "rests_on": null,
+     "state": "kernel-verified",
+     "line": 27
+    }
+   ]
   }
  ]
 }

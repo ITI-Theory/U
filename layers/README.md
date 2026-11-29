@@ -28,6 +28,7 @@ claim can rest on are the model's (`bld/usc/model.json`, from `make -C sherlock 
 the nearest ones. It needs the model built (`lake build TTheory`). The browser (the Soma Machine) reads; an install
 writes: this is the install's side.
 
-`example-practitioner.usc` is an example, not a person: write yours beside it. A layer about your own life or your
+`example-practitioner.usc` is an example, not a person: write yours beside it. `starter-method.usc` is where the
+practitioners' tour ends: a method set against the field's terms, every kind of claim in it, ready to copy. A layer about your own life or your
 clients belongs in your own private folder, not here: only the layers in this folder are shown in the browser (the
 hall's map, LAYERS, FROM AN INSTALL); one checked from anywhere else is checked, never published.

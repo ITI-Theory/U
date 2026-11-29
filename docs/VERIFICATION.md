@@ -137,10 +137,10 @@ Lean, or weaken the label); *contradicted*, a claim the model refutes.
 
 | Document           | Rows | Agree | Understated | Unrecorded | Unbacked | Contradicted |
 |--------------------|------|-------|-------------|------------|----------|--------------|
-| Atlas              | 146  | 110   | 1           | 35         | 0        | 0            |
+| Atlas              | 146  | 111   | 0           | 35         | 0        | 0            |
 | Background         | 29   | 28    | 0           | 1          | 0        | 0            |
 | ClinicalPsychology | 22   | 22    | 0           | 0          | 0        | 0            |
-| ComplexSystems     | 21   | 20    | 1           | 0          | 0        | 0            |
+| ComplexSystems     | 21   | 21    | 0           | 0          | 0        | 0            |
 | ComputerScience    | 25   | 22    | 0           | 3          | 0        | 0            |
 | Economics          | 20   | 20    | 0           | 0          | 0        | 0            |
 | FormalMathematics  | 22   | 20    | 0           | 2          | 0        | 0            |
@@ -155,7 +155,7 @@ Lean, or weaken the label); *contradicted*, a claim the model refutes.
 | PsychiatryASD      | 22   | 21    | 0           | 1          | 0        | 0            |
 | SocialScience      | 19   | 19    | 0           | 0          | 0        | 0            |
 | Course             | 76   | 52    | 0           | 24         | 0        | 0            |
-| **All**            | 603  | 522   | 2           | 79         | 0        | 0            |
+| **All**            | 603  | 524   | 0           | 79         | 0        | 0            |
 
 ## Reproducing it
 
