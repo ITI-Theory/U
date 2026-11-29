@@ -5541,6 +5541,10 @@ the brain's EMF, perhaps quantum. Copilot's reading:
       20260825_025816 foam-visual: Matter appearing from the excited foam; everything as composed EMFs.
       20260825_025816 poke-foam: The poke as the energy that creates a particle; the lowest Green's propagator as
         the string.
+      20260612_184004 field-visuals (June, prompts 900-935): level I as a rolling surface whose noise spikes past a
+        threshold plane flash into matter ("if we can do this, we have nailed this project"); at 8D a halo of EMF
+        joining its neighbours; a 2D/3D switch; cells drawn like a textbook's. The human level's sub-threshold sea and
+        threshold plane came from it (ISS-052); level I's matter from the foam is not built yet.
 
 ## ISS-105: The Soma Machine as one instrument: the design (the show piece) — OPEN
 {{Tags area.app}}
