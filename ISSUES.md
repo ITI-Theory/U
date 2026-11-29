@@ -4157,12 +4157,13 @@ other work.
       theory-areas) as the author sees fit.
 - [ ] (ISS-126, 27 Nov) route the threads of the chats that fail the triage (implemented, queued, parked,
       discarded).
-- [ ] (ISS-126, 27 Nov) the master equation's sign. The cheatsheet (books/T-Theory/booklet/booklet_body.md, I)
+- [x] (ISS-126, 27 Nov) the master equation's sign. The cheatsheet (books/T-Theory/booklet/booklet_body.md, I)
       writes the stationary form (∇² + k²)G = -δ (k a wavenumber: oscillation), but its time-dependent form
       (∂ₜ²/v² - ∇² + k²)Φ = -J has the static limit (∇² - k²)Φ = J (k a mass: decay), and the rest of the page
       (correlation length 1/k, decay e^{-kvτ}, the GFF of mass k) reads the second;
       `UniversalSomaticField.greens_fn_is_SHO` proves the first. Which is meant, or both (scales)? Published
       papers not edited.
+      (29 Nov 17:4x, the author: yes, done) Resolved by the author's decisions of 28 Nov: ISS-130's first box.
 - [ ] (ISS-126, 27 Nov) the bait (`make -C sherlock fishing`): which open assumptions to fish next; whether
       D5-8 carry fields in the bulk (KK-1: then R is below tens of microns) or on a brane; whether the
       budget's fractions are today's values only (COSMO-3), and the missing 1/22 (COSMO-2). Recommendation (27
