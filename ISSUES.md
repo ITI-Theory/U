@@ -9421,4 +9421,9 @@ Findings, as the author meets them:
       tells a user how to start the three products (USC in Neovim: `usc-vim`, then `:UscIssues`; USM: the app; USF:
       the books), where to run them (Git Bash; no Live Server; no Google login), or the Gemini / AI Mode side of the
       chats beside Copilot's (`HAL copilot start`).
+- [x] (29 Nov 18:1x, the author: "where is usc-vim documented? its in U.Dot/bin ... how would i have found it?") You
+      would not have: it was in no README and not in `HAL help`, and U.Dot/bin is not on the PATH. Fixed (U.Dot 77d6dd8):
+      `HAL usc` (usc-vim in U), `HAL usc issues [VIEW]` (straight to the outline, `author` by default), `HAL usc chat`,
+      listed in `HAL help`; U.Dot's README lists usc-vim and nvim-usc. Also noticed: `HAL help` prints a stray "make: ***
+      No targets specified" first (T.Dot's layer, not yet looked at); `HAL remind` already lists the desk (ISS-081, ISS-001).
 
