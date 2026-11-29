@@ -4079,8 +4079,82 @@ steps; ISS-047 the RC3 follow-up.
 Author, 13 Oct: the reading (the pages, the draft paper, the course) comes last, after the
 other work.
 
+### To decide
+
+- [ ] (ISS-120) Push today's commits (U main, Dist, Me); decide on ISS-116's marker in the public
+      history (commit 86181e5): rewrite or leave.
+- [ ] (ISS-126, 27 Nov) the 16 loose ends (Me/chats/triage.md). Copilot's suggestion: an issue each for real-
+      quantum (QUANT-EXP-1 on hardware) and local-rag (an offline H-AL over the books); queue conditions-in-
+      music and score-to-definition to the audio work (ISS-118/120); park the art (exhibition, eiger-drones,
+      eiger-laser, north-face-concerto, wand-cube) together under one issue for the shows; discard or park the
+      rest (diagnosis-proof, semantic-db, body-double-tool, swarm-flows, future-domains, ttheory-in-the-sky,
+      theory-areas) as the author sees fit.
+- [ ] (ISS-126, 27 Nov) the bait (`make -C sherlock fishing`): which open assumptions to fish next; whether
+      D5-8 carry fields in the bulk (KK-1: then R is below tens of microns) or on a brane; whether the
+      budget's fractions are today's values only (COSMO-3), and the missing 1/22 (COSMO-2). Recommendation (27
+      Nov, asked for "best effort"): bulk or brane is mostly wording, since the cheatsheet (IV) already holds
+      the EM field on a D3-brane and Hořava-Witten is a two-wall picture (body at -1, mind at +1). For the
+      physics: EM and matter on the walls, gravity and the limbic field across D8, where the even modes meet
+      both walls with zero slope and k = nπ/L is set by the segment's length (KK-1, `segment_walls`;
+      interpretive). For the mind side: label D5-11 coordinates of the field's state, so Kaluza-Klein is a
+      type-level import (P3 §3.3), with no claim of body-sized spatial dimensions that torsion balances would
+      exclude.
+- [ ] (ISS-126, 27 Nov) add `lib/format/usc-tags.lua` first in the `filters:` of the 25 defaults files (`git
+      grep -l "^filters:" -- "*.yaml"`; the nine without unicode-glyphs.lua are books/T-Theory/defaults/
+      booklet-html and booklet-pdf and paper/defaults/book, html, lean-appendix, omnibus-royal, omnibus,
+      pdf-2col, pdf-a4), then allow tags in paper/ and books/ (usctags.py ALLOWED) and rebuild once to
+      compare.
+- [ ] (ISS-127, 27 Nov) The options in the app: start at `start4D`; the missing switches (M-Theory,
+      philosophy, clinical psychiatry) as gates in the model first, then in the page.
+- [ ] (ISS-126, 27 Nov) Review the provisional decisions Copilot made for you overnight (ISS-126, 27 Nov
+      05:53: the sign, bulk or brane, the fractions, SQ = λ₂, b, Kramers' γ, "deep"): overrule any; each one
+      drives edits listed in ISS-130.
+- [ ] (ISS-127, 27 Nov) Approve or change the two app fixes the visual audit asks for (ISS-127): the places'
+      INTERPRETIVE plates in the 3D scene at 4D and 8D, and the dimension buttons' and claim badges' contrast.
+- [ ] (ISS-139, 27 Nov) The Field Atlas, Sector V: the path Galactic to Cosmic gains stellar-cluster (the app's route
+      changes; Copilot's suggestion), or the sector's prose says "the sector's sequence". One word from the author.
+
+### To read
+
+- [ ] (ISS-092) Read H-AL's "never written" (Me/notebooklm/hal-answers/hal-never-written-2026-10-16-answers.md,
+      private): ten ideas from the chats no book covers, and five things a reader would miss. Decide
+      what, if anything, goes in a book (the freeze is the end of Sat 17), and what stays private.
+- [ ] (ISS-119) Read P26, Compose Once, Play Live (paper/soma/compose-once-play-live), and name the
+      suite's thirteen movements (Me/music/movements.yaml `titles:`).
+- [ ] (ISS-131, 27 Nov) Read the write-up: SH1 "A second run", P3 "The Protocol as Code" (its next version;
+      upload to Zenodo when happy), the course ch. 15 "Backtest: Einstein, 1905". Built in bld/papers and
+      bld/textbook.
+
+### By hand: recordings, hardware, accounts, Live
+
 - [ ] (ISS-053) Pages in, by hand (author, 13 Oct: manual): photograph the ten A5 film pages, read
       them in yourself, keep them private.
+- [ ] (ISS-112) Recurring, monthly (author 16 Oct): update Ableton Live and its third-party plugins;
+      the Soma set stays on stock devices so an update cannot break it.
+- [ ] (ISS-111) Choose H-AL's voice by ear: bld/voice/compare/index.md (Piper's H-AL and eight
+      Kokoro voices, the same lines); then set voice_engine and kokoro_voice (mother README, Voice).
+- [ ] (ISS-120) The studio: approve or change the standard, version 2 (registry/studio/standard.yaml: the
+      state on the groups, the desks, the CC lanes; Phase Plant a source, as it takes no audio); make it
+      Live's own (a track preset or rack "Soma Standard", the Desk rack or a set per desk, a template set);
+      the one-track test (a violin to standard in its group: the macros, the lanes, the CPU).
+- [ ] (ISS-120) HAL: create the Studio manuals notebook (OneDrive\lib\manuals and its README; SSL's
+      two guides as web sources), then ask uat/RC3/hal-live-workflow-2026-10-19.md and
+      hal-console-2026-10-19.md; the answers into Me as before. Save Serum 2's full manual (inside
+      Serum 2) into the folder; UAD's and Melodyne's once installed.
+- [ ] (ISS-123) NotebookLM's login has expired: `notebooklm login` in apps/instrument/mother/.venv (a browser
+      opens; sign in); then H-AL and MOTHER can write their versions in the Writers' Room.
+- [ ] (ISS-027) Calibrate the stereo on the Atom with the glasses: which layout the
+      projector takes, and a comfortable depth (the DEPTH slider in the engine room,
+      ISS-052).
+
+### In Neovim
+
+- [ ] (ISS-129, 27 Nov) first use: `usc-vim` on a chat in Me/chats/Inbox, `<space>ui` on a good line.
+- [ ] (ISS-126, 27 Nov) route the threads of the chats that fail the triage (implemented, queued, parked,
+      discarded).
+
+### Done
+
 - [x] (ISS-047) P21 sign-off blocker (author, physics): is the zoom step (10^3.207 per
       level; 19 steps span log10(k_P c/H0) = 60.93 decades exactly) fixed independently of
       H0? If not, H0 is an input and P21 predicts Omega_Lambda = 7/11 given H0 (what the
@@ -4104,32 +4178,8 @@ other work.
       (ISS-088, Sherlock's first QP finding) P6 Appendix A, lines 2636 and 2657: the base matrix
       W0 couples Calm and Shame at +0.2 (calm amplifies shame); every other figure in P1 and P6 has
       -0.3. A slip in the illustrative example, or meant? If a slip, -0.3 at both places.
-- [ ] (ISS-112) Recurring, monthly (author 16 Oct): update Ableton Live and its third-party plugins;
-      the Soma set stays on stock devices so an update cannot break it.
-- [ ] (ISS-111) Choose H-AL's voice by ear: bld/voice/compare/index.md (Piper's H-AL and eight
-      Kokoro voices, the same lines); then set voice_engine and kokoro_voice (mother README, Voice).
-- [ ] (ISS-092) Read H-AL's "never written" (Me/notebooklm/hal-answers/hal-never-written-2026-10-16-answers.md,
-      private): ten ideas from the chats no book covers, and five things a reader would miss. Decide
-      what, if anything, goes in a book (the freeze is the end of Sat 17), and what stays private.
 - [x] (18 Oct: all approved as proposed) (ISS-095) Approve the science/show tags, feature by feature: registry/features.yaml (`approved:
       true`, or change the tag); `make -C sherlock features` lists what is still awaiting.
-- [ ] (ISS-120) The studio: approve or change the standard, version 2 (registry/studio/standard.yaml: the
-      state on the groups, the desks, the CC lanes; Phase Plant a source, as it takes no audio); make it
-      Live's own (a track preset or rack "Soma Standard", the Desk rack or a set per desk, a template set);
-      the one-track test (a violin to standard in its group: the macros, the lanes, the CPU).
-- [ ] (ISS-120) HAL: create the Studio manuals notebook (OneDrive\lib\manuals and its README; SSL's
-      two guides as web sources), then ask uat/RC3/hal-live-workflow-2026-10-19.md and
-      hal-console-2026-10-19.md; the answers into Me as before. Save Serum 2's full manual (inside
-      Serum 2) into the folder; UAD's and Melodyne's once installed.
-- [ ] (ISS-120) Push today's commits (U main, Dist, Me); decide on ISS-116's marker in the public
-      history (commit 86181e5): rewrite or leave.
-- [ ] (ISS-123) NotebookLM's login has expired: `notebooklm login` in apps/instrument/mother/.venv (a browser
-      opens; sign in); then H-AL and MOTHER can write their versions in the Writers' Room.
-- [ ] (ISS-119) Read P26, Compose Once, Play Live (paper/soma/compose-once-play-live), and name the
-      suite's thirteen movements (Me/music/movements.yaml `titles:`).
-- [ ] (ISS-027) Calibrate the stereo on the Atom with the glasses: which layout the
-      projector takes, and a comfortable depth (the DEPTH slider in the engine room,
-      ISS-052).
 - [x] (18 Oct 21:2x: SH1 judged fine by the author, registry/rivals.yaml `judged`; rivals: 0 gaps to judge) (ISS-094; 18 Oct 20:55, the author by voice: "All of it": the paragraph is in the Gestalt paper (after the comparative table), Seth 2013 and Friston 2010 in the bibliography, the paper rebuilt, the rivals check: interoception named; left: SH1's "quantum advantage", likely fine) Judge the Dark Matter Lord's gaps (`make -C sherlock rivals`, bld/sherlock/rivals.md):
       the Gestalt paper's somatic claims name no interoception or predictive processing (add a
       line, or say why not); SH1 quotes "quantum advantage" as a fault (likely fine).
@@ -4149,14 +4199,6 @@ other work.
       banners are ISS-051). Decided (author, 13 Oct 21:18): the course goes in the release, "it's good".
 - [x] (ISS-050) Move `Me/notebooklm/rosetta.pdf` into its notebook folder
       (13 Oct triage: done, into HAL/ as chat material, with its sources entry; Me 024cd43)
-- [ ] (ISS-126, 27 Nov) the 16 loose ends (Me/chats/triage.md). Copilot's suggestion: an issue each for real-
-      quantum (QUANT-EXP-1 on hardware) and local-rag (an offline H-AL over the books); queue conditions-in-
-      music and score-to-definition to the audio work (ISS-118/120); park the art (exhibition, eiger-drones,
-      eiger-laser, north-face-concerto, wand-cube) together under one issue for the shows; discard or park the
-      rest (diagnosis-proof, semantic-db, body-double-tool, swarm-flows, future-domains, ttheory-in-the-sky,
-      theory-areas) as the author sees fit.
-- [ ] (ISS-126, 27 Nov) route the threads of the chats that fail the triage (implemented, queued, parked,
-      discarded).
 - [x] (ISS-126, 27 Nov) the master equation's sign. The cheatsheet (books/T-Theory/booklet/booklet_body.md, I)
       writes the stationary form (∇² + k²)G = -δ (k a wavenumber: oscillation), but its time-dependent form
       (∂ₜ²/v² - ∇² + k²)Φ = -J has the static limit (∇² - k²)Φ = J (k a mass: decay), and the rest of the page
@@ -4164,37 +4206,11 @@ other work.
       `UniversalSomaticField.greens_fn_is_SHO` proves the first. Which is meant, or both (scales)? Published
       papers not edited.
       (29 Nov 17:4x, the author: yes, done) Resolved by the author's decisions of 28 Nov: ISS-130's first box.
-- [ ] (ISS-126, 27 Nov) the bait (`make -C sherlock fishing`): which open assumptions to fish next; whether
-      D5-8 carry fields in the bulk (KK-1: then R is below tens of microns) or on a brane; whether the
-      budget's fractions are today's values only (COSMO-3), and the missing 1/22 (COSMO-2). Recommendation (27
-      Nov, asked for "best effort"): bulk or brane is mostly wording, since the cheatsheet (IV) already holds
-      the EM field on a D3-brane and Hořava-Witten is a two-wall picture (body at -1, mind at +1). For the
-      physics: EM and matter on the walls, gravity and the limbic field across D8, where the even modes meet
-      both walls with zero slope and k = nπ/L is set by the segment's length (KK-1, `segment_walls`;
-      interpretive). For the mind side: label D5-11 coordinates of the field's state, so Kaluza-Klein is a
-      type-level import (P3 §3.3), with no claim of body-sized spatial dimensions that torsion balances would
-      exclude.
-- [ ] (ISS-126, 27 Nov) add `lib/format/usc-tags.lua` first in the `filters:` of the 25 defaults files (`git
-      grep -l "^filters:" -- "*.yaml"`; the nine without unicode-glyphs.lua are books/T-Theory/defaults/
-      booklet-html and booklet-pdf and paper/defaults/book, html, lean-appendix, omnibus-royal, omnibus,
-      pdf-2col, pdf-a4), then allow tags in paper/ and books/ (usctags.py ALLOWED) and rebuild once to
-      compare.
-- [ ] (ISS-127, 27 Nov) The options in the app: start at `start4D`; the missing switches (M-Theory,
-      philosophy, clinical psychiatry) as gates in the model first, then in the page.
-- [ ] (ISS-129, 27 Nov) first use: `usc-vim` on a chat in Me/chats/Inbox, `<space>ui` on a good line.
-- [ ] (ISS-126, 27 Nov) Review the provisional decisions Copilot made for you overnight (ISS-126, 27 Nov
-      05:53: the sign, bulk or brane, the fractions, SQ = λ₂, b, Kramers' γ, "deep"): overrule any; each one
-      drives edits listed in ISS-130.
-- [ ] (ISS-127, 27 Nov) Approve or change the two app fixes the visual audit asks for (ISS-127): the places'
-      INTERPRETIVE plates in the 3D scene at 4D and 8D, and the dimension buttons' and claim badges' contrast.
 - [x] (ISS-131, 27 Nov 16:09) Where the USC work is written up. Author: "ok, neat response, lets go with that".
       What USC did and how it works: SH1 grows a case study. The method made executable: P3's next version.
       How to use it: one course lesson (the Einstein backtest) and the docs. The fishing's corrections: new
       versions, place by place (ISS-130). A technical book (Manning, Pragmatic, No Starch; chat of 20 Nov):
       parked until USC ships as a product. Work in ISS-131.
-- [ ] (ISS-131, 27 Nov) Read the write-up: SH1 "A second run", P3 "The Protocol as Code" (its next version;
-      upload to Zenodo when happy), the course ch. 15 "Backtest: Einstein, 1905". Built in bld/papers and
-      bld/textbook.
 - [x] (author, 27 Nov 17:41) The big bang: December, 1 Dec the earliest, "no stress"; the package name "[T]-Theory
       Explorer" ("looks ok"); one repository until the release (below). Accounts still to make (ISS-132). Was: The big bang's decisions: the Marketplace and Open VSX publisher accounts, the
       extension's name (USF, USM and USC in one package), the date (Zenodo, t-theory.org, Marketplace, Neovim).
@@ -4205,8 +4221,6 @@ other work.
       twice on the spine" (spine "[T] Background", as "[T] 13 Law"); "lets do both ... transform the chats into
       something usable". Was: Background reading, the chats by concept, as the course's companion: yes or no; title
       (Copilot proposes "[T]-Theory: Background").
-- [ ] (ISS-139, 27 Nov) The Field Atlas, Sector V: the path Galactic to Cosmic gains stellar-cluster (the app's route
-      changes; Copilot's suggestion), or the sector's prose says "the sector's sequence". One word from the author.
 
 ## ISS-082: The voices: the author's own, and a licence-clean public one — PARKED
 {{Tags area.app, area.instrument}}
