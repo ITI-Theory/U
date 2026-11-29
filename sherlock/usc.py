@@ -843,13 +843,63 @@ def _issues_at(rev: str) -> dict:
     for k in range(1, len(parts) - 3, 4):
         body = parts[k + 3]
         out[parts[k]] = {"title": parts[k + 1].strip(), "status": parts[k + 2].strip(),
-                         "open": len(re.findall(r"(?m)^\s*- \[ \]", body)), "done": len(re.findall(r"(?m)^\s*- \[x\]", body))}
+                         "open": len(re.findall(r"(?m)^\s*- \[ \]", body)), "done": len(re.findall(r"(?m)^\s*- \[x\]", body)),
+                         "links": {f"ISS-{int(n):03d}" for n in re.findall(r"ISS-(\d+)", body)} - {parts[k]}}
     return out
 
 
+def _affidavits_at(rev: str) -> dict:
+    """The registry's affidavits at a commit: document -> its frozen commit and its claims (id -> verdict and label)."""
+    import subprocess
+    import yaml
+    names = subprocess.run(["git", "ls-tree", "-r", "--name-only", rev, "registry/affidavits"], cwd=U, capture_output=True,
+                           text=True, encoding="utf-8").stdout.split()
+    names = [n for n in names if n.endswith(".yaml")]
+    # One git process for all of them (cat-file --batch): a header line, the blob, a newline, per file.
+    raw = subprocess.run(["git", "cat-file", "--batch"], cwd=U, input="".join(f"{rev}:{n}\n" for n in names).encode(),
+                         capture_output=True).stdout
+    blobs, pos = {}, 0
+    for n in names:
+        end = raw.index(b"\n", pos)
+        head = raw[pos:end].split()
+        if len(head) < 3 or head[1] != b"blob":
+            pos = end + 1
+            continue
+        size = int(head[2])
+        blobs[n] = raw[end + 1:end + 1 + size].decode("utf-8", errors="replace")
+        pos = end + 1 + size + 1
+    out = {}
+    for n, text in blobs.items():
+        try:
+            aff = yaml.safe_load(text) or {}
+        except yaml.YAMLError:
+            continue
+        if not isinstance(aff, dict):
+            continue
+        out[Path(n).stem] = {"commit": str((aff.get("source") or {}).get("commit", "")),
+                             "claims": {str(c.get("id")): (str(c.get("verdict", "")), str(c.get("label", "")))
+                                        for c in aff.get("claims") or [] if isinstance(c, dict)}}
+    return out
+
+
+def _affidavits_new(rev1: str, rev2: str) -> None:
+    """The affidavits' side of what's new (ISS-140): documents given one, claims added, removed or changed (verdict or
+    label), documents frozen again at a newer commit."""
+    a, b = _affidavits_at(rev1), _affidavits_at(rev2)
+    docs = [d for d in b if d not in a]
+    added = sum(len(b[d]["claims"]) for d in docs) + sum(len(set(b[d]["claims"]) - set(a[d]["claims"])) for d in b if d in a)
+    removed = sum(len(set(a[d]["claims"]) - set(b[d]["claims"])) for d in a if d in b) + sum(len(a[d]["claims"]) for d in a if d not in b)
+    changed = [(d, c) for d in b if d in a for c in b[d]["claims"] if c in a[d]["claims"] and a[d]["claims"][c] != b[d]["claims"][c]]
+    refrozen = [d for d in b if d in a and b[d]["commit"] != a[d]["commit"]]
+    print(f"  affidavits: {len(docs)} documents given one, {added} claims added, {removed} removed, {len(changed)} changed"
+          f" (verdict or label), {len(refrozen)} frozen again" + "".join(
+              f"\n    {d} {c}: {' / '.join(a[d]['claims'][c])} -> {' / '.join(b[d]['claims'][c])}" for d, c in changed[:10]))
+
+
 def whats_new(rev1: str, rev2: str = "HEAD") -> int:
-    """Before and after (ISS-140): the issues model at two commits or tags, compared. The models are generated, not
-    stored, but their sources are in git, so any two versions can be compared without keeping snapshots."""
+    """Before and after (ISS-140): the issues model at two commits or tags, compared, with the links between issues, the
+    registry's affidavits (claims added, removed, changed; documents frozen again) and the chats' routes. The models are
+    generated, not stored, but their sources are in git, so any two versions can be compared without keeping snapshots."""
     a, b = _issues_at(rev1), _issues_at(rev2)
     new = [i for i in b if i not in a]
     closed = [i for i in b if i in a and b[i]["status"].startswith("CLOSED") and not a[i]["status"].startswith("CLOSED")]
@@ -861,6 +911,11 @@ def whats_new(rev1: str, rev2: str = "HEAD") -> int:
     print(f"  {len(closed)} closed" + "".join(f"\n    {i}: {b[i]['title'][:90]}" for i in closed))
     print(f"  {len(moved)} changed status" + "".join(f"\n    {i}: {a[i]['status']} -> {b[i]['status']}" for i in moved))
     print(f"  {added} boxes added, {ticked} ticked")
+    # The links between issues (an issue naming another): the issues' part of the links model, read at both commits.
+    ea = {(i, j) for i in a for j in a[i]["links"]}
+    eb = {(i, j) for i in b for j in b[i]["links"]}
+    print(f"  links between issues: {len(eb - ea)} added, {len(ea - eb)} removed ({len(eb)} now)")
+    _affidavits_new(rev1, rev2)
     _chats_new(rev1, rev2)
     return 0
 

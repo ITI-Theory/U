@@ -8582,7 +8582,12 @@ generated, not in git ... so we must export as artifacts ... am i right?"
       issues opened, 200 boxes added, 102 ticked.
 - [x] (27 Nov) The chats too: Me's commit as of each U commit's date, every thread's route compared. Since 16:00:
       150 boxes added, 65 ticked; 38 threads recorded (Phase Dot's), 137 earlier threads routed (85 queued, 52 done).
-- [ ] The affidavits (claims changed: `delta` per document already) and the links (edges added).
+- [x] The affidavits (claims changed: `delta` per document already) and the links (edges added).
+      (29 Nov 07:05, Copilot) `usc.py new REV1 [REV2]` now also reads, at both commits, the registry's affidavits
+      (documents given one, claims added, removed, changed in verdict or label, documents frozen again; one git
+      process per commit) and the links between issues (an issue naming another; the issues' part of the links model,
+      whose other edges need their generator run on the old tree). Since pre-usc-2026-11-27: 49 documents given
+      affidavits, 129 claims added, 3 changed, 5 frozen again; 91 links between issues added (381 now).
 - [ ] AUTHOR: the release id's form (`2026.12`?), then the colophon line, the PDF metadata and Dist/MANIFEST.
 - [ ] The public models as a Lake package, built at the release.
 - [ ] (author, 27 Nov 21:5x: "where is the big lean code that has the cyc kb? ... this should be a library, no?") Yes.
