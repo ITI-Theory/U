@@ -107,6 +107,10 @@ def normal_form(tex: str) -> dict | None:
             source = -1
         elif re.match(r"^\\delta|^J|^\\rho", r):
             source = 1
+    # a leading minus multiplies the whole equation by -1: (-∇² + m²)G = δ is (∇² - m²)G = -δ
+    if op[0] == "-":
+        op = ("", "+" if op[1] == "-" else "-")
+        source = -source if source else source
     return {"op": op, "dim": "1d" if one_d else "3d", "source": source, "radial": False}
 
 
@@ -114,6 +118,8 @@ def normal_form(tex: str) -> dict | None:
 SOURCE_RULES = [  # (class, dim, sign, model claim id, why)
     ("helmholtz", "3d", -1, "P11.eq1-2-repaired",
      "e^{ik|x-x'|}/(4π|x-x'|) sends a flux of -1 out of a small sphere, so (∇²+k²)G = -δ"),
+    ("screened", "3d", -1, "Core.screened",
+     "e^{-k|x-x'|}/(4π|x-x'|) sends a flux of -1 out of a small sphere, so (∇²-k²)G = -δ, i.e. (-∇²+k²)G = +δ"),
     ("helmholtz", "1d", 1, None,
      "sin(k|x|)/(2k) has a slope jump of +1, so the 1D oscillator's Green function takes +δ"),
 ]
@@ -144,7 +150,9 @@ def match(rows: list[tuple], states: dict[str, str]) -> list[str]:
         nf = normal_form(tex) if cls in ("helmholtz", "screened", "klein-gordon") or D1.search(canon(tex)) else None
         if not nf or nf["source"] is None or "\\delta" not in canon(tex):
             continue
-        kind = cls if nf["dim"] == "3d" else "helmholtz"
+        kind = ({("", "+"): "helmholtz", ("", "-"): "screened"}.get(nf["op"], cls)) if nf["dim"] == "3d" else "helmholtz"
+        if cls == "klein-gordon":
+            continue  # a wave equation in time: its source sign is a convention of the signature, not this rule's
         where = f"{f.split('#')[0]}:{line or 1}"
         for rc, dim, sign, claim, why in SOURCE_RULES:
             if rc != kind or dim != nf["dim"]:
@@ -220,6 +228,7 @@ NORMAL_CASES = [  # (TeX, class, operator, dim, source): the forms that slipped 
     (r"\boxed{(\nabla^2 + k^2)\,G = -\delta}", "helmholtz", ("", "+"), "3d", -1),
     (r"(\nabla^2+k^2)G=\pm\delta", "helmholtz", ("", "+"), "3d", 0),
     (r"(\nabla^2 - k^2) G = -\delta", "screened", ("", "-"), "3d", -1),
+    (r"(-\nabla^2+m^2)G(\mathbf r)=\delta^{(3)}(\mathbf r)", "screened", ("", "-"), "3d", -1),
     (r"(\partial^2/\partial {x'}^2 + k^2) G = \delta", "", ("", "+"), "1d", 1),
     (r"Gravity.wave'' k r + 2 / r \, Gravity.wave' k r + k ^ 2 \, Gravity.wave k r = 0", "", ("", "+"), "3d", None),
     (r"Gravity.yukawa'' k r + 2 / r \, Gravity.yukawa' k r - k ^ 2 \, Gravity.yukawa k r = 0", "", ("", "-"), "3d", None),
