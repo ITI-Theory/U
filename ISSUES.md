@@ -7336,9 +7336,9 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       smaller one, the last floor empty and saying why (`nest_maps_not_territory`). The contract: **17 shown, 0 missing,
       0 wrong**: every core concept and every philosophy idea is visualised, decided by Lean against the app's model.
 
-## ISS-128: Equations: every Pandoc equation matched to its Lean — OPEN
+## ISS-128: Equations: every Pandoc equation matched to its Lean — CLOSED
 {{Tags area.sherlock, area.proofs, area.papers}}
-{{Fields date.created=2026-11-27, date.start=, date.end=, epic=}}
+{{Fields date.created=2026-11-27, date.start=2026-11-27, date.end=2026-11-29, epic=}}
 
 **Author, 27 Nov:** "see chat about adding all pandoc latex equations to lua that extracts from lean". The
 chat is AI Mode, 23 Nov (NextKB): "how do I prove that the equation that I've written is actually
@@ -7376,7 +7376,11 @@ its two signs (ISS-126) are exactly the error this would catch.
       physics book's deliberate "±δ" on conventions). On its first run it found ten +δ the first pass had missed
       (fixed, ISS-130 P11), and that the census's class pattern missed k's macro subscripts (k_\text{seis},
       k_{\mathrm{CEMI}}): fixed.
-- [ ] The cheatsheet first; then the papers through their affidavits.
+- [x] The cheatsheet first; then the papers through their affidavits.
+      (29 Nov 02:xx, Copilot) The cheatsheet (books/T-Theory/booklet/booklet_body.md) is among the match's sources and
+      agrees (-δ³); the affidavits' recorded equations are matched too (`affidavit_rows`): frozen at their commit, so a
+      mismatch there is a warning for the paper's next version. Today: one, P11's own affidavit (Q1, +δ, frozen at
+      3c97a44): the next P11 version and its affidavit carry -δ (Dist/PAPERS.yaml: P11 needs a new version already).
 - [x] (27 Nov) The chats' threads queued here: 20261123_171439 equations.
 
 ## ISS-129: Neovim as the front end: the Soma Machine as an Emacs, chats at chat time — OPEN

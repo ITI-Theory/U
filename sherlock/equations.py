@@ -117,8 +117,26 @@ SOURCE_RULES = [  # (class, dim, sign, model claim id, why)
 ]
 
 
+def affidavit_rows() -> list[tuple]:
+    """The equations the papers' affidavits record (registry/affidavits/*.yaml `equations:`), each at its quote's
+    line: frozen at the commit the affidavit names, so a mismatch there is for the paper's next version."""
+    rows = []
+    for p in sorted((U / "registry" / "affidavits").glob("*.yaml")):
+        text = p.read_text(encoding="utf-8")
+        a = yaml.safe_load(text) or {}
+        lines = text.splitlines()
+        for eq in a.get("equations") or []:
+            q = str(eq.get("quote") or "")
+            if not q:
+                continue
+            line = next((n for n, l in enumerate(lines, 1) if "quote:" in l and q[:40] in l), 1)
+            rows.append((p.relative_to(U).as_posix(), line, True, q.strip("$"), classify(q.strip("$"))))
+    return rows
+
+
 def match(rows: list[tuple], states: dict[str, str]) -> list[str]:
-    """Each document form of the master equation against the model's: compiler-style findings."""
+    """Each document form of the master equation against the model's: compiler-style findings. An affidavit's
+    frozen quote is a warning (the next version's affidavit carries the model's form), a living document's an error."""
     found = []
     for f, line, _d, tex, cls in rows:
         nf = normal_form(tex) if cls in ("helmholtz", "screened", "klein-gordon") or D1.search(canon(tex)) else None
@@ -136,7 +154,8 @@ def match(rows: list[tuple], states: dict[str, str]) -> list[str]:
             if nf["source"] == 0:
                 found.append(f"{where}: warning: both signs written for the source; the model's is {'+' if sign > 0 else '-'}δ{basis}: {why}")
             elif nf["source"] != sign:
-                found.append(f"{where}: error: the source's sign is {'+' if nf['source'] > 0 else '-'}δ; the model's is "
+                frozen = f.startswith("registry/affidavits/")
+                found.append(f"{where}: {'warning' if frozen else 'error'}: " + ("frozen in the affidavit: " if frozen else "") + f"the source's sign is {'+' if nf['source'] > 0 else '-'}δ; the model's is "
                              f"{'+' if sign > 0 else '-'}δ{basis}: {why}" + (f" [{f.split('#')[1]}]" if "#" in f else ""))
     return found
 
@@ -217,8 +236,10 @@ def check() -> int:
     wrong = match([("x.md", 3, True, r"(\nabla^2+k^2)G=\delta", "helmholtz")], st)
     right = match([("x.md", 3, True, r"(\nabla^2+k^2)G=-\delta", "helmholtz")], st)
     unproved = match([("x.md", 3, True, r"(\nabla^2+k^2)G=\delta", "helmholtz")], {"P11.eq1-2-repaired": "open"})
+    frozen = match([("registry/affidavits/x.yaml", 7, True, r"(\nabla^2+k^2)G=\delta", "helmholtz")], st)
     for good, what in ((len(wrong) == 1 and "x.md:3: error" in wrong[0], "+δ in 3D: an error"), (right == [], "-δ in 3D: none"),
-                       (unproved == [], "no rule while the model's claim is not kernel-verified")):
+                       (unproved == [], "no rule while the model's claim is not kernel-verified"),
+                       (len(frozen) == 1 and ": warning: frozen in the affidavit" in frozen[0], "an affidavit's frozen quote: a warning")):
         print(("ok   " if good else "FAIL ") + what)
         failed += not good
     print("equations check: PASS" if not failed else f"equations check: {failed} FAILED")
@@ -249,7 +270,7 @@ def main() -> int:
     if len(sys.argv) > 1 and sys.argv[1] == "match":
         model = U / "bld" / "usc" / "model.json"
         states = {c["id"]: c.get("state", "") for c in json.loads(model.read_text(encoding="utf-8"))["claims"]} if model.exists() else {}
-        found = match(rows, states)
+        found = match(rows + affidavit_rows(), states)
         out = OUT.parent / "equations-match.txt"
         out.write_text("\n".join(found) + ("\n" if found else ""), encoding="utf-8", newline="\n")
         for x in found:
