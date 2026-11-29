@@ -6927,6 +6927,9 @@ the theme instead of inventing notes); 3 the orchestration and the printed score
       the boxes below.
 - [ ] AUTHOR, in Live: the foam's four lines recorded twice (spoken; half-sung), each converted to MIDI, exported
       to Me/music/bld/mine (foam-spoken.mid, foam-sung.mid); the recordings kept (they prove the theme is his).
+      (29 Nov 22:xx, Copilot) Ready: `make hook-ready` in Me/music (the words, what exists, the next step, whether Live
+      listens: AbletonOSC answers); "The first session (experimental)" in Me/music/README.md, step by step. The chain
+      after the recording tested on made-up takes: guides, theme, a 5-minute orchestral piece on it (checks clean).
 - [x] (20 Oct 14:xx, Me/music: hook.py, hooks.yaml, `make hook-*`; the author: "we just taught Sherlock to sing,
       legally") The three cuts (the author, 20 Oct: read, read again over a version "more like a tune", a third to
       finish): each cut tidied into the guide for the next (one key, octave slips and blips mended, a grid; then the
