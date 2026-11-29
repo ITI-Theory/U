@@ -178,7 +178,7 @@ True
 **Rests on it:** nothing, in the Lean or in the model.
 
 **Named in:**
-`paper/soma/universal-somatic-field/universal-somatic-field.md`
+`books/T-Theory/booklet/booklet_body.md`, `paper/soma/universal-somatic-field/universal-somatic-field.md`
 
 #### `SomaField.Universal.sft_grounds_hoffman`
 

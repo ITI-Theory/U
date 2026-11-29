@@ -1,0 +1,108 @@
+// voyage-check.mjs: THE VOYAGE (voyage.html, ISS-127). First the data (voyage-body.js): the routes, the
+// diameters, Murray's rule; then the page in a browser: the plan, the autopilot and the detour, the shrink
+// into the beds, the HUD. Usage: node scripts/voyage-check.mjs.
+import { chromium } from 'playwright';
+import { createServer } from 'vite';
+import { fileURLToPath } from 'node:url';
+import { PLACES, VESSELS, flightPlan, legs, generations, murrayChild, treeTotals, TOTALS } from '../voyage-body.js';
+
+let failed = 0;
+const ok = (cond, what) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${what}`); if (!cond) failed++; };
+
+// ---- the data
+ok(VESSELS.every(([a, b, d]) => PLACES[a] && PLACES[b] && d > 0), `every vessel joins two places and has a width (${VESSELS.length})`);
+const organs = Object.keys(PLACES).filter(k => PLACES[k].kind === 'organ');
+ok(organs.every(k => flightPlan('heart', k)), `every organ is reachable from the heart (${organs.length})`);
+ok(organs.every(k => PLACES[k].bed), 'every organ names its capillary bed');
+const brain = flightPlan('heart', 'brain');
+ok(brain.join() === 'heart,aortic-root,aortic-arch,carotid-l,willis,brain', `heart to brain: ${brain.join(' > ')}`);
+const via = flightPlan('heart', 'brain', 'lung-l');
+ok(via[0] === 'heart' && via.includes('lung-l') && via.at(-1) === 'brain' && via.indexOf('lung-l') < via.indexOf('brain'), 'A -> C -> B passes C on the way');
+const L = legs(flightPlan('heart', 'foot-l'));
+ok(L.length > 1.2 && L.length < 2, `heart to the left toe: ${L.length.toFixed(2)} m of the named vessels`);
+ok(L.legs.every((l, i, a) => i === 0 || l.d <= a[i - 1].d + 1e-9 || a[i - 1].from === 'heart'), 'down the leg the vessels narrow');
+ok(Math.abs(murrayChild(1) ** 3 * 2 - 1) < 1e-12, "Murray's law: r³ = r₁³ + r₂³ for an equal split");
+ok(generations(25) >= 30 && generations(25) <= 40, `aorta to capillary: ${generations(25)} halvings`);
+const tt = treeTotals();
+ok(tt.capillaries > 1e9 && tt.capillaries < 1e11, `the rule's capillaries: ${(tt.capillaries / 1e9).toFixed(0)} billion (counts say 10 to 40)`);
+ok(TOTALS.quoted_km === 100000 && /order of magni/.test(TOTALS.note), 'the 100,000 km is labelled as the quoted figure');
+
+// ---- the page
+const root = fileURLToPath(new URL('..', import.meta.url));
+const server = await createServer({ root, server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
+await server.listen();
+const base = `http://127.0.0.1:${server.httpServer.address().port}`;
+const browser = await chromium.launch({ channel: 'chromium', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+const errors = [];
+page.on('pageerror', e => errors.push(String(e)));
+page.on('console', m => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) errors.push(m.text()); });
+page.on('response', r => { if (r.status() >= 400 && !r.url().endsWith('favicon.ico')) errors.push(`${r.status()} ${r.url()}`); });
+const st = () => page.evaluate(() => window.voyage.state);
+const text = id => page.textContent(`#${id}`);
+
+await page.goto(`${base}/voyage.html?from=heart&to=kidney-l&via=lung-r`);
+await page.waitForFunction(() => window.voyage, null, { timeout: 30000 });
+let s = await st();
+ok(s.plan[0] === 'heart' && s.plan.includes('lung-r') && s.plan.at(-1) === 'kidney-l' && s.view === 'outside', `the address sets the plan: ${s.plan.join(' > ')}`);
+ok((await text('vy-plan')).includes('RIGHT LUNG') && (await text('vy-plan')).includes('[C]'), `the HUD's plan: ${await text('vy-plan')}`);
+ok(/billion capillaries/.test(await text('vy-totals')), 'the totals are explained');
+ok(await page.evaluate(() => document.querySelectorAll('#vy-tape line').length) >= 10, 'the heading tape');
+
+// inside: the autopilot moves along the plan
+await page.selectOption('#vy-from', 'heart');
+await page.selectOption('#vy-via', '');
+await page.selectOption('#vy-to', 'brain');
+await page.click('#vy-fly');
+await page.evaluate(() => { window.voyage.speed = 0.25; });
+await page.waitForTimeout(1500);
+s = await st();
+ok(s.view === 'inside' && s.u > 0 && s.plan.at(-1) === 'brain', `FLY: inside, ${Math.round(s.u * 100)}% along`);
+ok((await text('vy-mode')).startsWith('AUTOPILOT'), 'the autopilot flies');
+ok(/Ø \d/.test(await text('vy-now')), `the vessel named with its width: ${await text('vy-now')}`);
+
+// the detour and R
+await page.keyboard.down('d');
+await page.waitForTimeout(400);
+await page.keyboard.up('d');
+ok((await st()).manual && (await text('vy-mode')).startsWith('MANUAL'), 'WASD: manual, the HUD says R re-engages');
+await page.keyboard.press('r');
+await page.waitForTimeout(200);
+ok(!(await st()).manual, 'R: back on the autopilot');
+
+// arriving shrinks the ship into the brain's capillaries, then into a cell
+await page.waitForFunction(() => window.voyage.state.sigma < 8, null, { timeout: 30000 }).catch(() => {});
+s = await st();
+ok(s.sigma === 7 && s.bed === 'arterioles', `at B: σ ${s.sigma}, ${s.bed}`);
+await page.fill('#vy-sigma', '6');
+await page.dispatchEvent('#vy-sigma', 'input');
+await page.waitForTimeout(400);
+s = await st();
+ok(s.bed === 'neuron' && (await text('vy-now')).includes('NEURON'), `σ 6 at the brain: ${s.bed}`);
+await page.fill('#vy-sigma', '5');
+await page.dispatchEvent('#vy-sigma', 'input');
+await page.waitForTimeout(400);
+ok((await st()).bed === 'cell', 'σ 5: inside a cell');
+for (const [to, bed] of [['lung-l', 'alveoli'], ['kidney-r', 'glomerulus'], ['gut', 'villi'], ['hand-r', 'skin']]) {
+  await page.evaluate(t => { window.voyage.fly('heart', t); window.voyage.sigma = 6; }, to);
+  await page.waitForTimeout(400);
+  ok((await st()).bed === bed, `σ 6 at ${to}: ${bed}`);
+}
+await page.click('#vy-fluor');
+await page.waitForTimeout(500);
+const lit = await page.evaluate(() => { const c = document.querySelector('#vy-view'); return c.width > 0 && c.height > 0; });
+ok(lit, 'fluorescence: the scene rebuilt');
+ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
+await page.screenshot({ path: fileURLToPath(new URL('../../../../../bld/voyage-check.png', import.meta.url)) }).catch(() => {});
+
+// the way in: the elevator's human floor has the VOYAGE button
+const app = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+await app.addInitScript(() => sessionStorage.setItem('zusf-abstract-acknowledged', 'true'));
+await app.goto(`${base}/index.html#level=human-vertebrate`, { waitUntil: 'domcontentloaded', timeout: 120000 });
+await app.waitForSelector('[data-voyage]', { state: 'attached', timeout: 60000 }).catch(() => {});
+ok(await app.locator('[data-voyage]').count() === 1, `the elevator offers VOYAGE on the human floor (${await app.locator('.elevator [data-fly]').count()} floors)`);
+
+await browser.close();
+await server.close();
+console.log(failed ? `voyage check: ${failed} FAILED` : 'voyage check: PASS');
+process.exit(failed ? 1 : 0);

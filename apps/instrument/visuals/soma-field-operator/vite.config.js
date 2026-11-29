@@ -14,6 +14,8 @@ export default defineConfig({
         wormhole: fileURLToPath(new URL("./wormhole.html", import.meta.url)),
         // the layout tree as tiles (ISS-143)
         tiles: fileURLToPath(new URL("./tiles.html", import.meta.url)),
+        // the voyage through the body's vessels into the capillaries and a cell (ISS-127)
+        voyage: fileURLToPath(new URL("./voyage.html", import.meta.url)),
       },
     },
   },

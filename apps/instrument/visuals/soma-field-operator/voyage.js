@@ -1,0 +1,530 @@
+// voyage.js: THE VOYAGE (voyage.html; ISS-127): the Fantastic Voyage the author asked for on 21 Nov. The whole
+// body's arterial tree seen from outside; a flight plan A -> (C) -> B flown inside the vessels on autopilot, with
+// a manual detour (WASD or arrows, drag to look; R back on the plan); at the end the zoom operator shrinks the
+// ship (σ 8 -> 5) into the microcirculation's cathedrals: the arterioles, the capillary bed of the place (the
+// alveoli's honeycomb, a glomerulus, the gut's villi, a fingertip's loops, the brain's capillaries among neurons),
+// and the inside of a cell (the cytoskeleton's girders, a mitochondrion, the nucleus). A HUD over it all
+// (Sherlock's lines, a spacecraft's tapes): the heading, the plan, the vessel, the scale.
+// The anatomy is data (voyage-body.js: sourced, simplified); the branching a rule (simulated); the look
+// interpretive. URL: ?from=heart&to=brain&via=lung-l&sigma=8&view=inside&fluor=1
+
+import * as THREE from 'three';
+import { PLACES, SCALES, TOTALS, VESSELS, flightPlan, legs, treeTotals, generations } from './voyage-body.js';
+
+const $ = id => document.getElementById(id);
+const P = k => new THREE.Vector3(...PLACES[k].p);
+const seeded = seed => { let s = seed >>> 0; return () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296; };
+const params = new URLSearchParams(location.search);
+const PALETTE = {
+  normal: { bg: '#07020a', wall: [150, 30, 45], membrane: [255, 120, 140], nucleus: [110, 30, 90], cell: '#d0283a', glow: '#ff6b7a', vein: '#4d7cff' },
+  fluor: { bg: '#000000', wall: [10, 40, 30], membrane: [60, 255, 160], nucleus: [40, 90, 255], cell: '#ff3df5', glow: '#5effb0', vein: '#3fd0ff' },
+};
+
+// ---------------------------------------------------------------- the renderer
+const canvas = $('vy-view');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(70, 1, 0.00005, 20);
+const ambient = new THREE.AmbientLight('#ffffff', 0.35);
+const lamp = new THREE.PointLight('#ffffff', 2.2, 0, 1.2);
+scene.add(ambient, lamp);
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+resize();
+
+const state = { plan: [], from: 'heart', via: '', to: 'brain', view: 'outside', sigma: 8, fluor: false, u: 0, speed: 0.05,
+  manual: false, off: new THREE.Vector2(), look: new THREE.Vector2(), arrived: false, bedTime: 0, travelled: 0 };
+
+// a wall texture: endothelial cells (Voronoi plates with an oval nucleus), painted per palette
+function wallTexture(pal, seed = 7) {
+  const N = 256, rand = seeded(seed);
+  const c = document.createElement('canvas');
+  c.width = c.height = N;
+  const g = c.getContext('2d');
+  const img = g.createImageData(N, N);
+  const pts = Array.from({ length: 40 }, () => [rand() * N, rand() * N, 0.55 + 0.4 * rand()]);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    let d1 = 1e9, d2 = 1e9, best = 0;
+    for (let k = 0; k < pts.length; k++) {
+      let dx = Math.abs(x - pts[k][0]), dy = Math.abs(y - pts[k][1]);
+      dx = Math.min(dx, N - dx); dy = Math.min(dy, N - dy) * 1.8;
+      const d = Math.hypot(dx, dy);
+      if (d < d1) { d2 = d1; d1 = d; best = k; } else if (d < d2) d2 = d;
+    }
+    const edge = Math.max(0, 1 - (d2 - d1) / 4);
+    const nuc = d1 < 7 * pts[best][2] ? 1 : 0;
+    const m = (a, b, t) => a + (b - a) * t;
+    const col = pal.wall.map((v, i) => m(m(v, pal.nucleus[i], nuc * 0.8), pal.membrane[i], edge));
+    const o = 4 * (y * N + x);
+    img.data[o] = col[0]; img.data[o + 1] = col[1]; img.data[o + 2] = col[2]; img.data[o + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+// ---------------------------------------------------------------- the outside: the body and its tree
+const outside = new THREE.Group();
+scene.add(outside);
+const bodyMat = new THREE.MeshBasicMaterial({ color: '#5ee7ff', wireframe: true, transparent: true, opacity: 0.05 });
+for (const [g, pos, s] of [
+  [new THREE.SphereGeometry(0.1, 18, 14), [0, 1.66, 0.02], [0.9, 1.1, 1]],
+  [new THREE.CapsuleGeometry(0.15, 0.42, 6, 16), [0, 1.22, 0], [1.1, 1, 0.65]],
+  [new THREE.CapsuleGeometry(0.045, 0.62, 4, 10), [0.22, 1.12, 0], [1, 1, 1]], [new THREE.CapsuleGeometry(0.045, 0.62, 4, 10), [-0.22, 1.12, 0], [1, 1, 1]],
+  [new THREE.CapsuleGeometry(0.07, 0.8, 4, 12), [0.09, 0.45, 0], [1, 1, 1]], [new THREE.CapsuleGeometry(0.07, 0.8, 4, 12), [-0.09, 0.45, 0], [1, 1, 1]],
+]) {
+  const m = new THREE.Mesh(g, bodyMat);
+  m.position.set(...pos); m.scale.set(...s);
+  if (Math.abs(pos[0]) === 0.22) m.rotation.z = Math.sign(pos[0]) * 0.12;
+  outside.add(m);
+}
+const vesselMeshes = [];
+for (const [a, b, d] of VESSELS) {
+  const pulmonary = a === 'pulmonary-trunk' || b === 'pulmonary-trunk';
+  const curve = new THREE.LineCurve3(P(a), P(b));
+  const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 2, Math.max(0.002, d / 2000) * 1.6, 10, false),
+    new THREE.MeshStandardMaterial({ color: pulmonary ? '#4d7cff' : '#e0283a', emissive: pulmonary ? '#16226a' : '#5a0a12', roughness: 0.5 }));
+  mesh.userData = { pulmonary };
+  vesselMeshes.push(mesh);
+  outside.add(mesh);
+}
+// below the named vessels the tree goes on by Murray's law: drawn for seven generations, then a glow (the beds)
+const twigs = (() => {
+  const rand = seeded(11), verts = [], cols = [];
+  const ends = Object.entries(PLACES).filter(([, p]) => p.kind === 'organ').map(([k]) => k);
+  const dirOf = k => { const v = VESSELS.find(([, b]) => b === k); return P(k).sub(P(v[0])).normalize(); };
+  for (const k of ends) {
+    const grow = (o, dir, len, gen) => {
+      if (gen > 7) return;
+      for (let s = 0; s < 2; s++) {
+        const d = dir.clone().add(new THREE.Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5).multiplyScalar(1.1)).normalize();
+        const e = o.clone().addScaledVector(d, len);
+        verts.push(o.x, o.y, o.z, e.x, e.y, e.z);
+        const t = gen / 7;
+        cols.push(1, 0.25 + 0.5 * t, 0.3 + 0.6 * t, 1, 0.25 + 0.5 * t, 0.3 + 0.6 * t);
+        grow(e, d, len * 0.72, gen + 1);
+      }
+    };
+    grow(P(k), dirOf(k), 0.035, 1);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+  return new THREE.LineSegments(g, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.55 }));
+})();
+outside.add(twigs);
+const routeLine = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: '#5ee7ff', transparent: true, opacity: 0.85 }));
+const ship = new THREE.Mesh(new THREE.SphereGeometry(0.012, 12, 10), new THREE.MeshBasicMaterial({ color: '#ffd166' }));
+outside.add(routeLine, ship);
+
+// ---------------------------------------------------------------- inside: the vessel along the plan
+const inside = new THREE.Group();
+scene.add(inside);
+let curve = null, radii = [], tube = null, tubeMat = null, cells = null;
+const CELLS = 260;
+const cellGeo = new THREE.SphereGeometry(1, 14, 8);
+cellGeo.scale(1, 0.32, 1);
+function radiusAt(u) {
+  if (!radii.length) return 0.005;
+  const f = u * (radii.length - 1), i = Math.min(radii.length - 2, Math.floor(f)), s = f - i, e = s * s * (3 - 2 * s);
+  return radii[i] + (radii[i + 1] - radii[i]) * e;
+}
+function buildPlan() {
+  const plan = flightPlan(state.from, state.to, state.via || null);
+  if (!plan) throw new Error('voyage: no way');
+  state.plan = plan;
+  // the points; a leg flown back the way it came is offset a little, so the curve has no cusp
+  const pts = plan.map((k, i) => {
+    const v = P(k);
+    if (i > 0 && i + 1 < plan.length && plan[i - 1] === plan[i + 1]) v.add(new THREE.Vector3(0.006, 0, 0.006));
+    if (plan.slice(0, i).includes(k)) v.add(new THREE.Vector3(-0.004, 0.003, 0));
+    return v;
+  });
+  curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+  const L = legs(plan);
+  radii = [];
+  for (let i = 0; i < plan.length; i++) {
+    const near = [L.legs[i - 1]?.d, L.legs[i]?.d].filter(Boolean);
+    radii.push(Math.max(...near) / 2000);
+  }
+  state.length = curve.getLength();
+  // the tube, its radius following the vessels
+  inside.clear();
+  const SEG = Math.max(200, Math.round(state.length * 400)), RAD = 28;
+  const g = new THREE.TubeGeometry(curve, SEG, 1, RAD, false);
+  const pos = g.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i <= SEG; i++) {
+    const c = curve.getPointAt(i / SEG), r = radiusAt(i / SEG);
+    for (let j = 0; j <= RAD; j++) {
+      const k = i * (RAD + 1) + j;
+      v.fromBufferAttribute(pos, k).sub(c).multiplyScalar(r * (1 + 0.04 * Math.sin(j * 2.1 + i * 0.7))).add(c);
+      pos.setXYZ(k, v.x, v.y, v.z);
+    }
+  }
+  g.computeVertexNormals();
+  const pal = PALETTE[state.fluor ? 'fluor' : 'normal'];
+  const map = wallTexture(pal);
+  map.repeat.set(Math.max(8, Math.round(state.length * 120)), 3);
+  tubeMat = new THREE.MeshStandardMaterial({ map, side: THREE.BackSide, roughness: 0.6, emissive: new THREE.Color(pal.glow), emissiveIntensity: 0.08 });
+  tube = new THREE.Mesh(g, tubeMat);
+  inside.add(tube);
+  cells = new THREE.InstancedMesh(cellGeo, new THREE.MeshStandardMaterial({ color: pal.cell, roughness: 0.4, emissive: pal.cell, emissiveIntensity: 0.15 }), CELLS);
+  cells.userData.seeds = Array.from({ length: CELLS }, (_, k) => ({ u: Math.random(), a: Math.random() * 6.283, r: Math.random(), spin: Math.random() * 6.283 }));
+  inside.add(cells);
+  // the route drawn on the outside view
+  routeLine.geometry.dispose();
+  routeLine.geometry = new THREE.TubeGeometry(curve, 200, 0.004, 6, false);
+  state.u = 0; state.arrived = false; state.travelled = 0; state.off.set(0, 0); state.manual = false;
+  scene.background = new THREE.Color(pal.bg);
+  fillSelects();
+  hud();
+}
+
+// ---------------------------------------------------------------- the cathedrals: the microcirculation and the cell
+// Each bed in its own unit (1 = 10 µm); built on demand, one at a time.
+const bedGroup = new THREE.Group();
+scene.add(bedGroup);
+let bedKey = '';
+function tubeAlong(pts, r, mat, closed = false) {
+  return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, closed), Math.max(24, pts.length * 12), r, 8, closed), mat);
+}
+function capillaryMat(pal) {
+  return new THREE.MeshStandardMaterial({ color: new THREE.Color(...pal.membrane.map(v => v / 255)), transparent: true, opacity: 0.45, roughness: 0.3,
+    emissive: pal.glow, emissiveIntensity: 0.25, side: THREE.DoubleSide });
+}
+function redCells(pal, paths, n = 60) {
+  const m = new THREE.InstancedMesh(cellGeo, new THREE.MeshStandardMaterial({ color: pal.cell, emissive: pal.cell, emissiveIntensity: 0.2 }), n);
+  m.userData.flow = Array.from({ length: n }, (_, k) => ({ path: paths[k % paths.length], u: Math.random() }));
+  return m;
+}
+function buildBed(which) {
+  const key = `${which}|${state.fluor}`;
+  if (key === bedKey) return;
+  bedKey = key;
+  bedGroup.clear();
+  const pal = PALETTE[state.fluor ? 'fluor' : 'normal'];
+  const rand = seeded(which.length * 97 + 3);
+  const mat = capillaryMat(pal);
+  const curves = [];
+  const add = (pts, r = 0.45) => { const t = tubeAlong(pts, r, mat); bedGroup.add(t); curves.push(new THREE.CatmullRomCurve3(pts)); };
+  bedGroup.userData = { kind: which };
+  if (which === 'alveoli') {
+    // the honeycomb cathedral: air sacs about 200 µm across, walls a net of capillaries, open to each other
+    const sac = new THREE.SphereGeometry(10, 28, 20);
+    const wall = new THREE.MeshStandardMaterial({ color: '#ffd9e0', transparent: true, opacity: 0.16, side: THREE.DoubleSide, emissive: pal.glow, emissiveIntensity: 0.12 });
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (let k = -1; k <= 1; k++) {
+      if ((i + j + k) % 2 !== 0 && rand() < 0.5) continue;
+      const s = new THREE.Mesh(sac, wall);
+      s.position.set(i * 17 + (j % 2) * 8, j * 15, k * 17);
+      bedGroup.add(s);
+      for (let q = 0; q < 5; q++) {
+        const a = rand() * 6.283, b = rand() * 3.14;
+        const pts = Array.from({ length: 6 }, (_, t) => {
+          const aa = a + t * 0.35, bb = b + Math.sin(t) * 0.3;
+          return new THREE.Vector3(Math.sin(bb) * Math.cos(aa), Math.cos(bb), Math.sin(bb) * Math.sin(aa)).multiplyScalar(10.05).add(s.position);
+        });
+        add(pts, 0.32);
+      }
+    }
+  } else if (which === 'glomerulus') {
+    // a knot of capillary loops inside Bowman's capsule (about 200 µm)
+    bedGroup.add(new THREE.Mesh(new THREE.SphereGeometry(11, 32, 24), new THREE.MeshStandardMaterial({ color: '#fff0c8', transparent: true, opacity: 0.12, side: THREE.DoubleSide })));
+    for (let q = 0; q < 14; q++) {
+      const pts = Array.from({ length: 9 }, () => new THREE.Vector3((rand() - 0.5) * 14, (rand() - 0.5) * 14, (rand() - 0.5) * 14));
+      add(pts, 0.4);
+    }
+  } else if (which === 'villi') {
+    // the gut's lining: fingers about 0.5 mm tall, each with its capillary loop
+    const finger = new THREE.CapsuleGeometry(1.6, 9, 6, 14);
+    const fm = new THREE.MeshStandardMaterial({ color: '#ffb3a7', transparent: true, opacity: 0.35, emissive: pal.glow, emissiveIntensity: 0.1 });
+    for (let i = -3; i <= 3; i++) for (let k = -3; k <= 3; k++) {
+      const f = new THREE.Mesh(finger, fm);
+      f.position.set(i * 5 + rand(), -6, k * 5 + rand());
+      bedGroup.add(f);
+      const o = f.position;
+      add([new THREE.Vector3(o.x - 0.8, o.y - 5, o.z), new THREE.Vector3(o.x - 0.8, o.y + 3, o.z), new THREE.Vector3(o.x, o.y + 5.2, o.z), new THREE.Vector3(o.x + 0.8, o.y + 3, o.z), new THREE.Vector3(o.x + 0.8, o.y - 5, o.z)], 0.3);
+    }
+  } else if (which === 'cell') {
+    // inside a cell: the cytoskeleton's girders (microtubules from the centrosome, actin near the edge), a
+    // mitochondrion, the nucleus with its pores, in the fog of the cytoplasm
+    const tubeMatC = new THREE.MeshStandardMaterial({ color: '#9fe7ff', emissive: pal.glow, emissiveIntensity: 0.35, roughness: 0.4 });
+    const centre = new THREE.Vector3(0, 0, -6);
+    for (let q = 0; q < 70; q++) {
+      const d = new THREE.Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize();
+      const pts = [centre.clone(), centre.clone().addScaledVector(d, 8).add(new THREE.Vector3(rand(), rand(), rand())), centre.clone().addScaledVector(d, 22)];
+      bedGroup.add(tubeAlong(pts, 0.12, tubeMatC));
+    }
+    const actin = new THREE.MeshStandardMaterial({ color: '#ffb3f0', emissive: '#ff5ec8', emissiveIntensity: 0.3 });
+    for (let q = 0; q < 50; q++) {
+      const a = new THREE.Vector3((rand() - 0.5) * 40, (rand() - 0.5) * 40, (rand() - 0.5) * 40);
+      bedGroup.add(tubeAlong([a, a.clone().add(new THREE.Vector3((rand() - 0.5) * 12, (rand() - 0.5) * 12, (rand() - 0.5) * 12))], 0.05, actin));
+    }
+    const nucleus = new THREE.Mesh(new THREE.SphereGeometry(6, 40, 30), new THREE.MeshStandardMaterial({ color: '#6f5bff', emissive: '#2b1c8a', roughness: 0.8 }));
+    nucleus.position.set(9, -3, -22);
+    bedGroup.add(nucleus);
+    const mito = new THREE.Mesh(new THREE.CapsuleGeometry(1, 4, 8, 16), new THREE.MeshStandardMaterial({ color: '#ff9f43', emissive: '#7a3200' }));
+    mito.position.set(-5, 2, -10); mito.rotation.set(0.5, 0.2, 1.1);
+    bedGroup.add(mito);
+  } else {
+    // arterioles, a capillary bed (skin's loops, the brain's net among neurons): tubes one red cell wide
+    const span = which === 'arterioles' ? 30 : 22, r = which === 'arterioles' ? 1.4 : 0.42;
+    for (let q = 0; q < (which === 'arterioles' ? 10 : 34); q++) {
+      let p = new THREE.Vector3((rand() - 0.5) * span, (rand() - 0.5) * span, (rand() - 0.5) * span);
+      const pts = [p.clone()];
+      for (let t = 0; t < 6; t++) { p = p.clone().add(new THREE.Vector3((rand() - 0.5) * 9, (rand() - 0.5) * 9, (rand() - 0.5) * 9)); pts.push(p); }
+      add(pts, r);
+    }
+    if (which === 'neuron') {
+      const nm = new THREE.MeshStandardMaterial({ color: '#ffd166', emissive: '#7a5200' });
+      for (let q = 0; q < 6; q++) {
+        const s = new THREE.Mesh(new THREE.SphereGeometry(1.4, 16, 12), nm);
+        s.position.set((rand() - 0.5) * 20, (rand() - 0.5) * 20, (rand() - 0.5) * 20);
+        bedGroup.add(s);
+        for (let k = 0; k < 5; k++) bedGroup.add(tubeAlong([s.position.clone(), s.position.clone().add(new THREE.Vector3((rand() - 0.5) * 14, (rand() - 0.5) * 14, (rand() - 0.5) * 14))], 0.12, nm));
+      }
+    }
+  }
+  if (curves.length) {
+    const rc = redCells(pal, curves, which === 'arterioles' ? 40 : 90);
+    rc.userData.scale = which === 'arterioles' ? 0.35 : 0.36;
+    bedGroup.add(rc);
+    bedGroup.userData.cells = rc;
+  }
+  bedGroup.userData.curves = curves;
+}
+const bedOf = () => {
+  if (state.sigma >= 8) return null;
+  if (state.sigma >= 7) return 'arterioles';
+  if (state.sigma >= 6) return PLACES[state.plan.at(-1)]?.bed ?? 'capillaries';
+  return 'cell';
+};
+
+// ---------------------------------------------------------------- input: the manual detour
+const keys = new Set();
+addEventListener('keydown', e => {
+  if (e.target.closest?.('select, input')) return;
+  const k = e.key.toLowerCase();
+  if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) { keys.add(k); state.manual = true; e.preventDefault(); }
+  if (k === 'r') { state.manual = false; }
+  if (k === ' ') { state.paused = !state.paused; e.preventDefault(); }
+});
+addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
+let drag = null;
+canvas.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', e => {
+  if (!drag) return;
+  state.look.x = Math.max(-1.2, Math.min(1.2, state.look.x + (e.clientX - drag[0]) * 0.004));
+  state.look.y = Math.max(-0.9, Math.min(0.9, state.look.y + (e.clientY - drag[1]) * 0.004));
+  drag = [e.clientX, e.clientY];
+  if (state.view === 'inside') state.manual = true;
+});
+canvas.addEventListener('pointerup', () => { drag = null; });
+
+// ---------------------------------------------------------------- the panel
+function fillSelects() {
+  for (const [id, val, blank] of [['vy-from', state.from, false], ['vy-via', state.via, true], ['vy-to', state.to, false]]) {
+    const s = $(id);
+    if (!s.options.length) {
+      if (blank) s.add(new Option('(none)', ''));
+      for (const [k, p] of Object.entries(PLACES)) if (p.kind || blank) s.add(new Option(p.name, k));
+    }
+    s.value = val;
+  }
+}
+$('vy-fly').onclick = () => {
+  state.from = $('vy-from').value; state.via = $('vy-via').value; state.to = $('vy-to').value;
+  state.sigma = 8; $('vy-sigma').value = 8; state.view = 'inside';
+  buildPlan();
+};
+$('vy-view-btn').onclick = () => { state.view = state.view === 'inside' ? 'outside' : 'inside'; hud(); };
+$('vy-sigma').oninput = e => { state.sigma = Number(e.target.value); state.bedTime = 0; state.autoShrink = false; hud(); };
+$('vy-fluor').onchange = e => {
+  const { u, arrived } = state;
+  state.fluor = e.target.checked;
+  buildPlan();
+  Object.assign(state, { u, arrived });
+  bedKey = '';
+};
+$('vy-autopilot').onclick = () => { state.manual = false; };
+
+// ---------------------------------------------------------------- the HUD (an SVG over the canvas)
+const svgNS = 'http://www.w3.org/2000/svg';
+const hudSvg = $('vy-hud');
+function hudText(id, x, y, anchor = 'start', size = 12) {
+  let t = hudSvg.querySelector(`#${id}`);
+  if (!t) {
+    t = document.createElementNS(svgNS, 'text');
+    t.id = id; t.setAttribute('x', x); t.setAttribute('y', y); t.setAttribute('text-anchor', anchor); t.setAttribute('font-size', size);
+    hudSvg.appendChild(t);
+  }
+  return t;
+}
+const heading = { hdg: 0, pitch: 0 };
+function hud() {
+  const W = innerWidth;
+  hudSvg.setAttribute('viewBox', `0 0 ${W} ${innerHeight}`);
+  // the heading tape: ticks every 10°, centred on the heading
+  let tape = hudSvg.querySelector('#vy-tape');
+  if (!tape) { tape = document.createElementNS(svgNS, 'g'); tape.id = 'vy-tape'; hudSvg.appendChild(tape); }
+  tape.innerHTML = '';
+  const cx = W / 2, px = 4;
+  for (let d = -60; d <= 60; d += 10) {
+    const a = Math.round(heading.hdg / 10) * 10 + d;
+    const x = cx + (a - heading.hdg) * px;
+    const l = document.createElementNS(svgNS, 'line');
+    l.setAttribute('x1', x); l.setAttribute('x2', x); l.setAttribute('y1', 18); l.setAttribute('y2', a % 30 === 0 ? 30 : 25);
+    tape.appendChild(l);
+    if (a % 30 === 0) { const t = document.createElementNS(svgNS, 'text'); t.setAttribute('x', x); t.setAttribute('y', 44); t.setAttribute('text-anchor', 'middle'); t.textContent = String((a + 360) % 360).padStart(3, '0'); tape.appendChild(t); }
+  }
+  const caret = document.createElementNS(svgNS, 'path');
+  caret.setAttribute('d', `M${cx - 6} 12 L${cx} 18 L${cx + 6} 12`);
+  tape.appendChild(caret);
+  hudText('vy-hdg', cx, 62, 'middle').textContent = `HDG ${String(Math.round((heading.hdg + 360) % 360)).padStart(3, '0')}°  PITCH ${Math.round(heading.pitch)}°`;
+  const L = state.plan.length ? legs(state.plan) : { length: 0 };
+  const via = state.via ? ` ➔ ${PLACES[state.via].name} [C]` : '';
+  hudText('vy-plan', 18, innerHeight - 92).textContent = `FLIGHT PLAN: ${PLACES[state.from].name} [A]${via} ➔ ${PLACES[state.to].name} [B]`;
+  const i = Math.min(state.plan.length - 2, Math.floor(state.u * (state.plan.length - 1)));
+  const here = state.plan[Math.max(0, i)], next = state.plan[Math.max(0, i) + 1];
+  const d = here && next ? legs([here, next]).legs[0].d : null;
+  const scale = SCALES.find(s => s.sigma === Math.round(state.sigma)) ?? SCALES[0];
+  hudText('vy-now', 18, innerHeight - 72).textContent = state.sigma >= 8
+    ? `NOW: ${PLACES[here]?.name ?? ''} ➔ ${PLACES[next]?.name ?? ''}${d ? `  Ø ${d} mm` : ''}`
+    : `NOW: ${scale.name} (${scale.size}) · ${bedOf()?.toUpperCase()}`;
+  hudText('vy-prog', 18, innerHeight - 52).textContent = `PROGRESS ${Math.round(100 * state.u)}%  ·  ${(state.u * (state.length ?? 0) * 100).toFixed(1)} of ${((state.length ?? 0) * 100).toFixed(1)} cm (the plan's ${L.length ? (L.length * 100).toFixed(0) : 0} cm straight)`;
+  hudText('vy-mode', W - 18, innerHeight - 72, 'end').textContent = `${state.view === 'outside' ? 'OUTSIDE' : state.manual ? 'MANUAL · R RE-ENGAGES' : 'AUTOPILOT'}${state.paused ? ' · PAUSED' : ''}`;
+  hudText('vy-sigma-t', W - 18, innerHeight - 52, 'end').textContent = `σ ${state.sigma}  ${scale.name}  ${scale.size}`;
+  $('vy-sigma-out').textContent = `${state.sigma} · ${scale.name}`;
+  // the mini map: the body from the front, the plan and the ship
+  const mm = $('vy-map');
+  if (mm && curve) {
+    const toMap = v => [60 + v.x * 150, 268 - v.y * 150];
+    mm.querySelector('#vy-map-route').setAttribute('points', curve.getSpacedPoints(80).map(v => toMap(v).join(',')).join(' '));
+    const s = toMap(curve.getPointAt(Math.min(1, state.u)));
+    mm.querySelector('#vy-map-ship').setAttribute('cx', s[0]); mm.querySelector('#vy-map-ship').setAttribute('cy', s[1]);
+  }
+}
+
+// ---------------------------------------------------------------- the loop
+const clock = new THREE.Clock();
+const tmp = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), dummy = new THREE.Object3D();
+let hudTick = 0;
+function frame() {
+  const dt = Math.min(0.05, clock.getDelta()), t = clock.elapsedTime;
+  const beat = Math.pow(Math.max(0, Math.sin(t * Math.PI * 2 * 70 / 60)), 8);
+  const bed = bedOf();
+  outside.visible = state.view === 'outside' && !bed;
+  inside.visible = state.view === 'inside' && !bed;
+  bedGroup.visible = Boolean(bed);
+  if (bed) {
+    buildBed(bed);
+    // drift slowly through the cathedral
+    state.bedTime += dt * (state.paused ? 0 : 1);
+    // arrived on the autopilot, the zoom operator goes on shrinking, a stage every 12 s, down to the cell
+    if (state.autoShrink && state.bedTime > 12 && state.sigma > 5) { state.sigma -= 1; $('vy-sigma').value = state.sigma; state.bedTime = 0; }
+    const R = bed === 'cell' ? 14 : 24;
+    camera.position.set(Math.sin(state.bedTime * 0.05) * R * 0.6, Math.sin(state.bedTime * 0.03) * 4, Math.cos(state.bedTime * 0.05) * R * 0.6);
+    camera.near = 0.01; camera.far = 400; camera.updateProjectionMatrix();
+    camera.lookAt(new THREE.Vector3(state.look.x * 10, -state.look.y * 10, bed === 'cell' ? -10 : 0));
+    scene.fog = new THREE.FogExp2(PALETTE[state.fluor ? 'fluor' : 'normal'].bg, bed === 'cell' ? 0.03 : 0.012);
+    const rc = bedGroup.userData.cells;
+    if (rc) {
+      rc.userData.flow.forEach((f, k) => {
+        f.u = (f.u + dt * 0.05 * (1 + beat)) % 1;
+        dummy.position.copy(f.path.getPointAt(f.u));
+        dummy.scale.setScalar(rc.userData.scale);
+        dummy.lookAt(dummy.position.clone().add(f.path.getTangentAt(f.u)));
+        dummy.rotateX(Math.PI / 2);
+        dummy.updateMatrix();
+        rc.setMatrixAt(k, dummy.matrix);
+      });
+      rc.instanceMatrix.needsUpdate = true;
+    }
+    lamp.position.copy(camera.position);
+  } else if (state.view === 'outside') {
+    scene.fog = null;
+    camera.near = 0.01; camera.far = 20; camera.updateProjectionMatrix();
+    const a = t * 0.12 + state.look.x;
+    camera.position.set(Math.sin(a) * 2.6, 1.0 - state.look.y * 0.8, Math.cos(a) * 2.6);
+    camera.lookAt(0, 0.95, 0);
+    if (curve) ship.position.copy(curve.getPointAt(Math.min(1, state.u)));
+    for (const m of vesselMeshes) m.material.emissiveIntensity = 0.6 + 1.2 * beat;
+    lamp.position.set(2, 3, 3);
+  } else if (curve) {
+    // inside: the autopilot flies the plan; the detour moves off the centre line, inside the wall
+    if (!state.paused && !state.arrived) {
+      const r = radiusAt(state.u);
+      const v = state.speed * (0.7 + 0.6 * beat) * dt;
+      state.u = Math.min(1, state.u + v / state.length);
+      state.travelled += v;
+      if (state.u >= 1) state.arrived = true;
+      const kx = (keys.has('d') || keys.has('arrowright') ? 1 : 0) - (keys.has('a') || keys.has('arrowleft') ? 1 : 0);
+      const ky = (keys.has('w') || keys.has('arrowup') ? 1 : 0) - (keys.has('s') || keys.has('arrowdown') ? 1 : 0);
+      if (state.manual) state.off.add(new THREE.Vector2(kx, ky).multiplyScalar(dt * 0.9));
+      else { state.off.multiplyScalar(Math.exp(-dt * 2)); state.look.multiplyScalar(Math.exp(-dt * 2)); }
+      if (state.off.length() > 0.8) state.off.setLength(0.8);
+      const c = curve.getPointAt(state.u), tan = curve.getTangentAt(state.u);
+      const side = tmp.crossVectors(tan, up).normalize().clone();
+      const upv = new THREE.Vector3().crossVectors(side, tan).normalize();
+      camera.position.copy(c).addScaledVector(side, state.off.x * r).addScaledVector(upv, state.off.y * r);
+      const look = c.clone().addScaledVector(tan, r * 4).addScaledVector(side, state.look.x * r * 3).addScaledVector(upv, -state.look.y * r * 3);
+      camera.near = r * 0.02; camera.far = 2; camera.updateProjectionMatrix();
+      camera.lookAt(look);
+      heading.hdg = THREE.MathUtils.radToDeg(Math.atan2(tan.x, tan.z));
+      heading.pitch = THREE.MathUtils.radToDeg(Math.asin(Math.max(-1, Math.min(1, tan.y))));
+      // at the end of the plan the zoom operator shrinks the ship: σ 7, the arterioles
+      if (state.arrived && state.sigma === 8) { state.sigma = 7; $('vy-sigma').value = 7; state.bedTime = 0; state.autoShrink = !state.manual; }
+    }
+    scene.fog = new THREE.FogExp2(PALETTE[state.fluor ? 'fluor' : 'normal'].bg, 1 / (radiusAt(state.u) * 30));
+    tubeMat.emissiveIntensity = 0.06 + 0.25 * beat;
+    lamp.position.copy(camera.position);
+    // the red cells: carried with the flow around the ship
+    if (cells) {
+      const r = radiusAt(state.u);
+      cells.userData.seeds.forEach((s, k) => {
+        const uu = (state.u + (s.u - 0.15) * (0.04 / Math.max(0.2, state.length))) % 1;
+        const c = curve.getPointAt(Math.max(0, Math.min(1, uu))), tan = curve.getTangentAt(Math.max(0, Math.min(1, uu)));
+        const side = tmp.crossVectors(tan, up).normalize().clone(), upv = new THREE.Vector3().crossVectors(side, tan).normalize();
+        const rr = 0.8 * r * Math.sqrt(s.r);
+        dummy.position.copy(c).addScaledVector(side, Math.cos(s.a) * rr).addScaledVector(upv, Math.sin(s.a) * rr);
+        dummy.scale.setScalar(Math.min(r * 0.12, 0.0004) * (r > 0.004 ? 3 : 1));
+        dummy.rotation.set(s.spin + t * 0.5, s.spin, 0);
+        dummy.updateMatrix();
+        cells.setMatrixAt(k, dummy.matrix);
+        s.u = (s.u + dt * 0.08) % 1;
+      });
+      cells.instanceMatrix.needsUpdate = true;
+    }
+  }
+  renderer.render(scene, camera);
+  if ((hudTick += dt) > 0.1) { hudTick = 0; hud(); }
+  requestAnimationFrame(frame);
+}
+
+// ---------------------------------------------------------------- start
+state.from = PLACES[params.get('from')] ? params.get('from') : 'heart';
+state.to = PLACES[params.get('to')] ? params.get('to') : 'brain';
+state.via = PLACES[params.get('via')] ? params.get('via') : '';
+state.view = params.get('view') === 'inside' ? 'inside' : 'outside';
+state.fluor = params.get('fluor') === '1';
+$('vy-fluor').checked = state.fluor;
+const s0 = Number(params.get('sigma'));
+if ([5, 6, 7, 8].includes(s0)) state.sigma = s0;
+$('vy-sigma').value = state.sigma;
+buildPlan();
+const tt = treeTotals();
+$('vy-totals').textContent = `${TOTALS.quoted}; ${TOTALS.note}. Here, Murray's law hung under these named vessels (${(tt.named_m).toFixed(1)} m of them) down to 8 µm gives about ${(tt.capillaries / 1e9).toFixed(0)} billion capillaries (from a 25 mm aorta, ${generations(25)} halvings): the counts' order.`;
+$('vy-back').onclick = () => { location.href = './index.html'; };
+// for the checks and the tour language: the state, and a way to fly
+window.voyage = { get state() { return { plan: [...state.plan], u: state.u, sigma: state.sigma, view: state.view, bed: bedOf(), manual: state.manual }; },
+  fly(from, to, via = '') { state.from = from; state.to = to; state.via = via; state.view = 'inside'; state.sigma = 8; buildPlan(); },
+  set sigma(s) { state.sigma = s; $('vy-sigma').value = s; },
+  set speed(v) { state.speed = v; } };
+requestAnimationFrame(frame);

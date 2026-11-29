@@ -7309,7 +7309,18 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       text clipped out of view. (3) That showed the real gap: each row's claim sat below the morphism panel's fold, so
       at 11D the mind row's label was nowhere on screen; it now stands beside the title (`#wall-claim`: MIND ROW ·
       INTERPRETIVE).
-- [ ] The Fantastic Voyage (21 Nov, threads body-voyage, shrink-by-zoom): biology at the finest level.
+- [x] (29-30 Nov night, Copilot; the author asked "the 80k of vessels and the new cathedrals done?": no, so
+      built) The Fantastic Voyage (21 Nov, threads body-voyage, shrink-by-zoom): biology at the finest level.
+      THE VOYAGE (`voyage.html`, VOYAGE ▸ on the elevator's human floor): the body's 29 named arteries
+      (`voyage-body.js`, widths sourced and simplified) seen from outside in a body, Murray's law hung below
+      them; a flight plan A → C → B flown inside on autopilot (WASD/arrows a detour, drag to look, R
+      re-engages, space pauses); at B the zoom operator shrinks the ship a stage every 12 s: σ 7 arterioles,
+      σ 6 the place's bed (alveoli honeycomb, glomerulus, villi, skin loops, brain capillaries among
+      neurons), σ 5 inside a cell (microtubules from the centrosome, actin, a mitochondrion, the nucleus);
+      fluorescence; the HUD (heading tape, the plan, the vessel and its width, σ and scale, a mini map). The
+      100,000 km is labelled the quoted figure (capillary counts give 10,000 to 40,000 km). Check:
+      `npm run check:voyage` (30 ok). For the author: the look against BioVisions; the veins (not built);
+      cymatics and the heartbeat-poke thread (20261121_220226 heartbeat-poke, still open).
 - [ ] PARKED (author, 27 Nov 15:55: "a stretch ... only look into this if it makes sense from a visualization
       perspective"): thoughts and chats shown as the mind's parallel universes, reached with the Televator, as
       the mind's universes are; the chat model's threads, forks and drifts as the branches. Tagged where it was

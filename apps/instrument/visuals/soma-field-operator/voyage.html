@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The voyage · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #07020a; color: #e8eefc; font: 12px/1.45 'Space Mono', monospace; overflow: hidden; }
+  #vy-view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+  #vy-hud { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #vy-hud line, #vy-hud path { stroke: #5ee7ff; stroke-width: 1; fill: none; }
+  #vy-hud text { fill: #5ee7ff; font: 12px 'Space Mono', monospace; letter-spacing: .06em; }
+  .vy-panel { position: fixed; left: 14px; top: 76px; width: 340px; max-height: calc(100% - 196px); box-sizing: border-box; overflow: auto; padding: 12px 14px; background: rgba(5,7,14,.82); border: 1px solid rgba(94,231,255,.4); }
+  .vy-panel h1 { margin: 0 0 6px; font-size: 14px; letter-spacing: .08em; color: #5ee7ff; }
+  .vy-panel p { margin: 4px 0; color: rgba(232,238,252,.82); }
+  .vy-label { display: inline-block; padding: 1px 6px; margin-right: 4px; color: #070a16; background: #5ee7ff; font-weight: 700; }
+  .vy-panel label { display: block; margin-top: 8px; }
+  .vy-panel select { width: 100%; font: 11px 'Space Mono', monospace; background: #05070e; color: #e8eefc; border: 1px solid rgba(94,231,255,.4); }
+  .vy-panel input[type=range] { width: 100%; }
+  .vy-panel button { margin: 6px 6px 0 0; padding: 5px 10px; font: 700 11px/1 'Space Mono', monospace; color: #070a16; background: #5ee7ff; border: 0; cursor: pointer; }
+  #vy-map { position: fixed; right: 14px; top: 76px; width: 120px; height: 290px; background: rgba(5,7,14,.6); border: 1px solid rgba(94,231,255,.3); pointer-events: none; }
+  #vy-map polyline { fill: none; stroke: #5ee7ff; stroke-width: 1.5; }
+  #vy-map circle { fill: #ffd166; }
+  #vy-map .body { fill: none; stroke: rgba(94,231,255,.25); }
+</style>
+</head>
+<body>
+<canvas id="vy-view"></canvas>
+<svg id="vy-hud" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg id="vy-map" viewBox="0 0 120 290" xmlns="http://www.w3.org/2000/svg">
+  <ellipse class="body" cx="60" cy="19" rx="14" ry="17" />
+  <rect class="body" x="38" y="38" width="44" height="100" rx="18" />
+  <path class="body" d="M37 50 L22 140 M83 50 L98 140 M52 136 L46 270 M68 136 L74 270" />
+  <polyline id="vy-map-route" points="" />
+  <circle id="vy-map-ship" r="3.5" cx="60" cy="100" />
+</svg>
+<section class="vy-panel">
+  <h1>THE VOYAGE</h1>
+  <p><span class="vy-label">SOURCED</span><span class="vy-label">SIMULATED</span><span class="vy-label">INTERPRETIVE</span></p>
+  <p>Through the body's arteries, then down by the zoom operator into the microcirculation and a cell. <b>The named vessels and their widths are sourced (simplified); the branching below them is a rule (Murray's law); the look is a picture.</b></p>
+  <label>A: FROM<select id="vy-from"></select></label>
+  <label>C: BY WAY OF<select id="vy-via"></select></label>
+  <label>B: TO<select id="vy-to"></select></label>
+  <button type="button" id="vy-fly">FLY ▸</button><button type="button" id="vy-view-btn">INSIDE / OUTSIDE</button><button type="button" id="vy-autopilot">AUTOPILOT (R)</button>
+  <label>SCALE σ: <output id="vy-sigma-out"></output><input id="vy-sigma" type="range" min="5" max="8" step="1" value="8" /></label>
+  <label><input id="vy-fluor" type="checkbox" /> fluorescence (as under the microscope)</label>
+  <p>On the plan the autopilot flies; WASD or the arrows take you off the centre line, drag to look, R re-engages, space pauses. At B the ship shrinks: σ 7 the arterioles, σ 6 the place's capillary bed (a lung's alveoli, a kidney's glomerulus, the gut's villi, the brain's capillaries among neurons), σ 5 inside a cell.</p>
+  <p id="vy-totals"></p>
+  <button type="button" id="vy-back">◂ THE SOMA MACHINE</button>
+</section>
+<script type="module" src="./voyage.js"></script>
+</body>
+</html>

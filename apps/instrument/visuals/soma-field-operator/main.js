@@ -1537,6 +1537,7 @@ const elevator = createElevator({
     elevatorVeil.run('wormhole 3s on now', () => setPathStep(index));
   },
   onWormhole: () => { location.href = './wormhole.html'; },
+  onVoyage: () => { location.href = './voyage.html'; },
   // an elevator exit opens into the stop's atrium where it has one (ISS-103)
   onStepOut: stop => { explorer.enterAtrium(stop); openExplorerAt(stop); },
   // FLY ▸ on any floor: ride there, then fly through that level's world

@@ -22,7 +22,7 @@ by `lib/format/model.lua`. Nothing here is typed.
 
 ## The papers
 
-216 claims: 137 kernel-verified, 0 derived under assumptions, 0
+221 claims: 142 kernel-verified, 0 derived under assumptions, 0
 frontier, 42 open, 37 refuted, 0 inconsistent.
 
 ### What the model refutes

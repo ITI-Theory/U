@@ -122,6 +122,7 @@ export function createElevator(hooks = {}) {
         ${f.stop ? `<button type="button" class="elevator__step" data-step="${escapeHtml(f.stop)}" title="Step out into the mind-body explorer here">OUT ▸</button>` : ''}
         <button type="button" class="elevator__step elevator__fly" data-fly="${i}" title="Fly through this level's world">FLY ▸</button>
         ${f.id === 'compact-object' ? '<button type="button" class="elevator__step" data-wormhole="1" title="A Morris-Thorne wormhole: an exact solution of general relativity, ray-traced (none observed)">WORMHOLE ▸</button>' : ''}
+        ${f.id === 'human-vertebrate' ? '<button type="button" class="elevator__step" data-voyage="1" title="The voyage: through the arteries, then shrunk into the capillaries and a cell (ISS-127)">VOYAGE ▸</button>' : ''}
       </li>`).join('');
   }
 
@@ -150,6 +151,7 @@ export function createElevator(hooks = {}) {
       return;
     }
     if (event.target.closest('[data-wormhole]')) { event.stopPropagation(); hooks.onWormhole?.(); return; }
+    if (event.target.closest('[data-voyage]')) { event.stopPropagation(); hooks.onVoyage?.(); return; }
     const fly = event.target.closest('[data-fly]');
     if (fly) {
       event.stopPropagation();
