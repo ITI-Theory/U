@@ -14,6 +14,8 @@
     python sherlock/usc.py make              # every target `make help` and the docs promise exists (static, seconds)
     python sherlock/usc.py make --stale      # which promised targets are up to date, by Make's own dry run (nothing built)
     python sherlock/usc.py make --dead       # targets nothing calls: not the help, another rule, the docs, bin/, CI or HAL
+    python sherlock/usc.py run [-C DIR] TARGET ...  # make it, and record the run (ok or not, when, at which commit)
+    python sherlock/usc.py builds            # the build ledger: each target's last success, and those whose last run failed
     python sherlock/usc.py git               # every repo: LF everywhere (index and working copy), .gitattributes, strays
     python sherlock/usc.py new REV1 [REV2]   # what's new between two commits or tags: issues opened, closed, boxes ticked
     python sherlock/usc.py layer FILE.usc    # a guest's layer of claims, compiled to Lean against the model (layer.py, ISS-142)
@@ -550,6 +552,57 @@ def make_dead() -> int:
     return 0
 
 
+BUILD_LEDGER = U / "bld" / "build-ledger.jsonl"
+
+
+def build_run(args: list[str]) -> int:
+    """The build ledger (ISS-139), for what Make cannot know: `usc.py run [-C DIR] TARGET...` runs Make and records each
+    run (when, the target, ok or not, how long, at which commit) in bld/build-ledger.jsonl; a target can be up to date
+    and still broken, and the ledger remembers that it last failed."""
+    import json
+    import subprocess
+    import time
+    d = ""
+    if args[:1] == ["-C"] and len(args) > 1:
+        d, args = args[1].rstrip("/"), args[2:]
+    if not args:
+        print("usc run: usc.py run [-C DIR] TARGET ...")
+        return 2
+    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=U, capture_output=True, text=True).stdout.strip()
+    start, t0 = time.strftime("%Y-%m-%dT%H:%M:%S"), time.time()
+    r = subprocess.run(["make", *(["-C", d] if d else []), *args], cwd=U)
+    entry = {"at": start, "dir": d, "targets": args, "ok": r.returncode == 0, "seconds": round(time.time() - t0, 1), "commit": commit}
+    BUILD_LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    with BUILD_LEDGER.open("a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(entry) + "\n")
+    print(f"usc run: {'ok' if entry['ok'] else 'FAILED'} in {entry['seconds']} s -> {BUILD_LEDGER.relative_to(U).as_posix()}")
+    return r.returncode
+
+
+def builds() -> int:
+    """What the ledger knows (ISS-139): per target, its last success and whether its last run failed (broken now)."""
+    import json
+    last: dict[str, dict] = {}
+    good: dict[str, dict] = {}
+    if BUILD_LEDGER.exists():
+        for line in BUILD_LEDGER.read_text(encoding="utf-8").splitlines():
+            try:
+                e = json.loads(line)
+            except ValueError:
+                continue
+            for tg in e.get("targets", []):
+                key = f"make -C {e['dir']} {tg}" if e.get("dir") else f"make {tg}"
+                last[key] = e
+                if e.get("ok"):
+                    good[key] = e
+    broken = sorted(k for k, e in last.items() if not e.get("ok"))
+    for k in sorted(last):
+        g = good.get(k)
+        print(f"  {'BROKEN ' if k in broken else 'ok     '} {k:44} last ok {g['at'] + ' at ' + g['commit'] if g else 'never'}")
+    print(f"usc builds: {len(last)} targets in the ledger, {len(broken)} whose last run failed")
+    return 1 if broken else 0
+
+
 REPOS = ["U", "Dist", "T", "T.Ops", "T.Dot", "U.Dot", "U.Ops", ".github"]
 RESERVED = re.compile(r"(?i)^(CON|PRN|AUX|NUL|COM\d|LPT\d)(\..*)?$")
 
@@ -683,6 +736,10 @@ def main() -> int:
         return git_check()
     if len(sys.argv) >= 2 and sys.argv[1] == "coverage":
         return coverage()
+    if len(sys.argv) >= 2 and sys.argv[1] == "run":
+        return build_run(sys.argv[2:])
+    if len(sys.argv) >= 2 and sys.argv[1] == "builds":
+        return builds()
     if len(sys.argv) >= 2 and sys.argv[1] == "board":
         if len(sys.argv) >= 3 and sys.argv[2] == "--apply":
             return board_apply(sys.argv[3] if len(sys.argv) > 3 else "")

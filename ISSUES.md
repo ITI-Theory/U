@@ -7261,7 +7261,7 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       other blocks (the left rail, the bottom bar of SpaceEngine and Pilot2ATC v2, the route drawer); each
       first an option in the USM model (sherlock/Usm), with the theorem that a display option never changes
       what the levels show.
-      (29 Nov 04:xx, Copilot; best guesses, easy to change) Two done: APERTURE (`#aperture=`: ROUND as before, RETICLE an
+      (29 Nov 03:xx, Copilot; best guesses, easy to change) Two done: APERTURE (`#aperture=`: ROUND as before, RETICLE an
       instrument's ring and cross-hairs, SOFT a 60% narrowest field and a faint edge) and HUD ▸ BAR (`#hud=bar`: every
       instrument in one line along the bottom, the dock and the hints lifted above it); both settings, so in the USM
       model's settings (UsmData) under its display theorem. check:settings. Left: the left rail and the route drawer.
@@ -8413,7 +8413,7 @@ registry 1 of 1. Outside U, not yet: the org page and Dist's README.
 - [ ] The course (20 chapters) and the Field Atlas (13): their numbers are already recomputed by verify_answers.py;
       the affidavits add the cross-document values.
 - [x] Coverage in `usc.py check`: a warning per uncovered document, so the editor shows it.
-      (29 Nov 04:xx, Copilot) `coverage_findings`: one warning per document no affidavit freezes (Dist's files aside, another
+      (29 Nov 03:xx, Copilot) `coverage_findings`: one warning per document no affidavit freezes (Dist's files aside, another
       repository's), in `usc.py check`, so VS Code and Neovim show it at the document's first line. Today: 72 of 96 covered
       (23 warnings in U). It caught its first slip at once: CURRENT.md naming three Sherlock targets without `-C sherlock`.
 
@@ -8431,10 +8431,13 @@ registry 1 of 1. Outside U, not yet: the org page and Dist's README.
 - [x] (27 Nov) Never built or stale, without a ledger: Make's own dependencies answer it (the dry run above). Its first
       catch: The Evolution and Background were rebuilt on every run (their data rule was FORCE); now the chronicle
       depends on what it reads (the affidavits, chats.py), and both books are up to date after one build.
-- [ ] A build ledger still, for what Make cannot know: when a promised target last built successfully (a target can
+- [x] A build ledger still, for what Make cannot know: when a promised target last built successfully (a target can
       be up to date and still broken).
+      (29 Nov 03:xx, Copilot) `python sherlock/usc.py run [-C DIR] TARGET ...`: Make runs, and the run is recorded (when,
+      the targets, ok or not, how long, at which commit) in bld/build-ledger.jsonl; `usc.py builds`: each target's last
+      success and those whose last run failed (BROKEN, exit 1) even when Make would call them up to date.
 - [x] Targets as nodes in the links graph (target, outputs, document, product).
-      (29 Nov 04:xx, Copilot) In: `make -C sherlock links` has the targets as nodes (284 in six Makefiles), each part of its
+      (29 Nov 03:xx, Copilot) In: `make -C sherlock links` has the targets as nodes (284 in six Makefiles), each part of its
       product (U 118, USC 62, USF 104: the app's are U's, it has no Makefile), and the edges from the issues and the 17 front-door
       documents that name one; LinkQueries counts them and the 168 targets nothing names. And the outputs: 174 files, each
       edge `makes` from Make's own database (`make -pRrq`, nothing built): `make -C Part2/book/field-atlas-textbook html`
