@@ -9523,7 +9523,7 @@ system) and get the 'admin' in neovim done right. and then ... all your question
 actually a new phase in the development, right?" Yes: the last phase built USC and rolled it out, the author steering
 from the chat; in this one the author is the user, working in the tools (Neovim first, inside USM's shell; later the
 same views in the Soma Machine's USC screen, one engine: `usc.py view`), and Copilot fixes what gets in the way. The
-chat stays alongside (help pasted, findings told). Thinking aloud while working (the author: "a voice recorder would
+chat stays alongside (help pasted, findings told). The chat's thread: 20261127_033130 user-phase. Thinking aloud while working (the author: "a voice recorder would
 be easiest") is the record of how the tools are used: `:UscDraft` and Windows voice typing (Win+H) into it.
 
 Done when the author finds each of these easy, one key each, tested by using it on the issues:
