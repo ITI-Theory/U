@@ -8,6 +8,7 @@ threads ... that might highlight some area that we have not addressed yet"). A s
   G5  a live issue that has never moved: no box ticked, created more than 30 days ago
   G6  an idea waiting in ISS-135 that a live issue now looks like the home for
   G7  a chat whose later prompts no thread of its affidavit covers (the chat grew after its affidavit)
+  G8  a thread queued to an issue that closed without ever naming it (ISS-141 counts it implemented; was it dropped?)
 
     python sherlock/usc.py gaps     # -> bld/sherlock/gaps.json and gaps.txt (findings, `path:line: note: ...`)
 
@@ -69,7 +70,7 @@ def sweep() -> dict:
     docs = [chats.words(t["topic"]) for t in threads] + [chats.words(x["text"]) for i in issues for x in i["items"]]
     df = Counter(w for d in docs for w in set(d))
     n = len(docs)
-    found = {k: [] for k in ("G1", "G2", "G3", "G4", "G5", "G6", "G7")}
+    found = {k: [] for k in ("G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8")}
 
     # G1, G2: queued threads
     for t in threads:
@@ -86,6 +87,10 @@ def sweep() -> dict:
                                     "line": i["line"]})
                 continue
             if status not in LIVE:
+                # ISS-141: followed to its close, a thread counts as implemented; unless the issue closed never naming it
+                if t["id"] and t["id"] not in bodies[iid]:
+                    found["G8"].append({"issue": iid, "status": status, "stamp": t["stamp"], "thread": t["id"], "topic": t["topic"],
+                                        "line": i["line"]})
                 continue
             b = bodies[iid]
             if t["id"] and (t["id"] in b or f"{t['stamp']} {t['id']}" in b):
@@ -168,6 +173,9 @@ def findings(data: dict) -> list[str]:
     for g in f["G7"]:
         out.append(f"Me/chats/affidavits/{g['file'][:-3]}.aff:1: note: G7 {g['stamp']}: prompts {g['covered_to'] + 1} to "
                    f"{g['prompts']} are in no thread (the chat grew after its affidavit)")
+    for g in f["G8"]:
+        out.append(f"ISSUES.md:{g['line']}: note: G8 {g['issue']} closed without naming thread {g['stamp']} {g['thread']}, still "
+                   f"queued to it (counted as implemented by ISS-141's rule): {g['topic'][:100]}")
     for g in f["G3"]:
         out.append(f"Me/chats/affidavits/concepts.yaml:1: note: G3 {g['concept']}: in {g['threads']} chat threads, named by no live "
                    f"issue ({g['meaning'][:80]})")
@@ -184,5 +192,5 @@ def main() -> int:
     print(f"gaps: {data['threads']} threads, {data['issues']} issues: G1 {len(f['G1'])} queued but uncovered, G2 {len(f['G2'])} "
           f"waiting with a parked issue, G3 {len(f['G3'])} areas without an owner, G4 {len(f['G4'])} boxes that say done, "
           f"G5 {len(f['G5'])} issues never moved, G6 {len(f['G6'])} ideas with a likely home, G7 {len(f['G7'])} chats grown past "
-          f"their affidavit -> bld/sherlock/gaps.txt")
+          f"their affidavit, G8 {len(f['G8'])} closed without naming a queued thread -> bld/sherlock/gaps.txt")
     return 0

@@ -1516,8 +1516,9 @@ stays useful for the laptop and for cloud machines.
 
 - [ ] `HAL` is not on the PATH in a plain (non-login) Git Bash: sessions call
       `U.Dot/bin/HAL1` directly (9 Oct). Part of the install step above.
----
 - [x] (28 Nov, sprint recheck) The open steps are the author's (installing on the laptop, the first `hal ask`) or wait on them: stays parked.
+
+---
 
 ## ISS-046: Open items carried over from the old CURRENT.md (1-6 Oct 2026) — CLOSED
 {{Tags area.papers, area.books, area.app, area.proofs}}
@@ -4221,6 +4222,11 @@ other work.
       twice on the spine" (spine "[T] Background", as "[T] 13 Law"); "lets do both ... transform the chats into
       something usable". Was: Background reading, the chats by concept, as the course's companion: yes or no; title
       (Copilot proposes "[T]-Theory: Background").
+- [ ] desk: (30 Nov, Copilot, overnight) ISS-121 (the Televator) and ISS-122 (the rooms) are OPEN with no open box
+      left: close both? Copilot's guess: yes (a new box reopens either when wanted).
+- [ ] desk: (30 Nov, Copilot, overnight) The chats' threads now point at an issue that holds them: 26 boxes in 17
+      issues say "queued here from the chats" (`HAL usc issues overnight`). Each: do it there, or route it (implemented,
+      parked, discarded). Copilot's guess: read them as they come up in each issue's own work, not in one sitting.
 
 ## ISS-082: The voices: the author's own, and a licence-clean public one — PARKED
 {{Tags area.app, area.instrument}}
@@ -4727,12 +4733,12 @@ extension is wanted as the back door for distribution, after Mk 1.
 - [ ] Marketplace pre-release and Open VSX (publisher account, screenshots, a public build).
       (14 Oct, prepared: CHANGELOG.md, homepage, bugs, gallery banner; the README's two screenshots
       and settings current. Left for the author: the publisher accounts and the decision to publish.)
-
----
 - [ ] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
       or to route elsewhere (implemented, parked, discarded):
       20260515_235128 lean-scribe-plugin: Lean Scribe as a plugin project, starting from the paper written; three
         writing styles.
+
+---
 
 ## ISS-091: The chest strap: heart rate, HRV and breathing from a real strap — OPEN
 {{Tags area.instrument}}
@@ -9593,4 +9599,12 @@ Findings, as the author meets them:
 - [x] (29 Nov 19:5x, the author: "whats the easiest way to fire a sandbox ... docker is too much ... lets add sandbox
       to HAL") `HAL usc sandbox [reset|remove]`: a throwaway copy of U (a git worktree, U-sandbox; 5 s, 53 MB), opened
       in usc-vim, whose bottom line says SANDBOX.
-
+- [ ] (30 Nov, Copilot, from `usc.py gaps` G8: ISS-129 closed without naming them) Queued from the chats for Neovim
+      as the front end, to pick up as and when they are wanted (the Arch way), or to route elsewhere:
+      20260513_190707 neovim-tablets: Neovim and make on the tablets and the notebook.
+      20260726_201838 kanban-files: a Kanban of tasks, chats and to-dos in plain files with front matter (the views,
+      `HAL usc issues VIEW`, are a first step).
+      20260726_201838 desktop-stack: Neovim as the main UI; VirtualBox instead of WSL2 and Docker; XFCE with awesome;
+      a services VM.
+      20260829_211312 neovim-keys: Neovim (barebone) under Arch in VirtualBox and on Windows; one key chord (PowerToys)
+      to reach it.
