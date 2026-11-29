@@ -425,6 +425,31 @@ function M.home()
   vim.notify("USC home: <leader>um the model, ul its Lean, ub back, uc check, uv the Soma Machine, ui ideas, ud a draft, uC the chat, uo the issues, uw the work layout")
 end
 
+-- :UscPreview (ISS-144: "issues look good in browser preview"): this Markdown file as HTML, by pandoc (as the books
+-- are built: docs/BUILD.md), opened in the browser. Inside U it goes to bld/preview/ and the {{usc:...}} tags are
+-- dropped (lib/format/usc-tags.lua); elsewhere to Neovim's cache. Save first; run again after a change.
+function M.preview()
+  local file = vim.api.nvim_buf_get_name(0)
+  if not file:match("%.md$") then return vim.notify("USC: :UscPreview is for Markdown files", vim.log.levels.WARN) end
+  if vim.bo.modified then vim.cmd("silent write") end
+  local r = root()
+  local inside = r and vim.fs.normalize(file):lower():find(vim.fs.normalize(r):lower(), 1, true) == 1
+  local dir = inside and (r .. "/bld/preview") or (vim.fn.stdpath("cache") .. "/usc-preview")
+  vim.fn.mkdir(dir, "p")
+  local name = vim.fn.fnamemodify(file, ":t:r")
+  local out = dir .. "/" .. name .. ".html"
+  local cmd = { "pandoc", file, "-s", "--toc", "--toc-depth=2", "--metadata", "pagetitle=" .. name, "-o", out }
+  if inside and vim.fn.filereadable(r .. "/lib/format/usc-tags.lua") == 1 then
+    vim.list_extend(cmd, { "--lua-filter", r .. "/lib/format/usc-tags.lua" })
+  end
+  vim.notify("USC: " .. name .. " to HTML (pandoc)")
+  vim.system(cmd, { text = true }, vim.schedule_wrap(function(res)
+    if res.code ~= 0 then return vim.notify("USC: pandoc failed: " .. vim.trim(res.stderr or ""), vim.log.levels.ERROR) end
+    vim.ui.open(out)
+  end))
+  return out
+end
+
 function M.setup(opts)
   M.app_url = (opts or {}).app_url or M.app_url
   local draft = require("usc.draft")
@@ -447,6 +472,7 @@ function M.setup(opts)
   cmd("UscLayer", M.layer, {})
   cmd("UscLsp", function() M.lsp() end, {})
   cmd("UscLayout", function(a) require("usc.layout").apply(a.args, root()) end, { nargs = 1 })
+  cmd("UscPreview", M.preview, {})
   cmd("UscNew", function(a) require("usc.issues").new(root(), a.args) end, { nargs = "?" })
   cmd("UscIssue", function(a) require("usc.issues").jump(root(), a.args) end, { nargs = 1 })
   cmd("UscIssues", function(a) require("usc.issues").open(root(), a.args) end,

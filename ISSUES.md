@@ -1390,7 +1390,7 @@ UAT candidates were built with 3.10.2.
       and after.
 - [ ] Update the version line in BUILD.md rule 4b.
 
----
+
 - [x] (28 Nov, sprint recheck) The trigger is the release (ISS-132), not yet: stays parked.
 
 ## ISS-044: Admin before release: front door, command handlers, HAL vocabulary, .OBSOLETE, chat process — CLOSED
@@ -4437,7 +4437,7 @@ Nothing is broken; this waits on upstream.
       and `gh pr create -R leanprover-community/physlib --head <you>:flrw-structure --body-file
       PR-DESCRIPTION.md`.)
 
----
+
 - [x] (28 Nov, sprint recheck) mrdouglasny/OSforGFF#22 still OPEN (gh pr view): the trigger is not met; stays parked.
 
 ## ISS-086: Licences: what is declared, what is stated, and a check so it cannot be lost — CLOSED
@@ -6923,7 +6923,7 @@ quieter, pulsing background ... that would show the field working".
 - [ ] The recorder shows a scene's words and direction (`record.py --scene <id>`), and a direction per take (a
       feeling: the wav base labelled by the seven).
 
----
+
 - [x] (27 Nov) The chats' threads queued here: 20261027_221653 real-video-per-scale and moon-film, 20261031_232755
       photo-to-spaceengine, 20261103_012607 scope-to-spaceengine (real footage per scale, morphing into SpaceEngine).
 

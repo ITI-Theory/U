@@ -40,6 +40,29 @@ Neovim's keys do different things in different modes.
 | `:4071` Enter | go to line 4071 |
 | `Ctrl+o` | back to where you were |
 
+## Finding things
+
+| Key | Does |
+|:--|:--|
+| `Space h` | a heading in this file, by typing: in ISSUES.md type `081` for ISS-081 (Enter goes there) |
+| `gO` | every heading of this file in a list beside it (Neovim's own outline; Enter goes there) |
+| `Space e` | the files, as a tree from this file: `l` or Enter opens, `h` goes up, `q` closes |
+| `Space f` | a file anywhere, by typing part of its name |
+| `Space /` | text in every file (type; the matches update as you type) |
+| `Space b` | the files you have open |
+| `gx` | the file or link under the cursor in its own program (a PDF in the PDF viewer, a page in the browser) |
+
+In every picker: type to narrow, `Ctrl+n` / `Ctrl+p` (or the arrows) to move, Enter to choose, `Esc` to leave. Press
+`Space` and wait a moment: a list of what can follow appears (and the same after `g`, `z`, `[`, `]`, `Ctrl+w`).
+
+## Markdown and Lean
+
+| Key | Does |
+|:--|:--|
+| `Space m` | Markdown drawn (headings, tables, boxes) or plain, to edit |
+| `Space p`, `:UscPreview` | this Markdown file in the browser, as pandoc builds it (ISSUES.md: about 10 seconds) |
+| a `.lean` file | lean.nvim: the infoview (the goals, the messages) beside it; `Space i` opens or closes it |
+
 ## Windows
 
 | Key | Does |
@@ -94,6 +117,10 @@ file at this line", and Neovide is a nicer window for the same Neovim.
 ## Learned on the way
 
 Added as it comes up, dated.
+
+- 29 Nov: barebones was the start, like Arch: plugins come as the work needs them. The first four (mini.nvim:
+  files, pick, clue; render-markdown; lean.nvim and plenary) are installed by `usc-vim` itself the first time, pinned in
+  U.Dot/nvim-usc/nvim-pack-lock.json; `:lua vim.pack.update()` updates them.
 
 - 29 Nov: `usc-vim` was nowhere to be found; it is `HAL usc` now. A pasted line in Git Bash: `Shift+Insert`.
 - 29 Nov: in VS Code, `Ctrl+Shift+O` in ISSUES.md and the issue's number finds any issue.
