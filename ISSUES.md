@@ -7429,6 +7429,8 @@ Code and Neovim plugins (18 Nov).
       require('usc').home()"`: usc.nvim loaded whatever the user's config, the model's marks on, docs/agent/CURRENT.md
       open, and `<leader>u` keys for the model, a claim's Lean and back, the check, the Soma Machine view, the ideas and
       the work layout (`:UscLayout`), set only there. Check: apps/nvim/tests/home_check.lua (10 ok).
+- [ ] (from the description: the 20 Nov chat) MOTHER's chat in Neovim with a live outline: the chat as a buffer,
+      its threads outlined as it grows (`chats.py`'s model), tagging (`:UscIdea`) and recall (`:UscRecall`) at chat time.
 - [x] (27 Nov) The chats' threads queued here: 20261120_140700 sm-as-dev-env, mother-neovim and
       plugin-strategy; 20261118_215825 vscode-plugin.
 
