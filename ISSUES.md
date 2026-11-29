@@ -7555,6 +7555,13 @@ and their verdicts change: that is the witness.
       its next version. I7.
 - [ ] Sherlock: the sorry count across the affidavits (P14 now says none left since October; E5, E6 and
       the papers' X12, U10 are frozen before): re-freeze them together (dev).
+      (29 Nov 08:15, Copilot: measured, not done) A trial re-freeze at each paper's latest commit breaks U10, E5, E6
+      and X12 (the texts now say "no real sorry left (five were closed in October 2026)": USF-SorryCount 5 -> 0), and
+      also X4, X10, X11: P2's QUANT-EXP-1 was restated (f40d138: 0.25 to 0.41 occupancy, "0 of 200 runs", not 3/3 and
+      0/48), and X10 and X11 share their values with P13's M9 (missing-limbic-layer), restated too. Together means: P2
+      (X4, X10, X11, X12), P13 (M9), P14 (E5, E6), P20 (U10), and the documents that still say five at their freezes
+      (soma-field-paper F4, the synthesis Y2, the physics, philosophy and PPE books Y6, P5, PPE8) in one pass, then
+      `make -C sherlock check` and the values report agreeing. Reverted the trial; the registry is as it was.
 - [ ] (27 Nov, found writing Background) P11, The Zoomable Somatic Field, counts its levels two ways: the abstract
       "twenty-one scale levels" (line 12), the body "the choice of 20 levels" and "each of the twenty scale levels"
       (lines 316, 372). Twenty named positions on a continuous dial, or 21 counting both ends: settle it in the next
