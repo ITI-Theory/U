@@ -6,8 +6,9 @@ speaks LSP (Neovim's built-in client, VS Code, Helix, Emacs...). Standard librar
 
 What it gives a document:
   * diagnostics: the findings USC, Sherlock and the last layer check wrote (bld/sherlock/usc.txt, ledger.txt,
-    layer.txt: `path:line: error|warning|note: message`), at their lines, refreshed when a document is opened or
-    saved, or when those files change;
+    layer.txt, equations-match.txt, ai-use.txt: `path:line: error|warning|note: message`), at their lines, refreshed
+    when a document is opened or saved, or when those files change; a client that asks (initializationOptions
+    `publishAll`, as VS Code's does) gets every file's, open or not, then a `usc/published` notification;
   * hover: on a model claim id (`P10.retarded`, `Books.registry`, `Hall.spinoza` ...) or a claim's Lean name
     (`TTheory.P10.cRetarded`): its words and its computed state, from the model's export (bld/usc/model.json);
   * completion: model claim ids, after `rests-on:` in a layer (.usc) and anywhere a claim id is being typed;
@@ -26,7 +27,8 @@ from urllib.request import pathname2url
 U = Path(__file__).resolve().parents[1]
 MODEL = U / "bld" / "usc" / "model.json"
 FINDINGS = [("USC", U / "bld" / "sherlock" / "usc.txt"), ("Sherlock", U / "bld" / "sherlock" / "ledger.txt"),
-            ("Layer", U / "bld" / "sherlock" / "layer.txt")]
+            ("Layer", U / "bld" / "sherlock" / "layer.txt"), ("Equations", U / "bld" / "sherlock" / "equations-match.txt"),
+            ("AI use", U / "bld" / "sherlock" / "ai-use.txt")]
 FINDING = re.compile(r"^(.+?):(\d+)(?::(\d+))?:\s*(error|warning|note|info):\s*(.*)$")
 SEVERITY = {"error": 1, "warning": 2, "note": 3, "info": 3}
 WORD = re.compile(r"[A-Za-z0-9_.\-]+")
@@ -54,6 +56,9 @@ class Server:
         self.claims: dict[str, dict] = {}       # id -> claim
         self.by_name: dict[str, dict] = {}      # Lean name -> claim
         self.findings: dict[str, list] = {}     # file key -> diagnostics
+        self.paths: dict[str, Path] = {}        # file key -> the file, for its URI
+        self.publish_all = False                # the client asked for every file's findings, open or not (VS Code)
+        self.published: set[str] = set()        # the keys last published that way, so a fixed file is cleared
         self.stamps: tuple = ()
         self.docs: dict[str, str] = {}          # uri -> text
         self.shutdown = False
@@ -82,6 +87,7 @@ class Server:
                     continue
                 path = Path(m[1]) if Path(m[1]).is_absolute() else U / m[1]
                 ln, col = max(0, int(m[2]) - 1), max(0, int(m[3] or 1) - 1)
+                self.paths.setdefault(key(path), path)
                 self.findings.setdefault(key(path), []).append({
                     "range": {"start": {"line": ln, "character": col}, "end": {"line": ln, "character": 1000}},
                     "severity": SEVERITY[m[4]], "source": source, "message": m[5]})
@@ -108,6 +114,20 @@ class Server:
         if self.load_findings():
             for uri in self.docs:
                 self.publish(uri)
+            if self.publish_all:
+                self.publish_everywhere()
+
+    def publish_everywhere(self) -> None:
+        """Every file's findings, open or not (the Problems panel of a client that asked: initializationOptions
+        publishAll), files that had findings and have none now cleared; then `usc/published`."""
+        self.load_findings()
+        now = set(self.findings)
+        for k in now | self.published:
+            path = self.paths.get(k)
+            if path:
+                self.notify("textDocument/publishDiagnostics", {"uri": path_to_uri(path), "diagnostics": self.findings.get(k, [])})
+        self.published = now
+        self.notify("usc/published", {"files": len(now), "findings": sum(len(v) for v in self.findings.values())})
 
     # --- the features -------------------------------------------------------------------------------------
     def word_at(self, uri: str, pos: dict) -> str:
@@ -162,12 +182,16 @@ class Server:
     def handle(self, msg: dict) -> None:
         method, mid, params = msg.get("method"), msg.get("id"), msg.get("params") or {}
         if method == "initialize":
+            self.publish_all = bool((params.get("initializationOptions") or {}).get("publishAll"))
             self.load_model()
             self.reply(mid, {"capabilities": {
                 "textDocumentSync": {"openClose": True, "change": 1, "save": True},
                 "hoverProvider": True, "definitionProvider": True,
                 "completionProvider": {"triggerCharacters": [".", " "]}},
                 "serverInfo": {"name": "usc", "version": "0.1"}})
+        elif method == "initialized":
+            if self.publish_all:
+                self.publish_everywhere()
         elif method == "shutdown":
             self.shutdown = True
             self.reply(mid, None)
@@ -279,6 +303,23 @@ def check() -> int:
     send({"jsonrpc": "2.0", "method": "exit"})
     proc.wait(timeout=10)
     ok(proc.returncode == 0, "shutdown and exit")
+    # a client that asks for every file's findings (VS Code's, ISS-129): WKB.lean's, never opened, then usc/published
+    proc = subprocess.Popen([sys.executable, __file__], stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=U)
+    request(1, "initialize", {"processId": None, "rootUri": path_to_uri(U), "capabilities": {}, "initializationOptions": {"publishAll": True}})
+    send({"jsonrpc": "2.0", "method": "initialized", "params": {}})
+    got, done = {}, None
+    while done is None:
+        m = recv()
+        if m.get("method") == "textDocument/publishDiagnostics":
+            got[m["params"]["uri"]] = m["params"]["diagnostics"]
+        elif m.get("method") == "usc/published":
+            done = m["params"]
+    wkb_all = got.get(path_to_uri(wkb), [])
+    ok(sum(d["source"] == "USC" for d in wkb_all) >= 5 and done["files"] == len(got),
+       f"publishAll: every file's findings unopened ({done['files']} files, WKB.lean {len(wkb_all)}), then usc/published")
+    request(2, "shutdown", {})
+    send({"jsonrpc": "2.0", "method": "exit"})
+    proc.wait(timeout=10)
     print("usc lsp check: " + ("PASS" if not failed else f"{failed} FAILED"))
     return 1 if failed else 0
 

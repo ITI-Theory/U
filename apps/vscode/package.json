@@ -164,6 +164,18 @@
       {
         "title": "USC: the Universal Semantic Compiler",
         "properties": {
+          "usc.findingsFrom": {
+            "type": "string",
+            "enum": ["server", "files"],
+            "enumDescriptions": ["USC's language server (sherlock/usc_lsp.py), the same as Neovim's: one server, two thin clients", "Read the findings files here, as before"],
+            "default": "server",
+            "description": "Where Problems gets USC's and Sherlock's findings. The server needs Python; without it the files are read."
+          },
+          "usc.python": {
+            "type": "string",
+            "default": "python",
+            "description": "The Python that runs USC's language server."
+          },
           "usc.findingsFile": {
             "type": "string",
             "default": "bld/sherlock/usc.txt",

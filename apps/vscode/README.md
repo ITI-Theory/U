@@ -75,6 +75,10 @@ hour or more. It does not install Lean.
 - `sherlock.codeLens`: show the *View in Soma Machine* lens (default on).
 - `usc.findingsFile`, `usc.checkCommand`, `usc.ideasFile`: where USC's findings
   are, what **USC: Check** runs, and where the ideas list is.
+- `usc.findingsFrom`: `server` (default): Problems gets the findings from USC's
+  language server (`sherlock/usc_lsp.py`, the one Neovim's usc.nvim uses), every
+  file's, open or not; `files`: read the findings files here. Without Python the
+  files are read. `usc.python`: the Python that runs the server.
 
 ## Note
 

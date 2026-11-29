@@ -7,6 +7,10 @@
   claim's computed state at its line in Problems: resting on a model claim it stands or falls with it; with nothing
   to rest on it is your hypothesis, open. The layer reads the model; it never changes it. Example and how-to:
   `layers/` in the repository. The same as usc.nvim's `:UscLayer`.
+- **One USC server, two thin clients** (ISS-129): Problems gets its findings from USC's language server
+  (`sherlock/usc_lsp.py`), as Neovim does: every file's, open or not (`usc.findingsFrom`, default `server`; `files`
+  reads the findings files as before, and is the fallback without Python). The equation match and the AI-use
+  check's findings are in Problems too.
 - A claim of your own may say what it states in Lean (`states:`) and prove it (`proof:`) or disprove it
   (`disproof:`): the kernel computes its state, and a Lean error shows at the line you wrote. The Lean lines are
   highlighted as Lean.

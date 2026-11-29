@@ -7394,8 +7394,14 @@ Code and Neovim plugins (18 Nov).
       layer.txt) as diagnostics, hover on a model claim id (its words, its computed state, what it rests on), completion of
       claim ids (after `rests-on:` in a layer), go to a claim's Lean. Neovim: usc.nvim starts it for .usc files, `:UscLsp`
       elsewhere (headless: attached, hover answers). VS Code keeps its own reading of the same files (no client library).
-- [ ] One USC server, two thin clients: a language server whose diagnostics are the fishing (errors first,
+- [x] One USC server, two thin clients: a language server whose diagnostics are the fishing (errors first,
       then warnings: open assumptions, untriaged threads, malformed tags), for VS Code and Neovim alike.
+      (29 Nov 02:xx, Copilot) Done: `sherlock/usc_lsp.py` (standard library; Neovim's usc.nvim its client since 28 Nov)
+      is now VS Code's too: `apps/vscode/usc-client.js` (Node's standard library, no dependency) asks for every
+      file's findings (initializationOptions `publishAll`, then `usc/published`) and puts them in Problems;
+      `usc.findingsFrom` = server (default) or files (the old reader, and the fallback without Python). The server
+      also carries the equation match's and the AI-use check's findings. Checks: `make -C sherlock usc-lsp` (publishAll
+      included), the extension's smoke test through the server (25 ok).
 - [x] (27 Nov, author: "never used... so start barebones?") The barebones profile: U.Dot `nvim-usc/init.lua`
       (no plugin manager, nothing downloaded) and `bin/usc-vim`; the existing `nvim/lua/sherlock.lua` gains
       `:UscCheck` (the tag checks as diagnostics, from bld/sherlock/usc.txt), `:[range]UscIdea [disp] [ref]
@@ -8255,8 +8261,18 @@ Sherlock could check), and whom to approach and how. The threads, queued here:
 20261126_140957 first-paper.
 
 - [ ] AUTHOR: after the big bang (ISS-132), or before it: the first paper for review and the journal.
-- [ ] The AI-use declaration as a Sherlock check: every paper says what the AI did, in the journal's words.
-- [ ] The cover letter, from the paper's affidavit (what it claims, what is proved, what is open).
+- [x] (29 Nov 01:xx, Copilot) The AI-use declaration as a Sherlock check: every paper says what the AI did, in the journal's words.
+      `make -C sherlock ai-use` (sherlock/ai_use.py): a declaration is the front matter's `ai-use:` or a heading that names
+      it; the script never writes one, it gives the evidence: per paper the commits to its source and how many carry the
+      Copilot co-author trailer (bld/sherlock/ai-use.md). Today: 0 of 31 papers declare it; and the thesis preamble's
+      "Declaration of Originality" calls the writing all the author's own while Copilot co-authored commits to it.
+- [ ] AUTHOR: each paper's `ai-use:` statement (the evidence beside it in bld/sherlock/ai-use.md), and the preamble's
+      declaration reworded to say what the AI did.
+- [x] (29 Nov 01:xx, Copilot) The cover letter, from the paper's affidavit (what it claims, what is proved, what is open).
+      `python sherlock/cover_letter.py SLUG [JOURNAL]` (`make -C sherlock cover-letters`: all 27 papers with a model):
+      the title and DOI from the affidavit and Dist/PAPERS.yaml, then what is proved, derived, open and refuted, each
+      claim in the paper's words with its state from the kernel (bld/usc/model.json); the paper's own `ai-use:` when it
+      has one; what only the author can say marked [AUTHOR: ...]. Example: bld/sherlock/cover-letters/zoomable-somatic-field.md.
 
 ## ISS-138: First impressions: polish before "please review" — IN-PROGRESS
 {{Tags area.release}}
@@ -9126,7 +9142,7 @@ becomes the tree drawn); (e) devices: a leaf on a tablet goes through the relay.
       through the screens' channel or the relay. ISS-132's form factors as trees (best guess): `phone` = `level` (one
       view), `tablet` = `h(level*2,thought)`. `npm run check:tiles`: 33 ok.
 - [ ] Linux adapter (i3, sway or Hyprland), for the Linux mini PC.
-- [ ] (author, 28 Nov 20:xx: "there is a panel manager or similar in neovim as well ... there is tiling inside a panel,
+- [x] (author, 28 Nov 20:xx: "there is a panel manager or similar in neovim as well ... there is tiling inside a panel,
       as well as panels themselves") Tiling inside a tile: three levels (the desktop, a window's tiles, a tile's own
       panels: Neovim's splits, built in, edgy.nvim's docked panels; USM's own panels, panels.js). One language: a leaf
       may carry its inside, handed to its owner, e.g. `app:nvim{v(chat,lean)}` (Neovim started with those splits,

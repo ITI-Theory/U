@@ -16,7 +16,7 @@ NEXTKB_URL := https://www.qrg.northwestern.edu/nextkb/nextkb_files_20190107.zip
 NEXTKB_ZIP := $(RAW)/nextkb_files_20190107.zip
 NEXTKB_SHA := 5489856b64c9db1c69965ecb6a9a82382ddffd3fdf76c571b8bbde97405d7b79
 
-.PHONY: usc-lsp layer-check equations-match field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
+.PHONY: usc-lsp layer-check equations-match ai-use cover-letters field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
 
 help:
 	$(info Sherlock (ISS-055), outputs in bld/sherlock/)
@@ -67,6 +67,8 @@ help:
 	$(info   usm-data    the app's data from the model: W8 and the mechanisms, the hall's doors (apps/.../public/model/; ISS-141))
 	$(info   usc-lsp     USC's language server, checked as an editor uses it (sherlock/usc_lsp.py; ISS-129))
 	$(info   equations-match each master equation in a normal form against the model's sign (bld/sherlock/equations-match.txt; ISS-128))
+	$(info   ai-use      each paper's AI-use declaration, and the commits it is written from (bld/sherlock/ai-use.md; ISS-137))
+	$(info   cover-letters each paper's cover letter, from its affidavit and its model (bld/sherlock/cover-letters/; ISS-137))
 	$(info   layer-check the layer compiler on a layer of every kind: a guest's proof, sorry, a disproof (sherlock/layer.py; ISS-142))
 	$(info   field-readings where a publication chooses the field equation's reading (bld/sherlock/field-readings.md; ISS-142))
 	$(info   contract    the visualisation contract: the core's concepts against the Soma Machine (shown, missing, unbacked; ISS-127))
@@ -246,6 +248,12 @@ usc-lsp:
 
 layer-check:
 	cd .. && $(PYTHON) sherlock/layer.py --check
+
+ai-use:
+	cd .. && $(PYTHON) sherlock/ai_use.py
+
+cover-letters: export
+	cd .. && $(PYTHON) sherlock/cover_letter.py --all
 
 equations-match:
 	cd .. && $(PYTHON) sherlock/equations.py check

@@ -10,6 +10,8 @@ async function run() {
   const ws = vscode.workspace.workspaceFolders[0].uri.fsPath;
   const results = [];
   const ok = (name, cond) => { assert.ok(cond, name); results.push('ok  ' + name); };
+  // the findings come from USC's language server, as Neovim's do (usc.findingsFrom: server; ISS-129)
+  ok('USC\'s language server sent every file\'s findings', await ext.exports.ready === true);
 
   const cmds = await vscode.commands.getCommands(true);
   for (const c of ['usc.check', 'usc.tag', 'usc.ideas', 'ttheory.catalogue', 'sherlock.check', 'somaMachine.open']) ok(`command ${c}`, cmds.includes(c));

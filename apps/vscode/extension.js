@@ -351,13 +351,27 @@ class FindingActions {
 function activate(ctx) {
   const diags = vscode.languages.createDiagnosticCollection('sherlock');
   ctx.subscriptions.push(diags);
-  const reload = () => loadFindings(diags);
-  reload();
-
+  // The findings: from USC's language server (usc.findingsFrom = server, as Neovim's; ISS-129), else, or when it
+  // cannot run, read from the files here.
+  let client = null;
+  const reload = () => (client ? client.changed() : loadFindings(diags));
   const ws = folder();
+  const usc = vscode.workspace.getConfiguration('usc');
+  let ready = Promise.resolve(false);
+  if (ws && usc.get('findingsFrom') === 'server') {
+    client = require('./usc-client').start(vscode, ws.uri.fsPath, diags, usc.get('python') || 'python');
+    ctx.subscriptions.push({ dispose: () => client?.dispose() });
+    ready = client.ready.then(served => {
+      if (!served) { client = null; loadFindings(diags); }
+      return served;
+    });
+  } else {
+    loadFindings(diags);
+  }
+
   if (ws) {
-    for (const [, rel] of findingFiles()) {
-      if (!rel) continue;
+    const rels = [...findingFiles().map(([, rel]) => rel).filter(Boolean), 'bld/sherlock/equations-match.txt', 'bld/sherlock/ai-use.txt'];
+    for (const rel of rels) {
       const watcher = vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(ws, rel));
       watcher.onDidChange(reload); watcher.onDidCreate(reload); watcher.onDidDelete(reload);
       ctx.subscriptions.push(watcher);
@@ -473,6 +487,8 @@ function activate(ctx) {
       vscode.window.showTextDocument(await vscode.workspace.openTextDocument(file));
     }),
   );
+  // `ready`: true once the server has sent every file's findings (false: read from the files instead)
+  return { ready };
 }
 
 function deactivate() {}
