@@ -6,50 +6,28 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (28 Nov 2026, updated 23:00)
+## Now (29 Nov 2026, updated 02:40; the author asleep, Copilot ploughing on as asked)
 
-Three layers: USF (the theory: papers and books), USM (the Soma Machine, the theory made visible) and
-USC (the Universal Semantic Compiler: Sherlock plus the meta-theory compiler). The author's mandate (28 Nov):
-plough on, every design choice a best guess built as options in the settings, each with a screen reference
-(its hash), easy to change, reported later. Beep for attention: `bin\mother-beep.ps1 -Need`.
+Three layers: USF (the theory), USM (the Soma Machine), USC (Sherlock and its tools); guides for each:
+[docs/USF.md](../USF.md), [docs/USM.md](../USM.md), [docs/SHERLOCK.md](../SHERLOCK.md). The mandate stands: every
+choice a best guess, an option where it can be, easy to change, reported. Beep: `bin\mother-beep.ps1 -Need`.
 
-- **[T]-Theory as a Lean model (ISS-141).** Every publication is modelled (`TTheory.lean`), with the core
-  (`TTheory.Core`) and now the hall of philosophers (`TTheory.Hall`: a door per thinker on the band, 5 of 18 lit).
-  Census: 135 kernel-verified, 42 open, 35 refuted, 2 inconsistent (the papers'); the export (bld/usc/model.json)
-  798 claims. Build module by module after a change (never `lake build TTheory` after Claims or Labels); at most
-  two Lean processes.
-- **USF (ISS-130).** Tonight, with the author's answers: the swarm axiom repaired in the paper itself (a theorem under
-  `GreenMinimises`, no axiom): **no claim inconsistent** any more (census: 135 kernel-verified, 42 open, 37 refuted, 0
-  inconsistent). Every ledger: **0 unbacked** (31 relabelled: interpretive, sourced with sources, open-hypothesis), the
-  51 understated rows raised to what the model proves; 2 contradicted left (P11's catalogue order: the dial, AUTHOR).
-  FieldAxioms a lean_lib (the registry row derived under its sixteen axioms). The field equation's reading undecided,
-  an edition setting for the books (`lib/format/fieldreading.lua`); the choosing sentences: `make -C sherlock field-readings`.
-- **USM (ISS-127, ISS-142).** The visualisation contract (`make -C sherlock contract`): every core concept and
-  philosophy idea shown, decided by Lean against the app's model (UsmData, now with each setting's choices).
-  New settings, each with a hash: W8 (grid, chords), EYE FEELING, SCREENS TWO, READING (the gravity question's
-  Green function: undecided, screened, oscillating, by level), DREAM (state, drift, lens, the dream room), HALL
-  (the 3D hall, the quiet map, your own philosophies), BOOK (the philosophy chapters as impulses: beside,
-  cinema, follow), SELF (the machine inside itself). Checks: `npm run check:settings`, `check:explorer`,
-  `check:console`.
-- **The window manager (ISS-143).** A layout is a tree (`layout-tree.js`: `v(cockpit,h(level,thought))`);
-  `tiles.html` (Engine Room TILES) draws it as tiles, AS WINDOWS, or TILE MY DESKTOP through MOTHER's bridge
-  (`POST /wm`, `mother/wm.py`, Win32: Ableton Live as a tile). Checks: `check:wm`, `check:tiles`. Author UAT
-  `hw-tiles` on the real desk.
-- **Design chat (ISS-142, 28 Nov).** The curious public first; two usages (the theory, and drifting in it); every
-  idea in all its readings; not deciding the reading is the decision; guests extend [T]-Theory through a tour that
-  ends in a REPL; the flight sim is how one moves, not what USM is; the browser reads, an install works.
-- **Phones and the stores (ISS-132).** LAYOUT (auto, desktop, tablet, phone: one thing at a time, a tab bar;
-  `check:mobile`) and the PWA (installable, offline; `check:pwa`). The stores when a packaged app carries the REPL.
-- **Guests extend the model (ISS-142).** Layers: `layers/*.usc`, `python sherlock/usc.py layer FILE` (VS Code: USC:
-  Check this Layer, extension 0.4.0; Neovim `:UscLayer`): a guest's claims compiled to Lean against the model, each
-  state computed; the public ones listed read-only in the hall's map. The practitioner's tour
-  (`#tour=for-practitioners`) ends there. The field equation's readings across the publications:
-  `make -C sherlock field-readings` (the papers and books mostly oscillating, the Atlas and course screened).
-- **The chats (ISS-126).** All 183 untriaged threads routed; ChatCoverage 428 of 428.
-- **USC's language server (ISS-129).** `sherlock/usc_lsp.py` (standard library only; `make -C sherlock usc-lsp`):
-  findings as diagnostics, hover a claim id, complete claim ids, go to a claim's Lean; usc.nvim starts it for .usc.
-- **The big bang (ISS-132).** December; "[T]-Theory Explorer"; the release umbrella on ITI-Theory/T (four
-  artefacts: USF, USM, USC, [T]-Theory), after the USM refactor.
+- **USF (ISS-130, ISS-128).** The model (`TTheory.lean`, export bld/usc/model.json): 800 claims, 282 kernel-verified,
+  12 derived, 469 open, 37 refuted, **0 inconsistent**. Every ledger: 524 agree, **0 understated, 0 unbacked, 0
+  contradicted**, 79 unrecorded (measurements the model does not hold). P11 repaired as options (the author's
+  decisions): the source written -δ everywhere in 3D, the catalogue with compact objects a branch (the USF MODEL
+  universal-20-branch, the app's default; rows resting on it hold in `P11.CatalogueAsBranch`). The equation match
+  (`make -C sherlock equations-match`): 0 errors. The ledger judge: 1 disagreement, the planted Moriarty fault.
+- **USM (ISS-127, ISS-143, ISS-142).** The app audit honest now (measured contrast, clipped text dropped): 0 leaks
+  (the INTERPRETIVE at 4D and 8D was hidden panels drawn: `[hidden]` now always hides); the row's claim beside the
+  morphism title (audit rerun in progress). Tiles: devices through the relay (`thought@tablet1`), a tour step's
+  `layout:`, tiling inside a tile (`level{h(field*2,v(controls,sherlock))}`: panels dock; `app:nvim{...}`: Neovim
+  laid out by `:UscLayout`), Linux (i3 tiles the tree; sway, Hyprland placed). ISS-143 closed. Tours: the
+  practitioners' ends with `layers/starter-method.usc`; `twenty-one-questions` (the levels' hooks, ISS-124).
+- **USC (ISS-129, ISS-137, ISS-131, ISS-142).** One server, two thin clients: VS Code's Problems from
+  `sherlock/usc_lsp.py` as Neovim's. A layer's own proofs (`states:`/`proof:`/`disproof:`; `make layer-check`).
+  `make ai-use` (0 of 31 papers declare AI use; the evidence per paper), `make cover-letters` (from affidavit and
+  model), `lib/format/counts.lua` (a count in prose from its build), the film's script (`make film-script`).
 
 **Rules that stand (author, 18-19 Oct):** music is made in Ableton Live, never outside it; the music
 is private (the Soma Machine passes its emotional score in, generates nothing); Phase Plant takes no
@@ -57,10 +35,9 @@ audio. Details in ISS-118 and ISS-120 and `registry/studio/standard.yaml`.
 
 ## Next
 
-0. AUTHOR: the best guesses of 28 Nov to review (ISS-127, ISS-130, ISS-142, ISS-143: each box says which); the
-   real desk with tiles and Ableton (UAT `hw-tiles`); the SwarmPropagator axiom in the paper.
-1. USM: the phone layout (a small tree, ISS-132/143); the books' sentences that choose a reading (ISS-142); the
-   hall's dark doors (each thinker read in the model, a theorem or an honest open claim).
-2. Guests extending the model (ISS-142 (5), (7)): the therapist's tour ending in a REPL, in an install.
-3. USC: the 264 pursued-but-unrouted threads; the language server (ISS-129).
-4. USF: ISS-130's boxes that wait on no decision; the equation match (ISS-128).
+0. AUTHOR: the night's best guesses (each box says which: ISS-127, 128, 129, 130, 131, 137, 142, 143); each paper's
+   `ai-use:` and the thesis preamble's declaration (bld/sherlock/ai-use.md); UAT `hw-tiles`, `hw-tablet-tile`,
+   `hw-linux-tiles`.
+1. USM: the audit's last screens (the row claim beside the title); the options one by one (ISS-127).
+2. USF: ISS-130's per-paper refutations (P2-P26): each a repair or a rewording, the author's call; P11's next version.
+3. USC: the unrouted chat threads; the guest REPL beyond the editor.
