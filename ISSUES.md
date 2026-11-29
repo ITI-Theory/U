@@ -8319,9 +8319,12 @@ use this as a concrete use case".
      Done with only an open issue refused; reverted, git clean): a card moved to another column becomes a `route` (a move to Done needs a
      ref, to Backlog an issue: written on the card; a move without one is reported, not applied). Rearranging the file
      in Neovim (`dd`, `p`) is the triage.
-   - [ ] One board per chat as well as one for all (zooming: a chat's own thoughts), and the issues' boxes on the same
+   - [x] One board per chat as well as one for all (zooming: a chat's own thoughts), and the issues' boxes on the same
      columns (ISSUES.md's statuses map: OPEN, SOMEDAY to Backlog; IN-PROGRESS to In progress; PARKED, ON-HOLD to
-     Paused; CLOSED to Done).
+     Paused; CLOSED to Done). (29 Nov 04:00, Copilot) `usc.py board [STAMP] [--issues]`: a chat's own board was
+     already there (`board STAMP`); `--issues` adds every issue as a card on its status's column, with its boxes
+     done and open. An issue card moved on the board is reported by `--apply`, not applied: ISSUES.md sets an
+     issue's status. Tested on one chat's board (52 cards, 143 issues; ISS-143 moved to Backlog: reported).
 
 ## ISS-137: Peer review and the first journal: the papers out into the world — OPEN
 {{Tags area.papers, area.release}}
