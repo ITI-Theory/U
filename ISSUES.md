@@ -7568,7 +7568,7 @@ and their verdicts change: that is the witness.
       `Fishing.Scales`.
 - [ ] P15's title (the OS axioms "for the interacting" field) against its content (two conjectures), at
       its next version. I7.
-- [ ] Sherlock: the sorry count across the affidavits (P14 now says none left since October; E5, E6 and
+- [x] Sherlock: the sorry count across the affidavits (P14 now says none left since October; E5, E6 and
       the papers' X12, U10 are frozen before): re-freeze them together (dev).
       (29 Nov 08:15, Copilot: measured, not done) A trial re-freeze at each paper's latest commit breaks U10, E5, E6
       and X12 (the texts now say "no real sorry left (five were closed in October 2026)": USF-SorryCount 5 -> 0), and
@@ -7577,6 +7577,12 @@ and their verdicts change: that is the witness.
       (X4, X10, X11, X12), P13 (M9), P14 (E5, E6), P20 (U10), and the documents that still say five at their freezes
       (soma-field-paper F4, the synthesis Y2, the physics, philosophy and PPE books Y6, P5, PPE8) in one pass, then
       `make -C sherlock check` and the values report agreeing. Reverted the trial; the registry is as it was.
+      (29 Nov 19:3x, Copilot) Done, in one pass: nine affidavits re-frozen at their documents' latest versions and 16
+      claims restated from the current text (X4, X10, X11, X12; M9; F4; U10; E5, E6; Y2; P5, P7, P8; Y3, Y6; PPE8).
+      USF-SorryCount is 0 in all six that state it (paper/scripts/count_sorries.py and the Lean export agree: nothing
+      rests on a sorry); QUANT-EXP-1's figures (Awe occupancy 0.25 to 0.41, 0 of 200 classical runs) agree across P2,
+      P13 and the Penrose paper. The synthesis (P4) still says "seven": Y2 stays contradicted, now against 0, for its
+      next version. `make -C sherlock check`: 562 of 562; the values report: every one of these agrees.
 - [ ] (27 Nov, found writing Background) P11, The Zoomable Somatic Field, counts its levels two ways: the abstract
       "twenty-one scale levels" (line 12), the body "the choice of 20 levels" and "each of the twenty scale levels"
       (lines 316, 372). Twenty named positions on a continuous dial, or 21 counting both ends: settle it in the next
@@ -9409,10 +9415,14 @@ be easiest") is the record of how the tools are used: `:UscDraft` and Windows vo
 Done when the author finds each of these easy, one key each, tested by using it on the issues:
 
 - [ ] 1. Find any issue (as VS Code's outline does: Ctrl+Shift+O there).
+      (29 Nov 19:0x, built, to try) `:UscIssue 81`; in the outline (`HAL usc issues`), Enter on any box.
 - [ ] 2. See what needs me (the `author` view).
 - [ ] 3. Read one item cleanly (not 200 lines with done and open mixed; ISS-081 reordered 29 Nov as a first step).
 - [ ] 4. Decide, tick or add a note.
+      (29 Nov 18:5x, built, to try) In the outline: `x` ticks or unticks the box (saved), `n` adds a dated note under it.
 - [ ] 5. See what changed since yesterday (`usc.py new`).
+      (29 Nov 19:1x, built, to try) `Space u n` / `:UscNew [since]` (a date, a commit): Enter on an ISS number goes
+      there. `usc.py new` takes dates now, and reads each commit in one git process (53 s to 5 s).
 - [ ] 6. Move between a chat and its issue.
 
 Findings, as the author meets them:
@@ -9442,6 +9452,10 @@ Findings, as the author meets them:
 - [ ] Later, in the same way: tidy Me (folders without a README: chats, film, writers, books, tasks, status, Ops,
       bin, docs; what is current, what goes to archive/), then U's front doors. The author's own notes elsewhere
       (AJ-WiKi's Tech.md; years ago a ~/readme folder of *.readme text files): how they meet Me's README, when wanted.
-- [ ] The stray "make: *** No targets specified and no makefile found" printed whenever Git Bash starts (a login
+- [x] The stray "make: *** No targets specified and no makefile found" printed whenever Git Bash starts (a login
       shell runs `make` somewhere in the bash start-up: U.Dot bash/ or T.Dot).
-
+      (29 Nov 18:5x, Copilot) U.Dot bash/common.sh built make's Tab completion at start-up, in the home folder. Now read
+      when Tab is pressed, in the folder you are in (or after -C DIR) (U.Dot be18ee8).
+- [x] (29 Nov 19:2x, Copilot) A second view, `uat` (docs/agent/views/uat.md): the 15 open boxes that name the UAT, in
+      the run's order (before: the machine's checks; the run, `HAL uat`; hardware and the studio tried in it; after).
+      The filter gained `word:` (a whole word: `text:uat` also matched "equation").
