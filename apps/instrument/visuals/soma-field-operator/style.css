@@ -75,6 +75,10 @@ h1 { margin: 0 0 17px; color: var(--text); font: 800 22px/1 'Syne', sans-serif; 
 .claim-badge { display: inline-block; margin: 0; padding: 3px 5px; color: var(--ink); background: var(--cyan); font: 700 8px/1 'Space Mono', monospace; }
 .claim-badge.sourced { background: var(--pink); }
 .claim-badge.model-derived { background: #f6c75a; }
+.dual-clock { position: fixed; z-index: 60; left: 12px; bottom: 58px; width: 236px; padding: 7px 8px; color: var(--text); border: 1px solid rgba(20,229,255,.45); background: rgba(5,7,14,.82); font: 10px/1.35 'Space Mono', monospace; pointer-events: none; }
+.dual-clock__row { display: flex; gap: 8px; } .dual-clock__row b { color: var(--cyan); min-width: 3.4em; }
+.dual-clock__trace { display: block; width: 220px; height: 44px; margin: 4px 0; }
+.dual-clock__basis { display: block; color: rgba(234,245,255,.65); font-size: 9px; }
 .wall-claim { display: inline-block; margin: 2px 0 6px; padding: 3px 7px; color: var(--ink); background: var(--cyan); font: 700 11px/1.2 'Space Mono', monospace; letter-spacing: .06em; }
 .wall-claim[data-claim="sourced"] { background: var(--pink); } .wall-claim[data-claim="interpretive"] { background: #b47cff; } .wall-claim[data-claim="formal"] { background: #f6c75a; }
 .display-config { display: grid; grid-template-columns: 54px 1fr; gap: 6px; align-items: center; margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(255,59,206,.26); }

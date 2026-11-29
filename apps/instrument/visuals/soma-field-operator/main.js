@@ -35,6 +35,7 @@ import { DREAM_CHOICES, createDream } from './dream.js';
 import { HALL_CHOICES, createHall } from './hall.js';
 import { BOOK_CHOICES, createBook } from './book.js';
 import { SELF_CHOICES, createSelfModel } from './self-model.js';
+import { CLOCK_CHOICES, createDualClock } from './dual-clock.js';
 import { LAYOUT_CHOICES, createLayoutMode } from './layout-mode.js';
 import { createTimeAxis } from './time-axis.js';
 import { createDimensionDynamics } from './dynamics.js';
@@ -731,6 +732,7 @@ brecvemaLayer.visible = false;
 // BRECVEMA inspector, the chords between the nodes above; the setting chooses which (applyW8).
 const w8Grid = document.querySelector('#w8-grid');
 const twoScreens = createTwoScreens();
+const dualClock = createDualClock();
 const selfModel = createSelfModel();
 const layoutMode = createLayoutMode();
 // The book's paragraphs as impulses: each pokes the field as hard as its evidence labels let it (book.js).
@@ -1343,6 +1345,7 @@ function readHashState() {
     thinkers: params.get('thinkers'),
     book: params.get('book'),
     self: params.get('self'),
+    clock: params.get('clock'),
     layout: params.get('layout'),
   };
 }
@@ -1383,6 +1386,8 @@ const state = {
   book: loadChoice('usm-book', BOOK_CHOICES, 'off'),
   // The self-model (self-model.js, ISS-142, idea 5): the machine inside itself. A copy never stores it.
   self: 'off',
+  // The dual clock (dual-clock.js, ISS-127): the level's true period beside a tempo an eye can follow.
+  clock: loadChoice('usm-clock', CLOCK_CHOICES, 'off'),
   // The form factor (layout-mode.js, ISS-132): auto from the screen, or desktop, tablet, phone.
   layout: loadChoice('usm-layout', LAYOUT_CHOICES, 'auto'),
   developerSources: false,
@@ -1819,6 +1824,7 @@ function applyHashState({ render = true } = {}) {
   if (HALL_CHOICES.some(choice => choice.id === hashState.thinkers)) state.hall = hashState.thinkers;
   if (BOOK_CHOICES.some(choice => choice.id === hashState.book)) state.book = hashState.book;
   if (SELF_CHOICES.some(choice => choice.id === hashState.self)) state.self = hashState.self;
+  if (CLOCK_CHOICES.some(choice => choice.id === hashState.clock)) state.clock = hashState.clock;
   if (LAYOUT_CHOICES.some(choice => choice.id === hashState.layout)) state.layout = hashState.layout;
   if (hashState.hasDim && ['4', '8', '11'].includes(hashState.dim)) {
     state.level = Number(hashState.dim);
@@ -2497,6 +2503,7 @@ function hashForState() {
   if (state.hall !== 'off') params.set('thinkers', state.hall);
   if (state.book !== 'off') params.set('book', state.book);
   if (state.self !== 'off') params.set('self', state.self);
+  if (state.clock !== 'off') params.set('clock', state.clock);
   if (state.layout !== 'auto') params.set('layout', state.layout);
   if (state.eraId) params.set('era', state.eraId);
   if (state.questionId) params.set('q', state.questionId);
@@ -2646,6 +2653,7 @@ function toggleTransport() {
 }
 function updateScaleReadout() {
   const plate = activeLevel();
+  dualClock?.level(plate);
   state.scale = levelSigma(plate.id);
   const displayLevel = activeDimensionLevel();
   const isHuman = displayLevel === 11;
@@ -2825,7 +2833,7 @@ displayPreset.addEventListener('change', () => {
   persistDisplaySections();
   updateScaleReadout();
 });
-for (const [id, key, choices, storage] of [['#eye-mode', 'eye', EYE_CHOICES, 'usm-eye'], ['#hud-mode', 'hud', HUD_CHOICES, 'usm-hud'], ['#w8-mode', 'w8', W8_CHOICES, 'usm-w8'], ['#screens-mode', 'screens', TWO_SCREENS_CHOICES, 'usm-screens'], ['#reading-mode', 'reading', READING_CHOICES, 'usm-reading'], ['#dream-mode', 'dream', DREAM_CHOICES, 'usm-dream'], ['#hall-mode', 'hall', HALL_CHOICES, 'usm-hall'], ['#book-mode', 'book', BOOK_CHOICES, 'usm-book'], ['#self-mode', 'self', SELF_CHOICES, 'usm-self'], ['#layout-mode', 'layout', LAYOUT_CHOICES, 'usm-layout']]) {
+for (const [id, key, choices, storage] of [['#eye-mode', 'eye', EYE_CHOICES, 'usm-eye'], ['#hud-mode', 'hud', HUD_CHOICES, 'usm-hud'], ['#w8-mode', 'w8', W8_CHOICES, 'usm-w8'], ['#screens-mode', 'screens', TWO_SCREENS_CHOICES, 'usm-screens'], ['#reading-mode', 'reading', READING_CHOICES, 'usm-reading'], ['#dream-mode', 'dream', DREAM_CHOICES, 'usm-dream'], ['#hall-mode', 'hall', HALL_CHOICES, 'usm-hall'], ['#book-mode', 'book', BOOK_CHOICES, 'usm-book'], ['#self-mode', 'self', SELF_CHOICES, 'usm-self'], ['#clock-mode', 'clock', CLOCK_CHOICES, 'usm-clock'], ['#layout-mode', 'layout', LAYOUT_CHOICES, 'usm-layout']]) {
   const select = document.querySelector(id);
   for (const choice of choices) select.add(new Option(choice.label, choice.id));
   select.value = state[key];
@@ -2845,6 +2853,12 @@ for (const [id, key, choices, storage] of [['#eye-mode', 'eye', EYE_CHOICES, 'us
     layoutMode.set(state.layout);
     select.addEventListener('change', () => layoutMode.set(state.layout));
     addEventListener('hashchange', () => setTimeout(() => { select.value = state.layout; layoutMode.set(state.layout); }));
+  }
+  if (key === 'clock') {
+    dualClock.set(state.clock);
+    dualClock.level(activeLevel());
+    select.addEventListener('change', () => dualClock.set(state.clock));
+    addEventListener('hashchange', () => setTimeout(() => { select.value = state.clock; dualClock.set(state.clock); }));
   }
   if (key === 'self') {
     selfModel.set(state.self);

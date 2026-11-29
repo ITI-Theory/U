@@ -173,6 +173,13 @@ the canvas; `panels.js` `dockInside`), and `app:nvim{v(chat*2,h(ideas,term))}` s
 `:UscLayout` (TILE MY DESKTOP; `wm.py` takes nothing but a layout tree as the inside).
 Checks: `npm run check:wm` (the tree), `npm run check:tiles` (the page).
 
+## CLOCK: the dual clock
+
+CLOCK (SETTINGS, `#clock=dual`, `dual-clock.js`; ISS-127): the level's true period (its `response_time`, 10^-44 s for the
+foam to 10^17 s for the cosmic web) beside a tempo an eye can follow (0.4 s to 4 s, log-linear, so a faster level beats
+faster), with a live trace of the level's waveform: a sine for what oscillates or orbits, a pulse for what fires or breaks,
+a decay for what relaxes (from its `response_time_basis`; a level may name one, `waveform:`). A display option.
+
 ## LAYOUT: desktop, tablet, phone
 
 LAYOUT (SETTINGS, `#layout=`, `layout-mode.js`; ISS-132): AUTO picks the form factor from the screen (a phone: short

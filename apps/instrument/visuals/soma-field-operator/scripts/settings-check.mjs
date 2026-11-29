@@ -235,6 +235,19 @@ await choose('#self-mode', 'off');
 await page.waitForTimeout(300);
 ok(await page.locator('.self-model iframe').count() === 0 && await hashHas('self') === null, 'SELF off: the copies gone, the hash cleared');
 
+// CLOCK (ISS-127): the level's true period beside a tempo an eye can follow; faster levels beat faster
+const clockAt = async hash => {
+  await page.evaluate(h => { location.hash = h; }, hash);
+  await page.waitForTimeout(1500);
+  return page.evaluate(() => { const el = document.querySelector('.dual-clock'); return { hidden: el.hidden, seen: Number(el.dataset.seen), wave: el.dataset.waveform, text: el.textContent.replace(/\s+/g, ' ') }; });
+};
+const foamClock = await clockAt('level=quantum-foam&dim=4&clock=dual');
+const starClock = await clockAt('level=stellar&dim=4&clock=dual');
+ok(!starClock.hidden && /TRUE\s*10\^2 s/.test(starClock.text) && starClock.wave === 'sine', `CLOCK: the star's period and its waveform: ${starClock.text.slice(0, 90)}`);
+ok(foamClock.seen < starClock.seen && foamClock.seen >= 0.4 && starClock.seen <= 4, `CLOCK: the foam beats faster than the star (${foamClock.seen} s, ${starClock.seen} s)`);
+const offClock = await clockAt('level=stellar&dim=4&clock=off');
+ok(offClock.hidden, 'CLOCK off: hidden');
+
 // a hidden element is not drawn (a class's display once overrode `hidden`: the BOOK panel, the two screens' card and
 // the phone's tabs showed with their settings off, and the audit read their INTERPRETIVE at 4D; ISS-127)
 const drawnHidden = await page.evaluate(() => [...document.querySelectorAll('[hidden]')]

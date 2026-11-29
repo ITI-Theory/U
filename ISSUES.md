@@ -7261,8 +7261,13 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       other blocks (the left rail, the bottom bar of SpaceEngine and Pilot2ATC v2, the route drawer); each
       first an option in the USM model (sherlock/Usm), with the theorem that a display option never changes
       what the levels show.
-- [ ] The dual clock (21 Nov): the level's true period beside a visual tempo an eye can follow, one
+- [x] The dual clock (21 Nov): the level's true period beside a visual tempo an eye can follow, one
       waveform shape per level, the live trace in the HUD.
+      (29 Nov 03:xx, Copilot; best guesses, easy to change: the mapping, the shapes, off by default) SETTINGS ▸ CLOCK
+      (`#clock=dual`, dual-clock.js): TRUE (the registry's response_time and its basis) beside SEEN (0.4 s for the foam
+      to 4 s for the cosmos, log-linear, the order kept) and the time factor; the trace beats at the seen tempo in the
+      level's own shape (sine; pulse: flocks, birds, action potentials; decay: ringdown), from response_time_basis or a
+      level's `waveform:`. check:settings: the star's period and waveform, the foam faster than the star, off hides it.
 
 - [x] (author, 28 Nov 14:3x: "run usc on usm to make sure that it doesnt just "fit" usf, but the right
       concepts in USF/T-T are actually visualized in the USM ... where do we specify this?") The visualisation
