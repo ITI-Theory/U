@@ -5724,13 +5724,13 @@ first paper for peer review (ISS-137).</li>
 </ol>
 </div></details>
 </div></details>
-<details class="issue" data-tags="area.release,area.sherlock,area.sherlock,area.theory">
+<details class="issue" data-tags="area.release,area.sherlock">
 <summary>
 <span class="issue-toggle" aria-hidden="true"></span>
 <span class="issue-id">ISS-140</span>
 <span class="issue-title">Releases: an id in every artefact, a manifest, the models as a library, what’s new</span>
 <span class="status status-open">OPEN</span>
-<span class="issue-tags"><span class="tag">area.release</span><span class="tag">area.sherlock</span><span class="tag">area.sherlock</span><span class="tag">area.theory</span></span>
+<span class="issue-tags"><span class="tag">area.release</span><span class="tag">area.sherlock</span></span>
 <span class="issue-dates"><span>created=2026-11-27</span><span>start=2026-11-27</span></span>
 </summary>
 <div class="issue-content">
@@ -5814,13 +5814,54 @@ docs/LEAN.md, Headers).</label></p></li>
   extension&#39;s README (its Marketplace and Extensions page) and of usc.nvim&#39;s (README, `:help usc-credits`). Left: the
   sherlock binary and the OpenCyc library&#39;s release, when they exist (ISS-141, ISS-140).</code></pre>
 <ul class="task-list">
-<li><label><input type="checkbox" />(29 Nov, Copilot, from
+<li><label><input type="checkbox" checked="" />(29 Nov, Copilot, from
 <code>usc.py gaps</code> G1) Queued here from the chats but not yet
 written in: each to do here, or to route elsewhere (implemented, parked,
 discarded): 20261127_033130 opencyc-library: The big Lean code with the
-Cyc KB: where on disc, and a library. ## ISS-141: [T]-Theory as a Lean
-model: Lean the source, every “how many” a theorem — OPEN</label></li>
+Cyc KB: where on disc, and a library. (29 Nov 22:xx, Copilot) Already
+one: the Lake package <code>OpenCyc</code> is sherlock/
+(sherlock/lakefile.toml; U’s lakefile requires it); its library
+<code>CycKB</code> is generated, one module per microtheory, into
+bld/sherlock/lean (<code>make -C sherlock lean-gen</code>;
+docs/SHERLOCK.md). Its release as a library of its own waits for the box
+above.</label></li>
 </ul>
+<details class="epic-body"><summary><span class="epic-mark">Epic</span> The big bang: three products, one package</summary><div class="epic-content">
+<p><strong>Issue:</strong> <a
+href="../../../ISSUES.md#iss-132-epic-the-big-bang-three-products-one-package-usf-usm-usc--in-progress">ISS-132</a></p>
+<h2 id="scope">Scope</h2>
+<p>Author, 27 Nov 2026, 16:49: the release of Oct (ISS-114: the papers
+and books on Zenodo, the app on t-theory.org) grows into three products
+released together, deliberately one package: USF (the theory: papers and
+books), USM (the Soma Machine) and USC (the Universal Semantic Compiler:
+Sherlock and its tools), in the VS Code Marketplace and for Neovim as
+well. December 2026, 1 December the earliest, “no stress” (author, 27
+Nov 17:41). The plan and the tasks live in ISS-132 and the issues that
+name this epic; this file only names the epic and its end state.</p>
+<h2 id="end-state">End state</h2>
+<ol type="1">
+<li>The papers and books on Zenodo with their DOIs (ISS-114, ISS-001),
+and the new books: The Evolution (ISS-133) and Background, Book 0
+(ISS-134).</li>
+<li>The Soma Machine at t-theory.org/app as a release.</li>
+<li>[T]-Theory Explorer on the VS Code Marketplace and Open VSX,
+usc.nvim installable (ISS-132).</li>
+<li>First impressions polished (ISS-138); then “please review”, and the
+first paper for peer review (ISS-137).</li>
+<li>U and Dist tagged together.</li>
+</ol>
+</div></details>
+</div></details>
+<details class="issue" data-tags="area.sherlock,area.theory">
+<summary>
+<span class="issue-toggle" aria-hidden="true"></span>
+<span class="issue-id">ISS-141</span>
+<span class="issue-title">[T]-Theory as a Lean model: Lean the source, every “how many” a theorem</span>
+<span class="status status-open">OPEN</span>
+<span class="issue-tags"><span class="tag">area.sherlock</span><span class="tag">area.theory</span></span>
+<span class="issue-dates"><span>created=2026-11-27</span><span>start=2026-11-27</span></span>
+</summary>
+<div class="issue-content">
 <p><strong>Author, 27 Nov 21:4x:</strong> “for the levels, eg this 31.
 why not fully model this in lean, so we are building up a model of what
 t-theory actually is, its in the chats … so all the logic of How many …

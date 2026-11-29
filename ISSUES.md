@@ -8775,9 +8775,13 @@ generated, not in git ... so we must export as artifacts ... am i right?"
       (29 Nov 07:10, Copilot) The editor extensions, done: the credit text verbatim in a Credits section of the VS Code
       extension's README (its Marketplace and Extensions page) and of usc.nvim's (README, `:help usc-credits`). Left: the
       sherlock binary and the OpenCyc library's release, when they exist (ISS-141, ISS-140).
-- [ ] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
+- [x] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
       or to route elsewhere (implemented, parked, discarded):
       20261127_033130 opencyc-library: The big Lean code with the Cyc KB: where on disc, and a library.
+      (29 Nov 22:xx, Copilot) Already one: the Lake package `OpenCyc` is sherlock/ (sherlock/lakefile.toml; U's
+      lakefile requires it); its library `CycKB` is generated, one module per microtheory, into bld/sherlock/lean
+      (`make -C sherlock lean-gen`; docs/SHERLOCK.md). Its release as a library of its own waits for the box above.
+
 ## ISS-141: [T]-Theory as a Lean model: Lean the source, every "how many" a theorem — OPEN
 
 {{Tags area.sherlock, area.theory}}

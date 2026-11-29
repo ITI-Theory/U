@@ -6,8 +6,11 @@ set -euo pipefail
 
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 
-# A rule (---) with text on the next line, after the front matter, is read by pandoc as a YAML block and fails.
-if awk 'NR > 4 && prev == "---" && NF { printf "ISSUES.md:%d: a --- rule needs a blank line after it\n", NR - 1; bad = 1 }
+# A rule (---) with text on the next line, after the front matter, is read by pandoc as a YAML block and fails;
+# a heading with text on the line above it is not read as a heading.
+if awk '/^ *```/ { fence = !fence }
+        NR > 4 && prev == "---" && NF { printf "ISSUES.md:%d: a --- rule needs a blank line after it\n", NR - 1; bad = 1 }
+        NR > 1 && !fence && /^#+ / && prev != "" { printf "ISSUES.md:%d: a heading needs a blank line before it\n", NR; bad = 1 }
         { prev = $0 } END { exit !bad }' "$REPO/ISSUES.md"; then
   exit 1
 fi
