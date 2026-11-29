@@ -8228,7 +8228,10 @@ use this as a concrete use case".
    the HTML docs of a class library); and the Soma Machine as the viewer (ISS-127, thoughts as the mind's
    universes, parked).
    - [x] `usc.py graph` -> bld/sherlock/thoughts.dot (and .svg): the links model drawn, one product at a time. Done 29 Nov 03:50: `python sherlock/usc.py graph [USF|USM|USC]` writes `thoughts-<P>.dot` (USC 33 issues, USF 48, USM 48). There is no local Graphviz, so the DOT was checked and drawn to .svg with wasm Graphviz in a scratch folder (not a repo dependency).
-   - [ ] The reference: the chronicle data as HTML pages (the same Lua as the books, HTML output).
+   - [x] The reference: the chronicle data as HTML pages (the same Lua as the books, HTML output).
+     (29 Nov 04:20, Copilot) `make -C sherlock chat-pages` -> bld/usc/chats/index.html and a page per chat (105 chats,
+     320 threads: each with its product, fate, ref, concepts and prompts), laid out by lib/format/chats.lua from the
+     chronicle (public by design: nothing quoted, personal threads only counted); stays in bld/, never committed.
    - [ ] (author, 28 Nov 15:xx: "a markdown file (and or pdf) with a set of txt highlighted and in a split window
      see the lean that goes with it ... or a picture of the lean with viz class diagrams ... visualizing USC ...
      pipeline as well ... linking chat with thoughts") Text beside its Lean, from one export. Lean writes the
