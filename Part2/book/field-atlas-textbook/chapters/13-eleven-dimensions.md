@@ -162,6 +162,8 @@ The bridge from M-theory to the programme's grammar as a whole is therefore an `
 The exceptional group $G_2$ has a concrete origin. The **octonions** extend the chain of number systems (real, complex, quaternions) to eight dimensions: one real unit and seven imaginary ones. Their multiplication is not associative, and it can be summarised on the **Fano plane**, seven points on seven lines, each line a multiplication rule. The symmetries that preserve octonion multiplication form exactly $G_2$, a fourteen-dimensional group acting on the seven imaginary units. This is why seven-fold patterns turn up near $G_2$, and why the programme's seven traceless directions invite the comparison. A mnemonic is not a proof: the proof defines the product and computes its symmetry group.
 
 ![The Fano plane: a mnemonic for multiplying the seven imaginary octonion units. Each line, followed in the direction of its arrow, gives a product rule.](../field-atlas/figures/theory/T4_6_fano_plane.png){width=55%}
+
+**Background reading.** In the companion volume *Background*: *The field and its dimensions*; *A fifth dimension: Kaluza and Klein*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
 :::
 
 ::: {.soma-machine}

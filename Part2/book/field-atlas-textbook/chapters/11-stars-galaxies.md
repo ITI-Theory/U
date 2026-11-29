@@ -202,6 +202,10 @@ The programme does not alter that astrophysics. Its papers keep Einstein's gravi
 Take the question tour `#q=black-hole-ringdown`, *What happens when black holes merge?*, which opens the compact-object level and steps from the measured ringdown to its labelled reading. Then try `#q=gravity-time-bending`, *How does the programme's view of gravity compare with Einstein's?*, which opens the galactic halo with compare and contours on and shows where the two agree. Tour stop 9: `#tour=textbook&stop=9`.
 :::
 
+::: {.going-further}
+**Background reading.** In the companion volume *Background*: *Mass and energy: Einstein, 1905*; *Green's functions and the screened potential*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+:::
+
 ## Key Terms {.unnumbered}
 
 ::: {.key-terms}

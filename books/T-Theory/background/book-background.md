@@ -149,7 +149,8 @@ QUANT-EXP-1 simulation.
 
 **The method's verdict.** `COID-WKB-1`: exploratory, S1, three open assumptions: units with $m = \hbar = 1$
 and the energy at the well's bottom (both assumed, as in the standard calculation), and $e^{-2S}$ called an
-amplitude, which is a probability ($|e^{-S}|^2$): a word to correct. Label `open-hypothesis`.
+amplitude, which is a probability ($|e^{-S}|^2$): a word now corrected (`wkbProbability`, ISS-130). Label
+`open-hypothesis`.
 
 ## Escape over a barrier: Kramers {#sec:bg-kramers}
 
@@ -245,7 +246,8 @@ exact potential, which needs symmetric couplings. Label `open-hypothesis`.
 1 [@gutenberg1944frequency]. Since the seismic moment grows as $10^{1.5M}$, a moment law $N \propto
 M_0^{-\beta}$ gives $b = 1.5\beta$, so $b = 1$ needs $\beta = 2/3$.
 
-**In [T]-Theory.** $b \approx 1$, claimed as derived from the field at a critical point.
+**In [T]-Theory.** $b \approx 1$, first claimed as derived from the field at a critical point; the documents
+now call it what it is, a proposed reading of an empirical $b$ (ISS-130).
 
 **The method's verdict.** `COID-GR-1`: exploratory, S1, two open assumptions: that the crust's universality
 class has $\beta = 2/3$, and that $b$ grows with the gap $\Delta\lambda$; but $b \to 0$ as the gap closes, so

@@ -242,6 +242,10 @@ The Balmer lines start on $n = 2$, which lies $10.2\,\mathrm{eV}$ above the grou
 Open `#level=atomic&lens=on&compare=1`. The atomic view draws the four Balmer lines at $410$, $434$, $486$ and $656\,\mathrm{nm}$, the numbers of @sec:atoms-hydrogen-spectrum, under a cloud of points sampled from the electron's probability pattern rather than an orbit. Then open the question tour `#q=hydrogen-feeling`, *Is a hydrogen atom like a feeling?*, which steps through the three readings of this section and labels each one. Tour stop 3: `#tour=textbook&stop=3`.
 :::
 
+::: {.going-further}
+**Background reading.** In the companion volume *Background*: *Tunnelling: Gamow and WKB*; *Mass and energy: Einstein, 1905*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+:::
+
 ## Key Terms {.unnumbered}
 
 ::: {.key-terms}

@@ -220,6 +220,10 @@ The last row matters most. QUANT-EXP-1 is a statement about two algorithms on on
 The human level shows the chapter's two models side by side. In `#level=human-vertebrate&lens=on&dim=4` a **Poke field** gives a single damped response that returns to rest. With `dim=8`, poke twice in quick succession: the second response differs from the first, because the 8D model carries the memory kernel of @sec:human-memory-kernels, and a large enough pair crosses into another valley. The question tour `#q=feeling-memory`, *Does a feeling remember being poked?*, walks through the same steps with their labels. Tour stop 5: `#tour=textbook&stop=5`.
 :::
 
+::: {.going-further}
+**Background reading.** In the companion volume *Background*: *Escape over a barrier: Kramers*; *Dwell times and the clinical operators*; *The Klein-Gordon equation and memory*; *How music evokes emotion: BRECVEMA*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+:::
+
 ## Key Terms {.unnumbered}
 
 ::: {.key-terms}

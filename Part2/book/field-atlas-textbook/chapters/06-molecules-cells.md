@@ -215,6 +215,10 @@ The open hypothesis is testable in principle: if measured arousal plays the role
 Open `#level=cellular-synaptic&lens=on&dim=4` and press **Poke field**: the 4D view runs the passive cable equation of @sec:cells-passive-spread-cable, and the poke spreads and fades. Switch to `dim=8`: the model becomes a leaky neuron with a threshold. Poke once and it spikes; poke again at once and the refractory bar is still red, so the identical poke does nothing. The question tour `#q=neuron-all-or-none` walks through the same steps with their labels. Tour stop 4: `#tour=textbook&stop=4`.
 :::
 
+::: {.going-further}
+**Background reading.** In the companion volume *Background*: *Escape over a barrier: Kramers*; *Tunnelling: Gamow and WKB*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+:::
+
 ## Key Terms {.unnumbered}
 
 ::: {.key-terms}

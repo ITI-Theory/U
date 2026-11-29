@@ -191,6 +191,10 @@ The phrase "a rock remembers" is used in two senses in this chapter, and the dif
 Take the question tour `#q=rock-memory`, *Can a rock remember?*: it opens the geological level with compare and contours on, starting from the Glarus thrust, and labels each step. The geological view draws a seismogram beside its block of folded rock. Then move one level up to `#level=planetary&lens=on`, the whole planet whose free oscillations @sec:earth-ringing-shaking-planet describes. Tour stop 8: `#tour=textbook&stop=8`.
 :::
 
+::: {.going-further}
+**Background reading.** In the companion volume *Background*: *Earthquakes: Gutenberg and Richter*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+:::
+
 ## Key Terms {.unnumbered}
 
 ::: {.key-terms}

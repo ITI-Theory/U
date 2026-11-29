@@ -178,6 +178,10 @@ Open the app at `#level=atomic&lens=off` and then `#level=atomic&lens=on`. The f
 Which label fits each claim? (a) "The Earth rings for weeks after a magnitude 9 earthquake." (b) "A simulation of eight coupled quantum modes reached the target state." (c) "A crowd's mood behaves like a field." (Answers: (a) `empirical-result`; (b) `simulated`; (c) `interpretive` until a model with measurable variables is specified and tested.)
 :::
 
+::: {.going-further}
+**Background reading.** In the companion volume *Background*: *The field and its dimensions*; *The zoom: one equation at every scale*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+:::
+
 ## Key Terms {.unnumbered}
 
 ::: {.key-terms}

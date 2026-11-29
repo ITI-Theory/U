@@ -155,6 +155,10 @@ The third row is true and modest: it compares two operation counts. The fourth i
 The question tour `#q=starling-turn`, *Why do starlings turn together?*, opens the swarm level with compare and contours on and walks through the measured turn, the response-kernel reading and its label. The bird and flock levels are on their own path: open `#path=bird-flock&level=flock&lens=on` and compare the single bird's view with the flock's. Tour stop 7: `#tour=textbook&stop=7`.
 :::
 
+::: {.going-further}
+**Background reading.** In the companion volume *Background*: *Consensus on a network: Fiedler*; *Analogy and structure*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+:::
+
 ## Key Terms {.unnumbered}
 
 ::: {.key-terms}

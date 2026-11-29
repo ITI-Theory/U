@@ -201,6 +201,10 @@ The first two rows and the last two are `empirical-result`: measured and textboo
 Open `#level=human-vertebrate&lens=on&dim=4` and press **Poke field** once: at 4D the body model rings and returns to rest, like @ex:response-kicking-spring. Switch to `dim=8` and poke twice: the second response is different, because the model now carries a memory kernel, the convolution of @sec:response-adding-up-kicks with a long tail. @ch:human explains that model and what it does and does not establish. Tour stop 2: `#tour=textbook&stop=2`.
 :::
 
+::: {.going-further}
+**Background reading.** In the companion volume *Background*: *Green's functions and the screened potential*; *The Klein-Gordon equation and memory*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+:::
+
 ## Key Terms {.unnumbered}
 
 ::: {.key-terms}

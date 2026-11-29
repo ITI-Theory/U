@@ -245,6 +245,10 @@ The programme's proposal, in this chapter's language, is that each level's chara
 Each level of the Soma Machine plays its response at its own pace: fast, sharp levels ring; slow, damped levels creep. **Try it:** `#level=atomic&lens=on&compare=1` for sharp lines from long-lived poles, then `#level=planetary` for the Earth's slow ringing, and `#level=human-vertebrate&lens=on` for a response with a long memory tail.
 :::
 
+::: {.going-further}
+**Background reading.** In the companion volume *Background*: *Green's functions and the screened potential*; *Locking: Adler*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+:::
+
 ## Key Terms {.unnumbered}
 
 ::: {.key-terms}

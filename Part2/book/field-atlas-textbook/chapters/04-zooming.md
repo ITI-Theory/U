@@ -179,6 +179,8 @@ The evidence label of a claim is recalculated at each step, because a statement 
 
 ::: {.going-further}
 Physics has one fully worked-out theory of zooming: the **renormalisation group**. As the observation scale $\mu$ changes, the effective couplings $g_i$ of a theory change according to flow equations, $dg_i/d\log\mu = \beta_i(g)$. Most couplings fade as one zooms out (they are **irrelevant**); a few grow (**relevant**); and where the flow stops, at a **fixed point**, the system looks the same at every scale. Near such points very different systems share exactly the same behaviour: the liquid–gas critical point and the Curie point of a uniaxial magnet have the same critical exponents, an `empirical-result` called **universality**. The Atlas does not claim that its ladder is a renormalisation-group flow. It borrows the discipline: a change of scale is an operation on descriptions, with named survivors.
+
+**Background reading.** In the companion volume *Background*: *The zoom: one equation at every scale*; *The Televator*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
 :::
 
 ::: {.soma-machine}

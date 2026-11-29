@@ -7852,6 +7852,10 @@ and their verdicts change: that is the witness.
       there. State them, or mark them as placeholders where they are cited.
       (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) Marked placeholders where cited
       (P20's formal-verification list) and in their docstrings; docs/AXIOMS.md already says "asserts only True".
+      (29 Nov 23:3x) The cheatsheet cited it as an identity ("the modal operators of mHoTT ARE the Zoom
+      Operators"): now proposed, with the placeholder named. Writing that, and saying the SHO once and dropping
+      two repeats in VI, brought every booklet back to four pages (the gateway and three others were at five since
+      the morning's WKB fix).
 - [x] (28 Nov, found by the Lean model, TTheory/P13.lean: refuted) The missing limbic layer (P13), Corollary
       (Classical Limit): "as beta -> infinity, the 2020 update converges pointwise to the 1982 sign update" and
       "the 1982 Hopfield Network is the cold limit of the FM-HN". The cold limit is proved (softmax_limit_argmax,
@@ -7865,6 +7869,9 @@ and their verdicts change: that is the witness.
       retrieval, with the mirror-image counterexample and "argmax picks an index"; the Discussion and P11 (the
       abstract, 7.2, the falsifier) say the same; LimbicHopfield's header too. TTheory.P13.cold_limit is cited as
       the proof.
+      (29 Nov 23:3x) The cheatsheet said it too ("reduces exactly to the classical 1982 Hopfield network"): now
+      "the Hopfield network at its baselines; cold, it retrieves the nearest pattern, as the 1982 network does
+      inside each basin".
 - [x] (28 Nov, TTheory/P13.lean) LimbicHopfield.lean lists energy_descent_modern as E20(xi_{t+1}) < E20(xi_t)
       for each step: strict, so false at every fixed point (one pattern 1, state 1). Ramsauer et al. prove <=.
       P13 also asks for Phi_min ~ sigma^-1 (T_WKB - T0) with T_WKB defined nowhere, and cites wkbAmplitude_pos
@@ -8432,8 +8439,12 @@ the chats are full of, and what a course reader lacks.
 - [ ] Checked, not copied: the chats' explanations contain errors the fishing found (the memory kernel, the
       sign of k², exp(-2S) called an amplitude); every entry gets Sherlock's affidavit, and where a method row
       exists (sherlock/Fishing) the entry states the row's verdict, not the chat's.
-- [ ] For the course: each chapter's "going further" boxes point to the entries it needs; the book is the
+- [x] For the course: each chapter's "going further" boxes point to the entries it needs; the book is the
       course's companion volume (title: AUTHOR; Copilot proposes "[T]-Theory: Background").
+      (29 Nov 23:3x, Copilot) Done: each of the fifteen chapters ends its "going further" with "Background
+      reading" naming its entries (1 to 6 each; in four chapters inside the existing box). The volume is called
+      "the companion volume Background" until the title is decided (the box below). The Background entries for WKB
+      and Gutenberg-Richter now say what the documents say after ISS-130.
 - [ ] So that people can ask their own AI: published where AIs read (Zenodo with the papers, t-theory.org as
       HTML, an `llms.txt` index), bundled in the VS Code package (ISS-132), and a source for NotebookLM/H-AL.
 - [ ] Same rules as The Evolution: public; personal threads never listed; nothing quoted from the chats.

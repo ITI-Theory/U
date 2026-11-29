@@ -193,6 +193,10 @@ The programme's universal-field paper reads all the levels of the Atlas, from qu
 Three question tours end the book. `#q=early-universe-sound`, *What did the early universe sound like?*, opens the cosmic web and steps through the acoustic peaks of @sec:cosmology-universe-rang. `#q=dark-energy-origin`, *Where does dark energy come from?*, opens the observable universe with the $7/11$ proposal and its label. `#q=dark-matter-spatial-vacuum`, *What is dark matter?*, opens the galactic halo with the $3/11$ proposal and what would falsify it. Tour stop 10: `#tour=textbook&stop=10`.
 :::
 
+::: {.going-further}
+**Background reading.** In the companion volume *Background*: *The cosmological budget*; *A fifth dimension: Kaluza and Klein*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+:::
+
 ## Key Terms {.unnumbered}
 
 ::: {.key-terms}

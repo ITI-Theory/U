@@ -198,6 +198,10 @@ The open hypothesis predicts measurable things: physiological signals of two peo
 Open `#level=dyad&lens=on&dim=11`. The STATE panel reports the pair's detuning and coupling in the Adler form of @sec:groups-oscillators-locking-slipping, and whether the locking condition $\kappa > \Delta\omega/2$ holds. The question tour `#q=dyad-fall-into-step`, *When do two people fall into step?*, steps through the same physics and marks where the programme's reading begins. Tour stop 6: `#tour=textbook&stop=6`.
 :::
 
+::: {.going-further}
+**Background reading.** In the companion volume *Background*: *Locking: Adler*; *Consensus on a network: Fiedler*; *Equilibria as minima: potential games*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+:::
+
 ## Key Terms {.unnumbered}
 
 ::: {.key-terms}

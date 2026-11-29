@@ -79,9 +79,8 @@ X^\dagger &= X,\qquad X \in M_{3\times 3}(\mathbb{C}).
 
 *Proved in* `BFSSIsomorphism.lean` *using Mathlib's* `Matrix.IsHermitian.eigenvalues`.
 
-**Connection to Schreiber's mHoTT:** the modal operators of Modal Homotopy Type Theory
-ARE the Zoom Operators of the USF. The $\infty$-topos of mHoTT = the soma-field
-configuration space.
+**Schreiber's mHoTT:** its modal operators are proposed as the Zoom Operators
+(a placeholder in the Lean, `sft_iso_modal_hott`).
 
 **Type-safe zooming:** a scale mismatch in $\Lambda$ is a type error caught by
 the Lean 4 kernel at compile time — mathematically impossible to apply
@@ -98,8 +97,8 @@ therapeutic change is landscape modification.
 **FM-HN Correspondence Principle** *(Lean 4 kernel-verified)*:
 $$\beta(t) = \beta_0 + \kappa\,|\Phi(t)|^2 \;\xrightarrow[\Phi\to 0]{}\; \beta_0$$
 
-Under zero somatic stress, FM-HN reduces exactly to the classical 1982 Hopfield
-network. The 1982 and 2020 Hopfield networks are both limiting cases.
+Under zero stress FM-HN is the Hopfield network at its baselines; cold, it retrieves
+the nearest pattern, as the 1982 network does inside each basin.
 
 **Consciousness threshold $T_c$:** the spectral gap of the somatic field operator
 opens at $|\phi| > T_c$. Below: diffusive dynamics, no stable attractors, no experience.
