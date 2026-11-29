@@ -7524,6 +7524,11 @@ and their verdicts change: that is the witness.
 - [ ] WKB: the 2m in the exponent (or m = 1/2 stated), and "probability", not "amplitude": cheatsheet
       115-116, the geophysics book 212-215, conclusion-geophysics 15, kappa-geophysics 31; in the Lean,
       LimbicTunnel's `wkbAmplitude` renamed (an alias kept). CS13, G7; Lean `Fishing.WKB.action_integral`.
+      (29 Nov 07:55, Copilot; the 2m written, not m = 1/2 stated: the standard form) The documents done (af544a0): the
+      cheatsheet ("WKB tunnelling probability", $m$ the coordinate's effective mass, `\sqrt{2m\,(V(q) - E)}`), the
+      geophysics book (the 2m, and $m$ named in the figure's caption), its conclusion and kappa; CS13 and G7 re-frozen,
+      both consistent now. Left: the Lean rename of `wkbAmplitude` (an alias kept), which rebuilds LimbicTunnel and
+      what imports it.
 - [x] SQ ≡ λ₁ becomes λ₂, the Fiedler value: cheatsheet 171, 190. CS14; Lean `Fishing.Networks.lowest_is_zero`.
       (29 Nov 07:40, Copilot) Done in the cheatsheet (d13a117); CS14 re-frozen, its verdict now consistent (`make -C sherlock check`: 562 of 562).
 - [ ] Gutenberg-Richter: name the class with β = 2/3 or say b is empirical; N ∝ M^{-b} becomes 10^{-bM}; the

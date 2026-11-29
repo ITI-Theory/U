@@ -4,8 +4,8 @@ document: CS1
 title: '[T]-Theory Cheatsheet'
 source:
   file: books/T-Theory/booklet/booklet_body.md
-  commit: d13a117
-  sha256: a97716077d9e4cebeb74f2204477525f936434d5d04fef749315409879996d78
+  commit: af544a0
+  sha256: 4168732ac7430b14a7b01a8fa53d05f8f13367d521c6b361b61a3ac1ddc88807
 lean: []
 microtheories: {}
 claims:
@@ -153,18 +153,18 @@ claims:
   ledger: sherlock/Fishing/Kramers.lean (curvatures, arrhenius); ISS-126
   disposition: fixed 29 Nov (ISS-130, the cheatsheet corrected; it read the formula without the friction (set to 1))
 - id: CS13
-  quote: P \approx \exp\!\left(-\frac{2}{\hbar_\text{geo}}\int_{q_1}^{q_2}\!\sqrt{V(q) - E}\;dq\right)
+  quote: P \approx \exp\!\left(-\frac{2}{\hbar_\text{geo}}\int_{q_1}^{q_2}\!\sqrt{2m\,(V(q) - E)}\;dq\right)
   lines:
   - 115
   - 116
   kind: ledger
   finding: without the 2m the exponent is √2 smaller than the Lean's WKB action (LimbicTunnel wkbAction, now derived as the
     integral); equal only if m = 1/2; and exp(-2S) is a probability, not an amplitude
-  verdict: contradicted
+  verdict: consistent
   label: kernel-verified
   lean: null
   ledger: sherlock/Fishing/WKB.lean (action_integral, cheatsheet_drops_mass); ISS-126
-  disposition: open (USC fishing, 27 Nov)
+  disposition: fixed 29 Nov (ISS-130, corrected; it read the exponent without 2m, called an amplitude)
 - id: CS14
   quote: $\text{SQ} \equiv \lambda_2(\hat{L}_{ij})$, the Fiedler value; measures synchronisation rate
   lines:

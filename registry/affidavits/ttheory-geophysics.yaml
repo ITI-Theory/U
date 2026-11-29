@@ -4,8 +4,8 @@ document: BOOK-geophysics
 title: '[T]-Theory: Geophysics'
 source:
   file: books/T-Theory/geophysics/book-geophysics.md
-  commit: 7ec7efa
-  sha256: cb6c64e28b0eb0b52a60bab3bbec81dbc5ca98e122f618cd45c18818e80e9f68
+  commit: af544a0
+  sha256: f8fe167b2ba959383e3ace2bde66be6b24d262621bcb661bd31cb69c91908997
 lean: []
 microtheories: {}
 claims:
@@ -134,7 +134,7 @@ claims:
     - 3
   disposition: none
 - id: G7
-  quote: P_{\text{nucl}}\approx \exp\left[-\frac{2}{\hbar_{\text{geo}}}
+  quote: \int_{q_1}^{q_2}\sqrt{2m\,(V(q)-E)}\,dq\right]
   lines:
   - 212
   - 213
@@ -143,8 +143,8 @@ claims:
   kind: ledger
   finding: without the 2m the WKB exponent is √2 smaller than the programme's Lean (LimbicTunnel's action, derived as the
     integral), as in the cheatsheet (CS13)
-  verdict: contradicted
+  verdict: consistent
   label: kernel-verified
   lean: null
   ledger: sherlock/Fishing/WKB.lean (action_integral, cheatsheet_drops_mass); ISS-126
-  disposition: open (USC fishing, 27 Nov)
+  disposition: fixed 29 Nov (ISS-130, corrected; it read the exponent without 2m)
