@@ -7436,11 +7436,14 @@ cheatsheet (books/T-Theory/booklet/booklet_body.md) first, then the books, then 
 versions (papers are never edited in place; Dist/PAPERS.yaml). When a box is done, its claims are re-frozen
 and their verdicts change: that is the witness.
 
-- [ ] The master equation's sign (desk: the sign). Three documents write both forms with one k: the
+- [x] The master equation's sign (desk: the sign). Three documents write both forms with one k: the
       cheatsheet 30-36, P10 (soma-temporal-dynamics) 88/100, the philosophy book 174/180. Provisional: k is
       a mass (Klein-Gordon, k = n/R), the stationary form's k is ω/v. Claims CS9, T9, P8; Lean
       `Fishing.KaluzaKlein.two_signs`, `Fishing.Gravity.yukawa_not_oscillating`. The 17 Helmholtz-only files
       (equations.md) keep their form, read as ω/v.
+      (29 Nov, Copilot: resolved by the author's decisions, 28 Nov) The reading (screened or oscillating) stays undecided, as an
+      edition setting that marks each sentence choosing one (lib/format/fieldreading.lua, ISS-142); the source is written -δ
+      everywhere in 3D (P11.eq1-2-repaired; the equation match, ISS-128: 0 errors).
 - [ ] The memory kernel (desk: which fix). e^{-τ/τₘ} is the field's Euclidean correlation, not a real-time
       memory: say so, or add a damping term to the equation. Cheatsheet 39-40; P10 163, 178, 180, 240, 528;
       the philosophy book 166, 583, 729; P14 287 is right in its setting (add the Wick-rotation remark).
@@ -7537,12 +7540,13 @@ and their verdicts change: that is the witness.
       114.88 s ... nearest-attractor occupancy: regulated_calm 5594 samples, grief 45 samples" at 50 Hz: 5639 samples
       of 5744, so 105 (2.1 s) are not accounted for. Either a third state, or samples excluded (the exclusion policy
       allows dropouts), which the pilot should then say. (Its 7.31 transitions/min checks: 14 in 114.88 s.)
-- [ ] (28 Nov, found by the Lean model, TTheory/P11.lean: two refuted claims) The zoomable field (P11): (1) eq. (1)
+- [x] (28 Nov, found by the Lean model, TTheory/P11.lean: two refuted claims) The zoomable field (P11): (1) eq. (1)
       "(∇² + k²) G = δ" with eq. (2) "G = e^{ik|x-x'|}/(4π|x-x'|)": that G gives a flux of -1 out of a small sphere,
       so it solves (1) with -δ (P10 writes the source as -J, consistent with it). One sign in (1) or (2), and the
       same in every document that copies them (the equations census, bld/sherlock/equations.md). (2) The
       twenty-scale catalogue puts Scale 14, Black Holes and Compact Objects (10^3-10^10 m), after Scale 13,
       Stellar (10^11 m): the only step where the length falls. Move it, or say why compact objects sit there.
+      (29 Nov) Repaired as options: the box below.
 - [x] (29 Nov 00:xx, Copilot; the author, 28 Nov 23:xx: "sign: write the source as -δ"; "catalogue: compact objects as
       a branch, as an option") Both repaired in the model, the originals kept refuted: `P11.eq1-2-repaired`
       (`cSourceRepaired`: (∇² + k²)G = -δ, the flux of -1) and `P11.catalogue-repaired` (`cCatalogueRepaired`: the
@@ -7553,12 +7557,13 @@ and their verdicts change: that is the witness.
       registry/models/universal-20-branch.yaml, the app's default USF MODEL (universal-21, the paper's order, the
       other), both declared in the visualisation contract's dial (17/17). Export: P11 2 refuted, 2 repaired and
       kernel-verified; 0 inconsistent anywhere.
-- [ ] (28 Nov, found by the Lean model, TTheory/P12.lean: CRITICAL) paper/proofs/SwarmPropagator.lean, the module
+- [x] (28 Nov, found by the Lean model, TTheory/P12.lean: CRITICAL) paper/proofs/SwarmPropagator.lean, the module
       P12 cites for its cost comparison, has `axiom greens_achieves_minimum_energy (G) (s) (E : SwarmState n -> R) :
       forall s', E (propagatorStep G s) <= E s': for every function E at once. That is false (one agent, G = 0,
       E(x) = x0, s' = -1 gives 0 <= -1), so the module proves False and everything that imports it proves anything.
       #status shows the claim inconsistent (the axiom's witness beside a counterexample proved without it). Fix: E
       must be the propagator's own energy (a hypothesis tying E to G), or drop the axiom.
+      (28 Nov) Repaired in the model and the module (SwarmPropagator's GreenMinimises): the box below; 0 inconsistent anywhere.
 - [x] (28 Nov 18:xx, Copilot's best guess under the sprint rule, easy to change) The repair, in the model: TTheory/P12.lean's
       class `GreenMinimises G E` (the hypothesis tying E to G: the propagator step minimises this E) and the claim
       `P12.cSwarmRepaired` (global optimality for the E the class names), kernel-verified. The five book rows of the
@@ -7684,7 +7689,7 @@ and their verdicts change: that is the witness.
       differs from the appendix's table (P8) in safety (t = 0.7-0.9: 0.1, 0.2, 0.5 against 2, 4, 7), curiosity
       (0.8, 0.9), fear (0.8) and language (0.7: 0.05 against 1). Decide which is the score, and generate the
       other from it (ISS-141: the YAML from the model). Same family as P8's threshold items.
-- [ ] (28 Nov, found by the Lean model, TTheory/Books/Gateway.lean: the label check) The Gateway book's Evidence
+- [x] (28 Nov, found by the Lean model, TTheory/Books/Gateway.lean: the label check) The Gateway book's Evidence
       Ledger against the model (#labels): 15 of 20 labels agree, 3 understated, 1 unrecorded, 1 disagrees.
       (1) Disagrees: "FieldAxioms.lean functions as an axiom registry; results depending on it are
       assumption-bound" (derived-under-assumptions). paper/FieldAxioms.lean is in no lean_lib, nothing imports
@@ -7697,6 +7702,9 @@ and their verdicts change: that is the witness.
       whole, so P11's two refutations (eq. 1-2's sign, the catalogue's order) are the Gateway's too. (5) Reword,
       not refuted: "reached the Awe basin with a peak probability around 0.41" omits that uniform chance is 0.25
       (P2: 64 of 256 states); say "from 0.25 to 0.41" as P2 and P13 do.
+      (29 Nov 02:xx, Copilot; the ledgers after the repairs and relabels:) Gateway: 19 agree, 1 unrecorded (no real sorry in paper/proofs: the towers export says 0 resting on
+      sorry, a build fact, not a claim of the model). (1) FieldAxioms compiles as a lean_lib (28 Nov); (2) raised; (4) P11
+      repaired as options; (5) reworded (29 Nov): "around 0.41, against 0.25 by uniform chance (64 of 256 states)", both places.
 - [x] (28 Nov 18:xx, Copilot, the first half of (1)) paper/FieldAxioms.lean compiles: 0 errors (was 38). It had no
       imports; now `import Mathlib`, `import EmotionOntology`, `autoImplicit false`, a noncomputable section,
       `Nonempty` axioms for its opaque types, `RGScale` the positive reals, `isPole` on functions (ℂ → ℂ), its
@@ -7710,7 +7718,7 @@ and their verdicts change: that is the witness.
       Gateway 16 agree, 3 understated, 1 unrecorded, 0 unbacked, 0 contradicted (was 1 disagreeing); Philosophy
       Appendix A 44 agree, 8 understated, 1 unrecorded, 0 unbacked, 0 contradicted (was 39 and 8 unbacked). The
       other books' registry rows point to the same claim. The generator (philskel) no longer skips FieldAxioms.
-- [ ] (28 Nov, found by the Lean model, TTheory/Books/Physics.lean: the label check) The physics volume's ledger:
+- [x] (28 Nov, found by the Lean model, TTheory/Books/Physics.lean: the label check) The physics volume's ledger:
       13 of 22 agree, 5 understated, 1 unrecorded, 3 unbacked, 0 contradicted. Unbacked (the label promises a
       derivation the model does not hold): row 12 "P21 identifies Lambda with a vacuum amplitude"
       (derived-under-assumptions; P21's derivation is not in Lean, its w = -1 is open), row 16 "dark-matter
@@ -7719,7 +7727,8 @@ and their verdicts change: that is the witness.
       be kernel-verified): the Hopfield energy (P2's recap = P1), the Lambda numbers (P21), Lambda constant with
       Omega_Lambda(z) changing (proved), the W8 decomposition and its 48.4% (P24). The volume includes nine
       papers and carries their 15 refutations.
-- [ ] (28 Nov, found by the Lean model, TTheory/Books/*.lean: the label check) The specialist volumes' ledgers
+      (29 Nov 02:xx, Copilot; the ledgers after the repairs and relabels:) Physics: 21 agree, 1 unrecorded.
+- [x] (28 Nov, found by the Lean model, TTheory/Books/*.lean: the label check) The specialist volumes' ledgers
       against the model; each book's #labels line (agree, understated, unrecorded, unbacked, contradicted):
       formal mathematics 17 1 2 1 1 (rows 1-5 in .Scales: 4 agree, 1 understated); neuroscience 15 2 3 0 0;
       computer science 14 2 2 6 1; economics 14 4 0 1 1; PPE 15 2 1 4 0; geophysics 13 0 1 6 0; law 21 1 2 0 0;
@@ -7798,13 +7807,16 @@ and their verdicts change: that is the witness.
           (economics 1, 3, 4; PPE 11), the shared row "Lean checks formal statements, not their interpretation"
           (interpretive, kernel-verified by P20). Philosophy 40, labelled open-hypothesis, is derived in the
           model under the moduli-space axiom.
-- [ ] (28 Nov, found by the Lean model, TTheory/Books/Background.lean) Book 0's verdicts against the model: 25 agree,
+      (29 Nov 02:xx, Copilot; the ledgers after the repairs and relabels:) Every specialist volume: 0 understated, 0 unbacked, 0 contradicted (complex systems 3 holds in the branch
+      reading, P11.CatalogueAsBranch); unrecorded only, 0 to 4 a volume: measurements the model does not hold.
+- [x] (28 Nov, found by the Lean model, TTheory/Books/Background.lean) Book 0's verdicts against the model: 25 agree,
       2 understated, 1 unrecorded, 1 unbacked, 0 contradicted. Unbacked: "qualitative process theory: not a row, a
       tool of the compiler" is labelled derived-under-assumptions; a tool is not a derivation: interpretive.
       Understated: the level hierarchy (formal, proved: hierarchy_4_lt_8, hierarchy_8_lt_11) and the screened
       response (yukawa_solves, its limit to Newton: proved, not derived under assumptions). Unrecorded: Einstein's
       measurement (Rainville et al. 2005), sourced, not in the model.
-- [ ] (28 Nov, found by the Lean model, TTheory/Course.lean: the label check) The course (Part2/book/field-atlas-textbook)
+      (29 Nov 02:xx, Copilot; the ledgers after the repairs and relabels:) Background: 28 agree, 1 unrecorded (Rainville et al. 2005, a measurement).
+- [x] (28 Nov, found by the Lean model, TTheory/Course.lean: the label check) The course (Part2/book/field-atlas-textbook)
       has no ledger: its 98 labelled sentences and table rows, less 21 that mention a label without making a claim (the
       label table, the exercises and their answers, chapter 15's account of the labels), are 77 claims: 41 agree, 9
       understated, 22 unrecorded, 4 unbacked, 0 contradicted (with .Dyadic). (1) Out of date: chapter 6, "the smooth
@@ -7820,7 +7832,9 @@ and their verdicts change: that is the witness.
       the trace split and its norms (chapter 13, P24), 7/11 and 3/11 (chapter 14, P21, P22): kernel-checked
       arithmetic, labelled derived. (4) Unrecorded: 22 textbook measurements labelled empirical-result, rightly; the
       model holds no measurements (ISS-141's data modules would record them as cited).
-- [ ] (28 Nov, found by the Lean model, TTheory/Atlas.lean: the label check) The Field Atlas (Part2/book/field-atlas):
+      (29 Nov 02:xx, Copilot; the ledgers after the repairs and relabels:) The course: 52 agree, 24 unrecorded (the textbook measurements, rightly empirical-result); chapters 6 and 8
+      corrected (fb83825).
+- [x] (28 Nov, found by the Lean model, TTheory/Atlas.lean: the label check) The Field Atlas (Part2/book/field-atlas):
       151 labelled sentences, less 5 (the city of code's ring legends and sentences about the labels), are 146 claims:
       104 agree, 4 understated, 32 unrecorded, 5 unbacked, 1 contradicted. (1) Contradicted: sector IV, "the Universal
       Somatic Field paper provides the catalogue" (derived): P11's catalogue order is refuted (ISS-130 P11). (2) Unbacked:
@@ -7831,6 +7845,8 @@ and their verdicts change: that is the witness.
       explorer's `simulated` moving parts (the avalanche rule, the 49-cell network, the landscape, the dyad, the path of
       a thought): they are USM's, so their witnesses are USM's views (ISS-127, the visualisation contract), and the
       Atlas model is that contract's first draft.
+      (29 Nov 02:xx, Copilot; the ledgers after the repairs and relabels:) The Atlas: 111 agree, 35 unrecorded (USM's own sourced and simulated parts); sector IV's catalogue row holds
+      in the branch reading (P11.CatalogueAsBranch), labelled derived-under-assumptions, as the Atlas says.
 
 ## ISS-131: Writing up USC: what it did, how it works, how to use it — IN-PROGRESS
 {{Tags area.sherlock, area.papers, area.books}}
