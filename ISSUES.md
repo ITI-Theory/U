@@ -9141,7 +9141,13 @@ becomes the tree drawn); (e) devices: a leaf on a tablet goes through the relay.
       by tour.js and generate.py alike (the names read from layout-tree.js, not copied); the step reaches the tiles page
       through the screens' channel or the relay. ISS-132's form factors as trees (best guess): `phone` = `level` (one
       view), `tablet` = `h(level*2,thought)`. `npm run check:tiles`: 33 ok.
-- [ ] Linux adapter (i3, sway or Hyprland), for the Linux mini PC.
+- [x] Linux adapter (i3, sway or Hyprland), for the Linux mini PC.
+      (29 Nov 02:xx, Copilot) `apps/instrument/mother/wm_linux.py`, used by wm.py on Linux: under i3 the tree becomes
+      i3's own layout (append_layout: splith/splitv with the weights as percents, each leaf a placeholder swallowing its
+      window by title), so i3 tiles and keeps tiling; under sway and Hyprland each window is floated to its tile's
+      pixels (no append_layout there); another device's leaf is pruned (the relay carries it). The tiles page sends the
+      tree; the bridge takes only the layout language. Tested here as pure functions (`check:wm`: the parse, i3's
+      layout, sway's and Hyprland's commands); on the mini PC itself: author UAT.
 - [x] (author, 28 Nov 20:xx: "there is a panel manager or similar in neovim as well ... there is tiling inside a panel,
       as well as panels themselves") Tiling inside a tile: three levels (the desktop, a window's tiles, a tile's own
       panels: Neovim's splits, built in, edgy.nvim's docked panels; USM's own panels, panels.js). One language: a leaf

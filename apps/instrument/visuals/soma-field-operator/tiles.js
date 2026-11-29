@@ -254,6 +254,7 @@ $('#wm-desktop').addEventListener('click', async () => {
   const body = {
     // the monitor this page is on: the bridge takes the one nearest this point (physical pixels)
     point: { x: Math.round((screenX + outerWidth / 2) * dpr), y: Math.round((screenY + outerHeight / 2) * dpr) },
+    tree: print(tree), // i3 on Linux tiles the tree itself (mother/wm_linux.py)
     tiles: tiles(tree).filter(t => !t.device).map(t => ({ id: t.id, view: t.view, x: t.x, y: t.y, w: t.w, h: t.h,
       url: viewUrl(location.href, t), app: VIEWS[t.view]?.app ?? null, inside: t.inside ?? null })),
   };

@@ -6,6 +6,8 @@ window already open is found by its title and moved, not opened twice.
 Only what the bridge allows: views from a local address (127.0.0.1 or localhost), outside apps from the list
 below (or `apps` in mother.local.json: {"ableton": {"exe": "...", "title": "Ableton Live"}}), nothing else.
 
+On Linux the same request goes to wm_linux.py: i3 tiles the tree itself, sway and Hyprland have each window placed.
+
     python wm.py monitors                  the monitors' work areas
     python wm.py plan '<tiles json>'       where each tile would go, nothing opened or moved
 """
@@ -70,6 +72,8 @@ def launch_command(cfg: dict, t: dict) -> list[str]:
 
 
 def browser() -> str | None:
+    if sys.platform != "win32":
+        return next((shutil.which(b) for b in ("chromium", "chromium-browser", "google-chrome", "microsoft-edge") if shutil.which(b)), None)
     return _first(r"C:\Program Files\Google\Chrome\Application\chrome.exe",
                   r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
                   r"%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe",
@@ -201,9 +205,14 @@ def title_of(t: dict, known: dict) -> str:
     return "^" + re.escape(f"USM · {t['id']}") + r"(?:$|\s)"
 
 
+TREE = re.compile(r"^[a-z0-9:(),*.{}@-]{1,400}$")
+
+
 def arrange(tiles: list[dict], point: dict | None = None, monitor: int | None = None,
-            launch: bool = True, wait: float = 20.0, dry: bool = False) -> dict:
+            launch: bool = True, wait: float = 20.0, dry: bool = False, tree: str | None = None) -> dict:
     known = apps()
+    if tree is not None and not TREE.match(str(tree)):
+        raise ValueError(f"a tree in the layout language only: {tree!r}")
     for t in tiles:
         if t.get("app"):
             if t["app"] not in known:
@@ -212,6 +221,20 @@ def arrange(tiles: list[dict], point: dict | None = None, monitor: int | None = 
             raise ValueError(f"a view from a local address only: {t.get('url')!r}")
         if t.get("inside") is not None and not INSIDE.match(str(t["inside"])):
             raise ValueError(f"an inside is a layout tree: {t['inside']!r}")
+    if sys.platform.startswith("linux"):
+        # the Linux mini PC: i3 tiles the tree itself, sway and Hyprland place each window (wm_linux.py)
+        import wm_linux
+        exe = browser()
+        titles = {t["id"]: title_of(t, known) for t in tiles}
+        cmds = {}
+        for t in tiles:
+            if not launch or t.get("device"):
+                continue
+            if t.get("app") and known[t["app"]].get("exe"):
+                cmds[t["id"]] = launch_command(known[t["app"]], t)
+            elif not t.get("app") and exe:
+                cmds[t["id"]] = [exe, f"--app={t['url']}", "--new-window"]
+        return wm_linux.arrange(tiles, tree, titles, cmds, dry=dry)
     if monitor is not None:
         area = monitors()[int(monitor)]
     elif point:

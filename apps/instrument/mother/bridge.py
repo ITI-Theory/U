@@ -1150,7 +1150,7 @@ class Handler(BaseHTTPRequestHandler):
                 if not isinstance(tiles, list) or not 0 < len(tiles) <= 16:
                     raise ValueError("between 1 and 16 tiles")
                 self._json(200, wm.arrange(tiles, point=data.get("point"), monitor=data.get("monitor"),
-                                           dry=bool(data.get("dry"))))
+                                           dry=bool(data.get("dry")), tree=data.get("tree")))
             except ValueError as error:
                 self._json(400, {"error": str(error)})
             except Exception as error:

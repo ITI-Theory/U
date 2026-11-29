@@ -112,6 +112,26 @@ const probe = JSON.parse(py.stdout || '{}');
 ok(JSON.stringify(probe.cmd) === JSON.stringify(['neovide', '--', '-c', 'UscLayout v(chat*2,h(ideas,term))']), `Neovim started laid out: ${JSON.stringify(probe.cmd)}${py.stderr ? ' ' + py.stderr.slice(-200) : ''}`);
 ok(JSON.stringify(probe.plain) === '["neovide"]', 'without an inside, as before');
 ok(/an inside is a layout tree/.test(probe.bad ?? ''), `anything else refused: ${probe.bad}`);
+// the Linux adapter (mother/wm_linux.py): i3 tiles the tree itself, sway and Hyprland place each window
+const lx = spawnSync('python', ['-c', `
+import json, sys
+sys.path.insert(0, ${JSON.stringify(fileURLToPath(new URL('../../../mother/', import.meta.url)))})
+import wm_linux as L
+tree = L.parse("v(cockpit*2,h(level{h(field,controls)},app:ableton,thought@tablet1))")
+lay = L.i3_layout(tree, [{"title": "^USM · cockpit$"}, {"title": "^USM · level$"}, {"title": "Ableton Live"}])
+print(json.dumps({"leaves": [l["view"] for l in L.local_leaves(tree)], "lay": lay,
+  "sway": L.place_commands("sway", "^USM · level$", {"x": 0, "y": 720, "w": 1280.4, "h": 360}),
+  "hypr": L.place_commands("hyprland", "^USM · level$", {"x": 0, "y": 720, "w": 1280, "h": 360}),
+  "dry": L.arrange([{"id": "level", "x": 0, "y": 0.5, "w": 0.5, "h": 0.5}], None, {"level": "^USM · level$"}, {}, dry=True, wm="sway", area={"x": 0, "y": 0, "w": 1920, "h": 1080})}))`], { encoding: 'utf8' });
+const linux = JSON.parse(lx.stdout || '{}');
+ok(JSON.stringify(linux.leaves) === '["cockpit","level","app:ableton"]', `Linux: this machine's leaves, the tablet's left to the relay: ${JSON.stringify(linux.leaves)}${lx.stderr ? ' ' + lx.stderr.slice(-300) : ''}`);
+ok(linux.lay?.layout === 'splitv' && Math.abs(linux.lay.nodes[0].percent - 2 / 3) < 1e-3 && linux.lay.nodes[0].swallows[0].title === '^USM · cockpit$',
+  'i3: the tree as its own layout, the top two thirds swallowing the cockpit window');
+ok(linux.lay?.nodes[1].layout === 'splith' && linux.lay.nodes[1].nodes.length === 2 && linux.lay.nodes[1].nodes[1].swallows[0].title === 'Ableton Live',
+  'i3: the bottom split side by side, Ableton swallowed by its title (the tablet\'s leaf pruned)');
+ok(linux.sway?.[0] === '[title="^USM · level$"] floating enable, move position 0 px 720 px, resize set 1280 px 360 px', `sway: ${linux.sway?.[0]}`);
+ok(linux.hypr?.length === 3 && linux.hypr[2] === 'dispatch movewindowpixel exact 0 720,title:^USM · level$', 'Hyprland: float, size, move');
+ok(linux.dry?.commands?.[0]?.includes('move position 0 px 540 px, resize set 960 px 540 px'), 'sway: a tile placed on the output in pixels');
 ok(print(deep) === 'app:nvim{v(chat,lean{h(goal,proof)})}' && tiles(parse(tiles(deep)[0].inside))[1].inside === 'h(goal,proof)', 'insides nest');
 
 console.log(failed ? `wm check: ${failed} FAILED` : 'wm check: PASS');

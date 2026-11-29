@@ -161,7 +161,8 @@ to three); SPLIT on a tile divides it; × closes it; the gutters drag. The same 
 renderers: the page itself (PANELS), AS WINDOWS (this browser's windows, placed on this screen),
 and TILE MY DESKTOP: MOTHER's bridge (`POST /wm`, `apps/instrument/mother/wm.py`) opens each view
 as a browser app window titled `USM · <tile>` and each outside app as itself, and places them all
-on this monitor with Win32 (no tiling manager to install; an open window is moved, not opened twice).
+on this monitor with Win32 (no tiling manager to install; an open window is moved, not opened twice). On Linux
+(`mother/wm_linux.py`) i3 is given the tree as its own layout and tiles it; sway and Hyprland have each window placed.
 A leaf may live on another device: `h(level,thought@tablet1)`. The tablet opens the Soma Machine once with
 `?device=tablet1&relay=<url>&token=<token>` (the relay: `python apps/instrument/mother/relay.py --lan`; the name is
 remembered); the tiles page shows that tile as a placeholder and sends it through the relay (a `tile` message), and the
