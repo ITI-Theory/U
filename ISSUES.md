@@ -7846,8 +7846,12 @@ ISS-130) is written up where each part belongs, with its numbers taken from the 
       re-frozen at 13a3fb3 with new claims (SH1 K13-K15, P3 C12-C15, course C9-C10); `make -C sherlock check`:
       428 of 428 kernel-checked. The σ distances and the 13 per cent grid chance are exact fraction checks.
 - [ ] (AUTHOR, on the desk ISS-081) Read the three sections; P3's next version to Zenodo when you are happy.
-- [ ] A template that reads a build's output (the record's sizes in SH1 K15 are sourced values for now), so a
+- [x] A template that reads a build's output (the record's sizes in SH1 K15 are sourced values for now), so a
       count in prose is checked against `make` instead of against itself.
+      (29 Nov 02:xx, Copilot) `lib/format/counts.lua`, in every paper's and book's defaults:
+      `[349]{.count of="bld/…/x.json" at="chats.#"}` keeps the prose's number when the build agrees, sets the build's and
+      says so when not (`counts-strict: true` stops the build), names the file when it is not built; docs/BUILD.md;
+      `make -C sherlock counts-check` (a fixture). SH1's next version puts K15's sizes in such spans.
 - [ ] (queued from 20261121_171224 document-triad) Document all three layers, not only USC: USF (the theory's
       own guide), USM (how to use the app and what it shows), USC (docs/SHERLOCK.md, done).
 

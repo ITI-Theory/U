@@ -103,6 +103,11 @@ chooses one, from `bld/sherlock/field-readings.json` (`make -C sherlock field-re
 (`field-reading: undecided`) names each sentence's reading; `make -C books/T-Theory html PANDOC="pandoc -M field-reading=screened"`
 (or `oscillating`) builds an edition that reads it one way and marks the sentences in the other.
 
+**A count in prose comes from the build that made it** (ISS-131). `lib/format/counts.lua` (in every paper's and
+book's defaults): `[349]{.count of="bld/…/file.json" at="chats.#"}` keeps the prose's number when the build agrees,
+sets the build's and says so when not (`-M counts-strict=true`: the build stops), and names the file when it is
+not built yet; `#` is a length. Its check: `make -C sherlock counts-check`.
+
 ## Standard targets (every project Makefile)
 
 | Target | Builds |

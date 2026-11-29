@@ -13,6 +13,7 @@ filters:
   - ../../paper/filters/strip-keywords.lua
   - ../../lib/format/macros.lua
   - ../../lib/format/model.lua
+  - ../../lib/format/counts.lua
   - ../../lib/format/fieldreading.lua
   - ../../lib/format/unicode-glyphs.lua
   - ../../lib/format/programme-refs.lua

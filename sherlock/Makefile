@@ -16,7 +16,7 @@ NEXTKB_URL := https://www.qrg.northwestern.edu/nextkb/nextkb_files_20190107.zip
 NEXTKB_ZIP := $(RAW)/nextkb_files_20190107.zip
 NEXTKB_SHA := 5489856b64c9db1c69965ecb6a9a82382ddffd3fdf76c571b8bbde97405d7b79
 
-.PHONY: usc-lsp layer-check equations-match ai-use cover-letters field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
+.PHONY: usc-lsp layer-check equations-match ai-use cover-letters counts-check field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
 
 help:
 	$(info Sherlock (ISS-055), outputs in bld/sherlock/)
@@ -69,6 +69,7 @@ help:
 	$(info   equations-match each master equation in a normal form against the model's sign (bld/sherlock/equations-match.txt; ISS-128))
 	$(info   ai-use      each paper's AI-use declaration, and the commits it is written from (bld/sherlock/ai-use.md; ISS-137))
 	$(info   cover-letters each paper's cover letter, from its affidavit and its model (bld/sherlock/cover-letters/; ISS-137))
+	$(info   counts-check lib/format/counts.lua on its fixture: a count in prose read from the build that made it (ISS-131))
 	$(info   layer-check the layer compiler on a layer of every kind: a guest's proof, sorry, a disproof (sherlock/layer.py; ISS-142))
 	$(info   field-readings where a publication chooses the field equation's reading (bld/sherlock/field-readings.md; ISS-142))
 	$(info   contract    the visualisation contract: the core's concepts against the Soma Machine (shown, missing, unbacked; ISS-127))
@@ -251,6 +252,11 @@ layer-check:
 
 ai-use:
 	cd .. && $(PYTHON) sherlock/ai_use.py
+
+counts-check:
+	cd .. && pandoc lib/format/counts.fixture.md --lua-filter=lib/format/counts.lua -t plain > bld/counts-check.txt 2>&1
+	cd .. && grep -q "^3 and 6,507 and 3" bld/counts-check.txt && grep -q "the prose says 9, the build 3" bld/counts-check.txt \
+	  && echo "counts check: PASS" || (cat bld/counts-check.txt; echo "counts check: FAIL"; exit 1)
 
 cover-letters: export
 	cd .. && $(PYTHON) sherlock/cover_letter.py --all
