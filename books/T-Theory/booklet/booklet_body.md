@@ -112,8 +112,8 @@ $$\langle T \rangle = \frac{2\pi\gamma}{\omega_A\,\omega_B}\,e^{\Delta V / D}$$
 crossed from above (external forcing). Escape: from inside the well, exponentially
 slow for $\Delta V \gg D$.
 
-**WKB tunnelling amplitude:**
-$$P \approx \exp\!\left(-\frac{2}{\hbar_\text{geo}}\int_{q_1}^{q_2}\!\sqrt{V(q) - E}\;dq\right)$$
+**WKB tunnelling probability** ($m$ the coordinate's effective mass):
+$$P \approx \exp\!\left(-\frac{2}{\hbar_\text{geo}}\int_{q_1}^{q_2}\!\sqrt{2m\,(V(q) - E)}\;dq\right)$$
 
 QUANT-EXP-1 (an exact 8-qubit simulation, no hardware): in the model, annealing shifts
 occupancy toward the Awe states while a cold classical run stays in Fear. A model result.

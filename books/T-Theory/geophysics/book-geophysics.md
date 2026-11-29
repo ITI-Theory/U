@@ -211,10 +211,10 @@ The language of WKB should also be compared with Kramers escape and Freidlin-Wen
 
 $$
 P_{\text{nucl}}\approx \exp\left[-\frac{2}{\hbar_{\text{geo}}}
-\int_{q_1}^{q_2}\sqrt{V(q)-E}\,dq\right]
+\int_{q_1}^{q_2}\sqrt{2m\,(V(q)-E)}\,dq\right]
 $$
 
-{{Visualize | fluids-temperature-and-effective-stress | energy-landscape:earth | U="x^2/2 - 0.6*x^3/3"; x=[-1,2.5]; ball=0; barrier=true; xlabel="reaction coordinate $q$ (illustrative)"; ylabel="$V(q)$" }} An illustrative shape for the reduction coordinate $q$: a locked state in the well and a barrier the state must cross to nucleate. The exponential in the equation above penalises crossing this barrier at a rate set by $\hbar_{\text{geo}}$; the real potential, its barrier height and its reaction coordinate are not yet specified from laboratory or field data.
+{{Visualize | fluids-temperature-and-effective-stress | energy-landscape:earth | U="x^2/2 - 0.6*x^3/3"; x=[-1,2.5]; ball=0; barrier=true; xlabel="reaction coordinate $q$ (illustrative)"; ylabel="$V(q)$" }} An illustrative shape for the reduction coordinate $q$ (of effective mass $m$, the $2m$ in the exponent): a locked state in the well and a barrier the state must cross to nucleate. The exponential in the equation above penalises crossing this barrier at a rate set by $\hbar_{\text{geo}}$; the real potential, its barrier height and its reaction coordinate are not yet specified from laboratory or field data.
 
 has the right exponential sensitivity to barrier shape, but its exact square-root action is imported from semiclassical tunnelling. For geological systems the more defensible claim is that an exponential action law may describe nucleation probability under a suitable reduction `open-hypothesis`. Literal quantum terminology should be avoided unless a genuine quantum mechanism is being asserted, which this book does not assert.
 
