@@ -4228,8 +4228,8 @@ other work.
       (Copilot proposes "[T]-Theory: Background").
 - [ ] desk: (29 Nov 21:5x, Copilot) ISS-121 (the Televator) and ISS-122 (the rooms) are OPEN with no open box
       left: close both? Copilot's guess: yes (a new box reopens either when wanted).
-- [ ] desk: (29 Nov 21:5x, Copilot) The chats' threads now point at an issue that holds them: 26 boxes in 17
-      issues say "queued here from the chats" (`HAL usc issues overnight`). Each: do it there, or route it (implemented,
+- [ ] desk: (29 Nov 21:5x, Copilot) The chats' threads now point at an issue that holds them: the boxes that say
+      "queued here from the chats" (`HAL usc issues overnight`). Each: do it there, or route it (implemented,
       parked, discarded). Copilot's guess: read them as they come up in each issue's own work, not in one sitting.
 
 ## ISS-082: The voices: the author's own, and a licence-clean public one — PARKED

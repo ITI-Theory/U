@@ -17,7 +17,6 @@ sort: manual
 - ISS-126
 - ISS-141
 - ISS-090
-- ISS-140
 
 ## 3 · The Soma Machine
 - ISS-127
@@ -29,7 +28,6 @@ sort: manual
 - ISS-120
 - ISS-118
 - ISS-112
-- ISS-111
 
 ## 5 · Books, papers and art
 - ISS-134
