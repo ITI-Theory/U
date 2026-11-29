@@ -192,7 +192,7 @@ Take the question tour `#q=rock-memory`, *Can a rock remember?*: it opens the ge
 :::
 
 ::: {.going-further}
-**Background reading.** In the companion volume *Background*: *Earthquakes: Gutenberg and Richter*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+**Background reading.** In the companion volume *Background*: *Earthquakes: Gutenberg and Richter*.
 :::
 
 ## Key Terms {.unnumbered}

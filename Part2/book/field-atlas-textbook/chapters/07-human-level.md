@@ -221,7 +221,7 @@ The human level shows the chapter's two models side by side. In `#level=human-ve
 :::
 
 ::: {.going-further}
-**Background reading.** In the companion volume *Background*: *Escape over a barrier: Kramers*; *Dwell times and the clinical operators*; *The Klein-Gordon equation and memory*; *How music evokes emotion: BRECVEMA*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+**Background reading.** In the companion volume *Background*: *Escape over a barrier: Kramers*; *Dwell times and the clinical operators*; *The Klein-Gordon equation and memory*; *How music evokes emotion: BRECVEMA*.
 :::
 
 ## Key Terms {.unnumbered}

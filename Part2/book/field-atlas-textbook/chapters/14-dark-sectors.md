@@ -176,7 +176,7 @@ Three further points apply to the programme's fractions specifically.
 ::: {.going-further}
 The constant of @ch:cosmology follows from the dark-energy fraction by $\Lambda = 3\Omega_\Lambda H_0^2/c^2$. The factor three comes from the Friedmann equation; the programme's formula $\Lambda_{\mathrm{USF}} = \tfrac{21}{11}H_0^2/c^2$ is this relation with $\Omega_\Lambda = 7/11$. Because the dimensionless fraction carries all the content, error accounting should be done on $\Omega_\Lambda$, not on $\Lambda$: a change of $H_0$ changes $\Lambda$ but not the comparison. The Lean file `CosmologicalConstant.lean` proves the arithmetic inside the model's axioms. That makes the model internally consistent (`kernel-verified` where named), which is strong evidence about the model and no evidence about nature until observations bind it.
 
-**Background reading.** In the companion volume *Background*: *The cosmological budget*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+**Background reading.** In the companion volume *Background*: *The cosmological budget*.
 :::
 
 ::: {.soma-machine}

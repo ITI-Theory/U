@@ -203,7 +203,7 @@ Take the question tour `#q=black-hole-ringdown`, *What happens when black holes 
 :::
 
 ::: {.going-further}
-**Background reading.** In the companion volume *Background*: *Mass and energy: Einstein, 1905*; *Green's functions and the screened potential*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+**Background reading.** In the companion volume *Background*: *Mass and energy: Einstein, 1905*; *Green's functions and the screened potential*.
 :::
 
 ## Key Terms {.unnumbered}

@@ -194,7 +194,7 @@ Three question tours end the book. `#q=early-universe-sound`, *What did the earl
 :::
 
 ::: {.going-further}
-**Background reading.** In the companion volume *Background*: *The cosmological budget*; *A fifth dimension: Kaluza and Klein*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+**Background reading.** In the companion volume *Background*: *The cosmological budget*; *A fifth dimension: Kaluza and Klein*.
 :::
 
 ## Key Terms {.unnumbered}

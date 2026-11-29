@@ -243,7 +243,7 @@ Open `#level=atomic&lens=on&compare=1`. The atomic view draws the four Balmer li
 :::
 
 ::: {.going-further}
-**Background reading.** In the companion volume *Background*: *Tunnelling: Gamow and WKB*; *Mass and energy: Einstein, 1905*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+**Background reading.** In the companion volume *Background*: *Tunnelling: Gamow and WKB*; *Mass and energy: Einstein, 1905*.
 :::
 
 ## Key Terms {.unnumbered}

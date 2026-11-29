@@ -156,7 +156,7 @@ The question tour `#q=starling-turn`, *Why do starlings turn together?*, opens t
 :::
 
 ::: {.going-further}
-**Background reading.** In the companion volume *Background*: *Consensus on a network: Fiedler*; *Analogy and structure*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+**Background reading.** In the companion volume *Background*: *Consensus on a network: Fiedler*; *Analogy and structure*.
 :::
 
 ## Key Terms {.unnumbered}

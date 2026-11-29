@@ -246,7 +246,7 @@ Each level of the Soma Machine plays its response at its own pace: fast, sharp l
 :::
 
 ::: {.going-further}
-**Background reading.** In the companion volume *Background*: *Green's functions and the screened potential*; *Locking: Adler*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+**Background reading.** In the companion volume *Background*: *Green's functions and the screened potential*; *Locking: Adler*.
 :::
 
 ## Key Terms {.unnumbered}

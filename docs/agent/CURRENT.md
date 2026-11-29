@@ -6,7 +6,15 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (29 Nov 2026, 22:00: the user phase, ISS-144; the author works in the tools, Copilot fixes what gets in the way)
+## Now (29 Nov 2026, late: the ISS-130 sprint, then the user phase, ISS-144)
+
+- **The ISS-130 sprint (29 Nov, evening).** The fishing's corrections are in the papers' next versions (all papers
+  were due one in this release: P2, P4, P5, P7-P17, P19-P22, P24), the cheatsheet and the books: 21 boxes ticked, each
+  saying what changed and where. Left, and all the author's: the titles (P15, P20's "Twenty"), one scale dial for
+  everything (four numberings now), the fractions' framing, the memory kernel, P6's direction, which River Film table
+  is the score, quant_exp_1. Nine affidavits re-frozen, twelve claims restated; the model gained repaired claims
+  (P17, P21, P24). Every booklet four pages again. The course points to Background; The Evolution has August.
+  `HAL usc issues overnight` lists what is left, group 2 for ISS-130.
 
 - **The drill-down (29 Nov evening).** `python sherlock/usc.py gaps` sweeps the issues and the chats' threads (G1-G8:
   threads queued but never written in, waiting with a parked issue, concepts no live issue owns, boxes that say done,
@@ -62,6 +70,7 @@ audio. Details in ISS-118 and ISS-120 and `registry/studio/standard.yaml`.
    on one by one" (the start experience: a design call).
 1. USM: the rest of ISS-127's unrouted ideas (the sherlock-glasses, flying-abstract, heat maps, the dimensions as a
    view); USC's screen: Moriarty's findings, the regression run across versions (ISS-132).
-2. USF: ISS-130's per-paper refutations (P2-P26): each a repair or a rewording, the author's call; P11's next version.
+2. USF: ISS-130's twelve open boxes, each the author's call (group 2 of the `overnight` view); then the UAT reading of
+   the fresh build (bld/, 29 Nov night) and `make dist`.
 3. USC: models of what a document describes (ISS-126); the sherlock binary (ISS-141); the chats' threads written into
    their issues (the `overnight` view), each done there or routed.

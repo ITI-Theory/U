@@ -163,7 +163,7 @@ The exceptional group $G_2$ has a concrete origin. The **octonions** extend the 
 
 ![The Fano plane: a mnemonic for multiplying the seven imaginary octonion units. Each line, followed in the direction of its arrow, gives a product rule.](../field-atlas/figures/theory/T4_6_fano_plane.png){width=55%}
 
-**Background reading.** In the companion volume *Background*: *The field and its dimensions*; *A fifth dimension: Kaluza and Klein*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+**Background reading.** In the companion volume *Background*: *The field and its dimensions*; *A fifth dimension: Kaluza and Klein*.
 :::
 
 ::: {.soma-machine}

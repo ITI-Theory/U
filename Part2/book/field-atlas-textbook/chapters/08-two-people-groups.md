@@ -199,7 +199,7 @@ Open `#level=dyad&lens=on&dim=11`. The STATE panel reports the pair's detuning a
 :::
 
 ::: {.going-further}
-**Background reading.** In the companion volume *Background*: *Locking: Adler*; *Consensus on a network: Fiedler*; *Equilibria as minima: potential games*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+**Background reading.** In the companion volume *Background*: *Locking: Adler*; *Consensus on a network: Fiedler*; *Equilibria as minima: potential games*.
 :::
 
 ## Key Terms {.unnumbered}

@@ -222,7 +222,7 @@ Finally, nothing in science is settled by its authors alone. **Independent repli
 ::: {.going-further}
 Two habits from modern research protect against fooling oneself. **Preregistration** states the analysis, the success criterion and the failure threshold before the data are seen, which removes the temptation to choose them afterwards. **Blind analysis** hides the answer from the analysts until the method is fixed. Both are standard in particle physics and clinical trials, and both apply directly to the programme's proposed tests: fix the poles' fitting method before the second session (@sec:freq-programme), and fix any correction to $7/11$ before comparing it with Planck (@sec:dark-tests).
 
-**Background reading.** In the companion volume *Background*: *Abduction: reasoning to the best explanation*; *Falsification and research programmes*; *Analogy and structure*; *Proof assistants*; *Common sense as a knowledge base: Cyc*; *Qualitative reasoning about processes*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+**Background reading.** In the companion volume *Background*: *Abduction: reasoning to the best explanation*; *Falsification and research programmes*; *Analogy and structure*; *Proof assistants*; *Common sense as a knowledge base: Cyc*; *Qualitative reasoning about processes*.
 :::
 
 ::: {.soma-machine}

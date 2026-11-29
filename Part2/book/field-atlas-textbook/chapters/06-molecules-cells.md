@@ -216,7 +216,7 @@ Open `#level=cellular-synaptic&lens=on&dim=4` and press **Poke field**: the 4D v
 :::
 
 ::: {.going-further}
-**Background reading.** In the companion volume *Background*: *Escape over a barrier: Kramers*; *Tunnelling: Gamow and WKB*. Each entry gives the standard idea with its reference, what [T]-Theory does with it, and the method's verdict.
+**Background reading.** In the companion volume *Background*: *Escape over a barrier: Kramers*; *Tunnelling: Gamow and WKB*.
 :::
 
 ## Key Terms {.unnumbered}
