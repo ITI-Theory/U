@@ -8227,7 +8227,7 @@ use this as a concrete use case".
    papers; DOT or Mermaid, rendered); a generated reference (each chat a page, its threads with their fate, like
    the HTML docs of a class library); and the Soma Machine as the viewer (ISS-127, thoughts as the mind's
    universes, parked).
-   - [ ] `usc.py graph` -> bld/sherlock/thoughts.dot (and .svg): the links model drawn, one product at a time.
+   - [x] `usc.py graph` -> bld/sherlock/thoughts.dot (and .svg): the links model drawn, one product at a time. Done 29 Nov 03:50: `python sherlock/usc.py graph [USF|USM|USC]` writes `thoughts-<P>.dot` (USC 33 issues, USF 48, USM 48). There is no local Graphviz, so the DOT was checked and drawn to .svg with wasm Graphviz in a scratch folder (not a repo dependency).
    - [ ] The reference: the chronicle data as HTML pages (the same Lua as the books, HTML output).
    - [ ] (author, 28 Nov 15:xx: "a markdown file (and or pdf) with a set of txt highlighted and in a split window
      see the lean that goes with it ... or a picture of the lean with viz class diagrams ... visualizing USC ...

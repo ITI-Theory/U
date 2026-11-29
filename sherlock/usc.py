@@ -16,6 +16,7 @@
     python sherlock/usc.py make --dead       # targets nothing calls: not the help, another rule, the docs, bin/, CI or HAL
     python sherlock/usc.py run [-C DIR] TARGET ...  # make it, and record the run (ok or not, when, at which commit)
     python sherlock/usc.py builds            # the build ledger: each target's last success, and those whose last run failed
+    python sherlock/usc.py graph [USF|USM|USC]  # the links model drawn, one product at a time -> bld/sherlock/thoughts-*.dot
     python sherlock/usc.py git               # every repo: LF everywhere (index and working copy), .gitattributes, strays
     python sherlock/usc.py new REV1 [REV2]   # what's new between two commits or tags: issues opened, closed, boxes ticked
     python sherlock/usc.py layer FILE.usc    # a guest's layer of claims, compiled to Lean against the model (layer.py, ISS-142)
@@ -552,6 +553,56 @@ def make_dead() -> int:
     return 0
 
 
+PRODUCT_OF_AREA = {"area.app": "USM", "area.instrument": "USM", "area.art": "USM", "area.sherlock": "USC", "area.ops": "USC",
+                   "area.papers": "USF", "area.theory": "USF", "area.proofs": "USF", "area.books": "USF"}
+
+
+def graph(only: str = "") -> int:
+    """The links model drawn (ISS-136): bld/sherlock/thoughts-<product>.dot, one product at a time (USF, USM, USC): its
+    issues (by their tags' areas), and what links to them or from them: chats, papers, the method's rows, Make targets.
+    An .svg beside each when Graphviz's `dot` is installed."""
+    import shutil
+    import subprocess
+    sys.path.insert(0, str(U / "sherlock"))
+    import links
+    nodes, edges = links.build()
+    kind = dict((i, k) for k, i in nodes)
+    text = (U / "ISSUES.md").read_text(encoding="utf-8")
+    product: dict[str, set[str]] = {}
+    for m in re.finditer(r"(?m)^## (ISS-\d+): (.*?)\n\{\{Tags ([^}]*)\}\}", text):
+        for area in m[3].replace(",", " ").split():
+            if area in PRODUCT_OF_AREA:
+                product.setdefault(PRODUCT_OF_AREA[area], set()).add(m[1])
+    titles = dict(re.findall(r"(?m)^## (ISS-\d+): (.*?) —", text))
+    shape = {"issue": "box", "chat": "ellipse", "paper": "note", "row": "diamond", "target": "component", "output": "folder",
+             "document": "tab", "product": "doubleoctagon"}
+    out_dir = U / "bld" / "sherlock"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    dot = shutil.which("dot")
+    for prod in sorted(product):
+        if only and prod != only:
+            continue
+        issues = product[prod]
+        keep = {e for e in edges if e[0] in issues or e[1] in issues}
+        ids = issues | {e[0] for e in keep} | {e[1] for e in keep}
+        q = lambda s: '"' + str(s).replace('"', '\\"') + '"'  # a label's \n is DOT's line break, kept
+        lines = [f"digraph {q(prod)} {{", "  rankdir=LR; node [fontname=Helvetica, fontsize=10]; edge [fontsize=8, color=gray40];"]
+        for i in sorted(ids):
+            label = f"{i}\\n{titles[i][:40]}" if i in titles else i
+            lines.append(f"  {q(i)} [shape={shape.get(kind.get(i, ''), 'plaintext')}, label={q(label)}];")
+        lines += [f"  {q(a)} -> {q(b)} [label={q(h)}];" for a, b, h in sorted(keep)] + ["}"]
+        path = out_dir / f"thoughts-{prod}.dot"
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+        note = ""
+        if dot:
+            subprocess.run([dot, "-Tsvg", str(path), "-o", str(path.with_suffix(".svg"))], check=False)
+            note = " (and .svg)"
+        print(f"usc graph: {prod}: {len(issues)} issues, {len(ids)} nodes, {len(keep)} edges -> {path.relative_to(U).as_posix()}{note}")
+    if not dot:
+        print("usc graph: no Graphviz `dot` here: the .dot files only (any Graphviz viewer draws them)")
+    return 0
+
+
 BUILD_LEDGER = U / "bld" / "build-ledger.jsonl"
 
 
@@ -740,6 +791,8 @@ def main() -> int:
         return build_run(sys.argv[2:])
     if len(sys.argv) >= 2 and sys.argv[1] == "builds":
         return builds()
+    if len(sys.argv) >= 2 and sys.argv[1] == "graph":
+        return graph(sys.argv[2] if len(sys.argv) > 2 else "")
     if len(sys.argv) >= 2 and sys.argv[1] == "board":
         if len(sys.argv) >= 3 and sys.argv[2] == "--apply":
             return board_apply(sys.argv[3] if len(sys.argv) > 3 else "")
