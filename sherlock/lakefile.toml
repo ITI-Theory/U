@@ -70,6 +70,15 @@ srcDir = "../bld/sherlock/lean"
 [[lean_lib]]
 name = "IssueQueries"
 
+# How USC works (ISS-126): the readable account (committed) and the Makefile's targets it is held to (generated:
+# make -C sherlock how).
+[[lean_lib]]
+name = "UscTargets"
+srcDir = "../bld/sherlock/lean"
+
+[[lean_lib]]
+name = "UscHow"
+
 # The {{usc:...}} tags (usc_tags.ebnf): the model (committed), the tags in the originals (generated,
 # private: the chats'; make -C sherlock tags) and the questions.
 [[lean_lib]]
