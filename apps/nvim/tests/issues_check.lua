@@ -74,6 +74,24 @@ ok(first[1].boxes[1].text:match("Pages in") and first[2].boxes[1].text:match("Ca
 ok(S.data.groups[#S.data.groups].title == "Not yet placed", "the rest of the desk: Not yet placed")
 vim.fn.delete(file)
 
+-- c on an issue: its chat threads; the one chosen opens at its line (a stub chooses the first)
+done = false
+issues.set({ name = "author", group = "", sort = "", filter = "" }, function() done = true end)
+wait_for(function() return done end)
+local L2 = vim.api.nvim_buf_get_lines(S.out, 0, -1, false)
+local irow = 0
+for i, l in ipairs(L2) do if irow == 0 and l:match("^  ISS%-127 ") then irow = i end end
+local chosen
+local real_select = vim.ui.select
+vim.ui.select = function(items, opts, on_choice) chosen = items[1]; on_choice(items[1]) end
+vim.api.nvim_set_current_win(S.win)
+vim.api.nvim_win_set_cursor(S.win, { irow, 0 })
+issues.chats()
+ok(wait_for(function() return chosen ~= nil and vim.api.nvim_buf_get_name(0):match("%.md$") and vim.api.nvim_buf_get_name(0):match("Inbox") end),
+  "c on ISS-127 lists its chats and opens one: " .. (chosen and (chosen.date .. " " .. chosen.thread) or "none"))
+ok(chosen and vim.api.nvim_win_get_cursor(0)[1] == chosen.line, "at the thread's first prompt (line " .. (chosen and chosen.line or "?") .. ")")
+vim.ui.select = real_select
+
 -- :UscIssue 81 goes to the issue's heading; :UscNew shows what changed, <CR> on an ISS id goes to it
 vim.cmd("UscIssue 81")
 ok(vim.api.nvim_get_current_line():match("^## ISS%-081:") ~= nil, ":UscIssue 81 goes to ISS-081")

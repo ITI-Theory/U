@@ -20,6 +20,7 @@
     python sherlock/usc.py cite [FILE ...]   # a document's claims against the model, at their lines -> bld/sherlock/cite.txt
     python sherlock/usc.py app               # USC's state for the Engine Room (counts only) -> apps/.../public/model/usc.json
     python sherlock/usc.py how               # sherlock/Makefile's targets as Lean, for UscHow's account (-> bld/sherlock/lean/UscTargets.lean)
+    python sherlock/usc.py chats-of ISS-NNN   # the chat threads routed to an issue, with their chat file and line (JSON)
     python sherlock/usc.py view [NAME] [--group G] [--sort S] [--filter T]  # the issues sliced for a task (docs/agent/views; issue_views.py)
     python sherlock/usc.py git               # every repo: LF everywhere (index and working copy), .gitattributes, strays
     python sherlock/usc.py new REV1 [REV2]   # what's new between two commits, tags or dates (yesterday, 2026-11-28): issues, boxes, affidavits, chats
@@ -197,6 +198,37 @@ def browse() -> int:
                           "rank": t.get("rank", 0)})
     items.sort(key=lambda i: (-int(i["rank"] or 0), i["date"]), reverse=False)
     print(json.dumps(items, ensure_ascii=False))
+    return 0
+
+
+def chats_of(iid: str) -> int:
+    """The chat threads routed to an issue (ISS-144 job 6: from an issue to its chats): JSON on stdout, each with its
+    chat, thread, topic, fate, and the chat file and line of its first prompt (for an editor to open)."""
+    import json
+    import yaml
+    import chats
+    n = int(re.sub(r"\D", "", iid) or 0)
+    want = re.compile(rf"ISS-0*{n}\b")
+    out, parsed = [], {}
+    for a in chats.all_affs():
+        aff = yaml.safe_load(a.read_text(encoding="utf-8")) or {}
+        for th in aff.get("threads") or []:
+            if not want.search(str(th.get("ref", "") or "")):
+                continue
+            f = chats.chat_for(a)
+            ps = th.get("prompts") or []
+            line = 1
+            if ps and f.exists():
+                if f not in parsed:
+                    parsed[f] = chats.parse(f)["prompts"]
+                if 1 <= ps[0] <= len(parsed[f]):
+                    line = parsed[f][ps[0] - 1]["line"]
+            st = chats.stamp_of(a.stem)
+            out.append({"stamp": st, "date": f"{st[:4]}-{st[4:6]}-{st[6:8]}", "thread": th.get("id", ""),
+                        "topic": " ".join(str(th.get("topic", "")).split()), "disposition": th.get("disposition", "untriaged"),
+                        "file": f.as_posix(), "line": line})
+    out.sort(key=lambda x: x["stamp"], reverse=True)
+    print(json.dumps(out, ensure_ascii=False))
     return 0
 
 
@@ -1042,6 +1074,8 @@ def main() -> int:
         return build_run(sys.argv[2:])
     if len(sys.argv) >= 2 and sys.argv[1] == "builds":
         return builds()
+    if len(sys.argv) >= 3 and sys.argv[1] == "chats-of":
+        return chats_of(sys.argv[2])
     if len(sys.argv) >= 2 and sys.argv[1] == "view":
         import issue_views
         return issue_views.main(sys.argv[2:])

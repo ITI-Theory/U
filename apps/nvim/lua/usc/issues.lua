@@ -2,7 +2,7 @@
 -- file ... for a task or a process, such as UAT, or this mini-wrap"): the issues as an outline beside ISSUES.md, each
 -- issue with its boxes under it, sliced by a view (docs/agent/views/NAME.md: a filter, a grouping, a sort, and a hand
 -- order of its own). ISSUES.md is never reordered. Keys in the outline:
---   <CR> the box (or issue) in ISSUES.md    x tick or untick it    n a dated note under it
+--   <CR> the box (or issue) in ISSUES.md    x tick or untick it    n a dated note under it    c its chats
 --   v another view    g group by    s sort by    f filter    e edit the view
 --   R read again    q close    za fold a group
 -- The slicing is sherlock/issue_views.py's (`usc.py view`): nothing is parsed here.
@@ -32,7 +32,7 @@ function M.lines(d)
   add(d.title, nil, "title")
   add(("view %s · group %s · sort %s · %d boxes in %d issues"):format(d.name, d.group, d.sort, d.counts.boxes, d.counts.issues), nil, "meta")
   add("filter: " .. table.concat(d.filter, "  |  "), nil, "meta")
-  add("<CR> go  x tick  n note  v view  g group  s sort  f filter  e edit the view  R reload  q close  za fold", nil, "meta")
+  add("<CR> go  x tick  n note  c chats  v view  g group  s sort  f filter  e edit the view  R reload  q close  za fold", nil, "meta")
   for _, w in ipairs(d.warnings or {}) do add("! " .. w, nil, "warn") end
   for _, g in ipairs(d.groups) do
     local n = 0
@@ -168,6 +168,31 @@ function M.note()
   vim.cmd("startinsert!")
 end
 
+--- c: the chat threads routed to the issue under the cursor (ISS-144 job 6); the one chosen opens at its line.
+function M.chats()
+  local row = vim.api.nvim_win_get_cursor(S.win)[1]
+  local iid
+  for r = row, 1, -1 do
+    iid = (vim.api.nvim_buf_get_lines(S.out, r - 1, r, false)[1] or ""):match("^  (ISS%-%d+) ")
+    if iid then break end
+  end
+  if not iid then return vim.notify("USC: put the cursor on an issue or one of its boxes", vim.log.levels.WARN) end
+  vim.system({ "python", "sherlock/usc.py", "chats-of", iid }, { cwd = S.root, text = true, env = { PYTHONIOENCODING = "utf-8" } },
+    vim.schedule_wrap(function(res)
+      local ok, list = pcall(vim.json.decode, res.stdout or "")
+      if not ok or type(list) ~= "table" then return vim.notify("USC: chats-of failed", vim.log.levels.ERROR) end
+      if #list == 0 then return vim.notify("USC: no chat thread is routed to " .. iid) end
+      vim.ui.select(list, { prompt = iid .. ": the chats (" .. #list .. ")", format_item = function(x)
+        return ("%s  %s  [%s]"):format(x.date, x.topic, x.disposition) end }, function(x)
+        if not x then return end
+        vim.api.nvim_set_current_win(other_win())
+        vim.cmd.edit(vim.fn.fnameescape(x.file))
+        vim.api.nvim_win_set_cursor(0, { math.min(x.line, vim.api.nvim_buf_line_count(0)), 0 })
+        vim.cmd("normal! zt")
+      end)
+    end))
+end
+
 local function pick(what, choices, current, apply)
   vim.ui.select(choices, { prompt = what .. " (now " .. current .. ")" }, function(c) if c then apply(c) end end)
 end
@@ -177,6 +202,7 @@ local function keys(buf)
   map("<CR>", M.go, "go to the box in ISSUES.md")
   map("x", M.toggle, "tick or untick the box")
   map("n", M.note, "a dated note under the box (Esc, then :w)")
+  map("c", M.chats, "the chats routed to this issue")
   map("v", function() pick("View", S.data.views, S.name, function(c) M.set({ name = c }) end) end, "another view")
   map("g", function() pick("Group by", S.data.group_choices, S.group, function(c) M.set({ group = c }) end) end, "group by")
   map("s", function() pick("Sort by", S.data.sort_choices, S.sort, function(c) M.set({ sort = c }) end) end, "sort by")

@@ -39,9 +39,14 @@ ok(vim.api.nvim_buf_line_count(S.buf) > 30 and vim.api.nvim_win_get_cursor(S.win
   "the chat buffer reloaded, following its end")
 
 local L = chat.lines({ file = "20990101_000000_check.md", title = "Check", affidavit = true, prompts = {},
-  threads = { { id = "a", topic = "A thread", disposition = "implemented", prompts = { 1, 2 }, line = 12 },
-              { id = "b", topic = "Another", disposition = "untriaged", prompts = { 3, 3 }, line = 30 } } })
-ok(vim.tbl_contains(L, "  done    A thread  (1-2)") and vim.tbl_contains(L, "  open    Another  (3)"), "threads with their fates")
+  threads = { { id = "a", topic = "A thread", disposition = "implemented", prompts = { 1, 2 }, line = 12, ref = "Me 72faf78" },
+              { id = "b", topic = "Another", disposition = "untriaged", prompts = { 3, 3 }, line = 30, ref = "" },
+              { id = "c", topic = "Queued", disposition = "queued", prompts = { 4, 4 }, line = 40, ref = "ISS-081" } } })
+ok(vim.tbl_contains(L, "  done    A thread  (1-2)") and vim.tbl_contains(L, "  open    Another  (3)")
+  and vim.tbl_contains(L, "  queued  Queued  (4)  → ISS-081"), "threads with their fates, and their issue")
+ok(vim.fn.maparg("i", "n", false, true).buffer == 1 or (function()
+  vim.api.nvim_set_current_win(vim.fn.bufwinid(S.out)); return vim.fn.maparg("i", "n", false, true).buffer == 1 end)(),
+  "i in the chat outline: the thread's issue")
 
 if S.watch then S.watch:stop() end
 vim.fn.delete(dir, "rf")

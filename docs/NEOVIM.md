@@ -90,11 +90,11 @@ The leader key is the space bar: `Space` `u` `o` means press them one after anot
 | Key or command | Does |
 |:--|:--|
 | `Space u o`, `:UscIssues [view]` | the issues' outline beside ISSUES.md, sliced by a view (`docs/agent/views/`) |
-| in the outline: Enter, `x`, `n` | go to the box in ISSUES.md; tick or untick it (saved); a dated note under it (type, `Esc`, `:w`) |
+| in the outline: Enter, `x`, `n`, `c` | go to the box in ISSUES.md; tick or untick it (saved); a dated note under it (type, `Esc`, `:w`); the chats that led to this issue (pick one: it opens where the thread starts) |
 | in the outline: `v`, `g`, `s`, `f`, `e`, `R`, `q` | another view; group by; sort by; filter; edit the view's order; read again; close |
 | `:UscIssue 81` | straight to ISS-081 in ISSUES.md |
 | `Space u n`, `:UscNew [since]` | what changed since yesterday (or a date, `2026-11-28`, or a commit); Enter on an ISS number goes there |
-| `Space u C`, `:UscChat` | the newest chat, its outline beside it, both following the file as it is saved |
+| `Space u C`, `:UscChat` | the newest chat, its outline beside it, both following the file as it is saved; in the outline `i` on a thread opens the issue it went to (`→ ISS-NNN`) |
 | `Space u d`, `:UscDraft` | a new prompt in a draft (spelling on); `:UscSend` sends it to Copilot |
 | `Win+H` (in insert mode) | Windows voice typing: think aloud into a draft |
 | `Space u i` | tag the line (or the selected lines) as an idea, where it was said |

@@ -1,7 +1,7 @@
 -- :UscChat [FILE] (ISS-129, the 20 Nov chat: "MOTHER's chat in Neovim with a live outline"): a chat as a buffer, the
 -- newest in Me/chats/Inbox by default, with its outline beside it, both following the file as it grows (HAL copilot
 -- save rewrites it): the threads from its affidavit with what became of each, then every prompt with its time. <CR>
--- on an outline line goes there in the chat. Tag (:UscIdea) and recall (:UscRecall) work in the chat as anywhere.
+-- on an outline line goes there in the chat; i on a thread opens the issue it is routed to. Tag (:UscIdea) and recall (:UscRecall) work in the chat as anywhere.
 -- The outline is sherlock/chats.py's (`chats.py outline FILE`): nothing is parsed here.
 local M = {}
 
@@ -32,7 +32,9 @@ function M.lines(o)
     add("THREADS", nil)
     for _, t in ipairs(o.threads) do
       local p = t.prompts[1] and (t.prompts[1] == t.prompts[2] and tostring(t.prompts[1]) or (t.prompts[1] .. "-" .. t.prompts[2])) or ""
-      add(("  %-7s %s  (%s)"):format(FATE[t.disposition] or t.disposition, t.topic, p), t.line ~= 0 and t.line or nil)
+      local iss = (t.ref or ""):match("ISS%-%d+")
+      add(("  %-7s %s  (%s)%s"):format(FATE[t.disposition] or t.disposition, t.topic, p, iss and ("  → " .. iss) or ""),
+        t.line ~= 0 and t.line or nil)
     end
   end
   add("", nil)
@@ -112,6 +114,14 @@ function M.open(root, file)
       vim.api.nvim_win_set_cursor(S.win, { math.min(line, vim.api.nvim_buf_line_count(S.buf)), 0 })
       vim.cmd("normal! zt")
     end, { buffer = S.out, desc = "USC: go there in the chat" })
+    -- i: the issue this thread is routed to (ISS-144 job 6), opened above the chat
+    vim.keymap.set("n", "i", function()
+      local id = vim.api.nvim_get_current_line():match("ISS%-%d+")
+      if not id then return vim.notify("USC: this line names no issue") end
+      vim.api.nvim_set_current_win(S.win)
+      vim.cmd("aboveleft split")
+      require("usc.issues").jump(S.root, id)
+    end, { buffer = S.out, desc = "USC: the issue this thread is routed to" })
     vim.cmd("wincmd p")
   end
   watch()

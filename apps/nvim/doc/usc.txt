@@ -30,14 +30,16 @@ COMMANDS                                                        *usc-commands*
                      starts Neovide with it (MOTHER's bridge), so the config must load usc.nvim.
 :UscIssues [view]    The issues as an outline beside ISSUES.md, each with its boxes, sliced by a view
                      (|usc-views|; default `author`, what needs the author). <CR> goes to the box;
-                     x ticks or unticks the box (saved), n adds a dated note under it;
+                     x ticks or unticks the box (saved), n adds a dated note under it, c lists the
+                     chats routed to the issue and opens the one chosen;
                      v another view, g group by, s sort by, f filter, e edit the view, R read again.
 :UscIssue {n}         Straight to issue n (81, ISS-081) in ISSUES.md.
 :UscNew [since]      What changed since yesterday (or a date, a commit, a tag): issues opened and closed,
                      boxes ticked, affidavits changed, chats routed; <CR> on an ISS number goes there.
 :UscChat [file]      A chat as it grows (the newest in Me/chats/Inbox by default), with its outline in a
                      split: the threads from its affidavit with what became of each, then every prompt
-                     with its time; <CR> goes there. Both follow the file as HAL copilot save rewrites it.
+                     with its time; <CR> goes there, i on a thread opens its issue. Both follow the
+                     file as HAL copilot save rewrites it.
 :UscDraft            A new prompt for the coding agent, composed here (|usc-draft|): a dated file in
                      Me/chats/drafts (or $USC_DRAFTS), spelling on in en_GB.
 :UscSend [to]        Send this draft's prompt (the text below its front matter, tags and all) to the
