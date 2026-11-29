@@ -182,7 +182,7 @@ claims:
     lean: null
     check: [{args: [0.408, 0.409, 0.41], template: monotone}]
     values: [{quantity: Synth-QuantumPeakRangeMin, value: 0.408}, {quantity: Synth-QuantumPeakRangeMax, value: 0.41}]
-    disposition: fixed 30 Nov (ISS-130 sprint, db050b07; it read 0.389-0.416 from a table mixing two runs)
+    disposition: fixed 29 Nov (ISS-130 sprint, db050b07; it read 0.389-0.416 from a table mixing two runs)
   - id: Y11
     quote: 'quantum peak 0.408'
     lines: [368, 375]

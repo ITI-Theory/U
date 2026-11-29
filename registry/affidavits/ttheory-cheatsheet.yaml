@@ -188,7 +188,7 @@ claims:
   label: interpretive
   lean: null
   ledger: sherlock/Fishing/Seismic.lean (b_from_moment, mean_field, gap_kills_b); ISS-126
-  disposition: fixed 30 Nov (ISS-130 sprint, db050b07; it read 'derived from universality class')
+  disposition: fixed 29 Nov (ISS-130 sprint, db050b07; it read 'derived from universality class')
 - id: CS16
   quote: Hopfield minimum** for potential games (symmetric couplings)
   lines:
@@ -211,7 +211,7 @@ claims:
   lean: null
   ledger: paper/proofs/MTheoryIsomorphism.lean (trajectory_equationOfMotion); paper/proofs/BRECVEMAVariational.lean (moduli_space_is_G2_homotopy,
     an axiom); ISS-126
-  disposition: fixed 30 Nov (ISS-130 sprint, db050b07; it read 'derived ... Calabi-Yau moduli metric')
+  disposition: fixed 29 Nov (ISS-130 sprint, db050b07; it read 'derived ... Calabi-Yau moduli metric')
 - id: CS18
   quote: high $\beta$ $\Rightarrow$ the same trauma wells hold longer on
   lines:

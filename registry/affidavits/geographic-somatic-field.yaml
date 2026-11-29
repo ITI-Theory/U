@@ -89,7 +89,7 @@ claims:
     lean: null
     check: [{args: [9.5, 8, 1.5], template: diff}]
     values: [{quantity: Geographic-EstuaryScale, value: 9.5}, {quantity: Geographic-ParakeetScale, value: 8}]
-    disposition: fixed 30 Nov (ISS-130 sprint, db050b07; it read 9 and 7, P16's own numbering)
+    disposition: fixed 29 Nov (ISS-130 sprint, db050b07; it read 9 and 7, P16's own numbering)
   - id: G6
     quote: 'f=100$ Hz: $k \approx 1.8$ m$^{-1}$'
     lines: [195, 196]

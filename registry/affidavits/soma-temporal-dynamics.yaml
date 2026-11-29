@@ -240,4 +240,4 @@ claims:
     label: derived-under-assumptions
     lean: null
     ledger: sherlock/Fishing/Kramers.lean (curvatures, arrhenius); ISS-126
-    disposition: fixed 30 Nov (ISS-130 sprint, db050b07; it read the formula without the friction)
+    disposition: fixed 29 Nov (ISS-130 sprint, db050b07; it read the formula without the friction)

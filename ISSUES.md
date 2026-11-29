@@ -7630,7 +7630,7 @@ and their verdicts change: that is the witness.
 - [x] Kramers' friction γ in the formula: cheatsheet 108-109, P10 263. CS12, T11.
       (29 Nov 07:40, Copilot) The cheatsheet done (d13a117: 2πγ/(ω_A ω_B), "overdamped, friction γ"); CS12 re-frozen.
       Left: P10 263, at P10's next version (T11).
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) P10 done: ⟨T⟩ = 2πγ/(ω_A ω_B)
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) P10 done: ⟨T⟩ = 2πγ/(ω_A ω_B)
       e^{ΔV/D}, in the text, the figure's caption and the summary table, with a sentence on why γ is in the
       numerator.
 - [x] WKB: the 2m in the exponent (or m = 1/2 stated), and "probability", not "amplitude": cheatsheet
@@ -7649,7 +7649,7 @@ and their verdicts change: that is the witness.
       (29 Nov 07:40, Copilot) Done in the cheatsheet (d13a117); CS14 re-frozen, its verdict now consistent (`make -C sherlock check`: 562 of 562).
 - [x] Gutenberg-Richter: name the class with β = 2/3 or say b is empirical; N ∝ M^{-b} becomes 10^{-bM}; the
       premise b ∝ Δλ/T reconsidered: cheatsheet 181, 192; kappa-geophysics 21; soma-geophysics 85-131. CS15.
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) b said empirical, the universality
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) b said empirical, the universality
       class a proposed reading (no class with its exponent named): the cheatsheet (two places),
       conclusion-geophysics, kappa-geophysics, soma-geophysics; N ∝ M^{-b} became 10^{-bM}; b ∝ Δλ/T marked a
       conjecture to reconsider (as written it grows without bound as the noise falls, while measured b stays near
@@ -7659,7 +7659,7 @@ and their verdicts change: that is the witness.
 - [x] Calabi-Yau: G₂ (open), and flat in the Lean; ω² = k/m "modelled" (physlib), not "derived": cheatsheet
       148-149, 159; conclusion-formal-mathematics 35; conclusion-physics 15; kappa-physics 37; P21 231, 295,
       359; P22 120, 291. CS17.
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) G₂ moduli of X₇ (open, flat in the
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) G₂ moduli of X₇ (open, flat in the
       Lean) for Calabi-Yau, and ω² = k/m modelled (physlib's oscillator), proposed, not derived: the cheatsheet
       (148-149, 159), conclusion-formal-mathematics, conclusion-physics (two), kappa-physics 37, P21 (three), P22
       (three). kappa-physics 19's Calabi-Yau threefold times a circle is a G₂ space and stays.
@@ -7672,20 +7672,20 @@ and their verdicts change: that is the witness.
       pre-registered or not (desk: the fractions): cheatsheet 15, 20; P21 144, 360; P22 466; the philosophy
       book 208, 899; the physics book 160, 214. CS3; rows COSMO-1, 2, 3.
 - [x] Gravity's k is the cosmic mode (σ ≥ 18): wherever k(σ) is given per scale (cheatsheet 158-160). Row GRAV-2.
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) The cheatsheet's 20-scale map says
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) The cheatsheet's 20-scale map says
       it: gravity's k is the cosmic one (σ ≥ 18, k ≈ H₀/c); a local k would be a graviton mass the waves exclude
       (Fishing.Graviton).
 - [ ] The scale range: cheatsheet 7 (10²⁶ m, 61 orders), the Lean (10²⁵ m, 60), P21 (19 steps, 60.93
       decades); and in the Lean `scaleNames` against `characteristicLength` (they agree only at levels 0
       and 1) and the stale "Eleven orders of magnitude" header (dev, UniversalSomaticField.lean). CS2;
       `Fishing.Scales`.
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) The documents agree: 10⁻³⁵ to 10²⁶
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) The documents agree: 10⁻³⁵ to 10²⁶
       m, 61 decades (P21's 60.93 is the same span). The Lean's header now says sixty-one orders (was eleven) and
       characteristicLength's docstring says what it computes (10^{3n-35}: 10²⁵ at 20) and that scaleNames agrees
       with it only at 0 and 1. Left: one dial for both, the box below on the dial (the author's).
 - [ ] P15's title (the OS axioms "for the interacting" field) against its content (two conjectures), at
       its next version. I7.
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) Not changed (titles are the
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) Not changed (titles are the
       author's). desk: Copilot proposes "Towards the Osterwalder–Schrader Axioms for the Interacting Universal
       Somatic Field: A Proof Programme under Hopfield Coupling" (Dist/PAPERS.yaml and its mirrors with it). The
       content now says what is reduced and what is open (the P15 box below).
@@ -7711,14 +7711,14 @@ and their verdicts change: that is the witness.
       Correction (27 Nov, later): Sherlock knew it already: bld/sherlock/values.md has `USF-ScaleLevelCount` DIFFER
       across six documents (20 against 21: P10, P11, P19, P20, P21) since October; it reached no issue because the
       values report was read by nothing. Now `usc.py check` warns on every DIFFER (ISS-139).
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) P11 now says 21 levels (0 to 20)
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) P11 now says 21 levels (0 to 20)
       and 20 steps everywhere: the remark (also its arithmetic: 61/3 ≈ 20 steps, 21 positions), section 4's
       opening, "One equation. Twenty-one scales." The other documents' counts: the next box.
 - [x] (27 Nov, found by the values check across documents) The dark-matter fraction's distance from Planck: the course
       (ch. 14) says "about one standard deviation", dividing the gap 0.0082 by the matter fraction's uncertainty 0.0073
       (1.1); P3's new section and the method's row (COID-COSMO-1) say 1.4, with the dark-matter fraction's own. Both
       read "consistent with chance"; one number, with its uncertainty named, in both (`Cosmo-DarkMatter-Sigma`).
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) One number: 1.1σ, the gap 0.0082
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) One number: 1.1σ, the gap 0.0082
       over 0.0073, the matter fraction's uncertainty, borrowed because Planck quotes none for Ω_c alone (the
       course said so already; P3 now says it). The 1.4 came from an unsourced 0.0057 in sherlock/impact.py: now
       0.0073 with the reason; Fishing.Cosmology's text 1.1σ.
@@ -7732,7 +7732,7 @@ and their verdicts change: that is the witness.
 - [ ] The documents that count levels name their model: the course (ch. 1, 4: the Atlas's 31), the papers ("twenty"
       = the catalogue's named 01 to 20, "twenty-one" = sigma 0 to 20 with the foam; the USF-ScaleLevelCount DIFFER),
       the books. Papers at their next version only.
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) P11 done (21 = σ 0 to 20, 20
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) P11 done (21 = σ 0 to 20, 20
       steps). Left, with titles in the way: P20's title says "Twenty Scale Levels", P19, P21, the thesis preamble,
       P16 ("twenty scales") and the cheatsheet's "20-Scale Map" count 20. desk: Copilot's guess: "20 steps, 21
       levels" in each, P20's title the author's.
@@ -7746,7 +7746,7 @@ and their verdicts change: that is the witness.
       unless they are different runs, which P2 should then say. P4 also names four modes (Fear, Calm, Awe, Grief)
       where P2 has eight (Safety, Fear, Curiosity, Awe, Grief, Language, Preverbal, Shame). The papers at their
       next versions; then the chapters' tables follow the corrected text and the claims' states change.
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) From the run's own CSVs and code:
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) From the run's own CSVs and code:
       the B8/B10/B12 sweep and its bootstrap scale the anneal with the barrier (Γ = |W|/2; 300, 400, 500 steps):
       0.410, 0.408, 0.409, the same in both; the noise-equivalence curve anneals every barrier the same way (Γ =
       5, 400 steps): 0.416 at -8, 0.398 at -12. Two runs, and P2 now says so. P4 follows P2: T = 0.02, eight modes
@@ -7755,7 +7755,7 @@ and their verdicts change: that is the witness.
 - [ ] (28 Nov, ISS-141) LimbicTunnel.lean's axiom quant_exp_1 states `0 < wkbAmplitude W`, which the same file
       proves; its comment says the axiom carries the empirical rate, which it does not. Retire it, or give it the
       run's content (P2.Record has the numbers).
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) Not done: Moriarty's planted
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) Not done: Moriarty's planted
       "axiom called proved" lives on it since 28 Nov (philosophy row 27). desk: retire it and move the plant, or
       give it P2.Record's content; Copilot's guess: give it the content, keep the plant elsewhere.
 - [ ] (28 Nov, met while modelling P4 and P5, ISS-141) Two papers cite the programme's own papers under old
@@ -7765,7 +7765,7 @@ and their verdicts change: that is the witness.
       domains, `TTheory.Method`) and P5's Bridge 3 ("the observer's soma-field ... modified by contact with
       another's", registry/papers.yaml's P3 title "A Formal Model of Therapeutic Attunement"). For the author: one
       sense per word, or name the second (attunement); titles from Dist/PAPERS.yaml at the next versions.
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) Titles done: P2 and P1 as
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) Titles done: P2 and P1 as
       Dist/PAPERS.yaml has them, in P4 (table, text, data table, references), P5's references, P1 (two places),
       the bibliography's johnson2026c and the philosophy book's row. Left: co-identification's second sense (P5's
       Bridge 3), the author's word.
@@ -7784,7 +7784,7 @@ and their verdicts change: that is the witness.
       projection, "the score drives the viewer"), but the model equation ė_V = -∇H_V + κ_r λ S(t) + η_V puts it on the
       screen's effect on the viewer, so at κ_r = 0 the screen does not reach the viewer: one of the two should change
       (two coupling constants, one per direction, would say both).
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) The table is the score: threshold
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) The table is the score: threshold
       1 at Safety ≤ 2, Fear ≥ 7 (its peak, t = 0.5); threshold 2 at Language ≤ 1 (its floor), Pre-verbal ≥ 9, t ≈
       0.74 in the note too; and one coupling per direction: λ the screen on the viewer (always), κ_r the viewer on
       the score, S(t) = R((1-κ_r) e* + κ_r e_V), so at κ_r = 0 the score alone is rendered and still reaches the
@@ -7793,14 +7793,14 @@ and their verdicts change: that is the witness.
       antisymmetric component of W". The antisymmetric part does no work (proved: eᵀAe = 0), so the state circles
       rather than descends; but on its own (linear) it gives neutral circles, not an isolated limit cycle, which needs
       nonlinear terms. Say "circling" or "rotational flow", or name the nonlinearity that makes it a limit cycle.
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) P7 says circling (a rotational
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) P7 says circling (a rotational
       flow; the antisymmetric part does no work), and that an isolated limit cycle needs the nonlinear terms (the
       saturation of each mode); "a dynamical consequence" for "topological". P7.antisymmetric is the witness.
 - [x] (28 Nov, found by the Lean model, TTheory/P9.lean: P9.pilot-occupancy refuted) The music paper's pilot: "duration
       114.88 s ... nearest-attractor occupancy: regulated_calm 5594 samples, grief 45 samples" at 50 Hz: 5639 samples
       of 5744, so 105 (2.1 s) are not accounted for. Either a third state, or samples excluded (the exclusion policy
       allows dropouts), which the pilot should then say. (Its 7.31 transitions/min checks: 14 in 114.88 s.)
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) P9 says it: 5639 of the 5744
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) P9 says it: 5639 of the 5744
       samples are counted, 105 (2.1 s) in neither; excluded under the policy or a third state, the session log to
       say which (it is not on this machine); the next pilot reports every sample.
 - [x] (28 Nov, found by the Lean model, TTheory/P11.lean: two refuted claims) The zoomable field (P11): (1) eq. (1)
@@ -7844,13 +7844,13 @@ and their verdicts change: that is the witness.
 - [x] (28 Nov, TTheory/P12.lean) P12 states the tunnelling gate as T = exp(-W) and cites QuantumSim.lean, whose
       wkbGate turns by wkbAmplitude W = exp(-8 sqrt(2W)/3) (its docstring says about exp(-W/2)): three gates.
       At W = 8: exp(-8) against exp(-32/3). One formula, in the paper, the docstring and the code.
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) One formula, the WKB probability
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) One formula, the WKB probability
       through LimbicTunnel's double well, T = exp(-8√(2W)/3): P12's table and text (at W = 8, e^{-32/3}) and
       QuantumSim's docstring (was ≈ exp(-W/2)).
 - [x] (28 Nov, TTheory/P12.lean) UniversalSomaticField.lean has `axiom sft_iso_modal_hott : True and
       `axiom sft_grounds_hoffman : True: vacuous, they assert nothing; the names suggest results that are not
       there. State them, or mark them as placeholders where they are cited.
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) Marked placeholders where cited
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) Marked placeholders where cited
       (P20's formal-verification list) and in their docstrings; docs/AXIOMS.md already says "asserts only True".
 - [x] (28 Nov, found by the Lean model, TTheory/P13.lean: refuted) The missing limbic layer (P13), Corollary
       (Classical Limit): "as beta -> infinity, the 2020 update converges pointwise to the 1982 sign update" and
@@ -7861,7 +7861,7 @@ and their verdicts change: that is the witness.
       is even and stores both; the 2020 one does not. "argmax z = sign(z)" mixes an index with a vector. Say
       "limit: nearest-pattern retrieval, which the 1982 network also reaches from inside a basin", and the same
       in the Discussion ("provably identical to the 1982 network") and P11, which repeats it.
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) The corollary is nearest-pattern
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) The corollary is nearest-pattern
       retrieval, with the mirror-image counterexample and "argmax picks an index"; the Discussion and P11 (the
       abstract, 7.2, the falsifier) say the same; LimbicHopfield's header too. TTheory.P13.cold_limit is cited as
       the proof.
@@ -7869,7 +7869,7 @@ and their verdicts change: that is the witness.
       for each step: strict, so false at every fixed point (one pattern 1, state 1). Ramsauer et al. prove <=.
       P13 also asks for Phi_min ~ sigma^-1 (T_WKB - T0) with T_WKB defined nowhere, and cites wkbAmplitude_pos
       (Theta(W) > 0) for an escape probability bounded below by Theta(W), which it does not give.
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) P13 and LimbicHopfield's list say
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) P13 and LimbicHopfield's list say
       ≤ (Ramsauer et al.; strict fails at fixed points); T_WKB defined (thermal escape e^{-W/T} as likely as Θ(W):
       3W/(8√(2W)) ≈ 0.92 at W = 12, a definition for the estimate); the escape is "of the order of" Θ(W), positive
       by wkbProbability_pos, the bound not proved.
@@ -7883,7 +7883,7 @@ and their verdicts change: that is the witness.
       field but unproved (P14.rate, open). Say "clustering" for OS4, and cite decayBound for the decay.
       (3) OSforGFF's propagator is 1/((2pi)^2|xi|^2 + m^2) (momentum as frequency): "the formal covariance
       kernels coincide" at p = 2pi xi; say so in 4.1.
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) (1) 5.2 cites the kernel the Lean
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) (1) 5.2 cites the kernel the Lean
       proves, θ(τ)e^{-k v_s τ}, with its figure; the oscillating form causal by θ, its theorem not in the Lean.
       (2) OS4 is clustering, no rate, in the list, the table and 5.3; decayBound's rate k/2 cited, e^{-k|x|} true
       but not proved here; the Wick-rotation remark on the memory kernel; USF_OSAxioms' docstrings. (3) the
@@ -7902,7 +7902,7 @@ and their verdicts change: that is the witness.
       takes the dimension first; k_eff's positivity must be an instance); TTheory/P15.lean proves it.
       (4) dmu_kappa ~ e^{-kappa V} dmu_0 for the quadratic V is not a density in infinite volume (Gaussian
       measures of different mass are mutually singular); define mu_kappa as the GFF at k_eff instead.
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) P15: V is quadratic in any number
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) P15: V is quadratic in any number
       of components, so the multi-component theory is Gaussian mode by mode (abstract, section 1, 2.2, 5); above
       κ_c no attractor without a quartic term (section 4 and its table, no_attractor); 2.2's density defined in
       finite volume, in infinite volume μ_κ the GFF at k_eff; section 3's Lean as it compiles
@@ -7918,7 +7918,7 @@ and their verdicts change: that is the witness.
       (10^0-10^1), the 3 km lake at Scale 10 (10^5). (3) Eq. (1) with P11's sign (the plotted Re G gives -delta).
       (4) The conclusion's "seismic counterpart records a ten-million-year wave" against section 3's "This is
       not a literal seismic wave".
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) (1) the corridor: modes travel
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) (1) the corridor: modes travel
       below 2a/n, longer patterns (over ~60 km) are cut off. (2) the scales as P11's catalogue: swarms 8, organism
       7, the corridor between 9 and 10 (10^{4.5} m), the formation 10² m, the lake geological in kind though
       10^{3.5} m long; abstract and discussion Scales 8-10. (3) the sign was done in the sign pass. (4) the
@@ -7928,7 +7928,7 @@ and their verdicts change: that is the witness.
       b = 1 give H(e) = -e. Negative definite W bounds it (H >= -|b|^2/(2 lambda) mode by mode), or b in the
       range of W. Also "W symmetric ensures the gradient is well-defined": the gradient always exists; symmetry
       makes -grad H equal We + b. The Lyapunov step itself is proved for any number of modes.
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) Negative definite bounds H (mode
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) Negative definite bounds H (mode
       by mode -|b|²/(2λ_min)); semi-definite does not with the linear term (W = 0, b = 1); symmetry makes -∇H = We
       + b, the gradient always exists. Model: P17.bounded-repaired (bounded_definite).
 - [x] (28 Nov, found by the Lean model, TTheory/P19.lean: refuted) The swarm propagator (P19): (1) "G in R^{NxN}
@@ -7940,7 +7940,7 @@ and their verdicts change: that is the witness.
       (biological): Neural EMF (CEMI)"; the dial it cites (ScaleUniverse, EffectSpec.stepIndex) has BrainCEMI at
       7, and "from MTheoryIsomorphism.lean" should be ScaleUniverse.lean. (4) "For any N, K with K > N: N^2 < NK"
       needs N > 0, as the Lean has it.
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) (1) a regularised real kernel, the
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) (1) a regularised real kernel, the
       figures' e^{-d} (G_ii = 1), text and caption; (2) one-step consensus forces 11ᵀ/N
       (consensus_forces_average): said, with what the geometry is for; (3) the dial is ScaleUniverse.lean's
       ScaleStep, the brain at 7; (4) 0 < N < K.
@@ -7961,7 +7961,7 @@ and their verdicts change: that is the witness.
       equation (refuted: FieldEquation's G can be 0). Put the equation in the structure (as greens_fn_is_SHO's
       conclusions), or say these are type-inhabitation facts. (4) universe_is_11D_organism ("conscious by
       definition") is ⟨11, rfl⟩ of a structure holding only dim = 11.
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) (1) P20 says the 3D G satisfies
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) (1) P20 says the 3D G satisfies
       the radial equation and only u = rG oscillates, and switches to the 1D sin(k|x|)/(2k) explicitly. (3) and
       (4) said in the formal-verification list (type-inhabitation facts; ⟨11, rfl⟩), the table no longer lists
       them as key results; the SwarmPropagator row says no axiom (stale since 28 Nov). Left: (2)
@@ -7975,7 +7975,7 @@ and their verdicts change: that is the witness.
       = 2.5e-4, about 3.7 sigma. To check (not Lean-verified: no Gaussian tail in the model yet). (4) "the
       content of the open axiom calabi_yau_rg_coefficients": its statement (a rigid attractor and scale factors
       above 1) says nothing about a 7% correction.
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) (1) 7.1% and 6.6σ together, a
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) (1) 7.1% and 6.6σ together, a
       miss, in the text and the Ω_Λ(t) note; (2) 7.28e-27; (3) the DESI row: two-sided p ≈ 4×10⁻⁵, about 1 in
       24,000 (erfc, checked numerically; 1:4029 is 3.66σ); (4) calabi_yau_rg_coefficients said not to carry the
       correction (two places). Model: P21.hubble-wavenumber-repaired, P21.consistency-repaired (published_misses).
@@ -7989,7 +7989,7 @@ and their verdicts change: that is the witness.
       never applies to the model's matrix. (4) delta_W_dof's docstring, "dW has 7 independent degrees of
       freedom": traceless symmetric 8x8 matrices have 35; the paper's "seven independent eigenvalue
       directions" is the right statement.
-      (29 Nov 23:xx-30 Nov, Copilot, sprint; papers at this release's versions) (1) 3.878 (text and figure); (2)
+      (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) (1) 3.878 (text and figure); (2)
       self-couplings stay at 6/5, couplings between mechanisms relax to 0, the ideal equally self-coupled and
       mutually uncoupled (abstract, section 3, the trajectory); (3) the formal-status row says the homotopy
       axiom's hypotheses fail for W₈; (4) the docstring was fixed 28 Nov, the paper's seven directions are right.
@@ -8378,7 +8378,13 @@ cites the prompts it comes from, so Sherlock can write its affidavit against the
       written the same evening: every period has its story, 41 citations, all checked. The citation is a span, `[text]{.chat ref="STAMP" p="N-M"}`, rendered by chronicle.lua
       and checked by `usc.py check` (the chat must exist, the prompts must be in it; a negative test passes):
       the first tag the books defined for USC (the circle, ISS-126).
-- [ ] Triage feeds it: 216 of the 285 threads are not yet triaged; each routed thread changes its line.
+- [x] Triage feeds it: 216 of the 285 threads are not yet triaged; each routed thread changes its line.
+      (29 Nov 23:1x, Copilot) Every thread triaged: 481 in all the affidavits (247 implemented, 149 queued, 78
+      discarded, 7 parked; the drill-down of 29 Nov, `usc.py gaps`); the chronicle now has 360 threads (34
+      personal counted, not listed). The long June chat, read in full to its end (its prompts 722-1114 are 18-25
+      August), gave the Summer chapter a paragraph: the first release candidates, the Soma Field Operator, the
+      names [T]-Theory, USF and USM (21 August), the zoom's paths, t-theory.org, the books without Python; seven
+      citations, `usc.py check` 0 errors, privacy 0 leaks.
 - [ ] AUTHOR (desk): the title. Copilot's opinion, 27 Nov: "[T]-Theory: The Evolution" (the spine carries
       [T]-Theory, so the title can be the one word, as "Law" is), subtitle "How it came about: Phase Dot,
       condensed" (keeps the link to Phase Dot; "compressed" reads like a zip file). "Explore" fits the VS Code

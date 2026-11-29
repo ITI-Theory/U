@@ -126,7 +126,7 @@ claims:
     ledger: TTheory/P15.lean (below_critical, kEff)
     values:
       - {quantity: InteractingQFT-ProposedLeanDeclarationCount, value: 2}
-    disposition: fixed 30 Nov (ISS-130 sprint, db050b07; it read 'not yet present in the proof surface')
+    disposition: fixed 29 Nov (ISS-130 sprint, db050b07; it read 'not yet present in the proof surface')
 
 # TYPING CANDIDATES (not registered as findings here):
 # - "Hopfield coupling" / "weight matrix": lookup.py has no Hopfield constant; likely map the coupling relation to Coupling-Configuration only with care, since OpenCyc's hits are physical connections, not neural-network weights.

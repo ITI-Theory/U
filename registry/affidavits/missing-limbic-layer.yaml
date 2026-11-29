@@ -199,4 +199,4 @@ claims:
     label: kernel-verified
     lean: null
     ledger: make -C sherlock ledger (bld/sherlock/ledger.md)
-    disposition: reworded 30 Nov (ISS-130 sprint, db050b07); the names stay undeclared until the file proves them
+    disposition: reworded 29 Nov (ISS-130 sprint, db050b07); the names stay undeclared until the file proves them

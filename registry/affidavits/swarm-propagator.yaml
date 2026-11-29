@@ -24,7 +24,7 @@ claims:
     label: kernel-verified
     lean: null
     ledger: make -C sherlock ledger (bld/sherlock/ledger.md)
-    disposition: fixed 12 Oct (0cd00a1; it read Rat.div_lt_div_right), re-frozen 30 Nov
+    disposition: fixed 12 Oct (0cd00a1; it read Rat.div_lt_div_right), re-frozen 29 Nov
   - id: S2
     quote: K = O(N) in the
     lines: [37, 38, 87, 88, 90]
@@ -144,7 +144,7 @@ claims:
     lean: null
     check: [{args: [21, 21], template: eq}]
     values: [{quantity: USF-ScaleLevelCount, value: 21}]
-    disposition: fixed 30 Nov (ISS-130 sprint, db050b07; it read a 20-level dial from MTheoryIsomorphism.lean)
+    disposition: fixed 29 Nov (ISS-130 sprint, db050b07; it read a 20-level dial from MTheoryIsomorphism.lean)
   - id: S9
     quote: '**50×**'
     lines: [182, 183, 184, 185]

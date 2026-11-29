@@ -107,6 +107,19 @@ And the working method found its form: [range tags in the Markdown, stripped by 
 ref="20260807_120707" p="1-15"}, and [thoughts as code, the chats compiled like source]{.chat
 ref="20260811_182331" p="15-18"}, the seed of everything the last chapter describes.
 
+The longest conversation, begun in June, ran on through late August and carried the first release
+candidates: [the papers' omnibus in acceptance testing, its contents doubled and its references thin]{.chat
+ref="20260612_184004" p="722-747"}, then [Lulu's 800-page cap, the volumes at 10 pt and their cover
+wraps]{.chat ref="20260612_184004" p="752-777"}. Out of it came the instrument's first face, [the Soma Field
+Operator: a human wireframe with its nervous system and its field, 4D, 8D and 11D to click]{.chat
+ref="20260612_184004" p="782-823"}, and on 21 August the names that stuck, recalled from [the first idea of
+eight or nine years before, music with a knob for each emotion, and named [T]-Theory, USF and USM]{.chat
+ref="20260612_184004" p="848-856"}. The zoom learned [paths as well as levels, each level with its own
+equations]{.chat ref="20260612_184004" p="857-899"}, and the field [its first moving picture, spikes over a
+threshold flashing into matter]{.chat ref="20260612_184004" p="900-913"}. Two days later [t-theory.org was
+bought and went live on GitHub Pages]{.chat ref="20260612_184004" p="936-948"}, and [the books were rebuilt
+without Python, as Markdown, Lua macros and Make]{.chat ref="20260612_184004" p="980-1062"}.
+
 ::: {.chronicle from="202606" to="202608"}
 :::
 

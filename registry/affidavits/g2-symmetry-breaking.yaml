@@ -25,7 +25,7 @@ claims:
     values:
       - {quantity: G2Sym-W8FrobeniusNormStated, value: 3.877}
       - {quantity: G2Sym-W8FrobeniusNormComputed, value: 3.878143886}
-    disposition: fixed 30 Nov (ISS-130 sprint, db050b07; it read 3.877)
+    disposition: fixed 29 Nov (ISS-130 sprint, db050b07; it read 3.877)
   - id: G2
     levels: [whole-brain-cemi]
     quote: '= 0.484 \quad (48.4\%\text{ symmetry broken})'

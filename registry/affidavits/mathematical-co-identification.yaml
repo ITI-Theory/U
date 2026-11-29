@@ -310,4 +310,4 @@ claims:
     label: sourced
     lean: null
     values: [{quantity: Cosmo-DarkMatter-Sigma, value: 1.1}]
-    disposition: fixed 30 Nov (ISS-130 sprint, db050b07; it read 1.4 sigma, from an unsourced 0.0057)
+    disposition: fixed 29 Nov (ISS-130 sprint, db050b07; it read 1.4 sigma, from an unsourced 0.0057)
