@@ -1,0 +1,64 @@
+# Sherlock affidavit: [T]-Theory: A Course, Frequencies (ISS-139: the course's worked answers, kernel-checked).
+id: ttheory-course-ch03
+document: COURSE
+title: '[T]-Theory: A Course, Frequencies'
+source:
+  file: Part2/book/field-atlas-textbook/chapters/03-frequencies.md
+  commit: d297d0d
+  sha256: a6dbdab68afe0f83e5645d4b47f8616d65e5c58689090da57db9c7951f4d6646
+lean: []
+microtheories: {}
+claims:
+- id: F1
+  quote: $329.6/261.6 = 1.260$ and $392.0/261.6 = 1.498$. These are close to $5/4 = 1.25$ and $3/2 = 1.5$.
+  lines:
+  - 72
+  kind: internal-arithmetic
+  finding: 'The course (ISS-139): 329.6/261.6 = 1.25994 and 392.0/261.6 = 1.49847, to three decimals; the just ratios 5/4
+    and 3/2'
+  verdict: confirmed
+  label: kernel-verified
+  lean: null
+  check:
+  - template: rel-between
+    args:
+    - 1.26
+    - 3296/2616
+    - 0
+    - 1/1000
+  - template: rel-between
+    args:
+    - 1.498
+    - 3920/2616
+    - 0
+    - 1/1000
+  - template: eq
+    args:
+    - 1.25
+    - 5/4
+  - template: eq
+    args:
+    - 1.5
+    - 3/2
+  disposition: none
+- id: F2
+  quote: In power they are $1/9$ and $1/25$, that is $11\,\%$ and $4\,\%$.
+  lines:
+  - 40
+  kind: internal-arithmetic
+  finding: 'The course (ISS-139): 1/9 = 11.1 per cent, 1/25 = 4 per cent'
+  verdict: confirmed
+  label: kernel-verified
+  lean: null
+  check:
+  - template: rel-between
+    args:
+    - 0.11
+    - 1/9
+    - 0
+    - 1/50
+  - template: eq
+    args:
+    - 0.04
+    - 1/25
+  disposition: none
