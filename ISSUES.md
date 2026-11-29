@@ -4231,6 +4231,12 @@ other work.
 - [ ] desk: (29 Nov 21:5x, Copilot) The chats' threads now point at an issue that holds them: the boxes that say
       "queued here from the chats" (`HAL usc issues overnight`). Each: do it there, or route it (implemented,
       parked, discarded). Copilot's guess: read them as they come up in each issue's own work, not in one sitting.
+- [ ] desk: (29 Nov 23:4x, Copilot) ISS-135's nine ideas written in on 29 Nov from `usc.py gaps` (the other 16 have their
+      guesses in the loose-ends box above). Copilot's guess for each, a word to accept or change: mtheory-counterpoint
+      -> ISS-134 (a Background entry beside BRECVEMA); type-cruising -> park; executive-paralysis -> ISS-105 (beside
+      fight, flight and freeze in the poke table); sen-thesis -> park (an audience, after the release);
+      intelligence-levels and mirrored-intelligence -> ISS-127 (USM's mirrored dimensions); compare-mode -> ISS-134
+      (asking one's own AI); vocative-oo -> park; repl-modelling -> ISS-141 (the sherlock binary).
 
 ## ISS-082: The voices: the author's own, and a licence-clean public one — PARKED
 {{Tags area.app, area.instrument}}
@@ -6788,6 +6794,8 @@ Monday it's symphonic orchestration". The rule, kept in docs/agent/CURRENT.md an
 - [ ] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
       or to route elsewhere (implemented, parked, discarded):
       20260516_230924 twisters: The Midi Fighter Twisters in BOME.
+      (29 Nov 23:4x) twisters routed implemented: registry/audio/console.yaml (two Twisters on screen); the BOME
+      session was hardware debugging.
       20260813_010131 music-mini-pc: A music-only mini PC (Live, Traktor, Pro Tools, Cubase, Phase Plant, Serum) on
         battery; a 10-inch screen; the projector for programming.
       20260927_152827 motu-live: Routing the MOTU 8A in Live; a volume limit for the active monitors; cue out to the
@@ -8463,6 +8471,7 @@ the chats are full of, and what a course reader lacks.
         clubs, rock and roll, instantons, 140 BPM, THC).
       20261127_033130 chats-to-course: Another AI's reading of the chats, from chaos to order: the course's
         background.
+      (29 Nov 23:4x) chats-to-course routed implemented: it is this book (books/T-Theory/background).
 
 ## ISS-135: Ideas from the chats waiting for a home (the loose ends no issue covered) — OPEN
 {{Tags area.sherlock}}
