@@ -9424,13 +9424,17 @@ Done when the author finds each of these easy, one key each, tested by using it 
       (29 Nov 19:1x, built, to try) `Space u n` / `:UscNew [since]` (a date, a commit): Enter on an ISS number goes
       there. `usc.py new` takes dates now, and reads each commit in one git process (53 s to 5 s).
 - [ ] 6. Move between a chat and its issue.
+      (29 Nov 20:3x, built, to try) In the outline `c` on an issue: the chats routed to it (pick one, it opens where the
+      thread starts; `usc.py chats-of ISS-NNN`); in `:UscChat`'s outline each thread shows `→ ISS-NNN`, and `i` opens it.
 
 Findings, as the author meets them:
 
-- [ ] (29 Nov 18:1x) The README's "Working on this repo" tells a developer or an AI how to start a session; nothing
+- [x] (29 Nov 18:1x) The README's "Working on this repo" tells a developer or an AI how to start a session; nothing
       tells a user how to start the three products (USC in Neovim: `usc-vim`, then `:UscIssues`; USM: the app; USF:
       the books), where to run them (Git Bash; no Live Server; no Google login), or the Gemini / AI Mode side of the
       chats beside Copilot's (`HAL copilot start`).
+      (29 Nov 20:3x) U's README: "Using it", a table of the three products and how each starts (USF, USM, USC in
+      Neovim and VS Code, the sandbox, the chats incl. Gemini and AI Mode's takeout), each with its guide.
 - [x] (29 Nov 18:1x, the author: "where is usc-vim documented? its in U.Dot/bin ... how would i have found it?") You
       would not have: it was in no README and not in `HAL help`, and U.Dot/bin is not on the PATH. Fixed (U.Dot 77d6dd8):
       `HAL usc` (usc-vim in U), `HAL usc issues [VIEW]` (straight to the outline, `author` by default), `HAL usc chat`,
@@ -9459,3 +9463,20 @@ Findings, as the author meets them:
 - [x] (29 Nov 19:2x, Copilot) A second view, `uat` (docs/agent/views/uat.md): the 15 open boxes that name the UAT, in
       the run's order (before: the machine's checks; the run, `HAL uat`; hardware and the studio tried in it; after).
       The filter gained `word:` (a whole word: `text:uat` also matched "equation").
+- [x] (29 Nov 19:2x, the author: "barebones was just to start there, and add stuff i need as and when ... more like
+      Arch ... not the plan to stay barebones"; and "need a tree browser for files, issues, outlines ... a markdown
+      pretty viewer ... a pdf view, lean") The first plugins, by Neovim 0.12's own manager (vim.pack), pinned in
+      U.Dot/nvim-usc/nvim-pack-lock.json: mini.nvim (files: the tree, Space e; pick: Space f files, Space / text,
+      Space h this file's headings, Space b open files; clue: the keys that can follow, after Space, g, z, [, ], Ctrl+w),
+      render-markdown.nvim (Space m), lean.nvim and plenary (Space i, the infoview). Built in: gO (the outline), gx (a
+      PDF or a page in its own program). `:UscPreview` (Space p): Markdown in the browser by pandoc. usc-vim has its own
+      config and data (NVIM_APPNAME=nvim-usc). ripgrep installed (winget) for the text search. On the way: three stray
+      `---` lines in ISSUES.md were read by pandoc as YAML, so `make issues` had been failing: blanked.
+- [x] (29 Nov 19:4x, the author's first Lua error) Space e in the outline passed its buffer name as a file path:
+      the tree now starts at the file when it is one on disk, else at the working folder. (19:5x) "pending file system
+      actions ... close without synchronization?": the tree's list had been edited; `y` throws the edit away. Deletes in
+      the tree now go to a trash folder; both in docs/NEOVIM.md's "Learned on the way".
+- [x] (29 Nov 19:5x, the author: "whats the easiest way to fire a sandbox ... docker is too much ... lets add sandbox
+      to HAL") `HAL usc sandbox [reset|remove]`: a throwaway copy of U (a git worktree, U-sandbox; 5 s, 53 MB), opened
+      in usc-vim, whose bottom line says SANDBOX.
+
