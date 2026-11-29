@@ -204,7 +204,7 @@ run at a time, so run the targets one after another.
 | `python usc.py board [STAMP] [--issues]`, `board --apply` | the thoughts as a Kanban board (Me/chats/board.md); `--issues` adds the issues by status; moved cards become routes |
 | `python usc.py cite [FILE ...]` (`make -C sherlock cite`) | a document's claims against the model, at their lines: contradicted and unbacked are errors (`bld/sherlock/cite.txt`, in the editors) |
 | `python usc.py graph [USF\|USM\|USC]` | the links model drawn, one product at a time (`bld/sherlock/thoughts-*.dot`) |
-| `python usc.py app` | USC's state for the Engine Room, counts only (`public/model/usc.json`; run by `make usm-data`) |
+| `python usc.py app` | USC's state for the Engine Room, counts only (`public/model/usc.json`; run by `make -C sherlock usm-data`) |
 | `python usc.py how` (`make -C sherlock how`) | how USC works, as Lean: `sherlock/UscHow.lean`'s steps, their order and targets proved against the Makefile |
 | `python chats.py outline FILE` | one chat's prompts and its threads' fates as JSON (`:UscChat`'s outline) |
 | `make -C sherlock chat-pages` | the chats as a reference: a page per chat, its threads and their fates (`bld/usc/chats/`) |
