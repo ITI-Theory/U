@@ -31,7 +31,7 @@ MODEL = U / "bld" / "usc" / "model.json"
 FINDINGS = [("USC", U / "bld" / "sherlock" / "usc.txt"), ("Sherlock", U / "bld" / "sherlock" / "ledger.txt"),
             ("Layer", U / "bld" / "sherlock" / "layer.txt"), ("Equations", U / "bld" / "sherlock" / "equations-match.txt"),
             ("AI use", U / "bld" / "sherlock" / "ai-use.txt"), ("USM links", U / "bld" / "sherlock" / "usm-links.txt"),
-            ("Cite", U / "bld" / "sherlock" / "cite.txt")]
+            ("Cite", U / "bld" / "sherlock" / "cite.txt"), ("Gaps", U / "bld" / "sherlock" / "gaps.txt")]
 RECALL_STOP = {"think", "thought", "about", "the", "that", "this", "with", "already", "ever", "say", "said", "talk",
                "talked", "mention", "mentioned", "have", "something", "anything", "once", "before", "and", "for", "was"}
 FINDING = re.compile(r"^(.+?):(\d+)(?::(\d+))?:\s*(error|warning|note|info):\s*(.*)$")

@@ -20,6 +20,7 @@
     python sherlock/usc.py cite [FILE ...]   # a document's claims against the model, at their lines -> bld/sherlock/cite.txt
     python sherlock/usc.py app               # USC's state for the Engine Room (counts only) -> apps/.../public/model/usc.json
     python sherlock/usc.py how               # sherlock/Makefile's targets as Lean, for UscHow's account (-> bld/sherlock/lean/UscTargets.lean)
+    python sherlock/usc.py gaps              # what the issues and chats leave unaddressed (gaps.py) -> bld/sherlock/gaps.txt
     python sherlock/usc.py chats-of ISS-NNN   # the chat threads routed to an issue, with their chat file and line (JSON)
     python sherlock/usc.py view [NAME] [--group G] [--sort S] [--filter T]  # the issues sliced for a task (docs/agent/views; issue_views.py)
     python sherlock/usc.py git               # every repo: LF everywhere (index and working copy), .gitattributes, strays
@@ -1074,6 +1075,9 @@ def main() -> int:
         return build_run(sys.argv[2:])
     if len(sys.argv) >= 2 and sys.argv[1] == "builds":
         return builds()
+    if len(sys.argv) >= 2 and sys.argv[1] == "gaps":
+        import gaps
+        return gaps.main()
     if len(sys.argv) >= 3 and sys.argv[1] == "chats-of":
         return chats_of(sys.argv[2])
     if len(sys.argv) >= 2 and sys.argv[1] == "view":
