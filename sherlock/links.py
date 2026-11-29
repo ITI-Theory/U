@@ -3,7 +3,8 @@
   python sherlock/links.py      bld/sherlock/lean/Links.lean (private: the chats' edges)
 
 Nodes: the papers (Dist/PAPERS.yaml), U's issues (ISSUES.md), the chats (Me/chats/Inbox and Phase Dot's, Me/chats/phase-dot), the method's rows
-(sherlock/Fishing, backtests), and (ISS-139) the Make targets with the product each serves and the front-door documents. Edges are only what the sources say: an issue that names a paper, another issue
+(sherlock/Fishing, backtests), and (ISS-139) the Make targets with the product each serves, the files each makes (Make's database) and the front-door
+documents. Edges are only what the sources say: an issue that names a paper, another issue
 or a chat; a chat thread routed to an issue (its affidavit); a tag's ref; a row that names an issue or a paper.
 Lean checks that every edge lands (LinkQueries.lean) and lists what nothing links to.
 """
@@ -74,6 +75,26 @@ def main() -> int:
         for x in sorted(ts):
             nodes.append(("target", tid(d, x)))
             edges.add((tid(d, x), product[d], "part-of"))
+    # each target's outputs: the files it depends on, from Make's own database (`make -pRrq`, nothing built)
+    import subprocess
+    for d, ts in defined.items():
+        r = subprocess.run(["make", "-C", str(U / d) if d else str(U), "-pRrq", ":"], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace")
+        for m in re.finditer(r"(?m)^([\w./-]+):(?![=:])[ \t]*(.*)$", r.stdout):
+            if m[1] not in ts:
+                continue
+            for dep in m[2].split():
+                dep = dep.replace("\\", "/")
+                if dep in ts or not re.search(r"[./]", dep) or "%" in dep:
+                    continue
+                path = Path(dep) if Path(dep).is_absolute() else (U / d / dep)
+                try:
+                    rel = path.resolve().relative_to(U).as_posix()
+                except ValueError:
+                    continue
+                if ("output", rel) not in nodes:
+                    nodes.append(("output", rel))
+                edges.add((tid(d, m[1]), rel, "makes"))
     MAKE = re.compile(r"make(?:\s+-C\s+([\w./-]+))?\s+([a-z][\w.-]*)")
     def named_targets(body: str) -> set[str]:
         out = set()

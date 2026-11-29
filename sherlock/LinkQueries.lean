@@ -18,6 +18,7 @@ def touched : List String := (edges.map (·.1) ++ edges.map (·.2.1)).eraseDups
 #guard edges.all fun e => ids.contains e.1 && ids.contains e.2.1
 #eval [("papers", (kind "paper").length), ("issues", (kind "issue").length), ("chats", (kind "chat").length),
        ("rows", (kind "row").length), ("targets", (kind "target").length), ("documents", (kind "document").length),
+       ("outputs", (kind "output").length),
        ("edges", edges.length)]
 -- Papers no issue, chat or row links to.
 #eval (kind "paper").filter fun p => !touched.contains p
