@@ -134,5 +134,19 @@ ok(linux.hypr?.length === 3 && linux.hypr[2] === 'dispatch movewindowpixel exact
 ok(linux.dry?.commands?.[0]?.includes('move position 0 px 540 px, resize set 960 px 540 px'), 'sway: a tile placed on the output in pixels');
 ok(print(deep) === 'app:nvim{v(chat,lean{h(goal,proof)})}' && tiles(parse(tiles(deep)[0].inside))[1].inside === 'h(goal,proof)', 'insides nest');
 
+// the snake (29 Nov): each view half of what is left, coiling inwards clockwise; dwindle without turning
+const snake = tiles(parse('spiral(cockpit,level,thought,body)'));
+ok(near(rect(snake, 'cockpit').w, 0.5) && near(rect(snake, 'cockpit').h, 1), 'spiral: the first takes the left half');
+ok(near(rect(snake, 'level').x, 0.5) && near(rect(snake, 'level').h, 0.5) && near(rect(snake, 'level').y, 0), 'spiral: the second the top right quarter');
+ok(near(rect(snake, 'thought').x, 0.75) && near(rect(snake, 'thought').y, 0.5), 'spiral: the third turns, to the right of what is left');
+ok(near(rect(snake, 'body').x, 0.5) && near(rect(snake, 'body').w, 0.25), 'spiral: the last fills the rest, inside the coil');
+const nine = tiles(parse(LAYOUTS.snake.tree));
+const order = ['cockpit', 'level', 'thought', 'human', 'body', 'score', 'limbic', 'usc', 'engine'].map(v => rect(nine, v));
+ok(nine.length === 9 && order.every((x, k) => k === 0 || x.w * x.h <= order[k - 1].w * order[k - 1].h + 1e-12), 'the snake layout: nine tiles, big to small');
+ok(near(nine.reduce((a, x) => a + x.w * x.h, 0), 1), 'the snake fills the screen');
+const dw = tiles(parse('dwindle(cockpit,level,thought)'));
+ok(near(rect(dw, 'level').x, 0.5) && near(rect(dw, 'thought').y, 0.5) && near(rect(dw, 'thought').x, 0.5), 'dwindle: always the same side');
+ok(tiles(parse('spiral(cockpit,level@tablet1,thought)')).some(x => x.device === 'tablet1'), 'spiral: a leaf may live on a tablet');
+
 console.log(failed ? `wm check: ${failed} FAILED` : 'wm check: PASS');
 process.exit(failed ? 1 : 0);

@@ -31,11 +31,21 @@ function M.parse(text)
     return tonumber(w)
   end
   local node
+  -- the snake (layout-tree.js coil): each leaf half of what is left; spiral turns clockwise, dwindle does not
+  local function coil(kids, kind, depth)
+    if #kids == 1 then return kids[1] end
+    local head = kids[1]
+    local rest = coil({ unpack(kids, 2) }, kind, depth + 1)
+    rest.w = 1
+    local before = kind == "dwindle" or depth % 4 < 2
+    return { split = depth % 2 == 0 and "h" or "v", kids = before and { head, rest } or { rest, head } }
+  end
   node = function()
     local name = s:match("^[a-z0-9][a-z0-9:-]*", i)
     if not name then fail("a leaf or h( or v(") end
-    if (name == "h" or name == "v") and s:sub(i + 1, i + 1) == "(" then
-      i = i + 2
+    local keyword = (name == "spiral" or name == "dwindle") and s:sub(i + #name, i + #name) == "("
+    if keyword or ((name == "h" or name == "v") and s:sub(i + 1, i + 1) == "(") then
+      i = i + #name + 1
       local kids = {}
       while true do
         local kid = node()
@@ -46,6 +56,7 @@ function M.parse(text)
         if c == ")" then break end
         if c ~= "," then i = i - 1; fail(", or )") end
       end
+      if keyword then return coil(kids, name, 0) end
       return { split = name, kids = kids }
     end
     i = i + #name

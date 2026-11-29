@@ -9,6 +9,8 @@
 //   v(cockpit,level{h(field*2,v(controls,sherlock))})  tiling inside a tile: `leaf{tree}`, the same language,
 //                                      read only by the leaf's owner (the Soma Machine docks its panels so,
 //                                      `field` the canvas left clear: panels.js; an outside app its own splits)
+//   spiral(cockpit,level,thought,body)  the snake: each view half of what is left, coiling inwards (`dwindle(...)`:
+//                                      the same without turning); written out as h/v splits
 // Three renderers read the same tree: PANELS (tiles.html, frames in one page), WINDOWS (browser
 // windows placed on this screen) and TILING (the bridge places real windows, outside apps too).
 // Pure: no DOM, so the check runs it in Node (scripts/wm-check.mjs).
@@ -43,10 +45,24 @@ export const LAYOUTS = {
   // ISS-132's form factors as trees (best guess): a phone shows one view; a tablet in landscape the level and the thought
   tablet: { title: 'TABLET', tree: 'h(level*2,thought)' },
   phone: { title: 'PHONE (ONE VIEW)', tree: 'level' },
+  // the author, 29 Nov: nine panels, big to small, coiled like a snake (best guess for the nine, easy to change)
+  snake: { title: 'THE SNAKE (NINE, COILED)', tree: 'spiral(cockpit,level,thought,human,body,score,limbic,usc,engine)' },
 };
 
 const NAME = /^[a-z0-9][a-z0-9:-]*/;
 const DEVICE = /^@([a-z0-9][a-z0-9-]{0,23})/;
+
+/** The snake (the author, 29 Nov: "9 panels big to small like a coiled snake"): each view takes half of what is
+ *  left. `spiral` turns as it goes (left, top, right, bottom, inwards, clockwise: bspwm's and Hyprland's spiral);
+ *  `dwindle` always puts the new half on the same side. Expanded to plain h/v splits, so every renderer has it. */
+export function coil(views, kind = 'spiral', depth = 0) {
+  if (views.length === 1) return views[0];
+  const head = views[0];
+  const rest = coil(views.slice(1), kind, depth + 1);
+  rest.w = 1;
+  const before = kind === 'dwindle' || depth % 4 < 2;
+  return { split: depth % 2 === 0 ? 'h' : 'v', kids: before ? [head, rest] : [rest, head] };
+}
 
 /** Parse a tree string. Throws on a malformed string, naming where. */
 export function parse(text) {
@@ -66,6 +82,20 @@ export function parse(text) {
   const node = () => {
     const m = NAME.exec(s.slice(i));
     if (!m) fail('a view or h( or v(');
+    if ((m[0] === 'spiral' || m[0] === 'dwindle') && s[i + m[0].length] === '(') {
+      const kind = m[0];
+      i += kind.length + 1;
+      const kids = [];
+      for (;;) {
+        const kid = node();
+        kid.w = weight();
+        kids.push(kid);
+        if (s[i] === ',') { i++; continue; }
+        if (s[i] === ')') { i++; break; }
+        fail(', or )');
+      }
+      return coil(kids, kind);
+    }
     if ((m[0] === 'h' || m[0] === 'v') && s[i + 1] === '(') {
       const split = m[0];
       i += 2;

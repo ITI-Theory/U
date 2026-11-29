@@ -20,6 +20,12 @@ ok(layout[1] == "col" and layout[2][2][1] == "row", "winlayout: a column over a 
 
 L.apply("h(a,b,c)", nil)
 ok(#vim.api.nvim_tabpage_list_wins(0) == 3, "applied again: the old windows replaced")
+local sp = L.parse("spiral(a,b,c,d)")
+ok(sp.split == "h" and sp.kids[1].leaf == "a" and sp.kids[2].split == "v" and sp.kids[2].kids[2].kids[2].leaf == "c",
+  "spiral: half each, turning clockwise (the same tree as layout-tree.js)")
+L.apply("spiral(a,b,c,d,e)", nil)
+ok(#vim.api.nvim_tabpage_list_wins(0) == 5, "the snake applied: five windows")
+ok(L.parse("dwindle(a,b,c)").kids[2].kids[1].leaf == "b", "dwindle: always the same side")
 for _, bad in ipairs({ "v(a,", "h()", "a*0", "h(a,b)x" }) do
   local good, err = pcall(L.parse, bad)
   ok(not good and tostring(err):match("^layout:"), ("malformed %q: %s"):format(bad, tostring(err)))

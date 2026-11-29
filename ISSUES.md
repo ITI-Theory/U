@@ -9679,6 +9679,13 @@ becomes the tree drawn); (e) devices: a leaf on a tablet goes through the relay.
       (an inside must be a layout tree, else refused). Checks: `check:wm` 51 ok, `check:tiles` 37 ok, the Neovim
       layout check 12 ok (`nvim --headless --clean -l apps/nvim/tests/layout_check.lua`). An open Neovide is moved,
       not relaid (as any open window). Edgy.nvim-style docked panels inside Neovim: not needed so far.
+- [x] (29 Nov 23:5x, Copilot; the author: "a snake like mode, with say 9 panels big to small like a coiled snake ... on
+      multiple displays, and on one display") The snake: `spiral(a,b,c,...)` (each view half of what is left, turning
+      clockwise inwards, bspwm's and Hyprland's spiral) and `dwindle(...)` (the same side each time), in the tree
+      language, written out as h/v splits, so the tiles, the windows, the desktop and the tablets (`view@tablet1`) all
+      have it; a named layout `snake` (nine views, best guess for which nine). Neovim's `:UscLayout` too. Checks:
+      `check:wm` 59 ok (was 51), the Neovim layout check 16 ok. Not in the chats before (searched: snake, spiral,
+      fibonacci, tiling).
 
 ## ISS-144: The user phase: the author works inside the tools, starting with the admin in Neovim — IN-PROGRESS
 {{Tags area.sherlock, area.ops, area.app}}
