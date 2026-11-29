@@ -6,8 +6,19 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (29 Nov 2026, 18:15: a new phase, ISS-144: the author works inside the tools, the admin in Neovim first;
-below, the night's state at 08:20; the author asleep, Copilot ploughing on as asked)
+## Now (29 Nov 2026, 20:45: the user phase, ISS-144; the author works in the tools, Copilot fixes what gets in the way)
+
+- **The admin in Neovim (ISS-144).** `HAL usc issues` opens usc-vim on the issues' outline (views in docs/agent/views:
+  `author`, `uat`; a view is a filter, a grouping, a sort and its own order). The six jobs all built, the author
+  trying them: find an issue (`Space h`, `:UscIssue 81`), what needs me (the `author` view), read one item (ISS-081
+  reordered), tick or note (`x`, `n`), what changed (`Space u n`), chat and issue both ways (`c`, `i`). Plugins came
+  as needed (mini.nvim, render-markdown, lean.nvim; pinned in U.Dot). `HAL usc sandbox` for trying things. The front
+  doors: Me's README (his), U's README "Using it", docs/NEOVIM.md (the cheatsheet; "Learned on the way" grows).
+- **USF (ISS-130).** The sorry count re-frozen across nine affidavits (0 everywhere, the synthesis's "seven" still
+  contradicted); the cheatsheet's corrections in; `wkbAmplitude` renamed `wkbProbability` (an alias kept; the model's
+  counts unchanged; the ledger judge to confirm).
+
+Below, the night's state at 08:20:
 
 Three layers: USF (the theory), USM (the Soma Machine), USC (Sherlock and its tools); guides for each:
 [docs/USF.md](../USF.md), [docs/USM.md](../USM.md), [docs/SHERLOCK.md](../SHERLOCK.md). The mandate stands: every
