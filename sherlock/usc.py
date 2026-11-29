@@ -514,6 +514,44 @@ def make_findings() -> list[str]:
                     continue
                 if t not in defined[d]:
                     found.append(f"{f.as_posix()}:{n}: error: `make {('-C ' + d + ' ') if d else ''}{t}`: no such target")
+    found += me_findings()
+    return found
+
+
+ME = U.parent.parent / "Me"
+
+
+def me_findings() -> list[str]:
+    """The author's front door, Me/README.md (ISS-144), under USC too: each `make [-C DIR] TARGET` it gives exists
+    (DIR relative to Me, or ~/prj/git/ITI-Theory/U), each relative link and each `HAL <command>` it names resolves."""
+    f = ME / "README.md"
+    if not f.exists():
+        return []
+    found, cache = [], {}
+
+    def targets(d: Path) -> set[str]:
+        if d not in cache:
+            mk = d / "Makefile"
+            text = mk.read_text(encoding="utf-8") if mk.exists() else ""
+            cache[d] = {x for m in re.finditer(r"(?m)^([\w./%-]+(?:\s+[\w./%-]+)*)\s*:(?!=)", text)
+                        for x in m[1].split() if "%" not in x and "$" not in x}
+        return cache[d]
+    hal = ""
+    for h in (U.parent / "U.Dot" / "bin" / "HAL1", U.parent / "T.Dot" / "bin" / "HAL0"):
+        if h.exists():
+            hal += h.read_text(encoding="utf-8", errors="replace")
+    for n, line in enumerate(f.read_text(encoding="utf-8").split("\n"), 1):
+        for m in re.finditer(r"`make(?:\s+-C\s+([~\w./-]+))?\s+([a-z][\w.-]*)", line):
+            d = m[1] or ""
+            base = U if d.rstrip("/").endswith("ITI-Theory/U") else ME / d
+            if m[2] not in targets(base):
+                found.append(f"{f.as_posix()}:{n}: error: `make {('-C ' + d + ' ') if d else ''}{m[2]}`: no such target")
+        for m in re.finditer(r"\]\((?!https?:|#|mailto:)([^)\s]+)\)", line):
+            if not (ME / m[1].split("#")[0]).exists():
+                found.append(f"{f.as_posix()}:{n}: error: link to {m[1]}, which does not exist")
+        for m in re.finditer(r"`HAL (\w[\w-]*)", line):
+            if hal and not re.search(rf"(?m)^\s*{re.escape(m[1])}[)|]", hal) and f" {m[1]} " not in hal:
+                found.append(f"{f.as_posix()}:{n}: error: `HAL {m[1]}`: no such HAL command")
     return found
 
 

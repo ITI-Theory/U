@@ -9426,4 +9426,12 @@ Findings, as the author meets them:
       `HAL usc` (usc-vim in U), `HAL usc issues [VIEW]` (straight to the outline, `author` by default), `HAL usc chat`,
       listed in `HAL help`; U.Dot's README lists usc-vim and nvim-usc. Also noticed: `HAL help` prints a stray "make: ***
       No targets specified" first (T.Dot's layer, not yet looked at); `HAL remind` already lists the desk (ISS-081, ISS-001).
+- [x] (29 Nov 18:2x, the author: "i have the repo Me, and Me/README.md ... thats my entry point, right? ... please
+      update that, its likely old and not in Sherlock ... whole file may need a rethink ... things like 'how do i do uat'
+      might well be a sub heading i choose to add, that will point to the uat, and add 'my bits'") Yes, Me's README is
+      the author's front door (U's is everyone's). Rewritten (Me): Start here (a table: what needs me, my desk, where the
+      work is, home admin, a Copilot session, every command), How do I ... (one heading per task, each pointing to where
+      it lives, his notes under it: the issues in Neovim, the UAT, the Soma Machine, chats incl. Gemini and AI Mode's
+      takeout, H-AL and MOTHER, thinking aloud, music), What lives here, Home admin (pointing to its docs; the old
+      walkthrough was already there). Under USC now: `usc.py make` checks its make targets, links and HAL commands.
 
