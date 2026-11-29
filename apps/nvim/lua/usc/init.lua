@@ -52,6 +52,7 @@ local function root()
   if vim.fn.filereadable(M.u_root .. "/sherlock/ledger.py") == 1 then return M.u_root end
   return nil
 end
+M.root = root
 
 local function norm(p) return (vim.fs.normalize(p):gsub("\\", "/")):lower() end
 
@@ -405,6 +406,7 @@ M.home_keys = {
   { "uc", function() M.usc_check() end, "USC: check (the findings as diagnostics)" },
   { "uv", function() M.view() end, "USC: this file in the Soma Machine" },
   { "ui", function() M.ideas() end, "USC: the ideas list" },
+  { "ud", function() require("usc.draft").new(root()) end, "USC: a new prompt, drafted here and sent (:UscSend)" },
   { "uw", function() require("usc.layout").apply("v(current*2,h(issues,term))", root()) end, "USC: the work layout" },
 }
 
@@ -418,11 +420,14 @@ function M.home()
     local model = require("usc.model")
     if not model.on then model.toggle(r) end
   end
-  vim.notify("USC home: <leader>um the model, ul its Lean, ub back, uc check, uv the Soma Machine, ui ideas, uw the work layout")
+  vim.notify("USC home: <leader>um the model, ul its Lean, ub back, uc check, uv the Soma Machine, ui ideas, ud a draft, uw the work layout")
 end
 
 function M.setup(opts)
   M.app_url = (opts or {}).app_url or M.app_url
+  local draft = require("usc.draft")
+  draft.send_to = (opts or {}).send_to or draft.send_to
+  draft.agent = (opts or {}).agent or draft.agent
   local cmd = vim.api.nvim_create_user_command
   cmd("SherlockLoad", M.load, {})
   cmd("SherlockQuickfix", M.quickfix, {})
@@ -440,6 +445,12 @@ function M.setup(opts)
   cmd("UscLayer", M.layer, {})
   cmd("UscLsp", function() M.lsp() end, {})
   cmd("UscLayout", function(a) require("usc.layout").apply(a.args, root()) end, { nargs = 1 })
+  cmd("UscDraft", function() draft.new(root()) end, {})
+  cmd("UscSend", function(a) draft.send(a.args) end, { nargs = "?", complete = function() return vim.tbl_keys(draft.senders) end })
+  vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
+    group = vim.api.nvim_create_augroup("usc-draft", { clear = true }), pattern = "*.md",
+    callback = function(ev) if draft.is_draft(ev.file) then draft.attach(ev.buf) end end,
+  })
   vim.filetype.add({ extension = { usc = "usc" } })
   vim.api.nvim_create_autocmd("FileType", {
     group = vim.api.nvim_create_augroup("usc-lsp", { clear = true }), pattern = "usc",

@@ -28,11 +28,17 @@ COMMANDS                                                        *usc-commands*
                      `current` (docs/agent/CURRENT.md), `census` (TTheory/Census.lean) or `term`;
                      any other name an empty scratch buffer. The tiles page's `app:nvim{...}` tile
                      starts Neovide with it (MOTHER's bridge), so the config must load usc.nvim.
+:UscDraft            A new prompt for the coding agent, composed here (|usc-draft|): a dated file in
+                     Me/chats/drafts (or $USC_DRAFTS), spelling on in en_GB.
+:UscSend [to]        Send this draft's prompt (the text below its front matter, tags and all) to the
+                     agent: `vscode` (VS Code's chat, `code chat -`) or `terminal` (the Copilot CLI in
+                     a split). The draft records when and where it went (`sent:`).
 :lua require('usc').home()
                      The editor's home, as the Soma Machine's shell starts Neovim (MOTHER /shell): the
                      model's marks on, docs/agent/CURRENT.md open, and the models one key away:
                      <leader>um the model, ul a claim's Lean (uL the programme's), ub back, uc check,
-                     uv the Soma Machine, ui the ideas, uw the work layout. Set only by home().
+                     uv the Soma Machine, ui the ideas, ud a new draft, uw the work layout. Set only
+                     by home().
 :UscModel            The Lean model beside the text (|usc-model|): toggles the marks.
 :UscLean[!]          The claim on the cursor's line, at its Lean, in a split; with ! the programme's
                      Lean its witness names (the quickfix list when there are several).
@@ -55,6 +61,15 @@ of the document's label against that state (agrees, understated, unrecorded, UNB
 It reads `bld/usc/model.json` and `bld/usc/spans.json`, built by `make -C sherlock spans`; nothing is
 computed in the editor. Where there is no export the marks are simply absent.
 
+THE STEERING WINDOW                                             *usc-draft*
+
+A prompt is written in a draft rather than typed into a chat box: spelling on (]s to the next slip, z= to
+fix it), the language server's checks as typed (an unknown ISS id, a paper past the catalogue, "didn't I
+...?" answered in place), and tagged while written: in a draft <leader>ui tags the line (or the visual
+lines) as an IDEA, so the chat carries its tags from the start. <leader>us sends it (:UscSend). The draft,
+its tags and where it went stay one file in the record (Me/chats/drafts). Options, in setup(): >lua
+    require("usc").setup({ send_to = "terminal", agent = { "copilot" } })
+<
 WHERE IT WORKS                                                  *usc-root*
 
 Inside a clone of ITI-Theory/U, or anywhere when $USC_U names one (a chat in another folder).

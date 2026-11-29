@@ -8287,16 +8287,25 @@ use this as a concrete use case".
      are all in; the chat spans join when the chats' threads chain to claims.
 4. **Write: the steering window, in Neovim (the concrete case).** Today the author types to the coding agent in
    a VS Code window; spelling and logic slips go through as typed. In Neovim:
-   - [ ] Compose in a buffer (usc-vim, `Me/chats/drafts/`), `spell` on (en_GB); `]s` and `z=` fix words.
+   - [x] Compose in a buffer (usc-vim, `Me/chats/drafts/`), `spell` on (en_GB); `]s` and `z=` fix words.
+     (29 Nov 04:10, Copilot) `:UscDraft` (`<leader>ud` at home): a dated draft in Me/chats/drafts (`$USC_DRAFTS` to
+     move it), front matter `drafted:` and `sent:`, spelling on in en_GB; any .md reopened there is a draft again
+     (apps/nvim/lua/usc/draft.lua; `:help usc-draft`).
    - [x] Logic checked as typed, like a compiler: an ISS-NNN that does not exist, a paper id unknown, and "didn't
      I ...?" answered in place (`usc recall` on the line, shown as virtual text): the language server (ISS-129).
      (29 Nov 03:xx, Copilot) In sherlock/usc_lsp.py, for every open document in VS Code and Neovim alike: an ISS-NNN not
      in ISSUES.md and a paper id past the catalogue (P42; P3 and the like are also the theory's dimension names, so only
      an id no paper can have) are errors at their place, as typed; a line asking "didn't I ...?" gets `usc recall`'s best
      match as information on that line (on open and save, about a second). `make -C sherlock usc-lsp` checks both.
-   - [ ] Tag while writing (`<space>ui`): the prompt is tagged before it is sent ("chats at chat time").
-   - [ ] Send from Neovim to the agent (the Copilot CLI in a terminal split, or VS Code's chat through a command),
-     so the draft, the tags and the prompt are one file in the record.
+   - [x] Tag while writing (`<space>ui`): the prompt is tagged before it is sent ("chats at chat time").
+     (29 Nov 04:10) In a draft `<leader>ui` (the line, or the visual lines) tags an IDEA with `:UscIdea`'s questions;
+     elsewhere `<leader>ui` still opens the ideas list (the draft's map is its own buffer's).
+   - [x] Send from Neovim to the agent (the Copilot CLI in a terminal split, or VS Code's chat through a command),
+     so the draft, the tags and the prompt are one file in the record. (29 Nov 04:10) `:UscSend [vscode|terminal]`
+     (`<leader>us`): the body below the front matter, tags and all, to VS Code's chat (`code chat -r -`, on stdin) or
+     to the Copilot CLI in a split (bracketed paste, one prompt); `sent: <time> to <where>` written back, and not on a
+     failed send. Default VS Code (a guess; `setup({ send_to = "terminal" })`). Headless check:
+     apps/nvim/tests/draft_check.lua (13 ok, a test sender, nothing reaches a real agent).
 
 5. **Move: thoughts on a Kanban board** (author, 27 Nov 19:30: "kanban diagrams!!! i use: No status, Backlog, Ready,
    Paused, in progress, done ... what if a 'thought' was an issue? ... a chat is, say, like a GH issue ... why not map

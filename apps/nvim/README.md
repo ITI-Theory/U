@@ -39,4 +39,9 @@ In the Soma Machine's shell (MOTHER's `/shell`, the Neovim profile) Neovim start
 the model's marks on, the current work open, the models one key away (`<leader>um`, `ul`, `ub`, ...; `:help usc`).
 Its check: `nvim --headless --clean -l apps/nvim/tests/home_check.lua`.
 
+A prompt for the coding agent can be written in Neovim: `:UscDraft` opens a dated draft in `Me/chats/drafts`
+(spelling on, en_GB), `<leader>ui` in it tags a line as an IDEA, and `:UscSend` sends it to VS Code's chat (or,
+with `send_to = "terminal"`, the Copilot CLI in a split); the draft records when and where it went. Its check:
+`nvim --headless --clean -l apps/nvim/tests/draft_check.lua`.
+
 © Alistair Johnson. Code Apache-2.0.
