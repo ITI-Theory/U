@@ -21,6 +21,20 @@ across many domains, with every claim labelled by its evidence (a proof checks a
 Course* (`make textbook`), and *[T]-Theory: The Evolution* (how it came about; draft). **Where to start
 checking:** `make help`, then `make -C sherlock help`.
 
+## Using it
+
+Everything runs from Git Bash (or any bash); nothing needs a login. `HAL` is the front door for the commands
+(installed from U.Dot and T.Dot; `HAL help`); without it, each line's own command is given.
+
+| To | Start | Guide |
+|:--|:--|:--|
+| read the theory (USF) | the papers and books in [Dist](https://github.com/ITI-Theory/Dist) or on Zenodo; build one: `make textbook` | [docs/USF.md](docs/USF.md) |
+| see it (USM, the Soma Machine) | [t-theory.org](https://www.t-theory.org), or here `make app-start`, then <http://127.0.0.1:5173> | [docs/USM.md](docs/USM.md) |
+| check it (USC) in Neovim | `HAL usc issues` (the issues), `HAL usc chat` (a chat), `HAL usc` (the editor); new to Neovim: the cheatsheet | [docs/NEOVIM.md](docs/NEOVIM.md) |
+| check it (USC) in VS Code | the [T]-Theory Explorer extension (`apps/vscode`) | [docs/SHERLOCK.md](docs/SHERLOCK.md) |
+| try things without fear | `HAL usc sandbox`: a throwaway copy of U (`reset`, `remove`) | [docs/NEOVIM.md](docs/NEOVIM.md) |
+| bring in chats | Copilot: `HAL copilot save`; Gemini, AI Mode, NotebookLM: Google Takeout, `make -C ../../Me/chats takeout Z=...` | `make -C ../../Me/chats help` |
+
 Papers, DOIs and their publication status are kept in one place only:
 [`Dist/PAPERS.yaml`](https://github.com/ITI-Theory/Dist/blob/main/PAPERS.yaml).
 
