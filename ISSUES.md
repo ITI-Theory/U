@@ -7027,6 +7027,8 @@ directly or through a core; 26 Nov, USC as Sherlock and MTC, the `{{usc:...}}` t
       10 chats reach an issue.
 - [ ] Join the chat models to the paper models (MTC; a core T-Theory model the documents project
       from, 23 Nov).
+      (29 Nov, from `usc.py gaps` G3) The chats' concept CombineModels (5 threads: the document models put together,
+      directly or through a core) lives here, and in ISS-141 (b), TTheoryCore above the chapters.
 - [x] (27 Nov) The Einstein backtest (26 Nov): `sherlock/backtests/Einstein1905.lean` (`make -C sherlock
       backtests`): the kinetic drop exact; the gap Planck found as a counter-model; with the missing lemma
       explicit, E = mc² as the limit (Newtonian) and exactly (the June paper's relativistic kinetic
