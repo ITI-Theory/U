@@ -6,16 +6,51 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (29 Nov 2026, late: the ISS-130 sprint, then the user phase, ISS-144)
+## Now (30 Nov 2026, night: the vessel, the body map, meta-Sherlock; the ISS-130 sprint before it)
 
-- **The ISS-130 sprint (29 Nov, evening).** The fishing's corrections are in the papers' next versions (all papers
-  were due one in this release: P2, P4, P5, P7-P17, P19-P22, P24), the cheatsheet and the books: 21 boxes ticked, each
-  saying what changed and where. Left, and all the author's: the titles (P15, P20's "Twenty"), one scale dial for
-  everything (four numberings now), the fractions' framing, the memory kernel, P6's direction, which River Film table
-  is the score, quant_exp_1. Nine affidavits re-frozen, twelve claims restated; the model gained repaired claims
-  (P17, P21, P24). Every booklet four pages again. The course points to Background; The Evolution has August.
-  `HAL usc issues overnight` lists what is left, group 2 for ISS-130.
-
+- **The vessel (ISS-145, the author's design, 30 Nov).** The Soma Machine as a round sub drawn in lines (ship.html,
+  VESSEL in the Engine Room): WIRE (density, a pencil sketch), FIELD (the hull breathes, shocks down the wires, POKE
+  rings it; the vessel a field excitation, interpretive), SILVER (Hawkwind). The dock, ENTER, the cockpit (the canopy is
+  the machine's own level view; the LEVEL lever, the DATE drums, the horn's poke to every screen, the RADAR), the
+  film's SHRINK to a floor. Phase 5, the vessel as the app's start, waits for the author (it reverses 9 Oct's "the
+  cockpit only as the view out of the window"; every check opens index.html).
+- **The body map and the SOMABUOY (ISS-146).** bodymap.html (BODY MAP in the Engine Room): a body scan in words (the
+  McGill classes, tingling, numbness, rumbling) on FRONT, BACK or a 3D body; THERMAL, NIGHT VISION, SONAR, PLAIN; private
+  to the browser. GO INSIDE flies the voyage to the place and into it (tendon, nerve, muscle, bone, cartilage, white
+  matter, the gut ...; an ILS approach with the marker lamps and tones); a SOMABUOY launched there pings at the
+  feeling's rhythm (MIDI channel 3 into Live; ON AIR pokes the screens). THE BRAIN'S MAP (the somatosensory cortex on
+  the other side) and WHERE IT IS FELT (the insula). The body's scope: by tissue, about fifteen interiors (twelve
+  built, fat the last: the heel's pad); the brain as 33 places' worth of the voyage (the motor cortex, hippocampi,
+  amygdalae, thalamus, hypothalamus and auditory cortex added); at the strip, Penfield's order with the place lit.
+- **The real body (BodyParts3D, CC BY 4.0, confirmed at the source).** `make anatomy` (lib/anatomy/bp3d.py) builds
+  public/anatomy/body.glb (31 parts, 0.9 MB) from the downloaded release in bld/anatomy: the body map's 3D body is the
+  real skin; the voyage's outside view the real skin, skeleton and organs, the places moved to the real centres (the
+  strip had been above the head). SHERLOCK'S GLASSES name the organs where they are, with their measured sizes.
+  Credited where shown and in CREDITS.md.
+- **The vessel becomes what it visits (ISS-145).** vessel-forms.js: each floor its own body (a wave packet, an atom,
+  a kinesin, a bacterium, a person, a bird, a planet, a pulsar, a node of the cosmic web ...; one for each of the 21 floors), the marble
+  and the glider for the abstract landscape; BECOME morphs through the field.
+- **The voyage (ISS-127).** voyage.html: the body's arteries, a flight plan A to C to B, the shrink into the beds and a
+  cell, the HUD (VOYAGE on the elevator's human floor).
+- **Meta-Sherlock (ISS-126).** `usc.py footprint` ranks the chats' promises against the built work (backtested: words
+  cannot tell built from not; the bookkeeping can). `usc.py gaps` G9: a queued thread named only by its routing box;
+  82 found, each now has a box of its own (ticked with a pointer where built). The poke making matter was built on
+  1 Oct; the 29 Nov note saying otherwise was wrong, corrected, and named on screen for UAT.
+- **The development graph (ISS-136).** `make -C sherlock devgraph`: every public thread by month and product, its
+  fate, dead ends kept (SVGs in bld/sherlock); GRAPH in the Engine Room, interactive (Cytoscape.js).
+- **The release (30 Nov, 05:36-06:50).** `make lean-appendix` and `make build` pass (54 min); `make lean` up to date
+  (8930 jobs); `make -C sherlock verification axioms usm-data check`: 561 of 561 kernel-checked, every cited theorem
+  exists. `bin/release-check` 28 pass, 3 warn, 2 fail (both `make dist`'s, the author's: four PDFs not yet in Dist,
+  Dist's cheatsheets stale). Three checks fixed (Lean names are not bare paper ids; the graph's JSON is prose;
+  Cytoscape.js and BodyParts3D's body.glb credited in registry/licences.yaml). The ledger: 19 cited
+  names it could not find, from the sprint: the judge now loads the TTheory modules a citation names, and
+  missing-limbic-layer says its three obligations are not yet proved (affidavit re-frozen). The rerun: 646 citations,
+  4 left, all the extractor misreading the sprint's rewordings; accepted in registry/ledger-accepted.yaml for the
+  author to confirm; 0 disagree.
+- **H-AL** could not be asked: HAL-UAT's one conversation is too long to load; a new one deletes the old (the author's
+  call, ISS-145).
+- **The ISS-130 sprint (29 Nov, evening).** The fishing's corrections in the papers' next versions, the cheatsheet and
+  the books; 21 boxes ticked; left, all the author's (group 2 of `HAL usc issues overnight`).
 - **The drill-down (29 Nov evening).** `python sherlock/usc.py gaps` sweeps the issues and the chats' threads (G1-G8:
   threads queued but never written in, waiting with a parked issue, concepts no live issue owns, boxes that say done,
   issues never moved, homeless ideas with a home, chats grown past their affidavit, issues closed without naming a
@@ -64,6 +99,7 @@ audio. Details in ISS-118 and ISS-120 and `registry/studio/standard.yaml`.
 
 ## Next
 
+0. AUTHOR (30 Nov): HAL-UAT's conversation (export and clear, or a fresh notebook); the vessel as the app's start (ISS-145 phase 5); the vessel's and the body map's look, the horn, the buoys' pitches on channel 3; the body map's words and places (ISS-146); then the UAT of both.
 0. AUTHOR: the night's best guesses (each box says which: ISS-127, 128, 129, 130, 131, 132, 136, 137, 140, 141, 142,
    143); each paper's `ai-use:` and the thesis preamble's declaration (bld/sherlock/ai-use.md); UAT `hw-tiles`,
    `hw-tablet-tile`, `hw-linux-tiles`; whether ISS-121 and ISS-122 (no open boxes) close; ISS-127's "turn the features

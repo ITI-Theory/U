@@ -77,10 +77,11 @@ documents:
 # The programme's own files (generated figures, its own texts) need no entry.
 credits:
   - credits: apps/instrument/visuals/soma-field-operator/CREDITS.md
-    assets: [apps/instrument/visuals/soma-field-operator/public/art/*.jpg]
+    assets: [apps/instrument/visuals/soma-field-operator/public/art/*.jpg, apps/instrument/visuals/soma-field-operator/public/anatomy/*.glb]
     package: apps/instrument/visuals/soma-field-operator/package.json
     names:
       three: three.js
+      cytoscape: Cytoscape.js
       "@xterm/": xterm.js
       codemirror: CodeMirror
       "@codemirror/": CodeMirror
