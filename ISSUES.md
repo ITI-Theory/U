@@ -10033,6 +10033,8 @@ H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseT
       largest 449,000 words; the volumes in tmp/collated not rebuilt, the uploaded ones being the author's.
       `make -C Me/chats index`: tmp/collated/chats-index.md, 361 chats and 502 threads in 18,574 words. The
       author's notebook is full (50 of 50): the index replaces or joins one source there, the author's call.)
+      (30 Nov 20:3x: `notebooklm login` renewed (default profile). The old notebook's 45 sources are all ready,
+      chats-vol01..07 among them: accepted there, so the question is whether it reads past 500,000 words in them.)
 - [x] (30 Nov 01:4x, Copilot) Phase 1: the vessel. A procedural wireframe hull (a round sub, a bubble canopy, fins), its mesh density a dial
       (pencil-dense to sparse); three skins: WIRE, FIELD (the wires pulse, shocks run down them, the heartbeat and POKE
       in them) and SILVER; labelled interpretive (the vessel a field excitation, the programme's reading).
