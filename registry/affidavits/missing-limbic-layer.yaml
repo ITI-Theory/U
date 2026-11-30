@@ -5,8 +5,8 @@ document: P13
 title: "The Missing Limbic Layer: A Somatic Field Extension of Hopfield Networks via the Correspondence Principle"
 source:
   file: paper/soma/missing-limbic-layer/missing-limbic-layer.md
-  commit: db050b07
-  sha256: 94e5185b96ab133eed87ed0bbfa54f7e1d996d11659e514fa61593c9f6177ce8
+  commit: 0b4b1880
+  sha256: 0ca63df41e49dba0311e3883b1415f7ccd6e24e7214a2ff189779007c90c581a
 lean: []
 microtheories: {}
 claims:
@@ -191,12 +191,12 @@ claims:
 #   20) and "Mapping them to clinical labels remains a hypothesis rather than a
 #   diagnostic claim." (line 361).
   - id: M13
-    quote: '`softmax_limit_argmax` (proved in the model, `TTheory.P13.cold_limit`), `correspondence_limit`;'
+    quote: '`softmax_limit_argmax` and `correspondence_limit`, not yet proved in `LimbicHopfield.lean` (the first limit is in the model, above);'
     lines: [385]
     kind: ledger
-    finding: the list names the obligations as pending, softmax_limit_argmax with its proof in the model and energy_descent_modern restated as <=; the names themselves still have no declaration in LimbicHopfield.lean (make -C sherlock ledger)
-    verdict: contradicted
+    finding: the list names the obligations as not yet proved (softmax_limit_argmax's limit proved in the model, TTheory.P13.cold_limit, cited at line 247; energy_descent_modern restated as <=), and the ledger reads them so (planned, no declaration yet in LimbicHopfield.lean)
+    verdict: consistent
     label: kernel-verified
     lean: null
     ledger: make -C sherlock ledger (bld/sherlock/ledger.md)
-    disposition: reworded 29 Nov (ISS-130 sprint, db050b07); the names stay undeclared until the file proves them
+    disposition: reworded 29 Nov (ISS-130 sprint, db050b07), and 30 Nov (0b4b1880) so the ledger reads each as not yet proved; the names stay undeclared until the file proves them
