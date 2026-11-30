@@ -24,3 +24,21 @@ accepted:
     line: 1799
     name: gaugeCoupling
     reason: "the sentence says gaugeCoupling is defined as zero; the theorem it mentions is another"
+  # Read 30 Nov (Copilot, for the author to confirm): the ISS-130 sprint's rewordings, where the extractor takes
+  # "theorem" or "axiom" from a neighbouring clause.
+  - doc: book-formal-mathematics
+    line: 75
+    name: quant_exp_1
+    reason: "the sentence lists quant_exp_1 among the axioms outside FieldAxioms.lean; 'now a theorem' is greens_achieves_minimum_energy's"
+  - doc: universal-somatic-field
+    line: 424
+    name: GreenMinimises
+    reason: "the table says global optimality holds for an energy the propagator minimises, the class GreenMinimises, 'no axiom'"
+  - doc: universal-somatic-field
+    line: 0
+    name: SomaField.Universal.sft_iso_modal_hott
+    reason: "named at line 438 as one of two placeholder axioms"
+  - doc: universal-somatic-field
+    line: 0
+    name: SomaField.Universal.sft_grounds_hoffman
+    reason: "named at line 438 as one of two placeholder axioms"
