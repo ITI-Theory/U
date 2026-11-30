@@ -1,0 +1,105 @@
+// bodymap-check.mjs: THE BODY MAP and the SOMABUOY (bodymap.html, voyage.html; ISS-146). The words and places (pure),
+// then the loop in a browser: spots placed on the body, the looks, GO INSIDE to the voyage, the buoy launched where the
+// feeling is, and back on the map as a contact. Screenshots to bld/bodymap/. Usage: npm run check:bodymap.
+import { chromium } from 'playwright';
+import { createServer } from 'vite';
+import { fileURLToPath } from 'node:url';
+import { mkdirSync } from 'node:fs';
+import { SENSATIONS, REGIONS, EXAMPLE, regionAt, bedFor, pingHz, heatAt, voyageHref } from '../bodymap-data.js';
+import { PLACES } from '../voyage-body.js';
+
+let failed = 0;
+const ok = (cond, what) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${what}`); if (!cond) failed++; };
+const out = fileURLToPath(new URL('../../../../../bld/bodymap/', import.meta.url));
+mkdirSync(out, { recursive: true });
+
+// ---- the words and the places
+ok(SENSATIONS.length >= 10 && SENSATIONS.some(s => s.id === 'throbbing') && SENSATIONS.some(s => s.id === 'tingling'), `the words: ${SENSATIONS.length}, throbbing and pins and needles among them`);
+ok(REGIONS.every(r => PLACES[r.to]), 'every region is a place the vessel flies to');
+ok(regionAt(0.1, 0.1).id === 'ankle-l' && regionAt(0, 1.06).id === 'belly' && regionAt(-0.28, 0.82).id === 'hand-r', 'a point snaps to its region (the left ankle on the body\'s left)');
+ok(bedFor({ x: 0.1, y: 0.1, sensation: 'aching' }) === 'tendon' && bedFor({ x: 0.1, y: 0.1, sensation: 'tingling' }) === 'nerve' && bedFor({ x: 0, y: 1.06, sensation: 'booming' }) === 'villi',
+  'inside: an aching ankle a tendon, pins and needles a nerve, a rumbling belly the gut');
+ok(pingHz('throbbing', 60) === 1 && pingHz('tingling') > 5 && pingHz('booming') < 0.1, 'a throb pings with the pulse, pins and needles fast, the gut slow');
+ok(heatAt([{ x: 0, y: 1, intensity: 3 }], 0, 1) > heatAt([{ x: 0, y: 1, intensity: 3 }], 0, 1.1) && heatAt([{ x: 0, y: 1, intensity: 0 }], 0, 1) === 0, 'the heat falls off from a spot; intensity 0 is none');
+ok(voyageHref(EXAMPLE[1]).includes('to=gut') && voyageHref(EXAMPLE[1]).includes('buoy=booming'), `GO INSIDE: ${voyageHref(EXAMPLE[1])}`);
+
+// ---- the loop in a browser
+const root = fileURLToPath(new URL('..', import.meta.url));
+const server = await createServer({ root, server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
+await server.listen();
+const base = `http://127.0.0.1:${server.httpServer.address().port}`;
+const browser = await chromium.launch({ channel: 'chromium', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({ viewport: { width: 1280, height: 860 } });
+const errors = [];
+page.on('pageerror', e => errors.push(String(e)));
+const bm = () => page.evaluate(() => window.bodymap.state);
+
+await page.goto(`${base}/bodymap.html`);
+await page.waitForFunction(() => window.bodymap, null, { timeout: 30000 });
+ok((await bm()).spots.length === 0, 'opens empty (a new browser has no map)');
+// click the left ankle: the canvas's own transform, from the voyage frame to the screen
+const at = await page.evaluate(() => {
+  const c = document.querySelector('#bm-view'), r = c.getBoundingClientRect();
+  const S = Math.min(c.clientHeight / 1.95, c.clientWidth / 0.95), OX = c.clientWidth / 2, OY = c.clientHeight - 0.06 * S;
+  return [[0.1, 0.12], [0.0, 1.06]].map(([x, y]) => [r.left + OX + x * S, r.top + OY - y * S]);
+});
+await page.selectOption('#bm-word', 'throbbing');
+await page.mouse.click(at[0][0], at[0][1]);
+await page.selectOption('#bm-word', 'booming');
+await page.mouse.click(at[1][0], at[1][1]);
+let s = await bm();
+ok(s.spots.length === 2 && s.spots[0].region === 'ankle-l' && s.spots[1].region === 'belly', `two spots: ${s.spots.map(x => `${x.region} ${x.sensation}`).join(', ')}`);
+ok(s.spots[0].bed === 'arterioles' && s.spots[1].bed === 'villi', `inside: a throb the vessels, the rumble the gut (${s.spots.map(x => x.bed).join(', ')})`);
+ok(await page.evaluate(() => JSON.parse(localStorage.getItem('usm-bodymap-v1')).length) === 2, 'kept in this browser');
+await page.selectOption('[data-spot] [data-k="sensation"]', 'aching');
+ok((await bm()).spots[0].bed === 'tendon', 'the ankle\'s throb changed to an ache: inside, the tendon');
+for (const look of ['thermal', 'night', 'sonar', 'plain']) {
+  await page.click(`[data-look="${look}"]`);
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: `${out}${look}.png` });
+}
+ok((await bm()).look === 'plain' && new URL(page.url()).searchParams.get('look') === 'plain', 'the four looks, the address keeps the look');
+const href = await page.getAttribute('[data-spot] .bm-go', 'href');
+ok(href.includes('to=foot-l') && href.includes('bed=tendon') && href.includes('buoy=aching'), `GO INSIDE the ankle: ${href}`);
+
+// the voyage: fly in, arrive in the tendon, launch the buoy
+await page.goto(`${base}/${href.replace('./', '')}`);
+await page.waitForFunction(() => window.voyage, null, { timeout: 30000 });
+ok(!(await page.isHidden('#vy-buoy')) && (await page.textContent('#vy-buoy-what')).includes('tendon'), `the voyage offers the buoy: ${await page.textContent('#vy-buoy-what')}`);
+await page.uncheck('#vy-sound');
+await page.evaluate(() => { window.voyage.speed = 2; });
+await page.waitForFunction(() => window.voyage.state.sigma <= 7, null, { timeout: 30000 }).catch(() => {});
+await page.evaluate(() => { window.voyage.sigma = 6; });
+await page.waitForTimeout(800);
+ok((await page.evaluate(() => window.voyage.state.bed)) === 'tendon', 'σ 6 at the ankle: inside the tendon');
+await page.screenshot({ path: `${out}tendon.png` });
+await page.click('#vy-launch');
+await page.waitForTimeout(4000);
+let v = await page.evaluate(() => window.voyage.state);
+ok(v.buoys.length === 1 && v.buoys[0].bed === 'tendon' && v.buoys[0].pings >= 1, `the SOMABUOY on station: ${JSON.stringify(v.buoys)}`);
+await page.screenshot({ path: `${out}buoy.png` });
+ok(await page.evaluate(() => JSON.parse(localStorage.getItem('usm-somabuoys-v1')).length) === 1, 'the buoy kept in this browser');
+await page.click('#vy-back');
+await page.waitForFunction(() => window.bodymap, null, { timeout: 30000 });
+ok((await page.textContent('#bm-spots')).includes('SOMABUOY ON STATION') && (await bm()).buoys.length === 1, 'back on the map: the ankle has its buoy');
+await page.screenshot({ path: `${out}contact.png` });
+
+// pins and needles: the nerve, its signal firing
+await page.goto(`${base}/voyage.html?from=heart&to=hand-l&view=inside&bed=nerve&buoy=tingling&i=2&spot=x`);
+await page.waitForFunction(() => window.voyage, null, { timeout: 30000 });
+await page.evaluate(() => { window.voyage.sigma = 6; });
+await page.waitForTimeout(1200);
+ok((await page.evaluate(() => window.voyage.state.bed)) === 'nerve', 'pins and needles: inside a nerve');
+await page.screenshot({ path: `${out}nerve.png` });
+await page.goto(`${base}/voyage.html?from=heart&to=foot-r&view=inside&bed=muscle`);
+await page.waitForFunction(() => window.voyage, null, { timeout: 30000 });
+await page.evaluate(() => { window.voyage.sigma = 6; });
+await page.waitForTimeout(1000);
+ok((await page.evaluate(() => window.voyage.state.bed)) === 'muscle' && await page.isHidden('#vy-buoy'), 'a muscle, and no buoy offered without a feeling');
+await page.screenshot({ path: `${out}muscle.png` });
+ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
+
+await browser.close();
+await server.close();
+console.log(failed ? `bodymap check: ${failed} FAILED` : 'bodymap check: PASS');
+process.exit(failed ? 1 : 0);

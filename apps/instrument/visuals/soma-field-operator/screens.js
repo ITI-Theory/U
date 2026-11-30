@@ -478,6 +478,7 @@ export function createEngineRoom({ screens, setParam, readParams, styleKeys }) {
         <a class="engine-room__tiles" href="./tiles.html" target="_blank" rel="noopener">TILES ▸</a>
         <a class="engine-room__graph" href="./graph.html" target="_blank" rel="noopener" title="The development graph: every thread of the chats and what became of it, dead ends kept (ISS-136)">GRAPH ▸</a>
         <a class="engine-room__graph" href="./ship.html" target="_blank" rel="noopener" title="The vessel: the Soma Machine as a ship, wire, field or silver (ISS-145)">VESSEL ▸</a>
+        <a class="engine-room__graph" href="./bodymap.html" target="_blank" rel="noopener" title="The body map: say where and what you feel, go inside, launch a SOMABUOY (ISS-146); private, this browser only">BODY MAP ▸</a>
         ${Object.entries(LAYOUTS).map(([id, l]) => `<button type="button" data-layout="${id}" title="${l.windows.map(w => `${w.place}: ${w.role}${w.hash ? ` (${w.hash})` : ''}${w.note ? `, ${w.note}` : ''}`).join('; ')}">${l.title}</button>`).join('')}
       </fieldset>
       <fieldset data-rice><legend>RICE</legend>

@@ -10002,3 +10002,54 @@ H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseT
       panels as cockpit screens. `check:ship` 24 ok.)
 - [ ] Phase 4: the film's shrink: from outside, the lever down shrinks the ship into the world (the voyage's shrink).
 - [ ] Phase 5: START as a setting: the vessel (default) or THE WORLDS; tours and addresses unchanged.
+
+## ISS-146: The body map and the SOMABUOY: a body scan, the journey inside, the source that stays — OPEN
+{{Tags area.app}}
+{{Fields date.created=2026-11-30, date.start=2026-11-30, date.end=, epic=ISS-132-big-bang}}
+
+**Author, 30 Nov 02:00:** "a personal body scan ... the ontology for this can't be that huge ... and BRECVEMA is here
+as well ... a body heat map (also emotions linked) from the outside POV ... (note it's a body MAP) ... a tour/journey,
+going INSIDE the body ... and then, here is the cool bit ... I 'launch' like a mini torpedo a slow 'tube' that just
+stops and floats ... like a satellite ... and this is now the SOURCE of the poke that I defined before, and the music
+fits ... next stop ... these can work at any zoom level, right?" And (the form): "I luv the fact that it's sonar ... a
+radar inside the USM ... should give a body map ... night vision image style overlay ... thermal imaging style images";
+personal maps private. The device's name: SOMABUOY, after the sonobuoy (dropped from a craft, it floats and pings).
+
+What the chats had: 21 Nov (20261121_220226, the heartbeat-poke thread): the Gestalt body scan, hotspots on a body
+map, a heat map summing the kernel over the spots, "selecting a hotspot sets it as the flight plan's waypoint [C]", the
+dive "from the whole-body overview into the micro-theatre of that throb" (ISS-127's note (4)); not built until now.
+New on 30 Nov: the words said, the buoy that stays as the source, the looks. In the theory: the buoy is the field
+equation's source term J(x, t), placed; the same term at every level (at the foam a poke makes matter, ISS-104).
+
+Sourced: the words are the McGill Pain Questionnaire's classes (Melzack 1975: 78 words in 20 classes; "throbbing" in
+the first), tingling and numbness, the gut's rumbling, and pleasant words; the map after the bodily maps of emotions
+(Nummenmaa, Glerean, Hari and Hietanen 2014, PNAS 111, 646: 701 people coloured body silhouettes, each emotion a
+distinct map, the same in West European and East Asian samples). ILS (the author's question): the localizer and the
+glide slope guide the approach; the marker beacons (outer, middle, inner) are the devices on the ground that emit,
+each lighting its lamp and sounding its tone in the cockpit (to check before it is used in public). Interpretive: the
+heat (each spot's response as the programme's kernel), the buoys' rhythms but the pulse's and the gut's, the looks.
+Nothing diagnoses anything; a person's own map is kept in their browser only.
+
+- [x] (30 Nov, Copilot) THE BODY MAP (bodymap.html, BODY MAP ▸ in the Engine Room; bodymap-data.js): a body in the
+      voyage's own frame; a click adds a spot (a word of twelve, an intensity 0 to 3 as the short-form McGill's, a
+      feeling of eleven), snapped to one of 25 regions; the heat as the sum of the kernel over the spots, each pulsing
+      at its rhythm; four looks: THERMAL (ironbow, the body's own warmth: the core warm, the hands and feet cool),
+      NIGHT VISION (green phosphor, scan lines), SONAR (a sweep from the heart, the spots and buoys its contacts) and
+      PLAIN. Kept in localStorage only; EXAMPLE a made-up map. GO INSIDE ▸ per spot, THE JOURNEY ▸ the strongest
+      first.
+- [x] (30 Nov, Copilot) Inside: the voyage flies to the spot's place, into what the feeling or the place says: three
+      new interiors, the tendon (crimped collagen bundles, tenocytes), the nerve (axons in myelin, the nodes, the
+      signal running: many and unasked for pins and needles, none for numbness) and muscle (striated fibres); and the
+      gut, the lungs, a vessel as they were. The shrink stops at the place when there is a buoy to launch.
+- [x] (30 Nov, Copilot) The SOMABUOY: LAUNCH (or B) at the place; it stays, its lamp and a ring pinging at the
+      sensation's rhythm (a throb at the pulse, pins and needles fast, the gut's slow wave), a soft tone per word
+      (marker-beacon-like: a pattern each); ON AIR: its pings poke the other screens, and so their music. Kept in the
+      browser; back on the map it is a contact ("SOMABUOY ON STATION"). `npm run check:bodymap` (22 ok;
+      bld/bodymap/).
+- [ ] The music: a buoy's pings into the score as BRECVEMA's rhythmic entrainment (R) and brain stem reflex (B), the
+      word's character as timbre (the hook and the console, ISS-124 and ISS-120).
+- [ ] The radar in the cockpit (ISS-145): the sonar look as the vessel's own screen, the buoys its contacts; the
+      journey an ILS approach to each (the localizer and glide slope as the flight plan's needles, a marker lamp and
+      tone as each buoy comes near); then the buoy at any level (a poke's source at the foam, a pulsar's at the stars).
+- [ ] The body from behind (the Achilles, the back) and a 3D body to place spots on; the regions' words checked by the
+      author; UAT: a body scan done with the map, the journey, a buoy launched, how it feels.

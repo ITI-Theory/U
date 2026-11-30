@@ -21,6 +21,7 @@
     "check:voyage": "node scripts/voyage-check.mjs",
     "check:graph": "node scripts/graph-check.mjs",
     "check:ship": "node scripts/ship-check.mjs",
+    "check:bodymap": "node scripts/bodymap-check.mjs",
     "check:settings": "node scripts/settings-check.mjs",
     "check:mobile": "node scripts/mobile-check.mjs",
     "check:pwa": "npm run build && node scripts/pwa-check.mjs"

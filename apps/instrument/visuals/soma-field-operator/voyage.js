@@ -10,6 +10,7 @@
 
 import * as THREE from 'three';
 import { PLACES, SCALES, TOTALS, VESSELS, flightPlan, legs, treeTotals, generations } from './voyage-body.js';
+import { SENSATIONS, sensationOf, pingHz } from './bodymap-data.js';
 
 const $ = id => document.getElementById(id);
 const P = k => new THREE.Vector3(...PLACES[k].p);
@@ -234,6 +235,61 @@ function buildBed(which) {
         add(pts, 0.32);
       }
     }
+  } else if (which === 'tendon') {
+    // inside a tendon: bundles of collagen fibres running one way, each crimped (the wave that lets it stretch), the
+    // tendon cells (tenocytes) long and flat between them, a few capillaries; the Achilles' is the body's strongest
+    const fibre = new THREE.MeshStandardMaterial({ color: '#f3e7d3', emissive: pal.glow, emissiveIntensity: 0.12, roughness: 0.7 });
+    for (let q = 0; q < 60; q++) {
+      const x = (rand() - 0.5) * 34, y = (rand() - 0.5) * 22, ph = rand() * 6.283, amp = 0.35 + rand() * 0.3;
+      const pts = Array.from({ length: 30 }, (_, t) => new THREE.Vector3(x + Math.sin(t * 0.9 + ph) * amp, y + Math.cos(t * 0.45 + ph) * amp * 0.4, 30 - t * 2.2));
+      bedGroup.add(tubeAlong(pts, 0.55 + rand() * 0.35, fibre));
+    }
+    const cellMat = new THREE.MeshStandardMaterial({ color: '#8f7bff', emissive: '#3a2a9a', roughness: 0.6 });
+    for (let q = 0; q < 26; q++) {
+      const c = new THREE.Mesh(new THREE.CapsuleGeometry(0.35, 3.2, 6, 10), cellMat);
+      c.position.set((rand() - 0.5) * 32, (rand() - 0.5) * 20, (rand() - 0.5) * 50);
+      c.rotation.x = Math.PI / 2;
+      bedGroup.add(c);
+    }
+    for (let q = 0; q < 4; q++) add([new THREE.Vector3((rand() - 0.5) * 30, (rand() - 0.5) * 18, 30), new THREE.Vector3((rand() - 0.5) * 30, (rand() - 0.5) * 18, 0), new THREE.Vector3((rand() - 0.5) * 30, (rand() - 0.5) * 18, -30)], 0.42);
+  } else if (which === 'nerve') {
+    // inside a nerve: axons in their myelin (the white sheath, wound in segments), the gaps between them (the nodes of
+    // Ranvier) where the signal jumps; a signal running down one axon (pins and needles: they fire unasked; numbness:
+    // they fall quiet)
+    const myelin = new THREE.MeshStandardMaterial({ color: '#f5f2ea', emissive: pal.glow, emissiveIntensity: 0.1, roughness: 0.5, transparent: true, opacity: 0.85 });
+    const axon = new THREE.MeshStandardMaterial({ color: '#ffd166', emissive: '#7a5200', emissiveIntensity: 0.4 });
+    const axons = [];
+    for (let q = 0; q < 9; q++) {
+      const x = (q % 3 - 1) * 9 + (rand() - 0.5) * 2, y = (Math.floor(q / 3) - 1) * 9 + (rand() - 0.5) * 2;
+      const core = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 90, 12), axon);
+      core.rotation.x = Math.PI / 2; core.position.set(x, y, 0);
+      bedGroup.add(core);
+      for (let z = -42; z < 42; z += 8) {
+        const seg = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 7, 24), myelin);
+        seg.rotation.x = Math.PI / 2; seg.position.set(x, y, z + 4);
+        bedGroup.add(seg);
+      }
+      axons.push(new THREE.CatmullRomCurve3([new THREE.Vector3(x, y, 45), new THREE.Vector3(x, y, -45)]));
+    }
+    bedGroup.userData.axons = axons;
+    bedGroup.userData.signal = true;
+  } else if (which === 'muscle') {
+    // inside a muscle: fibres side by side, each striped (the sarcomeres, the contractile units, about 2.5 µm apart)
+    const stripes = document.createElement('canvas');
+    stripes.width = 8; stripes.height = 64;
+    const sg = stripes.getContext('2d');
+    for (let y = 0; y < 64; y += 8) { sg.fillStyle = '#c0394b'; sg.fillRect(0, y, 8, 5); sg.fillStyle = '#ffb3c1'; sg.fillRect(0, y + 5, 8, 3); }
+    const tex = new THREE.CanvasTexture(stripes);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(1, 18);
+    const mat = new THREE.MeshStandardMaterial({ map: tex, emissive: pal.glow, emissiveIntensity: 0.08, roughness: 0.6 });
+    for (let q = 0; q < 30; q++) {
+      const f = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 80, 20), mat);
+      f.rotation.x = Math.PI / 2;
+      f.position.set((q % 6 - 2.5) * 5.2 + (rand() - 0.5), (Math.floor(q / 6) - 2) * 5.2 + (rand() - 0.5), 0);
+      bedGroup.add(f);
+    }
+    for (let q = 0; q < 6; q++) add([new THREE.Vector3((rand() - 0.5) * 28, (rand() - 0.5) * 24, 40), new THREE.Vector3((rand() - 0.5) * 28, (rand() - 0.5) * 24, -40)], 0.4);
   } else if (which === 'glomerulus') {
     // a knot of capillary loops inside Bowman's capsule (about 200 µm)
     bedGroup.add(new THREE.Mesh(new THREE.SphereGeometry(11, 32, 24), new THREE.MeshStandardMaterial({ color: '#fff0c8', transparent: true, opacity: 0.12, side: THREE.DoubleSide })));
@@ -303,9 +359,91 @@ function buildBed(which) {
 const bedOf = () => {
   if (state.sigma >= 8) return null;
   if (state.sigma >= 7) return 'arterioles';
-  if (state.sigma >= 6) return PLACES[state.plan.at(-1)]?.bed ?? 'capillaries';
+  if (state.sigma >= 6) return BED_PARAM || (PLACES[state.plan.at(-1)]?.bed ?? 'capillaries');
   return 'cell';
 };
+
+// ---------------------------------------------------------------- the SOMABUOY (ISS-146): launched where a feeling is,
+// it stays and pings at the sensation's rhythm: the source of that poke (the J of the field equation, placed). Named for
+// the sonobuoy, dropped from a craft to float and ping. Its tone after an ILS marker beacon's: each buoy a pattern.
+const BED_PARAM = ['tendon', 'nerve', 'muscle', 'villi', 'alveoli', 'glomerulus', 'skin', 'neuron', 'arterioles', 'capillaries'].includes(params.get('bed')) ? params.get('bed') : '';
+const BUOY = SENSATIONS.some(s => s.id === params.get('buoy')) ? { sensation: params.get('buoy'), intensity: Math.max(0, Math.min(3, Number(params.get('i')) || 2)), spot: params.get('spot') || '' } : null;
+const buoys = [];
+let audio = null, lastTone = 0, lastAir = 0;
+function ping(b) {
+  const now = performance.now();
+  if ($('vy-air')?.checked && now - lastAir > 1000) {
+    lastAir = now;
+    air?.postMessage({ type: 'poke', strength: 0.2 + 0.25 * b.intensity, from: 'voyage', mid: `vy-${now}-${Math.random().toString(36).slice(2)}` });
+  }
+  if (!$('vy-sound')?.checked || now - lastTone < 400) return;
+  lastTone = now;
+  try {
+    audio ??= new AudioContext();
+    const t = audio.currentTime, f = { throbbing: 400, booming: 110, tingling: 3000, numb: 220, sharp: 1300 }[b.sensation] ?? 660;
+    const o = audio.createOscillator(), gn = audio.createGain();
+    o.type = 'sine'; o.frequency.value = f;
+    gn.gain.setValueAtTime(0, t);
+    gn.gain.linearRampToValueAtTime(0.06 + 0.03 * b.intensity, t + 0.02);
+    gn.gain.exponentialRampToValueAtTime(0.0005, t + 0.35);
+    o.connect(gn).connect(audio.destination);
+    o.start(t); o.stop(t + 0.36);
+  } catch { /* no sound: the light still pings */ }
+}
+const air = 'BroadcastChannel' in globalThis ? new BroadcastChannel('soma-screens') : null;
+function launchBuoy() {
+  if (!BUOY || !bedOf()) return;
+  const sen = sensationOf(BUOY.sensation);
+  const g = new THREE.Group();
+  const hullMat = new THREE.LineBasicMaterial({ color: sen.colour });
+  g.add(new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.CapsuleGeometry(0.35, 1.1, 4, 10)), hullMat));
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 10), new THREE.MeshBasicMaterial({ color: sen.colour }));
+  lamp.position.y = 0.8;
+  const ring = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshBasicMaterial({ color: sen.colour, wireframe: true, transparent: true, opacity: 0.5 }));
+  g.add(lamp, ring);
+  const ahead = new THREE.Vector3(0, 0, -6).applyQuaternion(camera.quaternion);
+  g.position.copy(camera.position).add(ahead);
+  scene.add(g);
+  const b = { ...BUOY, group: g, lamp, ring, born: clock.elapsedTime, bed: bedOf(), last: -1 };
+  buoys.push(b);
+  try {
+    const all = JSON.parse(localStorage.getItem('usm-somabuoys-v1') ?? '[]').filter(x => x.spot !== BUOY.spot || !BUOY.spot);
+    all.push({ spot: BUOY.spot, sensation: BUOY.sensation, intensity: BUOY.intensity, bed: b.bed, to: state.plan.at(-1), at: new Date().toISOString() });
+    localStorage.setItem('usm-somabuoys-v1', JSON.stringify(all));
+  } catch { /* private browsing: the buoy stays for this visit */ }
+  $('vy-launch').textContent = 'SOMABUOY ON STATION ✓';
+  hud();
+}
+function stepBuoys(t) {
+  for (const b of buoys) {
+    const hz = pingHz(b.sensation), ph = ((t - b.born) * hz) % 1, n = Math.floor((t - b.born) * hz);
+    b.group.position.y += Math.sin(t * 0.8) * 0.002;
+    b.group.rotation.y = t * 0.3;
+    const quiet = b.sensation === 'numb';
+    b.ring.scale.setScalar(0.5 + ph * (quiet ? 2 : 4 + b.intensity * 2));
+    b.ring.material.opacity = (1 - ph) * (quiet ? 0.15 : 0.55);
+    b.lamp.material.color.set(ph < 0.12 ? '#ffffff' : sensationOf(b.sensation).colour);
+    if (n !== b.last) { b.last = n; ping(b); }
+  }
+}
+// the nerve's signal: a light running down an axon (pins and needles: many, unasked; numbness: none)
+const signalDots = [];
+function stepSignal(t, dt) {
+  const curves = bedGroup.userData.axons ?? [];
+  if (!bedGroup.visible || !bedGroup.userData.signal || !curves.length) { for (const d of signalDots) d.mesh.visible = false; return; }
+  const want = BUOY?.sensation === 'numb' ? 0 : BUOY?.sensation === 'tingling' ? 12 : 3;
+  while (signalDots.length < want) {
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.9, 12, 10), new THREE.MeshBasicMaterial({ color: '#ffffff' }));
+    scene.add(mesh);
+    signalDots.push({ mesh, c: Math.floor(Math.random() * curves.length), u: Math.random() });
+  }
+  signalDots.forEach((d, k) => {
+    d.mesh.visible = k < want;
+    d.u += dt * (BUOY?.sensation === 'tingling' ? 0.6 + Math.random() * 0.4 : 0.25);
+    if (d.u > 1) { d.u = 0; d.c = Math.floor(Math.random() * curves.length); }
+    d.mesh.position.copy(curves[d.c].getPointAt(d.u));
+  });
+}
 
 // ---------------------------------------------------------------- input: the manual detour
 const keys = new Set();
@@ -314,6 +452,7 @@ addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) { keys.add(k); state.manual = true; e.preventDefault(); }
   if (k === 'r') { state.manual = false; }
+  if (k === 'b') launchBuoy();
   if (k === ' ') { state.paused = !state.paused; e.preventDefault(); }
 });
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
@@ -397,7 +536,7 @@ function hud() {
   const scale = SCALES.find(s => s.sigma === Math.round(state.sigma)) ?? SCALES[0];
   hudText('vy-now', 18, innerHeight - 72).textContent = state.sigma >= 8
     ? `NOW: ${PLACES[here]?.name ?? ''} ➔ ${PLACES[next]?.name ?? ''}${d ? `  Ø ${d} mm` : ''}`
-    : `NOW: ${scale.name} (${scale.size}) · ${bedOf()?.toUpperCase()}`;
+    : `NOW: ${state.sigma === 6 && BED_PARAM ? `INSIDE THE ${BED_PARAM.toUpperCase()} (cells and fibres, µm)` : `${scale.name} (${scale.size}) · ${bedOf()?.toUpperCase()}`}${buoys.length ? ' · SOMABUOY ON STATION' : ''}`;
   hudText('vy-prog', 18, innerHeight - 52).textContent = `PROGRESS ${Math.round(100 * state.u)}%  ·  ${(state.u * (state.length ?? 0) * 100).toFixed(1)} of ${((state.length ?? 0) * 100).toFixed(1)} cm (the plan's ${L.length ? (L.length * 100).toFixed(0) : 0} cm straight)`;
   hudText('vy-mode', W - 18, innerHeight - 72, 'end').textContent = `${state.view === 'outside' ? 'OUTSIDE' : state.manual ? 'MANUAL · R RE-ENGAGES' : 'AUTOPILOT'}${state.paused ? ' · PAUSED' : ''}`;
   hudText('vy-sigma-t', W - 18, innerHeight - 52, 'end').textContent = `σ ${state.sigma}  ${scale.name}  ${scale.size}`;
@@ -428,7 +567,7 @@ function frame() {
     // drift slowly through the cathedral
     state.bedTime += dt * (state.paused ? 0 : 1);
     // arrived on the autopilot, the zoom operator goes on shrinking, a stage every 12 s, down to the cell
-    if (state.autoShrink && state.bedTime > 12 && state.sigma > 5) { state.sigma -= 1; $('vy-sigma').value = state.sigma; state.bedTime = 0; }
+    if (state.autoShrink && state.bedTime > 12 && state.sigma > (BUOY ? 6 : 5)) { state.sigma -= 1; $('vy-sigma').value = state.sigma; state.bedTime = 0; }
     const R = bed === 'cell' ? 14 : 24;
     camera.position.set(Math.sin(state.bedTime * 0.05) * R * 0.6, Math.sin(state.bedTime * 0.03) * 4, Math.cos(state.bedTime * 0.05) * R * 0.6);
     camera.near = 0.01; camera.far = 400; camera.updateProjectionMatrix();
@@ -504,6 +643,9 @@ function frame() {
     }
   }
   renderer.render(scene, camera);
+  stepBuoys(t);
+  stepSignal(t, dt);
+  for (const b of buoys) b.group.visible = bedOf() === b.bed;
   if ((hudTick += dt) > 0.1) { hudTick = 0; hud(); }
   requestAnimationFrame(frame);
 }
@@ -521,9 +663,16 @@ $('vy-sigma').value = state.sigma;
 buildPlan();
 const tt = treeTotals();
 $('vy-totals').textContent = `${TOTALS.quoted}; ${TOTALS.note}. Here, Murray's law hung under these named vessels (${(tt.named_m).toFixed(1)} m of them) down to 8 µm gives about ${(tt.capillaries / 1e9).toFixed(0)} billion capillaries (from a 25 mm aorta, ${generations(25)} halvings): the counts' order.`;
-$('vy-back').onclick = () => { location.href = './index.html'; };
+$('vy-back').onclick = () => { location.href = params.get('back') === 'bodymap' ? './bodymap.html' : './index.html'; };
+if (params.get('back') === 'bodymap') $('vy-back').textContent = '◂ THE BODY MAP';
+if (BUOY) {
+  $('vy-buoy').hidden = false;
+  $('vy-buoy-what').textContent = `${sensationOf(BUOY.sensation).label.toLowerCase()}, ${['none', 'mild', 'moderate', 'severe'][BUOY.intensity]}: inside, ${BED_PARAM || 'the bed'}`;
+  $('vy-launch').onclick = launchBuoy;
+}
 // for the checks and the tour language: the state, and a way to fly
-window.voyage = { get state() { return { plan: [...state.plan], u: state.u, sigma: state.sigma, view: state.view, bed: bedOf(), manual: state.manual }; },
+window.voyage = { get state() { return { plan: [...state.plan], u: state.u, sigma: state.sigma, view: state.view, bed: bedOf(), manual: state.manual, buoys: buoys.map(b => ({ sensation: b.sensation, bed: b.bed, pings: b.last + 1 })) }; },
+  launch: launchBuoy,
   fly(from, to, via = '') { state.from = from; state.to = to; state.via = via; state.view = 'inside'; state.sigma = 8; buildPlan(); },
   set sigma(s) { state.sigma = s; $('vy-sigma').value = s; },
   set speed(v) { state.speed = v; } };

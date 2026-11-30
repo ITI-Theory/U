@@ -20,6 +20,8 @@ export default defineConfig({
         graph: fileURLToPath(new URL("./graph.html", import.meta.url)),
         // the Soma Machine as a vessel, phase 1: the ship and its skins (ISS-145)
         ship: fileURLToPath(new URL("./ship.html", import.meta.url)),
+        // the body map: a person's body scan, the journey inside, the SOMABUOYs (ISS-146)
+        bodymap: fileURLToPath(new URL("./bodymap.html", import.meta.url)),
       },
     },
   },
