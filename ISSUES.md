@@ -9977,7 +9977,8 @@ where the shrink would teach most. A voyage into a cell from real microscopy in 
 H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseTooLargeError); a new one deletes the old.
 
 - [ ] For the author: HAL-UAT's conversation: export it and clear it, or a fresh notebook for H-AL's questions (the
-      vessel's question is ready: Copilot's session, hal-vessel).
+      vessel's question is ready: Copilot's session, hal-vessel). The final scope check by H-AL waits on it too
+      (thread 20261127_033130 hal-scope-check).
 - [x] (30 Nov 01:4x, Copilot) Phase 1: the vessel. A procedural wireframe hull (a round sub, a bubble canopy, fins), its mesh density a dial
       (pencil-dense to sparse); three skins: WIRE, FIELD (the wires pulse, shocks run down them, the heartbeat and POKE
       in them) and SILVER; labelled interpretive (the vessel a field excitation, the programme's reading).
