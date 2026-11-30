@@ -17,6 +17,12 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   and a chat marked up by its threads (`make -C sherlock chat-markup CHAT=STAMP`, private). START is a setting
   (ISS-145 phase 5; THE WORLDS by default). The parser now reads the AI Exporter's layout. What the AI knows at the
   start, and why it had to look up the import: ISS-147. HAL-UAT: two notebooks, the plan in ISS-145.
+- **30 Nov, late.** The theory in the brain too: thoughts.html has the model's 805 claims as rings coloured by
+  evidence, where a claim names a place it sits there, a BRECVEMA mechanism at Juslin's regions, else by its paper
+  (registry/thought-regions.yaml). The neovim-rice chat's cockpit: usc-vim's layout keys (Space M make, Space E a
+  tree, Space o the minimap, tabs, git in the margin, .nvim.lua), USM's shell riced, the Stream Deck profiles
+  (U.Dot/streamdeck, the PFD and the MFD's four pages) and THE KEYS on a tablet (keys.html, through the bridge into
+  usc-vim). THE FIELD AROUND YOU (aura.html): the body map as a field of light round the body (ISS-127).
 
 - **The vessel (ISS-145, the author's design, 30 Nov).** The Soma Machine as a round sub drawn in lines (ship.html,
   VESSEL in the Engine Room): WIRE (density, a pencil sketch), FIELD (the hull breathes, shocks down the wires, POKE
