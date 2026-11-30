@@ -206,10 +206,39 @@ run at a time, so run the targets one after another.
 | `python usc.py graph [USF\|USM\|USC]` | the links model drawn, one product at a time (`bld/sherlock/thoughts-*.dot`) |
 | `python usc.py app` | USC's state for the Engine Room, counts only (`public/model/usc.json`; run by `make -C sherlock usm-data`) |
 | `python usc.py how` (`make -C sherlock how`) | how USC works, as Lean: `sherlock/UscHow.lean`'s steps, their order and targets proved against the Makefile |
-| `python usc.py gaps` | what the issues and chats leave unaddressed: threads queued but uncovered (G1), waiting with a parked issue (G2), areas no live issue owns (G3), boxes that say done (G4), issues never moved (G5), homeless ideas with a home (G6), chats grown past their affidavit (G7), issues closed without naming a queued thread (G8) -> `bld/sherlock/gaps.txt` |
+| `python usc.py gaps` | what the issues and chats leave unaddressed: threads queued but uncovered (G1), waiting with a parked issue (G2), areas no live issue owns (G3), boxes that say done (G4), issues never moved (G5), homeless ideas with a home (G6), chats grown past their affidavit (G7), issues closed without naming a queued thread (G8), queued threads named only by their routing box (G9) -> `bld/sherlock/gaps.txt` |
 | `python usc.py view [NAME] [--group G] [--sort S] [--filter T]` | the issues sliced by a view (`docs/agent/views/NAME.md`), JSON for `:UscIssues`; `--list` lists the views |
 | `python chats.py outline FILE` | one chat's prompts and its threads' fates as JSON (`:UscChat`'s outline) |
 | `make -C sherlock chat-pages` | the chats as a reference: a page per chat, its threads and their fates (`bld/usc/chats/`) |
+
+**Importing a chat, one at a time** (30 Nov; the first was the neovim-rice chat, 20261130_182800; the steps in
+full are in Me's README, "save and import chats"):
+
+1. **Land it** in `Me/chats/Inbox/` with the shared header (`make -C ../../Me/chats check`). A chat saved by hand
+   carries `session: aimode-YYYYMMDDTHHMM`, to the minute: a later Takeout recognises it and skips its copy.
+2. **Read it as threads** in its affidavit: one per idea, its prompts, a turn in the answer said in the topic. What
+   the author asked or chose counts; the assistant's suggestions do not.
+3. **Check each thread against what is built** before its fate: `implemented` with a witness (a path relative to
+   its repo's root, a commit, an issue) or `queued` to an issue. Most of the work is here: read the folders' own
+   notes (READMEs, `sources.yaml`) and this table first (ISS-147).
+4. **Give each queued thread its own box** in that issue (`STAMP thread-id: what is wanted`; G9 otherwise).
+5. **Check**: `python chats.py triage` (0 errors), `python usc.py gaps` (all 0); `python chats.py chronicle`, then
+   `make -C sherlock devgraph`, so the graph shows it.
+
+**The UAT of an import** (the author and Copilot together, on the chat): are the threads the right cut, are the
+fates right, what was missed (the neovim-rice chat's: the Garmin analogy, kept as design, and its trigger, the Stream
+Decks)? Then look at it:
+
+| View | What it shows |
+|:--|:--|
+| `graph.html` | the development graph: threads by month and product, their fates, the dead ends kept |
+| `graph.html?chat=STAMP` | one chat: its threads, their concepts and issues; faint, what is near (a long line across is a link between chats) |
+| `graph.html?view=network` | all the chats as a network: a family of concepts a colour, the faint lines between families |
+| `graph.html?view=brain` | the thoughts as a brain (INTERPRETIVE, a memory palace): a ball per region (Yeo's seven networks, the hippocampus, the cerebellum), each region's parts as rings; `&split=1` the hemispheres from above; a region or part flies to its place in the voyage. Which region each concept goes in: `registry/thought-regions.yaml` (the author's to correct; then `make -C sherlock devgraph`) |
+| `npm run cytoscape [-- STAMP]` (app folder) | the network into Cytoscape Desktop (CyREST, port 1234; needs a full Java 17 JDK), its colours on black |
+
+`make -C ../../Me/chats index` writes the chats' index (every chat and thread with its fate, a small NotebookLM
+source); `make -C ../../Me/chats collate` keeps every volume under NotebookLM's 500,000 words a source.
 
 **Tagging a line.** Put the tag on its own line, where the thing was said: in a chat (`Me/chats/Inbox`) or in
 `ISSUES.md`, the only places allowed until the builds strip tags (ISS-081):
