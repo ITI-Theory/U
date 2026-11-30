@@ -10194,12 +10194,16 @@ H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseT
       31 ok; every form in bld/ship/forms/ (sheet.png). For the author: the forms' look (the bird and the brain's
       wave are the weakest).
 
-- [ ] (1 Dec 00:4x, author: "as a kid, i loved Mr Benn ... and that's what we are building ... if we can explain it
+- [x] (1 Dec 00:4x, author: "as a kid, i loved Mr Benn ... and that's what we are building ... if we can explain it
       to the Cookie Monster (aka children) we have done it ... in a copyright proof diff way") THE CHANGING ROOM: the
       programme's own take on a children's classic's shape (a costume, a door, a world, a souvenir; the shape only,
       nothing of the show): H-AL offers a rail of costumes, one per floor (vessel-forms.js: the floor's own body,
       Being Barbie's finding that the body owned sets the world's size); the vessel takes the form, the door opens on
       the floor, its cookie-level line said; back with a postcard. The author said yes (1 Dec).
+      (00:46, Copilot: built: changing.html (CHANGING ROOM ▸ in the Engine Room; a third START, SETTINGS ▸ START): 21
+      bodies on a rail, each tagged with its floor, what it is and its line for a child (SAY IT reads it); TRY IT ON
+      morphs you into it; THROUGH THE DOOR opens the Soma Machine on that floor; back again, a postcard on the shelf
+      (this browser only). `check:changing`; ship-check's START cases with it. Left: the cookie lines are drafts.)
 
 ## ISS-146: The body map and the SOMABUOY: a body scan, the journey inside, the source that stays — OPEN
 {{Tags area.app}}

@@ -3,13 +3,16 @@
   <head>
     <meta charset="UTF-8" />
 <script>
-  // START (ISS-145 phase 5; SETTINGS ▸ START, localStorage soma-start): THE VESSEL sends a fresh start to the ship.
-  // An address of its own (a hash, a tile, a screen) or ?start=worlds always opens here; ?start=vessel asks for it.
+  // START (ISS-145 phase 5; SETTINGS ▸ START, localStorage soma-start): THE VESSEL sends a fresh start to the ship,
+  // THE CHANGING ROOM to changing.html.
+  // An address of its own (a hash, a tile, a screen) or ?start=worlds always opens here; ?start=vessel (or changing) asks for it.
   (() => {
     try {
       const q = new URLSearchParams(location.search), s = q.get('start');
       if (location.hash.replace(/^#/, '') || q.has('tile') || q.has('screen') || s === 'worlds') return;
-      if (s === 'vessel' || localStorage.getItem('soma-start') === 'vessel') location.replace('./ship.html');
+      const pages = { vessel: './ship.html', changing: './changing.html' };
+      const go = pages[s] ?? (s ? null : pages[localStorage.getItem('soma-start')]);
+      if (go) location.replace(go);
     } catch { /* no storage: the default start */ }
   })();
 </script>

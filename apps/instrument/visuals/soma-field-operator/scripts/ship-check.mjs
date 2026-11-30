@@ -139,6 +139,7 @@ ok((await at('/index.html', 'vessel')) === '/ship.html', 'START: THE VESSEL: a f
 ok((await at('/index.html#level=stellar', 'vessel')) === '/index.html', 'an address opens where it says, whatever the start');
 ok((await at('/index.html?start=worlds', 'vessel')) === '/index.html', '?start=worlds (the ship\'s way back) never bounces');
 ok((await at('/index.html?start=vessel', '')) === '/ship.html', '?start=vessel asks for the ship');
+ok((await at('/index.html', 'changing')) === '/changing.html', 'START: THE CHANGING ROOM: a fresh start goes to the changing room');
 await page.goto(`${base}/ship.html`);
 await page.waitForSelector('#sh-back', { timeout: 30000 });
 await Promise.all([page.waitForURL(/index\.html\?start=worlds/, { timeout: 30000 }).catch(() => {}), page.click('#sh-back')]);

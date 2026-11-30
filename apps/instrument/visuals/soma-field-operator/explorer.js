@@ -82,7 +82,7 @@ import { createHeartStrap, hrvFromRR } from './heart.js';
 import { createVoice } from './voice.js';
 import { createSnapper } from './snap.js';
 import { who, setWho, rooted, placeName, PROFILES } from './who.js';
-import { startChoice, setStart } from './start.js';
+import { startChoice, setStart, nextStart, START_NAMES } from './start.js';
 import { reward, bleep } from './nostromo.js';
 
 const TAU = Math.PI * 2;
@@ -4158,7 +4158,7 @@ export function createExplorer(hooks = {}) {
     const whoButton = root.querySelector('[data-act="who"]');
     if (whoButton) whoButton.textContent = `EXPLORING AS: ${PROFILES[who() ?? 'u'].label} ⇄`;
     const startButton = root.querySelector('[data-act="start"]');
-    if (startButton) startButton.textContent = `START: ${startChoice() === 'vessel' ? 'THE VESSEL' : 'THE WORLDS'} ⇄`;
+    if (startButton) startButton.textContent = `START: ${START_NAMES[startChoice()]} ⇄`;
     const rootBadge = root.querySelector('.who-badge');
     if (rootBadge) rootBadge.hidden = !rooted();
     STOP_TITLES.worlds = placeName('worlds');
@@ -4840,7 +4840,7 @@ export function createExplorer(hooks = {}) {
       setWho(who() === 'scientist' ? 'u' : 'scientist');
       syncUi();
     } else if (b.dataset.act === 'start') {
-      setStart(startChoice() === 'vessel' ? 'worlds' : 'vessel');
+      setStart(nextStart(startChoice()));
       syncUi();
     } else if (b.dataset.act === 'golf') {
       st.golf = !st.golf;

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The changing room · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #07060a; color: #f3ead8; font: 13px/1.4 'Space Mono', Consolas, monospace; overflow: hidden; }
+  #cr-view { position: fixed; inset: 0; }
+  #cr-view canvas { display: block; }
+  #cr-title { position: fixed; top: 12px; left: 14px; letter-spacing: .14em; color: #ffd166; text-shadow: 0 0 10px rgba(255,209,102,.5); }
+  #cr-title small { display: block; letter-spacing: .03em; color: rgba(243,234,216,.6); margin-top: 3px; max-width: 520px; }
+  #cr-hal { position: fixed; top: 70px; left: 14px; max-width: 460px; padding: 10px 14px; border-left: 3px solid #ff6b4a; background: rgba(20,12,10,.75); }
+  #cr-hal b { color: #ff6b4a; letter-spacing: .1em; }
+  #cr-tag { position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%); width: min(640px, 90vw); text-align: center; padding: 12px 16px; background: #f3ead8; color: #1b1610; border-radius: 4px; box-shadow: 0 6px 30px rgba(0,0,0,.6); }
+  #cr-tag .floor { font-size: 11px; letter-spacing: .12em; color: #7a6a52; }
+  #cr-tag .name { font-size: 18px; font-weight: 700; letter-spacing: .06em; margin: 2px 0 4px; }
+  #cr-tag .what { font-size: 12px; color: #4a3f30; }
+  #cr-tag .child { margin-top: 8px; font-size: 13px; color: #1b1610; border-top: 1px dashed #b9a684; padding-top: 6px; }
+  #cr-tag .child i { color: #7a6a52; font-style: normal; font-size: 11px; }
+  #cr-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; align-items: center; justify-content: center; padding: 14px; }
+  #cr-bar button { font: 700 13px 'Space Mono', monospace; letter-spacing: .06em; color: #1b1610; background: #ffd166; border: 0; padding: 12px 18px; border-radius: 4px; cursor: pointer; }
+  #cr-bar button.quiet { background: #2a2218; color: #e8d9b8; }
+  #cr-bar button:disabled { opacity: .35; cursor: default; }
+  #cr-shelf { position: fixed; top: 12px; right: 12px; width: 210px; max-height: calc(100% - 120px); overflow: auto; }
+  #cr-shelf h3 { margin: 0 0 6px; font-size: 11px; letter-spacing: .12em; color: #ffd166; text-align: right; }
+  .card { background: #f3ead8; color: #1b1610; border-radius: 3px; margin: 0 0 8px; padding: 6px; box-shadow: 0 3px 12px rgba(0,0,0,.5); transform: rotate(var(--tilt)); }
+  .card svg { display: block; width: 100%; height: 90px; background: #10213a; border-radius: 2px; }
+  .card p { margin: 4px 2px 0; font-size: 10px; line-height: 1.3; }
+  .card.new { outline: 3px solid #ffd166; }
+  #cr-fade { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; transition: opacity 1.2s; }
+</style>
+</head>
+<body>
+<div id="cr-view"></div>
+<div id="cr-title">THE CHANGING ROOM<small>Pick a body, try it on, go through the door: at that floor you are that floor's own body. Come back with a postcard.</small></div>
+<div id="cr-hal"><b>H-AL</b> <span id="cr-say"></span></div>
+<div id="cr-shelf"></div>
+<div id="cr-tag"></div>
+<div id="cr-bar">
+  <button type="button" id="cr-prev" class="quiet">◂</button>
+  <button type="button" id="cr-try">TRY IT ON</button>
+  <button type="button" id="cr-door" disabled>THROUGH THE DOOR ▸</button>
+  <button type="button" id="cr-next" class="quiet">▸</button>
+  <button type="button" id="cr-say-it" class="quiet" title="H-AL reads the line for a child aloud">SAY IT</button>
+</div>
+<div id="cr-fade"></div>
+<script type="module" src="./changing.js"></script>
+</body>
+</html>
