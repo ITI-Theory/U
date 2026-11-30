@@ -344,7 +344,11 @@ export function createMother({ getContext }) {
     if (xterm) return;
     xterm = new Terminal({
       cursorBlink: true,
-      fontFamily: '"Space Mono", Consolas, monospace',
+      cursorStyle: 'bar',
+      cursorWidth: 2,
+      // the neovim-rice chat (ISS-144): Neovim's icons from a Nerd Font installed on this machine, behind the app's
+      // own face (not shipped: one of its icon sets has no licence); without it, the icons fall back to boxes
+      fontFamily: '"Space Mono", "Symbols Nerd Font Mono", "JetBrainsMono Nerd Font Mono", Consolas, monospace',
       fontSize: 13,
       theme: shellTheme(),
       allowProposedApi: false,

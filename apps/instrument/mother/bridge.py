@@ -1021,7 +1021,9 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Sec-WebSocket-Accept", _ws_accept(key))
             self.end_headers()
 
-            pty = PtyProcess.spawn(profile["argv"], cwd=str(shell_cwd()), dimensions=(rows, cols))
+            # true colour for Neovim's themes in the browser (the neovim-rice chat, ISS-144)
+            env = dict(os.environ, TERM="xterm-256color", COLORTERM="truecolor")
+            pty = PtyProcess.spawn(profile["argv"], cwd=str(shell_cwd()), dimensions=(rows, cols), env=env)
             stop = threading.Event()
 
             def pump_output() -> None:

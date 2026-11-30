@@ -9989,12 +9989,21 @@ Findings, as the author meets them:
       mini.clue); five queued here, to pick up the Arch way. Its plugin list (neo-tree, codewindow, aerial, bufferline,
       noice, lualine, which-key, gitsigns, fzf-lua) is LazyVim-shaped: mini.nvim, already installed, has a module for
       nearly every one (files, map, tabline, clue, diff, git, pick), so none needs a new plugin.
-- [ ] 20261130_182800 rice-in-browser: Neovim in the browser made to look high-tech: a Nerd Font served by the app,
+- [x] 20261130_182800 rice-in-browser: Neovim in the browser made to look high-tech: a Nerd Font served by the app,
       the glass panel, true colour (COLORTERM) and a glowing cursor in MOTHER's /shell (xterm.js; Space Mono now).
+      (30 Nov 22:26, Copilot: USM's shell: a bar cursor, the glass panel (a cyan edge and glow), true colour (the bridge
+      gives the shell TERM=xterm-256color and COLORTERM=truecolor) and Neovim's icons from Symbols Nerd Font Mono,
+      installed on this machine for this user and named as the terminal's fallback; not shipped, since one of its icon
+      sets (Font Logos) has no licence. Restart the bridge to get the colour.)
 - [ ] 20261130_182800 stack: make from a key (Space m is Markdown's drawn/plain toggle now: another key), git's
       changes in the margin (mini.diff), the PDF reloading in Chrome after make.
-- [ ] 20261130_182800 vscode-layout: a file tree on the left that stays, the file in miniature on the right to jump
+      (30 Nov 22:26, Copilot: `Space M` saves and runs make in a window below; mini.diff marks git's changes in the
+      margin. Left: the PDF reloading in Chrome after make.)
+- [x] 20261130_182800 vscode-layout: a file tree on the left that stays, the file in miniature on the right to jump
       in (mini.map), an outline beside (gO's list, or Space h), tabs along the top (mini.tabline).
+      (30 Nov 22:26, Copilot: `Space E` a tree on the left that stays (netrw), `Space o` the minimap (mini.map, with the
+      diagnostics and git's changes), tabs along the top (mini.tabline); `Space h` and `gO` the outline. All in
+      mini.nvim or Neovim itself: nothing new installed. docs/NEOVIM.md.)
 - [ ] 20261130_182800 stream-deck-cockpit: the two Stream Deck XLs as Neovim's glass cockpit ("XEmacs meets a Garmin
       G1000"): the left a PFD that never changes (the everyday keys, grouped and coloured), the right an MFD whose
       four keys down the right edge choose its page (build and git, Lean's logic, Lean's types and tactics, pandoc
@@ -10003,7 +10012,7 @@ Findings, as the author meets them:
       (30 Nov 20:3x, the author at the UAT: "the garmin analogy is worth keeping as, imho, it one of the biggest
       'links' to FS i have ... the elgato streamdecks ... the trigger between the two, as i was talking about adding
       streamdeck to usm". So the cockpit is USM's too: the Stream Decks as the Soma Machine's control surface.)
-- [ ] 20261130_182800 prj-workspace: .prj as each workspace's tool-neutral setup, common to Neovim and VS Code (both
+- [x] 20261130_182800 prj-workspace: .prj as each workspace's tool-neutral setup, common to Neovim and VS Code (both
       thin front ends over make); Neovim-only settings in a .nvim.lua (exrc, trusted once); direnv if prj should run
       on cd. U and U.Dot have a .prj; HAL context built on prj is ISS-045's (parked).
 
@@ -10046,6 +10055,8 @@ where the shrink would teach most. A voyage into a cell from real microscopy in 
 
 H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseTooLargeError); a new one deletes the old.
 
+      (30 Nov 22:26, Copilot: usc-vim reads a project's .nvim.lua (exrc; Neovim asks once whether to trust it); .prj
+      stays the tool-neutral part. Left: HAL context on prj, ISS-045, parked.)
 - [ ] For the author: HAL-UAT's conversation: export it and clear it, or a fresh notebook for H-AL's questions (the
       vessel's question is ready: Copilot's session, hal-vessel). The final scope check by H-AL waits on it too
       (thread 20261127_033130 hal-scope-check).

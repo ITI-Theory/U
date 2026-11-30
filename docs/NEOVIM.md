@@ -51,6 +51,8 @@ Neovim's keys do different things in different modes.
 | `Space f` | a file anywhere, by typing part of its name |
 | `Space /` | text in every file (type; the matches update as you type) |
 | `Space b` | the files you have open |
+| `Space E` | a file tree on the left that stays (Neovim's own, netrw); `Space E` again closes it |
+| `Space o` | the file in miniature on the right, its headings and git changes marked; click in it to jump |
 | `gx` | the file or link under the cursor in its own program (a PDF in the PDF viewer, a page in the browser) |
 
 In every picker: type to narrow, `Ctrl+n` / `Ctrl+p` (or the arrows) to move, Enter to choose, `Esc` to leave. Press
@@ -63,6 +65,12 @@ In every picker: type to narrow, `Ctrl+n` / `Ctrl+p` (or the arrows) to move, En
 | `Space m` | Markdown drawn (headings, tables, boxes) or plain, to edit |
 | `Space p`, `:UscPreview` | this Markdown file in the browser, as pandoc builds it (ISSUES.md: about 10 seconds) |
 | a `.lean` file | lean.nvim: the infoview (the goals, the messages) beside it; `Space i` opens or closes it |
+| `Space M` | save everything and run `make` in a window below (the project's own `makeprg`); `Ctrl+w q` closes it |
+
+The open files are tabs along the top; lines git sees as changed are marked in the margin (the neovim-rice chat,
+30 Nov). A project's own Neovim settings go in its `.nvim.lua` (Neovim asks once whether to trust it); what every
+editor shares stays in its `.prj`. In USM's shell the icons need a Nerd Font on this machine (Symbols Nerd Font
+Mono, installed for this user, not shipped: one of its icon sets has no licence).
 
 ## Windows
 
