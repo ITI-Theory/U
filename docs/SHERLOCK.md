@@ -236,6 +236,7 @@ Decks)? Then look at it:
 | `graph.html?chat=STAMP` | one chat: its threads, their concepts and issues; faint, what is near (a long line across is a link between chats) |
 | `graph.html?view=network` | all the chats as a network: a family of concepts a colour, the faint lines between families |
 | `graph.html?view=brain` | the thoughts as a brain (INTERPRETIVE, a memory palace): a ball per region (Yeo's seven networks, the hippocampus, the cerebellum), each region's parts as rings; `&split=1` the hemispheres from above; a region or part flies to its place in the voyage. Which region each concept goes in: `registry/thought-regions.yaml` (the author's to correct; then `make -C sherlock devgraph`) |
+| `thoughts.html` | the thoughts and the theory in the real brain (INTERPRETIVE): every thread a light where its concept is placed, every claim a ring coloured by its evidence, where it names a place, a BRECVEMA mechanism (Juslin 2013) or by its paper; a click says why |
 | `npm run cytoscape [-- STAMP]` (app folder) | the network into Cytoscape Desktop (CyREST, port 1234; needs a full Java 17 JDK), its colours on black |
 
 `make -C ../../Me/chats index` writes the chats' index (every chat and thread with its fate, a small NotebookLM

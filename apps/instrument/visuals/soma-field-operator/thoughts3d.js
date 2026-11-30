@@ -1,11 +1,13 @@
-// thoughts3d.js: THE THOUGHTS IN THE BRAIN (thoughts.html; ISS-136, step 3's "later": the thoughts as points inside
-// the real 3D brain). The author, 30 Nov: "these are my thoughts, right? and the ball looks like a brain". Every public
-// thread of the chats (public/model/development.json) a point of light in the BodyParts3D brain, in the part its first
-// concept is placed in, on the side its kind of thinking leans to (registry/thought-regions.yaml, carried into the
-// data by devgraph). A part's place: the voyage's (voyage-body.js PLACES, the real centres) or the table's estimate.
-// INTERPRETIVE: a memory palace, not where the thoughts happen. The brain's shape is sourced (CC BY 4.0). Not the
-// explorer's glass brain (brain3d.js, ISS-052), which is a schematic of the limbic system.
-// URL: ?find=voyage
+// thoughts3d.js: THE THOUGHTS AND THE THEORY IN THE BRAIN (thoughts.html; ISS-136). The author, 30 Nov: "these are my
+// thoughts, right? and the ball looks like a brain", then "the chats are a subset of T-T ... will you do this for
+// all?". Two layers in the BodyParts3D brain. THE THOUGHTS: every public thread of the chats (public/model/
+// development.json) a point of light, in the part its first concept is placed in, on the side its kind of thinking
+// leans to. THE THEORY: every claim of the model (public/model/claims.json) a ring, coloured by its evidence, placed by
+// the first rule that holds (registry/thought-regions.yaml, carried into development.json by devgraph): the place the
+// claim names, the brain regions of the BRECVEMA mechanism it names (Juslin 2013), or its paper's subject (a guess).
+// A part's place: the voyage's (voyage-body.js PLACES, the real centres) or the table's estimate. INTERPRETIVE: a
+// memory palace, not where the thoughts happen. Not the explorer's glass brain (brain3d.js, ISS-052).
+// URL: ?find=limbic&layer=theory
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -17,25 +19,47 @@ const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const BRAIN_PARTS = ['brain', 'cerebellum', 'brainstem', 'left postcentral gyrus', 'right postcentral gyrus', 'left precentral gyrus',
   'right precentral gyrus', 'left hippocampus', 'right hippocampus'];
-const CENTRE = new THREE.Vector3(0, 1.626, -0.032);
+const CENTRE = [0, 1.626, -0.032];
 const FATE = { implemented: 'BUILT', queued: 'QUEUED', parked: 'PARKED', discarded: 'A DEAD END' };
+// a claim's evidence: kernel-verified, open, derived under assumptions, refuted
+export const EVIDENCE = { verified: '#56f0a2', open: '#ffd166', assumed: '#4d9bff', refuted: '#ff4d6d' };
+export const evidenceOf = state => (state.startsWith('kernel-verified') ? 'verified' : state.startsWith('refuted') ? 'refuted'
+  : state.startsWith('derived') ? 'assumed' : 'open');
 
 function seeded(seed) {
   let s = seed >>> 0;
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
 }
 
-/** Where each thread goes: [{ thread, concept, region, part, side, anchor, xyz }], from the data and the table. A
- *  concept on both sides shares its threads between them in turn; x is to the body's left. Pure. */
+/** A part's anchor on a side: the voyage's place (moved to that side) or the table's estimate; x to the body's left. */
+function anchorOf(table, region, part, side) {
+  const info = table.parts?.[region]?.[part] ?? {};
+  const base = info.place && PLACES[info.place] ? PLACES[info.place].p : info.xyz ?? CENTRE;
+  const sign = side === 'L' ? 1 : -1;
+  return [Math.abs(base[0]) < 0.01 ? sign * 0.012 : sign * Math.abs(base[0]), base[1], base[2]];
+}
+
+/** Points scattered round their anchors, a little sphere each that grows with how many share it; the same every time. */
+function scatter(points, seed, base = 0.003) {
+  const size = new Map();
+  for (const p of points) size.set(p.key, (size.get(p.key) ?? 0) + 1);
+  const rand = seeded(seed);
+  for (const p of points) {
+    const rad = base + 0.0022 * Math.cbrt(size.get(p.key));
+    let v;
+    do { v = [rand() * 2 - 1, rand() * 2 - 1, rand() * 2 - 1]; } while (v[0] ** 2 + v[1] ** 2 + v[2] ** 2 > 1);
+    p.xyz = [p.anchor[0] + v[0] * rad, p.anchor[1] + v[1] * rad, p.anchor[2] + v[2] * rad];
+  }
+  return points;
+}
+
+/** THE THOUGHTS: where each thread goes. A concept on both sides shares its threads between them in turn. Pure. */
 export function thoughtPoints(data) {
   const table = data.regions ?? {};
-  const ideas = data.nodes.filter(n => n.kind === 'idea');
   const regionOf = c => table.concepts?.[c] ?? null;
-  const partsOf = r => Object.entries(table.parts?.[r] ?? {});
   const partOf = c => {
-    const ps = partsOf(regionOf(c));
-    const want = table.part_of?.[c];
-    return ps.some(([k]) => k === want) ? want : ps[0]?.[0] ?? null;
+    const ps = Object.keys(table.parts?.[regionOf(c)] ?? {});
+    return ps.includes(table.part_of?.[c]) ? table.part_of[c] : ps[0] ?? null;
   };
   const turn = new Map();
   const sideOf = c => {
@@ -46,41 +70,57 @@ export function thoughtPoints(data) {
     turn.set(c, k + 1);
     return k % 2 ? 'R' : 'L';
   };
-  // a part's anchor on a side: the voyage's place (moved to that side) or the table's estimate
-  const anchor = (r, part, side) => {
-    const info = table.parts?.[r]?.[part] ?? {};
-    const base = info.place && PLACES[info.place] ? PLACES[info.place].p : info.xyz ?? [CENTRE.x, CENTRE.y, CENTRE.z];
-    const sign = side === 'L' ? 1 : -1;
-    const x = Math.abs(base[0]) < 0.01 ? sign * 0.012 : sign * Math.abs(base[0]);
-    return [x, base[1], base[2]];
-  };
-  const size = new Map();
   const out = [];
-  for (const t of ideas) {
+  for (const t of data.nodes.filter(n => n.kind === 'idea')) {
     const c = (t.concepts ?? [])[0];
-    const r = regionOf(c);
-    if (!r) continue;
+    const region = regionOf(c);
+    if (!region) continue;
     const part = partOf(c), side = sideOf(c);
-    const key = `${r}|${part}|${side}`;
-    size.set(key, (size.get(key) ?? 0) + 1);
-    out.push({ thread: t, concept: c, region: r, part, side, key, anchor: anchor(r, part, side) });
+    out.push({ layer: 'thoughts', thread: t, concept: c, region, part, side, key: `${region}|${part}|${side}`, anchor: anchorOf(table, region, part, side) });
   }
-  // scattered round the anchor in a little sphere that grows with how many; the same place every time
-  const rand = seeded(1130);
-  for (const p of out) {
-    const rad = 0.003 + 0.0022 * Math.cbrt(size.get(p.key));
-    let v;
-    do { v = [rand() * 2 - 1, rand() * 2 - 1, rand() * 2 - 1]; } while (v[0] ** 2 + v[1] ** 2 + v[2] ** 2 > 1);
-    p.xyz = [p.anchor[0] + v[0] * rad, p.anchor[1] + v[1] * rad, p.anchor[2] + v[2] * rad];
+  return scatter(out, 1130);
+}
+
+/** THE THEORY: where each claim goes, by the first rule that holds: the place it names, the BRECVEMA mechanism it
+ *  names (Juslin 2013), its paper or book. The sides alternate within a part. Pure. */
+export function claimPoints(claims, table) {
+  const rules = [...(table.named ?? []).map(r => ({ ...r, how: 'named' })), ...(table.mechanisms ?? []).map(r => ({ ...r, how: 'mechanism' }))]
+    .map(r => ({ ...r, re: new RegExp(r.match, 'i') }));
+  const turn = new Map();
+  const out = [];
+  for (const c of claims) {
+    const rule = rules.find(r => r.re.test(c.text ?? ''));
+    const [region, part] = rule ? [rule.region, rule.part] : table.modules?.[c.module] ?? [];
+    if (!region || !table.parts?.[region]?.[part]) continue;
+    const k = turn.get(`${region}|${part}`) ?? 0;
+    turn.set(`${region}|${part}`, k + 1);
+    const side = k % 2 ? 'R' : 'L';
+    out.push({ layer: 'theory', claim: c, evidence: evidenceOf(c.state ?? ''), how: rule ? rule.how : 'paper', why: rule?.juslin ?? '',
+      matched: rule?.match ?? '', region, part, side, key: `${region}|${part}|${side}`, anchor: anchorOf(table, region, part, side) });
   }
-  return out;
+  return scatter(out, 2026, 0.004);
+}
+
+function sprite(ring) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d');
+  if (ring) {
+    g.strokeStyle = 'rgba(255,255,255,1)'; g.lineWidth = 9;
+    g.beginPath(); g.arc(32, 32, 22, 0, 2 * Math.PI); g.stroke();
+  } else {
+    const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grd.addColorStop(0, 'rgba(255,255,255,1)'); grd.addColorStop(0.35, 'rgba(255,255,255,.8)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
+  }
+  return new THREE.CanvasTexture(c);
 }
 
 async function main() {
-  const data = await (await fetch('./model/development.json')).json();
-  const points = thoughtPoints(data);
-  const { colour } = conceptColours(data.nodes.filter(n => n.kind === 'idea'));
+  const [data, model] = await Promise.all([fetch('./model/development.json').then(r => r.json()), fetch('./model/claims.json').then(r => r.json())]);
   const table = data.regions ?? {};
+  const { colour } = conceptColours(data.nodes.filter(n => n.kind === 'idea'));
+  const layers = { thoughts: thoughtPoints(data), theory: claimPoints(model.claims ?? [], table) };
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(2, devicePixelRatio));
@@ -88,10 +128,11 @@ async function main() {
   $('b3-view').appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#000000');
+  const centre = new THREE.Vector3(...CENTRE);
   const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.005, 10);
-  camera.position.copy(CENTRE).add(new THREE.Vector3(0.24, 0.07, 0.24));
+  camera.position.copy(centre).add(new THREE.Vector3(0.24, 0.07, 0.24));
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.copy(CENTRE);
+  controls.target.copy(centre);
   controls.enableDamping = true;
   controls.autoRotate = true;
   controls.autoRotateSpeed = 0.6;
@@ -121,100 +162,129 @@ async function main() {
   }).catch(e => { $('b3-credit').textContent = `the brain could not load: ${e.message}`; });
   $('b3-credit').textContent = ANATOMY_CREDIT;
 
-  // the thoughts: points of light, coloured by their concept
-  const disc = (() => {
-    const c = document.createElement('canvas');
-    c.width = c.height = 64;
-    const g = c.getContext('2d'), grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    grd.addColorStop(0, 'rgba(255,255,255,1)'); grd.addColorStop(0.35, 'rgba(255,255,255,.8)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
-    return new THREE.CanvasTexture(c);
-  })();
-  const pos = new Float32Array(points.length * 3), col = new Float32Array(points.length * 3);
-  const base = points.map(p => new THREE.Color(colour(p.concept)));
-  points.forEach((p, i) => { pos.set(p.xyz, i * 3); col.set(base[i].toArray(), i * 3); });
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  const mat = new THREE.PointsMaterial({ size: 0.005, map: disc, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
-  const cloud = new THREE.Points(geo, mat);
-  scene.add(cloud);
+  // the two layers: a cloud each, coloured by concept (the thoughts) or by evidence (the theory)
+  const baseColour = p => new THREE.Color(p.layer === 'thoughts' ? colour(p.concept) : EVIDENCE[p.evidence]);
+  const clouds = {};
+  for (const [name, points] of Object.entries(layers)) {
+    const pos = new Float32Array(points.length * 3), col = new Float32Array(points.length * 3);
+    const base = points.map(baseColour);
+    points.forEach((p, i) => { pos.set(p.xyz, i * 3); col.set(base[i].toArray(), i * 3); });
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const size = name === 'thoughts' ? 0.005 : 0.0042;
+    const mat = new THREE.PointsMaterial({ size, map: sprite(name === 'theory'), vertexColors: true, transparent: true, depthWrite: false,
+      blending: THREE.AdditiveBlending });
+    const cloud = new THREE.Points(geo, mat);
+    scene.add(cloud);
+    clouds[name] = { points, base, col, geo, mat, cloud, size };
+  }
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.0035, 0.0045, 24), new THREE.MeshBasicMaterial({ color: '#ffd166', side: THREE.DoubleSide, depthTest: false }));
   ring.visible = false;
   scene.add(ring);
 
-  // the parts' names, over their anchors
+  // the parts' names over their anchors, with how many thoughts and claims are there
   const anchors = new Map();
-  for (const p of points) {
-    if (!anchors.has(p.key)) anchors.set(p.key, { ...p, n: 0 });
-    anchors.get(p.key).n++;
+  for (const p of [...layers.thoughts, ...layers.theory]) {
+    if (!anchors.has(p.key)) anchors.set(p.key, { ...p, thoughts: 0, theory: 0 });
+    anchors.get(p.key)[p.layer]++;
   }
   const labels = [...anchors.values()].map(a => {
     const el = document.createElement('span');
     const info = table.parts?.[a.region]?.[a.part] ?? {};
-    el.textContent = `${a.side === 'L' ? 'L ' : 'R '}${(info.name ?? a.part).toLowerCase()} · ${a.n}`;
     $('b3-labels').appendChild(el);
-    return { el, at: new THREE.Vector3(...a.anchor), region: a.region };
+    return { el, a, name: `${a.side === 'L' ? 'L ' : 'R '}${(info.name ?? a.part).toLowerCase()}`, at: new THREE.Vector3(...a.anchor), region: a.region };
   });
 
-  // the regions: shown or hidden; the search lights its threads and dims the rest
+  // the layers and regions shown; the search lights what it finds and dims the rest
   const regions = Object.entries(table.regions ?? {});
   const shown = new Set(regions.map(([k]) => k));
-  const counts = points.reduce((m, p) => ((m[p.region] = (m[p.region] ?? 0) + 1), m), {});
+  const on = () => ({ thoughts: $('b3-layer-thoughts').checked, theory: $('b3-layer-theory').checked });
+  const counts = [...layers.thoughts, ...layers.theory].reduce((m, p) => ((m[p.region] = (m[p.region] ?? 0) + 1), m), {});
   $('b3-regions').innerHTML = regions.map(([k, r]) => `<label><input type="checkbox" data-region="${k}" checked /> ${r.name} · ${counts[k] ?? 0}</label>`).join('');
-  let hits = new Set();
+  const textOf = p => (p.layer === 'thoughts' ? `${p.thread.label} ${p.thread.title ?? ''} ${(p.thread.concepts ?? []).join(' ')}` : `${p.claim.id} ${p.claim.text} ${p.claim.module}`);
+  let hits = 0;
   const paint = () => {
     const find = $('b3-find').value.trim().toLowerCase();
-    hits = new Set();
-    points.forEach((p, i) => {
-      const t = p.thread;
-      const on = shown.has(p.region);
-      const hit = Boolean(find) && on && `${t.label} ${t.title ?? ''} ${(t.concepts ?? []).join(' ')}`.toLowerCase().includes(find);
-      if (hit) hits.add(i);
-      const c = on ? (find && !hit ? base[i].clone().multiplyScalar(0.12) : base[i]) : new THREE.Color(0, 0, 0);
-      col.set(c.toArray(), i * 3);
-    });
-    geo.attributes.color.needsUpdate = true;
-    $('b3-count').textContent = find ? `${hits.size} found` : `${points.filter(p => shown.has(p.region)).length} thoughts shown, of ${points.length}`;
-    labels.forEach(l => { l.el.hidden = !$('b3-names').checked || !shown.has(l.region); });
+    const layerOn = on();
+    hits = 0;
+    for (const [name, L] of Object.entries(clouds)) {
+      L.cloud.visible = layerOn[name];
+      L.points.forEach((p, i) => {
+        const visible = layerOn[name] && shown.has(p.region);
+        const hit = visible && Boolean(find) && textOf(p).toLowerCase().includes(find);
+        if (hit) hits++;
+        const c = visible ? (find && !hit ? L.base[i].clone().multiplyScalar(0.1) : L.base[i]) : new THREE.Color(0, 0, 0);
+        L.col.set(c.toArray(), i * 3);
+      });
+      L.geo.attributes.color.needsUpdate = true;
+    }
+    const nT = layerOn.thoughts ? layers.thoughts.filter(p => shown.has(p.region)).length : 0;
+    const nC = layerOn.theory ? layers.theory.filter(p => shown.has(p.region)).length : 0;
+    $('b3-count').textContent = find ? `${hits} found` : `${nT} thoughts and ${nC} claims shown`;
+    for (const l of labels) {
+      const parts = [layerOn.thoughts && l.a.thoughts ? `${l.a.thoughts} thoughts` : '', layerOn.theory && l.a.theory ? `${l.a.theory} claims` : ''].filter(Boolean);
+      l.el.hidden = !$('b3-names').checked || !shown.has(l.region) || !parts.length;
+      l.el.textContent = `${l.name} · ${parts.join(', ')}`;
+    }
   };
   document.querySelectorAll('[data-region]').forEach(b => b.addEventListener('change', () => { b.checked ? shown.add(b.dataset.region) : shown.delete(b.dataset.region); paint(); }));
+  for (const id of ['b3-layer-thoughts', 'b3-layer-theory', 'b3-names']) $(id).addEventListener('change', paint);
   $('b3-find').addEventListener('input', () => { clearTimeout(paint.t); paint.t = setTimeout(paint, 200); });
-  $('b3-names').addEventListener('change', paint);
   $('b3-turn').addEventListener('change', () => { controls.autoRotate = $('b3-turn').checked; });
   if (params.get('find')) $('b3-find').value = params.get('find');
+  if (params.get('layer') === 'theory') $('b3-layer-thoughts').checked = false;
+  if (params.get('layer') === 'thoughts') $('b3-layer-theory').checked = false;
   paint();
 
-  // pointing and clicking: the nearest shown light under the pointer
+  // pointing and clicking: the nearest shown light under the pointer, either layer
   const ray = new THREE.Raycaster();
   ray.params.Points.threshold = 0.0025;
   const mouse = new THREE.Vector2();
   const pick = ev => {
     mouse.set((ev.clientX / innerWidth) * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1);
     ray.setFromCamera(mouse, camera);
-    const hit = ray.intersectObject(cloud).filter(h => shown.has(points[h.index].region)).sort((a, b) => a.distanceToRay - b.distanceToRay)[0];
-    return hit ? hit.index : -1;
+    const found = [];
+    for (const L of Object.values(clouds)) {
+      if (!L.cloud.visible) continue;
+      for (const h of ray.intersectObject(L.cloud)) if (shown.has(L.points[h.index].region)) found.push({ p: L.points[h.index], d: h.distanceToRay });
+    }
+    return found.sort((a, b) => a.d - b.d)[0]?.p ?? null;
   };
   renderer.domElement.addEventListener('pointermove', ev => {
-    const i = pick(ev);
+    const p = pick(ev);
     const tip = $('b3-tip');
-    if (i < 0) { tip.style.display = 'none'; return; }
+    if (!p) { tip.style.display = 'none'; return; }
     tip.style.display = 'block';
     tip.style.left = `${ev.clientX + 12}px`;
     tip.style.top = `${ev.clientY + 12}px`;
-    tip.textContent = `${points[i].thread.label} (${points[i].concept})`;
+    tip.textContent = p.layer === 'thoughts' ? `${p.thread.label} (${p.concept})` : `${p.claim.id} (${p.evidence})`;
   });
-  const show = i => {
-    const p = points[i], t = p.thread, info = table.parts?.[p.region]?.[p.part] ?? {}, reg = table.regions?.[p.region] ?? {};
+  const where = p => {
+    const info = table.parts?.[p.region]?.[p.part] ?? {}, reg = table.regions?.[p.region] ?? {};
+    return { info, text: `${p.side === 'L' ? 'left' : 'right'} ${esc((info.name ?? p.part).toLowerCase())}, in ${esc(reg.name ?? p.region)}: ${esc(info.does ?? '')}` };
+  };
+  const show = p => {
     ring.visible = true;
     ring.position.set(...p.xyz);
-    $('b3-node').innerHTML = `<h2>${esc(t.label)}</h2><p><span class="b3-tag" style="background:${colour(p.concept)}">${FATE[t.fate] ?? t.fate}</span> ${esc(p.concept)}</p>`
-      + `<p>${esc(t.title ?? '')}</p>`
-      + `<p>${p.side === 'L' ? 'left' : 'right'} ${esc((info.name ?? p.part).toLowerCase())}, in ${esc(reg.name ?? p.region)}: ${esc(info.does ?? '')}</p>`
-      + `<p><a href="./graph.html?chat=${t.chat}">THE CHAT ▸</a>${info.place ? ` · <a href="./voyage.html?from=heart&to=${encodeURIComponent(info.place)}">FLY THERE ▸</a>` : ''}</p>`;
-    window.thoughts3d.selected = t.id;
+    const { info, text } = where(p);
+    const fly = info.place ? ` · <a href="./voyage.html?from=heart&to=${encodeURIComponent(info.place)}">FLY THERE ▸</a>` : '';
+    if (p.layer === 'thoughts') {
+      const t = p.thread;
+      $('b3-node').innerHTML = `<h2>${esc(t.label)}</h2><p><span class="b3-tag" style="background:${colour(p.concept)}">${FATE[t.fate] ?? t.fate}</span> a thought · ${esc(p.concept)}</p>`
+        + `<p>${esc(t.title ?? '')}</p><p>${text}</p><p><a href="./graph.html?chat=${t.chat}">THE CHAT ▸</a>${fly}</p>`;
+      window.thoughts3d.selected = t.id;
+    } else {
+      const c = p.claim;
+      const why = p.how === 'named' ? `here because the claim names it ("${esc(p.matched.split('|')[0])}"): the theory's own place`
+        : p.how === 'mechanism' ? `here because the claim names a BRECVEMA mechanism; its brain regions (Juslin 2013): ${esc(p.why)}`
+          : `here by its paper or book (${esc(c.module.replace('TTheory.', ''))}), a guess by subject`;
+      $('b3-node').innerHTML = `<h2>${esc(c.id)}</h2><p><span class="b3-tag" style="background:${EVIDENCE[p.evidence]}">${esc(c.state)}</span> a claim · ${esc(c.module.replace('TTheory.', ''))}</p>`
+        + `<p>${esc(c.text)}</p><p>${text}</p><p><i>${why}</i></p><p>${fly.replace(' · ', '')}</p>`;
+      window.thoughts3d.selected = c.id;
+    }
   };
-  renderer.domElement.addEventListener('click', ev => { const i = pick(ev); if (i >= 0) show(i); });
+  renderer.domElement.addEventListener('click', ev => { const p = pick(ev); if (p) show(p); });
 
   addEventListener('resize', () => {
     camera.aspect = innerWidth / innerHeight;
@@ -224,7 +294,8 @@ async function main() {
   const v = new THREE.Vector3();
   const clock = new THREE.Clock();
   renderer.setAnimationLoop(() => {
-    mat.size = 0.005 * (1 + 0.12 * Math.sin(clock.getElapsedTime() * 1.3));
+    const s = clock.getElapsedTime();
+    clouds.thoughts.mat.size = clouds.thoughts.size * (1 + 0.12 * Math.sin(s * 1.3));
     if (ring.visible) ring.lookAt(camera.position);
     controls.update();
     renderer.render(scene, camera);
@@ -236,9 +307,13 @@ async function main() {
       l.el.style.top = `${(-v.y * 0.5 + 0.5) * innerHeight}px`;
     }
   });
-  window.thoughts3d = { ready: true, anatomy: false, points: points.length, parts: anchors.size, selected: null, controls,
-    sides: points.reduce((m, p) => ((m[p.side] = (m[p.side] ?? 0) + 1), m), {}), get hits() { return hits.size; },
-    show: id => { const i = points.findIndex(p => p.thread.id === id); if (i >= 0) show(i); return i; } };
+  const all = [...layers.thoughts, ...layers.theory];
+  window.thoughts3d = { ready: true, anatomy: false, points: layers.thoughts.length, claims: layers.theory.length, parts: anchors.size, selected: null, controls,
+    sides: layers.thoughts.reduce((m, p) => ((m[p.side] = (m[p.side] ?? 0) + 1), m), {}),
+    how: layers.theory.reduce((m, p) => ((m[p.how] = (m[p.how] ?? 0) + 1), m), {}),
+    evidence: layers.theory.reduce((m, p) => ((m[p.evidence] = (m[p.evidence] ?? 0) + 1), m), {}),
+    get hits() { return hits; },
+    show: id => { const p = all.find(q => (q.thread?.id ?? q.claim?.id) === id); if (p) show(p); return p ? p.part : null; } };
 }
 
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }

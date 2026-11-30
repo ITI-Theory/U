@@ -101,6 +101,14 @@ const t3 = await th.evaluate(() => ({ points: window.thoughts3d?.points, parts: 
 ok(t3.points === ideas.length && t3.anatomy && t3.parts >= 18 && t3.sides.L > 0 && t3.sides.R > 0, `the thoughts in the real brain: ${t3.points} lights at ${t3.parts} parts (${t3.sides.L} left, ${t3.sides.R} right), the brain loaded`);
 await th.evaluate(() => { window.thoughts3d.controls.autoRotate = false; window.thoughts3d.show('t:20261130_182800:stream-deck-cockpit'); });
 ok((await th.textContent('#b3-node')).includes('stream-deck-cockpit') && (await th.innerHTML('#b3-node')).includes('to=m1-'), 'a light says its thread and flies to its part');
+// THE THEORY: every claim a ring; where a claim names a place it sits there; a BRECVEMA mechanism at Juslin's regions
+const th3 = await th.evaluate(() => ({ claims: window.thoughts3d.claims, how: window.thoughts3d.how, evidence: window.thoughts3d.evidence }));
+const claimCount = JSON.parse(readFileSync(new URL('../public/model/claims.json', import.meta.url), 'utf8')).claims.length;
+ok(th3.claims === claimCount && th3.how.named > 20 && th3.how.mechanism >= 1 && th3.evidence.verified > 200 && th3.evidence.refuted > 0,
+  `the theory in the brain: ${th3.claims} claims (${th3.how.named} where they name a place, ${th3.how.mechanism} by a BRECVEMA mechanism, ${th3.how.paper} by their paper); ${th3.evidence.verified} verified, ${th3.evidence.open} open, ${th3.evidence.refuted} refuted`);
+const named = JSON.parse(readFileSync(new URL('../public/model/claims.json', import.meta.url), 'utf8')).claims.find(x => /amygdala/i.test(x.text));
+ok(!named || (await th.evaluate(id => window.thoughts3d.show(id), named.id)) === 'amygdala', `a claim that names the amygdala sits in it (${named?.id})`);
+ok((await th.textContent('#b3-node')).includes('names it'), 'and says why it is there');
 await th.fill('#b3-find', 'voyage');
 const lit = await th.waitForFunction(() => window.thoughts3d.hits > 0, null, { timeout: 15000 }).then(() => th.evaluate(() => window.thoughts3d.hits)).catch(() => 0);
 ok(lit > 0, `find "voyage": ${lit} lit`);

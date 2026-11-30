@@ -8860,6 +8860,13 @@ use this as a concrete use case".
       memory palace; no left- and right-brained people (Nielsen et al. 2013). A region flies to its place in the voyage.
 - [ ] The author: correct the table (registry/thought-regions.yaml: which region each concept goes in), then
       `make -C sherlock devgraph`.
+- [x] (30 Nov 22:46, Copilot; the author: "the chats are a subset of T-T ... so will you do this for all? yes is my
+      vote and tonight") THE THEORY in the brain: thoughts.html has two layers, THE THOUGHTS (the 380 threads, dots) and
+      THE THEORY (the model's 805 claims, rings coloured by evidence: 287 verified, 469 open, 37 refuted). A claim sits
+      where it names a place itself (36: the limbic system, the amygdala, the brainstem ...: the theory's own place),
+      else at the brain regions of the BRECVEMA mechanism it names (7; Juslin 2013, the table's `mechanisms`), else by
+      its paper or book (762; `modules`, a guess by subject, the author's to correct). A click says why it is there.
+      registry/thought-regions.yaml (`named`, `mechanisms`, `modules`; a brainstem part added). `check:graph`.
 - [x] Step 2: the hemispheres, by what is lateralised (language mostly left, spatial attention mostly right): a
       concept may sit on both sides. (30 Nov 21:39, Copilot: `?view=brain&split=1`, seen from above;
       registry/thought-regions.yaml `sides` (sourced: Craig 2009, Zatorre et al. 2002; for the author to correct): 200

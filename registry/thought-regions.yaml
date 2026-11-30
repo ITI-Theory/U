@@ -131,6 +131,7 @@ parts:
   limbic:
     amygdala:    {name: "AMYGDALA",                does: "alarm, what is threatening or wanted", place: amygdala-r}
     ofc:         {name: "ORBITOFRONTAL",           does: "value", place: null, xyz: [0.02, 1.61, 0.04]}
+    brainstem:   {name: "BRAINSTEM",              does: "arousal, the startle, the body's rhythms (below the limbic system)", place: brainstem}
   hippocampus:
     hippocampus: {name: "HIPPOCAMPUS",             does: "episodes: what happened, when and where", place: hippocampus-l}
     atl:         {name: "ANTERIOR TEMPORAL LOBE",  does: "knowledge: what things mean (semantic memory)", place: null, xyz: [0.05, 1.605, 0.01]}
@@ -160,3 +161,78 @@ part_of:
   OpenCyc: atl
   OpenCycInLean: atl
   NextKB: atl
+
+# THE THEORY in the brain (thoughts.html, layer THE THEORY; the author, 30 Nov: "the chats are a subset of T-T ... will
+# you do this for all?"): every claim of the model (public/model/claims.json) placed by the first rule that holds:
+# 1. named: the claim names a place itself (the theory put it there): the first pattern its text matches, in order;
+# 2. mechanisms: the claim names one of BRECVEMA's mechanisms: the brain regions Juslin (2013, Physics of Life Reviews
+#    10:235) lists for it, its nearest part here;
+# 3. modules: by its paper or book, a best guess by subject (INTERPRETIVE, the author's to correct).
+named:
+  - {match: "amygdala",               region: limbic,      part: amygdala}
+  - {match: "insula|interocept",      region: salience,    part: insula}
+  - {match: "hippocamp",              region: hippocampus, part: hippocampus}
+  - {match: "brain ?stem|vagus",      region: limbic,      part: brainstem}
+  - {match: "thalam",                 region: limbic,      part: brainstem}
+  - {match: "cerebell",               region: cerebellum,  part: cerebellum}
+  - {match: "prefrontal",             region: control,     part: dlpfc}
+  - {match: "limbic",                 region: limbic,      part: amygdala}
+mechanisms:
+  - {match: "brainstem reflex",        region: limbic,      part: brainstem,   juslin: "the reticular formation in the brainstem; the thalamus's intralaminar nuclei"}
+  - {match: "rhythmic entrainment",    region: cerebellum,  part: cerebellum,  juslin: "oscillator networks in the cerebellum and the sensorimotor regions"}
+  - {match: "evaluative conditioning", region: limbic,      part: amygdala,    juslin: "the amygdala's lateral nucleus; the cerebellum's interpositus nucleus"}
+  - {match: "contagion",               region: somatomotor, part: m1,          juslin: "mirror neurons in the premotor regions (beside the motor cortex); the right inferior frontal gyrus"}
+  - {match: "visual imagery",          region: visual,      part: v1,          juslin: "the occipital cortex's spatially mapped regions; the visual association cortex"}
+  - {match: "episodic memory",         region: hippocampus, part: hippocampus, juslin: "the medial temporal lobe, the hippocampus above all"}
+  - {match: "musical expectancy",      region: somatomotor, part: a1,          juslin: "the left perisylvian cortex, Broca's area (beside the auditory cortex)"}
+  - {match: "aesthetic judg",          region: limbic,      part: ofc,         juslin: "the orbitofrontal cortex (preliminary)"}
+modules:
+  TTheory.P1: [limbic, amygdala]          # the Soma-Field: emotional dynamics
+  TTheory.P1.Cyc: [hippocampus, atl]      # its OpenCyc grounding: knowledge
+  TTheory.P2: [limbic, amygdala]          # trauma, attractor reachability
+  TTheory.P3: [default, tpj]              # co-identification: therapeutic attunement
+  TTheory.P4: [control, dlpfc]            # the programme's method
+  TTheory.P5: [attention, ips]            # the physical substrate
+  TTheory.P6: [salience, insula]          # trauma as lived experience
+  TTheory.P7: [salience, insula]          # the patient's view from inside
+  TTheory.P8: [attention, ips]            # the tensor
+  TTheory.P9: [somatomotor, a1]           # music: BRECVEMA
+  TTheory.P10: [hippocampus, hippocampus] # temporal dynamics, the memory kernel
+  TTheory.P11: [visual, dorsal]           # the zoom: scale, where
+  TTheory.P12: [salience, acc]            # benchmarks: tests
+  TTheory.P13: [limbic, amygdala]         # the missing limbic layer
+  TTheory.P14: [control, dlpfc]           # the OS axioms: formal rules
+  TTheory.P15: [control, dlpfc]
+  TTheory.P16: [visual, dorsal]           # the geographic field: landscapes
+  TTheory.P17: [default, mpfc]            # Gestalt, neutral monism: philosophy
+  TTheory.P18: [default, tpj]             # the pre-verbal manifold
+  TTheory.P19: [default, tpj]             # many agents
+  TTheory.P20: [attention, ips]           # Green's functions on twenty scales
+  TTheory.P21: [attention, ips]           # the cosmological constant
+  TTheory.P22: [attention, ips]           # dark matter
+  TTheory.P23: [default, pcc]             # the phenomena, the culture
+  TTheory.P24: [attention, ips]           # G2 symmetry breaking
+  TTheory.P25: [control, frontopolar]     # paths and their costs
+  TTheory.P26: [somatomotor, a1]          # the score, played live
+  TTheory.SH1: [control, dlpfc]           # Sherlock
+  TTheory.Core: [default, pcc]            # the core
+  TTheory.Atlas: [visual, v1]             # the Field Atlas: plates
+  TTheory.Hall: [visual, v1]              # the app's hall
+  TTheory.Course: [default, tpj]          # teaching
+  TTheory.Books.Gateway: [default, pcc]
+  TTheory.Books.Common: [default, pcc]
+  TTheory.Books.Philosophy: [default, mpfc]
+  TTheory.Books.Background: [hippocampus, hippocampus]
+  TTheory.Books.ComputerScience: [control, dlpfc]
+  TTheory.Books.Law: [control, dlpfc]
+  TTheory.Books.MusicArts: [somatomotor, a1]
+  TTheory.Books.PsychiatryASD: [default, tpj]
+  TTheory.Books.ClinicalPsychology: [limbic, amygdala]
+  TTheory.Books.PPE: [limbic, ofc]
+  TTheory.Books.FormalMathematics: [attention, ips]
+  TTheory.Books.Neuroscience: [salience, insula]
+  TTheory.Books.SocialScience: [default, tpj]
+  TTheory.Books.Economics: [limbic, ofc]
+  TTheory.Books.Geophysics: [visual, dorsal]
+  TTheory.Books.ComplexSystems: [attention, ips]
+  TTheory.Books.Physics: [attention, ips]
