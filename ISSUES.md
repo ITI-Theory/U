@@ -8845,6 +8845,32 @@ use this as a concrete use case".
      already there (`board STAMP`); `--issues` adds every issue as a card on its status's column, with its boxes
      done and open. An issue card moved on the board is reported by `--apply`, not applied: ISSUES.md sets an
      issue's status. Tested on one chat's board (52 cards, 143 issues; ISS-143 moved to Backlog: reported).
+- [x] (30 Nov 21:05, Copilot; the author's UAT of the first chat imported one at a time, after Cytoscape's structure-aware
+      picture: "you cant tell it was originally from bio world ... which kinda fits us, too?") GRAPH's two new views
+      (graph-network.js, cytoscape-fcose): THE CHATS AS A NETWORK (`graph.html?view=network`: every public thread round
+      its chat, joined to its concepts, a family a colour, the faint lines to issues the links between families) and
+      ONE CHAT (`?chat=STAMP`: its threads and what is near them; the neovim-rice chat's Cockpit line reaches the
+      vessel's soma-vessel). SAVE FOR CYTOSCAPE writes the view as .cyjs. `check:graph`.
+- [x] (30 Nov 21:05; the author: "these are my thoughts, right? and the ball looks like a brain ... so why not split the
+      thoughts into the correct brain region? ... start with left/right, then the sub regions") Step 1: THE THOUGHTS AS
+      A BRAIN (`?view=brain`, graph-brain.js): a ball per region, held where the region is on the brain seen from the
+      side; each concept a hub with its threads round it like a sunflower's seeds; a thread's other concepts the faint
+      lines between balls. The regions: Yeo et al. 2011's seven networks with the hippocampus and the cerebellum
+      (registry/thought-regions.yaml, every concept placed; devgraph carries it into development.json). INTERPRETIVE, a
+      memory palace; no left- and right-brained people (Nielsen et al. 2013). A region flies to its place in the voyage.
+- [ ] The author: correct the table (registry/thought-regions.yaml: which region each concept goes in), then
+      `make -C sherlock devgraph`.
+- [ ] Step 2: the hemispheres, by what is lateralised (language mostly left, spatial attention mostly right): a
+      concept may sit on both sides.
+- [ ] Step 3: the regions' parts (the voyage's places: the insula, the motor cortex, the amygdala ...); later, the
+      thoughts as points inside the real 3D brain (BodyParts3D).
+- [ ] Cytoscape Desktop (winget Cytoscape.Cytoscape 3.10.5): `node scripts/cytoscape-desktop.mjs [STAMP]` sends the
+      network to a running Cytoscape (CyREST, port 1234; nothing leaves the machine), with its colours, on black.
+- [ ] (the author at the UAT: "how would we review this without this chat ... maybe I need to see a markup of the doc,
+      with option to select more? ... another way of looking at a design goal is: how to visualise and/or edit
+      threads?") The chat marked up by its threads: each prompt coloured by its thread, the threads beside it, a
+      selection made into a new thread or added to one (written to the affidavit, as `:UscIdea` tags a line in
+      Neovim). For the author's design first.
 
 ## ISS-137: Peer review and the first journal: the papers out into the world — OPEN
 {{Tags area.papers, area.release}}
