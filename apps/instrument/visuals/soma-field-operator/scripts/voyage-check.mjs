@@ -111,6 +111,16 @@ ok(/PENFIELD/i.test(homText) && homLit === 'foot', `THE STRIP: Penfield's order,
 await hom.screenshot({ path: fileURLToPath(new URL('../../../../../bld/voyage-homunculus.png', import.meta.url)) }).catch(() => {});
 await hom.close();
 
+// the fat interior (the heel's pad): the body map's heel goes inside fat
+const fat = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+await fat.goto(`${base}/voyage.html?from=heart&to=foot-l&view=inside&bed=fat`);
+await fat.waitForFunction(() => window.voyage?.state, null, { timeout: 30000 }).catch(() => {});
+await fat.evaluate(() => { window.voyage.sigma = 6; });
+await fat.waitForTimeout(800);
+ok((await fat.evaluate(() => window.voyage.state.bed)) === 'fat' && (await fat.textContent('#vy-now')).includes('INSIDE THE FAT'), 'σ 6 in the heel: inside the fat');
+await fat.screenshot({ path: fileURLToPath(new URL('../../../../../bld/voyage-fat.png', import.meta.url)) }).catch(() => {});
+await fat.close();
+
 // the way in: the elevator's human floor has the VOYAGE button
 const app = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 await app.addInitScript(() => sessionStorage.setItem('zusf-abstract-acknowledged', 'true'));

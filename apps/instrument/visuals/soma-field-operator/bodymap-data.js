@@ -81,8 +81,8 @@ export const BACK_REGIONS = [
   { id: 'calf-back-r', name: 'RIGHT CALF (BEHIND)', p: [-0.09, 0.32], to: 'popliteal-r', bed: 'muscle' },
   { id: 'achilles-l', name: 'LEFT ACHILLES TENDON', p: [0.1, 0.12], to: 'foot-l', bed: 'tendon' },
   { id: 'achilles-r', name: 'RIGHT ACHILLES TENDON', p: [-0.1, 0.12], to: 'foot-r', bed: 'tendon' },
-  { id: 'heel-l', name: 'LEFT HEEL', p: [0.1, 0.03], to: 'foot-l', bed: 'skin' },
-  { id: 'heel-r', name: 'RIGHT HEEL', p: [-0.1, 0.03], to: 'foot-r', bed: 'skin' },
+  { id: 'heel-l', name: 'LEFT HEEL', p: [0.1, 0.03], to: 'foot-l', bed: 'fat' },
+  { id: 'heel-r', name: 'RIGHT HEEL', p: [-0.1, 0.03], to: 'foot-r', bed: 'fat' },
 ];
 
 export const sensationOf = id => SENSATIONS.find(s => s.id === id) ?? SENSATIONS[0];

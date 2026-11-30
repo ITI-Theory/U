@@ -10127,3 +10127,7 @@ Nothing diagnoses anything; a person's own map is kept in their browser only.
       abdomen's organs last) with the body-map place's part lit (bodymap-data.js HOMUNCULUS, homunculusPart; the
       address's part=). A list, not the drawn figure: the drawing is the author's call (its proportions are the point of
       it). check:voyage (THE STRIP), check:bodymap PASS.
+- [x] (30 Nov 04:29, Copilot; "fat" left above) INSIDE THE FAT: the heel's pad (the body map's heels now go inside fat,
+      not skin): adipocytes about 100 µm across, each one droplet with the nucleus pressed flat to its edge, packed like
+      foam, a capillary beside them, a sheet of collagen (the septa that make the heel's chambers). check:voyage
+      (σ 6 in the heel), check:bodymap PASS. Left: the lobes' other areas; the drawn homunculus.

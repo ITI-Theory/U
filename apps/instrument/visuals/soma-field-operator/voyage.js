@@ -339,6 +339,36 @@ function buildBed(which) {
         bedGroup.add(m);
       }
     }
+  } else if (which === 'fat') {
+    // inside fat (the heel's pad, under the skin): adipocytes about 100 µm across, each one big droplet of fat with the
+    // nucleus pressed flat to its edge (the "signet ring"), packed like foam; a capillary beside every cell; in the
+    // heel, sheets of collagen (septa) close them into chambers, the cushion that takes each step
+    const drop = new THREE.MeshStandardMaterial({ color: '#ffe9a8', transparent: true, opacity: 0.5, roughness: 0.2, emissive: '#c89a20', emissiveIntensity: 0.35, depthWrite: false });
+    const nuc = new THREE.MeshStandardMaterial({ color: '#8f7bff', emissive: '#3a2a9a' });
+    const ball = new THREE.SphereGeometry(5, 22, 16), nucGeo = new THREE.SphereGeometry(1, 12, 8);
+    for (let i = -3; i <= 3; i++) for (let j = -2; j <= 2; j++) for (let k = -3; k <= 3; k++) {
+      const x = i * 10.4 + (j % 2) * 5.2, y = j * 9.6, z = k * 10.4;
+      if (Math.abs(x) < 7 && Math.abs(y) < 7) continue; // the way through
+      const c = new THREE.Mesh(ball, drop);
+      c.position.set(x + (rand() - 0.5), y + (rand() - 0.5), z + (rand() - 0.5));
+      c.scale.set(1 + (rand() - 0.5) * 0.12, 1 + (rand() - 0.5) * 0.12, 1 + (rand() - 0.5) * 0.12);
+      bedGroup.add(c);
+      const a = rand() * 6.283, b = rand() * 3.14, n = new THREE.Vector3(Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a));
+      const m = new THREE.Mesh(nucGeo, nuc);
+      m.scale.set(1.4, 1.4, 0.35);
+      m.position.copy(c.position).addScaledVector(n, 4.9);
+      m.lookAt(c.position);
+      bedGroup.add(m);
+    }
+    for (let q = 0; q < 8; q++) {
+      const x = (q % 4 - 1.5) * 10.4, y = (q < 4 ? -1 : 1) * 4.8;
+      add([-36, -12, 12, 36].map(z => new THREE.Vector3(x + (rand() - 0.5) * 2, y + (rand() - 0.5) * 2, z)), 0.42);
+    }
+    const collagen = new THREE.MeshStandardMaterial({ color: '#f3e7d3', emissive: pal.glow, emissiveIntensity: 0.1, roughness: 0.8 });
+    for (const zs of [-36]) for (let q = 0; q < 9; q++) {
+      const y = (q / 8 - 0.5) * 44;
+      bedGroup.add(tubeAlong([-40, -10, 10, 40].map(x => new THREE.Vector3(x, y + (rand() - 0.5) * 2, zs + (rand() - 0.5) * 2)), 0.22, collagen));
+    }
   } else if (which === 'whitematter') {
     // inside white matter: the brain's wiring, bundles of myelinated axons crossing (no cell bodies: those are the grey
     // matter's), the oligodendrocytes that wrap them; a signal running (DTI's tracts, seen from inside)
@@ -492,7 +522,7 @@ const bedOf = () => {
 // ---------------------------------------------------------------- the SOMABUOY (ISS-146): launched where a feeling is,
 // it stays and pings at the sensation's rhythm: the source of that poke (the J of the field equation, placed). Named for
 // the sonobuoy, dropped from a craft to float and ping. Its tone after an ILS marker beacon's: each buoy a pattern.
-const BED_PARAM = ['tendon', 'nerve', 'muscle', 'bone', 'cartilage', 'whitematter', 'villi', 'alveoli', 'glomerulus', 'skin', 'neuron', 'arterioles', 'capillaries'].includes(params.get('bed')) ? params.get('bed') : '';
+const BED_PARAM = ['tendon', 'nerve', 'muscle', 'bone', 'cartilage', 'fat', 'whitematter', 'villi', 'alveoli', 'glomerulus', 'skin', 'neuron', 'arterioles', 'capillaries'].includes(params.get('bed')) ? params.get('bed') : '';
 const BUOY = SENSATIONS.some(s => s.id === params.get('buoy')) ? { sensation: params.get('buoy'), intensity: Math.max(0, Math.min(3, Number(params.get('i')) || 2)), spot: params.get('spot') || '' } : null;
 const buoys = [];
 let audio = null, lastTone = 0, lastAir = 0;
