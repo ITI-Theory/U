@@ -103,3 +103,58 @@ sides:
   TTheory: right
   TTheoryCore: right
   Clinical: right
+
+# parts (step 3): a region's parts, each with what it does and the voyage's place for it where the body has one;
+# part_of: a concept's part (a concept not listed goes to its region's first part). Best guesses, sourced where said.
+parts:
+  control:
+    dlpfc:       {name: "DORSOLATERAL PREFRONTAL", does: "holding rules and checking against them", place: prefrontal}
+    frontopolar: {name: "FRONTOPOLAR",             does: "plans within plans, a goal kept while doing another (Koechlin)", place: null}
+  default:
+    mpfc:        {name: "MEDIAL PREFRONTAL",       does: "the self, judging what one thinks", place: null}
+    pcc:         {name: "POSTERIOR CINGULATE AND PRECUNEUS", does: "imagining, the past and the future, the big picture", place: null}
+    tpj:         {name: "TEMPOROPARIETAL JUNCTION", does: "other people's minds", place: null}
+  somatomotor:
+    m1:          {name: "MOTOR CORTEX",            does: "moving the hands", place: m1-r}
+    a1:          {name: "AUDITORY CORTEX",         does: "hearing", place: a1-r}
+  attention:
+    ips:         {name: "INTRAPARIETAL SULCUS",    does: "number and space", place: null}
+  visual:
+    v1:          {name: "PRIMARY VISUAL CORTEX",   does: "seeing the picture", place: occipital}
+    ventral:     {name: "THE 'WHAT' STREAM",       does: "what a thing is (the ventral stream)", place: null}
+    dorsal:      {name: "THE 'WHERE' STREAM",      does: "where things are and how they move (the dorsal stream)", place: null}
+  salience:
+    insula:      {name: "ANTERIOR INSULA",         does: "what matters now; the body felt", place: insula-r}
+    acc:         {name: "ANTERIOR CINGULATE",      does: "noticing an error, a conflict", place: null}
+  limbic:
+    amygdala:    {name: "AMYGDALA",                does: "alarm, what is threatening or wanted", place: amygdala-r}
+    ofc:         {name: "ORBITOFRONTAL",           does: "value", place: null}
+  hippocampus:
+    hippocampus: {name: "HIPPOCAMPUS",             does: "episodes: what happened, when and where", place: hippocampus-l}
+    atl:         {name: "ANTERIOR TEMPORAL LOBE",  does: "knowledge: what things mean (semantic memory)", place: null}
+  cerebellum:
+    cerebellum:  {name: "CEREBELLUM",              does: "skills done without thinking, timing", place: cerebellum}
+part_of:
+  Publishing: frontopolar
+  Engineering: frontopolar
+  Philosophy: mpfc
+  TTheory: pcc
+  TTheoryCore: pcc
+  Teaching: tpj
+  Music: a1
+  Hardware: m1
+  Cockpit: m1
+  SomaMachine: v1
+  VisualAudit: ventral
+  Televator: dorsal
+  ChatTriage: insula
+  PeerReview: acc
+  Moriarty: acc
+  EinsteinBacktest: acc
+  EpistemicGrades: acc
+  UAT: acc
+  Clinical: amygdala
+  Copyright: ofc
+  OpenCyc: atl
+  OpenCycInLean: atl
+  NextKB: atl

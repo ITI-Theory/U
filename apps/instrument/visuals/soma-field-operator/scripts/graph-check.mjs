@@ -76,6 +76,11 @@ ok(Object.keys(regions).length >= 9 && inBalls === ideas.length && !regions.unpl
 ok((await net.textContent('#dg-about')).includes('INTERPRETIVE'), 'the brain is labelled interpretive');
 await net.evaluate(() => window.devgraph.cy.$('[id = "region:hippocampus"]').emit('tap'));
 ok((await net.innerHTML('#dg-node')).includes('to=hippocampus-l'), 'a region flies to its place in the voyage');
+// step 3: the parts; every concept in one, a part with a place flies there
+const parts = await net.evaluate(() => ({ parts: window.devgraph.cy.nodes('[kind = "part"]').length, loose: window.devgraph.cy.nodes('[kind = "concept"]').filter(c => !c.data('part')).length }));
+ok(parts.parts >= 12 && parts.loose === 0, `the parts: ${parts.parts}, every concept in one`);
+await net.evaluate(() => window.devgraph.cy.$('[id = "part:somatomotor:a1"]').emit('tap'));
+ok((await net.innerHTML('#dg-node')).includes('to=a1-r') && (await net.textContent('#dg-node')).includes('Music'), 'the auditory cortex holds Music and flies to its place');
 await net.screenshot({ path: fileURLToPath(new URL('../../../../../bld/graph-brain.png', import.meta.url)) });
 // step 2: the hemispheres from above; every thread on a side, language's concepts left, the felt body's right
 await net.goto(`${base}/graph.html?view=brain&split=1`);
