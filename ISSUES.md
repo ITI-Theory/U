@@ -9978,9 +9978,16 @@ H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseT
 
 - [ ] For the author: HAL-UAT's conversation: export it and clear it, or a fresh notebook for H-AL's questions (the
       vessel's question is ready: Copilot's session, hal-vessel).
-- [ ] Phase 1: the vessel. A procedural wireframe hull (a round sub, a bubble canopy, fins), its mesh density a dial
+- [x] (30 Nov 02:xx, Copilot) Phase 1: the vessel. A procedural wireframe hull (a round sub, a bubble canopy, fins), its mesh density a dial
       (pencil-dense to sparse); three skins: WIRE, FIELD (the wires pulse, shocks run down them, the heartbeat and POKE
       in them) and SILVER; labelled interpretive (the vessel a field excitation, the programme's reading).
+      Built: THE VESSEL (ship.html, ship.js; VESSEL ▸ in the Engine Room): a body of revolution with a canopy dome,
+      three fins and a tail ring, drawn as lines that know where along themselves they are; DENSITY 8 to 96, SKETCH 0
+      to 1 (extra strokes that wobble and stop short, uneven graphite); FIELD in a shader: the hull breathes at the
+      heartbeat, shocks run down a third of the wires, POKE (the button, space, or a double-click on the hull to strike
+      it there) rings a light over it from the point struck and sounds the horn (two tones, a 25 ms attack, a level
+      cap, softer with CLIENT); SILVER polished with a glass canopy. `npm run check:ship` (13 ok; screenshots in
+      bld/ship/). For the author: the shape, the skins' look, the horn's sound.
 - [ ] Phase 2: the dock, the app's start: the vessel seen from outside, walk round it, ENTER.
 - [ ] Phase 3: the cockpit: static inside, the canopy onto the current level (the renderers as they are), the LEVEL
       lever, the DATE drums, the POKE horn, the dual clock; the panels as the cockpit's screens.

@@ -18,6 +18,8 @@ export default defineConfig({
         voyage: fileURLToPath(new URL("./voyage.html", import.meta.url)),
         // the development graph: the chats' threads and what became of them (ISS-136)
         graph: fileURLToPath(new URL("./graph.html", import.meta.url)),
+        // the Soma Machine as a vessel, phase 1: the ship and its skins (ISS-145)
+        ship: fileURLToPath(new URL("./ship.html", import.meta.url)),
       },
     },
   },

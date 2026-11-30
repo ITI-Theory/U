@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The vessel · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #03050b; color: #e8eefc; font: 12px/1.45 'Space Mono', monospace; overflow: hidden; }
+  #sh-view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+  .sh-panel { position: fixed; left: 14px; top: 14px; width: 330px; max-height: calc(100% - 28px); box-sizing: border-box; overflow: auto; padding: 12px 14px; background: rgba(5,7,14,.82); border: 1px solid rgba(94,231,255,.4); }
+  .sh-panel h1 { margin: 0 0 6px; font-size: 14px; letter-spacing: .08em; color: #5ee7ff; }
+  .sh-panel p { margin: 4px 0; color: rgba(232,238,252,.82); }
+  .sh-label { display: inline-block; padding: 1px 6px; margin-right: 4px; color: #070a16; background: #5ee7ff; font-weight: 700; }
+  .sh-panel label { display: block; margin-top: 8px; }
+  .sh-panel input[type=range] { width: 100%; }
+  .sh-panel button { margin: 6px 6px 0 0; padding: 5px 10px; font: 700 11px/1 'Space Mono', monospace; color: #e8eefc; background: transparent; border: 1px solid rgba(94,231,255,.5); cursor: pointer; }
+  .sh-panel button.is-on { color: #070a16; background: #5ee7ff; }
+  #sh-poke { color: #070a16; background: #f6c75a; border-color: #f6c75a; font-size: 13px; padding: 8px 14px; }
+</style>
+</head>
+<body>
+<canvas id="sh-view"></canvas>
+<section class="sh-panel">
+  <h1>THE VESSEL</h1>
+  <p><span class="sh-label">INTERPRETIVE</span> The Soma Machine as a ship: a round sub after Fantastic Voyage's, drawn as lines. In FIELD its wires are field lines: the vessel is a field excitation holding its shape, part of the field it travels through (the programme's reading; physics' precedent, Wheeler's geons).</p>
+  <div><button type="button" data-skin="wire">WIRE</button><button type="button" data-skin="field">FIELD</button><button type="button" data-skin="silver">SILVER</button></div>
+  <p id="sh-skin-note"></p>
+  <label>DENSITY <output id="sh-density-out"></output><input id="sh-density" type="range" min="8" max="96" step="1" value="32" /></label>
+  <label>SKETCH (a pencil drawing's strokes) <output id="sh-sketch-out"></output><input id="sh-sketch" type="range" min="0" max="1" step="0.05" value="0" /></label>
+  <button type="button" id="sh-poke" title="POKE: the horn (space); double-click the hull to strike it there">POKE ♪ BEEP BEEP</button>
+  <label><input id="sh-client" type="checkbox" /> CLIENT: the horn softer</label>
+  <p>Drag to walk round it, wheel to come closer. Next (ISS-145): the dock, the cockpit (the LEVEL lever, the DATE drums, the horn), the film's shrink.</p>
+  <button type="button" id="sh-back">◂ THE SOMA MACHINE</button>
+</section>
+<script type="module" src="./ship.js"></script>
+</body>
+</html>

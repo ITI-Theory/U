@@ -1,0 +1,347 @@
+// ship.js: THE VESSEL (ship.html; ISS-145, phase 1). The Soma Machine as a ship you can walk round: a round sub, a
+// homage to Fantastic Voyage's Proteus (a generic shape, not the film's design), drawn as lines, not metal. Three
+// skins (author, 30 Nov):
+//   WIRE    a wireframe, its density a dial: sparse lines to a pencil drawing's dense, sketched strokes
+//   FIELD   the wires are field lines: the hull breathes with the heartbeat, shocks run down the wires, and POKE (the
+//           horn, "beep beep") sends a ring of light over it from where it is struck: the vessel is a field excitation
+//           holding its shape, part of the Universal Soma Field (the programme's reading; interpretive)
+//   SILVER  a polished hull, for Hawkwind's Silver Machine, the lines faint over it
+// Interpretive throughout: a picture of the idea that a body is a field holding its shape (Wheeler's geons, 1955,
+// are physics' precedent), not a model of a ship. URL: ?skin=field&density=48&sketch=0.5
+// The horn is the poke made audible: two tones, a soft attack, a level cap; softer in CLIENT mode (startle).
+
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const seeded = seed => { let s = seed >>> 0; return () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296; };
+
+// ---------------------------------------------------------------- the hull: a body of revolution along z
+const LENGTH = 4.0;
+// the radius along the hull, u from the nose (0) to the tail (1): a rounded nose, a full middle, a tapered tail
+export function radiusAt(u) {
+  const nose = Math.sqrt(Math.max(0, 1 - ((0.18 - Math.min(u, 0.18)) / 0.18) ** 2));
+  const tail = u > 0.55 ? 1 - 0.78 * ((u - 0.55) / 0.45) ** 1.6 : 1;
+  return 0.62 * nose * tail;
+}
+const zAt = u => LENGTH / 2 - u * LENGTH;
+
+// the canopy: a bubble on top, a third of the way back
+const CANOPY = { u: 0.3, r: 0.42, lift: 0.42 };
+// the fins and the tail's ring
+const FINS = [0, (2 * Math.PI) / 3, (4 * Math.PI) / 3].map(a => a + Math.PI / 2);
+const RING = { u: 0.93, r: 0.42, w: 0.16 };
+// a fin's four corners: the root along the hull, the tip swept back
+export function finOutlines() {
+  return FINS.map(a => {
+    const P = (u, h) => { const r = radiusAt(u) + h; return [r * Math.cos(a), r * Math.sin(a), zAt(u)]; };
+    return [P(0.72, 0), P(0.84, 0.55), P(0.97, 0.5), P(0.97, 0)];
+  });
+}
+
+// Lines: a list of polylines, each with its kind; every vertex knows its line and how far along it it is (0 to 1)
+export function hullLines(density = 32, sketch = 0) {
+  const rand = seeded(1234);
+  const lines = [];
+  const meridians = Math.max(6, Math.round(density));
+  const rings = Math.max(6, Math.round(density * 0.9));
+  const N = 96;
+  const jitter = () => (rand() - 0.5) * 0.04 * sketch;
+  const strokes = 1 + Math.round(2 * sketch);
+  // a sketched stroke wobbles off the line and stops short of its ends, as a hand's does
+  const push = (pts, kind) => {
+    for (let k = 0; k < strokes; k++) {
+      const off = k === 0 ? 0 : 1;
+      const trim = off ? Math.floor(rand() * 0.15 * pts.length) : 0;
+      const keep = pts.slice(trim, pts.length - (off ? Math.floor(rand() * 0.15 * pts.length) : 0));
+      if (keep.length < 2) continue;
+      const dx = jitter(), dy = jitter(), dz = jitter();
+      lines.push({ kind, pts: keep.map(p => [p[0] + off * (dx + jitter() * 0.3), p[1] + off * (dy + jitter() * 0.3), p[2] + off * (dz + jitter() * 0.3)]) });
+    }
+  };
+  for (let j = 0; j < meridians; j++) {
+    const a = (j / meridians) * Math.PI * 2;
+    const pts = [];
+    for (let i = 0; i <= N; i++) {
+      const u = i / N, r = radiusAt(u);
+      pts.push([r * Math.cos(a), r * Math.sin(a), zAt(u)]);
+    }
+    push(pts, 'meridian');
+  }
+  for (let i = 1; i < rings; i++) {
+    const u = i / rings, r = radiusAt(u);
+    if (r < 0.01) continue;
+    const pts = [];
+    for (let j = 0; j <= 64; j++) {
+      const a = (j / 64) * Math.PI * 2;
+      pts.push([r * Math.cos(a), r * Math.sin(a), zAt(u)]);
+    }
+    push(pts, 'ring');
+  }
+  // the canopy: a dome's latitudes and longitudes
+  const c = [0, radiusAt(CANOPY.u) * 0.55 + CANOPY.lift * 0.4, zAt(CANOPY.u)];
+  const lat = Math.max(4, Math.round(density / 4));
+  for (let k = 1; k <= lat; k++) {
+    const t = (k / lat) * (Math.PI / 2), rr = CANOPY.r * Math.sin(t), y = CANOPY.r * Math.cos(t);
+    const pts = [];
+    for (let j = 0; j <= 48; j++) {
+      const a = (j / 48) * Math.PI * 2;
+      pts.push([c[0] + rr * Math.cos(a), c[1] + y * 0.85, c[2] + rr * Math.sin(a)]);
+    }
+    push(pts, 'canopy');
+  }
+  for (let j = 0; j < Math.max(6, Math.round(density / 3)); j++) {
+    const a = (j / Math.max(6, Math.round(density / 3))) * Math.PI * 2;
+    const pts = [];
+    for (let k = 0; k <= 24; k++) {
+      const t = (k / 24) * (Math.PI / 2);
+      pts.push([c[0] + CANOPY.r * Math.sin(t) * Math.cos(a), c[1] + CANOPY.r * Math.cos(t) * 0.85, c[2] + CANOPY.r * Math.sin(t) * Math.sin(a)]);
+    }
+    push(pts, 'canopy');
+  }
+  // three fins at the tail: outlines and a few ribs
+  for (const [p0, p1, p2, p3] of finOutlines()) {
+    push([p0, p1, p2, p3], 'fin');
+    const ribs = Math.max(2, Math.round(density / 10));
+    const mix = (a, b, f) => a.map((v, i) => v + (b[i] - v) * f);
+    for (let k = 1; k < ribs; k++) push([mix(p0, p3, k / ribs), mix(p1, p2, k / ribs)], 'fin');
+  }
+  // the ring round the tail (a shroud): two circles and their struts
+  for (const du of [-RING.w / 2, RING.w / 2]) {
+    const pts = [];
+    for (let j = 0; j <= 64; j++) {
+      const a = (j / 64) * Math.PI * 2;
+      pts.push([(radiusAt(RING.u) + RING.r) * Math.cos(a), (radiusAt(RING.u) + RING.r) * Math.sin(a), zAt(RING.u + du * 0.25)]);
+    }
+    push(pts, 'ring');
+  }
+  return lines;
+}
+
+function lineGeometry(lines) {
+  const pos = [], s = [], id = [];
+  lines.forEach((l, k) => {
+    let len = 0;
+    const acc = [0];
+    for (let i = 1; i < l.pts.length; i++) {
+      len += Math.hypot(l.pts[i][0] - l.pts[i - 1][0], l.pts[i][1] - l.pts[i - 1][1], l.pts[i][2] - l.pts[i - 1][2]);
+      acc.push(len);
+    }
+    for (let i = 1; i < l.pts.length; i++) {
+      pos.push(...l.pts[i - 1], ...l.pts[i]);
+      s.push(acc[i - 1] / (len || 1), acc[i] / (len || 1));
+      id.push(k, k);
+    }
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('aS', new THREE.Float32BufferAttribute(s, 1));
+  g.setAttribute('aLine', new THREE.Float32BufferAttribute(id, 1));
+  return g;
+}
+
+// the field's look: a shader on the lines
+const lineMaterial = new THREE.ShaderMaterial({
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+  uniforms: {
+    uTime: { value: 0 }, uBeat: { value: 0 }, uSkin: { value: 0 }, uSketch: { value: 0 },
+    uPokeAt: { value: -100 }, uPokeP: { value: new THREE.Vector3() },
+    uColour: { value: new THREE.Color('#9fe7ff') }, uShock: { value: new THREE.Color('#ffffff') },
+  },
+  vertexShader: `
+    attribute float aS; attribute float aLine;
+    uniform float uTime, uBeat, uSkin;
+    varying float vS; varying float vLine; varying vec3 vP;
+    void main() {
+      vS = aS; vLine = aLine;
+      vec3 p = position;
+      // the field breathes with the heartbeat: the hull swells along its radius
+      if (uSkin > 0.5 && uSkin < 1.5) p.xy *= 1.0 + 0.025 * uBeat;
+      vP = p;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+    }`,
+  fragmentShader: `
+    uniform float uTime, uBeat, uSkin, uSketch, uPokeAt;
+    uniform vec3 uPokeP, uColour, uShock;
+    varying float vS; varying float vLine; varying vec3 vP;
+    float hash(float n) { return fract(sin(n * 12.9898) * 43758.5453); }
+    void main() {
+      vec3 col = uColour; float a;
+      if (uSkin < 0.5) {
+        // a pencil drawing at full SKETCH: strokes of uneven weight, graphite rather than light
+        a = mix(0.55, 0.3, uSketch) * mix(1.0, 0.25 + 1.3 * hash(vLine), uSketch);
+        col = mix(uColour, vec3(0.8, 0.81, 0.83), uSketch * 0.85);
+      } else if (uSkin < 1.5) {
+        // shocks: a bright pulse running down a third of the wires, each its own speed and moment
+        float slot = floor(uTime * 0.7 + hash(vLine) * 7.0);
+        float live = step(hash(vLine * 3.1 + slot), 0.33);
+        float d = fract(vS - uTime * (0.35 + hash(vLine + 7.0) * 0.5) - hash(vLine * 1.7));
+        float shock = live * exp(-pow((d - 0.5) * 28.0, 2.0));
+        // the poke: a ring of light from where the hull was struck, running over it and fading
+        float age = uTime - uPokeAt;
+        float ring = age > 0.0 && age < 3.0 ? exp(-pow((distance(vP, uPokeP) - age * 2.2) * 6.0, 2.0)) * (1.0 - age / 3.0) : 0.0;
+        a = 0.22 + 0.35 * uBeat + shock * 0.9 + ring;
+        col = mix(uColour, uShock, clamp(shock + ring, 0.0, 1.0));
+      } else {
+        a = 0.12;
+        col = vec3(0.85, 0.9, 1.0);
+      }
+      gl_FragColor = vec4(col, a);
+    }`,
+});
+
+// ---------------------------------------------------------------- the scene
+const canvas = $('sh-view');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#03050b');
+const camera = new THREE.PerspectiveCamera(45, 1, 0.05, 200);
+camera.position.set(5.2, 2.2, 4.6);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.minDistance = 2.2;
+controls.maxDistance = 18;
+controls.target.set(0, 0.1, 0);
+const pmrem = new THREE.PMREMGenerator(renderer);
+const room = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.add(new THREE.AmbientLight('#ffffff', 0.4));
+const key = new THREE.DirectionalLight('#ffffff', 2.4);
+key.position.set(4, 6, 3);
+scene.add(key);
+// a floor of field lines, the dock: the ship rests over it
+const grid = new THREE.GridHelper(40, 80, '#14e5ff', '#0b2a3a');
+grid.position.y = -1.25;
+grid.material.transparent = true;
+grid.material.opacity = 0.35;
+scene.add(grid);
+
+const ship = new THREE.Group();
+ship.rotation.y = Math.PI / 2;
+scene.add(ship);
+let wires = null;
+// the silver hull: the same profile, solid; the canopy glass
+const profile = Array.from({ length: 97 }, (_, i) => new THREE.Vector2(Math.max(0.0001, radiusAt(i / 96)), zAt(i / 96)));
+const silverMat = new THREE.MeshStandardMaterial({ color: '#d9dee6', metalness: 1, roughness: 0.12, envMap: room, envMapIntensity: 1.3 });
+const hull = new THREE.Mesh(new THREE.LatheGeometry(profile, 96), silverMat);
+hull.rotation.x = Math.PI / 2;
+const glass = new THREE.Mesh(new THREE.SphereGeometry(CANOPY.r, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2),
+  new THREE.MeshPhysicalMaterial({ color: '#9fe7ff', metalness: 0, roughness: 0.05, transmission: 0.9, transparent: true, opacity: 0.35, envMap: room }));
+glass.scale.y = 0.85;
+glass.position.set(0, radiusAt(CANOPY.u) * 0.55 + CANOPY.lift * 0.4, zAt(CANOPY.u));
+const solid = new THREE.Group();
+solid.add(hull, glass);
+const finMat = new THREE.MeshStandardMaterial({ color: '#d9dee6', metalness: 1, roughness: 0.12, envMap: room, envMapIntensity: 1.3, side: THREE.DoubleSide });
+for (const pts of finOutlines()) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute([...pts[0], ...pts[1], ...pts[2], ...pts[0], ...pts[2], ...pts[3]], 3));
+  g.computeVertexNormals();
+  solid.add(new THREE.Mesh(g, finMat));
+}
+const shroud = new THREE.Mesh(new THREE.TorusGeometry(radiusAt(RING.u) + RING.r, 0.035, 12, 96), silverMat);
+shroud.position.z = zAt(RING.u);
+solid.add(shroud);
+ship.add(solid);
+
+const state = { skin: 'wire', density: 32, sketch: 0, client: false, pokes: 0, lines: 0 };
+function rebuild() {
+  if (wires) { ship.remove(wires); wires.geometry.dispose(); }
+  const lines = hullLines(state.density, state.sketch);
+  wires = new THREE.LineSegments(lineGeometry(lines), lineMaterial);
+  state.lines = lines.length;
+  ship.add(wires);
+  const skin = { wire: 0, field: 1, silver: 2 }[state.skin];
+  lineMaterial.uniforms.uSkin.value = skin;
+  lineMaterial.uniforms.uSketch.value = state.sketch;
+  lineMaterial.blending = skin === 0 && state.sketch > 0.5 ? THREE.NormalBlending : THREE.AdditiveBlending;
+  solid.visible = state.skin === 'silver';
+  $('sh-density-out').textContent = `${state.density} · ${state.lines} lines`;
+  $('sh-sketch-out').textContent = state.sketch.toFixed(2);
+  document.querySelectorAll('[data-skin]').forEach(b => b.classList.toggle('is-on', b.dataset.skin === state.skin));
+  $('sh-skin-note').textContent = {
+    wire: 'WIRE: the vessel as a flight sim starts it, lines only; turn up SKETCH for a pencil drawing.',
+    field: 'FIELD: the wires are field lines. The hull breathes with the heartbeat, shocks run down the wires, a poke rings over it: the vessel is a field excitation holding its shape (interpretive).',
+    silver: 'SILVER: polished, for Hawkwind\'s Silver Machine; the field lines faint over it.',
+  }[state.skin];
+  const q = new URLSearchParams({ skin: state.skin, density: state.density, sketch: state.sketch });
+  history.replaceState(null, '', `${location.pathname}?${q}`);
+}
+
+// ---------------------------------------------------------------- the horn: the poke made audible
+let audio = null;
+function horn() {
+  try {
+    audio ??= new AudioContext();
+    const now = audio.currentTime, peak = state.client ? 0.08 : 0.2;
+    for (const [at, f] of [[0, 523.25], [0.22, 659.25]]) {
+      const o = audio.createOscillator(), g = audio.createGain(), lp = audio.createBiquadFilter();
+      o.type = 'sawtooth'; o.frequency.value = f;
+      lp.type = 'lowpass'; lp.frequency.value = 1800;
+      g.gain.setValueAtTime(0, now + at);
+      g.gain.linearRampToValueAtTime(peak, now + at + 0.025);       // a soft attack: never a startle
+      g.gain.exponentialRampToValueAtTime(0.0008, now + at + 0.19);
+      o.connect(lp).connect(g).connect(audio.destination);
+      o.start(now + at); o.stop(now + at + 0.2);
+    }
+  } catch { /* no audio: the light still rings */ }
+}
+function poke(point) {
+  state.pokes += 1;
+  document.body.dataset.pokes = String(state.pokes);
+  lineMaterial.uniforms.uPokeAt.value = clock.elapsedTime;
+  lineMaterial.uniforms.uPokeP.value.copy(point ?? new THREE.Vector3(0, 0.6, 0.6));
+  if (state.skin !== 'field') { state.skin = 'field'; rebuild(); }
+  horn();
+}
+// a click on the hull strikes it there
+const ray = new THREE.Raycaster();
+canvas.addEventListener('dblclick', e => {
+  const r = canvas.getBoundingClientRect();
+  ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
+  const hit = ray.intersectObject(hull, false)[0];
+  if (hit) poke(ship.worldToLocal(hit.point.clone()));
+});
+
+// ---------------------------------------------------------------- the panel
+document.querySelectorAll('[data-skin]').forEach(b => b.addEventListener('click', () => { state.skin = b.dataset.skin; rebuild(); }));
+$('sh-density').addEventListener('input', e => { state.density = Number(e.target.value); rebuild(); });
+$('sh-sketch').addEventListener('input', e => { state.sketch = Number(e.target.value); rebuild(); });
+$('sh-poke').addEventListener('click', () => poke());
+$('sh-client').addEventListener('change', e => { state.client = e.target.checked; });
+$('sh-back').addEventListener('click', () => { location.href = './index.html'; });
+addEventListener('keydown', e => { if (e.key === ' ' && !e.target.closest('input')) { e.preventDefault(); poke(); } });
+
+function resize() {
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+resize();
+
+const clock = new THREE.Clock();
+function frame() {
+  const t = clock.getElapsedTime();
+  const beat = Math.pow(Math.max(0, Math.sin(t * Math.PI * 2 * 64 / 60)), 8);
+  lineMaterial.uniforms.uTime.value = t;
+  lineMaterial.uniforms.uBeat.value = state.skin === 'field' ? beat : 0;
+  ship.position.y = 0.05 * Math.sin(t * 0.6);
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+
+if (['wire', 'field', 'silver'].includes(params.get('skin'))) state.skin = params.get('skin');
+const d0 = Number(params.get('density')), k0 = Number(params.get('sketch'));
+if (d0 >= 8 && d0 <= 96) state.density = d0;
+if (k0 >= 0 && k0 <= 1) state.sketch = k0;
+$('sh-density').value = state.density;
+$('sh-sketch').value = state.sketch;
+rebuild();
+requestAnimationFrame(frame);
+window.ship = { get state() { return { ...state }; }, poke, set skin(s) { state.skin = s; rebuild(); }, set density(d) { state.density = d; rebuild(); }, set sketch(k) { state.sketch = k; rebuild(); } };
