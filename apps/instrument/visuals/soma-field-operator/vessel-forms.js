@@ -96,11 +96,18 @@ const BUILD = {
     ...[1, -1].flatMap(s => range(3, k => line([s * 0.36, 1.1, 0.03 * k], [s * 0.58, 0.15, 0.03 * k], 16))),
     ...[1, -1].flatMap(s => range(3, k => line([s * 0.15, 0.1, 0.03 * k], [s * 0.21, -1.75, 0.03 * k], 18))),
   ],
-  bird: () => [
-    ...revolve(u => 0.28 * Math.sin(Math.PI * u) * (u < 0.15 ? u / 0.15 : 1) + 0.01, 8, 4).map(l => l.map(p => [p[0] * 0.8, p[1] * 0.8, p[2] * 0.6])),
-    ...[1, -1].flatMap(s => range(6, k => range(25, i => { const t = i / 24, span = 2.1 * t; return [s * span, 0.25 * Math.sin(Math.PI * t) + 0.02 * k, 0.35 - k * 0.12 - 0.35 * t * t]; }))),
-    ...range(4, k => line([0, 0, -1.2], [(k - 1.5) * 0.25, 0, -1.9], 8)),
-  ],
+  bird: () => {
+    // a wing: its span lines (leading edge to trailing edge), ribs across the chord, swept back towards the tip
+    const wing = s => {
+      const at = (t, c) => [s * 2.1 * t, 0.22 * Math.sin(Math.PI * t) * (1 - 0.4 * c), 0.5 - 0.35 * t * t - c * (0.95 - 0.6 * t)];
+      return [...range(5, k => range(25, i => at(i / 24, k / 4))), ...range(6, j => range(9, i => at(0.1 + j * 0.17, i / 8)))];
+    };
+    return [
+      ...revolve(u => 0.28 * Math.sin(Math.PI * u) * (u < 0.15 ? u / 0.15 : 1) + 0.01, 8, 4).map(l => l.map(p => [p[0] * 0.8, p[1] * 0.8, p[2] * 0.6])),
+      ...wing(1), ...wing(-1),
+      ...range(7, k => { const a = (k - 3) * 0.16; return line([0, 0, -1.1], [Math.sin(a) * 0.8, 0, -1.1 - Math.cos(a) * 0.8], 8); }),   // the tail fan
+    ];
+  },
   glider: () => [
     ...revolve(u => 0.22 * Math.sqrt(Math.sin(Math.PI * Math.min(1, u * 1.1))) + 0.005, 8, 5),
     ...[1, -1].flatMap(s => range(4, k => line([s * 0.15, 0.1, 0.5 - k * 0.1], [s * 2.6, 0.3, 0.2 - k * 0.07], 24))),
