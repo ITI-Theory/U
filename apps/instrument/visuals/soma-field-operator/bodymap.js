@@ -15,10 +15,14 @@ const $ = id => document.getElementById(id);
 const KEY = 'usm-bodymap-v1', BUOYS = 'usm-somabuoys-v1';
 const params = new URLSearchParams(location.search);
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-const state = { spots: load(KEY, []), look: ['thermal', 'night', 'sonar', 'plain'].includes(params.get('look')) ? params.get('look') : 'thermal', selected: null, bpm: 64 };
+const state = { spots: load(KEY, []), look: ['thermal', 'night', 'sonar', 'plain'].includes(params.get('look')) ? params.get('look') : 'thermal', selected: null, bpm: 64,
+  side: ['front', 'back', '3d'].includes(params.get('side')) ? params.get('side') : 'front' };
 if (params.get('example') === '1') state.spots = EXAMPLE.map(s => ({ ...s }));
 const save = () => { if (params.get('example') !== '1') localStorage.setItem(KEY, JSON.stringify(state.spots)); };
 const buoys = () => load(BUOYS, []);
+const sideOf = s => s.side ?? 'front';
+// seen from behind, the body's left is on the viewer's left: the picture mirrors
+const mir = () => (state.side === 'back' ? -1 : 1);
 
 // ---------------------------------------------------------------- the body, in the voyage's frame
 const canvas = $('bm-view');
@@ -32,9 +36,10 @@ function resize() {
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   S = Math.min(H / 1.95, W / 0.95);
   OX = W / 2; OY = H - 0.06 * S;
+  view3d?.resize();
 }
-const toScreen = (x, y) => [OX + x * S, OY - y * S];
-const toBody = (px, py) => [(px - OX) / S, (OY - py) / S];
+const toScreen = (x, y) => [OX + mir() * x * S, OY - y * S];
+const toBody = (px, py) => [mir() * (px - OX) / S, (OY - py) / S];
 function bodyPath() {
   const p = new Path2D();
   const [hx, hy] = toScreen(0, 1.66);
@@ -69,26 +74,30 @@ const field = new Float32Array(GX * GY);
 const img = document.createElement('canvas');
 img.width = GX; img.height = GY;
 const ig = img.getContext('2d');
+// the colour of a point of the body with heat h, in the current look (the 2D map and the 3D body share it)
+export function colourAt(x, y, h) {
+  // the body's own warmth, as a thermal camera sees anyone: the core and the head warmest, the hands and feet cooler
+  const core = 0.16 * Math.exp(-(x * x) / 0.012 - ((y - 1.25) ** 2) / 0.12) + 0.08 * Math.exp(-(x * x) / 0.008 - ((y - 1.64) ** 2) / 0.01);
+  const limbs = -0.08 * Math.max(0, Math.abs(x) - 0.18) / 0.12 - 0.08 * Math.max(0, 0.55 - y) / 0.55;
+  if (state.look === 'thermal') return ramp(IRONBOW, 0.36 + core + limbs + h * 0.9);
+  if (state.look === 'night') { const v = 0.18 + h * 0.9 + (Math.random() - 0.5) * 0.08; return [v * 60, Math.min(255, v * 255), v * 60]; }
+  return [20 + h * 90, 60 + h * 180, 90 + h * 165];
+}
+const livespots = t => state.spots.map(s => ({ ...s, intensity: s.intensity * pulse(s, t) }));
 function drawHeat(t) {
-  const live = state.spots.map(s => ({ ...s, intensity: s.intensity * pulse(s, t) }));
+  const live = livespots(t);
   const data = ig.createImageData(GX, GY);
   const x0 = -0.45, x1 = 0.45, y0 = -0.05, y1 = 1.85;
   for (let j = 0; j < GY; j++) for (let i = 0; i < GX; i++) {
-    const x = x0 + (i / (GX - 1)) * (x1 - x0), y = y1 - (j / (GY - 1)) * (y1 - y0);
-    const h = heatAt(live, x, y, { lambda: 0.08 }) * 1.4;
+    const x = mir() * (x0 + (i / (GX - 1)) * (x1 - x0)), y = y1 - (j / (GY - 1)) * (y1 - y0);
+    const h = heatAt(live, x, y, { lambda: 0.08, side: state.side }) * 1.4;
     field[j * GX + i] = h;
-    // the body's own warmth, as a thermal camera sees anyone: the core and the head warmest, the hands and feet cooler
-    const core = 0.16 * Math.exp(-(x * x) / 0.012 - ((y - 1.25) ** 2) / 0.12) + 0.08 * Math.exp(-(x * x) / 0.008 - ((y - 1.64) ** 2) / 0.01);
-    const limbs = -0.08 * Math.max(0, Math.abs(x) - 0.18) / 0.12 - 0.08 * Math.max(0, 0.55 - y) / 0.55;
-    let c;
-    if (state.look === 'thermal') c = ramp(IRONBOW, 0.36 + core + limbs + h * 0.9);
-    else if (state.look === 'night') { const v = 0.18 + h * 0.9 + (Math.random() - 0.5) * 0.08; c = [v * 60, Math.min(255, v * 255), v * 60]; }
-    else c = [20 + h * 90, 60 + h * 180, 90 + h * 165];
+    const c = colourAt(x, y, h);
     const o = 4 * (j * GX + i);
     data.data[o] = c[0]; data.data[o + 1] = c[1]; data.data[o + 2] = c[2]; data.data[o + 3] = 255;
   }
   ig.putImageData(data, 0, 0);
-  const [ax, ay] = toScreen(x0, y1), [bx, by] = toScreen(x1, y0);
+  const ax = OX + x0 * S, ay = OY - y1 * S, bx = OX + x1 * S, by = OY - y0 * S;
   g.save();
   g.clip(bodyPath());
   g.imageSmoothingEnabled = true;
@@ -119,7 +128,7 @@ function drawSonar(t) {
 function drawBuoys(t) {
   for (const b of buoys()) {
     const s = state.spots.find(x => x.id === b.spot);
-    if (!s) continue;
+    if (!s || sideOf(s) !== state.side) continue;
     const [x, y] = toScreen(s.x, s.y);
     const hz = pingHz(s.sensation, state.bpm), ph = (t * hz) % 1;
     g.strokeStyle = sensationOf(s.sensation).colour;
@@ -132,6 +141,7 @@ function drawBuoys(t) {
 }
 function frame(now) {
   const t = now / 1000;
+  if (state.side === '3d') { view3d?.render(t); requestAnimationFrame(frame); return; }
   g.fillStyle = state.look === 'night' ? '#020802' : '#03050b';
   g.fillRect(0, 0, W, H);
   if (state.look === 'sonar') drawSonar(t);
@@ -142,10 +152,13 @@ function frame(now) {
   }
   for (const s of state.spots) {
     const [x, y] = toScreen(s.x, s.y);
+    const here = sideOf(s) === state.side;
+    g.setLineDash(here ? [] : [3, 4]);
     g.strokeStyle = s.id === state.selected ? '#ffffff' : sensationOf(s.sensation).colour;
+    g.globalAlpha = here ? 1 : 0.4;
     g.lineWidth = s.id === state.selected ? 2.5 : 1.2;
     g.beginPath(); g.arc(x, y, 10 + 3 * s.intensity, 0, Math.PI * 2); g.stroke();
-    g.lineWidth = 1;
+    g.lineWidth = 1; g.globalAlpha = 1; g.setLineDash([]);
   }
   drawBuoys(t);
   if (state.look === 'night') {
@@ -163,7 +176,7 @@ function list() {
   const ul = $('bm-spots');
   ul.innerHTML = '';
   for (const s of state.spots) {
-    const r = regionAt(s.x, s.y), sen = sensationOf(s.sensation);
+    const r = regionAt(s.x, s.y, sideOf(s)), sen = sensationOf(s.sensation);
     const li = document.createElement('li');
     li.dataset.spot = s.id;
     li.className = s.id === state.selected ? 'is-on' : '';
@@ -194,13 +207,112 @@ canvas.addEventListener('click', e => {
   const r = canvas.getBoundingClientRect();
   const [x, y] = toBody(e.clientX - r.left, e.clientY - r.top);
   if (!g.isPointInPath(bodyPath(), (e.clientX - r.left) * DPR, (e.clientY - r.top) * DPR)) return;
-  const near = state.spots.find(s => Math.hypot(s.x - x, s.y - y) < 0.04);
+  const near = state.spots.find(s => sideOf(s) === state.side && Math.hypot(s.x - x, s.y - y) < 0.04);
   if (near) { state.selected = near.id; list(); return; }
-  const s = { id: `s${Date.now().toString(36)}`, x, y, sensation: $('bm-word').value, intensity: Number($('bm-int').value), feeling: $('bm-feel').value };
+  addSpot(x, y, state.side);
+});
+function addSpot(x, y, side, z = null) {
+  const s = { id: `s${Date.now().toString(36)}`, x, y, side, sensation: $('bm-word').value, intensity: Number($('bm-int').value), feeling: $('bm-feel').value };
+  if (z !== null) s.z = z;
   state.spots.push(s);
   state.selected = s.id;
   save(); list();
-});
+}
+document.querySelectorAll('[data-side]').forEach(b => b.addEventListener('click', () => setSide(b.dataset.side)));
+function setSide(side) {
+  state.side = side;
+  document.querySelectorAll('[data-side]').forEach(x => x.classList.toggle('is-on', x.dataset.side === side));
+  canvas.style.display = side === '3d' ? 'none' : '';
+  $('bm-3d').style.display = side === '3d' ? 'block' : 'none';
+  if (side === '3d') open3d();
+  const q = new URLSearchParams(location.search); q.set('side', side); history.replaceState(null, '', `${location.pathname}?${q}`);
+}
+
+// ---------------------------------------------------------------- the 3D body: turn it, click on it to place a spot
+// The voyage's body (the same capsules, the same frame), its surface coloured by the same heat and look; a click is
+// a raycast to the skin, and the side (front or back) is where it lands. three.js is loaded only for this view.
+let view3d = null;
+async function open3d() {
+  if (view3d) { view3d.resize(); return; }
+  const THREE = await import('three');
+  const { OrbitControls } = await import('three/examples/jsm/controls/OrbitControls.js');
+  const cv = $('bm-3d');
+  const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 50);
+  camera.position.set(0.6, 1.1, 3.2);
+  const controls = new OrbitControls(camera, cv);
+  controls.target.set(0, 0.9, 0);
+  controls.enableDamping = true;
+  const parts = [];
+  const add = (geo, pos, scale = [1, 1, 1], rz = 0) => {
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true }));
+    m.position.set(...pos); m.scale.set(...scale); m.rotation.z = rz;
+    m.updateMatrixWorld();
+    const p = geo.attributes.position, world = new Float32Array(p.count * 3), v = new THREE.Vector3();
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); world.set([v.x, v.y, v.z], i * 3); }
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(p.count * 3), 3));
+    m.userData.world = world;
+    scene.add(m); parts.push(m);
+  };
+  add(new THREE.SphereGeometry(0.1, 32, 24), [0, 1.66, 0.02], [0.9, 1.1, 1]);
+  add(new THREE.CapsuleGeometry(0.15, 0.42, 12, 32), [0, 1.22, 0], [1.1, 1, 0.65]);
+  add(new THREE.CapsuleGeometry(0.045, 0.62, 8, 16), [0.22, 1.12, 0], [1, 1, 1], 0.12);
+  add(new THREE.CapsuleGeometry(0.045, 0.62, 8, 16), [-0.22, 1.12, 0], [1, 1, 1], -0.12);
+  add(new THREE.CapsuleGeometry(0.07, 0.8, 8, 20), [0.09, 0.45, 0]);
+  add(new THREE.CapsuleGeometry(0.07, 0.8, 8, 20), [-0.09, 0.45, 0]);
+  const markers = new THREE.Group();
+  scene.add(markers);
+  const ray = new THREE.Raycaster();
+  let down = null;
+  cv.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+  cv.addEventListener('pointerup', e => {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;   // a drag turns the body
+    const r = cv.getBoundingClientRect();
+    ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
+    const hit = ray.intersectObjects(parts)[0];
+    if (hit) addSpot(hit.point.x, hit.point.y, hit.point.z >= 0 ? 'front' : 'back', hit.point.z);
+  });
+  let tick = 0;
+  view3d = {
+    resize() {
+      const w = cv.clientWidth, h = cv.clientHeight;
+      renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+    },
+    render(t) {
+      scene.background = new THREE.Color(state.look === 'night' ? '#020802' : '#03050b');
+      if ((tick++ % 2) === 0) {
+        const live = livespots(t);
+        for (const m of parts) {
+          const w = m.userData.world, col = m.geometry.attributes.color;
+          for (let i = 0; i < col.count; i++) {
+            const x = w[i * 3], y = w[i * 3 + 1], z = w[i * 3 + 2];
+            const c = colourAt(x, y, heatAt(live, x, y, { lambda: 0.08, side: z >= 0 ? 'front' : 'back', through: 0.1 }) * 1.4);
+            col.setXYZ(i, c[0] / 255, c[1] / 255, c[2] / 255);
+          }
+          col.needsUpdate = true;
+        }
+        const key = JSON.stringify([state.selected, state.spots.map(s => [s.id, s.intensity, s.sensation])]);
+        if (key !== markers.userData.key) {
+          markers.userData.key = key;
+          for (const mk of markers.children) { mk.geometry.dispose(); mk.material.dispose(); }
+          markers.clear();
+          for (const s of state.spots) {
+            const mk = new THREE.Mesh(new THREE.TorusGeometry(0.03 + 0.008 * s.intensity, 0.004, 6, 24), new THREE.MeshBasicMaterial({ color: s.id === state.selected ? '#ffffff' : sensationOf(s.sensation).colour }));
+            mk.position.set(s.x, s.y, s.z ?? (sideOf(s) === 'back' ? -0.12 : 0.12));
+            mk.lookAt(mk.position.clone().add(new THREE.Vector3(0, 0, sideOf(s) === 'back' ? -1 : 1)));
+            markers.add(mk);
+          }
+        }
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    },
+  };
+  view3d.resize();
+}
 $('bm-word').innerHTML = SENSATIONS.map(s => `<option value="${s.id}">${s.label}</option>`).join('');
 $('bm-int').innerHTML = INTENSITY.map((x, i) => `<option value="${i}"${i === 2 ? ' selected' : ''}>${i} ${x}</option>`).join('');
 $('bm-feel').innerHTML = `<option value="">(no feeling)</option>${FEELINGS.map(f => `<option>${f}</option>`).join('')}`;
@@ -221,6 +333,7 @@ $('bm-journey').addEventListener('click', () => {
 addEventListener('resize', resize);
 resize();
 list();
+setSide(state.side);
 requestAnimationFrame(frame);
-window.bodymap = { get state() { return { spots: state.spots.map(s => ({ ...s, region: regionAt(s.x, s.y).id, bed: bedFor(s) })), look: state.look, buoys: buoys() }; },
+window.bodymap = { get state() { return { spots: state.spots.map(s => ({ ...s, region: regionAt(s.x, s.y, sideOf(s)).id, bed: bedFor(s) })), look: state.look, side: state.side, buoys: buoys(), view3d: Boolean(view3d) }; },
   heatAt: (x, y) => heatAt(state.spots, x, y), REGIONS };

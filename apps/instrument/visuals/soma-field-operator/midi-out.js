@@ -9,6 +9,10 @@
 //   interpretive proposal): notes 60-66, the chord pad for the tension (bind Scaler's pads to
 //   them: 60 the most settled, 66 the most suspended); CC 30 the bass's motion (how fast the
 //   tension moves); CC 31 the drums' density; CC 32 the guitar's drive; CC 33 the tension itself
+//   channel 3, the SOMABUOYs (ISS-146): each ping a note, its pitch the feeling's word (a sub for a rumble, a high
+//   glint for pins and needles), its velocity the intensity, its rhythm the buoy's: BRECVEMA's rhythmic entrainment
+//   (R, a throb at the pulse) and, for a sharp word, the brain stem reflex (B, an accent); sent by the voyage
+//   (voyage.js) when MIDI OUT is on. Interpretive: the words' pitches are a choice.
 // Only one window sends (a short lease in localStorage), so a layout of four windows does
 // not send four times.
 
@@ -17,6 +21,15 @@ export const BAND_CC = { motion: 30, density: 31, drive: 32, tension: 33 };
 export const CHORD_NOTE = 60;
 export const PHASE_NOTE = 36;
 export const THRESHOLD_NOTE = 48;
+export const BUOY_CHANNEL = 3;
+// a SOMABUOY's note per word: low for the body's deep ones (a rumble, a throb), high for the sharp and the tingling
+export const BUOY_NOTE = { booming: 31, throbbing: 36, numb: 40, heavy: 43, aching: 48, tight: 52, warm: 55, open: 60, burning: 67, sharp: 72, cold: 76, tingling: 84 };
+/** One ping of a buoy as MIDI: note on, channel 3; velocity from the intensity (0 to 3), a sharp word accented. */
+export function buoyMessage(sensation, intensity = 2) {
+  const note = BUOY_NOTE[sensation] ?? 60;
+  const v = Math.min(127, 36 + 28 * Math.max(0, Math.min(3, intensity)) + (sensation === 'sharp' ? 20 : 0));
+  return [0x90 + BUOY_CHANNEL - 1, note, v];
+}
 const KEY = 'soma-midi-out';
 const LEASE = 'soma-midi-lease';
 

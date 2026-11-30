@@ -97,6 +97,70 @@ await page.evaluate(() => { window.voyage.sigma = 6; });
 await page.waitForTimeout(1000);
 ok((await page.evaluate(() => window.voyage.state.bed)) === 'muscle' && await page.isHidden('#vy-buoy'), 'a muscle, and no buoy offered without a feeling');
 await page.screenshot({ path: `${out}muscle.png` });
+
+// the back: the Achilles, from behind (the body's left on the viewer's left)
+await page.goto(`${base}/bodymap.html?side=back`);
+await page.waitForFunction(() => window.bodymap, null, { timeout: 30000 });
+const back = await page.evaluate(() => {
+  const c = document.querySelector('#bm-view'), r = c.getBoundingClientRect();
+  const S = Math.min(c.clientHeight / 1.95, c.clientWidth / 0.95), OX = c.clientWidth / 2, OY = c.clientHeight - 0.06 * S;
+  return [r.left + OX - 0.1 * S, r.top + OY - 0.14 * S];
+});
+await page.selectOption('#bm-word', 'aching');
+await page.mouse.click(back[0], back[1]);
+s = await bm();
+const ach = s.spots.at(-1);
+ok(s.side === 'back' && ach.side === 'back' && ach.region === 'achilles-l' && ach.bed === 'tendon', `BACK: the left Achilles from behind (${ach.region}, ${ach.bed})`);
+await page.screenshot({ path: `${out}back.png` });
+// the 3D body: turn it, click it
+await page.click('[data-side="3d"]');
+await page.waitForFunction(() => window.bodymap.state.view3d, null, { timeout: 30000 });
+await page.waitForTimeout(800);
+const n3 = (await bm()).spots.length;
+const box = await page.locator('#bm-3d').boundingBox();
+await page.mouse.click(box.x + box.width / 2, box.y + box.height * 0.38);
+await page.waitForTimeout(400);
+s = await bm();
+ok(s.spots.length === n3 + 1 && s.spots.at(-1).side === 'front' && typeof s.spots.at(-1).z === 'number', `3D: a click on the body places a spot (${s.spots.at(-1).region}, z ${s.spots.at(-1).z?.toFixed(2)})`);
+await page.screenshot({ path: `${out}3d.png` });
+
+// the music and the ILS: a stand-in MIDI port; the approach's marker lamps; the buoy's notes on channel 3
+const midi = await browser.newPage({ viewport: { width: 1280, height: 860 } });
+midi.on('pageerror', e => errors.push(String(e)));
+await midi.addInitScript(() => {
+  window.__midi = [];
+  localStorage.setItem('soma-midi-out', '');
+  navigator.requestMIDIAccess = async () => ({ outputs: new Map([['p', { name: 'loopMIDI Port', send: m => window.__midi.push([...m]) }]]) });
+});
+await midi.goto(`${base}/voyage.html?from=heart&to=gut&view=inside&bed=villi&buoy=booming&i=3&spot=m`);
+await midi.waitForFunction(() => window.voyage, null, { timeout: 30000 });
+await midi.waitForFunction(() => document.querySelector('#vy-midi').textContent.includes('channel 3'), null, { timeout: 10000 }).catch(() => {});
+ok((await midi.textContent('#vy-midi')).includes('channel 3 → loopMIDI Port'), `MIDI: ${await midi.textContent('#vy-midi')}`);
+await midi.uncheck('#vy-sound');
+await midi.evaluate(() => { window.voyage.speed = 0.6; });
+await midi.waitForFunction(() => window.voyage.state.markers.length === 3, null, { timeout: 40000 }).catch(() => {});
+ok((await midi.evaluate(() => window.voyage.state.markers)).join('') === 'OMI', `the approach: the outer, middle and inner markers passed (${(await midi.evaluate(() => window.voyage.state.markers)).join(' ')})`);
+await midi.evaluate(() => { window.voyage.sigma = 6; });
+await midi.waitForTimeout(600);
+await midi.click('#vy-launch');
+await midi.waitForTimeout(25000);
+const notes = await midi.evaluate(() => window.__midi);
+ok(notes.some(m => m[0] === 0x92 && m[1] === 31 && m[2] > 100), `the rumble's buoy plays into Live: channel 3, a sub note (${JSON.stringify(notes.slice(0, 2))})`);
+await midi.close();
+
+// the radar in the cockpit: the map's spots as contacts, a buoy bright; APPROACH flies there
+await page.goto(`${base}/ship.html?view=cockpit&level=human-vertebrate`);
+await page.waitForFunction(() => window.ship?.cockpit.level === 'human-vertebrate', null, { timeout: 30000 });
+await page.waitForTimeout(800);
+const contacts = await page.evaluate(() => window.ship.radar);
+ok(contacts.length === (await page.evaluate(() => JSON.parse(localStorage.getItem('usm-bodymap-v1')).length)) && contacts.some(c => c.buoy), `the radar: ${contacts.length} contacts, the ankle's buoy among them`);
+const withBuoy = contacts.find(c => c.buoy);
+await page.mouse.click(withBuoy.x, withBuoy.y);
+ok(!(await page.isDisabled('#sh-approach')) && (await page.textContent('#sh-contact')).includes('buoy on station'), `a contact picked: ${await page.textContent('#sh-contact')}`);
+await page.screenshot({ path: `${out}radar.png` });
+await page.click('#sh-approach');
+await page.waitForFunction(() => location.pathname.endsWith('voyage.html'), null, { timeout: 15000 });
+ok(page.url().includes('back=ship') && page.url().includes('to=foot-l'), `APPROACH: the voyage to it (${new URL(page.url()).search.slice(0, 70)})`);
 ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
 
 await browser.close();

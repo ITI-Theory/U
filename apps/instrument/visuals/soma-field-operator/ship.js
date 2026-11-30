@@ -13,6 +13,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { regionAt, sensationOf, voyageHref } from './bodymap-data.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -337,6 +338,7 @@ function frame() {
   ship.position.y = 0.05 * Math.sin(t * 0.6);
   controls.update();
   renderer.render(scene, camera);
+  drawRadar(t);
   requestAnimationFrame(frame);
 }
 
@@ -431,6 +433,56 @@ addEventListener('keydown', e => {
   }
 });
 
+// ---------------------------------------------------------------- the radar (ISS-146): the body map as the ship sees it
+// A sonar sweep over the body map's spots (kept in this browser by bodymap.html); a SOMABUOY on station is a bright
+// contact. Pick one and APPROACH: the voyage flies there (an ILS approach) to launch or visit its buoy.
+const radar = { sel: null, contacts: [] };
+function radarContacts() {
+  const read = k => { try { return JSON.parse(localStorage.getItem(k)) ?? []; } catch { return []; } };
+  const spots = read('usm-bodymap-v1'), onStation = new Set(read('usm-somabuoys-v1').map(b => b.spot));
+  return spots.map(s => ({ ...s, buoy: onStation.has(s.id) }));
+}
+function drawRadar(t) {
+  const c = $('sh-radar');
+  if (!c || state.view !== 'cockpit') return;
+  const g = c.getContext('2d'), W = c.width, H = c.height, cx = W / 2, cy = H * 0.3;
+  radar.contacts = radarContacts();
+  g.fillStyle = '#020a06'; g.fillRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(86,240,162,.25)';
+  for (let k = 1; k <= 4; k++) { g.beginPath(); g.arc(cx, cy, k * 52, 0, Math.PI * 2); g.stroke(); }
+  // the body, faint: the voyage frame scaled to the scope (y up from the soles)
+  const P = (x, y) => [W / 2 + x * 150, H - 12 - y * 150];
+  g.strokeStyle = 'rgba(86,240,162,.35)';
+  g.beginPath(); const [hx, hy] = P(0, 1.66); g.arc(hx, hy, 13, 0, Math.PI * 2); g.stroke();
+  g.strokeRect(...P(-0.17, 1.5), 0.34 * 150, 0.62 * 150);
+  for (const [x0, y0, x1, y1] of [[0.08, 0.88, 0.1, 0.02], [-0.08, 0.88, -0.1, 0.02], [0.17, 1.45, 0.28, 0.82], [-0.17, 1.45, -0.28, 0.82]]) { g.beginPath(); g.moveTo(...P(x0, y0)); g.lineTo(...P(x1, y1)); g.stroke(); }
+  const sweep = (t * 1.2) % (Math.PI * 2);
+  g.strokeStyle = 'rgba(86,240,162,.8)';
+  g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(sweep) * 220, cy + Math.sin(sweep) * 220); g.stroke();
+  for (const s of radar.contacts) {
+    const [x, y] = P(s.x, s.y);
+    const a = (Math.atan2(y - cy, x - cx) + Math.PI * 2) % (Math.PI * 2);
+    const glow = Math.max(0.25, 1 - (((sweep - a) + Math.PI * 2) % (Math.PI * 2)) / 4);
+    g.fillStyle = s.buoy ? `rgba(246,199,90,${glow})` : `rgba(86,240,162,${glow})`;
+    g.beginPath(); g.arc(x, y, s.buoy ? 7 : 5, 0, Math.PI * 2); g.fill();
+    if (radar.sel === s.id) { g.strokeStyle = '#ffffff'; g.beginPath(); g.arc(x, y, 11, 0, Math.PI * 2); g.stroke(); }
+    s.px = x; s.py = y;
+  }
+  if (!radar.contacts.length) { g.fillStyle = 'rgba(86,240,162,.7)'; g.font = '18px Space Mono, monospace'; g.fillText('NO CONTACTS: THE BODY MAP', 18, H - 20); }
+}
+$('sh-radar').addEventListener('click', e => {
+  const r = e.target.getBoundingClientRect(), k = e.target.width / r.width;
+  const x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k;
+  const hit = radar.contacts.reduce((best, s) => { const d = Math.hypot(s.px - x, s.py - y); return d < (best?.d ?? 24) ? { s, d } : best; }, null);
+  radar.sel = hit?.s.id ?? null;
+  $('sh-approach').disabled = !hit;
+  $('sh-contact').textContent = hit ? `${regionAt(hit.s.x, hit.s.y).name.toLowerCase()}: ${sensationOf(hit.s.sensation).label.toLowerCase()}${hit.s.buoy ? ', buoy on station' : ''}` : 'no contact';
+});
+$('sh-approach').addEventListener('click', () => {
+  const s = radar.contacts.find(x => x.id === radar.sel);
+  if (s) location.href = voyageHref(s).replace('back=bodymap', 'back=ship');
+});
+
 if (['wire', 'field', 'silver'].includes(params.get('skin'))) state.skin = params.get('skin');
 const d0 = Number(params.get('density')), k0 = Number(params.get('sketch'));
 if (d0 >= 8 && d0 <= 96) state.density = d0;
@@ -449,4 +501,5 @@ if (params.get('view') === 'cockpit') {
   });
 }
 window.ship = { get state() { return { ...state }; }, get cockpit() { return { level: cockpit.floors[cockpit.level]?.id, era: cockpit.eras[cockpit.era]?.id ?? null, floors: cockpit.floors.length, canopy: $('sh-canopy').src ? canopyHash() : null }; },
+  get radar() { const c = $('sh-radar'), r = c.getBoundingClientRect(), k = r.width / c.width; return radar.contacts.map(s => ({ id: s.id, buoy: s.buoy, x: r.left + s.px * k, y: r.top + s.py * k })); },
   poke, enter, leave, set skin(s) { state.skin = s; rebuild(); }, set density(d) { state.density = d; rebuild(); }, set sketch(k) { state.sketch = k; rebuild(); } };

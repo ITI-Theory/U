@@ -28,7 +28,8 @@
   @keyframes sh-shock { from { stroke-dashoffset: 918; } to { stroke-dashoffset: 0; } }
   #sh-console { position: absolute; left: 0; right: 0; bottom: 0; height: 28%; display: flex; gap: 3%; align-items: stretch; justify-content: center; padding: 1.2% 3%; box-sizing: border-box;
     background: linear-gradient(#05070e, #0a0f1c); border-top: 1px solid rgba(94,231,255,.5); }
-  .sh-instrument { position: relative; padding: 10px 14px; border: 1px solid rgba(94,231,255,.35); background: rgba(5,7,14,.7); min-width: 180px; }
+  .sh-instrument { position: relative; padding: 10px 14px; border: 1px solid rgba(94,231,255,.35); background: rgba(5,7,14,.7); min-width: 170px; overflow: hidden; }
+  #sh-contact { display: block; margin-top: 4px; font-size: 10px; color: rgba(232,238,252,.75); }
   .sh-instrument h2 { margin: 0 0 6px; font-size: 11px; letter-spacing: .14em; color: #5ee7ff; }
   .sh-lever { display: flex; gap: 12px; align-items: stretch; height: calc(100% - 24px); }
   #sh-level { writing-mode: vertical-lr; direction: rtl; width: 46px; height: 100%; accent-color: #f6c75a; }
@@ -73,6 +74,8 @@
       <div class="sh-drums"><div class="sh-drum" id="sh-drum-band"></div><div class="sh-drum" id="sh-drum-era"></div><div class="sh-drum" id="sh-drum-time"></div></div>
       <button type="button" id="sh-date-back">◂ EARLIER</button><button type="button" id="sh-date-on">LATER ▸</button><button type="button" id="sh-date-off">NOW</button></div>
     <div class="sh-instrument" style="text-align:center"><h2>POKE</h2><button type="button" id="sh-horn" title="The horn: a poke, to every screen (space)">♪<br />BEEP BEEP</button></div>
+    <div class="sh-instrument"><h2>RADAR</h2><canvas id="sh-radar" width="300" height="300" style="width:150px;height:150px;cursor:pointer" title="The body map's spots and the SOMABUOYs on station; click one, then APPROACH"></canvas>
+      <div><button type="button" id="sh-approach" disabled>APPROACH ▸</button> <small id="sh-contact">no contact</small></div></div>
     <div class="sh-instrument"><h2>SHIP</h2><button type="button" id="sh-leave">◂ GO OUTSIDE</button><button type="button" id="sh-app">THE APP ▸</button>
       <p id="sh-where"></p></div>
   </div>

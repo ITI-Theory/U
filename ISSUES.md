@@ -10046,10 +10046,31 @@ Nothing diagnoses anything; a person's own map is kept in their browser only.
       (marker-beacon-like: a pattern each); ON AIR: its pings poke the other screens, and so their music. Kept in the
       browser; back on the map it is a contact ("SOMABUOY ON STATION"). `npm run check:bodymap` (22 ok;
       bld/bodymap/).
-- [ ] The music: a buoy's pings into the score as BRECVEMA's rhythmic entrainment (R) and brain stem reflex (B), the
-      word's character as timbre (the hook and the console, ISS-124 and ISS-120).
-- [ ] The radar in the cockpit (ISS-145): the sonar look as the vessel's own screen, the buoys its contacts; the
+- [x] The music: a buoy's pings into the score as BRECVEMA's rhythmic entrainment (R) and brain stem reflex (B), the
+      word's character as timbre (the hook and the console, ISS-124 and ISS-120). (30 Nov, Copilot: MIDI channel 3,
+      midi-out.js `buoyMessage`: each ping a note, its pitch the word's (31 a rumble's sub, 36 a throb, 84 pins and
+      needles' glint), its velocity the intensity, a sharp word accented; the voyage sends it when MIDI OUT is on (the
+      Engine Room), so Live plays the buoys with whatever instrument channel 3 has; ON AIR pokes the screens too.
+      Left for the author: the instruments on channel 3, and whether the words' pitches suit.)
+- [x] The radar in the cockpit (ISS-145): the sonar look as the vessel's own screen, the buoys its contacts; the
       journey an ILS approach to each (the localizer and glide slope as the flight plan's needles, a marker lamp and
       tone as each buoy comes near); then the buoy at any level (a poke's source at the foam, a pulsar's at the stars).
-- [ ] The body from behind (the Achilles, the back) and a 3D body to place spots on; the regions' words checked by the
-      author; UAT: a body scan done with the map, the journey, a buoy launched, how it feels.
+      (30 Nov, Copilot: RADAR on the cockpit's console (ship.html): a sweep over the map's spots, a buoy on station
+      bright; pick a contact, APPROACH ▸ flies the voyage there and back to the cockpit. The voyage's ILS: LOC and G/S
+      needles from the detour off the centre line, the O, M and I lamps at 55, 85 and 96% of the approach with the
+      beacons' real tones (400 Hz dashes, 1,300 Hz dot-dash, 3,000 Hz dots; checked). Left: the buoy at any level.)
+- [x] The body from behind (the Achilles, the back) and a 3D body to place spots on; the regions' words checked by the
+      author; UAT: a body scan done with the map, the journey, a buoy launched, how it feels. (30 Nov, Copilot: FRONT,
+      BACK (22 places only the back shows: the Achilles, the hamstrings, the shoulder blades, the spine ...; the body's
+      left on the viewer's left) and 3D (the voyage's body, turned with the mouse, a click on the skin places a spot,
+      its side where it lands; the heat painted on the surface); a spot on the other side shows through, weaker.
+      `check:bodymap` 31 ok. Left: the author's check of the words and places, and the UAT.)
+- [ ] How much of the body (author, 30 Nov: "bones? inside the brain ... all the various brain areas ... are we scoped
+      out?"): by tissue, not by organ. Every organ is made of the four basic tissues (epithelial, connective, muscle,
+      nervous), so about fifteen interiors cover the body: built, vessel, capillary bed, alveoli, glomerulus, villi,
+      skin, neuron, cell, tendon, nerve, muscle; to add, bone (compact bone's osteons, spongy bone's trabeculae, the
+      marrow), cartilage, fat and white matter. The brain as places: the lobes, and two that close the loop, the
+      somatosensory cortex (the body mapped as the homunculus: a spot on the body map has its patch of cortex, where
+      the buoy's poke arrives) and the insula (interoception: where the body's sensations are felt); the limbic road
+      and the ventricles are built (ISS-077, ISS-099). Real shapes later: BodyParts3D (about 1,500 parts, bones, organs,
+      brain; reported CC BY 4.0 now, to confirm at the source) or Z-Anatomy's derivatives (CC BY-SA 4.0).

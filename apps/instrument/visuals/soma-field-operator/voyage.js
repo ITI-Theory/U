@@ -11,6 +11,7 @@
 import * as THREE from 'three';
 import { PLACES, SCALES, TOTALS, VESSELS, flightPlan, legs, treeTotals, generations } from './voyage-body.js';
 import { SENSATIONS, sensationOf, pingHz } from './bodymap-data.js';
+import { midiOutSetting, buoyMessage, BUOY_CHANNEL } from './midi-out.js';
 
 const $ = id => document.getElementById(id);
 const P = k => new THREE.Vector3(...PLACES[k].p);
@@ -184,6 +185,7 @@ function buildPlan() {
   routeLine.geometry.dispose();
   routeLine.geometry = new THREE.TubeGeometry(curve, 200, 0.004, 6, false);
   state.u = 0; state.arrived = false; state.travelled = 0; state.off.set(0, 0); state.manual = false;
+  marker.passed.clear(); marker.lit = null;
   scene.background = new THREE.Color(pal.bg);
   fillSelects();
   hud();
@@ -376,6 +378,11 @@ function ping(b) {
     lastAir = now;
     air?.postMessage({ type: 'poke', strength: 0.2 + 0.25 * b.intensity, from: 'voyage', mid: `vy-${now}-${Math.random().toString(36).slice(2)}` });
   }
+  // the music: each ping a note on channel 3, into Live when MIDI OUT is on (midi-out.js)
+  if (midi) {
+    const m = buoyMessage(b.sensation, b.intensity);
+    try { midi.send(m); midi.send([0x80 + BUOY_CHANNEL - 1, m[1], 0], now + 120); midiNotes += 1; } catch { /* the port went away */ }
+  }
   if (!$('vy-sound')?.checked || now - lastTone < 400) return;
   lastTone = now;
   try {
@@ -391,6 +398,59 @@ function ping(b) {
   } catch { /* no sound: the light still pings */ }
 }
 const air = 'BroadcastChannel' in globalThis ? new BroadcastChannel('soma-screens') : null;
+let midi = null, midiNotes = 0;
+async function openMidi(access = null) {
+  const port = midiOutSetting();
+  let status;
+  if (port === null) status = 'off (switch MIDI OUT on in the Engine Room)';
+  else {
+    try {
+      access ??= await navigator.requestMIDIAccess?.();
+      const outs = access ? [...access.outputs.values()] : [];
+      midi = outs.find(o => !port || o.name.toLowerCase().includes(port.toLowerCase())) ?? null;
+      status = midi ? `channel ${BUOY_CHANNEL} → ${midi.name}` : `no port "${port}"`;
+    } catch { status = 'refused: allow MIDI for this site'; }
+  }
+  if ($('vy-midi')) $('vy-midi').textContent = `MIDI: ${status}`;
+}
+
+// ---------------------------------------------------------------- the ILS (ISS-146): the approach to the place
+// The flight plan as an instrument landing: the localizer and glide slope needles show the detour off the centre
+// line; the marker lamps light as the approach passes them, with the real beacons' tones (outer: blue, 400 Hz
+// dashes; middle: amber, 1,300 Hz dot-dash; inner: white, 3,000 Hz dots; all on 75 MHz), sourced as ILS practice.
+const MARKERS = [
+  { id: 'O', at: 0.55, colour: '#4d9bff', hz: 400, keys: [[0, 0.3], [0.5, 0.3], [1.0, 0.3]] },
+  { id: 'M', at: 0.85, colour: '#f6c75a', hz: 1300, keys: [[0, 0.08], [0.2, 0.3], [0.6, 0.08], [0.8, 0.3]] },
+  { id: 'I', at: 0.96, colour: '#ffffff', hz: 3000, keys: Array.from({ length: 8 }, (_, k) => [k * 0.15, 0.07]) },
+];
+const marker = { passed: new Set(), lit: null, litAt: -10 };
+function markerTone(m) {
+  if (!$('vy-sound')?.checked) return;
+  try {
+    audio ??= new AudioContext();
+    const t0 = audio.currentTime;
+    for (const [at, len] of m.keys) {
+      const o = audio.createOscillator(), gn = audio.createGain();
+      o.type = 'sine'; o.frequency.value = m.hz;
+      gn.gain.setValueAtTime(0, t0 + at);
+      gn.gain.linearRampToValueAtTime(0.05, t0 + at + 0.01);
+      gn.gain.setValueAtTime(0.05, t0 + at + len - 0.01);
+      gn.gain.linearRampToValueAtTime(0, t0 + at + len);
+      o.connect(gn).connect(audio.destination);
+      o.start(t0 + at); o.stop(t0 + at + len + 0.02);
+    }
+  } catch { /* no sound: the lamp still lights */ }
+}
+function stepMarkers(t) {
+  for (const m of MARKERS) {
+    if (state.u >= m.at && !marker.passed.has(m.id)) {
+      marker.passed.add(m.id);
+      marker.lit = m; marker.litAt = t;
+      markerTone(m);
+    }
+  }
+  if (state.u < MARKERS[0].at) marker.passed.clear();
+}
 function launchBuoy() {
   if (!BUOY || !bedOf()) return;
   const sen = sensationOf(BUOY.sensation);
@@ -540,6 +600,24 @@ function hud() {
   hudText('vy-prog', 18, innerHeight - 52).textContent = `PROGRESS ${Math.round(100 * state.u)}%  ·  ${(state.u * (state.length ?? 0) * 100).toFixed(1)} of ${((state.length ?? 0) * 100).toFixed(1)} cm (the plan's ${L.length ? (L.length * 100).toFixed(0) : 0} cm straight)`;
   hudText('vy-mode', W - 18, innerHeight - 72, 'end').textContent = `${state.view === 'outside' ? 'OUTSIDE' : state.manual ? 'MANUAL · R RE-ENGAGES' : 'AUTOPILOT'}${state.paused ? ' · PAUSED' : ''}`;
   hudText('vy-sigma-t', W - 18, innerHeight - 52, 'end').textContent = `σ ${state.sigma}  ${scale.name}  ${scale.size}`;
+  // the ILS: localizer and glide slope needles (fly towards them), the marker lamps
+  let ils = hudSvg.querySelector('#vy-ils');
+  if (!ils) { ils = document.createElementNS(svgNS, 'g'); ils.id = 'vy-ils'; hudSvg.appendChild(ils); }
+  const showIls = state.view === 'inside' && state.sigma >= 8 && curve;
+  ils.style.display = showIls ? '' : 'none';
+  if (showIls) {
+    const x0 = W - 160, y0 = 380, s = 120, cx = x0 + s / 2, cy = y0 + s / 2;
+    const lx = cx - state.off.x * 55, gy = cy + state.off.y * 55, now = clock.elapsedTime;
+    const dots = [-2, -1, 1, 2].map(k => `<circle cx="${cx + k * 22}" cy="${cy}" r="2" fill="#5ee7ff"/><circle cx="${cx}" cy="${cy + k * 22}" r="2" fill="#5ee7ff"/>`).join('');
+    const lamps = MARKERS.map((m, k) => {
+      const on = marker.lit === m && now - marker.litAt < 3 && Math.floor((now - marker.litAt) * 4) % 2 === 0;
+      return `<circle cx="${x0 + 22 + k * 38}" cy="${y0 + s + 22}" r="11" fill="${on ? m.colour : 'none'}" stroke="${m.colour}"/><text x="${x0 + 22 + k * 38}" y="${y0 + s + 26}" text-anchor="middle" style="fill:${on ? '#070a16' : m.colour}">${m.id}</text>`;
+    }).join('');
+    ils.innerHTML = `<rect x="${x0}" y="${y0}" width="${s}" height="${s}" fill="rgba(5,7,14,.55)" stroke="#5ee7ff"/>${dots}`
+      + `<line x1="${lx}" x2="${lx}" y1="${y0 + 6}" y2="${y0 + s - 6}" style="stroke:#f6c75a;stroke-width:2"/>`
+      + `<line x1="${x0 + 6}" x2="${x0 + s - 6}" y1="${gy}" y2="${gy}" style="stroke:#f6c75a;stroke-width:2"/>`
+      + `<text x="${x0}" y="${y0 - 6}">ILS · LOC · G/S</text>${lamps}`;
+  }
   $('vy-sigma-out').textContent = `${state.sigma} · ${scale.name}`;
   // the mini map: the body from the front, the plan and the ship
   const mm = $('vy-map');
@@ -604,6 +682,7 @@ function frame() {
       state.u = Math.min(1, state.u + v / state.length);
       state.travelled += v;
       if (state.u >= 1) state.arrived = true;
+      stepMarkers(t);
       const kx = (keys.has('d') || keys.has('arrowright') ? 1 : 0) - (keys.has('a') || keys.has('arrowleft') ? 1 : 0);
       const ky = (keys.has('w') || keys.has('arrowup') ? 1 : 0) - (keys.has('s') || keys.has('arrowdown') ? 1 : 0);
       if (state.manual) state.off.add(new THREE.Vector2(kx, ky).multiplyScalar(dt * 0.9));
@@ -663,15 +742,18 @@ $('vy-sigma').value = state.sigma;
 buildPlan();
 const tt = treeTotals();
 $('vy-totals').textContent = `${TOTALS.quoted}; ${TOTALS.note}. Here, Murray's law hung under these named vessels (${(tt.named_m).toFixed(1)} m of them) down to 8 µm gives about ${(tt.capillaries / 1e9).toFixed(0)} billion capillaries (from a 25 mm aorta, ${generations(25)} halvings): the counts' order.`;
-$('vy-back').onclick = () => { location.href = params.get('back') === 'bodymap' ? './bodymap.html' : './index.html'; };
+$('vy-back').onclick = () => { location.href = params.get('back') === 'bodymap' ? './bodymap.html' : params.get('back') === 'ship' ? './ship.html?view=cockpit' : './index.html'; };
 if (params.get('back') === 'bodymap') $('vy-back').textContent = '◂ THE BODY MAP';
+if (params.get('back') === 'ship') $('vy-back').textContent = '◂ THE COCKPIT';
 if (BUOY) {
   $('vy-buoy').hidden = false;
   $('vy-buoy-what').textContent = `${sensationOf(BUOY.sensation).label.toLowerCase()}, ${['none', 'mild', 'moderate', 'severe'][BUOY.intensity]}: inside, ${BED_PARAM || 'the bed'}`;
   $('vy-launch').onclick = launchBuoy;
+  openMidi();
 }
 // for the checks and the tour language: the state, and a way to fly
-window.voyage = { get state() { return { plan: [...state.plan], u: state.u, sigma: state.sigma, view: state.view, bed: bedOf(), manual: state.manual, buoys: buoys.map(b => ({ sensation: b.sensation, bed: b.bed, pings: b.last + 1 })) }; },
+window.voyage = { get state() { return { plan: [...state.plan], u: state.u, sigma: state.sigma, view: state.view, bed: bedOf(), manual: state.manual, buoys: buoys.map(b => ({ sensation: b.sensation, bed: b.bed, pings: b.last + 1 })), markers: [...marker.passed], midiNotes }; },
+  openMidi,
   launch: launchBuoy,
   fly(from, to, via = '') { state.from = from; state.to = to; state.via = via; state.view = 'inside'; state.sigma = 8; buildPlan(); },
   set sigma(s) { state.sigma = s; $('vy-sigma').value = s; },
