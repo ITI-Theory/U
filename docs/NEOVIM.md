@@ -72,6 +72,17 @@ The open files are tabs along the top; lines git sees as changed are marked in t
 editor shares stays in its `.prj`. In USM's shell the icons need a Nerd Font on this machine (Symbols Nerd Font
 Mono, installed for this user, not shipped: one of its icon sets has no licence).
 
+## The Stream Decks (the glass cockpit)
+
+Two Stream Deck XLs, as the neovim-rice chat designed them ("XEmacs meets a Garmin G1000"): the left deck a PFD that
+never changes (the everyday keys, grouped by colour: green moving, yellow searching, orange copying, blue the files,
+purple the panels), the right an MFD of four pages (BUILD AND GIT, LEAN LOGIC, LEAN TYPES, MARKDOWN) chosen by the four
+keys down its right edge. `python U.Dot/streamdeck/usc_vim_decks.py` writes them to `U.Dot/streamdeck/build/`: double-
+click each `.streamDeckProfile` to import it, give the PFD to the left deck and the MFD's four to the right;
+`decks.png` shows every key. Every key sends a real usc-vim key; the symbols, tactics and snippets are typed as text,
+so use those in insert mode. Extra keys for the decks: `Space w` saves, `Space ,` and `Space .` the tab left and
+right, `Space x` closes the tab, `Esc` clears the search.
+
 ## Windows
 
 | Key | Does |

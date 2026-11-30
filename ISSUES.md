@@ -10004,7 +10004,7 @@ Findings, as the author meets them:
       (30 Nov 22:26, Copilot: `Space E` a tree on the left that stays (netrw), `Space o` the minimap (mini.map, with the
       diagnostics and git's changes), tabs along the top (mini.tabline); `Space h` and `gO` the outline. All in
       mini.nvim or Neovim itself: nothing new installed. docs/NEOVIM.md.)
-- [ ] 20261130_182800 stream-deck-cockpit: the two Stream Deck XLs as Neovim's glass cockpit ("XEmacs meets a Garmin
+- [x] 20261130_182800 stream-deck-cockpit: the two Stream Deck XLs as Neovim's glass cockpit ("XEmacs meets a Garmin
       G1000"): the left a PFD that never changes (the everyday keys, grouped and coloured), the right an MFD whose
       four keys down the right edge choose its page (build and git, Lean's logic, Lean's types and tactics, pandoc
       Markdown); chosen by hand, not following Neovim's mode (the author's call). Each key sends a Space chord usc-vim
@@ -10012,6 +10012,11 @@ Findings, as the author meets them:
       (30 Nov 20:3x, the author at the UAT: "the garmin analogy is worth keeping as, imho, it one of the biggest
       'links' to FS i have ... the elgato streamdecks ... the trigger between the two, as i was talking about adding
       streamdeck to usm". So the cockpit is USM's too: the Stream Decks as the Soma Machine's control surface.)
+      (30 Nov 22:35, Copilot: built: U.Dot/streamdeck/usc_vim_decks.py writes the PFD and the MFD's four pages as Stream
+      Deck profiles, in the app's own format read from the author's profiles (a page's folder is its UUID in base32hex
+      and Z; hotkeys as Windows virtual keys), 143 keys with their faces, and a contact sheet (decks.png). Each key a
+      real usc-vim key (new: Space w, Space , and ., Space x, Esc). docs/NEOVIM.md. For the author: import them (UAT);
+      the USM side of the cockpit (the Stream Decks as the Soma Machine's controls) is ISS-145's.)
 - [x] 20261130_182800 prj-workspace: .prj as each workspace's tool-neutral setup, common to Neovim and VS Code (both
       thin front ends over make); Neovim-only settings in a .nvim.lua (exrc, trusted once); direnv if prj should run
       on cd. U and U.Dot have a .prj; HAL context built on prj is ISS-045's (parked).
