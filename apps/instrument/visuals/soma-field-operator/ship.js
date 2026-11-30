@@ -371,7 +371,7 @@ $('sh-density').addEventListener('input', e => { state.density = Number(e.target
 $('sh-sketch').addEventListener('input', e => { state.sketch = Number(e.target.value); rebuild(); });
 $('sh-poke').addEventListener('click', () => poke());
 $('sh-client').addEventListener('change', e => { state.client = e.target.checked; });
-$('sh-back').addEventListener('click', () => { location.href = './index.html'; });
+$('sh-back').addEventListener('click', () => { location.href = './index.html?start=worlds'; }); // not the start: it may be this ship
 addEventListener('keydown', e => {
   if (e.key !== ' ' || e.target.closest('input')) return;
   e.preventDefault();

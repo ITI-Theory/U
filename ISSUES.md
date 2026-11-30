@@ -10103,12 +10103,16 @@ H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseT
       (30 Nov, Copilot: SHRINK TO a floor ▸ in the dock: the camera holds while the ship dwindles (about two hundred
       times) and the grid opens out, then dives in after it, and you are aboard at the floor; a larger floor grows the
       ship instead. `check:ship` 25 ok, a frame mid-shrink in bld/ship/shrink.png.)
-- [ ] Phase 5: START as a setting: the vessel (default) or THE WORLDS; tours and addresses unchanged.
+- [x] Phase 5: START as a setting: the vessel (default) or THE WORLDS; tours and addresses unchanged.
       (30 Nov evening, the author: "back then, it was a design drift ... 'my mind and body IS NOT a FS!!'. now i
       realise the app layout fits very very well ... what was silly is now actually worth pursuing ... experimenting
       still". Go-ahead to experiment. While experimenting, THE WORLDS stays the default so every check and address
       opens as now; the vessel by setting or `?start=vessel`. The vessel's and the body map's look, the horn, the
       buoys' pitches: judged in use, at UAT.)
+      (30 Nov 22:17, Copilot: built as the author said, to experiment: SETTINGS ▸ START: THE WORLDS ⇄ THE VESSEL (start.js,
+      kept in the browser; THE WORLDS the default). index.html's first script sends a fresh start to the ship before
+      the app loads; an address, a tile, a screen or ?start=worlds always opens where it says; ?start=vessel asks for
+      the ship; the ship's way back says ?start=worlds, so it never bounces. `check:ship` (six START checks).)
 - [x] (30 Nov 03:4x, Copilot; the author: "we can't just be humanoid at all scales, we have to become it"; his choices:
       the forms as proposed, the marble and the glider over the landscape, the morph through the field) What the vessel
       becomes (vessel-forms.js; BECOME in the dock; SHRINK becomes the floor's body on the way): a dependent type,

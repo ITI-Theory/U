@@ -82,6 +82,7 @@ import { createHeartStrap, hrvFromRR } from './heart.js';
 import { createVoice } from './voice.js';
 import { createSnapper } from './snap.js';
 import { who, setWho, rooted, placeName, PROFILES } from './who.js';
+import { startChoice, setStart } from './start.js';
 import { reward, bleep } from './nostromo.js';
 
 const TAU = Math.PI * 2;
@@ -3517,7 +3518,7 @@ export function createExplorer(hooks = {}) {
     const drawer = document.createElement('section');
     drawer.className = 'explorer__drawer';
     drawer.hidden = true;
-    drawer.innerHTML = '<h2>SETTINGS · the film stock</h2><p class="explorer__drawer-note">Set once and left; recorded with every somagram.</p><button type="button" data-act="who" title="Who is exploring: U (anyone, with the Field Atlas) or THE SCIENTIST (everything, with the papers)">EXPLORING AS: U ⇄</button>';
+    drawer.innerHTML = '<h2>SETTINGS · the film stock</h2><p class="explorer__drawer-note">Set once and left; recorded with every somagram.</p><button type="button" data-act="who" title="Who is exploring: U (anyone, with the Field Atlas) or THE SCIENTIST (everything, with the papers)">EXPLORING AS: U ⇄</button><button type="button" data-act="start" title="Where the Soma Machine starts when opened without an address: THE WORLDS (its map of itself) or THE VESSEL (the ship at the dock, ISS-145); tours and addresses open where they say">START: THE WORLDS ⇄</button>';
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'explorer__settings';
@@ -4156,6 +4157,8 @@ export function createExplorer(hooks = {}) {
     // who is exploring (ISS-108): the switch, the ROOTED badge, the names that differ
     const whoButton = root.querySelector('[data-act="who"]');
     if (whoButton) whoButton.textContent = `EXPLORING AS: ${PROFILES[who() ?? 'u'].label} ⇄`;
+    const startButton = root.querySelector('[data-act="start"]');
+    if (startButton) startButton.textContent = `START: ${startChoice() === 'vessel' ? 'THE VESSEL' : 'THE WORLDS'} ⇄`;
     const rootBadge = root.querySelector('.who-badge');
     if (rootBadge) rootBadge.hidden = !rooted();
     STOP_TITLES.worlds = placeName('worlds');
@@ -4835,6 +4838,9 @@ export function createExplorer(hooks = {}) {
       hooks.onChange?.();
     } else if (b.dataset.act === 'who') {
       setWho(who() === 'scientist' ? 'u' : 'scientist');
+      syncUi();
+    } else if (b.dataset.act === 'start') {
+      setStart(startChoice() === 'vessel' ? 'worlds' : 'vessel');
       syncUi();
     } else if (b.dataset.act === 'golf') {
       st.golf = !st.golf;

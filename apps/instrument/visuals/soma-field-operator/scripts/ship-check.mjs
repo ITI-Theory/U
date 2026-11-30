@@ -124,6 +124,26 @@ await page.waitForFunction(() => window.ship?.form.id === 'marble', null, { time
 ok((await page.evaluate(() => window.ship.form)).id === 'marble', 'the address: ?become=marble (over the landscape, the state)');
 ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
 
+// START (ISS-145 phase 5): the setting sends a fresh start to the ship; an address, ?start=worlds and the default never
+const at = async (url, key) => {
+  const p = await browser.newPage({ viewport: { width: 1000, height: 700 } });
+  await p.addInitScript(k => { if (k) localStorage.setItem('soma-start', k); else localStorage.removeItem('soma-start'); }, key ?? '');
+  await p.goto(`${base}${url}`, { waitUntil: 'commit', timeout: 120000 });
+  await p.waitForTimeout(1500);
+  const path = new URL(p.url()).pathname;
+  await p.close();
+  return path;
+};
+ok((await at('/index.html', '')) === '/index.html', 'START by default: the worlds (index.html stays)');
+ok((await at('/index.html', 'vessel')) === '/ship.html', 'START: THE VESSEL: a fresh start goes to the ship');
+ok((await at('/index.html#level=stellar', 'vessel')) === '/index.html', 'an address opens where it says, whatever the start');
+ok((await at('/index.html?start=worlds', 'vessel')) === '/index.html', '?start=worlds (the ship\'s way back) never bounces');
+ok((await at('/index.html?start=vessel', '')) === '/ship.html', '?start=vessel asks for the ship');
+await page.goto(`${base}/ship.html`);
+await page.waitForSelector('#sh-back', { timeout: 30000 });
+await Promise.all([page.waitForURL(/index\.html\?start=worlds/, { timeout: 30000 }).catch(() => {}), page.click('#sh-back')]);
+ok(page.url().includes('index.html?start=worlds'), 'the ship\'s way back opens the machine');
+
 await browser.close();
 await server.close();
 console.log(failed ? `ship check: ${failed} FAILED` : 'ship check: PASS');

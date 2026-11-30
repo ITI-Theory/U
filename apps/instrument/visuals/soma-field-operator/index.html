@@ -2,6 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+<script>
+  // START (ISS-145 phase 5; SETTINGS ▸ START, localStorage soma-start): THE VESSEL sends a fresh start to the ship.
+  // An address of its own (a hash, a tile, a screen) or ?start=worlds always opens here; ?start=vessel asks for it.
+  (() => {
+    try {
+      const q = new URLSearchParams(location.search), s = q.get('start');
+      if (location.hash.replace(/^#/, '') || q.has('tile') || q.has('screen') || s === 'worlds') return;
+      if (s === 'vessel' || localStorage.getItem('soma-start') === 'vessel') location.replace('./ship.html');
+    } catch { /* no storage: the default start */ }
+  })();
+</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#05070e" />
     <link rel="manifest" href="./manifest.webmanifest" />
