@@ -23,6 +23,12 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   tree, Space o the minimap, tabs, git in the margin, .nvim.lua), USM's shell riced, the Stream Deck profiles
   (U.Dot/streamdeck, the PFD and the MFD's four pages) and THE KEYS on a tablet (keys.html, through the bridge into
   usc-vim). THE FIELD AROUND YOU (aura.html): the body map as a field of light round the body (ISS-127).
+- **1 Dec, small hours.** The keys drive USM (keys.html?deck=usm); SIDEWAYS (sideways.html: two decks on two floors
+  and eras, side by side or mixed, SPIN through the eras); THE CHART TABLE (chart.html, the author's EFB idea: the
+  moving map, the floors against the eras, and the floor's papers, books, chapters, eras, routes and reading, for a
+  tablet beside the big screen; GO sends the machine; docs/NEOVIM.md). The Rosetta notebook read in full (24 threads
+  added; the 8 Aug file is a second copy of it); five new ideas wait in ISS-135. A publicity hero shot
+  (`npm run publicity`, bld/publicity/) waits for the author's pick.
 
 - **The vessel (ISS-145, the author's design, 30 Nov).** The Soma Machine as a round sub drawn in lines (ship.html,
   VESSEL in the Engine Room): WIRE (density, a pencil sketch), FIELD (the hull breathes, shocks down the wires, POKE
