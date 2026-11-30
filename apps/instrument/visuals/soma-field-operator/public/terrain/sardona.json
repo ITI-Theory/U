@@ -1,0 +1,490 @@
+{
+ "name": "Tectonic Arena Sardona",
+ "box": {
+  "south": 46.84,
+  "north": 46.96,
+  "west": 9.12,
+  "east": 9.34
+ },
+ "cols": 320,
+ "rows": 256,
+ "width_m": 16734,
+ "height_m": 13268,
+ "min": 825,
+ "max": 3146,
+ "peaks": [
+  {
+   "name": "Glaserhorn",
+   "kind": "peak",
+   "lat": 46.90179,
+   "lon": 9.33324,
+   "height": 3127,
+   "x": 16220,
+   "y": 6437
+  },
+  {
+   "name": "Piz da Sterls / Tristelhorn",
+   "kind": "peak",
+   "lat": 46.90196,
+   "lon": 9.31646,
+   "height": 3113,
+   "x": 14943,
+   "y": 6417
+  },
+  {
+   "name": "Piz Segnas",
+   "kind": "peak",
+   "lat": 46.9079,
+   "lon": 9.23969,
+   "height": 3098,
+   "x": 9104,
+   "y": 5760
+  },
+  {
+   "name": "Piz Sardona",
+   "kind": "peak",
+   "lat": 46.92295,
+   "lon": 9.25149,
+   "height": 3056,
+   "x": 10001,
+   "y": 4097
+  },
+  {
+   "name": "Piz Dolf / Trinserhorn",
+   "kind": "peak",
+   "lat": 46.90329,
+   "lon": 9.26668,
+   "height": 3028,
+   "x": 11157,
+   "y": 6270
+  },
+  {
+   "name": "Bündner Vorab",
+   "kind": "peak",
+   "lat": 46.87393,
+   "lon": 9.15672,
+   "height": 3028,
+   "x": 2793,
+   "y": 9517
+  },
+  {
+   "name": "Atlas",
+   "kind": "peak",
+   "lat": 46.89748,
+   "lon": 9.23933,
+   "height": 2925,
+   "x": 9076,
+   "y": 6912
+  },
+  {
+   "name": "Laaxer Stöckli / Piz Grisch",
+   "kind": "peak",
+   "lat": 46.88309,
+   "lon": 9.20413,
+   "height": 2898,
+   "x": 6399,
+   "y": 8504
+  },
+  {
+   "name": "Ofen",
+   "kind": "peak",
+   "lat": 46.8923,
+   "lon": 9.21243,
+   "height": 2873,
+   "x": 7031,
+   "y": 7486
+  },
+  {
+   "name": "Tschepp Sura",
+   "kind": "peak",
+   "lat": 46.87776,
+   "lon": 9.33944,
+   "height": 2838,
+   "x": 16691,
+   "y": 9094
+  },
+  {
+   "name": "Gletscherhoren",
+   "kind": "peak",
+   "lat": 46.88728,
+   "lon": 9.16936,
+   "height": 2804,
+   "x": 3754,
+   "y": 8041
+  },
+  {
+   "name": "Piz Sax",
+   "kind": "peak",
+   "lat": 46.90505,
+   "lon": 9.28689,
+   "height": 2795,
+   "x": 12694,
+   "y": 6076
+  },
+  {
+   "name": "Älplichopf",
+   "kind": "peak",
+   "lat": 46.93076,
+   "lon": 9.27184,
+   "height": 2640,
+   "x": 11549,
+   "y": 3233
+  },
+  {
+   "name": "Hangsackgrat",
+   "kind": "peak",
+   "lat": 46.95195,
+   "lon": 9.322,
+   "height": 2633,
+   "x": 15365,
+   "y": 890
+  }
+ ],
+ "features": [
+  {
+   "name": "Surenjoch",
+   "kind": "saddle",
+   "lat": 46.9141,
+   "lon": 9.24447,
+   "height": 2959,
+   "x": 9468,
+   "y": 5075
+  },
+  {
+   "name": "Fuorcla dil Segnas Sura",
+   "kind": "saddle",
+   "lat": 46.90094,
+   "lon": 9.24001,
+   "height": 2857,
+   "x": 9128,
+   "y": 6531
+  },
+  {
+   "name": "Calfeisenpass",
+   "kind": "saddle",
+   "lat": 46.91353,
+   "lon": 9.25386,
+   "height": 2803,
+   "x": 10182,
+   "y": 5138
+  },
+  {
+   "name": "Grischsattel",
+   "kind": "saddle",
+   "lat": 46.88585,
+   "lon": 9.20566,
+   "height": 2773,
+   "x": 6515,
+   "y": 8199
+  },
+  {
+   "name": "Sardonapass",
+   "kind": "saddle",
+   "lat": 46.91197,
+   "lon": 9.2564,
+   "height": 2782,
+   "x": 10375,
+   "y": 5310
+  },
+  {
+   "name": "Crena Martin",
+   "kind": "saddle",
+   "lat": 46.85978,
+   "lon": 9.13151,
+   "height": 2739,
+   "x": 876,
+   "y": 11081
+  },
+  {
+   "name": "Sattel",
+   "kind": "saddle",
+   "lat": 46.90701,
+   "lon": 9.29376,
+   "height": 2682,
+   "x": 13216,
+   "y": 5859
+  },
+  {
+   "name": "Segnespass / Pass dil Segnas",
+   "kind": "saddle",
+   "lat": 46.90198,
+   "lon": 9.22455,
+   "height": 2640,
+   "x": 7952,
+   "y": 6415
+  },
+  {
+   "name": "Bündnerbergjoch",
+   "kind": "saddle",
+   "lat": 46.87976,
+   "lon": 9.18346,
+   "height": 2615,
+   "x": 4827,
+   "y": 8872
+  },
+  {
+   "name": "Fuorcla Raschaglius",
+   "kind": "saddle",
+   "lat": 46.88784,
+   "lon": 9.25821,
+   "height": 2560,
+   "x": 10513,
+   "y": 7978
+  },
+  {
+   "name": "Älplijoch",
+   "kind": "saddle",
+   "lat": 46.92911,
+   "lon": 9.26695,
+   "height": 2554,
+   "x": 11178,
+   "y": 3415
+  },
+  {
+   "name": "Fuorcla dils Sax / Trinser Furgga",
+   "kind": "saddle",
+   "lat": 46.90716,
+   "lon": 9.27605,
+   "height": 2501,
+   "x": 11869,
+   "y": 5842
+  },
+  {
+   "name": "Heubützlipass",
+   "kind": "saddle",
+   "lat": 46.94154,
+   "lon": 9.29814,
+   "height": 2480,
+   "x": 13550,
+   "y": 2041
+  },
+  {
+   "name": "Ritschlifurggla",
+   "kind": "saddle",
+   "lat": 46.94723,
+   "lon": 9.31299,
+   "height": 2458,
+   "x": 14679,
+   "y": 1412
+  },
+  {
+   "name": "Muotatalsattel",
+   "kind": "saddle",
+   "lat": 46.94559,
+   "lon": 9.29335,
+   "height": 2423,
+   "x": 13185,
+   "y": 1594
+  },
+  {
+   "name": "Guetentalfurggla",
+   "kind": "saddle",
+   "lat": 46.95548,
+   "lon": 9.31942,
+   "height": 2433,
+   "x": 15168,
+   "y": 500
+  },
+  {
+   "name": "Heidelpass",
+   "kind": "saddle",
+   "lat": 46.94566,
+   "lon": 9.33176,
+   "height": 2395,
+   "x": 16107,
+   "y": 1585
+  },
+  {
+   "name": "Fuorcla da Sagogn",
+   "kind": "saddle",
+   "lat": 46.85315,
+   "lon": 9.16863,
+   "height": 2404,
+   "x": 3699,
+   "y": 11814
+  },
+  {
+   "name": "Furggel",
+   "kind": "saddle",
+   "lat": 46.93297,
+   "lon": 9.12048,
+   "height": 2394,
+   "x": 37,
+   "y": 2989
+  },
+  {
+   "name": "Fuorcla da Ranasca",
+   "kind": "saddle",
+   "lat": 46.84088,
+   "lon": 9.13791,
+   "height": 2253,
+   "x": 1363,
+   "y": 13171
+  },
+  {
+   "name": "Foopass",
+   "kind": "saddle",
+   "lat": 46.94279,
+   "lon": 9.23816,
+   "height": 2234,
+   "x": 8987,
+   "y": 1903
+  },
+  {
+   "name": "Fanenfurggeli",
+   "kind": "saddle",
+   "lat": 46.94186,
+   "lon": 9.19904,
+   "height": 2170,
+   "x": 6012,
+   "y": 2006
+  },
+  {
+   "name": "Martinsloch",
+   "kind": "arch",
+   "lat": 46.89963,
+   "lon": 9.22241,
+   "height": 2656,
+   "x": 7790,
+   "y": 6675
+  },
+  {
+   "name": "Wildmadfurggeli",
+   "kind": "saddle",
+   "lat": 46.93726,
+   "lon": 9.1226,
+   "height": 2312,
+   "x": 198,
+   "y": 2514
+  },
+  {
+   "name": "Sether Furgglen",
+   "kind": "saddle",
+   "lat": 46.85544,
+   "lon": 9.1245,
+   "height": 2596,
+   "x": 343,
+   "y": 11562
+  },
+  {
+   "name": "Vorabfirn / Glatscher dil Vorab",
+   "kind": "glacier",
+   "lat": 46.87937,
+   "lon": 9.16559,
+   "height": 2729,
+   "x": 3468,
+   "y": 8915
+  },
+  {
+   "name": "Segnesgletscher",
+   "kind": "glacier",
+   "lat": 46.91181,
+   "lon": 9.2506,
+   "height": 2782,
+   "x": 9934,
+   "y": 5329
+  },
+  {
+   "name": "Ringelfirn",
+   "kind": "glacier",
+   "lat": 46.90068,
+   "lon": 9.34223,
+   "height": 3163,
+   "x": 16904,
+   "y": 6559
+  },
+  {
+   "name": "Plattengrat",
+   "kind": "arete",
+   "lat": 46.94772,
+   "lon": 9.20824,
+   "height": 2201,
+   "x": 6712,
+   "y": 1358
+  },
+  {
+   "name": "Meissenegg",
+   "kind": "arete",
+   "lat": 46.93878,
+   "lon": 9.1535,
+   "height": 1840,
+   "x": 2548,
+   "y": 2346
+  },
+  {
+   "name": "Riebengrat",
+   "kind": "arete",
+   "lat": 46.93889,
+   "lon": 9.14666,
+   "height": 1976,
+   "x": 2028,
+   "y": 2334
+  },
+  {
+   "name": "Mürligrat",
+   "kind": "arete",
+   "lat": 46.93964,
+   "lon": 9.13632,
+   "height": 2181,
+   "x": 1241,
+   "y": 2251
+  },
+  {
+   "name": "Himezligrat",
+   "kind": "arete",
+   "lat": 46.92577,
+   "lon": 9.12412,
+   "height": 2294,
+   "x": 314,
+   "y": 3785
+  },
+  {
+   "name": "Tschingelhörner",
+   "kind": "arete",
+   "lat": 46.89714,
+   "lon": 9.21962,
+   "height": 2673,
+   "x": 7577,
+   "y": 6951
+  },
+  {
+   "name": "Weralpgrat",
+   "kind": "arete",
+   "lat": 46.93752,
+   "lon": 9.24397,
+   "height": 2421,
+   "x": 9430,
+   "y": 2485
+  },
+  {
+   "name": "Fil de Cassons",
+   "kind": "arete",
+   "lat": 46.87965,
+   "lon": 9.26318,
+   "height": 2675,
+   "x": 10891,
+   "y": 8884
+  },
+  {
+   "name": "Il Fil",
+   "kind": "arete",
+   "lat": 46.87855,
+   "lon": 9.27733,
+   "height": 2681,
+   "x": 11967,
+   "y": 9006
+  },
+  {
+   "name": "Sardonagletscher",
+   "kind": "glacier",
+   "lat": 46.91874,
+   "lon": 9.25028,
+   "height": 3008,
+   "x": 9910,
+   "y": 4562
+  }
+ ],
+ "labels": "© OpenStreetMap contributors (ODbL)",
+ "source": "Copernicus DEM GLO-30 (2021 release, via registry.opendata.aws/copernicus-dem)",
+ "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+}

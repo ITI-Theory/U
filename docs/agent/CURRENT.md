@@ -27,7 +27,9 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   and eras, side by side or mixed, SPIN through the eras); THE CHART TABLE (chart.html, the author's EFB idea: the
   moving map, the floors against the eras, and the floor's papers, books, chapters, eras, routes and reading, for a
   tablet beside the big screen; GO sends the machine; docs/NEOVIM.md). The Rosetta notebook read in full (24 threads
-  added; the 8 Aug file is a second copy of it); five new ideas wait in ISS-135. A publicity hero shot
+  added; the 8 Aug file is a second copy of it); five new ideas wait in ISS-135. THE TERRAIN (terrain.html, ISS-127): the
+  Tectonic Arena Sardona in lines (Copernicus DEM, OSM's summits), the Glarus thrust, thermals, slope winds and the
+  pathway's magenta boxes with FLY; next, the currents at every floor (ISS-127's new box). A publicity hero shot
   (`npm run publicity`, bld/publicity/) waits for the author's pick.
 
 - **The vessel (ISS-145, the author's design, 30 Nov).** The Soma Machine as a round sub drawn in lines (ship.html,

@@ -484,6 +484,9 @@ export function createEngineRoom({ screens, setParam, readParams, styleKeys }) {
         <a class="engine-room__graph" href="./graph.html" target="_blank" rel="noopener" title="The development graph: every thread of the chats and what became of it, dead ends kept (ISS-136)">GRAPH ▸</a>
         <a class="engine-room__graph" href="./ship.html" target="_blank" rel="noopener" title="The vessel: the Soma Machine as a ship, wire, field or silver (ISS-145)">VESSEL ▸</a>
         <a class="engine-room__graph" href="./bodymap.html" target="_blank" rel="noopener" title="The body map: say where and what you feel, go inside, launch a SOMABUOY (ISS-146); private, this browser only">BODY MAP ▸</a>
+        <a class="engine-room__graph" href="./chart.html" target="_blank" rel="noopener" title="The chart table: the moving map and the floor's papers, books and routes, for a tablet beside the big screen (ISS-121)">CHART TABLE ▸</a>
+        <a class="engine-room__graph" href="./sideways.html" target="_blank" rel="noopener" title="Sideways: two decks, two floors or two eras, side by side or mixed (ISS-121)">SIDEWAYS ▸</a>
+        <a class="engine-room__graph" href="./terrain.html" target="_blank" rel="noopener" title="The terrain: the Tectonic Arena Sardona in lines, the Glarus thrust, thermals, slope winds, the pathway's boxes (ISS-127)">TERRAIN ▸</a>
         ${Object.entries(LAYOUTS).map(([id, l]) => `<button type="button" data-layout="${id}" title="${l.windows.map(w => `${w.place}: ${w.role}${w.hash ? ` (${w.hash})` : ''}${w.note ? `, ${w.note}` : ''}`).join('; ')}">${l.title}</button>`).join('')}
       </fieldset>
       <fieldset data-rice><legend>RICE</legend>

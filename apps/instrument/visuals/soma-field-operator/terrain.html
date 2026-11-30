@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The terrain · Tectonic Arena Sardona · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #c8ffe0; font: 12px/1.35 'Space Mono', Consolas, monospace; overflow: hidden; }
+  #tr-view { position: fixed; inset: 0; }
+  #tr-view canvas { display: block; }
+  #tr-scan { position: fixed; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
+  #tr-title { position: fixed; top: 12px; left: 14px; letter-spacing: .12em; color: #39ff9e; text-shadow: 0 0 8px rgba(57,255,158,.6); }
+  #tr-title small { display: block; letter-spacing: .04em; color: rgba(200,255,224,.6); margin-top: 3px; }
+  #tr-hud { position: fixed; top: 12px; right: 14px; text-align: right; color: #ff4fd8; text-shadow: 0 0 8px rgba(255,79,216,.5); white-space: pre; }
+  #tr-labels { position: fixed; inset: 0; pointer-events: none; }
+  .lab { position: absolute; transform: translate(-50%, -100%); white-space: nowrap; font-size: 11px; color: #c8ffe0; text-shadow: 0 0 4px #000, 0 0 2px #000; }
+  .lab::after { content: ''; display: block; width: 1px; height: 10px; margin: 0 auto; background: currentColor; opacity: .7; }
+  .lab.peak b { color: #ffffff; }
+  .lab.arch { color: #ffb347; font-weight: 700; }
+  .lab.glacier { color: #8fd8ff; }
+  .lab.saddle { color: #9fb4ff; }
+  .lab.thrust { color: #ff6a4a; }
+  .lab.thermal { color: #ffe066; }
+  #tr-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 12px; background: linear-gradient(transparent, rgba(0,0,0,.85) 40%); }
+  #tr-bar button { font: 700 11px 'Space Mono', monospace; letter-spacing: .05em; color: #021; background: #39ff9e; border: 0; padding: 7px 11px; cursor: pointer; }
+  #tr-bar button.off { background: #0d1f17; color: #6fbf95; }
+  #tr-bar button.magenta { background: #ff4fd8; }
+  #tr-bar button.magenta.off { background: #24101f; color: #c77ab8; }
+  #tr-bar label { color: #6fbf95; display: flex; align-items: center; gap: 4px; }
+  #tr-credit { position: fixed; left: 14px; bottom: 46px; font-size: 10px; color: rgba(200,255,224,.45); max-width: 70vw; }
+  #tr-note { position: fixed; left: 14px; top: 56px; max-width: 420px; color: rgba(200,255,224,.75); font-size: 11px; }
+</style>
+</head>
+<body>
+<div id="tr-view"></div>
+<div id="tr-scan"></div>
+<div id="tr-labels"></div>
+<div id="tr-title">TECTONIC ARENA SARDONA<small>the Glarus thrust · UNESCO World Heritage · a wireframe from the elevation data</small></div>
+<div id="tr-hud"></div>
+<div id="tr-note"></div>
+<div id="tr-credit"></div>
+<div id="tr-bar">
+  <button type="button" id="tr-wire">WIRE ▦</button>
+  <button type="button" id="tr-exag">RELIEF 1.0×</button>
+  <button type="button" id="tr-day">DAY</button>
+  <button type="button" id="tr-thermals">THERMALS</button>
+  <button type="button" id="tr-winds">WINDS</button>
+  <button type="button" id="tr-thrust">THRUST</button>
+  <button type="button" id="tr-path" class="magenta">PATHWAY</button>
+  <button type="button" id="tr-fly" class="magenta off">FLY ▸</button>
+  <button type="button" id="tr-labels-all" class="off">LABELS ALL</button>
+  <span style="flex:1"></span>
+  <button type="button" id="tr-full" class="off">FULL SCREEN</button>
+</div>
+<script type="module" src="./terrain.js"></script>
+</body>
+</html>

@@ -77,7 +77,7 @@ documents:
 # The programme's own files (generated figures, its own texts) need no entry.
 credits:
   - credits: apps/instrument/visuals/soma-field-operator/CREDITS.md
-    assets: [apps/instrument/visuals/soma-field-operator/public/art/*.jpg, apps/instrument/visuals/soma-field-operator/public/anatomy/*.glb]
+    assets: [apps/instrument/visuals/soma-field-operator/public/art/*.jpg, apps/instrument/visuals/soma-field-operator/public/anatomy/*.glb, apps/instrument/visuals/soma-field-operator/public/terrain/*]
     package: apps/instrument/visuals/soma-field-operator/package.json
     names:
       three: three.js

@@ -7650,9 +7650,19 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       atrium standard (atrium3d.js), BRECVEMA under POKE, SOMA WORLD (worlds3d.js), the Gestalt presentation
       (registry/tours/hal-gestalt.yaml); the questions to the machine (questions.js), the fractal flight, the mini
       golf, the era themes, SNAP's somagrams, the elevator, stereo depth, the palace.
-- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261027_221653
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261027_221653
       wireframe-terrain: not built. A wireframe model of the valleys with the roads and car parks, projected, in
       Three.js (the explorer's 4D terrain is the field's, not the valley's).
+      (1 Dec 00:05, Copilot: THE TERRAIN (terrain.html, TERRAIN ▸ in the Engine Room): the Tectonic Arena Sardona in lines
+      from the Copernicus DEM (`npm run terrain`), OSM's summits checked against the heights, the Glarus thrust as a
+      north-dipping plane (approximate), and the author's 1 Dec additions: THERMALS (rings up the column, as gliding
+      sims mark them), the slope WINDS by day and night, the PATHWAY (magenta boxes, as Garmin's synthetic vision draws
+      a flight plan) and FLY through it. `check:terrain`. Left: the roads and car parks (OSM), and where to put the
+      telescope (the sky's openness from the heights); the author's call.)
+- [ ] (1 Dec 00:05, author: "gliders like to see thermals ... in a pulsar it would be winds ... laminar air flow ... not
+      sure that works at all scales") The currents at every floor, as on the terrain: each floor's own flow drawn
+      where the machine is (the pulsar's wind, the Sun's convection, the mantle, a neuron's ion currents ...), its
+      physics sourced and its picture labelled; and the pathway's boxes along a tour's route in the main view.
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261120_140700
       usc-in-sm: built. USC in the Engine Room (screens.js, sherlock/usc.py app) and its own screen (?screen=usc);
       the REPL is Neovim's (ISS-144).

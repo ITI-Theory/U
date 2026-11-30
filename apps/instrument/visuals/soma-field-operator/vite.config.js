@@ -31,6 +31,7 @@ export default defineConfig({
         // two places, or one place at two times, like a DJ's two decks (ISS-121)
         sideways: fileURLToPath(new URL("./sideways.html", import.meta.url)),
         chart: fileURLToPath(new URL("./chart.html", import.meta.url)),
+        terrain: fileURLToPath(new URL("./terrain.html", import.meta.url)),
       },
     },
   },

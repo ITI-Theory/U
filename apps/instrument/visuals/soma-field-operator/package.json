@@ -29,7 +29,9 @@
     "check:keys": "node scripts/keys-check.mjs",
     "publicity": "node scripts/publicity.mjs",
     "check:sideways": "node scripts/sideways-check.mjs",
-    "check:chart": "node scripts/chart-check.mjs"
+    "check:chart": "node scripts/chart-check.mjs",
+    "check:terrain": "node scripts/terrain-check.mjs",
+    "terrain": "python scripts/terrain-prep.py"
   },
   "dependencies": {
     "@codemirror/lang-markdown": "^6.5.2",
