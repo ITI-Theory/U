@@ -10073,4 +10073,9 @@ Nothing diagnoses anything; a person's own map is kept in their browser only.
       somatosensory cortex (the body mapped as the homunculus: a spot on the body map has its patch of cortex, where
       the buoy's poke arrives) and the insula (interoception: where the body's sensations are felt); the limbic road
       and the ventricles are built (ISS-077, ISS-099). Real shapes later: BodyParts3D (about 1,500 parts, bones, organs,
-      brain; reported CC BY 4.0 now, to confirm at the source) or Z-Anatomy's derivatives (CC BY-SA 4.0).
+      brain). Its licence, checked at the source by the author and Copilot (30 Nov; dbarchive.biosciencedbc.jp
+      /en/bodyparts3d/lic.html, updated 2025-02-27): CC BY 4.0, commercial use and modified models allowed with the
+      credit "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International".
+      Our use: modified models (simplified, recoloured) in the open app and perhaps printed books. Download from the
+      DBCLS archive only (record the release and date); not Z-Anatomy's or mirrors' derivatives (CC BY-SA 4.0, the
+      share-alike would bind ours), nor the 2011 release's older terms (CC BY-SA 2.1 Japan).
