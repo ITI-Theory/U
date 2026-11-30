@@ -5736,102 +5736,6 @@
    ]
   },
   {
-   "id": "ISS-094",
-   "kind": "issue",
-   "label": "ISS-094",
-   "title": "Every check has a nasty: Moriarty, the Dark Matter Lord, the BOFH",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-125",
-   "kind": "issue",
-   "label": "ISS-125",
-   "title": "Scenes, recorded once: the 30-minute film \"Be the size\" and the tours from the same scenes",
-   "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-146",
-   "kind": "issue",
-   "label": "ISS-146",
-   "title": "The body map and the SOMABUOY: a body scan, the journey inside, the source that stays",
-   "status": "OPEN",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-035",
-   "kind": "issue",
-   "label": "ISS-035",
-   "title": "Path-sensitive transition dynamics",
-   "status": "CLOSED",
-   "month": "202609"
-  },
-  {
-   "id": "ISS-001",
-   "kind": "issue",
-   "label": "ISS-001",
-   "title": "Phase 1 wrap — Zenodo uploads + NLM UAT",
-   "status": "OPEN",
-   "month": ""
-  },
-  {
-   "id": "ISS-067",
-   "kind": "issue",
-   "label": "ISS-067",
-   "title": "SH2: can a language model do Sherlock's job?",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-038",
-   "kind": "issue",
-   "label": "ISS-038",
-   "title": "soma-tour language and MOTHER/H-AL observatory mode",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-058",
-   "kind": "issue",
-   "label": "ISS-058",
-   "title": "Sherlock programme-wide ledger",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-034",
-   "kind": "issue",
-   "label": "ISS-034",
-   "title": "Paper script ownership and generated-content boundaries",
-   "status": "CLOSED",
-   "month": "202608"
-  },
-  {
-   "id": "ISS-096",
-   "kind": "issue",
-   "label": "ISS-096",
-   "title": "Universes inside universes: nest maps, never the territory",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-145",
-   "kind": "issue",
-   "label": "ISS-145",
-   "title": "The Soma Machine as a vessel: start in the ship, see the zoom as in the film",
-   "status": "OPEN",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-036",
-   "kind": "issue",
-   "label": "ISS-036",
-   "title": "Lean toolchain upgrade and remaining proof debts",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
    "id": "ISS-025",
    "kind": "issue",
    "label": "ISS-025",
@@ -5840,242 +5744,18 @@
    "month": ""
   },
   {
-   "id": "ISS-141",
+   "id": "ISS-138",
    "kind": "issue",
-   "label": "ISS-141",
-   "title": "[T]-Theory as a Lean model: Lean the source, every \"how many\" a theorem",
-   "status": "OPEN",
+   "label": "ISS-138",
+   "title": "First impressions: polish before \"please review\"",
+   "status": "IN-PROGRESS",
    "month": "202611"
-  },
-  {
-   "id": "ISS-097",
-   "kind": "issue",
-   "label": "ISS-097",
-   "title": "A Gallery of Thoughts: the art book and the Gallery view",
-   "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-080",
-   "kind": "issue",
-   "label": "ISS-080",
-   "title": "Later: the optional and someday steps of closed issues",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-092",
-   "kind": "issue",
-   "label": "ISS-092",
-   "title": "The Wizard's checks: what a book promises, what is next to it, what was never written",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-053",
-   "kind": "issue",
-   "label": "ISS-053",
-   "title": "The externalising machine: you compose your own film, the AI only asks",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-115",
-   "kind": "issue",
-   "label": "ISS-115",
-   "title": "Externalising emotions: what Sherlock needs before a piece can carry them",
-   "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-085",
-   "kind": "issue",
-   "label": "ISS-085",
-   "title": "Lean v4.34 move, after OSforGFF",
-   "status": "PARKED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-050",
-   "kind": "issue",
-   "label": "ISS-050",
-   "title": "NotebookLM sources: folders and book selection",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-062",
-   "kind": "issue",
-   "label": "ISS-062",
-   "title": "OpenCyc's simple rules into Lean",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-063",
-   "kind": "issue",
-   "label": "ISS-063",
-   "title": "Structure mapping over affidavits",
-   "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-041",
-   "kind": "issue",
-   "label": "ISS-041",
-   "title": "[T]-Theory course book (textbook edition becomes the course)",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-082",
-   "kind": "issue",
-   "label": "ISS-082",
-   "title": "The voices: the author's own, and a licence-clean public one",
-   "status": "PARKED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-087",
-   "kind": "issue",
-   "label": "ISS-087",
-   "title": "Field Atlas, the print edition with the new graphics (about 300 pages)",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-124",
-   "kind": "issue",
-   "label": "ISS-124",
-   "title": "The hook: a theme from the author's own voice, developed by the emotional score",
-   "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-093",
-   "kind": "issue",
-   "label": "ISS-093",
-   "title": "What Sherlock found in its own programme, written up",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-064",
-   "kind": "issue",
-   "label": "ISS-064",
-   "title": "The Law book's affidavit chapter and the Russell reading",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-021",
-   "kind": "issue",
-   "label": "ISS-021",
-   "title": "Shared Omnibus Document Model",
-   "status": "CLOSED",
-   "month": ""
-  },
-  {
-   "id": "ISS-121",
-   "kind": "issue",
-   "label": "ISS-121",
-   "title": "The [T]-Elevator (the Televator): one device for every move, and the moving map",
-   "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-143",
-   "kind": "issue",
-   "label": "ISS-143",
-   "title": "Layouts as trees: one language for panels, windows, apps and devices",
-   "status": "CLOSED",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-129",
-   "kind": "issue",
-   "label": "ISS-129",
-   "title": "Neovim as the front end: the Soma Machine as an Emacs, chats at chat time",
-   "status": "CLOSED",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-057",
-   "kind": "issue",
-   "label": "ISS-057",
-   "title": "Sherlock chain finder",
-   "status": "CLOSED",
-   "month": "202610"
   },
   {
    "id": "ISS-054",
    "kind": "issue",
    "label": "ISS-054",
    "title": "H-AL's name, its own voice and its markup",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-135",
-   "kind": "issue",
-   "label": "ISS-135",
-   "title": "Ideas from the chats waiting for a home (the loose ends no issue covered)",
-   "status": "OPEN",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-112",
-   "kind": "issue",
-   "label": "ISS-112",
-   "title": "A universe from a score: SpaceEngine, Ableton, one clock",
-   "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-140",
-   "kind": "issue",
-   "label": "ISS-140",
-   "title": "Releases: an id in every artefact, a manifest, the models as a library, what's new",
-   "status": "OPEN",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-132",
-   "kind": "issue",
-   "label": "ISS-132",
-   "title": "EPIC: the big bang: three products, one package (USF, USM, USC)",
-   "status": "IN-PROGRESS",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-007",
-   "kind": "issue",
-   "label": "ISS-007",
-   "title": "Lake Parallel builds",
-   "status": "CLOSED",
-   "month": ""
-  },
-  {
-   "id": "ISS-122",
-   "kind": "issue",
-   "label": "ISS-122",
-   "title": "The rooms: the Music Room and the Cinema (beside the Engine Room and the Gallery)",
-   "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-024",
-   "kind": "issue",
-   "label": "ISS-024",
-   "title": "Effect specification and causal-response interpreter",
-   "status": "CLOSED",
-   "month": ""
-  },
-  {
-   "id": "ISS-088",
-   "kind": "issue",
-   "label": "ISS-088",
-   "title": "Sherlock's front end checked: text to facts without guessing (FrameNet and QP)",
    "status": "CLOSED",
    "month": "202610"
   },
@@ -6088,100 +5768,28 @@
    "month": "202610"
   },
   {
-   "id": "ISS-075",
+   "id": "ISS-135",
    "kind": "issue",
-   "label": "ISS-075",
-   "title": "RICE: a ricing switch for the author's options, and the glass cockpit as design vocabulary",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-083",
-   "kind": "issue",
-   "label": "ISS-083",
-   "title": "Ideas and extras for some day",
-   "status": "SOMEDAY",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-090",
-   "kind": "issue",
-   "label": "ISS-090",
-   "title": "The VS Code extension: trying, setting up, publishing",
-   "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-079",
-   "kind": "issue",
-   "label": "ISS-079",
-   "title": "[T]-Theory Mk 1 (V1, 21 Oct) and the VS Code extension as a back door",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-147",
-   "kind": "issue",
-   "label": "ISS-147",
-   "title": "What the AI knows at the start: USC in the AI's start, the \"how\" as well as the \"where\"",
+   "label": "ISS-135",
+   "title": "Ideas from the chats waiting for a home (the loose ends no issue covered)",
    "status": "OPEN",
    "month": "202611"
   },
   {
-   "id": "ISS-105",
+   "id": "ISS-124",
    "kind": "issue",
-   "label": "ISS-105",
-   "title": "The Soma Machine as one instrument: the design (the show piece)",
+   "label": "ISS-124",
+   "title": "The hook: a theme from the author's own voice, developed by the emotional score",
    "status": "OPEN",
    "month": "202610"
   },
   {
-   "id": "ISS-091",
+   "id": "ISS-122",
    "kind": "issue",
-   "label": "ISS-091",
-   "title": "The chest strap: heart rate, HRV and breathing from a real strap",
+   "label": "ISS-122",
+   "title": "The rooms: the Music Room and the Cinema (beside the Engine Room and the Gallery)",
    "status": "OPEN",
    "month": "202610"
-  },
-  {
-   "id": "ISS-076",
-   "kind": "issue",
-   "label": "ISS-076",
-   "title": "The stone in the ureter: barriers down the scales, tunnelling at the quantum level",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-046",
-   "kind": "issue",
-   "label": "ISS-046",
-   "title": "Open items carried over from the old CURRENT.md (1-6 Oct 2026)",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-081",
-   "kind": "issue",
-   "label": "ISS-081",
-   "title": "The author's desk: steps only the author can take",
-   "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-133",
-   "kind": "issue",
-   "label": "ISS-133",
-   "title": "The Evolution: the chats condensed, what actually happened (public)",
-   "status": "IN-PROGRESS",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-139",
-   "kind": "issue",
-   "label": "ISS-139",
-   "title": "The web closes: every document and every make target under USC",
-   "status": "IN-PROGRESS",
-   "month": "202611"
   },
   {
    "id": "ISS-084",
@@ -6192,234 +5800,18 @@
    "month": "202610"
   },
   {
-   "id": "ISS-059",
+   "id": "ISS-034",
    "kind": "issue",
-   "label": "ISS-059",
-   "title": "An affidavit for every paper and book",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-128",
-   "kind": "issue",
-   "label": "ISS-128",
-   "title": "Equations: every Pandoc equation matched to its Lean",
-   "status": "CLOSED",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-044",
-   "kind": "issue",
-   "label": "ISS-044",
-   "title": "Admin before release: front door, command handlers, HAL vocabulary, .OBSOLETE, chat process",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-078",
-   "kind": "issue",
-   "label": "ISS-078",
-   "title": "The control room, the cathedral from outside, the mind palace as the universe",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-052",
-   "kind": "issue",
-   "label": "ISS-052",
-   "title": "The Soma Machine is a mind-body explorer, not a flight simulator",
-   "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-138",
-   "kind": "issue",
-   "label": "ISS-138",
-   "title": "First impressions: polish before \"please review\"",
-   "status": "IN-PROGRESS",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-049",
-   "kind": "issue",
-   "label": "ISS-049",
-   "title": "Chats out of Me: private marking, lift, knowledge base",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-114",
-   "kind": "issue",
-   "label": "ISS-114",
-   "title": "EPIC: release [T]-Theory by 21 October 2026",
-   "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-144",
-   "kind": "issue",
-   "label": "ISS-144",
-   "title": "The user phase: the author works inside the tools, starting with the admin in Neovim",
-   "status": "IN-PROGRESS",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-028",
-   "kind": "issue",
-   "label": "ISS-028",
-   "title": "Large issue-body convention",
+   "label": "ISS-034",
+   "title": "Paper script ownership and generated-content boundaries",
    "status": "CLOSED",
    "month": "202608"
   },
   {
-   "id": "ISS-127",
+   "id": "ISS-040",
    "kind": "issue",
-   "label": "ISS-127",
-   "title": "USM as a model: what the Soma Machine shows, and its options from 4D up",
-   "status": "OPEN",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-074",
-   "kind": "issue",
-   "label": "ISS-074",
-   "title": "Autopilot, co-pilot, manual: learning to set and name feelings without a lesson",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-030",
-   "kind": "issue",
-   "label": "ISS-030",
-   "title": "Zoomable hierarchy transition tables",
-   "status": "CLOSED",
-   "month": "202608"
-  },
-  {
-   "id": "ISS-106",
-   "kind": "issue",
-   "label": "ISS-106",
-   "title": "Where could [T]-Theory have an impact? Einstein, wormholes, and a casino survey",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-014",
-   "kind": "issue",
-   "label": "ISS-014",
-   "title": "Phase 2 research — Path-Dependence in Moduli Space",
-   "status": "CLOSED",
-   "month": ""
-  },
-  {
-   "id": "ISS-120",
-   "kind": "issue",
-   "label": "ISS-120",
-   "title": "The studio, done professionally: the standard track, Live and Serum 2, the console",
-   "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-056",
-   "kind": "issue",
-   "label": "ISS-056",
-   "title": "Sherlock claims registry and validator",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-137",
-   "kind": "issue",
-   "label": "ISS-137",
-   "title": "Peer review and the first journal: the papers out into the world",
-   "status": "OPEN",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-101",
-   "kind": "issue",
-   "label": "ISS-101",
-   "title": "Three elevators: scale, dimension, frequency (the limbic and EM-field views)",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-130",
-   "kind": "issue",
-   "label": "ISS-130",
-   "title": "USF: the corrections the fishing found, place by place",
-   "status": "OPEN",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-071",
-   "kind": "issue",
-   "label": "ISS-071",
-   "title": "The towers of code: a walk-through of the programme's Lean (the Root Monster's wish)",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-027",
-   "kind": "issue",
-   "label": "ISS-027",
-   "title": "Soma Field Operator stereoscopic projection",
-   "status": "CLOSED",
-   "month": "202608"
-  },
-  {
-   "id": "ISS-061",
-   "kind": "issue",
-   "label": "ISS-061",
-   "title": "Values quoted across documents",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-045",
-   "kind": "issue",
-   "label": "ISS-045",
-   "title": "HAL next steps",
-   "status": "PARKED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-060",
-   "kind": "issue",
-   "label": "ISS-060",
-   "title": "Sherlock mapping assistant (words to OpenCyc constants)",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-134",
-   "kind": "issue",
-   "label": "ISS-134",
-   "title": "[T]-Theory: Background: what the chats explain around the theory, by concept, for the course",
-   "status": "IN-PROGRESS",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-047",
-   "kind": "issue",
-   "label": "ISS-047",
-   "title": "RC3 UAT: author session of 7 Oct 2026 and follow-up",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-131",
-   "kind": "issue",
-   "label": "ISS-131",
-   "title": "Writing up USC: what it did, how it works, how to use it",
-   "status": "IN-PROGRESS",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-089",
-   "kind": "issue",
-   "label": "ISS-089",
-   "title": "The programme's own vocabulary in OpenCyc (TTheoryVocabularyMt)",
+   "label": "ISS-040",
+   "title": "Field Atlas print edition for bookfactory.ch, and plate-led layout",
    "status": "CLOSED",
    "month": "202610"
   },
@@ -6432,12 +5824,180 @@
    "month": "202610"
   },
   {
-   "id": "ISS-069",
+   "id": "ISS-078",
    "kind": "issue",
-   "label": "ISS-069",
-   "title": "Four screens as the big concept: the inverted-T cockpit (ship, time machine, fantastic voyage)",
+   "label": "ISS-078",
+   "title": "The control room, the cathedral from outside, the mind palace as the universe",
    "status": "CLOSED",
    "month": "202610"
+  },
+  {
+   "id": "ISS-089",
+   "kind": "issue",
+   "label": "ISS-089",
+   "title": "The programme's own vocabulary in OpenCyc (TTheoryVocabularyMt)",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-049",
+   "kind": "issue",
+   "label": "ISS-049",
+   "title": "Chats out of Me: private marking, lift, knowledge base",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-130",
+   "kind": "issue",
+   "label": "ISS-130",
+   "title": "USF: the corrections the fishing found, place by place",
+   "status": "OPEN",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-088",
+   "kind": "issue",
+   "label": "ISS-088",
+   "title": "Sherlock's front end checked: text to facts without guessing (FrameNet and QP)",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-030",
+   "kind": "issue",
+   "label": "ISS-030",
+   "title": "Zoomable hierarchy transition tables",
+   "status": "CLOSED",
+   "month": "202608"
+  },
+  {
+   "id": "ISS-001",
+   "kind": "issue",
+   "label": "ISS-001",
+   "title": "Phase 1 wrap — Zenodo uploads + NLM UAT",
+   "status": "OPEN",
+   "month": ""
+  },
+  {
+   "id": "ISS-141",
+   "kind": "issue",
+   "label": "ISS-141",
+   "title": "[T]-Theory as a Lean model: Lean the source, every \"how many\" a theorem",
+   "status": "OPEN",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-147",
+   "kind": "issue",
+   "label": "ISS-147",
+   "title": "What the AI knows at the start: USC in the AI's start, the \"how\" as well as the \"where\"",
+   "status": "OPEN",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-120",
+   "kind": "issue",
+   "label": "ISS-120",
+   "title": "The studio, done professionally: the standard track, Live and Serum 2, the console",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-114",
+   "kind": "issue",
+   "label": "ISS-114",
+   "title": "EPIC: release [T]-Theory by 21 October 2026",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-050",
+   "kind": "issue",
+   "label": "ISS-050",
+   "title": "NotebookLM sources: folders and book selection",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-081",
+   "kind": "issue",
+   "label": "ISS-081",
+   "title": "The author's desk: steps only the author can take",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-085",
+   "kind": "issue",
+   "label": "ISS-085",
+   "title": "Lean v4.34 move, after OSforGFF",
+   "status": "PARKED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-055",
+   "kind": "issue",
+   "label": "ISS-055",
+   "title": "Sherlock: three ways of reasoning over OpenCyc (consistency, proof, analogy)",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-126",
+   "kind": "issue",
+   "label": "ISS-126",
+   "title": "USC: the chats as Lean models (Sherlock on the chats)",
+   "status": "IN-PROGRESS",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-125",
+   "kind": "issue",
+   "label": "ISS-125",
+   "title": "Scenes, recorded once: the 30-minute film \"Be the size\" and the tours from the same scenes",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-083",
+   "kind": "issue",
+   "label": "ISS-083",
+   "title": "Ideas and extras for some day",
+   "status": "SOMEDAY",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-087",
+   "kind": "issue",
+   "label": "ISS-087",
+   "title": "Field Atlas, the print edition with the new graphics (about 300 pages)",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-045",
+   "kind": "issue",
+   "label": "ISS-045",
+   "title": "HAL next steps",
+   "status": "PARKED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-082",
+   "kind": "issue",
+   "label": "ISS-082",
+   "title": "The voices: the author's own, and a licence-clean public one",
+   "status": "PARKED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-007",
+   "kind": "issue",
+   "label": "ISS-007",
+   "title": "Lake Parallel builds",
+   "status": "CLOSED",
+   "month": ""
   },
   {
    "id": "ISS-116",
@@ -6448,20 +6008,228 @@
    "month": "202610"
   },
   {
-   "id": "ISS-040",
+   "id": "ISS-064",
    "kind": "issue",
-   "label": "ISS-040",
-   "title": "Field Atlas print edition for bookfactory.ch, and plate-led layout",
+   "label": "ISS-064",
+   "title": "The Law book's affidavit chapter and the Russell reading",
    "status": "CLOSED",
    "month": "202610"
   },
   {
-   "id": "ISS-023",
+   "id": "ISS-079",
    "kind": "issue",
-   "label": "ISS-023",
-   "title": "C2 Vol II exceeds Lulu 800-page cap",
+   "label": "ISS-079",
+   "title": "[T]-Theory Mk 1 (V1, 21 Oct) and the VS Code extension as a back door",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-035",
+   "kind": "issue",
+   "label": "ISS-035",
+   "title": "Path-sensitive transition dynamics",
+   "status": "CLOSED",
+   "month": "202609"
+  },
+  {
+   "id": "ISS-060",
+   "kind": "issue",
+   "label": "ISS-060",
+   "title": "Sherlock mapping assistant (words to OpenCyc constants)",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-028",
+   "kind": "issue",
+   "label": "ISS-028",
+   "title": "Large issue-body convention",
+   "status": "CLOSED",
+   "month": "202608"
+  },
+  {
+   "id": "ISS-112",
+   "kind": "issue",
+   "label": "ISS-112",
+   "title": "A universe from a score: SpaceEngine, Ableton, one clock",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-145",
+   "kind": "issue",
+   "label": "ISS-145",
+   "title": "The Soma Machine as a vessel: start in the ship, see the zoom as in the film",
+   "status": "OPEN",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-058",
+   "kind": "issue",
+   "label": "ISS-058",
+   "title": "Sherlock programme-wide ledger",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-092",
+   "kind": "issue",
+   "label": "ISS-092",
+   "title": "The Wizard's checks: what a book promises, what is next to it, what was never written",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-128",
+   "kind": "issue",
+   "label": "ISS-128",
+   "title": "Equations: every Pandoc equation matched to its Lean",
+   "status": "CLOSED",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-061",
+   "kind": "issue",
+   "label": "ISS-061",
+   "title": "Values quoted across documents",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-053",
+   "kind": "issue",
+   "label": "ISS-053",
+   "title": "The externalising machine: you compose your own film, the AI only asks",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-038",
+   "kind": "issue",
+   "label": "ISS-038",
+   "title": "soma-tour language and MOTHER/H-AL observatory mode",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-024",
+   "kind": "issue",
+   "label": "ISS-024",
+   "title": "Effect specification and causal-response interpreter",
    "status": "CLOSED",
    "month": ""
+  },
+  {
+   "id": "ISS-105",
+   "kind": "issue",
+   "label": "ISS-105",
+   "title": "The Soma Machine as one instrument: the design (the show piece)",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-131",
+   "kind": "issue",
+   "label": "ISS-131",
+   "title": "Writing up USC: what it did, how it works, how to use it",
+   "status": "IN-PROGRESS",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-094",
+   "kind": "issue",
+   "label": "ISS-094",
+   "title": "Every check has a nasty: Moriarty, the Dark Matter Lord, the BOFH",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-036",
+   "kind": "issue",
+   "label": "ISS-036",
+   "title": "Lean toolchain upgrade and remaining proof debts",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-140",
+   "kind": "issue",
+   "label": "ISS-140",
+   "title": "Releases: an id in every artefact, a manifest, the models as a library, what's new",
+   "status": "OPEN",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-021",
+   "kind": "issue",
+   "label": "ISS-021",
+   "title": "Shared Omnibus Document Model",
+   "status": "CLOSED",
+   "month": ""
+  },
+  {
+   "id": "ISS-067",
+   "kind": "issue",
+   "label": "ISS-067",
+   "title": "SH2: can a language model do Sherlock's job?",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-106",
+   "kind": "issue",
+   "label": "ISS-106",
+   "title": "Where could [T]-Theory have an impact? Einstein, wormholes, and a casino survey",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-047",
+   "kind": "issue",
+   "label": "ISS-047",
+   "title": "RC3 UAT: author session of 7 Oct 2026 and follow-up",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-057",
+   "kind": "issue",
+   "label": "ISS-057",
+   "title": "Sherlock chain finder",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-059",
+   "kind": "issue",
+   "label": "ISS-059",
+   "title": "An affidavit for every paper and book",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-096",
+   "kind": "issue",
+   "label": "ISS-096",
+   "title": "Universes inside universes: nest maps, never the territory",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-071",
+   "kind": "issue",
+   "label": "ISS-071",
+   "title": "The towers of code: a walk-through of the programme's Lean (the Root Monster's wish)",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-142",
+   "kind": "issue",
+   "label": "ISS-142",
+   "title": "USM for two usages, and for others to extend [T]-Theory from inside it",
+   "status": "OPEN",
+   "month": "202611"
   },
   {
    "id": "ISS-013",
@@ -6480,28 +6248,68 @@
    "month": "202610"
   },
   {
-   "id": "ISS-055",
+   "id": "ISS-134",
    "kind": "issue",
-   "label": "ISS-055",
-   "title": "Sherlock: three ways of reasoning over OpenCyc (consistency, proof, analogy)",
+   "label": "ISS-134",
+   "title": "[T]-Theory: Background: what the chats explain around the theory, by concept, for the course",
+   "status": "IN-PROGRESS",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-127",
+   "kind": "issue",
+   "label": "ISS-127",
+   "title": "USM as a model: what the Soma Machine shows, and its options from 4D up",
+   "status": "OPEN",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-069",
+   "kind": "issue",
+   "label": "ISS-069",
+   "title": "Four screens as the big concept: the inverted-T cockpit (ship, time machine, fantastic voyage)",
    "status": "CLOSED",
    "month": "202610"
   },
   {
-   "id": "ISS-136",
+   "id": "ISS-144",
    "kind": "issue",
-   "label": "ISS-136",
-   "title": "Thinking with USC: recall, browse, see and write one's thoughts (four use cases)",
+   "label": "ISS-144",
+   "title": "The user phase: the author works inside the tools, starting with the admin in Neovim",
    "status": "IN-PROGRESS",
    "month": "202611"
   },
   {
-   "id": "ISS-126",
+   "id": "ISS-074",
    "kind": "issue",
-   "label": "ISS-126",
-   "title": "USC: the chats as Lean models (Sherlock on the chats)",
-   "status": "IN-PROGRESS",
-   "month": "202611"
+   "label": "ISS-074",
+   "title": "Autopilot, co-pilot, manual: learning to set and name feelings without a lesson",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-090",
+   "kind": "issue",
+   "label": "ISS-090",
+   "title": "The VS Code extension: trying, setting up, publishing",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-091",
+   "kind": "issue",
+   "label": "ISS-091",
+   "title": "The chest strap: heart rate, HRV and breathing from a real strap",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-121",
+   "kind": "issue",
+   "label": "ISS-121",
+   "title": "The [T]-Elevator (the Televator): one device for every move, and the moving map",
+   "status": "OPEN",
+   "month": "202610"
   },
   {
    "id": "ISS-042",
@@ -6512,18 +6320,210 @@
    "month": "202610"
   },
   {
-   "id": "ISS-142",
+   "id": "ISS-139",
    "kind": "issue",
-   "label": "ISS-142",
-   "title": "USM for two usages, and for others to extend [T]-Theory from inside it",
-   "status": "OPEN",
+   "label": "ISS-139",
+   "title": "The web closes: every document and every make target under USC",
+   "status": "IN-PROGRESS",
    "month": "202611"
+  },
+  {
+   "id": "ISS-075",
+   "kind": "issue",
+   "label": "ISS-075",
+   "title": "RICE: a ricing switch for the author's options, and the glass cockpit as design vocabulary",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-133",
+   "kind": "issue",
+   "label": "ISS-133",
+   "title": "The Evolution: the chats condensed, what actually happened (public)",
+   "status": "IN-PROGRESS",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-136",
+   "kind": "issue",
+   "label": "ISS-136",
+   "title": "Thinking with USC: recall, browse, see and write one's thoughts (four use cases)",
+   "status": "IN-PROGRESS",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-044",
+   "kind": "issue",
+   "label": "ISS-044",
+   "title": "Admin before release: front door, command handlers, HAL vocabulary, .OBSOLETE, chat process",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-056",
+   "kind": "issue",
+   "label": "ISS-056",
+   "title": "Sherlock claims registry and validator",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-093",
+   "kind": "issue",
+   "label": "ISS-093",
+   "title": "What Sherlock found in its own programme, written up",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-023",
+   "kind": "issue",
+   "label": "ISS-023",
+   "title": "C2 Vol II exceeds Lulu 800-page cap",
+   "status": "CLOSED",
+   "month": ""
+  },
+  {
+   "id": "ISS-076",
+   "kind": "issue",
+   "label": "ISS-076",
+   "title": "The stone in the ureter: barriers down the scales, tunnelling at the quantum level",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-080",
+   "kind": "issue",
+   "label": "ISS-080",
+   "title": "Later: the optional and someday steps of closed issues",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-115",
+   "kind": "issue",
+   "label": "ISS-115",
+   "title": "Externalising emotions: what Sherlock needs before a piece can carry them",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-132",
+   "kind": "issue",
+   "label": "ISS-132",
+   "title": "EPIC: the big bang: three products, one package (USF, USM, USC)",
+   "status": "IN-PROGRESS",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-027",
+   "kind": "issue",
+   "label": "ISS-027",
+   "title": "Soma Field Operator stereoscopic projection",
+   "status": "CLOSED",
+   "month": "202608"
+  },
+  {
+   "id": "ISS-129",
+   "kind": "issue",
+   "label": "ISS-129",
+   "title": "Neovim as the front end: the Soma Machine as an Emacs, chats at chat time",
+   "status": "CLOSED",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-046",
+   "kind": "issue",
+   "label": "ISS-046",
+   "title": "Open items carried over from the old CURRENT.md (1-6 Oct 2026)",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-052",
+   "kind": "issue",
+   "label": "ISS-052",
+   "title": "The Soma Machine is a mind-body explorer, not a flight simulator",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-143",
+   "kind": "issue",
+   "label": "ISS-143",
+   "title": "Layouts as trees: one language for panels, windows, apps and devices",
+   "status": "CLOSED",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-101",
+   "kind": "issue",
+   "label": "ISS-101",
+   "title": "Three elevators: scale, dimension, frequency (the limbic and EM-field views)",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-097",
+   "kind": "issue",
+   "label": "ISS-097",
+   "title": "A Gallery of Thoughts: the art book and the Gallery view",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-062",
+   "kind": "issue",
+   "label": "ISS-062",
+   "title": "OpenCyc's simple rules into Lean",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-014",
+   "kind": "issue",
+   "label": "ISS-014",
+   "title": "Phase 2 research — Path-Dependence in Moduli Space",
+   "status": "CLOSED",
+   "month": ""
   },
   {
    "id": "ISS-073",
    "kind": "issue",
    "label": "ISS-073",
    "title": "SpaceEngine PRO for the cosmic scales; music generated from the score",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-137",
+   "kind": "issue",
+   "label": "ISS-137",
+   "title": "Peer review and the first journal: the papers out into the world",
+   "status": "OPEN",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-146",
+   "kind": "issue",
+   "label": "ISS-146",
+   "title": "The body map and the SOMABUOY: a body scan, the journey inside, the source that stays",
+   "status": "OPEN",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-063",
+   "kind": "issue",
+   "label": "ISS-063",
+   "title": "Structure mapping over affidavits",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-041",
+   "kind": "issue",
+   "label": "ISS-041",
+   "title": "[T]-Theory course book (textbook edition becomes the course)",
    "status": "CLOSED",
    "month": "202610"
   },
@@ -8703,67 +8703,47 @@
    "kind": "queued"
   },
   {
-   "from": "ISS-080",
-   "to": "ISS-063",
+   "from": "ISS-047",
+   "to": "ISS-079",
    "kind": "lineage"
   },
   {
-   "from": "ISS-038",
-   "to": "ISS-083",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-073",
-   "to": "ISS-083",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-116",
-   "to": "ISS-114",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-054",
-   "to": "ISS-082",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-092",
-   "to": "ISS-055",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-115",
-   "to": "ISS-055",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-137",
+   "from": "ISS-145",
    "to": "ISS-132",
    "kind": "lineage"
   },
   {
-   "from": "ISS-040",
-   "to": "ISS-001",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-074",
-   "to": "ISS-081",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-044",
-   "to": "ISS-034",
+   "from": "ISS-139",
+   "to": "ISS-132",
    "kind": "lineage"
   },
   {
    "from": "ISS-050",
+   "to": "ISS-001",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-046",
    "to": "ISS-083",
    "kind": "lineage"
   },
   {
-   "from": "ISS-140",
+   "from": "ISS-133",
+   "to": "ISS-132",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-079",
+   "to": "ISS-090",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-080",
+   "to": "ISS-052",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-144",
    "to": "ISS-132",
    "kind": "lineage"
   },
@@ -8773,27 +8753,42 @@
    "kind": "lineage"
   },
   {
+   "from": "ISS-040",
+   "to": "ISS-083",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-042",
+   "to": "ISS-081",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-054",
+   "to": "ISS-081",
+   "kind": "lineage"
+  },
+  {
    "from": "ISS-050",
+   "to": "ISS-083",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-054",
+   "to": "ISS-082",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-127",
    "to": "ISS-081",
    "kind": "lineage"
   },
   {
-   "from": "ISS-041",
-   "to": "ISS-081",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-061",
-   "to": "ISS-055",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-144",
+   "from": "ISS-147",
    "to": "ISS-132",
    "kind": "lineage"
   },
   {
-   "from": "ISS-129",
+   "from": "ISS-047",
    "to": "ISS-081",
    "kind": "lineage"
   },
@@ -8803,13 +8798,138 @@
    "kind": "lineage"
   },
   {
-   "from": "ISS-027",
-   "to": "ISS-052",
+   "from": "ISS-062",
+   "to": "ISS-055",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-040",
+   "to": "ISS-001",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-021",
+   "to": "ISS-034",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-093",
+   "to": "ISS-055",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-057",
+   "to": "ISS-055",
    "kind": "lineage"
   },
   {
    "from": "ISS-046",
    "to": "ISS-063",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-142",
+   "to": "ISS-132",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-137",
+   "to": "ISS-132",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-080",
+   "to": "ISS-083",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-050",
+   "to": "ISS-081",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-073",
+   "to": "ISS-083",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-067",
+   "to": "ISS-055",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-143",
+   "to": "ISS-132",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-074",
+   "to": "ISS-001",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-060",
+   "to": "ISS-055",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-140",
+   "to": "ISS-132",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-034",
+   "to": "ISS-083",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-052",
+   "to": "ISS-091",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-080",
+   "to": "ISS-001",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-138",
+   "to": "ISS-132",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-027",
+   "to": "ISS-052",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-094",
+   "to": "ISS-055",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-078",
+   "to": "ISS-052",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-058",
+   "to": "ISS-055",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-134",
+   "to": "ISS-132",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-049",
+   "to": "ISS-083",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-042",
+   "to": "ISS-083",
    "kind": "lineage"
   },
   {
@@ -8824,137 +8944,7 @@
   },
   {
    "from": "ISS-080",
-   "to": "ISS-083",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-040",
-   "to": "ISS-083",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-145",
-   "to": "ISS-132",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-049",
-   "to": "ISS-083",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-127",
-   "to": "ISS-081",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-126",
-   "to": "ISS-081",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-074",
-   "to": "ISS-001",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-139",
-   "to": "ISS-132",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-042",
-   "to": "ISS-083",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-055",
-   "to": "ISS-083",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-042",
-   "to": "ISS-081",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-037",
-   "to": "ISS-082",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-067",
-   "to": "ISS-055",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-052",
-   "to": "ISS-091",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-079",
-   "to": "ISS-090",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-138",
-   "to": "ISS-132",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-057",
-   "to": "ISS-055",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-094",
-   "to": "ISS-055",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-133",
-   "to": "ISS-132",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-053",
-   "to": "ISS-081",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-055",
-   "to": "ISS-084",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-047",
-   "to": "ISS-083",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-047",
-   "to": "ISS-081",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-078",
-   "to": "ISS-052",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-147",
-   "to": "ISS-132",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-046",
-   "to": "ISS-083",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-142",
-   "to": "ISS-132",
+   "to": "ISS-063",
    "kind": "lineage"
   },
   {
@@ -8963,88 +8953,8 @@
    "kind": "lineage"
   },
   {
-   "from": "ISS-050",
-   "to": "ISS-001",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-134",
-   "to": "ISS-132",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-060",
-   "to": "ISS-055",
-   "kind": "lineage"
-  },
-  {
    "from": "ISS-056",
    "to": "ISS-055",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-044",
-   "to": "ISS-045",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-034",
-   "to": "ISS-083",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-059",
-   "to": "ISS-055",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-080",
-   "to": "ISS-052",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-021",
-   "to": "ISS-034",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-141",
-   "to": "ISS-132",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-064",
-   "to": "ISS-055",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-058",
-   "to": "ISS-055",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-143",
-   "to": "ISS-132",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-055",
-   "to": "ISS-063",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-063",
-   "to": "ISS-055",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-047",
-   "to": "ISS-079",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-080",
-   "to": "ISS-001",
    "kind": "lineage"
   },
   {
@@ -9053,12 +8963,87 @@
    "kind": "lineage"
   },
   {
+   "from": "ISS-047",
+   "to": "ISS-083",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-053",
+   "to": "ISS-081",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-116",
+   "to": "ISS-114",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-044",
+   "to": "ISS-045",
+   "kind": "lineage"
+  },
+  {
    "from": "ISS-049",
    "to": "ISS-001",
    "kind": "lineage"
   },
   {
-   "from": "ISS-062",
+   "from": "ISS-061",
+   "to": "ISS-055",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-141",
+   "to": "ISS-132",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-055",
+   "to": "ISS-084",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-064",
+   "to": "ISS-055",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-126",
+   "to": "ISS-081",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-115",
+   "to": "ISS-055",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-092",
+   "to": "ISS-055",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-038",
+   "to": "ISS-083",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-074",
+   "to": "ISS-081",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-071",
+   "to": "ISS-083",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-044",
+   "to": "ISS-034",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-059",
    "to": "ISS-055",
    "kind": "lineage"
   },
@@ -9068,18 +9053,33 @@
    "kind": "lineage"
   },
   {
-   "from": "ISS-054",
+   "from": "ISS-041",
    "to": "ISS-081",
    "kind": "lineage"
   },
   {
-   "from": "ISS-093",
+   "from": "ISS-063",
    "to": "ISS-055",
    "kind": "lineage"
   },
   {
-   "from": "ISS-071",
+   "from": "ISS-037",
+   "to": "ISS-082",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-055",
+   "to": "ISS-063",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-055",
    "to": "ISS-083",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-129",
+   "to": "ISS-081",
    "kind": "lineage"
   },
   {
@@ -9313,6 +9313,10 @@
     "at": [
      -330,
      -60
+    ],
+    "top": [
+     -200,
+     -330
     ]
    },
    "default": {
@@ -9323,6 +9327,10 @@
     "at": [
      -140,
      -235
+    ],
+    "top": [
+     -80,
+     -200
     ]
    },
    "somatomotor": {
@@ -9333,6 +9341,10 @@
     "at": [
      70,
      -265
+    ],
+    "top": [
+     -230,
+     -55
     ]
    },
    "attention": {
@@ -9343,6 +9355,10 @@
     "at": [
      260,
      -185
+    ],
+    "top": [
+     -260,
+     215
     ]
    },
    "visual": {
@@ -9353,6 +9369,10 @@
     "at": [
      420,
      -10
+    ],
+    "top": [
+     -120,
+     340
     ]
    },
    "salience": {
@@ -9363,6 +9383,10 @@
     "at": [
      -60,
      -20
+    ],
+    "top": [
+     -340,
+     -190
     ]
    },
    "limbic": {
@@ -9373,6 +9397,10 @@
     "at": [
      -260,
      150
+    ],
+    "top": [
+     -390,
+     50
     ]
    },
    "hippocampus": {
@@ -9383,6 +9411,10 @@
     "at": [
      70,
      125
+    ],
+    "top": [
+     -190,
+     95
     ]
    },
    "cerebellum": {
@@ -9393,6 +9425,10 @@
     "at": [
      340,
      235
+    ],
+    "top": [
+     -250,
+     470
     ]
    }
   },
@@ -9438,6 +9474,37 @@
    "Neovim": "cerebellum",
    "VSCodePlugin": "cerebellum",
    "Lake": "cerebellum"
+  },
+  "sides": {
+   "USC": "left",
+   "Sherlock": "left",
+   "MTC": "left",
+   "SheerLuck": "left",
+   "LeanModelOfDocument": "left",
+   "CombineModels": "left",
+   "UscTags": "left",
+   "Publishing": "left",
+   "Engineering": "left",
+   "ChatWorkflow": "left",
+   "ChatModel": "left",
+   "ChatTriage": "left",
+   "NotebookLM": "left",
+   "HAL": "left",
+   "OpenCyc": "left",
+   "OpenCycInLean": "left",
+   "NextKB": "left",
+   "Equations": "left",
+   "History": "left",
+   "PeerReview": "left",
+   "EpistemicGrades": "left",
+   "Copyright": "left",
+   "SomaMachine": "right",
+   "Televator": "right",
+   "VisualAudit": "right",
+   "Music": "right",
+   "TTheory": "right",
+   "TTheoryCore": "right",
+   "Clinical": "right"
   }
  }
 }

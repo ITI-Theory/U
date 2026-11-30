@@ -10,18 +10,19 @@
 # spatial attention mostly right).
 #
 # region: name, what it does (in a line), the voyage's place for it (voyage-body.js PLACES, or none), and where its
-# ball sits on the brain seen from the side, facing left: x from the forehead (-) to the back of the head (+), y from
-# the crown (-) to the base (+), in the view's units.
+# ball sits on the brain seen from the side, facing left (at: x from the forehead (-) to the back of the head (+), y
+# from the crown (-) to the base (+)), and seen from above for the hemispheres (top: the left hemisphere's ball, x
+# from the midline (0) outwards (-), y from the forehead (-) back; the right hemisphere mirrors it). In the view's units.
 regions:
-  control:     {name: "CONTROL",          yeo: "frontoparietal",  does: "planning, rules, checking against them",          place: prefrontal,      at: [-330, -60]}
-  default:     {name: "DEFAULT",          yeo: "default",         does: "the self, imagining, the past and the future",     place: null,            at: [-140, -235]}
-  somatomotor: {name: "BODY AND SOUND",   yeo: "somatomotor",     does: "moving, touch and hearing (Yeo's includes the auditory cortex)", place: m1-r, at: [70, -265]}
-  attention:   {name: "ATTENTION",        yeo: "dorsal attention", does: "space, number, where to look",                    place: null,            at: [260, -185]}
-  visual:      {name: "VISUAL",           yeo: "visual",          does: "seeing",                                           place: occipital,       at: [420, -10]}
-  salience:    {name: "SALIENCE",         yeo: "ventral attention (salience)", does: "what matters now; noticing an error (the insula, the anterior cingulate)", place: insula-r, at: [-60, -20]}
-  limbic:      {name: "LIMBIC",           yeo: "limbic",          does: "feeling and value",                                place: amygdala-r,      at: [-260, 150]}
-  hippocampus: {name: "MEMORY",           yeo: null,              does: "remembering: the hippocampus",                     place: hippocampus-l,   at: [70, 125]}
-  cerebellum:  {name: "HABIT AND TIMING", yeo: null,              does: "skills done without thinking: the cerebellum",     place: cerebellum,      at: [340, 235]}
+  control:     {name: "CONTROL",          yeo: "frontoparietal",  does: "planning, rules, checking against them",          place: prefrontal,      at: [-330, -60], top: [-200, -330]}
+  default:     {name: "DEFAULT",          yeo: "default",         does: "the self, imagining, the past and the future",     place: null,            at: [-140, -235], top: [-80, -200]}
+  somatomotor: {name: "BODY AND SOUND",   yeo: "somatomotor",     does: "moving, touch and hearing (Yeo's includes the auditory cortex)", place: m1-r, at: [70, -265], top: [-230, -55]}
+  attention:   {name: "ATTENTION",        yeo: "dorsal attention", does: "space, number, where to look",                    place: null,            at: [260, -185], top: [-260, 215]}
+  visual:      {name: "VISUAL",           yeo: "visual",          does: "seeing",                                           place: occipital,       at: [420, -10], top: [-120, 340]}
+  salience:    {name: "SALIENCE",         yeo: "ventral attention (salience)", does: "what matters now; noticing an error (the insula, the anterior cingulate)", place: insula-r, at: [-60, -20], top: [-340, -190]}
+  limbic:      {name: "LIMBIC",           yeo: "limbic",          does: "feeling and value",                                place: amygdala-r,      at: [-260, 150], top: [-390, 50]}
+  hippocampus: {name: "MEMORY",           yeo: null,              does: "remembering: the hippocampus",                     place: hippocampus-l,   at: [70, 125], top: [-190, 95]}
+  cerebellum:  {name: "HABIT AND TIMING", yeo: null,              does: "skills done without thinking: the cerebellum",     place: cerebellum,      at: [340, 235], top: [-250, 470]}
 
 # concept: region (Me/chats/affidavits/concepts.yaml's names). A concept not listed goes to NOT YET PLACED.
 concepts:
@@ -66,3 +67,39 @@ concepts:
   Neovim: cerebellum          # the chords, lost without daily use
   VSCodePlugin: cerebellum
   Lake: cerebellum
+
+# sides (step 2, the hemispheres): a concept's side, by what is lateralised; a concept not listed is on both sides (its
+# threads shared between them). Best guesses for the author to correct: language mostly left (most right-handed people
+# and most left-handed), spatial attention mostly right, the felt body (interoception) right-leaning in the anterior
+# insula (Craig 2009), a melody's pitch right-leaning in the auditory cortex (Zatorre, Belin and Penhune 2002). The cerebellum works with the
+# opposite cortex: drawn on its concept's side, for simplicity.
+sides:
+  USC: left
+  Sherlock: left
+  MTC: left
+  SheerLuck: left
+  LeanModelOfDocument: left
+  CombineModels: left
+  UscTags: left
+  Publishing: left
+  Engineering: left
+  ChatWorkflow: left
+  ChatModel: left
+  ChatTriage: left
+  NotebookLM: left
+  HAL: left
+  OpenCyc: left
+  OpenCycInLean: left
+  NextKB: left
+  Equations: left
+  History: left
+  PeerReview: left
+  EpistemicGrades: left
+  Copyright: left
+  SomaMachine: right
+  Televator: right
+  VisualAudit: right
+  Music: right
+  TTheory: right
+  TTheoryCore: right
+  Clinical: right

@@ -77,6 +77,16 @@ ok((await net.textContent('#dg-about')).includes('INTERPRETIVE'), 'the brain is 
 await net.evaluate(() => window.devgraph.cy.$('[id = "region:hippocampus"]').emit('tap'));
 ok((await net.innerHTML('#dg-node')).includes('to=hippocampus-l'), 'a region flies to its place in the voyage');
 await net.screenshot({ path: fileURLToPath(new URL('../../../../../bld/graph-brain.png', import.meta.url)) });
+// step 2: the hemispheres from above; every thread on a side, language's concepts left, the felt body's right
+await net.goto(`${base}/graph.html?view=brain&split=1`);
+await net.waitForFunction(() => window.devgraph?.view === 'brain-split', null, { timeout: 60000 });
+const halves = await net.evaluate(() => window.devgraph.regions);
+const left = Object.entries(halves).filter(([k]) => k.endsWith(':L')).reduce((a, [, n]) => a + n, 0);
+const right = Object.entries(halves).filter(([k]) => k.endsWith(':R')).reduce((a, [, n]) => a + n, 0);
+const sideOf = id => net.evaluate(i => window.devgraph.cy.$id(i).data('side'), id);
+ok(left + right === ideas.length && left > 0 && right > 0, `the hemispheres: ${left} threads left, ${right} right`);
+ok(await sideOf('concept:USC:L') === 'L' && await sideOf('concept:Clinical:R') === 'R', 'language-like concepts left, the felt body right');
+await net.screenshot({ path: fileURLToPath(new URL('../../../../../bld/graph-brain-split.png', import.meta.url)) });
 ok(errors.length === 0, `no page errors in the network${errors.length ? ': ' + errors.join(' | ') : ''}`);
 
 const app = await browser.newPage({ viewport: { width: 1280, height: 800 } });

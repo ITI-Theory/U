@@ -11,51 +11,84 @@ import { conceptColours, stampLabel, esc, FATE } from './graph-network.js';
 
 cytoscape.use(fcose);
 
-const SCALE = 1.7;
+const SCALE = 1.7, TOP = 1.25;
 
-/** The brain view's elements: a region a compound ball, its concepts and threads inside; the lines to other regions'
- *  concepts between balls; the issues and chats only when asked. Pure. */
-export function brainElements(data, { issues = false, chats = false } = {}) {
+/** The brain view's elements. A ball is a region (seen from the side) or a region on one side (split: seen from
+ *  above, the left hemisphere on the left); its concepts and threads inside; a thread's other concepts the lines
+ *  between balls; the issues and chats only when asked. A thread goes to its first concept's region, and when split
+ *  to that concept's side (registry/thought-regions.yaml sides; a concept on both sides shares its threads between
+ *  them, in turn). Pure. */
+export function brainElements(data, { issues = false, chats = false, split = false } = {}) {
   const table = data.regions ?? { regions: {}, concepts: {} };
   const regions = { ...table.regions };
+  const sides = table.sides ?? {};
   const ideas = data.nodes.filter(n => n.kind === 'idea');
   const { colour } = conceptColours(ideas);
   const regionOf = c => (table.concepts[c] && regions[table.concepts[c]] ? table.concepts[c] : 'unplaced');
   if (ideas.some(t => (t.concepts ?? []).some(c => regionOf(c) === 'unplaced')) || ideas.some(t => !(t.concepts ?? []).length)) {
-    regions.unplaced = { name: 'NOT YET PLACED', does: 'concepts the table does not place yet (registry/thought-regions.yaml)', place: null, at: [-600, 280] };
+    regions.unplaced = { name: 'NOT YET PLACED', does: 'concepts the table does not place yet (registry/thought-regions.yaml)', place: null, at: [-600, 280], top: [-560, 560] };
   }
+  const sideOf = c => (split ? (sides[c] === 'left' ? 'L' : sides[c] === 'right' ? 'R' : 'B') : '');
+  const turn = new Map();
+  const threadSide = t => {
+    const c = (t.concepts ?? [])[0];
+    const s = sideOf(c);
+    if (s !== 'B') return s;
+    const k = turn.get(c) ?? 0;
+    turn.set(c, k + 1);
+    return k % 2 ? 'R' : 'L';
+  };
+  const ballOf = (r, s) => (s ? `${r}:${s}` : r);
   const els = [];
+  const nodes = new Set();
+  const placed = ideas.map(t => ({ t, r: regionOf((t.concepts ?? [])[0]), s: threadSide(t) }));
   const count = {};
-  for (const t of ideas) {
-    const r = regionOf((t.concepts ?? [])[0]);
-    count[r] = (count[r] ?? 0) + 1;
-  }
+  for (const { r, s } of placed) count[ballOf(r, s)] = (count[ballOf(r, s)] ?? 0) + 1;
   for (const [id, r] of Object.entries(regions)) {
-    els.push({ group: 'nodes', data: { id: `region:${id}`, kind: 'region', region: id, label: `${r.name} · ${count[id] ?? 0}`, name: r.name, does: r.does, yeo: r.yeo ?? '', place: r.place ?? '', at: r.at } });
+    for (const s of split ? ['L', 'R'] : ['']) {
+      const ball = ballOf(id, s);
+      const [x, y] = split ? r.top ?? [0, 0] : r.at;
+      const pos = split ? [(s === 'R' ? -x : x) * TOP, y * TOP] : [x * SCALE, y * SCALE];
+      const side = s === 'L' ? 'LEFT ' : s === 'R' ? 'RIGHT ' : '';
+      els.push({ group: 'nodes', data: { id: `region:${ball}`, kind: 'region', ball, region: id, side: s, label: `${side}${r.name} · ${count[ball] ?? 0}`, name: `${side}${r.name}`, does: r.does, yeo: r.yeo ?? '', place: r.place ?? '', pos } });
+    }
   }
-  const conceptsUsed = new Set(ideas.flatMap(t => t.concepts ?? []));
-  for (const c of conceptsUsed) els.push({ group: 'nodes', data: { id: `concept:${c}`, kind: 'concept', label: c, colour: colour(c), region: regionOf(c) } });
-  for (const t of ideas) {
+  const conceptNode = (c, s) => {
+    const id = `concept:${c}${s ? `:${s}` : ''}`;
+    if (!nodes.has(id)) {
+      nodes.add(id);
+      els.push({ group: 'nodes', data: { id, kind: 'concept', label: c, concept: c, colour: colour(c), region: regionOf(c), ball: ballOf(regionOf(c), s), side: s } });
+    }
+    return id;
+  };
+  for (const { t, r, s } of placed) {
     const first = (t.concepts ?? [])[0];
-    const r = regionOf(first);
-    els.push({ group: 'nodes', data: { id: t.id, kind: 'thread', label: t.label, title: t.title, fate: t.fate, chat: t.chat, concepts: t.concepts ?? [], product: t.product, colour: first ? colour(first) : '#7f8fa6', region: r } });
+    els.push({ group: 'nodes', data: { id: t.id, kind: 'thread', label: t.label, title: t.title, fate: t.fate, chat: t.chat, concepts: t.concepts ?? [], product: t.product, colour: first ? colour(first) : '#7f8fa6', region: r, ball: ballOf(r, s), side: s } });
     for (const [i, c] of (t.concepts ?? []).entries()) {
-      const across = regionOf(c) !== r;
-      els.push({ group: 'edges', data: { id: `a:${t.id}:${c}`, source: t.id, target: `concept:${c}`, kind: i === 0 ? 'about' : across ? 'across' : 'also', colour: i === 0 ? colour(c) : '#8a93a8' } });
+      // the other concepts: on the thread's side if the concept may be there, else on its own side
+      const cs = i === 0 ? s : split ? (sideOf(c) === 'B' ? s : sideOf(c)) : '';
+      const target = conceptNode(c, cs);
+      const across = ballOf(regionOf(c), cs) !== ballOf(r, s);
+      els.push({ group: 'edges', data: { id: `a:${t.id}:${c}`, source: t.id, target, kind: i === 0 ? 'about' : across ? 'across' : 'also', colour: i === 0 ? colour(c) : '#8a93a8' } });
+    }
+  }
+  if (split) {
+    for (const [s, x] of [['L', -1], ['R', 1]]) {
+      els.push({ group: 'nodes', data: { id: `hemisphere:${s}`, kind: 'hemisphere', label: s === 'L' ? 'LEFT HEMISPHERE' : 'RIGHT HEMISPHERE', pos: [x * 300 * TOP, -560 * TOP] } });
     }
   }
   if (issues) {
     for (const e of data.edges) {
       const to = data.nodes.find(n => n.id === e.to);
       if (!to || to.kind !== 'issue' || !ideas.some(t => t.id === e.from)) continue;
-      if (!els.some(x => x.data.id === to.id)) els.push({ group: 'nodes', data: { id: to.id, kind: 'issue', label: to.label, title: to.title ?? '', colour: '#ff9f43' } });
+      if (!nodes.has(to.id)) { nodes.add(to.id); els.push({ group: 'nodes', data: { id: to.id, kind: 'issue', label: to.label, title: to.title ?? '', colour: '#ff9f43' } }); }
       els.push({ group: 'edges', data: { id: `w:${e.from}:${e.to}`, source: e.from, target: e.to, kind: 'went', colour: '#ff9f43' } });
     }
   }
   if (chats) {
     for (const t of ideas) {
       const ch = `chat:${t.chat}`;
-      if (!els.some(x => x.data.id === ch)) els.push({ group: 'nodes', data: { id: ch, kind: 'chat', label: stampLabel(t.chat), chat: t.chat, colour: '#dfe6f5' } });
+      if (!nodes.has(ch)) { nodes.add(ch); els.push({ group: 'nodes', data: { id: ch, kind: 'chat', label: stampLabel(t.chat), chat: t.chat, colour: '#dfe6f5' } }); }
       els.push({ group: 'edges', data: { id: `s:${t.id}`, source: ch, target: t.id, kind: 'said', colour: '#dfe6f5' } });
     }
   }
@@ -63,13 +96,17 @@ export function brainElements(data, { issues = false, chats = false } = {}) {
 }
 
 export function brainView(data, params, $) {
-  const opts = { issues: params.get('issues') === '1', chats: params.get('chats') === '1' };
+  const opts = { issues: params.get('issues') === '1', chats: params.get('chats') === '1', split: params.get('split') === '1' };
   document.body.classList.add('dg-network');
   $('dg-title').textContent = 'THE THOUGHTS AS A BRAIN';
   $('dg-about').innerHTML = '<span class="dg-label" style="background:#b388ff">INTERPRETIVE</span> A memory palace, not where the thoughts happen: '
-    + "the brain seen from the side, facing left, in Yeo's seven networks (2011) with the hippocampus and the cerebellum. A thread sits in the ball of its "
-    + 'first concept; its other concepts are the faint lines between balls. Where each concept goes is a guess for the author to correct '
-    + '(registry/thought-regions.yaml). No left brain and right brain (Nielsen et al. 2013); the hemispheres come next.';
+    + (opts.split
+      ? "the brain seen from above, the forehead at the top, the left hemisphere on the left; each region of Yeo's seven networks (2011), the hippocampus and the cerebellum on both sides. "
+        + 'A concept goes to the side its kind of thinking leans to (language left, space and the felt body right), or to both, its threads shared. '
+        + 'Leaning, not owning: there are no left- or right-brained people (Nielsen et al. 2013). '
+      : "the brain seen from the side, facing left, in Yeo's seven networks (2011) with the hippocampus and the cerebellum. ")
+    + 'A thread sits in the ball of its first concept; its other concepts are the faint lines between balls. Where each concept goes is a guess for the author to correct '
+    + '(registry/thought-regions.yaml).';
   $('dg-product').hidden = true;
   const cy = cytoscape({
     container: $('dg-view'),
@@ -83,6 +120,7 @@ export function brainView(data, params, $) {
       { selector: 'node[kind = "thread"]', style: { label: 'data(label)', 'z-index': 5 } },
       { selector: 'node[kind = "region"]', style: { shape: 'ellipse', 'background-color': '#9fb4ff', 'background-opacity': 0.06, 'border-width': 1.5, 'border-color': '#9fb4ff', 'border-opacity': 0.5, label: 'data(label)', 'text-valign': 'top', 'text-halign': 'center', 'font-size': 20, 'font-weight': 700, color: '#cfd9ff', 'text-margin-y': -6, 'min-zoomed-font-size': 3, 'z-index': 0 } },
       { selector: 'node[region = "unplaced"][kind = "region"]', style: { 'border-style': 'dashed', 'border-color': '#ff4d6d', color: '#ff4d6d' } },
+      { selector: 'node[kind = "hemisphere"]', style: { 'background-opacity': 0, label: 'data(label)', 'font-size': 30, 'font-weight': 700, color: '#5ee7ff', 'text-halign': 'center', 'min-zoomed-font-size': 3, events: 'no' } },
       { selector: 'node[kind = "concept"]', style: { width: 'mapData(deg, 1, 60, 10, 30)', height: 'mapData(deg, 1, 60, 10, 30)', label: 'data(label)', 'font-size': 11, 'font-weight': 700, color: 'data(colour)', 'text-outline-color': '#000', 'text-outline-width': 2, 'min-zoomed-font-size': 4 } },
       { selector: 'node[kind = "issue"]', style: { shape: 'round-rectangle', width: 9, height: 6, label: 'data(label)', color: '#ff9f43', 'font-size': 8 } },
       { selector: 'node[kind = "chat"]', style: { 'border-width': 1, 'border-color': '#fff', 'background-opacity': 0.3, width: 8, height: 8 } },
@@ -105,27 +143,52 @@ export function brainView(data, params, $) {
   // threads spiralled round it like a sunflower's seeds; the region's circle drawn behind
   const regions = cy.nodes('[kind = "region"]');
   const GOLDEN = Math.PI * (3 - Math.sqrt(5));
-  regions.forEach(r => {
-    const id = r.data('region');
-    const [cx, cy0] = r.data('at').map(v => v * SCALE);
-    const concepts = cy.nodes(`[kind = "concept"][region = "${id}"]`).sort((a, b) => b.data('n') - a.data('n'));
-    const ring = 24 + 9 * Math.sqrt(cy.nodes(`[kind = "thread"][region = "${id}"]`).length);
+  cy.nodes('[kind = "hemisphere"]').forEach(h => h.position({ x: h.data('pos')[0], y: h.data('pos')[1] }));
+  // first each ball round (0, 0): its biggest concept in the middle, the others in a ring, each concept's threads
+  // spiralled round it like a sunflower's seeds; then the balls at their places, pushed apart until none overlap (a
+  // ball keeps to its hemisphere); then the contents moved with their ball and the circle drawn behind
+  const balls = regions.map(r => {
+    const id = r.data('ball');
+    const concepts = cy.nodes(`[kind = "concept"][ball = "${id}"]`).sort((a, b) => b.data('n') - a.data('n'));
+    const ring = 24 + 9 * Math.sqrt(cy.nodes(`[kind = "thread"][ball = "${id}"]`).length);
+    const local = [];
     let reach = 30;
     concepts.forEach((c, k) => {
       const a = (2 * Math.PI * (k - 1)) / Math.max(1, concepts.length - 1);
-      const at = k === 0 ? { x: cx, y: cy0 } : { x: cx + Math.cos(a) * ring, y: cy0 + Math.sin(a) * ring };
-      c.position(at);
+      const at = k === 0 ? { x: 0, y: 0 } : { x: Math.cos(a) * ring, y: Math.sin(a) * ring };
+      local.push([c, at]);
       c.data('threads').forEach((tid, i) => {
         const rr = 9 * Math.sqrt(i + 1.5), aa = i * GOLDEN;
-        const p = { x: at.x + Math.cos(aa) * rr, y: at.y + Math.sin(aa) * rr };
-        cy.$id(tid).position(p);
-        reach = Math.max(reach, Math.hypot(p.x - cx, p.y - cy0) + 12);
+        const q = { x: at.x + Math.cos(aa) * rr, y: at.y + Math.sin(aa) * rr };
+        local.push([cy.$id(tid), q]);
+        reach = Math.max(reach, Math.hypot(q.x, q.y) + 12);
       });
-      reach = Math.max(reach, Math.hypot(at.x - cx, at.y - cy0) + 18);
+      reach = Math.max(reach, Math.hypot(at.x, at.y) + 18);
     });
-    r.position({ x: cx, y: cy0 });
-    r.style({ width: 2 * reach, height: 2 * reach });
+    const [x, y] = r.data('pos');
+    return { r, local, reach, x, y, side: r.data('side') };
   });
+  for (let pass = 0; pass < 200; pass++) {
+    let moved = false;
+    for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {
+      const A = balls[i], B = balls[j];
+      const dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || 1, need = A.reach + B.reach + 46;
+      if (d >= need) continue;
+      const push = (need - d) / 2, ux = dx / d, uy = dy / d;
+      A.x -= ux * push; A.y -= uy * push; B.x += ux * push; B.y += uy * push;
+      moved = true;
+    }
+    for (const B of balls) {
+      if (B.side === 'L') B.x = Math.min(B.x, -B.reach - 30);
+      if (B.side === 'R') B.x = Math.max(B.x, B.reach + 30);
+    }
+    if (!moved) break;
+  }
+  for (const B of balls) {
+    for (const [n, q] of B.local) n.position({ x: B.x + q.x, y: B.y + q.y });
+    B.r.position({ x: B.x, y: B.y });
+    B.r.style({ width: 2 * B.reach, height: 2 * B.reach });
+  }
   // issues and chats, when shown, between the balls of their threads
   cy.nodes('[kind = "issue"], [kind = "chat"]').forEach(n => {
     const ts = n.neighborhood('node[kind = "thread"]');
@@ -136,9 +199,10 @@ export function brainView(data, params, $) {
 
   const ideas = data.nodes.filter(n => n.kind === 'idea');
   const { colour } = conceptColours(ideas);
-  const legendRegions = regions.map(r => `<label data-region="${r.data('region')}" style="cursor:pointer"><i style="background:transparent;border:1px solid #9fb4ff"></i>${esc(r.data('label'))}</label>`).join('');
+  const legendRegions = regions.map(r => `<label data-region="${r.data('ball')}" style="cursor:pointer"><i style="background:transparent;border:1px solid #9fb4ff"></i>${esc(r.data('label'))}</label>`).join('');
   const q = (k, v) => { const s = new URLSearchParams(location.search); s.set('view', 'brain'); v ? s.set(k, '1') : s.delete(k); return `./graph.html?${s}`; };
   $('dg-legend').innerHTML = legendRegions
+    + `<p><a href="${q('split', !opts.split)}">${opts.split ? 'ONE BRAIN, FROM THE SIDE' : 'THE TWO HEMISPHERES, FROM ABOVE'}</a></p>`
     + `<p><a href="${q('issues', !opts.issues)}">${opts.issues ? 'HIDE' : 'SHOW'} THE ISSUES</a> · <a href="${q('chats', !opts.chats)}">${opts.chats ? 'HIDE' : 'SHOW'} THE CHATS</a></p>`;
   document.querySelectorAll('[data-region]').forEach(l => l.addEventListener('click', () => {
     const r = cy.$(`[id = "region:${l.dataset.region}"]`);
@@ -147,7 +211,7 @@ export function brainView(data, params, $) {
   }));
   function find() {
     const s = $('dg-find').value.trim().toLowerCase();
-    cy.batch(() => cy.nodes('[kind != "region"]').forEach(n => {
+    cy.batch(() => cy.nodes('[kind != "region"][kind != "hemisphere"]').forEach(n => {
       const d = n.data();
       n.toggleClass('hit', Boolean(s) && `${d.label} ${d.title ?? ''} ${(d.concepts ?? []).join(' ')}`.toLowerCase().includes(s));
     }));
@@ -162,7 +226,7 @@ export function brainView(data, params, $) {
   cy.on('tap', 'node', e => {
     const d = e.target.data();
     if (d.kind === 'region') {
-      const mine = k => cy.nodes(`[kind = "${k}"][region = "${d.region}"]`);
+      const mine = k => cy.nodes(`[kind = "${k}"][ball = "${d.ball}"]`);
       const cs = mine('concept').map(n => n.data('label'));
       const out = mine('thread').connectedEdges('[kind = "across"]').length;
       $('dg-node').innerHTML = `<h2>${esc(d.name)}</h2><p><span class="dg-tag" style="background:#b388ff">INTERPRETIVE</span> ${d.yeo ? `Yeo's ${esc(d.yeo)} network` : ''}</p>`
@@ -171,13 +235,14 @@ export function brainView(data, params, $) {
       return;
     }
     const nb = e.target.neighborhood('node');
-    $('dg-node').innerHTML = `<h2>${esc(d.label)}</h2><p><span class="dg-tag" style="background:${d.colour}">${d.kind === 'thread' ? FATE[d.fate] ?? d.fate : d.kind.toUpperCase()}</span> ${d.region ? esc(cy.$(`[id = "region:${d.region}"]`).data('name') ?? '') : ''}</p>`
+    if (d.kind === 'hemisphere') return;
+    $('dg-node').innerHTML = `<h2>${esc(d.label)}</h2><p><span class="dg-tag" style="background:${d.colour}">${d.kind === 'thread' ? FATE[d.fate] ?? d.fate : d.kind.toUpperCase()}</span> ${d.ball ? esc(cy.$(`[id = "region:${d.ball}"]`).data('name') ?? '') : ''}</p>`
       + (d.title ? `<p>${esc(d.title)}</p>` : '')
       + (d.kind === 'thread' ? `<p>the chat: <a href="./graph.html?chat=${d.chat}">${stampLabel(d.chat)}</a></p>` : '')
       + (d.concepts?.length ? `<p>concepts: ${esc(d.concepts.join(', '))}</p>` : '')
       + (d.kind === 'concept' ? `<p>${nb.filter(n => n.data('kind') === 'thread').length} threads</p>` : '');
   });
   cy.fit(cy.nodes(), 30);
-  window.devgraph = { cy, view: 'brain', get regions() { return Object.fromEntries(regions.map(r => [r.data('region'), cy.nodes(`[kind = "thread"][region = "${r.data('region')}"]`).length])); } };
+  window.devgraph = { cy, view: opts.split ? 'brain-split' : 'brain', get regions() { return Object.fromEntries(regions.map(r => [r.data('ball'), cy.nodes(`[kind = "thread"][ball = "${r.data('ball')}"]`).length])); } };
   return colour;
 }
