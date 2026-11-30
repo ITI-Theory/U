@@ -9028,6 +9028,11 @@ registry 1 of 1. Outside U, not yet: the org page and Dist's README.
       each with its six fields; the named edge files; P11's title. Caught: the chapter and figure T3.4 said the edges
       "specify" four types; the 58 edges name 31 operations and carry no type: the four are the chapter's sorting
       (corrected, 6d2eb62). 514 checks.
+- [ ] (30 Nov, the author: "make sure in issues") The values report after the night's build: 8 of 256 quantities
+      quoted differently (bld/sherlock/values.md). Dist's (3: the NotebookLM max set 31 or 30 PDFs, the programme's
+      papers 24 or 26, Vol I's pages 680 or 575) go with `make dist`; the scale levels 20 or 21 (six documents) with
+      ISS-130's one scale dial; the rest the author's: the instrument's section 6 or 8 (P1, the patient POV), The
+      Tensor's second threshold 0.74 or 0.71, two of P11's ranks (1e2 or 1e5, 1e6 or 1e7).
 
 ## ISS-140: Releases: an id in every artefact, a manifest, the models as a library, what's new — OPEN
 {{Tags area.release, area.sherlock}}
@@ -9939,6 +9944,26 @@ Findings, as the author meets them:
       a services VM.
       20260829_211312 neovim-keys: Neovim (barebone) under Arch in VirtualBox and on Windows; one key chord (PowerToys)
       to reach it.
+- [ ] (30 Nov evening; the author: "rather than do one huge import, lets do one, properly") From the neovim-rice chat
+      with Google's AI Mode (Me/chats/Inbox/20261130_182800_aimode_how_can_i_make_neovim_more_high_tech_looking_rice_it_up.md,
+      30 Nov 18:28-18:59). Two of its seven threads are already built (barebones-first, key-memory: usc-vim and
+      mini.clue); five queued here, to pick up the Arch way. Its plugin list (neo-tree, codewindow, aerial, bufferline,
+      noice, lualine, which-key, gitsigns, fzf-lua) is LazyVim-shaped: mini.nvim, already installed, has a module for
+      nearly every one (files, map, tabline, clue, diff, git, pick), so none needs a new plugin.
+- [ ] 20261130_182800 rice-in-browser: Neovim in the browser made to look high-tech: a Nerd Font served by the app,
+      the glass panel, true colour (COLORTERM) and a glowing cursor in MOTHER's /shell (xterm.js; Space Mono now).
+- [ ] 20261130_182800 stack: make from a key (Space m is Markdown's drawn/plain toggle now: another key), git's
+      changes in the margin (mini.diff), the PDF reloading in Chrome after make.
+- [ ] 20261130_182800 vscode-layout: a file tree on the left that stays, the file in miniature on the right to jump
+      in (mini.map), an outline beside (gO's list, or Space h), tabs along the top (mini.tabline).
+- [ ] 20261130_182800 stream-deck-cockpit: the two Stream Deck XLs as Neovim's glass cockpit ("XEmacs meets a Garmin
+      G1000"): the left a PFD that never changes (the everyday keys, grouped and coloured), the right an MFD whose
+      four keys down the right edge choose its page (build and git, Lean's logic, Lean's types and tactics, pandoc
+      Markdown); chosen by hand, not following Neovim's mode (the author's call). Each key sends a Space chord usc-vim
+      defines, so the keys and mini.clue's hints say the same. The same cockpit as the vessel's (ISS-145)?
+- [ ] 20261130_182800 prj-workspace: .prj as each workspace's tool-neutral setup, common to Neovim and VS Code (both
+      thin front ends over make); Neovim-only settings in a .nvim.lua (exrc, trusted once); direnv if prj should run
+      on cd. U and U.Dot have a .prj; HAL context built on prj is ISS-045's (parked).
 
 ## ISS-145: The Soma Machine as a vessel: start in the ship, see the zoom as in the film — OPEN
 {{Tags area.app}}
@@ -9982,6 +10007,19 @@ H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseT
 - [ ] For the author: HAL-UAT's conversation: export it and clear it, or a fresh notebook for H-AL's questions (the
       vessel's question is ready: Copilot's session, hal-vessel). The final scope check by H-AL waits on it too
       (thread 20261127_033130 hal-scope-check).
+- [ ] (30 Nov evening, Copilot; the author: "we need a long term solution here, given their limits and what i have")
+      What was found: the error is the conversation, not the sources. NotebookLM keeps one conversation per notebook
+      and it only grows; nothing of it is lost by clearing it: the 27 Nov Takeout saved it
+      (Me/chats/Inbox/20261008_190711_notebooklm_HAL_UAT.md, 601 KB) and every scripted question's answer is in
+      Me/notebooklm/hal-answers (uat/scripts/hal_uat.py). The sources have a second problem: NotebookLM reads at most
+      500,000 words of a source (every plan; 50 sources free, 300 on Pro), and chat volumes 1-4, 6 and 7 have 600,000
+      to 690,000 words each (built before the collator's 2.8 MB cap; vol 16, 2.6 MB, is 407,000): H-AL has not been
+      reading their ends. sources.yaml also lists volumes 9-14, not in Me/chats/tmp/collated now.
+      The plan: (1) a Takeout, then clear the conversation, and make clearing part of each UAT round (the record is
+      the Takeout and hal-answers, never the conversation); (2) re-collate the volumes under the cap (about 450,000
+      words each) and replace them; (3) one small source on top: the chat model itself (the chronicle and the
+      affidavits' threads), so H-AL starts from the index and reads the volumes for the words. Room: about 5 million
+      words of chats now, the free plan holds 25 million. The author's to do: (1) and the uploads; Copilot: (2) and (3).
 - [x] (30 Nov 01:4x, Copilot) Phase 1: the vessel. A procedural wireframe hull (a round sub, a bubble canopy, fins), its mesh density a dial
       (pencil-dense to sparse); three skins: WIRE, FIELD (the wires pulse, shocks run down them, the heartbeat and POKE
       in them) and SILVER; labelled interpretive (the vessel a field excitation, the programme's reading).
@@ -10009,6 +10047,11 @@ H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseT
       times) and the grid opens out, then dives in after it, and you are aboard at the floor; a larger floor grows the
       ship instead. `check:ship` 25 ok, a frame mid-shrink in bld/ship/shrink.png.)
 - [ ] Phase 5: START as a setting: the vessel (default) or THE WORLDS; tours and addresses unchanged.
+      (30 Nov evening, the author: "back then, it was a design drift ... 'my mind and body IS NOT a FS!!'. now i
+      realise the app layout fits very very well ... what was silly is now actually worth pursuing ... experimenting
+      still". Go-ahead to experiment. While experimenting, THE WORLDS stays the default so every check and address
+      opens as now; the vessel by setting or `?start=vessel`. The vessel's and the body map's look, the horn, the
+      buoys' pitches: judged in use, at UAT.)
 - [x] (30 Nov 03:4x, Copilot; the author: "we can't just be humanoid at all scales, we have to become it"; his choices:
       the forms as proposed, the marble and the glider over the landscape, the morph through the field) What the vessel
       becomes (vessel-forms.js; BECOME in the dock; SHRINK becomes the floor's body on the way): a dependent type,
