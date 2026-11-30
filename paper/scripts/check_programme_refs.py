@@ -32,6 +32,7 @@ STRICT = [
     "bld/books/ttheory-vol3.pdf",
 ]
 BARE = re.compile(r"\bP(1[0-9]|2[0-4]|[1-9])\b")
+LEAN_TAIL = re.compile(r"\.[A-Za-z_]")
 DIMENSION = re.compile(r"M4|L1|C3|×")
 
 failures: list[str] = []
@@ -78,6 +79,9 @@ def check_outputs() -> None:
         bare = []
         for line in text.splitlines():
             for m in BARE.finditer(line):
+                # a Lean name, not a reference: TTheory.P11, P2.Record (a line broken inside TTheory.P2.Record)
+                if line[max(0, m.start() - 1):m.start()] == "." or LEAN_TAIL.match(line, m.end()):
+                    continue
                 window = line[max(0, m.start() - 25): m.end() + 25]
                 if not DIMENSION.search(window):
                     bare.append(window.strip())

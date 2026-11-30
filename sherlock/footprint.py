@@ -43,7 +43,7 @@ import chats
 U = Path(__file__).resolve().parents[1]
 OUT = U / "bld" / "sherlock"
 TEXT = {".js", ".mjs", ".ts", ".py", ".lean", ".lua", ".html", ".css", ".md", ".tex", ".bib", ".sh", ".yaml", ".yml", ".mk", ""}
-SKIP = re.compile(r"^(ISSUES\.md|docs/agent/|CHANGELOG|bld/)|\.OBSOLETE|node_modules/|package-lock|(^|/)\.adm/|(^|/)\.git/|\.venv")
+SKIP = re.compile(r"^(ISSUES\.md|docs/agent/|CHANGELOG|bld/)|[.]OBSOLETE|node_modules/|package-lock|(^|/)\.adm/|(^|/)\.git/|\.venv")
 # the built repositories besides U, read from their working trees (a backtest moves U only)
 ALSO = [(U.parent / "U.Dot", "U.Dot/"), (chats.ME / "music", "Me/music/")]
 WEIGHT = {"queued": 1.0, "implemented": 0.6, "untriaged": 0.8}
