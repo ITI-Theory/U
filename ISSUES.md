@@ -6919,6 +6919,12 @@ between descriptions.
       app-features: built. Be the size (the film, registry/tours/film-be-the-size.yaml), ROOTED between floors
       (main.js), the towers of code (sherlock/towers.py, the Root Monster's tour), FLY ▸ on every floor; the
       symphony is ISS-124's.
+- [x] (30 Nov 23:50, author: "in aviation, you have EFB apps for tablets ... where are we, moving map, links to destination,
+      the route ... the pdfs ... that link to the maps ... like my books") THE CHART TABLE (chart.html): the moving
+      map for a tablet beside the big screen: the floors against the eras, the machine lit, a tour's route; the
+      floor's card, papers and books (DOIs, Dist/PAPERS.yaml, through the generator's new `shelf`), course chapters,
+      eras, routes and reading. A tap plans, GO sends the machine; the screens' channel, or the relay on a tablet.
+      `check:chart` (7 checks). Left: the unpublished books' PDFs from the local build (served by the bridge).
 
 ## ISS-122: The rooms: the Music Room and the Cinema (beside the Engine Room and the Gallery) — OPEN
 

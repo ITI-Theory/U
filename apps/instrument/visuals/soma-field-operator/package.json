@@ -28,7 +28,8 @@
     "cytoscape": "node scripts/cytoscape-desktop.mjs",
     "check:keys": "node scripts/keys-check.mjs",
     "publicity": "node scripts/publicity.mjs",
-    "check:sideways": "node scripts/sideways-check.mjs"
+    "check:sideways": "node scripts/sideways-check.mjs",
+    "check:chart": "node scripts/chart-check.mjs"
   },
   "dependencies": {
     "@codemirror/lang-markdown": "^6.5.2",

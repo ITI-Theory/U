@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>The chart table · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #e8eefc; font: 13px/1.35 'Space Mono', Consolas, monospace; overflow: hidden; touch-action: manipulation; }
+  button { font: inherit; cursor: pointer; }
+  #ct { display: grid; grid-template-rows: auto 1fr auto; height: 100%; }
+  #ct-bar { display: flex; gap: 10px; align-items: center; padding: 6px 10px; border-bottom: 1px solid rgba(94,231,255,.3); }
+  #ct-bar b { color: #5ee7ff; letter-spacing: .06em; }
+  #ct-here { color: #ffd166; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #ct-bar button { font-weight: 700; font-size: 11px; color: #070a16; background: #5ee7ff; border: 0; padding: 6px 12px; }
+  #ct-bar button.off { background: #1b2233; color: #9fb4ff; }
+  #ct-main { display: grid; grid-template-columns: 58fr 42fr; min-height: 0; }
+  #ct-chart { position: relative; min-height: 0; border-right: 1px solid rgba(94,231,255,.25); }
+  #ct-svg { width: 100%; height: 100%; display: block; }
+  #ct-svg text { font-family: 'Space Mono', Consolas, monospace; fill: #c9d6f5; }
+  #ct-svg .row { cursor: pointer; }
+  #ct-svg .row rect { fill: transparent; }
+  #ct-svg .row:hover rect { fill: rgba(94,231,255,.06); }
+  #ct-svg .row.here rect { fill: rgba(94,231,255,.12); }
+  #ct-svg .row.sel rect { fill: rgba(255,209,102,.14); }
+  #ct-svg .era { cursor: pointer; }
+  #ct-svg .ship { animation: pulse 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes pulse { 50% { opacity: .45; } }
+  #ct-docs { display: grid; grid-template-rows: auto 1fr auto; min-height: 0; }
+  #ct-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 8px; }
+  #ct-tabs button { padding: 12px 4px; background: #0b1020; color: #9fb4ff; border: 1px solid #22304f; border-radius: 8px; font-weight: 700; font-size: 12px; letter-spacing: .05em; }
+  #ct-tabs button.on { background: #5ee7ff; color: #05070e; border-color: #5ee7ff; }
+  #ct-body { overflow: auto; padding: 4px 14px 14px; min-height: 0; }
+  #ct-body h2 { font-size: 16px; color: #5ee7ff; margin: 8px 0 6px; }
+  #ct-body h3 { font-size: 12px; color: #9fb4ff; margin: 16px 0 6px; letter-spacing: .08em; text-transform: uppercase; }
+  #ct-body .note { color: rgba(232,238,252,.6); font-size: 12px; }
+  #ct-body dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; }
+  #ct-body dt { color: #9fb4ff; }
+  #ct-body dd { margin: 0; }
+  #ct-body .eq { font-size: 15px; color: #ffd166; padding: 8px 10px; background: #0b1020; border-radius: 6px; margin: 8px 0; }
+  .badge { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; color: #05070e; background: #56f0a2; margin-right: 4px; }
+  .badge.INTERPRETIVE, .badge.interpretive { background: #b388ff; }
+  .badge.OPEN, .badge.SPECULATIVE { background: #ff9f43; }
+  .item { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 10px 12px; background: #0b1020; color: #e8eefc; border: 1px solid #22304f; border-radius: 8px; text-decoration: none; }
+  .item small { display: block; color: rgba(232,238,252,.6); margin-top: 3px; }
+  .item.here { border-color: #5ee7ff; }
+  .item.sel { border-color: #ffd166; }
+  a.item .out { color: #5ee7ff; font-weight: 400; }
+  #ct-go { margin: 8px; padding: 16px; font-weight: 700; font-size: 15px; letter-spacing: .06em; color: #05070e; background: #ffd166; border: 0; border-radius: 10px; }
+  #ct-go[hidden] { display: none; }
+  #ct-status { padding: 4px 10px; font-size: 11px; color: rgba(232,238,252,.7); border-top: 1px solid rgba(94,231,255,.2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>
+</head>
+<body>
+<div id="ct">
+  <div id="ct-bar"><b>THE CHART TABLE</b><span id="ct-here">waiting for the Soma Machine</span><span style="flex:1"></span>
+    <button type="button" id="ct-follow">FOLLOWING</button><button type="button" id="ct-full">FULL SCREEN</button></div>
+  <div id="ct-main">
+    <div id="ct-chart"><svg id="ct-svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div id="ct-docs">
+      <div id="ct-tabs">
+        <button type="button" data-tab="here">HERE</button><button type="button" data-tab="papers">PAPERS</button>
+        <button type="button" data-tab="eras">ERAS</button><button type="button" data-tab="route">ROUTE</button>
+        <button type="button" data-tab="reading">READING</button>
+      </div>
+      <div id="ct-body"></div>
+      <button type="button" id="ct-go" hidden>GO ▸</button>
+    </div>
+  </div>
+  <div id="ct-status">The map follows the Soma Machine (any window in this browser; a tablet through the relay). Tap a floor or an era to look it up; GO sends the machine there.</div>
+</div>
+<script type="module" src="./chart.js"></script>
+</body>
+</html>

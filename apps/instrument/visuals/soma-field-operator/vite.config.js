@@ -30,6 +30,7 @@ export default defineConfig({
         aura: fileURLToPath(new URL("./aura.html", import.meta.url)),
         // two places, or one place at two times, like a DJ's two decks (ISS-121)
         sideways: fileURLToPath(new URL("./sideways.html", import.meta.url)),
+        chart: fileURLToPath(new URL("./chart.html", import.meta.url)),
       },
     },
   },

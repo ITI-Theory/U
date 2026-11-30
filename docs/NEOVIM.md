@@ -89,6 +89,15 @@ Neovim's own remote channel (usc-vim listens on `\\.\pipe\usc-vim`; the first on
 key lands in Neovim whichever window has the focus. Only the decks' own keys can be sent, from local pages only.
 Needs the bridge (`apps/instrument/mother`) and the decks (`python U.Dot/streamdeck/usc_vim_decks.py`).
 
+**Beside it (THE CHART TABLE).** `chart.html`, the navigator's table for a tablet beside the big screen (as a pilot's
+EFB): on the left the moving map, the 21 floors up the side against the 84 eras in order across (not to scale), the
+machine's place lit and a tour's route drawn on it; on the right the documents for the floor: its card (HERE), its
+papers and books with their DOIs from `Dist/PAPERS.yaml` and the course chapters (PAPERS), its eras, the routes (the
+tours) and the reading. A tap looks a floor or an era up without moving the machine (PLANNING); GO sends the machine
+there and the table follows it again. In the same browser it hears the machine on the screens' channel; on a tablet
+of its own, open it once with `?relay=URL&token=T` (the relay, `apps/instrument/mother/relay.py`). Checked by
+`npm run check:chart`.
+
 ## Windows
 
 | Key | Does |
