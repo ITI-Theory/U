@@ -9978,7 +9978,7 @@ H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseT
 
 - [ ] For the author: HAL-UAT's conversation: export it and clear it, or a fresh notebook for H-AL's questions (the
       vessel's question is ready: Copilot's session, hal-vessel).
-- [x] (30 Nov 02:xx, Copilot) Phase 1: the vessel. A procedural wireframe hull (a round sub, a bubble canopy, fins), its mesh density a dial
+- [x] (30 Nov 01:4x, Copilot) Phase 1: the vessel. A procedural wireframe hull (a round sub, a bubble canopy, fins), its mesh density a dial
       (pencil-dense to sparse); three skins: WIRE, FIELD (the wires pulse, shocks run down them, the heartbeat and POKE
       in them) and SILVER; labelled interpretive (the vessel a field excitation, the programme's reading).
       Built: THE VESSEL (ship.html, ship.js; VESSEL ▸ in the Engine Room): a body of revolution with a canopy dome,
