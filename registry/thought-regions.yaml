@@ -1,0 +1,68 @@
+# The thoughts' regions (the author, 30 Nov 2026: "these are my thoughts, right? and the ball looks like a brain ... so
+# why not split the thoughts into the correct brain region?"). Each chat concept placed in one region of the brain, for
+# the development graph's brain view (graph.html?view=brain): a thread goes where its first concept goes.
+#
+# INTERPRETIVE: a memory palace, not a claim about where the author's thoughts happen. The regions are sourced: Yeo et
+# al. 2011 (J Neurophysiol 106:1125), the cortex's seven resting-state networks, plus the hippocampus and the
+# cerebellum, which those seven do not cover. The placing of each concept is a best guess by function, for the author
+# to correct. Not left brain and right brain: whole-brain studies find no left- or right-brained people (Nielsen et
+# al. 2013, PLoS ONE 8:e71275); a split into hemispheres comes later, by what is lateralised (language mostly left,
+# spatial attention mostly right).
+#
+# region: name, what it does (in a line), the voyage's place for it (voyage-body.js PLACES, or none), and where its
+# ball sits on the brain seen from the side, facing left: x from the forehead (-) to the back of the head (+), y from
+# the crown (-) to the base (+), in the view's units.
+regions:
+  control:     {name: "CONTROL",          yeo: "frontoparietal",  does: "planning, rules, checking against them",          place: prefrontal,      at: [-330, -60]}
+  default:     {name: "DEFAULT",          yeo: "default",         does: "the self, imagining, the past and the future",     place: null,            at: [-140, -235]}
+  somatomotor: {name: "BODY AND SOUND",   yeo: "somatomotor",     does: "moving, touch and hearing (Yeo's includes the auditory cortex)", place: m1-r, at: [70, -265]}
+  attention:   {name: "ATTENTION",        yeo: "dorsal attention", does: "space, number, where to look",                    place: null,            at: [260, -185]}
+  visual:      {name: "VISUAL",           yeo: "visual",          does: "seeing",                                           place: occipital,       at: [420, -10]}
+  salience:    {name: "SALIENCE",         yeo: "ventral attention (salience)", does: "what matters now; noticing an error (the insula, the anterior cingulate)", place: insula-r, at: [-60, -20]}
+  limbic:      {name: "LIMBIC",           yeo: "limbic",          does: "feeling and value",                                place: amygdala-r,      at: [-260, 150]}
+  hippocampus: {name: "MEMORY",           yeo: null,              does: "remembering: the hippocampus",                     place: hippocampus-l,   at: [70, 125]}
+  cerebellum:  {name: "HABIT AND TIMING", yeo: null,              does: "skills done without thinking: the cerebellum",     place: cerebellum,      at: [340, 235]}
+
+# concept: region (Me/chats/affidavits/concepts.yaml's names). A concept not listed goes to NOT YET PLACED.
+concepts:
+  TTheory: default            # the theory itself: the big picture, imagined
+  TTheoryCore: default
+  Philosophy: default
+  Teaching: default           # others' minds
+  SomaMachine: visual
+  Televator: visual
+  VisualAudit: visual
+  Music: somatomotor          # hearing is in Yeo's somatomotor network
+  Hardware: somatomotor       # hands on the controllers
+  Cockpit: somatomotor
+  Physics: attention          # number and space
+  Einstein: attention
+  Equations: attention
+  USC: control
+  Sherlock: control
+  MTC: control
+  SheerLuck: control
+  LeanModelOfDocument: control
+  CombineModels: control
+  UscTags: control
+  Publishing: control
+  Engineering: control
+  ChatTriage: salience        # what matters, routed
+  PeerReview: salience        # the errors others find
+  Moriarty: salience          # looks for the one thing that fails
+  EinsteinBacktest: salience
+  EpistemicGrades: salience
+  UAT: salience
+  Clinical: limbic
+  Copyright: limbic           # value, ownership
+  ChatWorkflow: hippocampus
+  ChatModel: hippocampus
+  HAL: hippocampus            # the private AI that remembers
+  NotebookLM: hippocampus
+  History: hippocampus
+  OpenCyc: hippocampus        # knowledge stores
+  OpenCycInLean: hippocampus
+  NextKB: hippocampus
+  Neovim: cerebellum          # the chords, lost without daily use
+  VSCodePlugin: cerebellum
+  Lake: cerebellum

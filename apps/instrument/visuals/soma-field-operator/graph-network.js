@@ -12,7 +12,7 @@ import fcose from 'cytoscape-fcose';
 
 cytoscape.use(fcose);
 
-const FATE = { implemented: 'BUILT', queued: 'QUEUED', parked: 'PARKED', discarded: 'A DEAD END' };
+export const FATE = { implemented: 'BUILT', queued: 'QUEUED', parked: 'PARKED', discarded: 'A DEAD END' };
 const ISSUE = '#ff9f43', ARTEFACT = '#b388ff', CHAT = '#dfe6f5', OTHER = '#7f8fa6';
 
 // eighteen colours far apart (the hue wheel's neighbours look alike on black)
@@ -80,7 +80,7 @@ export function networkElements(data, chat = '') {
   return [...nodes.values(), ...edges];
 }
 
-function stampLabel(stamp) {
+export function stampLabel(stamp) {
   const m = /^(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})/.exec(stamp ?? '');
   if (!m) return stamp;
   const d = new Date(`${m[1]}-${m[2]}-${m[3]}T00:00:00Z`).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -142,7 +142,7 @@ export function networkView(data, params, $) {
   $('dg-find').addEventListener('input', () => { clearTimeout(find.t); find.t = setTimeout(find, 250); });
   find();
   $('dg-fit').onclick = () => cy.animate({ fit: { eles: cy.nodes(), padding: 30 } }, { duration: 400 });
-  $('dg-views').innerHTML = `<a href="./graph.html">THE TIMELINE</a> · <a href="./graph.html?view=network">ALL THE CHATS</a> · <a href="#" id="dg-save">SAVE FOR CYTOSCAPE</a>`;
+  $('dg-views').innerHTML = `<a href="./graph.html">THE TIMELINE</a> · <a href="./graph.html?view=network">ALL THE CHATS</a> · <a href="./graph.html?view=brain">THE BRAIN</a> · <a href="#" id="dg-save">SAVE FOR CYTOSCAPE</a>`;
   $('dg-save').onclick = ev => {
     ev.preventDefault();
     const blob = new Blob([JSON.stringify({ format_version: '1.0', generated_by: 'the Soma Machine, graph.html', data: { name: chat ? `chat ${chat}` : 'the chats' }, elements: cy.json().elements }, null, 1)], { type: 'application/json' });
@@ -167,4 +167,4 @@ export function networkView(data, params, $) {
   window.devgraph = { cy, view: chat ? 'chat' : 'network', get counts() { return { threads: cy.nodes('[kind = "thread"]').length, near: cy.nodes('[kind = "thread"][?far]').length, chats: cy.nodes('[kind = "chat"]').length, concepts: cy.nodes('[kind = "concept"]').length }; } };
 }
 
-function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+export function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }

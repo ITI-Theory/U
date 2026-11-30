@@ -8,6 +8,7 @@
 
 import cytoscape from 'cytoscape';
 import { networkView } from './graph-network.js';
+import { brainView } from './graph-brain.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -25,6 +26,11 @@ const COL = 260, ROW = 34, ROWS = 18, SUB = 130, BAND_H = ROWS * ROW * 1.6 + 260
 
 async function main() {
 const data = await (await fetch('./model/development.json')).json();
+if (params.get('view') === 'brain') {
+  $('dg-back').onclick = () => { location.href = './index.html'; };
+  brainView(data, params, $);
+  return;
+}
 if (params.get('view') === 'network' || params.get('chat')) {
   $('dg-back').onclick = () => { location.href = './index.html'; };
   networkView(data, params, $);

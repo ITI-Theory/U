@@ -25,6 +25,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import yaml
+
 import chats
 
 U = Path(__file__).resolve().parents[1]
@@ -156,8 +158,10 @@ def build(only: str = "") -> dict:
                 node(rid, kind="claim", label=fix["id"], title=fix["text"], fate="repaired")
                 edges.append({"from": nid, "to": rid, "kind": "repaired"})
     counts = Counter(n.get("fate") or n["kind"] for n in nodes.values())
+    # the brain view's memory palace (graph.html?view=brain): the regions and where each concept goes; interpretive
+    regions = yaml.safe_load((U / "registry" / "thought-regions.yaml").read_text(encoding="utf-8"))
     return {"generated_by": "python sherlock/usc.py devgraph", "only": only or "all", "counts": dict(counts),
-            "nodes": list(nodes.values()), "edges": edges}
+            "nodes": list(nodes.values()), "edges": edges, "regions": regions}
 
 
 def dot(g: dict) -> str:

@@ -67,6 +67,16 @@ ok(c.threads - c.near === mine && c.near > 0 && vessel === 1, `one chat: its ${m
 await net.evaluate(() => window.devgraph.cy.$('[id = "chat:20261130_182800"]').emit('tap'));
 ok((await net.textContent('#dg-node')).includes('stream-deck-cockpit'), 'the chat says its threads');
 await net.screenshot({ path: fileURLToPath(new URL('../../../../../bld/graph-chat.png', import.meta.url)) });
+// the brain (30 Nov): a ball per region, every thread in one, none unplaced while the table covers every concept
+await net.goto(`${base}/graph.html?view=brain`);
+await net.waitForFunction(() => window.devgraph?.view === 'brain', null, { timeout: 60000 });
+const regions = await net.evaluate(() => window.devgraph.regions);
+const inBalls = Object.values(regions).reduce((a, b) => a + b, 0);
+ok(Object.keys(regions).length >= 9 && inBalls === ideas.length && !regions.unplaced, `the brain: ${inBalls} threads in ${Object.keys(regions).length} regions (${Object.entries(regions).map(([k, n]) => `${k} ${n}`).join(', ')})`);
+ok((await net.textContent('#dg-about')).includes('INTERPRETIVE'), 'the brain is labelled interpretive');
+await net.evaluate(() => window.devgraph.cy.$('[id = "region:hippocampus"]').emit('tap'));
+ok((await net.innerHTML('#dg-node')).includes('to=hippocampus-l'), 'a region flies to its place in the voyage');
+await net.screenshot({ path: fileURLToPath(new URL('../../../../../bld/graph-brain.png', import.meta.url)) });
 ok(errors.length === 0, `no page errors in the network${errors.length ? ': ' + errors.join(' | ') : ''}`);
 
 const app = await browser.newPage({ viewport: { width: 1280, height: 800 } });
