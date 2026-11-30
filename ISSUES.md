@@ -10024,6 +10024,14 @@ Findings, as the author meets them:
       and Z; hotkeys as Windows virtual keys), 143 keys with their faces, and a contact sheet (decks.png). Each key a
       real usc-vim key (new: Space w, Space , and ., Space x, Esc). docs/NEOVIM.md. For the author: import them (UAT);
       the USM side of the cockpit (the Stream Decks as the Soma Machine's controls) is ISS-145's.)
+- [x] (30 Nov 22:54, the author: "i have 3 tablets, plus notebook plus main screen. why not have a view for a simple
+      button interface? ... a tablet becomes a 32 button ... or a panel inside neovim") THE KEYS: keys.html, the same
+      decks as 32 big keys on any screen; a tap goes to the bridge (POST /keys), which sends that deck's key into the
+      running usc-vim through Neovim's remote channel (usc-vim listens on \\.\pipe\usc-vim), so it lands whatever
+      has the focus; only the decks' keys, local pages only. The decks are one source: U.Dot/streamdeck writes the
+      Stream Deck profiles and decks.json (each key in Neovim's notation). Tried end to end on a Neovim (∀, →, the
+      theorem skeleton typed in); `check:keys`. Left: a panel inside Neovim (mini.clue covers most of it); the same
+      keys driving USM itself (POKE, LEVEL) through the screens' channel.
 - [x] 20261130_182800 prj-workspace: .prj as each workspace's tool-neutral setup, common to Neovim and VS Code (both
       thin front ends over make); Neovim-only settings in a .nvim.lua (exrc, trusted once); direnv if prj should run
       on cd. U and U.Dot have a .prj; HAL context built on prj is ISS-045's (parked).

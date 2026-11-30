@@ -787,6 +787,41 @@ def writers_act(cmd: str, pid: str, level: str = "", author: str = "") -> dict:
     return {"ok": r.returncode == 0, "said": (r.stdout or r.stderr).strip()[-400:]}
 
 
+# THE TABLET DECK (deck.html; the neovim-rice chat's glass cockpit on a tablet, ISS-144): the decks U.Dot/streamdeck
+# writes (decks.json: every key's face and what it sends, in Neovim's notation), and a key sent into the running
+# usc-vim through Neovim's own remote channel (it listens on a fixed pipe). Only a key on a deck can be sent.
+def keys_layout_path() -> Path:
+    return Path(local_config().get("deck_layout") or HERE.parents[2].parent / "U.Dot" / "streamdeck" / "build" / "decks.json")
+
+
+def keys_layout() -> dict:
+    path = keys_layout_path()
+    if not path.exists():
+        return {"ok": False, "error": f"no decks yet: run python U.Dot/streamdeck/usc_vim_decks.py ({path})"}
+    return {"ok": True, **json.loads(path.read_text(encoding="utf-8"))}
+
+
+def nvim_server() -> str:
+    return str(local_config().get("nvim_server") or (r"\\.\pipe\usc-vim" if os.name == "nt" else os.path.expandvars("$XDG_RUNTIME_DIR/usc-vim.sock")))
+
+
+def keys_send(deck_id: str, at: str) -> dict:
+    layout = keys_layout()
+    if not layout.get("ok"):
+        return layout
+    deck = next((d for d in layout["decks"] if d["id"] == deck_id), None)
+    key = next((k for k in (deck or {}).get("keys", []) if k["at"] == at), None)
+    if key is None:
+        return {"ok": False, "error": f"no key {at} on deck {deck_id}"}
+    nvim = shutil.which("nvim")
+    if not nvim:
+        return {"ok": False, "error": "nvim is not on the PATH"}
+    r = subprocess.run([nvim, "--server", nvim_server(), "--remote-send", key["send"]], capture_output=True, text=True, timeout=6)
+    if r.returncode:
+        return {"ok": False, "error": "usc-vim is not running, or not listening (start it with HAL usc)", "detail": (r.stderr or r.stdout).strip()[-200:]}
+    return {"ok": True, "sent": key["label"].replace("\n", " ")}
+
+
 class Handler(BaseHTTPRequestHandler):
     bridge: Bridge
 
@@ -891,6 +926,9 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(200, self.bridge.fuel())
             except Exception as error:
                 self._json(500, {"error": f"{type(error).__name__}: {error}"})
+            return
+        if self.path == "/keys/layout":
+            self._json(200, keys_layout())
             return
         if self.path == "/health":
             origin = self.headers.get("Origin", "")
@@ -1116,6 +1154,17 @@ class Handler(BaseHTTPRequestHandler):
                 length = int(self.headers.get("Content-Length", "0"))
                 data = json.loads(self.rfile.read(min(length, 2000)) or b"{}")
                 self._json(200, writers_act(str(data.get("cmd", "")), str(data.get("id", "")), str(data.get("level", "")), str(data.get("author", ""))))
+            except Exception as error:
+                self._json(500, {"error": f"{type(error).__name__}: {error}"})
+            return
+        if self.path == "/keys":
+            if not self._origin_ok():
+                self._json(403, {"error": "local origins only"})
+                return
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                data = json.loads(self.rfile.read(min(length, 500)) or b"{}")
+                self._json(200, keys_send(str(data.get("deck", "")), str(data.get("at", ""))))
             except Exception as error:
                 self._json(500, {"error": f"{type(error).__name__}: {error}"})
             return

@@ -83,6 +83,12 @@ click each `.streamDeckProfile` to import it, give the PFD to the left deck and 
 so use those in insert mode. Extra keys for the decks: `Space w` saves, `Space ,` and `Space .` the tab left and
 right, `Space x` closes the tab, `Esc` clears the search.
 
+**On a tablet (THE KEYS).** The same decks as 32 big keys in the Soma Machine: `keys.html?deck=pfd` (or `mfd`), on any
+screen, a tablet among them. A tap goes to the bridge, which sends that key into the running usc-vim through
+Neovim's own remote channel (usc-vim listens on `\\.\pipe\usc-vim`; the first one started gets the keys), so the
+key lands in Neovim whichever window has the focus. Only the decks' own keys can be sent, from local pages only.
+Needs the bridge (`apps/instrument/mother`) and the decks (`python U.Dot/streamdeck/usc_vim_decks.py`).
+
 ## Windows
 
 | Key | Does |

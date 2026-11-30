@@ -24,6 +24,8 @@ export default defineConfig({
         bodymap: fileURLToPath(new URL("./bodymap.html", import.meta.url)),
         // the chats' threads as points of light in the real brain (ISS-136)
         thoughts: fileURLToPath(new URL("./thoughts.html", import.meta.url)),
+        // the glass cockpit's keys on a tablet, sent to usc-vim through the bridge (ISS-144)
+        keys: fileURLToPath(new URL("./keys.html", import.meta.url)),
       },
     },
   },
