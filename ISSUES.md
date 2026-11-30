@@ -9936,3 +9936,53 @@ Findings, as the author meets them:
       a services VM.
       20260829_211312 neovim-keys: Neovim (barebone) under Arch in VirtualBox and on Windows; one key chord (PowerToys)
       to reach it.
+
+## ISS-145: The Soma Machine as a vessel: start in the ship, see the zoom as in the film — OPEN
+{{Tags area.app}}
+{{Fields date.created=2026-11-30, date.start=2026-11-30, date.end=, epic=ISS-132-big-bang}}
+
+**Author, 30 Nov 01:30:** "a full 3d model of the soma machine, and start there in the app ... you 'see' the zoom as in
+the film ... everything else in the app stays the same ... i'm 'just' changing the organization." Outside, a round sub
+you walk round, inside and out (Fantastic Voyage); the cockpit Elite Dangerous's in mood; the controls few and big, as in
+the 1960 *The Time Machine* (George Pal's film of Wells's novel). The vessel "a pure wire frame, not metal (for now) ...
+dense wire mesh (like pencil drawing) or less ... now imagine it's just an EMF, pulse a bit, electric shocks down the
+wires ... and now it's just a field ... it's now part of the USF." And a silver skin, for Hawkwind's *Silver Machine*.
+"A big change, not necessarily in lines of code, more the angle."
+
+Decided (author, 30 Nov, the form): the vessel is the start for everyone, THE WORLDS kept as a setting; the shape a
+homage to the *Proteus* (a generic round sub, not a copy of the film's design); three controls, the LEVEL lever (the 21
+floors), the DATE drums (the eras) and POKE, as a horn ("beep beep"); phase 1 tonight.
+
+What the chats already had (`usc.py recall`): 7 Oct (20261007_222230): *The Time Machine* plus *Fantastic Voyage* as a
+"Scale-Time Engine", each scale with its own frame rate (built since as the dual clock, dual-clock.js); 8 Oct
+(20261008_202500): SpaceEngine, Fantastic Voyage, The Time Machine and Doctor Who's time and place as windows; 20 Nov:
+Alfred Jarry's *How to Construct a Time Machine* (1899), sideways into subjective space. A change, not a continuation:
+9 Oct, "not a planetarium, but a mind and thought explorer; the cockpit stays only as the view out of the window". The
+horn is new (the chats' beep is MOTHER's, for the author's attention).
+
+Copilot's opinion of the horn: yes, as the poke made audible. The horn's sound is the poke's own response (field-audio.js
+already sounds POKE as a struck resonator whose pitch follows the level's length scale), two tones for "beep beep"; never
+a sudden loud onset (a short attack, a level cap), softer still in CLIENT mode (startle; the app's C-PTSD caution with
+clients); unlike MOTHER's beep, which calls the author.
+
+The academic side (checked 30 Nov): the shrink is perception, measured: owning a small body makes the world look larger,
+a large one smaller (van der Hoort, Guterstam and Ehrsson 2011, "Being Barbie", PLoS ONE 6(5) e20195): the vessel is the
+body owned, the lever its size. A body made of field has precedents in physics: Wheeler's geons (1955, Phys. Rev. 97,
+511: an electromagnetic disturbance held together by its own gravity, "a classical picture of the concept of body"),
+Kelvin's vortex atoms (1867), Skyrme's solitons (in the co-identification paper). Scale is hardest to grasp at the
+microscopic (Tretter, Jones and Minogue 2006, JRST 43, 1061: accuracy declines smoothly going up, breaks going down):
+where the shrink would teach most. A voyage into a cell from real microscopy in VR (Johnston et al. 2018, Traffic 19,
+105). The vessel as a field excitation is the programme's reading, interpretive; the perception is sourced.
+
+H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseTooLargeError); a new one deletes the old.
+
+- [ ] For the author: HAL-UAT's conversation: export it and clear it, or a fresh notebook for H-AL's questions (the
+      vessel's question is ready: Copilot's session, hal-vessel).
+- [ ] Phase 1: the vessel. A procedural wireframe hull (a round sub, a bubble canopy, fins), its mesh density a dial
+      (pencil-dense to sparse); three skins: WIRE, FIELD (the wires pulse, shocks run down them, the heartbeat and POKE
+      in them) and SILVER; labelled interpretive (the vessel a field excitation, the programme's reading).
+- [ ] Phase 2: the dock, the app's start: the vessel seen from outside, walk round it, ENTER.
+- [ ] Phase 3: the cockpit: static inside, the canopy onto the current level (the renderers as they are), the LEVEL
+      lever, the DATE drums, the POKE horn, the dual clock; the panels as the cockpit's screens.
+- [ ] Phase 4: the film's shrink: from outside, the lever down shrinks the ship into the world (the voyage's shrink).
+- [ ] Phase 5: START as a setting: the vessel (default) or THE WORLDS; tours and addresses unchanged.
