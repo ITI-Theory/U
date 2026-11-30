@@ -101,6 +101,16 @@ ok(lit, 'fluorescence: the scene rebuilt');
 ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
 await page.screenshot({ path: fileURLToPath(new URL('../../../../../bld/voyage-check.png', import.meta.url)) }).catch(() => {});
 
+// the homunculus: the body map's "the brain's map" at the strip shows Penfield's order, the part lit
+const hom = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+await hom.goto(`${base}/voyage.html?from=heart&to=s1-r&view=inside&bed=neuron&part=foot&map=left+ankle`);
+await hom.waitForSelector('#vy-homunculus:not([hidden])', { timeout: 30000 }).catch(() => {});
+const homText = await hom.textContent('#vy-homunculus').catch(() => '');
+const homLit = await hom.textContent('#vy-homunculus li.is-here').catch(() => '');
+ok(/PENFIELD/i.test(homText) && homLit === 'foot', `THE STRIP: Penfield's order, "${homLit}" lit`);
+await hom.screenshot({ path: fileURLToPath(new URL('../../../../../bld/voyage-homunculus.png', import.meta.url)) }).catch(() => {});
+await hom.close();
+
 // the way in: the elevator's human floor has the VOYAGE button
 const app = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 await app.addInitScript(() => sessionStorage.setItem('zusf-abstract-acknowledged', 'true'));

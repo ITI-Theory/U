@@ -130,6 +130,21 @@ export function voyageHref(spot) {
   return `./voyage.html?${q}`;
 }
 
+/** Penfield's order along the somatosensory strip, from the top (by the midline) down the side (Penfield and
+ *  Rasmussen 1950): the genitals and toes, foot, leg, hip, trunk, neck, head, shoulder, arm, elbow, forearm, wrist,
+ *  hand, the fingers and thumb, eye, nose, face, lips, teeth and gums, jaw, tongue, the throat, the abdomen's organs. */
+export const HOMUNCULUS = ['toes', 'foot', 'leg', 'hip', 'trunk', 'neck', 'head', 'shoulder', 'arm', 'elbow', 'forearm', 'wrist', 'hand',
+  'fingers', 'thumb', 'eye', 'nose', 'face', 'lips', 'teeth and gums', 'jaw', 'tongue', 'throat', 'the abdomen\'s organs'];
+/** Where a region sits in that order. */
+export function homunculusPart(regionId) {
+  const id = regionId.replace(/-(l|r)$/, '');
+  const table = { foot: 'foot', heel: 'foot', achilles: 'foot', ankle: 'foot', 'calf-back': 'leg', calf: 'leg', shin: 'leg', knee: 'leg', 'knee-back': 'leg',
+    hamstring: 'leg', thigh: 'leg', buttock: 'hip', hip: 'hip', 'back-up': 'trunk', lumbar: 'trunk', 'back-low': 'the abdomen\'s organs', kidney: 'the abdomen\'s organs',
+    belly: 'the abdomen\'s organs', heart: 'trunk', chest: 'trunk', blade: 'shoulder', shoulder: 'shoulder', arm: 'arm', elbow: 'elbow', hand: 'hand',
+    neck: 'neck', 'neck-back': 'neck', head: 'head', 'head-back': 'head' };
+  return table[id] ?? 'trunk';
+}
+
 /** Where on the somatosensory strip a region is mapped (Penfield's homunculus, sourced as its layout): the leg and the
  *  foot at the top and down the midline, then the trunk, the arm, the hand (large), the face low on the side; the
  *  organs' feelings are the insula's. */
@@ -150,6 +165,7 @@ export function brainHref(spot, where = 's1') {
   const to = where === 'insula' ? (left ? 'insula-r' : 'insula-l') : mid ? 's1-l' : left ? 's1-r' : 's1-l';
   const q = new URLSearchParams({ from: 'heart', to, view: 'inside', bed: 'neuron', buoy: spot.sensation, i: String(spot.intensity), spot: `${spot.id}-${where}`, back: 'bodymap',
     map: where === 'insula' ? `${r.name.toLowerCase()}: felt here, the body's state as a feeling` : `${r.name.toLowerCase()}: ${homunculusOf(r.id)}` });
+  if (where !== 'insula') q.set('part', homunculusPart(r.id));
   return `./voyage.html?${q}`;
 }
 

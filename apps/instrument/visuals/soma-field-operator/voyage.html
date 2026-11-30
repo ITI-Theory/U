@@ -23,6 +23,10 @@
   #vy-map circle { fill: #ffd166; }
   #vy-map .body { fill: none; stroke: rgba(94,231,255,.25); }
   #vy-glasses { position: fixed; inset: 0; pointer-events: none; }
+  #vy-homunculus { position: fixed; right: 150px; top: 76px; width: 250px; padding: 8px 10px; background: rgba(5,7,14,.8); border: 1px solid rgba(179,136,255,.6); color: #e8eefc; font-size: 11px; }
+  #vy-homunculus ol { margin: 4px 0 0; padding-left: 22px; columns: 2; column-gap: 26px; }
+  #vy-homunculus li { color: rgba(232,238,252,.55); }
+  #vy-homunculus li.is-here { color: #070a16; background: #b388ff; font-weight: 700; }
   .vy-g-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
   .vy-g-lines line { stroke: rgba(255,255,255,.7); stroke-width: 1; }
   .vy-g-lines circle { fill: #fff; }
@@ -34,6 +38,7 @@
 <canvas id="vy-view"></canvas>
 <svg id="vy-hud" xmlns="http://www.w3.org/2000/svg"></svg>
 <div id="vy-glasses" hidden></div>
+<div id="vy-homunculus" hidden></div>
 <svg id="vy-map" viewBox="0 0 120 290" xmlns="http://www.w3.org/2000/svg">
   <ellipse class="body" cx="60" cy="19" rx="14" ry="17" />
   <rect class="body" x="38" y="38" width="44" height="100" rx="18" />

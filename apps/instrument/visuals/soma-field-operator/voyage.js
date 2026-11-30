@@ -10,7 +10,7 @@
 
 import * as THREE from 'three';
 import { PLACES, SCALES, TOTALS, VESSELS, flightPlan, legs, treeTotals, generations } from './voyage-body.js';
-import { SENSATIONS, sensationOf, pingHz } from './bodymap-data.js';
+import { SENSATIONS, sensationOf, pingHz, HOMUNCULUS } from './bodymap-data.js';
 import { midiOutSetting, buoyMessage, BUOY_CHANNEL } from './midi-out.js';
 
 const $ = id => document.getElementById(id);
@@ -875,6 +875,12 @@ if (BUOY) {
   $('vy-buoy-what').textContent = `${sensationOf(BUOY.sensation).label.toLowerCase()}, ${['none', 'mild', 'moderate', 'severe'][BUOY.intensity]}: inside, ${BED_PARAM || 'the bed'}${params.get('map') ? `; in the brain, ${params.get('map')}` : ''}`;
   $('vy-launch').onclick = launchBuoy;
   openMidi();
+}
+// the homunculus (ISS-146): at the somatosensory strip, Penfield's order down it, the place mapped lit
+if (HOMUNCULUS.includes(params.get('part') ?? '') && /^s1-/.test(params.get('to') ?? '')) {
+  const box = $('vy-homunculus');
+  box.hidden = false;
+  box.innerHTML = `<b>THE STRIP, TOP TO SIDE</b> (Penfield)<ol>${HOMUNCULUS.map(p => `<li${p === params.get('part') ? ' class="is-here"' : ''}>${p}</li>`).join('')}</ol>`;
 }
 // for the checks and the tour language: the state, and a way to fly
 window.voyage = { get state() { return { plan: [...state.plan], u: state.u, sigma: state.sigma, view: state.view, bed: bedOf(), manual: state.manual, buoys: buoys.map(b => ({ sensation: b.sensation, bed: b.bed, pings: b.last + 1 })), markers: [...marker.passed], midiNotes, anatomy: anatomy.loaded }; },

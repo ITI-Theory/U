@@ -10121,3 +10121,9 @@ Nothing diagnoses anything; a person's own map is kept in their browser only.
       the voyage's outside view the real skin, skeleton and organs round its arteries. Credited where shown and in
       CREDITS.md. The voyage's places checked against the real centres: the heart matched; the somatosensory strip,
       the brain's places and the kidneys moved to where BodyParts3D has them (the strip had been above the head).
+- [x] (30 Nov 04:23, Copilot; the "homunculus drawn on the strip" left above) THE STRIP, TOP TO SIDE: arriving at the
+      somatosensory cortex from the body map's THE BRAIN'S MAP ▸, the voyage lists Penfield's order down the strip
+      (Penfield and Rasmussen 1950: toes and foot by the midline, the hand halfway, the face, tongue and throat low, the
+      abdomen's organs last) with the body-map place's part lit (bodymap-data.js HOMUNCULUS, homunculusPart; the
+      address's part=). A list, not the drawn figure: the drawing is the author's call (its proportions are the point of
+      it). check:voyage (THE STRIP), check:bodymap PASS.
