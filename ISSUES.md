@@ -9961,6 +9961,9 @@ Findings, as the author meets them:
       four keys down the right edge choose its page (build and git, Lean's logic, Lean's types and tactics, pandoc
       Markdown); chosen by hand, not following Neovim's mode (the author's call). Each key sends a Space chord usc-vim
       defines, so the keys and mini.clue's hints say the same. The same cockpit as the vessel's (ISS-145)?
+      (30 Nov 20:3x, the author at the UAT: "the garmin analogy is worth keeping as, imho, it one of the biggest
+      'links' to FS i have ... the elgato streamdecks ... the trigger between the two, as i was talking about adding
+      streamdeck to usm". So the cockpit is USM's too: the Stream Decks as the Soma Machine's control surface.)
 - [ ] 20261130_182800 prj-workspace: .prj as each workspace's tool-neutral setup, common to Neovim and VS Code (both
       thin front ends over make); Neovim-only settings in a .nvim.lua (exrc, trusted once); direnv if prj should run
       on cd. U and U.Dot have a .prj; HAL context built on prj is ISS-045's (parked).

@@ -48,6 +48,27 @@ ok((await page.textContent('#dg-node')).includes('body-voyage') && (await page.t
 await page.screenshot({ path: fileURLToPath(new URL('../../../../../bld/graph-check.png', import.meta.url)) });
 ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
 
+// the network (30 Nov, the author's UAT): every public thread round its chat and its concepts
+const net = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
+net.on('pageerror', e => errors.push(String(e)));
+await net.goto(`${base}/graph.html?view=network`);
+await net.waitForFunction(() => window.devgraph?.view === 'network', null, { timeout: 60000 });
+let c = await net.evaluate(() => window.devgraph.counts);
+const chats = new Set(ideas.map(n => n.chat));
+ok(c.threads === ideas.length && c.chats === chats.size && c.concepts > 10, `the network: ${c.threads} threads, ${c.chats} chats, ${c.concepts} concepts`);
+await net.screenshot({ path: fileURLToPath(new URL('../../../../../bld/graph-network.png', import.meta.url)) });
+// one chat: the neovim-rice chat, the first imported one at a time; its Cockpit line reaches the vessel's thread
+await net.goto(`${base}/graph.html?chat=20261130_182800`);
+await net.waitForFunction(() => window.devgraph?.view === 'chat', null, { timeout: 60000 });
+c = await net.evaluate(() => window.devgraph.counts);
+const mine = ideas.filter(n => n.chat === '20261130_182800').length;
+const vessel = await net.evaluate(() => window.devgraph.cy.$('[id = "t:20261127_033130:soma-vessel"]').connectedEdges().connectedNodes('[id = "concept:Cockpit"]').length);
+ok(c.threads - c.near === mine && c.near > 0 && vessel === 1, `one chat: its ${mine} threads, ${c.near} near it, the Cockpit line to the vessel`);
+await net.evaluate(() => window.devgraph.cy.$('[id = "chat:20261130_182800"]').emit('tap'));
+ok((await net.textContent('#dg-node')).includes('stream-deck-cockpit'), 'the chat says its threads');
+await net.screenshot({ path: fileURLToPath(new URL('../../../../../bld/graph-chat.png', import.meta.url)) });
+ok(errors.length === 0, `no page errors in the network${errors.length ? ': ' + errors.join(' | ') : ''}`);
+
 const app = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 await app.addInitScript(() => sessionStorage.setItem('zusf-abstract-acknowledged', 'true'));
 await app.goto(`${base}/index.html?screen=engine&tile=engine`, { waitUntil: 'domcontentloaded', timeout: 120000 });

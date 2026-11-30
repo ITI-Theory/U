@@ -4,9 +4,10 @@
 // end), joined to the issue or the artefact it went to; the papers' refuted claims and their repairs. The data is
 // sherlock/devgraph.py's (make -C sherlock devgraph -> public/model/development.json); the layout ours (months
 // across, the products in bands), the drawing Cytoscape.js's. A record of the work, not a claim about the theory.
-// URL: ?product=USM&fate=queued&find=voyage
+// URL: ?product=USM&fate=queued&find=voyage; the network: ?view=network, one chat: ?chat=20261130_182800
 
 import cytoscape from 'cytoscape';
+import { networkView } from './graph-network.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -24,6 +25,11 @@ const COL = 260, ROW = 34, ROWS = 18, SUB = 130, BAND_H = ROWS * ROW * 1.6 + 260
 
 async function main() {
 const data = await (await fetch('./model/development.json')).json();
+if (params.get('view') === 'network' || params.get('chat')) {
+  $('dg-back').onclick = () => { location.href = './index.html'; };
+  networkView(data, params, $);
+  return;
+}
 const months = [...new Set(data.nodes.filter(n => n.kind === 'idea').map(n => n.month))].sort();
 const monthName = m => new Date(`${m.slice(0, 4)}-${m.slice(4)}-01T00:00:00Z`).toLocaleString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 

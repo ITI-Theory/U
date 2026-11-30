@@ -32,6 +32,7 @@ Check the current licence before each release.
 | The body's real shapes: the skin, the skeleton, the organs, the brain's parts, the great arteries (public/anatomy/body.glb; the body map's 3D body, the voyage's outside view; ISS-146) | BodyParts3D 4.0 (PART-OF tree, polygon reduction 99%), modified: organs selected and merged, metres, simplified (`make anatomy`, lib/anatomy/bp3d.py) | The Database Center for Life Science (DBCLS) | CC BY 4.0 | "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International"; https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html (updated 2025-02-27, checked 30 Nov 2026); downloaded 30 Nov 2026 from the DBCLS archive only |
 | Code: 3D rendering | three.js | three.js authors | MIT | https://threejs.org (package.json) |
 | Code: the development graph (graph.html) | Cytoscape.js | The Cytoscape Consortium | MIT | https://js.cytoscape.org (package.json) |
+| Code: the chats as a network (graph.html?view=network) | cytoscape-fcose | iVis-at-Bilkent | MIT | https://github.com/iVis-at-Bilkent/cytoscape.js-fcose (package.json) |
 | Code: terminal | xterm.js | The xterm.js authors | MIT | https://xtermjs.org (package.json) |
 | Code: text editor (SCRIBE) | CodeMirror 6 (codemirror, @codemirror/*, @lezer/*) | Marijn Haverbeke and contributors | MIT | https://codemirror.net (package.json) |
 | Code: Vim keys in the editor | codemirror-vim (@replit/codemirror-vim) | Replit and contributors | MIT | https://github.com/replit/codemirror-vim (package.json) |

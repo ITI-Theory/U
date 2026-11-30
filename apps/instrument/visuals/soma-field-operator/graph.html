@@ -18,13 +18,16 @@
   .dg-label { display: inline-block; padding: 1px 6px; color: #070a16; background: #5ee7ff; font-weight: 700; }
   .dg-tag { display: inline-block; padding: 0 5px; color: #070a16; font-weight: 700; }
   #dg-node { border-top: 1px solid rgba(94,231,255,.25); margin-top: 8px; }
+  #dg-views a, #dg-node a { color: #5ee7ff; }
+  body.dg-network { background: #000; }
 </style>
 </head>
 <body>
 <div id="dg-view"></div>
 <section class="dg-panel">
-  <h1>THE DEVELOPMENT GRAPH</h1>
-  <p><span class="dg-label">A RECORD</span> Every thread of the chats, placed by the month it was first said, coloured by what became of it, joined to where it went; the dead ends kept. The work's history, not a claim of the theory.</p>
+  <h1 id="dg-title">THE DEVELOPMENT GRAPH</h1>
+  <p id="dg-about"><span class="dg-label">A RECORD</span> Every thread of the chats, placed by the month it was first said, coloured by what became of it, joined to where it went; the dead ends kept. The work's history, not a claim of the theory.</p>
+  <p id="dg-views"><a href="./graph.html?view=network">THE CHATS AS A NETWORK ▸</a></p>
   <p id="dg-totals"></p>
   <select id="dg-product"><option value="">ALL THREE: USF, USM, USC</option></select>
   <input id="dg-find" type="search" placeholder="find: a word, a thread, a concept" />

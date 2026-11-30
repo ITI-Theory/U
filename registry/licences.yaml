@@ -82,6 +82,7 @@ credits:
     names:
       three: three.js
       cytoscape: Cytoscape.js
+      cytoscape-fcose: cytoscape-fcose
       "@xterm/": xterm.js
       codemirror: CodeMirror
       "@codemirror/": CodeMirror
