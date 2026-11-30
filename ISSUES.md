@@ -7647,9 +7647,12 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       (sherlock/Tag/Basic.lean), the Televator goes sideways (televator.js), and the threads are drawn as a graph
       (sherlock/devgraph.py, bld/sherlock/development-*.svg, 30 Nov); left: the branch stack and the graph of
       thoughts in USM (a Cytoscape.js screen reading development.json).
-- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261120_172621
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261120_172621
       sherlock-glasses: not built. Sherlock's glasses display (His Last Vow): words appearing beside what is looked
-      at (the voyage's HUD, voyage.html, is the spacecraft half).
+      at (the voyage's HUD, voyage.html, is the spacecraft half). (30 Nov 04:3x: built once the real body was in,
+      SHERLOCK'S GLASSES in the voyage's outside view: sixteen organs of BodyParts3D named where they are, each with
+      its height in the body and its size measured from the model, in two columns that never overlap; on by default,
+      a checkbox to hide them. `check:voyage`.)
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261121_220226
       rhythm-per-scale and flying-abstract: built. The dual clock with each level's own waveform and a live trace
       (dual-clock.js); the abstract flight over the field's mountains (explorer3d.js, FLY ▸, flight3d.js).

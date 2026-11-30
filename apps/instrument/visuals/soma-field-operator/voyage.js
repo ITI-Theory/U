@@ -92,14 +92,57 @@ for (const [g, pos, s] of [
 }
 // the real body round the tree (BodyParts3D: the skin a shell, the skeleton, the organs, the brain; anatomy3d.js);
 // the capsules stay if it cannot load
-const anatomy = { loaded: false };
+const anatomy = { loaded: false, parts: {} };
 import('./anatomy3d.js').then(async ({ loadAnatomy, ANATOMY_CREDIT }) => {
-  const { root } = await loadAnatomy();
+  const { root, parts } = await loadAnatomy();
   outside.add(root);
   for (const m of bodyCapsules) m.visible = false;
   anatomy.loaded = true;
+  anatomy.parts = parts;
   if ($('vy-anatomy')) $('vy-anatomy').textContent = ANATOMY_CREDIT;
 }).catch(() => { /* the capsules */ });
+
+// SHERLOCK'S GLASSES (the chats' sherlock-glasses, 20 Nov: "the glasses display in Sherlock"): words beside what is
+// looked at. In the outside view each organ BodyParts3D gives is named where it is, with its height in the body and
+// its size, measured from the model (sourced as anatomy; the look interpretive).
+const GLASSES = ['heart', 'left lung', 'right lung', 'liver', 'stomach', 'small intestine', 'large intestine', 'left kidney', 'right kidney',
+  'urinary bladder', 'brain', 'cerebellum', 'left postcentral gyrus', 'aorta', 'left femur', 'right tibia'];
+const glassesBox = new THREE.Box3(), glassesV = new THREE.Vector3(), glassesSize = new THREE.Vector3();
+function drawGlasses() {
+  const layer = $('vy-glasses');
+  if (!layer) return;
+  const on = $('vy-glasses-on')?.checked && state.view === 'outside' && !bedOf() && anatomy.loaded;
+  layer.hidden = !on;
+  if (!on) return;
+  const found = [];
+  for (const name of GLASSES) {
+    const m = anatomy.parts[name];
+    if (!m) continue;
+    m.updateWorldMatrix(true, false);
+    glassesBox.setFromObject(m);
+    glassesBox.getCenter(glassesV);
+    glassesBox.getSize(glassesSize);
+    const height = glassesV.y, size = Math.max(glassesSize.x, glassesSize.y, glassesSize.z);
+    const p = glassesV.clone().project(camera);
+    if (p.z > 1 || Math.abs(p.x) > 0.95 || Math.abs(p.y) > 0.95) continue;
+    found.push({ name, height, size, x: (p.x + 1) / 2 * innerWidth, y: (1 - p.y) / 2 * innerHeight, side: p.x < 0 ? -1 : 1 });
+  }
+  // the words stacked down each side, never on each other: a column per side, in the organs' order top to bottom
+  const lines = [], tags = [];
+  for (const side of [-1, 1]) {
+    const col = found.filter(f => f.side === side).sort((a, b) => a.y - b.y);
+    const cx = side < 0 ? Math.min(...col.map(f => f.x), innerWidth) - 90 : Math.max(...col.map(f => f.x), 0) + 90;
+    let last = -Infinity;
+    for (const f of col) {
+      const ty = Math.max(f.y - 14, last + 34);
+      last = ty;
+      lines.push(`<line x1="${f.x}" y1="${f.y}" x2="${cx}" y2="${ty + 8}"/><circle cx="${f.x}" cy="${f.y}" r="2.5"/>`);
+      tags.push(`<div class="vy-g-tag" style="left:${side < 0 ? cx - 194 : cx + 4}px;top:${ty - 4}px;text-align:${side < 0 ? 'right' : 'left'}"><b>${f.name}</b><br>${(f.height * 100).toFixed(0)} cm up · ${(f.size * 100).toFixed(1)} cm</div>`);
+    }
+  }
+  layer.innerHTML = `<svg class="vy-g-lines" viewBox="0 0 ${innerWidth} ${innerHeight}">${lines.join('')}</svg>${tags.join('')}`;
+  layer.dataset.count = String(tags.length);
+}
 const vesselMeshes = [];
 for (const [a, b, d] of VESSELS) {
   const pulmonary = a === 'pulmonary-trunk' || b === 'pulmonary-trunk';
@@ -807,6 +850,7 @@ function frame() {
   stepSignal(t, dt);
   for (const b of buoys) b.group.visible = bedOf() === b.bed;
   if ((hudTick += dt) > 0.1) { hudTick = 0; hud(); }
+  drawGlasses();
   requestAnimationFrame(frame);
 }
 

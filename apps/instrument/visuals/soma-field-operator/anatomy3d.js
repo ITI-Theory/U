@@ -33,13 +33,16 @@ export function loadAnatomy(url = './anatomy/body.glb') {
     const parts = {};
     gltf.scene.traverse(o => {
       if (!o.isMesh) return;
+      // three's loader writes a node's spaces as underscores ("left_lung"): the parts go by their real names
+      const name = o.name.replace(/_/g, ' ');
       o.geometry.computeVertexNormals();
       const group = o.userData.group ?? o.parent?.userData.group ?? 'organ';
       const look = GROUP_LOOK[group] ?? GROUP_LOOK.organ;
-      o.material = new THREE.MeshStandardMaterial({ color: ORGAN_COLOUR[o.name] ?? look.color, transparent: true, opacity: look.opacity,
+      o.material = new THREE.MeshStandardMaterial({ color: ORGAN_COLOUR[name] ?? look.color, transparent: true, opacity: look.opacity,
         roughness: 0.6, depthWrite: group !== 'body', side: group === 'body' ? THREE.FrontSide : THREE.DoubleSide });
       o.userData.group = group;
-      parts[o.name] = o;
+      o.userData.name = name;
+      parts[name] = o;
     });
     return { root: gltf.scene, parts };
   })();
