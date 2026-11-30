@@ -10013,13 +10013,26 @@ H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseT
       (Me/chats/Inbox/20261008_190711_notebooklm_HAL_UAT.md, 601 KB) and every scripted question's answer is in
       Me/notebooklm/hal-answers (uat/scripts/hal_uat.py). The sources have a second problem: NotebookLM reads at most
       500,000 words of a source (every plan; 50 sources free, 300 on Pro), and chat volumes 1-4, 6 and 7 have 600,000
-      to 690,000 words each (built before the collator's 2.8 MB cap; vol 16, 2.6 MB, is 407,000): H-AL has not been
-      reading their ends. sources.yaml also lists volumes 9-14, not in Me/chats/tmp/collated now.
-      The plan: (1) a Takeout, then clear the conversation, and make clearing part of each UAT round (the record is
-      the Takeout and hal-answers, never the conversation); (2) re-collate the volumes under the cap (about 450,000
-      words each) and replace them; (3) one small source on top: the chat model itself (the chronicle and the
-      affidavits' threads), so H-AL starts from the index and reads the volumes for the words. Room: about 5 million
-      words of chats now, the free plan holds 25 million. The author's to do: (1) and the uploads; Copilot: (2) and (3).
+      to 690,000 words each (built before the collator's 2.8 MB cap).
+      Corrected the same evening (Copilot had not read Me/notebooklm's sources.yaml files first; ISS-147): this was
+      found on 16 Oct. There are two notebooks called HAL-UAT. The author's own (89103332, the johnsonusm.com login,
+      profile cold; Me/notebooklm/HAL-UAT-MUSIC) took Phase Dot's condensed volumes for the early chats instead, and
+      volumes 8-17 (all under the cap, in HAL-UAT/upload): it reads everything. The old one (3876cc4e;
+      Me/notebooklm/HAL-UAT) is the one `ask.py hal`, `hal_uat.py` and the app's H-AL ask (mother.local.json's
+      hal_notebook_id), and its sources.yaml lists volumes 1-7 whole; whether NotebookLM refused them or cut them
+      short is not known: the notebooklm login has expired (`notebooklm login`), so its source list could not be read.
+      The plan: (0) one H-AL: point the scripts and the app at the author's notebook (89103332, profile cold), or bring
+      the old one into line, the author's choice; (1) a Takeout, then clear the conversation, and make clearing part
+      of each UAT round (the record is the Takeout and hal-answers, never the conversation); (2) the collator caps
+      words as well as bytes and splits a chat bigger than a volume, so no volume can be refused again; (3) one small
+      source on top: the chat model itself (every thread: when, which chat, what, its fate), so H-AL starts from the
+      index and reads the volumes for the words. Room: about 5 million words of chats now, the free plan holds 25
+      million. The author's: (0), (1), the login and the uploads; Copilot's: (2) and (3).
+      (30 Nov 20:4x, Copilot: (2) and (3) done. `make -C Me/chats collate` caps 450,000 words a volume and cuts a chat
+      bigger than that at its headings (the 458,000-word June chat in two): tried on every chat, 18 volumes, the
+      largest 449,000 words; the volumes in tmp/collated not rebuilt, the uploaded ones being the author's.
+      `make -C Me/chats index`: tmp/collated/chats-index.md, 361 chats and 502 threads in 18,574 words. The
+      author's notebook is full (50 of 50): the index replaces or joins one source there, the author's call.)
 - [x] (30 Nov 01:4x, Copilot) Phase 1: the vessel. A procedural wireframe hull (a round sub, a bubble canopy, fins), its mesh density a dial
       (pencil-dense to sparse); three skins: WIRE, FIELD (the wires pulse, shocks run down them, the heartbeat and POKE
       in them) and SILVER; labelled interpretive (the vessel a field excitation, the programme's reading).
@@ -10204,6 +10217,9 @@ What was found (30 Nov 20:07, Copilot, on itself):
    not have helped: `HAL copilot start` gives CURRENT.md's first 40 lines and the chat file's last 60 lines, which
    are the assistant's progress notes (ten of them, the author's prompts not among them).
 4. Nothing of USC's state is in the start: the gaps, triage, the ledger, what needs the author.
+5. The same evening, a second time: HAL-UAT's volumes over NotebookLM's cap were reported as news; Me/notebooklm's
+   HAL-UAT-MUSIC/sources.yaml had recorded and solved it on 16 Oct. The facts were on disk, one folder away from the
+   ones read. Every folder's own notes are the first thing to read about it; the start could say which exist.
 
 - [ ] USC in `HAL copilot start` (the author's "add usc to AI start"): a section from `usc.py`: the gaps line, triage's
       counts, the ledger, the author view's top items; one screen.
