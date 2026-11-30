@@ -10131,3 +10131,9 @@ Nothing diagnoses anything; a person's own map is kept in their browser only.
       not skin): adipocytes about 100 µm across, each one droplet with the nucleus pressed flat to its edge, packed like
       foam, a capillary beside them, a sheet of collagen (the septa that make the heel's chambers). check:voyage
       (σ 6 in the heel), check:bodymap PASS. Left: the lobes' other areas; the drawn homunculus.
+- [x] (30 Nov 04:33, Copilot; "the lobes' other areas" left above) More of the brain as places, each by its artery
+      (voyage-body.js): the motor cortex both sides (BodyParts3D's precentral gyri, in front of the body's map; each
+      moves the other side's body) and the hippocampi (BodyParts3D's centres); estimated by their neighbours, not in
+      the model: the amygdalae (the limbic alarm), the thalamus (the relay), the hypothalamus (the body's settings),
+      the auditory cortex both sides. 33 places in all, every one reachable (check:voyage). Left: the drawn
+      homunculus (the author's call); the body map does not yet offer these (only THE BRAIN'S MAP and WHERE IT IS FELT).

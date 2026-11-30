@@ -61,6 +61,20 @@ export const PLACES = {
   basilar: { name: 'BASILAR ARTERY', p: [0.0, 1.59, -0.02] },
   brainstem: { name: 'BRAINSTEM', p: [0.001, 1.584, -0.038], kind: 'organ', bed: 'whitematter' },
   cerebellum: { name: 'CEREBELLUM', p: [0.001, 1.592, -0.071], kind: 'organ', bed: 'neuron' },
+  // more of the brain (ISS-146, 30 Nov). BodyParts3D's centres: the motor cortex (the precentral gyri, just in front
+  // of the body's map, each side moving the other side's body) and the hippocampi. Placed by their neighbours (not in
+  // the model; estimates): the amygdalae just in front of the hippocampi, the thalamus over the brainstem under the
+  // corpus callosum, the hypothalamus below it by the circle of Willis, the auditory cortex on the temporal lobe's top.
+  'm1-l': { name: "LEFT MOTOR CORTEX · MOVES THE RIGHT BODY", p: [0.033, 1.672, -0.040], kind: 'organ', bed: 'neuron' },
+  'm1-r': { name: "RIGHT MOTOR CORTEX · MOVES THE LEFT BODY", p: [-0.031, 1.672, -0.040], kind: 'organ', bed: 'neuron' },
+  'hippocampus-l': { name: 'LEFT HIPPOCAMPUS · MEMORY', p: [0.028, 1.618, -0.031], kind: 'organ', bed: 'neuron' },
+  'hippocampus-r': { name: 'RIGHT HIPPOCAMPUS · MEMORY', p: [-0.027, 1.618, -0.031], kind: 'organ', bed: 'neuron' },
+  'amygdala-l': { name: 'LEFT AMYGDALA · ALARM (LIMBIC)', p: [0.025, 1.612, -0.002], kind: 'organ', bed: 'neuron' },
+  'amygdala-r': { name: 'RIGHT AMYGDALA · ALARM (LIMBIC)', p: [-0.025, 1.612, -0.002], kind: 'organ', bed: 'neuron' },
+  thalamus: { name: 'THALAMUS · THE RELAY TO THE CORTEX', p: [0.0, 1.635, -0.035], kind: 'organ', bed: 'neuron' },
+  hypothalamus: { name: "HYPOTHALAMUS · THE BODY'S SETTINGS", p: [0.0, 1.612, -0.008], kind: 'organ', bed: 'neuron' },
+  'a1-l': { name: 'LEFT AUDITORY CORTEX · HEARING', p: [0.055, 1.635, -0.03], kind: 'organ', bed: 'neuron' },
+  'a1-r': { name: 'RIGHT AUDITORY CORTEX · HEARING', p: [-0.055, 1.635, -0.03], kind: 'organ', bed: 'neuron' },
   // the shin's bone and the knee's cartilage, by the tibial arteries
   'tibia-l': { name: 'LEFT SHIN · THE TIBIA', p: [0.09, 0.3, 0.05], kind: 'organ', bed: 'bone' },
   'tibia-r': { name: 'RIGHT SHIN · THE TIBIA', p: [-0.09, 0.3, 0.05], kind: 'organ', bed: 'bone' },
@@ -86,6 +100,12 @@ export const VESSELS = [
   ['willis', 'aca', 2.2], ['aca', 'prefrontal', 1], ['aca', 'corpus-callosum', 0.8],
   ['willis', 'pca', 2.1], ['pca', 'occipital', 1],
   ['willis', 'basilar', 3.2], ['basilar', 'brainstem', 0.8], ['basilar', 'cerebellum', 1],
+  // the middle cerebral the motor cortex and the auditory cortex; the posterior the hippocampus and the thalamus (its
+  // perforating branches); the anterior choroidal, off the internal carotid at the circle, the amygdala; the circle's
+  // own small perforators the hypothalamus
+  ['mca-l', 'm1-l', 1], ['mca-r', 'm1-r', 1], ['mca-l', 'a1-l', 0.9], ['mca-r', 'a1-r', 0.9],
+  ['pca', 'hippocampus-l', 0.7], ['pca', 'hippocampus-r', 0.7], ['pca', 'thalamus', 0.6],
+  ['willis', 'amygdala-l', 0.7], ['willis', 'amygdala-r', 0.7], ['willis', 'hypothalamus', 0.4],
   // the leg's bone and joint: the anterior tibial artery to the shin, the genicular arteries to the knee
   ['popliteal-l', 'tibia-l', 3], ['popliteal-r', 'tibia-r', 3], ['popliteal-l', 'knee-l', 1.5], ['popliteal-r', 'knee-r', 1.5],
 ];
