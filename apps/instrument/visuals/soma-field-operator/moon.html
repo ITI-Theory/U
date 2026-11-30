@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The worlds · a made-up moon · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #c8ffe0; font: 12px/1.35 'Space Mono', Consolas, monospace; overflow: hidden; }
+  #mn-view { position: fixed; inset: 0; }
+  #mn-view canvas { display: block; }
+  #mn-eyepiece { position: fixed; inset: 0; pointer-events: none; display: none;
+    background: radial-gradient(circle at 50% 50%, transparent 0 38vmin, rgba(0,0,0,.92) 38.6vmin, #000 39.5vmin); }
+  #mn-eyepiece::before, #mn-eyepiece::after { content: ''; position: absolute; background: rgba(255,79,216,.45); }
+  #mn-eyepiece::before { left: 50%; top: calc(50% - 38vmin); width: 1px; height: 76vmin; }
+  #mn-eyepiece::after { top: 50%; left: calc(50% - 38vmin); height: 1px; width: 76vmin; }
+  body.eyepiece #mn-eyepiece { display: block; }
+  #mn-title { position: fixed; top: 12px; left: 14px; letter-spacing: .12em; color: #39ff9e; text-shadow: 0 0 8px rgba(57,255,158,.6); }
+  #mn-title small { display: block; letter-spacing: .04em; color: rgba(200,255,224,.6); margin-top: 3px; max-width: 560px; }
+  #mn-hud { position: fixed; top: 12px; right: 14px; text-align: right; color: #ff4fd8; text-shadow: 0 0 8px rgba(255,79,216,.5); white-space: pre; }
+  #mn-reticle { position: fixed; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 2px solid rgba(57,255,158,.8); border-radius: 50%; pointer-events: none; display: none; }
+  #mn-reticle::before, #mn-reticle::after { content: ''; position: absolute; background: rgba(57,255,158,.8); top: 21px; width: 22px; height: 2px; }
+  #mn-reticle::before { left: -26px; } #mn-reticle::after { right: -26px; }
+  body.hud #mn-reticle { display: block; }
+  #mn-note { position: fixed; left: 14px; bottom: 50px; max-width: 560px; color: rgba(200,255,224,.8); }
+  #mn-flash { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; transition: opacity .25s; }
+  #mn-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 12px; background: linear-gradient(transparent, rgba(0,0,0,.85) 40%); }
+  #mn-bar button { font: 700 11px 'Space Mono', monospace; letter-spacing: .05em; color: #021; background: #39ff9e; border: 0; padding: 7px 11px; cursor: pointer; }
+  #mn-bar button.off { background: #0d1f17; color: #6fbf95; }
+  #mn-bar button.magenta { background: #ff4fd8; }
+  #mn-bar button.magenta.off { background: #24101f; color: #c77ab8; }
+  #mn-bar a { color: #6fbf95; margin-left: 8px; }
+</style>
+</head>
+<body>
+<div id="mn-view"></div>
+<div id="mn-eyepiece"></div>
+<div id="mn-reticle"></div>
+<div id="mn-title">THE WORLDS · <span id="mn-name"></span><small id="mn-sub"></small></div>
+<div id="mn-hud"></div>
+<div id="mn-note"></div>
+<div id="mn-flash"></div>
+<div id="mn-bar">
+  <button type="button" id="mn-drift" class="off">DRIFT ◎</button>
+  <button type="button" id="mn-zoom" class="off">ZOOM ✸</button>
+  <button type="button" id="mn-flyby" class="off">FLYBY ▸</button>
+  <button type="button" id="mn-descent" class="magenta off">DESCENT ▾</button>
+  <button type="button" id="mn-free" class="off">LOOK ROUND</button>
+  <button type="button" id="mn-seed" class="off">ANOTHER MOON ↻</button>
+  <span style="flex:1"></span>
+  <a href="./terrain.html">◂ back to Glarus</a>
+  <button type="button" id="mn-full" class="off">FULL SCREEN</button>
+</div>
+<script type="module" src="./moon.js"></script>
+</body>
+</html>

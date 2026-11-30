@@ -32,6 +32,7 @@ export default defineConfig({
         sideways: fileURLToPath(new URL("./sideways.html", import.meta.url)),
         chart: fileURLToPath(new URL("./chart.html", import.meta.url)),
         terrain: fileURLToPath(new URL("./terrain.html", import.meta.url)),
+        moon: fileURLToPath(new URL("./moon.html", import.meta.url)),
       },
     },
   },

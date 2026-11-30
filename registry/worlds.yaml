@@ -1,0 +1,41 @@
+# The worlds (ISS-148): the made-up bodies beyond Glarus, described as SpaceEngine describes a body in its planet
+# scripts (spaceengine.org/manual/making-addons/creating-a-planet, read 1 Dec 2026): a kind (Planet, Moon, DwarfPlanet,
+# Asteroid, Comet, Star, ...), a class (Selena, Desert, Terra, IceWorld, Titan, GasGiant, ...), a size, and a Surface
+# whose parameters drive the procedural generation (mainFreq, mareFreq, craterFreq/Magn/Density/Octaves,
+# craterRayedFactor, hillsFreq/Magn, BumpHeight, the colour table). The names are SpaceEngine's vocabulary, so a
+# generator can later write a catalogue for SpaceEngine itself (ISS-112); the values and the bodies are ours.
+# Abstract by rule: no body here is a real one, and none is drawn from a real one's maps. Glarus (terrain.html) is the
+# one real place, the start. Read by scripts/generate.py into app-data.js `worlds`; drawn by moon.html.
+#
+# Fields beyond SpaceEngine's are marked "ours": colorMare, the passes.
+schema: 1
+worlds:
+  - id: t1
+    name: "T-1"
+    note: "The first made-up moon: airless, cratered, with dark flooded basins; a name to come (the author's)."
+    kind: Moon
+    class: Selena
+    radius_km: 1650
+    mass_earth: 0.011
+    surface:
+      Randomize: 1729            # the seed: another number, another moon of the same kind
+      mainFreq: 1.4              # the broad highlands
+      mareFreq: 1.1              # the flooded basins (lunar-maria-like)
+      mareDensity: 0.42          # how much of the face is flooded (0 none .. 1 most)
+      craterFreq: 5.0            # the largest craters' frequency over the sphere
+      craterMagn: 1.0
+      craterDensity: 0.55        # the chance a cell holds a crater
+      craterOctaves: 6           # smaller and smaller craters, each octave half the size
+      craterRayedFactor: 0.07    # the share of young craters with bright rays
+      hillsFreq: 22
+      hillsMagn: 0.22
+      BumpHeight: 9.0            # km: the relief's full range
+      colorLowland: [0.36, 0.35, 0.33]
+      colorUpland: [0.62, 0.61, 0.58]
+      colorMare: [0.20, 0.20, 0.21]   # ours
+    sun: { azimuth: 250, elevation: 14 }   # ours: a low sun, long light across the craters
+    passes:                                # ours: the three passes of the moon-film thread (20261027_221653)
+      drift: { seconds: 45, note: "The telescope fixed, the Earth turning: the moon crosses the eyepiece (prompt 2). Really about two minutes; here faster." }
+      zoom: { seconds: 9, note: "Zooming in to mimic a crash (prompt 12)." }
+      flyby: { altitude_km: 60, note: "A low orbit, the terminator crossed, our HUD over it." }
+      descent: { site: { lat: 10, lon: -32 }, note: "Down the magenta boxes to a landing site in the low morning sun." }

@@ -31,6 +31,7 @@
     "check:sideways": "node scripts/sideways-check.mjs",
     "check:chart": "node scripts/chart-check.mjs",
     "check:terrain": "node scripts/terrain-check.mjs",
+    "check:moon": "node scripts/moon-check.mjs",
     "terrain": "python scripts/terrain-prep.py"
   },
   "dependencies": {

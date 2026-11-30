@@ -316,6 +316,19 @@ $('tr-thrust').onclick = () => { state.thrust = !state.thrust; sync(); };
 $('tr-path').onclick = () => { state.path = !state.path; sync(); };
 $('tr-fly').onclick = () => (state.flying ? stopFly() : startFly());
 $('tr-labels-all').onclick = () => { state.all = !state.all; sync(); };
+// UP AND AWAY: climb straight up off Glarus, the ground falling away into black, then the made-up worlds (ISS-148)
+$('tr-away').onclick = () => {
+  if (state.flying) stopFly();
+  controls.enabled = false;
+  const from = camera.position.clone(), t0 = performance.now();
+  (function climb() {
+    const f = Math.min(1, (performance.now() - t0) / 3000);
+    camera.position.set(from.x * (1 - f), from.y + 900 * f * f, from.z * (1 - f) + 1);
+    camera.lookAt(0, 0, 0);
+    scene.fog.density = 0.0045 + 0.03 * f * f;
+    if (f < 1) requestAnimationFrame(climb); else location.href = './moon.html?from=glarus&mode=drift';
+  })();
+};
 $('tr-full').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {});
 $('tr-credit').textContent = `${meta.credit} Labels ${meta.labels}. Heights ${meta.min} to ${meta.max} m.`;
 

@@ -10194,6 +10194,13 @@ H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseT
       31 ok; every form in bld/ship/forms/ (sheet.png). For the author: the forms' look (the bird and the brain's
       wave are the weakest).
 
+- [ ] (1 Dec 00:4x, author: "as a kid, i loved Mr Benn ... and that's what we are building ... if we can explain it
+      to the Cookie Monster (aka children) we have done it ... in a copyright proof diff way") THE CHANGING ROOM: the
+      programme's own take on a children's classic's shape (a costume, a door, a world, a souvenir; the shape only,
+      nothing of the show): H-AL offers a rail of costumes, one per floor (vessel-forms.js: the floor's own body,
+      Being Barbie's finding that the body owned sets the world's size); the vessel takes the form, the door opens on
+      the floor, its cookie-level line said; back with a postcard. The author said yes (1 Dec).
+
 ## ISS-146: The body map and the SOMABUOY: a body scan, the journey inside, the source that stays — OPEN
 {{Tags area.app}}
 {{Fields date.created=2026-11-30, date.start=2026-11-30, date.end=, epic=ISS-132-big-bang}}
@@ -10346,3 +10353,59 @@ What was found (30 Nov 20:07, Copilot, on itself):
       .github/copilot-instructions.md itself, so a long session picks up rules added since it began.
 - [ ] (brainstorm) Meta-Sherlock's gap for it: a procedure the chats used more than once with no doc on the start
       path (as G1-G9 do for threads); and a long session's own drift: rules on disk newer than the session.
+
+## ISS-148: The worlds: from Glarus out into made-up bodies, described as SpaceEngine describes them — OPEN
+{{Tags area.app, area.art}}
+{{Fields date.created=2026-12-01, date.start=2026-12-01, date.end=, epic=}}
+
+**Author, 1 Dec 00:17:** "no telescope ... parked - but only the physical part ... the moon fly pass with our HUD over
+the top. BUT ... not the real moon, otherwise we start the slide into reality ... hi-res moon LIKE flyby ... How does
+space engine do generated planet/moon surface/seasons/weather? ... even just for a file spec ... how we should be
+describing our new planet ... lets move abstract ... but start at glarus, and as we move away, its abstract ... scope
+it, not the whole universe ... all the physical entities in space engine."
+
+The rule: Glarus (terrain.html, ISS-127) is the one real place; beyond it every body is made up, from a spec, and none
+is drawn from a real one's maps. The spec (registry/worlds.yaml) uses SpaceEngine's vocabulary (its planet scripts,
+spaceengine.org/manual/making-addons/creating-a-planet: a kind, a class, Surface, Ocean, Clouds, Atmosphere, Orbit;
+what is not given is generated from noise), so a generator can later write a catalogue for the author's own copy
+(ISS-112). How SpaceEngine does it, in short: a body's class (Selena, Desert, Terra, Oceania, IceWorld, Titan,
+IceGiant, GasGiant) picks the generator; Surface parameters set its features (mainFreq, mareFreq/Density,
+craterFreq/Magn/Density/Octaves, craterRayedFactor, montes, hills, dunes, canyons, rivers, cracks, volcanoes, an
+eight-colour table by height); clouds are layers with height, velocity and coverage, and gas giants have stripes and
+cyclones; seasons follow from the axial tilt and the orbit.
+
+The scope: SpaceEngine's physical entities, each on the floor where the app already stands, in the order the chats
+asked for them (the moon first: moon-film, scope-to-spaceengine, photo-to-spaceengine; then the Sun, Mars, Saturn,
+nebulae: 20261027_221653):
+
+| Entity (SpaceEngine) | Floor | Phase |
+|---|---|---|
+| Moon, DwarfMoon (Selena, IceWorld) | orbital-system | 1 |
+| Planet, DwarfPlanet (Desert, Terra, Oceania, Titan; clouds, seasons, weather) | planetary | 2 |
+| GasGiant, IceGiant (stripes, cyclones), Rings | planetary | 2 |
+| Asteroid, Comet | orbital-system | 2 |
+| Star (by spectral class), Barycenter (binaries) | stellar | 3 |
+| White dwarf, neutron star (the pulsar's wind: ISS-127's currents), black hole | compact-object | 3 |
+| Cluster (open, globular) | galactic-halo | 3 |
+| Nebula (diffuse, planetary, supernova remnant) | galactic-disc | 3 |
+| Galaxy (E, S0, S, SB, Irr), Quasar | galaxy-cluster | 3 |
+
+- [x] (00:33, Copilot) Phase 1, the first body: T-1 (registry/worlds.yaml), a Selena-class moon generated on the GPU
+      from its spec (highlands, flooded basins, craters in octaves with rims and ejecta, a few rayed; more octaves as
+      the view closes in; Lommel-Seeliger light), the same surface in JavaScript for the HUD and the descent.
+      moon.html's passes are the moon-film thread's: DRIFT (the telescope fixed, the moon crossing the eyepiece),
+      ZOOM (the "crash"), FLYBY (a low orbit, the HUD, the speed from the spec's mass and radius), DESCENT (down the
+      magenta boxes to a site in the low sun); ANOTHER MOON (another seed). UP AND AWAY ▲ on the terrain climbs off
+      Glarus into it. `check:moon` (9 checks; `quality=low` for software rendering).
+- [ ] Phase 2: the planet classes from the same spec: an atmosphere, cloud layers that move (weather), seasons from the
+      tilt (the ice caps and the colours following the year), oceans; a gas giant's stripes and storms; rings; an
+      asteroid and a comet; then a system, the bodies on their orbits.
+- [ ] Phase 3: the deep sky as made-up forms on their floors: stars by class, the compact objects, clusters, nebulae,
+      galaxies by Hubble type.
+- [ ] Phase 4 (ISS-112): write a SpaceEngine catalogue (.sc) from registry/worlds.yaml for the author's own copy.
+- [ ] The sky over Glarus: light and air (the author: "links to air pollution sites/maps? or better, we generate?").
+      Links first (a light-pollution map, the Copernicus air-quality service); generating it ourselves needs the
+      night-lights data (open, with its credit). The author's call.
+- [ ] The look on a real GPU: the checks render in software at low quality; the author to see moon.html at full
+      quality (fine thin dark lines along some crater rims in the low-quality pictures, to check).
+
