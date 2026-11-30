@@ -5554,7 +5554,8 @@ the brain's EMF, perhaps quantum. Copilot's reading:
 - [x] (17 Oct night: built 15 Oct as paths3d.js THE COURSE (the dome, at most four thoughts over it, SOLUTION melting them); the inner voice as a paper question, ISS-101) (author's call) THE COURSE seen as a surface under a glass dome, a few thoughts popping
       over it in sequence, "solution" melting them back; the inner voice as a model gap (the
       language network; the CEMI hypothesis, classical, labelled), with ISS-101's frequency axis.
-- [ ] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
+- [x] (29 Nov, Copilot, from `usc.py gaps` G1; 30 Nov: all three were built, on 1 Oct, 414f48a3, and this box was
+      wrong to say not) Queued here from the chats but not yet written in: each to do here,
       or to route elsewhere (implemented, parked, discarded):
       20260825_025816 foam-visual: Matter appearing from the excited foam; everything as composed EMFs.
       20260825_025816 poke-foam: The poke as the energy that creates a particle; the lowest Green's propagator as
@@ -5562,14 +5563,18 @@ the brain's EMF, perhaps quantum. Copilot's reading:
       20260612_184004 field-visuals (June, prompts 900-935): level I as a rolling surface whose noise spikes past a
         threshold plane flash into matter ("if we can do this, we have nailed this project"); at 8D a halo of EMF
         joining its neighbours; a 2D/3D switch; cells drawn like a textbook's. The human level's sub-threshold sea and
-        threshold plane came from it (ISS-052); level I's matter from the foam is not built yet.
+        threshold plane came from it (ISS-052); level I's matter from the foam is not built yet (30 Nov: it is,
+        renderers/quantum-foam.js, since 1 Oct).
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260612_184004
-      field-visuals: built. The field as a surface with its 4D/8D/11D layers (explorer3d.js), thoughts igniting as
-      they cross the threshold (atrium3d.js), the 2D/3D switch, POKE at every level.
-- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260825_025816
-      foam-visual and poke-foam: partly built. The foam is drawn (flight3d.js's quantum foam, atrium3d.js's thoughts
-      rising from it) and POKE strikes every level; not drawn: matter appearing from the excited foam, the poke as
-      the energy that creates a particle, the lowest Green's propagator as the string.
+      field-visuals: built. Level I's rolling surface whose spikes past the gold threshold plane leave matter
+      (renderers/quantum-foam.js), the field's 4D/8D/11D layers (explorer3d.js), at 8D the response paths, the
+      2D/3D switch, POKE at every level.
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, corrected after reading the
+      renderer) 20260825_025816 foam-visual and poke-foam: built. At the quantum-foam level a spike that crosses
+      the gold threshold leaves a particle with its halo, fading over 10 s, and POKE raises the spikes, so a poke
+      makes matter (renderers/quantum-foam.js); the string's propagator, G(s, s′) as log|s − s′|, is the next
+      level's (renderers/string-boundary.js). Left for UAT: whether it reads as "the poke creates a particle"
+      without a label saying so.
 
 ## ISS-105: The Soma Machine as one instrument: the design (the show piece) — OPEN
 {{Tags area.app}}

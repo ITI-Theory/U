@@ -1,6 +1,6 @@
 import { MarchingCubes } from 'three/examples/jsm/objects/MarchingCubes.js';
 import { createContourLayer } from './lib/contours.js';
-import { createGridBox, disposeTree, ensureOperatorCanvasSize, getRiceStyle, makeRadialTexture } from './lib/micro-primitives.js';
+import { createGridBox, disposeTree, ensureOperatorCanvasSize, getRiceStyle, makeLabelSprite, makeRadialTexture } from './lib/micro-primitives.js';
 
 function heatColour(value, falsecolour = true) {
   const t = Math.max(0, Math.min(1, value));
@@ -150,6 +150,13 @@ export const quantumFoamRenderer = {
     const previousHeights = new Float32Array(surfaceGeometry.attributes.position.count);
     let nextMatter = 0;
     let lastCutUpdate = -Infinity;
+    // the poke made matter (the chats' poke-foam, 25 Aug; UAT, 30 Nov): matter born while a poke lifts the spikes
+    // is named where it appears, for a few seconds. Interpretive: the picture of the claim, not a pair creation.
+    const pokeLabel = makeLabelSprite(THREE, ['THE POKE MADE MATTER', 'a spike past the threshold'], { border: '#f6c75a', scale: [1.7, 0.4, 1] });
+    pokeLabel.material.opacity = 0;
+    pokeLabel.visible = false;
+    group.add(pokeLabel);
+    let pokeBorn = -Infinity;
 
     const blobState = blobs.map(() => [0, 0, 0, 0]);
     const updateBlobState = (time, pulse) => {
@@ -262,6 +269,10 @@ export const quantumFoamRenderer = {
             item.x = x;
             item.z = z;
             item.height = height;
+            if (state.pokeRunning && time - pokeBorn > 1.5) {
+              pokeBorn = time;
+              pokeLabel.position.set(x, -1.72 + height + 0.55, z);
+            }
           }
           previousHeights[index] = height;
         }
@@ -277,6 +288,9 @@ export const quantumFoamRenderer = {
         contours.setOpacity(state.contours ? 0.92 : 0);
         surface.material.opacity = state.contours ? 0.14 : 0.23;
         threshold.material.opacity = 0.045 + pulse * 0.06;
+        const labelAge = time - pokeBorn;
+        pokeLabel.visible = labelAge >= 0 && labelAge < 4 && !state.labelsOff;
+        pokeLabel.material.opacity = pokeLabel.visible ? 0.8 * Math.min(1, (4 - labelAge) / 1.2) : 0;
         for (const item of matter) {
           const age = time - item.bornAt;
           const alive = item.active && age < 10;
