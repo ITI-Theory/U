@@ -97,7 +97,12 @@ await page.click('#sh-leave');
 ok(!(await page.evaluate(() => document.body.classList.contains('in-cockpit'))) && (await st()).view === 'dock', 'GO OUTSIDE: back to the dock');
 await page.goto(`${base}/ship.html?view=cockpit&level=stellar`);
 await page.waitForFunction(() => window.ship?.cockpit.level === 'stellar', null, { timeout: 90000 }).catch(() => {});
-ok((await page.evaluate(() => window.ship.cockpit)).level === 'stellar', 'the address opens the cockpit at a floor');
+// a slow software renderer can lose the first load's race (seen once in three runs): one reload, then judge
+if ((await page.evaluate(() => window.ship?.cockpit?.level)) !== 'stellar') {
+  await page.reload();
+  await page.waitForFunction(() => window.ship?.cockpit.level === 'stellar', null, { timeout: 90000 }).catch(() => {});
+}
+{ const ck = await page.evaluate(() => ({ c: window.ship?.cockpit, url: location.href, cls: document.body.className })); ok(ck.c?.level === 'stellar', `the address opens the cockpit at a floor (${ck.c?.level}; ${ck.url.split('/').pop()}; ${ck.cls})`); }
 // the film's shrink (phase 4): from the dock to a floor, aboard at the end
 await page.goto(`${base}/ship.html?skin=field`);
 await page.waitForFunction(() => window.ship && document.querySelector('#sh-shrink-to').options.length === 21, null, { timeout: 30000 });
