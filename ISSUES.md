@@ -10180,3 +10180,38 @@ Nothing diagnoses anything; a person's own map is kept in their browser only.
       the model: the amygdalae (the limbic alarm), the thalamus (the relay), the hypothalamus (the body's settings),
       the auditory cortex both sides. 33 places in all, every one reachable (check:voyage). Left: the drawn
       homunculus (the author's call); the body map does not yet offer these (only THE BRAIN'S MAP and WHERE IT IS FELT).
+
+## ISS-147: What the AI knows at the start: USC in the AI's start, the "how" as well as the "where" — OPEN
+{{Tags area.ops, area.sherlock}}
+{{Fields date.created=2026-11-30, date.start=2026-11-30, date.end=, epic=ISS-132-big-bang}}
+
+**Author, 30 Nov 20:02:** "earlier, at start, you had to find out how i do imports. my reaction was ... you should
+know that ... something wrong ... maybe its not in the start up files for AI ... maybe your context window has lost it
+... add usc to AI start? ... there likely more threads through chats about this ... brainstorming here, not
+complaining". The chats' threads on it: 20260612_184004 agent-startup (what Copilot reads first), 20260516_224003
+own-agents, 20261127_013250 and 20261127_033130 chat-reload, 20261127_033130 start-the-tools (usc-vim documented
+nowhere: the same failure, one tool earlier), 20261127_033130 me-front-door.
+
+What was found (30 Nov 20:07, Copilot, on itself):
+1. The how was never in the start path. U's README says which command brings chats in (one line); the method (the
+   affidavit, the threads, the check against what is built, the boxes, triage and gaps) lived in the session's own
+   memory, built in it on 27 Nov. Twelve compactions later the summaries kept what was done, not how the tools
+   work. Written down at last in Me's README (30 Nov), which the start does not read.
+2. The session runs on the instructions it loaded when it began (27 Nov): the copy it holds still says "until it is
+   installed (ISS-044)" and lacks the rules added since, among them "never Add-Content or Set-Content (CRLF)",
+   broken twice on 30 Nov. Changes to the start files do not reach a running session.
+3. The rule "after a compaction re-read CURRENT.md and the chat's end" was not followed on 30 Nov evening, and would
+   not have helped: `HAL copilot start` gives CURRENT.md's first 40 lines and the chat file's last 60 lines, which
+   are the assistant's progress notes (ten of them, the author's prompts not among them).
+4. Nothing of USC's state is in the start: the gaps, triage, the ledger, what needs the author.
+
+- [ ] USC in `HAL copilot start` (the author's "add usc to AI start"): a section from `usc.py`: the gaps line, triage's
+      counts, the ledger, the author view's top items; one screen.
+- [ ] The procedures as an index the start prints: import a chat, freeze an affidavit, route a thread, run the
+      ledger, the build order, each a line and a pointer to its doc; `usc.py how` (UscHow.lean proves the build's
+      order against the Makefile) to check that each one's commands exist.
+- [ ] The chat's end in the start: the author's last prompts and the last full answer, not the last 60 lines.
+- [ ] The rule after a compaction: run `HAL copilot start` again (one command), and re-read
+      .github/copilot-instructions.md itself, so a long session picks up rules added since it began.
+- [ ] (brainstorm) Meta-Sherlock's gap for it: a procedure the chats used more than once with no doc on the start
+      path (as G1-G9 do for threads); and a long session's own drift: rules on disk newer than the session.
