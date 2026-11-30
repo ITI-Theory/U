@@ -237,6 +237,75 @@ function buildBed(which) {
         add(pts, 0.32);
       }
     }
+  } else if (which === 'bone') {
+    // inside bone: compact bone's osteons (rings of lamellae round a central canal with its vessel, the osteocytes in
+    // their lacunae between the rings), giving way at the back to spongy bone's struts (trabeculae) with the marrow
+    const lam = new THREE.MeshStandardMaterial({ color: '#efe6cf', transparent: true, opacity: 0.18, side: THREE.DoubleSide, emissive: pal.glow, emissiveIntensity: 0.06 });
+    const cellMat = new THREE.MeshStandardMaterial({ color: '#c9a86b', emissive: '#5a3c10' });
+    for (let q = 0; q < 7; q++) {
+      const cx = (q % 4 - 1.5) * 12 + (rand() - 0.5) * 2, cy = (Math.floor(q / 4) - 0.5) * 12 + (rand() - 0.5) * 2;
+      for (let k = 1; k <= 4; k++) {
+        const shell = new THREE.Mesh(new THREE.CylinderGeometry(1.2 + k * 1.1, 1.2 + k * 1.1, 70, 32, 1, true), lam);
+        shell.rotation.x = Math.PI / 2; shell.position.set(cx, cy, 0);
+        bedGroup.add(shell);
+      }
+      add([new THREE.Vector3(cx, cy, 35), new THREE.Vector3(cx, cy, 0), new THREE.Vector3(cx, cy, -35)], 0.5);
+      for (let k = 0; k < 14; k++) {
+        const a = rand() * 6.283, r = 1.8 + Math.floor(rand() * 4) * 1.1;
+        const o = new THREE.Mesh(new THREE.SphereGeometry(0.35, 8, 6), cellMat);
+        o.scale.set(1, 0.5, 1.8); o.position.set(cx + Math.cos(a) * r, cy + Math.sin(a) * r, (rand() - 0.5) * 60);
+        bedGroup.add(o);
+      }
+    }
+    const strut = new THREE.MeshStandardMaterial({ color: '#f3ead6', roughness: 0.8, emissive: pal.glow, emissiveIntensity: 0.05 });
+    const nodes = Array.from({ length: 40 }, () => new THREE.Vector3((rand() - 0.5) * 40, (rand() - 0.5) * 30, -45 - rand() * 30));
+    for (const n of nodes) for (const m of nodes) if (n !== m && n.distanceTo(m) < 9 && rand() < 0.35) bedGroup.add(tubeAlong([n, m], 0.45, strut));
+    const marrow = new THREE.MeshStandardMaterial({ color: '#d0283a', emissive: '#5a0a12', roughness: 0.5 });
+    for (let k = 0; k < 120; k++) {
+      const c = new THREE.Mesh(new THREE.SphereGeometry(0.45 + rand() * 0.3, 10, 8), k % 5 ? marrow : new THREE.MeshStandardMaterial({ color: '#ffe08a', emissive: '#6a5000' }));
+      c.position.set((rand() - 0.5) * 40, (rand() - 0.5) * 30, -45 - rand() * 30);
+      bedGroup.add(c);
+    }
+  } else if (which === 'cartilage') {
+    // inside cartilage: a glassy matrix, the chondrocytes in their lacunae, often in pairs or small groups; no blood
+    // vessels at all (cartilage is fed by diffusion: why it heals slowly)
+    bedGroup.add(new THREE.Mesh(new THREE.SphereGeometry(60, 32, 24), new THREE.MeshStandardMaterial({ color: '#b9d7ff', transparent: true, opacity: 0.07, side: THREE.BackSide })));
+    const cap = new THREE.MeshStandardMaterial({ color: '#dbe9ff', transparent: true, opacity: 0.25 });
+    const cell = new THREE.MeshStandardMaterial({ color: '#8fb6ff', emissive: '#22408a', emissiveIntensity: 0.5 });
+    for (let q = 0; q < 40; q++) {
+      const c = new THREE.Vector3((rand() - 0.5) * 50, (rand() - 0.5) * 34, (rand() - 0.5) * 50);
+      const n = 1 + Math.floor(rand() * 3);
+      const lac = new THREE.Mesh(new THREE.SphereGeometry(1.6 + n * 0.6, 16, 12), cap);
+      lac.position.copy(c);
+      bedGroup.add(lac);
+      for (let k = 0; k < n; k++) {
+        const m = new THREE.Mesh(new THREE.SphereGeometry(0.9, 14, 10), cell);
+        m.position.copy(c).add(new THREE.Vector3((k - (n - 1) / 2) * 1.6, 0, 0));
+        bedGroup.add(m);
+      }
+    }
+  } else if (which === 'whitematter') {
+    // inside white matter: the brain's wiring, bundles of myelinated axons crossing (no cell bodies: those are the grey
+    // matter's), the oligodendrocytes that wrap them; a signal running (DTI's tracts, seen from inside)
+    const myel = new THREE.MeshStandardMaterial({ color: '#d9d4c6', emissive: pal.glow, emissiveIntensity: 0.08, roughness: 0.85 });
+    const axons = [];
+    for (const [dir, n] of [[new THREE.Vector3(0, 0, 1), 26], [new THREE.Vector3(1, 0.2, 0).normalize(), 16], [new THREE.Vector3(0, 1, 0.3).normalize(), 12]]) {
+      const side = new THREE.Vector3().crossVectors(dir, new THREE.Vector3(0.3, 0.5, 0.8)).normalize(), up = new THREE.Vector3().crossVectors(dir, side);
+      for (let q = 0; q < n; q++) {
+        const o = side.clone().multiplyScalar((rand() - 0.5) * 70).addScaledVector(up, (rand() - 0.5) * 70);
+        const pts = [-60, -20, 20, 60].map(t => o.clone().addScaledVector(dir, t).add(new THREE.Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5)));
+        bedGroup.add(tubeAlong(pts, 0.45 + rand() * 0.3, myel));
+        axons.push(new THREE.CatmullRomCurve3(pts));
+      }
+    }
+    const oligo = new THREE.MeshStandardMaterial({ color: '#b388ff', emissive: '#4a2a9a' });
+    for (let q = 0; q < 14; q++) {
+      const s = new THREE.Mesh(new THREE.SphereGeometry(1.1, 14, 10), oligo);
+      s.position.set((rand() - 0.5) * 30, (rand() - 0.5) * 30, (rand() - 0.5) * 60);
+      bedGroup.add(s);
+    }
+    bedGroup.userData.axons = axons;
+    bedGroup.userData.signal = true;
   } else if (which === 'tendon') {
     // inside a tendon: bundles of collagen fibres running one way, each crimped (the wave that lets it stretch), the
     // tendon cells (tenocytes) long and flat between them, a few capillaries; the Achilles' is the body's strongest
@@ -368,7 +437,7 @@ const bedOf = () => {
 // ---------------------------------------------------------------- the SOMABUOY (ISS-146): launched where a feeling is,
 // it stays and pings at the sensation's rhythm: the source of that poke (the J of the field equation, placed). Named for
 // the sonobuoy, dropped from a craft to float and ping. Its tone after an ILS marker beacon's: each buoy a pattern.
-const BED_PARAM = ['tendon', 'nerve', 'muscle', 'villi', 'alveoli', 'glomerulus', 'skin', 'neuron', 'arterioles', 'capillaries'].includes(params.get('bed')) ? params.get('bed') : '';
+const BED_PARAM = ['tendon', 'nerve', 'muscle', 'bone', 'cartilage', 'whitematter', 'villi', 'alveoli', 'glomerulus', 'skin', 'neuron', 'arterioles', 'capillaries'].includes(params.get('bed')) ? params.get('bed') : '';
 const BUOY = SENSATIONS.some(s => s.id === params.get('buoy')) ? { sensation: params.get('buoy'), intensity: Math.max(0, Math.min(3, Number(params.get('i')) || 2)), spot: params.get('spot') || '' } : null;
 const buoys = [];
 let audio = null, lastTone = 0, lastAir = 0;
@@ -747,7 +816,7 @@ if (params.get('back') === 'bodymap') $('vy-back').textContent = '◂ THE BODY M
 if (params.get('back') === 'ship') $('vy-back').textContent = '◂ THE COCKPIT';
 if (BUOY) {
   $('vy-buoy').hidden = false;
-  $('vy-buoy-what').textContent = `${sensationOf(BUOY.sensation).label.toLowerCase()}, ${['none', 'mild', 'moderate', 'severe'][BUOY.intensity]}: inside, ${BED_PARAM || 'the bed'}`;
+  $('vy-buoy-what').textContent = `${sensationOf(BUOY.sensation).label.toLowerCase()}, ${['none', 'mild', 'moderate', 'severe'][BUOY.intensity]}: inside, ${BED_PARAM || 'the bed'}${params.get('map') ? `; in the brain, ${params.get('map')}` : ''}`;
   $('vy-launch').onclick = launchBuoy;
   openMidi();
 }

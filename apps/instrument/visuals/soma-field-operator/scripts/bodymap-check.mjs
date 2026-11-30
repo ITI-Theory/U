@@ -5,8 +5,8 @@ import { chromium } from 'playwright';
 import { createServer } from 'vite';
 import { fileURLToPath } from 'node:url';
 import { mkdirSync } from 'node:fs';
-import { SENSATIONS, REGIONS, EXAMPLE, regionAt, bedFor, pingHz, heatAt, voyageHref } from '../bodymap-data.js';
-import { PLACES } from '../voyage-body.js';
+import { SENSATIONS, REGIONS, EXAMPLE, regionAt, bedFor, pingHz, heatAt, voyageHref, brainHref } from '../bodymap-data.js';
+import { PLACES, flightPlan } from '../voyage-body.js';
 
 let failed = 0;
 const ok = (cond, what) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${what}`); if (!cond) failed++; };
@@ -22,6 +22,13 @@ ok(bedFor({ x: 0.1, y: 0.1, sensation: 'aching' }) === 'tendon' && bedFor({ x: 0
 ok(pingHz('throbbing', 60) === 1 && pingHz('tingling') > 5 && pingHz('booming') < 0.1, 'a throb pings with the pulse, pins and needles fast, the gut slow');
 ok(heatAt([{ x: 0, y: 1, intensity: 3 }], 0, 1) > heatAt([{ x: 0, y: 1, intensity: 3 }], 0, 1.1) && heatAt([{ x: 0, y: 1, intensity: 0 }], 0, 1) === 0, 'the heat falls off from a spot; intensity 0 is none');
 ok(voyageHref(EXAMPLE[1]).includes('to=gut') && voyageHref(EXAMPLE[1]).includes('buoy=booming'), `GO INSIDE: ${voyageHref(EXAMPLE[1])}`);
+{
+  const ankle = { id: 'a', x: 0.1, y: 0.1, side: 'front', sensation: 'aching', intensity: 2 };
+  const b = new URL(brainHref(ankle, 's1'), 'http://x/').searchParams, i = new URL(brainHref(ankle, 'insula'), 'http://x/').searchParams;
+  ok(b.get('to') === 's1-r' && /top of the strip/.test(b.get('map')) && i.get('to') === 'insula-r', `the brain: a left ankle on the RIGHT somatosensory cortex (${b.get('map')}); felt in the right insula`);
+  ok(flightPlan('heart', 's1-r').includes('mca-r') && flightPlan('heart', 'cerebellum').includes('basilar') && flightPlan('heart', 'tibia-l').includes('popliteal-l'), 'the brain\'s places by their arteries (the middle cerebral, the basilar); the shin by the tibial');
+  ok(bedFor({ x: 0.09, y: 0.32, sensation: 'aching' }) === 'bone' && bedFor({ x: 0.09, y: 0.5, sensation: 'aching' }) === 'cartilage', 'an aching shin: bone; an aching knee: cartilage');
+}
 
 // ---- the loop in a browser
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -97,6 +104,15 @@ await page.evaluate(() => { window.voyage.sigma = 6; });
 await page.waitForTimeout(1000);
 ok((await page.evaluate(() => window.voyage.state.bed)) === 'muscle' && await page.isHidden('#vy-buoy'), 'a muscle, and no buoy offered without a feeling');
 await page.screenshot({ path: `${out}muscle.png` });
+// the new interiors: bone, cartilage, white matter; and the brain's map
+for (const [to, bed] of [['tibia-l', 'bone'], ['knee-r', 'cartilage'], ['corpus-callosum', 'whitematter'], ['s1-r', 'neuron']]) {
+  await page.goto(`${base}/voyage.html?from=heart&to=${to}&view=inside`);
+  await page.waitForFunction(() => window.voyage, null, { timeout: 30000 });
+  await page.evaluate(() => { window.voyage.sigma = 6; });
+  await page.waitForTimeout(900);
+  ok((await page.evaluate(() => window.voyage.state.bed)) === bed, `${to}: inside, ${bed}`);
+  await page.screenshot({ path: `${out}${bed}-${to}.png` });
+}
 
 // the back: the Achilles, from behind (the body's left on the viewer's left)
 await page.goto(`${base}/bodymap.html?side=back`);

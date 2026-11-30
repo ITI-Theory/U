@@ -43,6 +43,28 @@ export const PLACES = {
   'popliteal-r': { name: 'RIGHT POPLITEAL (KNEE)', p: [-0.09, 0.48, -0.02] },
   'foot-l': { name: 'LEFT FOOT · TOE', p: [0.10, 0.04, 0.10], kind: 'organ', bed: 'skin' },
   'foot-r': { name: 'RIGHT FOOT · TOE', p: [-0.10, 0.04, 0.10], kind: 'organ', bed: 'skin' },
+  // the brain's places (ISS-146), by the arteries that feed them: the middle cerebral the insula and the body's map
+  // (the somatosensory cortex, each side mapping the other side's body), the anterior the prefrontal cortex and the
+  // corpus callosum, the posterior the occipital cortex, the basilar the brainstem and the cerebellum
+  'mca-l': { name: 'LEFT MIDDLE CEREBRAL ARTERY', p: [0.04, 1.665, 0.03] },
+  'mca-r': { name: 'RIGHT MIDDLE CEREBRAL ARTERY', p: [-0.04, 1.665, 0.03] },
+  'insula-l': { name: 'LEFT INSULA · WHERE THE BODY IS FELT', p: [0.055, 1.685, 0.02], kind: 'organ', bed: 'neuron' },
+  'insula-r': { name: 'RIGHT INSULA · WHERE THE BODY IS FELT', p: [-0.055, 1.685, 0.02], kind: 'organ', bed: 'neuron' },
+  's1-l': { name: "LEFT SOMATOSENSORY CORTEX · THE RIGHT BODY'S MAP", p: [0.03, 1.765, 0.0], kind: 'organ', bed: 'neuron' },
+  's1-r': { name: "RIGHT SOMATOSENSORY CORTEX · THE LEFT BODY'S MAP", p: [-0.03, 1.765, 0.0], kind: 'organ', bed: 'neuron' },
+  aca: { name: 'ANTERIOR CEREBRAL ARTERY', p: [0.0, 1.68, 0.07] },
+  prefrontal: { name: 'PREFRONTAL CORTEX', p: [0.0, 1.72, 0.09], kind: 'organ', bed: 'neuron' },
+  'corpus-callosum': { name: 'CORPUS CALLOSUM · WHITE MATTER', p: [0.0, 1.715, 0.0], kind: 'organ', bed: 'whitematter' },
+  pca: { name: 'POSTERIOR CEREBRAL ARTERY', p: [0.0, 1.66, -0.03] },
+  occipital: { name: 'OCCIPITAL CORTEX · SEEING', p: [0.0, 1.70, -0.08], kind: 'organ', bed: 'neuron' },
+  basilar: { name: 'BASILAR ARTERY', p: [0.0, 1.61, -0.01] },
+  brainstem: { name: 'BRAINSTEM', p: [0.0, 1.575, -0.02], kind: 'organ', bed: 'whitematter' },
+  cerebellum: { name: 'CEREBELLUM', p: [0.0, 1.60, -0.07], kind: 'organ', bed: 'neuron' },
+  // the shin's bone and the knee's cartilage, by the tibial arteries
+  'tibia-l': { name: 'LEFT SHIN · THE TIBIA', p: [0.09, 0.3, 0.05], kind: 'organ', bed: 'bone' },
+  'tibia-r': { name: 'RIGHT SHIN · THE TIBIA', p: [-0.09, 0.3, 0.05], kind: 'organ', bed: 'bone' },
+  'knee-l': { name: 'LEFT KNEE · THE CARTILAGE', p: [0.09, 0.5, 0.04], kind: 'organ', bed: 'cartilage' },
+  'knee-r': { name: 'RIGHT KNEE · THE CARTILAGE', p: [-0.09, 0.5, 0.04], kind: 'organ', bed: 'cartilage' },
 };
 
 /** The vessels: [from, to, lumen diameter in mm] (adult averages, rounded). The pulmonary circuit leaves the right
@@ -58,6 +80,13 @@ export const VESSELS = [
   ['abdominal-aorta', 'gut', 7], ['abdominal-aorta', 'kidney-l', 5.5], ['abdominal-aorta', 'kidney-r', 5.5],
   ['abdominal-aorta', 'bifurcation', 17], ['bifurcation', 'femoral-l', 9], ['bifurcation', 'femoral-r', 9],
   ['femoral-l', 'popliteal-l', 6], ['femoral-r', 'popliteal-r', 6], ['popliteal-l', 'foot-l', 3], ['popliteal-r', 'foot-r', 3],
+  // the brain (the cerebral arteries' textbook calibres, rounded; the last leg a cortical branch)
+  ['willis', 'mca-l', 3], ['willis', 'mca-r', 3], ['mca-l', 'insula-l', 1], ['mca-r', 'insula-r', 1], ['mca-l', 's1-l', 1], ['mca-r', 's1-r', 1],
+  ['willis', 'aca', 2.2], ['aca', 'prefrontal', 1], ['aca', 'corpus-callosum', 0.8],
+  ['willis', 'pca', 2.1], ['pca', 'occipital', 1],
+  ['willis', 'basilar', 3.2], ['basilar', 'brainstem', 0.8], ['basilar', 'cerebellum', 1],
+  // the leg's bone and joint: the anterior tibial artery to the shin, the genicular arteries to the knee
+  ['popliteal-l', 'tibia-l', 3], ['popliteal-r', 'tibia-r', 3], ['popliteal-l', 'knee-l', 1.5], ['popliteal-r', 'knee-r', 1.5],
 ];
 
 /** The microcirculation, as the zoom operator's levels (σ on the app's dial: the organism 8, the cell 5). */

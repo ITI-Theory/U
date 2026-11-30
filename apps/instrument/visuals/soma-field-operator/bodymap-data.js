@@ -49,10 +49,10 @@ export const REGIONS = [
   { id: 'hip-r', name: 'RIGHT HIP', p: [-0.11, 0.92], to: 'femoral-r', bed: 'muscle' },
   { id: 'thigh-l', name: 'LEFT THIGH', p: [0.1, 0.72], to: 'femoral-l', bed: 'muscle' },
   { id: 'thigh-r', name: 'RIGHT THIGH', p: [-0.1, 0.72], to: 'femoral-r', bed: 'muscle' },
-  { id: 'knee-l', name: 'LEFT KNEE', p: [0.09, 0.5], to: 'popliteal-l', bed: 'tendon' },
-  { id: 'knee-r', name: 'RIGHT KNEE', p: [-0.09, 0.5], to: 'popliteal-r', bed: 'tendon' },
-  { id: 'calf-l', name: 'LEFT CALF', p: [0.09, 0.32], to: 'popliteal-l', bed: 'muscle' },
-  { id: 'calf-r', name: 'RIGHT CALF', p: [-0.09, 0.32], to: 'popliteal-r', bed: 'muscle' },
+  { id: 'knee-l', name: 'LEFT KNEE', p: [0.09, 0.5], to: 'knee-l', bed: 'cartilage' },
+  { id: 'knee-r', name: 'RIGHT KNEE', p: [-0.09, 0.5], to: 'knee-r', bed: 'cartilage' },
+  { id: 'calf-l', name: 'LEFT SHIN', p: [0.09, 0.32], to: 'tibia-l', bed: 'bone' },
+  { id: 'calf-r', name: 'RIGHT SHIN', p: [-0.09, 0.32], to: 'tibia-r', bed: 'bone' },
   { id: 'ankle-l', name: 'LEFT ANKLE (ACHILLES)', p: [0.1, 0.1], to: 'foot-l', bed: 'tendon' },
   { id: 'ankle-r', name: 'RIGHT ANKLE (ACHILLES)', p: [-0.1, 0.1], to: 'foot-r', bed: 'tendon' },
   { id: 'foot-l', name: 'LEFT FOOT', p: [0.11, 0.03], to: 'foot-l', bed: 'skin' },
@@ -127,6 +127,29 @@ export function heatAt(spots, x, y, { lambda = 0.06, r0 = 0.02, side = 'front', 
 export function voyageHref(spot) {
   const r = regionAt(spot.x, spot.y, spot.side);
   const q = new URLSearchParams({ from: 'heart', to: r.to, view: 'inside', bed: bedFor(spot), buoy: spot.sensation, i: String(spot.intensity), spot: spot.id, back: 'bodymap' });
+  return `./voyage.html?${q}`;
+}
+
+/** Where on the somatosensory strip a region is mapped (Penfield's homunculus, sourced as its layout): the leg and the
+ *  foot at the top and down the midline, then the trunk, the arm, the hand (large), the face low on the side; the
+ *  organs' feelings are the insula's. */
+export function homunculusOf(regionId) {
+  const id = regionId.replace(/-(l|r)$/, '');
+  if (/foot|heel|achilles|ankle|calf|shin|knee|hamstring|thigh|buttock|hip/.test(id)) return 'the leg and foot: at the top of the strip, down the midline';
+  if (/hand/.test(id)) return 'the hand: halfway down the side, a large patch';
+  if (/arm|elbow|shoulder|blade/.test(id)) return 'the arm and shoulder: high on the side, above the hand';
+  if (/head|neck/.test(id)) return 'the head and neck: between the hand and the face';
+  if (/belly|kidney|heart|chest/.test(id)) return 'the inside of the body: mapped weakly here; felt in the insula';
+  return 'the trunk: near the top, beside the leg';
+}
+
+/** The brain for a spot: the somatosensory cortex on the other side (the pathways cross), or the insula. */
+export function brainHref(spot, where = 's1') {
+  const r = regionAt(spot.x, spot.y, spot.side);
+  const left = spot.x > 0.01, mid = Math.abs(spot.x) <= 0.01;
+  const to = where === 'insula' ? (left ? 'insula-r' : 'insula-l') : mid ? 's1-l' : left ? 's1-r' : 's1-l';
+  const q = new URLSearchParams({ from: 'heart', to, view: 'inside', bed: 'neuron', buoy: spot.sensation, i: String(spot.intensity), spot: `${spot.id}-${where}`, back: 'bodymap',
+    map: where === 'insula' ? `${r.name.toLowerCase()}: felt here, the body's state as a feeling` : `${r.name.toLowerCase()}: ${homunculusOf(r.id)}` });
   return `./voyage.html?${q}`;
 }
 

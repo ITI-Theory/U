@@ -10079,3 +10079,14 @@ Nothing diagnoses anything; a person's own map is kept in their browser only.
       Our use: modified models (simplified, recoloured) in the open app and perhaps printed books. Download from the
       DBCLS archive only (record the release and date); not Z-Anatomy's or mirrors' derivatives (CC BY-SA 4.0, the
       share-alike would bind ours), nor the 2011 release's older terms (CC BY-SA 2.1 Japan).
+- [x] (30 Nov 03:2x, Copilot) Tier 2 built. Four more interiors in the voyage: bone (compact bone's osteons, lamellae
+      round a canal with its vessel, osteocytes between; spongy bone's struts with red and yellow marrow), cartilage
+      (chondrocytes in their lacunae in a glassy matrix, no vessels: it is fed by diffusion), white matter (myelinated
+      bundles crossing, oligodendrocytes, a signal running) and the three of the evening (tendon, nerve, muscle). The
+      brain as places, by their arteries (voyage-body.js): the insula and the somatosensory cortex by the middle
+      cerebral, the prefrontal cortex and the corpus callosum by the anterior, the occipital by the posterior, the
+      brainstem and the cerebellum by the basilar; the shin's tibia and the knee's cartilage by the leg's arteries. The
+      body map: THE BRAIN'S MAP ▸ flies to the somatosensory cortex on the other side (the pathways cross: a left ankle
+      on the right), saying where on the strip the place is mapped (Penfield's homunculus: the leg and foot at the top
+      by the midline, the hand halfway down, the face low); WHERE IT IS FELT ▸ the insula. `check:bodymap` 39 ok.
+      Left: fat; the lobes' other areas; the homunculus drawn on the strip; real shapes (BodyParts3D, above).

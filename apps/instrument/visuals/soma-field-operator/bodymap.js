@@ -9,7 +9,7 @@
 // Private by design: the map is kept in this browser only (localStorage), never sent or saved anywhere else; EXAMPLE
 // loads a made-up one. Interpretive: a picture of what is said, not a measurement, and nothing here diagnoses.
 
-import { SENSATIONS, FEELINGS, INTENSITY, REGIONS, EXAMPLE, regionAt, sensationOf, bedFor, pingHz, heatAt, voyageHref } from './bodymap-data.js';
+import { SENSATIONS, FEELINGS, INTENSITY, REGIONS, EXAMPLE, regionAt, sensationOf, bedFor, pingHz, heatAt, voyageHref, brainHref } from './bodymap-data.js';
 
 const $ = id => document.getElementById(id);
 const KEY = 'usm-bodymap-v1', BUOYS = 'usm-somabuoys-v1';
@@ -185,7 +185,8 @@ function list() {
       <div class="bm-row"><select data-k="sensation">${SENSATIONS.map(x => `<option value="${x.id}"${x.id === s.sensation ? ' selected' : ''}>${x.label}</option>`).join('')}</select>
       <select data-k="intensity">${INTENSITY.map((x, i) => `<option value="${i}"${i === s.intensity ? ' selected' : ''}>${i} ${x}</option>`).join('')}</select>
       <select data-k="feeling"><option value="">(no feeling)</option>${FEELINGS.map(x => `<option${x === s.feeling ? ' selected' : ''}>${x}</option>`).join('')}</select></div>
-      <div class="bm-row"><a class="bm-go" href="${voyageHref(s)}">GO INSIDE ▸</a> <small>${bedFor(s)}</small>${launched ? ' <small class="bm-buoy">SOMABUOY ON STATION</small>' : ''} <button type="button" data-del>✕</button></div>`;
+      <div class="bm-row"><a class="bm-go" href="${voyageHref(s)}">GO INSIDE ▸</a> <small>${bedFor(s)}</small>${launched ? ' <small class="bm-buoy">SOMABUOY ON STATION</small>' : ''} <button type="button" data-del>✕</button></div>
+      <div class="bm-row"><a class="bm-brain" href="${brainHref(s, 's1')}" title="The patch of the somatosensory cortex where this place is mapped (the other side of the brain)">THE BRAIN'S MAP ▸</a> <a class="bm-brain" href="${brainHref(s, 'insula')}" title="The insula: where the body's sensations are felt">WHERE IT IS FELT ▸</a></div>`;
     ul.append(li);
   }
   $('bm-count').textContent = state.spots.length ? `${state.spots.length} spot${state.spots.length > 1 ? 's' : ''}; ${buoys().filter(b => state.spots.some(s => s.id === b.spot)).length} buoys on station` : 'Click the body where something is felt.';
