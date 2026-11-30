@@ -334,9 +334,11 @@ function frame() {
   const t = clock.getElapsedTime();
   const beat = Math.pow(Math.max(0, Math.sin(t * Math.PI * 2 * 64 / 60)), 8);
   lineMaterial.uniforms.uTime.value = t;
-  lineMaterial.uniforms.uBeat.value = state.skin === 'field' ? beat : 0;
-  ship.position.y = 0.05 * Math.sin(t * 0.6);
-  controls.update();
+  if (!state.shrinking) {
+    lineMaterial.uniforms.uBeat.value = state.skin === 'field' ? beat : 0;
+    ship.position.y = 0.05 * Math.sin(t * 0.6);
+    controls.update();
+  }
   renderer.render(scene, camera);
   drawRadar(t);
   requestAnimationFrame(frame);
@@ -410,6 +412,44 @@ function leave() {
   history.replaceState(null, '', `${location.pathname}?${q}`);
 }
 $('sh-enter').addEventListener('click', enter);
+
+// ---------------------------------------------------------------- the film's shrink (phase 4): seen from outside, the
+// ship grows small and the world large (the dock's grid opens out a decade at a time), then you are aboard at the floor
+async function shrinkTo(levelId) {
+  await loadCockpit();
+  const target = Math.max(0, cockpit.floors.findIndex(l => l.id === levelId));
+  const up = target > cockpit.level ? 1 : -1;        // a larger floor grows the ship, a smaller one shrinks it
+  const steps = Math.max(1, Math.abs(cockpit.level - target)), start = performance.now(), dur = 900 + 450 * Math.min(steps, 8);
+  state.shrinking = true;
+  const cam0 = camera.position.clone();
+  await new Promise(done => {
+    const step = now => {
+      const k = Math.min(1, (now - start) / dur), e = k * k * (3 - 2 * k);
+      const s = Math.pow(10, up * 2.2 * e);           // the ship: about two hundred times smaller (or larger)
+      ship.scale.setScalar(s);
+      grid.scale.setScalar(Math.pow(10, -up * 1.6 * e));   // the world: its lines open out (or close in)
+      grid.material.opacity = 0.35 * (1 - 0.6 * e);
+      // the camera holds while the ship dwindles (as the film's does), then dives in after it
+      const dive = e < 0.5 ? 1 : 1 + (Math.max(s, 0.03) - 1) * ((e - 0.5) * 2);
+      camera.position.copy(cam0).multiplyScalar(up < 0 ? dive : 1);
+      camera.lookAt(0, ship.position.y, 0);
+      lineMaterial.uniforms.uBeat.value = 0.5 + 0.5 * Math.sin(now / 60);   // the field flickers as it changes size
+      if (k < 1) requestAnimationFrame(step); else done();
+    };
+    requestAnimationFrame(step);
+  });
+  cockpit.level = target;
+  document.body.classList.add('in-cockpit');
+  showCockpit();
+  ship.scale.setScalar(1); grid.scale.setScalar(1); grid.material.opacity = 0.35;
+  state.shrinking = false;
+}
+$('sh-shrink').addEventListener('click', () => shrinkTo($('sh-shrink-to').value));
+loadCockpit().then(() => {
+  const sel = $('sh-shrink-to');
+  sel.innerHTML = cockpit.floors.map((l, i) => `<option value="${l.id}">${i + 1} · ${l.label}</option>`).reverse().join('');
+  sel.value = 'cellular-synaptic';
+});
 $('sh-leave').addEventListener('click', leave);
 $('sh-app').addEventListener('click', () => { location.href = `./index.html#${canopyHash().replace('&ui=clean&layout=desktop', '')}`; });
 $('sh-level').addEventListener('input', e => { cockpit.level = Number(e.target.value); showCockpit(); });

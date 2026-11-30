@@ -98,6 +98,15 @@ ok(!(await page.evaluate(() => document.body.classList.contains('in-cockpit'))) 
 await page.goto(`${base}/ship.html?view=cockpit&level=stellar`);
 await page.waitForFunction(() => window.ship?.cockpit.level === 'stellar', null, { timeout: 30000 }).catch(() => {});
 ok((await page.evaluate(() => window.ship.cockpit)).level === 'stellar', 'the address opens the cockpit at a floor');
+// the film's shrink (phase 4): from the dock to a floor, aboard at the end
+await page.goto(`${base}/ship.html?skin=field`);
+await page.waitForFunction(() => window.ship && document.querySelector('#sh-shrink-to').options.length === 21, null, { timeout: 30000 });
+await page.selectOption('#sh-shrink-to', 'cellular-synaptic');
+await page.click('#sh-shrink');
+await page.waitForTimeout(1100);
+await page.screenshot({ path: `${out}shrink.png` });
+await page.waitForFunction(() => document.body.classList.contains('in-cockpit'), null, { timeout: 15000 }).catch(() => {});
+ok((await page.evaluate(() => window.ship.cockpit)).level === 'cellular-synaptic' && (await st()).view === 'cockpit', 'SHRINK: the ship grows small, the world large; aboard at the cell');
 ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
 
 await browser.close();

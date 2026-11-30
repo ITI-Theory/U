@@ -10000,7 +10000,10 @@ H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseT
       the screens' channel: the canopy answers, and every other open screen; space too); THE APP ▸ opens the full
       machine where the ship is; `?view=cockpit&level=stellar&era=…` opens aboard. Left: the dual clock and the
       panels as cockpit screens. `check:ship` 24 ok.)
-- [ ] Phase 4: the film's shrink: from outside, the lever down shrinks the ship into the world (the voyage's shrink).
+- [x] Phase 4: the film's shrink: from outside, the lever down shrinks the ship into the world (the voyage's shrink).
+      (30 Nov, Copilot: SHRINK TO a floor ▸ in the dock: the camera holds while the ship dwindles (about two hundred
+      times) and the grid opens out, then dives in after it, and you are aboard at the floor; a larger floor grows the
+      ship instead. `check:ship` 25 ok, a frame mid-shrink in bld/ship/shrink.png.)
 - [ ] Phase 5: START as a setting: the vessel (default) or THE WORLDS; tours and addresses unchanged.
 
 ## ISS-146: The body map and the SOMABUOY: a body scan, the journey inside, the source that stays — OPEN
