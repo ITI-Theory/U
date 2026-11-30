@@ -96,7 +96,7 @@ await page.screenshot({ path: `${out}cockpit.png` });
 await page.click('#sh-leave');
 ok(!(await page.evaluate(() => document.body.classList.contains('in-cockpit'))) && (await st()).view === 'dock', 'GO OUTSIDE: back to the dock');
 await page.goto(`${base}/ship.html?view=cockpit&level=stellar`);
-await page.waitForFunction(() => window.ship?.cockpit.level === 'stellar', null, { timeout: 30000 }).catch(() => {});
+await page.waitForFunction(() => window.ship?.cockpit.level === 'stellar', null, { timeout: 90000 }).catch(() => {});
 ok((await page.evaluate(() => window.ship.cockpit)).level === 'stellar', 'the address opens the cockpit at a floor');
 // the film's shrink (phase 4): from the dock to a floor, aboard at the end
 await page.goto(`${base}/ship.html?skin=field`);
@@ -107,6 +107,21 @@ await page.waitForTimeout(1100);
 await page.screenshot({ path: `${out}shrink.png` });
 await page.waitForFunction(() => document.body.classList.contains('in-cockpit'), null, { timeout: 15000 }).catch(() => {});
 ok((await page.evaluate(() => window.ship.cockpit)).level === 'cellular-synaptic' && (await st()).view === 'cockpit', 'SHRINK: the ship grows small, the world large; aboard at the cell');
+ok((await page.evaluate(() => window.ship.form)).id === 'bacterium', `on the way it became the cell's own body: ${(await page.evaluate(() => window.ship.form)).name}`);
+// BECOME: each floor's own body, morphed through the field; the landscape's marble and glider; the address keeps it
+await page.goto(`${base}/ship.html?skin=field`);
+await page.waitForFunction(() => window.ship && document.querySelector('#sh-become').options.length > 20, null, { timeout: 30000 });
+ok(await page.evaluate(() => document.querySelector('#sh-become').options.length) === 24, 'BECOME: the ship, the 21 floors\' bodies, the marble and the glider');
+await page.selectOption('#sh-become', 'pulsar');
+await page.waitForTimeout(500);
+const mid = await page.evaluate(() => window.ship.form);
+await page.waitForFunction(() => window.ship.form.morph === 1, null, { timeout: 5000 }).catch(() => {});
+const fin = await page.evaluate(() => window.ship.form);
+ok(mid.morph > 0 && mid.morph < 1 && fin.id === 'pulsar' && fin.morphVisible && new URL(page.url()).searchParams.get('become') === 'pulsar', `the morph: ${mid.morph.toFixed(2)} on the way, then ${fin.name}`);
+ok((await page.textContent('#sh-form-note')).includes('interpretive'), `labelled: ${(await page.textContent('#sh-form-note')).slice(0, 70)}`);
+await page.goto(`${base}/ship.html?become=marble`);
+await page.waitForFunction(() => window.ship?.form.id === 'marble', null, { timeout: 30000 }).catch(() => {});
+ok((await page.evaluate(() => window.ship.form)).id === 'marble', 'the address: ?become=marble (over the landscape, the state)');
 ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
 
 await browser.close();

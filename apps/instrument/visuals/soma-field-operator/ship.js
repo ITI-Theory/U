@@ -14,6 +14,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { regionAt, sensationOf, voyageHref } from './bodymap-data.js';
+import { FORMS, formFor, formLines, resample, MORPH } from './vessel-forms.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -248,7 +249,63 @@ shroud.position.z = zAt(RING.u);
 solid.add(shroud);
 ship.add(solid);
 
-const state = { skin: 'wire', density: 32, sketch: 0, client: false, pokes: 0, lines: 0, view: 'dock' };
+const state = { skin: 'wire', density: 32, sketch: 0, client: false, pokes: 0, lines: 0, view: 'dock', form: 'ship', morph: 1 };
+
+// ---------------------------------------------------------------- what the vessel becomes (vessel-forms.js)
+// A second wire geometry, always 64 lines of 48 points, morphed from one form into the next; the field's shader runs
+// on it as on the hull. At the dock the vessel is the ship; at a floor it becomes that floor's own body.
+const MP = MORPH.points, ML = MORPH.lines;
+const morphGeo = new THREE.BufferGeometry();
+{
+  const s = [], id = [];
+  for (let k = 0; k < ML; k++) for (let i = 1; i < MP; i++) { s.push((i - 1) / (MP - 1), i / (MP - 1)); id.push(k, k); }
+  morphGeo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(ML * (MP - 1) * 2 * 3), 3));
+  morphGeo.setAttribute('aS', new THREE.Float32BufferAttribute(s, 1));
+  morphGeo.setAttribute('aLine', new THREE.Float32BufferAttribute(id, 1));
+}
+const morphWires = new THREE.LineSegments(morphGeo, lineMaterial);
+morphWires.frustumCulled = false;
+morphWires.visible = false;
+ship.add(morphWires);
+let formFrom = null, formTo = null;
+const shipPoints = () => resample(hullLines(state.density, 0).map(l => l.pts));
+const formPoints = id => (id === 'ship' ? shipPoints() : resample(formLines(id)));
+function setMorph(k) {
+  const pos = morphGeo.attributes.position.array;
+  let o = 0;
+  for (let l = 0; l < ML; l++) for (let i = 1; i < MP; i++) for (const j of [i - 1, i]) {
+    const b = (l * MP + j) * 3;
+    for (let c = 0; c < 3; c++) pos[o++] = formFrom[b + c] + (formTo[b + c] - formFrom[b + c]) * k;
+  }
+  morphGeo.attributes.position.needsUpdate = true;
+}
+function showForm() {
+  const isShip = state.form === 'ship' && state.morph >= 1;
+  if (wires) wires.visible = isShip;
+  morphWires.visible = !isShip;
+  solid.visible = state.skin === 'silver' && isShip;
+  // a form that is not the ship has no silver hull: under SILVER its lines are drawn as WIRE
+  lineMaterial.uniforms.uSkin.value = state.skin === 'silver' && !isShip ? 0 : { wire: 0, field: 1, silver: 2 }[state.skin];
+  const f = FORMS[state.form];
+  $('sh-form-note').textContent = `${f.name}: ${f.what}.${state.form === 'ship' ? '' : ' The body is the level\'s own (sourced); the vessel becoming it is the programme\'s picture (interpretive).'}`;
+  if ($('sh-become').value !== state.form) $('sh-become').value = state.form;
+}
+function morphTo(id, ms = 1200) {
+  if (!FORMS[id]) return Promise.resolve();
+  formFrom = state.morph < 1 && formTo ? formTo : formPoints(state.form);
+  formTo = formPoints(id);
+  state.form = id; state.morph = 0;
+  showForm();
+  const start = performance.now();
+  return new Promise(done => {
+    const step = now => {
+      const k = Math.min(1, (now - start) / ms), e = k * k * (3 - 2 * k);
+      state.morph = e; setMorph(e);
+      if (k < 1) requestAnimationFrame(step); else { state.morph = 1; showForm(); const q = new URLSearchParams(location.search); if (id === 'ship') q.delete('become'); else q.set('become', id); history.replaceState(null, '', `${location.pathname}?${q}`); done(); }
+    };
+    requestAnimationFrame(step);
+  });
+}
 function rebuild() {
   if (wires) { ship.remove(wires); wires.geometry.dispose(); }
   const lines = hullLines(state.density, state.sketch);
@@ -259,7 +316,7 @@ function rebuild() {
   lineMaterial.uniforms.uSkin.value = skin;
   lineMaterial.uniforms.uSketch.value = state.sketch;
   lineMaterial.blending = skin === 0 && state.sketch > 0.5 ? THREE.NormalBlending : THREE.AdditiveBlending;
-  solid.visible = state.skin === 'silver';
+  showForm();
   $('sh-density-out').textContent = `${state.density} · ${state.lines} lines`;
   $('sh-sketch-out').textContent = state.sketch.toFixed(2);
   document.querySelectorAll('[data-skin]').forEach(b => b.classList.toggle('is-on', b.dataset.skin === state.skin));
@@ -268,7 +325,8 @@ function rebuild() {
     field: 'FIELD: the wires are field lines. The hull breathes with the heartbeat, shocks run down the wires, a poke rings over it: the vessel is a field excitation holding its shape (interpretive).',
     silver: 'SILVER: polished, for Hawkwind\'s Silver Machine; the field lines faint over it.',
   }[state.skin];
-  const q = new URLSearchParams({ skin: state.skin, density: state.density, sketch: state.sketch });
+  const q = new URLSearchParams(location.search);
+  q.set('skin', state.skin); q.set('density', state.density); q.set('sketch', state.sketch);
   history.replaceState(null, '', `${location.pathname}?${q}`);
 }
 
@@ -422,6 +480,7 @@ async function shrinkTo(levelId) {
   const steps = Math.max(1, Math.abs(cockpit.level - target)), start = performance.now(), dur = 900 + 450 * Math.min(steps, 8);
   state.shrinking = true;
   const cam0 = camera.position.clone();
+  morphTo(formFor(cockpit.floors[target].id), dur * 0.9);   // on the way it becomes the floor's own body
   await new Promise(done => {
     const step = now => {
       const k = Math.min(1, (now - start) / dur), e = k * k * (3 - 2 * k);
@@ -445,10 +504,17 @@ async function shrinkTo(levelId) {
   state.shrinking = false;
 }
 $('sh-shrink').addEventListener('click', () => shrinkTo($('sh-shrink-to').value));
+$('sh-become').addEventListener('change', e => morphTo(e.target.value));
 loadCockpit().then(() => {
   const sel = $('sh-shrink-to');
   sel.innerHTML = cockpit.floors.map((l, i) => `<option value="${l.id}">${i + 1} · ${l.label}</option>`).reverse().join('');
   sel.value = 'cellular-synaptic';
+  $('sh-become').innerHTML = `<option value="ship">${FORMS.ship.name}</option>`
+    + cockpit.floors.map((l, i) => `<option value="${formFor(l.id)}">${i + 1} · ${l.label}: ${FORMS[formFor(l.id)].name.toLowerCase()}</option>`).reverse().join('')
+    + `<option value="marble">THE LANDSCAPE: ${FORMS.marble.name.toLowerCase()}</option><option value="glider">THE LANDSCAPE: ${FORMS.glider.name.toLowerCase()} (flying over)</option>`;
+  const b = params.get('become');
+  if (b && FORMS[b] && b !== 'ship') { formFrom = formTo = formPoints(b); setMorph(1); state.form = b; }
+  showForm();
 });
 $('sh-leave').addEventListener('click', leave);
 $('sh-app').addEventListener('click', () => { location.href = `./index.html#${canopyHash().replace('&ui=clean&layout=desktop', '')}`; });
@@ -540,6 +606,6 @@ if (params.get('view') === 'cockpit') {
     showCockpit();
   });
 }
-window.ship = { get state() { return { ...state }; }, get cockpit() { return { level: cockpit.floors[cockpit.level]?.id, era: cockpit.eras[cockpit.era]?.id ?? null, floors: cockpit.floors.length, canopy: $('sh-canopy').src ? canopyHash() : null }; },
+window.ship = { get state() { return { ...state }; }, get form() { return { id: state.form, morph: state.morph, name: FORMS[state.form].name, morphVisible: morphWires.visible }; }, get cockpit() { return { level: cockpit.floors[cockpit.level]?.id, era: cockpit.eras[cockpit.era]?.id ?? null, floors: cockpit.floors.length, canopy: $('sh-canopy').src ? canopyHash() : null }; },
   get radar() { const c = $('sh-radar'), r = c.getBoundingClientRect(), k = r.width / c.width; return radar.contacts.map(s => ({ id: s.id, buoy: s.buoy, x: r.left + s.px * k, y: r.top + s.py * k })); },
   poke, enter, leave, set skin(s) { state.skin = s; rebuild(); }, set density(d) { state.density = d; rebuild(); }, set sketch(k) { state.sketch = k; rebuild(); } };

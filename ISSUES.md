@@ -10005,6 +10005,19 @@ H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseT
       times) and the grid opens out, then dives in after it, and you are aboard at the floor; a larger floor grows the
       ship instead. `check:ship` 25 ok, a frame mid-shrink in bld/ship/shrink.png.)
 - [ ] Phase 5: START as a setting: the vessel (default) or THE WORLDS; tours and addresses unchanged.
+- [x] (30 Nov 03:5x, Copilot; the author: "we can't just be humanoid at all scales, we have to become it"; his choices:
+      the forms as proposed, the marble and the glider over the landscape, the morph through the field) What the vessel
+      becomes (vessel-forms.js; BECOME in the dock; SHRINK becomes the floor's body on the way): a dependent type,
+      Vessel : (σ : Level) → Type (the chats' "the dependent type is the ultimate shape-shifting pill"; Being Barbie all
+      the way). Each floor's own body: a wave packet, a closed string, a nucleon (three quarks, their flux tubes), an atom
+      (its orbitals), a kinesin walking its microtubule, a bacterium (nature's submarine), a travelling wave over the
+      cortex, a person, a bird of a murmuration, a glider, a drop of water, a planet, a comet, a star, a pulsar (the
+      universe's beacon), a spiral arm, a globular cluster, a galaxy, a galaxy group, a light cone, a node of the web;
+      over the abstract landscape, the marble (being the state) and the glider (flying over). Every form is 64 lines of
+      48 points, so one morphs into the next point by point and the field's shocks and heartbeat run through it; the
+      inside stays the cockpit. The bodies sourced as the levels' entities, the becoming interpretive. `check:ship`
+      31 ok; every form in bld/ship/forms/ (sheet.png). For the author: the forms' look (the bird and the brain's
+      wave are the weakest).
 
 ## ISS-146: The body map and the SOMABUOY: a body scan, the journey inside, the source that stays — OPEN
 {{Tags area.app}}
