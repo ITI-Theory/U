@@ -4748,6 +4748,9 @@ extension is wanted as the back door for distribution, after Mk 1.
       or to route elsewhere (implemented, parked, discarded):
       20260515_235128 lean-scribe-plugin: Lean Scribe as a plugin project, starting from the paper written; three
         writing styles.
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260515_235128
+      lean-scribe-plugin: open. Lean Scribe as a plugin project with three writing styles (the app's SCRIBE,
+      scribe.js, is a read-only reader).
 
 ---
 
@@ -5119,6 +5122,14 @@ filing for SOMAGRAM, check before a commercial cover).
         photogrammetry, neuro-phenomenology as its name.
       20260506_05 art-movement: Art by instructions, a type generator, the manual compiled with its proof as its
         hash; the neuro-symbolic art movement; where [T]-Theory is going; the gateway drug into pure Lean.
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261006_190130
+      art-book: built. The Field Atlas, A3 landscape for printfactory.ch (Part2/book/field-atlas).
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260506_05
+      art-movement: partly built. Field Realism, the art movement, is written (Part2/book/t-theory); not built: art
+      by instructions, a type generator, the manual compiled with its proof as its hash.
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260501_04
+      mountain-cinema, 20260506_05 mountain-installation and 20260605_204722 art-and-drift: the author's. The
+      projection under a tarp, the installation carried up, the drones and the Eiger.
 
 ## ISS-098: Levels of visualisation, by viewer (double dispatch) — CLOSED
 {{Tags area.visualize, area.app, area.books}}
@@ -5552,6 +5563,13 @@ the brain's EMF, perhaps quantum. Copilot's reading:
         threshold plane flash into matter ("if we can do this, we have nailed this project"); at 8D a halo of EMF
         joining its neighbours; a 2D/3D switch; cells drawn like a textbook's. The human level's sub-threshold sea and
         threshold plane came from it (ISS-052); level I's matter from the foam is not built yet.
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260612_184004
+      field-visuals: built. The field as a surface with its 4D/8D/11D layers (explorer3d.js), thoughts igniting as
+      they cross the threshold (atrium3d.js), the 2D/3D switch, POKE at every level.
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260825_025816
+      foam-visual and poke-foam: partly built. The foam is drawn (flight3d.js's quantum foam, atrium3d.js's thoughts
+      rising from it) and POKE strikes every level; not drawn: matter appearing from the excited foam, the poke as
+      the energy that creates a particle, the lowest Green's propagator as the string.
 
 ## ISS-105: The Soma Machine as one instrument: the design (the show piece) — OPEN
 {{Tags area.app}}
@@ -5795,6 +5813,10 @@ grammar's three gaps closed by it.
       or to route elsewhere (implemented, parked, discarded):
       20260825_025816 poke-table: BRECVEMA as input or response; a poke button per level; a belief as a poke; fight,
         flight, freeze as different Green's functions.
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260825_025816
+      poke-table: partly built. BRECVEMA sits under POKE ▾ (MECHANISMS, explorer.js) and there is a POKE at every
+      level; not built: a belief as a poke; fight, flight and freeze as different Green's functions (the mini golf
+      has them as basins, minigolf3d.js, not as propagators).
 
 ## ISS-106: Where could [T]-Theory have an impact? Einstein, wormholes, and a casino survey — CLOSED
 
@@ -6166,6 +6188,10 @@ clear of therapy claims.
       or to route elsewhere (implemented, parked, discarded):
       20260928_223150 se-fusion: SpaceEngine in 3D fused with his photos; holo-gauze; several projectors; the PC.
       20260511_09 mandelbrot-music: 3D Mandelbrots synced to music, now or on a later rig.
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260511_09
+      mandelbrot-music and 20260928_223150 se-fusion: open. The Mandelbulb is in the tunnel (tunnel3d.js) and the
+      show pokes on each drop (show.js); not built: the Mandelbulb synced to the music, and SpaceEngine in 3D fused
+      with the author's photos (the author's rig).
 
 ## ISS-113: The organisation's READMEs, and the old jokes worth keeping — CLOSED
 
@@ -6602,6 +6628,21 @@ feelings can drive named parameters rather than guessed CCs, and presets can be 
       20261018_220300 scaler-nks: An NKS library for Scaler 3, like the one for Serum 2.
       20261020_124851 field-to-score: From the day's emotion knobs and heart rate to a score: MIDI first, the
         pipeline in steps.
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261017_134719
+      composer-conductor: built. Compose once, play live: the composer at compose time, the conductor at play time
+      (paper/soma/compose-once-play-live).
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260830_153930
+      nks-desk and 20261018_220300 scaler-nks: partly built. NKS presets are read (lib/audio/nks.py, make nks); not
+      built: the NKS screen with eight knobs (X-Touch Minis, the ERAE), a library for Scaler 3.
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261006_190130
+      music-score, 20261017_134719 score-196, sources-structure, split-counterpoint and morph-scales,
+      20261019_174001 suite-structure: the author's, with the studio standard's lanes (registry/studio) and the
+      conductor's pages (rooms.js) built. Left: Synesthesia and convolution, the 196-player set-up, the sources
+      scored, counterpoint at compose time, morphing between scales, the suite's movements.
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261020_124851
+      field-to-score, 20261109_001116 wall-of-sound-knob and emotion-to-music: open. MIDI out exists (midi-out.js,
+      music-score.js); not built: the day's knobs and heart rate to a score, the 0-10 wall-of-sound knob, the
+      emotion knobs driving timbre and morphing with their equations.
 
 ## ISS-119: The film written up: a paper (P26) and its chapter in Music and the Arts — OPEN
 
@@ -6802,6 +6843,16 @@ Monday it's symphonic orchestration". The rule, kept in docs/agent/CURRENT.md an
         headphone amp.
       20260509_08 track-plan: A production plan in four phases (the engine, harmony with Scaler, the ear candy, the
         arrangement).
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260509_08
+      track-plan, 20260813_010131 music-mini-pc, 20260817_173527 controllers, 20260927_152827 motu-live,
+      20261008_190711 music-studio, 20261111_003044 studio-screens and controllers, 20261111_011130 dj-routing and
+      controller-cheatsheet, 20261113_211502 guitar-rig: the author's studio. Built for it: the Twisters' input
+      (apps/instrument/midi_input.py), the console (console.js), the deck (registry/audio/console.yaml), the screens
+      (screens.js, spacedesk).
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261017_213255
+      emotion-mixer and 20261109_001116 reading-workflow: partly built. The console after Console 1 over the
+      author's plugins (console.js, lib/audio/console_index.py) and the first session's steps (Me/music/README.md);
+      left: a strip per emotion, fully automated, and the reading-first workflow tried.
 
 ## ISS-121: The [T]-Elevator (the Televator): one device for every move, and the moving map — OPEN
 
@@ -6850,6 +6901,16 @@ between descriptions.
       Philosophy book (the author's call).
 - [x] (27 Nov) The chats' threads queued here (`chats.py route`, checked against this issue): 20261025_160728 app-features (the elevator keeps the scale feeling), 20261007_222230 sideways-time.
 - [x] (27 Nov) Also queued here: 20260817_173527 time-in-app (a time slider, forward time).
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260817_173527
+      time-in-app: half built. The time slider (time-axis.js); left: the app running in Lean inside the editor
+      (Neovim's :SherlockProve asks Lean about one declaration, apps/nvim; not the app).
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261007_222230
+      sideways-time: partly built. Three screens kept in step (screens.js) and the Televator's moves (televator.js);
+      left: parallel zooms side by side, and sideways through time like a DJ's deck.
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261025_160728
+      app-features: built. Be the size (the film, registry/tours/film-be-the-size.yaml), ROOTED between floors
+      (main.js), the towers of code (sherlock/towers.py, the Root Monster's tour), FLY ▸ on every floor; the
+      symphony is ISS-124's.
 
 ## ISS-122: The rooms: the Music Room and the Cinema (beside the Engine Room and the Gallery) — OPEN
 
@@ -6875,6 +6936,8 @@ Thoughts (ISS-097) exist.
 - [~] (19 Oct 23:1x: the rooms are doors on the [T]-Elevator's map (registry/rooms.yaml `opens`), each opened with a doorway transition the sound hears; left: the Gallery as the asset registry's face, with ISS-120's pipeline) The rooms on the map: entered by doorway transitions; the Gallery as the public face of the asset
       registry (ISS-120's pipeline: a film frame a plate, a plate a book figure).
 - [x] (27 Nov) Queued here: 20261013_221741 holo-screen (a portable 3D screen or holo-gauze for the Cinema).
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261013_221741
+      holo-screen: the author's. A portable 3D screen or holo-gauze on microphone stands.
 
 ## ISS-123: Text as a 4x4: four authors, chosen per passage — OPEN
 
@@ -6961,6 +7024,16 @@ the theme instead of inventing notes); 3 the orchestration and the printed score
       or to route elsewhere (implemented, parked, discarded):
       20261020_124851 tune-copyright: Is a hummed, recorded tune the author's own.
       20261118_215825 sherlock-on-music: Sherlock on music scores: a requirement in a Lean file and its check.
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261020_124851
+      the-hook and voice-seed: built 29 Nov. The hook from the author's voice to a theme and a piece
+      (Me/music/hook.py, make hook-ready); the spoken tour as the seed is the first session's to try.
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261118_215825
+      sherlock-on-music: built. The score as a Lean requirement with its check (the River Film's score,
+      paper/proofs/Movie.lean; TTheory/P25.lean).
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261020_124851
+      tune-copyright, 20261023_202404 voice-to-song, 20261101_161018 voice-orchestra, 20261113_110301 vocal-models,
+      text-to-song and text-to-song-rule, 20261118_215825 symphony-before-release: the author's sessions (from 1
+      Dec, Ableton set up). Melodyne is in the first session's steps (Me/music/README.md).
 
 ## ISS-125: Scenes, recorded once: the 30-minute film "Be the size" and the tours from the same scenes — OPEN
 
@@ -7005,6 +7078,9 @@ quieter, pulsing background ... that would show the field working".
 
 - [x] (27 Nov) The chats' threads queued here: 20261027_221653 real-video-per-scale and moon-film, 20261031_232755
       photo-to-spaceengine, 20261103_012607 scope-to-spaceengine (real footage per scale, morphing into SpaceEngine).
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261027_221653
+      moon-film and real-video-per-scale, 20261031_232755 photo-to-spaceengine, 20261103_012607
+      scope-to-spaceengine: the author's (the telescope, the camera, SpaceEngine).
 
 ## ISS-126: USC: the chats as Lean models (Sherlock on the chats) — IN-PROGRESS
 {{Tags area.sherlock, area.ops}}
@@ -7252,6 +7328,24 @@ directly or through a core; 26 Nov, USC as Sherlock and MTC, the `{{usc:...}}` t
         or the flaw).
       20261126_140957 nlm-format: The format for NotebookLM once tagged: Markdown, a USC manifest and an open agenda
         (not PDF, N3 or Lean).
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260605_204722
+      combine-two-models and 20260612_184004 federated-to-one: built. The papers' Lean as one model (TTheory/, one
+      Lake library importing them; sherlock/ChatQueries.lean asks it).
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261118_215825
+      python-to-lean: partly built. The ledger, the tags and the make targets are Lean (sherlock/Ledger, Tag,
+      UscTargets); Sherlock's driver is still Python.
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261122_173241
+      generate-equations, 20261126_140957 old-proofs-emf and new-physics: open (USF research). USC as a generator of
+      new equations; Einstein's 3D to 4D redone with the 3D EMF; quantum gravity as a test.
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261123_171439
+      md-to-lean: partly built. The chats and the issues compile to Lean (chats.py claims_lean, issues_lean) and the
+      books are modelled (TTheory/Books); not built: each Markdown file to a Lean file in the build directory.
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261126_140957
+      architecture-md: open. docs/SHERLOCK.md has USC's working record; no ARCHITECTURE.md with Sherlock, the
+      linker, MTC, Moriarty, the tags and the visual audit.
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261126_140957
+      nlm-format: open. The NotebookLM pack as Markdown with a USC manifest and an open agenda (the H-AL scope
+      check's pack, 30 Nov, is the first).
 
 ## ISS-127: USM as a model: what the Soma Machine shows, and its options from 4D up — OPEN
 {{Tags area.app, area.sherlock, area.visualize, project.soma-field-operator}}
@@ -7526,6 +7620,41 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
         Televator (sideways into the mind, wormholes).
       20261127_033130 usm-body-graphics: USM: the 80K of inner-body graphics in the chats; the UI after Pilot2ATC
         and SpaceEngine.
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260818_175047
+      einstein-wireframes: built. The gravity question (questions.js, ISS-046): Einstein's GR beside the programme's
+      Green function for the same mass, the same bending near it, parting only near 1/k.
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260830_150157
+      emf-projection: not built. The emotional state as a 3D field of light projected round the person, fed back
+      through the eyes, no body sensors (an installation; the projection rig is ISS-097/122's).
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261006_190130
+      app-explorer and 20261008_190711 app-design: built. PROVE (apps/nvim, :SherlockProve), the great hall as the
+      atrium standard (atrium3d.js), BRECVEMA under POKE, SOMA WORLD (worlds3d.js), the Gestalt presentation
+      (registry/tours/hal-gestalt.yaml); the questions to the machine (questions.js), the fractal flight, the mini
+      golf, the era themes, SNAP's somagrams, the elevator, stereo depth, the palace.
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261027_221653
+      wireframe-terrain: not built. A wireframe model of the valleys with the roads and car parks, projected, in
+      Three.js (the explorer's 4D terrain is the field's, not the valley's).
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261120_140700
+      usc-in-sm: built. USC in the Engine Room (screens.js, sherlock/usc.py app) and its own screen (?screen=usc);
+      the REPL is Neovim's (ISS-144).
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261120_140700
+      drift-branches: partly built. The forks' branches offered and not taken are in the chat model
+      (sherlock/Tag/Basic.lean), the Televator goes sideways (televator.js), and the threads are drawn as a graph
+      (sherlock/devgraph.py, bld/sherlock/development-*.svg, 30 Nov); left: the branch stack and the graph of
+      thoughts in USM (a Cytoscape.js screen reading development.json).
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261120_172621
+      sherlock-glasses: not built. Sherlock's glasses display (His Last Vow): words appearing beside what is looked
+      at (the voyage's HUD, voyage.html, is the spacecraft half).
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261121_220226
+      rhythm-per-scale and flying-abstract: built. The dual clock with each level's own waveform and a live trace
+      (dual-clock.js); the abstract flight over the field's mountains (explorer3d.js, FLY ▸, flight3d.js).
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261126_140957
+      dimensions: partly built. 4D, 8D and 11D as the elevator's lamps and the explorer's layers, the limbic 1D as
+      the barrier (the atlas's figures); left: the mind's 3D as a sideways shift at every level.
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261127_033130
+      usm-body-graphics: built 29-30 Nov. The voyage (voyage.html: the body's arteries, the shrink into the
+      capillaries and a cell); the UI after Pilot2ATC and SpaceEngine (eye.js's BAR, panels.js's dock,
+      route-drawer.js).
 
 ## ISS-128: Equations: every Pandoc equation matched to its Lean — CLOSED
 {{Tags area.sherlock, area.proofs, area.papers}}
@@ -8293,6 +8422,8 @@ Plan (each a box; the AUTHOR's are on the desk, ISS-081):
 - [ ] Register The Evolution and Background in Dist/PAPERS.yaml (collections) when drafted, with spine titles
       "[T] The Evolution" and "[T] Background" (never "[T]-Theory" twice on a spine).
 - [x] (27 Nov) Queued here: 20261106_155243 outreach (after the release: comments off, pull requests on, a chat channel).
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261106_155243
+      outreach: the author's, after the release.
 - [ ] (author, 28 Nov 01:50: "a neat standalone product, shipped with a gui (USM with some startup flag...), a
       dev environment (USM) and a test suite (USF)... sneaky me...") USC as the standalone product, the other
       two in its service: USM started with a flag (a role, as the app's screens have: `role=usc`) as USC's GUI
@@ -8491,6 +8622,12 @@ the chats are full of, and what a course reader lacks.
       20261127_033130 chats-to-course: Another AI's reading of the chats, from chaos to order: the course's
         background.
       (29 Nov 23:4x) chats-to-course routed implemented: it is this book (books/T-Theory/background).
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260807_144656
+      public-notebook and 20260807_144833 ask-the-theory: built. MOTHER, the public notebook
+      (apps/instrument/mother/README.md), 'ask the theory' first in the presence (registry/presence.yaml, ISS-111).
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260810_025721
+      reader-questions: open. The readers' questions (how long the programme would have taken before AI, and others)
+      as a page.
 
 ## ISS-135: Ideas from the chats waiting for a home (the loose ends no issue covered) — OPEN
 {{Tags area.sherlock}}
@@ -8729,6 +8866,8 @@ Sherlock could check), and whom to approach and how. The threads, queued here:
 - [ ] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
       or to route elsewhere (implemented, parked, discarded):
       20260817_173527 juslin-email: An email to Patrik Juslin about BRECVEMA; his current work.
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260817_173527
+      juslin-email: the author's. An email to Patrik Juslin about BRECVEMA.
 
 ## ISS-138: First impressions: polish before "please review" — IN-PROGRESS
 {{Tags area.release}}
@@ -9493,6 +9632,11 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
         model.
       20261127_033130 nextkb-frames: NextKB's frame and model extraction, QP and analogical processing in Lean (23
         Nov): read the chats again.
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261127_033130
+      model-t-theory: built. The levels and [T]-Theory as a Lean model (TTheory/).
+- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261127_033130
+      nextkb-frames: partly built. NextKB's lexicon is used (TTheory/Experiments/ControlledEnglish.lean); not built:
+      frame and model extraction, QP and analogical processing in Lean.
 
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — OPEN
 {{Tags area.app, area.sherlock, area.theory}}
