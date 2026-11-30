@@ -8,6 +8,16 @@ the other working documents are listed in [docs/agent/README.md](README.md).
 
 ## Now (30 Nov 2026, night: the vessel, the body map, meta-Sherlock; the ISS-130 sprint before it)
 
+- **30 Nov evening: one chat imported properly, its UAT, and the thoughts drawn.** The neovim-rice chat is the worked
+  example of importing one chat at a time (the steps: docs/SHERLOCK.md and Me's README; ISS-144 has its five open
+  threads). Its UAT gave GRAPH three new views (`graph.html?chat=STAMP`, `?view=network`, `?view=brain` with
+  `&split=1`: the thoughts in Yeo's seven networks, the hippocampus and the cerebellum, then the hemispheres, then 18
+  parts; registry/thought-regions.yaml is the author's to correct), THE THOUGHTS IN THE BRAIN (thoughts.html: every
+  thread a light in the real BodyParts3D brain), Cytoscape Desktop (`npm run cytoscape`; it needs a full Java 17 JDK)
+  and a chat marked up by its threads (`make -C sherlock chat-markup CHAT=STAMP`, private). START is a setting
+  (ISS-145 phase 5; THE WORLDS by default). The parser now reads the AI Exporter's layout. What the AI knows at the
+  start, and why it had to look up the import: ISS-147. HAL-UAT: two notebooks, the plan in ISS-145.
+
 - **The vessel (ISS-145, the author's design, 30 Nov).** The Soma Machine as a round sub drawn in lines (ship.html,
   VESSEL in the Engine Room): WIRE (density, a pencil sketch), FIELD (the hull breathes, shocks down the wires, POKE
   rings it; the vessel a field excitation, interpretive), SILVER (Hawkwind). The dock, ENTER, the cockpit (the canopy is
