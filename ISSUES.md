@@ -8662,6 +8662,8 @@ USF:
 - [ ] Run the tunnelling code tested on a simulated quantum computer on a real one (20260930_221057, real-quantum)
 - [ ] The Eiger North Face as the mirror for a laser measuring the valley's wobble (20261101_161018, eiger-laser)
 - [ ] Complexity theory, information theory (20261118_215825, theory-areas)
+- [ ] Trauma in the universe's history: the early epochs as a one-way window, U(0) against Me(0) (20260605_204722, universe-trauma)
+- [ ] The 196 helicopters with musicians, the orchestra on a roller coaster: a thought experiment for the swarm paper (20260605_204722, helicopter-orchestra)
 
 USM:
 - [ ] A bash CLI that plays the body double, with text to speech (20260614_191425, body-double-tool)
@@ -8672,11 +8674,14 @@ USM:
 - [ ] The valley as strings and the North Face as the soundboard: the cosmos and the Eiger as instruments; the North Face concerto (20261101_161018, north-face-concerto)
 - [ ] Separate the music from its abstract emotional definition; reverse-engineer the definition from a film score (Pulp Fiction's surf music) (20261109_001116, score-to-definition)
 - [ ] Inject the papers' C-PTSD, autism and ADHD field changes into the generated music (from poetry) (20261109_001116, conditions-in-music)
+- [ ] An exhibition that explains nothing: aligned to the visitor, then the music shifted to a C-PTSD baseline with the original still heard (20260605_204722, try-this-exhibition)
+- [ ] Morph a genre into another (punk to surf) and songs into each other like a DJ, driven by the field (20260605_204722, genre-morph)
 
 USC:
 - [ ] A doctor's diagnosis as a proof from states and facts (20260511_020410, diagnosis-proof)
 - [ ] What the semantic database does (20260515_235128, semantic-db)
 - [ ] A local AI model (RAG) over the 20 books, e.g. to ask how the theory differs from Einstein's; parked for the GPU prices (20261106_112758, local-rag)
+- [ ] Hunger and the will to survive: the literature, and the drive defined in H-AL (20260605_204722, will-to-survive)
 
 Ops:
 - [ ] 25-50 new domains as future work (marketing, journalism, vet, sales, acting) (20260817_173527, future-domains)
