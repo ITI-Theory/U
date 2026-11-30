@@ -7649,7 +7649,7 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       thoughts in USM (a Cytoscape.js screen reading development.json).
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261120_172621
       sherlock-glasses: not built. Sherlock's glasses display (His Last Vow): words appearing beside what is looked
-      at (the voyage's HUD, voyage.html, is the spacecraft half). (30 Nov 04:3x: built once the real body was in,
+      at (the voyage's HUD, voyage.html, is the spacecraft half). (30 Nov 04:1x: built once the real body was in,
       SHERLOCK'S GLASSES in the voyage's outside view: sixteen organs of BodyParts3D named where they are, each with
       its height in the body and its size measured from the model, in two columns that never overlap; on by default,
       a checkbox to hide them. `check:voyage`.)
