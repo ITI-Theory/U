@@ -80,6 +80,9 @@ RESPONSE = re.compile(r"^(?:#+[ \t]*)?\*\*Search(?:'|&#39;)s response:\*\*[ \t]*
 PASTED_DATE = re.compile(r"^(\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|"
                          r"December) 20\d\d)[ \t]*$", re.M)
 ACTION = re.compile(r'<ActionUnit query="([^"]*)"')
+EXPORTER = re.compile(r"^# you asked[ \t]*$", re.M)                       # AI Exporter's turns
+EX_TIME = re.compile(r"^message time:[ \t]*(.*)$", re.M)
+EX_RESPONSE = re.compile(r"^# [\w .-]+ response[ \t]*$", re.M)
 STATUS = {"pursued": ".pursued", "deferred": ".deferred", "drifted": ".drifted", "unexplored_fork": ".unexploredFork"}
 DISPOSITIONS = ("implemented", "queued", "parked", "discarded", "untriaged")
 
@@ -146,6 +149,17 @@ def parse(path: Path) -> dict:
                     q = clean(q)
                     if k and not any(o["after"] == k and o["text"] == q for o in offers):
                         offers.append({"after": k, "text": q})
+    elif EXPORTER.search(text):
+        # AI Exporter (a chat saved by hand from the browser or the phone): "# you asked", a "message time:" line,
+        # the prompt, then "# googlesearch response" (or another product's) and its answer
+        marks = list(EXPORTER.finditer(text))
+        for i, m in enumerate(marks):
+            stop = marks[i + 1].start() if i + 1 < len(marks) else len(text)
+            seg = text[m.end(): stop]
+            r = EX_RESPONSE.search(seg)
+            body = re.sub(r"\n-{3,}\s*$", "", seg[: r.start() if r else len(seg)].rstrip())  # the export's rule before the answer
+            when = EX_TIME.search(body)
+            add(EX_TIME.sub("", body), when.group(1).strip() if when else "", m.start())
     elif text.startswith("<!-- Phase Dot"):
         # Phase Dot's conversations (Me/chats/phase-dot; ISS-133): Google's activity, pasted. A prompt is the line
         # just before a bare date line ("28 April 2026"); the answer follows the date.
