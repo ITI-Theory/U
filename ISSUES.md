@@ -7628,9 +7628,14 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260818_175047
       einstein-wireframes: built. The gravity question (questions.js, ISS-046): Einstein's GR beside the programme's
       Green function for the same mass, the same bending near it, parting only near 1/k.
-- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260830_150157
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260830_150157
       emf-projection: not built. The emotional state as a 3D field of light projected round the person, fed back
       through the eyes, no body sensors (an installation; the projection rig is ISS-097/122's).
+      (30 Nov 23:04, Copilot: built as a view, the installation's picture: THE FIELD AROUND YOU (aura.html; AS A FIELD ▸
+      on the body map): the body map's spots as six shells of light round the real body (BodyParts3D's skin), lit by
+      the map's heat (the screened Green's function, spread wider), in the dominant feeling's colour, pulsing outward
+      at its rhythm; a calm field elsewhere; no sensors, private to the browser; PROJECT hides the panel for a
+      projector or a tablet. Interpretive. `check:bodymap`. Left: the projection rig round a person (ISS-097/122).)
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261006_190130
       app-explorer and 20261008_190711 app-design: built. PROVE (apps/nvim, :SherlockProve), the great hall as the
       atrium standard (atrium3d.js), BRECVEMA under POKE, SOMA WORLD (worlds3d.js), the Gestalt presentation
@@ -7647,6 +7652,8 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       (sherlock/Tag/Basic.lean), the Televator goes sideways (televator.js), and the threads are drawn as a graph
       (sherlock/devgraph.py, bld/sherlock/development-*.svg, 30 Nov); left: the branch stack and the graph of
       thoughts in USM (a Cytoscape.js screen reading development.json).
+      (30 Nov 23:04, Copilot: the graph of thoughts in USM is built: GRAPH's network, one chat, the brain and the
+      thoughts in the real brain (ISS-136). Left: the branch stack.)
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261120_172621
       sherlock-glasses: not built. Sherlock's glasses display (His Last Vow): words appearing beside what is looked
       at (the voyage's HUD, voyage.html, is the spacecraft half). (30 Nov 04:1x: built once the real body was in,

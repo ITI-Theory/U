@@ -31,7 +31,7 @@
   <h1>THE BODY MAP</h1>
   <p><span class="bm-label">PRIVATE</span><span class="bm-label">INTERPRETIVE</span> Say where and what you feel; the map shows it as heat. Kept in this browser only, never sent anywhere. A picture of what is said, not a measurement; nothing here diagnoses.</p>
   <div><button type="button" data-look="thermal">THERMAL</button><button type="button" data-look="night">NIGHT VISION</button><button type="button" data-look="sonar">SONAR</button><button type="button" data-look="plain">PLAIN</button></div>
-  <div><button type="button" data-side="front">FRONT</button><button type="button" data-side="back">BACK</button><button type="button" data-side="3d">3D (TURN IT)</button></div>
+  <div><button type="button" data-side="front">FRONT</button><button type="button" data-side="back">BACK</button><button type="button" data-side="3d">3D (TURN IT)</button><button type="button" id="bm-aura" title="The map as a field of light round the body, pulsing at each feeling's rhythm; for a projector or a tablet" onclick="location.href='./aura.html'+(new URLSearchParams(location.search).get('example')==='1'?'?example=1':'')">AS A FIELD ▸</button></div>
   <div class="bm-new"><label>A CLICK ON THE BODY ADDS: <select id="bm-word"></select></label><label>HOW MUCH <select id="bm-int"></select></label><label>WITH A FEELING <select id="bm-feel"></select></label></div>
   <p id="bm-count"></p>
   <ul id="bm-spots"></ul>

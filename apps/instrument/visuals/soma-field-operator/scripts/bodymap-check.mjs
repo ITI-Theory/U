@@ -178,6 +178,20 @@ await page.screenshot({ path: `${out}radar.png` });
 await page.click('#sh-approach');
 await page.waitForFunction(() => location.pathname.endsWith('voyage.html'), null, { timeout: 15000 });
 ok(page.url().includes('back=ship') && page.url().includes('to=foot-l'), `APPROACH: the voyage to it (${new URL(page.url()).search.slice(0, 70)})`);
+// THE FIELD AROUND YOU (aura.html): the example's spots as a field of light round the real body
+const au = await browser.newPage({ viewport: { width: 1200, height: 900 } });
+au.on('pageerror', e => errors.push(String(e)));
+await au.goto(`${base}/aura.html?example=1`);
+await au.waitForFunction(() => window.aura?.ready, null, { timeout: 90000 }).catch(() => {});
+const aura = await au.evaluate(() => ({ points: window.aura.points, spots: window.aura.spots, lit: window.aura.lit, error: window.aura.error }));
+ok(!aura.error && aura.spots === EXAMPLE.length && aura.points > 10000 && aura.lit > 50, `the field around you: ${aura.points} points round the body, ${aura.lit} lit by the example's ${aura.spots} places${aura.error ? ' ' + aura.error : ''}`);
+await au.evaluate(() => { window.aura.controls.autoRotate = false; });
+await au.waitForTimeout(1200);
+await au.screenshot({ path: fileURLToPath(new URL('../../../../../bld/aura.png', import.meta.url)) });
+const calm = await browser.newPage({ viewport: { width: 900, height: 700 } });
+await calm.goto(`${base}/aura.html`);
+await calm.waitForFunction(() => window.aura?.ready, null, { timeout: 90000 }).catch(() => {});
+ok((await calm.textContent('#au-from')).includes('Nothing marked'), 'with nothing marked: a calm field, and it says so');
 ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
 
 await browser.close();
