@@ -10005,7 +10005,7 @@ H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseT
       times) and the grid opens out, then dives in after it, and you are aboard at the floor; a larger floor grows the
       ship instead. `check:ship` 25 ok, a frame mid-shrink in bld/ship/shrink.png.)
 - [ ] Phase 5: START as a setting: the vessel (default) or THE WORLDS; tours and addresses unchanged.
-- [x] (30 Nov 03:5x, Copilot; the author: "we can't just be humanoid at all scales, we have to become it"; his choices:
+- [x] (30 Nov 03:4x, Copilot; the author: "we can't just be humanoid at all scales, we have to become it"; his choices:
       the forms as proposed, the marble and the glider over the landscape, the morph through the field) What the vessel
       becomes (vessel-forms.js; BECOME in the dock; SHRINK becomes the floor's body on the way): a dependent type,
       Vessel : (σ : Level) → Type (the chats' "the dependent type is the ultimate shape-shifting pill"; Being Barbie all
