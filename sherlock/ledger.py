@@ -243,11 +243,18 @@ def judge() -> int:
     import subprocess
     claims = json.loads((OUT / "ledger-claims.json").read_text(encoding="utf-8"))
     sources = {f.stem: f.read_text(encoding="utf-8") for f in PROOFS.glob("*.lean")}
+    # the publications' model (TTheory/, ISS-141): a module is judged when a citation names it (`TTheory.P13.cold_limit`);
+    # bare names are looked for in paper/proofs only, so the hundred-odd TTheory modules are not all loaded
+    ttheory = {".".join(f.relative_to(U).with_suffix("").parts) for f in (U / "TTheory").rglob("*.lean")}
     mods = set()
     for c in claims:
         parts = c["name"].split(".")
         if len(parts) > 1 and parts[0] in sources:
             mods.add(parts[0])
+        for k in range(len(parts) - 1, 1, -1):
+            if ".".join(parts[:k]) in ttheory and not parts[1] == "Books":  # the books' models: cited as models (above)
+                mods.add(".".join(parts[:k]))
+                break
         decl = re.compile(rf"^\s*(?:private\s+|noncomputable\s+)*(?:theorem|lemma|def|abbrev|axiom|structure|inductive|instance)\s+(?:[\w.]*\.)?{re.escape(parts[-1])}\b", re.M)
         mods.update(m for m, src in sources.items() if decl.search(src))
     if not mods:

@@ -245,7 +245,7 @@ image too (from the state $(1,-1,-1,-1)$ with the one pattern $(1,1,1,1)$, the 1
 update goes to the mirror $(-1,-1,-1,-1)$, the 2020 update to the pattern, at every
 $\beta$). $\arg\max z$ picks an index, not a sign vector. The limit is proved in
 the model (`TTheory.P13.cold_limit`); in `LimbicHopfield.lean` it is still listed as
-`softmax_limit_argmax`.
+`softmax_limit_argmax`, not yet proved there.
 
 {{Visualize | the-correspondence-principle | function-plot:soma | f="1/(1 + exp(-beta*x))"; vary=beta:1,4,32; x=[-3,3]; value_at=0.5; expect_value=0.6225; xlabel="score difference $z_1 - z_2$"; ylabel="$\mathrm{softmax}(\beta z)_1$" }} With two candidates the softmax weight on the first is a smooth step. As $\beta$ grows (colder, calmer) the step sharpens towards the 1982 rule: all weight on the larger score. The program checked $0.6225$ at $\beta = 1$, $z_1 - z_2 = 0.5$.
 
@@ -382,8 +382,8 @@ proof surface, per the current status ledger) using Mathlib. The companion file
 - `lse_ge_max` — substantive log-sum-exp inequality lemma
 
 Proof obligations pending real-analysis scaffolding:
-`softmax_limit_argmax` (proved in the model, `TTheory.P13.cold_limit`), `correspondence_limit`;
-and `energy_descent_modern`, stated as a strict decrease, which fails at every fixed point:
+`softmax_limit_argmax` and `correspondence_limit`, not yet proved in `LimbicHopfield.lean` (the first limit is in the model, above);
+and `energy_descent_modern`, not yet proved either, stated as a strict decrease, which fails at every fixed point:
 Ramsauer et al. prove $E_{20}(\xi_{t+1}) \le E_{20}(\xi_t)$, and that is the form to prove.
 
 ---
