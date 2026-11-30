@@ -256,12 +256,31 @@ async function open3d() {
     m.userData.world = world;
     scene.add(m); parts.push(m);
   };
-  add(new THREE.SphereGeometry(0.1, 32, 24), [0, 1.66, 0.02], [0.9, 1.1, 1]);
-  add(new THREE.CapsuleGeometry(0.15, 0.42, 12, 32), [0, 1.22, 0], [1.1, 1, 0.65]);
-  add(new THREE.CapsuleGeometry(0.045, 0.62, 8, 16), [0.22, 1.12, 0], [1, 1, 1], 0.12);
-  add(new THREE.CapsuleGeometry(0.045, 0.62, 8, 16), [-0.22, 1.12, 0], [1, 1, 1], -0.12);
-  add(new THREE.CapsuleGeometry(0.07, 0.8, 8, 20), [0.09, 0.45, 0]);
-  add(new THREE.CapsuleGeometry(0.07, 0.8, 8, 20), [-0.09, 0.45, 0]);
+  // the real body: BodyParts3D's skin (anatomy3d.js, public/anatomy/body.glb); the capsules only if it cannot load
+  let real = false;
+  try {
+    const { loadAnatomy, worldVertices, ANATOMY_CREDIT } = await import('./anatomy3d.js');
+    const { root, parts: P } = await loadAnatomy();
+    if (P.skin) {
+      for (const m of Object.values(P)) m.visible = m === P.skin;
+      const world = worldVertices(P.skin);
+      P.skin.material = new THREE.MeshBasicMaterial({ vertexColors: true });
+      P.skin.geometry.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(world.length), 3));
+      P.skin.userData.world = world;
+      scene.add(root);
+      parts.push(P.skin);
+      real = true;
+      $('bm-credit').textContent = ANATOMY_CREDIT;
+    }
+  } catch { /* the capsules below */ }
+  if (!real) {
+    add(new THREE.SphereGeometry(0.1, 32, 24), [0, 1.66, 0.02], [0.9, 1.1, 1]);
+    add(new THREE.CapsuleGeometry(0.15, 0.42, 12, 32), [0, 1.22, 0], [1.1, 1, 0.65]);
+    add(new THREE.CapsuleGeometry(0.045, 0.62, 8, 16), [0.22, 1.12, 0], [1, 1, 1], 0.12);
+    add(new THREE.CapsuleGeometry(0.045, 0.62, 8, 16), [-0.22, 1.12, 0], [1, 1, 1], -0.12);
+    add(new THREE.CapsuleGeometry(0.07, 0.8, 8, 20), [0.09, 0.45, 0]);
+    add(new THREE.CapsuleGeometry(0.07, 0.8, 8, 20), [-0.09, 0.45, 0]);
+  }
   const markers = new THREE.Group();
   scene.add(markers);
   const ray = new THREE.Raycaster();

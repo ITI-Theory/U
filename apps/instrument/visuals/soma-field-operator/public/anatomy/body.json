@@ -1,0 +1,515 @@
+{
+ "generated_by": "lib/anatomy/bp3d.py (make anatomy)",
+ "credit": "BodyParts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International",
+ "licence": "CC BY 4.0",
+ "source": "BodyParts3D 4.0, PART-OF tree, polygon reduction 99% (DBCLS archive)",
+ "built": "2026-11-30",
+ "frame": "metres; y up from the soles, x to the body's left, z forward (the voyage's, voyage-body.js)",
+ "axes_from_data": {
+  "up": 2,
+  "up_sign": 1,
+  "left": 0,
+  "left_sign": 1,
+  "forward": 1,
+  "forward_sign": -1
+ },
+ "height_m": 1.719,
+ "meshes": [
+  {
+   "name": "skin",
+   "fma": "FMA7163",
+   "group": "body",
+   "triangles": 203382,
+   "min": [
+    -0.3327,
+    0.0,
+    -0.1571
+   ],
+   "max": [
+    0.3342,
+    1.7195,
+    0.135
+   ]
+  },
+  {
+   "name": "skeleton",
+   "fma": "FMA23881",
+   "group": "skeleton",
+   "triangles": 710464,
+   "min": [
+    -0.165,
+    0.8301,
+    -0.1298
+   ],
+   "max": [
+    0.1679,
+    1.7144,
+    0.102
+   ]
+  },
+  {
+   "name": "heart",
+   "fma": "FMA7088",
+   "group": "organ",
+   "triangles": 102802,
+   "min": [
+    -0.0349,
+    1.253,
+    -0.0416
+   ],
+   "max": [
+    0.0808,
+    1.3576,
+    0.0647
+   ]
+  },
+  {
+   "name": "right lung",
+   "fma": "FMA7309",
+   "group": "organ",
+   "triangles": 73312,
+   "min": [
+    -0.1151,
+    1.0927,
+    -0.0909
+   ],
+   "max": [
+    0.0063,
+    1.4261,
+    0.062
+   ]
+  },
+  {
+   "name": "left lung",
+   "fma": "FMA7310",
+   "group": "organ",
+   "triangles": 41438,
+   "min": [
+    0.0211,
+    1.2012,
+    -0.0915
+   ],
+   "max": [
+    0.1269,
+    1.4341,
+    0.0661
+   ]
+  },
+  {
+   "name": "liver",
+   "fma": "FMA7197",
+   "group": "organ",
+   "triangles": 191622,
+   "min": [
+    -0.1136,
+    1.1061,
+    -0.0685
+   ],
+   "max": [
+    0.0958,
+    1.2613,
+    0.0906
+   ]
+  },
+  {
+   "name": "stomach",
+   "fma": "FMA7148",
+   "group": "organ",
+   "triangles": 1810,
+   "min": [
+    -0.0275,
+    1.118,
+    -0.0303
+   ],
+   "max": [
+    0.1069,
+    1.235,
+    0.0826
+   ]
+  },
+  {
+   "name": "small intestine",
+   "fma": "FMA7200",
+   "group": "organ",
+   "triangles": 16058,
+   "min": [
+    -0.0856,
+    0.8834,
+    -0.0079
+   ],
+   "max": [
+    0.108,
+    1.1552,
+    0.0716
+   ]
+  },
+  {
+   "name": "large intestine",
+   "fma": "FMA7201",
+   "group": "organ",
+   "triangles": 59284,
+   "min": [
+    -0.1254,
+    0.8354,
+    -0.1005
+   ],
+   "max": [
+    0.1189,
+    1.1428,
+    0.0851
+   ]
+  },
+  {
+   "name": "right kidney",
+   "fma": "FMA7204",
+   "group": "organ",
+   "triangles": 2310,
+   "min": [
+    -0.0862,
+    1.0449,
+    -0.0471
+   ],
+   "max": [
+    -0.029,
+    1.1494,
+    0.0
+   ]
+  },
+  {
+   "name": "left kidney",
+   "fma": "FMA7205",
+   "group": "organ",
+   "triangles": 2982,
+   "min": [
+    0.0343,
+    1.0626,
+    -0.0522
+   ],
+   "max": [
+    0.0918,
+    1.1686,
+    -0.0116
+   ]
+  },
+  {
+   "name": "urinary bladder",
+   "fma": "FMA15900",
+   "group": "organ",
+   "triangles": 226,
+   "min": [
+    -0.0327,
+    0.8678,
+    -0.0553
+   ],
+   "max": [
+    0.034,
+    0.9081,
+    0.0164
+   ]
+  },
+  {
+   "name": "brain",
+   "fma": "FMA50801",
+   "group": "brain",
+   "triangles": 322262,
+   "min": [
+    -0.0685,
+    1.5426,
+    -0.1221
+   ],
+   "max": [
+    0.0703,
+    1.7086,
+    0.0579
+   ]
+  },
+  {
+   "name": "cerebellum",
+   "fma": "FMA67944",
+   "group": "brain",
+   "triangles": 47700,
+   "min": [
+    -0.0525,
+    1.5654,
+    -0.0996
+   ],
+   "max": [
+    0.054,
+    1.6186,
+    -0.0433
+   ]
+  },
+  {
+   "name": "brainstem",
+   "fma": "FMA79876",
+   "group": "brain",
+   "triangles": 46888,
+   "min": [
+    -0.0203,
+    1.5426,
+    -0.0606
+   ],
+   "max": [
+    0.0219,
+    1.6245,
+    -0.0148
+   ]
+  },
+  {
+   "name": "spinal cord",
+   "fma": "FMA7647",
+   "group": "brain",
+   "triangles": 728,
+   "min": [
+    -0.0003,
+    1.5367,
+    -0.0599
+   ],
+   "max": [
+    0.0019,
+    1.5723,
+    -0.0468
+   ]
+  },
+  {
+   "name": "right postcentral gyrus",
+   "fma": "FMA72665",
+   "group": "brain",
+   "triangles": 3604,
+   "min": [
+    -0.067,
+    1.6423,
+    -0.0875
+   ],
+   "max": [
+    -0.0003,
+    1.7018,
+    -0.024
+   ]
+  },
+  {
+   "name": "left postcentral gyrus",
+   "fma": "FMA72666",
+   "group": "brain",
+   "triangles": 3604,
+   "min": [
+    0.002,
+    1.642,
+    -0.0875
+   ],
+   "max": [
+    0.0686,
+    1.7018,
+    -0.0239
+   ]
+  },
+  {
+   "name": "right precentral gyrus",
+   "fma": "FMA72661",
+   "group": "brain",
+   "triangles": 4042,
+   "min": [
+    -0.0627,
+    1.6387,
+    -0.0725
+   ],
+   "max": [
+    -0.0002,
+    1.7047,
+    -0.0071
+   ]
+  },
+  {
+   "name": "left precentral gyrus",
+   "fma": "FMA72662",
+   "group": "brain",
+   "triangles": 4042,
+   "min": [
+    0.002,
+    1.6388,
+    -0.0725
+   ],
+   "max": [
+    0.0643,
+    1.7048,
+    -0.007
+   ]
+  },
+  {
+   "name": "right hippocampus",
+   "fma": "FMA72713",
+   "group": "brain",
+   "triangles": 1020,
+   "min": [
+    -0.0365,
+    1.6074,
+    -0.0523
+   ],
+   "max": [
+    -0.0165,
+    1.6294,
+    -0.0094
+   ]
+  },
+  {
+   "name": "left hippocampus",
+   "fma": "FMA72714",
+   "group": "brain",
+   "triangles": 980,
+   "min": [
+    0.0181,
+    1.6074,
+    -0.0524
+   ],
+   "max": [
+    0.038,
+    1.6294,
+    -0.0095
+   ]
+  },
+  {
+   "name": "aorta",
+   "fma": "FMA3734",
+   "group": "vessel",
+   "triangles": 10188,
+   "min": [
+    -0.0054,
+    1.0249,
+    -0.0667
+   ],
+   "max": [
+    0.0363,
+    1.3952,
+    0.0256
+   ]
+  },
+  {
+   "name": "right common carotid artery",
+   "fma": "FMA3941",
+   "group": "vessel",
+   "triangles": 8778,
+   "min": [
+    -0.0429,
+    1.4075,
+    -0.0501
+   ],
+   "max": [
+    0.014,
+    1.6501,
+    0.0536
+   ]
+  },
+  {
+   "name": "left common carotid artery",
+   "fma": "FMA4058",
+   "group": "vessel",
+   "triangles": 5722,
+   "min": [
+    -0.0111,
+    1.3855,
+    -0.0501
+   ],
+   "max": [
+    0.0389,
+    1.6271,
+    0.0536
+   ]
+  },
+  {
+   "name": "right femoral artery",
+   "fma": "FMA70249",
+   "group": "vessel",
+   "triangles": 11322,
+   "min": [
+    -0.1191,
+    0.4384,
+    -0.0503
+   ],
+   "max": [
+    -0.0314,
+    1.0367,
+    0.0886
+   ]
+  },
+  {
+   "name": "left femoral artery",
+   "fma": "FMA70250",
+   "group": "vessel",
+   "triangles": 10994,
+   "min": [
+    0.0343,
+    0.4384,
+    -0.0503
+   ],
+   "max": [
+    0.1219,
+    1.0367,
+    0.0886
+   ]
+  },
+  {
+   "name": "right femur",
+   "fma": "FMA24474",
+   "group": "bone",
+   "triangles": 3102,
+   "min": [
+    -0.1487,
+    0.4463,
+    -0.0623
+   ],
+   "max": [
+    -0.0305,
+    0.9124,
+    0.0004
+   ]
+  },
+  {
+   "name": "left femur",
+   "fma": "FMA24475",
+   "group": "bone",
+   "triangles": 3204,
+   "min": [
+    0.0334,
+    0.4462,
+    -0.0623
+   ],
+   "max": [
+    0.1517,
+    0.9124,
+    0.0005
+   ]
+  },
+  {
+   "name": "right tibia",
+   "fma": "FMA24477",
+   "group": "bone",
+   "triangles": 1664,
+   "min": [
+    -0.1079,
+    0.0721,
+    -0.0597
+   ],
+   "max": [
+    -0.0338,
+    0.452,
+    0.003
+   ]
+  },
+  {
+   "name": "left tibia",
+   "fma": "FMA24478",
+   "group": "bone",
+   "triangles": 1692,
+   "min": [
+    0.0365,
+    0.072,
+    -0.0598
+   ],
+   "max": [
+    0.1109,
+    0.452,
+    0.0027
+   ]
+  }
+ ]
+}

@@ -138,6 +138,7 @@ await page.mouse.click(box.x + box.width / 2, box.y + box.height * 0.38);
 await page.waitForTimeout(400);
 s = await bm();
 ok(s.spots.length === n3 + 1 && s.spots.at(-1).side === 'front' && typeof s.spots.at(-1).z === 'number', `3D: a click on the body places a spot (${s.spots.at(-1).region}, z ${s.spots.at(-1).z?.toFixed(2)})`);
+ok((await page.textContent('#bm-credit')).includes('BodyParts3D'), 'the 3D body is the real skin, credited (BodyParts3D, CC BY 4.0)');
 await page.screenshot({ path: `${out}3d.png` });
 
 // the music and the ILS: a stand-in MIDI port; the approach's marker lamps; the buoy's notes on channel 3

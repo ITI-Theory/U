@@ -64,6 +64,7 @@ help:
 	$(info   usc             USC's findings in seconds, no Lean: tags, citations, open assumptions (bld/sherlock/usc.txt))
 	$(info   make -C sherlock help  Sherlock: affidavits checked in Lean against OpenCyc (paper SH1))
 	$(info   sherlock-setup  Sherlock's local build: Mathlib cache, NextKB, OpenCyc in Lean, affidavits, ledger (several GB) (ISS-090))
+	$(info   anatomy         the body's real shapes: BodyParts3D (CC BY 4.0) -> the app's public/anatomy/body.glb (ISS-146))
 	$(info   moriarty        Sherlock's adversary: plant faults (registry/moriarty.yaml), count what is caught; misses are DOTs (ISS-094))
 	$(info   wizard          the Wizard's checks (built the right thing): each book's scope covered, Cyc neighbours, never written (ISS-092); ARGS=field-atlas)
 	$(info   explorer        package the VS Code extension, [T]-Theory Explorer (apps/vscode/bld/*.vsix; ISS-132))
@@ -216,6 +217,18 @@ nks:
 console-index:
 	$(PYTHON) lib/audio/console_index.py --self-test
 	$(PYTHON) lib/audio/console_index.py $(NKS_DIRS)
+
+# The body's real shapes (ISS-146): BodyParts3D 4.0 from the DBCLS archive (CC BY 4.0; the raw download in
+# bld/anatomy/bp3d, not committed), the organs the app uses merged and put in the voyage's frame, then welded,
+# simplified to about 8%, quantized and meshopt-compressed (gltf-transform, by npx) into the app's public/anatomy/.
+ANATOMY := apps/instrument/visuals/soma-field-operator/public/anatomy
+.PHONY: anatomy
+anatomy:
+	$(PYTHON) lib/anatomy/bp3d.py
+	cd bld/anatomy && npx --yes @gltf-transform/cli weld body-raw.glb w.glb && \
+	  npx --yes @gltf-transform/cli simplify w.glb s.glb --ratio 0.08 --error 0.002 && \
+	  npx --yes @gltf-transform/cli quantize s.glb q.glb && \
+	  npx --yes @gltf-transform/cli meshopt q.glb "$(CURDIR)/$(ANATOMY)/body.glb" && rm -f w.glb s.glb q.glb
 
 # The home page of https://www.t-theory.org from web/home.md (pandoc, no script writes markup).
 # `make web` builds bld/web/index.html to look at; `make web-publish` copies it into the site

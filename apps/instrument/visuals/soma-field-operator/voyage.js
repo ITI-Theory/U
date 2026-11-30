@@ -77,6 +77,7 @@ function wallTexture(pal, seed = 7) {
 const outside = new THREE.Group();
 scene.add(outside);
 const bodyMat = new THREE.MeshBasicMaterial({ color: '#5ee7ff', wireframe: true, transparent: true, opacity: 0.05 });
+const bodyCapsules = [];
 for (const [g, pos, s] of [
   [new THREE.SphereGeometry(0.1, 18, 14), [0, 1.66, 0.02], [0.9, 1.1, 1]],
   [new THREE.CapsuleGeometry(0.15, 0.42, 6, 16), [0, 1.22, 0], [1.1, 1, 0.65]],
@@ -87,7 +88,18 @@ for (const [g, pos, s] of [
   m.position.set(...pos); m.scale.set(...s);
   if (Math.abs(pos[0]) === 0.22) m.rotation.z = Math.sign(pos[0]) * 0.12;
   outside.add(m);
+  bodyCapsules.push(m);
 }
+// the real body round the tree (BodyParts3D: the skin a shell, the skeleton, the organs, the brain; anatomy3d.js);
+// the capsules stay if it cannot load
+const anatomy = { loaded: false };
+import('./anatomy3d.js').then(async ({ loadAnatomy, ANATOMY_CREDIT }) => {
+  const { root } = await loadAnatomy();
+  outside.add(root);
+  for (const m of bodyCapsules) m.visible = false;
+  anatomy.loaded = true;
+  if ($('vy-anatomy')) $('vy-anatomy').textContent = ANATOMY_CREDIT;
+}).catch(() => { /* the capsules */ });
 const vesselMeshes = [];
 for (const [a, b, d] of VESSELS) {
   const pulmonary = a === 'pulmonary-trunk' || b === 'pulmonary-trunk';
@@ -821,7 +833,7 @@ if (BUOY) {
   openMidi();
 }
 // for the checks and the tour language: the state, and a way to fly
-window.voyage = { get state() { return { plan: [...state.plan], u: state.u, sigma: state.sigma, view: state.view, bed: bedOf(), manual: state.manual, buoys: buoys.map(b => ({ sensation: b.sensation, bed: b.bed, pings: b.last + 1 })), markers: [...marker.passed], midiNotes }; },
+window.voyage = { get state() { return { plan: [...state.plan], u: state.u, sigma: state.sigma, view: state.view, bed: bedOf(), manual: state.manual, buoys: buoys.map(b => ({ sensation: b.sensation, bed: b.bed, pings: b.last + 1 })), markers: [...marker.passed], midiNotes, anatomy: anatomy.loaded }; },
   openMidi,
   launch: launchBuoy,
   fly(from, to, via = '') { state.from = from; state.to = to; state.via = via; state.view = 'inside'; state.sigma = 8; buildPlan(); },

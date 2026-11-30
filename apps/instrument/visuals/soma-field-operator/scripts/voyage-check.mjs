@@ -43,6 +43,8 @@ const text = id => page.textContent(`#${id}`);
 
 await page.goto(`${base}/voyage.html?from=heart&to=kidney-l&via=lung-r`);
 await page.waitForFunction(() => window.voyage, null, { timeout: 30000 });
+await page.waitForFunction(() => window.voyage.state.anatomy, null, { timeout: 60000 }).catch(() => {});
+ok(await page.evaluate(() => window.voyage.state.anatomy) && (await page.textContent('#vy-anatomy')).includes('BodyParts3D'), 'the real body round the tree (BodyParts3D, credited)');
 let s = await st();
 ok(s.plan[0] === 'heart' && s.plan.includes('lung-r') && s.plan.at(-1) === 'kidney-l' && s.view === 'outside', `the address sets the plan: ${s.plan.join(' > ')}`);
 ok((await text('vy-plan')).includes('RIGHT LUNG') && (await text('vy-plan')).includes('[C]'), `the HUD's plan: ${await text('vy-plan')}`);

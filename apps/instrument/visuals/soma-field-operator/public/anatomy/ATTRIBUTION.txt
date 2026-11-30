@@ -1,0 +1,3 @@
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/
+Modified: organs merged and selected, coordinates converted to metres (lib/anatomy/bp3d.py).

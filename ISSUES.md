@@ -10106,3 +10106,14 @@ Nothing diagnoses anything; a person's own map is kept in their browser only.
       on the right), saying where on the strip the place is mapped (Penfield's homunculus: the leg and foot at the top
       by the midline, the hand halfway down, the face low); WHERE IT IS FELT ▸ the insula. `check:bodymap` 39 ok.
       Left: fat; the lobes' other areas; the homunculus drawn on the strip; real shapes (BodyParts3D, above).
+- [x] (30 Nov 03:5x, Copilot; the author: "have you got bodyparts3d in already? ... lets just get it all done") The real
+      shapes in: `make anatomy` (lib/anatomy/bp3d.py) takes BodyParts3D 4.0 (the PART-OF tree, 99% reduced; downloaded
+      30 Nov from the DBCLS archive into bld/anatomy, not committed), picks 31 parts (the skin, the skeleton, the heart,
+      lungs, liver, stomach, intestines, kidneys, bladder, the brain, cerebellum, brainstem, spinal cord, both
+      postcentral gyri (the somatosensory strip) and precentral gyri, the hippocampi, the aorta, carotids and femoral
+      arteries, the femurs and tibias), puts them in the voyage's frame (the axes found from the data), and gltf-transform
+      welds, simplifies (8%), quantizes and compresses them: public/anatomy/body.glb, 0.9 MB, with body.json and
+      ATTRIBUTION.txt. Drawn by anatomy3d.js: the body map's 3D body is the real skin (the heat on it, a click on it);
+      the voyage's outside view the real skin, skeleton and organs round its arteries. Credited where shown and in
+      CREDITS.md. The voyage's places checked against the real centres: the heart matched; the somatosensory strip,
+      the brain's places and the kidneys moved to where BodyParts3D has them (the strip had been above the head).
