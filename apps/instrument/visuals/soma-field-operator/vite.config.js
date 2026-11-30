@@ -22,6 +22,8 @@ export default defineConfig({
         ship: fileURLToPath(new URL("./ship.html", import.meta.url)),
         // the body map: a person's body scan, the journey inside, the SOMABUOYs (ISS-146)
         bodymap: fileURLToPath(new URL("./bodymap.html", import.meta.url)),
+        // the chats' threads as points of light in the real brain (ISS-136)
+        thoughts: fileURLToPath(new URL("./thoughts.html", import.meta.url)),
       },
     },
   },

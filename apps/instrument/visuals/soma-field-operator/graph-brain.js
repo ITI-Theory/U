@@ -249,7 +249,7 @@ export function brainView(data, params, $) {
   const legendRegions = regions.map(r => `<label data-region="${r.data('ball')}" style="cursor:pointer"><i style="background:transparent;border:1px solid #9fb4ff"></i>${esc(r.data('label'))}</label>`).join('');
   const q = (k, v) => { const s = new URLSearchParams(location.search); s.set('view', 'brain'); v ? s.set(k, '1') : s.delete(k); return `./graph.html?${s}`; };
   $('dg-legend').innerHTML = legendRegions
-    + `<p><a href="${q('split', !opts.split)}">${opts.split ? 'ONE BRAIN, FROM THE SIDE' : 'THE TWO HEMISPHERES, FROM ABOVE'}</a></p>`
+    + `<p><a href="${q('split', !opts.split)}">${opts.split ? 'ONE BRAIN, FROM THE SIDE' : 'THE TWO HEMISPHERES, FROM ABOVE'}</a> · <a href="./thoughts.html">IN THE REAL BRAIN ▸</a></p>`
     + `<p><a href="${q('issues', !opts.issues)}">${opts.issues ? 'HIDE' : 'SHOW'} THE ISSUES</a> · <a href="${q('chats', !opts.chats)}">${opts.chats ? 'HIDE' : 'SHOW'} THE CHATS</a></p>`;
   document.querySelectorAll('[data-region]').forEach(l => l.addEventListener('click', () => {
     const r = cy.$(`[id = "region:${l.dataset.region}"]`);

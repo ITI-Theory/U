@@ -92,6 +92,21 @@ const sideOf = id => net.evaluate(i => window.devgraph.cy.$id(i).data('side'), i
 ok(left + right === ideas.length && left > 0 && right > 0, `the hemispheres: ${left} threads left, ${right} right`);
 ok(await sideOf('concept:USC:L') === 'L' && await sideOf('concept:Clinical:R') === 'R', 'language-like concepts left, the felt body right');
 await net.screenshot({ path: fileURLToPath(new URL('../../../../../bld/graph-brain-split.png', import.meta.url)) });
+// the thoughts in the real brain (thoughts.html): every thread a light, the brain loaded, a click says which
+const th = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+th.on('pageerror', e => errors.push(String(e)));
+await th.goto(`${base}/thoughts.html`);
+await th.waitForFunction(() => window.thoughts3d?.ready && window.thoughts3d.anatomy, null, { timeout: 90000 }).catch(() => {});
+const t3 = await th.evaluate(() => ({ points: window.thoughts3d?.points, parts: window.thoughts3d?.parts, anatomy: window.thoughts3d?.anatomy, sides: window.thoughts3d?.sides }));
+ok(t3.points === ideas.length && t3.anatomy && t3.parts >= 18 && t3.sides.L > 0 && t3.sides.R > 0, `the thoughts in the real brain: ${t3.points} lights at ${t3.parts} parts (${t3.sides.L} left, ${t3.sides.R} right), the brain loaded`);
+await th.evaluate(() => { window.thoughts3d.controls.autoRotate = false; window.thoughts3d.show('t:20261130_182800:stream-deck-cockpit'); });
+ok((await th.textContent('#b3-node')).includes('stream-deck-cockpit') && (await th.innerHTML('#b3-node')).includes('to=m1-'), 'a light says its thread and flies to its part');
+await th.fill('#b3-find', 'voyage');
+const lit = await th.waitForFunction(() => window.thoughts3d.hits > 0, null, { timeout: 15000 }).then(() => th.evaluate(() => window.thoughts3d.hits)).catch(() => 0);
+ok(lit > 0, `find "voyage": ${lit} lit`);
+await th.fill('#b3-find', '');
+await th.waitForTimeout(1500);
+await th.screenshot({ path: fileURLToPath(new URL('../../../../../bld/graph-thoughts3d.png', import.meta.url)) });
 ok(errors.length === 0, `no page errors in the network${errors.length ? ': ' + errors.join(' | ') : ''}`);
 
 const app = await browser.newPage({ viewport: { width: 1280, height: 800 } });

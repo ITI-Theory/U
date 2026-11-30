@@ -104,34 +104,36 @@ sides:
   TTheoryCore: right
   Clinical: right
 
-# parts (step 3): a region's parts, each with what it does and the voyage's place for it where the body has one;
+# parts (step 3): a region's parts, each with what it does and the voyage's place for it where the body has one
+# (else xyz: an estimate, placed by its neighbours inside the BodyParts3D brain's box, for the 3D view; metres in the
+# voyage's frame, x to the body's left, y up from the soles, z forward; a hemisphere's part mirrors x);
 # part_of: a concept's part (a concept not listed goes to its region's first part). Best guesses, sourced where said.
 parts:
   control:
     dlpfc:       {name: "DORSOLATERAL PREFRONTAL", does: "holding rules and checking against them", place: prefrontal}
-    frontopolar: {name: "FRONTOPOLAR",             does: "plans within plans, a goal kept while doing another (Koechlin)", place: null}
+    frontopolar: {name: "FRONTOPOLAR",             does: "plans within plans, a goal kept while doing another (Koechlin)", place: null, xyz: [0.0, 1.645, 0.052]}
   default:
-    mpfc:        {name: "MEDIAL PREFRONTAL",       does: "the self, judging what one thinks", place: null}
-    pcc:         {name: "POSTERIOR CINGULATE AND PRECUNEUS", does: "imagining, the past and the future, the big picture", place: null}
-    tpj:         {name: "TEMPOROPARIETAL JUNCTION", does: "other people's minds", place: null}
+    mpfc:        {name: "MEDIAL PREFRONTAL",       does: "the self, judging what one thinks", place: null, xyz: [0.0, 1.675, 0.03]}
+    pcc:         {name: "POSTERIOR CINGULATE AND PRECUNEUS", does: "imagining, the past and the future, the big picture", place: null, xyz: [0.0, 1.68, -0.06]}
+    tpj:         {name: "TEMPOROPARIETAL JUNCTION", does: "other people's minds", place: null, xyz: [0.055, 1.655, -0.06]}
   somatomotor:
     m1:          {name: "MOTOR CORTEX",            does: "moving the hands", place: m1-r}
     a1:          {name: "AUDITORY CORTEX",         does: "hearing", place: a1-r}
   attention:
-    ips:         {name: "INTRAPARIETAL SULCUS",    does: "number and space", place: null}
+    ips:         {name: "INTRAPARIETAL SULCUS",    does: "number and space", place: null, xyz: [0.035, 1.69, -0.07]}
   visual:
     v1:          {name: "PRIMARY VISUAL CORTEX",   does: "seeing the picture", place: occipital}
-    ventral:     {name: "THE 'WHAT' STREAM",       does: "what a thing is (the ventral stream)", place: null}
-    dorsal:      {name: "THE 'WHERE' STREAM",      does: "where things are and how they move (the dorsal stream)", place: null}
+    ventral:     {name: "THE 'WHAT' STREAM",       does: "what a thing is (the ventral stream)", place: null, xyz: [0.05, 1.60, -0.06]}
+    dorsal:      {name: "THE 'WHERE' STREAM",      does: "where things are and how they move (the dorsal stream)", place: null, xyz: [0.03, 1.68, -0.09]}
   salience:
     insula:      {name: "ANTERIOR INSULA",         does: "what matters now; the body felt", place: insula-r}
-    acc:         {name: "ANTERIOR CINGULATE",      does: "noticing an error, a conflict", place: null}
+    acc:         {name: "ANTERIOR CINGULATE",      does: "noticing an error, a conflict", place: null, xyz: [0.0, 1.655, 0.015]}
   limbic:
     amygdala:    {name: "AMYGDALA",                does: "alarm, what is threatening or wanted", place: amygdala-r}
-    ofc:         {name: "ORBITOFRONTAL",           does: "value", place: null}
+    ofc:         {name: "ORBITOFRONTAL",           does: "value", place: null, xyz: [0.02, 1.61, 0.04]}
   hippocampus:
     hippocampus: {name: "HIPPOCAMPUS",             does: "episodes: what happened, when and where", place: hippocampus-l}
-    atl:         {name: "ANTERIOR TEMPORAL LOBE",  does: "knowledge: what things mean (semantic memory)", place: null}
+    atl:         {name: "ANTERIOR TEMPORAL LOBE",  does: "knowledge: what things mean (semantic memory)", place: null, xyz: [0.05, 1.605, 0.01]}
   cerebellum:
     cerebellum:  {name: "CEREBELLUM",              does: "skills done without thinking, timing", place: cerebellum}
 part_of:
