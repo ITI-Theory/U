@@ -10039,6 +10039,11 @@ Findings, as the author meets them:
       Stream Deck profiles and decks.json (each key in Neovim's notation). Tried end to end on a Neovim (∀, →, the
       theorem skeleton typed in); `check:keys`. Left: a panel inside Neovim (mini.clue covers most of it); the same
       keys driving USM itself (POKE, LEVEL) through the screens' channel.
+      (30 Nov 23:26, Copilot; the author: "the keys drive USM too": THE KEYS' USM deck, `keys.html?deck=usm`: sixteen
+      floors, ▼ and ▲ (it follows the machine's floor), POKE at three strengths, the field's FX, the cockpit camera, on
+      the screens' channel (no bridge); a new message, `set`, changes only what a key names (screens.js). Tried against
+      the real machine: STAR moved it to the stellar floor with the rest of its view kept. `check:keys`. Left: the
+      panel inside Neovim.)
 - [x] 20261130_182800 prj-workspace: .prj as each workspace's tool-neutral setup, common to Neovim and VS Code (both
       thin front ends over make); Neovim-only settings in a .nvim.lua (exrc, trusted once); direnv if prj should run
       on cd. U and U.Dot have a .prj; HAL context built on prj is ISS-045's (parked).

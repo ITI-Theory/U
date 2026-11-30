@@ -182,6 +182,11 @@ export function createScreens(hooks) {
     } else if (data.type === 'poke') {
       hooks.poke?.(Number(data.strength));
       flash();
+    } else if (data.type === 'set' && data.params && typeof data.params === 'object') {
+      // a key from THE KEYS (keys.html?deck=usm): only what it names changes, the rest of the shared view stays
+      const merged = new URLSearchParams(lastShared ?? '');
+      for (const [key, value] of Object.entries(data.params)) if (LINKED_KEYS.includes(key)) merged.set(key, String(value));
+      if (merged.toString() !== lastShared) hooks.applyShared(merged.toString());
     } else if (data.type === 'tile' && device && data.device === device) {
       openTile(data);
     }
