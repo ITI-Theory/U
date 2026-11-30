@@ -8860,12 +8860,19 @@ use this as a concrete use case".
       memory palace; no left- and right-brained people (Nielsen et al. 2013). A region flies to its place in the voyage.
 - [ ] The author: correct the table (registry/thought-regions.yaml: which region each concept goes in), then
       `make -C sherlock devgraph`.
-- [ ] Step 2: the hemispheres, by what is lateralised (language mostly left, spatial attention mostly right): a
-      concept may sit on both sides.
-- [ ] Step 3: the regions' parts (the voyage's places: the insula, the motor cortex, the amygdala ...); later, the
-      thoughts as points inside the real 3D brain (BodyParts3D).
-- [ ] Cytoscape Desktop (winget Cytoscape.Cytoscape 3.10.5): `node scripts/cytoscape-desktop.mjs [STAMP]` sends the
-      network to a running Cytoscape (CyREST, port 1234; nothing leaves the machine), with its colours, on black.
+- [x] Step 2: the hemispheres, by what is lateralised (language mostly left, spatial attention mostly right): a
+      concept may sit on both sides. (30 Nov 21:39, Copilot: `?view=brain&split=1`, seen from above;
+      registry/thought-regions.yaml `sides` (sourced: Craig 2009, Zatorre et al. 2002; for the author to correct): 200
+      threads left, 180 right; the balls pushed apart until none overlap. `check:graph`.)
+- [x] Step 3: the regions' parts (the voyage's places: the insula, the motor cortex, the amygdala ...); later, the
+      thoughts as points inside the real 3D brain (BodyParts3D). (30 Nov 21:39, Copilot: 18 parts (`parts`, `part_of`), each a dotted
+      ring in its ball, named; a part with a place flies there in the voyage. Left: the 3D brain.)
+- [x] Cytoscape Desktop (winget Cytoscape.Cytoscape 3.10.5): `node scripts/cytoscape-desktop.mjs [STAMP]` sends the
+      network to a running Cytoscape (CyREST, port 1234; nothing leaves the machine), with its colours, on black. (30 Nov 21:39, Copilot: installed and
+      tried: the neovim-rice chat (95 nodes) and all the chats (613 nodes, 1402 lines) in Cytoscape, coloured, force-
+      directed. It needs a full Java 17 JDK (Temurin 17 JDK installed; a JRE fails: javafx.swing wants
+      jdk.unsupported.desktop). `npm run cytoscape [-- STAMP]`. Next, the author's: its layout apps (the structure-aware
+      look of the Cytoscape page is an App Store layout).)
 - [ ] (the author at the UAT: "how would we review this without this chat ... maybe I need to see a markup of the doc,
       with option to select more? ... another way of looking at a design goal is: how to visualise and/or edit
       threads?") The chat marked up by its threads: each prompt coloured by its thread, the threads beside it, a

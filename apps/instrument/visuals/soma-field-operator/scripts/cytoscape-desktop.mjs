@@ -18,7 +18,9 @@ const call = async (path, init = {}) => {
 try {
   await call('');
 } catch {
-  console.error('Cytoscape is not running (CyREST answers on port 1234 while it is open): start Cytoscape, then run this again.');
+  console.error('Cytoscape is not running (CyREST answers on port 1234 while it is open): start Cytoscape, then run this again.\n'
+    + 'It needs a full Java 17 JDK, not a JRE (javafx.swing wants jdk.unsupported.desktop): winget EclipseAdoptium.Temurin.17.JDK;\n'
+    + 'from a shell: set JAVA_HOME to the JDK and run cytoscape.bat in its install folder.');
   process.exit(1);
 }
 
