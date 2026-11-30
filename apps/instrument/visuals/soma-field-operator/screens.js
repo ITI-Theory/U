@@ -476,6 +476,7 @@ export function createEngineRoom({ screens, setParam, readParams, styleKeys }) {
         <p class="engine-room__hint">LAYOUT: open a whole arrangement around the main window (Chrome may ask to place windows on your screens).</p>
         <p class="engine-room__hint">TILES: the layout as a tree, tiled like a window manager; in the page, as windows, or on the desktop with outside apps (Ableton) through the bridge.</p>
         <a class="engine-room__tiles" href="./tiles.html" target="_blank" rel="noopener">TILES ▸</a>
+        <a class="engine-room__graph" href="./graph.html" target="_blank" rel="noopener" title="The development graph: every thread of the chats and what became of it, dead ends kept (ISS-136)">GRAPH ▸</a>
         ${Object.entries(LAYOUTS).map(([id, l]) => `<button type="button" data-layout="${id}" title="${l.windows.map(w => `${w.place}: ${w.role}${w.hash ? ` (${w.hash})` : ''}${w.note ? `, ${w.note}` : ''}`).join('; ')}">${l.title}</button>`).join('')}
       </fieldset>
       <fieldset data-rice><legend>RICE</legend>

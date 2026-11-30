@@ -267,6 +267,7 @@ graph: export
 devgraph:
 	cd .. && $(PYTHON) sherlock/devgraph.py
 	cd ../bld/sherlock && for f in development-*.dot; do npx --yes @hpcc-js/wasm-graphviz-cli "$$f" > "$${f%.dot}.svg"; done
+	cp ../bld/sherlock/development.json $(APPDIR)/public/model/development.json
 
 # Meta-Sherlock (ISS-126, author 30 Nov): the chats' promises ranked, what is unbuilt -> bld/sherlock/footprint.md
 footprint:

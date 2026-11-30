@@ -87,6 +87,8 @@ def build(only: str = "") -> dict:
             when = (times.get(t["chat"]) or [])
             stamp = when[first - 1] if first and first <= len(when) and when[first - 1] else t["date"]
             month = str(stamp)[:7].replace("-", "")
+            if month not in NAME:  # a date in words (Phase Dot's "1 May 2026"): the chat's stamp has the month
+                month = t["chat"][:6]
             fate = t["disposition"] if t["disposition"] in FATE else "queued"
             nid = f"t:{t['chat']}:{t['thread']}"
             node(nid, kind="idea", label=t["thread"], title=t["topic"], product=t["product"], fate=fate, month=month,

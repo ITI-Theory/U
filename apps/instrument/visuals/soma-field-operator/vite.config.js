@@ -16,6 +16,8 @@ export default defineConfig({
         tiles: fileURLToPath(new URL("./tiles.html", import.meta.url)),
         // the voyage through the body's vessels into the capillaries and a cell (ISS-127)
         voyage: fileURLToPath(new URL("./voyage.html", import.meta.url)),
+        // the development graph: the chats' threads and what became of them (ISS-136)
+        graph: fileURLToPath(new URL("./graph.html", import.meta.url)),
       },
     },
   },

@@ -1,0 +1,60 @@
+// graph-check.mjs: THE DEVELOPMENT GRAPH (graph.html, ISS-136) in a browser: every thread of
+// public/model/development.json drawn, the filters and the search narrow it, a node says what it is, the Engine
+// Room links it. Usage: npm run check:graph.
+import { chromium } from 'playwright';
+import { createServer } from 'vite';
+import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const data = JSON.parse(readFileSync(new URL('../public/model/development.json', import.meta.url), 'utf8'));
+const ideas = data.nodes.filter(n => n.kind === 'idea');
+const server = await createServer({ root, server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
+await server.listen();
+const base = `http://127.0.0.1:${server.httpServer.address().port}`;
+const browser = await chromium.launch({ channel: 'chromium', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+const errors = [];
+page.on('pageerror', e => errors.push(String(e)));
+let failed = 0;
+const ok = (cond, what) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${what}`); if (!cond) failed++; };
+
+await page.goto(`${base}/graph.html`);
+await page.waitForFunction(() => window.devgraph, null, { timeout: 30000 });
+const shown = () => page.evaluate(() => window.devgraph.shown);
+ok(await shown() === ideas.length, `every thread drawn: ${await shown()} of ${ideas.length}`);
+ok(await page.evaluate(() => window.devgraph.cy.nodes('[kind = "claim"]').length) === data.nodes.filter(n => n.kind === 'claim').length, 'the refuted claims and their repairs drawn');
+const months = new Set(ideas.map(n => n.month));
+ok([...months].every(m => /^2026\d\d$/.test(m)), `the months are months: ${[...months].sort().join(' ')}`);
+
+await page.selectOption('#dg-product', 'USM');
+await page.waitForTimeout(300);
+const usm = ideas.filter(n => n.product === 'USM').length;
+ok(await shown() === usm, `USM only: ${await shown()} of ${usm}`);
+await page.click('[data-fate="implemented"]');
+await page.waitForTimeout(300);
+ok(await shown() === ideas.filter(n => n.product === 'USM' && n.fate !== 'implemented').length, `BUILT off: ${await shown()} left (what USM has not built)`);
+await page.selectOption('#dg-product', '');
+await page.click('[data-fate="implemented"]');
+
+await page.fill('#dg-find', 'voyage');
+await page.waitForTimeout(800);
+const hits = await page.evaluate(() => window.devgraph.hits);
+ok(hits.some(h => h.includes('body-voyage')), `find "voyage": ${hits.length} (${hits.slice(0, 3).join(', ')})`);
+ok(new URL(page.url()).searchParams.get('find') === 'voyage', 'the address holds the search');
+
+await page.evaluate(() => { const n = window.devgraph.cy.$('[id *= "body-voyage"]'); n.emit('tap'); });
+ok((await page.textContent('#dg-node')).includes('body-voyage') && (await page.textContent('#dg-node')).includes('ISS-127'), `a node says what it is: ${(await page.textContent('#dg-node')).slice(0, 90)}`);
+await page.screenshot({ path: fileURLToPath(new URL('../../../../../bld/graph-check.png', import.meta.url)) });
+ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
+
+const app = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+await app.addInitScript(() => sessionStorage.setItem('zusf-abstract-acknowledged', 'true'));
+await app.goto(`${base}/index.html?screen=engine&tile=engine`, { waitUntil: 'domcontentloaded', timeout: 120000 });
+await app.waitForSelector('.engine-room__graph', { state: 'attached', timeout: 60000 }).catch(() => {});
+ok(await app.getAttribute('.engine-room__graph', 'href') === './graph.html', 'the Engine Room links GRAPH');
+
+await browser.close();
+await server.close();
+console.log(failed ? `graph check: ${failed} FAILED` : 'graph check: PASS');
+process.exit(failed ? 1 : 0);
