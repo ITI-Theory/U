@@ -9988,8 +9988,17 @@ H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseT
       it there) rings a light over it from the point struck and sounds the horn (two tones, a 25 ms attack, a level
       cap, softer with CLIENT); SILVER polished with a glass canopy. `npm run check:ship` (13 ok; screenshots in
       bld/ship/). For the author: the shape, the skins' look, the horn's sound.
-- [ ] Phase 2: the dock, the app's start: the vessel seen from outside, walk round it, ENTER.
-- [ ] Phase 3: the cockpit: static inside, the canopy onto the current level (the renderers as they are), the LEVEL
-      lever, the DATE drums, the POKE horn, the dual clock; the panels as the cockpit's screens.
+- [x] Phase 2: the dock, the app's start: the vessel seen from outside, walk round it, ENTER. (30 Nov, Copilot: the
+      dock in ship.html, ENTER ▸ or the Enter key flies the camera into the canopy and aboard, Escape or GO OUTSIDE
+      back; the vessel as the app's start is phase 5, for the author's go-ahead, since every check opens index.html.)
+- [x] Phase 3: the cockpit: static inside, the canopy onto the current level (the renderers as they are), the LEVEL
+      lever, the DATE drums, the POKE horn, the dual clock; the panels as the cockpit's screens. (30 Nov, Copilot: the
+      canopy is the Soma Machine's own level view in a frame, clean and in its desktop layout (`index.html?tile=canopy
+      #level=…&ui=clean&layout=desktop`), framed by field-line struts with shocks running along them; the brass LEVEL
+      lever over the 21 floors (the elevator's, universal-20-branch; up larger, down the ship shrinks; the arrow
+      keys too), the DATE drums (band, era, date over the 84 eras; EARLIER, LATER, NOW, the wheel), the horn (a poke on
+      the screens' channel: the canopy answers, and every other open screen; space too); THE APP ▸ opens the full
+      machine where the ship is; `?view=cockpit&level=stellar&era=…` opens aboard. Left: the dual clock and the
+      panels as cockpit screens. `check:ship` 24 ok.)
 - [ ] Phase 4: the film's shrink: from outside, the lever down shrinks the ship into the world (the voyage's shrink).
 - [ ] Phase 5: START as a setting: the vessel (default) or THE WORLDS; tours and addresses unchanged.

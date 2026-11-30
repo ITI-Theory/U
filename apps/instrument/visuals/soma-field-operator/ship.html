@@ -16,6 +16,30 @@
   .sh-panel button { margin: 6px 6px 0 0; padding: 5px 10px; font: 700 11px/1 'Space Mono', monospace; color: #e8eefc; background: transparent; border: 1px solid rgba(94,231,255,.5); cursor: pointer; }
   .sh-panel button.is-on { color: #070a16; background: #5ee7ff; }
   #sh-poke { color: #070a16; background: #f6c75a; border-color: #f6c75a; font-size: 13px; padding: 8px 14px; }
+  #sh-enter { color: #070a16; background: #5ee7ff; font-size: 13px; padding: 8px 14px; }
+  /* the cockpit: inside always looks the same */
+  #sh-cockpit { position: fixed; inset: 0; display: none; background: #02040a; }
+  body.in-cockpit #sh-cockpit { display: block; }
+  body.in-cockpit .sh-panel, body.in-cockpit #sh-view { display: none; }
+  #sh-canopy { position: absolute; left: 8%; top: 4%; width: 84%; height: 66%; border: 0; border-radius: 46% 46% 10% 10% / 30% 30% 6% 6%; background: #000; }
+  #sh-struts { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #sh-struts path, #sh-struts line { stroke: #5ee7ff; fill: none; stroke-width: 1.2; opacity: .55; }
+  #sh-struts .shock { stroke: #ffffff; stroke-width: 2; stroke-dasharray: 18 900; animation: sh-shock 2.6s linear infinite; opacity: .9; }
+  @keyframes sh-shock { from { stroke-dashoffset: 918; } to { stroke-dashoffset: 0; } }
+  #sh-console { position: absolute; left: 0; right: 0; bottom: 0; height: 28%; display: flex; gap: 3%; align-items: stretch; justify-content: center; padding: 1.2% 3%; box-sizing: border-box;
+    background: linear-gradient(#05070e, #0a0f1c); border-top: 1px solid rgba(94,231,255,.5); }
+  .sh-instrument { position: relative; padding: 10px 14px; border: 1px solid rgba(94,231,255,.35); background: rgba(5,7,14,.7); min-width: 180px; }
+  .sh-instrument h2 { margin: 0 0 6px; font-size: 11px; letter-spacing: .14em; color: #5ee7ff; }
+  .sh-lever { display: flex; gap: 12px; align-items: stretch; height: calc(100% - 24px); }
+  #sh-level { writing-mode: vertical-lr; direction: rtl; width: 46px; height: 100%; accent-color: #f6c75a; }
+  #sh-level-name { font-size: 22px; font-weight: 700; color: #f6c75a; letter-spacing: .04em; }
+  #sh-level-scale { color: rgba(232,238,252,.7); }
+  .sh-drums { display: flex; gap: 6px; }
+  .sh-drum { width: 110px; height: 64px; overflow: hidden; border: 1px solid rgba(246,199,90,.6); background: #000; color: #f6c75a; display: flex; flex-direction: column; justify-content: center; text-align: center; font-size: 13px; font-weight: 700; }
+  .sh-drum small { color: rgba(246,199,90,.6); font-weight: 400; }
+  .sh-instrument button { margin: 6px 6px 0 0; padding: 5px 10px; font: 700 11px/1 'Space Mono', monospace; color: #e8eefc; background: transparent; border: 1px solid rgba(94,231,255,.5); cursor: pointer; }
+  #sh-horn { width: 120px; height: 120px; border-radius: 50%; color: #070a16; background: radial-gradient(#ffe08a, #f6c75a 60%, #a5791c); border: 3px solid #f6c75a; font: 700 15px/1.2 'Space Mono', monospace; cursor: pointer; }
+  #sh-horn:active { transform: scale(.96); }
 </style>
 </head>
 <body>
@@ -28,9 +52,30 @@
   <label>DENSITY <output id="sh-density-out"></output><input id="sh-density" type="range" min="8" max="96" step="1" value="32" /></label>
   <label>SKETCH (a pencil drawing's strokes) <output id="sh-sketch-out"></output><input id="sh-sketch" type="range" min="0" max="1" step="0.05" value="0" /></label>
   <button type="button" id="sh-poke" title="POKE: the horn (space); double-click the hull to strike it there">POKE ♪ BEEP BEEP</button>
+  <button type="button" id="sh-enter" title="Go aboard: the cockpit (Enter)">ENTER ▸</button>
   <label><input id="sh-client" type="checkbox" /> CLIENT: the horn softer</label>
-  <p>Drag to walk round it, wheel to come closer. Next (ISS-145): the dock, the cockpit (the LEVEL lever, the DATE drums, the horn), the film's shrink.</p>
+  <p>Drag to walk round it, wheel to come closer; ENTER to go aboard. Next (ISS-145): the film's shrink, and the vessel as the app's start.</p>
   <button type="button" id="sh-back">◂ THE SOMA MACHINE</button>
+</section>
+<section id="sh-cockpit" aria-label="The cockpit">
+  <iframe id="sh-canopy" title="The canopy: the level outside"></iframe>
+  <svg id="sh-struts" viewBox="0 0 1000 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M80 700 Q80 60 500 40 Q920 60 920 700" /><path class="shock" d="M80 700 Q80 60 500 40 Q920 60 920 700" />
+    <path d="M500 40 L500 700" /><path d="M290 70 Q180 380 200 700" /><path d="M710 70 Q820 380 800 700" />
+    <path class="shock" style="animation-delay:-1.3s" d="M290 70 Q180 380 200 700" />
+    <line x1="0" y1="700" x2="1000" y2="700" /><path d="M0 1000 L80 700 M1000 1000 L920 700" />
+  </svg>
+  <div id="sh-console">
+    <div class="sh-instrument"><h2>LEVEL</h2>
+      <div class="sh-lever"><input id="sh-level" type="range" min="0" max="20" step="1" aria-label="The level lever" />
+        <div><div id="sh-level-name"></div><div id="sh-level-scale"></div><p>Up: larger. Down: the ship shrinks.</p></div></div></div>
+    <div class="sh-instrument"><h2>DATE</h2>
+      <div class="sh-drums"><div class="sh-drum" id="sh-drum-band"></div><div class="sh-drum" id="sh-drum-era"></div><div class="sh-drum" id="sh-drum-time"></div></div>
+      <button type="button" id="sh-date-back">◂ EARLIER</button><button type="button" id="sh-date-on">LATER ▸</button><button type="button" id="sh-date-off">NOW</button></div>
+    <div class="sh-instrument" style="text-align:center"><h2>POKE</h2><button type="button" id="sh-horn" title="The horn: a poke, to every screen (space)">♪<br />BEEP BEEP</button></div>
+    <div class="sh-instrument"><h2>SHIP</h2><button type="button" id="sh-leave">◂ GO OUTSIDE</button><button type="button" id="sh-app">THE APP ▸</button>
+      <p id="sh-where"></p></div>
+  </div>
 </section>
 <script type="module" src="./ship.js"></script>
 </body>

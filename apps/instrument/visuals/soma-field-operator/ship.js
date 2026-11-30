@@ -247,7 +247,7 @@ shroud.position.z = zAt(RING.u);
 solid.add(shroud);
 ship.add(solid);
 
-const state = { skin: 'wire', density: 32, sketch: 0, client: false, pokes: 0, lines: 0 };
+const state = { skin: 'wire', density: 32, sketch: 0, client: false, pokes: 0, lines: 0, view: 'dock' };
 function rebuild() {
   if (wires) { ship.remove(wires); wires.geometry.dispose(); }
   const lines = hullLines(state.density, state.sketch);
@@ -313,7 +313,11 @@ $('sh-sketch').addEventListener('input', e => { state.sketch = Number(e.target.v
 $('sh-poke').addEventListener('click', () => poke());
 $('sh-client').addEventListener('change', e => { state.client = e.target.checked; });
 $('sh-back').addEventListener('click', () => { location.href = './index.html'; });
-addEventListener('keydown', e => { if (e.key === ' ' && !e.target.closest('input')) { e.preventDefault(); poke(); } });
+addEventListener('keydown', e => {
+  if (e.key !== ' ' || e.target.closest('input')) return;
+  e.preventDefault();
+  if (state.view === 'cockpit') $('sh-horn').click(); else poke();
+});
 
 function resize() {
   renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
@@ -336,6 +340,97 @@ function frame() {
   requestAnimationFrame(frame);
 }
 
+// ---------------------------------------------------------------- the cockpit (phase 3): inside always looks the same
+// The canopy is the Soma Machine's own level view (clean, no panels) in a frame; the lever and the drums write its
+// address, the horn pokes every screen on the screens' channel (screens.js), the canopy among them.
+const cockpit = { floors: [], eras: [], level: 7, era: -1, loaded: false };
+const screensChannel = 'BroadcastChannel' in globalThis ? new BroadcastChannel('soma-screens') : null;
+const sendPoke = strength => screensChannel?.postMessage({ type: 'poke', strength, from: 'ship', mid: `ship-${Math.random().toString(36).slice(2)}` });
+async function loadCockpit() {
+  if (cockpit.loaded) return;
+  const data = await import('./generated/app-data.js');
+  const byId = new Map(data.levels.map(l => [l.id, l]));
+  const model = data.models.find(m => m.id === 'universal-20-branch') ?? data.models[0];
+  cockpit.floors = model.levels.map(e => byId.get(e.level)).filter(Boolean);
+  cockpit.eras = data.eras;
+  cockpit.level = Math.max(0, cockpit.floors.findIndex(l => l.id === 'human-vertebrate'));
+  $('sh-level').max = String(cockpit.floors.length - 1);
+  cockpit.loaded = true;
+}
+function canopyHash() {
+  const l = cockpit.floors[cockpit.level];
+  const era = cockpit.eras[cockpit.era];
+  return `level=${l.id}&dim=4&ui=clean&layout=desktop${era ? `&era=${era.id}` : ''}`;
+}
+function showCockpit() {
+  const l = cockpit.floors[cockpit.level];
+  $('sh-level').value = String(cockpit.level);
+  $('sh-level-name').textContent = `${cockpit.level + 1} · ${l.label.toUpperCase()}`;
+  $('sh-level-scale').textContent = `${l.length_scale?.display ?? l.length_scale ?? ''}`.replace(/^\[object Object\]$/, '');
+  const era = cockpit.eras[cockpit.era];
+  $('sh-drum-band').innerHTML = era ? `${era.band.toUpperCase()}<small>the band</small>` : 'NOW<small>the band</small>';
+  $('sh-drum-era').innerHTML = era ? `${era.label}<small>the era</small>` : '—<small>the era</small>';
+  $('sh-drum-time').innerHTML = era ? `${era.time?.display ?? ''}<small>the date</small>` : 'TODAY<small>the date</small>';
+  $('sh-where').textContent = `${l.label}${era ? `, ${era.label}` : ''}`;
+  const frame = $('sh-canopy');
+  const hash = canopyHash();
+  if (!frame.src) frame.src = `./index.html?tile=canopy#${hash}`;
+  else if (frame.contentWindow && frame.contentWindow.location.hash.slice(1) !== hash) frame.contentWindow.location.hash = hash;
+  state.view = 'cockpit';
+  const q = new URLSearchParams(location.search);
+  q.set('view', 'cockpit'); q.set('level', l.id);
+  if (era) q.set('era', era.id); else q.delete('era');
+  history.replaceState(null, '', `${location.pathname}?${q}`);
+}
+async function enter() {
+  await loadCockpit();
+  // fly to the canopy, then aboard
+  const from = camera.position.clone(), to = new THREE.Vector3(1.4, 1.1, 0.2), start = performance.now();
+  await new Promise(done => {
+    const step = now => {
+      const k = Math.min(1, (now - start) / 900), e = k * k * (3 - 2 * k);
+      camera.position.lerpVectors(from, to, e);
+      camera.lookAt(0, 0.6, 0);
+      if (k < 1) requestAnimationFrame(step); else done();
+    };
+    requestAnimationFrame(step);
+  });
+  document.body.classList.add('in-cockpit');
+  showCockpit();
+}
+function leave() {
+  document.body.classList.remove('in-cockpit');
+  state.view = 'dock';
+  camera.position.set(5.2, 2.2, 4.6);
+  controls.update();
+  const q = new URLSearchParams(location.search);
+  q.delete('view');
+  history.replaceState(null, '', `${location.pathname}?${q}`);
+}
+$('sh-enter').addEventListener('click', enter);
+$('sh-leave').addEventListener('click', leave);
+$('sh-app').addEventListener('click', () => { location.href = `./index.html#${canopyHash().replace('&ui=clean&layout=desktop', '')}`; });
+$('sh-level').addEventListener('input', e => { cockpit.level = Number(e.target.value); showCockpit(); });
+$('sh-date-back').addEventListener('click', () => { cockpit.era = cockpit.era < 0 ? cockpit.eras.length - 1 : Math.max(0, cockpit.era - 1); showCockpit(); });
+$('sh-date-on').addEventListener('click', () => { if (cockpit.era >= 0) cockpit.era = cockpit.era + 1 >= cockpit.eras.length ? -1 : cockpit.era + 1; showCockpit(); });
+$('sh-date-off').addEventListener('click', () => { cockpit.era = -1; showCockpit(); });
+$('sh-horn').addEventListener('click', () => { horn(); sendPoke(1); state.pokes += 1; document.body.dataset.pokes = String(state.pokes); });
+$('sh-cockpit').addEventListener('wheel', e => {
+  if (!e.target.closest('.sh-drums')) return;
+  e.preventDefault();
+  (e.deltaY > 0 ? $('sh-date-on') : $('sh-date-back')).click();
+}, { passive: false });
+addEventListener('keydown', e => {
+  if (e.target.closest?.('input, select')) return;
+  if (e.key === 'Enter' && state.view === 'dock') enter();
+  if (e.key === 'Escape' && state.view === 'cockpit') leave();
+  if (state.view === 'cockpit' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+    e.preventDefault();
+    cockpit.level = Math.max(0, Math.min(cockpit.floors.length - 1, cockpit.level + (e.key === 'ArrowUp' ? 1 : -1)));
+    showCockpit();
+  }
+});
+
 if (['wire', 'field', 'silver'].includes(params.get('skin'))) state.skin = params.get('skin');
 const d0 = Number(params.get('density')), k0 = Number(params.get('sketch'));
 if (d0 >= 8 && d0 <= 96) state.density = d0;
@@ -344,4 +439,14 @@ $('sh-density').value = state.density;
 $('sh-sketch').value = state.sketch;
 rebuild();
 requestAnimationFrame(frame);
-window.ship = { get state() { return { ...state }; }, poke, set skin(s) { state.skin = s; rebuild(); }, set density(d) { state.density = d; rebuild(); }, set sketch(k) { state.sketch = k; rebuild(); } };
+if (params.get('view') === 'cockpit') {
+  loadCockpit().then(() => {
+    const li = cockpit.floors.findIndex(l => l.id === params.get('level'));
+    if (li >= 0) cockpit.level = li;
+    cockpit.era = cockpit.eras.findIndex(x => x.id === params.get('era'));
+    document.body.classList.add('in-cockpit');
+    showCockpit();
+  });
+}
+window.ship = { get state() { return { ...state }; }, get cockpit() { return { level: cockpit.floors[cockpit.level]?.id, era: cockpit.eras[cockpit.era]?.id ?? null, floors: cockpit.floors.length, canopy: $('sh-canopy').src ? canopyHash() : null }; },
+  poke, enter, leave, set skin(s) { state.skin = s; rebuild(); }, set density(d) { state.density = d; rebuild(); }, set sketch(k) { state.sketch = k; rebuild(); } };
