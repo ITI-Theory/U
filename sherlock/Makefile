@@ -16,7 +16,7 @@ NEXTKB_URL := https://www.qrg.northwestern.edu/nextkb/nextkb_files_20190107.zip
 NEXTKB_ZIP := $(RAW)/nextkb_files_20190107.zip
 NEXTKB_SHA := 5489856b64c9db1c69965ecb6a9a82382ddffd3fdf76c571b8bbde97405d7b79
 
-.PHONY: devgraph footprint how cite chat-pages usc-lsp layer-check equations-match ai-use cover-letters counts-check axioms usm-links field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
+.PHONY: devgraph footprint how cite chat-pages chat-markup usc-lsp layer-check equations-match ai-use cover-letters counts-check axioms usm-links field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
 
 help:
 	$(info Sherlock (ISS-055), outputs in bld/sherlock/)
@@ -66,6 +66,7 @@ help:
 	$(info   cite        each document's claims against the model, at their lines (bld/sherlock/cite.txt; ISS-141))
 	$(info   how         how USC works, as Lean: its steps in order, held to this Makefile (sherlock/UscHow.lean; ISS-126))
 	$(info   chat-pages  the chats as a reference: a page per chat, its threads and their fates (bld/usc/chats/index.html; ISS-136))
+	$(info   chat-markup one chat marked up by its threads, CHAT=STAMP (bld/usc/chat/STAMP.html, private; ISS-136))
 	$(info   graph       the claim graphs: what rests on a refuted claim, each document's ledger (bld/usc/graph/*.svg; ISS-136))
 	$(info   usm-data    the app's data from the model: W8 and the mechanisms, the hall's doors (apps/.../public/model/; ISS-141))
 	$(info   usc-lsp     USC's language server, checked as an editor uses it (sherlock/usc_lsp.py; ISS-129))
@@ -255,6 +256,17 @@ chat-pages:
 	cd .. && pandoc sherlock/report/chats-index.md --lua-filter=lib/format/chats.lua -s --eol=lf -o bld/usc/chats/index.html
 	cd .. && for s in $$($(PYTHON) -c "import json;print(' '.join(sorted({t['chat'] for m in json.load(open('bld/sherlock/chronicle.json',encoding='utf-8'))['months'] for t in m['threads']})))"); do \
 	  pandoc sherlock/report/chats-page.md --lua-filter=lib/format/chats.lua -s --eol=lf -M chat-stamp=$$s -o bld/usc/chats/$$s.html; done
+
+# One chat marked up by its threads (ISS-136): each of the author's turns coloured by its thread, the threads beside
+# it; a click lights a thread's prompts. Private (the chat's own words): bld/usc/chat/STAMP.html, never committed.
+CHAT_FILE = $(firstword $(wildcard $(ROOT)/../../Me/chats/Inbox/$(CHAT)*.md $(ROOT)/../../Me/chats/phase-dot/$(CHAT)*.md))
+chat-markup:
+	@test -n "$(CHAT)" -a -n "$(CHAT_FILE)" || { echo 'usage: make -C sherlock chat-markup CHAT=<stamp, e.g. 20261130_182800>'; exit 1; }
+	mkdir -p ../bld/usc/chat
+	$(PYTHON) chats.py outline "$(CHAT_FILE)" > ../bld/usc/chat/$(CHAT).json
+	cd .. && pandoc "$(CHAT_FILE)" -f markdown-yaml_metadata_block --metadata title="$(notdir $(CHAT_FILE))" --lua-filter=lib/format/chat-threads.lua -M chat-outline=bld/usc/chat/$(CHAT).json \
+	  -s --eol=lf --embed-resources --css lib/format/chat-threads.css --include-after-body lib/format/chat-threads.js.html -o bld/usc/chat/$(CHAT).html
+	@echo "bld/usc/chat/$(CHAT).html"
 
 # The claim graphs (ISS-136): what rests on a refuted claim, and each document's ledger; DOT rendered to
 # SVG by Graphviz compiled to WebAssembly (npx, nothing installed).

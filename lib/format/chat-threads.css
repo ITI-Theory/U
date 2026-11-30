@@ -1,0 +1,26 @@
+/* A chat marked up by its threads (lib/format/chat-threads.lua; make -C sherlock chat-markup CHAT=STAMP). */
+html { background: #05070e; color: #e8eefc; font: 14px/1.55 'Space Mono', Consolas, monospace; }
+body { margin: 0; max-width: none; padding: 0; }
+header#title-block-header { padding: 14px 20px 0; }
+header#title-block-header h1 { font-size: 18px; color: #5ee7ff; letter-spacing: .04em; }
+.chat-markup { display: grid; grid-template-columns: 360px 1fr; gap: 0; }
+.side { position: sticky; top: 0; height: 100vh; overflow: auto; box-sizing: border-box; padding: 14px 16px; background: rgba(5,7,14,.95); border-right: 1px solid rgba(94,231,255,.3); font-size: 12px; }
+.side h2 { color: #5ee7ff; font-size: 14px; margin: 0 0 6px; }
+.side .thread { padding: 6px 8px; margin: 6px 0; border: 1px solid rgba(94,231,255,.18); cursor: pointer; }
+.side .thread p { margin: 3px 0; }
+.side .thread.on { border-color: #ffd166; background: rgba(255,209,102,.08); }
+.side a { color: #e8eefc; text-decoration: none; }
+.swatch { display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 50%; vertical-align: middle; }
+.fate { display: inline-block; padding: 0 5px; color: #070a16; background: #9aa3ad; font-weight: 700; font-size: 10px; }
+.fate-implemented { background: #56f0a2; } .fate-queued { background: #4d9bff; } .fate-parked { background: #9aa3ad; }
+.fate-discarded { background: #ff4d6d; } .fate-untriaged { background: #ffd166; }
+.chat { padding: 10px 28px 60px; min-width: 0; }
+.chat pre { white-space: pre-wrap; background: #0b1020; padding: 8px; }
+.chat table { border-collapse: collapse; font-size: 12px; } .chat td, .chat th { border: 1px solid #2a3450; padding: 3px 6px; }
+.chat a { color: #5ee7ff; }
+.turn { border-left: 5px solid #3b4a63; padding: 2px 0 2px 14px; margin: 18px 0; transition: opacity .2s; }
+.turn.loose { border-left-style: dashed; }
+.turn > p:first-child { font-size: 11px; color: #9fb4ff; }
+.badge { display: inline-block; padding: 0 6px; color: #070a16; font-weight: 700; font-size: 11px; border-radius: 2px; }
+.badge.none { background: #3b4a63; color: #e8eefc; }
+.dim .turn:not(.lit) { opacity: .22; }

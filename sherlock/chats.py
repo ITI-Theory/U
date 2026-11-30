@@ -786,7 +786,7 @@ def outline(path: Path) -> dict:
             ps = t.get("prompts") or []
             d = "implemented" if followed(t, status) else str(t.get("disposition", "untriaged"))
             threads.append({"id": t.get("id", ""), "topic": " ".join(str(t.get("topic", "")).split()), "disposition": d,
-                            "ref": str(t.get("ref", "") or ""), "prompts": [ps[0], ps[-1]] if ps else [],
+                            "ref": str(t.get("ref", "") or ""), "prompts": [ps[0], ps[-1]] if ps else [], "all": list(ps),
                             "line": by_index.get(ps[0], {}).get("line", 0) if ps else 0})
     return {"file": chat["file"], "title": chat["title"], "date": chat["date"], "affidavit": aff.exists(),
             "prompts": [{"index": p["index"], "time": p["time"], "line": p["line"], "text": p["text"][:120]}

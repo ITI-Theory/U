@@ -1,0 +1,15 @@
+<script>
+// A chat marked up by its threads: a click on a thread lights its prompts and dims the rest; again, all back.
+document.querySelectorAll('.side .thread').forEach(d => d.addEventListener('click', () => {
+  const on = !d.classList.contains('on');
+  document.querySelectorAll('.side .thread').forEach(x => x.classList.remove('on'));
+  document.querySelectorAll('.turn').forEach(t => t.classList.remove('lit'));
+  document.body.classList.toggle('dim', on);
+  if (!on) return;
+  d.classList.add('on');
+  const id = d.dataset.thread;
+  const lit = [...document.querySelectorAll('.turn')].filter(t => (t.dataset.threads || '').split(' ').includes(id));
+  lit.forEach(t => t.classList.add('lit'));
+  if (lit[0]) lit[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
+}));
+</script>

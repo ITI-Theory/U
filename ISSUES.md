@@ -8878,6 +8878,12 @@ use this as a concrete use case".
       threads?") The chat marked up by its threads: each prompt coloured by its thread, the threads beside it, a
       selection made into a new thread or added to one (written to the affidavit, as `:UscIdea` tags a line in
       Neovim). For the author's design first.
+      (30 Nov 22:08, Copilot: a first try, read only: `make -C sherlock chat-markup CHAT=STAMP` -> bld/usc/chat/STAMP.html
+      (private): pandoc with lib/format/chat-threads.lua over the chat's own Markdown and `chats.py outline` (which
+      now gives every thread's prompts); each turn coloured by its first thread and badged with all, the threads beside
+      it, a click lights a thread's prompts, a turn no thread covers dashed (the neovim-rice chat: prompt 13, the
+      hand-off). Found on the way: the parser read no prompts in the AI Exporter's layout (seven chats; fixed). Left:
+      selecting text to make a thread (the author's design).)
 
 ## ISS-137: Peer review and the first journal: the papers out into the world — OPEN
 {{Tags area.papers, area.release}}

@@ -210,6 +210,7 @@ run at a time, so run the targets one after another.
 | `python usc.py view [NAME] [--group G] [--sort S] [--filter T]` | the issues sliced by a view (`docs/agent/views/NAME.md`), JSON for `:UscIssues`; `--list` lists the views |
 | `python chats.py outline FILE` | one chat's prompts and its threads' fates as JSON (`:UscChat`'s outline) |
 | `make -C sherlock chat-pages` | the chats as a reference: a page per chat, its threads and their fates (`bld/usc/chats/`) |
+| `make -C sherlock chat-markup CHAT=STAMP` | one chat marked up by its threads: each turn coloured and badged by its threads, the threads beside it, a click lights a thread's prompts; a turn no thread covers dashed (`bld/usc/chat/STAMP.html`, private) |
 
 **Importing a chat, one at a time** (30 Nov; the first was the neovim-rice chat, 20261130_182800; the steps in
 full are in Me's README, "save and import chats"):
@@ -225,7 +226,7 @@ full are in Me's README, "save and import chats"):
 5. **Check**: `python chats.py triage` (0 errors), `python usc.py gaps` (all 0); `python chats.py chronicle`, then
    `make -C sherlock devgraph`, so the graph shows it.
 
-**The UAT of an import** (the author and Copilot together, on the chat): are the threads the right cut, are the
+**The UAT of an import** (the author and Copilot together, on the chat marked up: `make -C sherlock chat-markup CHAT=STAMP`): are the threads the right cut, are the
 fates right, what was missed (the neovim-rice chat's: the Garmin analogy, kept as design, and its trigger, the Stream
 Decks)? Then look at it:
 
