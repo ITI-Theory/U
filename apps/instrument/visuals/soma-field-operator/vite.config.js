@@ -28,6 +28,8 @@ export default defineConfig({
         keys: fileURLToPath(new URL("./keys.html", import.meta.url)),
         // the body map as a field of light round the body (ISS-127, emf-projection)
         aura: fileURLToPath(new URL("./aura.html", import.meta.url)),
+        // two places, or one place at two times, like a DJ's two decks (ISS-121)
+        sideways: fileURLToPath(new URL("./sideways.html", import.meta.url)),
       },
     },
   },

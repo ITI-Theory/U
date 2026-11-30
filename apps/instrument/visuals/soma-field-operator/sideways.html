@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sideways · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #e8eefc; font: 12px/1.4 'Space Mono', monospace; overflow: hidden; }
+  #sw { display: grid; grid-template-rows: 1fr auto; height: 100%; }
+  #sw-stage { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; min-height: 0; }
+  #sw-stage.mix { grid-template-columns: 1fr; }
+  .sw-deck { position: relative; border: 1px solid rgba(94,231,255,.35); min-height: 0; overflow: hidden; }
+  .sw-deck iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+  .sw-deck .sw-tag { position: absolute; left: 8px; top: 6px; z-index: 2; padding: 1px 6px; color: #070a16; font-weight: 700; }
+  #sw-a .sw-tag { background: #5ee7ff; } #sw-b .sw-tag { background: #ffd166; }
+  #sw-stage.mix .sw-deck { grid-area: 1 / 1; }
+  #sw-stage.mix #sw-b { pointer-events: none; border-color: transparent; }
+  #sw-desk { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; padding: 8px 14px; border-top: 1px solid rgba(94,231,255,.3); background: #05070e; }
+  .sw-ctl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: center; }
+  .sw-ctl b { color: #5ee7ff; } #sw-ctl-b b { color: #ffd166; }
+  .sw-ctl select, .sw-ctl input[type=range] { width: 100%; }
+  .sw-ctl select { font: 11px 'Space Mono', monospace; background: #05070e; color: #e8eefc; border: 1px solid rgba(94,231,255,.4); }
+  .sw-era { color: rgba(232,238,252,.8); grid-column: 1 / -1; min-height: 1.4em; }
+  button { font: 700 11px 'Space Mono', monospace; color: #070a16; background: #5ee7ff; border: 0; padding: 5px 10px; cursor: pointer; margin-right: 6px; }
+  button.off { background: #1b2233; color: #9fb4ff; }
+  #sw-mixer { text-align: center; min-width: 280px; }
+  #sw-mixer input { width: 260px; }
+  .sw-note { color: rgba(232,238,252,.6); font-size: 10px; }
+</style>
+</head>
+<body>
+<div id="sw">
+  <div id="sw-stage">
+    <div class="sw-deck" id="sw-a"><span class="sw-tag">A</span><iframe id="sw-frame-a" title="deck A"></iframe></div>
+    <div class="sw-deck" id="sw-b"><span class="sw-tag">B</span><iframe id="sw-frame-b" title="deck B"></iframe></div>
+  </div>
+  <div id="sw-desk">
+    <div class="sw-ctl" id="sw-ctl-a"><b>A</b><select id="sw-floor-a"></select><span>ERA</span><input type="range" id="sw-era-a" min="-1" value="-1" /><div class="sw-era" id="sw-era-name-a"></div><span></span><div><button type="button" id="sw-spin-a" class="off">SPIN ◐</button><button type="button" id="sw-same-a" class="off">B'S FLOOR</button></div></div>
+    <div id="sw-mixer"><div><button type="button" id="sw-side">SIDE BY SIDE</button><button type="button" id="sw-mix" class="off">MIX</button></div><div>A <input type="range" id="sw-x" min="0" max="1" step="0.01" value="0.5" /> B</div><div class="sw-note">SIDEWAYS: two places, or one place at two times, like a DJ's two decks; the mood (Φ, the feeling) shared. SPIN turns a deck through the eras on the beat.</div><div><button type="button" id="sw-back" class="off">◂ THE SOMA MACHINE</button></div></div>
+    <div class="sw-ctl" id="sw-ctl-b"><b>B</b><select id="sw-floor-b"></select><span>ERA</span><input type="range" id="sw-era-b" min="-1" value="-1" /><div class="sw-era" id="sw-era-name-b"></div><span></span><div><button type="button" id="sw-spin-b" class="off">SPIN ◐</button><button type="button" id="sw-same-b" class="off">A'S FLOOR</button></div></div>
+  </div>
+</div>
+<script type="module" src="./sideways.js"></script>
+</body>
+</html>

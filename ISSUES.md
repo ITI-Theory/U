@@ -6909,9 +6909,12 @@ between descriptions.
 - [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260817_173527
       time-in-app: half built. The time slider (time-axis.js); left: the app running in Lean inside the editor
       (Neovim's :SherlockProve asks Lean about one declaration, apps/nvim; not the app).
-- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261007_222230
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261007_222230
       sideways-time: partly built. Three screens kept in step (screens.js) and the Televator's moves (televator.js);
       left: parallel zooms side by side, and sideways through time like a DJ's deck.
+      (30 Nov 23:30, Copilot: SIDEWAYS (sideways.html): two decks, each the Soma Machine on its own floor and era (the
+      app's 21 floors and 84 eras), side by side, or MIXED, B over A at the crossfader; SPIN turns a deck through the
+      eras on the beat, like a record; the mood shared, the places not (link=mood). `check:sideways`.)
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261025_160728
       app-features: built. Be the size (the film, registry/tours/film-be-the-size.yaml), ROOTED between floors
       (main.js), the towers of code (sherlock/towers.py, the Root Monster's tour), FLY ▸ on every floor; the
