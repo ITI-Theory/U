@@ -7783,6 +7783,20 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       usm-body-graphics: built 29-30 Nov. The voyage (voyage.html: the body's arteries, the shrink into the
       capillaries and a cell); the UI after Pilot2ATC and SpaceEngine (eye.js's BAR, panels.js's dock,
       route-drawer.js).
+- [x] (THE VOYAGE, 1 Dec 22:4x) The author: "in the chats i talked about visualizing it more like Fantastic Voyage ...
+      flow bubbles ... and also, might be new, scaling: if im in an artery, can i make the vessel and me smaller, that
+      then makes the chamber huge". The chats: THREAD-20261121_220226-shrink-by-zoom (queued here), "drifting glowing
+      motes" and a bubble trail. The four pictures in Me/chats/tmp (file, file2: the NEON CAVE at SCORE; file3: the
+      glass brain, the mind chamber, the worlds' domes; file4: the thoughts in the brain) were all in already.
+      (1 Dec 23:0x, Copilot: voyage.js. YOU, the ship's own size anywhere in the vessels, 2 mm to 2 µm (a slider, the
+      − and = keys, ?you=0..3): it moves fewer metres but about as many of its own lengths; on the autopilot it sinks
+      to the vessel's floor as it shrinks, as the Proteus hugs the wall (the scale is read from what is near: a tube
+      seen from its axis looks the same at any size); the red cells come to their real size (7.5 µm, larger than you
+      below 7 µm), the HUD saying YOU, the vessel in yous, a red cell in yous, and when the cells are drawn larger
+      than they are. FLOW BUBBLES: 600 round you at every size, carried by the laminar profile (Poiseuille: fastest on
+      the axis, still at the wall), so the middle's overtake you and the wall's fall behind; the beat surges them.
+      check:voyage. Sourced: the cells' and the vessels' sizes, the laminar profile; interpretive: the size you choose,
+      the bubbles as tracers. UAT: the feel at 63 µm and at 2 µm.)
 
 ## ISS-128: Equations: every Pandoc equation matched to its Lean — CLOSED
 {{Tags area.sherlock, area.proofs, area.papers}}

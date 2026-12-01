@@ -98,6 +98,18 @@ await page.click('#vy-fluor');
 await page.waitForTimeout(500);
 const lit = await page.evaluate(() => { const c = document.querySelector('#vy-view'); return c.width > 0 && c.height > 0; });
 ok(lit, 'fluorescence: the scene rebuilt');
+// YOU (the author, 1 Dec: "if im in an artery, can i make the vessel and me smaller, that then makes the chamber huge")
+// and the flow bubbles: shrunk to 2 µm in the aorta the red cells are real (7.5 µm, larger than you), the HUD says so
+await page.evaluate(() => { window.voyage.fly('heart', 'brain'); window.voyage.speed = 0.05; window.voyage.you = 3; });
+await page.waitForTimeout(6000);
+const you = await page.evaluate(() => ({ ...window.voyage.you, hud: document.querySelector('#vy-you-t')?.textContent ?? '' }));
+ok(you.log === 3 && Math.abs(you.cellScale - 3.75e-6) < 3e-7 && you.bubbles === 600 && /YOU 2\.0 µm/.test(you.hud) && /A RED CELL 3\.8× YOU/.test(you.hud) && !/DRAWN/.test(you.hud),
+  `YOU 2 µm: the red cells real, larger than you; 600 flow bubbles (${you.hud.slice(0, 90)})`);
+await page.screenshot({ path: fileURLToPath(new URL('../../../../../bld/voyage-you.png', import.meta.url)) });
+await page.evaluate(() => { window.voyage.you = 1.5; });
+await page.waitForTimeout(1500);
+ok(/DRAWN ×\d+ TO BE SEEN/.test(await page.textContent('#vy-you-t')), 'between, the HUD says the cells are drawn larger than they are');
+await page.evaluate(() => { window.voyage.you = 0; });
 ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
 await page.screenshot({ path: fileURLToPath(new URL('../../../../../bld/voyage-check.png', import.meta.url)) }).catch(() => {});
 

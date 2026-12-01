@@ -24,7 +24,7 @@ const PALETTE = {
 
 // ---------------------------------------------------------------- the renderer
 const canvas = $('vy-view');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, logarithmicDepthBuffer: true }); // YOU at 2 µm in a 25 mm aorta: a near plane a million times closer than the far
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(70, 1, 0.00005, 20);
 const ambient = new THREE.AmbientLight('#ffffff', 0.35);
@@ -41,7 +41,19 @@ addEventListener('resize', resize);
 resize();
 
 const state = { plan: [], from: 'heart', via: '', to: 'brain', view: 'outside', sigma: 8, fluor: false, u: 0, speed: 0.05,
-  manual: false, off: new THREE.Vector2(), look: new THREE.Vector2(), arrived: false, bedTime: 0, travelled: 0 };
+  manual: false, off: new THREE.Vector2(), look: new THREE.Vector2(), arrived: false, bedTime: 0, travelled: 0, youLog: 0, youShown: 0 };
+// YOU (ISS-127; the author, 1 Dec: "if im in an artery, can i make the vessel and me smaller, that then makes the chamber
+// huge"): the ship's own size anywhere in the vessels, 2 mm to 2 µm (youLog 0 to 3, ten times a step). Shrunk, it
+// moves fewer metres but as many of its own lengths, the red cells come to their real size (7.5 µm across: discs larger
+// than the ship, as in the film) and the vessel is a cavern. Interpretive: the size is ours to choose; the cells' and
+// vessels' sizes are real.
+const YOU0 = 0.002, RBC_R = 3.75e-6;
+const youLen = (log = state.youShown) => YOU0 * Math.pow(10, -log);
+const fmtLen = m => (m >= 1e-3 ? `${(m * 1e3).toFixed(m >= 1e-2 ? 0 : 1)} mm` : `${(m * 1e6).toFixed(m >= 1e-5 ? 0 : 1)} µm`);
+const logLerp = (a, b, k) => Math.exp(Math.log(a) * (1 - k) + Math.log(b) * k);
+// a red cell as drawn: enlarged at full size to be seen (as it always was), the enlargement shrinking with you, real
+// (3.75 µm across the half) from about 7 µm down; the HUD says when it is drawn larger than it is
+const cellDrawn = (r, len) => Math.max(RBC_R, Math.min(r * 0.12, 0.0004) * (r > 0.004 ? 3 : 1) * (len / YOU0));
 
 // a wall texture: endothelial cells (Voronoi plates with an oval nucleus), painted per palette
 function wallTexture(pal, seed = 7) {
@@ -185,7 +197,18 @@ outside.add(routeLine, ship);
 // ---------------------------------------------------------------- inside: the vessel along the plan
 const inside = new THREE.Group();
 scene.add(inside);
-let curve = null, radii = [], tube = null, tubeMat = null, cells = null;
+let curve = null, radii = [], tube = null, tubeMat = null, cells = null, bubbles = null;
+// a bubble: a bright rim, clear inside
+let bubbleTex = null;
+function bubbleSprite() {
+  if (bubbleTex) return bubbleTex;
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 4, 32, 32, 30);
+  g.addColorStop(0, 'rgba(255,255,255,0.05)'); g.addColorStop(0.7, 'rgba(255,255,255,0.25)'); g.addColorStop(0.88, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = g; x.beginPath(); x.arc(32, 32, 31, 0, 6.283); x.fill();
+  x.fillStyle = 'rgba(255,255,255,0.9)'; x.beginPath(); x.arc(24, 22, 4, 0, 6.283); x.fill();
+  return (bubbleTex = new THREE.CanvasTexture(c));
+}
 const CELLS = 260;
 const cellGeo = new THREE.SphereGeometry(1, 14, 8);
 cellGeo.scale(1, 0.32, 1);
@@ -235,7 +258,17 @@ function buildPlan() {
   inside.add(tube);
   cells = new THREE.InstancedMesh(cellGeo, new THREE.MeshStandardMaterial({ color: pal.cell, roughness: 0.4, emissive: pal.cell, emissiveIntensity: 0.15 }), CELLS);
   cells.userData.seeds = Array.from({ length: CELLS }, (_, k) => ({ u: Math.random(), a: Math.random() * 6.283, r: Math.random(), spin: Math.random() * 6.283 }));
+  cells.frustumCulled = false; // they move round the ship: the bounds measured once would cull them
   inside.add(cells);
+  // FLOW BUBBLES: the blood's flow made visible, carried in the vessel's laminar profile (Poiseuille: fastest on the
+  // axis, still at the wall), so the middle's bubbles overtake the ship and the wall's fall behind; the beat surges them
+  const N = 600, bp = new Float32Array(N * 3), bg = new THREE.BufferGeometry();
+  bg.setAttribute('position', new THREE.BufferAttribute(bp, 3));
+  bubbles = new THREE.Points(bg, new THREE.PointsMaterial({ map: bubbleSprite(), color: pal.glow, size: 0.0005, transparent: true, opacity: 0.85,
+    depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }));
+  bubbles.frustumCulled = false;
+  bubbles.userData.seeds = Array.from({ length: N }, () => ({ du: Math.random() * 2 - 1, a: Math.random() * 6.283, r: Math.sqrt(Math.random()) }));
+  inside.add(bubbles);
   // the route drawn on the outside view
   routeLine.geometry.dispose();
   routeLine.geometry = new THREE.TubeGeometry(curve, 200, 0.004, 6, false);
@@ -666,6 +699,8 @@ addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) { keys.add(k); state.manual = true; e.preventDefault(); }
   if (k === 'r') { state.manual = false; }
+  if (k === '-' || k === '_') setYou(state.youLog + 0.25);
+  if (k === '=' || k === '+') setYou(state.youLog - 0.25);
   if (k === 'b') launchBuoy();
   if (k === ' ') { state.paused = !state.paused; e.preventDefault(); }
 });
@@ -707,6 +742,13 @@ $('vy-fluor').onchange = e => {
   bedKey = '';
 };
 $('vy-autopilot').onclick = () => { state.manual = false; };
+function setYou(v) {
+  state.youLog = Math.max(0, Math.min(3, Math.round(v * 100) / 100));
+  $('vy-you').value = state.youLog;
+  $('vy-you-out').textContent = fmtLen(youLen(state.youLog));
+  const u = new URL(location.href); if (state.youLog) u.searchParams.set('you', String(state.youLog)); else u.searchParams.delete('you'); history.replaceState(null, '', u);
+}
+$('vy-you').oninput = e => setYou(Number(e.target.value));
 
 // ---------------------------------------------------------------- the HUD (an SVG over the canvas)
 const svgNS = 'http://www.w3.org/2000/svg';
@@ -754,6 +796,10 @@ function hud() {
   hudText('vy-prog', 18, innerHeight - 52).textContent = `PROGRESS ${Math.round(100 * state.u)}%  ·  ${(state.u * (state.length ?? 0) * 100).toFixed(1)} of ${((state.length ?? 0) * 100).toFixed(1)} cm (the plan's ${L.length ? (L.length * 100).toFixed(0) : 0} cm straight)`;
   hudText('vy-mode', W - 18, innerHeight - 72, 'end').textContent = `${state.view === 'outside' ? 'OUTSIDE' : state.manual ? 'MANUAL · R RE-ENGAGES' : 'AUTOPILOT'}${state.paused ? ' · PAUSED' : ''}`;
   hudText('vy-sigma-t', W - 18, innerHeight - 52, 'end').textContent = `σ ${state.sigma}  ${scale.name}  ${scale.size}`;
+  const rNow = curve ? radiusAt(state.u) : 0, lenNow = youLen(state.youLog);
+  hudText('vy-you-t', W - 18, innerHeight - 92, 'end').textContent = state.view === 'inside' && state.sigma >= 8 && rNow
+    ? `YOU ${fmtLen(lenNow)} · THIS VESSEL ${fmtLen(2 * rNow)} ACROSS, ${Math.round(2 * rNow / lenNow).toLocaleString('en')} OF YOU · A RED CELL ${(2 * RBC_R / lenNow) >= 1 ? `${(2 * RBC_R / lenNow).toFixed(1)}× YOU` : `1/${Math.round(lenNow / (2 * RBC_R))} OF YOU`}${cellDrawn(rNow, lenNow) > RBC_R * 1.05 ? ` (DRAWN ×${Math.round(cellDrawn(rNow, lenNow) / RBC_R)} TO BE SEEN)` : ''}`
+    : '';
   // the ILS: localizer and glide slope needles (fly towards them), the marker lamps
   let ils = hudSvg.querySelector('#vy-ils');
   if (!ils) { ils = document.createElementNS(svgNS, 'g'); ils.id = 'vy-ils'; hudSvg.appendChild(ils); }
@@ -828,6 +874,7 @@ function frame() {
     if (curve) ship.position.copy(curve.getPointAt(Math.min(1, state.u)));
     for (const m of vesselMeshes) m.material.emissiveIntensity = 0.6 + 1.2 * beat;
     lamp.position.set(2, 3, 3);
+    lamp.intensity = 2.2;
   } else if (curve) {
     // inside: the autopilot flies the plan; the detour moves off the centre line, inside the wall
     if (!state.paused && !state.arrived) {
@@ -835,22 +882,29 @@ function frame() {
       // slower in the caverns (the author's UAT, 1 Dec: "a big cavern ... slow down in the cavern"): the heart's chambers
       // and the aorta at about half speed, the narrow vessels at full
       const cavern = Math.max(0.4, Math.min(1, 0.006 / Math.max(1e-6, r)));
-      const v = state.speed * cavern * (0.7 + 0.6 * beat) * dt;
+      // YOU: smaller, fewer metres a second, about as many of your own lengths
+      const v = state.speed * cavern * (0.7 + 0.6 * beat) * dt * Math.pow(10, -0.9 * state.youShown);
       state.u = Math.min(1, state.u + v / state.length);
       state.travelled += v;
       if (state.u >= 1) state.arrived = true;
       stepMarkers(t);
       const kx = (keys.has('d') || keys.has('arrowright') ? 1 : 0) - (keys.has('a') || keys.has('arrowleft') ? 1 : 0);
       const ky = (keys.has('w') || keys.has('arrowup') ? 1 : 0) - (keys.has('s') || keys.has('arrowdown') ? 1 : 0);
-      if (state.manual) state.off.add(new THREE.Vector2(kx, ky).multiplyScalar(dt * 0.9));
-      else { state.off.multiplyScalar(Math.exp(-dt * 2)); state.look.multiplyScalar(Math.exp(-dt * 2)); }
+      if (state.manual) state.off.add(new THREE.Vector2(kx, ky).multiplyScalar(dt * 0.9 * Math.pow(10, -0.9 * state.youShown)));
+      else {
+        // on the autopilot the ship holds the centre line; shrunk, it sinks to the vessel's floor, as the Proteus hugs
+        // the wall: a floor of giant wall cells below, the vault above, the scale read from what is near
+        const floor = new THREE.Vector2(0, -0.72 * Math.min(1, state.youShown / 1.5));
+        state.off.sub(floor).multiplyScalar(Math.exp(-dt * 2)).add(floor);
+        state.look.multiplyScalar(Math.exp(-dt * 2));
+      }
       if (state.off.length() > 0.8) state.off.setLength(0.8);
       const c = curve.getPointAt(state.u), tan = curve.getTangentAt(state.u);
       const side = tmp.crossVectors(tan, up).normalize().clone();
       const upv = new THREE.Vector3().crossVectors(side, tan).normalize();
       camera.position.copy(c).addScaledVector(side, state.off.x * r).addScaledVector(upv, state.off.y * r);
       const look = c.clone().addScaledVector(tan, r * 4).addScaledVector(side, state.look.x * r * 3).addScaledVector(upv, -state.look.y * r * 3);
-      camera.near = r * 0.02; camera.far = 2; camera.updateProjectionMatrix();
+      camera.near = Math.min(r * 0.02, youLen() * 0.05); camera.far = 2; camera.updateProjectionMatrix();
       camera.lookAt(look);
       heading.hdg = THREE.MathUtils.radToDeg(Math.atan2(tan.x, tan.z));
       heading.pitch = THREE.MathUtils.radToDeg(Math.asin(Math.max(-1, Math.min(1, tan.y))));
@@ -865,22 +919,50 @@ function frame() {
     scene.fog = new THREE.FogExp2(PALETTE[state.fluor ? 'fluor' : 'normal'].bg, 1 / (radiusAt(state.u) * 30));
     tubeMat.emissiveIntensity = 0.06 + 0.25 * beat;
     lamp.position.copy(camera.position);
-    // the red cells: carried with the flow around the ship
+    lamp.intensity = 2.2 * Math.pow(Math.max(0.1, 1 - state.off.length()), 1.2); // nearer the wall, the same exposure as on the axis
+    state.youShown += (state.youLog - state.youShown) * Math.min(1, dt * 2.5); // the shrink is seen, not a cut
+    const kYou = state.youShown / 3, len = youLen(), rHere = radiusAt(state.u);
+    const camLat = state.off.clone().multiplyScalar(rHere);
+    // the red cells: carried with the flow around the ship; shrunk, a window round you, at their real size
     if (cells) {
-      const r = radiusAt(state.u);
+      const r = rHere, win = logLerp(0.04, 0.0003, kYou), Rc = Math.min(0.8 * r, win / 2), cc = camLat.clone().multiplyScalar(1 - Rc / (0.8 * r));
+      const cellR = cellDrawn(r, len);
       cells.userData.seeds.forEach((s, k) => {
-        const uu = (state.u + (s.u - 0.15) * (0.04 / Math.max(0.2, state.length))) % 1;
+        const uu = (state.u + (s.u - 0.15) * (win / Math.max(0.2, state.length))) % 1;
         const c = curve.getPointAt(Math.max(0, Math.min(1, uu))), tan = curve.getTangentAt(Math.max(0, Math.min(1, uu)));
         const side = tmp.crossVectors(tan, up).normalize().clone(), upv = new THREE.Vector3().crossVectors(side, tan).normalize();
-        const rr = 0.8 * r * Math.sqrt(s.r);
-        dummy.position.copy(c).addScaledVector(side, Math.cos(s.a) * rr).addScaledVector(upv, Math.sin(s.a) * rr);
-        dummy.scale.setScalar(Math.min(r * 0.12, 0.0004) * (r > 0.004 ? 3 : 1));
+        const rr = Rc * Math.sqrt(s.r);
+        dummy.position.copy(c).addScaledVector(side, cc.x + Math.cos(s.a) * rr).addScaledVector(upv, cc.y + Math.sin(s.a) * rr);
+        dummy.scale.setScalar(cellR);
         dummy.rotation.set(s.spin + t * 0.5, s.spin, 0);
         dummy.updateMatrix();
         cells.setMatrixAt(k, dummy.matrix);
         s.u = (s.u + dt * 0.08) % 1;
       });
       cells.instanceMatrix.needsUpdate = true;
+    }
+    // the flow bubbles: a window round you, as wide as 40 of you; laminar, the beat surging it
+    if (bubbles) {
+      const r = rHere, Wb = Math.min(0.02, 40 * len), R = Math.min(0.95 * r, Wb), cb = camLat.clone().multiplyScalar(1 - R / (0.95 * r));
+      const vShip = state.paused || state.arrived ? 0 : state.speed * Math.max(0.4, Math.min(1, 0.006 / Math.max(1e-6, r))) * (0.7 + 0.6 * beat) * Math.pow(10, -0.9 * state.youShown);
+      const vMax = 1.3 * Math.max(vShip, state.speed * 0.3 * Math.pow(10, -0.9 * state.youShown)) * (0.8 + 0.6 * beat);
+      const near = Wb < 0.5 * r, c0 = curve.getPointAt(state.u), t0 = curve.getTangentAt(state.u);
+      const s0 = new THREE.Vector3().crossVectors(t0, up).normalize(), u0 = new THREE.Vector3().crossVectors(s0, t0).normalize();
+      const pos = bubbles.geometry.attributes.position, p = new THREE.Vector3();
+      bubbles.userData.seeds.forEach((s, k) => {
+        const lx = cb.x + Math.cos(s.a) * s.r * R, ly = cb.y + Math.sin(s.a) * s.r * R, rho = Math.min(1, Math.hypot(lx, ly) / r);
+        s.du += ((vMax * (1 - rho * rho) - vShip) * dt) / Wb;
+        if (s.du > 1 || s.du < -1) { s.du = s.du > 1 ? -1 : 1; s.a = Math.random() * 6.283; s.r = Math.sqrt(Math.random()); }
+        if (near) p.copy(c0).addScaledVector(t0, s.du * Wb).addScaledVector(s0, lx).addScaledVector(u0, ly);
+        else {
+          const uu = Math.max(0, Math.min(1, state.u + (s.du * Wb) / state.length)), c = curve.getPointAt(uu), tan = curve.getTangentAt(uu);
+          const sd = tmp.crossVectors(tan, up).normalize(), uv = new THREE.Vector3().crossVectors(sd, tan).normalize();
+          p.copy(c).addScaledVector(sd, lx).addScaledVector(uv, ly);
+        }
+        pos.setXYZ(k, p.x, p.y, p.z);
+      });
+      pos.needsUpdate = true;
+      bubbles.material.size = Wb * 0.022; // the same look at every size: as big against the window round you
     }
   }
   renderer.render(scene, camera);
@@ -902,6 +984,7 @@ $('vy-fluor').checked = state.fluor;
 const s0 = Number(params.get('sigma'));
 if ([5, 6, 7, 8].includes(s0)) state.sigma = s0;
 $('vy-sigma').value = state.sigma;
+{ const y0 = Number(params.get('you')); if (y0 > 0 && y0 <= 3) { state.youLog = state.youShown = y0; } setYou(state.youLog); }
 buildPlan();
 const tt = treeTotals();
 $('vy-totals').textContent = `${TOTALS.quoted}; ${TOTALS.note}. Here, Murray's law hung under these named vessels (${(tt.named_m).toFixed(1)} m of them) down to 8 µm gives about ${(tt.capillaries / 1e9).toFixed(0)} billion capillaries (from a 25 mm aorta, ${generations(25)} halvings): the counts' order.`;
@@ -926,5 +1009,7 @@ window.voyage = { get state() { return { plan: [...state.plan], u: state.u, sigm
   launch: launchBuoy,
   fly(from, to, via = '') { state.from = from; state.to = to; state.via = via; state.view = 'inside'; state.sigma = 8; buildPlan(); },
   set sigma(s) { state.sigma = s; $('vy-sigma').value = s; },
-  set speed(v) { state.speed = v; } };
+  set speed(v) { state.speed = v; },
+  set you(v) { setYou(v); },
+  get you() { return { log: state.youLog, shown: state.youShown, length: youLen(state.youLog), bubbles: bubbles?.userData.seeds.length ?? 0, cellScale: cells ? new THREE.Matrix4().fromArray(cells.instanceMatrix.array.slice(0, 16)).getMaxScaleOnAxis() : 0 }; } };
 requestAnimationFrame(frame);
