@@ -10944,11 +10944,30 @@ Decided (the author's form, 1 Dec 20:4x):
       the middle; menus and cards float on top), the default; 2 FLOAT (as now, never over the top bar or a menu);
       3 MAX (an opened app, the board, the chart, MOTHER, the scribe, covers the main app; Esc goes back); 4 FULL
       SCREEN (the scene alone: IMMERSIVE). "all of it 1-4 ... in the manager".
+      (1 Dec 21:3x, Copilot, done so far: 1 TILE and 2 MAX for the places. The author: "say i click on human, it fills
+      the screen ... why not start off as a panel inside the main app ... squashed between elevator on left and the
+      morphism panel on right ... a check box in settings ... start max on/off". A place opens TILED, in the gap
+      between the panels left of the middle and those right of it, read from where they are; under 30% of the width
+      it is MAX. ⤢ MAX / ⤡ TILE on its bar; SETTINGS › RICE › START MAX. check:televator step 10.
+      THE BAR, the author: "bottom of screen ... this is a taskbar with no border ... make sure minimised panels are
+      different to other icons ... another widget would be context help ... and if i want more of an Xemacs command
+      line, i just start up a MOTHER panel, and as an option it attaches full width at the bottom ... or half". The dock
+      is a taskbar along the whole bottom edge: RESET LAYOUT and ⌨ MOTHER, the minimised panels as window chips (⧉, a
+      dashed tab), then the help for whatever the mouse is over (its title); the panels keep above it. MOTHER's ⇲ in
+      her title bar: FLOAT, BOTTOM (full width above the bar), HALF (the left half), kept. check:televator step 11.
+      Left: 3 MAX for an opened app (the board, the chart, the scribe), 4 FULL SCREEN as the IMMERSIVE UI; a key for
+      the command line.)
 - [ ] THE THREE TABLETS: "ready for later, but it's part of this": the manager's layouts across the screens
       (screens.js: level, cockpit, engine room), a tablet a screen.
-- [ ] STRUCTURE: one map of the app, four sections (BODY, MIND, WORLDS, MACHINE), every place and page in exactly one;
+- [x] STRUCTURE: one map of the app, four sections (BODY, MIND, WORLDS, MACHINE), every place and page in exactly one;
       the rooms inside a place (mini golf in the landscape, the cathedral and the palace in the brain, the cockpit in the
       vessel) said as rooms of that place. PLACES ▾ and every page's strip read from it.
+      (1 Dec 21:2x, Copilot: pages.js is THE MAP, four sections (BODY, MIND, WORLDS, MACHINE), every stop and page in
+      one, the rooms under their place (the heart, the hall, the palace, the cathedral, the soma, the chamber, the
+      course, mini golf, the cockpit). PLACES ▾, the top bar, every page's strip and the accents read it. The top bar
+      grouped (Pilot2ATC's menus, ISS-149): BODY ▾ MIND ▾ WORLDS ▾ MACHINE ▾, one row, each its places, rooms and pages.
+      WHEREAMI folded by default under 1700 px. check:televator step 9.)
+- [x] KEEP: "luv the laser lines in the mind chamber" (1 Dec 22:1x): the chamber's beams stay as they are.
 - [x] First step, found in the same round: "PAGES ▾ › THE MACHINE › THE VESSEL ... i just cant find that at all". The
       main app had no way to the separate pages. (1 Dec 20:4x, Copilot: PLACES ▾ now has THE PAGES, read from one list
       (pages.js) shared with every page's strip; an open menu sits above the floating panels; check:televator step 9.

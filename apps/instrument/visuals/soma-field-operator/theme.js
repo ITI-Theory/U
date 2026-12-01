@@ -9,15 +9,11 @@
 // PAGES ▾. The default: NATIVE off, accents per section on (the author's own pick, ISS-150).
 // Kept in localStorage (soma-look), the same on every page; ?look=violet&sections=0 overrides it for one visit (the
 // side-by-side pictures). The section comes from pages.js for a page, from the stop in the main app.
-import { GROUPS } from './pages.js';
+import { GROUPS, SECTION_OF_STOP } from './pages.js';
 
 const KEY = 'soma-look';
 const LOOKS = ['native', 'cyan', 'violet'];
 const SECTION_OF_GROUP = { 'THE BODY': 'body', 'THE WORLDS': 'worlds', 'THE MIND': 'mind', 'THE MACHINE': 'machine' };
-const SECTION_OF_STOP = {
-  human: 'body', body: 'body', wayin: 'body', ureter: 'body', tunnel: 'body', brain: 'body', limbic: 'body', neuron: 'body', network: 'mind',
-  thought: 'mind', landscape: 'mind', dyad: 'mind', worlds: 'worlds', flight: 'worlds', score: 'machine',
-};
 
 export function readLook() {
   let saved = {};

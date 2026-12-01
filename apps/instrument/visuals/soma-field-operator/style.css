@@ -23,6 +23,26 @@ canvas { display: block; width: 100vw; height: 100vh; }
 .wm-dock__button, .wm-dock__reset { width: auto; min-height: 24px; margin: 0; padding: 5px 8px; color: var(--text); border: 1px solid rgba(20,229,255,.48); background: rgba(5,7,14,.78); box-shadow: 0 0 18px rgba(20,229,255,.14); backdrop-filter: blur(8px); font: 700 9px/1 'Space Mono', monospace; }
 .wm-dock__button:hover, .wm-dock__button:focus-visible, .wm-dock__reset:hover, .wm-dock__reset:focus-visible { color: var(--ink); background: var(--cyan); }
 .wm-dock__reset { color: var(--gold); border-color: rgba(246,199,90,.52); }
+/* THE BAR (ISS-150): the bottom dock as a taskbar along the whole edge, no border; system buttons, window chips, help */
+.wm-dock:not(.wm-dock--rail) { left: 0; right: 0; bottom: 0; max-width: none; height: 30px; flex-wrap: nowrap; align-items: center; gap: 6px;
+  padding: 0 240px 0 8px; box-sizing: border-box; background: linear-gradient(rgba(5,7,14,0), rgba(5,7,14,.88) 40%); }
+.wm-dock .wm-dock__reset, .wm-dock .wm-dock__system, .wm-dock .wm-dock__button { width: auto; min-height: 20px; margin: 0 !important; padding: 3px 8px; flex: none; }
+.wm-dock:not(.wm-dock--rail) .wm-dock__button { width: auto; }
+/* what sat on the bottom edge sits above the bar */
+body:not(.ui-clean) .field-note { bottom: 38px; }
+body:not(.ui-clean) .wm-clean-hint { bottom: 38px; }
+.wm-dock__button.ui-own { flex: none; min-height: 20px; padding: 3px 8px; color: var(--ui-accent, #5ee7ff); background: transparent;
+  border: 1px dashed color-mix(in srgb, var(--ui-accent, #5ee7ff) 75%, transparent); border-radius: 2px 2px 0 0; box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--ui-accent, #5ee7ff) 60%, transparent);
+  font: 700 9px/1 'Space Mono', monospace; letter-spacing: .06em; }
+.wm-dock__button.ui-own:hover, .wm-dock__button.ui-own:focus-visible { color: #070a16; background: var(--ui-accent, #5ee7ff); border-style: solid; }
+.wm-dock__help { order: 90; flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-left: 10px;
+  border-left: 1px solid rgba(94,231,255,.25); color: rgba(232,238,252,.72); font: 10px/30px 'Space Mono', monospace; }
+.wm-dock--rail .wm-dock__help { display: none; }
+/* MOTHER attached (ISS-150): along the bottom above the bar, full width or the left half, as an Emacs command line */
+.mother-terminal.wm-attached { left: 0 !important; right: 0 !important; top: auto !important; bottom: 30px !important; width: auto !important;
+  height: 34vh !important; transform: none !important; border-width: 1px 0 0 !important; }
+.mother-terminal.wm-attached--half { right: 50vw !important; border-right-width: 1px !important; }
+.wm-attach { width: auto !important; flex: none; margin: 0 6px 0 auto; padding: 1px 6px; font: 700 9px/1.2 'Space Mono', monospace; }
 /* The dock as the left rail (DOCK ▸ RAIL, ISS-127): every panel a button down the left edge, lit while open. */
 .wm-dock.wm-dock--rail { top: 160px; bottom: 12px; left: 0; width: 34px; max-width: none; flex-direction: column; flex-wrap: nowrap; gap: 4px; padding: 6px 3px; overflow-y: auto; box-sizing: border-box; background: rgba(5,7,14,.72); border-right: 1px solid rgba(20,229,255,.3); }
 .wm-dock--rail .wm-dock__button, .wm-dock--rail .wm-dock__reset { writing-mode: vertical-rl; transform: rotate(180deg); padding: 8px 3px; min-height: 0; font-size: 9px; letter-spacing: .08em; white-space: nowrap; }
@@ -579,8 +599,20 @@ body.t-theory-off .equation-wall .equation-notes span:nth-child(2) { display: no
 .explorer__read:not(:has(.explorer__slot > *)) { display: none; }
 .explorer--see-through .explorer__canvas { opacity: 0; }
 .explorer--diving .explorer__bar { opacity: .35; pointer-events: none; }
-.explorer-open .wm-panel, .explorer-open .wm-dock, .explorer-open .wm-clean-hint, .explorer-open .field-note, .explorer-open .compare-labels,
+.explorer-open:not(.explorer-tiled) .wm-panel, .explorer-open:not(.explorer-tiled) .wm-dock__button, .explorer-open .wm-clean-hint, .explorer-open .field-note, .explorer-open .compare-labels,
 .explorer-open .question-nudge, .explorer-open .gravity-question-readouts { visibility: hidden !important; pointer-events: none !important; }
+/* TILE (ISS-150): the place a panel in the gap between the columns; the panels stay, the level view behind them */
+.explorer-open .wm-dock { z-index: 230; }
+.explorer-open:not(.explorer-tiled) .explorer { bottom: 30px; }
+.explorer-tiled .explorer { top: 6px; bottom: 36px; border: 1px solid color-mix(in srgb, var(--ui-accent, #5ee7ff) 55%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--ui-accent, #5ee7ff) 22%, transparent); overflow: hidden; }
+/* WHEREAMI keeps clear of a tiled explorer's bar: into the right column, under its top */
+.explorer-tiled .whereami { top: auto; bottom: 46px; right: 12px; }
+@media (max-width: 1699px) { body.levels-shell:not(.explorer-open) .whereami:not(.whereami--folded) { top: 46px; } }
+/* in MAX the readout takes the top-right corner and the bar ends short of it (folded, the bar has the width) */
+.explorer-open:not(.explorer-tiled) .whereami { right: 12px; }
+body.explorer-open:not(.explorer-tiled):has(.whereami:not(.whereami--folded)) .explorer__bar { right: 352px; }
+.explorer-tiled .explorer__places { max-width: calc(100% - 24px); overflow: auto; grid-template-columns: repeat(2, minmax(170px, 1fr)); }
 .explorer__gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .9s ease; }
 .explorer__gl.is-active { opacity: 1; }
 /* POP IN: a visual thought's figure (ISS-077), revealed through a growing circle */
@@ -610,7 +642,7 @@ body.t-theory-off .equation-wall .equation-notes span:nth-child(2) { display: no
 .explorer__crumbs button { padding: 2px 4px; border: 0; background: none; color: #5ee7ff; font: inherit; letter-spacing: .06em; cursor: pointer; }
 .explorer__crumbs button:hover { text-decoration: underline; }
 .explorer__crumbs b { color: #ff7ad9; letter-spacing: .06em; }
-.explorer__places { position: absolute; z-index: 8; top: 40px; left: 0; display: grid; grid-template-columns: repeat(4, minmax(170px, 250px)) minmax(200px, 280px); gap: 14px; padding: 14px 16px; border: 1px solid rgba(94,231,255,.4); border-radius: 8px; background: rgba(7,10,22,.95); box-shadow: 0 0 40px rgba(94,231,255,.12); }
+.explorer__places { position: absolute; z-index: 8; top: 40px; left: 0; display: grid; grid-template-columns: repeat(4, minmax(190px, 270px)); gap: 14px; padding: 14px 16px; border: 1px solid rgba(94,231,255,.4); border-radius: 8px; background: rgba(7,10,22,.95); box-shadow: 0 0 40px rgba(94,231,255,.12); }
 .explorer__places[hidden] { display: none; }
 .explorer__group { display: flex; flex-direction: column; gap: 8px; padding-left: 10px; border-left: 1px solid rgba(94,231,255,.35); }
 .explorer__group-name { margin: 0 0 2px; font-size: 10px; font-weight: 700; letter-spacing: .18em; color: rgba(232,238,252,.55); }
@@ -621,11 +653,11 @@ body.t-theory-off .equation-wall .equation-notes span:nth-child(2) { display: no
 .explorer__places-toggle { letter-spacing: .08em; }
 /* THE PAGES: the separate pages (the vessel, the worlds, the board ...), the same list as every page's strip */
 .places-open .explorer { z-index: 300; }
-.explorer__pages { border-left: 1px solid rgba(94,231,255,.25); padding-left: 14px; }
-.explorer__pages h4 { margin: 8px 0 2px; font-size: 9px; letter-spacing: .1em; color: #9fb4ff; }
+.explorer__places h4 { margin: 8px 0 2px; font-size: 9px; letter-spacing: .1em; color: #9fb4ff; }
 .explorer__page-row { display: flex; flex-wrap: wrap; gap: 2px 10px; }
 .explorer__page-row a { font-size: 10px; color: #ffd166; text-decoration: none; }
 .explorer__page-row a:hover { text-decoration: underline; }
+.explorer__page-row a.explorer__room { color: #c9a24d; }
 .explorer__deck { position: absolute; z-index: 5; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; max-width: min(1000px, 62vw); padding: 8px 12px; border: 1px solid rgba(94,231,255,.3); border-radius: 8px; background: rgba(7,10,22,.78); }
 .explorer__deck-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .explorer__deck-group[hidden] { display: none; }
@@ -642,12 +674,24 @@ body.t-theory-off .equation-wall .equation-notes span:nth-child(2) { display: no
 .levels-bar__title { color: #5ee7ff; letter-spacing: .12em; text-shadow: 0 0 12px rgba(94,231,255,.5); }
 .levels-bar__crumb { color: #ff7ad9; letter-spacing: .06em; }
 .levels-bar__places { display: flex; flex-wrap: wrap; gap: 8px; }
+/* the bar's sections (ISS-150): a button each, the drop-down its places, rooms and pages */
+.levels-bar__section { position: relative; }
+.levels-bar__menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 130; display: grid; gap: 5px; min-width: 230px; padding: 10px 12px;
+  background: rgba(7,10,22,.96); border: 1px solid rgba(94,231,255,.4); box-shadow: 0 0 30px rgba(0,0,0,.5); }
+.levels-bar__menu[hidden] { display: none; }
+.levels-bar__stop { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+.levels-bar__stop > button[data-place] { min-width: 100px; text-align: left; }
+.levels-bar__room { font-size: 10px !important; padding: 2px 6px !important; }
+.levels-bar__menu h6 { margin: 6px 0 0; font: 700 9px 'Space Mono', monospace; letter-spacing: .1em; color: #9fb4ff; }
+.levels-bar__menu a { font-size: 10px; color: #ffd166; text-decoration: none; }
+.levels-bar__menu a.levels-bar__room { color: #c9a24d; padding-left: 10px !important; }
+.levels-bar__menu a:hover { text-decoration: underline; }
 .levels-bar button { width: auto; min-width: 0; margin: 0; padding: 4px 8px; font: inherit; font-weight: 400; letter-spacing: .04em; color: #e8eefc; background: rgba(10,14,28,.7); border: 1px solid rgba(167,139,250,.55); box-shadow: none; }
 .levels-bar button:hover { border-color: #5ee7ff; }
 .levels-bar__dims { display: flex; gap: 2px; }
 .levels-bar [data-dim].active, .levels-bar__settings.active { color: #070a16; background: #ffb36b; }
 .explorer-open .levels-bar, .ui-clean .levels-bar, .atlas-capture .levels-bar, .screen-cockpit .levels-bar, .screen-engine .levels-bar, .screen-maintenance .levels-bar { display: none; }
-.levels-shell .elevator { left: 12px; right: auto; top: 64px; width: 360px; max-height: calc(100vh - 90px); }
+.levels-shell .elevator { left: 12px; right: auto; top: 64px; width: 360px; max-height: calc(100vh - 100px); } /* ends above THE BAR */
 .levels-shell .field-readout { top: 64px; left: 384px; }
 .levels-shell .sherlock-panel { left: auto; right: 12px; top: 64px; width: 380px; max-height: 18vh; }
 .levels-shell .equation-wall { right: 12px; bottom: auto; top: calc(72px + 18vh); width: 380px; min-height: 0; max-height: 36vh; overflow: auto; padding: 14px; }

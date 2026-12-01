@@ -52,7 +52,8 @@ export function createWhereAmI() {
   document.body.append(el);
   const out = el.querySelector('.whereami__out');
   const read = () => { try { return localStorage.getItem('soma-whereami'); } catch { return null; } };
-  el.classList.toggle('whereami--folded', read() === 'folded');
+  // folded unless chosen open on a narrow screen (under 1700 px), where open it would cover the top bar (ISS-150)
+  el.classList.toggle('whereami--folded', read() === 'folded' || (read() === null && innerWidth < 1700));
   el.querySelector('.whereami__prompt').addEventListener('click', () => {
     const folded = !el.classList.contains('whereami--folded');
     el.classList.toggle('whereami--folded', folded);

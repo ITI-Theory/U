@@ -7,7 +7,7 @@
 // voyage=<stop>&phi=<0..1>&feel=<mode>&resource=0|1. Drawings are schematic, and each
 // stop carries an evidence label (docs/agent/THEORY-STATUS.md).
 
-import { GROUPS as PAGE_GROUPS } from './pages.js';
+import { MAP, STOP_TITLE } from './pages.js';
 import { stereoDepth } from './stereo-depth.js';
 import { createDyad3D, createLandscape3D, createNeuron3D, createLimbic3D, createThought3D, createBody3D } from './explorer3d.js';
 import { createFlight3D, worldFor, worldName } from './flight3d.js';
@@ -128,42 +128,13 @@ export const LEVEL_STOPS = { 'cosmic-web': 'worlds', 'human-vertebrate': 'human'
 // THE SPINE (ISS-105, DESIGN.md): the places grouped, so the row reads as a map, not a list
 // THE PLACES MAP (ISS-105, fix 5): one PLACES ▾ button opens it; each stop with the places in it
 // (the atriums, the palace, the cathedral, the course) and the doorways that join them
-const PLACE_MAP = [
-  ['BODY', [
-    { stop: 'human', note: 'home: the whole body as one field' },
-    { stop: 'body', places: [['hall', 'THE HEART']], doors: 'the heart: the way in · the body · the bloodstream · the ureter · the human' },
-    { stop: 'wayin', note: 'blood in: heart to brain' },
-    { stop: 'tunnel', note: 'signal up: body to cortex' },
-    { stop: 'ureter' },
-  ]],
-  ['BRAIN', [
-    { stop: 'brain', places: [['hall', 'GREAT HALL'], ['palace', 'MIND PALACE'], ['cave', 'CATHEDRAL']], doors: 'the hall: limbic gate › mind chamber · the way up · the palace · the cathedral · the arteries' },
-    { stop: 'limbic', note: 'the hinge between body and mind' },
-    { stop: 'neuron', places: [['hall', 'THE SOMA']], doors: 'the soma: axon hillock · dendrites › memory · sub-threshold sea › thought · up to the hall' },
-    { stop: 'network', note: 'memory as a network' },
-  ]],
-  ['MIND', [
-    { stop: 'thought', places: [['hall', 'MIND CHAMBER'], ['choices', 'THE COURSE']], doors: 'the chamber: back to the hall · the way up · the course · memory · the limbic hinge' },
-    { stop: 'landscape', places: [['golf', 'MINI GOLF']], note: 'the energy landscape; the mini golf: six basins and the ways between' },
-    { stop: 'dyad', note: 'two people, coupled' },
-  ]],
-  ['WORLDS', [
-    { stop: 'worlds', note: 'all the places, each under its glass: the map' },
-    { stop: 'flight', note: 'fly the scales' },
-    { stop: 'score', note: 'the score: telemetry over time' },
-  ]],
-];
 // THE BREADCRUMB: where a place sits in space, so each step up is a click (ISS-105, fix 5)
 const PLACE_PARENT = {
   body: ['human'], wayin: ['human', 'body'], ureter: ['human', 'body'], tunnel: ['human'],
   brain: ['human'], limbic: ['human', 'brain'], neuron: ['human', 'brain'], network: ['human', 'brain'],
   thought: ['human', 'brain'], landscape: ['human'], dyad: ['human'], flight: [], score: [], human: [], worlds: [],
 };
-const STOP_GROUPS = [['BODY', ['human', 'body', 'wayin', 'ureter']], ['BRAIN', ['brain', 'limbic', 'neuron', 'network']],
-  ['MIND', ['thought', 'landscape', 'tunnel', 'dyad']], ['WORLDS', ['flight', 'score']]];
-const STOP_TITLES = {
-  worlds: 'THE WORLDS', human: 'HUMAN', body: 'BODY', wayin: 'WAY IN', thought: 'THOUGHT', dyad: 'DYAD', tunnel: 'WAY UP', ureter: 'URETER', flight: 'FLY', score: 'SCORE', brain: 'BRAIN', limbic: 'LIMBIC', neuron: 'NEURON', network: 'MEMORY', landscape: 'LANDSCAPE',
-};
+const STOP_TITLES = STOP_TITLE; // the map's titles (pages.js)
 
 // Where a feeling is felt (audited 13 Oct, BODY-MAPS.md): five follow the self-reported bodily
 // maps of emotion (Nummenmaa et al. 2014) qualitatively, three are artistic placements (basis);
@@ -3436,7 +3407,7 @@ export function createExplorer(hooks = {}) {
       <span class="explorer__title">SOMA MACHINE</span>
       <nav class="explorer__crumbs" aria-label="Where you are"></nav>
       <button type="button" class="explorer__places-toggle" aria-expanded="false" title="All the places and how they join (P)">PLACES ▾</button>
-      <nav class="explorer__places" aria-label="Places" hidden>${PLACE_MAP.map(([name, entries]) => `<section class="explorer__group"><h3 class="explorer__group-name">${name}</h3>${entries.map(e => `<div class="explorer__place"><button type="button" data-stop="${e.stop}">${STOP_TITLES[e.stop]}</button>${(e.places ?? []).map(([pl, label]) => `<button type="button" class="explorer__sub" data-place="${e.stop}:${pl}">› ${label}</button>`).join('')}${e.doors || e.note ? `<small>${e.doors ?? e.note}</small>` : ''}</div>`).join('')}</section>`).join('')}<section class="explorer__group explorer__pages"><h3 class="explorer__group-name">THE PAGES</h3>${PAGE_GROUPS.map(([g, pages]) => `<h4>${g}</h4><div class="explorer__page-row">${pages.map(([href, label]) => `<a href="./${href}">${label}</a>`).join('')}</div>`).join('')}</section></nav>
+      <nav class="explorer__places" aria-label="The map: every place and page, by section" hidden>${MAP.map(s => `<section class="explorer__group" data-section="${s.id}"><h3 class="explorer__group-name">${s.name}</h3>${s.stops.map(e => `<div class="explorer__place"><button type="button" data-stop="${e.stop}">${e.title}</button>${(e.rooms ?? []).map(([pl, label]) => `<button type="button" class="explorer__sub" data-place="${e.stop}:${pl}">› ${label}</button>`).join('')}${e.note ? `<small>${e.note}</small>` : ''}</div>`).join('')}<h4>PAGES</h4><div class="explorer__page-row">${s.pages.map(([href, label, rooms]) => `<a href="./${href}">${label}</a>${(rooms ?? []).map(([h, l]) => `<a class="explorer__room" href="./${h}">› ${l}</a>`).join('')}`).join('')}</div></section>`).join('')}</nav>
       <div class="explorer__layers" role="group" aria-label="Layers">${[4, 8, 11].map(d => `<button type="button" data-dim="${d}">${d}D</button>`).join('')}</div>
       <label class="explorer__phi">Φ THE FIELD <input type="range" min="0" max="1" step="0.01" aria-label="Limbic field Phi" /><output></output></label>
       <button type="button" data-act="poke">POKE</button>
@@ -3494,6 +3465,7 @@ export function createExplorer(hooks = {}) {
       <button type="button" data-act="music" aria-pressed="false" title="Calm generative music (off by default)">MUSIC</button>
       <button type="button" data-act="stereo" title="Stereo for a 3D projector or TV: SBS½ (half side-by-side, squeezed: the usual HDMI 3D input) or SBS (full); move the mouse to show the controls">3D: OFF</button>
       <button type="button" data-act="level">STEP BACK IN ↩</button>
+      <button type="button" data-act="tilemax" title="TILE: the place as a panel between the elevator and the readouts; MAX: the whole screen (SETTINGS › START MAX chooses how it opens)">⤢ MAX</button>
       <button type="button" data-act="close" aria-label="Close the mind-body explorer">✕</button>
     </header>
     <div class="explorer__feel" role="group" aria-label="Feeling">${Object.entries(FEELINGS).map(([id, f]) => `<button type="button" data-feel="${id}">${f.label}</button>`).join('')}</div>
@@ -3528,7 +3500,7 @@ export function createExplorer(hooks = {}) {
     const keep = new Set(['explorer__title', 'explorer__crumbs', 'explorer__places-toggle', 'explorer__places', 'explorer__layers', 'explorer__mother', 'explorer__guide']);
     for (const el of [...bar.children]) {
       const act = el.dataset?.act;
-      if (keep.has(el.className) || act === 'close') continue;
+      if (keep.has(el.className) || act === 'close' || act === 'tilemax') continue; // TILE/MAX stays on the bar, by the ✕
       if (GO.includes(act)) deck.querySelector('[data-group="go"]').append(el);
       else if (DO.includes(act)) deck.querySelector('[data-group="do"]').append(el);
       else drawer.append(el);
@@ -4101,10 +4073,44 @@ export function createExplorer(hooks = {}) {
   let vt = 0;
   let w = 0, h = 0, dpr = 1;
 
+  // TILE or MAX (ISS-150, the manager's layouts; the author, 1 Dec: "why not start off as a panel inside the main app ...
+  // squashed between elevator on left and the morphism panel on right ... a check box in settings ... start max on/off").
+  // TILE: the gap between the panels docked left and those docked right, read from where they are (the reader's own
+  // layout wins: a panel left of the middle is the left column's); too narrow a gap (under 30% of the width), or a
+  // phone, and it is MAX.
+  const startMax = () => { try { return localStorage.getItem('soma-explorer-max') === '1'; } catch { return false; } };
+  let maxed = startMax();
+  function tileRect() {
+    const W = innerWidth;
+    if (W < 900 || document.body.classList.contains('layout-phone') || document.body.classList.contains('ui-clean')) return null;
+    let left = 0, right = W;
+    for (const el of document.querySelectorAll('.wm-panel')) {
+      if (el.hidden || el.classList.contains('wm-minimized') || root.contains(el) || getComputedStyle(el).display === 'none') continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 60 || r.height < 80) continue;
+      if (r.left + r.width / 2 < W / 2) left = Math.max(left, r.right);
+      else right = Math.min(right, r.left);
+    }
+    return right - left < W * 0.3 ? null : { left: Math.round(left + 6), right: Math.round(W - right + 6) };
+  }
+  let tileKey = '';
+  function applyTile() {
+    const t = st.open && !maxed ? tileRect() : null;
+    const key = t ? `${t.left},${t.right}` : 'max';
+    document.body.classList.toggle('explorer-tiled', Boolean(t));
+    root.style.left = t ? `${t.left}px` : '';
+    root.style.right = t ? `${t.right}px` : '';
+    const b = root.querySelector('[data-act="tilemax"]');
+    if (b) { b.textContent = maxed ? '⤡ TILE' : '⤢ MAX'; b.setAttribute('aria-pressed', String(maxed)); }
+    if (key !== tileKey) { tileKey = key; resize(); }
+  }
+  addEventListener('storage', e => { if (e.key === 'soma-explorer-max' && st.open) { maxed = startMax(); applyTile(); } });
+  setInterval(() => { if (st.open && !maxed) applyTile(); }, 1000); // a panel moved or closed: follow it
+
   function resize() {
     dpr = Math.min(2, devicePixelRatio || 1);
-    w = innerWidth;
-    h = innerHeight;
+    w = root.clientWidth || innerWidth;
+    h = root.clientHeight || innerHeight;
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     canvas.style.width = `${w}px`;
@@ -4771,6 +4777,9 @@ export function createExplorer(hooks = {}) {
       st.own = Math.max(1, Math.min(7, Number(localStorage.getItem('soma-handover')) || 1));
       syncUi();
       hooks.onChange?.();
+    } else if (b.dataset.act === 'tilemax') {
+      maxed = !maxed;
+      applyTile();
     } else if (b.dataset.act === 'edit') {
       editor.toggle();
       syncUi();
@@ -5023,6 +5032,8 @@ export function createExplorer(hooks = {}) {
     },
     // true when the explorer hides the level view (not at the human stop, not while diving)
     get covers() { return st.open && st.stop !== 'human' && !st.diving; },
+    get tiled() { return document.body.classList.contains('explorer-tiled'); },
+    setMax(on) { maxed = Boolean(on); applyTile(); },
     get stop() { return st.stop; },
     get phi() { return st.phi; },
     get feel() { return st.feel; },
@@ -5032,7 +5043,9 @@ export function createExplorer(hooks = {}) {
         st.open = true;
         root.hidden = false;
         document.body.classList.add('explorer-open');
-        resize();
+        maxed = startMax();
+        tileKey = '';
+        applyTile();
         last = 0;
         st.stop = STOPS.includes(stop) ? stop : st.stop;
         st.from = null;
@@ -5048,7 +5061,8 @@ export function createExplorer(hooks = {}) {
       if (!st.open) return;
       st.open = false;
       root.hidden = true;
-      document.body.classList.remove('explorer-open');
+      document.body.classList.remove('explorer-open', 'explorer-tiled');
+      root.style.left = root.style.right = '';
       cancelAnimationFrame(raf);
     },
     setPhi(v) {

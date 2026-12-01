@@ -1,4 +1,5 @@
 import './theme.js';
+import { MAP as APP_MAP } from './pages.js';
 import { updateStereo } from './stereo-depth.js';
 import { displayName } from './names.js';
 import * as THREE from 'three';
@@ -3222,6 +3223,43 @@ document.addEventListener('keydown', event => {
 panelManager.registerPanel(document.querySelector('.field-readout'), { id: 'controls', title: 'FIELD CONTROLS', dockLabel: 'CONTROLS', minWidth: 260, minHeight: 260 });
 panelManager.registerPanel(document.querySelector('.equation-wall'), { id: 'morphism', title: 'DEPENDENT-TYPE MORPHISM', dockLabel: 'MORPHISM', minWidth: 320, minHeight: 220 });
 panelManager.registerPanel(document.querySelector('.mother-terminal'), { id: 'mother', title: 'MOTHER / H-AL TERMINAL', dockLabel: 'MOTHER', minWidth: 380, minHeight: 250 });
+// MOTHER as the command line (ISS-150; the author, 1 Dec: "if i want more of an Xemacs command line, i just start up a
+// MOTHER panel, and as an option it attaches full width at the bottom of the screen ... or half"): ⇲ in her title bar
+// cycles FLOAT, BOTTOM, HALF (kept); ⌨ MOTHER on the bar opens and closes her
+{
+  const term = document.querySelector('.mother-terminal');
+  const MODES = [['float', 'FLOAT'], ['bottom', 'BOTTOM'], ['half', 'HALF']];
+  const read = () => { try { return MODES.some(m => m[0] === localStorage.getItem('soma-mother-attach')) ? localStorage.getItem('soma-mother-attach') : 'float'; } catch { return 'float'; } };
+  const sw = document.createElement('button');
+  sw.type = 'button';
+  sw.className = 'wm-attach';
+  sw.dataset.help = 'MOTHER as a command line: FLOAT (a window), BOTTOM (attached along the bottom, full width), HALF (the left half); click to change';
+  const applyAttach = mode => {
+    term.classList.toggle('wm-attached', mode !== 'float');
+    term.classList.toggle('wm-attached--half', mode === 'half');
+    sw.textContent = `⇲ ${MODES.find(m => m[0] === mode)[1]}`;
+    term.dataset.attach = mode;
+  };
+  sw.addEventListener('pointerdown', event => event.stopPropagation());
+  sw.addEventListener('click', event => {
+    event.stopPropagation();
+    const next = MODES[(MODES.findIndex(m => m[0] === read()) + 1) % MODES.length][0];
+    try { localStorage.setItem('soma-mother-attach', next); } catch { /* private mode */ }
+    applyAttach(next);
+  });
+  const titlebar = term?.querySelector(':scope > .wm-titlebar');
+  if (titlebar) titlebar.insertBefore(sw, titlebar.querySelector('button'));
+  if (term) applyAttach(read());
+  const cmd = document.createElement('button');
+  cmd.type = 'button';
+  cmd.textContent = '⌨ MOTHER';
+  cmd.dataset.help = 'MOTHER, the command line: open her (attached as ⇲ in her title bar says), again to close';
+  cmd.addEventListener('click', () => {
+    const shut = term.hidden || term.classList.contains('wm-minimized');
+    if (shut) { panelManager.minimise('mother', false); mother.open(); } else term.hidden = true;
+  });
+  panelManager.addSystem?.(cmd);
+}
 // SCRIBE (ISS-079): the sources with vim keys; gd and gs move the machine through the hash
 const scribe = createScribe({
   index: scribeIndex,
@@ -3289,15 +3327,24 @@ televator.update();
 // left column, the field's readouts (Sherlock, the morphism, the state) a right column, FIELD
 // CONTROLS the settings, shown with SETTINGS. The buttons forward to the existing controls.
 (() => {
-  const STOPS = [['BODY', [['human', 'HUMAN'], ['body', 'BODY'], ['wayin', 'WAY IN'], ['ureter', 'URETER']]],
-    ['BRAIN', [['brain', 'BRAIN'], ['limbic', 'LIMBIC'], ['neuron', 'NEURON'], ['network', 'MEMORY']]],
-    ['MIND', [['thought', 'THOUGHT'], ['landscape', 'LANDSCAPE'], ['tunnel', 'WAY UP'], ['dyad', 'DYAD']]],
-    ['WORLDS', [['worlds', 'THE WORLDS'], ['flight', 'FLY'], ['score', 'SCORE']]]];
+  // SETTINGS › RICE › START MAX (ISS-150): how a place opens, MAX or TILE
+  {
+    const box = document.getElementById('explorer-start-max');
+    if (box) {
+      try { box.checked = localStorage.getItem('soma-explorer-max') === '1'; } catch { /* private mode */ }
+      box.addEventListener('change', () => { try { localStorage.setItem('soma-explorer-max', box.checked ? '1' : '0'); } catch { /* private mode */ } explorer.setMax?.(box.checked); });
+    }
+  }
+  // the map's four sections (pages.js, ISS-150), the top bar grouped as Pilot2ATC groups its menus: one row, a section a
+  // button, its drop-down the section's places, their rooms and its pages (the same map as PLACES ▾)
+  const roomLink = (stop, pl, label) => `<button type="button" class="levels-bar__room" data-room="${stop}:${pl}">› ${label}</button>`;
+  const sectionMenu = s => `<div class="levels-bar__menu" hidden>${s.stops.map(x => `<div class="levels-bar__stop"><button type="button" data-place="${x.stop}">${x.title}</button>${(x.rooms ?? []).map(([pl, l]) => roomLink(x.stop, pl, l)).join('')}</div>`).join('')}
+    <h6>PAGES</h6>${s.pages.map(([href, label, rooms]) => `<a href="./${href}">${label}</a>${(rooms ?? []).map(([h, l]) => `<a class="levels-bar__room" href="./${h}">› ${l}</a>`).join('')}`).join('')}</div>`;
   document.body.classList.add('levels-shell');
   const bar = document.createElement('header');
   bar.className = 'levels-bar';
   bar.innerHTML = `<span class="levels-bar__title">SOMA MACHINE</span><span class="levels-bar__crumb"></span>
-    <nav class="levels-bar__places" aria-label="Places: step out of the elevator">${STOPS.map(([g, ids]) => `<span class="explorer__group"><span class="explorer__group-name">${g}</span>${ids.map(([id, t]) => `<button type="button" data-place="${id}">${t}</button>`).join('')}</span>`).join('')}</nav>
+    <nav class="levels-bar__places" aria-label="The map: its four sections">${APP_MAP.map(s => `<span class="levels-bar__section" data-section="${s.id}"><button type="button" class="levels-bar__open" aria-expanded="false">${s.short} ▾</button>${sectionMenu(s)}</span>`).join('')}</nav>
     <span class="levels-bar__dims">${[4, 8, 11].map(d => `<button type="button" data-dim="${d}">${d}D</button>`).join('')}</span>
     <button type="button" class="levels-bar__settings">SETTINGS ▾</button>`;
   document.body.append(bar);
@@ -3312,10 +3359,23 @@ televator.update();
     for (const b of bar.querySelectorAll('[data-dim]')) b.classList.toggle('active', Number(b.dataset.dim) === state.level);
     settings.classList.toggle('active', Boolean(controls && !controls.hidden));
   };
+  const openMenu = sec => {
+    for (const s of bar.querySelectorAll('.levels-bar__section')) {
+      const on = s === sec && s.querySelector('.levels-bar__menu').hidden;
+      s.querySelector('.levels-bar__menu').hidden = !on;
+      s.querySelector('.levels-bar__open').setAttribute('aria-expanded', String(on));
+      s.querySelector('.levels-bar__open').classList.toggle('active', on);
+    }
+  };
+  addEventListener('click', event => { if (!event.target.closest('.levels-bar__section')) openMenu(null); });
+  addEventListener('keydown', event => { if (event.key === 'Escape') openMenu(null); });
   bar.addEventListener('click', event => {
     const b = event.target.closest('button');
     if (!b) return;
-    if (b.dataset.place) { explorer.enterAtrium(b.dataset.place); openExplorerAt(b.dataset.place); }
+    if (b.classList.contains('levels-bar__open')) { openMenu(b.closest('.levels-bar__section')); return; }
+    if (b.dataset.place || b.dataset.room) openMenu(null);
+    if (b.dataset.room) { const [stop, pl] = b.dataset.room.split(':'); televatorGo({ voyage: stop, [pl]: 1 }); }
+    else if (b.dataset.place) { explorer.enterAtrium(b.dataset.place); openExplorerAt(b.dataset.place); }
     else if (b.dataset.dim) document.querySelector(`.hierarchy-button[data-level="${b.dataset.dim}"]`)?.click();
     else if (b === settings && controls) controls.hidden = !controls.hidden;
     sync();

@@ -67,6 +67,46 @@ export function createPanelManager({ clean = false, onCleanChange = () => {} } =
   reset.addEventListener('click', () => resetLayout());
   dock.append(reset);
 
+  // THE BAR (ISS-150; the author, 1 Dec: "bottom of screen ... this is a taskbar ... make sure minimised panels are
+  // different to other icons ... another widget would be context help: move the mouse over, you get the help"): the dock
+  // along the whole bottom edge, as awesomeWM's wibar: the system buttons, then the minimised panels as window chips,
+  // then the help for whatever the mouse is over. The panels keep clear of it.
+  const BAR = 30;
+  const help = document.createElement('output');
+  help.className = 'wm-dock__help';
+  const HELP_IDLE = 'move the mouse over anything: its help here';
+  help.textContent = HELP_IDLE;
+  dock.append(help);
+  let helpFor = null;
+  document.addEventListener('mouseover', event => {
+    const el = event.target.closest?.('[data-help], [title], [aria-label]');
+    if (el === helpFor) return;
+    helpFor = el;
+    const text = el ? (el.dataset.help || el.getAttribute('title') || el.getAttribute('aria-label') || '').trim() : '';
+    const name = el?.matches('button, a, label, summary') ? el.textContent.replace(/^[^\p{L}\p{N}]+/u, '').trim().replace(/\s+/g, ' ') : '';
+    help.textContent = text ? (name && name.length < 32 && !text.toUpperCase().startsWith(name.toUpperCase()) ? `${name}: ${text}` : text) : HELP_IDLE;
+  }, true);
+  const barOn = () => dockMode === 'bottom' && !cleanMode;
+  // a panel whose bottom is under the bar moves up above it (not saved: the reader's own placing stays as it was)
+  function keepAboveBar(entry) {
+    if (!barOn() || !isOpen(entry)) return;
+    const el = entry.element, r = el.getBoundingClientRect(), limit = innerHeight - BAR;
+    if (!r.height || r.bottom <= limit + 1 || r.height >= limit) return;
+    el.style.left = `${Math.round(r.left)}px`;
+    el.style.top = `${Math.round(limit - r.height)}px`;
+    el.style.right = 'auto';
+    el.style.bottom = 'auto';
+    el.style.transform = 'none';
+  }
+  const keepAllAboveBar = () => { for (const entry of panels.values()) keepAboveBar(entry); };
+  addEventListener('resize', () => requestAnimationFrame(keepAllAboveBar));
+  // a system button for the bar, after RESET LAYOUT (MOTHER's command line, main.js)
+  function addSystem(button) {
+    button.classList.add('wm-dock__system');
+    const systems = dock.querySelectorAll('.wm-dock__system');
+    (systems.length ? systems[systems.length - 1] : reset).after(button);
+  }
+
   function save(id) {
     const entry = panels.get(id);
     if (!entry) return;
@@ -127,6 +167,7 @@ export function createPanelManager({ clean = false, onCleanChange = () => {} } =
     syncButton(entry);
     save(id);
     dispatchResize(entry);
+    if (!minimized) requestAnimationFrame(() => keepAboveBar(entry));
   }
 
   function addTitleBar(entry, title, closeable) {
@@ -241,14 +282,18 @@ export function createPanelManager({ clean = false, onCleanChange = () => {} } =
     element.classList.add('wm-panel');
     element.addEventListener('pointerdown', () => bringToFront(entry.id));
     new MutationObserver(() => {
-      if (!element.hidden && !element.classList.contains('wm-minimized')) bringToFront(entry.id);
+      if (!element.hidden && !element.classList.contains('wm-minimized')) { bringToFront(entry.id); requestAnimationFrame(() => keepAboveBar(entry)); }
       syncButton(entry);
     }).observe(element, { attributes: true, attributeFilter: ['hidden'] });
+    // a panel that grows after it is placed (its content loading) is lifted above the bar too
+    if ('ResizeObserver' in globalThis) new ResizeObserver(() => keepAboveBar(entry)).observe(element);
     addTitleBar(entry, options.title, options.closeable !== false);
     if (options.resizable !== false) addResizeHandle(entry);
     entry.dockButton.type = 'button';
-    entry.dockButton.className = 'wm-dock__button';
-    entry.dockButton.textContent = options.dockLabel ?? options.title;
+    // a window chip, not a button like the others: ⧉ and a dashed outline (ui-own: the look's button style passes it by)
+    entry.dockButton.className = 'wm-dock__button ui-own';
+    entry.dockButton.textContent = `⧉ ${options.dockLabel ?? options.title}`;
+    entry.dockButton.dataset.help = `${options.title ?? options.dockLabel}: a minimised panel; click to bring it back`;
     entry.dockButton.hidden = true;
     entry.dockButton.addEventListener('click', () => {
       if (dockMode === 'rail' && isOpen(entry)) return setMinimized(entry.id, true);
@@ -260,6 +305,7 @@ export function createPanelManager({ clean = false, onCleanChange = () => {} } =
     applySaved(entry);
     syncButton(entry);
     if (dockMode === 'rail') requestAnimationFrame(() => clampPanel(element));
+    else setTimeout(() => keepAboveBar(entry), 600);
     return entry;
   }
 
@@ -274,6 +320,7 @@ export function createPanelManager({ clean = false, onCleanChange = () => {} } =
     }
     writeLayout(layout);
     if (dockMode === 'rail') requestAnimationFrame(() => { for (const entry of panels.values()) clampPanel(entry.element); });
+    else requestAnimationFrame(keepAllAboveBar);
   }
 
   function setCleanMode(on, { writeHash = true } = {}) {
@@ -362,5 +409,5 @@ export function createPanelManager({ clean = false, onCleanChange = () => {} } =
     return true;
   }
 
-  return { registerPanel, setCleanMode, resetLayout, visiblePanelRects, dockInside, setDockMode, minimise, isClean: () => cleanMode };
+  return { registerPanel, setCleanMode, resetLayout, visiblePanelRects, dockInside, setDockMode, minimise, addSystem, isClean: () => cleanMode };
 }
