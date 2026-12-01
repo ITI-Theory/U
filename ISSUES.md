@@ -7659,7 +7659,7 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       sims mark them), the slope WINDS by day and night, the PATHWAY (magenta boxes, as Garmin's synthetic vision draws
       a flight plan) and FLY through it. `check:terrain`. Left: the roads and car parks (OSM), and where to put the
       telescope (the sky's openness from the heights); the author's call.)
-- [ ] (1 Dec 00:05, author: "gliders like to see thermals ... in a pulsar it would be winds ... laminar air flow ... not
+- [x] (1 Dec 00:05, author: "gliders like to see thermals ... in a pulsar it would be winds ... laminar air flow ... not
       sure that works at all scales") The currents at every floor, as on the terrain: each floor's own flow drawn
       where the machine is (the pulsar's wind, the Sun's convection, the mantle, a neuron's ion currents ...), its
       physics sourced and its picture labelled; and the pathway's boxes along a tour's route in the main view.
@@ -7669,6 +7669,8 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       pulsar winds with the beams, a disc's rotation, infall, streaming along filaments, the Hubble flow), the three
       smallest saying why none is drawn; a schematic over the view, `currents=1` in the address, shared by the
       screens. `check:currents` (12 checks, the fields' physics among them). Left: the pathway's boxes in the main view.)
+      (02:04, Copilot: and the pathway's boxes in the main view: FLY's glide (flight3d.js), each box placed where the
+      camera will be when the world carries it there, the next four bright; B hides them, kept. `check:fly`.)
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261120_140700
       usc-in-sm: built. USC in the Engine Room (screens.js, sherlock/usc.py app) and its own screen (?screen=usc);
       the REPL is Neovim's (ISS-144).

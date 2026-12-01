@@ -799,6 +799,25 @@ export function createFlight3D() {
   scene.add(motes);
   const fluid = createFluid();
 
+  // the pathway (ISS-127; the author, 1 Dec: flight-path boxes as in a flight sim and real HUDs): magenta boxes along
+  // the glide ahead, as Garmin's synthetic vision draws a flight plan, the next four bright; B shows or hides them
+  // (kept in this browser). A box d ahead is where the camera will be when the world has carried it there.
+  const BOXES = 12, GAP = 6;
+  const boxGeo = new THREE.BufferGeometry().setFromPoints([[-0.8, -0.5], [0.8, -0.5], [0.8, 0.5], [-0.8, 0.5], [-0.8, -0.5]].map(([x, y]) => new THREE.Vector3(x, y, 0)));
+  const pathway = new THREE.Group();
+  for (let i = 0; i < BOXES; i++) pathway.add(new THREE.Line(boxGeo, new THREE.LineBasicMaterial({ color: 0xff4fd8, transparent: true, opacity: 0.8, fog: false })));
+  scene.add(pathway);
+  let pathwayOn = (() => { try { return localStorage.getItem('soma-fly-pathway') !== '0'; } catch { return true; } })();
+  let cruise = 2;
+  addEventListener('keydown', e => {
+    if ((e.key === 'b' || e.key === 'B') && !e.ctrlKey && !e.metaKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName ?? '')) {
+      pathwayOn = !pathwayOn;
+      try { localStorage.setItem('soma-fly-pathway', pathwayOn ? '1' : '0'); } catch { /* not kept */ }
+    }
+  });
+  const glide = tt => [Math.sin(tt * 0.11) * 2.2, Math.sin(tt * 0.07) * 1.2];
+  globalThis.flightPathway = { get on() { return pathwayOn; }, get shown() { return pathway.visible; }, get lit() { return pathway.children.filter(b => b.material.opacity > 0.9).length; } };
+
   function build(next) {
     sector = next;
     for (const t of tiles) scene.remove(t);
@@ -866,6 +885,7 @@ export function createFlight3D() {
           obj.render(renderer, camera, new THREE.Vector4(0, 0, size.x * pr, size.y * pr), rayState);
         }
       };
+      pathway.visible = false;
       if (state.sector === 'cave') {
         // the flight down the carved tunnel: forward is -z; the path repeats every CAVE_PERIOD
         // (the cave's lattice does too), so the camera's z stays small and the shader precise
@@ -1014,6 +1034,18 @@ export function createFlight3D() {
         // a gentle banking glide, never a jolt (H-AL: smooth motion only)
         camera.position.set(Math.sin(t * 0.11) * 2.2, Math.sin(t * 0.07) * 1.2, 0);
         camera.lookAt(Math.sin(t * 0.11 + 0.6) * 2.2, Math.sin(t * 0.07 + 0.4) * 1.2, -10);
+        cruise += (speed - cruise) * Math.min(1, dt * 0.5);
+        pathway.visible = pathwayOn;
+        if (pathwayOn) {
+          const order = pathway.children.map((box, i) => {
+            const d = mod(i * GAP - travelled, BOXES * GAP) + 0.6;
+            const [bx, by] = glide(t + d / Math.max(0.5, cruise));
+            box.position.set(bx, by, -d);
+            box.lookAt(bx, by, -d - 1);
+            return { box, d };
+          }).sort((a, b) => a.d - b.d);
+          order.forEach(({ box, d }, k) => { box.material.opacity = (k < 4 ? 0.95 : 0.22) * Math.min(1, (BOXES * GAP - d) / 12); });
+        }
         camera.rotateZ(Math.sin(t * 0.09) * 0.06);
         applyLook(camera);
       }
