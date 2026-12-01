@@ -175,6 +175,8 @@ app's type guard should read the same types.
 
 ## USC: the working record (chats, issues, tags, the app, the method)
 
+The map of all USC's parts and how the work flows between them is [ARCHITECTURE.md](ARCHITECTURE.md).
+
 Sherlock is one instance of the Universal Semantic Compiler (USC; ISS-126 to ISS-131). The same back end
 (Lean models and queries) reads the programme's working record as well as its documents. What it did on
 26-27 Nov is written up in SH1 ("A second run"), P3's next version ("The Protocol as Code") and the course,

@@ -7358,9 +7358,12 @@ directly or through a core; 26 Nov, USC as Sherlock and MTC, the `{{usc:...}}` t
 - [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261123_171439
       md-to-lean: partly built. The chats and the issues compile to Lean (chats.py claims_lean, issues_lean) and the
       books are modelled (TTheory/Books); not built: each Markdown file to a Lean file in the build directory.
-- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261126_140957
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261126_140957
       architecture-md: open. docs/SHERLOCK.md has USC's working record; no ARCHITECTURE.md with Sherlock, the
       linker, MTC, Moriarty, the tags and the visual audit.
+      (1 Dec) Done: docs/ARCHITECTURE.md, the map: the flow from the chats and the documents to the ledger, the
+      Lean model, the export and the app; each part (Sherlock, the linker, MTC, Moriarty, the tags, the visual
+      audit, the start) by its source and make target, pointed to, not copied. SHERLOCK.md points to it.
 - [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261126_140957
       nlm-format: open. The NotebookLM pack as Markdown with a USC manifest and an open agenda (the H-AL scope
       check's pack, 30 Nov, is the first).
