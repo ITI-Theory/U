@@ -9781,6 +9781,18 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       each panel its evidence label and claim). The bait follows the model: `make -C sherlock bait-floors` (remade
       when TTheory/Reading.lean changes; `fishing` starts from it): the 7 floors of another form with the textbook's
       linearisation hint each, the 10 floors resting on `Gauged`, the floors sharing a form.)
+- [x] (1 Dec 01:54, the author: "for the academic dep type browser, if only physics is turned on we get the zoom op ...
+      turn on t-t, law, philosophy ... surely i now have a new dep T, that still has the physics DP, plus more ... so we
+      can summarize LOADS with the formal DT equ?") The browser's type (TTheory/Browser.lean; 4 claims kernel-verified,
+      checked alone): Soma(D, σ) = Σ (φ : Field σ), Π d ∈ D, Layer(d, σ, φ), over 14 domains (T-Theory's own and the
+      books'); proved once for every model and set of domains: physics alone is the physics (an equivalence) and the
+      zoom's physical part is the zoom operator; non-interference (switching domains off commutes with the zoom: the
+      domains add, never alter); a bridge needs both its domains and is the same whatever else is on. The author's June
+      thesis type (Σ d:D, Monograph d) is this over the domains alone. ISS-126's box (9), its type.
+- [ ] The browser in the app: the 14 domains as switches beside PHYSICS, RESPONSE and MIRROR (a DOMAINS panel), each
+      floor showing the layers on; Sherlock checking a screen state against Soma(D, σ) (what is shown with D on is what
+      the layers hold; nothing outside D appears: non-interference on the screen); and a model filled: a domain's
+      layer at a floor from its book's chapter for that floor (empty where the book is silent).
 
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — OPEN
 {{Tags area.app, area.sherlock, area.theory}}
