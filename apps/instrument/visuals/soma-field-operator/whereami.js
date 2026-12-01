@@ -30,10 +30,15 @@ export function whereAmI(hash) {
   const stop = p.get('voyage');
   const lv = LEVEL.get(p.get('level'));
   const k = FLOORS.indexOf(p.get('level'));
+  // in the mind palace its floors are the zoom's levels: the scale is the floor you stand on, the body's own level
+  // after it (the author's UAT, 1 Dec: "wherami says scale floor 8, on main screen it says mind palace, floor 1")
+  const pf = stop === 'brain' && p.get('palace') === '1' ? Number(p.get('pf')) : NaN;
+  const plv = pf >= 1 && pf <= FLOORS.length ? LEVEL.get(FLOORS[pf - 1]) : null;
+  const scaleOf = (n, l) => `${n >= 0 ? `FLOOR ${n + 1} · ` : ''}${String(l?.label ?? '?').toUpperCase()}${l?.length_scale ? ` · ${l.length_scale}` : ''}`;
   return {
     time: new Date().toTimeString().slice(0, 8),
     place: stop ? [STOP[stop] ?? stop.toUpperCase(), PLACE(stop, p)].filter(Boolean).join(' › ') : 'THE LEVEL VIEW',
-    scale: `${k >= 0 ? `FLOOR ${k + 1} · ` : ''}${String(lv?.label ?? '?').toUpperCase()}${lv?.length_scale ? ` · ${lv.length_scale}` : ''}`,
+    scale: plv ? `${scaleOf(pf - 1, plv)} (the palace${k >= 0 ? `; you: FLOOR ${k + 1}` : ''})` : scaleOf(k, lv),
     body: stop ? BODY[stop] ?? '' : (lv?.sector === 'organismal' ? 'the whole body' : 'beyond the body'),
     layer: `${p.get('dim') ?? '11'}D${p.get('phi') ? ` · Φ ${Number(p.get('phi')).toFixed(2)}` : ''}`,
   };

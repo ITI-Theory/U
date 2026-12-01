@@ -10864,6 +10864,20 @@ back and the panels over the split view (fixed, ISS-138). Each finding below, in
       (1 Dec 19:0x, Copilot: FLY is a chase view now, 450 m up and 500 m back from the glider, looking along the boxes
       ahead: the relief reads as mountains; the HUD keeps the glider's own height; check:terrain.)
 - [ ] (THE MOON, from the sky's strip) "moon flyby is very jittery, painful to watch": the judder at the flyby.
+- [x] (THE TERRAIN, 1 Dec, later) "glarus wiremesh ... i cant make out the relief ... maybe try adding contour lines, relief
+      shading etc ... and/or have as sliders on screen ... opinion?"
+      (1 Dec 2xh, Copilot: both. The surface under the wire is hillshaded, lit from the north-west and low as maps are
+      (the real sun, SSW, still drives the thermals; a south light makes valleys read as ridges), and the wire dims on
+      the slopes facing away; contour lines from the real heights, each fifth brighter. Sliders bottom right: SHADE,
+      CONTOURS (off, 50, 100, 250, 500 m), GRID, kept in the address (shade, contour, grid); defaults 70%, 100 m, 45%.
+      check:terrain asserts each slider. UAT: the defaults are a guess, slide and say.)
+- [x] (THE MIND PALACE) "im in brain mind palace, wherami says scale floor 8, on main screen it says mind palace, floor 1,
+      quantum foam..?"
+      (1 Dec 2xh, Copilot: two faults. The palace's floors are the zoom's 21 levels, so in the palace WHEREAMI's scale is
+      now the floor you stand on, the body's own level after it: "FLOOR 1 · QUANTUM FOAM · 10^-35 m (the palace; you:
+      FLOOR 8)". And the palace's UP and DOWN never rewrote the address, so pf (WHEREAMI, the elevator's map) stayed at the
+      floor you came in on; now they do, as the lift already did. check:televator step 8. The same check's tour step now
+      asserts the clean stage, the device minimised while a tour plays.)
 - [ ] (THE USC SCREEN) "needs links etc": a claim to its paper, its chats, its issue; with the time slider and NEAR
       MISSES (ISS-081's form 2 decisions).
 - [ ] (GRAPH, THE THOUGHTS IN THE BRAIN) "i clicked on hardware, it highlighted, i need mouse drill down on the node ...

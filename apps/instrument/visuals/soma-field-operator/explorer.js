@@ -4776,13 +4776,15 @@ export function createExplorer(hooks = {}) {
       st.palace = !st.palace;
       if (st.palace) { st.view3d = true; st.cave = false; st.hall = false; }
       syncUi();
+      hooks.onChange?.();
     } else if (b.dataset.act === 'pfloors') {
       openLift(true);
     } else if (['pup', 'pdown', 'pdoor', 'pplace'].includes(b.dataset.act)) {
       const pg = gls['brain-palace'];
       if (pg) {
-        if (b.dataset.act === 'pup') pg.go(pg.target + 1);
-        else if (b.dataset.act === 'pdown') pg.go(pg.target - 1);
+        // the address follows the ride, so WHEREAMI and the elevator's map say the floor (the author's UAT, 1 Dec)
+        if (b.dataset.act === 'pup') { pg.go(pg.target + 1); hooks.onChange?.(); }
+        else if (b.dataset.act === 'pdown') { pg.go(pg.target - 1); hooks.onChange?.(); }
         else if (b.dataset.act === 'pplace') pg.place(['#ffd166', '#5ee7ff', '#ff7aa8', '#a78bfa', '#56f0a2'][Math.floor(Math.random() * 5)]);
         else {
           const f = pg.floorInfo(pg.floor);

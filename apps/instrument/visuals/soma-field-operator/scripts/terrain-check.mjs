@@ -29,6 +29,23 @@ ok(t.peaks.includes('Piz Sardona') && t.peaks.includes('Piz Segnas') && t.labels
 ok(t.thermals.length >= 5 && t.thermals.every(x => x.ground > 1800 && x.w >= 1 && x.w <= 3.5), `${t.thermals.length} thermals, all on high ground, 1 to 3.5 m/s`);
 ok(t.wps.length >= 6 && t.wps.includes('Martinsloch') && t.boxes > 20, `the pathway: ${t.wps.length} waypoints by the Martinsloch, ${t.boxes} boxes over ${t.km.toFixed(1)} km`);
 await shot('terrain.png');
+// the relief, readable (the author's UAT, 1 Dec): SHADE, CONTOURS and GRID change the picture and go in the address
+const mean = () => page.evaluate(() => {
+  const c = document.querySelector('#tr-view canvas'), g = document.createElement('canvas'); g.width = 160; g.height = 90;
+  const x = g.getContext('2d'); x.drawImage(c, 0, 0, 160, 90); const d = x.getImageData(0, 40, 160, 50).data;
+  let s = 0; for (let i = 0; i < d.length; i += 4) s += d[i + 1]; return s / (d.length / 4);
+});
+const slide = (id, v) => page.evaluate(([id, v]) => { const e = document.getElementById(id); e.value = String(v); e.dispatchEvent(new Event('input')); }, [id, v]);
+await slide('tr-grid', 0); await slide('tr-contour', 0); await slide('tr-shade', 0); await page.waitForTimeout(1500);
+const dark = await mean();
+await slide('tr-shade', 1); await page.waitForTimeout(1500);
+const shaded = await mean();
+ok(shaded > dark + 8, `SHADE lights the ground (green ${dark.toFixed(1)} -> ${shaded.toFixed(1)}, grid and contours off)`);
+await slide('tr-contour', 2); await page.waitForTimeout(800);
+const contoured = await mean();
+const q = new URL(page.url()).searchParams;
+ok(contoured > shaded && q.get('contour') === '100' && q.get('shade') === '1.00' && q.get('grid') === '0.00', `CONTOURS draws its lines (${contoured.toFixed(1)}); the address keeps shade, contour, grid (${q.get('shade')}, ${q.get('contour')}, ${q.get('grid')})`);
+await slide('tr-grid', 0.45); await slide('tr-shade', 0.7); await page.waitForTimeout(500);
 
 await page.click('#tr-fly');
 await page.waitForTimeout(6000);

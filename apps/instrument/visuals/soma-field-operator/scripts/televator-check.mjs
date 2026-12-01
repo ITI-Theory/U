@@ -122,6 +122,12 @@ try {
   await page.evaluate(() => dispatchEvent(new CustomEvent('soma-tour-step', { detail: { title: 'A tour', index: 0, views: ['level=human-vertebrate&voyage=human', 'level=whole-brain-cemi&voyage=brain&hall=1', 'level=whole-brain-cemi&voyage=thought'] } })));
   await page.waitForTimeout(800);
   ok(await page.locator('.televator__map .stop.next').count() === 1 && await page.locator('.televator__map .stop.now').count() === 1, "a playing tour: this step and the next lit");
+  // a playing tour clears the stage (the author's UAT, 1 Dec): the device minimised while it plays, back after
+  const minimised = () => page.evaluate(() => Boolean(document.querySelector('.televator')?.closest('.wm-minimized')));
+  ok(await minimised(), 'while the tour plays the device is minimised (a clean stage)');
+  await page.evaluate(() => dispatchEvent(new CustomEvent('soma-tour-end')));
+  await page.waitForTimeout(800);
+  ok(!(await minimised()), 'the tour over, the device is back');
   await shot('7-map-route');
   ok(await page.locator('.televator__map .door').count() === 5, 'the five rooms are doors along the top of the map');
   await page.locator('.televator__map .door[data-room="music"]').click();
@@ -130,6 +136,15 @@ try {
   await page.locator('.room--music [data-act="close"]').click();
   const kinds = await page.evaluate(() => window.__transitions.filter(t => t.from === 'televator').map(t => t.move));
   ok(['forward', 'worm', 'up', 'down', 'time'].every(k => kinds.includes(k)), `every move told the sound (${[...new Set(kinds)].join(', ')})`);
+  // 8. the mind palace: WHEREAMI's scale is the palace floor, and the address follows UP (the author's UAT, 1 Dec)
+  await goto('level=human-vertebrate&lens=on&dim=4&voyage=brain&palace=1&pf=1');
+  await page.waitForTimeout(3000);
+  const where = () => page.evaluate(() => document.querySelector('.whereami__out')?.textContent ?? '');
+  ok((await where()).includes('FLOOR 1 · QUANTUM FOAM') && (await where()).includes('you: FLOOR 8'), 'in the palace WHEREAMI says the palace floor (1, the quantum foam), the body at floor 8');
+  await page.locator('[data-act="pup"]').first().click();
+  await page.waitForTimeout(2500);
+  ok(await param('pf') === '2', `the palace's UP rewrites the address (pf=${await param('pf')})`);
+  ok((await where()).includes('FLOOR 2 ·'), 'and WHEREAMI follows it to floor 2');
   ok(errors.length === 0, `no page errors${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`);
 } catch (e) {
   ok(false, `the check ran to the end (${e.message.split('\n')[0]})`);

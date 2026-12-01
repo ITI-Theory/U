@@ -29,7 +29,17 @@ function heightAt(x, y) {
   return hAt(c0, r0) * (1 - fc) * (1 - fr) + hAt(c0 + 1, r0) * fc * (1 - fr) + hAt(c0, r0 + 1) * (1 - fc) * fr + hAt(c0 + 1, r0 + 1) * fc * fr;
 }
 const grad = (x, y) => [(heightAt(x + DX, y) - heightAt(x - DX, y)) / (2 * DX), (heightAt(x, y + DY) - heightAt(x, y - DY)) / (2 * DY)];
-const state = { step: 2, exag: 1, day: true, thermals: true, winds: true, thrust: true, path: true, all: false, flying: false };
+// the relief, readable (the author's UAT, 1 Dec: "i cant make out the relief ... contour lines, relief shading ... as
+// sliders on screen"): SHADE lights the surface from the north-west as maps are, CONTOURS every 50 to 500 m (each fifth
+// brighter), GRID the wire's brightness. In the address: shade, contour, grid.
+const qs = new URLSearchParams(location.search);
+const num = (k, d, lo, hi) => { const v = Number(qs.get(k)); return qs.has(k) && Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; };
+const CONTOURS = [0, 50, 100, 250, 500];
+const state = { step: 2, exag: 1, day: true, thermals: true, winds: true, thrust: true, path: true, all: false, flying: false,
+  shade: num('shade', 0.7, 0, 1), contour: CONTOURS.includes(num('contour', 100, 0, 500)) ? num('contour', 100, 0, 500) : 100, grid: num('grid', 0.45, 0, 1) };
+// the map's light, not the sun's: from the north-west, low (x east, z south), as maps shade, so valleys never read as
+// ridges; the real sun (SSW, below) drives the thermals
+const MAPLIGHT = new THREE.Vector3(-1, 1, -1).normalize(); // 35° up
 const toScene = (x, y, h) => new THREE.Vector3((x - meta.width_m / 2) / U, (h - meta.min) / U * state.exag, (y - meta.height_m / 2) / U);
 
 // the scene
@@ -52,25 +62,63 @@ const groups = { land: new THREE.Group(), thrust: new THREE.Group(), thermals: n
 Object.values(groups).forEach(g => scene.add(g));
 const low = new THREE.Color(0x0a5c34), mid = new THREE.Color(0x39ff9e), top = new THREE.Color(0xeafff5);
 const tint = h => { const t = (h - meta.min) / (meta.max - meta.min); return t < 0.6 ? low.clone().lerp(mid, t / 0.6) : mid.clone().lerp(top, (t - 0.6) / 0.4); };
-function clear(g) { for (const o of [...g.children]) { g.remove(o); o.geometry?.dispose(); o.material?.dispose?.(); } }
+// the light on the ground at a grid point, the slope as drawn (with RELIEF)
+const lightAt = (c, r) => {
+  const gx = (hAt(c + 1, r) - hAt(c - 1, r)) / (2 * DX) * state.exag, gy = (hAt(c, r + 1) - hAt(c, r - 1)) / (2 * DY) * state.exag;
+  return Math.max(0, new THREE.Vector3(-gx, 1, -gy).normalize().dot(MAPLIGHT));
+};
+const surfaceMaterial = new THREE.ShaderMaterial({
+  uniforms: { uShade: { value: state.shade }, uContour: { value: state.contour }, uSun: { value: MAPLIGHT }, uNight: { value: 0 },
+    uFog: { value: 0.0045 }, uFogColor: { value: new THREE.Color(0x000000) } },
+  vertexShader: `attribute float hm;
+varying float vH; varying vec3 vN; varying float vDepth;
+void main() {
+  vH = hm; vN = normal;
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  vDepth = -mv.z;
+  gl_Position = projectionMatrix * mv;
+}`,
+  fragmentShader: `uniform float uShade, uContour, uNight, uFog; uniform vec3 uSun, uFogColor;
+varying float vH; varying vec3 vN; varying float vDepth;
+void main() {
+  float lam = smoothstep(0.2, 0.95, max(dot(normalize(vN), uSun), 0.0)); // stretched: the slopes facing away dark
+  vec3 c = mix(vec3(0.0, 0.006, 0.003), vec3(0.16, 0.55, 0.32), lam) * uShade * (1.0 - 0.65 * uNight);
+  if (uContour > 0.0) {
+    float f = vH / uContour, d = abs(fract(f - 0.5) - 0.5) / max(fwidth(f), 1e-4);
+    bool major = mod(floor(f + 0.5), 5.0) < 0.5;
+    float line = (1.0 - smoothstep(0.0, major ? 1.6 : 1.1, d)) * (major ? 0.95 : 0.6);
+    c = mix(c, major ? vec3(0.95, 1.0, 0.62) : vec3(0.30, 0.85, 0.55), line);
+  }
+  float fog = 1.0 - exp(-uFog * uFog * vDepth * vDepth);
+  gl_FragColor = vec4(mix(c, uFogColor, fog), 1.0);
+}`,
+  polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide,
+});
+function clear(g) { for (const o of [...g.children]) { g.remove(o); o.geometry?.dispose(); if (o.material !== surfaceMaterial) o.material?.dispose?.(); } }
 function buildLand() {
   clear(groups.land);
   const s = state.step, pos = [], col = [];
-  const put = (c, r) => { const h = hAt(c, r); const v = toScene(c * DX, r * DY, h); pos.push(v.x, v.y, v.z); const k = tint(h); col.push(k.r, k.g, k.b); };
+  const put = (c, r) => { const h = hAt(c, r); const v = toScene(c * DX, r * DY, h); pos.push(v.x, v.y, v.z); const k = tint(h).multiplyScalar(1 - state.shade * 0.85 * (1 - Math.min(1, Math.max(0, (lightAt(c, r) - 0.2) / 0.75)))); col.push(k.r, k.g, k.b); };
   for (let r = 0; r < R; r += s) for (let c = 0; c + s < C; c += s) { put(c, r); put(c + s, r); }
   for (let c = 0; c < C; c += s) for (let r = 0; r + s < R; r += s) { put(c, r); put(c, r + s); }
   const lines = new THREE.BufferGeometry();
   lines.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   lines.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  groups.land.add(new THREE.LineSegments(lines, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.85 })));
-  const sp = [], idx = [], cs = Math.ceil(C / s), rs = Math.ceil(R / s);
-  for (let r = 0; r < rs; r++) for (let c = 0; c < cs; c++) { const v = toScene(Math.min(C - 1, c * s) * DX, Math.min(R - 1, r * s) * DY, hAt(Math.min(C - 1, c * s), Math.min(R - 1, r * s))); sp.push(v.x, v.y, v.z); }
+  wire = new THREE.LineSegments(lines, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.85 * state.grid }));
+  wire.visible = state.grid > 0;
+  groups.land.add(wire);
+  // the surface finer than the wire (the step of 1), so the contours and the shading follow the ground, not the grid
+  const ss = Math.min(s, 2), sp = [], hm = [], idx = [], cs = Math.ceil(C / ss), rs = Math.ceil(R / ss);
+  for (let r = 0; r < rs; r++) for (let c = 0; c < cs; c++) { const cc = Math.min(C - 1, c * ss), rr = Math.min(R - 1, r * ss), h = hAt(cc, rr), v = toScene(cc * DX, rr * DY, h); sp.push(v.x, v.y, v.z); hm.push(h); }
   for (let r = 0; r + 1 < rs; r++) for (let c = 0; c + 1 < cs; c++) { const a = r * cs + c; idx.push(a, a + cs, a + 1, a + 1, a + cs, a + cs + 1); }
   const surf = new THREE.BufferGeometry();
   surf.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+  surf.setAttribute('hm', new THREE.Float32BufferAttribute(hm, 1));
   surf.setIndex(idx);
-  groups.land.add(new THREE.Mesh(surf, new THREE.MeshBasicMaterial({ color: 0x000000, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide })));
+  surf.computeVertexNormals();
+  groups.land.add(new THREE.Mesh(surf, surfaceMaterial));
 }
+let wire = null;
 
 // the thrust: the terrain cut by a plane through the Tschingelhörner (2620 m at the Martinsloch), 80 m lower per km north
 const martin = meta.features.find(f => f.name === 'Martinsloch') ?? { x: meta.width_m / 2, y: meta.height_m / 2 };
@@ -308,10 +356,27 @@ function sync() {
   set('tr-day', true, state.day ? 'DAY ☀' : 'NIGHT ☾');
   $('tr-wire').textContent = `WIRE ${['', 'DENSE', 'FINE', 'MEDIUM', 'OPEN'][state.step]}`;
   $('tr-exag').textContent = `RELIEF ${state.exag.toFixed(1)}×`;
+  surfaceMaterial.uniforms.uShade.value = state.shade;
+  surfaceMaterial.uniforms.uContour.value = state.contour;
+  surfaceMaterial.uniforms.uNight.value = state.day ? 0 : 1;
+  surfaceMaterial.uniforms.uFogColor.value.copy(scene.fog.color);
+  if (wire) { wire.material.opacity = 0.85 * state.grid; wire.visible = state.grid > 0; }
+  $('tr-shade').value = state.shade; $('tr-shade-v').textContent = `${Math.round(state.shade * 100)}%`;
+  $('tr-contour').value = CONTOURS.indexOf(state.contour); $('tr-contour-v').textContent = state.contour ? `${state.contour} m` : 'OFF';
+  $('tr-grid').value = state.grid; $('tr-grid-v').textContent = `${Math.round(state.grid * 100)}%`;
   $('tr-note').textContent = state.flying ? '' : [state.day ? (state.thermals ? NOTES.thermals : '') : NOTES.night, state.winds ? NOTES.winds : '', state.thrust ? NOTES.thrust : '', state.path ? NOTES.path : ''].filter(Boolean)[0] ?? '';
 }
 function rebuild() { buildLand(); buildThrust(); buildThermals(); buildPath(); }
 $('tr-wire').onclick = () => { state.step = state.step % 4 + 1; buildLand(); sync(); };
+function remember() {
+  const u = new URL(location.href);
+  u.searchParams.set('shade', state.shade.toFixed(2)); u.searchParams.set('contour', String(state.contour)); u.searchParams.set('grid', state.grid.toFixed(2));
+  history.replaceState(null, '', u);
+}
+let relight = 0;
+$('tr-shade').oninput = e => { state.shade = Number(e.target.value); sync(); remember(); clearTimeout(relight); relight = setTimeout(buildLand, 150); };
+$('tr-contour').oninput = e => { state.contour = CONTOURS[Number(e.target.value)] ?? 100; sync(); remember(); };
+$('tr-grid').oninput = e => { state.grid = Number(e.target.value); sync(); remember(); };
 $('tr-exag').onclick = () => { state.exag = state.exag >= 2 ? 1 : state.exag + 0.5; rebuild(); sync(); };
 $('tr-day').onclick = () => { state.day = !state.day; scene.fog.color.set(state.day ? 0x000000 : 0x00040c); sync(); };
 $('tr-thermals').onclick = () => { state.thermals = !state.thermals; if (state.thermals) state.day = true; sync(); };
@@ -344,6 +409,7 @@ renderer.setAnimationLoop(() => {
   if (groups.thermals.visible) animateThermals(t);
   if (groups.winds.visible) animateWinds(dt);
   if (state.flying) animateFly(dt); else controls.update();
+  surfaceMaterial.uniforms.uFog.value = scene.fog.density;
   renderer.render(scene, camera);
   drawLabels();
 });
