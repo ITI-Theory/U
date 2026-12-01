@@ -1391,7 +1391,7 @@ const state = {
   levelId: levelByLegacySigma(0),
   scale: 0,
   visualScale: 0,
-  level: 11,
+  level: 4,  // the start is plain 4D physics, the theory one switch away (the author, 1 Dec)
   reader: loadReaderRegister(),
   // The eye and the HUD's instruments (eye.js, ISS-127): settings, saved, and in the hash when not the default.
   eye: loadChoice('usm-eye', EYE_CHOICES, 'human'),
@@ -1432,7 +1432,7 @@ const state = {
   currents: false, // CURRENTS: the floor's own flow over the view (currents.js, ISS-127)
   // Imaging styles (renderers read these); all off gives a plain line drawing.
   style: { fluorescence: true, falsecolour: true, glow: true, motion: true, rhyme: true },
-  tTheory: true,
+  tTheory: false,  // T-Theory's lens: off at the start (1 Dec); an address or a switch turns it on
   brecvema: false,
   selectedMechanism: 'B',
   selectedMechanisms: new Set(),
@@ -1799,15 +1799,35 @@ function applyDemoView(demoId) {
   return true;
 }
 
+// The view before a question was asked (the author's UAT, 1 Dec: "no obvious way to go back"): BACK restores it, after
+// any number of Next questions; a question opened from the address has none, and BACK only closes it.
+let viewBeforeQuestion = null;
+const QUESTION_VIEW_KEYS = ['levelId', 'scale', 'visualScale', 'route', 'implementation', 'tTheory', 'compare', 'contours', 'level'];
+
 function applyQuestionView(questionId, { write = true, render = true } = {}) {
   if (!questionId) {
     state.questionId = null;
+    // a question opened from the address has no view before it: BACK leaves its split view for the plain one
+    if (write && !viewBeforeQuestion) viewBeforeQuestion = { compare: false, contours: false };
+    if (viewBeforeQuestion && write) {
+      Object.assign(state, viewBeforeQuestion);
+      viewBeforeQuestion = null;
+      document.querySelector('#contours').checked = state.contours;
+      routeSelect.value = state.route;
+      implementationSelect.value = state.implementation;
+      if (render) {
+        syncScaleControl();
+        renderZoomEquation();
+        updateScaleReadout();
+      }
+    }
     syncQuestionTours();
     if (write) writeHashState();
     return;
   }
   const question = questionsById.get(questionId);
   if (!question) return;
+  if (!state.questionId && write) viewBeforeQuestion = Object.fromEntries(QUESTION_VIEW_KEYS.map(k => [k, state[k]]));
   state.questionId = question.id;
   if (levelsById.has(question.level)) {
     state.levelId = question.level;
@@ -2623,7 +2643,25 @@ function hashForState() {
   return `#${params.toString()}`;
 }
 
+// Compare mode splits the view in two halves: the floating panels that would cover a body or its worked example are
+// minimised while it is on, and restored after (the author's UAT, 1 Dec: "elevator on left is over a body, so is hud").
+const COMPARE_CLEARS = ['televator', 'eye-hud', 'state-dynamics'];
+let compareCleared = null;
+function syncCompareLayout(again = true) {
+  if (!panelManager?.minimise) return;
+  if (state.compare) {
+    compareCleared ??= [];
+    for (const id of COMPARE_CLEARS) if (!compareCleared.includes(id) && panelManager.minimise(id, true)) compareCleared.push(id);
+    // a panel the view opens after this (the state panel, with a question) is cleared too, once the view has settled
+    if (again) setTimeout(() => syncCompareLayout(false), 400);
+  } else if (compareCleared) {
+    for (const id of compareCleared) panelManager.minimise(id, false);
+    compareCleared = null;
+  }
+}
+
 function writeHashState() {
+  syncCompareLayout();
   if (suppressHashWrite) return;
   const nextHash = hashForState();
   if (location.hash !== nextHash) history.replaceState(null, '', nextHash);

@@ -350,5 +350,17 @@ export function createPanelManager({ clean = false, onCleanChange = () => {} } =
     }
   }
 
-  return { registerPanel, setCleanMode, resetLayout, visiblePanelRects, dockInside, setDockMode, isClean: () => cleanMode };
+  /** Minimise an open panel (or restore one), for this page only: true when it changed. For layout rules that clear
+      the view (compare mode). */
+  function minimise(id, on) {
+    const entry = panels.get(id);
+    if (!entry || (on && !isOpen(entry)) || (!on && !entry.element.classList.contains('wm-minimized'))) return false;
+    // not saved: a layout rule's minimising lasts while the rule holds, the reader's own layout stays as it was
+    entry.element.classList.toggle('wm-minimized', on);
+    syncButton(entry);
+    dispatchResize(entry);
+    return true;
+  }
+
+  return { registerPanel, setCleanMode, resetLayout, visiblePanelRects, dockInside, setDockMode, minimise, isClean: () => cleanMode };
 }

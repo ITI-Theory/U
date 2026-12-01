@@ -2,6 +2,7 @@
 defaults:
   - defaults/book-pdf.yaml
 filters:
+  - ../../lib/format/usc-tags.lua
   - filters/chronicle.lua
 metadata:
   chronicle-data: ../../bld/sherlock/chronicle.json

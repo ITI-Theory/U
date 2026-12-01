@@ -44,7 +44,7 @@ publishing, accounts) are left out; they are the scaffolding, not the building. 
 conversation it comes from by its time stamp and prompts, so a reader with the private record can check
 it.
 
-The threads are sorted into the programme's three products: the theory (USF, the Universal Soma Field:
+The threads are sorted into the programme's three products: the theory (USF, the Universal Somatic Field:
 the papers and books), the Soma Machine (USM: the theory made visible) and the compiler (USC: Sherlock
 and the tools that check everything else).
 

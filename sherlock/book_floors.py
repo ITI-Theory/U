@@ -40,7 +40,10 @@ DOMAIN = {
 LABEL = {"tTheory": "T-THEORY", "mathematics": "MATHEMATICS", "neuroscience": "NEUROSCIENCE", "computing": "COMPUTING",
          "trauma": "TRAUMA", "philosophy": "PHILOSOPHY", "complexSystems": "COMPLEX SYSTEMS", "musicArts": "MUSIC AND ARTS",
          "geophysics": "GEOPHYSICS", "society": "SOCIETY", "economics": "ECONOMICS", "law": "LAW", "ppe": "PPE",
-         "rewiring": "REWIRING"}
+         "rewiring": "REWIRING", "mTheory": "M-THEORY"}
+# Domains read from a chapter's claims rather than a book's ledger (no ledger: the claims are the content). M-theory's web
+# and the compact space (TTheory/MTheoryWeb.lean, CompactSpace.lean): the switch the author asked for (1 Dec, ISS-127).
+CLAIM_DOMAIN = {"TTheory.MTheoryWeb": "mTheory", "TTheory.CompactSpace": "mTheory"}
 
 
 def patterns() -> dict[str, list[re.Pattern]]:
@@ -66,6 +69,12 @@ def rows() -> list[dict]:
             out.append({"id": r["id"], "domain": domain, "module": module, "claim": r["claim"],
                         "text": " ".join(str(c.get("text", "")).split()), "state": c.get("state", ""),
                         "labels": r.get("labels", []), "verdict": r.get("verdict", "")})
+    for c in model["claims"]:
+        module = (c.get("at") or {}).get("module", "")
+        if module in CLAIM_DOMAIN:
+            out.append({"id": c["id"], "domain": CLAIM_DOMAIN[module], "module": module, "claim": c["name"],
+                        "text": " ".join(str(c.get("text", "")).split()), "state": c.get("state", ""),
+                        "labels": [], "verdict": ""})
     return out
 
 

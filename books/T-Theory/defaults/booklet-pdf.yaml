@@ -14,5 +14,6 @@ include-in-header:
 metadata-files:
   - books.yaml
 filters:
+  - ../../lib/format/usc-tags.lua
   - ../../lib/format/macros.lua
   - ../../lib/format/breakable-tokens.lua

@@ -9,6 +9,7 @@ citeproc: true
 bibliography: bibliography.bib
 csl: apa-7th.csl
 filters:
+  - ../lib/format/usc-tags.lua
   - ../lib/format/visualize.lua
   - filters/strip-keywords.lua
   - filters/boxes.lua

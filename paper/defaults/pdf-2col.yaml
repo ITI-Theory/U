@@ -12,6 +12,7 @@ syntax-highlighting: tango
 include-in-header:
   - journal.tex
 filters:
+  - ../lib/format/usc-tags.lua
   - filters/strip-keywords.lua
   - filters/boxes.lua
   - filters/twocolumn-tables.lua

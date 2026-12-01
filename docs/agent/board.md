@@ -9,19 +9,19 @@ done_days: 14
 ---
 
 ## Next
-- ISS-140 // privacy reads .lean; the release id 2026.12
+- ISS-140 // the release id 2026.12 (privacy reads .lean: done)
 - ISS-145 // a fresh notebook per round; HAL-UAT's conversation cleared
 - ISS-139 // Sector V's path gains stellar-cluster; usc-tags.lua in the defaults
 - ISS-133 // the title decided: [T]-Theory: The Evolution
 - ISS-124 // the hook a feature for users: what that means in the app
 
 ## In progress
-- ISS-144 // the board (kanban), paired with usc-vim
-- ISS-127 // the mind's sideways shift (a and b), the 4D start, M-THEORY in DOMAINS
-- ISS-141 // the Lean model: the browser's layers from the book floors
+- ISS-144 // the board: THOUGHTS done; next the PALACE view
+- ISS-127 // next: the mind's sideways shift (a and b); the 4D start and M-THEORY done
+- ISS-141 // next: quant_exp_1 into P2's record, the damping term, the book floors into Lean; Tian-Yau, P3's rows done
 
 ## On hold
-- ISS-130 // waits on your DEV 2 decisions (the theory, the papers' words)
+- ISS-130 // decided 1 Dec (form 2): the edits wait for each paper's next version
 - ISS-120 // the studio: your hands, when you choose
 - ISS-132 // the big bang: after DEV and UAT
 

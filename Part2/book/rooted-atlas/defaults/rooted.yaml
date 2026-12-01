@@ -21,6 +21,7 @@ variables:
   colorlinks: false
   pagestyle: empty
 filters:
+  - ../../../lib/format/usc-tags.lua
   - filters/spreads.lua
   - ../../../lib/format/unicode-glyphs.lua
   - ../../../lib/format/licence.lua

@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 let failed = 0;
 const ok = (cond, what) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${what}`); if (!cond) failed++; };
 const layers = JSON.parse(readFileSync(new URL('../public/model/layers.json', import.meta.url), 'utf8'));
-ok(layers.domains.length === 14, `fourteen domains, as Browser.domains (${layers.domains.length})`);
+ok(layers.domains.length === 15, `fifteen domains, as Browser.domains (${layers.domains.length})`);
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const server = await createServer({ root, server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
@@ -30,8 +30,8 @@ await page.goto(`${base}/index.html#level=stellar&dim=4`, { timeout: 120000 });
 await page.waitForFunction(() => window.__somaDomains?.ready(), null, { timeout: 90000 });
 await page.waitForTimeout(6000);
 const before = await view();
-ok(await page.evaluate(() => document.getElementById('domains-panel').hidden) && await page.locator('#domain-switches input').count() === 14,
-  'fourteen switches; with none on, no panel');
+ok(await page.evaluate(() => document.getElementById('domains-panel').hidden) && await page.locator('#domain-switches input').count() === 15,
+  'fifteen switches (M-THEORY among them); with none on, no panel');
 await page.evaluate(() => window.__somaDomains.set(['tTheory', 'geophysics', 'law']));
 await page.waitForTimeout(1500);
 const shown = await page.evaluate(() => window.__somaDomains.shownDomains());

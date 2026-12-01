@@ -4114,8 +4114,17 @@ other work.
       booklet-html and booklet-pdf and paper/defaults/book, html, lean-appendix, omnibus-royal, omnibus,
       pdf-2col, pdf-a4), then allow tags in paper/ and books/ (usctags.py ALLOWED) and rebuild once to
       compare.
-- [ ] (ISS-127, 27 Nov) The options in the app: start at `start4D`; the missing switches (M-Theory,
+      (1 Dec 17:3x, Copilot, the author's form 1: "Copilot adds it") Added, first under `filters:` in all 27 defaults
+      files (two more than in 27 Nov's count), each by the prefix its own lib/format filters use; the cheatsheet built
+      through it (4 pages, unchanged). Left: usctags.py ALLOWED for paper/ and books/, and the full build's compare
+      (with the next `make build`).
+- [x] (ISS-127, 27 Nov) The options in the app: start at `start4D`; the missing switches (M-Theory,
       philosophy, clinical psychiatry) as gates in the model first, then in the page.
+      (1 Dec 17:2x, the author's DEV decisions) Done: the app starts in plain 4D with the theory's lens off (main.js:
+      `level: 4`, `tTheory: false`; an address or the switch turns it on; check:ship, check:settings). M-THEORY is a
+      DOMAINS switch, in the model first (TTheory/Browser.lean: `Domain.mTheory`, fifteen domains) and then in the
+      page (sherlock/book_floors.py reads MTheoryWeb's and CompactSpace's claims: 13 rows, 8 on floors); philosophy and
+      the clinical books were already there (PHILOSOPHY, TRAUMA, REWIRING).
 - [x] (ISS-126, 27 Nov) Review the provisional decisions Copilot made for you overnight (ISS-126, 27 Nov
       05:53: the sign, bulk or brane, the fractions, SQ = λ₂, b, Kramers' γ, "deep"): overrule any; each one
       drives edits listed in ISS-130.
@@ -7137,7 +7146,7 @@ quieter, pulsing background ... that would show the field working".
 {{Tags area.sherlock, area.ops}}
 {{Fields date.created=2026-11-27, date.start=2026-11-27, date.end=, epic=}}
 
-**The names (author, 27 Nov):** USF, the Universal Soma Field: the theory (the papers and books);
+**The names (author, 27 Nov):** USF, the Universal Somatic Field: the theory (the papers and books);
 USM, the Universal Soma Machine: "not just an app, this is the visualization of t-theory"; USC, the
 compiler, "of which sherlock is an instance". The author wrote "Universal Somantic Compiler" on
 27 Nov; his chats of 18-26 Nov say "Universal Semantic Compiler". Settled (author, 27 Nov):
@@ -9090,6 +9099,12 @@ then one paper and the app.
 - [x] (27 Nov) Recall searches the text as well as the topics: `usc.py recall --text WORD ...` (and `:UscRecall
       --text ...`): every line of every chat with all the words, newest first, 3 s. `recall --text impressive makefile`
       finds the 20 Nov sentence above (20261120_140700:582).
+- [x] (1 Dec 17:3x, the author's UAT of the first page: "clicked on is an emotion a particle ... no obvious way to go back
+      ... elevator on left is over a body, so is hud ... state dynamics over screen text ... whereami is over what's
+      different") Fixed: the question card's CLEAR is ◀ BACK, and restores the view before the question (after any number
+      of Next; a question opened from the address goes back to the plain view); compare mode minimises the [T]-ELEVATOR,
+      the HUD and STATE DYNAMICS while it splits the view (not saved: the reader's layout comes back after, panels.js
+      `minimise`); WHEREAMI sits in the top bar beside ROLE and folds to its prompt while a question is open.
 
 ## ISS-139: The web closes: every document and every make target under USC — IN-PROGRESS
 {{Tags area.sherlock, area.release}}
@@ -9595,7 +9610,7 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       control (gap) kernel-verified, the claim itself open (physics, not a theorem), Rainville 2005 in its
       record (Tests1905).
 - [ ] Retire Method.Row (sherlock/Method, MethodQueries, the fishing rows) once nothing uses it.
-- [ ] P3's other registered rows: COID-BS-HEAT-1 (Black-Scholes to the heat equation, the worked external
+- [x] P3's other registered rows: COID-BS-HEAT-1 (Black-Scholes to the heat equation, the worked external
       example: the transform proved), COID-PROP-1, COID-RG-5.
       (1 Dec, Copilot) COID-BS-HEAT-1 done, in TTheory/P3.lean: the transform proved (`bs_of_heat`: x = log S, the
       time reversal τ = σ²(T - t)/2, V = e^(αx+βτ) u; every classical heat solution, its derivatives part of its type,
@@ -9609,6 +9624,11 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       companion has PROP-1's source (the resolvent (λI - W8)⁻¹ has its poles at W8's eigenvalues, provable now),
       but the row's premise, a percept is a mode above threshold, is a modelling decision (what a percept is, as a
       type), and RG-5 likewise (what a therapy's coupling is).
+      (1 Dec 17:2x, the author: "both") Done, TTheory/P3Rows.lean (its own module, so P3's dependants do not rebuild):
+      COID-PROP-1, `mode_is_pole` (every normal mode of W8 makes μI - W8 singular: a pole of the propagator; the
+      premise, W8 symmetric, so the poles are real), control a rotation with no real pole; COID-RG-5, the 1D Ising
+      block step t -> t² (fixed points 0 and 1, below 1 the coupling flows down), on an illustrative coupling ½ (the
+      paper gives none), control the run-away above 1. 6 claims, all kernel-verified; the targets interpretive.
 - [x] Building: `lake build TTheory` runs modules in parallel (it does not honour LEAN_NUM_THREADS for
       jobs), so with another Lean build running it exceeds two processes; build one module per command.
       (29 Nov 03:xx, Copilot) `make lean-seq [MODULES="TTheory.P11 ..."]` (sherlock/lean_seq.py): the TTheory modules in
@@ -9998,6 +10018,9 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       survives. Open: which threefold (three generations need |χ| = 6), the walls setting the flux and Λ's sign, P₃ and
       C₃ as SYZ's base and fibre. COID-C3-2 now rests on the choice (assumed) and cites the counts. The papers carry it
       at their next versions (P11 3.3, P21).
+      (1 Dec 17:2x, the author: Tian-Yau) The working threefold is Tian and Yau's (CompactSpace.theThreefold;
+      interpretive, the choice a reading): three generations, |χ| = 6 and six flux integers, kernel-verified
+      (`working_choice`). Still open: the walls and Λ's sign, SYZ.
 - [x] (from H-AL, 1 Dec) The cheatsheet still writes both forms with one k on one page (booklet_body.md 31, 34; the
       published PDF too): at the booklet's next revision, label each form with its floors from TTheory/Reading.lean
       (the edition setting of 28 Nov becomes the floor's own reading).

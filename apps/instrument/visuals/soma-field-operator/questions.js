@@ -435,7 +435,7 @@ export function createQuestionTours({ questions, levelsById, getActiveQuestionId
   const card = document.createElement('aside');
   card.className = 'question-card';
   card.hidden = true;
-  card.innerHTML = '<p class="question-card__badge"></p><h2></h2><div class="question-card__answer"></div><div class="question-card__actions"><button type="button" class="question-card__mother">ASK MOTHER</button><button type="button" class="question-card__next"></button><button type="button" class="question-card__close">CLEAR</button></div>';
+  card.innerHTML = '<p class="question-card__badge"></p><h2></h2><div class="question-card__answer"></div><div class="question-card__actions"><button type="button" class="question-card__mother">ASK MOTHER</button><button type="button" class="question-card__next"></button><button type="button" class="question-card__close" title="Back to the view before the question">◀ BACK</button></div>';
   document.body.append(card);
   const badge = card.querySelector('.question-card__badge');
   const title = card.querySelector('h2');

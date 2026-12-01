@@ -1,6 +1,6 @@
 # USF: the theory, and how to read it
 
-USF, the Universal Soma Field, is [T]-Theory itself: the papers, the books, the course and the Atlas. This page
+USF, the Universal Somatic Field, is [T]-Theory itself: the papers, the books, the course and the Atlas. This page
 says where each part lives and how to read a claim in it. It points; the facts live where it points.
 
 ## Where it is

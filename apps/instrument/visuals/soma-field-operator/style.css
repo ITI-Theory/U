@@ -872,10 +872,12 @@ body.t-theory-off .equation-wall .equation-notes span:nth-child(2) { display: no
 .explorer .explorer__guide { color: #14e5ff; border-color: rgba(20,229,255,.6); }
 
 /* WHEREAMI (ISS-110): a small terminal readout, top right, over every view */
-.whereami { position: fixed; z-index: 215; right: 14px; top: 52px; max-width: 330px; padding: 4px 8px 6px; border: 1px solid rgba(86,240,162,.45); background: rgba(2,8,6,.82); font: 10.5px/1.45 'Space Mono', monospace; color: #7dff9a; text-shadow: 0 0 5px rgba(80,255,140,.45); }
+.whereami { position: fixed; z-index: 215; right: 250px; top: 4px; max-width: 330px; padding: 4px 8px 6px; border: 1px solid rgba(86,240,162,.45); background: rgba(2,8,6,.82); font: 10.5px/1.45 'Space Mono', monospace; color: #7dff9a; text-shadow: 0 0 5px rgba(80,255,140,.45); }
 .whereami__prompt { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: #56f0a2; font: inherit; text-align: left; cursor: pointer; }
 .whereami__out { margin: 2px 0 0; white-space: pre-wrap; font: inherit; }
 .whereami--folded .whereami__out { display: none; }
+/* a question's card opens at the top right: WHEREAMI folds to its prompt beside it (the author's UAT, 1 Dec) */
+body.question-active .whereami__out { display: none; }
 .screen-cockpit .whereami, .screen-engine .whereami, .screen-maintenance .whereami, .atlas-capture .whereami, .ui-clean .whereami { display: none; }
 
 /* POKE, plain (ISS-108): rings over every view, the phase named beside them */

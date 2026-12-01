@@ -4,7 +4,7 @@
 //   WIRE    a wireframe, its density a dial: sparse lines to a pencil drawing's dense, sketched strokes
 //   FIELD   the wires are field lines: the hull breathes with the heartbeat, shocks run down the wires, and POKE (the
 //           horn, "beep beep") sends a ring of light over it from where it is struck: the vessel is a field excitation
-//           holding its shape, part of the Universal Soma Field (the programme's reading; interpretive)
+//           holding its shape, part of the Universal Somatic Field (the programme's reading; interpretive)
 //   SILVER  a polished hull, for Hawkwind's Silver Machine, the lines faint over it
 // Interpretive throughout: a picture of the idea that a body is a field holding its shape (Wheeler's geons, 1955,
 // are physics' precedent), not a model of a ship. URL: ?skin=field&density=48&sketch=0.5
