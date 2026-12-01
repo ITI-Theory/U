@@ -33,6 +33,8 @@
     "check:terrain": "node scripts/terrain-check.mjs",
     "check:moon": "node scripts/moon-check.mjs",
     "check:planet": "node scripts/planet-check.mjs",
+    "check:small": "node scripts/small-check.mjs",
+    "check:system": "node scripts/system-check.mjs",
     "check:changing": "node scripts/changing-check.mjs",
     "check:currents": "node scripts/currents-check.mjs",
     "check:fly": "node scripts/fly-check.mjs",

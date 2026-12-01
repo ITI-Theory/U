@@ -5,7 +5,10 @@
 # craterRayedFactor, hillsFreq/Magn, BumpHeight, the colour table). The names are SpaceEngine's vocabulary, so a
 # generator can later write a catalogue for SpaceEngine itself (ISS-112); the values and the bodies are ours.
 # Abstract by rule: no body here is a real one, and none is drawn from a real one's maps. Glarus (terrain.html) is the
-# one real place, the start. Read by scripts/generate.py into app-data.js `worlds`; drawn by moon.html.
+# one real place, the start. Read by scripts/generate.py into app-data.js `worlds`; drawn by moon.html (T-1),
+# planet.html (T-2, T-3), small.html (T-4, T-5) and system.html (all of them on their orbits round T-0). Orbits in
+# SpaceEngine's words: ParentBody, SemiMajorAxis (AU), Period (years), Eccentricity, Inclination, AscendingNode,
+# ArgOfPericenter, MeanAnomaly (degrees, at year 0); the periods obey Kepler's third law (system-check.mjs).
 #
 # Fields beyond SpaceEngine's are marked "ours": colorMare, the passes.
 schema: 1
@@ -34,6 +37,8 @@ worlds:
       colorUpland: [0.62, 0.61, 0.58]
       colorMare: [0.20, 0.20, 0.21]   # ours
     sun: { azimuth: 250, elevation: 14 }   # ours: a low sun, long light across the craters
+    ParentBody: "T-2"
+    orbit: { SemiMajorAxis: 0.002, Period: 0.0566, Eccentricity: 0.03, Inclination: 4 }   # AU, years: 300,000 km, 20.7 days (Kepler, T-2's and T-1's masses)
     passes:                                # ours: the three passes of the moon-film thread (20261027_221653)
       drift: { seconds: 45, note: "The telescope fixed, the Earth turning: the moon crosses the eyepiece (prompt 2). Really about two minutes; here faster." }
       zoom: { seconds: 9, note: "Zooming in to mimic a crash (prompt 12)." }
@@ -76,6 +81,8 @@ worlds:
       Height: 90               # km
       color: [0.35, 0.55, 1.0] # the day sky's scattered blue (ours: the colour, SpaceEngine names a model)
     sun: { azimuth: 38, elevation: 0 }   # ours: from the front left, so the day side faces you
+    ParentBody: "T-0"
+    orbit: { SemiMajorAxis: 1.191, Period: 1.3, Eccentricity: 0.04, Inclination: 0, ArgOfPericenter: 80, MeanAnomaly: 30 }
   - id: t3
     name: "T-3"
     note: "The first made-up gas giant: bands that turn at their own speeds, storms, and rings; a name to come."
@@ -106,4 +113,63 @@ worlds:
       OuterRadius: 2.25
       color: [0.82, 0.76, 0.66]
     sun: { azimuth: 52, elevation: 8 }
+    ParentBody: "T-0"
+    orbit: { SemiMajorAxis: 5.809, Period: 14, Eccentricity: 0.05, Inclination: 1.5, AscendingNode: 100, ArgOfPericenter: 270, MeanAnomaly: 200 }
+  - id: t4
+    name: "T-4"
+    note: "The first made-up asteroid: a rubble pile in the belt between T-2 and the giant, cratered, tumbling; a name to come."
+    kind: Asteroid
+    class: Selena
+    radius_km: 14              # the mean radius
+    shape: [1.35, 0.9, 0.7]    # ours: the axes relative to the mean radius (an elongated, potato-like body)
+    density: 2.1               # ours: g/cm³, a rubble pile's
+    RotationPeriod: 7.3        # hours
+    tumble: { angle: 35, period: 19 }   # ours: non-principal-axis rotation, the spin axis wobbling round its angular momentum (hours)
+    surface:
+      Randomize: 3141
+      mainFreq: 1.8            # the lumps
+      lumpMagn: 0.22           # ours: how lumpy
+      craterDensity: 0.6
+      craterOctaves: 5
+      craterMagn: 1.0
+      colorLowland: [0.30, 0.29, 0.27]
+      colorUpland: [0.46, 0.44, 0.41]
+    sun: { azimuth: 60, elevation: 20 }
+    ParentBody: "T-0"
+    orbit: { SemiMajorAxis: 2.75, Period: 4.56, Eccentricity: 0.12, Inclination: 7, AscendingNode: 40, ArgOfPericenter: 150, MeanAnomaly: 90 }
+  - id: t5
+    name: "T-5"
+    note: "The first made-up comet: a dark icy nucleus on a long ellipse; near the sun it wakes, a coma and two tails; a name to come."
+    kind: Comet
+    class: IceWorld
+    radius_km: 4.5
+    shape: [1.3, 0.85, 0.7]
+    density: 0.6               # ours: g/cm³, a porous ice-dust body
+    RotationPeriod: 12.4
+    surface:
+      Randomize: 2718
+      mainFreq: 1.4
+      lumpMagn: 0.3
+      craterDensity: 0.25
+      craterOctaves: 4
+      craterMagn: 0.6
+      colorLowland: [0.05, 0.05, 0.05]   # among the darkest surfaces: dust over the ice
+      colorUpland: [0.09, 0.085, 0.08]
+      colorIce: [0.8, 0.85, 0.9]          # ours: the few bright icy patches
+    comet:                     # ours (SpaceEngine draws comet tails itself)
+      activityOnset_AU: 3.0    # water ice sublimes inside about 3 AU: the coma and the tails grow
+      ionTail_Mkm: 60          # the ion tail's length at 1 AU, straight away from the sun (the solar wind)
+      dustTail_Mkm: 15         # the dust tail's at 1 AU, curved behind the orbit (light's pressure on the grains)
+    sun: { azimuth: 90, elevation: 0 }
+    ParentBody: "T-0"
+    orbit: { SemiMajorAxis: 18, Period: 76.37, Eccentricity: 0.93, Inclination: 24, AscendingNode: 300, ArgOfPericenter: 60, MeanAnomaly: 0 }   # at perihelion at year 0
+  - id: t0
+    name: "T-0"
+    note: "The made-up star the worlds go round: a yellow dwarf; a name to come."
+    kind: Star
+    class: "G4 V"              # SpaceEngine's spectral class
+    Teff: 5700                 # K
+    MassSol: 1.0
+    RadSol: 0.97
+    Luminosity: 0.95           # in suns
 

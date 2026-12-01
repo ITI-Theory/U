@@ -57,6 +57,11 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   gravitino answered, the rest partly; it caught L₁ as the interval (corrected). The author chose X₇ = CY₃ × S¹/ℤ₂
   (TTheory/CompactSpace.lean: h¹¹ flux integers, generations |h¹¹ - h²¹|). The cheatsheet's form labels name their
   floors (still four pages). Open: Λ's sign (the walls), which threefold, what fixes n.
+- **1 Dec, 04:00 to 04:40: the full build, the small bodies.** `Core.levelReading` removed and `Core.sign` restated;
+  `lake build TTheory` 9093 jobs, 0 errors; the census 164 kernel-verified, 46 open, 37 refuted, 0 inconsistent.
+  THE WORLDS phase 2 done (ISS-148): T-4 an asteroid and T-5 a comet (small.html: craters in octaves, tumbling, escape
+  velocity; the comet's coma and two tails along its orbit), their star T-0, and system.html (all five on Kepler
+  orbits, the comet's tail growing near the star; orbits.js).
 
 - **The vessel (ISS-145, the author's design, 30 Nov).** The Soma Machine as a round sub drawn in lines (ship.html,
   VESSEL in the Engine Room): WIRE (density, a pencil sketch), FIELD (the hull breathes, shocks down the wires, POKE

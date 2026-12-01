@@ -9766,6 +9766,11 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       every level's equation and stops on a disagreement with the Lean (a wrong sign caught in a test); the app's BY
       LEVEL draws the floor's own form (the gravity question's halo: Newton and GR only, the reason on the plot;
       settings-check). `Core.levelReading`'s sector guess is superseded: remove it at the next full build.
+      (1 Dec 04:0x, Copilot; the author: "lets hit the full build") Removed, and `Core.sign` restated (one reading for
+      every floor: open and superseded by the floor's own; gravity's floors are k = 0). Full build: `lake build TTheory`
+      9093 jobs, 0 errors (10 min); the census 164 kernel-verified, 46 open, 37 refuted, 0 inconsistent (tonight's six
+      modules: +22 verified, +4 open; refuted unchanged); `make -C sherlock verification`: the model 831 claims, 309
+      kernel-verified, 0 inconsistent; `make lean` (the default targets) 8930 jobs, 0 errors.
 - [ ] The three gaps the 22 Nov chat said Moriarty would flag first (recalled 27 Nov; the author, 1 Dec: "tensor
       options ... at different scales ... are these ideas connected?"): scalar against tensor, linear against
       nonlinear, the shared form against each domain's own laws. The floor table is their start: give each floor
@@ -10559,6 +10564,18 @@ nebulae: 20261027_221653):
       and YEAR. T-3, a gas giant: bands at their own speeds, storms, rings with the planet's shadow. The picker T-1, T-2,
       T-3. `check:planet` (5 checks; the sun 27° north at a quarter of the year, 27° south at three quarters). Left: an
       asteroid and a comet; a system on its orbits.)
+      (1 Dec 04:3x, Copilot: the rest of phase 2. registry/worlds.yaml: T-4, an asteroid (a 14 km rubble pile in the belt,
+      38 × 25 × 20 km, tumbling: a 35° wobble), T-5, a comet (a dark 12 km nucleus on an e = 0.93 ellipse, 1.26 to 34.7
+      AU, 76 years), and their star T-0 (G4 V, 5700 K); every body's orbit in SpaceEngine's words (ParentBody,
+      SemiMajorAxis, Period, Eccentricity, Inclination, AscendingNode, ArgOfPericenter, MeanAnomaly), the periods by
+      Kepler's third law (T-1's from T-2's mass: 20.7 days). orbits.js: Kepler's equation, shared. small.html: the
+      body built from its spec (an ellipsoid, lumps, craters in octaves, each a bowl and a rim), its escape velocity
+      from size and density (15 m/s: "a thrown ball leaves it"); the comet along its orbit (ALONG ITS ORBIT, ORBIT ▸):
+      dormant far out, inside 3 AU a coma, the ion tail straight away from the star and the dust tail curving behind
+      the orbit, growing as 1/r², its speed by vis-viva (37 km/s at perihelion). system.html: T-0 and all five on
+      their orbits, the years running (YEARS A SECOND), INNER and OUTER, Kepler's law shown, the comet's tail growing
+      near the star, each name opening its body. `check:small` (8) and `check:system` (5) pass; moon and planet
+      unchanged; the worlds' nav on every page.)
 - [ ] Phase 3: the deep sky as made-up forms on their floors: stars by class, the compact objects, clusters, nebulae,
       galaxies by Hubble type.
 - [ ] Phase 4 (ISS-112): write a SpaceEngine catalogue (.sc) from registry/worlds.yaml for the author's own copy.

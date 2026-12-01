@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The worlds · a made-up asteroid and comet · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #c8ffe0; font: 12px/1.35 'Space Mono', Consolas, monospace; overflow: hidden; }
+  #sm-view { position: fixed; inset: 0; }
+  #sm-view canvas { display: block; }
+  #sm-title { position: fixed; top: 12px; left: 14px; letter-spacing: .12em; color: #39ff9e; text-shadow: 0 0 8px rgba(57,255,158,.6); }
+  #sm-title small { display: block; letter-spacing: .04em; color: rgba(200,255,224,.6); margin-top: 3px; max-width: 520px; }
+  .worlds-nav { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
+  .worlds-nav a { font: 700 11px 'Space Mono', monospace; color: #6fbf95; background: #0d1f17; padding: 6px 10px; text-decoration: none; }
+  .worlds-nav a.on { color: #021; background: #39ff9e; }
+  #sm-hud { position: fixed; top: 48px; right: 14px; text-align: right; color: #ff4fd8; text-shadow: 0 0 8px rgba(255,79,216,.5); white-space: pre; }
+  #sm-note { position: fixed; left: 14px; bottom: 54px; max-width: 600px; color: rgba(200,255,224,.8); }
+  #sm-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; background: linear-gradient(transparent, rgba(0,0,0,.85) 40%); }
+  #sm-bar button { font: 700 11px 'Space Mono', monospace; letter-spacing: .05em; color: #021; background: #39ff9e; border: 0; padding: 7px 11px; cursor: pointer; }
+  #sm-bar button.off { background: #0d1f17; color: #6fbf95; }
+  #sm-bar label { color: #6fbf95; display: flex; align-items: center; gap: 6px; }
+  #sm-bar input[type=range] { width: 200px; }
+</style>
+</head>
+<body>
+<div id="sm-view"></div>
+<div id="sm-title">THE WORLDS · <span id="sm-name"></span><small id="sm-sub"></small></div>
+<nav class="worlds-nav"><a href="./moon.html?world=t1">T-1 · MOON</a><a href="./planet.html?world=t2">T-2 · PLANET</a><a href="./planet.html?world=t3">T-3 · GIANT</a><a id="sm-w-t4" href="./small.html?world=t4">T-4 · ASTEROID</a><a id="sm-w-t5" href="./small.html?world=t5">T-5 · COMET</a><a href="./system.html">T-0 · SYSTEM</a></nav>
+<div id="sm-hud"></div>
+<div id="sm-note"></div>
+<div id="sm-bar">
+  <label id="sm-orbit-l">ALONG ITS ORBIT <input id="sm-orbit" type="range" min="0" max="1" step="0.001" value="0" /></label>
+  <button type="button" id="sm-go" class="off">ORBIT ▸</button>
+  <button type="button" id="sm-view-n" class="off">NUCLEUS</button>
+  <button type="button" id="sm-view-t">TAILS</button>
+  <button type="button" id="sm-spin">SPIN</button>
+  <button type="button" id="sm-seed" class="off">ANOTHER ↻</button>
+  <span style="flex:1"></span>
+  <a href="./terrain.html" style="color:#6fbf95">◂ back to Glarus</a>
+</div>
+<script type="module" src="./small.js"></script>
+</body>
+</html>

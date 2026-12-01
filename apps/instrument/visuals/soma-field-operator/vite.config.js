@@ -34,6 +34,8 @@ export default defineConfig({
         terrain: fileURLToPath(new URL("./terrain.html", import.meta.url)),
         moon: fileURLToPath(new URL("./moon.html", import.meta.url)),
         planet: fileURLToPath(new URL("./planet.html", import.meta.url)),
+        small: fileURLToPath(new URL("./small.html", import.meta.url)),
+        system: fileURLToPath(new URL("./system.html", import.meta.url)),
         changing: fileURLToPath(new URL("./changing.html", import.meta.url)),
       },
     },

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The worlds · the system · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #c8ffe0; font: 12px/1.35 'Space Mono', Consolas, monospace; overflow: hidden; }
+  #sy-view { position: fixed; inset: 0; }
+  #sy-view canvas { display: block; }
+  #sy-title { position: fixed; top: 12px; left: 14px; letter-spacing: .12em; color: #39ff9e; text-shadow: 0 0 8px rgba(57,255,158,.6); }
+  #sy-title small { display: block; letter-spacing: .04em; color: rgba(200,255,224,.6); margin-top: 3px; max-width: 520px; }
+  .worlds-nav { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
+  .worlds-nav a { font: 700 11px 'Space Mono', monospace; color: #6fbf95; background: #0d1f17; padding: 6px 10px; text-decoration: none; }
+  .worlds-nav a.on { color: #021; background: #39ff9e; }
+  #sy-hud { position: fixed; top: 48px; right: 14px; text-align: right; color: #ff4fd8; text-shadow: 0 0 8px rgba(255,79,216,.5); white-space: pre; }
+  #sy-note { position: fixed; left: 14px; bottom: 54px; max-width: 600px; color: rgba(200,255,224,.8); }
+  #sy-labels a { position: fixed; transform: translate(8px, -50%); font: 700 10px 'Space Mono', monospace; color: #c8ffe0; text-decoration: none; text-shadow: 0 0 4px #000; white-space: nowrap; }
+  #sy-labels a:hover { color: #39ff9e; }
+  #sy-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; background: linear-gradient(transparent, rgba(0,0,0,.85) 40%); }
+  #sy-bar button { font: 700 11px 'Space Mono', monospace; letter-spacing: .05em; color: #021; background: #39ff9e; border: 0; padding: 7px 11px; cursor: pointer; }
+  #sy-bar button.off { background: #0d1f17; color: #6fbf95; }
+  #sy-bar label { color: #6fbf95; display: flex; align-items: center; gap: 6px; }
+  #sy-bar input[type=range] { width: 180px; }
+</style>
+</head>
+<body>
+<div id="sy-view"></div>
+<div id="sy-labels"></div>
+<div id="sy-title">THE WORLDS · THE SYSTEM OF <span id="sy-name"></span><small id="sy-sub"></small></div>
+<nav class="worlds-nav"><a href="./moon.html?world=t1">T-1 · MOON</a><a href="./planet.html?world=t2">T-2 · PLANET</a><a href="./planet.html?world=t3">T-3 · GIANT</a><a href="./small.html?world=t4">T-4 · ASTEROID</a><a href="./small.html?world=t5">T-5 · COMET</a><a class="on" href="./system.html">T-0 · SYSTEM</a></nav>
+<div id="sy-hud"></div>
+<div id="sy-note"></div>
+<div id="sy-bar">
+  <label>YEARS A SECOND <input id="sy-speed" type="range" min="-2" max="1" step="0.01" value="-0.6" /><span id="sy-speed-v"></span></label>
+  <button type="button" id="sy-run">RUN</button>
+  <button type="button" id="sy-inner">INNER</button>
+  <button type="button" id="sy-outer" class="off">OUTER</button>
+  <span style="flex:1"></span>
+  <a href="./terrain.html" style="color:#6fbf95">◂ back to Glarus</a>
+</div>
+<script type="module" src="./system.js"></script>
+</body>
+</html>
