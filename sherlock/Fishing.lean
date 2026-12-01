@@ -12,6 +12,8 @@ import Fishing.Networks
 import Fishing.WKB
 import Fishing.Graviton
 import Fishing.Clinical
+import Fishing.Linear
+import Fishing.MTheory
 import Einstein1905
 
 /-!
@@ -30,7 +32,7 @@ def rows : List Row :=
    Fishing.KaluzaKlein.row, Fishing.Kramers.row, Fishing.Locking.row,
    Fishing.Seismic.row, Fishing.Games.row, Fishing.Networks.row,
    Fishing.WKB.row, Fishing.WKB.preverbal, Fishing.Graviton.row,
-   Fishing.Clinical.row]
+   Fishing.Clinical.row, Fishing.Linear.row, Fishing.MTheory.row3form, Fishing.MTheory.rowFermions]
 
 #guard rows.all (·.wellFormed)
 #eval ledger rows

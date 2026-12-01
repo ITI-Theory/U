@@ -9811,6 +9811,21 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       = 128 bosons. The map from T-Theory: the dimensions (4 + 3 + 1 + 3 = 11; without L1, ten, the heterotic's: the
       interval), the metric (the tensor floors); not the 3-form, not the gravitino. So the isomorphism proved is one of
       the dimensions, not of the fields; the fields' is open (`fields-isomorphic`) and is the fishing's bait (4).
+- [x] (1 Dec 02:41, the author: "hit the theory, the new m-t ideas, get sherlock on the case ... we HAVE to do this
+      first") Sherlock's round on the current model (`make -C sherlock fishing`, 8m43s: the ledger and the bait), then
+      three catches from tonight's bait, each a registered row (P3's template; `#guard row.wellFormed`):
+      COID-LIN-1 (Fishing/Linear.lean): the seven floors of another form, linearised: molecular oscillating where E > V
+      and screened where E < V (the tunnelling barrier), the body's Langevin a relaxation, the city screened (range
+      √(D/a)), the flock's sound, convection damped below onset, the worldsheet's log massless in 2D with flux -1 (the
+      -δ rule again); the foam assumed massless. COID-C3-1 (Fishing/MTheory.lean): M-theory's 3-form in four dimensions
+      has no propagating states (C(2,3) = 0) and one constant component, a vacuum energy (Aurilia, Nicolai, Townsend
+      1980; Brown, Teitelboim 1988; Bousso, Polchinski 2000): not a floor's field but perhaps the observable universe's
+      Λ; open: P21's 7/11 as the flux's share (it meets COID-COSMO-1's "a dimension's share of 11 is its share of the
+      energy density"), and one flux, not the landscape. COID-F-1: every floor's field bosonic, matter entering as the
+      source (-δ), so T-Theory is not supersymmetric and predicts no superpartners; open: the gravitino's place.
+- [ ] H-AL's reading of tonight's theory (the author, 1 Dec: "run all this new stuff by H-AL ... very important"): the
+      floor type, scale time, the browser, the M-theory web and the three catches, with pointed questions; answers
+      into Me/notebooklm/hal-answers/, checked against the repository, disputes as boxes.
 
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — OPEN
 {{Tags area.app, area.sherlock, area.theory}}
