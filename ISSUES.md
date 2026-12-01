@@ -4257,6 +4257,20 @@ other work.
       stellar-cluster (ISS-139); The Evolution: "[T]-Theory: The Evolution", "How it came about: Phase Dot, condensed"
       (ISS-133); the release id 2026.12 (ISS-140); the hook a feature for users (ISS-124); usc-tags.lua in the build
       defaults, by Copilot; the loose ends and ISS-135's nine ideas routed as guessed.
+- [x] (1 Dec 16:3x-16:4x, the author's DEV decisions, form 2: the theory; the papers change at their next versions)
+      The memory kernel: a damping term ("better always wins": real-time memory, today's equation its γ → 0 limit);
+      Ω_Λ = 7/11 and the fractions dropped as claims, kept with the reason in a public waste basket (the author: "if
+      we do drop stuff, do we have a public waste basket? would include the sherlock history"); quant_exp_1 given the
+      run's content (the quality answer: the vacuous axiom goes, the run's numbers a stated assumption of P2's
+      record); C-PTSD: the text is right, the figures redrawn; P15's title "Towards the Osterwalder–Schrader Axioms
+      for the Interacting Universal Somatic Field"; the threefold Tian–Yau (working choice, interpretive); COID-PROP-1
+      and COID-RG-5 both; P11's scale-time section in its next version as drafted; the books' floors into Lean now,
+      unconfirmed; the provisional decisions of 27 Nov stand ("i looked into this, so yes"). New, the same answers:
+      the USC screen's time slider, left to right, so what was found and fixed reads as the method working, not as a
+      failed build ("to not scare people but rather impress them"); "Soma" or "Somatic": USF is the Universal
+      Somatic Field (412 uses, every published title; 5 strays say "Soma Field"), USM the Soma Machine, and a check
+      so it cannot drift. And a UAT session at 18:00 with an occupational therapist (uat/sessions/2026-12-01-ot.md:
+      the tour for-occupational-therapy, the body map, the changing room, eleven questions).
 
 ## ISS-082: The voices: the author's own, and a licence-clean public one — PARKED
 {{Tags area.app, area.instrument}}

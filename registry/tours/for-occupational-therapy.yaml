@@ -1,0 +1,49 @@
+id: for-occupational-therapy
+title: 'For occupational therapists: sensing, regulating, doing'
+summary: Ten stops for an occupational therapist, spoken. The body as plain physics, the body's sense of itself,
+  a strong input, regulation as a landscape, what helps a state move, memory, two people in step, the body's map
+  in the brain, the size of the body one owns, and where to try it. Each line with its evidence label; not an
+  assessment or a treatment.
+steps:
+- view: level=human-vertebrate&lens=off&dim=4
+  say: Occupational therapy works with the body in everyday activity, sensing, regulating and doing. Here is a body
+    first as plain physics, matter that responds and returns to rest.
+  label: empirical-result
+- view: voyage=body&dim=8&phi=0.1&feel=calm
+  say: The body also senses itself, the heartbeat, the breath, the gut, what is called interoception. The model
+    draws that sense as one field over the whole body, here calm.
+  label: interpretive
+- view: voyage=body&dim=8&phi=0.6&feel=flight
+  poke: strong
+  pause: 4
+  say: A strong input arrives. In the model it lands on the state the body is already in and spreads through it,
+    here into flight; the same input on a calmer day spreads less.
+  label: interpretive
+- view: voyage=landscape&dim=11&phi=0.35
+  say: Regulation is drawn as a landscape. A valley is a state that is easy to fall into; the further a valley lies
+    from the comfortable middle, the harder the way back.
+  label: interpretive
+- view: voyage=landscape&feel=freeze&resource=1
+  say: In the model a frozen state does not move by itself, escape needs energy put in, and the higher the walls
+    the exponentially longer it stays. Proved about the model's landscape, not measured in a person.
+  label: kernel-verified
+- view: q=feeling-memory
+  say: Does a feeling remember being poked? In plain physics a poke simply fades. In the model a strong enough one
+    moves the state into another valley, so the next input lands differently.
+  label: derived-under-assumptions
+- view: voyage=dyad&dim=8&phi=0.7
+  say: Two people, the scale of a session. They fall into step when their coupling is stronger than the
+    difference in their rhythms; that is standard synchronisation physics, here read as co-regulation.
+  label: empirical-result
+- view: voyage=brain&dim=8&phi=0.4
+  say: The body is mapped in the brain. Touch arrives in the somatosensory cortex in Penfield's order, the hands
+    and the face taking the most room; the body map in this machine has that map on its other side.
+  label: empirical-result
+- view: voyage=human&dim=4&phi=0.2
+  say: The size of the body one owns changes how the world looks. With a small body owned, objects look larger;
+    with a large one, smaller. Van der Hoort, Guterstam and Ehrsson measured it in 2011.
+  label: empirical-result
+- view: level=human-vertebrate&lens=on&dim=11&ui=clean
+  say: None of this is an assessment or a treatment; the labels say which lines are measured, which proved about
+    the model, and which proposed. Next, try the body map, a body scan in words, and tell us what you would use.
+  label: interpretive
