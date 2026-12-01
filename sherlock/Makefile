@@ -16,7 +16,7 @@ NEXTKB_URL := https://www.qrg.northwestern.edu/nextkb/nextkb_files_20190107.zip
 NEXTKB_ZIP := $(RAW)/nextkb_files_20190107.zip
 NEXTKB_SHA := 5489856b64c9db1c69965ecb6a9a82382ddffd3fdf76c571b8bbde97405d7b79
 
-.PHONY: before-after devgraph footprint how cite chat-pages chat-markup usc-lsp layer-check equations-match ai-use cover-letters counts-check axioms usm-links field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
+.PHONY: before-after bait-floors devgraph footprint how cite chat-pages chat-markup usc-lsp layer-check equations-match ai-use cover-letters counts-check axioms usm-links field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
 
 help:
 	$(info Sherlock (ISS-055), outputs in bld/sherlock/)
@@ -49,6 +49,7 @@ help:
 	$(info   method      the method's model: P3's co-identification rows, scope labels and the loop (Method/, MethodQueries; ISS-126))
 	$(info   backtests   the system on known history first: Einstein 1905 (backtests/, Lean with U's Mathlib; ISS-126))
 	$(info   fishing     the method on [T]-Theory: gravity in the USF (Fishing/, Lean with U's Mathlib; the ledger and the bait; ISS-126))
+	$(info   bait-floors the bait from the floor type (TTheory/Reading.lean), remade when it changes; fishing starts from it)
 	$(info   privacy     what is private stays private: Phase Dot, H-AL's answers, the film notes (needs Me; ISS-116))
 	$(info   provenance  whose emotions a score carries, and whether the author has attested it (ISS-115))
 	$(info   features    every Soma Machine feature tagged science or show, and the author's approvals (ISS-095))
@@ -208,7 +209,13 @@ backtests: method
 # Fishing (ISS-126): the method pointed at [T]-Theory, from the cheatsheet's premises.
 # One module at a time (at most two Lean processes); Fishing is the catalogue: the ledger and the bait.
 FISH := Fishing.Gravity Fishing.KleinGordon Fishing.Cosmology Fishing.Scales Fishing.Expansion Fishing.KaluzaKlein Fishing.Kramers Fishing.Locking Fishing.Seismic Fishing.Games Fishing.Networks Fishing.WKB Fishing.Graviton Fishing.Clinical Fishing
-fishing: backtests
+# The floor type's bait (sherlock/bait_floors.py), remade whenever the floor table changes; fishing starts from it.
+../bld/sherlock/bait-floors.md: ../TTheory/Reading.lean bait_floors.py
+	$(PYTHON) bait_floors.py
+
+bait-floors: ../bld/sherlock/bait-floors.md
+
+fishing: backtests ../bld/sherlock/bait-floors.md
 	@cd .. && for m in $(FISH); do echo "lean $$m"; \
 	  LEAN_NUM_THREADS=2 lake build $$m > "$(LOG)" 2>&1 || { tail -n 30 "$(LOG)"; exit 1; }; tail -n 1 "$(LOG)"; \
 	done

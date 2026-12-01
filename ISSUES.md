@@ -9774,7 +9774,13 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       1 internal: the body's emotional state); the gauge reduction a microtheory (`Gauged`: Jackson 6.3, Carroll 7.1,
       assumed), under which every vector or tensor floor obeys its own form component by component; no tensor floor
       is screened. 5 claims kernel-verified (one within `Gauged`). The generator exports each level's rank and form;
-      the care labels show FIELD (a star: scalar, oscillating). Left: the pictures, the bait.)
+      the care labels show FIELD (a star: scalar, oscillating).
+      (01:49, Copilot: the pictures and the bait done. The August before/after set (NotebookLM's, Me/chats/notebooks/
+      Papers_Omnibus_NotebookLM_UAT_Deployment_Guide) is used nowhere; its first drew gravity as rings (the oscillating
+      reading), superseded by level. Made from the model instead: `make -C sherlock before-after` (five pictures,
+      each panel its evidence label and claim). The bait follows the model: `make -C sherlock bait-floors` (remade
+      when TTheory/Reading.lean changes; `fishing` starts from it): the 7 floors of another form with the textbook's
+      linearisation hint each, the 10 floors resting on `Gauged`, the floors sharing a form.)
 
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — OPEN
 {{Tags area.app, area.sherlock, area.theory}}

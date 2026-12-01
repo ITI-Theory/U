@@ -188,7 +188,9 @@ run at a time, so run the targets one after another.
 | `make -C sherlock tags` | the `{{usc:...}}` tags, checked and compiled; a ref to an issue that does not exist fails |
 | `make -C sherlock links` | papers, issues, chats and the method's rows in one graph; what nothing links to |
 | `make -C sherlock method` / `backtests` | P3's protocol as Lean (`Method/`), and the Einstein backtest (`backtests/Einstein1905.lean`) |
-| `make -C sherlock fishing` | the method's rows on [T]-Theory (`Fishing/`): the ledger and the bait (open assumptions) |
+| `make -C sherlock fishing` | the method's rows on [T]-Theory (`Fishing/`): the ledger and the bait (open assumptions); it starts from the floor type's bait |
+| `make -C sherlock bait-floors` | the bait from the floor type (`TTheory/Reading.lean`): the floors of another form to linearise, the gauge assumption, the floors sharing a form; remade whenever the floor table changes (`bld/sherlock/bait-floors.md`) |
+| `make -C sherlock before-after` | the before/after pictures made from the model: gravity by level, the sign by floor, trapping and tunnelling, the ringdown in scale time, the floor type (`bld/before-after/`) |
 | `make -C sherlock equations` | every equation in the documents, classed, beside its Lean (`bld/sherlock/equations.md`) |
 | `make -C sherlock usm` / `app-audit` | the app as a model; the app as seen (screenshots, Windows OCR, about 35 minutes) |
 | `python chats.py todo` | the chats with no affidavit yet |
