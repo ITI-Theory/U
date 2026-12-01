@@ -7663,6 +7663,12 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       sure that works at all scales") The currents at every floor, as on the terrain: each floor's own flow drawn
       where the machine is (the pulsar's wind, the Sun's convection, the mantle, a neuron's ion currents ...), its
       physics sourced and its picture labelled; and the pathway's boxes along a tour's route in the main view.
+      (01:08, Copilot: the currents built: CURRENTS beside CONTOURS (currents.js; registry/currents.yaml): 20 floors'
+      own flows with their sources (the probability current, diffusion, ion currents, the brain's volume currents,
+      the circulation, a flock's turning wave, traffic, mantle and stellar convection, the winds' bands, the solar and
+      pulsar winds with the beams, a disc's rotation, infall, streaming along filaments, the Hubble flow), the three
+      smallest saying why none is drawn; a schematic over the view, `currents=1` in the address, shared by the
+      screens. `check:currents` (12 checks, the fields' physics among them). Left: the pathway's boxes in the main view.)
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261120_140700
       usc-in-sm: built. USC in the Engine Room (screens.js, sherlock/usc.py app) and its own screen (?screen=usc);
       the REPL is Neovim's (ISS-144).
@@ -10267,7 +10273,7 @@ Nothing diagnoses anything; a person's own map is kept in their browser only.
       left on the viewer's left) and 3D (the voyage's body, turned with the mouse, a click on the skin places a spot,
       its side where it lands; the heat painted on the surface); a spot on the other side shows through, weaker.
       `check:bodymap` 31 ok. Left: the author's check of the words and places, and the UAT.)
-- [ ] How much of the body (author, 30 Nov: "bones? inside the brain ... all the various brain areas ... are we scoped
+- [x] How much of the body (author, 30 Nov: "bones? inside the brain ... all the various brain areas ... are we scoped
       out?"): by tissue, not by organ. Every organ is made of the four basic tissues (epithelial, connective, muscle,
       nervous), so about fifteen interiors cover the body: built, vessel, capillary bed, alveoli, glomerulus, villi,
       skin, neuron, cell, tendon, nerve, muscle; to add, bone (compact bone's osteons, spongy bone's trabeculae, the
@@ -10281,6 +10287,10 @@ Nothing diagnoses anything; a person's own map is kept in their browser only.
       Our use: modified models (simplified, recoloured) in the open app and perhaps printed books. Download from the
       DBCLS archive only (record the release and date); not Z-Anatomy's or mirrors' derivatives (CC BY-SA 4.0, the
       share-alike would bind ours), nor the 2011 release's older terms (CC BY-SA 2.1 Japan).
+      (1 Dec 01:0x, Copilot: all built: bone, cartilage and white matter inside, the brain's places by their arteries,
+      THE BRAIN'S MAP and WHERE IT IS FELT (1ad528ad); fat, the heel's pad (b200da39); the strip in Penfield's order
+      (361961f9); the motor cortex, hippocampi, amygdalae, thalamus, hypothalamus, auditory cortex (9fb55a32);
+      BodyParts3D's real shapes, credited (ce1110e6). The issue waits on the author's UAT.)
 - [x] (30 Nov 03:2x, Copilot) Tier 2 built. Four more interiors in the voyage: bone (compact bone's osteons, lamellae
       round a canal with its vessel, osteocytes between; spongy bone's struts with red and yellow marrow), cartilage
       (chondrocytes in their lacunae in a glassy matrix, no vessels: it is fed by diffusion), white matter (myelinated

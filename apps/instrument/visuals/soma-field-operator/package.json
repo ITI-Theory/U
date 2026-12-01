@@ -33,6 +33,7 @@
     "check:terrain": "node scripts/terrain-check.mjs",
     "check:moon": "node scripts/moon-check.mjs",
     "check:changing": "node scripts/changing-check.mjs",
+    "check:currents": "node scripts/currents-check.mjs",
     "terrain": "python scripts/terrain-prep.py"
   },
   "dependencies": {

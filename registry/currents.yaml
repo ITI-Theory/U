@@ -1,0 +1,113 @@
+# The currents at every floor (ISS-127; the author, 1 Dec: "gliders like to see thermals ... in a pulsar it would be
+# winds ... laminar air flow ... not sure that works at all scales"). Each floor's own real flow, drawn over the Soma
+# Machine's view as a schematic layer (CURRENTS, beside CONTOURS): the flow named is established physics (SOURCED);
+# the drawing is a schematic of its pattern, not to scale and not a simulation. Read by scripts/generate.py into
+# app-data.js `currents`; drawn by currents.js. Patterns: circulate, diffuse, channel, dipole, loop, stream,
+# convection, bands, outflow, swirl, inflow, filaments, expansion.
+currents:
+  atomic:
+    flow: the probability current
+    pattern: circulate
+    what: "In an orbital with angular momentum (m not zero) the electron's probability current circulates round the axis; in a stationary state nothing else moves."
+    source: "Griffiths, Introduction to Quantum Mechanics (the probability current)"
+  molecular:
+    flow: diffusion
+    pattern: diffuse
+    what: "Molecules jostled by their neighbours: a random walk, spreading as the square root of time."
+    source: "Einstein 1905 (Brownian motion)"
+  cellular-synaptic:
+    flow: the ion currents
+    pattern: channel
+    what: "Sodium flowing in, then potassium out, at each patch of membrane carries the impulse along the axon; current runs ahead of it inside."
+    source: "Hodgkin and Huxley 1952"
+  local-circuit:
+    flow: the ion currents
+    pattern: channel
+    what: "Each neuron's impulses are ion currents along its axon; a circuit is many of them in step."
+    source: "Hodgkin and Huxley 1952"
+  whole-brain-cemi:
+    flow: the volume currents
+    pattern: dipole
+    what: "Active neurons act as current dipoles; the return currents spread through the tissue, and these are what EEG electrodes pick up."
+    source: "Nunez and Srinivasan, Electric Fields of the Brain (2006)"
+  human-vertebrate:
+    flow: the circulation
+    pattern: loop
+    what: "The heart pumps blood out through the arteries and back by the veins: at rest the whole volume goes round about once a minute."
+    source: "standard physiology (Guyton and Hall)"
+  animal-swarm:
+    flow: the flock's velocity field
+    pattern: stream
+    what: "Each animal aligns with its neighbours; a turn passes through the flock as a wave, faster than any one of them moves."
+    source: "Attanasi et al. 2014 (starling flocks)"
+  flock:
+    flow: the flock's velocity field
+    pattern: stream
+    what: "Each bird aligns with its neighbours; a turn passes through the flock as a wave, faster than any one bird flies."
+    source: "Attanasi et al. 2014 (starling flocks)"
+  society-city:
+    flow: the flows of people and traffic
+    pattern: stream
+    what: "Traffic behaves like a fluid: dense flow slows, and a jam travels backwards as a wave."
+    source: "Lighthill and Whitham 1955"
+  geological:
+    flow: mantle convection
+    pattern: convection
+    what: "Hot rock rises and cold rock sinks, a few centimetres a year over hundreds of millions of years: what moves the plates."
+    source: "Holmes 1931; Turcotte and Schubert, Geodynamics"
+  planetary:
+    flow: the winds
+    pattern: bands
+    what: "Sunlight heats the equator most; the air rises there, and the planet's spin turns the flow into bands: the trade winds, the westerlies, the polar easterlies."
+    source: "Hadley 1735; Ferrel 1856; standard meteorology"
+  orbital-system:
+    flow: the solar wind
+    pattern: outflow
+    what: "The star's hot corona streams outward at hundreds of kilometres a second, filling the system out to the heliopause."
+    source: "Parker 1958"
+  stellar:
+    flow: convection
+    pattern: convection
+    what: "In a star's outer layers heat is carried by rising and sinking cells; on the Sun they show as granules about 1,000 km across, renewed every few minutes."
+    source: "Stix, The Sun (granulation)"
+  compact-object:
+    flow: the pulsar wind
+    pattern: outflow
+    jets: true
+    what: "A spinning, magnetised neutron star drives a wind of particles at nearly the speed of light, and beams along its magnetic axis; the wind lights a nebula round it, as in the Crab."
+    source: "Goldreich and Julian 1969"
+  galactic-disc:
+    flow: the disc's rotation
+    pattern: swirl
+    what: "Stars and gas circle the centre at about the same speed at every radius (the flat rotation curve), so the inner disc turns round faster."
+    source: "Rubin and Ford 1970"
+  galactic-halo:
+    flow: gas falling in
+    pattern: inflow
+    what: "Cool gas rains onto the disc from the halo, and supernovae blow some back up: the galactic fountain."
+    source: "Shapiro and Field 1976; Fraternali and Binney 2008"
+  galaxy-cluster:
+    flow: infall
+    pattern: inflow
+    what: "Galaxies and gas fall into the cluster's well of gravity; the hot gas between the galaxies sloshes as they arrive."
+    source: "Kravtsov and Borgani 2012"
+  cosmic-filaments:
+    flow: streaming along the filaments
+    pattern: filaments
+    what: "Matter drains out of the voids onto walls, along filaments, and into the nodes where clusters grow."
+    source: "Bond, Kofman and Pogosyan 1996"
+  cosmic-web:
+    flow: streaming into the nodes
+    pattern: filaments
+    what: "Matter drains out of the voids onto walls, along filaments, and into the nodes where clusters grow."
+    source: "Bond, Kofman and Pogosyan 1996"
+  observable-universe:
+    flow: the Hubble flow
+    pattern: expansion
+    what: "Every distant galaxy recedes, faster the farther away it is: space itself expands."
+    source: "Lemaitre 1927; Hubble 1929"
+# where no flow is drawn, and why
+none:
+  quantum-foam: "No flow is drawn here: the foam fluctuates; nothing streams."
+  string-boundary: "No flow is drawn here: no current is known at this scale."
+  nuclear: "No flow is drawn here: the colour field binds the quarks; nothing streams out."

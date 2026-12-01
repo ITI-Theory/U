@@ -1,7 +1,8 @@
 import { updateStereo } from './stereo-depth.js';
 import { displayName } from './names.js';
 import * as THREE from 'three';
-import { leanTowers, scribeIndex, levelFigures } from './generated/app-data.js';
+import { leanTowers, scribeIndex, levelFigures, currents as currentsData } from './generated/app-data.js';
+import { createCurrents } from './currents.js';
 import { levels as registryLevels, paths as registryPaths, models as registryModels, eras as registryEras, lenses as registryLenses, coverage as registryCoverage, zUSFAbstract, sourceResolver, examples as registryExamples, questions as registryQuestions, reading as registryReading, concepts as registryConcepts, reminders as registryReminders } from './generated/app-data.js';
 import { appraisalDimensions, bodyGrid } from './human-affect.js';
 import { getScaleMorphism } from './scale-morphisms.js';
@@ -860,6 +861,7 @@ const morphologyLayers = [
 const quantumFoam = get('quantum-foam').create(scene, THREE);
 const thoughtSparks = get('thought-sparks').create(scene, THREE);
 const rhymes = get('rhymes').create(scene, THREE);
+const currentsLayer = createCurrents(canvas, currentsData);
 
 const cellularDensityCanvas = document.createElement('canvas');
 cellularDensityCanvas.width = 160;
@@ -1307,6 +1309,7 @@ function readHashState() {
     question: params.get('q'),
     compare: params.get('compare'),
     contours: params.get('contours'),
+    currents: params.get('currents'),
     styleoff: params.get('styleoff'),
     ui: params.get('ui'),
     labels: params.get('labels'),
@@ -1422,6 +1425,7 @@ const state = {
   sbsLayout: localStorage.getItem('soma-stereo-layout') === 'half' ? 'half' : 'full',
   compare: false,
   contours: false,
+  currents: false, // CURRENTS: the floor's own flow over the view (currents.js, ISS-127)
   // Imaging styles (renderers read these); all off gives a plain line drawing.
   style: { fluorescence: true, falsecolour: true, glow: true, motion: true, rhyme: true },
   tTheory: true,
@@ -1675,6 +1679,11 @@ contoursInput.addEventListener('change', () => {
   state.contours = contoursInput.checked;
   writeHashState();
 });
+const currentsInput = document.querySelector('#currents');
+currentsInput?.addEventListener('change', () => {
+  state.currents = currentsInput.checked;
+  writeHashState();
+});
 for (const key of Object.keys(state.style)) {
   document.querySelector(`#style-${key}`).addEventListener('change', event => {
     state.style[key] = event.target.checked;
@@ -1864,6 +1873,8 @@ function applyHashState({ render = true } = {}) {
   state.compare = hashState.compare === '1';
   state.contours = hashState.contours === '1';
   document.querySelector('#contours').checked = state.contours;
+  state.currents = hashState.currents === '1';
+  { const c = document.querySelector('#currents'); if (c) c.checked = state.currents; }
   const styleOff = new Set((hashState.styleoff ?? '').split('.').filter(Boolean));
   for (const key of Object.keys(state.style)) {
     state.style[key] = !styleOff.has(key);
@@ -2542,6 +2553,7 @@ function hashForState() {
   if (state.questionId) params.set('q', state.questionId);
   if (state.compare) params.set('compare', '1');
   if (state.contours) params.set('contours', '1');
+  if (state.currents) params.set('currents', '1');
   if (state.uiClean) params.set('ui', 'clean');
   if (state.atlasCapture) params.set('atlas', '1');
   if (state.labelsOff) params.set('labels', 'off');
@@ -3752,6 +3764,7 @@ function applyScene(time, delta, responsePulse) {
   const renderState = rendererState();
   quantumFoam.update({ ...renderState, rendererId: renderState.rendererId === 'quantum-foam' ? 'quantum-foam' : null }, time, responsePulse);
   thoughtSparks.update({ ...renderState, rendererId: renderState.rendererId === 'thought-sparks' ? 'thought-sparks' : null }, time, responsePulse);
+  currentsLayer.update(state.currents ? activeLevel().id : null, time);
   { const rh = activeLevel().rhyme; rhymes.update({ ...renderState, rhyme: rh ? { ...rh, withLabel: levelsById.get(rh.with)?.label } : null }, time, responsePulse); }
   if (!['quantum-foam', 'thought-sparks'].includes(renderState.rendererId)) updateRegistryRenderer(renderState, time, responsePulse);
   else for (const instance of rendererInstances.values()) instance.update({ ...renderState, rendererId: null }, time, responsePulse);
