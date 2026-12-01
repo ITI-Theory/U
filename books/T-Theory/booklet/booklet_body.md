@@ -27,10 +27,11 @@ a zero-parameter geometric derivation.*
 The Universal Somatic Field is governed by a single structural equation — the
 Green's function of a tensor field derived from M-theory compactification.
 
-**Stationary form (Helmholtz):**
+**Stationary form** ($k$ a wavenumber: oscillating floors):
 $$(\nabla^2 + k^2)\,G(x,x') = -\delta^3(x-x')$$
 
-**Time-dependent form (d'Alembertian):**
+**Time-dependent form** (its static limit: $k$ a mass, screened floors; $k = 0$ on gravity's, where both agree;
+each floor's own: `TTheory.Reading`):
 $$\left(\frac{1}{v_s^2}\partial_t^2 - \nabla^2 + k^2\right)\Phi_{\mu\nu}(x,t) = -J_{\mu\nu}(x,t)$$
 
 **Retarded propagator** — causal, $\tau = t - t' > 0$:

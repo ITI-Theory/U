@@ -22,6 +22,10 @@ by the gravitino's 128 fermions: supersymmetry, sourced, not proved here). And t
 keeps and what it does not: the dimensions (4 + 3 + 1 + 3 = 11), the limbic axis as the interval (without it, 10, the
 heterotic theory's), the metric (T-Theory's tensor floors, `Reading.floorRank`); not the 3-form, not the gravitino,
 not supersymmetry. Those three are the gap, and the bait.
+
+The repair (1 Dec, after H-AL named the 3-form the weakest point): the 3-form is carried as the vacuum, not as a
+floor's field, and the gravitino is truncated (`carriedAs`, `bosonic_sector`): T-Theory matches M-theory's bosonic
+sector, eleven-dimensional supergravity's bosons, and claims no more.
 -/
 
 namespace TTheory.MTheoryWeb
@@ -128,8 +132,37 @@ def cMap : Claim where
 
 instance : Witness cMap := .of t_to_m
 
+/-- How T-Theory carries each of M-theory's fields (1 Dec, the repair after H-AL; sherlock/Fishing/MTheory.lean): the
+    metric as the tensor floors; the 3-form as no floor's field but the vacuum (COID-C3-2: in four dimensions it is one
+    constant, P21's condensate read through Hodge duality); the gravitino set to zero, a consistent truncation
+    (COID-F-2). -/
+inductive CarriedAs where
+  | floors | vacuum | truncated
+  deriving DecidableEq, Repr
+
+def carriedAs : MField → CarriedAs
+  | .metric => .floors
+  | .threeForm => .vacuum
+  | .gravitino => .truncated
+
+/-- The bosonic sector: the metric's 44 and the 3-form's 84 carried (the floors, the vacuum), the gravitino's 128 not. -/
+theorem bosonic_sector : carriedAs .metric = .floors ∧ carriedAs .threeForm = .vacuum ∧
+    carriedAs .gravitino = .truncated ∧ carried .metric = true ∧
+    11 * (11 - 3) / 2 + (9 : ℕ).choose 3 = 128 ∧ (11 - 3) * 16 = 128 := by decide
+
+def cBosonic : Claim where
+  id := "MTheoryWeb.bosonic-sector"
+  text := "T-Theory carries M-theory's bosonic sector: the metric as its tensor floors (44 states), the 3-form as the \
+    vacuum, no floor's field (84; COID-C3-2, its de Sitter sign open); the gravitino's 128 set to zero, a consistent \
+    truncation (COID-F-2): eleven-dimensional supergravity's bosons, without supersymmetry."
+  statement := carriedAs .metric = .floors ∧ carriedAs .threeForm = .vacuum ∧ carriedAs .gravitino = .truncated ∧
+    carried .metric = true ∧ 11 * (11 - 3) / 2 + (9 : ℕ).choose 3 = 128 ∧ (11 - 3) * 16 = 128
+
+instance : Witness cBosonic := .of bosonic_sector
+
 /-- The full field isomorphism, open: T-Theory carrying M-theory's 3-form and gravitino (and so supersymmetry). The
-    bait: which floor's field would they be? -/
+    bait: which floor's field would they be? (1 Dec: the bosonic half is `cBosonic`; the gravitino is truncated by
+    design, so the full isomorphism is no longer T-Theory's claim.) -/
 opaque fieldsIsomorphic : Prop
 
 def cFields : Claim where
@@ -139,7 +172,7 @@ def cFields : Claim where
   statement := fieldsIsomorphic
 
 /-- The web's claims. -/
-def claims : List Claim := [cArrows, cKK, cBosons, cMap, cFields]
+def claims : List Claim := [cArrows, cKK, cBosons, cMap, cBosonic, cFields]
 
 #status claims
 

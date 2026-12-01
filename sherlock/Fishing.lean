@@ -32,7 +32,8 @@ def rows : List Row :=
    Fishing.KaluzaKlein.row, Fishing.Kramers.row, Fishing.Locking.row,
    Fishing.Seismic.row, Fishing.Games.row, Fishing.Networks.row,
    Fishing.WKB.row, Fishing.WKB.preverbal, Fishing.Graviton.row,
-   Fishing.Clinical.row, Fishing.Linear.row, Fishing.MTheory.row3form, Fishing.MTheory.rowFermions]
+   Fishing.Clinical.row, Fishing.Linear.row, Fishing.MTheory.row3form, Fishing.MTheory.rowFermions,
+   Fishing.MTheory.row3formRepair, Fishing.MTheory.rowGravitino]
 
 #guard rows.all (·.wellFormed)
 #eval ledger rows
