@@ -45,6 +45,12 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   the gravitino open); FLY's pathway boxes; the cockpit's clock and field; THE WORLDS phase 2 (planet.html: T-2, a
   Terra-class planet with seasons and weather; T-3, a gas giant with rings). A publicity hero shot
   (`npm run publicity`, bld/publicity/) waits for the author's pick.
+- **1 Dec, 02:40 to 03:30: regroup, Sherlock, H-AL.** Tagged `regroup-2026-12-01` on U and Dist (no full build).
+  `make -C sherlock fishing`, then three catches from the bait, each a registered row (sherlock/Fishing/Linear.lean,
+  MTheory.lean): COID-LIN-1 (the seven floors of another form, linearised), COID-C3-1 (M-theory's 3-form in 4D as a
+  vacuum energy; open), COID-F-1 (fermions as sources: not supersymmetric). H-AL read all of it in a fresh notebook
+  (HAL-THEORY, the author's choice): it supports scale time, the dimensions-only isomorphism, the linearised floors and
+  the browser's type; weakest is the 3-form row; its one dispute (P21's k as a mass) checked and not upheld (ISS-141).
 
 - **The vessel (ISS-145, the author's design, 30 Nov).** The Soma Machine as a round sub drawn in lines (ship.html,
   VESSEL in the Engine Room): WIRE (density, a pencil sketch), FIELD (the hull breathes, shocks down the wires, POKE
@@ -85,8 +91,8 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   missing-limbic-layer says its three obligations are not yet proved (affidavit re-frozen). The rerun: 646 citations,
   4 left, all the extractor misreading the sprint's rewordings; accepted in registry/ledger-accepted.yaml for the
   author to confirm; 0 disagree.
-- **H-AL** could not be asked: HAL-UAT's one conversation is too long to load; a new one deletes the old (the author's
-  call, ISS-145).
+- **H-AL** (HAL-UAT) could not be asked: its one conversation is too long to load; a new one deletes the old (the
+  author's call, ISS-145). The 1 Dec theory round used a fresh notebook, HAL-THEORY.
 - **The ISS-130 sprint (29 Nov, evening).** The fishing's corrections in the papers' next versions, the cheatsheet and
   the books; 21 boxes ticked; left, all the author's (group 2 of `HAL usc issues overnight`).
 - **The drill-down (29 Nov evening).** `python sherlock/usc.py gaps` sweeps the issues and the chats' threads (G1-G8:

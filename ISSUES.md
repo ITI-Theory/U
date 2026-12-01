@@ -9823,9 +9823,27 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       Λ; open: P21's 7/11 as the flux's share (it meets COID-COSMO-1's "a dimension's share of 11 is its share of the
       energy density"), and one flux, not the landscape. COID-F-1: every floor's field bosonic, matter entering as the
       source (-δ), so T-Theory is not supersymmetric and predicts no superpartners; open: the gravitino's place.
-- [ ] H-AL's reading of tonight's theory (the author, 1 Dec: "run all this new stuff by H-AL ... very important"): the
+- [x] H-AL's reading of tonight's theory (the author, 1 Dec: "run all this new stuff by H-AL ... very important"): the
       floor type, scale time, the browser, the M-theory web and the three catches, with pointed questions; answers
       into Me/notebooklm/hal-answers/, checked against the repository, disputes as boxes.
+      (1 Dec 03:xx, Copilot) Asked in a fresh notebook, the author's choice (HAL-UAT's conversation is too long to
+      load): "H-AL theory 2026-12-01" (73704e65; mother.local.json's hal_notebooks as HAL-THEORY), 16 sources: the
+      papers' and books' omnibuses, the Course, Penrose, the Lean appendix, the cheatsheet, chat volumes 10-17, this
+      Copilot chat, and tonight's Lean and drafts as one text. Questions uat/hal-theory-2026-12-01.md; answers
+      Me/notebooklm/hal-answers/hal-theory-2026-12-01-answers.md. H-AL's verdicts: scale time consistent with P11's
+      zoom and the papers' response times, anticipated by the Rosetta notebook's time knob (June, volume 10); the M-theory
+      claim never more than the dimensions (P11 3.2 and the Course's chapter 13 say so in words); the linearised floors
+      match the papers (the body near a well relaxes, Course 7.1; the flock's turn a wave, Course 9.4); no book alters a
+      paper's physics, and the June thesis type layered the domains over M11. Weakest: the 3-form row (COID-C3-1), then
+      the fermions (COID-F-1), then the rank (it leans on `Gauged`). One dispute, checked and not upheld: H-AL read P21
+      as making the cosmological floor screened (k19 = H0/c a mass); P21 calls it "the cosmic wavenumber" and
+      "cosmological frequency", and its Λ = k²Φ0²/M_Pl² holds on either sign, so it fits the oscillating reading.
+- [ ] (from H-AL, 1 Dec) The 3-form row's mechanism: P21's Λ is a condensate's trace (Φ0 ≈ 1.43 M_Pl), a flux's is
+      quantised (½q²n²); COID-C3-1 must say how one becomes the other, and what selects one flux (the referee's first
+      question: what stops the many fluxes, the landscape). With the 7/11 share and the gravitino's place (COID-F-1).
+- [ ] (from H-AL, 1 Dec) The cheatsheet still writes both forms with one k on one page (booklet_body.md 31, 34; the
+      published PDF too): at the booklet's next revision, label each form with its floors from TTheory/Reading.lean
+      (the edition setting of 28 Nov becomes the floor's own reading).
 
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — OPEN
 {{Tags area.app, area.sherlock, area.theory}}
@@ -10209,6 +10227,7 @@ where the shrink would teach most. A voyage into a cell from real microscopy in 
 105). The vessel as a field excitation is the programme's reading, interpretive; the perception is sourced.
 
 H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseTooLargeError); a new one deletes the old.
+(1 Dec: the theory round went to a fresh notebook, HAL-THEORY, ISS-141; HAL-UAT itself still waits on the box below.)
 
       (30 Nov 22:26, Copilot: usc-vim reads a project's .nvim.lua (exrc; Neovim asks once whether to trust it); .prj
       stays the tool-neutral part. Left: HAL context on prj, ISS-045, parked.)
