@@ -77,7 +77,9 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   The eye's HUD shows N(σ) (ISS-052). The SheerLuck view of one claim in the USC screen (`?claim=`: what it rests on,
   what rests on it, where in the Lean); CYMATICS (cymatics.html, Chladni figures). docs/ARCHITECTURE.md: USC's map.
   NotebookLM packs (`make -C sherlock nlm-pack`: one Markdown source, a USC manifest and an open agenda; HAL-THEORY
-  has its sources.yaml in Me). The branch stack in `:UscChat` (the offers not taken, newest first). For the author:
+  has its sources.yaml in Me). The branch stack in `:UscChat` (the offers not taken, newest first). P3's worked
+  external example as a row, COID-BS-HEAT-1, the Black-Scholes transform proved (census 168 kernel-verified, 46
+  open, 37 refuted, 0 inconsistent; the app 835 claims). For the author:
   the privacy check's clearing of claims.json and its .lean gap (ISS-140), the mind's sideways shift (ISS-127, two
   readings), the NotebookLM login (expired).
 
