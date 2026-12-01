@@ -4,6 +4,7 @@
 // says <meta name="pagenav" content="bottom">. Hidden in a frame, with ?ui=clean, and while the page is in its own
 // clean or projecting mode (body.clean, body.show-mode).
 import { GROUPS } from './pages.js';
+import './theme.js';
 
 const here = location.pathname.split('/').pop() || 'index.html';
 const world = new URLSearchParams(location.search).get('world');
@@ -32,7 +33,7 @@ if (window.top === window && new URLSearchParams(location.search).get('ui') !== 
   nav.className = 'pagenav';
   nav.setAttribute('aria-label', 'The Soma Machine: where this page is, and the others');
   nav.innerHTML = `<a href="./index.html">◂ THE SOMA MACHINE</a><span>${found ? `${esc(found.g)} › <b>${esc(found.label)}</b>` : `<b>${esc(document.title.split('·')[0].trim())}</b>`}</span>
-    <button type="button" aria-expanded="false">PAGES ▾</button>
+    <button type="button" class="ui-own" aria-expanded="false">PAGES ▾</button>
     <div class="pagenav__menu">${GROUPS.map(([g, pages]) => `<div><h6>${esc(g)}</h6>${pages.map(([href, label]) =>
       `<a href="./${href}"${found?.href === href ? ' class="here"' : ''}>${esc(label)}</a>`).join('')}</div>`).join('')}</div>`;
   const button = nav.querySelector('button');

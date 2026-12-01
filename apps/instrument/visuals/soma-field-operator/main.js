@@ -1,3 +1,4 @@
+import './theme.js';
 import { updateStereo } from './stereo-depth.js';
 import { displayName } from './names.js';
 import * as THREE from 'three';
