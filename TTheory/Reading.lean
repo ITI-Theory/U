@@ -173,8 +173,91 @@ def cCensus : Claim where
 
 instance : Witness cCensus := .of census
 
-/-- The sign by level's claims. -/
-def claims : List Claim := [cSource, cMassless, cCensus]
+/-! ## The field's rank, floor by floor
+
+The first of the three gaps the 22 Nov chat said Moriarty would flag in the master equation (recalled 27 Nov): scalar
+against tensor. The master equation is a scalar's; a floor's own field may be a vector (electromagnetism, a flock's or
+a fluid's velocity, a rock's displacement) or a tensor (the metric's perturbation: gravity, its waves, the ringdown).
+The reduction is textbook and is assumed here as a microtheory, not proved: in the Lorenz gauge every component of the
+electromagnetic potential obeys the scalar wave equation (`□A_μ = -μ₀ J_μ`; Jackson, Classical Electrodynamics, 6.3),
+and in the harmonic gauge every component of the weak-field metric perturbation does (`□h̄_μν = -16πG T_μν`; Carroll,
+Spacetime and Geometry, 7.1). Under it, a vector or tensor floor's form applies component by component. -/
+
+/-- The rank of a floor's own field: a scalar, a vector, a tensor, or a state in an internal space (not a field in
+    space). -/
+inductive Rank where
+  | scalar | vector | tensor | internal
+  deriving DecidableEq, Repr
+
+/-- Each floor's rank, read off the field its equation is written for. -/
+def floorRank : String → Rank
+  | "quantum-foam" => .scalar          -- an amplitude
+  | "string-boundary" => .scalar       -- the worldsheet propagator, per component of X^μ
+  | "nuclear" => .scalar               -- Yukawa's field (spin 0)
+  | "atomic" => .vector                -- Coulomb's potential, the time component of A_μ
+  | "molecular" => .scalar             -- the wavefunction ψ
+  | "cellular-synaptic" => .scalar     -- the membrane potential V
+  | "whole-brain-cemi" => .vector      -- the electromagnetic field
+  | "human-vertebrate" => .internal    -- the emotional state e, in its own space
+  | "animal-swarm" => .vector          -- the velocity field v
+  | "society-city" => .scalar          -- a density u
+  | "geological" => .vector            -- the displacement u_i (its stiffness C_ijkl a coefficient)
+  | "planetary" => .vector             -- the velocity u
+  | "orbital-system" => .tensor        -- Newton's potential, the metric's h₀₀ in the weak field
+  | "stellar" => .scalar               -- the pressure's p-modes
+  | "compact-object" => .tensor        -- the ringdown, the metric's perturbation
+  | "galactic-disc" => .tensor         -- Poisson's Φ, the metric's h₀₀
+  | "galactic-halo" => .tensor         -- Poisson's Φ, the metric's h₀₀
+  | "galaxy-cluster" => .scalar        -- the density perturbation (its scalar modes)
+  | "cosmic-filaments" => .scalar      -- the density perturbation (its scalar modes)
+  | "observable-universe" => .tensor   -- h_μν, gravitational waves
+  | "cosmic-web" => .scalar            -- the retarded light-cone propagator, as written
+  | _ => .scalar
+
+/-- That a field's components obey its floor's scalar equation (the reduction's content, kept abstract). -/
+opaque ComponentsObeyScalar : Rank → Prop
+
+/-- The gauge microtheory: in the Lorenz and harmonic gauges a vector's and a tensor's components obey the scalar
+    equation (Jackson 6.3; Carroll 7.1). Sourced physics, assumed, not proved here. -/
+class Gauged : Prop where
+  reduce : ∀ r : Rank, (r = .vector ∨ r = .tensor) → ComponentsObeyScalar r
+
+/-- Under the gauges, every vector or tensor floor's field obeys its own floor's form, component by component. -/
+theorem floor_reduces [Gauged] (floor : String) (h : floorRank floor = .vector ∨ floorRank floor = .tensor) :
+    ComponentsObeyScalar (floorRank floor) :=
+  Gauged.reduce _ h
+
+/-- The census of the ranks: 10 scalar, 5 vector, 5 tensor, 1 internal. -/
+theorem rank_census :
+    (floors.filter (floorRank · = .scalar)).length = 10 ∧ (floors.filter (floorRank · = .vector)).length = 5 ∧
+      (floors.filter (floorRank · = .tensor)).length = 5 ∧ (floors.filter (floorRank · = .internal)).length = 1 := by
+  decide
+
+/-- The tensor floors are gravity's, and none of them is screened: massless where Newton holds, oscillating where
+    the metric rings. -/
+theorem tensor_floors_unscreened :
+    ∀ f ∈ floors, floorRank f = .tensor → floorForm f = .massless ∨ floorForm f = .oscillating := by
+  decide
+
+def cReduces : Claim where
+  id := "Reading.rank-reduces"
+  text := "Scalar against tensor: in the Lorenz and harmonic gauges (assumed: Jackson 6.3, Carroll 7.1) every vector or tensor floor's field obeys its floor's scalar form component by component."
+  statement := ∀ [Gauged] (floor : String), (floorRank floor = .vector ∨ floorRank floor = .tensor) →
+    ComponentsObeyScalar (floorRank floor)
+
+instance : Witness cReduces := .of fun floor h => floor_reduces floor h
+
+def cRanks : Claim where
+  id := "Reading.rank-census"
+  text := "The 21 floors' fields: 10 scalar, 5 vector, 5 tensor (gravity's), 1 internal (the body's emotional state); no tensor floor is screened."
+  statement := ((floors.filter (floorRank · = .scalar)).length = 10 ∧ (floors.filter (floorRank · = .vector)).length = 5 ∧
+      (floors.filter (floorRank · = .tensor)).length = 5 ∧ (floors.filter (floorRank · = .internal)).length = 1) ∧
+    ∀ f ∈ floors, floorRank f = .tensor → floorForm f = .massless ∨ floorForm f = .oscillating
+
+instance : Witness cRanks := .of ⟨rank_census, tensor_floors_unscreened⟩
+
+/-- The sign and the rank by level's claims. -/
+def claims : List Claim := [cSource, cMassless, cCensus, cReduces, cRanks]
 
 #status claims
 

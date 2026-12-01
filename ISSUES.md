@@ -9770,6 +9770,11 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       component of the electromagnetic and the linearised gravitational field obeys the scalar wave equation, so the
       scalar Green's function serves component by component (sourced); the seven floors of another form, linearised
       round their steady states, as the fishing's next bait.
+      (01:44, Copilot: the rank done: `floorRank` in TTheory/Reading.lean (10 scalar, 5 vector, 5 tensor: gravity's,
+      1 internal: the body's emotional state); the gauge reduction a microtheory (`Gauged`: Jackson 6.3, Carroll 7.1,
+      assumed), under which every vector or tensor floor obeys its own form component by component; no tensor floor
+      is screened. 5 claims kernel-verified (one within `Gauged`). The generator exports each level's rank and form;
+      the care labels show FIELD (a star: scalar, oscillating). Left: the pictures, the bait.)
 
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — OPEN
 {{Tags area.app, area.sherlock, area.theory}}

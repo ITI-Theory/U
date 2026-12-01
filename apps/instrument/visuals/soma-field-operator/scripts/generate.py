@@ -903,13 +903,19 @@ def field_form(equation: str) -> str:
 
 def annotate_forms(levels: list[dict[str, Any]]) -> None:
     lean = REPO_ROOT / "TTheory" / "Reading.lean"
-    table = dict(re.findall(r'\| "([a-z-]+)" => \.(\w+)', lean.read_text(encoding="utf-8"))) if lean.exists() else {}
+    src = lean.read_text(encoding="utf-8") if lean.exists() else ""
+    block = lambda start, end: src[src.find(start):src.find(end, src.find(start))] if start in src else ""
+    row = r'\| "([a-z-]+)" => \.(\w+)'
+    table = dict(re.findall(row, block("def floorForm", "def floors")))
+    ranks = dict(re.findall(row, block("def floorRank", "opaque ComponentsObeyScalar")))
     wrong = []
     for level in levels:
         form = field_form(str(level.get("equation", "")))
         if level["id"] in table and table[level["id"]] != form:
             wrong.append(f"{level['id']}: its equation reads {form}, TTheory/Reading.lean says {table[level['id']]}")
         level["form"] = table.get(level["id"], form)
+        if level["id"] in ranks:
+            level["rank"] = ranks[level["id"]]
     if wrong:
         raise SystemExit("the sign by floor disagrees with the Lean (TTheory/Reading.lean):\n  " + "\n  ".join(wrong))
 

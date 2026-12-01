@@ -59,7 +59,8 @@ const costumes = FLOORS.map((l, i) => {
   const form = formFor(l.id);
   return { floor: l.id, n: i + 1, label: l.label, sector: l.sector, form, name: FORMS[form].name, what: FORMS[form].what,
     child: l.explain?.cookie?.text ?? l.explain?.general ?? '', draft: !!l.explain?.cookie?.draft, clock: clockLine(l),
-    size: String(l.length_scale ?? ''), material: String(l.substrate ?? ''), tick: sayTime(l.response_time), claims: l.claims ?? {}, relativity: RELATIVITY[l.id] ?? '', pts: standUp(resample(formLines(form))) };
+    size: String(l.length_scale ?? ''), material: String(l.substrate ?? ''), tick: sayTime(l.response_time), claims: l.claims ?? {},
+    field: [l.rank, l.form && l.form !== 'other' ? l.form : null].filter(Boolean).join(', '), relativity: RELATIVITY[l.id] ?? '', pts: standUp(resample(formLines(form))) };
 });
 const person = standUp(resample(formLines('human')));
 
@@ -109,10 +110,10 @@ function careLabel(c) {
   x.fillText(`[T] · FLOOR ${c.n}`, 22, 42);
   x.font = '18px "Space Mono", Consolas, monospace';
   const fit = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
-  const rows = [['SIZE', c.size.replace(/10\^(-?\d+)/g, '1e$1')], ['MATERIAL', c.material], ['CLOCK', `1 tick ≈ ${c.tick}`]];
-  rows.forEach(([k, v], i) => { x.fillStyle = '#7a6a52'; x.fillText(k, 22, 80 + i * 30); x.fillStyle = '#1b1610'; x.fillText(fit(v, 22), 128, 80 + i * 30); });
+  const rows = [['SIZE', c.size.replace(/10\^(-?\d+)/g, '1e$1')], ['MATERIAL', c.material], ['FIELD', c.field || '–'], ['CLOCK', `1 tick ≈ ${c.tick}`]];
+  rows.forEach(([k, v], i) => { x.fillStyle = '#7a6a52'; x.fillText(k, 22, 72 + i * 26); x.fillStyle = '#1b1610'; x.fillText(fit(v, 22), 128, 72 + i * 26); });
   x.fillStyle = '#2f6b3a'; x.font = 'bold 18px "Space Mono", Consolas, monospace';
-  x.fillText('100% FIELD · RECYCLED', 22, 186);
+  x.fillText('100% FIELD · RECYCLED', 22, 196);
   const short = s => ({ SOURCED: 'SRC', INTERPRETIVE: 'INT', SPECULATIVE: 'SPEC', OPEN: 'OPEN' }[s] ?? (s ? String(s).slice(0, 4) : '–'));
   x.fillStyle = '#7a6a52'; x.font = '15px "Space Mono", Consolas, monospace';
   x.fillText(`CARE  body ${short(c.claims.physical)} · field ${short(c.claims.field)} · mind ${short(c.claims.mind)}`, 22, 222);
