@@ -9771,7 +9771,7 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       9093 jobs, 0 errors (10 min); the census 164 kernel-verified, 46 open, 37 refuted, 0 inconsistent (tonight's six
       modules: +22 verified, +4 open; refuted unchanged); `make -C sherlock verification`: the model 831 claims, 309
       kernel-verified, 0 inconsistent; `make lean` (the default targets) 8930 jobs, 0 errors.
-- [ ] The three gaps the 22 Nov chat said Moriarty would flag first (recalled 27 Nov; the author, 1 Dec: "tensor
+- [x] The three gaps the 22 Nov chat said Moriarty would flag first (recalled 27 Nov; the author, 1 Dec: "tensor
       options ... at different scales ... are these ideas connected?"): scalar against tensor, linear against
       nonlinear, the shared form against each domain's own laws. The floor table is their start: give each floor
       its field's rank beside its form (scalar; vector: the electromagnetic field, a flock's velocity; tensor:
@@ -9790,6 +9790,10 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       each panel its evidence label and claim). The bait follows the model: `make -C sherlock bait-floors` (remade
       when TTheory/Reading.lean changes; `fishing` starts from it): the 7 floors of another form with the textbook's
       linearisation hint each, the 10 floors resting on `Gauged`, the floors sharing a form.)
+      (1 Dec 05:4x, Copilot: all three gaps answered. Scalar against tensor: the rank by floor and `Gauged` (above).
+      Linear against nonlinear: COID-LIN-1 (sherlock/Fishing/Linear.lean), the seven floors of another form linearised
+      round their steady states, each taking one of the three forms. The shared form against each domain's own laws:
+      TTheory/Browser.lean, a domain's laws a layer over the physics that never alters it (`non_interference`).)
 - [x] (1 Dec 01:54, the author: "for the academic dep type browser, if only physics is turned on we get the zoom op ...
       turn on t-t, law, philosophy ... surely i now have a new dep T, that still has the physics DP, plus more ... so we
       can summarize LOADS with the formal DT equ?") The browser's type (TTheory/Browser.lean; 4 claims kernel-verified,
@@ -9810,7 +9814,7 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       interference on the screen); the body's floor with trauma and neuroscience 21 rows; all off, no panel. The
       layers: public/model/layers.json from `make -C sherlock book-floors` (in `usm-data`).
 - [ ] (1 Dec 01:57, the author: "the issue of a full lean model for [T]-Theory, based on the books etc? surely ... this
-      now makes that structure much easier?") Yes: the books' 17 ledgers (TTheory/Books/*.lean) go into the browser as
+      now makes that structure much easier?"; thread 20261127_033130 books-as-dts) Yes: the books' 17 ledgers (TTheory/Books/*.lean) go into the browser as
       the domains' layers. Missing: a floor for each ledger row: suggested by Sherlock from the row's words and the
       Atlas's chapter map (seismic -> geological, Coulomb -> atomic ...), the author correcting; then a model of
       Browser.Model whose Layer(d, σ) is book d's rows at floor σ (their statements, with their states), and a ledger
@@ -10517,7 +10521,7 @@ What was found (30 Nov 20:07, Copilot, on itself):
 - [x] USC in `HAL copilot start` (the author's "add usc to AI start"): a section from `usc.py`: the gaps line, triage's
       counts, the ledger, the author view's top items; one screen.
       (1 Dec 05:3x, Copilot) `python sherlock/usc.py start` (sherlock/start.py), called by T.Dot's HAL0 in `HAL copilot
-      start`: USC (the gaps from bld/sherlock/gaps.json with its age, triage's errors and warnings, the model's claims
+      start` (thread 20261127_033130 ai-start-knows): USC (the gaps from bld/sherlock/gaps.json with its age, triage's errors and warnings, the model's claims
       and ledgers from public/model/usc.json with its age, the author view's first open boxes by group).
 - [x] The procedures as an index the start prints: import a chat, freeze an affidavit, route a thread, run the
       ledger, the build order, each a line and a pointer to its doc; `usc.py how` (UscHow.lean proves the build's
