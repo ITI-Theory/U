@@ -19,6 +19,7 @@ const shot = name => page.screenshot({ path: fileURLToPath(new URL(`../../../../
 
 await page.goto(`${base}/cymatics.html`, { timeout: 120000 });
 await page.waitForFunction(() => window.cymatics, null, { timeout: 60000 });
+ok(!(await page.textContent('body')).includes('NaN'), 'no NaN in the readout on the first frames (the plate still)');
 for (const [n, m] of [[1, 2], [2, 5]]) {
   await page.evaluate(([a, b]) => window.cymatics.tune(a, b), [n, m]);
   await page.waitForTimeout(400);

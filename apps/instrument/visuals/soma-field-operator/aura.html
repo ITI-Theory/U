@@ -15,6 +15,9 @@
   .au-tag { display: inline-block; padding: 1px 6px; color: #070a16; background: #b388ff; font-weight: 700; }
   #au-spots span { display: inline-block; margin: 2px 4px 0 0; padding: 0 5px; color: #070a16; font-weight: 700; }
   body.clean .au-panel { display: none; }
+  #au-back { display: none; position: fixed; left: 10px; bottom: 10px; z-index: 5; font: 11px 'Space Mono', monospace; color: #9fb4ff; background: rgba(5,7,14,.6); border: 1px solid #24304d; padding: 4px 8px; cursor: pointer; opacity: .45; }
+  #au-back:hover { opacity: 1; }
+  body.clean #au-back { display: block; }
   #au-credit { position: fixed; right: 10px; bottom: 8px; font-size: 10px; color: rgba(232,238,252,.5); }
 </style>
 </head>
@@ -25,10 +28,11 @@
   <p><span class="au-tag">INTERPRETIVE</span> The body map as a field of light round the body (the chats' "emotional state projected into a 3D field of light, fed back through the eyes; no body sensors"): where you marked a feeling the field glows in its colour and pulses outward at its rhythm; elsewhere it is calm. A picture of what you marked, not a measurement.</p>
   <p id="au-from"></p>
   <div id="au-spots"></div>
-  <button type="button" id="au-full">FULL SCREEN</button><button type="button" id="au-clean">PROJECT (hide this)</button>
+  <button type="button" id="au-full">FULL SCREEN</button><button type="button" id="au-clean">PROJECT (hide this; Esc brings it back)</button>
   <p><a href="./bodymap.html">◂ THE BODY MAP</a> · <a href="./index.html">THE SOMA MACHINE</a></p>
 </section>
 <div id="au-credit"></div>
 <script type="module" src="./aura.js"></script>
+<button type="button" id="au-back" title="Show the panel again (Esc)">◂ THE PANEL (Esc)</button>
 </body>
 </html>

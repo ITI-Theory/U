@@ -192,6 +192,11 @@ const calm = await browser.newPage({ viewport: { width: 900, height: 700 } });
 await calm.goto(`${base}/aura.html`);
 await calm.waitForFunction(() => window.aura?.ready, null, { timeout: 90000 }).catch(() => {});
 ok((await calm.textContent('#au-from')).includes('Nothing marked'), 'with nothing marked: a calm field, and it says so');
+await calm.click('#au-clean');
+const hidden = await calm.evaluate(() => getComputedStyle(document.querySelector('.au-panel')).display === 'none');
+const backShown = await calm.locator('#au-back').isVisible();
+await calm.click('#au-back');
+ok(hidden && backShown && await calm.locator('.au-panel').isVisible(), 'PROJECT hides the panel, and the corner button (or Esc) brings it back');
 ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
 
 await browser.close();

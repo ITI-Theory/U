@@ -86,7 +86,7 @@ function frame() {
   // how settled: the grains' mean motion against the plate's mean motion
   let sg = 0; for (let i = 0; i < N; i += 7) sg += Math.abs(ampAt(gx[i], gy[i])); sg /= Math.ceil(N / 7);
   let sp = 0; for (let p = 0; p < G * G; p += 3) sp += Math.abs(amp[p]); sp /= Math.ceil(G * G / 3);
-  settled = sg / sp;
+  settled = sp > 0 ? sg / sp : 1;  // the plate still (the first frames): nothing settled yet, not 0/0
   $('cy-f-v').textContent = `${f.toFixed(0)} Hz`;
   $('cy-hud').textContent = [`DRIVEN AT ${f.toFixed(1)} Hz`,
     resonant ? `RESONANCE: MODE (${resonant.n}, ${resonant.m}) AT ${resonant.f.toFixed(0)} Hz` : 'BETWEEN RESONANCES: SEVERAL MODES, WEAKLY',

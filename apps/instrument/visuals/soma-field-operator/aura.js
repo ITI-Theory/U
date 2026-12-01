@@ -88,6 +88,8 @@ async function main() {
   $('au-full').onclick = () => document.documentElement.requestFullscreen?.().catch(() => {});
   $('au-clean').onclick = () => document.body.classList.add('clean');
   addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('clean'); });
+// the way back from PROJECT, on the screen too (the author's UAT, 1 Dec: "clicked on project ... all blank ... stuck")
+$('au-back').onclick = () => document.body.classList.remove('clean');
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(2, devicePixelRatio));

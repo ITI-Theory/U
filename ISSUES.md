@@ -10856,9 +10856,12 @@ back and the panels over the split view (fixed, ISS-138). Each finding below, in
 - [ ] (THE CHART TABLE) "if not uploaded, we have it local ... so we can also see other pdfs, such as the openstax
       relevant books": the shelf served from the local build through the bridge, and the floor's other reading
       (OpenStax, CC BY) on the card.
-- [ ] (CYMATICS, Copilot's) the readout says "THE SAND ON STILL LINES: NaN%" before the sand has settled.
-- [ ] (THE FIELD AROUND YOU) "clicked on project, body rotates, all blank ... stuck": a way back from PROJECT (a key, a
+- [x] (CYMATICS, Copilot's) the readout says "THE SAND ON STILL LINES: NaN%" before the sand has settled.
+      (1 Dec 18:3x, Copilot: fixed, the plate still gives 1, not 0/0; check:cymatics asserts no NaN.)
+- [x] (THE FIELD AROUND YOU) "clicked on project, body rotates, all blank ... stuck": a way back from PROJECT (a key, a
       click, a corner button, said on the screen).
+      (1 Dec 18:3x, Copilot: fixed, PROJECT says "Esc brings it back", and a faint ◂ THE PANEL (Esc) waits in the corner;
+      check:bodymap clicks it.)
 - [ ] (THE MEDIA-PACK TOUR) "move to quantum foam, top left panel overlap, then level view q foam, top left top right
       panel overlap": a tour keeps a clean stage, the panels laid out or minimised per stop (as compare mode now does).
 - [x] Ok as they are: THE VESSEL ("cool"), THE DEEP SKY ("can't find an issue"), SIDEWAYS, A MADE-UP PLANET ("looks
