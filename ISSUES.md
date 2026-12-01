@@ -4259,7 +4259,7 @@ other work.
       defaults, by Copilot; the loose ends and ISS-135's nine ideas routed as guessed.
 - [x] (1 Dec 16:3x-16:4x, the author's DEV decisions, form 2: the theory; the papers change at their next versions)
       The memory kernel: a damping term ("better always wins": real-time memory, today's equation its γ → 0 limit);
-      Ω_Λ = 7/11 and the fractions dropped as claims, kept with the reason in a public waste basket (the author: "if
+      Ω_Λ = 7/11 and the fractions dropped as claims, kept with the reason in a public waste basket (named NEAR MISSES, the author, 17:0x: REFUTED, the proof says no; DROPPED, let go with the reason) (the author: "if
       we do drop stuff, do we have a public waste basket? would include the sherlock history"); quant_exp_1 given the
       run's content (the quality answer: the vacuous axiom goes, the run's numbers a stated assumption of P2's
       record); C-PTSD: the text is right, the figures redrawn; P15's title "Towards the Osterwalder–Schrader Axioms
