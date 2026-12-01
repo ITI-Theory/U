@@ -138,7 +138,7 @@ instance : Witness cOscillating := .of ⟨@Fishing.Gravity.wave_solves⟩
 /-- The readings of the master equation: the two proved above, each level its own, or none chosen. -/
 inductive Reading where
   | screened | oscillating
-  /-- each level reads it its own way (`levelReading`) -/
+  /-- each level reads it its own way: read off its own equation (`TTheory.Reading.floorForm`) -/
   | byLevel
   /-- not chosen: both stay, and the books say so where they choose one -/
   | undecided
@@ -147,12 +147,6 @@ inductive Reading where
 /-- The readings a user can pick (USM's READING setting, ISS-142). -/
 def readings : List Reading := [.undecided, .screened, .oscillating, .byLevel]
 
-/-- `byLevel`'s map, a best guess (ISS-142, easy to change): gravity's levels (the planet and up, where
-    the field must give Newton's 1/r) screened; the levels of life and mind, where the field's modes ring,
-    oscillating. -/
-def levelReading (sector : String) : Reading :=
-  if sector ∈ ["earth", "cosmos"] then .screened else .oscillating
-
 /-- The programme's reading (author, 28 Nov 19:xx: "neither of us can decide ... let's do 3, and hedge as
     well as an option ... if we genuinely can't decide ... then that's our decision"): undecided. Both
     readings stay proved (`cScreened`, `cOscillating`); whether nature reads it screened is open (`cSign`). -/
@@ -160,13 +154,15 @@ def programmeReading : Reading := .undecided
 
 theorem programme_undecided : programmeReading = .undecided ∧ readings.length = 4 := ⟨rfl, rfl⟩
 
-/-- Whether the screened reading is the right one for the field: open (COID-GRAV-1). -/
+/-- Whether one reading, the screened, holds on every floor: open (COID-GRAV-1), and superseded: each floor reads
+    its own equation (`TTheory.Reading`, 1 Dec), and gravity's floors are `k = 0`, where both readings coincide. -/
 opaque masterIsScreened : Prop
 
 def cSign : Claim where
   id := "Core.sign"
-  text := "The master equation is the screened one (a mass term, decaying), as gravity needs (the \
-    programme leaves it undecided, Core.programmeReading; whether it is right is open)."
+  text := "One reading for every floor, the screened (a mass term, decaying), as gravity was thought to need: open, \
+    and superseded by each floor's own reading (TTheory.Reading: gravity's floors are k = 0, Newton, where the two \
+    readings coincide)."
   statement := masterIsScreened
 
 /-! ## 4. The body-neural tensor -/

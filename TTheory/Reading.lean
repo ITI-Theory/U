@@ -26,8 +26,8 @@ Four forms of a floor's equation:
 Two findings follow. On gravity's floors the equation is Poisson's (`k = 0`), where the two readings coincide:
 there the sign does not arise (`massless_both`), and Newton is exact. And floors of different forms are not similar
 in scale time (`ScaleTime.not_similar`): the sign decides which floors share a clock's picture. `Core.levelReading`'s
-sector guess (earth and cosmos screened, the rest oscillating) is superseded by `floorForm` (to remove at the next
-full build, as Core's dependents rebuild).
+sector guess (earth and cosmos screened, the rest oscillating) was superseded by `floorForm` and removed at the full
+build of 1 Dec.
 -/
 
 namespace TTheory.Reading

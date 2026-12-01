@@ -203,7 +203,8 @@ visualisation contract (`TTheory/Contract.lean`), so Lean decides that the app s
 
 - **READING** (`#reading=`): which reading of the field equation the gravity question draws: UNDECIDED (both,
   the default: the programme's choice is not to choose, `Core.programmeReading`), SCREENED (∇² − k²: e^(−kr)/r),
-  OSCILLATING (∇² + k²: cos(kr)/r), BY LEVEL (each level its own; gravity's levels screened, `Core.levelReading`).
+  OSCILLATING (∇² + k²: cos(kr)/r), BY LEVEL (each level its own, read off its equation: `TTheory.Reading.floorForm`;
+  gravity's levels k = 0, where both coincide).
 - **DREAM** (`#dream=`, `dream.js`): idea (2). STATE, the whole machine dreams (a warm veil, attractors rising
   and blending); DRIFT, the same after 45 s alone, any touch wakes it; LENS, the level read as a dream
   (interpretive); PLACE, the dream room (metaballs rising through a porous surface, the level's words floating
