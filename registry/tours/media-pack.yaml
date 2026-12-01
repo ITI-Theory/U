@@ -1,0 +1,93 @@
+id: media-pack
+title: 'The Soma Machine in fifteen minutes: from the quantum foam to the cosmic web, and back into you'
+summary: The media pack's tour, for anyone. One machine that zooms through sixty orders of magnitude with one kind
+  of mathematics, from the froth of space to the cosmic web, through the body, the brain, feelings and two people in
+  step; then music, the mind as a place, and the proofs. Every line carries its label, measured, proved or proposed,
+  and the machine shows its own mistakes.
+steps:
+- view: level=human-vertebrate&lens=off&dim=4
+  say: This is the Soma Machine, and it starts with you. A human body, drawn as plain physics. From here you can
+    shrink to the smallest thing there is, or grow to the size of the universe, sixty orders of magnitude, and every
+    line you hear says how sure it is.
+  label: empirical-result
+- view: level=human-vertebrate&lens=on&dim=8
+  say: Now switch the theory on. The same body gains a layer of feeling over the physics. Switch it off and you are
+    back to textbook science; the machine always shows which is which.
+  label: interpretive
+- view: voyage=flight&level=quantum-foam&dim=11&phi=0.3
+  say: Down at ten to the minus thirty five metres, space itself is thought to froth. The machine flies you through
+    that foam.
+  label: open-hypothesis
+- view: level=quantum-foam&lens=on&dim=8
+  poke: strong
+  pause: 4
+  say: Poke the foam. Where a ripple rises past the threshold, the machine draws matter appearing out of the field.
+    That is the theory's picture, shown as a picture.
+  label: interpretive
+- view: q=neuron-all-or-none
+  say: Up through the atom and the cell to a neuron. A neuron fires all or nothing, a spike past a threshold, then a
+    pause. That is standard science, and the same pattern, a push, a threshold, a response, will follow us all the way.
+  label: empirical-result
+- view: voyage=brain&dim=8&phi=0.4
+  say: The brain, with its own electric field drawn round it, a hypothesis layer, labelled as one.
+  label: open-hypothesis
+- view: voyage=landscape&dim=11&phi=0.35
+  say: Feelings become a landscape. A valley is a mood that is easy to fall into and hard to leave, and the machine
+    proves things about this landscape, such as how long it takes to climb out.
+  label: kernel-verified
+- view: voyage=tunnel&dim=8&phi=0.5
+  say: And the theory proposes a way out that is not climbing over the wall but going through it, the way an electron
+    tunnels. Proposed, and labelled so.
+  label: open-hypothesis
+- view: voyage=body&dim=8&phi=0.6&feel=flight
+  poke: strong
+  pause: 3
+  say: A shock arrives. It lands on the state the body is already in and spreads through it, here into flight.
+  label: interpretive
+- view: q=dyad-fall-into-step
+  say: Two people. They fall into step when their coupling is stronger than the difference in their rhythms; the same
+    physics that locks fireflies and pendulum clocks together.
+  label: empirical-result
+- view: q=starling-turn
+  say: A flock of starlings turns as one, with no leader. Each bird answers its neighbours, and the turn runs through
+    the flock like a wave; measured in real murmurations.
+  label: empirical-result
+- view: q=rock-memory
+  say: The Earth keeps its history in its rocks, folds and faults that record the push of continents. The machine calls
+    that a slow memory, and says it is a comparison, not a feeling.
+  label: interpretive
+- view: level=compact-object&lens=off&dim=4
+  say: Out among the stars, a pulsar, a city-sized star spinning hundreds of times a second. Every scale keeps its own
+    clock, and the machine shows you each one.
+  label: empirical-result
+- view: q=black-hole-ringdown
+  say: Two black holes merge, and the new one rings like a struck bell, in gravitational waves that were measured here
+    on Earth in 2015.
+  label: empirical-result
+- view: q=early-universe-sound
+  say: The early universe rang with sound. Pressure waves in the first plasma froze into a scale that galaxies still
+    trace today.
+  label: empirical-result
+- view: level=cosmic-web&lens=on&dim=4
+  say: And the largest thing there is, the cosmic web of galaxies. From the foam to here, the machine uses one way of
+    writing a response, a push, the medium, and what comes back.
+  label: interpretive
+- view: voyage=score&dim=8&phi=0.5
+  say: The same grammar writes music. A score composed once and played live, the field driving the sound, the sound
+    driving the picture.
+  label: interpretive
+- view: voyage=brain&dim=11&phi=0.5&palace=1&pf=1
+  say: And it goes inside the mind as a place you can walk, a memory palace, the oldest memory technique there is.
+  label: empirical-result
+- view: voyage=worlds&thinkers=map
+  say: Next door is a hall of philosophers, each one's door lit as brightly as the model reads them. And past it, made
+    up worlds, planets, comets and nebulae, built from the same description a space simulator uses.
+  label: interpretive
+- view: voyage=landscape&dim=11&phi=0.5&tower=LimbicTunnel&floor=classical_trapped
+  say: Now the part that is rare. Every claim is checked by Lean, a mathematical proof assistant. These towers are the
+    code; each floor a theorem. Over a hundred and sixty are proved by the machine itself.
+  label: kernel-verified
+- view: level=human-vertebrate&lens=on&dim=11&ui=clean
+  say: And where the theory was wrong, the machine says so, in public, with the reason, the near misses kept beside the
+    hits. Measured, proved or proposed, every line labelled. That is the Soma Machine.
+  label: interpretive

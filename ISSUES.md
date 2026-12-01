@@ -8598,6 +8598,15 @@ Plan (each a box; the AUTHOR's are on the desk, ISS-081):
       registered by the built machine in its own window. `npm run check:pwa`: the manifest, its icons, the worker in
       control, the machine loading again offline. Install on the author's phone and tablets: UAT (author). The stores stay
       parked until a packaged app carries the REPL (ISS-142 (7)).
+- [x] (1 Dec 17:01, the author: "15min max ... try and cover everything, and make it as WOW as possible ... keep it real,
+      but try and sell this ... to a general audience ... a media pack one") The media pack's tour,
+      registry/tours/media-pack.yaml (`#tour=media-pack`): 21 stops, about 6 to 8 minutes spoken. You, the theory lens
+      on and off, the quantum foam and a poke making matter, a neuron, the brain's field, feelings as a landscape and
+      the tunnel out, a shock through the body, two people in step, a murmuration, the Earth's rocks, a pulsar's clock,
+      a black hole ringing, the early universe's sound, the cosmic web, the music, the memory palace, the hall of
+      philosophers and the made-up worlds, the towers of proofs, and last the near misses kept beside the hits. Each line
+      labelled; nothing claimed beyond its label. Left: the rest of a media pack (the hero shot, `npm run publicity`; a
+      one-page sheet; the tour recorded as a film, ISS-125's tools), when wanted.
 
 ## ISS-133: The Evolution: the chats condensed, what actually happened (public) — IN-PROGRESS
 {{Tags area.sherlock, area.books}}
