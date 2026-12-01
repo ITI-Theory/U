@@ -9752,7 +9752,9 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       costume carries its clock ("one tick is of the order of 10^-3 s ... one of our seconds is about 1000 of its
       ticks"), the pulsar its real relativity, and each hanger a care label (the author: "a real life costume would
       have a small label (size, material ... env friendly)"): SIZE, MATERIAL, CLOCK, 100% FIELD · RECYCLED, the
-      evidence as the care line. Left: the author's read; the vessel's HUD at the pulsar.)
+      evidence as the care line. Left: the author's read.)
+      (02:01, Copilot: the vessel too: the cockpit shows ITS CLOCK and FIELD under the floor, and at the compact
+      object the RELATIVITY that is real there; ship-check.)
 - [x] (1 Dec 01:38, the author: "recall the sign that neither of us could decide on? in the end we said it could change
       per level ... so is this best on the dependent type? so it's auto?") The sign by floor, read off each floor's own
       equation (TTheory/Reading.lean, 3 claims kernel-verified, checked alone): `floorForm` (2 screened: nuclear,

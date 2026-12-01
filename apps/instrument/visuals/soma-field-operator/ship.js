@@ -15,6 +15,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { regionAt, sensationOf, voyageHref } from './bodymap-data.js';
 import { FORMS, formFor, formLines, resample, MORPH } from './vessel-forms.js';
+import { sayTime } from './eye.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -434,6 +435,11 @@ function showCockpit() {
   $('sh-drum-era').innerHTML = era ? `${era.label}<small>the era</small>` : '—<small>the era</small>';
   $('sh-drum-time').innerHTML = era ? `${era.time?.display ?? ''}<small>the date</small>` : 'TODAY<small>the date</small>';
   $('sh-where').textContent = `${l.label}${era ? `, ${era.label}` : ''}`;
+  // the floor's own clock (scale time, TTheory/ScaleTime.lean) and its field (TTheory/Reading.lean); at a neutron star,
+  // the relativity that is real there (ScaleTime.pulsar)
+  const field = [l.rank, l.form && l.form !== 'other' ? l.form : null].filter(Boolean).join(', ');
+  $('sh-level-clock').innerHTML = `<b>ITS CLOCK</b> one tick ~ ${l.response_time} (about ${sayTime(l.response_time)})${field ? ` · <b>FIELD</b> ${field}` : ''}`
+    + (l.id === 'compact-object' ? '<br><b>RELATIVITY</b> clocks at the surface run at about 0.81 of ours; light bent round the star shows three quarters of it' : '');
   const frame = $('sh-canopy');
   const hash = canopyHash();
   if (!frame.src) frame.src = `./index.html?tile=canopy#${hash}`;

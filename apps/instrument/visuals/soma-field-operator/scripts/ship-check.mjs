@@ -102,6 +102,7 @@ if ((await page.evaluate(() => window.ship?.cockpit?.level)) !== 'stellar') {
   await page.reload();
   await page.waitForFunction(() => window.ship?.cockpit.level === 'stellar', null, { timeout: 90000 }).catch(() => {});
 }
+ok(/ITS CLOCK/.test(await page.textContent('#sh-level-clock')) && /FIELD scalar, oscillating/.test(await page.textContent('#sh-level-clock')), `the cockpit's clock and field: ${(await page.textContent('#sh-level-clock')).slice(0, 70)}`);
 { const ck = await page.evaluate(() => ({ c: window.ship?.cockpit, url: location.href, cls: document.body.className })); ok(ck.c?.level === 'stellar', `the address opens the cockpit at a floor (${ck.c?.level}; ${ck.url.split('/').pop()}; ${ck.cls})`); }
 // the film's shrink (phase 4): from the dock to a floor, aboard at the end
 await page.goto(`${base}/ship.html?skin=field`);
