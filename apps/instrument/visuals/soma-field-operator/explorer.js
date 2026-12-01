@@ -7,6 +7,7 @@
 // voyage=<stop>&phi=<0..1>&feel=<mode>&resource=0|1. Drawings are schematic, and each
 // stop carries an evidence label (docs/agent/THEORY-STATUS.md).
 
+import { GROUPS as PAGE_GROUPS } from './pages.js';
 import { stereoDepth } from './stereo-depth.js';
 import { createDyad3D, createLandscape3D, createNeuron3D, createLimbic3D, createThought3D, createBody3D } from './explorer3d.js';
 import { createFlight3D, worldFor, worldName } from './flight3d.js';
@@ -3435,7 +3436,7 @@ export function createExplorer(hooks = {}) {
       <span class="explorer__title">SOMA MACHINE</span>
       <nav class="explorer__crumbs" aria-label="Where you are"></nav>
       <button type="button" class="explorer__places-toggle" aria-expanded="false" title="All the places and how they join (P)">PLACES ▾</button>
-      <nav class="explorer__places" aria-label="Places" hidden>${PLACE_MAP.map(([name, entries]) => `<section class="explorer__group"><h3 class="explorer__group-name">${name}</h3>${entries.map(e => `<div class="explorer__place"><button type="button" data-stop="${e.stop}">${STOP_TITLES[e.stop]}</button>${(e.places ?? []).map(([pl, label]) => `<button type="button" class="explorer__sub" data-place="${e.stop}:${pl}">› ${label}</button>`).join('')}${e.doors || e.note ? `<small>${e.doors ?? e.note}</small>` : ''}</div>`).join('')}</section>`).join('')}</nav>
+      <nav class="explorer__places" aria-label="Places" hidden>${PLACE_MAP.map(([name, entries]) => `<section class="explorer__group"><h3 class="explorer__group-name">${name}</h3>${entries.map(e => `<div class="explorer__place"><button type="button" data-stop="${e.stop}">${STOP_TITLES[e.stop]}</button>${(e.places ?? []).map(([pl, label]) => `<button type="button" class="explorer__sub" data-place="${e.stop}:${pl}">› ${label}</button>`).join('')}${e.doors || e.note ? `<small>${e.doors ?? e.note}</small>` : ''}</div>`).join('')}</section>`).join('')}<section class="explorer__group explorer__pages"><h3 class="explorer__group-name">THE PAGES</h3>${PAGE_GROUPS.map(([g, pages]) => `<h4>${g}</h4><div class="explorer__page-row">${pages.map(([href, label]) => `<a href="./${href}">${label}</a>`).join('')}</div>`).join('')}</section></nav>
       <div class="explorer__layers" role="group" aria-label="Layers">${[4, 8, 11].map(d => `<button type="button" data-dim="${d}">${d}D</button>`).join('')}</div>
       <label class="explorer__phi">Φ THE FIELD <input type="range" min="0" max="1" step="0.01" aria-label="Limbic field Phi" /><output></output></label>
       <button type="button" data-act="poke">POKE</button>
@@ -3612,7 +3613,8 @@ export function createExplorer(hooks = {}) {
     // the places map: PLACES ▾ (or P) opens it; any choice in it closes it
     const placesToggle = bar.querySelector('.explorer__places-toggle');
     const places = bar.querySelector('.explorer__places');
-    const showPlaces = on => { places.hidden = !on; placesToggle.classList.toggle('active', on); placesToggle.setAttribute('aria-expanded', String(on)); };
+    // an open menu is above every floating panel (the elevator, the scribe, MOTHER): body.places-open lifts the explorer
+    const showPlaces = on => { places.hidden = !on; placesToggle.classList.toggle('active', on); placesToggle.setAttribute('aria-expanded', String(on)); document.body.classList.toggle('places-open', on); };
     placesToggle.addEventListener('click', event => { event.stopPropagation(); showPlaces(places.hidden); });
     places.addEventListener('click', event => { if (event.target.closest('button')) showPlaces(false); });
     addEventListener('keydown', event => {

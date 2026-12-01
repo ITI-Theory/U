@@ -145,6 +145,14 @@ try {
   await page.waitForTimeout(2500);
   ok(await param('pf') === '2', `the palace's UP rewrites the address (pf=${await param('pf')})`);
   ok((await where()).includes('FLOOR 2 ·'), 'and WHEREAMI follows it to floor 2');
+  // 9. PLACES ▾ lists the separate pages too, above every panel (the author, 1 Dec: "i just cant find that at all")
+  await goto('level=human-vertebrate&lens=on&dim=4&voyage=human');
+  await page.waitForTimeout(3000);
+  await page.locator('.explorer__places-toggle').first().click();
+  await page.waitForTimeout(400);
+  const vessel = page.locator('.explorer__pages a', { hasText: 'THE VESSEL' });
+  ok(await page.locator('.explorer__pages a').count() >= 20 && await vessel.count() === 1, 'PLACES ▾ lists the pages, THE VESSEL among them');
+  ok(await vessel.evaluate(a => { const r = a.getBoundingClientRect(); return document.elementFromPoint(r.x + 4, r.y + 4) === a; }), 'the open menu is above the floating panels');
   ok(errors.length === 0, `no page errors${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`);
 } catch (e) {
   ok(false, `the check ran to the end (${e.message.split('\n')[0]})`);
