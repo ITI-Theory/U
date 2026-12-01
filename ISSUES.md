@@ -10525,9 +10525,9 @@ What was found (30 Nov 20:07, Copilot, on itself):
 - [ ] (brainstorm) Meta-Sherlock's gap for it: a procedure the chats used more than once with no doc on the start
       path (as G1-G9 do for threads); and a long session's own drift: rules on disk newer than the session.
 
-## ISS-148: The worlds: from Glarus out into made-up bodies, described as SpaceEngine describes them — OPEN
+## ISS-148: The worlds: from Glarus out into made-up bodies, described as SpaceEngine describes them — CLOSED
 {{Tags area.app, area.art}}
-{{Fields date.created=2026-12-01, date.start=2026-12-01, date.end=, epic=}}
+{{Fields date.created=2026-12-01, date.start=2026-12-01, date.end=2026-12-01, epic=}}
 
 **Author, 1 Dec 00:17:** "no telescope ... parked - but only the physical part ... the moon fly pass with our HUD over
 the top. BUT ... not the real moon, otherwise we start the slide into reality ... hi-res moon LIKE flyby ... How does
@@ -10607,7 +10607,16 @@ nebulae: 20261027_221653):
       teal, dust; the remnant's ~1,900 km/s, the planetary's ~7,000 years). GALAXIES (18): E3, S0, Sb, SBc, Irr as
       star fields (bulge, disc, arms of young stars and pink knots, dust lanes, the bar) and a quasar with jets.
       `check:deep` (27: every object drawn without errors, and its numbers); the worlds' nav on every page.
-- [ ] Phase 4 (ISS-112): write a SpaceEngine catalogue (.sc) from registry/worlds.yaml for the author's own copy.
+- [x] Phase 4 (ISS-112): write a SpaceEngine catalogue (.sc) from registry/worlds.yaml for the author's own copy.
+      (1 Dec 06:xx, Copilot) `npm run spaceengine` (scripts/se-catalog.py), in the format of SpaceEngine's manual
+      (creating-a-star, creating-a-planet, read today): bld/spaceengine/addons/catalogs/stars/TTheoryWorlds.sc (T-0 with
+      NoPlanets, the B star, the red dwarf, the giant, the white dwarf, the pulsar as Class "Q", the black hole as
+      Class "X", made-up places in the sky; the binary as a StarBarycenter) and planets/TTheoryWorlds.sc (the binary's two
+      stars on their orbits round the barycentre; T-2 and T-3 as Planet with their Surface, Clouds, Atmosphere and Rings,
+      T-4 as Asteroid, T-5 as Comet, T-1 as Moon of T-2; Mass in Earth masses, Radius km, Orbit in AU and years). Copy
+      addons/ over SpaceEngine's and restart; F3 and a name. Not exported: the clusters, nebulae and galaxies (their
+      manual pages were not found: not written from a guess). Two guesses named in the script: the giant's band colours
+      (colorLayer0-7) and the rings' radii in km. The author to try it in his copy.
 - [x] The sky over Glarus: light and air (the author: "links to air pollution sites/maps? or better, we generate?").
       Links first (a light-pollution map, the Copernicus air-quality service); generating it ourselves needs the
       night-lights data (open, with its credit). The author's call.

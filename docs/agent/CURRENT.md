@@ -68,6 +68,10 @@ the other working documents are listed in [docs/agent/README.md](README.md).
 - **1 Dec, 05:00 to 05:40: THE DEEP SKY (ISS-148 phase 3).** deep.html: eighteen made-up objects on floors 14-18,
   stars by class to a ray-traced black hole, clusters cut at their turn-offs, ray-marched nebulae, galaxies by Hubble
   type and a quasar (`check:deep`, 27 checks).
+- **1 Dec, 05:50 to 06:30: ISS-148 done.** THE SKY OVER GLARUS, generated (sky.html: the real horizon from the DEM,
+  the towns' glow by Walker's law, the air's haze, made-up stars to the naked-eye limit; `check:sky`); the heavy
+  shaders adapt their resolution (seen on the author's Iris Xe at 4K; his NVIDIA T550 unused by VS Code: a Windows
+  setting, his); the SpaceEngine catalogue (`npm run spaceengine`, bld/spaceengine/addons/).
 
 - **The vessel (ISS-145, the author's design, 30 Nov).** The Soma Machine as a round sub drawn in lines (ship.html,
   VESSEL in the Engine Room): WIRE (density, a pencil sketch), FIELD (the hull breathes, shocks down the wires, POKE
