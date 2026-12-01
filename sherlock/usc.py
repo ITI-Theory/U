@@ -1093,6 +1093,9 @@ def main() -> int:
         return issue_views.main(sys.argv[2:])
     if len(sys.argv) >= 2 and sys.argv[1] == "how":
         return how()
+    if len(sys.argv) >= 2 and sys.argv[1] == "start":
+        import start
+        return start.main(sys.argv[2:])
     if len(sys.argv) >= 2 and sys.argv[1] == "app":
         return app_state()
     if len(sys.argv) >= 2 and sys.argv[1] == "cite":

@@ -10487,9 +10487,9 @@ Nothing diagnoses anything; a person's own map is kept in their browser only.
       the auditory cortex both sides. 33 places in all, every one reachable (check:voyage). Left: the drawn
       homunculus (the author's call); the body map does not yet offer these (only THE BRAIN'S MAP and WHERE IT IS FELT).
 
-## ISS-147: What the AI knows at the start: USC in the AI's start, the "how" as well as the "where" — OPEN
+## ISS-147: What the AI knows at the start: USC in the AI's start, the "how" as well as the "where" — CLOSED
 {{Tags area.ops, area.sherlock}}
-{{Fields date.created=2026-11-30, date.start=2026-11-30, date.end=, epic=ISS-132-big-bang}}
+{{Fields date.created=2026-11-30, date.start=2026-11-30, date.end=2026-12-01, epic=ISS-132-big-bang}}
 
 **Author, 30 Nov 20:02:** "earlier, at start, you had to find out how i do imports. my reaction was ... you should
 know that ... something wrong ... maybe its not in the start up files for AI ... maybe your context window has lost it
@@ -10514,16 +10514,30 @@ What was found (30 Nov 20:07, Copilot, on itself):
    HAL-UAT-MUSIC/sources.yaml had recorded and solved it on 16 Oct. The facts were on disk, one folder away from the
    ones read. Every folder's own notes are the first thing to read about it; the start could say which exist.
 
-- [ ] USC in `HAL copilot start` (the author's "add usc to AI start"): a section from `usc.py`: the gaps line, triage's
+- [x] USC in `HAL copilot start` (the author's "add usc to AI start"): a section from `usc.py`: the gaps line, triage's
       counts, the ledger, the author view's top items; one screen.
-- [ ] The procedures as an index the start prints: import a chat, freeze an affidavit, route a thread, run the
+      (1 Dec 05:3x, Copilot) `python sherlock/usc.py start` (sherlock/start.py), called by T.Dot's HAL0 in `HAL copilot
+      start`: USC (the gaps from bld/sherlock/gaps.json with its age, triage's errors and warnings, the model's claims
+      and ledgers from public/model/usc.json with its age, the author view's first open boxes by group).
+- [x] The procedures as an index the start prints: import a chat, freeze an affidavit, route a thread, run the
       ledger, the build order, each a line and a pointer to its doc; `usc.py how` (UscHow.lean proves the build's
       order against the Makefile) to check that each one's commands exist.
-- [ ] The chat's end in the start: the author's last prompts and the last full answer, not the last 60 lines.
-- [ ] The rule after a compaction: run `HAL copilot start` again (one command), and re-read
+      (1 Dec 05:3x, Copilot) registry/procedures.yaml (19: start, save, takeout, ingest, threads, triage, gaps, views,
+      freeze, ledger, lean, fishing, verification, usm-data, app, hal, build, release, worlds), printed by the start, each
+      command checked to exist (a make target in its Makefile, a script, an npm script, a HAL command); a gone one is
+      reported as GONE. All 19 present.
+- [x] The chat's end in the start: the author's last prompts and the last full answer, not the last 60 lines.
+      (1 Dec 05:3x, Copilot) The last four prompts, then the last substantial reply (six lines or more; the longest note
+      when the author spoke mid-turn), then the count of notes since the last prompt; the raw tail only without U.
+- [x] The rule after a compaction: run `HAL copilot start` again (one command), and re-read
       .github/copilot-instructions.md itself, so a long session picks up rules added since it began.
-- [ ] (brainstorm) Meta-Sherlock's gap for it: a procedure the chats used more than once with no doc on the start
+      (1 Dec 05:3x, Copilot) In U's .github/copilot-instructions.md, and printed at the start's end.
+- [x] (brainstorm) Meta-Sherlock's gap for it: a procedure the chats used more than once with no doc on the start
       path (as G1-G9 do for threads); and a long session's own drift: rules on disk newer than the session.
+      (1 Dec 05:3x, Copilot) The drift built: DRIFT lists the rule files (T's and U's instructions, the READMEs of T, U
+      and Me) changed since the session's first event. Found at once in this session (begun 27 Nov): U's instructions
+      (27 Nov 15:59), U's README (29 Nov) and Me's README (30 Nov), re-read. The procedures' gap is the registry's GONE
+      line; a procedure the chats used with no entry is left to the author's eye (not mechanised).
 
 ## ISS-148: The worlds: from Glarus out into made-up bodies, described as SpaceEngine describes them — CLOSED
 {{Tags area.app, area.art}}

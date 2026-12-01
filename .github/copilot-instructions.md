@@ -10,9 +10,10 @@ alike: read its "Working on this repo" section and follow it (start order,
 - **Start of session:** run `HAL copilot start` yourself (no pasting needed).
   If `HAL` is not found, run `T.Dot/bin/HAL copilot start` (Git Bash) and tell
   the author the device is not set up yet (T's README, "Working in these repos").
-- **After your context is summarised or compacted,** re-read CURRENT.md and the
-  end of the active chat file before answering; do not trust the summary over
-  the files.
+- **After your context is summarised or compacted,** run `HAL copilot start` again
+  (it prints the chat's real end and the rule files changed since this session
+  began) and re-read this file itself, before answering; do not trust the
+  summary over the files.
 - **Facts are pointed to, never copied.** Papers, DOIs and status:
   `Dist/PAPERS.yaml`. Current work: `docs/agent/CURRENT.md`. Open items:
   `ISSUES.md`. Commands: `make help`, `HAL help`. Use the full form of every

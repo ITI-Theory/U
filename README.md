@@ -62,7 +62,10 @@ and the app; `HAL` (no hyphen) only in command, file and code names, and
 "HAL 9000" only for the film's computer.
 
 **AI sessions.** Begin with `HAL copilot start`, which reads this README,
-CURRENT.md and the end of the active chat. If `HAL` is not found, the device is
+CURRENT.md, the end of the active chat (the author's last prompts and the last
+full answer), USC's state, the procedures (`registry/procedures.yaml`) and the
+rule files changed since the session began (`python sherlock/usc.py start`).
+If `HAL` is not found, the device is
 not set up yet: see T's README, "Working in these repos". Save often
 (`HAL copilot save`); end with `HAL copilot wrapup`, which exports the chat to
 `Me/chats/Inbox/` and rewrites CURRENT.md. A chat VS Code can no longer reload

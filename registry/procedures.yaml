@@ -1,0 +1,25 @@
+# The procedures (ISS-147): what a session does more than once, each with the command that does it and the doc that
+# says how. `python sherlock/usc.py start` prints them at the start of a session (HAL copilot start) and checks that
+# every command still exists (a make target in its Makefile, a script on disk, an npm script, a HAL command); a
+# procedure whose command has gone is reported, not hidden. Paths: U-relative; ../ reaches the sibling repos.
+schema: 1
+procedures:
+  - { id: start, what: "start a session (front doors, where we are, the chat's end, USC, git)", run: ["HAL copilot start"], doc: README.md }
+  - { id: save, what: "save this chat to Me/chats/Inbox (at milestones, before long work)", run: ["HAL copilot save"], doc: ../../Me/README.md }
+  - { id: takeout, what: "import a Google Takeout (Gemini, AI Mode, NotebookLM)", run: ["make -C ../../Me/chats takeout"], doc: ../../Me/README.md }
+  - { id: ingest, what: "import a browser chat", run: ["make -C ../../Me/chats ingest"], doc: ../../Me/README.md }
+  - { id: threads, what: "read a chat as threads (its affidavit), each checked against what is built, then routed", run: ["make -C ../../Me/chats check"], doc: ../../Me/README.md }
+  - { id: triage, what: "triage the chats' threads (0 errors)", run: ["python sherlock/chats.py triage"], doc: ../../Me/README.md }
+  - { id: gaps, what: "meta-Sherlock's gaps G1-G9 (all 0)", run: ["python sherlock/usc.py gaps"], doc: sherlock/gaps.py }
+  - { id: views, what: "the issues by view (the author's desk first)", run: ["python sherlock/usc.py view", "HAL remind"], doc: docs/agent/views/author.md }
+  - { id: freeze, what: "freeze a document's claims (an affidavit in registry/affidavits) and check them", run: ["python sherlock/registry.py check", "make -C sherlock check"], doc: sherlock/registry.py }
+  - { id: ledger, what: "the documents' ledgers against the Lean model", run: ["make -C sherlock ledger"], doc: sherlock/Makefile }
+  - { id: lean, what: "the Lean model (one module, all of it, the census; at most two Lean processes)", run: ["lake build TTheory", "lake env lean TTheory/Census.lean", "make lean-seq"], doc: docs/BUILD.md }
+  - { id: fishing, what: "Sherlock's fishing: the ledger, the bait, the catches as rows", run: ["make -C sherlock fishing", "make -C sherlock bait-floors"], doc: sherlock/Fishing.lean }
+  - { id: verification, what: "the verification report from the model's export", run: ["make -C sherlock verification"], doc: docs/VERIFICATION.md }
+  - { id: usm-data, what: "the app's data from the model (and the books' layers)", run: ["make -C sherlock usm-data", "make -C sherlock book-floors"], doc: sherlock/Makefile }
+  - { id: app, what: "the Soma Machine: generate, check a page, build", run: ["npm run generate", "npm run build", "npm run check:sky"], doc: apps/instrument/visuals/soma-field-operator/README.md }
+  - { id: hal, what: "ask H-AL (the chats) or MOTHER; a question file, answers to Me", run: ["HAL hal", "HAL mother", "python uat/scripts/hal_uat.py"], doc: uat/scripts/hal_uat.py }
+  - { id: build, what: "the build order and every target", run: ["make help"], doc: docs/BUILD.md }
+  - { id: release, what: "the release's checks", run: ["bin/release-check"], doc: docs/BUILD.md }
+  - { id: worlds, what: "the worlds as a SpaceEngine catalogue", run: ["npm run spaceengine"], doc: apps/instrument/visuals/soma-field-operator/scripts/se-catalog.py }
