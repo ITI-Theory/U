@@ -2662,6 +2662,10 @@ Steps:
       time τ, and the carrier field retyping as the car moves; more STEP OUT
       floors as stops appear (dyad, swarm, geological memory, cosmic web);
       other buildings next door for other paths (the 7 Oct chat).
+      (1 Dec 06:0x, Copilot: N(σ) done. The HUD shows it beside ℓ on every floor, from TTheory/Reading.lean's
+      `floorRank` (0 scalar, 1 vector, 2 tensor, — the body's internal state) with the floor's own form, e.g. at the
+      stellar floor "N(σ) 0 SCALAR · OSCILLATING" (settings-check). The stops have grown as places (DYAD, THE WORLDS,
+      the voyage) in the places bar. Left: other buildings next door for other paths, a design for the author.)
 - [x] DYAD stop (10 Oct): two people, two rhythms (Kuramoto, as the dyad level),
       coupling across the contact boundary; Φ widens the gap (drift, rupture),
       RESOURCE strengthens the coupling (attuned even when hot), POKE is a

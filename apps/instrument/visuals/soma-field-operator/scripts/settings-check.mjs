@@ -263,6 +263,7 @@ const bar = await page.evaluate(() => { const el = document.querySelector('.eye-
 if (process.env.BAR_SHOT) await page.screenshot({ path: process.env.BAR_SHOT });
 ok(/eye-hud--bar/.test(bar.cls) && bar.x <= 1 && bar.w >= 1590 && bar.bottom <= 1 && bar.h < 60, `HUD BAR: along the bottom, one line (${Math.round(bar.w)}×${Math.round(bar.h)})`);
 ok(/LEVEL/.test(bar.text) && /HDG/.test(bar.text), 'HUD BAR: the scale and the flight instruments together');
+ok(/N\(σ\)\s*0\s*SCALAR · OSCILLATING/.test(bar.text), `HUD: the field's rank N(σ) beside ℓ, with its form (the stellar floor: ${(bar.text.match(/N\(σ\)[^A-Z]*[A-Z]+ · [A-Z]+/) || ['none'])[0]})`);
 ok(bar.look === 'reticle', `APERTURE: the reticle reaches the eye (${bar.look})`);
 await page.evaluate(() => { location.hash = 'level=stellar&dim=4&hud=scale&aperture=round'; });
 await page.waitForTimeout(800);

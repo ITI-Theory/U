@@ -153,8 +153,11 @@ export function createEye({ camera, getState, level, badge, feel = () => 'calm' 
       : 'CO-MOVING: YOUR SIZE IS THIS SCALE';
     const moving = Math.abs(s.scale - s.visualScale) > 0.02;
     const sigma = moving ? `${s.visualScale.toFixed(2)} → ${s.scale}` : String(s.scale);
+    const N = { scalar: 0, vector: 1, tensor: 2 }[l.rank];
+    // the field's tensor rank N(σ) beside ℓ (H-AL, ISS-052), with the floor's own form (TTheory/Reading.lean)
+    const fieldRow = l.rank ? row('N(σ)', `${N ?? '—'} <small>${String(l.rank).toUpperCase()}${l.form ? ` · ${String(l.form).toUpperCase()}` : ''}</small>`) : '';
     const scaleText = row('LEVEL', `${l.label} <small>${badge(l)}</small>`) + row('σ', sigma)
-      + row('ℓ', l.length_scale ?? 'UNSET') + row('NOW', `${sayTime(l.response_time)} <small>${l.response_time ?? ''}</small>`)
+      + row('ℓ', l.length_scale ?? 'UNSET') + fieldRow + row('NOW', `${sayTime(l.response_time)} <small>${l.response_time ?? ''}</small>`)
       + row('EYE', mode);
     euler.setFromQuaternion(camera.quaternion, 'YXZ');
     const deg = r => Math.round(THREE.MathUtils.radToDeg(r));
