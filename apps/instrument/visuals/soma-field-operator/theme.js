@@ -1,10 +1,12 @@
 // theme.js: THE LOOK (ISS-150). One layer over every page and the main app: the INSTRUMENT's colours, surfaces and
 // button, so the pages stop being four styles. The scenes themselves (the canvases: the domes, the caverns, the worlds)
 // are not touched: they are the IMMERSIVE UI.
-//   look      native (each page as it was), cyan (the main app's own look, everywhere), violet (dark neon violet with
-//             polished silver surfaces; the author, 1 Dec: "working everywhere")
-//   sections  each section its accent (BODY cyan, MIND violet, WORLDS green, MACHINE gold) or one accent everywhere;
-//             on by default (the author: "per section being better")
+//   look      native (each page as it was), violet (dark neon violet with polished silver surfaces; the author, 1 Dec:
+//             "working everywhere"), cyan (the main app's look everywhere; only by the address, for comparing)
+//   sections  each section its accent (BODY cyan, MIND violet, WORLDS green, MACHINE gold) or one accent everywhere
+// Two switches (the author, 1 Dec: "a simple setting, NATIVE on/off ... off is violet and silver, accent per section
+// (but that is also another simple switch)"): NATIVE and ACCENT PER SECTION, in SETTINGS › RICE and in every page's
+// PAGES ▾. The default: NATIVE off, accents per section on (the author's own pick, ISS-150).
 // Kept in localStorage (soma-look), the same on every page; ?look=violet&sections=0 overrides it for one visit (the
 // side-by-side pictures). The section comes from pages.js for a page, from the stop in the main app.
 import { GROUPS } from './pages.js';
@@ -21,7 +23,7 @@ export function readLook() {
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { /* private mode */ }
   const q = new URLSearchParams(location.search);
-  const look = LOOKS.includes(q.get('look')) ? q.get('look') : LOOKS.includes(saved.look) ? saved.look : 'native';
+  const look = LOOKS.includes(q.get('look')) ? q.get('look') : LOOKS.includes(saved.look) ? saved.look : 'violet';
   const sections = q.has('sections') ? q.get('sections') !== '0' : saved.sections !== false;
   return { look, sections };
 }
@@ -96,6 +98,20 @@ if (!document.getElementById('soma-look-css')) {
   document.head.append(s);
 }
 apply();
+// the two switches, wherever they are on the page (SETTINGS › RICE in the main app, PAGES ▾ on a page)
+export function bindSwitches(root = document) {
+  const native = root.querySelector('[data-look-switch="native"]'), sections = root.querySelector('[data-look-switch="sections"]');
+  if (native?.dataset.bound || sections?.dataset.bound) return;
+  if (native) native.dataset.bound = '1';
+  if (sections) sections.dataset.bound = '1';
+  const show = () => { const l = readLook(); if (native) native.checked = l.look === 'native'; if (sections) { sections.checked = l.sections; sections.disabled = l.look === 'native'; } };
+  native?.addEventListener('change', () => saveLook({ look: native.checked ? 'native' : 'violet' }));
+  sections?.addEventListener('change', () => saveLook({ sections: sections.checked }));
+  addEventListener('soma-look', show);
+  addEventListener('storage', show);
+  show();
+}
+addEventListener('DOMContentLoaded', () => bindSwitches());
 addEventListener('hashchange', apply);
 addEventListener('DOMContentLoaded', apply);
 addEventListener('load', apply);

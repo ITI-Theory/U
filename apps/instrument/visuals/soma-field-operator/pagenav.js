@@ -4,7 +4,7 @@
 // says <meta name="pagenav" content="bottom">. Hidden in a frame, with ?ui=clean, and while the page is in its own
 // clean or projecting mode (body.clean, body.show-mode).
 import { GROUPS } from './pages.js';
-import './theme.js';
+import { bindSwitches } from './theme.js';
 
 const here = location.pathname.split('/').pop() || 'index.html';
 const world = new URLSearchParams(location.search).get('world');
@@ -27,6 +27,9 @@ if (window.top === window && new URLSearchParams(location.search).get('ui') !== 
     .pagenav__menu h6 { margin: 0 0 2px; font: 700 10px 'Space Mono', monospace; color: #9fb4ff; letter-spacing: .08em; }
     .pagenav__menu a { display: block; padding: 1px 0; }
     .pagenav__menu a.here { color: #ffd166; }
+    .pagenav__look { grid-column: 1 / -1; display: flex; gap: 14px; align-items: center; border-top: 1px solid rgba(94,231,255,.2); padding-top: 6px; }
+    .pagenav__look h6 { margin: 0; }
+    .pagenav__look label { display: flex; gap: 4px; align-items: center; cursor: pointer; }
     body.clean .pagenav, body.show-mode .pagenav, body.ui-clean .pagenav { display: none; }`;
   document.head.append(style);
   const nav = document.createElement('nav');
@@ -35,7 +38,10 @@ if (window.top === window && new URLSearchParams(location.search).get('ui') !== 
   nav.innerHTML = `<a href="./index.html">◂ THE SOMA MACHINE</a><span>${found ? `${esc(found.g)} › <b>${esc(found.label)}</b>` : `<b>${esc(document.title.split('·')[0].trim())}</b>`}</span>
     <button type="button" class="ui-own" aria-expanded="false">PAGES ▾</button>
     <div class="pagenav__menu">${GROUPS.map(([g, pages]) => `<div><h6>${esc(g)}</h6>${pages.map(([href, label]) =>
-      `<a href="./${href}"${found?.href === href ? ' class="here"' : ''}>${esc(label)}</a>`).join('')}</div>`).join('')}</div>`;
+      `<a href="./${href}"${found?.href === href ? ' class="here"' : ''}>${esc(label)}</a>`).join('')}</div>`).join('')}
+      <div class="pagenav__look"><h6>THE LOOK</h6><label><input type="checkbox" data-look-switch="native" /> NATIVE</label>
+        <label><input type="checkbox" data-look-switch="sections" /> ACCENT PER SECTION</label></div></div>`;
+  bindSwitches(nav);
   const button = nav.querySelector('button');
   button.addEventListener('click', e => { e.stopPropagation(); const open = nav.classList.toggle('open'); button.setAttribute('aria-expanded', String(open)); });
   addEventListener('click', e => { if (!nav.contains(e.target)) { nav.classList.remove('open'); button.setAttribute('aria-expanded', 'false'); } });

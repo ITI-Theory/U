@@ -10927,12 +10927,18 @@ Decided (the author's form, 1 Dec 20:4x):
 - [ ] TWO UIs. INSTRUMENT for every page and view: one top strip, one button, one side panel, one bottom bar.
       IMMERSIVE for the domes, the caverns, the cathedral, the flyby and the voyage: no chrome but a thin HUD; a move of
       the mouse or Esc brings the instrument back.
-- [ ] THE LOOK, side by side: "cant tell from this ... i need a side by side". The same views in each candidate look,
+- [x] THE LOOK, side by side: "cant tell from this ... i need a side by side". The same views in each candidate look,
       next to each other, before choosing.
-- [ ] COLOURS in SETTINGS: "dark neon violet with polished silver surfaces working everywhere ... per section being
+      (1 Dec 21:0x, Copilot: theme.js, one layer over every page and the main app (the canvases untouched: they are
+      IMMERSIVE); the sheets bld/looks/SBS-app.png, SBS-vessel.png, SBS-terrain.png, SBS-board.png: NATIVE, CYAN,
+      VIOLET + SILVER per section, VIOLET + SILVER one accent. ?look= and &sections= in any address for one visit.)
+- [x] COLOURS in SETTINGS: "dark neon violet with polished silver surfaces working everywhere ... per section being
       better ... not full on profiles, in settings just a simple per section on/off for now ... with my opinion on the
-      set one". So: a base look of dark neon violet and polished silver; accents per section ON by default, a switch in
-      SETTINGS.
+      set one". Then, at the side by side: "a simple setting, NATIVE on/off: on is NATIVE, off is violet and silver,
+      accent per section (but that is also another simple switch)".
+      (1 Dec 21:1x, Copilot: two switches, NATIVE and ACCENT PER SECTION, in SETTINGS › RICE and in every page's
+      PAGES ▾; one setting for every page and window (localStorage, followed live). The default: NATIVE off, accents
+      per section on (BODY cyan, MIND violet, WORLDS green, MACHINE gold). UAT: the silver and the violet's strength.)
 - [ ] PANELS: a manager, as awesomeWM (the chats, CONVERSATIONS.md ~8210: tiling, Lua-placed windows, picom
       transparency, conky fading between workspaces). Its layouts: 1 TILE (the panels dock to the sides, the scene keeps
       the middle; menus and cards float on top), the default; 2 FLOAT (as now, never over the top bar or a menu);
