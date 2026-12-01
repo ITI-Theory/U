@@ -9753,6 +9753,23 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       ticks"), the pulsar its real relativity, and each hanger a care label (the author: "a real life costume would
       have a small label (size, material ... env friendly)"): SIZE, MATERIAL, CLOCK, 100% FIELD · RECYCLED, the
       evidence as the care line. Left: the author's read; the vessel's HUD at the pulsar.)
+- [x] (1 Dec 01:38, the author: "recall the sign that neither of us could decide on? in the end we said it could change
+      per level ... so is this best on the dependent type? so it's auto?") The sign by floor, read off each floor's own
+      equation (TTheory/Reading.lean, 3 claims kernel-verified, checked alone): `floorForm` (2 screened: nuclear,
+      cellular; 4 massless: atomic, orbital, the galactic disc and halo; 8 oscillating; 7 of another form),
+      `source_is_minus_delta` (whatever the form, the flux is -1: the 28 Nov rule holds by level), `massless_both`
+      (at k = 0 both readings are Newton's: on gravity's floors the sign does not arise). The generator classifies
+      every level's equation and stops on a disagreement with the Lean (a wrong sign caught in a test); the app's BY
+      LEVEL draws the floor's own form (the gravity question's halo: Newton and GR only, the reason on the plot;
+      settings-check). `Core.levelReading`'s sector guess is superseded: remove it at the next full build.
+- [ ] The three gaps the 22 Nov chat said Moriarty would flag first (recalled 27 Nov; the author, 1 Dec: "tensor
+      options ... at different scales ... are these ideas connected?"): scalar against tensor, linear against
+      nonlinear, the shared form against each domain's own laws. The floor table is their start: give each floor
+      its field's rank beside its form (scalar; vector: the electromagnetic field, a flock's velocity; tensor:
+      elasticity, gravitational waves), and the reduction as lemmas: in the Lorenz and harmonic gauges every
+      component of the electromagnetic and the linearised gravitational field obeys the scalar wave equation, so the
+      scalar Green's function serves component by component (sourced); the seven floors of another form, linearised
+      round their steady states, as the fishing's next bait.
 
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — OPEN
 {{Tags area.app, area.sherlock, area.theory}}

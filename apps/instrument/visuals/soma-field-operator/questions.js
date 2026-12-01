@@ -1,5 +1,6 @@
 
 import { createContourLayer } from './renderers/lib/contours.js';
+import { levels as formLevels } from './generated/app-data.js';
 
 const QUESTION_LABELS = {
   'kernel-verified': 'KERNEL-VERIFIED',
@@ -150,7 +151,8 @@ export function greenProfiles(x, kappa = 1) {
 
 // READING (ISS-142, the author: "neither of us can decide ... let's do 3, and hedge as well as an option"):
 // which reading of the field equation the gravity question draws. Core.programmeReading is undecided,
-// so both are drawn by default; BY LEVEL reads gravity's levels screened (Core.levelReading).
+// so both are drawn by default; BY LEVEL reads the floor's own form, read off its equation (TTheory/Reading.lean,
+// the generator's `form`): screened, oscillating, massless (k = 0: the sign does not arise, Newton exact) or other.
 export const READING_CHOICES = [
   { id: 'undecided', label: 'UNDECIDED (BOTH)' },
   { id: 'screened', label: 'SCREENED (∇² − k²)' },
@@ -158,8 +160,11 @@ export const READING_CHOICES = [
   { id: 'by-level', label: 'BY LEVEL' },
 ];
 let reading = 'undecided';
+const GRAVITY_FLOOR = 'galactic-halo'; // the gravity question's floor (registry/questions)
+const floorForm = id => formLevels.find(l => l.id === id)?.form ?? 'other';
+const byLevelCurves = form => ({ screened: ['screened'], oscillating: ['green'], massless: [] })[form] ?? ['green', 'screened'];
 const readingCurves = () => ({ undecided: ['green', 'screened'], screened: ['screened'], oscillating: ['green'],
-  'by-level': ['screened'] })[reading] ?? ['green', 'screened'];
+  'by-level': byLevelCurves(floorForm(GRAVITY_FLOOR)) })[reading] ?? ['green', 'screened'];
 /** Set the reading and redraw every gravity question's profile on the page. */
 export function setReading(id) {
   reading = READING_CHOICES.some(c => c.id === id) ? id : 'undecided';
@@ -210,7 +215,12 @@ function drawGreenProfiles(canvas) {
   if (shown.includes('green')) { ctx.fillStyle = '#ff3bce'; ctx.fillText('Green, −cos(kr)/r', px(1.75), py(greenProfiles(1.75).green) - 10); }
   if (shown.includes('screened')) { ctx.fillStyle = '#f6c75a'; ctx.fillText('screened, −e^(−kr)/r', px(1.45), py(greenProfiles(1.45).screened) + 22); }
   ctx.fillStyle = 'rgba(234,245,255,0.75)'; ctx.fillText('Newton −1/r', px(0.62), py(-1 / 0.62) + 20);
+  if (reading === 'by-level' && floorForm(GRAVITY_FLOOR) === 'massless') {
+    ctx.fillStyle = '#f6c75a'; ctx.font = '700 13px Space Mono, monospace';
+    ctx.fillText("BY LEVEL: this floor's equation is Poisson's (k = 0): the sign does not arise; Newton exact", pad.l + 8, H - pad.b - 24);
+  }
   canvas.dataset.reading = reading;
+  canvas.dataset.curves = shown.join(' ');
 }
 
 function createGravityScene(scene, THREE) {

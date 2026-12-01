@@ -24,7 +24,7 @@ def all : List Claim :=
     P7.claims ++ P8.claims ++ P9.claims ++ P10.claims ++ P11.claims ++ P12.claims ++ P13.claims ++
     P14.claims ++ P15.claims ++ P16.claims ++ P17.claims ++ P18.claims ++ P19.claims ++
     P20.claims ++ P21.claims ++ P22.claims ++ P23.claims ++ P24.claims ++ P25.claims ++
-    SH1.claims ++ P26.claims ++ ScaleTime.claims
+    SH1.claims ++ P26.claims ++ ScaleTime.claims ++ Reading.claims
 
 #status all
 

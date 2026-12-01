@@ -48,6 +48,13 @@ for (const r of ['screened', 'oscillating', 'by-level', 'undecided']) {
   await page.waitForTimeout(300);
   ok(await drawn() === r && await hashHas('reading') === (r === 'undecided' ? null : r), `READING ${r}: drawn, hash ${await hashHas('reading')}`);
 }
+// BY LEVEL is the floor's own form (TTheory/Reading.lean): the gravity question's halo obeys Poisson (k = 0), so
+// neither sign is drawn, only Newton and GR
+await choose('#reading-mode', 'by-level');
+await page.waitForTimeout(300);
+ok(await page.evaluate(() => document.querySelector('.gravity-question-green')?.dataset.curves) === '', 'READING by-level: the halo is massless (Poisson): no sign drawn, Newton exact');
+await choose('#reading-mode', 'undecided');
+await page.waitForTimeout(300);
 
 // DREAM
 const dream = () => page.evaluate(() => ({

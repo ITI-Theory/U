@@ -32,6 +32,7 @@ import TTheory.P25
 import TTheory.SH1
 import TTheory.P26
 import TTheory.ScaleTime
+import TTheory.Reading
 import TTheory.Labels
 import TTheory.Books.Common
 import TTheory.Books.Gateway

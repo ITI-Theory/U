@@ -1,0 +1,181 @@
+/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
+import TTheory.Core
+import TTheory.P11
+
+/-!
+# The master equation's sign, floor by floor
+
+The author, 1 Dec 2026: "recall the sign that neither of us could decide on? in the end we said it could change per
+level ... so is this best on the dependent type? so it's auto?". The programme's reading stays undecided
+(`Core.programmeReading`, 28 Nov); this module makes `byLevel` automatic: a floor's reading is not chosen but read off
+its own equation (the registry's, `registry/levels/<id>.yaml`), and the one rule kept for all, the source written `-δ`
+in 3D, holds whatever the floor's form.
+
+Four forms of a floor's equation:
+* **screened**, `(∇² - k²) G = -δ`: a decay (nuclear: Yukawa's `e^{-mr}/(4πr)`; cellular: the cable equation's `-λ⁻²`);
+* **massless**, `∇² G = -δ` (`k = 0`): Coulomb's or Newton's `1/(4πr)` (atomic, orbital, the galaxy's Poisson);
+* **oscillating**, `(∇² + k²) G = -δ` or a wave equation: a ringing (the brain's CEMI, helioseismology, the
+  ringdown, seismic waves, the cosmic sound waves, gravitational waves, the light cone);
+* **other**: the floor's equation is not of this form (an amplitude, a worldsheet log, Schrödinger's bound states,
+  Langevin, alignment, reaction-diffusion, convection).
+
+Two findings follow. On gravity's floors the equation is Poisson's (`k = 0`), where the two readings coincide:
+there the sign does not arise (`massless_both`), and Newton is exact. And floors of different forms are not similar
+in scale time (`ScaleTime.not_similar`): the sign decides which floors share a clock's picture. `Core.levelReading`'s
+sector guess (earth and cosmos screened, the rest oscillating) is superseded by `floorForm` (to remove at the next
+full build, as Core's dependents rebuild).
+-/
+
+namespace TTheory.Reading
+
+open TTheory Real Filter Topology
+
+/-- The form of a floor's equation. -/
+inductive Form where
+  | screened | massless | oscillating | other
+  deriving DecidableEq, Repr
+
+/-- Each floor's form, read off its own equation (the USF model universal-20-branch's 21 floors). -/
+def floorForm : String → Form
+  | "quantum-foam" => .other          -- G_P(x,x') = ⟨x|G|x'⟩, an amplitude
+  | "string-boundary" => .other       -- G = -(α'/2) log|s - s'|², a worldsheet
+  | "nuclear" => .screened            -- G_Y(r) = e^{-mr}/(4πr), Yukawa
+  | "atomic" => .massless             -- G_C(r) = 1/(4πr), Coulomb
+  | "molecular" => .other             -- Hψ = Eψ, bound states
+  | "cellular-synaptic" => .screened  -- (∂ₓ² - λ⁻²)V = I, the cable equation
+  | "whole-brain-cemi" => .oscillating -- (∇² + k²_CEMI) G = -δ
+  | "human-vertebrate" => .other      -- γ ė = -∇H(e) + √(2D) ξ + J, Langevin
+  | "animal-swarm" => .other          -- ∂ₜv + λ(v·∇)v = ..., alignment
+  | "society-city" => .other          -- ∂ₜu = D∇²u + f(u), reaction-diffusion
+  | "geological" => .oscillating      -- ρ ∂ₜₜu = C ∂∂u, elastic waves
+  | "planetary" => .other             -- ρ Dₜu = -∇P + η∇²u + ..., convection
+  | "orbital-system" => .massless     -- G(r) = -Gm/r, Newton
+  | "stellar" => .oscillating         -- (∇² + k₁₃²) G = -δ, helioseismology
+  | "compact-object" => .oscillating  -- G(t) ∝ e^{-t/τ} cos(ωt), the ringdown
+  | "galactic-disc" => .massless      -- ∇²Φ = 4πGρ, Poisson
+  | "galactic-halo" => .massless      -- ∇²Φ = 4πGρ_halo, Poisson
+  | "galaxy-cluster" => .oscillating  -- (∂η² + 2H∂η - c_s²∇²) G, the sound waves
+  | "cosmic-filaments" => .oscillating -- the same kernel, the web's
+  | "observable-universe" => .oscillating -- □h = -16πG T, gravitational waves
+  | "cosmic-web" => .oscillating      -- θ(t - t') δ((x - x')²)/(2π), the light cone
+  | _ => .other
+
+/-- The floors, in the model's order. -/
+def floors : List String :=
+  ["quantum-foam", "string-boundary", "nuclear", "atomic", "molecular", "cellular-synaptic", "whole-brain-cemi",
+   "human-vertebrate", "animal-swarm", "society-city", "geological", "planetary", "orbital-system", "stellar",
+   "compact-object", "galactic-disc", "galactic-halo", "galaxy-cluster", "cosmic-filaments", "observable-universe",
+   "cosmic-web"]
+
+/-- The reading a floor gives `Core.Reading`: its own where the sign arises; none where `k = 0` (both coincide) or
+    the equation is of another form. -/
+def floorReading (floor : String) : Option Core.Reading :=
+  match floorForm floor with
+  | .screened => some .screened
+  | .oscillating => some .oscillating
+  | .massless | .other => none
+
+/-- The screened response, `e^{-kr}/(4πr)`. -/
+noncomputable def screenedGreen (k r : ℝ) : ℝ := exp (-(k * r)) / (4 * π * r)
+
+/-- The massless response, `1/(4πr)`. -/
+noncomputable def masslessGreen (r : ℝ) : ℝ := 1 / (4 * π * r)
+
+/-- A floor's Green's function, by its form (the oscillating one is P11's). -/
+noncomputable def greenOf : Form → ℝ → ℝ → ℝ
+  | .screened => screenedGreen
+  | .massless => fun _ r => masslessGreen r
+  | .oscillating => P11.green
+  | .other => fun _ _ => 0
+
+theorem screened_deriv (k : ℝ) {r : ℝ} (hr : r ≠ 0) :
+    HasDerivAt (screenedGreen k) ((-(k * r) - 1) * exp (-(k * r)) / (4 * π * r ^ 2)) r := by
+  have h1 : HasDerivAt (fun r => exp (-(k * r))) (exp (-(k * r)) * -(k * 1)) r :=
+    (((hasDerivAt_id' r).const_mul k).neg).exp
+  have h2 : HasDerivAt (fun r => 4 * π * r) (4 * π * 1) r := (hasDerivAt_id' r).const_mul (4 * π)
+  have hne : 4 * π * r ≠ 0 := mul_ne_zero (by positivity) hr
+  refine (h1.div h2 hne).congr_deriv ?_
+  field_simp
+
+theorem screened_flux_limit (k : ℝ) :
+    Tendsto (fun r => 4 * π * r ^ 2 * deriv (screenedGreen k) r) (𝓝[>] 0) (𝓝 (-1)) := by
+  have hc : Continuous (fun r : ℝ => (-(k * r) - 1) * exp (-(k * r))) := by fun_prop
+  have h := (hc.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0))
+  simp only [mul_zero, neg_zero, zero_sub, exp_zero, mul_one] at h
+  refine h.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with r hr
+  have hr' : r ≠ 0 := ne_of_gt hr
+  rw [(screened_deriv k hr').deriv]
+  field_simp
+
+theorem massless_flux_limit :
+    Tendsto (fun r => 4 * π * r ^ 2 * deriv masslessGreen r) (𝓝[>] 0) (𝓝 (-1)) := by
+  refine tendsto_const_nhds.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with r hr
+  have hr' : r ≠ 0 := ne_of_gt hr
+  have h2 : HasDerivAt (fun r => 4 * π * r) (4 * π * 1) r := (hasDerivAt_id' r).const_mul (4 * π)
+  have hne : 4 * π * r ≠ 0 := mul_ne_zero (by positivity) hr'
+  have hd : HasDerivAt masslessGreen (-(4 * π * 1) / (4 * π * r) ^ 2) r :=
+    (h2.inv hne).congr_of_eventuallyEq (Filter.Eventually.of_forall fun x => by simp [masslessGreen])
+  rw [hd.deriv]
+  field_simp
+
+/-- The one rule kept for all (28 Nov): whatever a floor's form, where its equation is of the field's form the flux
+    out of a small sphere tends to `-1`, so its source is `-δ`. -/
+theorem source_is_minus_delta (f : Form) (hf : f ≠ .other) (k : ℝ) :
+    Tendsto (fun r => 4 * π * r ^ 2 * deriv (greenOf f k) r) (𝓝[>] 0) (𝓝 (-1)) := by
+  cases f with
+  | screened => exact screened_flux_limit k
+  | massless => exact massless_flux_limit
+  | oscillating => exact P11.flux_limit k
+  | other => exact absurd rfl hf
+
+/-- Where `k = 0` the two readings coincide, and both are the massless one: on gravity's floors the sign does not
+    arise. -/
+theorem massless_both (r : ℝ) :
+    greenOf .screened 0 r = greenOf .oscillating 0 r ∧ greenOf .screened 0 r = greenOf .massless 0 r := by
+  simp [greenOf, screenedGreen, P11.green, masslessGreen]
+
+/-- The census of the forms: 2 screened, 4 massless, 8 oscillating, 7 of another form. -/
+theorem census :
+    (floors.filter (floorForm · = .screened)).length = 2 ∧ (floors.filter (floorForm · = .massless)).length = 4 ∧
+      (floors.filter (floorForm · = .oscillating)).length = 8 ∧ (floors.filter (floorForm · = .other)).length = 7 ∧
+      floors.length = 21 := by decide
+
+def cSource : Claim where
+  id := "Reading.source"
+  text := "Whatever a floor's form (screened, massless or oscillating), its Green's function's flux out of a small \
+    sphere tends to -1: the source is -δ on every floor (the rule of 28 Nov, by level)."
+  statement := ∀ (f : Form) (k : ℝ), f ≠ .other →
+    Tendsto (fun r => 4 * π * r ^ 2 * deriv (greenOf f k) r) (𝓝[>] 0) (𝓝 (-1))
+
+instance : Witness cSource := .of fun f k hf => source_is_minus_delta f hf k
+
+def cMassless : Claim where
+  id := "Reading.massless-both"
+  text := "At k = 0 the screened and the oscillating readings coincide with Newton's and Coulomb's 1/(4πr): on the \
+    floors whose equation is Poisson's (atomic, orbital, the galaxy) the sign does not arise."
+  statement := ∀ r : ℝ, greenOf .screened 0 r = greenOf .oscillating 0 r ∧ greenOf .screened 0 r = greenOf .massless 0 r
+
+instance : Witness cMassless := .of massless_both
+
+def cCensus : Claim where
+  id := "Reading.census"
+  text := "Read off their own equations, the 21 floors are 2 screened (nuclear, cellular), 4 massless (atomic, \
+    orbital, the galactic disc and halo), 8 oscillating and 7 of another form."
+  statement := (floors.filter (floorForm · = .screened)).length = 2 ∧ (floors.filter (floorForm · = .massless)).length = 4 ∧
+    (floors.filter (floorForm · = .oscillating)).length = 8 ∧ (floors.filter (floorForm · = .other)).length = 7 ∧
+    floors.length = 21
+
+instance : Witness cCensus := .of census
+
+/-- The sign by level's claims. -/
+def claims : List Claim := [cSource, cMassless, cCensus]
+
+#status claims
+
+end TTheory.Reading
