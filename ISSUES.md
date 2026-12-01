@@ -9852,10 +9852,17 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       the interval the flux along spacetime is ℤ₂-odd, set by the walls). Its claim that G₂ forces many 4-cycles was
       checked and is off the point: Freund-Rubin needs X₇ positively curved (weak G₂, S⁷), compact G₂ is Ricci-flat. Open,
       in the row: the de Sitter sign (Freund-Rubin is AdS; Maldacena-Nuñez), the share as energy, what fixes n, X₇'s shape.
-- [ ] AUTHOR (from the repair, 1 Dec): X₇'s shape. The sources give three: Lean's flat ℝ³ × ℝ × ℝ³ (MTheoryIsomorphism,
+- [x] AUTHOR (from the repair, 1 Dec): X₇'s shape. The sources give three: Lean's flat ℝ³ × ℝ × ℝ³ (MTheoryIsomorphism,
       August; not compact, so no flux at all), CY₃ × S¹/ℤ₂ (the omnibus: heterotic M-theory, Witten 1996), compact G₂
       (P11, open). The flux reading of Λ needs X₇ compact and positively curved (weak G₂, as S⁷) or the interval's walls
       to set it; compact G₂ (Ricci-flat) needs Λ from elsewhere. Which does T-Theory take? COID-C3-2's open rows follow.
+      (1 Dec 03:5x, the author: CY₃ × interval, Copilot's recommendation) TTheory/CompactSpace.lean (4 kernel-verified, 3
+      open; in TTheory.lean and the census): 11 = 4 + 6 + 1, L₁ the interval; Betti numbers and χ = 2(h¹¹ - h²¹), the
+      mirror; the flux integers h¹¹ (one on the quintic, six on Tian-Yau's; IIB's landscape 408 and 40); the standard
+      embedding's generations |h¹¹ - h²¹| (100 and 3); the flux odd across the walls, its stress not, so the 7/11
+      survives. Open: which threefold (three generations need |χ| = 6), the walls setting the flux and Λ's sign, P₃ and
+      C₃ as SYZ's base and fibre. COID-C3-2 now rests on the choice (assumed) and cites the counts. The papers carry it
+      at their next versions (P11 3.3, P21).
 - [x] (from H-AL, 1 Dec) The cheatsheet still writes both forms with one k on one page (booklet_body.md 31, 34; the
       published PDF too): at the booklet's next revision, label each form with its floors from TTheory/Reading.lean
       (the edition setting of 28 Nov becomes the floor's own reading).

@@ -51,6 +51,12 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   vacuum energy; open), COID-F-1 (fermions as sources: not supersymmetric). H-AL read all of it in a fresh notebook
   (HAL-THEORY, the author's choice): it supports scale time, the dimensions-only isomorphism, the linearised floors and
   the browser's type; weakest is the 3-form row; its one dispute (P21's k as a mass) checked and not upheld (ISS-141).
+- **1 Dec, 03:10 to 04:00: the 3-form repaired.** COID-C3-2: P21's condensate and the 3-form's flux are one constant
+  (Hodge), Freund-Rubin's stress gives the compact axes 7/11, the flux integers are Betti numbers; COID-F-2: the
+  gravitino truncated, T-Theory is 11D supergravity's bosonic sector (MTheoryWeb.bosonic-sector). H-AL on the repair:
+  gravitino answered, the rest partly; it caught L₁ as the interval (corrected). The author chose X₇ = CY₃ × S¹/ℤ₂
+  (TTheory/CompactSpace.lean: h¹¹ flux integers, generations |h¹¹ - h²¹|). The cheatsheet's form labels name their
+  floors (still four pages). Open: Λ's sign (the walls), which threefold, what fixes n.
 
 - **The vessel (ISS-145, the author's design, 30 Nov).** The Soma Machine as a round sub drawn in lines (ship.html,
   VESSEL in the Engine Room): WIRE (density, a pencil sketch), FIELD (the hull breathes, shocks down the wires, POKE

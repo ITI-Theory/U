@@ -2,6 +2,7 @@ import Mathlib
 import Method
 import TTheory.Reading
 import TTheory.MTheoryWeb
+import TTheory.CompactSpace
 
 /-!
 # Fishing: M-theory's fields that T-Theory lacks (USC; ISS-126, ISS-141)
@@ -118,8 +119,8 @@ third objection that remains (de Sitter); **COID-F-2** answers the gravitino.
   3.3, `LimbicTunnel`), not a circle: S³ × L₁ × S³ is then S³ × S³ up to homotopy (b₄ = 0, and no closed top class),
   and the flux along spacetime is odd under the interval's ℤ₂ (Hořava and Witten 1996): it cannot be one constant on
   L₁; its value is set by the walls' sources, which is where the de Sitter question points too. The sources give X₇
-  three shapes (Lean's flat ℝ³ × ℝ × ℝ³, August; CY₃ × S¹/ℤ₂, the omnibus; compact G₂, open): the choice is the
-  author's.
+  three shapes (Lean's flat ℝ³ × ℝ × ℝ³, August; CY₃ × S¹/ℤ₂, the omnibus; compact G₂, open): the author chose
+  CY₃ × S¹/ℤ₂ (1 Dec; TTheory/CompactSpace.lean): h¹¹ flux integers, the 7/11 surviving the interval.
 * **What fixes n.** Nothing yet: Brown and Teitelboim's membranes discharge the flux a step at a time; where the
   discharge stops is open.
 * **What stays open, said plainly.** Freund and Rubin's solution of eleven-dimensional supergravity is anti-de Sitter
@@ -230,12 +231,14 @@ def row3formRepair : Method.Row where
     ⟨"Ω_Λ is the compact axes' share of the flux's stress",
       .open_ "interpretive: a share of the stress's magnitudes read as the share of the energy density (COID-COSMO-1's rule)"⟩,
     ⟨"X₇'s shape fits the flux",
-      .open_ "the sources give three (flat ℝ³ × ℝ × ℝ³ in Lean; CY₃ × S¹/ℤ₂; compact G₂, open) and L₁ the interval; Freund-Rubin needs X₇ positively curved (weak G₂, as S⁷), compact G₂ is Ricci-flat and carries no flux along spacetime; on the interval the flux is odd, set by the walls. AUTHOR"⟩,
+      .assumed "the author's choice (1 Dec): X₇ = CY₃ × S¹/ℤ₂ (TTheory/CompactSpace.lean): L₁ the interval, the flux along spacetime odd, set by the walls (CompactSpace.walls, open)"⟩,
+    ⟨"on CY₃ the flux integers are h¹¹: one on the quintic, six on Tian and Yau's", .lean ``TTheory.CompactSpace.counts⟩,
+    ⟨"odd across the walls, the same stress: the 7/11 survives the interval", .lean ``TTheory.CompactSpace.odd_flux_stress⟩,
     ⟨"what fixes the flux integer n",
       .open_ "Brown and Teitelboim's membranes discharge the flux a step at a time; where it stops is not derived"⟩,
     ⟨"the net four-dimensional Λ is positive",
       .open_ "Freund-Rubin alone is anti-de Sitter; Maldacena and Nuñez 2001 rule out de Sitter from smooth compactifications without sources; T-Theory's sources (-δ) are where to look"⟩]
-  prediction := "Φ₀ comes in steps (nq√(4π)/k); w = -1 exactly; on S⁷ one flux integer, so no landscape"
+  prediction := "Φ₀ comes in steps (nq√(4π)/k); w = -1 exactly; on the chosen CY₃, h¹¹ flux integers (one to six on the threefolds named), so no landscape"
   disconfirmation := "w ≠ -1 measured (rule 3); or X₇'s shape, once fixed, giving b₄ in the hundreds (rule 1)"
   negativeControl := ⟨"in eleven dimensions, on spacetime, the same flux's stress is equal on every axis whatever X is: no share favours the compact axes except their count",
     .lean ``Fishing.MTheory.fr_equal⟩
