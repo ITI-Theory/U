@@ -72,6 +72,14 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   the towns' glow by Walker's law, the air's haze, made-up stars to the naked-eye limit; `check:sky`); the heavy
   shaders adapt their resolution (seen on the author's Iris Xe at 4K; his NVIDIA T550 unused by VS Code: a Windows
   setting, his); the SpaceEngine catalogue (`npm run spaceengine`, bld/spaceengine/addons/).
+- **1 Dec, from 06:30: the open issues, the author asleep ("keep going").** ISS-147 closed: `HAL copilot start` runs
+  `usc.py start` (USC's state, the procedures in registry/procedures.yaml, the chat's real end, the rules changed since).
+  The eye's HUD shows N(σ) (ISS-052). The SheerLuck view of one claim in the USC screen (`?claim=`: what it rests on,
+  what rests on it, where in the Lean); CYMATICS (cymatics.html, Chladni figures). docs/ARCHITECTURE.md: USC's map.
+  NotebookLM packs (`make -C sherlock nlm-pack`: one Markdown source, a USC manifest and an open agenda; HAL-THEORY
+  has its sources.yaml in Me). The branch stack in `:UscChat` (the offers not taken, newest first). For the author:
+  the privacy check's clearing of claims.json and its .lean gap (ISS-140), the mind's sideways shift (ISS-127, two
+  readings), the NotebookLM login (expired).
 
 - **The vessel (ISS-145, the author's design, 30 Nov).** The Soma Machine as a round sub drawn in lines (ship.html,
   VESSEL in the Engine Room): WIRE (density, a pencil sketch), FIELD (the hull breathes, shocks down the wires, POKE

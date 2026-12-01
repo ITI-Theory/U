@@ -7727,6 +7727,16 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
 - [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261126_140957
       dimensions: partly built. 4D, 8D and 11D as the elevator's lamps and the explorer's layers, the limbic 1D as
       the barrier (the atlas's figures); left: the mind's 3D as a sideways shift at every level.
+      (1 Dec, Copilot: looked at, left for the author: two readings need your choice. Your words (26 Nov): "every
+      level you can then go into the mind, it's a parallel shift ... at the level of planets ... zip into my mind ...
+      think about another universe, then go to another universe in my mind and so on". Today FORWARD offers the 11D
+      MIND reading only on floors without a hall and where the 11D view exists (σ ≥ 7 and the brain, your rule of
+      9 Oct: no 11D view at the quantum floors). (a) The observer's mind: FORWARD ▸ INTO THE MIND on every floor,
+      the floor as you think it (THE MIND's chamber, labelled with the floor), and from there ANOTHER UNIVERSE (the
+      made-up worlds, deep.html) and into the mind again, each shift a level of a stack the moving map draws, BACK
+      unwinding it; the 9 Oct rule stays for the field's 11D view. (b) The field's: lift the 9 Oct rule. And for
+      the theory: tonight's model reads C3 as the fibre over each point of P3 (CompactSpace.syz, open), so "a
+      sideways shift at every level" would be a move along the fibre, not the base; interpretive, for you to judge.)
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261127_033130
       usm-body-graphics: built 29-30 Nov. The voyage (voyage.html: the body's arteries, the shrink into the
       capillaries and a cell); the UI after Pilot2ATC and SpaceEngine (eye.js's BAR, panels.js's dock,
