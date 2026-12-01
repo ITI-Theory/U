@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import * as data from './generated/app-data.js';
 import { FORMS, formFor, formLines, resample, MORPH } from './vessel-forms.js';
+import { sayTime } from './eye.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -17,6 +18,19 @@ const model = data.models.find(m => m.id === 'universal-20-branch') ?? data.mode
 const FLOORS = model.levels.map(e => byId.get(e.level)).filter(Boolean);
 const SECTOR = { 'micro-physical': 0x8fd8ff, network: 0xb388ff, organismal: 0xff9f9f, collective: 0x56f0a2, geological: 0xff9f43, systemic: 0xffd166, cosmological: 0xc9b8ff };
 const ML = MORPH.lines, MP = MORPH.points, H = 2.2;
+// scale time (TTheory/ScaleTime.lean): a body's own clock is its floor's response time; one tick of it, against ours
+function clockLine(l) {
+  const m = /10\^(-?\d+(?:\.\d+)?)\s*s/.exec(String(l.response_time ?? ''));
+  if (!m) return '';
+  // the registry's response time is an order of magnitude: say it so, and round the comparison to one figure
+  const s = 10 ** Number(m[1]);
+  const n = x => { const e = Math.floor(Math.log10(x)); return e >= 4 ? `about 10^${e}` : `about ${Number((x / 10 ** e).toFixed(0)) * 10 ** e}`; };
+  const against = s < 1 ? `one of our seconds is ${n(1 / s)} of its ticks` : s < 86400 ? `one of our days is ${n(86400 / s)} of its ticks`
+    : s < 3.156e10 ? `one of its ticks is ${sayTime(l.response_time)} of ours` : `all of human history (300,000 years) is ${n(300000 * 3.156e7 / s)} of its ticks`;
+  return `one tick is of the order of 10^${m[1]} s${l.response_time_basis ? ` (${l.response_time_basis})` : ''}; ${against}`;
+}
+// where relativity is real (sourced; ScaleTime.pulsar)
+const RELATIVITY = { 'compact-object': "Relativity, for real: at a neutron star's surface its clock runs at about 0.81 of ours, and light bent round it shows you three quarters of its surface." };
 
 // a form's points, stood up (its long axis vertical), centred, H tall
 function standUp(points) {
@@ -44,7 +58,8 @@ const segs = pts => {
 const costumes = FLOORS.map((l, i) => {
   const form = formFor(l.id);
   return { floor: l.id, n: i + 1, label: l.label, sector: l.sector, form, name: FORMS[form].name, what: FORMS[form].what,
-    child: l.explain?.cookie?.text ?? l.explain?.general ?? '', draft: !!l.explain?.cookie?.draft, pts: standUp(resample(formLines(form))) };
+    child: l.explain?.cookie?.text ?? l.explain?.general ?? '', draft: !!l.explain?.cookie?.draft, clock: clockLine(l),
+    size: String(l.length_scale ?? ''), material: String(l.substrate ?? ''), tick: sayTime(l.response_time), claims: l.claims ?? {}, relativity: RELATIVITY[l.id] ?? '', pts: standUp(resample(formLines(form))) };
 });
 const person = standUp(resample(formLines('human')));
 
@@ -83,6 +98,35 @@ costumes.forEach((c, i) => {
   c.group = g;
   rail.add(g);
 });
+// the care label: a small tag sewn in at each hanger (the author, 1 Dec: "a real life costume would have a small label
+// (size, material, etc oh env friendly)"): the floor's size, material and clock, the evidence as the care line
+function careLabel(c) {
+  const cv = document.createElement('canvas'); cv.width = 384; cv.height = 256;
+  const x = cv.getContext('2d');
+  x.fillStyle = '#f6f1e4'; x.fillRect(0, 0, 384, 256);
+  x.strokeStyle = '#b9a684'; x.setLineDash([6, 5]); x.lineWidth = 3; x.strokeRect(8, 8, 368, 240); x.setLineDash([]);
+  x.fillStyle = '#1b1610'; x.font = 'bold 24px "Space Mono", Consolas, monospace';
+  x.fillText(`[T] · FLOOR ${c.n}`, 22, 42);
+  x.font = '18px "Space Mono", Consolas, monospace';
+  const fit = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
+  const rows = [['SIZE', c.size.replace(/10\^(-?\d+)/g, '1e$1')], ['MATERIAL', c.material], ['CLOCK', `1 tick ≈ ${c.tick}`]];
+  rows.forEach(([k, v], i) => { x.fillStyle = '#7a6a52'; x.fillText(k, 22, 80 + i * 30); x.fillStyle = '#1b1610'; x.fillText(fit(v, 22), 128, 80 + i * 30); });
+  x.fillStyle = '#2f6b3a'; x.font = 'bold 18px "Space Mono", Consolas, monospace';
+  x.fillText('100% FIELD · RECYCLED', 22, 186);
+  const short = s => ({ SOURCED: 'SRC', INTERPRETIVE: 'INT', SPECULATIVE: 'SPEC', OPEN: 'OPEN' }[s] ?? (s ? String(s).slice(0, 4) : '–'));
+  x.fillStyle = '#7a6a52'; x.font = '15px "Space Mono", Consolas, monospace';
+  x.fillText(`CARE  body ${short(c.claims.physical)} · field ${short(c.claims.field)} · mind ${short(c.claims.mind)}`, 22, 222);
+  const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.44), new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
+  return m;
+}
+costumes.forEach((c, i) => {
+  c.care = careLabel(c);
+  c.care.position.set(i * SP + 0.62, RAIL_Y - 0.62, -1.42);
+  c.care.rotation.z = -0.06;
+  rail.add(c.care);
+});
+
 // the door at the back, with its light behind
 const door = new THREE.Group(); door.position.set(4.6, 0, -5.9); scene.add(door);
 door.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([[-1, 0], [-1, 3.4], [1, 3.4], [1, 0]].map(([x, y]) => new THREE.Vector3(x, y, 0))), lineMat(0xffd166)));
@@ -111,7 +155,8 @@ const postcards = () => { try { return JSON.parse(localStorage.getItem(POST_KEY)
 function tag() {
   const c = costumes[state.sel];
   $('cr-tag').innerHTML = `<div class="floor">FLOOR ${c.n} OF ${costumes.length} · ${esc(c.label.toUpperCase())}</div><div class="name">${esc(c.name)}</div>`
-    + `<div class="what">${esc(c.what)}</div><div class="child">${esc(c.child)}${c.draft ? ' <i>(a draft, for a child)</i>' : ''}</div>`;
+    + `<div class="what">${esc(c.what)}</div><div class="child">${esc(c.child)}${c.draft ? ' <i>(a draft, for a child)</i>' : ''}</div>`
+    + (c.clock ? `<div class="clock"><b>ITS CLOCK</b> ${esc(c.clock)}${c.relativity ? `<br>${esc(c.relativity)}` : ''}</div>` : '');
   $('cr-door').disabled = state.wearing !== state.sel;
   $('cr-try').textContent = state.wearing === state.sel ? 'TAKE IT OFF' : 'TRY IT ON';
 }
@@ -220,6 +265,8 @@ renderer.setAnimationLoop(() => {
     c.group.rotation.y = t * (i === state.sel ? 0.6 : 0.15) + i;
     c.group.position.z = -1.5 + (i === state.sel ? 0.6 : 0);
     c.wire.material.opacity = i === state.wearing ? 0.15 : Math.max(0.12, 0.95 - near * 0.22);
+    const big = i === state.sel ? 1.7 : 1; c.care.scale.setScalar(c.care.scale.x + (big - c.care.scale.x) * Math.min(1, dt * 6));
+    c.care.position.z = -1.42 + (i === state.sel ? 0.75 : 0); c.care.material.opacity = Math.max(0.25, 1 - near * 0.25);
   });
   you.rotation.y = t * 0.5;
   if (state.morph) {
@@ -247,5 +294,5 @@ renderer.setAnimationLoop(() => {
 window.changing = {
   floors: costumes.length, get sel() { return costumes[state.sel].floor; }, get wearing() { return state.wearing == null ? null : costumes[state.wearing].form; },
   get morphing() { return !!state.morph; }, get leaving() { return state.leaving?.to ?? null; }, postcards, select, tryOn, through, homecoming,
-  costumes: costumes.map(c => ({ floor: c.floor, form: c.form, name: c.name, child: c.child })),
+  costumes: costumes.map(c => ({ floor: c.floor, form: c.form, name: c.name, child: c.child, clock: c.clock, relativity: c.relativity })),
 };

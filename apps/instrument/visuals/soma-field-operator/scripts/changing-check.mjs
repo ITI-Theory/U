@@ -25,6 +25,8 @@ await page.evaluate(() => localStorage.removeItem('soma-postcards'));
 const c = await page.evaluate(() => ({ n: changing.floors, sel: changing.sel, all: changing.costumes }));
 ok(c.n >= 20 && c.all.every(x => x.name && x.child), `${c.n} bodies on the rail, each with its line for a child`);
 ok(c.sel === 'stellar' && c.all.find(x => x.floor === 'stellar').form === 'star', 'the address picks the floor: the stellar floor, a star');
+const pul = c.all.find(x => x.floor === 'compact-object'), star = c.all.find(x => x.floor === 'stellar');
+ok(/one of our seconds is about 1000 of its ticks/.test(pul.clock) && /0\.81/.test(pul.relativity) && /of the order of 10\^2 s/.test(star.clock), `each costume its clock (scale time): the pulsar "${pul.clock.slice(0, 60)}..."`);
 await page.click('#cr-try');
 await page.waitForTimeout(3500);
 const w = await page.evaluate(() => ({ wearing: changing.wearing, morphing: changing.morphing, door: !document.querySelector('#cr-door').disabled }));

@@ -9734,6 +9734,26 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       nextkb-frames: partly built. NextKB's lexicon is used (TTheory/Experiments/ControlledEnglish.lean); not built:
       frame and model extraction, QP and analogical processing in Lean.
 
+- [x] (1 Dec 01:17, the author in the changing room in a pulsar's costume: "at big scales, things take billions of years
+      to change ... is there a relativistic XYZ happening? ... it's fast for them ... [T]-Theory relativity? ... maybe
+      this should be in a proof in papers ... if important, should be elevated") Scale time, kept apart from
+      relativity (TTheory/ScaleTime.lean; in TTheory.lean and the census; 4 claims kernel-verified, checked alone,
+      the full build later): `similar` (floors sharing a response shape, each on its own clock τ, respond identically
+      in scale time t/τ: the app's NOW per floor), `not-similar` (only those: a plain and a ringing decay are not
+      similar on any clocks), `pulsar` (real relativity: a neutron star's clock runs at 0.80 to 0.82 of ours and
+      75% to 77% of it is seen; Schwarzschild, Beloborodov 2002), `beats` (Lindstedt and Calder: beats in a life do
+      not depend on mass). Not called relativity, on purpose.
+- [ ] Scale time into the papers and the app: a short section in P11 drafted for the author to read (the definition,
+      the theorem, the animals as support, stars and galaxies interpretive); the costumes carrying their clocks in
+      the changing room and the vessel ("one tick = 1 ms"), and at the pulsar the HUD's real time dilation and how
+      much of the star is seen.
+      (01:25, Copilot: the section drafted, for the author to read: paper/soma/zoomable-somatic-field/drafts/
+      4.3-scale-time.md (not in the paper until he says so; three references to add). In the changing room every
+      costume carries its clock ("one tick is of the order of 10^-3 s ... one of our seconds is about 1000 of its
+      ticks"), the pulsar its real relativity, and each hanger a care label (the author: "a real life costume would
+      have a small label (size, material ... env friendly)"): SIZE, MATERIAL, CLOCK, 100% FIELD · RECYCLED, the
+      evidence as the care line. Left: the author's read; the vessel's HUD at the pulsar.)
+
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — OPEN
 {{Tags area.app, area.sherlock, area.theory}}
 {{Fields date.created=2026-11-28, date.start=2026-11-28, date.end=, epic=ISS-132-big-bang}}
