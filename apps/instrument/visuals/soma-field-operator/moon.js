@@ -151,15 +151,53 @@ const uniforms = {
   uRayed: { value: S.craterRayedFactor }, uHillsFreq: { value: S.hillsFreq }, uHillsMagn: { value: S.hillsMagn },
   uLow: { value: v3(S.colorLowland) }, uUp: { value: v3(S.colorUpland) }, uMare: { value: v3(S.colorMare) },
 };
+// the ground's heights at the vertices, baked once a seed (the flyby's judder, 1 Dec: the vertex shader ran five crater
+// octaves on every vertex every frame, half the frame's cost for ground that never moves): one texel a vertex, the same
+// surface() as the pixels, so the shape and the shading agree. Without float targets, the old way, every frame.
+const SEG = LOW ? [192, 96] : [640, 320];
+const canBake = renderer.capabilities.isWebGL2 && renderer.extensions.has('EXT_color_buffer_float');
+const bakeRT = new THREE.WebGLRenderTarget(SEG[0] + 1, SEG[1] + 1, { type: THREE.FloatType, format: THREE.RedFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, generateMipmaps: false });
+uniforms.uHeights = { value: bakeRT.texture };
+uniforms.uSeg = { value: new THREE.Vector2(...SEG) };
+uniforms.uBaked = { value: 0 };
+const bakeScene = new THREE.Scene(), bakeCam = new THREE.Camera();
+{
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    uniforms,
+    vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: `precision highp float;
+${GLSL}
+uniform float uVertexOct; uniform vec2 uSeg;
+void main() {
+  vec2 ij = floor(gl_FragCoord.xy);                  // the vertex (ix, iy) of SphereGeometry's grid
+  float phi = ij.x / uSeg.x * 6.283185307179586, th = ij.y / uSeg.y * 3.141592653589793;
+  vec3 pn = normalize(vec3(-cos(phi) * sin(th), cos(th), sin(phi) * sin(th)));
+  gl_FragColor = vec4(surface(pn, uVertexOct).x, 0.0, 0.0, 1.0);
+}`,
+  }));
+  quad.frustumCulled = false;
+  bakeScene.add(quad);
+}
+function bake() {
+  if (!canBake) return;
+  renderer.setRenderTarget(bakeRT); renderer.render(bakeScene, bakeCam); renderer.setRenderTarget(null);
+  uniforms.uBaked.value = 1;
+}
 const material = new THREE.ShaderMaterial({
   uniforms,
   vertexShader: `${GLSL}
-uniform float uBump, uVertexOct;
+uniform float uBump, uVertexOct, uBaked;
+uniform sampler2D uHeights; uniform vec2 uSeg;
 varying vec3 vP;
 void main() {
   vec3 pn = normalize(position);
   vP = pn;
-  vec3 pos = pn * (1.0 + surface(pn, uVertexOct).x * uBump);
+  float h;
+  if (uBaked > 0.5) {
+    vec2 ij = floor(vec2(uv.x, 1.0 - uv.y) * uSeg + 0.5);
+    h = texture2D(uHeights, (ij + 0.5) / (uSeg + 1.0)).r;
+  } else h = surface(pn, uVertexOct).x;
+  vec3 pos = pn * (1.0 + h * uBump);
   gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
 }`,
   fragmentShader: `precision highp float;
@@ -187,7 +225,8 @@ void main() {
   gl_FragColor = vec4(pow(c, vec3(1.0 / 2.2)), 1.0);
 }`,
 });
-scene.add(new THREE.Mesh(new THREE.SphereGeometry(1, LOW ? 192 : 640, LOW ? 96 : 320), material));
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(1, SEG[0], SEG[1]), material));
+bake();
 // the stars
 {
   const n = 4000, pos = new Float32Array(n * 3);
@@ -298,7 +337,7 @@ function hud(pos, v) {
 
 for (const id of ['drift', 'zoom', 'flyby', 'descent', 'free']) $(`mn-${id}`).onclick = () => setMode(id);
 $('mn-seed').onclick = () => {
-  seed = Math.floor(Math.random() * 100000); SO = seedOff(seed); uniforms.uSeedOff.value.set(...SO);
+  seed = Math.floor(Math.random() * 100000); SO = seedOff(seed); uniforms.uSeedOff.value.set(...SO); bake();
   if (pass.mode === 'descent') buildDescent();
   $('mn-name').textContent = `${world.name}, seed ${seed}`;
   const u = new URL(location.href); u.searchParams.set('seed', seed); history.replaceState(null, '', u);
@@ -309,11 +348,38 @@ $('mn-sub').textContent = (params.get('from') === 'glarus' ? 'From Glarus: the r
   + `A ${world.class}-class ${world.kind.toLowerCase()} (SpaceEngine's words), ${world.radius_km} km, generated from its spec (registry/worlds.yaml): no real body.`;
 setMode(['drift', 'zoom', 'flyby', 'descent', 'free'].includes(params.get('mode')) ? params.get('mode') : 'drift');
 
+// dynamic resolution (the author's UAT, 1 Dec: "moon flyby is very jittery, painful to watch"): the surface shader is
+// heavy (up to 11 crater octaves a pixel), and at 4K the frames came at 4 a second; fewer pixels until a frame takes
+// about 30 ms, more again when there is room. ?quality=low keeps its fixed ratio.
+const PR_MAX = LOW ? 1 : Math.min(2, devicePixelRatio), PR_MIN = Math.min(PR_MAX, 0.35);
+// steady, not just fast on average: a mix of 16 ms and 50 ms frames is the judder itself. A window of half a second:
+// more than 15% of frames late steps down; none late and room to spare steps up, never past a ratio once too slow (no
+// hunting). Below 0.7 of the pixels at 60 a second the ground turns blocky (its normals come from 2x2 pixel quads), so a
+// weaker GPU gets the second gear: every other vsync, a steady 30, at the ratio that holds it.
+let pr = PR_MAX, prCeil = PR_MAX, prSum = 0, prN = 0, prLate = 0, pace = 1;
+const SHARP = Math.min(PR_MAX, 0.7);
+function setRatio(next) { if (Math.abs(next - pr) > 0.02) { pr = next; renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight); } }
+function adapt(raw) {
+  if (LOW) return;
+  prSum += raw; prN++; if (raw > 0.025 * pace) prLate++;
+  if (prSum < 0.5 || prN < 6) return;
+  const late = prLate / prN, mean = prSum / prN; prSum = 0; prN = 0; prLate = 0;
+  const slot = 0.0167 * pace;
+  let next = pr;
+  if (late > 0.15) { prCeil = Math.max(PR_MIN, pr * 0.95); next = Math.max(PR_MIN, pr * (mean > 2.4 * slot ? Math.max(0.6, Math.sqrt(1.5 * slot / mean)) : 0.85)); }
+  else if (late === 0 && mean < slot * 1.1) next = Math.min(prCeil, pr * 1.1);
+  if (pace === 1 && next < SHARP) { pace = 2; prCeil = PR_MAX; next = Math.max(SHARP, pr); }
+  setRatio(next);
+}
 const clock = new THREE.Clock();
+let tick = 0;
 renderer.setAnimationLoop(() => {
-  const dt = Math.min(0.05, clock.getDelta());
+  if (pace === 2 && (tick++ & 1)) return;            // the second gear: every other vsync
+  const raw = clock.getDelta(), dt = Math.min(0.05, raw);
+  adapt(raw);
   if (pass.mode === 'free') controls.update(); else frame(dt);
   renderer.render(scene, camera);
 });
 window.moon = { world: world.id, get mode() { return pass.mode; }, setMode, jump: s => { pass.t = s; }, heightAt, radiusAt, vOrbit, get seed() { return seed; }, get boxes() { return boxes.children.length; },
-  get litBoxes() { return boxes.children.filter(b => b.visible).length; }, get hud() { return $('mn-hud').textContent; }, camera };
+  get litBoxes() { return boxes.children.filter(b => b.visible).length; }, get hud() { return $('mn-hud').textContent; }, camera,
+  get pixelRatio() { return pr; }, get pace() { return pace; }, get baked() { return uniforms.uBaked.value === 1; }, uniforms };

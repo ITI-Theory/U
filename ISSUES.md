@@ -10863,7 +10863,15 @@ back and the panels over the split view (fixed, ISS-138). Each finding below, in
       clearance with the RELIEF.
       (1 Dec 19:0x, Copilot: FLY is a chase view now, 450 m up and 500 m back from the glider, looking along the boxes
       ahead: the relief reads as mountains; the HUD keeps the glider's own height; check:terrain.)
-- [ ] (THE MOON, from the sky's strip) "moon flyby is very jittery, painful to watch": the judder at the flyby.
+- [x] (THE MOON, from the sky's strip) "moon flyby is very jittery, painful to watch": the judder at the flyby.
+      (1 Dec 2xh, Copilot: measured, not the motion but the frames: on this machine's Intel Iris Xe (the browser's pick,
+      not the NVIDIA) FLYBY drew 20 frames a second at 720p, uneven (50 to 100 ms), and 4 a second at 4K. Two fixes in
+      moon.js: the ground's heights are baked once a seed on the GPU (one texel a vertex, the same surface() as the
+      pixels; the vertex shader had run five crater octaves on 205,000 vertices every frame, half the cost), and the
+      frame rate is held steady: the pixel ratio follows the late frames, never hunting, and a GPU that cannot hold 60
+      sharp drops to a steady 30 at full sharpness (on the Iris Xe: 30 a second at 1.0 at 720p, 0.67 at 4K). Baked and
+      per-frame ground agree to 1.3 levels in 88. check:moon. UAT: is it smooth now? On the NVIDIA it should hold 60;
+      Windows' Graphics settings can give the browser the high-performance GPU.)
 - [x] (THE TERRAIN, 1 Dec, later) "glarus wiremesh ... i cant make out the relief ... maybe try adding contour lines, relief
       shading etc ... and/or have as sliders on screen ... opinion?"
       (1 Dec 2xh, Copilot: both. The surface under the wire is hillshaded, lit from the north-west and low as maps are
