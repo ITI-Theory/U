@@ -252,7 +252,7 @@ const bedGroup = new THREE.Group();
 scene.add(bedGroup);
 let bedKey = '';
 function tubeAlong(pts, r, mat, closed = false) {
-  return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, closed), Math.max(24, pts.length * 12), r, 8, closed), mat);
+  return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, closed), Math.max(24, pts.length * 12), r, 20, closed), mat);  // 20 sides: round, not octagonal, close up
 }
 function capillaryMat(pal) {
   return new THREE.MeshStandardMaterial({ color: new THREE.Color(...pal.membrane.map(v => v / 255)), transparent: true, opacity: 0.45, roughness: 0.3,
@@ -852,7 +852,12 @@ function frame() {
       heading.hdg = THREE.MathUtils.radToDeg(Math.atan2(tan.x, tan.z));
       heading.pitch = THREE.MathUtils.radToDeg(Math.asin(Math.max(-1, Math.min(1, tan.y))));
       // at the end of the plan the zoom operator shrinks the ship: σ 7, the arterioles
-      if (state.arrived && state.sigma === 8) { state.sigma = 7; $('vy-sigma').value = 7; state.bedTime = 0; state.autoShrink = !state.manual; }
+      // the arrival takes over, as an autoland does (the author's UAT, 1 Dec: "looks broke" when a drag had left MANUAL on):
+      // back on the centre line, the look ahead, and on down into the bed
+      if (state.arrived && state.sigma === 8) {
+        state.sigma = 7; $('vy-sigma').value = 7; state.bedTime = 0;
+        state.manual = false; state.off.set(0, 0); state.look.set(0, 0); state.autoShrink = true;
+      }
     }
     scene.fog = new THREE.FogExp2(PALETTE[state.fluor ? 'fluor' : 'normal'].bg, 1 / (radiusAt(state.u) * 30));
     tubeMat.emissiveIntensity = 0.06 + 0.25 * beat;
