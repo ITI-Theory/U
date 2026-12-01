@@ -10400,7 +10400,8 @@ Findings, as the author meets them:
       is a graph, a MP is smaller ... or maybe a MP is just a small view on a big graph?") Copilot: yes, one graph and
       three drawings of a slice: COLUMNS (the kanban), GRAPH (the network), and the PALACE: the slice's groups as rooms
       and its few thoughts as the places in them (the method of loci: a handful per room), walked in the existing
-      palace (voyage=brain&palace=1). Next: PALACE as the board's third view, a slice sent to the palace.
+      palace (voyage=brain&palace=1). Next: PALACE as the board's third view, a slice sent to the palace (thread
+      20261127_033130 thought-palace).
 
 ## ISS-145: The Soma Machine as a vessel: start in the ship, see the zoom as in the film — OPEN
 {{Tags area.app}}
@@ -10828,7 +10829,8 @@ nebulae: 20261027_221653):
 **Author, 1 Dec 17:4x:** "lets do a speed uat review ... you guide me through as many different types of pages/views,
 you open the page, i type in box, next brings up next page". Copilot opened eighteen pages in turn; the author gave
 each a verdict and a note (7 ok, 11 with findings). Earlier the same hour, on the first page, the question card's way
-back and the panels over the split view (fixed, ISS-138). Each finding below, in his words where they are short.
+back and the panels over the split view (fixed, ISS-138). Each finding below, in his words where they are short
+(thread 20261127_033130 speed-uat).
 
 - [x] (one rule for every page; from the body map) "No back button or other nav ... whereami? ... fine as a side screen
       (tablet) of a main screen ... otherwise it's not part of anything": one shared strip on every standalone page
