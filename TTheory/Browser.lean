@@ -32,15 +32,16 @@ namespace TTheory.Browser
 
 open TTheory
 
-/-- The domains a reader can switch on beside the physics: T-Theory's own and the books' (books/T-Theory). -/
+/-- The domains a reader can switch on beside the physics: T-Theory's own, the books' (books/T-Theory), and
+    M-theory's web (TTheory/MTheoryWeb.lean, CompactSpace.lean; the author, 1 Dec). -/
 inductive Domain where
   | tTheory | mathematics | neuroscience | computing | trauma | philosophy | complexSystems | musicArts
-  | geophysics | society | economics | law | ppe | rewiring
+  | geophysics | society | economics | law | ppe | rewiring | mTheory
   deriving DecidableEq, Repr
 
 def domains : List Domain :=
   [.tTheory, .mathematics, .neuroscience, .computing, .trauma, .philosophy, .complexSystems, .musicArts,
-   .geophysics, .society, .economics, .law, .ppe, .rewiring]
+   .geophysics, .society, .economics, .law, .ppe, .rewiring, .mTheory]
 
 /-- A model for the browser: the physics at each floor and its zoom, each domain's layer over the physical state, and
     how a layer travels with the zoom. -/
@@ -117,8 +118,8 @@ instance : Witness cBridge := .of fun _ M _ _ h _ s _ _ h₁ h₂ => bridge_stab
 
 def cDomains : Claim where
   id := "Browser.domains"
-  text := "Fourteen domains beside the physics: T-Theory's own and the books'."
-  statement := domains.length = 14
+  text := "Fifteen domains beside the physics: T-Theory's own, the books' and M-theory's web (1 Dec)."
+  statement := domains.length = 15
 
 instance : Witness cDomains := .of rfl
 

@@ -36,6 +36,7 @@ import TTheory.Reading
 import TTheory.Browser
 import TTheory.MTheoryWeb
 import TTheory.CompactSpace
+import TTheory.P3Rows
 import TTheory.Labels
 import TTheory.Books.Common
 import TTheory.Books.Gateway

@@ -24,8 +24,8 @@ What follows from the choice, proved here as arithmetic on the Hodge numbers h¹
   Yau's), where type IIB's landscape counts 2b₃ = 4 + 4h²¹ (408 and 40); a flux with a leg along the interval is the
   heterotic H-flux, which takes the space off Calabi-Yau (Strominger 1986): this branch has none;
 * the generations of the standard embedding, |χ|/2 = |h¹¹ - h²¹| (Candelas, Horowitz, Strominger and Witten 1985):
-  100 on the quintic, 3 on Tian and Yau's; so T-Theory's threefold, to give three generations, has |χ| = 6 (open:
-  which one);
+  100 on the quintic, 3 on Tian and Yau's; so T-Theory's threefold, to give three generations, has |χ| = 6: the author
+  chose Tian and Yau's as the working one (1 Dec 2026, interpretive: the choice is a reading, its arithmetic proved);
 * the 4-form along spacetime is odd under the interval's ℤ₂ (C with no leg along the interval is odd): it changes sign
   across the walls, its stress, quadratic, does not, so the 7/11 share of COID-C3-2 survives the interval; its jump at
   each wall is that wall's tr F ∧ F - ½ tr R ∧ R (Hořava and Witten's Bianchi identity): the walls, T-Theory's sources,
@@ -127,13 +127,21 @@ def cOdd : Claim where
 
 instance : Witness cOdd := .of odd_flux_stress
 
-/-- Which threefold: three generations need |χ| = 6 (Tian and Yau's is one). -/
-opaque threeGenerations : Prop
+/-- The working threefold (the author's choice, 1 Dec 2026, interpretive): Tian and Yau's, the three-generation
+    quotient, h¹¹ = 6, h²¹ = 9. -/
+def theThreefold : CY3 := tianYau
+
+/-- The working threefold gives three generations, |χ| = 6, and six flux integers. -/
+theorem working_choice : theThreefold.generations = 3 ∧ (altSum theThreefold.betti).natAbs = 6 ∧
+    theThreefold.fluxes = 6 := by decide
 
 def cWhich : Claim where
   id := "CompactSpace.three-generations"
-  text := "T-Theory's threefold gives three generations (|chi| = 6, as Tian and Yau's): which threefold is open."
-  statement := threeGenerations
+  text := "T-Theory's threefold is Tian and Yau's (the author's working choice, 1 Dec; interpretive): three generations, \
+    |chi| = 6, six flux integers on its 4-cycles."
+  statement := theThreefold.generations = 3 ∧ (altSum theThreefold.betti).natAbs = 6 ∧ theThreefold.fluxes = 6
+
+instance : Witness cWhich := .of working_choice
 
 /-- The walls set the flux: its jump at each is the wall's tr F ∧ F - ½ tr R ∧ R. -/
 opaque wallsSetFlux : Prop

@@ -2,7 +2,7 @@ import Mathlib
 import Method
 
 /-!
-# Fishing, after Einstein: gravity in the Universal Soma Field (USC; ISS-126)
+# Fishing, after Einstein: gravity in the Universal Somatic Field (USC; ISS-126)
 
 The discipline of the Einstein backtest (`sherlock/backtests/Einstein1905.lean`), applied to
 [T]-Theory: take the cheatsheet's premises (`books/T-Theory/booklet/booklet_body.md`, I, the master
