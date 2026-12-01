@@ -10909,3 +10909,42 @@ back and the panels over the split view (fixed, ISS-138). Each finding below, in
 - [x] Ok as they are: THE VESSEL ("cool"), THE DEEP SKY ("can't find an issue"), SIDEWAYS, A MADE-UP PLANET ("looks
       good"), THE MIND PALACE, THE BODY MAP (but the rule above), CYMATICS (but the NaN).
 
+## ISS-150: One look, two UIs, one map, and a manager: the Soma Machine's look and feel — OPEN
+
+The author, 1 Dec 20:3x: "not sure that all screens have same look and feel, feels like there are a few styles ...
+for something like the domes, BIG caverns, ok, they are a different style, but the rest of the parts should be the
+same ... or maybe we need two distinctly different UIs ... just show me, say, 4 pics and ask me ... the whole app needs
+structure ... suddenly there is mini golf and??? ... panel management ... which apps should float or just cover the main
+app ... it just makes the USM look like a cool, cyber environment ... boring fine tune now".
+
+Measured (28 pages and places, bld/looks/styles.json; the four sheets bld/looks/A-app.png, B-worlds.png,
+C-rounded.png, D-immersive.png): one font everywhere (Space Mono); three accents (cyan for the app, the body and the
+mind; green phosphor for the worlds and cymatics; gold for the changing room); two button shapes (square; rounded 3 to
+14 px on the board, chart, keys and changing room); button text 9 to 13 px; four layouts (floating panels; a bottom
+bar; a fixed side panel; full screen).
+
+Decided (the author's form, 1 Dec 20:4x):
+- [ ] TWO UIs. INSTRUMENT for every page and view: one top strip, one button, one side panel, one bottom bar.
+      IMMERSIVE for the domes, the caverns, the cathedral, the flyby and the voyage: no chrome but a thin HUD; a move of
+      the mouse or Esc brings the instrument back.
+- [ ] THE LOOK, side by side: "cant tell from this ... i need a side by side". The same views in each candidate look,
+      next to each other, before choosing.
+- [ ] COLOURS in SETTINGS: "dark neon violet with polished silver surfaces working everywhere ... per section being
+      better ... not full on profiles, in settings just a simple per section on/off for now ... with my opinion on the
+      set one". So: a base look of dark neon violet and polished silver; accents per section ON by default, a switch in
+      SETTINGS.
+- [ ] PANELS: a manager, as awesomeWM (the chats, CONVERSATIONS.md ~8210: tiling, Lua-placed windows, picom
+      transparency, conky fading between workspaces). Its layouts: 1 TILE (the panels dock to the sides, the scene keeps
+      the middle; menus and cards float on top), the default; 2 FLOAT (as now, never over the top bar or a menu);
+      3 MAX (an opened app, the board, the chart, MOTHER, the scribe, covers the main app; Esc goes back); 4 FULL
+      SCREEN (the scene alone: IMMERSIVE). "all of it 1-4 ... in the manager".
+- [ ] THE THREE TABLETS: "ready for later, but it's part of this": the manager's layouts across the screens
+      (screens.js: level, cockpit, engine room), a tablet a screen.
+- [ ] STRUCTURE: one map of the app, four sections (BODY, MIND, WORLDS, MACHINE), every place and page in exactly one;
+      the rooms inside a place (mini golf in the landscape, the cathedral and the palace in the brain, the cockpit in the
+      vessel) said as rooms of that place. PLACES ▾ and every page's strip read from it.
+- [x] First step, found in the same round: "PAGES ▾ › THE MACHINE › THE VESSEL ... i just cant find that at all". The
+      main app had no way to the separate pages. (1 Dec 20:4x, Copilot: PLACES ▾ now has THE PAGES, read from one list
+      (pages.js) shared with every page's strip; an open menu sits above the floating panels; check:televator step 9.
+      The cockpit: THE VESSEL › ENTER ▸.)
+
