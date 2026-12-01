@@ -832,7 +832,10 @@ function frame() {
     // inside: the autopilot flies the plan; the detour moves off the centre line, inside the wall
     if (!state.paused && !state.arrived) {
       const r = radiusAt(state.u);
-      const v = state.speed * (0.7 + 0.6 * beat) * dt;
+      // slower in the caverns (the author's UAT, 1 Dec: "a big cavern ... slow down in the cavern"): the heart's chambers
+      // and the aorta at about half speed, the narrow vessels at full
+      const cavern = Math.max(0.4, Math.min(1, 0.006 / Math.max(1e-6, r)));
+      const v = state.speed * cavern * (0.7 + 0.6 * beat) * dt;
       state.u = Math.min(1, state.u + v / state.length);
       state.travelled += v;
       if (state.u >= 1) state.arrived = true;

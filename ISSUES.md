@@ -10851,12 +10851,14 @@ back and the panels over the split view (fixed, ISS-138). Each finding below, in
       foam and the flock to fly through, the brain to the mind palace, the human to the neon cathedral, the rocks to
       Glarus, the planet to T-2, the orbits to the system, the stars, black holes and galaxies to the deep sky, the
       universe to its first sound, the web to THE WORLDS; the fade the door's gold light into black, not white.)
-- [ ] (THE VOYAGE) "a big cavern would be good to see as part of the tour ... slow down in the cavern"; and at the
+- [x] (THE VOYAGE) "a big cavern would be good to see as part of the tour ... slow down in the cavern"; and at the
       arrival (hand, by the left brachial, to the right toe) "looks broke": at σ 7 the camera in MANUAL, pitched -75°, off
       the line among coarse tubes. The camera on the line at the arrival, smoother tubes, the bed framed.
       (1 Dec 19:2x, Copilot: the arrival fixed: a drag to look round had left MANUAL on, and MANUAL stopped the shrink at
       the arterioles at the drag's angle; the arrival now takes over (back on the line, the look ahead, down into the
-      bed), and the beds' vessels have 20 sides, not 8. check:voyage. Left: the cavern, slowed through.)
+      bed), and the beds' vessels have 20 sides, not 8. check:voyage.
+      Then the cavern: the speed inside follows the vessel's width (0.006 m over its radius, kept 0.4 to 1), so the
+      heart and the aorta go by at under half speed, the narrow vessels at full. check:voyage.)
 - [x] (THE TERRAIN) "looks great, flight is weird ... too near ground for the mesh relief we have": FLY higher, or the
       clearance with the RELIEF.
       (1 Dec 19:0x, Copilot: FLY is a chase view now, 450 m up and 500 m back from the glider, looking along the boxes
