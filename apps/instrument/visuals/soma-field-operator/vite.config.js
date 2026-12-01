@@ -38,6 +38,7 @@ export default defineConfig({
         system: fileURLToPath(new URL("./system.html", import.meta.url)),
         deep: fileURLToPath(new URL("./deep.html", import.meta.url)),
         sky: fileURLToPath(new URL("./sky.html", import.meta.url)),
+        cymatics: fileURLToPath(new URL("./cymatics.html", import.meta.url)),
         changing: fileURLToPath(new URL("./changing.html", import.meta.url)),
       },
     },

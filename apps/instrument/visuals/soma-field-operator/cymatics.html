@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cymatics · sand on a singing plate · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05070e; color: #c8ffe0; font: 12px/1.35 'Space Mono', Consolas, monospace; overflow: hidden; }
+  #cy-title { position: fixed; top: 12px; left: 14px; letter-spacing: .12em; color: #39ff9e; text-shadow: 0 0 8px rgba(57,255,158,.6); }
+  #cy-title small { display: block; letter-spacing: .04em; color: rgba(200,255,224,.6); margin-top: 3px; max-width: 520px; }
+  #cy-plate { position: fixed; left: 50%; top: 47%; transform: translate(-50%, -50%); width: min(70vh, 50vw); height: min(70vh, 50vw); border: 1px solid rgba(57,255,158,.35); }
+  #cy-hud { position: fixed; top: 48px; right: 14px; text-align: right; color: #ff4fd8; text-shadow: 0 0 8px rgba(255,79,216,.5); white-space: pre; }
+  #cy-note { position: fixed; left: 14px; bottom: 54px; max-width: min(300px, 22vw); color: rgba(200,255,224,.8); }
+  #cy-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 8px 12px; background: linear-gradient(transparent, rgba(0,0,0,.85) 40%); }
+  #cy-bar button { font: 700 11px 'Space Mono', monospace; letter-spacing: .05em; color: #021; background: #39ff9e; border: 0; padding: 7px 11px; cursor: pointer; }
+  #cy-bar button.off { background: #0d1f17; color: #6fbf95; }
+  #cy-bar label { color: #6fbf95; display: flex; align-items: center; gap: 6px; }
+  #cy-bar input[type=range] { width: 320px; }
+</style>
+</head>
+<body>
+<canvas id="cy-plate" width="560" height="560"></canvas>
+<div id="cy-title">CYMATICS · SAND ON A SINGING PLATE<small>Chladni's figures: a plate driven at a frequency rings in its standing waves; the sand is thrown off where it moves and settles on the lines that stay still.</small></div>
+<div id="cy-hud"></div>
+<div id="cy-note">At a resonance one mode rings and its nodal lines draw themselves in sand; between resonances the pattern blurs and re-forms. The plate's waves are the master equation's oscillating form, (∇² + k²)ψ = 0, with k set by the frequency: the same standing waves a star rings in (the stellar floor). Rayleigh's classic approximation for a square plate; a real plate bends (∇⁴ ψ = k⁴ ψ) and its lines are close to these.</div>
+<div id="cy-bar">
+  <label>FREQUENCY <input id="cy-f" type="range" min="0" max="1" step="0.0005" value="0.2" /><span id="cy-f-v"></span></label>
+  <button type="button" id="cy-sweep" class="off">SWEEP ▸</button>
+  <button type="button" id="cy-next">NEXT MODE ▸</button>
+  <button type="button" id="cy-field" class="off">THE WAVE</button>
+  <button type="button" id="cy-sound" class="off">SOUND</button>
+  <button type="button" id="cy-reset" class="off">FRESH SAND</button>
+  <span style="flex:1"></span>
+  <a href="./bodymap.html" style="color:#6fbf95">◂ the body map</a> <a href="./index.html" style="color:#6fbf95">◂ the Soma Machine</a>
+</div>
+<script type="module" src="./cymatics.js"></script>
+</body>
+</html>

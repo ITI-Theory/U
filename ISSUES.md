@@ -7445,7 +7445,7 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       directions and angles). The chat's prototype and instructions for Claude are prompts 8-9.
 - [x] (27 Nov) The chats' threads queued here (`chats.py route`): 20261121_220226 body-voyage and
       shrink-by-zoom, 20261126_140957 visual-audit.
-- [ ] (27 Nov evening) The USM ideas the chats left unrouted, queued here so none is lost (Me/chats/ideas.md):
+- [x] (27 Nov evening) The USM ideas the chats left unrouted, queued here so none is lost (Me/chats/ideas.md):
       the HUD (20261121_220226 hud: SpaceEngine's, a bottom bar, movable panels; and 20261120_172621
       sherlock-glasses: the glasses display of His Last Vow); a somatic rhythm curve per scale with a live
       trace (rhythm-per-scale); flying over the levels abstractly, not as a flight simulator (flying-abstract);
@@ -7469,6 +7469,11 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       (tiles-check). Checked against the code, built since 29 Nov: the sherlock-glasses (voyage.js: SHERLOCK'S
       GLASSES name the organs), flying-abstract (the vessel's glider over the abstract landscape, vessel-forms.js), heat
       maps and the body scan (the body map, bodymap.js), the dimensions as a sideways view (sideways.js). Left: cymatics.
+      (1 Dec 06:5x, Copilot) Cymatics built: cymatics.html, Chladni's figures on a square plate (Rayleigh's modes
+      cos(nπx)cos(mπy) ± cos(mπx)cos(nπy), f ∝ n² + m², a resonance's weight round each), 14,000 grains thrown about in
+      proportion to the plate's motion so they settle on the nodal lines; FREQUENCY (logarithmic), SWEEP, NEXT MODE, THE
+      WAVE, SOUND (a soft onset), from the body map (CYMATICS ▸). `check:cymatics`: modes (1, 2) and (2, 5) draw
+      themselves (the sand at 0.25 and 0.07 of the plate's mean motion). All of this box's ideas are built.
 - [x] (27 Nov) Also queued here: 20261006_190130 app-explorer, 20261008_190711 app-design, 20261027_221653
       wireframe-terrain.
 - [x] (28 Nov 01:xx; the author: "read that in detail ... make sure you get the chats on zooming and the
