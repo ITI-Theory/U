@@ -4,8 +4,8 @@ document: CS1
 title: '[T]-Theory Cheatsheet'
 source:
   file: books/T-Theory/booklet/booklet_body.md
-  commit: d1bac4e8
-  sha256: e109e30f4c7826f342f636a0d910f56babe73051e837eca13804ce541eb5fcc8
+  commit: 6bf24643
+  sha256: babdf8d34cd0306570ce4b5fe8c80d5d0f6106b17222b5a145ba2d5bd28cca53
 lean: []
 microtheories: {}
 claims:
@@ -52,7 +52,7 @@ claims:
 - id: CS4
   quote: The base space is the 20-point scale hierarchy; each fiber is a field configuration.
   lines:
-  - 60
+  - 61
   kind: ledger
   finding: the cheatsheet states a 20-point scale base, while the later ZSF affidavit records a 21-level catalogue inconsistency
   verdict: consistent
@@ -62,8 +62,8 @@ claims:
 - id: CS5
   quote: 'QUANT-EXP-1 (an exact 8-qubit simulation, no hardware): in the model, annealing shifts'
   lines:
-  - 118
   - 119
+  - 120
   kind: ledger
   finding: 're-frozen at af1e2b8: the cheatsheet now limits QUANT-EXP-1 to an exact simulation, a model result (the quantum-advantage
     claim of 960d403 was removed, ISS-094)'
@@ -74,7 +74,7 @@ claims:
 - id: CS6
   quote: A rock is a 4D organism. A jellyfish is a 7D organism. A human is an 11D organism.
   lines:
-  - 154
+  - 155
   kind: ledger
   finding: the organism hierarchy is stated as a categorical claim in the cheatsheet; as prose it remains a model interpretation
     rather than an empirical taxonomy
@@ -85,7 +85,7 @@ claims:
 - id: CS7
   quote: '**Lean 4: no `sorry`; the axioms are declared and labelled**'
   lines:
-  - 241
+  - 242
   kind: ledger
   finding: 're-frozen at af1e2b8: no real sorry in paper/proofs (checked 27 Nov) and the axioms are labelled; at 960d403 the
     line claimed 0 sorries and 0 extra axioms, contradicted then'
@@ -96,8 +96,8 @@ claims:
 - id: CS8
   quote: All five OS axioms machine-checked for the free field (`USF_OSAxioms.lean` via OSforGFF ·
   lines:
-  - 243
   - 244
+  - 245
   kind: ledger
   finding: the cheatsheet names the OSforGFF-backed OS axiom check; the current status ledger treats this as an imported Gaussian-free-field
     result applied under the USF identification
@@ -109,7 +109,7 @@ claims:
   quote: (\nabla^2 + k^2)\,G(x,x') = -\delta^3(x-x')
   lines:
   - 31
-  - 34
+  - 35
   kind: ledger
   finding: the stationary form has k a wavenumber (oscillation), the time-dependent form's static limit k a mass (decay);
     the same letter, two physics; the decaying response does not solve the oscillating form
@@ -121,7 +121,7 @@ claims:
 - id: CS10
   quote: K(\tau) = K_0\,e^{-\tau/\tau_m}\,\theta(\tau),\quad \tau_m = \frac{1}{kv_s}
   lines:
-  - 40
+  - 41
   kind: ledger
   finding: the memory kernel is not a solution of the master equation as written (it needs the opposite sign of k² or a damping
     term); the equation oscillates in time at ω = kv; e^{-τ/τₘ} is the field's Euclidean (imaginary-time) correlation (kernel_euclidean), right in P14's setting, not a real-time memory
@@ -133,7 +133,7 @@ claims:
 - id: CS11
   quote: trauma wells are deep minima (depth holds them, not narrowness)
   lines:
-  - 95
+  - 96
   kind: ledger
   finding: in Kramers' escape a narrower well (larger curvature) is left faster; depth holds a trauma, narrowness does not
   verdict: consistent
@@ -144,7 +144,7 @@ claims:
 - id: CS12
   quote: \langle T \rangle = \frac{2\pi\gamma}{\omega_A\,\omega_B}\,e^{\Delta V / D}
   lines:
-  - 109
+  - 110
   kind: ledger
   finding: Kramers' overdamped escape time with the friction written, 2πγ/(ω_A ω_B)
   verdict: consistent
@@ -155,8 +155,8 @@ claims:
 - id: CS13
   quote: P \approx \exp\!\left(-\frac{2}{\hbar_\text{geo}}\int_{q_1}^{q_2}\!\sqrt{2m\,(V(q) - E)}\;dq\right)
   lines:
-  - 115
   - 116
+  - 117
   kind: ledger
   finding: without the 2m the exponent is √2 smaller than the Lean's WKB action (LimbicTunnel wkbAction, now derived as the
     integral); equal only if m = 1/2; and exp(-2S) is a probability, not an amplitude
@@ -168,8 +168,8 @@ claims:
 - id: CS14
   quote: $\text{SQ} \equiv \lambda_2(\hat{L}_{ij})$, the Fiedler value; measures synchronisation rate
   lines:
-  - 171
-  - 190
+  - 172
+  - 191
   kind: ledger
   finding: the lowest eigenvalue of every graph Laplacian is 0, so SQ ≡ λ₁ measures nothing; the synchronisation rate is the
     Fiedler value λ₂
@@ -192,7 +192,7 @@ claims:
 - id: CS16
   quote: Hopfield minimum** for potential games (symmetric couplings)
   lines:
-  - 186
+  - 187
   kind: ledger
   finding: 'true for exact potential games (symmetric couplings), false in general: matching pennies has no pure Nash equilibrium,
     so no energy''s minima are its equilibria'
@@ -215,8 +215,8 @@ claims:
 - id: CS18
   quote: high $\beta$ $\Rightarrow$ the same trauma wells hold longer on
   lines:
-  - 212
   - 213
+  - 214
   kind: ledger
   finding: with D = 1/β the well's depth is W whatever β is; a higher β lengthens the escape exponentially from the same well
   verdict: consistent
@@ -227,8 +227,8 @@ claims:
 - id: CS19
   quote: large $k$, rapid
   lines:
-  - 224
   - 225
+  - 226
   kind: ledger
   finding: rapid memory decay at large k rests on the memory kernel's decay, which the master equation as written does not
     have (CS10)
@@ -240,7 +240,7 @@ claims:
 - id: CS20
   quote: The **effective mass** $k$ sets the spatial correlation length $\ell = 1/k$.
   lines:
-  - 45
+  - 46
   kind: ledger
   finding: 'consistent with the time-dependent form (Klein-Gordon: k a mass, the static response e^{-kr}/r), not with the
     stationary form (CS9)'
@@ -252,8 +252,8 @@ claims:
 - id: CS21
   quote: '**Cosmological limit:** $\kappa_\text{bio} \to 0$ is taken to give the linearised Einstein equation (assumed, an axiom in the Lean, not derived)'
   lines:
-  - 144
   - 145
+  - 146
   kind: ledger
   finding: the Lean takes the linearised Einstein equation as an axiom (linearised_einstein, LocalGR.lean:60, until Mathlib's
     PDE stack covers it) and has no κ_bio limit; 'recovers' is assumed, not derived
