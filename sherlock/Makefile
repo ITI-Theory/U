@@ -16,7 +16,7 @@ NEXTKB_URL := https://www.qrg.northwestern.edu/nextkb/nextkb_files_20190107.zip
 NEXTKB_ZIP := $(RAW)/nextkb_files_20190107.zip
 NEXTKB_SHA := 5489856b64c9db1c69965ecb6a9a82382ddffd3fdf76c571b8bbde97405d7b79
 
-.PHONY: devgraph footprint how cite chat-pages chat-markup usc-lsp layer-check equations-match ai-use cover-letters counts-check axioms usm-links field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
+.PHONY: before-after devgraph footprint how cite chat-pages chat-markup usc-lsp layer-check equations-match ai-use cover-letters counts-check axioms usm-links field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
 
 help:
 	$(info Sherlock (ISS-055), outputs in bld/sherlock/)
@@ -213,6 +213,10 @@ fishing: backtests
 	  LEAN_NUM_THREADS=2 lake build $$m > "$(LOG)" 2>&1 || { tail -n 30 "$(LOG)"; exit 1; }; tail -n 1 "$(LOG)"; \
 	done
 	cd .. && lake env lean sherlock/Fishing.lean
+
+# The before/after pictures, made from the model (lib/visualize/before_after.py): bld/before-after/*.png.
+before-after:
+	cd .. && $(PYTHON) lib/visualize/before_after.py
 
 # USC's one command for every editor (ISS-132): compiler-style findings in bld/sherlock/usc.txt.
 usc:
