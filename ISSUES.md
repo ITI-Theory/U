@@ -9258,7 +9258,7 @@ generated, not in git ... so we must export as artifacts ... am i right?"
       (29 Nov 22:xx, Copilot) Already one: the Lake package `OpenCyc` is sherlock/ (sherlock/lakefile.toml; U's
       lakefile requires it); its library `CycKB` is generated, one module per microtheory, into bld/sherlock/lean
       (`make -C sherlock lean-gen`; docs/SHERLOCK.md). Its release as a library of its own waits for the box above.
-- [ ] (1 Dec, Copilot) For the author: the privacy check (sherlock/privacy.py, release-check 14e) flagged the app's
+- [x] (1 Dec, Copilot) For the author: the privacy check (sherlock/privacy.py, release-check 14e) flagged the app's
       claims.json: 40 runs of 12 words shared with H-AL's answers of 1 Dec (Me/notebooklm/hal-answers/
       hal-theory-2026-12-01-answers.md). Checked: they run public to private (the Lean model's claim texts, committed
       before the answers, quoted back by H-AL: "an isomorphism of the dimensions, not of the fields", the neutron star's
@@ -9266,6 +9266,8 @@ generated, not in git ... so we must export as artifacts ... am i right?"
       Two things for you: confirm the clearing; and the check reads no .lean (privacy.py's TEXT), so the Lean model,
       the source of claims.json, is neither scanned for leaks nor counted as published. Scanning TTheory/ and sherlock/
       as public, and counting their claim texts as published (so an answer quoting them is no leak), would close both.
+      (1 Dec 17:0x, the author: yes to both. The check reads .lean now, and counts the Lean as published (TTheory/,
+      paper/proofs/, sherlock/Fishing/): three more H-AL quotations of it found and cleared that way; 0 leaks.)
 
 ## ISS-141: [T]-Theory as a Lean model: Lean the source, every "how many" a theorem — OPEN
 
