@@ -9553,6 +9553,18 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
 - [ ] Retire Method.Row (sherlock/Method, MethodQueries, the fishing rows) once nothing uses it.
 - [ ] P3's other registered rows: COID-BS-HEAT-1 (Black-Scholes to the heat equation, the worked external
       example: the transform proved), COID-PROP-1, COID-RG-5.
+      (1 Dec, Copilot) COID-BS-HEAT-1 done, in TTheory/P3.lean: the transform proved (`bs_of_heat`: x = log S, the
+      time reversal τ = σ²(T - t)/2, V = e^(αx+βτ) u; every classical heat solution, its derivatives part of its type,
+      gives a V with V_S, V_SS, V_t that satisfies Black-Scholes at every S > 0), a TTheory.Method.Row in the paper's
+      illustrative market (σ = 0.1, r = 5%, T = 1) with its control proved (time running forward, c = -σ²/2: the
+      residual is σ²(β + 1)e·u ≠ 0 already for e^(x+τ), Step E's "not parabolic"). P3: 10 claims, all
+      kernel-verified. The paper's assumed fourth item (regularity) is now the class's fields, so the transfer
+      assumes nothing; the open end moves to whether the option's own solution is in the class (its payoff has a
+      kink; the heat kernel smooths it for τ > 0, not proved), and the prediction reads what is proved (the paper's
+      "inherits parabolic smoothing" says more). Left: COID-PROP-1 and COID-RG-5, which need a choice of yours: the
+      companion has PROP-1's source (the resolvent (λI - W8)⁻¹ has its poles at W8's eigenvalues, provable now),
+      but the row's premise, a percept is a mode above threshold, is a modelling decision (what a percept is, as a
+      type), and RG-5 likewise (what a therapy's coupling is).
 - [x] Building: `lake build TTheory` runs modules in parallel (it does not honour LEAN_NUM_THREADS for
       jobs), so with another Lean build running it exceeds two processes; build one module per command.
       (29 Nov 03:xx, Copilot) `make lean-seq [MODULES="TTheory.P11 ..."]` (sherlock/lean_seq.py): the TTheory modules in
