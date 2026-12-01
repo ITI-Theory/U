@@ -10830,22 +10830,32 @@ you open the page, i type in box, next brings up next page". Copilot opened eigh
 each a verdict and a note (7 ok, 11 with findings). Earlier the same hour, on the first page, the question card's way
 back and the panels over the split view (fixed, ISS-138). Each finding below, in his words where they are short.
 
-- [ ] (one rule for every page; from the body map) "No back button or other nav ... whereami? ... fine as a side screen
+- [x] (one rule for every page; from the body map) "No back button or other nav ... whereami? ... fine as a side screen
       (tablet) of a main screen ... otherwise it's not part of anything": one shared strip on every standalone page
       (◂ THE SOMA MACHINE, WHEREAMI, the page's place among the others), not a button at the foot of a panel.
+      (1 Dec 18:5x, Copilot: done, pagenav.js on the 19 standalone pages: ◂ THE SOMA MACHINE, where the page is (its
+      group › the page), PAGES ▾ with every page by group (the body, the worlds, the mind, the machine); top centre, at
+      the foot on the voyage (its compass); hidden in a frame, with ?ui=clean and in a page's own clean or projecting mode;
+      the pages' checks pass.)
 - [ ] (the first page, THE WORLDS) "looks super, really does"; the top row is one line of buttons after the
       breadcrumb (4D 8D 11D, 2D 3D, SETTINGS, GUIDE, GALLERY, MUSIC ROOM, CINEMA, WRITERS, MOTHER, TELEMETRY): "i don't see
       how the rest of that line works": group it, as Pilot2ATC's two versions do. And THE WORLDS start opens at 11D, not
       the 4D start (the author: ok as it is? to ask).
-- [ ] (THE CHANGING ROOM) "TRY IT ON super cool ... an awesome OMG start ... white screen ... ended up on the Planck
+- [x] (THE CHANGING ROOM) "TRY IT ON super cool ... an awesome OMG start ... white screen ... ended up on the Planck
       boundary ... i need to end up somewhere AWESOME ... a mind palace, the neon cathedral, otherwise you lose the
       theatrical effect of a costume": THROUGH THE DOOR lands each costume at a place worth arriving at, without the white
       flash.
+      (1 Dec 18:5x, Copilot: done, each body's door opens on a place worth arriving at (ARRIVALS in changing.js): the
+      foam and the flock to fly through, the brain to the mind palace, the human to the neon cathedral, the rocks to
+      Glarus, the planet to T-2, the orbits to the system, the stars, black holes and galaxies to the deep sky, the
+      universe to its first sound, the web to THE WORLDS; the fade the door's gold light into black, not white.)
 - [ ] (THE VOYAGE) "a big cavern would be good to see as part of the tour ... slow down in the cavern"; and at the
       arrival (hand, by the left brachial, to the right toe) "looks broke": at σ 7 the camera in MANUAL, pitched -75°, off
       the line among coarse tubes. The camera on the line at the arrival, smoother tubes, the bed framed.
-- [ ] (THE TERRAIN) "looks great, flight is weird ... too near ground for the mesh relief we have": FLY higher, or the
+- [x] (THE TERRAIN) "looks great, flight is weird ... too near ground for the mesh relief we have": FLY higher, or the
       clearance with the RELIEF.
+      (1 Dec 19:0x, Copilot: FLY is a chase view now, 450 m up and 500 m back from the glider, looking along the boxes
+      ahead: the relief reads as mountains; the HUD keeps the glider's own height; check:terrain.)
 - [ ] (THE MOON, from the sky's strip) "moon flyby is very jittery, painful to watch": the judder at the flyby.
 - [ ] (THE USC SCREEN) "needs links etc": a claim to its paper, its chats, its issue; with the time slider and NEAR
       MISSES (ISS-081's form 2 decisions).
@@ -10862,8 +10872,11 @@ back and the panels over the split view (fixed, ISS-138). Each finding below, in
       click, a corner button, said on the screen).
       (1 Dec 18:3x, Copilot: fixed, PROJECT says "Esc brings it back", and a faint ◂ THE PANEL (Esc) waits in the corner;
       check:bodymap clicks it.)
-- [ ] (THE MEDIA-PACK TOUR) "move to quantum foam, top left panel overlap, then level view q foam, top left top right
+- [x] (THE MEDIA-PACK TOUR) "move to quantum foam, top left panel overlap, then level view q foam, top left top right
       panel overlap": a tour keeps a clean stage, the panels laid out or minimised per stop (as compare mode now does).
+      (1 Dec 18:5x, Copilot: done, a playing tour clears the stage: the floating panels minimised while it plays (the
+      tour's card and a question's kept), restored when it ends, never saved; the same rule as compare mode, one function,
+      main.js `syncStageLayout`.)
 - [x] Ok as they are: THE VESSEL ("cool"), THE DEEP SKY ("can't find an issue"), SIDEWAYS, A MADE-UP PLANET ("looks
       good"), THE MIND PALACE, THE BODY MAP (but the rule above), CYMATICS (but the NaN).
 

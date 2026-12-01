@@ -1,5 +1,5 @@
 // changing-check.mjs: THE CHANGING ROOM (changing.html, ISS-145): a body for every floor on the rail, each with its line
-// for a child; TRY IT ON morphs you into it; THROUGH THE DOOR opens the Soma Machine on that floor; back again, a
+// for a child; TRY IT ON morphs you into it; THROUGH THE DOOR opens a place on that floor worth arriving at; back again, a
 // postcard on the shelf. Screenshots bld/changing.png and bld/changing-postcard.png. Usage: npm run check:changing.
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
@@ -33,8 +33,8 @@ const w = await page.evaluate(() => ({ wearing: changing.wearing, morphing: chan
 ok(w.wearing === 'star' && !w.morphing && w.door, 'TRY IT ON: you are a star, and the door is open');
 await shot('changing');
 await page.click('#cr-door');
-await page.waitForURL(/index\.html#level=stellar/, { timeout: 30000 });
-ok(page.url().includes('index.html#level=stellar'), 'THROUGH THE DOOR: the Soma Machine on the stellar floor');
+await page.waitForURL(/deep\.html\?obj=d1/, { timeout: 30000 });
+ok(page.url().includes('deep.html?obj=d1'), 'THROUGH THE DOOR: the star arrives among the stars (the deep sky, D-1)');
 await page.waitForTimeout(3000);
 await page.goBack({ timeout: 60000 });
 await page.waitForFunction(() => window.changing && changing.postcards().length === 1, null, { timeout: 60000 }).catch(() => {});

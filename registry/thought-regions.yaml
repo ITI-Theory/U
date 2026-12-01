@@ -219,6 +219,12 @@ modules:
   TTheory.Atlas: [visual, v1]             # the Field Atlas: plates
   TTheory.Hall: [visual, v1]              # the app's hall
   TTheory.Course: [default, tpj]          # teaching
+  TTheory.ScaleTime: [cerebellum, cerebellum]  # each floor's own clock: timing (1 Dec)
+  TTheory.Reading: [attention, ips]       # the master equation read on each floor
+  TTheory.Browser: [control, dlpfc]       # the academic browser's type: formal rules
+  TTheory.MTheoryWeb: [attention, ips]    # M-theory's web: the dimensions
+  TTheory.CompactSpace: [attention, ips]  # the compact space, Tian-Yau
+  TTheory.P3Rows: [default, tpj]          # P3's other rows: co-identification, as P3
   TTheory.Books.Gateway: [default, pcc]
   TTheory.Books.Common: [default, pcc]
   TTheory.Books.Philosophy: [default, mpfc]

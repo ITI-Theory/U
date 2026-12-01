@@ -251,8 +251,12 @@ function animateFly(dt) {
   fly.s += fly.speed * dt * 2.5;
   if (fly.s >= pathLength - 60) return stopFly();
   const p = along(fly.s), q = along(fly.s + 260);
-  camera.position.copy(toScene(p.x, p.y, p.z + 25));
-  camera.lookAt(toScene(q.x, q.y, q.z));
+  // a chase view, behind and above the glider (the author's UAT, 1 Dec: "flight is weird ... too near ground for the mesh
+  // relief we have"): at the pathway's 150-250 m the 30 m mesh reads as triangles; from 450 m up and 500 m back it reads
+  // as mountains, the boxes ahead below. The HUD keeps the glider's own height.
+  const c = along(Math.max(0, fly.s - 500)), ahead = along(fly.s + 600);
+  camera.position.copy(toScene(c.x, c.y, Math.max(c.z, p.z) + 450));
+  camera.lookAt(toScene(ahead.x, ahead.y, ahead.z));
   let lit = 0;
   for (const b of boxes) { const ahead = b.userData.s > fly.s + 20; b.visible = ahead && lit < 4; if (b.visible) lit++; }
   const hdg = (Math.atan2(q.x - p.x, -(q.y - p.y)) * 180 / Math.PI + 360) % 360;

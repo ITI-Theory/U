@@ -30,7 +30,7 @@
   .card svg { display: block; width: 100%; height: 90px; background: #10213a; border-radius: 2px; }
   .card p { margin: 4px 2px 0; font-size: 10px; line-height: 1.3; }
   .card.new { outline: 3px solid #ffd166; }
-  #cr-fade { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; transition: opacity 1.2s; }
+  #cr-fade { position: fixed; inset: 0; background: radial-gradient(circle at 70% 45%, #ffd166 0%, #7a4a12 18%, #05070e 55%); opacity: 0; pointer-events: none; transition: opacity 1.2s; }
 </style>
 </head>
 <body>
@@ -48,5 +48,6 @@
 </div>
 <div id="cr-fade"></div>
 <script type="module" src="./changing.js"></script>
+<script type="module" src="./pagenav.js"></script>
 </body>
 </html>

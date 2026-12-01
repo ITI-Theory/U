@@ -189,12 +189,39 @@ function takeOff(talk) {
   if (talk) say('Back to yourself. Which one next?');
   tag();
 }
+// Where the door opens for each body: a place worth arriving at in it (the author's UAT, 1 Dec: "i need to end up
+// somewhere AWESOME ... a mind palace, the neon cathedral ... otherwise you lose the theatrical effect of a costume").
+// A floor not listed opens on its level view.
+const ARRIVALS = {
+  'quantum-foam': './index.html#voyage=flight&level=quantum-foam&dim=11&phi=0.3',
+  'string-boundary': './index.html#level=string-boundary&lens=on&dim=11',
+  'nuclear': './index.html#level=nuclear&lens=on&dim=8&contours=1',
+  'atomic': './index.html#q=hydrogen-feeling',
+  'molecular': './index.html#level=molecular&lens=on&dim=8&contours=1',
+  'cellular-synaptic': './index.html#voyage=neuron&dim=8&phi=0.4',
+  'whole-brain-cemi': './index.html#voyage=brain&dim=11&phi=0.5&palace=1&pf=7',
+  'human-vertebrate': './index.html#voyage=brain&dim=11&phi=0.5&cave=1',
+  'animal-swarm': './index.html#voyage=flight&level=animal-swarm&dim=11&phi=0.4',
+  'society-city': './index.html#q=crowd-mood',
+  'geological': './terrain.html',
+  'planetary': './planet.html?world=t2',
+  'orbital-system': './system.html',
+  'stellar': './deep.html?obj=d1',
+  'compact-object': './deep.html?obj=d7',
+  'galactic-disc': './deep.html?obj=d15',
+  'galactic-halo': './deep.html?obj=d9',
+  'galaxy-cluster': './deep.html?obj=d13',
+  'cosmic-filaments': './index.html#voyage=flight&level=cosmic-web&dim=11&phi=0.4',
+  'observable-universe': './index.html#q=early-universe-sound',
+  'cosmic-web': './index.html#voyage=worlds&dim=11',
+};
+
 function through() {
   if (state.wearing !== state.sel || state.leaving) return;
   const c = costumes[state.sel];
   try { sessionStorage.setItem(TRIP_KEY, JSON.stringify({ floor: c.floor, form: c.form })); } catch { /* no trip kept */ }
   say(`Off you go: floor ${c.n}, ${c.label}. Come back for your postcard.`);
-  state.leaving = { t: 0, to: `./index.html#level=${c.floor}&dim=4` };
+  state.leaving = { t: 0, to: ARRIVALS[c.floor] ?? `./index.html#level=${c.floor}&dim=4` };
 }
 
 // the shelf of postcards: each the body worn, drawn flat, and where it went

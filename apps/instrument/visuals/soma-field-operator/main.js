@@ -2643,25 +2643,34 @@ function hashForState() {
   return `#${params.toString()}`;
 }
 
-// Compare mode splits the view in two halves: the floating panels that would cover a body or its worked example are
-// minimised while it is on, and restored after (the author's UAT, 1 Dec: "elevator on left is over a body, so is hud").
+// A clean stage (the author's UAT, 1 Dec): compare mode splits the view in two halves, so the floating panels that would
+// cover a body or its worked example are minimised while it is on ("elevator on left is over a body, so is hud"); a
+// playing tour gets the whole stage ("move to quantum foam, top left panel overlap ... top right panel overlap"), its
+// card and a question's card kept. Restored after, and never saved (the reader's own layout stays as it was).
 const COMPARE_CLEARS = ['televator', 'eye-hud', 'state-dynamics'];
-let compareCleared = null;
-function syncCompareLayout(again = true) {
+const TOUR_CLEARS = ['televator', 'eye-hud', 'state-dynamics', 'elevator', 'morphism', 'sherlock', 'controls', 'mother', 'scribe'];
+let touring = false;
+let stageCleared = null;
+function syncStageLayout(again = true) {
   if (!panelManager?.minimise) return;
-  if (state.compare) {
-    compareCleared ??= [];
-    for (const id of COMPARE_CLEARS) if (!compareCleared.includes(id) && panelManager.minimise(id, true)) compareCleared.push(id);
+  const want = touring ? TOUR_CLEARS : state.compare ? COMPARE_CLEARS : [];
+  if (want.length) {
+    stageCleared ??= [];
+    for (const id of want) if (!stageCleared.includes(id) && panelManager.minimise(id, true)) stageCleared.push(id);
     // a panel the view opens after this (the state panel, with a question) is cleared too, once the view has settled
-    if (again) setTimeout(() => syncCompareLayout(false), 400);
-  } else if (compareCleared) {
-    for (const id of compareCleared) panelManager.minimise(id, false);
-    compareCleared = null;
+    if (again) setTimeout(() => syncStageLayout(false), 400);
+  }
+  if (stageCleared) {
+    for (const id of stageCleared.filter(id => !want.includes(id))) panelManager.minimise(id, false);
+    stageCleared = stageCleared.filter(id => want.includes(id));
+    if (!stageCleared.length) stageCleared = null;
   }
 }
+addEventListener('soma-tour-step', () => { if (!touring) { touring = true; syncStageLayout(); } });
+addEventListener('soma-tour-end', () => { touring = false; syncStageLayout(); });
 
 function writeHashState() {
-  syncCompareLayout();
+  syncStageLayout();
   if (suppressHashWrite) return;
   const nextHash = hashForState();
   if (location.hash !== nextHash) history.replaceState(null, '', nextHash);
