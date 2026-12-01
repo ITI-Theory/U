@@ -9793,6 +9793,12 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       floor showing the layers on; Sherlock checking a screen state against Soma(D, σ) (what is shown with D on is what
       the layers hold; nothing outside D appears: non-interference on the screen); and a model filled: a domain's
       layer at a floor from its book's chapter for that floor (empty where the book is silent).
+- [ ] (1 Dec 01:57, the author: "the issue of a full lean model for [T]-Theory, based on the books etc? surely ... this
+      now makes that structure much easier?") Yes: the books' 17 ledgers (TTheory/Books/*.lean) go into the browser as
+      the domains' layers. Missing: a floor for each ledger row: suggested by Sherlock from the row's words and the
+      Atlas's chapter map (seismic -> geological, Coulomb -> atomic ...), the author correcting; then a model of
+      Browser.Model whose Layer(d, σ) is book d's rows at floor σ (their statements, with their states), and a ledger
+      per floor: all the programme claims at the stellar floor across the books, the DOMAINS panel's content.
 
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — OPEN
 {{Tags area.app, area.sherlock, area.theory}}
