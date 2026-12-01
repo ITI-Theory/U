@@ -7364,9 +7364,18 @@ directly or through a core; 26 Nov, USC as Sherlock and MTC, the `{{usc:...}}` t
       (1 Dec) Done: docs/ARCHITECTURE.md, the map: the flow from the chats and the documents to the ledger, the
       Lean model, the export and the app; each part (Sherlock, the linker, MTC, Moriarty, the tags, the visual
       audit, the start) by its source and make target, pointed to, not copied. SHERLOCK.md points to it.
-- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261126_140957
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261126_140957
       nlm-format: open. The NotebookLM pack as Markdown with a USC manifest and an open agenda (the H-AL scope
       check's pack, 30 Nov, is the first).
+      (1 Dec, Copilot) Done: `make -C sherlock nlm-pack` (sherlock/nlm_pack.py, registry/nlm-packs.yaml) writes
+      bld/nlm/<pack>.md, one source: the manifest (each file at its commit and SHA-256, the claims claims.json
+      places in it with their states), the open agenda (those claims not verified or refuted, and the open ISSUES
+      boxes naming the files), then the files. The first pack is the night's theory (theory-2026-12-01: 8 files,
+      4 open claims, 3 boxes, 14k words), successor to the text pasted into HAL-THEORY by hand; the notebook now
+      has its sources.yaml (Me/notebooklm/HAL-THEORY), the pack in its `packs` group. Not uploaded: the
+      NotebookLM login has expired (`notebooklm login`, for the author); then `make -C Me/notebooklm load
+      NB=HAL-THEORY GROUPS=packs` and delete the hand-made source. The scope check's own pack waits on
+      HAL-UAT's decision (ISS-145).
 
 ## ISS-127: USM as a model: what the Soma Machine shows, and its options from 4D up — OPEN
 {{Tags area.app, area.sherlock, area.visualize, project.soma-field-operator}}
@@ -9199,6 +9208,14 @@ generated, not in git ... so we must export as artifacts ... am i right?"
       (29 Nov 22:xx, Copilot) Already one: the Lake package `OpenCyc` is sherlock/ (sherlock/lakefile.toml; U's
       lakefile requires it); its library `CycKB` is generated, one module per microtheory, into bld/sherlock/lean
       (`make -C sherlock lean-gen`; docs/SHERLOCK.md). Its release as a library of its own waits for the box above.
+- [ ] (1 Dec, Copilot) For the author: the privacy check (sherlock/privacy.py, release-check 14e) flagged the app's
+      claims.json: 40 runs of 12 words shared with H-AL's answers of 1 Dec (Me/notebooklm/hal-answers/
+      hal-theory-2026-12-01-answers.md). Checked: they run public to private (the Lean model's claim texts, committed
+      before the answers, quoted back by H-AL: "an isomorphism of the dimensions, not of the fields", the neutron star's
+      clock at 0.80 to 0.82), so claims.json is cleared in Me/Ops/privacy.yaml, as the question files were on 16 Oct.
+      Two things for you: confirm the clearing; and the check reads no .lean (privacy.py's TEXT), so the Lean model,
+      the source of claims.json, is neither scanned for leaks nor counted as published. Scanning TTheory/ and sherlock/
+      as public, and counting their claim texts as published (so an answer quoting them is no leak), would close both.
 
 ## ISS-141: [T]-Theory as a Lean model: Lean the source, every "how many" a theorem — OPEN
 

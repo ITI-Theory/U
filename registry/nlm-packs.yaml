@@ -1,0 +1,21 @@
+# NotebookLM packs (ISS-127 nlm-format): one Markdown source each, with a USC manifest and an open agenda.
+# Built by `make -C sherlock nlm-pack` (sherlock/nlm_pack.py) into bld/nlm/<pack>.md; loaded with
+# Me/notebooklm/load.py from a notebook's sources.yaml (path U/bld/nlm/<pack>.md).
+packs:
+  theory-2026-12-01:
+    title: "The theory added on 30 Nov to 1 Dec 2026 (the Lean model and drafts)"
+    for: HAL-THEORY
+    questions: uat/hal-theory-2026-12-01.md
+    about: >-
+      The night's theory, not yet in any paper: each floor's own sign, scale time, the academic browser's type,
+      M-theory's web and its compact space, the linearised floors and the M-theory fishing; with P11's scale-time
+      draft and the floors' bait.
+    files:
+      - TTheory/Reading.lean
+      - TTheory/ScaleTime.lean
+      - TTheory/Browser.lean
+      - TTheory/MTheoryWeb.lean
+      - TTheory/CompactSpace.lean
+      - sherlock/Fishing/Linear.lean
+      - sherlock/Fishing/MTheory.lean
+      - paper/soma/zoomable-somatic-field/drafts/4.3-scale-time.md

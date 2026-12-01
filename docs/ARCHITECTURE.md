@@ -82,4 +82,6 @@ the documents (papers, books) ──► affidavits (claims) ──► the ledger
   as Lean, held to the Makefile (`sherlock/UscHow.lean`, `make -C sherlock how`).
 - **H-AL and MOTHER** (`apps/instrument/mother/`: NotebookLM notebooks over the chats and the papers; `HAL hal ask`,
   `HAL mother ask --compare` beside a mainstream baseline; question files by `uat/scripts/hal_uat.py`, answers into
-  `Me/notebooklm/hal-answers/`).
+  `Me/notebooklm/hal-answers/`). What goes into a notebook is Markdown: a **pack** (`sherlock/nlm_pack.py`,
+  `registry/nlm-packs.yaml`, `make -C sherlock nlm-pack`) is one source with a USC manifest (each file at its commit and
+  hash, its claims and their states) and an open agenda (its open claims and boxes), loaded by `Me/notebooklm/load.py`.

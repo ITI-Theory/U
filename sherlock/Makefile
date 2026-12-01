@@ -16,7 +16,7 @@ NEXTKB_URL := https://www.qrg.northwestern.edu/nextkb/nextkb_files_20190107.zip
 NEXTKB_ZIP := $(RAW)/nextkb_files_20190107.zip
 NEXTKB_SHA := 5489856b64c9db1c69965ecb6a9a82382ddffd3fdf76c571b8bbde97405d7b79
 
-.PHONY: before-after bait-floors book-floors devgraph footprint how cite chat-pages chat-markup usc-lsp layer-check equations-match ai-use cover-letters counts-check axioms usm-links field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
+.PHONY: before-after bait-floors book-floors nlm-pack devgraph footprint how cite chat-pages chat-markup usc-lsp layer-check equations-match ai-use cover-letters counts-check axioms usm-links field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
 
 help:
 	$(info Sherlock (ISS-055), outputs in bld/sherlock/)
@@ -71,6 +71,7 @@ help:
 	$(info   graph       the claim graphs: what rests on a refuted claim, each document's ledger (bld/usc/graph/*.svg; ISS-136))
 	$(info   usm-data    the app's data from the model: W8 and the mechanisms, the hall's doors (apps/.../public/model/; ISS-141))
 	$(info   book-floors each book's ledger row on a floor (registry/book-floors.yaml) and the DOMAINS panel's layers (ISS-141))
+	$(info   nlm-pack    NotebookLM packs: one Markdown source each, a USC manifest and an open agenda (registry/nlm-packs.yaml, bld/nlm/; ISS-127))
 	$(info   usc-lsp     USC's language server, checked as an editor uses it (sherlock/usc_lsp.py; ISS-129))
 	$(info   equations-match each master equation in a normal form against the model's sign (bld/sherlock/equations-match.txt; ISS-128))
 	$(info   ai-use      each paper's AI-use declaration, and the commits it is written from (bld/sherlock/ai-use.md; ISS-137))
@@ -336,6 +337,10 @@ usm-data: export
 book-floors:
 	$(PYTHON) book_floors.py suggest
 	$(PYTHON) book_floors.py app
+
+# NotebookLM packs (ISS-127 nlm-format): PACK=<name> for one, all by default
+nlm-pack:
+	$(PYTHON) nlm_pack.py $(PACK)
 
 # The visualisation contract (ISS-127): the core's concepts against the Soma Machine's model; shown, missing,
 # wrong, and the switches no concept claims (unbacked).
