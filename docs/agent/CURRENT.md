@@ -32,7 +32,14 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   pathway's magenta boxes with FLY; next, the currents at every floor (ISS-127's new box). THE WORLDS (moon.html,
   ISS-148): a made-up moon from a SpaceEngine-style spec (registry/worlds.yaml), DRIFT, ZOOM, FLYBY and DESCENT with
   the HUD; UP AND AWAY from Glarus. THE CHANGING ROOM (changing.html, ISS-145; after the shape of Mr Benn, the
-  programme's own): a body per floor, try it on, through the door, a postcard back; a third START. A publicity hero shot
+  programme's own): a body per floor, try it on, through the door, a postcard back; a third START.
+- **1 Dec, 01:00 to 02:30: the floor type.** CURRENTS (each floor's real flow over the view, registry/currents.yaml).
+  Scale time, kept apart from relativity (TTheory/ScaleTime.lean; P11 4.3 drafted for the author in
+  paper/soma/zoomable-somatic-field/drafts/). The master equation's sign by floor, read off each floor's equation, and
+  the field's rank (TTheory/Reading.lean: the -δ rule holds on every floor; gravity's floors are k = 0, Newton; the
+  tensor gap under the gauges as a microtheory); the generator checks the table, BY LEVEL draws it. The before/after
+  pictures made from the model (`make -C sherlock before-after`); the fishing's bait follows the model
+  (`make -C sherlock bait-floors`). Lean checked file by file; the full build waits (author: "hold off the full build"). A publicity hero shot
   (`npm run publicity`, bld/publicity/) waits for the author's pick.
 
 - **The vessel (ISS-145, the author's design, 30 Nov).** The Soma Machine as a round sub drawn in lines (ship.html,
