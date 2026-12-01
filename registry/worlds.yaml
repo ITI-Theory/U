@@ -39,3 +39,71 @@ worlds:
       zoom: { seconds: 9, note: "Zooming in to mimic a crash (prompt 12)." }
       flyby: { altitude_km: 60, note: "A low orbit, the terminator crossed, our HUD over it." }
       descent: { site: { lat: 10, lon: -32 }, note: "Down the magenta boxes to a landing site in the low morning sun." }
+  - id: t2
+    name: "T-2"
+    note: "The first made-up planet: continents and seas, an atmosphere, weather and seasons from its tilt; a name to come."
+    kind: Planet
+    class: Terra
+    radius_km: 5900
+    mass_earth: 0.82
+    Obliquity: 27              # degrees: the tilt, the seasons' cause
+    RotationPeriod: 26         # hours (a day)
+    Period: 1.3                # years (its year)
+    surface:
+      Randomize: 4404
+      mainFreq: 1.6            # the continents
+      seaLevel: 0.52           # the share of the height range under water (SpaceEngine's Ocean Height, relative)
+      montesFreq: 7
+      montesMagn: 0.35
+      tropicLatitude: 0.4      # sine of the tropics' edge (the dry belts lie just outside)
+      icecapLatitude: 0.86     # sine of the ice caps' edge at the equinox
+      snowLevel: 0.78          # relative height of snow on the mountains
+      BumpHeight: 11
+      colorSea: [0.03, 0.10, 0.22]
+      colorShelf: [0.06, 0.24, 0.36]
+      colorBeach: [0.76, 0.70, 0.52]
+      colorDesert: [0.74, 0.58, 0.36]
+      colorLowland: [0.20, 0.36, 0.16]
+      colorUpland: [0.34, 0.38, 0.22]
+      colorRock: [0.42, 0.38, 0.34]
+      colorSnow: [0.95, 0.96, 0.98]
+    clouds:
+      Height: 8                # km
+      Velocity: 0.03           # km/s at the equator, relative to the surface
+      Coverage: 0.45
+      mainFreq: 2.2
+    atmosphere:
+      Height: 90               # km
+      color: [0.35, 0.55, 1.0] # the day sky's scattered blue (ours: the colour, SpaceEngine names a model)
+    sun: { azimuth: 38, elevation: 0 }   # ours: from the front left, so the day side faces you
+  - id: t3
+    name: "T-3"
+    note: "The first made-up gas giant: bands that turn at their own speeds, storms, and rings; a name to come."
+    kind: Planet
+    class: GasGiant
+    radius_km: 64000
+    mass_earth: 260
+    Obliquity: 18
+    RotationPeriod: 11
+    Period: 14
+    surface:
+      Randomize: 909
+      stripeZones: 9           # the bands
+      stripeFluct: 0.5         # their randomness
+      stripeTwist: 0.35        # their twisting
+      cycloneMagn: 1.0
+      cycloneDensity: 0.5      # how many storms
+      colorLayer0: [0.82, 0.74, 0.60]
+      colorLayer1: [0.70, 0.52, 0.38]
+      colorLayer2: [0.90, 0.85, 0.76]
+      colorLayer3: [0.58, 0.40, 0.30]
+      colorLayer4: [0.86, 0.80, 0.68]
+      colorLayer5: [0.66, 0.56, 0.48]
+      colorLayer6: [0.93, 0.90, 0.84]
+      colorLayer7: [0.52, 0.42, 0.36]
+    rings:
+      InnerRadius: 1.35        # in planet radii (ours; SpaceEngine gives km)
+      OuterRadius: 2.25
+      color: [0.82, 0.76, 0.66]
+    sun: { azimuth: 52, elevation: 8 }
+

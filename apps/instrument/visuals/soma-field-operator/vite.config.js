@@ -33,6 +33,7 @@ export default defineConfig({
         chart: fileURLToPath(new URL("./chart.html", import.meta.url)),
         terrain: fileURLToPath(new URL("./terrain.html", import.meta.url)),
         moon: fileURLToPath(new URL("./moon.html", import.meta.url)),
+        planet: fileURLToPath(new URL("./planet.html", import.meta.url)),
         changing: fileURLToPath(new URL("./changing.html", import.meta.url)),
       },
     },

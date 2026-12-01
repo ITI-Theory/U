@@ -10481,9 +10481,17 @@ nebulae: 20261027_221653):
       ZOOM (the "crash"), FLYBY (a low orbit, the HUD, the speed from the spec's mass and radius), DESCENT (down the
       magenta boxes to a site in the low sun); ANOTHER MOON (another seed). UP AND AWAY ▲ on the terrain climbs off
       Glarus into it. `check:moon` (9 checks; `quality=low` for software rendering).
-- [ ] Phase 2: the planet classes from the same spec: an atmosphere, cloud layers that move (weather), seasons from the
+- [x] Phase 2: the planet classes from the same spec: an atmosphere, cloud layers that move (weather), seasons from the
       tilt (the ice caps and the colours following the year), oceans; a gas giant's stripes and storms; rings; an
       asteroid and a comet; then a system, the bodies on their orbits.
+      (02:13, Copilot: two made-up bodies more in registry/worlds.yaml (SpaceEngine's words: Obliquity, RotationPeriod,
+      Period, the eight-colour table, Clouds, Atmosphere, stripeZones, cyclones, Rings): planet.html: T-2, Terra-class:
+      continents and seas, a climate from latitude, the season's sun and height (the ice caps and snow line moving a
+      fraction of the tilt, the winter hemisphere browning, dry belts outside the tropics), clouds drifting in smooth
+      bands with storm swirls and renewing (no shear pile-up), the atmosphere's rim reddening at the terminator; SEASON
+      and YEAR. T-3, a gas giant: bands at their own speeds, storms, rings with the planet's shadow. The picker T-1, T-2,
+      T-3. `check:planet` (5 checks; the sun 27° north at a quarter of the year, 27° south at three quarters). Left: an
+      asteroid and a comet; a system on its orbits.)
 - [ ] Phase 3: the deep sky as made-up forms on their floors: stars by class, the compact objects, clusters, nebulae,
       galaxies by Hubble type.
 - [ ] Phase 4 (ISS-112): write a SpaceEngine catalogue (.sc) from registry/worlds.yaml for the author's own copy.
