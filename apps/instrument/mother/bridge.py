@@ -843,6 +843,21 @@ def board_get() -> dict:
     return {**json.loads(r.stdout), "focus": BOARD_FOCUS}
 
 
+def board_thoughts() -> dict:
+    r = _kanban("thoughts")
+    return json.loads(r.stdout) if r.returncode == 0 else {"error": (r.stderr or r.stdout).strip()[-400:]}
+
+
+def board_said(stamp: str, thread: str) -> dict:
+    if not (re.fullmatch(r"\d{8}_\d{2,6}", stamp or "") and re.fullmatch(r"[\w.-]{1,80}", thread or "")):
+        return {"ok": False, "error": "a chat's stamp and a thread id"}
+    r = _kanban("said", stamp, thread)
+    try:
+        return json.loads(r.stdout)
+    except ValueError:
+        return {"ok": False, "error": (r.stderr or r.stdout).strip()[-400:]}
+
+
 def board_move(iid: str, column: str, note: str = "") -> dict:
     if not re.fullmatch(r"ISS-\d{1,4}", iid or "") or column not in BOARD_COLUMNS or len(note) > 200:
         return {"ok": False, "error": "an issue (ISS-NNN) and a column: " + ", ".join(BOARD_COLUMNS)}
@@ -977,12 +992,14 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/keys/layout":
             self._json(200, keys_layout())
             return
-        if self.path in ("/board", "/board/focus"):
+        if route in ("/board", "/board/focus", "/board/thoughts", "/board/said"):
             if not self._origin_ok():
                 self._json(403, {"error": "local origins only"})
                 return
             try:
-                self._json(200, board_get() if self.path == "/board" else BOARD_FOCUS)
+                q = parse_qs(urlparse(self.path).query)
+                self._json(200, board_get() if route == "/board" else board_thoughts() if route == "/board/thoughts"
+                           else board_said(q.get("stamp", [""])[0], q.get("id", [""])[0]) if route == "/board/said" else BOARD_FOCUS)
             except Exception as error:
                 self._json(500, {"error": f"{type(error).__name__}: {error}"})
             return

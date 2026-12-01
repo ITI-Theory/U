@@ -15,6 +15,8 @@ docs/agent/views/author.md), and the chats' threads queued to it (the affidavits
     python sherlock/kanban.py                       # the board as JSON (the browser's board.html, usc.nvim's :UscBoard)
     python sherlock/kanban.py move ISS-NNN COLUMN [NOTE]   # COLUMN: next, doing, hold, uat, backlog (off the board)
     python sherlock/kanban.py text                  # the board as plain text
+    python sherlock/kanban.py thoughts              # the chats' threads, for the board's THOUGHTS side (JSON)
+    python sherlock/kanban.py said STAMP THREAD     # what was originally said: the thread's prompts, from the chat
 """
 from __future__ import annotations
 
@@ -153,6 +155,51 @@ def board() -> dict:
                          "cards": cols[k]} for k in COLUMNS], "warnings": warnings}
 
 
+def thoughts() -> dict:
+    """The thoughts: every chat thread (the affidavits) with its fate, concepts, product and issue, for the board's
+    THOUGHTS side (the author, 1 Dec: "ideas/tasks are todo items ... these are ideas, concepts, thoughts ... slice and
+    spice and see what was originally said"). Personal threads are counted, never listed (chats.PRIVATE, as `ideas`)."""
+    _, issues = chats.parse_issues()
+    titles = {f"ISS-{i['id']:03d}": i["title"] for i in issues}
+    out, private = [], 0
+    for path in chats.all_affs():
+        aff = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        stamp = chats.stamp_of(path.stem)
+        for t in aff.get("threads") or []:
+            own = set(t.get("concepts") or [])
+            cs = own | set(aff.get("concepts") or [])
+            topic = " ".join(str(t.get("topic", "")).split())
+            if own & chats.PRIVATE or not (cs - chats.PRIVATE) or chats.PERSONAL_HINT.search(topic):
+                private += 1
+                continue
+            product = next((k for k, v in chats.PRODUCTS.items() if own & v), None) or next(
+                (k for k, v in chats.PRODUCTS.items() if cs & v), "Ops")
+            ref = str(t.get("ref") or "")
+            issue = f"ISS-{int(m[1]):03d}" if (m := re.search(r"ISS-(\d+)", ref)) else ""
+            out.append({"key": f"{stamp}/{t.get('id', '')}", "stamp": stamp, "chat": path.stem[len(stamp) + 1:][:60],
+                        "date": f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]}", "id": t.get("id", ""), "topic": topic,
+                        "status": t.get("status", ""), "fate": t.get("disposition", "untriaged"), "ref": ref,
+                        "issue": issue, "issueTitle": titles.get(issue, ""), "concepts": sorted(own),
+                        "product": product, "prompts": t.get("prompts") or []})
+    return {"thoughts": out, "private": private, "generated": dt.datetime.now().isoformat(timespec="seconds")}
+
+
+def said(stamp: str, thread: str) -> dict:
+    """What was originally said: the author's prompts the thread is made of, from the chat itself."""
+    aff = next((a for a in chats.all_affs() if chats.stamp_of(a.stem) == stamp), None)
+    if aff is None:
+        return {"ok": False, "error": f"no chat {stamp}"}
+    t = next((x for x in (yaml.safe_load(aff.read_text(encoding="utf-8")) or {}).get("threads") or [] if x.get("id") == thread), None)
+    if t is None:
+        return {"ok": False, "error": f"no thread {thread} in {stamp}"}
+    chat = chats.chat_for(aff)
+    if not chat.exists():
+        return {"ok": False, "error": f"the chat file is not here ({chat.name})"}
+    by = {p["index"]: p for p in chats.parse(chat)["prompts"]}
+    return {"ok": True, "chat": chat.name, "prompts": [{"index": n, "time": by[n]["time"], "line": by[n]["line"],
+                                                         "text": by[n]["text"][:1500]} for n in t.get("prompts") or [] if n in by]}
+
+
 def move(iid: str, column: str, note: str = "") -> dict:
     iid = f"ISS-{int(re.sub(r'(?i)^ISS-', '', iid)):03d}"
     column = column.lower()
@@ -199,6 +246,12 @@ def main(argv: list[str]) -> int:
         r = move(argv[1], argv[2], " ".join(argv[3:]))
         print(json.dumps(r))
         return 0 if r["ok"] else 1
+    if argv[:1] == ["thoughts"]:
+        print(json.dumps(thoughts(), ensure_ascii=False))
+        return 0
+    if argv[:1] == ["said"] and len(argv) == 3:
+        print(json.dumps(said(argv[1], argv[2]), ensure_ascii=False))
+        return 0
     b = board()
     print(text(b) if argv[:1] == ["text"] else json.dumps(b, ensure_ascii=False))
     return 0

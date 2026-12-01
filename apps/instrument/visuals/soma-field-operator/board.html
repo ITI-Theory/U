@@ -6,12 +6,27 @@
 <title>The board · the Soma Machine</title>
 <style>
   html, body { margin: 0; height: 100%; background: #05070e; color: #e8eefc; font: 13px/1.35 'Space Mono', Consolas, monospace; }
-  #bd { display: grid; grid-template-rows: auto 1fr auto; height: 100%; }
+  #bd { display: grid; grid-template-rows: auto auto 1fr auto; height: 100%; }
   #bd-bar { display: flex; gap: 12px; align-items: baseline; padding: 8px 14px; border-bottom: 1px solid rgba(94,231,255,.3); }
   #bd-bar b { color: #5ee7ff; letter-spacing: .08em; }
   #bd-bar .pair { margin-left: auto; font-size: 11px; color: #9fb4ff; }
   #bd-bar .pair.on { color: #7dffb2; }
-  #bd-main { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(180px, .7fr) minmax(0, 1.3fr); gap: 10px; padding: 10px; min-height: 0; }
+  #bd-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 30%); gap: 10px; padding: 10px; min-height: 0; }
+  .cols { display: flex; gap: 10px; overflow-x: auto; min-height: 0; }
+  .cols > .col { flex: 0 0 260px; }
+  .col.wide { min-height: 0; }
+  #bd-graph { width: 100%; height: 100%; min-height: 400px; }
+  #bd-tools { display: flex; gap: 6px; align-items: center; padding: 6px 14px; border-bottom: 1px solid #1b2233; flex-wrap: wrap; }
+  #bd-tools button, .chip { font: 700 11px 'Space Mono', monospace; color: #9fb4ff; background: #0b1020; border: 1px solid #24304d; padding: 3px 8px; cursor: pointer; border-radius: 3px; }
+  #bd-tools button.on { color: #05070e; background: #5ee7ff; border-color: #5ee7ff; }
+  #bd-q { flex: 1; min-width: 260px; font: 12px 'Space Mono', monospace; background: #070a16; color: #e8eefc; border: 1px solid #24304d; padding: 4px 8px; }
+  #bd-by { font: 12px 'Space Mono', monospace; background: #070a16; color: #e8eefc; border: 1px solid #24304d; }
+  .chip { margin: 2px 2px 2px 0; color: #ffd166; }
+  .more { color: #9fb4ff; font-size: 11px; padding: 4px; }
+  blockquote { margin: 6px 0; padding: 6px 8px; border-left: 3px solid #ffd166; background: #0b1020; white-space: pre-wrap; }
+  .badge.fate-implemented { background: #3fae7a; color: #05070e; } .badge.fate-queued { background: #5ee7ff; color: #05070e; }
+  .badge.fate-discarded { background: #555b70; } .badge.fate-parked { background: #9fb4ff; color: #05070e; }
+  .card-col #bd-detail { flex: 1; }
   .col { display: flex; flex-direction: column; min-height: 0; border: 1px solid #1b2233; border-radius: 6px; background: #070a16; }
   .col h2 { margin: 0; padding: 8px 10px; font-size: 12px; letter-spacing: .1em; color: #5ee7ff; display: flex; justify-content: space-between; border-bottom: 1px solid #1b2233; }
   .col h2 .n.over { color: #ff4d6d; }
@@ -43,6 +58,13 @@
 <body>
 <div id="bd">
   <header id="bd-bar"><b>THE BOARD</b><span id="bd-sum"></span><span class="pair" id="bd-pair">usc-vim: not paired</span></header>
+  <header id="bd-tools">
+    <button type="button" data-side="thoughts">THOUGHTS</button><button type="button" data-side="issues">ISSUES</button>
+    <input id="bd-q" type="search" placeholder="slice by tokens: concept:Televator fate:queued product:USM issue:ISS-127 month:2026-11 -fate:discarded words" aria-label="Filter by tokens">
+    <button type="button" id="bd-clear">CLEAR</button>
+    <label>GROUP BY <select id="bd-by" aria-label="Group by"></select></label>
+    <button type="button" data-view="columns">COLUMNS</button><button type="button" data-view="graph">GRAPH</button>
+  </header>
   <main id="bd-main" aria-live="polite"></main>
   <footer id="bd-status">reading the board from the bridge ...</footer>
 </div>

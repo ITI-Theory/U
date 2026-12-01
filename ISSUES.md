@@ -10355,6 +10355,20 @@ Findings, as the author meets them:
       both ways, live). ISSUES.md is never changed by a move; its statuses still win where nothing is placed (11
       issues are IN-PROGRESS there: the board shows 7 in progress against a limit of 3, the four not placed by hand
       named). Fixed on the way: `:UscIssues`' x and n on a box whose text wraps straight after its note.
+- [x] (1 Dec 17:1x, the author's UAT of the board: "fantastic ... needs more links between things, easy switch to graph
+      view, better filtering, or group by ... slice and spice ... by tokens ... this is a normal kanban ... boring ... we
+      have thoughts ... and see what was originally said ... ideas/tasks are todo items, these are ideas, concepts,
+      thoughts ... similar, but not the same") THE BOARD's THOUGHTS side, its default: the 523 chat threads (34
+      personal counted, not listed), a slice of tokens (fate:, product:, concept:, issue:, month:, chat:, a word; - to
+      negate) grouped by fate, product, concept, issue, month or chat, drawn as COLUMNS or as a GRAPH (Cytoscape: each
+      thought linked to its concepts, its issue and its chat); a click shows what was originally said (the author's own
+      prompts, from the chat: kanban.py said, the bridge's /board/said), and every link on it narrows the slice; the
+      issues' side takes the same tokens (column:, need:dev ...). The slice lives in the address. check:board 17.
+- [ ] (1 Dec 17:1x, the author: "links to a mind palace with the now smaller kanban view perhaps? a MP of 1000 thoughts
+      is a graph, a MP is smaller ... or maybe a MP is just a small view on a big graph?") Copilot: yes, one graph and
+      three drawings of a slice: COLUMNS (the kanban), GRAPH (the network), and the PALACE: the slice's groups as rooms
+      and its few thoughts as the places in them (the method of loci: a handful per room), walked in the existing
+      palace (voyage=brain&palace=1). Next: PALACE as the board's third view, a slice sent to the palace.
 
 ## ISS-145: The Soma Machine as a vessel: start in the ship, see the zoom as in the film — OPEN
 {{Tags area.app}}
