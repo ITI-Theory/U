@@ -37,6 +37,7 @@
     "check:domains": "node scripts/domains-check.mjs",
     "check:system": "node scripts/system-check.mjs",
     "check:deep": "node scripts/deep-check.mjs",
+    "check:sky": "node scripts/sky-check.mjs",
     "check:changing": "node scripts/changing-check.mjs",
     "check:currents": "node scripts/currents-check.mjs",
     "check:fly": "node scripts/fly-check.mjs",

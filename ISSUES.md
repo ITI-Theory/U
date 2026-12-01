@@ -10608,9 +10608,23 @@ nebulae: 20261027_221653):
       star fields (bulge, disc, arms of young stars and pink knots, dust lanes, the bar) and a quasar with jets.
       `check:deep` (27: every object drawn without errors, and its numbers); the worlds' nav on every page.
 - [ ] Phase 4 (ISS-112): write a SpaceEngine catalogue (.sc) from registry/worlds.yaml for the author's own copy.
-- [ ] The sky over Glarus: light and air (the author: "links to air pollution sites/maps? or better, we generate?").
+- [x] The sky over Glarus: light and air (the author: "links to air pollution sites/maps? or better, we generate?").
       Links first (a light-pollution map, the Copernicus air-quality service); generating it ourselves needs the
       night-lights data (open, with its credit). The author's call.
-- [ ] The look on a real GPU: the checks render in software at low quality; the author to see moon.html at full
+      (1 Dec 05:xx, the author: "generate sky ourself") sky.html, generated without a night-lights dataset: from three
+      places in the arena (the pass, the summit, the valley floor) the real horizon, each direction's mountains out to
+      60 km from four Copernicus DEM tiles with the Earth's curvature and refraction (scripts/sky-prep.py: the mountains
+      hide 8%, 0% and 38% of the sky); the towns' glow by Walker's law (I = 0.01 P d^-2.5, 17 towns within 100 km, by
+      position and population only, never named), domes low towards each, the zenith taking half; the air's haze τ
+      (extinction 1.086 (τ + τ_R) per airmass, Koschmieder's visibility), haze spreading the glow (ours, qualitative);
+      made-up stars with the real sky's counts by magnitude and a made-up Milky Way, shown to the naked-eye limit from
+      the sky's brightness (and the Bortle class, roughly). Tonight at the pass: 21.70 mag/arcsec², Bortle ~3, limit 6.5,
+      ~2,700 stars; LIGHTS OUT 22.00 and ~3,200; ×4 21.11 and ~2,000; haze τ 0.5 11 km and ~900. `check:sky` (8).
+- [x] The look on a real GPU: the checks render in software at low quality; the author to see moon.html at full
       quality (fine thin dark lines along some crater rims in the low-quality pictures, to check).
+      (1 Dec 05:xx, Copilot, through VS Code's browser on the author's machine) It renders on the Intel Iris Xe at
+      2509 × 1322: the sky smooth (stars scaled up with the window's height); the black hole at 10 frames a second, so
+      the heavy shaders (the black hole, the nebulae) now adapt their resolution to hold ~30 (35 at half resolution).
+      The laptop also has an NVIDIA T550 that no app is set to use: Windows Settings → System → Display → Graphics →
+      VS Code and the browser → High performance (the author's, when convenient: restarting VS Code ends the session).
 

@@ -554,8 +554,23 @@ $('dp-seed').onclick = () => { const u = new URL(location.href); u.searchParams.
 if (!['Cluster', 'Galaxy', 'Nebula'].includes(obj.kind)) $('dp-seed').style.display = 'none';
 
 const clock = new THREE.Clock();
+// the heavy shaders (the ray-traced black hole, the ray-marched nebulae) keep their pace on any GPU: fewer pixels when
+// the frame rate falls under ~28, more when there is room (up to the screen's own)
+const HEAVY = ['BlackHole', 'Nebula'].includes(obj.kind);
+let pr = renderer.getPixelRatio(), frames = 0, tFps = 0;
 renderer.setAnimationLoop(() => {
   const dt = Math.min(0.05, clock.getDelta());
+  if (HEAVY && !LOW) {
+    frames++;
+    const now = performance.now();
+    if (!tFps) tFps = now;
+    if (now - tFps > 1000) {
+      const fps = frames * 1000 / (now - tFps); frames = 0; tFps = now;
+      const next = fps < 28 ? Math.max(0.35, pr * 0.8) : fps > 50 ? Math.min(Math.min(2, devicePixelRatio), pr * 1.1) : pr;
+      if (Math.abs(next - pr) > 0.01) { pr = next; renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight); }
+      out.numbers.fps = fps; out.numbers.pixelRatio = pr;
+    }
+  }
   common.uTime.value += dt;
   if (state.spin || obj.kind === 'BlackHole' || obj.kind === 'NeutronStar') out.update(dt);
   $('dp-hud').textContent = out.hud.join('\n');

@@ -37,6 +37,7 @@ export default defineConfig({
         small: fileURLToPath(new URL("./small.html", import.meta.url)),
         system: fileURLToPath(new URL("./system.html", import.meta.url)),
         deep: fileURLToPath(new URL("./deep.html", import.meta.url)),
+        sky: fileURLToPath(new URL("./sky.html", import.meta.url)),
         changing: fileURLToPath(new URL("./changing.html", import.meta.url)),
       },
     },
