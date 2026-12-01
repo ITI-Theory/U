@@ -62,6 +62,9 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   THE WORLDS phase 2 done (ISS-148): T-4 an asteroid and T-5 a comet (small.html: craters in octaves, tumbling, escape
   velocity; the comet's coma and two tails along its orbit), their star T-0, and system.html (all five on Kepler
   orbits, the comet's tail growing near the star; orbits.js).
+- **1 Dec, 04:40 to 05:00: DOMAINS.** The academic browser in the app (domains.js, ISS-141): fourteen switches, the
+  panel listing each domain's book rows at the floor in view, the view untouched (`check:domains`); the rows' floors
+  suggested by Sherlock (sherlock/book_floors.py, registry/book-floors.yaml), for the author to confirm.
 
 - **The vessel (ISS-145, the author's design, 30 Nov).** The Soma Machine as a round sub drawn in lines (ship.html,
   VESSEL in the Engine Room): WIRE (density, a pencil sketch), FIELD (the hull breathes, shocks down the wires, POKE

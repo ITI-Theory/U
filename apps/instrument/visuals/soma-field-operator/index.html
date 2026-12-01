@@ -165,6 +165,10 @@
           <label><input id="lens-response" type="checkbox" checked /> RESPONSE</label>
           <label><input id="lens-mirror" type="checkbox" /> MIRROR</label>
         </fieldset>
+        <fieldset class="domain-layers" aria-label="Domains: the academic browser" title="Switch on a domain to see its book's claims on this floor, beside the physics, never changing it (TTheory/Browser.lean)">
+          <legend>DOMAINS</legend>
+          <div id="domain-switches"></div>
+        </fieldset>
         <fieldset class="style-layers" aria-label="Rice: visual customisation" title="Rice: visual customisation, as in Linux ricing. All off gives a plain line drawing.">
           <legend>RICE</legend>
           <label title="Fluorescence-microscopy colours for cells and molecules; emission glow for atoms"><input id="style-fluorescence" type="checkbox" autocomplete="off" checked /> FLUORESCENCE</label>
@@ -282,6 +286,7 @@
       <p class="field-note">M4: BODY / P3: PROPAGATOR + EMF / L1: LIMBIC / C3: CORTEX + MIND</p>
     </main>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.27/dist/katex.min.js" integrity="sha384-2B8pfmZZ6JlVoScJm/5hQfNS2TI/6hPqDZInzzPc8oHpN5SgeNOf4LzREO6p5YtZ" crossorigin="anonymous"></script>
+    <aside id="domains-panel" aria-label="The domains' layers at this floor" aria-live="polite" hidden></aside>
     <script type="module" src="./main.js"></script>
   </body>
 </html>

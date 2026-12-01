@@ -3,6 +3,7 @@ import { displayName } from './names.js';
 import * as THREE from 'three';
 import { leanTowers, scribeIndex, levelFigures, currents as currentsData } from './generated/app-data.js';
 import { createCurrents } from './currents.js';
+import { createDomains } from './domains.js';
 import { levels as registryLevels, paths as registryPaths, models as registryModels, eras as registryEras, lenses as registryLenses, coverage as registryCoverage, zUSFAbstract, sourceResolver, examples as registryExamples, questions as registryQuestions, reading as registryReading, concepts as registryConcepts, reminders as registryReminders } from './generated/app-data.js';
 import { appraisalDimensions, bodyGrid } from './human-affect.js';
 import { getScaleMorphism } from './scale-morphisms.js';
@@ -862,6 +863,9 @@ const quantumFoam = get('quantum-foam').create(scene, THREE);
 const thoughtSparks = get('thought-sparks').create(scene, THREE);
 const rhymes = get('rhymes').create(scene, THREE);
 const currentsLayer = createCurrents(canvas, currentsData);
+// DOMAINS: the academic browser's layers at the floor in view (domains.js, ISS-141); they never touch the view
+const domainsPanel = createDomains(document.getElementById('domain-switches'), document.getElementById('domains-panel'));
+window.__somaDomains = domainsPanel;
 
 const cellularDensityCanvas = document.createElement('canvas');
 cellularDensityCanvas.width = 160;
@@ -3765,6 +3769,7 @@ function applyScene(time, delta, responsePulse) {
   quantumFoam.update({ ...renderState, rendererId: renderState.rendererId === 'quantum-foam' ? 'quantum-foam' : null }, time, responsePulse);
   thoughtSparks.update({ ...renderState, rendererId: renderState.rendererId === 'thought-sparks' ? 'thought-sparks' : null }, time, responsePulse);
   currentsLayer.update(state.currents ? activeLevel().id : null, time);
+  domainsPanel.update(activeLevel().id);
   { const rh = activeLevel().rhyme; rhymes.update({ ...renderState, rhyme: rh ? { ...rh, withLabel: levelsById.get(rh.with)?.label } : null }, time, responsePulse); }
   if (!['quantum-foam', 'thought-sparks'].includes(renderState.rendererId)) updateRegistryRenderer(renderState, time, responsePulse);
   else for (const instance of rendererInstances.values()) instance.update({ ...renderState, rendererId: null }, time, responsePulse);

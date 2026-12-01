@@ -34,6 +34,7 @@
     "check:moon": "node scripts/moon-check.mjs",
     "check:planet": "node scripts/planet-check.mjs",
     "check:small": "node scripts/small-check.mjs",
+    "check:domains": "node scripts/domains-check.mjs",
     "check:system": "node scripts/system-check.mjs",
     "check:changing": "node scripts/changing-check.mjs",
     "check:currents": "node scripts/currents-check.mjs",

@@ -1,0 +1,40 @@
+# The words that place a claim on a floor (ISS-141: the books into the browser). Sherlock's suggestion only:
+# `python sherlock/book_floors.py suggest` scores each ledger row's words against these lists and writes the best floor
+# into registry/book-floors.yaml, where the author corrects it (confirmed: true keeps a row's floor on every rerun).
+# The row's chapter (the slug in its id) counts as its words too. A word of five letters or more matches at the start of a word, case aside ("seism" matches "seismic"); a shorter one
+# only whole, or with a plural s ("star", "stars"; not "start"). A row matching none spans the floors.
+schema: 1
+floors:
+  quantum-foam: [planck length, planck scale, planck-scale, spacetime foam, quantum gravity, loop quantum]
+  string-boundary: [string theory, brane, worldsheet, m-theory, eleven dimension, 11d, calabi, compactif, holograph, kaluza, supergravity, g2, g₂, compact sector, x7, x₇]
+  nuclear: [nucle, yukawa, quark, gluon, strong force, proton, neutron]
+  atomic: [atom, atomic, electron, coulomb, hydrogen, photon, qed, quantum electrodynamics]
+  molecular: [molecul, chemical, chemistry, protein, enzyme, dna, wkb, tunnelling, tunneling]
+  cellular-synaptic: [cell, cellular, neuron, neural, synap, membrane, axon, dendrit, cable equation, action potential, ion channel, neurotransmit]
+  whole-brain-cemi: [brain, cortex, cortical, eeg, cemi, thalam, gamma, consciousness, conscious, attention, hopfield, memory, memories, cognit, perception, dream]
+  human-vertebrate: [body, bodies, bodily, emotion, affect, limbic, trauma, ptsd, therap, client, patient, somatic, soma, feeling, anxiety, depress, autis, asd, person, heart, breath, vagal, polyvagal, interocept, brecvema, ureter, kidney, organ, dissociat, attachment, gestalt, psychiatr, clinical, diagnos]
+  animal-swarm: [swarm, flock, herd, starling, collective motion, shoal, insect colon]
+  society-city: [society, social, city, cities, urban, culture, cultural, institution, regulat, legal, court, jurisprud, statute, justice, econom, market, money, price, trade, politic, democra, government, community, family, dyad, dyadic, relationship, music, arts, artist, audience, ethic, moral]
+  geological: [geolog, seism, earthquake, tecton, mantle, crust, rock, volcan, fault]
+  planetary: [planet, earth, climate, atmospher, ocean, weather, convection, gaia, biospher, geomagnet, geodynamo]
+  orbital-system: [orbit, kepler, solar system, moon, tide, tidal]
+  stellar: [star, stellar, sun, helioseism, fusion]
+  compact-object: [neutron star, black hole, pulsar, white dwarf, ringdown, compact object, event horizon]
+  galactic-disc: [galax, spiral, milky way, rotation curve]
+  galactic-halo: [halo, dark matter]
+  galaxy-cluster: [galaxy cluster, baryon acoustic, acoustic oscillation]
+  cosmic-filaments: [filament]
+  observable-universe: [cosmolog, universe, big bang, hubble, cosmological constant, dark energy, inflation, cmb, baryon, gravitational wave, omega_λ, Ω_Λ]
+  cosmic-web: [cosmic web, light cone, light-cone]
+# A domain's home floor: where a row of its book goes when its words name no floor (marked `home`); T-Theory's own,
+# mathematics, computing, philosophy and complex systems have none (their rows span the floors).
+homes:
+  neuroscience: whole-brain-cemi
+  trauma: human-vertebrate
+  rewiring: human-vertebrate
+  musicArts: human-vertebrate
+  geophysics: geological
+  society: society-city
+  economics: society-city
+  law: society-city
+  ppe: society-city

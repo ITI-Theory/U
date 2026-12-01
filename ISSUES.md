@@ -9798,16 +9798,31 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       zoom's physical part is the zoom operator; non-interference (switching domains off commutes with the zoom: the
       domains add, never alter); a bridge needs both its domains and is the same whatever else is on. The author's June
       thesis type (Σ d:D, Monograph d) is this over the domains alone. ISS-126's box (9), its type.
-- [ ] The browser in the app: the 14 domains as switches beside PHYSICS, RESPONSE and MIRROR (a DOMAINS panel), each
+- [x] The browser in the app: the 14 domains as switches beside PHYSICS, RESPONSE and MIRROR (a DOMAINS panel), each
       floor showing the layers on; Sherlock checking a screen state against Soma(D, σ) (what is shown with D on is what
       the layers hold; nothing outside D appears: non-interference on the screen); and a model filled: a domain's
       layer at a floor from its book's chapter for that floor (empty where the book is silent).
+      (1 Dec 04:5x, Copilot) DOMAINS under OBSERVATION LAYERS (domains.js): fourteen switches; the panel AT THIS FLOOR
+      lists, for each domain on, its book's ledger rows placed on the floor in view (with the model's state; "silent
+      here" where the book is), then ACROSS THE FLOORS and COMMON TO THE BOOKS; persisted, `?domains=law,philosophy`.
+      `check:domains` (8): fourteen switches, no panel with none on; exactly the domains on are shown, the rows those
+      the layers hold at the stellar floor; the view untouched (the render state and the address the same: non-
+      interference on the screen); the body's floor with trauma and neuroscience 21 rows; all off, no panel. The
+      layers: public/model/layers.json from `make -C sherlock book-floors` (in `usm-data`).
 - [ ] (1 Dec 01:57, the author: "the issue of a full lean model for [T]-Theory, based on the books etc? surely ... this
       now makes that structure much easier?") Yes: the books' 17 ledgers (TTheory/Books/*.lean) go into the browser as
       the domains' layers. Missing: a floor for each ledger row: suggested by Sherlock from the row's words and the
       Atlas's chapter map (seismic -> geological, Coulomb -> atomic ...), the author correcting; then a model of
       Browser.Model whose Layer(d, σ) is book d's rows at floor σ (their statements, with their states), and a ledger
       per floor: all the programme claims at the stellar floor across the books, the DOMAINS panel's content.
+      (1 Dec 04:5x, Copilot) The floors suggested: `python sherlock/book_floors.py suggest` scores each row's words and
+      its chapter (the id's slug) against registry/floor-words.yaml (a word under five letters only whole: "star" not
+      "start"), a domain's home floor where none matches (law, society, economics, PPE: the city; trauma, rewiring,
+      music: the body; neuroscience: the brain; geophysics: the geological), into registry/book-floors.yaml: 557 rows,
+      449 on a floor (70 at home), 108 across; the 8 claims the books share once, as COMMON. The ledger per floor is
+      layers.json (the panel's). Left: the author's corrections (set `floor`, `confirmed: true`; kept on rerun; e.g.
+      "the city of code" is a metaphor, not the city floor), and the Lean model (Browser.Model with Layer(d, σ) the rows,
+      generated from book-floors.yaml once confirmed).
 - [x] (1 Dec 02:20, the author: "we say that t-t is isomorphic to m-theory, is that still true? and better, can we
       re-model m-t using this approach ... then we might find it easier to build up our m-t model") M-theory as a web,
       as T-Theory now is (TTheory/MTheoryWeb.lean; 4 claims kernel-verified, 1 open): the theories (M in 11; IIA,
