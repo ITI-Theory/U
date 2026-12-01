@@ -9803,6 +9803,14 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       Atlas's chapter map (seismic -> geological, Coulomb -> atomic ...), the author correcting; then a model of
       Browser.Model whose Layer(d, σ) is book d's rows at floor σ (their statements, with their states), and a ledger
       per floor: all the programme claims at the stellar floor across the books, the DOMAINS panel's content.
+- [x] (1 Dec 02:20, the author: "we say that t-t is isomorphic to m-theory, is that still true? and better, can we
+      re-model m-t using this approach ... then we might find it easier to build up our m-t model") M-theory as a web,
+      as T-Theory now is (TTheory/MTheoryWeb.lean; 4 claims kernel-verified, 1 open): the theories (M in 11; IIA,
+      IIB, type I, the two heterotic in 10) and their arrows (the circle, the interval, T- and S-duality: Witten 1995,
+      Horava and Witten 1996); Kaluza-Klein on a circle for every dimension (66 = 55 + 10 + 1; 165 = 120 + 45); 44 + 84
+      = 128 bosons. The map from T-Theory: the dimensions (4 + 3 + 1 + 3 = 11; without L1, ten, the heterotic's: the
+      interval), the metric (the tensor floors); not the 3-form, not the gravitino. So the isomorphism proved is one of
+      the dimensions, not of the fields; the fields' is open (`fields-isomorphic`) and is the fishing's bait (4).
 
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — OPEN
 {{Tags area.app, area.sherlock, area.theory}}

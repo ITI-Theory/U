@@ -65,6 +65,12 @@ def main() -> int:
     for k in ("screened", "massless", "oscillating"):
         group = [f for f in floors if form.get(f) == k]
         out.append(f"- **{k}** ({len(group)}): {', '.join(group)}")
+    web = U / "TTheory" / "MTheoryWeb.lean"
+    if web.exists():
+        out += ["", "## 4. The fields M-theory has and T-Theory does not (TTheory/MTheoryWeb.lean)", "",
+                "`MTheoryWeb.t-to-m`: the dimensions and the metric are matched; the 3-form and the gravitino are not "
+                "(`MTheoryWeb.fields-isomorphic` is open). Which floor's field would a 3-form be, and where would fermions "
+                "enter? Each answer a Fishing row; supersymmetry follows only if both come."]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
     print(f"bait: {len(other)} floors of another form ({sum(f not in fished for f in other)} open), {len(gauged)} resting on Gauged -> {OUT}")

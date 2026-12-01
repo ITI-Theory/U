@@ -210,7 +210,7 @@ backtests: method
 # One module at a time (at most two Lean processes); Fishing is the catalogue: the ledger and the bait.
 FISH := Fishing.Gravity Fishing.KleinGordon Fishing.Cosmology Fishing.Scales Fishing.Expansion Fishing.KaluzaKlein Fishing.Kramers Fishing.Locking Fishing.Seismic Fishing.Games Fishing.Networks Fishing.WKB Fishing.Graviton Fishing.Clinical Fishing
 # The floor type's bait (sherlock/bait_floors.py), remade whenever the floor table changes; fishing starts from it.
-../bld/sherlock/bait-floors.md: ../TTheory/Reading.lean bait_floors.py
+../bld/sherlock/bait-floors.md: ../TTheory/Reading.lean ../TTheory/MTheoryWeb.lean bait_floors.py
 	$(PYTHON) bait_floors.py
 
 bait-floors: ../bld/sherlock/bait-floors.md
