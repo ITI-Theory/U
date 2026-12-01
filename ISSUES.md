@@ -7797,6 +7797,24 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       the axis, still at the wall), so the middle's overtake you and the wall's fall behind; the beat surges them.
       check:voyage. Sourced: the cells' and the vessels' sizes, the laminar profile; interpretive: the size you choose,
       the bubbles as tracers. UAT: the feel at 63 µm and at 2 µm.)
+- [x] (THE VOYAGE, 1 Dec 23:1x) The author, with three stills of the 1966 film: "we not far off ... not just round but
+      squashed shape ... more detail on the wall ... 3D walls themselves that match the OpenStax docs ... and when done,
+      do the same to the larger joins ... with that web like fabric ... did we use all those 3D new models?" Then: "you
+      see the join, normally on top, now on left ... can we stop the craft, and turn left through a blood vessel, and
+      come out wherever ... stop, shrink, move, grow ... and might, at a stretch, do quantum tunnelling".
+      (1 Dec 23:4x, Copilot, voyage.js: the section squashed (1.2 by 0.74 radii, breathing a little), one frame for the
+      wall, the ship, the cells and the bubbles; the endothelium in relief (OpenStax 20.1: flat polygonal cells drawn
+      out along the flow, each nucleus a bulge, the borders grooved; a normal map, the lamp above you so it casts);
+      the seam closed (the wobble in whole turns, the normals averaged); the lamp exposed for the vessel's size (the
+      washed-out pink was the lamp); at every join a chamber a third wider (the heart twice), hung with veils of fibre
+      and dark rings caught in them, as the film's (interpretive: the reticular fibres, OpenStax 4.3, the nearest real
+      thing). THROUGH THE WALL (T): stop, shrink to a white cell's size, move to the wall the way you look (left if
+      ahead), squeeze between two of its cells (diapedesis, OpenStax 21.2), the tissue, out in the nearest place that
+      way, a new plan from there to B, grow. TUNNEL (Q): the real odds first (WKB, a 1 eV barrier: the ship through
+      the wall 1 in 10^(10^19), an electron through a membrane 1 in 28,000), then through anyway, the model's
+      tunnelling (interpretive). check:voyage. The 3D models: BodyParts3D's 31 meshes (body.glb), in the voyage's
+      outside view (18), the body map, the aura, the thoughts' brain; not used: the spinal cord, the brainstem, the
+      carotids' and femorals' own meshes inside the tube (the tube is drawn from the plan). UAT: the wall, the joins.)
 
 ## ISS-128: Equations: every Pandoc equation matched to its Lean — CLOSED
 {{Tags area.sherlock, area.proofs, area.papers}}

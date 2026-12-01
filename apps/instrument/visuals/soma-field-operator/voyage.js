@@ -815,6 +815,8 @@ addEventListener('keydown', e => {
   if (k === '-' || k === '_') setYou(state.youLog + 0.25);
   if (k === '=' || k === '+') setYou(state.youLog - 0.25);
   if (k === 'b') launchBuoy();
+  if (k === 't') through('classical');
+  if (k === 'q') through('quantum');
   if (k === ' ') { state.paused = !state.paused; e.preventDefault(); }
 });
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
@@ -837,6 +839,8 @@ function fillSelects() {
       if (blank) s.add(new Option('(none)', ''));
       for (const [k, p] of Object.entries(PLACES)) if (p.kind || blank) s.add(new Option(p.name, k));
     }
+    // a place reached through the wall may be a vessel, not a stop on the lists: it joins the list
+    if (val && ![...s.options].some(o => o.value === val) && PLACES[val]) s.add(new Option(PLACES[val].name, val));
     s.value = val;
   }
 }
@@ -855,6 +859,88 @@ $('vy-fluor').onchange = e => {
   bedKey = '';
 };
 $('vy-autopilot').onclick = () => { state.manual = false; };
+$('vy-through').onclick = () => through('classical');
+$('vy-tunnel').onclick = () => through('quantum');
+
+// ---------------------------------------------------------------- THROUGH THE WALL (the author, 1 Dec: "can we stop the
+// craft, and turn left through a blood vessel, and come out wherever ... we stop, shrink, move, grow, that's another
+// approach, and might, at a stretch, do quantum tunnelling")
+// CLASSICAL: stop, shrink to a white cell's size, drift to the wall the way you look, squeeze between two endothelial
+// cells (how a white cell leaves the blood: diapedesis, OpenStax A&P 21.2; sourced), cross the tissue, come out in the
+// nearest place that way (a new plan from there to B), grow. QUANTUM: the real odds first (the WKB estimate
+// T ≈ exp(−2d√(2mV)/ħ), a 1 eV barrier): for the ship through this wall, and for an electron through a membrane (1 nm);
+// then through anyway, the model's tunnelling (through the barrier, not over it; interpretive).
+const HBAR = 1.0546e-34, EV = 1.602e-19, ME = 9.109e-31;
+const log10T = (m, d, V = EV) => (-2 * d * Math.sqrt(2 * m * V)) / HBAR / Math.LN10;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let crossing = null;
+function crossingSay(html) { const el = $('vy-crossing'); el.hidden = !html; el.innerHTML = html || ''; }
+function veil(kind) { const v = $('vy-veil'); v.className = kind || ''; v.style.opacity = kind ? 1 : 0; }
+// the place beyond the wall the way you look: the nearest (by distance over the angle) not on the way ahead
+function beyond(dir) {
+  const here = camera.position, i = Math.max(0, Math.floor(state.u * (state.plan.length - 1)));
+  const ahead = new Set(state.plan.slice(i + 1)), now = state.plan[i];
+  // the way you look first; if nothing lies that way, wider, then the places ahead too (never where you are)
+  for (const [minC, skipAhead] of [[0.2, true], [-0.3, true], [-0.3, false]]) {
+    let best = null, score = Infinity;
+    for (const [k, p] of Object.entries(PLACES)) {
+      if (k === now || (skipAhead && ahead.has(k) && k !== state.to)) continue;
+      const v = P(k).sub(here), d = v.length(), c = v.normalize().dot(dir);
+      if (c < minC || d < 0.01) continue;
+      const s = d / ((c + 1.4) ** 2);
+      if (s < score) { score = s; best = { key: k, d: d }; }
+    }
+    if (best) return best;
+  }
+  return null;
+}
+async function through(kind) {
+  if (crossing || state.view !== 'inside' || !curve || bedOf()) return null;
+  crossing = kind;
+  const { tan, side, upv } = frameAt(state.u);
+  // the way you look, across the vessel; looking ahead, the left wall (the author: "turn left")
+  const lat = new THREE.Vector2(state.look.x, -state.look.y);
+  if (lat.length() < 0.15) lat.set(-1, 0);
+  lat.normalize();
+  const dir = side.clone().multiplyScalar(lat.x).addScaledVector(upv, lat.y).normalize();
+  const target = beyond(dir);
+  const r = radiusAt(state.u), wall = Math.max(0.5e-6, 0.16 * r); // a wall about a twelfth of the vessel's width (an aorta's 2 mm)
+  const was = { you: state.youLog };
+  state.hold = true; state.manual = true; // held: no way on, the camera live; manual: the autopilot does not pull back
+  const name = target ? PLACES[target.key].name : 'nowhere nearer';
+  const result = { kind, to: target?.key ?? null };
+  if (kind === 'classical') {
+    crossingSay(`<b>STOP</b> · then <b>SHRINK</b> to a white cell's size`);
+    setYou(2.4); await sleep(2600);
+    crossingSay(`<b>MOVE</b> to the wall: between two of its cells, as a white cell leaves the blood (diapedesis; OpenStax 21.2)`);
+    const from = state.off.clone(), to = lat.clone().multiplyScalar(0.97);
+    for (let k = 1; k <= 30; k++) { state.off.lerpVectors(from, to, k / 30); await sleep(60); }
+    veil('tissue');
+    crossingSay(`<b>THE TISSUE</b> · ${(target ? target.d * 1000 : 0).toFixed(0)} mm of it, the fibres and the fluid between the cells, to <b>${name}</b>`);
+    await sleep(2200);
+  } else {
+    const mShip = 1000 * Math.pow(youLen(state.youLog), 3) * 0.3; // the ship's mass: a third of its length cubed, as water
+    const tShip = log10T(mShip, wall), tE = log10T(ME, 1e-9);
+    crossingSay(`<b>TUNNEL</b> · through the barrier, not over it<br>the odds for the ship (${fmtLen(youLen(state.youLog))}, ${mShip.toExponential(1)} kg) through this wall (${fmtLen(wall)}): 1 in 10^${(-tShip).toExponential(2)}<br>for an electron through a membrane (1 nm, 1 eV): 1 in ${Math.round(Math.pow(10, -tE)).toLocaleString('en')}<br><i>at a stretch: the model's tunnelling, the barrier crossed whole (interpretive)</i>`);
+    result.log10Ship = tShip; result.electron = Math.pow(10, tE);
+    await sleep(3200);
+    veil('wave');
+    await sleep(1800);
+  }
+  if (target) {
+    state.from = target.key; state.via = '';
+    if (state.from === state.to) state.to = Object.keys(PLACES).find(k => k !== state.from && PLACES[k].kind) ?? state.to;
+    buildPlan();
+  }
+  state.view = 'inside';
+  veil(null);
+  if (kind === 'classical') { crossingSay(`<b>GROW</b> · out at ${name}`); setYou(was.you); await sleep(2400); }
+  else { crossingSay(`<b>OUT</b> at ${name}`); await sleep(1600); }
+  crossingSay('');
+  state.hold = false; state.manual = false; state.off.set(0, 0);
+  crossing = null;
+  return result;
+}
 function setYou(v) {
   state.youLog = Math.max(0, Math.min(3, Math.round(v * 100) / 100));
   $('vy-you').value = state.youLog;
@@ -996,7 +1082,7 @@ function frame() {
       // and the aorta at about half speed, the narrow vessels at full
       const cavern = Math.max(0.4, Math.min(1, 0.006 / Math.max(1e-6, r)));
       // YOU: smaller, fewer metres a second, about as many of your own lengths
-      const v = state.speed * cavern * (0.7 + 0.6 * beat) * dt * Math.pow(10, -0.9 * state.youShown);
+      const v = state.hold ? 0 : state.speed * cavern * (0.7 + 0.6 * beat) * dt * Math.pow(10, -0.9 * state.youShown);
       state.u = Math.min(1, state.u + v / state.length);
       state.travelled += v;
       if (state.u >= 1) state.arrived = true;
@@ -1057,7 +1143,7 @@ function frame() {
     // the flow bubbles: a window round you, as wide as 40 of you; laminar, the beat surging it
     if (bubbles) {
       const r = rHere, Wb = Math.min(0.02, 40 * len), R = Math.min(0.95 * r, Wb), cb = camLat.clone().multiplyScalar(1 - R / (0.95 * r));
-      const vShip = state.paused || state.arrived ? 0 : state.speed * Math.max(0.4, Math.min(1, 0.006 / Math.max(1e-6, r))) * (0.7 + 0.6 * beat) * Math.pow(10, -0.9 * state.youShown);
+      const vShip = state.paused || state.arrived || state.hold ? 0 : state.speed * Math.max(0.4, Math.min(1, 0.006 / Math.max(1e-6, r))) * (0.7 + 0.6 * beat) * Math.pow(10, -0.9 * state.youShown);
       const vMax = 1.3 * Math.max(vShip, state.speed * 0.3 * Math.pow(10, -0.9 * state.youShown)) * (0.8 + 0.6 * beat);
       const near = Wb < 0.5 * r, c0 = curve.getPointAt(state.u), { tan: t0, side: s0, upv: u0 } = frameAt(state.u);
       const pos = bubbles.geometry.attributes.position, p = new THREE.Vector3();
@@ -1123,5 +1209,7 @@ window.voyage = { get state() { return { plan: [...state.plan], u: state.u, sigm
   set speed(v) { state.speed = v; },
   set you(v) { setYou(v); },
   get web() { return inside.userData.web ?? null; },
+  through,
+  set look(v) { state.look.set(v[0], v[1]); },
   get you() { return { log: state.youLog, shown: state.youShown, length: youLen(state.youLog), bubbles: bubbles?.userData.seeds.length ?? 0, cellScale: cells ? new THREE.Matrix4().fromArray(cells.instanceMatrix.array.slice(0, 16)).getMaxScaleOnAxis() : 0 }; } };
 requestAnimationFrame(frame);

@@ -45,7 +45,7 @@ await page.goto(`${base}/voyage.html?from=heart&to=kidney-l&via=lung-r`);
 await page.waitForFunction(() => window.voyage, null, { timeout: 30000 });
 await page.waitForFunction(() => window.voyage.state.anatomy, null, { timeout: 60000 }).catch(() => {});
 ok(await page.evaluate(() => window.voyage.state.anatomy) && (await page.textContent('#vy-anatomy')).includes('BodyParts3D'), 'the real body round the tree (BodyParts3D, credited)');
-await page.waitForTimeout(500);
+await page.waitForFunction(() => Number(document.querySelector('#vy-glasses').dataset.count ?? 0) > 0, null, { timeout: 5000 }).catch(() => {});
 const tags = await page.evaluate(() => Number(document.querySelector('#vy-glasses').dataset.count ?? 0));
 ok(tags >= 12 && (await page.textContent('#vy-glasses')).includes('left lung'), `SHERLOCK'S GLASSES: ${tags} organs named where they are`);
 await page.screenshot({ path: fileURLToPath(new URL('../../../../../bld/voyage-glasses.png', import.meta.url)) });
@@ -100,6 +100,16 @@ await page.click('#vy-fluor');
 await page.waitForTimeout(500);
 const lit = await page.evaluate(() => { const c = document.querySelector('#vy-view'); return c.width > 0 && c.height > 0; });
 ok(lit, 'fluorescence: the scene rebuilt');
+// THROUGH THE WALL and TUNNEL (the author, 1 Dec: "stop the craft, and turn left through a blood vessel, and come out
+// wherever ... stop, shrink, move, grow ... at a stretch, quantum tunnelling")
+await page.evaluate(() => { window.voyage.fly('heart', 'brain'); window.voyage.speed = 0.05; });
+await page.waitForTimeout(2500);
+const thr = await page.evaluate(() => window.voyage.through('classical'));
+const afterT = await st();
+ok(thr?.to && afterT.plan[0] === thr.to && afterT.plan.at(-1) === 'brain' && afterT.view === 'inside' && await page.inputValue('#vy-from') === thr.to,
+  `THROUGH THE WALL: stop, shrink, cross, out at ${thr?.to}, a new plan to B`);
+const tun = await page.evaluate(() => window.voyage.through('quantum'));
+ok(tun?.log10Ship < -1e10 && tun.electron > 1e-6 && tun.electron < 1e-3, `TUNNEL: the ship's odds 1 in 10^${(-tun?.log10Ship).toExponential(1)}, an electron's 1 in ${Math.round(1 / tun?.electron)}`);
 // YOU (the author, 1 Dec: "if im in an artery, can i make the vessel and me smaller, that then makes the chamber huge")
 // and the flow bubbles: shrunk to 2 µm in the aorta the red cells are real (7.5 µm, larger than you), the HUD says so
 await page.evaluate(() => { window.voyage.fly('heart', 'brain'); window.voyage.speed = 0.05; window.voyage.you = 3; });
