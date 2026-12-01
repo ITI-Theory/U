@@ -37,7 +37,8 @@ COMMANDS                                                        *usc-commands*
 :UscNew [since]      What changed since yesterday (or a date, a commit, a tag): issues opened and closed,
                      boxes ticked, affidavits changed, chats routed; <CR> on an ISS number goes there.
 :UscChat [file]      A chat as it grows (the newest in Me/chats/Inbox by default), with its outline in a
-                     split: the threads from its affidavit with what became of each, then every prompt
+                     split: the branches not taken (the offers no later prompt took, newest first),
+                     the threads from its affidavit with what became of each, then every prompt
                      with its time; <CR> goes there, i on a thread opens its issue. Both follow the
                      file as HAL copilot save rewrites it.
 :UscDraft            A new prompt for the coding agent, composed here (|usc-draft|): a dated file in

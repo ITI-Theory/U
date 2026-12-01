@@ -1,6 +1,7 @@
 -- :UscChat [FILE] (ISS-129, the 20 Nov chat: "MOTHER's chat in Neovim with a live outline"): a chat as a buffer, the
 -- newest in Me/chats/Inbox by default, with its outline beside it, both following the file as it grows (HAL copilot
--- save rewrites it): the threads from its affidavit with what became of each, then every prompt with its time. <CR>
+-- save rewrites it): the offers not taken (the branch stack), the threads from its affidavit with what became of each,
+-- then every prompt with its time. <CR>
 -- on an outline line goes there in the chat; i on a thread opens the issue it is routed to. Tag (:UscIdea) and recall (:UscRecall) work in the chat as anywhere.
 -- The outline is sherlock/chats.py's (`chats.py outline FILE`): nothing is parsed here.
 local M = {}
@@ -27,6 +28,14 @@ function M.lines(o)
   local function add(text, line) L[#L + 1] = text; at[#L] = line end
   add(("%s  %s"):format(o.file:sub(1, 15), o.title), 1)
   add(("%d prompts, %d threads%s"):format(#o.prompts, #o.threads, o.affidavit and "" or " (no affidavit yet)"), 1)
+  -- the branch stack (the 20 Nov chat's drift): offers no later prompt took, newest first; <CR> goes to the offer
+  if o.branches and #o.branches > 0 then
+    add("", nil)
+    add(("BRANCHES NOT TAKEN (%d)"):format(#o.branches), nil)
+    for _, b in ipairs(o.branches) do
+      add(("  ⑂ %03d  %s"):format(b.after, b.text), b.line ~= 0 and b.line or nil)
+    end
+  end
   if #o.threads > 0 then
     add("", nil)
     add("THREADS", nil)
@@ -54,8 +63,8 @@ local function draw(o)
   vim.bo[S.out].modifiable = false
   vim.api.nvim_buf_clear_namespace(S.out, ns, 0, -1)
   for i, l in ipairs(L) do
-    local group = l:match("^%u+$") and "Title" or l:match("^  done") and "DiagnosticOk" or l:match("^  open") and "DiagnosticWarn"
-      or l:match("^  queued") and "DiagnosticInfo" or l:match("^  %d%d%d ") and "Comment" or nil
+    local group = l:match("^%u[%u ]+") and not l:match("%l") and "Title" or l:match("^  done") and "DiagnosticOk" or l:match("^  open") and "DiagnosticWarn"
+      or l:match("^  queued") and "DiagnosticInfo" or l:match("^  ⑂") and "DiagnosticHint" or l:match("^  %d%d%d ") and "Comment" or nil
     if group then vim.api.nvim_buf_add_highlight(S.out, ns, group, i - 1, 0, l:match("^  %d%d%d ") and 6 or -1) end
   end
 end

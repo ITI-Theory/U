@@ -46,7 +46,8 @@ Its check: `nvim --headless --clean -l apps/nvim/tests/home_check.lua`.
 the author); `<CR>` goes to the box, `v`, `g`, `s`, `f` change the view, `e` edits its order. Its check:
 `nvim --headless --clean -l apps/nvim/tests/issues_check.lua`.
 
-`:UscChat` opens the chat being written (the newest in `Me/chats/Inbox`) with a live outline beside it: its threads
+`:UscChat` opens the chat being written (the newest in `Me/chats/Inbox`) with a live outline beside it: the branches
+not taken (the offers the answers made that no later prompt took, newest first: `chats.py outline`), its threads
 and what became of each, every prompt with its time, following the file as it is saved. Its check:
 `nvim --headless --clean -l apps/nvim/tests/chat_check.lua`.
 

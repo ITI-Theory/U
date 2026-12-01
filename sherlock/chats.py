@@ -23,7 +23,8 @@ chats are queried in Lean (Chat/Query.lean) instead of grepped.
                                                 # with --grep or --by, searched and printed instead
     python sherlock/chats.py tag                # a {{usc:...}} tag in the original for every routed thread
     python sherlock/chats.py chronicle          # The Evolution's data, month by month -> bld/sherlock/chronicle.json
-    python sherlock/chats.py outline FILE       # one chat's outline for the editors: its prompts and its threads' fates (JSON)
+    python sherlock/chats.py outline FILE       # one chat's outline for the editors: its prompts, its threads' fates
+                                                # and its branch stack (the offers not taken, newest first) (JSON)
     python sherlock/chats.py claims [FILE ...]  # each thread as a claim Lean decides (ISS-126, the native form)
                                                 # -> bld/sherlock/lean/ChatClaims.lean; read: sherlock/ChatCoverage.lean
 
@@ -80,6 +81,13 @@ RESPONSE = re.compile(r"^(?:#+[ \t]*)?\*\*Search(?:'|&#39;)s response:\*\*[ \t]*
 PASTED_DATE = re.compile(r"^(\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|"
                          r"December) 20\d\d)[ \t]*$", re.M)
 ACTION = re.compile(r'<ActionUnit query="([^"]*)"')
+# An answer's offer in prose, in its closing lines ("If you want, I can ...", "Would you like A, or B?")
+OFFER_SAID = re.compile(r"(?:^|(?<=[.!?]\s)|(?<=\*\*))((?:If you(?:'d)? (?:want|like)|Would you like|Shall I|Should I|"
+                        r"Want me to|Do you want me to|I can also|Next,? I can)[^?.!\n]*[?.!])", re.I)
+NOT_ANSWER = re.compile(r"^\s*(\{\{usc:|(?:#+\s*)?\*\*Your prompt|## (User|Author)|---\s*$|<!--)")
+YES = re.compile(r"^\s*(yes|yep|yeah|ok|okay|sure|go|please|pls|do it|great|perfect)\b", re.I)
+STOPWORDS = set("the a an of to and in on for is it this that with as be or by at from are your you can how what does "
+                "do would like want into also next".split())
 EXPORTER = re.compile(r"^# you asked[ \t]*$", re.M)                       # AI Exporter's turns
 EX_TIME = re.compile(r"^message time:[ \t]*(.*)$", re.M)
 EX_RESPONSE = re.compile(r"^# [\w .-]+ response[ \t]*$", re.M)
@@ -772,6 +780,42 @@ def claims_lean(files: list[str]) -> int:
     return 0
 
 
+def branches(path: Path, chat: dict | None = None) -> list[dict]:
+    """The branch stack (the 20 Nov chat: "you suggest 2 or 3 options ... 2 of 3 are dropped ... we drift off"): the
+    offers the answers made that no later prompt took, newest first. An offer is a follow-up the chat records
+    (AI Mode's) or one said in an answer's closing lines; it was taken when a prompt among the next three repeats it,
+    holds most of its words, or says yes to an answer that offered only it. A heuristic, read, never written."""
+    chat = chat or parse(path)
+    lines = path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n").split("\n")
+    ps = chat["prompts"]
+    by_index = {p["index"]: p for p in ps}
+
+    def content(t: str) -> set[str]:
+        return {w for w in re.findall(r"[a-z0-9']+", t.lower()) if len(w) > 2 and w not in STOPWORDS}
+
+    offered: list[dict] = [{"after": o["after"], "line": by_index.get(o["after"], {}).get("line", 0), "text": o["text"],
+                            "kind": "offered"} for o in chat["offers"]]
+    for i, p in enumerate(ps):
+        end = ps[i + 1]["line"] - 1 if i + 1 < len(ps) else len(lines)
+        tail = [(n, l) for n, l in enumerate(lines[p["line"]:end], p["line"] + 1) if l.strip() and not NOT_ANSWER.match(l)][-6:]
+        for n, l in tail:
+            for m in OFFER_SAID.finditer(l):
+                offered.append({"after": p["index"], "line": n, "text": clean(m.group(1).replace("**", "")), "kind": "said"})
+    count: dict[int, int] = {}
+    for o in offered:
+        count[o["after"]] = count.get(o["after"], 0) + 1
+    left = []
+    for o in offered:
+        words, later = content(o["text"]), [p for p in ps if o["after"] < p["index"] <= o["after"] + 3]
+        taken = any(p["text"].strip().lower() == o["text"].strip().lower()
+                    or (words and len(words & content(p["text"])) / len(words) >= 0.5) for p in later)
+        nxt = by_index.get(o["after"] + 1)
+        if taken or (nxt and count[o["after"]] == 1 and YES.match(nxt["text"])):
+            continue
+        left.append(o)
+    return sorted(left, key=lambda o: (o["after"], o["line"]), reverse=True)
+
+
 def outline(path: Path) -> dict:
     """One chat's outline (ISS-129, MOTHER's chat in Neovim): its prompts (number, time, line, the first words) and,
     when it has an affidavit, its threads with what became of each (followed() applied) and the line of their first
@@ -791,7 +835,7 @@ def outline(path: Path) -> dict:
     return {"file": chat["file"], "title": chat["title"], "date": chat["date"], "affidavit": aff.exists(),
             "prompts": [{"index": p["index"], "time": p["time"], "line": p["line"], "text": p["text"][:120]}
                         for p in chat["prompts"]],
-            "threads": threads}
+            "threads": threads, "branches": branches(path, chat)}
 
 
 def chat_files(given: list[str]) -> list[Path]:

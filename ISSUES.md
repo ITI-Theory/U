@@ -7701,13 +7701,20 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261120_140700
       usc-in-sm: built. USC in the Engine Room (screens.js, sherlock/usc.py app) and its own screen (?screen=usc);
       the REPL is Neovim's (ISS-144).
-- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261120_140700
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261120_140700
       drift-branches: partly built. The forks' branches offered and not taken are in the chat model
       (sherlock/Tag/Basic.lean), the Televator goes sideways (televator.js), and the threads are drawn as a graph
       (sherlock/devgraph.py, bld/sherlock/development-*.svg, 30 Nov); left: the branch stack and the graph of
       thoughts in USM (a Cytoscape.js screen reading development.json).
       (30 Nov 23:04, Copilot: the graph of thoughts in USM is built: GRAPH's network, one chat, the brain and the
       thoughts in the real brain (ISS-136). Left: the branch stack.)
+      (1 Dec, Copilot: the branch stack, as the 20 Nov chat drew it, in the chat's outline: `:UscChat` (HAL usc chat)
+      shows BRANCHES NOT TAKEN first, newest on top, <CR> to where each was offered. `chats.py outline` reads the
+      offers (AI Mode's recorded follow-ups, and an answer's closing offers in prose: "Shall I ...", "Would you
+      like ...": 643 of 7326 answers make one) and drops those taken (a prompt among the next three repeats it,
+      holds half its words, or says yes to a lone offer). This chat: 4 not taken in 205 prompts; the 26 Nov one:
+      24 in 41. Checked: chat_check.lua. Left: chasing, parking or dropping a branch from the panel (it is read,
+      not written), the author's call whether he wants that.)
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261120_172621
       sherlock-glasses: not built. Sherlock's glasses display (His Last Vow): words appearing beside what is looked
       at (the voyage's HUD, voyage.html, is the spacecraft half). (30 Nov 04:1x: built once the real body was in,

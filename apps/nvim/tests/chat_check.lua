@@ -11,17 +11,20 @@ local function ok(cond, what) print((cond and "ok   " or "FAIL ") .. what); if n
 local dir = vim.fn.tempname()
 vim.fn.mkdir(dir, "p")
 local file = dir .. "/20990101_000000_check.md"
-local function prompt(t, text) return { "## User - " .. t, "", text, "", "---", "", "## Assistant - " .. t, "", "An answer.", "", "---", "" } end
+local function prompt(t, text, answer) return { "## User - " .. t, "", text, "", "---", "", "## Assistant - " .. t, "", answer or "An answer.", "", "---", "" } end
 local head = { "---", "type: ai_chat_copilot", "title: Check", "source: GitHub Copilot (VS Code)", 'date: "2099-01-01"', "---", "", "# Check", "", "---", "" }
-vim.fn.writefile(vim.list_extend(vim.list_extend(vim.deepcopy(head), prompt("2099-01-01T10:00:00.000Z", "The first question.")),
-  prompt("2099-01-01T10:05:00.000Z", "The second question.")), file)
+vim.fn.writefile(vim.list_extend(vim.list_extend(vim.deepcopy(head),
+  prompt("2099-01-01T10:00:00.000Z", "The first question.", "An answer. Would you like the tables?")),
+  prompt("2099-01-01T10:05:00.000Z", "Yes, the second question.", "An answer. Shall I draw the lighthouse next?")), file)
 
 local S = chat.open(usc.root(), file)
 ok(vim.wait(20000, function() return S.outline ~= nil end, 100), "the outline is built (chats.py outline)")
 local lines = vim.api.nvim_buf_get_lines(S.out, 0, -1, false)
 local text = table.concat(lines, "\n")
 ok(text:match("2 prompts, 0 threads %(no affidavit yet%)") ~= nil, "two prompts, no affidavit: " .. (lines[2] or ""))
-ok(text:match("\n  002 10:05  The second question%.") ~= nil, "each prompt with its time and first words")
+ok(text:match("\n  002 10:05  Yes, the second question%.") ~= nil, "each prompt with its time and first words")
+ok(text:match("BRANCHES NOT TAKEN %(1%)\n  ⑂ 002  Shall I draw the lighthouse next%?") ~= nil and not text:match("tables"),
+  "the branch stack: the offer not taken, not the one answered yes")
 
 local row = vim.fn.indexof(lines, 'v:val =~ "^  002"') + 1
 vim.api.nvim_set_current_win(vim.fn.bufwinid(S.out))
