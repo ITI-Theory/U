@@ -39,7 +39,11 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   the field's rank (TTheory/Reading.lean: the -δ rule holds on every floor; gravity's floors are k = 0, Newton; the
   tensor gap under the gauges as a microtheory); the generator checks the table, BY LEVEL draws it. The before/after
   pictures made from the model (`make -C sherlock before-after`); the fishing's bait follows the model
-  (`make -C sherlock bait-floors`). Lean checked file by file; the full build waits (author: "hold off the full build"). A publicity hero shot
+  (`make -C sherlock bait-floors`). Lean checked file by file; the full build waits (author: "hold off the full build").
+  Then: the academic dependent-type browser's type (TTheory/Browser.lean: Soma(D, σ), non-interference, bridges); M-theory
+  as a web with the map from T-Theory (TTheory/MTheoryWeb.lean: the dimensions and the metric matched, the 3-form and
+  the gravitino open); FLY's pathway boxes; the cockpit's clock and field; THE WORLDS phase 2 (planet.html: T-2, a
+  Terra-class planet with seasons and weather; T-3, a gas giant with rings). A publicity hero shot
   (`npm run publicity`, bld/publicity/) waits for the author's pick.
 
 - **The vessel (ISS-145, the author's design, 30 Nov).** The Soma Machine as a round sub drawn in lines (ship.html,
