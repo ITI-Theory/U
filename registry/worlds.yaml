@@ -173,3 +173,43 @@ worlds:
     RadSol: 0.97
     Luminosity: 0.95           # in suns
 
+  # The deep sky (ISS-148 phase 3): made-up forms on their floors, drawn by deep.html. SpaceEngine's words where it has
+  # them (Star Class, Teff, MassSol, RadSol, Luminosity; Cluster and Nebula Type; Galaxy Type in Hubble's letters);
+  # "ours" where it has none. None is a real object.
+  - { id: d1, name: "D-1", floor: stellar, kind: Star, class: "B2 V", Teff: 21000, MassSol: 9, RadSol: 4.6, Luminosity: 4600,
+      note: "A hot blue-white star of the main sequence: bright, heavy, short-lived." }
+  - { id: d2, name: "D-2", floor: stellar, kind: Star, class: "M3 V", Teff: 3400, MassSol: 0.3, RadSol: 0.32, Luminosity: 0.013, flares: true,
+      note: "A red dwarf: small, cool, spotted and flaring, and living longer than the universe is old." }
+  - { id: d3, name: "D-3", floor: stellar, kind: Star, class: "K2 III", Teff: 4400, MassSol: 1.2, RadSol: 18, Luminosity: 110, giant: true,
+      note: "A red giant: a star like T-0 grown old, its core spent, its envelope swollen, its convection cells huge." }
+  - { id: d4, name: "D-4", floor: stellar, kind: Barycenter, separation_AU: 12,
+      components: [{ class: "G8 V", Teff: 5400, MassSol: 0.9, RadSol: 0.88, Luminosity: 0.6 }, { class: "M1 V", Teff: 3700, MassSol: 0.5, RadSol: 0.5, Luminosity: 0.05 }],
+      note: "Two stars round their common centre of mass, the barycentre, the lighter one on the wider orbit." }
+  - { id: d5, name: "D-5", floor: compact-object, kind: WhiteDwarf, class: "DA", Teff: 25000, MassSol: 0.6, RadSol: 0.012, Luminosity: 0.05,
+      note: "A white dwarf: what a star like T-0 leaves; a sun's mass in an Earth's size, cooling for ever." }
+  - { id: d6, name: "D-6", floor: compact-object, kind: NeutronStar, class: "Q", MassSol: 1.4, radius_km: 11.5, period_s: 0.071, tilt: 40,
+      note: "A pulsar: a neutron star spinning fourteen times a second, its beams sweeping round like a lighthouse's." }
+  - { id: d7, name: "D-7", floor: compact-object, kind: BlackHole, class: "X", MassSol: 8, disc: { inner: 3, outer: 14 },
+      note: "A black hole with an accretion disc, the light round it bent by its gravity: the disc's far side seen above and below." }
+  - { id: d8, name: "D-8", floor: galactic-disc, kind: Cluster, type: Open, stars: 400, age_Myr: 100, radius_pc: 4,
+      note: "A young open cluster: a few hundred stars born together, the heaviest already gone." }
+  - { id: d9, name: "D-9", floor: galactic-halo, kind: Cluster, type: Globular, stars: 200000, age_Gyr: 12, radius_pc: 30,
+      note: "A globular cluster: hundreds of thousands of old stars in a ball, in the halo round a galaxy." }
+  - { id: d10, name: "D-10", floor: galactic-disc, kind: Nebula, type: Diffuse, radius_ly: 40,
+      note: "An emission nebula: gas lit by the hot young stars inside it, glowing red (hydrogen) and teal (oxygen), with dust." }
+  - { id: d11, name: "D-11", floor: galactic-disc, kind: Nebula, type: Planetary, radius_ly: 0.6,
+      note: "A planetary nebula: the shell a dying star blew off, lit by the white dwarf left at its centre." }
+  - { id: d12, name: "D-12", floor: galactic-disc, kind: Nebula, type: SNR, radius_ly: 6, age_y: 950,
+      note: "A supernova remnant: the blast's shell of filaments, a pulsar's wind glowing inside." }
+  - { id: d13, name: "D-13", floor: galaxy-cluster, kind: Galaxy, type: E3, stars_shown: 120000,
+      note: "An elliptical galaxy: old stars in a smooth ellipsoid, no disc, no arms, little gas." }
+  - { id: d14, name: "D-14", floor: galaxy-cluster, kind: Galaxy, type: S0, stars_shown: 120000,
+      note: "A lenticular galaxy: a bulge and a disc, but no arms and no young stars." }
+  - { id: d15, name: "D-15", floor: galaxy-cluster, kind: Galaxy, type: Sb, arms: 2, pitch: 14, stars_shown: 140000,
+      note: "A spiral galaxy: a bulge, a disc, two arms lit by young blue stars and pink star-forming knots, dust along them." }
+  - { id: d16, name: "D-16", floor: galaxy-cluster, kind: Galaxy, type: SBc, arms: 2, pitch: 18, bar: 0.32, stars_shown: 140000,
+      note: "A barred spiral: a bar of stars through the centre, the arms leaving from its ends." }
+  - { id: d17, name: "D-17", floor: galaxy-cluster, kind: Galaxy, type: Irr, stars_shown: 60000,
+      note: "An irregular galaxy: no shape to speak of, clumps of new stars everywhere." }
+  - { id: d18, name: "D-18", floor: galaxy-cluster, kind: Galaxy, type: E1, quasar: true, stars_shown: 80000,
+      note: "A quasar: a galaxy whose central black hole feeds so fast its disc outshines all the galaxy's stars, with jets." }

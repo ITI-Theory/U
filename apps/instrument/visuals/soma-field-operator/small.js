@@ -15,7 +15,7 @@ import { inPlane, visViva, keplerPeriod } from './orbits.js';
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const world = worlds.find(w => w.id === (params.get('world') ?? 't4')) ?? worlds.find(w => w.kind === 'Asteroid');
-const star = worlds.find(w => w.kind === 'Star') ?? { MassSol: 1, name: 'the star' };
+const star = worlds.find(w => w.id === 't0') ?? { MassSol: 1, name: 'the star' };
 const S = world.surface;
 const COMET = world.kind === 'Comet';
 const LOW = params.get('quality') === 'low';

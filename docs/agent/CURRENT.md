@@ -65,6 +65,9 @@ the other working documents are listed in [docs/agent/README.md](README.md).
 - **1 Dec, 04:40 to 05:00: DOMAINS.** The academic browser in the app (domains.js, ISS-141): fourteen switches, the
   panel listing each domain's book rows at the floor in view, the view untouched (`check:domains`); the rows' floors
   suggested by Sherlock (sherlock/book_floors.py, registry/book-floors.yaml), for the author to confirm.
+- **1 Dec, 05:00 to 05:40: THE DEEP SKY (ISS-148 phase 3).** deep.html: eighteen made-up objects on floors 14-18,
+  stars by class to a ray-traced black hole, clusters cut at their turn-offs, ray-marched nebulae, galaxies by Hubble
+  type and a quasar (`check:deep`, 27 checks).
 
 - **The vessel (ISS-145, the author's design, 30 Nov).** The Soma Machine as a round sub drawn in lines (ship.html,
   VESSEL in the Engine Room): WIRE (density, a pencil sketch), FIELD (the hull breathes, shocks down the wires, POKE

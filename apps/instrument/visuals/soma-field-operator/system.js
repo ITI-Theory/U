@@ -12,7 +12,7 @@ import { position, outline, keplerPeriod, GM_EARTH, AU, YEAR } from './orbits.js
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const LOW = params.get('quality') === 'low';
-const star = worlds.find(w => w.kind === 'Star');
+const star = worlds.find(w => w.id === 't0');
 const byName = Object.fromEntries(worlds.map(w => [w.name, w]));
 const bodies = worlds.filter(w => w.orbit && w.ParentBody);
 const U = 10;                       // scene units per AU

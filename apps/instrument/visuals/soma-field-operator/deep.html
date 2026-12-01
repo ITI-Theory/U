@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The worlds · the deep sky · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #c8ffe0; font: 12px/1.35 'Space Mono', Consolas, monospace; overflow: hidden; }
+  #dp-view { position: fixed; inset: 0; }
+  #dp-view canvas { display: block; }
+  #dp-title { position: fixed; top: 12px; left: 14px; letter-spacing: .12em; color: #39ff9e; text-shadow: 0 0 8px rgba(57,255,158,.6); }
+  #dp-title small { display: block; letter-spacing: .04em; color: rgba(200,255,224,.6); margin-top: 3px; max-width: 470px; }
+  .worlds-nav { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
+  .worlds-nav a { font: 700 11px 'Space Mono', monospace; color: #6fbf95; background: #0d1f17; padding: 6px 10px; text-decoration: none; }
+  .worlds-nav a.on { color: #021; background: #39ff9e; }
+  #dp-pick { position: fixed; left: 14px; top: 96px; display: grid; gap: 7px; max-height: calc(100vh - 230px); overflow: auto; }
+  #dp-pick .grp { color: rgba(200,255,224,.55); font-size: 10px; letter-spacing: .08em; }
+  #dp-pick .row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; max-width: 300px; }
+  #dp-pick a { font: 700 10px 'Space Mono', monospace; color: #6fbf95; background: #0d1f17; padding: 4px 7px; text-decoration: none; }
+  #dp-pick a.on { color: #021; background: #39ff9e; }
+  #dp-hud { position: fixed; top: 48px; right: 14px; text-align: right; color: #ff4fd8; text-shadow: 0 0 8px rgba(255,79,216,.5); white-space: pre; }
+  #dp-note { position: fixed; left: 14px; bottom: 54px; max-width: 640px; color: rgba(200,255,224,.82); }
+  #dp-flash { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(circle, rgba(170,210,255,.55), transparent 60%); opacity: 0; }
+  #dp-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; background: linear-gradient(transparent, rgba(0,0,0,.85) 40%); }
+  #dp-bar button { font: 700 11px 'Space Mono', monospace; letter-spacing: .05em; color: #021; background: #39ff9e; border: 0; padding: 7px 11px; cursor: pointer; }
+  #dp-bar button.off { background: #0d1f17; color: #6fbf95; }
+  #dp-bar label { color: #6fbf95; display: flex; align-items: center; gap: 6px; }
+  #dp-bar input[type=range] { width: 220px; }
+</style>
+</head>
+<body>
+<div id="dp-view"></div>
+<div id="dp-flash"></div>
+<div id="dp-title">THE WORLDS · THE DEEP SKY · <span id="dp-name"></span><small id="dp-sub"></small></div>
+<nav class="worlds-nav"><a href="./moon.html?world=t1">T-1 · MOON</a><a href="./planet.html?world=t2">T-2 · PLANET</a><a href="./planet.html?world=t3">T-3 · GIANT</a><a href="./small.html?world=t4">T-4 · ASTEROID</a><a href="./small.html?world=t5">T-5 · COMET</a><a href="./system.html">T-0 · SYSTEM</a><a class="on" href="./deep.html">D · DEEP SKY</a></nav>
+<div id="dp-pick"></div>
+<div id="dp-hud"></div>
+<div id="dp-note"></div>
+<div id="dp-bar">
+  <label id="dp-ms-l">ALONG THE MAIN SEQUENCE <input id="dp-ms" type="range" min="0" max="13" step="1" value="7" /><span id="dp-ms-v"></span></label>
+  <label id="dp-slow-l">SLOWED <input id="dp-slow" type="range" min="0" max="3" step="0.01" value="2" /><span id="dp-slow-v"></span></label>
+  <button type="button" id="dp-spin">SPIN</button>
+  <button type="button" id="dp-seed" class="off">ANOTHER ↻</button>
+  <span style="flex:1"></span>
+  <a href="./terrain.html" style="color:#6fbf95">◂ back to Glarus</a>
+</div>
+<script type="module" src="./deep.js"></script>
+</body>
+</html>

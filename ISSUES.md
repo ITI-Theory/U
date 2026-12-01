@@ -10591,8 +10591,22 @@ nebulae: 20261027_221653):
       their orbits, the years running (YEARS A SECOND), INNER and OUTER, Kepler's law shown, the comet's tail growing
       near the star, each name opening its body. `check:small` (8) and `check:system` (5) pass; moon and planet
       unchanged; the worlds' nav on every page.)
-- [ ] Phase 3: the deep sky as made-up forms on their floors: stars by class, the compact objects, clusters, nebulae,
+- [x] Phase 3: the deep sky as made-up forms on their floors: stars by class, the compact objects, clusters, nebulae,
       galaxies by Hubble type.
+      (1 Dec 05:xx, Copilot; the author: "go go go .. cant wait to see them all!!!") deep.html: eighteen made-up objects
+      (registry/worlds.yaml d1-d18, SpaceEngine's words where it has them), a picker by floor. STELLAR (14): a B star,
+      a flaring red dwarf, a red giant (colour from temperature, limb darkening, granulation, spots), ALONG THE MAIN
+      SEQUENCE from O5 to M8 (typical values; lifetime ~10 Gyr × M/L: 2e7 y to 2e11 y), a binary round its barycentre
+      (period by Kepler, 35 y). COMPACT (15): a white dwarf beside a T-2 to scale (a teaspoon 2.4 tonnes), a pulsar
+      (beams on its tilted magnetic axis, the dipole's field lines, a pulse each time a beam crosses you, SLOWED; escape
+      0.60 c, a teaspoon 2.2 billion tonnes), a black hole ray-traced through Schwarzschild's geometry (the disc's far
+      side lensed above and below, the photon ring, Doppler beaming; horizon 23.6 km, the disc's inner edge turning in
+      3.6 ms). DISC (16) and HALO (17): an open and a globular cluster drawn from a mass function and cut at the
+      turn-off for their ages (6.31 M☉ at 100 Myr; 0.93 at 12 Gyr, with red giants and the horizontal branch); an
+      emission nebula, a planetary nebula and a supernova remnant ray-marched as volumes (hydrogen-alpha red, [O III]
+      teal, dust; the remnant's ~1,900 km/s, the planetary's ~7,000 years). GALAXIES (18): E3, S0, Sb, SBc, Irr as
+      star fields (bulge, disc, arms of young stars and pink knots, dust lanes, the bar) and a quasar with jets.
+      `check:deep` (27: every object drawn without errors, and its numbers); the worlds' nav on every page.
 - [ ] Phase 4 (ISS-112): write a SpaceEngine catalogue (.sc) from registry/worlds.yaml for the author's own copy.
 - [ ] The sky over Glarus: light and air (the author: "links to air pollution sites/maps? or better, we generate?").
       Links first (a light-pollution map, the Copernicus air-quality service); generating it ourselves needs the
