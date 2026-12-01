@@ -8725,8 +8725,11 @@ Ops:
       (20260817_173527, intelligence-levels; written in 29 Nov from `usc.py gaps`)
 - [ ] The three extra dimensions of intelligence at every level, mirrored: academic substance? (20260825_025816,
       mirrored-intelligence; written in 29 Nov from `usc.py gaps`)
-- [ ] Answer A from mainstream sources against answer B from T-Theory: time and gravity (20260908_174528,
+- [x] Answer A from mainstream sources against answer B from T-Theory: time and gravity (20260908_174528,
       compare-mode; written in 29 Nov from `usc.py gaps`)
+      (1 Dec 06:1x, Copilot) Built: MOTHER's compare (apps/instrument/mother/bridge.py, DIFF_PROMPT: "Answer A is
+      grounded in mainstream reference sources; Answer B ... in the [T]-Theory research programme"), the baseline
+      notebook beside MOTHER's: `HAL mother ask "q" --compare` prints both and what [T]-Theory adds.
 - [ ] Object orientation as the vocative ('door, close'); Smalltalk; a formal theory of OO (20261025_160728,
       vocative-oo; written in 29 Nov from `usc.py gaps`)
 - [ ] A big Lean model in a REPL: a user starts modelling something, easily (20261127_033130, repl-modelling;
