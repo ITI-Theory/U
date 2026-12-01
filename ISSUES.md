@@ -10819,3 +10819,48 @@ nebulae: 20261027_221653):
       The laptop also has an NVIDIA T550 that no app is set to use: Windows Settings → System → Display → Graphics →
       VS Code and the browser → High performance (the author's, when convenient: restarting VS Code ends the session).
 
+---
+
+## ISS-149: The speed UAT of 1 Dec: eighteen pages, what the author found — OPEN
+{{Tags area.app, area.uat}}
+{{Fields date.created=2026-12-01, date.start=2026-12-01, date.end=, epic=ISS-132-big-bang}}
+
+**Author, 1 Dec 17:4x:** "lets do a speed uat review ... you guide me through as many different types of pages/views,
+you open the page, i type in box, next brings up next page". Copilot opened eighteen pages in turn; the author gave
+each a verdict and a note (7 ok, 11 with findings). Earlier the same hour, on the first page, the question card's way
+back and the panels over the split view (fixed, ISS-138). Each finding below, in his words where they are short.
+
+- [ ] (one rule for every page; from the body map) "No back button or other nav ... whereami? ... fine as a side screen
+      (tablet) of a main screen ... otherwise it's not part of anything": one shared strip on every standalone page
+      (◂ THE SOMA MACHINE, WHEREAMI, the page's place among the others), not a button at the foot of a panel.
+- [ ] (the first page, THE WORLDS) "looks super, really does"; the top row is one line of buttons after the
+      breadcrumb (4D 8D 11D, 2D 3D, SETTINGS, GUIDE, GALLERY, MUSIC ROOM, CINEMA, WRITERS, MOTHER, TELEMETRY): "i don't see
+      how the rest of that line works": group it, as Pilot2ATC's two versions do. And THE WORLDS start opens at 11D, not
+      the 4D start (the author: ok as it is? to ask).
+- [ ] (THE CHANGING ROOM) "TRY IT ON super cool ... an awesome OMG start ... white screen ... ended up on the Planck
+      boundary ... i need to end up somewhere AWESOME ... a mind palace, the neon cathedral, otherwise you lose the
+      theatrical effect of a costume": THROUGH THE DOOR lands each costume at a place worth arriving at, without the white
+      flash.
+- [ ] (THE VOYAGE) "a big cavern would be good to see as part of the tour ... slow down in the cavern"; and at the
+      arrival (hand, by the left brachial, to the right toe) "looks broke": at σ 7 the camera in MANUAL, pitched -75°, off
+      the line among coarse tubes. The camera on the line at the arrival, smoother tubes, the bed framed.
+- [ ] (THE TERRAIN) "looks great, flight is weird ... too near ground for the mesh relief we have": FLY higher, or the
+      clearance with the RELIEF.
+- [ ] (THE MOON, from the sky's strip) "moon flyby is very jittery, painful to watch": the judder at the flyby.
+- [ ] (THE USC SCREEN) "needs links etc": a claim to its paper, its chats, its issue; with the time slider and NEAR
+      MISSES (ISS-081's form 2 decisions).
+- [ ] (GRAPH, THE THOUGHTS IN THE BRAIN) "i clicked on hardware, it highlighted, i need mouse drill down on the node ...
+      and end up with chat .md locations in a panel (not neovim) ... need more nav"; the same in the brain: one card for a
+      thought (what was said, its chat, its concepts, its issue) and one for a claim, shared by GRAPH, the brain, the
+      board and the USC screen.
+- [ ] (THE CHART TABLE) "if not uploaded, we have it local ... so we can also see other pdfs, such as the openstax
+      relevant books": the shelf served from the local build through the bridge, and the floor's other reading
+      (OpenStax, CC BY) on the card.
+- [ ] (CYMATICS, Copilot's) the readout says "THE SAND ON STILL LINES: NaN%" before the sand has settled.
+- [ ] (THE FIELD AROUND YOU) "clicked on project, body rotates, all blank ... stuck": a way back from PROJECT (a key, a
+      click, a corner button, said on the screen).
+- [ ] (THE MEDIA-PACK TOUR) "move to quantum foam, top left panel overlap, then level view q foam, top left top right
+      panel overlap": a tour keeps a clean stage, the panels laid out or minimised per stop (as compare mode now does).
+- [x] Ok as they are: THE VESSEL ("cool"), THE DEEP SKY ("can't find an issue"), SIDEWAYS, A MADE-UP PLANET ("looks
+      good"), THE MIND PALACE, THE BODY MAP (but the rule above), CYMATICS (but the NaN).
+
