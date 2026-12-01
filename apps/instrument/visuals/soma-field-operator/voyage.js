@@ -53,16 +53,20 @@ const fmtLen = m => (m >= 1e-3 ? `${(m * 1e3).toFixed(m >= 1e-2 ? 0 : 1)} mm` : 
 const logLerp = (a, b, k) => Math.exp(Math.log(a) * (1 - k) + Math.log(b) * k);
 // a red cell as drawn: enlarged at full size to be seen (as it always was), the enlargement shrinking with you, real
 // (3.75 µm across the half) from about 7 µm down; the HUD says when it is drawn larger than it is
-const cellDrawn = (r, len) => Math.max(RBC_R, Math.min(r * 0.12, 0.0004) * (r > 0.004 ? 3 : 1) * (len / YOU0));
+const cellDrawn = (r, len) => Math.max(RBC_R, Math.min(r * 0.04, 0.0003) * (len / YOU0)); // at full size about 80× (0.3 mm), so they are seen, not a wall of them
 
-// a wall texture: endothelial cells (Voronoi plates with an oval nucleus), painted per palette
+// a wall texture: endothelial cells (Voronoi plates with an oval nucleus), painted per palette, and its relief (the
+// author, 1 Dec, after the 1966 stills: "more detail on the wall ... 3D walls themselves that match the OpenStax docs"):
+// OpenStax A&P 20.1, the tunica intima's endothelium, simple squamous cells, flat, polygonal, drawn out along the flow,
+// each nucleus bulging into the lumen, the borders grooved. The relief a normal map (lit, not displaced).
 function wallTexture(pal, seed = 7) {
-  const N = 256, rand = seeded(seed);
+  const N = 512, rand = seeded(seed);
+  const height = new Float32Array(N * N);
   const c = document.createElement('canvas');
   c.width = c.height = N;
   const g = c.getContext('2d');
   const img = g.createImageData(N, N);
-  const pts = Array.from({ length: 40 }, () => [rand() * N, rand() * N, 0.55 + 0.4 * rand()]);
+  const pts = Array.from({ length: 64 }, () => [rand() * N, rand() * N, 0.55 + 0.4 * rand()]);
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
     let d1 = 1e9, d2 = 1e9, best = 0;
     for (let k = 0; k < pts.length; k++) {
@@ -71,8 +75,10 @@ function wallTexture(pal, seed = 7) {
       const d = Math.hypot(dx, dy);
       if (d < d1) { d2 = d1; d1 = d; best = k; } else if (d < d2) d2 = d;
     }
-    const edge = Math.max(0, 1 - (d2 - d1) / 4);
-    const nuc = d1 < 7 * pts[best][2] ? 1 : 0;
+    const edge = Math.max(0, 1 - (d2 - d1) / 6);
+    const nuc = d1 < 12 * pts[best][2] ? 1 : 0;
+    const dome = Math.exp(-((d1 / (13 * pts[best][2])) ** 2));
+    height[y * N + x] = 0.35 * Math.min(1, (d2 - d1) / 10) + 0.65 * dome - 0.25 * edge;
     const m = (a, b, t) => a + (b - a) * t;
     const col = pal.wall.map((v, i) => m(m(v, pal.nucleus[i], nuc * 0.8), pal.membrane[i], edge));
     const o = 4 * (y * N + x);
@@ -82,6 +88,19 @@ function wallTexture(pal, seed = 7) {
   const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  // the normal map from the height field (wrapped differences)
+  const nc = document.createElement('canvas'); nc.width = nc.height = N;
+  const ng = nc.getContext('2d'), ni = ng.createImageData(N, N), H = (x, y) => height[((y + N) % N) * N + ((x + N) % N)];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const dx = (H(x + 1, y) - H(x - 1, y)) * 6, dy = (H(x, y + 1) - H(x, y - 1)) * 6, l = Math.hypot(dx, dy, 1), o = 4 * (y * N + x);
+    ni.data[o] = 128 + 127 * (-dx / l); ni.data[o + 1] = 128 + 127 * (dy / l); ni.data[o + 2] = 128 + 127 * (1 / l); ni.data[o + 3] = 255;
+  }
+  ng.putImageData(ni, 0, 0);
+  const nt = new THREE.CanvasTexture(nc);
+  nt.wrapS = nt.wrapT = THREE.RepeatWrapping;
+  nt.anisotropy = 8;
+  t.userData.normal = nt;
   return t;
 }
 
@@ -212,10 +231,95 @@ function bubbleSprite() {
 const CELLS = 260;
 const cellGeo = new THREE.SphereGeometry(1, 14, 8);
 cellGeo.scale(1, 0.32, 1);
+// the section is not round (the author, 1 Dec: "not just round but squashed shape"): wider than tall, a flatter floor;
+// AX and AY the half-widths in radii; side and up from the same frame for the wall, the ship, the cells and the bubbles
+const AX = 1.2, AY = 0.74;
+function frameAt(u) {
+  const tan = curve.getTangentAt(u);
+  const side = Math.abs(tan.y) > 0.995 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3().crossVectors(tan, up).normalize();
+  return { tan, side, upv: new THREE.Vector3().crossVectors(side, tan).normalize() };
+}
+// THE JOINS (the author: "do the same to the larger joins ... with that web like fabric"; the 1966 stills): where two
+// vessels meet the way opens into a chamber, a third wider (the heart, where the plan starts, twice), its walls hung
+// with veils of fibre (joinWebs)
+const JOIN_W = 0.18;
+function joinBulge(u) {
+  const n = radii.length;
+  if (n < 2) return 1;
+  let b = 1;
+  for (let i = 0; i < n - 1; i++) {
+    const heart = i === 0 && /heart/.test(state.plan[0] ?? '');
+    if (i === 0 && !heart) continue;
+    const w = JOIN_W / (n - 1), d = (u - i / (n - 1)) / w;
+    b += (heart ? 1 : 0.33) * Math.exp(-d * d);
+  }
+  return b;
+}
 function radiusAt(u) {
   if (!radii.length) return 0.005;
   const f = u * (radii.length - 1), i = Math.min(radii.length - 2, Math.floor(f)), s = f - i, e = s * s * (3 - 2 * s);
-  return radii[i] + (radii[i + 1] - radii[i]) * e;
+  return (radii[i] + (radii[i + 1] - radii[i]) * e) * joinBulge(u);
+}
+// a point on the wall's section: (u, the angle round, the fraction of the way out)
+function sectionPoint(u, th, rho) {
+  const c = curve.getPointAt(u), r = radiusAt(u), { side, upv } = frameAt(u);
+  return c.addScaledVector(side, Math.cos(th) * rho * r * AX).addScaledVector(upv, Math.sin(th) * rho * r * AY);
+}
+// the veils at the joins: curtains of fine fibre along the chamber's walls, the middle kept clear, dark rings caught in
+// them (cells), as the 1966 film's (the reticular fibres of connective tissue, OpenStax 4.3, are the nearest real thing:
+// interpretive); at the heart its own fabric, the trabeculae and the chordae tendineae (OpenStax 19.1: sourced)
+let ringTex = null;
+function joinWebs(pal) {
+  const n = radii.length;
+  if (n < 2) return;
+  const rand = seeded(11 + n), fibres = [], rings = [];
+  for (let i = 0; i < n - 1; i++) {
+    const heart = i === 0 && /heart/.test(state.plan[0] ?? '');
+    if (i === 0 && !heart) continue;
+    const u0 = i / (n - 1), w = JOIN_W / (n - 1), veils = heart ? 14 : 8;
+    for (let v = 0; v < veils; v++) {
+      const uc = Math.max(0.002, Math.min(0.998, u0 + (rand() * 2 - 1) * w * 1.1));
+      const thc = rand() * Math.PI * 2, span = 0.7 + rand() * 0.9; // a chord no closer to the axis than cos(span/2)
+      const strands = heart ? 10 : 16;
+      let prev = null;
+      for (let s = 0; s < strands; s++) {
+        const us = Math.max(0.001, Math.min(0.999, uc + (s / strands - 0.5) * w * 0.5 + (rand() - 0.5) * w * 0.05));
+        const a = thc - span / 2 + (rand() - 0.5) * 0.15, b = thc + span / 2 + (rand() - 0.5) * 0.15;
+        const A = sectionPoint(us, a, 0.98), B = sectionPoint(Math.max(0.001, Math.min(0.999, us + (rand() - 0.5) * w * 0.15)), b, 0.98);
+        const mid = sectionPoint(us, thc, 0.98), tan = curve.getTangentAt(us), rs = radiusAt(us);
+        const pts = [];
+        for (let k = 0; k <= 16; k++) {
+          const f = k / 16, P = A.clone().lerp(B, f);
+          // a sag toward the wall and a waver, so a strand hangs rather than ruled
+          P.lerp(mid, 0.25 * Math.sin(Math.PI * f));
+          P.addScaledVector(tan, (rand() - 0.5) * rs * 0.04);
+          pts.push(P);
+        }
+        for (let k = 0; k < 16; k++) fibres.push(pts[k], pts[k + 1]);
+        if (prev) for (let k = 2; k < 15; k += 3) if (rand() < 0.6) fibres.push(prev[k], pts[k + (rand() < 0.5 ? 1 : -1)]);
+        if (rand() < (heart ? 0.15 : 0.35)) rings.push(pts[2 + Math.floor(rand() * 12)]);
+        prev = pts;
+      }
+    }
+  }
+  if (!fibres.length) { inside.userData.web = { fibres: 0, rings: 0 }; return; }
+  const fg = new THREE.BufferGeometry().setFromPoints(fibres);
+  const web = new THREE.LineSegments(fg, new THREE.LineBasicMaterial({ color: new THREE.Color(...pal.membrane.map(x => Math.min(255, x + 90) / 255)),
+    transparent: true, opacity: 0.55, depthWrite: false }));
+  web.frustumCulled = false;
+  inside.add(web);
+  if (!ringTex) {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const x = c.getContext('2d'); x.strokeStyle = 'rgba(20,6,12,0.95)'; x.lineWidth = 7; x.beginPath(); x.arc(32, 32, 22, 0, 6.283); x.stroke();
+    x.fillStyle = 'rgba(20,6,12,0.5)'; x.beginPath(); x.arc(32, 32, 8, 0, 6.283); x.fill();
+    ringTex = new THREE.CanvasTexture(c);
+  }
+  if (rings.length) {
+    const ringPts = new THREE.Points(new THREE.BufferGeometry().setFromPoints(rings), new THREE.PointsMaterial({ map: ringTex, size: radii[0] * 0.08, transparent: true, depthWrite: false, sizeAttenuation: true }));
+    ringPts.frustumCulled = false;
+    inside.add(ringPts);
+  }
+  inside.userData.web = { fibres: fibres.length / 2, rings: rings.length };
 }
 function buildPlan() {
   const plan = flightPlan(state.from, state.to, state.via || null);
@@ -238,22 +342,30 @@ function buildPlan() {
   state.length = curve.getLength();
   // the tube, its radius following the vessels
   inside.clear();
-  const SEG = Math.max(200, Math.round(state.length * 400)), RAD = 28;
+  const SEG = Math.max(240, Math.round(state.length * 500)), RAD = 40;
   const g = new THREE.TubeGeometry(curve, SEG, 1, RAD, false);
-  const pos = g.attributes.position, v = new THREE.Vector3();
+  const pos = g.attributes.position;
   for (let i = 0; i <= SEG; i++) {
-    const c = curve.getPointAt(i / SEG), r = radiusAt(i / SEG);
+    const u = i / SEG, c = curve.getPointAt(u), r = radiusAt(u), { side, upv } = frameAt(u);
+    // the squash breathes a little along the way, and the wall is not a perfect curve
+    const ax = AX * (1 + 0.05 * Math.sin(i * 0.05)), ay = AY * (1 + 0.06 * Math.cos(i * 0.037));
     for (let j = 0; j <= RAD; j++) {
-      const k = i * (RAD + 1) + j;
-      v.fromBufferAttribute(pos, k).sub(c).multiplyScalar(r * (1 + 0.04 * Math.sin(j * 2.1 + i * 0.7))).add(c);
-      pos.setXYZ(k, v.x, v.y, v.z);
+      const k = i * (RAD + 1) + j, th = (j / RAD) * Math.PI * 2, wob = 1 + 0.035 * Math.sin(3 * th + i * 0.7) + 0.02 * Math.sin(5 * th - i * 0.31); // whole turns: the ring closes
+      pos.setXYZ(k, c.x + (side.x * Math.cos(th) * ax + upv.x * Math.sin(th) * ay) * r * wob, c.y + (side.y * Math.cos(th) * ax + upv.y * Math.sin(th) * ay) * r * wob,
+        c.z + (side.z * Math.cos(th) * ax + upv.z * Math.sin(th) * ay) * r * wob);
     }
   }
   g.computeVertexNormals();
+  // the seam (the author: "you see the join, normally on top, now on left"): the ring's first and last vertex are one
+  // point, their normals averaged so the light has no line
+  { const nrm = g.attributes.normal, a = new THREE.Vector3(), b = new THREE.Vector3();
+    for (let i = 0; i <= SEG; i++) { const k0 = i * (RAD + 1), k1 = k0 + RAD; a.fromBufferAttribute(nrm, k0).add(b.fromBufferAttribute(nrm, k1)).normalize(); nrm.setXYZ(k0, a.x, a.y, a.z); nrm.setXYZ(k1, a.x, a.y, a.z); } }
   const pal = PALETTE[state.fluor ? 'fluor' : 'normal'];
   const map = wallTexture(pal);
-  map.repeat.set(Math.max(8, Math.round(state.length * 120)), 3);
-  tubeMat = new THREE.MeshStandardMaterial({ map, side: THREE.BackSide, roughness: 0.6, emissive: new THREE.Color(pal.glow), emissiveIntensity: 0.08 });
+  map.repeat.set(Math.max(8, Math.round(state.length * 120)), 4);
+  map.userData.normal.repeat.copy(map.repeat);
+  tubeMat = new THREE.MeshStandardMaterial({ map, normalMap: map.userData.normal, normalScale: new THREE.Vector2(1.6, 1.6), side: THREE.DoubleSide, roughness: 0.55,
+    emissive: new THREE.Color(pal.glow), emissiveIntensity: 0.08 });
   tube = new THREE.Mesh(g, tubeMat);
   inside.add(tube);
   cells = new THREE.InstancedMesh(cellGeo, new THREE.MeshStandardMaterial({ color: pal.cell, roughness: 0.4, emissive: pal.cell, emissiveIntensity: 0.15 }), CELLS);
@@ -269,6 +381,7 @@ function buildPlan() {
   bubbles.frustumCulled = false;
   bubbles.userData.seeds = Array.from({ length: N }, () => ({ du: Math.random() * 2 - 1, a: Math.random() * 6.283, r: Math.sqrt(Math.random()) }));
   inside.add(bubbles);
+  joinWebs(pal);
   // the route drawn on the outside view
   routeLine.geometry.dispose();
   routeLine.geometry = new THREE.TubeGeometry(curve, 200, 0.004, 6, false);
@@ -899,11 +1012,9 @@ function frame() {
         state.look.multiplyScalar(Math.exp(-dt * 2));
       }
       if (state.off.length() > 0.8) state.off.setLength(0.8);
-      const c = curve.getPointAt(state.u), tan = curve.getTangentAt(state.u);
-      const side = tmp.crossVectors(tan, up).normalize().clone();
-      const upv = new THREE.Vector3().crossVectors(side, tan).normalize();
-      camera.position.copy(c).addScaledVector(side, state.off.x * r).addScaledVector(upv, state.off.y * r);
-      const look = c.clone().addScaledVector(tan, r * 4).addScaledVector(side, state.look.x * r * 3).addScaledVector(upv, -state.look.y * r * 3);
+      const c = curve.getPointAt(state.u), { tan, side, upv } = frameAt(state.u);
+      camera.position.copy(c).addScaledVector(side, state.off.x * r * AX).addScaledVector(upv, state.off.y * r * AY);
+      const look = c.clone().addScaledVector(tan, r * 4).addScaledVector(side, state.look.x * r * 3).addScaledVector(upv, -state.look.y * r * 3 + state.off.y * r * AY * 0.6);
       camera.near = Math.min(r * 0.02, youLen() * 0.05); camera.far = 2; camera.updateProjectionMatrix();
       camera.lookAt(look);
       heading.hdg = THREE.MathUtils.radToDeg(Math.atan2(tan.x, tan.z));
@@ -918,8 +1029,11 @@ function frame() {
     }
     scene.fog = new THREE.FogExp2(PALETTE[state.fluor ? 'fluor' : 'normal'].bg, 1 / (radiusAt(state.u) * 30));
     tubeMat.emissiveIntensity = 0.06 + 0.25 * beat;
-    lamp.position.copy(camera.position);
-    lamp.intensity = 2.2 * Math.pow(Math.max(0.1, 1 - state.off.length()), 1.2); // nearer the wall, the same exposure as on the axis
+    // the ship's lamp a little above you, so the wall's cells cast their relief (lit head-on a relief is flat)
+    { const { upv } = frameAt(state.u); lamp.position.copy(camera.position).addScaledVector(upv, radiusAt(state.u) * AY * 0.35); }
+    // exposed for the vessel's size, not the metre: the wall about as bright in the aorta as in an arteriole, the colours
+    // kept (2.2 at a few millimetres saturated everything: the washed-out pink); nearer the wall, the same exposure
+    lamp.intensity = (Number(params.get('lamp')) || 7) * Math.pow(radiusAt(state.u) * AY, 1.2) * Math.pow(Math.max(0.1, 1 - state.off.length()), 1.2);
     state.youShown += (state.youLog - state.youShown) * Math.min(1, dt * 2.5); // the shrink is seen, not a cut
     const kYou = state.youShown / 3, len = youLen(), rHere = radiusAt(state.u);
     const camLat = state.off.clone().multiplyScalar(rHere);
@@ -929,10 +1043,9 @@ function frame() {
       const cellR = cellDrawn(r, len);
       cells.userData.seeds.forEach((s, k) => {
         const uu = (state.u + (s.u - 0.15) * (win / Math.max(0.2, state.length))) % 1;
-        const c = curve.getPointAt(Math.max(0, Math.min(1, uu))), tan = curve.getTangentAt(Math.max(0, Math.min(1, uu)));
-        const side = tmp.crossVectors(tan, up).normalize().clone(), upv = new THREE.Vector3().crossVectors(side, tan).normalize();
+        const uc = Math.max(0, Math.min(1, uu)), c = curve.getPointAt(uc), { side, upv } = frameAt(uc);
         const rr = Rc * Math.sqrt(s.r);
-        dummy.position.copy(c).addScaledVector(side, cc.x + Math.cos(s.a) * rr).addScaledVector(upv, cc.y + Math.sin(s.a) * rr);
+        dummy.position.copy(c).addScaledVector(side, (cc.x + Math.cos(s.a) * rr) * AX).addScaledVector(upv, (cc.y + Math.sin(s.a) * rr) * AY);
         dummy.scale.setScalar(cellR);
         dummy.rotation.set(s.spin + t * 0.5, s.spin, 0);
         dummy.updateMatrix();
@@ -946,18 +1059,16 @@ function frame() {
       const r = rHere, Wb = Math.min(0.02, 40 * len), R = Math.min(0.95 * r, Wb), cb = camLat.clone().multiplyScalar(1 - R / (0.95 * r));
       const vShip = state.paused || state.arrived ? 0 : state.speed * Math.max(0.4, Math.min(1, 0.006 / Math.max(1e-6, r))) * (0.7 + 0.6 * beat) * Math.pow(10, -0.9 * state.youShown);
       const vMax = 1.3 * Math.max(vShip, state.speed * 0.3 * Math.pow(10, -0.9 * state.youShown)) * (0.8 + 0.6 * beat);
-      const near = Wb < 0.5 * r, c0 = curve.getPointAt(state.u), t0 = curve.getTangentAt(state.u);
-      const s0 = new THREE.Vector3().crossVectors(t0, up).normalize(), u0 = new THREE.Vector3().crossVectors(s0, t0).normalize();
+      const near = Wb < 0.5 * r, c0 = curve.getPointAt(state.u), { tan: t0, side: s0, upv: u0 } = frameAt(state.u);
       const pos = bubbles.geometry.attributes.position, p = new THREE.Vector3();
       bubbles.userData.seeds.forEach((s, k) => {
         const lx = cb.x + Math.cos(s.a) * s.r * R, ly = cb.y + Math.sin(s.a) * s.r * R, rho = Math.min(1, Math.hypot(lx, ly) / r);
         s.du += ((vMax * (1 - rho * rho) - vShip) * dt) / Wb;
         if (s.du > 1 || s.du < -1) { s.du = s.du > 1 ? -1 : 1; s.a = Math.random() * 6.283; s.r = Math.sqrt(Math.random()); }
-        if (near) p.copy(c0).addScaledVector(t0, s.du * Wb).addScaledVector(s0, lx).addScaledVector(u0, ly);
+        if (near) p.copy(c0).addScaledVector(t0, s.du * Wb).addScaledVector(s0, lx * AX).addScaledVector(u0, ly * AY);
         else {
-          const uu = Math.max(0, Math.min(1, state.u + (s.du * Wb) / state.length)), c = curve.getPointAt(uu), tan = curve.getTangentAt(uu);
-          const sd = tmp.crossVectors(tan, up).normalize(), uv = new THREE.Vector3().crossVectors(sd, tan).normalize();
-          p.copy(c).addScaledVector(sd, lx).addScaledVector(uv, ly);
+          const uu = Math.max(0, Math.min(1, state.u + (s.du * Wb) / state.length)), c = curve.getPointAt(uu), { side: sd, upv: uv } = frameAt(uu);
+          p.copy(c).addScaledVector(sd, lx * AX).addScaledVector(uv, ly * AY);
         }
         pos.setXYZ(k, p.x, p.y, p.z);
       });
@@ -1011,5 +1122,6 @@ window.voyage = { get state() { return { plan: [...state.plan], u: state.u, sigm
   set sigma(s) { state.sigma = s; $('vy-sigma').value = s; },
   set speed(v) { state.speed = v; },
   set you(v) { setYou(v); },
+  get web() { return inside.userData.web ?? null; },
   get you() { return { log: state.youLog, shown: state.youShown, length: youLen(state.youLog), bubbles: bubbles?.userData.seeds.length ?? 0, cellScale: cells ? new THREE.Matrix4().fromArray(cells.instanceMatrix.array.slice(0, 16)).getMaxScaleOnAxis() : 0 }; } };
 requestAnimationFrame(frame);

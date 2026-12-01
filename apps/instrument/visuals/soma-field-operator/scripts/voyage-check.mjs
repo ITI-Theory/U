@@ -67,14 +67,16 @@ ok(s.view === 'inside' && s.u > 0 && s.plan.at(-1) === 'brain', `FLY: inside, ${
 ok((await text('vy-mode')).startsWith('AUTOPILOT'), 'the autopilot flies');
 ok(/Ø \d/.test(await text('vy-now')), `the vessel named with its width: ${await text('vy-now')}`);
 
-// the detour and R
+// the detour and R (slowed for it: at 0.25 m/s the plan can end while D is held, and arriving hands back to the autopilot)
+await page.evaluate(() => { window.voyage.speed = 0.02; });
 await page.keyboard.down('d');
-await page.waitForTimeout(400);
+await page.waitForFunction(() => document.querySelector('#vy-mode')?.textContent.startsWith('MANUAL'), null, { timeout: 3000 }).catch(() => {});
 await page.keyboard.up('d');
 ok((await st()).manual && (await text('vy-mode')).startsWith('MANUAL'), 'WASD: manual, the HUD says R re-engages');
 await page.keyboard.press('r');
 await page.waitForTimeout(200);
 ok(!(await st()).manual, 'R: back on the autopilot');
+await page.evaluate(() => { window.voyage.speed = 0.25; });
 
 // arriving shrinks the ship into the brain's capillaries, then into a cell
 await page.waitForFunction(() => window.voyage.state.sigma < 8, null, { timeout: 30000 }).catch(() => {});
