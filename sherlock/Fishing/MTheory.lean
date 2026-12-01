@@ -112,8 +112,16 @@ third objection that remains (de Sitter); **COID-F-2** answers the gravitino.
   equal, so w = -1.
 * **How many fluxes.** A flux needs a cycle to sit on: the Freund-Rubin flux one per top class of X₇ (b₇ = 1), internal
   fluxes one per 4-cycle (b₄). Bousso and Polchinski's landscape needs hundreds of fluxes; X₇ = S⁷ has b₄ = 0, one
-  flux; T-Theory's product sectors as S³ × S¹ × S³ have b₄ = 2, three (Künneth, computed). Few integers, few vacua: no
-  landscape, provided X₇'s topology is that simple (the author's: P₃, L₁, C₃'s shapes are not yet fixed).
+  flux. Freund and Rubin need X₇ positively curved (Einstein; weak G₂, as S⁷ and the squashed S⁷), not Ricci-flat:
+  the papers' compact G₂ holonomy (open in P11) is the other branch, with no flux along spacetime.
+* **The interval (H-AL's correction, the same night).** The sources fix L₁ as Hořava and Witten's interval S¹/ℤ₂ (P11
+  3.3, `LimbicTunnel`), not a circle: S³ × L₁ × S³ is then S³ × S³ up to homotopy (b₄ = 0, and no closed top class),
+  and the flux along spacetime is odd under the interval's ℤ₂ (Hořava and Witten 1996): it cannot be one constant on
+  L₁; its value is set by the walls' sources, which is where the de Sitter question points too. The sources give X₇
+  three shapes (Lean's flat ℝ³ × ℝ × ℝ³, August; CY₃ × S¹/ℤ₂, the omnibus; compact G₂, open): the choice is the
+  author's.
+* **What fixes n.** Nothing yet: Brown and Teitelboim's membranes discharge the flux a step at a time; where the
+  discharge stops is open.
 * **What stays open, said plainly.** Freund and Rubin's solution of eleven-dimensional supergravity is anti-de Sitter
   (Λ₄ < 0); a positive Λ from a smooth compactification without sources is ruled out (Maldacena and Nuñez 2001).
   The flux's own energy is positive (`fr_vacuum`); the sign of the net Λ is the open question, and T-Theory's sources
@@ -181,12 +189,19 @@ def kunneth (a b : List ℕ) : List ℕ :=
 def sphere3 : List ℕ := [1, 0, 0, 1]
 def circle : List ℕ := [1, 1]
 def sphere7 : List ℕ := [1, 0, 0, 0, 0, 0, 0, 1]
+/-- The interval, contractible: as a point. -/
+def interval : List ℕ := [1]
 
 /-- S³ × S¹ × S³: Betti numbers 1, 1, 0, 2, 2, 0, 1, 1. -/
 theorem x7_betti : kunneth (kunneth sphere3 circle) sphere3 = [1, 1, 0, 2, 2, 0, 1, 1] := by decide
 
-/-- The flux integers, b₄ + b₇: one on S⁷ (Freund and Rubin's), three on S³ × S¹ × S³; never the hundreds a landscape
-    needs. -/
+/-- With L₁ the interval (the sources'), S³ × L₁ × S³ is S³ × S³ up to homotopy: b₄ = 0 and no closed top class. -/
+theorem x7_interval_betti : kunneth (kunneth sphere3 interval) sphere3 = [1, 0, 0, 2, 0, 0, 1] ∧
+    (kunneth (kunneth sphere3 interval) sphere3).getD 4 0 + (kunneth (kunneth sphere3 interval) sphere3).getD 7 0 = 0 := by
+  decide
+
+/-- The flux integers, b₄ + b₇: one on S⁷ (Freund and Rubin's), three on S³ × S¹ × S³ (a circle for L₁, against the
+    sources); never the hundreds a landscape needs. -/
 theorem flux_integers : sphere7.getD 4 0 + sphere7.getD 7 0 = 1 ∧
     (kunneth (kunneth sphere3 circle) sphere3).getD 4 0 + (kunneth (kunneth sphere3 circle) sphere3).getD 7 0 = 3 := by
   decide
@@ -210,14 +225,18 @@ def row3formRepair : Method.Row where
     ⟨"the seven compact axes carry 7/11", .lean ``Fishing.MTheory.fr_share⟩,
     ⟨"a flux per cycle: b₇ for Freund-Rubin's, b₄ for the internal ones", .cited "Bott and Tu (Poincaré duality, Künneth); Bousso and Polchinski 2000"⟩,
     ⟨"few flux integers on simple X₇", .lean ``Fishing.MTheory.flux_integers⟩,
+    ⟨"with L₁ the interval, no closed top class and b₄ = 0 on S³ × L₁ × S³", .lean ``Fishing.MTheory.x7_interval_betti⟩,
+    ⟨"the flux along spacetime is odd under the interval's ℤ₂", .cited "Hořava and Witten 1996 (C with no index along the interval is odd)"⟩,
     ⟨"Ω_Λ is the compact axes' share of the flux's stress",
       .open_ "interpretive: a share of the stress's magnitudes read as the share of the energy density (COID-COSMO-1's rule)"⟩,
-    ⟨"X₇'s topology is simple (spheres and a circle)",
-      .open_ "T-Theory has not fixed the shapes of P₃, L₁ and C₃. AUTHOR"⟩,
+    ⟨"X₇'s shape fits the flux",
+      .open_ "the sources give three (flat ℝ³ × ℝ × ℝ³ in Lean; CY₃ × S¹/ℤ₂; compact G₂, open) and L₁ the interval; Freund-Rubin needs X₇ positively curved (weak G₂, as S⁷), compact G₂ is Ricci-flat and carries no flux along spacetime; on the interval the flux is odd, set by the walls. AUTHOR"⟩,
+    ⟨"what fixes the flux integer n",
+      .open_ "Brown and Teitelboim's membranes discharge the flux a step at a time; where it stops is not derived"⟩,
     ⟨"the net four-dimensional Λ is positive",
       .open_ "Freund-Rubin alone is anti-de Sitter; Maldacena and Nuñez 2001 rule out de Sitter from smooth compactifications without sources; T-Theory's sources (-δ) are where to look"⟩]
-  prediction := "Φ₀ comes in steps (nq√(4π)/k); a few flux integers, so a few vacua, not ~10^500; w = -1 exactly"
-  disconfirmation := "w ≠ -1 measured (rule 3); or X₇'s topology, once fixed, giving b₄ in the hundreds (rule 1)"
+  prediction := "Φ₀ comes in steps (nq√(4π)/k); w = -1 exactly; on S⁷ one flux integer, so no landscape"
+  disconfirmation := "w ≠ -1 measured (rule 3); or X₇'s shape, once fixed, giving b₄ in the hundreds (rule 1)"
   negativeControl := ⟨"in eleven dimensions, on spacetime, the same flux's stress is equal on every axis whatever X is: no share favours the compact axes except their count",
     .lean ``Fishing.MTheory.fr_equal⟩
 

@@ -9838,12 +9838,30 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       the fermions (COID-F-1), then the rank (it leans on `Gauged`). One dispute, checked and not upheld: H-AL read P21
       as making the cosmological floor screened (k19 = H0/c a mass); P21 calls it "the cosmic wavenumber" and
       "cosmological frequency", and its Λ = k²Φ0²/M_Pl² holds on either sign, so it fits the oscillating reading.
-- [ ] (from H-AL, 1 Dec) The 3-form row's mechanism: P21's Λ is a condensate's trace (Φ0 ≈ 1.43 M_Pl), a flux's is
+- [x] (from H-AL, 1 Dec) The 3-form row's mechanism: P21's Λ is a condensate's trace (Φ0 ≈ 1.43 M_Pl), a flux's is
       quantised (½q²n²); COID-C3-1 must say how one becomes the other, and what selects one flux (the referee's first
       question: what stops the many fluxes, the landscape). With the 7/11 share and the gravitino's place (COID-F-1).
-- [ ] (from H-AL, 1 Dec) The cheatsheet still writes both forms with one k on one page (booklet_body.md 31, 34; the
+      (1 Dec 03:xx, Copilot; the author: "can we fix this?") COID-C3-2 and COID-F-2 (sherlock/Fishing/MTheory.lean),
+      MTheoryWeb.bosonic-sector (kernel-verified). One constant read two ways: in 4D F₄ is Hodge dual to a 0-form, P21's
+      condensate (dictionary c = kΦ₀/√(4π); a quantised flux quantises Φ₀). The 7/11 from the flux: Freund-Rubin's stress
+      has the same magnitude on all eleven axes, so the seven compact ones carry 7/11 (`fr_share`), w = -1 (`fr_vacuum`).
+      The flux integers are Betti numbers (Künneth in Lean): one on S⁷. The gravitino set to zero, a consistent
+      truncation (Cremmer, Julia, Scherk): T-Theory is 11D supergravity's bosonic sector. H-AL on the repair
+      (uat/hal-theory-repair-2026-12-01.md): the gravitino answered; the mechanism and the landscape partly. It found
+      that the sources fix L₁ as Hořava-Witten's interval (Copilot had used a circle: corrected, `x7_interval_betti`; on
+      the interval the flux along spacetime is ℤ₂-odd, set by the walls). Its claim that G₂ forces many 4-cycles was
+      checked and is off the point: Freund-Rubin needs X₇ positively curved (weak G₂, S⁷), compact G₂ is Ricci-flat. Open,
+      in the row: the de Sitter sign (Freund-Rubin is AdS; Maldacena-Nuñez), the share as energy, what fixes n, X₇'s shape.
+- [ ] AUTHOR (from the repair, 1 Dec): X₇'s shape. The sources give three: Lean's flat ℝ³ × ℝ × ℝ³ (MTheoryIsomorphism,
+      August; not compact, so no flux at all), CY₃ × S¹/ℤ₂ (the omnibus: heterotic M-theory, Witten 1996), compact G₂
+      (P11, open). The flux reading of Λ needs X₇ compact and positively curved (weak G₂, as S⁷) or the interval's walls
+      to set it; compact G₂ (Ricci-flat) needs Λ from elsewhere. Which does T-Theory take? COID-C3-2's open rows follow.
+- [x] (from H-AL, 1 Dec) The cheatsheet still writes both forms with one k on one page (booklet_body.md 31, 34; the
       published PDF too): at the booklet's next revision, label each form with its floors from TTheory/Reading.lean
       (the edition setting of 28 Nov becomes the floor's own reading).
+      (1 Dec 03:xx, Copilot) Done in the labels: "Stationary form (k a wavenumber: oscillating floors)", "Time-dependent
+      form (its static limit: k a mass, screened floors; k = 0 on gravity's, where both agree; each floor's own:
+      TTheory.Reading)"; still four pages (6bf24643); the affidavit re-frozen (6b091492). Dist's PDF at `make dist`.
 
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — OPEN
 {{Tags area.app, area.sherlock, area.theory}}
