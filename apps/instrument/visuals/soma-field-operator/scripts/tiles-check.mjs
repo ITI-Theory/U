@@ -138,6 +138,19 @@ ok(await app.getAttribute('.engine-room__tiles', 'href') === './tiles.html', 'th
   ok(first === `${all.length} of ${all.length}` && noOpen === `${all.length - opens} of ${all.length}`,
     `the USC screen: every claim (${first}); OPEN off leaves ${noOpen}`);
   ok(found.n >= 1 && found.state === 'refuted' && machinery === 0, `the USC screen finds ${refuted[0].id} (refuted); the app's panels hidden`);
+  // the SheerLuck view: a claim that rests on another opens as a deduction; its step back opens that one; ?claim= links
+  const resting = all.find(c => c.rests_on?.length && all.some(x => x.name === c.rests_on[0]));
+  const base1 = all.find(x => x.name === resting.rests_on[0]);
+  await app.fill('.usc-screen__find', resting.id);
+  await app.click(`.usc-screen__list li[data-id="${resting.id}"]`);
+  const d1 = await app.evaluate(() => ({ id: document.querySelector('.usc-screen__detail').dataset.claim, at: document.querySelector('.usc-screen__at')?.textContent, url: location.search }));
+  await app.click(`.usc-screen__detail button[data-name="${resting.rests_on[0]}"]`);
+  const d2 = await app.evaluate(() => ({ id: document.querySelector('.usc-screen__detail').dataset.claim, up: [...document.querySelectorAll('.usc-screen__detail button[data-name]')].map(b => b.textContent) }));
+  ok(d1.id === resting.id && /\.lean:\d+$/.test(d1.at) && d1.url.includes(`claim=${resting.id}`) && d2.id === base1.id && d2.up.includes(resting.id),
+    `the SheerLuck view: ${resting.id} at ${d1.at}, resting on ${base1.id}, which lists it among what rests on it`);
+  await app.goto(`${base}/index.html?screen=usc&claim=${encodeURIComponent(base1.id)}`);
+  await app.waitForFunction(() => !document.querySelector('.usc-screen__detail')?.hidden, null, { timeout: 30000 });
+  ok(await app.evaluate(() => document.querySelector('.usc-screen__detail').dataset.claim) === base1.id, `?claim= opens ${base1.id} directly`);
 }
 // tiling inside a tile: the machine docks its own panels by the inside tree, `field` left clear for the canvas
 await app.goto(`${base}/index.html?tile=level&inside=${encodeURIComponent('h(field*2,v(controls,sherlock))')}`, { waitUntil: 'domcontentloaded', timeout: 60000 });

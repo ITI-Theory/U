@@ -1388,3 +1388,15 @@ body.layout-phone .screen-fullscreen { top: 8px; bottom: auto; right: 8px; }.hal
 .usc-screen__label { color: rgba(234,245,255,.6); }
 .usc-screen__text { margin: 2px 0 0; color: rgba(234,245,255,.86); font-size: 12px; }
 .usc-screen__more { color: var(--gold); border-left-color: transparent !important; }
+/* the SheerLuck view of one claim: its deduction (usc-screen.js, ISS-127) */
+.usc-screen__list li[data-id] { cursor: pointer; }
+.usc-screen__detail { position: fixed; z-index: 131; top: 4vh; right: 3vw; width: min(460px, 42vw); max-height: 90vh; overflow: auto; padding: 12px 14px;
+  color: #eaf5ff; background: rgba(5,7,14,.96); border: 1px solid var(--state, var(--cyan)); box-shadow: 0 0 40px rgba(0,0,0,.6); font: 12px/1.45 'Space Mono', monospace; }
+.usc-screen__detail header { display: flex; justify-content: space-between; align-items: center; color: var(--violet); font-size: 10px; letter-spacing: .16em; }
+.usc-screen__detail h2 { margin: 6px 0 2px; color: var(--state, var(--cyan)); font-size: 16px; letter-spacing: .06em; }
+.usc-screen__detail h3 { margin: 12px 0 4px; color: var(--gold); font-size: 10px; letter-spacing: .14em; }
+.usc-screen__detail ul { margin: 0; padding-left: 16px; }
+.usc-screen__detail button[data-name] { font: 700 11px 'Space Mono', monospace; color: var(--state, #eaf5ff); background: none; border: 0; border-bottom: 1px dotted currentColor; padding: 0; cursor: pointer; }
+.usc-screen__close { font: 700 14px 'Space Mono', monospace; color: #eaf5ff; background: none; border: 0; cursor: pointer; }
+.usc-screen__dstate { margin: 0; color: rgba(234,245,255,.7); font-size: 11px; }
+.usc-screen__dtext { margin: 8px 0 0; }

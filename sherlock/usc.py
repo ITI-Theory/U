@@ -763,7 +763,9 @@ def app_state() -> int:
         r = rows.get(c["name"], {})
         claims.append({"id": c["id"], "name": c["name"], "state": c["state"], "labels": r.get("labels", []),
                        "verdict": r.get("verdict", ""), "rests_on": c.get("rests_on", []),
-                       "module": (c.get("at") or {}).get("module", ""), "text": " ".join(str(c.get("text", "")).split())[:400]})
+                       "module": (c.get("at") or {}).get("module", ""),
+                       "at": f"{(c.get('at') or {}).get('file', '')}:{(c.get('at') or {}).get('line', '')}" if (c.get("at") or {}).get("file") else "",
+                       "text": " ".join(str(c.get("text", "")).split())[:400]})
     (APP_MODEL / "claims.json").write_text(json.dumps({"generated": data["generated"], "claims": claims}, ensure_ascii=False,
                                                       separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     c = data["claims"]

@@ -7463,6 +7463,12 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       the ledgers' verdicts, the axioms and what they reach (the axState), and each tool's findings. It reads
       public/model/usc.json, written by `usc.py app` in `make -C sherlock usm-data` (counts only, no dates).
       tiles-check reads it back. A REPL is MOTHER's terminal already; a SheerLuck view of one claim is still to come.
+      (1 Dec 06:3x, Copilot) The SheerLuck view built: in the USC screen (`?screen=usc`) a claim opens as its
+      deduction: its state, its document's label and the verdict, RESTS ON (each a step back to that claim), WHAT
+      RESTS ON IT (each a step on), WHERE (the Lean file and line, now in claims.json); `?claim=ID` opens one directly
+      (tiles-check). Checked against the code, built since 29 Nov: the sherlock-glasses (voyage.js: SHERLOCK'S
+      GLASSES name the organs), flying-abstract (the vessel's glider over the abstract landscape, vessel-forms.js), heat
+      maps and the body scan (the body map, bodymap.js), the dimensions as a sideways view (sideways.js). Left: cymatics.
 - [x] (27 Nov) Also queued here: 20261006_190130 app-explorer, 20261008_190711 app-design, 20261027_221653
       wireframe-terrain.
 - [x] (28 Nov 01:xx; the author: "read that in detail ... make sure you get the chats on zooming and the
