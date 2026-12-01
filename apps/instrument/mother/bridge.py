@@ -822,6 +822,53 @@ def keys_send(deck_id: str, at: str) -> dict:
     return {"ok": True, "sent": key["label"].replace("\n", " ")}
 
 
+# THE BOARD (board.html and usc-vim's :UscBoard, ISS-144): the kanban of the issues (sherlock/kanban.py does the work),
+# and the card in focus, shared: a click on the board opens the issue in usc-vim (through its pipe, as the keys go), a
+# move in usc-vim lights the card on the board (usc-vim posts it here; the board polls).
+BOARD_FOCUS = {"iid": "", "from": "", "n": 0}
+BOARD_COLUMNS = ("next", "doing", "hold", "uat", "backlog")
+
+
+def _kanban(*args: str) -> subprocess.CompletedProcess:
+    py = shutil.which("python") or "python"
+    tool = Path(__file__).resolve().parents[3] / "sherlock" / "kanban.py"
+    return subprocess.run([py, str(tool), *args], capture_output=True, text=True, encoding="utf-8", timeout=60,
+                          env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+
+
+def board_get() -> dict:
+    r = _kanban()
+    if r.returncode:
+        return {"error": (r.stderr or r.stdout).strip()[-400:]}
+    return {**json.loads(r.stdout), "focus": BOARD_FOCUS}
+
+
+def board_move(iid: str, column: str, note: str = "") -> dict:
+    if not re.fullmatch(r"ISS-\d{1,4}", iid or "") or column not in BOARD_COLUMNS or len(note) > 200:
+        return {"ok": False, "error": "an issue (ISS-NNN) and a column: " + ", ".join(BOARD_COLUMNS)}
+    r = _kanban("move", iid, column, *([note] if note else []))
+    try:
+        return json.loads(r.stdout)
+    except ValueError:
+        return {"ok": False, "error": (r.stderr or r.stdout).strip()[-400:]}
+
+
+def board_focus(iid: str, source: str) -> dict:
+    if not re.fullmatch(r"ISS-\d{1,4}", iid or "") or source not in ("board", "nvim"):
+        return {"ok": False, "error": "an issue (ISS-NNN) and where it came from (board, nvim)"}
+    if BOARD_FOCUS["iid"] == iid and BOARD_FOCUS["from"] == source:
+        return {"ok": True, **BOARD_FOCUS}
+    BOARD_FOCUS.update(iid=iid, n=BOARD_FOCUS["n"] + 1, **{"from": source})
+    if source == "nvim":
+        return {"ok": True, **BOARD_FOCUS}
+    nvim = shutil.which("nvim")
+    if not nvim:
+        return {"ok": True, **BOARD_FOCUS, "nvim": "nvim is not on the PATH"}
+    r = subprocess.run([nvim, "--server", nvim_server(), "--remote-expr", f"luaeval(\"require('usc.board').focus(_A)\", '{iid}')"],
+                       capture_output=True, text=True, timeout=6)
+    return {"ok": True, **BOARD_FOCUS, "nvim": "opened" if r.returncode == 0 else "usc-vim is not running (HAL usc)"}
+
+
 class Handler(BaseHTTPRequestHandler):
     bridge: Bridge
 
@@ -929,6 +976,15 @@ class Handler(BaseHTTPRequestHandler):
             return
         if self.path == "/keys/layout":
             self._json(200, keys_layout())
+            return
+        if self.path in ("/board", "/board/focus"):
+            if not self._origin_ok():
+                self._json(403, {"error": "local origins only"})
+                return
+            try:
+                self._json(200, board_get() if self.path == "/board" else BOARD_FOCUS)
+            except Exception as error:
+                self._json(500, {"error": f"{type(error).__name__}: {error}"})
             return
         if self.path == "/health":
             origin = self.headers.get("Origin", "")
@@ -1154,6 +1210,18 @@ class Handler(BaseHTTPRequestHandler):
                 length = int(self.headers.get("Content-Length", "0"))
                 data = json.loads(self.rfile.read(min(length, 2000)) or b"{}")
                 self._json(200, writers_act(str(data.get("cmd", "")), str(data.get("id", "")), str(data.get("level", "")), str(data.get("author", ""))))
+            except Exception as error:
+                self._json(500, {"error": f"{type(error).__name__}: {error}"})
+            return
+        if self.path in ("/board/move", "/board/focus"):
+            if not self._origin_ok():
+                self._json(403, {"error": "local origins only"})
+                return
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                data = json.loads(self.rfile.read(min(length, 1000)) or b"{}")
+                self._json(200, board_move(str(data.get("iid", "")), str(data.get("column", "")), str(data.get("note", "")))
+                           if self.path == "/board/move" else board_focus(str(data.get("iid", "")), str(data.get("from", ""))))
             except Exception as error:
                 self._json(500, {"error": f"{type(error).__name__}: {error}"})
             return

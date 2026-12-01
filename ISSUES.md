@@ -4090,8 +4090,9 @@ other work.
 
 ### To decide
 
-- [ ] (ISS-120) Push today's commits (U main, Dist, Me); decide on ISS-116's marker in the public
+- [x] (ISS-120) Push today's commits (U main, Dist, Me); decide on ISS-116's marker in the public
       history (commit 86181e5): rewrite or leave.
+      (1 Dec 15:4x, the author's DEV decisions, form 1: everything is pushed; ISS-116's marker left in the history)
 - [ ] (ISS-126, 27 Nov) the 16 loose ends (Me/chats/triage.md). Copilot's suggestion: an issue each for real-
       quantum (QUANT-EXP-1 on hardware) and local-rag (an offline H-AL over the books); queue conditions-in-
       music and score-to-definition to the audio work (ISS-118/120); park the art (exhibition, eiger-drones,
@@ -4115,11 +4116,13 @@ other work.
       compare.
 - [ ] (ISS-127, 27 Nov) The options in the app: start at `start4D`; the missing switches (M-Theory,
       philosophy, clinical psychiatry) as gates in the model first, then in the page.
-- [ ] (ISS-126, 27 Nov) Review the provisional decisions Copilot made for you overnight (ISS-126, 27 Nov
+- [x] (ISS-126, 27 Nov) Review the provisional decisions Copilot made for you overnight (ISS-126, 27 Nov
       05:53: the sign, bulk or brane, the fractions, SQ = λ₂, b, Kramers' γ, "deep"): overrule any; each one
       drives edits listed in ISS-130.
-- [ ] (ISS-127, 27 Nov) Approve or change the two app fixes the visual audit asks for (ISS-127): the places'
+      (1 Dec 15:4x, the author's DEV decisions, form 1: probably done: confirmed, ticked)
+- [x] (ISS-127, 27 Nov) Approve or change the two app fixes the visual audit asks for (ISS-127): the places'
       INTERPRETIVE plates in the 3D scene at 4D and 8D, and the dimension buttons' and claim badges' contrast.
+      (1 Dec 15:4x, the author's DEV decisions, form 1: probably done: confirmed, ticked)
 - [ ] (ISS-139, 27 Nov) The Field Atlas, Sector V: the path Galactic to Cosmic gains stellar-cluster (the app's route
       changes; Copilot's suggestion), or the sector's prose says "the sector's sequence". One word from the author.
 
@@ -4150,8 +4153,9 @@ other work.
       two guides as web sources), then ask uat/RC3/hal-live-workflow-2026-10-19.md and
       hal-console-2026-10-19.md; the answers into Me as before. Save Serum 2's full manual (inside
       Serum 2) into the folder; UAD's and Melodyne's once installed.
-- [ ] (ISS-123) NotebookLM's login has expired: `notebooklm login` in apps/instrument/mother/.venv (a browser
+- [x] (ISS-123) NotebookLM's login has expired: `notebooklm login` in apps/instrument/mother/.venv (a browser
       opens; sign in); then H-AL and MOTHER can write their versions in the Writers' Room.
+      (1 Dec 15:4x, the author's DEV decisions, form 1: the author logged in; HAL-THEORY loaded the same hour)
 - [ ] (ISS-027) Calibrate the stereo on the Atom with the glasses: which layout the
       projector takes, and a comfortable depth (the DEPTH slider in the engine room,
       ISS-052).
@@ -4230,8 +4234,9 @@ other work.
       twice on the spine" (spine "[T] Background", as "[T] 13 Law"); "lets do both ... transform the chats into
       something usable". Was: Background reading, the chats by concept, as the course's companion: yes or no; title
       (Copilot proposes "[T]-Theory: Background").
-- [ ] desk: (29 Nov 21:5x, Copilot) ISS-121 (the Televator) and ISS-122 (the rooms) are OPEN with no open box
+- [x] desk: (29 Nov 21:5x, Copilot) ISS-121 (the Televator) and ISS-122 (the rooms) are OPEN with no open box
       left: close both? Copilot's guess: yes (a new box reopens either when wanted).
+      (1 Dec 15:4x, the author's DEV decisions, form 1: yes: both closed; their two later boxes moved, time-in-app to ISS-141, holo-screen to ISS-083)
 - [ ] desk: (29 Nov 21:5x, Copilot) The chats' threads now point at an issue that holds them: the boxes that say
       "queued here from the chats" (`HAL usc issues overnight`). Each: do it there, or route it (implemented,
       parked, discarded). Copilot's guess: read them as they come up in each issue's own work, not in one sitting.
@@ -4241,6 +4246,17 @@ other work.
       fight, flight and freeze in the poke table); sen-thesis -> park (an audience, after the release);
       intelligence-levels and mirrored-intelligence -> ISS-127 (USM's mirrored dimensions); compare-mode -> ISS-134
       (asking one's own AI); vocative-oo -> park; repl-modelling -> ISS-141 (the sherlock binary).
+- [x] (1 Dec 15:4x, the author: "anything that needs me is UAT or DEV ... if dev, we need to sort ASAP ... no uat until
+      either DEV is finished OR I change my mind") The waterfall, from now: what needs the author is DEV (a decision or
+      his own making, sorted first) or UAT (a look at what is built, after DEV; low priority where only bug fixes are
+      likely), or the release. The author view (docs/agent/views/author.md) is grouped that way. The DEV decisions of
+      1 Dec, form 1 (each carried out in its issue): the five "probably done" boxes ticked and ISS-121, ISS-122 closed;
+      ISS-116's marker left in the history; the mind's sideways shift both (a) and (b) (ISS-127); the app starts in
+      plain 4D; M-THEORY a DOMAINS switch; privacy: claims.json cleared, and the check reads .lean (ISS-140);
+      NotebookLM: a fresh notebook per round, and HAL-UAT's conversation cleared (ISS-145); Sector V: the path gains
+      stellar-cluster (ISS-139); The Evolution: "[T]-Theory: The Evolution", "How it came about: Phase Dot, condensed"
+      (ISS-133); the release id 2026.12 (ISS-140); the hook a feature for users (ISS-124); usc-tags.lua in the build
+      defaults, by Copilot; the loose ends and ISS-135's nine ideas routed as guessed.
 
 ## ISS-082: The voices: the author's own, and a licence-clean public one — PARKED
 {{Tags area.app, area.instrument}}
@@ -4382,6 +4398,8 @@ SpaceEngine renders) and the one waiting on a viewer stay.
       apps/*/scripts, lib/visualize, bin) and their Makefiles; one directory would cut that.
       (13 Oct review: closed, won't do.)
 - [x] (28 Nov, sprint recheck) Someday by design; the chats' good ideas with no home now queue on ISS-135 instead.
+- [ ] (moved from ISS-122 on 1 Dec, when it closed; 30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261013_221741
+      holo-screen: the author's. A portable 3D screen or holo-gauze on microphone stands.
 
 ## ISS-084: Sherlock's analogy and the books' writing, after the Body and Session phases — CLOSED
 {{Tags area.proofs, area.books}}
@@ -6835,9 +6853,11 @@ Monday it's symphonic orchestration". The rule, kept in docs/agent/CURRENT.md an
       their channel) and every place answers it visibly.
 
 **Housekeeping**
-- [ ] AUTHOR: push today's commits (U main, Dist, Me: nothing pushed since the morning).
-- [ ] AUTHOR: ISS-116's marker is in the public history (commit 86181e5, 18 Oct; removed from the tree
+- [x] AUTHOR: push today's commits (U main, Dist, Me: nothing pushed since the morning).
+      (1 Dec 15:4x, the author's DEV decisions, form 1: everything is pushed)
+- [x] AUTHOR: ISS-116's marker is in the public history (commit 86181e5, 18 Oct; removed from the tree
       19 Oct): rewrite the history or leave it.
+      (1 Dec 15:4x, the author's DEV decisions, form 1: leave it in the history)
 - [x] (27 Nov) The chats' threads queued here (`chats.py route`, checked against this issue): 20261111_003044 studio-screens and controllers, 20261017_213255 emotion-mixer, 20261019_202005 synth-as-fx,
       20261111_011130 dj-routing and controller-cheatsheet, 20261008_190711 music-studio, 20261109_001116
       reading-workflow, 20261113_211502 guitar-rig.
@@ -6863,10 +6883,10 @@ Monday it's symphonic orchestration". The rule, kept in docs/agent/CURRENT.md an
       author's plugins (console.js, lib/audio/console_index.py) and the first session's steps (Me/music/README.md);
       left: a strip per emotion, fully automated, and the reading-first workflow tried.
 
-## ISS-121: The [T]-Elevator (the Televator): one device for every move, and the moving map — OPEN
+## ISS-121: The [T]-Elevator (the Televator): one device for every move, and the moving map — CLOSED
 
 {{Tags area.app, area.theory, area.books}}
-{{Fields date.created=2026-10-19, date.start=2026-10-19, date.end=, epic=}}
+{{Fields date.created=2026-10-19, date.start=2026-10-19, date.end=2026-12-01, epic=}}
 
 Author, 19 Oct 20:50: "say I am in the brain, there is an elevator, like a tube up or down ... but how do
 I move to the mind from here, I need a jump ... a generic device that looks like the elevator, but
@@ -6910,9 +6930,6 @@ between descriptions.
       Philosophy book (the author's call).
 - [x] (27 Nov) The chats' threads queued here (`chats.py route`, checked against this issue): 20261025_160728 app-features (the elevator keeps the scale feeling), 20261007_222230 sideways-time.
 - [x] (27 Nov) Also queued here: 20260817_173527 time-in-app (a time slider, forward time).
-- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260817_173527
-      time-in-app: half built. The time slider (time-axis.js); left: the app running in Lean inside the editor
-      (Neovim's :SherlockProve asks Lean about one declaration, apps/nvim; not the app).
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261007_222230
       sideways-time: partly built. Three screens kept in step (screens.js) and the Televator's moves (televator.js);
       left: parallel zooms side by side, and sideways through time like a DJ's deck.
@@ -6930,10 +6947,12 @@ between descriptions.
       eras, routes and reading. A tap plans, GO sends the machine; the screens' channel, or the relay on a tablet.
       `check:chart` (7 checks). Left: the unpublished books' PDFs from the local build (served by the bridge).
 
-## ISS-122: The rooms: the Music Room and the Cinema (beside the Engine Room and the Gallery) — OPEN
+**Closed 2026-12-01:** the device, its moves and the moving map built (SIDEWAYS and THE CHART TABLE the last); time-in-app moved to ISS-141. A new box reopens it.
+
+## ISS-122: The rooms: the Music Room and the Cinema (beside the Engine Room and the Gallery) — CLOSED
 
 {{Tags area.app, area.art}}
-{{Fields date.created=2026-10-19, date.start=2026-10-19, date.end=, epic=}}
+{{Fields date.created=2026-10-19, date.start=2026-10-19, date.end=2026-12-01, epic=}}
 
 Author, 19 Oct 20:40: "if we have an engine room, have we got a music room, and or a gallery? ...
 Cinema ... sounds grander". A room is a workplace with its own purpose, its people and its four outputs
@@ -6954,8 +6973,8 @@ Thoughts (ISS-097) exist.
 - [~] (19 Oct 23:1x: the rooms are doors on the [T]-Elevator's map (registry/rooms.yaml `opens`), each opened with a doorway transition the sound hears; left: the Gallery as the asset registry's face, with ISS-120's pipeline) The rooms on the map: entered by doorway transitions; the Gallery as the public face of the asset
       registry (ISS-120's pipeline: a film frame a plate, a plate a book figure).
 - [x] (27 Nov) Queued here: 20261013_221741 holo-screen (a portable 3D screen or holo-gauze for the Cinema).
-- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261013_221741
-      holo-screen: the author's. A portable 3D screen or holo-gauze on microphone stands.
+
+**Closed 2026-12-01:** the Music Room, the Cinema and the Writers' Room built; the holo-screen idea moved to ISS-083. A new box reopens it.
 
 ## ISS-123: Text as a 4x4: four authors, chosen per passage — OPEN
 
@@ -9960,6 +9979,9 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       (1 Dec 03:xx, Copilot) Done in the labels: "Stationary form (k a wavenumber: oscillating floors)", "Time-dependent
       form (its static limit: k a mass, screened floors; k = 0 on gravity's, where both agree; each floor's own:
       TTheory.Reading)"; still four pages (6bf24643); the affidavit re-frozen (6b091492). Dist's PDF at `make dist`.
+- [ ] (moved from ISS-121 on 1 Dec, when it closed: the app in Lean is the sherlock binary's; 30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260817_173527
+      time-in-app: half built. The time slider (time-axis.js); left: the app running in Lean inside the editor
+      (Neovim's :SherlockProve asks Lean about one declaration, apps/nvim; not the app).
 
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — OPEN
 {{Tags area.app, area.sherlock, area.theory}}
@@ -10249,6 +10271,7 @@ Findings, as the author meets them:
       as the front end, to pick up as and when they are wanted (the Arch way), or to route elsewhere:
       20260513_190707 neovim-tablets: Neovim and make on the tablets and the notebook.
       20260726_201838 kanban-files: a Kanban of tasks, chats and to-dos in plain files with front matter (the views,
+      (1 Dec 16:1x, Copilot: kanban-files done as the board, the box below.)
       `HAL usc issues VIEW`, are a first step).
       20260726_201838 desktop-stack: Neovim as the main UI; VirtualBox instead of WSL2 and Docker; XFCE with awesome;
       a services VM.
@@ -10304,6 +10327,18 @@ Findings, as the author meets them:
 - [x] 20261130_182800 prj-workspace: .prj as each workspace's tool-neutral setup, common to Neovim and VS Code (both
       thin front ends over make); Neovim-only settings in a .nvim.lua (exrc, trusted once); direnv if prj should run
       on cd. U and U.Dot have a .prj; HAL context built on prj is ISS-045's (parked).
+- [x] (1 Dec 15:5x, the author: "kanban ... rather than X hundred items ... 6, some in progress, some on hold ...
+      really easy ... if not in neovim, then (or also) in html browser ... paired") THE BOARD: the kanban of the
+      issues, a card an issue. sherlock/kanban.py reads ISSUES.md and docs/agent/board.md (the hand columns NEXT, IN
+      PROGRESS, ON HOLD, UAT, a `- ISS-NNN // note` line each; BACKLOG and DONE computed and folded); the limits in its
+      front matter (wip 3, next 6), a column over its limit flagged; a card carries its open boxes, what needs the
+      author (DEV, UAT, RELEASE: the author view's groups) and the chats' threads queued to it. In the browser,
+      board.html (`npm run check:board`, 11 checks); in usc-vim, `:UscBoard` (`<leader>uk`, `HAL usc board`;
+      board_check.lua, 7); paired through MOTHER's bridge (GET /board, POST /board/move, /board/focus): a click on a
+      card opens the issue in usc-vim (its pipe), the card or issue under usc-vim's cursor is lit on the board (tested
+      both ways, live). ISSUES.md is never changed by a move; its statuses still win where nothing is placed (11
+      issues are IN-PROGRESS there: the board shows 7 in progress against a limit of 3, the four not placed by hand
+      named). Fixed on the way: `:UscIssues`' x and n on a box whose text wraps straight after its note.
 
 ## ISS-145: The Soma Machine as a vessel: start in the ship, see the zoom as in the film — OPEN
 {{Tags area.app}}

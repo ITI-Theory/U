@@ -125,8 +125,11 @@ local function box_here()
   local buf = vim.fn.bufadd(file)
   vim.fn.bufload(buf)
   local now = vim.api.nvim_buf_get_lines(buf, line - 1, line, false)[1] or ""
-  local probe = words:gsub("^%b() ", ""):sub(1, 24)
-  if not (now:match("^%s*%- %[[ x]%]") and now:find(probe, 1, true)) then
+  -- the box's words on its first line (the outline joins its lines; a box may wrap straight after its note)
+  local first = now:gsub("^%s*%- %[.%] ", ""):gsub("^%b() ?", "")
+  local n = math.min(24, #first)
+  local probe = words:gsub("^%b() ", "")
+  if not (now:match("^%s*%- %[[ x]%]") and probe:sub(1, n) == first:sub(1, n)) then
     M.refresh()
     return vim.notify("USC: ISSUES.md has changed since the outline was read; read again and try once more", vim.log.levels.WARN)
   end

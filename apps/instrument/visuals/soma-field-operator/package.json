@@ -27,6 +27,7 @@
     "check:pwa": "npm run build && node scripts/pwa-check.mjs",
     "cytoscape": "node scripts/cytoscape-desktop.mjs",
     "check:keys": "node scripts/keys-check.mjs",
+    "check:board": "node scripts/board-check.mjs",
     "publicity": "node scripts/publicity.mjs",
     "check:sideways": "node scripts/sideways-check.mjs",
     "check:chart": "node scripts/chart-check.mjs",

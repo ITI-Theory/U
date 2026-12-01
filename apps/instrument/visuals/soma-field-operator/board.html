@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The board · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05070e; color: #e8eefc; font: 13px/1.35 'Space Mono', Consolas, monospace; }
+  #bd { display: grid; grid-template-rows: auto 1fr auto; height: 100%; }
+  #bd-bar { display: flex; gap: 12px; align-items: baseline; padding: 8px 14px; border-bottom: 1px solid rgba(94,231,255,.3); }
+  #bd-bar b { color: #5ee7ff; letter-spacing: .08em; }
+  #bd-bar .pair { margin-left: auto; font-size: 11px; color: #9fb4ff; }
+  #bd-bar .pair.on { color: #7dffb2; }
+  #bd-main { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(180px, .7fr) minmax(0, 1.3fr); gap: 10px; padding: 10px; min-height: 0; }
+  .col { display: flex; flex-direction: column; min-height: 0; border: 1px solid #1b2233; border-radius: 6px; background: #070a16; }
+  .col h2 { margin: 0; padding: 8px 10px; font-size: 12px; letter-spacing: .1em; color: #5ee7ff; display: flex; justify-content: space-between; border-bottom: 1px solid #1b2233; }
+  .col h2 .n.over { color: #ff4d6d; }
+  .col .cards { flex: 1; overflow: auto; padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+  .col.drop { outline: 2px dashed #5ee7ff; }
+  .card { border: 1px solid #24304d; border-left: 4px solid var(--c, #5ee7ff); border-radius: 5px; padding: 7px 8px; background: #0b1020; cursor: grab; }
+  .card:hover { border-color: #5ee7ff; }
+  .card.focus { box-shadow: 0 0 0 2px #ffd166; }
+  .card .id { color: var(--c, #5ee7ff); font-weight: 700; }
+  .card .t { margin: 2px 0 4px; }
+  .card .note { color: #9fb4ff; font-size: 11px; }
+  .card .badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; font-size: 10px; }
+  .badge { padding: 1px 5px; border-radius: 3px; background: #1b2233; color: #c9d4f2; }
+  .badge.dev { background: #ffd166; color: #05070e; }
+  .badge.uat { background: #5ee7ff; color: #05070e; }
+  .badge.rel { background: #9fb4ff; color: #05070e; }
+  .side .cards .card { padding: 4px 6px; font-size: 11px; }
+  .side details { padding: 0 8px; }
+  .side summary { cursor: pointer; color: #5ee7ff; padding: 6px 0; letter-spacing: .1em; font-size: 12px; }
+  #bd-detail { overflow: auto; padding: 10px 12px; }
+  #bd-detail h3 { margin: 0 0 4px; color: #ffd166; font-size: 13px; }
+  #bd-detail ul { padding-left: 16px; margin: 4px 0 10px; }
+  #bd-detail li { margin-bottom: 4px; }
+  #bd-detail .k { font-size: 10px; padding: 0 4px; border-radius: 3px; margin-right: 4px; }
+  #bd-status { padding: 4px 14px; font-size: 11px; color: rgba(232,238,252,.7); border-top: 1px solid rgba(94,231,255,.2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .USF { --c: #ffd166; } .USM { --c: #5ee7ff; } .USC { --c: #7dffb2; } .Release { --c: #9fb4ff; } .Other { --c: #c9d4f2; }
+</style>
+</head>
+<body>
+<div id="bd">
+  <header id="bd-bar"><b>THE BOARD</b><span id="bd-sum"></span><span class="pair" id="bd-pair">usc-vim: not paired</span></header>
+  <main id="bd-main" aria-live="polite"></main>
+  <footer id="bd-status">reading the board from the bridge ...</footer>
+</div>
+<script type="module" src="./board.js"></script>
+</body>
+</html>

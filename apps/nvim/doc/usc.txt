@@ -36,6 +36,12 @@ COMMANDS                                                        *usc-commands*
 :UscIssue {n}         Straight to issue n (81, ISS-081) in ISSUES.md.
 :UscNew [since]      What changed since yesterday (or a date, a commit, a tag): issues opened and closed,
                      boxes ticked, affidavits changed, chats routed; <CR> on an ISS number goes there.
+:UscBoard            The board: the kanban of the issues (sherlock/kanban.py, docs/agent/board.md):
+                     NEXT and IN PROGRESS with their limits, ON HOLD, UAT; the backlog and done
+                     folded. A card shows its open boxes, what needs the author (DEV, UAT,
+                     RELEASE) and its chats' threads. <CR> the issue, m move, o the browser's board
+                     (board.html), paired through MOTHER's bridge: the card here or the issue the
+                     cursor is in lights there; a click there opens the issue here. b the backlog.
 :UscChat [file]      A chat as it grows (the newest in Me/chats/Inbox by default), with its outline in a
                      split: the branches not taken (the offers no later prompt took, newest first),
                      the threads from its affidavit with what became of each, then every prompt

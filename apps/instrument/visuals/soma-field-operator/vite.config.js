@@ -31,6 +31,8 @@ export default defineConfig({
         // two places, or one place at two times, like a DJ's two decks (ISS-121)
         sideways: fileURLToPath(new URL("./sideways.html", import.meta.url)),
         chart: fileURLToPath(new URL("./chart.html", import.meta.url)),
+        // the kanban of the issues, paired with usc-vim through the bridge (ISS-144)
+        board: fileURLToPath(new URL("./board.html", import.meta.url)),
         terrain: fileURLToPath(new URL("./terrain.html", import.meta.url)),
         moon: fileURLToPath(new URL("./moon.html", import.meta.url)),
         planet: fileURLToPath(new URL("./planet.html", import.meta.url)),

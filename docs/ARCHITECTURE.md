@@ -57,7 +57,8 @@ the documents (papers, books) ──► affidavits (claims) ──► the ledger
   chats' promises against the built work; **the development graph** (`sherlock/devgraph.py`) draws the threads by month
   and product, dead ends kept.
 - **ISSUES.md as a model** (`make -C sherlock issues`, `sherlock/Issue/`), its **views** (`sherlock/issue_views.py`,
-  `docs/agent/views/`), the **tags** in the originals (`{{usc:...}}`, `make -C sherlock tags`, `sherlock/Tag/`) and
+  `docs/agent/views/`; the author view grouped DEV, UAT, RELEASE), **the board** (`sherlock/kanban.py`,
+  `docs/agent/board.md`: the kanban, board.html and `:UscBoard` paired through the bridge), the **tags** in the originals (`{{usc:...}}`, `make -C sherlock tags`, `sherlock/Tag/`) and
   **the linker** (`sherlock/links.py`, `make -C sherlock links`: papers, issues, chats and the method's rows in one graph; what nothing links
   to). The chat model's concepts (USC, Sherlock, MTC, Moriarty, SheerLuck ...) are `sherlock/chats.py`'s vocabulary.
 

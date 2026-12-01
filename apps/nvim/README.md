@@ -46,6 +46,13 @@ Its check: `nvim --headless --clean -l apps/nvim/tests/home_check.lua`.
 the author); `<CR>` goes to the box, `v`, `g`, `s`, `f` change the view, `e` edits its order. Its check:
 `nvim --headless --clean -l apps/nvim/tests/issues_check.lua`.
 
+`:UscBoard` (`<leader>uk`, `HAL usc board`) is the board: the kanban of the issues, a few cards at a time (NEXT and
+IN PROGRESS with their limits, ON HOLD, UAT; the backlog folded), each card with its open boxes, what needs the author
+(DEV, UAT or RELEASE, from the author view) and its chats' threads. `m` moves a card (docs/agent/board.md changes,
+ISSUES.md never), `o` opens the same board in the browser (the app's board.html), paired through MOTHER's bridge: the
+card under the cursor, or the issue the cursor is in ISSUES.md, is lit there, and a click there opens the issue here.
+Its checks: `nvim --headless --clean -l apps/nvim/tests/board_check.lua` and `npm run check:board`.
+
 `:UscChat` opens the chat being written (the newest in `Me/chats/Inbox`) with a live outline beside it: the branches
 not taken (the offers the answers made that no later prompt took, newest first: `chats.py outline`), its threads
 and what became of each, every prompt with its time, following the file as it is saved. Its check:
