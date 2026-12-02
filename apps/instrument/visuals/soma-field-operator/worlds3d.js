@@ -571,9 +571,12 @@ export function createWorlds3D() {
         camera.lookAt(new THREE.Vector3(0, 0.8, -1).lerp(dive.look, e));
         if (t >= 1) { const done = dive.done; dive = null; done?.(); }
       } else {
-        // in front, a little above, swaying: everything in view, still moving
+        // in front, a little above, swaying: everything in view, still moving; a narrow view (a TILE) steps back so the
+        // row of domes stays in frame (the sweep, 2 Dec: QUANTUM and COSMOS were off the sides)
+        renderer.getSize(size);
+        const back = Math.max(1, 1.42 / Math.max(0.3, size.x / Math.max(1, size.y)));
         const a = 0.14 * Math.sin(clock * 0.05);
-        camera.position.set(Math.sin(a) * 27, 10.5 + 0.8 * Math.sin(clock * 0.07), Math.cos(a) * 27);
+        camera.position.set(Math.sin(a) * 27 * back, (10.5 + 0.8 * Math.sin(clock * 0.07)) * back, Math.cos(a) * 27 * back);
         camera.lookAt(0, 1.6, -1.5);
         applyLook(camera);
       }

@@ -363,7 +363,19 @@ function ripples(ctx, u, x, y, t, period, maxR, color, alpha, squash = 1) {
 
 function label(ctx, u, text, x, y, color = COLORS.ink, align = 'center', size = 0.034) {
   ctx.save();
-  ctx.font = `600 ${Math.max(10, size * u)}px 'Space Mono', ui-monospace, monospace`;
+  let px = Math.max(10, size * u);
+  ctx.font = `600 ${px}px 'Space Mono', ui-monospace, monospace`;
+  // a centred caption fits the canvas (in a narrow TILE they ran off both edges; the sweep, 2 Dec): smaller, then cut with …
+  if (align === 'center' && ctx.canvas) {
+    const a = Math.abs(ctx.getTransform().a) || 1, room = ctx.canvas.width * 0.96 / a;
+    let w = ctx.measureText(text).width;
+    if (w > room) {
+      px = Math.max(9, px * room / w);
+      ctx.font = `600 ${px}px 'Space Mono', ui-monospace, monospace`;
+      w = ctx.measureText(text).width;
+      while (w > room && text.length > 8) { text = `${text.slice(0, Math.floor(text.length * room / w) - 2).trimEnd()}…`; w = ctx.measureText(text).width; }
+    }
+  }
   ctx.textAlign = align;
   ctx.textBaseline = 'middle';
   ctx.lineWidth = 3;
