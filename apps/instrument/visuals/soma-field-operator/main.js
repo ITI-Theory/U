@@ -1,5 +1,6 @@
 import './theme.js';
 import { MAP as APP_MAP } from './pages.js';
+import { createPager } from './pager.js';
 import { updateStereo } from './stereo-depth.js';
 import { displayName } from './names.js';
 import * as THREE from 'three';
@@ -3259,6 +3260,12 @@ panelManager.registerPanel(document.querySelector('.mother-terminal'), { id: 'mo
     if (shut) { panelManager.minimise('mother', false); mother.open(); } else term.hidden = true;
   });
   panelManager.addSystem?.(cmd);
+}
+// THE PAGER (ISS-150): four desks on the bar, HERE and the three tablets', each drawn as a small screen
+{
+  const pager = createPager({ panelManager, canvases: () => [renderer.domElement, ...document.querySelectorAll('.explorer canvas.is-active, .explorer__canvas')] });
+  panelManager.addSystem?.(pager.element);
+  window.somaPager = pager;
 }
 // SCRIBE (ISS-079): the sources with vim keys; gd and gs move the machine through the hash
 const scribe = createScribe({

@@ -11005,9 +11005,18 @@ Decided (the author's form, 1 Dec 20:4x):
       remote ... e.g. tablet + phone setup ... deliberate?"). Not by design: it was sized as a panel; the fit is luck.
       To do with the tablets: ?screen=remote, the [T]-Elevator alone, full width, on the phone, its moves sent over the
       relay (screens.js, ?device=phone) to the screen it drives.
-- [ ] THE PAGER (pager.js, built 2 Dec 00:xx, not yet committed): four desks on THE BAR (HERE, TAB 1 to TAB 3), each its
-      own view and panels, drawn as small screens; Ctrl+Alt+1 to 4. Works by hand; check:televator step 12 fails:
-      coming back to HERE after the stars lands on Regional / Institutional, not Whole Brain (cause not yet found).
+- [x] THE PAGER (the author, 1 Dec 23:5x: "in X i recall virtual window managers, with a nice UI so for each virtual
+      window you saw what was on the actual screen ... just a virtual version of my 3 tabs"). (2 Dec 02:0x, Copilot:
+      pager.js, four desks on THE BAR, HERE and TAB 1 to TAB 3, each its own view (the address) and panels (where,
+      open, minimised; panels.js snapshot/restore), drawn as small screens: the last picture and the panels as
+      outlines, the desk you are on live; a click or Ctrl+Alt+1 to 4. A TAB desk is what that tablet will show.
+      check:televator step 12. Found on the way: an era in the address puts you on its own floor (applyHashState),
+      so a desk kept with an era comes back at the era's floor: by design.)
+- [x] (2 Dec 01:5x, the author's UAT) "the MOTHER panel pops up at top, it is stuck under the top bar ... whereami is
+      floating where it shouldn't ... in the morphism panel the - + button is over the pink label". (Copilot: a panel
+      keeps below the top bar as above the bottom one (panels.js keepAboveBar); WHEREAMI a menu in the top bar, the
+      prompt in it, folded unless opened, the readout dropping below it over the panels; the morphism's stepper below
+      its row label.)
 - [x] First step, found in the same round: "PAGES ▾ › THE MACHINE › THE VESSEL ... i just cant find that at all". The
       main app had no way to the separate pages. (1 Dec 20:4x, Copilot: PLACES ▾ now has THE PAGES, read from one list
       (pages.js) shared with every page's strip; an open menu sits above the floating panels; check:televator step 9.

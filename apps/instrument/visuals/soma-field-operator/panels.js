@@ -87,13 +87,24 @@ export function createPanelManager({ clean = false, onCleanChange = () => {} } =
     help.textContent = text ? (name && name.length < 32 && !text.toUpperCase().startsWith(name.toUpperCase()) ? `${name}: ${text}` : text) : HELP_IDLE;
   }, true);
   const barOn = () => dockMode === 'bottom' && !cleanMode;
-  // a panel whose bottom is under the bar moves up above it (not saved: the reader's own placing stays as it was)
+  // a panel whose bottom is under the bar moves up above it, and one whose top is under the top bar moves down below it
+  // (the author, 2 Dec: "the MOTHER panel pops up at top, it is stuck under the top bar"); not saved: the reader's own
+  // placing stays as it was
+  function topLimit() {
+    const tb = document.querySelector('.levels-bar');
+    if (!tb || getComputedStyle(tb).display === 'none') return 0;
+    return Math.round(tb.getBoundingClientRect().bottom);
+  }
   function keepAboveBar(entry) {
     if (!barOn() || !isOpen(entry)) return;
-    const el = entry.element, r = el.getBoundingClientRect(), limit = innerHeight - BAR;
-    if (!r.height || r.bottom <= limit + 1 || r.height >= limit) return;
+    const el = entry.element, r = el.getBoundingClientRect(), limit = innerHeight - BAR, top = topLimit();
+    if (!r.height) return;
+    let y = r.top;
+    if (r.bottom > limit + 1 && r.height < limit - top) y = limit - r.height;
+    if (y < top - 1 && r.height < limit - top) y = top;
+    if (Math.abs(y - r.top) < 1) return;
     el.style.left = `${Math.round(r.left)}px`;
-    el.style.top = `${Math.round(limit - r.height)}px`;
+    el.style.top = `${Math.round(y)}px`;
     el.style.right = 'auto';
     el.style.bottom = 'auto';
     el.style.transform = 'none';
@@ -409,5 +420,30 @@ export function createPanelManager({ clean = false, onCleanChange = () => {} } =
     return true;
   }
 
-  return { registerPanel, setCleanMode, resetLayout, visiblePanelRects, dockInside, setDockMode, minimise, addSystem, isClean: () => cleanMode };
+  // a desk's arrangement (pager.js): where each panel is, and whether it is open, minimised or shut
+  function snapshot() {
+    const out = {};
+    for (const entry of panels.values()) {
+      const el = entry.element, r = el.getBoundingClientRect();
+      out[entry.id] = { x: Math.round(r.left), y: Math.round(r.top), width: Math.round(r.width), height: Math.round(r.height),
+        minimized: el.classList.contains('wm-minimized'), hidden: el.hidden, z: Number(el.style.zIndex || 0) };
+    }
+    return out;
+  }
+  function restore(snap) {
+    if (!snap) return;
+    for (const entry of panels.values()) {
+      const s = snap[entry.id];
+      if (!s) continue;
+      const el = entry.element;
+      el.hidden = Boolean(s.hidden);
+      if (!s.hidden && s.width > 0) {
+        el.style.left = `${s.x}px`; el.style.top = `${s.y}px`; el.style.width = `${Math.max(entry.minWidth, s.width)}px`; el.style.height = `${Math.max(entry.minHeight, s.height)}px`;
+        el.style.right = 'auto'; el.style.bottom = 'auto'; el.style.transform = 'none';
+        if (s.z) el.style.zIndex = String(s.z);
+      }
+      setMinimized(entry.id, Boolean(s.minimized));
+    }
+  }
+  return { registerPanel, setCleanMode, resetLayout, visiblePanelRects, dockInside, setDockMode, minimise, addSystem, snapshot, restore, isClean: () => cleanMode };
 }

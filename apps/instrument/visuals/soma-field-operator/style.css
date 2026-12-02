@@ -38,6 +38,16 @@ body:not(.ui-clean) .wm-clean-hint { bottom: 38px; }
 .wm-dock__help { order: 90; flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-left: 10px;
   border-left: 1px solid rgba(94,231,255,.25); color: rgba(232,238,252,.72); font: 10px/30px 'Space Mono', monospace; }
 .wm-dock--rail .wm-dock__help { display: none; }
+/* THE PAGER (ISS-150): four desks, each a small screen */
+.wm-pager { display: inline-flex; gap: 3px; align-items: center; flex: none; padding: 0 6px; border-left: 1px solid rgba(94,231,255,.25); border-right: 1px solid rgba(94,231,255,.25); }
+.wm-pager__desk.ui-own { position: relative; width: 66px; height: 26px; padding: 0; margin: 0; overflow: hidden; background: #05070e;
+  border: 1px solid rgba(200,205,215,.35); border-radius: 2px; cursor: pointer; }
+.wm-pager__desk canvas { width: 64px; height: 36px; display: block; margin-top: -5px; opacity: .8; }
+.wm-pager__desk span { position: absolute; left: 2px; bottom: 1px; font: 700 7px/1 'Space Mono', monospace; letter-spacing: .04em; color: #e8eefc; text-shadow: 0 0 2px #000, 0 0 2px #000; }
+.wm-pager__desk.is-here { border-color: var(--ui-accent, #5ee7ff); box-shadow: 0 0 8px color-mix(in srgb, var(--ui-accent, #5ee7ff) 60%, transparent); }
+.wm-pager__desk.is-here canvas { opacity: 1; }
+.wm-pager__desk:hover { border-color: #e8eefc; }
+.wm-dock--rail .wm-pager { display: none; }
 /* MOTHER attached (ISS-150): along the bottom above the bar, full width or the left half, as an Emacs command line */
 .mother-terminal.wm-attached { left: 0 !important; right: 0 !important; top: auto !important; bottom: 30px !important; width: auto !important;
   height: 34vh !important; transform: none !important; border-width: 1px 0 0 !important; }
@@ -607,8 +617,10 @@ body.t-theory-off .equation-wall .equation-notes span:nth-child(2) { display: no
 .explorer-tiled .explorer { top: 6px; bottom: 36px; border: 1px solid color-mix(in srgb, var(--ui-accent, #5ee7ff) 55%, transparent);
   box-shadow: 0 0 24px color-mix(in srgb, var(--ui-accent, #5ee7ff) 22%, transparent); overflow: hidden; }
 /* WHEREAMI keeps clear of a tiled explorer's bar: into the right column, under its top */
-.explorer-tiled .whereami { top: auto; bottom: 46px; right: 12px; }
-@media (max-width: 1699px) { body.levels-shell:not(.explorer-open) .whereami:not(.whereami--folded) { top: 46px; } }
+/* WHEREAMI is part of the top bar (the author, 2 Dec: "whereami is floating where it shouldn't"): the prompt in the bar,
+   the readout dropping down below it as a menu does, above the panels */
+.levels-shell .whereami { top: 6px; z-index: 240; }
+.levels-shell .whereami:not(.whereami--folded) { box-shadow: 0 8px 24px rgba(0,0,0,.55); }
 /* in MAX the readout takes the top-right corner and the bar ends short of it (folded, the bar has the width) */
 .explorer-open:not(.explorer-tiled) .whereami { right: 12px; }
 body.explorer-open:not(.explorer-tiled):has(.whereami:not(.whereami--folded)) .explorer__bar { right: 352px; }
@@ -696,6 +708,8 @@ body.explorer-open:not(.explorer-tiled):has(.whereami:not(.whereami--folded)) .e
 .levels-shell .sherlock-panel { left: auto; right: 12px; top: 64px; width: 380px; max-height: 18vh; }
 .levels-shell .equation-wall { right: 12px; bottom: auto; top: calc(72px + 18vh); width: 380px; min-height: 0; max-height: 36vh; overflow: auto; padding: 14px; }
 .levels-shell .equation-wall h2 { font-size: 18px; margin-bottom: 10px; }
+/* the − + clear of the row's pink label (the author, 2 Dec: "the - + button is over pink label") */
+.levels-shell .wall-stepper { margin: 6px 0 12px; }
 .levels-shell .dimension-dynamics-panel { right: 12px; bottom: 12px; width: 380px; max-height: calc(100vh - 160px - 54vh); overflow: auto; }
 /* THE FOCUS (ISS-104): the chamber blurs; the course opens where the thought was */
 .explorer__gl.explorer__blurred, .explorer__canvas.explorer__blurred { filter: blur(7px) brightness(.5) saturate(.85); transition: filter .8s ease; }
