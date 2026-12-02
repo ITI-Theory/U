@@ -3369,7 +3369,17 @@ televator.update();
     const k = activeZoom().scales.indexOf(state.levelId);
     const label = levelsById.get(state.levelId)?.label ?? state.levelId;
     bar.querySelector('.levels-bar__crumb').textContent = `${k >= 0 ? `FLOOR ${k + 1}: ` : ''}${String(label).toUpperCase()}`;
-    for (const b of bar.querySelectorAll('[data-dim]')) b.classList.toggle('active', Number(b.dataset.dim) === state.level);
+    for (const b of bar.querySelectorAll('[data-dim]')) {
+      b.classList.toggle('active', Number(b.dataset.dim) === activeDimensionLevel());
+      // greyed, never dead: physics alone is 4D (a click turns the lens on); 11D is not at the quantum floors
+      const lensOff = !state.tTheory && b.dataset.dim !== '4';
+      const noEleven = b.dataset.dim === '11' && !elevenDimensionalAvailable(activeLevel().id);
+      b.classList.toggle('off', lensOff || noEleven);
+      b.setAttribute('aria-disabled', String(noEleven));
+      b.title = noEleven ? '11D is not available at the quantum floors (σ < 7): the mind dimensions start further up the ladder'
+        : lensOff ? `Physics alone is 4D; ${b.dataset.dim}D is [T]-Theory's. Click: the theory lens on, then ${b.dataset.dim}D`
+        : `${b.dataset.dim}D`;
+    }
     for (const b of bar.querySelectorAll('[data-view]')) b.classList.toggle('active', b.dataset.view === state.viewMode);
     settings.classList.toggle('active', Boolean(controls && !controls.hidden));
   };
@@ -3390,7 +3400,11 @@ televator.update();
     if (b.dataset.place || b.dataset.room) openMenu(null);
     if (b.dataset.room) { const [stop, pl] = b.dataset.room.split(':'); televatorGo({ voyage: stop, [pl]: 1 }); }
     else if (b.dataset.place) { explorer.enterAtrium(b.dataset.place); openExplorerAt(b.dataset.place); }
-    else if (b.dataset.dim) document.querySelector(`.hierarchy-button[data-level="${b.dataset.dim}"]`)?.click();
+    else if (b.dataset.dim) {
+      if (b.getAttribute('aria-disabled') === 'true') return;
+      if (!state.tTheory && b.dataset.dim !== '4') tTheoryButton.click();
+      document.querySelector(`.hierarchy-button[data-level="${b.dataset.dim}"]`)?.click();
+    }
     else if (b.dataset.view) document.querySelector(`#view-${b.dataset.view}`)?.click();
     else if (b === settings && controls) controls.hidden = !controls.hidden;
     sync();

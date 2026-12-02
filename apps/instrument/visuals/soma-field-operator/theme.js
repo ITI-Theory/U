@@ -35,7 +35,8 @@ function sectionHere() {
   const page = location.pathname.split('/').pop() || 'index.html';
   if (page === 'index.html' || page === '') {
     const stop = new URLSearchParams(location.hash.slice(1)).get('voyage');
-    return SECTION_OF_STOP[stop] ?? 'machine';
+    // the main app with no place open (the level view) keeps the look's own accent, not MACHINE's gold (2 Dec UAT)
+    return SECTION_OF_STOP[stop] ?? 'none';
   }
   const g = GROUPS.find(([, pages]) => pages.some(([href]) => href.split('?')[0] === page));
   return SECTION_OF_GROUP[g?.[0]] ?? 'machine';

@@ -11028,4 +11028,89 @@ Decided (the author's form, 1 Dec 20:4x):
       main app had no way to the separate pages. (1 Dec 20:4x, Copilot: PLACES ▾ now has THE PAGES, read from one list
       (pages.js) shared with every page's strip; an open menu sits above the floating panels; check:televator step 9.
       The cockpit: THE VESSEL › ENTER ▸.)
+- [x] (2 Dec 03:5x, the author: "what about all the usc stuff, kanban etc and mind models from that ... where is that
+      going to fit ... great use for its own vwm, and yes, i used Fvwm"; chosen: tiled, the three TAB desks kept)
+      THE USC DESK: the pager's second desk, USC, tiles four windows: the board, USC's claims, the development graph and
+      the thoughts (the mind models); the Soma Machine's panels hidden while on it (usc-desk.js; check:televator step 12).
+- [x] (2 Dec 04:1x, the author: "what happened to the engine room, see chats") The map had dropped the screen roles:
+      the Engine Room (`?screen=engine`, every setting, FUEL, MIDI, RELAY, ROOTED, USC's state) was reachable only by
+      typing its address or cycling ROLE. Back under THE MACHINE with its rooms, the maintenance deck, USC's claims and
+      the tiles; the overview and the wormhole, also dropped, back too; the Engine Room's kicker links home.
+- [x] (2 Dec 04:4x, the author: "the app seems to be stuck in 4D, can't get it to budge ... if 11D is not available, does
+      it get greyed out?") The theory lens starts off (1 Dec), physics alone is 4D, and the top bar's 4D 8D 11D clicked
+      the panel's disabled buttons: nothing happened and nothing said why. Now greyed with the reason in the tooltip;
+      with the lens off a click on 8D or 11D turns the lens on and goes there; 11D at the quantum floors (σ < 7) greyed
+      and inert. Then "the yellow, nooo ... everywhere": a reload without a place open took MACHINE's gold accent; the
+      level view now keeps the look's own violet (theme.js).
+- [ ] A REACHABILITY CHECK (Sherlock, from the Engine Room's loss): every page (*.html), every screen role (screens.js
+      ROLES) and every room on THE MAP (pages.js), and every closed box naming a page or a role reachable from it.
+- [ ] THE STAR GATE and SCREEN FILTERS (the author, 2 Dec 02:3x: "just refound the fractal ... nice to get more of
+      these in, esp for flying ... think space odyssey colour race at the end ... see chats re adding screen filters"):
+      a slit-scan flight (flight3d.js has the neon cave and the Mandelbulb; cathedral3d.js a stargate), and the filters
+      (CRT scanlines, VHS, grain, vignette) as one RICE switch.
+- [ ] THE MURMURATION (the author, 2 Dec 03:1x: "animal swarm fly looks like stars"): 2400 dots read as stars; birds
+      as oriented chevrons with the flock's shading. Found with it: SMALL GROUP is in the canonical-5 model only (its
+      FLY works there); universal-20-branch and universal-21 have no small group.
 
+## ISS-151: The crossroads: an RPG start, minds inside universes inside minds, and the books' thinkers seen — OPEN
+
+The author, 2 Dec 02:4x: "for a game, roleplay, it's common to have a start with an obvious left, right, straight ...
+it would sit alongside the costume shop as another way in to the app ... palace to the left (as in Cinderella) and
+something to the right ... a [T]-Elevator? ... if I go from the real world into my mind, I can create another universe
+in my mind, and from there another ... is there a clear visual of where I am"; "pretty sure philosophy comes in here,
+as different P's had different ideas, so sync with that as well"; "make the spec and ask HAL"; "when HAL answered,
+make sure we sherlock this, to make sure what is in the books, esp philosophy, is properly visualised AND that
+everything we visualise is in the book, e.g. if you add new P's".
+
+Confirmed with the author: LEFT the palace (the mind), RIGHT the [T]-Elevator, STRAIGHT the real world; a 3D scene; the
+chain mind › universe › mind with BACK and the depth in WHEREAMI. The spec: docs/drafts/ISS-151-crossroads.md. HAL-THEORY
+(2 Dec): Markus Gabriel's fields of sense as the spine; the philosophy book's chapter 11, "Universes inside universes":
+nest maps, never the territory (Cantor, Lean's universes; no_complete_self_model, level_up_represents,
+nest_maps_not_territory); a breadcrumb and the moving map as the HUD.
+
+- [ ] THE AUTHOR'S REVIEW of the spec (DEV decision), then the build: the fork scene, `chain=` in the address, the depth
+      in WHEREAMI and the moving map, thinker cards, a small Lean `Chain` with the books' theorems.
+- [ ] SHERLOCK, THE BOOKS AGAINST THE VISUALS, both ways: every thinker and idea in the books (the philosophy book's
+      Appendix C first) shown somewhere in the machine; every one the machine shows in a book. Found already: Zhuangzi,
+      Everett and Bostrom (in the spec) are in no book; Gabriel, Hofstadter, Indra's net (Huayan) and Cantor are in the
+      philosophy book only; Hall.lean's doors are russell, gabriel and cantor. A thinker not in a book is the author's
+      to add to a book first (a new version, never a published paper edited in place), or dropped from the app.
+
+## ISS-152: The library: the books and papers in the machine, read here, and linked from every panel — OPEN
+
+The author, 2 Dec 04:0x: "one big thing missing ... we did an HTML version of the books/papers with extended
+visualisation for equations ... firstly, that should be here in the app somewhere, but much more importantly we should
+have loads of links to it from panels"; "paper/Makefile has en html alongside pdf"; "regarding rooms, maybe add a
+library? look and feel like Calibre, each book has a big icon (book cover), select it, you get the abstract in the right
+panel ... click, you open the book ... rather than the book open in PDF you also get the option to read it here".
+
+- [ ] THE HTML EDITION built for all: `make -C paper html` (bld/papers, stale since 13 Oct) and every book through the
+      books' pattern rule (`$(BLD)/book-%.html`; `make html` builds three samples only).
+- [ ] THE LIBRARY, a room under THE MACHINE: a cover per book and paper (generated from its title and discipline: none
+      exists), a click shows the abstract in the right panel (from books.yaml and Dist/PAPERS.yaml), READ HERE (the HTML
+      edition, its figures drawn from the equations), PDF, DOI. Served from bld (vite), nothing copied into git.
+- [ ] LINKS from the panels: Sherlock's concepts, the morphism's SOURCE, USC's claims, the chart table, the Hall's doors,
+      each to the chapter or section in the HTML edition (library.js, one helper).
+
+## ISS-153: THE ROOMS: one drop-down, and three new rooms (the library, the nightclub, the observatory) — OPEN
+
+The author, 2 Dec 04:3x: "if you want some examples ... rave, DJ, fractals ...? maybe we need in rooms (would make a good
+drop down) library etc ... how about nightclub ... or observatory ... that would work ... and maybe add all the FX we
+discussed".
+
+The rooms the machine has are spread about: the Engine Room (a screen role), the Music Room, the Cinema and the Gallery
+(panels of the level view, ISS-122, ISS-097), the Changing Room (a page). The chats' witnesses for the new ones:
+nightclubs as the first of ten industries (20260516_230924: "H-AL dances with the room, fractal body synced to the
+DJ's field"); the Star Gate as Kubrick's slit-scan in the app's colours, whitening only as Φ reaches 1, and projectM
+(MilkDrop) as a layer (20261006_190130); the scanline and VHS overlay (20260428_002254, Sigue Sigue Sputnik's video
+feedback); MOTHER's CRT, green and amber phosphors (20261008_190711); the telescope chats (20260928_223150,
+20261027_154420).
+
+- [ ] ROOMS ▾ on the top bar, read from THE MAP (pages.js `rooms`): every room in one list, each opening where it lives.
+- [ ] THE LIBRARY (ISS-152).
+- [ ] THE NIGHTCLUB: the Star Gate (slit-scan), the fractals (the neon cave, the Mandelbulb), the field dancing to the
+      music (the score's MIDI, the microphone's beat), lasers, and every FX from the chats as switches: CRT scanlines and
+      phosphor, VHS tracking and video feedback, strobe (with a photosensitivity warning and a cap), film grain, vignette,
+      bloom, chromatic aberration; the same filters for every view as one RICE switch.
+- [ ] THE OBSERVATORY: the dome over Glarus (sky.html), the deep sky (deep.html) and the worlds through the telescope's
+      eyepiece (its field of view, magnification and the seeing), the made-up bodies labelled as made up.
