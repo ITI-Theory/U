@@ -36,11 +36,11 @@ def norm(s: str) -> str:
 
 
 def shell_labels() -> list[str]:
-    """Sherlock on the code: the levels bar of main.js (its places, its groups, the dimensions, SETTINGS)."""
+    """Sherlock on the code: the levels bar (main.js) as THE MAP builds it (pages.js: a drop-down per section, its short
+    name on the bar), with the title, the dimensions and SETTINGS."""
     js = (APP / "main.js").read_text(encoding="utf-8")
-    stops = js[js.index("const STOPS = ["):]
-    stops = stops[:stops.index("]]]];") + 5]
-    labels = re.findall(r"\['[\w-]+', '([A-Z][A-Z ]+)'\]", stops) + re.findall(r"\['([A-Z]+)', \[\[", stops)
+    pages = (APP / "pages.js").read_text(encoding="utf-8")
+    labels = re.findall(r"short: '([A-Z]+)'", pages)
     title = re.search(r'levels-bar__title">([^<]+)<', js)
     return sorted(set(labels + ([title[1]] if title else []) + ["SETTINGS", "4D", "8D", "11D"]))
 

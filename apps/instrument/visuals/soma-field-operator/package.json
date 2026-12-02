@@ -13,6 +13,7 @@
     "capture": "node scripts/capture.mjs",
     "check:explorer": "node scripts/explorer-check.mjs",
     "check:televator": "node scripts/televator-check.mjs",
+    "check:buttons": "node scripts/buttons-check.mjs",
     "check:rooms": "node scripts/rooms-check.mjs",
     "check:console": "node scripts/console-check.mjs",
     "check:poke": "node scripts/poke-check.mjs",

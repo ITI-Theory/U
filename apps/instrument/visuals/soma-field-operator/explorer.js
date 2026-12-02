@@ -3511,11 +3511,16 @@ export function createExplorer(hooks = {}) {
   // The elements are the same ones, moved: their handlers and the tours keep working.
   const shell = (() => {
     const bar = root.querySelector('.explorer__bar');
+    // the bar wraps to two or three rows in a narrow TILE: what sits under it reads its real bottom (--xbar), not one row
+    // (the sweep, 2 Dec: the feelings drawn over PLACES, 4D, SETTINGS; the worlds' names over TELEMETRY and MAX)
+    new ResizeObserver(() => root.style.setProperty('--xbar', `${bar.offsetTop + bar.offsetHeight}px`)).observe(bar);
     const crumbs = bar.querySelector('.explorer__crumbs');
     const GO = ['fleave', 'golf', 'choices', 'hall', 'cave', 'caveout', 'palace', 'wayin', 'level'];
     const DO = ['strut', 'fpause', 'poke', 'mech', 'snap', 'snapsay', 'pfloors', 'pup', 'pdown', 'pdoor', 'pplace', 'follow', 'wall', 'orbit', 'climb', 'wdown', 'wup', 'edit'];
     const deck = document.createElement('nav');
     deck.className = 'explorer__deck';
+    // the caption card keeps above the deck however many rows the deck wraps to (--xdeck; the sweep, 2 Dec)
+    new ResizeObserver(() => root.style.setProperty('--xdeck', `${deck.offsetHeight ? root.clientHeight - deck.offsetTop : 0}px`)).observe(deck);
     deck.setAttribute('aria-label', 'Controls');
     deck.innerHTML = '<span class="explorer__deck-group" data-group="go"><span class="explorer__deck-label">GO</span></span><span class="explorer__deck-group" data-group="do"><span class="explorer__deck-label">DO</span></span>';
     const drawer = document.createElement('section');

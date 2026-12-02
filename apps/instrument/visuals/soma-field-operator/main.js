@@ -50,7 +50,7 @@ import { DRAWER_CHOICES, createRouteDrawer } from './route-drawer.js';
 import { HEART_CHOICES, createHeartbeatPoke } from './heartbeat-poke.js';
 import { createScreens, createEngineRoom, createMaintenanceDeck, screenRole, LINKED_KEYS } from './screens.js';
 import { createUscScreen } from './usc-screen.js';
-import { createExplorer, LEVEL_STOPS, STOPS as VOYAGE_STOPS } from './explorer.js';
+import { createExplorer, LEVEL_STOPS, STOP_LEVELS, STOPS as VOYAGE_STOPS } from './explorer.js';
 import { createElevator } from './elevator.js';
 import { createTelevator } from './televator.js';
 import { createRooms } from './rooms.js';
@@ -1996,8 +1996,10 @@ function applyVoyage(hashState) {
   if (hashState.resource !== null) explorer.setResource(hashState.resource === '1');
   explorer.setLabels(hashState.labels !== 'off');
   state.voyage = VOYAGE_STOPS.includes(hashState.voyage) ? hashState.voyage : null;
-  if (state.voyage === 'human' && !hashState.hasLevel) {
-    state.levelId = 'human-vertebrate';
+  // a place by its address alone is on its own floor (the sweep, 2 Dec: #voyage=body came up at FLOOR 1, QUANTUM FOAM)
+  const placeLevel = STOP_LEVELS[state.voyage]?.level;
+  if (placeLevel && !hashState.hasLevel && levelsById.has(placeLevel) && state.levelId !== placeLevel) {
+    state.levelId = placeLevel;
     state.scale = levelSigma(state.levelId);
     state.visualScale = state.scale;
     fitLevelRoute(state.levelId);
