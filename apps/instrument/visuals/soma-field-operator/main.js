@@ -3279,6 +3279,9 @@ const scribe = createScribe({
   },
 });
 panelManager.registerPanel(scribe.panel, { id: 'scribe', title: 'SCRIBE', dockLabel: 'SCRIBE', minWidth: 420, minHeight: 260 });
+// the guide and the tours' card (tour.js): a panel like the others (the author, 2 Dec: "launched the guide ... no panel
+// controls to min, max, move")
+{ const tc = document.querySelector('.tour-card'); if (tc) panelManager.registerPanel(tc, { id: 'tour', title: 'THE GUIDE · TOURS', dockLabel: 'GUIDE', minWidth: 320, minHeight: 160 }); }
 panelManager.registerPanel(document.querySelector('.question-card'), { id: 'whats-different', title: "WHAT'S DIFFERENT?", dockLabel: 'DIFFERENCE', minWidth: 310, minHeight: 180 });
 panelManager.registerPanel(document.querySelector('#dimension-dynamics-panel'), { id: 'state-dynamics', title: 'STATE DYNAMICS', dockLabel: 'STATE', minWidth: 300, minHeight: 220 });
 

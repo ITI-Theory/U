@@ -3845,7 +3845,7 @@ export function createExplorer(hooks = {}) {
     if (n.children?.length && TREE.children.includes(n)) return; // a top dome: its inside is shown already
     if (n.children?.length) { scene('worlds').toggle(n); bleep('step'); return; }
     reward();
-    if (n.level) hooks.onLevel?.(n.level); else navTo(n.stop, n.place);
+    if (n.level) hooks.onLevel?.(n.level); else navTo(n.stop, n.place, { flat: true });
   });
   root.addEventListener('pointermove', event => {
     if (st.stop !== 'worlds' || st.view3d) return;
@@ -4188,7 +4188,8 @@ export function createExplorer(hooks = {}) {
     return t;
   }
   // go to a place by the breadcrumb or the map: a stop, then the place in it ('' its own view)
-  function navTo(stop, place) {
+  // { flat }: from the 2D menu the reader's 2D stays (the author, 2 Dec: "heart goes to heart, but changes to 3D")
+  function navTo(stop, place, { flat = false } = {}) {
     if (!STOPS.includes(stop)) return;
     if (stop !== st.stop) go(stop);
     if (st.stop !== stop) return;   // diving from the human: it arrives in its atrium
@@ -4198,7 +4199,7 @@ export function createExplorer(hooks = {}) {
     st.golf = place === 'golf' && stop === 'landscape';
     st.palace = place === 'palace' && stop === 'brain';
     st.cave = place === 'cave' && stop === 'brain';
-    if (place) st.view3d = true;
+    if (place && !flat) st.view3d = true;
     syncUi();
     hooks.onChange?.();
   }
