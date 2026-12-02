@@ -7,6 +7,7 @@
 // reach it). The window manager's frames, ROLE, RESET LAYOUT and the desks are left to their own checks.
 //   npm run check:buttons                       every view (own vite server, the GPU)
 //   BASE=http://127.0.0.1:5299 npm run check:buttons -- human brain/hall ship.html   a few views, on a running server
+//   (each place of the main app twice: as it opens, and with its SETTINGS drawer open, e.g. "brain settings")
 // Out: bld/app-audit/buttons.json, buttons.md and bld/app-audit/views/<view>.png.
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
@@ -29,6 +30,8 @@ const views = [['level', 'index.html', 'body']];
 for (const s of MAP) {
   for (const x of s.stops) {
     views.push([x.stop, `index.html#voyage=${x.stop}`, '.explorer']);
+    // the explorer's SETTINGS drawer, opened: what is set there (a button only in the drawer was never swept before)
+    views.push([`${x.stop} settings`, `index.html#voyage=${x.stop}`, '.explorer__drawer:not(.explorer__drawer--right)', '.explorer__settings:not(.explorer__tele-toggle)']);
     for (const [pl] of x.rooms ?? []) views.push([`${x.stop}/${pl}`, `index.html#voyage=${x.stop}&${pl}=1`, '.explorer']);
   }
   for (const [href, , rooms] of s.pages) for (const h of [href, ...(rooms ?? []).map(r => r[0])]) views.push([h, h, 'body']);
@@ -67,7 +70,7 @@ const instrument = () => {
 
 const report = [];
 const slug = s => s.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '');
-for (const [vid, path, scope] of todo) {
+for (const [vid, path, scope, pre] of todo) {
  try {
   const context = await browser.newContext({ viewport: { width: 1600, height: 900 } });
   await context.addInitScript(instrument);
@@ -75,14 +78,17 @@ for (const [vid, path, scope] of todo) {
   const errors = [];
   page.on('pageerror', e => errors.push(String(e.message).slice(0, 160)));
   const open = async () => {
-    await page.goto(`${base}/${path}`, { waitUntil: 'domcontentloaded', timeout: 90000 });
+    // a click's own navigation can land late (terrain's UP AND AWAY climbs 3 s, then goes to the moon): try again once
+    await page.goto(`${base}/${path}`, { waitUntil: 'domcontentloaded', timeout: 90000 })
+      .catch(async () => { await page.waitForTimeout(4000); await page.goto(`${base}/${path}`, { waitUntil: 'domcontentloaded', timeout: 90000 }); });
     await page.waitForLoadState('load', { timeout: 20000 }).catch(() => {});
     await page.waitForTimeout(5000);
+    if (pre) { await page.evaluate(sel => document.querySelector(sel)?.click(), pre); await page.waitForTimeout(400); }
   };
   try { await open(); } catch (e) { report.push({ view: vid, path, error: `did not open: ${e.message.slice(0, 120)}`, buttons: [] }); await context.close(); continue; }
-  await page.screenshot({ path: `${OUT}views/${slug(vid)}.png` });
+  if (!pre) await page.screenshot({ path: `${OUT}views/${slug(vid)}.png` });
   // the main app's places also at 11D with the lens on (the author's reference pictures are all 11D)
-  if (path.startsWith('index.html#')) {
+  if (path.startsWith('index.html#') && !pre) {
     await page.goto(`${base}/${path}&lens=on&dim=11`, { waitUntil: 'domcontentloaded', timeout: 90000 }).catch(() => {});
     await page.waitForTimeout(5000);
     await page.screenshot({ path: `${OUT}views/${slug(vid)}-11d.png` });

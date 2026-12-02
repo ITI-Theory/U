@@ -3515,8 +3515,10 @@ export function createExplorer(hooks = {}) {
     // (the sweep, 2 Dec: the feelings drawn over PLACES, 4D, SETTINGS; the worlds' names over TELEMETRY and MAX)
     new ResizeObserver(() => root.style.setProperty('--xbar', `${bar.offsetTop + bar.offsetHeight}px`)).observe(bar);
     const crumbs = bar.querySelector('.explorer__crumbs');
-    const GO = ['fleave', 'golf', 'choices', 'hall', 'cave', 'caveout', 'palace', 'wayin', 'level'];
-    const DO = ['strut', 'fpause', 'poke', 'mech', 'snap', 'snapsay', 'pfloors', 'pup', 'pdown', 'pdoor', 'pplace', 'follow', 'wall', 'orbit', 'climb', 'wdown', 'wup', 'edit'];
+    // the place's own views and acts on the deck, not in the settings drawer (the sweep and H-AL's scope, 2 Dec: GLASS,
+    // THOUGHTS, PAIN, RESOURCE and LIMBIC were reachable only through SETTINGS ▾); each still shows only where it belongs
+    const GO = ['fleave', 'golf', 'choices', 'hall', 'cave', 'caveout', 'glass', 'limbicfly', 'palace', 'wayin', 'level'];
+    const DO = ['strut', 'fpause', 'poke', 'mech', 'thoughts', 'pain', 'resource', 'snap', 'snapsay', 'pfloors', 'pup', 'pdown', 'pdoor', 'pplace', 'follow', 'wall', 'orbit', 'climb', 'wdown', 'wup', 'edit'];
     const deck = document.createElement('nav');
     deck.className = 'explorer__deck';
     // the caption card keeps above the deck however many rows the deck wraps to (--xdeck; the sweep, 2 Dec)
@@ -3653,6 +3655,19 @@ export function createExplorer(hooks = {}) {
   const phiInput = root.querySelector('.explorer__phi input');
   const phiOut = root.querySelector('.explorer__phi output');
   const card = root.querySelector('.explorer__card');
+  // in TILE the card folds to its title (it covered the scene in a 512 px tile; the sweep, 2 Dec): the title opens it, kept
+  {
+    const h = card.querySelector('h2');
+    let open = false;
+    try { open = localStorage.getItem('soma-card-open') === '1'; } catch { /* private mode */ }
+    card.classList.toggle('explorer__card--open', open);
+    h.title = 'Open or fold the description (in TILE)';
+    h.addEventListener('click', () => {
+      open = !card.classList.contains('explorer__card--open');
+      card.classList.toggle('explorer__card--open', open);
+      try { localStorage.setItem('soma-card-open', open ? '1' : '0'); } catch { /* private mode */ }
+    });
+  }
   // MOTHER's /feel (ISS-099): arrive with WHERE IS THIS FEELING? open
   addEventListener('soma-where-open', () => setTimeout(() => { const w = card.querySelector('.explorer__where'); if (w && !w.hidden) w.open = true; }, 700));
   const feelRow = root.querySelector('.explorer__feel');

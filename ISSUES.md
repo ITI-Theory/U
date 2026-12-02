@@ -11129,3 +11129,46 @@ feedback); MOTHER's CRT, green and amber phosphors (20261008_190711); the telesc
       bloom, chromatic aberration; the same filters for every view as one RICE switch.
 - [ ] THE OBSERVATORY: the dome over Glarus (sky.html), the deep sky (deep.html) and the worlds through the telescope's
       eyepiece (its field of view, magnification and the seeing), the made-up bodies labelled as made up.
+
+## ISS-154: Every view, every button: the sweep, H-AL's scope, and the pictures held to the author's — OPEN
+
+The author, 2 Dec 05:2x: "check scope with HAL/Sherlock, then dive in ... for each view, each button ... does it do, and
+do we have those nice graphics like I showed earlier in chats/tmp". The references (Me/chats/tmp/file*.png): the neon
+cave inside the fractal (the score's CAVE setting), the glass brain, the mind chamber through the limbic gate, the
+worlds under glass, the thoughts in the brain; all 11D.
+
+THE SCOPE, H-AL (HAL-UAT, 2 Dec 05:4x; its conversation had passed NotebookLM's 50 MB and was started fresh with the
+author's yes; uat/hal-views-2026-12-02.md): fifteen views, each with its look in the chats' words, its controls, and what
+was promised and never built. Checked against the code, its controls are there, except:
+- [ ] THE NEON CAVE does not move to the music: no analyser anywhere (the chats: the kick drum drives the neon veins at
+      140 BPM). With ISS-153's nightclub.
+- [ ] THE MIND CHAMBER has no neurotype presets (NEUROTYPICAL, ADHD, ASC, C-PTSD as the baseline coupling); the condition
+      sliders are the film's TWIN only.
+- [ ] THE MIND CHAMBER: mature thoughts discharging down into the viscera (the heart's Ḣ, a second foam swell), in the
+      model, never drawn.
+
+THE SWEEP (`npm run check:buttons`, scripts/buttons-check.mjs; on a frozen build, bld/sweep-dist, so the app can be
+worked on meanwhile): every view of THE MAP (the level view, every place and room, every page, the screen roles; each
+place again with its SETTINGS drawer open), photographed (bld/app-audit/views/, the places also at 11D with the lens on),
+then every visible button clicked once in a fresh browser and what changed written down (the page, the address, the
+storage, a window, a sound, a voice, a request, a device); the window frames, ROLE, RESET and the desks left to their
+own checks. Leads, not verdicts: bld/app-audit/buttons.md.
+- [x] Run 1 (2 Dec 06:xx): 52 views, 903 buttons, every one with an effect, no page errors; the leads were buttons
+      covered on arrival, and the pictures. Fixed from it:
+      - a place by its address alone arrives on its own floor (explorer.js STOP_LEVELS; #voyage=body came up at FLOOR 1,
+        QUANTUM FOAM, the elevator's list empty; only HUMAN did it before);
+      - what sits under the explorer's bar reads the bar's real bottom (--xbar): in a TILE the bar wraps to three rows,
+        and the feelings (CALM ... JOY) were drawn over PLACES, 4D, SETTINGS; the worlds' names over TELEMETRY and MAX;
+        the places menu, the drawer, the tower and the source likewise;
+      - the caption card keeps above the deck however it wraps (--xdeck), and in TILE folds to its title (▸; the title
+        opens it, kept): in a 512 px tile it covered the scene;
+      - the place's own views and acts on the deck, not in the settings drawer: GLASS (the glass brain was reachable
+        only by SETTINGS ▾), THOUGHTS, PAIN, RESOURCE, LIMBIC ▸ (H-AL's controls), each shown only where it belongs;
+      - WHEREAMI in TILE at the right edge, so its readout opens over the right column, not the place's bar;
+      - terrain's UP AND AWAY goes to the moon after its 3 s climb (by design; the sweep now waits for a late navigation);
+      - Sherlock's app audit (appaudit.py shell_labels) read the old STOPS in main.js, gone with THE MAP: it reads
+        pages.js now.
+- [ ] Run 2, with the SETTINGS drawers and the fixes: see buttons.md.
+- [ ] DEV decisions for the author: (1) the [T]-Elevator stays over a place in MAX, by design (style.css: "stays at
+      hand"); move it aside in MAX? (2) the theory lens starts off (1 Dec), so every place opens grey at 4D, while the
+      pictures the author holds up are all 11D: start at 11D, or keep 4D first? (3) the card folded in TILE by default.

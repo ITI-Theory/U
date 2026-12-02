@@ -561,6 +561,11 @@ body.t-theory-off .equation-wall .equation-notes span:nth-child(2) { display: no
 .explorer__feel { position: absolute; top: calc(var(--xbar, 42px) + 10px); left: 12px; right: 12px; display: flex; flex-wrap: wrap; gap: 4px; }
 .explorer__card { position: absolute; right: 14px; bottom: max(96px, calc(var(--xdeck, 0px) + 12px)); max-width: min(420px, 30vw); max-height: 46vh; overflow: auto; padding: 12px 14px; background: rgba(7,10,22,.82); border: 1px solid rgba(94,231,255,.35); box-shadow: 0 0 24px rgba(94,231,255,.12); }
 .explorer__card h2 { margin: 0 0 6px; font-size: 13px; letter-spacing: .1em; color: #5ee7ff; }
+.explorer-tiled .explorer__card h2 { cursor: pointer; margin: 0; }
+.explorer-tiled .explorer__card h2::after { content: ' ▸'; }
+.explorer-tiled .explorer__card.explorer__card--open h2 { margin: 0 0 6px; }
+.explorer-tiled .explorer__card.explorer__card--open h2::after { content: ' ▾'; }
+.explorer-tiled .explorer__card:not(.explorer__card--open) > :not(h2) { display: none !important; }
 .explorer__card p { margin: 0 0 8px; font-size: 12px; line-height: 1.5; }
 .explorer__label { display: inline-block; font-size: 11px; padding: 1px 7px; border: 1px solid currentColor; color: #ffd166; }
 .explorer__label[data-label="simulated"] { color: #5ee7ff; }
@@ -625,6 +630,9 @@ body.t-theory-off .equation-wall .equation-notes span:nth-child(2) { display: no
 .levels-shell .whereami:not(.whereami--folded) { box-shadow: 0 8px 24px rgba(0,0,0,.55); }
 /* in MAX the readout takes the top-right corner and the bar ends short of it (folded, the bar has the width) */
 .explorer-open:not(.explorer-tiled) .whereami { right: 12px; }
+/* TILE too: opened, the readout drops over the right-hand column, not over the place's bar (the sweep, 2 Dec: it covered
+   GUIDE, GALLERY and TELEMETRY) */
+.explorer-tiled .whereami { right: 12px; }
 body.explorer-open:not(.explorer-tiled):has(.whereami:not(.whereami--folded)) .explorer__bar { right: 352px; }
 .explorer-tiled .explorer__places { max-width: calc(100% - 24px); overflow: auto; grid-template-columns: repeat(2, minmax(170px, 1fr)); }
 .explorer__gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .9s ease; }
