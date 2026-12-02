@@ -11048,6 +11048,10 @@ Decided (the author's form, 1 Dec 20:4x):
       brackets, cyan key text, the pressed key lit cyan; MACHINE purple, never gold. By the address only,
       `?look=neon` on any page (theme.js); the sheets bld/looks/NEON-*.png. UAT: keep it, make it a SETTINGS choice, or
       fold its parts into VIOLET.
+- [x] (2 Dec 05:0x, the author, after NEON: "my pref is the silver we had earlier": VIOLET, the default) The silver had
+      gone from the main app: any button marked .off made every other button on the page lit, so the app came out cyan
+      or gold all over. Now only a group that marks its off buttons lights the others (theme.js); the rest are silver.
+      Sheets bld/looks/SILVER-app.png, SILVER-vessel.png. NEON stays by the address only.
 - [ ] A REACHABILITY CHECK (Sherlock, from the Engine Room's loss): every page (*.html), every screen role (screens.js
       ROLES) and every room on THE MAP (pages.js), and every closed box naming a page or a role reachable from it.
 - [ ] THE STAR GATE and SCREEN FILTERS (the author, 2 Dec 02:3x: "just refound the fractal ... nice to get more of

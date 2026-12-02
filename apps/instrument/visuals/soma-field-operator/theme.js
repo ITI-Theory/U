@@ -80,7 +80,9 @@ html[data-look]:not([data-look="native"]) body button:not(.ui-own) {
   border-radius: var(--ui-radius) !important; box-shadow: none !important; }
 html[data-look]:not([data-look="native"]) body button.off:not(.ui-own) { opacity: .55; filter: saturate(.4); }
 html[data-look]:not([data-look="native"]) body button:is(.active, .is-on, [aria-pressed="true"]):not(.ui-own),
-html[data-look]:not([data-look="native"]):not([data-look="neon"])[data-offstyle="1"] body button:not(.off):not(.ui-own) {
+/* a group that marks its off buttons .off: the others in it are on (only that group, not the page: the author, 2 Dec, "my
+   pref is the silver we had earlier") */
+html[data-look]:not([data-look="native"]):not([data-look="neon"]) body :is(button.off ~ button, button:has(~ button.off)):not(.off):not(.ui-own) {
   color: #0a0512 !important; background: var(--ui-accent) !important; border-color: var(--ui-accent) !important;
   box-shadow: 0 0 10px color-mix(in srgb, var(--ui-accent) 55%, transparent) !important; opacity: 1; filter: none; }
 html[data-look]:not([data-look="native"]) body button:disabled { opacity: .35; }
@@ -98,7 +100,7 @@ html[data-look]:not([data-look="native"]) body .pagenav button { background: non
 html[data-look]:not([data-look="native"]) body :is(h1, h2, h3, .levels-bar__title, #tr-title, .pagenav b) { color: var(--ui-accent) !important; }
 html[data-look="neon"] body button:not(.ui-own) { text-shadow: 0 0 5px rgba(127,243,255,.6);
   box-shadow: inset 0 0 6px rgba(94,231,255,.12) !important; }
-html[data-look="neon"][data-offstyle="1"] body button:not(.off):not(.ui-own) { color: var(--ui-accent) !important;
+html[data-look="neon"] body :is(button.off ~ button, button:has(~ button.off)):not(.off):not(.ui-own) { color: var(--ui-accent) !important;
   border-color: var(--ui-accent) !important; text-shadow: 0 0 6px var(--ui-accent);
   box-shadow: 0 0 10px color-mix(in srgb, var(--ui-accent) 55%, transparent), inset 0 0 8px color-mix(in srgb, var(--ui-accent) 25%, transparent) !important; }
 html[data-look="neon"]:is([data-offstyle="0"], [data-offstyle="1"]) body button:is(.active, .is-on, [aria-pressed="true"]):not(.off):not(.ui-own) {
