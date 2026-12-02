@@ -150,10 +150,17 @@ function drawEmbed(l) {
 
 function frame(now) {
   requestAnimationFrame(frame);
+  // the flight (the author, 2 Dec: "not sure wormhole fly through is working, looks like you get stuck in the middle"):
+  // through in 9 s, out to l = -6, then a turn to look back at the mouth you came through (our side's blue sky in
+  // it), and the words: through. Eased, so the throat is passed at speed and the arrival settles
   if (fly) {
-    const t = (now - fly) / 12000;
-    lInput.value = String(Math.max(-10, 6 - 12 * Math.min(1, t)));
-    if (t >= 1) fly = null;
+    const t = (now - fly) / 1000;
+    const k = Math.min(1, t / 9), e = k * k * (3 - 2 * k);
+    lInput.value = String(6 - 12 * e);
+    if (t > 9) yaw = Math.PI * (0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, (t - 9) / 3.5)));
+    const note = document.querySelector('#wh-arrived');
+    if (note) note.hidden = t < 9;
+    if (t >= 12.5) fly = null;
   }
   const l = Number(lInput.value);
   uniforms.uL.value = l;
@@ -176,7 +183,16 @@ canvas.addEventListener('pointermove', e => {
   pitch = Math.max(-1.4, Math.min(1.4, drag.pitch - (e.clientY - drag.y) * 0.005));
 });
 canvas.addEventListener('pointerup', () => { drag = null; });
-document.querySelector('#wh-fly').addEventListener('click', () => { yaw = 0; pitch = 0; fly = performance.now(); });
+document.querySelector('#wh-fly').addEventListener('click', () => { yaw = 0; pitch = 0; fly = performance.now(); const n = document.querySelector('#wh-arrived'); if (n) n.hidden = true; });
+{
+  const n = document.createElement('p');
+  n.id = 'wh-arrived';
+  n.hidden = true;
+  n.style.cssText = 'position:fixed;left:50%;top:14%;transform:translateX(-50%);margin:0;padding:8px 14px;color:#ffd9a8;background:rgba(10,6,2,.72);border:1px solid rgba(255,190,90,.6);font:700 13px/1.4 "Space Mono",monospace;letter-spacing:.06em;text-align:center;pointer-events:none';
+  n.innerHTML = 'THROUGH · the other side<br><small style="font-weight:400;letter-spacing:0">behind you, the mouth you came through: our sky inside it, bent round the throat</small>';
+  document.body.append(n);
+}
+window.wormhole = { get l() { return Number(lInput.value); }, get yaw() { return yaw; }, get flying() { return Boolean(fly); } };
 document.querySelector('#wh-back').addEventListener('click', () => { location.href = './index.html'; });
 const start = Number(new URLSearchParams(location.search).get('l'));
 if (Number.isFinite(start) && start >= -10 && start <= 10 && new URLSearchParams(location.search).has('l')) lInput.value = String(start);
