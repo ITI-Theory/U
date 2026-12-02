@@ -3528,8 +3528,8 @@ export function createExplorer(hooks = {}) {
     new ResizeObserver(() => root.style.setProperty('--xbar', `${bar.offsetTop + bar.offsetHeight}px`)).observe(bar);
     const crumbs = bar.querySelector('.explorer__crumbs');
     // the place's own views and acts on the deck, not in the settings drawer (the sweep and H-AL's scope, 2 Dec: GLASS,
-    // THOUGHTS, PAIN, RESOURCE and LIMBIC were reachable only through SETTINGS ▾); each still shows only where it belongs
-    const GO = ['fleave', 'golf', 'choices', 'hall', 'cave', 'caveout', 'glass', 'limbicfly', 'palace', 'wayin', 'level'];
+    // THOUGHTS, PAIN and RESOURCE were reachable only through SETTINGS ▾); each still shows only where it belongs. LIMBIC ▸ stays in\n    // the drawer: on the deck it made check:televator hang (swiftshader; cause not found, ISS-154)
+    const GO = ['fleave', 'golf', 'choices', 'hall', 'cave', 'caveout', 'glass', 'palace', 'wayin', 'level'];
     const DO = ['strut', 'fpause', 'poke', 'mech', 'thoughts', 'pain', 'resource', 'snap', 'snapsay', 'pfloors', 'pup', 'pdown', 'pdoor', 'pplace', 'follow', 'wall', 'orbit', 'climb', 'wdown', 'wup', 'edit'];
     const deck = document.createElement('nav');
     deck.className = 'explorer__deck';

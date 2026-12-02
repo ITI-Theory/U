@@ -11163,12 +11163,21 @@ own checks. Leads, not verdicts: bld/app-audit/buttons.md.
       - the caption card keeps above the deck however it wraps (--xdeck), and in TILE folds to its title (▸; the title
         opens it, kept): in a 512 px tile it covered the scene;
       - the place's own views and acts on the deck, not in the settings drawer: GLASS (the glass brain was reachable
-        only by SETTINGS ▾), THOUGHTS, PAIN, RESOURCE, LIMBIC ▸ (H-AL's controls), each shown only where it belongs;
+        only by SETTINGS ▾), THOUGHTS, PAIN, RESOURCE (H-AL's controls), each shown only where it belongs;
+      - centred captions in the canvas fit it (smaller, then cut with …): in a TILE they ran off both edges;
+      - the worlds' camera steps back in a narrow TILE, so the five domes stay in frame;
       - WHEREAMI in TILE at the right edge, so its readout opens over the right column, not the place's bar;
       - terrain's UP AND AWAY goes to the moon after its 3 s climb (by design; the sweep now waits for a late navigation);
       - Sherlock's app audit (appaudit.py shell_labels) read the old STOPS in main.js, gone with THE MAP: it reads
         pages.js now.
-- [ ] Run 2, with the SETTINGS drawers and the fixes: see buttons.md.
+- [x] Run 2 (2 Dec 08:xx), with the SETTINGS drawers and the fixes: 67 views, 987 buttons, every one with an effect,
+      none covered on arrival, no page errors. check:televator passes.
+- [ ] LIMBIC ▸ on the deck (beside OUTSIDE in the cathedral) makes check:televator hang (a click, then a screenshot, time
+      out on swiftshader; with it in the drawer the check passes, A/B three times). Cause not found; it stays in the
+      drawer meanwhile.
+- [ ] The score's caption line ("The boat leaves the last town ...") is drawn over the knob readout under it in a TILE.
+- [ ] The neon cave (the author's first reference) is one press away in the score's SETTINGS (SETTING: CAVE); a way in
+      of its own (a GO, or a room: ISS-153's nightclub)?
 - [ ] DEV decisions for the author: (1) the [T]-Elevator stays over a place in MAX, by design (style.css: "stays at
       hand"); move it aside in MAX? (2) the theory lens starts off (1 Dec), so every place opens grey at 4D, while the
       pictures the author holds up are all 11D: start at 11D, or keep 4D first? (3) the card folded in TILE by default.
