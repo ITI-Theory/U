@@ -11000,6 +11000,13 @@ Decided (the author's form, 1 Dec 20:4x):
       grouped (Pilot2ATC's menus, ISS-149): BODY ▾ MIND ▾ WORLDS ▾ MACHINE ▾, one row, each its places, rooms and pages.
       WHEREAMI folded by default under 1700 px. check:televator step 9.)
 - [x] KEEP: "luv the laser lines in the mind chamber" (1 Dec 22:1x): the chamber's beams stay as they are.
+- [x] (2 Dec 03:xx, the author's UAT) "the worlds 2D, click on say life, not work, nor the rows underneath ... actually
+      quite cool to have a 2D interface, like a menu"; "seem to have lost the 2d/3d switch"; "in machine vessel ...
+      silver worked on the ship, but not since e.g. silver in vertebrate". (Copilot: THE WORLDS in 2D is a menu
+      (explorer.js makeWorlds): every name a button, a floor or a place goes there, a group (BODY, BRAIN, MIND,
+      STARS, GALAXIES, THE UNIVERSE) opens under itself ▸/▾, the name under the mouse lit; 3D / 2D on the top bar
+      beside 4D 8D 11D; SILVER on every form of the vessel, its lines as polished rods (ship.js buildSilverForm).
+      Open: the [T]-Elevator floats over the QUANTUM column in MAX.)
 - [x] KEEP: the overview (overview.html), 1 Dec 23:5x: "this looks ULTRA polished ... really good ... WOW".
 - [ ] THE PHONE AS A REMOTE (the author, 2 Dec 01:0x: "the [T]-Elevator is perfect size and function for a phone
       remote ... e.g. tablet + phone setup ... deliberate?"). Not by design: it was sized as a panel; the fit is luck.

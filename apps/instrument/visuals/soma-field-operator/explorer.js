@@ -2728,28 +2728,58 @@ export function mindDrive(state, phi, resource, dt) {
 }
 
 // THE WORLDS (worlds3d.js): in 3D the domes; in 2D the same map as layers, body at the bottom
+// In 2D the map is a menu (the author, 2 Dec: "click on say life, not work, nor the rows underneath ... actually quite
+// cool to have a 2D interface, like a menu"): every name a button; a floor or a place goes there, a group (BODY, BRAIN,
+// STARS ...) opens under itself, ▸ shut, ▾ open; the name under the mouse lit
 function makeWorlds() {
+  const hits = [];
+  const opened = new Set();
+  let hover = null;
+  const SIZE = 0.019, ROW = 0.062;
+  const textW = (text, size, u) => text.length * 0.61 * Math.max(10, size * u) / u;
   return {
     focus: [0, 0],
     tick() {},
     poke() {},
+    // the name at (x, y) in scene units (from the middle of the view, in u), or null
+    pick(x, y) { return hits.find(h => Math.abs(x - h.x) <= h.w / 2 && Math.abs(y - h.y) <= h.h / 2)?.node ?? null; },
+    set hover(node) { hover = node?.id ?? null; },
+    toggle(node) { if (opened.has(node.id)) opened.delete(node.id); else opened.add(node.id); },
+    get opened() { return [...opened]; },
     draw(ctx, env) {
       const { u } = env;
       if (env.gl) env.gl.render({ time: env.t, phi: env.phi, stereo: env.stereo, labels: env.labels });
       else {
-        // 2D: the tree flat, the five at the top, what is inside each below it
+        // 2D: the tree flat, the five at the top, what is inside each below it, a group's own inside when opened
+        hits.length = 0;
         const top = TREE.children;
+        const row = (node, x, y, size, color, depth) => {
+          const group = Boolean(node.children?.length);
+          const text = `${group ? (opened.has(node.id) ? '▾ ' : '▸ ') : ''}${node.title}`;
+          const lit = hover === node.id;
+          if (lit) glow(ctx, u, x, y, 0.05, node.color ?? '#e8eefc', 0.35);
+          label(ctx, u, text, x, y, lit ? '#ffffff' : color, 'center', size);
+          if (node.scale && depth > 0) label(ctx, u, node.scale, x, y + size * 1.15, COLORS.dim, 'center', 0.012);
+          hits.push({ node, x, y, w: textW(text, size, u) + 0.02, h: Math.max(0.04, size * 1.9) });
+        };
         top.forEach((n, i) => {
           const x = (i - (top.length - 1) / 2) * 0.36;
-          glow(ctx, u, x, -0.35, 0.08, n.color, 0.4);
-          label(ctx, u, n.title, x, -0.36, n.color, 'center', 0.03);
-          (n.children ?? []).forEach((c, k) => label(ctx, u, c.title, x, -0.22 + k * 0.07, k % 2 ? COLORS.dim : '#e8eefc', 'center', 0.017));
+          glow(ctx, u, x, -0.35, 0.08, n.color, hover === n.id ? 0.65 : 0.4);
+          label(ctx, u, n.title, x, -0.36, hover === n.id ? '#ffffff' : n.color, 'center', 0.03);
+          hits.push({ node: n, x, y: -0.36, w: textW(n.title, 0.03, u) + 0.03, h: 0.07 });
+          let y = -0.22;
+          const walk = (kids, depth) => kids.forEach((c, k) => {
+            row(c, x, y, depth ? SIZE * 0.9 : SIZE, depth ? '#cfd6ee' : k % 2 ? '#b9c1dc' : '#e8eefc', depth);
+            y += ROW * (depth ? 0.82 : 1) + (c.scale && depth ? 0.012 : 0);
+            if (c.children?.length && opened.has(c.id)) walk(c.children, depth + 1);
+          });
+          walk(n.children ?? [], 0);
         });
       }
       if (env.labels) {
         label(ctx, u, env.gl?.path ? [placeName('worlds'), ...env.gl.path.slice(1)].join('  ›  ') : placeName('worlds'), 0, -0.72, '#e8d8ff', 'center', 0.034);
         label(ctx, u, 'the zoom as glass domes, each a scale model of the real thing; a map, never the territory; interpretive', 0, -0.66, COLORS.dim, 'center', 0.019);
-        hint(ctx, u, 'click a dome to go in · the fader at the left: the zoom; ▼ in, ▲ out · the small domes at the back: the way across', 0, 0.84, COLORS.violet, 'center', 0.02);
+        hint(ctx, u, env.gl ? 'click a dome to go in · the fader at the left: the zoom; ▼ in, ▲ out · the small domes at the back: the way across' : 'the map as a menu: click a name to go there · ▸ opens a group · 3D: the domes', 0, 0.84, COLORS.violet, 'center', 0.02);
       }
     },
   };
@@ -3803,6 +3833,26 @@ export function createExplorer(hooks = {}) {
     else if (id === 'bloodstream') { st.kc = 'body'; go('score'); }
     else go(id);
   };
+  // THE WORLDS in 2D: the map as a menu (makeWorlds): a click on a name goes there, or opens its group
+  const worldsAt = event => {
+    const r = root.getBoundingClientRect(), lw = viewW(), u = Math.min(lw, h * 1.05) * 0.48;
+    return scene('worlds').pick?.((event.clientX - r.left - lw / 2) / u, (event.clientY - r.top - h * 0.5) / u) ?? null;
+  };
+  root.addEventListener('click', event => {
+    if (st.stop !== 'worlds' || st.view3d || event.target.closest('button, input, label, .explorer__card, .explorer__drawer, .explorer__places, .explorer__mech')) return;
+    const n = worldsAt(event);
+    if (!n) return;
+    if (n.children?.length && TREE.children.includes(n)) return; // a top dome: its inside is shown already
+    if (n.children?.length) { scene('worlds').toggle(n); bleep('step'); return; }
+    reward();
+    if (n.level) hooks.onLevel?.(n.level); else navTo(n.stop, n.place);
+  });
+  root.addEventListener('pointermove', event => {
+    if (st.stop !== 'worlds' || st.view3d) return;
+    const n = worldsAt(event);
+    scene('worlds').hover = n;
+    root.style.cursor = n && !(n.children?.length && TREE.children.includes(n)) ? 'pointer' : '';
+  });
   // THE WORLDS: a click on a dome flies down through its glass, then arrives there
   root.addEventListener('click', event => {
     if (st.stop !== 'worlds' || !st.view3d || event.target.closest('button, input, label, .explorer__card, .explorer__drawer, .explorer__places, .explorer__mech')) return;
