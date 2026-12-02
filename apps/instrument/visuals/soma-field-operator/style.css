@@ -1468,3 +1468,10 @@ body.layout-phone .screen-fullscreen { top: 8px; bottom: auto; right: 8px; }.hal
 .usc-screen__close { font: 700 14px 'Space Mono', monospace; color: #eaf5ff; background: none; border: 0; cursor: pointer; }
 .usc-screen__dstate { margin: 0; color: rgba(234,245,255,.7); font-size: 11px; }
 .usc-screen__dtext { margin: 8px 0 0; }
+/* THE USC DESK (usc-desk.js): its windows over a dark desk, the Soma Machine's view behind it */
+body.desk-usc::before { content: ''; position: fixed; inset: 0; z-index: 60; background: radial-gradient(circle at 70% 0%, rgba(86,240,162,.08), transparent 55%), rgba(5,7,14,.94); pointer-events: none; }
+.usc-window { position: fixed; display: flex; flex-direction: column; min-width: 320px; min-height: 200px; background: rgba(5,7,14,.96); border: 1px solid rgba(86,240,162,.45); }
+.usc-window[hidden] { display: none; }
+.usc-window > iframe { flex: 1; width: 100%; border: 0; background: #05070e; }
+.usc-window > .usc-screen--in-panel { position: static; inset: auto; flex: 1; z-index: auto; padding: 10px 14px; overflow: auto; }
+

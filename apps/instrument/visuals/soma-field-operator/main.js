@@ -1,6 +1,7 @@
 import './theme.js';
 import { MAP as APP_MAP } from './pages.js';
 import { createPager } from './pager.js';
+import { createUscDesk } from './usc-desk.js';
 import { updateStereo } from './stereo-depth.js';
 import { displayName } from './names.js';
 import * as THREE from 'three';
@@ -3263,7 +3264,8 @@ panelManager.registerPanel(document.querySelector('.mother-terminal'), { id: 'mo
 }
 // THE PAGER (ISS-150): four desks on the bar, HERE and the three tablets', each drawn as a small screen
 {
-  const pager = createPager({ panelManager, canvases: () => [renderer.domElement, ...document.querySelectorAll('.explorer canvas.is-active, .explorer__canvas')] });
+  const uscDesk = createUscDesk({ panelManager });
+  const pager = createPager({ panelManager, uscDesk, canvases: () => [renderer.domElement, ...document.querySelectorAll('.explorer canvas.is-active, .explorer__canvas')] });
   panelManager.addSystem?.(pager.element);
   window.somaPager = pager;
 }

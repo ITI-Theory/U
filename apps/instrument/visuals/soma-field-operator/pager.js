@@ -4,8 +4,10 @@
 // keeps its own view (the address) and its own panels (where each is, open or minimised); each is drawn on its button
 // as a small screen: the last picture of it and its panels as outlines, the desk you are on live. A click, or
 // Ctrl+Alt+1 to 4, moves you to a desk. The tablets (later, ISS-150): a TAB desk is what that tablet will show.
-const KEY = 'soma-desks-v1';
-const NAMES = ['HERE', 'TAB 1', 'TAB 2', 'TAB 3'];
+// USC (the author, 2 Dec): its own desk, the second, its windows tiled (usc-desk.js)
+const KEY = 'soma-desks-v2';
+const NAMES = ['HERE', 'USC', 'TAB 1', 'TAB 2', 'TAB 3'];
+const USC = 1;
 const TW = 64, TH = 36;
 
 function read() {
@@ -14,7 +16,7 @@ function read() {
 }
 function write(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { /* full or private */ } }
 
-export function createPager({ panelManager, canvases = () => [] }) {
+export function createPager({ panelManager, canvases = () => [], uscDesk = null }) {
   const state = read();
   const box = document.createElement('span');
   box.className = 'wm-pager';
@@ -25,7 +27,7 @@ export function createPager({ panelManager, canvases = () => [] }) {
     b.type = 'button';
     b.className = 'wm-pager__desk ui-own';
     b.dataset.desk = String(i);
-    b.dataset.help = `${name}: a desk, its own view and panels${i ? `, what tablet ${i} will show` : ', this screen'}; click or Ctrl+Alt+${i + 1} to go there`;
+    b.dataset.help = `${name}: a desk, its own view and panels${i === USC ? ': USC\'s windows (the board, the claims, the graph, the mind models), tiled' : i ? `, what tablet ${i - 1} will show` : ', this screen'}; click or Ctrl+Alt+${i + 1} to go there`;
     b.innerHTML = `<canvas width="${TW * 2}" height="${TH * 2}"></canvas><span>${i + 1} ${name}</span>`;
     b.addEventListener('click', () => go(i));
     box.append(b);
@@ -84,11 +86,19 @@ export function createPager({ panelManager, canvases = () => [] }) {
     if (i === state.current || i < 0 || i >= NAMES.length) return;
     keep();
     const next = state.desks[i];
-    // a new desk starts as a copy of this one: then it is yours to change
-    if (!next.hash && !next.panels) { next.hash = location.hash; next.panels = panelManager.snapshot(); next.thumb = state.desks[state.current].thumb; }
+    const firstUsc = i === USC && !next.panels;
+    // a new desk starts as a copy of this one (the USC desk as its own windows): then it is yours to change
+    if (!next.hash && !next.panels && i !== USC) { next.hash = location.hash; next.panels = panelManager.snapshot(); next.thumb = state.desks[state.current].thumb; }
+    if (state.current === USC) uscDesk?.leave();
     state.current = i;
     write(state);
-    panelManager.restore(next.panels);
+    if (i === USC && uscDesk) {
+      // the Soma Machine's own panels shut on this desk; USC's open
+      for (const [id, s] of Object.entries(panelManager.snapshot())) if (!uscDesk.windows.includes(id) && !s.hidden) document.querySelector(`[data-panel-id="${id}"]`)?.setAttribute('hidden', '');
+      uscDesk.enter(firstUsc);
+      if (!firstUsc) panelManager.restore(next.panels);
+      if (!next.hash) next.hash = location.hash;
+    } else panelManager.restore(next.panels);
     if (next.hash && next.hash !== location.hash) location.hash = next.hash;
     dispatchEvent(new CustomEvent('soma-desk', { detail: { desk: i, name: NAMES[i] } }));
     sync();

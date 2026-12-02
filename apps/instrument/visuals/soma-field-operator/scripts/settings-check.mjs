@@ -226,7 +226,9 @@ await choose('#book-mode', 'off');
 
 // SELF
 await choose('#self-mode', 'nest');
-await page.waitForTimeout(14000);
+// each floor is a whole copy of the machine: in software rendering two of them can take more than 14 s to load
+for (let k = 0; k < 60 && !page.frames().some(fr => /selffloor=2/.test(fr.url())); k++) await page.waitForTimeout(1000);
+await page.waitForTimeout(4000);
 const floors = await page.evaluate(() => document.querySelector('.self-model iframe')?.getAttribute('src') ?? '');
 const f1 = page.frames().find(fr => /selffloor=1/.test(fr.url()));
 const f2 = page.frames().find(fr => /selffloor=2/.test(fr.url()));

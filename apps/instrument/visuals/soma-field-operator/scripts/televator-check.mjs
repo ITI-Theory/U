@@ -203,12 +203,12 @@ try {
   while (await page.evaluate(() => document.querySelector('.mother-terminal').dataset.attach) !== 'float') await attach.click();
   await page.locator('.wm-dock__system', { hasText: 'MOTHER' }).click();
   // 12. THE PAGER (ISS-150): four desks; each keeps its own view and panels, each drawn as a small screen
-  await page.evaluate(() => localStorage.removeItem('soma-desks-v1'));
+  await page.evaluate(() => localStorage.removeItem('soma-desks-v2'));
   // era=now: step 6's era is still set, and an era puts you on its own floor (main.js applyHashState)
   await goto('level=whole-brain-cemi&lens=on&dim=4&era=now');
   await page.waitForTimeout(1500);
-  ok(await page.locator('.wm-pager__desk').count() === 4, 'THE PAGER: four desks on the bar (HERE, TAB 1 to TAB 3)');
-  await page.locator('.wm-pager__desk[data-desk="1"]').click();
+  ok(await page.locator('.wm-pager__desk').count() === 5, 'THE PAGER: five desks on the bar (HERE, USC, TAB 1 to TAB 3)');
+  await page.locator('.wm-pager__desk[data-desk="2"]').click();
   await page.waitForTimeout(500);
   await page.locator('[data-panel-id="morphism"] .wm-titlebar button').first().click();
   await page.evaluate(() => { location.hash = 'level=stellar&lens=on&dim=4'; });
@@ -219,12 +219,20 @@ try {
   await page.waitForFunction(() => /whole-brain-cemi/.test(location.hash), null, { timeout: 90000 }).catch(() => {});
   await page.waitForTimeout(500);
   const d1 = await page.evaluate(() => ({ hash: location.hash, morph: document.querySelector('[data-panel-id="morphism"]').classList.contains('wm-minimized'), desks: window.somaPager.desks }));
-  ok(/whole-brain-cemi/.test(d1.hash) && !d1.morph && /stellar/.test(d1.desks[1].hash), `Ctrl+Alt+1: back on HERE, its own view and panels; TAB 1 kept its own (the stars, the morphism minimised)`);
-  await page.locator('.wm-pager__desk[data-desk="1"]').click();
+  ok(/whole-brain-cemi/.test(d1.hash) && !d1.morph && /stellar/.test(d1.desks[2].hash), `Ctrl+Alt+1: back on HERE, its own view and panels; TAB 1 kept its own (the stars, the morphism minimised)`);
+  await page.locator('.wm-pager__desk[data-desk="2"]').click();
   await page.waitForFunction(() => /stellar/.test(location.hash), null, { timeout: 90000 }).catch(() => {});
   await page.waitForTimeout(500);
   ok(await page.evaluate(() => /stellar/.test(location.hash) && document.querySelector('[data-panel-id="morphism"]').classList.contains('wm-minimized')), 'a click on TAB 1: as it was left');
+  // the USC desk: its own windows tiled, the Soma Machine's panels shut there, back on HERE as they were
+  await page.keyboard.press('Control+Alt+2');
+  await page.waitForFunction(() => document.body.classList.contains('desk-usc'), null, { timeout: 30000 }).catch(() => {});
+  await page.waitForTimeout(1500);
+  const usc = await page.evaluate(() => ({ wins: [...document.querySelectorAll('.usc-window')].filter(e => !e.hidden).length, here: [...document.querySelectorAll('.wm-panel:not(.usc-window)')].filter(e => !e.hidden && !e.classList.contains('wm-minimized') && e.getBoundingClientRect().width).length }));
+  ok(usc.wins === 4 && usc.here === 0, `the USC desk: its four windows (the board, the claims, the graph, the mind models), the Soma Machine's shut (${usc.wins}, ${usc.here})`);
   await page.keyboard.press('Control+Alt+1');
+  await page.waitForTimeout(1500);
+  ok(await page.evaluate(() => !document.body.classList.contains('desk-usc') && [...document.querySelectorAll('.usc-window')].every(e => e.hidden)), 'back on HERE: USC\'s windows shut');
   ok(errors.length === 0, `no page errors${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`);
 } catch (e) {
   ok(false, `the check ran to the end (${e.message.split('\n')[0]})`);
