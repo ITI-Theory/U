@@ -269,6 +269,26 @@ morphWires.frustumCulled = false;
 morphWires.visible = false;
 ship.add(morphWires);
 let formFrom = null, formTo = null;
+// SILVER for a form (the author, 2 Dec: "silver worked on the ship, but not since e.g. silver in vertebrate"): a form is
+// lines, not a closed hull, so its silver is the lines as polished rods, a chrome wire sculpture, the field lines
+// faint over it as over the ship's hull; built when a morph lands, kept until the next
+const silverForm = new THREE.Group();
+silverForm.visible = false;
+ship.add(silverForm);
+let silverFormOf = '';
+function buildSilverForm(id, pts) {
+  for (const m of [...silverForm.children]) { silverForm.remove(m); m.geometry.dispose(); }
+  silverFormOf = id;
+  if (!pts) return;
+  for (let l = 0; l < ML; l++) {
+    const line = [];
+    for (let i = 0; i < MP; i++) { const b = (l * MP + i) * 3; line.push(new THREE.Vector3(pts[b], pts[b + 1], pts[b + 2])); }
+    // a line folded back on itself (a point repeated) has no tangent: skip the repeats
+    const clean = line.filter((v, i) => i === 0 || v.distanceToSquared(line[i - 1]) > 1e-8);
+    if (clean.length < 2) continue;
+    silverForm.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(clean), Math.max(8, clean.length * 2), 0.022, 8, false), silverMat));
+  }
+}
 const shipPoints = () => resample(hullLines(state.density, 0).map(l => l.pts));
 const formPoints = id => (id === 'ship' ? shipPoints() : resample(formLines(id)));
 function setMorph(k) {
@@ -285,8 +305,11 @@ function showForm() {
   if (wires) wires.visible = isShip;
   morphWires.visible = !isShip;
   solid.visible = state.skin === 'silver' && isShip;
-  // a form that is not the ship has no silver hull: under SILVER its lines are drawn as WIRE
-  lineMaterial.uniforms.uSkin.value = state.skin === 'silver' && !isShip ? 0 : { wire: 0, field: 1, silver: 2 }[state.skin];
+  // a form that is not the ship: under SILVER its lines as polished rods once the morph has landed (while it morphs, wire)
+  const landed = !isShip && state.morph >= 1;
+  if (state.skin === 'silver' && landed && silverFormOf !== state.form) buildSilverForm(state.form, formTo ?? formPoints(state.form));
+  silverForm.visible = state.skin === 'silver' && landed;
+  lineMaterial.uniforms.uSkin.value = state.skin === 'silver' && !isShip && !landed ? 0 : { wire: 0, field: 1, silver: 2 }[state.skin];
   const f = FORMS[state.form];
   $('sh-form-note').textContent = `${f.name}: ${f.what}.${state.form === 'ship' ? '' : ' The body is the level\'s own (sourced); the vessel becoming it is the programme\'s picture (interpretive).'}`;
   if ($('sh-become').value !== state.form) $('sh-become').value = state.form;
@@ -612,6 +635,6 @@ if (params.get('view') === 'cockpit') {
     showCockpit();
   });
 }
-window.ship = { get state() { return { ...state }; }, get form() { return { id: state.form, morph: state.morph, name: FORMS[state.form].name, morphVisible: morphWires.visible }; }, get cockpit() { return { level: cockpit.floors[cockpit.level]?.id, era: cockpit.eras[cockpit.era]?.id ?? null, floors: cockpit.floors.length, canopy: $('sh-canopy').src ? canopyHash() : null }; },
+window.ship = { get state() { return { ...state }; }, get form() { return { id: state.form, morph: state.morph, name: FORMS[state.form].name, morphVisible: morphWires.visible, silverRods: silverForm.visible ? silverForm.children.length : 0 }; }, get cockpit() { return { level: cockpit.floors[cockpit.level]?.id, era: cockpit.eras[cockpit.era]?.id ?? null, floors: cockpit.floors.length, canopy: $('sh-canopy').src ? canopyHash() : null }; },
   get radar() { const c = $('sh-radar'), r = c.getBoundingClientRect(), k = r.width / c.width; return radar.contacts.map(s => ({ id: s.id, buoy: s.buoy, x: r.left + s.px * k, y: r.top + s.py * k })); },
   poke, enter, leave, set skin(s) { state.skin = s; rebuild(); }, set density(d) { state.density = d; rebuild(); }, set sketch(k) { state.sketch = k; rebuild(); } };

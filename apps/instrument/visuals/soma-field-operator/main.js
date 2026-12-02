@@ -3353,6 +3353,7 @@ televator.update();
   bar.innerHTML = `<span class="levels-bar__title">SOMA MACHINE</span><span class="levels-bar__crumb"></span>
     <nav class="levels-bar__places" aria-label="The map: its four sections">${APP_MAP.map(s => `<span class="levels-bar__section" data-section="${s.id}"><button type="button" class="levels-bar__open" aria-expanded="false">${s.short} ▾</button>${sectionMenu(s)}</span>`).join('')}</nav>
     <span class="levels-bar__dims">${[4, 8, 11].map(d => `<button type="button" data-dim="${d}">${d}D</button>`).join('')}</span>
+    <span class="levels-bar__dims" title="The view: 3D or flat 2D (the author, 2 Dec: \"seem to have lost the 2d/3d switch\")">${['3d', '2d'].map(v => `<button type="button" data-view="${v}">${v.toUpperCase()}</button>`).join('')}</span>
     <button type="button" class="levels-bar__settings">SETTINGS ▾</button>`;
   document.body.append(bar);
   const controls = document.querySelector('.field-readout');
@@ -3364,6 +3365,7 @@ televator.update();
     const label = levelsById.get(state.levelId)?.label ?? state.levelId;
     bar.querySelector('.levels-bar__crumb').textContent = `${k >= 0 ? `FLOOR ${k + 1}: ` : ''}${String(label).toUpperCase()}`;
     for (const b of bar.querySelectorAll('[data-dim]')) b.classList.toggle('active', Number(b.dataset.dim) === state.level);
+    for (const b of bar.querySelectorAll('[data-view]')) b.classList.toggle('active', b.dataset.view === state.viewMode);
     settings.classList.toggle('active', Boolean(controls && !controls.hidden));
   };
   const openMenu = sec => {
@@ -3384,6 +3386,7 @@ televator.update();
     if (b.dataset.room) { const [stop, pl] = b.dataset.room.split(':'); televatorGo({ voyage: stop, [pl]: 1 }); }
     else if (b.dataset.place) { explorer.enterAtrium(b.dataset.place); openExplorerAt(b.dataset.place); }
     else if (b.dataset.dim) document.querySelector(`.hierarchy-button[data-level="${b.dataset.dim}"]`)?.click();
+    else if (b.dataset.view) document.querySelector(`#view-${b.dataset.view}`)?.click();
     else if (b === settings && controls) controls.hidden = !controls.hidden;
     sync();
   });
