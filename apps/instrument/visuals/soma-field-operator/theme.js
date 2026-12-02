@@ -49,12 +49,12 @@ html[data-look="cyan"] { --ui-bg: #05070e; --ui-surface: rgba(7,10,22,.9); --ui-
 html[data-look="violet"] { --ui-bg: #0a0512; --ui-surface: linear-gradient(160deg, rgba(40,12,72,.92), rgba(14,5,28,.92)); --ui-text: #ece6f7; --ui-dim: rgba(236,230,247,.62);
   --ui-btn: linear-gradient(180deg, #f6f7fa 0%, #d3d7de 42%, #a3aab5 52%, #e2e5ea 100%); --ui-btn-text: #1b1026;
   --ui-line: rgba(196,202,212,.7); --ui-radius: 2px; --ui-base-accent: #b46bff; }
-/* NEON, silver and purple neon (the author's "cyber silver and purple neon ... wireframe" pictures, 2 Dec): silver lines and
-   text lit purple, HUD corner brackets, the switch that is on in its section's colour, the pressed one purple into cyan;
-   only by the address (?look=neon) until chosen */
-html[data-look="neon"] { --ui-bg: #07020f; --ui-text: #eef0f6; --ui-dim: rgba(238,240,246,.6); --ui-silver: #cfd4de;
-  --ui-btn: linear-gradient(180deg, rgba(40,14,70,.55), rgba(12,4,26,.7)); --ui-btn-text: var(--ui-silver); --ui-line: rgba(207,212,222,.7);
-  --ui-radius: 1px; --ui-base-accent: #b54dff;
+/* NEON, the cyberpunk terminal (the author, 2 Dec 04:5x: "there we go", easy-peasy.ai's "cyberpunk-themed command line
+   interface"): phosphor cyan-green text on deep navy glass, purple neon edges with a thin cyan line inside, faint CRT
+   scanlines, keys that light up; HUD corner brackets; MACHINE purple, never gold. By the address only (?look=neon) */
+html[data-look="neon"] { --ui-bg: #060414; --ui-text: #a8f5e6; --ui-dim: rgba(168,245,230,.6); --ui-silver: #cfd4de;
+  --ui-btn: linear-gradient(180deg, rgba(20,18,52,.85), rgba(8,6,24,.9)); --ui-btn-text: #7ff3ff; --ui-line: rgba(94,231,255,.55);
+  --ui-radius: 2px; --ui-base-accent: #b54dff;
   --ui-brackets: linear-gradient(var(--ui-accent), var(--ui-accent)) top left / 14px 2px no-repeat,
     linear-gradient(var(--ui-accent), var(--ui-accent)) top left / 2px 14px no-repeat,
     linear-gradient(var(--ui-accent), var(--ui-accent)) top right / 14px 2px no-repeat,
@@ -63,7 +63,8 @@ html[data-look="neon"] { --ui-bg: #07020f; --ui-text: #eef0f6; --ui-dim: rgba(23
     linear-gradient(var(--ui-accent), var(--ui-accent)) bottom left / 2px 14px no-repeat,
     linear-gradient(var(--ui-accent), var(--ui-accent)) bottom right / 14px 2px no-repeat,
     linear-gradient(var(--ui-accent), var(--ui-accent)) bottom right / 2px 14px no-repeat;
-  --ui-surface: var(--ui-brackets), linear-gradient(165deg, rgba(36,10,64,.78), rgba(8,3,20,.86)); }
+  --ui-scan: repeating-linear-gradient(0deg, rgba(127,243,255,.035) 0 1px, transparent 1px 3px);
+  --ui-surface: var(--ui-brackets), var(--ui-scan), linear-gradient(170deg, rgba(16,12,48,.86), rgba(6,4,20,.9)); }
 html[data-look]:not([data-look="native"]) { --ui-accent: var(--ui-base-accent); }
 html[data-look]:not([data-look="native"])[data-sections="1"][data-section="body"] { --ui-accent: #5ee7ff; }
 html[data-look]:not([data-look="native"])[data-sections="1"][data-section="mind"] { --ui-accent: #b46bff; }
@@ -95,20 +96,22 @@ html[data-look="violet"] body :is(.wm-panel, .pagenav, .levels-bar, .sh-panel, .
 html[data-look]:not([data-look="native"]) body :is(.pagenav a, .pagenav button, .explorer__page-row a) { color: var(--ui-accent) !important; }
 html[data-look]:not([data-look="native"]) body .pagenav button { background: none !important; border: 0 !important; box-shadow: none !important; }
 html[data-look]:not([data-look="native"]) body :is(h1, h2, h3, .levels-bar__title, #tr-title, .pagenav b) { color: var(--ui-accent) !important; }
-html[data-look="neon"] body button:not(.ui-own) { text-shadow: 0 0 5px rgba(181,77,255,.7);
-  box-shadow: 0 0 6px rgba(181,77,255,.45), inset 0 0 6px rgba(181,77,255,.18) !important; }
+html[data-look="neon"] body button:not(.ui-own) { text-shadow: 0 0 5px rgba(127,243,255,.6);
+  box-shadow: inset 0 0 6px rgba(94,231,255,.12) !important; }
 html[data-look="neon"][data-offstyle="1"] body button:not(.off):not(.ui-own) { color: var(--ui-accent) !important;
   border-color: var(--ui-accent) !important; text-shadow: 0 0 6px var(--ui-accent);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--ui-accent) 60%, transparent), inset 0 0 8px color-mix(in srgb, var(--ui-accent) 25%, transparent) !important; }
-html[data-look="neon"]:is([data-offstyle="0"], [data-offstyle="1"]) body button:is(.active, .is-on, [aria-pressed="true"]):not(.off):not(.ui-own) { color: #07020f !important; text-shadow: none;
-  background: linear-gradient(90deg, var(--ui-base-accent), #5ee7ff) !important; border-color: var(--ui-silver) !important;
-  box-shadow: 0 0 14px rgba(181,77,255,.8), 0 0 4px #fff inset !important; }
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ui-accent) 55%, transparent), inset 0 0 8px color-mix(in srgb, var(--ui-accent) 25%, transparent) !important; }
+html[data-look="neon"]:is([data-offstyle="0"], [data-offstyle="1"]) body button:is(.active, .is-on, [aria-pressed="true"]):not(.off):not(.ui-own) {
+  color: #04121a !important; text-shadow: none; background: linear-gradient(180deg, #b8fbff, #5ee7ff 55%, #39d6c8) !important;
+  border-color: #dffcff !important; box-shadow: 0 0 12px rgba(94,231,255,.85), 0 0 2px #fff inset !important; }
 html[data-look="neon"] body button.off:not(.ui-own) { opacity: .5; filter: none; box-shadow: none !important; text-shadow: none; }
 html[data-look="neon"] body :is(.wm-panel, .pagenav, .levels-bar, .sh-panel, .televator, .explorer__info, #tr-relief, .explorer__places,
   .tour-card, .question-card, .board__card, .card) {
-  backdrop-filter: blur(6px) saturate(1.3); border-color: rgba(207,212,222,.55) !important;
-  box-shadow: 0 0 0 1px rgba(181,77,255,.35), 0 0 18px rgba(181,77,255,.45), inset 0 0 24px rgba(181,77,255,.14) !important; }
-html[data-look="neon"] body :is(h1, h2, h3, .levels-bar__title, #tr-title, .pagenav b) { color: #f4f5fa !important;
+  backdrop-filter: blur(5px) saturate(1.2); border-color: #b54dff !important; color: var(--ui-text) !important;
+  text-shadow: 0 0 4px rgba(127,243,255,.25);
+  box-shadow: inset 0 0 0 1px rgba(94,231,255,.32), 0 0 14px rgba(181,77,255,.6), 0 0 34px rgba(181,77,255,.22),
+    inset 0 0 26px rgba(181,77,255,.12) !important; }
+html[data-look="neon"] body :is(h1, h2, h3, .levels-bar__title, #tr-title, .pagenav b) { color: #f2e6ff !important;
   text-shadow: 0 0 6px var(--ui-accent), 0 0 18px color-mix(in srgb, var(--ui-accent) 70%, transparent); }
 `;
 

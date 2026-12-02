@@ -11043,8 +11043,9 @@ Decided (the author's form, 1 Dec 20:4x):
       and inert. Then "the yellow, nooo ... everywhere": a reload without a place open took MACHINE's gold accent; the
       level view now keeps the look's own violet (theme.js).
 - [ ] NEON, a third look (the author, 2 Dec 04:5x, Google images "cyber purple neon", then "better: cyber silver and purple
-      neon linux theme wireframe"): silver lines and text lit purple, HUD corner brackets on the panels, the switch that
-      is on in its section's colour, the pressed one purple into cyan; MACHINE purple, never gold. By the address only,
+      neon linux theme wireframe", then "there we go": easy-peasy.ai's cyberpunk command line): the terminal on its
+      console, deep navy glass with faint CRT scanlines, purple neon edges with a thin cyan line inside, HUD corner
+      brackets, cyan key text, the pressed key lit cyan; MACHINE purple, never gold. By the address only,
       `?look=neon` on any page (theme.js); the sheets bld/looks/NEON-*.png. UAT: keep it, make it a SETTINGS choice, or
       fold its parts into VIOLET.
 - [ ] A REACHABILITY CHECK (Sherlock, from the Engine Room's loss): every page (*.html), every screen role (screens.js
