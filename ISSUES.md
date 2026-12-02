@@ -11052,6 +11052,11 @@ Decided (the author's form, 1 Dec 20:4x):
       gone from the main app: any button marked .off made every other button on the page lit, so the app came out cyan
       or gold all over. Now only a group that marks its off buttons lights the others (theme.js); the rest are silver.
       Sheets bld/looks/SILVER-app.png, SILVER-vessel.png. NEON stays by the address only.
+- [x] KEEP (the author, 2 Dec 05:1x: "let's try the gold accent a little in the main screen ... just to soften it ... we
+      should have the same everywhere", then "yes that's it ... keep that"): VIOLET with one accent everywhere, a soft
+      gold (#e2c27e) on the switch that is on, the titles and the sliders only; the buttons polished silver; the panel
+      frames violet. Accent per section now off by default (an older saved choice is not kept; the switch still turns it
+      on). theme.js; sheets bld/looks/GOLD-app.png, GOLD-vessel.png, GOLD-terrain.png.
 - [ ] A REACHABILITY CHECK (Sherlock, from the Engine Room's loss): every page (*.html), every screen role (screens.js
       ROLES) and every room on THE MAP (pages.js), and every closed box naming a page or a role reachable from it.
 - [ ] THE STAR GATE and SCREEN FILTERS (the author, 2 Dec 02:3x: "just refound the fractal ... nice to get more of

@@ -5,6 +5,7 @@
 //             "working everywhere"), cyan (the main app's look everywhere; only by the address, for comparing), neon
 //             (silver and purple neon, HUD brackets, from the author's "cyber silver and purple neon" pictures; by the address only)
 //   sections  each section its accent (BODY cyan, MIND violet, WORLDS green, MACHINE gold) or one accent everywhere
+//             (the default since 2 Dec 05:1x: VIOLET's soft gold, on the switch that is on and the titles only)
 // Two switches (the author, 1 Dec: "a simple setting, NATIVE on/off ... off is violet and silver, accent per section
 // (but that is also another simple switch)"): NATIVE and ACCENT PER SECTION, in SETTINGS › RICE and in every page's
 // PAGES ▾. The default: NATIVE off, accents per section on (the author's own pick, ISS-150).
@@ -21,11 +22,12 @@ export function readLook() {
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { /* private mode */ }
   const q = new URLSearchParams(location.search);
   const look = LOOKS.includes(q.get('look')) ? q.get('look') : LOOKS.includes(saved.look) ? saved.look : 'violet';
-  const sections = q.has('sections') ? q.get('sections') !== '0' : saved.sections !== false;
+  // v2 (the author, 2 Dec 05:1x: "the gold accent ... just to soften it ... same everywhere"): one accent by default
+  const sections = q.has('sections') ? q.get('sections') !== '0' : saved.v === 2 && saved.sections === true;
   return { look, sections };
 }
 export function saveLook(next) {
-  const cur = { ...readLook(), ...next };
+  const cur = { ...readLook(), ...next, v: 2 };
   try { localStorage.setItem(KEY, JSON.stringify(cur)); } catch { /* private mode */ }
   apply();
   dispatchEvent(new CustomEvent('soma-look', { detail: cur }));
@@ -48,7 +50,7 @@ html[data-look="cyan"] { --ui-bg: #05070e; --ui-surface: rgba(7,10,22,.9); --ui-
   --ui-btn: rgba(10,14,28,.85); --ui-btn-text: #e8eefc; --ui-line: rgba(94,231,255,.5); --ui-radius: 0px; --ui-base-accent: #5ee7ff; }
 html[data-look="violet"] { --ui-bg: #0a0512; --ui-surface: linear-gradient(160deg, rgba(40,12,72,.92), rgba(14,5,28,.92)); --ui-text: #ece6f7; --ui-dim: rgba(236,230,247,.62);
   --ui-btn: linear-gradient(180deg, #f6f7fa 0%, #d3d7de 42%, #a3aab5 52%, #e2e5ea 100%); --ui-btn-text: #1b1026;
-  --ui-line: rgba(196,202,212,.7); --ui-radius: 2px; --ui-base-accent: #b46bff; }
+  --ui-line: rgba(196,202,212,.7); --ui-radius: 2px; --ui-base-accent: #e2c27e; --ui-frame: #b46bff; }
 /* NEON, the cyberpunk terminal (the author, 2 Dec 04:5x: "there we go", easy-peasy.ai's "cyberpunk-themed command line
    interface"): phosphor cyan-green text on deep navy glass, purple neon edges with a thin cyan line inside, faint CRT
    scanlines, keys that light up; HUD corner brackets; MACHINE purple, never gold. By the address only (?look=neon) */
@@ -93,8 +95,14 @@ html[data-look]:not([data-look="native"]) body :is(.wm-panel, .pagenav, .pagenav
   .sh-instrument, #tr-relief, .televator, .tour-card, .question-card, .explorer__info, .board__card, .card) {
   background: var(--ui-surface) !important; border-color: color-mix(in srgb, var(--ui-accent) 45%, transparent) !important;
   color: var(--ui-text); }
+html[data-look="violet"] body :is(.wm-panel, .pagenav, .pagenav__menu, .explorer__places, .levels-bar, .sh-panel, .sh-instrument, #tr-relief,
+  .televator, .tour-card, .question-card, .explorer__info, .board__card, .card) {
+  border-color: color-mix(in srgb, var(--ui-frame) 50%, transparent) !important; }
 html[data-look="violet"] body :is(.wm-panel, .pagenav, .levels-bar, .sh-panel, .televator, .explorer__info, #tr-relief) {
-  box-shadow: 0 0 18px color-mix(in srgb, var(--ui-accent) 25%, transparent), inset 0 1px 0 rgba(255,255,255,.12) !important; }
+  box-shadow: 0 0 18px color-mix(in srgb, var(--ui-frame) 25%, transparent), inset 0 1px 0 rgba(255,255,255,.12) !important; }
+html[data-look="violet"] body button:is(.active, .is-on, [aria-pressed="true"]):not(.ui-own),
+html[data-look="violet"] body :is(button.off ~ button, button:has(~ button.off)):not(.off):not(.ui-own) {
+  box-shadow: 0 0 6px color-mix(in srgb, var(--ui-accent) 40%, transparent) !important; }
 html[data-look]:not([data-look="native"]) body :is(.pagenav a, .pagenav button, .explorer__page-row a) { color: var(--ui-accent) !important; }
 html[data-look]:not([data-look="native"]) body .pagenav button { background: none !important; border: 0 !important; box-shadow: none !important; }
 html[data-look]:not([data-look="native"]) body :is(h1, h2, h3, .levels-bar__title, #tr-title, .pagenav b) { color: var(--ui-accent) !important; }
