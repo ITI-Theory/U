@@ -11042,6 +11042,11 @@ Decided (the author's form, 1 Dec 20:4x):
       with the lens off a click on 8D or 11D turns the lens on and goes there; 11D at the quantum floors (σ < 7) greyed
       and inert. Then "the yellow, nooo ... everywhere": a reload without a place open took MACHINE's gold accent; the
       level view now keeps the look's own violet (theme.js).
+- [ ] NEON, a third look (the author, 2 Dec 04:5x, Google images "cyber purple neon", then "better: cyber silver and purple
+      neon linux theme wireframe"): silver lines and text lit purple, HUD corner brackets on the panels, the switch that
+      is on in its section's colour, the pressed one purple into cyan; MACHINE purple, never gold. By the address only,
+      `?look=neon` on any page (theme.js); the sheets bld/looks/NEON-*.png. UAT: keep it, make it a SETTINGS choice, or
+      fold its parts into VIOLET.
 - [ ] A REACHABILITY CHECK (Sherlock, from the Engine Room's loss): every page (*.html), every screen role (screens.js
       ROLES) and every room on THE MAP (pages.js), and every closed box naming a page or a role reachable from it.
 - [ ] THE STAR GATE and SCREEN FILTERS (the author, 2 Dec 02:3x: "just refound the fractal ... nice to get more of
