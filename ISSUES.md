@@ -11000,6 +11000,14 @@ Decided (the author's form, 1 Dec 20:4x):
       grouped (Pilot2ATC's menus, ISS-149): BODY ▾ MIND ▾ WORLDS ▾ MACHINE ▾, one row, each its places, rooms and pages.
       WHEREAMI folded by default under 1700 px. check:televator step 9.)
 - [x] KEEP: "luv the laser lines in the mind chamber" (1 Dec 22:1x): the chamber's beams stay as they are.
+- [x] KEEP: the overview (overview.html), 1 Dec 23:5x: "this looks ULTRA polished ... really good ... WOW".
+- [ ] THE PHONE AS A REMOTE (the author, 2 Dec 01:0x: "the [T]-Elevator is perfect size and function for a phone
+      remote ... e.g. tablet + phone setup ... deliberate?"). Not by design: it was sized as a panel; the fit is luck.
+      To do with the tablets: ?screen=remote, the [T]-Elevator alone, full width, on the phone, its moves sent over the
+      relay (screens.js, ?device=phone) to the screen it drives.
+- [ ] THE PAGER (pager.js, built 2 Dec 00:xx, not yet committed): four desks on THE BAR (HERE, TAB 1 to TAB 3), each its
+      own view and panels, drawn as small screens; Ctrl+Alt+1 to 4. Works by hand; check:televator step 12 fails:
+      coming back to HERE after the stars lands on Regional / Institutional, not Whole Brain (cause not yet found).
 - [x] First step, found in the same round: "PAGES ▾ › THE MACHINE › THE VESSEL ... i just cant find that at all". The
       main app had no way to the separate pages. (1 Dec 20:4x, Copilot: PLACES ▾ now has THE PAGES, read from one list
       (pages.js) shared with every page's strip; an open menu sits above the floating panels; check:televator step 9.
