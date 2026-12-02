@@ -464,7 +464,7 @@ export function createEngineRoom({ screens, setParam, readParams, styleKeys }) {
     ['reader', 'READER', [['cookie', 'COOKIE'], ['general', 'GENERAL'], ['specialist', 'SPECIALIST']]],
   ];
   room.innerHTML = `
-    <header><p class="engine-room__kicker">[T]-THEORY / SOMA MACHINE</p><h1>ENGINE ROOM</h1>
+    <header><p class="engine-room__kicker"><a href="./index.html" title="Back to the Soma Machine">◂ [T]-THEORY / SOMA MACHINE</a></p><h1>ENGINE ROOM</h1>
     <p class="engine-room__hint">Every setting in one place. Changes go to every open window.</p></header>
     <div class="engine-room__grid">
       ${choices.map(([key, title, options]) => `<fieldset data-key="${key}"><legend>${title}</legend>${options.map(([value, text]) => `<button type="button" data-value="${value}">${text}</button>`).join('')}</fieldset>`).join('')}

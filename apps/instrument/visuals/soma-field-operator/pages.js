@@ -33,13 +33,17 @@ export const MAP = [
     ],
     pages: [['terrain.html', 'GLARUS'], ['sky.html', 'THE SKY'], ['moon.html?world=t1', 'T-1 · MOON'],
       ['planet.html?world=t2', 'T-2 · PLANET'], ['planet.html?world=t3', 'T-3 · GIANT'], ['small.html?world=t4', 'T-4 · ASTEROID'],
-      ['small.html?world=t5', 'T-5 · COMET'], ['system.html', 'T-0 · SYSTEM'], ['deep.html', 'D · DEEP SKY']] },
+      ['small.html?world=t5', 'T-5 · COMET'], ['system.html', 'T-0 · SYSTEM'], ['deep.html', 'D · DEEP SKY'],
+      ['wormhole.html', 'THE WORMHOLE']] },
   { id: 'machine', name: 'THE MACHINE', short: 'MACHINE',
     stops: [
       { stop: 'score', title: 'SCORE', note: 'the score: telemetry over time' },
     ],
-    pages: [['ship.html', 'THE VESSEL', [['ship.html?view=cockpit', 'THE COCKPIT']]], ['sideways.html', 'SIDEWAYS'],
-      ['chart.html', 'THE CHART TABLE'], ['keys.html', 'THE KEYS']] },
+    // the Engine Room and its neighbours are screen roles of the main app (screens.js), not pages of their own
+    pages: [['index.html?screen=engine', 'THE ENGINE ROOM', [['index.html?screen=maintenance', 'THE MAINTENANCE DECK'],
+      ['index.html?screen=usc', 'USC: THE CLAIMS'], ['tiles.html', 'THE TILES']]],
+      ['ship.html', 'THE VESSEL', [['ship.html?view=cockpit', 'THE COCKPIT']]], ['sideways.html', 'SIDEWAYS'],
+      ['chart.html', 'THE CHART TABLE'], ['keys.html', 'THE KEYS'], ['overview.html', 'THE OVERVIEW']] },
 ];
 
 // the pages by section, for the strip: [section name, [[href, label], ...]], a room after its page
