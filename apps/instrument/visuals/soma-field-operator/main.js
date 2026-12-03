@@ -288,6 +288,10 @@ function openDefaultView() {
   if (!freshStart || location.hash.includes('voyage=')) return;
   const params = new URLSearchParams(location.hash.replace(/^#/, ''));
   for (const [key, value] of new URLSearchParams(profile().start)) params.set(key, value);
+  // SETTINGS › START AT (2 Dec, 11D by default) wins over the profile's dimension; 4D is plain physics, the lens off
+  let start = '11';
+  try { start = localStorage.getItem('soma-start-dim') || '11'; } catch { /* private mode */ }
+  if (['4', '8', '11'].includes(start)) { params.set('dim', start); params.set('lens', start === '4' ? 'off' : 'on'); }
   // the start-up address names the first floor (Quantum Foam); the human's floor replaces it
   params.delete('path');
   location.hash = params.toString();
@@ -1395,7 +1399,7 @@ const state = {
   levelId: levelByLegacySigma(0),
   scale: 0,
   visualScale: 0,
-  level: 4,  // the start is plain 4D physics, the theory one switch away (the author, 1 Dec)
+  level: 4,  // a fresh start takes SETTINGS › START AT instead (11D by default since 2 Dec; applyHashState)
   reader: loadReaderRegister(),
   // The eye and the HUD's instruments (eye.js, ISS-127): settings, saved, and in the hash when not the default.
   eye: loadChoice('usm-eye', EYE_CHOICES, 'human'),
@@ -1436,7 +1440,7 @@ const state = {
   currents: false, // CURRENTS: the floor's own flow over the view (currents.js, ISS-127)
   // Imaging styles (renderers read these); all off gives a plain line drawing.
   style: { fluorescence: true, falsecolour: true, glow: true, motion: true, rhyme: true },
-  tTheory: false,  // T-Theory's lens: off at the start (1 Dec); an address or a switch turns it on
+  tTheory: false,  // T-Theory's lens: an address, a switch or START AT (on unless 4D) sets it
   brecvema: false,
   selectedMechanism: 'B',
   selectedMechanisms: new Set(),
@@ -1894,6 +1898,17 @@ function applyHashState({ render = true } = {}) {
   if (HEART_CHOICES.some(choice => choice.id === hashState.heart)) state.heart = hashState.heart;
   if (hashState.hasDim && ['4', '8', '11'].includes(hashState.dim)) {
     state.level = Number(hashState.dim);
+  }
+  // an address without a lens or a dimension (a fresh start, a bare link): SETTINGS › START AT, 11D by default (the
+  // author, 2 Dec: "shouldn't they just follow what was set where they came from? otherwise this should be in settings,
+  // default 11"); inside the app the address always carries both, so a place keeps the dimension it was reached in
+  if (!hashState.hasLens && !hashState.hasDim) {
+    let start = '11';
+    try { start = localStorage.getItem('soma-start-dim') || '11'; } catch { /* private mode */ }
+    if (['4', '8', '11'].includes(start)) {
+      state.level = Number(start);
+      state.tTheory = start !== '4';
+    }
   }
   state.atlasCapture = hashState.atlas === '1';
   // atlas=1 also strips the explorer's controls and card: the printed Atlas carries the text
@@ -3347,6 +3362,11 @@ televator.update();
     if (box) {
       try { box.checked = localStorage.getItem('soma-explorer-max') === '1'; } catch { /* private mode */ }
       box.addEventListener('change', () => { try { localStorage.setItem('soma-explorer-max', box.checked ? '1' : '0'); } catch { /* private mode */ } explorer.setMax?.(box.checked); });
+    }
+    const startDim = document.getElementById('start-dim');
+    if (startDim) {
+      try { startDim.value = localStorage.getItem('soma-start-dim') || '11'; } catch { /* private mode */ }
+      startDim.addEventListener('change', () => { try { localStorage.setItem('soma-start-dim', startDim.value); } catch { /* private mode */ } });
     }
   }
   // the map's four sections (pages.js, ISS-150), the top bar grouped as Pilot2ATC groups its menus: one row, a section a

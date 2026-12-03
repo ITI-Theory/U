@@ -11178,6 +11178,8 @@ own checks. Leads, not verdicts: bld/app-audit/buttons.md.
 - [ ] The score's caption line ("The boat leaves the last town ...") is drawn over the knob readout under it in a TILE.
 - [ ] The neon cave (the author's first reference) is one press away in the score's SETTINGS (SETTING: CAVE); a way in
       of its own (a GO, or a room: ISS-153's nightclub)?
-- [ ] DEV decisions for the author: (1) the [T]-Elevator stays over a place in MAX, by design (style.css: "stays at
-      hand"); move it aside in MAX? (2) the theory lens starts off (1 Dec), so every place opens grey at 4D, while the
-      pictures the author holds up are all 11D: start at 11D, or keep 4D first? (3) the card folded in TILE by default.
+- [x] DEV decisions (the author, 2 Dec): (1) the [T]-Elevator stays over a place in MAX: keep. (3) the card folded in
+      TILE: keep. (2) how places open: "shouldn't they just follow what was set where they came from? otherwise this
+      should be in settings, default 11". Inside the app the address carries the lens and the dimension, so a place
+      keeps the one it was reached in; a fresh start or a bare link takes SETTINGS › RICE › START AT (4D, 8D, 11D; 11D by
+      default, 4D the lens off), over users.yaml's start (main.js applyHashState and openDefaultView).
