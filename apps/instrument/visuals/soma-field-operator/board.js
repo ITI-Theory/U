@@ -99,10 +99,12 @@ async function thoughtDetail(t) {
     ${t.ref ? `<p class="note">${esc(t.ref)}</p>` : ''}<p class="links">${links}</p>
     <p><b>What was said</b> <small>(${esc(t.chat)}, prompts ${t.prompts.join(', ')})</small></p><div id="bd-said">reading the chat ...</div>`;
   try {
-    const r = await getJSON(`/board/said?stamp=${encodeURIComponent(t.stamp)}&id=${encodeURIComponent(t.id)}`);
+    // the same route as the graph's thought card (ISS-149, thought-card.js): the prompts with their place in the chat file
+    const r = await getJSON(`/chats/thread?chat=${encodeURIComponent(t.stamp)}&thread=${encodeURIComponent(t.id)}`);
     if (picked !== t.key) return;
-    $('bd-said').innerHTML = r.ok ? r.prompts.map(p => `<blockquote><small>${esc(p.time)} · #${p.index}</small><br>${esc(p.text)}</blockquote>`).join('') || '<p>none</p>'
+    $('bd-said').innerHTML = !r.error ? `<p class="note">${esc(r.file)}</p>` + (r.prompts.map(p => `<blockquote><small>${esc(p.time)} · #${p.index} · <span class="loc" title="click to copy">${esc(r.file)}:${p.line}</span></small><br>${esc(p.text)}</blockquote>`).join('') || '<p>none</p>')
       : `<p>${esc(r.error)}</p>`;
+    for (const loc of $('bd-said').querySelectorAll('.loc')) loc.addEventListener('click', () => navigator.clipboard?.writeText(loc.textContent));
   } catch { $('bd-said').textContent = 'the bridge does not answer'; }
 }
 function issueDetail(c) {

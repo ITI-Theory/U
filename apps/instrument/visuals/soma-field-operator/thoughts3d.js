@@ -10,6 +10,7 @@
 // URL: ?find=limbic&layer=theory
 
 import * as THREE from 'three';
+import { thoughtCardHtml, wireThoughtCard, injectThoughtCardStyles } from './thought-card.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { loadAnatomy, worldVertices, ANATOMY_CREDIT } from './anatomy3d.js';
 import { PLACES } from './voyage-body.js';
@@ -271,8 +272,10 @@ async function main() {
     const fly = info.place ? ` · <a href="./voyage.html?from=heart&to=${encodeURIComponent(info.place)}">FLY THERE ▸</a>` : '';
     if (p.layer === 'thoughts') {
       const t = p.thread;
-      $('b3-node').innerHTML = `<h2>${esc(t.label)}</h2><p><span class="b3-tag" style="background:${colour(p.concept)}">${FATE[t.fate] ?? t.fate}</span> a thought · ${esc(p.concept)}</p>`
-        + `<p>${esc(t.title ?? '')}</p><p>${text}</p><p><a href="./graph.html?chat=${t.chat}">THE CHAT ▸</a>${fly}</p>`;
+      // the one thought card (ISS-149, thought-card.js): what was said and where in the chat, beside where it sits here
+      injectThoughtCardStyles();
+      $('b3-node').innerHTML = thoughtCardHtml(t, { where: p.concept }) + `<p>${text}</p><p><a href="./graph.html?chat=${t.chat}">THE CHAT IN THE GRAPH ▸</a>${fly}</p>`;
+      wireThoughtCard($('b3-node'));
       window.thoughts3d.selected = t.id;
     } else {
       const c = p.claim;
@@ -280,7 +283,8 @@ async function main() {
         : p.how === 'mechanism' ? `here because the claim names a BRECVEMA mechanism; its brain regions (Juslin 2013): ${esc(p.why)}`
           : `here by its paper or book (${esc(c.module.replace('TTheory.', ''))}), a guess by subject`;
       $('b3-node').innerHTML = `<h2>${esc(c.id)}</h2><p><span class="b3-tag" style="background:${EVIDENCE[p.evidence]}">${esc(c.state)}</span> a claim · ${esc(c.module.replace('TTheory.', ''))}</p>`
-        + `<p>${esc(c.text)}</p><p>${text}</p><p><i>${why}</i></p><p>${fly.replace(' · ', '')}</p>`;
+        + `<p>${esc(c.text)}</p><p>${text}</p><p><i>${why}</i></p><p>${fly.replace(' · ', '')}</p>`
+        + `<p><a href="./index.html?screen=usc&claim=${encodeURIComponent(c.id)}">ITS PAPER, ITS ISSUES, ITS CHATS (THE USC SCREEN) ▸</a></p>`;
       window.thoughts3d.selected = c.id;
     }
   };

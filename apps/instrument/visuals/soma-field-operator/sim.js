@@ -191,7 +191,9 @@ async function build(id) {
   scene.add(world);
   // the HUD: what the recipe is, what Lean says it opens, and what is drawn or not yet
   $('sim-name').textContent = recipe.id.replace('-', ' ').toUpperCase();
-  $('sim-sub').textContent = `${parts.join(' + ')}${recipe.built ? ` · built as a scene of its own: ${recipe.built}` : ''}`;
+  // a recipe the machine already builds (ISS-155: "the built recipes' actors ... link, or share"): its scene, one press away
+  const sceneUrl = id => (/\.html/.test(id) ? `./${id}` : `./index.html#voyage=${id.split('/')[0]}${id.includes('/') ? `&${id.split('/')[1]}=1` : ''}${recipe.id === 'river' ? '&kc=river' : ''}`);
+  $('sim-sub').innerHTML = `${parts.join(' + ')}${recipe.built ? ` · built as a scene of its own: <a class="sim-built" href="${sceneUrl(recipe.built)}">${recipe.built} ▸</a>` : ''}`;
   $('sim-hud').textContent = [`OPENS ${recipe.opens} OPENCYC CLASSES`, recipe.reaches.length ? `REACHES ${recipe.reaches.join(', ')}` : '',
     `DRAWN ${drawn.join(', ') || 'none'}`, undrawn.length ? `NOT DRAWN YET ${undrawn.join(', ')}` : '', unknownParts.length ? `NO RENDERER ${unknownParts.join(', ')}` : ''].filter(Boolean).join('\n');
   document.body.dataset.recipe = recipe.id;

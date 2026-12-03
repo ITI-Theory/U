@@ -10946,8 +10946,12 @@ back and the panels over the split view (fixed, ISS-138). Each finding below, in
       the chat file (`Me/chats/Inbox/<chat>.md:76`, a click copies it), read by the bridge (`/chats/thread`, from the
       chat's affidavit and sherlock/chats.py's parser) from the private repository: on this machine only, a personal
       thread never. bld/app-audit/graph-drill.png.
-- [ ] The same card in the brain's own place (the mind chamber's thoughts) and the board (the USC screen has it, 3 Dec);
+- [x] The same card in the brain's own place (the mind chamber's thoughts) and the board (the USC screen has it, 3 Dec);
       and the claim's card beside it (a claim to its paper, its chats, its issue: the USC screen's box above, done).
+      (3 Dec, Copilot) THE THOUGHTS IN THE BRAIN (thoughts.html): a thread's light opens the one card (WHAT WAS SAID,
+      where in the chat), a claim's light links to its paper, issues and chats on the USC screen. THE BOARD's thought
+      already had its card; its prompts now come by the same route, each with its place in the chat file. (The mind
+      chamber's own thoughts are the model's, not the chats': they have no chat to show.)
 - [x] (THE CHART TABLE) "if not uploaded, we have it local ... so we can also see other pdfs, such as the openstax
       relevant books": the shelf served from the local build through the bridge, and the floor's other reading
       (OpenStax, CC BY) on the card. (3 Dec, Copilot) Every paper and book on the card now has READ IT HERE ▸, its
@@ -11356,7 +11360,10 @@ cosmic web, galaxy clusters, swarms, the universe as a class).
       1.3 along the tunnel, turned round it by the golden angle, at three quarters of its radius so the flight line
       stays clear; gold glass with the neon's hue, turning, swelling and brightening on THE BEAT.
       bld/app-audit/cave-crystals.png.
-- [ ] The built recipes' actors (the bloodstream's classes are drawn by voyage.html, not here: link, or share the actors).
+- [x] The built recipes' actors (the bloodstream's classes are drawn by voyage.html, not here: link, or share the actors).
+      (3 Dec, Copilot) Linked: a built recipe's line in THE SIMULATOR opens its scene (the bloodstream the voyage, the
+      ventricles the cathedral, the mountains Glarus, the river the score's river, the planet T-2). Sharing the actors
+      themselves (one module for the voyage and the simulator): not done.
 - [x] THE AREAS in Lean (sherlock/AnyMap/Areas.lean; 3 Dec): the fifteen books and LIFE, each its OpenCyc roots, its
       open authority (licence as on the local copy; the ones not on this machine say "read the licence of the copy
       fetched"), and for two the grain: OpenStax Biology 2e's 47 chapters and Earle's Physical Geology's 22 (titles from
