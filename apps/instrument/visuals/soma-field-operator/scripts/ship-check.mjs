@@ -156,12 +156,51 @@ await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null,
 ok((await page.evaluate(() => window.ship.cockpit.level)) === 'whole-brain-cemi' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.plan.next?.floor)) === 'cellular-synaptic',
   'BIOLOGY by default: at the brain, the neuron NEXT');
 await page.click('.cp3-taskbar [data-run="start"]');
-await page.waitForTimeout(500);
-await page.waitForTimeout(400);
+await page.waitForTimeout(2400);   // the jump between floors: the outside swaps halfway through its 1.8 s
 ok((await page.evaluate(() => window.ship.cockpit.level)) === 'cellular-synaptic' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.outside)) === 'cell', '▶: the leg flown to the neuron, and outside the canopy the cell (filaments.js)');
 await page.click('.cp3-taskbar [data-run="stop"]');
 await page.waitForTimeout(300);
 ok((await page.evaluate(() => window.ship.cockpit.level)) === 'whole-brain-cemi' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.plan.next?.floor)) === 'cellular-synaptic', '■: back at the brain, the route as it was');
+// THE VIEW and THE HUD (the taskbar): COCKPIT by default, the HUD on; FOLLOW shows the vessel, FRONT drops the cockpit; both kept
+const cv = () => page.evaluate(() => ({ ...window.ship.cockpit.cockpit3d, hudShown: document.querySelector('.cp3-hud').checkVisibility() }));
+let v3 = await cv();
+ok(v3.view === 'cockpit' && v3.hud && v3.hudShown, 'the cockpit view and the HUD on by default');
+await page.click('.cp3-taskbar [data-view="follow"]');
+v3 = await cv(); ok(v3.view === 'follow' && v3.vessel, 'FOLLOW: outside, behind the vessel');
+await page.click('.cp3-taskbar [data-view="front"]');
+await page.click('.cp3-taskbar [data-bar="hud"]');
+v3 = await cv(); ok(v3.view === 'front' && !v3.hud && !v3.hudShown, 'FRONT, the HUD off');
+await page.reload();
+await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null, { timeout: 90000 }).catch(() => {});
+v3 = await cv(); ok(v3.view === 'front' && !v3.hud, 'the view and the HUD kept over a reload');
+await page.keyboard.press('h'); await page.keyboard.press('v');
+v3 = await cv(); ok(v3.view === 'cockpit' && v3.hud && v3.hudShown, 'H the HUD back, V round to the cockpit');
+// THE JUMP: ZOOM by default (the outside swapped halfway); SHIELD closes the field over the glass, then opens it; ⛨ by hand
+ok(v3.jump.style === 'zoom', 'the jump: ZOOM by default');
+await page.click('.cp3-taskbar [data-jump="shield"]');
+const lv0 = await page.evaluate(() => window.ship.cockpit.level);
+await page.keyboard.press('ArrowUp');
+await page.waitForFunction(() => window.ship.cockpit.cockpit3d.jump.shield > 0.6, null, { timeout: 8000 }).catch(() => {});
+v3 = await cv(); ok(v3.jump.style === 'shield' && v3.jump.busy && v3.jump.shield > 0.6, `SHIELD: the force field closed mid-jump (${v3.jump.shield})`);
+await page.waitForFunction(() => !window.ship.cockpit.cockpit3d.jump.busy && window.ship.cockpit.cockpit3d.jump.shield < 0.1, null, { timeout: 8000 }).catch(() => {});
+v3 = await cv(); ok(!v3.jump.busy && v3.jump.shield < 0.1 && (await page.evaluate(() => window.ship.cockpit.level)) !== lv0, 'SHIELD: open again, a floor up');
+await page.click('.cp3-taskbar [data-bar="field"]');
+await page.waitForFunction(() => window.ship.cockpit.cockpit3d.jump.shield > 0.8, null, { timeout: 8000 }).catch(() => {});
+v3 = await cv(); ok(v3.jump.byHand && v3.jump.shield > 0.8, '⛨: the field closed by hand');
+await page.click('.cp3-taskbar [data-bar="field"]'); await page.click('.cp3-taskbar [data-jump="zoom"]');
+// 3D: the app's stereo setting, side by side; the flat HUD hidden in it; off again
+await page.click('.cp3-taskbar [data-bar="stereo"]');
+v3 = await cv(); ok(v3.stereo === 'half' && !v3.hudShown && (await page.evaluate(() => localStorage.getItem('soma-stereo'))) === 'half', '3D: HALF (side by side), the HUD hidden, the app\'s setting');
+await page.click('.cp3-taskbar [data-bar="stereo"]'); await page.click('.cp3-taskbar [data-bar="stereo"]');
+v3 = await cv(); ok(v3.stereo === 'off' && v3.hudShown, '3D: FULL, then OFF, the HUD back');
+// THE MICRO ZOOM: the wheel on the view shrinks the vessel a little (the world grows), a line on THE FLOORS; a floor resets it
+await page.mouse.move(640, 300);
+for (let i = 0; i < 6; i++) await page.mouse.wheel(0, -80);
+await page.waitForTimeout(300);
+v3 = await cv(); ok(v3.micro > 0.3 && (await page.locator('.cp3-hud .cp3-micro').count()) === 1, `the micro zoom: the vessel a little smaller (${v3.micro.toFixed(2)}), its line on THE FLOORS`);
+await page.keyboard.press('ArrowDown');
+await page.waitForFunction(() => window.ship.cockpit.cockpit3d.micro === 0, null, { timeout: 8000 }).catch(() => {});
+v3 = await cv(); ok(v3.micro === 0, 'a floor down: the micro zoom reset');
 // the film's shrink (phase 4): from the dock to a floor, aboard at the end
 await page.goto(`${base}/ship.html?skin=field`);
 await page.waitForFunction(() => window.ship && document.querySelector('#sh-shrink-to').options.length === 21, null, { timeout: 30000 });
@@ -189,21 +228,23 @@ ok((await page.evaluate(() => window.ship.form)).id === 'marble', 'the address: 
 ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
 
 // START (ISS-145 phase 5): the setting sends a fresh start to the ship; an address, ?start=worlds and the default never
-const at = async (url, key) => {
+// (a redirect is waited for, up to 15 s: on a busy machine it lands late; a page that should stay is given 2.5 s to move)
+const at = async (url, key, expect = '/index.html') => {
   const p = await browser.newPage({ viewport: { width: 1000, height: 700 } });
   await p.addInitScript(k => { if (k) localStorage.setItem('soma-start', k); else localStorage.removeItem('soma-start'); }, key ?? '');
   await p.goto(`${base}${url}`, { waitUntil: 'commit', timeout: 120000 });
-  await p.waitForTimeout(1500);
+  if (expect === '/index.html') await p.waitForTimeout(2500);
+  else await p.waitForURL(u => u.pathname === expect, { timeout: 15000, waitUntil: 'commit' }).catch(() => {});
   const path = new URL(p.url()).pathname;
   await p.close();
   return path;
 };
 ok((await at('/index.html', '')) === '/index.html', 'START by default: the worlds (index.html stays)');
-ok((await at('/index.html', 'vessel')) === '/ship.html', 'START: THE VESSEL: a fresh start goes to the ship');
+ok((await at('/index.html', 'vessel', '/ship.html')) === '/ship.html', 'START: THE VESSEL: a fresh start goes to the ship');
 ok((await at('/index.html#level=stellar', 'vessel')) === '/index.html', 'an address opens where it says, whatever the start');
 ok((await at('/index.html?start=worlds', 'vessel')) === '/index.html', '?start=worlds (the ship\'s way back) never bounces');
-ok((await at('/index.html?start=vessel', '')) === '/ship.html', '?start=vessel asks for the ship');
-ok((await at('/index.html', 'changing')) === '/changing.html', 'START: THE CHANGING ROOM: a fresh start goes to the changing room');
+ok((await at('/index.html?start=vessel', '', '/ship.html')) === '/ship.html', '?start=vessel asks for the ship');
+ok((await at('/index.html', 'changing', '/changing.html')) === '/changing.html', 'START: THE CHANGING ROOM: a fresh start goes to the changing room');
 await page.goto(`${base}/ship.html`);
 await page.waitForSelector('#sh-back', { timeout: 30000 });
 await Promise.all([page.waitForURL(/index\.html/, { timeout: 30000 }).catch(() => {}), page.click('#sh-back')]);

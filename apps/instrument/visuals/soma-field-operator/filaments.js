@@ -10,12 +10,13 @@
 //   web   the cosmic web: clusters of galaxies as nodes, the filaments between them (the same k nearest neighbours),
 //         galaxies strewn along them, matter flowing in towards the clusters, the voids between
 // Schematic and interpretive: the right parts in the right relations, not to scale or count. Each scene says so.
-// Used by filaments.html (a page each) and the 3D cockpit (outside the canopy at those floors).
+// Used by filaments.html (a page each) and the 3D cockpit (outside the canopy at those floors). Its helpers (the strand,
+// the glowing tubes, specks, riders) are shared by the other generators: branches.js, foam.js, cloud.js (worlds.js).
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
-const rng = seed => { let s = seed >>> 0; return () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296; };
-const gauss = r => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r());
+export const rng = seed => { let s = seed >>> 0; return () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296; };
+export const gauss = r => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r());
 
 /** k nearest neighbours under a length: the network the cell's actin and the cosmic web share. */
 export function network(nodes, k, maxLen) {
@@ -28,7 +29,7 @@ export function network(nodes, k, maxLen) {
 }
 
 /** A filament between two points, sagging and wandering a little (a curve, not a rod). */
-function strand(a, b, r, wander) {
+export function strand(a, b, r, wander) {
   const pts = [a.clone()];
   for (const t of [0.33, 0.66]) {
     const p = a.clone().lerp(b, t);
@@ -40,7 +41,7 @@ function strand(a, b, r, wander) {
 }
 
 // glowing tubes: the colour lit at the rims (fresnel), light pulses running along them, faster and brighter with Φ
-function tubeMaterial(color, { pulse = 1 } = {}) {
+export function tubeMaterial(color, { pulse = 1 } = {}) {
   return new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: true,
     uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { uColor: { value: new THREE.Color(color) }, uTime: { value: 0 }, uPhi: { value: 0.5 }, uPulse: { value: pulse } }]),
@@ -60,7 +61,7 @@ function tubeMaterial(color, { pulse = 1 } = {}) {
       }`,
   });
 }
-function tubes(curves, radius, color, opts) {
+export function tubes(curves, radius, color, opts) {
   const geos = curves.map((c, i) => {
     const g = new THREE.TubeGeometry(c, Math.max(8, Math.round(c.getLength() / 4)), typeof radius === 'function' ? radius(i) : radius, 8, false);
     g.setAttribute('aSeed', new THREE.Float32BufferAttribute(new Array(g.getAttribute('position').count).fill((i * 0.6180339) % 1), 1));
@@ -68,7 +69,7 @@ function tubes(curves, radius, color, opts) {
   });
   return new THREE.Mesh(mergeGeometries(geos), tubeMaterial(color, opts));
 }
-function lines(curves, color, opacity) {
+export function lines(curves, color, opacity) {
   const pts = [];
   for (const c of curves) { const p = c.getPoints(10); for (let k = 0; k < p.length - 1; k++) pts.push(p[k], p[k + 1]); }
   return new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false }));
@@ -81,14 +82,14 @@ export function glowTexture(inner = '#ffffff', outer = '#88ccff') {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 // points strewn round curves (galaxies along filaments) or through a volume (the crowded cytoplasm)
-function specks(positions, colors, size) {
+export function specks(positions, colors, size) {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   g.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
   return new THREE.Points(g, new THREE.PointsMaterial({ size, vertexColors: true, map: glowTexture('#ffffff', 'rgba(255,255,255,0.4)'), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }));
 }
 // riders: sprites moving along curves (vesicles on microtubules, matter falling into clusters)
-function riders(curves, n, r, { color, size, speed, from = 0 }) {
+export function riders(curves, n, r, { color, size, speed, from = 0 }) {
   const group = new THREE.Group(), list = [];
   const mat = new THREE.SpriteMaterial({ map: glowTexture('#ffffff', color), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
   for (let i = 0; i < n; i++) {
@@ -101,7 +102,8 @@ function riders(curves, n, r, { color, size, speed, from = 0 }) {
 
 export const PRESETS = {
   cell: {
-    name: 'THE CELL', floor: 'cellular-synaptic', scale: '10⁻⁶ m', background: '#02070b', fog: ['#06141c', 0.0058],
+    name: 'THE CELL', floor: 'cellular-synaptic', behind: false,   // already all round the viewer (the actin cortex a shell)
+    scale: '10⁻⁶ m', background: '#02070b', fog: ['#06141c', 0.0058],
     caption: 'Inside a cell, as a fluorescence microscope colours it: microtubules (green) from the centrosome, girders for the motors; the nucleus (blue) on the horizon, its pores lit; the actin cortex (red), a mesh; clathrin cages; vesicles riding the girders; kinesins walking with their cargo; the crowded cytoplasm. Schematic: the parts and their relations, not their numbers.',
     legend: [['#3dff7a', 'MICROTUBULES (GFP)'], ['#3d7bff', 'THE NUCLEUS (DAPI)'], ['#ff3d6a', 'ACTIN (PHALLOIDIN)'], ['#ffc04d', 'VESICLES, KINESIN'], ['#bfeaff', 'CLATHRIN CAGES']],
   },

@@ -1,7 +1,9 @@
-// filaments-page.js: the page for filaments.js (filaments.html?preset=cell|web&phi=0.5): one renderer, a slow drift
-// through the scene (the mouse turns the head, the wheel moves on and back), the preset switched in place
+// filaments-page.js: the page for the zoomable structure (filaments.html?preset=cell|web|neurons|delta&phi=0.5): every
+// generator in worlds.js, its presets as buttons, one renderer, a slow drift through the scene (the mouse turns the head,
+// the wheel moves on and back), the preset switched in place
 import * as THREE from 'three';
-import { createFilamentWorld, PRESETS } from './filaments.js';
+import { GENERATORS, WORLDS, createWorld, loadNumbers } from './worlds.js';
+import { stereoMode, setStereoMode, renderStereo, STEREO_VIEW_MODES } from './stereo-depth.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -15,10 +17,11 @@ const look = { x: 0, y: 0, tx: 0, ty: 0 };
 
 function show(preset) {
   if (world) { scene.remove(world.group); world.dispose(); }
-  world = createFilamentWorld(PRESETS[preset] ? preset : 'cell');
+  world = createWorld(WORLDS[preset] ? preset : 'cell');
   scene.add(world.group); scene.fog = world.fog; scene.background = world.background;
   $('fl-name').innerHTML = `${world.name} <small>${world.scale}</small>`;
   $('fl-caption').textContent = world.caption;
+  $('fl-file').textContent = `${WORLDS[world.preset].generator.toUpperCase()} (${WORLDS[world.preset].file})`;
   $('fl-legend').innerHTML = world.legend.map(([c, l]) => `<div style="color:${c}"><i style="background:${c}"></i>${l}</div>`).join('');
   for (const b of document.querySelectorAll('[data-preset]')) b.classList.toggle('is-on', b.dataset.preset === world.preset);
   const q = new URLSearchParams(location.search); q.set('preset', world.preset); history.replaceState(null, '', `${location.pathname}?${q}`);
@@ -27,6 +30,15 @@ function show(preset) {
 document.querySelector('.fl-bar').addEventListener('click', e => {
   const b = e.target.closest('[data-preset]'); if (b) show(b.dataset.preset);
 });
+$('fl-presets').innerHTML = GENERATORS.map(g => Object.entries(g.presets).map(([k, v]) => `<button type="button" data-preset="${k}" class="ui-own" title="${g.id} (${g.file})">${v.name.replace(/^THE /, '')} · ${v.scale}</button>`).join('')).join('<i></i>');
+// 3D: the app's stereo setting (?stereo=half|full or the engine room's), toggled here too; the world's scale is
+// hundreds of units, so the eyes are set wide
+let stereo = stereoMode();
+const stereoCam = new THREE.StereoCamera();
+function setStereo(m) { stereo = m; $('fl-stereo').textContent = m === 'off' ? '3D' : `3D ${m.toUpperCase()}`; $('fl-stereo').classList.toggle('is-on', m !== 'off'); }
+$('fl-stereo').addEventListener('click', () => { const m = STEREO_VIEW_MODES[(STEREO_VIEW_MODES.indexOf(stereo) + 1) % STEREO_VIEW_MODES.length]; setStereoMode(m); setStereo(m); });
+addEventListener('storage', e => { if (e.key === 'soma-stereo') setStereo(stereoMode()); });
+setStereo(stereo);
 $('fl-phi').value = phi;
 $('fl-phi').addEventListener('input', e => { phi = Number(e.target.value); });
 $('fl-drift').addEventListener('click', e => { drift = !drift; e.target.classList.toggle('is-on', drift); });
@@ -34,7 +46,10 @@ addEventListener('pointermove', e => { look.tx = -(e.clientX / innerWidth - 0.5)
 addEventListener('wheel', e => { z = Math.max(-170, Math.min(40, z - e.deltaY * 0.05)); }, { passive: true });
 function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
+await loadNumbers();
 show(params.get('preset') || 'cell');
+// the neurons' avalanches: σ (2Φ) and the last avalanche's size, once a second
+setInterval(() => { const st = world.stats; $('fl-stats').textContent = st ? `σ = ${st.sigma.toFixed(2)} ${st.sigma > 1.02 ? '(SUPERCRITICAL)' : st.sigma < 0.98 ? '(SUBCRITICAL)' : '(CRITICAL)'} · AVALANCHE ${st.avalanche || st.last}` : ''; }, 1000);
 
 const t0 = performance.now();
 function frame(now) {
@@ -44,8 +59,8 @@ function frame(now) {
   camera.position.set(Math.sin(t * 0.05) * 6, Math.sin(t * 0.07) * 4, z);
   camera.rotation.set(look.y, look.x + Math.sin(t * 0.03) * 0.06, 0, 'YXZ');
   world.update(t, phi);
-  renderer.render(scene, camera);
+  renderStereo(renderer, scene, camera, stereoCam, 1.6, stereo);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.filaments = { get preset() { return world.preset; }, show, get objects() { let n = 0; world.group.traverse(() => n++); return n; } };
+window.filaments = { get preset() { return world.preset; }, get stereo() { return stereo; }, show, get objects() { let n = 0; world.group.traverse(() => n++); return n; } };

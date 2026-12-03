@@ -20,7 +20,8 @@ import { position, outline } from './orbits.js';
 import { worlds } from './generated/app-data.js';
 import { formLines, formFor } from './vessel-forms.js';
 import { DEFAULT_ROUTE } from './route-default.js';
-import { createFilamentWorld, PRESETS as FILAMENT_PRESETS } from './filaments.js';
+import { WORLDS, createWorld, worldForFloor } from './worlds.js';
+import { stereoMode, setStereoMode, renderStereo, STEREO_VIEW_MODES } from './stereo-depth.js';
 
 const HUD = '#ff9a2e', CYAN = '#5ee7ff';
 const WORLD_IDS = ['t1', 't2', 't3', 't4', 't5'];
@@ -194,24 +195,98 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   const key = new THREE.DirectionalLight('#fff1dc', 1.4); key.position.copy(LIGHT); scene.add(key);
   const glow = new THREE.PointLight('#ff8a2a', 2.2, 3, 2); glow.position.set(0, 0.9, -0.75); scene.add(glow);
 
-  // a floor with a world of its own (filaments.js: the cell at the cellular floor, the cosmic web at the top): outside
-  // the canopy is that world, its haze round the ship; elsewhere, the stars and the target world
-  const OWN_WORLD = Object.fromEntries(Object.entries(FILAMENT_PRESETS).map(([k, v]) => [v.floor, k]));
-  let ownWorld = null, ownFloor = null;
-  function syncOutside() {
-    const id = floors[getLevel()]?.id;
-    if (id === ownFloor) return;
+  // a floor with a world of its own (worlds.js: the cell, the neurons, the delta, the cosmic web ...): outside the canopy
+  // is that world, its haze round the ship; elsewhere, the stars and the target world
+  let ownWorld = null, ownFloor = null, lastLv = -1;
+  function swapOutside(id) {
     ownFloor = id;
     if (ownWorld) { scene.remove(ownWorld.group); ownWorld.dispose(); ownWorld = null; }
-    const preset = OWN_WORLD[id];
+    const preset = worldForFloor(id);
     if (preset) {
-      ownWorld = createFilamentWorld(preset);
+      ownWorld = createWorld(preset);
+      // the generators fill what lies ahead; the cockpit is round, so the same world turned behind (shared geometry
+      // and materials: its pulses and firing run with the original's); not for a world already all round (the cell:
+      // doubled, its glow washed the canopy white)
+      if (WORLDS[preset].behind !== false) { const behind = ownWorld.group.clone(); behind.rotation.y = Math.PI; ownWorld.group.add(behind); }
       scene.add(ownWorld.group); scene.fog = ownWorld.fog; scene.background = ownWorld.background;
     } else { scene.fog = null; scene.background = new THREE.Color('#010207'); }
     sky.visible = outside.visible = !preset;
   }
+  // THE JUMP between floors (the author, 3 Dec 23:40: "what happens if I zoom out/in: do I see the world in the screen
+  // change? ... a hack: activate FORCE fields over the windscreen, flick screens, then open the curtains again ... zoom is
+  // best though"). ZOOM (the default): towards where the pilot looks, the old world rushes past (in) or falls to a point
+  // (out), stars streak by, the new one comes from the other end; the shield flickers once at the swap. SHIELD: the force
+  // field closes over the glass, the scene is swapped behind it, it opens. The style is kept; ⛨ closes the field by hand.
+  const JUMP_MS = 1800, DECADES = 1.3, JUMP_KEY = 'soma-cockpit-jump';
+  let jumpStyle = (() => { try { return localStorage.getItem(JUMP_KEY) === 'shield' ? 'shield' : 'zoom'; } catch { return 'zoom'; } })();
+  let jump = null, fieldByHand = false, shieldLevel = 0, lastSync = 0;
+  // THE MICRO ZOOM (the author, 4 Dec: "shrink the vessel that little bit more, so all looks bigger ... on the HUD a
+  // coloured line moves down as I shrink ... it won't be to scale"): within a floor, -1 to 1 (1 the vessel smaller), the
+  // world grown about the point looked at when it began, up to MICRO_DECADES; it resets at the next floor
+  const MICRO_DECADES = 0.7;
+  let micro = 0, microFocus = null, microRate = 0, lastMicro = 0;
+  function setMicro(v) {
+    micro = THREE.MathUtils.clamp(v, -1, 1);
+    if (Math.abs(micro) < 0.02) { micro = 0; microFocus = null; }
+    else if (!microFocus) microFocus = camera.position.clone().addScaledVector(camera.getWorldDirection(new THREE.Vector3()), 60);
+  }
+  const ease = x => x * x * (3 - 2 * x);
+  function placeOutside(sc, focus) {
+    for (const [o, base] of [[ownWorld?.group, new THREE.Vector3()], [outside, OUTSIDE_AT]]) {
+      if (!o) continue;
+      o.scale.setScalar(sc);
+      o.position.copy(base).sub(focus).multiplyScalar(sc).add(focus);          // scaled about the focus ahead
+    }
+  }
+  function syncOutside(now) {
+    const lv = getLevel(), id = floors[lv]?.id, dt = lastSync ? Math.min(0.5, (now - lastSync) / 1000) : 0;
+    lastSync = now;
+    if (ownFloor === null) { swapOutside(id); lastLv = lv; return; }          // the first: no jump
+    if (!jump && id !== ownFloor) {
+      const fwd = camera.getWorldDirection(new THREE.Vector3());
+      jump = { t0: now, out: lv > lastLv, focus: camera.position.clone().addScaledVector(fwd, 90), swapped: false, dir: fwd };
+      micro = 0; microFocus = null;
+      lastLv = lv;
+    }
+    let shieldWant = fieldByHand ? 1 : 0;
+    if (jump) {
+      const p = Math.min(1, (now - jump.t0) / JUMP_MS);
+      if (!jump.swapped && p >= 0.5) { swapOutside(floors[getLevel()]?.id); jump.swapped = true; }
+      const sign = jump.out ? -1 : 1;                                            // in: grow; out: shrink
+      const k = jumpStyle === 'zoom' ? (p < 0.5 ? ease(p / 0.5) : ease(p / 0.5 - 1) - 1) * DECADES * sign : 0;
+      placeOutside(10 ** k, jump.focus);
+      warp.material.opacity = jumpStyle === 'zoom' ? Math.sin(Math.PI * p) * 0.9 : 0;
+      shieldWant = Math.max(shieldWant, jumpStyle === 'shield' ? Math.min(1, Math.sin(Math.PI * p) * 1.6) : Math.sin(Math.PI * p) ** 8 * 0.5);
+      if (p >= 1) { jump = null; placeOutside(1, new THREE.Vector3()); warp.material.opacity = 0; }
+    } else placeOutside(10 ** (micro * MICRO_DECADES), microFocus ?? new THREE.Vector3());
+    if (dt > 0) { microRate += ((micro - lastMicro) * MICRO_DECADES / dt - microRate) * Math.min(1, dt * 4); lastMicro = micro; }
+    // in a SHIELD jump the level is the jump's own (the hexagons pop on by it); else eased, by time not by frame
+    shieldLevel = jump && jumpStyle === 'shield' ? shieldWant : shieldLevel + (shieldWant - shieldLevel) * (1 - Math.exp(-dt * 6));
+    shield.material.uniforms.uShield.value = shieldLevel;
+    shield.visible = shieldLevel > 0.003;
+    warp.visible = warp.material.opacity > 0.01;
+    if (warp.visible) {
+      warp.position.copy(camera.position); warp.lookAt(camera.position.clone().add(jump?.dir ?? new THREE.Vector3(0, 0, -1)));
+      const a = warp.geometry.getAttribute('position'), v = (jump?.out ? 1 : -1) * 9;   // in: they come at us; out: away
+      for (let i = 0; i < a.count; i += 2) {
+        let z = a.getZ(i) + v; if (z < -10) z += 330; if (z > 320) z -= 330;
+        const len = 6 + 20 * warp.material.opacity;
+        a.setZ(i, z); a.setZ(i + 1, z + len);
+      }
+      a.needsUpdate = true;
+    }
+  }
+  // the streaks: lines in a tube round the line of sight, a little way out from the glass
+  const warp = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: '#bfefff', transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+  {
+    const pts = [], rnd = (() => { let q = 5; return () => (q = (Math.imul(q, 1664525) + 1013904223) >>> 0) / 4294967296; })();
+    for (let i = 0; i < 700; i++) { const a = rnd() * Math.PI * 2, r = 4 + 60 * rnd() ** 1.5, z = -10 + 330 * rnd(); pts.push(Math.cos(a) * r, Math.sin(a) * r, z, Math.cos(a) * r, Math.sin(a) * r, z + 8); }
+    warp.geometry.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+    warp.frustumCulled = false; warp.visible = false; scene.add(warp);
+  }
   const outside = new THREE.Group();
-  outside.position.set(12, 13, -100);
+  const OUTSIDE_AT = new THREE.Vector3(12, 13, -100);
+  outside.position.copy(OUTSIDE_AT);
   scene.add(outside);
   let outsideWorld = null;
   function buildOutside() {
@@ -274,8 +349,16 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     // a strip of light along each great strut
     cage.add(tube([[sx * 1.075, 0.9, -0.92], [sx * 0.91, 1.7, -1.06], [sx * 0.48, 2.33, -0.8]], 0.004, new THREE.MeshBasicMaterial({ color: '#b85a14' })));
   }
-  // the glass: a canopy bubble, seen by its edges (fresnel), a faint sheen and dust
-  const glass = new THREE.Mesh(new THREE.SphereGeometry(2.3, 64, 32, Math.PI * 0.05, Math.PI * 0.9, 0, Math.PI * 0.62), new THREE.ShaderMaterial({
+  // ROUND (the author, 3 Dec 23:40: "make the 3D cockpit fully round, so I can get a full 360 view, and the desk 360
+  // too"): the arch and the great struts again behind the seat, mirrored about it
+  const back = pts => pts.map(([x, y, z]) => [x, y, 2 * SEAT.z - z]);
+  cage.add(tube(back([[-1.55, 0.82, -0.62], [-1.42, 1.75, -1.02], [-0.8, 2.45, -1.12], [0, 2.62, -1.1], [0.8, 2.45, -1.12], [1.42, 1.75, -1.02], [1.55, 0.82, -0.62]]), 0.055, metal));
+  for (const sx of [-1, 1]) {
+    cage.add(tube(back([[sx * 1.12, 0.84, -0.95], [sx * 0.95, 1.7, -1.1], [sx * 0.5, 2.38, -0.85], [sx * 0.16, 2.6, 0.2]]), 0.06, metal));
+    cage.add(tube(back([[sx * 1.075, 0.9, -0.92], [sx * 0.91, 1.7, -1.06], [sx * 0.48, 2.33, -0.8]]), 0.004, new THREE.MeshBasicMaterial({ color: '#b85a14' })));
+  }
+  // the glass: a canopy bubble all round, seen by its edges (fresnel), a faint sheen and dust
+  const glass = new THREE.Mesh(new THREE.SphereGeometry(2.6, 96, 32, 0, Math.PI * 2, 0, Math.PI * 0.62), new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending,
     uniforms: { uTime: { value: 0 }, uPhi: { value: 0.5 } },
     vertexShader: 'varying vec3 vN; varying vec3 vV; varying vec3 vW; void main() { vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.0); vV = normalize(-mv.xyz); vW = position; gl_Position = projectionMatrix * mv; }',
@@ -292,15 +375,34 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
         float field = (mer + par * 0.6) * (0.05 + 0.1 * uPhi + 0.12 * beat + 0.25 * pulse * mer);
         gl_FragColor = vec4(vec3(0.45, 0.7, 1.0) * (0.03 + f * 0.22) + vec3(0.37, 0.9, 1.0) * field + dust * vec3(0.6), 1.0); }`,
   }));
-  glass.position.set(0, 0.8, 0.1); glass.rotation.y = Math.PI;
+  glass.position.set(0, 0.8, SEAT.z);
   cage.add(glass);
-  // the dash: a crescent table before the seat, its edge lit, its face dark
+  // THE FORCE FIELD: hexagons just inside the glass, popping on one by one until the outside is shut, off the same way
+  const shield = new THREE.Mesh(new THREE.SphereGeometry(2.5, 96, 48, 0, Math.PI * 2, 0, Math.PI * 0.64), new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, side: THREE.BackSide, uniforms: { uShield: { value: 0 }, uTime: { value: 0 } },
+    vertexShader: 'varying vec3 vW; void main() { vW = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform float uShield, uTime; varying vec3 vW;
+      float h(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+      float hexd(vec2 p) { p = abs(p); return max(dot(p, vec2(0.5, 0.8660254)), p.x); }
+      void main() {
+        vec3 n = normalize(vW); vec2 q = vec2(atan(n.z, n.x) * 7.0, asin(clamp(n.y, -1.0, 1.0)) * 8.0);
+        vec2 r = vec2(1.0, 1.7320508), hh = r * 0.5;
+        vec2 a = mod(q, r) - hh, b = mod(q - hh, r) - hh, g = dot(a, a) < dot(b, b) ? a : b;
+        float on = step(h(floor((q - g) * 4.0)) * 0.9 + 0.05, uShield);
+        float edge = smoothstep(0.38, 0.47, hexd(g));
+        float wave = 0.5 + 0.5 * sin(q.y * 1.3 - uTime * 4.0);
+        vec3 c = mix(vec3(0.02, 0.06, 0.1), vec3(0.37, 0.9, 1.0), edge * (0.6 + 0.4 * wave));
+        gl_FragColor = vec4(c, on * (0.93 + 0.07 * edge) + edge * uShield * 0.3);
+      }`,
+  }));
+  shield.position.copy(glass.position); shield.visible = false; shield.renderOrder = 2;
+  scene.add(shield);                                   // not the cage's: in FRONT (no cockpit) it closes round the nose
+  // the dash: a ring table round the seat, its edges lit, its face dark
   {
     const s = new THREE.Shape();
-    const a0 = Math.PI * 1.08, a1 = Math.PI * 1.92;
-    for (let k = 0; k <= 48; k++) { const a = a0 + (a1 - a0) * k / 48; (k ? s.lineTo : s.moveTo).call(s, Math.cos(a) * 1.5, Math.sin(a) * 1.25); }
-    for (let k = 48; k >= 0; k--) { const a = a0 + (a1 - a0) * k / 48; s.lineTo(Math.cos(a) * 0.62, Math.sin(a) * 0.52); }
-    const geo = new THREE.ExtrudeGeometry(s, { depth: 0.07, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 2, curveSegments: 4 });
+    s.absarc(0, SEAT.z, 1.85, 0, Math.PI * 2, false);
+    const hole = new THREE.Path(); hole.absarc(0, SEAT.z, 0.95, 0, Math.PI * 2, true); s.holes.push(hole);
+    const geo = new THREE.ExtrudeGeometry(s, { depth: 0.07, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 2, curveSegments: 128 });
     geo.rotateX(Math.PI / 2);
     const dash = new THREE.Mesh(geo, new THREE.ShaderMaterial({
       vertexShader: 'varying vec3 vW; varying vec3 vN; void main() { vW = (modelMatrix * vec4(position, 1.0)).xyz; vN = normal; gl_Position = projectionMatrix * viewMatrix * vec4(vW, 1.0); }',
@@ -317,11 +419,12 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     edge.position.copy(dash.position);
     cage.add(edge);
     // its face: a skirt down to the floor
-    const skirt = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.2, DASH_Y, 48, 1, true, Math.PI * 1.08 + Math.PI / 2, Math.PI * 0.84), metal);
-    skirt.scale.set(1, 1, 1.25 / 1.5); skirt.position.set(0, DASH_Y / 2, 0); skirt.rotation.y = Math.PI;
-    cage.add(skirt);
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(2.6, 48), new THREE.MeshStandardMaterial({ color: '#05060a', metalness: 0.3, roughness: 0.9 }));
-    floor.rotation.x = -Math.PI / 2; floor.position.y = 0.02;
+    for (const [rt, rb] of [[1.85, 1.6], [0.95, 1.05]]) {
+      const skirt = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, DASH_Y, 96, 1, true), metal);
+      skirt.position.set(0, DASH_Y / 2, SEAT.z); cage.add(skirt);
+    }
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(2.7, 96), new THREE.MeshStandardMaterial({ color: '#05060a', metalness: 0.3, roughness: 0.9 }));
+    floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0.02, SEAT.z);
     cage.add(floor);
   }
 
@@ -335,8 +438,9 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   scene.add(holos);
   const TABLE_Y = 0.78;
   // a point on the table's front arc, t from 0 (far left) to 1 (far right)
-  const onTable = t => { const a = Math.PI * (1.08 + 0.84 * t); return new THREE.Vector3(Math.cos(a) * 1.02, TABLE_Y + 0.004, Math.sin(a) * 0.86); };
-  const SLOTS = { worlds: 0.12, ship: 0.31, now: 0.5, next: [0.67, 0.8, 0.9, 0.98] };
+  // (round the seat now: 0 to 1 the arc before the pilot as it was; on past 1 the waypoints go on round, behind)
+  const onTable = t => { const a = Math.PI * (1.22 + 0.56 * t); return new THREE.Vector3(Math.cos(a) * 1.4, TABLE_Y + 0.004, SEAT.z + Math.sin(a) * 1.4); };
+  const SLOTS = { worlds: 0.12, ship: 0.31, now: 0.5, next: [0.67, 0.81, 0.95, 1.12, 1.32, 1.55, 1.8, 2.05, 2.3, 2.55, 2.8, 3.05, 3.3] };
   // a socket in the table: a dark well and its lit rim, the dome standing in it, flush
   const socket = (g, r, color) => {
     const well = new THREE.Mesh(new THREE.CircleGeometry(r * 1.08, 64), new THREE.MeshBasicMaterial({ color: '#030305' }));
@@ -455,9 +559,10 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     const pts = [onTable(SLOTS.now).setY(TABLE_Y + 0.01)];
     ahead.forEach((wp, i) => {
       const name = wp.label ?? [wp.floor >= 0 ? floors[wp.floor].label.toUpperCase() : null, wp.world ? bodies.find(b => b.id === wp.world)?.name : null, wp.place?.toUpperCase()].filter(Boolean).join(' · ');
-      const d = domeAt(SLOTS.next[i], i === 0 ? 0.15 : 0.11, i === 0 ? CYAN : '#3b9fb3', `${i === 0 ? 'NEXT' : `+${i}`} · ${name}`);
+      const dr = i === 0 ? 0.15 : i < 3 ? 0.11 : 0.09;
+      const d = domeAt(SLOTS.next[i], dr, i === 0 ? CYAN : '#3b9fb3', `${i === 0 ? 'NEXT' : `+${i}`} · ${name}`);
       d.userData.journey = true; d.userData.act = 'waypoint'; d.userData.k = wp.k;
-      d.add(Object.assign(holoFor(wp, i === 0 ? 0.15 : 0.11, CYAN), { name: 'holo' }));
+      d.add(Object.assign(holoFor(wp, dr, CYAN), { name: 'holo' }));
       pts.push(onTable(SLOTS.next[i]).setY(TABLE_Y + 0.01));
     });
     // the legs: laser lines along the table from NOW through each waypoint, and a faint tether from the ship to NOW
@@ -529,18 +634,82 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   const bar = document.createElement('nav');
   bar.className = 'cp3-taskbar';
   bar.innerHTML = `<span>ROUTE</span><button type="button" data-run="start" title="Fly the route: a leg every few seconds">▶</button><button type="button" data-run="pause" title="Pause: hold here">❚❚</button><button type="button" data-run="stop" title="Stop: back to where the route began">■</button><i></i><span>LOOK</span>${[['l', '◀', 'Look left'], ['u', '▲', 'Look up'], ['d', '▼', 'Look down'], ['r', '▶', 'Look right'], ['c', '⊙', 'Look ahead']].map(([k, t, h]) => `<button type="button" data-look="${k}" title="${h}">${t}</button>`).join('')}
+    <i></i><span>VIEW</span>${[['cockpit', 'COCKPIT', 'In the seat, under the canopy'], ['follow', 'FOLLOW', 'Outside, behind the vessel: the LOOK arrows and the mouse go round it'], ['front', 'FRONT', 'At the vessel\'s tip: no cockpit, just the window']].map(([k, t, h]) => `<button type="button" data-view="${k}" title="${h} (V)">${t}</button>`).join('')}<button type="button" data-bar="hud" title="The HUD on the glass, on or off (H)">HUD</button>
+    <i></i><span>JUMP</span><button type="button" data-jump="zoom" title="Between floors: zoom, towards where you look">ZOOM</button><button type="button" data-jump="shield" title="Between floors: the force field closes, the scene changes, it opens">SHIELD</button><button type="button" data-bar="field" title="The force field over the glass, by hand (G)">⛨</button>
+    <i></i><button type="button" data-bar="stereo" title="3D for a 3D projector or TV and its glasses (S): OFF, HALF (side by side, squeezed: the usual HDMI 3D input), FULL (side by side, each eye native). The same setting as the engine room's; its DEPTH slider sets the depth">3D</button>
     <i></i><button type="button" data-bar="efb" title="The EFB (Tab)">▭ EFB</button><button type="button" data-bar="full" title="Full screen (F)">⛶ FULL</button>
-    <span class="cp3-keys" title="↑ ↓ the floor · ← → the date · N the next leg · P plan this floor · M the dome · 1–5 a world · Tab the EFB · Space the horn · F full screen · Esc outside">KEYS ⓘ</span>`;
+    <span class="cp3-keys" title="↑ ↓ the floor · ← → the date · N the next leg · P plan this floor · M the dome · 1–5 a world · Tab the EFB · V the view · H the HUD · G the force field · S 3D · the wheel or Shift ↑ ↓ the micro zoom · drag to look round · Space the horn · F full screen · Esc outside">KEYS ⓘ</span>`;
   container.append(bar);
   for (const b of [...bar.querySelectorAll('button'), ...efb.querySelectorAll('button')]) b.classList.add('ui-own');
   // the look, as the pilot left it (the author raised it: kept), a little up by default
   const LOOK_KEY = 'soma-cockpit-look';
   const pan = (() => { try { const v = JSON.parse(localStorage.getItem(LOOK_KEY) || 'null'); if (v && Number.isFinite(v.x) && Number.isFinite(v.y)) return v; } catch { /* none */ } return { x: 0, y: 0.08 }; })();
   const saveLook = () => { try { localStorage.setItem(LOOK_KEY, JSON.stringify({ x: +pan.x.toFixed(3), y: +pan.y.toFixed(3) })); } catch { /* private */ } };
+  // THE VIEW (the author, 3 Dec 23:20: "a HUD on/off, default on; and an outside view: follow, and in front ... right at
+  // the tip of the vessel, so it basically turns off the cockpit, just a window view"): COCKPIT (the seat), FOLLOW (behind
+  // and above the vessel, the look going round it), FRONT (at its nose, the cockpit gone); each kept, as the HUD's switch
+  const VIEW_KEY = 'soma-cockpit-view', HUD_KEY = 'soma-cockpit-hud', VIEWS = ['cockpit', 'follow', 'front'];
+  let view = (() => { try { const v = localStorage.getItem(VIEW_KEY); return VIEWS.includes(v) ? v : 'cockpit'; } catch { return 'cockpit'; } })();
+  let hudOn = (() => { try { return localStorage.getItem(HUD_KEY) !== 'off'; } catch { return true; } })();
+  // the vessel seen from outside: ship.js's own, cloned (its materials shared), turned to face ahead and scaled so its
+  // canopy is round the seat; the cockpit sits inside it, under its glass
+  const VESSEL = { scale: 4, canopy: new THREE.Vector3(0, 1.45, -0.15) };
+  const vessel = shipObject ? shipObject.clone(true) : null;
+  let NOSE = new THREE.Vector3(0, 1.3, -1.6);
+  if (vessel) {
+    vessel.rotation.set(0, Math.PI, 0); vessel.scale.setScalar(VESSEL.scale); vessel.position.set(0, 0, 0); vessel.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(vessel), c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
+    // the canopy is 0.3 of the way back from the nose, on top: put that point at the seat's glass
+    const canopyNow = new THREE.Vector3(c.x, box.max.y - size.y * 0.18, box.min.z + size.z * 0.3);
+    vessel.position.copy(VESSEL.canopy).sub(canopyNow);
+    vessel.updateMatrixWorld(true);
+    const b2 = new THREE.Box3().setFromObject(vessel);
+    NOSE = new THREE.Vector3((b2.min.x + b2.max.x) / 2, (b2.min.y + b2.max.y) / 2 + 0.1, b2.min.z - 0.25);
+    vessel.visible = false;
+    scene.add(vessel);
+  }
+  function setView(v, keep = true) {
+    if (!VIEWS.includes(v)) return;
+    view = v;
+    const inside = v === 'cockpit';
+    cage.visible = holos.visible = tablet.visible = v !== 'front';
+    if (vessel) vessel.visible = v === 'follow';
+    for (const b of bar.querySelectorAll('[data-view]')) b.classList.toggle('is-on', b.dataset.view === v);
+    container.classList.toggle('cp3-outside', !inside);
+    if (keep) try { localStorage.setItem(VIEW_KEY, v); } catch { /* private */ }
+  }
+  function setHud(on = !hudOn) {
+    hudOn = on;
+    container.classList.toggle('cp3-nohud', !on);
+    bar.querySelector('[data-bar="hud"]')?.classList.toggle('is-on', on);
+    try { localStorage.setItem(HUD_KEY, on ? 'on' : 'off'); } catch { /* private */ }
+  }
+  function setJump(st) {
+    jumpStyle = st === 'shield' ? 'shield' : 'zoom';
+    for (const b of bar.querySelectorAll('[data-jump]')) b.classList.toggle('is-on', b.dataset.jump === jumpStyle);
+    try { localStorage.setItem(JUMP_KEY, jumpStyle); } catch { /* private */ }
+  }
+  // 3D (the author, 4 Dec: "if I get out my projector and 3D shutter glasses, do I get 3D?"): the app's stereo setting;
+  // the eyes' separation by the view's scale (the seat's 6.4 cm; the vessel seen whole; the world from the nose), times
+  // the DEPTH; the HUD, a flat overlay, is hidden in stereo (each eye would see half of it)
+  let stereo = stereoMode();
+  const stereoCam = new THREE.StereoCamera();
+  const STEREO_BASE = { cockpit: 0.064, follow: 0.6, front: 1.5 };
+  // the screen plane (StereoCamera converges on camera.focus): the canopy's glass; the vessel; the world ahead
+  const STEREO_FOCUS = { cockpit: 2.4, follow: 30, front: 60 };
+  function setStereo(mode, keep = true) {
+    if (!STEREO_VIEW_MODES.includes(mode)) return;
+    stereo = mode;
+    container.classList.toggle('cp3-stereo', mode !== 'off');
+    const b = bar.querySelector('[data-bar="stereo"]'); if (b) { b.textContent = mode === 'off' ? '3D' : `3D ${mode.toUpperCase()}`; b.classList.toggle('is-on', mode !== 'off'); }
+    if (keep) setStereoMode(mode);
+  }
+  addEventListener('storage', e => { if (e.key === 'soma-stereo') setStereo(stereoMode(), false); });
+  function setField(on = !fieldByHand) { fieldByHand = on; bar.querySelector('[data-bar="field"]')?.classList.toggle('is-on', on); }
   let panTimer = 0;
   const panStep = k => {
     if (k === 'c') { pan.x = 0; pan.y = 0.08; saveLook(); return; }
-    pan.x = THREE.MathUtils.clamp(pan.x + (k === 'l' ? 0.04 : k === 'r' ? -0.04 : 0), -1.3, 1.3);
+    pan.x = THREE.MathUtils.euclideanModulo(pan.x + (k === 'l' ? 0.04 : k === 'r' ? -0.04 : 0) + Math.PI, Math.PI * 2) - Math.PI;   // all round
     pan.y = THREE.MathUtils.clamp(pan.y + (k === 'u' ? 0.03 : k === 'd' ? -0.03 : 0), -0.5, 0.45);
   };
   bar.addEventListener('pointerdown', e => {
@@ -550,9 +719,14 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   });
   addEventListener('pointerup', () => { if (panTimer) { clearInterval(panTimer); panTimer = 0; saveLook(); } });
   bar.addEventListener('click', e => {
-    const r = e.target.closest('[data-run]'); if (r) { run(r.dataset.run); return; }
+    const r = e.target.closest('button[data-run]'); if (r) { run(r.dataset.run); return; }   // (the bar has data-run too: its state)
+    const v = e.target.closest('[data-view]'); if (v) { setView(v.dataset.view); return; }
+    const j = e.target.closest('[data-jump]'); if (j) { setJump(j.dataset.jump); return; }
     const b = e.target.closest('[data-bar]'); if (!b) return;
     if (b.dataset.bar === 'efb') openEfb();
+    else if (b.dataset.bar === 'hud') setHud();
+    else if (b.dataset.bar === 'field') setField();
+    else if (b.dataset.bar === 'stereo') setStereo(STEREO_VIEW_MODES[(STEREO_VIEW_MODES.indexOf(stereo) + 1) % STEREO_VIEW_MODES.length]);
     else if (document.fullscreenElement) document.exitFullscreen?.(); else document.documentElement.requestFullscreen?.({ navigationUI: 'hide' });
   });
   let W = 1, H = 1;
@@ -649,6 +823,10 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
       const [px, py] = gaugePoint(-1, 1 - nx.floor / (n - 1));
       s += `<path class="cp3-cursor is-next" d="M${px - 20} ${py - 6} L${px - 8} ${py} L${px - 20} ${py + 6} Z" /><text class="cp3-glabel is-next" x="${px + 18}" y="${py + 4}">NEXT ${nx.floor + 1} ${esc(short(nx.floor))}</text>`;
     }
+    if (micro) {                                         // the micro zoom: a line from ▶ towards the next floor down (or up)
+      const [mx, my] = gaugePoint(-1, THREE.MathUtils.clamp(1 - (lv - micro * 0.9) / (n - 1), 0, 1));
+      s += `<line class="cp3-micro" x1="${mx - 22}" y1="${my}" x2="${mx + 16}" y2="${my}" /><text class="cp3-glabel cp3-microt" x="${mx + 20}" y="${my + 4}">μ ${micro > 0 ? '▼' : '▲'}${Math.round(Math.abs(micro) * 100)}%</text>`;
+    }
     const [tx0, ty0] = gaugePoint(-1, 0);
     s += `<text class="cp3-small" x="${tx0}" y="${ty0 - 14}" text-anchor="middle">THE FLOORS</text>`;
     // the right gauge, as set: Φ in segments (Elite's point-defence bars), or the date's eras, or none
@@ -700,9 +878,10 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     // the zoom rate (Garmin's airspeed box): decades a second while a leg is flown, settling back to nought
     const since = (performance.now() - lastLegAt) / 1000;
     rate = since < 2.5 ? lastLegDec / 2.5 * (1 - since / 2.5) * 2 : 0;
+    if (Math.abs(microRate) > Math.abs(rate)) rate = -microRate;   // shrinking is down the floors: ▼
     s += `<g class="cp3-boxg"><text class="cp3-small" x="${cx - 240}" y="${cy - 26}">ZOOM RATE</text><rect class="cp3-box" x="${cx - 240}" y="${cy - 18}" width="92" height="24" /><text class="cp3-boxt big" x="${cx - 194}" y="${cy}" text-anchor="middle">${rate > 0.05 ? '▲' : rate < -0.05 ? '▼' : ' '}${Math.abs(rate).toFixed(1)}</text><text class="cp3-small" x="${cx - 240}" y="${cy + 20}">DECADES / S</text></g>`;
     // the scale (Garmin's altitude box): this floor's length, a power of ten
-    s += `<g class="cp3-boxg"><text class="cp3-small" x="${cx + 148}" y="${cy - 26}">SCALE</text><rect class="cp3-box" x="${cx + 148}" y="${cy - 18}" width="92" height="24" /><text class="cp3-boxt big" x="${cx + 194}" y="${cy}" text-anchor="middle">10^${expOf(lv)} m</text><text class="cp3-small" x="${cx + 148}" y="${cy + 20}">FLOOR ${lv + 1}/${n}</text></g>`;
+    s += `<g class="cp3-boxg"><text class="cp3-small" x="${cx + 148}" y="${cy - 26}">SCALE</text><rect class="cp3-box" x="${cx + 148}" y="${cy - 18}" width="92" height="24" /><text class="cp3-boxt big" x="${cx + 194}" y="${cy}" text-anchor="middle">10^${expOf(lv)} m</text><text class="cp3-small" x="${cx + 148}" y="${cy + 20}">FLOOR ${lv + 1}/${n}${micro ? ` · μ${micro > 0 ? '▼' : '▲'}${Math.round(Math.abs(micro) * 100)}%` : ''}</text></g>`;
     // the next waypoint (Garmin's WPT / DIS / ETE)
     if (nx) {
       const dis = nx.floor >= 0 ? decadesBetween(lv, nx.floor) : 0;
@@ -808,12 +987,23 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     const d = o && domes.find(g => g.userData.hit === o);
     return d ? { userData: { act: 'waypoint', k: d.userData.k } } : o;
   }
+  canvas.addEventListener('wheel', e => { e.preventDefault(); setMicro(micro - e.deltaY * 0.0012); }, { passive: false });
+  // drag to look round (the whole way); a click that did not drag still picks
+  let drag = null;
+  canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, moved: 0 }; });
+  addEventListener('pointerup', () => { if (drag?.moved > 4) saveLook(); setTimeout(() => { drag = null; }, 0); });
   canvas.addEventListener('pointermove', e => {
+    if (drag && e.buttons & 1) {
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved += Math.abs(dx) + Math.abs(dy); drag.x = e.clientX; drag.y = e.clientY;
+      pan.x = THREE.MathUtils.euclideanModulo(pan.x + dx * 0.004 + Math.PI, Math.PI * 2) - Math.PI;
+      pan.y = THREE.MathUtils.clamp(pan.y + dy * 0.003, -0.5, 0.45);
+    }
     look.tx = -((e.clientX / innerWidth) - 0.5) * 0.5;
     look.ty = -((e.clientY / innerHeight) - 0.5) * 0.24;
     canvas.style.cursor = hit(e) ? 'pointer' : '';
   });
   canvas.addEventListener('click', e => {
+    if (drag?.moved > 4) return;
     const o = hit(e);
     if (!o) return;
     if (o.userData.act === 'world') select(o.userData.id); else if (o.userData.act === 'efb') openEfb(true); else if (o.userData.act === 'waypoint') { flyToWaypoint(o.userData.k); refresh(); }
@@ -821,7 +1011,8 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   function onKey(e) {
     if (!running || e.target.closest?.('input, textarea, select')) return;
     const k = e.key;
-    if (k === 'ArrowUp' || k === 'PageUp') act('up');
+    if (e.shiftKey && (k === 'ArrowUp' || k === 'ArrowDown')) setMicro(micro + (k === 'ArrowDown' ? 0.1 : -0.1));
+    else if (k === 'ArrowUp' || k === 'PageUp') act('up');
     else if (k === 'ArrowDown' || k === 'PageDown') act('down');
     else if (k === 'ArrowLeft') act('earlier');
     else if (k === 'ArrowRight') act('later');
@@ -829,6 +1020,10 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     else if (k.toLowerCase() === 'n') act('plan-next');
     else if (k === 'Tab') openEfb();
     else if (k.toLowerCase() === 'p') act('plan-add');
+    else if (k.toLowerCase() === 'h') setHud();
+    else if (k.toLowerCase() === 'g') setField();
+    else if (k.toLowerCase() === 's') setStereo(STEREO_VIEW_MODES[(STEREO_VIEW_MODES.indexOf(stereo) + 1) % STEREO_VIEW_MODES.length]);
+    else if (k.toLowerCase() === 'v') setView(VIEWS[(VIEWS.indexOf(view) + 1) % VIEWS.length]);
     else if (k.toLowerCase() === 'f') { if (document.fullscreenElement) document.exitFullscreen?.(); else document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }); }
     else if (k === 'Escape') { if (!efb.hidden) openEfb(false); else act('leave'); }
     else if (/^[1-5]$/.test(k)) select(WORLD_IDS[Number(k) - 1]);
@@ -852,8 +1047,16 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     if (!running) return;
     const t = (now - t0) / 1000;
     look.x += (look.tx - look.x) * 0.06; look.y += (look.ty - look.y) * 0.06;
-    camera.position.copy(SEAT);
-    camera.rotation.set(-0.06 + look.y + pan.y, look.x + pan.x, 0, 'YXZ');
+    if (view === 'follow') {
+      // behind and above, the look going round the vessel; the vessel's centre the aim
+      const yaw = look.x * 2 + pan.x, pitch = THREE.MathUtils.clamp(0.1 + look.y + pan.y, -0.3, 1.2), d = 30;
+      const aim = vessel ? vessel.position.clone().add(new THREE.Vector3(0, 1.2, -2.5)) : new THREE.Vector3(0, 1.2, -2.5);
+      camera.position.set(aim.x + Math.sin(yaw) * Math.cos(pitch) * d, aim.y + Math.sin(pitch) * d, aim.z + Math.cos(yaw) * Math.cos(pitch) * d);
+      camera.lookAt(aim);
+    } else {
+      camera.position.copy(view === 'front' ? NOSE : SEAT);
+      camera.rotation.set(-0.06 + look.y + pan.y, look.x + pan.x, 0, 'YXZ');
+    }
     year = t * 0.25;                                          // the map's clock: a year every four seconds
     const pos = {};
     for (const m of marks.filter(x => !x.isMoon)) pos[m.w.name] = position(m.w.orbit, year);
@@ -870,11 +1073,14 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     if (shipDome.userData.holo) shipDome.userData.holo.rotation.y = t * 0.35;
     for (const g of holos.children) { const h = g.getObjectByName?.('holo'); if (h) { h.rotation.y = t * (g.userData.act === 'now' ? 0.3 : 0.45); if (h.material?.uniforms?.uTime) h.material.uniforms.uTime.value = t; } }
     glass.material.uniforms.uTime.value = t; glass.material.uniforms.uPhi.value = phi;
-    syncOutside();
+    syncOutside(now);
+    shield.material.uniforms.uTime.value = t;
+    shield.position.set(0, (view === 'front' ? NOSE.y : SEAT.y) - 0.54, view === 'front' ? NOSE.z + 0.6 : SEAT.z);
     ownWorld?.update(t, phi);
     if (outsideWorld) { outsideWorld.rotation.y = t * 0.012; outsideWorld.material.uniforms.uTime.value = t; }
     glow.intensity = 1.6 + 1.2 * phi + 0.3 * Math.sin(t * (1.4 + 2 * phi));   // the console breathes with Φ
-    renderer.render(scene, camera);
+    camera.focus = STEREO_FOCUS[view];
+    renderStereo(renderer, scene, camera, stereoCam, STEREO_BASE[view], stereo);
     if (now - lastHud > 100) { lastHud = now; drawHud(); }   // the compass, the rates and the clock
     drawBracket();
     raf = requestAnimationFrame(frame);
@@ -882,8 +1088,12 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
 
   buildOutside();
   return {
-    start() { if (running) return; running = true; container.classList.add('cp3-on'); resize(); seedDefault(); refresh(); raf = requestAnimationFrame(frame); },
-    stop() { running = false; cancelAnimationFrame(raf); container.classList.remove('cp3-on'); },
+    start() { if (running) return; running = true; container.classList.add('cp3-on'); setView(view, false); setHud(hudOn); setJump(jumpStyle); setStereo(stereo, false); resize(); seedDefault(); refresh(); raf = requestAnimationFrame(frame); },
+    setView, setHud, setJump, setField, setStereo,
+    get stereo() { return stereo; }, get micro() { return micro; }, setMicro,
+    get jump() { return { style: jumpStyle, busy: !!jump, shield: +shieldLevel.toFixed(2), byHand: fieldByHand }; },
+    get view() { return view; }, get hud() { return hudOn; }, get vessel() { return !!vessel; },
+    stop() { running = false; cancelAnimationFrame(raf); container.classList.remove('cp3-on', 'cp3-nohud', 'cp3-outside', 'cp3-stereo'); },
     refresh,
     select,
     get running() { return running; },

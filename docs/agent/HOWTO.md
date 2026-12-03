@@ -82,9 +82,16 @@ The guide: docs/USM.md. Dev server: `npm run start` in the app folder (or `npx v
 Moving in the app (ISS-157): a page opens as a window inside it (page-windows.js), a place's link is a hash move,
 a window role (`?screen=`) its own window; every way back from a page is home.js `backToMachine()`; a panel has
 _ ▢ ⇗ × (panels.js; ⇗ opens `index.html?solo=<ids>`, and the other windows leave those panels out while it lives).
-The cockpit (ISS-158): ship.html?view=cockpit is cockpit3d.js (the HUD on the glass as SVG, the console screens as
-CSS3D objects, the tablet a mesh); the EFB is efb.html, talking to the cockpit over BroadcastChannel 'soma-cockpit';
-the route is tour.js's `soma-route` everywhere. A new page link needs nothing special: a plain `<a href="./x.html">` is handled. pages.js has five sections and
+The cockpit (ISS-158): ship.html?view=cockpit is cockpit3d.js (the HUD on the glass as SVG, the tablet a mesh; round:
+the canopy and the desk all the way round, drag to look); the EFB is efb.html, talking to the cockpit over BroadcastChannel 'soma-cockpit';
+the route is tour.js's `soma-route` everywhere. Its taskbar's settings are kept in localStorage (`soma-cockpit-view`
+COCKPIT/FOLLOW/FRONT, `-hud`, `-jump` ZOOM/SHIELD, `-look`, `-pose`); 3D is the app's own stereo setting
+(`soma-stereo` off/half/full, or `?stereo=`; stereo-depth.js `renderStereo` for any view that is not the explorer's;
+the engine room's DEPTH multiplies every view's separation). Outside the canopy at a floor is that floor's generator
+(worlds.js, the registry: a new generator is one line there and one preset on a floor in sherlock/Generators.lean;
+`make -C sherlock generators` checks the table and writes public/model/generators.json); elsewhere the stars and the
+target world. In a check the cockpit runs on SwiftShader at a few frames a second: wait for a state with
+`waitForFunction`, never a fixed delay, and ease by time, not by frame. A new page link needs nothing special: a plain `<a href="./x.html">` is handled. pages.js has five sections and
 THE SCALE (the 21 floors, `scaleLink`).
 The main app's state is in the address's hash (`/#thinkers=hall`, `#voyage=brain&cave=1`), not its query; the other
 pages read the query (`library.html?open=P3`). To link a panel to a book or paper, use library-link.js

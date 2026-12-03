@@ -55,3 +55,36 @@ export function updateStereo(stereo, camera, base) {
   stereo.eyeSep = base * stereoDepth();
   stereo.update(camera);
 }
+
+// THE STEREO SETTING for a view that is not the explorer's (the 3D cockpit, the generators' page): the same setting
+// (?stereo=half|full on the address, else 'soma-stereo', the engine room's), so a 3D projector set up once works
+// everywhere: 'half' each eye squeezed into half the width (the usual HDMI 3D side-by-side input, the projector
+// stretches it back), 'full' each eye a native half-width picture.
+export const STEREO_VIEW_MODES = ['off', 'half', 'full'];
+export function stereoMode() {
+  const q = new URLSearchParams(globalThis.location?.search ?? '').get('stereo');
+  if (STEREO_VIEW_MODES.includes(q)) return q;
+  try { const v = localStorage.getItem('soma-stereo'); return STEREO_VIEW_MODES.includes(v) ? v : 'off'; } catch { return 'off'; }
+}
+export function setStereoMode(mode) {
+  if (!STEREO_VIEW_MODES.includes(mode)) return;
+  try { localStorage.setItem('soma-stereo', mode); } catch { /* private mode */ }
+}
+/** Render mono, or the two eyes side by side (base the scene's own separation, times the depth). */
+export function renderStereo(renderer, scene, camera, stereo, base, mode) {
+  const w = renderer.domElement.width / renderer.getPixelRatio(), h = renderer.domElement.height / renderer.getPixelRatio();
+  if (mode === 'half' || mode === 'full') {
+    camera.aspect = mode === 'half' ? w / h : w / 2 / h;
+    camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    updateStereo(stereo, camera, base);
+    renderer.setScissorTest(true);
+    for (const [x, eye] of [[0, stereo.cameraL], [w / 2, stereo.cameraR]]) {
+      renderer.setViewport(x, 0, w / 2, h); renderer.setScissor(x, 0, w / 2, h);
+      renderer.render(scene, eye);
+    }
+    renderer.setScissorTest(false); renderer.setViewport(0, 0, w, h);
+    return;
+  }
+  if (Math.abs(camera.aspect - w / h) > 1e-6) { camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  renderer.render(scene, camera);
+}

@@ -11725,7 +11725,28 @@ filament network first.
       round the ship (the stars and the target world elsewhere); BIOLOGY's second leg now arrives in the cell. The strip
       tells a page's forms apart by their query (pagenav.js). check:ship (the neuron leg, the cell outside) PASS;
       sitemap 54 proved. bld/app-audit/filaments-*.png, cockpit-in-the-*.png.
+- [x] (3-4 Dec, Copilot) THE TABLE IN LEAN (sherlock/Generators.lean; `make -C sherlock generators` writes
+      public/model/generators.json): the four generators, each preset on one of the 21 floors (presets_on_floors);
+      zoomable (six decades or more; stated first as twelve, the kernel refused it for BRANCHING, which spans six:
+      pinned as wide_but_branching, an open question, not a gap); the outside numbers checked: Ansell and Kovács,
+      Communications Physics 7, 184 (2024), doi:10.1038/s42005-024-01665-y (the brain's neurons fractal, poised at a
+      critical point: τ ≈ 2.2, γ/ν ≈ 1.25, η ≈ 0.7, d_f 1.1-1.9), τ = 3 − (γ/ν)/d_f giving d_f ≈ 1.56 (dfImplied_value),
+      Fisher's relation within rounding; Rall 1959's 3/2 law, a child's radius 0.63 (rall_three_halves). Cited in
+      paper/bibliography.bib; docs/agent/THEORY-STATUS.md "Outside Evidence": the paper empirical-result, its link to
+      the theory's threshold interpretive.
+- [x] (4 Dec, Copilot) BRANCHING (branches.js): fractal trees by those numbers (segment sizes from n(s) ~ s^-τ, Rall's
+      radii); each world measures its own box-counting dimension and says it (the neurons ≈ 1.69, the delta ≈ 1.46;
+      the target 1.56). THE NEURONS (floor 7): fourteen neurons under fluorescence (warm somas and dendrites, red axons,
+      teal astrocytes, synapses sparking) firing in avalanches, each spike passed on with σ = 2Φ: critical at Φ 0.5,
+      dying out below, running away above (the page shows σ and the last avalanche). THE DELTA (floor 11): one channel
+      forking to the sea, the same tree read the other way. THE REGISTRY (worlds.js): the page (filaments.html, now
+      every generator's presets) and the cockpit (outside the canopy at each preset's floor) read it; a new generator is
+      one line. In the round cockpit each world is turned behind as well (shared geometry), except the cell, already
+      all round (doubled, its glow washed the canopy white: the author's "really weird screen", 4 Dec).
 - [ ] UAT (the author): the cell and the cosmic web, on the page and from the cockpit; the look against the pictures.
+- [ ] UAT (the author): the neurons and the delta; σ at Φ 0.5, 0.2, 0.8 on the page.
+- [ ] FOAM and CLOUD (foam.js, cloud.js): in the Lean table, not yet built (bone ↔ the cosmic voids, raymarched, a
+      slice a terrain; the cytoplasm ↔ a nebula).
 - [ ] THE OTHER GENERATORS, the same idea: FLOW IN TUBES (the arteries at floor 8 ↔ the mantle's plumes at 11); THE
       GLOWING CLOUD (the cell's interior ↔ the nebulae at 14, the deep sky's D-10 to D-12); THE FRACTAL CAVE (the mind's
       caves ↔ cut with a plane, a heightmap: mountains for the made-up worlds' terrain, beside the real Glarus).
