@@ -73,6 +73,21 @@ operational measure and empirical calibration of the threshold.
   certificates, citations, and "verified" or "production" claims are discarded
   unless confirmed in the repository.
 
+## Outside Evidence Cited by the Programme
+
+- Ansell and Kovács, Communications Physics 7, 184 (2024), `ansell2024universal`:
+  `empirical-result`. Cellular brain anatomy (human, mouse, fruit fly; volumetric
+  reconstructions) shows signatures of **structural** criticality, with critical
+  exponents consistent between organisms (γ/ν ≈ 1.25, η ≈ 0.7, τ ≈ 2.2; neurons'
+  fractal dimension typically 1.1 to 1.9). What it does **not** show: dynamical
+  criticality, a threshold of consciousness, or anything about the Universal
+  Somatic Field. Reading it as support for the programme's threshold (T_c = √2)
+  and its thought avalanches (slope about −3/2, `check:explorer`) is
+  `interpretive`: structure near a phase transition, and our model's dynamics at
+  one, are different claims. The Soma Machine uses its exponents to tune the
+  BRANCHING generator (ISS-159); that the generator matches them is checked in
+  Lean (`sherlock/Generators.lean`) as arithmetic on the published means.
+
 ## Current Open Extension
 
 `ISS-035` proposes path-sensitive transition dynamics. It extends, rather than

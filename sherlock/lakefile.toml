@@ -200,3 +200,12 @@ srcDir = "../bld/sherlock/lean"
 
 [[lean_lib]]
 name = "ThinkersQueries"
+
+# The zoomable structure (ISS-159): the app's generators, their presets at their floors, the brain's exponents
+# (Ansell and Kovacs 2024) and Rall's law, checked; `lake exe generators ../bld/sherlock` writes generators.json
+[[lean_lib]]
+name = "Generators"
+
+[[lean_exe]]
+name = "generators"
+root = "Tools.Generators"
