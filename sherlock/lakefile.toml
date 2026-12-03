@@ -147,3 +147,21 @@ root = "Tools.CycCensus"
 [[lean_exe]]
 name = "cyc-native"
 root = "Tools.CycNative"
+
+# The Any map (ISS-155): what the Soma Machine shows, in OpenCyc's classes; the part of Any covered.
+# The model and the scenes (committed, by hand), the certificate (generated: `lake exe anymap`), the checks.
+[[lean_lib]]
+name = "AnyMap"
+roots = ["AnyMap.Basic", "AnyMap.Scenes"]
+
+[[lean_lib]]
+name = "AnyMapCert"
+srcDir = "../bld/sherlock/lean"
+
+[[lean_lib]]
+name = "AnyMapQueries"
+
+# `lake exe anymap ../bld/sherlock/raw/nextkb ../bld/sherlock`: anymap.json, anymap.md, lean/AnyMapCert.lean
+[[lean_exe]]
+name = "anymap"
+root = "Tools.AnyMap"

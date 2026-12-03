@@ -60,6 +60,7 @@ help:
 	$(info   towers      the programme's Lean exported for the city of code (bld/sherlock/towers.json; about 25 min))
 	$(info   clinical    sentences claiming a clinical effect with no hedge or evidence label (bld/sherlock/clinical.md; seconds))
 	$(info   readings    sentences read as OpenCyc facts through NextKB's FrameNet translations, checked (bld/sherlock/readings.md; ISS-088))
+	$(info   anymap      the Any map: how much of OpenCyc's located things the machine shows (Lean; ISS-155))
 	$(info   skyline     OpenCyc's facts per microtheory for the city's horizon (bld/sherlock/skyline.json; after lean-gen, seconds))
 	$(info   export      the [T]-Theory model as JSON: every claim's state, every ledger's verdicts (bld/usc/model.json; ISS-136))
 	$(info   spans       where each modelled row is in its document, for the editors and the HTML (bld/usc/spans.json; ISS-136))
@@ -440,3 +441,9 @@ rules-gen:
 
 clean:
 	rm -rf "$(BLD)/sherlock" .lake/build
+
+# The Any map (ISS-155): what part of OpenCyc's located things the Soma Machine shows; the tool and its checks in Lean.
+anymap:
+	lake exe anymap ../bld/sherlock/raw/nextkb ../bld/sherlock
+	LEAN_NUM_THREADS=2 lake build AnyMapQueries
+	cp ../bld/sherlock/anymap.json $(APPDIR)/public/model/anymap.json

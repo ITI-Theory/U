@@ -11183,3 +11183,59 @@ own checks. Leads, not verdicts: bld/app-audit/buttons.md.
       should be in settings, default 11". Inside the app the address carries the lens and the dimension, so a place
       keeps the one it was reached in; a fresh start or a bare link takes SETTINGS › RICE › START AT (4D, 8D, 11D; 11D by
       default, 4D the lens off), over users.yaml's start (main.js applyHashState and openDefaultView).
+
+## ISS-155: The Any map: what part of Any the machine shows, counted in Lean against OpenCyc — OPEN
+
+The author, 3 Dec 02:3x: "[T]-Theory: T → Any, so it just is ... if we limit ourselves to just our Cyc KB + extras + T-Theory,
+then at least we know EXACTLY just what part of Any we have covered ... scope hyper explosion → controlled"; "I'm most
+interested in the actual number of possible scenes (big) ... is there a hierarchy, and at the higher levels, how are we
+doing?"; then: "if you are building a TOOL, shouldn't that be in Lean? prototype in what you want, but the end tool is
+Lean". Decided (3 Dec 03:xx): the root both (the places inside the physical things); the mapping in Lean by hand; the
+paths proved by `decide`, the counts by `native_decide`; the output both (`lake exe anymap` writing JSON and a report,
+and the Lean queries); ASK SHERLOCK from the JSON by default, LIVE (the bridge runs Lean) as a tick box.
+
+Any, bounded: OpenCyc's classes below `SpatialThing-Localized` (anything with a location), `GeographicalThing` (the
+places) inside it, from NextKB's `genls`; a scene is a class at 4D, 8D or 11D; what the machine shows that Cyc has no
+class for is `extra`, counted apart (the programme's own: the memory palace, the energy landscape; or Cyc's gaps: the
+cosmic web, galaxy clusters, swarms, the universe as a class).
+
+- [x] The tool (sherlock/AnyMap/Basic.lean, AnyMap/Scenes.lean, Tools/AnyMap.lean, AnyMapQueries.lean; `make -C sherlock
+      anymap`): NextKB read by the native parser (Tools.CycParse) in 9 s; every class name checked, an unknown one
+      listed with the nearest Cyc has (same last word first: CerebralVentricle → LateralVentricle, FourthVentricle).
+      First count (3 Dec): 45,198 physical classes, 135,594 possible scenes; the machine shows 52 classes (0.11 %),
+      touching 10 of the 55 branches under the root; places 2,401, shown 11 (0.45 %), 6 of 34 branches. Four classes it
+      shows sit outside the physical root in Cyc (groups of people, star clusters, neural networks): listed apart.
+      bld/sherlock/anymap.{json,md}; the certificate bld/sherlock/lean/AnyMapCert.lean (69,065 pairs).
+- [x] The higher levels, comparable (AnyMap.Basic Taxonomy.levels): OpenCyc's top is lopsided (EnduringThing-Localized
+      holds 33,384 of the 45,198), so a branch over 4,000 classes is opened, to four levels: 2,300 branches, 66 touched.
+      The machine is strongest in hollows and containers (vessels, ventricles, caves: 0.31 to 0.36 %) and the body's
+      parts (19 of 2,494); living things 22 of 15,416; untouched among the largest: purposeful actions (4,607), animal
+      activity (4,135), social occurrences (3,846), plants (3,091), invertebrates (2,539), primates (2,682). Each shown
+      class's path up to the root is in the JSON (Glacier → Layer → PartiallyTangible → ... → SpatialThing-Localized).
+      Checked in Lean (AnyMapQueries): the paths by `decide`, the steps, the 45,198 and the shown classes by
+      `native_decide`; `#eval`: 52 of 45,198 classes shown, 156 of 135,594 possible scenes.
+- [ ] The ranking "what next" as its own list: the largest untouched branches nearest the top, and what one scene
+      would add to each (so the next scene is chosen by the map, not by taste).
+- [x] ASK SHERLOCK in MOTHER (sherlock-ask.js; 3 Dec): a SHERLOCK tick box (kept) and `/sherlock QUESTION`; no model:
+      six readings (help; how much of Any; the model's totals; a claim by its id, with what rests on it; a class the
+      scenes show, with its path in Cyc; claims by their words), answered from public/model/anymap.json, claims.json and
+      usc.json in a Sherlock box (SHERLOCK // COMPUTED · READ AS ...; the evidence; the verdict; the source). A question
+      he cannot read goes on to MOTHER or H-AL, said so.
+- [ ] ASK SHERLOCK, LIVE: a second tick box, the bridge running the Lean query (`lake exe anymap`, the queries) for what
+      the JSON does not hold (any of the 45,198 classes, not only the shown ones). Answers labelled COMPUTED
+      (Sherlock), RETRIEVED (MOTHER), GENERATED (H-AL) across the three.
+- [ ] The words in a question to Cyc's classes without an LLM: NextKB's FrameNet translations (FNNounSemtrans ...),
+      today read in Python (semtrans.py, readings.py, lookup.py; only the readings' verdicts are Lean), ported to Lean
+      on Tools.CycParse.
+- [ ] The simulator's ingredients (the author: "an abstract physical simulator, which is what I seem to be building"):
+      a medium (rock, water, ice, air, plasma, tissue), a geometry (tube, cave, surface, volume), a flow, a light; a
+      coral reef is water + surface + bioluminescence, an ice cave ice + cave + refraction; each ingredient a Cyc class,
+      so the map says what can be generated, not only what is drawn.
+- [ ] A second area, music visualisation (the author: "Kandinsky etc ... it's another area"; H-AL's list,
+      uat/hal-music-reality-2026-12-03.md: Kandinsky, Klee, colour organs, MilkDrop, cymatics, the score as a film, the
+      guitar, live visuals, the nightclub), counted the same way. H-AL says cymatics uses an AnalyserNode: the code has
+      none (a catch).
+- [ ] THE END GOAL (the author, 3 Dec, "a goal, not for now"): the USM as a proved site map. Every page drawn as one
+      static map (as if a static HTML app), each with its Lean-checked Cyc classes; the key missing pages greyed in,
+      the largest untouched branches ranked; the analysis report of the app and the basis of a site map whose
+      coverage is a theorem.

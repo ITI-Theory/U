@@ -16,12 +16,14 @@ import { displayName, isRenamed } from './names.js';
 import { rooted, setRooted, clearanceOk, setWho, PROFILES } from './who.js';
 import { teletype, trill, bleep, boot } from './nostromo.js';
 import { EVIDENCE_LABELS, createTourPlayer, extractTourBlock, parseTourBlock, presetIds, presetTour, resolveTour } from './tour.js';
+import { askSherlock, sherlockHud } from './sherlock-ask.js';
 
 const STORAGE = {
   mode: 'mother-mode',
   notebook: 'mother-notebook-url',
   bridge: 'mother-bridge-url',
   compare: 'mother-compare',
+  sherlock: 'mother-sherlock',
   persona: 'mother-persona',
   shellProfile: 'mother-shell-profile',
   history: 'mother-history',
@@ -31,7 +33,7 @@ const STORAGE = {
 const DEFAULT_BRIDGE = 'http://127.0.0.1:8765';
 // The programme's public notebook (NotebookLM is now served from notebook.google.com).
 const DEFAULT_NOTEBOOK = 'https://notebook.google.com/notebook/16368cb3-6c5f-47b3-8e79-781b77084944';
-const SLASH_COMMANDS = ['/help', '/obs', '/deck', '/persona mother', '/persona hal', '/compare on', '/compare off', '/speak on', '/speak off', '/speak diff', '/stop', '/observatory on', '/observatory off', '/tours', '/tour', '/play', '/clear', '/shell', '/path', '/path clear', '/who u', '/who scientist', '/teletype on', '/teletype off', '/feel <a mood>', '/film', '/wormhole'];
+const SLASH_COMMANDS = ['/help', '/sherlock', '/obs', '/deck', '/persona mother', '/persona hal', '/compare on', '/compare off', '/speak on', '/speak off', '/speak diff', '/stop', '/observatory on', '/observatory off', '/tours', '/tour', '/play', '/clear', '/shell', '/path', '/path clear', '/who u', '/who scientist', '/teletype on', '/teletype off', '/feel <a mood>', '/film', '/wormhole'];
 const COMPLETION_IDS = [...levels.map(level => level.id), ...questions.map(question => question.id), ...eras.map(era => era.id), ...presetIds()].sort();
 
 // NotebookLM has no system prompt, so observatory mode appends this to the question.
@@ -167,7 +169,7 @@ export function createMother({ getContext }) {
   terminal.setAttribute('role', 'dialog');
   terminal.setAttribute('aria-label', 'MOTHER interface');
   terminal.innerHTML = `
-    <header><span class="mother-title">MU/TH/UR // [T]-THEORY INTERFACE</span><nav class="mother-tabs" aria-label="MOTHER panel tabs"><button type="button" class="active" data-tab="chat">CHAT</button><button type="button" data-tab="shell">SHELL</button></nav><span class="mother-persona" role="radiogroup" aria-label="Notebook"><label><input type="radio" name="mother-persona" value="mother" autocomplete="off" /> MOTHER</label><label title="H-AL (Hologram Al): the author's private notebook; API mode only"><input type="radio" name="mother-persona" value="hal" autocomplete="off" /> H-AL</label></span><label class="mother-compare" title="Also ask the mainstream reference notebook and show what [T]-Theory adds (API mode)"><input type="checkbox" autocomplete="off" /> COMPARE</label><label class="mother-observatory" title="Observatory mode: answers end with a soma-tour that moves the Soma Machine through the views it describes"><input type="checkbox" autocomplete="off" /> OBSERVATORY</label><label class="mother-speak" title="Read answers aloud. H-AL uses the HAL 9000 Piper voice when the local bridge has it; otherwise the browser voice. /stop or Esc to silence."><input type="checkbox" autocomplete="off" /> SPEAK</label><button type="button" class="mother-close" aria-label="Close">X</button></header>
+    <header><span class="mother-title">MU/TH/UR // [T]-THEORY INTERFACE</span><nav class="mother-tabs" aria-label="MOTHER panel tabs"><button type="button" class="active" data-tab="chat">CHAT</button><button type="button" data-tab="shell">SHELL</button></nav><span class="mother-persona" role="radiogroup" aria-label="Notebook"><label><input type="radio" name="mother-persona" value="mother" autocomplete="off" /> MOTHER</label><label title="H-AL (Hologram Al): the author's private notebook; API mode only"><input type="radio" name="mother-persona" value="hal" autocomplete="off" /> H-AL</label></span><label class="mother-sherlock" title="ASK SHERLOCK (ISS-155): answers computed from the model and checked in Lean, no language model; a question he cannot read goes on to MOTHER or H-AL. Also: /sherlock QUESTION"><input type="checkbox" autocomplete="off" /> SHERLOCK</label><label class="mother-compare" title="Also ask the mainstream reference notebook and show what [T]-Theory adds (API mode)"><input type="checkbox" autocomplete="off" /> COMPARE</label><label class="mother-observatory" title="Observatory mode: answers end with a soma-tour that moves the Soma Machine through the views it describes"><input type="checkbox" autocomplete="off" /> OBSERVATORY</label><label class="mother-speak" title="Read answers aloud. H-AL uses the HAL 9000 Piper voice when the local bridge has it; otherwise the browser voice. /stop or Esc to silence."><input type="checkbox" autocomplete="off" /> SPEAK</label><button type="button" class="mother-close" aria-label="Close">X</button></header>
     <div class="mother-pane mother-pane-chat" data-pane="chat">
       <div class="mother-log" aria-live="polite"></div>
       <form class="mother-form"><span>&gt;</span><input class="mother-input" autocomplete="off" placeholder="ASK ABOUT THIS VIEW — /help FOR COMMANDS" /></form>
@@ -220,6 +222,9 @@ export function createMother({ getContext }) {
   modeSelect.addEventListener('change', syncPersona);
   globalThis.addEventListener?.('soma-names', syncPersona);
   syncPersona();
+  const sherlockInput = terminal.querySelector('.mother-sherlock input');
+  sherlockInput.checked = read(STORAGE.sherlock, 'off') === 'on';
+  sherlockInput.addEventListener('change', () => write(STORAGE.sherlock, sherlockInput.checked ? 'on' : 'off'));
   const compareInput = terminal.querySelector('.mother-compare input');
   compareInput.checked = read(STORAGE.compare, 'on') === 'on';
   compareInput.addEventListener('change', () => write(STORAGE.compare, compareInput.checked ? 'on' : 'off'));
@@ -735,6 +740,21 @@ export function createMother({ getContext }) {
     if (!question) return;
     input.value = '';
     if (accessGate(question)) return;
+    // ASK SHERLOCK (ISS-155): /sherlock, or the tick box; computed answers, no model
+    const toSherlock = question.match(/^\/sherlock\b\s*(.*)$/i);
+    let echoed = false;
+    if (toSherlock || sherlockInput.checked) {
+      const q = toSherlock ? toSherlock[1] || 'help' : question;
+      const asked = document.createElement('div');
+      asked.className = 'mother-line mother-question';
+      asked.textContent = `> ${question}`;
+      log.append(asked);
+      echoed = true;
+      const answer = await askSherlock(q, { base: import.meta.env?.BASE_URL ?? './' });
+      if (answer) { log.append(sherlockHud(answer)); log.scrollTop = log.scrollHeight; trill(0.2); return; }
+      if (toSherlock) { await type('SHERLOCK HAS NO READING FOR THAT. /sherlock help SAYS WHAT HE ANSWERS.'); return; }
+      await type('SHERLOCK HAS NO READING FOR THAT; ASKING ON.');
+    }
     if (question.startsWith('/') && handleCommand(question)) return;
     remember(question);
     voice.stop();
@@ -744,10 +764,12 @@ export function createMother({ getContext }) {
     const parent = thread.parentOf(turn);
     const followUp = parent ? `\n\nThis follows an earlier question in the same conversation: "${parent.q}"` : '';
     const prompt = composePrompt(question, context) + followUp + (observatoryInput.checked ? observatoryInstruction() : '');
-    const asked = document.createElement('div');
-    asked.className = 'mother-line mother-question';
-    asked.textContent = `> ${question}`;
-    log.append(asked);
+    if (!echoed) {
+      const asked = document.createElement('div');
+      asked.className = 'mother-line mother-question';
+      asked.textContent = `> ${question}`;
+      log.append(asked);
+    }
     if (departure) {
       const d = document.createElement('div');
       d.className = 'mother-line mother-departure';
