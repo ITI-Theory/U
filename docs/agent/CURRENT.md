@@ -6,7 +6,7 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (2 Dec 2026, morning: the look kept, the map whole, every view and button swept)
+## Now (3 Dec 2026, night: the Any map in Lean, ASK SHERLOCK, the simulator; 2 Dec: the look, the map, the sweep)
 
 - **1–2 Dec, the author's UAT through the night (ISS-149, ISS-150).** THE MAP (pages.js), the window manager (TILE/MAX, THE
   BAR, MOTHER attached, the pager's five desks with USC's own), the voyage (YOU, the walls, THROUGH, TUNNEL). The look
@@ -16,7 +16,14 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   ISS-152 the library (the HTML editions in the app), ISS-153 the rooms (ROOMS ▾: library, nightclub, observatory).
 - **ISS-154, the sweep.** H-AL's scope of the views (uat/hal-views-2026-12-02.md; HAL-UAT's conversation restarted, it
   had passed 50 MB). `npm run check:buttons` (on a frozen build, BASE=...): 67 views, 987 buttons, none dead, none
-  covered after the fixes. Open: three DEV decisions for the author, LIMBIC ▸'s hang, H-AL's unbuilt items.
+  covered after the fixes. Open: LIMBIC ▸'s hang, H-AL's unbuilt items. SETTINGS › START AT (11D by default).
+- **3 Dec: ISS-155, the Any map, in Lean** (`make -C sherlock anymap`; sherlock/AnyMap, Tools/AnyMap.lean,
+  AnyMapQueries). Any bounded by OpenCyc (NextKB): 45,198 located classes, 135,594 possible scenes; the machine shows 73.
+  The higher levels, WHAT NEXT, the simulator's ingredients and recipes, THE AREAS (15 books + life, roots, authorities,
+  Biology 2e and Physical Geology chapters). The tool rule (stored): prototype anywhere, the end tool is Lean.
+  App: ASK SHERLOCK in MOTHER (sherlock-ask.js, no model), THE SIMULATOR (sim.html), THE FILTERS (fx.js: neon,
+  Kandinsky, kaleidoscope, CRT, VHS, thermal, trails). H-AL on music and the simulator: uat/hal-music-reality-2026-12-03.md.
+  The end goal (the author's): the USM as a proved site map, missing pages greyed.
 
 ## Before (30 Nov 2026, night: the vessel, the body map, meta-Sherlock; the ISS-130 sprint before it)
 
