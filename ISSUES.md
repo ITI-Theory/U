@@ -11187,8 +11187,14 @@ feedback); MOTHER's CRT, green and amber phosphors (20261008_190711); the telesc
       phosphor, VHS tracking and video feedback, strobe (with a photosensitivity warning and a cap), film grain, vignette,
       bloom, chromatic aberration; the same filters for every view as one RICE switch.
 - [x] (3 Dec, Copilot) THE OBSERVATORY's doors (THEMED): the dome over Glarus, the deep sky, T-0's system, the worlds.
-- [ ] THE OBSERVATORY: the dome over Glarus (sky.html), the deep sky (deep.html) and the worlds through the telescope's
-      eyepiece (its field of view, magnification and the seeing), the made-up bodies labelled as made up.
+- [x] THE OBSERVATORY: the dome over Glarus (sky.html), the deep sky (deep.html) and the worlds through the telescope's
+      eyepiece (its field of view, magnification and the seeing), the made-up bodies labelled as made up. (3 Dec,
+      Copilot) THE EYEPIECE in sky.html: a 200 mm f/6 telescope with a 48, 16 or 6 mm eyepiece (×25, ×75, ×200); the
+      true field the eyepiece's 52° over the magnification (42′ at ×75); the faintest star the naked-eye limit plus the
+      aperture's 5 log(200/7) = +7.3 mag; the seeing (`?seeing=`, 2″) a shimmer, plain at ×200; a round field stop
+      saying "A MADE-UP SKY". The made-up catalogue stops at magnitude 7, so the eyepiece adds the deep field: the stars
+      to its limit by the same law, N(<m) = 10^(0.5 m + 0.7), about 400 in the ×75 field, seeded by where it points.
+      bld/app-audit/eyepiece-*.png. Not yet: the worlds (T-0's bodies) placed in this sky.
 
 ## ISS-154: Every view, every button: the sweep, H-AL's scope, and the pictures held to the author's — OPEN
 

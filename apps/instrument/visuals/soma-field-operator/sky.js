@@ -17,6 +17,17 @@ const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const LOW = params.get('quality') === 'low';
 
+// THE EYEPIECE (ISS-153, THE OBSERVATORY: "the worlds through the telescope's eyepiece, its field of view,
+// magnification and the seeing"): a 200 mm f/6 telescope and three eyepieces. The magnification is the focal length
+// over the eyepiece's; the true field the eyepiece's apparent field (52°) over the magnification; the faintest star the
+// naked-eye limit plus the aperture's gain over the eye's 7 mm pupil, 5 log(D / 7); the seeing (`?seeing=`, arcseconds)
+// a slow shimmer of that size, plain at ×200 and lost at ×25. The sky stays made up and says so.
+export const SCOPE = { aperture: 200, focal: 1200, afov: 52, eyepieces: [48, 16, 6] };
+export const eyepieceView = mm => {
+  const mag = SCOPE.focal / mm;
+  return { mm, mag, field: SCOPE.afov / mag, gain: 5 * Math.log10(SCOPE.aperture / 7) };
+};
+
 /** Walker's law: the sky's rise over natural at 45° towards a town of P people at d km. */
 export const walker = (P, dkm) => 0.01 * P * dkm ** -2.5;
 /** The naked-eye limiting magnitude for a sky of S mag/arcsec². */
@@ -43,7 +54,8 @@ function bbColour(T) {
 
 async function main() {
   const data = await fetch('./terrain/sky.json').then(r => r.json());
-  const state = { site: Number(params.get('site') ?? 0), lights: Number(params.get('lights') ?? 1), air: Number(params.get('air') ?? 0.08),
+  let eye = null;   // the eyepiece in use (null: the naked eye)
+const state = { site: Number(params.get('site') ?? 0), lights: Number(params.get('lights') ?? 1), air: Number(params.get('air') ?? 0.08),
     lst: Number(params.get('lst') ?? 20), run: false, yaw: Math.PI, pitch: 0.42, fov: 70, dark: null };
   let site, towns, I45, numbers = {};
 
@@ -189,7 +201,7 @@ void main() {
   function update() {
     const scale = state.lights * airFactor(state.air);
     const art = 0.5 * I45 * scale, S = S_NATURAL - 2.5 * Math.log10(1 + art);
-    const k = extinction(state.air, site.height), lim = nelm(S);
+    const k = extinction(state.air, site.height), lim = nelm(S) + (eye ? eye.gain : 0);
     skyMat.uniforms.uScale.value = scale; skyMat.uniforms.uBg.value = 1 + art;
     common.uK.value = k; starMat.uniforms.uNELM.value = lim;
     numbers = { S, nelm: lim, bortle: bortle(S), k, vis: visibilityKm(state.air, site.height), hidden: site.hidden, I45, art, visible: countVisible(lim, k) };
@@ -221,7 +233,7 @@ void main() {
     const f = state.fov / innerHeight * Math.PI / 180;
     state.yaw = drag[2] + (e.clientX - drag[0]) * f; state.pitch = Math.max(-0.3, Math.min(1.55, drag[3] + (e.clientY - drag[1]) * f));
   });
-  renderer.domElement.addEventListener('wheel', e => { state.fov = Math.max(15, Math.min(100, state.fov * (1 + e.deltaY * 0.001))); e.preventDefault(); }, { passive: false });
+  renderer.domElement.addEventListener('wheel', e => { if (eye) { e.preventDefault(); return; } state.fov = Math.max(15, Math.min(100, state.fov * (1 + e.deltaY * 0.001))); e.preventDefault(); }, { passive: false });
 
   $('sk-sites').innerHTML = data.sites.map((s, i) => `<button type="button" data-i="${i}">${s.name} · ${s.height} m</button>`).join('');
   for (const b of document.querySelectorAll('#sk-sites button')) b.onclick = () => setSite(Number(b.dataset.i));
@@ -234,6 +246,67 @@ void main() {
   $('sk-dark').onclick = () => {
     if (state.dark === null) { state.dark = state.lights; state.lights = 0; } else { state.lights = state.dark; state.dark = null; }
     $('sk-lights').value = state.lights; $('sk-dark').classList.toggle('off', state.dark === null); update();
+  };
+  const seeing = Number(params.get('seeing') ?? 2);
+  // THE DEEP FIELD: the catalogue stops at magnitude 7 (MMAX); a telescope reaches its limit, so in the eyepiece the
+  // stars between are drawn as the same law gives them, N(<m) = 10^(0.5 m + 0.7) over the sky's 41,253 square degrees,
+  // across three fields round where it points (seeded by the place, so a view keeps its stars; panning brings new ones)
+  const DEEP_MAX = 1500;
+  const deepGeo = new THREE.BufferGeometry();
+  const deepPos = new Float32Array(DEEP_MAX * 3), deepSize = new Float32Array(DEEP_MAX), deepAlpha = new Float32Array(DEEP_MAX);
+  deepGeo.setAttribute('position', new THREE.BufferAttribute(deepPos, 3));
+  deepGeo.setAttribute('aSize', new THREE.BufferAttribute(deepSize, 1));
+  deepGeo.setAttribute('aAlpha', new THREE.BufferAttribute(deepAlpha, 1));
+  const deep = new THREE.Points(deepGeo, new THREE.ShaderMaterial({
+    transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: 'attribute float aSize, aAlpha; varying float vA; void main() { vA = aAlpha; gl_Position = vec4(position.xy, 0.0, 1.0); gl_PointSize = aSize; }',
+    fragmentShader: 'varying float vA; void main() { float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard; gl_FragColor = vec4(vec3(1.0, 0.97, 0.92), vA * smoothstep(0.5, 0.05, d)); }',
+  }));
+  deep.frustumCulled = false;
+  const deepScene = new THREE.Scene(), deepCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  deepScene.add(deep);
+  let deepStars = [], deepCell = '';
+  function deepField(lim) {
+    const f = eye.field * Math.PI / 180, cy = Math.round(state.yaw / f), cp = Math.round(state.pitch / f), key = `${eye.mm}|${cy}|${cp}|${lim.toFixed(1)}`;
+    if (key === deepCell) return;
+    deepCell = key;
+    const R = rng(cy * 7919 + cp * 104729 + eye.mm), sq = (3 * eye.field) ** 2;
+    const count = Math.min(DEEP_MAX, Math.round((10 ** (0.5 * lim + 0.7) - 10 ** (0.5 * MMAX + 0.7)) / 41253 * sq));
+    const lo = 10 ** (0.5 * MMAX), hi = 10 ** (0.5 * lim);
+    deepStars = Array.from({ length: Math.max(0, count) }, () => ({ yaw: (cy + 3 * (R() - 0.5)) * f, pitch: (cp + 3 * (R() - 0.5)) * f,
+      m: 2 * Math.log10(lo + R() * (hi - lo)) }));
+  }
+  function drawDeep(lim) {
+    deepField(lim);
+    const half = eye.field / 2 * Math.PI / 180, rpx = 0.4 * Math.min(innerWidth, innerHeight), t = common.uTime.value;
+    const sx = rpx / (innerWidth / 2), sy = rpx / (innerHeight / 2), pr = renderer.getPixelRatio();
+    const jitter = seeing / 3600 * Math.PI / 180 * 0.5;
+    const jx = jitter * (Math.sin(t * 8.7 + 2) + Math.sin(t * 13.1)), jy = jitter * (Math.sin(t * 7.1) + Math.sin(t * 11.3 + 1));
+    deepStars.forEach((st, i) => {
+      deepPos[i * 3] = (state.yaw - st.yaw + jx) * Math.cos(state.pitch) / half * sx;
+      deepPos[i * 3 + 1] = 0.08 + (st.pitch - state.pitch + jy) / half * sy;
+      const over = Math.max(0, Math.min(1, (lim - st.m) / 6));
+      deepSize[i] = (1.2 + 2.4 * over) * pr;
+      deepAlpha[i] = 0.18 + 0.82 * over;
+    });
+    deepGeo.setDrawRange(0, deepStars.length);
+    for (const a of ['position', 'aSize', 'aAlpha']) deepGeo.attributes[a].needsUpdate = true;
+    renderer.autoClear = false;
+    renderer.render(deepScene, deepCam);
+    renderer.autoClear = true;
+  }
+
+  // the eyepiece: OFF (the naked eye) › 48 mm › 16 mm › 6 mm › OFF; the naked eye's field kept for the way back
+  let k0 = 0, nakedFov = state.fov;
+  $('sk-eye').onclick = () => {
+    if (!eye) nakedFov = state.fov;
+    k0 = (k0 + 1) % (SCOPE.eyepieces.length + 1);
+    eye = k0 ? eyepieceView(SCOPE.eyepieces[k0 - 1]) : null;
+    state.fov = eye ? eye.field : nakedFov;
+    $('sk-eye').textContent = eye ? `EYEPIECE ${eye.mm} mm · ×${eye.mag}` : 'EYEPIECE';
+    $('sk-eye').classList.toggle('off', !eye);
+    $('sk-eyepiece').hidden = !eye;
+    update();
   };
   setSite(Math.min(data.sites.length - 1, state.site));
 
@@ -248,6 +321,11 @@ void main() {
     const az = Math.PI - state.yaw;   // the yaw to an azimuth from the north
     const look = new THREE.Vector3(Math.cos(state.pitch) * Math.sin(az), Math.sin(state.pitch), -Math.cos(state.pitch) * Math.cos(az));
     camera.position.set(0, 0, 0); camera.lookAt(look);
+    if (eye) {   // the seeing: the air's cells move the image by about `seeing` arcseconds, a few times a second
+      const a = seeing / 3600 * Math.PI / 180, t = common.uTime.value;
+      camera.rotateX(a * 0.5 * (Math.sin(t * 7.1) + Math.sin(t * 11.3 + 1)));
+      camera.rotateY(a * 0.5 * (Math.sin(t * 8.7 + 2) + Math.sin(t * 13.1)));
+    }
     const azDeg = ((az * 180 / Math.PI) % 360 + 360) % 360;
     $('sk-compass').textContent = `◂ ${compass(azDeg - 45)} · ${compass(azDeg)} ${azDeg.toFixed(0)}° · ${compass(azDeg + 45)} ▸`;
     const top = towns[0];
@@ -258,8 +336,11 @@ void main() {
       `THE ZENITH ~${numbers.S.toFixed(2)} mag/arcsec² · BORTLE ~${numbers.bortle}`,
       `NAKED-EYE LIMIT ~${numbers.nelm.toFixed(1)} mag · ~${numbers.visible.toLocaleString()} STARS ABOVE THE MOUNTAINS`,
       `THE BRIGHTEST GLOW: ${compass(top.az)} ${top.az.toFixed(0)}°, A TOWN OF ~${top.pop.toLocaleString()} AT ${top.d.toFixed(0)} km${top.behind > 3 ? ' (BEHIND THE MOUNTAINS)' : ''}`,
-      `STAR TIME ${state.lst.toFixed(1)} h · THE POLE ${site.lat.toFixed(0)}° UP IN THE NORTH`].join('\n');
+      `STAR TIME ${state.lst.toFixed(1)} h · THE POLE ${site.lat.toFixed(0)}° UP IN THE NORTH`,
+      ...(eye ? [`THE EYEPIECE: ${eye.mm} mm IN A ${SCOPE.aperture} mm f/${SCOPE.focal / SCOPE.aperture} · ×${eye.mag} · TRUE FIELD ${eye.field < 1 ? `${(eye.field * 60).toFixed(0)}′` : `${eye.field.toFixed(1)}°`}`,
+        `SEEING ${seeing}″ · THE FAINTEST STAR ~${numbers.nelm.toFixed(1)} mag (+${eye.gain.toFixed(1)} FROM THE APERTURE)`] : [])].join('\n');
     renderer.render(scene, camera);
+    if (eye) drawDeep(numbers.nelm);
   });
   window.sky = { get numbers() { return numbers; }, walker, nelm, bortle, sites: data.sites.map(s => s.name),
     set(p) { if ('site' in p) setSite(p.site); if ('lights' in p) state.lights = p.lights; if ('air' in p) state.air = p.air; if ('lst' in p) state.lst = p.lst; if ('fov' in p) state.fov = p.fov; update(); },

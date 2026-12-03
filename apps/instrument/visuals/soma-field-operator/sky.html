@@ -17,6 +17,9 @@
   #sk-sites button { font: 700 10px 'Space Mono', monospace; color: #6fbf95; background: #0d1f17; border: 0; padding: 5px 8px; cursor: pointer; text-align: left; }
   #sk-sites button.on { color: #021; background: #39ff9e; }
   #sk-hud { position: fixed; top: 48px; right: 14px; text-align: right; color: #ff4fd8; text-shadow: 0 0 8px rgba(255,79,216,.5); white-space: pre; }
+  #sk-eyepiece { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 46%, transparent 0, transparent 40vmin, rgba(160,160,170,.35) calc(40vmin + 1px), #000 calc(40vmin + 4px)); }
+  #sk-eyepiece[hidden] { display: none; }
+  #sk-eyepiece span { position: absolute; left: 50%; top: calc(46% + 41vmin); transform: translateX(-50%); color: rgba(200,255,224,.7); letter-spacing: .14em; font-size: 10px; }
   #sk-compass { position: fixed; left: 50%; bottom: 58px; transform: translateX(-50%); color: rgba(200,255,224,.7); letter-spacing: .2em; }
   #sk-note { position: fixed; left: 14px; bottom: 84px; max-width: 560px; color: rgba(200,255,224,.75); }
   #sk-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 8px 12px; background: linear-gradient(transparent, rgba(0,0,0,.85) 40%); }
@@ -28,6 +31,7 @@
 </head>
 <body>
 <div id="sk-view"></div>
+<div id="sk-eyepiece" hidden aria-hidden="true"><span>A MADE-UP SKY · its stars and worlds are generated</span></div>
 <div id="sk-title">THE WORLDS · THE SKY OVER GLARUS<small id="sk-sub"></small></div>
 <nav class="worlds-nav"><a href="./terrain.html">GLARUS</a><a class="on" href="./sky.html">THE SKY</a><a href="./moon.html?world=t1">T-1 · MOON</a><a href="./system.html">T-0 · SYSTEM</a><a href="./deep.html">D · DEEP SKY</a></nav>
 <div id="sk-sites"></div>
@@ -40,6 +44,7 @@
   <label>STAR TIME <input id="sk-time" type="range" min="0" max="24" step="0.05" value="20" /><span id="sk-time-v"></span></label>
   <button type="button" id="sk-run" class="off">TURN ▸</button>
   <button type="button" id="sk-dark" class="off">LIGHTS OUT</button>
+<button type="button" id="sk-eye" class="off" title="The telescope: a 200 mm f/6 with a 48, 16 or 6 mm eyepiece (×25, ×75, ×200); press again for the next, then the naked eye">EYEPIECE</button>
   <span style="flex:1"></span>
   <a href="./terrain.html" style="color:#6fbf95">◂ back to Glarus</a>
 </div>
