@@ -558,7 +558,10 @@ function createBulb() {
 // tunnel; violet haze. With a score: awe opens the cave (the inversion scale), safety
 // warms the neon, fear narrows the tunnel and turns it cold and hard, grief takes the
 // colour out, pre-verbal deepens the fractal; Phi is the speed and the glow, POKE a flash.
-// uBeat is left for the sound (a kick lights the veins).
+// THE BEAT (beat.js) is uBeat: a kick lights the veins. FRACTAL FEATURES (ISS-155: "a cave of one fractal, its
+// features of another"): Menger-sponge crystals set into the tunnel's wall, one every 1.3 along it, turned round
+// it by the golden angle, at three quarters of its radius (so the flight line stays clear however fear narrows it);
+// gold, turning slowly, swelling on the beat.
 export const CAVE_PERIOD = 40;
 export function cavePath(z) {
   return [0.32 * Math.sin(z * 0.15708) + 0.12 * Math.sin(z * 0.471239), 0.22 * Math.sin(z * 0.314159 + 1.0)];
@@ -583,6 +586,30 @@ vec3 neon(float t) {
 float caveScale() { return uScore > 0.5 ? 1.08 + 0.32 * uA : 1.15 + 0.12 * sin(uTime * 0.03); }
 float tubeR() { return uScore > 0.5 ? 0.2 - 0.09 * uF : 0.2; }
 float gCut; // 1 where the carved tunnel, not the fractal, is the nearest surface
+float gFeat; // 1 where a crystal (the second fractal) is the nearest surface
+// a Menger sponge of half-size s centred on the origin (three levels)
+float menger(vec3 p, float s) {
+  p /= s;
+  vec3 q = abs(p);
+  float d = max(q.x, max(q.y, q.z)) - 1.0, sc = 1.0;
+  for (int m = 0; m < 3; m++) {
+    vec3 a = mod(p * sc, 2.0) - 1.0;
+    sc *= 3.0;
+    vec3 r = abs(1.0 - 3.0 * abs(a));
+    float c = (min(max(r.x, r.y), min(max(r.y, r.z), max(r.z, r.x))) - 1.0) / sc;
+    d = max(d, c);
+  }
+  return d * s;
+}
+mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+float crystal(vec3 p) {
+  float cell = floor(p.z / 1.3), zc = (cell + 0.5) * 1.3, a = cell * 2.39996;
+  vec3 c = vec3(path(zc) + tubeR() * 0.74 * vec2(cos(a), sin(a)), zc);
+  vec3 l = p - c;
+  l.xy *= rot(uTime * 0.3 + cell);
+  l.yz *= rot(uTime * 0.21 + cell * 0.7);
+  return menger(l, 0.034 * (1.0 + 0.35 * uBeat));
+}
 float de(vec3 p, out vec4 orb) {
   vec3 q = p;
   float sc = 1.0; orb = vec4(1e3);
@@ -599,7 +626,9 @@ float de(vec3 p, out vec4 orb) {
   float d = 0.25 * abs(q.y) / sc;
   float cut = tubeR() - length(p.xy - path(p.z));
   gCut = step(d, cut);
-  return max(d, cut);
+  float cave = max(d, cut), f = crystal(p);
+  gFeat = step(f, cave);
+  return min(cave, f);
 }
 void main() {
   vec2 ndc = ((gl_FragCoord.xy - uView.xy) / uView.zw) * 2.0 - 1.0;
@@ -615,7 +644,8 @@ void main() {
     float d = de(p, orb);
     // the glow gathers from the fractal only, not right beside the camera, and by the length
     // travelled (not per step), so rays grazing a wall do not pile it up
-    glow += (1.0 - gCut) * smoothstep(0.03, 0.35, t) * neon(hue0 + orb.w * 0.6 + p.z * 0.02) * exp(-d * 90.0) * min(d * 0.85, 0.02) * 1.6;
+    glow += (1.0 - gCut) * (1.0 - gFeat) * smoothstep(0.03, 0.35, t) * neon(hue0 + orb.w * 0.6 + p.z * 0.02) * exp(-d * 90.0) * min(d * 0.85, 0.02) * 1.6;
+    glow += gFeat * vec3(1.0, 0.8, 0.45) * exp(-d * 140.0) * min(d, 0.02) * (1.0 + 2.0 * uBeat);
     if (d < 0.00035 * (1.0 + t * 4.0)) { hit = true; break; }
     t += d * 0.85;
     steps += 1.0;
@@ -625,7 +655,7 @@ void main() {
   vec3 col = fogC;
   if (hit) {
     vec3 p = ro + dir * t;
-    float cutHit = gCut;
+    float cutHit = gCut, featHit = gFeat;
     vec4 o2;
     float e = 0.0004 * (1.0 + t * 4.0);
     vec3 n = normalize(vec3(
@@ -647,6 +677,11 @@ void main() {
     emit *= 0.2 + 0.8 * smoothstep(0.04, 0.35, t);
     float rim = pow(1.0 - abs(dot(n, -dir)), 3.0);
     col = stone * (0.2 + 0.8 * diff) * ao + emit * (0.4 + 0.6 * ao) + rim * 0.25 * (1.0 - 0.8 * cutHit) * hue;
+    if (featHit > 0.5) {
+      // a crystal: gold glass with the neon's hue in it, its faces lit by the tunnel's light, its rim bright
+      vec3 cry = mix(vec3(1.0, 0.82, 0.45), neon(hue0 + 0.5 + p.z * 0.05), 0.35);
+      col = cry * (0.25 + 0.75 * diff) * (0.6 + 0.4 * ao) + cry * rim * (1.2 + 1.5 * uBeat) + cry * (0.15 + 0.6 * uBeat);
+    }
     col = mix(col, fogC, 1.0 - exp(-t * 0.55));
   }
   col += glow * glowK;

@@ -11284,7 +11284,11 @@ cosmic web, galaxy clusters, swarms, the universe as a class).
       place in its TILE, a page's scene), with any canvases stacked on it (a 2D label layer over the 3D), drawn again
       through fx.js's shader just above it, so the panels and bars stay crisp. The glass brain in NEON, the cathedral in
       KANDINSKY, Glarus, the voyage: bld/app-audit/fxo-*.png. check:televator passes.
-- [ ] Fractal features in the fractal cave (a cave of one fractal, its features of another).
+- [x] Fractal features in the fractal cave (a cave of one fractal, its features of another). (3 Dec, Copilot) The neon
+      cave (an Apollonian packing) now has Menger-sponge crystals set into its wall (flight3d.js `crystal`): one every
+      1.3 along the tunnel, turned round it by the golden angle, at three quarters of its radius so the flight line
+      stays clear; gold glass with the neon's hue, turning, swelling and brightening on THE BEAT.
+      bld/app-audit/cave-crystals.png.
 - [ ] The built recipes' actors (the bloodstream's classes are drawn by voyage.html, not here: link, or share the actors).
 - [x] THE AREAS in Lean (sherlock/AnyMap/Areas.lean; 3 Dec): the fifteen books and LIFE, each its OpenCyc roots, its
       open authority (licence as on the local copy; the ones not on this machine say "read the licence of the copy
