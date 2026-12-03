@@ -10948,9 +10948,13 @@ back and the panels over the split view (fixed, ISS-138). Each finding below, in
       thread never. bld/app-audit/graph-drill.png.
 - [ ] The same card in the brain's own place (the mind chamber's thoughts) and the board (the USC screen has it, 3 Dec);
       and the claim's card beside it (a claim to its paper, its chats, its issue: the USC screen's box above, done).
-- [ ] (THE CHART TABLE) "if not uploaded, we have it local ... so we can also see other pdfs, such as the openstax
+- [x] (THE CHART TABLE) "if not uploaded, we have it local ... so we can also see other pdfs, such as the openstax
       relevant books": the shelf served from the local build through the bridge, and the floor's other reading
-      (OpenStax, CC BY) on the card.
+      (OpenStax, CC BY) on the card. (3 Dec, Copilot) Every paper and book on the card now has READ IT HERE ▸, its
+      place in THE LIBRARY, which reads the local build (the dev server's shelves, not the bridge), uploaded or not; and
+      THE OPEN TEXTBOOKS: the chapters about what the floor shows, from the Any map (the floor's Cyc classes against
+      each chapter's), each with its book's licence as on the local copy (the stellar floor: Astronomy 2e's chapters
+      1, 15, 18, 22). bld/app-audit/chart-shelf.png.
 - [x] (CYMATICS, Copilot's) the readout says "THE SAND ON STILL LINES: NaN%" before the sand has settled.
       (1 Dec 18:3x, Copilot: fixed, the plate still gives 1, not 0/0; check:cymatics asserts no NaN.)
 - [x] (THE FIELD AROUND YOU) "clicked on project, body rotates, all blank ... stuck": a way back from PROJECT (a key, a

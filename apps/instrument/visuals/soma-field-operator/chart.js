@@ -24,6 +24,20 @@ const ERAS = data.eras;
 const BANDS = [...new Set(ERAS.map(e => e.band))];
 const BAND_COLOURS = { cosmic: '#5ee7ff', geological: '#ff9f43', palaeontology: '#56f0a2', human: '#ffd166', philosophy: '#b388ff' };
 const books = new Map((data.shelf?.books ?? []).map(b => [b.slug, b]));
+// THE SHELF HERE (ISS-149; the author, 1 Dec: "if not uploaded, we have it local ... so we can also see other pdfs, such
+// as the openstax relevant books"): every paper and book also opens in THE LIBRARY, which reads the local build; and
+// the floor's other reading, the open textbooks' chapters about what the floor shows (the Any map: the floor's Cyc
+// classes against each chapter's, AnyMap.Areas), with each book's licence as on its local copy
+let anymap = null;
+fetch('./model/anymap.json').then(r => (r.ok ? r.json() : null)).then(d => { anymap = d; draw(); }).catch(() => {});
+function textbookReading(l) {
+  const cls = anymap?.scenes?.find(s => s.id === l.id)?.classes ?? [];
+  if (!cls.length) return [];
+  return (anymap.chapters ?? []).flatMap(a => {
+    const auth = anymap.areas?.find(x => x.id === a.area)?.authority ?? '';
+    return a.list.filter(c => c.classes.some(x => cls.includes(x))).map(c => ({ title: c.title, auth, via: c.classes.filter(x => cls.includes(x)) }));
+  });
+}
 // which domain books suit a floor's sector: the shelf's reading order, a choice of the chart table's, not a claim
 const SECTOR_BOOKS = {
   'micro-physical': ['ttheory-book-physics', 'ttheory-book-formal-mathematics'],
@@ -208,8 +222,8 @@ function drawMap() {
 }
 
 // the documents
-const link = (url, title, sub) => url ? `<a class="item" href="${esc(url)}" target="_blank" rel="noopener">${esc(title)} <b class="out">↗</b><small>${esc(sub)}</small></a>`
-  : `<div class="item">${esc(title)}<small>${esc(sub)}</small></div>`;
+const link = (url, title, sub, id) => (url ? `<a class="item" href="${esc(url)}" target="_blank" rel="noopener">${esc(title)} <b class="out">↗</b><small>${esc(sub)}</small></a>`
+  : `<div class="item">${esc(title)}<small>${esc(sub)}</small></div>`) + (id ? `<a class="here-link" href="./library.html?open=${encodeURIComponent(id)}">READ IT HERE ▸</a>` : '');
 const pub = r => r.doi ? `doi:${r.doi}` : (r.status === 'pending-upload' ? 'not yet uploaded' : (r.publication_label ?? r.status ?? ''));
 
 function bodyFor(l) {
@@ -226,13 +240,16 @@ function bodyFor(l) {
       + `<h3>In plain words</h3><p>${esc(l.explain?.general ?? '')}</p>`;
   }
   if (state.tab === 'papers') {
-    const papers = (l.resolved_sources ?? []).map(r => link(r.doi ? r.url : null, r.title, `${r.id} · ${pub(r)}`)).join('') || '<p class="note">No paper names this floor.</p>';
-    const coll = (l.related_collections ?? []).map(r => link(r.doi ? r.url : null, r.title, `${r.id} · ${pub(r)}`)).join('');
+    const papers = (l.resolved_sources ?? []).map(r => link(r.doi ? r.url : null, r.title, `${r.id} · ${pub(r)}`, r.id)).join('') || '<p class="note">No paper names this floor.</p>';
+    const coll = (l.related_collections ?? []).map(r => link(r.doi ? r.url : null, r.title, `${r.id} · ${pub(r)}`, r.id)).join('');
     const shelf = [...(SECTOR_BOOKS[l.sector] ?? []), ...ALWAYS].map(s => books.get(s)).filter(Boolean)
-      .map(b => link(b.doi ? b.url : null, b.title, `${b.id} · ${pub(b)}`)).join('');
+      .map(b => link(b.doi ? b.url : null, b.title, `${b.id} · ${pub(b)}`, b.id)).join('');
+    const open = textbookReading(l);
+    const reading = open.length ? open.map(c => `<div class="item">${esc(c.title)}<small>${esc(c.auth)} · about ${esc(c.via.join(', '))}</small></div>`).join('')
+      : '<p class="note">No open textbook chapter is about what this floor shows (the Any map counts the chapters).</p>';
     const ch = (data.shelf?.chapters?.[l.id] ?? []).map(t => `<div class="item">${esc(t)}<small>the Field Atlas course</small></div>`).join('') || '<p class="note">No course chapter maps this floor.</p>';
-    return `<h2>${esc(l.label)}: the papers</h2><p class="note">From Dist/PAPERS.yaml: a DOI opens the published PDF.</p>${papers}${coll ? `<h3>In the collected works</h3>${coll}` : ''}`
-      + `<h3>The books</h3>${shelf}<h3>The course chapters</h3>${ch}`;
+    return `<h2>${esc(l.label)}: the papers</h2><p class="note">From Dist/PAPERS.yaml: a DOI opens the published PDF; READ IT HERE the local build, uploaded or not.</p>${papers}${coll ? `<h3>In the collected works</h3>${coll}` : ''}`
+      + `<h3>The books</h3>${shelf}<h3>The course chapters</h3>${ch}<h3>The open textbooks</h3>${reading}`;
   }
   if (state.tab === 'eras') {
     const here = ERAS.filter(e => floorOf(e.level) === l.id);
