@@ -60,12 +60,12 @@ await page.keyboard.press(' ');
 ok((await st()).pokes === 2, 'space pokes too');
 await page.screenshot({ path: `${out}poke.png` });
 
-await page.goto(`${base}/ship.html?skin=silver&density=40&sketch=0.25`);
+await page.goto(`${base}/ship.html?skin=silver&density=40&sketch=0.25&cockpit=flat`);   // the flat cockpit: the canopy frame
 await page.waitForFunction(() => window.ship, null, { timeout: 30000 });
 s = await st();
 ok(s.skin === 'silver' && s.density === 40 && s.sketch === 0.25, 'the address sets the skin, the density and the sketch');
 
-// the cockpit (phase 3): ENTER, the canopy the app's own level view, the lever and the drums its address, the horn a poke
+// the flat cockpit (phase 3; ?cockpit=flat since the 3D one, 3 Dec): ENTER, the canopy the app's own level view, the lever and the drums its address, the horn a poke
 await page.click('#sh-enter');
 await page.waitForFunction(() => document.body.classList.contains('in-cockpit'), null, { timeout: 15000 });
 let c = await page.evaluate(() => window.ship.cockpit);
@@ -104,6 +104,31 @@ if ((await page.evaluate(() => window.ship?.cockpit?.level)) !== 'stellar') {
 }
 ok(/ITS CLOCK/.test(await page.textContent('#sh-level-clock')) && /FIELD scalar, oscillating/.test(await page.textContent('#sh-level-clock')), `the cockpit's clock and field: ${(await page.textContent('#sh-level-clock')).slice(0, 70)}`);
 { const ck = await page.evaluate(() => ({ c: window.ship?.cockpit, url: location.href, cls: document.body.className })); ok(ck.c?.level === 'stellar', `the address opens the cockpit at a floor (${ck.c?.level}; ${ck.url.split('/').pop()}; ${ck.cls})`); }
+// the 3D cockpit (cockpit3d.js; the author, 3 Dec): one screen; the dome projects THE WORLDS, a world becomes the
+// target, the televator's arc and the keys move the floor, Esc goes outside
+await page.goto(`${base}/ship.html?view=cockpit&level=human-vertebrate`);
+await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null, { timeout: 90000 }).catch(() => {});
+{
+  const k3 = await page.evaluate(() => window.ship.cockpit);
+  ok(k3.cockpit3d?.running && await page.locator('.cp3-canvas').isVisible() && !(await page.evaluate(() => document.querySelector('#sh-canopy').getAttribute('src'))),
+    `3D: the cockpit drawn, no canopy frame loaded (the target ${k3.cockpit3d?.target})`);
+  await page.keyboard.press('m');
+  ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.dome)) === true, 'the dome: M projects THE WORLDS');
+  await page.keyboard.press('3');
+  await page.waitForTimeout(300);
+  ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.target)) === 't3' && new URL(page.url()).searchParams.get('world') === 't3'
+    && (await page.textContent('.cp3-panel--right')).includes('T-3'), 'a world: 3 makes T-3 the target (the address, the TARGET panel)');
+  await page.locator('.cp3-tick[data-floor="0"] rect').click({ force: true });
+  await page.waitForTimeout(300);
+  ok((await page.evaluate(() => window.ship.cockpit.level)) === 'quantum-foam', 'the televator\'s arc: a click on its first floor');
+  await page.keyboard.press('ArrowUp');
+  await page.waitForTimeout(300);
+  const up = await page.evaluate(() => window.ship.cockpit.level);
+  ok(up !== 'quantum-foam' && (await page.textContent('.cp3-hud')).includes('FLOOR 2/21'), `↑: up a floor (${up})`);
+  await page.screenshot({ path: `${out}cockpit3d.png` });
+  await page.keyboard.press('Escape');
+  ok((await st()).view === 'dock' && !(await page.evaluate(() => window.ship.cockpit.cockpit3d.running)), 'Esc: outside, the cockpit stopped');
+}
 // the film's shrink (phase 4): from the dock to a floor, aboard at the end
 await page.goto(`${base}/ship.html?skin=field`);
 await page.waitForFunction(() => window.ship && document.querySelector('#sh-shrink-to').options.length === 21, null, { timeout: 30000 });
@@ -148,8 +173,8 @@ ok((await at('/index.html?start=vessel', '')) === '/ship.html', '?start=vessel a
 ok((await at('/index.html', 'changing')) === '/changing.html', 'START: THE CHANGING ROOM: a fresh start goes to the changing room');
 await page.goto(`${base}/ship.html`);
 await page.waitForSelector('#sh-back', { timeout: 30000 });
-await Promise.all([page.waitForURL(/index\.html\?start=worlds/, { timeout: 30000 }).catch(() => {}), page.click('#sh-back')]);
-ok(page.url().includes('index.html?start=worlds'), 'the ship\'s way back opens the machine');
+await Promise.all([page.waitForURL(/index\.html/, { timeout: 30000 }).catch(() => {}), page.click('#sh-back')]);
+ok(/index\.html(\?start=worlds|#)/.test(page.url()), `the ship's way back opens the machine where it was, never its start (${page.url().split('/').pop().slice(0, 40)})`);
 
 await browser.close();
 await server.close();

@@ -9,7 +9,9 @@ export function lastView() {
 }
 
 export function homeHref() {
-  return `./index.html${lastView()}`;
+  // nothing remembered: the machine, never its start setting (START: THE VESSEL would bounce a page back to the ship)
+  const v = lastView();
+  return v ? `./index.html${v}` : './index.html?start=worlds';
 }
 
 export function backToMachine() {

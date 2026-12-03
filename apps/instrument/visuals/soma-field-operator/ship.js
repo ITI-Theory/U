@@ -17,6 +17,7 @@ import { regionAt, sensationOf, voyageHref } from './bodymap-data.js';
 import { FORMS, formFor, formLines, resample, MORPH } from './vessel-forms.js';
 import { sayTime } from './eye.js';
 import { backToMachine } from './home.js';
+import { createCockpit3d } from './cockpit3d.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -422,7 +423,7 @@ function frame() {
     ship.position.y = 0.05 * Math.sin(t * 0.6);
     controls.update();
   }
-  renderer.render(scene, camera);
+  if (!cp3?.running) renderer.render(scene, camera);   // aboard, the cockpit draws (cockpit3d.js)
   drawRadar(t);
   requestAnimationFrame(frame);
 }
@@ -464,15 +465,33 @@ function showCockpit() {
   const field = [l.rank, l.form && l.form !== 'other' ? l.form : null].filter(Boolean).join(', ');
   $('sh-level-clock').innerHTML = `<b>ITS CLOCK</b> one tick ~ ${l.response_time} (about ${sayTime(l.response_time)})${field ? ` · <b>FIELD</b> ${field}` : ''}`
     + (l.id === 'compact-object' ? '<br><b>RELATIVITY</b> clocks at the surface run at about 0.81 of ours; light bent round the star shows three quarters of it' : '');
-  const frame = $('sh-canopy');
   const hash = canopyHash();
-  if (!frame.src) frame.src = `./index.html?tile=canopy#${hash}`;
-  else if (frame.contentWindow && frame.contentWindow.location.hash.slice(1) !== hash) frame.contentWindow.location.hash = hash;
+  if (FLAT) {
+    const frame = $('sh-canopy');
+    if (!frame.src) frame.src = `./index.html?tile=canopy#${hash}`;
+    else if (frame.contentWindow && frame.contentWindow.location.hash.slice(1) !== hash) frame.contentWindow.location.hash = hash;
+  } else start3d();
   state.view = 'cockpit';
   const q = new URLSearchParams(location.search);
   q.set('view', 'cockpit'); q.set('level', l.id);
   if (era) q.set('era', era.id); else q.delete('era');
   history.replaceState(null, '', `${location.pathname}?${q}`);
+}
+// the 3D cockpit (cockpit3d.js; the author, 3 Dec) is the cockpit; the flat one, the app's view in a frame under the
+// console, stays as ?cockpit=flat
+const FLAT = params.get('cockpit') === 'flat';
+let cp3 = null;
+function start3d() {
+  cp3 ??= createCockpit3d({
+    container: $('sh-cockpit'), floors: cockpit.floors, eras: cockpit.eras,
+    getLevel: () => cockpit.level, setLevel: i => { cockpit.level = i; showCockpit(); },
+    getEra: () => cockpit.era,
+    stepEra: d => $(d < 0 ? 'sh-date-back' : d > 0 ? 'sh-date-on' : 'sh-date-off').click(),
+    horn: () => $('sh-horn').click(), leave: () => $('sh-leave').click(), openApp: () => $('sh-app').click(),
+    shipObject: ship,
+  });
+  document.body.classList.add('cockpit-3d');
+  if (!cp3.running) cp3.start(); else cp3.refresh();
 }
 async function enter() {
   await loadCockpit();
@@ -491,7 +510,8 @@ async function enter() {
   showCockpit();
 }
 function leave() {
-  document.body.classList.remove('in-cockpit');
+  cp3?.stop();
+  document.body.classList.remove('in-cockpit', 'cockpit-3d');
   state.view = 'dock';
   camera.position.set(5.2, 2.2, 4.6);
   controls.update();
@@ -560,6 +580,7 @@ $('sh-cockpit').addEventListener('wheel', e => {
 }, { passive: false });
 addEventListener('keydown', e => {
   if (e.target.closest?.('input, select')) return;
+  if (cp3?.running) return;   // aboard the 3D cockpit, its own keys (cockpit3d.js)
   if (e.key === 'Enter' && state.view === 'dock') enter();
   if (e.key === 'Escape' && state.view === 'cockpit') leave();
   if (state.view === 'cockpit' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
@@ -636,6 +657,6 @@ if (params.get('view') === 'cockpit') {
     showCockpit();
   });
 }
-window.ship = { get state() { return { ...state }; }, get form() { return { id: state.form, morph: state.morph, name: FORMS[state.form].name, morphVisible: morphWires.visible, silverRods: silverForm.visible ? silverForm.children.length : 0 }; }, get cockpit() { return { level: cockpit.floors[cockpit.level]?.id, era: cockpit.eras[cockpit.era]?.id ?? null, floors: cockpit.floors.length, canopy: $('sh-canopy').src ? canopyHash() : null }; },
+window.ship = { get state() { return { ...state }; }, get form() { return { id: state.form, morph: state.morph, name: FORMS[state.form].name, morphVisible: morphWires.visible, silverRods: silverForm.visible ? silverForm.children.length : 0 }; }, get cockpit() { return { level: cockpit.floors[cockpit.level]?.id, era: cockpit.eras[cockpit.era]?.id ?? null, floors: cockpit.floors.length, canopy: $('sh-canopy').src || cp3?.running ? canopyHash() : null, cockpit3d: cp3 ? { running: cp3.running, target: cp3.target, dome: cp3.domeOpen } : null }; },
   get radar() { const c = $('sh-radar'), r = c.getBoundingClientRect(), k = r.width / c.width; return radar.contacts.map(s => ({ id: s.id, buoy: s.buoy, x: r.left + s.px * k, y: r.top + s.py * k })); },
   poke, enter, leave, set skin(s) { state.skin = s; rebuild(); }, set density(d) { state.density = d; rebuild(); }, set sketch(k) { state.sketch = k; rebuild(); } };

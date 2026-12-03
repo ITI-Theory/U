@@ -43,6 +43,40 @@
   .sh-instrument button { margin: 6px 6px 0 0; padding: 5px 10px; font: 700 11px/1 'Space Mono', monospace; color: #e8eefc; background: transparent; border: 1px solid rgba(94,231,255,.5); cursor: pointer; }
   #sh-horn { width: 120px; height: 120px; border-radius: 50%; color: #070a16; background: radial-gradient(#ffe08a, #f6c75a 60%, #a5791c); border: 3px solid #f6c75a; font: 700 15px/1.2 'Space Mono', monospace; cursor: pointer; }
   #sh-horn:active { transform: scale(.96); }
+/* the 3D cockpit (cockpit3d.js): one screen, the flat console and canopy away, the HUD over the canvas */
+body.cockpit-3d #sh-canopy, body.cockpit-3d #sh-struts, body.cockpit-3d #sh-console, body.cockpit-3d .pagenav { display: none !important; }
+.cp3-canvas, .cp3-hud { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.cp3-on .cp3-canvas, .cp3-on .cp3-hud { display: block; }
+.cp3-hud { pointer-events: none; font: 12px 'Space Mono', Consolas, monospace; }
+.cp3-hud [data-floor] { pointer-events: auto; cursor: pointer; }
+.cp3-arc { fill: none; stroke: #5ee7ff; stroke-width: 2; filter: drop-shadow(0 0 4px rgba(94,231,255,.8)); }
+.cp3-tick line { stroke: #5ee7ff; stroke-width: 1.5; opacity: .75; }
+.cp3-tick:hover line, .cp3-tick.is-here line { stroke: #fff; opacity: 1; stroke-width: 2.5; }
+.cp3-here { fill: #ffd166; filter: drop-shadow(0 0 5px #ffd166); }
+.cp3-floor { fill: #ffd166; font-size: 15px; font-weight: 700; letter-spacing: .12em; }
+.cp3-small { fill: #ff9a2e; font-size: 10px; letter-spacing: .1em; opacity: .85; }
+.cp3-cyan { fill: #5ee7ff; }
+.cp3-tape line, .cp3-tape path { stroke: #ff9a2e; fill: #ff9a2e; stroke-width: 1.2; opacity: .8; }
+.cp3-tape text { fill: #ff9a2e; font-size: 9px; opacity: .8; }
+.cp3-cross line { stroke: #ff9a2e; stroke-width: 1.5; opacity: .7; }
+.cp3-bracket path { fill: none; stroke: #ff9a2e; stroke-width: 2; filter: drop-shadow(0 0 3px #ff9a2e); }
+.cp3-bracket text { fill: #ff9a2e; font-size: 12px; font-weight: 700; letter-spacing: .1em; }
+.cp3-panel { position: absolute; top: 27%; width: min(300px, 22vw); display: none; padding: 10px 14px; font: 11px/1.45 'Space Mono', Consolas, monospace;
+  color: #ffc58a; background: linear-gradient(180deg, rgba(255,140,40,.16), rgba(40,16,4,.55)); border-top: 2px solid #ff9a2e; border-bottom: 1px solid rgba(255,154,46,.5);
+  text-shadow: 0 0 6px rgba(255,140,40,.5); }
+.cp3-on .cp3-panel { display: block; }
+.cp3-panel--left { left: 3%; transform: perspective(700px) rotateY(24deg) rotateZ(-3deg); transform-origin: left center; }
+.cp3-panel--right { right: 3%; transform: perspective(700px) rotateY(-24deg) rotateZ(3deg); transform-origin: right center; }
+.cp3-panel h3 { margin: 6px 0 4px; font-size: 10px; letter-spacing: .16em; color: #ff9a2e; }
+.cp3-panel .cp3-big { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: #ffd9a8; letter-spacing: .06em; }
+.cp3-panel dl { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; margin: 4px 0 8px; }
+.cp3-panel dt { color: #ff9a2e; opacity: .8; } .cp3-panel dd { margin: 0; }
+.cp3-panel .cp3-note { opacity: .75; font-size: 10px; margin: 4px 0 8px; }
+.cp3-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0; }
+.cp3-panel button { font: 700 10px 'Space Mono', monospace; letter-spacing: .08em; color: #1b0c00; background: #ff9a2e; border: 0; padding: 4px 8px; cursor: pointer; }
+.cp3-panel button:hover { background: #ffd166; }
+.cp3-hint { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); margin: 0; display: none; font: 10px 'Space Mono', monospace; letter-spacing: .08em; color: rgba(255,154,46,.7); pointer-events: none; }
+.cp3-on .cp3-hint { display: block; }
 </style>
 </head>
 <body>

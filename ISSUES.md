@@ -10568,6 +10568,28 @@ H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseT
       bodies on a rail, each tagged with its floor, what it is and its line for a child (SAY IT reads it); TRY IT ON
       morphs you into it; THROUGH THE DOOR opens the Soma Machine on that floor; back again, a postcard on the shelf
       (this browser only). `check:changing`; ship-check's START cases with it. Left: the cookie lines are drafts.)
+- [x] THE COCKPIT IN 3D (the author, 3 Dec 19:04: "a 3D cockpit AND a full-screen HUD ... a table-like layout surrounded
+      by a glass cage [Elite: Dangerous] ... the curved line in the HUD, that's our televator ... the hologram 3D domes,
+      that's our worlds selector: one big one, select it, it projects the 5 worlds, and in front the selected one ...
+      combine with SpaceEngine: the 3D map and the orbits with the laser lines ... and its HUD ... it's just one
+      screen"). (3 Dec, Copilot) cockpit3d.js, ship.html?view=cockpit, one renderer: the cage (canopy struts and glass
+      round the seat, a crescent dash like a table with a console grid lit round the dome; the head follows the mouse a
+      little); outside, the stars, a band of the Milky Way, T-0's light and the target world ahead, drawn from
+      registry/worlds.yaml by one shader (T-1's maria and craters, T-2's seas, land, ice and cloud with its air's rim,
+      T-3's bands, storm and rings, T-4 lumpy and tumbling, T-5's nucleus, coma and two tails). THE DOME mid-dash: a click
+      (or M) projects THE WORLDS: inside it T-0's system as SpaceEngine's map (the orbits as laser lines on a log scale,
+      a grid for the plane, a stem from each world to it, moved by Kepler's equation), and the five worlds as small
+      domes fanned above it; a click on one (or 1 to 5) makes it the target: its hologram on the dash's left (Elite's
+      target), the world outside, `?world=`. The vessel's own hologram on the right. THE HUD: the [T]-Elevator as the
+      curved line over the canopy (21 floors, smallest left; a click, the wheel or ↑ ↓), SpaceEngine's heading tape and
+      crosshair, a bracket sized to the target with its name, class and radius; Elite's two angled panels, NAV (the
+      floor, its scale, clock and field; the date, ← →) and TARGET (the world's radius, gravity, orbit, day and note;
+      the dome, the horn, GO OUTSIDE, THE APP); F full screen. The flat cockpit (the app's view in a frame) stays as
+      `?cockpit=flat`. check:ship: a 3D section (drawn, no frame loaded; M; 3; the arc; ↑; Esc). Two faults fixed on the
+      way: ↑ moved two floors (ship.js's own keys too: the 3D cockpit owns them aboard), and the vessel's BACK with
+      nothing remembered went to a bare index.html, which START: THE VESSEL bounced back (home.js: ?start=worlds).
+      Not yet: the body map's radar and APPROACH (the flat cockpit's) in the 3D one; FORWARD and WORM on the arc.
+- [ ] UAT (the author): the 3D cockpit, the dome and the worlds, the arc; the look against Elite and SpaceEngine.
 
 ## ISS-146: The body map and the SOMABUOY: a body scan, the journey inside, the source that stays — OPEN
 {{Tags area.app}}
