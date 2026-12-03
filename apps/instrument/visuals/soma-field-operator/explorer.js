@@ -7,7 +7,8 @@
 // voyage=<stop>&phi=<0..1>&feel=<mode>&resource=0|1. Drawings are schematic, and each
 // stop carries an evidence label (docs/agent/THEORY-STATUS.md).
 
-import { MAP, STOP_TITLE } from './pages.js';
+import { MAP, STOP_TITLE, ROOMS, THEMED } from './pages.js';
+import { beatLevel, beatInfo } from './beat.js';
 import { stereoDepth } from './stereo-depth.js';
 import { createDyad3D, createLandscape3D, createNeuron3D, createLimbic3D, createThought3D, createBody3D } from './explorer3d.js';
 import { createFlight3D, worldFor, worldName } from './flight3d.js';
@@ -2516,7 +2517,7 @@ function makeScore() {
           gl.render({ sector: 'river', phi: 0.15 + 0.6 * m.F, time: t, stereo: side ? 'off' : env.stereo, river, twin: side });
         }
         else if (env.kc === 'body') gl.render({ world: 'organismal', phi: m.F, resource: m.S > 0.5, dim: 11, time: t, stereo: env.stereo, score: m, bpm: bpmS });
-        else if (env.kc === 'cave') gl.render({ sector: 'cave', phi: 0.2 + 0.6 * m.F, time: t, stereo: env.stereo, score: m, texture: env.kt });
+        else if (env.kc === 'cave') gl.render({ sector: 'cave', phi: 0.2 + 0.6 * m.F, time: t, stereo: env.stereo, score: m, texture: env.kt, beat: beatLevel() });   // the veins light on the kick (THE BEAT)
         else if (env.kc === 'session') gl.render({ a: pair.a, b: pair.b, r: pairR, coupling: DYAD.coupling(m.S > 0.5), dim: 11, time: t, stereo: env.stereo });
         else gl.render({ sector: 'mind', phi: m.F, time: t, stereo: env.stereo, score: m, texture: env.kt });
       }
@@ -2534,6 +2535,11 @@ function makeScore() {
         const pr = viewerPreset(env.pv);
         label(ctx, u, `B · ${(pr?.title ?? 'neutral').toUpperCase()} · your version of ${filmName(film, env.kx)} (A/B to flip back)`, 0, -0.64, COLORS.gold, 'center', 0.028);
       } else if (env.kx >= 1) label(ctx, u, `SETTING: ${SETTINGS[env.kc] ?? SETTINGS.mind} · the same score`, 0, -0.64, COLORS.ink, 'center', 0.028);
+      if (env.kc === 'cave' && env.kx >= 1) {
+        const bt = beatInfo();
+        label(ctx, u, bt.mode === 'off' ? 'the neon moves with the music: SETTINGS › RICE › BEAT (a clock, or the microphone)'
+          : `♪ THE BEAT · ${bt.mode === 'mic' ? `THE ROOM · ${bt.status}` : 'CLOCK'} · ${bt.bpm} BPM`, 0, -0.6, COLORS.violet, 'center', 0.022);
+      }
       if (env.kc === 'session') label(ctx, u, `in step r = ${pairR.toFixed(2)}`, 0, -0.6, pairR > 0.9 ? COLORS.teal : COLORS.orange, 'center', 0.024);
       // the score: seven bars, story-time, the phase
       const names = player.names();
@@ -2604,7 +2610,8 @@ function makeScore() {
       if (env.kx >= 3) {
         ctx.save();
         ctx.globalAlpha = Math.max(0, Math.min(1, (m.L - 0.1) / 0.6));
-        label(ctx, u, phase.line, 0, 0.66, COLORS.ink, 'center', 0.034);
+        // above the readouts (the bar's two lines), clear of them at any window size
+        label(ctx, u, phase.line, 0, bar.y - 0.15, COLORS.ink, 'center', 0.034);
         ctx.restore();
       }
       // kx 2: a silent-film intertitle when a phase begins, the frame darkened behind it
@@ -3450,6 +3457,8 @@ export function createExplorer(hooks = {}) {
       <nav class="explorer__crumbs" aria-label="Where you are"></nav>
       <button type="button" class="explorer__places-toggle" aria-expanded="false" title="All the places and how they join (P)">PLACES ▾</button>
       <nav class="explorer__places" aria-label="The map: every place and page, by section" hidden>${MAP.map(s => `<section class="explorer__group" data-section="${s.id}"><h3 class="explorer__group-name">${s.name}</h3>${s.stops.map(e => `<div class="explorer__place"><button type="button" data-stop="${e.stop}">${e.title}</button>${(e.rooms ?? []).map(([pl, label]) => `<button type="button" class="explorer__sub" data-place="${e.stop}:${pl}">› ${label}</button>`).join('')}${e.note ? `<small>${e.note}</small>` : ''}</div>`).join('')}<h4>PAGES</h4><div class="explorer__page-row">${s.pages.map(([href, label, rooms]) => `<a href="./${href}">${label}</a>${(rooms ?? []).map(([h, l]) => `<a class="explorer__room" href="./${h}">› ${l}</a>`).join('')}`).join('')}</div></section>`).join('')}</nav>
+      <button type="button" class="explorer__rooms-toggle" aria-expanded="false" title="Every room in one list: the places' own, the nightclub, the observatory (R)">ROOMS ▾</button>
+      <nav class="explorer__places explorer__rooms" aria-label="The rooms" hidden><section class="explorer__group"><h3 class="explorer__group-name">THE PLACES' ROOMS</h3><div class="explorer__page-row explorer__room-list">${ROOMS.map(([href, label, where]) => `<a href="./${href}" title="in ${where}">${label}</a>`).join('')}</div></section>${THEMED.map(r => `<section class="explorer__group" data-room="${r.id}"><h3 class="explorer__group-name">${r.name}</h3><small>${r.note}</small><div class="explorer__page-row explorer__room-list">${r.doors.map(([href, label]) => `<a href="./${href}">${label}</a>`).join('')}</div></section>`).join('')}</nav>
       <div class="explorer__layers" role="group" aria-label="Layers">${[4, 8, 11].map(d => `<button type="button" data-dim="${d}">${d}D</button>`).join('')}</div>
       <label class="explorer__phi">Φ THE FIELD <input type="range" min="0" max="1" step="0.01" aria-label="Limbic field Phi" /><output></output></label>
       <button type="button" data-act="poke">POKE</button>
@@ -3546,7 +3555,7 @@ export function createExplorer(hooks = {}) {
     toggle.className = 'explorer__settings';
     toggle.textContent = 'SETTINGS ▾';
     toggle.addEventListener('click', () => { drawer.hidden = !drawer.hidden; toggle.classList.toggle('active', !drawer.hidden); });
-    const keep = new Set(['explorer__title', 'explorer__crumbs', 'explorer__places-toggle', 'explorer__places', 'explorer__layers', 'explorer__mother', 'explorer__guide']);
+    const keep = new Set(['explorer__title', 'explorer__crumbs', 'explorer__places-toggle', 'explorer__places', 'explorer__rooms-toggle', 'explorer__places explorer__rooms', 'explorer__layers', 'explorer__mother', 'explorer__guide']);
     for (const el of [...bar.children]) {
       const act = el.dataset?.act;
       if (keep.has(el.className) || act === 'close' || act === 'tilemax') continue; // TILE/MAX stays on the bar, by the ✕
@@ -3635,13 +3644,26 @@ export function createExplorer(hooks = {}) {
     const placesToggle = bar.querySelector('.explorer__places-toggle');
     const places = bar.querySelector('.explorer__places');
     // an open menu is above every floating panel (the elevator, the scribe, MOTHER): body.places-open lifts the explorer
-    const showPlaces = on => { places.hidden = !on; placesToggle.classList.toggle('active', on); placesToggle.setAttribute('aria-expanded', String(on)); document.body.classList.toggle('places-open', on); };
+    // ROOMS ▾ (or R, ISS-153): the same kind of menu; one menu open at a time
+    const roomsToggle = bar.querySelector('.explorer__rooms-toggle');
+    const rooms = bar.querySelector('.explorer__rooms');
+    const menus = [[places, placesToggle], [rooms, roomsToggle]];
+    const showMenu = (menu, on) => {
+      for (const [m, t] of menus) { const open = m === menu && on; m.hidden = !open; t.classList.toggle('active', open); t.setAttribute('aria-expanded', String(open)); }
+      document.body.classList.toggle('places-open', on);
+    };
+    const showPlaces = on => showMenu(places, on);
     placesToggle.addEventListener('click', event => { event.stopPropagation(); showPlaces(places.hidden); });
     places.addEventListener('click', event => { if (event.target.closest('button')) showPlaces(false); });
+    roomsToggle.addEventListener('click', event => { event.stopPropagation(); showMenu(rooms, rooms.hidden); });
+    rooms.addEventListener('click', event => { if (event.target.closest('a')) showMenu(rooms, false); });
     addEventListener('keydown', event => {
       if (!st.open || event.target.closest?.('input, textarea, select')) return;
-      if (event.key === 'Escape' && !places.hidden) { event.stopImmediatePropagation(); showPlaces(false); }
-      else if ((event.key === 'p' || event.key === 'P') && !event.ctrlKey && !event.metaKey && !event.altKey) showPlaces(places.hidden);
+      const open = menus.find(([m]) => !m.hidden);
+      if (event.key === 'Escape' && open) { event.stopImmediatePropagation(); showMenu(open[0], false); }
+      else if (event.ctrlKey || event.metaKey || event.altKey) return;
+      else if (event.key === 'p' || event.key === 'P') showPlaces(places.hidden);
+      else if (event.key === 'r' || event.key === 'R') showMenu(rooms, rooms.hidden);
     }, true);
     let last = '';
     return {

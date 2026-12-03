@@ -674,7 +674,10 @@ body.explorer-open:not(.explorer-tiled):has(.whereami:not(.whereami--folded)) .e
 .explorer__place > button[data-stop] { min-width: 96px; text-align: left; }
 .explorer__place .explorer__sub { font-size: 10px; padding: 2px 6px; border-color: rgba(94,231,255,.4); color: #5ee7ff; }
 .explorer__place small { flex-basis: 100%; font-size: 9px; line-height: 1.35; color: rgba(232,238,252,.5); }
-.explorer__places-toggle { letter-spacing: .08em; }
+.explorer__places-toggle, .explorer__rooms-toggle { letter-spacing: .08em; }
+.explorer__rooms { grid-template-columns: repeat(3, minmax(190px, 300px)); }
+.explorer__rooms small { font-size: 9px; color: rgba(232,238,252,.5); }
+.explorer__room-list { flex-direction: column; }
 /* THE PAGES: the separate pages (the vessel, the worlds, the board ...), the same list as every page's strip */
 .places-open .explorer { z-index: 300; }
 .explorer__places h4 { margin: 8px 0 2px; font-size: 9px; letter-spacing: .1em; color: #9fb4ff; }

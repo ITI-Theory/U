@@ -1,5 +1,6 @@
 import './theme.js';
 import { startFxOverlay, fxSelect } from './fx-overlay.js';
+import { beatSelect } from './beat.js';
 import { MAP as APP_MAP } from './pages.js';
 import { createPager } from './pager.js';
 import { createUscDesk } from './usc-desk.js';
@@ -3365,7 +3366,7 @@ televator.update();
       box.addEventListener('change', () => { try { localStorage.setItem('soma-explorer-max', box.checked ? '1' : '0'); } catch { /* private mode */ } explorer.setMax?.(box.checked); });
     }
     // THE FILTERS over the view (fx-overlay.js; ISS-155): one setting for every page
-    document.querySelector('[data-look-switch="sections"]')?.closest('label')?.after(fxSelect('rice-fx'));
+    document.querySelector('[data-look-switch="sections"]')?.closest('label')?.after(fxSelect('rice-fx'), beatSelect('rice-fx'));
     startFxOverlay();
     const startDim = document.getElementById('start-dim');
     if (startDim) {

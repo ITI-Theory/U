@@ -4,13 +4,25 @@
 // panels and bars above stay crisp and unfiltered). One setting for every page and window: localStorage `soma-fx`
 // (SETTINGS › RICE in the main app, PAGES ▾ on a page), `?fx=` for one visit. The simulator has its own pass (sim.js).
 
-import { SHADER, FX_MODES } from './fx.js';
+import { SHADER, FX_MODES, FLASHING } from './fx.js';
+import { beatLevel, strobeLevel } from './beat.js';
 
 const KEY = 'soma-fx';
+// a flashing filter is shown only after its warning was answered yes, once, in this browser (the address cannot skip it)
+const FLASH_OK = 'soma-fx-flash-ok';
+const flashOk = () => { try { return localStorage.getItem(FLASH_OK) === '1'; } catch { return false; } };
 export function readFx() {
   const q = new URLSearchParams(location.search).get('fx');
-  if (q && FX_MODES.some(m => m[0] === q)) return q;
-  try { return localStorage.getItem(KEY) || 'none'; } catch { return 'none'; }
+  let m = q && FX_MODES.some(x => x[0] === q) ? q : null;
+  try { m ??= localStorage.getItem(KEY) || 'none'; } catch { m ??= 'none'; }
+  return FLASHING.includes(m) && !flashOk() ? 'none' : m;
+}
+/** Ask before a flashing filter: true when it may be shown. */
+export function askFlash(m) {
+  if (!FLASHING.includes(m) || flashOk()) return true;
+  const yes = confirm('STROBE flashes white on the beat, at most three times a second. It is not for anyone with photosensitive epilepsy or who is sensitive to flashing light. Turn it on?');
+  if (yes) try { localStorage.setItem(FLASH_OK, '1'); } catch { /* asked again next time */ }
+  return yes;
 }
 export function saveFx(mode) {
   try { localStorage.setItem(KEY, mode); } catch { /* private mode */ }
@@ -42,7 +54,7 @@ function setup() {
   gl.bindTexture(gl.TEXTURE_2D, tex);
   for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-  for (const u of ['tDiffuse', 'uMode', 'uTime', 'uRes', 'uAmount']) loc[u] = gl.getUniformLocation(prog, u);
+  for (const u of ['tDiffuse', 'uMode', 'uTime', 'uRes', 'uAmount', 'uBeat', 'uFlash']) loc[u] = gl.getUniformLocation(prog, u);
   return true;
 }
 
@@ -107,6 +119,8 @@ function frame(t) {
   gl.uniform1f(loc.uTime, t / 1000);
   gl.uniform2f(loc.uRes, w, h);
   gl.uniform1f(loc.uAmount, 1);
+  gl.uniform1f(loc.uBeat, beatLevel(t));
+  gl.uniform1f(loc.uFlash, mode === 'strobe' ? strobeLevel(t) : 0);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   overlay.style.opacity = mode === 'trails' ? '0.6' : '1';
   if (mode === 'trails' && prevTrail !== src) { prevTrail = src; overlay.style.transition = 'opacity .3s'; }
@@ -131,7 +145,8 @@ export function fxSelect(className = '') {
   s.title = 'THE FILTERS: a look over the view, never a different thing (fx.js)';
   s.innerHTML = FX_MODES.map(([id, label, title]) => `<option value="${id}" title="${title}">FILTER: ${label}</option>`).join('');
   s.value = readFx();
-  s.addEventListener('change', () => saveFx(s.value));
-  addEventListener('soma-fx', e => { s.value = e.detail; });
+  let was = s.value;
+  s.addEventListener('change', () => { if (askFlash(s.value)) { was = s.value; saveFx(s.value); } else s.value = was; });
+  addEventListener('soma-fx', e => { s.value = e.detail; was = e.detail; });
   return s;
 }

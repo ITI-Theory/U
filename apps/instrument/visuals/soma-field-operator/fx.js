@@ -4,7 +4,8 @@
 // underneath, the look on top. The chats' filters (CRT, VHS, grain, vignette; 28 Apr, 8 Oct) and the painters' (the
 // neon outline, Kandinsky's flat colour fields, the kaleidoscope), plus trails (the feedback of a video loop).
 //   const fx = createFx(renderer, () => scene, () => camera); fx.set('neon'); ... fx.render(t)
-// Every mode keeps the scene's shapes: a filter changes how it looks, never what it shows.
+// Every mode keeps the scene's shapes: a filter changes how it looks, never what it shows. The nightclub's (ISS-153):
+// bloom, the colours split at the edges, and the strobe; each pulses with THE BEAT (beat.js) when one is on.
 
 import * as THREE from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
@@ -12,6 +13,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { AfterimagePass } from 'three/examples/jsm/postprocessing/AfterimagePass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { beatLevel, strobeLevel } from './beat.js';
 
 export const FX_MODES = [
   ['none', 'NONE', 'the scene as it is'],
@@ -22,13 +24,18 @@ export const FX_MODES = [
   ['vhs', 'VHS', 'a worn tape: tracking lines, colour bleeding sideways, noise'],
   ['thermal', 'THERMAL', 'brightness as heat, black through violet and orange to white'],
   ['trails', 'TRAILS', 'video feedback: every frame leaves its ghost (Sigue Sigue Sputnik)'],
+  ['bloom', 'BLOOM', 'the bright parts glow and spill over, wider on the beat'],
+  ['chroma', 'COLOUR SPLIT', 'red and blue pulled apart towards the edges, as a cheap lens does; further on the beat'],
+  ['strobe', 'STROBE', 'a white flash on the beat: at most three a second, never full white; not for anyone sensitive to flashing light'],
 ];
+/** The modes that flash, asked for once before they are shown (photosensitivity). */
+export const FLASHING = ['strobe'];
 
 export const SHADER = {
-  uniforms: { tDiffuse: { value: null }, uMode: { value: 0 }, uTime: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uAmount: { value: 1 } },
+  uniforms: { tDiffuse: { value: null }, uMode: { value: 0 }, uTime: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uAmount: { value: 1 }, uBeat: { value: 0 }, uFlash: { value: 0 } },
   vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
   fragmentShader: `
-    uniform sampler2D tDiffuse; uniform int uMode; uniform float uTime, uAmount; uniform vec2 uRes; varying vec2 vUv;
+    uniform sampler2D tDiffuse; uniform int uMode; uniform float uTime, uAmount, uBeat, uFlash; uniform vec2 uRes; varying vec2 vUv;
     float luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
     float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     float edge(vec2 uv) {
@@ -46,7 +53,7 @@ export const SHADER = {
       if (uMode == 1) {            // neon
         float e = smoothstep(0.08, 0.45, edge(uv));
         vec3 hue = neonPal(uv.x * 0.6 + uv.y * 0.3 + uTime * 0.05 + luma(c) * 0.4);
-        o = c * 0.12 + hue * e * 1.6;
+        o = c * 0.12 + hue * e * (1.6 + 1.4 * uBeat);
       } else if (uMode == 2) {     // kandinsky: the hue posterised to six strong colours, the brightness to three steps
         vec3 hc = c / max(max(c.r, c.g), max(c.b, 0.001));
         float mx = max(hc.r, max(hc.g, hc.b)), mn = min(hc.r, min(hc.g, hc.b)), d = mx - mn + 1e-4, h;
@@ -78,6 +85,18 @@ export const SHADER = {
       } else if (uMode == 6) {     // thermal
         float l = pow(luma(c), 0.8);
         o = mix(mix(vec3(0.0, 0.0, 0.05), vec3(0.45, 0.05, 0.6), smoothstep(0.0, 0.35, l)), mix(vec3(1.0, 0.45, 0.0), vec3(1.0, 1.0, 0.85), smoothstep(0.7, 1.0, l)), smoothstep(0.3, 0.75, l));
+      } else if (uMode == 8) {     // bloom: the bright parts, gathered from two rings around the point
+        vec3 g = vec3(0.0);
+        for (int i = 0; i < 12; i++) {
+          float a = float(i) * 0.5236;
+          for (int k = 1; k <= 2; k++) g += max(texture2D(tDiffuse, uv + vec2(cos(a), sin(a)) * float(k) * (5.0 + 6.0 * uBeat) / uRes).rgb - 0.45, 0.0);
+        }
+        o = c + g / 24.0 * (2.2 + 2.0 * uBeat);
+      } else if (uMode == 9) {     // colour split
+        vec2 d = (uv - 0.5) * (0.012 + 0.025 * uBeat);
+        o = vec3(texture2D(tDiffuse, uv + d).r, c.g, texture2D(tDiffuse, uv - d).b);
+      } else if (uMode == 10) {    // strobe: the flash is capped in beat.js
+        o = mix(c * 0.85, vec3(1.0), uFlash);
       }
       if (uMode != 0) {            // the grain and the vignette, light, on every filter
         o += (hash(uv * uRes + fract(uTime)) - 0.5) * 0.04;
@@ -112,6 +131,8 @@ export function createFx(renderer, getScene, getCamera) {
       composer.setSize(size.x / renderer.getPixelRatio(), size.y / renderer.getPixelRatio());
       pass.uniforms.uRes.value.copy(size);
       pass.uniforms.uTime.value = t;
+      pass.uniforms.uBeat.value = beatLevel();
+      pass.uniforms.uFlash.value = mode === 'strobe' ? strobeLevel() : 0;
       composer.render();
     },
   };

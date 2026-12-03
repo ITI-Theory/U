@@ -11130,12 +11130,23 @@ DJ's field"); the Star Gate as Kubrick's slit-scan in the app's colours, whiteni
 feedback); MOTHER's CRT, green and amber phosphors (20261008_190711); the telescope chats (20260928_223150,
 20261027_154420).
 
-- [ ] ROOMS ▾ on the top bar, read from THE MAP (pages.js `rooms`): every room in one list, each opening where it lives.
+- [x] ROOMS ▾ on the top bar, read from THE MAP (pages.js `rooms`): every room in one list, each opening where it lives.
+      (3 Dec, Copilot) pages.js `ROOMS` (the places' and pages' own, 12) and `THEMED` (the nightclub and the
+      observatory, each a set of doors into views that live elsewhere); ROOMS ▾ beside PLACES ▾ in the main app (or R;
+      one menu open at a time) and on every page's strip beside PAGES ▾. bld/app-audit/rooms-*.png.
 - [ ] THE LIBRARY (ISS-152).
+- [x] (3 Dec, Copilot) THE NIGHTCLUB's doors (THEMED): the neon cave, the Mandelbulb, the Stargate in the cathedral,
+      cymatics, the wormhole. THE BEAT (beat.js; SETTINGS › RICE and every page's strip, `?beat=`): off, a CLOCK at 140
+      BPM (`?tempo=`), or the MICROPHONE (the low band, a kick where it jumps over its mean, the tempo from the kicks;
+      read in the page, sent nowhere); the neon cave's veins light on it (flight3d's uBeat, waiting for it since 17
+      Oct). New filters: BLOOM, COLOUR SPLIT (chromatic aberration) and STROBE (on the beat, at most three flashes a
+      second, never full white, shown only after a warning answered yes; the address cannot skip it); NEON's edges
+      pulse with the beat. bld/app-audit/cave-beat-bloom.png.
 - [ ] THE NIGHTCLUB: the Star Gate (slit-scan), the fractals (the neon cave, the Mandelbulb), the field dancing to the
       music (the score's MIDI, the microphone's beat), lasers, and every FX from the chats as switches: CRT scanlines and
       phosphor, VHS tracking and video feedback, strobe (with a photosensitivity warning and a cap), film grain, vignette,
       bloom, chromatic aberration; the same filters for every view as one RICE switch.
+- [x] (3 Dec, Copilot) THE OBSERVATORY's doors (THEMED): the dome over Glarus, the deep sky, T-0's system, the worlds.
 - [ ] THE OBSERVATORY: the dome over Glarus (sky.html), the deep sky (deep.html) and the worlds through the telescope's
       eyepiece (its field of view, magnification and the seeing), the made-up bodies labelled as made up.
 
@@ -11149,8 +11160,9 @@ worlds under glass, the thoughts in the brain; all 11D.
 THE SCOPE, H-AL (HAL-UAT, 2 Dec 05:4x; its conversation had passed NotebookLM's 50 MB and was started fresh with the
 author's yes; Me/notebooklm/hal-answers/hal-views-2026-12-02.md): fifteen views, each with its look in the chats' words, its controls, and what
 was promised and never built. Checked against the code, its controls are there, except:
-- [ ] THE NEON CAVE does not move to the music: no analyser anywhere (the chats: the kick drum drives the neon veins at
-      140 BPM). With ISS-153's nightclub.
+- [x] THE NEON CAVE does not move to the music: no analyser anywhere (the chats: the kick drum drives the neon veins at
+      140 BPM). With ISS-153's nightclub. (3 Dec, Copilot) THE BEAT (beat.js): the clock or the microphone's kick
+      drives the veins (ISS-153).
 - [ ] THE MIND CHAMBER has no neurotype presets (NEUROTYPICAL, ADHD, ASC, C-PTSD as the baseline coupling); the condition
       sliders are the film's TWIN only.
 - [ ] THE MIND CHAMBER: mature thoughts discharging down into the viscera (the heart's Ḣ, a second foam swell), in the
@@ -11184,9 +11196,11 @@ own checks. Leads, not verdicts: bld/app-audit/buttons.md.
 - [ ] LIMBIC ▸ on the deck (beside OUTSIDE in the cathedral) makes check:televator hang (a click, then a screenshot, time
       out on swiftshader; with it in the drawer the check passes, A/B three times). Cause not found; it stays in the
       drawer meanwhile.
-- [ ] The score's caption line ("The boat leaves the last town ...") is drawn over the knob readout under it in a TILE.
-- [ ] The neon cave (the author's first reference) is one press away in the score's SETTINGS (SETTING: CAVE); a way in
-      of its own (a GO, or a room: ISS-153's nightclub)?
+- [x] The score's caption line ("The boat leaves the last town ...") is drawn over the knob readout under it in a TILE.
+      (3 Dec, Copilot) It sat at a fixed height 0.03 above the readout, in a larger font, at every size: now tied to the
+      time bar, a line clear of both readouts (bld/app-audit/score-caption.png).
+- [x] The neon cave (the author's first reference) is one press away in the score's SETTINGS (SETTING: CAVE); a way in
+      of its own (a GO, or a room: ISS-153's nightclub)? (3 Dec, Copilot) ROOMS ▾ › THE NIGHTCLUB › THE NEON CAVE.
 - [x] DEV decisions (the author, 2 Dec): (1) the [T]-Elevator stays over a place in MAX: keep. (3) the card folded in
       TILE: keep. (2) how places open: "shouldn't they just follow what was set where they came from? otherwise this
       should be in settings, default 11". Inside the app the address carries the lens and the dimension, so a place
@@ -11296,11 +11310,11 @@ cosmic web, galaxy clusters, swarms, the universe as a class).
       Me/notebooklm/hal-answers/hal-music-reality-2026-12-03.md: Kandinsky, Klee, colour organs, MilkDrop, cymatics, the score as a film, the
       guitar, live visuals, the nightclub), counted the same way. H-AL says cymatics uses an AnalyserNode: the code has
       none (a catch).
-- [ ] DEV decision (the author), privacy: H-AL's answers on the views (2 Dec) and on music and the simulator (3 Dec)
+- [x] DEV decision (the author), privacy: H-AL's answers on the views (2 Dec) and on music and the simulator (3 Dec)
       were committed to U, which is public (8ae9bf3f, e2311946), against the rule that they live in Me
       (hal_uat.py). Moved on 3 Dec to Me/notebooklm/hal-answers/ (privacy check: 0 leaks); they remain in U's
       history. Leave them there (they describe the app's views and music ideas, citing chat volumes), or rewrite U's
-      history to remove them (a force push)?
+      history to remove them (a force push)? The author, 3 Dec 06:19: "chat history is fine": left in the history.
 - [ ] THE END GOAL (the author, 3 Dec, "a goal, not for now"): the USM as a proved site map. Every page drawn as one
       static map (as if a static HTML app), each with its Lean-checked Cyc classes; the key missing pages greyed in,
       the largest untouched branches ranked; the analysis report of the app and the basis of a site map whose

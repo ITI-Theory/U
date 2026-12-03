@@ -1,11 +1,12 @@
 // pagenav.js: one strip on every standalone page (the author's UAT, 1 Dec, ISS-149: "no back button or other nav ...
 // whereami? ... otherwise it's not part of anything"). ◂ THE SOMA MACHINE, where this page is (its group › the page),
-// and PAGES ▾, every page by its group. Top centre by default; a page whose top centre is taken (the voyage's compass)
+// PAGES ▾, every page by its group, and ROOMS ▾, every room (ISS-153: the places' own, the nightclub, the observatory). Top centre by default; a page whose top centre is taken (the voyage's compass)
 // says <meta name="pagenav" content="bottom">. Hidden in a frame, with ?ui=clean, and while the page is in its own
 // clean or projecting mode (body.clean, body.show-mode).
-import { GROUPS } from './pages.js';
+import { GROUPS, ROOMS, THEMED } from './pages.js';
 import { bindSwitches } from './theme.js';
 import { startFxOverlay, fxSelect } from './fx-overlay.js';
+import { beatSelect } from './beat.js';
 
 const here = location.pathname.split('/').pop() || 'index.html';
 const world = new URLSearchParams(location.search).get('world');
@@ -24,7 +25,9 @@ if (window.top === window && new URLSearchParams(location.search).get('ui') !== 
     .pagenav b { color: #ffd166; font-weight: 700; }
     .pagenav__menu { position: absolute; ${bottom ? 'bottom: 100%' : 'top: 100%'}; right: 0; display: none; grid-template-columns: repeat(4, auto);
       gap: 4px 18px; padding: 8px 12px; background: rgba(5,7,14,.95); border: 1px solid rgba(94,231,255,.35); white-space: nowrap; }
-    .pagenav.open .pagenav__menu { display: grid; }
+    .pagenav[data-open="pages"] .pagenav__pages, .pagenav[data-open="rooms"] .pagenav__rooms { display: grid; }
+    .pagenav__rooms { grid-template-columns: repeat(3, auto); }
+    .pagenav__menu small { display: block; color: #8a93ad; margin-bottom: 2px; }
     .pagenav__menu h6 { margin: 0 0 2px; font: 700 10px 'Space Mono', monospace; color: #9fb4ff; letter-spacing: .08em; }
     .pagenav__menu a { display: block; padding: 1px 0; }
     .pagenav__menu a.here { color: #ffd166; }
@@ -38,18 +41,26 @@ if (window.top === window && new URLSearchParams(location.search).get('ui') !== 
   nav.className = 'pagenav';
   nav.setAttribute('aria-label', 'The Soma Machine: where this page is, and the others');
   nav.innerHTML = `<a href="./index.html">◂ THE SOMA MACHINE</a><span>${found ? `${esc(found.g)} › <b>${esc(found.label)}</b>` : `<b>${esc(document.title.split('·')[0].trim())}</b>`}</span>
-    <button type="button" class="ui-own" aria-expanded="false">PAGES ▾</button>
-    <div class="pagenav__menu">${GROUPS.map(([g, pages]) => `<div><h6>${esc(g)}</h6>${pages.map(([href, label]) =>
+    <button type="button" class="ui-own" data-menu="pages" aria-expanded="false">PAGES ▾</button>
+    <button type="button" class="ui-own" data-menu="rooms" aria-expanded="false">ROOMS ▾</button>
+    <div class="pagenav__menu pagenav__rooms"><div><h6>THE PLACES' ROOMS</h6>${ROOMS.map(([href, label, where]) =>
+      `<a href="./${href}" title="in ${esc(where)}">${esc(label)}</a>`).join('')}</div>${THEMED.map(r => `<div><h6>${esc(r.name)}</h6><small>${esc(r.note)}</small>${r.doors.map(([href, label]) =>
+      `<a href="./${href}"${found?.href === href ? ' class="here"' : ''}>${esc(label)}</a>`).join('')}</div>`).join('')}</div>
+    <div class="pagenav__menu pagenav__pages">${GROUPS.map(([g, pages]) => `<div><h6>${esc(g)}</h6>${pages.map(([href, label]) =>
       `<a href="./${href}"${found?.href === href ? ' class="here"' : ''}>${esc(label)}</a>`).join('')}</div>`).join('')}
       <div class="pagenav__look"><h6>THE LOOK</h6><label><input type="checkbox" data-look-switch="native" /> NATIVE</label>
         <label><input type="checkbox" data-look-switch="sections" /> ACCENT PER SECTION</label></div></div>`;
   bindSwitches(nav);
-  nav.querySelector('.pagenav__look').append(fxSelect('pagenav__fx'));
+  nav.querySelector('.pagenav__look').append(fxSelect('pagenav__fx'), beatSelect('pagenav__fx'));
   startFxOverlay();
-  const button = nav.querySelector('button');
-  button.addEventListener('click', e => { e.stopPropagation(); const open = nav.classList.toggle('open'); button.setAttribute('aria-expanded', String(open)); });
-  addEventListener('click', e => { if (!nav.contains(e.target)) { nav.classList.remove('open'); button.setAttribute('aria-expanded', 'false'); } });
-  addEventListener('keydown', e => { if (e.key === 'Escape') nav.classList.remove('open'); });
+  const buttons = [...nav.querySelectorAll('button[data-menu]')];
+  const show = menu => {
+    if (menu) nav.dataset.open = menu; else delete nav.dataset.open;
+    for (const b of buttons) b.setAttribute('aria-expanded', String(b.dataset.menu === menu));
+  };
+  for (const b of buttons) b.addEventListener('click', e => { e.stopPropagation(); show(nav.dataset.open === b.dataset.menu ? null : b.dataset.menu); });
+  addEventListener('click', e => { if (!nav.contains(e.target)) show(null); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') show(null); });
   document.body.append(nav);
   window.pagenav = { here: found ?? null };
 }

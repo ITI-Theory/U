@@ -8,7 +8,8 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { createFx, FX_MODES } from './fx.js';
+import { createFx, FX_MODES, FLASHING } from './fx.js';
+import { askFlash } from './fx-overlay.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -51,7 +52,8 @@ let tickers = [];
 let paused = false;
 // the filter over the plain scene (fx.js; the author, 3 Dec: "an abstract filter, using your tree as the base, works fine")
 const fx = createFx(renderer, () => scene, () => camera);
-fx.set(params.get('fx') ?? 'none');
+// a flashing filter only after its warning (asked on choosing it, not from the address)
+fx.set(FLASHING.includes(params.get('fx')) && localStorage.getItem('soma-fx-flash-ok') !== '1' ? 'none' : params.get('fx') ?? 'none');
 
 const mat = (m, extra = {}) => new THREE.MeshStandardMaterial({ color: m.color, roughness: m.rough ?? 0.8, metalness: m.metal ?? 0,
   emissive: m.emissive ?? 0x000000, emissiveIntensity: m.emissive ? 0.8 : 0, transparent: Boolean(m.translucent), opacity: m.translucent ? 0.78 : 1, ...extra });
@@ -208,7 +210,7 @@ fetch('./model/anymap.json').then(r => r.json()).then(d => {
 const fxSelect = $('sim-fx');
 fxSelect.innerHTML = FX_MODES.map(([id, label, title]) => `<option value="${id}" title="${title}">FX: ${label}</option>`).join('');
 fxSelect.value = fx.mode;
-fxSelect.addEventListener('change', () => { fx.set(fxSelect.value); const q = new URLSearchParams(location.search); if (fx.mode !== 'none') q.set('fx', fx.mode); else q.delete('fx'); history.replaceState(null, '', `?${q}`); window.sim = { ...window.sim, fx: fx.mode }; });
+fxSelect.addEventListener('change', () => { if (!askFlash(fxSelect.value)) { fxSelect.value = fx.mode; return; } fx.set(fxSelect.value); const q = new URLSearchParams(location.search); if (fx.mode !== 'none') q.set('fx', fx.mode); else q.delete('fx'); history.replaceState(null, '', `?${q}`); window.sim = { ...window.sim, fx: fx.mode }; });
 $('sim-seed').addEventListener('click', () => { seed = (seed * 7919 + 13) % 100000; build(document.body.dataset.recipe); });
 $('sim-pause').addEventListener('click', e => { paused = !paused; e.target.classList.toggle('off', !paused); e.target.textContent = paused ? 'PLAY ▸' : 'PAUSE ❚❚'; });
 

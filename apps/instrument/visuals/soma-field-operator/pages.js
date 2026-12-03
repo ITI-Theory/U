@@ -4,6 +4,7 @@
 // top bar (explorer.js, main.js), every page's strip (pagenav.js) and the look's accent per section (theme.js).
 //   stops   the main app's places (explorer.js STOPS), each with its rooms: [place key, label] (data-place stop:key)
 //   pages   the separate pages: [href, label, rooms?], a room [href, label]
+// and THE ROOMS (ISS-153), below: every room in one list for ROOMS ▾, the places' and pages' own and the themed rooms
 export const MAP = [
   { id: 'body', name: 'THE BODY', short: 'BODY',
     stops: [
@@ -51,3 +52,23 @@ export const GROUPS = MAP.map(s => [s.name, s.pages.flatMap(([href, label, rooms
 // a stop's section and title
 export const SECTION_OF_STOP = Object.fromEntries(MAP.flatMap(s => s.stops.map(x => [x.stop, s.id])));
 export const STOP_TITLE = Object.fromEntries(MAP.flatMap(s => s.stops.map(x => [x.stop, x.title])));
+
+// THE ROOMS (ISS-153; the author, 2 Dec: "one drop-down ... the library, the nightclub, the observatory"). A themed room
+// is a way into views that live elsewhere on THE MAP, gathered for a use: [href, label] doors, each a place or a page.
+export const THEMED = [
+  { id: 'nightclub', name: 'THE NIGHTCLUB', note: 'the music made visible', doors: [
+    ['index.html#voyage=score&kc=cave&dim=11', 'THE NEON CAVE'],
+    ['index.html#voyage=score&kc=mind&dim=11', 'THE MANDELBULB'],
+    ['index.html#voyage=brain&cave=1', 'THE STARGATE (the cathedral)'],
+    ['cymatics.html', 'CYMATICS'],
+    ['wormhole.html', 'THE WORMHOLE']] },
+  { id: 'observatory', name: 'THE OBSERVATORY', note: 'the sky over Glarus, and beyond', doors: [
+    ['sky.html', 'THE DOME OVER GLARUS'],
+    ['deep.html', 'THE DEEP SKY'],
+    ['system.html', 'T-0 · THE SYSTEM'],
+    ['index.html#voyage=worlds', 'THE WORLDS']] },
+];
+// every room: [href, label, where it lives], the places' rooms first (as THE MAP lists them), then the pages' rooms
+export const ROOMS = MAP.flatMap(s => [
+  ...s.stops.flatMap(x => (x.rooms ?? []).map(([pl, label]) => [`index.html#voyage=${x.stop}&${pl}=1`, label, x.title])),
+  ...s.pages.flatMap(([, page, rooms]) => (rooms ?? []).map(([href, label]) => [href, label, page]))]);
