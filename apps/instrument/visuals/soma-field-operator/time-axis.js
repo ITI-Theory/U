@@ -1,4 +1,5 @@
 import { applyEraTheme, renderEraMath } from './era-themes.js';
+import { appendGeoTime, injectGeoTimeStyles } from './geotime.js';
 
 const BAND_DEFS = [
   { id: 'cosmic', label: 'COSMIC', share: 0.25 },
@@ -83,6 +84,7 @@ export function createTimeAxis({ eras, levelsById, state, onSelect }) {
   const ordered = [...(eras ?? [])].sort((a, b) => Number(a.time?.seconds_after_big_bang) - Number(b.time?.seconds_after_big_bang));
   if (!ordered.length) return null;
   injectTimeAxisStyles();
+  injectGeoTimeStyles();
 
   const { positions, segments } = buildTimeline(ordered);
   let selectedId = state.eraId ?? null;
@@ -156,6 +158,7 @@ export function createTimeAxis({ eras, levelsById, state, onSelect }) {
 
   function render(era) {
     applyEraTheme(era ?? null);
+    card.dataset.era = era?.id ?? '';
     if (!era) {
       slider.value = '100';
       card.innerHTML = '<p class="time-axis__empty">NO ERA SELECTED / CURRENT VIEW UNCHANGED</p>';
@@ -193,6 +196,8 @@ export function createTimeAxis({ eras, levelsById, state, onSelect }) {
       card.append(equation);
     }
     renderEraMath(card, era);
+    // an era of the Earth's, life's or our history, placed on the geological time scale (ISS-155)
+    appendGeoTime(card, era, import.meta.env?.BASE_URL ?? './');
   }
 
   function select(era, options = {}) {

@@ -170,3 +170,16 @@ root = "Tools.AnyMap"
 [[lean_exe]]
 name = "lexicon"
 root = "Tools.Lexicon"
+
+# The geological time scale (ISS-155): the ICS chart as Lean data (generated: `python geotime.py`), its checks, and
+# `lake exe geotime ../bld/sherlock`: geotime.json for the app's TIME axis
+[[lean_lib]]
+name = "GeoTimeData"
+srcDir = "../bld/sherlock/lean"
+
+[[lean_lib]]
+name = "GeoTimeQueries"
+
+[[lean_exe]]
+name = "geotime"
+root = "Tools.GeoTime"

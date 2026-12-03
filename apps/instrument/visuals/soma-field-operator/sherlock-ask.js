@@ -6,13 +6,14 @@
 //   usc.json     the totals (the same)
 //   words-shown.json  NextKB's English for the classes the machine shows, itself or as a kind (sherlock/Tools/Lexicon.lean):
 //                "moon" reads as MoonOfAPlanet
+//   geotime.json the geological time scale (the ICS chart, its tiling checked in sherlock/GeoTimeQueries.lean)
 // An answer is COMPUTED: nothing is generated. A question no pattern reads gets null, and MOTHER says so.
 
 let data = null;
 function load(base) {
   const get = f => fetch(`${base}model/${f}`).then(r => (r.ok ? r.json() : null)).catch(() => null);
-  data ??= Promise.all([get('anymap.json'), get('claims.json'), get('usc.json'), get('words-shown.json')])
-    .then(([anymap, claims, usc, lexicon]) => ({ anymap, claims: claims?.claims ?? [], usc, lexicon }));
+  data ??= Promise.all([get('anymap.json'), get('claims.json'), get('usc.json'), get('words-shown.json'), get('geotime.json')])
+    .then(([anymap, claims, usc, lexicon, geotime]) => ({ anymap, claims: claims?.claims ?? [], usc, lexicon, geotime }));
   return data;
 }
 
@@ -52,6 +53,26 @@ const RULES = [
     run: ({ anymap: a }) => a?.next && ({ read: 'what the machine could show next', evidence: a.next.slice(0, 8).map(b =>
       `${b.class} (${b.size} classes, level ${b.depth}): ${b.candidates.map(k => `${k.class} ${k.size}`).join(', ')}`),
       verdict: `the largest untouched branch near the top: ${a.next[0].class}`, source: 'sherlock/Tools/AnyMap.lean (what next) · NextKB (CC BY 4.0)' }) },
+  { name: 'geotime', test: (q, d) => Boolean(d.geotime) && (geoUnit(q, d.geotime) || geoAge(q) !== null),
+    run: ({ geotime: g }, q) => {
+      const fmt = ma => (ma >= 1000 ? `${+(ma / 1000).toFixed(3)} Ga` : ma >= 1 ? `${ma} Ma` : `${Math.round(ma * 1e6).toLocaleString('en')} years ago`);
+      const byId = new Map(g.units.map(u => [u.id, u]));
+      const up = u => { const out = []; for (let x = u; x && x.rank !== 'super-eon'; x = byId.get(x.parent)) out.unshift(x); return out; };
+      const unit = geoUnit(q, g);
+      if (unit) {
+        const kids = g.units.filter(u => u.parent === unit.id).sort((a, b) => b.begin - a.begin);
+        return { read: `the ${unit.rank} ${unit.name}`, evidence: [`${up(unit).map(u => u.name).join(' › ')}`,
+          `FROM ${unit.approx ? 'c. ' : ''}${fmt(unit.begin)} TO ${unit.end ? fmt(unit.end) : 'NOW'} (${+(unit.begin - unit.end).toFixed(4)} million years)`,
+          ...(kids.length ? [`ITS ${kids[0].rank.toUpperCase()}S: ${kids.map(k => k.name).join(', ')}`] : [])],
+          verdict: `${unit.name}: ${fmt(unit.begin)} to ${unit.end ? fmt(unit.end) : 'now'}`, source: 'International Chronostratigraphic Chart (ICS, CC BY 4.0) · sherlock/GeoTimeQueries.lean' };
+      }
+      const ma = geoAge(q);
+      const chain = g.units.filter(u => u.rank !== 'super-eon' && u.begin >= ma && (u.end < ma || (ma === 0 && u.end === 0)));
+      chain.sort((a, b) => (a.begin - a.end) - (b.begin - b.end)).reverse();
+      if (!chain.length) return { read: `${fmt(ma)}`, evidence: ['before the Earth: the chart begins at 4,567 Ma'], verdict: 'NOT ON THE CHART', source: 'ICS chart' };
+      return { read: `the time ${fmt(ma)}`, evidence: chain.map(u => `${u.rank.toUpperCase()}: ${u.name} (${fmt(u.begin)} to ${u.end ? fmt(u.end) : 'now'})`),
+        verdict: chain.map(u => u.name).join(' › '), source: 'International Chronostratigraphic Chart (ICS, CC BY 4.0) · sherlock/GeoTimeQueries.lean' };
+    } },
   { name: 'help', test: q => /^(help|\?|what can you answer)/i.test(q),
     run: () => ({ read: 'what Sherlock answers', evidence: [
       'HOW MUCH OF ANY: "coverage", "how much of any", "possible scenes"',
@@ -59,6 +80,7 @@ const RULES = [
       'THE SIMULATOR: "recipes", "a coral reef?" (ingredients, and what each recipe would open)',
       'THE AREAS: "the areas", "biology chapters", "geology", "astronomy", "psychology", "philosophy" (the books, their authorities, the chapters covered)',
       'A CLASS: "which scenes show Heart?", "is CoralReef shown?"',
+      'DEEP TIME: "the Jurassic", "300 million years ago", "2.4 Ga" (the geological time scale, eon to age)',
       'A WORD: "moons?", "is there a glacier?" (read through NextKB\'s lexicon: the class, shown or shown as its kind)',
       'A CLAIM: its id (P11.catalogue-repaired), or words from it ("memory kernel")',
       'THE MODEL: "how many claims are refuted?"'], verdict: 'No model is asked: every answer is computed, and Lean checked it.' }) },
@@ -126,6 +148,18 @@ const RULES = [
 ];
 
 const keywords = q => words(q).filter(w => w.length > 2 && !STOP.has(w));
+// a unit of the chart named in the question (the longest name first, as a whole word)
+function geoUnit(q, g) {
+  const ql = ` ${q.toLowerCase().replace(/[^a-z0-9]+/g, ' ')} `;
+  return [...g.units].sort((a, b) => b.name.length - a.name.length).find(u => ql.includes(` ${u.name.toLowerCase()} `)) ?? null;
+}
+// a time in the question: "300 million years ago", "300 Ma", "2.4 Ga", "12,000 years ago"
+function geoAge(q) {
+  const m = q.toLowerCase().replace(/,/g, '').match(/(\d+(?:\.\d+)?)\s*(ga|ma|ka|billion years|million years|thousand years|years)\b/);
+  if (!m) return null;
+  const n = Number(m[1]);
+  return { ga: n * 1000, 'billion years': n * 1000, ma: n, 'million years': n, ka: n / 1000, 'thousand years': n / 1000, years: n / 1e6 }[m[2]];
+}
 // a class the scenes name, or one of the programme's own (extra), said in the question: as written, or in words
 function classHits(q, a) {
   const all = [...new Set(a.scenes.flatMap(s => [...s.classes, ...s.extra]))];

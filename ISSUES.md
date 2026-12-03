@@ -11327,6 +11327,21 @@ cosmic web, galaxy clusters, swarms, the universe as a class).
       affidavits); OpenStax has no geology (Earle, Physical Geology, BCcampus, CC BY 4.0, to confirm); eras.yaml has 84
       eras, 14 of them geological or palaeontological events, not the chronostratigraphic scale (eons › eras › periods ›
       epochs), which would give the TIME axis the floors' drill-down.
+- [x] THE GEOLOGICAL TIME SCALE on the TIME axis (3 Dec, Copilot; the SCOPE BY AREA box's "eons › eras › periods ›
+      epochs"): the International Chronostratigraphic Chart from the ICS's own data (github.com/i-c-stratigraphy/chart,
+      chart.ttl, CC BY 4.0), translated by sherlock/geotime.py into Lean (178 units: 4 eons, 10 eras, 22 periods, 38
+      epochs, 101 ages; ages exact, in hundreds of years) and checked in sherlock/GeoTimeQueries.lean: every unit
+      begins before it ends (`decide`), lies inside its parent at a finer rank, and its children tile it with no gap or
+      overlap (`native_decide`). The check found TWO SLIPS IN THE PUBLISHED DATA, pinned (`published_slips`) and
+      corrected by name: Ludlow ends at 419.62 Ma in the RDF (the Silurian's end, overlapping Pridoli) where its own
+      ages end at 422.7; the Aquitanian begins at 23.03 Ma where the Miocene it opens now begins at 23.04 (the
+      Neogene's revised base). `make -C sherlock geotime` (fetch, translate, check, `lake exe geotime`, copy). The app:
+      the TIME / ERA card places an era of the Earth's, life's or our history on the chart (geotime.js): its chain
+      (the dinosaurs: Phanerozoic › Mesozoic › Triassic › Upper Triassic › Carnian) and one row per rank, in
+      proportion and the chart's colours, a marker at the era. ASK SHERLOCK reads DEEP TIME ("the Jurassic", "300
+      million years ago", "2.4 Ga"). bld/app-audit/geotime-card.png.
+- [ ] (for the author) Report the two slips to the ICS (an issue on github.com/i-c-stratigraphy/chart)? Copilot can
+      draft it; the author sends it, or says send.
 - [ ] A second area, music visualisation (the author: "Kandinsky etc ... it's another area"; H-AL's list,
       Me/notebooklm/hal-answers/hal-music-reality-2026-12-03.md: Kandinsky, Klee, colour organs, MilkDrop, cymatics, the score as a film, the
       guitar, live visuals, the nightclub), counted the same way. H-AL says cymatics uses an AnalyserNode: the code has
