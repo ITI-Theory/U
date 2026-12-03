@@ -11221,7 +11221,7 @@ feedback); MOTHER's CRT, green and amber phosphors (20261008_190711); the telesc
       to its limit by the same law, N(<m) = 10^(0.5 m + 0.7), about 400 in the ×75 field, seeded by where it points.
       bld/app-audit/eyepiece-*.png. Not yet: the worlds (T-0's bodies) placed in this sky.
 
-## ISS-154: Every view, every button: the sweep, H-AL's scope, and the pictures held to the author's — OPEN
+## ISS-154: Every view, every button: the sweep, H-AL's scope, and the pictures held to the author's — CLOSED
 
 The author, 2 Dec 05:2x: "check scope with HAL/Sherlock, then dive in ... for each view, each button ... does it do, and
 do we have those nice graphics like I showed earlier in chats/tmp". The references (Me/chats/tmp/file*.png): the neon
@@ -11270,9 +11270,15 @@ own checks. Leads, not verdicts: bld/app-audit/buttons.md.
         pages.js now.
 - [x] Run 2 (2 Dec 08:xx), with the SETTINGS drawers and the fixes: 67 views, 987 buttons, every one with an effect,
       none covered on arrival, no page errors. check:televator passes.
-- [ ] LIMBIC ▸ on the deck (beside OUTSIDE in the cathedral) makes check:televator hang (a click, then a screenshot, time
+- [x] LIMBIC ▸ on the deck (beside OUTSIDE in the cathedral) makes check:televator hang (a click, then a screenshot, time
       out on swiftshader; with it in the drawer the check passes, A/B three times). Cause not found; it stays in the
       drawer meanwhile.
+      (3 Dec, Copilot) Put back on the deck and the check run three times: no hang (the limbic road runs at 35 fps on the
+      GPU). LIMBIC ▸ stays on the deck, and works there (a click writes `lfly=1`). The runs found two other faults, both
+      from this sprint's ROOMS ▾: the check counted the rooms menu's sections as the map's (it shares the class
+      `explorer__places`; the check now names the map alone), and in a narrow tile the bar wraps to four rows and the
+      PLACES ▾ map ran under the bottom bar, its last row (THE VESSEL) out of reach: the menus now keep inside the
+      place's height and scroll (`--xroot`, beside `--xbar`). check:televator and check:explorer pass.
 - [x] The score's caption line ("The boat leaves the last town ...") is drawn over the knob readout under it in a TILE.
       (3 Dec, Copilot) It sat at a fixed height 0.03 above the readout, in a larger font, at every size: now tied to the
       time bar, a line clear of both readouts (bld/app-audit/score-caption.png).

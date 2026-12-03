@@ -3541,10 +3541,14 @@ export function createExplorer(hooks = {}) {
     // the bar wraps to two or three rows in a narrow TILE: what sits under it reads its real bottom (--xbar), not one row
     // (the sweep, 2 Dec: the feelings drawn over PLACES, 4D, SETTINGS; the worlds' names over TELEMETRY and MAX)
     new ResizeObserver(() => root.style.setProperty('--xbar', `${bar.offsetTop + bar.offsetHeight}px`)).observe(bar);
+    // the menus (PLACES ▾, ROOMS ▾) hang from the bar: they keep inside the place's own height and scroll (a narrow TILE
+    // wraps the bar to four rows, and the map ran under the bottom bar; check:televator, 3 Dec)
+    new ResizeObserver(() => root.style.setProperty('--xroot', `${root.clientHeight}px`)).observe(root);
     const crumbs = bar.querySelector('.explorer__crumbs');
     // the place's own views and acts on the deck, not in the settings drawer (the sweep and H-AL's scope, 2 Dec: GLASS,
-    // THOUGHTS, PAIN and RESOURCE were reachable only through SETTINGS ▾); each still shows only where it belongs. LIMBIC ▸ stays in\n    // the drawer: on the deck it made check:televator hang (swiftshader; cause not found, ISS-154)
-    const GO = ['fleave', 'golf', 'choices', 'hall', 'cave', 'caveout', 'glass', 'palace', 'wayin', 'level'];
+    // THOUGHTS, PAIN and RESOURCE were reachable only through SETTINGS ▾); each still shows only where it belongs. LIMBIC ▸ joined
+    // them on 3 Dec: the check:televator hang seen with it on the deck did not come back in three runs (ISS-154)
+    const GO = ['fleave', 'golf', 'choices', 'hall', 'cave', 'caveout', 'limbicfly', 'glass', 'palace', 'wayin', 'level'];
     const DO = ['strut', 'fpause', 'poke', 'mech', 'thoughts', 'pain', 'resource', 'snap', 'snapsay', 'pfloors', 'pup', 'pdown', 'pdoor', 'pplace', 'follow', 'wall', 'orbit', 'climb', 'wdown', 'wup', 'edit'];
     const deck = document.createElement('nav');
     deck.className = 'explorer__deck';
