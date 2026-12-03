@@ -11284,3 +11284,28 @@ cosmic web, galaxy clusters, swarms, the universe as a class).
       static map (as if a static HTML app), each with its Lean-checked Cyc classes; the key missing pages greyed in,
       the largest untouched branches ranked; the analysis report of the app and the basis of a site map whose
       coverage is a theorem.
+
+## ISS-156: The River Film as facts: the prose's statements in native Lean, typed and in symbols, checked — OPEN
+
+The author, 3 Dec 05:1x: "can we look at the river film, and describe it alongside the text we have, in Lean, not
+necessarily as a DSL ... `Film myMovie` or `myMovie ∈ Film`, the old formal or type-theoretic style ... a human-readable
+version of the natural-language text ... more like N-Triples, but native Lean"; then "both, but the symbols optional for
+the uses, but I'd like to see it (esp. with my new Stream Deck 32s with the symbols)".
+
+- [x] paper/proofs/MovieFacts.lean (`lake build MovieFacts`): §1 TYPED, the film, its four phases (spans and the river
+      container's lines), its two thresholds (the conditions as the prose states them, the mode each opens), the three
+      containers and the printed Emotional Trajectory (0 to 9), all read from the-tensor.md, the source; §2 FACTS, the
+      same one statement a line in symbols: `∊` is a, `⊑` part of, `≻` follows, `⏱` at, `⇝` opens, `⊨` realises
+      (`Descent ≻ Departure`, `Threshold₁ ⏱ 52`, `Threshold₁ ⇝ Awe`, `River ⊨ RiverFilm`); §3 CHECKS: the phases tile the
+      film, the thresholds close the phases, the prose's own table meets its thresholds' conditions (Safety 2, Fear 7
+      at 0.5; Language 1, Pre-verbal 9 at 0.7) and the opened mode rises (by the kernel); the facts match the typed
+      layer (the kernel); Movie.lean (`theRiverFilm`) and the YAML (translated by sherlock/film_yaml.py) have the
+      prose's title, length and threshold times (compiled).
+- [ ] DEV decision (the author): the copies have DRIFTED from the prose, the same way in both: eleven values from t = 0.7
+      on (the copies return more slowly: Safety at 0.8 is 2 where the prose says 4, Language at 0.9 is 6 where it says 7
+      ...), pinned in `drift_pinned`. Prose right (fix the YAML and Movie.lean), or the copies (fix the table)? And the
+      couplings: the prose gives none; Movie.lean has six, the YAML four (Movie.lean adds Safety and Fear holding each
+      other down), pinned in `couplings_pinned`.
+- [ ] The same fact sheet for the 2021 film (registry/scores/fis-2021.yaml), then a paper's or a chapter's.
+- [ ] The facts in the app: ASK SHERLOCK reading them ("what happens at the first threshold?"), and the symbols as Stream
+      Deck keys (keys.html).
