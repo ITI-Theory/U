@@ -510,6 +510,17 @@ function mindAnatomy(scene, rnd, U, dot) {
   planeLabel.scale.set(7, 0.66, 1);
   scene.add(planeLabel);
 
+  // THE HEART below the floor (ISS-154: "mature thoughts discharging down into the viscera ... in the model, never
+  // drawn"): where a thought's pulse arrives; it beats at the heart's pace, brighter as the thoughts raise it
+  const HEART_AT = new THREE.Vector3(0, FLOOR_Y - 0.5, -1);
+  const heartGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: '#ff3b5c', transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+  heartGlow.position.copy(HEART_AT);
+  scene.add(heartGlow);
+  const heartLabel = label('THE HEART: the thoughts reach the body, and it answers', '#ff7a8a');
+  heartLabel.position.set(0, FLOOR_Y - 1.3, -1);
+  heartLabel.scale.set(5.2, 0.5, 1);
+  scene.add(heartLabel);
+
   const thoughts = [];
   const effects = [];
   const lineFx = (from, to, color, life) => {
@@ -599,6 +610,8 @@ function mindAnatomy(scene, rnd, U, dot) {
     lineFx(at, new THREE.Vector3(0, FLOOR_Y, -1), '#a78bfa', 0.9);
     // ... and it arrives (ISS-105 phase 3): the explorer raises the heart a little, the heart heats the foam
     globalThis.dispatchEvent?.(new CustomEvent('soma-heart-pulse', { detail: { kind: th.kind, expression: th.e.name, mechanism: th.e.m ?? null } }));
+    // the heart answers: a red ring out across the foam's floor, the second swell (the heart heats the foam)
+    ringFx(new THREE.Vector3(0, FLOOR_Y + 0.15, -1), '#ff5470', 1.8, 0.8, 1.4);
     // echoes (the memory kernel; C-PTSD): fainter rings, later
     const echoes = Math.round((state.cp ?? 0) * 4);
     for (let k = 1; k <= echoes; k++) ringFx(at, '#a78bfa', 1.3, 0.45 * k, 0.5 + 0.25 * k);
@@ -682,6 +695,10 @@ function mindAnatomy(scene, rnd, U, dot) {
       pos.needsUpdate = true;
       foam.material.opacity = 0.45 + 0.35 * fx;
       planeLabel.visible = state.labels !== false;
+      const hk = Math.max(0, Math.min(1, state.heart ?? 0));
+      heartGlow.scale.setScalar(1.6 + 1.6 * hk + 0.6 * beat);
+      heartGlow.material.opacity = 0.35 + 0.45 * hk + 0.2 * beat;
+      heartLabel.visible = state.labels !== false;
       for (const pa of paths) {
         pa.tag.visible = state.labels !== false;
         for (const sp of pa.pulses) {

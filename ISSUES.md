@@ -11163,10 +11163,16 @@ was promised and never built. Checked against the code, its controls are there, 
 - [x] THE NEON CAVE does not move to the music: no analyser anywhere (the chats: the kick drum drives the neon veins at
       140 BPM). With ISS-153's nightclub. (3 Dec, Copilot) THE BEAT (beat.js): the clock or the microphone's kick
       drives the veins (ISS-153).
-- [ ] THE MIND CHAMBER has no neurotype presets (NEUROTYPICAL, ADHD, ASC, C-PTSD as the baseline coupling); the condition
-      sliders are the film's TWIN only.
-- [ ] THE MIND CHAMBER: mature thoughts discharging down into the viscera (the heart's Ḣ, a second foam swell), in the
-      model, never drawn.
+- [x] THE MIND CHAMBER has no neurotype presets (NEUROTYPICAL, ADHD, ASC, C-PTSD as the baseline coupling); the condition
+      sliders are the film's TWIN only. (3 Dec, Copilot) NEUROTYPE (explorer.js NEUROTYPES): one press sets the three
+      sliders to a baseline (neurotypical; ADHD 0.7; ASC 0.7; C-PTSD 0.7), MIXED once moved by hand; the button and the
+      sliders now also in the mind chamber, whose model already read them (the temperature, the thoughts that stay,
+      the echoes). P13's operators, hypotheses, not diagnoses.
+- [x] THE MIND CHAMBER: mature thoughts discharging down into the viscera (the heart's Ḣ, a second foam swell), in the
+      model, never drawn. (3 Dec, Copilot) Found half drawn: the pulse line went down to the floor, the heart rate rose
+      (+16 bpm at most) and heated the foam, but nothing was there to see. Now THE HEART glows under the floor, beating,
+      brighter as the thoughts raise it, and each arriving pulse sends a red ring out across the foam's floor, the
+      second swell (atrium3d.js; best seen at MAX: in a TILE the caption card covers the floor). bld/app-audit/chamber-heart.png.
 
 THE SWEEP (`npm run check:buttons`, scripts/buttons-check.mjs; on a frozen build, bld/sweep-dist, so the app can be
 worked on meanwhile): every view of THE MAP (the level view, every place and room, every page, the screen roles; each

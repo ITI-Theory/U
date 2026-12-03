@@ -20,6 +20,9 @@ import { scores, viewers, cycSkyline, thoughtImages, models as paletteModels, le
 // The twin view (?tw=1): one film, two viewers (S = R(e*, kappa, e_V)): left the viewer of now
 // (neutral), right a viewer preset (pv, registry/viewers; default v2021, as I was in 2021) plus
 // the condition sliders ca, cs, cp (ADHD, ASD, C-PTSD: P13's model operators, not diagnoses)
+// NEUROTYPE (ISS-154: "the mind chamber has no neurotype presets"): one press sets the three sliders to a baseline,
+// P13's operators again (hypotheses, not diagnoses); the sliders then add to it
+const NEUROTYPES = [['NEUROTYPICAL', 0, 0, 0], ['ADHD', 0.7, 0, 0], ['ASC (AUTISM)', 0, 0.7, 0], ['C-PTSD', 0, 0, 0.7]];
 const RIVER_SCORE = scores?.find(s => s.id === 'river-film') ?? scores?.[0];
 const filmScore = id => scores?.find(s => s.id === id) ?? RIVER_SCORE;
 // your own film (ISS-053, score-editor.js), kept in this browser: FILM cycles to it, kf=mine
@@ -3511,6 +3514,7 @@ export function createExplorer(hooks = {}) {
       <button type="button" data-act="tw" aria-pressed="false" title="The twin view (setting: the river): one film, two viewers. Left the viewer of now (neutral); right a viewer preset. The knobs and the heart move both">TWIN</button>
       <button type="button" data-act="pv" title="The right window's viewer (registry/viewers): as I was in 2021 (fitted from the two films), neutral, or a model condition (P13: hypotheses, not diagnoses)">VIEWER</button>
       <span class="explorer__conds" role="group" aria-label="Conditions (added to the preset)" title="Added to the preset's conditions: P13's model operators (ADHD: the temperature up, noise; ASD: the temperature down, monotropism; C-PTSD: the barrier deeper, slower back). Hypotheses, not diagnoses">${[['ca', 'ADHD'], ['cs', 'ASD'], ['cp', 'C-PTSD']].map(([k, n]) => `<label>${n} <input type="range" min="0" max="1" step="0.05" value="0" data-cond="${k}" aria-label="${n} (added to the preset)" /></label>`).join('')}</span>
+      <button type="button" data-act="nt" title="NEUROTYPE: a baseline for the three sliders, one press each: neurotypical, ADHD (the chamber hotter, more thoughts, scattered), ASC (cooler, fewer, focused), C-PTSD (thoughts that stay, echoes). P13's model operators: hypotheses, not diagnoses">NEUROTYPE</button>
       <button type="button" data-act="strap" title="Connect a Bluetooth heart-rate chest strap (any standard strap; Chrome or Edge). While it is connected it drives the heart; click again to let go">♥ STRAP</button>
       <button type="button" data-act="kr" title="The somatic loop: PROJECTION (the score drives), RESONANCE (score and viewer together), MIRROR (the viewer drives, the score is the target)">LOOP: PROJECTION</button>
       <button type="button" data-act="music" aria-pressed="false" title="Calm generative music (off by default)">MUSIC</button>
@@ -4064,9 +4068,11 @@ export function createExplorer(hooks = {}) {
     input.addEventListener('input', () => { st.knobs[input.dataset.knob] = Number(input.value); });
   }
   const pvButton = root.querySelector('[data-act="pv"]');
+  const ntButton = root.querySelector('[data-act="nt"]');
+  const neurotype = () => NEUROTYPES.find(([, a, sd, p]) => a === st.ca && sd === st.cs && p === st.cp)?.[0] ?? 'MIXED';
   const condRow = root.querySelector('.explorer__conds');
   for (const input of condRow.querySelectorAll('input')) {
-    input.addEventListener('input', () => { st[input.dataset.cond] = Number(input.value); hooks.onChange?.(); });
+    input.addEventListener('input', () => { st[input.dataset.cond] = Number(input.value); ntButton.textContent = `NEUROTYPE: ${neurotype()}`; hooks.onChange?.(); });
   }
   let strapStatus = '';
   const rrIntervals = []; // beat-to-beat intervals (s) from the strap, for HRV later
@@ -4376,7 +4382,7 @@ export function createExplorer(hooks = {}) {
     twButton.classList.toggle('active', st.tw);
     twButton.setAttribute('aria-pressed', String(st.tw));
     pvButton.hidden = st.stop !== 'score' || !(st.tw || st.ab === 'b');
-    condRow.hidden = !((st.stop === 'score' && (st.tw || st.ab === 'b')) || (st.stop === 'brain' && (st.thoughts || st.cave || st.body)) || (st.stop === 'ureter' && st.body) || (st.vig && LOOK_STOPS.includes(st.stop)));
+    condRow.hidden = !((st.stop === 'score' && (st.tw || st.ab === 'b')) || (st.stop === 'thought' && st.hall) || (st.stop === 'brain' && (st.thoughts || st.cave || st.body)) || (st.stop === 'ureter' && st.body) || (st.vig && LOOK_STOPS.includes(st.stop)));
     abButton.hidden = st.stop !== 'score' || st.tw;
     apButton.hidden = st.stop !== 'score';
     apButton.textContent = `PILOT: ${{ '': 'OFF', auto: 'AUTOPILOT', co: `CO-PILOT (${st.own})`, manual: 'MANUAL' }[st.ap]}`;
@@ -4388,6 +4394,9 @@ export function createExplorer(hooks = {}) {
     abButton.classList.toggle('active', st.ab === 'b');
     pvButton.textContent = `VIEWER: ${(viewerPreset(st.pv)?.title ?? st.pv).toUpperCase()}`;
     for (const input of condRow.querySelectorAll('input')) input.value = String(st[input.dataset.cond]);
+    ntButton.hidden = condRow.hidden;
+    ntButton.textContent = `NEUROTYPE: ${neurotype()}`;
+    ntButton.classList.toggle('active', neurotype() !== 'NEUROTYPICAL');
     strapButton.textContent = strap.connected ? '♥ STRAP ON' : '♥ STRAP';
     strapButton.classList.toggle('active', strap.connected);
     if (strapStatus) strapButton.title = `Heart-rate strap: ${strapStatus}. Click to ${strap.connected ? 'let go' : 'connect'}`;
@@ -5006,6 +5015,11 @@ export function createExplorer(hooks = {}) {
     } else if (b.dataset.act === 'tw') {
       st.tw = !st.tw;
       if (st.tw) st.kc = 'river'; // the twin view is drawn in the river (two viewports)
+      syncUi();
+      hooks.onChange?.();
+    } else if (b.dataset.act === 'nt') {
+      const k = NEUROTYPES.findIndex(([name]) => name === neurotype());
+      [, st.ca, st.cs, st.cp] = NEUROTYPES[(k + 1) % NEUROTYPES.length];
       syncUi();
       hooks.onChange?.();
     } else if (b.dataset.act === 'pv') {
