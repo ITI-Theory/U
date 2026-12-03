@@ -5,6 +5,8 @@
 // of f. The sand: every grain is thrown about in proportion to how much the plate moves where it lies, so it random-
 // walks off the antinodes and settles where the plate is still, the nodal lines (Chladni's mechanism). The standing
 // waves are the oscillating form of the master equation, (∇² + k²)ψ = 0 with k² ∝ f. URL: cymatics.html[?f=0..1]
+// LISTEN (3 Dec; H-AL said the plate reads the sound through an AnalyserNode, and it did not): the microphone's
+// spectrum, its loudest pitch between the lowest and highest mode drives the plate, glided, so music plays the sand
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -39,7 +41,7 @@ const gx = new Float32Array(N), gy = new Float32Array(N);
 function freshSand() { for (let i = 0; i < N; i++) { gx[i] = Math.random(); gy[i] = Math.random(); } }
 const gauss = () => Math.sqrt(-2 * Math.log(Math.random() + 1e-12)) * Math.cos(2 * Math.PI * Math.random());
 
-const state = { u: Number(params.get('f') ?? 0.2), sweep: false, field: false, sound: false };
+const state = { u: Number(params.get('f') ?? 0.2), sweep: false, field: false, sound: false, listen: false };
 const canvas = $('cy-plate'), ctx = canvas.getContext('2d');
 const W = canvas.width;
 let audio = null;
@@ -56,9 +58,37 @@ function sound(on) {
   }
 }
 
+let ear = null, heard = 0;
+async function listen(on) {
+  if (!on) { ear?.stream.getTracks().forEach(t => t.stop()); ear?.ac.close(); ear = null; heard = 0; return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    const ac = new AudioContext(), an = ac.createAnalyser();
+    an.fftSize = 8192;              // about 6 Hz a bin: the modes lie 30 Hz and more apart
+    an.smoothingTimeConstant = 0.5;
+    ac.createMediaStreamSource(stream).connect(an);
+    ear = { stream, ac, an, data: new Float32Array(an.frequencyBinCount) };
+  } catch (e) {
+    state.listen = false; $('cy-listen').classList.add('off'); $('cy-listen').textContent = `LISTEN (${e.name})`;
+  }
+}
+// the loudest pitch in the plate's range, if it stands out of the room's hum (dB over the band's mean), else 0
+function hear() {
+  ear.an.getFloatFrequencyData(ear.data);
+  const hz = ear.ac.sampleRate / ear.an.fftSize, lo = Math.ceil(FMIN / hz), hi = Math.min(ear.data.length - 1, Math.floor(FMAX / hz));
+  let best = lo, sum = 0;
+  for (let i = lo; i <= hi; i++) { sum += ear.data[i]; if (ear.data[i] > ear.data[best]) best = i; }
+  return ear.data[best] > -75 && ear.data[best] - sum / (hi - lo + 1) > 18 ? best * hz : 0;
+}
+
 let lastU = -1, resonant = null, settled = 0;
 function frame() {
   if (state.sweep) { state.u = (state.u + 0.0006) % 1; $('cy-f').value = state.u; }
+  if (state.listen && ear) {
+    heard = hear();
+    // glided, and the plate recomputed only for a step worth a new figure
+    if (heard) { const u = state.u + (uOf(heard) - state.u) * 0.2; if (Math.abs(u - state.u) > 0.002) { state.u = u; $('cy-f').value = u; } }
+  }
   if (Math.abs(state.u - lastU) > 1e-6) {
     lastU = state.u; setFrequency(freqOf(state.u));
     const k = weights.indexOf(Math.max(...weights)); resonant = weights[k] > 0.5 ? MODES[k] : null;
@@ -88,10 +118,10 @@ function frame() {
   let sp = 0; for (let p = 0; p < G * G; p += 3) sp += Math.abs(amp[p]); sp /= Math.ceil(G * G / 3);
   settled = sp > 0 ? sg / sp : 1;  // the plate still (the first frames): nothing settled yet, not 0/0
   $('cy-f-v').textContent = `${f.toFixed(0)} Hz`;
-  $('cy-hud').textContent = [`DRIVEN AT ${f.toFixed(1)} Hz`,
+  $('cy-hud').textContent = [state.listen ? (heard ? `LISTENING: THE ROOM AT ${heard.toFixed(0)} Hz` : 'LISTENING: NO PITCH IN THE PLATE\'S RANGE') : '', `DRIVEN AT ${f.toFixed(1)} Hz`,
     resonant ? `RESONANCE: MODE (${resonant.n}, ${resonant.m}) AT ${resonant.f.toFixed(0)} Hz` : 'BETWEEN RESONANCES: SEVERAL MODES, WEAKLY',
     `THE SAND ON STILL LINES: ${((1 - Math.min(1, settled)) * 100).toFixed(0)}%`,
-    `${N.toLocaleString()} GRAINS · ${MODES.length} MODES UP TO ${MODES.at(-1).f.toFixed(0)} Hz`].join('\n');
+    `${N.toLocaleString()} GRAINS · ${MODES.length} MODES UP TO ${MODES.at(-1).f.toFixed(0)} Hz`].filter(Boolean).join('\n');
   requestAnimationFrame(frame);
 }
 
@@ -104,11 +134,17 @@ $('cy-next').onclick = () => {
 };
 $('cy-field').onclick = () => { state.field = !state.field; $('cy-field').classList.toggle('off', !state.field); };
 $('cy-sound').onclick = () => { state.sound = !state.sound; $('cy-sound').classList.toggle('off', !state.sound); sound(state.sound); };
+$('cy-listen').onclick = () => {
+  state.listen = !state.listen; $('cy-listen').classList.toggle('off', !state.listen);
+  // the plate's own tone would be heard and followed: SOUND off while listening; the sweep gives way
+  if (state.listen) { state.sweep = false; $('cy-sweep').classList.add('off'); if (state.sound) $('cy-sound').click(); }
+  listen(state.listen);
+};
 $('cy-reset').onclick = freshSand;
 freshSand();
 requestAnimationFrame(frame);
 window.cymatics = {
-  get settled() { return settled; }, get resonant() { return resonant && { n: resonant.n, m: resonant.m, f: resonant.f }; },
+  get settled() { return settled; }, get heard() { return heard; }, get listening() { return Boolean(ear); }, get resonant() { return resonant && { n: resonant.n, m: resonant.m, f: resonant.f }; },
   tune(n, m) { const md = MODES.find(x => x.n === n && x.m === m); state.u = uOf(md.f); $('cy-f').value = state.u; freshSand(); },
   modes: MODES.length,
 };

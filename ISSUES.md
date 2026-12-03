@@ -11427,10 +11427,15 @@ cosmic web, galaxy clusters, swarms, the universe as a class).
       (cymatics, the score as a film, live visuals with THE BEAT, the nightclub); Kandinsky, Klee, colour organs,
       MilkDrop and the guitar not yet (the filters show nothing of their own: they cover no idea). ASK SHERLOCK:
       "music visualisation". Checked by `shownBy_are_scenes`.
-- [ ] A second area, music visualisation (the author: "Kandinsky etc ... it's another area"; H-AL's list,
+- [x] A second area, music visualisation (the author: "Kandinsky etc ... it's another area"; H-AL's list,
       Me/notebooklm/hal-answers/hal-music-reality-2026-12-03.md: Kandinsky, Klee, colour organs, MilkDrop, cymatics, the score as a film, the
       guitar, live visuals, the nightclub), counted the same way. H-AL says cymatics uses an AnalyserNode: the code has
       none (a catch).
+      (3 Dec, Copilot) Counted in the box above (4 of 9). The catch made true: cymatics.html has LISTEN, the
+      microphone's spectrum (an AnalyserNode, read in the page only), its loudest pitch between the lowest and highest
+      mode driving the plate, glided; the plate's own tone is switched off while it listens (it would follow itself).
+      check:cymatics plays Chromium's test microphone to it: the tone heard (398 Hz), the plate moved to it, the
+      microphone let go when LISTEN is off.
 - [x] DEV decision (the author), privacy: H-AL's answers on the views (2 Dec) and on music and the simulator (3 Dec)
       were committed to U, which is public (8ae9bf3f, e2311946), against the rule that they live in Me
       (hal_uat.py). Moved on 3 Dec to Me/notebooklm/hal-answers/ (privacy check: 0 leaks); they remain in U's
