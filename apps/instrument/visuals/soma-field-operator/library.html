@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The library · every book and paper · the Soma Machine</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.27/dist/katex.min.css" integrity="sha384-Pu5+C18nP5dwykLJOhd2U4Xen7rjScHN/qusop27hdd2drI+lL5KvX7YntvT8yew" crossorigin="anonymous" />
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.27/dist/katex.min.js" integrity="sha384-2B8pfmZZ6JlVoScJm/5hQfNS2TI/6hPqDZInzzPc8oHpN5SgeNOf4LzREO6p5YtZ" crossorigin="anonymous"></script>
+<style>
+  html, body { margin: 0; min-height: 100%; background: radial-gradient(ellipse at 30% 0%, #1a1230, #05070e 70%); color: #d8def4; font: 12px/1.45 'Space Mono', Consolas, monospace; }
+  #lb-head { padding: 44px 24px 8px; display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; }
+  #lb-head h1 { margin: 0; font: 700 22px 'Space Mono', monospace; letter-spacing: .2em; color: #e2c27e; }
+  #lb-head small { color: #8a93ad; }
+  #lb-tools { display: flex; gap: 8px; align-items: center; padding: 0 24px 10px; }
+  #lb-tools button { font: 700 11px 'Space Mono', monospace; color: #070a16; background: #c9d0e6; border: 0; padding: 5px 10px; cursor: pointer; }
+  #lb-tools button.off { background: #1b2233; color: #9fb4ff; }
+  #lb-find { font: inherit; background: #070a16; color: #e8eefc; border: 1px solid rgba(180,107,255,.5); padding: 5px 8px; width: 260px; }
+  #lb-main { display: grid; grid-template-columns: 1fr 380px; gap: 18px; padding: 0 24px 24px; }
+  #lb-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 14px; align-content: start; }
+  .lb-book { padding: 0; border: 0; background: none; cursor: pointer; transition: transform .15s; }
+  .lb-book:hover { transform: translateY(-4px); }
+  .lb-book svg { display: block; width: 100%; height: auto; box-shadow: 0 6px 18px rgba(0,0,0,.6); }
+  #lb-card { position: sticky; top: 40px; align-self: start; padding: 14px; border: 1px solid rgba(180,107,255,.45); background: rgba(7,10,22,.85); }
+  #lb-card h2 { margin: 6px 0; font-size: 15px; color: #eef1ff; }
+  .lb-cover { width: 120px; float: right; margin: 0 0 8px 10px; }
+  .lb-meta { color: #e2c27e; font-size: 11px; }
+  .lb-abstract { clear: both; color: #c9d0e6; max-height: 46vh; overflow: auto; }
+  .lb-acts button, .lb-acts a { font: 700 11px 'Space Mono', monospace; color: #070a16; background: #e2c27e; border: 0; padding: 6px 10px; cursor: pointer; text-decoration: none; margin-right: 6px; display: inline-block; }
+  .lb-acts span { color: #8a93ad; }
+  .lb-none { color: #8a93ad; }
+  #lb-reader { position: fixed; inset: 36px 18px 18px; z-index: 3000; display: flex; flex-direction: column; border: 1px solid #e2c27e; background: #05070e; }
+  #lb-reader[hidden] { display: none; }
+  #lb-reader header { display: flex; justify-content: space-between; align-items: center; padding: 4px 10px; color: #e2c27e; }
+  #lb-reader iframe { flex: 1; border: 0; background: #fff; }
+  #lb-close { font: 700 11px 'Space Mono', monospace; background: #e2c27e; border: 0; padding: 4px 10px; cursor: pointer; }
+  @media (max-width: 900px) { #lb-main { grid-template-columns: 1fr; } #lb-card { position: static; } }
+</style>
+</head>
+<body>
+<header id="lb-head"><h1>THE LIBRARY</h1><small id="lb-count"></small></header>
+<div id="lb-tools">
+  <button type="button" data-shelf="all">ALL</button><button type="button" data-shelf="books">BOOKS</button><button type="button" data-shelf="papers">PAPERS</button>
+  <input id="lb-find" type="search" placeholder="find: a word, a title, P11" aria-label="Find a book or paper" />
+</div>
+<main id="lb-main">
+  <section id="lb-shelf" aria-label="The shelf"></section>
+  <aside id="lb-card" aria-live="polite"><p>Choose a book or a paper: its abstract here, then READ HERE, the PDF or its DOI.</p></aside>
+</main>
+<div id="lb-reader" hidden><header><span>READING HERE · the HTML edition, as built on this machine</span><button type="button" id="lb-close">CLOSE (Esc)</button></header><iframe id="lb-reader-frame" title="The HTML edition"></iframe></div>
+<script type="module" src="./library.js"></script>
+<script type="module" src="./pagenav.js"></script>
+</body>
+</html>

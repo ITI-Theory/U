@@ -44,7 +44,7 @@ export const MAP = [
     pages: [['index.html?screen=engine', 'THE ENGINE ROOM', [['index.html?screen=maintenance', 'THE MAINTENANCE DECK'],
       ['index.html?screen=usc', 'USC: THE CLAIMS'], ['tiles.html', 'THE TILES']]],
       ['ship.html', 'THE VESSEL', [['ship.html?view=cockpit', 'THE COCKPIT']]], ['sideways.html', 'SIDEWAYS'],
-      ['chart.html', 'THE CHART TABLE'], ['keys.html', 'THE KEYS'], ['overview.html', 'THE OVERVIEW']] },
+      ['chart.html', 'THE CHART TABLE'], ['library.html', 'THE LIBRARY'], ['keys.html', 'THE KEYS'], ['overview.html', 'THE OVERVIEW']] },
 ];
 
 // the pages by section, for the strip: [section name, [[href, label], ...]], a room after its page
@@ -63,6 +63,11 @@ export const THEMED = [
     ['index.html#voyage=brain&cave=1', 'THE CATHEDRAL\'S STARGATE'],
     ['cymatics.html', 'CYMATICS'],
     ['wormhole.html', 'THE WORMHOLE']] },
+  { id: 'library', name: 'THE LIBRARY', note: 'every book and paper, read here', doors: [
+    ['library.html', 'THE SHELVES'],
+    ['library.html?shelf=books', 'THE BOOKS'],
+    ['library.html?shelf=papers', 'THE PAPERS'],
+    ['chart.html', 'THE CHART TABLE']] },
   { id: 'observatory', name: 'THE OBSERVATORY', note: 'the sky over Glarus, and beyond', doors: [
     ['sky.html', 'THE DOME OVER GLARUS'],
     ['deep.html', 'THE DEEP SKY'],

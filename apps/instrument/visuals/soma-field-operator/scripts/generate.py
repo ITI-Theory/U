@@ -1570,6 +1570,39 @@ def load_tours(questions: list[dict[str, Any]], models: list[dict[str, Any]], er
     return tours
 
 
+def write_library() -> None:
+    """THE LIBRARY (ISS-152): every paper (Dist/PAPERS.yaml) and book (books/T-Theory/books.yaml) for library.html: its
+    title, discipline and level, DOI and status, its abstract (the paper's front matter; the book's why), and where its
+    HTML edition and PDF are built (bld/papers, bld/books, Dist), which the dev server serves; nothing is copied."""
+    def clean(text: Any) -> str:
+        return re.sub(r"\s+", " ", str(text or "")).strip()
+    sources = {p.parent.name: p for p in (REPO_ROOT / "paper").rglob("*.md") if p.stem == p.parent.name and "OBSOLETE" not in str(p)}
+    items = []
+    for section, entries in load_yaml(DIST_ROOT / "PAPERS.yaml").items():
+        if not isinstance(entries, list):
+            continue
+        for e in entries:
+            if not isinstance(e, dict) or not isinstance(e.get("id"), str):
+                continue
+            slug = e.get("slug") or slugify(e["id"])
+            src = sources.get(slug)
+            abstract = extract_front_matter_field(src, "abstract") if src else None
+            items.append({"id": e["id"], "kind": "paper", "section": section, "slug": slug,
+                          "title": e.get("title") or e.get("source_title") or e["id"], "discipline": e.get("discipline", ""),
+                          "level": e.get("level", ""), "doi": e.get("doi"), "status": e.get("status", ""),
+                          "pdf": f"dist/{e['file']}" if e.get("file") else None, "html": f"bld/papers/{slug}.html",
+                          "abstract": clean(abstract)[:1200]})
+    for bid, b in (load_yaml(REPO_ROOT / "books" / "T-Theory" / "books.yaml").get("books") or {}).items():
+        notes = b.get("field_notes") or {}
+        items.append({"id": bid, "kind": "book", "section": "books", "slug": bid, "title": b.get("title", bid),
+                      "discipline": notes.get("reader", ""), "level": notes.get("scale", ""), "doi": None, "status": "",
+                      "pdf": None, "html": f"bld/books/{bid}.html", "abstract": clean((b.get("why") or {}).get("prose"))[:1200]})
+    out = APP_ROOT / "public" / "model" / "library.json"
+    out.write_text(json.dumps({"source": "Dist/PAPERS.yaml, the papers' front matter, books/T-Theory/books.yaml (scripts/generate.py)",
+                               "items": items}, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    print(f"library: {sum(i['kind'] == 'paper' for i in items)} papers, {sum(i['kind'] == 'book' for i in items)} books -> {out.relative_to(APP_ROOT)}")
+
+
 def main() -> None:
     examples = load_examples()
     registry = load_registry()
@@ -1579,6 +1612,7 @@ def main() -> None:
     reminders = load_reminders()
     concepts = load_concepts()
     write_outputs(*registry, examples=examples, questions=questions, tours=tours, reading=reading, concepts=concepts, reminders=reminders)
+    write_library()
 
 
 if __name__ == "__main__":

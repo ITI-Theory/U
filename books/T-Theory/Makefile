@@ -31,7 +31,7 @@ SOURCE_BOOK_PDFS := $(SOURCE_BOOK_IDS:%=$(BLD)/book-%.pdf)
 ALL_BOOKLET_PAGES := $(foreach domain,$(BOOKLET_DOMAINS),$(addprefix $(BLD)/booklet-$(domain)-,$(addsuffix .pdf,1 2 3 4)))
 
 .PHONY: evolution background all pdf html booklets fractal-thesis omnibus vol1 vol2 vol3 \
-        check clean help FORCE $(DOMAINS:%=book-%)
+        html-all check clean help FORCE $(DOMAINS:%=book-%)
 .SECONDARY: $(ALL_BOOKLET_PAGES)
 .SECONDEXPANSION:
 
@@ -45,6 +45,10 @@ booklets: $(BOOKLET_DOMAINS:%=$(BLD)/booklet-%.pdf)
 
 html: $(BLD)/book-gateway.html $(BLD)/book-physics.html $(BLD)/booklet-gateway.html
 	@echo "HTML samples built in $(BLD)."
+
+# every book's HTML edition (ISS-152: the library reads them in the Soma Machine)
+html-all: $(DOMAINS:%=$(BLD)/book-%.html)
+	@echo "All $(words $(DOMAINS)) books' HTML editions built in $(BLD)."
 
 fractal-thesis: omnibus
 	@echo "T-Theory fractal thesis built."

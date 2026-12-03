@@ -1,8 +1,29 @@
 import { defineConfig } from "vite";
 import { fileURLToPath } from "node:url";
+import { createReadStream, existsSync, statSync } from "node:fs";
+import path from "node:path";
+
+// THE LIBRARY (ISS-152): the HTML editions and the PDFs are served from where they are built, U/bld and Dist, never
+// copied into the app; read-only, files only, nothing outside the two shelves
+const SHELVES = { "/bld/": fileURLToPath(new URL("../../../../bld/", import.meta.url)), "/dist/": fileURLToPath(new URL("../../../../../Dist/", import.meta.url)) };
+const TYPES = { ".html": "text/html; charset=utf-8", ".pdf": "application/pdf", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml",
+  ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".json": "application/json" };
+function shelf(req, res, next) {
+  const url = decodeURIComponent((req.url ?? "").split("?")[0]);
+  const pre = Object.keys(SHELVES).find(p => url.startsWith(p));
+  if (!pre) return next();
+  const root = SHELVES[pre];
+  const file = path.resolve(root, "." + url.slice(pre.length - 1));
+  // a shelf answers for itself: what is not built is a 404, never the app's page in its place
+  if (!file.startsWith(root) || !existsSync(file) || !statSync(file).isFile()) { res.statusCode = 404; res.end("not built"); return; }
+  res.setHeader("Content-Type", TYPES[path.extname(file)] ?? "application/octet-stream");
+  createReadStream(file).pipe(res);
+}
+const shelves = { name: "soma-shelves", configureServer: s => { s.middlewares.use(shelf); }, configurePreviewServer: s => { s.middlewares.use(shelf); } };
 
 // Two pages: the Soma Machine and the overview of how its screens fit together (ISS-100).
 export default defineConfig({
+  plugins: [shelves],
   build: {
     outDir: "../../../../bld/app",
     emptyOutDir: true,
@@ -42,6 +63,8 @@ export default defineConfig({
         deep: fileURLToPath(new URL("./deep.html", import.meta.url)),
         sky: fileURLToPath(new URL("./sky.html", import.meta.url)),
         cymatics: fileURLToPath(new URL("./cymatics.html", import.meta.url)),
+        // the library: every book and paper, read here (ISS-152)
+        library: fileURLToPath(new URL("./library.html", import.meta.url)),
         changing: fileURLToPath(new URL("./changing.html", import.meta.url)),
       },
     },

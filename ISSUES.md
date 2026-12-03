@@ -11132,11 +11132,19 @@ have loads of links to it from panels"; "paper/Makefile has en html alongside pd
 library? look and feel like Calibre, each book has a big icon (book cover), select it, you get the abstract in the right
 panel ... click, you open the book ... rather than the book open in PDF you also get the option to read it here".
 
-- [ ] THE HTML EDITION built for all: `make -C paper html` (bld/papers, stale since 13 Oct) and every book through the
-      books' pattern rule (`$(BLD)/book-%.html`; `make html` builds three samples only).
-- [ ] THE LIBRARY, a room under THE MACHINE: a cover per book and paper (generated from its title and discipline: none
+- [x] THE HTML EDITION built for all: `make -C paper html` (bld/papers, stale since 13 Oct) and every book through the
+      books' pattern rule (`$(BLD)/book-%.html`; `make html` builds three samples only). (3 Dec, Copilot) `make
+      papers-html` rebuilt (12 min); `make -C books/T-Theory html-all`, new, builds every book's edition (bld/books).
+- [x] THE LIBRARY, a room under THE MACHINE: a cover per book and paper (generated from its title and discipline: none
       exists), a click shows the abstract in the right panel (from books.yaml and Dist/PAPERS.yaml), READ HERE (the HTML
       edition, its figures drawn from the equations), PDF, DOI. Served from bld (vite), nothing copied into git.
+      (3 Dec, Copilot) library.html (THE MACHINE › THE LIBRARY; ROOMS ▾ › THE LIBRARY): 15 books and 52 papers, each a
+      cover drawn from its title and discipline (its colour, a field's rings, a wave from its id); a click shows its
+      abstract (the paper's front matter, its maths set by KaTeX; the book's why), discipline, level, status; READ HERE
+      opens the HTML edition in the room, PDF the PDF, DOI the record; ALL / BOOKS / PAPERS and find; `?open=P11`. The
+      index: public/model/library.json (scripts/generate.py). The editions: served by the dev server from U/bld and
+      Dist (vite.config.js `shelves`: read-only, a file missing is a 404, never the app's page), nothing copied; one
+      not built says how to build it. bld/app-audit/library.png. (The figures drawn from the equations: not yet.)
 - [ ] LINKS from the panels: Sherlock's concepts, the morphism's SOURCE, USC's claims, the chart table, the Hall's doors,
       each to the chapter or section in the HTML edition (library.js, one helper).
 
@@ -11158,7 +11166,7 @@ feedback); MOTHER's CRT, green and amber phosphors (20261008_190711); the telesc
       (3 Dec, Copilot) pages.js `ROOMS` (the places' and pages' own, 12) and `THEMED` (the nightclub and the
       observatory, each a set of doors into views that live elsewhere); ROOMS ▾ beside PLACES ▾ in the main app (or R;
       one menu open at a time) and on every page's strip beside PAGES ▾. bld/app-audit/rooms-*.png.
-- [ ] THE LIBRARY (ISS-152).
+- [x] THE LIBRARY (ISS-152). (3 Dec, Copilot) THEMED › THE LIBRARY: the shelves, the books, the papers, the chart table.
 - [x] (3 Dec, Copilot) THE NIGHTCLUB's doors (THEMED): the neon cave, the Mandelbulb, the Stargate in the cathedral,
       cymatics, the wormhole. THE BEAT (beat.js; SETTINGS › RICE and every page's strip, `?beat=`): off, a CLOCK at 140
       BPM (`?tempo=`), or the MICROPHONE (the low band, a kick where it jumps over its mean, the tempo from the kicks;
