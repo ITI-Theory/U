@@ -10,6 +10,7 @@
 // loads a made-up one. Interpretive: a picture of what is said, not a measurement, and nothing here diagnoses.
 
 import { SENSATIONS, FEELINGS, INTENSITY, REGIONS, EXAMPLE, regionAt, sensationOf, bedFor, pingHz, heatAt, voyageHref, brainHref } from './bodymap-data.js';
+import { backToMachine } from './home.js';
 
 const $ = id => document.getElementById(id);
 const KEY = 'usm-bodymap-v1', BUOYS = 'usm-somabuoys-v1';
@@ -344,7 +345,7 @@ document.querySelectorAll('[data-look]').forEach(b => b.addEventListener('click'
 document.querySelector(`[data-look="${state.look}"]`)?.classList.add('is-on');
 $('bm-clear').addEventListener('click', () => { state.spots = []; save(); localStorage.removeItem(BUOYS); list(); });
 $('bm-example').addEventListener('click', () => { location.href = './bodymap.html?example=1'; });
-$('bm-back').addEventListener('click', () => { location.href = './index.html'; });
+$('bm-back').addEventListener('click', backToMachine);
 $('bm-journey').addEventListener('click', () => {
   // the journey: the spots in order of intensity, the first not yet visited
   const next = [...state.spots].sort((a, b) => b.intensity - a.intensity).find(s => !buoys().some(b => b.spot === s.id));

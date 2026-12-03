@@ -8,6 +8,7 @@
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 import * as data from './generated/app-data.js';
+import { backToMachine } from './home.js';
 const byId = new Map(data.levels.map(l => [l.id, l]));
 const model = data.models.find(m => m.id === 'universal-20-branch') ?? data.models[0];
 const FLOORS = model.levels.map(e => byId.get(e.level)).filter(Boolean);
@@ -69,6 +70,6 @@ $('sw-side').onclick = () => { mixed = false; blend(); };
 $('sw-mix').onclick = () => { mixed = true; blend(); };
 $('sw-x').value = String(x);
 $('sw-x').addEventListener('input', e => { x = Number(e.target.value); blend(); });
-$('sw-back').onclick = () => { location.href = './index.html'; };
+$('sw-back').onclick = backToMachine;
 blend();
 window.sideways = { deck, floors: FLOORS.length, eras: ERAS.length, get mixed() { return mixed; }, get x() { return x; }, show, blend };

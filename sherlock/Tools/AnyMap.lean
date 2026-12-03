@@ -105,7 +105,10 @@ def main (args : List String) : IO UInt32 := do
   let shownSet : Std.HashSet String := shown.foldl (fun s c => s.insert c) {}
   let areaRows := areas.map (fun (a : Area) =>
     let inside : Std.HashSet String := (a.roots.filter t.knows).foldl (fun s r => (t.below r).fold (fun s k => s.insert k) (s.insert r)) {}
-    (a, inside.size, (inside.toList.filter shownSet.contains).length))
+    -- and the scenes that show it: a class under its roots, or named by one of its chapters (the site map's check)
+    let sc := (scenes.filter (fun sc => sc.classes.any inside.contains)).map (·.id) ++
+      (a.chapters.foldl (fun (l : List String) (c : Chapter) => l ++ c.shownBy) []).filter (fun id => scenes.any (·.id == id))
+    (a, inside.size, (inside.toList.filter shownSet.contains).length, sc.eraseDups))
   -- the grain: a chapter is covered when the machine shows one of its classes (or a scene names it)
   let showsAny (cs : List String) : Bool := cs.any (fun c => shownSet.contains c || scenes.any (·.classes.contains c))
   let chapterRows := areas.filter (fun (a : Area) => !a.chapters.isEmpty) |>.map (fun (a : Area) =>
@@ -140,7 +143,7 @@ def main (args : List String) : IO UInt32 := do
     s!"  \"branchesPlaces\": {jarr (bGeo.toList.map branchJson)},\n" ++
     s!"  \"levelsPhysical\": {jarr (lv.toList.map branchJson)},\n" ++
     s!"  \"next\": {jarr (next.map (fun (b, ks) => "{" ++ s!"\"class\": {jstr b.cls}, \"size\": {b.size}, \"depth\": {b.depth}, \"candidates\": {jarr (ks.map (fun (k, n) => "{" ++ s!"\"class\": {jstr k}, \"size\": {n}" ++ "}"))}" ++ "}"))},\n" ++
-    s!"  \"areas\": {jarr (areaRows.map (fun (a, n, k) => "{" ++ s!"\"id\": {jstr a.id}, \"roots\": {jarr (a.roots.map jstr)}, \"authority\": {(a.authority.map (fun au => jstr s!"{au.title} · {au.licence}")).getD "null"}, \"classes\": {n}, \"shown\": {k}, \"chapters\": {a.chapters.length}" ++ "}"))},\n" ++
+    s!"  \"areas\": {jarr (areaRows.map (fun (a, n, k, sc) => "{" ++ s!"\"id\": {jstr a.id}, \"roots\": {jarr (a.roots.map jstr)}, \"authority\": {(a.authority.map (fun au => jstr s!"{au.title} · {au.licence}")).getD "null"}, \"classes\": {n}, \"shown\": {k}, \"chapters\": {a.chapters.length}, \"scenes\": {jarr (sc.map jstr)}" ++ "}"))},\n" ++
     s!"  \"chapters\": {jarr (chapterRows.map (fun (a, cs) => "{" ++ s!"\"area\": {jstr a.id}, \"covered\": {(cs.filter (·.2)).length}, \"total\": {cs.length}, \"list\": {jarr (cs.map (fun (c, ok) => "{" ++ s!"\"title\": {jstr c.title}, \"classes\": {jarr (c.classes.map jstr)}, \"shownBy\": {jarr (c.shownBy.map jstr)}, \"covered\": {ok}" ++ "}"))}" ++ "}"))},\n" ++
     s!"  \"recipes\": {jarr (recipeRows.map (fun (r, n, br) => "{" ++ s!"\"id\": {jstr r.id}, \"built\": {(r.built.map jstr).getD "null"}, \"parts\": {jarr (r.parts.map jstr)}, \"shows\": {jarr (r.shows.map jstr)}, \"opens\": {n}, \"reaches\": {jarr (br.map jstr)}" ++ "}"))},\n" ++
     s!"  \"paths\": \{{", ".intercalate (paths.map (fun (c, p) => s!"{jstr c}: {jarr (p.map jstr)}"))}},\n" ++
@@ -160,7 +163,7 @@ def main (args : List String) : IO UInt32 := do
     s!"- what Cyc has no class for (counted apart): {", ".intercalate extras}",
     s!"- named but unknown to Cyc: {", ".intercalate (unknown.map (fun c => s!"{c} (nearest: {", ".intercalate (nearest known c)})"))}", "",
     "## The areas: the fifteen books and life, each its OpenCyc roots and open authority", "", "| area | roots | authority | classes | shown | % |", "|---|---|---|---:|---:|---:|"] ++
-    areaRows.map (fun (a, n, k) => s!"| {a.id} | {", ".intercalate a.roots} | {(a.authority.map (fun au => s!"{au.title} ({au.licence})")).getD "none yet"} | {n} | {k} | {pct k n} |") ++ ["",
+    areaRows.map (fun (a, n, k, _) => s!"| {a.id} | {", ".intercalate a.roots} | {(a.authority.map (fun au => s!"{au.title} ({au.licence})")).getD "none yet"} | {n} | {k} | {pct k n} |") ++ ["",
     "## The grain: the authorities' chapters, covered when the machine shows one of their classes", ""] ++
     chapterRows.foldl (fun l (a, cs) => l ++ [s!"### {a.id}: {(cs.filter (·.2)).length} of {cs.length} chapters", "", "| chapter | classes | covered |", "|---|---|---|"] ++
       cs.map (fun (c, ok) => s!"| {c.title} | {", ".intercalate (c.classes ++ c.shownBy.map (s!"scene {·}"))} | {if ok then "yes" else if c.classes.isEmpty && c.shownBy.isEmpty then "(not shown: no located thing)" else "no"} |") ++ [""]) [] ++ [

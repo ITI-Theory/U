@@ -7,12 +7,30 @@ import { GROUPS, ROOMS, THEMED } from './pages.js';
 import { bindSwitches } from './theme.js';
 import { startFxOverlay, fxSelect } from './fx-overlay.js';
 import { beatSelect } from './beat.js';
+import { backToMachine, homeHref } from './home.js';
 
 const here = location.pathname.split('/').pop() || 'index.html';
 const world = new URLSearchParams(location.search).get('world');
 const matches = href => { const [p, q] = href.split('?'); return p === here && (!q || !world || q === `world=${world}`); };
 const found = GROUPS.flatMap(([g, pages]) => pages.map(([href, label]) => ({ g, href, label }))).find(x => matches(x.href));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+// In a window inside the app (page-windows.js): a link to another page or to a place is the app's to open (a window of
+// its own, a move); a link within this page stays here
+if (window.top !== window) {
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const a = event.target.closest?.('a[href]');
+    if (!a || a.target || a.hasAttribute('download')) return;
+    let url;
+    try { url = new URL(a.getAttribute('href'), location.href); } catch { return; }
+    if (url.pathname === location.pathname) return;
+    try { if (window.top.somaNavigate?.(url.href, a.textContent)) event.preventDefault(); } catch { /* not the app's frame */ }
+  }, true);
+}
+
+// ◂ THE SOMA MACHINE: back to where the app was (page-windows.js remembers it), never a fresh start; a page popped out
+// of the app goes back to the app's own window
 
 if (window.top === window && new URLSearchParams(location.search).get('ui') !== 'clean') {
   const bottom = document.querySelector('meta[name="pagenav"]')?.content === 'bottom';
@@ -40,7 +58,7 @@ if (window.top === window && new URLSearchParams(location.search).get('ui') !== 
   const nav = document.createElement('nav');
   nav.className = 'pagenav';
   nav.setAttribute('aria-label', 'The Soma Machine: where this page is, and the others');
-  nav.innerHTML = `<a href="./index.html">◂ THE SOMA MACHINE</a><span>${found ? `${esc(found.g)} › <b>${esc(found.label.replace(/^› /, ''))}</b>` : `<b>${esc(document.title.split('·')[0].trim())}</b>`}</span>
+  nav.innerHTML = `<a href="${esc(homeHref())}" class="pagenav__back">◂ THE SOMA MACHINE</a><span>${found ? `${esc(found.g)} › <b>${esc(found.label.replace(/^› /, ''))}</b>` : `<b>${esc(document.title.split('·')[0].trim())}</b>`}</span>
     <button type="button" class="ui-own" data-menu="pages" aria-expanded="false">PAGES ▾</button>
     <button type="button" class="ui-own" data-menu="rooms" aria-expanded="false">ROOMS ▾</button>
     <div class="pagenav__menu pagenav__rooms"><div><h6>THE PLACES' ROOMS</h6>${ROOMS.map(([href, label, where]) =>
@@ -50,6 +68,7 @@ if (window.top === window && new URLSearchParams(location.search).get('ui') !== 
       `<a href="./${href}"${found?.href === href ? ' class="here"' : ''}>${esc(label)}</a>`).join('')}</div>`).join('')}
       <div class="pagenav__look"><h6>THE LOOK</h6><label><input type="checkbox" data-look-switch="native" /> NATIVE</label>
         <label><input type="checkbox" data-look-switch="sections" /> ACCENT PER SECTION</label></div></div>`;
+  nav.querySelector('.pagenav__back').addEventListener('click', event => { event.preventDefault(); backToMachine(); });
   bindSwitches(nav);
   nav.querySelector('.pagenav__look').append(fxSelect('pagenav__fx'), beatSelect('pagenav__fx'));
   startFxOverlay();

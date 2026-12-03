@@ -1,7 +1,7 @@
 import './theme.js';
 import { startFxOverlay, fxSelect } from './fx-overlay.js';
 import { beatSelect } from './beat.js';
-import { MAP as APP_MAP } from './pages.js';
+import { MAP as APP_MAP, scaleLink } from './pages.js';
 import { createPager } from './pager.js';
 import { createUscDesk } from './usc-desk.js';
 import { updateStereo } from './stereo-depth.js';
@@ -47,12 +47,13 @@ import { CLOCK_CHOICES, createDualClock } from './dual-clock.js';
 import { LAYOUT_CHOICES, createLayoutMode } from './layout-mode.js';
 import { createTimeAxis } from './time-axis.js';
 import { createDimensionDynamics } from './dynamics.js';
-import { createPanelManager, DOCK_CHOICES } from './panels.js';
+import { createPanelManager, DOCK_CHOICES, soloWindow } from './panels.js';
+import { createPageWindows } from './page-windows.js';
 import { DRAWER_CHOICES, createRouteDrawer } from './route-drawer.js';
 import { HEART_CHOICES, createHeartbeatPoke } from './heartbeat-poke.js';
 import { createScreens, createEngineRoom, createMaintenanceDeck, screenRole, LINKED_KEYS } from './screens.js';
 import { createUscScreen } from './usc-screen.js';
-import { createExplorer, LEVEL_STOPS, STOP_LEVELS, STOPS as VOYAGE_STOPS } from './explorer.js';
+import { createExplorer, LEVEL_STOPS, STOP_LEVELS, STOPS as VOYAGE_STOPS, PALACE_FLOORS } from './explorer.js';
 import { createElevator } from './elevator.js';
 import { createTelevator } from './televator.js';
 import { createRooms } from './rooms.js';
@@ -1566,8 +1567,9 @@ const elevator = createElevator({
     elevatorVeil ??= createVeil();
     elevatorVeil.run('wormhole 3s on now', () => setPathStep(index));
   },
-  onWormhole: () => { location.href = './wormhole.html'; },
-  onVoyage: () => { location.href = './voyage.html'; },
+  // a page as a window over the app (page-windows.js), not a jump out of it
+  onWormhole: () => { if (!window.somaNavigate?.('./wormhole.html', 'THE WORMHOLE')) location.href = './wormhole.html'; },
+  onVoyage: () => { if (!window.somaNavigate?.('./voyage.html', 'THE VOYAGE')) location.href = './voyage.html'; },
   // an elevator exit opens into the stop's atrium where it has one (ISS-103)
   onStepOut: stop => { explorer.enterAtrium(stop); openExplorerAt(stop); },
   // FLY ▸ on any floor: ride there, then fly through that level's world
@@ -3239,6 +3241,8 @@ const compareCardLeft = document.querySelector('#compare-card-left');
 const compareCardRight = document.querySelector('#compare-card-right');
 panelManager = createPanelManager({
   clean: state.uiClean,
+  // the two lifts pop out together, one LIFT window (the author, 3 Dec)
+  popGroups: { elevator: ['elevator', 'televator'], televator: ['elevator', 'televator'] },
   onCleanChange: clean => {
     state.uiClean = clean;
     if (clean && !readHashState().labels) state.labelsOff = true;
@@ -3296,6 +3300,8 @@ panelManager.registerPanel(document.querySelector('.mother-terminal'), { id: 'mo
 // THE PAGER (ISS-150): four desks on the bar, HERE and the three tablets', each drawn as a small screen
 {
   const uscDesk = createUscDesk({ panelManager });
+// the pages as windows inside the app, and a place's link a move here (page-windows.js; the main window only)
+if (screenRole === 'level' && !soloWindow) createPageWindows({ panelManager });
   const pager = createPager({ panelManager, uscDesk, canvases: () => [renderer.domElement, ...document.querySelectorAll('.explorer canvas.is-active, .explorer__canvas')] });
   panelManager.addSystem?.(pager.element);
   window.somaPager = pager;
@@ -3386,7 +3392,7 @@ televator.update();
       startDim.addEventListener('change', () => { try { localStorage.setItem('soma-start-dim', startDim.value); } catch { /* private mode */ } });
     }
   }
-  // the map's four sections (pages.js, ISS-150), the top bar grouped as Pilot2ATC groups its menus: one row, a section a
+  // the map's sections (pages.js, ISS-150; five, and THE SCALE across them, 3 Dec), the top bar grouped as Pilot2ATC groups its menus: one row, a section a
   // button, its drop-down the section's places, their rooms and its pages (the same map as PLACES ▾)
   const roomLink = (stop, pl, label) => `<button type="button" class="levels-bar__room" data-room="${stop}:${pl}">› ${label}</button>`;
   const sectionMenu = s => `<div class="levels-bar__menu" hidden>${s.stops.map(x => `<div class="levels-bar__stop"><button type="button" data-place="${x.stop}">${x.title}</button>${(x.rooms ?? []).map(([pl, l]) => roomLink(x.stop, pl, l)).join('')}</div>`).join('')}
@@ -3395,7 +3401,7 @@ televator.update();
   const bar = document.createElement('header');
   bar.className = 'levels-bar';
   bar.innerHTML = `<span class="levels-bar__title">SOMA MACHINE</span><span class="levels-bar__crumb"></span>
-    <nav class="levels-bar__places" aria-label="The map: its four sections">${APP_MAP.map(s => `<span class="levels-bar__section" data-section="${s.id}"><button type="button" class="levels-bar__open" aria-expanded="false">${s.short} ▾</button>${sectionMenu(s)}</span>`).join('')}</nav>
+    <nav class="levels-bar__places" aria-label="The map: its sections and the scale">${APP_MAP.map(s => `<span class="levels-bar__section" data-section="${s.id}"><button type="button" class="levels-bar__open" aria-expanded="false">${s.short} ▾</button>${sectionMenu(s)}</span>`).join('')}<span class="levels-bar__section" data-section="scale"><button type="button" class="levels-bar__open" aria-expanded="false">SCALE ▾</button><div class="levels-bar__menu" hidden><h6>THE 21 FLOORS</h6>${[...PALACE_FLOORS].reverse().map(f => `<a href="./${scaleLink(f.id)}">${f.label}</a>`).join('')}</div></span></nav>
     <span class="levels-bar__dims">${[4, 8, 11].map(d => `<button type="button" data-dim="${d}">${d}D</button>`).join('')}</span>
     <span class="levels-bar__dims" title="The view: 3D or flat 2D (the author, 2 Dec: \"seem to have lost the 2d/3d switch\")">${['3d', '2d'].map(v => `<button type="button" data-view="${v}">${v.toUpperCase()}</button>`).join('')}</span>
     <button type="button" class="levels-bar__settings">SETTINGS ▾</button>`;
@@ -3407,7 +3413,7 @@ televator.update();
   const sync = () => {
     const k = activeZoom().scales.indexOf(state.levelId);
     const label = levelsById.get(state.levelId)?.label ?? state.levelId;
-    bar.querySelector('.levels-bar__crumb').textContent = `${k >= 0 ? `FLOOR ${k + 1}: ` : ''}${String(label).toUpperCase()}`;
+    { const crumb = bar.querySelector('.levels-bar__crumb'); crumb.textContent = crumb.title = `${k >= 0 ? `FLOOR ${k + 1}: ` : ''}${String(label).toUpperCase()}`; }
     for (const b of bar.querySelectorAll('[data-dim]')) {
       b.classList.toggle('active', Number(b.dataset.dim) === activeDimensionLevel());
       // greyed, never dead: physics alone is 4D (a click turns the lens on); 11D is not at the quantum floors

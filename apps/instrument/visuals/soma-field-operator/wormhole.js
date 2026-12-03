@@ -8,6 +8,7 @@
 // pixel (substitutions remove the turning point's 1/sqrt singularity) and looks the sky up there.
 
 import * as THREE from 'three';
+import { backToMachine } from './home.js';
 
 const B0 = 1;
 const FRAG = `
@@ -193,6 +194,6 @@ document.querySelector('#wh-fly').addEventListener('click', () => { yaw = 0; pit
   document.body.append(n);
 }
 window.wormhole = { get l() { return Number(lInput.value); }, get yaw() { return yaw; }, get flying() { return Boolean(fly); } };
-document.querySelector('#wh-back').addEventListener('click', () => { location.href = './index.html'; });
+document.querySelector('#wh-back').addEventListener('click', backToMachine);
 const start = Number(new URLSearchParams(location.search).get('l'));
 if (Number.isFinite(start) && start >= -10 && start <= 10 && new URLSearchParams(location.search).has('l')) lInput.value = String(start);

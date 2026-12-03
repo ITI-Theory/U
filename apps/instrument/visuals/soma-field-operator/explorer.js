@@ -7,7 +7,7 @@
 // voyage=<stop>&phi=<0..1>&feel=<mode>&resource=0|1. Drawings are schematic, and each
 // stop carries an evidence label (docs/agent/THEORY-STATUS.md).
 
-import { MAP, STOP_TITLE, ROOMS, THEMED } from './pages.js';
+import { MAP, STOP_TITLE, ROOMS, THEMED, scaleLink } from './pages.js';
 import { beatLevel, beatInfo } from './beat.js';
 import { stereoDepth } from './stereo-depth.js';
 import { createDyad3D, createLandscape3D, createNeuron3D, createLimbic3D, createThought3D, createBody3D } from './explorer3d.js';
@@ -900,7 +900,7 @@ const BODY = { ureter: createUreterModel(), loop: createSomaLoop() };
 // the palace's floors: the universal-21 model's levels, the quantum foam at the bottom
 // a palace floor asked for in the address, applied on the next palace frame
 let palaceFloorWanted = 0;
-const PALACE_FLOORS = (() => {
+export const PALACE_FLOORS = (() => {
   const by = Object.fromEntries((paletteLevels ?? []).map(l => [l.id, l]));
   const model = (paletteModels ?? []).find(m => m.id === 'universal-21');
   return (model?.levels ?? []).map(x => by[x.level]).filter(Boolean).map(l => ({ id: l.id, label: l.label, sector: l.sector, scale: l.length_scale }));
@@ -3461,7 +3461,7 @@ export function createExplorer(hooks = {}) {
       <span class="explorer__title">SOMA MACHINE</span>
       <nav class="explorer__crumbs" aria-label="Where you are"></nav>
       <button type="button" class="explorer__places-toggle" aria-expanded="false" title="All the places and how they join (P)">PLACES ▾</button>
-      <nav class="explorer__places" aria-label="The map: every place and page, by section" hidden>${MAP.map(s => `<section class="explorer__group" data-section="${s.id}"><h3 class="explorer__group-name">${s.name}</h3>${s.stops.map(e => `<div class="explorer__place"><button type="button" data-stop="${e.stop}">${e.title}</button>${(e.rooms ?? []).map(([pl, label]) => `<button type="button" class="explorer__sub" data-place="${e.stop}:${pl}">› ${label}</button>`).join('')}${e.note ? `<small>${e.note}</small>` : ''}</div>`).join('')}<h4>PAGES</h4><div class="explorer__page-row">${s.pages.map(([href, label, rooms]) => `<a href="./${href}">${label}</a>${(rooms ?? []).map(([h, l]) => `<a class="explorer__room" href="./${h}">› ${l}</a>`).join('')}`).join('')}</div></section>`).join('')}</nav>
+      <nav class="explorer__places" aria-label="The map: every place and page, by section" hidden>${MAP.map(s => `<section class="explorer__group" data-section="${s.id}"><h3 class="explorer__group-name">${s.name}</h3>${s.stops.map(e => `<div class="explorer__place"><button type="button" data-stop="${e.stop}">${e.title}</button>${(e.rooms ?? []).map(([pl, label]) => `<button type="button" class="explorer__sub" data-place="${e.stop}:${pl}">› ${label}</button>`).join('')}${e.note ? `<small>${e.note}</small>` : ''}</div>`).join('')}<h4>PAGES</h4><div class="explorer__page-row">${s.pages.map(([href, label, rooms]) => `<a href="./${href}">${label}</a>${(rooms ?? []).map(([h, l]) => `<a class="explorer__room" href="./${h}">› ${l}</a>`).join('')}`).join('')}</div></section>`).join('')}<section class="explorer__group" data-section="scale"><h3 class="explorer__group-name">THE SCALE</h3><small>the fifth axis: the 21 floors, across every section</small><div class="explorer__page-row explorer__floors">${[...PALACE_FLOORS].reverse().map(f => `<a href="./${scaleLink(f.id)}" title="the level view at ${f.label}">${f.label.toUpperCase()}</a>`).join('')}</div></section></nav>
       <button type="button" class="explorer__rooms-toggle" aria-expanded="false" title="Every room in one list: the places' own, the nightclub, the observatory (R)">ROOMS ▾</button>
       <nav class="explorer__places explorer__rooms" aria-label="The rooms" hidden><section class="explorer__group"><h3 class="explorer__group-name">THE PLACES' ROOMS</h3><div class="explorer__page-row explorer__room-list">${ROOMS.map(([href, label, where]) => `<a href="./${href}" title="in ${where}">${label}</a>`).join('')}</div></section>${THEMED.map(r => `<section class="explorer__group" data-room="${r.id}"><h3 class="explorer__group-name">${r.name}</h3><small>${r.note}</small><div class="explorer__page-row explorer__room-list">${r.doors.map(([href, label]) => `<a href="./${href}">${label}</a>`).join('')}</div></section>`).join('')}</nav>
       <div class="explorer__layers" role="group" aria-label="Layers">${[4, 8, 11].map(d => `<button type="button" data-dim="${d}">${d}D</button>`).join('')}</div>

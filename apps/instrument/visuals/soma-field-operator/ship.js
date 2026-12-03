@@ -16,6 +16,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { regionAt, sensationOf, voyageHref } from './bodymap-data.js';
 import { FORMS, formFor, formLines, resample, MORPH } from './vessel-forms.js';
 import { sayTime } from './eye.js';
+import { backToMachine } from './home.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -395,7 +396,7 @@ $('sh-density').addEventListener('input', e => { state.density = Number(e.target
 $('sh-sketch').addEventListener('input', e => { state.sketch = Number(e.target.value); rebuild(); });
 $('sh-poke').addEventListener('click', () => poke());
 $('sh-client').addEventListener('change', e => { state.client = e.target.checked; });
-$('sh-back').addEventListener('click', () => { location.href = './index.html?start=worlds'; }); // not the start: it may be this ship
+$('sh-back').addEventListener('click', backToMachine);   // where the app was (home.js), not the start: it may be this ship
 addEventListener('keydown', e => {
   if (e.key !== ' ' || e.target.closest('input')) return;
   e.preventDefault();

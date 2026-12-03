@@ -11518,3 +11518,62 @@ the uses, but I'd like to see it (esp. with my new Stream Deck 32s with the symb
       Stream Deck: the six symbols on the MFD's BUILD AND GIT page, typed as text (∊ is a, ⊑ part of, ≻ follows, ⏱ at,
       ⇝ opens, ⊨ realises), and PROSE & LEAN (:UscSide); keys.html shows the same page through the bridge. To use
       them on the decks: `python streamdeck/usc_vim_decks.py` in U.Dot, then import the profiles (double-click).
+
+## ISS-157: One way to move: pages as windows, a panel's four buttons, one LIFT, and the map held to Cyc — IN-PROGRESS
+
+The author, 3 Dec 17:34: "clicking on rooms, library, in fact most things on the machine, brings me to either a maxed
+screen or a new view ... and if full page, normally takes me back to the start page ... we need some consistency";
+"the Cyc-derived overview of all the pages ... analyse this in relation to how the pages in the app are structured, the
+two should fit"; "on the panel control, min, X, sometimes max, and now a pop out, move to a new window ... in multi-window
+mode we only need one T-elevator, likely in its own window". His picks (3 Dec): a page opens as a window inside the
+app; a place keeps TILE or MAX as it is; every panel has MIN, MAX, POP OUT, CLOSE; both lifts in one LIFT window; the
+map keeps its sections, the floors the fifth axis, MACHINE split into its scenes and THE TOOLS.
+
+What was wrong: a page link in the app was a plain link, so the app was left for a full page (its panels and desk gone);
+a room's link (`index.html#voyage=...`) reloaded the app, which then opened as SETTINGS › START MAX said; and every way
+back from a page (the strip's ◂, five pages' own BACK) opened a bare index.html, a fresh start: the start page.
+
+- [x] (3 Dec, Copilot) THE PAGES AS WINDOWS (page-windows.js): in the main app a link is read by where it goes: a place
+      or room, a move here (the address changes, a room's keys replaced, TILE or MAX as it was; no reload); a window
+      role (`?screen=engine`, maintenance, USC) its own window; a page, a window over the place, one per page (a
+      second link to it reloads that window), shown in MAX too. A page's own links, inside its window, open their
+      windows here (pagenav.js hands them to the app); its own ◂ BACK closes its window. Links meant for elsewhere (a
+      new tab, a download, the editions under bld/) are left alone. The ELEVATOR's WORMHOLE and VOYAGE too.
+- [x] (3 Dec, Copilot) THE WAY BACK (home.js), one for every page: in a window, that window closes; popped out, the
+      app's window comes forward; on its own, the app where it was (the address remembered as the app is left), never
+      a fresh start. The strip's ◂ and the BACK buttons of the body map, the graph, sideways, the wormhole and the vessel.
+- [x] (3 Dec, Copilot) A PANEL'S FOUR BUTTONS (panels.js): _ MIN to the bar; ▢ MAX between the top bar and the bar,
+      again (or a double-click on the title) back where it was; ⇗ POP OUT into its own window; × CLOSE (a page window
+      goes; a panel of the app's own stays on the bar, since nothing else brings it back). A popped-out panel is the app
+      with `?solo=<ids>`, only those panels filling the window, in step through the windows' channel; while it lives
+      (a heartbeat every 1.5 s) the other windows leave those panels out, and they come back when it closes.
+- [x] (3 Dec, Copilot) ONE LIFT: the ELEVATOR and the [T]-ELEVATOR pop out together (`popGroups`), one LIFT window side
+      by side; UP there moves every window; while it is open no other window shows a lift.
+- [x] (3 Dec, Copilot) THE MAP, five sections and THE SCALE (pages.js): THE MACHINE keeps its scenes (the score, the
+      vessel and its cockpit); THE TOOLS takes the pages that show no place (the engine room and its decks, the chart
+      table, the library, the keys, sideways, the overview); THE SCALE, the 21 floors largest first, a column of
+      PLACES ▾ and SCALE ▾ on the top bar, each the level view at that floor. `make -C sherlock sitemap`: 50 pages,
+      roles and rooms, every one reachable, none a dead end.
+- [x] (3 Dec, Copilot) THE MAP HELD TO CYC (the analysis). Tools/AnyMap.lean now writes each area's scenes
+      (anymap.json `areas[].scenes`: a class under its roots, or named by a chapter). Against the sections:
+      BODY fits life (14 of its 18 scenes) and neuroscience (6); WORLDS fits physics (9 of 13) and geology (3).
+      The elevator's floors (30 scenes) carry most of physics (11) and all of society, economics, law, PPE and
+      complex systems: no section held them, hence THE SCALE. MIND has almost no Cyc anchor (neuroscience 3 of 5; the
+      thought, the landscape, the dyad are not Cyc classes, `extra`), and philosophy, trauma, mathematics, computing
+      and music show no scene: Any is bounded to physical things (SpatialThing-Localized), so MIND is measured by the
+      papers, not by Cyc (the author's pick). MACHINE's two scenes have content (the score, the vessel); the tools
+      rightly have no class. The themed rooms (nightclub, library, observatory) are cross-cuts by area, which fits.
+- [x] (3 Dec, Copilot) Checks: wm, explorer, televator (its sections now five and the scale), rooms pass; sitemap proved.
+      The top bar keeps to one row at 1280 px with TOOLS ▾ and SCALE ▾ (the floor's name capped, an ellipsis, whole on
+      hover). Found on the way, not from this change (the same with it stashed): check:tiles' "sherlock: beneath it"
+      has the docked Sherlock 30 px high (y 370 for 400; the bar's height, keepAboveBar), and the check times out on
+      its own server now and then under load.
+- [ ] UAT (the author): ROOMS ▾ and PLACES ▾ from a place, the library and the chart as windows, ⇗ on a lift (the LIFT
+      window), ▢ on a panel, ◂ from a page opened on its own.
+- [ ] A Lean check of the fit, not only the report: each section's scenes against its expected areas (BODY under
+      life or neuroscience, WORLDS under physics or geology), the section of a scene read from pages.js by
+      sherlock/sitemap.py; a scene that strays is a finding.
+- [ ] DISCUSSION (the author, 3 Dec): "the controls tab says Soma Atlas, that's what the app started out as ... if what
+      we have is, say, 4 apps ... in Ableton Live they have 3 or more major views, piano roll, etc., and you always get
+      the option to open in new window; and we have the costume shop, game mode ... any good?" and "the buttons BODY,
+      MIND, do they make sense at non-humanoid scale and the brain? they might with the mirror philosophy on".

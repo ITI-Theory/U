@@ -153,7 +153,7 @@ try {
   const vessel = page.locator('.explorer__page-row a', { hasText: 'THE VESSEL' });
   ok(await page.locator('.explorer__page-row a').count() >= 21 && await vessel.count() === 1, 'PLACES ▾ lists the pages, THE VESSEL among them');
   const sections = await page.$$eval('.explorer__places:not(.explorer__rooms) > section', s => s.map(x => x.querySelector('h3').textContent));
-  ok(sections.join('|') === 'THE BODY|THE MIND|THE WORLDS|THE MACHINE', `the map: four sections, places and pages in each (${sections.join(', ')})`);
+  ok(sections.join('|') === 'THE BODY|THE MIND|THE WORLDS|THE MACHINE|THE TOOLS|THE SCALE', `the map: five sections and the scale, places and pages in each (${sections.join(', ')})`);
   const rooms = await page.$$eval('.explorer__places .explorer__sub, .explorer__places .explorer__room', r => r.map(x => x.textContent.replace('› ', '')));
   ok(['MINI GOLF', 'CATHEDRAL', 'MIND PALACE', 'THE COCKPIT'].every(r => rooms.includes(r)), 'rooms are said as rooms of their place (mini golf, the cathedral, the palace, the cockpit)');
   ok(await vessel.evaluate(a => { a.scrollIntoView({ block: 'nearest' }); const r = a.getBoundingClientRect(); return document.elementFromPoint(r.x + 4, r.y + 4) === a; }), 'the open menu is above the floating panels');

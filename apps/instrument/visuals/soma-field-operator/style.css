@@ -9,6 +9,15 @@ html, body, main { width: 100%; min-height: 100%; margin: 0; background: var(--i
 canvas { display: block; width: 100vw; height: 100vh; }
 .wm-panel { min-width: 220px; min-height: 120px; }
 .wm-panel.wm-minimized { display: none !important; }
+/* a panel in its own window: left out here while that window is open (panels.js POP OUT) */
+.wm-panel.wm-elsewhere { display: none !important; }
+.wm-panel.wm-max { z-index: 4900 !important; }
+/* the pop-out window: only its panels, side by side, filling it; nothing else of the app shows */
+body.wm-solo-window > :not(.wm-solo) { display: none !important; }
+body.wm-solo-window { display: flex !important; gap: 6px; padding: 6px; height: 100vh; box-sizing: border-box; overflow: hidden; }
+body.wm-solo-window > .wm-solo { position: relative !important; inset: auto !important; transform: none !important; flex: 1 1 0;
+  width: auto !important; height: auto !important; max-width: none !important; max-height: none !important; overflow: auto; }
+body.wm-solo-window .wm-titlebar__button, body.wm-solo-window .wm-resize { display: none; }
 /* docked by a tile's inside tree (panels.js dockInside): the tile is the size, whatever the panel's own rules */
 .wm-panel.wm-docked { position: fixed; min-width: 0 !important; min-height: 0 !important; max-width: none !important; max-height: none !important; overflow: auto; box-sizing: border-box; }
 .wm-panel > .wm-titlebar { position: sticky; top: -1px; z-index: 2; display: flex; align-items: center; gap: 7px; min-height: 22px; margin: -8px -8px 10px; padding: 3px 5px 3px 8px; color: var(--text); border-bottom: 1px solid rgba(20,229,255,.32); background: linear-gradient(90deg, rgba(20,229,255,.16), rgba(255,59,206,.12)); cursor: grab; user-select: none; font: 700 9px/1 'Space Mono', monospace; letter-spacing: .08em; }
@@ -669,7 +678,7 @@ body.explorer-open:not(.explorer-tiled):has(.whereami:not(.whereami--folded)) .e
 .explorer__crumbs button { padding: 2px 4px; border: 0; background: none; color: #5ee7ff; font: inherit; letter-spacing: .06em; cursor: pointer; }
 .explorer__crumbs button:hover { text-decoration: underline; }
 .explorer__crumbs b { color: #ff7ad9; letter-spacing: .06em; }
-.explorer__places { position: absolute; z-index: 8; top: calc(var(--xbar, 42px) - 2px); left: 0; display: grid; grid-template-columns: repeat(4, minmax(190px, 270px)); gap: 14px; padding: 14px 16px; border: 1px solid rgba(94,231,255,.4); border-radius: 8px; background: rgba(7,10,22,.95); box-shadow: 0 0 40px rgba(94,231,255,.12); }
+.explorer__places { position: absolute; z-index: 8; top: calc(var(--xbar, 42px) - 2px); left: 0; display: grid; grid-template-columns: repeat(3, minmax(190px, 270px)); gap: 14px; padding: 14px 16px; border: 1px solid rgba(94,231,255,.4); border-radius: 8px; background: rgba(7,10,22,.95); box-shadow: 0 0 40px rgba(94,231,255,.12); }
 .explorer__places { max-height: calc(var(--xroot, 100vh) - var(--xbar, 42px) - 12px); overflow: auto; }
 .explorer__places[hidden] { display: none; }
 .explorer__group { display: flex; flex-direction: column; gap: 8px; padding-left: 10px; border-left: 1px solid rgba(94,231,255,.35); }
@@ -685,6 +694,7 @@ body.explorer-open:not(.explorer-tiled):has(.whereami:not(.whereami--folded)) .e
 .explorer__grp:not(:has(> :not([hidden]):not(.explorer__layers:empty))) { display: none; }
 .explorer__rooms { grid-template-columns: repeat(3, minmax(190px, 300px)); }
 .explorer__rooms small { font-size: 9px; color: rgba(232,238,252,.5); }
+.explorer__places > section[data-section="scale"] > small { display: block; font-size: 9px; color: rgba(232,238,252,.5); margin-bottom: 4px; }
 .explorer__room-list { flex-direction: column; }
 /* THE PAGES: the separate pages (the vessel, the worlds, the board ...), the same list as every page's strip */
 .places-open .explorer { z-index: 300; }
@@ -705,9 +715,10 @@ body.explorer-open:not(.explorer-tiled):has(.whereami:not(.whereami--folded)) .e
 .explorer__settings.active { color: #070a16; background: #ffb36b; }
 /* THE SPINE in the levels view (ISS-105): the top bar, and a default arrangement for windows
    with no saved position (a saved position is inline and wins) */
-.levels-bar { position: fixed; z-index: 120; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 250px 8px 12px; background: linear-gradient(rgba(5,7,14,.92), rgba(5,7,14,.6)); border-bottom: 1px solid rgba(94,231,255,.25); font: 700 11px/1.2 'Space Mono', monospace; }
+.levels-bar { position: fixed; z-index: 120; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 250px 8px 12px; background: linear-gradient(rgba(5,7,14,.92), rgba(5,7,14,.6)); border-bottom: 1px solid rgba(94,231,255,.25); font: 700 11px/1.2 'Space Mono', monospace; }
 .levels-bar__title { color: #5ee7ff; letter-spacing: .12em; text-shadow: 0 0 12px rgba(94,231,255,.5); }
-.levels-bar__crumb { color: #ff7ad9; letter-spacing: .06em; }
+/* the floor's name kept short (an ellipsis, the whole name on hover), so the bar keeps to one row (3 Dec: TOOLS and SCALE) */
+.levels-bar__crumb { color: #ff7ad9; letter-spacing: .06em; max-width: 18ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .levels-bar__places { display: flex; flex-wrap: wrap; gap: 8px; }
 /* the bar's sections (ISS-150): a button each, the drop-down its places, rooms and pages */
 .levels-bar__section { position: relative; }
@@ -1500,6 +1511,11 @@ body.layout-phone .screen-fullscreen { top: 8px; bottom: auto; right: 8px; }.hal
 body.desk-usc::before { content: ''; position: fixed; inset: 0; z-index: 60; background: radial-gradient(circle at 70% 0%, rgba(86,240,162,.08), transparent 55%), rgba(5,7,14,.94); pointer-events: none; }
 .usc-window { position: fixed; display: flex; flex-direction: column; min-width: 320px; min-height: 200px; background: rgba(5,7,14,.96); border: 1px solid rgba(86,240,162,.45); }
 .usc-window[hidden] { display: none; }
+.page-window { position: fixed; z-index: 4800; display: flex; flex-direction: column; min-width: 360px; min-height: 240px; background: rgba(5,7,14,.97); border: 1px solid rgba(94,231,255,.45); box-shadow: 0 12px 40px rgba(0,0,0,.5); }
+.page-window[hidden] { display: none; }
+.page-window > iframe { flex: 1; width: 100%; border: 0; background: #05070e; }
+/* a page opened as a window stays over the place, in MAX too (the place hides the other panels there) */
+.explorer-open .page-window.wm-panel:not([hidden]) { visibility: visible !important; pointer-events: auto !important; z-index: 250 !important; }
 .usc-window > iframe { flex: 1; width: 100%; border: 0; background: #05070e; }
 .usc-window > .usc-screen--in-panel { position: static; inset: auto; flex: 1; z-index: auto; padding: 10px 14px; overflow: auto; }
 

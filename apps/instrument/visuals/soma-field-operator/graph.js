@@ -10,6 +10,7 @@ import cytoscape from 'cytoscape';
 import { networkView } from './graph-network.js';
 import { brainView } from './graph-brain.js';
 import { thoughtCardHtml, wireThoughtCard, threadListHtml, injectThoughtCardStyles } from './thought-card.js';
+import { backToMachine } from './home.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -28,12 +29,12 @@ const COL = 260, ROW = 34, ROWS = 18, SUB = 130, BAND_H = ROWS * ROW * 1.6 + 260
 async function main() {
 const data = await (await fetch('./model/development.json')).json();
 if (params.get('view') === 'brain') {
-  $('dg-back').onclick = () => { location.href = './index.html'; };
+  $('dg-back').onclick = backToMachine;
   brainView(data, params, $);
   return;
 }
 if (params.get('view') === 'network' || params.get('chat')) {
-  $('dg-back').onclick = () => { location.href = './index.html'; };
+  $('dg-back').onclick = backToMachine;
   networkView(data, params, $);
   return;
 }
@@ -152,7 +153,7 @@ document.querySelectorAll('[data-fate]').forEach(b => b.addEventListener('change
 $('dg-product').addEventListener('change', apply);
 $('dg-find').addEventListener('input', () => { clearTimeout(apply.t); apply.t = setTimeout(apply, 250); });
 $('dg-fit').onclick = () => cy.animate({ fit: { eles: cy.nodes().not('.dim'), padding: 40 } }, { duration: 400 });
-$('dg-back').onclick = () => { location.href = './index.html'; };
+$('dg-back').onclick = backToMachine;
 // the drill-down (ISS-149): a thread opens its card (what was said, where in the chat); an issue or an artefact lists
 // the threads that went to it
 injectThoughtCardStyles();

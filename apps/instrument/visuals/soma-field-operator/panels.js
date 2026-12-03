@@ -43,7 +43,16 @@ export const DOCK_CHOICES = [
 ];
 const RAIL_WIDTH = 40;
 
-export function createPanelManager({ clean = false, onCleanChange = () => {} } = {}) {
+// A panel's buttons (the author, 3 Dec: "on the panel control, min, X, sometimes max, and now a pop out, move to a new
+// window ... in multi-window mode we only need one T-elevator, likely in its own window"): _ MIN to the bar, ▢ MAX over
+// the place (a double-click on the title too), ⇗ POP OUT into its own window, × CLOSE. A popped-out panel is the app
+// with `?solo=<ids>`: only those panels, filling the window, in step through the windows' channel (screens.js); while
+// it is open (a heartbeat), every other window leaves those panels out, so there is one of each. `popGroups` pops
+// panels out together (the two lifts: one LIFT window).
+const SOLO = (new URLSearchParams(location.search).get('solo') ?? '').split(',').filter(id => /^[\w:-]{1,40}$/.test(id));
+export const soloWindow = SOLO.length > 0;
+
+export function createPanelManager({ clean = false, onCleanChange = () => {}, popGroups = {} } = {}) {
   const panels = new Map();
   const layout = readLayout();
   let topZ = 80;
@@ -183,13 +192,16 @@ export function createPanelManager({ clean = false, onCleanChange = () => {} } =
 
   function addTitleBar(entry, title, closeable) {
     if (entry.element.querySelector(':scope > .wm-titlebar')) return;
+    const closes = Boolean(entry.onClose);
     const bar = document.createElement('div');
     bar.className = 'wm-titlebar';
     bar.innerHTML = `
       <span class="wm-titlebar__grip" aria-hidden="true"></span>
       <strong class="wm-titlebar__title"></strong>
-      <button class="wm-titlebar__button wm-titlebar__button--min" type="button" aria-label="Minimise panel">_</button>
-      ${closeable ? '<button class="wm-titlebar__button wm-titlebar__button--dock" type="button" aria-label="Dock panel">×</button>' : ''}
+      <button class="wm-titlebar__button wm-titlebar__button--min" type="button" aria-label="Minimise panel" data-help="MIN: down to the bar">_</button>
+      <button class="wm-titlebar__button wm-titlebar__button--max" type="button" aria-label="Maximise panel" data-help="MAX: over the whole place, again to restore (or double-click the title)">▢</button>
+      <button class="wm-titlebar__button wm-titlebar__button--pop" type="button" aria-label="Pop out into its own window" data-help="POP OUT: into its own window, kept in step; the other windows leave it out while it is open">⇗</button>
+      ${closeable ? `<button class="wm-titlebar__button wm-titlebar__button--dock" type="button" aria-label="Close panel" data-help="${closes ? 'CLOSE' : 'CLOSE: kept on the bar, to bring back'}">×</button>` : ''}
     `;
     bar.querySelector('.wm-titlebar__title').textContent = title;
     entry.element.prepend(bar);
@@ -199,8 +211,11 @@ export function createPanelManager({ clean = false, onCleanChange = () => {} } =
     });
     bar.querySelector('.wm-titlebar__button--dock')?.addEventListener('click', event => {
       event.stopPropagation();
-      setMinimized(entry.id, true);
+      if (closes) entry.onClose(); else setMinimized(entry.id, true);
     });
+    bar.querySelector('.wm-titlebar__button--max').addEventListener('click', event => { event.stopPropagation(); toggleMax(entry); });
+    bar.querySelector('.wm-titlebar__button--pop').addEventListener('click', event => { event.stopPropagation(); popOut(entry); });
+    bar.addEventListener('dblclick', event => { if (!event.target.closest('button')) toggleMax(entry); });
 
     let drag = null;
     bar.addEventListener('pointerdown', event => {
@@ -287,6 +302,8 @@ export function createPanelManager({ clean = false, onCleanChange = () => {} } =
       minWidth: options.minWidth ?? MIN_SIZE.width,
       minHeight: options.minHeight ?? MIN_SIZE.height,
       dockButton: document.createElement('button'),
+      onClose: options.onClose ?? null,
+      onPopOut: options.onPopOut ?? null,
     };
     panels.set(entry.id, entry);
     element.dataset.panelId = entry.id;
@@ -315,9 +332,80 @@ export function createPanelManager({ clean = false, onCleanChange = () => {} } =
     dock.append(entry.dockButton);
     applySaved(entry);
     syncButton(entry);
+    if (SOLO.includes(entry.id)) { element.classList.add('wm-solo'); element.classList.remove('wm-minimized'); element.hidden = false; }
+    element.classList.toggle('wm-elsewhere', elsewhere.has(entry.id));
     if (dockMode === 'rail') requestAnimationFrame(() => clampPanel(element));
     else setTimeout(() => keepAboveBar(entry), 600);
     return entry;
+  }
+
+  // MAX: between the top bar and the bar, the whole width; again (or a double-click) back where it was
+  function toggleMax(entry) {
+    const el = entry.element;
+    if (el.classList.contains('wm-max')) {
+      el.classList.remove('wm-max');
+      Object.assign(el.style, entry.beforeMax ?? {});
+      entry.beforeMax = null;
+    } else {
+      entry.beforeMax = Object.fromEntries(['left', 'top', 'right', 'bottom', 'width', 'height', 'transform'].map(k => [k, el.style[k]]));
+      const top = Math.round(Math.max(0, ...[...document.querySelectorAll('.levels-bar, .explorer__bar')]
+        .filter(b => b.offsetParent).map(b => b.getBoundingClientRect().bottom))) + 6;
+      const bottom = Math.round(dock.offsetParent ? dock.getBoundingClientRect().top : innerHeight) - 6;
+      Object.assign(el.style, { left: '6px', top: `${top}px`, width: `${innerWidth - 12}px`, height: `${Math.max(160, bottom - top)}px`, right: 'auto', bottom: 'auto', transform: 'none' });
+      el.classList.add('wm-max');
+    }
+    bringToFront(entry.id);
+    dispatchResize(entry);
+  }
+
+  // POP OUT: the page windows open their page (onPopOut); a panel opens the app with only it (and its group)
+  function popOut(entry) {
+    if (entry.onPopOut) { entry.onPopOut(); return; }
+    const ids = popGroups[entry.id] ?? [entry.id];
+    const url = new URL('./index.html', location.href);
+    url.searchParams.set('solo', ids.join(','));
+    url.hash = location.hash;
+    const w = window.open(url.toString(), `soma-solo-${ids.join('-')}`, `popup,width=${Math.min(screen.availWidth, 440 * ids.length)},height=${Math.min(screen.availHeight, 820)}`);
+    if (!w) return;
+    for (const id of ids) { elsewhere.set(id, performance.now()); panels.get(id)?.element.classList.add('wm-elsewhere'); }
+  }
+  const channel = 'BroadcastChannel' in globalThis ? new BroadcastChannel('soma-panels') : null;
+  const elsewhere = new Map();
+  if (soloWindow) {
+    document.body.classList.add('wm-solo-window');
+    const beat = () => channel?.postMessage({ type: 'out', ids: SOLO });
+    beat();
+    setInterval(beat, 1500);
+    addEventListener('pagehide', () => channel?.postMessage({ type: 'home', ids: SOLO }));
+  } else {
+    channel?.addEventListener('message', ({ data }) => {
+      if (!Array.isArray(data?.ids)) return;
+      for (const id of data.ids) {
+        if (data.type === 'out') elsewhere.set(id, performance.now()); else elsewhere.delete(id);
+        panels.get(id)?.element.classList.toggle('wm-elsewhere', data.type === 'out');
+      }
+    });
+    // a pop-out closed without a word (the browser killed it): its panels come home after a few silent seconds
+    setInterval(() => {
+      for (const [id, t] of elsewhere) if (performance.now() - t > 5000) { elsewhere.delete(id); panels.get(id)?.element.classList.remove('wm-elsewhere'); }
+    }, 1000);
+  }
+
+  /** Show a panel (open, not minimised, in front). */
+  function show(id) {
+    const entry = panels.get(id);
+    if (!entry) return;
+    entry.element.hidden = false;
+    setMinimized(id, false);
+    bringToFront(id);
+  }
+  /** Take a panel away for good (a page window closed): its element and its chip. */
+  function remove(id) {
+    const entry = panels.get(id);
+    if (!entry) return;
+    panels.delete(id);
+    entry.dockButton.remove();
+    entry.element.remove();
   }
 
   function resetLayout() {
@@ -445,5 +533,5 @@ export function createPanelManager({ clean = false, onCleanChange = () => {} } =
       setMinimized(entry.id, Boolean(s.minimized));
     }
   }
-  return { registerPanel, setCleanMode, resetLayout, visiblePanelRects, dockInside, setDockMode, minimise, addSystem, snapshot, restore, isClean: () => cleanMode };
+  return { registerPanel, show, remove, toggleMax, popOut, setCleanMode, resetLayout, visiblePanelRects, dockInside, setDockMode, minimise, addSystem, snapshot, restore, isClean: () => cleanMode };
 }

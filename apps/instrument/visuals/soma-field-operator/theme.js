@@ -15,7 +15,7 @@ import { GROUPS, SECTION_OF_STOP } from './pages.js';
 
 const KEY = 'soma-look';
 const LOOKS = ['native', 'cyan', 'violet', 'neon'];
-const SECTION_OF_GROUP = { 'THE BODY': 'body', 'THE WORLDS': 'worlds', 'THE MIND': 'mind', 'THE MACHINE': 'machine' };
+const SECTION_OF_GROUP = { 'THE BODY': 'body', 'THE WORLDS': 'worlds', 'THE MIND': 'mind', 'THE MACHINE': 'machine', 'THE TOOLS': 'tools' };
 
 export function readLook() {
   let saved = {};
@@ -74,6 +74,7 @@ html[data-look]:not([data-look="native"])[data-sections="1"][data-section="world
 html[data-look]:not([data-look="native"])[data-sections="1"][data-section="machine"] { --ui-accent: #ffd166; }
 /* NEON's machine is its purple, never gold (the author, 2 Dec: "the yellow, nooo") */
 html[data-look="neon"]:not([data-look="native"])[data-sections="1"][data-section="machine"] { --ui-accent: var(--ui-base-accent); }
+html[data-look]:not([data-look="native"])[data-sections="1"][data-section="tools"] { --ui-accent: #c9d4f2; }
 
 /* the instrument's button: one shape, one size, everywhere (a layer over the pages' own; hence !important) */
 html[data-look]:not([data-look="native"]) body button:not(.ui-own) {
