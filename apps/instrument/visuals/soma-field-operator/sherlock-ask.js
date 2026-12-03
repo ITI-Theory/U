@@ -23,6 +23,17 @@ const pct = (a, b) => (b ? `${(Math.floor(10000 * a / b) / 100).toFixed(2)} %` :
 
 // the readings, in order; each returns an answer or nothing
 const RULES = [
+  { name: 'areas', test: q => /\b(areas?|subjects?|chapters?|biology|geology|syllabus|the (15|fifteen) books)\b/i.test(q),
+    run: ({ anymap: a }, q) => {
+      if (!a?.areas) return null;
+      const ql = q.toLowerCase();
+      const want = /biology|life/.test(ql) ? 'life' : /geolog/.test(ql) ? 'book-geology' : null;
+      const ch = want && a.chapters?.find(c => c.area === want);
+      if (ch) return { read: `the chapters of ${want}`, evidence: ch.list.map(c => `${c.covered ? '✓' : c.classes.length ? '·' : '–'} ${c.title}${c.classes.length ? ` (${c.classes.join(', ')})` : ' (no located thing)'}`),
+        verdict: `${ch.covered} of ${ch.total} chapters covered`, source: 'AnyMap.Areas · the authority\'s chapters (index facts) · NextKB (CC BY 4.0)' };
+      return { read: 'the areas: the fifteen books and life', evidence: a.areas.map(x => `${x.id}: ${x.shown} of ${x.classes} classes${x.chapters ? `, ${a.chapters.find(c => c.area === x.id)?.covered ?? 0} of ${x.chapters} chapters` : ''} · ${x.authority ?? 'no open authority yet'}`),
+        verdict: 'an area enters with its roots, one open textbook and its chapters; finer is out of scope by rule', source: 'AnyMap.Areas · sherlock/Tools/AnyMap.lean' };
+    } },
   { name: 'recipes', test: q => /\b(simulator|recipes?|ingredients?|coral reef|ice cave|deep ocean|forest|desert|volcano|crystal cave)\b/i.test(q),
     run: ({ anymap: a }, q) => {
       if (!a?.recipes) return null;
@@ -43,6 +54,7 @@ const RULES = [
       'HOW MUCH OF ANY: "coverage", "how much of any", "possible scenes"',
       'WHAT NEXT: "what next?", "what is missing?" (the largest untouched branches)',
       'THE SIMULATOR: "recipes", "a coral reef?" (ingredients, and what each recipe would open)',
+      'THE AREAS: "the areas", "biology chapters", "geology" (the books, their authorities, the chapters covered)',
       'A CLASS: "which scenes show Heart?", "is CoralReef shown?"',
       'A CLAIM: its id (P11.catalogue-repaired), or words from it ("memory kernel")',
       'THE MODEL: "how many claims are refuted?"'], verdict: 'No model is asked: every answer is computed, and Lean checked it.' }) },

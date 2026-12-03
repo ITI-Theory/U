@@ -11253,6 +11253,15 @@ cosmic web, galaxy clusters, swarms, the universe as a class).
 - [ ] The filters as one RICE switch over every view (the explorer, the worlds, the voyage), and fractal features in the
       fractal cave (a cave of one fractal, its features of another).
 - [ ] The built recipes' actors (the bloodstream's classes are drawn by voyage.html, not here: link, or share the actors).
+- [x] THE AREAS in Lean (sherlock/AnyMap/Areas.lean; 3 Dec): the fifteen books and LIFE, each its OpenCyc roots, its
+      open authority (licence as on the local copy; the ones not on this machine say "read the licence of the copy
+      fetched"), and for two the grain: OpenStax Biology 2e's 47 chapters and Earle's Physical Geology's 22 (titles from
+      the PDFs' outlines), each chapter with the classes it is about; a chapter is covered when the machine shows one.
+      First count: geology 10 of 22 chapters (the Glarus thrust in terrain.html covers chapter 12), biology 13 of 47;
+      the simulator (sim.html, now a scene) lifted the machine to 73 of 45,198 classes, 219 of 135,594 possible
+      scenes. Mathematics and philosophy have no located roots: said. ASK SHERLOCK: "the areas", "geology chapters".
+      Next: the chapters of the other authorities (Astronomy 2e, Psychology 2e, Introduction to Philosophy), and the
+      open authorities to find (computing, music, law, complex systems, society, economics).
 - [ ] SCOPE BY AREA (the author, 3 Dec: "non-human, dogs, cats, flowers, trees ... OpenStax bio, are they linked via
       Sherlock? geology: three types of rocks, geological times ... the key 15 subjects of the fractal thesis ... am I
       blowing up the spec, or adding a bit to STOP an explosion later?"). The rule: an area enters only with (1) its Cyc

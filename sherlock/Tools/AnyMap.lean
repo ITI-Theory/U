@@ -5,6 +5,7 @@ Authors: Alistair Johnson
 -/
 import Tools.CycParse
 import AnyMap.Ingredients
+import AnyMap.Areas
 
 /-!
 # The Any map: the tool (ISS-155)
@@ -85,7 +86,8 @@ def main (args : List String) : IO UInt32 := do
   let named := (scenes.foldl (fun s sc => sc.classes.foldl (fun s c => s.insert c) s) ({} : Std.HashSet String)).toList
   -- the simulator's names too: the ingredients' classes and the recipes'
   let ingNames : List String := (ingredients.map (fun (i : Ingredient) => i.cls)).filter (· != "")
-  let recNames : List String := recipes.foldl (fun (l : List String) (r : Recipe) => l ++ r.shows) []
+  let recNames : List String := recipes.foldl (fun (l : List String) (r : Recipe) => l ++ r.shows) [] ++
+    areas.foldl (fun (l : List String) (a : Area) => l ++ a.roots ++ a.chapters.foldl (fun l (c : Chapter) => l ++ c.classes) []) []
   let simNames : Std.HashSet String := (ingNames ++ recNames).foldl (fun (s : Std.HashSet String) c => s.insert c) {}
   let unknown := (named ++ simNames.toList.filter (fun c => !named.contains c)).filter (fun c => !t.knows c)
   let phys := (t.below physical).insert physical
@@ -99,6 +101,15 @@ def main (args : List String) : IO UInt32 := do
   let bGeo := t.branches scenes places
   let paths := shownPhys.filterMap (fun c => (t.pathTo c physical).map (c, ·))
   let lv := t.levels scenes physical
+  -- the areas: the classes under each one's roots, how many the machine shows
+  let shownSet : Std.HashSet String := shown.foldl (fun s c => s.insert c) {}
+  let areaRows := areas.map (fun (a : Area) =>
+    let inside : Std.HashSet String := (a.roots.filter t.knows).foldl (fun s r => (t.below r).fold (fun s k => s.insert k) (s.insert r)) {}
+    (a, inside.size, (inside.toList.filter shownSet.contains).length))
+  -- the grain: a chapter is covered when the machine shows one of its classes (or a scene names it)
+  let showsAny (cs : List String) : Bool := cs.any (fun c => shownSet.contains c || scenes.any (·.classes.contains c))
+  let chapterRows := areas.filter (fun (a : Area) => !a.chapters.isEmpty) |>.map (fun (a : Area) =>
+    (a, a.chapters.map (fun (c : Chapter) => (c, showsAny c.classes))))
   -- the recipes: what each would show and open (its classes and everything below them), and the
   -- untouched branches (what next) it would reach
   let recipeRows := recipes.map (fun r =>
@@ -129,6 +140,8 @@ def main (args : List String) : IO UInt32 := do
     s!"  \"branchesPlaces\": {jarr (bGeo.toList.map branchJson)},\n" ++
     s!"  \"levelsPhysical\": {jarr (lv.toList.map branchJson)},\n" ++
     s!"  \"next\": {jarr (next.map (fun (b, ks) => "{" ++ s!"\"class\": {jstr b.cls}, \"size\": {b.size}, \"depth\": {b.depth}, \"candidates\": {jarr (ks.map (fun (k, n) => "{" ++ s!"\"class\": {jstr k}, \"size\": {n}" ++ "}"))}" ++ "}"))},\n" ++
+    s!"  \"areas\": {jarr (areaRows.map (fun (a, n, k) => "{" ++ s!"\"id\": {jstr a.id}, \"roots\": {jarr (a.roots.map jstr)}, \"authority\": {(a.authority.map (fun au => jstr s!"{au.title} · {au.licence}")).getD "null"}, \"classes\": {n}, \"shown\": {k}, \"chapters\": {a.chapters.length}" ++ "}"))},\n" ++
+    s!"  \"chapters\": {jarr (chapterRows.map (fun (a, cs) => "{" ++ s!"\"area\": {jstr a.id}, \"covered\": {(cs.filter (·.2)).length}, \"total\": {cs.length}, \"list\": {jarr (cs.map (fun (c, ok) => "{" ++ s!"\"title\": {jstr c.title}, \"classes\": {jarr (c.classes.map jstr)}, \"covered\": {ok}" ++ "}"))}" ++ "}"))},\n" ++
     s!"  \"recipes\": {jarr (recipeRows.map (fun (r, n, br) => "{" ++ s!"\"id\": {jstr r.id}, \"built\": {(r.built.map jstr).getD "null"}, \"parts\": {jarr (r.parts.map jstr)}, \"shows\": {jarr (r.shows.map jstr)}, \"opens\": {n}, \"reaches\": {jarr (br.map jstr)}" ++ "}"))},\n" ++
     s!"  \"paths\": \{{", ".intercalate (paths.map (fun (c, p) => s!"{jstr c}: {jarr (p.map jstr)}"))}},\n" ++
     s!"  \"scenes\": {jarr sceneJson},\n" ++
@@ -146,6 +159,11 @@ def main (args : List String) : IO UInt32 := do
     s!"- branches touched: {(bPhys.filter (·.shown > 0)).size} of {bPhys.size} under {physical}; {(bGeo.filter (·.shown > 0)).size} of {bGeo.size} under {places}",
     s!"- what Cyc has no class for (counted apart): {", ".intercalate extras}",
     s!"- named but unknown to Cyc: {", ".intercalate (unknown.map (fun c => s!"{c} (nearest: {", ".intercalate (nearest known c)})"))}", "",
+    "## The areas: the fifteen books and life, each its OpenCyc roots and open authority", "", "| area | roots | authority | classes | shown | % |", "|---|---|---|---:|---:|---:|"] ++
+    areaRows.map (fun (a, n, k) => s!"| {a.id} | {", ".intercalate a.roots} | {(a.authority.map (fun au => s!"{au.title} ({au.licence})")).getD "none yet"} | {n} | {k} | {pct k n} |") ++ ["",
+    "## The grain: the authorities' chapters, covered when the machine shows one of their classes", ""] ++
+    chapterRows.foldl (fun l (a, cs) => l ++ [s!"### {a.id}: {(cs.filter (·.2)).length} of {cs.length} chapters", "", "| chapter | classes | covered |", "|---|---|---|"] ++
+      cs.map (fun (c, ok) => s!"| {c.title} | {", ".intercalate c.classes} | {if ok then "yes" else if c.classes.isEmpty then "(no located thing)" else "no"} |") ++ [""]) [] ++ [
     "## The simulator's recipes: built, and what each new one would open", "", "| recipe | built | ingredients | shows | opens | untouched branches it reaches |", "|---|---|---|---|---:|---|"] ++
     recipeRows.map (fun (r, n, br) => s!"| {r.id} | {r.built.getD ""} | {" + ".intercalate r.parts} | {", ".intercalate r.shows} | {n} | {", ".intercalate br} |") ++ ["",
     "## What next: the largest untouched branches near the top, and their largest subclasses", "",

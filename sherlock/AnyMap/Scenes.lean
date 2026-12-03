@@ -80,7 +80,7 @@ def scenes : List Scene := [
   ⟨"aura.html", page, [], ["Aura"]⟩,
   ⟨"changing.html", page, [], ["ChangingRoom"]⟩,
   ⟨"cymatics.html", page, ["Membrane"], []⟩,
-  ⟨"terrain.html", page, ["Mountain", "Cliff", "Glacier", "Valley", "Lake"], []⟩,
+  ⟨"terrain.html", page, ["Mountain", "Cliff", "Glacier", "Valley", "Lake", "ThrustFault"], []⟩,
   ⟨"sky.html", page, ["CloudInSky", "PieceOfSky", "Star"], []⟩,
   ⟨"moon.html?world=t1", page, ["MoonOfAPlanet"], []⟩,
   ⟨"planet.html?world=t2", page, ["Planet"], []⟩,
@@ -90,7 +90,10 @@ def scenes : List Scene := [
   ⟨"system.html", page, ["Planet", "MoonOfAPlanet"], ["PlanetarySystem"]⟩,
   ⟨"deep.html", page, ["Galaxy", "Nebula", "StarCluster", "BlackHole"], []⟩,
   ⟨"wormhole.html", page, [], ["Wormhole"]⟩,
-  ⟨"ship.html", page, ["Submarine"], []⟩
+  ⟨"ship.html", page, ["Submarine"], []⟩,
+  -- the simulator (sim.html): the classes its actors draw, the recipes not built as scenes of their own
+  ⟨"sim.html", page, ["CoralReef", "Reef", "Cnidaria", "Fish", "Seaweed", "Algae", "Mollusk", "Jellyfish", "Ocean", "Sea",
+    "Cave", "Glacier", "Crevasse", "Mineral", "Forest", "Fungus", "Insect", "Spider", "Butterfly", "Desert", "Dune", "Volcano"], []⟩
 ]
 
 end AnyMap
