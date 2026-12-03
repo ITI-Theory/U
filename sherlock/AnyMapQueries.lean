@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import AnyMap.Scenes
+import AnyMap.Ingredients
 import AnyMapCert
 
 /-!
@@ -40,6 +41,17 @@ theorem physical_count :
 /-- Every class counted as shown is one a scene names (compiled). -/
 theorem shown_are_named : AnyMapCert.shown.all (fun c => scenes.any (·.classes.contains c)) = true := by
   native_decide
+
+/-- Every recipe is made of ingredients the simulator has (the kernel). -/
+theorem recipes_use_ingredients :
+    recipes.all (fun r => r.parts.all (fun p => ingredients.any (·.id == p))) = true := by
+  decide
+
+/-- Every recipe has one ingredient of each part: a material, a shape, a flow and a light (the kernel). -/
+theorem recipes_are_whole :
+    recipes.all (fun r => [Part.material, Part.shape, Part.flow, Part.light].all (fun pt =>
+      r.parts.any (fun p => ingredients.any (fun i => i.id == p && i.part == pt)))) = true := by
+  decide
 
 -- How much of Any the machine shows: the classes, and the possible scenes (a class at 4D, 8D or 11D).
 #eval s!"{AnyMapCert.shown.length} of {AnyMapCert.physicalCount} classes shown; \

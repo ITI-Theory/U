@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import Tools.CycParse
-import AnyMap.Scenes
+import AnyMap.Ingredients
 
 /-!
 # The Any map: the tool (ISS-155)
@@ -83,7 +83,11 @@ def main (args : List String) : IO UInt32 := do
     (fun s k => s.insert k) ({} : Std.HashSet String)).toArray
   -- the names the scenes use that Cyc does not know
   let named := (scenes.foldl (fun s sc => sc.classes.foldl (fun s c => s.insert c) s) ({} : Std.HashSet String)).toList
-  let unknown := named.filter (fun c => !t.knows c)
+  -- the simulator's names too: the ingredients' classes and the recipes'
+  let ingNames : List String := (ingredients.map (fun (i : Ingredient) => i.cls)).filter (· != "")
+  let recNames : List String := recipes.foldl (fun (l : List String) (r : Recipe) => l ++ r.shows) []
+  let simNames : Std.HashSet String := (ingNames ++ recNames).foldl (fun (s : Std.HashSet String) c => s.insert c) {}
+  let unknown := (named ++ simNames.toList.filter (fun c => !named.contains c)).filter (fun c => !t.knows c)
   let phys := (t.below physical).insert physical
   let geo := (t.below places).insert places
   let shown := named.filter t.knows
@@ -95,6 +99,13 @@ def main (args : List String) : IO UInt32 := do
   let bGeo := t.branches scenes places
   let paths := shownPhys.filterMap (fun c => (t.pathTo c physical).map (c, ·))
   let lv := t.levels scenes physical
+  -- the recipes: what each would show and open (its classes and everything below them), and the
+  -- untouched branches (what next) it would reach
+  let recipeRows := recipes.map (fun r =>
+    let known := r.shows.filter t.knows
+    let opens := known.foldl (fun s c => (t.below c).fold (fun s k => s.insert k) (s.insert c)) ({} : Std.HashSet String)
+    let reaches := (lv.filter (fun b => b.shown == 0)).toList.filter (fun b => known.any (fun c => ((t.pathTo c physical).getD []).contains b.cls))
+    (r, opens.size, reaches.map (·.cls)))
   -- what next: the largest untouched branches nearest the top, each with its largest subclasses (the candidates)
   let untouched := (lv.filter (fun b => b.shown == 0 && b.depth <= 3)).toList.take 15
   let next := untouched.map (fun b =>
@@ -118,6 +129,7 @@ def main (args : List String) : IO UInt32 := do
     s!"  \"branchesPlaces\": {jarr (bGeo.toList.map branchJson)},\n" ++
     s!"  \"levelsPhysical\": {jarr (lv.toList.map branchJson)},\n" ++
     s!"  \"next\": {jarr (next.map (fun (b, ks) => "{" ++ s!"\"class\": {jstr b.cls}, \"size\": {b.size}, \"depth\": {b.depth}, \"candidates\": {jarr (ks.map (fun (k, n) => "{" ++ s!"\"class\": {jstr k}, \"size\": {n}" ++ "}"))}" ++ "}"))},\n" ++
+    s!"  \"recipes\": {jarr (recipeRows.map (fun (r, n, br) => "{" ++ s!"\"id\": {jstr r.id}, \"built\": {(r.built.map jstr).getD "null"}, \"parts\": {jarr (r.parts.map jstr)}, \"shows\": {jarr (r.shows.map jstr)}, \"opens\": {n}, \"reaches\": {jarr (br.map jstr)}" ++ "}"))},\n" ++
     s!"  \"paths\": \{{", ".intercalate (paths.map (fun (c, p) => s!"{jstr c}: {jarr (p.map jstr)}"))}},\n" ++
     s!"  \"scenes\": {jarr sceneJson},\n" ++
     s!"  \"extra\": {jarr (extras.map jstr)},\n" ++
@@ -134,6 +146,8 @@ def main (args : List String) : IO UInt32 := do
     s!"- branches touched: {(bPhys.filter (·.shown > 0)).size} of {bPhys.size} under {physical}; {(bGeo.filter (·.shown > 0)).size} of {bGeo.size} under {places}",
     s!"- what Cyc has no class for (counted apart): {", ".intercalate extras}",
     s!"- named but unknown to Cyc: {", ".intercalate (unknown.map (fun c => s!"{c} (nearest: {", ".intercalate (nearest known c)})"))}", "",
+    "## The simulator's recipes: built, and what each new one would open", "", "| recipe | built | ingredients | shows | opens | untouched branches it reaches |", "|---|---|---|---|---:|---|"] ++
+    recipeRows.map (fun (r, n, br) => s!"| {r.id} | {r.built.getD ""} | {" + ".intercalate r.parts} | {", ".intercalate r.shows} | {n} | {", ".intercalate br} |") ++ ["",
     "## What next: the largest untouched branches near the top, and their largest subclasses", "",
     "| branch | classes | level | candidates |", "|---|---:|---:|---|"] ++
     next.map (fun (b, ks) => s!"| {b.cls} | {b.size} | {b.depth} | {", ".intercalate (ks.map (fun (k, n) => s!"{k} ({n})"))} |") ++ ["",

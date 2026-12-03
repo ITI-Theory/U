@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The simulator · recipes of four ingredients · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #c8ffe0; font: 12px/1.35 'Space Mono', Consolas, monospace; overflow: hidden; }
+  #sim-view { position: fixed; inset: 0; }
+  #sim-view canvas { display: block; }
+  #sim-title { position: fixed; top: 12px; left: 14px; letter-spacing: .12em; color: #39ff9e; text-shadow: 0 0 8px rgba(57,255,158,.6); }
+  #sim-title small { display: block; letter-spacing: .04em; color: rgba(200,255,224,.7); margin-top: 3px; max-width: 560px; }
+  #sim-hud { position: fixed; top: 48px; right: 14px; text-align: right; color: #ff4fd8; text-shadow: 0 0 8px rgba(255,79,216,.5); white-space: pre; }
+  #sim-note { position: fixed; left: 14px; bottom: 54px; max-width: 620px; color: rgba(200,255,224,.8); }
+  #sim-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 12px; background: linear-gradient(transparent, rgba(0,0,0,.85) 40%); }
+  #sim-bar button { font: 700 11px 'Space Mono', monospace; letter-spacing: .05em; color: #021; background: #39ff9e; border: 0; padding: 7px 10px; cursor: pointer; }
+  #sim-bar button.off { background: #0d1f17; color: #6fbf95; }
+  #sim-recipes { display: contents; }
+</style>
+</head>
+<body>
+<div id="sim-view"></div>
+<div id="sim-title">THE SIMULATOR · <span id="sim-name"></span><small id="sim-sub"></small></div>
+<div id="sim-hud"></div>
+<div id="sim-note"><b>SIMULATED · abstract</b>: a kind of place made of four ingredients (a material, a shape, a flow, a light),
+  never a real place. The recipes and what each opens of OpenCyc's classes come from the Lean tool (sherlock/AnyMap,
+  ISS-155); a class with no actor here is listed as not drawn yet.</div>
+<div id="sim-bar">
+  <span id="sim-recipes"></span>
+  <span style="flex:1"></span>
+  <button type="button" id="sim-seed" class="off">ANOTHER ↻</button>
+  <button type="button" id="sim-pause" class="off">PAUSE ❚❚</button>
+</div>
+<script type="module" src="./sim.js"></script>
+<script type="module" src="./pagenav.js"></script>
+</body>
+</html>

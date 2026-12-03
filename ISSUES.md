@@ -11232,10 +11232,28 @@ cosmic web, galaxy clusters, swarms, the universe as a class).
 - [ ] The words in a question to Cyc's classes without an LLM: NextKB's FrameNet translations (FNNounSemtrans ...),
       today read in Python (semtrans.py, readings.py, lookup.py; only the readings' verdicts are Lean), ported to Lean
       on Tools.CycParse.
-- [ ] The simulator's ingredients (the author: "an abstract physical simulator, which is what I seem to be building"):
-      a medium (rock, water, ice, air, plasma, tissue), a geometry (tube, cave, surface, volume), a flow, a light; a
-      coral reef is water + surface + bioluminescence, an ice cave ice + cave + refraction; each ingredient a Cyc class,
-      so the map says what can be generated, not only what is drawn.
+- [x] THE SIMULATOR's ingredients in Lean (sherlock/AnyMap/Ingredients.lean; 3 Dec): 27 ingredients in four parts
+      (material, shape, flow, light), each its OpenCyc class (NextKB has none for ice, sand, turbulence or currents:
+      said); 12 recipes, 5 of them the scenes the machine has (bloodstream, ventricles, mountains, river, planet), 7 new
+      (coral reef, ice cave, deep ocean, forest, desert, volcano, crystal cave), each with the classes it would show,
+      what it opens (the forest 1,832 classes, the reef 600, the crystal cave 373) and the untouched branches it reaches.
+      Checked by the kernel: every recipe uses ingredients that exist, and has one of each part.
+- [x] THE SIMULATOR, the page (sim.html, sim.js; THE MAP › WORLDS): a recipe built from the Lean tool's JSON, its
+      ingredients rendered (the material's colour and fog, the shape as a surface, a cave or a tube, the flow as moving
+      particles, the light) and an actor per class (coral, fish, jellyfish, seaweed, crystals, trees, fungi, butterflies,
+      webs, dunes, a volcano with its plume); the HUD says what it opens and what is drawn or not yet. ASK SHERLOCK reads
+      "recipes" and "a coral reef?". bld/app-audit/sim-*.png.
+- [ ] The built recipes' actors (the bloodstream's classes are drawn by voyage.html, not here: link, or share the actors).
+- [ ] SCOPE BY AREA (the author, 3 Dec: "non-human, dogs, cats, flowers, trees ... OpenStax bio, are they linked via
+      Sherlock? geology: three types of rocks, geological times ... the key 15 subjects of the fractal thesis ... am I
+      blowing up the spec, or adding a bit to STOP an explosion later?"). The rule: an area enters only with (1) its Cyc
+      root(s), (2) one open textbook as its authority, licence checked, (3) its grain, the textbook's chapters; coverage
+      is counted on the chapters, Cyc is the backbone that checks them; anything finer is out of scope by rule. First:
+      a Lean table of the 15 subjects (the books), each its roots, its textbook and chapters, the chapters shown. Found:
+      OpenStax Biology 2e (CC BY copy), Psychology 2e, Astronomy 2e are cited but not linked through Sherlock (no
+      affidavits); OpenStax has no geology (Earle, Physical Geology, BCcampus, CC BY 4.0, to confirm); eras.yaml has 84
+      eras, 14 of them geological or palaeontological events, not the chronostratigraphic scale (eons › eras › periods ›
+      epochs), which would give the TIME axis the floors' drill-down.
 - [ ] A second area, music visualisation (the author: "Kandinsky etc ... it's another area"; H-AL's list,
       uat/hal-music-reality-2026-12-03.md: Kandinsky, Klee, colour organs, MilkDrop, cymatics, the score as a film, the
       guitar, live visuals, the nightclub), counted the same way. H-AL says cymatics uses an AnalyserNode: the code has

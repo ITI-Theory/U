@@ -152,7 +152,7 @@ root = "Tools.CycNative"
 # The model and the scenes (committed, by hand), the certificate (generated: `lake exe anymap`), the checks.
 [[lean_lib]]
 name = "AnyMap"
-roots = ["AnyMap.Basic", "AnyMap.Scenes"]
+roots = ["AnyMap.Basic", "AnyMap.Scenes", "AnyMap.Ingredients"]
 
 [[lean_lib]]
 name = "AnyMapCert"

@@ -23,6 +23,17 @@ const pct = (a, b) => (b ? `${(Math.floor(10000 * a / b) / 100).toFixed(2)} %` :
 
 // the readings, in order; each returns an answer or nothing
 const RULES = [
+  { name: 'recipes', test: q => /\b(simulator|recipes?|ingredients?|coral reef|ice cave|deep ocean|forest|desert|volcano|crystal cave)\b/i.test(q),
+    run: ({ anymap: a }, q) => {
+      if (!a?.recipes) return null;
+      const ql = q.toLowerCase();
+      const one = a.recipes.find(r => ql.includes(r.id.replace('-', ' ')));
+      const rows = one ? [one] : [...a.recipes].sort((x, y) => (x.built ? 1 : 0) - (y.built ? 1 : 0) || y.opens - x.opens);
+      return { read: one ? `the recipe ${one.id}` : 'the simulator\'s recipes, the new ones by what they open', evidence: rows.slice(0, 12).map(r =>
+        `${r.id.toUpperCase()}${r.built ? ` (built: ${r.built})` : ''}: ${r.parts.join(' + ')} → ${r.shows.join(', ')}; opens ${r.opens} classes${r.reaches.length ? `, reaching ${r.reaches.join(', ')}` : ''}`),
+        verdict: one ? (one.built ? `BUILT (${one.built})` : `NOT BUILT: would open ${one.opens} classes`) : `next by the map: ${rows.find(r => !r.built)?.id}`,
+        source: 'AnyMap.Ingredients · sherlock/Tools/AnyMap.lean · NextKB (CC BY 4.0)' };
+    } },
   { name: 'next', test: q => /\b(what next|next scene|what should we (build|show)|missing|gaps?)\b/i.test(q),
     run: ({ anymap: a }) => a?.next && ({ read: 'what the machine could show next', evidence: a.next.slice(0, 8).map(b =>
       `${b.class} (${b.size} classes, level ${b.depth}): ${b.candidates.map(k => `${k.class} ${k.size}`).join(', ')}`),
@@ -31,6 +42,7 @@ const RULES = [
     run: () => ({ read: 'what Sherlock answers', evidence: [
       'HOW MUCH OF ANY: "coverage", "how much of any", "possible scenes"',
       'WHAT NEXT: "what next?", "what is missing?" (the largest untouched branches)',
+      'THE SIMULATOR: "recipes", "a coral reef?" (ingredients, and what each recipe would open)',
       'A CLASS: "which scenes show Heart?", "is CoralReef shown?"',
       'A CLAIM: its id (P11.catalogue-repaired), or words from it ("memory kernel")',
       'THE MODEL: "how many claims are refuted?"'], verdict: 'No model is asked: every answer is computed, and Lean checked it.' }) },
