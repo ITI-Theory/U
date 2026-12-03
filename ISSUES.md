@@ -11243,6 +11243,15 @@ cosmic web, galaxy clusters, swarms, the universe as a class).
       particles, the light) and an actor per class (coral, fish, jellyfish, seaweed, crystals, trees, fungi, butterflies,
       webs, dunes, a volcano with its plume); the HUD says what it opens and what is drawn or not yet. ASK SHERLOCK reads
       "recipes" and "a coral reef?". bld/app-audit/sim-*.png.
+- [x] THE FILTERS (fx.js; the author, 3 Dec: "the trees look great, but not awesome ... to make them look real is a
+      lifetime's work, BUT to add an abstract filter, using your tree as the base, works fine ... if we are going to FX
+      it, what we have is all we need"): one post-process pass over any three.js view: NEON (the edges lit, the cave
+      walls as laser lines), KANDINSKY (six strong colours, brightness in three steps, black outlines), KALEIDOSCOPE,
+      CRT (MOTHER's phosphor: scanlines, curved glass, colour split), VHS (tracking, bleed, noise), THERMAL, TRAILS (video
+      feedback); a light grain and vignette on each. The simulator's FX selector, kept in the address (`?fx=neon`).
+      bld/app-audit/fx-*.png. A filter changes the look, never what is shown.
+- [ ] The filters as one RICE switch over every view (the explorer, the worlds, the voyage), and fractal features in the
+      fractal cave (a cave of one fractal, its features of another).
 - [ ] The built recipes' actors (the bloodstream's classes are drawn by voyage.html, not here: link, or share the actors).
 - [ ] SCOPE BY AREA (the author, 3 Dec: "non-human, dogs, cats, flowers, trees ... OpenStax bio, are they linked via
       Sherlock? geology: three types of rocks, geological times ... the key 15 subjects of the fractal thesis ... am I

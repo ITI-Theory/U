@@ -8,6 +8,7 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { createFx, FX_MODES } from './fx.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -48,6 +49,9 @@ addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; cam
 let scene = new THREE.Scene();
 let tickers = [];
 let paused = false;
+// the filter over the plain scene (fx.js; the author, 3 Dec: "an abstract filter, using your tree as the base, works fine")
+const fx = createFx(renderer, () => scene, () => camera);
+fx.set(params.get('fx') ?? 'none');
 
 const mat = (m, extra = {}) => new THREE.MeshStandardMaterial({ color: m.color, roughness: m.rough ?? 0.8, metalness: m.metal ?? 0,
   emissive: m.emissive ?? 0x000000, emissiveIntensity: m.emissive ? 0.8 : 0, transparent: Boolean(m.translucent), opacity: m.translucent ? 0.78 : 1, ...extra });
@@ -191,8 +195,8 @@ async function build(id) {
   document.body.dataset.recipe = recipe.id;
   document.body.dataset.drawn = drawn.join(' ');
   for (const b of document.querySelectorAll('#sim-recipes button')) b.classList.toggle('off', b.dataset.recipe !== recipe.id);
-  const q = new URLSearchParams(location.search); q.set('recipe', recipe.id); q.set('seed', String(seed)); history.replaceState(null, '', `?${q}`);
-  window.sim = { recipe: recipe.id, drawn, undrawn, unknownParts, ready: true };
+  const q = new URLSearchParams(location.search); q.set('recipe', recipe.id); q.set('seed', String(seed)); if (fx.mode !== 'none') q.set('fx', fx.mode); else q.delete('fx'); history.replaceState(null, '', `?${q}`);
+  window.sim = { recipe: recipe.id, drawn, undrawn, unknownParts, fx: fx.mode, ready: true };
 }
 
 fetch('./model/anymap.json').then(r => r.json()).then(d => {
@@ -201,6 +205,10 @@ fetch('./model/anymap.json').then(r => r.json()).then(d => {
   $('sim-recipes').addEventListener('click', e => { const b = e.target.closest('[data-recipe]'); if (b) build(b.dataset.recipe); });
   build(params.get('recipe'));
 }).catch(() => build(params.get('recipe')));
+const fxSelect = $('sim-fx');
+fxSelect.innerHTML = FX_MODES.map(([id, label, title]) => `<option value="${id}" title="${title}">FX: ${label}</option>`).join('');
+fxSelect.value = fx.mode;
+fxSelect.addEventListener('change', () => { fx.set(fxSelect.value); const q = new URLSearchParams(location.search); if (fx.mode !== 'none') q.set('fx', fx.mode); else q.delete('fx'); history.replaceState(null, '', `?${q}`); window.sim = { ...window.sim, fx: fx.mode }; });
 $('sim-seed').addEventListener('click', () => { seed = (seed * 7919 + 13) % 100000; build(document.body.dataset.recipe); });
 $('sim-pause').addEventListener('click', e => { paused = !paused; e.target.classList.toggle('off', !paused); e.target.textContent = paused ? 'PLAY ▸' : 'PAUSE ❚❚'; });
 
@@ -210,5 +218,5 @@ renderer.setAnimationLoop(() => {
   const dt = Math.min(0.05, clock.getDelta());
   if (!paused) { t += dt; for (const f of tickers) f(t, dt); }
   controls.update();
-  renderer.render(scene, camera);
+  fx.render(t);
 });

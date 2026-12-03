@@ -16,6 +16,7 @@
   #sim-bar button { font: 700 11px 'Space Mono', monospace; letter-spacing: .05em; color: #021; background: #39ff9e; border: 0; padding: 7px 10px; cursor: pointer; }
   #sim-bar button.off { background: #0d1f17; color: #6fbf95; }
   #sim-recipes { display: contents; }
+    #sim-fx { font: 700 11px 'Space Mono', monospace; color: #39ff9e; background: #0d1f17; border: 1px solid #39ff9e; padding: 6px 8px; }
 </style>
 </head>
 <body>
@@ -28,7 +29,8 @@
 <div id="sim-bar">
   <span id="sim-recipes"></span>
   <span style="flex:1"></span>
-  <button type="button" id="sim-seed" class="off">ANOTHER ↻</button>
+  <select id="sim-fx" title="The filter over the plain scene: a look, never a different thing"></select>
+    <button type="button" id="sim-seed" class="off">ANOTHER ↻</button>
   <button type="button" id="sim-pause" class="off">PAUSE ❚❚</button>
 </div>
 <script type="module" src="./sim.js"></script>
