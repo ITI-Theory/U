@@ -78,6 +78,8 @@ one Lean module per microtheory in `bld/sherlock/lean`, OpenCyc's Horn rules
 | `make -C sherlock leakage` | biological leakage (ISS-094): a model object (a coupling matrix, an attractor, a propagator) said to *be* a body part, OpenCyc's own (1,349 animal parts), with no map stated and no interpretive label |
 | `make -C sherlock clinical` | sentences claiming a clinical effect with no hedge in the sentence and no evidence label in the paragraph; each document in its context (registry/microtheories.yaml: ClinicalMt and ArtisticDesignMt documents must carry their own disclaimer, and in ArtisticDesignMt a hedge is not enough) |
 | `make -C sherlock towers`, `skyline` | the programme's Lean and OpenCyc exported for the Soma Machine's city of code |
+| `make -C sherlock anymap` | the Any map (ISS-155): what part of Any the Soma Machine shows, counted against OpenCyc's located things (NextKB's .krf files in `bld/sherlock/raw/nextkb`, unpacked from the zip `make -C sherlock fetch` downloads): the tool `lake exe anymap` (Tools/AnyMap.lean) writes `bld/sherlock/anymap.json`, `anymap.md` and a Lean certificate; `AnyMapQueries` checks it (about 5 to 9 minutes); the JSON is copied into the app. The scenes, ingredients and areas are written by hand in `sherlock/AnyMap/` |
+| ASK SHERLOCK (the app, no model) | in MOTHER, tick SHERLOCK or type `/sherlock QUESTION` (`/sherlock help` lists what it reads: the areas, recipes, coverage, a claim, a class): answers from the computed JSON in `public/model/` (anymap, claims, usc), by the rules in `sherlock-ask.js` |
 
 Reports in `bld/sherlock/`: `affidavits.md` (every claim), `values.md` (values
 quoted across documents), `palace.json` (claims by scale level and concept,

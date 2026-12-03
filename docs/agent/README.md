@@ -7,6 +7,7 @@ Files ending `.OBSOLETE` are kept for history only.
 | File | What it is |
 |---|---|
 | [CURRENT.md](CURRENT.md) | Where the work is now and what comes next (one screen). |
+| [HOWTO.md](HOWTO.md) | How to do what a session does more than once (ask H-AL, use Sherlock, run the checks): worked out once, written here, listed in `registry/procedures.yaml`. |
 | [THEORY-STATUS.md](THEORY-STATUS.md) | The six evidence labels; use them for every claim. |
 | [SOURCES.md](SOURCES.md) | Source map: where the material lives, what each source is good for, the authority order. |
 | [DIFFERENCES.md](DIFFERENCES.md) | Differences ledger: each [T]-Theory claim against the standard baseline, with evidence label and discriminating test. |

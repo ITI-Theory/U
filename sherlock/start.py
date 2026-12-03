@@ -6,7 +6,8 @@ Four sections, one screen each:
   USC        the gaps (bld/sherlock/gaps.json, with its age), the chats' triage, the model's state and the ledgers
              (apps/.../public/model/usc.json), and the author's open steps (the `author` view's boxes marked AUTHOR)
   PROCEDURES what a session does more than once, each with its command and its doc (registry/procedures.yaml); a
-             command that no longer exists is reported
+             command that no longer exists, or a doc that is not a written page with its section, is reported; the
+             know-how itself: docs/agent/HOWTO.md
   THE CHAT   the author's last prompts and the last full answer (not the chat file's last lines, which are the
              assistant's progress notes)
   DRIFT      the rule files changed since this session began: a long session runs on the rules it loaded, so these
@@ -100,20 +101,50 @@ def _exists(cmd: str) -> bool:
         hal = [ITI / "T.Dot" / "bin" / "HAL0", ITI / "U.Dot" / "bin" / "HAL1"]
         text = "".join(p.read_text(encoding="utf-8", errors="replace") for p in hal if p.exists())
         return re.search(rf"(?m)^\s*{re.escape(w[1])}\)", text) is not None or f"do_{w[1]}" in text
+    if w[0] == "nvim":
+        return (U / w[-1]).exists()
+    if w[0].startswith("/"):   # a MOTHER slash command, typed in the app
+        return f"'{w[0]}" in (APP / "mother.js").read_text(encoding="utf-8")
     if w[0] == "lake":
         return (U / "lakefile.toml").exists() and (len(w) < 4 or (U / w[3]).exists() or "." in w[-1])
     return (U / w[0]).exists()
 
 
+def _slug(heading: str) -> str:
+    return re.sub(r"[^\w\- ]", "", heading.strip().lower()).replace(" ", "-")
+
+
+def _howto(doc: str) -> str | None:
+    """Why `doc` is not a written answer (a Markdown page, with the section an anchor names), or None when it is."""
+    path, _, anchor = doc.partition("#")
+    f = U / path
+    if not f.exists():
+        return "no such file"
+    if f.suffix != ".md":
+        return "code, not a written page"
+    if anchor:
+        heads = re.findall(r"(?m)^#{1,4} (.+)$", f.read_text(encoding="utf-8"))
+        if not any(h.split(":")[0].strip() == anchor or _slug(h) == anchor for h in heads):
+            return f"no section '{anchor}'"
+    return None
+
+
 def procedures() -> list[str]:
     reg = yaml.safe_load((U / "registry" / "procedures.yaml").read_text(encoding="utf-8"))["procedures"]
-    out, missing = [], []
+    out = ["how to do each, and what a session has worked out before: docs/agent/HOWTO.md (read the section before "
+           "doing one; having worked something new out, write it there and list it here)"]
+    missing, unwritten = [], []
     for p in reg:
         gone = [c for c in p["run"] if not _exists(c)]
         missing += [f"{p['id']}: {c}" for c in gone]
+        why = _howto(p["doc"])
+        if why:
+            unwritten.append(f"{p['id']}: {p['doc']} ({why})")
         out.append(f"{p['id']:<13}{p['what'][:62]:<64}{p['run'][0]}  [{p['doc']}]")
     if missing:
         out.append("GONE (the registry names a command that no longer exists): " + "; ".join(missing))
+    if unwritten:
+        out.append("NOT WRITTEN DOWN (the doc is not a page that says how): " + "; ".join(unwritten))
     return out
 
 

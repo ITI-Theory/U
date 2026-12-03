@@ -1,0 +1,104 @@
+# How to: the AI's working know-how
+
+The author, 3 Dec 2026: "make sure all questions like that (a) have answers already in some .md document and (b) the
+AI start-up sequence will read it ... say we now have Sherlock: will you forget how to use it next time?"
+
+**The rule.** Before working out how to do something, look here. Having worked it out, write it here, under a
+heading `## <id>: <the question>`, and add a line with the same id to `registry/procedures.yaml` (its command and
+`doc: docs/agent/HOWTO.md#<id>`). `HAL copilot start` prints every procedure, and reports a procedure whose
+command has gone or whose doc has no such heading. This page says *how*; the manuals it points to say *what*. The
+author's own "How do I ..." is in Me/README.md.
+
+## start: begin, save and end a session (on Windows)
+
+`HAL` is a Bash script: from PowerShell, run it through Git Bash,
+`& "C:\Program Files\Git\bin\bash.exe" -lc "HAL copilot start"` (and `save`, `wrapup`). After `HAL copilot save`,
+commit and push Me (the chat file in `Me/chats/Inbox/`). Save at milestones and before long work. A chat VS Code
+can no longer reload: README.md, "AI sessions".
+
+## hal: ask H-AL or MOTHER
+
+- **One question:** `HAL hal ask "..."` (H-AL: the private HAL-UAT notebook, the chats and the baseline science)
+  or `HAL mother ask "..."` (MOTHER: public). Both go through `apps/instrument/mother/ask.py`, one call per 30 s.
+- **Several questions:** a file with one `## Qn` heading per question, then
+  `apps/instrument/mother/.venv/Scripts/python uat/scripts/hal_uat.py FILE`.
+- **One long question:** `apps/instrument/mother/.venv/Scripts/notebooklm.exe ask -n <notebook id> --prompt-file FILE`.
+  The ids are in `apps/instrument/mother/mother.local.json` (ignored by Git); which notebook holds what:
+  Me/notebooklm/README.md (HAL-UAT for the chats; H-AL theory for the theory).
+- **The answers are private** (they quote the chats): save them in `Me/notebooklm/hal-answers/`, never in U, which
+  is public; point to them from U by that path. Then `python sherlock/privacy.py` (0 leaks).
+- **Login expired:** the author runs `apps/instrument/mother/.venv/Scripts/notebooklm login` (a browser); an AI
+  cannot. **"Conversation too large"** (about 50 MB): `--new --yes` deletes the conversation, so ask the author
+  first.
+- **H-AL can be wrong** about the code (it said cymatics uses an AnalyserNode; it does not): check what it says
+  against the files before acting on it.
+
+## sherlock: use Sherlock
+
+Sherlock is USC's checker: documents' claims as affidavits, checked against OpenCyc and the Lean model. Its tools,
+one table: docs/SHERLOCK.md, "Tools". Most used: `make -C sherlock check`, `make -C sherlock ledger`,
+`python sherlock/lookup.py WORD` (the Cyc class for a word), `python sherlock/usc.py gaps` and `view`,
+`make -C sherlock anymap`.
+
+## anymap: count what part of Any the Soma Machine shows
+
+`make -C sherlock anymap` (from Git Bash; about 8 minutes). To add a scene, an ingredient or an area, edit
+`sherlock/AnyMap/` (Scenes, Ingredients, Areas). A Cyc name must be NextKB's: `python sherlock/lookup.py WORD`
+finds it, and the tool prints any name it does not know with the nearest it does. An area enters only with its Cyc
+roots, one open textbook (licence read on the local copy) and its chapters (ISS-155).
+
+## ask-sherlock: ask Sherlock in the app, or from a script
+
+In the app: MOTHER, tick SHERLOCK, or `/sherlock QUESTION` (`/sherlock help`). From a script, with the dev server
+running: `import('./sherlock-ask.js')`, then `askSherlock(q, { base: 'http://127.0.0.1:5299/' })` (Node, in the app
+folder). A new kind of question: a rule in `RULES` in sherlock-ask.js, on data the Lean tools computed.
+
+## lean: build and check Lean
+
+At most two Lean processes at once (`lake build`, `lake env lean`, the ledger judge: one each); a long build with
+`LEAN_NUM_THREADS=2`. Try a new theorem in a scratch file first (`lake env lean FILE`, from the package that has
+its imports) before a build that takes minutes. The standard: docs/LEAN.md. The River Film's facts:
+`lake build MovieFacts` from U (paper/proofs/MovieFacts.lean; ISS-156). Mistakes made before:
+
+- an anonymous constructor `⟨...⟩` needs every field, the defaulted ones too;
+- a `/-- -/` doc comment before `#eval` is an error (use `--`);
+- `at` is a keyword (not a field name);
+- inside a namespace, a structure's name hides an inductive's constructor of the same name: write `.Phase`.
+
+## app: run and test the Soma Machine
+
+The guide: docs/USM.md. Dev server: `npm run start` in the app folder (or `npx vite --host 127.0.0.1 --port 5299
+--strictPort` beside the author's). Tests are Playwright scripts, `npm run check:*`; launch Chromium with
+`--use-angle=d3d11` or WebGL views draw nothing. On a first visit the splash screen covers the page: click by
+`element.click()` in `page.evaluate`, not `page.click`.
+
+## sweep: press every button of every view
+
+`npm run check:buttons`, on a frozen build so a file save does not reload the page: `npx vite build --outDir
+../../../../bld/sweep-dist`, `npx vite preview --outDir ../../../../bld/sweep-dist --port 5310`, then
+`BASE=http://127.0.0.1:5310 npm run check:buttons` (about 1.5 minutes a view); a few views only: name them after
+`--` (`npm run check:buttons -- human brain/hall`). Out: bld/app-audit/buttons.md and a photo per view. ISS-154.
+
+## bridge: run MOTHER's bridge, and its SHELL
+
+`apps/instrument/mother/run_bridge.ps1` (port 8765). Restart it after editing bridge.py. `/health` lists the SHELL
+profiles (`shell_profiles()` in bridge.py: Git Bash, Neovim, the side view, Python).
+
+## nvim: check the Neovim plugin, and open prose beside its Lean
+
+The plugin is `apps/nvim` (`:help usc`, docs/NEOVIM.md). Its checks, from U: `nvim --headless --clean -l
+apps/nvim/tests/<name>_check.lua` (home, layout, side, ...). `:UscSide [lean file]` opens a document beside its
+Lean facts, linked by the Lean's `-- source:` line and `-- prose: "words"` anchors (ISS-156).
+
+## worlds: export THE WORLDS to SpaceEngine
+
+`npm run spaceengine` (scripts/se-catalog.py) writes registry/worlds.yaml's made-up stars and planets as SpaceEngine
+catalogues in `bld/spaceengine/addons/`; the author copies that folder over SpaceEngine's `addons/` and restarts it
+(F3 and a name, T-2, D-7). What is exported and what is guessed: the script's opening comment. ISS-148.
+
+## files: write files safely on Windows
+
+Write text with LF endings: Python `open(..., "w", encoding="utf-8", newline="\n")` (a PowerShell here-string piped
+to `python -`). Compute the new text before opening the file: a write that fails after opening leaves it empty
+(restore with `git checkout -- FILE`). A Make target with the name of a folder is skipped on Windows (paths ignore
+case: `anymap` and `AnyMap/`): declare it `.PHONY`.

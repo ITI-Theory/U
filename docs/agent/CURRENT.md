@@ -14,7 +14,7 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   `?look=neon`. The Engine Room back on the map (MACHINE).
 - **New issues:** ISS-151 the crossroads (spec docs/drafts/ISS-151-crossroads.md, waiting for the author's review),
   ISS-152 the library (the HTML editions in the app), ISS-153 the rooms (ROOMS ▾: library, nightclub, observatory).
-- **ISS-154, the sweep.** H-AL's scope of the views (uat/hal-views-2026-12-02.md; HAL-UAT's conversation restarted, it
+- **ISS-154, the sweep.** H-AL's scope of the views (Me/notebooklm/hal-answers/hal-views-2026-12-02.md; HAL-UAT's conversation restarted, it
   had passed 50 MB). `npm run check:buttons` (on a frozen build, BASE=...): 67 views, 987 buttons, none dead, none
   covered after the fixes. Open: LIMBIC ▸'s hang, H-AL's unbuilt items. SETTINGS › START AT (11D by default).
 - **3 Dec: ISS-155, the Any map, in Lean** (`make -C sherlock anymap`; sherlock/AnyMap, Tools/AnyMap.lean,
@@ -22,7 +22,7 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   The higher levels, WHAT NEXT, the simulator's ingredients and recipes, THE AREAS (15 books + life, roots, authorities,
   Biology 2e and Physical Geology chapters). The tool rule (stored): prototype anywhere, the end tool is Lean.
   App: ASK SHERLOCK in MOTHER (sherlock-ask.js, no model), THE SIMULATOR (sim.html), THE FILTERS (fx.js: neon,
-  Kandinsky, kaleidoscope, CRT, VHS, thermal, trails). H-AL on music and the simulator: uat/hal-music-reality-2026-12-03.md.
+  Kandinsky, kaleidoscope, CRT, VHS, thermal, trails). H-AL on music and the simulator: Me/notebooklm/hal-answers/hal-music-reality-2026-12-03.md.
   The end goal (the author's): the USM as a proved site map, missing pages greyed.
 - **3 Dec, later: the chapters and the River Film's facts.** Astronomy 2e, Psychology 2e and Introduction to Philosophy
   chapters in AnyMap.Areas; a chapter also covered by a scene (`shownBy`, checked by the kernel). The filters over every

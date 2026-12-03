@@ -49,7 +49,9 @@ This section is for everyone who works here, people and AI alike.
 1. this README;
 2. `make help`: every command this repo has;
 3. [`docs/agent/CURRENT.md`](docs/agent/CURRENT.md): where the work is now and what comes next;
-4. [`ISSUES.md`](ISSUES.md): everything open, decided or parked.
+4. [`ISSUES.md`](ISSUES.md): everything open, decided or parked;
+5. [`docs/agent/HOWTO.md`](docs/agent/HOWTO.md): how to do what a session does more than once (ask H-AL, use
+   Sherlock, run the checks), each worked out once and written there.
 
 **Commands.** The Makefile is the command handler: every repeatable action is a
 Make target, and `make help` lists them. Across repos and devices, `HAL` is the
@@ -65,6 +67,8 @@ and the app; `HAL` (no hyphen) only in command, file and code names, and
 CURRENT.md, the end of the active chat (the author's last prompts and the last
 full answer), USC's state, the procedures (`registry/procedures.yaml`) and the
 rule files changed since the session began (`python sherlock/usc.py start`).
+How to do each procedure is in `docs/agent/HOWTO.md`: read its section before doing one, and write down there
+anything worked out anew (the start reports a procedure with no written section).
 If `HAL` is not found, the device is
 not set up yet: see T's README, "Working in these repos". Save often
 (`HAL copilot save`); end with `HAL copilot wrapup`, which exports the chat to

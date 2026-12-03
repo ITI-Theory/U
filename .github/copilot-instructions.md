@@ -20,6 +20,9 @@ alike: read its "Working on this repo" section and follow it (start order,
   HAL command.
 - **Save as you go:** `HAL copilot save` at milestones and before long-running
   work, so a sudden break loses nothing.
+- **Know-how is written down:** before working out how to do something (ask H-AL, use Sherlock, run a check), read
+  `docs/agent/HOWTO.md`; having worked something out, add its section there and its line in
+  `registry/procedures.yaml`, so the next session does not have to work it out again.
 - **Ignore `*.OBSOLETE`** files and directories: kept for history only.
 - **Line endings are LF** in every file and repo (`.gitattributes` `eol=lf`; BUILD.md rule 7). From
   PowerShell never write files with `Set-Content`/`Out-File` (they write CRLF): use Python with

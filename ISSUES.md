@@ -10739,6 +10739,15 @@ What was found (30 Nov 20:07, Copilot, on itself):
       and Me) changed since the session's first event. Found at once in this session (begun 27 Nov): U's instructions
       (27 Nov 15:59), U's README (29 Nov) and Me's README (30 Nov), re-read. The procedures' gap is the registry's GONE
       line; a procedure the chats used with no entry is left to the author's eye (not mechanised).
+- [x] (3 Dec 06:05, the author: "make sure all questions like that (a) have answers already in some .md document and
+      (b) the AI start-up sequence will read it ... say we now have Sherlock: will you forget how to use it next
+      time?") docs/agent/HOWTO.md: the know-how a session worked out (ask H-AL by each route, the answers' privacy,
+      Sherlock, the Any map, ASK SHERLOCK, Lean's pitfalls, the app's tests, the sweep, the bridge, Neovim's checks,
+      safe writes on Windows), a section per procedure id. procedures.yaml: every doc now a written page (seven
+      pointed at code or a Makefile), eight new procedures (28). The start reports a doc that is code, missing, or
+      without its section (NOT WRITTEN DOWN), as it does a gone command; the README's start order, its AI-sessions
+      paragraph and U's instructions point to the page, with the rule: worked out once, written there.
+      docs/SHERLOCK.md's tools gain the Any map and ASK SHERLOCK.
 
 ## ISS-148: The worlds: from Glarus out into made-up bodies, described as SpaceEngine describes them — CLOSED
 {{Tags area.app, area.art}}
@@ -11138,7 +11147,7 @@ cave inside the fractal (the score's CAVE setting), the glass brain, the mind ch
 worlds under glass, the thoughts in the brain; all 11D.
 
 THE SCOPE, H-AL (HAL-UAT, 2 Dec 05:4x; its conversation had passed NotebookLM's 50 MB and was started fresh with the
-author's yes; uat/hal-views-2026-12-02.md): fifteen views, each with its look in the chats' words, its controls, and what
+author's yes; Me/notebooklm/hal-answers/hal-views-2026-12-02.md): fifteen views, each with its look in the chats' words, its controls, and what
 was promised and never built. Checked against the code, its controls are there, except:
 - [ ] THE NEON CAVE does not move to the music: no analyser anywhere (the chats: the kick drum drives the neon veins at
       140 BPM). With ISS-153's nightclub.
@@ -11284,9 +11293,14 @@ cosmic web, galaxy clusters, swarms, the universe as a class).
       eras, 14 of them geological or palaeontological events, not the chronostratigraphic scale (eons › eras › periods ›
       epochs), which would give the TIME axis the floors' drill-down.
 - [ ] A second area, music visualisation (the author: "Kandinsky etc ... it's another area"; H-AL's list,
-      uat/hal-music-reality-2026-12-03.md: Kandinsky, Klee, colour organs, MilkDrop, cymatics, the score as a film, the
+      Me/notebooklm/hal-answers/hal-music-reality-2026-12-03.md: Kandinsky, Klee, colour organs, MilkDrop, cymatics, the score as a film, the
       guitar, live visuals, the nightclub), counted the same way. H-AL says cymatics uses an AnalyserNode: the code has
       none (a catch).
+- [ ] DEV decision (the author), privacy: H-AL's answers on the views (2 Dec) and on music and the simulator (3 Dec)
+      were committed to U, which is public (8ae9bf3f, e2311946), against the rule that they live in Me
+      (hal_uat.py). Moved on 3 Dec to Me/notebooklm/hal-answers/ (privacy check: 0 leaks); they remain in U's
+      history. Leave them there (they describe the app's views and music ideas, citing chat volumes), or rewrite U's
+      history to remove them (a force push)?
 - [ ] THE END GOAL (the author, 3 Dec, "a goal, not for now"): the USM as a proved site map. Every page drawn as one
       static map (as if a static HTML app), each with its Lean-checked Cyc classes; the key missing pages greyed in,
       the largest untouched branches ranked; the analysis report of the app and the basis of a site map whose
