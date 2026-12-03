@@ -447,3 +447,5 @@ anymap:
 	lake exe anymap ../bld/sherlock/raw/nextkb ../bld/sherlock
 	LEAN_NUM_THREADS=2 lake build AnyMapQueries
 	cp ../bld/sherlock/anymap.json $(APPDIR)/public/model/anymap.json
+	lake exe lexicon ../bld/sherlock/raw/nextkb ../bld/sherlock
+	cp ../bld/sherlock/words-shown.json $(APPDIR)/public/model/words-shown.json

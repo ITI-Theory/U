@@ -498,6 +498,27 @@ def shell_profiles() -> dict[str, dict]:
     }
 
 
+# ASK SHERLOCK, LIVE (ISS-155): the full lexicon sherlock/Tools/Lexicon.lean wrote (`make -C sherlock anymap`):
+# NextKB's words for every class of the Any map, not only the ones the app's small file holds. Read, not computed here.
+WORDS_FILE = DEFAULT_SHELL_CWD / "bld" / "sherlock" / "words.json"
+_words: dict = {"mtime": None, "data": None}
+
+
+def sherlock_words(phrases: list[str]) -> dict:
+    if not WORDS_FILE.exists():
+        return {"error": "no lexicon yet: make -C sherlock anymap (it runs lake exe lexicon)"}
+    mtime = WORDS_FILE.stat().st_mtime
+    if _words["mtime"] != mtime:
+        _words["data"], _words["mtime"] = json.loads(WORDS_FILE.read_text(encoding="utf-8")), mtime
+    data = _words["data"]
+    found = {}
+    for phrase in phrases[:24]:
+        classes = data["words"].get(phrase.lower().strip())
+        if classes:
+            found[phrase] = [{"class": c, **data["classes"].get(c, {})} for c in classes[:3]]
+    return {"source": data.get("source", ""), "found": found}
+
+
 def shell_status(include_token: bool = False) -> dict:
     profiles = shell_profiles()
     return {
@@ -966,6 +987,12 @@ class Handler(BaseHTTPRequestHandler):
             self._art(unquote(urlparse(self.path).path[len("/art/"):]))
             return
         route = urlparse(self.path).path
+        if route == "/sherlock/words":
+            if not self._origin_ok():
+                self._json(403, {"error": "local origins only"})
+                return
+            self._json(200, sherlock_words(parse_qs(urlparse(self.path).query).get("w", [])))
+            return
         if route in ("/music/room", "/cinema/room", "/writers/room", "/music/console"):
             if not self._origin_ok():
                 self._json(403, {"error": "local origins only"})

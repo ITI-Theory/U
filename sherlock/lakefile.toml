@@ -165,3 +165,8 @@ name = "AnyMapQueries"
 [[lean_exe]]
 name = "anymap"
 root = "Tools.AnyMap"
+
+# `lake exe lexicon ../bld/sherlock/raw/nextkb ../bld/sherlock`: words.json, NextKB's English for the Any map's classes
+[[lean_exe]]
+name = "lexicon"
+root = "Tools.Lexicon"

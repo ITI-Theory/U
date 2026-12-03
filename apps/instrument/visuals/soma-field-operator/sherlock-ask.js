@@ -4,13 +4,15 @@
 //   anymap.json  how much of Any the machine shows (sherlock/Tools/AnyMap.lean; checked by AnyMapQueries)
 //   claims.json  every claim of the model with its state, labels, verdict and what it rests on (sherlock/usc.py app)
 //   usc.json     the totals (the same)
+//   words-shown.json  NextKB's English for the classes the machine shows, itself or as a kind (sherlock/Tools/Lexicon.lean):
+//                "moon" reads as MoonOfAPlanet
 // An answer is COMPUTED: nothing is generated. A question no pattern reads gets null, and MOTHER says so.
 
 let data = null;
 function load(base) {
   const get = f => fetch(`${base}model/${f}`).then(r => (r.ok ? r.json() : null)).catch(() => null);
-  data ??= Promise.all([get('anymap.json'), get('claims.json'), get('usc.json')])
-    .then(([anymap, claims, usc]) => ({ anymap, claims: claims?.claims ?? [], usc }));
+  data ??= Promise.all([get('anymap.json'), get('claims.json'), get('usc.json'), get('words-shown.json')])
+    .then(([anymap, claims, usc, lexicon]) => ({ anymap, claims: claims?.claims ?? [], usc, lexicon }));
   return data;
 }
 
@@ -57,6 +59,7 @@ const RULES = [
       'THE SIMULATOR: "recipes", "a coral reef?" (ingredients, and what each recipe would open)',
       'THE AREAS: "the areas", "biology chapters", "geology", "astronomy", "psychology", "philosophy" (the books, their authorities, the chapters covered)',
       'A CLASS: "which scenes show Heart?", "is CoralReef shown?"',
+      'A WORD: "moons?", "is there a glacier?" (read through NextKB\'s lexicon: the class, shown or shown as its kind)',
       'A CLAIM: its id (P11.catalogue-repaired), or words from it ("memory kernel")',
       'THE MODEL: "how many claims are refuted?"'], verdict: 'No model is asked: every answer is computed, and Lean checked it.' }) },
   { name: 'coverage', test: q => /\b(coverage|covered|how much|possible scenes|any map|how are we doing)\b/i.test(q),
@@ -99,6 +102,21 @@ const RULES = [
       return { read: `the class${hits.length > 1 ? 'es' : ''} ${hits.slice(0, 4).join(', ')}`, evidence: ev,
         verdict: 'SHOWN', source: 'AnyMap.Scenes · anymap.json' };
     } },
+  { name: 'lexicon', test: (q, d) => Boolean(d.lexicon && d.anymap) && lexHits(q, d.lexicon).length > 0,
+    run: ({ anymap: a, lexicon: lx }, q) => {
+      const hits = lexHits(q, lx);
+      const ev = [];
+      let shown = 0;
+      for (const [w, cls] of hits.slice(0, 4)) {
+        const [parent, kind] = lx.classes[cls];
+        const scenes = a.scenes.filter(s => s.classes.includes(kind)).map(s => s.id);
+        if (kind === cls) { shown++; ev.push(`"${w}" → ${cls}: SHOWN by ${scenes.join(', ')}`); }
+        else ev.push(`"${w}" → ${cls} (a kind of ${parent}): not shown itself; its kind ${kind} is, in ${scenes.join(', ')}`);
+      }
+      return { read: `the word${hits.length > 1 ? 's' : ''} ${hits.slice(0, 4).map(([w]) => `"${w}"`).join(', ')}, through NextKB's lexicon`, evidence: ev,
+        verdict: shown ? 'SHOWN' : 'SHOWN AS ITS KIND: a scene of its own would add it to the Any map',
+        source: 'NextKB\'s FrameNet translations and names (CC BY 4.0), read by sherlock/Tools/Lexicon.lean · AnyMap.Scenes' };
+    } },
   { name: 'words', test: (q, d) => claimHits(q, d.claims).length > 0,
     run: ({ claims }, q) => {
       const hits = claimHits(q, claims);
@@ -114,6 +132,33 @@ function classHits(q, a) {
   const ql = ` ${q.toLowerCase().replace(/[^a-z0-9]+/g, ' ')} `;
   return all.filter(c => ql.includes(` ${c.toLowerCase()} `) || ql.includes(` ${camel(c)} `));
 }
+// the question's phrases (three words down to one, plurals folded) that NextKB's lexicon reads as a class the machine
+// shows, itself or as a kind: [word, class], the longest phrase first, each word once
+const singular = w => w.replace(/ies$/, 'y').replace(/(ch|sh|x|ss)es$/, '$1').replace(/([^s])s$/, '$1');
+const tokens = q => words(q).filter(w => !/^[\d.\-]+$/.test(w));
+// every phrase a question offers: [start, length, the phrase and its singular]
+function phrases(q) {
+  const t = tokens(q), out = [];
+  for (let n = 3; n >= 1; n--) for (let i = 0; i + n <= t.length; i++) {
+    if (n === 1 && STOP.has(t[i])) continue;
+    const phrase = t.slice(i, i + n).join(' ');
+    out.push([i, n, [...new Set([phrase, singular(phrase)])]]);
+  }
+  return out;
+}
+// the longest phrases a lookup knows, each word once: [word, what the lookup gave]
+function pickHits(q, lookup) {
+  const out = [], used = new Set();
+  for (const [i, n, forms] of phrases(q)) {
+    if ([...Array(n).keys()].some(k => used.has(i + k))) continue;
+    const w = forms.find(x => lookup(x));
+    if (!w) continue;
+    out.push([w, lookup(w)]);
+    for (let k = 0; k < n; k++) used.add(i + k);
+  }
+  return out;
+}
+const lexHits = (q, lx) => pickHits(q, w => lx.words[w]?.[0]);
 function claimHits(q, claims) {
   const k = keywords(q);
   if (!k.length) return [];
@@ -132,12 +177,34 @@ export async function askSherlock(question, { base = './' } = {}) {
   return null;
 }
 
+/** ASK SHERLOCK, LIVE (ISS-155): the question's words looked up in the full lexicon through MOTHER's bridge (every
+ *  class of the Any map that NextKB names, not only the ones the app's small file holds); null when none is known. */
+export async function askSherlockLive(question, { bridge }) {
+  const forms = [...new Set(phrases(question).flatMap(([, , f]) => f))];
+  if (!forms.length) return null;
+  const r = await fetch(`${bridge}/sherlock/words?${forms.map(w => `w=${encodeURIComponent(w)}`).join('&')}`).then(x => x.json()).catch(() => null);
+  if (!r?.found) return r?.error ? { rule: 'live', live: true, read: 'the full lexicon', evidence: [r.error], verdict: 'NOT READ', source: 'MOTHER\'s bridge' } : null;
+  const hits = pickHits(question, w => r.found[w]);
+  if (!hits.length) return null;
+  let shown = 0, kinds = 0;
+  const evidence = hits.slice(0, 4).map(([w, rows]) => {
+    const { class: c, parent, kind, scenes } = rows[0];
+    const also = rows.length > 1 ? ` (also: ${rows.slice(1).map(x => x.class).join(', ')})` : '';
+    if (kind === c) { shown++; return `"${w}" → ${c}${also}: SHOWN by ${scenes.join(', ')}`; }
+    if (kind) { kinds++; return `"${w}" → ${c} (a kind of ${parent})${also}: not shown itself; its kind ${kind} is, in ${scenes.join(', ')}`; }
+    return `"${w}" → ${c} (a kind of ${parent})${also}: Cyc knows it; the machine shows neither it nor any kind of it`;
+  });
+  return { rule: 'live', live: true, read: `the word${hits.length > 1 ? 's' : ''} ${hits.slice(0, 4).map(([w]) => `"${w}"`).join(', ')}, in the full lexicon`, evidence,
+    verdict: shown ? 'SHOWN' : kinds ? 'SHOWN AS ITS KIND' : 'NOT SHOWN: a gap the Any map counts',
+    source: 'LIVE · bld/sherlock/words.json (sherlock/Tools/Lexicon.lean) · NextKB (CC BY 4.0)' };
+}
+
 /** The answer as the cheatsheets' Sherlock box: what was asked, read as; the evidence; the verdict; where from. */
 export function sherlockHud(a) {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const box = document.createElement('div');
   box.className = 'mother-answer sherlock-hud';
-  box.innerHTML = `<p class="sherlock-hud__head">SHERLOCK // COMPUTED · READ AS: ${esc(a.read)}</p>` +
+  box.innerHTML = `<p class="sherlock-hud__head">SHERLOCK // COMPUTED${a.live ? ' · LIVE' : ''} · READ AS: ${esc(a.read)}</p>` +
     `<ul>${a.evidence.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` +
     `<p class="sherlock-hud__verdict">VERDICT: ${esc(a.verdict)}</p><p class="sherlock-hud__source">${esc(a.source)}</p>`;
   return box;

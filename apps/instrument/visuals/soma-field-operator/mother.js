@@ -16,7 +16,7 @@ import { displayName, isRenamed } from './names.js';
 import { rooted, setRooted, clearanceOk, setWho, PROFILES } from './who.js';
 import { teletype, trill, bleep, boot } from './nostromo.js';
 import { EVIDENCE_LABELS, createTourPlayer, extractTourBlock, parseTourBlock, presetIds, presetTour, resolveTour } from './tour.js';
-import { askSherlock, sherlockHud } from './sherlock-ask.js';
+import { askSherlock, askSherlockLive, sherlockHud } from './sherlock-ask.js';
 
 const STORAGE = {
   mode: 'mother-mode',
@@ -24,6 +24,7 @@ const STORAGE = {
   bridge: 'mother-bridge-url',
   compare: 'mother-compare',
   sherlock: 'mother-sherlock',
+  sherlockLive: 'mother-sherlock-live',
   persona: 'mother-persona',
   shellProfile: 'mother-shell-profile',
   history: 'mother-history',
@@ -169,7 +170,7 @@ export function createMother({ getContext }) {
   terminal.setAttribute('role', 'dialog');
   terminal.setAttribute('aria-label', 'MOTHER interface');
   terminal.innerHTML = `
-    <header><span class="mother-title">MU/TH/UR // [T]-THEORY INTERFACE</span><nav class="mother-tabs" aria-label="MOTHER panel tabs"><button type="button" class="active" data-tab="chat">CHAT</button><button type="button" data-tab="shell">SHELL</button></nav><span class="mother-persona" role="radiogroup" aria-label="Notebook"><label><input type="radio" name="mother-persona" value="mother" autocomplete="off" /> MOTHER</label><label title="H-AL (Hologram Al): the author's private notebook; API mode only"><input type="radio" name="mother-persona" value="hal" autocomplete="off" /> H-AL</label></span><label class="mother-sherlock" title="ASK SHERLOCK (ISS-155): answers computed from the model and checked in Lean, no language model; a question he cannot read goes on to MOTHER or H-AL. Also: /sherlock QUESTION"><input type="checkbox" autocomplete="off" /> SHERLOCK</label><label class="mother-compare" title="Also ask the mainstream reference notebook and show what [T]-Theory adds (API mode)"><input type="checkbox" autocomplete="off" /> COMPARE</label><label class="mother-observatory" title="Observatory mode: answers end with a soma-tour that moves the Soma Machine through the views it describes"><input type="checkbox" autocomplete="off" /> OBSERVATORY</label><label class="mother-speak" title="Read answers aloud. H-AL uses the HAL 9000 Piper voice when the local bridge has it; otherwise the browser voice. /stop or Esc to silence."><input type="checkbox" autocomplete="off" /> SPEAK</label><button type="button" class="mother-close" aria-label="Close">X</button></header>
+    <header><span class="mother-title">MU/TH/UR // [T]-THEORY INTERFACE</span><nav class="mother-tabs" aria-label="MOTHER panel tabs"><button type="button" class="active" data-tab="chat">CHAT</button><button type="button" data-tab="shell">SHELL</button></nav><span class="mother-persona" role="radiogroup" aria-label="Notebook"><label><input type="radio" name="mother-persona" value="mother" autocomplete="off" /> MOTHER</label><label title="H-AL (Hologram Al): the author's private notebook; API mode only"><input type="radio" name="mother-persona" value="hal" autocomplete="off" /> H-AL</label></span><label class="mother-sherlock" title="ASK SHERLOCK (ISS-155): answers computed from the model and checked in Lean, no language model; a question he cannot read goes on to MOTHER or H-AL. Also: /sherlock QUESTION"><input type="checkbox" autocomplete="off" /> SHERLOCK</label><label class="mother-sherlock-live" title="ASK SHERLOCK, LIVE (ISS-155): when the app's own data has no reading, the words are looked up in the full lexicon through the bridge: every class of the Any map NextKB names, shown or not. Still computed, no language model"><input type="checkbox" autocomplete="off" /> LIVE</label><label class="mother-compare" title="Also ask the mainstream reference notebook and show what [T]-Theory adds (API mode)"><input type="checkbox" autocomplete="off" /> COMPARE</label><label class="mother-observatory" title="Observatory mode: answers end with a soma-tour that moves the Soma Machine through the views it describes"><input type="checkbox" autocomplete="off" /> OBSERVATORY</label><label class="mother-speak" title="Read answers aloud. H-AL uses the HAL 9000 Piper voice when the local bridge has it; otherwise the browser voice. /stop or Esc to silence."><input type="checkbox" autocomplete="off" /> SPEAK</label><button type="button" class="mother-close" aria-label="Close">X</button></header>
     <div class="mother-pane mother-pane-chat" data-pane="chat">
       <div class="mother-log" aria-live="polite"></div>
       <form class="mother-form"><span>&gt;</span><input class="mother-input" autocomplete="off" placeholder="ASK ABOUT THIS VIEW — /help FOR COMMANDS" /></form>
@@ -225,6 +226,9 @@ export function createMother({ getContext }) {
   const sherlockInput = terminal.querySelector('.mother-sherlock input');
   sherlockInput.checked = read(STORAGE.sherlock, 'off') === 'on';
   sherlockInput.addEventListener('change', () => write(STORAGE.sherlock, sherlockInput.checked ? 'on' : 'off'));
+  const liveInput = terminal.querySelector('.mother-sherlock-live input');
+  liveInput.checked = read(STORAGE.sherlockLive, 'off') === 'on';
+  liveInput.addEventListener('change', () => write(STORAGE.sherlockLive, liveInput.checked ? 'on' : 'off'));
   const compareInput = terminal.querySelector('.mother-compare input');
   compareInput.checked = read(STORAGE.compare, 'on') === 'on';
   compareInput.addEventListener('change', () => write(STORAGE.compare, compareInput.checked ? 'on' : 'off'));
@@ -750,7 +754,8 @@ export function createMother({ getContext }) {
       asked.textContent = `> ${question}`;
       log.append(asked);
       echoed = true;
-      const answer = await askSherlock(q, { base: import.meta.env?.BASE_URL ?? './' });
+      let answer = await askSherlock(q, { base: import.meta.env?.BASE_URL ?? './' });
+      if (!answer && liveInput.checked) answer = await askSherlockLive(q, { bridge: bridgeUrl() });
       if (answer) { log.append(sherlockHud(answer)); log.scrollTop = log.scrollHeight; trill(0.2); return; }
       if (toSherlock) { await type('SHERLOCK HAS NO READING FOR THAT. /sherlock help SAYS WHAT HE ANSWERS.'); return; }
       await type('SHERLOCK HAS NO READING FOR THAT; ASKING ON.');
@@ -818,7 +823,11 @@ export function createMother({ getContext }) {
       // Observatory: the soma-tour block is taken out of the prose and run, never rendered as code.
       const { prose, block } = extractTourBlock(data.answer ?? '');
       const answerTour = block ? resolveTour(parseTourBlock(block)) : null;
-      section(data.diff ? `${persona() === 'hal' ? 'H-AL' : 'MOTHER'} / [T]-THEORY` : '', renderAnswer(prose || '(NO ANSWER)') + sources(data.citations));
+      // how the answer was made, one of the three (ISS-155): Sherlock's are COMPUTED; MOTHER's RETRIEVED, cited passages
+      // of the public sources put into words; H-AL's GENERATED, from the private chats, the least checked
+      const made = persona() === 'hal' ? 'H-AL // GENERATED: written by a language model from the chats; check it before acting on it'
+        : 'MOTHER // RETRIEVED: the cited passages of the sources, put into words by a language model';
+      section(data.diff ? `${persona() === 'hal' ? 'H-AL' : 'MOTHER'} / [T]-THEORY` : '', `<p class="mother-provenance">${made}</p>` + renderAnswer(prose || '(NO ANSWER)') + sources(data.citations));
       thread.answer(turn.id, prose);
       if (answerTour) {
         const row = section('', `<p class="mother-tour-line">TOUR: ${escapeHtml(answerTour.title)} (${answerTour.steps.length} STOP${answerTour.steps.length === 1 ? '' : 'S'}${answerTour.dropped.length ? `, ${answerTour.dropped.length} SKIPPED` : ''}) <button type="button" class="mother-tour-play">PLAY TOUR</button></p>`, 'mother-answer mother-tour');

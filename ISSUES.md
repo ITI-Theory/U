@@ -11248,19 +11248,30 @@ cosmic web, galaxy clusters, swarms, the universe as a class).
       (2,539: arthropods, molluscs, jellyfish; the coral reef opens it), information-bearing things, the body's conditions,
       food, creation and change events, vehicles, drugs, minerals and metals, cells without a nucleus. The next scene
       chosen by the map, not by taste.
-- [ ] Sherlock reads only the words as written ("moon" does not find MoonOfAPlanet): the FrameNet lexicon in Lean
-      (below) is the fix.
+- [x] Sherlock reads only the words as written ("moon" does not find MoonOfAPlanet): the FrameNet lexicon in Lean
+      (below) is the fix. (3 Dec, Copilot) sherlock/Tools/Lexicon.lean (`lake exe lexicon`, in `make -C sherlock
+      anymap`): NextKB's FrameNet senses (`(isa :NOUN X)`) and canonical names, read with Tools.CycParse: 123,880
+      senses; in the Any map's domain 44,269 words for 40,386 classes, each with its parent and the nearest kind of it
+      the machine shows. bld/sherlock/words.json (5 MB, all) and public/model/words-shown.json (328 KB: the 4,012
+      words whose class is shown, itself or as a kind). ASK SHERLOCK's new reading, A WORD: the question's phrases
+      (three words to one, plurals folded): "moons" → MoonOfAPlanet, shown by moon.html and system.html.
 - [x] ASK SHERLOCK in MOTHER (sherlock-ask.js; 3 Dec): a SHERLOCK tick box (kept) and `/sherlock QUESTION`; no model:
       six readings (help; how much of Any; the model's totals; a claim by its id, with what rests on it; a class the
       scenes show, with its path in Cyc; claims by their words), answered from public/model/anymap.json, claims.json and
       usc.json in a Sherlock box (SHERLOCK // COMPUTED · READ AS ...; the evidence; the verdict; the source). A question
       he cannot read goes on to MOTHER or H-AL, said so.
-- [ ] ASK SHERLOCK, LIVE: a second tick box, the bridge running the Lean query (`lake exe anymap`, the queries) for what
+- [x] ASK SHERLOCK, LIVE: a second tick box, the bridge running the Lean query (`lake exe anymap`, the queries) for what
       the JSON does not hold (any of the 45,198 classes, not only the shown ones). Answers labelled COMPUTED
-      (Sherlock), RETRIEVED (MOTHER), GENERATED (H-AL) across the three.
+      (Sherlock), RETRIEVED (MOTHER), GENERATED (H-AL) across the three. (3 Dec, Copilot) LIVE beside SHERLOCK in
+      MOTHER: when the app's data has no reading, the words go to the bridge (`/sherlock/words`), which reads the full
+      lexicon the Lean tool wrote (running Lean per question would take minutes: NextKB is parsed once, by `make`):
+      "coral" → CoralPolyp (a kind of Invertebrate): Cyc knows it, the machine shows neither it nor any kind of it,
+      NOT SHOWN, a gap the Any map counts. The box says COMPUTED · LIVE; MOTHER's answers now open with "MOTHER //
+      RETRIEVED", H-AL's with "H-AL // GENERATED ... check it before acting on it".
 - [ ] The words in a question to Cyc's classes without an LLM: NextKB's FrameNet translations (FNNounSemtrans ...),
       today read in Python (semtrans.py, readings.py, lookup.py; only the readings' verdicts are Lean), ported to Lean
-      on Tools.CycParse.
+      on Tools.CycParse. (3 Dec, Copilot) Half: the word's senses as classes (Tools/Lexicon.lean, above); the binding
+      templates (which slot a predicate binds, for verbs) are still Python (semtrans.py), next.
 - [x] THE SIMULATOR's ingredients in Lean (sherlock/AnyMap/Ingredients.lean; 3 Dec): 27 ingredients in four parts
       (material, shape, flow, light), each its OpenCyc class (NextKB has none for ice, sand, turbulence or currents:
       said); 12 recipes, 5 of them the scenes the machine has (bloodstream, ventricles, mountains, river, planet), 7 new

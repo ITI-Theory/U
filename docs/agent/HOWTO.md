@@ -49,7 +49,9 @@ roots, one open textbook (licence read on the local copy) and its chapters (ISS-
 
 ## ask-sherlock: ask Sherlock in the app, or from a script
 
-In the app: MOTHER, tick SHERLOCK, or `/sherlock QUESTION` (`/sherlock help`). From a script, with the dev server
+In the app: MOTHER, tick SHERLOCK, or `/sherlock QUESTION` (`/sherlock help`); tick LIVE too for words the app's
+data does not hold (the bridge reads the full lexicon, bld/sherlock/words.json; restart the bridge after changing
+bridge.py). From a script, with the dev server
 running: `import('./sherlock-ask.js')`, then `askSherlock(q, { base: 'http://127.0.0.1:5299/' })` (Node, in the app
 folder). A new kind of question: a rule in `RULES` in sherlock-ask.js, on data the Lean tools computed.
 
