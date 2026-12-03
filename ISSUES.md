@@ -11181,7 +11181,7 @@ panel ... click, you open the book ... rather than the book open in PDF you also
       philosophy source, as the PDF already was). The papers' HTML pointed their figures at `../bld/papers/visualize`
       (404 from bld/papers/): paper/defaults/html.yaml now says `visualize`.
 
-## ISS-153: THE ROOMS: one drop-down, and three new rooms (the library, the nightclub, the observatory) — OPEN
+## ISS-153: THE ROOMS: one drop-down, and three new rooms (the library, the nightclub, the observatory) — CLOSED
 
 The author, 2 Dec 04:3x: "if you want some examples ... rave, DJ, fractals ...? maybe we need in rooms (would make a good
 drop down) library etc ... how about nightclub ... or observatory ... that would work ... and maybe add all the FX we
@@ -11207,7 +11207,7 @@ feedback); MOTHER's CRT, green and amber phosphors (20261008_190711); the telesc
       Oct). New filters: BLOOM, COLOUR SPLIT (chromatic aberration) and STROBE (on the beat, at most three flashes a
       second, never full white, shown only after a warning answered yes; the address cannot skip it); NEON's edges
       pulse with the beat. bld/app-audit/cave-beat-bloom.png.
-- [ ] THE NIGHTCLUB: the Star Gate (slit-scan), the fractals (the neon cave, the Mandelbulb), the field dancing to the
+- [x] THE NIGHTCLUB: the Star Gate (slit-scan), the fractals (the neon cave, the Mandelbulb), the field dancing to the
       music (the score's MIDI, the microphone's beat), lasers, and every FX from the chats as switches: CRT scanlines and
       phosphor, VHS tracking and video feedback, strobe (with a photosensitivity warning and a cap), film grain, vignette,
       bloom, chromatic aberration; the same filters for every view as one RICE switch.
@@ -11215,9 +11215,10 @@ feedback); MOTHER's CRT, green and amber phosphors (20261008_190711); the telesc
       deep vignette, the frame weaving in the gate and the lamp flickering at 24 frames a second, under 7% so not a
       flash; a scratch on one frame in eight) and LASERS (the room dimmed, nine beams fanning up from the floor through
       haze, sweeping, brighter on THE BEAT). Both in the simulator's FX and in the overlay on every page (bld/app-audit/fx-film-sim.png,
-      fx-lasers-sim.png, fx-lasers-sky.png). Left open for one thing: the score's MIDI as
-      a beat source (Web MIDI is read today only by the console's Twisters, console.js); the clock and the microphone
-      drive THE BEAT meanwhile.
+      fx-lasers-sim.png, fx-lasers-sky.png). And THE BEAT from MIDI (beat.js, BEAT: MIDI):
+      the clock that DJ software and Live send (24 ticks a beat; the score's MIDI goes out to Live, ISS-073, and Live
+      can send its clock back, set as a sync output) kicks on each beat and sets the tempo; a kick drum's note (channel 10, notes 35, 36) kicks too;
+      no device or no permission is said as the status. check:explorer: 192 ticks at 128 BPM are 8 kicks at 128.
 - [x] (3 Dec, Copilot) THE OBSERVATORY's doors (THEMED): the dome over Glarus, the deep sky, T-0's system, the worlds.
 - [x] THE OBSERVATORY: the dome over Glarus (sky.html), the deep sky (deep.html) and the worlds through the telescope's
       eyepiece (its field of view, magnification and the seeing), the made-up bodies labelled as made up. (3 Dec,

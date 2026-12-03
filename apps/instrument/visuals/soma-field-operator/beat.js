@@ -1,12 +1,13 @@
 // beat.js: THE BEAT (ISS-153, the nightclub; ISS-154: "the neon cave does not move to the music"). One beat for every
 // view that moves to music. OFF; CLOCK, a steady kick at a tempo (140 BPM, psytrance's, by default; `?tempo=` for
 // another); MICROPHONE, the room's sound (a DJ, Ableton through the speakers): the low band's energy, a kick where it
-// jumps over its running mean, the tempo from the kicks' spacing. The app's own music has no beat on purpose (H-AL's
+// jumps over its running mean, the tempo from the kicks' spacing; MIDI, the clock that DJ software and Live send (24
+// ticks a beat: a kick on each beat, the tempo from the ticks) or a kick drum's note (channel 10, notes 35 and 36). The app's own music has no beat on purpose (H-AL's
 // cautions, explorer-music.js), so the beat comes from outside it. One setting for every page: localStorage
 // `soma-beat`, `?beat=` for one visit. Nothing is sent anywhere: the microphone is read in this page only.
 
 const KEY = 'soma-beat';
-export const BEAT_MODES = [['off', 'BEAT: OFF'], ['clock', 'BEAT: CLOCK'], ['mic', 'BEAT: MICROPHONE']];
+export const BEAT_MODES = [['off', 'BEAT: OFF'], ['clock', 'BEAT: CLOCK'], ['mic', 'BEAT: MICROPHONE'], ['midi', 'BEAT: MIDI']];
 // loaded by Node too (the checks import the explorer): the browser is touched only where there is one
 const BROWSER = typeof window !== 'undefined';
 const tempo = BROWSER ? Number(new URLSearchParams(location.search).get('tempo')) : 0;
@@ -40,11 +41,59 @@ async function startMic() {
   }
 }
 
+/** One MIDI message read as the beat: { kick, bpm } or null. The clock (0xF8, 24 a beat) kicks on every 24th tick,
+ *  counted from START (0xFA), and gives the tempo from the ticks' spacing; a note-on of a kick drum (channel 10,
+ *  notes 35, 36) kicks. `s` keeps the count between messages. */
+export function midiBeat(data, now, s) {
+  const [st, note, vel] = data ?? [];
+  if (st === 0xfa) { s.ticks = 0; s.lastTick = 0; return null; }
+  if (st === 0xf8) {
+    if (s.lastTick && now > s.lastTick) {
+      const b = 60000 / (24 * (now - s.lastTick));
+      if (b >= 40 && b <= 240) s.bpm = s.bpm ? s.bpm + (b - s.bpm) * 0.1 : b;
+    }
+    s.lastTick = now;
+    const on = (s.ticks ?? 0) % 24 === 0;
+    s.ticks = (s.ticks ?? 0) + 1;
+    return { kick: on, bpm: s.bpm };
+  }
+  if ((st & 0xf0) === 0x90 && (st & 0x0f) === 9 && vel > 0 && (note === 35 || note === 36)) return { kick: true, bpm: s.bpm };
+  return null;
+}
+const midiState = { ticks: 0, lastTick: 0, bpm: 0 };
+let midiAccess = null;
+async function startMidi() {
+  if (midiAccess || status === 'asking') return;
+  status = 'asking';
+  try {
+    midiAccess = await navigator.requestMIDIAccess?.();
+    if (!midiAccess) { status = 'no Web MIDI (Chrome, Edge)'; return; }
+    const bind = () => {
+      let n = 0;
+      for (const input of midiAccess.inputs.values()) {
+        n++;
+        input.addEventListener('midimessage', e => {
+          if (mode !== 'midi') return;
+          const r = midiBeat(e.data, e.timeStamp || performance.now(), midiState);
+          if (r?.bpm) bpm = r.bpm;
+          if (r?.kick) kick = 1;
+        });
+      }
+      status = n ? `listening to ${n} MIDI input${n === 1 ? '' : 's'}` : 'no MIDI input';
+    };
+    bind();
+    midiAccess.onstatechange = () => { if (mode === 'midi') bind(); };
+  } catch (e) {
+    status = `no MIDI (${e.name})`;
+  }
+}
+
 export function setBeatMode(m) {
   mode = BEAT_MODES.some(x => x[0] === m) ? m : 'off';
   try { localStorage.setItem(KEY, mode); } catch { /* private mode */ }
   if (mode === 'mic') startMic();
-  status = mode === 'off' ? 'off' : mode === 'clock' ? 'steady' : analyser ? 'listening' : status;
+  if (mode === 'midi') startMidi();
+  status = mode === 'off' ? 'off' : mode === 'clock' ? 'steady' : mode === 'mic' && analyser ? 'listening' : status;
   dispatchEvent(new CustomEvent('soma-beat', { detail: mode }));
 }
 
@@ -78,6 +127,8 @@ export function beatLevel(now = performance.now()) {
         if (b >= 60 && b <= 200) bpm = b;
       }
     }
+  } else if (mode === 'midi') {
+    kick *= Math.exp(-dt * 8);     // set to 1 by the MIDI messages as they arrive
   } else kick = 0;
   return kick;
 }
@@ -95,7 +146,7 @@ export function strobeLevel(now = performance.now()) {
 export function beatSelect(className = '') {
   const s = document.createElement('select');
   s.className = className;
-  s.title = 'THE BEAT: what the views that move to music follow: a steady clock, or the room\'s sound through the microphone (read here, sent nowhere)';
+  s.title = 'THE BEAT: what the views that move to music follow: a steady clock, the room\'s sound through the microphone (read here, sent nowhere), or MIDI (a clock from DJ software or Live, or a kick drum\'s note)';
   s.innerHTML = BEAT_MODES.map(([id, label]) => `<option value="${id}">${label}${id === 'clock' ? ` ${bpm}` : ''}</option>`).join('');
   s.value = mode;
   s.addEventListener('change', () => setBeatMode(s.value));
@@ -105,5 +156,6 @@ export function beatSelect(className = '') {
 
 mode = read();
 if (mode === 'mic') startMic();
+else if (mode === 'midi') startMidi();
 else status = mode === 'clock' ? 'steady' : 'off';
 if (BROWSER) addEventListener('storage', e => { if (e.key === KEY) setBeatMode(read()); });

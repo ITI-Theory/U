@@ -18,6 +18,15 @@ import { parseHeartRate, hrvFromRR } from '../heart.js';
 import { readFileSync } from 'node:fs';
 import { midiMessages, createMidiOut, MIDI_CC, BAND_CC, CHORD_NOTE } from '../midi-out.js';
 import { midiControl } from '../midi-in.js';
+import { midiBeat } from '../beat.js';
+// THE BEAT from MIDI: eight bars' worth of clock at 128 BPM from START, then a kick drum's note and a stray one
+const midiBeatRun = (() => {
+  const s = { ticks: 0, lastTick: 0, bpm: 0 }, tick = 60000 / 128 / 24;
+  let kicks = 0, t = 0;
+  midiBeat([0xfa], 0, s);
+  for (let i = 0; i < 24 * 8; i++) { t += tick; if (midiBeat([0xf8], t, s).kick) kicks++; }
+  return { kicks, bpm: s.bpm, drum: midiBeat([0x99, 36, 100], t, s)?.kick === true, stray: midiBeat([0x90, 36, 100], t, s) === null && midiBeat([0xb0, 7, 64], t, s) === null };
+})();
 import { createUreterModel } from '../ureter-model.js';
 import { stereoDepth, stereoDepthSetting, setStereoDepth, setClientSafe, CLIENT_MAX_DEPTH } from '../stereo-depth.js';
 import { createSomaLoop } from '../somaloop.js';
@@ -294,6 +303,8 @@ const checks = [
   ['midi in: CC 1 at full turns fear to 1, CC 9 at 0 sets velocity 0.1, notes and other CCs are ignored', Number(
     midiControl([0xb0, 1, 127])?.id === 'F' && midiControl([0xb0, 1, 127]).value === 1 && midiControl([0xb0, 9, 0]).value === 0.1
     && midiControl([0x90, 1, 127]) === null && midiControl([0xb0, 40, 64]) === null), 1, 1],
+  ['the beat from MIDI: 192 clock ticks are 8 kicks, the tempo read as 128 BPM, a kick drum note kicks, other notes do not', Number(
+    midiBeatRun.kicks === 8 && Math.abs(midiBeatRun.bpm - 128) < 0.5 && midiBeatRun.drum && midiBeatRun.stray), 1, 1],
   ['tunnel: at calm the FREEZE valley almost never lets go (P < 1%)', sim.tunnelTry({ x: sim.WELLS[2][0] * 0.95, y: sim.WELLS[2][1] * 0.95 }, 0.1, false, () => 1).p, 0, 0.01],
   ['tunnel: warming the field raises the chance (P at Phi 0.3 / P at Phi 0.1 > 5)', sim.tunnelTry({ x: sim.WELLS[2][0] * 0.95, y: sim.WELLS[2][1] * 0.95 }, 0.3, false, () => 1).p / sim.tunnelTry({ x: sim.WELLS[2][0] * 0.95, y: sim.WELLS[2][1] * 0.95 }, 0.1, false, () => 1).p, 5, Infinity],
   ['thoughts: avalanche sizes follow a power law with slope about -3/2 (-1.75 to -1.25)', avalancheSlope, -1.75, -1.25],
