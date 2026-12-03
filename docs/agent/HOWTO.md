@@ -60,7 +60,10 @@ folder). A new kind of question: a rule in `RULES` in sherlock-ask.js, on data t
 At most two Lean processes at once (`lake build`, `lake env lean`, the ledger judge: one each); a long build with
 `LEAN_NUM_THREADS=2`. Try a new theorem in a scratch file first (`lake env lean FILE`, from the package that has
 its imports) before a build that takes minutes. The standard: docs/LEAN.md. The River Film's facts:
-`lake build MovieFacts` from U (paper/proofs/MovieFacts.lean; ISS-156). Mistakes made before:
+`lake build MovieFacts` from U (paper/proofs/MovieFacts.lean; ISS-156); for the app, `make -C sherlock moviefacts`.
+An exe in U's root package will not link here (its dependencies need a C compiler): run a Lean `main` with
+`lake env lean --run FILE.lean`, or put the exe in the sherlock package. The geological time scale:
+`make -C sherlock geotime` (ISS-155). Mistakes made before:
 
 - an anonymous constructor `⟨...⟩` needs every field, the defaulted ones too;
 - a `/-- -/` doc comment before `#eval` is an error (use `--`);

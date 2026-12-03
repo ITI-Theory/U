@@ -6,14 +6,15 @@
 //   usc.json     the totals (the same)
 //   words-shown.json  NextKB's English for the classes the machine shows, itself or as a kind (sherlock/Tools/Lexicon.lean):
 //                "moon" reads as MoonOfAPlanet
+//   moviefacts.json  the River Film as facts, checked against its prose (paper/proofs/MovieFacts.lean, ISS-156)
 //   geotime.json the geological time scale (the ICS chart, its tiling checked in sherlock/GeoTimeQueries.lean)
 // An answer is COMPUTED: nothing is generated. A question no pattern reads gets null, and MOTHER says so.
 
 let data = null;
 function load(base) {
   const get = f => fetch(`${base}model/${f}`).then(r => (r.ok ? r.json() : null)).catch(() => null);
-  data ??= Promise.all([get('anymap.json'), get('claims.json'), get('usc.json'), get('words-shown.json'), get('geotime.json')])
-    .then(([anymap, claims, usc, lexicon, geotime]) => ({ anymap, claims: claims?.claims ?? [], usc, lexicon, geotime }));
+  data ??= Promise.all([get('anymap.json'), get('claims.json'), get('usc.json'), get('words-shown.json'), get('geotime.json'), get('moviefacts.json')])
+    .then(([anymap, claims, usc, lexicon, geotime, film]) => ({ anymap, claims: claims?.claims ?? [], usc, lexicon, geotime, film }));
   return data;
 }
 
@@ -73,6 +74,39 @@ const RULES = [
       return { read: `the time ${fmt(ma)}`, evidence: chain.map(u => `${u.rank.toUpperCase()}: ${u.name} (${fmt(u.begin)} to ${u.end ? fmt(u.end) : 'now'})`),
         verdict: chain.map(u => u.name).join(' › '), source: 'International Chronostratigraphic Chart (ICS, CC BY 4.0) · sherlock/GeoTimeQueries.lean' };
     } },
+  { name: 'film', test: (q, d) => Boolean(d.film) && FILM.test(q),
+    run: ({ film: f }, q) => {
+      const ql = q.toLowerCase();
+      const min = t => `${+(t * f.film.minutes).toFixed(1)} min`;
+      const sym = x => `${x.s} ${x.sym} ${x.o}`;
+      const src = `${f.source} · ${f.checks.length} checks hold (${f.checks.slice(0, 3).join(', ')} ...)`;
+      const tenth = ql.match(/\bt\s*=\s*(0?\.\d|1(?:\.0)?)\b/);
+      const n = /(first|1|one|₁)\s*threshold|threshold\s*(1|one|₁)\b/.test(ql) ? 0 : /(second|2|two|₂)\s*threshold|threshold\s*(2|two|₂)\b/.test(ql) ? 1 : -1;
+      if (n >= 0) {
+        const th = f.thresholds[n];
+        const k = Math.floor(th.time * 10);
+        const closes = f.phases.find(p => p.stop === th.time), opens = f.phases.find(p => p.start === th.time);
+        const cond = [...th.below.map(([m, v]) => `${m} at most ${v}`), ...th.atLeast.map(([m, v]) => `${m} at least ${v}`)].join(' and ');
+        return { read: `${th.id} of ${f.film.title}`, evidence: [
+          ...f.facts.filter(x => x.s === th.id && x.sym !== '∊').map(sym),
+          `AT t = ${th.time} (${min(th.time)} of ${f.film.minutes}): ${closes?.id} ends, ${opens?.id} begins`,
+          `WHEN: ${cond} (0 to 9)`,
+          `THE PROSE'S OWN TABLE at t = 0.${k}: ${[...th.below, ...th.atLeast].map(([m]) => `${m} ${f.score[m][k]}`).join(', ')}; ${th.opens} rises to ${f.score[th.opens][k + 1]}`],
+          verdict: `${th.opens.toUpperCase()} OPENS`, source: src };
+      }
+      if (tenth) {
+        const k = Math.round(Number(tenth[1]) * 10);
+        const ph = f.phases.find(p => p.start <= k / 10 && k / 10 < p.stop) ?? f.phases.at(-1);
+        return { read: `${f.film.title} at t = ${k / 10} (${min(k / 10)})`, evidence: Object.entries(f.score).map(([m, vs]) => `${m}: ${vs[k]} ${'▮'.repeat(vs[k])}`),
+          verdict: `IN ${ph.id.toUpperCase()}`, source: src };
+      }
+      const ph = f.phases.find(p => ql.includes(p.id.toLowerCase().replace(/^the /, '')));
+      if (ph) return { read: `the phase ${ph.id}`, evidence: [...f.facts.filter(x => x.s === ph.id).map(sym),
+        `FROM t = ${ph.start} TO ${ph.stop} (${min(ph.start)} to ${min(ph.stop)})`, `THE RIVER: "${ph.line}"`],
+        verdict: `${ph.id.toUpperCase()}: ${min(ph.stop - ph.start)}`, source: src };
+      return { read: `${f.film.title}, as facts`, evidence: f.facts.filter(x => x.sym !== '∊' || x.o !== 'mode').map(sym),
+        verdict: `${f.facts.length} facts, ${f.phases.length} phases, ${f.thresholds.length} thresholds, ${f.containers.length} containers`, source: src };
+    } },
   { name: 'help', test: q => /^(help|\?|what can you answer)/i.test(q),
     run: () => ({ read: 'what Sherlock answers', evidence: [
       'HOW MUCH OF ANY: "coverage", "how much of any", "possible scenes"',
@@ -80,6 +114,7 @@ const RULES = [
       'THE SIMULATOR: "recipes", "a coral reef?" (ingredients, and what each recipe would open)',
       'THE AREAS: "the areas", "biology chapters", "geology", "astronomy", "psychology", "philosophy" (the books, their authorities, the chapters covered)',
       'A CLASS: "which scenes show Heart?", "is CoralReef shown?"',
+      'THE RIVER FILM: "the river film", "what happens at the first threshold?", "the deep river", "the film at t = 0.7"',
       'DEEP TIME: "the Jurassic", "300 million years ago", "2.4 Ga" (the geological time scale, eon to age)',
       'A WORD: "moons?", "is there a glacier?" (read through NextKB\'s lexicon: the class, shown or shown as its kind)',
       'A CLAIM: its id (P11.catalogue-repaired), or words from it ("memory kernel")',
@@ -148,6 +183,9 @@ const RULES = [
 ];
 
 const keywords = q => words(q).filter(w => w.length > 2 && !STOP.has(w));
+// a question about the River Film (not the theory's consciousness threshold: a threshold is the film's only when
+// numbered, or said with the film)
+const FILM = /\b(river film|the film|film's|departure|descent|deep river|trilogy of containers)\b|\b(first|second|1|2|one|two|₁|₂)\s*threshold|threshold\s*(1|2|₁|₂)\b|\bt\s*=\s*(0?\.\d|1(\.0)?)\b/i;
 // a unit of the chart named in the question (the longest name first, as a whole word)
 function geoUnit(q, g) {
   const ql = ` ${q.toLowerCase().replace(/[^a-z0-9]+/g, ' ')} `;

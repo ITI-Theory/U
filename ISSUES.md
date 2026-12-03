@@ -11386,5 +11386,13 @@ the uses, but I'd like to see it (esp. with my new Stream Deck 32s with the symb
       apps/nvim/tests/side_check.lua`. An HTML page of the same (the prose with its facts in the margin) is possible
       from the same anchors, if wanted.
 - [ ] The same fact sheet for the 2021 film (registry/scores/fis-2021.yaml), then a paper's or a chapter's.
-- [ ] The facts in the app: ASK SHERLOCK reading them ("what happens at the first threshold?"), and the symbols as Stream
-      Deck keys (keys.html).
+- [x] The facts in the app: ASK SHERLOCK reading them ("what happens at the first threshold?"), and the symbols as Stream
+      Deck keys (keys.html). (3 Dec, Copilot) paper/proofs/MovieFactsExport.lean (`make -C sherlock moviefacts`: run by
+      Lean's interpreter, since linking an exe in U needs a C compiler this machine lacks) writes the facts, the typed
+      layer and the checks that hold as public/model/moviefacts.json; ASK SHERLOCK's THE RIVER FILM reading: "what
+      happens at the first threshold?" → AWE OPENS (Threshold 1 ⏱ 0.52, ⇝ Awe; at 46.8 min of 90 Descent ends; when
+      Safety is at most 2 and Fear at least 7; the prose's own table at 0.5: Safety 2, Fear 7, Awe rising to 6); a phase,
+      the film at t = 0.7, the whole film as its 37 facts. "Threshold" alone stays the theory's (the claims). The
+      Stream Deck: the six symbols on the MFD's BUILD AND GIT page, typed as text (∊ is a, ⊑ part of, ≻ follows, ⏱ at,
+      ⇝ opens, ⊨ realises), and PROSE & LEAN (:UscSide); keys.html shows the same page through the bridge. To use
+      them on the decks: `python streamdeck/usc_vim_decks.py` in U.Dot, then import the profiles (double-click).
