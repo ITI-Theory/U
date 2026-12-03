@@ -24,6 +24,15 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   App: ASK SHERLOCK in MOTHER (sherlock-ask.js, no model), THE SIMULATOR (sim.html), THE FILTERS (fx.js: neon,
   Kandinsky, kaleidoscope, CRT, VHS, thermal, trails). H-AL on music and the simulator: Me/notebooklm/hal-answers/hal-music-reality-2026-12-03.md.
   The end goal (the author's): the USM as a proved site map, missing pages greyed.
+- **3 Dec, 06:19 on: the author's six-hour sprint ("as many of the open points as possible").** Know-how written down
+  (docs/agent/HOWTO.md, read at the start). ROOMS ▾ and the themed rooms (nightclub, observatory, library); THE BEAT
+  (beat.js) and the nightclub's filters; the mind chamber's NEUROTYPE and its heart; Menger crystals in the neon cave;
+  THE STARGATE (the score's sixth setting); the murmuration's birds; the bar in groups. In Lean: the words of Any
+  (Tools/Lexicon.lean; ASK SHERLOCK reads words, LIVE through the bridge), the geological time scale (the ICS chart,
+  two slips in the published data pinned), the site map (every page reachable, no dead end), the books against the
+  visuals (ThinkersQueries), every score against itself (ScoreChecks). The graph's thread card (what was said, where
+  in the chat), the USC screen's links, THE LIBRARY (every book and paper, read here), the chart table's open
+  textbooks, the observatory's eyepiece. Each in ISSUES.md with its date; decisions for the author marked there.
 - **3 Dec, later: the chapters and the River Film's facts.** Astronomy 2e, Psychology 2e and Introduction to Philosophy
   chapters in AnyMap.Areas; a chapter also covered by a scene (`shownBy`, checked by the kernel). The filters over every
   view (fx-overlay.js). ISS-156: paper/proofs/MovieFacts.lean (`lake build MovieFacts`), the River Film as typed facts
