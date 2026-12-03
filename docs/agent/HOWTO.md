@@ -79,6 +79,16 @@ The guide: docs/USM.md. Dev server: `npm run start` in the app folder (or `npx v
 `element.click()` in `page.evaluate`, not `page.click`. A new page: load pagenav.js (the strip: the way back), add it to pages.js (THE MAP), then
 `make -C sherlock sitemap` proves it reachable and not a dead end.
 
+The main app's state is in the address's hash (`/#thinkers=hall`, `#voyage=brain&cave=1`), not its query; the other
+pages read the query (`library.html?open=P3`). To link a panel to a book or paper, use library-link.js
+`libraryHref(id, {at: 'a word'})`: the library opens the HTML edition and marks the first place the word is said. A
+book's edition is built under its domain's name (`bld/books/book-consciousness.html` is book-philosophy;
+defaults/fractal-manifest.yaml maps them by title); `make -C books/T-Theory html-all`, `make -C paper html` (12 min).
+The microphone and MIDI in a check: Chromium's `--use-fake-ui-for-media-stream --use-fake-device-for-media-stream`
+and the `microphone` permission give a test tone (about 400 Hz; check:cymatics); MIDI is denied headless, so test its
+pure function (beat.js `midiBeat`, in check:explorer). A filter is one more branch of fx.js's shader, appended to
+`FX_MODES` (the index is the mode): the explorer, the simulator and the overlay on every page take it from there.
+
 ## sweep: press every button of every view
 
 `npm run check:buttons`, on a frozen build so a file save does not reload the page: `npx vite build --outDir

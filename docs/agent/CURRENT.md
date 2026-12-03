@@ -38,6 +38,11 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   view (fx-overlay.js). ISS-156: paper/proofs/MovieFacts.lean (`lake build MovieFacts`), the River Film as typed facts
   and symbol triples, checked against the prose and its copies (drift pinned: the author decides later). `:UscSide`
   (`<leader>us`, SHELL profile "side"): the prose left, the Lean right, linked by `-- prose:` anchors.
+- **3 Dec, the sprint's last hours: three issues closed.** ISS-152 (the library linked from every panel at the place:
+  library-link.js; the books' editions found by domain, the philosophy edition built, the papers' figures shown),
+  ISS-153 (the rooms: FILM and LASERS, THE BEAT from MIDI) and ISS-154 (LIMBIC ▸ on the deck; the PLACES ▾ map kept
+  inside a narrow tile and scrolled). Cymatics LISTENs (the microphone drives the plate). The ICS slips were already
+  reported upstream (i-c-stratigraphy/chart#109, #110, #111): nothing to send.
 
 ## Before (30 Nov 2026, night: the vessel, the body map, meta-Sherlock; the ISS-130 sprint before it)
 
@@ -207,6 +212,10 @@ audio. Details in ISS-118 and ISS-120 and `registry/studio/standard.yaml`.
 
 ## Next
 
+0. AUTHOR (3 Dec sprint): the decisions in ISSUES.md: the River Film's drift and its strict Fear > 0.70 (ISS-156),
+   the thinkers' gaps (ThinkersQueries), WORLDS at 11D, ISS-151's spec, the NEON look; the UAT of the library's links,
+   FILM and LASERS, cymatics' LISTEN and BEAT: MIDI (with Live or a DJ deck sending clock). Open next for Copilot: the
+   semtrans binding templates in Lean (ISS-155), the worlds in the eyepiece, a paper's fact sheet.
 0. AUTHOR (30 Nov): HAL-UAT's conversation (export and clear, or a fresh notebook); the vessel as the app's start (ISS-145 phase 5); the vessel's and the body map's look, the horn, the buoys' pitches on channel 3; the body map's words and places (ISS-146); then the UAT of both.
 0. AUTHOR: the night's best guesses (each box says which: ISS-127, 128, 129, 130, 131, 132, 136, 137, 140, 141, 142,
    143); each paper's `ai-use:` and the thesis preamble's declaration (bld/sherlock/ai-use.md); UAT `hw-tiles`,
