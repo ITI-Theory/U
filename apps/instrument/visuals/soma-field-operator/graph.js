@@ -9,6 +9,7 @@
 import cytoscape from 'cytoscape';
 import { networkView } from './graph-network.js';
 import { brainView } from './graph-brain.js';
+import { thoughtCardHtml, wireThoughtCard, threadListHtml, injectThoughtCardStyles } from './thought-card.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -152,9 +153,24 @@ $('dg-product').addEventListener('change', apply);
 $('dg-find').addEventListener('input', () => { clearTimeout(apply.t); apply.t = setTimeout(apply, 250); });
 $('dg-fit').onclick = () => cy.animate({ fit: { eles: cy.nodes().not('.dim'), padding: 40 } }, { duration: 400 });
 $('dg-back').onclick = () => { location.href = './index.html'; };
+// the drill-down (ISS-149): a thread opens its card (what was said, where in the chat); an issue or an artefact lists
+// the threads that went to it
+injectThoughtCardStyles();
+$('dg-node').addEventListener('click', ev => {
+  const b = ev.target.closest('button[data-node]');
+  const n = b && cy.$id(b.dataset.node);
+  if (!n?.length) return;
+  cy.animate({ center: { eles: n } }, { duration: 300 });
+  n.emit('tap');
+});
 cy.on('tap', 'node', e => {
   const d = e.target.data();
   if (d.kind === 'ruler' || d.kind === 'band') return;
+  if (d.kind === 'idea') {
+    $('dg-node').innerHTML = thoughtCardHtml(d, { wentTo: e.target.outgoers('node').map(n => n.data('label')) });
+    wireThoughtCard($('dg-node'));
+    return;
+  }
   const fate = FATE[d.fate]?.name ?? d.status ?? d.kind.toUpperCase();
   const out = e.target.outgoers('node').map(n => n.data('label'));
   const inn = e.target.incomers('node').map(n => n.data('label'));
@@ -164,6 +180,8 @@ cy.on('tap', 'node', e => {
     + (d.concepts?.length ? `<p>concepts: ${d.concepts.join(', ')}</p>` : '')
     + (out.length ? `<p>went to: ${out.slice(0, 8).join(', ')}</p>` : '')
     + (inn.length ? `<p>from: ${inn.slice(0, 8).join(', ')}${inn.length > 8 ? ` and ${inn.length - 8} more` : ''}</p>` : '');
+  const threads = e.target.incomers('node').filter(n => n.data('kind') === 'idea');
+  if (threads.length) $('dg-node').insertAdjacentHTML('beforeend', threadListHtml(threads.map(n => n.data()), 'THE THREADS THAT WENT HERE'));
 });
 function escapeHtml(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 

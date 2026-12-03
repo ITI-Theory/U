@@ -8,6 +8,7 @@
 import cytoscape from 'cytoscape';
 import fcose from 'cytoscape-fcose';
 import { conceptColours, stampLabel, esc, FATE } from './graph-network.js';
+import { thoughtCardHtml, wireThoughtCard, threadListHtml, injectThoughtCardStyles } from './thought-card.js';
 
 cytoscape.use(fcose);
 
@@ -270,6 +271,18 @@ export function brainView(data, params, $) {
   find();
   $('dg-fit').onclick = () => cy.animate({ fit: { eles: cy.nodes(), padding: 30 } }, { duration: 400 });
   $('dg-views').innerHTML = '<a href="./graph.html">THE TIMELINE</a> · <a href="./graph.html?view=network">THE NETWORK</a> · <a href="./graph.html?view=brain">THE BRAIN</a>';
+  // the drill-down (ISS-149): a region, a part or a concept lists its threads; a thread opens its card
+  injectThoughtCardStyles();
+  const panel = $('dg-node');
+  const listThreads = (nodes, title) => { panel.insertAdjacentHTML('beforeend', threadListHtml(nodes.map(n => n.data()), title)); };
+  panel.addEventListener('click', ev => {
+    const b = ev.target.closest('button[data-node]');
+    if (!b) return;
+    const n = cy.$id(b.dataset.node);
+    if (!n.length) return;
+    cy.animate({ center: { eles: n } }, { duration: 300 });
+    n.emit('tap');
+  });
   cy.on('tap', 'node', e => {
     const d = e.target.data();
     if (d.kind === 'region') {
@@ -279,6 +292,7 @@ export function brainView(data, params, $) {
       $('dg-node').innerHTML = `<h2>${esc(d.name)}</h2><p><span class="dg-tag" style="background:#b388ff">INTERPRETIVE</span> ${d.yeo ? `Yeo's ${esc(d.yeo)} network` : ''}</p>`
         + `<p>${esc(d.does)}</p><p>${mine('thread').length} threads; concepts: ${esc(cs.join(', '))}</p><p>${out} lines to other regions</p>`
         + (d.place ? `<p><a href="./voyage.html?from=heart&to=${encodeURIComponent(d.place)}">FLY THERE IN THE VOYAGE ▸</a></p>` : '');
+      listThreads(mine('thread'), 'THE THREADS HERE');
       return;
     }
     const nb = e.target.neighborhood('node');
@@ -288,6 +302,13 @@ export function brainView(data, params, $) {
       $('dg-node').innerHTML = `<h2>${esc(d.name)}</h2><p><span class="dg-tag" style="background:#b388ff">INTERPRETIVE</span> in ${esc(cy.$id(`region:${d.ball}`).data('name') ?? '')}</p>`
         + `<p>${esc(d.does)}</p><p>${cs.reduce((s, c) => s + c.data('n'), 0)} threads; concepts: ${esc(cs.map(c => c.data('label')).join(', '))}</p>`
         + (d.place ? `<p><a href="./voyage.html?from=heart&to=${encodeURIComponent(d.place)}">FLY THERE IN THE VOYAGE ▸</a></p>` : '<p>no place for it in the voyage yet</p>');
+      listThreads(cs.neighborhood('node[kind = "thread"]'), 'THE THREADS HERE');
+      return;
+    }
+    if (d.kind === 'thread') {
+      panel.innerHTML = thoughtCardHtml(d, { where: d.ball ? cy.$(`[id = "region:${d.ball}"]`).data('name') ?? '' : '' })
+        + `<p><a href="./graph.html?chat=${d.chat}">THIS CHAT IN THE GRAPH ▸</a></p>`;
+      wireThoughtCard(panel);
       return;
     }
     $('dg-node').innerHTML = `<h2>${esc(d.label)}</h2><p><span class="dg-tag" style="background:${d.colour}">${d.kind === 'thread' ? FATE[d.fate] ?? d.fate : d.kind.toUpperCase()}</span> ${d.ball ? esc(cy.$(`[id = "region:${d.ball}"]`).data('name') ?? '') : ''}</p>`
@@ -295,6 +316,7 @@ export function brainView(data, params, $) {
       + (d.kind === 'thread' ? `<p>the chat: <a href="./graph.html?chat=${d.chat}">${stampLabel(d.chat)}</a></p>` : '')
       + (d.concepts?.length ? `<p>concepts: ${esc(d.concepts.join(', '))}</p>` : '')
       + (d.kind === 'concept' ? `<p>${nb.filter(n => n.data('kind') === 'thread').length} threads</p>` : '');
+    if (d.kind === 'concept') listThreads(nb.filter(n => n.data('kind') === 'thread'), `THE THREADS OF ${d.label}`);
   });
   cy.fit(cy.nodes(), 30);
   window.devgraph = { cy, view: opts.split ? 'brain-split' : 'brain', get regions() { return Object.fromEntries(regions.map(r => [r.data('ball'), cy.nodes(`[kind = "thread"][ball = "${r.data('ball')}"]`).length])); } };

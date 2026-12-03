@@ -40,7 +40,7 @@ if (window.top === window && new URLSearchParams(location.search).get('ui') !== 
   const nav = document.createElement('nav');
   nav.className = 'pagenav';
   nav.setAttribute('aria-label', 'The Soma Machine: where this page is, and the others');
-  nav.innerHTML = `<a href="./index.html">◂ THE SOMA MACHINE</a><span>${found ? `${esc(found.g)} › <b>${esc(found.label)}</b>` : `<b>${esc(document.title.split('·')[0].trim())}</b>`}</span>
+  nav.innerHTML = `<a href="./index.html">◂ THE SOMA MACHINE</a><span>${found ? `${esc(found.g)} › <b>${esc(found.label.replace(/^› /, ''))}</b>` : `<b>${esc(document.title.split('·')[0].trim())}</b>`}</span>
     <button type="button" class="ui-own" data-menu="pages" aria-expanded="false">PAGES ▾</button>
     <button type="button" class="ui-own" data-menu="rooms" aria-expanded="false">ROOMS ▾</button>
     <div class="pagenav__menu pagenav__rooms"><div><h6>THE PLACES' ROOMS</h6>${ROOMS.map(([href, label, where]) =>

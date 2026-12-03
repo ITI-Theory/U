@@ -32,4 +32,8 @@ procedures:
   - { id: sweep, what: "press every button of every view (on a frozen build)", run: ["npm run check:buttons"], doc: docs/agent/HOWTO.md#sweep }
   - { id: bridge, what: "MOTHER's bridge (port 8765) and its SHELL profiles", run: ["apps/instrument/mother/run_bridge.ps1"], doc: docs/agent/HOWTO.md#bridge }
   - { id: nvim, what: "the Neovim plugin's checks; prose beside its Lean (:UscSide)", run: ["nvim --headless --clean -l apps/nvim/tests/side_check.lua"], doc: docs/agent/HOWTO.md#nvim }
-  - { id: facts, what: "the River Film as Lean facts, checked against the prose", run: ["lake build MovieFacts"], doc: docs/agent/HOWTO.md#lean }
+  - { id: facts, what: "the River Film as Lean facts, checked against the prose; every score against itself", run: ["lake build MovieFacts", "lake build ScoreChecks", "make -C sherlock moviefacts"], doc: docs/agent/HOWTO.md#lean }
+  - { id: geotime, what: "the geological time scale (ICS) in Lean, checked, for the TIME axis", run: ["make -C sherlock geotime"], doc: docs/agent/HOWTO.md#lean }
+  - { id: lexicon, what: "NextKB's words for the Any map's classes, in Lean (ASK SHERLOCK's words, LIVE)", run: ["make -C sherlock anymap"], doc: docs/agent/HOWTO.md#anymap }
+  - { id: thread-card, what: "a thread's card in the graph: what was said, where in the chat (the bridge reads Me)", run: ["npm run check:graph"], doc: docs/agent/HOWTO.md#bridge }
+  - { id: sitemap, what: "every page, role and room reachable, no dead end (the site map in Lean)", run: ["make -C sherlock sitemap"], doc: docs/agent/HOWTO.md#app }

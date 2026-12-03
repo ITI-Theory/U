@@ -519,6 +519,35 @@ def sherlock_words(phrases: list[str]) -> dict:
     return {"source": data.get("source", ""), "found": found}
 
 
+def chat_thread(chat: str, thread: str) -> dict:
+    """One thread of a chat, as its affidavit gives it (ISS-149: "drill down on the node ... and end up with chat .md
+    locations in a panel"): the prompts it names, with their number, time and line in the chat file, read from Me
+    (private: served to this machine only). A personal chat or thread is not shown."""
+    import sys
+    sherlock_dir = str(DEFAULT_SHELL_CWD / "sherlock")
+    if sherlock_dir not in sys.path:
+        sys.path.insert(0, sherlock_dir)
+    import chats as C
+    import yaml
+    if not re.fullmatch(r"\d{8}_\d+", chat or "") or not re.fullmatch(r"[\w.-]+", thread or ""):
+        return {"error": "a chat stamp (20261127_033130) and a thread id"}
+    affs = [a for a in C.all_affs() if a.stem.startswith(chat)]
+    if not affs:
+        return {"error": f"no affidavit for the chat {chat} (Me/chats/affidavits)"}
+    aff = yaml.safe_load(affs[0].read_text(encoding="utf-8")) or {}
+    t = next((x for x in aff.get("threads") or [] if x.get("id") == thread), None)
+    if not t:
+        return {"error": f"the chat {chat} has no thread {thread}"}
+    if "Personal" in (aff.get("concepts") or []) + (t.get("concepts") or []):
+        return {"error": "a personal thread: not shown"}
+    path = C.chat_for(affs[0])
+    want = set(t.get("prompts") or [])
+    prompts = [{"index": q["index"], "time": q["time"], "line": q["line"], "text": q["text"][:1200]}
+               for q in C.parse(path)["prompts"] if q["index"] in want] if path.exists() else []
+    return {"chat": path.name, "file": str(path.relative_to(C.ME.parent)).replace("\\", "/"), "topic": t.get("topic", ""),
+            "status": t.get("status", ""), "disposition": t.get("disposition", ""), "ref": t.get("ref", ""), "prompts": prompts}
+
+
 def shell_status(include_token: bool = False) -> dict:
     profiles = shell_profiles()
     return {
@@ -987,6 +1016,13 @@ class Handler(BaseHTTPRequestHandler):
             self._art(unquote(urlparse(self.path).path[len("/art/"):]))
             return
         route = urlparse(self.path).path
+        if route == "/chats/thread":
+            if not self._origin_ok():
+                self._json(403, {"error": "local origins only"})
+                return
+            q = parse_qs(urlparse(self.path).query)
+            self._json(200, chat_thread(q.get("chat", [""])[0], q.get("thread", [""])[0]))
+            return
         if route == "/sherlock/words":
             if not self._origin_ok():
                 self._json(403, {"error": "local origins only"})

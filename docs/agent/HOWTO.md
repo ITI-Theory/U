@@ -42,7 +42,8 @@ one table: docs/SHERLOCK.md, "Tools". Most used: `make -C sherlock check`, `make
 
 ## anymap: count what part of Any the Soma Machine shows
 
-`make -C sherlock anymap` (from Git Bash; about 8 minutes). To add a scene, an ingredient or an area, edit
+`make -C sherlock anymap` (from Git Bash; about 8 minutes, the lexicon's 4 more: `lake exe lexicon` writes the words,
+bld/sherlock/words.json and the app's words-shown.json). To add a scene, an ingredient or an area, edit
 `sherlock/AnyMap/` (Scenes, Ingredients, Areas). A Cyc name must be NextKB's: `python sherlock/lookup.py WORD`
 finds it, and the tool prints any name it does not know with the nearest it does. An area enters only with its Cyc
 roots, one open textbook (licence read on the local copy) and its chapters (ISS-155).
@@ -75,7 +76,8 @@ An exe in U's root package will not link here (its dependencies need a C compile
 The guide: docs/USM.md. Dev server: `npm run start` in the app folder (or `npx vite --host 127.0.0.1 --port 5299
 --strictPort` beside the author's). Tests are Playwright scripts, `npm run check:*`; launch Chromium with
 `--use-angle=d3d11` or WebGL views draw nothing. On a first visit the splash screen covers the page: click by
-`element.click()` in `page.evaluate`, not `page.click`.
+`element.click()` in `page.evaluate`, not `page.click`. A new page: load pagenav.js (the strip: the way back), add it to pages.js (THE MAP), then
+`make -C sherlock sitemap` proves it reachable and not a dead end.
 
 ## sweep: press every button of every view
 
@@ -87,7 +89,10 @@ The guide: docs/USM.md. Dev server: `npm run start` in the app folder (or `npx v
 ## bridge: run MOTHER's bridge, and its SHELL
 
 `apps/instrument/mother/run_bridge.ps1` (port 8765). Restart it after editing bridge.py. `/health` lists the SHELL
-profiles (`shell_profiles()` in bridge.py: Git Bash, Neovim, the side view, Python).
+profiles (`shell_profiles()` in bridge.py: Git Bash, Neovim, the side view, Python). Its read-only routes for the app:
+`/sherlock/words?w=...` (ASK SHERLOCK LIVE, the full lexicon), `/chats/thread?chat=STAMP&thread=ID` (a thread's prompts
+and their lines in the chat file, from Me: local origins only, a personal thread never), `/keys/layout` (the decks).
+Test a route with an `Origin: http://127.0.0.1:5299` header: without one it answers 403.
 
 ## nvim: check the Neovim plugin, and open prose beside its Lean
 
@@ -100,6 +105,14 @@ Lean facts, linked by the Lean's `-- source:` line and `-- prose: "words"` ancho
 `npm run spaceengine` (scripts/se-catalog.py) writes registry/worlds.yaml's made-up stars and planets as SpaceEngine
 catalogues in `bld/spaceengine/addons/`; the author copies that folder over SpaceEngine's `addons/` and restarts it
 (F3 and a name, T-2, D-7). What is exported and what is guessed: the script's opening comment. ISS-148.
+
+## data: bring outside data in (a chart, a lexicon, a score)
+
+A translator script (Python) turns the data into Lean terms in `bld/`; a Lean module checks them; a Lean exe (or
+`lake env lean --run`) writes the app's JSON from the checked data. Check the data against itself and pin what fails
+by name rather than fixing it quietly: the ICS chart had two slips (GeoTimeQueries `published_slips`), the River
+Film's copies a strict condition the prose does not have (ScoreChecks `conditions_hold_but_one`). Keep the licence
+on the generated file (CC BY 4.0 for NextKB and the ICS chart). A score that is an estimate stays marked unattested.
 
 ## files: write files safely on Windows
 

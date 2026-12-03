@@ -183,3 +183,12 @@ name = "GeoTimeQueries"
 [[lean_exe]]
 name = "geotime"
 root = "Tools.GeoTime"
+
+# The site map (ISS-150, ISS-155): the app's pages, roles and rooms and the ways between them (generated: `python
+# sitemap.py`), and what is reachable (SiteMapQueries)
+[[lean_lib]]
+name = "SiteMapData"
+srcDir = "../bld/sherlock/lean"
+
+[[lean_lib]]
+name = "SiteMapQueries"

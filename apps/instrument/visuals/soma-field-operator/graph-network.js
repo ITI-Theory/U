@@ -8,6 +8,7 @@
 // clusters together). A record of the work, not a claim of the theory.
 
 import cytoscape from 'cytoscape';
+import { thoughtCardHtml, wireThoughtCard, threadListHtml, injectThoughtCardStyles } from './thought-card.js';
 import fcose from 'cytoscape-fcose';
 
 cytoscape.use(fcose);
@@ -151,10 +152,24 @@ export function networkView(data, params, $) {
     a.download = chat ? `chat-${chat}.cyjs` : 'chats-network.cyjs';
     a.click();
   };
+  // the drill-down (ISS-149): a thread opens its card; a chat, a concept or an issue lists its threads
+  injectThoughtCardStyles();
+  $('dg-node').addEventListener('click', ev => {
+    const b = ev.target.closest('button[data-node]');
+    const n = b && cy.$id(b.dataset.node);
+    if (!n?.length) return;
+    cy.animate({ center: { eles: n } }, { duration: 300 });
+    n.emit('tap');
+  });
   cy.on('tap', 'node', e => {
     const d = e.target.data();
     const nb = e.target.neighborhood('node');
     const list = k => nb.filter(n => n.data('kind') === k).map(n => n.data('label'));
+    if (d.kind === 'thread') {
+      $('dg-node').innerHTML = thoughtCardHtml(d, { wentTo: [...list('issue'), ...list('artefact')] });
+      wireThoughtCard($('dg-node'));
+      return;
+    }
     $('dg-node').innerHTML = `<h2>${esc(d.label)}</h2><p><span class="dg-tag" style="background:${d.colour}">${d.kind === 'thread' ? FATE[d.fate] ?? d.fate : d.kind.toUpperCase()}</span> ${d.product ?? ''}</p>`
       + (d.title ? `<p>${esc(d.title)}</p>` : '')
       + (d.kind === 'chat' ? `<p>${list('thread').length} threads: ${esc(list('thread').join(', '))}</p><p><a href="./graph.html?chat=${d.chat}">THIS CHAT ALONE ▸</a></p>` : '')
@@ -162,6 +177,8 @@ export function networkView(data, params, $) {
       + (d.concepts?.length ? `<p>concepts: ${esc(d.concepts.join(', '))}</p>` : '')
       + (list('issue').length || list('artefact').length ? `<p>went to: ${esc([...list('issue'), ...list('artefact')].join(', '))}</p>` : '')
       + (d.kind === 'concept' || d.kind === 'issue' ? `<p>${list('thread').length} threads</p>` : '');
+    const threads = nb.filter(n => n.data('kind') === 'thread');
+    if (threads.length && d.kind !== 'thread') $('dg-node').insertAdjacentHTML('beforeend', threadListHtml(threads.map(n => n.data()), 'THE THREADS'));
   });
   cy.fit(cy.nodes(), 30);
   window.devgraph = { cy, view: chat ? 'chat' : 'network', get counts() { return { threads: cy.nodes('[kind = "thread"]').length, near: cy.nodes('[kind = "thread"][?far]').length, chats: cy.nodes('[kind = "chat"]').length, concepts: cy.nodes('[kind = "concept"]').length }; } };

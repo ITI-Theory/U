@@ -10929,10 +10929,18 @@ back and the panels over the split view (fixed, ISS-138). Each finding below, in
       asserts the clean stage, the device minimised while a tour plays.)
 - [ ] (THE USC SCREEN) "needs links etc": a claim to its paper, its chats, its issue; with the time slider and NEAR
       MISSES (ISS-081's form 2 decisions).
-- [ ] (GRAPH, THE THOUGHTS IN THE BRAIN) "i clicked on hardware, it highlighted, i need mouse drill down on the node ...
+- [x] (GRAPH, THE THOUGHTS IN THE BRAIN) "i clicked on hardware, it highlighted, i need mouse drill down on the node ...
       and end up with chat .md locations in a panel (not neovim) ... need more nav"; the same in the brain: one card for a
       thought (what was said, its chat, its concepts, its issue) and one for a claim, shared by GRAPH, the brain, the
-      board and the USC screen.
+      board and the USC screen. (3 Dec, Copilot) thought-card.js, ONE CARD FOR A THOUGHT, in the graph's three views
+      (the timeline, the network, the brain): a region, a part, a concept ("Hardware", in BODY AND SOUND), a chat or an
+      issue lists its threads, newest first; a click centres the thread and opens its card (what it was, its fate,
+      concepts, what it went to); WHAT WAS SAID ▸ brings the author's prompts of that thread, each with its place in
+      the chat file (`Me/chats/Inbox/<chat>.md:76`, a click copies it), read by the bridge (`/chats/thread`, from the
+      chat's affidavit and sherlock/chats.py's parser) from the private repository: on this machine only, a personal
+      thread never. bld/app-audit/graph-drill.png.
+- [ ] The same card in the brain's own place (the mind chamber's thoughts), the board and the USC screen; and the claim's
+      card beside it (a claim to its paper, its chats, its issue: the USC screen's box above).
 - [ ] (THE CHART TABLE) "if not uploaded, we have it local ... so we can also see other pdfs, such as the openstax
       relevant books": the shelf served from the local build through the bridge, and the floor's other reading
       (OpenStax, CC BY) on the card.
@@ -11066,8 +11074,15 @@ Decided (the author's form, 1 Dec 20:4x):
       gold (#e2c27e) on the switch that is on, the titles and the sliders only; the buttons polished silver; the panel
       frames violet. Accent per section now off by default (an older saved choice is not kept; the switch still turns it
       on). theme.js; sheets bld/looks/GOLD-app.png, GOLD-vessel.png, GOLD-terrain.png.
-- [ ] A REACHABILITY CHECK (Sherlock, from the Engine Room's loss): every page (*.html), every screen role (screens.js
+- [x] A REACHABILITY CHECK (Sherlock, from the Engine Room's loss): every page (*.html), every screen role (screens.js
       ROLES) and every room on THE MAP (pages.js), and every closed box naming a page or a role reachable from it.
+      (3 Dec, Copilot) `make -C sherlock sitemap`: sherlock/sitemap.py reads the ways the app draws (a page's own
+      modules naming another page; the main app's PLACES ▾ and ROOMS ▾; the strip on every page that loads it; the
+      ROLE button's cycle, level › cockpit › engine › maintenance › USC › level) into Lean (46 pages, roles and rooms,
+      1,865 ways), and sherlock/SiteMapQueries.lean proves: all reached from index.html; from every one a way back (no
+      dead end); every page a closed issue names still exists. Found at once: the overview, the tiles and the wormhole
+      were dead ends (no strip, nothing leading back): each given the strip (at the tiles' foot, clear of its bar);
+      a room's crumb no longer doubles its ›. The first step of ISS-155's proved site map.
 - [ ] THE STAR GATE and SCREEN FILTERS (the author, 2 Dec 02:3x: "just refound the fractal ... nice to get more of
       these in, esp for flying ... think space odyssey colour race at the end ... see chats re adding screen filters"):
       a slit-scan flight (flight3d.js has the neon cave and the Mandelbulb; cathedral3d.js a stargate), and the filters
