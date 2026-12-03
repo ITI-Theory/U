@@ -5,7 +5,8 @@
 // neon outline, Kandinsky's flat colour fields, the kaleidoscope), plus trails (the feedback of a video loop).
 //   const fx = createFx(renderer, () => scene, () => camera); fx.set('neon'); ... fx.render(t)
 // Every mode keeps the scene's shapes: a filter changes how it looks, never what it shows. The nightclub's (ISS-153):
-// bloom, the colours split at the edges, and the strobe; each pulses with THE BEAT (beat.js) when one is on.
+// bloom, the colours split at the edges, the strobe and the lasers; each pulses with THE BEAT (beat.js) when one is on.
+// Grain and a vignette sit lightly on every filter; FILM has them in full.
 
 import * as THREE from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
@@ -27,6 +28,8 @@ export const FX_MODES = [
   ['bloom', 'BLOOM', 'the bright parts glow and spill over, wider on the beat'],
   ['chroma', 'COLOUR SPLIT', 'red and blue pulled apart towards the edges, as a cheap lens does; further on the beat'],
   ['strobe', 'STROBE', 'a white flash on the beat: at most three a second, never full white; not for anyone sensitive to flashing light'],
+  ['film', 'FILM', 'a print through a projector: heavy grain, a deep vignette, the frame weaving in the gate, the lamp flickering, a scratch now and then'],
+  ['lasers', 'LASERS', 'the room dark, beams fanning up from the floor through the haze, sweeping; brighter on the beat'],
 ];
 /** The modes that flash, asked for once before they are shown (photosensitivity). */
 export const FLASHING = ['strobe'];
@@ -97,6 +100,28 @@ export const SHADER = {
         o = vec3(texture2D(tDiffuse, uv + d).r, c.g, texture2D(tDiffuse, uv - d).b);
       } else if (uMode == 10) {    // strobe: the flash is capped in beat.js
         o = mix(c * 0.85, vec3(1.0), uFlash);
+      } else if (uMode == 11) {    // film: 24 frames a second of weave, flicker and grain; a scratch on one frame in eight
+        float fr = floor(uTime * 24.0);
+        vec2 u2 = uv + vec2(hash(vec2(fr, 1.0)) - 0.5, hash(vec2(fr, 2.0)) - 0.5) * vec2(0.0016, 0.0024);
+        o = texture2D(tDiffuse, u2).rgb;
+        o = mix(o, luma(o) * vec3(1.06, 1.0, 0.86), 0.3) * (0.93 + 0.07 * hash(vec2(fr, 3.0)));
+        o += (hash(uv * uRes + fract(fr * 0.618034) * 91.0) - 0.5) * (0.03 + 0.2 * luma(o));   // grain shows in the mid-tones
+        float sx = hash(vec2(fr, 4.0));
+        if (hash(vec2(fr, 5.0)) > 0.875) o = mix(o, vec3(0.85), (1.0 - smoothstep(0.0, 1.2 / uRes.x, abs(uv.x - sx))) * 0.6);
+        vec2 v = uv - 0.5; o *= smoothstep(0.82, 0.28, length(v * vec2(uRes.x / uRes.y, 1.0)) * 0.8);
+      } else if (uMode == 12) {    // lasers: nine beams from the floor's middle, fanning and sweeping, through haze
+        vec2 p = (uv - vec2(0.5, -0.04)) * vec2(uRes.x / uRes.y, 1.0);
+        vec3 beams = vec3(0.0);
+        for (int i = 0; i < 9; i++) {
+          float fi = float(i), a = 1.5708 + (fi / 8.0 - 0.5) * 1.9 + 0.35 * sin(uTime * 0.6 + fi * 0.9);
+          vec2 d = vec2(cos(a), sin(a));
+          float along = dot(p, d), off = abs(p.x * d.y - p.y * d.x);
+          float w = 0.0025 + along * 0.004;
+          float b = along > 0.0 ? exp(-off * off / (w * w)) * (1.0 - smoothstep(0.4, 1.3, along)) : 0.0;
+          beams += neonPal(fi * 0.11 + uTime * 0.04) * b;
+        }
+        float haze = 0.75 + 0.25 * hash(floor(uv * uRes / 6.0) + floor(uTime * 8.0));
+        o = c * 0.5 + beams * haze * (0.7 + 1.3 * uBeat);
       }
       if (uMode != 0) {            // the grain and the vignette, light, on every filter
         o += (hash(uv * uRes + fract(uTime)) - 0.5) * 0.04;

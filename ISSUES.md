@@ -11211,6 +11211,13 @@ feedback); MOTHER's CRT, green and amber phosphors (20261008_190711); the telesc
       music (the score's MIDI, the microphone's beat), lasers, and every FX from the chats as switches: CRT scanlines and
       phosphor, VHS tracking and video feedback, strobe (with a photosensitivity warning and a cap), film grain, vignette,
       bloom, chromatic aberration; the same filters for every view as one RICE switch.
+      (3 Dec, Copilot) Two more filters, so every FX the box names is now a switch: FILM (grain in the mid-tones, a
+      deep vignette, the frame weaving in the gate and the lamp flickering at 24 frames a second, under 7% so not a
+      flash; a scratch on one frame in eight) and LASERS (the room dimmed, nine beams fanning up from the floor through
+      haze, sweeping, brighter on THE BEAT). Both in the simulator's FX and in the overlay on every page (bld/app-audit/fx-film-sim.png,
+      fx-lasers-sim.png, fx-lasers-sky.png). Left open for one thing: the score's MIDI as
+      a beat source (Web MIDI is read today only by the console's Twisters, console.js); the clock and the microphone
+      drive THE BEAT meanwhile.
 - [x] (3 Dec, Copilot) THE OBSERVATORY's doors (THEMED): the dome over Glarus, the deep sky, T-0's system, the worlds.
 - [x] THE OBSERVATORY: the dome over Glarus (sky.html), the deep sky (deep.html) and the worlds through the telescope's
       eyepiece (its field of view, magnification and the seeing), the made-up bodies labelled as made up. (3 Dec,
