@@ -2333,7 +2333,7 @@ function makeUreter() {
 // ---------------------------------------------------------------- stop: the score (The Tensor)
 
 // The Tensor's containers (SETTING on the SCORE stop; hash kc)
-export const SETTING_IDS = ['mind', 'river', 'body', 'session', 'cave'];
+export const SETTING_IDS = ['mind', 'river', 'body', 'session', 'cave', 'stargate'];
 
 const MODE_COLORS = { S: '#3fd0c9', F: '#ff4d5e', C: '#ffd166', A: '#a78bfa', G: '#8ecbff', L: '#e8eefc', PV: '#ff7aa8' };
 
@@ -2520,12 +2520,14 @@ function makeScore() {
           gl.render({ sector: 'river', phi: 0.15 + 0.6 * m.F, time: t, stereo: side ? 'off' : env.stereo, river, twin: side });
         }
         else if (env.kc === 'body') gl.render({ world: 'organismal', phi: m.F, resource: m.S > 0.5, dim: 11, time: t, stereo: env.stereo, score: m, bpm: bpmS });
-        else if (env.kc === 'cave') gl.render({ sector: 'cave', phi: 0.2 + 0.6 * m.F, time: t, stereo: env.stereo, score: m, texture: env.kt, beat: beatLevel() });   // the veins light on the kick (THE BEAT)
+        // the stargate (ISS-150): awe is its speed and its whitening, as in 2001's last act
+      else if (env.kc === 'stargate') gl.render({ sector: 'stargate', phi: Math.min(1, 0.15 + 0.85 * m.A), time: t, stereo: env.stereo, beat: beatLevel() });
+      else if (env.kc === 'cave') gl.render({ sector: 'cave', phi: 0.2 + 0.6 * m.F, time: t, stereo: env.stereo, score: m, texture: env.kt, beat: beatLevel() });   // the veins light on the kick (THE BEAT)
         else if (env.kc === 'session') gl.render({ a: pair.a, b: pair.b, r: pairR, coupling: DYAD.coupling(m.S > 0.5), dim: 11, time: t, stereo: env.stereo });
         else gl.render({ sector: 'mind', phi: m.F, time: t, stereo: env.stereo, score: m, texture: env.kt });
       }
       if (!env.labels) return;
-      const SETTINGS = { mind: 'THE MIND · the Mandelbulb', river: 'THE RIVER · upriver by boat', body: 'THE BODY · the submarine in the bloodstream', session: 'THE SESSION · client and therapist', cave: 'THE NEON CAVE · inside the fractal' };
+      const SETTINGS = { mind: 'THE MIND · the Mandelbulb', river: 'THE RIVER · upriver by boat', body: 'THE BODY · the submarine in the bloodstream', session: 'THE SESSION · client and therapist', cave: 'THE NEON CAVE · inside the fractal', stargate: 'THE STARGATE · the colour race at the end of 2001' };
       if (env.tw && twinModes && env.kc === 'river') {
         // the twin view: one film, two viewers
         const xr = (env.w / 4) / u;
@@ -2538,7 +2540,7 @@ function makeScore() {
         const pr = viewerPreset(env.pv);
         label(ctx, u, `B · ${(pr?.title ?? 'neutral').toUpperCase()} · your version of ${filmName(film, env.kx)} (A/B to flip back)`, 0, -0.64, COLORS.gold, 'center', 0.028);
       } else if (env.kx >= 1) label(ctx, u, `SETTING: ${SETTINGS[env.kc] ?? SETTINGS.mind} · the same score`, 0, -0.64, COLORS.ink, 'center', 0.028);
-      if (env.kc === 'cave' && env.kx >= 1) {
+      if ((env.kc === 'cave' || env.kc === 'stargate') && env.kx >= 1) {
         const bt = beatInfo();
         label(ctx, u, bt.mode === 'off' ? 'the neon moves with the music: SETTINGS › RICE › BEAT (a clock, or the microphone)'
           : `♪ THE BEAT · ${bt.mode === 'mic' ? `THE ROOM · ${bt.status}` : 'CLOCK'} · ${bt.bpm} BPM`, 0, -0.6, COLORS.violet, 'center', 0.022);
@@ -4162,6 +4164,7 @@ export function createExplorer(hooks = {}) {
     'score-body': () => createTunnel3D({ vessel: true }),
     'score-session': () => createDyad3D(),
     'score-cave': () => createFlight3D(),
+    'score-stargate': () => createFlight3D(),
     // the brain's own cave: the ventricles as a cathedral (ISS-077)
     'brain-cave': () => createCathedral3D(),
     'brain-glass': () => createBrain3D(),

@@ -35,6 +35,7 @@ const WORLDS = {
   network: { fog: '#0a0a14', name: 'THE NETWORK', motes: '#ffe6a0' },
   mind: { fog: '#05030c', name: 'THE MANDELBULB · THE MIND', motes: '#ffb6e8' },
   cave: { fog: '#07020f', name: 'THE NEON CAVE · INSIDE THE FRACTAL', motes: '#ff7ad9' },
+  stargate: { fog: '#000000', name: 'THE STARGATE · BEYOND THE INFINITE', motes: '#ffffff' },
   river: { fog: '#1b1f16', name: 'THE RIVER · UPRIVER', motes: '#ffe9a8' },
 };
 WORLDS.systemic = WORLDS.network;
@@ -715,6 +716,81 @@ void main() {
   gl_FragColor = vec4(mix(col, vec3(1.0, 0.86, 0.96), uFade), 1.0);
 }`;
 
+// ---------------------------------------------------------------- the stargate, slit-scan
+
+// THE STARGATE (ISS-150; the author, 2 Dec: "think space odyssey colour race at the end"): Trumbull's slit-scan
+// corridor from 2001, the floor and the ceiling two planes of light streaming past in lanes, in the app's colours,
+// towards a white vanishing point; awe is the speed and the whitening (as Φ reaches 1 the colours burn out to
+// white), THE BEAT a flash along the lanes. Drawn, not raymarched: each pixel's ray meets one plane once.
+const STARGATE_FRAG = `
+precision highp float;
+uniform vec4 uView;
+uniform mat4 uCamWorld;
+uniform mat4 uProjInv;
+uniform float uTime, uPhi, uBeat, uSurge;
+float hash(float n) { return fract(sin(n * 127.1) * 43758.5453); }
+vec3 lane(float h) {
+  vec3 c0 = vec3(0.37, 0.91, 1.0), c1 = vec3(1.0, 0.24, 0.81), c2 = vec3(0.7, 0.42, 1.0), c3 = vec3(1.0, 0.82, 0.4), c4 = vec3(0.35, 1.0, 0.55);
+  float k = floor(h * 5.0);
+  return k < 1.0 ? c0 : k < 2.0 ? c1 : k < 3.0 ? c2 : k < 4.0 ? c3 : c4;
+}
+void main() {
+  vec2 ndc = ((gl_FragCoord.xy - uView.xy) / uView.zw) * 2.0 - 1.0;
+  vec4 target = uProjInv * vec4(ndc, 1.0, 1.0);
+  vec3 dir = normalize((uCamWorld * vec4(normalize(target.xyz / target.w), 0.0)).xyz);
+  vec3 ro = (uCamWorld * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+  vec3 col = vec3(0.0);
+  float side = sign(dir.y);
+  if (abs(dir.y) > 1e-4) {
+    float t = (side * 1.0 - ro.y) / dir.y;
+    vec3 p = ro + dir * t;
+    float lanes = p.x * 4.0;
+    float id = floor(lanes) + (side > 0.0 ? 97.0 : 0.0), fx = fract(lanes), h = hash(id);
+    float flow = p.z * (0.22 + 0.3 * h) + uTime * (1.5 + 5.0 * uPhi + 4.0 * uSurge) * (0.6 + 0.8 * h);
+    float streak = pow(fract(flow), 4.0);   // a comet: a bright head, a fading tail
+    float edge = smoothstep(0.0, 0.22, fx) * smoothstep(1.0, 0.78, fx);
+    float pulse = 1.0 + 2.5 * uBeat * step(0.5, hash(id + floor(uTime * 2.0)));
+    col = lane(fract(h + 0.07 * uTime)) * edge * (0.06 + 1.6 * streak) * pulse;
+    col *= exp(-t * 0.018) * (0.4 + 0.6 * smoothstep(0.0, 0.35, abs(dir.y)) + 0.0);
+    col *= smoothstep(0.0, 0.03, abs(dir.y));
+  }
+  // the vanishing point: a white glow ahead, brighter with awe
+  float ahead = max(0.0, dot(dir, vec3(0.0, 0.0, -1.0)));
+  col += vec3(1.0, 0.95, 0.9) * pow(ahead, 120.0) * (0.6 + 2.0 * uPhi);
+  col = mix(col, vec3(dot(col, vec3(0.33)) * 1.6 + 0.1 * uPhi), pow(uPhi, 5.0) * 0.6);   // white only near awe's peak
+  col = col / (1.0 + col) * 1.25;
+  gl_FragColor = vec4(pow(clamp(col, 0.0, 1.0), vec3(0.9)), 1.0);
+}`;
+
+function createStargate() {
+  const material = new THREE.ShaderMaterial({
+    vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: STARGATE_FRAG,
+    uniforms: { uView: { value: new THREE.Vector4() }, uCamWorld: { value: new THREE.Matrix4() }, uProjInv: { value: new THREE.Matrix4() },
+      uTime: { value: 0 }, uPhi: { value: 0 }, uBeat: { value: 0 }, uSurge: { value: 0 } },
+    depthTest: false, depthWrite: false,
+  });
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+  quad.frustumCulled = false;
+  const scene = new THREE.Scene();
+  scene.add(quad);
+  const ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  return {
+    render(renderer, eye, view, state) {
+      const u = material.uniforms;
+      u.uView.value.copy(view);
+      eye.updateMatrixWorld();
+      u.uCamWorld.value.copy(eye.matrixWorld);
+      u.uProjInv.value.copy(eye.projectionMatrixInverse);
+      u.uTime.value = state.time;
+      u.uPhi.value = state.phi;
+      u.uBeat.value = state.beat ?? 0;
+      u.uSurge.value = state.surge ?? 0;
+      renderer.render(scene, ortho);
+    },
+  };
+}
+
 function createCave() {
   const material = new THREE.ShaderMaterial({
     vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }',
@@ -830,6 +906,7 @@ export function createFlight3D() {
   let sector = '';
   let bulb = null;
   let cave = null;
+  let gate = null;
   let caveZ = 0;
   let orbit = 0;
   let travelled = 0;
@@ -876,7 +953,7 @@ export function createFlight3D() {
     sector = next;
     for (const t of tiles) scene.remove(t);
     const world = WORLDS[sector] ?? WORLDS.organismal;
-    if (sector === 'mind' || sector === 'cave') {
+    if (sector === 'mind' || sector === 'cave' || sector === 'stargate') {
       tiles = [];
       return;
     }
@@ -940,6 +1017,18 @@ export function createFlight3D() {
         }
       };
       pathway.visible = false;
+      if (state.sector === 'stargate') {
+        gate ??= createStargate();
+        // straight down the corridor, rolling slowly; the planes are endless, so the camera stays put and time moves
+        camera.position.set(0, 0, 0);
+        const roll = 0.12 * Math.sin(state.time * 0.11);
+        camera.up.set(Math.sin(roll), Math.cos(roll), 0);
+        camera.lookAt(0, 0, -1);
+        camera.near = 0.05;
+        this.depth = 0;
+        drawRay(gate, { phi: state.phi, time: state.time, surge, beat: state.beat ?? 0 });
+        return;
+      }
       if (state.sector === 'cave') {
         // the flight down the carved tunnel: forward is -z; the path repeats every CAVE_PERIOD
         // (the cave's lattice does too), so the camera's z stays small and the shader precise

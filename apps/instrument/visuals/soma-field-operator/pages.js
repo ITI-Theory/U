@@ -59,7 +59,8 @@ export const THEMED = [
   { id: 'nightclub', name: 'THE NIGHTCLUB', note: 'the music made visible', doors: [
     ['index.html#voyage=score&kc=cave&dim=11', 'THE NEON CAVE'],
     ['index.html#voyage=score&kc=mind&dim=11', 'THE MANDELBULB'],
-    ['index.html#voyage=brain&cave=1', 'THE STARGATE (the cathedral)'],
+    ['index.html#voyage=score&kc=stargate&dim=11', 'THE STARGATE'],
+    ['index.html#voyage=brain&cave=1', 'THE CATHEDRAL\'S STARGATE'],
     ['cymatics.html', 'CYMATICS'],
     ['wormhole.html', 'THE WORMHOLE']] },
   { id: 'observatory', name: 'THE OBSERVATORY', note: 'the sky over Glarus, and beyond', doors: [

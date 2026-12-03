@@ -11086,10 +11086,14 @@ Decided (the author's form, 1 Dec 20:4x):
       dead end); every page a closed issue names still exists. Found at once: the overview, the tiles and the wormhole
       were dead ends (no strip, nothing leading back): each given the strip (at the tiles' foot, clear of its bar);
       a room's crumb no longer doubles its ›. The first step of ISS-155's proved site map.
-- [ ] THE STAR GATE and SCREEN FILTERS (the author, 2 Dec 02:3x: "just refound the fractal ... nice to get more of
+- [x] THE STAR GATE and SCREEN FILTERS (the author, 2 Dec 02:3x: "just refound the fractal ... nice to get more of
       these in, esp for flying ... think space odyssey colour race at the end ... see chats re adding screen filters"):
       a slit-scan flight (flight3d.js has the neon cave and the Mandelbulb; cathedral3d.js a stargate), and the filters
-      (CRT scanlines, VHS, grain, vignette) as one RICE switch.
+      (CRT scanlines, VHS, grain, vignette) as one RICE switch. (3 Dec, Copilot) The filters: ISS-155 (fx.js, FILTER in
+      SETTINGS › RICE, every view). THE STARGATE (flight3d.js `createStargate`): Trumbull's slit-scan corridor, floor and
+      ceiling two planes of light streaming in lanes of the app's colours, comet streaks racing to a white vanishing
+      point; the score's sixth SETTING (`kc=stargate`), awe its speed and (near awe's peak) its whitening, THE BEAT a
+      flash along the lanes; a door in ROOMS ▾ › THE NIGHTCLUB. bld/app-audit/stargate.png.
 - [x] THE MURMURATION (the author, 2 Dec 03:1x: "animal swarm fly looks like stars"): 2400 dots read as stars; birds
       as oriented chevrons with the flock's shading. (3 Dec, Copilot) flight3d.js: 2,400 chevrons (one instanced mesh),
       each nosed along its flight and banked; a wave of shade rolls through the flock as birds turn edge-on, as a real
