@@ -11297,6 +11297,15 @@ own checks. Leads, not verdicts: bld/app-audit/buttons.md.
       should be in settings, default 11". Inside the app the address carries the lens and the dimension, so a place
       keeps the one it was reached in; a fresh start or a bare link takes SETTINGS › RICE › START AT (4D, 8D, 11D; 11D by
       default, 4D the lens off), over users.yaml's start (main.js applyHashState and openDefaultView).
+- [x] (the author, 3 Dec 17:00, first look after the sprint: "I'm on the course now, black screen") Two faults. (1) Each
+      place draws on its own WebGL canvas, made on the first visit and kept: after about twenty places the browser
+      drops the oldest contexts ("Too many active WebGL contexts"), and a place visited early shows black when
+      returned to (reproduced: the course, after a walk round 22 places). explorer.js now keeps at most 8 places live,
+      releases the least recently drawn properly (WEBGL_lose_context, the canvas removed) and makes it again on its
+      next visit; a place whose context is lost anyway is made again, not left black. After the same walk: 8 canvases,
+      the course drawn, no warning. (2) PLACES ▾ › THE COURSE from HUMAN arrived in the MIND CHAMBER: the dive into
+      the thought dropped the room asked for; navTo now keeps it and takes it on arrival. check:explorer and
+      check:televator pass.
 
 ## ISS-155: The Any map: what part of Any the machine shows, counted in Lean against OpenCyc — OPEN
 

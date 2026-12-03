@@ -4191,16 +4191,37 @@ export function createExplorer(hooks = {}) {
     // INTO A THOUGHT: a clicked bubble's own fractal world (the Mandelbulb dive, tinted)
     'thought-dive': () => createFlight3D(),
   };
+  // Each place draws on its own WebGL canvas, made on the first visit. A browser keeps about sixteen contexts and then
+  // drops the oldest, which shows black (the author, 3 Dec: "I'm on the course now, black screen", after a walk round
+  // twenty places). So at most GL_LIVE places stay live: the least recently drawn is released properly and made again
+  // on its next visit; and a place whose context is lost anyway (the GPU, another tab) is made again, not left black.
   const gls = {};
+  const GL_LIVE = 8;
+  const glUsed = {};
+  function releaseGl(stop) {
+    const g = gls[stop];
+    delete gls[stop];
+    if (!g) return;
+    try { (g.canvas.getContext('webgl2') ?? g.canvas.getContext('webgl'))?.getExtension('WEBGL_lose_context')?.loseContext(); } catch { /* already gone */ }
+    g.canvas.remove();
+  }
   function stageGl(stop) {
     if (!GL_MAKERS[stop]) return null;
+    const now = performance.now();
     if (!(stop in gls)) {
-      gls[stop] = GL_MAKERS[stop]();
-      if (gls[stop]) {
-        root.prepend(gls[stop].canvas);
-        gls[stop].resize(w, h, dpr);
+      const g = GL_MAKERS[stop]();
+      gls[stop] = g;
+      if (g) {
+        root.prepend(g.canvas);
+        g.resize(w, h, dpr);
+        g.canvas.addEventListener('webglcontextlost', () => { if (gls[stop] === g) { delete gls[stop]; g.canvas.remove(); } });
+        // the oldest beyond GL_LIVE, never one drawn in the last two seconds (a transition, the chamber under a focus)
+        const live = Object.keys(gls).filter(k => gls[k] && k !== stop && gls[k] !== focusGl && now - (glUsed[k] ?? 0) > 2000)
+          .sort((x, y) => (glUsed[x] ?? 0) - (glUsed[y] ?? 0));
+        while (live.length && Object.values(gls).filter(Boolean).length > GL_LIVE) releaseGl(live.shift());
       }
     }
+    glUsed[stop] = now;
     return gls[stop];
   }
   function showGl(active) {
@@ -4278,10 +4299,12 @@ export function createExplorer(hooks = {}) {
   }
   // go to a place by the breadcrumb or the map: a stop, then the place in it ('' its own view)
   // { flat }: from the 2D menu the reader's 2D stays (the author, 2 Dec: "heart goes to heart, but changes to 3D")
+  let pendingPlace = null;
   function navTo(stop, place, { flat = false } = {}) {
     if (!STOPS.includes(stop)) return;
     if (stop !== st.stop) go(stop);
-    if (st.stop !== stop) return;   // diving from the human: it arrives in its atrium
+    // diving from the human: the room asked for (THE COURSE from PLACES ▾) is taken on arrival, not the atrium
+    if (st.stop !== stop) { if (st.diving && place) pendingPlace = { stop, place, flat }; return; }
     endFocus(false);
     st.hall = place === 'hall' && Boolean(ATRIUMS[stop]);
     st.choices = place === 'choices' && stop === 'thought';
@@ -4813,6 +4836,9 @@ export function createExplorer(hooks = {}) {
         seeThrough(false);
         syncUi();
         if (notify) hooks.onChange?.();
+        const want = pendingPlace;
+        pendingPlace = null;
+        if (want?.stop === stop) navTo(want.stop, want.place, { flat: want.flat });
       });
       return;
     }
