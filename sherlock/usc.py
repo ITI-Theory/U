@@ -758,6 +758,20 @@ def app_state() -> int:
     # The claims themselves, for the USC screen (ISS-132, `?screen=usc`): each with its computed state, the label its
     # document gives it and the verdict, what it rests on, and its words (the model's own text, already public).
     rows = {r["claim"]: r for l in model["ledgers"] for r in l["rows"]}
+    # the issues that name a claim by its id (ISS-149: "a claim to its paper, its chats, its issue")
+    sections = re.split(r"(?m)^## (ISS-\d+):", (U / "ISSUES.md").read_text(encoding="utf-8"))
+    sections = list(zip(sections[1::2], sections[2::2]))
+    ids = {c["id"] for c in model["claims"]}
+    naming: dict[str, list[str]] = {}
+    for iid, text in sections:   # one pass: every token shaped like a claim id (Doc.name), kept if it is one
+        found = set()
+        for tok in set(re.findall(r"(?<![\w.-])([A-Za-z]\w*(?:\.[\w-]+)+)", text)):
+            parts = tok.split(".")
+            found |= {".".join(parts[:k]) for k in range(2, len(parts) + 1)} & ids
+        found |= set(re.findall(r"(?<![\w.-])([A-Z][\w-]+)(?![\w-])", text)) & ids   # the ids with no dot (COID-ENG-2)
+        for tok in found:
+            naming.setdefault(tok, []).append(iid)
+    named_by = lambda cid: naming.get(cid, [])
     claims = []
     for c in model["claims"]:
         r = rows.get(c["name"], {})
@@ -765,7 +779,7 @@ def app_state() -> int:
                        "verdict": r.get("verdict", ""), "rests_on": c.get("rests_on", []),
                        "module": (c.get("at") or {}).get("module", ""),
                        "at": f"{(c.get('at') or {}).get('file', '')}:{(c.get('at') or {}).get('line', '')}" if (c.get("at") or {}).get("file") else "",
-                       "text": " ".join(str(c.get("text", "")).split())[:400]})
+                       "text": " ".join(str(c.get("text", "")).split())[:400], "issues": named_by(c["id"])})
     (APP_MODEL / "claims.json").write_text(json.dumps({"generated": data["generated"], "claims": claims}, ensure_ascii=False,
                                                       separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     c = data["claims"]

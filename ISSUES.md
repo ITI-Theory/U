@@ -10930,8 +10930,12 @@ back and the panels over the split view (fixed, ISS-138). Each finding below, in
       FLOOR 8)". And the palace's UP and DOWN never rewrote the address, so pf (WHEREAMI, the elevator's map) stayed at the
       floor you came in on; now they do, as the lift already did. check:televator step 8. The same check's tour step now
       asserts the clean stage, the device minimised while a tour plays.)
-- [ ] (THE USC SCREEN) "needs links etc": a claim to its paper, its chats, its issue; with the time slider and NEAR
-      MISSES (ISS-081's form 2 decisions).
+- [x] (THE USC SCREEN) "needs links etc": a claim to its paper, its chats, its issue; with the time slider and NEAR
+      MISSES (ISS-081's form 2 decisions). (3 Dec, Copilot) A claim's panel now ends with IN THE LIBRARY (its document,
+      from its id: P11 a paper, Philosophy a book; opens at its card in the library), THE ISSUES (those naming it by id:
+      claims.json `issues`, 26 claims, from `usc.py app` in one pass over ISSUES.md; each opens the board, searched)
+      and THE CHATS ABOUT ITS DOCUMENT (the development graph's threads that went to its paper; each opens the one
+      thought card, WHAT WAS SAID included). bld/app-audit/usc-links.png. The time slider and NEAR MISSES: not yet.
 - [x] (GRAPH, THE THOUGHTS IN THE BRAIN) "i clicked on hardware, it highlighted, i need mouse drill down on the node ...
       and end up with chat .md locations in a panel (not neovim) ... need more nav"; the same in the brain: one card for a
       thought (what was said, its chat, its concepts, its issue) and one for a claim, shared by GRAPH, the brain, the
@@ -10942,8 +10946,8 @@ back and the panels over the split view (fixed, ISS-138). Each finding below, in
       the chat file (`Me/chats/Inbox/<chat>.md:76`, a click copies it), read by the bridge (`/chats/thread`, from the
       chat's affidavit and sherlock/chats.py's parser) from the private repository: on this machine only, a personal
       thread never. bld/app-audit/graph-drill.png.
-- [ ] The same card in the brain's own place (the mind chamber's thoughts), the board and the USC screen; and the claim's
-      card beside it (a claim to its paper, its chats, its issue: the USC screen's box above).
+- [ ] The same card in the brain's own place (the mind chamber's thoughts) and the board (the USC screen has it, 3 Dec);
+      and the claim's card beside it (a claim to its paper, its chats, its issue: the USC screen's box above, done).
 - [ ] (THE CHART TABLE) "if not uploaded, we have it local ... so we can also see other pdfs, such as the openstax
       relevant books": the shelf served from the local build through the bridge, and the floor's other reading
       (OpenStax, CC BY) on the card.

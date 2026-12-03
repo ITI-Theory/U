@@ -5,6 +5,27 @@
 // usc.json (sherlock/usc.py app); nothing is computed here.
 
 import { USC_STATES, renderUsc } from './screens.js';
+import { thoughtCardHtml, wireThoughtCard, threadListHtml, injectThoughtCardStyles } from './thought-card.js';
+
+// THE LINKS (ISS-149: "needs links etc: a claim to its paper, its chats, its issue"): a claim's document in the library
+// (its id's first part: P11 a paper, Philosophy a book), the issues that name it (claims.json `issues`, usc.py app), and
+// the chats about its document (the development graph's threads that went to it), each opening the one thought card.
+let linkData = null;
+const loadLinks = base => (linkData ??= Promise.all(['library.json', 'development.json'].map(f =>
+  fetch(`${base}./model/${f}`).then(r => (r.ok ? r.json() : null)).catch(() => null))));
+const kebab = s => s.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
+function documentOf(c, lib) {
+  const p = String(c.id).split('.')[0];
+  const items = lib?.items ?? [];
+  return items.find(i => i.id === p) ?? items.find(i => i.id === `book-${kebab(p)}`)
+    ?? items.find(i => i.kind !== 'book' && new RegExp(`\\b${p}\\b`, 'i').test(i.title)) ?? null;
+}
+function threadsAbout(paperId, dev) {
+  if (!dev || !paperId) return [];
+  const docs = new Set(dev.nodes.filter(n => (n.kind === 'document' || n.kind === 'artefact') && n.label === paperId).map(n => n.id));
+  const from = new Set(dev.edges.filter(e => docs.has(e.to)).map(e => e.from));
+  return dev.nodes.filter(n => n.kind === 'idea' && from.has(n.id));
+}
 
 /** A state's row in USC_STATES: "kernel-verified in [X]" is kernel-verified, "derived under assumptions: ..." derived. */
 export function stateKey(state) {
@@ -60,7 +81,8 @@ export function createUscScreen({ base = '' } = {}) {
       <h2></h2><p class="usc-screen__dstate"></p><p class="usc-screen__dtext"></p>
       <h3>RESTS ON</h3>${c.rests_on?.length ? `<ul>${c.rests_on.map(n => `<li>${link(n)}</li>`).join('')}</ul>` : '<p><small>nothing in the model: its own proof (or an open statement)</small></p>'}
       <h3>WHAT RESTS ON IT</h3>${above.length ? `<ul>${above.map(x => `<li>${link(x.name)}</li>`).join('')}</ul>` : '<p><small>nothing yet</small></p>'}
-      <h3>WHERE</h3><p><code class="usc-screen__at"></code><br /><small class="usc-screen__name"></small></p>`;
+      <h3>WHERE</h3><p><code class="usc-screen__at"></code><br /><small class="usc-screen__name"></small></p>
+      <div class="usc-screen__links"></div>`;
     detail.querySelector('h2').textContent = c.id;
     detail.querySelector('.usc-screen__dstate').textContent = `${c.state}${c.labels.length ? ` · its document says ${c.labels.join(', ')}${c.verdict ? ` (${c.verdict})` : ''}` : ''}`;
     detail.querySelector('.usc-screen__dtext').textContent = c.text;
@@ -68,9 +90,32 @@ export function createUscScreen({ base = '' } = {}) {
     detail.querySelector('.usc-screen__name').textContent = `${c.name} · ${c.module}`;
     detail.hidden = false;
     detail.dataset.claim = c.id;
+    loadLinks(base).then(([lib, dev]) => {
+      if (detail.dataset.claim !== c.id) return;
+      const box = detail.querySelector('.usc-screen__links');
+      const doc = documentOf(c, lib);
+      const threads = threadsAbout(doc?.kind === 'paper' ? doc.id : null, dev);
+      const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+      box.innerHTML = `<h3>IN THE LIBRARY</h3>${doc ? `<p><a href="./library.html?open=${encodeURIComponent(doc.id)}">${esc(doc.kind === 'paper' ? doc.id + ' · ' : '')}${esc(doc.title)} ▸</a></p>` : '<p><small>its document is not a book or paper of the library</small></p>'}`
+        + `<h3>THE ISSUES</h3>${c.issues?.length ? `<p>${c.issues.map(i => `<a href="./board.html?q=${encodeURIComponent(i)}">${esc(i)}</a>`).join(' · ')}</p>` : '<p><small>no issue names it</small></p>'}`
+        + `<h3>THE CHATS ABOUT ITS DOCUMENT</h3>${threads.length ? threadListHtml(threads, `${doc.id}'s THREADS`) : `<p><small>${doc?.kind === 'paper' ? 'no thread went to it' : 'the graph links threads to papers only'}</small></p>`}<div class="usc-screen__thought"></div>`;
+    });
     const u = new URL(location.href); u.searchParams.set('claim', c.id); history.replaceState(null, '', u);
   }
+  injectThoughtCardStyles();
   detail.addEventListener('click', e => {
+    const t = e.target.closest('button[data-node]');
+    if (t) {
+      loadLinks(base).then(([, dev]) => {
+        const d = dev?.nodes.find(x => x.id === t.dataset.node);
+        const slot = detail.querySelector('.usc-screen__thought');
+        if (!d || !slot) return;
+        slot.innerHTML = thoughtCardHtml(d, { wentTo: dev.edges.filter(x => x.from === d.id).map(x => x.to) });
+        wireThoughtCard(slot);
+        slot.scrollIntoView({ block: 'nearest' });
+      });
+      return;
+    }
     if (e.target.closest('.usc-screen__close')) { show(null); const u = new URL(location.href); u.searchParams.delete('claim'); history.replaceState(null, '', u); return; }
     const b = e.target.closest('button[data-name]');
     if (b) show(byName.get(b.dataset.name));
