@@ -39,6 +39,9 @@ def wait_for_pace() -> None:
 
 
 def main() -> int:
+    # the answers carry emoji and maths: print UTF-8 whatever the console's code page (Windows' cp1252 failed, 3 Dec)
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("persona", choices=["mother", "hal"])
     ap.add_argument("question")
