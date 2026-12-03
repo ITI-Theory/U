@@ -154,6 +154,22 @@ def philosophy : List Chapter := [
   ⟨"12 Contemporary Philosophies and Social Theories", [], []⟩
 ]
 
+/-- Music visualisation (the author, 3 Dec: "Kandinsky etc ... it's another area"): no open textbook, so its grain is the
+chats' own ideas, as H-AL listed them (Me/notebooklm/hal-answers/hal-music-reality-2026-12-03.md, checked against the
+code); a chapter is covered by a scene that shows it. The filters (KANDINSKY, NEON ...) change how every view looks and
+show nothing of their own: they cover no chapter. -/
+def musicVisualisation : List Chapter := [
+  ⟨"Kandinsky: colour and form as sound (Point and Line to Plane)", [], []⟩,
+  ⟨"Klee: polyphony painted", [], []⟩,
+  ⟨"Colour organs: light played as music", [], []⟩,
+  ⟨"MilkDrop and projectM: the music's own visualiser", [], []⟩,
+  ⟨"Cymatics: sound made visible in sand", [], ["cymatics.html"]⟩,
+  ⟨"The score as a film: the emotions over time", [], ["score"]⟩,
+  ⟨"The guitar: the instrument seen as it sounds", ["Guitar"], []⟩,
+  ⟨"Live visuals: the field moving to the beat", [], ["score"]⟩,
+  ⟨"The nightclub: the rooms the music lights", [], ["score", "cymatics.html", "wormhole.html", "brain/cave"]⟩
+]
+
 def openstax (t : String) : Option Authority := some ⟨s!"OpenStax, {t}", "CC BY 4.0 (the local copy)"⟩
 
 /-- An open book not on this machine yet: the licence to be read on the copy fetched (OpenStax now lists some new
@@ -176,7 +192,8 @@ def areas : List Area := [
   ⟨"book-law", ["GeopoliticalEntity"], none, []⟩,
   ⟨"book-ppe", ["GeopoliticalEntity", "Organization"], none, []⟩,
   ⟨"book-rewiring", ["Brain", "PhysiologicalCondition"], openstax "Psychology 2e (development)", []⟩,
-  ⟨"life", ["BiologicalLivingObject"], openstax "Biology 2e", biology2e⟩
+  ⟨"life", ["BiologicalLivingObject"], openstax "Biology 2e", biology2e⟩,
+  ⟨"music-visualisation", [], some ⟨"the chats' ideas (H-AL's list, 3 Dec)", "the author's own"⟩, musicVisualisation⟩
 ]
 
 end AnyMap

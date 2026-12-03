@@ -27,12 +27,12 @@ const pct = (a, b) => (b ? `${(Math.floor(10000 * a / b) / 100).toFixed(2)} %` :
 
 // the readings, in order; each returns an answer or nothing
 const RULES = [
-  { name: 'areas', test: q => /\b(areas?|subjects?|chapters?|biology|geology|astronom\w*|psycholog\w*|philosoph\w*|syllabus|the (15|fifteen) books)\b/i.test(q),
+  { name: 'areas', test: q => /\b(areas?|subjects?|chapters?|biology|geology|astronom\w*|psycholog\w*|philosoph\w*|music visuali[sz]\w*|kandinsky|syllabus|the (15|fifteen) books)\b/i.test(q),
     run: ({ anymap: a }, q) => {
       if (!a?.areas) return null;
       const ql = q.toLowerCase();
       const want = /biology|life/.test(ql) ? 'life' : /geolog/.test(ql) ? 'book-geology' : /astronom/.test(ql) ? 'book-physics'
-        : /psycholog/.test(ql) ? 'book-neuroscience' : /philosoph/.test(ql) ? 'book-philosophy' : null;
+        : /psycholog/.test(ql) ? 'book-neuroscience' : /philosoph/.test(ql) ? 'book-philosophy' : /music visuali|kandinsky/.test(ql) ? 'music-visualisation' : null;
       const ch = want && a.chapters?.find(c => c.area === want);
       if (ch) return { read: `the chapters of ${want}`, evidence: ch.list.map(c => `${c.covered ? '✓' : c.classes.length ? '·' : '–'} ${c.title}${c.classes.length ? ` (${c.classes.join(', ')})` : c.shownBy?.length ? '' : ' (no located thing)'}${c.shownBy?.length ? ` · shown by ${c.shownBy.join(', ')}` : ''}`),
         verdict: `${ch.covered} of ${ch.total} chapters covered`, source: 'AnyMap.Areas · the authority\'s chapters (index facts) · NextKB (CC BY 4.0)' };

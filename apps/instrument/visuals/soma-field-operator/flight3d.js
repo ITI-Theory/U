@@ -191,26 +191,45 @@ function murmuration(rand) {
   plain.position.set(0, -8, -TILE / 2);
   group.add(plain);
   const n = 2400;
-  const pos = new Float32Array(n * 3);
   const home = [];
   for (let i = 0; i < n; i++) {
     const cluster = Math.floor(rand() * 3);
     home.push({ cx: (cluster - 1) * 9, cz: -10 - cluster * 18, u: rand() * 6.28, v: rand() * 6.28, r: 2 + 3 * rand() });
   }
-  const flock = points(pos, null, 0.22, 1);
-  flock.material.color.set('#e8e0ff');
+  // THE MURMURATION's birds (ISS-150; the author: "animal swarm fly looks like stars"): each a chevron, nose along its
+  // flight, banked a little; a wave of shade rolls through the flock as birds turn edge-on, as a real murmuration
+  // ripples dark across the sky
+  const wing = new THREE.BufferGeometry();
+  wing.setAttribute('position', new THREE.BufferAttribute(new Float32Array([
+    0, 0, 0.13, -0.3, 0.05, -0.1, -0.05, 0, -0.02,
+    0, 0, 0.13, 0.05, 0, -0.02, 0.3, 0.05, -0.1]), 3));
+  const flock = new THREE.InstancedMesh(wing, new THREE.MeshBasicMaterial({ color: '#ffffff', side: THREE.DoubleSide }), n);
+  flock.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   group.add(flock);
+  const at = (h, t, out) => {
+    const u = h.u + t * 0.3;
+    const v = h.v + t * 0.21;
+    const wob = 1 + 0.35 * Math.sin(t * 0.4 + h.cx);
+    return out.set(h.cx + Math.sin(u) * Math.cos(v) * h.r * 2.2 * wob + 3 * Math.sin(t * 0.25 + h.cz),
+      2 + Math.sin(v * 2) * h.r * 0.5 + 1.5 * Math.cos(t * 0.3 + h.cx),
+      h.cz + Math.cos(u) * h.r * 1.3);
+  };
+  const bird = new THREE.Object3D(), ahead = new THREE.Vector3(), shade = new THREE.Color(), base = new THREE.Color('#e8e0ff');
   group.userData.animate = t => {
     for (const [i, h] of home.entries()) {
-      const u = h.u + t * 0.3;
-      const v = h.v + t * 0.21;
-      const wob = 1 + 0.35 * Math.sin(t * 0.4 + h.cx);
-      pos[i * 3] = h.cx + Math.sin(u) * Math.cos(v) * h.r * 2.2 * wob + 3 * Math.sin(t * 0.25 + h.cz);
-      pos[i * 3 + 1] = 2 + Math.sin(v * 2) * h.r * 0.5 + 1.5 * Math.cos(t * 0.3 + h.cx);
-      pos[i * 3 + 2] = h.cz + Math.cos(u) * h.r * 1.3;
+      at(h, t, bird.position);
+      bird.lookAt(at(h, t + 0.05, ahead));
+      const wave = Math.sin(bird.position.x * 0.35 - bird.position.z * 0.2 + t * 1.3);
+      bird.rotateZ(0.6 * wave);
+      bird.scale.setScalar(0.38);
+      bird.updateMatrix();
+      flock.setMatrixAt(i, bird.matrix);
+      flock.setColorAt(i, shade.copy(base).multiplyScalar(0.3 + 0.7 * (0.5 + 0.5 * Math.cos(1.6 * wave))));
     }
-    flock.geometry.attributes.position.needsUpdate = true;
+    flock.instanceMatrix.needsUpdate = true;
+    if (flock.instanceColor) flock.instanceColor.needsUpdate = true;
   };
+  group.userData.animate(0);
   return group;
 }
 

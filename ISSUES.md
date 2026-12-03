@@ -10880,9 +10880,12 @@ back and the panels over the split view (fixed, ISS-138). Each finding below, in
       group › the page), PAGES ▾ with every page by group (the body, the worlds, the mind, the machine); top centre, at
       the foot on the voyage (its compass); hidden in a frame, with ?ui=clean and in a page's own clean or projecting mode;
       the pages' checks pass.)
-- [ ] (the first page, THE WORLDS) "looks super, really does"; the top row is one line of buttons after the
+- [x] (the first page, THE WORLDS) "looks super, really does"; the top row is one line of buttons after the
       breadcrumb (4D 8D 11D, 2D 3D, SETTINGS, GUIDE, GALLERY, MUSIC ROOM, CINEMA, WRITERS, MOTHER, TELEMETRY): "i don't see
-      how the rest of that line works": group it, as Pilot2ATC's two versions do. And THE WORLDS start opens at 11D, not
+      how the rest of that line works": group it, as Pilot2ATC's two versions do. (3 Dec, Copilot) The bar in five
+      framed groups, each named down its left edge: GO (PLACES ▾, ROOMS ▾), SEE (4D 8D 11D, 2D 3D), ROOMS (GALLERY, MUSIC
+      ROOM, CINEMA, WRITERS), ASK (GUIDE, MOTHER), PANELS (SETTINGS ▾, TELEMETRY ▾); a group with nothing shown hides.
+      bld/app-audit/bar-groups.png. The WORLDS-at-11D question stays the author's (below). And THE WORLDS start opens at 11D, not
       the 4D start (the author: ok as it is? to ask).
 - [x] (THE CHANGING ROOM) "TRY IT ON super cool ... an awesome OMG start ... white screen ... ended up on the Planck
       boundary ... i need to end up somewhere AWESOME ... a mind palace, the neon cathedral, otherwise you lose the
@@ -11087,8 +11090,10 @@ Decided (the author's form, 1 Dec 20:4x):
       these in, esp for flying ... think space odyssey colour race at the end ... see chats re adding screen filters"):
       a slit-scan flight (flight3d.js has the neon cave and the Mandelbulb; cathedral3d.js a stargate), and the filters
       (CRT scanlines, VHS, grain, vignette) as one RICE switch.
-- [ ] THE MURMURATION (the author, 2 Dec 03:1x: "animal swarm fly looks like stars"): 2400 dots read as stars; birds
-      as oriented chevrons with the flock's shading. Found with it: SMALL GROUP is in the canonical-5 model only (its
+- [x] THE MURMURATION (the author, 2 Dec 03:1x: "animal swarm fly looks like stars"): 2400 dots read as stars; birds
+      as oriented chevrons with the flock's shading. (3 Dec, Copilot) flight3d.js: 2,400 chevrons (one instanced mesh),
+      each nosed along its flight and banked; a wave of shade rolls through the flock as birds turn edge-on, as a real
+      murmuration ripples dark. bld/app-audit/murmuration.png. (The small group's FLY, below, is the model's, still open.) Found with it: SMALL GROUP is in the canonical-5 model only (its
       FLY works there); universal-20-branch and universal-21 have no small group.
 
 ## ISS-151: The crossroads: an RPG start, minds inside universes inside minds, and the books' thinkers seen — OPEN
@@ -11357,6 +11362,11 @@ cosmic web, galaxy clusters, swarms, the universe as a class).
       million years ago", "2.4 Ga"). bld/app-audit/geotime-card.png.
 - [ ] (for the author) Report the two slips to the ICS (an issue on github.com/i-c-stratigraphy/chart)? Copilot can
       draft it; the author sends it, or says send.
+- [x] (3 Dec, Copilot) MUSIC VISUALISATION as an area (AnyMap.Areas `music-visualisation`): no open textbook and no
+      located root (said), its grain H-AL's nine ideas from the chats, each covered by a scene that shows it: 4 of 9
+      (cymatics, the score as a film, live visuals with THE BEAT, the nightclub); Kandinsky, Klee, colour organs,
+      MilkDrop and the guitar not yet (the filters show nothing of their own: they cover no idea). ASK SHERLOCK:
+      "music visualisation". Checked by `shownBy_are_scenes`.
 - [ ] A second area, music visualisation (the author: "Kandinsky etc ... it's another area"; H-AL's list,
       Me/notebooklm/hal-answers/hal-music-reality-2026-12-03.md: Kandinsky, Klee, colour organs, MilkDrop, cymatics, the score as a film, the
       guitar, live visuals, the nightclub), counted the same way. H-AL says cymatics uses an AnalyserNode: the code has

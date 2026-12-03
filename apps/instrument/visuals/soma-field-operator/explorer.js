@@ -3632,6 +3632,28 @@ export function createExplorer(hooks = {}) {
     views.setAttribute('aria-label', 'View');
     for (const a of ['view2d', 'view3d']) { const vb = drawer.querySelector(`[data-act="${a}"]`); if (vb) views.append(vb); }
     toggle.before(views);
+    // THE BAR IN GROUPS (ISS-149; the author, 1 Dec: "I don't see how the rest of that line works: group it, as
+    // Pilot2ATC's two versions do"): each group framed and named, in one order: where to go, how to see, the rooms of
+    // the level view, who to ask, the panels
+    const spot = document.createElement('span');
+    bar.querySelector('.explorer__places-toggle')?.before(spot);
+    const grp = (name, title, els) => {
+      const g = document.createElement('span');
+      g.className = 'explorer__grp';
+      g.dataset.label = name;
+      g.title = title;
+      g.setAttribute('role', 'group');
+      g.setAttribute('aria-label', name);
+      g.append(...els.filter(Boolean));
+      return g;
+    };
+    const guideBtn = bar.querySelector('.explorer__guide');
+    spot.replaceWith(
+      grp('GO', 'Where to go: every place (P), every room (R)', [bar.querySelector('.explorer__places-toggle'), bar.querySelector('.explorer__rooms-toggle')]),
+      grp('SEE', 'How to see it: the dimensions, 2D or 3D', [bar.querySelector('.explorer__layers:not(.explorer__views)'), views]),
+      grp('ROOMS', 'The level view\'s rooms: the gallery, the music room, the cinema, the writers', [...bar.querySelectorAll('.explorer__guide')].filter(b => b !== guideBtn)),
+      grp('ASK', 'Who to ask: the guide (the tours) and MOTHER', [guideBtn, bar.querySelector('.explorer__mother')]),
+      grp('PANELS', 'The drawers: the settings and the telemetry', [toggle, bar.querySelector('.explorer__tele-toggle')]));
     const look = document.createElement('div');
     look.className = 'explorer__slot';
     look.dataset.slot = 'look';
