@@ -95,7 +95,7 @@ ok(await frame().evaluate(() => Number(document.body.dataset.pokes ?? 0)) === be
 await page.screenshot({ path: `${out}cockpit.png` });
 await page.click('#sh-leave');
 ok(!(await page.evaluate(() => document.body.classList.contains('in-cockpit'))) && (await st()).view === 'dock', 'GO OUTSIDE: back to the dock');
-await page.goto(`${base}/ship.html?view=cockpit&level=stellar`);
+await page.goto(`${base}/ship.html?view=cockpit&level=stellar`, { timeout: 120000 });   // the cockpit's first load: vite may still be transforming it
 await page.waitForFunction(() => window.ship?.cockpit.level === 'stellar', null, { timeout: 90000 }).catch(() => {});
 // a slow software renderer can lose the first load's race (seen once in three runs): one reload, then judge
 if ((await page.evaluate(() => window.ship?.cockpit?.level)) !== 'stellar') {
@@ -201,6 +201,11 @@ v3 = await cv(); ok(v3.micro > 0.3 && (await page.locator('.cp3-hud .cp3-micro')
 await page.keyboard.press('ArrowDown');
 await page.waitForFunction(() => window.ship.cockpit.cockpit3d.micro === 0, null, { timeout: 8000 }).catch(() => {});
 v3 = await cv(); ok(v3.micro === 0, 'a floor down: the micro zoom reset');
+// STAND (the default) or SEAT, kept
+ok(v3.pose === 'stand', 'standing by default');
+await page.click('.cp3-taskbar [data-bar="pose"]');
+v3 = await cv(); ok(v3.pose === 'seat' && (await page.evaluate(() => localStorage.getItem('soma-cockpit-pose'))) === 'seat', 'SEAT, kept');
+await page.click('.cp3-taskbar [data-bar="pose"]');
 // the film's shrink (phase 4): from the dock to a floor, aboard at the end
 await page.goto(`${base}/ship.html?skin=field`);
 await page.waitForFunction(() => window.ship && document.querySelector('#sh-shrink-to').options.length === 21, null, { timeout: 30000 });

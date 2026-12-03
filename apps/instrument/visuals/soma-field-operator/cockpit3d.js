@@ -161,6 +161,12 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   scene.background = new THREE.Color('#010207');
   const camera = new THREE.PerspectiveCamera(72, 1, 0.02, 3000);
   const SEAT = new THREE.Vector3(0, 1.34, 0.6);   // high and level: the outside fills the canopy, the desk a strip below (the author, 3 Dec)
+  // STANDING (the author, 4 Dec: "rather than a sit-down cockpit, why not standing, so you can see out the front ...
+  // under the table"): the eyes higher over the same table, the floor glass; SEAT as it was. Kept.
+  const POSES = { stand: 1.7, seat: 1.34 }, POSE_KEY = 'soma-cockpit-pose';
+  const POSE_PITCH = { stand: -0.24, seat: 0 };   // standing, the head a little down: the table at the foot of the view
+  let pose = (() => { try { return localStorage.getItem(POSE_KEY) === 'seat' ? 'seat' : 'stand'; } catch { return 'stand'; } })();
+  SEAT.y = POSES[pose];
   const DASH_Y = 0.78;                             // the table's top
   camera.position.copy(SEAT);
   const look = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -397,20 +403,25 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   }));
   shield.position.copy(glass.position); shield.visible = false; shield.renderOrder = 2;
   scene.add(shield);                                   // not the cage's: in FRONT (no cockpit) it closes round the nose
-  // the dash: a ring table round the seat, its edges lit, its face dark
+  // the dash: a ring table round the seat, its edges lit; its top dark, brushed in circles, no grid (the author, 4 Dec:
+  // "the square lines, kinda distracting ... give the desk some dark texture"); nothing under it but the glass floor
   {
     const s = new THREE.Shape();
-    s.absarc(0, SEAT.z, 1.85, 0, Math.PI * 2, false);
+    s.absarc(0, SEAT.z, 1.66, 0, Math.PI * 2, false);
     const hole = new THREE.Path(); hole.absarc(0, SEAT.z, 0.95, 0, Math.PI * 2, true); s.holes.push(hole);
     const geo = new THREE.ExtrudeGeometry(s, { depth: 0.07, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 2, curveSegments: 128 });
     geo.rotateX(Math.PI / 2);
     const dash = new THREE.Mesh(geo, new THREE.ShaderMaterial({
       vertexShader: 'varying vec3 vW; varying vec3 vN; void main() { vW = (modelMatrix * vec4(position, 1.0)).xyz; vN = normal; gl_Position = projectionMatrix * viewMatrix * vec4(vW, 1.0); }',
       fragmentShader: `varying vec3 vW; varying vec3 vN;
-        void main() { vec2 g = abs(fract(vW.xz * 14.0) - 0.5); float line = smoothstep(0.47, 0.5, max(g.x, g.y));
-          float top = step(0.5, vN.y);   // the table's top
-          float near = smoothstep(1.6, 0.4, length(vW.xz - vec2(0.0, -0.86)));
-          vec3 c = vec3(0.025, 0.028, 0.04) + top * (line * vec3(0.5, 0.24, 0.06) * (0.07 + 0.75 * near) + vec3(0.05, 0.03, 0.02) * near);
+        float h(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+        float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1,0)), f.x), mix(h(i + vec2(0,1)), h(i + vec2(1,1)), f.x), f.y); }
+        void main() {
+          float top = step(0.5, vN.y);
+          vec2 q = vW.xz - vec2(0.0, ${SEAT.z.toFixed(2)}); float r = length(q), a = atan(q.y, q.x);
+          float brush = n2(vec2(r * 140.0, a * 2.0)) * 0.6 + n2(vec2(r * 420.0, a * 6.0)) * 0.4;   // brushed in circles
+          float sheen = pow(max(0.0, cos(a + 1.2)), 5.0);                                            // a soft highlight
+          vec3 c = vec3(0.016, 0.018, 0.024) * (0.75 + 0.6 * brush) + top * vec3(0.05, 0.055, 0.07) * sheen * (0.4 + 0.6 * brush);
           gl_FragColor = vec4(c, 1.0); }`,
     }));
     dash.position.set(0, DASH_Y, 0.0);
@@ -419,11 +430,18 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     edge.position.copy(dash.position);
     cage.add(edge);
     // its face: a skirt down to the floor
-    for (const [rt, rb] of [[1.85, 1.6], [0.95, 1.05]]) {
-      const skirt = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, DASH_Y, 96, 1, true), metal);
-      skirt.position.set(0, DASH_Y / 2, SEAT.z); cage.add(skirt);
-    }
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(2.7, 96), new THREE.MeshStandardMaterial({ color: '#05060a', metalness: 0.3, roughness: 0.9 }));
+    // the floor: glass, the world under it; the arena's circles and spokes faint on it (Tron's)
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(2.55, 128), new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+      vertexShader: 'varying vec2 vP; void main() { vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `varying vec2 vP;
+        void main() { float r = length(vP), a = atan(vP.y, vP.x);
+          float ring = smoothstep(0.012, 0.0, abs(fract(r / 0.3) - 0.5) * 0.3 - 0.144);
+          float spoke = smoothstep(0.004, 0.0, abs(fract(a / 0.2618 + 0.5) - 0.5) * r * 0.2618) * step(0.6, r);
+          float edge = smoothstep(0.03, 0.0, abs(r - 2.5));
+          vec3 c = vec3(0.37, 0.9, 1.0) * (ring * 0.16 + spoke * 0.07 + edge * 0.5) * smoothstep(2.6, 0.4, r + 0.3 * (1.0 - edge));
+          gl_FragColor = vec4(c, 1.0); }`,
+    }));
     floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0.02, SEAT.z);
     cage.add(floor);
   }
@@ -441,12 +459,22 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   // (round the seat now: 0 to 1 the arc before the pilot as it was; on past 1 the waypoints go on round, behind)
   const onTable = t => { const a = Math.PI * (1.22 + 0.56 * t); return new THREE.Vector3(Math.cos(a) * 1.4, TABLE_Y + 0.004, SEAT.z + Math.sin(a) * 1.4); };
   const SLOTS = { worlds: 0.12, ship: 0.31, now: 0.5, next: [0.67, 0.81, 0.95, 1.12, 1.32, 1.55, 1.8, 2.05, 2.3, 2.55, 2.8, 3.05, 3.3] };
-  // a socket in the table: a dark well and its lit rim, the dome standing in it, flush
+  // a dome's base (the author, 4 Dec: "a neon disk at the base of the domes at the outer edge, with some thin round
+  // circles inwards, like the game arena in Tron"): a dark disc, a neon ring at its edge, thin circles in to the centre
   const socket = (g, r, color) => {
-    const well = new THREE.Mesh(new THREE.CircleGeometry(r * 1.08, 64), new THREE.MeshBasicMaterial({ color: '#030305' }));
-    well.rotation.x = -Math.PI / 2; well.position.y = -0.003; g.add(well);
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(r * 1.1, 0.005, 8, 96), new THREE.MeshBasicMaterial({ color }));
-    rim.rotation.x = Math.PI / 2; g.add(rim);
+    const base = new THREE.Mesh(new THREE.CircleGeometry(r * 1.12, 96), new THREE.ShaderMaterial({
+      uniforms: { uColor: { value: new THREE.Color(color) } },
+      vertexShader: 'varying vec2 vP; void main() { vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `uniform vec3 uColor; varying vec2 vP;
+        void main() { float r = length(vP) / ${(r * 1.12).toFixed(4)};
+          float neon = smoothstep(0.86, 0.93, r) * smoothstep(1.0, 0.95, r);
+          float rings = smoothstep(0.012, 0.0, abs(fract(r * 5.0) - 0.5) - 0.488) * step(r, 0.82);
+          vec3 c = vec3(0.012, 0.013, 0.02) + uColor * (neon * 1.6 + rings * 0.45 + 0.04 * (1.0 - r));
+          gl_FragColor = vec4(c, 1.0); }`,
+    }));
+    base.rotation.x = -Math.PI / 2; base.position.y = 0.0015; g.add(base);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(r * 1.1, 0.0065, 8, 128), new THREE.MeshBasicMaterial({ color }));
+    rim.rotation.x = Math.PI / 2; rim.position.y = 0.003; g.add(rim);
   };
   // a glass hemisphere: clear in the middle, lit at its edge (fresnel), the colour of what it holds
   const glassDome = (r, color) => new THREE.Mesh(new THREE.SphereGeometry(r, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.ShaderMaterial({
@@ -634,7 +662,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   const bar = document.createElement('nav');
   bar.className = 'cp3-taskbar';
   bar.innerHTML = `<span>ROUTE</span><button type="button" data-run="start" title="Fly the route: a leg every few seconds">▶</button><button type="button" data-run="pause" title="Pause: hold here">❚❚</button><button type="button" data-run="stop" title="Stop: back to where the route began">■</button><i></i><span>LOOK</span>${[['l', '◀', 'Look left'], ['u', '▲', 'Look up'], ['d', '▼', 'Look down'], ['r', '▶', 'Look right'], ['c', '⊙', 'Look ahead']].map(([k, t, h]) => `<button type="button" data-look="${k}" title="${h}">${t}</button>`).join('')}
-    <i></i><span>VIEW</span>${[['cockpit', 'COCKPIT', 'In the seat, under the canopy'], ['follow', 'FOLLOW', 'Outside, behind the vessel: the LOOK arrows and the mouse go round it'], ['front', 'FRONT', 'At the vessel\'s tip: no cockpit, just the window']].map(([k, t, h]) => `<button type="button" data-view="${k}" title="${h} (V)">${t}</button>`).join('')}<button type="button" data-bar="hud" title="The HUD on the glass, on or off (H)">HUD</button>
+    <i></i><span>VIEW</span>${[['cockpit', 'COCKPIT', 'In the seat, under the canopy'], ['follow', 'FOLLOW', 'Outside, behind the vessel: the LOOK arrows and the mouse go round it'], ['front', 'FRONT', 'At the vessel\'s tip: no cockpit, just the window']].map(([k, t, h]) => `<button type="button" data-view="${k}" title="${h} (V)">${t}</button>`).join('')}<button type="button" data-bar="hud" title="The HUD on the glass, on or off (H)">HUD</button><button type="button" data-bar="pose" title="Stand (the table at your waist, the world under the glass floor) or sit">STAND</button>
     <i></i><span>JUMP</span><button type="button" data-jump="zoom" title="Between floors: zoom, towards where you look">ZOOM</button><button type="button" data-jump="shield" title="Between floors: the force field closes, the scene changes, it opens">SHIELD</button><button type="button" data-bar="field" title="The force field over the glass, by hand (G)">⛨</button>
     <i></i><button type="button" data-bar="stereo" title="3D for a 3D projector or TV and its glasses (S): OFF, HALF (side by side, squeezed: the usual HDMI 3D input), FULL (side by side, each eye native). The same setting as the engine room's; its DEPTH slider sets the depth">3D</button>
     <i></i><button type="button" data-bar="efb" title="The EFB (Tab)">▭ EFB</button><button type="button" data-bar="full" title="Full screen (F)">⛶ FULL</button>
@@ -705,6 +733,11 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     if (keep) setStereoMode(mode);
   }
   addEventListener('storage', e => { if (e.key === 'soma-stereo') setStereo(stereoMode(), false); });
+  function setPose(p) {
+    pose = p === 'seat' ? 'seat' : 'stand'; SEAT.y = POSES[pose];
+    const b = bar.querySelector('[data-bar="pose"]'); if (b) b.textContent = pose === 'stand' ? 'STAND' : 'SEAT';
+    try { localStorage.setItem(POSE_KEY, pose); } catch { /* private */ }
+  }
   function setField(on = !fieldByHand) { fieldByHand = on; bar.querySelector('[data-bar="field"]')?.classList.toggle('is-on', on); }
   let panTimer = 0;
   const panStep = k => {
@@ -725,6 +758,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     const b = e.target.closest('[data-bar]'); if (!b) return;
     if (b.dataset.bar === 'efb') openEfb();
     else if (b.dataset.bar === 'hud') setHud();
+    else if (b.dataset.bar === 'pose') setPose(pose === 'stand' ? 'seat' : 'stand');
     else if (b.dataset.bar === 'field') setField();
     else if (b.dataset.bar === 'stereo') setStereo(STEREO_VIEW_MODES[(STEREO_VIEW_MODES.indexOf(stereo) + 1) % STEREO_VIEW_MODES.length]);
     else if (document.fullscreenElement) document.exitFullscreen?.(); else document.documentElement.requestFullscreen?.({ navigationUI: 'hide' });
@@ -865,7 +899,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     }
     s += `<rect class="cp3-box" x="${cx - 22}" y="${ty + 4}" width="44" height="15" /><text class="cp3-boxt" x="${cx}" y="${ty + 15}" text-anchor="middle">${String(Math.round(hdg) % 360).padStart(3, '0')}°</text></g>`;
     // the pitch ladder: a rung every 5°, moving with the look's pitch
-    const pitch = THREE.MathUtils.radToDeg(-0.06 + look.y + pan.y), ppd = H / 72;
+    const pitch = THREE.MathUtils.radToDeg(-0.06 + (view === 'cockpit' ? POSE_PITCH[pose] : 0) + look.y + pan.y), ppd = H / 72;
     s += '<g class="cp3-ladder">';
     for (let d = -20; d <= 20; d += 5) {
       if (!d) continue;
@@ -1055,7 +1089,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
       camera.lookAt(aim);
     } else {
       camera.position.copy(view === 'front' ? NOSE : SEAT);
-      camera.rotation.set(-0.06 + look.y + pan.y, look.x + pan.x, 0, 'YXZ');
+      camera.rotation.set(-0.06 + (view === 'cockpit' ? POSE_PITCH[pose] : 0) + look.y + pan.y, look.x + pan.x, 0, 'YXZ');
     }
     year = t * 0.25;                                          // the map's clock: a year every four seconds
     const pos = {};
@@ -1088,8 +1122,9 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
 
   buildOutside();
   return {
-    start() { if (running) return; running = true; container.classList.add('cp3-on'); setView(view, false); setHud(hudOn); setJump(jumpStyle); setStereo(stereo, false); resize(); seedDefault(); refresh(); raf = requestAnimationFrame(frame); },
-    setView, setHud, setJump, setField, setStereo,
+    start() { if (running) return; running = true; container.classList.add('cp3-on'); setView(view, false); setHud(hudOn); setJump(jumpStyle); setStereo(stereo, false); setPose(pose); resize(); seedDefault(); refresh(); raf = requestAnimationFrame(frame); },
+    setView, setHud, setJump, setField, setStereo, setPose,
+    get pose() { return pose; },
     get stereo() { return stereo; }, get micro() { return micro; }, setMicro,
     get jump() { return { style: jumpStyle, busy: !!jump, shield: +shieldLevel.toFixed(2), byHand: fieldByHand }; },
     get view() { return view; }, get hud() { return hudOn; }, get vessel() { return !!vessel; },

@@ -11694,6 +11694,28 @@ though?"); START: THE COCKPIT an option, THE WORLDS still the default.
 - [ ] OPEN (the author): the rest of MSFS's EFB, in our terms: charts (each floor's chart table, the library at the
       floor), checklists (a tour as a checklist), the aircraft (the vessel's form and skin), a pilot book (the flights
       kept). Which first?
+- [x] (4 Dec, Copilot) THE THIRD PASS (the author, 3 Dec 23:20 to 4 Dec 00:30), cockpit3d.js, the taskbar:
+      VIEW: COCKPIT, FOLLOW (outside, behind the vessel: ship.js's own, cloned, its canopy round the seat; the look goes
+      round it), FRONT (at the nose, no cockpit: the window only); HUD on/off (on by default). ROUND ("a full 360 view,
+      and the desk 360 too"): the canopy all round, the arch and struts again behind, a ring desk, drag to look the whole
+      way, the route's domes on round the desk (up to thirteen ahead). THE JUMP between floors ("do I see the world in
+      the screen change?" Before, only at a floor with a world of its own, and in one frame): ZOOM (the default) towards
+      where you look, the old world rushing past or falling to a point, streaks, the new one from the other end; or
+      SHIELD ("activate force fields over the windscreen, flick screens, open the curtains again"): hexagons pop on over
+      the glass, the scene changes behind them, they open; ⛨ (G) closes the field by hand. THE MICRO ZOOM ("shrink the
+      vessel that little bit more ... a coloured line moves down as I shrink"): the wheel or Shift ↑ ↓, the world grown
+      up to 0.7 of a decade about the point looked at, a magenta line from ▶ towards the next floor down, μ under SCALE;
+      a floor resets it. 3D ("my projector and 3D shutter glasses"): the app's stereo setting (soma-stereo, the engine
+      room's; ?stereo=half|full), side by side, the eyes' separation by the view (the seat's 6.4 cm, the vessel's 0.6, the
+      world's 1.5 from the nose), the screen plane the canopy's glass, the HUD hidden in it (S). THE DESK ("the square
+      lines, distracting ... dark texture ... a neon disk at the base of the domes, thin round circles inwards, like the
+      game arena in Tron ... why not standing, so you can see out the front, under the table"): dark, brushed in circles,
+      a narrower ring; the domes on Tron's neon bases; no skirts, the floor glass with the arena's circles; STAND by
+      default (the eyes at 1.7 m, the head a little down), SEAT as it was. Fixed on the way: the bar's own data-run (its
+      ▶ state) re-ran the route on any later click on it. check:ship PASS (the views, the HUD, the jump, the shield, 3D,
+      the micro zoom, the pose, all kept); the check's START cases wait for their redirect now.
+- [ ] UAT (the author): the round cockpit, FOLLOW and FRONT, the jump both ways, the micro zoom, standing; 3D on the
+      projector (HALF is the usual side-by-side input; the DEPTH slider in the engine room if it strains).
 - [ ] NOT YET (Copilot): the [T]-Elevator's FORWARD and WORM in the cockpit (a waypoint of their own?); the flat
       cockpit's radar and APPROACH; the cyan rings on the struts (decoration, keep or drop?); the console screens read
       small at 1366 wide.
