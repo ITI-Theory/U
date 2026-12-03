@@ -61,20 +61,40 @@ body.cockpit-3d #sh-canopy, body.cockpit-3d #sh-struts, body.cockpit-3d #sh-cons
 .cp3-cross line { stroke: #ff9a2e; stroke-width: 1.5; opacity: .7; }
 .cp3-bracket path { fill: none; stroke: #ff9a2e; stroke-width: 2; filter: drop-shadow(0 0 3px #ff9a2e); }
 .cp3-bracket text { fill: #ff9a2e; font-size: 12px; font-weight: 700; letter-spacing: .1em; }
-.cp3-panel { position: absolute; top: 27%; width: min(300px, 22vw); display: none; padding: 10px 14px; font: 11px/1.45 'Space Mono', Consolas, monospace;
-  color: #ffc58a; background: linear-gradient(180deg, rgba(255,140,40,.16), rgba(40,16,4,.55)); border-top: 2px solid #ff9a2e; border-bottom: 1px solid rgba(255,154,46,.5);
-  text-shadow: 0 0 6px rgba(255,140,40,.5); }
-.cp3-on .cp3-panel { display: block; }
-.cp3-panel--left { left: 3%; transform: perspective(700px) rotateY(24deg) rotateZ(-3deg); transform-origin: left center; }
-.cp3-panel--right { right: 3%; transform: perspective(700px) rotateY(-24deg) rotateZ(3deg); transform-origin: right center; }
-.cp3-panel h3 { margin: 6px 0 4px; font-size: 10px; letter-spacing: .16em; color: #ff9a2e; }
-.cp3-panel .cp3-big { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: #ffd9a8; letter-spacing: .06em; }
+.cp3-css { position: absolute; inset: 0; pointer-events: none; display: none; }
+.cp3-on .cp3-css { display: block; }
+.cp3-css > div { pointer-events: none; }
+/* Elite's panels as glass: a faint amber tint, a sheen across, an edge lit where the glass is cut, the words lit in it */
+.cp3-panel { position: relative; width: 300px; padding: 12px 16px 10px; pointer-events: auto; font: 11px/1.5 'Space Mono', Consolas, monospace;
+  color: #ffd2a0; text-shadow: 0 0 6px rgba(255,140,40,.75), 0 0 1px rgba(255,190,120,.9);
+  background: linear-gradient(115deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 22%, rgba(255,255,255,0) 58%, rgba(255,255,255,.05) 64%, rgba(255,255,255,0) 72%),
+    linear-gradient(180deg, rgba(255,150,60,.13), rgba(255,120,30,.04) 55%, rgba(255,140,40,.09));
+  border: 1px solid rgba(255,170,90,.5); border-top: 2px solid rgba(255,170,80,.85); border-radius: 2px;
+  box-shadow: inset 0 0 28px rgba(255,140,40,.10), inset 0 1px 0 rgba(255,230,200,.35), 0 0 22px rgba(255,140,40,.14);
+  backdrop-filter: blur(1.5px) brightness(1.15); }
+.cp3-panel::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(255,160,70,.045) 0 1px, transparent 1px 3px); }
+.cp3-panel h3 { margin: 4px 0 6px; padding-bottom: 3px; font-size: 10px; letter-spacing: .18em; color: #ffae5a; border-bottom: 1px solid rgba(255,154,46,.35); }
+.cp3-panel .cp3-big { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: #ffe2bd; letter-spacing: .06em; }
 .cp3-panel dl { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; margin: 4px 0 8px; }
-.cp3-panel dt { color: #ff9a2e; opacity: .8; } .cp3-panel dd { margin: 0; }
+.cp3-panel dt { color: #ff9a2e; opacity: .85; } .cp3-panel dd { margin: 0; }
 .cp3-panel .cp3-note { opacity: .75; font-size: 10px; margin: 4px 0 8px; }
-.cp3-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0; }
-.cp3-panel button { font: 700 10px 'Space Mono', monospace; letter-spacing: .08em; color: #1b0c00; background: #ff9a2e; border: 0; padding: 4px 8px; cursor: pointer; }
-.cp3-panel button:hover { background: #ffd166; }
+.cp3-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 5px 0; }
+.cp3-panel button { font: 700 10px 'Space Mono', monospace; letter-spacing: .08em; color: #ffc37e; background: rgba(255,140,40,.08);
+  border: 1px solid rgba(255,154,46,.6); padding: 3px 8px; cursor: pointer; text-shadow: inherit; position: relative; z-index: 1; }
+.cp3-panel button:hover { color: #1b0c00; background: rgba(255,170,80,.85); text-shadow: none; }
+/* THE FLIGHT PLAN: a split-flap board in amber LEDs behind the glass, a row a level change */
+.cp3-plan { width: 410px; }
+.cp3-card { width: 250px; font-size: 10px; }
+.cp3-board { display: grid; gap: 2px; padding: 6px; margin: 2px 0 6px; border: 1px solid rgba(255,154,46,.3);
+  background: rgba(8,3,0,.45) radial-gradient(rgba(255,150,40,.09) 1px, transparent 1.3px) 0 0 / 3px 3px; }
+.cp3-flaprow { display: grid; grid-template-columns: repeat(38, 1fr); gap: 1px; }
+.cp3-flaprow i { position: relative; height: 15px; font: 700 10px/15px 'Space Mono', Consolas, monospace; font-style: normal; text-align: center;
+  color: #ffb347; background: linear-gradient(#170b02 50%, #0f0701 50%); text-shadow: 0 0 4px #ff9a2e, 0 0 1px #ffe0b0; transition: transform 40ms; }
+.cp3-flaprow i::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,.75); }
+.cp3-flaprow i.is-flip { transform: scaleY(.55); color: #ffe3b8; }
+.cp3-flaprow[data-st="next"] i { color: #ffe066; text-shadow: 0 0 6px #ffcc33, 0 0 1px #fff3c0; }
+.cp3-flaprow[data-st="flown"] i { color: rgba(255,179,71,.45); text-shadow: none; }
 .cp3-hint { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); margin: 0; display: none; font: 10px 'Space Mono', monospace; letter-spacing: .08em; color: rgba(255,154,46,.7); pointer-events: none; }
 .cp3-on .cp3-hint { display: block; }
 </style>

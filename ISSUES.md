@@ -10589,6 +10589,19 @@ H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseT
       way: ↑ moved two floors (ship.js's own keys too: the 3D cockpit owns them aboard), and the vessel's BACK with
       nothing remembered went to a bare index.html, which START: THE VESSEL bounced back (home.js: ?start=worlds).
       Not yet: the body map's radar and APPROACH (the flat cockpit's) in the 3D one; FORWARD and WORM on the arc.
+- [x] THE GLASS AND THE FLIGHT PLAN (the author, 3 Dec 19:51: "the left and right HUDs need to change to glass ... on the
+      right we need a LED glass display of the flight plan and level changes ... a flip plan per level"). (3 Dec,
+      Copilot) The panels are glass hung in the cockpit (CSS3DRenderer: HTML, sharp and clickable, placed beside the
+      great struts, moving with the head as the cage does): an amber tint, a sheen across, a lit cut edge, faint
+      scanlines, the words lit in it; nearly square to the view (turned to face the seat they read as trapezoids through
+      this lens) and turned a little in, Elite's angle. Right: THE FLIGHT PLAN, a split-flap board in amber LEDs behind
+      the glass, a row a level change (FROM ▸ TO, the decades up or down, FLOWN / NEXT / PLAN), each changed cell
+      flipping through the drum before it settles: the legs flown here (every floor change is logged), then MY ROUTE
+      ahead (tour.js's `soma-route`, the same route the worlds and the [T]-Elevator show; a route step that is a place
+      only stays in the route, not a level change). + THIS FLOOR (P), ⏭ NEXT LEG (N: flies it and takes that floor off
+      the plan), ▶ FLY THE PLAN (a leg every 2.6 s), CLEAR. The target's facts moved to a small glass card over its
+      hologram, as Elite shows them; NAV keeps the floor, the date, GO OUTSIDE, THE APP and the horn. check:ship: P,
+      ↓ ↓, N, three legs FLOWN on the board; PASS. bld/app-audit/cockpit3d-plan.png.
 - [ ] UAT (the author): the 3D cockpit, the dome and the worlds, the arc; the look against Elite and SpaceEngine.
 
 ## ISS-146: The body map and the SOMABUOY: a body scan, the journey inside, the source that stays — OPEN
