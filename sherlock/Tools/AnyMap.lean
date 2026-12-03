@@ -95,6 +95,11 @@ def main (args : List String) : IO UInt32 := do
   let bGeo := t.branches scenes places
   let paths := shownPhys.filterMap (fun c => (t.pathTo c physical).map (c, ·))
   let lv := t.levels scenes physical
+  -- what next: the largest untouched branches nearest the top, each with its largest subclasses (the candidates)
+  let untouched := (lv.filter (fun b => b.shown == 0 && b.depth <= 3)).toList.take 15
+  let next := untouched.map (fun b =>
+    let kids := ((t.down.getD b.cls #[]).map (fun k => (k, ((t.below k).size + 1)))).qsort (fun x y => x.2 > y.2)
+    (b, (kids.toList.take 5)))
   IO.println s!"NextKB: {files.size} files, {genls.size} genls pairs, {known.size} names"
   IO.println s!"physical ({physical}): {phys.size} classes, {phys.size * dims} possible scenes; shown {shownPhys.length} ({pct shownPhys.length phys.size} %)"
   IO.println s!"places ({places}): {geo.size} classes; shown {shownGeo.length} ({pct shownGeo.length geo.size} %)"
@@ -112,6 +117,7 @@ def main (args : List String) : IO UInt32 := do
     s!"  \"branchesPhysical\": {jarr (bPhys.toList.map branchJson)},\n" ++
     s!"  \"branchesPlaces\": {jarr (bGeo.toList.map branchJson)},\n" ++
     s!"  \"levelsPhysical\": {jarr (lv.toList.map branchJson)},\n" ++
+    s!"  \"next\": {jarr (next.map (fun (b, ks) => "{" ++ s!"\"class\": {jstr b.cls}, \"size\": {b.size}, \"depth\": {b.depth}, \"candidates\": {jarr (ks.map (fun (k, n) => "{" ++ s!"\"class\": {jstr k}, \"size\": {n}" ++ "}"))}" ++ "}"))},\n" ++
     s!"  \"paths\": \{{", ".intercalate (paths.map (fun (c, p) => s!"{jstr c}: {jarr (p.map jstr)}"))}},\n" ++
     s!"  \"scenes\": {jarr sceneJson},\n" ++
     s!"  \"extra\": {jarr (extras.map jstr)},\n" ++
@@ -128,6 +134,9 @@ def main (args : List String) : IO UInt32 := do
     s!"- branches touched: {(bPhys.filter (·.shown > 0)).size} of {bPhys.size} under {physical}; {(bGeo.filter (·.shown > 0)).size} of {bGeo.size} under {places}",
     s!"- what Cyc has no class for (counted apart): {", ".intercalate extras}",
     s!"- named but unknown to Cyc: {", ".intercalate (unknown.map (fun c => s!"{c} (nearest: {", ".intercalate (nearest known c)})"))}", "",
+    "## What next: the largest untouched branches near the top, and their largest subclasses", "",
+    "| branch | classes | level | candidates |", "|---|---:|---:|---|"] ++
+    next.map (fun (b, ks) => s!"| {b.cls} | {b.size} | {b.depth} | {", ".intercalate (ks.map (fun (k, n) => s!"{k} ({n})"))} |") ++ ["",
     s!"## The higher levels: a branch over 4,000 classes opened, to four levels ({(lv.filter (·.shown > 0)).size} of {lv.size} touched)", "",
     "| branch | classes | shown | % | scenes |", "|---|---:|---:|---:|---|"] ++
     ((lv.toList.take 40) ++ (lv.toList.drop 40 |>.filter (·.shown > 0))).map row ++ ["",

@@ -23,9 +23,14 @@ const pct = (a, b) => (b ? `${(Math.floor(10000 * a / b) / 100).toFixed(2)} %` :
 
 // the readings, in order; each returns an answer or nothing
 const RULES = [
+  { name: 'next', test: q => /\b(what next|next scene|what should we (build|show)|missing|gaps?)\b/i.test(q),
+    run: ({ anymap: a }) => a?.next && ({ read: 'what the machine could show next', evidence: a.next.slice(0, 8).map(b =>
+      `${b.class} (${b.size} classes, level ${b.depth}): ${b.candidates.map(k => `${k.class} ${k.size}`).join(', ')}`),
+      verdict: `the largest untouched branch near the top: ${a.next[0].class}`, source: 'sherlock/Tools/AnyMap.lean (what next) · NextKB (CC BY 4.0)' }) },
   { name: 'help', test: q => /^(help|\?|what can you answer)/i.test(q),
     run: () => ({ read: 'what Sherlock answers', evidence: [
       'HOW MUCH OF ANY: "coverage", "how much of any", "possible scenes"',
+      'WHAT NEXT: "what next?", "what is missing?" (the largest untouched branches)',
       'A CLASS: "which scenes show Heart?", "is CoralReef shown?"',
       'A CLAIM: its id (P11.catalogue-repaired), or words from it ("memory kernel")',
       'THE MODEL: "how many claims are refuted?"'], verdict: 'No model is asked: every answer is computed, and Lean checked it.' }) },

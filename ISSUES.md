@@ -11214,8 +11214,13 @@ cosmic web, galaxy clusters, swarms, the universe as a class).
       class's path up to the root is in the JSON (Glacier → Layer → PartiallyTangible → ... → SpatialThing-Localized).
       Checked in Lean (AnyMapQueries): the paths by `decide`, the steps, the 45,198 and the shown classes by
       `native_decide`; `#eval`: 52 of 45,198 classes shown, 156 of 135,594 possible scenes.
-- [ ] The ranking "what next" as its own list: the largest untouched branches nearest the top, and what one scene
-      would add to each (so the next scene is chosen by the map, not by taste).
+- [x] WHAT NEXT (3 Dec): the largest untouched branches up to level 3, each with its largest subclasses as candidates
+      (anymap.json `next`, anymap.md; ASK SHERLOCK "what next?"): Plant (3,091: flowering, woody, crops), Invertebrate
+      (2,539: arthropods, molluscs, jellyfish; the coral reef opens it), information-bearing things, the body's conditions,
+      food, creation and change events, vehicles, drugs, minerals and metals, cells without a nucleus. The next scene
+      chosen by the map, not by taste.
+- [ ] Sherlock reads only the words as written ("moon" does not find MoonOfAPlanet): the FrameNet lexicon in Lean
+      (below) is the fix.
 - [x] ASK SHERLOCK in MOTHER (sherlock-ask.js; 3 Dec): a SHERLOCK tick box (kept) and `/sherlock QUESTION`; no model:
       six readings (help; how much of Any; the model's totals; a claim by its id, with what rests on it; a class the
       scenes show, with its path in Cyc; claims by their words), answered from public/model/anymap.json, claims.json and
