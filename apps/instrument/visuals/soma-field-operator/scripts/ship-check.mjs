@@ -117,15 +117,15 @@ await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null,
   await page.keyboard.press('3');
   await page.waitForTimeout(300);
   ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.target)) === 't3' && new URL(page.url()).searchParams.get('world') === 't3'
-    && (await page.textContent('.cp3-card')).includes('T-3'), 'a world: 3 makes T-3 the target (the address, the TARGET card)');
+    && (await page.textContent('.cp3-screen--left')).includes('T-3'), 'a world: 3 makes T-3 the target (the address, the TARGET screen)');
   await page.locator('.cp3-tick[data-floor="0"] rect').click({ force: true });
   await page.waitForTimeout(300);
-  ok((await page.evaluate(() => window.ship.cockpit.level)) === 'quantum-foam', 'the televator\'s arc: a click on its first floor');
+  ok((await page.evaluate(() => window.ship.cockpit.level)) === 'quantum-foam', 'THE FLOORS\' gauge down the glass: a click on its lowest floor');
   await page.keyboard.press('ArrowUp');
   await page.waitForTimeout(300);
   const up = await page.evaluate(() => window.ship.cockpit.level);
-  ok(up !== 'quantum-foam' && (await page.textContent('.cp3-hud')).includes('FLOOR 2/21'), `↑: up a floor (${up})`);
-  // THE FLIGHT PLAN (the right glass, a split-flap board): P plans this floor, two floors down, N flies the leg back
+  ok(up !== 'quantum-foam' && (await page.textContent('.cp3-hud')).includes('2/21'), `↑: up a floor (${up})`);
+  // THE ROUTE: P makes this floor a waypoint, two floors down, the gauge's ▷ marks it NEXT, N flies the leg back
   await page.evaluate(() => localStorage.removeItem('soma-route'));
   const planned = await page.evaluate(() => window.ship.cockpit.level);
   await page.keyboard.press('p');
@@ -133,13 +133,18 @@ await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null,
   await page.keyboard.press('ArrowDown');
   await page.waitForTimeout(300);
   let pl = await page.evaluate(() => window.ship.cockpit.cockpit3d.plan);
-  ok(pl.floors.join() === planned && pl.rows.some(r => /NEXT/.test(r)), `the flight plan: P plans ${planned}, its leg NEXT on the board`);
+  ok(pl.floors.join() === planned && pl.next?.floor === planned && (await page.textContent('.cp3-hud')).includes('NEXT'), `the route: P makes ${planned} a waypoint, ▷ NEXT on the floors' gauge`);
   await page.keyboard.press('n');
   await page.waitForTimeout(1500);
   pl = await page.evaluate(() => window.ship.cockpit.cockpit3d.plan);
-  ok((await page.evaluate(() => window.ship.cockpit.level)) === planned && pl.floors.length === 0 && pl.rows.filter(r => /FLOWN/.test(r)).length === 3,
-    `N: the leg flown back to ${planned}, the plan done, three legs FLOWN on the board`);
-  ok((await page.textContent('.cp3-board')).includes('FLOWN'), 'the board has flipped to them');
+  ok((await page.evaluate(() => window.ship.cockpit.level)) === planned && pl.floors.length === 0 && pl.flown.length >= 3,
+    `N: the leg flown back to ${planned}, the waypoint done, the legs in the log (${pl.flown.length})`);
+  // THE EFB: Tab opens the tablet over the cockpit, the EFB page in it, its plan the same route
+  await page.keyboard.press('Tab');
+  await page.waitForTimeout(500);
+  ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.efb)) === true && (await page.locator('.cp3-efb iframe').getAttribute('src')).includes('efb.html'), 'Tab: the EFB opens over the cockpit');
+  await page.keyboard.press('Escape');
+  ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.efb)) === false && (await st()).view === 'cockpit', 'Esc: the EFB put down, still aboard');
   await page.screenshot({ path: `${out}cockpit3d.png` });
   await page.keyboard.press('Escape');
   ok((await st()).view === 'dock' && !(await page.evaluate(() => window.ship.cockpit.cockpit3d.running)), 'Esc: outside, the cockpit stopped');

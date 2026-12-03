@@ -82,7 +82,9 @@ The guide: docs/USM.md. Dev server: `npm run start` in the app folder (or `npx v
 Moving in the app (ISS-157): a page opens as a window inside it (page-windows.js), a place's link is a hash move,
 a window role (`?screen=`) its own window; every way back from a page is home.js `backToMachine()`; a panel has
 _ ▢ ⇗ × (panels.js; ⇗ opens `index.html?solo=<ids>`, and the other windows leave those panels out while it lives).
-A new page link needs nothing special: a plain `<a href="./x.html">` is handled. pages.js has five sections and
+The cockpit (ISS-158): ship.html?view=cockpit is cockpit3d.js (the HUD on the glass as SVG, the console screens as
+CSS3D objects, the tablet a mesh); the EFB is efb.html, talking to the cockpit over BroadcastChannel 'soma-cockpit';
+the route is tour.js's `soma-route` everywhere. A new page link needs nothing special: a plain `<a href="./x.html">` is handled. pages.js has five sections and
 THE SCALE (the 21 floors, `scaleLink`).
 The main app's state is in the address's hash (`/#thinkers=hall`, `#voyage=brain&cave=1`), not its query; the other
 pages read the query (`library.html?open=P3`). To link a panel to a book or paper, use library-link.js

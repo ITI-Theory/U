@@ -43,60 +43,60 @@
   .sh-instrument button { margin: 6px 6px 0 0; padding: 5px 10px; font: 700 11px/1 'Space Mono', monospace; color: #e8eefc; background: transparent; border: 1px solid rgba(94,231,255,.5); cursor: pointer; }
   #sh-horn { width: 120px; height: 120px; border-radius: 50%; color: #070a16; background: radial-gradient(#ffe08a, #f6c75a 60%, #a5791c); border: 3px solid #f6c75a; font: 700 15px/1.2 'Space Mono', monospace; cursor: pointer; }
   #sh-horn:active { transform: scale(.96); }
-/* the 3D cockpit (cockpit3d.js): one screen, the flat console and canopy away, the HUD over the canvas */
+/* the 3D cockpit (cockpit3d.js): one screen; the HUD on the glass, the rest in the cockpit */
 body.cockpit-3d #sh-canopy, body.cockpit-3d #sh-struts, body.cockpit-3d #sh-console, body.cockpit-3d .pagenav { display: none !important; }
-.cp3-canvas, .cp3-hud { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
-.cp3-on .cp3-canvas, .cp3-on .cp3-hud { display: block; }
-.cp3-hud { pointer-events: none; font: 12px 'Space Mono', Consolas, monospace; }
-.cp3-hud [data-floor] { pointer-events: auto; cursor: pointer; }
-.cp3-arc { fill: none; stroke: #5ee7ff; stroke-width: 2; filter: drop-shadow(0 0 4px rgba(94,231,255,.8)); }
-.cp3-tick line { stroke: #5ee7ff; stroke-width: 1.5; opacity: .75; }
-.cp3-tick:hover line, .cp3-tick.is-here line { stroke: #fff; opacity: 1; stroke-width: 2.5; }
-.cp3-here { fill: #ffd166; filter: drop-shadow(0 0 5px #ffd166); }
-.cp3-floor { fill: #ffd166; font-size: 15px; font-weight: 700; letter-spacing: .12em; }
-.cp3-small { fill: #ff9a2e; font-size: 10px; letter-spacing: .1em; opacity: .85; }
-.cp3-cyan { fill: #5ee7ff; }
-.cp3-tape line, .cp3-tape path { stroke: #ff9a2e; fill: #ff9a2e; stroke-width: 1.2; opacity: .8; }
-.cp3-tape text { fill: #ff9a2e; font-size: 9px; opacity: .8; }
-.cp3-cross line { stroke: #ff9a2e; stroke-width: 1.5; opacity: .7; }
+.cp3-canvas, .cp3-hud, .cp3-css { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.cp3-on .cp3-canvas, .cp3-on .cp3-hud, .cp3-on .cp3-css { display: block; }
+.cp3-css, .cp3-css > div { pointer-events: none; }
+.cp3-hud { pointer-events: none; font: 11px 'Space Mono', Consolas, monospace; }
+.cp3-hud [data-floor], .cp3-hud [data-gauge] { pointer-events: auto; cursor: pointer; }
+/* the gauges down the glass (Elite's chaff and point defence), thin and amber */
+.cp3-gauge { fill: none; stroke: #ff9a2e; stroke-width: 1.6; opacity: .85; filter: drop-shadow(0 0 3px rgba(255,140,40,.7)); }
+.cp3-tick line { stroke: #ff9a2e; stroke-width: 1.3; opacity: .7; }
+.cp3-tick:hover line { stroke: #ffe0b0; opacity: 1; }
+.cp3-tick.is-here line { stroke: #ffd166; opacity: 1; stroke-width: 2.2; }
+.cp3-cursor { fill: #ffd166; filter: drop-shadow(0 0 4px #ffb347); }
+.cp3-cursor.is-next { fill: none; stroke: #5ee7ff; stroke-width: 1.6; filter: drop-shadow(0 0 3px #5ee7ff); }
+.cp3-glabel { fill: #ffd166; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+.cp3-glabel.is-next { fill: #5ee7ff; }
+.cp3-seg { stroke: rgba(255,154,46,.25); stroke-width: 3; }
+.cp3-seg.is-on { stroke: #ff9a2e; filter: drop-shadow(0 0 3px #ff9a2e); }
+.cp3-small { fill: #ff9a2e; font-size: 10px; letter-spacing: .12em; opacity: .85; }
+.cp3-strip { fill: none; stroke: #ff9a2e; stroke-width: 1.2; opacity: .7; }
+.cp3-stript { fill: #ffbe7a; font-size: 11px; letter-spacing: .1em; }
+.cp3-cross line { stroke: #ff9a2e; stroke-width: 1.5; opacity: .6; }
 .cp3-bracket path { fill: none; stroke: #ff9a2e; stroke-width: 2; filter: drop-shadow(0 0 3px #ff9a2e); }
 .cp3-bracket text { fill: #ff9a2e; font-size: 12px; font-weight: 700; letter-spacing: .1em; }
-.cp3-css { position: absolute; inset: 0; pointer-events: none; display: none; }
-.cp3-on .cp3-css { display: block; }
-.cp3-css > div { pointer-events: none; }
-/* Elite's panels as glass: a faint amber tint, a sheen across, an edge lit where the glass is cut, the words lit in it */
-.cp3-panel { position: relative; width: 300px; padding: 12px 16px 10px; pointer-events: auto; font: 11px/1.5 'Space Mono', Consolas, monospace;
-  color: #ffd2a0; text-shadow: 0 0 6px rgba(255,140,40,.75), 0 0 1px rgba(255,190,120,.9);
-  background: linear-gradient(115deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 22%, rgba(255,255,255,0) 58%, rgba(255,255,255,.05) 64%, rgba(255,255,255,0) 72%),
-    linear-gradient(180deg, rgba(255,150,60,.13), rgba(255,120,30,.04) 55%, rgba(255,140,40,.09));
-  border: 1px solid rgba(255,170,90,.5); border-top: 2px solid rgba(255,170,80,.85); border-radius: 2px;
-  box-shadow: inset 0 0 28px rgba(255,140,40,.10), inset 0 1px 0 rgba(255,230,200,.35), 0 0 22px rgba(255,140,40,.14);
-  backdrop-filter: blur(1.5px) brightness(1.15); }
-.cp3-panel::after { content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(0deg, rgba(255,160,70,.045) 0 1px, transparent 1px 3px); }
-.cp3-panel h3 { margin: 4px 0 6px; padding-bottom: 3px; font-size: 10px; letter-spacing: .18em; color: #ffae5a; border-bottom: 1px solid rgba(255,154,46,.35); }
-.cp3-panel .cp3-big { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: #ffe2bd; letter-spacing: .06em; }
-.cp3-panel dl { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; margin: 4px 0 8px; }
-.cp3-panel dt { color: #ff9a2e; opacity: .85; } .cp3-panel dd { margin: 0; }
-.cp3-panel .cp3-note { opacity: .75; font-size: 10px; margin: 4px 0 8px; }
-.cp3-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 5px 0; }
-.cp3-panel button { font: 700 10px 'Space Mono', monospace; letter-spacing: .08em; color: #ffc37e; background: rgba(255,140,40,.08);
-  border: 1px solid rgba(255,154,46,.6); padding: 3px 8px; cursor: pointer; text-shadow: inherit; position: relative; z-index: 1; }
-.cp3-panel button:hover { color: #1b0c00; background: rgba(255,170,80,.85); text-shadow: none; }
-/* THE FLIGHT PLAN: a split-flap board in amber LEDs behind the glass, a row a level change */
-.cp3-plan { width: 410px; }
-.cp3-card { width: 250px; font-size: 10px; }
-.cp3-board { display: grid; gap: 2px; padding: 6px; margin: 2px 0 6px; border: 1px solid rgba(255,154,46,.3);
-  background: rgba(8,3,0,.45) radial-gradient(rgba(255,150,40,.09) 1px, transparent 1.3px) 0 0 / 3px 3px; }
-.cp3-flaprow { display: grid; grid-template-columns: repeat(38, 1fr); gap: 1px; }
-.cp3-flaprow i { position: relative; height: 15px; font: 700 10px/15px 'Space Mono', Consolas, monospace; font-style: normal; text-align: center;
-  color: #ffb347; background: linear-gradient(#170b02 50%, #0f0701 50%); text-shadow: 0 0 4px #ff9a2e, 0 0 1px #ffe0b0; transition: transform 40ms; }
-.cp3-flaprow i::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,.75); }
-.cp3-flaprow i.is-flip { transform: scaleY(.55); color: #ffe3b8; }
-.cp3-flaprow[data-st="next"] i { color: #ffe066; text-shadow: 0 0 6px #ffcc33, 0 0 1px #fff3c0; }
-.cp3-flaprow[data-st="flown"] i { color: rgba(255,179,71,.45); text-shadow: none; }
-.cp3-hint { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); margin: 0; display: none; font: 10px 'Space Mono', monospace; letter-spacing: .08em; color: rgba(255,154,46,.7); pointer-events: none; }
-.cp3-on .cp3-hint { display: block; }
+/* the console's two screens: lit LCDs in a bezel, not glass */
+.cp3-screen { width: 330px; padding: 10px 14px; pointer-events: auto; font: 11px/1.45 'Space Mono', Consolas, monospace; color: #ffc07a;
+  background: linear-gradient(180deg, rgba(26,12,2,.94), rgba(10,5,1,.96)); border: 3px solid #1c1e26; outline: 1px solid rgba(255,154,46,.35);
+  box-shadow: inset 0 0 30px rgba(255,120,20,.12), 0 0 18px rgba(255,140,40,.12); text-shadow: 0 0 5px rgba(255,140,40,.6); }
+.cp3-screen h3 { margin: 0 0 4px; font-size: 10px; letter-spacing: .18em; color: #ff9a2e; border-bottom: 1px solid rgba(255,154,46,.3); padding-bottom: 3px; }
+.cp3-screen .cp3-big { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: #ffe0b8; }
+.cp3-screen dl { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; margin: 4px 0 6px; }
+.cp3-screen dt { color: #ff9a2e; opacity: .85; } .cp3-screen dd { margin: 0; }
+.cp3-row { display: flex; gap: 5px; flex-wrap: wrap; margin: 4px 0; }
+.cp3-screen button { font: 700 10px 'Space Mono', monospace; letter-spacing: .06em; color: #ffc37e; background: rgba(255,140,40,.1);
+  border: 1px solid rgba(255,154,46,.55); padding: 3px 7px; cursor: pointer; }
+.cp3-screen button:hover, .cp3-screen button.is-on { color: #1b0c00; background: #ffb347; }
+/* THE EFB: a tablet over the cockpit (MSFS's), three sizes, popped out to its own window with ⇗ */
+.cp3-efb { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%); z-index: 20; display: flex; flex-direction: column;
+  background: #05070c; border: 10px solid #15171d; border-radius: 26px; box-shadow: 0 20px 60px rgba(0,0,0,.7), 0 0 0 1px #2a2d36; overflow: hidden; }
+.cp3-efb[hidden] { display: none; }
+.cp3-efb.is-s { width: 520px; height: 360px; } .cp3-efb.is-m { width: 820px; height: 560px; } .cp3-efb.is-l { width: min(1180px, 94vw); height: min(780px, 86vh); }
+.cp3-efb header { display: flex; align-items: center; gap: 10px; padding: 5px 12px; font: 11px 'Space Mono', monospace; color: #8a93ad; background: #0b0e15; }
+.cp3-efb header b { color: #5ee7ff; letter-spacing: .14em; } .cp3-efb header span { flex: 0 1 auto; }
+.cp3-efb__sizes { margin-left: auto; display: flex; gap: 3px; }
+.cp3-efb header button { font: 700 10px 'Space Mono', monospace; color: #c9d4f2; background: #161a24; border: 1px solid #2a3040; border-radius: 4px; padding: 2px 7px; cursor: pointer; }
+.cp3-efb iframe { flex: 1; width: 100%; border: 0; background: #05070c; }
+/* the taskbar: look round, the EFB, full screen, the keys */
+.cp3-taskbar { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 15; display: none; align-items: center; gap: 4px;
+  padding: 4px 10px; font: 10px 'Space Mono', monospace; color: #8a93ad; background: rgba(5,7,14,.82); border: 1px solid rgba(255,154,46,.35); border-radius: 4px; }
+.cp3-on .cp3-taskbar { display: flex; }
+.cp3-taskbar i { width: 1px; height: 18px; background: rgba(255,154,46,.3); margin: 0 6px; }
+.cp3-taskbar button { min-width: 28px; font: 700 11px 'Space Mono', monospace; color: #ffc37e; background: rgba(255,140,40,.08); border: 1px solid rgba(255,154,46,.5); padding: 3px 7px; cursor: pointer; user-select: none; }
+.cp3-taskbar button:hover { color: #1b0c00; background: #ffb347; }
+.cp3-keys { cursor: help; color: #ff9a2e; margin-left: 6px; }
 </style>
 </head>
 <body>

@@ -4,13 +4,13 @@
     <meta charset="UTF-8" />
 <script>
   // START (ISS-145 phase 5; SETTINGS ▸ START, localStorage soma-start): THE VESSEL sends a fresh start to the ship,
-  // THE CHANGING ROOM to changing.html.
+  // THE CHANGING ROOM to changing.html, THE COCKPIT to the ship's 3D cockpit.
   // An address of its own (a hash, a tile, a screen) or ?start=worlds always opens here; ?start=vessel (or changing) asks for it.
   (() => {
     try {
       const q = new URLSearchParams(location.search), s = q.get('start');
       if (location.hash.replace(/^#/, '') || q.has('tile') || q.has('screen') || s === 'worlds') return;
-      const pages = { vessel: './ship.html', changing: './changing.html' };
+      const pages = { vessel: './ship.html', changing: './changing.html', cockpit: './ship.html?view=cockpit' };
       const go = pages[s] ?? (s ? null : pages[localStorage.getItem('soma-start')]);
       if (go) location.replace(go);
     } catch { /* no storage: the default start */ }

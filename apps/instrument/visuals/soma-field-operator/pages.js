@@ -48,7 +48,7 @@ export const MAP = [
     // the Engine Room and its neighbours are screen roles of the main app (screens.js), each opening in its own window
     pages: [['index.html?screen=engine', 'THE ENGINE ROOM', [['index.html?screen=maintenance', 'THE MAINTENANCE DECK'],
       ['index.html?screen=usc', 'USC: THE CLAIMS'], ['tiles.html', 'THE TILES']]],
-      ['chart.html', 'THE CHART TABLE'], ['library.html', 'THE LIBRARY'], ['keys.html', 'THE KEYS'], ['sideways.html', 'SIDEWAYS'],
+      ['chart.html', 'THE CHART TABLE'], ['library.html', 'THE LIBRARY'], ['efb.html', 'THE EFB'], ['keys.html', 'THE KEYS'], ['sideways.html', 'SIDEWAYS'],
       ['overview.html', 'THE OVERVIEW']] },
 ];
 // THE SCALE (3 Dec): the fifth axis, the 21 floors, largest first, as the ELEVATOR lists them; each a link to the level

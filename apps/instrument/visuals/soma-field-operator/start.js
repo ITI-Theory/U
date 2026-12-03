@@ -1,11 +1,12 @@
 // start.js: START (ISS-145 phase 5; the author, 30 Nov: "what was silly is now actually worth pursuing ...
 // experimenting still"): where the Soma Machine starts when opened without an address: THE WORLDS (the default),
-// THE VESSEL (ship.html, the dock) or THE CHANGING ROOM (changing.html; the author, 1 Dec). The choice is kept in the
+// THE VESSEL (ship.html, the dock), THE CHANGING ROOM (changing.html; the author, 1 Dec) or THE COCKPIT (ship.html's 3D
+// cockpit; the author, 3 Dec: "make this the first screen into the app, controlled in settings"). The choice is kept in the
 // browser; index.html's first script acts on it.
 
 export const START_KEY = 'soma-start';
-export const STARTS = ['worlds', 'vessel', 'changing'];
-export const START_NAMES = { worlds: 'THE WORLDS', vessel: 'THE VESSEL', changing: 'THE CHANGING ROOM' };
+export const STARTS = ['worlds', 'vessel', 'changing', 'cockpit'];
+export const START_NAMES = { worlds: 'THE WORLDS', vessel: 'THE VESSEL', changing: 'THE CHANGING ROOM', cockpit: 'THE COCKPIT' };
 
 export function startChoice() {
   try { const s = localStorage.getItem(START_KEY); return STARTS.includes(s) ? s : 'worlds'; } catch { return 'worlds'; }

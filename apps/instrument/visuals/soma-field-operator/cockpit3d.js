@@ -157,7 +157,8 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#010207');
   const camera = new THREE.PerspectiveCamera(72, 1, 0.02, 3000);
-  const SEAT = new THREE.Vector3(0, 1.22, 0.42);
+  const SEAT = new THREE.Vector3(0, 1.34, 0.6);   // high and level: the outside fills the canopy, the desk a strip below (the author, 3 Dec)
+  const DASH_Y = 0.78;                             // the table's top
   camera.position.copy(SEAT);
   const look = { x: 0, y: 0, tx: 0, ty: 0 };
 
@@ -188,7 +189,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   scene.add(sun);
   scene.add(new THREE.AmbientLight('#26304a', 0.9));
   const key = new THREE.DirectionalLight('#fff1dc', 1.4); key.position.copy(LIGHT); scene.add(key);
-  const glow = new THREE.PointLight('#ff8a2a', 2.2, 3, 2); glow.position.set(0, 0.95, -0.75); scene.add(glow);
+  const glow = new THREE.PointLight('#ff8a2a', 2.2, 3, 2); glow.position.set(0, 0.9, -0.75); scene.add(glow);
 
   const outside = new THREE.Group();
   outside.position.set(12, 13, -100);
@@ -283,14 +284,14 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
           vec3 c = vec3(0.025, 0.028, 0.04) + top * (line * vec3(0.5, 0.24, 0.06) * (0.07 + 0.75 * near) + vec3(0.05, 0.03, 0.02) * near);
           gl_FragColor = vec4(c, 1.0); }`,
     }));
-    dash.position.set(0, 0.84, 0.0);
+    dash.position.set(0, DASH_Y, 0.0);
     cage.add(dash);
     const edge = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), holoLine(0.55));
     edge.position.copy(dash.position);
     cage.add(edge);
     // its face: a skirt down to the floor
-    const skirt = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.2, 0.84, 48, 1, true, Math.PI * 1.08 + Math.PI / 2, Math.PI * 0.84), metal);
-    skirt.scale.set(1, 1, 1.25 / 1.5); skirt.position.set(0, 0.42, 0); skirt.rotation.y = Math.PI;
+    const skirt = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.2, DASH_Y, 48, 1, true, Math.PI * 1.08 + Math.PI / 2, Math.PI * 0.84), metal);
+    skirt.scale.set(1, 1, 1.25 / 1.5); skirt.position.set(0, DASH_Y / 2, 0); skirt.rotation.y = Math.PI;
     cage.add(skirt);
     const floor = new THREE.Mesh(new THREE.CircleGeometry(2.6, 48), new THREE.MeshStandardMaterial({ color: '#05060a', metalness: 0.3, roughness: 0.9 }));
     floor.rotation.x = -Math.PI / 2; floor.position.y = 0.02;
@@ -300,7 +301,17 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   // ---------------------------------------------------------------- the holograms on the dash
   const holos = new THREE.Group();
   scene.add(holos);
-  const DOME = new THREE.Vector3(0, 0.92, -0.86), DOME_R = 0.26;
+  const DOME = new THREE.Vector3(0, 0.78 + 0.004, -0.86), DOME_R = 0.26;
+  // a socket in the table for each hologram: a dark recess and its lit rim, the dome standing in it (flush, not floating)
+  const socket = (at, r, color) => {
+    const g = new THREE.Group(); g.position.copy(at).setY(0.78 + 0.001);
+    const well = new THREE.Mesh(new THREE.CircleGeometry(r * 1.08, 64), new THREE.MeshBasicMaterial({ color: '#030305' }));
+    well.rotation.x = -Math.PI / 2; g.add(well);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(r * 1.1, 0.006, 8, 96), new THREE.MeshBasicMaterial({ color }));
+    rim.rotation.x = Math.PI / 2; g.add(rim);
+    holos.add(g);
+  };
+  socket(DOME, DOME_R, HUD);
   const dome = new THREE.Group();
   dome.position.copy(DOME);
   holos.add(dome);
@@ -361,7 +372,8 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   });
   fan.visible = false;
   // the target's hologram (left, as Elite's) and the ship's (right)
-  const TARGET = new THREE.Vector3(-0.66, 0.97, -0.74), SHIPHOLO = new THREE.Vector3(0.66, 0.97, -0.74);
+  const TARGET = new THREE.Vector3(-0.62, 0.78 + 0.004, -0.72), SHIPHOLO = new THREE.Vector3(0.62, 0.78 + 0.004, -0.72);
+  socket(TARGET, 0.12, HUD); socket(SHIPHOLO, 0.12, CYAN);
   const targetStand = new THREE.Group(); targetStand.position.copy(TARGET); holos.add(targetStand);
   targetStand.add(domeLines(0.12, HUD, 0.35));
   let targetBall = null, targetName = null;
@@ -385,67 +397,186 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   }
   const shipName = label('THE VESSEL', { color: CYAN, size: 0.02 }); shipName.position.set(0, 0.21, 0); shipStand.add(shipName);
 
-  // ---------------------------------------------------------------- the HUD: SVG over the canopy, and Elite's two panels
+  // ---------------------------------------------------------------- THE HUD on the glass, and everything else IN the cockpit
+  // (the author, 3 Dec 20:25: "the HUD becomes a proper HUD, and all else is IN the cockpit"; Elite's chaff and
+  // point-defence gauges curving down the sides of the glass: "one of them vertical represents the levels, with a marker
+  // where we are, and where the next destination level is: two triangle cursors"; the other a setting, Φ for now)
   const hud = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   hud.setAttribute('class', 'cp3-hud');
   container.append(hud);
-  // Elite's two panels as glass hung in the cockpit (the author, 3 Dec: "the left and right HUDs need to change to
-  // glass"): HTML, so sharp and clickable, placed in the scene by CSS3DRenderer beside the great struts, facing the seat;
-  // they move with the head as the cage does
   const css = new CSS3DRenderer();
   css.domElement.className = 'cp3-css';
   container.insertBefore(css.domElement, hud);
-  // the right pane is THE FLIGHT PLAN (the author, 3 Dec: "on the right we need a LED glass display of the flight plan and
-  // level changes ... a flip plan per level"): a split-flap board in amber LEDs, a row a level change; the target's facts
-  // go on a small card over its hologram, where Elite shows them
-  const nav = document.createElement('section'); nav.className = 'cp3-panel cp3-panel--left';
-  const tgt = document.createElement('section'); tgt.className = 'cp3-panel cp3-panel--right cp3-plan';
-  const card = document.createElement('section'); card.className = 'cp3-panel cp3-card';
-  const PX = 0.0016;                                           // a CSS pixel in the cockpit's metres
-  for (const [el, pos, aim, scale] of [[nav, [-0.9, 1.45, -1.02], 0.2, PX], [tgt, [0.88, 1.38, -1.02], -0.2, PX * 1.05], [card, [-0.6, 1.1, -0.7], 0.1, PX * 0.72]]) {
+  // the two screens set in the console (Elite's lower left and right): TARGET and SHIP; HTML placed in the scene
+  const left = document.createElement('section'); left.className = 'cp3-screen cp3-screen--left';
+  const right = document.createElement('section'); right.className = 'cp3-screen cp3-screen--right';
+  for (const [el, sx] of [[left, -1], [right, 1]]) {
     const o = new CSS3DObject(el);
-    o.position.set(...pos);
-    o.scale.setScalar(scale);
-    // nearly square to the view (a panel turned to face the seat reads as a trapezoid through this lens), pitched as
-    // the view is, and turned a little towards the middle: Elite's angle, still readable
-    o.rotation.set(-0.12, aim, 0, 'YXZ');
+    o.position.set(sx * 0.9, DASH_Y + 0.17, -0.36);
+    o.scale.setScalar(0.00108);
+    o.rotation.set(-0.3, -sx * 0.42, 0, 'YXZ');            // tilted back on the console's wing, turned to the seat, still readable
     scene.add(o);
   }
-  const hint = document.createElement('p'); hint.className = 'cp3-hint';
-  hint.textContent = 'MOUSE: look · CLICK THE DOME: the worlds · ↑ ↓ or the arc: the floor · ← →: the date · 1–5: a world · M: the dome · P: plan this floor · N: next leg · F: full screen · SPACE: the horn · ESC: go outside';
-  container.append(hint);
+  // THE EFB's tablet on the dash: a click (or Tab) and it opens as the EFB (efb.html, MSFS's Electronic Flight Bag)
+  const tablet = new THREE.Group();
+  {
+    const face = document.createElement('canvas'); face.width = 512; face.height = 340;
+    const c = face.getContext('2d');
+    c.fillStyle = '#0b0f17'; c.fillRect(0, 0, 512, 340);
+    c.fillStyle = '#141b28'; c.fillRect(0, 0, 70, 340); c.fillRect(0, 300, 512, 40);
+    c.strokeStyle = '#ff9a2e'; c.lineWidth = 4; c.beginPath();
+    for (const [x, y] of [[110, 260], [190, 200], [270, 220], [350, 120], [440, 80]]) c.lineTo(x, y);
+    c.stroke();
+    c.fillStyle = '#5ee7ff'; for (const [x, y] of [[110, 260], [190, 200], [270, 220], [350, 120], [440, 80]]) { c.beginPath(); c.arc(x, y, 8, 0, 7); c.fill(); }
+    c.fillStyle = '#c9d4f2'; c.font = 'bold 30px monospace'; c.fillText('EFB', 96, 50);
+    for (let k = 0; k < 5; k++) { c.fillStyle = '#ff9a2e'; c.fillRect(20, 40 + k * 52, 30, 30); }
+    const tex = new THREE.CanvasTexture(face); tex.colorSpace = THREE.SRGBColorSpace;
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.145, 0.01), [metal, metal, metal, metal, new THREE.MeshBasicMaterial({ map: tex }), metal]);
+    body.userData.act = 'efb';
+    tablet.add(body);
+    const stand = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.08, 0.012), metal);
+    stand.position.set(0, -0.06, -0.03); stand.rotation.x = 0.6; tablet.add(stand);
+    tablet.position.set(0.34, DASH_Y + 0.07, -0.5);
+    tablet.lookAt(SEAT); tablet.rotateX(-0.35);
+    scene.add(tablet);
+    tablet.userData.hit = body;
+  }
+  const efb = document.createElement('section');
+  efb.className = 'cp3-efb is-m';
+  efb.hidden = true;
+  efb.innerHTML = `<header><b>EFB</b><span>THE ELECTRONIC FLIGHT BAG</span><span class="cp3-efb__sizes">${['s', 'm', 'l'].map(z => `<button type="button" data-size="${z}">${z.toUpperCase()}</button>`).join('')}</span>
+    <button type="button" data-efb="pop" title="Pop it out into its own window (a second screen, a tablet)">⇗</button><button type="button" data-efb="close" title="Put it down (Tab)">×</button></header>
+    <iframe title="The EFB" src="about:blank"></iframe>`;
+  container.append(efb);
+  function openEfb(on = efb.hidden) {
+    efb.hidden = !on;
+    const f = efb.querySelector('iframe');
+    if (on && f.getAttribute('src') === 'about:blank') f.src = './efb.html?embed=1';
+    if (on) publish();
+  }
+  efb.addEventListener('click', e => {
+    const z = e.target.closest('[data-size]'); if (z) { efb.className = `cp3-efb is-${z.dataset.size}`; return; }
+    const b = e.target.closest('[data-efb]'); if (!b) return;
+    if (b.dataset.efb === 'pop') { window.open('./efb.html', 'soma-efb', 'popup,width=1120,height=760'); openEfb(false); }
+    else openEfb(false);
+  });
+  // the taskbar: look round with the arrows (held), back to the front, the EFB, full screen; the keys in its tooltip
+  const bar = document.createElement('nav');
+  bar.className = 'cp3-taskbar';
+  bar.innerHTML = `<span>LOOK</span>${[['l', '◀', 'Look left'], ['u', '▲', 'Look up'], ['d', '▼', 'Look down'], ['r', '▶', 'Look right'], ['c', '⊙', 'Look ahead']].map(([k, t, h]) => `<button type="button" data-look="${k}" title="${h}">${t}</button>`).join('')}
+    <i></i><button type="button" data-bar="efb" title="The EFB (Tab)">▭ EFB</button><button type="button" data-bar="full" title="Full screen (F)">⛶ FULL</button>
+    <span class="cp3-keys" title="↑ ↓ the floor · ← → the date · N the next leg · P plan this floor · M the dome · 1–5 a world · Tab the EFB · Space the horn · F full screen · Esc outside">KEYS ⓘ</span>`;
+  container.append(bar);
+  for (const b of [...bar.querySelectorAll('button'), ...efb.querySelectorAll('button')]) b.classList.add('ui-own');
+  const pan = { x: 0, y: 0 };
+  let panTimer = 0;
+  const panStep = k => {
+    if (k === 'c') { pan.x = pan.y = 0; return; }
+    pan.x = THREE.MathUtils.clamp(pan.x + (k === 'l' ? 0.04 : k === 'r' ? -0.04 : 0), -1.3, 1.3);
+    pan.y = THREE.MathUtils.clamp(pan.y + (k === 'u' ? 0.03 : k === 'd' ? -0.03 : 0), -0.5, 0.45);
+  };
+  bar.addEventListener('pointerdown', e => {
+    const b = e.target.closest('[data-look]'); if (!b) return;
+    panStep(b.dataset.look); clearInterval(panTimer);
+    if (b.dataset.look !== 'c') panTimer = setInterval(() => panStep(b.dataset.look), 30);
+  });
+  addEventListener('pointerup', () => clearInterval(panTimer));
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('[data-bar]'); if (!b) return;
+    if (b.dataset.bar === 'efb') openEfb();
+    else if (document.fullscreenElement) document.exitFullscreen?.(); else document.documentElement.requestFullscreen?.({ navigationUI: 'hide' });
+  });
   let W = 1, H = 1;
 
-  function arcPoint(t) {                                       // the televator: a quadratic arc over the canopy
-    const x0 = W * 0.22, x1 = W * 0.78, y0 = H * 0.2, cy = H * -0.07;
-    const x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * (W / 2) + t * t * x1;
-    const y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t * t * y0;
-    return [x, y];
+  // ---------------------------------------------------------------- the route: waypoints, each a zoom (a floor), a world, a place
+  // MY ROUTE (tour.js's `soma-route`, the same route the app, the worlds and the [T]-Elevator show): a waypoint is a
+  // view; its floor (level=) makes it a zoom change, its world (world=) a target, its place (voyage=) a stop in the app
+  const ROUTE = 'soma-route';
+  const flown = [];                                           // { from, to, at } floor indices, this flight
+  let flying = 0;
+  const readRoute = () => { try { return JSON.parse(localStorage.getItem(ROUTE) || '[]'); } catch { return []; } };
+  const writeRoute = r => { try { localStorage.setItem(ROUTE, JSON.stringify(r.slice(0, 24))); } catch { /* private mode */ } dispatchEvent(new CustomEvent('soma-route')); };
+  const floorOfView = v => floors.findIndex(f => f.id === new URLSearchParams(v).get('level'));
+  const planFloors = () => readRoute().map(st => floorOfView(st.view ?? '')).filter(i => i >= 0);
+  // the next waypoint: the first in the route that is not where we are (a zoom, or a world to target)
+  function nextWaypoint() {
+    const lv = getLevel();
+    for (const [k, st] of readRoute().entries()) {
+      const q = new URLSearchParams(st.view ?? ''), f = floorOfView(st.view ?? ''), w = q.get('world');
+      if ((f >= 0 && f !== lv) || (w && w !== targetId)) return { k, floor: f, world: w, place: q.get('voyage'), label: st.label ?? null };
+    }
+    return null;
   }
+  function logLeg(from, to) { if (from !== to) { flown.push({ from, to, at: Date.now() }); if (flown.length > 40) flown.shift(); } }
+  function goFloor(i) { const lv = getLevel(); if (i === lv || i < 0) return; logLeg(lv, i); setLevel(i); publish(); }
+  function nextLeg() {
+    const n = nextWaypoint();
+    if (!n) { clearInterval(flying); flying = 0; return false; }
+    if (n.world && bodies.some(b => b.id === n.world)) select(n.world);
+    if (n.floor >= 0) goFloor(n.floor);
+    // a waypoint reached leaves the plan, as a nav system sequences to the next
+    const r = readRoute(); r.splice(n.k, 1); writeRoute(r);
+    return true;
+  }
+
+  // ---------------------------------------------------------------- the right gauge: a setting (Φ for now; the date; none)
+  const GAUGES = [['phi', 'Φ · THE FIELD'], ['date', 'THE DATE'], ['none', 'NONE']];
+  let gauge = (() => { try { const g = localStorage.getItem('soma-cockpit-gauge'); return GAUGES.some(x => x[0] === g) ? g : 'phi'; } catch { return 'phi'; } })();
+  const setGauge = g => { gauge = GAUGES.some(x => x[0] === g) ? g : 'phi'; try { localStorage.setItem('soma-cockpit-gauge', gauge); } catch { /* private */ } refresh(); };
+  let phi = THREE.MathUtils.clamp(Number(params.get('phi') ?? 0.5) || 0.5, 0, 1);
+  const setPhi = v => { phi = THREE.MathUtils.clamp(Math.round(v * 20) / 20, 0, 1); const q = new URLSearchParams(location.search); q.set('phi', phi.toFixed(2)); history.replaceState(null, '', `${location.pathname}?${q}`); refresh(); };
+
+  // the gauges' curves: down the sides of the glass, bowing out as the canopy does (t 0 at the top)
+  const gaugePoint = (side, t) => {
+    const x0 = side < 0 ? W * 0.17 : W * 0.83, xc = side < 0 ? W * 0.115 : W * 0.885, y0 = H * 0.24, y1 = H * 0.74;
+    return [(1 - t) ** 2 * x0 + 2 * (1 - t) * t * xc + t * t * x0, (1 - t) ** 2 * y0 + 2 * (1 - t) * t * ((y0 + y1) / 2) + t * t * y1];
+  };
+  const curve = side => Array.from({ length: 33 }, (_, k) => gaugePoint(side, k / 32).map(v => v.toFixed(1)).join(' ')).join(',');
+  const short = i => floors[i].label.toUpperCase().replace(/\s*\/\s*/g, '/');
   function drawHud() {
-    const lv = getLevel(), f = floors[lv], n = floors.length;
-    const [ax0, ay0] = arcPoint(0), [ax1, ay1] = arcPoint(1);
-    const pts = Array.from({ length: 41 }, (_, k) => arcPoint(k / 40).map(v => v.toFixed(1)).join(' '));
-    let s = `<polyline class="cp3-arc" points="${pts.join(',')}" />`;
+    const lv = getLevel(), n = floors.length, nx = nextWaypoint();
+    let s = `<polyline class="cp3-gauge" points="${curve(-1)}" />`;
+    // THE FLOORS: the largest at the top; a tick a floor, ▶ where we are, ▷ the next waypoint's floor
     for (let i = 0; i < n; i++) {
-      const [x, y] = arcPoint(i / (n - 1)), here = i === lv;
-      s += `<g class="cp3-tick${here ? ' is-here' : ''}" data-floor="${i}"><line x1="${x}" y1="${y}" x2="${x}" y2="${y + (here ? 18 : i % 5 === 0 ? 12 : 7)}" />`
-        + `<rect x="${x - 9}" y="${y - 10}" width="18" height="34" fill="transparent" /><title>${i + 1} · ${esc(floors[i].label)}</title></g>`;
+      const [x, y] = gaugePoint(-1, 1 - i / (n - 1)), here = i === lv;
+      s += `<g class="cp3-tick${here ? ' is-here' : ''}" data-floor="${i}"><line x1="${x}" y1="${y}" x2="${x + (here ? 14 : i % 5 === 0 ? 10 : 6)}" y2="${y}" />`
+        + `<rect x="${x - 16}" y="${y - 6}" width="34" height="12" fill="transparent" /><title>${i + 1} · ${esc(floors[i].label)}</title></g>`;
     }
-    const [hx, hy] = arcPoint(lv / (n - 1));
-    s += `<path class="cp3-here" d="M${hx - 8} ${hy - 16} L${hx + 8} ${hy - 16} L${hx} ${hy - 4} Z" />`
-      + `<text class="cp3-floor" x="${W / 2}" y="${H * 0.115 + 12}" text-anchor="middle">FLOOR ${lv + 1}/${n} · ${esc(f.label.toUpperCase())}</text>`
-      + `<text class="cp3-small" x="${ax0 + 6}" y="${ay0 - 22}" text-anchor="end">${esc(floors[0].label.toUpperCase())}</text>`
-      + `<text class="cp3-small" x="${ax1 - 6}" y="${ay1 - 22}" text-anchor="start">${esc(floors[n - 1].label.toUpperCase())}</text>`
-      + `<text class="cp3-small cp3-cyan" x="${W / 2}" y="${H * 0.145 + 12}" text-anchor="middle">THE [T]-ELEVATOR · ↑ ↓ OR CLICK A FLOOR</text>`;
-    // SpaceEngine's heading tape, under the arc, and the crosshair
-    const yaw = THREE.MathUtils.radToDeg(look.x) * 30, cx = W / 2, ty = H * 0.225;
-    s += `<g class="cp3-tape"><line x1="${cx - 160}" y1="${ty}" x2="${cx + 160}" y2="${ty}" />`;
-    for (let d = Math.ceil((yaw - 40) / 5) * 5; d <= yaw + 40; d += 5) {
-      const x = cx + (d - yaw) * 4;
-      s += `<line x1="${x}" y1="${ty}" x2="${x}" y2="${ty - (d % 15 === 0 ? 8 : 4)}" />${d % 15 === 0 ? `<text x="${x}" y="${ty - 11}" text-anchor="middle">${(((d % 360) + 360) % 360).toString().padStart(3, '0')}</text>` : ''}`;
+    const [hx, hy] = gaugePoint(-1, 1 - lv / (n - 1));
+    s += `<path class="cp3-cursor" d="M${hx - 20} ${hy - 6} L${hx - 8} ${hy} L${hx - 20} ${hy + 6} Z" /><text class="cp3-glabel is-here" x="${hx + 18}" y="${hy + 4}">${lv + 1} ${esc(short(lv))}</text>`;
+    if (nx?.floor >= 0) {
+      const [px, py] = gaugePoint(-1, 1 - nx.floor / (n - 1));
+      s += `<path class="cp3-cursor is-next" d="M${px - 20} ${py - 6} L${px - 8} ${py} L${px - 20} ${py + 6} Z" /><text class="cp3-glabel is-next" x="${px + 18}" y="${py + 4}">NEXT ${nx.floor + 1} ${esc(short(nx.floor))}</text>`;
     }
-    s += `<path d="M${cx - 5} ${ty + 8} L${cx + 5} ${ty + 8} L${cx} ${ty + 2} Z" /></g>`;
+    const [tx0, ty0] = gaugePoint(-1, 0);
+    s += `<text class="cp3-small" x="${tx0}" y="${ty0 - 14}" text-anchor="middle">THE FLOORS</text>`;
+    // the right gauge, as set: Φ in segments (Elite's point-defence bars), or the date's eras, or none
+    if (gauge !== 'none') {
+      s += `<polyline class="cp3-gauge" points="${curve(1)}" />`;
+      const [rx0, ry0] = gaugePoint(1, 0);
+      if (gauge === 'phi') {
+        const seg = 20;
+        for (let k = 0; k < seg; k++) {
+          const t = 1 - (k + 0.5) / seg, [x, y] = gaugePoint(1, t), on = (k + 0.5) / seg <= phi;
+          s += `<line class="cp3-seg${on ? ' is-on' : ''}" x1="${x - 4}" y1="${y}" x2="${x - 16}" y2="${y}" />`;
+        }
+        const [px, py] = gaugePoint(1, 1 - phi);
+        s += `<text class="cp3-glabel is-here" x="${px - 22}" y="${py + 4}" text-anchor="end">Φ ${phi.toFixed(2)}</text>`;
+        s += `<rect class="cp3-gaugehit" data-gauge="phi" x="${W * 0.8}" y="${H * 0.22}" width="${W * 0.1}" height="${H * 0.54}" fill="transparent" />`;
+      } else {
+        const e = getEra(), m = eras.length;
+        for (let k = 0; k < m; k += Math.max(1, Math.round(m / 24))) { const [x, y] = gaugePoint(1, k / (m - 1)); s += `<line class="cp3-seg" x1="${x - 4}" y1="${y}" x2="${x - 10}" y2="${y}" />`; }
+        const [ex, ey] = gaugePoint(1, e < 0 ? 1 : e / (m - 1));
+        s += `<path class="cp3-cursor" d="M${ex + 20} ${ey - 6} L${ex + 8} ${ey} L${ex + 20} ${ey + 6} Z" /><text class="cp3-glabel is-here" x="${ex - 16}" y="${ey + 4}" text-anchor="end">${esc(e < 0 ? 'TODAY' : eras[e].label.toUpperCase())}</text>`;
+      }
+      s += `<text class="cp3-small" x="${rx0}" y="${ry0 - 14}" text-anchor="middle">${esc(GAUGES.find(g => g[0] === gauge)[1])}</text>`;
+    }
+    // the info strips along the top of the glass (Elite's): where, what next; the target and the clock
+    const w = bodies.find(b => b.id === targetId), clock = new Date().toTimeString().slice(0, 8);
+    s += `<polyline class="cp3-strip" points="${W * 0.2},${H * 0.085} ${W * 0.43},${H * 0.06}" /><polyline class="cp3-strip" points="${W * 0.57},${H * 0.06} ${W * 0.8},${H * 0.085}" />`
+      + `<text class="cp3-stript" x="${W * 0.205}" y="${H * 0.075}" transform="rotate(-3.6 ${W * 0.205} ${H * 0.075})">NAV · ${lv + 1}/${n} ${esc(floors[lv].label.toUpperCase())}${nx ? ` · NEXT ${esc(nx.floor >= 0 ? short(nx.floor) : (nx.world ?? '').toUpperCase())}` : ' · NO ROUTE'}</text>`
+      + `<text class="cp3-stript" x="${W * 0.795}" y="${H * 0.075}" text-anchor="end" transform="rotate(3.6 ${W * 0.795} ${H * 0.075})">INFO · TARGET ${esc(w.name)} ${esc(spaced(w.class).toUpperCase())} · ${clock}</text>`;
+    const cx = W / 2;
     s += `<g class="cp3-cross"><line x1="${cx - 22}" y1="${H / 2}" x2="${cx - 8}" y2="${H / 2}" /><line x1="${cx + 8}" y1="${H / 2}" x2="${cx + 22}" y2="${H / 2}" /><line x1="${cx}" y1="${H / 2 - 22}" x2="${cx}" y2="${H / 2 - 8}" /><line x1="${cx}" y1="${H / 2 + 8}" x2="${cx}" y2="${H / 2 + 22}" /></g>`;
     s += '<g class="cp3-bracket"></g>';
     hud.innerHTML = s;
@@ -456,113 +587,57 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     const g = hud.querySelector('.cp3-bracket');
     if (!g || !outsideWorld) return;
     outsideWorld.getWorldPosition(v3).project(camera);
-    if (v3.z > 1) { g.innerHTML = ''; return; }
+    if (v3.z > 1 || Math.abs(v3.x) > 1.2 || Math.abs(v3.y) > 1.2) { g.innerHTML = ''; return; }
     const x = (v3.x + 1) / 2 * W, y = (1 - v3.y) / 2 * H, w = bodies.find(b => b.id === targetId);
-    // the bracket round the world as it looks from the seat (its edge, projected), never under 22 px
     const edge = outsideWorld.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion).multiplyScalar(outsideWorld.geometry.parameters.radius)).project(camera);
     const r = Math.max(22, Math.abs((edge.x + 1) / 2 * W - x) * 1.08);
     g.innerHTML = `<path d="M${x - r} ${y - r + 9} L${x - r} ${y - r} L${x - r + 9} ${y - r} M${x + r - 9} ${y - r} L${x + r} ${y - r} L${x + r} ${y - r + 9} M${x + r} ${y + r - 9} L${x + r} ${y + r} L${x + r - 9} ${y + r} M${x - r + 9} ${y + r} L${x - r} ${y + r} L${x - r} ${y + r - 9}" />`
-      // its words to the right, or to the left where the flight plan's glass would be under them
-      + (() => { const left = x + r + 190 > W * 0.63, tx = left ? x - r - 8 : x + r + 8, an = left ? 'end' : 'start';
-        return `<text x="${tx}" y="${y - 6}" text-anchor="${an}">${esc(w.name)}</text><text class="cp3-small" x="${tx}" y="${y + 9}" text-anchor="${an}">${esc(spaced(w.class).toUpperCase())} · ${fmt(w.radius_km)} KM</text>`; })();
+      + `<text x="${x + r + 8}" y="${y - 6}">${esc(w.name)}</text><text class="cp3-small" x="${x + r + 8}" y="${y + 9}">${esc(spaced(w.class).toUpperCase())} · ${fmt(w.radius_km)} KM</text>`;
   }
   const fmt = n => Number(n).toLocaleString('en-GB');
   const spaced = c => String(c).replace(/([a-z])([A-Z])/g, '$1 $2');
   function drawPanels() {
-    const lv = getLevel(), f = floors[lv], era = eras[getEra()];
-    const scale = f.length_scale?.display ?? f.length_scale ?? '';
-    nav.innerHTML = `<h3>NAV · THE FLOOR</h3><p class="cp3-big">${lv + 1} · ${esc(f.label.toUpperCase())}</p>
-      <dl><dt>SCALE</dt><dd>${esc(String(scale).replace('[object Object]', ''))}</dd><dt>ITS CLOCK</dt><dd>${esc(f.response_time ?? '')}</dd>
-      <dt>FIELD</dt><dd>${esc([f.rank, f.form && f.form !== 'other' ? f.form : ''].filter(Boolean).join(', ') || '—')}</dd></dl>
-      <div class="cp3-row"><button type="button" data-act="down">▼ DOWN</button><button type="button" data-act="up">▲ UP</button></div>
-      <h3>THE DATE</h3><p class="cp3-big">${era ? `${esc(era.label)}` : 'TODAY'}</p><p>${era ? `${esc(era.band?.toUpperCase?.() ?? '')} · ${esc(era.time?.display ?? '')}` : 'now, the band and the era unset'}</p>
-      <div class="cp3-row"><button type="button" data-act="earlier">◂ EARLIER</button><button type="button" data-act="later">LATER ▸</button><button type="button" data-act="now">NOW</button></div>`;
-    nav.insertAdjacentHTML('beforeend', `<div class="cp3-row"><button type="button" data-act="leave">◂ GO OUTSIDE</button><button type="button" data-act="app">THE APP ▸</button><button type="button" data-act="horn">♪ HORN</button></div>`);
+    const lv = getLevel(), f = floors[lv], era = eras[getEra()], nx = nextWaypoint();
+    const scale = String(f.length_scale?.display ?? f.length_scale ?? '').replace('[object Object]', '');
     const w = bodies.find(b => b.id === targetId);
     const g = w.mass_earth && w.radius_km ? w.mass_earth / (w.radius_km / 6371) ** 2 : null;
     const o = w.orbit ?? {};
-    card.innerHTML = `<h3>TARGET · ${esc(w.name)} · ${esc(w.kind.toUpperCase())}</h3>
-      <dl><dt>CLASS</dt><dd>${esc(spaced(w.class))}</dd><dt>RADIUS</dt><dd>${fmt(w.radius_km)} km</dd>${g ? `<dt>GRAVITY</dt><dd>${g.toFixed(2)} g</dd>` : ''}
+    left.innerHTML = `<h3>TARGET · ${esc(w.name)}</h3><p class="cp3-big">${esc(w.kind.toUpperCase())} · ${esc(spaced(w.class))}</p>
+      <dl><dt>RADIUS</dt><dd>${fmt(w.radius_km)} km</dd>${g ? `<dt>GRAVITY</dt><dd>${g.toFixed(2)} g</dd>` : ''}
       <dt>ORBITS</dt><dd>${esc(w.ParentBody)} · a ${o.SemiMajorAxis} AU · e ${o.Eccentricity ?? 0}</dd>${w.RotationPeriod ? `<dt>DAY</dt><dd>${w.RotationPeriod} h</dd>` : ''}</dl>
+      <div class="cp3-row">${bodies.map((b, k) => `<button type="button" data-world="${b.id}" class="${b.id === targetId ? 'is-on' : ''}" title="${esc(b.note)}">${k + 1} ${esc(b.name)}</button>`).join('')}</div>
       <div class="cp3-row"><button type="button" data-act="dome">${domeOpen ? '◉ CLOSE THE DOME' : '◎ THE WORLDS'}</button></div>`;
-    if (!tgt.querySelector('.cp3-board')) {
-      tgt.innerHTML = `<h3>FLIGHT PLAN · <span class="cp3-plan-head"></span></h3><div class="cp3-board" aria-label="The flight plan, a row a level change"></div>
-        <div class="cp3-row"><button type="button" data-act="plan-add">+ THIS FLOOR</button><button type="button" data-act="plan-fly">▶ FLY THE PLAN</button>
-        <button type="button" data-act="plan-next">⏭ NEXT LEG</button><button type="button" data-act="plan-clear">CLEAR</button></div>`;
-    }
-    const plan = planFloors();
-    tgt.querySelector('.cp3-plan-head').textContent = `MY ROUTE · ${plan.length} FLOOR${plan.length === 1 ? '' : 'S'} · NOW ${lv + 1}/${floors.length}${flying ? ' · FLYING' : ''}`;
-    tgt.querySelector('[data-act="plan-fly"]').textContent = flying ? '❚❚ HOLD' : '▶ FLY THE PLAN';
-    const lines = planRows();
-    flap(tgt.querySelector('.cp3-board'), lines.length ? lines : ['   NO PLAN: + THIS FLOOR, OR A ROUTE', '   FROM THE APP (MY ROUTE)']);
+    right.innerHTML = `<h3>SHIP · FLOOR ${lv + 1}/${floors.length}</h3><p class="cp3-big">${esc(f.label.toUpperCase())}</p>
+      <dl><dt>SCALE</dt><dd>${esc(scale)}</dd><dt>CLOCK</dt><dd>${esc(f.response_time ?? '')}</dd><dt>DATE</dt><dd>${era ? esc(era.label) : 'today'}</dd>
+      <dt>NEXT</dt><dd>${nx ? esc(nx.floor >= 0 ? `${nx.floor + 1} ${short(nx.floor)}` : '') + (nx.world ? ` · ${esc(nx.world.toUpperCase())}` : '') : 'no route: the EFB'}</dd></dl>
+      <div class="cp3-row"><button type="button" data-act="down">▼</button><button type="button" data-act="up">▲</button><button type="button" data-act="earlier">◂ DATE</button><button type="button" data-act="later">DATE ▸</button><button type="button" data-act="plan-next">⏭ NEXT</button></div>
+      <div class="cp3-row"><button type="button" data-act="efb">▭ EFB</button><button type="button" data-act="gauge">GAUGE: ${esc(GAUGES.find(x => x[0] === gauge)[1])} ⇄</button><button type="button" data-act="horn">♪</button></div>
+      <div class="cp3-row"><button type="button" data-act="leave">◂ OUTSIDE</button><button type="button" data-act="app">THE APP ▸</button></div>`;
+    // the cockpit's own buttons keep their own look (the app's look, theme.js, passes .ui-own by)
+    for (const b of [...left.querySelectorAll('button'), ...right.querySelectorAll('button')]) b.classList.add('ui-own');
   }
-  function refresh() { drawHud(); drawPanels(); }
+  function refresh() { drawHud(); drawPanels(); publish(); }
 
-  // ---------------------------------------------------------------- the flight plan: flown legs, and MY ROUTE ahead
-  const ROUTE = 'soma-route';
-  const flown = [];                                           // { from, to } floor indices, this flight
-  let flying = 0;
-  const readRoute = () => { try { return JSON.parse(localStorage.getItem(ROUTE) || '[]'); } catch { return []; } };
-  const writeRoute = r => { try { localStorage.setItem(ROUTE, JSON.stringify(r.slice(0, 24))); } catch { /* private mode */ } dispatchEvent(new CustomEvent('soma-route')); };
-  const floorOfView = v => floors.findIndex(f => f.id === new URLSearchParams(v).get('level'));
-  // the plan's floors (a route step without a floor, a place only, is kept in the route but not a level change here)
-  const planFloors = () => readRoute().map(st => floorOfView(st.view ?? '')).filter(i => i >= 0);
-  const shortName = i => floors[i].label.toUpperCase().replace(/\s*\/\s*/g, '/').replace(/[^A-Z/ -]/g, '').slice(0, 11);
-  const decades = (a, b) => {
-    const e = i => Number(String(floors[i].length_scale?.display ?? floors[i].length_scale ?? '').match(/10\^?(-?\d+(?:\.\d+)?)/)?.[1] ?? i);
-    const d = Math.round(e(b) - e(a));
-    return `${d > 0 ? '▲' : d < 0 ? '▼' : '='}${Math.abs(d)}`.padEnd(4);
-  };
-  // the board's rows: the last legs flown, NOW, then the plan's legs from here, each a level change
-  function planRows() {
-    const lv = getLevel(), rows = [];
-    for (const l of flown.slice(-3)) rows.push({ a: l.from, b: l.to, st: 'FLOWN' });
-    const plan = planFloors();
-    let from = lv, k = 0;
-    for (const to of plan) {
-      if (to === from) continue;
-      rows.push({ a: from, b: to, st: k === 0 ? 'NEXT' : 'PLAN' });
-      from = to; k++;
-      if (rows.length >= 9) break;
-    }
-    return rows.map((r, i) => `${String(i + 1).padStart(2, '0')} ${shortName(r.a).padEnd(11)}▸${shortName(r.b).padEnd(11)} ${decades(r.a, r.b)}${r.st.padEnd(5)}`);
-  }
-  function logLeg(from, to) { if (from !== to) { flown.push({ from, to }); if (flown.length > 12) flown.shift(); } }
-  function nextLeg() {
-    const lv = getLevel(), next = planFloors().find(i => i !== lv);
-    if (next == null) { flying = 0; return false; }
-    goFloor(next);
-    // a planned floor reached leaves the plan: the route keeps its places, this leg is done
-    const r = readRoute(), at = r.findIndex(st => floorOfView(st.view ?? '') === next);
-    if (at >= 0) writeRoute([...r.slice(0, at), ...r.slice(at + 1)]);
-    return true;
-  }
-  function goFloor(i) { const lv = getLevel(); if (i === lv) return; logLeg(lv, i); setLevel(i); }
-
-  // the split-flap board: a cell a character; a changed cell flips through the drum before it settles
-  const DRUM = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/▸▲▼=-';
-  function flap(board, lines, cols = 38) {
-    const rowsEls = board.children;
-    lines = [...lines, ...Array(Math.max(0, 9 - lines.length)).fill('')].slice(0, 9);
-    lines.forEach((text, r) => {
-      let row = rowsEls[r];
-      if (!row) { row = document.createElement('div'); row.className = 'cp3-flaprow'; row.innerHTML = '<i></i>'.repeat(cols); board.append(row); }
-      row.dataset.st = /NEXT/.test(text) ? 'next' : /FLOWN/.test(text) ? 'flown' : /PLAN/.test(text) ? 'plan' : '';
-      const want = text.padEnd(cols).slice(0, cols);
-      [...row.children].forEach((cell, c) => {
-        const ch = want[c];
-        if (cell.dataset.ch === ch) return;
-        cell.dataset.ch = ch;
-        let n = 3 + ((r * 7 + c) % 5);                      // each cell its own few flips, so the board ripples
-        clearInterval(cell._t);
-        cell._t = setInterval(() => {
-          cell.classList.toggle('is-flip');
-          cell.textContent = --n > 0 ? DRUM[(Math.random() * DRUM.length) | 0] : ch;
-          if (n <= 0) { clearInterval(cell._t); cell.classList.remove('is-flip'); }
-        }, 45);
-      });
+  // ---------------------------------------------------------------- the EFB's line to the cockpit (one channel, any window)
+  const efbLine = 'BroadcastChannel' in globalThis ? new BroadcastChannel('soma-cockpit') : null;
+  function publish() {
+    efbLine?.postMessage({
+      type: 'state', floor: floors[getLevel()].id, world: targetId, phi, gauge, era: eras[getEra()]?.label ?? null,
+      floors: floors.map(f => ({ id: f.id, label: f.label, scale: String(f.length_scale?.display ?? f.length_scale ?? '').replace('[object Object]', '') })),
+      worlds: bodies.map(b => ({ id: b.id, name: b.name, kind: b.kind, cls: spaced(b.class), note: b.note })),
+      flown: flown.map(l => ({ from: floors[l.from].id, to: floors[l.to].id, at: l.at })),
     });
   }
+  efbLine?.addEventListener('message', ({ data: m }) => {
+    if (!running || !m) return;
+    if (m.type === 'hello') publish();
+    else if (m.type === 'go') goFloor(floors.findIndex(f => f.id === m.floor));
+    else if (m.type === 'world') select(m.id);
+    else if (m.type === 'next') nextLeg();
+    else if (m.type === 'gauge') setGauge(m.gauge);
+    else return;
+    refresh();
+  });
 
   // ---------------------------------------------------------------- acts
   function select(id) {
@@ -570,7 +645,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     targetId = id;
     const q = new URLSearchParams(location.search); q.set('world', id);
     history.replaceState(null, '', `${location.pathname}?${q}`);
-    buildOutside(); buildTarget(); drawPanels();
+    buildOutside(); buildTarget(); refresh();
   }
   function toggleDome(on = !domeOpen) { domeOpen = on; map.visible = fan.visible = on; domeTitle.visible = !on; drawPanels(); }
   function act(a) {
@@ -579,8 +654,8 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     else if (a === 'down') goFloor(Math.max(0, lv - 1));
     else if (a === 'plan-add') writeRoute([...readRoute(), { view: `level=${floors[lv].id}&dim=4`, from: 'cockpit' }]);
     else if (a === 'plan-next') nextLeg();
-    else if (a === 'plan-clear') { writeRoute([]); flying = 0; }
-    else if (a === 'plan-fly') { if (flying) { clearInterval(flying); flying = 0; } else if (nextLeg()) flying = setInterval(() => { if (!nextLeg()) { clearInterval(flying); flying = 0; } refresh(); }, 2600); }
+    else if (a === 'efb') openEfb();
+    else if (a === 'gauge') setGauge(GAUGES[(GAUGES.findIndex(g => g[0] === gauge) + 1) % GAUGES.length][0]);
     else if (a === 'earlier') stepEra(-1);
     else if (a === 'later') stepEra(1);
     else if (a === 'now') stepEra(0);
@@ -590,17 +665,28 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     else if (a === 'app') openApp();
     refresh();
   }
-  container.addEventListener('click', e => { const b = e.target.closest('.cp3-panel [data-act]'); if (b) act(b.dataset.act); });
-  hud.addEventListener('click', e => { const t = e.target.closest('[data-floor]'); if (t) { goFloor(Number(t.dataset.floor)); refresh(); } });
-  addEventListener('soma-route', () => { if (running) drawPanels(); });
-  addEventListener('storage', e => { if (e.key === ROUTE && running) drawPanels(); });
-  hud.addEventListener('wheel', e => { e.preventDefault(); act(e.deltaY < 0 ? 'up' : 'down'); }, { passive: false });
+  container.addEventListener('click', e => {
+    const w = e.target.closest('.cp3-screen [data-world]'); if (w) { select(w.dataset.world); return; }
+    const b = e.target.closest('.cp3-screen [data-act]'); if (b) act(b.dataset.act);
+  });
+  hud.addEventListener('click', e => {
+    const t = e.target.closest('[data-floor]'); if (t) { goFloor(Number(t.dataset.floor)); refresh(); return; }
+    const g = e.target.closest('[data-gauge]');
+    if (g) { const r = g.getBoundingClientRect(); setPhi(1 - (e.clientY - r.top) / r.height); }
+  });
+  // the route changed elsewhere (the EFB, the app): the gauges and the screens follow
+  addEventListener('soma-route', () => { if (running) refresh(); });
+  addEventListener('storage', e => { if (e.key === ROUTE && running) refresh(); });
+  hud.addEventListener('wheel', e => {
+    e.preventDefault();
+    if (e.target.closest('[data-gauge]')) setPhi(phi + (e.deltaY < 0 ? 0.05 : -0.05)); else act(e.deltaY < 0 ? 'up' : 'down');
+  }, { passive: false });
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   function hit(e) {
     const r = canvas.getBoundingClientRect();
     ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
-    const targets = [domeHit, ...(targetBall ? [targetBall] : []), ...(fan.visible ? minis.map(m => m.ball) : [])];
+    const targets = [domeHit, tablet.userData.hit, ...(targetBall ? [targetBall] : []), ...(fan.visible ? minis.map(m => m.ball) : [])];
     return ray.intersectObjects(targets, false)[0]?.object;
   }
   canvas.addEventListener('pointermove', e => {
@@ -611,7 +697,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   canvas.addEventListener('click', e => {
     const o = hit(e);
     if (!o) return;
-    if (o.userData.act === 'world') select(o.userData.id); else toggleDome();
+    if (o.userData.act === 'world') select(o.userData.id); else if (o.userData.act === 'efb') openEfb(true); else toggleDome();
   });
   function onKey(e) {
     if (!running || e.target.closest?.('input, textarea, select')) return;
@@ -623,9 +709,10 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     else if (k === ' ') act('horn');
     else if (k.toLowerCase() === 'm') act('dome');
     else if (k.toLowerCase() === 'n') act('plan-next');
+    else if (k === 'Tab') openEfb();
     else if (k.toLowerCase() === 'p') act('plan-add');
     else if (k.toLowerCase() === 'f') { if (document.fullscreenElement) document.exitFullscreen?.(); else document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }); }
-    else if (k === 'Escape') act('leave');
+    else if (k === 'Escape') { if (!efb.hidden) openEfb(false); else act('leave'); }
     else if (/^[1-5]$/.test(k)) select(WORLD_IDS[Number(k) - 1]);
     else return;
     e.preventDefault();
@@ -649,7 +736,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     const t = (now - t0) / 1000;
     look.x += (look.tx - look.x) * 0.06; look.y += (look.ty - look.y) * 0.06;
     camera.position.copy(SEAT);
-    camera.rotation.set(-0.12 + look.y, look.x, 0, 'YXZ');
+    camera.rotation.set(-0.06 + look.y + pan.y, look.x + pan.x, 0, 'YXZ');
     year = t * 0.25;                                          // the map's clock: a year every four seconds
     if (map.visible) {
       const pos = Object.fromEntries(marks.map(m => [m.w.name, null]));
@@ -668,10 +755,10 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     if (targetBall) { targetBall.rotation.y = t * 0.3; targetBall.material.uniforms.uTime.value = t; }
     if (shipStand.userData.holo) shipStand.userData.holo.rotation.y = t * 0.4;
     if (outsideWorld) { outsideWorld.rotation.y = t * 0.012; outsideWorld.material.uniforms.uTime.value = t; }
-    glow.intensity = 2 + 0.3 * Math.sin(t * 2.1);
+    glow.intensity = 1.6 + 1.2 * phi + 0.3 * Math.sin(t * (1.4 + 2 * phi));   // the console breathes with Φ
     renderer.render(scene, camera);
     css.render(scene, camera);
-    if (now - lastHud > 120) { lastHud = now; const tape = Math.round(look.x * 1000); if (tape !== drawHud.last) { drawHud.last = tape; drawHud(); } }
+    if (now - lastHud > 1000) { lastHud = now; drawHud(); }   // the clock in the strip
     drawBracket();
     raf = requestAnimationFrame(frame);
   }
@@ -685,7 +772,9 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     get running() { return running; },
     get target() { return targetId; },
     get domeOpen() { return domeOpen; },
-    get plan() { return { floors: planFloors().map(i => floors[i].id), flown: flown.map(l => [floors[l.from].id, floors[l.to].id]), rows: planRows(), flying: Boolean(flying) }; },
+    get plan() { const n = nextWaypoint(); return { floors: planFloors().map(i => floors[i].id), flown: flown.map(l => [floors[l.from].id, floors[l.to].id]), next: n ? { floor: floors[n.floor]?.id ?? null, world: n.world } : null }; },
+    get gauge() { return gauge; }, get phi() { return phi; }, get efbOpen() { return !efb.hidden; },
+    openEfb,
     toggleDome,
   };
 }

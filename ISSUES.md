@@ -11612,3 +11612,59 @@ back from a page (the strip's ◂, five pages' own BACK) opened a bare index.htm
       we have is, say, 4 apps ... in Ableton Live they have 3 or more major views, piano roll, etc., and you always get
       the option to open in new window; and we have the costume shop, game mode ... any good?" and "the buttons BODY,
       MIND, do they make sense at non-humanoid scale and the brain? they might with the mirror philosophy on".
+
+## ISS-158: The cockpit first: a proper HUD on the glass, everything else in the cockpit, and the EFB — IN-PROGRESS
+
+The author, 3 Dec 20:25 (after the first 3D cockpit, ISS-145; Elite's cockpit, its chaff and point-defence gauges
+curving down the glass; MSFS 2024's EFB): "one of them vertical represents the levels, with a marker where we are, and
+where the next destination level is: two triangle cursors ... the target dome stays ... a route is a series of
+waypoints, a waypoint can also be a zoom change, otherwise like a normal nav system ... your flight plan screen should
+just be part of the EFB ... the HUD becomes a proper HUD, and all else is IN the cockpit ... the domes are not flush with
+the table ... huge black under the desk, so we see more outside ... arrows to control the look, or on the taskbar ... a
+3D mini tablet in the cockpit, click it, it expands to the EFB, the EFB can be moved to a new window ... clean up the 3D
+screen first, make this the FIRST screen into the app, controlled in settings ... by clearing this up we will naturally
+clear up the whole app". His picks: the other gauge Φ for now, as a setting ("could be quite a few things, and maybe
+dependent on the level; if so the level HUD goes on the left"); the televator's arc removed ("may work for a time bar
+though?"); START: THE COCKPIT an option, THE WORLDS still the default.
+
+- [x] (3 Dec, Copilot) THE HUD ON THE GLASS (cockpit3d.js): THE FLOORS, a gauge curving down the left of the canopy
+      (Elite's), a tick a floor, the largest at the top; ▶ where we are, ▷ the next waypoint's floor, each named; a
+      click or the wheel goes to a floor. The right gauge as SETTINGS say (`soma-cockpit-gauge`): Φ, THE FIELD in
+      twenty segments (Elite's point-defence bars; a click or the wheel sets it, `?phi=`; the console's glow breathes
+      with it), THE DATE (the eras, ▶ the date), or NONE. Elite's two info strips along the top of the glass: NAV (the
+      floor, the next waypoint) and INFO (the target, the clock). The crosshair and the target's bracket. The arc and
+      the heading tape are gone.
+- [x] (3 Dec, Copilot) EVERYTHING ELSE IN THE COCKPIT: the three domes stand in sockets in the table (a dark well, a
+      lit rim), flush; two screens set in the console's wings, as Elite's: TARGET (the world, its facts, 1 to 5, the
+      dome) and SHIP (the floor, its scale and clock, the date, the next waypoint; ▼ ▲, the date, ⏭ NEXT, the EFB, the
+      gauge, the horn, outside, the app). The glass panels and the flip board are gone.
+- [x] (3 Dec, Copilot) THE VIEW: the seat higher and level (the outside fills the canopy, the desk a strip); a taskbar
+      at the foot: LOOK ◀ ▲ ▼ ▶ (held) and ⊙ ahead, ▭ EFB, ⛶ FULL, and KEYS ⓘ (every key in its tooltip).
+- [x] (3 Dec, Copilot) THE EFB (efb.html, efb.js; MSFS 2024's Electronic Flight Bag): a tablet on the dash; a click or
+      Tab and it opens over the cockpit (S, M, L; ⇗ pops it out to its own window, a second screen or a tablet; × or
+      Esc puts it down). A sidebar and a dock of apps: FLIGHT PLAN (MY ROUTE, tour.js's `soma-route`, the same route
+      the app, the worlds and the [T]-Elevator show, as waypoints: each a ZOOM (a floor), a WORLD (a target) and/or a
+      PLACE (a stop in the app, OPEN ▸), with the decades between; NOW and NEXT; + HERE, + ZOOM, + WORLD, + PLACE; ▲ ▼ ✕;
+      ⏭ NEXT LEG flies the cockpit to the next waypoint and takes it off the plan, as a nav system sequences), MAP (the
+      vertical profile: the route through the 21 floors), WORLDS (target one, or make it a waypoint), NAV LOG (the legs
+      flown, timed), SETTINGS (the right gauge; START: THE COCKPIT). It talks to the cockpit over one channel, so it
+      drives it from any window; on its own it says NOT CONNECTED and still edits the route. THE TOOLS › THE EFB.
+- [x] (3 Dec, Copilot) START: THE COCKPIT (start.js, index.html): SETTINGS › START cycles to it, the EFB's SETTINGS ticks
+      it; THE WORLDS stays the default (the author's pick).
+- [x] (3 Dec, Copilot) Checks: check:ship (the gauge's floors, the route's ▷ NEXT, N, Tab and Esc for the EFB) PASS;
+      the EFB in its own window drove the cockpit (two NEXT LEGs: a zoom, then a world); `make -C sherlock sitemap`
+      51 pages, roles and rooms, all reachable. bld/app-audit/cockpit-first-*.png.
+- [ ] UAT (the author): the cockpit as the first screen; the gauges, the screens, the tablet and the EFB, the taskbar.
+- [ ] OPEN (the author): the right gauge per floor? Φ by default; which others (the date, the heart, the load, the
+      claims' state at this floor ...) and whether the floor chooses it; if it does, the floors stay on the left.
+- [ ] OPEN (the author): the arc as a TIME BAR ("may work for a time bar though?"): the eras along the top of the glass,
+      ▶ the date and ▷ the next waypoint's date; then a waypoint can be a date as well as a zoom.
+- [ ] OPEN (the author): the rest of MSFS's EFB, in our terms: charts (each floor's chart table, the library at the
+      floor), checklists (a tour as a checklist), the aircraft (the vessel's form and skin), a pilot book (the flights
+      kept). Which first?
+- [ ] NOT YET (Copilot): the [T]-Elevator's FORWARD and WORM in the cockpit (a waypoint of their own?); the flat
+      cockpit's radar and APPROACH; the cyan rings on the struts (decoration, keep or drop?); the console screens read
+      small at 1366 wide.
+- [ ] THE WHOLE APP (the author: "by clearing this up we will naturally clear up the whole app"): the cockpit's rules
+      to carry back: the HUD only what is on the glass; tools in the cockpit (the EFB) not floating panels; one route
+      everywhere; a taskbar for the look. To list, view by view, after the UAT.
