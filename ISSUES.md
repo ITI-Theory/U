@@ -11420,8 +11420,14 @@ cosmic web, galaxy clusters, swarms, the universe as a class).
       (the dinosaurs: Phanerozoic › Mesozoic › Triassic › Upper Triassic › Carnian) and one row per rank, in
       proportion and the chart's colours, a marker at the era. ASK SHERLOCK reads DEEP TIME ("the Jurassic", "300
       million years ago", "2.4 Ga"). bld/app-audit/geotime-card.png.
-- [ ] (for the author) Report the two slips to the ICS (an issue on github.com/i-c-stratigraphy/chart)? Copilot can
+- [x] (for the author) Report the two slips to the ICS (an issue on github.com/i-c-stratigraphy/chart)? Copilot can
       draft it; the author sends it, or says send.
+      (3 Dec, Copilot) No need: both are already reported there, open: i-c-stratigraphy/chart#110 (Ludlow's end, 3 Nov),
+      i-c-stratigraphy/chart#109 (the Aquitanian's base, 21 Jul) and i-c-stratigraphy/chart#111 (both, 6 Nov). Our
+      reading agrees with theirs (Ludlow 426.7–419.62 in chart.ttl where Ludfordian and Pridoli meet at 422.7; the
+      Aquitanian at 23.03 where the Miocene, the Neogene and the Chattian's top say 23.04). When the chart is fixed,
+      `published_slips` fails on the next `make -C sherlock geotime`, and the two corrections can go. A comment on #111
+      saying a Lean check found the same is the author's to add, if wanted.
 - [x] (3 Dec, Copilot) MUSIC VISUALISATION as an area (AnyMap.Areas `music-visualisation`): no open textbook and no
       located root (said), its grain H-AL's nine ideas from the chats, each covered by a scene that shows it: 4 of 9
       (cymatics, the score as a film, live visuals with THE BEAT, the nightclub); Kandinsky, Klee, colour organs,
