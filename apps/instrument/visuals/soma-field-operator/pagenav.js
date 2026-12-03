@@ -5,6 +5,7 @@
 // clean or projecting mode (body.clean, body.show-mode).
 import { GROUPS } from './pages.js';
 import { bindSwitches } from './theme.js';
+import { startFxOverlay, fxSelect } from './fx-overlay.js';
 
 const here = location.pathname.split('/').pop() || 'index.html';
 const world = new URLSearchParams(location.search).get('world');
@@ -29,6 +30,7 @@ if (window.top === window && new URLSearchParams(location.search).get('ui') !== 
     .pagenav__menu a.here { color: #ffd166; }
     .pagenav__look { grid-column: 1 / -1; display: flex; gap: 14px; align-items: center; border-top: 1px solid rgba(94,231,255,.2); padding-top: 6px; }
     .pagenav__look h6 { margin: 0; }
+    .pagenav__fx { font: inherit; background: #05070e; color: #5ee7ff; border: 1px solid rgba(94,231,255,.35); padding: 1px 4px; }
     .pagenav__look label { display: flex; gap: 4px; align-items: center; cursor: pointer; }
     body.clean .pagenav, body.show-mode .pagenav, body.ui-clean .pagenav { display: none; }`;
   document.head.append(style);
@@ -42,6 +44,8 @@ if (window.top === window && new URLSearchParams(location.search).get('ui') !== 
       <div class="pagenav__look"><h6>THE LOOK</h6><label><input type="checkbox" data-look-switch="native" /> NATIVE</label>
         <label><input type="checkbox" data-look-switch="sections" /> ACCENT PER SECTION</label></div></div>`;
   bindSwitches(nav);
+  nav.querySelector('.pagenav__look').append(fxSelect('pagenav__fx'));
+  startFxOverlay();
   const button = nav.querySelector('button');
   button.addEventListener('click', e => { e.stopPropagation(); const open = nav.classList.toggle('open'); button.setAttribute('aria-expanded', String(open)); });
   addEventListener('click', e => { if (!nav.contains(e.target)) { nav.classList.remove('open'); button.setAttribute('aria-expanded', 'false'); } });

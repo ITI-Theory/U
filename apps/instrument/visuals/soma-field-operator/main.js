@@ -1,4 +1,5 @@
 import './theme.js';
+import { startFxOverlay, fxSelect } from './fx-overlay.js';
 import { MAP as APP_MAP } from './pages.js';
 import { createPager } from './pager.js';
 import { createUscDesk } from './usc-desk.js';
@@ -3363,6 +3364,9 @@ televator.update();
       try { box.checked = localStorage.getItem('soma-explorer-max') === '1'; } catch { /* private mode */ }
       box.addEventListener('change', () => { try { localStorage.setItem('soma-explorer-max', box.checked ? '1' : '0'); } catch { /* private mode */ } explorer.setMax?.(box.checked); });
     }
+    // THE FILTERS over the view (fx-overlay.js; ISS-155): one setting for every page
+    document.querySelector('[data-look-switch="sections"]')?.closest('label')?.after(fxSelect('rice-fx'));
+    startFxOverlay();
     const startDim = document.getElementById('start-dim');
     if (startDim) {
       try { startDim.value = localStorage.getItem('soma-start-dim') || '11'; } catch { /* private mode */ }

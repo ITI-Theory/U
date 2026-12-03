@@ -11250,8 +11250,12 @@ cosmic web, galaxy clusters, swarms, the universe as a class).
       CRT (MOTHER's phosphor: scanlines, curved glass, colour split), VHS (tracking, bleed, noise), THERMAL, TRAILS (video
       feedback); a light grain and vignette on each. The simulator's FX selector, kept in the address (`?fx=neon`).
       bld/app-audit/fx-*.png. A filter changes the look, never what is shown.
-- [ ] The filters as one RICE switch over every view (the explorer, the worlds, the voyage), and fractal features in the
-      fractal cave (a cave of one fractal, its features of another).
+- [x] The filters over every view (fx-overlay.js; 3 Dec): one setting for every page and window (FILTER in SETTINGS ›
+      RICE and in every page's PAGES ▾; `?fx=` for one visit). The view is the canvas at the centre of the screen (the
+      place in its TILE, a page's scene), with any canvases stacked on it (a 2D label layer over the 3D), drawn again
+      through fx.js's shader just above it, so the panels and bars stay crisp. The glass brain in NEON, the cathedral in
+      KANDINSKY, Glarus, the voyage: bld/app-audit/fxo-*.png. check:televator passes.
+- [ ] Fractal features in the fractal cave (a cave of one fractal, its features of another).
 - [ ] The built recipes' actors (the bloodstream's classes are drawn by voyage.html, not here: link, or share the actors).
 - [x] THE AREAS in Lean (sherlock/AnyMap/Areas.lean; 3 Dec): the fifteen books and LIFE, each its OpenCyc roots, its
       open authority (licence as on the local copy; the ones not on this machine say "read the licence of the copy

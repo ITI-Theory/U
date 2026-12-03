@@ -1498,3 +1498,5 @@ body.desk-usc::before { content: ''; position: fixed; inset: 0; z-index: 60; bac
 .sherlock-hud li { margin: 1px 0; }
 .sherlock-hud__verdict { margin: 4px 0 0; color: #fff3d0; font-weight: 700; }
 .sherlock-hud__source { margin: 2px 0 0; font-size: 10px; opacity: .65; }
+/* THE FILTERS' select in SETTINGS › RICE (fx-overlay.js) */
+.rice-fx { display: block; margin: 4px 0; font: 11px 'Space Mono', monospace; }

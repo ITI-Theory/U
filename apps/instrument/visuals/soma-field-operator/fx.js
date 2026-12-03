@@ -24,7 +24,7 @@ export const FX_MODES = [
   ['trails', 'TRAILS', 'video feedback: every frame leaves its ghost (Sigue Sigue Sputnik)'],
 ];
 
-const SHADER = {
+export const SHADER = {
   uniforms: { tDiffuse: { value: null }, uMode: { value: 0 }, uTime: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uAmount: { value: 1 } },
   vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
   fragmentShader: `
