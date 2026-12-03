@@ -14,6 +14,7 @@
 import { levels, models, worlds as allWorlds } from './generated/app-data.js';
 import { MAP } from './pages.js';
 import { START_KEY } from './start.js';
+import { DEFAULT_ROUTE } from './route-default.js';
 
 const params = new URLSearchParams(location.search);
 if (params.get('embed') === '1') document.body.classList.add('embed');
@@ -60,11 +61,11 @@ const decades = (a, b) => {
   return Number.isFinite(d) ? `${d > 0 ? '▲' : d < 0 ? '▼' : '='}${Math.abs(d)}` : '';
 };
 
-const APPS = [['plan', '✈', 'FLIGHT PLAN'], ['map', '⇕', 'MAP'], ['worlds', '◎', 'WORLDS'], ['log', '≡', 'NAV LOG'], ['settings', '⚙', 'SETTINGS']];
+const APPS = [['plan', '✈', 'FLIGHT PLAN'], ['map', '⇕', 'MAP'], ['ship', '⛭', 'SHIP'], ['worlds', '◎', 'WORLDS'], ['log', '≡', 'NAV LOG'], ['settings', '⚙', 'SETTINGS']];
 function render() {
   const appsHtml = APPS.map(([id, icon, name]) => `<button type="button" data-app="${id}" class="${app === id ? 'is-on' : ''}"><b>${icon}</b>${name}</button>`).join('');
-  root.innerHTML = `<nav class="efb__side">${appsHtml}</nav><main class="efb__main">${({ plan, map, worlds: worldsApp, log, settings })[app]()}</main>
-    <nav class="efb__dock">${APPS.slice(0, 4).map(([id, icon, name]) => `<button type="button" data-app="${id}" class="${app === id ? 'is-on' : ''}"><b>${icon}</b>${name}</button>`).join('')}
+  root.innerHTML = `<nav class="efb__side">${appsHtml}</nav><main class="efb__main">${({ plan, map, ship, worlds: worldsApp, log, settings })[app]()}</main>
+    <nav class="efb__dock">${APPS.slice(0, 5).map(([id, icon, name]) => `<button type="button" data-app="${id}" class="${app === id ? 'is-on' : ''}"><b>${icon}</b>${name}</button>`).join('')}
     <span class="efb__status"></span></nav>`;
   for (const b of root.querySelectorAll('button')) b.classList.add('ui-own');   // the EFB's own look, not the app's buttons
   renderStatus();
@@ -88,7 +89,10 @@ function plan() {
     if (isNext) nextShown = true;
     const delta = wp.fi >= 0 && prev >= 0 ? decades(prev, wp.fi) : '';
     if (wp.fi >= 0) prev = wp.fi;
-    return `<tr class="${isNext ? 'is-next' : ''}"><td>${String(k + 1).padStart(2, '0')}</td><td>${tags}</td><td>${esc(wp.name)}${wp.place ? ` <a class="btn mini" href="./index.html#${esc(wp.view)}" target="_blank" title="Open this place in the app">OPEN ▸</a>` : ''}</td>
+    // GO flies the cockpit there (never leaves it: the author, 3 Dec); off the cockpit, the place opens in the app
+    const go = live() ? `<button class="btn mini" data-goto="${k}" title="Fly there: the waypoints before it are passed">GO ▸</button>`
+      : wp.place ? `<a class="btn mini" href="./index.html#${esc(wp.view)}" title="Open this place in the app">OPEN ▸</a>` : '';
+    return `<tr class="${isNext ? 'is-next' : ''}"><td>${String(k + 1).padStart(2, '0')}</td><td>${tags}</td><td>${esc(wp.name)} ${go}</td>
       <td>${wp.fi >= 0 ? `${wp.fi + 1} · ${esc(floors()[wp.fi].scale)}` : '—'}</td><td>${delta}</td><td>${isNext ? 'NEXT' : ''}</td>
       <td><button class="btn mini" data-move="${k}:-1" title="Earlier">▲</button> <button class="btn mini" data-move="${k}:1" title="Later">▼</button> <button class="btn mini" data-drop="${k}" title="Drop">✕</button></td></tr>`;
   }).join('');
@@ -105,7 +109,7 @@ function plan() {
       <select data-pick="floor">${floorOpts}</select><button class="btn" data-do="floor">+ ZOOM</button>
       <select data-pick="world">${worldOpts}</select><button class="btn" data-do="world">+ WORLD</button>
       <select data-pick="place">${placeOpts}</select><button class="btn" data-do="place">+ PLACE</button>
-      <button class="btn" data-do="clear">CLEAR</button></div>`;
+      <button class="btn" data-do="clear">CLEAR</button><button class="btn" data-do="default" title="${esc(DEFAULT_ROUTE.name)}">LOAD: BIOLOGY</button></div>`;
 }
 
 // the vertical profile: x the waypoints in order, y the floors (the largest at the top), where we are and the legs flown
@@ -121,6 +125,17 @@ function map() {
   return `<h1>MAP <small>THE VERTICAL PROFILE: THE ROUTE THROUGH THE 21 FLOORS</small></h1>
     <p class="efb__sub">As MSFS's vertical profile, with the zoom for the height: each waypoint a point at its floor, the legs between them.</p>
     <svg viewBox="0 0 ${Wd} ${Hd}" width="100%" style="max-height:62vh">${grid}${pts.length > 1 ? `<polyline points="${path}" fill="none" stroke="#ff9a2e" stroke-width="2.5" />` : ''}${dots}</svg>`;
+}
+
+// SHIP: what the console's screens did, in the EFB now (the author: "all in the EFB")
+function ship() {
+  const here = live() ? floors().findIndex(f => f.id === st.floor) : -1, dis = live() ? '' : 'disabled';
+  return `<h1>SHIP <small>${live() ? `FLOOR ${here + 1}/${floors().length} · ${esc(floors()[here]?.label.toUpperCase())} · ${esc(floors()[here]?.scale)}` : 'NOT CONNECTED'}</small></h1>
+    <p class="efb__sub">${live() ? `The date: ${esc(st.era ?? 'today')} · Φ ${Number(st.phi).toFixed(2)}` : 'Open the cockpit to fly it from here.'}</p>
+    <h3>THE ROUTE</h3><div class="bar"><button class="btn is-go" data-run="start" ${dis}>▶ START</button><button class="btn" data-run="pause" ${dis}>❚❚ PAUSE</button><button class="btn" data-run="stop" ${dis}>■ STOP</button><button class="btn" data-do="next" ${dis}>⏭ NEXT LEG</button></div>
+    <h3>THE FLOOR</h3><div class="bar"><button class="btn" data-act="down" ${dis}>▼ DOWN</button><button class="btn" data-act="up" ${dis}>▲ UP</button></div>
+    <h3>THE DATE</h3><div class="bar"><button class="btn" data-act="earlier" ${dis}>◂ EARLIER</button><button class="btn" data-act="later" ${dis}>LATER ▸</button><button class="btn" data-act="now" ${dis}>NOW</button></div>
+    <h3>THE SHIP</h3><div class="bar"><button class="btn" data-act="horn" ${dis}>♪ HORN</button><button class="btn" data-act="leave" ${dis}>◂ GO OUTSIDE</button><button class="btn" data-act="app" ${dis}>THE APP ▸</button></div>`;
 }
 
 function worldsApp() {
@@ -155,6 +170,9 @@ root.addEventListener('click', e => {
   if (mv) { const [k, d] = mv.dataset.move.split(':').map(Number), r = readRoute(), j = k + d; if (j >= 0 && j < r.length) { [r[k], r[j]] = [r[j], r[k]]; writeRoute(r); } return; }
   const dr = e.target.closest('[data-drop]'); if (dr) { const r = readRoute(); r.splice(Number(dr.dataset.drop), 1); writeRoute(r); return; }
   const tg = e.target.closest('[data-target]'); if (tg) { tell({ type: 'world', id: tg.dataset.target }); return; }
+  const gt = e.target.closest('[data-goto]'); if (gt) { tell({ type: 'goto', k: Number(gt.dataset.goto) }); return; }
+  const ac = e.target.closest('[data-act]'); if (ac) { tell({ type: 'act', act: ac.dataset.act }); return; }
+  const rn = e.target.closest('[data-run]'); if (rn) { tell({ type: 'run', cmd: rn.dataset.run }); return; }
   const ww = e.target.closest('[data-wpworld]'); if (ww) { writeRoute([...readRoute(), { view: `world=${ww.dataset.wpworld}`, from: 'efb' }]); return; }
   const b = e.target.closest('[data-do]'); if (!b) return;
   const pick = k => root.querySelector(`[data-pick="${k}"]`)?.value;
@@ -165,6 +183,7 @@ root.addEventListener('click', e => {
   else if (b.dataset.do === 'world') add(`world=${pick('world')}`);
   else if (b.dataset.do === 'place') add(`voyage=${pick('place')}`);
   else if (b.dataset.do === 'clear') writeRoute([]);
+  else if (b.dataset.do === 'default') { if (live()) tell({ type: 'default' }); else writeRoute(DEFAULT_ROUTE.waypoints.map(w => ({ ...w, from: DEFAULT_ROUTE.id }))); }
 });
 root.addEventListener('change', e => {
   if (e.target.name === 'gauge') tell({ type: 'gauge', gauge: e.target.value });

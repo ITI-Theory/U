@@ -67,6 +67,13 @@ body.cockpit-3d #sh-canopy, body.cockpit-3d #sh-struts, body.cockpit-3d #sh-cons
 .cp3-cross line { stroke: #ff9a2e; stroke-width: 1.5; opacity: .6; }
 .cp3-bracket path { fill: none; stroke: #ff9a2e; stroke-width: 2; filter: drop-shadow(0 0 3px #ff9a2e); }
 .cp3-bracket text { fill: #ff9a2e; font-size: 12px; font-weight: 700; letter-spacing: .1em; }
+/* Garmin's on the glass: the compass tape, the pitch ladder, the zoom rate, the scale, the next waypoint */
+.cp3-tape line, .cp3-tape path { stroke: #ff9a2e; stroke-width: 1.2; opacity: .8; }
+.cp3-tape text { fill: #ff9a2e; font-size: 9px; opacity: .85; } .cp3-tape text.is-card { fill: #ffd166; font-size: 11px; font-weight: 700; }
+.cp3-ladder path { fill: none; stroke: #ff9a2e; stroke-width: 1.2; opacity: .55; } .cp3-ladder text { fill: #ff9a2e; font-size: 9px; opacity: .6; }
+.cp3-box { fill: rgba(10,5,0,.35); stroke: #ff9a2e; stroke-width: 1.2; }
+.cp3-boxt { fill: #ffd2a0; font-size: 11px; letter-spacing: .06em; } .cp3-boxt.big { font-size: 14px; font-weight: 700; fill: #ffd166; }
+.cp3-taskbar[data-run="start"] [data-run="start"], .cp3-taskbar[data-run="pause"] [data-run="pause"] { color: #1b0c00; background: #ffb347; }
 /* the console's two screens: lit LCDs in a bezel, not glass */
 .cp3-screen { width: 330px; padding: 10px 14px; pointer-events: auto; font: 11px/1.45 'Space Mono', Consolas, monospace; color: #ffc07a;
   background: linear-gradient(180deg, rgba(26,12,2,.94), rgba(10,5,1,.96)); border: 3px solid #1c1e26; outline: 1px solid rgba(255,154,46,.35);

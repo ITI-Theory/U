@@ -112,12 +112,10 @@ await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null,
   const k3 = await page.evaluate(() => window.ship.cockpit);
   ok(k3.cockpit3d?.running && await page.locator('.cp3-canvas').isVisible() && !(await page.evaluate(() => document.querySelector('#sh-canopy').getAttribute('src'))),
     `3D: the cockpit drawn, no canopy frame loaded (the target ${k3.cockpit3d?.target})`);
-  await page.keyboard.press('m');
-  ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.dome)) === true, 'the dome: M projects THE WORLDS');
   await page.keyboard.press('3');
   await page.waitForTimeout(300);
   ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.target)) === 't3' && new URL(page.url()).searchParams.get('world') === 't3'
-    && (await page.textContent('.cp3-screen--left')).includes('T-3'), 'a world: 3 makes T-3 the target (the address, the TARGET screen)');
+    && (await page.textContent('.cp3-hud')).includes('T-3'), 'a world: 3 makes T-3 the target (the address, the HUD\'s INFO)');
   await page.locator('.cp3-tick[data-floor="0"] rect').click({ force: true });
   await page.waitForTimeout(300);
   ok((await page.evaluate(() => window.ship.cockpit.level)) === 'quantum-foam', 'THE FLOORS\' gauge down the glass: a click on its lowest floor');
@@ -134,6 +132,7 @@ await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null,
   await page.waitForTimeout(300);
   let pl = await page.evaluate(() => window.ship.cockpit.cockpit3d.plan);
   ok(pl.floors.join() === planned && pl.next?.floor === planned && (await page.textContent('.cp3-hud')).includes('NEXT'), `the route: P makes ${planned} a waypoint, ▷ NEXT on the floors' gauge`);
+  ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.journey)).join() === 'now,waypoint', 'the journey round the table: NOW, then the NEXT dome');
   await page.keyboard.press('n');
   await page.waitForTimeout(1500);
   pl = await page.evaluate(() => window.ship.cockpit.cockpit3d.plan);
@@ -149,6 +148,19 @@ await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null,
   await page.keyboard.press('Escape');
   ok((await st()).view === 'dock' && !(await page.evaluate(() => window.ship.cockpit.cockpit3d.running)), 'Esc: outside, the cockpit stopped');
 }
+// the default route (route-default.js): a cockpit opened with no route and no floor loads BIOLOGY: the brain, the neuron next;
+// ▶ flies it, ■ comes back
+await page.evaluate(() => localStorage.removeItem('soma-route'));
+await page.goto(`${base}/ship.html?view=cockpit`);
+await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null, { timeout: 90000 }).catch(() => {});
+ok((await page.evaluate(() => window.ship.cockpit.level)) === 'whole-brain-cemi' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.plan.next?.floor)) === 'cellular-synaptic',
+  'BIOLOGY by default: at the brain, the neuron NEXT');
+await page.click('.cp3-taskbar [data-run="start"]');
+await page.waitForTimeout(500);
+ok((await page.evaluate(() => window.ship.cockpit.level)) === 'cellular-synaptic', '▶: the leg flown to the neuron');
+await page.click('.cp3-taskbar [data-run="stop"]');
+await page.waitForTimeout(300);
+ok((await page.evaluate(() => window.ship.cockpit.level)) === 'whole-brain-cemi' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.plan.next?.floor)) === 'cellular-synaptic', '■: back at the brain, the route as it was');
 // the film's shrink (phase 4): from the dock to a floor, aboard at the end
 await page.goto(`${base}/ship.html?skin=field`);
 await page.waitForFunction(() => window.ship && document.querySelector('#sh-shrink-to').options.length === 21, null, { timeout: 30000 });

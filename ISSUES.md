@@ -11654,6 +11654,38 @@ though?"); START: THE COCKPIT an option, THE WORLDS still the default.
 - [x] (3 Dec, Copilot) Checks: check:ship (the gauge's floors, the route's ▷ NEXT, N, Tab and Esc for the EFB) PASS;
       the EFB in its own window drove the cockpit (two NEXT LEGs: a zoom, then a world); `make -C sherlock sitemap`
       51 pages, roles and rooms, all reachable. bld/app-audit/cockpit-first-*.png.
+- [x] THE SECOND PASS (the author, 3 Dec 21:09: "in the flight planner ... click on OPEN, it takes me to another screen
+      ... a default route that auto-loads, for testing ... biology in mind: start in the most visually stunning place
+      from the 3D catalogue, e.g. the brain, and go to the second most stunning ... a start/pause/stop in the taskbar ...
+      I raised the pilot, keep that as the default ... flat surfaces in 3D only work read head on: remove the tabs, all in
+      the EFB ... the worlds needs a glass dome; if it's two layers, that depicted under the dome too ... the vessel does
+      not fit its dome ... a visual of the journey: the waypoints in 3D around our table, each linked to the next ... the
+      ship dome to the left, our current in the middle, the next dome to the right, moving right round the desk ... our
+      cockpit is either HUD on the glass OR under a dome ... our ship is a 3D soma field, emphasise that? ... add more to
+      the glass HUD, like a Garmin: a speed bar, which way we are looking, a compass"). (3 Dec, Copilot)
+      THE DOMES round the table's front edge, each in glass (fresnel, the colour of what it holds) in its socket: THE
+      WORLDS (two layers: T-0's system on its floor, the five worlds on a ring above it; a click targets one), THE SHIP
+      (the vessel's own field lines, fitted), NOW (the current floor's own body, vessel-forms.js, amber) and NEXT and the
+      waypoints after it to the right (their floors' bodies or their worlds, cyan), laser-linked along the table; a click
+      on a waypoint's dome flies there. The old target dome is gone (the journey says it). THE SOMA FIELD: the canopy's
+      glass carries the ship's field lines, meridians and parallels, a pulse running down them at the heart's rate,
+      brighter with Φ. THE HUD, Garmin's: a compass tape (the look's heading, N E S W), a pitch ladder, ZOOM RATE
+      (decades a second while a leg flies) and SCALE (10^n m, the floor) as the speed and altitude boxes, WPT / DIS / ETE
+      for the next waypoint. The two console screens are gone; their buttons are the EFB's new SHIP app (the route's
+      ▶ ❚❚ ■ and NEXT, the floor, the date, the horn, outside, the app). THE TASKBAR: ROUTE ▶ START (a leg every 4 s),
+      ❚❚ PAUSE, ■ STOP (back where the route began, the route as it was). THE LOOK as the pilot leaves it, kept
+      (`soma-cockpit-look`), a little up by default. THE DEFAULT ROUTE (route-default.js): a cockpit opened with no
+      route and no floor of its own (a fresh start, START: THE COCKPIT) loads BIOLOGY: the brain's CATHEDRAL, then the
+      NEURON's SOMA (Copilot's pick of the two most striking 3D places; the author to change); the EFB's LOAD: BIOLOGY
+      brings it back. The EFB's OPEN ▸ is GO ▸ aboard: it flies the cockpit there and never leaves it. check:ship PASS
+      (the journey's domes, BIOLOGY by default, ▶ and ■). bld/app-audit/cockpit-journey.png.
+- [ ] OPEN (the author): "the three tabs": the two console screens went; the tablet stays (the way into the EFB, as
+      MSFS's is in its cockpit; the taskbar's EFB too). Remove it as well?
+- [ ] OPEN (the author): outside the canopy is the target world (T-2) at every floor. At the brain it could be the
+      floor's own scene (the cathedral outside, the neuron at the next); and arriving at a waypoint with a PLACE, enter
+      that place (the app's view) or only fly its floor? Today: the floor, and THE APP ▸ opens the place.
+- [ ] OPEN (the author): the two "most stunning" places for BIOLOGY (Copilot picked the cathedral and the neuron's soma;
+      the bloodstream and the mind chamber are the others).
 - [ ] UAT (the author): the cockpit as the first screen; the gauges, the screens, the tablet and the EFB, the taskbar.
 - [ ] OPEN (the author): the right gauge per floor? Φ by default; which others (the date, the heart, the load, the
       claims' state at this floor ...) and whether the floor chooses it; if it does, the floors stay on the left.
