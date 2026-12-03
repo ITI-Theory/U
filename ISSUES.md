@@ -11131,6 +11131,16 @@ nest_maps_not_territory); a breadcrumb and the moving map as the HUD.
       Everett and Bostrom (in the spec) are in no book; Gabriel, Hofstadter, Indra's net (Huayan) and Cantor are in the
       philosophy book only; Hall.lean's doors are russell, gabriel and cantor. A thinker not in a book is the author's
       to add to a book first (a new version, never a published paper edited in place), or dropped from the app.
+      (3 Dec, Copilot) The check, built: `make -C sherlock thinkers` (sherlock/thinkers.py reads the names: the
+      Philosophers' Ledger's figures, the TIME axis's philosophy band and the Great Hall's doors, and which of the 17
+      books mention each; sherlock/ThinkersQueries.lean pins the gaps both ways). The ledger's figures shown nowhere:
+      Köhler and Lewin (the TIME axis has their school, Gestalt, not their names). Shown but in no book: four TIME-axis
+      eras, al-Khwarizmi, Fibonacci, the Russian avant-garde, Pop Art / Warhol. In the philosophy book only: most
+      thinkers, and the Hall's Gabriel (Cantor is in other books too). The spec's Zhuangzi, Everett and Bostrom are not
+      in the machine yet, so not in the check.
+- [ ] (for the author) The gaps above: add Köhler and Lewin to the TIME axis (or say the school is enough); the four eras
+      to a book (the mathematics book for al-Khwarizmi and Fibonacci, the music and arts book for the avant-garde and
+      Pop Art), or drop them from the TIME axis. The pinned theorems change when you do.
 
 ## ISS-152: The library: the books and papers in the machine, read here, and linked from every panel — OPEN
 

@@ -192,3 +192,11 @@ srcDir = "../bld/sherlock/lean"
 
 [[lean_lib]]
 name = "SiteMapQueries"
+
+# The books against the visuals (ISS-151): the names (generated: `python thinkers.py`), and what is missing where
+[[lean_lib]]
+name = "ThinkersData"
+srcDir = "../bld/sherlock/lean"
+
+[[lean_lib]]
+name = "ThinkersQueries"
