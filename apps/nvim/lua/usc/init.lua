@@ -412,6 +412,7 @@ M.home_keys = {
   { "uo", function() require("usc.issues").open(root()) end, "USC: the issues' outline, by a view (author first)" },
   { "uk", function() require("usc.board").open(root()) end, "USC: the board (kanban), paired with the browser's" },
   { "uw", function() require("usc.layout").apply("v(current*2,h(issues,term))", root()) end, "USC: the work layout" },
+  { "us", function() require("usc.side").open() end, "USC: the River Film, the prose beside its Lean facts, linked" },
 }
 
 function M.home()
@@ -424,7 +425,7 @@ function M.home()
     local model = require("usc.model")
     if not model.on then model.toggle(r) end
   end
-  vim.notify("USC home: <leader>um the model, ul its Lean, ub back, uc check, uv the Soma Machine, ui ideas, ud a draft, uC the chat, uo the issues, uk the board, uw the work layout")
+  vim.notify("USC home: <leader>um the model, ul its Lean, ub back, uc check, uv the Soma Machine, ui ideas, ud a draft, uC the chat, uo the issues, uk the board, uw the work layout, us the prose beside its facts")
 end
 
 -- :UscPreview (ISS-144: "issues look good in browser preview"): this Markdown file as HTML, by pandoc (as the books
@@ -475,6 +476,8 @@ function M.setup(opts)
   cmd("UscLsp", function() M.lsp() end, {})
   cmd("UscLayout", function(a) require("usc.layout").apply(a.args, root()) end, { nargs = 1 })
   cmd("UscPreview", M.preview, {})
+  -- a document beside its Lean, linked (ISS-156): the prose left, the facts right, each cursor moving the other
+  cmd("UscSide", function(a) require("usc.side").open(a.args) end, { nargs = "?", complete = "file" })
   cmd("UscNew", function(a) require("usc.issues").new(root(), a.args) end, { nargs = "?" })
   cmd("UscIssue", function(a) require("usc.issues").jump(root(), a.args) end, { nargs = 1 })
   cmd("UscIssues", function(a) require("usc.issues").open(root(), a.args) end,

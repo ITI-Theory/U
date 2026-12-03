@@ -41,6 +41,11 @@ In the Soma Machine's shell (MOTHER's `/shell`, the Neovim profile) Neovim start
 the model's marks on, the current work open, the models one key away (`<leader>um`, `ul`, `ub`, ...; `:help usc`).
 Its check: `nvim --headless --clean -l apps/nvim/tests/home_check.lua`.
 
+`:UscSide` opens a document beside its Lean facts, linked: the River Film's prose on the left,
+`paper/proofs/MovieFacts.lean` on the right, each `-- prose: "words"` anchor tying facts to a passage, so the
+cursor in either pane moves the other (ISS-156; `<leader>us`; the SHELL's "side" profile).
+Its check: `nvim --headless --clean -l apps/nvim/tests/side_check.lua`.
+
 `:UscIssues [view]` shows the issues as an outline beside ISSUES.md, sliced by a view in `docs/agent/views/`
 (a filter, a grouping, a sort and an order of its own, for a task such as UAT or a wrap-up; `author` is what needs
 the author); `<CR>` goes to the box, `v`, `g`, `s`, `f` change the view, `e` edits its order. Its check:

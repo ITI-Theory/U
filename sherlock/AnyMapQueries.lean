@@ -5,6 +5,7 @@ Authors: Alistair Johnson
 -/
 import AnyMap.Scenes
 import AnyMap.Ingredients
+import AnyMap.Areas
 import AnyMapCert
 
 /-!
@@ -51,6 +52,11 @@ theorem recipes_use_ingredients :
 theorem recipes_are_whole :
     recipes.all (fun r => [Part.material, Part.shape, Part.flow, Part.light].all (fun pt =>
       r.parts.any (fun p => ingredients.any (fun i => i.id == p && i.part == pt)))) = true := by
+  decide
+
+/-- Every scene a chapter is shown by is one of the machine's scenes (the kernel). -/
+theorem shownBy_are_scenes :
+    areas.all (fun a => a.chapters.all (fun ch => ch.shownBy.all (fun s => scenes.any (·.id == s)))) = true := by
   decide
 
 -- How much of Any the machine shows: the classes, and the possible scenes (a class at 4D, 8D or 11D).

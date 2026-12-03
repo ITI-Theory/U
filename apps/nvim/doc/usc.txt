@@ -28,6 +28,11 @@ COMMANDS                                                        *usc-commands*
                      `current` (docs/agent/CURRENT.md), `census` (TTheory/Census.lean) or `term`;
                      any other name an empty scratch buffer. The tiles page's `app:nvim{...}` tile
                      starts Neovide with it (MOTHER's bridge), so the config must load usc.nvim.
+:UscSide [lean]      A document beside its Lean facts, linked (ISS-156); default the River Film's
+                     paper/proofs/MovieFacts.lean. The Lean's `-- source:` line names the prose;
+                     each `-- prose: "words"` comment anchors the facts below it to the passage that
+                     holds those words. Moving in either pane moves the other. <leader>us from home;
+                     MOTHER's SHELL has it as "Neovim: the River Film, prose beside its Lean".
 :UscIssues [view]    The issues as an outline beside ISSUES.md, each with its boxes, sliced by a view
                      (|usc-views|; default `author`, what needs the author). <CR> goes to the box;
                      x ticks or unticks the box (saved), n adds a dated note under it, c lists the

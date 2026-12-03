@@ -11266,6 +11266,13 @@ cosmic web, galaxy clusters, swarms, the universe as a class).
       scenes. Mathematics and philosophy have no located roots: said. ASK SHERLOCK: "the areas", "geology chapters".
       Next: the chapters of the other authorities (Astronomy 2e, Psychology 2e, Introduction to Philosophy), and the
       open authorities to find (computing, music, law, complex systems, society, economics).
+- [x] The other authorities' chapters (3 Dec): OpenStax Astronomy 2e's 30, Psychology 2e's 16 and Introduction to
+      Philosophy's 12 (titles from the local copies' outlines). A chapter may also be covered by a scene (`shownBy`, the
+      machine's own scene ids) when it is about no located thing (memory by the palace, consciousness by THOUGHT);
+      the kernel checks every such id is a scene (`shownBy_are_scenes`, AnyMapQueries). Count: physics (Astronomy 2e)
+      23 of 30, neuroscience (Psychology 2e) 8 of 16, philosophy 0 of 12, geology 10 of 22, life 13 of 47. ASK
+      SHERLOCK reads "astronomy", "psychology", "philosophy" and names the scenes. `make -C sherlock anymap` was
+      skipped on Windows (the AnyMap folder matched the target, paths ignore case): now .PHONY.
 - [ ] SCOPE BY AREA (the author, 3 Dec: "non-human, dogs, cats, flowers, trees ... OpenStax bio, are they linked via
       Sherlock? geology: three types of rocks, geological times ... the key 15 subjects of the fractal thesis ... am I
       blowing up the spec, or adding a bit to STOP an explosion later?"). The rule: an area enters only with (1) its Cyc
@@ -11306,6 +11313,14 @@ the uses, but I'd like to see it (esp. with my new Stream Deck 32s with the symb
       ...), pinned in `drift_pinned`. Prose right (fix the YAML and Movie.lean), or the copies (fix the table)? And the
       couplings: the prose gives none; Movie.lean has six, the YAML four (Movie.lean adds Safety and Fear holding each
       other down), pinned in `couplings_pinned`.
+- [x] The prose beside its facts (the author, 3 Dec: "can you open Neovim in USM with a left and right pane, with the
+      text on the left, Lean on the right? or can you link them better already?"): `:UscSide` (apps/nvim/lua/usc/side.lua)
+      opens the-tensor.md left and MovieFacts.lean right; the Lean's `-- source:` line names the prose, and 22
+      `-- prose: "words"` anchors tie each group of facts to the passage holding those words (quoted text, so the link
+      survives edits to the prose). The cursor in either pane moves the other. `<leader>us` from home; MOTHER's SHELL
+      profile "Neovim: the River Film, prose beside its Lean". Check: `nvim --headless --clean -l
+      apps/nvim/tests/side_check.lua`. An HTML page of the same (the prose with its facts in the margin) is possible
+      from the same anchors, if wanted.
 - [ ] The same fact sheet for the 2021 film (registry/scores/fis-2021.yaml), then a paper's or a chapter's.
 - [ ] The facts in the app: ASK SHERLOCK reading them ("what happens at the first threshold?"), and the symbols as Stream
       Deck keys (keys.html).

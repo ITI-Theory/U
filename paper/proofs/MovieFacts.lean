@@ -20,6 +20,7 @@ even though it is in Lean ... more like N-Triples, but native Lean". Both styles
   in hundredths (Nat), so the kernel decides the prose; the Float copies are compared by `native_decide`.
 -/
 
+-- source: paper/soma/the-tensor/the-tensor.md  (`:UscSide` in usc.nvim: the prose left, this right, each `prose:` anchor a link)
 namespace RiverFilm
 
 /-! ## §1 Typed -/
@@ -54,22 +55,31 @@ structure Threshold where
   opens : Thing
   deriving Repr
 
+-- prose: "Score Parameters"
 def theFilm : Film := ⟨"The River Film", 90⟩
 
+-- prose: "Phase 1: Departure"
 def departure : Phase := ⟨.Departure, 0, 25, "The boat leaves the last town. The last road disappears behind the tree line. The journey has begun."⟩
+-- prose: "Phase 2: Descent"
 def descent : Phase := ⟨.Descent, 25, 52, "The river narrows. Something navigable is becoming something that navigates you."⟩
+-- prose: "Phase 3: The Deep River"
 def deepRiver : Phase := ⟨.DeepRiver, 52, 74, "It does not speak in sentences. It does not need to."⟩
+-- prose: "Phase 4: Return"
 def «return» : Phase := ⟨.Return, 74, 100, "The river widens. Light returns. The world has not changed. You have."⟩
 def phases : List Phase := [departure, descent, deepRiver, «return»]
 
+-- prose: "THRESHOLD 1 at t"
 def threshold₁ : Threshold := ⟨.Threshold₁, 52, [(.Safety, 2)], [(.Fear, 7)], .Awe⟩
+-- prose: "THRESHOLD 2 at t"
 def threshold₂ : Threshold := ⟨.Threshold₂, 74, [(.Language, 1)], [(.Preverbal, 9)], .Grief⟩
 def thresholds : List Threshold := [threshold₁, threshold₂]
 
 /-- The Trilogy of Containers: three settings, one score. -/
+-- prose: "The Trilogy of Containers"
 def containers : List Thing := [.River, .Body, .Session]
 
 /-- The Emotional Trajectory, as printed: each mode at t = 0.0, 0.1, ... 1.0, on 0 (silent) to 9 (full). -/
+-- prose: "EMOTIONAL SCORE: THE RIVER FILM"
 def score : List (Thing × List Nat) := [
   (.Safety,    [9, 8, 7, 5, 3, 2, 1, 2, 4, 7, 9]),
   (.Fear,      [1, 1, 2, 3, 5, 7, 4, 2, 2, 1, 1]),
@@ -104,22 +114,34 @@ scoped infix:50 " ⊨ " => Fact.realises
 open Thing in
 /-- The River Film in one statement a line. -/
 def facts : List Fact := [
+  -- prose: "TITLE:"
   RiverFilm ∊ .Film,
+  -- prose: "Phase 1: Departure"
   Departure ∊ .Phase,   Departure ⊑ RiverFilm,   Departure ⏱ 0,
+  -- prose: "Phase 2: Descent"
   Descent ∊ .Phase,     Descent ⊑ RiverFilm,     Descent ⏱ 25,     Descent ≻ Departure,
+  -- prose: "Threshold 1"
   Threshold₁ ∊ .Threshold, Threshold₁ ⊑ RiverFilm, Threshold₁ ⏱ 52, Threshold₁ ⇝ Awe,
+  -- prose: "Phase 3: The Deep River"
   DeepRiver ∊ .Phase,   DeepRiver ⊑ RiverFilm,   DeepRiver ⏱ 52,   DeepRiver ≻ Descent,
+  -- prose: "Threshold 2"
   Threshold₂ ∊ .Threshold, Threshold₂ ⊑ RiverFilm, Threshold₂ ⏱ 74, Threshold₂ ⇝ Grief,
+  -- prose: "Phase 4: Return"
   Return ∊ .Phase,      Return ⊑ RiverFilm,      Return ⏱ 74,      Return ≻ DeepRiver,
+  -- prose: "**River**"
   River ∊ .Container,   River ⊨ RiverFilm,
+  -- prose: "**Body**"
   Body ∊ .Container,    Body ⊨ RiverFilm,
+  -- prose: "**Session**"
   Session ∊ .Container, Session ⊨ RiverFilm,
+  -- prose: "PRIMARY MODES:"
   Safety ∊ .Mode, Fear ∊ .Mode, Curiosity ∊ .Mode, Awe ∊ .Mode, Grief ∊ .Mode, Language ∊ .Mode, Preverbal ∊ .Mode
 ]
 
 /-! ## §3 Checks -/
 
 /-- The phases tile the film: the first starts at 0, each starts where the one before stops, the last stops at 1. -/
+-- prose: "Phase 1: Departure"
 theorem phases_tile :
     (phases.head?.map (·.start) = some 0) ∧ (phases.getLast?.map (·.stop) = some 100) ∧
     (phases.zip phases.tail).all (fun (a, b) => a.stop == b.start) = true := by decide
@@ -129,6 +151,7 @@ theorem thresholds_close_phases : threshold₁.time = descent.stop ∧ threshold
 
 /-- The prose agrees with its own table: at the tenth before each threshold the conditions hold (Safety 2, Fear 7 at
 t = 0.5; Language 1, Pre-verbal 9 at t = 0.7), and the mode each opens rises across it. -/
+-- prose: "THRESHOLD 1 at t"
 theorem thresholds_hold_in_score :
     thresholds.all (fun th =>
       let k := th.time / 10

@@ -24,6 +24,11 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   App: ASK SHERLOCK in MOTHER (sherlock-ask.js, no model), THE SIMULATOR (sim.html), THE FILTERS (fx.js: neon,
   Kandinsky, kaleidoscope, CRT, VHS, thermal, trails). H-AL on music and the simulator: uat/hal-music-reality-2026-12-03.md.
   The end goal (the author's): the USM as a proved site map, missing pages greyed.
+- **3 Dec, later: the chapters and the River Film's facts.** Astronomy 2e, Psychology 2e and Introduction to Philosophy
+  chapters in AnyMap.Areas; a chapter also covered by a scene (`shownBy`, checked by the kernel). The filters over every
+  view (fx-overlay.js). ISS-156: paper/proofs/MovieFacts.lean (`lake build MovieFacts`), the River Film as typed facts
+  and symbol triples, checked against the prose and its copies (drift pinned: the author decides later). `:UscSide`
+  (`<leader>us`, SHELL profile "side"): the prose left, the Lean right, linked by `-- prose:` anchors.
 
 ## Before (30 Nov 2026, night: the vessel, the body map, meta-Sherlock; the ISS-130 sprint before it)
 

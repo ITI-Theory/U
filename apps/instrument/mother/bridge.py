@@ -481,6 +481,14 @@ def shell_profiles() -> dict[str, dict]:
             "argv": [nvim, "--cmd", "set runtimepath^=" + (DEFAULT_SHELL_CWD / "apps" / "nvim").as_posix(),
                      "-c", "lua require('usc').home()"] if nvim else None,
         },
+        "side": {
+            "label": "Neovim: the River Film, prose beside its Lean",
+            "enabled": bool(nvim),
+            "hint": "" if nvim else "install Neovim, e.g. scoop install neovim",
+            # a document beside its Lean, linked (ISS-156): the prose left, the facts right, each cursor moving the other
+            "argv": [nvim, "--cmd", "set runtimepath^=" + (DEFAULT_SHELL_CWD / "apps" / "nvim").as_posix(),
+                     "-c", "UscSide"] if nvim else None,
+        },
         "python": {
             "label": "Python (mother venv)",
             "enabled": python.exists(),
