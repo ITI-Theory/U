@@ -20,6 +20,7 @@ import { position, outline } from './orbits.js';
 import { worlds } from './generated/app-data.js';
 import { formLines, formFor } from './vessel-forms.js';
 import { DEFAULT_ROUTE } from './route-default.js';
+import { createFilamentWorld, PRESETS as FILAMENT_PRESETS } from './filaments.js';
 
 const HUD = '#ff9a2e', CYAN = '#5ee7ff';
 const WORLD_IDS = ['t1', 't2', 't3', 't4', 't5'];
@@ -164,6 +165,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   const look = { x: 0, y: 0, tx: 0, ty: 0 };
 
   // ---------------------------------------------------------------- outside: the stars, the band, T-0, the world
+  const sky = new THREE.Group(); scene.add(sky);
   {
     const n = 7000, pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
     const rnd = (() => { let s = 99; return () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296; })();
@@ -178,20 +180,36 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 2.2, sizeAttenuation: false, vertexColors: true })));
+    sky.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 2.2, sizeAttenuation: false, vertexColors: true, fog: false })));
     // the band's glow: a soft ribbon of light along the same circle
     const band = new THREE.Mesh(new THREE.TorusGeometry(1400, 160, 8, 96), new THREE.MeshBasicMaterial({ color: '#3a2c48', transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending }));
     band.rotation.set(Math.PI / 2, 0, 0); band.rotateOnWorldAxis(new THREE.Vector3(0.3, 0, 1).normalize(), 0.9);
-    scene.add(band);
+    sky.add(band);
   }
   const LIGHT = new THREE.Vector3(-0.78, 0.38, 0.22).normalize();   // from the upper left, a little behind the seat: the world gibbous
   const sun = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture('#fff4d6', '#ffb14a'), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
   sun.position.copy(LIGHT).multiplyScalar(900); sun.scale.set(160, 160, 1);
-  scene.add(sun);
+  sky.add(sun);
   scene.add(new THREE.AmbientLight('#26304a', 0.9));
   const key = new THREE.DirectionalLight('#fff1dc', 1.4); key.position.copy(LIGHT); scene.add(key);
   const glow = new THREE.PointLight('#ff8a2a', 2.2, 3, 2); glow.position.set(0, 0.9, -0.75); scene.add(glow);
 
+  // a floor with a world of its own (filaments.js: the cell at the cellular floor, the cosmic web at the top): outside
+  // the canopy is that world, its haze round the ship; elsewhere, the stars and the target world
+  const OWN_WORLD = Object.fromEntries(Object.entries(FILAMENT_PRESETS).map(([k, v]) => [v.floor, k]));
+  let ownWorld = null, ownFloor = null;
+  function syncOutside() {
+    const id = floors[getLevel()]?.id;
+    if (id === ownFloor) return;
+    ownFloor = id;
+    if (ownWorld) { scene.remove(ownWorld.group); ownWorld.dispose(); ownWorld = null; }
+    const preset = OWN_WORLD[id];
+    if (preset) {
+      ownWorld = createFilamentWorld(preset);
+      scene.add(ownWorld.group); scene.fog = ownWorld.fog; scene.background = ownWorld.background;
+    } else { scene.fog = null; scene.background = new THREE.Color('#010207'); }
+    sky.visible = outside.visible = !preset;
+  }
   const outside = new THREE.Group();
   outside.position.set(12, 13, -100);
   scene.add(outside);
@@ -700,7 +718,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   const v3 = new THREE.Vector3();
   function drawBracket() {
     const g = hud.querySelector('.cp3-bracket');
-    if (!g || !outsideWorld) return;
+    if (!g || !outsideWorld || !outside.visible) { if (g) g.innerHTML = ''; return; }
     outsideWorld.getWorldPosition(v3).project(camera);
     if (v3.z > 1 || Math.abs(v3.x) > 1.2 || Math.abs(v3.y) > 1.2) { g.innerHTML = ''; return; }
     const x = (v3.x + 1) / 2 * W, y = (1 - v3.y) / 2 * H, w = bodies.find(b => b.id === targetId);
@@ -852,6 +870,8 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     if (shipDome.userData.holo) shipDome.userData.holo.rotation.y = t * 0.35;
     for (const g of holos.children) { const h = g.getObjectByName?.('holo'); if (h) { h.rotation.y = t * (g.userData.act === 'now' ? 0.3 : 0.45); if (h.material?.uniforms?.uTime) h.material.uniforms.uTime.value = t; } }
     glass.material.uniforms.uTime.value = t; glass.material.uniforms.uPhi.value = phi;
+    syncOutside();
+    ownWorld?.update(t, phi);
     if (outsideWorld) { outsideWorld.rotation.y = t * 0.012; outsideWorld.material.uniforms.uTime.value = t; }
     glow.intensity = 1.6 + 1.2 * phi + 0.3 * Math.sin(t * (1.4 + 2 * phi));   // the console breathes with Φ
     renderer.render(scene, camera);
@@ -871,6 +891,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     get plan() { const n = nextWaypoint(); return { floors: planFloors().map(i => floors[i].id), flown: flown.map(l => [floors[l.from].id, floors[l.to].id]), next: n ? { floor: floors[n.floor]?.id ?? null, world: n.world } : null }; },
     get gauge() { return gauge; }, get phi() { return phi; }, get efbOpen() { return !efb.hidden; },
     openEfb,
+    get outside() { return ownWorld ? ownWorld.preset : 'world'; },
     get journey() { return holos.children.filter(g => g.userData?.journey).map(g => g.userData.act); },
   };
 }

@@ -157,7 +157,8 @@ ok((await page.evaluate(() => window.ship.cockpit.level)) === 'whole-brain-cemi'
   'BIOLOGY by default: at the brain, the neuron NEXT');
 await page.click('.cp3-taskbar [data-run="start"]');
 await page.waitForTimeout(500);
-ok((await page.evaluate(() => window.ship.cockpit.level)) === 'cellular-synaptic', '▶: the leg flown to the neuron');
+await page.waitForTimeout(400);
+ok((await page.evaluate(() => window.ship.cockpit.level)) === 'cellular-synaptic' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.outside)) === 'cell', '▶: the leg flown to the neuron, and outside the canopy the cell (filaments.js)');
 await page.click('.cp3-taskbar [data-run="stop"]');
 await page.waitForTimeout(300);
 ok((await page.evaluate(() => window.ship.cockpit.level)) === 'whole-brain-cemi' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.plan.next?.floor)) === 'cellular-synaptic', '■: back at the brain, the route as it was');

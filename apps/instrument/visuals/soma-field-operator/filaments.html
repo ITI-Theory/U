@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The zoomable structure · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #010306; color: #c9d4f2; font: 12px/1.45 'Space Mono', Consolas, monospace; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .fl-head { position: fixed; left: 16px; top: 44px; max-width: 520px; pointer-events: none; }
+  .fl-head h1 { margin: 0 0 2px; font-size: 15px; letter-spacing: .16em; color: #5ee7ff; }
+  .fl-head h1 small { color: #8a93ad; font-size: 11px; letter-spacing: .08em; margin-left: 8px; }
+  .fl-head p { margin: 4px 0; color: #9aa5c3; font-size: 11px; }
+  .fl-legend { position: fixed; right: 16px; top: 44px; display: grid; gap: 3px; font-size: 10px; letter-spacing: .1em; pointer-events: none; }
+  .fl-legend i { display: inline-block; width: 18px; height: 3px; margin-right: 8px; vertical-align: middle; box-shadow: 0 0 6px currentColor; }
+  .fl-bar { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; gap: 6px; align-items: center; padding: 5px 10px;
+    background: rgba(3,6,12,.8); border: 1px solid rgba(94,231,255,.3); border-radius: 4px; }
+  .fl-bar button { font: 700 11px 'Space Mono', monospace; color: #c9d4f2; background: #0c1220; border: 1px solid #2a3448; padding: 4px 10px; cursor: pointer; }
+  .fl-bar button.is-on { color: #04121a; background: #5ee7ff; border-color: #5ee7ff; }
+  .fl-bar label { display: flex; gap: 6px; align-items: center; color: #8a93ad; }
+  .fl-label { color: #ffb347; font-size: 10px; letter-spacing: .1em; }
+</style>
+</head>
+<body>
+<canvas id="fl-view"></canvas>
+<header class="fl-head"><h1 id="fl-name"></h1><p id="fl-caption"></p><p class="fl-label">INTERPRETIVE · SCHEMATIC · THE SAME GENERATOR AT BOTH ENDS OF THE ZOOM (filaments.js)</p></header>
+<aside class="fl-legend" id="fl-legend"></aside>
+<nav class="fl-bar">
+  <button type="button" data-preset="cell" class="ui-own">THE CELL · 10⁻⁶ m</button>
+  <button type="button" data-preset="web" class="ui-own">THE COSMIC WEB · 10²⁶ m</button>
+  <label>Φ <input id="fl-phi" type="range" min="0" max="1" step="0.05" value="0.5" /></label>
+  <button type="button" id="fl-drift" class="ui-own is-on">DRIFT</button>
+</nav>
+<script type="module" src="./filaments-page.js"></script>
+<script type="module" src="./pagenav.js"></script>
+</body>
+</html>

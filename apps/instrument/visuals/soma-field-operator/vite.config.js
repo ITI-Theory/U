@@ -66,6 +66,7 @@ export default defineConfig({
         // the library: every book and paper, read here (ISS-152)
         library: fileURLToPath(new URL("./library.html", import.meta.url)),
         efb: fileURLToPath(new URL("./efb.html", import.meta.url)),
+        filaments: fileURLToPath(new URL("./filaments.html", import.meta.url)),
         changing: fileURLToPath(new URL("./changing.html", import.meta.url)),
       },
     },

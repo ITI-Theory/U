@@ -10,8 +10,9 @@ import { beatSelect } from './beat.js';
 import { backToMachine, homeHref } from './home.js';
 
 const here = location.pathname.split('/').pop() || 'index.html';
-const world = new URLSearchParams(location.search).get('world');
-const matches = href => { const [p, q] = href.split('?'); return p === here && (!q || !world || q === `world=${world}`); };
+// a page shown in several forms (?world=, ?preset=): its entry is the one whose query this address carries
+const here_q = new URLSearchParams(location.search);
+const matches = href => { const [p, q] = href.split('?'); if (p !== here) return false; if (!q) return true; return [...new URLSearchParams(q)].every(([k, v]) => !here_q.has(k) || here_q.get(k) === v); };
 const found = GROUPS.flatMap(([g, pages]) => pages.map(([href, label]) => ({ g, href, label }))).find(x => matches(x.href));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 

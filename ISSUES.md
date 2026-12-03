@@ -11700,3 +11700,38 @@ though?"); START: THE COCKPIT an option, THE WORLDS still the default.
 - [ ] THE WHOLE APP (the author: "by clearing this up we will naturally clear up the whole app"): the cockpit's rules
       to carry back: the HUD only what is on the glass; tools in the cockpit (the EFB) not floating panels; one route
       everywhere; a taskbar for the look. To list, view by view, after the UAT.
+
+## ISS-159: The biological world: the zoomable structure, generators not scenes, fluorescence on the dark — IN-PROGRESS
+
+The author, 3 Dec 21:34-22:18: "the big huge structures that make you go wow ... the Harvard project had more grandiose
+places"; the pictures (BioVisions' The Inner Life of the Cell, a fantasy hall with a figure for scale, the BBC's cell
+interior); "a nebular structure that ALSO looks similar, so a zoomable structure too"; "if we can generate awesome 3D
+cavern-like structures, we can presumably cut them in half and have mountain templates". H-AL on the chats
+(Me/notebooklm/hal-answers/hal-bio-look-2026-12-03.md): "we're doing sci-fi, not medicine ... neon blue, neon purple,
+neon pink"; "fluorescence at bio level looks really cool"; the vessel walls in 3D ("oval things in the walls, mesh
+curtains, hair"); Mandelbulbs in the mind only, never in the organs; the cosmic web and the neural web the same
+topology. His picks (22:18): fluorescence on a dark, faintly hazy void, the film's backlit colour the warm accent; the
+filament network first.
+
+- [x] (3 Dec, Copilot) ONE GENERATOR, TWO ENDS OF THE ZOOM (filaments.js): nodes, filaments (k nearest neighbours
+      under a length), light pulsing along them (faster and brighter with Φ), riders on the strands, specks, fog.
+      THE CELL (floor 6) under a fluorescence microscope: microtubule girders (GFP green) from the centrosome; the
+      nucleus (DAPI blue) on the horizon, mottled chromatin and lit pores; the actin cortex (red) a mesh round you;
+      clathrin cages drifting (geodesic spheres); vesicles riding the girders both ways; kinesins walking two-footed
+      with their cargo; the crowded cytoplasm; light shafts through a teal haze. THE COSMIC WEB (floor 21): clusters as
+      nodes, the same network as the cell's actin, galaxies strewn along the filaments, matter falling in. Each labelled
+      interpretive and schematic. A page (filaments.html, ?preset=cell|web, Φ, DRIFT, the wheel moves on): THE BODY ›
+      THE CELL, THE WORLDS › THE COSMIC WEB. IN THE COCKPIT: at those floors outside the canopy is that world, its haze
+      round the ship (the stars and the target world elsewhere); BIOLOGY's second leg now arrives in the cell. The strip
+      tells a page's forms apart by their query (pagenav.js). check:ship (the neuron leg, the cell outside) PASS;
+      sitemap 54 proved. bld/app-audit/filaments-*.png, cockpit-in-the-*.png.
+- [ ] UAT (the author): the cell and the cosmic web, on the page and from the cockpit; the look against the pictures.
+- [ ] THE OTHER GENERATORS, the same idea: FLOW IN TUBES (the arteries at floor 8 ↔ the mantle's plumes at 11); THE
+      GLOWING CLOUD (the cell's interior ↔ the nebulae at 14, the deep sky's D-10 to D-12); THE FRACTAL CAVE (the mind's
+      caves ↔ cut with a plane, a heightmap: mountains for the made-up worlds' terrain, beside the real Glarus).
+- [ ] THE NOW DOME: its hologram the floor's own generator in small (the network in the dome at the cell and at the
+      cosmic web: the zoomable idea on the table), not the vessel's form.
+- [ ] THE BODY'S INTERIORS, real (BodyParts3D, CC BY, a finer cut than the app's 99% reduction): inside the heart (the
+      chambers, the valves' cords), the aortic arch, the real ventricles; and the bloodstream's 3D lining (11 Oct:
+      "oval things in the walls, mesh curtains, hair").
+- [ ] OPEN (the author): a figure for scale (a crew member, as the film's) or the ship alone?
