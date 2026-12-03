@@ -11146,7 +11146,7 @@ nest_maps_not_territory); a breadcrumb and the moving map as the HUD.
       to a book (the mathematics book for al-Khwarizmi and Fibonacci, the music and arts book for the avant-garde and
       Pop Art), or drop them from the TIME axis. The pinned theorems change when you do.
 
-## ISS-152: The library: the books and papers in the machine, read here, and linked from every panel — OPEN
+## ISS-152: The library: the books and papers in the machine, read here, and linked from every panel — CLOSED
 
 The author, 2 Dec 04:0x: "one big thing missing ... we did an HTML version of the books/papers with extended
 visualisation for equations ... firstly, that should be here in the app somewhere, but much more importantly we should
@@ -11167,8 +11167,19 @@ panel ... click, you open the book ... rather than the book open in PDF you also
       index: public/model/library.json (scripts/generate.py). The editions: served by the dev server from U/bld and
       Dist (vite.config.js `shelves`: read-only, a file missing is a 404, never the app's page), nothing copied; one
       not built says how to build it. bld/app-audit/library.png. (The figures drawn from the equations: not yet.)
-- [ ] LINKS from the panels: Sherlock's concepts, the morphism's SOURCE, USC's claims, the chart table, the Hall's doors,
+- [x] LINKS from the panels: Sherlock's concepts, the morphism's SOURCE, USC's claims, the chart table, the Hall's doors,
       each to the chapter or section in the HTML edition (library.js, one helper).
+      (3 Dec, Copilot) library-link.js `libraryHref(id, {at})` → `library.html?open=ID&read=1&at=word`: the room opens
+      the edition at once and marks the first place the word is said (a concept's name not said word for word: its
+      longest words are tried, and the mark shows which was found). Used by: the SOURCE links (READ HERE ▸, when the
+      paper is on the shelves), Sherlock's concepts (READ P3 ▸ at the concept), USC's IN THE LIBRARY, the chart's READ IT
+      HERE, the Hall's doors (READ ▸ in the map, READ IN THE BOOK ▸ on the door's card; all 18 names are found in the
+      philosophy book). Two faults found and fixed on the way: the library pointed books at `bld/books/<id>.html`, but
+      the editions are built under their domain's name (generate.py now maps by title through
+      defaults/fractal-manifest.yaml: book-philosophy → book-consciousness, and so on, 15 of 15 found); and the
+      philosophy edition was an empty page (no `*/book-consciousness.md`: the Makefile now builds it from the
+      philosophy source, as the PDF already was). The papers' HTML pointed their figures at `../bld/papers/visualize`
+      (404 from bld/papers/): paper/defaults/html.yaml now says `visualize`.
 
 ## ISS-153: THE ROOMS: one drop-down, and three new rooms (the library, the nightclub, the observatory) — OPEN
 

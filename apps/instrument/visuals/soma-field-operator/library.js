@@ -4,7 +4,7 @@
 // level, status and DOI; READ HERE opens the HTML edition in the room, PDF the PDF, DOI the record. The editions are
 // served from where they are built (U/bld, Dist) by the dev server, never copied; one not built says how to build it.
 // The index: public/model/library.json (scripts/generate.py, from Dist/PAPERS.yaml and books.yaml).
-// URL: ?shelf=books|papers&find=word&open=P11
+// URL: ?shelf=books|papers&find=word&open=P11[&read=1][&at=word] (library-link.js builds these for the panels)
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -77,13 +77,46 @@ async function main() {
     qs.set('open', id);
     history.replaceState(null, '', `${location.pathname}?${qs}`);
     window.library.open = id;
+    if (params.get('read') === '1' && html && !opened) { opened = true; read(i.html, params.get('at')); }
+  }
+  let opened = false;
+  // the edition in the room; with `at`, scrolled to the first place it says that, marked. A concept's name is not
+  // always said word for word: then its longest words (six letters or more) are tried, longest first, and the mark
+  // shows which was found
+  function read(html, at) {
+    const frame = $('lb-reader-frame');
+    frame.onload = () => {
+      if (!at) return;
+      try {
+        const doc = frame.contentDocument;
+        const words = [...new Set(at.split(/\s+/).map(w => w.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, '')).filter(w => w.length >= 6))]
+          .sort((x, y) => y.length - x.length);
+        for (const want of [at, ...words.filter(w => w !== at)]) {
+          const lower = want.toLowerCase();
+          const walk = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+          for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+            const k = n.nodeValue.toLowerCase().indexOf(lower);
+            if (k < 0) continue;
+            const r = doc.createRange();
+            r.setStart(n, k); r.setEnd(n, k + want.length);
+            const mark = doc.createElement('mark');
+            r.surroundContents(mark);
+            mark.scrollIntoView({ block: 'center' });
+            window.library.found = want;
+            return;
+          }
+        }
+        window.library.found = null;
+      } catch { /* not readable: the edition still opens */ }
+    };
+    frame.src = `./${html}`;
+    $('lb-reader').hidden = false;
   }
   $('lb-shelf').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) open(b.dataset.id); });
   $('lb-card').addEventListener('click', e => {
     const b = e.target.closest('[data-read]');
     if (!b) return;
-    $('lb-reader-frame').src = `./${b.dataset.read}`;
-    $('lb-reader').hidden = false;
+    read(b.dataset.read, null);
   });
   $('lb-close').onclick = () => { $('lb-reader').hidden = true; $('lb-reader-frame').src = 'about:blank'; };
   addEventListener('keydown', e => { if (e.key === 'Escape') $('lb-close').click(); });

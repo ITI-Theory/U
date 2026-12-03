@@ -58,6 +58,7 @@ import { createTelevator } from './televator.js';
 import { createRooms } from './rooms.js';
 import { createConsole } from './console.js';
 import { anchorsForLevel } from './renderers/lib/anchors.js';
+import { libraryHref } from './library-link.js';
 
 // A tile of a layout (ISS-143, layout-tree.js): the window's title names it, so a tiling manager finds it.
 const tileName = new URLSearchParams(location.search).get('tile');
@@ -244,7 +245,18 @@ function appendSourceLink(container, source) {
   link.rel = 'noreferrer';
   link.textContent = sourceLabel(source);
   container.append(link);
+  // ISS-152: the morphism's SOURCE also read here, in THE LIBRARY, when that paper or book is on its shelves
+  if (source?.id) libraryIds.then(ids => {
+    if (!ids.has(source.id)) return;
+    const here = document.createElement('a');
+    here.href = libraryHref(source.id);
+    here.className = 'read-here';
+    here.textContent = ' READ HERE ▸';
+    here.title = 'the HTML edition, in THE LIBRARY';
+    link.after(here);
+  });
 }
+const libraryIds = fetch('./model/library.json').then(r => r.json()).then(d => new Set((d.items ?? []).map(i => i.id))).catch(() => new Set());
 
 function renderTextWithMath(container, text) {
   container.replaceChildren();
@@ -3458,6 +3470,15 @@ function renderSherlock(level) {
     item.querySelector('.sherlock-panel__status').textContent = SHERLOCK_STATUS[concept.status] ?? 'NO LEAN';
     item.querySelector('small').textContent = `${concept.ontology ?? 'no ontology class'} | ${concept.lean ?? 'no Lean declaration'}${concept.papers.length ? ` | ${concept.papers.join(', ')}` : ''}`;
     item.title = concept.notes || '';
+    // ISS-152: each of its papers read in THE LIBRARY, at the concept
+    for (const paper of concept.papers ?? []) {
+      const read = document.createElement('a');
+      read.className = 'read-here';
+      read.href = libraryHref(paper, { at: concept.concept });
+      read.textContent = ` READ ${paper} ▸`;
+      read.title = `${paper}, in THE LIBRARY, at "${concept.concept}"`;
+      item.append(read);
+    }
     return item;
   }));
 }

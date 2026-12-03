@@ -6,6 +6,7 @@
 // rides on the map: star the thinkers whose philosophies are yours, or add your own (kept on this machine;
 // yours are not in the model until written in an install, ISS-142 (7)).
 import * as THREE from 'three';
+import { libraryHref } from './library-link.js';
 
 export const HALL_CHOICES = [
   { id: 'off', label: 'CLOSED' },
@@ -29,6 +30,8 @@ export const LENSES = {
 };
 
 const MINE_KEY = 'usm-philosophies';
+// ISS-152: each door opens the philosophy book's edition at the thinker's first mention (every name is found there)
+const readHref = d => libraryHref('book-philosophy', { at: d.name });
 const BOOKS = [['entrance', 'THE ENTRANCE'], ['ancient', 'ANCIENT'], ['catholic', 'CATHOLIC'], ['modern', 'MODERN'], ['after', 'AFTER RUSSELL']];
 
 /** How a door glows for its claim's state: kernel-verified brightest, an unread thinker dark. */
@@ -96,7 +99,7 @@ export function createHall({ base = '', onClose } = {}) {
   room.setAttribute('aria-label', 'The hall of philosophers');
   room.hidden = true;
   room.innerHTML = '<p class="hall-room__say">THE HALL OF PHILOSOPHERS · a door each, as bright as its claim stands · ↑ ↓ or the wheel to walk, click a door</p>'
-    + '<button type="button" class="hall-room__exit">LEAVE (Esc)</button><article class="hall-room__card" aria-live="polite"><h3></h3><p></p><small></small></article>';
+    + '<button type="button" class="hall-room__exit">LEAVE (Esc)</button><article class="hall-room__card" aria-live="polite"><h3></h3><p></p><small></small><a class="hall-room__read" title="the philosophy book, in THE LIBRARY, at this thinker">READ IN THE BOOK ▸</a></article>';
   document.body.append(room, map, lens);
 
   let renderer = null, scene = null, camera = null, raf = 0, at = 0, target = 0;
@@ -173,6 +176,7 @@ export function createHall({ base = '', onClose } = {}) {
     card.querySelector('h3').textContent = `${d.name.toUpperCase()}${mine.stars.includes(d.id) ? ' ★' : ''}`;
     card.querySelector('p').textContent = d.text;
     card.querySelector('small').textContent = `${stateGlow(d.state).word} · ${d.claim} · ${d.book}`;
+    card.querySelector('.hall-room__read').href = readHref(d);
     room.dataset.door = d.id;
   }
 
@@ -200,7 +204,7 @@ export function createHall({ base = '', onClose } = {}) {
 
   function renderMap() {
     const lit = doors.filter(d => d.state !== 'open').length;
-    const entry = d => `<li data-id="${d.id}" class="hall-map__door is-${d.state}"><button type="button" class="hall-map__star" aria-pressed="${mine.stars.includes(d.id)}" title="Mine: one of my philosophies">${mine.stars.includes(d.id) ? '★' : '☆'}</button><strong></strong><em>${stateGlow(d.state).word}</em><p></p></li>`;
+    const entry = d => `<li data-id="${d.id}" class="hall-map__door is-${d.state}"><button type="button" class="hall-map__star" aria-pressed="${mine.stars.includes(d.id)}" title="Mine: one of my philosophies">${mine.stars.includes(d.id) ? '★' : '☆'}</button><strong></strong><em>${stateGlow(d.state).word}</em><p></p><a class="hall-map__read" title="the philosophy book, in THE LIBRARY, at this thinker">READ ▸</a></li>`;
     const starred = doors.filter(d => mine.stars.includes(d.id));
     map.innerHTML = `<h2>THE HALL OF PHILOSOPHERS</h2><p class="hall-map__count">${lit} of ${doors.length} doors lit: the model reads these thinkers; a dark door is one not yet read.</p>
       <section class="hall-map__mine"><h3>YOUR PHILOSOPHIES</h3><ul>${starred.map(entry).join('')}${mine.own.map((o, k) => `<li class="hall-map__door is-yours" data-own="${k}"><button type="button" class="hall-map__drop" title="Remove">×</button><strong></strong><em>YOURS · NOT IN THE MODEL</em><p></p></li>`).join('')}</ul>
@@ -216,6 +220,7 @@ export function createHall({ base = '', onClose } = {}) {
       const d = doors.find(x => x.id === li.dataset.id);
       li.querySelector('strong').textContent = d.name;
       li.querySelector('p').textContent = d.text;
+      li.querySelector('.hall-map__read').href = readHref(d);
     });
     map.querySelectorAll('h4[data-layer]').forEach(h => {
       const l = layers[Number(h.dataset.layer)];

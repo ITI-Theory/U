@@ -10,6 +10,7 @@
 
 import * as data from './generated/app-data.js';
 import { relaySetting } from './screens.js';
+import { libraryHref } from './library-link.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -223,7 +224,7 @@ function drawMap() {
 
 // the documents
 const link = (url, title, sub, id) => (url ? `<a class="item" href="${esc(url)}" target="_blank" rel="noopener">${esc(title)} <b class="out">↗</b><small>${esc(sub)}</small></a>`
-  : `<div class="item">${esc(title)}<small>${esc(sub)}</small></div>`) + (id ? `<a class="here-link" href="./library.html?open=${encodeURIComponent(id)}">READ IT HERE ▸</a>` : '');
+  : `<div class="item">${esc(title)}<small>${esc(sub)}</small></div>`) + (id ? `<a class="here-link" href="${libraryHref(id)}">READ IT HERE ▸</a>` : '');
 const pub = r => r.doi ? `doi:${r.doi}` : (r.status === 'pending-upload' ? 'not yet uploaded' : (r.publication_label ?? r.status ?? ''));
 
 function bodyFor(l) {

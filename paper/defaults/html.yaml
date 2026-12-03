@@ -20,7 +20,8 @@ metadata:
   # papers (the figure library and HTML hold them).
   visualize-show: none
   visualize-manifest: ../bld/papers/visualize/manifest.json
-  visualize-src: ../bld/papers/visualize
+  # as the HTML sees it: the editions are written into bld/papers/, beside visualize/
+  visualize-src: visualize
   visualize-render: python
   lean-root: proofs
   lang: en-GB

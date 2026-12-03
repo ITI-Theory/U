@@ -782,7 +782,7 @@
    "doi": null,
    "status": "",
    "pdf": null,
-   "html": "bld/books/book-philosophy.html",
+   "html": "bld/books/book-consciousness.html",
    "abstract": "Russell wrote the history of philosophy as a history of effects: what philosophers did to the societies that received them. [T]-Theory is a theory of response rather than of the push. This book reads the whole programme, and the history of philosophy with it, through one time-invariant response grammar."
   },
   {
@@ -810,7 +810,7 @@
    "doi": null,
    "status": "",
    "pdf": null,
-   "html": "bld/books/book-computing.html",
+   "html": "bld/books/book-computer-science.html",
    "abstract": "Software, proof, and coordination all depend on how information moves through a structured system. [T]-Theory treats propagators as computational objects: they can be verified in Lean, tested in networks, and used to reason about collective action."
   },
   {
@@ -824,7 +824,7 @@
    "doi": null,
    "status": "",
    "pdf": null,
-   "html": "bld/books/book-mathematics.html",
+   "html": "bld/books/book-formal-mathematics.html",
    "abstract": "A good formal system does more than describe an idea: it makes invalid moves impossible. [T]-Theory uses dependent types, proofs, and field geometry to ask which claims about propagation survive machine checking."
   },
   {
@@ -838,7 +838,7 @@
    "doi": null,
    "status": "",
    "pdf": null,
-   "html": "bld/books/book-music.html",
+   "html": "bld/books/book-music-arts.html",
    "abstract": "Music makes a field audible: rhythm, expectation, memory, and bodily response become one moving pattern. [T]-Theory treats art as an instrument for exploring affective propagation, not as decoration added after the science."
   },
   {
@@ -852,7 +852,7 @@
    "doi": null,
    "status": "",
    "pdf": null,
-   "html": "bld/books/book-trauma.html",
+   "html": "bld/books/book-clinical-psychology.html",
    "abstract": "A person is not their trauma; trauma can be modelled as a constrained path through an energy landscape. [T]-Theory asks how field temperature, memory, and safe intervention change the chances of leaving a deep attractor."
   },
   {
@@ -866,7 +866,7 @@
    "doi": null,
    "status": "",
    "pdf": null,
-   "html": "bld/books/book-geology.html",
+   "html": "bld/books/book-geophysics.html",
    "abstract": "Tectonic memory can be read as a field configuration that conditions future rupture. [T]-Theory uses rock strata and seismic zones as high-scale analogues of stored patterns, not as proven somatic subjects."
   },
   {
@@ -880,7 +880,7 @@
    "doi": null,
    "status": "",
    "pdf": null,
-   "html": "bld/books/book-society.html",
+   "html": "bld/books/book-social-science.html",
    "abstract": "Social dynamics can be modelled with propagation language when individual responses couple into group patterns. [T]-Theory treats team coordination and dialect spread as candidate societal attractors, not as settled laws."
   },
   {
@@ -936,7 +936,7 @@
    "doi": null,
    "status": "",
    "pdf": null,
-   "html": "bld/books/book-rewiring.html",
+   "html": "bld/books/book-psychiatry-asd.html",
    "abstract": "Neurodivergence and trauma need not be read only as failures of function; they can be modelled as changes in response grammar. [T]-Theory proposes operator modifications for ASC, ADHD, and C-PTSD as hypotheses, not diagnoses."
   }
  ]

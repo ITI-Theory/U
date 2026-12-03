@@ -6,6 +6,7 @@
 
 import { USC_STATES, renderUsc } from './screens.js';
 import { thoughtCardHtml, wireThoughtCard, threadListHtml, injectThoughtCardStyles } from './thought-card.js';
+import { libraryHref } from './library-link.js';
 
 // THE LINKS (ISS-149: "needs links etc: a claim to its paper, its chats, its issue"): a claim's document in the library
 // (its id's first part: P11 a paper, Philosophy a book), the issues that name it (claims.json `issues`, usc.py app), and
@@ -96,7 +97,7 @@ export function createUscScreen({ base = '' } = {}) {
       const doc = documentOf(c, lib);
       const threads = threadsAbout(doc?.kind === 'paper' ? doc.id : null, dev);
       const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
-      box.innerHTML = `<h3>IN THE LIBRARY</h3>${doc ? `<p><a href="./library.html?open=${encodeURIComponent(doc.id)}">${esc(doc.kind === 'paper' ? doc.id + ' · ' : '')}${esc(doc.title)} ▸</a></p>` : '<p><small>its document is not a book or paper of the library</small></p>'}`
+      box.innerHTML = `<h3>IN THE LIBRARY</h3>${doc ? `<p><a href="${libraryHref(doc.id)}">${esc(doc.kind === 'paper' ? doc.id + ' · ' : '')}${esc(doc.title)} ▸</a></p>` : '<p><small>its document is not a book or paper of the library</small></p>'}`
         + `<h3>THE ISSUES</h3>${c.issues?.length ? `<p>${c.issues.map(i => `<a href="./board.html?q=${encodeURIComponent(i)}">${esc(i)}</a>`).join(' · ')}</p>` : '<p><small>no issue names it</small></p>'}`
         + `<h3>THE CHATS ABOUT ITS DOCUMENT</h3>${threads.length ? threadListHtml(threads, `${doc.id}'s THREADS`) : `<p><small>${doc?.kind === 'paper' ? 'no thread went to it' : 'the graph links threads to papers only'}</small></p>`}<div class="usc-screen__thought"></div>`;
     });

@@ -106,6 +106,10 @@ $(BLD)/book-consciousness.pdf: philosophy/book-philosophy.md $(BLD)/booklet-phil
 	$(PANDOC) $< --defaults=defaults/book-pdf.yaml --toc --output=$@
 	@echo "Built domain book: $@ (from philosophy source)"
 
+$(BLD)/book-consciousness.html: philosophy/book-philosophy.md defaults/book-html.yaml filters/ttheory-direct.lua ../../lib/format/macros.lua ../../lib/format/site.css | $(BLD)
+	$(PANDOC) $< --defaults=defaults/book-html.yaml --output=$@
+	@echo "Built domain book HTML: $@ (from philosophy source)"
+
 $(BLD)/book-%.html: $$(wildcard */book-$$*.md) defaults/book-html.yaml filters/ttheory-direct.lua ../../lib/format/macros.lua ../../lib/format/site.css | $(BLD)
 	$(PANDOC) $< --defaults=defaults/book-html.yaml --output=$@
 	@echo "Built domain book HTML: $@"

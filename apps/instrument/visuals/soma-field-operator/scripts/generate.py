@@ -1592,11 +1592,15 @@ def write_library() -> None:
                           "level": e.get("level", ""), "doi": e.get("doi"), "status": e.get("status", ""),
                           "pdf": f"dist/{e['file']}" if e.get("file") else None, "html": f"bld/papers/{slug}.html",
                           "abstract": clean(abstract)[:1200]})
+    # a book's edition is built under its domain's name (the fractal manifest), found by its title
+    manifest = (load_yaml(REPO_ROOT / "books" / "T-Theory" / "defaults" / "fractal-manifest.yaml").get("fractal_manifest") or {})
+    domain_of = {d.get("title"): d.get("id") for d in manifest.get("domains") or [] if isinstance(d, dict)}
     for bid, b in (load_yaml(REPO_ROOT / "books" / "T-Theory" / "books.yaml").get("books") or {}).items():
         notes = b.get("field_notes") or {}
+        edition = f"bld/books/book-{domain_of[b['title']]}.html" if b.get("title") in domain_of else f"bld/books/{bid}.html"
         items.append({"id": bid, "kind": "book", "section": "books", "slug": bid, "title": b.get("title", bid),
                       "discipline": notes.get("reader", ""), "level": notes.get("scale", ""), "doi": None, "status": "",
-                      "pdf": None, "html": f"bld/books/{bid}.html", "abstract": clean((b.get("why") or {}).get("prose"))[:1200]})
+                      "pdf": None, "html": edition, "abstract": clean((b.get("why") or {}).get("prose"))[:1200]})
     out = APP_ROOT / "public" / "model" / "library.json"
     out.write_text(json.dumps({"source": "Dist/PAPERS.yaml, the papers' front matter, books/T-Theory/books.yaml (scripts/generate.py)",
                                "items": items}, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")

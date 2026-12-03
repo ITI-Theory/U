@@ -1383,6 +1383,9 @@ body.is-dreaming .dream-veil { opacity: 1; }
 .hall-room__card h3 { margin: 0 0 4px; font-size: 14px; letter-spacing: .12em; color: #f6c75a; }
 .hall-room__card p { margin: 0 0 6px; }
 .hall-room__card small { color: #8aa0c0; letter-spacing: .06em; }
+.hall-room__read { float: right; color: #14e5ff; letter-spacing: .1em; font-size: 11px; text-decoration: none; }
+.hall-map__read { grid-column: 2 / 4; justify-self: end; color: #14e5ff; font-size: 10px; letter-spacing: .1em; text-decoration: none; }
+.read-here { color: #14e5ff; text-decoration: none; letter-spacing: .06em; }
 .hall-map { position: fixed; right: 16px; top: 160px; z-index: 5001; width: min(380px, 92vw); max-height: calc(100vh - 190px); overflow: auto; padding: 12px 14px;
   font: 12px/1.45 monospace; color: #d8e6ff; background: rgba(8,12,24,.94); border: 1px solid rgba(20,229,255,.35); border-radius: 8px; }
 .hall-map h2 { margin: 0 0 4px; font-size: 13px; letter-spacing: .14em; color: #ff3bce; }
