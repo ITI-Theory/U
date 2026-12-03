@@ -203,3 +203,12 @@ srcDir = "paper/proofs"
 [[lean_lib]]
 name = "RiverFilmYaml"
 srcDir = "bld/film"
+
+# every score in registry/scores as Lean data (generated: python sherlock/film_yaml.py), and the checks over them
+[[lean_lib]]
+name = "Fis2021Yaml"
+srcDir = "bld/film"
+
+[[lean_lib]]
+name = "ScoreChecks"
+srcDir = "paper/proofs"

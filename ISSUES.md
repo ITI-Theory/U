@@ -11376,7 +11376,9 @@ the uses, but I'd like to see it (esp. with my new Stream Deck 32s with the symb
       on (the copies return more slowly: Safety at 0.8 is 2 where the prose says 4, Language at 0.9 is 6 where it says 7
       ...), pinned in `drift_pinned`. Prose right (fix the YAML and Movie.lean), or the copies (fix the table)? And the
       couplings: the prose gives none; Movie.lean has six, the YAML four (Movie.lean adds Safety and Fear holding each
-      other down), pinned in `couplings_pinned`.
+      other down), pinned in `couplings_pinned`. And (3 Dec, ScoreChecks `conditions_hold_but_one`): the copies state
+      Threshold 1 as Fear ABOVE 0.70, the prose as AT LEAST 7, and the score's Fear at t = 0.5 is exactly 0.70: the
+      copies' strict condition never holds at the keyframe. The same call: the prose's "at least", or the copies'.
 - [x] The prose beside its facts (the author, 3 Dec: "can you open Neovim in USM with a left and right pane, with the
       text on the left, Lean on the right? or can you link them better already?"): `:UscSide` (apps/nvim/lua/usc/side.lua)
       opens the-tensor.md left and MovieFacts.lean right; the Lean's `-- source:` line names the prose, and 22
@@ -11385,7 +11387,14 @@ the uses, but I'd like to see it (esp. with my new Stream Deck 32s with the symb
       profile "Neovim: the River Film, prose beside its Lean". Check: `nvim --headless --clean -l
       apps/nvim/tests/side_check.lua`. An HTML page of the same (the prose with its facts in the margin) is possible
       from the same anchors, if wanted.
-- [ ] The same fact sheet for the 2021 film (registry/scores/fis-2021.yaml), then a paper's or a chapter's.
+- [x] The same fact sheet for the 2021 film (registry/scores/fis-2021.yaml), then a paper's or a chapter's. (3 Dec,
+      Copilot) The 2021 film has no public prose (its notes are private), and its numbers are Copilot's estimate, not
+      attested (ISS-115): so its sheet checks the score against itself, as every score now is. sherlock/film_yaml.py
+      translates every registry/scores/*.yaml (Fis2021Yaml beside RiverFilmYaml; conditions as clauses, the attested
+      flag); paper/proofs/ScoreChecks.lean (`lake build ScoreChecks`): keyframes from 0 to 1 in order, a value per
+      mode; phases in order; every threshold where a phase begins; every threshold's condition holding in its own score
+      but one (below); attestation pinned (the River Film's attested, the 2021 film's an estimate: attesting it shows
+      there). Consistency only: an estimate can be consistent and wrong. A paper's or a chapter's sheet: next.
 - [x] The facts in the app: ASK SHERLOCK reading them ("what happens at the first threshold?"), and the symbols as Stream
       Deck keys (keys.html). (3 Dec, Copilot) paper/proofs/MovieFactsExport.lean (`make -C sherlock moviefacts`: run by
       Lean's interpreter, since linking an exe in U needs a C compiler this machine lacks) writes the facts, the typed
