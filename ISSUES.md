@@ -11745,6 +11745,8 @@ though?"); START: THE COCKPIT an option, THE WORLDS still the default.
       EXPEDITION 0X »" across them, the outer marker's tone, then they part on the first place. Between places on a
       floor THE GOLD TUNNEL: hexagonal frames of gold light rushing past while the one chamber fades and the next comes
       up (their lit corridor). At the end the HUD says EXPEDITION 0X COMPLETE.
+- [ ] UAT (the author): the night's pictures first, bld/app-audit/night-4dec/index.html (the eight worlds in NEON and
+      WARM, the airlock, the gold tunnel, the approach, the trip's chambers).
 - [ ] UAT (the author): THE MAGICAL TRIP at its own speed (about four and a half minutes; the voyage's leg the longest).
 - [ ] UAT (the author): THE GRAND TOUR at its own speed (about four minutes); the speed of each section; the order and
       the places. Open: the voyage's own places (the heart, the brain's capillaries) as waypoints flown inside, its ILS
