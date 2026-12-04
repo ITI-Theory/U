@@ -19,7 +19,7 @@ import * as THREE from 'three';
 import { position, outline } from './orbits.js';
 import { worlds } from './generated/app-data.js';
 import { formLines, formFor } from './vessel-forms.js';
-import { DEFAULT_ROUTE } from './route-default.js';
+import { DEFAULT_ROUTE, OLD_DEFAULTS } from './route-default.js';
 import { WORLDS, createWorld, worldForFloor } from './worlds.js';
 import { stereoMode, setStereoMode, renderStereo, STEREO_VIEW_MODES } from './stereo-depth.js';
 
@@ -206,6 +206,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   let ownWorld = null, ownFloor = null, lastLv = -1;
   function swapOutside(id) {
     ownFloor = id;
+    travel.set(0, 0, 0); tele.visible = false;
     if (ownWorld) { scene.remove(ownWorld.group); ownWorld.dispose(); ownWorld = null; }
     const preset = worldForFloor(id);
     if (preset) {
@@ -238,7 +239,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   }
   const ease = x => x * x * (3 - 2 * x);
   function placeOutside(sc, focus) {
-    for (const [o, base] of [[ownWorld?.group, new THREE.Vector3()], [outside, OUTSIDE_AT]]) {
+    for (const [o, base] of [[ownWorld?.group, travel.clone()], [outside, OUTSIDE_AT.clone().add(travel)]]) {
       if (!o) continue;
       o.scale.setScalar(sc);
       o.position.copy(base).sub(focus).multiplyScalar(sc).add(focus);          // scaled about the focus ahead
@@ -250,13 +251,13 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     if (ownFloor === null) { swapOutside(id); lastLv = lv; return; }          // the first: no jump
     if (!jump && id !== ownFloor) {
       const fwd = camera.getWorldDirection(new THREE.Vector3());
-      jump = { t0: now, out: lv > lastLv, focus: camera.position.clone().addScaledVector(fwd, 90), swapped: false, dir: fwd };
+      jump = { t0: now, out: lv > lastLv, focus: tele.visible ? tele.position.clone() : camera.position.clone().addScaledVector(fwd, 90), swapped: false, dir: fwd, ms: tour ? Math.max(500, 3200 / tourSpeed) : JUMP_MS };
       micro = 0; microFocus = null;
       lastLv = lv;
     }
     let shieldWant = fieldByHand ? 1 : 0;
     if (jump) {
-      const p = Math.min(1, (now - jump.t0) / JUMP_MS);
+      const p = Math.min(1, (now - jump.t0) / jump.ms);
       if (!jump.swapped && p >= 0.5) { swapOutside(floors[getLevel()]?.id); jump.swapped = true; }
       const sign = jump.out ? -1 : 1;                                            // in: grow; out: shrink
       const k = jumpStyle === 'zoom' ? (p < 0.5 ? ease(p / 0.5) : ease(p / 0.5 - 1) - 1) * DECADES * sign : 0;
@@ -289,6 +290,103 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     for (let i = 0; i < 700; i++) { const a = rnd() * Math.PI * 2, r = 4 + 60 * rnd() ** 1.5, z = -10 + 330 * rnd(); pts.push(Math.cos(a) * r, Math.sin(a) * r, z, Math.cos(a) * r, Math.sin(a) * r, z + 8); }
     warp.geometry.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
     warp.frustumCulled = false; warp.visible = false; scene.add(warp);
+  }
+  // ---------------------------------------------------------------- THE TOUR: the route flown, with movement
+  // (the author, 4 Dec 00:50: "badly missing is actual movement ... for the level changes, the first stop is the nearest
+  // televator on screen: take 20 seconds to move the craft to it, then do the level change, then carry on the journey
+  // ... in the body maps we have ILS and landing strips, and that's where televators are"). ▶ flies the route: at each
+  // floor a CRUISE (the ship moving through the world, the leg's own time and speed, the way the pilot looks); then the
+  // APPROACH: a televator ahead, where you look, at the end of its landing strip, flown to on an ILS for 20 s (the
+  // localizer and glide slope needles centring, the outer, middle and inner markers lit and sounded as the voyage's
+  // are); the JUMP through its gate; the next cruise. ❚❚ holds; ■ goes back to the start. ?tourspeed=N flies it N times faster.
+  const APPROACH_S = 20, CRUISE_S = 20;
+  const tourSpeed = Number(params.get('tourspeed')) > 0 ? Number(params.get('tourspeed')) : 1;
+  const travel = new THREE.Vector3(), heading = new THREE.Vector3(0, 0, -1), side = new THREE.Vector3();
+  const SHIP_AT = () => new THREE.Vector3(0, SEAT.y, SEAT.z);
+  const tourLog = [];
+  let tour = null;
+  const MARKS = [{ id: 'OM', at: 0.3, hz: 400, color: '#4d7cff', pat: [0.4, 0.15] }, { id: 'MM', at: 0.7, hz: 1300, color: '#ffb347', pat: [0.4, 0.15, 0.12, 0.15] }, { id: 'IM', at: 0.92, hz: 3000, color: '#ffffff', pat: [0.1, 0.1] }];
+  let audio = null;
+  function ensureAudio() { try { audio ??= new AudioContext(); audio.resume?.(); } catch { audio = null; } }
+  function markerTone(m) {                    // the beacon's pattern for a second and a half
+    if (!audio) return;
+    const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = m.hz; o.connect(g); g.connect(audio.destination);
+    let t = audio.currentTime; g.gain.setValueAtTime(0, t);
+    for (let k = 0; t < audio.currentTime + 1.5; k++) { const on = m.pat[k % m.pat.length]; if (k % 2 === 0) { g.gain.setValueAtTime(0.06, t); g.gain.setValueAtTime(0, t + on); } t += on; }
+    o.start(); o.stop(t + 0.05);
+  }
+  const lookHeading = () => new THREE.Vector3(-Math.sin(pan.x), 0, -Math.cos(pan.x));
+  function startCruise(spec = {}) {
+    heading.copy(lookHeading());
+    tour = { phase: 'cruise', t: 0, dur: spec.cruise ?? CRUISE_S, speed: spec.speed ?? 3, label: spec.label ?? floors[getLevel()].label.toUpperCase() };
+    tourLog.push('cruise');
+  }
+  function startApproach() {
+    const n = nextWaypoint();
+    if (!n) { tour = { phase: 'arrived', t: 0, dur: 0, speed: 0, label: tour?.label ?? '' }; flying = false; bar.dataset.run = 'stop'; tourLog.push('arrived'); refresh(); return; }
+    const spec = readRoute()[n.k] ?? {};
+    if (n.floor < 0) { nextLeg(); startCruise(spec); refresh(); return; }       // a world only: no televator
+    heading.copy(lookHeading());
+    side.crossVectors(heading, new THREE.Vector3(0, 1, 0)).normalize();
+    const d0 = Math.max(40, (tour?.speed ?? 3) * APPROACH_S * 1.5);
+    const name = `[T] ${n.floor < getLevel() ? '▼' : '▲'} ${n.floor + 1} ${floors[n.floor].label.toUpperCase()}`;
+    buildTele(d0, name, n.floor < getLevel());
+    tour = { phase: 'approach', t: 0, dur: APPROACH_S, speed: tour?.speed ?? 3, label: spec.label ?? floors[n.floor].label.toUpperCase(), d0, dev: (Math.random() < 0.5 ? -1 : 1) * 0.14 * d0, gs: 0.08 * d0, dist: d0, wp: n, spec, marks: new Set(), lit: null, litAt: 0 };
+    tourLog.push('approach');
+  }
+  function endTour() { tour = null; tele.visible = false; travel.set(0, 0, 0); }
+  function stepTour(dt, now) {
+    if (!tour || !flying) return;
+    const ds = dt * tourSpeed;
+    tour.t += ds;
+    if (tour.phase === 'cruise') {
+      travel.addScaledVector(heading, -tour.speed * ds);
+      if (tour.t >= tour.dur) startApproach();
+    } else if (tour.phase === 'approach') {
+      const p = Math.min(1, tour.t / tour.dur), dist = 3 + (tour.d0 - 3) * (1 - p) ** 1.15;
+      travel.addScaledVector(heading, -(tour.dist - dist));
+      tour.dist = dist;
+      const k = (1 - p) ** 1.5;                                            // the needles centre as the ship lines up
+      tele.position.copy(SHIP_AT()).addScaledVector(heading, dist).addScaledVector(side, tour.dev * k).add(new THREE.Vector3(0, -tour.gs * k - 1.2, 0));
+      tele.lookAt(SHIP_AT().setY(tele.position.y));
+      for (const m of MARKS) if (p >= m.at && !tour.marks.has(m.id)) { tour.marks.add(m.id); tour.lit = m; tour.litAt = now; markerTone(m); }
+      if (p >= 1) { tour.phase = 'jump'; tourLog.push('jump'); lastReached = tour.spec; nextLeg(); refresh(); }
+    } else if (tour.phase === 'jump') {
+      if (!jump && ownFloor === floors[getLevel()]?.id) startCruise(tour.spec);
+    }
+  }
+  // THE TELEVATOR: a gate facing the approach, a shaft of light through the floors (its rings running down for a zoom in,
+  // up for out), its landing strip back towards the ship: the centre line's sequenced flashers and the edge lights
+  const tele = new THREE.Group(); tele.visible = false; scene.add(tele);
+  const additive = (color, opacity = 1) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
+  const teleRings = [], teleLights = [];
+  let teleDown = true, teleLabel = null;
+  {
+    tele.add(new THREE.Mesh(new THREE.TorusGeometry(6, 0.32, 16, 128), additive(CYAN, 0.95)));
+    tele.add(new THREE.Mesh(new THREE.TorusGeometry(7.2, 0.08, 8, 128), additive(HUD, 0.8)));
+    const veil = new THREE.Mesh(new THREE.CircleGeometry(6, 64), additive('#1a6c80', 0.25)); tele.add(veil);
+    tele.add(new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 260, 32, 1, true), additive('#5ee7ff', 0.18)));
+    tele.add(new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 260, 12, 1, true), additive('#e8fbff', 0.55)));
+    for (let i = 0; i < 14; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.12, 8, 64), additive(CYAN, 0.7)); r.rotation.x = Math.PI / 2; r.userData.y0 = -130 + i * 20; tele.add(r); teleRings.push(r); }
+  }
+  const teleStrip = new THREE.Group(); tele.add(teleStrip);
+  function buildTele(d0, name, down) {
+    teleDown = down;
+    teleStrip.traverse(o => { o.material?.dispose?.(); });
+    teleStrip.clear(); teleLights.length = 0;
+    const lamp = new THREE.SpriteMaterial({ map: glowTexture('#ffffff', '#ffd27a'), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+    const edge = new THREE.SpriteMaterial({ map: glowTexture('#ffffff', '#5ee7ff'), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+    for (let z = 9; z < d0 + 10; z += 5) { const s = new THREE.Sprite(lamp.clone()); s.position.set(0, -5, z); s.scale.setScalar(3); teleStrip.add(s); teleLights.push(s); }
+    for (let z = 0; z < d0 + 10; z += 9) for (const x of [-8, 8]) { const s = new THREE.Sprite(edge); s.position.set(x, -5, z); s.scale.setScalar(1.8); teleStrip.add(s); }
+    if (teleLabel) { tele.remove(teleLabel); teleLabel.material.map.dispose(); teleLabel.material.dispose(); }
+    teleLabel = label(name, { color: CYAN, size: 1.6 }); teleLabel.material.fog = false; teleLabel.position.set(0, 9.5, 0); tele.add(teleLabel);
+    tele.visible = true;
+  }
+  function animateTele(t) {
+    if (!tele.visible) return;
+    for (const r of teleRings) r.position.y = ((r.userData.y0 + (teleDown ? -1 : 1) * t * 24) % 260 + 390) % 260 - 130;
+    const n = teleLights.length, run = (t * 2.2) % 1;                       // the rabbit: a flash running in towards the gate
+    teleLights.forEach((s, i) => { const at = 1 - i / Math.max(1, n - 1); s.material.opacity = 0.25 + 0.75 * Math.max(0, 1 - Math.abs(at - run) * 9); });
   }
   const outside = new THREE.Group();
   const OUTSIDE_AT = new THREE.Vector3(12, 13, -100);
@@ -770,7 +868,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   // view; its floor (level=) makes it a zoom change, its world (world=) a target, its place (voyage=) a stop in the app
   const ROUTE = 'soma-route';
   const flown = [];                                           // { from, to, at } floor indices, this flight
-  let flying = 0;
+  let flying = false;
   const readRoute = () => { try { return JSON.parse(localStorage.getItem(ROUTE) || '[]'); } catch { return []; } };
   const writeRoute = r => { try { localStorage.setItem(ROUTE, JSON.stringify(r.slice(0, 24))); } catch { /* private mode */ } dispatchEvent(new CustomEvent('soma-route')); };
   const floorOfView = v => floors.findIndex(f => f.id === new URLSearchParams(v).get('level'));
@@ -785,7 +883,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     return null;
   }
   function logLeg(from, to) { if (from !== to) { flown.push({ from, to, at: Date.now() }); if (flown.length > 40) flown.shift(); } }
-  let rate = 0, lastLegAt = 0, lastLegDec = 0, began = null;
+  let rate = 0, lastLegAt = 0, lastLegDec = 0, began = null, lastReached = null;
   function goFloor(i) {
     const lv = getLevel(); if (i === lv || i < 0) return;
     lastLegDec = decadesBetween(lv, i); lastLegAt = performance.now();
@@ -793,17 +891,20 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   }
   const expOf = i => Number(String(floors[i]?.length_scale?.display ?? floors[i]?.length_scale ?? '').match(/10\^?(-?\d+(?:\.\d+)?)/)?.[1] ?? i);
   const decadesBetween = (a, b) => Math.round(expOf(b) - expOf(a));
-  const LEG_MS = 4000;
   function run(cmd) {
     if (cmd === 'start') {
       if (flying) return;
-      began ??= { level: getLevel(), world: targetId, route: readRoute() };
-      if (!nextWaypoint()) return refresh();
-      nextLeg();
-      flying = setInterval(() => { if (!nextLeg()) { clearInterval(flying); flying = 0; } refresh(); }, LEG_MS);
-    } else if (cmd === 'pause') { clearInterval(flying); flying = 0; }
+      if (tour && tour.phase !== 'arrived') flying = true;              // on from the pause
+      else {
+        began ??= { level: getLevel(), world: targetId, route: readRoute() };
+        if (!nextWaypoint()) return refresh();
+        const here = floorOfView(DEFAULT_ROUTE.start.view) === getLevel() ? DEFAULT_ROUTE.start : (lastReached ?? {});
+        flying = true; tourLog.length = 0; startCruise(here);
+      }
+      ensureAudio();
+    } else if (cmd === 'pause') flying = false;
     else if (cmd === 'stop') {
-      clearInterval(flying); flying = 0;
+      flying = false; endTour();
       if (began) { writeRoute(began.route); select(began.world); setLevel(began.level); began = null; }
     }
     bar.dataset.run = flying ? 'start' : cmd === 'pause' && began ? 'pause' : 'stop';
@@ -817,10 +918,14 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     if (f >= 0) setLevel(f);
     began = { level: getLevel(), world: targetId, route: readRoute() };
   }
-  function seedDefault() { if (!params.get('level') && !readRoute().length) loadDefault(); }
+  function seedDefault() {
+    const r = readRoute(), old = r.length && r.every(w => OLD_DEFAULTS.includes(w.from));
+    if (!params.get('level') && (!r.length || old)) loadDefault();
+  }
   function nextLeg() {
     const n = nextWaypoint();
-    if (!n) { clearInterval(flying); flying = 0; return false; }
+    if (!n) { flying = false; return false; }
+    lastReached = readRoute()[n.k] ?? null;
     if (n.world && bodies.some(b => b.id === n.world)) select(n.world);
     if (n.floor >= 0) goFloor(n.floor);
     // a waypoint reached leaves the plan, as a nav system sequences to the next
@@ -921,11 +1026,30 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
       const dis = nx.floor >= 0 ? decadesBetween(lv, nx.floor) : 0;
       const name = nx.label ?? (nx.floor >= 0 ? short(nx.floor) : bodies.find(b => b.id === nx.world)?.name ?? '');
       s += `<g class="cp3-wpt"><rect class="cp3-box" x="${W * 0.2}" y="${H * 0.105}" width="230" height="44" /><text class="cp3-boxt" x="${W * 0.2 + 8}" y="${H * 0.105 + 16}">WPT ${esc(name.slice(0, 22))}</text>`
-        + `<text class="cp3-boxt" x="${W * 0.2 + 8}" y="${H * 0.105 + 34}">DIS ${dis > 0 ? '▲' : dis < 0 ? '▼' : ''}${Math.abs(dis)} DEC · ETE ${flying ? `${Math.max(0, Math.ceil((LEG_MS - (performance.now() - lastLegAt) % LEG_MS) / 1000))} S` : '--'}</text></g>`;
+        + `<text class="cp3-boxt" x="${W * 0.2 + 8}" y="${H * 0.105 + 34}">DIS ${dis > 0 ? '▲' : dis < 0 ? '▼' : ''}${Math.abs(dis)} DEC · ETE ${tour && tour.phase !== 'arrived' ? `${Math.max(0, Math.ceil(((tour.phase === 'cruise' ? tour.dur - tour.t + APPROACH_S : tour.dur - tour.t)) / tourSpeed))} S` : '--'}</text></g>`;
     }
     s += `<g class="cp3-cross"><line x1="${cx - 22}" y1="${H / 2}" x2="${cx - 8}" y2="${H / 2}" /><line x1="${cx + 8}" y1="${H / 2}" x2="${cx + 22}" y2="${H / 2}" /><line x1="${cx}" y1="${H / 2 - 22}" x2="${cx}" y2="${H / 2 - 8}" /><line x1="${cx}" y1="${H / 2 + 8}" x2="${cx}" y2="${H / 2 + 22}" /></g>`;
+    if (tour) s += tourHud(cx, cy);
     s += '<g class="cp3-bracket"></g>';
     hud.innerHTML = s;
+  }
+  // the tour on the HUD: the phase and its clock under the zoom rate; on the approach the ILS (Garmin's: the localizer
+  // and the glide slope, a diamond each), the marker lamps, the distance, and a bracket on the televator
+  function tourHud(cx, cy) {
+    const left = Math.max(0, (tour.dur - tour.t) / tourSpeed), mmss = `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}`;
+    const what = { cruise: 'CRUISE', approach: 'APPROACH', jump: 'THE JUMP', arrived: 'ARRIVED' }[tour.phase];
+    let s = `<g class="cp3-boxg"><text class="cp3-small" x="${cx - 240}" y="${cy + 44}">${what}${flying || tour.phase === 'arrived' ? '' : ' · HELD'}</text><rect class="cp3-box" x="${cx - 240}" y="${cy + 50}" width="92" height="24" /><text class="cp3-boxt big" x="${cx - 194}" y="${cy + 68}" text-anchor="middle">${tour.phase === 'cruise' || tour.phase === 'approach' ? mmss : '--'}</text><text class="cp3-small" x="${cx - 240}" y="${cy + 90}">${esc((tour.label ?? '').slice(0, 22))}</text></g>`;
+    if (tour.phase !== 'approach') return s;
+    const p = Math.min(1, tour.t / tour.dur), k = (1 - p) ** 1.5, x0 = cx + 148, y0 = cy + 44, sz = 92;
+    const loc = THREE.MathUtils.clamp(tour.dev * k / (0.14 * tour.d0), -1, 1), gs = THREE.MathUtils.clamp(-tour.gs * k / (0.08 * tour.d0), -1, 1);
+    s += `<g class="cp3-ils"><rect class="cp3-box" x="${x0}" y="${y0}" width="${sz}" height="${sz}" /><line x1="${x0 + sz / 2}" y1="${y0 + 6}" x2="${x0 + sz / 2}" y2="${y0 + sz - 6}" /><line x1="${x0 + 6}" y1="${y0 + sz / 2}" x2="${x0 + sz - 6}" y2="${y0 + sz / 2}" />`
+      + `<path class="cp3-dia" d="M${x0 + sz / 2 + loc * 38} ${y0 + sz - 10} l6 6 l-6 6 l-6 -6 Z" /><path class="cp3-dia" d="M${x0 + sz - 10} ${y0 + sz / 2 + gs * 38} l6 6 l-6 6 l-6 -6 Z" transform="translate(0 -6)" />`
+      + `<text class="cp3-small" x="${x0}" y="${y0 - 6}">ILS · LOC · G/S · ${Math.round(tour.dist)} U</text>`;
+    MARKS.forEach((m, i) => { const on = tour.lit === m && performance.now() - tour.litAt < 3000 && Math.floor((performance.now() - tour.litAt) / 250) % 2 === 0; s += `<circle cx="${x0 + 14 + i * 32}" cy="${y0 + sz + 14}" r="8" fill="${on ? m.color : 'none'}" stroke="${m.color}" /><text class="cp3-small" x="${x0 + 26 + i * 32}" y="${y0 + sz + 18}">${m.id}</text>`; });
+    s += '</g>';
+    v3.copy(tele.position).project(camera);
+    if (v3.z < 1 && Math.abs(v3.x) < 1.1 && Math.abs(v3.y) < 1.1) { const tx = (v3.x + 1) / 2 * W, ty = (1 - v3.y) / 2 * H; s += `<path class="cp3-teleb" d="M${tx} ${ty - 16} L${tx + 16} ${ty} L${tx} ${ty + 16} L${tx - 16} ${ty} Z" />`; }
+    return s;
   }
   // the target's bracket: where the world is on the screen, its name and what it is
   const v3 = new THREE.Vector3();
@@ -1076,7 +1200,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   addEventListener('resize', resize);
 
   // ---------------------------------------------------------------- the loop
-  let lastHud = 0;
+  let lastHud = 0, lastFrame = 0;
   function frame(now) {
     if (!running) return;
     const t = (now - t0) / 1000;
@@ -1107,6 +1231,8 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     if (shipDome.userData.holo) shipDome.userData.holo.rotation.y = t * 0.35;
     for (const g of holos.children) { const h = g.getObjectByName?.('holo'); if (h) { h.rotation.y = t * (g.userData.act === 'now' ? 0.3 : 0.45); if (h.material?.uniforms?.uTime) h.material.uniforms.uTime.value = t; } }
     glass.material.uniforms.uTime.value = t; glass.material.uniforms.uPhi.value = phi;
+    stepTour(Math.min(0.1, lastFrame ? (now - lastFrame) / 1000 : 0), now); lastFrame = now;
+    animateTele(t);
     syncOutside(now);
     shield.material.uniforms.uTime.value = t;
     shield.position.set(0, (view === 'front' ? NOSE.y : SEAT.y) - 0.54, view === 'front' ? NOSE.z + 0.6 : SEAT.z);
@@ -1125,6 +1251,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     start() { if (running) return; running = true; container.classList.add('cp3-on'); setView(view, false); setHud(hudOn); setJump(jumpStyle); setStereo(stereo, false); setPose(pose); resize(); seedDefault(); refresh(); raf = requestAnimationFrame(frame); },
     setView, setHud, setJump, setField, setStereo, setPose,
     get pose() { return pose; },
+    get tour() { return tour ? { phase: tour.phase, t: +tour.t.toFixed(2), dur: tour.dur, label: tour.label, log: [...tourLog], tele: tele.visible } : { phase: 'none', log: [...tourLog] }; },
     get stereo() { return stereo; }, get micro() { return micro; }, setMicro,
     get jump() { return { style: jumpStyle, busy: !!jump, shield: +shieldLevel.toFixed(2), byHand: fieldByHand }; },
     get view() { return view; }, get hud() { return hudOn; }, get vessel() { return !!vessel; },

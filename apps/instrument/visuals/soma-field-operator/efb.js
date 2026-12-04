@@ -109,7 +109,7 @@ function plan() {
       <select data-pick="floor">${floorOpts}</select><button class="btn" data-do="floor">+ ZOOM</button>
       <select data-pick="world">${worldOpts}</select><button class="btn" data-do="world">+ WORLD</button>
       <select data-pick="place">${placeOpts}</select><button class="btn" data-do="place">+ PLACE</button>
-      <button class="btn" data-do="clear">CLEAR</button><button class="btn" data-do="default" title="${esc(DEFAULT_ROUTE.name)}">LOAD: BIOLOGY</button></div>`;
+      <button class="btn" data-do="clear">CLEAR</button><button class="btn" data-do="default" title="${esc(DEFAULT_ROUTE.name)}">LOAD: THE GRAND TOUR</button></div>`;
 }
 
 // the vertical profile: x the waypoints in order, y the floors (the largest at the top), where we are and the legs flown

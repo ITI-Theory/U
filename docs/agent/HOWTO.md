@@ -90,7 +90,8 @@ COCKPIT/FOLLOW/FRONT, `-hud`, `-jump` ZOOM/SHIELD, `-look`, `-pose`); 3D is the 
 the engine room's DEPTH multiplies every view's separation). Outside the canopy at a floor is that floor's generator
 (worlds.js, the registry: a new generator is one line there and one preset on a floor in sherlock/Generators.lean;
 `make -C sherlock generators` checks the table and writes public/model/generators.json); elsewhere the stars and the
-target world. In a check the cockpit runs on SwiftShader at a few frames a second: wait for a state with
+target world. ▶ flies the route as a tour (cruise, an ILS approach to a televator, the jump): a waypoint may carry
+`cruise` (s) and `speed`; `?tourspeed=N` flies it N times faster (the check uses 40). In a check the cockpit runs on SwiftShader at a few frames a second: wait for a state with
 `waitForFunction`, never a fixed delay, and ease by time, not by frame. A new page link needs nothing special: a plain `<a href="./x.html">` is handled. pages.js has five sections and
 THE SCALE (the 21 floors, `scaleLink`).
 The main app's state is in the address's hash (`/#thinkers=hall`, `#voyage=brain&cave=1`), not its query; the other

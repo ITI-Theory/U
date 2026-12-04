@@ -148,19 +148,24 @@ await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null,
   await page.keyboard.press('Escape');
   ok((await st()).view === 'dock' && !(await page.evaluate(() => window.ship.cockpit.cockpit3d.running)), 'Esc: outside, the cockpit stopped');
 }
-// the default route (route-default.js): a cockpit opened with no route and no floor loads BIOLOGY: the brain, the neuron next;
-// ▶ flies it, ■ comes back
+// THE GRAND TOUR (route-default.js), flown 40 times faster (?tourspeed=40): a cruise at each floor, an ILS approach to a
+// televator, the jump through it, on to the end in the cell; ■ comes back
 await page.evaluate(() => localStorage.removeItem('soma-route'));
-await page.goto(`${base}/ship.html?view=cockpit`);
+await page.goto(`${base}/ship.html?view=cockpit&tourspeed=40`, { timeout: 120000 });
 await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null, { timeout: 90000 }).catch(() => {});
-ok((await page.evaluate(() => window.ship.cockpit.level)) === 'whole-brain-cemi' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.plan.next?.floor)) === 'cellular-synaptic',
-  'BIOLOGY by default: at the brain, the neuron NEXT');
+ok((await page.evaluate(() => window.ship.cockpit.level)) === 'cosmic-web' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.plan.next?.floor)) === 'planetary',
+  'THE GRAND TOUR by default: at the cosmic web, T-2 at the planetary floor NEXT');
 await page.click('.cp3-taskbar [data-run="start"]');
-await page.waitForTimeout(2400);   // the jump between floors: the outside swaps halfway through its 1.8 s
-ok((await page.evaluate(() => window.ship.cockpit.level)) === 'cellular-synaptic' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.outside)) === 'cell', '▶: the leg flown to the neuron, and outside the canopy the cell (filaments.js)');
+await page.waitForFunction(() => window.ship.cockpit.cockpit3d.tour.phase === 'approach' && window.ship.cockpit.cockpit3d.tour.tele, null, { timeout: 30000 }).catch(() => {});
+await page.waitForTimeout(150);
+ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.tour.log)).includes('approach'), '▶: a cruise, then the approach to a televator');
+await page.waitForFunction(() => window.ship.cockpit.cockpit3d.tour.phase === 'arrived', null, { timeout: 150000 }).catch(() => {});
+const tl = await page.evaluate(() => window.ship.cockpit.cockpit3d.tour.log);
+ok((await page.evaluate(() => window.ship.cockpit.level)) === 'cellular-synaptic' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.outside)) === 'cell' && tl.filter(x => x === 'jump').length === 4,
+  `the tour flown to its end, the cell outside (${tl.join(' ')})`);
 await page.click('.cp3-taskbar [data-run="stop"]');
-await page.waitForTimeout(300);
-ok((await page.evaluate(() => window.ship.cockpit.level)) === 'whole-brain-cemi' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.plan.next?.floor)) === 'cellular-synaptic', '■: back at the brain, the route as it was');
+await page.waitForFunction(() => window.ship.cockpit.level === 'cosmic-web', null, { timeout: 15000 }).catch(() => {});
+ok((await page.evaluate(() => window.ship.cockpit.level)) === 'cosmic-web' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.plan.next?.floor)) === 'planetary', '■: back at the cosmic web, the route as it was');
 // THE VIEW and THE HUD (the taskbar): COCKPIT by default, the HUD on; FOLLOW shows the vessel, FRONT drops the cockpit; both kept
 const cv = () => page.evaluate(() => ({ ...window.ship.cockpit.cockpit3d, hudShown: document.querySelector('.cp3-hud').checkVisibility() }));
 let v3 = await cv();
@@ -179,11 +184,11 @@ v3 = await cv(); ok(v3.view === 'cockpit' && v3.hud && v3.hudShown, 'H the HUD b
 ok(v3.jump.style === 'zoom', 'the jump: ZOOM by default');
 await page.click('.cp3-taskbar [data-jump="shield"]');
 const lv0 = await page.evaluate(() => window.ship.cockpit.level);
-await page.keyboard.press('ArrowUp');
+await page.keyboard.press('ArrowDown');
 await page.waitForFunction(() => window.ship.cockpit.cockpit3d.jump.shield > 0.6, null, { timeout: 8000 }).catch(() => {});
 v3 = await cv(); ok(v3.jump.style === 'shield' && v3.jump.busy && v3.jump.shield > 0.6, `SHIELD: the force field closed mid-jump (${v3.jump.shield})`);
 await page.waitForFunction(() => !window.ship.cockpit.cockpit3d.jump.busy && window.ship.cockpit.cockpit3d.jump.shield < 0.1, null, { timeout: 8000 }).catch(() => {});
-v3 = await cv(); ok(!v3.jump.busy && v3.jump.shield < 0.1 && (await page.evaluate(() => window.ship.cockpit.level)) !== lv0, 'SHIELD: open again, a floor up');
+v3 = await cv(); ok(!v3.jump.busy && v3.jump.shield < 0.1 && (await page.evaluate(() => window.ship.cockpit.level)) !== lv0, 'SHIELD: open again, a floor down');
 await page.click('.cp3-taskbar [data-bar="field"]');
 await page.waitForFunction(() => window.ship.cockpit.cockpit3d.jump.shield > 0.8, null, { timeout: 8000 }).catch(() => {});
 v3 = await cv(); ok(v3.jump.byHand && v3.jump.shield > 0.8, '⛨: the field closed by hand');

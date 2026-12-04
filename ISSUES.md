@@ -11714,6 +11714,22 @@ though?"); START: THE COCKPIT an option, THE WORLDS still the default.
       default (the eyes at 1.7 m, the head a little down), SEAT as it was. Fixed on the way: the bar's own data-run (its
       ▶ state) re-ran the route on any later click on it. check:ship PASS (the views, the HUD, the jump, the shield, 3D,
       the micro zoom, the pose, all kept); the check's START cases wait for their redirect now.
+- [x] (4 Dec, Copilot) THE TOUR (the author, 00:50: "modify the default route to a real journey, of what looks best,
+      and have it just play or stop ... get the speed right in each section ... badly missing is actual movement ... for
+      the level changes, the first stop is the nearest televator on screen, 20 seconds to move the craft to it, then the
+      level change, then carry on ... in the body maps we have ILS and landing strips, and that's where televators
+      are"). THE GRAND TOUR (route-default.js): the cosmic web, T-2 Terra from space, the delta, the brain's neurons,
+      the cell; each waypoint its cruise (seconds) and speed. ▶ flies it (cockpit3d.js): a CRUISE at each floor, the
+      ship moving through the world the way the pilot looks; then the APPROACH, 20 s: a televator ahead (a gate, a shaft
+      of light through the floors, its rings running the way of the zoom, its label) at the end of its landing strip
+      (sequenced flashers, edge lights), flown on an ILS: the localizer and glide slope diamonds centring, the outer,
+      middle and inner markers lit and sounded (400, 1,300, 3,000 Hz, the voyage's); the JUMP through the gate (3.2 s);
+      the next cruise; ARRIVED in the cell. The HUD: the phase and its clock, the ETE, a bracket on the televator. ❚❚
+      holds, ■ back to the start. A stored BIOLOGY route is replaced by the tour; the EFB's LOAD: THE GRAND TOUR.
+      check:ship (the tour flown to its end at ?tourspeed=40, four jumps, ■ back) PASS, 65 cases.
+- [ ] UAT (the author): THE GRAND TOUR at its own speed (about four minutes); the speed of each section; the order and
+      the places. Open: the voyage's own places (the heart, the brain's capillaries) as waypoints flown inside, its ILS
+      and the cockpit's one approach; FOAM and CLOUD would add the bone, the voids, a nebula to the tour.
 - [ ] UAT (the author): the round cockpit, FOLLOW and FRONT, the jump both ways, the micro zoom, standing; 3D on the
       projector (HALF is the usual side-by-side input; the DEPTH slider in the engine room if it strains).
 - [ ] NOT YET (Copilot): the [T]-Elevator's FORWARD and WORM in the cockpit (a waypoint of their own?); the flat
