@@ -24,6 +24,9 @@ const shelves = { name: "soma-shelves", configureServer: s => { s.middlewares.us
 // Two pages: the Soma Machine and the overview of how its screens fit together (ISS-100).
 export default defineConfig({
   plugins: [shelves],
+  // the main app and the cockpit transformed as the server starts, not on their first load: a check's first page
+  // otherwise waits on main.js's whole import graph, cold (4 Dec: over 30 s, even 120 s, on a busy machine)
+  server: { warmup: { clientFiles: ["./main.js", "./ship.js", "./explorer.js", "./cockpit3d.js"] } },
   build: {
     outDir: "../../../../bld/app",
     emptyOutDir: true,

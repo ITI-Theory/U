@@ -259,7 +259,7 @@ ok(offClock.hidden, 'CLOCK off: hidden');
 
 // HUD BAR and APERTURE (ISS-127): the instruments in one line along the bottom; the aperture's look reaches the eye
 await page.evaluate(() => { location.hash = 'level=stellar&dim=4&hud=bar&aperture=reticle'; });
-await page.waitForTimeout(1500);
+await page.waitForFunction(() => { const el = document.querySelector('.eye-hud'); return el && /eye-hud--bar/.test(el.className) && el.getBoundingClientRect().height < 60 && document.querySelector('.eye-aperture')?.dataset.look === 'reticle'; }, null, { timeout: 20000 }).catch(() => {});   // not a fixed wait: slow frames
 const bar = await page.evaluate(() => { const el = document.querySelector('.eye-hud'); const r = el.getBoundingClientRect();
   return { cls: el.className, x: r.x, w: r.width, bottom: innerHeight - r.bottom, h: r.height, text: el.textContent.replace(/\s+/g, ' '), look: document.querySelector('.eye-aperture').dataset.look }; });
 if (process.env.BAR_SHOT) await page.screenshot({ path: process.env.BAR_SHOT });

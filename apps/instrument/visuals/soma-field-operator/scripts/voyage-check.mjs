@@ -79,7 +79,7 @@ ok(!(await st()).manual, 'R: back on the autopilot');
 await page.evaluate(() => { window.voyage.speed = 0.25; });
 
 // arriving shrinks the ship into the brain's capillaries, then into a cell
-await page.waitForFunction(() => window.voyage.state.sigma < 8, null, { timeout: 30000 }).catch(() => {});
+await page.waitForFunction(() => window.voyage.state.sigma < 8, null, { timeout: 120000 }).catch(() => {});   // the flight on SwiftShader is slow
 s = await st();
 ok(s.sigma === 7 && s.bed === 'arterioles', `at B: σ ${s.sigma}, ${s.bed}`);
 await page.fill('#vy-sigma', '6');
@@ -119,7 +119,7 @@ ok(you.log === 3 && Math.abs(you.cellScale - 3.75e-6) < 3e-7 && you.bubbles === 
   `YOU 2 µm: the red cells real, larger than you; 600 flow bubbles (${you.hud.slice(0, 90)})`);
 await page.screenshot({ path: fileURLToPath(new URL('../../../../../bld/voyage-you.png', import.meta.url)) });
 await page.evaluate(() => { window.voyage.you = 1.5; });
-await page.waitForTimeout(1500);
+await page.waitForFunction(() => /DRAWN ×\d+ TO BE SEEN/.test(document.querySelector('#vy-you-t')?.textContent ?? ''), null, { timeout: 20000 }).catch(() => {});   // it eases, frame by frame
 ok(/DRAWN ×\d+ TO BE SEEN/.test(await page.textContent('#vy-you-t')), 'between, the HUD says the cells are drawn larger than they are');
 await page.evaluate(() => { window.voyage.you = 0; });
 ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);

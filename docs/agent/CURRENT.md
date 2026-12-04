@@ -29,8 +29,11 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   interpreter of usm.json. Waiting for his review; its three questions in the issue.
 - **Checks.** check:ship 75 cases (the views, the jump, the shield, 3D, the micro zoom, both expeditions flown to their
   ends, the look); sitemap 60 proved. Known: on a busy machine every check's first load of index.html can pass 30 s
-  (vite transforming main.js cold); check:settings, check:voyage and check:console time out so, with or without the
-  night's changes (tested). Worth one shared warm-up for all the checks.
+  (vite transforming main.js cold); check:settings, check:voyage and check:console timed out so, with or without the
+  night's changes (tested). Fixed for all: scripts/check-defaults.mjs (every check's pages wait up to 120 s to load,
+  `node --import` in package.json) and vite's `server.warmup` (main.js, ship.js, explorer.js, cockpit3d.js transformed
+  as the server starts); settings, voyage, console and ship then PASS. Still timing-sensitive under load: a few of
+  check:settings' cases with fixed waits (DOCK RAIL, HUD BAR, now waited for): a rerun passes.
 
 ## Before (3 Dec 2026, night: the Any map in Lean, ASK SHERLOCK, the simulator; 2 Dec: the look, the map, the sweep)
 
