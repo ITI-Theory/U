@@ -4,12 +4,15 @@
 // modules, so a new generator is one line here.
 //   filaments  filaments.js  the cell ↔ the cosmic web
 //   branching  branches.js   the neurons ↔ a river delta
+//   foam       foam.js       trabecular bone ↔ the cosmic voids
 import { createFilamentWorld, PRESETS as FILAMENTS } from './filaments.js';
 import { createBranchWorld, PRESETS as BRANCHES, loadNumbers } from './branches.js';
+import { createFoamWorld, PRESETS as FOAMS } from './foam.js';
 
 export const GENERATORS = [
   { id: 'filaments', file: 'filaments.js', presets: FILAMENTS, create: createFilamentWorld },
   { id: 'branching', file: 'branches.js', presets: BRANCHES, create: createBranchWorld },
+  { id: 'foam', file: 'foam.js', presets: FOAMS, create: createFoamWorld },
 ];
 /** Every preset by name: its scene's text, its floor, its generator, and how to make it. */
 export const WORLDS = Object.fromEntries(GENERATORS.flatMap(g => Object.entries(g.presets).map(([k, v]) => [k, { ...v, generator: g.id, file: g.file, create: o => g.create(k, o) }])));

@@ -178,6 +178,10 @@ ok(mt.phase === 'arrived' && (await page.evaluate(() => window.ship.cockpit.leve
   `to the lungs: five doorways, one televator up into the blood (${mt.log.join(' ')})`);
 await page.click('.cp3-taskbar [data-bar="routes"]');
 ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.route)) === 'grand' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.chamber)) === null, 'the taskbar\'s route: back to THE GRAND TOUR, the chamber gone');
+// THE GENERATORS outside the canopy, floor by floor (worlds.js): the neurons at the brain, the bone at the human floor
+await page.goto(`${base}/ship.html?view=cockpit&level=human-vertebrate`, { timeout: 120000 });
+await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null, { timeout: 90000 }).catch(() => {});
+ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.outside)) === 'bone', 'at the human floor, outside the canopy the bone (foam.js)');
 // THE VIEW and THE HUD (the taskbar): COCKPIT by default, the HUD on; FOLLOW shows the vessel, FRONT drops the cockpit; both kept
 const cv = () => page.evaluate(() => ({ ...window.ship.cockpit.cockpit3d, hudShown: document.querySelector('.cp3-hud').checkVisibility() }));
 let v3 = await cv();
