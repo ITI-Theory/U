@@ -56,6 +56,30 @@ export function updateStereo(stereo, camera, base) {
   stereo.update(camera);
 }
 
+// THE RENDER RESOLUTION for the heavy views (4 Dec: the author's 3840×2400 screen on the laptop's Intel GPU drew the
+// cockpit at 9 megapixels; the generated worlds then stalled the GPU and the browser showed black, the horn still
+// sounding). A pixel ratio holding a view to about MAX_PIXELS, times a quality the frame time steers: down when frames
+// are slow, back up when there is room.
+export const MAX_PIXELS = 2.1e6;
+export function cappedRatio(w, h, quality = 1) {
+  const dpr = globalThis.devicePixelRatio || 1;
+  return Math.max(0.35, Math.min(dpr, 2, Math.sqrt(MAX_PIXELS / Math.max(1, w * h))) * quality);
+}
+/** Steers a quality (0.4..1) by the frame time: call step(dtMs) each frame; onChange when it moves. */
+export function adaptiveQuality(onChange) {
+  let q = 1, ema = 16, since = 0;
+  return {
+    get quality() { return q; },
+    step(dt) {
+      if (!(dt > 0 && dt < 2000)) return;
+      ema += (dt - ema) * 0.08; since += dt;
+      if (since < 1500) return;
+      if (ema > 45 && q > 0.4) { q = Math.max(0.4, q * 0.8); since = 0; onChange(q); }
+      else if (ema < 22 && q < 1) { q = Math.min(1, q * 1.12); since = 0; onChange(q); }
+    },
+  };
+}
+
 // THE STEREO SETTING for a view that is not the explorer's (the 3D cockpit, the generators' page): the same setting
 // (?stereo=half|full on the address, else 'soma-stereo', the engine room's), so a 3D projector set up once works
 // everywhere: 'half' each eye squeezed into half the width (the usual HDMI 3D side-by-side input, the projector

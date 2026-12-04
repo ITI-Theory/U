@@ -21,7 +21,7 @@ import { worlds } from './generated/app-data.js';
 import { formLines, formFor } from './vessel-forms.js';
 import { DEFAULT_ROUTE, OLD_DEFAULTS, ROUTES } from './route-default.js';
 import { WORLDS, createWorld, worldForFloor } from './worlds.js';
-import { stereoMode, setStereoMode, renderStereo, STEREO_VIEW_MODES } from './stereo-depth.js';
+import { stereoMode, setStereoMode, renderStereo, STEREO_VIEW_MODES, cappedRatio, adaptiveQuality } from './stereo-depth.js';
 import { toneWorld, lookOf, bioLook, onBioLook } from './bio-look.js';
 
 const HUD = '#ff9a2e', CYAN = '#5ee7ff';
@@ -130,15 +130,20 @@ const tube = (pts, r, mat) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.Ca
 
 /** A hemisphere of light: latitude rings and meridians, and its base ring. */
 function domeLines(r, color = HUD, opacity = 0.55) {
-  const g = new THREE.Group(), m = holoLine(opacity, color);
+  // two drawings a dome (its base ring bright, the rest one set of segments), not seventeen
+  const g = new THREE.Group(), seg = [], base = [];
+  const push = (arr, pts) => { for (let k = 0; k + 1 < pts.length; k++) arr.push(...pts[k], ...pts[k + 1]); };
   for (const la of [0, 0.35, 0.7, 1.05, 1.35]) {
-    const pts = []; for (let k = 0; k <= 64; k++) { const a = k / 64 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * r * Math.cos(la), r * Math.sin(la), Math.sin(a) * r * Math.cos(la))); }
-    g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), la === 0 ? holoLine(0.95, color) : m));
+    const pts = []; for (let k = 0; k <= 64; k++) { const a = k / 64 * Math.PI * 2; pts.push([Math.cos(a) * r * Math.cos(la), r * Math.sin(la), Math.sin(a) * r * Math.cos(la)]); }
+    push(la === 0 ? base : seg, pts);
   }
   for (let k = 0; k < 12; k++) {
     const a = k / 12 * Math.PI * 2, pts = [];
-    for (let j = 0; j <= 20; j++) { const la = j / 20 * Math.PI / 2; pts.push(new THREE.Vector3(Math.cos(a) * r * Math.cos(la), r * Math.sin(la), Math.sin(a) * r * Math.cos(la))); }
-    g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), m));
+    for (let j = 0; j <= 20; j++) { const la = j / 20 * Math.PI / 2; pts.push([Math.cos(a) * r * Math.cos(la), r * Math.sin(la), Math.sin(a) * r * Math.cos(la)]); }
+    push(seg, pts);
+  }
+  for (const [arr, m] of [[seg, holoLine(opacity, color)], [base, holoLine(0.95, color)]]) {
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3)); g.add(new THREE.LineSegments(geo, m));
   }
   return g;
 }
@@ -155,7 +160,8 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   canvas.className = 'cp3-canvas';
   container.append(canvas);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });   // alpha: a chamber shows through the glass
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const quality = adaptiveQuality(() => resize());          // the frame time steers the resolution (stereo-depth.js)
+  renderer.setPixelRatio(cappedRatio(innerWidth, innerHeight));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
@@ -395,7 +401,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     if (token !== chamberToken) { if (g) releaseStage(g); return; }
     if (!g) return;
     chamberLayer.append(g.canvas);
-    g.resize(W, H, Math.min(devicePixelRatio, 2));
+    g.resize(W, H, cappedRatio(W, H, quality.quality));
     chamber = { id: chamberId, gl: g };
   }
   function renderChamber(t) {
@@ -756,8 +762,12 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   }
   // lines (a form's polylines, [x, y, z] each) as a hologram fitted inside a dome of radius r
   function fitLines(lines, r, color, opacity = 0.75) {
-    const g = new THREE.Group(), m = holoLine(opacity, color);
-    for (const l of lines) g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(l.map(p => new THREE.Vector3(...p))), m));
+    // ONE drawing for all the lines (segments): a line object each was thousands of draw calls a frame once the domes
+    // held the generators' rules (5,800 at the stars, 4 Dec: the cockpit black on the author's 4K screen)
+    const g = new THREE.Group(), m = holoLine(opacity, color), seg = [];
+    for (const l of lines) for (let k = 0; k + 1 < l.length; k++) seg.push(...l[k], ...l[k + 1]);
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(seg, 3));
+    g.add(new THREE.LineSegments(geo, m));
     const box = new THREE.Box3().setFromObject(g), c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
     const k = (r * 1.15) / Math.max(size.x, size.y, size.z, 1e-6);
     g.children.forEach(o => o.geometry.translate(-c.x, -c.y, -c.z));
@@ -1363,10 +1373,11 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
 
   function resize() {
     W = container.clientWidth || innerWidth; H = container.clientHeight || innerHeight;
+    renderer.setPixelRatio(cappedRatio(W, H, quality.quality));
     renderer.setSize(W, H, false);
     camera.aspect = W / H; camera.updateProjectionMatrix();
     hud.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    chamber?.gl?.resize(W, H, Math.min(devicePixelRatio, 2));
+    chamber?.gl?.resize(W, H, cappedRatio(W, H, quality.quality));
     drawHud();
   }
   addEventListener('resize', resize);
@@ -1403,6 +1414,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     if (shipDome.userData.holo) shipDome.userData.holo.rotation.y = t * 0.35;
     for (const g of holos.children) { const h = g.getObjectByName?.('holo'); if (h) { h.rotation.y = t * (g.userData.act === 'now' ? 0.3 : 0.45); if (h.material?.uniforms?.uTime) h.material.uniforms.uTime.value = t; } }
     glass.material.uniforms.uTime.value = t; glass.material.uniforms.uPhi.value = phi;
+    if (lastFrame) quality.step(now - lastFrame);
     const fdt = Math.min(0.1, lastFrame ? (now - lastFrame) / 1000 : 0);
     stepTour(fdt, now); lastFrame = now;
     stepTunnel(fdt * tourSpeed, tour?.phase === 'door' ? Math.sin(Math.PI * Math.min(1, tour.t / 2.6)) * 1.4 : 0);
@@ -1427,7 +1439,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   return {
     start() { if (running) return; running = true; container.classList.add('cp3-on'); setView(view, false); setHud(hudOn); setJump(jumpStyle); setStereo(stereo, false); setPose(pose); resize(); seedDefault(); refresh(); raf = requestAnimationFrame(frame); },
     setView, setHud, setJump, setField, setStereo, setPose,
-    get pose() { return pose; }, get look() { return bioLook(); }, get nowHolo() { const g = holos.children.find(x => x.userData?.act === 'now')?.getObjectByName('holo'); return g ? g.children.length : 0; }, get chamber() { return chamberId; }, get route() { return activeRoute.key; },
+    get pose() { return pose; }, get look() { return bioLook(); }, get drawn() { const i = renderer.info.render; return { calls: i.calls, triangles: i.triangles, points: i.points, lines: i.lines }; }, get pixels() { return { ratio: +renderer.getPixelRatio().toFixed(2), w: canvas.width, h: canvas.height, quality: +quality.quality.toFixed(2) }; }, get nowHolo() { const g = holos.children.find(x => x.userData?.act === 'now')?.getObjectByName('holo'); return g ? g.children.length : 0; }, get chamber() { return chamberId; }, get route() { return activeRoute.key; },
     get tour() { return tour ? { phase: tour.phase, t: +tour.t.toFixed(2), dur: tour.dur, label: tour.label, log: [...tourLog], tele: tele.visible, chambers: [...chambersSeen] } : { phase: 'none', log: [...tourLog] }; },
     get stereo() { return stereo; }, get micro() { return micro; }, setMicro,
     get jump() { return { style: jumpStyle, busy: !!jump, shield: +shieldLevel.toFixed(2), peak: +shieldPeak.toFixed(2), byHand: fieldByHand }; },

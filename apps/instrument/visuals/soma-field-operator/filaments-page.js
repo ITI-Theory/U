@@ -4,13 +4,14 @@
 import * as THREE from 'three';
 import { GENERATORS, WORLDS, createWorld, loadNumbers } from './worlds.js';
 import { createSliceWorld } from './foam.js';
-import { stereoMode, setStereoMode, renderStereo, STEREO_VIEW_MODES } from './stereo-depth.js';
+import { stereoMode, setStereoMode, renderStereo, STEREO_VIEW_MODES, cappedRatio, adaptiveQuality } from './stereo-depth.js';
 import { toneWorld, lookOf, bioLook, setBioLook, onBioLook } from './bio-look.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const renderer = new THREE.WebGLRenderer({ canvas: $('fl-view'), antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(cappedRatio(innerWidth, innerHeight));
+const quality = adaptiveQuality(() => resize());
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(62, 1, 0.1, 2000);
@@ -54,7 +55,7 @@ $('fl-phi').addEventListener('input', e => { phi = Number(e.target.value); });
 $('fl-drift').addEventListener('click', e => { drift = !drift; e.target.classList.toggle('is-on', drift); });
 addEventListener('pointermove', e => { look.tx = -(e.clientX / innerWidth - 0.5) * 0.9; look.ty = -(e.clientY / innerHeight - 0.5) * 0.5; });
 addEventListener('wheel', e => { z = Math.max(-170, Math.min(40, z - e.deltaY * 0.05)); }, { passive: true });
-function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+function resize() { renderer.setPixelRatio(cappedRatio(innerWidth, innerHeight, quality.quality)); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 await loadNumbers();
 show(params.get('preset') || 'cell');
@@ -62,7 +63,9 @@ show(params.get('preset') || 'cell');
 setInterval(() => { const st = world.stats; $('fl-stats').textContent = st ? `σ = ${st.sigma.toFixed(2)} ${st.sigma > 1.02 ? '(SUPERCRITICAL)' : st.sigma < 0.98 ? '(SUBCRITICAL)' : '(CRITICAL)'} · AVALANCHE ${st.avalanche || st.last}` : ''; }, 1000);
 
 const t0 = performance.now();
+let lastNow = 0;
 function frame(now) {
+  if (lastNow) quality.step(now - lastNow); lastNow = now;
   const t = (now - t0) / 1000;
   if (drift) z = Math.max(-170, z - 0.02 * (0.5 + phi));
   look.x += (look.tx - look.x) * 0.05; look.y += (look.ty - look.y) * 0.05;
