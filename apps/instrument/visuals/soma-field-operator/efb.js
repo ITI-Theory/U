@@ -14,6 +14,7 @@
 import { levels, models, worlds as allWorlds } from './generated/app-data.js';
 import { MAP } from './pages.js';
 import { START_KEY } from './start.js';
+import { bioLook, setBioLook, onBioLook } from './bio-look.js';
 import { DEFAULT_ROUTE, MAGIC_ROUTE } from './route-default.js';
 
 const params = new URLSearchParams(location.search);
@@ -160,6 +161,8 @@ function settings() {
   return `<h1>SETTINGS</h1>
     <h3>THE COCKPIT'S RIGHT GAUGE</h3><p class="efb__sub">Down the right of the glass; the floors are always on the left.</p>
     ${[['phi', 'Φ · THE FIELD'], ['date', 'THE DATE (the eras)'], ['none', 'NONE']].map(([id, name]) => `<label class="opt"><input type="radio" name="gauge" value="${id}" ${g === id ? 'checked' : ''} ${live() ? '' : 'disabled'} /> ${name}</label>`).join('')}
+    <h3>THE LOOK</h3><p class="efb__sub">The worlds outside the canopy and the chambers: the app's setting.</p>
+    ${[['neon', 'NEON · fluorescence on the dark'], ['warm', 'WARM · the film\'s backlit resin, an exhibition\'s photoreal warm']].map(([id, name]) => `<label class="opt"><input type="radio" name="look" value="${id}" ${bioLook() === id ? 'checked' : ''} /> ${name}</label>`).join('')}
     <h3>START</h3><label class="opt"><input type="checkbox" data-start ${start === 'cockpit' ? 'checked' : ''} /> THE COCKPIT is the Soma Machine's first screen (else THE WORLDS)</label>
     <p class="efb__sub">${document.body.classList.contains('embed') ? 'This EFB is in the cockpit: ⇗ on its frame pops it out to its own window.' : '<a class="btn" href="./ship.html?view=cockpit">◂ THE COCKPIT</a>'}</p>`;
 }
@@ -187,8 +190,10 @@ root.addEventListener('click', e => {
 });
 root.addEventListener('change', e => {
   if (e.target.name === 'gauge') tell({ type: 'gauge', gauge: e.target.value });
+  if (e.target.name === 'look') setBioLook(e.target.value);
   if (e.target.matches('[data-start]')) { try { localStorage.setItem(START_KEY, e.target.checked ? 'cockpit' : 'worlds'); } catch { /* private mode */ } }
 });
 addEventListener('storage', e => { if (e.key === ROUTE) render(); });
+onBioLook(() => { if (app === 'settings') render(); });
 render();
 window.efb = { get app() { return app; }, set app(a) { app = a; render(); }, get live() { return Boolean(live()); }, get route() { return readRoute(); } };

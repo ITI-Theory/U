@@ -11739,6 +11739,12 @@ though?"); START: THE COCKPIT an option, THE WORLDS still the default.
       shaft; the chamber fades out and the next in), a televator where the floor changes. The taskbar's ROUTE button
       (GRAND TOUR / MAGICAL TRIP), the EFB's LOAD: THE MAGICAL TRIP, ?route=magic. check:ship (the chambers in turn,
       five doorways and one televator, at ?tourspeed=80) PASS, 68.
+- [x] (4 Dec, Copilot) EXPEDITIONS (the author, 03:00, after Human Universe: "what you said to borrow, yeah, let's add
+      that"): each route an expedition, numbered (EXPEDITION 01, THE GRAND TOUR; 02, THE MAGICAL TRIP; the taskbar's
+      route button says EXP 0X). Departure through THE AIRLOCK: two lit steel doors close before the canopy, "ACCESS ·
+      EXPEDITION 0X »" across them, the outer marker's tone, then they part on the first place. Between places on a
+      floor THE GOLD TUNNEL: hexagonal frames of gold light rushing past while the one chamber fades and the next comes
+      up (their lit corridor). At the end the HUD says EXPEDITION 0X COMPLETE.
 - [ ] UAT (the author): THE MAGICAL TRIP at its own speed (about four and a half minutes; the voyage's leg the longest).
 - [ ] UAT (the author): THE GRAND TOUR at its own speed (about four minutes); the speed of each section; the order and
       the places. Open: the voyage's own places (the heart, the brain's capillaries) as waypoints flown inside, its ILS
@@ -11796,8 +11802,25 @@ filament network first.
       all round (doubled, its glow washed the canopy white: the author's "really weird screen", 4 Dec).
 - [ ] UAT (the author): the cell and the cosmic web, on the page and from the cockpit; the look against the pictures.
 - [ ] UAT (the author): the neurons and the delta; σ at Φ 0.5, 0.2, 0.8 on the page.
-- [ ] FOAM and CLOUD (foam.js, cloud.js): in the Lean table, not yet built (bone ↔ the cosmic voids, raymarched, a
-      slice a terrain; the cytoplasm ↔ a nebula).
+- [x] (4 Dec, Copilot) FOAM (foam.js): a Voronoi foam, walls where cells meet, raymarched in a shell round the ship
+      (the ship's field keeps a bubble clear). THE BONE (floor 8): trabecular bone under fluorescence, the label
+      (calcein) glowing at the walls' edges, alizarin growth bands across, gyroid holes through the plates; measured
+      84% open (the textbook 50-90%). THE VOIDS (floor 19): seen through, wall behind wall, galaxies on the walls;
+      90% open. `foamHeight(x, z)`: a slice, a heightmap for terrain (not yet used).
+- [x] (4 Dec, Copilot) CLOUD (cloud.js): fractal noise, four octaves, lit from within by sources inside it, the light
+      falling off through the medium. THE CYTOPLASM (floor 5): a glowing haze of proteins, labels green, red and blue,
+      ribosomes the bright grains; 48% inside. THE NEBULA (floor 16): hydrogen red, oxygen teal, young stars lighting
+      it, dust lanes across; 38% inside. All four generators of the Lean table now built: eight worlds on eight floors,
+      on the page (filaments.html, its bar in two rows) and the map, outside the canopy at their floors. sitemap 60
+      proved.
+- [x] (4 Dec, Copilot) THE LOOK, NEON or WARM (the author, 03:00: "after HAL earlier you changed the design to what we
+      have, away from warm; let's put that in settings, warm/neon ... that keeps everyone happy"). bio-look.js: one
+      uniform for every generator's material (its shader wrapped once: the original, then a warm ramp by brightness,
+      umber, deep red, orange, amber, cream, a little of its hue kept), the background and fog by the same ramp on the
+      CPU; switching is a number, no rebuild. NEON the default. Set in SETTINGS › LOOK (the app), the EFB's SETTINGS,
+      the page's LOOK button; every window follows. In the cockpit the explorer's chambers are cast warm through their
+      layer, the voyage drops its fluorescent palette for its own red. Human Universe (Madrid, Sept 2026 - Jan 2027)
+      in mind: their neurons warm and photoreal, ours now either.
 - [ ] THE OTHER GENERATORS, the same idea: FLOW IN TUBES (the arteries at floor 8 ↔ the mantle's plumes at 11); THE
       GLOWING CLOUD (the cell's interior ↔ the nebulae at 14, the deep sky's D-10 to D-12); THE FRACTAL CAVE (the mind's
       caves ↔ cut with a plane, a heightmap: mountains for the made-up worlds' terrain, beside the real Glarus).

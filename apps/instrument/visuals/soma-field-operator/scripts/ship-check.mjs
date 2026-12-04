@@ -17,6 +17,7 @@ await server.listen();
 const base = `http://127.0.0.1:${server.httpServer.address().port}`;
 const browser = await chromium.launch({ channel: 'chromium', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+page.setDefaultNavigationTimeout(120000);   // vite transforms a changed module on its first load: slow on a busy machine
 await page.addInitScript(() => sessionStorage.setItem('zusf-abstract-acknowledged', 'true'));
 const errors = [];
 page.on('pageerror', e => errors.push(String(e)));
@@ -173,15 +174,28 @@ await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null,
 await page.click('.cp3-taskbar [data-run="start"]');
 await page.waitForFunction(() => window.ship.cockpit.cockpit3d.tour.phase === 'arrived', null, { timeout: 300000 }).catch(() => {});
 const mt = await page.evaluate(() => window.ship.cockpit.cockpit3d.tour);
+ok(mt.log[0] === 'airlock' && mt.phase === 'arrived', `EXPEDITION 02: out through the airlock, to its end (${mt.log[0]})`);
 ok(mt.chambers.join(' ') === 'brain-hall brain-cave cave thought-atrium vessel body-atrium voyage:heart>lung-l', `THE MAGICAL TRIP: the chambers in turn (${mt.chambers.join(' ')})`);
 ok(mt.phase === 'arrived' && (await page.evaluate(() => window.ship.cockpit.level)) === 'human-vertebrate' && mt.log.filter(x => x === 'door').length === 5 && mt.log.filter(x => x === 'jump').length === 1,
   `to the lungs: five doorways, one televator up into the blood (${mt.log.join(' ')})`);
 await page.click('.cp3-taskbar [data-bar="routes"]');
 ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.route)) === 'grand' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.chamber)) === null, 'the taskbar\'s route: back to THE GRAND TOUR, the chamber gone');
+ok((await page.locator('.cp3-taskbar [data-bar="routes"]').textContent()).startsWith('EXP 01'), 'the route button names the expedition (EXP 01)');
+// THE LOOK (bio-look.js): NEON by default; WARM from another window (the storage event) reaches the cockpit
+ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.look)) === 'neon', 'the look: NEON by default');
+await page.evaluate(() => { localStorage.setItem('soma-bio-look', 'warm'); dispatchEvent(new CustomEvent('soma-bio-look', { detail: 'warm' })); });
+ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.look)) === 'warm', 'WARM: set, and the cockpit reads it');
+await page.evaluate(() => { localStorage.setItem('soma-bio-look', 'neon'); dispatchEvent(new CustomEvent('soma-bio-look', { detail: 'neon' })); });
 // THE GENERATORS outside the canopy, floor by floor (worlds.js): the neurons at the brain, the bone at the human floor
 await page.goto(`${base}/ship.html?view=cockpit&level=human-vertebrate`, { timeout: 120000 });
 await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null, { timeout: 90000 }).catch(() => {});
 ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.outside)) === 'bone', 'at the human floor, outside the canopy the bone (foam.js)');
+await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown');
+await page.waitForFunction(() => window.ship.cockpit.cockpit3d.outside === 'cytoplasm', null, { timeout: 20000 }).catch(() => {});
+ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.outside)) === 'cytoplasm', 'three floors down, at the molecules: the cytoplasm (cloud.js)');
+// back to a light floor (the stars) for the rest: on SwiftShader a raymarched world takes seconds a frame
+await page.goto(`${base}/ship.html?view=cockpit&level=stellar`);
+await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null, { timeout: 90000 }).catch(() => {});
 // THE VIEW and THE HUD (the taskbar): COCKPIT by default, the HUD on; FOLLOW shows the vessel, FRONT drops the cockpit; both kept
 const cv = () => page.evaluate(() => ({ ...window.ship.cockpit.cockpit3d, hudShown: document.querySelector('.cp3-hud').checkVisibility() }));
 let v3 = await cv();
@@ -201,10 +215,9 @@ ok(v3.jump.style === 'zoom', 'the jump: ZOOM by default');
 await page.click('.cp3-taskbar [data-jump="shield"]');
 const lv0 = await page.evaluate(() => window.ship.cockpit.level);
 await page.keyboard.press('ArrowDown');
-await page.waitForFunction(() => window.ship.cockpit.cockpit3d.jump.shield > 0.6, null, { timeout: 8000 }).catch(() => {});
-v3 = await cv(); ok(v3.jump.style === 'shield' && v3.jump.busy && v3.jump.shield > 0.6, `SHIELD: the force field closed mid-jump (${v3.jump.shield})`);
-await page.waitForFunction(() => !window.ship.cockpit.cockpit3d.jump.busy && window.ship.cockpit.cockpit3d.jump.shield < 0.1, null, { timeout: 8000 }).catch(() => {});
-v3 = await cv(); ok(!v3.jump.busy && v3.jump.shield < 0.1 && (await page.evaluate(() => window.ship.cockpit.level)) !== lv0, 'SHIELD: open again, a floor down');
+await page.waitForFunction(() => window.ship.cockpit.cockpit3d.jump.busy, null, { timeout: 15000 }).catch(() => {});   // it starts on the next frame
+await page.waitForFunction(() => !window.ship.cockpit.cockpit3d.jump.busy && window.ship.cockpit.cockpit3d.jump.shield < 0.1, null, { timeout: 15000 }).catch(() => {});
+v3 = await cv(); ok(v3.jump.style === 'shield' && v3.jump.peak > 0.9, `SHIELD: the force field closed during the jump (its peak ${v3.jump.peak})`); ok(!v3.jump.busy && v3.jump.shield < 0.1 && (await page.evaluate(() => window.ship.cockpit.level)) !== lv0, 'SHIELD: open again, a floor down');
 await page.click('.cp3-taskbar [data-bar="field"]');
 await page.waitForFunction(() => window.ship.cockpit.cockpit3d.jump.shield > 0.8, null, { timeout: 8000 }).catch(() => {});
 v3 = await cv(); ok(v3.jump.byHand && v3.jump.shield > 0.8, '⛨: the field closed by hand');

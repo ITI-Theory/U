@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { GENERATORS, WORLDS, createWorld, loadNumbers } from './worlds.js';
 import { stereoMode, setStereoMode, renderStereo, STEREO_VIEW_MODES } from './stereo-depth.js';
+import { toneWorld, lookOf, bioLook, setBioLook, onBioLook } from './bio-look.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -18,6 +19,7 @@ const look = { x: 0, y: 0, tx: 0, ty: 0 };
 function show(preset) {
   if (world) { scene.remove(world.group); world.dispose(); }
   world = createWorld(WORLDS[preset] ? preset : 'cell');
+  toneWorld(world.group); lookOf(world);
   scene.add(world.group); scene.fog = world.fog; scene.background = world.background;
   $('fl-name').innerHTML = `${world.name} <small>${world.scale}</small>`;
   $('fl-caption').textContent = world.caption;
@@ -39,6 +41,11 @@ function setStereo(m) { stereo = m; $('fl-stereo').textContent = m === 'off' ? '
 $('fl-stereo').addEventListener('click', () => { const m = STEREO_VIEW_MODES[(STEREO_VIEW_MODES.indexOf(stereo) + 1) % STEREO_VIEW_MODES.length]; setStereoMode(m); setStereo(m); });
 addEventListener('storage', e => { if (e.key === 'soma-stereo') setStereo(stereoMode()); });
 setStereo(stereo);
+// THE LOOK (bio-look.js): NEON or WARM, the app's setting, switched here too
+function showLook(l) { $('fl-look').textContent = `LOOK · ${l.toUpperCase()}`; $('fl-look').classList.toggle('is-on', l === 'warm'); if (world) lookOf(world, l); }
+$('fl-look').addEventListener('click', () => setBioLook(bioLook() === 'warm' ? 'neon' : 'warm'));
+onBioLook(showLook);
+showLook(bioLook());
 $('fl-phi').value = phi;
 $('fl-phi').addEventListener('input', e => { phi = Number(e.target.value); });
 $('fl-drift').addEventListener('click', e => { drift = !drift; e.target.classList.toggle('is-on', drift); });
@@ -63,4 +70,4 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.filaments = { get preset() { return world.preset; }, get stereo() { return stereo; }, show, get objects() { let n = 0; world.group.traverse(() => n++); return n; } };
+window.filaments = { get preset() { return world.preset; }, get stereo() { return stereo; }, get look() { return bioLook(); }, show, get objects() { let n = 0; world.group.traverse(() => n++); return n; } };

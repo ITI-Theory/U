@@ -6,8 +6,8 @@
 // long the ship moves through that floor (s) and how fast (units a second; the approach to the next televator is half
 // as fast again). Flown by cockpit3d.js's tour: cruise, an ILS approach to the televator, the jump, the next cruise.
 export const DEFAULT_ROUTE = {
-  id: 'grand-tour-1',
-  name: 'THE GRAND TOUR · THE COSMIC WEB TO THE CELL',
+  id: 'grand-tour-1', expedition: '01',
+  name: 'EXPEDITION 01 · THE GRAND TOUR · THE COSMIC WEB TO THE CELL',
   start: { view: 'level=cosmic-web', label: 'THE COSMIC WEB', cruise: 28, speed: 5 },
   waypoints: [
     { view: 'level=planetary&world=t2', label: 'T-2 · TERRA', cruise: 22, speed: 1.2 },
@@ -26,8 +26,8 @@ DEFAULT_ROUTE.key = 'grand';
 // (voyage.html, its neon palette) from the heart down the pulmonary trunk into the lung, shrinking at the end into the
 // alveoli, where blood meets air. The fluid, the blood, the air: three media. Interpretive places built on anatomy.
 export const MAGIC_ROUTE = {
-  id: 'magic-trip-1', key: 'magic',
-  name: 'THE MAGICAL TRIP · INSIDE THE BRAIN TO INSIDE THE LUNGS',
+  id: 'magic-trip-1', key: 'magic', expedition: '02',
+  name: 'EXPEDITION 02 · THE MAGICAL TRIP · INSIDE THE BRAIN TO INSIDE THE LUNGS',
   start: { view: 'level=whole-brain-cemi&voyage=brain&hall=1', label: 'THE GREAT HALL · THE BRAIN', chamber: 'brain-hall', cruise: 24 },
   waypoints: [
     { view: 'level=whole-brain-cemi&voyage=brain&cave=1', label: 'THE CATHEDRAL · THE VENTRICLES', chamber: 'brain-cave', cruise: 30, approach: 12 },
@@ -38,6 +38,8 @@ export const MAGIC_ROUTE = {
     { view: 'level=human-vertebrate&voyage=lung', label: 'THE LUNGS · THE ALVEOLI', chamber: 'voyage:heart>lung-l', cruise: 80, approach: 12 },
   ],
 };
+// EXPEDITIONS (the author, 4 Dec 03:00, after Human Universe, Madrid 2026: a base you set out from, numbered
+// expeditions behind airlock doors, a gold light tunnel between the rooms): each route is an expedition, numbered.
 export const ROUTES = [DEFAULT_ROUTE, MAGIC_ROUTE];
 /** Defaults that came before: a stored route made only of them is replaced by this one. */
 export const OLD_DEFAULTS = ['biology-1'];

@@ -3391,6 +3391,13 @@ televator.update();
       try { startDim.value = localStorage.getItem('soma-start-dim') || '11'; } catch { /* private mode */ }
       startDim.addEventListener('change', () => { try { localStorage.setItem('soma-start-dim', startDim.value); } catch { /* private mode */ } });
     }
+    // SETTINGS › LOOK (bio-look.js): NEON or WARM, for every window
+    const lookSel = document.getElementById('bio-look');
+    if (lookSel) import('./bio-look.js').then(({ bioLook, setBioLook, onBioLook }) => {
+      lookSel.value = bioLook();
+      lookSel.addEventListener('change', () => setBioLook(lookSel.value));
+      onBioLook(l => { lookSel.value = l; });
+    });
   }
   // the map's sections (pages.js, ISS-150; five, and THE SCALE across them, 3 Dec), the top bar grouped as Pilot2ATC groups its menus: one row, a section a
   // button, its drop-down the section's places, their rooms and its pages (the same map as PLACES ▾)

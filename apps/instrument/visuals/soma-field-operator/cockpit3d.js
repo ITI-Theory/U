@@ -22,6 +22,7 @@ import { formLines, formFor } from './vessel-forms.js';
 import { DEFAULT_ROUTE, OLD_DEFAULTS, ROUTES } from './route-default.js';
 import { WORLDS, createWorld, worldForFloor } from './worlds.js';
 import { stereoMode, setStereoMode, renderStereo, STEREO_VIEW_MODES } from './stereo-depth.js';
+import { toneWorld, lookOf, bioLook, onBioLook } from './bio-look.js';
 
 const HUD = '#ff9a2e', CYAN = '#5ee7ff';
 const WORLD_IDS = ['t1', 't2', 't3', 't4', 't5'];
@@ -211,6 +212,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     const preset = worldForFloor(id);
     if (preset) {
       ownWorld = createWorld(preset);
+      toneWorld(ownWorld.group); lookOf(ownWorld);
       // the generators fill what lies ahead; the cockpit is round, so the same world turned behind (shared geometry
       // and materials: its pulses and firing run with the original's); not for a world already all round (the cell:
       // doubled, its glow washed the canopy white)
@@ -227,7 +229,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   // field closes over the glass, the scene is swapped behind it, it opens. The style is kept; ⛨ closes the field by hand.
   const JUMP_MS = 1800, DECADES = 1.3, JUMP_KEY = 'soma-cockpit-jump';
   let jumpStyle = (() => { try { return localStorage.getItem(JUMP_KEY) === 'shield' ? 'shield' : 'zoom'; } catch { return 'zoom'; } })();
-  let jump = null, fieldByHand = false, shieldLevel = 0, lastSync = 0;
+  let jump = null, fieldByHand = false, shieldLevel = 0, lastSync = 0, shieldPeak = 0;
   // THE MICRO ZOOM (the author, 4 Dec: "shrink the vessel that little bit more, so all looks bigger ... on the HUD a
   // coloured line moves down as I shrink ... it won't be to scale"): within a floor, -1 to 1 (1 the vessel smaller), the
   // world grown about the point looked at when it began, up to MICRO_DECADES; it resets at the next floor
@@ -253,12 +255,15 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     if (!jump && id !== ownFloor) {
       const fwd = camera.getWorldDirection(new THREE.Vector3());
       jump = { t0: now, out: lv > lastLv, focus: tele.visible ? tele.position.clone() : camera.position.clone().addScaledVector(fwd, 90), swapped: false, dir: fwd, ms: tour ? Math.max(500, 3200 / tourSpeed) : JUMP_MS };
-      micro = 0; microFocus = null;
+      micro = 0; microFocus = null; shieldPeak = 0;
       lastLv = lv;
     }
     let shieldWant = fieldByHand ? 1 : 0;
     if (jump) {
-      const p = Math.min(1, (now - jump.t0) / jump.ms);
+      let p = Math.min(1, (now - jump.t0) / jump.ms);
+      // SHIELD: the scene changes only behind a closed field: the jump holds at its middle for a frame at least, however
+      // slow the frames (a slow machine would otherwise step from before the closing to after the opening)
+      if (jumpStyle === 'shield' && !jump.closed && p >= 0.5) { jump.closed = true; p = 0.5; jump.t0 = now - jump.ms * 0.5; }
       if (!jump.swapped && p >= 0.5) { swapOutside(floors[getLevel()]?.id); jump.swapped = true; }
       const sign = jump.out ? -1 : 1;                                            // in: grow; out: shrink
       const k = jumpStyle === 'zoom' ? (p < 0.5 ? ease(p / 0.5) : ease(p / 0.5 - 1) - 1) * DECADES * sign : 0;
@@ -271,6 +276,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     // in a SHIELD jump the level is the jump's own (the hexagons pop on by it); else eased, by time not by frame
     shieldLevel = jump && jumpStyle === 'shield' ? shieldWant : shieldLevel + (shieldWant - shieldLevel) * (1 - Math.exp(-dt * 6));
     shield.material.uniforms.uShield.value = shieldLevel;
+    if (jump) shieldPeak = Math.max(shieldPeak, shieldLevel);
     shield.visible = shieldLevel > 0.003;
     warp.visible = warp.material.opacity > 0.01;
     if (warp.visible) {
@@ -345,7 +351,11 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
       }
     });
   }
+  // THE LOOK for the explorer's chambers (stages of their own, not toned): WARM casts them warm through the layer
+  const chamberFilter = () => { chamberLayer.style.filter = bioLook() === 'warm' ? 'sepia(0.7) saturate(1.6) hue-rotate(-14deg) brightness(1.05)' : ''; };
+  onBioLook(() => { chamberFilter(); if (ownWorld) { lookOf(ownWorld); if (!chamberId) { scene.fog = ownWorld.fog; scene.background = ownWorld.background; } } });
   function applyChamberLook() {
+    chamberFilter();
     keepAlpha();
     scene.background = null; scene.fog = null; sky.visible = outside.visible = false;
     if (ownWorld) ownWorld.group.visible = false;
@@ -367,7 +377,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     if (chamberId.startsWith('voyage:')) {
       const [from, to] = chamberId.slice(7).split('>');
       const f = document.createElement('iframe');
-      f.title = 'The voyage'; f.src = `./voyage.html?from=${from}&to=${to}&view=inside&fluor=1&embed=1`;
+      f.title = 'The voyage'; f.src = `./voyage.html?from=${from}&to=${to}&view=inside${bioLook() === 'neon' ? '&fluor=1' : ''}&embed=1`;   // WARM: its own red palette
       chamberLayer.append(f); chamber = { id: chamberId, frame: f };
       return;
     }
@@ -385,6 +395,59 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     } catch (e) { console.warn('chamber', chamber.id, e); dropChamber(); }
   }
   const lookHeading = () => new THREE.Vector3(-Math.sin(pan.x), 0, -Math.cos(pan.x));
+  // THE AIRLOCK (an expedition's departure, after Human Universe's "Acceso EXPEDICIÓN 0X »" doors): two dark doors
+  // close in front of the canopy, the expedition's sign lit over them; they part, and the first place is behind them
+  const airlock = new THREE.Group(); airlock.visible = false; scene.add(airlock);
+  const doorL = new THREE.Group(), doorR = new THREE.Group();
+  {
+    const plate = new THREE.MeshStandardMaterial({ color: '#3a4456', metalness: 0.6, roughness: 0.4, emissive: '#0e1a26' });
+    for (const [d, sx] of [[doorL, -1], [doorR, 1]]) {
+      const p = new THREE.Mesh(new THREE.BoxGeometry(2.4, 4.2, 0.12), plate); p.position.x = sx * 1.2; d.add(p);
+      const edge = new THREE.Mesh(new THREE.BoxGeometry(0.04, 4.0, 0.14), new THREE.MeshBasicMaterial({ color: CYAN })); edge.position.x = sx * 0.03; d.add(edge);
+      for (let k = 0; k < 4; k++) { const bar = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.03, 0.13), new THREE.MeshBasicMaterial({ color: '#5ee7ff' })); bar.position.set(sx * 1.3, -1.2 + k * 0.8, 0); d.add(bar); }
+      airlock.add(d);
+    }
+    const frame = new THREE.Mesh(new THREE.TorusGeometry(3.1, 0.06, 8, 6, Math.PI * 2), new THREE.MeshBasicMaterial({ color: CYAN })); frame.rotation.z = Math.PI / 6; frame.scale.set(1.05, 0.85, 1); airlock.add(frame);
+  }
+  let airSign = null;
+  function startAirlock(spec) {
+    const exp = activeRoute.expedition ?? '';
+    heading.copy(lookHeading());
+    airlock.position.copy(SHIP_AT()).addScaledVector(heading, 3.4).setY(SEAT.y);
+    airlock.lookAt(SHIP_AT().setY(SEAT.y));
+    if (airSign) { airlock.remove(airSign); airSign.material.map.dispose(); airSign.material.dispose(); }
+    airSign = label(`ACCESS · EXPEDITION ${exp} »  ${activeRoute.name.replace(/^EXPEDITION \d+ · /, '').split(' · ')[0]}`, { color: CYAN, size: 0.22 });
+    airSign.position.set(0, 0.95, 0.12); airlock.add(airSign);            // on the doors, at eye height
+    doorL.position.x = 0; doorR.position.x = 0; airlock.visible = true; keepAlpha();
+    if ((spec.chamber ?? null) !== chamberId) showChamber(spec.chamber ?? null);
+    tour = { phase: 'airlock', t: 0, dur: 3.2, speed: 0, label: `EXPEDITION ${exp}`, spec };
+    tourLog.push('airlock');
+    markerTone(MARKS[0]);
+  }
+  // THE GOLD TUNNEL between two places on a floor (Human Universe's lit corridor): hexagonal frames of gold light
+  // rushing past while the one place fades and the next comes up
+  const tunnel = new THREE.Group(); tunnel.visible = false; scene.add(tunnel);
+  const tunnelFrames = [];
+  {
+    const gold = new THREE.MeshBasicMaterial({ color: '#ffb347', transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
+    for (let i = 0; i < 16; i++) {
+      const f = new THREE.Group();
+      for (let k = 0; k < 6; k++) {
+        const a = k / 6 * Math.PI * 2 + Math.PI / 6, r = 3.2;
+        const bar = new THREE.Mesh(new THREE.BoxGeometry(r * 0.92, 0.07, 0.07), gold);
+        bar.position.set(Math.cos(a + Math.PI / 6) * r * 0.87, Math.sin(a + Math.PI / 6) * r * 0.87, 0); bar.rotation.z = a + Math.PI / 6 + Math.PI / 2;
+        f.add(bar);
+      }
+      f.userData.z = i * 4.5; tunnel.add(f); tunnelFrames.push(f);
+    }
+  }
+  function stepTunnel(dt, show) {
+    tunnel.visible = show > 0.01;
+    if (!tunnel.visible) return;
+    tunnel.position.copy(SHIP_AT()); tunnel.lookAt(SHIP_AT().add(heading));
+    for (const f of tunnelFrames) { f.userData.z = (f.userData.z - dt * 26 + 72) % 72; f.position.set(0, 0, f.userData.z + 1.5); f.scale.setScalar(1 + 0.004 * f.userData.z); }
+    tunnelFrames[0].children[0].material.opacity = Math.min(1, show);
+  }
   function startCruise(spec = {}) {
     if ((spec.chamber ?? null) !== chamberId) showChamber(spec.chamber ?? null);
     chamberLayer.style.opacity = '1';
@@ -406,11 +469,17 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     tour = { phase: 'approach', t: 0, dur: spec.approach ?? APPROACH_S, door, speed: tour?.speed ?? 3, label: spec.label ?? floors[n.floor].label.toUpperCase(), d0, dev: (Math.random() < 0.5 ? -1 : 1) * 0.14 * d0, gs: 0.08 * d0, dist: d0, wp: n, spec, marks: new Set(), lit: null, litAt: 0 };
     tourLog.push('approach');
   }
-  function endTour() { tour = null; tele.visible = false; travel.set(0, 0, 0); showChamber(null); chamberLayer.style.opacity = '1'; }
+  function endTour() { tour = null; tele.visible = false; airlock.visible = false; tunnel.visible = false; travel.set(0, 0, 0); showChamber(null); chamberLayer.style.opacity = '1'; }
   function stepTour(dt, now) {
     if (!tour || !flying) return;
     const ds = dt * tourSpeed;
     tour.t += ds;
+    if (tour.phase === 'airlock') {
+      const p = Math.min(1, Math.max(0, (tour.t - 1.0) / 1.8)), e = p * p * (3 - 2 * p);
+      doorL.position.x = -e * 2.9; doorR.position.x = e * 2.9;
+      if (tour.t >= tour.dur) { airlock.visible = false; startCruise(tour.spec); }
+      return;
+    }
     if (tour.phase === 'cruise') {
       travel.addScaledVector(heading, -tour.speed * ds);
       if (tour.t >= tour.dur) startApproach();
@@ -429,8 +498,8 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
       }
     } else if (tour.phase === 'door') {
       // through the doorway (or the televator, with a floor's zoom): the chamber fades, the next is made, it fades in
-      if (!tour.swapped && tour.t >= 0.6) { tour.swapped = true; tele.visible = false; nextLeg(); showChamber(tour.spec.chamber ?? null); chamberLayer.style.opacity = '1'; refresh(); }
-      if (tour.swapped && tour.t >= 1.6 && !jump) startCruise(tour.spec);
+      if (!tour.swapped && tour.t >= 1.2) { tour.swapped = true; tele.visible = false; nextLeg(); showChamber(tour.spec.chamber ?? null); chamberLayer.style.opacity = '1'; refresh(); }
+      if (tour.swapped && tour.t >= 2.6 && !jump) startCruise(tour.spec);
     } else if (tour.phase === 'jump') {
       if (!jump && ownFloor === floors[getLevel()]?.id) startCruise(tour.spec);
     }
@@ -982,7 +1051,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
         began ??= { level: getLevel(), world: targetId, route: readRoute() };
         if (!nextWaypoint()) return refresh();
         const here = floorOfView(activeRoute.start.view) === getLevel() && readRoute().length === activeRoute.waypoints.length ? activeRoute.start : (lastReached ?? {});
-        flying = true; tourLog.length = 0; chambersSeen.length = 0; startCruise(here);
+        flying = true; tourLog.length = 0; chambersSeen.length = 0; startAirlock(here);
       }
       ensureAudio();
     } else if (cmd === 'pause') flying = false;
@@ -999,7 +1068,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   let activeRoute = ROUTES.find(r => r.key === params.get('route')) ?? (() => { try { return ROUTES.find(r => r.key === localStorage.getItem(PRESET_KEY)); } catch { return null; } })() ?? DEFAULT_ROUTE;
   function loadDefault(route = activeRoute) {
     activeRoute = route; try { localStorage.setItem(PRESET_KEY, route.key); } catch { /* private */ }
-    const b = bar.querySelector('[data-bar="routes"]'); if (b) b.textContent = route.key === 'magic' ? 'MAGICAL TRIP' : 'GRAND TOUR';
+    const b = bar.querySelector('[data-bar="routes"]'); if (b) b.textContent = `EXP ${route.expedition} · ${route.key === 'magic' ? 'MAGICAL TRIP' : 'GRAND TOUR'}`;
     writeRoute(route.waypoints.map(w => ({ ...w, from: route.id })));
     const f = floorOfView(route.start.view);
     if (f >= 0) setLevel(f);
@@ -1009,7 +1078,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     const r = readRoute(), old = r.length && r.every(w => OLD_DEFAULTS.includes(w.from));
     if (params.get('route') && ROUTES.some(x => x.key === params.get('route'))) loadDefault();
     else if (!params.get('level') && (!r.length || old)) loadDefault();
-    const b = bar.querySelector('[data-bar="routes"]'); if (b) b.textContent = activeRoute.key === 'magic' ? 'MAGICAL TRIP' : 'GRAND TOUR';
+    const b = bar.querySelector('[data-bar="routes"]'); if (b) b.textContent = `EXP ${activeRoute.expedition} · ${activeRoute.key === 'magic' ? 'MAGICAL TRIP' : 'GRAND TOUR'}`;
   }
   function nextLeg() {
     const n = nextWaypoint();
@@ -1126,7 +1195,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   // and the glide slope, a diamond each), the marker lamps, the distance, and a bracket on the televator
   function tourHud(cx, cy) {
     const left = Math.max(0, (tour.dur - tour.t) / tourSpeed), mmss = `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}`;
-    const what = { cruise: 'CRUISE', approach: 'APPROACH', jump: 'THE JUMP', arrived: 'ARRIVED' }[tour.phase];
+    const what = { airlock: 'THE AIRLOCK', cruise: 'CRUISE', approach: 'APPROACH', jump: 'THE JUMP', door: 'THE GOLD TUNNEL', arrived: `EXPEDITION ${activeRoute.expedition} COMPLETE` }[tour.phase];
     let s = `<g class="cp3-boxg"><text class="cp3-small" x="${cx - 240}" y="${cy + 44}">${what}${flying || tour.phase === 'arrived' ? '' : ' · HELD'}</text><rect class="cp3-box" x="${cx - 240}" y="${cy + 50}" width="92" height="24" /><text class="cp3-boxt big" x="${cx - 194}" y="${cy + 68}" text-anchor="middle">${tour.phase === 'cruise' || tour.phase === 'approach' ? mmss : '--'}</text><text class="cp3-small" x="${cx - 240}" y="${cy + 90}">${esc((tour.label ?? '').slice(0, 22))}</text></g>`;
     if (tour.phase !== 'approach') return s;
     const p = Math.min(1, tour.t / tour.dur), k = (1 - p) ** 1.5, x0 = cx + 148, y0 = cy + 44, sz = 92;
@@ -1321,7 +1390,9 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     if (shipDome.userData.holo) shipDome.userData.holo.rotation.y = t * 0.35;
     for (const g of holos.children) { const h = g.getObjectByName?.('holo'); if (h) { h.rotation.y = t * (g.userData.act === 'now' ? 0.3 : 0.45); if (h.material?.uniforms?.uTime) h.material.uniforms.uTime.value = t; } }
     glass.material.uniforms.uTime.value = t; glass.material.uniforms.uPhi.value = phi;
-    stepTour(Math.min(0.1, lastFrame ? (now - lastFrame) / 1000 : 0), now); lastFrame = now;
+    const fdt = Math.min(0.1, lastFrame ? (now - lastFrame) / 1000 : 0);
+    stepTour(fdt, now); lastFrame = now;
+    stepTunnel(fdt * tourSpeed, tour?.phase === 'door' ? Math.sin(Math.PI * Math.min(1, tour.t / 2.6)) * 1.4 : 0);
     animateTele(t);
     renderChamber(t);
     if (chamberId && (now | 0) % 1000 < 20) keepAlpha();                // what was built since (the journey's domes, a gate)
@@ -1342,10 +1413,10 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   return {
     start() { if (running) return; running = true; container.classList.add('cp3-on'); setView(view, false); setHud(hudOn); setJump(jumpStyle); setStereo(stereo, false); setPose(pose); resize(); seedDefault(); refresh(); raf = requestAnimationFrame(frame); },
     setView, setHud, setJump, setField, setStereo, setPose,
-    get pose() { return pose; }, get chamber() { return chamberId; }, get route() { return activeRoute.key; },
+    get pose() { return pose; }, get look() { return bioLook(); }, get chamber() { return chamberId; }, get route() { return activeRoute.key; },
     get tour() { return tour ? { phase: tour.phase, t: +tour.t.toFixed(2), dur: tour.dur, label: tour.label, log: [...tourLog], tele: tele.visible, chambers: [...chambersSeen] } : { phase: 'none', log: [...tourLog] }; },
     get stereo() { return stereo; }, get micro() { return micro; }, setMicro,
-    get jump() { return { style: jumpStyle, busy: !!jump, shield: +shieldLevel.toFixed(2), byHand: fieldByHand }; },
+    get jump() { return { style: jumpStyle, busy: !!jump, shield: +shieldLevel.toFixed(2), peak: +shieldPeak.toFixed(2), byHand: fieldByHand }; },
     get view() { return view; }, get hud() { return hudOn; }, get vessel() { return !!vessel; },
     stop() { running = false; cancelAnimationFrame(raf); container.classList.remove('cp3-on', 'cp3-nohud', 'cp3-outside', 'cp3-stereo'); },
     refresh,
