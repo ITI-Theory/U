@@ -16,5 +16,28 @@ export const DEFAULT_ROUTE = {
     { view: 'level=cellular-synaptic&voyage=neuron&hall=1', label: 'THE CELL', cruise: 30, speed: 3 },
   ],
 };
+DEFAULT_ROUTE.key = 'grand';
+// THE MAGICAL TRIP (the author, 4 Dec 01:20: "one more route at the level of the human inner: a journey from inside the
+// brain to inside the lungs, a nice change of medium ... those cool neon chambers, make it a magical trip, include all
+// the really cool stuff"). Through the explorer's own chambers, each outside the canopy in turn (a waypoint's
+// `chamber`), a doorway between them on the same floor, a televator where the floor changes: the brain's great hall;
+// down into the cathedral of its ventricles, in the cerebrospinal fluid; the neon cave inside the fractal; the mind's
+// hall, where thoughts pop; up a floor into the blood, racing down a vessel; the heart's hall; then the voyage itself
+// (voyage.html, its neon palette) from the heart down the pulmonary trunk into the lung, shrinking at the end into the
+// alveoli, where blood meets air. The fluid, the blood, the air: three media. Interpretive places built on anatomy.
+export const MAGIC_ROUTE = {
+  id: 'magic-trip-1', key: 'magic',
+  name: 'THE MAGICAL TRIP · INSIDE THE BRAIN TO INSIDE THE LUNGS',
+  start: { view: 'level=whole-brain-cemi&voyage=brain&hall=1', label: 'THE GREAT HALL · THE BRAIN', chamber: 'brain-hall', cruise: 24 },
+  waypoints: [
+    { view: 'level=whole-brain-cemi&voyage=brain&cave=1', label: 'THE CATHEDRAL · THE VENTRICLES', chamber: 'brain-cave', cruise: 30, approach: 12 },
+    { view: 'level=whole-brain-cemi&voyage=brain&neon=1', label: 'THE NEON CAVE · INSIDE THE FRACTAL', chamber: 'cave', cruise: 26, approach: 12 },
+    { view: 'level=whole-brain-cemi&voyage=mind&hall=1', label: "THE MIND'S HALL", chamber: 'thought-atrium', cruise: 22, approach: 12 },
+    { view: 'level=human-vertebrate&voyage=vessel', label: 'INTO THE BLOOD · AN ARTERY', chamber: 'vessel', cruise: 25 },
+    { view: 'level=human-vertebrate&voyage=heart&hall=1', label: "THE HEART'S HALL", chamber: 'body-atrium', cruise: 24, approach: 12 },
+    { view: 'level=human-vertebrate&voyage=lung', label: 'THE LUNGS · THE ALVEOLI', chamber: 'voyage:heart>lung-l', cruise: 80, approach: 12 },
+  ],
+};
+export const ROUTES = [DEFAULT_ROUTE, MAGIC_ROUTE];
 /** Defaults that came before: a stored route made only of them is replaced by this one. */
 export const OLD_DEFAULTS = ['biology-1'];

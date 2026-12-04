@@ -46,6 +46,9 @@
 /* the 3D cockpit (cockpit3d.js): one screen; the HUD on the glass, the rest in the cockpit */
 body.cockpit-3d #sh-canopy, body.cockpit-3d #sh-struts, body.cockpit-3d #sh-console, body.cockpit-3d .pagenav { display: none !important; }
 .cp3-canvas, .cp3-hud, .cp3-css { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.cp3-chamber { position: absolute; inset: 0; display: none; background: #000; transition: opacity .5s; }
+.cp3-on .cp3-chamber { display: block; }
+.cp3-chamber > canvas, .cp3-chamber > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; opacity: 1; }
 .cp3-on .cp3-canvas, .cp3-on .cp3-hud, .cp3-on .cp3-css { display: block; }
 .cp3-css, .cp3-css > div { pointer-events: none; }
 .cp3-hud { pointer-events: none; font: 11px 'Space Mono', Consolas, monospace; }

@@ -19,7 +19,7 @@ import * as THREE from 'three';
 import { position, outline } from './orbits.js';
 import { worlds } from './generated/app-data.js';
 import { formLines, formFor } from './vessel-forms.js';
-import { DEFAULT_ROUTE, OLD_DEFAULTS } from './route-default.js';
+import { DEFAULT_ROUTE, OLD_DEFAULTS, ROUTES } from './route-default.js';
 import { WORLDS, createWorld, worldForFloor } from './worlds.js';
 import { stereoMode, setStereoMode, renderStereo, STEREO_VIEW_MODES } from './stereo-depth.js';
 
@@ -153,7 +153,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   const canvas = document.createElement('canvas');
   canvas.className = 'cp3-canvas';
   container.append(canvas);
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });   // alpha: a chamber shows through the glass
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -218,6 +218,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
       scene.add(ownWorld.group); scene.fog = ownWorld.fog; scene.background = ownWorld.background;
     } else { scene.fog = null; scene.background = new THREE.Color('#010207'); }
     sky.visible = outside.visible = !preset;
+    if (chamberId) applyChamberLook();
   }
   // THE JUMP between floors (the author, 3 Dec 23:40: "what happens if I zoom out/in: do I see the world in the screen
   // change? ... a hack: activate FORCE fields over the windscreen, flick screens, then open the curtains again ... zoom is
@@ -315,8 +316,78 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     for (let k = 0; t < audio.currentTime + 1.5; k++) { const on = m.pat[k % m.pat.length]; if (k % 2 === 0) { g.gain.setValueAtTime(0.06, t); g.gain.setValueAtTime(0, t + on); } t += on; }
     o.start(); o.stop(t + 0.05);
   }
+  // THE CHAMBERS outside the canopy (the MAGICAL TRIP): the explorer's own places, each a stage with its own canvas behind
+  // the cockpit's (drawn with a clear background over it: the canopy, the desk and the HUD stay), made when reached and
+  // released when left; or the voyage itself in a frame (voyage.html?embed=1). They fly themselves: the look turns the
+  // cockpit, not them.
+  const CHAMBERS = {
+    'brain-hall': async () => (await import('./atrium3d.js')).createAtrium3D('brain'),
+    'thought-atrium': async () => (await import('./atrium3d.js')).createAtrium3D('mind'),
+    'body-atrium': async () => (await import('./atrium3d.js')).createAtrium3D('heart'),
+    'brain-cave': async () => (await import('./cathedral3d.js')).createCathedral3D(),
+    cave: async () => (await import('./flight3d.js')).createFlight3D(),
+    vessel: async () => (await import('./tunnel3d.js')).createTunnel3D({ vessel: true }),
+  };
+  const chamberLayer = document.createElement('div');
+  chamberLayer.className = 'cp3-chamber';
+  container.prepend(chamberLayer);
+  let chamber = null, chamberId = null, chamberToken = 0;
+  const chambersSeen = [];
+  // additive glow must not make the canvas opaque: an additive material adds its colour and leaves the alpha alone, so
+  // over a chamber the glass's lines, the domes and the gates glow on it (the canvas is premultiplied), the struts solid
+  const patched = new WeakSet();
+  function keepAlpha() {
+    scene.traverse(o => {
+      for (const m of [].concat(o.material ?? [])) {
+        if (!m || patched.has(m) || m.blending !== THREE.AdditiveBlending) continue;
+        Object.assign(m, { blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor });
+        patched.add(m);
+      }
+    });
+  }
+  function applyChamberLook() {
+    keepAlpha();
+    scene.background = null; scene.fog = null; sky.visible = outside.visible = false;
+    if (ownWorld) ownWorld.group.visible = false;
+    renderer.setClearColor(0x000000, 0);
+  }
+  function releaseStage(g) {
+    try { (g.canvas.getContext('webgl2') ?? g.canvas.getContext('webgl'))?.getExtension('WEBGL_lose_context')?.loseContext(); } catch { /* gone */ }
+    g.canvas.remove();
+  }
+  function dropChamber() { chamberToken++; if (chamber?.gl) releaseStage(chamber.gl); chamberLayer.replaceChildren(); chamber = null; }
+  async function showChamber(id) {
+    if (id === chamberId) return;
+    dropChamber();
+    const was = chamberId; chamberId = id ?? null;
+    if (!chamberId) { if (was) { renderer.setClearColor(0x000000, 1); const f = ownFloor; ownFloor = null; swapOutside(f); } return; }
+    applyChamberLook();
+    if (tour || flying) chambersSeen.push(chamberId);
+    const token = chamberToken;
+    if (chamberId.startsWith('voyage:')) {
+      const [from, to] = chamberId.slice(7).split('>');
+      const f = document.createElement('iframe');
+      f.title = 'The voyage'; f.src = `./voyage.html?from=${from}&to=${to}&view=inside&fluor=1&embed=1`;
+      chamberLayer.append(f); chamber = { id: chamberId, frame: f };
+      return;
+    }
+    const g = await CHAMBERS[chamberId]?.().catch(() => null);
+    if (token !== chamberToken) { if (g) releaseStage(g); return; }
+    if (!g) return;
+    chamberLayer.append(g.canvas);
+    g.resize(W, H, Math.min(devicePixelRatio, 2));
+    chamber = { id: chamberId, gl: g };
+  }
+  function renderChamber(t) {
+    if (!chamber?.gl) return;
+    try {
+      chamber.gl.render({ time: t, phi, speed: 0.004 + 0.006 * phi, stereo, labels: true, bpm: 72, heart: 0, dim: false, sector: 'cave', world: 'organismal', beat: 0.5 + 0.5 * Math.sin(t * 7.5) });
+    } catch (e) { console.warn('chamber', chamber.id, e); dropChamber(); }
+  }
   const lookHeading = () => new THREE.Vector3(-Math.sin(pan.x), 0, -Math.cos(pan.x));
   function startCruise(spec = {}) {
+    if ((spec.chamber ?? null) !== chamberId) showChamber(spec.chamber ?? null);
+    chamberLayer.style.opacity = '1';
     heading.copy(lookHeading());
     tour = { phase: 'cruise', t: 0, dur: spec.cruise ?? CRUISE_S, speed: spec.speed ?? 3, label: spec.label ?? floors[getLevel()].label.toUpperCase() };
     tourLog.push('cruise');
@@ -325,16 +396,17 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     const n = nextWaypoint();
     if (!n) { tour = { phase: 'arrived', t: 0, dur: 0, speed: 0, label: tour?.label ?? '' }; flying = false; bar.dataset.run = 'stop'; tourLog.push('arrived'); refresh(); return; }
     const spec = readRoute()[n.k] ?? {};
-    if (n.floor < 0) { nextLeg(); startCruise(spec); refresh(); return; }       // a world only: no televator
+    const door = (n.floor < 0 || n.floor === getLevel()) && (spec.chamber || chamberId);   // a place on this floor: a doorway
+    if (n.floor < 0 && !door) { nextLeg(); startCruise(spec); refresh(); return; }       // a world only: no televator
     heading.copy(lookHeading());
     side.crossVectors(heading, new THREE.Vector3(0, 1, 0)).normalize();
-    const d0 = Math.max(40, (tour?.speed ?? 3) * APPROACH_S * 1.5);
-    const name = `[T] ${n.floor < getLevel() ? '▼' : '▲'} ${n.floor + 1} ${floors[n.floor].label.toUpperCase()}`;
-    buildTele(d0, name, n.floor < getLevel());
-    tour = { phase: 'approach', t: 0, dur: APPROACH_S, speed: tour?.speed ?? 3, label: spec.label ?? floors[n.floor].label.toUpperCase(), d0, dev: (Math.random() < 0.5 ? -1 : 1) * 0.14 * d0, gs: 0.08 * d0, dist: d0, wp: n, spec, marks: new Set(), lit: null, litAt: 0 };
+    const d0 = chamberId || spec.chamber ? 60 : Math.max(40, (tour?.speed ?? 3) * APPROACH_S * 1.5);
+    const name = door ? `⇢ ${spec.label ?? ''}` : `[T] ${n.floor < getLevel() ? '▼' : '▲'} ${n.floor + 1} ${floors[n.floor].label.toUpperCase()}`;
+    buildTele(d0, name, n.floor < getLevel(), door);
+    tour = { phase: 'approach', t: 0, dur: spec.approach ?? APPROACH_S, door, speed: tour?.speed ?? 3, label: spec.label ?? floors[n.floor].label.toUpperCase(), d0, dev: (Math.random() < 0.5 ? -1 : 1) * 0.14 * d0, gs: 0.08 * d0, dist: d0, wp: n, spec, marks: new Set(), lit: null, litAt: 0 };
     tourLog.push('approach');
   }
-  function endTour() { tour = null; tele.visible = false; travel.set(0, 0, 0); }
+  function endTour() { tour = null; tele.visible = false; travel.set(0, 0, 0); showChamber(null); chamberLayer.style.opacity = '1'; }
   function stepTour(dt, now) {
     if (!tour || !flying) return;
     const ds = dt * tourSpeed;
@@ -350,7 +422,15 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
       tele.position.copy(SHIP_AT()).addScaledVector(heading, dist).addScaledVector(side, tour.dev * k).add(new THREE.Vector3(0, -tour.gs * k - 1.2, 0));
       tele.lookAt(SHIP_AT().setY(tele.position.y));
       for (const m of MARKS) if (p >= m.at && !tour.marks.has(m.id)) { tour.marks.add(m.id); tour.lit = m; tour.litAt = now; markerTone(m); }
-      if (p >= 1) { tour.phase = 'jump'; tourLog.push('jump'); lastReached = tour.spec; nextLeg(); refresh(); }
+      if (p >= 1) {
+        lastReached = tour.spec;
+        if (chamberId || tour.spec.chamber) { tour.phase = 'door'; tour.t = 0; tour.swapped = false; tourLog.push(tour.door ? 'door' : 'jump'); chamberLayer.style.opacity = '0'; }
+        else { tour.phase = 'jump'; tourLog.push('jump'); nextLeg(); refresh(); }
+      }
+    } else if (tour.phase === 'door') {
+      // through the doorway (or the televator, with a floor's zoom): the chamber fades, the next is made, it fades in
+      if (!tour.swapped && tour.t >= 0.6) { tour.swapped = true; tele.visible = false; nextLeg(); showChamber(tour.spec.chamber ?? null); chamberLayer.style.opacity = '1'; refresh(); }
+      if (tour.swapped && tour.t >= 1.6 && !jump) startCruise(tour.spec);
     } else if (tour.phase === 'jump') {
       if (!jump && ownFloor === floors[getLevel()]?.id) startCruise(tour.spec);
     }
@@ -359,19 +439,20 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   // up for out), its landing strip back towards the ship: the centre line's sequenced flashers and the edge lights
   const tele = new THREE.Group(); tele.visible = false; scene.add(tele);
   const additive = (color, opacity = 1) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
-  const teleRings = [], teleLights = [];
+  const teleRings = [], teleLights = [], teleShaft = new THREE.Group();
   let teleDown = true, teleLabel = null;
   {
     tele.add(new THREE.Mesh(new THREE.TorusGeometry(6, 0.32, 16, 128), additive(CYAN, 0.95)));
     tele.add(new THREE.Mesh(new THREE.TorusGeometry(7.2, 0.08, 8, 128), additive(HUD, 0.8)));
     const veil = new THREE.Mesh(new THREE.CircleGeometry(6, 64), additive('#1a6c80', 0.25)); tele.add(veil);
-    tele.add(new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 260, 32, 1, true), additive('#5ee7ff', 0.18)));
-    tele.add(new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 260, 12, 1, true), additive('#e8fbff', 0.55)));
-    for (let i = 0; i < 14; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.12, 8, 64), additive(CYAN, 0.7)); r.rotation.x = Math.PI / 2; r.userData.y0 = -130 + i * 20; tele.add(r); teleRings.push(r); }
+    teleShaft.add(new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 260, 32, 1, true), additive('#5ee7ff', 0.18)));
+    teleShaft.add(new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 260, 12, 1, true), additive('#e8fbff', 0.55)));
+    for (let i = 0; i < 14; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.12, 8, 64), additive(CYAN, 0.7)); r.rotation.x = Math.PI / 2; r.userData.y0 = -130 + i * 20; teleShaft.add(r); teleRings.push(r); }
+    tele.add(teleShaft);
   }
   const teleStrip = new THREE.Group(); tele.add(teleStrip);
-  function buildTele(d0, name, down) {
-    teleDown = down;
+  function buildTele(d0, name, down, door = false) {
+    teleDown = down; teleShaft.visible = !door;           // a doorway between places: the gate and its strip, no shaft
     teleStrip.traverse(o => { o.material?.dispose?.(); });
     teleStrip.clear(); teleLights.length = 0;
     const lamp = new THREE.SpriteMaterial({ map: glowTexture('#ffffff', '#ffd27a'), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
@@ -379,8 +460,9 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     for (let z = 9; z < d0 + 10; z += 5) { const s = new THREE.Sprite(lamp.clone()); s.position.set(0, -5, z); s.scale.setScalar(3); teleStrip.add(s); teleLights.push(s); }
     for (let z = 0; z < d0 + 10; z += 9) for (const x of [-8, 8]) { const s = new THREE.Sprite(edge); s.position.set(x, -5, z); s.scale.setScalar(1.8); teleStrip.add(s); }
     if (teleLabel) { tele.remove(teleLabel); teleLabel.material.map.dispose(); teleLabel.material.dispose(); }
-    teleLabel = label(name, { color: CYAN, size: 1.6 }); teleLabel.material.fog = false; teleLabel.position.set(0, 9.5, 0); tele.add(teleLabel);
+    teleLabel = label(name, { color: door ? '#ff7ad9' : CYAN, size: 1.6 }); teleLabel.material.fog = false; teleLabel.position.set(0, 9.5, 0); tele.add(teleLabel);
     tele.visible = true;
+    keepAlpha();
   }
   function animateTele(t) {
     if (!tele.visible) return;
@@ -759,7 +841,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   // the taskbar: look round with the arrows (held), back to the front, the EFB, full screen; the keys in its tooltip
   const bar = document.createElement('nav');
   bar.className = 'cp3-taskbar';
-  bar.innerHTML = `<span>ROUTE</span><button type="button" data-run="start" title="Fly the route: a leg every few seconds">▶</button><button type="button" data-run="pause" title="Pause: hold here">❚❚</button><button type="button" data-run="stop" title="Stop: back to where the route began">■</button><i></i><span>LOOK</span>${[['l', '◀', 'Look left'], ['u', '▲', 'Look up'], ['d', '▼', 'Look down'], ['r', '▶', 'Look right'], ['c', '⊙', 'Look ahead']].map(([k, t, h]) => `<button type="button" data-look="${k}" title="${h}">${t}</button>`).join('')}
+  bar.innerHTML = `<span>ROUTE</span><button type="button" data-bar="routes" title="The route: THE GRAND TOUR (the cosmic web to the cell) or THE MAGICAL TRIP (inside the brain to inside the lungs, through the neon chambers); a click loads the other">GRAND TOUR</button><button type="button" data-run="start" title="Fly the route: a leg every few seconds">▶</button><button type="button" data-run="pause" title="Pause: hold here">❚❚</button><button type="button" data-run="stop" title="Stop: back to where the route began">■</button><i></i><span>LOOK</span>${[['l', '◀', 'Look left'], ['u', '▲', 'Look up'], ['d', '▼', 'Look down'], ['r', '▶', 'Look right'], ['c', '⊙', 'Look ahead']].map(([k, t, h]) => `<button type="button" data-look="${k}" title="${h}">${t}</button>`).join('')}
     <i></i><span>VIEW</span>${[['cockpit', 'COCKPIT', 'In the seat, under the canopy'], ['follow', 'FOLLOW', 'Outside, behind the vessel: the LOOK arrows and the mouse go round it'], ['front', 'FRONT', 'At the vessel\'s tip: no cockpit, just the window']].map(([k, t, h]) => `<button type="button" data-view="${k}" title="${h} (V)">${t}</button>`).join('')}<button type="button" data-bar="hud" title="The HUD on the glass, on or off (H)">HUD</button><button type="button" data-bar="pose" title="Stand (the table at your waist, the world under the glass floor) or sit">STAND</button>
     <i></i><span>JUMP</span><button type="button" data-jump="zoom" title="Between floors: zoom, towards where you look">ZOOM</button><button type="button" data-jump="shield" title="Between floors: the force field closes, the scene changes, it opens">SHIELD</button><button type="button" data-bar="field" title="The force field over the glass, by hand (G)">⛨</button>
     <i></i><button type="button" data-bar="stereo" title="3D for a 3D projector or TV and its glasses (S): OFF, HALF (side by side, squeezed: the usual HDMI 3D input), FULL (side by side, each eye native). The same setting as the engine room's; its DEPTH slider sets the depth">3D</button>
@@ -857,6 +939,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     if (b.dataset.bar === 'efb') openEfb();
     else if (b.dataset.bar === 'hud') setHud();
     else if (b.dataset.bar === 'pose') setPose(pose === 'stand' ? 'seat' : 'stand');
+    else if (b.dataset.bar === 'routes') { run('stop'); loadDefault(ROUTES[(ROUTES.indexOf(activeRoute) + 1) % ROUTES.length]); refresh(); }
     else if (b.dataset.bar === 'field') setField();
     else if (b.dataset.bar === 'stereo') setStereo(STEREO_VIEW_MODES[(STEREO_VIEW_MODES.indexOf(stereo) + 1) % STEREO_VIEW_MODES.length]);
     else if (document.fullscreenElement) document.exitFullscreen?.(); else document.documentElement.requestFullscreen?.({ navigationUI: 'hide' });
@@ -878,7 +961,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     const lv = getLevel();
     for (const [k, st] of readRoute().entries()) {
       const q = new URLSearchParams(st.view ?? ''), f = floorOfView(st.view ?? ''), w = q.get('world');
-      if ((f >= 0 && f !== lv) || (w && w !== targetId)) return { k, floor: f, world: w, place: q.get('voyage'), label: st.label ?? null };
+      if ((f >= 0 && f !== lv) || (w && w !== targetId) || (st.chamber && st.chamber !== chamberId)) return { k, floor: f, world: w, place: q.get('voyage'), label: st.label ?? null, chamber: st.chamber ?? null };
     }
     return null;
   }
@@ -898,8 +981,8 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
       else {
         began ??= { level: getLevel(), world: targetId, route: readRoute() };
         if (!nextWaypoint()) return refresh();
-        const here = floorOfView(DEFAULT_ROUTE.start.view) === getLevel() ? DEFAULT_ROUTE.start : (lastReached ?? {});
-        flying = true; tourLog.length = 0; startCruise(here);
+        const here = floorOfView(activeRoute.start.view) === getLevel() && readRoute().length === activeRoute.waypoints.length ? activeRoute.start : (lastReached ?? {});
+        flying = true; tourLog.length = 0; chambersSeen.length = 0; startCruise(here);
       }
       ensureAudio();
     } else if (cmd === 'pause') flying = false;
@@ -912,15 +995,21 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   }
   // the default route (route-default.js), loaded when the cockpit opens with none and no floor of its own in the address
   // (a fresh start, START: THE COCKPIT): the cockpit goes to its start, the waypoints ahead; STOP comes back here
-  function loadDefault() {
-    writeRoute(DEFAULT_ROUTE.waypoints.map(w => ({ ...w, from: DEFAULT_ROUTE.id })));
-    const f = floorOfView(DEFAULT_ROUTE.start.view);
+  const PRESET_KEY = 'soma-route-preset';
+  let activeRoute = ROUTES.find(r => r.key === params.get('route')) ?? (() => { try { return ROUTES.find(r => r.key === localStorage.getItem(PRESET_KEY)); } catch { return null; } })() ?? DEFAULT_ROUTE;
+  function loadDefault(route = activeRoute) {
+    activeRoute = route; try { localStorage.setItem(PRESET_KEY, route.key); } catch { /* private */ }
+    const b = bar.querySelector('[data-bar="routes"]'); if (b) b.textContent = route.key === 'magic' ? 'MAGICAL TRIP' : 'GRAND TOUR';
+    writeRoute(route.waypoints.map(w => ({ ...w, from: route.id })));
+    const f = floorOfView(route.start.view);
     if (f >= 0) setLevel(f);
     began = { level: getLevel(), world: targetId, route: readRoute() };
   }
   function seedDefault() {
     const r = readRoute(), old = r.length && r.every(w => OLD_DEFAULTS.includes(w.from));
-    if (!params.get('level') && (!r.length || old)) loadDefault();
+    if (params.get('route') && ROUTES.some(x => x.key === params.get('route'))) loadDefault();
+    else if (!params.get('level') && (!r.length || old)) loadDefault();
+    const b = bar.querySelector('[data-bar="routes"]'); if (b) b.textContent = activeRoute.key === 'magic' ? 'MAGICAL TRIP' : 'GRAND TOUR';
   }
   function nextLeg() {
     const n = nextWaypoint();
@@ -958,7 +1047,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     }
     const [hx, hy] = gaugePoint(-1, 1 - lv / (n - 1));
     s += `<path class="cp3-cursor" d="M${hx - 20} ${hy - 6} L${hx - 8} ${hy} L${hx - 20} ${hy + 6} Z" /><text class="cp3-glabel is-here" x="${hx + 18}" y="${hy + 4}">${lv + 1} ${esc(short(lv))}</text>`;
-    if (nx?.floor >= 0) {
+    if (nx?.floor >= 0 && nx.floor !== lv) {
       const [px, py] = gaugePoint(-1, 1 - nx.floor / (n - 1));
       s += `<path class="cp3-cursor is-next" d="M${px - 20} ${py - 6} L${px - 8} ${py} L${px - 20} ${py + 6} Z" /><text class="cp3-glabel is-next" x="${px + 18}" y="${py + 4}">NEXT ${nx.floor + 1} ${esc(short(nx.floor))}</text>`;
     }
@@ -1087,7 +1176,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     else if (m.type === 'next') nextLeg();
     else if (m.type === 'gauge') setGauge(m.gauge);
     else if (m.type === 'goto') flyToWaypoint(m.k);
-    else if (m.type === 'default') loadDefault();
+    else if (m.type === 'default') { run('stop'); loadDefault(ROUTES.find(r => r.key === m.key) ?? DEFAULT_ROUTE); }
     else if (m.type === 'act' && ['up', 'down', 'earlier', 'later', 'now', 'horn', 'leave', 'app'].includes(m.act)) { act(m.act); return; }
     else if (m.type === 'run') { run(m.cmd); return; }
     else return;
@@ -1195,6 +1284,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     renderer.setSize(W, H, false);
     camera.aspect = W / H; camera.updateProjectionMatrix();
     hud.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    chamber?.gl?.resize(W, H, Math.min(devicePixelRatio, 2));
     drawHud();
   }
   addEventListener('resize', resize);
@@ -1233,6 +1323,8 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     glass.material.uniforms.uTime.value = t; glass.material.uniforms.uPhi.value = phi;
     stepTour(Math.min(0.1, lastFrame ? (now - lastFrame) / 1000 : 0), now); lastFrame = now;
     animateTele(t);
+    renderChamber(t);
+    if (chamberId && (now | 0) % 1000 < 20) keepAlpha();                // what was built since (the journey's domes, a gate)
     syncOutside(now);
     shield.material.uniforms.uTime.value = t;
     shield.position.set(0, (view === 'front' ? NOSE.y : SEAT.y) - 0.54, view === 'front' ? NOSE.z + 0.6 : SEAT.z);
@@ -1250,8 +1342,8 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   return {
     start() { if (running) return; running = true; container.classList.add('cp3-on'); setView(view, false); setHud(hudOn); setJump(jumpStyle); setStereo(stereo, false); setPose(pose); resize(); seedDefault(); refresh(); raf = requestAnimationFrame(frame); },
     setView, setHud, setJump, setField, setStereo, setPose,
-    get pose() { return pose; },
-    get tour() { return tour ? { phase: tour.phase, t: +tour.t.toFixed(2), dur: tour.dur, label: tour.label, log: [...tourLog], tele: tele.visible } : { phase: 'none', log: [...tourLog] }; },
+    get pose() { return pose; }, get chamber() { return chamberId; }, get route() { return activeRoute.key; },
+    get tour() { return tour ? { phase: tour.phase, t: +tour.t.toFixed(2), dur: tour.dur, label: tour.label, log: [...tourLog], tele: tele.visible, chambers: [...chambersSeen] } : { phase: 'none', log: [...tourLog] }; },
     get stereo() { return stereo; }, get micro() { return micro; }, setMicro,
     get jump() { return { style: jumpStyle, busy: !!jump, shield: +shieldLevel.toFixed(2), byHand: fieldByHand }; },
     get view() { return view; }, get hud() { return hudOn; }, get vessel() { return !!vessel; },

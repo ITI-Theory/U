@@ -14,7 +14,7 @@
 import { levels, models, worlds as allWorlds } from './generated/app-data.js';
 import { MAP } from './pages.js';
 import { START_KEY } from './start.js';
-import { DEFAULT_ROUTE } from './route-default.js';
+import { DEFAULT_ROUTE, MAGIC_ROUTE } from './route-default.js';
 
 const params = new URLSearchParams(location.search);
 if (params.get('embed') === '1') document.body.classList.add('embed');
@@ -109,7 +109,7 @@ function plan() {
       <select data-pick="floor">${floorOpts}</select><button class="btn" data-do="floor">+ ZOOM</button>
       <select data-pick="world">${worldOpts}</select><button class="btn" data-do="world">+ WORLD</button>
       <select data-pick="place">${placeOpts}</select><button class="btn" data-do="place">+ PLACE</button>
-      <button class="btn" data-do="clear">CLEAR</button><button class="btn" data-do="default" title="${esc(DEFAULT_ROUTE.name)}">LOAD: THE GRAND TOUR</button></div>`;
+      <button class="btn" data-do="clear">CLEAR</button><button class="btn" data-do="default" title="${esc(DEFAULT_ROUTE.name)}">LOAD: THE GRAND TOUR</button><button class="btn" data-do="magic" title="${esc(MAGIC_ROUTE.name)}">LOAD: THE MAGICAL TRIP</button></div>`;
 }
 
 // the vertical profile: x the waypoints in order, y the floors (the largest at the top), where we are and the legs flown
@@ -183,7 +183,7 @@ root.addEventListener('click', e => {
   else if (b.dataset.do === 'world') add(`world=${pick('world')}`);
   else if (b.dataset.do === 'place') add(`voyage=${pick('place')}`);
   else if (b.dataset.do === 'clear') writeRoute([]);
-  else if (b.dataset.do === 'default') { if (live()) tell({ type: 'default' }); else writeRoute(DEFAULT_ROUTE.waypoints.map(w => ({ ...w, from: DEFAULT_ROUTE.id }))); }
+  else if (b.dataset.do === 'default' || b.dataset.do === 'magic') { const R = b.dataset.do === 'magic' ? MAGIC_ROUTE : DEFAULT_ROUTE; if (live()) tell({ type: 'default', key: R.key }); else writeRoute(R.waypoints.map(w => ({ ...w, from: R.id }))); }
 });
 root.addEventListener('change', e => {
   if (e.target.name === 'gauge') tell({ type: 'gauge', gauge: e.target.value });

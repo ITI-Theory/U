@@ -166,6 +166,18 @@ ok((await page.evaluate(() => window.ship.cockpit.level)) === 'cellular-synaptic
 await page.click('.cp3-taskbar [data-run="stop"]');
 await page.waitForFunction(() => window.ship.cockpit.level === 'cosmic-web', null, { timeout: 15000 }).catch(() => {});
 ok((await page.evaluate(() => window.ship.cockpit.level)) === 'cosmic-web' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.plan.next?.floor)) === 'planetary', '■: back at the cosmic web, the route as it was');
+// THE MAGICAL TRIP (?route=magic), 80 times faster: the explorer's chambers outside the glass in turn, doorways between
+// them, a televator up into the blood, the voyage to the lungs at the end; then the GRAND TOUR loaded back from the taskbar
+await page.goto(`${base}/ship.html?view=cockpit&route=magic&tourspeed=80`, { timeout: 120000 });
+await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null, { timeout: 90000 }).catch(() => {});
+await page.click('.cp3-taskbar [data-run="start"]');
+await page.waitForFunction(() => window.ship.cockpit.cockpit3d.tour.phase === 'arrived', null, { timeout: 300000 }).catch(() => {});
+const mt = await page.evaluate(() => window.ship.cockpit.cockpit3d.tour);
+ok(mt.chambers.join(' ') === 'brain-hall brain-cave cave thought-atrium vessel body-atrium voyage:heart>lung-l', `THE MAGICAL TRIP: the chambers in turn (${mt.chambers.join(' ')})`);
+ok(mt.phase === 'arrived' && (await page.evaluate(() => window.ship.cockpit.level)) === 'human-vertebrate' && mt.log.filter(x => x === 'door').length === 5 && mt.log.filter(x => x === 'jump').length === 1,
+  `to the lungs: five doorways, one televator up into the blood (${mt.log.join(' ')})`);
+await page.click('.cp3-taskbar [data-bar="routes"]');
+ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.route)) === 'grand' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.chamber)) === null, 'the taskbar\'s route: back to THE GRAND TOUR, the chamber gone');
 // THE VIEW and THE HUD (the taskbar): COCKPIT by default, the HUD on; FOLLOW shows the vessel, FRONT drops the cockpit; both kept
 const cv = () => page.evaluate(() => ({ ...window.ship.cockpit.cockpit3d, hudShown: document.querySelector('.cp3-hud').checkVisibility() }));
 let v3 = await cv();

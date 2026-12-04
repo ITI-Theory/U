@@ -17,6 +17,8 @@ const $ = id => document.getElementById(id);
 const P = k => new THREE.Vector3(...PLACES[k].p);
 const seeded = seed => { let s = seed >>> 0; return () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296; };
 const params = new URLSearchParams(location.search);
+// in the cockpit (?embed=1: the MAGICAL TRIP's last chamber): the picture only, the cockpit's HUD over it
+if (params.get('embed') === '1') document.body.classList.add('vy-embed');
 const PALETTE = {
   normal: { bg: '#07020a', wall: [150, 30, 45], membrane: [255, 120, 140], nucleus: [110, 30, 90], cell: '#d0283a', glow: '#ff6b7a', vein: '#4d7cff' },
   fluor: { bg: '#000000', wall: [10, 40, 30], membrane: [60, 255, 160], nucleus: [40, 90, 255], cell: '#ff3df5', glow: '#5effb0', vein: '#3fd0ff' },

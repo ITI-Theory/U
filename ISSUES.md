@@ -11727,6 +11727,19 @@ though?"); START: THE COCKPIT an option, THE WORLDS still the default.
       the next cruise; ARRIVED in the cell. The HUD: the phase and its clock, the ETE, a bracket on the televator. ❚❚
       holds, ■ back to the start. A stored BIOLOGY route is replaced by the tour; the EFB's LOAD: THE GRAND TOUR.
       check:ship (the tour flown to its end at ?tourspeed=40, four jumps, ■ back) PASS, 65 cases.
+- [x] (4 Dec, Copilot) THE MAGICAL TRIP (the author, 01:20: "one more route at the level of the human inner, from
+      inside the brain to inside the lungs, a nice change of medium ... those cool neon chambers, make it a magical trip,
+      include all the really cool stuff"). route-default.js `MAGIC_ROUTE`: the brain's great hall; the cathedral of the
+      ventricles (the cerebrospinal fluid, the choroid curtains); the neon cave inside the fractal; the mind's hall; up a
+      floor INTO THE BLOOD (an artery, red cells racing); the heart's hall; the voyage itself from the heart down the
+      pulmonary trunk into the left lung, in its neon palette, shrinking into the alveoli where blood meets air. The
+      fluid, the blood, the air. In the cockpit (cockpit3d.js): a waypoint's `chamber` is drawn outside the canopy (the
+      explorer's own stages on a canvas behind the cockpit's, its additive glow kept from making it opaque; the voyage
+      in a frame, voyage.html?embed=1, the picture only); between places on one floor a DOORWAY (the gate in pink, no
+      shaft; the chamber fades out and the next in), a televator where the floor changes. The taskbar's ROUTE button
+      (GRAND TOUR / MAGICAL TRIP), the EFB's LOAD: THE MAGICAL TRIP, ?route=magic. check:ship (the chambers in turn,
+      five doorways and one televator, at ?tourspeed=80) PASS, 68.
+- [ ] UAT (the author): THE MAGICAL TRIP at its own speed (about four and a half minutes; the voyage's leg the longest).
 - [ ] UAT (the author): THE GRAND TOUR at its own speed (about four minutes); the speed of each section; the order and
       the places. Open: the voyage's own places (the heart, the brain's capillaries) as waypoints flown inside, its ILS
       and the cockpit's one approach; FOAM and CLOUD would add the bone, the voids, a nebula to the tour.
@@ -11794,3 +11807,19 @@ filament network first.
       chambers, the valves' cords), the aortic arch, the real ventricles; and the bloodstream's 3D lining (11 Oct:
       "oval things in the walls, mesh curtains, hair").
 - [ ] OPEN (the author): a figure for scale (a crew member, as the film's) or the ship alone?
+
+## ISS-160: The USM's architecture as a model: the places of each floor typed, the app an interpreter of it — OPEN
+
+The author, 4 Dec 01:40: "I did a paper on Sherlock; I think we should do one for the USM ... finalising what the
+architecture should be ... by designing this properly (in Lean, where we can) we will iron out the correct structure
+... and separate out what is builders/generators vs the app ... the 20+ pages for each level, described in a formal
+(type-theoretic) fashion ... for us only, or the rest too?" Copilot's opinion (same night): yes, now; for us first as
+the architecture's specification, the paper written alongside it; published later, once the app's lists are
+generated from it. The draft: docs/drafts/ISS-160-usm-architecture.md (the six hand-kept lists it replaces; floors,
+places of a floor as a dependent type, ways, routes, generators, options; builders vs generators vs stages vs the app;
+the rule "the app never hard-codes a list Lean writes"; four phases; the paper's outline).
+
+- [x] (4 Dec, Copilot) The draft, for review.
+- [ ] REVIEW (the author): the draft; its three questions (the target per floor; which kinds count as a page; phase 1
+      now or after the review).
+- [ ] PHASE 1 (Copilot, after the review): Usm/Place.lean, the per-floor table proved, the gaps printed.
