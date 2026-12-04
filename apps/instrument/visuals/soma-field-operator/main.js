@@ -377,6 +377,9 @@ const CAMERA_FOV = 34;
 // horizontal coverage of a 16:10 view, so wide subjects stay in frame.
 const CAMERA_REFERENCE_ASPECT = 16 / 10;
 const camera = new THREE.PerspectiveCamera(CAMERA_FOV, 1, 0.1, 100);
+// declared here, not by resize(): a stored 3D setting is applied (explorer.setStereo) before resize() is reached, and
+// read nativeFov in its temporal dead zone: the whole app black on load (4 Dec, after the cockpit's 3D wrote the setting)
+let nativeFov = CAMERA_FOV;
 camera.position.set(0, 0.35, 9.2);
 const stereoCamera = new THREE.StereoCamera();
 stereoCamera.eyeSep = 0.064;
@@ -3756,7 +3759,6 @@ function updateWorldLabelVisibility(viewCamera, viewport = { left: 0, top: 0, wi
 }
 
 // The camera's field of view at the scale shown; the eye narrows it while a zoom is under way.
-let nativeFov = CAMERA_FOV;
 function resize() {
   renderer.setSize(innerWidth, innerHeight, false);
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));

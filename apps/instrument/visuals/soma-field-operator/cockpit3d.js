@@ -160,6 +160,12 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#010207');
+  // a world whose shader will not compile on this GPU: said in the console, and the stars instead of a black screen
+  let worldFailed = false;
+  renderer.debug.onShaderError = (gl, program, vs, fs) => {
+    console.error('cockpit: a shader failed on this GPU; outside, the stars instead', gl.getShaderInfoLog(fs) || gl.getShaderInfoLog(vs) || gl.getProgramInfoLog(program));
+    worldFailed = true;
+  };
   const camera = new THREE.PerspectiveCamera(72, 1, 0.02, 3000);
   const SEAT = new THREE.Vector3(0, 1.34, 0.6);   // high and level: the outside fills the canopy, the desk a strip below (the author, 3 Dec)
   // STANDING (the author, 4 Dec: "rather than a sit-down cockpit, why not standing, so you can see out the front ...
@@ -217,6 +223,10 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
       // and materials: its pulses and firing run with the original's); not for a world already all round (the cell:
       // doubled, its glow washed the canopy white)
       if (WORLDS[preset].behind !== false) { const behind = ownWorld.group.clone(); behind.rotation.y = Math.PI; ownWorld.group.add(behind); }
+      // nothing bright within reach of the ship (through the glass floor a cluster right under it was a white-out, 4 Dec)
+      ownWorld.group.updateMatrixWorld(true);
+      const ship = new THREE.Vector3(0, SEAT.y, SEAT.z), wp = new THREE.Vector3();
+      ownWorld.group.traverse(o => { if (o.isSprite && o.getWorldPosition(wp).distanceTo(ship) < 30 + o.scale.x) o.visible = false; });
       scene.add(ownWorld.group); scene.fog = ownWorld.fog; scene.background = ownWorld.background;
     } else { scene.fog = null; scene.background = new THREE.Color('#010207'); }
     sky.visible = outside.visible = !preset;
@@ -1400,6 +1410,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     renderChamber(t);
     if (chamberId && (now | 0) % 1000 < 20) keepAlpha();                // what was built since (the journey's domes, a gate)
     syncOutside(now);
+    if (worldFailed && ownWorld) { worldFailed = false; scene.remove(ownWorld.group); ownWorld.dispose(); ownWorld = null; scene.fog = null; scene.background = new THREE.Color('#010207'); sky.visible = outside.visible = true; }
     shield.material.uniforms.uTime.value = t;
     shield.position.set(0, (view === 'front' ? NOSE.y : SEAT.y) - 0.54, view === 'front' ? NOSE.z + 0.6 : SEAT.z);
     ownWorld?.update(t, phi);
