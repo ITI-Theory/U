@@ -79,6 +79,18 @@ def main() -> int:
         for q in sorted(set(PAGE.findall(body))):
             if not q.startswith(("book-", "paper-")):
                 named.append((head.split(":")[0], q))
+    # THE FIT (ISS-157): each section's scenes (its stops, their rooms as stop/room, its pages) and each area's scenes
+    # as the Any map counted them (public/model/anymap.json, written by AnyMap.lean): Lean checks one against the other
+    sections = []
+    for sec in the_map["MAP"]:
+        sc = []
+        for st in sec.get("stops", []):
+            sc.append(st["stop"]); sc += [f"{st['stop']}/{r[0]}" for r in st.get("rooms", [])]
+        sc += [h for h, *_ in sec.get("pages", [])]
+        sections.append((sec["id"], sc))
+    anymap = json.loads((APP / "public" / "model" / "anymap.json").read_text(encoding="utf-8"))
+    area_scenes = [(a["id"], a["scenes"] if isinstance(a["scenes"], list) else []) for a in anymap["areas"]]
+    scene_ids = [x["id"] for x in anymap["scenes"]]
     s = lambda x: '"' + x.replace("\\", "\\\\").replace('"', '\\"') + '"'
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(f"""/-
@@ -94,6 +106,17 @@ def nodes : List String := [{", ".join(s(n) for n in nodes)}]
 /-- The ways the app draws between them. -/
 def edges : List (String × String) := [
   {(", " + chr(10) + "  ").join(f"({s(a)}, {s(b)})" for a, b in sorted(edges))}]
+
+/-- The map's sections and their scenes: its stops, their rooms (stop/room), its pages (pages.js). -/
+def sections : List (String × List String) := [
+  {(", " + chr(10) + "  ").join(f"({s(i)}, [{', '.join(s(x) for x in sc)}])" for i, sc in sections)}]
+
+/-- Each area of the Any map and the scenes it holds (anymap.json, AnyMap.lean's own count). -/
+def areaScenes : List (String × List String) := [
+  {(", " + chr(10) + "  ").join(f"({s(i)}, [{', '.join(s(x) for x in sc)}])" for i, sc in area_scenes)}]
+
+/-- Every scene the Any map knows (floors, places, pages). -/
+def scenes : List String := [{", ".join(s(x) for x in scene_ids)}]
 
 /-- The pages the closed issues name: the issue, the page. -/
 def named : List (String × String) := [{", ".join(f"({s(i)}, {s(q)})" for i, q in named)}]

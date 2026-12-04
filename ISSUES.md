@@ -11605,9 +11605,16 @@ back from a page (the strip's ◂, five pages' own BACK) opened a bare index.htm
       its own server now and then under load.
 - [ ] UAT (the author): ROOMS ▾ and PLACES ▾ from a place, the library and the chart as windows, ⇗ on a lift (the LIFT
       window), ▢ on a panel, ◂ from a page opened on its own.
-- [ ] A Lean check of the fit, not only the report: each section's scenes against its expected areas (BODY under
-      life or neuroscience, WORLDS under physics or geology), the section of a scene read from pages.js by
-      sherlock/sitemap.py; a scene that strays is a finding.
+- [x] (5 Dec, Copilot) A Lean check of the fit (SiteMapQueries.lean, `make -C sherlock sitemap`): sitemap.py writes the
+      map's sections and their scenes (stops, rooms, pages) and each Any-map area's scenes (anymap.json, AnyMap.lean's
+      own count); Lean holds each section to its areas (BODY: life, neuroscience; MIND: the mind's books, life; WORLDS:
+      physics, geology, the gateway; THE MACHINE and TOOLS: none). Findings, pinned (`strays_pinned`,
+      `uncounted_pinned`): STRAYS 7: BODY's aura, changing room and cymatics (cymatics is music-visualisation's); MIND's
+      landscape and mini golf; WORLDS' own hub and FLY. UNCOUNTED 13: the eight generator pages (newer than the Any
+      map's scenes), the mind chamber's hall and course, THE THOUGHTS, THE GRAPH and THE BOARD.
+- [ ] DECIDE (the author): the strays: move them (THE GRAPH and THE BOARD to TOOLS? the changing room to THE MACHINE?)
+      or widen an area (the body's field, aura, under life); the generator pages into the Any map's scenes (Copilot,
+      once decided).
 - [ ] DISCUSSION (the author, 3 Dec): "the controls tab says Soma Atlas, that's what the app started out as ... if what
       we have is, say, 4 apps ... in Ableton Live they have 3 or more major views, piano roll, etc., and you always get
       the option to open in new window; and we have the costume shop, game mode ... any good?" and "the buttons BODY,
