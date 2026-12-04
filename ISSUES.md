@@ -11853,6 +11853,9 @@ places of a floor as a dependent type, ways, routes, generators, options; builde
 the rule "the app never hard-codes a list Lean writes"; four phases; the paper's outline).
 
 - [x] (4 Dec, Copilot) The draft, for review.
+- [x] (4 Dec, Copilot) Its appendix: the inventory today, measured from the app's lists, floor by floor. The human 45
+      places, the brain 19; nine floors only their level view; the rest 2 to 6. The "20 per floor" target is far off
+      everywhere but the human floor: the review's first question (the target per floor) matters.
 - [ ] REVIEW (the author): the draft; its three questions (the target per floor; which kinds count as a page; phase 1
       now or after the review).
 - [ ] PHASE 1 (Copilot, after the review): Usm/Place.lean, the per-floor table proved, the gaps printed.
