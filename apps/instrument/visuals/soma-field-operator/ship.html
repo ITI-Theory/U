@@ -113,6 +113,9 @@ body.cockpit-3d #sh-canopy, body.cockpit-3d #sh-struts, body.cockpit-3d #sh-cons
 .cp3-hud .cp3-dia { fill: #ff5ad1; stroke: #ffd0f2; }
 .cp3-hud .cp3-teleb { fill: none; stroke: #5ee7ff; stroke-width: 2; filter: drop-shadow(0 0 4px #5ee7ff); }
 .cp3-on.cp3-nohud .cp3-hud, .cp3-on.cp3-stereo .cp3-hud { display: none; }
+/* in 3D the flat taskbar would be split between the eyes: hidden until the mouse comes to it (S turns 3D off) */
+.cp3-on.cp3-stereo .cp3-taskbar { opacity: 0; transition: opacity .3s; }
+.cp3-on.cp3-stereo .cp3-taskbar:hover { opacity: 1; }
 .cp3-keys { cursor: help; color: #ff9a2e; margin-left: 6px; }
 </style>
 </head>
