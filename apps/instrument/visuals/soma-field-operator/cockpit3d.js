@@ -814,6 +814,9 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   function holoFor(wp, r, color) {
     if (wp.world) { const w = bodies.find(b => b.id === wp.world); if (w) { const b = new THREE.Mesh(new THREE.SphereGeometry(r * 0.5, 32, 24), worldMaterial(w, { holo: true })); b.position.y = r * 0.5; return b; } }
     const id = wp.floor >= 0 ? floors[wp.floor].id : null;
+    // a floor with a world of its own: its generator's rule in small (the zoomable idea on the table, ISS-159)
+    const gen = id && worldForFloor(id);
+    if (gen && WORLDS[gen].holo) return fitLines(WORLDS[gen].holo(), r, color, 0.8);
     return fitLines(formLines(id ? formFor(id) : 'ship'), r, color, 0.7);
   }
   function buildJourney() {
@@ -1413,7 +1416,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   return {
     start() { if (running) return; running = true; container.classList.add('cp3-on'); setView(view, false); setHud(hudOn); setJump(jumpStyle); setStereo(stereo, false); setPose(pose); resize(); seedDefault(); refresh(); raf = requestAnimationFrame(frame); },
     setView, setHud, setJump, setField, setStereo, setPose,
-    get pose() { return pose; }, get look() { return bioLook(); }, get chamber() { return chamberId; }, get route() { return activeRoute.key; },
+    get pose() { return pose; }, get look() { return bioLook(); }, get nowHolo() { const g = holos.children.find(x => x.userData?.act === 'now')?.getObjectByName('holo'); return g ? g.children.length : 0; }, get chamber() { return chamberId; }, get route() { return activeRoute.key; },
     get tour() { return tour ? { phase: tour.phase, t: +tour.t.toFixed(2), dur: tour.dur, label: tour.label, log: [...tourLog], tele: tele.visible, chambers: [...chambersSeen] } : { phase: 'none', log: [...tourLog] }; },
     get stereo() { return stereo; }, get micro() { return micro; }, setMicro,
     get jump() { return { style: jumpStyle, busy: !!jump, shield: +shieldLevel.toFixed(2), peak: +shieldPeak.toFixed(2), byHand: fieldByHand }; },

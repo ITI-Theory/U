@@ -6,7 +6,33 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (3 Dec 2026, night: the Any map in Lean, ASK SHERLOCK, the simulator; 2 Dec: the look, the map, the sweep)
+## Now (4 Dec 2026, overnight: the cockpit flies; the biological world's generators; the USM's architecture drafted)
+
+- **3 Dec evening to 4 Dec: the 3D cockpit (ISS-158), ship.html?view=cockpit.** Round (a 360° canopy and ring desk,
+  drag to look), standing by default; the HUD on the glass (THE FLOORS, Φ, Garmin's compass, rates, WPT), on/off; VIEW
+  COCKPIT / FOLLOW / FRONT; the JUMP between floors (ZOOM, or SHIELD: a hex force field closes, the scene changes, it
+  opens); the micro zoom (the wheel); 3D side by side for the projector (the app's stereo setting); the EFB (efb.html).
+  ▶ flies a route with movement: a cruise at each floor, a 20 s ILS approach to a televator at the end of its landing
+  strip, the jump through its gate. Two EXPEDITIONS (route-default.js): 01 THE GRAND TOUR, the cosmic web down nine
+  floors to the cytoplasm, every generated world on the way; 02 THE MAGICAL TRIP, inside the brain to inside the lungs
+  through the explorer's neon chambers (doorways and a gold light tunnel between them, a televator into the blood, the
+  voyage to the alveoli). Departure through an airlock (after Human Universe, Madrid 2026).
+- **The biological world (ISS-159): generators, not scenes.** Four rules, each at two ends of the zoom, the table in
+  Lean (sherlock/Generators.lean, `make -C sherlock generators`): FILAMENTS (the cell ↔ the cosmic web), BRANCHING (the
+  neurons ↔ a delta; by the brain's measured criticality, Ansell and Kovács 2024, and Rall's law; avalanches at
+  σ = 2Φ), FOAM (trabecular bone ↔ the cosmic voids, raymarched), CLOUD (the cytoplasm ↔ a nebula). Each measures
+  itself (d_f, porosity, fill). worlds.js the registry; filaments.html shows all eight; outside the canopy at their
+  floors; the NOW dome holds the floor's rule in small. THE LOOK, NEON or WARM (bio-look.js; SETTINGS › LOOK, the EFB,
+  the page). The paper cited in paper/bibliography.bib and THEORY-STATUS.md's "Outside Evidence".
+- **ISS-160, the USM's architecture as a model: a draft for the author** (docs/drafts/ISS-160-usm-architecture.md).
+  The six hand-kept lists of what the app is, typed in Lean (floors, the places of a floor, ways, routes), the app an
+  interpreter of usm.json. Waiting for his review; its three questions in the issue.
+- **Checks.** check:ship 75 cases (the views, the jump, the shield, 3D, the micro zoom, both expeditions flown to their
+  ends, the look); sitemap 60 proved. Known: on a busy machine every check's first load of index.html can pass 30 s
+  (vite transforming main.js cold); check:settings, check:voyage and check:console time out so, with or without the
+  night's changes (tested). Worth one shared warm-up for all the checks.
+
+## Before (3 Dec 2026, night: the Any map in Lean, ASK SHERLOCK, the simulator; 2 Dec: the look, the map, the sweep)
 
 - **1–2 Dec, the author's UAT through the night (ISS-149, ISS-150).** THE MAP (pages.js), the window manager (TILE/MAX, THE
   BAR, MOTHER attached, the pager's five desks with USC's own), the voyage (YOU, the walls, THROUGH, TUNNEL). The look
@@ -212,6 +238,9 @@ audio. Details in ISS-118 and ISS-120 and `registry/studio/standard.yaml`.
 
 ## Next
 
+0. AUTHOR (4 Dec): ISS-160's draft and its three questions (the target per floor; what counts as a page; phase 1
+   now); the UAT of the cockpit (ISS-158: the round cockpit, the views, the jump, 3D on the projector, standing) and
+   of both expeditions at their own speed; the eight worlds in NEON and WARM (ISS-159).
 0. AUTHOR (3 Dec sprint): the decisions in ISSUES.md: the River Film's drift and its strict Fear > 0.70 (ISS-156),
    the thinkers' gaps (ThinkersQueries), WORLDS at 11D, ISS-151's spec, the NEON look; the UAT of the library's links,
    FILM and LASERS, cymatics' LISTEN and BEAT: MIDI (with Live or a DJ deck sending clock). Open next for Copilot: the

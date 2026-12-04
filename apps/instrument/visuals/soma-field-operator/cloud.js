@@ -130,3 +130,13 @@ export function createCloudWorld(preset = 'cytoplasm', { seed = 31 } = {}) {
     dispose() { group.traverse(o => { o.geometry?.dispose?.(); }); mat.dispose(); },
   };
 }
+
+/** The rule in small, for a dome's hologram: points on the cloud's edge (short strokes, unit size). */
+export function holo(preset = 'cytoplasm', seed = 7) {
+  const P = PRESETS[preset] ?? PRESETS.cytoplasm, r = rng(seed), out = [], s = P.noise * 4, D = { scale: P.noise, threshold: P.threshold };
+  for (let i = 0; i < 9000 && out.length < 700; i++) {
+    const x = (r() - 0.5) * s, y = (r() - 0.5) * s, z = (r() - 0.5) * s, d = density(x, y, z, D);
+    if (d > 0 && d < 0.02) out.push([[x / s, y / s, z / s], [x / s + 0.02, y / s + 0.01, z / s]]);
+  }
+  return out;
+}

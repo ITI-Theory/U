@@ -202,3 +202,11 @@ export function createBranchWorld(preset = 'neurons', { seed = 11, numbers = NUM
     dispose() { group.traverse(o => { o.geometry?.dispose?.(); }); },
   };
 }
+
+/** The rule in small, for a dome's hologram: one tree (a neuron's dendrites, a delta's channels), polylines. */
+export function holo(preset = 'neurons', seed = 4) {
+  const r = rng(seed), segs = [];
+  if (preset === 'delta') segs.push(...growTree(r, new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, -1, 0), { maxDepth: 7, smin: 0.05, smax: 0.4, spread: 0.42, plane: true, bend: 0 }));
+  else for (let k = 0; k < 6; k++) segs.push(...growTree(r, new THREE.Vector3(), new THREE.Vector3(gauss(r), gauss(r) + 0.6, gauss(r)), { maxDepth: 5, smin: 0.04, smax: 0.3 }));
+  return segs.map(s => [s.a.toArray(), s.b.toArray()]);
+}

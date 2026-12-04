@@ -187,3 +187,13 @@ export function createFoamWorld(preset = 'bone', { seed = 23 } = {}) {
     dispose() { group.traverse(o => { o.geometry?.dispose?.(); }); mat.dispose(); },
   };
 }
+
+/** The rule in small, for a dome's hologram: points on the foam's walls (short strokes, unit size). */
+export function holo(preset = 'bone', seed = 6) {
+  const P = PRESETS[preset] ?? PRESETS.bone, r = rng(seed), out = [], s = P.cell * 2.4;
+  for (let i = 0; i < 9000 && out.length < 700; i++) {
+    const x = (r() - 0.5) * s, y = (r() - 0.5) * s, z = (r() - 0.5) * s;
+    if (Math.abs(foamSdf(x, y, z, P)) < P.cell * 0.05) out.push([[x / s, y / s, z / s], [x / s + 0.02, y / s + 0.01, z / s]]);
+  }
+  return out;
+}

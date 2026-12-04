@@ -154,19 +154,19 @@ await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null,
 await page.evaluate(() => localStorage.removeItem('soma-route'));
 await page.goto(`${base}/ship.html?view=cockpit&tourspeed=40`, { timeout: 120000 });
 await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null, { timeout: 90000 }).catch(() => {});
-ok((await page.evaluate(() => window.ship.cockpit.level)) === 'cosmic-web' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.plan.next?.floor)) === 'planetary',
-  'THE GRAND TOUR by default: at the cosmic web, T-2 at the planetary floor NEXT');
+ok((await page.evaluate(() => window.ship.cockpit.level)) === 'cosmic-web' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.plan.next?.floor)) === 'cosmic-filaments',
+  'THE GRAND TOUR by default: at the cosmic web, the voids NEXT');
 await page.click('.cp3-taskbar [data-run="start"]');
 await page.waitForFunction(() => window.ship.cockpit.cockpit3d.tour.phase === 'approach' && window.ship.cockpit.cockpit3d.tour.tele, null, { timeout: 30000 }).catch(() => {});
 await page.waitForTimeout(150);
 ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.tour.log)).includes('approach'), '▶: a cruise, then the approach to a televator');
-await page.waitForFunction(() => window.ship.cockpit.cockpit3d.tour.phase === 'arrived', null, { timeout: 150000 }).catch(() => {});
+await page.waitForFunction(() => window.ship.cockpit.cockpit3d.tour.phase === 'arrived', null, { timeout: 420000 }).catch(() => {});
 const tl = await page.evaluate(() => window.ship.cockpit.cockpit3d.tour.log);
-ok((await page.evaluate(() => window.ship.cockpit.level)) === 'cellular-synaptic' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.outside)) === 'cell' && tl.filter(x => x === 'jump').length === 4,
-  `the tour flown to its end, the cell outside (${tl.join(' ')})`);
+ok((await page.evaluate(() => window.ship.cockpit.level)) === 'molecular' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.outside)) === 'cytoplasm' && tl.filter(x => x === 'jump').length === 8,
+  `the tour flown down nine floors to its end, the cytoplasm outside (${tl.join(' ')})`);
 await page.click('.cp3-taskbar [data-run="stop"]');
 await page.waitForFunction(() => window.ship.cockpit.level === 'cosmic-web', null, { timeout: 15000 }).catch(() => {});
-ok((await page.evaluate(() => window.ship.cockpit.level)) === 'cosmic-web' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.plan.next?.floor)) === 'planetary', '■: back at the cosmic web, the route as it was');
+ok((await page.evaluate(() => window.ship.cockpit.level)) === 'cosmic-web' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.plan.next?.floor)) === 'cosmic-filaments', '■: back at the cosmic web, the route as it was');
 // THE MAGICAL TRIP (?route=magic), 80 times faster: the explorer's chambers outside the glass in turn, doorways between
 // them, a televator up into the blood, the voyage to the lungs at the end; then the GRAND TOUR loaded back from the taskbar
 await page.goto(`${base}/ship.html?view=cockpit&route=magic&tourspeed=80`, { timeout: 120000 });
@@ -190,6 +190,7 @@ await page.evaluate(() => { localStorage.setItem('soma-bio-look', 'neon'); dispa
 await page.goto(`${base}/ship.html?view=cockpit&level=human-vertebrate`, { timeout: 120000 });
 await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null, { timeout: 90000 }).catch(() => {});
 ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.outside)) === 'bone', 'at the human floor, outside the canopy the bone (foam.js)');
+ok((await page.evaluate(() => window.ship.cockpit.nowHolo ?? window.ship.cockpit.cockpit3d.nowHolo)) > 100, 'the NOW dome: the foam\'s rule in small');
 await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown');
 await page.waitForFunction(() => window.ship.cockpit.cockpit3d.outside === 'cytoplasm', null, { timeout: 20000 }).catch(() => {});
 ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.outside)) === 'cytoplasm', 'three floors down, at the molecules: the cytoplasm (cloud.js)');

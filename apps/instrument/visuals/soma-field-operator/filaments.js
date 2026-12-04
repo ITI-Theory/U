@@ -239,3 +239,9 @@ export function createFilamentWorld(preset = 'cell', { seed = 7 } = {}) {
     dispose() { group.traverse(o => { o.geometry?.dispose?.(); }); },
   };
 }
+
+/** The rule in small, for a dome's hologram: nodes in a ball, each joined to its nearest (polylines, unit size). */
+export function holo(preset = 'cell', seed = 3) {
+  const r = rng(seed), nodes = Array.from({ length: preset === 'web' ? 60 : 90 }, () => new THREE.Vector3(gauss(r), gauss(r) * 0.8, gauss(r)).multiplyScalar(0.5));
+  return network(nodes, 3, 0.6).map(([a, b]) => [nodes[a].toArray(), nodes[b].toArray()]);
+}

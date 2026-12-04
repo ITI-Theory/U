@@ -11824,8 +11824,11 @@ filament network first.
 - [ ] THE OTHER GENERATORS, the same idea: FLOW IN TUBES (the arteries at floor 8 ↔ the mantle's plumes at 11); THE
       GLOWING CLOUD (the cell's interior ↔ the nebulae at 14, the deep sky's D-10 to D-12); THE FRACTAL CAVE (the mind's
       caves ↔ cut with a plane, a heightmap: mountains for the made-up worlds' terrain, beside the real Glarus).
-- [ ] THE NOW DOME: its hologram the floor's own generator in small (the network in the dome at the cell and at the
-      cosmic web: the zoomable idea on the table), not the vessel's form.
+- [x] (4 Dec, Copilot) THE NOW DOME: at a floor with a world of its own, its hologram is the generator's rule in small
+      (each generator's `holo()`: the network, a tree, points on the foam's walls, on the cloud's edge), else the
+      floor's body as before. THE GRAND TOUR extended down nine floors through all eight worlds (the cosmic web, the
+      voids, the nebula, Terra, the delta, the bone, the neurons, the cell, the cytoplasm; about seven minutes).
+      check:ship PASS, 75.
 - [ ] THE BODY'S INTERIORS, real (BodyParts3D, CC BY, a finer cut than the app's 99% reduction): inside the heart (the
       chambers, the valves' cords), the aortic arch, the real ventricles; and the bloodstream's 3D lining (11 Oct:
       "oval things in the walls, mesh curtains, hair").

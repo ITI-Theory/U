@@ -89,6 +89,7 @@ COCKPIT/FOLLOW/FRONT, `-hud`, `-jump` ZOOM/SHIELD, `-look`, `-pose`); 3D is the 
 (`soma-stereo` off/half/full, or `?stereo=`; stereo-depth.js `renderStereo` for any view that is not the explorer's;
 the engine room's DEPTH multiplies every view's separation). Outside the canopy at a floor is that floor's generator
 (worlds.js, the registry: a new generator is one line there and one preset on a floor in sherlock/Generators.lean;
+a generator exports PRESETS, create...World(preset) and holo(preset), the NOW dome's lines; bio-look.js tones it NEON or WARM;
 `make -C sherlock generators` checks the table and writes public/model/generators.json); elsewhere the stars and the
 target world. ▶ flies the route as a tour (cruise, an ILS approach to a televator, the jump): a waypoint may carry
 `cruise` (s), `speed`, `approach` and `chamber` (an explorer stage's name, drawn outside the canopy, or
