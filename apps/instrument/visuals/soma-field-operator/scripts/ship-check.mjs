@@ -197,6 +197,17 @@ ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.outside)) === 'cytop
 // back to a light floor (the stars) for the rest: on SwiftShader a raymarched world takes seconds a frame
 await page.goto(`${base}/ship.html?view=cockpit&level=stellar`);
 await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null, { timeout: 90000 }).catch(() => {});
+// THE SLICE (foam.js createSliceWorld): the bone's foam cut through, a range of mountains, on the generators' page
+{
+  const sp = await browser.newPage({ viewport: { width: 1000, height: 640 } });
+  await sp.goto(`${base}/filaments.html?preset=bone&slice=1`);
+  await sp.waitForFunction(() => window.filaments?.preset, null, { timeout: 60000 }).catch(() => {});
+  ok((await sp.evaluate(() => window.filaments?.slice)) === true && !(await sp.locator('#fl-slice').isHidden()), 'THE SLICE: the bone cut through, mountains (the SLICE switch shown for the foam)');
+  await sp.goto(`${base}/filaments.html?preset=cell`);
+  await sp.waitForFunction(() => window.filaments?.preset === 'cell', null, { timeout: 60000 }).catch(() => {});
+  ok(await sp.locator('#fl-slice').isHidden(), 'no SLICE for a world that is not a foam');
+  await sp.close();
+}
 // THE VIEW and THE HUD (the taskbar): COCKPIT by default, the HUD on; FOLLOW shows the vessel, FRONT drops the cockpit; both kept
 const cv = () => page.evaluate(() => ({ ...window.ship.cockpit.cockpit3d, hudShown: document.querySelector('.cp3-hud').checkVisibility() }));
 let v3 = await cv();

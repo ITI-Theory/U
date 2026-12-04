@@ -197,3 +197,52 @@ export function holo(preset = 'bone', seed = 6) {
   }
   return out;
 }
+
+/**
+ * THE SLICE (the author, 3 Dec: "if we can generate awesome 3D cavern-like structures, we can presumably cut them in
+ * half and have mountain templates"): the foam cut by a plane, its walls the ridges, its cells the valleys. A terrain
+ * mesh from `foamHeight`, coloured by height (valley, slope, ridge, snow), with a little noise for the rock; seen from
+ * above at an angle, for made-up worlds' mountains.
+ */
+export function createSliceWorld(preset = 'bone', { size = 620, seg = 240, height = 80 } = {}) {
+  const P = PRESETS[preset] ?? PRESETS.bone, cell = P.cell * 2.2, wall = P.wall * 4;
+  const geo = new THREE.PlaneGeometry(size, size, seg, seg);
+  geo.rotateX(-Math.PI / 2);
+  const pos = geo.getAttribute('position'), hs = new Float32Array(pos.count);
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), z = pos.getZ(i);
+    const h = 0.88 * foamHeight(x, z, { cell, wall }) ** 2.2 + 0.12 * foamHeight(x * 2.3 + 91, z * 2.3 + 37, { cell, wall });
+    hs[i] = h; pos.setY(i, h * height - 40);
+  }
+  geo.setAttribute('aH', new THREE.Float32BufferAttribute(hs, 1));
+  geo.computeVertexNormals();
+  const mat = new THREE.ShaderMaterial({
+    fog: true, uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { uTime: { value: 0 } }]),
+    vertexShader: `attribute float aH; varying float vH; varying vec3 vN;
+      #include <fog_pars_vertex>
+      void main() { vH = aH; vN = normalize(normalMatrix * normal); vec4 mvPosition = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mvPosition;
+        #include <fog_vertex>
+      }`,
+    fragmentShader: `varying float vH; varying vec3 vN;
+      #include <fog_pars_fragment>
+      void main() {
+        vec3 c = mix(vec3(0.06, 0.16, 0.1), vec3(0.32, 0.3, 0.26), smoothstep(0.08, 0.35, vH));
+        c = mix(c, vec3(0.5, 0.46, 0.42), smoothstep(0.45, 0.75, vH));
+        c = mix(c, vec3(0.95, 0.97, 1.0), smoothstep(0.7, 0.82, vH));
+        float lit = 0.35 + 0.75 * max(0.0, dot(normalize(vN), normalize(vec3(-0.5, 0.8, 0.3))));
+        gl_FragColor = vec4(c * lit, 1.0);
+        #include <fog_fragment>
+      }`,
+  });
+  const group = new THREE.Group();
+  group.add(new THREE.Mesh(geo, mat));
+  return {
+    preset: `${preset}-slice`, name: `${P.name}, CUT: A RANGE OF MOUNTAINS`, legend: [['#f2f6ff', 'RIDGES (THE WALLS)'], ['#6b665c', 'SLOPES'], ['#1f3a33', 'VALLEYS (THE CELLS)']],
+    scale: 'any', floor: P.floor, measured: 0,
+    caption: `The foam cut through by a plane: its walls become the ridges, its cells the valleys, a range of mountains from the same rule as ${preset === 'voids' ? 'the cosmic voids' : 'the bone'} (foamHeight). A template for a made-up world's mountains. Schematic.`,
+    fog: new THREE.FogExp2('#0a0f16', 0.0022), background: new THREE.Color('#0a0f16'), group, slice: true,
+    update() {},
+    dispose() { geo.dispose(); mat.dispose(); },
+  };
+}
+

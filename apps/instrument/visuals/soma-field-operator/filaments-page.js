@@ -3,6 +3,7 @@
 // the wheel moves on and back), the preset switched in place
 import * as THREE from 'three';
 import { GENERATORS, WORLDS, createWorld, loadNumbers } from './worlds.js';
+import { createSliceWorld } from './foam.js';
 import { stereoMode, setStereoMode, renderStereo, STEREO_VIEW_MODES } from './stereo-depth.js';
 import { toneWorld, lookOf, bioLook, setBioLook, onBioLook } from './bio-look.js';
 
@@ -13,20 +14,22 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(62, 1, 0.1, 2000);
-let world = null, phi = Math.min(1, Math.max(0, Number(params.get('phi') ?? 0.5) || 0.5)), drift = true, z = 0;
+let slice = params.get('slice') === '1', world = null, phi = Math.min(1, Math.max(0, Number(params.get('phi') ?? 0.5) || 0.5)), drift = true, z = 0;
 const look = { x: 0, y: 0, tx: 0, ty: 0 };
 
 function show(preset) {
   if (world) { scene.remove(world.group); world.dispose(); }
-  world = createWorld(WORLDS[preset] ? preset : 'cell');
+  const key = WORLDS[preset] ? preset : 'cell';
+  world = slice && WORLDS[key].generator === 'foam' ? createSliceWorld(key) : createWorld(key);
   toneWorld(world.group); lookOf(world);
   scene.add(world.group); scene.fog = world.fog; scene.background = world.background;
   $('fl-name').innerHTML = `${world.name} <small>${world.scale}</small>`;
   $('fl-caption').textContent = world.caption;
-  $('fl-file').textContent = `${WORLDS[world.preset].generator.toUpperCase()} (${WORLDS[world.preset].file})`;
+  $('fl-file').textContent = `${WORLDS[key].generator.toUpperCase()} (${WORLDS[key].file})${world.slice ? ' · THE SLICE (foamHeight)' : ''}`;
   $('fl-legend').innerHTML = world.legend.map(([c, l]) => `<div style="color:${c}"><i style="background:${c}"></i>${l}</div>`).join('');
-  for (const b of document.querySelectorAll('[data-preset]')) b.classList.toggle('is-on', b.dataset.preset === world.preset);
-  const q = new URLSearchParams(location.search); q.set('preset', world.preset); history.replaceState(null, '', `${location.pathname}?${q}`);
+  for (const b of document.querySelectorAll('[data-preset]')) b.classList.toggle('is-on', b.dataset.preset === key);
+  $('fl-slice').hidden = WORLDS[key].generator !== 'foam'; $('fl-slice').classList.toggle('is-on', !!world.slice);
+  const q = new URLSearchParams(location.search); q.set('preset', key); if (world.slice) q.set('slice', '1'); else q.delete('slice'); history.replaceState(null, '', `${location.pathname}?${q}`);
   z = 0;
 }
 document.querySelector('.fl-bar').addEventListener('click', e => {
@@ -63,6 +66,7 @@ function frame(now) {
   const t = (now - t0) / 1000;
   if (drift) z = Math.max(-170, z - 0.02 * (0.5 + phi));
   look.x += (look.tx - look.x) * 0.05; look.y += (look.ty - look.y) * 0.05;
+  if (world.slice) { camera.position.set(Math.sin(t * 0.03) * 60, 120, 230 + z); camera.rotation.set(-0.5 + look.y, look.x + Math.sin(t * 0.02) * 0.2, 0, 'YXZ'); world.update(t, phi); renderStereo(renderer, scene, camera, stereoCam, 1.6, stereo); requestAnimationFrame(frame); return; }
   camera.position.set(Math.sin(t * 0.05) * 6, Math.sin(t * 0.07) * 4, z);
   camera.rotation.set(look.y, look.x + Math.sin(t * 0.03) * 0.06, 0, 'YXZ');
   world.update(t, phi);
@@ -70,4 +74,5 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.filaments = { get preset() { return world.preset; }, get stereo() { return stereo; }, get look() { return bioLook(); }, show, get objects() { let n = 0; world.group.traverse(() => n++); return n; } };
+$('fl-slice').addEventListener('click', () => { slice = !slice; show(new URLSearchParams(location.search).get('preset') || 'bone'); });
+window.filaments = { get slice() { return !!world.slice; }, get preset() { return world.preset; }, get stereo() { return stereo; }, get look() { return bioLook(); }, show, get objects() { let n = 0; world.group.traverse(() => n++); return n; } };

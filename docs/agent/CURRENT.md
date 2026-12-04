@@ -22,7 +22,7 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   neurons ↔ a delta; by the brain's measured criticality, Ansell and Kovács 2024, and Rall's law; avalanches at
   σ = 2Φ), FOAM (trabecular bone ↔ the cosmic voids, raymarched), CLOUD (the cytoplasm ↔ a nebula). Each measures
   itself (d_f, porosity, fill). worlds.js the registry; filaments.html shows all eight; outside the canopy at their
-  floors; the NOW dome holds the floor's rule in small. THE LOOK, NEON or WARM (bio-look.js; SETTINGS › LOOK, the EFB,
+  floors; the NOW dome holds the floor's rule in small; THE SLICE cuts the foam into a mountain range. THE LOOK, NEON or WARM (bio-look.js; SETTINGS › LOOK, the EFB,
   the page). The paper cited in paper/bibliography.bib and THEORY-STATUS.md's "Outside Evidence".
 - **ISS-160, the USM's architecture as a model: a draft for the author** (docs/drafts/ISS-160-usm-architecture.md).
   The six hand-kept lists of what the app is, typed in Lean (floors, the places of a floor, ways, routes), the app an

@@ -11745,6 +11745,11 @@ though?"); START: THE COCKPIT an option, THE WORLDS still the default.
       EXPEDITION 0X »" across them, the outer marker's tone, then they part on the first place. Between places on a
       floor THE GOLD TUNNEL: hexagonal frames of gold light rushing past while the one chamber fades and the next comes
       up (their lit corridor). At the end the HUD says EXPEDITION 0X COMPLETE.
+- [x] (4 Dec, Copilot) THE SLICE (the author, 3 Dec: "if we can generate awesome 3D cavern-like structures, we can
+      presumably cut them in half and have mountain templates"): foam.js `createSliceWorld`, the foam cut by a plane,
+      its walls the ridges, its cells green valleys, snow on the tops; SLICE on the generators' page for the bone and
+      the voids (?slice=1). A template for the made-up worlds' mountains: not yet used on T-2 (the author's call).
+      check:ship PASS, 77.
 - [ ] UAT (the author): the night's pictures first, bld/app-audit/night-4dec/index.html (the eight worlds in NEON and
       WARM, the airlock, the gold tunnel, the approach, the trip's chambers).
 - [ ] UAT (the author): THE MAGICAL TRIP at its own speed (about four and a half minutes; the voyage's leg the longest).
