@@ -105,7 +105,7 @@ export function createPanelManager({ clean = false, onCleanChange = () => {}, po
     return Math.round(tb.getBoundingClientRect().bottom);
   }
   function keepAboveBar(entry) {
-    if (!barOn() || !isOpen(entry)) return;
+    if (!barOn() || !isOpen(entry) || entry.element.classList.contains('wm-docked')) return;   // a tile is the layout's
     const el = entry.element, r = el.getBoundingClientRect(), limit = innerHeight - BAR, top = topLimit();
     if (!r.height) return;
     let y = r.top;
@@ -465,7 +465,9 @@ export function createPanelManager({ clean = false, onCleanChange = () => {}, po
   let docked = null;
   function layoutDocked() {
     if (!docked) return;
-    for (const t of tiles(docked, { x: 0, y: 0, w: innerWidth, h: innerHeight })) {
+    // the tiles fill the window above the bottom bar when it shows (they were laid to the full height and the bar's
+    // rule then pushed the lowest up over its neighbour, 30 px: check:tiles, known since 3 Dec)
+    for (const t of tiles(docked, { x: 0, y: 0, w: innerWidth, h: innerHeight - (barOn() ? BAR : 0) })) {
       const entry = panels.get(t.id);
       if (!entry) continue;
       const el = entry.element;

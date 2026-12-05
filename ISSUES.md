@@ -11623,6 +11623,9 @@ back from a page (the strip's ◂, five pages' own BACK) opened a bare index.htm
       hover). Found on the way, not from this change (the same with it stashed): check:tiles' "sherlock: beneath it"
       has the docked Sherlock 30 px high (y 370 for 400; the bar's height, keepAboveBar), and the check times out on
       its own server now and then under load.
+      (5 Dec, Copilot) Fixed in the app, not the test: the tiles filled the window's full height and the bottom bar's
+      rule then pushed the lowest tile up over its neighbour. The tiles now fill the height above the bar, and the
+      rule leaves a tile alone (panels.js). check:tiles and check:wm PASS.
 - [ ] UAT (the author): ROOMS ▾ and PLACES ▾ from a place, the library and the chart as windows, ⇗ on a lift (the LIFT
       window), ▢ on a panel, ◂ from a page opened on its own.
 - [x] (5 Dec, Copilot) A Lean check of the fit (SiteMapQueries.lean, `make -C sherlock sitemap`): sitemap.py writes the
