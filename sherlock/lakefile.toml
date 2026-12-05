@@ -171,6 +171,12 @@ root = "Tools.AnyMap"
 name = "lexicon"
 root = "Tools.Lexicon"
 
+# `lake exe semtrans ../bld/sherlock/raw/nextkb ../bld/sherlock/semtrans-lean.json`: the words' senses and binding
+# templates (ISS-155; semtrans.py's first half, ported; semtrans_compare.py holds the two to each other)
+[[lean_exe]]
+name = "semtrans"
+root = "Tools.Semtrans"
+
 # The geological time scale (ISS-155): the ICS chart as Lean data (generated: `python geotime.py`), its checks, and
 # `lake exe geotime ../bld/sherlock`: geotime.json for the app's TIME axis
 [[lean_lib]]

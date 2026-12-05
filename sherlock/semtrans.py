@@ -235,9 +235,25 @@ def merge_vocabulary(st: dict, kb: dict) -> list[str]:
     return errors
 
 
+SEMTRANS_LEAN = OUT / "semtrans-lean.json"
+
+
+def lean_senses() -> dict | None:
+    """The senses as Lean reads them (`lake exe semtrans`, Tools/Semtrans.lean; ISS-155, 5 Dec): the source now.
+    Python's own reading (build_semtrans) stays as the reference semtrans_compare.py holds the port to."""
+    import subprocess
+    try:
+        subprocess.run(["lake", "exe", "semtrans", "../bld/sherlock/raw/nextkb", "../bld/sherlock/semtrans-lean.json"],
+                       cwd=Path(__file__).resolve().parent, check=True, capture_output=True, text=True)
+        return json.loads(SEMTRANS_LEAN.read_text(encoding="utf-8"))
+    except (OSError, subprocess.CalledProcessError, ValueError) as e:
+        print(f"note: the Lean senses are not available ({e}); Python's reading instead")
+        return None
+
+
 def build() -> int:
     with zipfile.ZipFile(ZIP) as z:
-        st = build_semtrans(z)
+        st = lean_senses() or build_semtrans(z)
         kb = build_kb(z)
     problems = merge_vocabulary(st, kb)
     if problems:

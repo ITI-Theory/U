@@ -11401,6 +11401,14 @@ cosmic web, galaxy clusters, swarms, the universe as a class).
       today read in Python (semtrans.py, readings.py, lookup.py; only the readings' verdicts are Lean), ported to Lean
       on Tools.CycParse. (3 Dec, Copilot) Half: the word's senses as classes (Tools/Lexicon.lean, above); the binding
       templates (which slot a predicate binds, for verbs) are still Python (semtrans.py), next.
+      (5 Dec, Copilot) The other half: Tools/Semtrans.lean (`lake exe semtrans`): every FrameNet translation's sense,
+      its types, frame and BINDING TEMPLATE (each slot, its phrase and the predicates it binds), read by the native
+      parser. Held to semtrans.py's own reading word by word (`make -C sherlock semtrans-check`, semtrans_compare.py):
+      26,435 senses, 13,846 words, identical. On the way the shared parser (Tools.CycParse) was found dropping five
+      names NextKB keeps in Latin-1 (LeclanchéCell, MössbauerEffect, SørensenCoinsPH, Brønsted-LowryAcidTheory,
+      AlfvénWaves): now read as Python does, an invalid byte as U+FFFD (the Any map's counts and data unchanged).
+      `semtrans.py build` now takes the senses from Lean and only merges the programme's vocabulary (its output
+      byte-identical). Left in Python: the vocabulary merge and the KB index (build_kb); next.
 - [x] THE SIMULATOR's ingredients in Lean (sherlock/AnyMap/Ingredients.lean; 3 Dec): 27 ingredients in four parts
       (material, shape, flow, light), each its OpenCyc class (NextKB has none for ice, sand, turbulence or currents:
       said); 12 recipes, 5 of them the scenes the machine has (bloodstream, ventricles, mountains, river, planet), 7 new
