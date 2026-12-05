@@ -47,10 +47,17 @@ try:
 except ImportError:  # installed only when the local shell is wanted
     PtyProcess = None
 
-try:
-    from piper import PiperVoice
-except ImportError:  # installed only when the H-AL voice is wanted
-    PiperVoice = None
+# The voices load on the first /speak, not at import: Piper and Kokoro bring onnxruntime, which took 200 of the
+# bridge's 220 s to start on 5 Dec (and the rooms check, which starts its own bridge, gave up before it answered).
+# Whether one is installed is asked without importing it.
+import importlib.util
+
+
+def _installed(module: str) -> bool:
+    try:
+        return importlib.util.find_spec(module) is not None
+    except (ImportError, ValueError):
+        return False
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_SHELL_CWD = HERE.parents[2]
@@ -156,16 +163,14 @@ _KOKORO = None
 
 
 def kokoro_available() -> bool:
-    try:
-        import kokoro_onnx  # noqa: F401
-    except ImportError:
+    if not _installed("kokoro_onnx"):
         return False
     return (KOKORO_DIR / "kokoro-v1.0.onnx").exists() and (KOKORO_DIR / "voices-v1.0.bin").exists()
 
 
 def voice_engine() -> str | None:
     want = os.environ.get("MOTHER_VOICE_ENGINE") or local_config().get("voice_engine")
-    piper = PiperVoice is not None and voice_model().exists()
+    piper = _installed("piper") and voice_model().exists()
     if want == "kokoro" and kokoro_available():
         return "kokoro"
     if want in (None, "", "piper") and piper:
@@ -223,6 +228,7 @@ def synthesize_piper(text: str) -> bytes:
     delivery = {**HAL_DELIVERY, **(local_config().get("hal_delivery") or {})}
     with VOICE_LOCK:
         if _VOICE is None:
+            from piper import PiperVoice
             _VOICE = PiperVoice.load(str(voice_model()))
         try:
             from piper.config import SynthesisConfig

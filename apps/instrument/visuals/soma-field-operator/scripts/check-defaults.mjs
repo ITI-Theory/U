@@ -6,12 +6,15 @@
 import { chromium } from 'playwright';
 
 const NAV = Number(process.env.CHECK_NAV_TIMEOUT) || 120000;
+// and every action (a screenshot waits for a frame: a raymarched world on SwiftShader takes seconds a frame; 5 Dec,
+// the buttons sweep lost four views to 30 s)
+const ACT = Number(process.env.CHECK_ACTION_TIMEOUT) || 90000;
 const launch = chromium.launch.bind(chromium);
-const patchPage = page => { page.setDefaultNavigationTimeout(NAV); return page; };
+const patchPage = page => { page.setDefaultNavigationTimeout(NAV); page.setDefaultTimeout(ACT); return page; };
 const patchContext = ctx => {
   for (const p of ctx.pages()) patchPage(p);
   ctx.on('page', patchPage);
-  ctx.setDefaultNavigationTimeout(NAV);
+  ctx.setDefaultNavigationTimeout(NAV); ctx.setDefaultTimeout(ACT);
   return ctx;
 };
 chromium.launch = async (...args) => {
