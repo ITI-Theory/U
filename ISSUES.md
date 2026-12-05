@@ -11445,6 +11445,15 @@ cosmic web, galaxy clusters, swarms, the universe as a class).
       (its seven top folders as added, Windows' word sort inside: checked against the zip's list). `semtrans.py build`
       takes both from Lean now (`make -C sherlock readings`: the same data, 15 readings, 12 ok, 0 errors). Left in
       Python: the vocabulary merge (registry/vocabulary.yaml into both), and the readings themselves.
+      (5 Dec 07:xx, Copilot) The vocabulary's checks in Lean: Tools/VocabCheck.lean (`lake exe vocabcheck`). Python
+      translates the YAML into JSON; Lean decides that no new name is OpenCyc's, every anchor and word's constant is,
+      no new constant falls under two disjoint collections (its anchors followed up genls), and every verb's template
+      is a verb sense with an OpenCyc type. `semtrans.py build` stops if Lean and merge_vocabulary disagree (held on
+      the real vocabulary, and on two faulty copies: a taken name, a missing anchor, a disjoint pair, a noun template,
+      the same problems word for word). The two readers became library modules (Tools/KbData.lean,
+      Tools/SemtransData.lean) shared by kbindex, semtrans and vocabcheck; `make -C sherlock semtrans-check` still
+      identical (26,435 senses; 165,344 constants) and now builds with the check. Left in Python: the merge's
+      assembly (data, not a decision) and the readings themselves (readings.py, lookup.py).
 - [x] THE SIMULATOR's ingredients in Lean (sherlock/AnyMap/Ingredients.lean; 3 Dec): 27 ingredients in four parts
       (material, shape, flow, light), each its OpenCyc class (NextKB has none for ice, sand, turbulence or currents:
       said); 12 recipes, 5 of them the scenes the machine has (bloodstream, ventricles, mountains, river, planet), 7 new

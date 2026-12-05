@@ -475,7 +475,8 @@ generators:
 	lake exe generators ../bld/sherlock
 	cp ../bld/sherlock/generators.json $(APPDIR)/public/model/generators.json
 
-# the words' senses and binding templates read in Lean (ISS-155): held to semtrans.py's own reading, word by word
+# the words' senses and binding templates read in Lean (ISS-155): held to semtrans.py's own reading, word by word;
+# then the build, the programme's vocabulary checked in Lean (vocabcheck) and held to merge_vocabulary's checks
 semtrans-check:
 	LEAN_NUM_THREADS=2 lake build semtrans
 	lake exe semtrans ../bld/sherlock/raw/nextkb ../bld/sherlock/semtrans-lean.json
@@ -483,6 +484,8 @@ semtrans-check:
 	LEAN_NUM_THREADS=2 lake build kbindex
 	lake exe kbindex ../bld/sherlock/raw/nextkb ../bld/sherlock/kb-index-lean.json
 	PYTHONIOENCODING=utf-8 python kbindex_compare.py
+	LEAN_NUM_THREADS=2 lake build vocabcheck
+	cd .. && PYTHONIOENCODING=utf-8 python sherlock/semtrans.py build
 
 anymap:
 	lake exe anymap ../bld/sherlock/raw/nextkb ../bld/sherlock

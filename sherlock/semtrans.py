@@ -19,7 +19,8 @@ The programme's own vocabulary (registry/vocabulary.yaml, TTheoryVocabularyMt; I
 merged in: its constants under their OpenCyc anchors, its words as senses after NextKB's (so
 NextKB's sense numbers do not move), each marked with its source. The merge refuses an anchor
 OpenCyc does not have, a name OpenCyc already uses, a template that does not exist, and a
-constant under two disjoint collections.
+constant under two disjoint collections: the checks are Lean's (`lake exe vocabcheck`,
+Tools/VocabCheck.lean), held to this file's own (merge_vocabulary) on every build.
 """
 from __future__ import annotations
 
@@ -264,11 +265,39 @@ def lean_kb() -> dict | None:
         return None
 
 
+def lean_vocab_check() -> list[str] | None:
+    """The vocabulary's checks as Lean makes them (`lake exe vocabcheck`, Tools/VocabCheck.lean; ISS-155, 5 Dec): Python
+    only translates registry/vocabulary.yaml into JSON. Its problems, in merge_vocabulary's words; None if Lean is not
+    available. merge_vocabulary's own checks stay as the reference the two are held to."""
+    import subprocess
+    import yaml
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "vocabulary.json").write_text(json.dumps(yaml.safe_load(VOCAB.read_text(encoding="utf-8")), ensure_ascii=False),
+                                         encoding="utf-8")
+    try:
+        r = subprocess.run(["lake", "exe", "vocabcheck", "../bld/sherlock/vocabulary.json", "../bld/sherlock/raw/nextkb"],
+                           cwd=Path(__file__).resolve().parent, capture_output=True, text=True, encoding="utf-8")
+    except OSError as e:
+        print(f"note: the Lean vocabulary check is not available ({e}); Python's instead")
+        return None
+    if r.returncode not in (0, 1):
+        print(f"note: the Lean vocabulary check did not run ({r.stderr.strip()[-200:]}); Python's instead")
+        return None
+    tag = "FAIL  vocabulary: "
+    return [line[len(tag):] for line in r.stdout.splitlines() if line.startswith(tag)]
+
+
 def build() -> int:
     with zipfile.ZipFile(ZIP) as z:
         st = lean_senses() or build_semtrans(z)
         kb = lean_kb() or build_kb(z)
+    lean_problems = lean_vocab_check()
     problems = merge_vocabulary(st, kb)
+    if lean_problems is not None and sorted(lean_problems) != sorted(problems):
+        print("FAIL  the vocabulary's checks: Lean (Tools/VocabCheck.lean) and Python (merge_vocabulary) disagree")
+        for e in sorted(set(lean_problems) ^ set(problems)):
+            print(f"      {'Lean' if e in lean_problems else 'Python'} only: {e}")
+        return 1
     if problems:
         for e in problems:
             print(f"FAIL  vocabulary: {e}")

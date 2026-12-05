@@ -131,10 +131,11 @@ name = "LinkQueries"
 [[lean_lib]]
 name = "Latex"
 
-# The native OpenCyc generator (ISS-141): the CycL parser it shares.
+# The native OpenCyc generator (ISS-141): the CycL parser it shares; the KB index's and the senses' readings
+# (ISS-155), shared by kbindex, semtrans and vocabcheck.
 [[lean_lib]]
 name = "CycGen"
-roots = ["Tools.CycParse"]
+roots = ["Tools.CycParse", "Tools.KbData", "Tools.SemtransData"]
 
 # The native OpenCyc generator's first step (ISS-141): NextKB's KRF files read in Lean, and counted.
 # `lake exe cyc-census ../bld/sherlock/raw/nextkb`
@@ -182,6 +183,12 @@ root = "Tools.Semtrans"
 [[lean_exe]]
 name = "kbindex"
 root = "Tools.KbIndex"
+
+# `lake exe vocabcheck ../bld/sherlock/vocabulary.json ../bld/sherlock/raw/nextkb`: registry/vocabulary.yaml (as JSON,
+# written by semtrans.py) checked against OpenCyc before it is merged (ISS-155; merge_vocabulary's checks, ported)
+[[lean_exe]]
+name = "vocabcheck"
+root = "Tools.VocabCheck"
 
 # The geological time scale (ISS-155): the ICS chart as Lean data (generated: `python geotime.py`), its checks, and
 # `lake exe geotime ../bld/sherlock`: geotime.json for the app's TIME axis
