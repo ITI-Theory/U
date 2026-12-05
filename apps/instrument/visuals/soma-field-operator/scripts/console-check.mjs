@@ -136,7 +136,8 @@ try {
   await page.locator('.console').screenshot({ path: path.join(out, 'console-4-desk.png') });
   await page.keyboard.press('Escape');
   ok(await page.locator('.console').isHidden(), 'Esc closes the console');
-  // 6. without the bridge
+  // 6. without the bridge (the first page closed first: two whole apps on the software renderer starved the second)
+  await page.context().close();
   const lone = await pageWith('http://127.0.0.1:1');
   await lone.evaluate(() => dispatchEvent(new CustomEvent('soma-console')));
   await lone.waitForSelector('.console:not([hidden]) .console__section', { timeout: 20000 });

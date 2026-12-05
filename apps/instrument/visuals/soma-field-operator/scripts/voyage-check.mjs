@@ -113,7 +113,7 @@ ok(tun?.log10Ship < -1e10 && tun.electron > 1e-6 && tun.electron < 1e-3, `TUNNEL
 // YOU (the author, 1 Dec: "if im in an artery, can i make the vessel and me smaller, that then makes the chamber huge")
 // and the flow bubbles: shrunk to 2 µm in the aorta the red cells are real (7.5 µm, larger than you), the HUD says so
 await page.evaluate(() => { window.voyage.fly('heart', 'brain'); window.voyage.speed = 0.05; window.voyage.you = 3; });
-await page.waitForTimeout(6000);
+await page.waitForFunction(() => { const y = window.voyage.you; return y.bubbles === 600 && Math.abs(y.cellScale - 3.75e-6) < 3e-7; }, null, { timeout: 60000 }).catch(() => {});   // it eases, frame by frame
 const you = await page.evaluate(() => ({ ...window.voyage.you, hud: document.querySelector('#vy-you-t')?.textContent ?? '' }));
 ok(you.log === 3 && Math.abs(you.cellScale - 3.75e-6) < 3e-7 && you.bubbles === 600 && /YOU 2\.0 µm/.test(you.hud) && /A RED CELL 3\.8× YOU/.test(you.hud) && !/DRAWN/.test(you.hud),
   `YOU 2 µm: the red cells real, larger than you; 600 flow bubbles (${you.hud.slice(0, 90)})`);
