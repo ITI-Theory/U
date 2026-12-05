@@ -25,7 +25,9 @@ py() { "$PY" "$@"; }
 
 # ── 1. Float in proof files ────────────────────────────────────────────────
 hdr "1. Float in proof files"
-FLOATS=$(grep -ril Float paper/proofs/*.lean 2>/dev/null | grep -v Movie.lean || true)
+# Movie.lean is the render server's film (Float by design); MovieFacts.lean only reads its Floats into hundredths
+# (Nat) so the kernel can hold them to the prose (`hundredths`): both exempt, nothing else
+FLOATS=$(grep -ril Float paper/proofs/*.lean 2>/dev/null | grep -v -E '(^|/)Movie(Facts)?\.lean$' || true)
 if [[ -n "$FLOATS" ]]; then
   fail "Float found — files: $FLOATS"
   grep -rn Float paper/proofs/*.lean | grep -v Movie.lean | head -10 | sed 's/^/    /'

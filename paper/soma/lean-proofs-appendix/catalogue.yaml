@@ -242,6 +242,40 @@ Movie.lean:
 
     When the Lean server type-checks and the film runs, the proof passes.
     The film is the compiled test.
+MovieFacts.lean:
+  title: |
+    The River Film as Facts: the Prose Typed and Checked
+  description: |
+    The River Film's prose (*The Tensor*) stated as typed facts and symbol
+    triples, each anchored to its sentence. The prose is checked against
+    itself (the phases tile the film; the thresholds sit where the table
+    says), and the two machine copies are held to it: `Movie.lean`'s
+    `theRiverFilm` and the app's score (registry/scores/river-film.yaml).
+    Story-time and activations are in hundredths, so the kernel decides the
+    prose; where a copy has drifted, the drift is pinned as a theorem (ISS-156).
+
+MovieFactsExport.lean:
+  title: |
+    The River Film's Facts, Exported for the App
+  description: |
+    Run by Lean's interpreter (`make -C sherlock moviefacts`): what
+    `MovieFacts.lean` states and checks, written as JSON for the Soma
+    Machine (ASK SHERLOCK and the keys): the film, its phases, thresholds,
+    containers, the printed score, every fact as a triple with its symbol.
+    It builds only if the checks hold.
+
+ScoreChecks.lean:
+  title: |
+    Every Score Against Itself
+  description: |
+    What each emotional score in registry/scores says, checked for
+    consistency: the keyframes run from 0 to 1 in order, every mode within
+    0 to 1; the phases follow in order; every threshold is where a phase
+    begins and its condition holds in the score at its time. Whose numbers
+    they are is pinned too: the River Film's attested by the author, the
+    2021 film's an estimate not yet attested (ISS-115). Consistency is all
+    this proves: an estimate can be consistent and still wrong.
+
 QuantumSim.lean:
   title: |
     Minimal Quantum Simulator: Formal QUANT-EXP-1 Validation

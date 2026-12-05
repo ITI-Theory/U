@@ -9119,6 +9119,13 @@ then one paper and the app.
       EmotionCyc.lean (deliberate: Plutchik's trust has no OpenCyc type).)
       Second run, the same evening: 27 PASS, 4 WARN, 2 FAIL; the two FAILs are the promotion step (10, 12a), and the
       new WARN is the omnibus older than the rebuilt Lean appendix (`make uat-build`, the release's big build).
+      (5 Dec, Copilot) Third run: 6 FAIL, four fixed. 1 (Float in proof files): MovieFacts.lean's only Float reads
+      Movie.lean's Floats into hundredths for the kernel; exempt with Movie.lean, the reason in bin/release-check.
+      14b (the Lean catalogue): MovieFacts, MovieFactsExport and ScoreChecks described in catalogue.yaml (33 files).
+      The licences: the app's CREDITS.md credits public/terrain/sky.json (the Copernicus heights, OSM's observers,
+      the towns as facts, Walker 1977). The Lean appendix rebuilt (`make lean-appendix`); its three symbols the code
+      font lacks (⊨ ⇝ ⏱) mapped in unicode-math-text.tex (\models, \leadsto, Segoe UI Symbol). Left: 10 and 12a,
+      the promotion step (`make dist`), the author's.
 - [ ] AUTHOR, at the release: read the builds, then `make uat-build` and `make dist` (ISS-114's steps): release-check
       all PASS.
 - [x] (27 Nov) `make help` grouped by the three products (the theory, the Soma Machine, the compiler), then release

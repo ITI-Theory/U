@@ -20,6 +20,10 @@
 \newunicodechar{≫}{\ensuremath{\gg}}
 \newunicodechar{∘}{\ensuremath{\circ}}
 \newunicodechar{↦}{\ensuremath{\mapsto}}
+\newunicodechar{⊨}{\ensuremath{\models}}
+\newunicodechar{⇝}{\ensuremath{\leadsto}}
+% ⏱ (the River Film's facts: "at a time", MovieFacts.lean) has no math symbol: Segoe UI Symbol where it is installed
+\IfFontExistsTF{Segoe UI Symbol}{\newfontfamily\usfsymbolfont{Segoe UI Symbol}\newunicodechar{⏱}{{\usfsymbolfont ⏱}}}{\newunicodechar{⏱}{\ensuremath{\odot}}}
 \newunicodechar{⟹}{\ensuremath{\Longrightarrow}}
 \newunicodechar{ℒ}{\ensuremath{\mathcal{L}}}
 \newunicodechar{⁻}{\ensuremath{^{-}}}
