@@ -8,6 +8,7 @@
 //   5. WORM at the atomic floor ranks the orbital system first (the most structure beyond the template);
 //   6. UP and DOWN change the floor by one; TIME to an era moves to the era's level;
 //   7. the moving map: MY ROUTE as a path, a playing tour's next step lit, the rooms as doors that open them;
+//   8. the phone remote (?screen=remote): the device alone on the phone, its moves drive the big screen;
 // every move tells the sound (soma-transition). Screenshots of the panel to bld/televator/ for review and
 // the books. Usage: npm run check:televator. Exit 1 on any failure or page error.
 
@@ -233,6 +234,24 @@ try {
   await page.keyboard.press('Control+Alt+1');
   await page.waitForTimeout(1500);
   ok(await page.evaluate(() => !document.body.classList.contains('desk-usc') && [...document.querySelectorAll('.usc-window')].every(e => e.hidden)), 'back on HERE: USC\'s windows shut');
+  // 8. the phone remote (?screen=remote, ISS-150): the device alone, the whole screen, no canvas; its UP moves the big screen
+  await goto('level=stellar');
+  const phone = await context.newPage();
+  phone.on('pageerror', e => errors.push(`remote: ${e}`));
+  await phone.setViewportSize({ width: 390, height: 844 });
+  await phone.goto(`${base}?screen=remote#level=stellar`, { waitUntil: 'domcontentloaded', timeout: 120000 });
+  await phone.waitForFunction(() => (document.querySelector('[data-panel-id="televator"]')?.getBoundingClientRect().width ?? 0) >= 380, null, { timeout: 60000 }).catch(() => {});
+  await phone.waitForTimeout(2500);
+  const remote = await phone.evaluate(() => {
+    const r = document.querySelector('[data-panel-id="televator"]').getBoundingClientRect();
+    return { w: r.width, h: r.height, canvas: [...document.querySelectorAll('canvas')].every(c => getComputedStyle(c).display === 'none'), tabs: getComputedStyle(document.querySelector('.phone-tabs') ?? document.body).display };
+  });
+  ok(remote.w >= 380 && remote.h >= 800 && remote.canvas, `the remote: the [T]-Elevator fills the phone (${Math.round(remote.w)}×${Math.round(remote.h)}), no canvas shown`);
+  await phone.locator('[data-panel-id="televator"] [data-move="up"]').click();
+  await page.waitForFunction(() => /level=compact-object/.test(location.hash), null, { timeout: 30000 }).catch(() => {});
+  ok(/level=compact-object/.test(await page.evaluate(() => location.hash)), 'the remote\'s UP: the big screen went up a floor (stellar to compact object)');
+  await phone.screenshot({ path: path.join(out, 'remote.png') });
+  await phone.close();
   ok(errors.length === 0, `no page errors${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`);
 } catch (e) {
   ok(false, `the check ran to the end (${e.message.split('\n')[0]})`);

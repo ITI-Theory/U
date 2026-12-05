@@ -436,6 +436,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     airSign.position.set(0, 0.95, 0.12); airlock.add(airSign);            // on the doors, at eye height
     doorL.position.x = 0; doorR.position.x = 0; airlock.visible = true; keepAlpha();
     if ((spec.chamber ?? null) !== chamberId) showChamber(spec.chamber ?? null);
+    else if (chamberId) chambersSeen.push(chamberId);                    // already outside (the route's start): seen too
     tour = { phase: 'airlock', t: 0, dur: 3.2, speed: 0, label: `EXPEDITION ${exp}`, spec };
     tourLog.push('airlock');
     markerTone(MARKS[0]);
@@ -1095,6 +1096,8 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     writeRoute(route.waypoints.map(w => ({ ...w, from: route.id })));
     const f = floorOfView(route.start.view);
     if (f >= 0) setLevel(f);
+    // a chamber left outside by the other route goes (the airlock opens on the start's own)
+    if (chamberId && chamberId !== (route.start.chamber ?? null)) showChamber(null);
     began = { level: getLevel(), world: targetId, route: readRoute() };
   }
   function seedDefault() {
@@ -1439,7 +1442,8 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   return {
     start() { if (running) return; running = true; container.classList.add('cp3-on'); setView(view, false); setHud(hudOn); setJump(jumpStyle); setStereo(stereo, false); setPose(pose); resize(); seedDefault(); refresh(); raf = requestAnimationFrame(frame); },
     setView, setHud, setJump, setField, setStereo, setPose,
-    get pose() { return pose; }, get look() { return bioLook(); }, get drawn() { const i = renderer.info.render; return { calls: i.calls, triangles: i.triangles, points: i.points, lines: i.lines }; }, get pixels() { return { ratio: +renderer.getPixelRatio().toFixed(2), w: canvas.width, h: canvas.height, quality: +quality.quality.toFixed(2) }; }, get nowHolo() { const g = holos.children.find(x => x.userData?.act === 'now')?.getObjectByName('holo'); let n = 0; g?.traverse(o => { if (o.isLineSegments) n += o.geometry.getAttribute('position').count / 2; }); return n; },   // its strokes get chamber() { return chamberId; }, get route() { return activeRoute.key; },
+    get pose() { return pose; }, get look() { return bioLook(); }, get drawn() { const i = renderer.info.render; return { calls: i.calls, triangles: i.triangles, points: i.points, lines: i.lines }; }, get pixels() { return { ratio: +renderer.getPixelRatio().toFixed(2), w: canvas.width, h: canvas.height, quality: +quality.quality.toFixed(2) }; }, get nowHolo() { const g = holos.children.find(x => x.userData?.act === 'now')?.getObjectByName('holo'); let n = 0; g?.traverse(o => { if (o.isLineSegments) n += o.geometry.getAttribute('position').count / 2; }); return n; },   // nowHolo: its strokes
+    get chamber() { return chamberId; }, get route() { return activeRoute.key; },
     get tour() { return tour ? { phase: tour.phase, t: +tour.t.toFixed(2), dur: tour.dur, label: tour.label, log: [...tourLog], tele: tele.visible, chambers: [...chambersSeen] } : { phase: 'none', log: [...tourLog] }; },
     get stereo() { return stereo; }, get micro() { return micro; }, setMicro,
     get jump() { return { style: jumpStyle, busy: !!jump, shield: +shieldLevel.toFixed(2), peak: +shieldPeak.toFixed(2), byHand: fieldByHand }; },

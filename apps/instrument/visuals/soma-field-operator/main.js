@@ -3562,6 +3562,12 @@ if (screenRole === 'maintenance') {
   abstractSplash.hidden = true;
   createMaintenanceDeck({ reminders: registryReminders });
 }
+// THE REMOTE (`?screen=remote`, a phone): the [T]-Elevator, open and filling the screen (style.css .screen-remote);
+// every move it makes is the view's, sent to the other screens as any window's is (screens.js)
+if (screenRole === 'remote') {
+  abstractSplash.hidden = true;
+  panelManager.show('televator');
+}
 // USC's own screen (ISS-132: the Soma Machine as USC's GUI, `?screen=usc`): the claims and their computed states.
 if (screenRole === 'usc') {
   abstractSplash.hidden = true;
@@ -3859,8 +3865,8 @@ function updateRegistryRenderer(renderState, time, pulse) {
 }
 
 function frame() {
-  // The mind-body explorer covers the window: keep the clock, skip the 3D work.
-  if (explorer.covers) {
+  // The mind-body explorer covers the window, or this is a phone's remote: keep the clock, skip the 3D work.
+  if (explorer.covers || screenRole === 'remote') {
     clock.getDelta();
     requestAnimationFrame(frame);
     return;

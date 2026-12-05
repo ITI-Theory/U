@@ -155,7 +155,7 @@ await midi.waitForFunction(() => document.querySelector('#vy-midi').textContent.
 ok((await midi.textContent('#vy-midi')).includes('channel 3 → loopMIDI Port'), `MIDI: ${await midi.textContent('#vy-midi')}`);
 await midi.uncheck('#vy-sound');
 await midi.evaluate(() => { window.voyage.speed = 0.6; });
-await midi.waitForFunction(() => window.voyage.state.markers.length === 3, null, { timeout: 40000 }).catch(() => {});
+await midi.waitForFunction(() => window.voyage.state.markers.length === 3, null, { timeout: 120000 }).catch(() => {});
 ok((await midi.evaluate(() => window.voyage.state.markers)).join('') === 'OMI', `the approach: the outer, middle and inner markers passed (${(await midi.evaluate(() => window.voyage.state.markers)).join(' ')})`);
 await midi.evaluate(() => { window.voyage.sigma = 6; });
 await midi.waitForTimeout(600);

@@ -491,6 +491,8 @@ function start3d() {
     shipObject: ship,
   });
   document.body.classList.add('cockpit-3d');
+  // the console is not drawn in 3D; its RADAR is, on its own (ISS-146)
+  if ($('sh-radar-box').parentElement !== $('sh-cockpit')) $('sh-cockpit').append($('sh-radar-box'));
   if (!cp3.running) cp3.start(); else cp3.refresh();
 }
 async function enter() {
@@ -604,6 +606,7 @@ function drawRadar(t) {
   if (!c || state.view !== 'cockpit') return;
   const g = c.getContext('2d'), W = c.width, H = c.height, cx = W / 2, cy = H * 0.3;
   radar.contacts = radarContacts();
+  if (cp3) $('sh-radar-box').hidden = !radar.contacts.length;   // in 3D, no scope without contacts
   g.fillStyle = '#020a06'; g.fillRect(0, 0, W, H);
   g.strokeStyle = 'rgba(86,240,162,.25)';
   for (let k = 1; k <= 4; k++) { g.beginPath(); g.arc(cx, cy, k * 52, 0, Math.PI * 2); g.stroke(); }
@@ -630,7 +633,8 @@ function drawRadar(t) {
 $('sh-radar').addEventListener('click', e => {
   const r = e.target.getBoundingClientRect(), k = e.target.width / r.width;
   const x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k;
-  const hit = radar.contacts.reduce((best, s) => { const d = Math.hypot(s.px - x, s.py - y); return d < (best?.d ?? 24) ? { s, d } : best; }, null);
+  // the nearest contact; a buoy is drawn larger, so it wins a near tie with a spot beside it
+  const hit = radar.contacts.reduce((best, s) => { const d = Math.hypot(s.px - x, s.py - y) - (s.buoy ? 3 : 0); return d < (best?.d ?? 24) ? { s, d } : best; }, null);
   radar.sel = hit?.s.id ?? null;
   $('sh-approach').disabled = !hit;
   $('sh-contact').textContent = hit ? `${regionAt(hit.s.x, hit.s.y).name.toLowerCase()}: ${sensationOf(hit.s.sensation).label.toLowerCase()}${hit.s.buoy ? ', buoy on station' : ''}` : 'no contact';

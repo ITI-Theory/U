@@ -50,7 +50,9 @@ export function setRelay(value) {
 export const SHARED_KEYS = ['level', 'path', 'lens', 'dim', 'model', 'reader', 'era', 'compare', 'contours', 'currents', 'labels', 'styleoff',
   'voyage', 'phi', 'feel', 'resource', 'kv', 'st', 'bpm', 'kr', 'kd', 'kt', 'kw', 'km', 'kc',
   'kf', 'tw', 'pv', 'ca', 'cs', 'cp', 'kx', 'ap', 'uo'];
-export const ROLES = ['level', 'cockpit', 'engine', 'maintenance', 'usc'];
+// remote (ISS-150, the author, 2 Dec: "the [T]-Elevator is perfect size and function for a phone remote"): the
+// [T]-Elevator alone, full width, no 3D drawn; its moves change the view, which the channel and the relay carry
+export const ROLES = ['level', 'cockpit', 'engine', 'maintenance', 'usc', 'remote'];
 // ?link=mood (the overview's screens, ISS-100): a window shares only the field's state (the
 // limbic field and the feeling), never the place or the dimension, so each keeps its own view
 // while one slider moves them all.

@@ -1533,3 +1533,12 @@ body.desk-usc::before { content: ''; position: fixed; inset: 0; z-index: 60; bac
 /* the USC screen's links (ISS-149): its document, its issues, the chats about it */
 .usc-screen__links a { color: var(--ui-base-accent, #e2c27e); }
 .usc-screen__links a:hover { text-decoration: underline; }
+
+/* THE REMOTE (?screen=remote, ISS-150): the [T]-Elevator alone, the whole screen, for a phone; no canvas drawn */
+.screen-remote :is(canvas, .phone-tabs, .levels-bar, .whereami, .route-drawer, .eye-hud, .dual-clock, .tour-card, .wm-dock, .wm-clean-hint, .wm-panel:not([data-panel-id="televator"])) { display: none !important; }
+/* the phone layout shows one sheet at a time (body.layout-phone … :not(.is-phone-active)); the remote's is always shown */
+.screen-remote [data-panel-id="televator"], body.screen-remote [data-panel-id="televator"][data-phone-sheet] { display: block !important; visibility: visible !important; position: fixed !important; inset: 0 !important; width: auto !important; height: auto !important;
+  max-width: none !important; max-height: none !important; transform: none !important; overflow: auto; z-index: 50; }
+.screen-remote [data-panel-id="televator"] .wm-panel__bar :is(button:not([data-act="close"])) { display: none; }
+.screen-remote .televator { font-size: 15px; }
+.screen-remote .televator button { min-height: 40px; }

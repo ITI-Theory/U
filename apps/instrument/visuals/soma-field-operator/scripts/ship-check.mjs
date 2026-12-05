@@ -135,7 +135,8 @@ await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null,
   ok(pl.floors.join() === planned && pl.next?.floor === planned && (await page.textContent('.cp3-hud')).includes('NEXT'), `the route: P makes ${planned} a waypoint, ▷ NEXT on the floors' gauge`);
   ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.journey)).join() === 'now,waypoint', 'the journey round the table: NOW, then the NEXT dome');
   await page.keyboard.press('n');
-  await page.waitForTimeout(1500);
+  await page.waitForFunction(p => window.ship.cockpit.level === p && window.ship.cockpit.cockpit3d.plan.floors.length === 0, planned, { timeout: 60000 }).catch(() => {});
+  await page.waitForTimeout(300);
   pl = await page.evaluate(() => window.ship.cockpit.cockpit3d.plan);
   ok((await page.evaluate(() => window.ship.cockpit.level)) === planned && pl.floors.length === 0 && pl.flown.length >= 3,
     `N: the leg flown back to ${planned}, the waypoint done, the legs in the log (${pl.flown.length})`);
