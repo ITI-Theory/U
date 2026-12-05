@@ -43,7 +43,8 @@ ok(/ZOOM ×\d+/.test(z) && Number(z.match(/ZOOM ×(\d+)/)[1]) > 50, `ZOOM: ${z.s
 await shot('zoom');
 
 await page.click('#mn-flyby');
-await page.waitForTimeout(12000);
+await page.waitForFunction(() => /ALT [\d.]+ km/.test(moon.hud) && /AGL/.test(moon.hud) && /V [\d.]+ km\/s/.test(moon.hud), null, { timeout: 120000 }).catch(() => {});
+await page.waitForTimeout(2000);
 const f = await page.evaluate(() => moon.hud);
 ok(/ALT [\d.]+ km/.test(f) && /AGL/.test(f) && /V [\d.]+ km\/s/.test(f), `FLYBY: the HUD reads ${f.split('\n').slice(0, 3).join(', ')}`);
 ok(await lit() > 0.05, 'FLYBY: the ground below is lit');

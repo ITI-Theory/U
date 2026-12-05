@@ -9126,6 +9126,17 @@ then one paper and the app.
       the towns as facts, Walker 1977). The Lean appendix rebuilt (`make lean-appendix`); its three symbols the code
       font lacks (⊨ ⇝ ⏱) mapped in unicode-math-text.tex (\models, \leadsto, Segoe UI Symbol). Left: 10 and 12a,
       the promotion step (`make dist`), the author's.
+      (5 Dec 04:xx, Copilot) Fourth run: only 10 (4 PDFs listed in PAPERS.yaml not yet in Dist) and 12a (the two
+      ttheory-cheatsheet.pdf copies in Dist predate the author, licence and links lines) fail: both `make dist`.
+- [x] (5 Dec 01:00–05:00, Copilot) THE APP'S CHECKS, ALL 31 IN ONE SWEEP (one after the other; 4 h). Real faults,
+      fixed: the tiles over the bar (panels.js); rooms (MOTHER's bridge took 220 s to import its voices; now lazy);
+      the board's WHAT WAS SAID (the check still faked the old /board/said route; the page asks /chats/thread since
+      874ae5a5); the 3D cockpit had lost the RADAR (ISS-146); the cockpit's route and chamber readouts were lost to a
+      comment of mine earlier in the night (ISS-158). Timing, now waiting for the state instead of a fixed pause:
+      console, voyage, mobile (the page built), moon (FLYBY's HUD), changing (TRY IT ON's morph), ship (N's leg). The
+      shared preload (check-defaults.mjs) gives navigations 120 s and actions 90 s. Checks still race when run side by
+      side (one SwiftShader each): run them one at a time. graph passes alone (40 min in the sweep, under load); pwa
+      now takes the preload too and waits for the machine. After the fixes, each failed check rerun alone: all 31 PASS.
 - [ ] AUTHOR, at the release: read the builds, then `make uat-build` and `make dist` (ISS-114's steps): release-check
       all PASS.
 - [x] (27 Nov) `make help` grouped by the three products (the theory, the Soma Machine, the compiler), then release
@@ -10729,6 +10740,11 @@ Nothing diagnoses anything; a person's own map is kept in their browser only.
       the model: the amygdalae (the limbic alarm), the thalamus (the relay), the hypothalamus (the body's settings),
       the auditory cortex both sides. 33 places in all, every one reachable (check:voyage). Left: the drawn
       homunculus (the author's call); the body map does not yet offer these (only THE BRAIN'S MAP and WHERE IT IS FELT).
+- [x] (5 Dec 04:xx, Copilot; found by check:bodymap) THE RADAR IN THE 3D COCKPIT. Since the 3D cockpit became the
+      cockpit (3 Dec) the RADAR and APPROACH were gone: they lived in the flat cockpit's console, which is not drawn in
+      3D. Now ship.js moves the console's RADAR instrument into the 3D cockpit on its own, a small scope low on the
+      right above the taskbar, shown only when the body map has contacts, and hidden with the HUD, in 3D and outside.
+      Pick a contact, APPROACH: the voyage there, as before (ship.html, ship.js).
 
 ## ISS-147: What the AI knows at the start: USC in the AI's start, the "how" as well as the "where" — CLOSED
 {{Tags area.ops, area.sherlock}}
@@ -11082,10 +11098,18 @@ Decided (the author's form, 1 Dec 20:4x):
       beside 4D 8D 11D; SILVER on every form of the vessel, its lines as polished rods (ship.js buildSilverForm).
       Open: the [T]-Elevator floats over the QUANTUM column in MAX.)
 - [x] KEEP: the overview (overview.html), 1 Dec 23:5x: "this looks ULTRA polished ... really good ... WOW".
-- [ ] THE PHONE AS A REMOTE (the author, 2 Dec 01:0x: "the [T]-Elevator is perfect size and function for a phone
+- [x] THE PHONE AS A REMOTE (the author, 2 Dec 01:0x: "the [T]-Elevator is perfect size and function for a phone
       remote ... e.g. tablet + phone setup ... deliberate?"). Not by design: it was sized as a panel; the fit is luck.
       To do with the tablets: ?screen=remote, the [T]-Elevator alone, full width, on the phone, its moves sent over the
       relay (screens.js, ?device=phone) to the screen it drives.
+      (5 Dec 04:xx, Copilot: done. `index.html?screen=remote` is a sixth screen role (screens.js ROLES): the
+      [T]-Elevator alone, the whole screen, its buttons larger; no canvas, no bar, no tabs, and main.js draws no 3D
+      there. Its moves are the view, shared like any leading window's: in the same browser over the BroadcastChannel,
+      from a real phone over the relay (`python apps/instrument/mother/relay.py --lan`, then on the phone
+      `index.html?screen=remote&relay=…&token=…`, the app served with `npm run start -- --host`). The phone layout's
+      one-sheet-at-a-time rule had hidden it (an !important of higher specificity); the remote's rule matches it.
+      check:televator step 8: the device fills a 390×844 phone, no canvas, and its UP takes the big screen from the
+      stellar floor to the compact object.)
 - [x] THE PAGER (the author, 1 Dec 23:5x: "in X i recall virtual window managers, with a nice UI so for each virtual
       window you saw what was on the actual screen ... just a virtual version of my 3 tabs"). (2 Dec 02:0x, Copilot:
       pager.js, four desks on THE BAR, HERE and TAB 1 to TAB 3, each its own view (the address) and panels (where,
@@ -11780,6 +11804,9 @@ though?"); START: THE COCKPIT an option, THE WORLDS still the default.
       its walls the ridges, its cells green valleys, snow on the tops; SLICE on the generators' page for the bone and
       the voids (?slice=1). A template for the made-up worlds' mountains: not yet used on T-2 (the author's call).
       check:ship PASS, 77.
+- [x] (5 Dec 04:xx, Copilot; found by check:ship) The cockpit's `route` and `chamber` readouts had been commented out by
+      a comment of mine earlier in the night (cockpit3d.js, the nowHolo getter); restored. Switching ROUTE on the
+      taskbar also clears a chamber the other route left outside; the airlock still opens on the start's own.
 - [ ] UAT (the author): the night's pictures first, bld/app-audit/night-4dec/index.html (the eight worlds in NEON and
       WARM, the airlock, the gold tunnel, the approach, the trip's chambers).
 - [ ] UAT (the author): THE MAGICAL TRIP at its own speed (about four and a half minutes; the voyage's leg the longest).

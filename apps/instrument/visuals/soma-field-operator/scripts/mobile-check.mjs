@@ -28,8 +28,10 @@ async function open(device, hash = '') {
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
-  await page.goto(`${base}/index.html${hash}`);
-  await page.waitForTimeout(7000);
+  await page.goto(`${base}/index.html${hash}`, { waitUntil: 'domcontentloaded' });
+  // the machine is built when the tab bar exists (hidden off a phone) and the layout is chosen
+  await page.waitForFunction(() => document.querySelector('.phone-tabs') && document.body.dataset.layout && document.querySelector('[data-panel-id="televator"]'), null, { timeout: 120000 });
+  await page.waitForTimeout(1500);
   return { ctx, page, errors };
 }
 // what is on the screen: the fixed things one can see (the sheets, the panels, the bars), and those off it

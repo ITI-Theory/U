@@ -27,7 +27,8 @@ const posted = { focus: [], move: [] };
 let focus = { iid: '', from: '', n: 0 };
 await page.route('http://127.0.0.1:8765/board', r => r.fulfill({ json: { ...board, focus } }));
 await page.route('http://127.0.0.1:8765/board/thoughts', r => r.fulfill({ json: thoughts }));
-await page.route('http://127.0.0.1:8765/board/said?**', r => r.fulfill({ json: { ok: true, chat: 'x.md', prompts: [{ index: 1, time: 't', line: 1, text: 'WHAT WAS SAID' }] } }));
+// what was said: the bridge's /chats/thread, shared with the graph's thought card (thought-card.js, ISS-149)
+await page.route('http://127.0.0.1:8765/chats/thread?**', r => r.fulfill({ json: { file: 'x.md', prompts: [{ index: 1, time: 't', line: 1, text: 'WHAT WAS SAID' }] } }));
 await page.route('http://127.0.0.1:8765/board/focus', r => {
   if (r.request().method() === 'POST') {
     const b = JSON.parse(r.request().postData() || '{}');

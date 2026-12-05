@@ -28,7 +28,8 @@ ok(c.sel === 'stellar' && c.all.find(x => x.floor === 'stellar').form === 'star'
 const pul = c.all.find(x => x.floor === 'compact-object'), star = c.all.find(x => x.floor === 'stellar');
 ok(/one of our seconds is about 1000 of its ticks/.test(pul.clock) && /0\.81/.test(pul.relativity) && /of the order of 10\^2 s/.test(star.clock), `each costume its clock (scale time): the pulsar "${pul.clock.slice(0, 60)}..."`);
 await page.click('#cr-try');
-await page.waitForTimeout(3500);
+await page.waitForFunction(() => changing.wearing === 'star' && !changing.morphing, null, { timeout: 60000 }).catch(() => {});
+await page.waitForTimeout(300);
 const w = await page.evaluate(() => ({ wearing: changing.wearing, morphing: changing.morphing, door: !document.querySelector('#cr-door').disabled }));
 ok(w.wearing === 'star' && !w.morphing && w.door, 'TRY IT ON: you are a star, and the door is open');
 await shot('changing');

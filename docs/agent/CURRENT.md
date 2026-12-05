@@ -6,7 +6,29 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (4 Dec 2026, overnight: the cockpit flies; the biological world's generators; the USM's architecture drafted)
+## Now (5 Dec 2026, overnight: the cockpit at 4K, the Lean ports, every app check swept)
+
+- **The author's evening on the cockpit (4 Dec).** "Black, unusable" had two causes, both fixed: main.js read
+  `nativeFov` before its declaration when a stored 3D setting was applied at start; and the cockpit made about 5,800
+  draw calls a frame (one Line per hologram stroke), 2–4 fps at his 3840×2400 on the Intel Iris Xe. The holograms are
+  now merged LineSegments (80–160 calls) and the pixels capped and adaptive (stereo-depth.js `cappedRatio`,
+  `adaptiveQuality`): about 35 fps. Both tours "look awesome"; 3D on his Dangbei projector left for later (its steps in
+  ISS-158).
+- **Lean ports (ISS-155).** Tools/Semtrans.lean (`lake exe semtrans`) and Tools/KbIndex.lean (`lake exe kbindex`)
+  give exactly what semtrans.py and build_kb did; semtrans.py now takes both from Lean; `make -C sherlock
+  semtrans-check` compares. ISS-157: the site map's fit checked in Lean (SiteMapQueries.lean), its strays and
+  uncounted pages pinned for the author's decision.
+- **The release check (ISS-138):** only the promotion step fails (10, 12a: `make dist`, the author's).
+- **All 31 app checks swept, one after the other (ISS-138's box).** Real faults fixed: the tiles over the bar, MOTHER's
+  bridge's 220 s import (voices now lazy), the board's thought text (the check faked an old route), the 3D cockpit's
+  lost RADAR (now a scope low on the right, ISS-146), the cockpit's route readouts. Fixed waits replaced by waits for
+  the state in seven checks. Run checks one at a time: side by side they race.
+- **The phone remote (ISS-150):** `index.html?screen=remote`, the [T]-Elevator alone on a phone, driving the big
+  screen (the relay for a real phone); check:televator step 8.
+- **Waiting for the author:** ISS-160's review (the USM architecture draft), ISS-157's strays, 3D on the projector,
+  the tours' pacing (ISS-158's UAT boxes), `make dist`.
+
+## Before (4 Dec 2026, overnight: the cockpit flies; the biological world's generators; the USM's architecture drafted)
 
 - **3 Dec evening to 4 Dec: the 3D cockpit (ISS-158), ship.html?view=cockpit.** Round (a 360° canopy and ring desk,
   drag to look), standing by default; the HUD on the glass (THE FLOORS, Φ, Garmin's compass, rates, WPT), on/off; VIEW

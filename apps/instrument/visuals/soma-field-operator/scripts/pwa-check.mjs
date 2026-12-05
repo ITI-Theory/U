@@ -16,9 +16,11 @@ await ctx.addInitScript(() => sessionStorage.setItem('zusf-abstract-acknowledged
 const page = await ctx.newPage();
 const errors = [];
 page.on('pageerror', e => errors.push(String(e)));
+// the machine is up: its top bar and a canvas (a fixed pause raced a busy machine)
+const built = async () => { await page.waitForFunction(() => document.querySelector('.levels-bar, .explorer__bar') && document.querySelector('canvas'), null, { timeout: 120000 }).catch(() => {}); await page.waitForTimeout(1500); };
 
-await page.goto(`${base}/index.html`);
-await page.waitForTimeout(6000);
+await page.goto(`${base}/index.html`, { waitUntil: 'domcontentloaded' });
+await built();
 const manifest = await page.evaluate(async () => {
   const href = document.querySelector('link[rel="manifest"]')?.href;
   const m = href ? await (await fetch(href)).json() : null;
@@ -29,13 +31,13 @@ ok(manifest.m?.name?.includes('Soma Machine') && manifest.m.display === 'standal
 ok(manifest.icons.length === 2 && manifest.icons.every(s => s === 200), `its icons load (${manifest.icons.join(', ')})`);
 await page.evaluate(() => navigator.serviceWorker.ready);
 await page.reload();
-await page.waitForTimeout(6000);
+await built();
 const controlled = await page.evaluate(() => Boolean(navigator.serviceWorker.controller));
 ok(controlled, 'the service worker controls the page');
 
 await ctx.setOffline(true);
 await page.reload();
-await page.waitForTimeout(6000);
+await built();
 const offline = await page.evaluate(() => ({ online: navigator.onLine, bar: Boolean(document.querySelector('.levels-bar, .explorer__bar')), canvas: document.querySelectorAll('canvas').length }));
 ok(!offline.online && offline.bar && offline.canvas > 0, `offline: the machine loads again (${offline.canvas} canvases, the top bar)`);
 ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 2).join(' | ') : ''}`);

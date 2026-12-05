@@ -95,7 +95,12 @@ target world. ▶ flies the route as a tour (cruise, an ILS approach to a televa
 `cruise` (s), `speed`, `approach` and `chamber` (an explorer stage's name, drawn outside the canopy, or
 `voyage:from>to`); route-default.js `ROUTES`, `?route=grand|magic`; `?tourspeed=N` flies it N times faster (the check uses 40). Every `check:*` loads scripts/check-defaults.mjs first (pages wait up to 120 s to navigate; CHECK_NAV_TIMEOUT to
 change it). In a check the cockpit runs on SwiftShader at a few frames a second: wait for a state with
-`waitForFunction`, never a fixed delay, and ease by time, not by frame. A new page link needs nothing special: a plain `<a href="./x.html">` is handled. pages.js has five sections and
+`waitForFunction`, never a fixed delay, and ease by time, not by frame. Actions wait up to 90 s (the same preload).
+Run checks one at a time: side by side (one SwiftShader each) they race and time out; the 31 in a row take about 4 h.
+The ship's `window.ship.cockpit.cockpit3d` shows only the fields its getter in ship.js lists, from cockpit3d.js's
+returned getters: add a new readout to both (and keep a `//` comment off a line that goes on). Speed on the author's
+4K Iris Xe is draw calls first (`cockpit3d.drawn`: merge strokes into one LineSegments) and pixels second
+(`cockpit3d.pixels`; stereo-depth.js `cappedRatio`). A new page link needs nothing special: a plain `<a href="./x.html">` is handled. pages.js has five sections and
 THE SCALE (the 21 floors, `scaleLink`).
 The main app's state is in the address's hash (`/#thinkers=hall`, `#voyage=brain&cave=1`), not its query; the other
 pages read the query (`library.html?open=P3`). To link a panel to a book or paper, use library-link.js
