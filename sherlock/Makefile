@@ -480,6 +480,9 @@ semtrans-check:
 	LEAN_NUM_THREADS=2 lake build semtrans
 	lake exe semtrans ../bld/sherlock/raw/nextkb ../bld/sherlock/semtrans-lean.json
 	PYTHONIOENCODING=utf-8 python semtrans_compare.py
+	LEAN_NUM_THREADS=2 lake build kbindex
+	lake exe kbindex ../bld/sherlock/raw/nextkb ../bld/sherlock/kb-index-lean.json
+	PYTHONIOENCODING=utf-8 python kbindex_compare.py
 
 anymap:
 	lake exe anymap ../bld/sherlock/raw/nextkb ../bld/sherlock

@@ -251,10 +251,23 @@ def lean_senses() -> dict | None:
         return None
 
 
+def lean_kb() -> dict | None:
+    """The KB index as Lean reads it (`lake exe kbindex`, Tools/KbIndex.lean; ISS-155, 5 Dec): the source now;
+    build_kb stays as the reference kbindex_compare.py holds the port to."""
+    import subprocess
+    try:
+        subprocess.run(["lake", "exe", "kbindex", "../bld/sherlock/raw/nextkb", "../bld/sherlock/kb-index-lean.json"],
+                       cwd=Path(__file__).resolve().parent, check=True, capture_output=True, text=True)
+        return json.loads((OUT / "kb-index-lean.json").read_text(encoding="utf-8"))
+    except (OSError, subprocess.CalledProcessError, ValueError) as e:
+        print(f"note: the Lean KB index is not available ({e}); Python's reading instead")
+        return None
+
+
 def build() -> int:
     with zipfile.ZipFile(ZIP) as z:
         st = lean_senses() or build_semtrans(z)
-        kb = build_kb(z)
+        kb = lean_kb() or build_kb(z)
     problems = merge_vocabulary(st, kb)
     if problems:
         for e in problems:

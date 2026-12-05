@@ -11408,7 +11408,12 @@ cosmic web, galaxy clusters, swarms, the universe as a class).
       names NextKB keeps in Latin-1 (LeclanchéCell, MössbauerEffect, SørensenCoinsPH, Brønsted-LowryAcidTheory,
       AlfvénWaves): now read as Python does, an invalid byte as U+FFFD (the Any map's counts and data unchanged).
       `semtrans.py build` now takes the senses from Lean and only merges the programme's vocabulary (its output
-      byte-identical). Left in Python: the vocabulary merge and the KB index (build_kb); next.
+      byte-identical). Then THE KB INDEX (Tools/KbIndex.lean, `lake exe kbindex`; kbindex_compare.py): 165,344
+      constants, isa, genls, arities, argument types, genlPreds and disjointness, all identical to build_kb's; for four
+      predicates NextKB asserts two argument types and a reader keeps the last, so the zip's file order is encoded
+      (its seven top folders as added, Windows' word sort inside: checked against the zip's list). `semtrans.py build`
+      takes both from Lean now (`make -C sherlock readings`: the same data, 15 readings, 12 ok, 0 errors). Left in
+      Python: the vocabulary merge (registry/vocabulary.yaml into both), and the readings themselves.
 - [x] THE SIMULATOR's ingredients in Lean (sherlock/AnyMap/Ingredients.lean; 3 Dec): 27 ingredients in four parts
       (material, shape, flow, light), each its OpenCyc class (NextKB has none for ice, sand, turbulence or currents:
       said); 12 recipes, 5 of them the scenes the machine has (bloodstream, ventricles, mountains, river, planet), 7 new

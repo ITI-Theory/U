@@ -177,6 +177,12 @@ root = "Tools.Lexicon"
 name = "semtrans"
 root = "Tools.Semtrans"
 
+# `lake exe kbindex ../bld/sherlock/raw/nextkb ../bld/sherlock/kb-index-lean.json`: the KB index the readings are
+# validated against (ISS-155; semtrans.py's build_kb, ported; kbindex_compare.py holds the two to each other)
+[[lean_exe]]
+name = "kbindex"
+root = "Tools.KbIndex"
+
 # The geological time scale (ISS-155): the ICS chart as Lean data (generated: `python geotime.py`), its checks, and
 # `lake exe geotime ../bld/sherlock`: geotime.json for the app's TIME axis
 [[lean_lib]]
