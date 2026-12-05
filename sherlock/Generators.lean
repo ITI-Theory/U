@@ -14,14 +14,18 @@ parameters: the same code for the cell's cytoskeleton and the cosmic web. This f
 truth the app reads (`lake exe generators` writes `generators.json`), and what is checked about them:
 
 * every preset sits on a floor of the 21-floor model, at that floor's scale (a power of ten, metres);
-* every generator is **zoomable**: its presets span at least six decades of scale, three of the four more than
-  twenty (the cell to the cosmic web, 32); BRANCHING spans only six (the brain to a river delta), pinned;
+* every generator is **zoomable**: its presets span at least six decades of scale, three of the five more than
+  twenty (the cell to the cosmic web, 32); BRANCHING (the brain to a river delta) and TUBES (the arteries to the
+  mantle's plumes) span only six, pinned;
+* one world outside the canopy per floor (presets on the generators' page only are listed, `pageOnly`);
 * the BRANCHING generator is tuned to measured brain anatomy (Ansell and Kovács, Communications Physics 7, 184,
   2024; `ansell2024universal`): its segment sizes follow n(s) ∼ s^(−τ) with the paper's τ; the fractal dimension
   the paper's own scaling relation τ = 3 − (γ/ν)/d_f gives from its exponents lies in the range measured for
   neurons (1.1 to 1.9); the paper's exponents satisfy Fisher's identity γ/ν = 2 − η within its rounding;
 * its radii follow Rall's 3/2 law (Rall 1959, `rall1959branching`): at a symmetric fork the parent's radius to the
-  power 3/2 equals the sum of the children's, i.e. r_p³ = 4·r_c³, here to within 0.2 %.
+  power 3/2 equals the sum of the children's, i.e. r_p³ = 4·r_c³, here to within 0.2 %;
+* the TUBES generator's radii follow Murray's law (Murray 1926, `murray1926physiological`): r_p³ = Σ r_c³, the flow
+  conserved at every fork, here to within 0.2 % at a symmetric one.
 
 Numbers are integers in hundredths (exponents) or thousandths (radii), so the kernel checks them by `decide`. What
 is checked is arithmetic on the published means and on the generator's own parameters: `kernel-verified` as such;
@@ -74,7 +78,21 @@ def generators : List Generator := [
                 ⟨"voids", "cosmic-filaments", "the cosmic voids: galaxies on the walls of a foam of empty cells"⟩] },
   { id := "cloud", file := "cloud.js", what := "glowing volumes: density by noise, lit from within",
     presets := [⟨"cytoplasm", "molecular", "the crowded cytoplasm: molecules in a glowing haze"⟩,
-                ⟨"nebula", "galactic-disc", "an emission nebula: gas lit by the hot stars inside it"⟩] }]
+                ⟨"nebula", "galactic-disc", "an emission nebula: gas lit by the hot stars inside it"⟩] },
+  { id := "tubes", file := "tubes.js", what := "a tree of tubes carrying a flow: forks by Murray's law, the speed with the radius",
+    presets := [⟨"arteries", "human-vertebrate", "the arterial tree: the blood out from a trunk to the finest branches"⟩,
+                ⟨"plumes", "planetary", "mantle plumes: hot rock rising from the core's edge in conduits to a mushroom head"⟩] }]
+
+/-- Presets drawn on the generators' page (filaments.html) but not outside the canopy at their floor, whose world
+stays the one it has (worlds.js `outside: false`): the bone at the human floor, T-2 (the grand tour's stop) at the
+planetary. Which world a floor shows is the author's call (ISS-159). -/
+def pageOnly : List String := ["arteries", "plumes"]
+
+/-- The worlds outside the canopy: every preset not on the page only. -/
+def outside : List Preset := (generators.flatMap (·.presets)).filter (fun p => !pageOnly.contains p.name)
+
+/-- One world outside per floor: no two of them on the same floor (worlds.js `worldForFloor` takes the first). -/
+theorem one_world_per_floor : ((outside.map (·.floor)).eraseDups.length == outside.length) = true := by decide
 
 /-- The decades a generator spans: its highest preset's scale less its lowest. -/
 def span (g : Generator) : Int :=
@@ -88,11 +106,15 @@ theorem presets_on_floors : generators.all (fun g => g.presets.all (fun p => (fl
 it false, for BRANCHING; pinned below.) -/
 theorem zoomable : generators.all (fun g => decide (6 ≤ span g)) = true := by decide
 
-/-- The wide ones: all but BRANCHING span more than twenty decades. Branching at the large end (a structure of
-galaxies that forks as a tree does) is not in the model: an open question, not a gap to paper over. -/
-theorem wide_but_branching : (generators.filter (fun g => decide (span g ≤ 20))).map (·.id) = ["branching"] := by decide
+/-- The wide ones: all but BRANCHING and TUBES span more than twenty decades. Branching at the large end (a structure
+of galaxies that forks as a tree does) is not in the model: an open question, not a gap to paper over. TUBES spans six
+(the arteries, 10⁰ m, to the mantle's plumes, 10⁶ m): ISS-159 named the geological floor for the plumes (10⁵ m),
+five decades, which `zoomable` refuses; a plume as a whole is the mantle's depth, 2,900 km, the planetary floor. -/
+theorem wide_but_branching : (generators.filter (fun g => decide (span g ≤ 20))).map (·.id) = ["branching", "tubes"] := by decide
 
 theorem filaments_span : (generators.find? (·.id == "filaments")).map span = some 32 := by decide
+
+theorem tubes_span : (generators.find? (·.id == "tubes")).map span = some 6 := by decide
 
 /-! ## The brain's exponents (Ansell and Kovács 2024), in hundredths -/
 
@@ -129,5 +151,22 @@ def segmentTau : Nat := tau
 
 /-- The fractal dimension the generator aims its fork angles and lengths at: the paper's implied d_f. -/
 def targetDf : Nat := dfImplied
+
+/-! ## The TUBES generator: Murray's law (Murray 1926, `murray1926physiological`)
+
+A tree that moves a flow for the least work has, at every fork, the parent's radius cubed equal to the children's
+summed: r_p³ = Σ r_c³, the flow going with r³ and its speed with r (a constant shear at the wall), so what flows in
+at a fork flows out. tubes.js splits each parent's r³ between two children by a share f (0.3 to 0.7), each child's
+radius r_p·∛f; at a symmetric fork ∛½. -/
+
+/-- The child's radius at a symmetric fork, in thousandths of the parent's: ∛½ ≈ 0.794. -/
+def tubeChild : Nat := 794
+
+/-- Murray's law at a symmetric fork: r_p³ = 2·r_c³, here within 0.2 %. -/
+theorem murray_symmetric : (2 * tubeChild ^ 3 : Int) - 1000 ^ 3 ≤ 1000 ^ 3 / 500 ∧
+    (1000 ^ 3 : Int) - 2 * tubeChild ^ 3 ≤ 1000 ^ 3 / 500 := by decide
+
+/-- Not the neurons' rule: Rall's 3/2 law (BRANCHING's child, 630) and Murray's cube law (794) are two rules. -/
+theorem murray_not_rall : tubeChild ≠ childRadius := by decide
 
 end Generators

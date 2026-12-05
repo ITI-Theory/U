@@ -11824,9 +11824,9 @@ though?"); START: THE COCKPIT an option, THE WORLDS still the default.
       and the cockpit's one approach; FOAM and CLOUD would add the bone, the voids, a nebula to the tour.
 - [ ] UAT (the author): the round cockpit, FOLLOW and FRONT, the jump both ways, the micro zoom, standing; 3D on the
       projector (HALF is the usual side-by-side input; the DEPTH slider in the engine room if it strains).
-- [ ] NOT YET (Copilot): the [T]-Elevator's FORWARD and WORM in the cockpit (a waypoint of their own?); the flat
-      cockpit's radar and APPROACH; the cyan rings on the struts (decoration, keep or drop?); the console screens read
-      small at 1366 wide.
+- [ ] NOT YET (Copilot): the [T]-Elevator's FORWARD and WORM in the cockpit (a waypoint of their own?); the cyan
+      rings on the struts (decoration, keep or drop?). (5 Dec: the radar and APPROACH are in the 3D cockpit now,
+      ISS-146's box; the console screens they read small on went with the console.)
 - [ ] THE WHOLE APP (the author: "by clearing this up we will naturally clear up the whole app"): the cockpit's rules
       to carry back: the HUD only what is on the glass; tools in the cockpit (the EFB) not floating panels; one route
       everywhere; a taskbar for the look. To list, view by view, after the UAT.
@@ -11894,9 +11894,25 @@ filament network first.
       the page's LOOK button; every window follows. In the cockpit the explorer's chambers are cast warm through their
       layer, the voyage drops its fluorescent palette for its own red. Human Universe (Madrid, Sept 2026 - Jan 2027)
       in mind: their neurons warm and photoreal, ours now either.
-- [ ] THE OTHER GENERATORS, the same idea: FLOW IN TUBES (the arteries at floor 8 ↔ the mantle's plumes at 11); THE
+- [x] THE OTHER GENERATORS, the same idea: FLOW IN TUBES (the arteries at floor 8 ↔ the mantle's plumes at 11); THE
       GLOWING CLOUD (the cell's interior ↔ the nebulae at 14, the deep sky's D-10 to D-12); THE FRACTAL CAVE (the mind's
       caves ↔ cut with a plane, a heightmap: mountains for the made-up worlds' terrain, beside the real Glarus).
+      (5 Dec, Copilot) Two of three are done: the glowing cloud is CLOUD (cloud.js), the cave cut by a plane THE SLICE
+      (foam.js). Left: FLOW IN TUBES.
+      (5 Dec 07:xx, Copilot) FLOW IN TUBES done: TUBES (tubes.js), the fifth generator. A tree of tubes, at every fork
+      the parent's r³ the children's summed (Murray 1926, `murray1926physiological`, added to the bibliography and to
+      THEORY-STATUS's outside evidence), the speed with the radius, so the flow in is the flow out; grains share
+      themselves at a fork by the children's r³. ARTERIES (the human floor, 10⁻² m): the blood out from three trunks,
+      red cells and a few white. MANTLE PLUMES: the same tree upside down, tributaries in the hot layer at the core's
+      edge joining into conduits that rise to mushroom heads. Each world measures its forks (381; 189 joins: the flow
+      conserved within 0.000 %). In Lean (Generators.lean): the row, `murray_symmetric` (∛½ = 0.794 within 0.2 %),
+      `tubes_span`; the plumes went to the planetary floor (10⁶ m, a plume is the mantle's depth): at the geological
+      floor (10⁵ m) the span is five decades and `zoomable` refuses it. Both presets are on the generators' page only
+      (`pageOnly`, worlds.js `outside: false`), and `one_world_per_floor` proves the floors keep one world each.
+      check:ship: both measured.
+- [ ] OPEN (the author): TUBES outside the canopy? The human floor shows the bone, the planetary floor T-2 (the grand
+      tour's stop). The arteries could replace the bone, or a floor could cycle its worlds; the plumes could be the
+      geological floor's beside the delta (then the generator's span is five decades: `zoomable` would need lowering).
 - [x] (4 Dec, Copilot) THE NOW DOME: at a floor with a world of its own, its hologram is the generator's rule in small
       (each generator's `holo()`: the network, a tree, points on the foam's walls, on the cloud's edge), else the
       floor's body as before. THE GRAND TOUR extended down nine floors through all eight worlds (the cosmic web, the

@@ -207,6 +207,13 @@ await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null,
   await sp.goto(`${base}/filaments.html?preset=cell`);
   await sp.waitForFunction(() => window.filaments?.preset === 'cell', null, { timeout: 60000 }).catch(() => {});
   ok(await sp.locator('#fl-slice').isHidden(), 'no SLICE for a world that is not a foam');
+  // TUBES (tubes.js): the arteries and the mantle's plumes on the page, each measuring its own forks
+  for (const [pre, fork] of [['arteries', 'forks'], ['plumes', 'joins']]) {
+    await sp.goto(`${base}/filaments.html?preset=${pre}`);
+    await sp.waitForFunction(p => window.filaments?.preset === p, pre, { timeout: 60000 }).catch(() => {});
+    const cap = await sp.textContent('#fl-caption');
+    ok(new RegExp(`\\d+ ${fork}, the flow in against the flow out within 0\\.0\\d\\d%`).test(cap), `TUBES, ${pre}: Murray's law at every fork, the flow conserved (${cap.split('Measured here: ')[1]})`);
+  }
   await sp.close();
 }
 // THE VIEW and THE HUD (the taskbar): COCKPIT by default, the HUD on; FOLLOW shows the vessel, FRONT drops the cockpit; both kept

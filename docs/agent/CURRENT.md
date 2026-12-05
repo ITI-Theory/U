@@ -25,8 +25,11 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   the state in seven checks. Run checks one at a time: side by side they race.
 - **The phone remote (ISS-150):** `index.html?screen=remote`, the [T]-Elevator alone on a phone, driving the big
   screen (the relay for a real phone); check:televator step 8.
+- **A fifth generator, TUBES (ISS-159):** a tree of tubes by Murray's law, the flow conserved at every fork: THE
+  ARTERIES and THE MANTLE PLUMES on the generators' page (filaments.html), not yet outside the canopy (the author's
+  call). The vocabulary's checks are Lean's too (`lake exe vocabcheck`, ISS-155).
 - **Waiting for the author:** ISS-160's review (the USM architecture draft), ISS-157's strays, 3D on the projector,
-  the tours' pacing (ISS-158's UAT boxes), `make dist`.
+  the tours' pacing (ISS-158's UAT boxes), `make dist`, and whether TUBES goes outside the canopy (ISS-159).
 
 ## Before (4 Dec 2026, overnight: the cockpit flies; the biological world's generators; the USM's architecture drafted)
 

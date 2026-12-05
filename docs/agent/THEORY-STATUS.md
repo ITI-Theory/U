@@ -87,6 +87,15 @@ operational measure and empirical calibration of the threshold.
   one, are different claims. The Soma Machine uses its exponents to tune the
   BRANCHING generator (ISS-159); that the generator matches them is checked in
   Lean (`sherlock/Generators.lean`) as arithmetic on the published means.
+- Murray, PNAS 12, 207 (1926), `murray1926physiological`: `empirical-result` with a
+  derivation. A vessel tree that moves blood for the least work (pumping against
+  friction, plus the cost of the blood's volume) has, at every fork, the parent's
+  radius cubed equal to the children's summed; measured trees follow it closely
+  in the smaller arteries. The Soma Machine's TUBES generator (ISS-159) builds its
+  arteries and its mantle plumes by it; that the generator holds it is checked
+  (`murray_symmetric` in `sherlock/Generators.lean`, and each world measures its
+  own forks). That mantle plumes obey the same law is **not** claimed: the plumes
+  borrow the shape (`interpretive`, a picture of the same rule at the other end).
 
 ## Current Open Extension
 
