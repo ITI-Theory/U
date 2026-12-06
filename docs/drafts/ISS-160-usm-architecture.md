@@ -53,11 +53,13 @@ them (Bool-valued and `decide`-checked over tables, as sherlock/ is; Python tran
 
 | Relation | Means | Today in the app |
 |---|---|---|
-| Universe.has.Level | 21 levels in order of scale (10^n m), each above and below the next | registry/levels, the level view |
-| Level.has.Place | a place is in exactly one level (Place.in.Level is a function) | explorer stops, chambers, worlds, voyage places, pages |
+| Registry.has.Level | the master list of levels: 31 today (the Atlas's), open-ended; each a two-letter code, a scale (an interval of 10^n m) and a sector | registry/levels |
+| Level.within.Level | a drill-down: the dyad within the human scale | none: implied by the Atlas's order |
+| Model.has.Level | a model picks levels from the registry, or groups them; two models' levels match when they share a registry level (scale is only a check) | registry/models: universal-21, universal-20-branch, canonical-5, bird-flock |
+| Level.has.Place | a place is in exactly one REGISTRY level (never a model's: a place keeps its code when the model changes) | explorer stops, chambers, worlds, voyage places, pages |
 | Level.has.Chart | the level's documents: its sectional chart, its plates | chart.js (the chart table), the atlas's plates |
 | Place.has.Chart | a place's documents: its diagram, its procedures (an approach to its televator) | the EFB, the cockpit's ILS |
-| Place.code | a place's KEY, as an airport's code: charts, journeys and links name a place by it | none: places are named by address strings today |
+| Place.code | a place's KEY, as an airport's code: the level's two letters and the place's (HV-HRT, the heart's hall; WB-HAL, the brain's great hall), with a readable name beside it; charts, journeys and links name a place by its code | none: places are named by address strings today |
 | Place.isa.Type | the brain hall isa Hall; the bone isa Foam | GL_MAKERS' stage, worlds.js' generator |
 | Type.occursAt.Level | a type's levels: Foam at the human level and at the cosmic filaments | Generators.lean's presets |
 | Place.has.Facility | a televator (a way to another level), a door (to a place on the same level), a landing strip (the approach), a dock (where a vessel stops) | the cockpit's televators and ILS, the atria's doorways |
@@ -69,13 +71,57 @@ them (Bool-valued and `decide`-checked over tables, as sherlock/ is; Python tran
 The chart KINDS (sectional, place diagram, procedure, plate) are defined in the model's vocabulary, the lower layer;
 the charts themselves belong to a level or to a place under it, found by the place's code.
 
+### 3.1a The level codes (proposed 6 Dec, mnemonic, for the author to check)
+
+The 31 registry levels in order of scale:
+
+| Code | Level |
+|---|---|
+| QF | quantum-foam |
+| SB | string-boundary |
+| NU | nuclear |
+| AT | atomic |
+| MO | molecular |
+| CS | cellular-synaptic |
+| LC | local-circuit |
+| WB | whole-brain-cemi |
+| AS | animal-swarm |
+| BD | bird |
+| FL | flock |
+| HV | human-vertebrate |
+| DY | dyad |
+| HG | human-group |
+| CR | colony-roost |
+| CO | compact-object |
+| SC | society-city |
+| RI | regional-institutional |
+| GE | geological |
+| CV | civilisational-solar |
+| PL | planetary |
+| OS | orbital-system |
+| SP | species-stellar |
+| ST | stellar |
+| SL | stellar-cluster |
+| GD | galactic-disc |
+| GH | galactic-halo |
+| GC | galaxy-cluster |
+| CF | cosmic-filaments |
+| CW | cosmic-web |
+| OU | observable-universe |
+
 ### 3.2 As Lean
 
 ```lean
 structure Level where
-  id : String              -- "whole-brain-cemi"
-  n : Nat                  -- 1..21, in order of scale
-  exp : Int                -- 10^exp metres
+  id : String              -- "whole-brain-cemi" (registry/levels)
+  code : String            -- "WB": two letters, mnemonic, unique
+  lo hi : Int              -- the scale, 10^lo to 10^hi metres
+  sector : String          -- "organismal"
+  within : Option String   -- a drill-down's parent level
+
+structure Model where
+  id : String              -- "universal-21"
+  levels : List (List String)   -- each model level: the registry levels it is (one, or a group)
 
 inductive Facility
   | televator              -- a way to another level
@@ -118,7 +164,10 @@ structure Journey where
 
 ### 3.3 The rules (the theorems)
 
-- `codes_unique`: no two places share a code; `place_on_a_level`: every place's level is one of the 21.
+- `level_codes_unique`; `models_in_registry`: every model's levels are registry levels; `groups_cover`: a group's
+  scale covers its members'; `match`: two models' levels match when they share a registry level.
+- `codes_unique`: no two places share a code; `place_on_a_level`: every place's level is in the registry, and its
+  code begins with that level's two letters.
 - `types_fit`: a place's types occur at its level.
 - `chart_fits`: a place's chart is on that place's level; a sectional or a plate has no place.
 - `door_same_level`: a door joins two places on one level.

@@ -11986,4 +11986,17 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       code is KEY". The chart's KINDS are defined in a lower layer of the USM; the actual charts belong to a level, or
       to something under it (a place). Copilot: written into the draft's section 3 (revised), with the place code as
       the key.
+- [x] (6 Dec 20:2x) Q4, the place code (Copilot: 4 letters ICAO-style, the first the level, A to U for 21 levels).
+      THE AUTHOR: a code AND a readable name, both. But the levels are not 21 everywhere: the Atlas has 31 (or 35?), and
+      in theory there are infinitely many; two letters for the level; and a way of matching levels between the models
+      we use: Model.has.Level. Found (Copilot): registry/levels holds 31 levels (the Atlas's: the universal 21, six
+      drill-downs at the human scale, the stellar cluster, the bird's three), each with a length scale (a point or a
+      range) and a sector; registry/models has four models drawing on them (universal-21 and universal-20-branch, 21
+      each; canonical-5 groups them into five; bird-flock, 3). Scales overlap (the dyad, the human, the swarm all near
+      10^0 to 10^2 m): a level is a scale AND a sector, so levels match through the registry's ids, not by scale alone.
+- [x] (6 Dec 20:3x) Q5. THE AUTHOR: registry/levels is the MASTER (models pick from it or group it); the level codes
+      two letters, MNEMONIC. Written into the draft (3.1, 3.1a, 3.2, 3.3): Registry.has.Level, Level.within.Level,
+      Model.has.Level, matching through shared registry levels; a place always in a registry level, its code the
+      level's letters and its own (HV-HRT); the 31 codes proposed (QF quantum foam ... WB whole brain, HV human ... CW
+      cosmic web, OU observable universe), for the author to check.
 - [ ] PHASE 1 (Copilot, after the review): Usm/Place.lean, the per-floor table proved, the gaps printed.
