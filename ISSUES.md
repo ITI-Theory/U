@@ -2344,7 +2344,7 @@ book, the Atlas textbook and two Fractal books (docs/VISUALIZE.md).
 
 ---
 
-## ISS-052: The Soma Machine is a mind-body explorer, not a flight simulator — OPEN
+## ISS-052: The Soma Machine is a mind-body explorer, flown like a simulator — OPEN
 {{Tags area.instrument}}
 {{Fields date.created=2026-10-09, date.start=, date.end=, epic=}}
 
@@ -2395,6 +2395,9 @@ Opinion (Copilot, 9 Oct):
 
 Steps:
 
+- [x] (6 Dec 23:4x) The title reworded (the author: keep the principle): it was "a mind-body explorer, not a flight
+      simulator" (13 Oct); since then the cockpit, FLIGHT mode and MSFS's model were chosen (ISS-158, ISS-160): the
+      purpose is exploring mind and body; flying is how.
 - [x] Positioning line (author, 10 Oct 00:10): **"a mind-body explorer: it is a
       SOMA Machine"**. In the explorer title, the button, the tour and
       docs/TOUR-LANGUAGE.md; still to carry into the README, the app README and
@@ -4280,6 +4283,37 @@ other work.
       Somatic Field (412 uses, every published title; 5 strays say "Soma Field"), USM the Soma Machine, and a check
       so it cannot drift. And a UAT session at 18:00 with an occupational therapist (uat/sessions/2026-12-01-ot.md:
       the tour for-occupational-therapy, the body map, the changing room, eleven questions).
+- [ ] (from ISS-145) For the author: HAL-UAT's conversation: export it and clear it, or a fresh notebook for H-AL's questions (the
+      vessel's question is ready: Copilot's session, hal-vessel). The final scope check by H-AL waits on it too
+      (thread 20261127_033130 hal-scope-check).
+- [ ] (from ISS-145) (30 Nov evening, Copilot; the author: "we need a long term solution here, given their limits and what i have")
+      What was found: the error is the conversation, not the sources. NotebookLM keeps one conversation per notebook
+      and it only grows; nothing of it is lost by clearing it: the 27 Nov Takeout saved it
+      (Me/chats/Inbox/20261008_190711_notebooklm_HAL_UAT.md, 601 KB) and every scripted question's answer is in
+      Me/notebooklm/hal-answers (uat/scripts/hal_uat.py). The sources have a second problem: NotebookLM reads at most
+      500,000 words of a source (every plan; 50 sources free, 300 on Pro), and chat volumes 1-4, 6 and 7 have 600,000
+      to 690,000 words each (built before the collator's 2.8 MB cap).
+      Corrected the same evening (Copilot had not read Me/notebooklm's sources.yaml files first; ISS-147): this was
+      found on 16 Oct. There are two notebooks called HAL-UAT. The author's own (89103332, the johnsonusm.com login,
+      profile cold; Me/notebooklm/HAL-UAT-MUSIC) took Phase Dot's condensed volumes for the early chats instead, and
+      volumes 8-17 (all under the cap, in HAL-UAT/upload): it reads everything. The old one (3876cc4e;
+      Me/notebooklm/HAL-UAT) is the one `ask.py hal`, `hal_uat.py` and the app's H-AL ask (mother.local.json's
+      hal_notebook_id), and its sources.yaml lists volumes 1-7 whole; whether NotebookLM refused them or cut them
+      short is not known: the notebooklm login has expired (`notebooklm login`), so its source list could not be read.
+      The plan: (0) one H-AL: point the scripts and the app at the author's notebook (89103332, profile cold), or bring
+      the old one into line, the author's choice; (1) a Takeout, then clear the conversation, and make clearing part
+      of each UAT round (the record is the Takeout and hal-answers, never the conversation); (2) the collator caps
+      words as well as bytes and splits a chat bigger than a volume, so no volume can be refused again; (3) one small
+      source on top: the chat model itself (every thread: when, which chat, what, its fate), so H-AL starts from the
+      index and reads the volumes for the words. Room: about 5 million words of chats now, the free plan holds 25
+      million. The author's: (0), (1), the login and the uploads; Copilot's: (2) and (3).
+      (30 Nov 20:4x, Copilot: (2) and (3) done. `make -C Me/chats collate` caps 450,000 words a volume and cuts a chat
+      bigger than that at its headings (the 458,000-word June chat in two): tried on every chat, 18 volumes, the
+      largest 449,000 words; the volumes in tmp/collated not rebuilt, the uploaded ones being the author's.
+      `make -C Me/chats index`: tmp/collated/chats-index.md, 361 chats and 502 threads in 18,574 words. The
+      author's notebook is full (50 of 50): the index replaces or joins one source there, the author's call.)
+      (30 Nov 20:3x: `notebooklm login` renewed (default profile). The old notebook's 45 sources are all ready,
+      chats-vol01..07 among them: accepted there, so the question is whether it reads past 500,000 words in them.)
 
 ## ISS-082: The voices: the author's own, and a licence-clean public one — PARKED
 {{Tags area.app, area.instrument}}
@@ -7419,7 +7453,7 @@ directly or through a core; 26 Nov, USC as Sherlock and MTC, the `{{usc:...}}` t
       NB=HAL-THEORY GROUPS=packs` and delete the hand-made source. The scope check's own pack waits on
       HAL-UAT's decision (ISS-145).
 
-## ISS-127: USM as a model: what the Soma Machine shows, and its options from 4D up — OPEN
+## ISS-127: USM as a model: what the Soma Machine shows, and its options from 4D up — CLOSED
 {{Tags area.app, area.sherlock, area.visualize, project.soma-field-operator}}
 {{Fields date.created=2026-11-27, date.start=, date.end=, epic=}}
 
@@ -7452,8 +7486,6 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       scene shows INTERPRETIVE (the place plate, drawn, not in the page) while the page's claim is
       SOURCED; the unselected dimension buttons and, at 8D, the field row's SOURCED badge are in the page
       but not readable on screen. The app shows the master equation as (∇² + k²)G = δ (ISS-126's sign).
-- [ ] The options in the app: start in a 4D world, as now, and turn the features on one by one
-      (theoretical physics on or off, ...); other theories' models (philosophy) as alternatives.
 - [x] USC on the visuals: the visual audit (26 Nov), the screens checked against the model. (29 Nov: 93 of 93, the box below.)
 - [x] (27 Nov) The full audit: 31 levels × 4D, 8D, 11D, 93 screens (35 min; findings in bld/app-audit/
       findings.txt); every screen rendered the dimension asked for. Errors: INTERPRETIVE drawn in the 3D scene
@@ -7487,10 +7519,6 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       100,000 km is labelled the quoted figure (capillary counts give 10,000 to 40,000 km). Check:
       `npm run check:voyage` (30 ok). For the author: the look against BioVisions; the veins (not built);
       cymatics and the heartbeat-poke thread (20261121_220226 heartbeat-poke, still open).
-- [ ] PARKED (author, 27 Nov 15:55: "a stretch ... only look into this if it makes sense from a visualization
-      perspective"): thoughts and chats shown as the mind's parallel universes, reached with the Televator, as
-      the mind's universes are; the chat model's threads, forks and drifts as the branches. Tagged where it was
-      said (Me/chats, the USC session of 27 Nov). For when USM's options and Neovim come.
 - [x] (27 Nov) The 21 Nov chat traced against the code (USC on a chat's asks): the vessel wall is there
       (apps/.../vessel.js, 12 Oct: endothelium, glycocalyx, smooth muscle, driven by the score), fluorescence
       is a style (STYLE: FLUORESCENCE), the voyage stops and `voyage=` views exist; missing: the whole-body
@@ -7636,20 +7664,6 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       (29 Nov, Copilot) All nine shown: the contract's ideas 1-9 (TTheory/Contract.lean, kernel-verified against the app's
       model), each a setting with its hash (READING, DREAM, the two screens, EYE FEELING, SELF, the hall, epistemic light,
       BOOK; docs/USM.md).
-- [ ] (author, 28 Nov 16:xx: "move the 'final' refactor of USM to USC ... where you have some choices, where possible
-      implement both with option in settings ... so the question has a screen reference ... we can always remove them
-      later ... would massively speed things up AND maintain my control") The USM refactor under USC. Instead of
-      rounds of "have we covered everything" with H-AL, coverage is computed: every idea (the chats once modelled,
-      ISS-126; this issue's boxes: the eye, the HUD, the cathedral of ISS-077, Pilot2ATC and SpaceEngine's layouts,
-      philosophy (1)-(9)) is a row of the visualisation contract, and USM's views are its witnesses (shown, missing,
-      wrong, unbacked). A choice is not decided in a chat: both are built as options in the settings (as EYE and HUD
-      already are), each declared once in the USM model (sherlock/Usm, the settings generated from it, ISS-141), each
-      with a screen reference (the URL hash that shows it) next to the question. The author decides by looking; the
-      decision is the option's default, recorded; a losing option is removed when he says so. Rules: options are
-      independent (one test per option, not per combination); a display option never changes what a level shows (the
-      theorem already planned above); one Lean process and one browser check at a time. Order: the course and the
-      Atlas (the Atlas's screenshots then follow the refactor as a delta), the chat prototype, the core and the
-      contract, then the refactor; ideas from the chats join as deltas.
 - [x] (28 Nov 19:30) The contract, first form: TTheory/Contract.lean (`make -C sherlock contract`). Each concept of the
       core (TTheory.Core) declares the views that must show it (every level's physical, field or mind row; a switch of
       the page) and Lean decides each against the app's model (UsmData): shown (kernel-verified), missing (open: no
@@ -7693,16 +7707,6 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
 - [x] (28 Nov 20:5x) Idea (5): SELF (self-model.js, `#self=nest`): the machine inside itself, a live copy holding a
       smaller one, the last floor empty and saying why (`nest_maps_not_territory`). The contract: **17 shown, 0 missing,
       0 wrong**: every core concept and every philosophy idea is visualised, decided by Lean against the app's model.
-- [ ] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
-      or to route elsewhere (implemented, parked, discarded):
-      20260818_175047 einstein-wireframes: Einstein's classic 4D spacetime wireframes beside the USF's versions; is
-        the USF's bending the same.
-      20260830_150157 emf-projection: The emotional state as a model projected into a 3D EMF of light, feeding back
-        through the eyes; no body sensors.
-      20261120_140700 drift-branches: Drift: the offered options not taken; a branch stack; a graph of thoughts; the
-        Televator (sideways into the mind, wormholes).
-      20261127_033130 usm-body-graphics: USM: the 80K of inner-body graphics in the chats; the UI after Pilot2ATC
-        and SpaceEngine.
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260818_175047
       einstein-wireframes: built. The gravity question (questions.js, ISS-046): Einstein's GR beside the programme's
       Green function for the same mass, the same bending near it, parting only near 1/k.
@@ -7766,19 +7770,6 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261121_220226
       rhythm-per-scale and flying-abstract: built. The dual clock with each level's own waveform and a live trace
       (dual-clock.js); the abstract flight over the field's mountains (explorer3d.js, FLY ▸, flight3d.js).
-- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261126_140957
-      dimensions: partly built. 4D, 8D and 11D as the elevator's lamps and the explorer's layers, the limbic 1D as
-      the barrier (the atlas's figures); left: the mind's 3D as a sideways shift at every level.
-      (1 Dec, Copilot: looked at, left for the author: two readings need your choice. Your words (26 Nov): "every
-      level you can then go into the mind, it's a parallel shift ... at the level of planets ... zip into my mind ...
-      think about another universe, then go to another universe in my mind and so on". Today FORWARD offers the 11D
-      MIND reading only on floors without a hall and where the 11D view exists (σ ≥ 7 and the brain, your rule of
-      9 Oct: no 11D view at the quantum floors). (a) The observer's mind: FORWARD ▸ INTO THE MIND on every floor,
-      the floor as you think it (THE MIND's chamber, labelled with the floor), and from there ANOTHER UNIVERSE (the
-      made-up worlds, deep.html) and into the mind again, each shift a level of a stack the moving map draws, BACK
-      unwinding it; the 9 Oct rule stays for the field's 11D view. (b) The field's: lift the 9 Oct rule. And for
-      the theory: tonight's model reads C3 as the fibre over each point of P3 (CompactSpace.syz, open), so "a
-      sideways shift at every level" would be a move along the fibre, not the base; interpretive, for you to judge.)
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261127_033130
       usm-body-graphics: built 29-30 Nov. The voyage (voyage.html: the body's arteries, the shrink into the
       capillaries and a cell); the UI after Pilot2ATC and SpaceEngine (eye.js's BAR, panels.js's dock,
@@ -7815,6 +7806,8 @@ the body's vessels by the Televator); 26 Nov (the visual audit: USC on the app's
       tunnelling (interpretive). check:voyage. The 3D models: BodyParts3D's 31 meshes (body.glb), in the voyage's
       outside view (18), the body map, the aura, the thoughts' brain; not used: the spinal cord, the brainstem, the
       carotids' and femorals' own meshes inside the tube (the tube is drawn from the plan). UAT: the wall, the joins.)
+
+**Closed 2026-12-06:** folded into ISS-160 (the author, 6 Dec: fewer issues); its open boxes moved there.
 
 ## ISS-128: Equations: every Pandoc equation matched to its Lean — CLOSED
 {{Tags area.sherlock, area.proofs, area.papers}}
@@ -10453,7 +10446,7 @@ Findings, as the author meets them:
       palace (voyage=brain&palace=1). Next: PALACE as the board's third view, a slice sent to the palace (thread
       20261127_033130 thought-palace).
 
-## ISS-145: The Soma Machine as a vessel: start in the ship, see the zoom as in the film — OPEN
+## ISS-145: The Soma Machine as a vessel: start in the ship, see the zoom as in the film — CLOSED
 {{Tags area.app}}
 {{Fields date.created=2026-11-30, date.start=2026-11-30, date.end=, epic=ISS-132-big-bang}}
 
@@ -10495,37 +10488,6 @@ H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseT
 
       (30 Nov 22:26, Copilot: usc-vim reads a project's .nvim.lua (exrc; Neovim asks once whether to trust it); .prj
       stays the tool-neutral part. Left: HAL context on prj, ISS-045, parked.)
-- [ ] For the author: HAL-UAT's conversation: export it and clear it, or a fresh notebook for H-AL's questions (the
-      vessel's question is ready: Copilot's session, hal-vessel). The final scope check by H-AL waits on it too
-      (thread 20261127_033130 hal-scope-check).
-- [ ] (30 Nov evening, Copilot; the author: "we need a long term solution here, given their limits and what i have")
-      What was found: the error is the conversation, not the sources. NotebookLM keeps one conversation per notebook
-      and it only grows; nothing of it is lost by clearing it: the 27 Nov Takeout saved it
-      (Me/chats/Inbox/20261008_190711_notebooklm_HAL_UAT.md, 601 KB) and every scripted question's answer is in
-      Me/notebooklm/hal-answers (uat/scripts/hal_uat.py). The sources have a second problem: NotebookLM reads at most
-      500,000 words of a source (every plan; 50 sources free, 300 on Pro), and chat volumes 1-4, 6 and 7 have 600,000
-      to 690,000 words each (built before the collator's 2.8 MB cap).
-      Corrected the same evening (Copilot had not read Me/notebooklm's sources.yaml files first; ISS-147): this was
-      found on 16 Oct. There are two notebooks called HAL-UAT. The author's own (89103332, the johnsonusm.com login,
-      profile cold; Me/notebooklm/HAL-UAT-MUSIC) took Phase Dot's condensed volumes for the early chats instead, and
-      volumes 8-17 (all under the cap, in HAL-UAT/upload): it reads everything. The old one (3876cc4e;
-      Me/notebooklm/HAL-UAT) is the one `ask.py hal`, `hal_uat.py` and the app's H-AL ask (mother.local.json's
-      hal_notebook_id), and its sources.yaml lists volumes 1-7 whole; whether NotebookLM refused them or cut them
-      short is not known: the notebooklm login has expired (`notebooklm login`), so its source list could not be read.
-      The plan: (0) one H-AL: point the scripts and the app at the author's notebook (89103332, profile cold), or bring
-      the old one into line, the author's choice; (1) a Takeout, then clear the conversation, and make clearing part
-      of each UAT round (the record is the Takeout and hal-answers, never the conversation); (2) the collator caps
-      words as well as bytes and splits a chat bigger than a volume, so no volume can be refused again; (3) one small
-      source on top: the chat model itself (every thread: when, which chat, what, its fate), so H-AL starts from the
-      index and reads the volumes for the words. Room: about 5 million words of chats now, the free plan holds 25
-      million. The author's: (0), (1), the login and the uploads; Copilot's: (2) and (3).
-      (30 Nov 20:4x, Copilot: (2) and (3) done. `make -C Me/chats collate` caps 450,000 words a volume and cuts a chat
-      bigger than that at its headings (the 458,000-word June chat in two): tried on every chat, 18 volumes, the
-      largest 449,000 words; the volumes in tmp/collated not rebuilt, the uploaded ones being the author's.
-      `make -C Me/chats index`: tmp/collated/chats-index.md, 361 chats and 502 threads in 18,574 words. The
-      author's notebook is full (50 of 50): the index replaces or joins one source there, the author's call.)
-      (30 Nov 20:3x: `notebooklm login` renewed (default profile). The old notebook's 45 sources are all ready,
-      chats-vol01..07 among them: accepted there, so the question is whether it reads past 500,000 words in them.)
 - [x] (30 Nov 01:4x, Copilot) Phase 1: the vessel. A procedural wireframe hull (a round sub, a bubble canopy, fins), its mesh density a dial
       (pencil-dense to sparse); three skins: WIRE, FIELD (the wires pulse, shocks run down them, the heartbeat and POKE
       in them) and SILVER; labelled interpretive (the vessel a field excitation, the programme's reading).
@@ -10620,7 +10582,8 @@ H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseT
       the plan), ▶ FLY THE PLAN (a leg every 2.6 s), CLEAR. The target's facts moved to a small glass card over its
       hologram, as Elite shows them; NAV keeps the floor, the date, GO OUTSIDE, THE APP and the horn. check:ship: P,
       ↓ ↓, N, three legs FLOWN on the board; PASS. bld/app-audit/cockpit3d-plan.png.
-- [ ] UAT (the author): the 3D cockpit, the dome and the worlds, the arc; the look against Elite and SpaceEngine.
+
+**Closed 2026-12-06:** folded into ISS-160 (the author, 6 Dec: fewer issues); its open boxes moved there (the two on H-AL's conversation to the desk, ISS-081).
 
 ## ISS-146: The body map and the SOMABUOY: a body scan, the journey inside, the source that stays — OPEN
 {{Tags area.app}}
@@ -11178,7 +11141,7 @@ Decided (the author's form, 1 Dec 20:4x):
       murmuration ripples dark. bld/app-audit/murmuration.png. (The small group's FLY, below, is the model's, still open.) Found with it: SMALL GROUP is in the canonical-5 model only (its
       FLY works there); universal-20-branch and universal-21 have no small group.
 
-## ISS-151: The crossroads: an RPG start, minds inside universes inside minds, and the books' thinkers seen — OPEN
+## ISS-151: The crossroads: an RPG start, minds inside universes inside minds, and the books' thinkers seen — CLOSED
 
 The author, 2 Dec 02:4x: "for a game, roleplay, it's common to have a start with an obvious left, right, straight ...
 it would sit alongside the costume shop as another way in to the app ... palace to the left (as in Cinderella) and
@@ -11194,23 +11157,7 @@ chain mind › universe › mind with BACK and the depth in WHEREAMI. The spec: 
 nest maps, never the territory (Cantor, Lean's universes; no_complete_self_model, level_up_represents,
 nest_maps_not_territory); a breadcrumb and the moving map as the HUD.
 
-- [ ] THE AUTHOR'S REVIEW of the spec (DEV decision), then the build: the fork scene, `chain=` in the address, the depth
-      in WHEREAMI and the moving map, thinker cards, a small Lean `Chain` with the books' theorems.
-- [ ] SHERLOCK, THE BOOKS AGAINST THE VISUALS, both ways: every thinker and idea in the books (the philosophy book's
-      Appendix C first) shown somewhere in the machine; every one the machine shows in a book. Found already: Zhuangzi,
-      Everett and Bostrom (in the spec) are in no book; Gabriel, Hofstadter, Indra's net (Huayan) and Cantor are in the
-      philosophy book only; Hall.lean's doors are russell, gabriel and cantor. A thinker not in a book is the author's
-      to add to a book first (a new version, never a published paper edited in place), or dropped from the app.
-      (3 Dec, Copilot) The check, built: `make -C sherlock thinkers` (sherlock/thinkers.py reads the names: the
-      Philosophers' Ledger's figures, the TIME axis's philosophy band and the Great Hall's doors, and which of the 17
-      books mention each; sherlock/ThinkersQueries.lean pins the gaps both ways). The ledger's figures shown nowhere:
-      Köhler and Lewin (the TIME axis has their school, Gestalt, not their names). Shown but in no book: four TIME-axis
-      eras, al-Khwarizmi, Fibonacci, the Russian avant-garde, Pop Art / Warhol. In the philosophy book only: most
-      thinkers, and the Hall's Gabriel (Cantor is in other books too). The spec's Zhuangzi, Everett and Bostrom are not
-      in the machine yet, so not in the check.
-- [ ] (for the author) The gaps above: add Köhler and Lewin to the TIME axis (or say the school is enough); the four eras
-      to a book (the mathematics book for al-Khwarizmi and Fibonacci, the music and arts book for the avant-garde and
-      Pop Art), or drop them from the TIME axis. The pinned theorems change when you do.
+**Closed 2026-12-06:** folded into ISS-160 (the author, 6 Dec: fewer issues); its open boxes moved there.
 
 ## ISS-152: The library: the books and papers in the machine, read here, and linked from every panel — CLOSED
 
@@ -12079,6 +12026,122 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       cockpit flies them by chamber names). Coverage: 1 level of 31 at 20 places (the brain, 25), the human 19, 546
       places to make. usm.json in the app's public/model. Found on the way: two deep-sky objects I had put on the wrong
       level, caught by `deep_on_their_levels`.)
+- [ ] THE FX RENDERER (from the chat 20261206_230533, consciousness to MilkDrop; the author, 6 Dec: "just making sure
+      we got this renderer"; to settle with the author, perhaps H-AL first: a large area). Its threads:
+      (6 Dec 23:2x) THE AUTHOR: "we've got the virtual Stream Deck XL and, I think, a virtual MIDI Fighter Twister;
+      let's forget MIDI for now ... we can build all this, right? The Soma Machine without this ain't a Soma Machine."
+      Found (Copilot): the virtual decks are keys.html (the Stream Deck XLs' PFD and MFD, and the USM deck); the
+      virtual Twisters are console.js (two banks of 16 under the console, ISS-120); the 32 emotions are those 32 knobs,
+      layered under the seven modes (docs/PIPELINE.md; EmotionOntology.lean types them); the filters (fx.js) are one
+      shader over every view, a fixed menu. Not built: the feedback pass, the emotions-to-FX map, the relaxation.
+      (6 Dec 23:5x, H-AL on the chats: Me/notebooklm/hal-answers/hal-milkdrop-2026-12-06.md; to check against the
+      files before acting.) Already decided in the chats: projectM was weighed and native Three.js shaders chosen (the
+      field drives them; no outside software). Already specified: the seven modes as shader uniforms (safety warm
+      light, fear cold contrast and speed, curiosity zoom, awe the Mandelbulb's power, grief desaturation and a slow
+      blur, language regularity, pre-verbal deep fractal); each of the 32 emotions four parameters (phase, magnitude,
+      threshold well, damping) and the coupling W by neurotype; calming down as the field's own relaxation to the
+      regulated-calm minimum, or a volitional poke. So the FX renderer reads the score and the theory's dynamics, not a
+      new matrix of its own. Not in the 6 Dec chat: the three-line rolling ribbons, fractal overlays on real footage,
+      the cymatics membrane, the alpine HoloGauze show, the 64-knob layout, the three containers (river, body, room).
+- [ ] 20261206_230533 five-modes: the five modes of inner experience (Hurlburt: inner speaking, inner seeing,
+      unsymbolized thinking, sensory awareness, feelings) as the frame: modes 1 to 3 covered (Sherlock), 4 and 5 wanted
+      as the machine's OUTPUT, without sensors.
+- [ ] 20261206_230533 modes-4-5-output: sonification by scale and by the model's state (a dissonance near a type
+      collision), and affective weather (light, colour, the camera's breathing); beside the music renderer.
+- [ ] 20261206_230533 milkdrop-over-view: a MilkDrop-style pass over the live view (ping-pong feedback), its type and
+      settings from the five modes; the near field and the cockpit kept clean; one source, a raw window and a heavy one.
+- [ ] 20261206_230533 fun-gold-river: a fun look for a place (a river of liquid gold, black basalt cliffs with neon
+      seams), beside the academic.
+- [ ] 20261206_230533 fractal-feedback: the fractals from the feedback, and folding (kaleidoscope, Julia warp) on knobs.
+- [ ] 20261206_230533 fx-spec: the pass as specified in the chat (render targets swapped, uniforms 0 to 1 for MIDI and
+      Ableton, a clear centre, the HUD and the tone mapping after).
+- [ ] 20261206_230533 emotions-to-fx: the emotions (coupled by an inhibition matrix) mapped to the FX manifold (about 14
+      axes in five families) through a personal matrix, clamped.
+- [ ] 20261206_230533 calm-down-transition: calming down as a damped relaxation of the emotions to the trait baseline,
+      the FX following like a DJ's transition.
+- [x] (6 Dec 23:4x) DECIDED (the author): FOLD ISS-127 (USM as a model), ISS-145 (the vessel: start in the ship) and
+      ISS-151 (the crossroads: an RPG start) into this issue; their open boxes below. ISS-052's principle KEPT, reworded:
+      a mind-body explorer, flown like a simulator. HANGAR as proposed (the vessel; the flight plan: a level, then a
+      place, a start and a destination or an expedition; the atlas; then FLY or CONTINUE). The 7 levels no model shows
+      get their view and a televator (all 31: the minimum made true, stage B). The 31 level codes as proposed.
+- [ ] (from ISS-127) The options in the app: start in a 4D world, as now, and turn the features on one by one
+      (theoretical physics on or off, ...); other theories' models (philosophy) as alternatives.
+- [ ] (from ISS-127) PARKED (author, 27 Nov 15:55: "a stretch ... only look into this if it makes sense from a visualization
+      perspective"): thoughts and chats shown as the mind's parallel universes, reached with the Televator, as
+      the mind's universes are; the chat model's threads, forks and drifts as the branches. Tagged where it was
+      said (Me/chats, the USC session of 27 Nov). For when USM's options and Neovim come.
+- [ ] (from ISS-127) (author, 28 Nov 16:xx: "move the 'final' refactor of USM to USC ... where you have some choices, where possible
+      implement both with option in settings ... so the question has a screen reference ... we can always remove them
+      later ... would massively speed things up AND maintain my control") The USM refactor under USC. Instead of
+      rounds of "have we covered everything" with H-AL, coverage is computed: every idea (the chats once modelled,
+      ISS-126; this issue's boxes: the eye, the HUD, the cathedral of ISS-077, Pilot2ATC and SpaceEngine's layouts,
+      philosophy (1)-(9)) is a row of the visualisation contract, and USM's views are its witnesses (shown, missing,
+      wrong, unbacked). A choice is not decided in a chat: both are built as options in the settings (as EYE and HUD
+      already are), each declared once in the USM model (sherlock/Usm, the settings generated from it, ISS-141), each
+      with a screen reference (the URL hash that shows it) next to the question. The author decides by looking; the
+      decision is the option's default, recorded; a losing option is removed when he says so. Rules: options are
+      independent (one test per option, not per combination); a display option never changes what a level shows (the
+      theorem already planned above); one Lean process and one browser check at a time. Order: the course and the
+      Atlas (the Atlas's screenshots then follow the refactor as a delta), the chat prototype, the core and the
+      contract, then the refactor; ideas from the chats join as deltas.
+- [ ] (from ISS-127) (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
+      or to route elsewhere (implemented, parked, discarded):
+      20260818_175047 einstein-wireframes: Einstein's classic 4D spacetime wireframes beside the USF's versions; is
+        the USF's bending the same.
+      20260830_150157 emf-projection: The emotional state as a model projected into a 3D EMF of light, feeding back
+        through the eyes; no body sensors.
+      20261120_140700 drift-branches: Drift: the offered options not taken; a branch stack; a graph of thoughts; the
+        Televator (sideways into the mind, wormholes).
+      20261127_033130 usm-body-graphics: USM: the 80K of inner-body graphics in the chats; the UI after Pilot2ATC
+        and SpaceEngine.
+- [ ] (from ISS-127) (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261126_140957
+      dimensions: partly built. 4D, 8D and 11D as the elevator's lamps and the explorer's layers, the limbic 1D as
+      the barrier (the atlas's figures); left: the mind's 3D as a sideways shift at every level.
+      (1 Dec, Copilot: looked at, left for the author: two readings need your choice. Your words (26 Nov): "every
+      level you can then go into the mind, it's a parallel shift ... at the level of planets ... zip into my mind ...
+      think about another universe, then go to another universe in my mind and so on". Today FORWARD offers the 11D
+      MIND reading only on floors without a hall and where the 11D view exists (σ ≥ 7 and the brain, your rule of
+      9 Oct: no 11D view at the quantum floors). (a) The observer's mind: FORWARD ▸ INTO THE MIND on every floor,
+      the floor as you think it (THE MIND's chamber, labelled with the floor), and from there ANOTHER UNIVERSE (the
+      made-up worlds, deep.html) and into the mind again, each shift a level of a stack the moving map draws, BACK
+      unwinding it; the 9 Oct rule stays for the field's 11D view. (b) The field's: lift the 9 Oct rule. And for
+      the theory: tonight's model reads C3 as the fibre over each point of P3 (CompactSpace.syz, open), so "a
+      sideways shift at every level" would be a move along the fibre, not the base; interpretive, for you to judge.)
+- [ ] (from ISS-145) UAT (the author): the 3D cockpit, the dome and the worlds, the arc; the look against Elite and SpaceEngine.
+- [ ] (from ISS-151) THE AUTHOR'S REVIEW of the spec (DEV decision), then the build: the fork scene, `chain=` in the address, the depth
+      in WHEREAMI and the moving map, thinker cards, a small Lean `Chain` with the books' theorems.
+- [ ] (from ISS-151) SHERLOCK, THE BOOKS AGAINST THE VISUALS, both ways: every thinker and idea in the books (the philosophy book's
+      Appendix C first) shown somewhere in the machine; every one the machine shows in a book. Found already: Zhuangzi,
+      Everett and Bostrom (in the spec) are in no book; Gabriel, Hofstadter, Indra's net (Huayan) and Cantor are in the
+      philosophy book only; Hall.lean's doors are russell, gabriel and cantor. A thinker not in a book is the author's
+      to add to a book first (a new version, never a published paper edited in place), or dropped from the app.
+      (3 Dec, Copilot) The check, built: `make -C sherlock thinkers` (sherlock/thinkers.py reads the names: the
+      Philosophers' Ledger's figures, the TIME axis's philosophy band and the Great Hall's doors, and which of the 17
+      books mention each; sherlock/ThinkersQueries.lean pins the gaps both ways). The ledger's figures shown nowhere:
+      Köhler and Lewin (the TIME axis has their school, Gestalt, not their names). Shown but in no book: four TIME-axis
+      eras, al-Khwarizmi, Fibonacci, the Russian avant-garde, Pop Art / Warhol. In the philosophy book only: most
+      thinkers, and the Hall's Gabriel (Cantor is in other books too). The spec's Zhuangzi, Everett and Bostrom are not
+      in the machine yet, so not in the check.
+- [ ] (from ISS-151) (for the author) The gaps above: add Köhler and Lewin to the TIME axis (or say the school is enough); the four eras
+      to a book (the mathematics book for al-Khwarizmi and Fibonacci, the music and arts book for the avant-garde and
+      Pop Art), or drop them from the TIME axis. The pinned theorems change when you do.
+- [ ] (the threads queued to ISS-127 and ISS-151, each its box here since the fold; each to the rebuild's stage C
+      unless said)
+- [ ] 20261006_190130 app-explorer: the app as an explorer: the great hall as the atrium standard (the chambers), the
+      BRECVEMA mechanisms on the poke, Soma World, a Gestalt presentation; Neovim PROVE (USC's side).
+- [ ] 20261008_190711 app-design: the machine's design as one: questions to the machine, fractals, the mini golf's
+      basins, the blueprint, the look, navigation, the somagram, the elevator, flying, 3D and stereo, the mind as a place
+      (the draft's rules and modes are its answer; the mind waits for the 7D to 11D aspects).
+- [ ] 20261121_220226 body-voyage: a mini sub through the whole body (the vessel in the body's shape): the vessels, the
+      BioVisions look, fluorescence; the voyage, rebuilt as a journey of the model.
+- [ ] 20261121_220226 shrink-by-zoom: shrinking through the smallest vessels with the zoom (the televator), what the
+      screen shows from level to level; being human at the human level.
+- [ ] 20261126_140957 visual-audit: prove the app shows what the thesis says, from screenshots and on-screen labels,
+      neuro-symbolically: the app's audit holding THE RULES (stage B and C's checks).
+- [ ] 20260818_175047 einstein-wireframes: Einstein's 4D spacetime wireframes beside the USF's own (is the bending the
+      same?): a place's view at the levels where gravity is.
+- [ ] 20261127_033130 usm-body-graphics: the inner-body graphics the chats describe (about 80K of them), and the UI
+      after Pilot2ATC and SpaceEngine: the body's places to 20 (the coverage), the shell's look.
 - [ ] THE REBUILD, stage B, THE SHELL: HANGAR, the modes, the escape route, LEVEL › PLACE, back is history, the
       televator the only way between levels; read from usm.json, the existing views plugged in. Checked: the app's audit.
 - [ ] THE REBUILD, stage C, THE VIEWS, one renderer at a time, to THE RULES (the worlds' pages, D-10 among them; the
