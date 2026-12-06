@@ -206,7 +206,7 @@ proposed for each place; "?" marks a call for the author.
 | GE-GLA | Glarus, the terrain | geological | terrain.html |
 | GE-DLT | the delta (BRANCHING) | geological | filaments.html?preset=delta |
 | PL-T01, PL-T02, PL-T03 | T-1 the moon, T-2 Terra, T-3 the giant | planetary | moon.html, planet.html |
-| PL-T04, PL-T05 | T-4 the asteroid, T-5 the comet (no small-body level in the registry: ?) | planetary | small.html |
+| PL-T04, PL-T05 | T-4 the asteroid, T-5 the comet (types asteroid, comet) | planetary | small.html |
 | PL-PLU | the mantle plumes (TUBES) | planetary | filaments.html?preset=plumes |
 | OS-T00 | T-0, the system | orbital system | system.html |
 | CO-WRM | the wormhole | compact object | wormhole.html |
@@ -228,10 +228,13 @@ proposed for each place; "?" marks a call for the author.
 | THE OBSERVATORY | the dome over Glarus (the sky), the deep sky's eyepiece, the map of the worlds | sky.html; stop `worlds` |
 | THE ENGINE ROOM | the settings, the maintenance deck, the screens (tiles, sideways, the overview) | index.html?screen=engine and its neighbours |
 | THE CHANGING ROOM | the costumes: a body per level | changing.html (ISS-157's stray) |
-| THE LAB (new name ?) | the simulator, the generators' bench (the builders' layer, run by hand) | sim.html; filaments.html as a bench |
-| A SCANNER (new ?) | the body map, the field around you: the crew's own body read | bodymap.html, aura.html (ISS-157's stray) |
+| THE LAB | the simulator, the generators' bench (the builders' layer, run by hand) | sim.html; filaments.html as a bench |
+| THE SCANNER | the body map, the field around you: the crew's own body read | bodymap.html, aura.html (ISS-157's stray) |
 
-**Journeys** (a renderer's run, not places): THE VOYAGE (inside the body, in a smaller craft: a second vessel ?),
+**The vessel** (the author, 6 Dec): ONE vessel, picked at the start as an aircraft in MSFS; it IS a somatic field: its
+rooms never change, its SHAPE does, per level (Vessel.shape.Level: ship.js's forms, BECOME, already one per level).
+
+**Journeys** (a renderer's run, not places): THE VOYAGE (inside the body: the same vessel, the body's shape),
 FLY (stop `flight`: the levels flown), the cockpit's two expeditions.
 
 **Documents** (about a level, a type or a place): the books and papers, the atlas's plates, the charts, the thoughts

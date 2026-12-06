@@ -11999,4 +11999,14 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       Model.has.Level, matching through shared registry levels; a place always in a registry level, its code the
       level's letters and its own (HV-HRT); the 31 codes proposed (QF quantum foam ... WB whole brain, HV human ... CW
       cosmic web, OU observable universe), for the author to check.
+- [x] (6 Dec 20:4x) Q6, the draft's 3.5 (everything the app has, sorted). THE AUTHOR: the two new rooms, THE LAB and A
+      SCANNER, yes. ONE vessel, as in MSFS: you pick the vessel at the start; the default vessel's form already
+      depends on the level, so it changes per level, but the vessel IS a somatic field: its rooms do not change, only
+      its shape. T-4 and T-5: places at the planetary level, of type asteroid and comet.
+- [x] (6 Dec 20:5x) BRAINSTORM (the author, for chat): one app with MODES rather than several apps. SpaceEngine has a
+      planetarium mode and a flight mode; MSFS starts with a general menu, FREE FLIGHT to configure the plane and the
+      flight plan, and once you hit FLY the app turns into a different beast, with different options as you continue,
+      pause or stop. (This also answers ISS-157's "4 apps?" discussion.)
+- [ ] IDLE (the author, 6 Dec: "my app is in flight mode, heavy GPU: it needs a timeout for no user activity, else it
+      fries my GPU all night"): a heavy view with no input for a while stops drawing (paused, any key to go on).
 - [ ] PHASE 1 (Copilot, after the review): Usm/Place.lean, the per-floor table proved, the gaps printed.
