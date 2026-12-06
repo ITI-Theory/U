@@ -12052,4 +12052,22 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
 - [x] (6 Dec 21:4x) THE RULES, agreed (the author: "looks good"): ten, in the draft's 3.7: escape; one place, named;
       levels only by televator; back is history; modes; spare the GPU; one model; live by default; one vessel; honest
       labels. The rebuild's checklist, each checked in Lean or by the app's audit.
-- [ ] PHASE 1 (Copilot, after the review): Usm/Place.lean, the per-floor table proved, the gaps printed.
+- [x] (6 Dec 21:5x) THE PLAN and THE TARGET. Copilot proposed four phases (the model in Lean; the shell: HANGAR, the
+      modes, the escape route; the views one renderer at a time; the paper alongside). THE AUTHOR: "or make sure all is
+      in git, label it, and just do the lot ... cut down on full builds ... why not?". The target per level: "20 on every
+      level ... are you sure?? let's chat"; the minimum "at least one ... at least a televator per level, correct?".
+      Coverage printed from the draft's 3.5 (28 named places, 31 levels): 11 levels have a place besides the view, 20
+      none; the most, the planetary level (6), the brain and the human (5 each; the voyage's 28 body places and the
+      deep sky's 18 objects not yet counted one by one). Copilot's view below.
+- [x] (6 Dec 22:0x) DECIDED (the author): on MAIN, after a tag (`pre-usm-rebuild`); start tonight; the TARGET 20 places
+      on every level (the coverage prints the gaps to it), the MINIMUM a rule (every level its view and a televator);
+      not one issue at a time, nor one hit: a few stages, each checked before the next ("at some points it IS quicker to
+      make sure everything is working before the next stage"); full builds cut to the end.
+- [ ] THE REBUILD, stage A, THE MODEL (Copilot, from 6 Dec): the 31 levels' codes in registry/levels (the master); the
+      places, the vessel and its rooms in the registry; a translator, Usm/Model.lean with THE RULES about the model as
+      theorems (codes unique, every level its view and a televator, a place's types at its level, the journeys valid),
+      the coverage against 20; `lake exe usm` writes usm.json for the app. Checked: `make -C sherlock usm`.
+- [ ] THE REBUILD, stage B, THE SHELL: HANGAR, the modes, the escape route, LEVEL › PLACE, back is history, the
+      televator the only way between levels; read from usm.json, the existing views plugged in. Checked: the app's audit.
+- [ ] THE REBUILD, stage C, THE VIEWS, one renderer at a time, to THE RULES (the worlds' pages, D-10 among them; the
+      explorer's stops; the cockpit; the atlas); one full build at the end.
