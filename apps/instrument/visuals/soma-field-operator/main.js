@@ -1,3 +1,4 @@
+import { idleMinutes, setIdleMinutes } from './idle.js';
 import './theme.js';
 import { startFxOverlay, fxSelect } from './fx-overlay.js';
 import { beatSelect } from './beat.js';
@@ -3394,6 +3395,9 @@ televator.update();
       try { startDim.value = localStorage.getItem('soma-start-dim') || '11'; } catch { /* private mode */ }
       startDim.addEventListener('change', () => { try { localStorage.setItem('soma-start-dim', startDim.value); } catch { /* private mode */ } });
     }
+    // SETTINGS › IDLE PAUSE (idle.js; ISS-160): minutes with nothing touched and nothing playing before the drawing stops
+    const idleSel = document.getElementById('idle-minutes');
+    if (idleSel) { idleSel.value = String(idleMinutes()); idleSel.addEventListener('change', () => setIdleMinutes(Number(idleSel.value))); }
     // SETTINGS › LOOK (bio-look.js): NEON or WARM, for every window
     const lookSel = document.getElementById('bio-look');
     if (lookSel) import('./bio-look.js').then(({ bioLook, setBioLook, onBioLook }) => {

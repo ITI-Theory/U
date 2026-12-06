@@ -250,6 +250,25 @@ ISS-157's strays and uncounted pages, so: the changing room and the scanner are 
 worlds' map the observatory's; FLY a journey; the landscape and the golf later; the eight generator pages places; the
 thought hall and course later; thoughts.html documents; the graph and the board USC's.
 
+### 3.6 Modes (the author, 6 Dec: one app with modes, not several apps)
+
+After SpaceEngine (a planetarium mode and a flight mode) and MSFS (a menu; FREE FLIGHT to set the aircraft and the
+flight plan; FLY, and the app becomes another beast, its options CONTINUE, PAUSE, STOP). A mode is how the renderers
+behave around the one model:
+
+| Mode | What | GPU |
+|---|---|---|
+| HANGAR | the start: pick the vessel (its look), the start place and the destination (the flight plan) | light |
+| ATLAS | browse: levels, places, charts, plates, the library (the Soma Atlas lives here) | light |
+| FLIGHT | FLY pressed: the cockpit, a journey running; CONTINUE, PAUSE, STOP; no settings but the cockpit's | heavy |
+| PAUSED | the frame held, the EFB, the map and the charts still open (MSFS's active pause) | near none |
+| ARRIVED | the journey's end: the debrief, back to HANGAR or on | light |
+
+HANGAR → FLY → FLIGHT ⇄ PAUSED → ARRIVED → HANGAR; ATLAS from HANGAR and from PAUSED. The rules: FLY only with a
+valid flight plan (3.3's `journey_valid`, at the button); every mode has a way back to HANGAR; FLIGHT goes to PAUSED
+by itself when idle: no input for the time set in SETTINGS (15 minutes by default), the clock running only while
+nothing plays (a journey or a film playing counts as watched, as a film on the TV).
+
 ## 4. Builders and generators versus the app
 
 The line the model draws (the author: "separate out what is builders/generators vs the app"):
@@ -262,6 +281,8 @@ The line the model draws (the author: "separate out what is builders/generators 
 | THE STAGES | the 3D chambers: (state) → a frame | atrium3d.js, cathedral3d.js, flight3d.js, tunnel3d.js ... | their own canvas |
 | THE APP | navigation, the cockpit, the HUD, the EFB, settings | explorer.js, cockpit3d.js, ship.js, main.js | reads usm.json; never a hand-kept list of what exists |
 | THE RENDERERS (6 Dec) | one model, several renderings: the Soma Machine (live), the cockpit's tours (a journey, live), the River Film (a journey, offline, to frames), the Soma Atlas (the model as pages) | the app; the film's build; the atlas's book | a scene is a place: live by default, baked only where a renderer cannot afford live |
+| THE SOURCES (6 Dec) | what the builders take in besides the model: real footage (a drone over a river), the outside simulators (MSFS for the globe, SpaceEngine for space), the registry, NextKB, the anatomy, the terrain | bld/'s downloads; ISS-112 | each with its licence: publishable, or private only (MSFS's footage, SpaceEngine's soundtrack) |
+| THE SCORE AND THE MUSIC (6 Dec) | the score: the clock a journey runs on (the modes over time, thresholds, phases; ISS-112 one clock); music a renderer of it: MIDI out to Ableton (done, ISS-073), the author's own sound (ISS-118, ISS-124); the USM helps SCORE a piece: a journey played, its music written to it | midi-out.js, score.js; ISS-107, ISS-119 | the film = a journey rendered twice on one clock: frames and music |
 
 The rule that keeps it: **the app never hard-codes a list that Lean writes.** A check (in check:sitemap) fails if a
 place in the app is not in usm.json or the other way round.

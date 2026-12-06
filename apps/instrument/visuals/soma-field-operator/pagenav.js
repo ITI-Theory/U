@@ -3,6 +3,7 @@
 // PAGES ▾, every page by its group, and ROOMS ▾, every room (ISS-153: the places' own, the nightclub, the observatory). Top centre by default; a page whose top centre is taken (the voyage's compass)
 // says <meta name="pagenav" content="bottom">. Hidden in a frame, with ?ui=clean, and while the page is in its own
 // clean or projecting mode (body.clean, body.show-mode).
+import './idle.js';
 import { GROUPS, ROOMS, THEMED } from './pages.js';
 import { bindSwitches } from './theme.js';
 import { startFxOverlay, fxSelect } from './fx-overlay.js';

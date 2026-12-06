@@ -12007,6 +12007,35 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       planetarium mode and a flight mode; MSFS starts with a general menu, FREE FLIGHT to configure the plane and the
       flight plan, and once you hit FLY the app turns into a different beast, with different options as you continue,
       pause or stop. (This also answers ISS-157's "4 apps?" discussion.)
-- [ ] IDLE (the author, 6 Dec: "my app is in flight mode, heavy GPU: it needs a timeout for no user activity, else it
+- [x] IDLE (the author, 6 Dec: "my app is in flight mode, heavy GPU: it needs a timeout for no user activity, else it
       fries my GPU all night"): a heavy view with no input for a while stops drawing (paused, any key to go on).
+      (6 Dec 21:0x) THE AUTHOR: a SETTING, as in Windows' settings; 15 minutes by default; and a flight, like a film on
+      the TV, is not touched for its whole length: so the idle clock runs only while nothing plays (a 60-minute film
+      pauses at 60 + 15). No separate cap. Build it now.
+      (6 Dec 21:3x, Copilot: done. idle.js, loaded on every page (main.js, pagenav.js): no input for SETTINGS › IDLE
+      PAUSE (5, 15, 30, 60, 120 minutes or never; 15 by default) and nothing playing, and every drawing loop is held
+      (requestAnimationFrame queued) under a quiet veil; any key or the mouse goes on. Playing: a tour (tour.js
+      `playing`), the cockpit's journey (`flying`), a video or audio element. Input or playing in any of the app's
+      windows keeps them all awake. check:settings: the default and a kept choice; frames 5 a second, 1 paused, 5 again.)
+- [x] (6 Dec 21:0x) MODES, yes (the author): written into the draft (3.6): HANGAR, ATLAS, FLIGHT, PAUSED, ARRIVED.
+- [x] (6 Dec 21:1x) AN EXAMPLE (the author, for chat): bld/deep-d10.png, the deep sky's D-10. "Do all the links make
+      sense? Back to Glarus? A plate that contains too much ... nav boxes around levels, and objects within that level
+      ... the two hierarchy levels are not hyper obvious." Copilot: four ways out on one page (the page strip, the
+      worlds' row T-0 to T-5 and D, the picker grouped by level, "◂ back to Glarus"), mixing a place's view, a level's
+      catalogue and siblings of another kind; "back to Glarus" is a story link (the observatory's dome is over Glarus),
+      a jump from a stellar place to a geological one with no televator. In the model: each D object is a place at its
+      own level (3.5's "?" answered); the page shows ONE place and names LEVEL › PLACE on two plain lines; its siblings
+      are the places on its level (doors); another level only by the televator; "back" is where you came from (history),
+      never a fixed place; the catalogue of every D by level is the ATLAS mode's (a chart of the level), not the place's
+      page. A rule for 3.3: no link between places on different levels except through a televator (the site map's
+      check can then flag "back to Glarus").
+- [x] (6 Dec 21:2x) THE AUTHOR, for the architecture: the River Film (2021 or so) came before AI; it had MIDI to link
+      things. The visuals were to be real footage: a drone for a river, a flight simulator for the globe (MSFS: private
+      only, its copyright), SpaceEngine for space: that is where the simulator side comes from. And the music: the USM
+      used to help SCORE the piece ("should be in the design doc already"). Copilot: music is in the issues (ISS-107,
+      ISS-112 one clock for SpaceEngine and Ableton, ISS-118, ISS-119, ISS-124; MIDI OUT done, ISS-073) but was NOT in
+      the ISS-160 draft: added (section 4): SOURCES beside the builders (real footage, the outside simulators, each with
+      its licence: private or publishable), and the SCORE as the clock a journey runs on, MUSIC a renderer of it (MIDI
+      to Ableton) beside the app, the film and the atlas. To put to H-AL once the architecture is cleaner (the chats on
+      the film's origins and its music).
 - [ ] PHASE 1 (Copilot, after the review): Usm/Place.lean, the per-floor table proved, the gaps printed.

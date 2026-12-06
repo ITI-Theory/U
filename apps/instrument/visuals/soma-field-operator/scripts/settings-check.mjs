@@ -331,6 +331,26 @@ const offBeats = await pokesOver('level=human-vertebrate&dim=4&heart=off', 2000)
 ok(humanBeats >= 2 && humanBeats <= 6, `HEART BEAT: the heart pokes the field at the human scale (${humanBeats} in 3 s)`);
 ok(starBeats === 0 && offBeats === 0, `HEART BEAT: none at the star (${starBeats}), none when off (${offBeats})`);
 
+// THE IDLE PAUSE (idle.js; ISS-160): SETTINGS › IDLE PAUSE, 15 minutes by default, kept; paused, the drawing stops
+// (requestAnimationFrame held) under a veil; a key goes on; a tour playing is watched, not idle
+{
+  const frames = () => page.evaluate(() => new Promise(r => { let n = 0; const t0 = performance.now(); (function f() { n++; if (performance.now() - t0 < 1500) requestAnimationFrame(f); })(); setTimeout(() => r(n), 2000); }));
+  const set = v => page.evaluate(x => { const s = document.getElementById('idle-minutes'); s.value = x; s.dispatchEvent(new Event('change')); }, v);
+  const first = await page.evaluate(() => [document.getElementById('idle-minutes').value, window.somaIdle.minutes]);
+  await set('60');
+  const kept = await page.evaluate(() => [localStorage.getItem('soma-idle-minutes'), window.somaIdle.minutes]);
+  await set('15');
+  ok(first.join() === '15,15' && kept.join() === '60,60', `IDLE PAUSE: 15 minutes by default, a choice kept (${first} then ${kept})`);
+  const before = await frames();
+  await page.evaluate(() => window.somaIdle.pause());
+  const during = await frames();
+  const veil = await page.evaluate(() => getComputedStyle(document.querySelector('.soma-idle-veil')).display);
+  await page.keyboard.press('Shift');
+  await page.waitForTimeout(300);
+  const after = await frames();
+  ok(before > 2 && during <= 1 && veil === 'flex' && after > 2, `IDLE PAUSE: the drawing stops under a veil, a key goes on (frames ${before}, ${during} paused, ${after})`);
+}
+
 // a hidden element is not drawn (a class's display once overrode `hidden`: the BOOK panel, the two screens' card and
 // the phone's tabs showed with their settings off, and the audit read their INTERPRETIVE at 4D; ISS-127)
 const drawnHidden = await page.evaluate(() => [...document.querySelectorAll('[hidden]')]

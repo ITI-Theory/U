@@ -17,6 +17,7 @@ import { rooted, setRooted, clearanceOk, setWho, PROFILES } from './who.js';
 import { teletype, trill, bleep, boot } from './nostromo.js';
 import { EVIDENCE_LABELS, createTourPlayer, extractTourBlock, parseTourBlock, presetIds, presetTour, resolveTour } from './tour.js';
 import { askSherlock, askSherlockLive, sherlockHud } from './sherlock-ask.js';
+import { whilePlaying } from './idle.js';
 
 const STORAGE = {
   mode: 'mother-mode',
@@ -248,6 +249,7 @@ export function createMother({ getContext }) {
     voice,
     narration: () => ({ speak: speakInput.checked, persona: persona(), bridge: modeSelect.value === 'api' ? bridgeUrl() : '' }),
   });
+  whilePlaying(() => tourPlayer.playing);   // a tour playing is watched: the idle pause waits for its end
   // Deferred so the 3D view and its hash handling are ready before the first stop.
   setTimeout(() => tourPlayer.fromHash(), 0);
   // the guide (ISS-110) from anywhere: the tours as tabs, MY ROUTE; and a tour by id (the welcome)

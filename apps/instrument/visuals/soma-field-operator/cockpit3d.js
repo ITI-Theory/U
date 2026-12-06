@@ -23,6 +23,7 @@ import { DEFAULT_ROUTE, OLD_DEFAULTS, ROUTES } from './route-default.js';
 import { WORLDS, createWorld, worldForFloor } from './worlds.js';
 import { stereoMode, setStereoMode, renderStereo, STEREO_VIEW_MODES, cappedRatio, adaptiveQuality } from './stereo-depth.js';
 import { toneWorld, lookOf, bioLook, onBioLook } from './bio-look.js';
+import { whilePlaying } from './idle.js';
 
 const HUD = '#ff9a2e', CYAN = '#5ee7ff';
 const WORLD_IDS = ['t1', 't2', 't3', 't4', 't5'];
@@ -1045,6 +1046,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   const ROUTE = 'soma-route';
   const flown = [];                                           // { from, to, at } floor indices, this flight
   let flying = false;
+  whilePlaying(() => flying);                                 // a journey flying is watched: no idle pause till it ends
   const readRoute = () => { try { return JSON.parse(localStorage.getItem(ROUTE) || '[]'); } catch { return []; } };
   const writeRoute = r => { try { localStorage.setItem(ROUTE, JSON.stringify(r.slice(0, 24))); } catch { /* private mode */ } dispatchEvent(new CustomEvent('soma-route')); };
   const floorOfView = v => floors.findIndex(f => f.id === new URLSearchParams(v).get('level'));

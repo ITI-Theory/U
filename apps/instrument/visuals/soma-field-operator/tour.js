@@ -462,5 +462,5 @@ export function createTourPlayer({ voice, narration }) {
   // main.js normalises the hash in its own hashchange handler, so read the URL the event carried.
   addEventListener('hashchange', event => fromHash(new URL(event.newURL).hash));
 
-  return { play, end, fromHash, guide: showGuide, get active() { return Boolean(tour); } };
+  return { play, end, fromHash, guide: showGuide, get active() { return Boolean(tour); }, get playing() { return Boolean(tour) && auto; } };
 }
