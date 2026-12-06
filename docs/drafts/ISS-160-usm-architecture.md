@@ -291,6 +291,24 @@ the modes' graph, and a checked element on every page (the app's audit); FLIGHT 
 by itself when idle: no input for the time set in SETTINGS (15 minutes by default), the clock running only while
 nothing plays (a journey or a film playing counts as watched, as a film on the TV).
 
+### 3.7 THE RULES (agreed with the author, 6 Dec: what every page and mode keeps; the rebuild's checklist)
+
+Each to be checked: in Lean where it is about the model (places, levels, ways, modes), by the app's audit where it is
+about the screen.
+
+1. **ESCAPE**: wherever you are, a visible way out (a menu, or in a film, a tour or 3D the floating taskbar on a move
+   of the mouse), and Esc, always.
+2. **ONE PLACE, NAMED**: a view shows one place, LEVEL › PLACE on two plain lines, the codes beside the names.
+3. **LEVELS ONLY BY TELEVATOR**: the siblings are the places on the same level; another level only through the
+   televator.
+4. **BACK IS HISTORY**: back returns where you came from, never to a fixed place.
+5. **MODES**: HANGAR, ATLAS, FLIGHT, PAUSED, ARRIVED; FLY only with a valid flight plan; settings only outside FLIGHT.
+6. **SPARE THE GPU**: a heavy mode pauses when idle (idle.js, done 6 Dec).
+7. **ONE MODEL**: the app never hard-codes a list the model holds (places, journeys, rooms, charts).
+8. **LIVE BY DEFAULT**: a scene is drawn live; baked only where a renderer cannot afford live.
+9. **ONE VESSEL**: picked in HANGAR, its shape per level, its rooms fixed.
+10. **HONEST LABELS**: what is made up says so; what is interpretive says so (THEORY-STATUS's labels).
+
 ## 4. Builders and generators versus the app
 
 The line the model draws (the author: "separate out what is builders/generators vs the app"):

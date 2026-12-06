@@ -12049,4 +12049,7 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       REBUILD THE LOT from it. And a rule from using the app: WHEREVER I AM, AN ESCAPE ROUTE. In a film there can be no
       menu, but there can be the floating taskbar: "just make sure there is something there ... that's what I mean by
       architecture". Written into the draft (3.6, the rules): every mode and every renderer has a visible way out.
+- [x] (6 Dec 21:4x) THE RULES, agreed (the author: "looks good"): ten, in the draft's 3.7: escape; one place, named;
+      levels only by televator; back is history; modes; spare the GPU; one model; live by default; one vessel; honest
+      labels. The rebuild's checklist, each checked in Lean or by the app's audit.
 - [ ] PHASE 1 (Copilot, after the review): Usm/Place.lean, the per-floor table proved, the gaps printed.
