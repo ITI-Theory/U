@@ -1,4 +1,5 @@
 id: molecular
+code: MO  # the level's two letters (ISS-160): a place's code begins with them
 label: Molecular
 sector: network
 length_scale: 10^-9 m

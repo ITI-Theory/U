@@ -37,4 +37,5 @@ procedures:
   - { id: lexicon, what: "NextKB's words for the Any map's classes, in Lean (ASK SHERLOCK's words, LIVE)", run: ["make -C sherlock anymap"], doc: docs/agent/HOWTO.md#anymap }
   - { id: thread-card, what: "a thread's card in the graph: what was said, where in the chat (the bridge reads Me)", run: ["npm run check:graph"], doc: docs/agent/HOWTO.md#bridge }
   - { id: sitemap, what: "every page, role and room reachable, no dead end (the site map in Lean)", run: ["make -C sherlock sitemap"], doc: docs/agent/HOWTO.md#app }
+  - { id: usm, what: "the USM's model: levels, places, rooms, journeys and THE RULES in Lean; usm.json for the app", run: ["make -C sherlock usm"], doc: docs/agent/HOWTO.md#usm }
   - { id: thinkers, what: "the books against the visuals, both ways: the gaps pinned in Lean", run: ["make -C sherlock thinkers"], doc: docs/SHERLOCK.md }

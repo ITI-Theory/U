@@ -1,4 +1,5 @@
 id: dyad
+code: DY  # the level's two letters (ISS-160): a place's code begins with them
 label: Dyad
 sector: collective
 length_scale: 10^1 m

@@ -1,4 +1,5 @@
 id: cellular-synaptic
+code: CS  # the level's two letters (ISS-160): a place's code begins with them
 label: Cellular / Synaptic
 sector: network
 length_scale: 10^-6 m

@@ -1,4 +1,5 @@
 id: species-stellar
+code: SP  # the level's two letters (ISS-160): a place's code begins with them
 label: Species / Stellar
 sector: systemic
 length_scale: 10^11 to 10^16 m

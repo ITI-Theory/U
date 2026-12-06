@@ -1,4 +1,5 @@
 id: society-city
+code: SC  # the level's two letters (ISS-160): a place's code begins with them
 label: Society / City
 sector: collective
 length_scale: 10^3 m

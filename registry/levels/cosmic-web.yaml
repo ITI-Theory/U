@@ -1,4 +1,5 @@
 id: cosmic-web
+code: CW  # the level's two letters (ISS-160): a place's code begins with them
 label: Cosmic Web
 sector: cosmological
 length_scale: 10^26 m

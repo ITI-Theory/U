@@ -1,4 +1,5 @@
 id: string-boundary
+code: SB  # the level's two letters (ISS-160): a place's code begins with them
 label: String / Planck Boundary
 sector: micro-physical
 length_scale: 10^-32 m

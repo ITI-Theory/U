@@ -1,4 +1,5 @@
 id: planetary
+code: PL  # the level's two letters (ISS-160): a place's code begins with them
 label: Planetary
 sector: geological
 length_scale: 10^6 m

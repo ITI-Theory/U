@@ -12063,10 +12063,22 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       on every level (the coverage prints the gaps to it), the MINIMUM a rule (every level its view and a televator);
       not one issue at a time, nor one hit: a few stages, each checked before the next ("at some points it IS quicker to
       make sure everything is working before the next stage"); full builds cut to the end.
-- [ ] THE REBUILD, stage A, THE MODEL (Copilot, from 6 Dec): the 31 levels' codes in registry/levels (the master); the
+- [x] THE REBUILD, stage A, THE MODEL (Copilot, from 6 Dec): the 31 levels' codes in registry/levels (the master); the
       places, the vessel and its rooms in the registry; a translator, Usm/Model.lean with THE RULES about the model as
       theorems (codes unique, every level its view and a televator, a place's types at its level, the journeys valid),
       the coverage against 20; `lake exe usm` writes usm.json for the app. Checked: `make -C sherlock usm`.
+      (6 Dec 23:xx, Copilot: done. registry/levels: the 31 codes. registry/usm.yaml: 79 places (the human 19, the brain
+      25, the cell 3, the molecules 1, the earth 8, the sky 23 with the deep sky's 18 at their levels), 9 doors, the
+      vessel's 8 rooms, the 2 journeys, the ways, the documents, the mind's places for later, USC's pages. sherlock/
+      usm.py translates it and the app's lists; UsmModel.lean proves: the codes unique and well formed, every place on
+      a registry level, every view opens something in the app, the doors on one level, the generators' worlds and the
+      deep sky on their levels, ONE MODEL (everything the app has is held by the model: no stop, page, preset, chamber,
+      voyage place or world left out). Pinned findings: 7 levels in no model, so no view and no televator (the Atlas's
+      drill-downs and the stellar cluster: the minimum fails there); THE MAGICAL TRIP passes the mind's hall (later);
+      route-default.js addresses four of its stops by explorer stops that do not exist (mind, vessel, heart, lung: the
+      cockpit flies them by chamber names). Coverage: 1 level of 31 at 20 places (the brain, 25), the human 19, 546
+      places to make. usm.json in the app's public/model. Found on the way: two deep-sky objects I had put on the wrong
+      level, caught by `deep_on_their_levels`.)
 - [ ] THE REBUILD, stage B, THE SHELL: HANGAR, the modes, the escape route, LEVEL › PLACE, back is history, the
       televator the only way between levels; read from usm.json, the existing views plugged in. Checked: the app's audit.
 - [ ] THE REBUILD, stage C, THE VIEWS, one renderer at a time, to THE RULES (the worlds' pages, D-10 among them; the

@@ -1,4 +1,5 @@
 id: galaxy-cluster
+code: GC  # the level's two letters (ISS-160): a place's code begins with them
 label: Galaxy Cluster
 sector: cosmological
 length_scale: 10^23 m

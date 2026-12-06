@@ -1,4 +1,5 @@
 id: stellar-cluster
+code: SL  # the level's two letters (ISS-160): a place's code begins with them
 label: Stellar / Cluster
 sector: cosmological
 length_scale: 10^16 to 10^23 m

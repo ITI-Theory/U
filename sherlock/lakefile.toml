@@ -212,6 +212,19 @@ srcDir = "../bld/sherlock/lean"
 [[lean_lib]]
 name = "SiteMapQueries"
 
+# The USM's model (ISS-160): registry/usm.yaml and the app's lists (generated: `python usm.py`), THE RULES decided;
+# `lake exe usm ../bld/sherlock` writes usm.json for the app
+[[lean_lib]]
+name = "UsmModelData"
+srcDir = "../bld/sherlock/lean"
+
+[[lean_lib]]
+name = "UsmModel"
+
+[[lean_exe]]
+name = "usm"
+root = "Tools.UsmExport"
+
 # The books against the visuals (ISS-151): the names (generated: `python thinkers.py`), and what is missing where
 [[lean_lib]]
 name = "ThinkersData"

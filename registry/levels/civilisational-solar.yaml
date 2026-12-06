@@ -1,4 +1,5 @@
 id: civilisational-solar
+code: CV  # the level's two letters (ISS-160): a place's code begins with them
 label: Civilisational / Solar
 sector: systemic
 length_scale: 10^6 to 10^11 m

@@ -1,4 +1,5 @@
 id: human-group
+code: HG  # the level's two letters (ISS-160): a place's code begins with them
 label: Small Group / Crowd / Assembly
 sector: collective
 length_scale: 10^1 to 10^3 m

@@ -1,4 +1,5 @@
 id: nuclear
+code: NU  # the level's two letters (ISS-160): a place's code begins with them
 label: Nuclear
 sector: micro-physical
 length_scale: 10^-15 m

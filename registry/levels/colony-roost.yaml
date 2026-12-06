@@ -1,4 +1,5 @@
 id: colony-roost
+code: CR  # the level's two letters (ISS-160): a place's code begins with them
 label: Colony / Roost
 sector: named-solution
 length_scale: 10^3 m

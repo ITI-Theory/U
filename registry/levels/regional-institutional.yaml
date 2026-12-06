@@ -1,4 +1,5 @@
 id: regional-institutional
+code: RI  # the level's two letters (ISS-160): a place's code begins with them
 label: Regional / Institutional
 sector: systemic
 length_scale: 10^4 to 10^5 m

@@ -1,4 +1,5 @@
 id: local-circuit
+code: LC  # the level's two letters (ISS-160): a place's code begins with them
 label: Local Circuit
 sector: network
 length_scale: 10^-3 to 10^-1 m

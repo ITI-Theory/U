@@ -1,4 +1,5 @@
 id: orbital-system
+code: OS  # the level's two letters (ISS-160): a place's code begins with them
 label: Orbital System
 sector: systemic
 length_scale: 10^9 m

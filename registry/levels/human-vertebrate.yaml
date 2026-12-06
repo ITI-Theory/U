@@ -1,4 +1,5 @@
 id: human-vertebrate
+code: HV  # the level's two letters (ISS-160): a place's code begins with them
 label: Human / Vertebrate
 sector: organismal
 length_scale: 10^0 m

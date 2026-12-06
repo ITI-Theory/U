@@ -1,4 +1,5 @@
 id: geological
+code: GE  # the level's two letters (ISS-160): a place's code begins with them
 label: Geological
 sector: geological
 length_scale: 10^5 m

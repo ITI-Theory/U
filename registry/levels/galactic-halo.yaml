@@ -1,4 +1,5 @@
 id: galactic-halo
+code: GH  # the level's two letters (ISS-160): a place's code begins with them
 label: Galactic Halo
 sector: cosmological
 length_scale: 10^22 m

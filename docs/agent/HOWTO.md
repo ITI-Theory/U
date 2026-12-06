@@ -112,6 +112,17 @@ and the `microphone` permission give a test tone (about 400 Hz; check:cymatics);
 pure function (beat.js `midiBeat`, in check:explorer). A filter is one more branch of fx.js's shader, appended to
 `FX_MODES` (the index is the mode): the explorer, the simulator and the overlay on every page take it from there.
 
+## usm: the USM's model (ISS-160)
+
+What the Soma Machine shows is a model, not a list in the app: registry/usm.yaml (the places by code, their `views`,
+the doors, the vessel's rooms, the journeys), with registry/levels (the master: each level's two-letter `code`) and
+registry/models (a level a model includes has its view and the televator). `make -C sherlock usm`: sherlock/usm.py
+translates it and the app's own lists (stops, voyage places, presets, chambers, roles, pages, worlds); UsmModel.lean
+decides THE RULES (codes, levels, doors, every view opens, ONE MODEL: everything the app has is held; the minimum and
+the journeys' findings pinned) and prints the coverage against 20 places a level; `lake exe usm` writes usm.json
+(copied to the app's public/model). A new page, stop or place: add it to registry/usm.yaml, or the build fails
+(`one_model`). The architecture and the rules: docs/drafts/ISS-160-usm-architecture.md.
+
 ## sweep: press every button of every view
 
 `npm run check:buttons`, on a frozen build so a file save does not reload the page: `npx vite build --outDir

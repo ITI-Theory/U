@@ -1,4 +1,5 @@
 id: compact-object
+code: CO  # the level's two letters (ISS-160): a place's code begins with them
 label: Compact Object
 sector: cosmological
 length_scale: 10^3 to 10^10 m
