@@ -286,7 +286,8 @@ await page.waitForFunction(() => window.ship?.form.id === 'marble', null, { time
 ok((await page.evaluate(() => window.ship.form)).id === 'marble', 'the address: ?become=marble (over the landscape, the state)');
 ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
 
-// START (ISS-145 phase 5): the setting sends a fresh start to the ship; an address, ?start=worlds and the default never
+// START (ISS-145 phase 5): the setting sends a fresh start to HANGAR (the default, 7 Dec), the ship or a room; an address
+// and ?start=worlds never
 // (a redirect is waited for, up to 15 s: on a busy machine it lands late; a page that should stay is given 2.5 s to move)
 const at = async (url, key, expect = '/index.html') => {
   const p = await browser.newPage({ viewport: { width: 1000, height: 700 } });
@@ -298,7 +299,10 @@ const at = async (url, key, expect = '/index.html') => {
   await p.close();
   return path;
 };
-ok((await at('/index.html', '')) === '/index.html', 'START by default: the worlds (index.html stays)');
+ok((await at('/index.html', 'hangar', '/hangar.html')) === '/hangar.html', 'START: HANGAR: a fresh start goes to HANGAR');
+ok((await page.evaluate(async () => { localStorage.removeItem('soma-start'); return (await import('./start.js')).startChoice(); })) === 'hangar',
+  'START by default: HANGAR (ISS-160, 7 Dec; start.js with nothing chosen)');
+ok((await at('/index.html', 'worlds')) === '/index.html', 'START: THE WORLDS: index.html stays');
 ok((await at('/index.html', 'vessel', '/ship.html')) === '/ship.html', 'START: THE VESSEL: a fresh start goes to the ship');
 ok((await at('/index.html#level=stellar', 'vessel')) === '/index.html', 'an address opens where it says, whatever the start');
 ok((await at('/index.html?start=worlds', 'vessel')) === '/index.html', '?start=worlds (the ship\'s way back) never bounces');

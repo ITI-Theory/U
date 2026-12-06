@@ -113,7 +113,7 @@ doors:
 # THE VESSEL (one, picked in HANGAR; its shape per level, its rooms fixed: the author, 6 Dec). Each room's views.
 vessel:
   name: THE VESSEL
-  views: ["ship.html"]
+  views: ["hangar.html", "ship.html"]   # HANGAR: the start, where the vessel is picked and the flight planned
   rooms:
     - {id: cockpit, name: THE COCKPIT, views: ["ship.html?view=cockpit", "chart.html", "efb.html", "keys.html", "index.html#voyage=score", "index.html?screen=cockpit", "index.html?screen=remote"]}
     - {id: library, name: THE LIBRARY, views: ["library.html", "library.html?shelf=books", "library.html?shelf=papers"]}

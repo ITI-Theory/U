@@ -26,7 +26,7 @@ def levelJson (l : Level) : String :=
   "{" ++ s!"\"id\": {jstr l.id}, \"code\": {jstr l.code}, \"sector\": {jstr l.sector}, \"lo\": {l.lo}, \"hi\": {l.hi}, \"view\": {l.view}, \"places\": {count l.id}" ++ "}"
 
 def placeJson (p : Place) : String :=
-  "{" ++ s!"\"code\": {jstr p.code}, \"name\": {jstr p.name}, \"level\": {jstr p.level}, \"world\": {jstr p.world}, \"views\": {jviews p.views}" ++ "}"
+  "{" ++ s!"\"code\": {jstr p.code}, \"name\": {jstr p.name}, \"level\": {jstr p.level}, \"world\": {jstr p.world}, \"views\": {jviews p.views}, \"addresses\": {jarr (p.addresses.map jstr)}" ++ "}"
 
 def main (args : List String) : IO UInt32 := do
   let out : System.FilePath := args.headD "../bld/sherlock"

@@ -12142,6 +12142,10 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       same?): a place's view at the levels where gravity is.
 - [ ] 20261127_033130 usm-body-graphics: the inner-body graphics the chats describe (about 80K of them), and the UI
       after Pilot2ATC and SpaceEngine: the body's places to 20 (the coverage), the shell's look.
+- [ ] 20261127_033130 usm-paper: the USM's paper, as Sherlock's: the architecture as a specification (levels, places,
+      types, journeys, the rules; for us first), written alongside the rebuild (the draft's section 6).
+- [ ] 20261127_033130 usm-architecture: this review and the rebuild it decided (the boxes above and below: the three
+      layers, the modes, the escape route, THE RULES, the workflow, the renderers with the film and the music).
 - [ ] THE REBUILD, stage B, THE SHELL: HANGAR, the modes, the escape route, LEVEL › PLACE, back is history, the
       televator the only way between levels; read from usm.json, the existing views plugged in. Checked: the app's audit.
       (7 Dec 00:2x, Copilot) B1, ALL 31 LEVELS A VIEW: registry/models/atlas-31.yaml, the whole Atlas as a model (the
@@ -12149,5 +12153,14 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       `minimum` now a theorem (31 of 31 with a view and the televator). Seen: index.html#level=dyad&model=atlas-31
       shows the dyad, the [T]-Elevator at 10/31, UP to the human group. To rename in the shell: the app still says
       FLOOR where the model says LEVEL.
+      (7 Dec 01:xx, Copilot) B2, HANGAR: hangar.html, the start (the default START now; THE WORLDS, THE VESSEL and the
+      rooms still a choice): THE VESSEL (its form at the start's level, the look, its rooms), THE FLIGHT PLAN (a level,
+      then a place or the level itself; free flight, to a place, or an expedition) checked by the model's rule before
+      FLY (one level: a path of doors; another: the televator; no door, no FLY, the reason said), THE ATLAS (every
+      level by code, its places, the bar to 20, each place opening where the app shows it); FLY opens the cockpit with
+      the plan and starts it (`&fly=1`), CONTINUE the last flight. The model now carries each view's address beside its
+      (kind, key) (the great hall and the brain were both "stop brain"). Checks: check:hangar (9: doors, no door,
+      televator, the waypoint, FLY under way, CONTINUE), check:ship (START: HANGAR by default), sitemap (62, all
+      reachable). Every check's pages start in THE WORLDS unless they choose (check-defaults.mjs).
 - [ ] THE REBUILD, stage C, THE VIEWS, one renderer at a time, to THE RULES (the worlds' pages, D-10 among them; the
       explorer's stops; the cockpit; the atlas); one full build at the end.

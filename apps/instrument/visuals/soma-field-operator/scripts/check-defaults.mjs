@@ -10,11 +10,16 @@ const NAV = Number(process.env.CHECK_NAV_TIMEOUT) || 120000;
 // the buttons sweep lost four views to 30 s)
 const ACT = Number(process.env.CHECK_ACTION_TIMEOUT) || 90000;
 const launch = chromium.launch.bind(chromium);
-const patchPage = page => { page.setDefaultNavigationTimeout(NAV); page.setDefaultTimeout(ACT); return page; };
+// and START: a fresh browser now starts in HANGAR (ISS-160, 7 Dec), so a check that opens a bare index.html would be sent
+// there; every check's pages start in THE WORLDS unless the check sets START itself (its own init script wins: this one
+// only fills an empty choice). The HANGAR default is checked on its own (check:hangar, start.js).
+const START = () => { try { if (localStorage.getItem('soma-start') === null) localStorage.setItem('soma-start', 'worlds'); } catch { /* no storage */ } };
+const patchPage = page => { page.setDefaultNavigationTimeout(NAV); page.setDefaultTimeout(ACT); page.addInitScript(START).catch(() => {}); return page; };
 const patchContext = ctx => {
   for (const p of ctx.pages()) patchPage(p);
   ctx.on('page', patchPage);
   ctx.setDefaultNavigationTimeout(NAV); ctx.setDefaultTimeout(ACT);
+  ctx.addInitScript(START).catch(() => {});
   return ctx;
 };
 chromium.launch = async (...args) => {

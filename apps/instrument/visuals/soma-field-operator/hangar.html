@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HANGAR · the Soma Machine</title>
+<style>
+  html, body { margin: 0; min-height: 100%; background: radial-gradient(ellipse at 50% 0%, #0d1424, #04060c 70%); color: #d8def0;
+    font: 13px/1.5 'Space Mono', Consolas, monospace; }
+  .hg { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(360px, 1.4fr) minmax(300px, 1.2fr); gap: 18px; padding: 64px 24px 110px; max-width: 1500px; margin: 0 auto; }
+  .hg h1 { grid-column: 1 / -1; margin: 0; font-size: 22px; letter-spacing: .3em; color: #e2c27e; }
+  .hg h1 small { display: block; margin-top: 4px; font-size: 11px; letter-spacing: .12em; color: #8a93ad; }
+  .hg section { background: rgba(10, 16, 30, .78); border: 1px solid rgba(226, 194, 126, .28); border-radius: 6px; padding: 14px 16px; }
+  .hg h2 { margin: 0 0 10px; font-size: 12px; letter-spacing: .22em; color: #e2c27e; }
+  .hg label { display: block; margin: 8px 0 3px; font-size: 11px; letter-spacing: .1em; color: #8a93ad; }
+  .hg select { width: 100%; font: 12px 'Space Mono', monospace; color: #d8def0; background: #0b1120; border: 1px solid #2a3448; padding: 5px; }
+  .hg .form { font-size: 16px; color: #5ee7ff; letter-spacing: .08em; margin: 6px 0 2px; }
+  .hg .note { color: #9aa5c3; font-size: 11px; }
+  .hg .places { max-height: 300px; overflow: auto; margin-top: 4px; border: 1px solid #1c2436; }
+  .hg .place { display: flex; gap: 8px; align-items: baseline; padding: 4px 8px; cursor: pointer; border-bottom: 1px solid #141b2a; }
+  .hg .place:hover { background: #121a2c; }
+  .hg .place.on { background: #1d2a1d; color: #fff; }
+  .hg .code { color: #e2c27e; min-width: 58px; font-weight: 700; }
+  .hg .tabs { display: flex; gap: 4px; margin-top: 10px; }
+  .hg .tabs button, .hg .act { font: 700 11px 'Space Mono', monospace; letter-spacing: .08em; color: #c9d4f2; background: #0c1220; border: 1px solid #2a3448; padding: 5px 10px; cursor: pointer; }
+  .hg .tabs button.on { color: #04121a; background: #e2c27e; border-color: #e2c27e; }
+  .hg .check { margin-top: 12px; padding: 8px 10px; border-left: 3px solid #5ee7ff; background: rgba(94, 231, 255, .06); }
+  .hg .check.bad { border-color: #ff6b6b; background: rgba(255, 107, 107, .07); }
+  .hg .levels { max-height: 440px; overflow: auto; }
+  .hg .lvl { display: grid; grid-template-columns: 34px 1fr 82px; gap: 8px; align-items: center; padding: 3px 6px; cursor: pointer; }
+  .hg .lvl:hover, .hg .lvl.on { background: #121a2c; }
+  .hg .bar { height: 6px; background: #1c2436; position: relative; }
+  .hg .bar i { position: absolute; inset: 0 auto 0 0; background: #e2c27e; }
+  .hg .atlas-places a { color: #5ee7ff; text-decoration: none; }
+  .hg .atlas-places a:hover { text-decoration: underline; }
+  .hg-go { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 12px; justify-content: center; align-items: center; padding: 14px;
+    background: linear-gradient(transparent, rgba(4, 6, 12, .95) 35%); }
+  .hg-go button { font: 700 15px 'Space Mono', monospace; letter-spacing: .25em; padding: 10px 34px; border-radius: 4px; cursor: pointer; }
+  #hg-fly { color: #04121a; background: #e2c27e; border: 0; }
+  #hg-fly:disabled { opacity: .35; cursor: not-allowed; }
+  #hg-continue { color: #e2c27e; background: transparent; border: 1px solid #e2c27e; }
+  #hg-continue:disabled { opacity: .3; cursor: not-allowed; }
+  .hg-go small { color: #8a93ad; max-width: 360px; }
+  @media (max-width: 1000px) { .hg { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-mode="hangar">
+<main class="hg">
+  <h1>HANGAR <small>THE START · PICK THE VESSEL, PLAN THE FLIGHT, OR BROWSE THE ATLAS · EVERYTHING HERE IS THE MODEL (registry/usm.yaml)</small></h1>
+  <section aria-label="The vessel">
+    <h2>THE VESSEL</h2>
+    <div class="note">One vessel. It is a somatic field: its rooms never change, its shape does, level by level.</div>
+    <div class="form" id="hg-form"></div>
+    <div class="note" id="hg-form-what"></div>
+    <label for="hg-look">THE LOOK OF THE WORLDS</label>
+    <select id="hg-look"><option value="neon">NEON</option><option value="warm">WARM</option></select>
+    <label>ITS ROOMS</label>
+    <div class="note" id="hg-rooms"></div>
+  </section>
+  <section aria-label="The flight plan">
+    <h2>THE FLIGHT PLAN</h2>
+    <label for="hg-level">START · THE LEVEL</label>
+    <select id="hg-level"></select>
+    <label>START · THE PLACE</label>
+    <div class="places" id="hg-places"></div>
+    <div class="tabs" role="tablist" aria-label="The destination">
+      <button type="button" data-dest="free" class="on">FREE FLIGHT</button>
+      <button type="button" data-dest="place">TO A PLACE</button>
+      <button type="button" data-dest="expedition">AN EXPEDITION</button>
+    </div>
+    <div id="hg-dest-place" hidden>
+      <label for="hg-dlevel">DESTINATION · THE LEVEL</label>
+      <select id="hg-dlevel"></select>
+      <label>DESTINATION · THE PLACE</label>
+      <div class="places" id="hg-dplaces"></div>
+    </div>
+    <div id="hg-dest-expedition" hidden>
+      <label for="hg-exp">THE EXPEDITION</label>
+      <select id="hg-exp"></select>
+      <div class="note" id="hg-exp-stops"></div>
+    </div>
+    <div class="check" id="hg-check" role="status"></div>
+  </section>
+  <section aria-label="The atlas">
+    <h2>THE ATLAS</h2>
+    <div class="note">Every level and its places, by code. The bar is the way to 20 places a level (the target).</div>
+    <div class="levels" id="hg-levels"></div>
+    <div class="atlas-places" id="hg-atlas"></div>
+  </section>
+</main>
+<div class="hg-go">
+  <button type="button" id="hg-continue" title="Back where the last flight from here went">CONTINUE</button>
+  <button type="button" id="hg-fly">FLY</button>
+  <small id="hg-go-note"></small>
+</div>
+<script type="module" src="./hangar.js"></script>
+<script type="module" src="./pagenav.js"></script>
+</body>
+</html>
