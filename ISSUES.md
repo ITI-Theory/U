@@ -11959,4 +11959,31 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
         views, each in its own window; the costume shop, game mode), and the BODY and MIND buttons at non-human scales:
         the renderers and the model's aspects;
       - the paper's title and thesis (the draft's section 6: "one model, many renderers"; universal as above).
+- [x] (6 Dec 19:5x) Q1, what counts as a place. THE AUTHOR: not a list of kinds ("imagine running Cyc on this?").
+      LEVEL, not floor: a level is a physical zoom level (the level view is the level itself); "floor" confuses it.
+      A PLACE is somewhere in a level, and at one level only. An object TYPE can exist at many levels; a room is an
+      object (the library, as in OpenCyc; the British Library: a place, a room, or what?). Open: what the USM's
+      library, the nightclub, the kanban, the chart table belong to ("not a place like other places ... we need a
+      proper structure"); the Soma Atlas's plates describe levels, the abstract things at a level and concrete
+      examples; a journey needs a start and a destination, an address: pick a level, then (at the human level)
+      physical, biological or cerebral? "A room is a place with no floor? Nooo."
+      COPILOT (OpenCyc, checked in the KB index): Place and Individual versus Collection (a place is an individual, a
+      type a collection with instances at many levels); RoomInAConstruction genls SpaceInAFixedHOC (a room is a space
+      IN a construction, never floating); Ship genls HumanlyOccupiedSpatialObject, Spacecraft exists; physicalParts;
+      Atlas genls ReferenceWork, Chart genls Infographic, InformationBearingThing, containsInformationAbout. So: the
+      machine's rooms are parts of THE VESSEL (a place that moves), at the vessel's place; the atlas's plates and the
+      charts are documents about levels, types and places, not places. Proposal and the next question below.
+- [x] (6 Dec 20:0x) Q2, the split (world, vessel, documents, other products). THE AUTHOR: "hmmm". 4D first (7D, 8D,
+      11D later); the address waits. His shape, as relations: Universe.has.Levels; Level.canHave.Place; Level.has.Maps;
+      "types belong everywhere, need to be more specific"; Place.has.XXX (XXX e.g. a televator); Vessel.works.(a list
+      of levels); Vessel.hasRoom.nightclub. Copilot to have another go in that shape.
+- [x] (6 Dec 20:1x) Q3, the second go: Universe.has.Level; Level.has.Place (one level each); Level.has.Map;
+      Place.isa.Type; Type.occursAt.Level; Place.has.Facility (televator, door, landing strip, dock); Vessel.works.Level;
+      Vessel.hasRoom.Room; Vessel.at.Place; Journey.from / to / via Place; the rules (a level change only at a
+      televator, a move on a level only through a door, a vessel only at levels it works, a place's types occur at
+      its level). THE AUTHOR: FACILITY, yes. A MAP is both (the places and their ways; the plates) and more: as a flight
+      simulator's EFB, the place-related documents: sectional charts, airport diagrams, procedures; "usually the airport
+      code is KEY". The chart's KINDS are defined in a lower layer of the USM; the actual charts belong to a level, or
+      to something under it (a place). Copilot: written into the draft's section 3 (revised), with the place code as
+      the key.
 - [ ] PHASE 1 (Copilot, after the review): Usm/Place.lean, the per-floor table proved, the gaps printed.

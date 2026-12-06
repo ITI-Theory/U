@@ -1,6 +1,6 @@
 # ISS-160: The USM's architecture as a model (draft for the author's review)
 
-Status: DRAFT, 4 Dec 2026, Copilot. Nothing here is built yet beyond what is marked "exists". For the author to
+Status: DRAFT, 4 Dec 2026, Copilot; in review with the author from 6 Dec (ISS-160 records each question). Nothing here is built yet beyond what is marked "exists". For the author to
 review before any Lean is written for it (ISS-160).
 
 The author, 4 Dec 01:40: "I did a paper on Sherlock; I think we should do one for the USM ... my main thought is
@@ -42,106 +42,94 @@ explorer knew them; a route names places by address strings nothing checks; a ge
 
 Each covers a slice. The proposal ties them into one model of what the USM is, with the app an interpreter of it.
 
-## 3. The model
+## 3. The model (revised 6 Dec with the author: 4D first; the first version is in git, 2c1594c0)
 
-Types first, then the theorems that make it hard. Written as Lean would have them; Bool-valued and `decide`/
-`native_decide`-checked where the data is a table, as the existing modules are (no Mathlib in sherlock/).
+The review's decisions so far (ISS-160 has each question and answer): LEVEL, not floor (a physical zoom level);
+the USM in three layers (the model; the generators and builders; the renderers); the 4D world first, the 7D, 8D and
+11D aspects later; the address waits. Written as relations first, as the author put them, then as Lean would have
+them (Bool-valued and `decide`-checked over tables, as sherlock/ is; Python translates the app's lists, Lean checks).
 
-### 3.1 The floors
+### 3.1 The relations
+
+| Relation | Means | Today in the app |
+|---|---|---|
+| Universe.has.Level | 21 levels in order of scale (10^n m), each above and below the next | registry/levels, the level view |
+| Level.has.Place | a place is in exactly one level (Place.in.Level is a function) | explorer stops, chambers, worlds, voyage places, pages |
+| Level.has.Chart | the level's documents: its sectional chart, its plates | chart.js (the chart table), the atlas's plates |
+| Place.has.Chart | a place's documents: its diagram, its procedures (an approach to its televator) | the EFB, the cockpit's ILS |
+| Place.code | a place's KEY, as an airport's code: charts, journeys and links name a place by it | none: places are named by address strings today |
+| Place.isa.Type | the brain hall isa Hall; the bone isa Foam | GL_MAKERS' stage, worlds.js' generator |
+| Type.occursAt.Level | a type's levels: Foam at the human level and at the cosmic filaments | Generators.lean's presets |
+| Place.has.Facility | a televator (a way to another level), a door (to a place on the same level), a landing strip (the approach), a dock (where a vessel stops) | the cockpit's televators and ILS, the atria's doorways |
+| Vessel.works.Level | the levels a vessel can go to | none: the ship goes everywhere |
+| Vessel.hasRoom.Room | the cockpit, the library, the nightclub, the observatory | registry/rooms.yaml, the cockpit |
+| Vessel.at.Place | where it is; its rooms are there too (a room is in its construction: OpenCyc's RoomInAConstruction) | the address in the hash |
+| Journey.from / to / via Place | a start, a destination, the places between | route-default.js (by address) |
+
+The chart KINDS (sectional, place diagram, procedure, plate) are defined in the model's vocabulary, the lower layer;
+the charts themselves belong to a level or to a place under it, found by the place's code.
+
+### 3.2 As Lean
 
 ```lean
-structure Floor where
-  id : String          -- "whole-brain-cemi"
-  n : Nat              -- 1..21
-  exp : Int            -- the length scale, a power of ten
-```
+structure Level where
+  id : String              -- "whole-brain-cemi"
+  n : Nat                  -- 1..21, in order of scale
+  exp : Int                -- 10^exp metres
 
-One table, from registry/levels (Python translates, Lean checks): `floors.length = 21`, numbered 1..21 in order.
-Generators.lean's own copy goes.
-
-### 3.2 The places: "the pages for each level"
-
-A place is anything the USM can show: a page, an explorer stop, a 3D chamber, a generator's world, a voyage bed, a
-chart, a room. Each is ON a floor (or on none: the tools, MOTHER, the library) and has a kind:
-
-```lean
-inductive Kind
-  | levelView      -- the level itself (the jellyfish row, Usm.Row by dimension)
-  | stop           -- an explorer stop (explorer.js STOPS)
-  | chamber        -- a 3D place (an atrium, the cathedral, the neon cave, the vessel)
-  | world          -- a generator's preset (worlds.js)
-  | voyageBed      -- a place inside the body the voyage flies to (voyage-body.js)
-  | chart          -- a floor's chart, its table (chart.js)
-  | page           -- a page of its own (pages.js)
-  | room           -- a themed room (ROOMS)
+inductive Facility
+  | televator              -- a way to another level
+  | door (to : String)     -- a way to a place on the same level, by its code
+  | landingStrip           -- the approach to the televator
+  | dock                   -- a vessel may stop here
 
 structure Place where
-  id : String
-  kind : Kind
-  floor : Option String     -- none: not of one floor (a tool)
-  dim : Nat := 4            -- the dimension it needs (Usm.Options)
-  gate : String := ""       -- the switch it needs
-  address : String          -- how the app opens it (a page, a hash, a query)
-  stage : Option String     -- the 3D stage that draws it (one name, used by the explorer AND the cockpit)
-  generator : Option String -- or the generator preset that draws it
-
-/-- The pages of one floor: the dependent view the author asked for. -/
-def PlacesOf (f : Floor) := { p : Place // p.floor = some f.id }
-```
-
-The "20+ pages per level" becomes a measured, proved fact per floor, not a feeling:
-
-- `coverage f` = the places on f, by kind; `#eval` prints the table (21 rows).
-- `target f` = the author's target per floor (20 for the floors he names; others lower), a table he sets.
-- `gaps` = the floors under target, with what kinds are missing: the list of pages still to make. The app greys
-  them on THE SCALE (ISS-155's end goal: "the USM as a proved site map, missing pages greyed").
-- theorem `every_floor_has_a_view`: each of the 21 floors has at least its level view (true now).
-- theorem `stage_on_its_floor`: a place drawn by a generator is on that generator preset's floor
-  (Generators.presets_on_floors, joined).
-
-### 3.3 The ways between places
-
-```lean
-inductive Way
-  | link (a b : String)          -- a link or button the app draws (SiteMapData's edges: exists)
-  | door (a b : String)          -- a doorway between two places on the same floor (an atrium's doorways)
-  | televator (a b : String)     -- a floor change, through a televator's gate (the [T]-Elevator, the cockpit's gate)
-  | vessel (a b : String)        -- inside the body, along a vessel (voyage-body.js VESSELS)
-```
-
-Theorems: `door_same_floor` (a door never changes floor); `televator_changes_floor`; every way's ends are places;
-SiteMap's three theorems lifted to places (reachable from the front door, a way back, nothing named gone).
-
-### 3.4 Routes
-
-```lean
-structure Waypoint where
-  place : String
-  label : String
-  cruise : Nat     -- seconds
-  approach : Nat := 20
-
-structure Route where
-  id : String
+  code : String            -- the key
   name : String
-  start : Waypoint
-  waypoints : List Waypoint
+  level : String           -- exactly one
+  types : List String
+  facilities : List Facility
+
+structure PlaceType where
+  id : String
+  cyc : Option String      -- its OpenCyc collection, where there is one
+  occursAt : List String   -- levels
+
+inductive ChartKind | sectional | diagram | procedure | plate
+
+structure Chart where
+  id : String
+  kind : ChartKind
+  level : String
+  place : Option String    -- none: the level's own (a sectional, a plate); some code: a place's
+
+inductive Room | cockpit | library | nightclub | observatory
+
+structure Vessel where
+  id : String
+  works : List String      -- levels
+  rooms : List Room
+
+structure Journey where
+  vessel : String
+  start : String           -- place codes
+  stops : List String
 ```
 
-A leg is the way between two consecutive waypoints, and must exist: same floor, a door; else a televator (or the
-vessels for a voyage leg). Theorems: `grand_tour_valid`, `magic_trip_valid`; `magic_trip_one_televator` (the brain to
-the blood is the one floor change; the rest are doors), `grand_tour_descends` (the floors only go down). Lean writes
-the routes to public/model/usm.json; route-default.js goes (its routes become Lean data the author edits).
+### 3.3 The rules (the theorems)
 
-### 3.5 Generators (exists, joined)
+- `codes_unique`: no two places share a code; `place_on_a_level`: every place's level is one of the 21.
+- `types_fit`: a place's types occur at its level.
+- `chart_fits`: a place's chart is on that place's level; a sectional or a plate has no place.
+- `door_same_level`: a door joins two places on one level.
+- `journey_valid`: each leg is through a door (one level) or from a televator to a televator (a level change);
+  every place on a journey is in a level the vessel works.
+- `every_level_has_a_place`: the level's own view at least (true today; the coverage table prints the rest).
 
-Generators.lean stays as is; its floors come from 3.1, its presets become places of kind `world` (3.2).
+### 3.4 Later
 
-### 3.6 Options and display (exists)
-
-Usm.Options (dimension, switches; `visible_mono`) decides which rows and places are shown. The cockpit's settings
-(view, HUD, jump, pose, 3D) are display options like the eye and the HUD in `visible_display`: theorem that they never
-change what is shown, only how (they are not structure; they stay in localStorage).
+The 7D, 8D and 11D aspects (the app's FEELING and MIND columns), and with them the address; the generators'
+parameters (exists, Generators.lean) joined as types; the display options (exists, Usm.Options).
 
 ## 4. Builders and generators versus the app
 
@@ -154,6 +142,7 @@ The line the model draws (the author: "separate out what is builders/generators 
 | THE GENERATORS | pure functions: a preset, a seed, the numbers → a scene | filaments.js, branches.js, (foam.js, cloud.js) | no app state, no DOM but their canvas |
 | THE STAGES | the 3D chambers: (state) → a frame | atrium3d.js, cathedral3d.js, flight3d.js, tunnel3d.js ... | their own canvas |
 | THE APP | navigation, the cockpit, the HUD, the EFB, settings | explorer.js, cockpit3d.js, ship.js, main.js | reads usm.json; never a hand-kept list of what exists |
+| THE RENDERERS (6 Dec) | one model, several renderings: the Soma Machine (live), the cockpit's tours (a journey, live), the River Film (a journey, offline, to frames), the Soma Atlas (the model as pages) | the app; the film's build; the atlas's book | a scene is a place: live by default, baked only where a renderer cannot afford live |
 
 The rule that keeps it: **the app never hard-codes a list that Lean writes.** A check (in check:sitemap) fails if a
 place in the app is not in usm.json or the other way round.
