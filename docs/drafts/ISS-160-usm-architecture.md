@@ -180,6 +180,73 @@ structure Journey where
 The 7D, 8D and 11D aspects (the app's FEELING and MIND columns), and with them the address; the generators'
 parameters (exists, Generators.lean) joined as types; the display options (exists, Usm.Options).
 
+### 3.5 Everything the app has today, sorted (Copilot's proposal, 6 Dec; for the author to check)
+
+pages.js's MAP (five sections, its stops, pages and rooms) and its THEMED rooms, sorted into the model. A code is
+proposed for each place; "?" marks a call for the author.
+
+**Places** (4D, each in one registry level; a stop's rooms are places within it):
+
+| Code | Place | Level | Today |
+|---|---|---|---|
+| HV-HUM | the human body, home | human | stop `human` |
+| HV-HRT | the heart's hall | human | stop `body`, room `hall` |
+| HV-URE | the ureter | human | stop `ureter` |
+| HV-BON | the bone (FOAM) | human | filaments.html?preset=bone |
+| HV-ART | the arteries (TUBES) | human | filaments.html?preset=arteries |
+| WB-BRN | the brain | whole brain | stop `brain` |
+| WB-HAL | the great hall | whole brain | stop `brain`, room `hall` |
+| WB-CAV | the cathedral (the ventricles) | whole brain | stop `brain`, room `cave` |
+| WB-LMB | the limbic gate | whole brain | stop `limbic` |
+| WB-NRN | the neurons (BRANCHING) | whole brain | filaments.html?preset=neurons |
+| CS-NEU | the neuron | cellular | stop `neuron` |
+| CS-SOM | the soma's hall | cellular | stop `neuron`, room `hall` |
+| CS-CEL | the cell (FILAMENTS) | cellular | filaments.html?preset=cell |
+| MO-CYT | the cytoplasm (CLOUD) | molecular | filaments.html?preset=cytoplasm |
+| GE-GLA | Glarus, the terrain | geological | terrain.html |
+| GE-DLT | the delta (BRANCHING) | geological | filaments.html?preset=delta |
+| PL-T01, PL-T02, PL-T03 | T-1 the moon, T-2 Terra, T-3 the giant | planetary | moon.html, planet.html |
+| PL-T04, PL-T05 | T-4 the asteroid, T-5 the comet (no small-body level in the registry: ?) | planetary | small.html |
+| PL-PLU | the mantle plumes (TUBES) | planetary | filaments.html?preset=plumes |
+| OS-T00 | T-0, the system | orbital system | system.html |
+| CO-WRM | the wormhole | compact object | wormhole.html |
+| GD-NEB | the nebula (CLOUD) | galactic disc | filaments.html?preset=nebula |
+| GD-DSK | the deep sky's objects (D-1 to D-18: each its own place, at its level ?) | galactic disc and up | deep.html |
+| CF-VOI | the voids (FOAM) | cosmic filaments | filaments.html?preset=voids |
+| CW-WEB | the cosmic web (FILAMENTS) | cosmic web | filaments.html?preset=web |
+
+**Ways** (not places): WAY IN (stop `wayin`: the blood from the heart to the brain, HV-HRT to WB-HAL) and WAY UP
+(stop `tunnel`: the signal from the body to the cortex); the voyage's vessels inside the body (voyage-body.js).
+
+**The vessel's rooms** (Vessel.hasRoom; each room's instruments):
+
+| Room | Its instruments and views | Today |
+|---|---|---|
+| THE COCKPIT | the HUD, the [T]-Elevator, the chart table, the EFB, the radar, the score's telemetry, the keys | ship.html?view=cockpit; chart.html, efb.html, keys.html; stop `score` |
+| THE LIBRARY | the shelves: the books and papers (documents) | library.html |
+| THE NIGHTCLUB | cymatics, the beat, the neon cave's and the stargate's music views | THEMED nightclub; cymatics.html |
+| THE OBSERVATORY | the dome over Glarus (the sky), the deep sky's eyepiece, the map of the worlds | sky.html; stop `worlds` |
+| THE ENGINE ROOM | the settings, the maintenance deck, the screens (tiles, sideways, the overview) | index.html?screen=engine and its neighbours |
+| THE CHANGING ROOM | the costumes: a body per level | changing.html (ISS-157's stray) |
+| THE LAB (new name ?) | the simulator, the generators' bench (the builders' layer, run by hand) | sim.html; filaments.html as a bench |
+| A SCANNER (new ?) | the body map, the field around you: the crew's own body read | bodymap.html, aura.html (ISS-157's stray) |
+
+**Journeys** (a renderer's run, not places): THE VOYAGE (inside the body, in a smaller craft: a second vessel ?),
+FLY (stop `flight`: the levels flown), the cockpit's two expeditions.
+
+**Documents** (about a level, a type or a place): the books and papers, the atlas's plates, the charts, the thoughts
+in the brain (thoughts.html: thought cards placed at brain places, Document.about.Place).
+
+**Not the USM's** (USC's, opened from the vessel as the EFB opens an app): THE BOARD, THE DEVELOPMENT GRAPH, USC: THE
+CLAIMS.
+
+**Later (the 7D to 11D aspects)**: the mind's stops (MEMORY, THOUGHT and its mind chamber and course, LANDSCAPE and its
+mini golf, the mind palace), and the DYAD (a registry level, DY, but shown as a coupling of minds).
+
+ISS-157's strays and uncounted pages, so: the changing room and the scanner are rooms; cymatics the nightclub's; the
+worlds' map the observatory's; FLY a journey; the landscape and the golf later; the eight generator pages places; the
+thought hall and course later; thoughts.html documents; the graph and the board USC's.
+
 ## 4. Builders and generators versus the app
 
 The line the model draws (the author: "separate out what is builders/generators vs the app"):
