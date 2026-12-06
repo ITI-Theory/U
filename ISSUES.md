@@ -12038,4 +12038,15 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       its licence: private or publishable), and the SCORE as the clock a journey runs on, MUSIC a renderer of it (MIDI
       to Ableton) beside the app, the film and the atlas. To put to H-AL once the architecture is cleaner (the chats on
       the film's origins and its music).
+- [ ] (6 Dec 21:4x) THE WHOLE WORKFLOW IN ONE LINE (the author: "if we can get ALL we've done in a line like that, we
+      have done well"). Copilot's proposal, for the author to confirm (also the draft's section 0):
+      thoughts → chats → USC → md + config + Lean (= USF) → USM (model → generators → renderers) → papers · books ·
+      atlas · app · tours · film · music → Dist → readers → thoughts; USC also a rail beside every arrow (it checks
+      each step: the chats into issues and claims, the claims against OpenCyc, the site map, the app's audit, the
+      release check). The print side (papers, books) is rendered from USF's sources directly (make, pandoc, Lua),
+      not through the USM's model; the atlas is where the two meet (a book that renders the model).
+- [x] (6 Dec 21:3x) THE AUTHOR: D-10 was only an example: no page tweaks now; first the correct app model, then
+      REBUILD THE LOT from it. And a rule from using the app: WHEREVER I AM, AN ESCAPE ROUTE. In a film there can be no
+      menu, but there can be the floating taskbar: "just make sure there is something there ... that's what I mean by
+      architecture". Written into the draft (3.6, the rules): every mode and every renderer has a visible way out.
 - [ ] PHASE 1 (Copilot, after the review): Usm/Place.lean, the per-floor table proved, the gaps printed.

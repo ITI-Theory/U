@@ -13,6 +13,24 @@ The answer given (same night): for us first, as the architecture's specification
 the Sherlock paper was; published later, once the structure has held through a round of UAT and the app's lists are
 really generated from it.
 
+## 0. The whole workflow, in one line (6 Dec, proposed; for the author to confirm)
+
+    thoughts → chats → USC → md + config + Lean (= USF) → USM (model → generators → renderers)
+             → papers · books · atlas · app · tours · film · music → Dist → readers → thoughts
+
+| Arrow | What happens | In the repos |
+|---|---|---|
+| thoughts → chats | the author thinks aloud with the AIs and H-AL | Me/chats (Inbox, the takeouts), `HAL copilot save` |
+| chats → USC | Sherlock reads the chats: threads, thoughts, issues, the claims made | sherlock/chats.py → the Lean libraries Chats, Issues; ISSUES.md |
+| USC → md + config + Lean | what survives is written down as the theory: prose, the registry, the formal model | papers' and books' markdown; registry/*.yaml; TTheory/*.lean (= USF) |
+| USF → USM | the theory's levels, places and types become the machine's model, with the sources (footage, NextKB, anatomy, terrain) | registry/levels and models; Generators.lean; this draft's section 3 |
+| model → generators → renderers | the builders bake what must be baked, the generators make the scenes, the renderers draw them | make, pandoc + Lua, `lake exe …`; the generators' JS; the app |
+| → the products | papers, books (print, from USF directly); the atlas (a book of the model); the app, the tours (live); the film and the music (one journey on one clock) | bld/ (the products), Dist (the released) |
+| → Dist → readers → thoughts | released, read, answered: UAT and readers' replies come back as chats | Dist/PAPERS.yaml, Zenodo; the UAT notes → ISSUES.md |
+
+USC is also a rail beside every arrow: it checks each step (the claims against OpenCyc, the affidavits, the site map,
+the app's audit, the generators' numbers, the release check).
+
 ## 1. Why: the same structure, written six times
 
 The app knows what it is in several places, each kept by hand, none checked against the others (all in
@@ -265,7 +283,11 @@ behave around the one model:
 | ARRIVED | the journey's end: the debrief, back to HANGAR or on | light |
 
 HANGAR → FLY → FLIGHT ⇄ PAUSED → ARRIVED → HANGAR; ATLAS from HANGAR and from PAUSED. The rules: FLY only with a
-valid flight plan (3.3's `journey_valid`, at the button); every mode has a way back to HANGAR; FLIGHT goes to PAUSED
+valid flight plan (3.3's `journey_valid`, at the button); THE ESCAPE ROUTE (the author, 6 Dec: "wherever I am, I need
+an escape route ... in a movie you can't have a menu, but you can have the floating taskbar: just make sure there is
+something there"): every mode and every renderer has a way back to HANGAR that can be seen (a menu where there is
+room; in a film, a tour or 3D the floating taskbar, shown on a move of the mouse) and Esc, always; a proved edge in
+the modes' graph, and a checked element on every page (the app's audit); FLIGHT goes to PAUSED
 by itself when idle: no input for the time set in SETTINGS (15 minutes by default), the clock running only while
 nothing plays (a journey or a film playing counts as watched, as a film on the TV).
 
