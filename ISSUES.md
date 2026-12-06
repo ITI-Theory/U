@@ -12144,5 +12144,10 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       after Pilot2ATC and SpaceEngine: the body's places to 20 (the coverage), the shell's look.
 - [ ] THE REBUILD, stage B, THE SHELL: HANGAR, the modes, the escape route, LEVEL › PLACE, back is history, the
       televator the only way between levels; read from usm.json, the existing views plugged in. Checked: the app's audit.
+      (7 Dec 00:2x, Copilot) B1, ALL 31 LEVELS A VIEW: registry/models/atlas-31.yaml, the whole Atlas as a model (the
+      full-atlas path's 27 and the bird's three and the species); the default ladder untouched. UsmModel.lean's
+      `minimum` now a theorem (31 of 31 with a view and the televator). Seen: index.html#level=dyad&model=atlas-31
+      shows the dyad, the [T]-Elevator at 10/31, UP to the human group. To rename in the shell: the app still says
+      FLOOR where the model says LEVEL.
 - [ ] THE REBUILD, stage C, THE VIEWS, one renderer at a time, to THE RULES (the worlds' pages, D-10 among them; the
       explorer's stops; the cockpit; the atlas); one full build at the end.

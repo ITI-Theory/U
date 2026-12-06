@@ -1,0 +1,72 @@
+# Every level of the registry, 31, in the Atlas's own order (registry/paths/full-atlas, its 27, with the bird's
+# three after the animal swarm and the species beside the stellar): the model in which every level has its view
+# and the televator (ISS-160, the author, 6 Dec: "all 31"; the USM's minimum, UsmModel.lean). The app's default
+# stays the 21-level ladder (universal-20-branch); this one is a choice in SETTINGS › USF MODEL.
+id: atlas-31
+label: 0-30 / The whole Atlas
+description: Every level of the registry, the Atlas's spine with its drill-downs and the bird's solution.
+paths:
+- full-atlas
+levels:
+- coordinate: 0
+  level: quantum-foam
+- coordinate: 1
+  level: string-boundary
+- coordinate: 2
+  level: nuclear
+- coordinate: 3
+  level: atomic
+- coordinate: 4
+  level: molecular
+- coordinate: 5
+  level: cellular-synaptic
+- coordinate: 6
+  level: local-circuit
+- coordinate: 7
+  level: whole-brain-cemi
+- coordinate: 8
+  level: human-vertebrate
+- coordinate: 9
+  level: dyad
+- coordinate: 10
+  level: human-group
+- coordinate: 11
+  level: animal-swarm
+- coordinate: 12
+  level: bird
+- coordinate: 13
+  level: flock
+- coordinate: 14
+  level: colony-roost
+- coordinate: 15
+  level: society-city
+- coordinate: 16
+  level: regional-institutional
+- coordinate: 17
+  level: civilisational-solar
+- coordinate: 18
+  level: geological
+- coordinate: 19
+  level: planetary
+- coordinate: 20
+  level: orbital-system
+- coordinate: 21
+  level: stellar
+- coordinate: 22
+  level: species-stellar
+- coordinate: 23
+  level: compact-object
+- coordinate: 24
+  level: stellar-cluster
+- coordinate: 25
+  level: galactic-disc
+- coordinate: 26
+  level: galactic-halo
+- coordinate: 27
+  level: galaxy-cluster
+- coordinate: 28
+  level: cosmic-filaments
+- coordinate: 29
+  level: observable-universe
+- coordinate: 30
+  level: cosmic-web

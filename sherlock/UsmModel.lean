@@ -17,7 +17,7 @@ app has, into `UsmModelData`. Here the rules that are about the model (the draft
 * every view resolves: what it opens exists in the app (a stop, a voyage place, a preset, a chamber, a page ...);
 * a generator's world sits on its preset's level (`Generators`); a deep-sky object on its level (registry/worlds.yaml);
 * a journey's stops are places, its legs a door (one level) or the televator (both levels have their view);
-* THE MINIMUM: every level has its view and the televator (pinned: the levels no model shows yet);
+* THE MINIMUM: every level has its view and the televator (a model shows it);
 * ONE MODEL: everything the app has is in the model (pinned: what it does not hold yet).
 
 Compiled (`native_decide`: names compared, as the site map's checks). The coverage against the target, 20 places a
@@ -135,10 +135,10 @@ theorem route_dead_pinned : routeDead = [("magic", "THE MIND'S HALL"), ("magic",
 
 def noView : List String := (levels.filter (!·.view)).map (·.id)
 
-/-- Found (6 Dec): seven of the registry's 31 levels are in no model, so the app has no view of them and no televator
-there: the Atlas's drill-downs at the human scale and the stellar cluster. Pinned until a model shows them. -/
-theorem minimum_pinned : noView = ["civilisational-solar", "dyad", "human-group", "local-circuit",
-    "regional-institutional", "species-stellar", "stellar-cluster"] := by native_decide
+/-- THE MINIMUM (the author, 6 Dec: "at least a televator per level"): every registry level is in a model, so the
+app has its view and the [T]-Elevator there. Found false on 6 Dec (seven levels in no model: the Atlas's drill-downs
+and the stellar cluster); made true by registry/models/atlas-31.yaml, the whole Atlas as a model. -/
+theorem minimum : noView = [] := by native_decide
 
 /-! ## ONE MODEL: everything the app has, held by the model -/
 
