@@ -11668,10 +11668,10 @@ back from a page (the strip's ◂, five pages' own BACK) opened a bare index.htm
       `uncounted_pinned`): STRAYS 7: BODY's aura, changing room and cymatics (cymatics is music-visualisation's); MIND's
       landscape and mini golf; WORLDS' own hub and FLY. UNCOUNTED 13: the eight generator pages (newer than the Any
       map's scenes), the mind chamber's hall and course, THE THOUGHTS, THE GRAPH and THE BOARD.
-- [ ] DECIDE (the author): the strays: move them (THE GRAPH and THE BOARD to TOOLS? the changing room to THE MACHINE?)
+- [x] (moved 6 Dec to ISS-160's review) DECIDE (the author): the strays: move them (THE GRAPH and THE BOARD to TOOLS? the changing room to THE MACHINE?)
       or widen an area (the body's field, aura, under life); the generator pages into the Any map's scenes (Copilot,
       once decided).
-- [ ] DISCUSSION (the author, 3 Dec): "the controls tab says Soma Atlas, that's what the app started out as ... if what
+- [x] (moved 6 Dec to ISS-160's review) DISCUSSION (the author, 3 Dec): "the controls tab says Soma Atlas, that's what the app started out as ... if what
       we have is, say, 4 apps ... in Ableton Live they have 3 or more major views, piano roll, etc., and you always get
       the option to open in new window; and we have the costume shop, game mode ... any good?" and "the buttons BODY,
       MIND, do they make sense at non-humanoid scale and the brain? they might with the mirror philosophy on".
@@ -11910,7 +11910,7 @@ filament network first.
       floor (10⁵ m) the span is five decades and `zoomable` refuses it. Both presets are on the generators' page only
       (`pageOnly`, worlds.js `outside: false`), and `one_world_per_floor` proves the floors keep one world each.
       check:ship: both measured.
-- [ ] OPEN (the author): TUBES outside the canopy? The human floor shows the bone, the planetary floor T-2 (the grand
+- [x] (moved 6 Dec to ISS-160's review) OPEN (the author): TUBES outside the canopy? The human floor shows the bone, the planetary floor T-2 (the grand
       tour's stop). The arteries could replace the bone, or a floor could cycle its worlds; the plumes could be the
       geological floor's beside the delta (then the generator's span is five decades: `zoomable` would need lowering).
 - [x] (4 Dec, Copilot) THE NOW DOME: at a floor with a world of its own, its hologram is the generator's rule in small
@@ -11938,6 +11938,25 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
 - [x] (4 Dec, Copilot) Its appendix: the inventory today, measured from the app's lists, floor by floor. The human 45
       places, the brain 19; nine floors only their level view; the rest 2 to 6. The "20 per floor" target is far off
       everywhere but the human floor: the review's first question (the target per floor) matters.
-- [ ] REVIEW (the author): the draft; its three questions (the target per floor; which kinds count as a page; phase 1
-      now or after the review).
+- [x] (6 Dec, Copilot) The draft's text restored (af736b59): adding the appendix on 4 Dec (9337a316) had overwritten it.
+- [x] (6 Dec 19:2x, the author and Copilot) AGREED: the USM is three layers. (1) THE MODEL: the floors, the places of a
+      floor, the ways between places, the routes (the draft's section 3). (2) THE GENERATORS AND BUILDERS: they turn the
+      model and the sources into scenes and data (filaments, foam, cloud, tubes; the Lean exports). (3) THE RENDERERS,
+      several, one model: the Soma Machine (live, interactive), the cockpit's tours (a route, live), the River Film (a
+      route, offline, to frames), the Soma Atlas (the model as pages, a fixed walk). A scene is a place: live by
+      default, baked only where its renderer cannot afford live (a 4K film, print), the baked frames a product in bld/,
+      never edited. UNIVERSAL: the same place type on all 21 floors, and generators whose one rule spans decades (the
+      structure universal now; the content not yet: 12 of 21 floors have at most one place besides the view). bld/ as
+      a slice (the author's question): an honest inventory by artefact (products, downloads, old renders, evidence),
+      not by architecture; a manifest for it is a thought experiment only, not a task.
+- [ ] REVIEW (the author and Copilot, from 6 Dec, a question at a time, each answer recorded here): the draft's three
+      questions (the target per floor; which kinds count as a page; phase 1 now or after the review), and these, folded
+      in from other issues so they are settled in one place:
+      - the renderers as a layer in the draft's section 4 (the atlas and the film beside the app);
+      - ISS-157's strays and uncounted pages: places with no floor or no section (the model decides where they go);
+      - ISS-159's TUBES outside the canopy: which world a floor shows (a field of the place, not a code choice);
+      - ISS-157's discussion (3 Dec): "the controls tab says Soma Atlas ... if what we have is, say, 4 apps" (Ableton's
+        views, each in its own window; the costume shop, game mode), and the BODY and MIND buttons at non-human scales:
+        the renderers and the model's aspects;
+      - the paper's title and thesis (the draft's section 6: "one model, many renderers"; universal as above).
 - [ ] PHASE 1 (Copilot, after the review): Usm/Place.lean, the per-floor table proved, the gaps printed.
