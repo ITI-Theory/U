@@ -87,6 +87,11 @@ try {
   await page.goto(`${base}/planet.html?world=t3&fx=none`);
   await page.waitForTimeout(3000);
   ok(await page.evaluate(() => !document.querySelector('.soma-fx-overlay')?.isConnected), 'NONE: no overlay');
+  // a view whose canvas does not keep its picture (the cockpit): the filter stands aside, never paints it black (7 Dec)
+  await page.goto(`${base}/ship.html?view=cockpit&fx=subtle`);
+  await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null, { timeout: 90000 }).catch(() => {});
+  await settle(() => window.somaFx?.standing, 'the filter standing aside');
+  ok(await page.evaluate(() => Boolean(window.somaFx?.standing) && !document.querySelector('.soma-fx-overlay')?.isConnected), 'THE COCKPIT under SUBTLE: the filter stands aside (its canvas cannot be read), the view not blacked out');
   ok(errors.length === 0, `no page errors${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`);
 } catch (e) {
   ok(false, `the check ran: ${e.message}`);

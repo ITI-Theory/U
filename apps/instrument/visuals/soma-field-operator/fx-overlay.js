@@ -204,12 +204,23 @@ function stack(src) {
   });
 }
 let scratch = null;
+// a WebGL canvas that does not keep its picture after drawing (preserveDrawingBuffer false: the cockpit's) reads black
+// from here: the filter stands aside there rather than paint the view black (7 Dec: the cockpit went black under SUBTLE);
+// such a view takes the FX inside its own renderer (fx-spec)
+const readable = c => {
+  if (c._fxReadable !== undefined) return c._fxReadable;
+  let g = null;
+  try { g = c.getContext('webgl2') ?? c.getContext('webgl'); } catch { /* a 2D canvas */ }
+  c._fxReadable = !g || g.getContextAttributes?.()?.preserveDrawingBuffer !== false;
+  return c._fxReadable;
+};
 
 function frame(t) {
   requestAnimationFrame(frame);
   if (mode === 'none') { if (overlay?.isConnected) overlay.remove(); return; }
   const src = viewCanvas(t);
   if (!src) { if (overlay?.isConnected) overlay.remove(); return; }
+  if (!readable(src)) { if (overlay?.isConnected) overlay.remove(); window.somaFx = { mode, standing: 'aside: the view cannot be read' }; return; }
   if (!overlay && !setup()) return;
   const layers = stack(src);
   const top = layers[layers.length - 1] ?? src;
