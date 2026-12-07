@@ -4,17 +4,19 @@
 // panels and bars above stay crisp and unfiltered). One setting for every page and window: localStorage `soma-fx`
 // (SETTINGS › RICE in the main app, PAGES ▾ on a page), `?fx=` for one visit. The simulator has its own pass (sim.js).
 
-import { SHADER, FX_MODES, FLASHING } from './fx.js';
+import { SHADER, FX_MODES, FLASHING, FEEDBACK, FX_DEFAULT } from './fx.js';
 import { beatLevel, strobeLevel } from './beat.js';
+import { currentModes } from './fx-modes.js';
 
 const KEY = 'soma-fx';
 // a flashing filter is shown only after its warning was answered yes, once, in this browser (the address cannot skip it)
 const FLASH_OK = 'soma-fx-flash-ok';
 const flashOk = () => { try { return localStorage.getItem(FLASH_OK) === '1'; } catch { return false; } };
+const known = m => FX_MODES.some(x => x[0] === m);
 export function readFx() {
   const q = new URLSearchParams(location.search).get('fx');
-  let m = q && FX_MODES.some(x => x[0] === q) ? q : null;
-  try { m ??= localStorage.getItem(KEY) || 'none'; } catch { m ??= 'none'; }
+  let m = q && known(q) ? q : null;
+  try { const s = localStorage.getItem(KEY); m ??= s !== null && known(s) ? s : FX_DEFAULT; } catch { m ??= FX_DEFAULT; }
   return FLASHING.includes(m) && !flashOk() ? 'none' : m;
 }
 /** Ask before a flashing filter: true when it may be shown. */
@@ -30,7 +32,121 @@ export function saveFx(mode) {
 }
 
 const VS = 'attribute vec2 p; varying vec2 vUv; void main() { vUv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }';
-let overlay = null, gl = null, prog = null, tex = null, loc = {}, mode = 'none', prevTrail = null;
+let overlay = null, gl = null, prog = null, tex = null, buf = null, loc = {}, mode = 'none', prevTrail = null;
+
+// THE FEEDBACK (SUBTLE, PSYTRANCE; ISS-160, after MilkDrop): two framebuffers in turn; each frame the last is zoomed,
+// turned and warped and kept where it is brighter than the view (trails that never darken the scene), its hue turning
+// in PSYTRANCE; the colour (saturation, warmth, contrast) is graded on the way to the screen only, so it never compounds.
+// Every rate is per second (the same look at 10 frames a second as at 60). Above 1080p the buffers are half size.
+const FB_FS = `precision highp float;
+  uniform sampler2D tCur, tPrev; uniform vec2 uRes; uniform float uTime, uFeed, uZoom, uRot, uWarp, uHue; varying vec2 vUv;
+  vec3 hueRot(vec3 c, float a) { const vec3 k = vec3(0.57735); float ca = cos(a); return c * ca + cross(k, c) * sin(a) + k * dot(k, c) * (1.0 - ca); }
+  void main() {
+    vec2 asp = vec2(uRes.x / uRes.y, 1.0), p = (vUv - 0.5) * asp;
+    float ca = cos(uRot), sa = sin(uRot);
+    p = mat2(ca, -sa, sa, ca) * p / uZoom;
+    p += uWarp * vec2(sin(p.y * 7.0 + uTime * 0.7), cos(p.x * 6.0 - uTime * 0.5));
+    vec3 prev = hueRot(texture2D(tPrev, p / asp + 0.5).rgb, uHue);
+    gl_FragColor = vec4(max(texture2D(tCur, vUv).rgb, prev * uFeed), 1.0);
+  }`;
+const GRADE_FS = `precision highp float;
+  uniform sampler2D tFb; uniform float uSat, uWarm, uContrast; varying vec2 vUv;
+  void main() {
+    vec3 o = texture2D(tFb, vUv).rgb; float l = dot(o, vec3(0.299, 0.587, 0.114));
+    o = mix(vec3(l), o, uSat) * vec3(1.0 + 0.12 * uWarm, 1.0 + 0.02 * uWarm, 1.0 - 0.14 * uWarm);
+    gl_FragColor = vec4(clamp((o - 0.5) * uContrast + 0.5, 0.0, 1.0), 1.0);
+  }`;
+let fbProg = null, gradeProg = null, locF = {}, locG = {}, fbTex = [], fbo = [], fbW = 0, fbH = 0, fbCur = 0, fbLast = 0;
+
+/** The feedback's settings: SUBTLE or PSYTRANCE, then the score's seven modes (fx-modes.js; the film paper's mapping:
+    safety warm; fear cold, hard and fast; curiosity further in; awe the warp's power; grief the colour out and slow;
+    language steady; the pre-verbal deeper), over dt seconds. */
+export function feedbackParams(style, n, dt) {
+  const psy = style === 'psytrance';
+  let feed = psy ? 0.9 : 0.55, zoom = psy ? 0.9 : 0.15, rot = psy ? 0.35 : 0.04, warp = psy ? 0.012 : 0.002, hue = psy ? 0.6 : 0;
+  let sat = psy ? 1.3 : 1.06, warm = 0, contrast = 1;
+  if (n) {
+    warm += 0.6 * n.S - 0.7 * n.F;
+    contrast *= 1 + 0.35 * n.F; rot *= 1 + 1.5 * n.F;
+    zoom *= 1 + 2 * n.C;
+    warp *= 1 + 3 * n.A;
+    sat *= 1 - 0.7 * n.G; rot *= 1 - 0.6 * n.G; zoom *= 1 - 0.5 * n.G;
+    warp *= 1 - 0.5 * n.L;
+    feed += (0.97 - feed) * 0.6 * n.PV; warp *= 1 + 2 * n.PV;
+  }
+  const k = Math.min(4, dt * 60);
+  return { feed: Math.pow(feed, k), zoom: 1 + zoom * dt, rot: rot * dt, warp, hue: hue * dt, sat, warm, contrast };
+}
+
+function program(fs, names) {
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s)); return s; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(pr);
+  const l = {};
+  for (const u of names) l[u] = gl.getUniformLocation(pr, u);
+  return [pr, l];
+}
+function use(pr) {
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  const ap = gl.getAttribLocation(pr, 'p');
+  gl.enableVertexAttribArray(ap);
+  gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
+}
+function feedbackBuffers(w, h) {
+  if (fbW === w && fbH === h && fbo.length) return;
+  for (const t of fbTex) gl.deleteTexture(t);
+  for (const f of fbo) gl.deleteFramebuffer(f);
+  fbTex = []; fbo = [];
+  for (let i = 0; i < 2; i++) {
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    const f = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+    gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    fbTex.push(t); fbo.push(f);
+  }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  fbW = w; fbH = h;
+}
+function drawFeedback(w, h, t) {
+  if (!fbProg) {
+    [fbProg, locF] = program(FB_FS, ['tCur', 'tPrev', 'uRes', 'uTime', 'uFeed', 'uZoom', 'uRot', 'uWarp', 'uHue']);
+    [gradeProg, locG] = program(GRADE_FS, ['tFb', 'uSat', 'uWarm', 'uContrast']);
+  }
+  const half = w * h > 1920 * 1080;
+  const fw = half ? Math.round(w / 2) : w, fh = half ? Math.round(h / 2) : h;
+  feedbackBuffers(fw, fh);
+  const dt = fbLast ? Math.min(0.25, (t - fbLast) / 1000) : 1 / 60;
+  fbLast = t;
+  const q = feedbackParams(mode, currentModes(), dt);
+  const next = 1 - fbCur;
+  use(fbProg);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo[next]);
+  gl.viewport(0, 0, fw, fh);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, fbTex[fbCur]);
+  gl.uniform1i(locF.tCur, 0); gl.uniform1i(locF.tPrev, 1);
+  gl.uniform2f(locF.uRes, fw, fh); gl.uniform1f(locF.uTime, t / 1000);
+  gl.uniform1f(locF.uFeed, q.feed); gl.uniform1f(locF.uZoom, q.zoom); gl.uniform1f(locF.uRot, q.rot);
+  gl.uniform1f(locF.uWarp, q.warp); gl.uniform1f(locF.uHue, q.hue);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  use(gradeProg);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, w, h);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, null);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, fbTex[next]);
+  gl.uniform1i(locG.tFb, 0);
+  gl.uniform1f(locG.uSat, q.sat); gl.uniform1f(locG.uWarm, q.warm); gl.uniform1f(locG.uContrast, q.contrast);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  fbCur = next;
+  window.somaFx = { mode, feedback: q, modes: currentModes(), size: [fw, fh] };
+}
 
 function setup() {
   overlay = document.createElement('canvas');
@@ -44,7 +160,7 @@ function setup() {
   gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `precision highp float;\n${SHADER.fragmentShader}`));
   gl.linkProgram(prog);
   gl.useProgram(prog);
-  const buf = gl.createBuffer();
+  buf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const ap = gl.getAttribLocation(prog, 'p');
@@ -112,6 +228,8 @@ function frame(t) {
   }
   try { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image); }
   catch { return; }
+  if (FEEDBACK.includes(mode)) { drawFeedback(w, h, t); overlay.style.opacity = '1'; return; }
+  use(prog);
   gl.viewport(0, 0, w, h);
   gl.uniform1i(loc.tDiffuse, 0);
   // TRAILS here is the shader's plain pass with a slow fade drawn by the browser (no feedback buffer on a copy)

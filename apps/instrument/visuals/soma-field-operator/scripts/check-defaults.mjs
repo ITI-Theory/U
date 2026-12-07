@@ -22,7 +22,14 @@ const onGpu = (opts = {}) => {
 // and START: a fresh browser now starts in HANGAR (ISS-160, 7 Dec), so a check that opens a bare index.html would be sent
 // there; every check's pages start in THE WORLDS unless the check sets START itself (its own init script wins: this one
 // only fills an empty choice). The HANGAR default is checked on its own (check:hangar, start.js).
-const START = () => { try { if (localStorage.getItem('soma-start') === null) localStorage.setItem('soma-start', 'worlds'); } catch { /* no storage */ } };
+// the FILTER too: a fresh browser now has SUBTLE's feedback (ISS-160, 7 Dec); the checks read pixels, so their pages draw
+// with none unless the check chooses (its own init script, or `?fx=`).
+const START = () => {
+  try {
+    if (localStorage.getItem('soma-start') === null) localStorage.setItem('soma-start', 'worlds');
+    if (localStorage.getItem('soma-fx') === null) localStorage.setItem('soma-fx', 'none');
+  } catch { /* no storage */ }
+};
 const patchPage = page => { page.setDefaultNavigationTimeout(NAV); page.setDefaultTimeout(ACT); page.addInitScript(START).catch(() => {}); return page; };
 const patchContext = ctx => {
   for (const p of ctx.pages()) patchPage(p);

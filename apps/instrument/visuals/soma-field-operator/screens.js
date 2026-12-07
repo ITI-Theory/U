@@ -103,7 +103,8 @@ function openTile(m) {
 export function createScreens(hooks) {
   const channel = 'BroadcastChannel' in globalThis ? new BroadcastChannel(CHANNEL) : null;
   let lastShared = sharedState(location.hash);
-  let fx = Number(localStorage.getItem('soma-fx') ?? 0.5);
+  // the deck's FX amount (a number): its own key, apart from the filter's name in `soma-fx` (fx-overlay.js)
+  let fx = Number(localStorage.getItem('soma-fx-amount') ?? 0.5);
   let cameraMode = localStorage.getItem('soma-camera') ?? 'external';
   const hud = screenRole === 'cockpit' ? createHud() : null;
   const self = Math.random().toString(36).slice(2);
@@ -247,7 +248,7 @@ export function createScreens(hooks) {
     tourEnd: () => post({ type: 'tour-end' }),
     setFx: value => {
       applyFx(value);
-      localStorage.setItem('soma-fx', String(fx));
+      localStorage.setItem('soma-fx-amount', String(fx));
       post({ type: 'fx', value: fx });
     },
     setCamera: mode => {

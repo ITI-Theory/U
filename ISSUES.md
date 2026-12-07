@@ -12048,8 +12048,17 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       as the machine's OUTPUT, without sensors.
 - [ ] 20261206_230533 modes-4-5-output: sonification by scale and by the model's state (a dissonance near a type
       collision), and affective weather (light, colour, the camera's breathing); beside the music renderer.
-- [ ] 20261206_230533 milkdrop-over-view: a MilkDrop-style pass over the live view (ping-pong feedback), its type and
+- [x] 20261206_230533 milkdrop-over-view: a MilkDrop-style pass over the live view (ping-pong feedback), its type and
       settings from the five modes; the near field and the cockpit kept clean; one source, a raw window and a heavy one.
+      (7 Dec, Copilot) BUILT: fx-overlay.js's feedback stage, two framebuffers in turn (half size above 1080p), over
+      the view of every page: SUBTLE (the default, as decided: a little feedback and colour) and PSYTRANCE (zoom, turn,
+      warp, the hue cycling), in the FILTER menu beside the others. Led by the score's seven modes, not five (the
+      chats' mapping, H-AL above): fx-modes.js, published by the explorer's player each frame and heard by every
+      window on a channel; at rest (neutral) three seconds after the score stops. The colour graded on the way out
+      only. The cockpit's HUD and the panels are page elements above the canvas, so they stay clean; the near field
+      inside one canvas is not yet kept clear (fx-spec). check:fx (fresh default, the channel, fear and grief, PSYTRANCE,
+      NONE); every other check keeps NONE (check-defaults.mjs). The deck's FX amount had shared the filter's key: now
+      `soma-fx-amount`, and a stray value reads as the default.
 - [ ] 20261206_230533 fun-gold-river: a fun look for a place (a river of liquid gold, black basalt cliffs with neon
       seams), beside the academic.
 - [ ] 20261206_230533 fractal-feedback: the fractals from the feedback, and folding (kaleidoscope, Julia warp) on knobs.

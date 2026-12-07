@@ -30,7 +30,15 @@ export const FX_MODES = [
   ['strobe', 'STROBE', 'a white flash on the beat: at most three a second, never full white; not for anyone sensitive to flashing light'],
   ['film', 'FILM', 'a print through a projector: heavy grain, a deep vignette, the frame weaving in the gate, the lamp flickering, a scratch now and then'],
   ['lasers', 'LASERS', 'the room dark, beams fanning up from the floor through the haze, sweeping; brighter on the beat'],
+  // the feedback filters (ISS-160, the FX renderer: MilkDrop's): drawn by fx-overlay.js's feedback stage, led by the
+  // score's seven modes when one plays (fx-modes.js); appended, so the filters above keep their numbers in the shader
+  ['subtle', 'SUBTLE', 'a little feedback and colour: the last frame breathes into the next; the default'],
+  ['psytrance', 'PSYTRANCE', 'MilkDrop\'s feedback in full: the picture zooms, turns and warps into itself, its colours cycling'],
 ];
+/** The filters drawn as feedback (the last frame warped into the next), not by the shader's branches. */
+export const FEEDBACK = ['subtle', 'psytrance'];
+/** The filter a fresh browser starts with (the author, 7 Dec: "SUBTLE by default"). */
+export const FX_DEFAULT = 'subtle';
 /** The modes that flash, asked for once before they are shown (photosensitivity). */
 export const FLASHING = ['strobe'];
 
@@ -144,8 +152,9 @@ export function createFx(renderer, getScene, getCamera) {
     set(m) {
       mode = FX_MODES.some(x => x[0] === m) ? m : 'none';
       pass.uniforms.uMode.value = Math.max(0, FX_MODES.findIndex(x => x[0] === mode));
-      trails.enabled = mode === 'trails';
-      pass.enabled = mode !== 'none' && mode !== 'trails';
+      trails.enabled = mode === 'trails' || FEEDBACK.includes(mode);
+      trails.uniforms.damp.value = mode === 'subtle' ? 0.6 : mode === 'psytrance' ? 0.92 : 0.9;
+      pass.enabled = mode !== 'none' && mode !== 'trails' && !FEEDBACK.includes(mode);
       return mode;
     },
     setAmount(a) { pass.uniforms.uAmount.value = a; },

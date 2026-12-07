@@ -14,6 +14,7 @@ import { createDyad3D, createLandscape3D, createNeuron3D, createLimbic3D, create
 import { createFlight3D, worldFor, worldName } from './flight3d.js';
 import { createTunnel3D } from './tunnel3d.js';
 import { createScorePlayer, MODE_IDS, viewerField, presetParams, viewerTransform, viewerStep } from './score.js';
+import { publishModes } from './fx-modes.js';
 import { rice } from './rice.js';
 import { scores, viewers, cycSkyline, thoughtImages, models as paletteModels, levels as paletteLevels, modelClaims, regions } from './generated/app-data.js';
 // the River Film (The Tensor), by id; kf picks another film (registry/scores, e.g. fis-2021).
@@ -2426,6 +2427,7 @@ function makeScore() {
       if (filmModes) player.seek(filmT);
       else if (!env.ap || pilotStarted) player.step(env.dt, { kr: env.kr, hdot, bpm: bpmS });
       scoreModes = pilotModes(filmModes ? { ...filmModes } : player.modes(viewer, env.kr), env);
+      publishModes(scoreModes);
       scoreT = player.t;
       // H-AL thinks aloud about the modes it still flies: one line at a time, at most every 6 s
       pilotClock += env.dt;
