@@ -16,7 +16,9 @@ the other working documents are listed in [docs/agent/README.md](README.md).
 - **The rebuild, on main:** A, the model in Lean (registry/usm.yaml, `make -C sherlock usm`: UsmModel.lean's rules,
   usm.json for the app; everything the app has must be in it); B1, every level a view (atlas-31); B2, HANGAR, the
   start (hangar.html); B3, the cockpit's journeys from the model; B4, **LEVEL › PLACE and ◂ BACK on every page**
-  (pagenav.js, from usm.json; check:pagenav opens all 70 place pages: each names its place, none errs).
+  (pagenav.js, from usm.json; check:pagenav opens all 70 place pages: each names its place, none errs). C1, the worlds'
+  pages (D-10 among them): the level's places in the strip, OTHER LEVELS by the televator; their old rows across
+  levels hidden and marked (`?redundant=1` shows them).
 - **THE FX RENDERER (from the MilkDrop chat):** fx-overlay.js's feedback stage (two framebuffers in turn): **SUBTLE**,
   the default, and **PSYTRANCE**, led by the score's seven modes from any window (fx-modes.js). check:fx. Checks keep
   NONE.
@@ -124,7 +126,8 @@ the other working documents are listed in [docs/agent/README.md](README.md).
 ## Next
 
 0. AUTHOR (7 Dec morning): look at HANGAR (the default start), the strip on any page (LEVEL › PLACE, ◂ BACK), SUBTLE
-   and PSYTRANCE (PAGES ▾ › FILTER), the bone and arteries in turn at the human level; then: the data's FLOOR fields
+   and PSYTRANCE (PAGES ▾ › FILTER), the bone and arteries in turn at the human level, D-10 and its neighbours (and
+   `?redundant=1`: may the hidden rows go?); then: the data's FLOOR fields
    and addresses (rename, keeping old links working?); stage C's order (ISS-160); ISS-157's strays; 3D on the
    projector; the tours' pacing; `make dist`.
 0. AUTHOR (4 Dec): ISS-160's draft and its three questions (the target per floor; what counts as a page; phase 1
