@@ -12046,6 +12046,8 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
 - [ ] 20261206_230533 five-modes: the five modes of inner experience (Hurlburt: inner speaking, inner seeing,
       unsymbolized thinking, sensory awareness, feelings) as the frame: modes 1 to 3 covered (Sherlock), 4 and 5 wanted
       as the machine's OUTPUT, without sensors.
+      (7 Dec, Copilot) Corrected in ISS-161: 4 and 5 are partly inputs already (the microphone; the chest strap), and
+      mode 3 is the case for Cyc (the books and papers, after ISS-161's test).
 - [ ] 20261206_230533 modes-4-5-output: sonification by scale and by the model's state (a dissonance near a type
       collision), and affective weather (light, colour, the camera's breathing); beside the music renderer.
 - [x] 20261206_230533 milkdrop-over-view: a MilkDrop-style pass over the live view (ping-pong feedback), its type and
@@ -12259,3 +12261,53 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       the terrain and the deep sky's picker across five levels are HIDDEN AND MARKED (`data-redundant`), not removed:
       FOR THE AUTHOR, `?redundant=1` on any page shows them, to judge before they go. D-10 now: GD · GALACTIC DISC over
       GD-D10 · D-10, then THE NEBULA, D-8, D-10, D-11, D-12, OTHER LEVELS (bld/stage-c/d10.png). check:pagenav.
+
+## ISS-161: Concepts in interaction (Phil. Trans. B 378(1870)) as Sherlock's test of new information: what [T]-Theory does for the social — OPEN
+
+The author, 7 Dec 12:41: "new, and I think very relevant to me ... what does [T]-Theory actually do for society or
+social ... those papers are multi-disciplinary, so might give a common way to thread them all? Or get Sherlock to tell
+me ... use those new papers as a test case for new info?" The theme issue: *Concepts in interaction: social engagement
+and inner experiences*, eds. A. M. Borghi, A. Osińska, A. Roepstorff, J. Rączaszek-Leonardi, Phil. Trans. R. Soc. B
+378(1870), February 2023: 23 papers (philosophy, linguistics, development, social neuroscience, psychiatry, emotion,
+robotics, neural models). Its common thread: concepts, the abstract ones above all, are made and held between people
+(alignment, attunement, dialogue, inner speech), not only in one head. Read against four of ours (the author's
+choice): the social thesis and the dyad papers; the Philosophy book (concepts, language); the USM paper (the
+externalisation instrument); the emotion model (the 32 emotions, the seven modes). The papers and their abstracts are
+private (Me/reading/rstb-378-1870/: papers.yaml from Crossref with each paper's licence; the PDFs on the author's
+machine only; `python Me/reading/fetch.py`).
+
+- [x] THE PAPERS: all 23 in hand, each checked by the DOI printed in it (7 Dec 13:4x): 9 by the fetcher (open
+      repository copies through Unpaywall, six of them the authors' submitted versions), 14 by the author by hand (PMC
+      and the publisher, Winter's 0368 included). Me/reading/rstb-378-1870/papers.yaml says where each came from.
+- [ ] THE SHERLOCK TABLE (in Lean, as the backtests): each paper's main claim placed on [T]-Theory's types (the dyad
+      and collective levels, the seven modes, the coupling W, the 32 emotions, externalisation), marked ADDS (a
+      mechanism or a prediction [T]-Theory supplies), SILENT (a gap) or CONFLICTS (a disconfirmation); the silent and
+      the conflicting rows required, so it cannot only confirm. Its result, one page: what [T]-Theory does for the
+      social, from outside evidence.
+- [ ] H-AL: what the chats already said about each paper's subject; the gaps, the issues, the jackpot ideas (answers
+      private, Me/notebooklm/hal-answers/).
+- [ ] CONCEPT, OURS: the issue says "concept" throughout; do we, and in one sense? (The author: "vs topic, thread,
+      etc.") At first sight not: the affidavits' `concepts: [...]` are topic tags; Sherlock's concepts are Cyc
+      constants; the Lean's are types; a chat's thread is a subject. To settle and write down (a glossary line each).
+- [ ] (7 Dec 13:1x) 20261206_230533 cyc-non-language-base: THE CASE FOR CYC, IN THE BOOKS AND PAPERS (the author: "a
+      massive point, and justifies the use of OpenCyc ... papers and books should reflect this"; 13:24: "BECAUSE we
+      used Cyc we get ... and ONLY: I can't find anything else remotely close: the only REALISTIC way"). Of Hurlburt's
+      five modes, unsymbolized thinking (mode 3) is the one words cannot carry; Cyc's concepts are fixed by their
+      axioms and relations, not their names, and words in any language map onto the same constants through a
+      separate layer: so, because the machine is built on OpenCyc, it can hold and show mode-3 content without forcing
+      it into words. (Both chats from Me/chats/tmp: the MilkDrop chat, 20261206_230533 l.193 on, OpenCyc as mode 3;
+      the phenomenology chat, 20261207_003800 l.106 to 107, mode 3 in the app as the concept network, graph.html
+      ?view=network, and mode 5 as Cyc's typed emotions: thread externalising.) The only realistic way: SUMO is
+      formal and language-independent but far smaller and without
+      contexts; Wikidata's items belong to no language but carry little logic; WordNet and ConceptNet are built from
+      words; Cyc alone joins scale, axioms and microtheories, and ours is in Lean. Stated as a shared structure, not
+      an identity (the Philosophy book, ch. 11): a model of concepts, not the experience. Today the books say the
+      opposite at one point (the Philosophy book, about l.2165: OpenCyc "is grammar's common sense made explicit").
+      THIS ISSUE IS ITS TEST: Borghi (words as social tools) and Dove hold that language and others partly make
+      abstract concepts; Langland-Hassan argues for a non-linguistic account. So the books change after the table:
+      Cyc may carry the concrete concepts well and the abstract only in part, and that is to be said either way.
+- [ ] (7 Dec 13:1x) MODES 4 AND 5 ARE PARTLY INPUTS ALREADY (corrects ISS-160's "without sensors"): sensory awareness
+      (4) by the microphone (cymatics' LISTEN) and sound out; feelings (5) by the Bluetooth chest strap (heart.js) and
+      the seven modes and 32 emotions out. The strap is the outside measure H-AL said Varela's method needs: with the
+      knobs' records held against the heart, the USM moves from an externalisation instrument towards a
+      neurophenomenological method (the USM paper, stated with care).
