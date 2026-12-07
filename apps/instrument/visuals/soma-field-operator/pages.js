@@ -48,7 +48,7 @@ export const MAP = [
     stops: [
       { stop: 'score', title: 'SCORE', note: 'the score: telemetry over time' },
     ],
-    pages: [['hangar.html', 'HANGAR'], ['ship.html', 'THE VESSEL', [['ship.html?view=cockpit', 'THE COCKPIT']]]] },
+    pages: [['menu.html', 'MAIN MENU'], ['journey.html', 'JOURNEY'], ['atlas.html', 'FIELD ATLAS'], ['ship.html', 'THE VESSEL', [['ship.html?view=cockpit', 'THE COCKPIT']]]] },
   { id: 'tools', name: 'THE TOOLS', short: 'TOOLS',
     stops: [],
     // the Engine Room and its neighbours are screen roles of the main app (screens.js), each opening in its own window

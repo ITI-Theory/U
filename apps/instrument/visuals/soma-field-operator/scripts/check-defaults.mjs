@@ -19,9 +19,9 @@ const onGpu = (opts = {}) => {
   const args = (opts.args ?? []).filter(a => !/^--use-angle=|^--enable-unsafe-swiftshader$|^--enable-gpu$|^--ignore-gpu-blocklist$/.test(a));
   return { ...opts, args: [...args, ...GPU_ARGS] };
 };
-// and START: a fresh browser now starts in HANGAR (ISS-160, 7 Dec), so a check that opens a bare index.html would be sent
+// and START: a fresh browser now starts at the MAIN MENU (ISS-160, 7 Dec), so a check that opens a bare index.html would be sent
 // there; every check's pages start in THE WORLDS unless the check sets START itself (its own init script wins: this one
-// only fills an empty choice). The HANGAR default is checked on its own (check:hangar, start.js).
+// only fills an empty choice). The MAIN MENU default is checked on its own (check:ship's START, check:journey).
 // the FILTER too: a fresh browser now has SUBTLE's feedback (ISS-160, 7 Dec); the checks read pixels, so their pages draw
 // with none unless the check chooses (its own init script, or `?fx=`).
 const START = () => {

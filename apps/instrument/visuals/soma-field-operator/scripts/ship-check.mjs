@@ -296,12 +296,13 @@ await page.waitForFunction(() => window.ship?.form.id === 'marble', null, { time
 ok((await page.evaluate(() => window.ship.form)).id === 'marble', 'the address: ?become=marble (over the landscape, the state)');
 ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
 
-// START (ISS-145 phase 5): the setting sends a fresh start to HANGAR (the default, 7 Dec), the ship or a room; an address
-// and ?start=worlds never
+// START (ISS-145 phase 5): the setting sends a start to the MAIN MENU (the default, 7 Dec), the ship or a room; an address
+// and ?start=worlds never. The splash comes first in a session (7 Dec): these starts are later in a session (the splash
+// seen); the first of a session shows the splash and waits for its ENTER
 // (a redirect is waited for, up to 60 s: on a cold server on a busy machine it lands late; a page that should stay is given 2.5 s to move)
-const at = async (url, key, expect = '/index.html') => {
+const at = async (url, key, expect = '/index.html', seen = true) => {
   const p = await browser.newPage({ viewport: { width: 1000, height: 700 } });
-  await p.addInitScript(k => { if (k) localStorage.setItem('soma-start', k); else localStorage.removeItem('soma-start'); }, key ?? '');
+  await p.addInitScript(([k, s]) => { if (k) localStorage.setItem('soma-start', k); else localStorage.removeItem('soma-start'); if (s) sessionStorage.setItem('zusf-abstract-acknowledged', 'true'); }, [key ?? '', seen]);
   await p.goto(`${base}${url}`, { waitUntil: 'commit', timeout: 120000 });
   if (expect === '/index.html') await p.waitForTimeout(2500);
   else await p.waitForURL(u => u.pathname === expect, { timeout: 60000, waitUntil: 'commit' }).catch(() => {});   // cold, under load: up to a minute
@@ -309,9 +310,11 @@ const at = async (url, key, expect = '/index.html') => {
   await p.close();
   return path;
 };
-ok((await at('/index.html', 'hangar', '/hangar.html')) === '/hangar.html', 'START: HANGAR: a fresh start goes to HANGAR');
-ok((await page.evaluate(async () => { localStorage.removeItem('soma-start'); return (await import('./start.js')).startChoice(); })) === 'hangar',
-  'START by default: HANGAR (ISS-160, 7 Dec; start.js with nothing chosen)');
+ok((await at('/index.html', 'menu', '/menu.html')) === '/menu.html', 'START: MAIN MENU: a start goes to the main menu');
+ok((await at('/index.html', 'hangar', '/menu.html')) === '/menu.html', 'START: an old stored HANGAR goes to the main menu (HANGAR split, 7 Dec)');
+ok((await at('/index.html', 'menu', '/index.html', false)) === '/index.html', 'START, first in a session: the splash first, no redirect before its ENTER');
+ok((await page.evaluate(async () => { localStorage.removeItem('soma-start'); return (await import('./start.js')).startChoice(); })) === 'menu',
+  'START by default: the MAIN MENU (ISS-160, 7 Dec; start.js with nothing chosen)');
 ok((await at('/index.html', 'worlds')) === '/index.html', 'START: THE WORLDS: index.html stays');
 ok((await at('/index.html', 'vessel', '/ship.html')) === '/ship.html', 'START: THE VESSEL: a fresh start goes to the ship');
 ok((await at('/index.html#level=stellar', 'vessel')) === '/index.html', 'an address opens where it says, whatever the start');

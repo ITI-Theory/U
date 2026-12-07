@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FIELD ATLAS · the Soma Machine</title>
+<style>
+  html, body { margin: 0; min-height: 100%; background: radial-gradient(ellipse at 50% 0%, #0d1424, #04060c 70%); color: #d8def0;
+    font: 13px/1.5 'Space Mono', Consolas, monospace; }
+  .fa { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(420px, 1.6fr); gap: 18px; padding: 64px 24px 40px; max-width: 1400px; margin: 0 auto; }
+  .fa h1 { grid-column: 1 / -1; margin: 0; font-size: 22px; letter-spacing: .3em; color: #e2c27e; }
+  .fa h1 small { display: block; margin-top: 4px; font-size: 11px; letter-spacing: .12em; color: #8a93ad; }
+  .fa section { background: rgba(10, 16, 30, .78); border: 1px solid rgba(226, 194, 126, .28); border-radius: 6px; padding: 14px 16px; }
+  .fa h2 { margin: 0 0 6px; font-size: 13px; letter-spacing: .2em; color: #e2c27e; }
+  .fa .note { color: #9aa5c3; font-size: 11px; }
+  .fa .levels { max-height: calc(100vh - 170px); overflow: auto; }
+  .fa .lvl { display: grid; grid-template-columns: 34px 1fr 82px; gap: 8px; align-items: center; padding: 3px 6px; cursor: pointer; }
+  .fa .lvl:hover, .fa .lvl.on { background: #121a2c; }
+  .fa .code { color: #e2c27e; min-width: 58px; font-weight: 700; }
+  .fa .bar { height: 6px; background: #1c2436; position: relative; }
+  .fa .bar i { position: absolute; inset: 0 auto 0 0; background: #e2c27e; }
+  .fa .place { display: flex; gap: 8px; align-items: baseline; padding: 5px 8px; border-bottom: 1px solid #141b2a; }
+  .fa .place a { color: #5ee7ff; text-decoration: none; }
+  .fa .place a:hover { text-decoration: underline; }
+  .fa .place button { margin-left: auto; font: 700 10px 'Space Mono', monospace; letter-spacing: .08em; color: #c9d4f2; background: #0c1220;
+    border: 1px solid #2a3448; padding: 2px 8px; cursor: pointer; }
+  .fa .place button.added { color: #04121a; background: #e2c27e; border-color: #e2c27e; }
+  .fa .self { margin: 6px 0 10px; }
+  .fa .self a { color: #c58bff; text-decoration: none; }
+  @media (max-width: 1000px) { .fa { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-mode="atlas">
+<main class="fa">
+  <h1>FIELD ATLAS <small>LOOK AROUND WITHOUT GOING ANYWHERE · EVERY LEVEL BY CODE, ITS PLACES AND ITS WORLDS · THE MODEL (registry/usm.yaml)</small></h1>
+  <section aria-label="The levels">
+    <h2>THE LEVELS</h2>
+    <div class="note">The bar is the way to 20 places a level (the target).</div>
+    <div class="levels" id="fa-levels"></div>
+  </section>
+  <section aria-label="The level's places" id="fa-level"></section>
+</main>
+<script type="module" src="./atlas.js"></script>
+<script type="module" src="./pagenav.js"></script>
+</body>
+</html>

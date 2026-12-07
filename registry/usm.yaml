@@ -113,7 +113,7 @@ doors:
 # THE VESSEL (one: the Soma Machine itself; its shape per level, its rooms fixed: the author, 6 and 7 Dec).
 vessel:
   name: THE VESSEL
-  views: ["hangar.html", "ship.html"]   # HANGAR: the start, where the vessel is picked and the flight planned
+  views: ["menu.html", "journey.html", "atlas.html", "ship.html", "hangar.html"]   # the MAIN MENU, JOURNEY, the FIELD ATLAS (7 Dec); HANGAR kept, marked redundant
   # THE ROOMS, ONE LIST (the author, 7 Dec: 13 rooms; registry/rooms.yaml folded in). Each: its name, its casual line
   # (`say`: the main menu's tile), whom it is for, how it opens (`opens`: an event or a screen; else its first
   # view), what it makes (`outputs`: how each is made), and its views (`event:NAME` a room opened by an event).

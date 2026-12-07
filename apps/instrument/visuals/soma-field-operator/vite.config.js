@@ -45,6 +45,10 @@ export default defineConfig({
         // the Soma Machine as a vessel, phase 1: the ship and its skins (ISS-145)
         ship: fileURLToPath(new URL("./ship.html", import.meta.url)),
         hangar: fileURLToPath(new URL("./hangar.html", import.meta.url)),
+        // the main menu, JOURNEY and the FIELD ATLAS (ISS-160, 7 Dec: HANGAR split in two, a menu before them)
+        menu: fileURLToPath(new URL("./menu.html", import.meta.url)),
+        journey: fileURLToPath(new URL("./journey.html", import.meta.url)),
+        atlas: fileURLToPath(new URL("./atlas.html", import.meta.url)),
         // the body map: a person's body scan, the journey inside, the SOMABUOYs (ISS-146)
         bodymap: fileURLToPath(new URL("./bodymap.html", import.meta.url)),
         // the chats' threads as points of light in the real brain (ISS-136)

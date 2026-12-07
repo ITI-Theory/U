@@ -274,22 +274,31 @@ After SpaceEngine (a planetarium mode and a flight mode) and MSFS (a menu; FREE 
 flight plan; FLY, and the app becomes another beast, its options CONTINUE, PAUSE, STOP). A mode is how the renderers
 behave around the one model:
 
-| Mode | What | GPU |
-|---|---|---|
-| HANGAR | the start: pick the vessel (its look), the start place and the destination (the flight plan) | light |
-| ATLAS | browse: levels, places, charts, plates, the library (the Soma Atlas lives here) | light |
-| FLIGHT | FLY pressed: the cockpit, a journey running; CONTINUE, PAUSE, STOP; no settings but the cockpit's | heavy |
-| PAUSED | the frame held, the EFB, the map and the charts still open (MSFS's active pause) | near none |
-| ARRIVED | the journey's end: the debrief, back to HANGAR or on | light |
+**Decided 7 Dec (the author, in chat):** the first screen after the splash is THE MAIN MENU, a menu and not a place
+(MSFS's main screen: big picture tiles, small icons for the rest, each tile with a casual line saying what is there).
+Its activities are what a person chooses; the states are how a journey behaves:
 
-HANGAR → FLY → FLIGHT ⇄ PAUSED → ARRIVED → HANGAR; ATLAS from HANGAR and from PAUSED. The rules: FLY only with a
-valid flight plan (3.3's `journey_valid`, at the button); THE ESCAPE ROUTE (the author, 6 Dec: "wherever I am, I need
-an escape route ... in a movie you can't have a menu, but you can have the floating taskbar: just make sure there is
-something there"): every mode and every renderer has a way back to HANGAR that can be seen (a menu where there is
-room; in a film, a tour or 3D the floating taskbar, shown on a move of the mouse) and Esc, always; a proved edge in
-the modes' graph, and a checked element on every page (the app's audit); FLIGHT goes to PAUSED
-by itself when idle: no input for the time set in SETTINGS (15 minutes by default), the clock running only while
-nothing plays (a journey or a film playing counts as watched, as a film on the TV).
+| On the main menu | What | GPU |
+|---|---|---|
+| WELCOME | first, one click, no options: the welcome tour | as the tour |
+| JOURNEY | the one way to fly (rule 12): the vessel; FROM → TO (free flight, to a place, an expedition; the detailed route in the EFB); CONDITIONS: TIME (an era) and WEATHER (the somagraph's starting state: presets, LIVE by the strap, CUSTOM by the knobs); FLY; CONTINUE | light, then heavy |
+| FIELD ATLAS | look, never fly: every level by code, its places and worlds; ADD TO FLIGHT PLAN | light |
+| ROOMS | the vessel's 13 rooms (the model's list) | per room |
+| ⚙ SETTINGS, ♡ the strap, ? | small, top right | none |
+
+| A journey's state | What | GPU |
+|---|---|---|
+| FLIGHT | FLY pressed: the cockpit, a journey running; RESUME, PAUSE, STOP; no settings but the cockpit's | heavy |
+| PAUSED | the frame held, the EFB, the map and the charts still open (MSFS's active pause); also by itself when idle | near none |
+| ARRIVED | the journey's end: the debrief, back to the MAIN MENU or on | light |
+
+MAIN MENU → JOURNEY → FLY → FLIGHT ⇄ PAUSED → ARRIVED → MAIN MENU; the FIELD ATLAS and ROOMS from the menu and from
+PAUSED. START means start again: the splash. THE ESCAPE ROUTE (the author, 6 Dec: "wherever I am, I need an escape
+route ... in a movie you can't have a menu, but you can have the floating taskbar: just make sure there is something
+there"): every page and state has a way back to the MAIN MENU that can be seen (◂ MAIN MENU in the strip; in a film, a
+tour or 3D the floating taskbar, shown on a move of the mouse) and Esc, always; FLIGHT goes to PAUSED by itself when
+idle (SETTINGS, 15 minutes by default; a journey or a film playing counts as watched). (6 Dec's HANGAR, the start with
+the vessel, the flight plan and the atlas in one, was split on 7 Dec: a hangar has a vessel, not a flight plan.)
 
 ### 3.7 THE RULES (agreed with the author, 6 Dec: what every page and mode keeps; the rebuild's checklist)
 
@@ -302,7 +311,8 @@ about the screen.
 3. **LEVELS ONLY BY TELEVATOR**: the siblings are the places on the same level; another level only through the
    televator.
 4. **BACK IS HISTORY**: back returns where you came from, never to a fixed place.
-5. **MODES**: HANGAR, ATLAS, FLIGHT, PAUSED, ARRIVED; FLY only with a valid flight plan; settings only outside FLIGHT.
+5. **MODES**: the MAIN MENU's activities (JOURNEY, FIELD ATLAS, ROOMS) and a journey's states (FLIGHT, PAUSED, ARRIVED); FLY
+   only with a valid flight plan; settings only outside FLIGHT.
 6. **SPARE THE GPU**: a heavy mode pauses when idle (idle.js, done 6 Dec).
 7. **ONE MODEL**: the app never hard-codes a list the model holds (places, journeys, rooms, charts).
 8. **LIVE BY DEFAULT**: a scene is drawn live; baked only where a renderer cannot afford live.

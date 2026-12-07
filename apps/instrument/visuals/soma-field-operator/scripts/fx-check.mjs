@@ -60,7 +60,7 @@ try {
 
   // the score's modes from another window of the machine: fear, then grief
   const score = await context.newPage();
-  await score.goto(`${base}/hangar.html`);
+  await score.goto(`${base}/menu.html`);
   const send = modes => score.evaluate(async m => {
     const { publishModes } = await import('/fx-modes.js');
     window.__fxSend && clearInterval(window.__fxSend);

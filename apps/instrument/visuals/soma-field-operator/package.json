@@ -22,7 +22,7 @@
     "check:voyage": "node --import ./scripts/check-defaults.mjs scripts/voyage-check.mjs",
     "check:graph": "node --import ./scripts/check-defaults.mjs scripts/graph-check.mjs",
     "check:ship": "node --import ./scripts/check-defaults.mjs scripts/ship-check.mjs",
-    "check:hangar": "node --import ./scripts/check-defaults.mjs scripts/hangar-check.mjs",
+    "check:journey": "node --import ./scripts/check-defaults.mjs scripts/journey-check.mjs",
     "check:pagenav": "node --import ./scripts/check-defaults.mjs scripts/pagenav-check.mjs",
     "check:fx": "node --import ./scripts/check-defaults.mjs scripts/fx-check.mjs",
     "check:bodymap": "node --import ./scripts/check-defaults.mjs scripts/bodymap-check.mjs",
@@ -48,7 +48,8 @@
     "check:changing": "node --import ./scripts/check-defaults.mjs scripts/changing-check.mjs",
     "check:currents": "node --import ./scripts/check-defaults.mjs scripts/currents-check.mjs",
     "check:fly": "node --import ./scripts/check-defaults.mjs scripts/fly-check.mjs",
-    "terrain": "python scripts/terrain-prep.py"
+    "terrain": "python scripts/terrain-prep.py",
+    "menu-pictures": "node --import ./scripts/check-defaults.mjs scripts/menu-pictures.mjs"
   },
   "dependencies": {
     "@codemirror/lang-markdown": "^6.5.2",

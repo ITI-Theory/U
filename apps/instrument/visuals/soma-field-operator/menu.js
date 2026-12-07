@@ -1,0 +1,45 @@
+// menu.js: THE MAIN MENU (ISS-160; the author, 7 Dec, after MSFS's main screen: "some big buttons with some small buttons
+// for settings ... as well as pictures, text describing what there is"). Not a place: a menu. WELCOME first (one click,
+// no options), JOURNEY (with CONTINUE: the last journey), FIELD ATLAS, ROOMS (the model's 13); SETTINGS and the strap
+// small, top right; Esc STARTS AGAIN (the splash). Light: pictures, no 3D.
+import './idle.js';
+import { ROOMS } from './pages.js';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// CONTINUE: the last journey set off from JOURNEY (or, before 7 Dec, from HANGAR)
+let last = null;
+try { last = JSON.parse(localStorage.getItem('soma-journey-last') || localStorage.getItem('soma-hangar-last') || 'null'); } catch { /* none */ }
+const cont = $('mm-continue');
+const journeyTile = document.querySelector('.mm-journey');
+function placeContinue() {
+  const r = journeyTile.getBoundingClientRect();
+  Object.assign(cont.style, { position: 'fixed', left: `${r.right - cont.offsetWidth - 12}px`, top: `${r.top + 10}px`, zIndex: 2 });
+}
+if (last?.url) {
+  cont.hidden = false;
+  cont.title = `Back to: ${last.say ?? 'the last journey'}`;
+  cont.addEventListener('click', () => { location.href = last.url; });
+  placeContinue();
+  addEventListener('resize', placeContinue);
+}
+
+// THE ROOMS: the model's list, each with its line and its doors
+const rooms = $('mm-rooms');
+$('mm-room-grid').innerHTML = ROOMS.map(r => `<div class="mm-room" data-room="${esc(r.id)}"><h3>${esc(r.name)}</h3><p>${esc(r.note)}</p>${r.doors
+  .map(([href, label]) => `<a href="./${esc(href)}">${esc(label)}</a>`).join('')}</div>`).join('');
+const showRooms = on => { rooms.hidden = !on; if (on) rooms.querySelector('a')?.focus(); };
+$('mm-rooms-tile').addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', '#rooms'); showRooms(true); });
+rooms.querySelector('[data-act="close"]').addEventListener('click', () => { history.replaceState(null, '', location.pathname); showRooms(false); });
+if (location.hash === '#rooms') showRooms(true);
+
+// Esc: the rooms close first; else START AGAIN, the splash (the session forgets that it was seen)
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!rooms.hidden) { history.replaceState(null, '', location.pathname); showRooms(false); return; }
+  try { sessionStorage.removeItem('zusf-abstract-acknowledged'); } catch { /* private mode */ }
+  location.href = './index.html';
+});
+
+window.mainMenu = { rooms: ROOMS.length, tiles: [...document.querySelectorAll('.mm-tile b')].map(b => b.textContent), continue: Boolean(last?.url) };

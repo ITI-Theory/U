@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MAIN MENU · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #03050a; color: #d8def0; font: 13px/1.5 'Space Mono', Consolas, monospace; }
+  /* the backdrop: the vessel, still for now, drifting slowly (MSFS's turning globe); light on the GPU */
+  .mm-back { position: fixed; inset: 0; background: url('./menu/vessel.jpg') 72% 50% / cover no-repeat; opacity: .55;
+    animation: mm-drift 60s ease-in-out infinite alternate; }
+  .mm-back::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(3,5,10,.92) 0%, rgba(3,5,10,.55) 45%, rgba(3,5,10,.1) 100%); }
+  @keyframes mm-drift { from { transform: scale(1.02) translateX(0); } to { transform: scale(1.08) translateX(-2%); } }
+  @media (prefers-reduced-motion: reduce) { .mm-back { animation: none; } }
+  .mm-top { position: fixed; top: 14px; right: 18px; display: flex; gap: 6px; z-index: 2; }
+  .mm-top a, .mm-top span { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; color: #c9d4f2; text-decoration: none;
+    background: rgba(10, 16, 30, .82); border: 1px solid rgba(226, 194, 126, .28); border-radius: 4px; font: 700 11px 'Space Mono', monospace; letter-spacing: .1em; }
+  .mm-top a:hover { border-color: #e2c27e; color: #fff; }
+  .mm-heart { color: #8a93ad; }
+  .mm-heart.on { color: #ff7a9a; }
+  .mm-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 330px)); gap: 12px; padding: 70px 0 0 60px; }
+  .mm-tile { position: relative; display: block; min-height: 150px; overflow: hidden; border-radius: 4px; color: #fff; text-decoration: none;
+    background: #0a101e center / cover no-repeat; border: 1px solid rgba(255,255,255,.08); cursor: pointer; }
+  .mm-tile::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,5,10,.72) 0%, rgba(3,5,10,.12) 34%, rgba(3,5,10,.1) 55%, rgba(3,5,10,.9) 100%); transition: background .2s; }
+  .mm-tile:hover, .mm-tile:focus-visible { border-color: #e2c27e; outline: none; }
+  .mm-tile:hover::before { background: linear-gradient(180deg, rgba(3,5,10,.6) 0%, rgba(3,5,10,0) 34%, rgba(3,5,10,0) 55%, rgba(3,5,10,.82) 100%); }
+  .mm-tile b { position: absolute; z-index: 1; left: 14px; top: 10px; font-size: 19px; letter-spacing: .14em; color: #f3e2b8; text-shadow: 0 1px 8px #000, 0 0 2px #000; }
+  .mm-tile p { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 10px; margin: 0; color: #dfe6f6; font-size: 12px; line-height: 1.45; text-shadow: 0 1px 4px #000; }
+  .mm-wide { grid-column: 1 / -1; }
+  .mm-welcome { min-height: 96px; background-position: center 52%; background-size: 130%; }
+  .mm-journey { min-height: 250px; }
+  .mm-continue { position: absolute; right: 12px; top: 10px; z-index: 1; font: 700 11px 'Space Mono', monospace; letter-spacing: .14em; color: #04121a;
+    background: #e2c27e; border: 0; border-radius: 3px; padding: 6px 12px; cursor: pointer; }
+  .mm-continue[hidden] { display: none; }
+  .mm-bottom { position: fixed; left: 60px; bottom: 18px; display: flex; gap: 22px; z-index: 1; color: #9aa5c3; font-size: 12px; }
+  .mm-bottom kbd { display: inline-block; min-width: 26px; text-align: center; padding: 1px 6px; margin-right: 6px; border: 1px solid #5a6480; border-radius: 3px; color: #d8def0; }
+  .mm-bottom a { color: #9aa5c3; text-decoration: none; }
+  /* ROOMS: the vessel's 13, the model's list (generated/vessel-rooms.js) */
+  .mm-rooms { position: fixed; inset: 56px 40px 60px 40px; z-index: 3; overflow: auto; padding: 18px 20px; background: rgba(6, 10, 20, .96);
+    border: 1px solid rgba(226, 194, 126, .35); border-radius: 6px; }
+  .mm-rooms[hidden] { display: none; }
+  .mm-rooms h2 { margin: 0 0 4px; font-size: 15px; letter-spacing: .25em; color: #e2c27e; }
+  .mm-rooms > small { color: #8a93ad; }
+  .mm-rooms .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-top: 12px; }
+  .mm-room { padding: 10px 12px; background: #0b1120; border: 1px solid #222c40; border-radius: 4px; }
+  .mm-room h3 { margin: 0 0 4px; font-size: 12px; letter-spacing: .16em; color: #e2c27e; }
+  .mm-room p { margin: 0 0 6px; color: #b8c2dc; font-size: 11.5px; }
+  .mm-room a { display: inline-block; margin: 0 10px 2px 0; color: #5ee7ff; text-decoration: none; font-size: 11px; }
+  .mm-room a:hover { text-decoration: underline; }
+  .mm-close { position: absolute; right: 14px; top: 12px; background: none; border: 1px solid #3a4660; color: #c9d4f2; font: 700 11px 'Space Mono', monospace; padding: 4px 10px; cursor: pointer; }
+</style>
+</head>
+<body data-mode="menu">
+<div class="mm-back" aria-hidden="true"></div>
+<nav class="mm-top" aria-label="The small things">
+  <span class="mm-heart" id="mm-heart" title="The chest strap: not connected (that is normal; connect one in the explorer's SCORE, ♥ STRAP)">♡ STRAP</span>
+  <a href="./index.html#tour=welcome-u" title="A short tour for someone new">?</a>
+  <a href="./index.html?settings=1" title="SETTINGS: the start, the idle pause, the look, the filter …">⚙ SETTINGS</a>
+</nav>
+<main class="mm-grid" aria-label="The main menu">
+  <a class="mm-tile mm-wide mm-welcome" href="./index.html#tour=welcome-u" style="background-image:url('./menu/vessel.jpg')">
+    <b>WELCOME</b><p>new here? one click: a short tour of what the machine is and what it does</p></a>
+  <a class="mm-tile mm-wide mm-journey" href="./journey.html" style="background-image:url('./menu/journey.jpg')">
+    <b>JOURNEY</b><p>go somewhere in the vessel: the cosmic web, your own bloodstream, a memory, a daydream; pick where, when, and the weather inside you</p></a>
+  <a class="mm-tile" href="./atlas.html" style="background-image:url('./menu/atlas.jpg')">
+    <b>FIELD ATLAS</b><p>look around without going anywhere: every level, from the quantum foam to the cosmos, and its worlds</p></a>
+  <a class="mm-tile" href="./menu.html#rooms" id="mm-rooms-tile" style="background-image:url('./menu/rooms.jpg')">
+    <b>ROOMS</b><p>the vessel's rooms: the library, the study, the workshop, the nightclub, the cinema …</p></a>
+</main>
+<button type="button" class="mm-continue" id="mm-continue" hidden>CONTINUE ▸</button>
+<section class="mm-rooms" id="mm-rooms" hidden aria-label="The rooms">
+  <button type="button" class="mm-close" data-act="close">✕ CLOSE</button>
+  <h2>THE ROOMS</h2><small>the vessel's rooms, one list (the model's); a door opens what is there</small>
+  <div class="grid" id="mm-room-grid"></div>
+</section>
+<footer class="mm-bottom"><span><kbd>ESC</kbd>START AGAIN (the splash)</span><a href="./overview.html">THE OVERVIEW: how it fits together</a></footer>
+<script type="module" src="./menu.js"></script>
+</body>
+</html>

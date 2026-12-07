@@ -8,7 +8,6 @@ import { GROUPS, ROOMS, CHAMBERS } from './pages.js';
 import { bindSwitches } from './theme.js';
 import { startFxOverlay, fxSelect } from './fx-overlay.js';
 import { beatSelect } from './beat.js';
-import { backToMachine, homeHref } from './home.js';
 
 const here = location.pathname.split('/').pop() || 'index.html';
 // a page shown in several forms (?world=, ?preset=): its entry is the one whose query this address carries
@@ -69,7 +68,7 @@ if (window.top === window && new URLSearchParams(location.search).get('ui') !== 
   const nav = document.createElement('nav');
   nav.className = 'pagenav';
   nav.setAttribute('aria-label', 'The Soma Machine: where this page is, and the others');
-  nav.innerHTML = `<button type="button" class="ui-own pagenav__hist" title="Back where you were (back is history)" hidden>◂ BACK</button><a href="${esc(homeHref())}" class="pagenav__back" title="The way out: back to the Soma Machine, as you left it">◂ THE SOMA MACHINE</a><span class="pagenav__where">${found ? `${esc(found.g)} › <b>${esc(found.label.replace(/^› /, ''))}</b>` : `<b>${esc(document.title.split('·')[0].trim())}</b>`}</span>
+  nav.innerHTML = `<button type="button" class="ui-own pagenav__hist" title="Back where you were (back is history)" hidden>◂ BACK</button><a href="./menu.html" class="pagenav__back" title="The way out: the MAIN MENU">◂ MAIN MENU</a><span class="pagenav__where">${found ? `${esc(found.g)} › <b>${esc(found.label.replace(/^› /, ''))}</b>` : `<b>${esc(document.title.split('·')[0].trim())}</b>`}</span>
     <button type="button" class="ui-own" data-menu="pages" aria-expanded="false">PAGES ▾</button>
     <button type="button" class="ui-own" data-menu="rooms" aria-expanded="false">ROOMS ▾</button>
     <div class="pagenav__menu pagenav__rooms">${ROOMS.map(r => `<div><h6>${esc(r.name)}</h6><small>${esc(r.note)}</small>${r.doors.map(([href, label]) =>
@@ -80,7 +79,6 @@ if (window.top === window && new URLSearchParams(location.search).get('ui') !== 
       `<a href="./${href}" title="in ${esc(where)}">${esc(label)}</a>`).join('')}</div>
       <div class="pagenav__look"><h6>THE LOOK</h6><label><input type="checkbox" data-look-switch="native" /> NATIVE</label>
         <label><input type="checkbox" data-look-switch="sections" /> ACCENT PER SECTION</label></div></div>`;
-  nav.querySelector('.pagenav__back').addEventListener('click', event => { event.preventDefault(); backToMachine(); });
   bindSwitches(nav);
   nav.querySelector('.pagenav__look').append(fxSelect('pagenav__fx'), beatSelect('pagenav__fx'));
   startFxOverlay();

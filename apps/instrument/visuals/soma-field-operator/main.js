@@ -3431,6 +3431,15 @@ televator.update();
   document.body.append(bar);
   const controls = document.querySelector('.field-readout');
   const settings = bar.querySelector('.levels-bar__settings');
+  // the MAIN MENU's ⚙ SETTINGS (index.html?settings=1, 7 Dec): the drawer open at its SETTINGS, the splash skipped
+  if (new URLSearchParams(location.search).has('settings')) {
+    abstractSplash.hidden = true;
+    addEventListener('load', () => setTimeout(() => {
+      if (controls?.hidden) settings.click();
+      const panel = document.querySelector('.settings-panel');
+      if (panel) { panel.open = true; panel.scrollIntoView({ block: 'start' }); }
+    }, 300));
+  }
   const fresh = (() => { try { return !JSON.parse(localStorage.getItem('soma-machine-panel-layout-v1') || '{}').controls; } catch { return true; } })();
   if (fresh && controls) controls.hidden = true;
   const sync = () => {
