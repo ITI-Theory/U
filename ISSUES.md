@@ -12297,6 +12297,14 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       places' "rooms" (the great hall, the mind palace ...) are CHAMBERS; MINI GOLF is THE VALLEYS (the app's own word).
       RULES 11 and 12 (the draft, 3.7): THE INSTRUMENT, EVERYWHERE (the knobs a layer over every page, mid-flight);
       ONE WAY TO FLY (only from JOURNEY; ADD TO FLIGHT PLAN elsewhere). The author, 23:11: "ok to start refactor now".
+      (7 Dec 23:5x, the author, after MSFS 2024's free-flight screen: the aircraft, departure and arrival, the EFB, and
+      a separate FLIGHT CONDITIONS panel, time and weather:) JOURNEY's set-up in three parts: THE VESSEL; FROM → TO
+      (places by code, the plan in the EFB); CONDITIONS: TIME, the era (geological or cosmic time; the eras exist: the
+      televator's clock, the cockpit's date, the chart), and WEATHER, the user's inner weather: the somagraph's starting
+      state (the seven modes where one begins: the baseline). As MSFS: presets (calm, overcast, stormy; the viewer
+      presets), LIVE (the chest strap, as MSFS's live weather), CUSTOM (the knobs); and it changes in flight (the score,
+      the knobs, the strap: rule 11). The author's first idea, with MSFS itself as the GUI: "if you made it rain in the
+      FS, it made the music sadder, and more importantly vice versa": the modes driving the FX and the music, and back.
 
 ## ISS-161: Concepts in interaction (Phil. Trans. B 378(1870)) as Sherlock's test of new information: what [T]-Theory does for the social — OPEN
 
