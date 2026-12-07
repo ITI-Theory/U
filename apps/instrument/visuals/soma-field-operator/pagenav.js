@@ -58,6 +58,12 @@ if (window.top === window && new URLSearchParams(location.search).get('ui') !== 
     .pagenav__where { display: inline-flex; flex-direction: column; line-height: 1.15; }
     .pagenav__where small { color: #9fb4ff; font-size: 9.5px; letter-spacing: .08em; }
     .pagenav__hist[hidden] { display: none; }
+    .pagenav { flex-wrap: wrap; justify-content: center; max-width: calc(100vw - 24px); }
+    .pagenav__level { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 12px; padding-top: 3px;
+      border-top: 1px solid rgba(94,231,255,.2); }
+    .pagenav__level a.here { color: #ffd166; }
+    .pagenav__level .pagenav__tele { color: #c58bff; }
+    html.usm-nav [data-redundant] { display: none !important; }
     body.clean .pagenav, body.show-mode .pagenav, body.ui-clean .pagenav { display: none; }`;
   document.head.append(style);
   const nav = document.createElement('nav');
@@ -110,6 +116,22 @@ if (window.top === window && new URLSearchParams(location.search).get('ui') !== 
       box.innerHTML = `<small>${esc(lv?.code ?? '')} · ${esc(String(lv?.name ?? best.level).toUpperCase())}</small><b>${esc(best.code)} · ${esc(best.name)}</b>`;
       box.title = `This place is ${best.code} on the level ${lv?.name ?? best.level}; other levels by the [T]-Elevator`;
       window.pagenav.place = best.code;
+      // THE LEVEL'S PLACES (THE RULES, 3: siblings on the level; another level by the televator): one row under the
+      // strip, in place of the pages' own rows across levels, which are hidden and marked (`data-redundant`;
+      // `?redundant=1` shows them, for the author to judge before anything is removed)
+      const page = p => p.addresses.find(a => /^[\w-]+\.html/.test(a)) ?? null;
+      const sibs = [...usm.places, ...(usm.later ?? [])].filter(p => p.level === best.level && page(p));
+      const row = document.createElement('nav');
+      row.className = 'pagenav__level';
+      row.setAttribute('aria-label', `The places on the level ${lv?.name ?? best.level}`);
+      row.innerHTML = (sibs.length <= 8
+        ? sibs.map(p => `<a href="./${esc(page(p))}" title="${esc(p.code)}"${p.code === best.code ? ' class="here" aria-current="page"' : ''}>${esc(p.name)}</a>`).join('')
+        : `<select class="pagenav__fx pagenav__sibs" aria-label="The places on this level">${sibs.map(p => `<option value="./${esc(page(p))}"${p.code === best.code ? ' selected' : ''}>${esc(p.code)} · ${esc(p.name)}</option>`).join('')}</select>`)
+        + `<a class="pagenav__tele" href="./index.html#level=${esc(best.level)}" title="Another level: the [T]-Elevator, at this level">▲▼ OTHER LEVELS</a>`;
+      row.querySelector('.pagenav__sibs')?.addEventListener('change', e => { location.href = e.target.value; });
+      nav.append(row);
+      window.pagenav.siblings = sibs.map(p => p.code);
+      if (here_q.get('redundant') !== '1') document.documentElement.classList.add('usm-nav');
       return;
     }
     const room = (usm.rooms ?? []).find(r => r.views.some(([k, v]) => k === 'page' && v.split('?')[0] === here));

@@ -47,6 +47,27 @@ try {
   await page.click('.pagenav__hist');
   await page.waitForURL(/voyage\.html\?to=heart/, { timeout: 60000 }).catch(() => {});
   ok(/voyage\.html\?to=heart/.test(page.url()), 'BACK goes back where you were (the heart)');
+  // THE LEVEL'S PLACES (THE RULES, 3): the strip's second row; the page's own rows across levels hidden and marked
+  const row = () => page.evaluate(() => ({
+    links: [...document.querySelectorAll('.pagenav__level a:not(.pagenav__tele)')].map(a => a.title),
+    options: [...document.querySelectorAll('.pagenav__sibs option')].length,
+    here: document.querySelector('.pagenav__level a.here')?.title ?? document.querySelector('.pagenav__sibs')?.selectedOptions[0]?.textContent.split(' · ')[0] ?? null,
+    tele: document.querySelector('.pagenav__tele')?.getAttribute('href') ?? '',
+    redundant: [...document.querySelectorAll('[data-redundant]')].map(e => getComputedStyle(e).display !== 'none'),
+  }));
+  await open('planet.html?world=t3');
+  const giant = await row();
+  ok(giant.links.length === 6 && giant.links.every(c => c.startsWith('PL-')) && giant.here === 'PL-T03', `the giant: its level's six places, itself marked (${giant.links.join(' ')})`);
+  ok(giant.tele === './index.html#level=planetary', `other levels: the televator at this level (${giant.tele})`);
+  ok(giant.redundant.length >= 2 && giant.redundant.every(v => !v), `the page's own rows across levels hidden (${giant.redundant.length} marked)`);
+  await open('planet.html?world=t3&redundant=1');
+  ok((await row()).redundant.every(v => v), '?redundant=1 shows them, for the author to judge');
+  await open('deep.html?obj=d10');
+  const d10 = await row();
+  ok(d10.links.every(c => c.startsWith('GD-')) && d10.here === 'GD-D10' && d10.redundant.every(v => !v), `D-10: only its own level's places (${d10.links.join(' ')}); the picker across levels hidden`);
+  await open('voyage.html?to=heart');
+  const heart2 = await row();
+  ok(heart2.options > 8 && heart2.links.length === 0 && heart2.here === 'HV-HRT', `a crowded level: one list, not a wall of boxes (${heart2.options} places)`);
   // every place's page in the model: it opens without an error and names that same place
   const usm = await (await fetch(`${base}/model/usm.json`)).json();
   const pages = [...usm.places, ...(usm.later ?? [])].flatMap(p => p.addresses.filter(a => /^[\w-]+\.html/.test(a) && !a.startsWith('index.html')).map(a => [p.code, a]));

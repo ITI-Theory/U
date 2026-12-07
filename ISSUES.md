@@ -12253,3 +12253,9 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       `human_in_turn` (bone, arteries) and `one_world_elsewhere` (the kernel's). check:ship: the turn and back.
 - [ ] THE REBUILD, stage C, THE VIEWS, one renderer at a time, to THE RULES (the worlds' pages, D-10 among them; the
       explorer's stops; the cockpit; the atlas); one full build at the end.
+      (7 Dec, Copilot) C1, THE WORLDS' PAGES (D-10 the author's example): the strip's second row lists the places of
+      the page's own level from the model (eight or fewer as links; more, one list: a crowded level is not a wall of
+      boxes) and ▲▼ OTHER LEVELS, the televator at this level. The pages' own rows across levels, the story link back to
+      the terrain and the deep sky's picker across five levels are HIDDEN AND MARKED (`data-redundant`), not removed:
+      FOR THE AUTHOR, `?redundant=1` on any page shows them, to judge before they go. D-10 now: GD · GALACTIC DISC over
+      GD-D10 · D-10, then THE NEBULA, D-8, D-10, D-11, D-12, OTHER LEVELS (bld/stage-c/d10.png). check:pagenav.
