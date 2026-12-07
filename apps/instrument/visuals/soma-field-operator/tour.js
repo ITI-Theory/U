@@ -187,7 +187,7 @@ export function placeOf(view) {
     if (v === 'brain' && p.get('cave') === '1') return 'CATHEDRAL';
     if (v === 'brain' && p.get('palace') === '1') return 'PALACE';
     if (v === 'thought' && p.get('choices') === '1') return 'THE COURSE';
-    if (v === 'landscape' && p.get('golf') === '1') return 'MINI GOLF';
+    if (v === 'landscape' && p.get('golf') === '1') return 'THE VALLEYS';
     return PLACE_NAMES[v] ?? v.toUpperCase();
   }
   const l = p.get('level');

@@ -6,7 +6,9 @@
 // top bar (explorer.js, main.js), every page's strip (pagenav.js) and the look's accent per section (theme.js).
 //   stops   the main app's places (explorer.js STOPS), each with its rooms: [place key, label] (data-place stop:key)
 //   pages   the separate pages: [href, label, rooms?], a room [href, label]
-// and THE ROOMS (ISS-153), below: every room in one list for ROOMS ▾, the places' and pages' own and the themed rooms
+// and THE ROOMS, below: the vessel's 13, from the model; and THE CHAMBERS, the places' own inner spaces
+import { VESSEL_ROOMS } from './generated/vessel-rooms.js';
+
 export const MAP = [
   { id: 'body', name: 'THE BODY', short: 'BODY',
     stops: [
@@ -27,7 +29,7 @@ export const MAP = [
     stops: [
       { stop: 'network', title: 'MEMORY', note: 'memory as a network' },
       { stop: 'thought', title: 'THOUGHT', rooms: [['hall', 'MIND CHAMBER'], ['choices', 'THE COURSE']], note: 'the chamber: back to the hall · the way up · the course · memory · the limbic hinge' },
-      { stop: 'landscape', title: 'LANDSCAPE', rooms: [['golf', 'MINI GOLF']], note: 'the energy landscape; the mini golf: six basins and the ways between' },
+      { stop: 'landscape', title: 'LANDSCAPE', rooms: [['golf', 'THE VALLEYS']], note: 'the energy landscape; the valleys: six basins and the ways between' },
       { stop: 'dyad', title: 'DYAD', note: 'two people, coupled' },
     ],
     pages: [['thoughts.html', 'THE THOUGHTS IN THE BRAIN'], ['graph.html', 'THE DEVELOPMENT GRAPH'], ['board.html', 'THE BOARD']] },
@@ -65,28 +67,13 @@ export const GROUPS = MAP.map(s => [s.name, s.pages.flatMap(([href, label, rooms
 export const SECTION_OF_STOP = Object.fromEntries(MAP.flatMap(s => s.stops.map(x => [x.stop, s.id])));
 export const STOP_TITLE = Object.fromEntries(MAP.flatMap(s => s.stops.map(x => [x.stop, x.title])));
 
-// THE ROOMS (ISS-153; the author, 2 Dec: "one drop-down ... the library, the nightclub, the observatory"). A themed room
-// is a way into views that live elsewhere on THE MAP, gathered for a use: [href, label] doors, each a place or a page.
-export const THEMED = [
-  { id: 'nightclub', name: 'THE NIGHTCLUB', note: 'the music made visible', doors: [
-    ['index.html#voyage=score&kc=cave&dim=11', 'THE NEON CAVE'],
-    ['index.html#voyage=score&kc=mind&dim=11', 'THE MANDELBULB'],
-    ['index.html#voyage=score&kc=stargate&dim=11', 'THE STARGATE'],
-    ['index.html#voyage=brain&cave=1', 'THE CATHEDRAL\'S STARGATE'],
-    ['cymatics.html', 'CYMATICS'],
-    ['wormhole.html', 'THE WORMHOLE']] },
-  { id: 'library', name: 'THE LIBRARY', note: 'every book and paper, read here', doors: [
-    ['library.html', 'THE SHELVES'],
-    ['library.html?shelf=books', 'THE BOOKS'],
-    ['library.html?shelf=papers', 'THE PAPERS'],
-    ['chart.html', 'THE CHART TABLE']] },
-  { id: 'observatory', name: 'THE OBSERVATORY', note: 'the sky over Glarus, and beyond', doors: [
-    ['sky.html', 'THE DOME OVER GLARUS'],
-    ['deep.html', 'THE DEEP SKY'],
-    ['system.html', 'T-0 · THE SYSTEM'],
-    ['index.html#voyage=worlds', 'THE WORLDS']] },
-];
-// every room: [href, label, where it lives], the places' rooms first (as THE MAP lists them), then the pages' rooms
-export const ROOMS = MAP.flatMap(s => [
+// THE ROOMS (ISS-160, the author, 7 Dec: one list, the model's): the vessel's 13 rooms, each with its doors, from
+// registry/usm.yaml (generated/vessel-rooms.js). A room opened by an event opens in the main app (index.html?room=ID).
+const doorHref = (room, at) => (at.startsWith('event:') ? `index.html?room=${room.id}` : at);
+export const ROOMS = VESSEL_ROOMS.map(r => ({ id: r.id, name: r.name, note: r.say, opens: r.opens,
+  doors: r.doors.map(([at, name]) => [doorHref(r, at), name]) }));
+// THE CHAMBERS (7 Dec: not rooms; rooms are the vessel's): the places' own inner spaces (the great hall, the mind palace,
+// the valleys ...) and the pages' own, [href, label, where it is], as THE MAP lists them
+export const CHAMBERS = MAP.flatMap(s => [
   ...s.stops.flatMap(x => (x.rooms ?? []).map(([pl, label]) => [`index.html#voyage=${x.stop}&${pl}=1`, label, x.title])),
   ...s.pages.flatMap(([, page, rooms]) => (rooms ?? []).map(([href, label]) => [href, label, page]))]);

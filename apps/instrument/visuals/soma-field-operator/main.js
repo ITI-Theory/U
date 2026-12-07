@@ -3,6 +3,7 @@ import './theme.js';
 import { startFxOverlay, fxSelect } from './fx-overlay.js';
 import { beatSelect } from './beat.js';
 import { MAP as APP_MAP, scaleLink } from './pages.js';
+import { VESSEL_ROOMS } from './generated/vessel-rooms.js';
 import { createPager } from './pager.js';
 import { createUscDesk } from './usc-desk.js';
 import { updateStereo } from './stereo-depth.js';
@@ -344,7 +345,7 @@ if (sessionStorage.getItem('zusf-abstract-acknowledged') === 'true') {
   openDefaultView();
 }
 // A link straight into the mind explorer skips the opening abstract.
-if (new URLSearchParams(location.hash.slice(1)).has('voyage')) abstractSplash.hidden = true;
+if (new URLSearchParams(location.hash.slice(1)).has('voyage') || new URLSearchParams(location.search).has('room')) abstractSplash.hidden = true;
 
 const atlasCoverageLedger = document.querySelector('#atlas-coverage-ledger');
 const atlasCoverageHeading = document.createElement('p');
@@ -3093,6 +3094,12 @@ if (screenRole === 'level') createDeck();
 if (screenRole === 'level') createGallery();
 // The Music Room and the Cinema (ISS-122): beside the Engine Room and the Gallery
 if (screenRole === 'level') createRooms();
+// a room's door from another page (pages.js ROOMS: index.html?room=ID): the room opened by its event, once the app is up
+{
+  const roomId = new URLSearchParams(location.search).get('room');
+  const room = roomId && VESSEL_ROOMS.find(r => r.id === roomId);
+  if (room?.opens && !room.opens.startsWith('?')) addEventListener('load', () => setTimeout(() => dispatchEvent(new CustomEvent(room.opens)), 400));
+}
 // The console (ISS-120), from the Music Room
 if (screenRole === 'level') createConsole();
 function firePoke(strength = state.limbic, { remote = false } = {}) {

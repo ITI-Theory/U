@@ -1,10 +1,10 @@
 // pagenav.js: one strip on every standalone page (the author's UAT, 1 Dec, ISS-149: "no back button or other nav ...
 // whereami? ... otherwise it's not part of anything"). ◂ THE SOMA MACHINE, where this page is (its group › the page),
-// PAGES ▾, every page by its group, and ROOMS ▾, every room (ISS-153: the places' own, the nightclub, the observatory). Top centre by default; a page whose top centre is taken (the voyage's compass)
+// PAGES ▾, every page by its group and the places' chambers, and ROOMS ▾, the vessel's 13 rooms (the model's, ISS-160). Top centre by default; a page whose top centre is taken (the voyage's compass)
 // says <meta name="pagenav" content="bottom">. Hidden in a frame, with ?ui=clean, and while the page is in its own
 // clean or projecting mode (body.clean, body.show-mode).
 import './idle.js';
-import { GROUPS, ROOMS, THEMED } from './pages.js';
+import { GROUPS, ROOMS, CHAMBERS } from './pages.js';
 import { bindSwitches } from './theme.js';
 import { startFxOverlay, fxSelect } from './fx-overlay.js';
 import { beatSelect } from './beat.js';
@@ -46,7 +46,7 @@ if (window.top === window && new URLSearchParams(location.search).get('ui') !== 
     .pagenav__menu { position: absolute; ${bottom ? 'bottom: 100%' : 'top: 100%'}; right: 0; display: none; grid-template-columns: repeat(4, auto);
       gap: 4px 18px; padding: 8px 12px; background: rgba(5,7,14,.95); border: 1px solid rgba(94,231,255,.35); white-space: nowrap; }
     .pagenav[data-open="pages"] .pagenav__pages, .pagenav[data-open="rooms"] .pagenav__rooms { display: grid; }
-    .pagenav__rooms { grid-template-columns: repeat(3, auto); }
+    .pagenav__rooms { grid-template-columns: repeat(4, minmax(0, 220px)); white-space: normal; max-height: 70vh; overflow: auto; }
     .pagenav__menu small { display: block; color: #8a93ad; margin-bottom: 2px; }
     .pagenav__menu h6 { margin: 0 0 2px; font: 700 10px 'Space Mono', monospace; color: #9fb4ff; letter-spacing: .08em; }
     .pagenav__menu a { display: block; padding: 1px 0; }
@@ -72,11 +72,12 @@ if (window.top === window && new URLSearchParams(location.search).get('ui') !== 
   nav.innerHTML = `<button type="button" class="ui-own pagenav__hist" title="Back where you were (back is history)" hidden>◂ BACK</button><a href="${esc(homeHref())}" class="pagenav__back" title="The way out: back to the Soma Machine, as you left it">◂ THE SOMA MACHINE</a><span class="pagenav__where">${found ? `${esc(found.g)} › <b>${esc(found.label.replace(/^› /, ''))}</b>` : `<b>${esc(document.title.split('·')[0].trim())}</b>`}</span>
     <button type="button" class="ui-own" data-menu="pages" aria-expanded="false">PAGES ▾</button>
     <button type="button" class="ui-own" data-menu="rooms" aria-expanded="false">ROOMS ▾</button>
-    <div class="pagenav__menu pagenav__rooms"><div><h6>THE PLACES' ROOMS</h6>${ROOMS.map(([href, label, where]) =>
-      `<a href="./${href}" title="in ${esc(where)}">${esc(label)}</a>`).join('')}</div>${THEMED.map(r => `<div><h6>${esc(r.name)}</h6><small>${esc(r.note)}</small>${r.doors.map(([href, label]) =>
+    <div class="pagenav__menu pagenav__rooms">${ROOMS.map(r => `<div><h6>${esc(r.name)}</h6><small>${esc(r.note)}</small>${r.doors.map(([href, label]) =>
       `<a href="./${href}"${found?.href === href ? ' class="here"' : ''}>${esc(label)}</a>`).join('')}</div>`).join('')}</div>
     <div class="pagenav__menu pagenav__pages">${GROUPS.map(([g, pages]) => `<div><h6>${esc(g)}</h6>${pages.map(([href, label]) =>
       `<a href="./${href}"${found?.href === href ? ' class="here"' : ''}>${esc(label)}</a>`).join('')}</div>`).join('')}
+      <div><h6>THE CHAMBERS</h6><small>inside the places</small>${CHAMBERS.map(([href, label, where]) =>
+      `<a href="./${href}" title="in ${esc(where)}">${esc(label)}</a>`).join('')}</div>
       <div class="pagenav__look"><h6>THE LOOK</h6><label><input type="checkbox" data-look-switch="native" /> NATIVE</label>
         <label><input type="checkbox" data-look-switch="sections" /> ACCENT PER SECTION</label></div></div>`;
   nav.querySelector('.pagenav__back').addEventListener('click', event => { event.preventDefault(); backToMachine(); });

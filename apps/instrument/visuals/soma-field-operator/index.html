@@ -11,7 +11,7 @@
   (() => {
     try {
       const q = new URLSearchParams(location.search), s = q.get('start');
-      if (location.hash.replace(/^#/, '') || q.has('tile') || q.has('screen') || s === 'worlds') return;
+      if (location.hash.replace(/^#/, '') || q.has('tile') || q.has('screen') || q.has('room') || s === 'worlds') return;
       const pages = { hangar: './hangar.html', vessel: './ship.html', changing: './changing.html', cockpit: './ship.html?view=cockpit' };
       const go = pages[s] ?? (s ? null : pages[localStorage.getItem('soma-start') ?? 'hangar']);
       if (!go) return;

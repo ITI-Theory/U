@@ -7,7 +7,7 @@
 // voyage=<stop>&phi=<0..1>&feel=<mode>&resource=0|1. Drawings are schematic, and each
 // stop carries an evidence label (docs/agent/THEORY-STATUS.md).
 
-import { MAP, STOP_TITLE, ROOMS, THEMED, scaleLink } from './pages.js';
+import { MAP, STOP_TITLE, ROOMS, scaleLink } from './pages.js';
 import { beatLevel, beatInfo } from './beat.js';
 import { stereoDepth } from './stereo-depth.js';
 import { createDyad3D, createLandscape3D, createNeuron3D, createLimbic3D, createThought3D, createBody3D } from './explorer3d.js';
@@ -807,7 +807,7 @@ const PLACE_CAPTIONS = {
     4: 'The square in front is the thought now, the energy landscape with its three wells, SAFE, FIGHT and FREEZE, and the ball that rolls on it. Around it, five unresolved thoughts, the load (parked below the line in the MIND CHAMBER): the same three wells, because it is one field, but each its own slope (steeper or shallower, deeper, leaning towards one well, with or without the resource; illustrative values), each with its own ball still rolling. A strut glows red while its thought is out of SAFE. The purple ball is attention: it is held a while, then caught by the thought pulling hardest (one out of SAFE), or wanders; the others keep rolling unattended. STRUTS sets how close they press in. The names are examples. 2D shows the six-hole map of the model\'s basins.',
   },
   golf: {
-    title: 'THE MINI GOLF', label: 'interpretive',
+    title: 'THE VALLEYS', label: 'interpretive',
     4: 'Six of the model\'s basins as holes: SAFE, FIGHT, FLIGHT and FREEZE (the four basins of the co-identification paper) and AWE and GRIEF (the ground state of the QUANT-EXP-1 simulation). The ball is the state. A fairway is a low barrier, crossed often; a wire a high one, crossed rarely; a slide runs one way, easy into FREEZE and hard out; the bridge out of FREEZE is there only with the resource (help); the tunnel to AWE is barrier tunnelling, an open hypothesis. Worry balls run imagined paths: they never move the ball, but it is drawn their way (BRECVEMA\'s V, visual imagery). The widths show the model\'s stated barriers, not computed rates.',
   },
   focus: {
@@ -819,7 +819,7 @@ const ATRIUMS = { worlds: { gl: 'worlds-hall', button: 'THE COSMOS' }, brain: { 
 let atriumGl = null;
 // THE PATHS (ISS-104): drawn instead of the THOUGHT stop's scene when chosen
 let choicesGl = null;
-// THE MINI GOLF: drawn instead of the LANDSCAPE stop's scene when chosen
+// THE VALLEYS (was THE MINI GOLF; renamed 7 Dec, the look kept): drawn instead of the LANDSCAPE stop's scene when chosen
 let golfGl = null;
 function drawGolf(ctx, env) {
   if (!env.golf || env.gl?.worries === undefined) return false;
@@ -3464,8 +3464,8 @@ export function createExplorer(hooks = {}) {
       <nav class="explorer__crumbs" aria-label="Where you are"></nav>
       <button type="button" class="explorer__places-toggle" aria-expanded="false" title="All the places and how they join (P)">PLACES ▾</button>
       <nav class="explorer__places" aria-label="The map: every place and page, by section" hidden>${MAP.map(s => `<section class="explorer__group" data-section="${s.id}"><h3 class="explorer__group-name">${s.name}</h3>${s.stops.map(e => `<div class="explorer__place"><button type="button" data-stop="${e.stop}">${e.title}</button>${(e.rooms ?? []).map(([pl, label]) => `<button type="button" class="explorer__sub" data-place="${e.stop}:${pl}">› ${label}</button>`).join('')}${e.note ? `<small>${e.note}</small>` : ''}</div>`).join('')}<h4>PAGES</h4><div class="explorer__page-row">${s.pages.map(([href, label, rooms]) => `<a href="./${href}">${label}</a>${(rooms ?? []).map(([h, l]) => `<a class="explorer__room" href="./${h}">› ${l}</a>`).join('')}`).join('')}</div></section>`).join('')}<section class="explorer__group" data-section="scale"><h3 class="explorer__group-name">THE SCALE</h3><small>the fifth axis: the 21 levels, across every section</small><div class="explorer__page-row explorer__floors">${[...PALACE_LEVELS].reverse().map(f => `<a href="./${scaleLink(f.id)}" title="the level view at ${f.label}">${f.label.toUpperCase()}</a>`).join('')}</div></section></nav>
-      <button type="button" class="explorer__rooms-toggle" aria-expanded="false" title="Every room in one list: the places' own, the nightclub, the observatory (R)">ROOMS ▾</button>
-      <nav class="explorer__places explorer__rooms" aria-label="The rooms" hidden><section class="explorer__group"><h3 class="explorer__group-name">THE PLACES' ROOMS</h3><div class="explorer__page-row explorer__room-list">${ROOMS.map(([href, label, where]) => `<a href="./${href}" title="in ${where}">${label}</a>`).join('')}</div></section>${THEMED.map(r => `<section class="explorer__group" data-room="${r.id}"><h3 class="explorer__group-name">${r.name}</h3><small>${r.note}</small><div class="explorer__page-row explorer__room-list">${r.doors.map(([href, label]) => `<a href="./${href}">${label}</a>`).join('')}</div></section>`).join('')}</nav>
+      <button type="button" class="explorer__rooms-toggle" aria-expanded="false" title="The vessel's rooms, one list (the model's): the library, the study, the workshop, the observatory ... (R)">ROOMS ▾</button>
+      <nav class="explorer__places explorer__rooms" aria-label="The rooms of the vessel" hidden>${ROOMS.map(r => `<section class="explorer__group" data-room="${r.id}"><h3 class="explorer__group-name">${r.name}</h3><small>${r.note}</small><div class="explorer__page-row explorer__room-list">${r.doors.map(([href, label]) => `<a href="./${href}">${label}</a>`).join('')}</div></section>`).join('')}</nav>
       <div class="explorer__layers" role="group" aria-label="Layers">${[4, 8, 11].map(d => `<button type="button" data-dim="${d}">${d}D</button>`).join('')}</div>
       <label class="explorer__phi">Φ THE FIELD <input type="range" min="0" max="1" step="0.01" aria-label="Limbic field Phi" /><output></output></label>
       <button type="button" data-act="poke">POKE</button>
@@ -3488,7 +3488,7 @@ export function createExplorer(hooks = {}) {
       <button type="button" data-act="art" title="What the visual thoughts show (ISS-077): the programme's own figures, avant-garde art (public-domain Kandinsky and Klee from museum CC0 files; with RICE on, also the author's own art books, on this machine only), or both">PICTURES: FIGURES</button>
       <button type="button" data-act="limbicfly" title="THE LIMBIC ROAD (ISS-101): fly on from the temporal horn through the limbic system: the amygdala, the hippocampus, the fornix to the mammillary bodies, the cingulate above">LIMBIC ▸</button><button type="button" data-act="caveout" title="The cathedral from outside (ISS-078): the halls as an abstract castle, a spire on each hall, windows that flare when a thought fires inside">OUTSIDE</button>
       <label class="explorer__strut" data-act="strut" title="THE LOAD: how far the unresolved thoughts stand from the one in front">STRUTS <input type="range" min="0" max="1" step="0.01" value="0.5" aria-label="Strut length" /></label>
-      <button type="button" data-act="golf" title="THE MINI GOLF (author, 15 Oct): six of the model's basins as holes, the ways between them as fairways, wires, slides, a bridge and a tunnel; the ball is the state; worry balls run imagined paths">MINI GOLF</button>
+      <button type="button" data-act="golf" title="THE VALLEYS (the author, 15 Oct, as a mini golf; renamed 7 Dec): six of the model's basins as holes, the ways between them as fairways, wires, slides, a bridge and a tunnel; the ball is the state; worry balls run imagined paths">THE VALLEYS</button>
       <button type="button" data-act="choices" title="THE COURSE (ISS-104): the inside of a thought that sticks: each consideration a ripple across the holes, height the cost, colour the feeling; in the MIND CHAMBER, click a thought to focus it">THE COURSE</button>
       <button type="button" data-act="hall" title="THE GREAT HALL (ISS-103): the brain's hub, the atrium of the lateral ventricle under water; doorways to the cathedral, the limbic hinge, the way up (a signal, body to cortex), the palace, the arteries; the elevator to any level">GREAT HALL</button>
       <button type="button" data-act="glass" title="THE GLASS BRAIN (ISS-052): the cortex see-through, the limbic system inside it, orbiting (3D)">GLASS</button>
@@ -3825,7 +3825,7 @@ export function createExplorer(hooks = {}) {
   const legend = document.createElement('p');
   legend.className = 'explorer__legend';
   legend.hidden = true;
-  const GOLF_KEY = '<b>THE MINI GOLF</b> · <i style="color:#56f0a2">fairway</i> a low barrier, crossed often · <i style="color:#ff7ad9">wire</i> a high one, rarely · <i style="color:#bfe8ff">slide</i> one way, into FREEZE · <i style="color:#ffd166">bridge</i> only with the resource · <i style="color:#a78bfa">tunnel</i> tunnelling, open hypothesis · white dots: the flow, each lane its own way · violet ghosts: worries · interpretive';
+  const GOLF_KEY = '<b>THE VALLEYS</b> · <i style="color:#56f0a2">fairway</i> a low barrier, crossed often · <i style="color:#ff7ad9">wire</i> a high one, rarely · <i style="color:#bfe8ff">slide</i> one way, into FREEZE · <i style="color:#ffd166">bridge</i> only with the resource · <i style="color:#a78bfa">tunnel</i> tunnelling, open hypothesis · white dots: the flow, each lane its own way · violet ghosts: worries · interpretive';
   const COURSE_KEY = '<b>THE COURSE</b> · each consideration a ripple that settles the holes it reaches · <i style="color:#ff3b4e">red</i> warm (fear, anger), <i style="color:#3fb8ff">blue</i> cool (joy, trust) · height: the cost · the ball: the well it rolls to, SAFE / FIGHT / FREEZE · stress: height and colour disagreeing · no good or bad · a scripted example';
   legend.innerHTML = COURSE_KEY;
   root.append(legend);

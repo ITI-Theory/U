@@ -30,8 +30,14 @@ def scale(s: str) -> tuple[int, int]:
     return (e[0], e[-1]) if e else (0, 0)
 
 
-def parse(view: str) -> tuple[str, str]:
+def at(view) -> str:
+    """A view's address: a plain address, or a door {at: address, name: its name} (the rooms' views)."""
+    return view["at"] if isinstance(view, dict) else view
+
+
+def parse(view) -> tuple[str, str]:
     """An address as (kind, key): what the app must have for it to open."""
+    view = at(view)
     if view.startswith("cockpit:"):
         return ("chamber", view[len("cockpit:"):])
     if view.startswith("event:"):
@@ -108,8 +114,8 @@ def main() -> int:
         return llist(vs, lambda v: "(" + lstr(parse(v)[0]) + ", " + lstr(parse(v)[1]) + ")")
 
     places = model["places"]
-    all_views = [v for sec in ("places", "later", "documents", "ways") for x in model.get(sec, []) for v in x["views"]]
-    all_views += [v for r in model["vessel"]["rooms"] for v in r["views"]] + model["vessel"].get("views", []) + model.get("usc", [])
+    all_views = [at(v) for sec in ("places", "later", "documents", "ways") for x in model.get(sec, []) for v in x["views"]]
+    all_views += [at(v) for r in model["vessel"]["rooms"] for v in r["views"]] + model["vessel"].get("views", []) + model.get("usc", [])
     later = model.get("later", [])
     rooms = model["vessel"]["rooms"]
     lines = [
