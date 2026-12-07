@@ -12313,7 +12313,7 @@ machine only; `python Me/reading/fetch.py`).
       model), and in the affidavits a TOPIC TAG (`concepts: [SomaMachine, Music]`, which names subjects, not concepts).
       FOR THE AUTHOR: rename the affidavits' field to `topics` (chats.py and the Chat model read it), and keep
       "concept" for the first three, each with its register named; a glossary line each (draft in H-AL's Q5).
-      (7 Dec 15:0x, the author: "pls fix concepts/topics") DONE: the affidavits' field is `topics` (1,007 keys in 363
+      (7 Dec 15:0x, the author: "pls fix concepts/topics") RENAMED: the affidavits' field is `topics` (1,007 keys in 363
       affidavits; Me/chats/affidavits/topics.yaml, renamed from concepts.yaml), read as such by chats.py, the Lean chat
       model (Chat.Thread.topics), gaps.py (G3), kanban, devgraph, footprint, usc.py, MOTHER's bridge, the chronicle
       (its Lua filter reads `topic=`, the old `concept=` still), the board (its `topic:` token; `concept:` still read)
