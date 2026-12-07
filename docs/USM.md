@@ -21,7 +21,7 @@ a cheatsheet for someone new to it (`HAL usc issues` to start).
 
 | Where | What it shows | Described in |
 |---|---|---|
-| The levels (the elevator, the [T]-Elevator) | 21 levels from the quantum foam to the observable universe; at each, 4D (the physical row), 8D (the field), 11D (the mind), each row with its claim | README: Runtime contract, Splash-page layers |
+| The levels (the elevator, the [T]-Elevator) | 21 levels in the default model (universal-21), from the quantum foam to the observable universe; 31 in the registry (registry/levels, each a two-letter code), all shown by the whole atlas (atlas-31); at each, 4D (the physical row), 8D (the field), 11D (the mind), each row with its claim | README: Runtime contract, Splash-page layers |
 | The explorer's stops | the whole person: the body, the brain, thought, the dyad, the score | README: Atriums |
 | The tours | guided flights, each step a view and a sentence with its evidence label; the practitioners' tour ends where you add your own | [docs/TOUR-LANGUAGE.md](TOUR-LANGUAGE.md) |
 | SETTINGS | every option with its screen reference in the address (`#reading=`, `#thinkers=`, `#book=`, `#dream=`, `#self=`, `#layout=`, `#clock=`: the dual clock; `#hud=bar`, `#aperture=`; `#dock=rail`: every panel a button down the left edge; `#drawer=route`: the path as a flight plan on the right; `#heart=beat`: a poke each heartbeat at the human scale); the USF MODEL (the catalogue as a branch, or the paper's order) | README: The philosophy settings, LAYOUT |
