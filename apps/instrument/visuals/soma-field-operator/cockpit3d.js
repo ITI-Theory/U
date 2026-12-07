@@ -1078,7 +1078,23 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
   }
   function logLeg(from, to) { if (from !== to) { flown.push({ from, to, at: Date.now() }); if (flown.length > 40) flown.shift(); } }
   let rate = 0, lastLegAt = 0, lastLegDec = 0, began = null, lastReached = null;
+  // AT REST (the author, 7 Dec: the cockpit as a room, rule 12 ONE WAY TO FLY): opened from ROOMS (?rest=1) the cockpit is
+  // there to sit in, look out of and use the EFB; nothing moves until a journey is set off from JOURNEY
+  const atRest = params.get('rest') === '1';
+  let restNote = null;
+  function sayAtRest() {
+    if (!restNote) {
+      restNote = document.createElement('div');
+      restNote.className = 'cp3-rest';
+      restNote.style.cssText = 'position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:30;padding:6px 14px;font:12px "Space Mono",monospace;'
+        + 'letter-spacing:.08em;color:#e2c27e;background:rgba(6,10,20,.85);border:1px solid rgba(226,194,126,.45);border-radius:4px';
+      restNote.innerHTML = 'AT REST · the cockpit as a room: look around, the EFB · to fly, <a href="./journey.html" style="color:#5ee7ff">SET OFF A JOURNEY ▸</a>';
+      container.append(restNote);
+    }
+    restNote.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 400 });
+  }
   function goLevel(i) {
+    if (atRest) { sayAtRest(); return; }
     const lv = getLevel(); if (i === lv || i < 0) return;
     lastLegDec = decadesBetween(lv, i); lastLegAt = performance.now();
     logLeg(lv, i); setLevel(i); publish();
@@ -1086,6 +1102,7 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
   const expOf = i => Number(String(levels[i]?.length_scale?.display ?? levels[i]?.length_scale ?? '').match(/10\^?(-?\d+(?:\.\d+)?)/)?.[1] ?? i);
   const decadesBetween = (a, b) => Math.round(expOf(b) - expOf(a));
   function run(cmd) {
+    if (cmd === 'start' && atRest) { location.href = './journey.html'; return; }
     if (cmd === 'start') {
       if (flying) return;
       if (tour && tour.phase !== 'arrived') flying = true;              // on from the pause
@@ -1458,7 +1475,7 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
 
   buildOutside();
   return {
-    start() { if (running) return; running = true; container.classList.add('cp3-on'); setView(view, false); setHud(hudOn); setJump(jumpStyle); setStereo(stereo, false); setPose(pose); resize(); seedDefault(); refresh(); raf = requestAnimationFrame(frame); if (params.get('fly') === '1') setTimeout(() => run('start'), 1500); },   // HANGAR's FLY: the plan flown on arrival
+    start() { if (running) return; running = true; container.classList.add('cp3-on'); setView(view, false); setHud(hudOn); setJump(jumpStyle); setStereo(stereo, false); setPose(pose); resize(); seedDefault(); refresh(); raf = requestAnimationFrame(frame); if (atRest) sayAtRest(); if (params.get('fly') === '1') setTimeout(() => run('start'), 1500); },   // HANGAR's FLY: the plan flown on arrival
     setView, setHud, setJump, setField, setStereo, setPose,
     get pose() { return pose; }, get look() { return bioLook(); }, get drawn() { const i = renderer.info.render; return { calls: i.calls, triangles: i.triangles, points: i.points, lines: i.lines }; }, get pixels() { return { ratio: +renderer.getPixelRatio().toFixed(2), w: canvas.width, h: canvas.height, quality: +quality.quality.toFixed(2) }; }, get nowHolo() { const g = holos.children.find(x => x.userData?.act === 'now')?.getObjectByName('holo'); let n = 0; g?.traverse(o => { if (o.isLineSegments) n += o.geometry.getAttribute('position').count / 2; }); return n; },   // nowHolo: its strokes
     get chamber() { return chamberId; }, get route() { return activeRoute.key; },

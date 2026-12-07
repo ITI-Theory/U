@@ -123,7 +123,7 @@ vessel:
       say: "fly: the glass, the HUD, the EFB with your flight plan"
       for: "the pilot"
       views:
-        - {"at": "ship.html?view=cockpit", "name": "THE COCKPIT"}
+        - {"at": "ship.html?view=cockpit&rest=1", "name": "THE COCKPIT (at rest)"}
         - {"at": "chart.html", "name": "THE CHART TABLE"}
         - {"at": "efb.html", "name": "THE EFB"}
         - {"at": "keys.html", "name": "THE KEYS"}

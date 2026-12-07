@@ -81,6 +81,13 @@ try {
   await page.goto(`${base}/menu.html`);
   await page.waitForFunction(() => window.mainMenu, null, { timeout: 60000 });
   ok(await page.evaluate(() => window.mainMenu.continue && !document.getElementById('mm-continue').hidden), 'the menu\'s CONTINUE: the last journey remembered');
+  // the cockpit as a room, AT REST (rule 12): the keys do not move it, it says how to fly
+  await page.goto(`${base}/ship.html?view=cockpit&rest=1&level=human-vertebrate`);
+  await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null, { timeout: 120000 });
+  await page.keyboard.press('ArrowDown');
+  await page.waitForTimeout(1500);
+  ok(await page.evaluate(() => window.ship.cockpit.level === 'human-vertebrate' && /SET OFF A JOURNEY/.test(document.querySelector('.cp3-rest')?.textContent ?? '')),
+    'THE COCKPIT AT REST (a room): the keys do not fly it; it says SET OFF A JOURNEY');
   ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
 } catch (e) {
   ok(false, `the check ran to the end (${e.message.split('\n')[0]})`);
