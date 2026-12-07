@@ -12279,6 +12279,14 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       general menu, a brainstorm FOR CHAT. So HANGAR's FLIGHT PLAN panel goes against the EFB decision, and the page is
       named START (the author, 21:5x). NOT SETTLED, for the author: what START holds beside the vessel and its rooms;
       which modes there are. Nothing changed in the app until then.
+      (7 Dec 22:3x, DECIDED in chat, the author:) THE MAIN MENU, after MSFS's main screen (big picture tiles, small icons
+      for the rest, a quiet background, no page title): not a place, a menu. Its tiles: (1) JOURNEY (flight and the
+      instrument are one: free flight, an expedition, a film with its score, a daydream: all journeys; the name
+      Copilot's, the author's own words for it "remembering, imagining, daydream, metacognition" in the tile's casual
+      line); (2) FIELD ATLAS (the levels and the worlds pages; not the domes page, THE WORLDS of index.html); (3) ROOMS;
+      (4) SETTINGS, small. Each tile a picture AND a short casual line saying what is there. Named MAIN MENU (MAIN for
+      short; the way back on every page ◂ MAIN MENU); START means start again: the splash. HANGAR as built is to be
+      replaced (its flight plan is the EFB's).
 
 ## ISS-161: Concepts in interaction (Phil. Trans. B 378(1870)) as Sherlock's test of new information: what [T]-Theory does for the social — OPEN
 
