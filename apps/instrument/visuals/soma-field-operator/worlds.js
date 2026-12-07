@@ -6,7 +6,7 @@
 //   branching  branches.js   the neurons ↔ a river delta
 //   foam       foam.js       trabecular bone ↔ the cosmic voids
 //   cloud      cloud.js      the cytoplasm ↔ an emission nebula
-//   tubes      tubes.js      the arteries ↔ mantle plumes (on the page only: `outside: false`, the levels keep their worlds)
+//   tubes      tubes.js      the arteries ↔ mantle plumes (the arteries in turn with the bone outside the canopy; the plumes on the page only)
 import { createFilamentWorld, PRESETS as FILAMENTS, holo as filamentHolo } from './filaments.js';
 import { createBranchWorld, PRESETS as BRANCHES, loadNumbers, holo as branchHolo } from './branches.js';
 import { createFoamWorld, PRESETS as FOAMS, holo as foamHolo } from './foam.js';
@@ -23,6 +23,9 @@ export const GENERATORS = [
 /** Every preset by name: its scene's text, its level, its generator, and how to make it. */
 export const WORLDS = Object.fromEntries(GENERATORS.flatMap(g => Object.entries(g.presets).map(([k, v]) => [k, { ...v, generator: g.id, file: g.file, create: o => g.create(k, o), holo: () => g.holo(k) }])));
 export const createWorld = (preset, opts) => (WORLDS[preset] ?? WORLDS.cell).create(opts);
-/** The preset whose world is that level's, or null. A preset with `outside: false` is on the generators' page only. */
-export const worldForLevel = levelId => Object.keys(WORLDS).find(k => WORLDS[k].floor === levelId && WORLDS[k].outside !== false) ?? null;
+/** A level's worlds outside the canopy, shown in turn (the author, 7 Dec: a level cycles its worlds; the human: the bone,
+    then the arteries). A preset with `outside: false` is on the generators' page only. */
+export const worldsForLevel = levelId => Object.keys(WORLDS).filter(k => WORLDS[k].floor === levelId && WORLDS[k].outside !== false);
+/** The first of them, or null. */
+export const worldForLevel = levelId => worldsForLevel(levelId)[0] ?? null;
 export { loadNumbers };

@@ -187,11 +187,21 @@ ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.look)) === 'neon', '
 await page.evaluate(() => { localStorage.setItem('soma-bio-look', 'warm'); dispatchEvent(new CustomEvent('soma-bio-look', { detail: 'warm' })); });
 ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.look)) === 'warm', 'WARM: set, and the cockpit reads it');
 await page.evaluate(() => { localStorage.setItem('soma-bio-look', 'neon'); dispatchEvent(new CustomEvent('soma-bio-look', { detail: 'neon' })); });
-// THE GENERATORS outside the canopy, level by floor (worlds.js): the neurons at the brain, the bone at the human level
+// THE GENERATORS outside the canopy, level by level (worlds.js): the neurons at the brain, the bone at the human level
 await page.goto(`${base}/ship.html?view=cockpit&level=human-vertebrate`, { timeout: 120000 });
 await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null, { timeout: 90000 }).catch(() => {});
 ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.outside)) === 'bone', 'at the human level, outside the canopy the bone (foam.js)');
 ok((await page.evaluate(() => window.ship.cockpit.nowHolo ?? window.ship.cockpit.cockpit3d.nowHolo)) > 100, 'the NOW dome: the foam\'s rule in small');
+// a level's worlds in turn (the author, 7 Dec): the human's bone, then the arteries, behind the shield, then the bone again
+const turn = await page.evaluate(() => window.ship.cockpit.cockpit3d.outsideTurn);
+ok(turn?.worlds?.join() === 'bone,arteries', `THE HUMAN LEVEL'S WORLDS in turn: ${turn?.worlds?.join(', ')}`);
+await page.evaluate(() => window.ship.cycleWorlds());
+await page.waitForFunction(() => window.ship.cockpit.cockpit3d.outside === 'arteries', null, { timeout: 60000 }).catch(() => {});
+const shut = await page.evaluate(() => window.ship.cockpit.cockpit3d.jump.shield);
+ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.outside)) === 'arteries', `the next turn: the arteries (tubes.js), the shield at ${shut}`);
+await page.evaluate(() => window.ship.cycleWorlds());
+await page.waitForFunction(() => window.ship.cockpit.cockpit3d.outside === 'bone', null, { timeout: 60000 }).catch(() => {});
+ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.outside)) === 'bone', 'and round again: the bone');
 await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown');
 await page.waitForFunction(() => window.ship.cockpit.cockpit3d.outside === 'cytoplasm', null, { timeout: 20000 }).catch(() => {});
 ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.outside)) === 'cytoplasm', 'three levels down, at the molecules: the cytoplasm (cloud.js)');

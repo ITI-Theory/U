@@ -20,7 +20,7 @@ import { position, outline } from './orbits.js';
 import { worlds } from './generated/app-data.js';
 import { formLines, formFor } from './vessel-forms.js';
 import { DEFAULT_ROUTE, OLD_DEFAULTS, ROUTES } from './route-default.js';
-import { WORLDS, createWorld, worldForLevel } from './worlds.js';
+import { WORLDS, createWorld, worldForLevel, worldsForLevel } from './worlds.js';
 import { stereoMode, setStereoMode, renderStereo, STEREO_VIEW_MODES, cappedRatio, adaptiveQuality } from './stereo-depth.js';
 import { toneWorld, lookOf, bioLook, onBioLook } from './bio-look.js';
 import { whilePlaying } from './idle.js';
@@ -218,11 +218,18 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
   // a level with a world of its own (worlds.js: the cell, the neurons, the delta, the cosmic web ...): outside the canopy
   // is that world, its haze round the ship; elsewhere, the stars and the target world
   let ownWorld = null, ownLevel = null, lastLv = -1;
-  function swapOutside(id) {
+  // A LEVEL'S WORLDS IN TURN (the author, 7 Dec): a level with more than one (the human: the bone, then the arteries)
+  // shows the next every CYCLE_MS, behind the shield closing for a moment, as at a jump
+  const CYCLE_MS = 45000, CYCLE_SWAP_MS = 1400;
+  let ownIndex = 0, cycleAt = 0, cycle = null;
+  function swapOutside(id, k = 0) {
     ownLevel = id;
     travel.set(0, 0, 0); tele.visible = false;
     if (ownWorld) { scene.remove(ownWorld.group); ownWorld.dispose(); ownWorld = null; }
-    const preset = worldForLevel(id);
+    const all = worldsForLevel(id);
+    ownIndex = all.length ? k % all.length : 0;
+    cycleAt = performance.now();
+    const preset = all[ownIndex] ?? null;
     if (preset) {
       ownWorld = createWorld(preset);
       toneWorld(ownWorld.group); lookOf(ownWorld);
@@ -289,6 +296,15 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
       shieldWant = Math.max(shieldWant, jumpStyle === 'shield' ? Math.min(1, Math.sin(Math.PI * p) * 1.6) : Math.sin(Math.PI * p) ** 8 * 0.5);
       if (p >= 1) { jump = null; placeOutside(1, new THREE.Vector3()); warp.material.opacity = 0; }
     } else placeOutside(10 ** (micro * MICRO_DECADES), microFocus ?? new THREE.Vector3());
+    if (!jump && !chamberId && id === ownLevel) {
+      if (!cycle && worldsForLevel(id).length > 1 && now - cycleAt > CYCLE_MS) cycle = { t0: now, swapped: false };
+      if (cycle) {
+        const p = Math.min(1, (now - cycle.t0) / CYCLE_SWAP_MS);
+        if (!cycle.swapped && p >= 0.5) { swapOutside(id, ownIndex + 1); cycle.swapped = true; }
+        shieldWant = Math.max(shieldWant, Math.sin(Math.PI * p) * 0.9);
+        if (p >= 1) cycle = null;
+      }
+    } else cycle = null;
     if (dt > 0) { microRate += ((micro - lastMicro) * MICRO_DECADES / dt - microRate) * Math.min(1, dt * 4); lastMicro = micro; }
     // in a SHIELD jump the level is the jump's own (the hexagons pop on by it); else eased, by time not by frame
     shieldLevel = jump && jumpStyle === 'shield' ? shieldWant : shieldLevel + (shieldWant - shieldLevel) * (1 - Math.exp(-dt * 6));
@@ -1459,6 +1475,9 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     get gauge() { return gauge; }, get phi() { return phi; }, get efbOpen() { return !efb.hidden; },
     openEfb,
     get outside() { return ownWorld ? ownWorld.preset : 'world'; },
+    /** The level's worlds in turn: which, and the next now (for the checks). */
+    get outsideTurn() { return { worlds: ownLevel ? worldsForLevel(ownLevel) : [], index: ownIndex }; },
+    cycleNow() { cycleAt = -Infinity; },
     get journey() { return holos.children.filter(g => g.userData?.journey).map(g => g.userData.act); },
   };
 }

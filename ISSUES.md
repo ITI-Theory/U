@@ -12247,5 +12247,9 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       reached from the machine. The model's levels now carry their names (usm.py, UsmExport.lean). check:pagenav: the
       strip, BACK, and all 70 place pages in the model, each naming its own place and opening without an error; it
       found voyage.html?to=heart (HV-HRT's address) broken: a voyage to where it starts, now coming from the brain.
+      (7 Dec, Copilot) A LEVEL'S WORLDS IN TURN: worlds.js `worldsForLevel`; the arteries (TUBES) no longer page-only,
+      so the human level shows the bone, then the arteries, every 45 s, the shield closing for the swap (cockpit3d.js).
+      The model first: Generators.lean's `pageOnly` is the plumes alone, and `one_world_per_floor` gives way to
+      `human_in_turn` (bone, arteries) and `one_world_elsewhere` (the kernel's). check:ship: the turn and back.
 - [ ] THE REBUILD, stage C, THE VIEWS, one renderer at a time, to THE RULES (the worlds' pages, D-10 among them; the
       explorer's stops; the cockpit; the atlas); one full build at the end.

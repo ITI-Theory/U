@@ -17,7 +17,8 @@ truth the app reads (`lake exe generators` writes `generators.json`), and what i
 * every generator is **zoomable**: its presets span at least six decades of scale, three of the five more than
   twenty (the cell to the cosmic web, 32); BRANCHING (the brain to a river delta) and TUBES (the arteries to the
   mantle's plumes) span only six, pinned;
-* one world outside the canopy per floor (presets on the generators' page only are listed, `pageOnly`);
+* a floor's worlds outside the canopy shown in turn: the human floor's the bone, then the arteries; every other floor at
+  most one (presets on the generators' page only are listed, `pageOnly`);
 * the BRANCHING generator is tuned to measured brain anatomy (Ansell and Kovács, Communications Physics 7, 184,
   2024; `ansell2024universal`): its segment sizes follow n(s) ∼ s^(−τ) with the paper's τ; the fractal dimension
   the paper's own scaling relation τ = 3 − (γ/ν)/d_f gives from its exponents lies in the range measured for
@@ -84,15 +85,23 @@ def generators : List Generator := [
                 ⟨"plumes", "planetary", "mantle plumes: hot rock rising from the core's edge in conduits to a mushroom head"⟩] }]
 
 /-- Presets drawn on the generators' page (filaments.html) but not outside the canopy at their floor, whose world
-stays the one it has (worlds.js `outside: false`): the bone at the human floor, T-2 (the grand tour's stop) at the
-planetary. Which world a floor shows is the author's call (ISS-159). -/
-def pageOnly : List String := ["arteries", "plumes"]
+stays the one it has (worlds.js `outside: false`): T-2 (the grand tour's stop) at the planetary. Which worlds a floor
+shows is the author's call (ISS-159; 7 Dec: the arteries join the bone at the human floor, in turn). -/
+def pageOnly : List String := ["plumes"]
 
 /-- The worlds outside the canopy: every preset not on the page only. -/
 def outside : List Preset := (generators.flatMap (·.presets)).filter (fun p => !pageOnly.contains p.name)
 
-/-- One world outside per floor: no two of them on the same floor (worlds.js `worldForFloor` takes the first). -/
-theorem one_world_per_floor : ((outside.map (·.floor)).eraseDups.length == outside.length) = true := by decide
+/-- A floor's worlds outside the canopy, in the order they are shown in turn (worlds.js `worldsForLevel`). -/
+def worldsAt (floor : String) : List String := (outside.filter (·.floor == floor)).map (·.name)
+
+/-- The human floor's worlds in turn: the bone first, then the arteries (the author, 7 Dec). -/
+theorem human_in_turn : worldsAt "human-vertebrate" = ["bone", "arteries"] := by decide
+
+/-- Every other floor shows one world at most: the turn is the human floor's alone, until the author adds another. -/
+theorem one_world_elsewhere :
+    (let rest := outside.filter (·.floor != "human-vertebrate"); (rest.map (·.floor)).eraseDups.length == rest.length) = true := by
+  decide
 
 /-- The decades a generator spans: its highest preset's scale less its lowest. -/
 def span (g : Generator) : Int :=

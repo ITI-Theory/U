@@ -30,7 +30,7 @@ def main (args : List String) : IO UInt32 := do
   let out : System.FilePath := args.headD "../bld/sherlock"
   IO.FS.createDirAll out
   let json := "{\n" ++
-    s!"  \"source\": \"sherlock/Generators.lean (lake exe generators); checks: presets_on_floors, zoomable, wide_but_branching, one_world_per_floor, df_in_neuron_range, fisher_within_rounding, rall_three_halves, murray_symmetric\",\n" ++
+    s!"  \"source\": \"sherlock/Generators.lean (lake exe generators); checks: presets_on_floors, zoomable, wide_but_branching, human_in_turn, one_world_elsewhere, df_in_neuron_range, fisher_within_rounding, rall_three_halves, murray_symmetric\",\n" ++
     s!"  \"generators\": {jarr (generators.map genJson)},\n" ++
     s!"  \"branching\": \{\"tau\": {segmentTau.toFloat / 100}, \"gammaNu\": {gammaNu.toFloat / 100}, \"eta\": {eta.toFloat / 100}, \"df\": {targetDf.toFloat / 100}, \"childRadius\": {childRadius.toFloat / 1000}, \"source\": \"Ansell and Kovacs, Communications Physics 7, 184 (2024), doi:10.1038/s42005-024-01665-y; Rall 1959\"}\n" ++
     "}\n"

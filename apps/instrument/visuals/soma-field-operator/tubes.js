@@ -14,7 +14,7 @@ import { rng, gauss, specks, strand, tubes } from './filaments.js';
 export const PRESETS = {
   arteries: {
     name: 'THE ARTERIES', floor: 'human-vertebrate', scale: '10⁻² m', background: '#05020a', fog: ['#12040c', 0.0042], behind: false,
-    outside: false,   // on this page; the human level's world outside the canopy stays the bone (the author's call, ISS-159)
+    // outside the canopy in turn with the bone (the author, 7 Dec: a level cycles its worlds; before, ISS-159: the bone alone)
     wall: '#ff3d7a', cells: ['#ff2a3a', '#dff6ff'], speed: 34, depth: 7, up: false,
     caption: 'The arterial tree: the blood out from a trunk to ever finer branches, red cells and a few white ones in the stream. One rule: at every fork the parent\'s radius cubed is the children\'s summed (Murray\'s law), the speed goes with the radius, so the flow in is the flow out. Schematic.',
     legend: [['#ff3d7a', 'ARTERIAL WALLS'], ['#ff2a3a', 'RED CELLS'], ['#dff6ff', 'WHITE CELLS']],
