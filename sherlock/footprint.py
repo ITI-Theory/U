@@ -107,8 +107,8 @@ def threads() -> tuple[list[dict], int]:
         prompts = chat["prompts"]
         at = {p["index"]: k for k, p in enumerate(prompts)}
         for t in ts:
-            own = set(t.get("concepts") or [])
-            cs = own | set(aff.get("concepts") or [])
+            own = set(t.get("topics") or [])
+            cs = own | set(aff.get("topics") or [])
             if own & chats.PRIVATE or not (cs - chats.PRIVATE) or chats.PERSONAL_HINT.search(str(t.get("topic", ""))):
                 private += 1
                 continue

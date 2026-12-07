@@ -71,7 +71,7 @@ at the same scale, and through time; the visual form of the zoom.
 
 **Where it was discussed.** The conversations' threads on these ideas, as the record has them now:
 
-::: {.chronicle concept="TTheory,TTheoryCore,Televator" flat="true"}
+::: {.chronicle topic="TTheory,TTheoryCore,Televator" flat="true"}
 :::
 
 # Physics, Einstein and the equations
@@ -177,7 +177,7 @@ argument, and it found the result and the lemma his first proof left unstated (t
 
 **Where it was discussed.** The conversations' threads on these ideas, as the record has them now:
 
-::: {.chronicle concept="Physics,Einstein,EinsteinBacktest,Equations" flat="true"}
+::: {.chronicle topic="Physics,Einstein,EinsteinBacktest,Equations" flat="true"}
 :::
 
 # Mind, body and the clinic
@@ -210,7 +210,7 @@ well of the same depth). A model and a reading, not medical advice. Label `inter
 
 **Where it was discussed.** The conversations' threads on these ideas, as the record has them now:
 
-::: {.chronicle concept="Clinical,Teaching" flat="true"}
+::: {.chronicle topic="Clinical,Teaching" flat="true"}
 :::
 
 # Groups, games and the Earth
@@ -296,7 +296,7 @@ than a structure, and one hides a contradiction (the Sherlock paper, SH1). Label
 
 **Where it was discussed.** The conversations' threads on these ideas, as the record has them now:
 
-::: {.chronicle concept="Philosophy,History" flat="true"}
+::: {.chronicle topic="Philosophy,History" flat="true"}
 :::
 
 # Music and the arts
@@ -316,7 +316,7 @@ score drives its picture and sound from the same knobs.
 
 **Where it was discussed.** The conversations' threads on these ideas, as the record has them now:
 
-::: {.chronicle concept="Music" flat="true"}
+::: {.chronicle topic="Music" flat="true"}
 :::
 
 # Knowledge, proof and machines
@@ -359,7 +359,7 @@ guessing.
 
 **Where it was discussed.** The conversations' threads on these ideas, as the record has them now:
 
-::: {.chronicle concept="OpenCyc,OpenCycInLean,NextKB,Lake,LeanModelOfDocument,Sherlock,USC,MTC,Moriarty,EpistemicGrades,CombineModels" flat="true"}
+::: {.chronicle topic="OpenCyc,OpenCycInLean,NextKB,Lake,LeanModelOfDocument,Sherlock,USC,MTC,Moriarty,EpistemicGrades,CombineModels" flat="true"}
 :::
 
 # The ledger against the model {.unnumbered}

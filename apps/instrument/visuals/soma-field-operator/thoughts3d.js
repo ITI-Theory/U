@@ -1,7 +1,7 @@
 // thoughts3d.js: THE THOUGHTS AND THE THEORY IN THE BRAIN (thoughts.html; ISS-136). The author, 30 Nov: "these are my
 // thoughts, right? and the ball looks like a brain", then "the chats are a subset of T-T ... will you do this for
 // all?". Two layers in the BodyParts3D brain. THE THOUGHTS: every public thread of the chats (public/model/
-// development.json) a point of light, in the part its first concept is placed in, on the side its kind of thinking
+// development.json) a point of light, in the part its first topic is placed in, on the side its kind of thinking
 // leans to. THE THEORY: every claim of the model (public/model/claims.json) a ring, coloured by its evidence, placed by
 // the first rule that holds (registry/thought-regions.yaml, carried into development.json by devgraph): the place the
 // claim names, the brain regions of the BRECVEMA mechanism it names (Juslin 2013), or its paper's subject (a guess).
@@ -14,7 +14,7 @@ import { thoughtCardHtml, wireThoughtCard, injectThoughtCardStyles } from './tho
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { loadAnatomy, worldVertices, ANATOMY_CREDIT } from './anatomy3d.js';
 import { PLACES } from './voyage-body.js';
-import { conceptColours } from './graph-network.js';
+import { topicColours } from './graph-network.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -54,10 +54,10 @@ function scatter(points, seed, base = 0.003) {
   return points;
 }
 
-/** THE THOUGHTS: where each thread goes. A concept on both sides shares its threads between them in turn. Pure. */
+/** THE THOUGHTS: where each thread goes. A topic on both sides shares its threads between them in turn. Pure. */
 export function thoughtPoints(data) {
   const table = data.regions ?? {};
-  const regionOf = c => table.concepts?.[c] ?? null;
+  const regionOf = c => table.topics?.[c] ?? null;
   const partOf = c => {
     const ps = Object.keys(table.parts?.[regionOf(c)] ?? {});
     return ps.includes(table.part_of?.[c]) ? table.part_of[c] : ps[0] ?? null;
@@ -73,11 +73,11 @@ export function thoughtPoints(data) {
   };
   const out = [];
   for (const t of data.nodes.filter(n => n.kind === 'idea')) {
-    const c = (t.concepts ?? [])[0];
+    const c = (t.topics ?? [])[0];
     const region = regionOf(c);
     if (!region) continue;
     const part = partOf(c), side = sideOf(c);
-    out.push({ layer: 'thoughts', thread: t, concept: c, region, part, side, key: `${region}|${part}|${side}`, anchor: anchorOf(table, region, part, side) });
+    out.push({ layer: 'thoughts', thread: t, topic: c, region, part, side, key: `${region}|${part}|${side}`, anchor: anchorOf(table, region, part, side) });
   }
   return scatter(out, 1130);
 }
@@ -120,7 +120,7 @@ function sprite(ring) {
 async function main() {
   const [data, model] = await Promise.all([fetch('./model/development.json').then(r => r.json()), fetch('./model/claims.json').then(r => r.json())]);
   const table = data.regions ?? {};
-  const { colour } = conceptColours(data.nodes.filter(n => n.kind === 'idea'));
+  const { colour } = topicColours(data.nodes.filter(n => n.kind === 'idea'));
   const layers = { thoughts: thoughtPoints(data), theory: claimPoints(model.claims ?? [], table) };
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -163,8 +163,8 @@ async function main() {
   }).catch(e => { $('b3-credit').textContent = `the brain could not load: ${e.message}`; });
   $('b3-credit').textContent = ANATOMY_CREDIT;
 
-  // the two layers: a cloud each, coloured by concept (the thoughts) or by evidence (the theory)
-  const baseColour = p => new THREE.Color(p.layer === 'thoughts' ? colour(p.concept) : EVIDENCE[p.evidence]);
+  // the two layers: a cloud each, coloured by topic (the thoughts) or by evidence (the theory)
+  const baseColour = p => new THREE.Color(p.layer === 'thoughts' ? colour(p.topic) : EVIDENCE[p.evidence]);
   const clouds = {};
   for (const [name, points] of Object.entries(layers)) {
     const pos = new Float32Array(points.length * 3), col = new Float32Array(points.length * 3);
@@ -203,7 +203,7 @@ async function main() {
   const on = () => ({ thoughts: $('b3-layer-thoughts').checked, theory: $('b3-layer-theory').checked });
   const counts = [...layers.thoughts, ...layers.theory].reduce((m, p) => ((m[p.region] = (m[p.region] ?? 0) + 1), m), {});
   $('b3-regions').innerHTML = regions.map(([k, r]) => `<label><input type="checkbox" data-region="${k}" checked /> ${r.name} · ${counts[k] ?? 0}</label>`).join('');
-  const textOf = p => (p.layer === 'thoughts' ? `${p.thread.label} ${p.thread.title ?? ''} ${(p.thread.concepts ?? []).join(' ')}` : `${p.claim.id} ${p.claim.text} ${p.claim.module}`);
+  const textOf = p => (p.layer === 'thoughts' ? `${p.thread.label} ${p.thread.title ?? ''} ${(p.thread.topics ?? []).join(' ')}` : `${p.claim.id} ${p.claim.text} ${p.claim.module}`);
   let hits = 0;
   const paint = () => {
     const find = $('b3-find').value.trim().toLowerCase();
@@ -259,7 +259,7 @@ async function main() {
     tip.style.display = 'block';
     tip.style.left = `${ev.clientX + 12}px`;
     tip.style.top = `${ev.clientY + 12}px`;
-    tip.textContent = p.layer === 'thoughts' ? `${p.thread.label} (${p.concept})` : `${p.claim.id} (${p.evidence})`;
+    tip.textContent = p.layer === 'thoughts' ? `${p.thread.label} (${p.topic})` : `${p.claim.id} (${p.evidence})`;
   });
   const where = p => {
     const info = table.parts?.[p.region]?.[p.part] ?? {}, reg = table.regions?.[p.region] ?? {};
@@ -274,7 +274,7 @@ async function main() {
       const t = p.thread;
       // the one thought card (ISS-149, thought-card.js): what was said and where in the chat, beside where it sits here
       injectThoughtCardStyles();
-      $('b3-node').innerHTML = thoughtCardHtml(t, { where: p.concept }) + `<p>${text}</p><p><a href="./graph.html?chat=${t.chat}">THE CHAT IN THE GRAPH ▸</a>${fly}</p>`;
+      $('b3-node').innerHTML = thoughtCardHtml(t, { where: p.topic }) + `<p>${text}</p><p><a href="./graph.html?chat=${t.chat}">THE CHAT IN THE GRAPH ▸</a>${fly}</p>`;
       wireThoughtCard($('b3-node'));
       window.thoughts3d.selected = t.id;
     } else {

@@ -156,7 +156,7 @@ def board() -> dict:
 
 
 def thoughts() -> dict:
-    """The thoughts: every chat thread (the affidavits) with its fate, concepts, product and issue, for the board's
+    """The thoughts: every chat thread (the affidavits) with its fate, topics, product and issue, for the board's
     THOUGHTS side (the author, 1 Dec: "ideas/tasks are todo items ... these are ideas, concepts, thoughts ... slice and
     spice and see what was originally said"). Personal threads are counted, never listed (chats.PRIVATE, as `ideas`)."""
     _, issues = chats.parse_issues()
@@ -166,8 +166,8 @@ def thoughts() -> dict:
         aff = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
         stamp = chats.stamp_of(path.stem)
         for t in aff.get("threads") or []:
-            own = set(t.get("concepts") or [])
-            cs = own | set(aff.get("concepts") or [])
+            own = set(t.get("topics") or [])
+            cs = own | set(aff.get("topics") or [])
             topic = " ".join(str(t.get("topic", "")).split())
             if own & chats.PRIVATE or not (cs - chats.PRIVATE) or chats.PERSONAL_HINT.search(topic):
                 private += 1
@@ -179,7 +179,7 @@ def thoughts() -> dict:
             out.append({"key": f"{stamp}/{t.get('id', '')}", "stamp": stamp, "chat": path.stem[len(stamp) + 1:][:60],
                         "date": f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]}", "id": t.get("id", ""), "topic": topic,
                         "status": t.get("status", ""), "fate": t.get("disposition", "untriaged"), "ref": ref,
-                        "issue": issue, "issueTitle": titles.get(issue, ""), "concepts": sorted(own),
+                        "issue": issue, "issueTitle": titles.get(issue, ""), "topics": sorted(own),
                         "product": product, "prompts": t.get("prompts") or []})
     return {"thoughts": out, "private": private, "generated": dt.datetime.now().isoformat(timespec="seconds")}
 

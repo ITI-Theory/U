@@ -12291,10 +12291,12 @@ machine only; `python Me/reading/fetch.py`).
       the papers' text (one term invented, flagged there). First reading, to be judged by the Lean table, not taken as
       it stands: H-AL marks 16 ADDS, 5 SILENT (Enfield's choice architectures, Karmazyn-Raz's play sampling, Viertel's
       religious words, Deroy's smell, Borghi's inner speech), 2 CONFLICTS; its ADDS are generous (resemblances counted
-      as mechanisms). THE TWO CONFLICTS, the real findings: Lopes da Cunha et al. (cerebellar patients impaired on
-      social concepts) against the books giving social concepts to cortex and limbic axis alone; Winter
-      (cross-linguistic: abstract concepts are not in general more emotional) against the books anchoring abstract
-      concepts in the limbic axis. To check in the books' own text first. THE IMPORTS: Bolis, Dumas and Schilbach
+      as mechanisms). ITS TWO CONFLICTS WERE INVENTED (checked 7 Dec 14:4x): it said the books give social concepts
+      to cortex and limbic axis alone (against Lopes da Cunha's cerebellar patients) and anchor abstract concepts in
+      the limbic axis (against Winter); neither "cerebellum" (any spelling), "abstract concept" nor "inner speech"
+      occurs in the books, the papers, Dist or T, Markdown or the omnibus PDFs it read (494 and 1,592 pages). Both are
+      SILENT, not CONFLICTS: H-AL put words in the books' mouth. So no paper yet conflicts with [T]-Theory; whether
+      one does is the Lean table's to say, each verdict with the books' own line. THE IMPORTS: Bolis, Dumas and Schilbach
       (collective psychophysiology, inter-personalized psychiatry) for the dyad and the coupling (a coupling that
       changes in time, not a fixed matrix); Andrade-Lotero et al. (pooled ground: offloading understanding onto
       others' labels) for the USM as an externalisation instrument; Barca et al. (emotion concepts mapped by
@@ -12311,6 +12313,15 @@ machine only; `python Me/reading/fetch.py`).
       model), and in the affidavits a TOPIC TAG (`concepts: [SomaMachine, Music]`, which names subjects, not concepts).
       FOR THE AUTHOR: rename the affidavits' field to `topics` (chats.py and the Chat model read it), and keep
       "concept" for the first three, each with its register named; a glossary line each (draft in H-AL's Q5).
+      (7 Dec 15:0x, the author: "pls fix concepts/topics") DONE: the affidavits' field is `topics` (1,007 keys in 363
+      affidavits; Me/chats/affidavits/topics.yaml, renamed from concepts.yaml), read as such by chats.py, the Lean chat
+      model (Chat.Thread.topics), gaps.py (G3), kanban, devgraph, footprint, usc.py, MOTHER's bridge, the chronicle
+      (its Lua filter reads `topic=`, the old `concept=` still), the board (its `topic:` token; `concept:` still read)
+      and the development graph. Real concepts keep the word: registry/concepts, the paper affidavits. make -C
+      sherlock chats (375 jobs), make -C chats check, gaps all 0, check:board pass. Still to do: the glossary lines.
+- [ ] THE TABLE AS A MAKE TARGET (the author, 15:0x: "so it does run when papers change"): `make -C sherlock reading`
+      rebuilt from Me/reading/<set>/papers.yaml and the verdicts (registry), each verdict with the books' own line,
+      Lean checking every paper has one.
 - [ ] (7 Dec 13:1x) 20261206_230533 cyc-non-language-base: THE CASE FOR CYC, IN THE BOOKS AND PAPERS (the author: "a
       massive point, and justifies the use of OpenCyc ... papers and books should reflect this"; 13:24: "BECAUSE we
       used Cyc we get ... and ONLY: I can't find anything else remotely close: the only REALISTIC way"). Of Hurlburt's

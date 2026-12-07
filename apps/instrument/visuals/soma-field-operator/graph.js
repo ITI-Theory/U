@@ -136,7 +136,7 @@ function apply() {
       if (d.kind === 'ruler' || d.kind === 'band') return;
       const ok = (d.kind === 'idea' ? fates.has(d.fate) && (!want || d.product === want) : d.kind === 'issue' ? fates.has('issue') : !d.fate || fates.has(d.fate));
       n.toggleClass('dim', !ok);
-      n.toggleClass('hit', Boolean(find) && ok && `${d.label} ${d.title ?? ''} ${(d.concepts ?? []).join(' ')}`.toLowerCase().includes(find));
+      n.toggleClass('hit', Boolean(find) && ok && `${d.label} ${d.title ?? ''} ${(d.topics ?? []).join(' ')}`.toLowerCase().includes(find));
     });
     cy.edges().forEach(e => e.toggleClass('dim', e.source().hasClass('dim') || e.target().hasClass('dim')));
   });
@@ -178,7 +178,7 @@ cy.on('tap', 'node', e => {
   $('dg-node').innerHTML = `<h2>${d.label}</h2><p><span class="dg-tag" style="background:${d.colour}">${fate}</span> ${d.product ?? ''} ${d.month ? monthName(d.month) : ''}</p>`
     + (d.title ? `<p>${escapeHtml(d.title)}</p>` : '')
     + (d.chat ? `<p>the chat ${d.chat}${d.reason ? `; ${escapeHtml(d.reason)}` : ''}</p>` : '')
-    + (d.concepts?.length ? `<p>concepts: ${d.concepts.join(', ')}</p>` : '')
+    + (d.topics?.length ? `<p>topics: ${d.topics.join(', ')}</p>` : '')
     + (out.length ? `<p>went to: ${out.slice(0, 8).join(', ')}</p>` : '')
     + (inn.length ? `<p>from: ${inn.slice(0, 8).join(', ')}${inn.length > 8 ? ` and ${inn.length - 8} more` : ''}</p>` : '');
   const threads = e.target.incomers('node').filter(n => n.data('kind') === 'idea');

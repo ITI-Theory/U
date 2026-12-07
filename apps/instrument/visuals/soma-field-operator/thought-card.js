@@ -1,6 +1,6 @@
 // thought-card.js: ONE CARD FOR A THOUGHT (ISS-149; the author, 1 Dec, in GRAPH and THE THOUGHTS IN THE BRAIN: "i need
 // mouse drill down on the node ... and end up with chat .md locations in a panel (not neovim) ... need more nav"). A
-// thread from the chats: what it was, what became of it, its concepts, where it went (an issue, an artefact), its
+// thread from the chats: what it was, what became of it, its topics, where it went (an issue, an artefact), its
 // chat; and WHAT WAS SAID: the author's prompts of the thread, each with its place in the chat file (Me/chats/...:line),
 // read through MOTHER's bridge from the private repository, so only on this machine (bridge.py chat_thread; a personal
 // thread is never shown). The graph's views share it; the brain, the board and the USC screen are next.
@@ -26,7 +26,7 @@ export function thoughtCardHtml(d, { wentTo = [], where = '' } = {}) {
   return `<div class="tcard"><h2>${esc(d.title || d.label)}</h2>`
     + `<p><span class="dg-tag" style="background:${COLOUR[d.fate] ?? '#b388ff'}">${FATE[d.fate] ?? esc(d.fate ?? 'THREAD')}</span> ${esc(d.product ?? '')} ${month}${where ? ` · ${esc(where)}` : ''}</p>`
     + (d.reason ? `<p>${esc(d.reason)}</p>` : '')
-    + (d.concepts?.length ? `<p>concepts: ${esc(d.concepts.join(', '))}</p>` : '')
+    + (d.topics?.length ? `<p>topics: ${esc(d.topics.join(', '))}</p>` : '')
     + (wentTo.length ? `<p>went to: ${esc(wentTo.join(', '))}</p>` : '')
     + (t ? `<p>the chat ${esc(t.chat)} · thread <code>${esc(t.thread)}</code></p><p><button type="button" class="tcard__said" data-chat="${esc(t.chat)}" data-thread="${esc(t.thread)}">WHAT WAS SAID ▸</button></p><div class="tcard__prompts"></div>` : '')
     + '</div>';
@@ -73,7 +73,7 @@ export function injectThoughtCardStyles() {
   document.head.append(style);
 }
 
-/** A list of threads to drill into (a region's, a concept's): each a button carrying the node's id. */
+/** A list of threads to drill into (a region's, a topic's): each a button carrying the node's id. */
 export function threadListHtml(threads, title = 'THE THREADS') {
   return `<div class="tcard__list"><p>${esc(title)} (${threads.length}), newest first:</p>`
     + [...threads].sort((a, b) => String(b.month).localeCompare(String(a.month))).slice(0, 60)

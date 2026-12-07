@@ -141,7 +141,7 @@ def check() -> int:
 
 def recall(query: list[str], top: int = 12) -> int:
     """Didn't I think about ...? (author, 27 Nov): every thread of every chat and Phase Dot conversation, whatever
-    became of it, scored by the query's words in its topic, id and concepts (a word matches as a prefix:
+    became of it, scored by the query's words in its topic, id and topics (a word matches as a prefix:
     "voyage" finds "voyages"), best first, with when, where and its fate. Private threads included: this is
     the author's own memory, printed on his machine, never built into a document."""
     import yaml
@@ -154,7 +154,7 @@ def recall(query: list[str], top: int = 12) -> int:
     for a in chats.all_affs():
         aff = yaml.safe_load(a.read_text(encoding="utf-8")) or {}
         for t in aff.get("threads") or []:
-            hay = (str(t.get("topic", "")) + " " + str(t.get("id", "")) + " " + " ".join(t.get("concepts") or [])).lower()
+            hay = (str(t.get("topic", "")) + " " + str(t.get("id", "")) + " " + " ".join(t.get("topics") or [])).lower()
             toks = re.findall(r"[\w-]+", hay)
             score = sum(1 for w in words if any(x.startswith(w) or w in x for x in toks))
             if score:
@@ -188,8 +188,8 @@ def browse() -> int:
             d = t.get("disposition", "untriaged")
             if d not in ("untriaged", "queued") or chats.followed(t, status):
                 continue
-            own = set(t.get("concepts") or [])
-            cs = own | set(aff.get("concepts") or [])
+            own = set(t.get("topics") or [])
+            cs = own | set(aff.get("topics") or [])
             product = next((k for k, v in chats.PRODUCTS.items() if own & v), None) or next(
                 (k for k, v in chats.PRODUCTS.items() if cs & v), "Ops")
             if own & chats.PRIVATE:

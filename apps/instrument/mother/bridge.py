@@ -544,7 +544,7 @@ def chat_thread(chat: str, thread: str) -> dict:
     t = next((x for x in aff.get("threads") or [] if x.get("id") == thread), None)
     if not t:
         return {"error": f"the chat {chat} has no thread {thread}"}
-    if "Personal" in (aff.get("concepts") or []) + (t.get("concepts") or []):
+    if "Personal" in (aff.get("topics") or []) + (t.get("topics") or []):
         return {"error": "a personal thread: not shown"}
     path = C.chat_for(affs[0])
     want = set(t.get("prompts") or [])

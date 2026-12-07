@@ -8,7 +8,7 @@
 --
 -- becomes, for each month in the range: a heading, a generated summary (counts, never typed) and the
 -- threads by product, each with what became of it. `open="true"` lists only what is still open (not yet
--- triaged, or queued to an issue). `concept="Physics,Einstein"` keeps the threads with any of those concepts
+-- triaged, or queued to an issue). `topic="Physics,Einstein"` keeps the threads with any of those topics (`concept=`, its old name, still read)
 -- (Background, ISS-134); `flat="true"` lists them as one dated list, without the month headings. Nothing is
 -- quoted from the chats: a thread is its affidavit's topic.
 --
@@ -90,9 +90,9 @@ local function summary(threads)
     n, n == 1 and "" or "s", table.concat(parts, ", "), done, queued, rest)))
 end
 
-local function has_concept(t, wanted)
+local function has_topic(t, wanted)
   if not wanted then return true end
-  for _, c in ipairs(t.concepts or {}) do
+  for _, c in ipairs(t.topics or {}) do
     if wanted[c] then return true end
   end
   return false
@@ -106,11 +106,12 @@ local function render(div)
   local to = div.attributes["to"] or "999999"
   local only_open = div.attributes["open"] == "true"
   local wanted = nil
-  if div.attributes["concept"] then
+  local topics = div.attributes["topic"] or div.attributes["concept"]
+  if topics then
     wanted = {}
-    for c in div.attributes["concept"]:gmatch("[^,%s]+") do wanted[c] = true end
+    for c in topics:gmatch("[^,%s]+") do wanted[c] = true end
   end
-  local keep = function(t) return (not only_open or is_open(t)) and has_concept(t, wanted) end
+  local keep = function(t) return (not only_open or is_open(t)) and has_topic(t, wanted) end
   if div.attributes["flat"] == "true" then
     local all = {}
     for _, m in ipairs(data.months) do

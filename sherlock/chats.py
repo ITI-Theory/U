@@ -5,7 +5,7 @@ The design is the author's, in his AI Mode chats of 20-26 Nov 2026 (Me/chats): a
 realised path through his prompts; the threads it opens are kept with what became of each, and
 a chat is triaged when every thread is routed (implemented, queued, parked, discarded). The LLM
 pass (the coding agent) reads a chat and writes its affidavit, Me/chats/affidavits/<chat>.aff
-(YAML; the concepts it may name are in Me/chats/affidavits/concepts.yaml). This script parses
+(YAML; the topics it may name are in Me/chats/affidavits/topics.yaml). This script parses
 the chat and compiles the chat and its affidavit into one Lean module (Chat/Basic.lean), so the
 chats are queried in Lean (Chat/Query.lean) instead of grepped.
 
@@ -193,8 +193,8 @@ def parse(path: Path) -> dict:
 
 
 def vocabulary() -> set[str]:
-    path = AFF / "concepts.yaml"
-    return set((yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("concepts", {})) if path.exists() else set()
+    path = AFF / "topics.yaml"
+    return set((yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("topics", {})) if path.exists() else set()
 
 
 def affidavit(chat: dict, vocab: set[str]) -> tuple[dict | None, list[str]]:
@@ -206,8 +206,8 @@ def affidavit(chat: dict, vocab: set[str]) -> tuple[dict | None, list[str]]:
     except yaml.YAMLError as error:
         return None, [f"{path.name}: not YAML ({str(error).splitlines()[0]})"]
     problems = []
-    names = list(aff.get("concepts") or []) + [c for t in aff.get("threads") or [] for c in t.get("concepts") or []]
-    problems += [f"{path.name}: unknown concept {c!r} (add it to concepts.yaml)" for c in dict.fromkeys(names) if c not in vocab]
+    names = list(aff.get("topics") or []) + [c for t in aff.get("threads") or [] for c in t.get("topics") or []]
+    problems += [f"{path.name}: unknown topic {c!r} (add it to topics.yaml)" for c in dict.fromkeys(names) if c not in vocab]
     for t in aff.get("threads") or []:
         if t.get("status") not in STATUS:
             problems.append(f"{path.name}: thread {t.get('id')}: status {t.get('status')!r}")
@@ -258,7 +258,7 @@ def lean_module(name: str, chat: dict, aff: dict | None) -> str:
     L += ["def chat : Chat.Chat where",
          f"  file := {s(chat['file'])}", f"  date := {s(chat['date'])}", f"  source := {s(chat['source'])}",
          f"  account := {s(chat['account'])}", f"  summary := {s(aff.get('summary', ''))}",
-         f"  concepts := {strs(aff.get('concepts'))}",
+         f"  topics := {strs(aff.get('topics'))}",
          "  prompts := " + " ++ ".join(f"prompts{k}" for k in range(len(chunks)))]
     L += ["  offers := ["]
     L += [f"    {{ after := {o['after']}, text := {s(o['text'])} }}" + ("," if i < len(chat["offers"]) - 1 else "")
@@ -266,7 +266,7 @@ def lean_module(name: str, chat: dict, aff: dict | None) -> str:
     L += ["  ]", "  threads := ["]
     ts = aff.get("threads") or []
     L += [f"    {{ id := {s(t.get('id', ''))}, topic := {s(t.get('topic', ''))}, status := {STATUS.get(t.get('status'), '.pursued')},"
-          f" prompts := {list(t.get('prompts') or [])}, disposition := {disposition(t)}, concepts := {strs(t.get('concepts'))} }}"
+          f" prompts := {list(t.get('prompts') or [])}, disposition := {disposition(t)}, topics := {strs(t.get('topics'))} }}"
           + ("," if i < len(ts) - 1 else "") for i, t in enumerate(ts)]
     L += ["  ]", f"  read := {'true' if aff else 'false'}", "", f"end Chats.{name}", ""]
     return "\n".join(L)
@@ -371,7 +371,7 @@ def triage() -> int:
         for t in aff.get("threads") or []:
             line = next((i + 1 for i, l in enumerate(lines) if re.search(r"\{id: " + re.escape(str(t.get("id"))) + ",", l)), 1)
             threads.append({"aff": path, "line": line, "stamp": stamp_of(path.stem), **t,
-                            "words": words(t.get("topic", "")) + [c.lower() for c in t.get("concepts") or []]})
+                            "words": words(t.get("topic", "")) + [c.lower() for c in t.get("topics") or []]})
     docs = [t["words"] for t in threads] + [i["words"] for i in known.values()]
     df = Counter(w for d in docs for w in set(d))
     n = len(docs)
@@ -508,7 +508,7 @@ def issues_lean() -> int:
     return 0
 
 
-# The products (T.Ops naming standard): which concepts belong to which. Private concepts are counted, never listed.
+# The products (T.Ops naming standard): which topics belong to which. Private topics are counted, never listed.
 PRODUCTS = {
     "USC": {"USC", "Sherlock", "MTC", "Moriarty", "SheerLuck", "UscTags", "EpistemicGrades", "ChatModel", "ChatTriage",
             "LeanModelOfDocument", "CombineModels", "TTheoryCore", "Einstein", "EinsteinBacktest", "NextKB", "OpenCyc",
@@ -519,13 +519,13 @@ PRODUCTS = {
 }
 PRIVATE = {"Personal", "Health", "Finance", "Politics"}
 # A public view never lists the author's own health: a topic naming the author (or "me") with a health word is
-# held back even when its affidavit forgot the concept (27 Nov: eight such threads were tagged Clinical).
+# held back even when its affidavit forgot the topic (27 Nov: eight such threads were tagged Clinical).
 PERSONAL_HINT = re.compile(r"(?i)\b(the author'?s?|me|my|himself|his own)\b.{0,80}\b(hospital|THC|cannabis|therapy plan|"
                            r"diagnos\w*|medication|doctor|ADHD|autis\w*|C-PTSD|masking|paralysis)\b|\b(hospital|THC|ADHD|"
                            r"autism|masking)\b.{0,80}\b(the author'?s?|himself|his own)\b|\b(THC|cannabis|medication|occupational therapy|"
                            r"therapy plan|hospital stay|kidney stone|DSM|ICD-\d+)\b")
 # Words like ADHD or C-PTSD alone are the theory's subject, not the author's record: those threads rely on their
-# affidavit's Health or Personal concept; this guard catches what is personal in any context.
+# affidavit's Health or Personal topic; this guard catches what is personal in any context.
 
 
 def ideas(by: str = "", grep: str = "") -> int:
@@ -543,8 +543,8 @@ def ideas(by: str = "", grep: str = "") -> int:
         for th in aff.get("threads") or []:
             if th.get("disposition", "untriaged") != "untriaged":
                 continue
-            own = set(th.get("concepts") or [])
-            cs = own | set(aff.get("concepts") or [])
+            own = set(th.get("topics") or [])
+            cs = own | set(aff.get("topics") or [])
             if own & PRIVATE or not (cs - PRIVATE):
                 private += 1
                 continue
@@ -591,7 +591,7 @@ def ideas(by: str = "", grep: str = "") -> int:
 
 def chronicle() -> int:
     """The Evolution's and Background's data (ISS-133, ISS-134): every thread of the USF, USM and USC chats, month by
-    month, with its concepts and what
+    month, with its topics and what
     became of it, as JSON for the book's Lua filter (books/T-Theory/filters/chronicle.lua). Public by design
     (author, 27 Nov: "phase dot ... raw ... private ... condensed ... public"): personal threads are counted,
     never listed (PRIVATE, as `ideas`), Ops threads are left out, and nothing is quoted from the chats: a
@@ -608,8 +608,8 @@ def chronicle() -> int:
             continue
         aff = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
         for th in aff.get("threads") or []:
-            own = set(th.get("concepts") or [])
-            cs = own | set(aff.get("concepts") or [])
+            own = set(th.get("topics") or [])
+            cs = own | set(aff.get("topics") or [])
             if own & PRIVATE or not (cs - PRIVATE):
                 private += 1
                 continue
@@ -636,7 +636,7 @@ def chronicle() -> int:
                 "date": f"{path.stem[:4]}-{path.stem[4:6]}-{path.stem[6:8]}", "chat": stamp[0], "origin": origin,
                 "thread": th.get("id", ""), "topic": " ".join(str(th.get("topic", "")).split()),
                 "product": product, "status": th.get("status", ""), "disposition": d, "ref": str(ref or th.get("ref", "") or ""),
-                "concepts": sorted((own or cs) - PRIVATE), "prompts": [ps[0], ps[-1]] if ps else []})
+                "topics": sorted((own or cs) - PRIVATE), "prompts": [ps[0], ps[-1]] if ps else []})
     data = {"generated_by": "python sherlock/chats.py chronicle", "private_counted": private, "ops_left_out": ops,
             "duplicates_left_out": dupes,
             "months": [{"month": m, "threads": months[m]} for m in sorted(months)]}

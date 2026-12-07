@@ -2,12 +2,12 @@
  "generated_by": "python sherlock/usc.py devgraph",
  "only": "all",
  "counts": {
-  "parked": 4,
-  "implemented": 220,
-  "artefact": 23,
-  "queued": 139,
-  "discarded": 17,
-  "issue": 100,
+  "parked": 6,
+  "implemented": 345,
+  "artefact": 25,
+  "queued": 147,
+  "discarded": 18,
+  "issue": 105,
   "document": 18,
   "refuted": 37,
   "repaired": 7
@@ -23,7 +23,7 @@
    "month": "202602",
    "chat": "20260218_014444",
    "reason": "",
-   "concepts": [
+   "topics": [
     "HAL"
    ]
   },
@@ -37,7 +37,7 @@
    "month": "202604",
    "chat": "20260413_015018",
    "reason": "",
-   "concepts": [
+   "topics": [
     "OpenCycInLean"
    ]
   },
@@ -56,7 +56,7 @@
    "month": "202604",
    "chat": "20260428_002254",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -70,7 +70,7 @@
    "month": "202604",
    "chat": "20260401_02",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Equations",
     "Lake"
    ]
@@ -90,7 +90,7 @@
    "month": "202605",
    "chat": "20260511_020410",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical",
     "LeanModelOfDocument"
    ]
@@ -105,7 +105,7 @@
    "month": "202605",
    "chat": "20260513_190707",
    "reason": "",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument"
    ]
   },
@@ -124,7 +124,7 @@
    "month": "202605",
    "chat": "20260513_190707",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Moriarty",
     "Sherlock",
     "UscTags"
@@ -140,7 +140,7 @@
    "month": "202605",
    "chat": "20260513_190707",
    "reason": "answered at the time; HAL covers it (ISS-048)",
-   "concepts": [
+   "topics": [
     "ChatWorkflow"
    ]
   },
@@ -154,7 +154,7 @@
    "month": "202605",
    "chat": "20260513_190707",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Hardware",
     "Neovim"
    ]
@@ -169,7 +169,7 @@
    "month": "202605",
    "chat": "20260515_235128",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow"
    ]
   },
@@ -183,7 +183,7 @@
    "month": "202605",
    "chat": "20260515_235128",
    "reason": "",
-   "concepts": [
+   "topics": [
     "OpenCycInLean"
    ]
   },
@@ -197,7 +197,7 @@
    "month": "202605",
    "chat": "20260515_235128",
    "reason": "",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument",
     "VSCodePlugin"
    ]
@@ -212,7 +212,7 @@
    "month": "202605",
    "chat": "20260516_224003",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow"
    ]
   },
@@ -226,7 +226,7 @@
    "month": "202605",
    "chat": "20260516_224003",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -245,7 +245,7 @@
    "month": "202605",
    "chat": "20260516_230924",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music",
     "TTheory"
    ]
@@ -260,7 +260,7 @@
    "month": "202605",
    "chat": "20260516_230924",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -274,7 +274,7 @@
    "month": "202605",
    "chat": "20260516_230924",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Hardware",
     "Music"
    ]
@@ -294,7 +294,7 @@
    "month": "202605",
    "chat": "20260516_230924",
    "reason": "",
-   "concepts": [
+   "topics": [
     "PeerReview",
     "Publishing"
    ]
@@ -309,7 +309,7 @@
    "month": "202605",
    "chat": "20260516_230924",
    "reason": "",
-   "concepts": [
+   "topics": [
     "UAT"
    ]
   },
@@ -323,7 +323,7 @@
    "month": "202605",
    "chat": "20260529_020242",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow"
    ]
   },
@@ -342,7 +342,7 @@
    "month": "202605",
    "chat": "20260529_020242",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Engineering",
     "HAL"
    ]
@@ -357,7 +357,7 @@
    "month": "202605",
    "chat": "20260529_020242",
    "reason": "drifted; the VS Code extension took its place (ISS-090)",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument"
    ]
   },
@@ -371,7 +371,7 @@
    "month": "202606",
    "chat": "20260529_020242",
    "reason": "",
-   "concepts": [
+   "topics": [
     "HAL",
     "Hardware"
    ]
@@ -386,7 +386,7 @@
    "month": "202605",
    "chat": "20260501_04",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Hardware",
     "SomaMachine"
    ]
@@ -401,7 +401,7 @@
    "month": "202605",
    "chat": "20260506_05",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -415,7 +415,7 @@
    "month": "202605",
    "chat": "20260506_05",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -429,7 +429,7 @@
    "month": "202605",
    "chat": "20260506_05",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -443,7 +443,7 @@
    "month": "202605",
    "chat": "20260506_05",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -457,7 +457,7 @@
    "month": "202605",
    "chat": "20260506_05",
    "reason": "",
-   "concepts": [
+   "topics": [
     "OpenCycInLean",
     "SheerLuck",
     "VSCodePlugin"
@@ -478,7 +478,7 @@
    "month": "202605",
    "chat": "20260506_05",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Philosophy",
     "TTheory"
    ]
@@ -493,7 +493,7 @@
    "month": "202605",
    "chat": "20260509_08",
    "reason": "superseded: OpenCyc native in Lean",
-   "concepts": [
+   "topics": [
     "Music",
     "OpenCyc"
    ]
@@ -508,7 +508,7 @@
    "month": "202605",
    "chat": "20260509_08",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -522,7 +522,7 @@
    "month": "202605",
    "chat": "20260511_09",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music",
     "SomaMachine"
    ]
@@ -537,7 +537,7 @@
    "month": "202605",
    "chat": "20260516_11",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -551,7 +551,7 @@
    "month": "202605",
    "chat": "20260516_11",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -565,7 +565,7 @@
    "month": "202606",
    "chat": "20260605_204722",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Moriarty",
     "Sherlock"
    ]
@@ -580,7 +580,7 @@
    "month": "202606",
    "chat": "20260605_204722",
    "reason": "",
-   "concepts": [
+   "topics": [
     "OpenCycInLean",
     "Sherlock"
    ]
@@ -600,7 +600,7 @@
    "month": "202606",
    "chat": "20260605_204722",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Publishing",
     "TTheory"
    ]
@@ -615,7 +615,7 @@
    "month": "202606",
    "chat": "20260605_204722",
    "reason": "",
-   "concepts": [
+   "topics": [
     "CombineModels",
     "TTheory"
    ]
@@ -630,7 +630,7 @@
    "month": "202606",
    "chat": "20260605_204722",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Einstein",
     "TTheory"
    ]
@@ -645,7 +645,7 @@
    "month": "202606",
    "chat": "20260605_204722",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow",
     "HAL"
    ]
@@ -660,7 +660,7 @@
    "month": "202606",
    "chat": "20260605_204722",
    "reason": "",
-   "concepts": [
+   "topics": [
     "HAL",
     "LeanModelOfDocument"
    ]
@@ -675,8 +675,354 @@
    "month": "202606",
    "chat": "20260605_204722",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20260605_204722:soma-waterfall",
+   "kind": "idea",
+   "label": "soma-waterfall",
+   "title": "The Soma Waterfall: Cookie Monster (entropy), Harry Potter (serialisation), Sherlock (abduction), the Reichenbach Falls",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202606",
+   "chat": "20260605_204722",
+   "reason": "",
+   "topics": [
+    "Sherlock",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20260605_204722:seven-disciplines",
+   "kind": "idea",
+   "label": "seven-disciplines",
+   "title": "The fractal thesis across seven disciplines and five levels, as a programme; createThesis over D in HoTT style",
+   "product": "USF",
+   "fate": "implemented",
+   "month": "202606",
+   "chat": "20260605_204722",
+   "reason": "",
+   "topics": [
+    "Publishing",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20260605_204722:hott-notation",
+   "kind": "idea",
+   "label": "hott-notation",
+   "title": "Dependent-type equations in two notations, classical and HoTT, the HoTT path check in Lean; a reader setting for the style",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202606",
+   "chat": "20260605_204722",
+   "reason": "",
+   "topics": [
+    "Equations",
+    "LeanModelOfDocument"
+   ]
+  },
+  {
+   "id": "t:20260605_204722:esa-v-model",
+   "kind": "idea",
+   "label": "esa-v-model",
+   "title": "ESA's V-model (requirements mirrored by tests); Sherlock proving user requirements in Lean",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202606",
+   "chat": "20260605_204722",
+   "reason": "",
+   "topics": [
+    "Engineering",
+    "Sherlock"
+   ]
+  },
+  {
+   "id": "t:20260605_204722:helicopter-orchestra",
+   "kind": "idea",
+   "label": "helicopter-orchestra",
+   "title": "The thought experiment: 196 helicopters with musicians (after Apocalypse Now), an orchestra on a roller coaster; the chain of forces into the mind and the instrument",
+   "product": "USM",
+   "fate": "queued",
+   "month": "202606",
+   "chat": "20260605_204722",
+   "reason": "",
+   "topics": [
+    "Music",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20260605_204722:cemi",
+   "kind": "idea",
+   "label": "cemi",
+   "title": "McFadden's cemi field theory (Surrey) and the T-Theory field",
+   "product": "USF",
+   "fate": "implemented",
+   "month": "202606",
+   "chat": "20260605_204722",
+   "reason": "",
+   "topics": [
+    "Physics",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20260605_204722:four-knobs",
+   "kind": "idea",
+   "label": "four-knobs",
+   "title": "The SomaFX pedal as metaphor: the knobs scale, time, consciousness, volition; time as eras (chemistry, geology, evolution); two Twisters",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202606",
+   "chat": "20260605_204722",
+   "reason": "",
+   "topics": [
+    "Music",
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20260605_204722:mtheory-match",
+   "kind": "idea",
+   "label": "mtheory-match",
+   "title": "Not 10^500 solutions; matching M-theory (heterotic) rather than claiming isomorphism; invisible but not hidden dimensions; the gravitational propagator",
+   "product": "USF",
+   "fate": "implemented",
+   "month": "202606",
+   "chat": "20260605_204722",
+   "reason": "",
+   "topics": [
+    "Physics",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20260605_204722:universe-trauma",
+   "kind": "idea",
+   "label": "universe-trauma",
+   "title": "Trauma in the universe's history: U(0) and Me(0), the early epochs as a one-way window",
+   "product": "USF",
+   "fate": "queued",
+   "month": "202606",
+   "chat": "20260605_204722",
+   "reason": "",
+   "topics": [
+    "Physics",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20260605_204722:mci-as-tool",
+   "kind": "idea",
+   "label": "mci-as-tool",
+   "title": "Mathematical co-identification overplayed: a tool to search the space of solutions, not the theory",
+   "product": "USF",
+   "fate": "implemented",
+   "month": "202606",
+   "chat": "20260605_204722",
+   "reason": "",
+   "topics": [
+    "TTheory"
+   ]
+  },
+  {
+   "id": "doc:mathematical-co-identification",
+   "kind": "artefact",
+   "label": "P3"
+  },
+  {
+   "id": "t:20260605_204722:u-and-t",
+   "kind": "idea",
+   "label": "u-and-t",
+   "title": "The repositories: U the body (the world, the interfaces), T the mind (D5-11, the pure Lean)",
+   "product": "USF",
+   "fate": "implemented",
+   "month": "202606",
+   "chat": "20260605_204722",
+   "reason": "",
+   "topics": [
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20260605_204722:naming",
+   "kind": "idea",
+   "label": "naming",
+   "title": "Names: SomaMachine (Silver Machine), Universal Somatic Field, the recursive T on the sticker, soma meaning mind and body as one",
+   "product": "USF",
+   "fate": "implemented",
+   "month": "202606",
+   "chat": "20260605_204722",
+   "reason": "",
+   "topics": [
+    "Publishing",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20260605_204722:elevator-pitch",
+   "kind": "idea",
+   "label": "elevator-pitch",
+   "title": "What it is, for a random person: the universe as a somatic organism, zoomable, with consciousness and free will as controls",
+   "product": "USF",
+   "fate": "implemented",
+   "month": "202606",
+   "chat": "20260605_204722",
+   "reason": "",
+   "topics": [
+    "Publishing",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20260605_204722:public-notebook",
+   "kind": "idea",
+   "label": "public-notebook",
+   "title": "A public notebook with the thesis loaded, for anyone to ask; languages for free",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202606",
+   "chat": "20260605_204722",
+   "reason": "",
+   "topics": [
+    "NotebookLM",
+    "Publishing"
+   ]
+  },
+  {
+   "id": "art:usm",
+   "kind": "artefact",
+   "label": "the Soma Machine"
+  },
+  {
+   "id": "t:20260605_204722:estuary",
+   "kind": "idea",
+   "label": "estuary",
+   "title": "Estuary English and the Thames, the parakeets: human scaling as a swarm down the river",
+   "product": "USF",
+   "fate": "implemented",
+   "month": "202606",
+   "chat": "20260605_204722",
+   "reason": "",
+   "topics": [
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20260605_204722:mind-as-impulse-response",
+   "kind": "idea",
+   "label": "mind-as-impulse-response",
+   "title": "Emotions and thoughts as one; the mind as the impulse response of the somatic manifold; emotions as poles in the propagator",
+   "product": "USF",
+   "fate": "implemented",
+   "month": "202606",
+   "chat": "20260605_204722",
+   "reason": "",
+   "topics": [
+    "Physics",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20260605_204722:string-diagrams",
+   "kind": "idea",
+   "label": "string-diagrams",
+   "title": "Baez and Stay: string diagrams in place of Feynman diagrams; the Lean plugin; bosons in the model",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202606",
+   "chat": "20260605_204722",
+   "reason": "",
+   "topics": [
+    "Equations",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "doc:soma-field-book",
+   "kind": "artefact",
+   "label": "P6"
+  },
+  {
+   "id": "t:20260605_204722:two-agents",
+   "kind": "idea",
+   "label": "two-agents",
+   "title": "Sherlock and Moriarty in loops, a generator and a prover, Lean on the best",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202606",
+   "chat": "20260605_204722",
+   "reason": "",
+   "topics": [
+    "Moriarty",
+    "Sherlock"
+   ]
+  },
+  {
+   "id": "t:20260605_204722:tunnelling-aso",
+   "kind": "idea",
+   "label": "tunnelling-aso",
+   "title": "A focused paper on tunnelling (the Cookie Monster through the barrier), the Python quantum layer, the ASO's self-awareness",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202606",
+   "chat": "20260605_204722",
+   "reason": "",
+   "topics": [
+    "HAL",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "doc:quantum-soma-penrose",
+   "kind": "artefact",
+   "label": "P2"
+  },
+  {
+   "id": "t:20260605_204722:will-to-survive",
+   "kind": "idea",
+   "label": "will-to-survive",
+   "title": "Hunger and the will to survive, studied? and defined in H-AL",
+   "product": "USM",
+   "fate": "queued",
+   "month": "202606",
+   "chat": "20260605_204722",
+   "reason": "",
+   "topics": [
+    "Clinical",
+    "HAL"
+   ]
+  },
+  {
+   "id": "t:20260605_204722:try-this-exhibition",
+   "kind": "idea",
+   "label": "try-this-exhibition",
+   "title": "The exhibition that explains nothing: aligned to you, then experience it; the music shifted to a C-PTSD baseline, the original still heard",
+   "product": "USM",
+   "fate": "queued",
+   "month": "202606",
+   "chat": "20260605_204722",
+   "reason": "",
+   "topics": [
+    "Music",
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20260605_204722:genre-morph",
+   "kind": "idea",
+   "label": "genre-morph",
+   "title": "Morphing a genre (punk to surf) and songs into each other like a DJ, linked to the field",
+   "product": "USM",
+   "fate": "queued",
+   "month": "202606",
+   "chat": "20260605_204722",
+   "reason": "",
+   "topics": [
+    "Music"
    ]
   },
   {
@@ -689,7 +1035,7 @@
    "month": "202606",
    "chat": "20260612_134407",
    "reason": "not the programme's: personal hardware setup",
-   "concepts": [
+   "topics": [
     "HAL",
     "Hardware"
    ]
@@ -704,7 +1050,7 @@
    "month": "202606",
    "chat": "20260612_134407",
    "reason": "",
-   "concepts": [
+   "topics": [
     "HAL"
    ]
   },
@@ -718,7 +1064,7 @@
    "month": "202608",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Lake"
    ]
   },
@@ -732,7 +1078,7 @@
    "month": "202608",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -751,7 +1097,7 @@
    "month": "202608",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -770,7 +1116,7 @@
    "month": "202608",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Einstein",
     "NotebookLM"
    ]
@@ -785,7 +1131,7 @@
    "month": "202608",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "CombineModels",
     "LeanModelOfDocument"
    ]
@@ -800,7 +1146,7 @@
    "month": "202608",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Sherlock"
    ]
   },
@@ -814,7 +1160,7 @@
    "month": "202608",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Publishing",
     "UAT"
    ]
@@ -829,7 +1175,7 @@
    "month": "202608",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Publishing",
     "UAT"
    ]
@@ -844,14 +1190,9 @@
    "month": "202608",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
-  },
-  {
-   "id": "art:usm",
-   "kind": "artefact",
-   "label": "the Soma Machine"
   },
   {
    "id": "t:20260612_184004:rc1-brainstorm",
@@ -863,7 +1204,7 @@
    "month": "202608",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine",
     "UAT"
    ]
@@ -878,7 +1219,7 @@
    "month": "202608",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Lake",
     "TTheory"
    ]
@@ -893,7 +1234,7 @@
    "month": "202608",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "History",
     "Music",
     "SomaMachine"
@@ -909,7 +1250,7 @@
    "month": "202608",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music",
     "SomaMachine"
    ]
@@ -924,7 +1265,7 @@
    "month": "202608",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Equations",
     "SomaMachine"
    ]
@@ -939,7 +1280,7 @@
    "month": "202608",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -953,7 +1294,7 @@
    "month": "202608",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Hardware",
     "SomaMachine"
    ]
@@ -968,7 +1309,7 @@
    "month": "202608",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow"
    ]
   },
@@ -982,7 +1323,7 @@
    "month": "202608",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Publishing",
     "SomaMachine"
    ]
@@ -997,7 +1338,7 @@
    "month": "202608",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -1011,7 +1352,7 @@
    "month": "202608",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "UscTags"
    ]
   },
@@ -1025,7 +1366,7 @@
    "month": "202609",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical"
    ]
   },
@@ -1039,7 +1380,7 @@
    "month": "202609",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow",
     "NotebookLM"
    ]
@@ -1054,7 +1395,7 @@
    "month": "202609",
    "chat": "20260612_184004",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Philosophy",
     "Sherlock"
    ]
@@ -1069,7 +1410,7 @@
    "month": "202606",
    "chat": "20260613_155133",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -1088,7 +1429,7 @@
    "month": "202606",
    "chat": "20260613_155133",
    "reason": "",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument"
    ]
   },
@@ -1102,7 +1443,7 @@
    "month": "202606",
    "chat": "20260614_191425",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Engineering",
     "HAL"
    ]
@@ -1117,7 +1458,7 @@
    "month": "202607",
    "chat": "20260715_201212",
    "reason": "not the programme's: personal hardware",
-   "concepts": [
+   "topics": [
     "Hardware",
     "Music"
    ]
@@ -1132,7 +1473,7 @@
    "month": "202607",
    "chat": "20260716_203112",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -1146,7 +1487,7 @@
    "month": "202607",
    "chat": "20260716_203112",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -1160,7 +1501,7 @@
    "month": "202607",
    "chat": "20260716_203112",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatTriage",
     "ChatWorkflow"
    ]
@@ -1175,7 +1516,7 @@
    "month": "202607",
    "chat": "20260716_203112",
    "reason": "not the programme's: personal",
-   "concepts": [
+   "topics": [
     "Clinical",
     "HAL"
    ]
@@ -1190,7 +1531,7 @@
    "month": "202607",
    "chat": "20260717_100350",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -1204,7 +1545,7 @@
    "month": "202607",
    "chat": "20260717_100350",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical"
    ]
   },
@@ -1223,7 +1564,7 @@
    "month": "202607",
    "chat": "20260717_100350",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical",
     "Teaching"
    ]
@@ -1238,7 +1579,7 @@
    "month": "202607",
    "chat": "20260718_203907",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -1248,14 +1589,19 @@
    "label": "kanban-files",
    "title": "A Kanban of tasks, chats and to-dos in files with front matter (type: ai-todo), nothing to do with GitHub",
    "product": "USC",
-   "fate": "queued",
+   "fate": "implemented",
    "month": "202607",
    "chat": "20260726_201838",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow",
     "Engineering"
    ]
+  },
+  {
+   "id": "art:nvim",
+   "kind": "artefact",
+   "label": "usc.nvim"
   },
   {
    "id": "t:20260726_201838:desktop-stack",
@@ -1267,7 +1613,7 @@
    "month": "202607",
    "chat": "20260726_201838",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Engineering",
     "Neovim"
    ]
@@ -1282,7 +1628,7 @@
    "month": "202607",
    "chat": "20260726_201838",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -1296,7 +1642,7 @@
    "month": "202608",
    "chat": "20260801_144037",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Publishing",
     "TTheory"
    ]
@@ -1311,15 +1657,10 @@
    "month": "202608",
    "chat": "20260805_170944",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical",
     "TTheory"
    ]
-  },
-  {
-   "id": "doc:quantum-soma-penrose",
-   "kind": "artefact",
-   "label": "P2"
   },
   {
    "id": "t:20260805_170944:swarm-language",
@@ -1331,7 +1672,7 @@
    "month": "202608",
    "chat": "20260805_170944",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -1350,7 +1691,7 @@
    "month": "202608",
    "chat": "20260805_170944",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Publishing",
     "TTheory"
    ]
@@ -1365,7 +1706,7 @@
    "month": "202608",
    "chat": "20260805_220630",
    "reason": "",
-   "concepts": [
+   "topics": [
     "OpenCycInLean",
     "Sherlock"
    ]
@@ -1380,7 +1721,7 @@
    "month": "202608",
    "chat": "20260807_120707",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow",
     "UscTags"
    ]
@@ -1395,7 +1736,7 @@
    "month": "202608",
    "chat": "20260807_120707",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow"
    ]
   },
@@ -1409,7 +1750,7 @@
    "month": "202608",
    "chat": "20260807_144000",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -1428,7 +1769,7 @@
    "month": "202608",
    "chat": "20260807_144000",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Einstein",
     "TTheory"
    ]
@@ -1448,7 +1789,7 @@
    "month": "202608",
    "chat": "20260807_144000",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Publishing",
     "UAT"
    ]
@@ -1463,7 +1804,7 @@
    "month": "202608",
    "chat": "20260807_144656",
    "reason": "",
-   "concepts": [
+   "topics": [
     "NotebookLM"
    ]
   },
@@ -1477,7 +1818,7 @@
    "month": "202608",
    "chat": "20260807_144833",
    "reason": "",
-   "concepts": [
+   "topics": [
     "NotebookLM",
     "Publishing"
    ]
@@ -1492,7 +1833,7 @@
    "month": "202608",
    "chat": "20260807_144833",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Einstein",
     "PeerReview"
    ]
@@ -1507,7 +1848,7 @@
    "month": "202608",
    "chat": "20260807_144833",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Publishing",
     "TTheory"
    ]
@@ -1522,7 +1863,7 @@
    "month": "202608",
    "chat": "20260807_144833",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical",
     "PeerReview"
    ]
@@ -1537,7 +1878,7 @@
    "month": "202608",
    "chat": "20260808_045540",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical",
     "TTheory"
    ]
@@ -1552,7 +1893,7 @@
    "month": "202608",
    "chat": "20260808_045540",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music",
     "TTheory"
    ]
@@ -1567,7 +1908,7 @@
    "month": "202608",
    "chat": "20260810_025721",
    "reason": "",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument",
     "TTheory"
    ]
@@ -1582,7 +1923,7 @@
    "month": "202608",
    "chat": "20260810_025721",
    "reason": "",
-   "concepts": [
+   "topics": [
     "PeerReview",
     "TTheory"
    ]
@@ -1597,7 +1938,7 @@
    "month": "202608",
    "chat": "20260811_182331",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow",
     "UscTags"
    ]
@@ -1612,7 +1953,7 @@
    "month": "202608",
    "chat": "20260811_182331",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatModel",
     "ChatWorkflow"
    ]
@@ -1627,7 +1968,7 @@
    "month": "202608",
    "chat": "20260811_182331",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatModel",
     "Engineering"
    ]
@@ -1642,7 +1983,7 @@
    "month": "202608",
    "chat": "20260811_232415",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -1656,7 +1997,7 @@
    "month": "202608",
    "chat": "20260811_232415",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -1670,7 +2011,7 @@
    "month": "202608",
    "chat": "20260812_202133",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -1684,7 +2025,7 @@
    "month": "202608",
    "chat": "20260812_202133",
    "reason": "",
-   "concepts": [
+   "topics": [
     "PeerReview"
    ]
   },
@@ -1698,7 +2039,7 @@
    "month": "202608",
    "chat": "20260813_010131",
    "reason": "not the programme's: personal hardware",
-   "concepts": [
+   "topics": [
     "Hardware",
     "Music"
    ]
@@ -1713,7 +2054,7 @@
    "month": "202608",
    "chat": "20260813_152749",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -1727,7 +2068,7 @@
    "month": "202608",
    "chat": "20260817_173527",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -1741,7 +2082,7 @@
    "month": "202608",
    "chat": "20260817_173527",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow",
     "Engineering"
    ]
@@ -1756,7 +2097,7 @@
    "month": "202608",
    "chat": "20260817_173527",
    "reason": "",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument",
     "SomaMachine"
    ]
@@ -1771,7 +2112,7 @@
    "month": "202608",
    "chat": "20260817_173527",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Philosophy",
     "TTheory"
    ]
@@ -1786,7 +2127,7 @@
    "month": "202608",
    "chat": "20260817_173527",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical",
     "TTheory"
    ]
@@ -1806,7 +2147,7 @@
    "month": "202608",
    "chat": "20260817_173527",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical",
     "PeerReview"
    ]
@@ -1821,7 +2162,7 @@
    "month": "202608",
    "chat": "20260817_235530",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical",
     "TTheory"
    ]
@@ -1836,7 +2177,7 @@
    "month": "202608",
    "chat": "20260818_163522",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Einstein",
     "TTheory"
    ]
@@ -1851,7 +2192,7 @@
    "month": "202608",
    "chat": "20260818_163522",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Publishing",
     "UAT"
    ]
@@ -1866,7 +2207,7 @@
    "month": "202608",
    "chat": "20260818_175047",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Einstein",
     "SomaMachine"
    ]
@@ -1881,7 +2222,7 @@
    "month": "202608",
    "chat": "20260818_175047",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine",
     "TTheory"
    ]
@@ -1896,7 +2237,7 @@
    "month": "202608",
    "chat": "20260818_175047",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -1910,7 +2251,7 @@
    "month": "202608",
    "chat": "20260818_175047",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Publishing",
     "UAT"
    ]
@@ -1925,7 +2266,7 @@
    "month": "202608",
    "chat": "20260821_103620",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Einstein",
     "TTheory"
    ]
@@ -1940,7 +2281,7 @@
    "month": "202608",
    "chat": "20260821_150213",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical",
     "Music"
    ]
@@ -1955,7 +2296,7 @@
    "month": "202608",
    "chat": "20260825_025816",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine",
     "TTheory"
    ]
@@ -1970,7 +2311,7 @@
    "month": "202608",
    "chat": "20260825_025816",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -1984,7 +2325,7 @@
    "month": "202608",
    "chat": "20260825_025816",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical",
     "SomaMachine"
    ]
@@ -1999,7 +2340,7 @@
    "month": "202608",
    "chat": "20260825_025816",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music",
     "SomaMachine"
    ]
@@ -2014,7 +2355,7 @@
    "month": "202608",
    "chat": "20260825_025816",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -2028,7 +2369,7 @@
    "month": "202608",
    "chat": "20260825_170019",
    "reason": "superseded: Me/chats and ISSUES.md (ISS-049)",
-   "concepts": [
+   "topics": [
     "ChatWorkflow"
    ]
   },
@@ -2042,7 +2383,7 @@
    "month": "202608",
    "chat": "20260826_044155",
    "reason": "not the programme's: personal music gear",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -2056,7 +2397,7 @@
    "month": "202608",
    "chat": "20260826_044155",
    "reason": "not the programme's: personal hardware",
-   "concepts": [
+   "topics": [
     "Hardware",
     "Music"
    ]
@@ -2071,7 +2412,7 @@
    "month": "202608",
    "chat": "20260827_170832",
    "reason": "not the programme's: personal hardware",
-   "concepts": [
+   "topics": [
     "Hardware",
     "Music"
    ]
@@ -2086,7 +2427,7 @@
    "month": "202608",
    "chat": "20260829_211312",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Neovim"
    ]
   },
@@ -2096,11 +2437,11 @@
    "label": "emf-projection",
    "title": "The emotional state as a model projected into a 3D EMF of light, feeding back through the eyes; no body sensors",
    "product": "USM",
-   "fate": "queued",
+   "fate": "implemented",
    "month": "202608",
    "chat": "20260830_150157",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine",
     "TTheory"
    ]
@@ -2115,7 +2456,7 @@
    "month": "202608",
    "chat": "20260830_150157",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -2129,7 +2470,7 @@
    "month": "202608",
    "chat": "20260830_153930",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -2139,11 +2480,11 @@
    "label": "compare-mode",
    "title": "Answer A from mainstream sources against answer B from T-Theory: time and gravity",
    "product": "USC",
-   "fate": "queued",
+   "fate": "implemented",
    "month": "202609",
    "chat": "20260908_174528",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Einstein",
     "NotebookLM"
    ]
@@ -2158,7 +2499,7 @@
    "month": "202609",
    "chat": "20260909_155357",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical",
     "TTheory"
    ]
@@ -2173,7 +2514,7 @@
    "month": "202609",
    "chat": "20260922_160144",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Physics",
     "TTheory"
    ]
@@ -2188,7 +2529,7 @@
    "month": "202609",
    "chat": "20260927_152827",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -2202,7 +2543,7 @@
    "month": "202609",
    "chat": "20260928_223150",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -2216,7 +2557,7 @@
    "month": "202609",
    "chat": "20260928_223150",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical",
     "SomaMachine"
    ]
@@ -2231,7 +2572,7 @@
    "month": "202609",
    "chat": "20260928_223150",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Einstein",
     "TTheory"
    ]
@@ -2246,7 +2587,7 @@
    "month": "202609",
    "chat": "20260928_223150",
    "reason": "",
-   "concepts": [
+   "topics": [
     "PeerReview"
    ]
   },
@@ -2260,7 +2601,7 @@
    "month": "202609",
    "chat": "20260928_223150",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Philosophy",
     "Publishing"
    ]
@@ -2275,7 +2616,7 @@
    "month": "202609",
    "chat": "20260930_221057",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -2289,7 +2630,7 @@
    "month": "202610",
    "chat": "20261001_160035",
    "reason": "",
-   "concepts": [
+   "topics": [
     "NotebookLM",
     "SomaMachine"
    ]
@@ -2304,7 +2645,7 @@
    "month": "202610",
    "chat": "20261001_163406",
    "reason": "",
-   "concepts": [
+   "topics": [
     "NotebookLM",
     "SomaMachine"
    ]
@@ -2319,7 +2660,7 @@
    "month": "202610",
    "chat": "20261001_171707",
    "reason": "",
-   "concepts": [
+   "topics": [
     "UAT"
    ]
   },
@@ -2333,7 +2674,7 @@
    "month": "202610",
    "chat": "20261001_172826",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Publishing",
     "UAT"
    ]
@@ -2348,7 +2689,7 @@
    "month": "202610",
    "chat": "20261003_202706",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Publishing",
     "UscTags"
    ]
@@ -2368,7 +2709,7 @@
    "month": "202609",
    "chat": "20261006_190130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Publishing",
     "UAT"
    ]
@@ -2383,7 +2724,7 @@
    "month": "202610",
    "chat": "20261006_190130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Einstein",
     "HAL",
     "NotebookLM"
@@ -2399,7 +2740,7 @@
    "month": "202610",
    "chat": "20261006_190130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument",
     "OpenCycInLean",
     "Sherlock"
@@ -2415,7 +2756,7 @@
    "month": "202610",
    "chat": "20261006_190130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Moriarty",
     "Sherlock"
    ]
@@ -2430,7 +2771,7 @@
    "month": "202610",
    "chat": "20261006_190130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical",
     "SomaMachine"
    ]
@@ -2445,7 +2786,7 @@
    "month": "202610",
    "chat": "20261006_190130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -2459,7 +2800,7 @@
    "month": "202610",
    "chat": "20261006_190130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Hardware",
     "Music"
    ]
@@ -2474,7 +2815,7 @@
    "month": "202610",
    "chat": "20261006_190130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -2493,7 +2834,7 @@
    "month": "202610",
    "chat": "20261006_190130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Engineering",
     "Music"
    ]
@@ -2508,7 +2849,7 @@
    "month": "202610",
    "chat": "20261006_190130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music",
     "Publishing",
     "SomaMachine"
@@ -2520,11 +2861,11 @@
    "label": "sideways-time",
    "title": "Three screens: the main journey and where to go next like a DJ deck; parallel zooms; sideways through time",
    "product": "USM",
-   "fate": "queued",
+   "fate": "implemented",
    "month": "202610",
    "chat": "20261007_222230",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine",
     "Televator"
    ]
@@ -2539,7 +2880,7 @@
    "month": "202610",
    "chat": "20261008_190711",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -2553,7 +2894,7 @@
    "month": "202610",
    "chat": "20261008_190711",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine",
     "Televator"
    ]
@@ -2568,7 +2909,7 @@
    "month": "202610",
    "chat": "20261008_190711",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatTriage",
     "Publishing"
    ]
@@ -2583,7 +2924,7 @@
    "month": "202610",
    "chat": "20261008_190711",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Einstein",
     "TTheory"
    ]
@@ -2598,7 +2939,7 @@
    "month": "202610",
    "chat": "20261008_190711",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Moriarty",
     "Sherlock"
    ]
@@ -2613,7 +2954,7 @@
    "month": "202610",
    "chat": "20261008_190711",
    "reason": "",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument",
     "OpenCycInLean"
    ]
@@ -2628,7 +2969,7 @@
    "month": "202610",
    "chat": "20261008_190711",
    "reason": "",
-   "concepts": [
+   "topics": [
     "HAL"
    ]
   },
@@ -2642,7 +2983,7 @@
    "month": "202610",
    "chat": "20261008_190711",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical",
     "SomaMachine"
    ]
@@ -2657,7 +2998,7 @@
    "month": "202610",
    "chat": "20261008_190711",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical"
    ]
   },
@@ -2671,7 +3012,7 @@
    "month": "202610",
    "chat": "20261008_190711",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow"
    ]
   },
@@ -2685,7 +3026,7 @@
    "month": "202610",
    "chat": "20261009_210012",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow"
    ]
   },
@@ -2699,7 +3040,7 @@
    "month": "202610",
    "chat": "20261011_182425",
    "reason": "",
-   "concepts": [
+   "topics": [
     "NotebookLM",
     "Sherlock"
    ]
@@ -2710,11 +3051,11 @@
    "label": "holo-screen",
    "title": "A portable 3D-capable screen or holo-gauze for a rear-projected hologram in an office, on microphone stands",
    "product": "USM",
-   "fate": "queued",
+   "fate": "parked",
    "month": "202610",
    "chat": "20261013_221741",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Hardware",
     "SomaMachine"
    ]
@@ -2729,7 +3070,7 @@
    "month": "202610",
    "chat": "20261016_220251",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -2743,7 +3084,7 @@
    "month": "202610",
    "chat": "20261017_134719",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -2757,7 +3098,7 @@
    "month": "202610",
    "chat": "20261017_134719",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music",
     "SomaMachine"
    ]
@@ -2772,7 +3113,7 @@
    "month": "202610",
    "chat": "20261017_134719",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -2786,7 +3127,7 @@
    "month": "202610",
    "chat": "20261017_134719",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -2800,7 +3141,7 @@
    "month": "202610",
    "chat": "20261017_134719",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music",
     "SomaMachine"
    ]
@@ -2815,7 +3156,7 @@
    "month": "202610",
    "chat": "20261017_213255",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music",
     "SomaMachine"
    ]
@@ -2830,7 +3171,7 @@
    "month": "202610",
    "chat": "20261018_220300",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -2844,7 +3185,7 @@
    "month": "202610",
    "chat": "20261019_174001",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -2858,7 +3199,7 @@
    "month": "202610",
    "chat": "20261019_202005",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -2872,7 +3213,7 @@
    "month": "202610",
    "chat": "20261020_124851",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music",
     "SomaMachine"
    ]
@@ -2887,7 +3228,7 @@
    "month": "202610",
    "chat": "20261020_124851",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -2901,7 +3242,7 @@
    "month": "202610",
    "chat": "20261020_124851",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music",
     "SomaMachine"
    ]
@@ -2916,7 +3257,7 @@
    "month": "202610",
    "chat": "20261023_202404",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Copyright",
     "Music",
     "SomaMachine"
@@ -2932,7 +3273,7 @@
    "month": "202610",
    "chat": "20261023_202404",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Sherlock",
     "TTheory"
    ]
@@ -2947,7 +3288,7 @@
    "month": "202610",
    "chat": "20261025_160728",
    "reason": "",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument",
     "Moriarty",
     "Sherlock"
@@ -2959,11 +3300,11 @@
    "label": "app-features",
    "title": "The elevator keeps the scale feeling (be the size of a mountain); Silver Machine; ROOTED mode; the towers of code; fly views; the symphony",
    "product": "USM",
-   "fate": "queued",
+   "fate": "implemented",
    "month": "202610",
    "chat": "20261025_160728",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music",
     "SomaMachine",
     "Televator"
@@ -2979,7 +3320,7 @@
    "month": "202610",
    "chat": "20261026_191719",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Physics",
     "TTheory"
    ]
@@ -2994,7 +3335,7 @@
    "month": "202610",
    "chat": "20261027_203739",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -3013,7 +3354,7 @@
    "month": "202610",
    "chat": "20261027_203739",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -3027,7 +3368,7 @@
    "month": "202610",
    "chat": "20261027_221653",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -3041,7 +3382,7 @@
    "month": "202610",
    "chat": "20261027_221653",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -3051,11 +3392,11 @@
    "label": "wireframe-terrain",
    "title": "A 3D wireframe model of the valleys with roads and car parks, projected, in Three.js",
    "product": "USM",
-   "fate": "queued",
+   "fate": "implemented",
    "month": "202610",
    "chat": "20261027_221653",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -3069,7 +3410,7 @@
    "month": "202610",
    "chat": "20261031_232755",
    "reason": "not the programme's: personal hobby",
-   "concepts": [
+   "topics": [
     "Physics"
    ]
   },
@@ -3083,7 +3424,7 @@
    "month": "202610",
    "chat": "20261031_232755",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine",
     "TTheory"
    ]
@@ -3098,7 +3439,7 @@
    "month": "202610",
    "chat": "20261031_232755",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -3112,7 +3453,7 @@
    "month": "202611",
    "chat": "20261101_161018",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Physics"
    ]
   },
@@ -3126,7 +3467,7 @@
    "month": "202611",
    "chat": "20261101_161018",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -3140,7 +3481,7 @@
    "month": "202611",
    "chat": "20261101_161018",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music",
     "TTheory"
    ]
@@ -3155,7 +3496,7 @@
    "month": "202611",
    "chat": "20261103_012607",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -3169,7 +3510,7 @@
    "month": "202611",
    "chat": "20261106_112758",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Einstein",
     "NotebookLM"
    ]
@@ -3184,7 +3525,7 @@
    "month": "202611",
    "chat": "20261106_155243",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -3198,7 +3539,7 @@
    "month": "202611",
    "chat": "20261106_155243",
    "reason": "",
-   "concepts": [
+   "topics": [
     "HAL",
     "NotebookLM"
    ]
@@ -3213,7 +3554,7 @@
    "month": "202611",
    "chat": "20261106_155243",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Moriarty",
     "Sherlock"
    ]
@@ -3228,7 +3569,7 @@
    "month": "202611",
    "chat": "20261106_155243",
    "reason": "",
-   "concepts": [
+   "topics": [
     "PeerReview"
    ]
   },
@@ -3242,7 +3583,7 @@
    "month": "202611",
    "chat": "20261106_155243",
    "reason": "drifted: a band's name",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -3256,7 +3597,7 @@
    "month": "202611",
    "chat": "20261109_001116",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -3270,7 +3611,7 @@
    "month": "202611",
    "chat": "20261109_001116",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music",
     "SomaMachine",
     "TTheory"
@@ -3286,7 +3627,7 @@
    "month": "202611",
    "chat": "20261109_001116",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music",
     "TTheory"
    ]
@@ -3301,7 +3642,7 @@
    "month": "202611",
    "chat": "20261109_001116",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -3315,7 +3656,7 @@
    "month": "202611",
    "chat": "20261109_001116",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical",
     "Music",
     "TTheory"
@@ -3331,7 +3672,7 @@
    "month": "202611",
    "chat": "20261111_003044",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -3345,7 +3686,7 @@
    "month": "202611",
    "chat": "20261111_003044",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Hardware",
     "Music"
    ]
@@ -3360,7 +3701,7 @@
    "month": "202611",
    "chat": "20261111_011130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -3374,7 +3715,7 @@
    "month": "202611",
    "chat": "20261111_011130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Hardware",
     "Music"
    ]
@@ -3389,7 +3730,7 @@
    "month": "202611",
    "chat": "20261113_110301",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -3403,7 +3744,7 @@
    "month": "202611",
    "chat": "20261113_110301",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -3417,7 +3758,7 @@
    "month": "202611",
    "chat": "20261113_110301",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music"
    ]
   },
@@ -3431,7 +3772,7 @@
    "month": "202611",
    "chat": "20261113_211502",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Hardware",
     "Music"
    ]
@@ -3446,7 +3787,7 @@
    "month": "202611",
    "chat": "20261115_182320",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical"
    ]
   },
@@ -3460,7 +3801,7 @@
    "month": "202611",
    "chat": "20261118_215825",
    "reason": "",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument",
     "Sherlock"
    ]
@@ -3475,7 +3816,7 @@
    "month": "202611",
    "chat": "20261118_215825",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Sherlock",
     "VSCodePlugin"
    ]
@@ -3490,7 +3831,7 @@
    "month": "202611",
    "chat": "20261118_215825",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music",
     "SomaMachine"
    ]
@@ -3505,7 +3846,7 @@
    "month": "202611",
    "chat": "20261118_215825",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music",
     "Sherlock"
    ]
@@ -3520,7 +3861,7 @@
    "month": "202611",
    "chat": "20261118_215825",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Sherlock",
     "USC"
    ]
@@ -3535,7 +3876,7 @@
    "month": "202611",
    "chat": "20261118_215825",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Physics"
    ]
   },
@@ -3549,7 +3890,7 @@
    "month": "202611",
    "chat": "20261120_140700",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SheerLuck",
     "Sherlock",
     "USC"
@@ -3565,7 +3906,7 @@
    "month": "202611",
    "chat": "20261120_140700",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Neovim",
     "SomaMachine"
    ]
@@ -3580,7 +3921,7 @@
    "month": "202611",
    "chat": "20261120_140700",
    "reason": "",
-   "concepts": [
+   "topics": [
     "USC",
     "VSCodePlugin"
    ]
@@ -3595,7 +3936,7 @@
    "month": "202611",
    "chat": "20261120_140700",
    "reason": "",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument",
     "USC"
    ]
@@ -3610,7 +3951,7 @@
    "month": "202611",
    "chat": "20261120_140700",
    "reason": "",
-   "concepts": [
+   "topics": [
     "PeerReview",
     "Publishing"
    ]
@@ -3621,11 +3962,11 @@
    "label": "usc-in-sm",
    "title": "USC in the Soma Machine's Engine Room: a SheerLuck view, a REPL, axState",
    "product": "USC",
-   "fate": "queued",
+   "fate": "implemented",
    "month": "202611",
    "chat": "20261120_140700",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine",
     "USC"
    ]
@@ -3640,7 +3981,7 @@
    "month": "202611",
    "chat": "20261120_140700",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow",
     "Engineering"
    ]
@@ -3655,7 +3996,7 @@
    "month": "202611",
    "chat": "20261120_140700",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow",
     "HAL"
    ]
@@ -3670,7 +4011,7 @@
    "month": "202611",
    "chat": "20261120_140700",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatModel",
     "ChatTriage",
     "Sherlock"
@@ -3686,7 +4027,7 @@
    "month": "202611",
    "chat": "20261120_140700",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatModel",
     "HAL",
     "Neovim"
@@ -3698,11 +4039,11 @@
    "label": "drift-branches",
    "title": "Drift: the offered options not taken; a branch stack; a graph of thoughts; the Televator (sideways into the mind, wormholes)",
    "product": "USC",
-   "fate": "queued",
+   "fate": "implemented",
    "month": "202611",
    "chat": "20261120_140700",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatModel",
     "Televator"
    ]
@@ -3717,7 +4058,7 @@
    "month": "202611",
    "chat": "20261120_172621",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -3727,11 +4068,11 @@
    "label": "sherlock-glasses",
    "title": "The glasses display in Sherlock (His Last Vow)",
    "product": "USM",
-   "fate": "queued",
+   "fate": "implemented",
    "month": "202611",
    "chat": "20261120_172621",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -3745,7 +4086,7 @@
    "month": "202611",
    "chat": "20261121_171224",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Publishing",
     "TTheory"
    ]
@@ -3760,7 +4101,7 @@
    "month": "202611",
    "chat": "20261121_171224",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine",
     "TTheory",
     "USC"
@@ -3776,7 +4117,7 @@
    "month": "202611",
    "chat": "20261121_171224",
    "reason": "drifted",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -3790,7 +4131,7 @@
    "month": "202611",
    "chat": "20261121_220226",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -3804,7 +4145,7 @@
    "month": "202611",
    "chat": "20261121_220226",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory",
     "Televator"
    ]
@@ -3815,11 +4156,11 @@
    "label": "rhythm-per-scale",
    "title": "Somatic rhythm curves per scale; high frequencies at the quantum foam; a live waveform trace",
    "product": "USM",
-   "fate": "queued",
+   "fate": "implemented",
    "month": "202611",
    "chat": "20261121_220226",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine",
     "TTheory"
    ]
@@ -3830,11 +4171,11 @@
    "label": "flying-abstract",
    "title": "Flying over mountains abstractly, not a flight simulator",
    "product": "USM",
-   "fate": "queued",
+   "fate": "implemented",
    "month": "202611",
    "chat": "20261121_220226",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -3844,11 +4185,11 @@
    "label": "hud",
    "title": "A HUD like SpaceEngine's, a bottom bar, movable panels (Pilot2ATC)",
    "product": "USM",
-   "fate": "queued",
+   "fate": "implemented",
    "month": "202611",
    "chat": "20261121_220226",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -3858,11 +4199,11 @@
    "label": "heartbeat-poke",
    "title": "The heartbeat as a constant poke at the human scale; heat maps; the Gestalt body scan; cymatics (audio to membrane)",
    "product": "USM",
-   "fate": "queued",
+   "fate": "implemented",
    "month": "202611",
    "chat": "20261121_220226",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical",
     "SomaMachine"
    ]
@@ -3877,7 +4218,7 @@
    "month": "202611",
    "chat": "20261122_134703",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -3891,7 +4232,7 @@
    "month": "202611",
    "chat": "20261122_173241",
    "reason": "drifted",
-   "concepts": [
+   "topics": [
     "Physics",
     "TTheory"
    ]
@@ -3906,7 +4247,7 @@
    "month": "202611",
    "chat": "20261122_173241",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical",
     "TTheory"
    ]
@@ -3921,7 +4262,7 @@
    "month": "202611",
    "chat": "20261122_173241",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical",
     "Philosophy"
    ]
@@ -3936,7 +4277,7 @@
    "month": "202611",
    "chat": "20261122_173241",
    "reason": "",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument",
     "Moriarty",
     "Sherlock",
@@ -3953,7 +4294,7 @@
    "month": "202611",
    "chat": "20261122_173241",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory",
     "USC"
    ]
@@ -3968,7 +4309,7 @@
    "month": "202611",
    "chat": "20261122_173241",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Einstein",
     "PeerReview"
    ]
@@ -3983,7 +4324,7 @@
    "month": "202611",
    "chat": "20261122_173241",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Clinical"
    ]
   },
@@ -3997,7 +4338,7 @@
    "month": "202611",
    "chat": "20261122_173241",
    "reason": "",
-   "concepts": [
+   "topics": [
     "PeerReview"
    ]
   },
@@ -4011,7 +4352,7 @@
    "month": "202611",
    "chat": "20261122_173241",
    "reason": "",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument",
     "Sherlock"
    ]
@@ -4026,7 +4367,7 @@
    "month": "202611",
    "chat": "20261122_173241",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Philosophy"
    ]
   },
@@ -4040,7 +4381,7 @@
    "month": "202611",
    "chat": "20261123_014738",
    "reason": "",
-   "concepts": [
+   "topics": [
     "NextKB"
    ]
   },
@@ -4054,7 +4395,7 @@
    "month": "202611",
    "chat": "20261123_171439",
    "reason": "",
-   "concepts": [
+   "topics": [
     "NextKB",
     "OpenCyc"
    ]
@@ -4069,7 +4410,7 @@
    "month": "202611",
    "chat": "20261123_171439",
    "reason": "",
-   "concepts": [
+   "topics": [
     "CombineModels",
     "LeanModelOfDocument",
     "MTC"
@@ -4085,7 +4426,7 @@
    "month": "202611",
    "chat": "20261123_171439",
    "reason": "",
-   "concepts": [
+   "topics": [
     "CombineModels",
     "TTheoryCore"
    ]
@@ -4100,7 +4441,7 @@
    "month": "202611",
    "chat": "20261123_171439",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Equations"
    ]
   },
@@ -4114,7 +4455,7 @@
    "month": "202611",
    "chat": "20261123_171439",
    "reason": "",
-   "concepts": [
+   "topics": [
     "USC"
    ]
   },
@@ -4128,7 +4469,7 @@
    "month": "202611",
    "chat": "20261123_171439",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Lake",
     "LeanModelOfDocument"
    ]
@@ -4143,7 +4484,7 @@
    "month": "202611",
    "chat": "20261123_171439",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatModel",
     "ChatTriage"
    ]
@@ -4158,7 +4499,7 @@
    "month": "202611",
    "chat": "20261124_002519",
    "reason": "",
-   "concepts": [
+   "topics": [
     "USC"
    ]
   },
@@ -4172,7 +4513,7 @@
    "month": "202611",
    "chat": "20261126_140957",
    "reason": "",
-   "concepts": [
+   "topics": [
     "NextKB",
     "VisualAudit"
    ]
@@ -4187,7 +4528,7 @@
    "month": "202611",
    "chat": "20261126_140957",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory",
     "Televator"
    ]
@@ -4202,7 +4543,7 @@
    "month": "202611",
    "chat": "20261126_140957",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Einstein"
    ]
   },
@@ -4216,7 +4557,7 @@
    "month": "202611",
    "chat": "20261126_140957",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Einstein",
     "TTheory"
    ]
@@ -4231,7 +4572,7 @@
    "month": "202611",
    "chat": "20261126_140957",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatModel"
    ]
   },
@@ -4245,7 +4586,7 @@
    "month": "202611",
    "chat": "20261126_140957",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Einstein",
     "EinsteinBacktest",
     "NotebookLM"
@@ -4261,7 +4602,7 @@
    "month": "202611",
    "chat": "20261126_140957",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -4275,7 +4616,7 @@
    "month": "202611",
    "chat": "20261126_140957",
    "reason": "",
-   "concepts": [
+   "topics": [
     "PeerReview"
    ]
   },
@@ -4289,7 +4630,7 @@
    "month": "202611",
    "chat": "20261126_140957",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory"
    ]
   },
@@ -4303,7 +4644,7 @@
    "month": "202611",
    "chat": "20261126_140957",
    "reason": "",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument",
     "MTC",
     "NextKB"
@@ -4319,7 +4660,7 @@
    "month": "202611",
    "chat": "20261126_140957",
    "reason": "",
-   "concepts": [
+   "topics": [
     "MTC",
     "Sherlock",
     "USC"
@@ -4335,7 +4676,7 @@
    "month": "202611",
    "chat": "20261126_140957",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatModel",
     "EpistemicGrades",
     "UscTags"
@@ -4351,7 +4692,7 @@
    "month": "202611",
    "chat": "20261126_140957",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Moriarty",
     "USC"
    ]
@@ -4366,7 +4707,7 @@
    "month": "202611",
    "chat": "20261126_140957",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatTriage",
     "MTC"
    ]
@@ -4381,7 +4722,7 @@
    "month": "202611",
    "chat": "20261126_140957",
    "reason": "",
-   "concepts": [
+   "topics": [
     "MTC"
    ]
   },
@@ -4391,11 +4732,11 @@
    "label": "architecture-md",
    "title": "USC ARCHITECTURE.md (Sherlock, linker, MTC, Moriarty, the tags, the visual audit)",
    "product": "USC",
-   "fate": "queued",
+   "fate": "implemented",
    "month": "202611",
    "chat": "20261126_140957",
    "reason": "",
-   "concepts": [
+   "topics": [
     "USC"
    ]
   },
@@ -4405,11 +4746,11 @@
    "label": "nlm-format",
    "title": "The format for NotebookLM once tagged: Markdown, a USC manifest and an open agenda (not PDF, N3 or Lean)",
    "product": "USC",
-   "fate": "queued",
+   "fate": "implemented",
    "month": "202611",
    "chat": "20261126_140957",
    "reason": "",
-   "concepts": [
+   "topics": [
     "NotebookLM",
     "UscTags"
    ]
@@ -4424,7 +4765,7 @@
    "month": "202611",
    "chat": "20261127_013250",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow"
    ]
   },
@@ -4443,7 +4784,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow"
    ]
   },
@@ -4457,7 +4798,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow"
    ]
   },
@@ -4471,7 +4812,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "HAL"
    ]
   },
@@ -4485,7 +4826,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "HAL",
     "NotebookLM"
    ]
@@ -4500,7 +4841,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "CombineModels",
     "Einstein",
     "USC",
@@ -4517,7 +4858,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatModel",
     "ChatTriage",
     "Sherlock"
@@ -4533,7 +4874,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatTriage",
     "Einstein",
     "EinsteinBacktest",
@@ -4550,7 +4891,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument",
     "USC"
    ]
@@ -4565,7 +4906,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Physics",
     "TTheory"
    ]
@@ -4580,7 +4921,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatTriage",
     "USC"
    ]
@@ -4595,7 +4936,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Physics",
     "TTheory"
    ]
@@ -4610,7 +4951,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Physics",
     "TTheory"
    ]
@@ -4625,7 +4966,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Equations",
     "Neovim",
     "SomaMachine",
@@ -4644,7 +4985,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine",
     "VisualAudit"
    ]
@@ -4659,7 +5000,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow",
     "Neovim"
    ]
@@ -4674,7 +5015,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatModel",
     "ChatTriage",
     "UscTags"
@@ -4690,7 +5031,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine",
     "Televator"
    ]
@@ -4705,7 +5046,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "EinsteinBacktest",
     "Publishing",
     "USC"
@@ -4721,7 +5062,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow",
     "History",
     "Publishing"
@@ -4737,7 +5078,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatModel",
     "Teaching"
    ]
@@ -4752,7 +5093,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Publishing",
     "Teaching"
    ]
@@ -4767,7 +5108,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow",
     "NotebookLM"
    ]
@@ -4782,16 +5123,11 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatModel",
     "HAL",
     "Neovim"
    ]
-  },
-  {
-   "id": "art:nvim",
-   "kind": "artefact",
-   "label": "usc.nvim"
   },
   {
    "id": "t:20261127_033130:peer-review",
@@ -4803,7 +5139,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "PeerReview",
     "Publishing"
    ]
@@ -4818,7 +5154,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatTriage",
     "ChatWorkflow"
    ]
@@ -4833,7 +5169,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Engineering",
     "Publishing",
     "USC"
@@ -4849,7 +5185,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine",
     "TTheory"
    ]
@@ -4864,7 +5200,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument",
     "TTheory",
     "TTheoryCore"
@@ -4880,7 +5216,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Lake",
     "OpenCycInLean"
    ]
@@ -4895,7 +5231,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument",
     "OpenCycInLean",
     "TTheory"
@@ -4911,7 +5247,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument",
     "TTheory"
    ]
@@ -4926,7 +5262,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "OpenCyc",
     "OpenCycInLean"
    ]
@@ -4941,7 +5277,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument",
     "USC"
    ]
@@ -4956,7 +5292,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "drifted; the work went on in Lean",
-   "concepts": [
+   "topics": [
     "HAL"
    ]
   },
@@ -4970,7 +5306,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument",
     "TTheory"
    ]
@@ -4985,7 +5321,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument",
     "NextKB"
    ]
@@ -5000,7 +5336,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument",
     "Moriarty"
    ]
@@ -5015,7 +5351,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -5029,7 +5365,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SheerLuck",
     "SomaMachine",
     "USC"
@@ -5045,7 +5381,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "EinsteinBacktest",
     "TTheory"
    ]
@@ -5060,7 +5396,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory",
     "USC"
    ]
@@ -5075,7 +5411,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Publishing",
     "USC"
    ]
@@ -5090,7 +5426,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine",
     "USC",
     "VisualAudit"
@@ -5106,7 +5442,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Philosophy",
     "SomaMachine"
    ]
@@ -5121,7 +5457,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatModel",
     "ChatTriage",
     "USC"
@@ -5137,7 +5473,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "LeanModelOfDocument",
     "Neovim",
     "VSCodePlugin"
@@ -5153,7 +5489,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "OpenCycInLean"
    ]
   },
@@ -5167,7 +5503,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine",
     "USC"
    ]
@@ -5182,7 +5518,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "TTheory",
     "USC"
    ]
@@ -5197,7 +5533,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow"
    ]
   },
@@ -5211,7 +5547,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -5225,7 +5561,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -5239,7 +5575,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Neovim",
     "SomaMachine"
    ]
@@ -5254,7 +5590,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "answered in the chat: what holds is the visualisation contract (TTheory/Contract.lean: the app shows the model), not the app proving the theory",
-   "concepts": [
+   "topics": [
     "SomaMachine",
     "TTheory"
    ]
@@ -5269,7 +5605,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow"
    ]
   },
@@ -5283,7 +5619,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "EpistemicGrades",
     "HAL",
     "USC"
@@ -5299,7 +5635,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow",
     "Neovim",
     "SomaMachine"
@@ -5315,7 +5651,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatTriage",
     "Neovim"
    ]
@@ -5330,7 +5666,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "HAL",
     "Neovim"
    ]
@@ -5345,7 +5681,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow"
    ]
   },
@@ -5359,7 +5695,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Neovim",
     "USC"
    ]
@@ -5374,7 +5710,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Neovim"
    ]
   },
@@ -5388,7 +5724,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Engineering",
     "Neovim"
    ]
@@ -5403,7 +5739,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Neovim"
    ]
   },
@@ -5417,7 +5753,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "HAL",
     "Neovim"
    ]
@@ -5432,7 +5768,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatTriage",
     "USC"
    ]
@@ -5447,7 +5783,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music",
     "Publishing"
    ]
@@ -5462,7 +5798,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatWorkflow",
     "TTheory"
    ]
@@ -5477,7 +5813,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatModel",
     "USC"
    ]
@@ -5492,7 +5828,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine",
     "USC"
    ]
@@ -5507,7 +5843,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -5521,7 +5857,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "HAL",
     "NotebookLM"
    ]
@@ -5536,7 +5872,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "ChatTriage",
     "USC"
    ]
@@ -5551,7 +5887,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Philosophy",
     "USC"
    ]
@@ -5566,7 +5902,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Cockpit",
     "SomaMachine",
     "Televator"
@@ -5582,7 +5918,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Music",
     "SomaMachine"
    ]
@@ -5597,7 +5933,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine"
    ]
   },
@@ -5611,7 +5947,7 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "SomaMachine",
     "TTheory"
    ]
@@ -5626,8 +5962,1461 @@
    "month": "202611",
    "chat": "20261127_033130",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Engineering",
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:one-chat-properly",
+   "kind": "idea",
+   "label": "one-chat-properly",
+   "title": "Import one chat properly rather than one huge import (the neovim-rice chat as the example); the notebooks' size limits",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202611",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "ChatWorkflow",
+    "NotebookLM"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:ai-start-knows",
+   "kind": "idea",
+   "label": "ai-start-knows",
+   "title": "Why the AI had to find out how imports are done: the method not in the start files; USC in the AI's start",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202611",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "ChatWorkflow",
+    "USC"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:uat-cytoscape",
+   "kind": "idea",
+   "label": "uat-cytoscape",
+   "title": "The UAT of the first chat done properly, and its visualisation: Cytoscape's networks",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202611",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "UAT",
+    "USC"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:thoughts-in-brain",
+   "kind": "idea",
+   "label": "thoughts-in-brain",
+   "title": "The thoughts as balls in a brain: the hemispheres, then the regions",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202611",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine",
+    "USC"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:usm-tasks-tonight",
+   "kind": "idea",
+   "label": "usm-tasks-tonight",
+   "title": "The next steps and the USM tasks in ISSUES.md, done through the night",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202611",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:theory-brain",
+   "kind": "idea",
+   "label": "theory-brain",
+   "title": "The brain for all of T-Theory, not only the chats: the claims in the brain",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202611",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:tablet-keys",
+   "kind": "idea",
+   "label": "tablet-keys",
+   "title": "Three tablets: a simple button view, 32 keys on a tablet or a panel in Neovim",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202611",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Cockpit",
+    "Neovim"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:efb-panel",
+   "kind": "idea",
+   "label": "efb-panel",
+   "title": "An EFB for a tablet, as aviation has: where we are, a moving map, the route and destinations; the big screen plus one tablet",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202611",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Cockpit",
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:pathway-thermals",
+   "kind": "idea",
+   "label": "pathway-thermals",
+   "title": "The flight path as boxes (synthetic vision, real HUDs), thermals as gliders see them, each floor's currents (a pulsar's winds, laminar flow)",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202611",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Cockpit",
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:worlds-from-glarus",
+   "kind": "idea",
+   "label": "worlds-from-glarus",
+   "title": "Start at Glarus and move out into the abstract: a moon-like flyby with our HUD, not the real moon; SpaceEngine as the spec for describing our planets; all its physical entities, scoped; the sky's light and air generated",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202611",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Physics",
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:telescope",
+   "kind": "idea",
+   "label": "telescope",
+   "title": "The telescope itself: parked (too expensive), only the physical part",
+   "product": "USM",
+   "fate": "parked",
+   "month": "202611",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:changing-room",
+   "kind": "idea",
+   "label": "changing-room",
+   "title": "Mr Benn's changing room: put on a floor's costume and step out there, explained to the Cookie Monster, copyright-proof",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202611",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine",
+    "Televator"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:tasks-sprint",
+   "kind": "idea",
+   "label": "tasks-sprint",
+   "title": "Fix the failing check first, then switch to getting tasks and issues done",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202611",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "ChatWorkflow"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:scale-time",
+   "kind": "idea",
+   "label": "scale-time",
+   "title": "In a pulsar costume, is something relativistic happening, fast for them? Scale time, kept apart from relativity; into a paper; hold off the full build",
+   "product": "USF",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Physics",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:care-labels",
+   "kind": "idea",
+   "label": "care-labels",
+   "title": "A costume's small care label: size, material, the floor's facts",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:sign-by-floor",
+   "kind": "idea",
+   "label": "sign-by-floor",
+   "title": "The undecided sign, per level, on the dependent type, automatic",
+   "product": "USF",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Physics",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:auto-fishing",
+   "kind": "idea",
+   "label": "auto-fishing",
+   "title": "Changing the base equation: does Sherlock go fishing by itself? The bait follows the model",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Sherlock",
+    "USC"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:before-after",
+   "kind": "idea",
+   "label": "before-after",
+   "title": "Gemini's before/after T-Theory pictures: used, still valid? Remade from the model",
+   "product": "USF",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:tensor-choice",
+   "kind": "idea",
+   "label": "tensor-choice",
+   "title": "The tensor choice at different scales (Einstein, Penrose against T-Theory and M-theory): the field's rank by floor, the three gaps",
+   "product": "USF",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Physics",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:dt-browser",
+   "kind": "idea",
+   "label": "dt-browser",
+   "title": "The academic dependent-type browser: physics alone is the zoom, each domain switched on adds a layer, summarised by one type",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:books-as-dts",
+   "kind": "idea",
+   "label": "books-as-dts",
+   "title": "A full Lean model of T-Theory from the books, as a set of dependent types: the books into the browser",
+   "product": "USC",
+   "fate": "queued",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "LeanModelOfDocument",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:mtheory-web",
+   "kind": "idea",
+   "label": "mtheory-web",
+   "title": "Is T-Theory still isomorphic to M-theory? Re-model M-theory the same way, as a web",
+   "product": "USF",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Physics",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:regroup",
+   "kind": "idea",
+   "label": "regroup",
+   "title": "Regroup: all in git, tag U and Dist, no full build; then the theory first, Sherlock on the new M-theory ideas",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Sherlock",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:hal-theory",
+   "kind": "idea",
+   "label": "hal-theory",
+   "title": "Run all the new theory by H-AL",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "HAL",
+    "NotebookLM",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:fix-3form",
+   "kind": "idea",
+   "label": "fix-3form",
+   "title": "Fix the weakest point (the 3-form); up to date theory-wise? X7 = CY3 x the interval",
+   "product": "USF",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Physics",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:full-build",
+   "kind": "idea",
+   "label": "full-build",
+   "title": "The full build; meanwhile the asteroid, the comet and the system",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:carry-on-usm",
+   "kind": "idea",
+   "label": "carry-on-usm",
+   "title": "During a break: carry on with the USM work, ticking tasks and issues (the DOMAINS panel)",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:deep-sky",
+   "kind": "idea",
+   "label": "deep-sky",
+   "title": "ISS-148's deep sky: see them all",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Physics",
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:sky-generated",
+   "kind": "idea",
+   "label": "sky-generated",
+   "title": "The sky over Glarus generated ourselves; the look on a real GPU",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Physics",
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:overnight-issues",
+   "kind": "idea",
+   "label": "overnight-issues",
+   "title": "Asleep: keep running through the open issues without stopping",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "ChatWorkflow"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:waterfall-dev-uat",
+   "kind": "idea",
+   "label": "waterfall-dev-uat",
+   "title": "The waterfall: everything that needs the author is DEV or UAT, DEV first; no UAT until DEV is done; the DEV decisions asked in two forms",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "ChatWorkflow"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:kanban-board",
+   "kind": "idea",
+   "label": "kanban-board",
+   "title": "A kanban of the issues, a few cards at a time, in Neovim and in a browser beside it, paired",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "ChatWorkflow",
+    "Neovim"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:thoughts-board",
+   "kind": "idea",
+   "label": "thoughts-board",
+   "title": "The board's thoughts: slice and group the chats' threads by tokens, a graph view, what was originally said; a mind palace as a small view of a big graph",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "ChatModel",
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:thought-palace",
+   "kind": "idea",
+   "label": "thought-palace",
+   "title": "The mind palace as the board's third view: a slice's groups as rooms, its thoughts as the places",
+   "product": "USC",
+   "fate": "queued",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "ChatModel",
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:media-pack-tour",
+   "kind": "idea",
+   "label": "media-pack-tour",
+   "title": "A fifteen-minute tour for a general audience, WOW but real: the media pack; and the waste bin named Near misses",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:hour-of-dev",
+   "kind": "idea",
+   "label": "hour-of-dev",
+   "title": "An hour more: carry on with the decided DEV list (the 4D start, M-THEORY, Tian-Yau, P3's rows, the names check)",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:question-way-back",
+   "kind": "idea",
+   "label": "question-way-back",
+   "title": "UAT of the first page: no way back from a question, panels over the split view, WHEREAMI over the question card",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine",
+    "UAT"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:speed-uat",
+   "kind": "idea",
+   "label": "speed-uat",
+   "title": "A speed UAT: Copilot opens page after page, the author gives a verdict and a note; eighteen pages",
+   "product": "USM",
+   "fate": "queued",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine",
+    "UAT"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:carry-on-meeting",
+   "kind": "idea",
+   "label": "carry-on-meeting",
+   "title": "In a meeting: carry on with the issues (the speed UAT fixes)",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine",
+    "UAT"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:glarus-relief",
+   "kind": "idea",
+   "label": "glarus-relief",
+   "title": "Glarus: the relief unreadable; contours and relief shading",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:vessel-findable",
+   "kind": "idea",
+   "label": "vessel-findable",
+   "title": "The 3D vessel and cockpit: where did they go; the main app had no way to the pages",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Cockpit",
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:start-tiled",
+   "kind": "idea",
+   "label": "start-tiled",
+   "title": "A place opens as a panel between the elevator and the morphism, not full screen; START MAX in settings",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:the-bar",
+   "kind": "idea",
+   "label": "the-bar",
+   "title": "A borderless taskbar: reset, controls, minimised panels as chips, context help; MOTHER attached at the bottom as an Xemacs command line",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:keep-laser-lines",
+   "kind": "idea",
+   "label": "keep-laser-lines",
+   "title": "Keep the laser lines in the mind chamber",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:voyage-flow",
+   "kind": "idea",
+   "label": "voyage-flow",
+   "title": "The Fantastic Voyage: flow bubbles, YOU at the size of a cell",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:voyage-stills",
+   "kind": "idea",
+   "label": "voyage-stills",
+   "title": "The film's stills: the vessel wall in 3D, chambers at the joins, the lamp",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:voyage-through",
+   "kind": "idea",
+   "label": "voyage-through",
+   "title": "The seam; stop, shrink, cross, grow through the wall; quantum tunnelling",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Physics",
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:pager",
+   "kind": "idea",
+   "label": "pager",
+   "title": "Virtual desks as in X, each drawn small: a virtual version of the three tablets",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:keep-overview",
+   "kind": "idea",
+   "label": "keep-overview",
+   "title": "The overview looks ULTRA polished: keep it",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:pc-memory",
+   "kind": "idea",
+   "label": "pc-memory",
+   "title": "The PC sluggish: memory; the [T]-Elevator a phone remote",
+   "product": "USM",
+   "fate": "queued",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Hardware",
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:bash-in-app",
+   "kind": "idea",
+   "label": "bash-in-app",
+   "title": "Run the server and the bridge; where is bash in the app",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:mother-under-bar",
+   "kind": "idea",
+   "label": "mother-under-bar",
+   "title": "MOTHER stuck under the top bar, WHEREAMI floating, the morphism's - + over its label",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine",
+    "UAT"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:milestone-shots",
+   "kind": "idea",
+   "label": "milestone-shots",
+   "title": "The Great Hall: a milestone screenshot",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:star-gate",
+   "kind": "idea",
+   "label": "star-gate",
+   "title": "More fractals for flying: the Space Odyssey star gate; the screen filters from the chats",
+   "product": "USM",
+   "fate": "queued",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:silver-forms",
+   "kind": "idea",
+   "label": "silver-forms",
+   "title": "The vessel's SILVER on every form, not only the ship",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:crossroads",
+   "kind": "idea",
+   "label": "crossroads",
+   "title": "An RPG start: left the palace, right the [T]-Elevator, straight the real world; universes inside minds, and where am I",
+   "product": "USM",
+   "fate": "queued",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Philosophy",
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:books-vs-visuals",
+   "kind": "idea",
+   "label": "books-vs-visuals",
+   "title": "Sherlock the books against the visuals, both ways, the philosophy book first",
+   "product": "USC",
+   "fate": "queued",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Philosophy",
+    "Sherlock",
+    "VisualAudit"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:elevator-group-swarm",
+   "kind": "idea",
+   "label": "elevator-group-swarm",
+   "title": "The elevator: SMALL GROUP not working; the swarm's FLY looks like stars; a crowd of philosophers",
+   "product": "USM",
+   "fate": "queued",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine",
+    "UAT"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:wormhole-stuck",
+   "kind": "idea",
+   "label": "wormhole-stuck",
+   "title": "The wormhole's FLY THROUGH stops in the middle",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine",
+    "UAT"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:two-d-switch",
+   "kind": "idea",
+   "label": "two-d-switch",
+   "title": "The 2D/3D switch lost",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine",
+    "UAT"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:worlds-menu",
+   "kind": "idea",
+   "label": "worlds-menu",
+   "title": "THE WORLDS in 2D: clicks do nothing; a 2D interface like a menu",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine",
+    "UAT"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:guide-panel",
+   "kind": "idea",
+   "label": "guide-panel",
+   "title": "The guide has no panel controls; 2D lost on arriving at a place",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine",
+    "UAT"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:usc-desk",
+   "kind": "idea",
+   "label": "usc-desk",
+   "title": "USC's kanban, board and mind models on their own virtual desk (fvwm)",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine",
+    "USC"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:overnight-mechanical",
+   "kind": "idea",
+   "label": "overnight-mechanical",
+   "title": "Asleep: carry on with the mechanical, low-risk work",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "ChatWorkflow"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:library",
+   "kind": "idea",
+   "label": "library",
+   "title": "The HTML edition of the books and papers in the app, linked from the panels; a library room like Calibre",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Publishing",
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:engine-room-lost",
+   "kind": "idea",
+   "label": "engine-room-lost",
+   "title": "What happened to the Engine Room: dropped from the map",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:sherlock-sweep",
+   "kind": "idea",
+   "label": "sherlock-sweep",
+   "title": "Run Sherlock on the USM, the issues and the chats to find what was missed. Done as the USM's model (6 Dec): everything the app has, held by the model or the build fails (one_model), the site map proved, the gaps G1 to G9",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "ChatTriage",
+    "Sherlock"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:rooms-menu",
+   "kind": "idea",
+   "label": "rooms-menu",
+   "title": "ROOMS as a drop-down: the library, a nightclub (rave, DJ, fractals, all the FX), an observatory (ISS-153, done: pages.js THEMED; the vessel's rooms in the USM's model since 6 Dec)",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Music",
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:start-at-11d",
+   "kind": "idea",
+   "label": "start-at-11d",
+   "title": "The app stuck in 4D; is 11D always there, greyed when not? SETTINGS › START AT (11D by default)",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:the-look",
+   "kind": "idea",
+   "label": "the-look",
+   "title": "The look: not the yellow; cyber purple and silver neon, wireframes, a cyberpunk command line; kept the silver from before (violet, polished silver buttons, one soft gold)",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:views-sweep",
+   "kind": "idea",
+   "label": "views-sweep",
+   "title": "Over to Copilot: check the scope with H-AL and Sherlock, then every view and every button (does it do what it says, the nice graphics?)",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine",
+    "UAT"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:any-map",
+   "kind": "idea",
+   "label": "any-map",
+   "title": "The physical places: planets, terrain, the film's cliffs and rivers, under water; the limit is all physical things, Cyc's (the Theory of Anything in the chats: what [T]-Theory is); the frames from NextKB in Lean; the non-human (animals, plants: the open textbooks as authorities)",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "OpenCycInLean",
+    "Sherlock"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:tools-end-in-lean",
+   "kind": "idea",
+   "label": "tools-end-in-lean",
+   "title": "A TOOL should be in Lean: prototype in anything, the end tool is Lean (the rule, kept since: the Any map, semtrans, the KB index, the vocabulary's checks, the USM's model)",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "OpenCycInLean",
+    "Sherlock"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:proved-site-map",
+   "kind": "idea",
+   "label": "proved-site-map",
+   "title": "The end goal: the USM app as pages (as if a static HTML app), each with its Lean-checked classes, the missing pages greyed: the proved site map",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Sherlock",
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:fractal-caves-music",
+   "kind": "idea",
+   "label": "fractal-caves-music",
+   "title": "The music visualisation as fractal caves, a different fractal per cave: the link seen; BRILLIANT, do them (the neon cave's Menger crystals, the nightclub's rooms)",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Music",
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:river-film-facts",
+   "kind": "idea",
+   "label": "river-film-facts",
+   "title": "The River Film described in Lean beside its text, typed facts and symbols (MovieFacts.lean); the river's score loved",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "LeanModelOfDocument",
+    "Music"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:side-by-side",
+   "kind": "idea",
+   "label": "side-by-side",
+   "title": "Neovim in the USM with the text on the left and the Lean on the right, linked (:UscSide)",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Neovim"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:know-how-written",
+   "kind": "idea",
+   "label": "know-how-written",
+   "title": "Questions like how to ask H-AL: answered in a .md before asking, and in the chat's start (docs/agent/HOWTO.md, read at every start)",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "ChatWorkflow",
+    "HAL"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:issues-time",
+   "kind": "idea",
+   "label": "issues-time",
+   "title": "A bigger to-do list: issues time; the someday items done if they look reasonable; logged in again (H-AL)",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "ChatWorkflow"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:uat-3dec",
+   "kind": "idea",
+   "label": "uat-3dec",
+   "title": "First impressions on 3 Dec: beyond good, fantastic; rooms and the library opening as a maxed screen or a new view: the windows fixed (pages as windows)",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine",
+    "UAT"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:cockpit-3d",
+   "kind": "idea",
+   "label": "cockpit-3d",
+   "title": "The 3D cockpit after Elite Dangerous: a table under a glass dome, glass HUDs left and right, a flight plan per level on glass, the ship's parts in view; HUD on/off, FOLLOW and FRONT, the zoom changing the world, the micro zoom, standing at a dark desk with Tron's rings (ISS-158)",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Hardware",
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:tours",
+   "kind": "idea",
+   "label": "tours",
+   "title": "A default route, a real journey: the speed per section, the televator approach (20 s) at every level change, the ILS; then the inner journey, brain to lungs, through the neon chambers: THE MAGICAL TRIP",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:bio-generators",
+   "kind": "idea",
+   "label": "bio-generators",
+   "title": "The biological world: generators, not scenes (the cell and the cosmic web one rule; the glass skull's look; the Hollywood post-processing; caverns cut in half as mountains: THE SLICE); the brain's fractal, critical architecture (Ansell and Kovacs 2024) found to fit",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:ask-sherlock",
+   "kind": "idea",
+   "label": "ask-sherlock",
+   "title": "Don't we have an ASK SHERLOCK command? Yes to both questions; real dev work, do it",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Sherlock"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:stereo-3d",
+   "kind": "idea",
+   "label": "stereo-3d",
+   "title": "3D on the projector with shutter glasses: side by side, the depth inside the cockpit or FRONT; the Dangbei that will not settle on 3D",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Hardware",
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:usm-paper",
+   "kind": "idea",
+   "label": "usm-paper",
+   "title": "A paper on the USM as there is one on Sherlock: to finalise the architecture, in Lean where possible, builders and generators apart from the app, the 20+ places of each level in type-theoretic form; for us first (ISS-160)",
+   "product": "USM",
+   "fate": "queued",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:work-overnight",
+   "kind": "idea",
+   "label": "work-overnight",
+   "title": "Work non stop, 6 to 10 hours; bed: carry on with as many issues as possible",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "ChatWorkflow"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:human-universe",
+   "kind": "idea",
+   "label": "human-universe",
+   "title": "Human Universe (Madrid, 2026): doing what the author does, and more; what to borrow: the expedition's airlock, the gold tunnel, the numbered expeditions",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:warm-neon",
+   "kind": "idea",
+   "label": "warm-neon",
+   "title": "WARM or NEON as a setting (after H-AL the design had gone neon): everyone happy",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:black-screen",
+   "kind": "idea",
+   "label": "black-screen",
+   "title": "Completely unusable: the vessel, ENTER, black; the horn still heard: the 4K screen's draw calls (5,800 a frame, now about 100) and a stored 3D setting read too early, both fixed",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:save-state",
+   "kind": "idea",
+   "label": "save-state",
+   "title": "Clarify the status, save the state to disk, especially this chat",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "ChatWorkflow"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:bld-slice",
+   "kind": "idea",
+   "label": "bld-slice",
+   "title": "Is bld/ another natural slice of what was built (a clean, what would it cost)? A thought experiment only (the author: no manifest)",
+   "product": "USM",
+   "fate": "discarded",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "ISS-160",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:usm-architecture",
+   "kind": "idea",
+   "label": "usm-architecture",
+   "title": "ISS-160's review: the three layers (the model, the generators and builders, the renderers: app, tours, film, atlas, music); levels, places, types, facilities, the vessel and journeys; modes after SpaceEngine and MSFS; the idle pause; the escape route everywhere; THE RULES; the whole workflow in one line; the film's origins (a drone, a flight sim, SpaceEngine) and the music; D-10 as the example; then the rebuild, in stages",
+   "product": "USM",
+   "fate": "queued",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Music",
+    "SomaMachine",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:fx-renderer",
+   "kind": "idea",
+   "label": "fx-renderer",
+   "title": "MilkDrop and the like (the AI Mode chat): the FX renderer, the feedback pass driven by the score's seven modes; the virtual Stream Deck XL and MIDI Fighter Twisters already built, MIDI later: the Soma Machine without this is not one",
+   "product": "USM",
+   "fate": "queued",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "Hardware",
+    "Music",
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:desk-7dec",
+   "kind": "idea",
+   "label": "desk-7dec",
+   "title": "The open points that need the author, while H-AL is asked in parallel (logged in): ISS-127, ISS-145 and ISS-151 folded into ISS-160, ISS-052 reworded, HANGAR and the level codes approved",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "ChatWorkflow",
+    "HAL"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:keep-going",
+   "kind": "idea",
+   "label": "keep-going",
+   "title": "Keep going without stopping, the author watching: stage B (B1 every level a view, B2 HANGAR)",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:page-import",
+   "kind": "idea",
+   "label": "page-import",
+   "title": "Ingest an AI Mode page copy as earlier: is the style documented for the AI, and are the scripts in Me's Makefile? (make -C chats page, scripts/import_page.py)",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "ChatWorkflow"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:usm-externalisation",
+   "kind": "idea",
+   "label": "usm-externalisation",
+   "title": "What the USM is: phenomenology as a point of view, the Philosophy book (first-person data, not proof), H-AL's test (academic structure, if and only if); named an externalisation instrument, the method paper the USM paper",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "HAL",
+    "SomaMachine",
+    "TTheory"
+   ]
+  },
+  {
+   "id": "t:20261127_033130:overnight-7dec",
+   "kind": "idea",
+   "label": "overnight-7dec",
+   "title": "Bed: continue and finish the package; the author's answers (FX SUBTLE by default, PSYTRANCE a choice; FLOOR becomes LEVEL everywhere, code too; hide and mark, never remove; TUBES' cycle outside the canopy; stages C, D, E and the open issues)",
+   "product": "USC",
+   "fate": "queued",
+   "month": "202612",
+   "chat": "20261127_033130",
+   "reason": "",
+   "topics": [
+    "ChatWorkflow",
     "SomaMachine"
    ]
   },
@@ -5637,11 +7426,11 @@
    "label": "rice-in-browser",
    "title": "Neovim made to look high-tech, run in the browser (the whole point: Neovim in Chrome): a Nerd Font, a glass panel, true colour, a cursor that glows. MOTHER's /shell already runs Neovim in xterm.js (Space Mono, the app's theme); the font, the glass and the colour are not done",
    "product": "USC",
-   "fate": "queued",
+   "fate": "implemented",
    "month": "202611",
    "chat": "20261130_182800",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Neovim"
    ]
   },
@@ -5655,7 +7444,7 @@
    "month": "202611",
    "chat": "20261130_182800",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Engineering",
     "Neovim"
    ]
@@ -5670,7 +7459,7 @@
    "month": "202611",
    "chat": "20261130_182800",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Engineering",
     "Neovim"
    ]
@@ -5681,11 +7470,11 @@
    "label": "vscode-layout",
    "title": "A VS Code look without VS Code: a file tree on the left that stays, the file in miniature on the right to jump in, an outline; tabs along the top; the mouse. The mouse is on; the tree floats (Space e) and the outline is a picker (Space h); mini.nvim, installed, has the map and the tabs (mini.map, mini.tabline)",
    "product": "USC",
-   "fate": "queued",
+   "fate": "implemented",
    "month": "202611",
    "chat": "20261130_182800",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Neovim"
    ]
   },
@@ -5699,7 +7488,7 @@
    "month": "202611",
    "chat": "20261130_182800",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Neovim"
    ]
   },
@@ -5713,7 +7502,7 @@
    "month": "202611",
    "chat": "20261130_182800",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Cockpit",
     "Hardware",
     "Neovim",
@@ -5726,420 +7515,242 @@
    "label": "prj-workspace",
    "title": "The old .prj habit: a workspace's setup sourced by prj, common to Neovim and VS Code (both thin front ends over make); editor-only settings in Neovim's .nvim.lua (exrc); direnv as the automatic version. U and U.Dot have a .prj; HAL context on prj is ISS-045's",
    "product": "USC",
-   "fate": "queued",
+   "fate": "implemented",
    "month": "202611",
    "chat": "20261130_182800",
    "reason": "",
-   "concepts": [
+   "topics": [
     "Engineering",
     "Neovim"
    ]
   },
   {
-   "id": "ISS-044",
-   "kind": "issue",
-   "label": "ISS-044",
-   "title": "Admin before release: front door, command handlers, HAL vocabulary, .OBSOLETE, chat process",
-   "status": "CLOSED",
-   "month": "202610"
+   "id": "t:20261206_230533:music-as-interface",
+   "kind": "idea",
+   "label": "music-as-interface",
+   "title": "Is music an LLM's input and output language? Not as audio in a text model; as symbols (ABC, MIDI as text, MusicXML), or with audio and vision models. The broad formats: text and code, symbolic, audio, visual, actions. The machine already speaks music as symbols: the score sent as MIDI to Ableton",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261206_230533",
+   "reason": "",
+   "topics": [
+    "Music"
+   ]
   },
   {
-   "id": "ISS-124",
-   "kind": "issue",
-   "label": "ISS-124",
-   "title": "The hook: a theme from the author's own voice, developed by the emotional score",
-   "status": "OPEN",
-   "month": "202610"
+   "id": "t:20261206_230533:five-modes",
+   "kind": "idea",
+   "label": "five-modes",
+   "title": "How many ways we think: Hurlburt's five modes of inner experience (inner speaking, inner seeing, unsymbolized thinking, sensory awareness, feelings), and the game: the same answer given in each of the other four, then the four as inputs (a sketch, a brain link, a hum or a tap, the body's signals). The author's frame for the machine: modes 1 to 3 covered (Sherlock: words, the views, the pure concept in Lean and Cyc), 4 and 5 wanted as OUTPUT (no sensors)",
+   "product": "USM",
+   "fate": "queued",
+   "month": "202612",
+   "chat": "20261206_230533",
+   "reason": "",
+   "topics": [
+    "Philosophy",
+    "SomaMachine"
+   ]
   },
   {
-   "id": "ISS-128",
-   "kind": "issue",
-   "label": "ISS-128",
-   "title": "Equations: every Pandoc equation matched to its Lean",
-   "status": "CLOSED",
-   "month": "202611"
+   "id": "t:20261206_230533:cyc-non-language-base",
+   "kind": "idea",
+   "label": "cyc-non-language-base",
+   "title": "OpenCyc as the non-language base (mode 3): what a concept-first base covers instead of word statistics (physical rules, strict causality, microtheories). The author: that is Sherlock, OpenCyc imported into Lean with aesop (docs/SHERLOCK.md, ISS-141)",
+   "product": "USC",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261206_230533",
+   "reason": "",
+   "topics": [
+    "OpenCycInLean",
+    "Sherlock"
+   ]
   },
   {
-   "id": "ISS-037",
-   "kind": "issue",
-   "label": "ISS-037",
-   "title": "MOTHER/H-AL voice",
-   "status": "CLOSED",
-   "month": "202610"
+   "id": "t:20261206_230533:modes-4-5-output",
+   "kind": "idea",
+   "label": "modes-4-5-output",
+   "title": "Modes 4 and 5 as output, no sensors, in the USM (the app; a flight sim, a space sim, a vessel at any level, a submarine in the body as in Fantastic Voyage): sonification (the sound by scale: space's reverb, flight's wind, the body's muffled low pass; harmonic tension for a type check, a dissonance near a collision) and affective weather (light, colour, the camera's breathing by the emotions). Near it: the music renderer (the score's clock, ISS-160)",
+   "product": "USM",
+   "fate": "queued",
+   "month": "202612",
+   "chat": "20261206_230533",
+   "reason": "",
+   "topics": [
+    "Music",
+    "SomaMachine"
+   ]
   },
   {
-   "id": "ISS-079",
-   "kind": "issue",
-   "label": "ISS-079",
-   "title": "[T]-Theory Mk 1 (V1, 21 Oct) and the VS Code extension as a back door",
-   "status": "CLOSED",
-   "month": "202610"
+   "id": "t:20261206_230533:milkdrop-over-view",
+   "kind": "idea",
+   "label": "milkdrop-over-view",
+   "title": "THE FX RENDERER: the Three.js picture of where you fly (a sub in the brain's cavity, a plane in a mountain pass) as the source, a MilkDrop-style pass over it (ping-pong feedback: zoom, twist, decay, blend), its type and settings from the five-mode model; the near field and the cockpit kept clean (a depth mask; the HUD after the pass). The app's filters (fx.js) are a fixed menu and drive nothing; projectM is only an OBS layer (ISS-117); MilkDrop is music visualisation's uncovered idea (ISS-155)",
+   "product": "USM",
+   "fate": "queued",
+   "month": "202612",
+   "chat": "20261206_230533",
+   "reason": "",
+   "topics": [
+    "Music",
+    "SomaMachine"
+   ]
   },
   {
-   "id": "ISS-040",
-   "kind": "issue",
-   "label": "ISS-040",
-   "title": "Field Atlas print edition for bookfactory.ch, and plate-led layout",
-   "status": "CLOSED",
-   "month": "202610"
+   "id": "t:20261206_230533:same-source-windows",
+   "kind": "idea",
+   "label": "same-source-windows",
+   "title": "One source, many windows: one panel raw, another ultra psytrance; 32 knobs (two MIDI Fighter Twisters) and two Stream Deck XLs as the input (a knob and an emotion). What it can't cover was answered, and the author has each: the windows share state, not pixels (done); Neovim panels for words; the LEDs back; MIDI through Ableton Live 12",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261206_230533",
+   "reason": "",
+   "topics": [
+    "Hardware",
+    "SomaMachine"
+   ]
   },
   {
-   "id": "ISS-056",
-   "kind": "issue",
-   "label": "ISS-056",
-   "title": "Sherlock claims registry and validator",
-   "status": "CLOSED",
-   "month": "202610"
+   "id": "t:20261206_230533:fun-gold-river",
+   "kind": "idea",
+   "label": "fun-gold-river",
+   "title": "A FUN option, not only the academic: a scene (a river between cliffs) in an abstract renderer: the river flowing liquid metallic gold (a metal that reflects a psychedelic sky), the cliffs matte black basalt with neon seams (or bismuth, or quartz)",
+   "product": "USM",
+   "fate": "queued",
+   "month": "202612",
+   "chat": "20261206_230533",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
   },
   {
-   "id": "ISS-028",
-   "kind": "issue",
-   "label": "ISS-028",
-   "title": "Large issue-body convention",
-   "status": "CLOSED",
-   "month": "202608"
+   "id": "t:20261206_230533:fractal-feedback",
+   "kind": "idea",
+   "label": "fractal-feedback",
+   "title": "Fractals from it: the feedback loop alone makes self-similar tunnels and spirals; and explicit fractal folding (a kaleidoscope's polar fold, a Julia warp) on three knobs: the feedback's zoom and twist, the symmetry, the warp",
+   "product": "USM",
+   "fate": "queued",
+   "month": "202612",
+   "chat": "20261206_230533",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
   },
   {
-   "id": "ISS-081",
-   "kind": "issue",
-   "label": "ISS-081",
-   "title": "The author's desk: steps only the author can take",
-   "status": "OPEN",
-   "month": "202610"
+   "id": "t:20261206_230533:fx-spec",
+   "kind": "idea",
+   "label": "fx-spec",
+   "title": "What the builder needs: the pass's spec (two half-float render targets swapped each frame; the live scene and the last frame in; the feedback and the fractal folding; a clear centre; uniforms 0 to 1 for the MIDI and Ableton; the HUD after; tone mapping after the loop)",
+   "product": "USM",
+   "fate": "queued",
+   "month": "202612",
+   "chat": "20261206_230533",
+   "reason": "",
+   "topics": [
+    "Engineering",
+    "SomaMachine"
+   ]
   },
   {
-   "id": "ISS-060",
-   "kind": "issue",
-   "label": "ISS-060",
-   "title": "Sherlock mapping assistant (words to OpenCyc constants)",
-   "status": "CLOSED",
-   "month": "202610"
+   "id": "t:20261206_230533:emotions-to-fx",
+   "kind": "idea",
+   "label": "emotions-to-fx",
+   "title": "The two sets mapped: the emotions (32, a Cyc ontology, coupled: one up, its opposites down a little, an inhibition matrix) and MilkDrop's side, a manifold of about 14 visual axes in five families (motion, geometry, trails, optics, colour); a PERSONAL matrix between them (synaesthesia differs by person), its values clamped. The app's emotion ontology today: EmotionCyc (Plutchik's eight)",
+   "product": "USM",
+   "fate": "queued",
+   "month": "202612",
+   "chat": "20261206_230533",
+   "reason": "",
+   "topics": [
+    "SomaMachine",
+    "TTheory"
+   ]
   },
   {
-   "id": "ISS-084",
-   "kind": "issue",
-   "label": "ISS-084",
-   "title": "Sherlock's analogy and the books' writing, after the Body and Session phases",
-   "status": "CLOSED",
-   "month": "202610"
+   "id": "t:20261206_230533:calm-down-transition",
+   "kind": "idea",
+   "label": "calm-down-transition",
+   "title": "Calming down as an energy function: the emotions relax toward their trait baseline (most near zero), damped, a few aftershocks as one releases another; MilkDrop follows them frame by frame: a DJ's transition. The author: 'this just works ... I've cracked it'. Near the theory's energy landscape and its basins",
+   "product": "USM",
+   "fate": "queued",
+   "month": "202612",
+   "chat": "20261206_230533",
+   "reason": "",
+   "topics": [
+    "SomaMachine",
+    "TTheory"
+   ]
   },
   {
-   "id": "ISS-121",
-   "kind": "issue",
-   "label": "ISS-121",
-   "title": "The [T]-Elevator (the Televator): one device for every move, and the moving map",
-   "status": "CLOSED",
-   "month": "202610"
+   "id": "t:20261207_003800:five-modes-frame",
+   "kind": "idea",
+   "label": "five-modes-frame",
+   "title": "The modes of inner experience: Descriptive Experience Sampling's five (inner speech, inner seeing, unsymbolized thinking, feelings, sensory awareness); self-talk and inner dialogue are inner speech in a role; memory, imagination and metacognition are the five with a timeline, a sandbox and a mirror (the one real addition: an observer reading its own outputs). A program doing all five: a cognitive architecture, a synthetic phenomenology. The same frame as 20261206_230533 five-modes",
+   "product": "USM",
+   "fate": "queued",
+   "month": "202612",
+   "chat": "20261207_003800",
+   "reason": "",
+   "topics": [
+    "Philosophy",
+    "SomaMachine"
+   ]
   },
   {
-   "id": "ISS-145",
-   "kind": "issue",
-   "label": "ISS-145",
-   "title": "The Soma Machine as a vessel: start in the ship, see the zoom as in the film",
-   "status": "OPEN",
-   "month": "202611"
+   "id": "t:20261207_003800:externalising",
+   "kind": "idea",
+   "label": "externalising",
+   "title": "No body sensors, a human expressing all five: the USM as a Sensory and Emotion Externalising machine, the human the sensor and the USM the instrument (a synthesizer does not read your feelings, it gives you oscillators and keys); the five mapped onto its parts (text and Neovim, the elevator and the chambers, the concept graph, the emotion knobs and the heart, the body map); memory and the witness from its records and views. The author's own framing since October",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261207_003800",
+   "reason": "",
+   "topics": [
+    "Philosophy",
+    "SomaMachine"
+   ]
   },
   {
-   "id": "ISS-131",
-   "kind": "issue",
-   "label": "ISS-131",
-   "title": "Writing up USC: what it did, how it works, how to use it",
-   "status": "IN-PROGRESS",
-   "month": "202611"
+   "id": "t:20261207_003800:scientific-name",
+   "kind": "idea",
+   "label": "scientific-name",
+   "title": "A scientific name and a paragraph of what the USM is: a somatic-phenomenological synthesizer, a multiscale phenomenological instrument, a phenomenological flight simulator (taglines: 'from the inner body to the cosmos'). Phenomenology in both senses: in physics, a theory carried to what is observed; of the mind, the structure of first-person experience. The chat's '[T]-Theory isomorphic with Heterotic M-theory' to be said as the Lean model has it (TTheory/MTheoryWeb.lean): the eleven dimensions in a type-level round trip, the limbic axis as M-theory's interval (the heterotic E8 x E8), the metric kept; not the 3-form, the gravitino or supersymmetry; not by itself a physical equivalence. The author: be careful; more than simple visualisation, not too much more",
+   "product": "USF",
+   "fate": "queued",
+   "month": "202612",
+   "chat": "20261207_003800",
+   "reason": "",
+   "topics": [
+    "Philosophy",
+    "Publishing",
+    "TTheory"
+   ]
   },
   {
-   "id": "ISS-116",
-   "kind": "issue",
-   "label": "ISS-116",
-   "title": "What is private stays private: Phase Dot, H-AL's answers, the film notes",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-094",
-   "kind": "issue",
-   "label": "ISS-094",
-   "title": "Every check has a nasty: Moriarty, the Dark Matter Lord, the BOFH",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-078",
-   "kind": "issue",
-   "label": "ISS-078",
-   "title": "The control room, the cathedral from outside, the mind palace as the universe",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-114",
-   "kind": "issue",
-   "label": "ISS-114",
-   "title": "EPIC: release [T]-Theory by 21 October 2026",
-   "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-046",
-   "kind": "issue",
-   "label": "ISS-046",
-   "title": "Open items carried over from the old CURRENT.md (1-6 Oct 2026)",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-013",
-   "kind": "issue",
-   "label": "ISS-013",
-   "title": "Add U/UAT script",
-   "status": "CLOSED",
-   "month": ""
-  },
-  {
-   "id": "ISS-007",
-   "kind": "issue",
-   "label": "ISS-007",
-   "title": "Lake Parallel builds",
-   "status": "CLOSED",
-   "month": ""
-  },
-  {
-   "id": "ISS-036",
-   "kind": "issue",
-   "label": "ISS-036",
-   "title": "Lean toolchain upgrade and remaining proof debts",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-062",
-   "kind": "issue",
-   "label": "ISS-062",
-   "title": "OpenCyc's simple rules into Lean",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-025",
-   "kind": "issue",
-   "label": "ISS-025",
-   "title": "USM human route — appraisal and context layer (CODA)",
-   "status": "CLOSED",
-   "month": ""
-  },
-  {
-   "id": "ISS-083",
-   "kind": "issue",
-   "label": "ISS-083",
-   "title": "Ideas and extras for some day",
-   "status": "SOMEDAY",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-034",
-   "kind": "issue",
-   "label": "ISS-034",
-   "title": "Paper script ownership and generated-content boundaries",
-   "status": "CLOSED",
-   "month": "202608"
-  },
-  {
-   "id": "ISS-122",
-   "kind": "issue",
-   "label": "ISS-122",
-   "title": "The rooms: the Music Room and the Cinema (beside the Engine Room and the Gallery)",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-146",
-   "kind": "issue",
-   "label": "ISS-146",
-   "title": "The body map and the SOMABUOY: a body scan, the journey inside, the source that stays",
-   "status": "OPEN",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-063",
-   "kind": "issue",
-   "label": "ISS-063",
-   "title": "Structure mapping over affidavits",
-   "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-041",
-   "kind": "issue",
-   "label": "ISS-041",
-   "title": "[T]-Theory course book (textbook edition becomes the course)",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-052",
-   "kind": "issue",
-   "label": "ISS-052",
-   "title": "The Soma Machine is a mind-body explorer, not a flight simulator",
-   "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-134",
-   "kind": "issue",
-   "label": "ISS-134",
-   "title": "[T]-Theory: Background: what the chats explain around the theory, by concept, for the course",
-   "status": "IN-PROGRESS",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-027",
-   "kind": "issue",
-   "label": "ISS-027",
-   "title": "Soma Field Operator stereoscopic projection",
-   "status": "CLOSED",
-   "month": "202608"
-  },
-  {
-   "id": "ISS-085",
-   "kind": "issue",
-   "label": "ISS-085",
-   "title": "Lean v4.34 move, after OSforGFF",
-   "status": "PARKED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-055",
-   "kind": "issue",
-   "label": "ISS-055",
-   "title": "Sherlock: three ways of reasoning over OpenCyc (consistency, proof, analogy)",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-112",
-   "kind": "issue",
-   "label": "ISS-112",
-   "title": "A universe from a score: SpaceEngine, Ableton, one clock",
-   "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-014",
-   "kind": "issue",
-   "label": "ISS-014",
-   "title": "Phase 2 research — Path-Dependence in Moduli Space",
-   "status": "CLOSED",
-   "month": ""
-  },
-  {
-   "id": "ISS-042",
-   "kind": "issue",
-   "label": "ISS-042",
-   "title": "Collected Works side files (Me/chats/notebooks/The_Soma-Field_Collected_Works)",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-143",
-   "kind": "issue",
-   "label": "ISS-143",
-   "title": "Layouts as trees: one language for panels, windows, apps and devices",
-   "status": "CLOSED",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-088",
-   "kind": "issue",
-   "label": "ISS-088",
-   "title": "Sherlock's front end checked: text to facts without guessing (FrameNet and QP)",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-106",
-   "kind": "issue",
-   "label": "ISS-106",
-   "title": "Where could [T]-Theory have an impact? Einstein, wormholes, and a casino survey",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-126",
-   "kind": "issue",
-   "label": "ISS-126",
-   "title": "USC: the chats as Lean models (Sherlock on the chats)",
-   "status": "IN-PROGRESS",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-035",
-   "kind": "issue",
-   "label": "ISS-035",
-   "title": "Path-sensitive transition dynamics",
-   "status": "CLOSED",
-   "month": "202609"
-  },
-  {
-   "id": "ISS-091",
-   "kind": "issue",
-   "label": "ISS-091",
-   "title": "The chest strap: heart rate, HRV and breathing from a real strap",
-   "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-057",
-   "kind": "issue",
-   "label": "ISS-057",
-   "title": "Sherlock chain finder",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-144",
-   "kind": "issue",
-   "label": "ISS-144",
-   "title": "The user phase: the author works inside the tools, starting with the admin in Neovim",
-   "status": "IN-PROGRESS",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-023",
-   "kind": "issue",
-   "label": "ISS-023",
-   "title": "C2 Vol II exceeds Lulu 800-page cap",
-   "status": "CLOSED",
-   "month": ""
-  },
-  {
-   "id": "ISS-097",
-   "kind": "issue",
-   "label": "ISS-097",
-   "title": "A Gallery of Thoughts: the art book and the Gallery view",
-   "status": "OPEN",
-   "month": "202610"
+   "id": "t:20261207_003800:flight-sim-playback",
+   "kind": "idea",
+   "label": "flight-sim-playback",
+   "title": "The main way: an abstract flight simulator and journeys (the left brain to the right foot inside the body, out to a quasar, a wormhole, down to a human in a crowd), played back with FX for the emotions: the cockpit, the expeditions, the FX renderer (ISS-160)",
+   "product": "USM",
+   "fate": "implemented",
+   "month": "202612",
+   "chat": "20261207_003800",
+   "reason": "",
+   "topics": [
+    "SomaMachine"
+   ]
   },
   {
    "id": "ISS-137",
    "kind": "issue",
    "label": "ISS-137",
    "title": "Peer review and the first journal: the papers out into the world",
-   "status": "OPEN",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-024",
-   "kind": "issue",
-   "label": "ISS-024",
-   "title": "Effect specification and causal-response interpreter",
-   "status": "CLOSED",
-   "month": ""
-  },
-  {
-   "id": "ISS-140",
-   "kind": "issue",
-   "label": "ISS-140",
-   "title": "Releases: an id in every artefact, a manifest, the models as a library, what's new",
    "status": "OPEN",
    "month": "202611"
   },
@@ -6152,51 +7763,83 @@
    "month": "202611"
   },
   {
-   "id": "ISS-133",
+   "id": "ISS-121",
    "kind": "issue",
-   "label": "ISS-133",
-   "title": "The Evolution: the chats condensed, what actually happened (public)",
+   "label": "ISS-121",
+   "title": "The [T]-Elevator (the Televator): one device for every move, and the moving map",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-014",
+   "kind": "issue",
+   "label": "ISS-014",
+   "title": "Phase 2 research — Path-Dependence in Moduli Space",
+   "status": "CLOSED",
+   "month": ""
+  },
+  {
+   "id": "ISS-147",
+   "kind": "issue",
+   "label": "ISS-147",
+   "title": "What the AI knows at the start: USC in the AI's start, the \"how\" as well as the \"where\"",
+   "status": "CLOSED",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-060",
+   "kind": "issue",
+   "label": "ISS-060",
+   "title": "Sherlock mapping assistant (words to OpenCyc constants)",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-138",
+   "kind": "issue",
+   "label": "ISS-138",
+   "title": "First impressions: polish before \"please review\"",
    "status": "IN-PROGRESS",
    "month": "202611"
   },
   {
-   "id": "ISS-064",
+   "id": "ISS-105",
    "kind": "issue",
-   "label": "ISS-064",
-   "title": "The Law book's affidavit chapter and the Russell reading",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-118",
-   "kind": "issue",
-   "label": "ISS-118",
-   "title": "The audio work: NKS as the plugins' manual, then the sound from the score",
+   "label": "ISS-105",
+   "title": "The Soma Machine as one instrument: the design (the show piece)",
    "status": "OPEN",
    "month": "202610"
   },
   {
-   "id": "ISS-127",
+   "id": "ISS-130",
    "kind": "issue",
-   "label": "ISS-127",
-   "title": "USM as a model: what the Soma Machine shows, and its options from 4D up",
+   "label": "ISS-130",
+   "title": "USF: the corrections the fishing found, place by place",
    "status": "OPEN",
    "month": "202611"
   },
   {
-   "id": "ISS-073",
+   "id": "ISS-034",
    "kind": "issue",
-   "label": "ISS-073",
-   "title": "SpaceEngine PRO for the cosmic scales; music generated from the score",
+   "label": "ISS-034",
+   "title": "Paper script ownership and generated-content boundaries",
    "status": "CLOSED",
-   "month": "202610"
+   "month": "202608"
   },
   {
-   "id": "ISS-089",
+   "id": "ISS-150",
    "kind": "issue",
-   "label": "ISS-089",
-   "title": "The programme's own vocabulary in OpenCyc (TTheoryVocabularyMt)",
-   "status": "CLOSED",
+   "label": "ISS-150",
+   "title": "One look, two UIs, one map, and a manager: the Soma Machine's look and feel",
+   "status": "OPEN",
+   "month": ""
+  },
+  {
+   "id": "ISS-104",
+   "kind": "issue",
+   "label": "ISS-104",
+   "title": "What the inside should show: physical first, then foam, thoughts, thoughts that stay, paths",
+   "status": "OPEN",
    "month": "202610"
   },
   {
@@ -6208,50 +7851,10 @@
    "month": "202610"
   },
   {
-   "id": "ISS-120",
+   "id": "ISS-059",
    "kind": "issue",
-   "label": "ISS-120",
-   "title": "The studio, done professionally: the standard track, Live and Serum 2, the console",
-   "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-139",
-   "kind": "issue",
-   "label": "ISS-139",
-   "title": "The web closes: every document and every make target under USC",
-   "status": "IN-PROGRESS",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-132",
-   "kind": "issue",
-   "label": "ISS-132",
-   "title": "EPIC: the big bang: three products, one package (USF, USM, USC)",
-   "status": "IN-PROGRESS",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-001",
-   "kind": "issue",
-   "label": "ISS-001",
-   "title": "Phase 1 wrap — Zenodo uploads + NLM UAT",
-   "status": "OPEN",
-   "month": ""
-  },
-  {
-   "id": "ISS-080",
-   "kind": "issue",
-   "label": "ISS-080",
-   "title": "Later: the optional and someday steps of closed issues",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-092",
-   "kind": "issue",
-   "label": "ISS-092",
-   "title": "The Wizard's checks: what a book promises, what is next to it, what was never written",
+   "label": "ISS-059",
+   "title": "An affidavit for every paper and book",
    "status": "CLOSED",
    "month": "202610"
   },
@@ -6264,92 +7867,12 @@
    "month": "202610"
   },
   {
-   "id": "ISS-141",
+   "id": "ISS-027",
    "kind": "issue",
-   "label": "ISS-141",
-   "title": "[T]-Theory as a Lean model: Lean the source, every \"how many\" a theorem",
-   "status": "OPEN",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-059",
-   "kind": "issue",
-   "label": "ISS-059",
-   "title": "An affidavit for every paper and book",
+   "label": "ISS-027",
+   "title": "Soma Field Operator stereoscopic projection",
    "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-075",
-   "kind": "issue",
-   "label": "ISS-075",
-   "title": "RICE: a ricing switch for the author's options, and the glass cockpit as design vocabulary",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-101",
-   "kind": "issue",
-   "label": "ISS-101",
-   "title": "Three elevators: scale, dimension, frequency (the limbic and EM-field views)",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-104",
-   "kind": "issue",
-   "label": "ISS-104",
-   "title": "What the inside should show: physical first, then foam, thoughts, thoughts that stay, paths",
-   "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-136",
-   "kind": "issue",
-   "label": "ISS-136",
-   "title": "Thinking with USC: recall, browse, see and write one's thoughts (four use cases)",
-   "status": "IN-PROGRESS",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-130",
-   "kind": "issue",
-   "label": "ISS-130",
-   "title": "USF: the corrections the fishing found, place by place",
-   "status": "OPEN",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-074",
-   "kind": "issue",
-   "label": "ISS-074",
-   "title": "Autopilot, co-pilot, manual: learning to set and name feelings without a lesson",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-115",
-   "kind": "issue",
-   "label": "ISS-115",
-   "title": "Externalising emotions: what Sherlock needs before a piece can carry them",
-   "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-058",
-   "kind": "issue",
-   "label": "ISS-058",
-   "title": "Sherlock programme-wide ledger",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-129",
-   "kind": "issue",
-   "label": "ISS-129",
-   "title": "Neovim as the front end: the Soma Machine as an Emacs, chats at chat time",
-   "status": "CLOSED",
-   "month": "202611"
+   "month": "202608"
   },
   {
    "id": "ISS-090",
@@ -6357,54 +7880,6 @@
    "label": "ISS-090",
    "title": "The VS Code extension: trying, setting up, publishing",
    "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-047",
-   "kind": "issue",
-   "label": "ISS-047",
-   "title": "RC3 UAT: author session of 7 Oct 2026 and follow-up",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-082",
-   "kind": "issue",
-   "label": "ISS-082",
-   "title": "The voices: the author's own, and a licence-clean public one",
-   "status": "PARKED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-138",
-   "kind": "issue",
-   "label": "ISS-138",
-   "title": "First impressions: polish before \"please review\"",
-   "status": "IN-PROGRESS",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-045",
-   "kind": "issue",
-   "label": "ISS-045",
-   "title": "HAL next steps",
-   "status": "PARKED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-061",
-   "kind": "issue",
-   "label": "ISS-061",
-   "title": "Values quoted across documents",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-053",
-   "kind": "issue",
-   "label": "ISS-053",
-   "title": "The externalising machine: you compose your own film, the AI only asks",
-   "status": "CLOSED",
    "month": "202610"
   },
   {
@@ -6416,82 +7891,10 @@
    "month": "202610"
   },
   {
-   "id": "ISS-049",
+   "id": "ISS-046",
    "kind": "issue",
-   "label": "ISS-049",
-   "title": "Chats out of Me: private marking, lift, knowledge base",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-050",
-   "kind": "issue",
-   "label": "ISS-050",
-   "title": "NotebookLM sources: folders and book selection",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-038",
-   "kind": "issue",
-   "label": "ISS-038",
-   "title": "soma-tour language and MOTHER/H-AL observatory mode",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-142",
-   "kind": "issue",
-   "label": "ISS-142",
-   "title": "USM for two usages, and for others to extend [T]-Theory from inside it",
-   "status": "OPEN",
-   "month": "202611"
-  },
-  {
-   "id": "ISS-067",
-   "kind": "issue",
-   "label": "ISS-067",
-   "title": "SH2: can a language model do Sherlock's job?",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-093",
-   "kind": "issue",
-   "label": "ISS-093",
-   "title": "What Sherlock found in its own programme, written up",
-   "status": "CLOSED",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-105",
-   "kind": "issue",
-   "label": "ISS-105",
-   "title": "The Soma Machine as one instrument: the design (the show piece)",
-   "status": "OPEN",
-   "month": "202610"
-  },
-  {
-   "id": "ISS-030",
-   "kind": "issue",
-   "label": "ISS-030",
-   "title": "Zoomable hierarchy transition tables",
-   "status": "CLOSED",
-   "month": "202608"
-  },
-  {
-   "id": "ISS-021",
-   "kind": "issue",
-   "label": "ISS-021",
-   "title": "Shared Omnibus Document Model",
-   "status": "CLOSED",
-   "month": ""
-  },
-  {
-   "id": "ISS-054",
-   "kind": "issue",
-   "label": "ISS-054",
-   "title": "H-AL's name, its own voice and its markup",
+   "label": "ISS-046",
+   "title": "Open items carried over from the old CURRENT.md (1-6 Oct 2026)",
    "status": "CLOSED",
    "month": "202610"
   },
@@ -6504,18 +7907,146 @@
    "month": "202610"
   },
   {
-   "id": "ISS-147",
+   "id": "ISS-114",
    "kind": "issue",
-   "label": "ISS-147",
-   "title": "What the AI knows at the start: USC in the AI's start, the \"how\" as well as the \"where\"",
+   "label": "ISS-114",
+   "title": "EPIC: release [T]-Theory by 21 October 2026",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-044",
+   "kind": "issue",
+   "label": "ISS-044",
+   "title": "Admin before release: front door, command handlers, HAL vocabulary, .OBSOLETE, chat process",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-112",
+   "kind": "issue",
+   "label": "ISS-112",
+   "title": "A universe from a score: SpaceEngine, Ableton, one clock",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-091",
+   "kind": "issue",
+   "label": "ISS-091",
+   "title": "The chest strap: heart rate, HRV and breathing from a real strap",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-081",
+   "kind": "issue",
+   "label": "ISS-081",
+   "title": "The author's desk: steps only the author can take",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-021",
+   "kind": "issue",
+   "label": "ISS-021",
+   "title": "Shared Omnibus Document Model",
+   "status": "CLOSED",
+   "month": ""
+  },
+  {
+   "id": "ISS-083",
+   "kind": "issue",
+   "label": "ISS-083",
+   "title": "Ideas and extras for some day",
+   "status": "SOMEDAY",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-152",
+   "kind": "issue",
+   "label": "ISS-152",
+   "title": "The library: the books and papers in the machine, read here, and linked from every panel",
+   "status": "CLOSED",
+   "month": ""
+  },
+  {
+   "id": "ISS-056",
+   "kind": "issue",
+   "label": "ISS-056",
+   "title": "Sherlock claims registry and validator",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-053",
+   "kind": "issue",
+   "label": "ISS-053",
+   "title": "The externalising machine: you compose your own film, the AI only asks",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-143",
+   "kind": "issue",
+   "label": "ISS-143",
+   "title": "Layouts as trees: one language for panels, windows, apps and devices",
    "status": "CLOSED",
    "month": "202611"
+  },
+  {
+   "id": "ISS-062",
+   "kind": "issue",
+   "label": "ISS-062",
+   "title": "OpenCyc's simple rules into Lean",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-144",
+   "kind": "issue",
+   "label": "ISS-144",
+   "title": "The user phase: the author works inside the tools, starting with the admin in Neovim",
+   "status": "IN-PROGRESS",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-050",
+   "kind": "issue",
+   "label": "ISS-050",
+   "title": "NotebookLM sources: folders and book selection",
+   "status": "CLOSED",
+   "month": "202610"
   },
   {
    "id": "ISS-087",
    "kind": "issue",
    "label": "ISS-087",
    "title": "Field Atlas, the print edition with the new graphics (about 300 pages)",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-030",
+   "kind": "issue",
+   "label": "ISS-030",
+   "title": "Zoomable hierarchy transition tables",
+   "status": "CLOSED",
+   "month": "202608"
+  },
+  {
+   "id": "ISS-148",
+   "kind": "issue",
+   "label": "ISS-148",
+   "title": "The worlds: from Glarus out into made-up bodies, described as SpaceEngine describes them",
+   "status": "CLOSED",
+   "month": "202612"
+  },
+  {
+   "id": "ISS-040",
+   "kind": "issue",
+   "label": "ISS-040",
+   "title": "Field Atlas print edition for bookfactory.ch, and plate-led layout",
    "status": "CLOSED",
    "month": "202610"
   },
@@ -6528,12 +8059,532 @@
    "month": "202610"
   },
   {
+   "id": "ISS-082",
+   "kind": "issue",
+   "label": "ISS-082",
+   "title": "The voices: the author's own, and a licence-clean public one",
+   "status": "PARKED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-084",
+   "kind": "issue",
+   "label": "ISS-084",
+   "title": "Sherlock's analogy and the books' writing, after the Body and Session phases",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-120",
+   "kind": "issue",
+   "label": "ISS-120",
+   "title": "The studio, done professionally: the standard track, Live and Serum 2, the console",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-079",
+   "kind": "issue",
+   "label": "ISS-079",
+   "title": "[T]-Theory Mk 1 (V1, 21 Oct) and the VS Code extension as a back door",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-013",
+   "kind": "issue",
+   "label": "ISS-013",
+   "title": "Add U/UAT script",
+   "status": "CLOSED",
+   "month": ""
+  },
+  {
+   "id": "ISS-141",
+   "kind": "issue",
+   "label": "ISS-141",
+   "title": "[T]-Theory as a Lean model: Lean the source, every \"how many\" a theorem",
+   "status": "OPEN",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-101",
+   "kind": "issue",
+   "label": "ISS-101",
+   "title": "Three elevators: scale, dimension, frequency (the limbic and EM-field views)",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-092",
+   "kind": "issue",
+   "label": "ISS-092",
+   "title": "The Wizard's checks: what a book promises, what is next to it, what was never written",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-142",
+   "kind": "issue",
+   "label": "ISS-142",
+   "title": "USM for two usages, and for others to extend [T]-Theory from inside it",
+   "status": "OPEN",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-045",
+   "kind": "issue",
+   "label": "ISS-045",
+   "title": "HAL next steps",
+   "status": "PARKED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-088",
+   "kind": "issue",
+   "label": "ISS-088",
+   "title": "Sherlock's front end checked: text to facts without guessing (FrameNet and QP)",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-089",
+   "kind": "issue",
+   "label": "ISS-089",
+   "title": "The programme's own vocabulary in OpenCyc (TTheoryVocabularyMt)",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-136",
+   "kind": "issue",
+   "label": "ISS-136",
+   "title": "Thinking with USC: recall, browse, see and write one's thoughts (four use cases)",
+   "status": "IN-PROGRESS",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-063",
+   "kind": "issue",
+   "label": "ISS-063",
+   "title": "Structure mapping over affidavits",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-067",
+   "kind": "issue",
+   "label": "ISS-067",
+   "title": "SH2: can a language model do Sherlock's job?",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-073",
+   "kind": "issue",
+   "label": "ISS-073",
+   "title": "SpaceEngine PRO for the cosmic scales; music generated from the score",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-064",
+   "kind": "issue",
+   "label": "ISS-064",
+   "title": "The Law book's affidavit chapter and the Russell reading",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-145",
+   "kind": "issue",
+   "label": "ISS-145",
+   "title": "The Soma Machine as a vessel: start in the ship, see the zoom as in the film",
+   "status": "CLOSED",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-078",
+   "kind": "issue",
+   "label": "ISS-078",
+   "title": "The control room, the cathedral from outside, the mind palace as the universe",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-140",
+   "kind": "issue",
+   "label": "ISS-140",
+   "title": "Releases: an id in every artefact, a manifest, the models as a library, what's new",
+   "status": "OPEN",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-058",
+   "kind": "issue",
+   "label": "ISS-058",
+   "title": "Sherlock programme-wide ledger",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-054",
+   "kind": "issue",
+   "label": "ISS-054",
+   "title": "H-AL's name, its own voice and its markup",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-038",
+   "kind": "issue",
+   "label": "ISS-038",
+   "title": "soma-tour language and MOTHER/H-AL observatory mode",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-126",
+   "kind": "issue",
+   "label": "ISS-126",
+   "title": "USC: the chats as Lean models (Sherlock on the chats)",
+   "status": "IN-PROGRESS",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-124",
+   "kind": "issue",
+   "label": "ISS-124",
+   "title": "The hook: a theme from the author's own voice, developed by the emotional score",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-094",
+   "kind": "issue",
+   "label": "ISS-094",
+   "title": "Every check has a nasty: Moriarty, the Dark Matter Lord, the BOFH",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-131",
+   "kind": "issue",
+   "label": "ISS-131",
+   "title": "Writing up USC: what it did, how it works, how to use it",
+   "status": "IN-PROGRESS",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-080",
+   "kind": "issue",
+   "label": "ISS-080",
+   "title": "Later: the optional and someday steps of closed issues",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-128",
+   "kind": "issue",
+   "label": "ISS-128",
+   "title": "Equations: every Pandoc equation matched to its Lean",
+   "status": "CLOSED",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-036",
+   "kind": "issue",
+   "label": "ISS-036",
+   "title": "Lean toolchain upgrade and remaining proof debts",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-061",
+   "kind": "issue",
+   "label": "ISS-061",
+   "title": "Values quoted across documents",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-037",
+   "kind": "issue",
+   "label": "ISS-037",
+   "title": "MOTHER/H-AL voice",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
    "id": "ISS-149",
    "kind": "issue",
    "label": "ISS-149",
    "title": "The speed UAT of 1 Dec: eighteen pages, what the author found",
    "status": "OPEN",
    "month": "202612"
+  },
+  {
+   "id": "ISS-160",
+   "kind": "issue",
+   "label": "ISS-160",
+   "title": "The USM's architecture as a model: the places of each floor typed, the app an interpreter of it",
+   "status": "OPEN",
+   "month": ""
+  },
+  {
+   "id": "ISS-127",
+   "kind": "issue",
+   "label": "ISS-127",
+   "title": "USM as a model: what the Soma Machine shows, and its options from 4D up",
+   "status": "CLOSED",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-134",
+   "kind": "issue",
+   "label": "ISS-134",
+   "title": "[T]-Theory: Background: what the chats explain around the theory, by concept, for the course",
+   "status": "IN-PROGRESS",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-052",
+   "kind": "issue",
+   "label": "ISS-052",
+   "title": "The Soma Machine is a mind-body explorer, flown like a simulator",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-129",
+   "kind": "issue",
+   "label": "ISS-129",
+   "title": "Neovim as the front end: the Soma Machine as an Emacs, chats at chat time",
+   "status": "CLOSED",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-007",
+   "kind": "issue",
+   "label": "ISS-007",
+   "title": "Lake Parallel builds",
+   "status": "CLOSED",
+   "month": ""
+  },
+  {
+   "id": "ISS-035",
+   "kind": "issue",
+   "label": "ISS-035",
+   "title": "Path-sensitive transition dynamics",
+   "status": "CLOSED",
+   "month": "202609"
+  },
+  {
+   "id": "ISS-028",
+   "kind": "issue",
+   "label": "ISS-028",
+   "title": "Large issue-body convention",
+   "status": "CLOSED",
+   "month": "202608"
+  },
+  {
+   "id": "ISS-074",
+   "kind": "issue",
+   "label": "ISS-074",
+   "title": "Autopilot, co-pilot, manual: learning to set and name feelings without a lesson",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-133",
+   "kind": "issue",
+   "label": "ISS-133",
+   "title": "The Evolution: the chats condensed, what actually happened (public)",
+   "status": "IN-PROGRESS",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-146",
+   "kind": "issue",
+   "label": "ISS-146",
+   "title": "The body map and the SOMABUOY: a body scan, the journey inside, the source that stays",
+   "status": "OPEN",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-023",
+   "kind": "issue",
+   "label": "ISS-023",
+   "title": "C2 Vol II exceeds Lulu 800-page cap",
+   "status": "CLOSED",
+   "month": ""
+  },
+  {
+   "id": "ISS-122",
+   "kind": "issue",
+   "label": "ISS-122",
+   "title": "The rooms: the Music Room and the Cinema (beside the Engine Room and the Gallery)",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-085",
+   "kind": "issue",
+   "label": "ISS-085",
+   "title": "Lean v4.34 move, after OSforGFF",
+   "status": "PARKED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-025",
+   "kind": "issue",
+   "label": "ISS-025",
+   "title": "USM human route — appraisal and context layer (CODA)",
+   "status": "CLOSED",
+   "month": ""
+  },
+  {
+   "id": "ISS-139",
+   "kind": "issue",
+   "label": "ISS-139",
+   "title": "The web closes: every document and every make target under USC",
+   "status": "IN-PROGRESS",
+   "month": "202611"
+  },
+  {
+   "id": "ISS-042",
+   "kind": "issue",
+   "label": "ISS-042",
+   "title": "Collected Works side files (Me/chats/notebooks/The_Soma-Field_Collected_Works)",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-055",
+   "kind": "issue",
+   "label": "ISS-055",
+   "title": "Sherlock: three ways of reasoning over OpenCyc (consistency, proof, analogy)",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-047",
+   "kind": "issue",
+   "label": "ISS-047",
+   "title": "RC3 UAT: author session of 7 Oct 2026 and follow-up",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-097",
+   "kind": "issue",
+   "label": "ISS-097",
+   "title": "A Gallery of Thoughts: the art book and the Gallery view",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-116",
+   "kind": "issue",
+   "label": "ISS-116",
+   "title": "What is private stays private: Phase Dot, H-AL's answers, the film notes",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-106",
+   "kind": "issue",
+   "label": "ISS-106",
+   "title": "Where could [T]-Theory have an impact? Einstein, wormholes, and a casino survey",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-115",
+   "kind": "issue",
+   "label": "ISS-115",
+   "title": "Externalising emotions: what Sherlock needs before a piece can carry them",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-041",
+   "kind": "issue",
+   "label": "ISS-041",
+   "title": "[T]-Theory course book (textbook edition becomes the course)",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-075",
+   "kind": "issue",
+   "label": "ISS-075",
+   "title": "RICE: a ricing switch for the author's options, and the glass cockpit as design vocabulary",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-049",
+   "kind": "issue",
+   "label": "ISS-049",
+   "title": "Chats out of Me: private marking, lift, knowledge base",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-024",
+   "kind": "issue",
+   "label": "ISS-024",
+   "title": "Effect specification and causal-response interpreter",
+   "status": "CLOSED",
+   "month": ""
+  },
+  {
+   "id": "ISS-151",
+   "kind": "issue",
+   "label": "ISS-151",
+   "title": "The crossroads: an RPG start, minds inside universes inside minds, and the books' thinkers seen",
+   "status": "CLOSED",
+   "month": ""
+  },
+  {
+   "id": "ISS-001",
+   "kind": "issue",
+   "label": "ISS-001",
+   "title": "Phase 1 wrap — Zenodo uploads + NLM UAT",
+   "status": "OPEN",
+   "month": ""
+  },
+  {
+   "id": "ISS-057",
+   "kind": "issue",
+   "label": "ISS-057",
+   "title": "Sherlock chain finder",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-093",
+   "kind": "issue",
+   "label": "ISS-093",
+   "title": "What Sherlock found in its own programme, written up",
+   "status": "CLOSED",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-118",
+   "kind": "issue",
+   "label": "ISS-118",
+   "title": "The audio work: NKS as the plugins' manual, then the sound from the score",
+   "status": "OPEN",
+   "month": "202610"
+  },
+  {
+   "id": "ISS-132",
+   "kind": "issue",
+   "label": "ISS-132",
+   "title": "EPIC: the big bang: three products, one package (USF, USM, USC)",
+   "status": "IN-PROGRESS",
+   "month": "202611"
   },
   {
    "id": "model:P10",
@@ -7121,6 +9172,116 @@
    "kind": "queued"
   },
   {
+   "from": "t:20260605_204722:soma-waterfall",
+   "to": "art:books",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20260605_204722:seven-disciplines",
+   "to": "art:books",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20260605_204722:hott-notation",
+   "to": "art:books",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20260605_204722:esa-v-model",
+   "to": "art:books",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20260605_204722:helicopter-orchestra",
+   "to": "ISS-135",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20260605_204722:cemi",
+   "to": "doc:universal-somatic-field",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20260605_204722:four-knobs",
+   "to": "art:registry",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20260605_204722:mtheory-match",
+   "to": "doc:universal-somatic-field",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20260605_204722:universe-trauma",
+   "to": "ISS-135",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20260605_204722:mci-as-tool",
+   "to": "doc:mathematical-co-identification",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20260605_204722:u-and-t",
+   "to": "art:docs",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20260605_204722:naming",
+   "to": "art:docs",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20260605_204722:elevator-pitch",
+   "to": "art:books",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20260605_204722:public-notebook",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20260605_204722:estuary",
+   "to": "art:lean",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20260605_204722:mind-as-impulse-response",
+   "to": "doc:universal-somatic-field",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20260605_204722:string-diagrams",
+   "to": "doc:soma-field-book",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20260605_204722:two-agents",
+   "to": "art:sherlock",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20260605_204722:tunnelling-aso",
+   "to": "doc:quantum-soma-penrose",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20260605_204722:will-to-survive",
+   "to": "ISS-135",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20260605_204722:try-this-exhibition",
+   "to": "ISS-135",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20260605_204722:genre-morph",
+   "to": "ISS-135",
+   "kind": "queued"
+  },
+  {
    "from": "t:20260612_184004:lean-builds",
    "to": "ISS-007",
    "kind": "implemented"
@@ -7282,8 +9443,8 @@
   },
   {
    "from": "t:20260726_201838:kanban-files",
-   "to": "ISS-144",
-   "kind": "queued"
+   "to": "art:nvim",
+   "kind": "implemented"
   },
   {
    "from": "t:20260726_201838:desktop-stack",
@@ -7437,7 +9598,7 @@
   },
   {
    "from": "t:20260817_173527:time-in-app",
-   "to": "ISS-121",
+   "to": "ISS-141",
    "kind": "queued"
   },
   {
@@ -7472,7 +9633,7 @@
   },
   {
    "from": "t:20260818_175047:einstein-wireframes",
-   "to": "ISS-127",
+   "to": "ISS-160",
    "kind": "queued"
   },
   {
@@ -7532,8 +9693,8 @@
   },
   {
    "from": "t:20260830_150157:emf-projection",
-   "to": "ISS-127",
-   "kind": "queued"
+   "to": "art:usm",
+   "kind": "implemented"
   },
   {
    "from": "t:20260830_150157:wand-cube",
@@ -7547,8 +9708,8 @@
   },
   {
    "from": "t:20260908_174528:compare-mode",
-   "to": "ISS-135",
-   "kind": "queued"
+   "to": "art:usm",
+   "kind": "implemented"
   },
   {
    "from": "t:20260909_155357:nonverbal-thought",
@@ -7642,7 +9803,7 @@
   },
   {
    "from": "t:20261006_190130:app-explorer",
-   "to": "ISS-127",
+   "to": "ISS-160",
    "kind": "queued"
   },
   {
@@ -7672,8 +9833,8 @@
   },
   {
    "from": "t:20261007_222230:sideways-time",
-   "to": "ISS-121",
-   "kind": "queued"
+   "to": "art:usm",
+   "kind": "implemented"
   },
   {
    "from": "t:20261008_190711:music-studio",
@@ -7682,7 +9843,7 @@
   },
   {
    "from": "t:20261008_190711:app-design",
-   "to": "ISS-127",
+   "to": "ISS-160",
    "kind": "queued"
   },
   {
@@ -7734,11 +9895,6 @@
    "from": "t:20261011_182425:nlm-as-sherlock",
    "to": "ISS-067",
    "kind": "implemented"
-  },
-  {
-   "from": "t:20261013_221741:holo-screen",
-   "to": "ISS-122",
-   "kind": "queued"
   },
   {
    "from": "t:20261016_220251:day-to-orchestra",
@@ -7823,7 +9979,7 @@
   {
    "from": "t:20261025_160728:app-features",
    "to": "ISS-121",
-   "kind": "queued"
+   "kind": "implemented"
   },
   {
    "from": "t:20261026_191719:dark-matter-time",
@@ -7852,8 +10008,8 @@
   },
   {
    "from": "t:20261027_221653:wireframe-terrain",
-   "to": "ISS-127",
-   "kind": "queued"
+   "to": "art:usm",
+   "kind": "implemented"
   },
   {
    "from": "t:20261031_232755:ttheory-in-the-sky",
@@ -8037,8 +10193,8 @@
   },
   {
    "from": "t:20261120_140700:usc-in-sm",
-   "to": "ISS-127",
-   "kind": "queued"
+   "to": "art:usm",
+   "kind": "implemented"
   },
   {
    "from": "t:20261120_140700:v-model",
@@ -8062,8 +10218,8 @@
   },
   {
    "from": "t:20261120_140700:drift-branches",
-   "to": "ISS-127",
-   "kind": "queued"
+   "to": "art:nvim",
+   "kind": "implemented"
   },
   {
    "from": "t:20261120_172621:move-app-device",
@@ -8072,8 +10228,8 @@
   },
   {
    "from": "t:20261120_172621:sherlock-glasses",
-   "to": "ISS-127",
-   "kind": "queued"
+   "to": "art:usm",
+   "kind": "implemented"
   },
   {
    "from": "t:20261121_171224:series-architecture",
@@ -8087,33 +10243,33 @@
   },
   {
    "from": "t:20261121_220226:body-voyage",
-   "to": "ISS-127",
+   "to": "ISS-160",
    "kind": "queued"
   },
   {
    "from": "t:20261121_220226:shrink-by-zoom",
-   "to": "ISS-127",
+   "to": "ISS-160",
    "kind": "queued"
   },
   {
    "from": "t:20261121_220226:rhythm-per-scale",
-   "to": "ISS-127",
-   "kind": "queued"
+   "to": "art:usm",
+   "kind": "implemented"
   },
   {
    "from": "t:20261121_220226:flying-abstract",
-   "to": "ISS-127",
-   "kind": "queued"
+   "to": "art:usm",
+   "kind": "implemented"
   },
   {
    "from": "t:20261121_220226:hud",
-   "to": "ISS-127",
-   "kind": "queued"
+   "to": "art:usm",
+   "kind": "implemented"
   },
   {
    "from": "t:20261121_220226:heartbeat-poke",
-   "to": "ISS-127",
-   "kind": "queued"
+   "to": "art:usm",
+   "kind": "implemented"
   },
   {
    "from": "t:20261122_134703:toe-or-toa",
@@ -8212,12 +10368,12 @@
   },
   {
    "from": "t:20261126_140957:visual-audit",
-   "to": "ISS-127",
+   "to": "ISS-160",
    "kind": "queued"
   },
   {
    "from": "t:20261126_140957:dimensions",
-   "to": "ISS-127",
+   "to": "ISS-160",
    "kind": "queued"
   },
   {
@@ -8287,13 +10443,13 @@
   },
   {
    "from": "t:20261126_140957:architecture-md",
-   "to": "ISS-126",
-   "kind": "queued"
+   "to": "art:docs",
+   "kind": "implemented"
   },
   {
    "from": "t:20261126_140957:nlm-format",
-   "to": "ISS-126",
-   "kind": "queued"
+   "to": "art:sherlock",
+   "kind": "implemented"
   },
   {
    "from": "t:20261127_013250:chat-reload",
@@ -8482,7 +10638,7 @@
   },
   {
    "from": "t:20261127_033130:usm-body-graphics",
-   "to": "ISS-127",
+   "to": "ISS-160",
    "kind": "queued"
   },
   {
@@ -8532,7 +10688,7 @@
   },
   {
    "from": "t:20261127_033130:usm-under-usc",
-   "to": "ISS-127",
+   "to": "ISS-160",
    "kind": "queued"
   },
   {
@@ -8647,7 +10803,7 @@
   },
   {
    "from": "t:20261127_033130:hal-scope-check",
-   "to": "ISS-145",
+   "to": "ISS-081",
    "kind": "queued"
   },
   {
@@ -8686,17 +10842,482 @@
    "kind": "implemented"
   },
   {
-   "from": "t:20261130_182800:rice-in-browser",
+   "from": "t:20261127_033130:one-chat-properly",
+   "to": "art:docs",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:ai-start-knows",
+   "to": "art:sherlock",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:uat-cytoscape",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:thoughts-in-brain",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:usm-tasks-tonight",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:theory-brain",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:tablet-keys",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:efb-panel",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:pathway-thermals",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:worlds-from-glarus",
+   "to": "art:registry",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:telescope",
+   "to": "ISS-148",
+   "kind": "parked"
+  },
+  {
+   "from": "t:20261127_033130:changing-room",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:tasks-sprint",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:scale-time",
+   "to": "art:lean",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:care-labels",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:sign-by-floor",
+   "to": "art:lean",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:auto-fishing",
+   "to": "art:sherlock",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:before-after",
+   "to": "art:lib",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:tensor-choice",
+   "to": "art:lean",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:dt-browser",
+   "to": "art:lean",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:books-as-dts",
+   "to": "ISS-141",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20261127_033130:mtheory-web",
+   "to": "art:lean",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:regroup",
+   "to": "art:sherlock",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:fix-3form",
+   "to": "art:lean",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:full-build",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:carry-on-usm",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:deep-sky",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:sky-generated",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:overnight-issues",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:waterfall-dev-uat",
+   "to": "art:docs",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:kanban-board",
+   "to": "art:sherlock",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:thoughts-board",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:thought-palace",
    "to": "ISS-144",
    "kind": "queued"
+  },
+  {
+   "from": "t:20261127_033130:media-pack-tour",
+   "to": "art:registry",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:hour-of-dev",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:question-way-back",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:speed-uat",
+   "to": "ISS-149",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20261127_033130:carry-on-meeting",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:glarus-relief",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:vessel-findable",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:start-tiled",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:the-bar",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:keep-laser-lines",
+   "to": "ISS-150",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:voyage-flow",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:voyage-stills",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:voyage-through",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:pager",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:keep-overview",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:pc-memory",
+   "to": "ISS-150",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20261127_033130:bash-in-app",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:mother-under-bar",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:star-gate",
+   "to": "ISS-150",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20261127_033130:silver-forms",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:crossroads",
+   "to": "ISS-160",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20261127_033130:books-vs-visuals",
+   "to": "ISS-160",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20261127_033130:elevator-group-swarm",
+   "to": "ISS-150",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20261127_033130:wormhole-stuck",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:two-d-switch",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:worlds-menu",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:guide-panel",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:usc-desk",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:overnight-mechanical",
+   "to": "ISS-150",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:library",
+   "to": "ISS-152",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:engine-room-lost",
+   "to": "art:commit",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:sherlock-sweep",
+   "to": "art:sherlock",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:rooms-menu",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:start-at-11d",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:the-look",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:views-sweep",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:any-map",
+   "to": "art:sherlock",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:tools-end-in-lean",
+   "to": "art:sherlock",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:proved-site-map",
+   "to": "art:sherlock",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:fractal-caves-music",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:river-film-facts",
+   "to": "art:lean",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:know-how-written",
+   "to": "art:docs",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:uat-3dec",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:cockpit-3d",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:tours",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:bio-generators",
+   "to": "art:sherlock",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:ask-sherlock",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:stereo-3d",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:usm-paper",
+   "to": "ISS-160",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20261127_033130:work-overnight",
+   "to": "art:docs",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:human-universe",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:warm-neon",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:black-screen",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:save-state",
+   "to": "art:docs",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:usm-architecture",
+   "to": "ISS-160",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20261127_033130:fx-renderer",
+   "to": "ISS-160",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20261127_033130:desk-7dec",
+   "to": "ISS-160",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:keep-going",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:page-import",
+   "to": "art:me",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:usm-externalisation",
+   "to": "art:docs",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261127_033130:overnight-7dec",
+   "to": "ISS-160",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20261130_182800:rice-in-browser",
+   "to": "art:usm",
+   "kind": "implemented"
   },
   {
    "from": "t:20261130_182800:stack",
-   "to": "ISS-144",
-   "kind": "queued"
-  },
-  {
-   "from": "t:20261130_182800:vscode-layout",
    "to": "ISS-144",
    "kind": "queued"
   },
@@ -8706,18 +11327,108 @@
    "kind": "queued"
   },
   {
-   "from": "t:20261130_182800:prj-workspace",
-   "to": "ISS-144",
+   "from": "t:20261206_230533:music-as-interface",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261206_230533:five-modes",
+   "to": "ISS-160",
    "kind": "queued"
   },
   {
-   "from": "ISS-037",
+   "from": "t:20261206_230533:cyc-non-language-base",
+   "to": "art:docs",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261206_230533:modes-4-5-output",
+   "to": "ISS-160",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20261206_230533:milkdrop-over-view",
+   "to": "ISS-160",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20261206_230533:same-source-windows",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261206_230533:fun-gold-river",
+   "to": "ISS-160",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20261206_230533:fractal-feedback",
+   "to": "ISS-160",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20261206_230533:fx-spec",
+   "to": "ISS-160",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20261206_230533:emotions-to-fx",
+   "to": "ISS-160",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20261206_230533:calm-down-transition",
+   "to": "ISS-160",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20261207_003800:five-modes-frame",
+   "to": "ISS-160",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20261207_003800:externalising",
+   "to": "ISS-053",
+   "kind": "implemented"
+  },
+  {
+   "from": "t:20261207_003800:scientific-name",
+   "to": "ISS-160",
+   "kind": "queued"
+  },
+  {
+   "from": "t:20261207_003800:flight-sim-playback",
+   "to": "art:usm",
+   "kind": "implemented"
+  },
+  {
+   "from": "ISS-057",
+   "to": "ISS-055",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-083",
+   "to": "ISS-087",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-134",
+   "to": "ISS-132",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-064",
+   "to": "ISS-055",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-054",
    "to": "ISS-082",
    "kind": "lineage"
   },
   {
-   "from": "ISS-062",
-   "to": "ISS-055",
+   "from": "ISS-047",
+   "to": "ISS-079",
    "kind": "lineage"
   },
   {
@@ -8726,27 +11437,57 @@
    "kind": "lineage"
   },
   {
-   "from": "ISS-140",
+   "from": "ISS-146",
    "to": "ISS-132",
    "kind": "lineage"
   },
   {
-   "from": "ISS-049",
+   "from": "ISS-040",
    "to": "ISS-083",
    "kind": "lineage"
   },
   {
-   "from": "ISS-073",
-   "to": "ISS-083",
+   "from": "ISS-080",
+   "to": "ISS-063",
    "kind": "lineage"
   },
   {
-   "from": "ISS-133",
-   "to": "ISS-132",
+   "from": "ISS-037",
+   "to": "ISS-082",
    "kind": "lineage"
   },
   {
-   "from": "ISS-034",
+   "from": "ISS-079",
+   "to": "ISS-090",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-055",
+   "to": "ISS-084",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-050",
+   "to": "ISS-001",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-040",
+   "to": "ISS-001",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-080",
+   "to": "ISS-052",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-036",
+   "to": "ISS-085",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-042",
    "to": "ISS-083",
    "kind": "lineage"
   },
@@ -8756,78 +11497,98 @@
    "kind": "lineage"
   },
   {
-   "from": "ISS-067",
-   "to": "ISS-055",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-047",
-   "to": "ISS-083",
-   "kind": "lineage"
-  },
-  {
    "from": "ISS-046",
    "to": "ISS-063",
    "kind": "lineage"
   },
   {
-   "from": "ISS-049",
-   "to": "ISS-001",
+   "from": "ISS-027",
+   "to": "ISS-052",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-138",
+   "to": "ISS-132",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-140",
+   "to": "ISS-132",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-050",
+   "to": "ISS-083",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-073",
+   "to": "ISS-083",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-055",
+   "to": "ISS-083",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-126",
+   "to": "ISS-081",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-054",
+   "to": "ISS-081",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-061",
+   "to": "ISS-055",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-041",
+   "to": "ISS-081",
    "kind": "lineage"
   },
   {
    "from": "ISS-044",
-   "to": "ISS-034",
+   "to": "ISS-045",
    "kind": "lineage"
   },
   {
-   "from": "ISS-139",
-   "to": "ISS-132",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-127",
+   "from": "ISS-050",
    "to": "ISS-081",
    "kind": "lineage"
   },
   {
-   "from": "ISS-144",
+   "from": "ISS-151",
+   "to": "ISS-160",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-080",
+   "to": "ISS-083",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-145",
    "to": "ISS-132",
    "kind": "lineage"
   },
   {
-   "from": "ISS-115",
-   "to": "ISS-055",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-137",
+   "from": "ISS-141",
    "to": "ISS-132",
    "kind": "lineage"
   },
   {
-   "from": "ISS-047",
+   "from": "ISS-145",
+   "to": "ISS-160",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-145",
    "to": "ISS-081",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-074",
-   "to": "ISS-001",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-149",
-   "to": "ISS-132",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-056",
-   "to": "ISS-055",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-052",
-   "to": "ISS-091",
    "kind": "lineage"
   },
   {
@@ -8836,7 +11597,7 @@
    "kind": "lineage"
   },
   {
-   "from": "ISS-046",
+   "from": "ISS-069",
    "to": "ISS-083",
    "kind": "lineage"
   },
@@ -8846,72 +11607,22 @@
    "kind": "lineage"
   },
   {
-   "from": "ISS-121",
-   "to": "ISS-141",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-054",
-   "to": "ISS-081",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-142",
-   "to": "ISS-132",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-138",
-   "to": "ISS-132",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-044",
-   "to": "ISS-045",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-040",
+   "from": "ISS-034",
    "to": "ISS-083",
    "kind": "lineage"
   },
   {
-   "from": "ISS-147",
-   "to": "ISS-132",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-083",
-   "to": "ISS-087",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-040",
+   "from": "ISS-074",
    "to": "ISS-001",
    "kind": "lineage"
   },
   {
-   "from": "ISS-036",
-   "to": "ISS-085",
+   "from": "ISS-049",
+   "to": "ISS-001",
    "kind": "lineage"
   },
   {
-   "from": "ISS-047",
-   "to": "ISS-079",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-055",
-   "to": "ISS-084",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-116",
-   "to": "ISS-114",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-060",
+   "from": "ISS-059",
    "to": "ISS-055",
    "kind": "lineage"
   },
@@ -8921,53 +11632,63 @@
    "kind": "lineage"
   },
   {
+   "from": "ISS-047",
+   "to": "ISS-083",
+   "kind": "lineage"
+  },
+  {
    "from": "ISS-014",
    "to": "ISS-035",
    "kind": "lineage"
   },
   {
    "from": "ISS-080",
-   "to": "ISS-052",
+   "to": "ISS-001",
    "kind": "lineage"
   },
   {
-   "from": "ISS-057",
-   "to": "ISS-055",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-054",
-   "to": "ISS-082",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-038",
+   "from": "ISS-046",
    "to": "ISS-083",
    "kind": "lineage"
   },
   {
-   "from": "ISS-061",
+   "from": "ISS-115",
    "to": "ISS-055",
    "kind": "lineage"
   },
   {
-   "from": "ISS-126",
+   "from": "ISS-042",
    "to": "ISS-081",
    "kind": "lineage"
   },
   {
-   "from": "ISS-027",
-   "to": "ISS-052",
+   "from": "ISS-127",
+   "to": "ISS-160",
    "kind": "lineage"
   },
   {
-   "from": "ISS-041",
+   "from": "ISS-044",
+   "to": "ISS-034",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-116",
+   "to": "ISS-114",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-049",
+   "to": "ISS-083",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-127",
    "to": "ISS-081",
    "kind": "lineage"
   },
   {
-   "from": "ISS-080",
-   "to": "ISS-063",
+   "from": "ISS-047",
+   "to": "ISS-081",
    "kind": "lineage"
   },
   {
@@ -8981,28 +11702,43 @@
    "kind": "lineage"
   },
   {
-   "from": "ISS-141",
+   "from": "ISS-074",
+   "to": "ISS-081",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-149",
    "to": "ISS-132",
    "kind": "lineage"
   },
   {
-   "from": "ISS-122",
+   "from": "ISS-144",
+   "to": "ISS-132",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-038",
    "to": "ISS-083",
    "kind": "lineage"
   },
   {
-   "from": "ISS-059",
+   "from": "ISS-093",
    "to": "ISS-055",
    "kind": "lineage"
   },
   {
-   "from": "ISS-136",
+   "from": "ISS-055",
+   "to": "ISS-063",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-142",
    "to": "ISS-132",
    "kind": "lineage"
   },
   {
-   "from": "ISS-069",
-   "to": "ISS-083",
+   "from": "ISS-121",
+   "to": "ISS-141",
    "kind": "lineage"
   },
   {
@@ -9011,12 +11747,22 @@
    "kind": "lineage"
   },
   {
-   "from": "ISS-146",
-   "to": "ISS-132",
+   "from": "ISS-067",
+   "to": "ISS-055",
    "kind": "lineage"
   },
   {
-   "from": "ISS-145",
+   "from": "ISS-122",
+   "to": "ISS-083",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-056",
+   "to": "ISS-055",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-139",
    "to": "ISS-132",
    "kind": "lineage"
   },
@@ -9026,13 +11772,18 @@
    "kind": "lineage"
   },
   {
-   "from": "ISS-055",
-   "to": "ISS-063",
+   "from": "ISS-147",
+   "to": "ISS-132",
    "kind": "lineage"
   },
   {
-   "from": "ISS-021",
-   "to": "ISS-034",
+   "from": "ISS-052",
+   "to": "ISS-091",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-137",
+   "to": "ISS-132",
    "kind": "lineage"
   },
   {
@@ -9041,68 +11792,28 @@
    "kind": "lineage"
   },
   {
-   "from": "ISS-050",
-   "to": "ISS-083",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-080",
-   "to": "ISS-083",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-042",
-   "to": "ISS-083",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-064",
+   "from": "ISS-062",
    "to": "ISS-055",
    "kind": "lineage"
   },
   {
-   "from": "ISS-134",
+   "from": "ISS-060",
+   "to": "ISS-055",
+   "kind": "lineage"
+  },
+  {
+   "from": "ISS-136",
    "to": "ISS-132",
    "kind": "lineage"
   },
   {
-   "from": "ISS-093",
-   "to": "ISS-055",
+   "from": "ISS-021",
+   "to": "ISS-034",
    "kind": "lineage"
   },
   {
-   "from": "ISS-050",
-   "to": "ISS-001",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-080",
-   "to": "ISS-001",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-079",
-   "to": "ISS-090",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-050",
-   "to": "ISS-081",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-042",
-   "to": "ISS-081",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-055",
-   "to": "ISS-083",
-   "kind": "lineage"
-  },
-  {
-   "from": "ISS-074",
-   "to": "ISS-081",
+   "from": "ISS-133",
+   "to": "ISS-132",
    "kind": "lineage"
   },
   {
@@ -9455,7 +12166,7 @@
     ]
    }
   },
-  "concepts": {
+  "topics": {
    "TTheory": "default",
    "TTheoryCore": "default",
    "Philosophy": "default",

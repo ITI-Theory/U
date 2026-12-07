@@ -49,7 +49,8 @@ structure Thread where
   status : Status
   prompts : List Nat
   disposition : Disposition
-  concepts : List String
+  /-- The subjects it touches: topic tags from Me/chats/affidavits/topics.yaml (not concepts: those are Cyc's). -/
+  topics : List String
   deriving Repr
 
 structure Chat where
@@ -58,7 +59,7 @@ structure Chat where
   source : String
   account : String
   summary : String
-  concepts : List String
+  topics : List String
   prompts : List Prompt
   offers : List Offer
   threads : List Thread
@@ -76,7 +77,7 @@ namespace Chat
 def triaged (c : Chat) : Bool := c.read && c.threads.all Thread.triaged
 def openThreads (c : Chat) : List Thread := c.threads.filter Thread.isOpen
 def mentions (c : Chat) (k : String) : Bool :=
-  c.concepts.contains k || c.threads.any (·.concepts.contains k)
+  c.topics.contains k || c.threads.any (·.topics.contains k)
 end Chat
 
 end Chat

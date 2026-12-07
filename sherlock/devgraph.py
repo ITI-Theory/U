@@ -94,7 +94,7 @@ def build(only: str = "") -> dict:
             fate = t["disposition"] if t["disposition"] in FATE else "queued"
             nid = f"t:{t['chat']}:{t['thread']}"
             node(nid, kind="idea", label=t["thread"], title=t["topic"], product=t["product"], fate=fate, month=month,
-                 chat=t["chat"], reason=t["ref"] if fate == "discarded" else "", concepts=t.get("concepts") or [])
+                 chat=t["chat"], reason=t["ref"] if fate == "discarded" else "", topics=t.get("topics") or [])
             ref = str(t.get("ref") or "")
             if fate in ("queued", "parked"):
                 for iid in re.findall(r"ISS-\d+", ref):
@@ -158,7 +158,7 @@ def build(only: str = "") -> dict:
                 node(rid, kind="claim", label=fix["id"], title=fix["text"], fate="repaired")
                 edges.append({"from": nid, "to": rid, "kind": "repaired"})
     counts = Counter(n.get("fate") or n["kind"] for n in nodes.values())
-    # the brain view's memory palace (graph.html?view=brain): the regions and where each concept goes; interpretive
+    # the brain view's memory palace (graph.html?view=brain): the regions and where each topic goes; interpretive
     regions = yaml.safe_load((U / "registry" / "thought-regions.yaml").read_text(encoding="utf-8"))
     return {"generated_by": "python sherlock/usc.py devgraph", "only": only or "all", "counts": dict(counts),
             "nodes": list(nodes.values()), "edges": edges, "regions": regions}

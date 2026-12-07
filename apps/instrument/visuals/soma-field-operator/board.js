@@ -2,10 +2,10 @@
 // boring ... we have thoughts, and we can slice and spice and see what was originally said"):
 //   ISSUES    the kanban of the issues (GET /board: sherlock/kanban.py over ISSUES.md and docs/agent/board.md); a
 //             card dragged to another column is moved (POST /board/move), a click opens the issue in usc-vim
-//   THOUGHTS  every chat thread (GET /board/thoughts), with its fate, concepts, product and issue; a click shows what was
+//   THOUGHTS  every chat thread (GET /board/thoughts), with its fate, topics, product and issue; a click shows what was
 //             originally said (GET /board/said: the author's prompts, from the chat), its links narrow the slice
-// A slice is a filter of tokens and a grouping, drawn as COLUMNS or as a GRAPH (the thoughts linked to their concepts,
-// issues and chats). Tokens (AND; a leading - negates): fate:queued product:USM concept:Televator issue:ISS-127
+// A slice is a filter of tokens and a grouping, drawn as COLUMNS or as a GRAPH (the thoughts linked to their topics,
+// issues and chats). Tokens (AND; a leading - negates): fate:queued product:USM topic:Televator issue:ISS-127
 // chat:20261120 month:2026-11 column:doing need:dev status:OPEN, or a word. The slice is in the address
 // (?side=&q=&by=&view=), so a view can be kept and sent. URL: ?bridge=http://127.0.0.1:8765
 import cytoscape from 'cytoscape';
@@ -18,7 +18,7 @@ const status = s => { $('bd-status').textContent = s; };
 const KIND = { DEV: 'dev', UAT: 'uat', RELEASE: 'rel' };
 const FATES = ['untriaged', 'queued', 'parked', 'implemented', 'discarded'];
 const FATE_TITLE = { untriaged: 'OPEN', queued: 'QUEUED', parked: 'PARKED', implemented: 'DONE', discarded: 'DROPPED' };
-const GROUPS = { issues: ['column', 'product', 'status', 'need'], thoughts: ['fate', 'product', 'concept', 'issue', 'month', 'chat'] };
+const GROUPS = { issues: ['column', 'product', 'status', 'need'], thoughts: ['fate', 'product', 'topic', 'issue', 'month', 'chat'] };
 const CAP = 60;
 
 const state = { side: params.get('side') || 'thoughts', q: params.get('q') || '', by: params.get('by') || '', view: params.get('view') || 'columns' };
@@ -34,11 +34,12 @@ async function getJSON(path, body) {
 }
 
 // ---- the slice: tokens and groups, the same for both sides
-function tokens(q) { return (q.match(/-?\w+:"[^"]*"|-?"[^"]*"|\S+/g) ?? []).map(t => t.replace(/"/g, '')); }
+// `concept:` was the old name of `topic:` (7 Dec, ISS-161): a slice saved before still works
+function tokens(q) { return (q.match(/-?\w+:"[^"]*"|-?"[^"]*"|\S+/g) ?? []).map(t => t.replace(/"/g, '').replace(/^(-?)concept:/, '$1topic:')); }
 const fields = {
   issues: c => ({ column: [c.column], product: c.products, status: [c.status], need: Object.entries(c.author).filter(([, n]) => n).map(([k]) => k.toLowerCase()),
     issue: [c.iid], text: `${c.iid} ${c.title} ${c.note}` }),
-  thoughts: t => ({ fate: [t.fate], product: [t.product], concept: t.concepts, issue: [t.issue].filter(Boolean), month: [t.date.slice(0, 7)],
+  thoughts: t => ({ fate: [t.fate], product: [t.product], topic: t.topics, issue: [t.issue].filter(Boolean), month: [t.date.slice(0, 7)],
     chat: [t.stamp, t.chat], text: `${t.id} ${t.topic} ${t.ref}` }),
 };
 function holds(tok, f) {
@@ -86,14 +87,14 @@ function issueCard(c) {
 function thoughtCard(t) {
   const chips = [`<span class="badge fate-${t.fate}">${FATE_TITLE[t.fate] ?? t.fate}</span>`];
   if (t.issue) chips.push(`<span class="badge">${t.issue}</span>`);
-  for (const c of t.concepts.slice(0, 3)) chips.push(`<span class="badge">${esc(c)}</span>`);
+  for (const c of t.topics.slice(0, 3)) chips.push(`<span class="badge">${esc(c)}</span>`);
   return `<div class="card thought ${esc(t.product)}${t.key === picked ? ' focus' : ''}" data-key="${esc(t.key)}" tabindex="0">
     <span class="id">${esc(t.date)}</span> <span class="t">${esc(t.topic)}</span><div class="badges">${chips.join('')}</div></div>`;
 }
 const chip = (tok, label) => `<button type="button" class="chip" data-tok="${esc(tok)}">${esc(label ?? tok)}</button>`;
 
 async function thoughtDetail(t) {
-  const links = [chip(`fate:${t.fate}`, FATE_TITLE[t.fate]), chip(`product:${t.product}`, t.product), ...t.concepts.map(c => chip(`concept:${c}`, c)),
+  const links = [chip(`fate:${t.fate}`, FATE_TITLE[t.fate]), chip(`product:${t.product}`, t.product), ...t.topics.map(c => chip(`topic:${c}`, c)),
     t.issue ? chip(`issue:${t.issue}`, `${t.issue} ${t.issueTitle}`) : '', chip(`chat:${t.stamp}`, `the chat ${t.date}`), chip(`month:${t.date.slice(0, 7)}`, t.date.slice(0, 7))].join(' ');
   $('bd-detail').innerHTML = `<h3>${esc(t.id)} · ${esc(FATE_TITLE[t.fate] ?? t.fate)}</h3><div>${esc(t.topic)}</div>
     ${t.ref ? `<p class="note">${esc(t.ref)}</p>` : ''}<p class="links">${links}</p>
@@ -125,7 +126,7 @@ function detail() {
   }
   $('bd-detail').innerHTML = state.side === 'issues'
     ? '<p>Click a card: its open boxes and its chats here, and the issue opens in usc-vim. Drag a card to move it.</p>'
-    : '<p>Click a thought: what was originally said, and its links (a concept, the issue, the chat) to narrow the slice.</p>';
+    : '<p>Click a thought: what was originally said, and its links (a topic, the issue, the chat) to narrow the slice.</p>';
 }
 
 function drawColumns(cols, side) {
@@ -149,7 +150,7 @@ function drawGraph(shown, side) {
     if (side === 'thoughts') {
       node(x.key, x.id, `t-${x.fate}`);
       if (x.issue) { node(x.issue, x.issue, 'issue'); edge(x.key, x.issue); }
-      for (const c of x.concepts) { node(`c:${c}`, c, 'concept'); edge(x.key, `c:${c}`); }
+      for (const c of x.topics) { node(`c:${c}`, c, 'topic'); edge(x.key, `c:${c}`); }
       node(`chat:${x.stamp}`, x.date, 'chat'); edge(x.key, `chat:${x.stamp}`);
     } else {
       node(x.iid, x.iid, `i-${x.column}`);
@@ -160,7 +161,7 @@ function drawGraph(shown, side) {
   cy = cytoscape({ container: $('bd-graph'), elements: els, layout: { name: 'cose', animate: false, nodeRepulsion: 6000, idealEdgeLength: 60 },
     style: [
       { selector: 'node', style: { label: 'data(label)', color: '#c9d4f2', 'font-size': 8, 'font-family': 'Space Mono, monospace', width: 10, height: 10, 'background-color': '#5ee7ff' } },
-      { selector: 'node[kind = "concept"]', style: { 'background-color': '#ffd166', width: 18, height: 18, 'font-size': 10, color: '#ffd166' } },
+      { selector: 'node[kind = "topic"]', style: { 'background-color': '#ffd166', width: 18, height: 18, 'font-size': 10, color: '#ffd166' } },
       { selector: 'node[kind = "issue"]', style: { 'background-color': '#7dffb2', shape: 'round-rectangle', width: 22, height: 14, color: '#7dffb2' } },
       { selector: 'node[kind = "chat"]', style: { 'background-color': '#9fb4ff', shape: 'diamond', width: 12, height: 12 } },
       { selector: 'node[kind = "t-implemented"]', style: { 'background-color': '#3fae7a' } },
@@ -171,7 +172,7 @@ function drawGraph(shown, side) {
     ] });
   cy.on('tap', 'node', e => {
     const { id, kind } = e.target.data();
-    if (kind === 'concept') return addToken(`concept:${id.slice(2)}`);
+    if (kind === 'topic') return addToken(`topic:${id.slice(2)}`);
     if (kind === 'chat') return addToken(`chat:${id.slice(5)}`);
     if (kind === 'issue' && side === 'thoughts') return addToken(`issue:${id}`);
     if (side === 'issues') return pick(id);

@@ -1,10 +1,10 @@
 # The thoughts' regions (the author, 30 Nov 2026: "these are my thoughts, right? and the ball looks like a brain ... so
-# why not split the thoughts into the correct brain region?"). Each chat concept placed in one region of the brain, for
-# the development graph's brain view (graph.html?view=brain): a thread goes where its first concept goes.
+# why not split the thoughts into the correct brain region?"). Each chat topic placed in one region of the brain, for
+# the development graph's brain view (graph.html?view=brain): a thread goes where its first topic goes.
 #
 # INTERPRETIVE: a memory palace, not a claim about where the author's thoughts happen. The regions are sourced: Yeo et
 # al. 2011 (J Neurophysiol 106:1125), the cortex's seven resting-state networks, plus the hippocampus and the
-# cerebellum, which those seven do not cover. The placing of each concept is a best guess by function, for the author
+# cerebellum, which those seven do not cover. The placing of each topic is a best guess by function, for the author
 # to correct. Not left brain and right brain: whole-brain studies find no left- or right-brained people (Nielsen et
 # al. 2013, PLoS ONE 8:e71275); a split into hemispheres comes later, by what is lateralised (language mostly left,
 # spatial attention mostly right).
@@ -24,8 +24,8 @@ regions:
   hippocampus: {name: "MEMORY",           yeo: null,              does: "remembering: the hippocampus",                     place: hippocampus-l,   at: [70, 125], top: [-190, 95]}
   cerebellum:  {name: "HABIT AND TIMING", yeo: null,              does: "skills done without thinking: the cerebellum",     place: cerebellum,      at: [340, 235], top: [-250, 470]}
 
-# concept: region (Me/chats/affidavits/concepts.yaml's names). A concept not listed goes to NOT YET PLACED.
-concepts:
+# topic: region (Me/chats/affidavits/topics.yaml's names). A topic not listed goes to NOT YET PLACED.
+topics:
   TTheory: default            # the theory itself: the big picture, imagined
   TTheoryCore: default
   Philosophy: default
@@ -68,11 +68,11 @@ concepts:
   VSCodePlugin: cerebellum
   Lake: cerebellum
 
-# sides (step 2, the hemispheres): a concept's side, by what is lateralised; a concept not listed is on both sides (its
+# sides (step 2, the hemispheres): a topic's side, by what is lateralised; a topic not listed is on both sides (its
 # threads shared between them). Best guesses for the author to correct: language mostly left (most right-handed people
 # and most left-handed), spatial attention mostly right, the felt body (interoception) right-leaning in the anterior
 # insula (Craig 2009), a melody's pitch right-leaning in the auditory cortex (Zatorre, Belin and Penhune 2002). The cerebellum works with the
-# opposite cortex: drawn on its concept's side, for simplicity.
+# opposite cortex: drawn on its topic's side, for simplicity.
 sides:
   USC: left
   Sherlock: left
@@ -107,7 +107,7 @@ sides:
 # parts (step 3): a region's parts, each with what it does and the voyage's place for it where the body has one
 # (else xyz: an estimate, placed by its neighbours inside the BodyParts3D brain's box, for the 3D view; metres in the
 # voyage's frame, x to the body's left, y up from the soles, z forward; a hemisphere's part mirrors x);
-# part_of: a concept's part (a concept not listed goes to its region's first part). Best guesses, sourced where said.
+# part_of: a topic's part (a topic not listed goes to its region's first part). Best guesses, sourced where said.
 parts:
   control:
     dlpfc:       {name: "DORSOLATERAL PREFRONTAL", does: "holding rules and checking against them", place: prefrontal}

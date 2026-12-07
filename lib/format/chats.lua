@@ -94,12 +94,12 @@ local function page(stamp)
     local p = t.prompts or {}
     local a, b = p[1] and ("%d"):format(p[1]), p[2] and ("%d"):format(p[2])
     local prompts = not a and "" or ((a == b or not b) and a or (a .. "-" .. b))
-    rows[#rows + 1] = { t.thread, t.topic, t.product, t.disposition, t.ref, table.concat(t.concepts or {}, ", "), prompts }
+    rows[#rows + 1] = { t.thread, t.topic, t.product, t.disposition, t.ref, table.concat(t.topics or {}, ", "), prompts }
   end
   return pandoc.Blocks {
     pandoc.Para { pandoc.Str(c.date .. ", " .. c.origin .. ": " .. #c.threads .. " threads (" .. fates(c.threads) .. "). "),
                   pandoc.Link("All the chats", "index.html"), pandoc.Str(".") },
-    grid({ "Thread", "Topic", "Product", "Fate", "Ref", "Concepts", "Prompts" }, rows,
+    grid({ "Thread", "Topic", "Product", "Fate", "Ref", "Topics", "Prompts" }, rows,
          { 0.14, 0.34, 0.06, 0.09, 0.15, 0.14, 0.08 }) }
 end
 

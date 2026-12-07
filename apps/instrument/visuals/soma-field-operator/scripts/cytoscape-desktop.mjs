@@ -25,7 +25,7 @@ try {
 }
 
 const els = networkElements(data, chat);
-const nodes = els.filter(e => e.group === 'nodes').map(e => ({ data: { ...e.data, name: e.data.label, concepts: (e.data.concepts ?? []).join(', ') } }));
+const nodes = els.filter(e => e.group === 'nodes').map(e => ({ data: { ...e.data, name: e.data.label, topics: (e.data.topics ?? []).join(', ') } }));
 const edges = els.filter(e => e.group === 'edges').map(e => ({ data: { ...e.data, interaction: e.data.kind } }));
 const title = chat ? `T-Theory: the chat ${chat}` : 'T-Theory: the chats as a network';
 const made = await call(`/networks?format=json&collection=${encodeURIComponent('T-Theory')}&title=${encodeURIComponent(title)}`,

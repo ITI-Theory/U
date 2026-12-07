@@ -75,11 +75,11 @@ ok(await page.locator(`.card.focus[data-iid="${lit.iid}"]`).count() === 1, `usc-
 await page.click('[data-side="thoughts"]');
 const all = thoughts.thoughts.length;
 ok((await page.textContent('#bd-sum')).startsWith(`${all} of ${all} thoughts`), `THOUGHTS: every thought, ${all}, personal ones not listed (${thoughts.private})`);
-const concept = thoughts.thoughts.flatMap(x => x.concepts).find(Boolean);
-const want = thoughts.thoughts.filter(x => x.concepts.includes(concept) && x.fate !== 'discarded').length;
-await page.fill('#bd-q', `concept:${concept} -fate:discarded`);
+const topic = thoughts.thoughts.flatMap(x => x.topics).find(Boolean);
+const want = thoughts.thoughts.filter(x => x.topics.includes(topic) && x.fate !== 'discarded').length;
+await page.fill('#bd-q', `topic:${topic} -fate:discarded`);
 await page.waitForTimeout(300);
-ok((await page.textContent('#bd-sum')).startsWith(`${want} of ${all}`), `tokens slice it: concept:${concept} -fate:discarded gives ${want}`);
+ok((await page.textContent('#bd-sum')).startsWith(`${want} of ${all}`), `tokens slice it: topic:${topic} -fate:discarded gives ${want}`);
 await page.selectOption('#bd-by', 'month');
 ok((await page.locator('.cols > section.col').count()) >= 1 && new URL(page.url()).searchParams.get('by') === 'month', 'grouped by month, the slice in the address');
 await page.locator('.card.thought').first().click();

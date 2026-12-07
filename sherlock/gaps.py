@@ -3,7 +3,7 @@ threads ... that might highlight some area that we have not addressed yet"). A s
 
   G1  a thread queued to a live issue that nothing in the issue covers (neither its id nor its words)
   G2  a thread queued to an issue that is parked, on hold or someday (waiting with it, maybe unseen)
-  G3  a concept the chats keep returning to that no live issue names (an area without an owner)
+  G3  a topic the chats keep returning to that no live issue names (an area without an owner)
   G4  an open box whose own text says it is done (to tick, or to say what is left)
   G5  a live issue that has never moved: no box ticked, created more than 30 days ago
   G6  an idea waiting in ISS-135 that a live issue now looks like the home for
@@ -68,7 +68,7 @@ def sweep() -> dict:
         for t in aff.get("threads") or []:
             threads.append({"stamp": chats.stamp_of(a.stem), "id": t.get("id", ""), "topic": " ".join(str(t.get("topic", "")).split()),
                             "disposition": str(t.get("disposition", "untriaged")), "ref": str(t.get("ref", "") or ""),
-                            "status": t.get("status", ""), "concepts": list(t.get("concepts") or aff.get("concepts") or [])})
+                            "status": t.get("status", ""), "topics": list(t.get("topics") or aff.get("topics") or [])})
     # the words, weighted across issues' boxes and threads' topics
     docs = [chats.words(t["topic"]) for t in threads] + [chats.words(x["text"]) for i in issues for x in i["items"]]
     df = Counter(w for d in docs for w in set(d))
@@ -114,22 +114,22 @@ def sweep() -> dict:
             found["G1"].append({"issue": iid, "stamp": t["stamp"], "thread": t["id"], "topic": t["topic"], "best": round(best, 2),
                                 "line": i["line"]})
 
-    # G3: concepts the chats return to that no live issue names
-    vocab = (yaml.safe_load((chats.AFF / "concepts.yaml").read_text(encoding="utf-8")) or {}).get("concepts") or {}
+    # G3: topics the chats return to that no live issue names
+    vocab = (yaml.safe_load((chats.AFF / "topics.yaml").read_text(encoding="utf-8")) or {}).get("topics") or {}
     live_text = "\n".join(bodies[k] for k, i in by_id.items() if i["status"].split()[0] in LIVE).lower()
-    counts = Counter(c for t in threads if t["disposition"] != "discarded" for c in t["concepts"])
+    counts = Counter(c for t in threads if t["disposition"] != "discarded" for c in t["topics"])
     for c, k in counts.most_common():
         if c not in vocab or k < 3 or c in chats.PRIVATE:
             continue
         if c.lower() in live_text or camel_words(c) in live_text:
             continue
-        # named differently? compare what the concept means with each live issue (and its threads' topics)
-        cv = vector(chats.words(f"{camel_words(c)} {vocab[c]} " + " ".join(x["topic"] for x in threads if c in x["concepts"])), df, n)
+        # named differently? compare what the topic means with each live issue (and its threads' topics)
+        cv = vector(chats.words(f"{camel_words(c)} {vocab[c]} " + " ".join(x["topic"] for x in threads if c in x["topics"])), df, n)
         score, home = max(((cos(cv, vector(chats.words(bodies[k]), df, n)), k) for k, i in by_id.items()
                            if i["status"].split()[0] in LIVE), default=(0.0, ""))
         if score >= 0.20:
             continue
-        found["G3"].append({"concept": c, "threads": k, "meaning": vocab[c], "nearest": home, "score": round(score, 2)})
+        found["G3"].append({"topic": c, "threads": k, "meaning": vocab[c], "nearest": home, "score": round(score, 2)})
 
     # G4, G5, G6: the issues themselves
     for iid, i in by_id.items():
@@ -192,7 +192,7 @@ def findings(data: dict) -> list[str]:
         out.append(f"ISSUES.md:{g['line']}: note: G9 {g['issue']}: thread {g['stamp']} {g['thread']} is named only by the routing "
                    f"box; no box of its own, none with its words ({g['best']}): {g['topic'][:90]}")
     for g in f["G3"]:
-        out.append(f"Me/chats/affidavits/concepts.yaml:1: note: G3 {g['concept']}: in {g['threads']} chat threads, named by no live "
+        out.append(f"Me/chats/affidavits/topics.yaml:1: note: G3 {g['topic']}: in {g['threads']} chat threads, named by no live "
                    f"issue ({g['meaning'][:80]})")
     return out
 
