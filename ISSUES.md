@@ -12261,6 +12261,13 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       the terrain and the deep sky's picker across five levels are HIDDEN AND MARKED (`data-redundant`), not removed:
       FOR THE AUTHOR, `?redundant=1` on any page shows them, to judge before they go. D-10 now: GD · GALACTIC DISC over
       GD-D10 · D-10, then THE NEBULA, D-8, D-10, D-11, D-12, OTHER LEVELS (bld/stage-c/d10.png). check:pagenav.
+      (7 Dec 21:xx, the author's first look: "app opens at vessel, ENTER, black screen with a HUD ... I thought we had a
+      new start-up page, splash banner then?") THREE FAULTS, FIXED: (1) the HANGAR redirect ran before the splash, so no
+      one saw the splash; now the splash comes first (once a session) and its ENTER opens the start, HANGAR by default
+      (the author's choice; the October order, splash first, kept); (2) SUBTLE's filter blacked out the cockpit (its
+      canvas cannot be read after drawing): the filter now stands aside there (check:fx); (3) the browser's address bar
+      autocompleted an old ship.html link and the stored start was THE VESSEL: not code; the author's settings left
+      as they are.
 
 ## ISS-161: Concepts in interaction (Phil. Trans. B 378(1870)) as Sherlock's test of new information: what [T]-Theory does for the social — OPEN
 

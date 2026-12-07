@@ -334,6 +334,8 @@ function applyProfile() {
 abstractSplashEnter.addEventListener('click', () => {
   sessionStorage.setItem('zusf-abstract-acknowledged', 'true');
   abstractSplash.hidden = true;
+  // the start chosen in SETTINGS (HANGAR by default) opens after the splash (index.html's first script)
+  if (window.somaStartAfterSplash) { location.assign(window.somaStartAfterSplash); return; }
   if (!who() && whoChoice && freshStart) { whoChoice.hidden = false; return; }
   openDefaultView();
 });
