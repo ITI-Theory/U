@@ -12268,6 +12268,17 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       canvas cannot be read after drawing): the filter now stands aside there (check:fx); (3) the browser's address bar
       autocompleted an old ship.html link and the stored start was THE VESSEL: not code; the author's settings left
       as they are.
+      (7 Dec 22:xx) THE AUTHOR: "not sure HANGAR is the correct term ... Hangar has a Vessel, good; Hangar has a
+      FlightPlan, bad ... what happened to the original flight planner, that was fine ... I thought the first page would
+      be the Start Page ... the user picks the main activity, the mode ... if we have one vessel, the SM is the vessel,
+      so rooms on the start page too". And, on Copilot offering a menu of activities: "we spent a lot of time and money
+      ... looking at what exactly we mean by USM, how to slice it, and then you start making stuff up?" RIGHT: the menu
+      was invented. THE RECORD (checked in the chat; H-AL's answer, Me/notebooklm/hal-answers/hal-start-page-2026-12-07.md):
+      30 Nov, the 3D Soma Machine as the landing page ("start there in the app"); about 5 Dec, the flight plan is the
+      EFB's, in the cockpit ("keep this simple"); 6 Dec, modes as in SpaceEngine (planetarium, flight) and MSFS's
+      general menu, a brainstorm FOR CHAT. So HANGAR's FLIGHT PLAN panel goes against the EFB decision, and the page is
+      named START (the author, 21:5x). NOT SETTLED, for the author: what START holds beside the vessel and its rooms;
+      which modes there are. Nothing changed in the app until then.
 
 ## ISS-161: Concepts in interaction (Phil. Trans. B 378(1870)) as Sherlock's test of new information: what [T]-Theory does for the social — OPEN
 
