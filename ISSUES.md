@@ -12209,7 +12209,7 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       (kind, key) (the great hall and the brain were both "stop brain"). Checks: check:hangar (9: doors, no door,
       televator, the waypoint, FLY under way, CONTINUE), check:ship (START: HANGAR by default), sitemap (62, all
       reachable). Every check's pages start in THE WORLDS unless they choose (check-defaults.mjs).
-- [x] (7 Dec 01:0x) DECIDED for the night (the author, before bed): the FX pass SUBTLE by default (a little feedback and
+- [x] (7 Dec 01:0x) 20261127_033130 overnight-7dec: DECIDED for the night (the author, before bed): the FX pass SUBTLE by default (a little feedback and
       colour), PSYTRANCE a choice; FLOOR becomes LEVEL everywhere, the code's names too; what the rebuild makes
       redundant is hidden and marked for the author, not removed; a level may show its worlds in turn outside the
       canopy (the arteries with the bone at the human level, TUBES' cycle); carry on through stage C, then further

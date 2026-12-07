@@ -97,6 +97,10 @@ target world. ▶ flies the route as a tour (cruise, an ILS approach to a televa
 change it). In a check the cockpit runs on SwiftShader at a few frames a second: wait for a state with
 `waitForFunction`, never a fixed delay, and ease by time, not by frame. Actions wait up to 90 s (the same preload).
 Run checks one at a time: side by side (one SwiftShader each) they race and time out; the 31 in a row take about 4 h.
+On the laptop's NVIDIA card instead: `CHECK_GPU=nvidia npm run check:settings` (PowerShell: `$env:CHECK_GPU='nvidia'`);
+check-defaults.mjs swaps SwiftShader for `--use-angle=d3d11 --force_high_performance_gpu` (without the last flag ANGLE
+takes the Intel Iris Xe). Heavy views halve (check:settings 187 s against 367 s, 7 Dec); light ones gain nothing.
+SwiftShader stays the baseline, the same on every machine: a check must pass there.
 The ship's `window.ship.cockpit.cockpit3d` shows only the fields its getter in ship.js lists, from cockpit3d.js's
 returned getters: add a new readout to both (and keep a `//` comment off a line that goes on). Speed on the author's
 4K Iris Xe is draw calls first (`cockpit3d.drawn`: merge strokes into one LineSegments) and pixels second

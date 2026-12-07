@@ -10,6 +10,15 @@ const NAV = Number(process.env.CHECK_NAV_TIMEOUT) || 120000;
 // the buttons sweep lost four views to 30 s)
 const ACT = Number(process.env.CHECK_ACTION_TIMEOUT) || 90000;
 const launch = chromium.launch.bind(chromium);
+// CHECK_GPU=nvidia (7 Dec; the laptop's NVIDIA T550): the checks drawn on the graphics card instead of SwiftShader, the CPU
+// renderer they use by default. --force_high_performance_gpu picks the NVIDIA card (without it ANGLE takes the Intel Iris
+// Xe). Opt-in: SwiftShader stays the baseline, the same on every machine.
+const GPU_ARGS = ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--force_high_performance_gpu'];
+const onGpu = (opts = {}) => {
+  if (process.env.CHECK_GPU !== 'nvidia') return opts;
+  const args = (opts.args ?? []).filter(a => !/^--use-angle=|^--enable-unsafe-swiftshader$|^--enable-gpu$|^--ignore-gpu-blocklist$/.test(a));
+  return { ...opts, args: [...args, ...GPU_ARGS] };
+};
 // and START: a fresh browser now starts in HANGAR (ISS-160, 7 Dec), so a check that opens a bare index.html would be sent
 // there; every check's pages start in THE WORLDS unless the check sets START itself (its own init script wins: this one
 // only fills an empty choice). The HANGAR default is checked on its own (check:hangar, start.js).
@@ -22,8 +31,8 @@ const patchContext = ctx => {
   ctx.addInitScript(START).catch(() => {});
   return ctx;
 };
-chromium.launch = async (...args) => {
-  const browser = await launch(...args);
+chromium.launch = async (opts, ...rest) => {
+  const browser = await launch(onGpu(opts), ...rest);
   const newPage = browser.newPage.bind(browser), newContext = browser.newContext.bind(browser);
   browser.newPage = async (...a) => patchPage(await newPage(...a));
   browser.newContext = async (...a) => patchContext(await newContext(...a));
