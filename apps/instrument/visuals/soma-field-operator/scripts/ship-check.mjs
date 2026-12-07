@@ -288,13 +288,13 @@ ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | 
 
 // START (ISS-145 phase 5): the setting sends a fresh start to HANGAR (the default, 7 Dec), the ship or a room; an address
 // and ?start=worlds never
-// (a redirect is waited for, up to 15 s: on a busy machine it lands late; a page that should stay is given 2.5 s to move)
+// (a redirect is waited for, up to 60 s: on a cold server on a busy machine it lands late; a page that should stay is given 2.5 s to move)
 const at = async (url, key, expect = '/index.html') => {
   const p = await browser.newPage({ viewport: { width: 1000, height: 700 } });
   await p.addInitScript(k => { if (k) localStorage.setItem('soma-start', k); else localStorage.removeItem('soma-start'); }, key ?? '');
   await p.goto(`${base}${url}`, { waitUntil: 'commit', timeout: 120000 });
   if (expect === '/index.html') await p.waitForTimeout(2500);
-  else await p.waitForURL(u => u.pathname === expect, { timeout: 15000, waitUntil: 'commit' }).catch(() => {});
+  else await p.waitForURL(u => u.pathname === expect, { timeout: 60000, waitUntil: 'commit' }).catch(() => {});   // cold, under load: up to a minute
   const path = new URL(p.url()).pathname;
   await p.close();
   return path;

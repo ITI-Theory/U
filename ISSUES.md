@@ -12144,8 +12144,55 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       after Pilot2ATC and SpaceEngine: the body's places to 20 (the coverage), the shell's look.
 - [ ] 20261127_033130 usm-paper: the USM's paper, as Sherlock's: the architecture as a specification (levels, places,
       types, journeys, the rules; for us first), written alongside the rebuild (the draft's section 6).
+      (7 Dec) It is the METHOD paper (the author): the USM as an externalisation instrument, its architecture the
+      method's specification; its two questions (externalising inner states by manual controls, reliably across
+      sessions; whether the feedback changes the states, against reflecting unaided); the study it would need named,
+      not claimed.
 - [ ] 20261127_033130 usm-architecture: this review and the rebuild it decided (the boxes above and below: the three
       layers, the modes, the escape route, THE RULES, the workflow, the renderers with the film and the music).
+- [ ] 20261207_003800 five-modes-frame: the five modes of inner experience (Descriptive Experience Sampling) as the
+      USM's frame, memory, imagination and the witness their timeline, sandbox and mirror (with 20261206_230533
+      five-modes, above).
+- [x] 20261207_003800 scientific-name: a scientific name and a paragraph for the USM (the chat's candidates: a
+      somatic-phenomenological synthesizer, a multiscale phenomenological instrument, a phenomenological flight
+      simulator), for docs/USM.md and the USM's paper. CAREFUL (the author: "AI had no real background ... more than
+      simple visualisation, not too much more"): "phenomenology" is sound for the mind (first-person experience, the
+      five modes); the physics sense (a theory carried to observation) is a pun the USM does not earn by predictions;
+      and "[T]-Theory isomorphic with Heterotic M-theory" must be said as TTheory/MTheoryWeb.lean has it (a type-level
+      round trip of the eleven dimensions, the limbic axis as M-theory's interval, the metric kept; not the 3-form, the
+      gravitino or supersymmetry; not by itself a physical equivalence; THEORY-STATUS's labels). For the author to pick.
+      (7 Dec 01:xx, the author: "how does it work with the Philosophy book I wrote, and the rest?" Copilot, from the books:)
+      The Philosophy book already holds the line the name needs. Its glossary: phenomenology is "the study of experience
+      as it appears from the first-person point of view ... indispensable data for interpretation, not automatic proof";
+      ch. 1: the 4D, 8D and 11D vocabulary has "a phenomenological motivation" (the body, the feeling organism, the
+      thinking one); ch. 10: "not that Lean proves phenomenology, but that Russellian neutral monism supplies a
+      disciplined place" for the intrinsic question; ch. 11, "Type isomorphism is not physical identity": the M-theory
+      isomorphism a product-type round trip (kernel-verified), the physical identity a co-identification under
+      assumptions; ch. 15 to 17: Nagel's point of view stays a constraint; the making of the theory as externalisation
+      (ch. 2). The Physics book (l.158): the M-theory identification "is not established by the Lean type isomorphism.
+      It would require the kind of work string phenomenology recognises". So: the mind's sense of "phenomenological" is
+      the books' own; the physics sense is exactly what the books say is not yet done, and should not be claimed. Not
+      in any book or paper: Descriptive Experience Sampling's five modes (Hurlburt), inner speech, neurophenomenology
+      (Varela: first-person method held to third-person dynamics, the nearest existing name for what the USM does).
+      (7 Dec 01:4x, the author: "if, and only if, this new idea gives some form of academic structure ... maybe ask
+      H-AL". H-AL, Me/notebooklm/hal-answers/hal-phenomenology-2026-12-07.md, checked by Copilot:) YES, CONDITIONALLY.
+      The field: computational neurophenomenology and soma-design HCI; the grounding the books' (neutral monism, the
+      4D/8D/11D motivation, "the human is the sensor", ISS-053). The overreach H-AL names, and it is right: Varela's
+      method needs the two-way constraint, first-person reports against third-person measures; with no sensors at all
+      the USM is a first-person EXTERNALISATION INSTRUMENT (an expressive interface), not a neurophenomenological
+      experiment; it becomes the latter only with an external measure (the knobs' records against a physiological or
+      behavioural one) or an evaluation study. What makes it academic: one method paper (H-AL's title: "Formal
+      neurophenomenology: first-person somatic externalisation through typed state spaces"), its questions: can a
+      person reliably externalise inner states by manual controls (reliability across sessions), and does the feedback
+      change the states (an evaluation against unassisted reflection). Copilot's cautions: H-AL cited only Russell and
+      one chat volume for a books-wide answer; its examples reach into clinical claims (trauma wells, W = 12) the
+      Philosophy book forbids generalising (ch. 2's negative rule); keep them out. For the author: the name (an
+      externalisation instrument now, a neurophenomenological one if a study is run), and whether the method paper is
+      the USM's paper (the box 20261127_033130 usm-paper).
+      DECIDED (the author, 7 Dec 01:00): "externalisation works for me and likely most people ... it brings it back
+      full circle"; and "for now (and maybe ever) the method paper = the USM paper". The USM is a first-person
+      EXTERNALISATION INSTRUMENT; a neurophenomenological one only if a study is run. Written into the draft (section 6)
+      and docs/USM.md's opening (Copilot).
 - [ ] THE REBUILD, stage B, THE SHELL: HANGAR, the modes, the escape route, LEVEL › PLACE, back is history, the
       televator the only way between levels; read from usm.json, the existing views plugged in. Checked: the app's audit.
       (7 Dec 00:2x, Copilot) B1, ALL 31 LEVELS A VIEW: registry/models/atlas-31.yaml, the whole Atlas as a model (the
@@ -12162,5 +12209,17 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       (kind, key) (the great hall and the brain were both "stop brain"). Checks: check:hangar (9: doors, no door,
       televator, the waypoint, FLY under way, CONTINUE), check:ship (START: HANGAR by default), sitemap (62, all
       reachable). Every check's pages start in THE WORLDS unless they choose (check-defaults.mjs).
+- [x] (7 Dec 01:0x) DECIDED for the night (the author, before bed): the FX pass SUBTLE by default (a little feedback and
+      colour), PSYTRANCE a choice; FLOOR becomes LEVEL everywhere, the code's names too; what the rebuild makes
+      redundant is hidden and marked for the author, not removed; a level may show its worlds in turn outside the
+      canopy (the arteries with the bone at the human level, TUBES' cycle); carry on through stage C, then further
+      stages and the open issues ("find more tasks"). The name: an externalisation instrument (above).
+      (7 Dec 01:2x, Copilot) B3, THE JOURNEYS FROM THE MODEL: usm-model.js (one read of usm.json, the places by code,
+      a place as the cockpit's waypoint) shared by HANGAR and the cockpit; route-default.js keeps only the PACE of each
+      stop (cruise, speed, approach: the renderer's), the stops, views, chambers and names are registry/usm.yaml's.
+      route-default.js's four dead addresses are gone with it, and the Lean check on them (`route_dead_pinned`). The
+      MAGICAL TRIP's mind hall now opens a real stop (voyage=thought&hall=1). check:hangar PASS; check:ship: both
+      expeditions flown to their ends from the model (80 cases ok); its START: HANGAR case waited 15 s for a redirect
+      on a cold server under load: now up to 60 s (alone it redirects in 1 to 2 s).
 - [ ] THE REBUILD, stage C, THE VIEWS, one renderer at a time, to THE RULES (the worlds' pages, D-10 among them; the
       explorer's stops; the cockpit; the atlas); one full build at the end.

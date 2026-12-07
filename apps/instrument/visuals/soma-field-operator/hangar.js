@@ -7,11 +7,11 @@
 import { levels as registryLevels, models as registryModels } from './generated/app-data.js';
 import { FORMS, formFor } from './vessel-forms.js';
 import { bioLook, setBioLook, onBioLook } from './bio-look.js';
+import { usm, waypoint as placeWaypoint } from './usm-model.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const LAST = 'soma-hangar-last';
-const usm = await fetch('./model/usm.json').then(r => r.json());
 const label = Object.fromEntries(registryLevels.map(l => [l.id, l]));
 // the levels in the whole Atlas's order (registry/models/atlas-31.yaml), the smallest first
 const atlas = registryModels.find(m => m.id === 'atlas-31');
@@ -59,15 +59,8 @@ function check() {
   return { ok: true, say: `${path.join(' → ')}: THROUGH ${path.length - 1} DOOR${path.length > 2 ? 'S' : ''} on ${levelName(to.level)}.` };
 }
 
-// a place as the cockpit's waypoint (route-default.js's shape): its level, its stop and room, its chamber
-export function waypoint(p) {
-  const stop = p.addresses.find(a => a.startsWith('index.html#'));
-  const chamber = p.addresses.find(a => a.startsWith('cockpit:'));
-  const extra = stop ? stop.split('#')[1].split('&').filter(kv => !kv.startsWith('level=')).join('&') : '';
-  const world = p.addresses.map(a => a.match(/[?&]world=(t\d)/)?.[1]).find(Boolean);
-  const view = [`level=${p.level}`, extra, world ? `world=${world}` : ''].filter(Boolean).join('&');
-  return { view, label: p.name, ...(chamber ? { chamber: chamber.slice('cockpit:'.length) } : {}), from: 'hangar', code: p.code };
-}
+// a place as the cockpit's waypoint (usm-model.js), marked as planned here
+export const waypoint = p => ({ ...placeWaypoint(p), from: 'hangar' });
 function flyUrl() {
   if (plan.dest === 'expedition') return `./ship.html?view=cockpit&route=${encodeURIComponent(plan.exp)}&fly=1`;
   const start = placeBy[plan.start];

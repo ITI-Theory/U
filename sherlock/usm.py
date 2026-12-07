@@ -77,12 +77,6 @@ def app_lists() -> dict[str, list[str]]:
             "_floors": [(w["id"], w["floor"]) for w in worlds if w.get("floor")]}
 
 
-def route_views() -> list[tuple[str, str, str]]:
-    """The cockpit's journeys as route-default.js has them: (journey, label, address)."""
-    routes = node("import('./route-default.js').then(m => console.log(JSON.stringify(m.ROUTES.map(r => ({ key: r.key, pts: [r.start, ...r.waypoints] })))))")
-    return [(r["key"], p.get("label", ""), "index.html#" + p["view"]) for r in routes for p in r["pts"]]
-
-
 def lstr(s: str) -> str:
     return '"' + str(s).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -187,11 +181,6 @@ def main() -> int:
         "",
         "/-- The made-up deep-sky objects' levels (registry/worlds.yaml `floor`). -/",
         f"def deepLevels : List (String × String) := {llist(floors, lambda w: '(' + lstr(w[0]) + ', ' + lstr(w[1]) + ')')}",
-        "",
-        "/-- The cockpit's journeys as route-default.js addresses them: (journey, label, (kind, key)). -/",
-        "def routeViews : List (String × String × (String × String)) := [",
-        ",\n".join(f"  ({lstr(j)}, {lstr(lb)}, ({lstr(parse(v)[0])}, {lstr(parse(v)[1])}))" for j, lb, v in route_views()),
-        "]",
         "",
         "end UsmModelData",
         "",

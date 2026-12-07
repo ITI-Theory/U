@@ -339,7 +339,18 @@ place in the app is not in usm.json or the other way round.
 
 ## 6. The paper (alongside, not first)
 
-Working title: *The Universal Soma Machine: an interactive visualisation whose structure is a proved type*.
+Working title (7 Dec, the author's decision): *The Universal Soma Machine: an externalisation instrument for first-person
+experience, its structure a proved type*. The USM paper is the method paper. What the USM is: a first-person
+EXTERNALISATION INSTRUMENT (the author's word since October, ISS-053: "a Sensory and Emotion eXternalising machine"): a
+person expresses the modes of inner experience (Hurlburt's five: inner speech, inner seeing, unsymbolized thinking,
+feelings, sensory awareness) through controls, without body sensors, and flies them as journeys through a typed model
+of the world's levels, played back with sound and light. Phenomenology in the Philosophy book's sense (first-person
+experience as data for interpretation, not proof). It becomes a neurophenomenological instrument (Varela 1996: first-
+person reports held against third-person measures) only if a study holds its records against an outside measure; the
+paper names that study and its two questions (externalising inner states by manual controls, reliably across
+sessions; whether the feedback changes the states, against reflecting unaided), it does not claim them. Not claimed:
+phenomenology in the physics sense; M-theory beyond the type-level map (the Physics book, l.158; the Philosophy book,
+ch. 11).
 Sections: the problem (a visualisation of a 21-floor theory drifts from its theory); the model (3.1-3.6); the
 checks (what is proved, what is only tested: the look is not); the generators and their cited numbers (the brain's
 criticality, Rall); the cockpit and routes as a reading of the model; what Lean cannot do here (rendering, the look,

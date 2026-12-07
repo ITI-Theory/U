@@ -1,7 +1,11 @@
 # USM: the Soma Machine, how to use it and what it shows
 
 USM, the Universal Soma Machine, is [T]-Theory made visible: one field from the whole person to the cosmos, each
-level with what the model holds about it. This page says how to open it, what you see, and where each part is
+level with what the model holds about it. It is an **externalisation instrument**: a person expresses what is going on
+inside (inner speech, inner seeing, thinking without words, feelings, the body's sensations) through controls, with no
+body sensors, and flies it as journeys through a typed model of the world's levels, played back with sound and light.
+Experience is data for interpretation here, not proof (the Philosophy book's line); how that could be studied, and what
+is not claimed, is in the USM's paper (ISS-160). This page says how to open it, what you see, and where each part is
 described; the details live in the app's [README](../apps/instrument/visuals/soma-field-operator/README.md).
 
 ## Open it

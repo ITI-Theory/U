@@ -10,6 +10,7 @@ procedures:
   - { id: save, what: "save this chat to Me/chats/Inbox (at milestones, before long work)", run: ["HAL copilot save"], doc: ../../Me/README.md }
   - { id: takeout, what: "import a Google Takeout (Gemini, AI Mode, NotebookLM)", run: ["make -C ../../Me/chats takeout"], doc: ../../Me/README.md }
   - { id: ingest, what: "import a browser chat", run: ["make -C ../../Me/chats ingest"], doc: ../../Me/README.md }
+  - { id: page, what: "import a chat copied by hand from the page (incognito, no exporter): its prompts named, the chrome removed", run: ["make -C ../../Me/chats page"], doc: ../../Me/README.md }
   - { id: threads, what: "read a chat as threads (its affidavit), each checked against what is built, then routed", run: ["make -C ../../Me/chats check"], doc: ../../Me/README.md }
   - { id: triage, what: "triage the chats' threads (0 errors)", run: ["python sherlock/chats.py triage"], doc: ../../Me/README.md }
   - { id: gaps, what: "meta-Sherlock's gaps G1-G9 (all 0)", run: ["python sherlock/usc.py gaps"], doc: docs/SHERLOCK.md }

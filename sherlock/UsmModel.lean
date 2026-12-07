@@ -119,17 +119,9 @@ def journeyFaults : List (String × String) :=
 
 /-- Found (6 Dec): THE MAGICAL TRIP passes through the mind's hall, a place of the mind (the 7D to 11D aspects,
 modelled later); both its legs there are pinned until it is. THE GRAND TOUR is valid: every leg a level change by
-the televator. -/
+the televator. The cockpit flies the journeys from the model (route-default.js keeps only their pace, 7 Dec). -/
 theorem journeys_pinned : journeyFaults =
     [("magic", "WB-MND: not a place (yet)"), ("magic", "WB-MND: not a place (yet)")] := by native_decide
-
-/-- The cockpit's own addresses for its journeys (route-default.js) that open nothing in the app: the MAGICAL TRIP's
-`voyage=mind`, `vessel`, `heart` and `lung` are no explorer stops (the cockpit flies them by its chambers' names).
-Stage B: the cockpit reads its journeys from the model, and these go. -/
-def routeDead : List (String × String) := routeViews.filterMap fun (j, lb, k, v) => if opens k v then none else some (j, lb)
-
-theorem route_dead_pinned : routeDead = [("magic", "THE MIND'S HALL"), ("magic", "INTO THE BLOOD · AN ARTERY"),
-    ("magic", "THE HEART'S HALL"), ("magic", "THE LUNGS · THE ALVEOLI")] := by native_decide
 
 /-! ## THE MINIMUM: every level its view and the televator -/
 
