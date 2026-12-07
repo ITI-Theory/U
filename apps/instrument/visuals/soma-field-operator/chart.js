@@ -2,9 +2,9 @@
 // for tablets ... where are we, moving map, links to destination, the route ... the pdfs you get in a EFB, that link to
 // the maps ... like my books"). The navigator's table beside the Soma Machine, for a tablet beside the big screen.
 // The map: the 21 floors (scale, up) against the 84 eras in order (time, across; not to scale), the machine's place on
-// it, and the route when a tour is flying. The documents: for the floor looked at, its card, its papers and books (DOIs
+// it, and the route when a tour is flying. The documents: for the level looked at, its card, its papers and books (DOIs
 // from Dist/PAPERS.yaml through generated/app-data.js), the course chapters that teach it, its eras, the reading.
-// Tap a floor or an era to look it up (the map does not move the machine); GO sends the machine there (a 'set' on the
+// Tap a level or an era to look it up (the map does not move the machine); GO sends the machine there (a 'set' on the
 // screens' channel, as THE KEYS do). It follows the machine on the screens' channel, and across devices on the relay.
 // URL: chart.html[?tab=papers][&relay=URL&token=T][#level=stellar]
 
@@ -27,7 +27,7 @@ const BAND_COLOURS = { cosmic: '#5ee7ff', geological: '#ff9f43', palaeontology: 
 const books = new Map((data.shelf?.books ?? []).map(b => [b.slug, b]));
 // THE SHELF HERE (ISS-149; the author, 1 Dec: "if not uploaded, we have it local ... so we can also see other pdfs, such
 // as the openstax relevant books"): every paper and book also opens in THE LIBRARY, which reads the local build; and
-// the floor's other reading, the open textbooks' chapters about what the floor shows (the Any map: the floor's Cyc
+// the level's other reading, the open textbooks' chapters about what the level shows (the Any map: the level's Cyc
 // classes against each chapter's, AnyMap.Areas), with each book's licence as on its local copy
 let anymap = null;
 fetch('./model/anymap.json').then(r => (r.ok ? r.json() : null)).then(d => { anymap = d; draw(); }).catch(() => {});
@@ -39,7 +39,7 @@ function textbookReading(l) {
     return a.list.filter(c => c.classes.some(x => cls.includes(x))).map(c => ({ title: c.title, auth, via: c.classes.filter(x => cls.includes(x)) }));
   });
 }
-// which domain books suit a floor's sector: the shelf's reading order, a choice of the chart table's, not a claim
+// which domain books suit a level's sector: the shelf's reading order, a choice of the chart table's, not a claim
 const SECTOR_BOOKS = {
   'micro-physical': ['ttheory-book-physics', 'ttheory-book-formal-mathematics'],
   network: ['ttheory-book-neuroscience', 'ttheory-book-complex-systems'],
@@ -51,7 +51,7 @@ const SECTOR_BOOKS = {
 };
 const ALWAYS = ['ttheory-book-gateway', 'ttheory-fractal-programme'];
 
-// a floor for every level: an era on a level between floors sits on the nearest floor (in the Atlas's order)
+// a row for every level: an era between two levels sits on the nearest floor (in the Atlas's order)
 function floorOf(levelId) {
   if (floorIndex.has(levelId)) return levelId;
   const at = ATLAS.indexOf(levelId);
@@ -184,7 +184,7 @@ function drawMap() {
   });
   out.push(`<text x="${XNOW}" y="${Y0 - 26}" text-anchor="middle" font-size="12" style="fill:#e8eefc">NOW</text>`);
   out.push(`<text x="${(X0 + X1) / 2}" y="${Y0 - 10}" text-anchor="middle" font-size="10" style="fill:#5a6a90">the eras in order, not to scale →</text>`);
-  // the floors: a row each, tap to look it up
+  // the levels: a row each, tap to look it up
   FLOORS.forEach((l, i) => {
     const y = Y1 - rowH * (i + 1);
     const cls = ['row', l.id === state.here.level ? 'here' : '', l.id === state.sel.level ? 'sel' : ''].join(' ');
@@ -193,7 +193,7 @@ function drawMap() {
       + `<text x="8" y="${y + rowH / 2 + 4}" font-size="${rowH < 26 ? 12 : 13}">${String(i + 1).padStart(2, ' ')} · ${esc(l.label)}</text>`
       + `<text x="${X0 - 12}" y="${y + rowH / 2 + 4}" font-size="10" text-anchor="end" style="fill:#5a6a90">${esc(String(l.length_scale ?? '').replace(/10\^(-?\d+)/g, '1e$1'))}</text></g>`);
   });
-  // the eras: a light each, on its floor
+  // the eras: a light each, on its level
   ERAS.forEach(e => {
     const x = xOf(e.id), y = yOf(e.level);
     const on = e.id === state.sel.era, at = e.id === state.here.era;
@@ -228,12 +228,12 @@ const link = (url, title, sub, id) => (url ? `<a class="item" href="${esc(url)}"
 const pub = r => r.doi ? `doi:${r.doi}` : (r.status === 'pending-upload' ? 'not yet uploaded' : (r.publication_label ?? r.status ?? ''));
 
 function bodyFor(l) {
-  if (!l) return '<p class="note">Waiting for the Soma Machine: open it in this browser (or set the relay), or tap a floor on the map.</p>';
+  if (!l) return '<p class="note">Waiting for the Soma Machine: open it in this browser (or set the relay), or tap a level on the map.</p>';
   const n = (floorIndex.get(l.id) ?? -1) + 1;
   const where = l.id === state.here.level ? 'where the machine is' : 'looked up (the machine is elsewhere)';
   if (state.tab === 'here') {
     const c = l.claims ?? {};
-    return `<h2>${n ? `Floor ${n} · ` : ''}${esc(l.label)}</h2><p class="note">${where}</p>`
+    return `<h2>${n ? `Level ${n} · ` : ''}${esc(l.label)}</h2><p class="note">${where}</p>`
       + `<div class="eq">${esc(tex(l.equation))}</div>`
       + `<dl><dt>scale</dt><dd>${esc(l.length_scale)}</dd><dt>response</dt><dd>${esc(l.response_time)} <span class="note">${esc(l.response_time_basis)}</span></dd>`
       + `<dt>substrate</dt><dd>${esc(l.substrate)}</dd><dt>field</dt><dd>${esc(l.field)}</dd><dt>sector</dt><dd>${esc(l.sector)}</dd></dl>`
@@ -241,23 +241,23 @@ function bodyFor(l) {
       + `<h3>In plain words</h3><p>${esc(l.explain?.general ?? '')}</p>`;
   }
   if (state.tab === 'papers') {
-    const papers = (l.resolved_sources ?? []).map(r => link(r.doi ? r.url : null, r.title, `${r.id} · ${pub(r)}`, r.id)).join('') || '<p class="note">No paper names this floor.</p>';
+    const papers = (l.resolved_sources ?? []).map(r => link(r.doi ? r.url : null, r.title, `${r.id} · ${pub(r)}`, r.id)).join('') || '<p class="note">No paper names this level.</p>';
     const coll = (l.related_collections ?? []).map(r => link(r.doi ? r.url : null, r.title, `${r.id} · ${pub(r)}`, r.id)).join('');
     const shelf = [...(SECTOR_BOOKS[l.sector] ?? []), ...ALWAYS].map(s => books.get(s)).filter(Boolean)
       .map(b => link(b.doi ? b.url : null, b.title, `${b.id} · ${pub(b)}`, b.id)).join('');
     const open = textbookReading(l);
     const reading = open.length ? open.map(c => `<div class="item">${esc(c.title)}<small>${esc(c.auth)} · about ${esc(c.via.join(', '))}</small></div>`).join('')
-      : '<p class="note">No open textbook chapter is about what this floor shows (the Any map counts the chapters).</p>';
-    const ch = (data.shelf?.chapters?.[l.id] ?? []).map(t => `<div class="item">${esc(t)}<small>the Field Atlas course</small></div>`).join('') || '<p class="note">No course chapter maps this floor.</p>';
+      : '<p class="note">No open textbook chapter is about what this level shows (the Any map counts the chapters).</p>';
+    const ch = (data.shelf?.chapters?.[l.id] ?? []).map(t => `<div class="item">${esc(t)}<small>the Field Atlas course</small></div>`).join('') || '<p class="note">No course chapter maps this level.</p>';
     return `<h2>${esc(l.label)}: the papers</h2><p class="note">From Dist/PAPERS.yaml: a DOI opens the published PDF; READ IT HERE the local build, uploaded or not.</p>${papers}${coll ? `<h3>In the collected works</h3>${coll}` : ''}`
       + `<h3>The books</h3>${shelf}<h3>The course chapters</h3>${ch}<h3>The open textbooks</h3>${reading}`;
   }
   if (state.tab === 'eras') {
     const here = ERAS.filter(e => floorOf(e.level) === l.id);
-    return `<h2>${esc(l.label)}: its eras</h2><p class="note">${here.length} on this floor. Tap one to look it up; GO takes the machine there and then.</p>`
+    return `<h2>${esc(l.label)}: its eras</h2><p class="note">${here.length} on this level. Tap one to look it up; GO takes the machine there and then.</p>`
       + (here.map(e => `<button type="button" class="item${e.id === state.sel.era ? ' sel' : ''}${e.id === state.here.era ? ' here' : ''}" data-era="${e.id}">`
         + `${esc(e.time?.display ?? '')} · ${esc(e.label)} <span class="badge ${esc(e.badge)}">${esc(e.badge ?? '')}</span><small>${esc(e.summary ?? '')}</small></button>`).join('')
-        || '<p class="note">No era sits on this floor.</p>');
+        || '<p class="note">No era sits on this level.</p>');
   }
   if (state.tab === 'route') {
     const r = state.route;

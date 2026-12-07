@@ -3,9 +3,9 @@
 // fork the parent's radius cubed the sum of the children's (Murray 1926: the tree that moves a flow for the least work),
 // the flow's speed going with the radius (the same law's constant shear at the wall), so what flows in at a fork flows
 // out. The flow is the moving light: grains along the tubes, each fork sharing them by the children's r³.
-//   arteries  the arterial tree at the human floor: the blood out from a trunk to ever finer branches, red cells and a
+//   arteries  the arterial tree at the human level: the blood out from a trunk to ever finer branches, red cells and a
 //             few white ones in the stream, the walls lit
-//   plumes    mantle plumes at the planetary floor: the same tree upside down, thin tributaries in the hot layer at the
+//   plumes    mantle plumes at the planetary level: the same tree upside down, thin tributaries in the hot layer at the
 //             core's edge joining into a conduit that rises to a mushroom head under the crust; hot rock, slow
 // Each world says what it measured: the forks, and the flow in against the flow out at them. Schematic, interpretive.
 import * as THREE from 'three';
@@ -14,14 +14,14 @@ import { rng, gauss, specks, strand, tubes } from './filaments.js';
 export const PRESETS = {
   arteries: {
     name: 'THE ARTERIES', floor: 'human-vertebrate', scale: '10⁻² m', background: '#05020a', fog: ['#12040c', 0.0042], behind: false,
-    outside: false,   // on this page; the human floor's world outside the canopy stays the bone (the author's call, ISS-159)
+    outside: false,   // on this page; the human level's world outside the canopy stays the bone (the author's call, ISS-159)
     wall: '#ff3d7a', cells: ['#ff2a3a', '#dff6ff'], speed: 34, depth: 7, up: false,
     caption: 'The arterial tree: the blood out from a trunk to ever finer branches, red cells and a few white ones in the stream. One rule: at every fork the parent\'s radius cubed is the children\'s summed (Murray\'s law), the speed goes with the radius, so the flow in is the flow out. Schematic.',
     legend: [['#ff3d7a', 'ARTERIAL WALLS'], ['#ff2a3a', 'RED CELLS'], ['#dff6ff', 'WHITE CELLS']],
   },
   plumes: {
     name: 'THE MANTLE PLUMES', floor: 'planetary', scale: '10⁶ m', background: '#060201', fog: ['#1a0703', 0.0034], behind: false,
-    outside: false,   // on this page; the planetary floor's view outside stays T-2 (the grand tour's stop)
+    outside: false,   // on this page; the planetary level's view outside stays T-2 (the grand tour's stop)
     wall: '#ff8a2a', cells: ['#ffd27a', '#ff5a1a'], speed: 12, depth: 6, up: true,
     caption: 'Mantle plumes: hot rock rising from the core\'s edge, thin tributaries in the hot layer there joining into a conduit that rises three thousand kilometres to a mushroom head under the crust. The arteries\' rule upside down, the flow joining instead of parting: a picture of the rule, not a claim that the mantle keeps Murray\'s law. Schematic.',
     legend: [['#ff8a2a', 'CONDUITS'], ['#ffd27a', 'HOT ROCK RISING'], ['#ff5a1a', 'THE CORE\'S EDGE'], ['#ffb347', 'THE PLUME HEAD']],

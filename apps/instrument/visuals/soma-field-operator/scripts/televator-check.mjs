@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // televator-check.mjs: the [T]-Elevator (televator.js, ISS-121) in a real browser, every move from the brain:
-//   1. the levels view at the brain's floor: the device is there, FORWARD offers THE GREAT HALL and THE MIND
+//   1. the levels view at the brain's level: the device is there, FORWARD offers THE GREAT HALL and THE MIND
 //      CHAMBER (brain to mind at the same scale);
 //   2. FORWARD into THE MIND CHAMBER: the explorer opens at the mind, the device stays visible above it;
 //   3. in the Great Hall, FORWARD offers its doorways; THE LIMBIC GATE leads to the mind;
-//   4. WORM at the molecular floor lists the limbic system with Sherlock's scores; the jump arrives there;
-//   5. WORM at the atomic floor ranks the orbital system first (the most structure beyond the template);
-//   6. UP and DOWN change the floor by one; TIME to an era moves to the era's level;
+//   4. WORM at the molecular level lists the limbic system with Sherlock's scores; the jump arrives there;
+//   5. WORM at the atomic level ranks the orbital system first (the most structure beyond the template);
+//   6. UP and DOWN change the level by one; TIME to an era moves to the era's level;
 //   7. the moving map: MY ROUTE as a path, a playing tour's next step lit, the rooms as doors that open them;
 //   8. the phone remote (?screen=remote): the device alone on the phone, its moves drive the big screen;
 // every move tells the sound (soma-transition). Screenshots of the panel to bld/televator/ for review and
@@ -54,11 +54,11 @@ async function showEntrance(label) {
 }
 
 try {
-  // 1. the brain's floor, levels view
+  // 1. the brain's level, levels view
   await goto('level=whole-brain-cemi&lens=on&dim=4');
   ok(await page.locator('.televator').isVisible(), 'the [T]-Elevator is on screen in the levels view');
   await page.screenshot({ path: path.join(out, '0-levels-view.png') });
-  ok((await page.locator('.televator__where').innerText()).toUpperCase().includes('BRAIN'), 'it says where you are: the brain\'s floor');
+  ok((await page.locator('.televator__where').innerText()).toUpperCase().includes('BRAIN'), 'it says where you are: the brain\'s level');
   await press('[data-move="forward"]');
   ok((await view()).includes('THE GREAT HALL'), 'FORWARD at the brain offers THE GREAT HALL first');
   await shot('1-forward-brain');
@@ -81,21 +81,21 @@ try {
   await press('[data-go="forward"]');
   await page.waitForTimeout(2500);
   ok(await param('voyage') === 'thought', 'THE LIMBIC GATE leads to the mind (voyage=thought)');
-  // 4. WORM at the molecular floor
+  // 4. WORM at the molecular level
   await goto('level=molecular&lens=on&dim=4');
   await press('[data-move="worm"]');
   const molecular = await view();
-  ok(molecular.includes('THE LIMBIC SYSTEM') && molecular.includes('0.14') && molecular.includes('0.17'), 'WORM at the molecular floor lists the limbic system with Sherlock\'s scores (0.14, 0.17)');
+  ok(molecular.includes('THE LIMBIC SYSTEM') && molecular.includes('0.14') && molecular.includes('0.17'), 'WORM at the molecular level lists the limbic system with Sherlock\'s scores (0.14, 0.17)');
   ok(molecular.includes('identical in structure to the limbic'), 'the claim is quoted (P11, line 493)');
   await shot('4-worm-molecular');
   await page.locator('.televator [data-worm]', { hasText: 'THE LIMBIC SYSTEM' }).click();
   await page.waitForTimeout(4500);
   ok(await param('voyage') === 'limbic', 'the wormhole arrives at the limbic system');
-  // 5. WORM at the atomic floor: the orbital system first
+  // 5. WORM at the atomic level: the orbital system first
   await goto('level=atomic&lens=on&dim=4');
   await press('[data-move="worm"]');
   const first = await page.locator('.televator [data-worm]').first().innerText();
-  ok(first.includes('ORBITAL'), `WORM at the atomic floor ranks the orbital system first (${first.trim()})`);
+  ok(first.includes('ORBITAL'), `WORM at the atomic level ranks the orbital system first (${first.trim()})`);
   await shot('5-worm-atomic');
   // 6. UP, DOWN, TIME
   const before = await page.evaluate(() => document.querySelector('.televator__where').textContent);
@@ -105,7 +105,7 @@ try {
   ok(before !== after, `UP changes the floor (${before.trim()} -> ${after.trim()})`);
   await press('[data-move="down"]');
   await page.waitForTimeout(1500);
-  ok(await page.evaluate(() => document.querySelector('.televator__where').textContent) === before, 'DOWN comes back to the same floor');
+  ok(await page.evaluate(() => document.querySelector('.televator__where').textContent) === before, 'DOWN comes back to the same level');
   const era = await page.evaluate(() => {
     const s = document.querySelector('.televator__time input');
     s.value = String(Math.floor(Number(s.max) * 0.6));
@@ -137,15 +137,15 @@ try {
   await page.locator('.room--music [data-act="close"]').click();
   const kinds = await page.evaluate(() => window.__transitions.filter(t => t.from === 'televator').map(t => t.move));
   ok(['forward', 'worm', 'up', 'down', 'time'].every(k => kinds.includes(k)), `every move told the sound (${[...new Set(kinds)].join(', ')})`);
-  // 8. the mind palace: WHEREAMI's scale is the palace floor, and the address follows UP (the author's UAT, 1 Dec)
+  // 8. the mind palace: WHEREAMI's scale is the palace level, and the address follows UP (the author's UAT, 1 Dec)
   await goto('level=human-vertebrate&lens=on&dim=4&voyage=brain&palace=1&pf=1');
   await page.waitForTimeout(3000);
   const where = () => page.evaluate(() => document.querySelector('.whereami__out')?.textContent ?? '');
-  ok((await where()).includes('FLOOR 1 · QUANTUM FOAM') && (await where()).includes('you: FLOOR 8'), 'in the palace WHEREAMI says the palace floor (1, the quantum foam), the body at floor 8');
+  ok((await where()).includes('LEVEL 1 · QUANTUM FOAM') && (await where()).includes('you: LEVEL 8'), 'in the palace WHEREAMI says the palace level (1, the quantum foam), the body at level 8');
   await page.locator('[data-act="pup"]').first().click();
   await page.waitForTimeout(2500);
   ok(await param('pf') === '2', `the palace's UP rewrites the address (pf=${await param('pf')})`);
-  ok((await where()).includes('FLOOR 2 ·'), 'and WHEREAMI follows it to floor 2');
+  ok((await where()).includes('LEVEL 2 ·'), 'and WHEREAMI follows it to level 2');
   // 9. PLACES ▾ lists the separate pages too, above every panel (the author, 1 Dec: "i just cant find that at all")
   await goto('level=human-vertebrate&lens=on&dim=4&voyage=human');
   await page.waitForTimeout(3000);
@@ -213,7 +213,7 @@ try {
   await page.waitForTimeout(500);
   await page.locator('[data-panel-id="morphism"] .wm-titlebar button').first().click();
   await page.evaluate(() => { location.hash = 'level=stellar&lens=on&dim=4'; });
-  // the app steps between the floors a frame at a time; in software rendering a frame can take seconds: wait to land
+  // the app steps between the levels a frame at a time; in software rendering a frame can take seconds: wait to land
   await page.waitForFunction(() => /stellar/.test(location.hash), null, { timeout: 90000 }).catch(() => {});
   await page.waitForTimeout(3000);
   await page.keyboard.press('Control+Alt+1');
@@ -249,7 +249,7 @@ try {
   ok(remote.w >= 380 && remote.h >= 800 && remote.canvas, `the remote: the [T]-Elevator fills the phone (${Math.round(remote.w)}×${Math.round(remote.h)}), no canvas shown`);
   await phone.locator('[data-panel-id="televator"] [data-move="up"]').click();
   await page.waitForFunction(() => /level=compact-object/.test(location.hash), null, { timeout: 30000 }).catch(() => {});
-  ok(/level=compact-object/.test(await page.evaluate(() => location.hash)), 'the remote\'s UP: the big screen went up a floor (stellar to compact object)');
+  ok(/level=compact-object/.test(await page.evaluate(() => location.hash)), 'the remote\'s UP: the big screen went up a level (stellar to compact object)');
   await phone.screenshot({ path: path.join(out, 'remote.png') });
   await phone.close();
   ok(errors.length === 0, `no page errors${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`);

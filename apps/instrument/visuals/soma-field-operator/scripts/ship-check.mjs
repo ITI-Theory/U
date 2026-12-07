@@ -70,7 +70,7 @@ ok(s.skin === 'silver' && s.density === 40 && s.sketch === 0.25, 'the address se
 await page.click('#sh-enter');
 await page.waitForFunction(() => document.body.classList.contains('in-cockpit'), null, { timeout: 15000 });
 let c = await page.evaluate(() => window.ship.cockpit);
-ok(c.floors === 21 && c.level === 'human-vertebrate' && (await st()).view === 'cockpit', `ENTER: aboard, ${c.floors} floors on the lever, at ${c.level}`);
+ok(c.floors === 21 && c.level === 'human-vertebrate' && (await st()).view === 'cockpit', `ENTER: aboard, ${c.floors} levels on the lever, at ${c.level}`);
 const canopy = page.frameLocator('#sh-canopy');
 const frame = () => page.frames().find(f => f.url().includes('tile=canopy'));
 await page.waitForFunction(() => document.querySelector('#sh-canopy').src.includes('tile=canopy'), null, { timeout: 10000 });
@@ -106,7 +106,7 @@ if ((await page.evaluate(() => window.ship?.cockpit?.level)) !== 'stellar') {
 ok(/ITS CLOCK/.test(await page.textContent('#sh-level-clock')) && /FIELD scalar, oscillating/.test(await page.textContent('#sh-level-clock')), `the cockpit's clock and field: ${(await page.textContent('#sh-level-clock')).slice(0, 70)}`);
 { const ck = await page.evaluate(() => ({ c: window.ship?.cockpit, url: location.href, cls: document.body.className })); ok(ck.c?.level === 'stellar', `the address opens the cockpit at a floor (${ck.c?.level}; ${ck.url.split('/').pop()}; ${ck.cls})`); }
 // the 3D cockpit (cockpit3d.js; the author, 3 Dec): one screen; the dome projects THE WORLDS, a world becomes the
-// target, the televator's arc and the keys move the floor, Esc goes outside
+// target, the televator's arc and the keys move the level, Esc goes outside
 await page.goto(`${base}/ship.html?view=cockpit&level=human-vertebrate`);
 await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null, { timeout: 90000 }).catch(() => {});
 {
@@ -119,12 +119,12 @@ await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null,
     && (await page.textContent('.cp3-hud')).includes('T-3'), 'a world: 3 makes T-3 the target (the address, the HUD\'s INFO)');
   await page.locator('.cp3-tick[data-floor="0"] rect').click({ force: true });
   await page.waitForTimeout(300);
-  ok((await page.evaluate(() => window.ship.cockpit.level)) === 'quantum-foam', 'THE FLOORS\' gauge down the glass: a click on its lowest floor');
+  ok((await page.evaluate(() => window.ship.cockpit.level)) === 'quantum-foam', 'THE LEVELS\' gauge down the glass: a click on its lowest level');
   await page.keyboard.press('ArrowUp');
   await page.waitForTimeout(300);
   const up = await page.evaluate(() => window.ship.cockpit.level);
   ok(up !== 'quantum-foam' && (await page.textContent('.cp3-hud')).includes('2/21'), `↑: up a floor (${up})`);
-  // THE ROUTE: P makes this floor a waypoint, two floors down, the gauge's ▷ marks it NEXT, N flies the leg back
+  // THE ROUTE: P makes this level a waypoint, two levels down, the gauge's ▷ marks it NEXT, N flies the leg back
   await page.evaluate(() => localStorage.removeItem('soma-route'));
   const planned = await page.evaluate(() => window.ship.cockpit.level);
   await page.keyboard.press('p');
@@ -132,7 +132,7 @@ await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null,
   await page.keyboard.press('ArrowDown');
   await page.waitForTimeout(300);
   let pl = await page.evaluate(() => window.ship.cockpit.cockpit3d.plan);
-  ok(pl.floors.join() === planned && pl.next?.floor === planned && (await page.textContent('.cp3-hud')).includes('NEXT'), `the route: P makes ${planned} a waypoint, ▷ NEXT on the floors' gauge`);
+  ok(pl.floors.join() === planned && pl.next?.floor === planned && (await page.textContent('.cp3-hud')).includes('NEXT'), `the route: P makes ${planned} a waypoint, ▷ NEXT on the levels' gauge`);
   ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.journey)).join() === 'now,waypoint', 'the journey round the table: NOW, then the NEXT dome');
   await page.keyboard.press('n');
   await page.waitForFunction(p => window.ship.cockpit.level === p && window.ship.cockpit.cockpit3d.plan.floors.length === 0, planned, { timeout: 60000 }).catch(() => {});
@@ -150,7 +150,7 @@ await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null,
   await page.keyboard.press('Escape');
   ok((await st()).view === 'dock' && !(await page.evaluate(() => window.ship.cockpit.cockpit3d.running)), 'Esc: outside, the cockpit stopped');
 }
-// THE GRAND TOUR (route-default.js), flown 40 times faster (?tourspeed=40): a cruise at each floor, an ILS approach to a
+// THE GRAND TOUR (route-default.js), flown 40 times faster (?tourspeed=40): a cruise at each level, an ILS approach to a
 // televator, the jump through it, on to the end in the cell; ■ comes back
 await page.evaluate(() => localStorage.removeItem('soma-route'));
 await page.goto(`${base}/ship.html?view=cockpit&tourspeed=40`, { timeout: 120000 });
@@ -164,7 +164,7 @@ ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.tour.log)).includes(
 await page.waitForFunction(() => window.ship.cockpit.cockpit3d.tour.phase === 'arrived', null, { timeout: 420000 }).catch(() => {});
 const tl = await page.evaluate(() => window.ship.cockpit.cockpit3d.tour.log);
 ok((await page.evaluate(() => window.ship.cockpit.level)) === 'molecular' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.outside)) === 'cytoplasm' && tl.filter(x => x === 'jump').length === 8,
-  `the tour flown down nine floors to its end, the cytoplasm outside (${tl.join(' ')})`);
+  `the tour flown down nine levels to its end, the cytoplasm outside (${tl.join(' ')})`);
 await page.click('.cp3-taskbar [data-run="stop"]');
 await page.waitForFunction(() => window.ship.cockpit.level === 'cosmic-web', null, { timeout: 15000 }).catch(() => {});
 ok((await page.evaluate(() => window.ship.cockpit.level)) === 'cosmic-web' && (await page.evaluate(() => window.ship.cockpit.cockpit3d.plan.next?.floor)) === 'cosmic-filaments', '■: back at the cosmic web, the route as it was');
@@ -187,14 +187,14 @@ ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.look)) === 'neon', '
 await page.evaluate(() => { localStorage.setItem('soma-bio-look', 'warm'); dispatchEvent(new CustomEvent('soma-bio-look', { detail: 'warm' })); });
 ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.look)) === 'warm', 'WARM: set, and the cockpit reads it');
 await page.evaluate(() => { localStorage.setItem('soma-bio-look', 'neon'); dispatchEvent(new CustomEvent('soma-bio-look', { detail: 'neon' })); });
-// THE GENERATORS outside the canopy, floor by floor (worlds.js): the neurons at the brain, the bone at the human floor
+// THE GENERATORS outside the canopy, level by floor (worlds.js): the neurons at the brain, the bone at the human level
 await page.goto(`${base}/ship.html?view=cockpit&level=human-vertebrate`, { timeout: 120000 });
 await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null, { timeout: 90000 }).catch(() => {});
-ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.outside)) === 'bone', 'at the human floor, outside the canopy the bone (foam.js)');
+ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.outside)) === 'bone', 'at the human level, outside the canopy the bone (foam.js)');
 ok((await page.evaluate(() => window.ship.cockpit.nowHolo ?? window.ship.cockpit.cockpit3d.nowHolo)) > 100, 'the NOW dome: the foam\'s rule in small');
 await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown');
 await page.waitForFunction(() => window.ship.cockpit.cockpit3d.outside === 'cytoplasm', null, { timeout: 20000 }).catch(() => {});
-ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.outside)) === 'cytoplasm', 'three floors down, at the molecules: the cytoplasm (cloud.js)');
+ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.outside)) === 'cytoplasm', 'three levels down, at the molecules: the cytoplasm (cloud.js)');
 // back to a light floor (the stars) for the rest: on SwiftShader a raymarched world takes seconds a frame
 await page.goto(`${base}/ship.html?view=cockpit&level=stellar`);
 await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null, { timeout: 90000 }).catch(() => {});
@@ -237,7 +237,7 @@ const lv0 = await page.evaluate(() => window.ship.cockpit.level);
 await page.keyboard.press('ArrowDown');
 await page.waitForFunction(() => window.ship.cockpit.cockpit3d.jump.busy, null, { timeout: 15000 }).catch(() => {});   // it starts on the next frame
 await page.waitForFunction(() => !window.ship.cockpit.cockpit3d.jump.busy && window.ship.cockpit.cockpit3d.jump.shield < 0.1, null, { timeout: 15000 }).catch(() => {});
-v3 = await cv(); ok(v3.jump.style === 'shield' && v3.jump.peak > 0.9, `SHIELD: the force field closed during the jump (its peak ${v3.jump.peak})`); ok(!v3.jump.busy && v3.jump.shield < 0.1 && (await page.evaluate(() => window.ship.cockpit.level)) !== lv0, 'SHIELD: open again, a floor down');
+v3 = await cv(); ok(v3.jump.style === 'shield' && v3.jump.peak > 0.9, `SHIELD: the force field closed during the jump (its peak ${v3.jump.peak})`); ok(!v3.jump.busy && v3.jump.shield < 0.1 && (await page.evaluate(() => window.ship.cockpit.level)) !== lv0, 'SHIELD: open again, a level down');
 await page.click('.cp3-taskbar [data-bar="field"]');
 await page.waitForFunction(() => window.ship.cockpit.cockpit3d.jump.shield > 0.8, null, { timeout: 8000 }).catch(() => {});
 v3 = await cv(); ok(v3.jump.byHand && v3.jump.shield > 0.8, '⛨: the field closed by hand');
@@ -247,20 +247,20 @@ await page.click('.cp3-taskbar [data-bar="stereo"]');
 v3 = await cv(); ok(v3.stereo === 'half' && !v3.hudShown && (await page.evaluate(() => localStorage.getItem('soma-stereo'))) === 'half', '3D: HALF (side by side), the HUD hidden, the app\'s setting');
 await page.click('.cp3-taskbar [data-bar="stereo"]'); await page.click('.cp3-taskbar [data-bar="stereo"]');
 v3 = await cv(); ok(v3.stereo === 'off' && v3.hudShown, '3D: FULL, then OFF, the HUD back');
-// THE MICRO ZOOM: the wheel on the view shrinks the vessel a little (the world grows), a line on THE FLOORS; a floor resets it
+// THE MICRO ZOOM: the wheel on the view shrinks the vessel a little (the world grows), a line on THE LEVELS; a level resets it
 await page.mouse.move(640, 300);
 for (let i = 0; i < 6; i++) await page.mouse.wheel(0, -80);
 await page.waitForTimeout(300);
-v3 = await cv(); ok(v3.micro > 0.3 && (await page.locator('.cp3-hud .cp3-micro').count()) === 1, `the micro zoom: the vessel a little smaller (${v3.micro.toFixed(2)}), its line on THE FLOORS`);
+v3 = await cv(); ok(v3.micro > 0.3 && (await page.locator('.cp3-hud .cp3-micro').count()) === 1, `the micro zoom: the vessel a little smaller (${v3.micro.toFixed(2)}), its line on THE LEVELS`);
 await page.keyboard.press('ArrowDown');
 await page.waitForFunction(() => window.ship.cockpit.cockpit3d.micro === 0, null, { timeout: 8000 }).catch(() => {});
-v3 = await cv(); ok(v3.micro === 0, 'a floor down: the micro zoom reset');
+v3 = await cv(); ok(v3.micro === 0, 'a level down: the micro zoom reset');
 // STAND (the default) or SEAT, kept
 ok(v3.pose === 'stand', 'standing by default');
 await page.click('.cp3-taskbar [data-bar="pose"]');
 v3 = await cv(); ok(v3.pose === 'seat' && (await page.evaluate(() => localStorage.getItem('soma-cockpit-pose'))) === 'seat', 'SEAT, kept');
 await page.click('.cp3-taskbar [data-bar="pose"]');
-// the film's shrink (phase 4): from the dock to a floor, aboard at the end
+// the film's shrink (phase 4): from the dock to a level, aboard at the end
 await page.goto(`${base}/ship.html?skin=field`);
 await page.waitForFunction(() => window.ship && document.querySelector('#sh-shrink-to').options.length === 21, null, { timeout: 30000 });
 await page.selectOption('#sh-shrink-to', 'cellular-synaptic');
@@ -270,10 +270,10 @@ await page.screenshot({ path: `${out}shrink.png` });
 await page.waitForFunction(() => document.body.classList.contains('in-cockpit'), null, { timeout: 15000 }).catch(() => {});
 ok((await page.evaluate(() => window.ship.cockpit)).level === 'cellular-synaptic' && (await st()).view === 'cockpit', 'SHRINK: the ship grows small, the world large; aboard at the cell');
 ok((await page.evaluate(() => window.ship.form)).id === 'bacterium', `on the way it became the cell's own body: ${(await page.evaluate(() => window.ship.form)).name}`);
-// BECOME: each floor's own body, morphed through the field; the landscape's marble and glider; the address keeps it
+// BECOME: each level's own body, morphed through the field; the landscape's marble and glider; the address keeps it
 await page.goto(`${base}/ship.html?skin=field`);
 await page.waitForFunction(() => window.ship && document.querySelector('#sh-become').options.length > 20, null, { timeout: 30000 });
-ok(await page.evaluate(() => document.querySelector('#sh-become').options.length) === 24, 'BECOME: the ship, the 21 floors\' bodies, the marble and the glider');
+ok(await page.evaluate(() => document.querySelector('#sh-become').options.length) === 24, 'BECOME: the ship, the 21 levels\' bodies, the marble and the glider');
 await page.selectOption('#sh-become', 'pulsar');
 await page.waitForTimeout(500);
 const mid = await page.evaluate(() => window.ship.form);

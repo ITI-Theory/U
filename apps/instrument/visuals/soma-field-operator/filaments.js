@@ -10,7 +10,7 @@
 //   web   the cosmic web: clusters of galaxies as nodes, the filaments between them (the same k nearest neighbours),
 //         galaxies strewn along them, matter flowing in towards the clusters, the voids between
 // Schematic and interpretive: the right parts in the right relations, not to scale or count. Each scene says so.
-// Used by filaments.html (a page each) and the 3D cockpit (outside the canopy at those floors). Its helpers (the strand,
+// Used by filaments.html (a page each) and the 3D cockpit (outside the canopy at those levels). Its helpers (the strand,
 // the glowing tubes, specks, riders) are shared by the other generators: branches.js, foam.js, cloud.js (worlds.js).
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';

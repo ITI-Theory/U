@@ -1,7 +1,7 @@
 // pages.js: THE MAP of the Soma Machine (ISS-150; the author, 1 Dec: "the whole app needs structure ... suddenly there is
 // mini golf and???"). Five sections; every place and every page in exactly one (3 Dec, held against the Cyc overview,
 // sherlock/AnyMap: THE MACHINE kept its scenes, the score and the vessel, and THE TOOLS took the pages that show no
-// place, which rightly have no class; the 21 floors are the fifth axis, THE SCALE, across all of them: FLOORS below); a room (mini golf, the cathedral, the
+// place, which rightly have no class; the 21 levels are the fifth axis, THE SCALE, across all of them: LEVELS below); a room (mini golf, the cathedral, the
 // cockpit) said as a room of its place. One list for everything that names places: the main app's PLACES ▾ and its
 // top bar (explorer.js, main.js), every page's strip (pagenav.js) and the look's accent per section (theme.js).
 //   stops   the main app's places (explorer.js STOPS), each with its rooms: [place key, label] (data-place stop:key)
@@ -55,7 +55,7 @@ export const MAP = [
       ['chart.html', 'THE CHART TABLE'], ['library.html', 'THE LIBRARY'], ['efb.html', 'THE EFB'], ['keys.html', 'THE KEYS'], ['sideways.html', 'SIDEWAYS'],
       ['overview.html', 'THE OVERVIEW']] },
 ];
-// THE SCALE (3 Dec): the fifth axis, the 21 floors, largest first, as the ELEVATOR lists them; each a link to the level
+// THE SCALE (3 Dec): the fifth axis, the 21 levels, largest first, as the ELEVATOR lists them; each a link to the level
 // view at that floor (leaving the place: page-windows.js reads an empty `voyage=` as none)
 export const scaleLink = id => `index.html#level=${id}&voyage=`;
 

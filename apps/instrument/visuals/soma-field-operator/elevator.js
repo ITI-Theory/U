@@ -1,10 +1,10 @@
 // elevator.js: the zoom as a lift (ISS-052). The levels of the current model are the
-// floors, smallest at the bottom; the car rides the app's own zoom (state.visualScale),
-// so the ride is the level view's animation, not a copy. Each floor shows its length
+// levels, smallest at the bottom; the car rides the app's own zoom (state.visualScale),
+// so the ride is the level view's animation, not a copy. Each level shows its length
 // scale, the dimension layers it has (4/8/11) and its claim badges (physical, field,
-// mind: SOURCED or INTERPRETIVE). Floors with a close-up in the mind-body explorer have
+// mind: SOURCED or INTERPRETIVE). Levels with a close-up in the mind-body explorer have
 // STEP OUT; the explorer's STEP BACK IN returns here. Above the shaft the law that does
-// not change between floors, (∇² + k²) G = δ, and the floor's carrier field.
+// not change between levels, (∇² + k²) G = δ, and the level's carrier field.
 // Three elevators, one per axis of the field (ISS-101): SCALE (the zoom, above), DIMENSION (D1 to
 // D11 in the model's bands, P20 and P14: spacetime D1-4, the propagator space D5-7, the limbic
 // hinge D8, the cortical mind field D9-11; the limbic view is its picture) and FREQUENCY (the
@@ -16,7 +16,7 @@ import { BANDS } from './explorer.js';
 import { rooted } from './who.js';
 
 const ROW = 28;
-// the dimension floors, top first: d, the band, its layer button (4/8/11) and where it opens
+// the dimension levels, top first: d, the band, its layer button (4/8/11) and where it opens
 const DIM_FLOORS = [
   { d: 11, band: 'MIND · cortical field (D9-11)', dim: 11, stop: 'thought' },
   { d: 10, band: 'MIND · cortical field (D9-11)', dim: 11, stop: 'thought' },
@@ -44,7 +44,7 @@ const scaleText = exponent => (exponent === null || exponent === undefined ? '' 
 export function createElevator(hooks = {}) {
   const element = document.createElement('section');
   element.className = 'elevator';
-  element.setAttribute('aria-label', 'Elevator: the zoom as floors');
+  element.setAttribute('aria-label', 'Elevator: the zoom as levels');
   element.innerHTML = `
     <nav class="elevator__axes" role="tablist" aria-label="Three elevators">
       <button type="button" data-axis="scale" class="active" title="SCALE: the zoom, a cell to the cosmos">SCALE</button>
@@ -52,7 +52,7 @@ export function createElevator(hooks = {}) {
       <button type="button" data-axis="frequency" title="FREQUENCY: the brain's rhythms by EEG band (sourced); the RADIO is ROOTED's">FREQUENCY</button>
     </nav>
     <div class="elevator__axis" data-panel="dimension" hidden>
-      <p class="elevator__note">The model's eleven dimensions in three bands (P20; the limbic hinge, P14): D1-4 spacetime, physically real; D5-7 the propagator space; D8 the limbic hinge; D9-11 the cortical mind field. A type correspondence, not physical M-theory (derived under assumptions). A floor opens its picture at its layer.</p>
+      <p class="elevator__note">The model's eleven dimensions in three bands (P20; the limbic hinge, P14): D1-4 spacetime, physically real; D5-7 the propagator space; D8 the limbic hinge; D9-11 the cortical mind field. A type correspondence, not physical M-theory (derived under assumptions). A level opens its picture at its layer.</p>
       <ol class="elevator__dims">${DIM_FLOORS.map(f => `<li><button type="button" data-dfloor="${f.d}" class="${f.d === 8 ? 'is-hinge' : ''}"><b>D${f.d}</b> <span>${f.band}</span></button></li>`).join('')}</ol>
     </div>
     <div class="elevator__axis" data-panel="frequency" hidden>
@@ -67,7 +67,7 @@ export function createElevator(hooks = {}) {
       </fieldset>
     </div>
     <header class="elevator__hud" data-panel="scale">
-      <div class="elevator__law" title="The same law on every floor; only the substrate and the boundary change">(∇² + k²) G = δ</div>
+      <div class="elevator__law" title="The same law on every level; only the substrate and the boundary change">(∇² + k²) G = δ</div>
       <div class="elevator__readout" aria-live="polite"></div>
       <div class="elevator__field"></div>
     </header>
@@ -168,7 +168,7 @@ export function createElevator(hooks = {}) {
     if (floor) hooks.onFloor?.(Number(floor.dataset.floor));
   });
 
-  // carIndex: continuous floor position of the car; currentId: the floor it is heading for
+  // carIndex: continuous level position of the car; currentId: the level it is heading for
   function update({ carIndex, currentId, moving }) {
     if (!floors.length) return;
     const top = Math.round((floors.length - 1 - carIndex) * ROW);
@@ -182,7 +182,7 @@ export function createElevator(hooks = {}) {
     }
     const target = floors.find(f => f.id === currentId);
     const near = floors[Math.max(0, Math.min(floors.length - 1, Math.round(carIndex)))];
-    let text = `FLOOR ${floors.indexOf(target) + 1} / ${floors.length} · ${target?.label ?? ''} · ℓ ≈ ${scaleText(target?.exponent)}${target?.tau ? ` · τ ≈ ${target.tau}` : ''}`;
+    let text = `LEVEL ${floors.indexOf(target) + 1} / ${floors.length} · ${target?.label ?? ''} · ℓ ≈ ${scaleText(target?.exponent)}${target?.tau ? ` · τ ≈ ${target.tau}` : ''}`;
     if (moving && target && near && target.exponent !== null && near.exponent !== null && target.id !== near.id) {
       const d = target.exponent - near.exponent;
       text = `RIDING ${d >= 0 ? 'UP' : 'DOWN'} · scale ×10^${fmt(d)} · k ×10^${fmt(-d)} · ${near.label} → ${target.label}`;

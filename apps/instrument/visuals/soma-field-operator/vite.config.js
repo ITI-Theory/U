@@ -34,7 +34,7 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL("./index.html", import.meta.url)),
         overview: fileURLToPath(new URL("./overview.html", import.meta.url)),
-        // a Morris-Thorne wormhole, ray-traced (ISS-095), from the compact-object floor
+        // a Morris-Thorne wormhole, ray-traced (ISS-095), from the compact-object level
         wormhole: fileURLToPath(new URL("./wormhole.html", import.meta.url)),
         // the layout tree as tiles (ISS-143)
         tiles: fileURLToPath(new URL("./tiles.html", import.meta.url)),

@@ -2,7 +2,7 @@
 // from within"). One rule at two ends of the zoom: a density made of noise at several scales (fractal: each octave half
 // the size and half the weight), lit by sources inside it, the light falling off through the medium it crosses.
 // Raymarched in a shell round the ship (a volume, no surfaces), the ship's own field keeping a bubble clear.
-//   cytoplasm  the crowded inside of a cell at the molecular floor: a glowing haze of proteins, ribosomes as the bright
+//   cytoplasm  the crowded inside of a cell at the molecular level: a glowing haze of proteins, ribosomes as the bright
 //              grains, the light from fluorescent labels in it (GFP green, a red, a blue), thick and close
 //   nebula     an emission nebula in the galactic disc: hydrogen glowing red (H-alpha) and oxygen teal round the hot
 //              young stars inside it that light it, dark dust lanes across, the same noise a light year across

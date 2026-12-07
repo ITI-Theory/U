@@ -1,4 +1,4 @@
-// deep.js: THE WORLDS, phase 3 (deep.html; ISS-148): the deep sky as made-up forms on their floors, from their specs in
+// deep.js: THE WORLDS, phase 3 (deep.html; ISS-148): the deep sky as made-up forms on their levels, from their specs in
 // registry/worlds.yaml (d1 to d18; SpaceEngine's words where it has them). Abstract by rule: no real object, but the
 // physics underneath is the real one:
 //   stars by spectral class (colour from temperature, limb darkening, granulation; the main sequence's typical values;
@@ -23,8 +23,8 @@ const obj = DEEP.find(w => w.id === (params.get('obj') ?? 'd1')) ?? DEEP[0];
 let seed = Number(params.get('seed') ?? 7);
 
 const G = 6.674e-11, MSUN = 1.989e30, RSUN = 6.957e8, C = 2.998e8, LY = 9.461e15, YEAR = 3.156e7;
-const FLOORS = [['stellar', 'STELLAR · FLOOR 14'], ['compact-object', 'COMPACT OBJECTS · FLOOR 15'], ['galactic-disc', 'GALACTIC DISC · FLOOR 16'],
-  ['galactic-halo', 'GALACTIC HALO · FLOOR 17'], ['galaxy-cluster', 'GALAXIES · FLOOR 18']];
+const FLOORS = [['stellar', 'STELLAR · LEVEL 14'], ['compact-object', 'COMPACT OBJECTS · LEVEL 15'], ['galactic-disc', 'GALACTIC DISC · LEVEL 16'],
+  ['galactic-halo', 'GALACTIC HALO · LEVEL 17'], ['galaxy-cluster', 'GALAXIES · LEVEL 18']];
 const fmt = (x, d = 2) => x >= 1e4 || (x < 0.01 && x > 0) ? x.toExponential(d).replace('e+', 'e') : x.toLocaleString(undefined, { maximumFractionDigits: d });
 
 // the main sequence's typical values by class (temperature K, mass, radius and luminosity in suns)
@@ -534,7 +534,7 @@ const BUILD = { Star: buildStar, Barycenter: buildBinary, WhiteDwarf: buildWhite
   Cluster: buildCluster, Nebula: buildNebula, Galaxy: buildGalaxy };
 BUILD[obj.kind](obj);
 
-// the picker, by floor
+// the picker, by level
 $('dp-pick').innerHTML = FLOORS.map(([f, label]) => {
   const items = DEEP.filter(w => w.floor === f);
   return items.length ? `<div><div class="grp">${label}</div><div class="row">${items.map(w => `<a href="./deep.html?obj=${w.id}" class="${w.id === obj.id ? 'on' : ''}" title="${w.note.replace(/"/g, '&quot;')}">${w.name} · ${short(w)}</a>`).join('')}</div></div>` : '';

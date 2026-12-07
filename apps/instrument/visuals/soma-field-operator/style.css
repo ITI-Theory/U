@@ -667,7 +667,7 @@ body.explorer-open:not(.explorer-tiled):has(.whereami:not(.whereami--folded)) .e
 .explorer__pop.is-dive img { display: none; max-height: 44vh; }
 .explorer__pop.is-dive.show-picture img { display: inline-block; }
 .explorer__pop-nav { display: flex; gap: 10px; }
-/* the great hall's elevator: the floors, top first */
+/* the great hall's elevator: the levels, top first */
 .explorer__lift { position: absolute; z-index: 7; right: 4vw; top: 12vh; width: min(420px, 90vw); max-height: 76vh; overflow: auto; padding: 14px 16px; border: 1px solid rgba(94,231,255,.5); background: rgba(6,8,20,.86); }
 .explorer__lift h2 { margin: 0 0 10px; color: #5ee7ff; font: 700 12px/1.3 'Space Mono', monospace; letter-spacing: .1em; }
 .explorer__lift-floors { display: grid; gap: 4px; margin-bottom: 10px; }
@@ -717,7 +717,7 @@ body.explorer-open:not(.explorer-tiled):has(.whereami:not(.whereami--folded)) .e
    with no saved position (a saved position is inline and wins) */
 .levels-bar { position: fixed; z-index: 120; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 250px 8px 12px; background: linear-gradient(rgba(5,7,14,.92), rgba(5,7,14,.6)); border-bottom: 1px solid rgba(94,231,255,.25); font: 700 11px/1.2 'Space Mono', monospace; }
 .levels-bar__title { color: #5ee7ff; letter-spacing: .12em; text-shadow: 0 0 12px rgba(94,231,255,.5); }
-/* the floor's name kept short (an ellipsis, the whole name on hover), so the bar keeps to one row (3 Dec: TOOLS and SCALE) */
+/* the level's name kept short (an ellipsis, the whole name on hover), so the bar keeps to one row (3 Dec: TOOLS and SCALE) */
 .levels-bar__crumb { color: #ff7ad9; letter-spacing: .06em; max-width: 18ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .levels-bar__places { display: flex; flex-wrap: wrap; gap: 8px; }
 /* the bar's sections (ISS-150): a button each, the drop-down its places, rooms and pages */
@@ -771,7 +771,7 @@ body.explorer-open:not(.explorer-tiled):has(.whereami:not(.whereami--folded)) .e
 .explorer__editor canvas { width: 100%; height: auto; display: block; cursor: ns-resize; touch-action: none; }
 .explorer__editor-why { display: flex; gap: 8px; align-items: center; color: #ffd166; margin: 6px 0; }
 .explorer__editor-why input { flex: 1; font: inherit; color: #e8eefc; background: rgba(0,0,0,.6); border: 1px solid rgba(255,209,102,.4); padding: 3px 6px; }
-/* walk into a tower (ISS-071): the module's code rain behind its floors */
+/* walk into a tower (ISS-071): the module's code rain behind its levels */
 .explorer__tower { position: absolute; right: 14px; top: calc(var(--xbar, 42px) + 42px); bottom: 14px; width: min(520px, 46vw); overflow: hidden; background: rgba(2,6,12,.9); border: 1px solid rgba(86,240,162,.55); box-shadow: 0 0 28px rgba(86,240,162,.18); z-index: 3; }
 .explorer__rain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
 .explorer__tower-body { position: relative; height: 100%; overflow-y: auto; padding: 12px 16px; font-size: 12px; line-height: 1.5; }
@@ -817,7 +817,7 @@ body.explorer-open:not(.explorer-tiled):has(.whereami:not(.whereami--folded)) .e
 .explorer-open .screen-role { z-index: 210; top: auto; bottom: 10px; }
 @media (max-width: 760px) { .explorer__card { max-width: none; right: 14px; } .explorer__phi input { width: 100px; } }
 
-/* Elevator (elevator.js, ISS-052): the zoom as floors, the car rides the zoom. */
+/* Elevator (elevator.js, ISS-052): the zoom as levels, the car rides the zoom. */
 .elevator { position: fixed; z-index: 30; right: 16px; top: 96px; width: 400px; max-height: calc(100vh - 180px); overflow: auto; padding: 10px 12px; color: var(--text); background: rgba(5,7,14,.82); border: 1px solid rgba(20,229,255,.4); font-family: 'Space Mono', monospace; }
 .elevator__hud { margin-bottom: 8px; }
 .elevator__law { color: #f6c75a; font-size: 14px; letter-spacing: .08em; text-align: center; padding: 4px 0; border-bottom: 1px solid rgba(246,199,90,.25); }
@@ -1434,8 +1434,8 @@ body.is-dreaming .dream-veil { opacity: 1; }
 .book-panel__label.is-open-hypothesis { background: #5c6680; color: #eaf5ff; } .book-panel__label.is-derived-under-assumptions { background: #ffa040; }
 .book-panel__line { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed rgba(255,59,206,.35); pointer-events: none; display: none; }
 .book-panel[data-mode="side"] .book-panel__line { display: block; }
-/* The self-model (self-model.js, ISS-142, idea 5): the machine inside itself, floor under floor. Each copy is a
-   whole machine drawn at 1600 x 900 and shrunk, so a floor down is the same picture, smaller. */
+/* The self-model (self-model.js, ISS-142, idea 5): the machine inside itself, level under level. Each copy is a
+   whole machine drawn at 1600 x 900 and shrunk, so a level down is the same picture, smaller. */
 .self-model { position: fixed; right: 18px; bottom: 60px; z-index: 44; width: 480px; height: 300px; margin: 0;
   border: 1px solid rgba(20,229,255,.5); border-radius: 6px; background: #05070e; overflow: hidden; box-shadow: 0 0 30px rgba(20,229,255,.18); }
 .self-model iframe { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; border: 0; transform: scale(.3); transform-origin: 0 0; pointer-events: none; }

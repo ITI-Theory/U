@@ -48,7 +48,7 @@ for (const r of ['screened', 'oscillating', 'by-level', 'undecided']) {
   await page.waitForTimeout(300);
   ok(await drawn() === r && await hashHas('reading') === (r === 'undecided' ? null : r), `READING ${r}: drawn, hash ${await hashHas('reading')}`);
 }
-// BY LEVEL is the floor's own form (TTheory/Reading.lean): the gravity question's halo obeys Poisson (k = 0), so
+// BY LEVEL is the level's own form (TTheory/Reading.lean): the gravity question's halo obeys Poisson (k = 0), so
 // neither sign is drawn, only Newton and GR
 await choose('#reading-mode', 'by-level');
 await page.waitForTimeout(300);
@@ -226,16 +226,16 @@ await choose('#book-mode', 'off');
 
 // SELF
 await choose('#self-mode', 'nest');
-// each floor is a whole copy of the machine: in software rendering two of them can take more than 14 s to load
+// each level is a whole copy of the machine: in software rendering two of them can take more than 14 s to load
 for (let k = 0; k < 60 && !page.frames().some(fr => /selffloor=2/.test(fr.url())); k++) await page.waitForTimeout(1000);
 await page.waitForTimeout(4000);
 const floors = await page.evaluate(() => document.querySelector('.self-model iframe')?.getAttribute('src') ?? '');
 const f1 = page.frames().find(fr => /selffloor=1/.test(fr.url()));
 const f2 = page.frames().find(fr => /selffloor=2/.test(fr.url()));
 const empty = f2 ? await f2.evaluate(() => document.querySelector('.self-model__empty')?.textContent ?? '').catch(() => '') : '';
-ok(/selffloor=1/.test(floors) && await hashHas('self') === 'nest', 'SELF nest: floor 1, a live copy of the machine; hash self=nest');
-ok(Boolean(f1) && Boolean(f2), 'SELF: floor 1 holds floor 2 (maps nest)');
-ok(/never here/.test(empty), 'SELF: the last floor is empty and says why (no floor holds the whole of itself)');
+ok(/selffloor=1/.test(floors) && await hashHas('self') === 'nest', 'SELF nest: level 1, a live copy of the machine; hash self=nest');
+ok(Boolean(f1) && Boolean(f2), 'SELF: level 1 holds level 2 (maps nest)');
+ok(/never here/.test(empty), 'SELF: the last level is empty and says why (no level holds the whole of itself)');
 const others = await page.evaluate(() => ({ book: document.querySelector('.book-panel').hidden, hall: document.querySelector('.hall-map').hidden,
   sel: document.querySelector('#book-mode').value, hash: location.hash }));
 ok(others.book && others.hall, `SELF leaves the other settings alone (book ${others.sel}; ${others.hash.slice(0, 90)})`);
@@ -265,7 +265,7 @@ const bar = await page.evaluate(() => { const el = document.querySelector('.eye-
 if (process.env.BAR_SHOT) await page.screenshot({ path: process.env.BAR_SHOT });
 ok(/eye-hud--bar/.test(bar.cls) && bar.x <= 1 && bar.w >= 1590 && bar.bottom <= 1 && bar.h < 60, `HUD BAR: along the bottom, one line (${Math.round(bar.w)}×${Math.round(bar.h)})`);
 ok(/LEVEL/.test(bar.text) && /HDG/.test(bar.text), 'HUD BAR: the scale and the flight instruments together');
-ok(/N\(σ\)\s*0\s*SCALAR · OSCILLATING/.test(bar.text), `HUD: the field's rank N(σ) beside ℓ, with its form (the stellar floor: ${(bar.text.match(/N\(σ\)[^A-Z]*[A-Z]+ · [A-Z]+/) || ['none'])[0]})`);
+ok(/N\(σ\)\s*0\s*SCALAR · OSCILLATING/.test(bar.text), `HUD: the field's rank N(σ) beside ℓ, with its form (the stellar level: ${(bar.text.match(/N\(σ\)[^A-Z]*[A-Z]+ · [A-Z]+/) || ['none'])[0]})`);
 ok(bar.look === 'reticle', `APERTURE: the reticle reaches the eye (${bar.look})`);
 await page.evaluate(() => { location.hash = 'level=stellar&dim=4&hud=scale&aperture=round'; });
 await page.waitForTimeout(800);
@@ -334,7 +334,8 @@ ok(starBeats === 0 && offBeats === 0, `HEART BEAT: none at the star (${starBeats
 // THE IDLE PAUSE (idle.js; ISS-160): SETTINGS › IDLE PAUSE, 15 minutes by default, kept; paused, the drawing stops
 // (requestAnimationFrame held) under a veil; a key goes on; a tour playing is watched, not idle
 {
-  const frames = () => page.evaluate(() => new Promise(r => { let n = 0; const t0 = performance.now(); (function f() { n++; if (performance.now() - t0 < 1500) requestAnimationFrame(f); })(); setTimeout(() => r(n), 2000); }));
+  // frames drawn within ms, stopping at 3: a software renderer under load can take a second a frame
+  const frames = (ms = 20000) => page.evaluate(ms => new Promise(r => { let n = 0, done = false; const end = () => { if (!done) { done = true; r(n); } }; (function f() { n++; if (n >= 3) end(); else if (!done) requestAnimationFrame(f); })(); setTimeout(end, ms); }), ms);
   const set = v => page.evaluate(x => { const s = document.getElementById('idle-minutes'); s.value = x; s.dispatchEvent(new Event('change')); }, v);
   const first = await page.evaluate(() => [document.getElementById('idle-minutes').value, window.somaIdle.minutes]);
   await set('60');
@@ -343,7 +344,7 @@ ok(starBeats === 0 && offBeats === 0, `HEART BEAT: none at the star (${starBeats
   ok(first.join() === '15,15' && kept.join() === '60,60', `IDLE PAUSE: 15 minutes by default, a choice kept (${first} then ${kept})`);
   const before = await frames();
   await page.evaluate(() => window.somaIdle.pause());
-  const during = await frames();
+  const during = await frames(3000);
   const veil = await page.evaluate(() => getComputedStyle(document.querySelector('.soma-idle-veil')).display);
   await page.keyboard.press('Shift');
   await page.waitForTimeout(300);

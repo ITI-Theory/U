@@ -1,6 +1,6 @@
 // currents-check.mjs: the currents at every floor (currents.js, registry/currents.yaml; ISS-127). First the fields
 // themselves (a wind blows out, infall falls in, a disc turns, the rolls and the circulation neither pile up nor empty),
-// then the layer in the Soma Machine: CURRENTS on a floor draws its flow and names its source; a floor with none says
+// then the layer in the Soma Machine: CURRENTS on a level draws its flow and names its source; a level with none says
 // so. Screenshots bld/currents-*.png. Usage: npm run check:currents.
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
@@ -19,7 +19,7 @@ const pts = [[0.13, -0.4], [0.7, 0.3], [-0.55, 0.8], [0.02, 0.05]];
 ok(pts.every(([x, y]) => Math.abs(div('convection', x, y)) < 1e-3 && Math.abs(div('loop', x, y)) < 1e-3), 'the rolls and the circulation neither pile up nor empty (no divergence)');
 const v = (x, y) => Math.hypot(...velocity('expansion', x, y, 1));
 ok(Math.abs(v(0.6, 0) / v(0.3, 0) - 2) < 1e-9, 'the Hubble law: twice as far, twice as fast');
-ok(Object.keys(currents.flows).length >= 18 && Object.values(currents.flows).every(f => f.flow && f.pattern && f.source && f.what), `${Object.keys(currents.flows).length} floors with a flow, each with its source`);
+ok(Object.keys(currents.flows).length >= 18 && Object.values(currents.flows).every(f => f.flow && f.pattern && f.source && f.what), `${Object.keys(currents.flows).length} levels with a flow, each with its source`);
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const server = await createServer({ root, server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });

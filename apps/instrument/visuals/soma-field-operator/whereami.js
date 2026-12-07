@@ -1,6 +1,6 @@
 // whereami.js: WHEREAMI (ISS-110, author 16 Oct: "a moving map ... whereami in bash: time, place,
 // scale, body part"). A small terminal readout, live: the time, the place (the stop and the place
-// in it), the scale (the floor of the zoom and its length), the part of the body, the layer and
+// in it), the scale (the level of the zoom and its length), the part of the body, the layer and
 // the field. Read from the address, so it is the same in every view. Click the prompt to fold it.
 
 import { levels, models } from './generated/app-data.js';
@@ -17,7 +17,7 @@ const BODY = {
 const PLACE = (stop, p) => {
   if (p.get('hall') === '1') return { brain: 'GREAT HALL', body: 'THE HEART', neuron: 'THE SOMA', thought: 'MIND CHAMBER' }[stop] ?? '';
   if (stop === 'brain' && p.get('cave') === '1') return 'CATHEDRAL';
-  if (stop === 'brain' && p.get('palace') === '1') return `PALACE${p.get('pf') ? `, FLOOR ${p.get('pf')}` : ''}`;
+  if (stop === 'brain' && p.get('palace') === '1') return `PALACE${p.get('pf') ? `, LEVEL ${p.get('pf')}` : ''}`;
   if (stop === 'thought' && p.get('choices') === '1') return 'THE COURSE';
   if (stop === 'landscape' && p.get('golf') === '1') return 'MINI GOLF';
   return '';
@@ -30,15 +30,15 @@ export function whereAmI(hash) {
   const stop = p.get('voyage');
   const lv = LEVEL.get(p.get('level'));
   const k = FLOORS.indexOf(p.get('level'));
-  // in the mind palace its floors are the zoom's levels: the scale is the floor you stand on, the body's own level
+  // in the mind palace each storey is a level of the zoom: the scale is the level you stand on, the body's own level
   // after it (the author's UAT, 1 Dec: "wherami says scale floor 8, on main screen it says mind palace, floor 1")
   const pf = stop === 'brain' && p.get('palace') === '1' ? Number(p.get('pf')) : NaN;
   const plv = pf >= 1 && pf <= FLOORS.length ? LEVEL.get(FLOORS[pf - 1]) : null;
-  const scaleOf = (n, l) => `${n >= 0 ? `FLOOR ${n + 1} · ` : ''}${String(l?.label ?? '?').toUpperCase()}${l?.length_scale ? ` · ${l.length_scale}` : ''}`;
+  const scaleOf = (n, l) => `${n >= 0 ? `LEVEL ${n + 1} · ` : ''}${String(l?.label ?? '?').toUpperCase()}${l?.length_scale ? ` · ${l.length_scale}` : ''}`;
   return {
     time: new Date().toTimeString().slice(0, 8),
     place: stop ? [STOP[stop] ?? stop.toUpperCase(), PLACE(stop, p)].filter(Boolean).join(' › ') : 'THE LEVEL VIEW',
-    scale: plv ? `${scaleOf(pf - 1, plv)} (the palace${k >= 0 ? `; you: FLOOR ${k + 1}` : ''})` : scaleOf(k, lv),
+    scale: plv ? `${scaleOf(pf - 1, plv)} (the palace${k >= 0 ? `; you: LEVEL ${k + 1}` : ''})` : scaleOf(k, lv),
     body: stop ? BODY[stop] ?? '' : (lv?.sector === 'organismal' ? 'the whole body' : 'beyond the body'),
     layer: `${p.get('dim') ?? '11'}D${p.get('phi') ? ` · Φ ${Number(p.get('phi')).toFixed(2)}` : ''}`,
   };

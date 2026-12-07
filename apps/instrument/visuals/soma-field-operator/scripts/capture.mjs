@@ -383,7 +383,7 @@ async function main() {
         await page.goto(`${base}?plate=${n}#${plate.view}&atlas=1`, { waitUntil: 'domcontentloaded', timeout: 120000 });
         await page.waitForSelector('canvas');
         await page.waitForTimeout(Math.max(args.settle, 4000));
-        // wait: before the acts (a ride to a palace floor asked for in the address)
+        // wait: before the acts (a ride to a palace level asked for in the address)
         await page.waitForTimeout(plate.wait ?? 0);
         for (const act of plate.acts ?? []) {
           const found = await page.evaluate(name => {

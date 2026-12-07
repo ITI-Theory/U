@@ -3,7 +3,7 @@
 // LIFE, HUMAN, EARTH, COSMOS), each a scale model of the real thing under glass. Click one and it
 // grows round its own few domes while the others shrink to a shelf at the back; and so on down
 // (HUMAN: BODY, BRAIN, MIND, each with its places). A dome with nothing inside is a door: a place
-// in the explorer, or a floor of the level view. The fader at the left edge is the zoom (author:
+// in the explorer, or a level's own view. The fader at the left edge is the zoom (author:
 // "a DAW slider, a slim triangle under it pointing down"): it picks among the domes in view; the
 // triangle goes in. Each dome a threshold, as in the course. A map, never the territory (ISS-096);
 // the miniatures are pictures, not measurements. Interpretive.

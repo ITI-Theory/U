@@ -1,5 +1,5 @@
 // sideways-check.mjs: SIDEWAYS (sideways.html, ISS-121) in a browser: two decks, each the Soma Machine on its own
-// floor and era, staying apart (the mood linked, not the place); an era moves only its deck; MIX lays B over A at the
+// level and era, staying apart (the mood linked, not the place); an era moves only its deck; MIX lays B over A at the
 // crossfader's strength; the address keeps it all. Usage: npm run check:sideways.
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
@@ -23,9 +23,9 @@ await page.goto(`${base}/sideways.html?a=stellar&b=atomic`, { timeout: 120000 })
 await page.waitForFunction(() => window.sideways, null, { timeout: 60000 });
 await page.waitForTimeout(15000);
 const s = await page.evaluate(() => ({ floors: window.sideways.floors, eras: window.sideways.eras }));
-ok(s.floors >= 20 && s.eras >= 80, `the app's floors and eras: ${s.floors}, ${s.eras}`);
+ok(s.floors >= 20 && s.eras >= 80, `the app's levels and eras: ${s.floors}, ${s.eras}`);
 let a = await hashOf('a'), b = await hashOf('b');
-ok(a.includes('level=stellar') && b.includes('level=atomic'), `two decks, two floors: A ${a.match(/level=[^&]*/)?.[0]}, B ${b.match(/level=[^&]*/)?.[0]}`);
+ok(a.includes('level=stellar') && b.includes('level=atomic'), `two decks, two levels: A ${a.match(/level=[^&]*/)?.[0]}, B ${b.match(/level=[^&]*/)?.[0]}`);
 await page.fill('#sw-era-b', '10');
 await page.dispatchEvent('#sw-era-b', 'input');
 await page.waitForTimeout(4000);

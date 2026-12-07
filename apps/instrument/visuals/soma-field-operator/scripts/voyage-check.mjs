@@ -145,12 +145,12 @@ ok((await fat.evaluate(() => window.voyage.state.bed)) === 'fat' && (await fat.t
 await fat.screenshot({ path: fileURLToPath(new URL('../../../../../bld/voyage-fat.png', import.meta.url)) }).catch(() => {});
 await fat.close();
 
-// the way in: the elevator's human floor has the VOYAGE button
+// the way in: the elevator's human level has the VOYAGE button
 const app = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 await app.addInitScript(() => sessionStorage.setItem('zusf-abstract-acknowledged', 'true'));
 await app.goto(`${base}/index.html#level=human-vertebrate`, { waitUntil: 'domcontentloaded', timeout: 120000 });
 await app.waitForSelector('[data-voyage]', { state: 'attached', timeout: 60000 }).catch(() => {});
-ok(await app.locator('[data-voyage]').count() === 1, `the elevator offers VOYAGE on the human floor (${await app.locator('.elevator [data-fly]').count()} floors)`);
+ok(await app.locator('[data-voyage]').count() === 1, `the elevator offers VOYAGE on the human floor (${await app.locator('.elevator [data-fly]').count()} levels)`);
 
 await browser.close();
 await server.close();

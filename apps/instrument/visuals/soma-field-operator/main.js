@@ -308,7 +308,7 @@ function openDefaultView() {
   let start = '11';
   try { start = localStorage.getItem('soma-start-dim') || '11'; } catch { /* private mode */ }
   if (['4', '8', '11'].includes(start)) { params.set('dim', start); params.set('lens', start === '4' ? 'off' : 'on'); }
-  // the start-up address names the first floor (Quantum Foam); the human's floor replaces it
+  // the start-up address names the first floor (Quantum Foam); the human's level replaces it
   params.delete('path');
   location.hash = params.toString();
 }
@@ -890,7 +890,7 @@ const quantumFoam = get('quantum-foam').create(scene, THREE);
 const thoughtSparks = get('thought-sparks').create(scene, THREE);
 const rhymes = get('rhymes').create(scene, THREE);
 const currentsLayer = createCurrents(canvas, currentsData);
-// DOMAINS: the academic browser's layers at the floor in view (domains.js, ISS-141); they never touch the view
+// DOMAINS: the academic browser's layers at the level in view (domains.js, ISS-141); they never touch the view
 const domainsPanel = createDomains(document.getElementById('domain-switches'), document.getElementById('domains-panel'));
 window.__somaDomains = domainsPanel;
 
@@ -1456,7 +1456,7 @@ const state = {
   sbsLayout: localStorage.getItem('soma-stereo-layout') === 'half' ? 'half' : 'full',
   compare: false,
   contours: false,
-  currents: false, // CURRENTS: the floor's own flow over the view (currents.js, ISS-127)
+  currents: false, // CURRENTS: the level's own flow over the view (currents.js, ISS-127)
   // Imaging styles (renderers read these); all off gives a plain line drawing.
   style: { fluorescence: true, falsecolour: true, glow: true, motion: true, rhyme: true },
   tTheory: false,  // T-Theory's lens: an address, a switch or START AT (on unless 4D) sets it
@@ -1565,7 +1565,7 @@ const explorer = createExplorer({
   ],
 });
 const elevator = createElevator({
-  // ROOTED rides between floors through a wormhole (the elevator's sci-fi twin, ISS-095)
+  // ROOTED rides between levels through a wormhole (the elevator's sci-fi twin, ISS-095)
   onFloor: index => {
     if (!rooted()) { setPathStep(index); return; }
     elevatorVeil ??= createVeil();
@@ -1576,17 +1576,17 @@ const elevator = createElevator({
   onVoyage: () => { if (!window.somaNavigate?.('./voyage.html', 'THE VOYAGE')) location.href = './voyage.html'; },
   // an elevator exit opens into the stop's atrium where it has one (ISS-103)
   onStepOut: stop => { explorer.enterAtrium(stop); openExplorerAt(stop); },
-  // FLY ▸ on any floor: ride there, then fly through that level's world
+  // FLY ▸ on any level: ride there, then fly through that level's world
   onFly: index => {
     setPathStep(index);
     openExplorerAt('flight');
   },
-  // the dimension and frequency elevators (ISS-101): each floor is an address, as a tour step is
+  // the dimension and frequency elevators (ISS-101): each level is an address, as a tour step is
   onDimension: f => { location.hash = `level=${f.stop === 'body' ? 'human-vertebrate' : 'whole-brain-cemi'}&voyage=${f.stop}&dim=${f.dim}&phi=${explorer.phi.toFixed(2)}`; },
   onBand: band => { location.hash = `level=whole-brain-cemi&voyage=brain&dim=11&band=${band}&phi=${explorer.phi.toFixed(2)}`; },
   onRadio: hz => { location.hash = `level=whole-brain-cemi&voyage=brain&dim=11&bhz=${hz.toFixed(2)}&phi=${explorer.phi.toFixed(2)}`; },
 });
-// Floors are the current model's levels; the car rides state.visualScale between them.
+// Levels are the current model's levels; the car rides state.visualScale between them.
 function updateElevator() {
   const zoom = activeZoom();
   elevator.setFloors(zoom.scales.map(id => {
@@ -2031,7 +2031,7 @@ function applyVoyage(hashState) {
   if (hashState.resource !== null) explorer.setResource(hashState.resource === '1');
   explorer.setLabels(hashState.labels !== 'off');
   state.voyage = VOYAGE_STOPS.includes(hashState.voyage) ? hashState.voyage : null;
-  // a place by its address alone is on its own floor (the sweep, 2 Dec: #voyage=body came up at FLOOR 1, QUANTUM FOAM)
+  // a place by its address alone is on its own floor (the sweep, 2 Dec: #voyage=body came up at LEVEL 1, QUANTUM FOAM)
   const placeLevel = STOP_LEVELS[state.voyage]?.level;
   if (placeLevel && !hashState.hasLevel && levelsById.has(placeLevel) && state.levelId !== placeLevel) {
     state.levelId = placeLevel;
@@ -2453,7 +2453,7 @@ function renderBodyGrid(time = 0) {
 // One set of controls (ISS-105): while the explorer is open the levels FIELD CONTROLS are hidden,
 // so their controls are lent to it, the same elements with their own handlers, and given back
 // when it closes: POKE's inputs to the POKE popover, the lens and look to the settings drawer,
-// the reading (the floor's mathematics and evidence) to the card.
+// the reading (the level's mathematics and evidence) to the card.
 const LENT = {
   poke: ['#somatic', '#cognitive', '#response-time', '#time-readout', '#audio-toggle', '#brecvema-inspector .mechanism-detail', '#appraisal-panel', '#body-map-panel'],
   look: ['#t-theory-toggle', '.lens-layers', '.style-layers', '#implementation', '#reader-register', '#eye-settings', '.settings-panel', '#thought-sparks-panel'],
@@ -3339,7 +3339,7 @@ panelManager.registerPanel(sherlockPanel, { id: 'sherlock', title: 'SHERLOCK', d
 // The eye and the HUD (eye.js, ISS-127): the zoom felt as a change of size; where you are, and what size.
 eye = createEye({ camera, getState: () => state, level: activeLevel, badge: badgeForLevel, feel: () => explorer.feel });
 panelManager.registerPanel(eye.panel, { id: 'eye-hud', title: 'HUD', dockLabel: 'HUD', minWidth: 240, minHeight: 90 });
-// The elevator (elevator.js, ISS-052): the zoom as floors; STEP OUT into the explorer.
+// The elevator (elevator.js, ISS-052): the zoom as levels; STEP OUT into the explorer.
 document.body.append(elevator.element);
 panelManager.registerPanel(elevator.element, { id: 'elevator', title: 'ELEVATOR', dockLabel: 'LIFT', minWidth: 300, minHeight: 160 });
 // The [T]-Elevator (televator.js, ISS-121): every move from where you are, in the levels view and in
@@ -3415,7 +3415,7 @@ televator.update();
   const bar = document.createElement('header');
   bar.className = 'levels-bar';
   bar.innerHTML = `<span class="levels-bar__title">SOMA MACHINE</span><span class="levels-bar__crumb"></span>
-    <nav class="levels-bar__places" aria-label="The map: its sections and the scale">${APP_MAP.map(s => `<span class="levels-bar__section" data-section="${s.id}"><button type="button" class="levels-bar__open" aria-expanded="false">${s.short} ▾</button>${sectionMenu(s)}</span>`).join('')}<span class="levels-bar__section" data-section="scale"><button type="button" class="levels-bar__open" aria-expanded="false">SCALE ▾</button><div class="levels-bar__menu" hidden><h6>THE 21 FLOORS</h6>${[...PALACE_FLOORS].reverse().map(f => `<a href="./${scaleLink(f.id)}">${f.label}</a>`).join('')}</div></span></nav>
+    <nav class="levels-bar__places" aria-label="The map: its sections and the scale">${APP_MAP.map(s => `<span class="levels-bar__section" data-section="${s.id}"><button type="button" class="levels-bar__open" aria-expanded="false">${s.short} ▾</button>${sectionMenu(s)}</span>`).join('')}<span class="levels-bar__section" data-section="scale"><button type="button" class="levels-bar__open" aria-expanded="false">SCALE ▾</button><div class="levels-bar__menu" hidden><h6>THE 21 LEVELS</h6>${[...PALACE_FLOORS].reverse().map(f => `<a href="./${scaleLink(f.id)}">${f.label}</a>`).join('')}</div></span></nav>
     <span class="levels-bar__dims">${[4, 8, 11].map(d => `<button type="button" data-dim="${d}">${d}D</button>`).join('')}</span>
     <span class="levels-bar__dims" title="The view: 3D or flat 2D (the author, 2 Dec: \"seem to have lost the 2d/3d switch\")">${['3d', '2d'].map(v => `<button type="button" data-view="${v}">${v.toUpperCase()}</button>`).join('')}</span>
     <button type="button" class="levels-bar__settings">SETTINGS ▾</button>`;
@@ -3427,10 +3427,10 @@ televator.update();
   const sync = () => {
     const k = activeZoom().scales.indexOf(state.levelId);
     const label = levelsById.get(state.levelId)?.label ?? state.levelId;
-    { const crumb = bar.querySelector('.levels-bar__crumb'); crumb.textContent = crumb.title = `${k >= 0 ? `FLOOR ${k + 1}: ` : ''}${String(label).toUpperCase()}`; }
+    { const crumb = bar.querySelector('.levels-bar__crumb'); crumb.textContent = crumb.title = `${k >= 0 ? `LEVEL ${k + 1}: ` : ''}${String(label).toUpperCase()}`; }
     for (const b of bar.querySelectorAll('[data-dim]')) {
       b.classList.toggle('active', Number(b.dataset.dim) === activeDimensionLevel());
-      // greyed, never dead: physics alone is 4D (a click turns the lens on); 11D is not at the quantum floors
+      // greyed, never dead: physics alone is 4D (a click turns the lens on); 11D is not at the quantum levels
       const lensOff = !state.tTheory && b.dataset.dim !== '4';
       const noEleven = b.dataset.dim === '11' && !elevenDimensionalAvailable(activeLevel().id);
       b.classList.toggle('off', lensOff || noEleven);
@@ -3729,7 +3729,7 @@ window.__somaAnchors = () => {
 // the subject, rendered at full canvas resolution; null restores the full view.
 window.__somaElevenAvailable = levelId => elevenDimensionalAvailable(levelId);
 
-// Atlas captures measure the subject with the floor grid and stars hidden.
+// Atlas captures measure the subject with the level grid and stars hidden.
 let backdropHidden = false;
 window.__somaBackdrop = visible => {
   backdropHidden = !visible;

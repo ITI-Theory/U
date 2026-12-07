@@ -2,14 +2,14 @@
 // Author, 19 Oct 2026: "a generic device that looks like the elevator ... the tube up and down, a forward
 // tube and maybe a worm tube; the fwd is stay at the same dimension, but move to mind; the graphics for
 // fwd could include a vis of the next entrance; and a slider for time too ... and the moving map".
-//   UP / DOWN  scale: the same thing, larger or smaller (the elevator's floors)
+//   UP / DOWN  scale: the same thing, larger or smaller (the elevator's levels)
 //   FORWARD    aspect: the same scale, another description; the next entrance shown in the tube before
-//              the move (a hall's doorways, registry/hubs.yaml; else the floor's other readings)
+//              the move (a hall's doorways, registry/hubs.yaml; else the level's other readings)
 //   WORM       analogy: no road, the same structure; only where a document claims it, with Sherlock's
 //              MAC/FAC similarity and its share beyond the template (computed at build: generate.py)
 //   TIME       the eras (registry/eras.yaml); an era has its level
 // Every move is a declared transition (registry/televator.yaml `via`, registry/transitions.yaml) and tells
-// the sound (`soma-transition`). The moving map: floors up the side, readings across, eras along the
+// the sound (`soma-transition`). The moving map: levels up the side, readings across, eras along the
 // bottom, the wormholes as arcs, the route (a playing tour, else MY ROUTE) and the rooms as doors along the top;
 // the place is WHEREAMI's own reading. What each move means is labelled interpretive (THEORY-STATUS).
 
@@ -36,8 +36,8 @@ function routeAddress(hub, id) {
   return { voyage: id };
 }
 
-// The entrances FORWARD offers: inside a hall, its doorways; on a floor, its halls and their doorways;
-// a floor without a hall, its other readings.
+// The entrances FORWARD offers: inside a hall, its doorways; on a level, its halls and their doorways;
+// a level without a hall, its other readings.
 function entrances({ levelId, stop, inHall, dim, dims }) {
   const out = [];
   const seen = new Set();
@@ -50,7 +50,7 @@ function entrances({ levelId, stop, inHall, dim, dims }) {
   return out;
 }
 
-// hooks: { context() -> {levelId, floors:[ids], index, dim, dims:[4,8,11 available], eraId, stop, inHall},
+// hooks: { context() -> {levelId, levels:[ids], index, dim, dims:[4,8,11 available], eraId, stop, inHall},
 //          step(delta), go(address), aspect(dim), era(era), via(viaText, apply) }
 export function createTelevator(hooks) {
   const el = document.createElement('section');
@@ -68,7 +68,7 @@ export function createTelevator(hooks) {
     <label class="televator__time"><span>${esc(MOVES.time?.label ?? 'TIME')}</span>
       <input type="range" min="0" max="${Math.max(0, (ERAS?.length ?? 1) - 1)}" step="1" value="0" aria-label="Time: the eras">
       <output></output></label>
-    <svg class="televator__map" viewBox="0 0 240 212" role="img" aria-label="The moving map: the rooms along the top, floors up the side, readings across, eras along the bottom, the route"></svg>`;
+    <svg class="televator__map" viewBox="0 0 240 212" role="img" aria-label="The moving map: the rooms along the top, levels up the side, readings across, eras along the bottom, the route"></svg>`;
   const where = el.querySelector('.televator__where');
   const view = el.querySelector('.televator__view');
   const slider = el.querySelector('.televator__time input');
@@ -128,7 +128,7 @@ export function createTelevator(hooks) {
     pick = Math.min(pick, Math.max(0, ents.length - 1));
     const era = ERAS?.find(e => e.id === c.eraId);
     const here = whereAmI(location.hash);
-    where.innerHTML = `<b>${esc(here.place)}</b> · ${esc(here.body)}<br>FLOOR ${c.index + 1}/${c.floors.length} ${esc(placeName({ level: c.levelId }))}${c.stop ? ` · ${esc(STOP_NAMES[c.stop] ?? c.stop.toUpperCase())}` : ''} · ${esc(here.layer)}${era ? ` · ${esc(era.label)}` : ''}`;
+    where.innerHTML = `<b>${esc(here.place)}</b> · ${esc(here.body)}<br>LEVEL ${c.index + 1}/${c.floors.length} ${esc(placeName({ level: c.levelId }))}${c.stop ? ` · ${esc(STOP_NAMES[c.stop] ?? c.stop.toUpperCase())}` : ''} · ${esc(here.layer)}${era ? ` · ${esc(era.label)}` : ''}`;
     for (const b of el.querySelectorAll('[data-move]')) {
       b.classList.toggle('active', b.dataset.move === mode);
       if (b.dataset.move === 'up') b.disabled = c.index >= c.floors.length - 1;
@@ -150,7 +150,7 @@ export function createTelevator(hooks) {
         ? `<ol class="televator__worms">${list.map((w, i) => {
             const best = w.claims.reduce((a, b) => (b.beyond > a.beyond ? b : a));
             return `<li><button type="button" class="televator__go" data-worm="${i}">◎ ${esc(placeName(w.to))}</button>
-              <span class="televator__bars"><i style="--v:${best.similarity}" title="similarity: the structure as written, both directions">SIMILARITY ${best.similarity.toFixed(2)}</i><i style="--v:${best.beyond}" class="beyond" title="beyond the template: what they share besides the one equation every floor obeys">BEYOND ${best.beyond.toFixed(2)}</i></span>
+              <span class="televator__bars"><i style="--v:${best.similarity}" title="similarity: the structure as written, both directions">SIMILARITY ${best.similarity.toFixed(2)}</i><i style="--v:${best.beyond}" class="beyond" title="beyond the template: what they share besides the one equation every level obeys">BEYOND ${best.beyond.toFixed(2)}</i></span>
               ${w.claims.map(x => `<q title="${esc(x.test)}">${esc(x.quote)}</q> <small>${esc(x.document)}, line ${x.line}</small>`).join('<br>')}</li>`;
           }).join('')}</ol><p class="televator__sub">Sherlock's MAC/FAC on the documents' own sameness claims; the extraction is interpretive, each fact cites its line.</p>${explain('worm', true)}`
         : `<p class="televator__sub">No document claims this place shares its structure with another: no wormhole here.</p>${explain('worm')}`;

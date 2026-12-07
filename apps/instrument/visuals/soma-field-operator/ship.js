@@ -256,7 +256,7 @@ const state = { skin: 'wire', density: 32, sketch: 0, client: false, pokes: 0, l
 
 // ---------------------------------------------------------------- what the vessel becomes (vessel-forms.js)
 // A second wire geometry, always 64 lines of 48 points, morphed from one form into the next; the field's shader runs
-// on it as on the hull. At the dock the vessel is the ship; at a floor it becomes that floor's own body.
+// on it as on the hull. At the dock the vessel is the ship; at a level it becomes that level's own body.
 const MP = MORPH.points, ML = MORPH.lines;
 const morphGeo = new THREE.BufferGeometry();
 {
@@ -460,7 +460,7 @@ function showCockpit() {
   $('sh-drum-era').innerHTML = era ? `${era.label}<small>the era</small>` : '—<small>the era</small>';
   $('sh-drum-time').innerHTML = era ? `${era.time?.display ?? ''}<small>the date</small>` : 'TODAY<small>the date</small>';
   $('sh-where').textContent = `${l.label}${era ? `, ${era.label}` : ''}`;
-  // the floor's own clock (scale time, TTheory/ScaleTime.lean) and its field (TTheory/Reading.lean); at a neutron star,
+  // the level's own clock (scale time, TTheory/ScaleTime.lean) and its field (TTheory/Reading.lean); at a neutron star,
   // the relativity that is real there (ScaleTime.pulsar)
   const field = [l.rank, l.form && l.form !== 'other' ? l.form : null].filter(Boolean).join(', ');
   $('sh-level-clock').innerHTML = `<b>ITS CLOCK</b> one tick ~ ${l.response_time} (about ${sayTime(l.response_time)})${field ? ` · <b>FIELD</b> ${field}` : ''}`
@@ -524,15 +524,15 @@ function leave() {
 $('sh-enter').addEventListener('click', enter);
 
 // ---------------------------------------------------------------- the film's shrink (phase 4): seen from outside, the
-// ship grows small and the world large (the dock's grid opens out a decade at a time), then you are aboard at the floor
+// ship grows small and the world large (the dock's grid opens out a decade at a time), then you are aboard at the level
 async function shrinkTo(levelId) {
   await loadCockpit();
   const target = Math.max(0, cockpit.floors.findIndex(l => l.id === levelId));
-  const up = target > cockpit.level ? 1 : -1;        // a larger floor grows the ship, a smaller one shrinks it
+  const up = target > cockpit.level ? 1 : -1;        // a larger level grows the ship, a smaller one shrinks it
   const steps = Math.max(1, Math.abs(cockpit.level - target)), start = performance.now(), dur = 900 + 450 * Math.min(steps, 8);
   state.shrinking = true;
   const cam0 = camera.position.clone();
-  morphTo(formFor(cockpit.floors[target].id), dur * 0.9);   // on the way it becomes the floor's own body
+  morphTo(formFor(cockpit.floors[target].id), dur * 0.9);   // on the way it becomes the level's own body
   await new Promise(done => {
     const step = now => {
       const k = Math.min(1, (now - start) / dur), e = k * k * (3 - 2 * k);

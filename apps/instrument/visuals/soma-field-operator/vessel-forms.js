@@ -1,10 +1,10 @@
 // vessel-forms.js: what the vessel becomes at each floor (ISS-145; the author, 30 Nov: "we can't just be humanoid at
-// all scales, we have to become it"). The vessel is a dependent type, Vessel : (σ : Level) → Type: at each floor it
-// takes that floor's own self-holding body, the field holding a different shape (Being Barbie taken all the way: the
+// all scales, we have to become it"). The vessel is a dependent type, Vessel : (σ : Level) → Type: at each level it
+// takes that level's own self-holding body, the field holding a different shape (Being Barbie taken all the way: the
 // body owned sets the world's scale). Inside, the cockpit stays the same.
 // Each form is wire polylines in the hull's frame (about 4 long along z, nose at +z); `resample` gives every form the
 // same 64 lines of 48 points, so one form morphs into another point by point. Pure: no three.js, checked in Node.
-// Labels: each floor's body is that level's real entity (sourced); the vessel becoming it is interpretive.
+// Labels: each level's body is that level's real entity (sourced); the vessel becoming it is interpretive.
 
 const TAU = Math.PI * 2;
 const range = (n, f) => Array.from({ length: n }, (_, i) => f(i, n));
@@ -26,7 +26,7 @@ const revolve = (profile, n = 16, rings = 10) => [   // a body of revolution alo
   ...range(rings, k => { const u = (k + 0.5) / rings; return circle([0, 0, 2 - 4 * u], profile(u)); }),
 ];
 
-/** The forms: id, the floors it is, its name, and what it is. */
+/** The forms: id, the levels it is, its name, and what it is. */
 export const FORMS = {
   ship: { name: 'THE SHIP', floors: [], what: 'the Soma Machine at the dock: a round sub after Fantastic Voyage\'s' },
   'wave-packet': { name: 'A WAVE PACKET', floors: ['quantum-foam'], what: 'a fluctuation of the field that holds together for a while: the smallest body' },

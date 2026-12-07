@@ -1,5 +1,5 @@
-// changing-check.mjs: THE CHANGING ROOM (changing.html, ISS-145): a body for every floor on the rail, each with its line
-// for a child; TRY IT ON morphs you into it; THROUGH THE DOOR opens a place on that floor worth arriving at; back again, a
+// changing-check.mjs: THE CHANGING ROOM (changing.html, ISS-145): a body for every level on the rail, each with its line
+// for a child; TRY IT ON morphs you into it; THROUGH THE DOOR opens a place on that level worth arriving at; back again, a
 // postcard on the shelf. Screenshots bld/changing.png and bld/changing-postcard.png. Usage: npm run check:changing.
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
@@ -24,7 +24,7 @@ await page.waitForFunction(() => window.changing, null, { timeout: 60000 });
 await page.evaluate(() => localStorage.removeItem('soma-postcards'));
 const c = await page.evaluate(() => ({ n: changing.floors, sel: changing.sel, all: changing.costumes }));
 ok(c.n >= 20 && c.all.every(x => x.name && x.child), `${c.n} bodies on the rail, each with its line for a child`);
-ok(c.sel === 'stellar' && c.all.find(x => x.floor === 'stellar').form === 'star', 'the address picks the floor: the stellar floor, a star');
+ok(c.sel === 'stellar' && c.all.find(x => x.floor === 'stellar').form === 'star', 'the address picks the level: the stellar level, a star');
 const pul = c.all.find(x => x.floor === 'compact-object'), star = c.all.find(x => x.floor === 'stellar');
 ok(/one of our seconds is about 1000 of its ticks/.test(pul.clock) && /0\.81/.test(pul.relativity) && /of the order of 10\^2 s/.test(star.clock), `each costume its clock (scale time): the pulsar "${pul.clock.slice(0, 60)}..."`);
 await page.click('#cr-try');
@@ -40,7 +40,7 @@ await page.waitForTimeout(3000);
 await page.goBack({ timeout: 60000 });
 await page.waitForFunction(() => window.changing && changing.postcards().length === 1, null, { timeout: 60000 }).catch(() => {});
 const back = await page.evaluate(() => ({ cards: changing.postcards(), shown: document.querySelectorAll('#cr-shelf .card').length, say: document.querySelector('#cr-say').textContent }));
-ok(back.cards.length === 1 && back.cards[0].floor === 'stellar' && back.shown === 1 && /Welcome back/.test(back.say), `back again: a postcard from the stellar floor on the shelf ("${back.say.slice(0, 40)}...")`);
+ok(back.cards.length === 1 && back.cards[0].floor === 'stellar' && back.shown === 1 && /Welcome back/.test(back.say), `back again: a postcard from the stellar level on the shelf ("${back.say.slice(0, 40)}...")`);
 await page.waitForTimeout(1500);
 await shot('changing-postcard');
 ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);

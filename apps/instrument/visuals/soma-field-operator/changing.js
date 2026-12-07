@@ -1,9 +1,9 @@
 // changing.js: THE CHANGING ROOM (changing.html; ISS-145; the author, 1 Dec: "as a kid, i loved Mr Benn ... and that's
 // what we are building ... if we can explain it to the Cookie Monster (aka children) we have done it ... in a copyright
-// proof diff way"). The shape only, the programme's own: a rail of bodies, one per floor (vessel-forms.js: each floor's
+// proof diff way"). The shape only, the programme's own: a rail of bodies, one per floor (vessel-forms.js: each level's
 // own self-holding body; Being Barbie's finding that the body owned sets the size of the world); H-AL helps; TRY IT ON
-// turns your wire figure into it, point by point; THROUGH THE DOOR opens the Soma Machine on that floor; back here, a
-// postcard on the shelf (this browser only). The tag's line for a child is the floor's cookie-level explanation.
+// turns your wire figure into it, point by point; THROUGH THE DOOR opens the Soma Machine on that level; back here, a
+// postcard on the shelf (this browser only). The tag's line for a child is the level's cookie-level explanation.
 // URL: changing.html[?floor=stellar]
 
 import * as THREE from 'three';
@@ -18,7 +18,7 @@ const model = data.models.find(m => m.id === 'universal-20-branch') ?? data.mode
 const FLOORS = model.levels.map(e => byId.get(e.level)).filter(Boolean);
 const SECTOR = { 'micro-physical': 0x8fd8ff, network: 0xb388ff, organismal: 0xff9f9f, collective: 0x56f0a2, geological: 0xff9f43, systemic: 0xffd166, cosmological: 0xc9b8ff };
 const ML = MORPH.lines, MP = MORPH.points, H = 2.2;
-// scale time (TTheory/ScaleTime.lean): a body's own clock is its floor's response time; one tick of it, against ours
+// scale time (TTheory/ScaleTime.lean): a body's own clock is its level's response time; one tick of it, against ours
 function clockLine(l) {
   const m = /10\^(-?\d+(?:\.\d+)?)\s*s/.exec(String(l.response_time ?? ''));
   if (!m) return '';
@@ -76,7 +76,7 @@ const HOME = { pos: new THREE.Vector3(0, 1.9, 8.4), look: new THREE.Vector3(0, 1
 camera.position.copy(HOME.pos); camera.lookAt(HOME.look);
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 const lineMat = (color, opacity = 1) => new THREE.LineBasicMaterial({ color, transparent: opacity < 1, opacity });
-// the floor's boards and the back wall, in lines
+// the level's boards and the back wall, in lines
 {
   const pts = [];
   for (let x = -14; x <= 14; x += 0.7) pts.push(x, 0, -6, x, 0, 9);
@@ -85,7 +85,7 @@ const lineMat = (color, opacity = 1) => new THREE.LineBasicMaterial({ color, tra
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
   scene.add(new THREE.LineSegments(g, lineMat(0x3a2c1c, 0.55)));
 }
-// the rail, and a costume on a hanger at every floor
+// the rail, and a costume on a hanger at every level
 const SP = 3.1, RAIL_Y = 3.75;
 const rail = new THREE.Group(); scene.add(rail);
 rail.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-SP, RAIL_Y, -1.5), new THREE.Vector3(SP * costumes.length, RAIL_Y, -1.5)]), lineMat(0xc9a86a)));
@@ -100,14 +100,14 @@ costumes.forEach((c, i) => {
   rail.add(g);
 });
 // the care label: a small tag sewn in at each hanger (the author, 1 Dec: "a real life costume would have a small label
-// (size, material, etc oh env friendly)"): the floor's size, material and clock, the evidence as the care line
+// (size, material, etc oh env friendly)"): the level's size, material and clock, the evidence as the care line
 function careLabel(c) {
   const cv = document.createElement('canvas'); cv.width = 384; cv.height = 256;
   const x = cv.getContext('2d');
   x.fillStyle = '#f6f1e4'; x.fillRect(0, 0, 384, 256);
   x.strokeStyle = '#b9a684'; x.setLineDash([6, 5]); x.lineWidth = 3; x.strokeRect(8, 8, 368, 240); x.setLineDash([]);
   x.fillStyle = '#1b1610'; x.font = 'bold 24px "Space Mono", Consolas, monospace';
-  x.fillText(`[T] · FLOOR ${c.n}`, 22, 42);
+  x.fillText(`[T] · LEVEL ${c.n}`, 22, 42);
   x.font = '18px "Space Mono", Consolas, monospace';
   const fit = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
   const rows = [['SIZE', c.size.replace(/10\^(-?\d+)/g, '1e$1')], ['MATERIAL', c.material], ['FIELD', c.field || '–'], ['CLOCK', `1 tick ≈ ${c.tick}`]];
@@ -155,7 +155,7 @@ const postcards = () => { try { return JSON.parse(localStorage.getItem(POST_KEY)
 
 function tag() {
   const c = costumes[state.sel];
-  $('cr-tag').innerHTML = `<div class="floor">FLOOR ${c.n} OF ${costumes.length} · ${esc(c.label.toUpperCase())}</div><div class="name">${esc(c.name)}</div>`
+  $('cr-tag').innerHTML = `<div class="floor">LEVEL ${c.n} OF ${costumes.length} · ${esc(c.label.toUpperCase())}</div><div class="name">${esc(c.name)}</div>`
     + `<div class="what">${esc(c.what)}</div><div class="child">${esc(c.child)}${c.draft ? ' <i>(a draft, for a child)</i>' : ''}</div>`
     + (c.clock ? `<div class="clock"><b>ITS CLOCK</b> ${esc(c.clock)}${c.relativity ? `<br>${esc(c.relativity)}` : ''}</div>` : '');
   $('cr-door').disabled = state.wearing !== state.sel;
@@ -191,7 +191,7 @@ function takeOff(talk) {
 }
 // Where the door opens for each body: a place worth arriving at in it (the author's UAT, 1 Dec: "i need to end up
 // somewhere AWESOME ... a mind palace, the neon cathedral ... otherwise you lose the theatrical effect of a costume").
-// A floor not listed opens on its level view.
+// A level not listed opens on its level view.
 const ARRIVALS = {
   'quantum-foam': './index.html#voyage=flight&level=quantum-foam&dim=11&phi=0.3',
   'string-boundary': './index.html#level=string-boundary&lens=on&dim=11',
@@ -220,7 +220,7 @@ function through() {
   if (state.wearing !== state.sel || state.leaving) return;
   const c = costumes[state.sel];
   try { sessionStorage.setItem(TRIP_KEY, JSON.stringify({ floor: c.floor, form: c.form })); } catch { /* no trip kept */ }
-  say(`Off you go: floor ${c.n}, ${c.label}. Come back for your postcard.`);
+  say(`Off you go: level ${c.n}, ${c.label}. Come back for your postcard.`);
   state.leaving = { t: 0, to: ARRIVALS[c.floor] ?? `./index.html#level=${c.floor}&dim=4` };
 }
 
@@ -235,7 +235,7 @@ function card(p, isNew) {
   }
   const col = `#${(SECTOR[c.sector] ?? 0xffffff).toString(16).padStart(6, '0')}`;
   return `<div class="card${isNew ? ' new' : ''}" style="--tilt:${((p.at % 7) - 3) * 0.6}deg"><svg viewBox="0 0 200 90"><g fill="none" stroke="${col}" stroke-width=".7" opacity=".9">${lines.join('')}</g></svg>`
-    + `<p><b>Greetings from floor ${c.n}, ${esc(c.label)}</b><br>I went as ${esc(c.name.toLowerCase())}. ${new Date(p.at).toLocaleDateString()}</p></div>`;
+    + `<p><b>Greetings from level ${c.n}, ${esc(c.label)}</b><br>I went as ${esc(c.name.toLowerCase())}. ${new Date(p.at).toLocaleDateString()}</p></div>`;
 }
 function shelf(fresh = null) {
   const list = postcards();

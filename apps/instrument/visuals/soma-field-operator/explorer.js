@@ -159,7 +159,7 @@ export const FEELINGS = {
 const CAPTIONS = {
   worlds: {
     title: 'THE WORLDS', label: 'interpretive',
-    4: 'The Soma Machine\'s map of itself, and its way in: the zoom as glass domes. Five on opening, the model\'s coarse levels from its sectors (quantum, life, human, earth, cosmos), each a scale model of the real thing. Click one, or point the fader at it and press ▼: it grows round the domes inside it and the others shrink to the shelf at the back. HUMAN holds BODY, BRAIN and MIND, and they hold the places. A dome with nothing inside is a door, to a place or to a floor of the level view. A map, never the territory; the models are pictures, not measurements.',
+    4: 'The Soma Machine\'s map of itself, and its way in: the zoom as glass domes. Five on opening, the model\'s coarse levels from its sectors (quantum, life, human, earth, cosmos), each a scale model of the real thing. Click one, or point the fader at it and press ▼: it grows round the domes inside it and the others shrink to the shelf at the back. HUMAN holds BODY, BRAIN and MIND, and they hold the places. A dome with nothing inside is a door, to a place or to a level\'s own view. A map, never the territory; the models are pictures, not measurements.',
   },
   human: {
     title: 'THE JELLYFISH HUMAN', label: 'interpretive',
@@ -220,7 +220,7 @@ const CAPTIONS = {
   },
   flight: {
     title: 'FLY', label: 'interpretive',
-    4: 'A slow flight through the world of the level you are on, one natural form per scale: the cosmic web, the quantum foam, an inner sea of coral and flowers, a murmuration, folded rock, a network. Everything drifts in one current, the fluid. Φ is the speed; POKE is a surge. At Whole Brain the world is the Mandelbulb, the mind, and you dive into it: the surface keeps unfolding as you fall (zoom ×40,000), Φ is how fast you fall, POKE pushes you deeper, and each dive ends in a burst and starts again somewhere new. The dive follows the person\'s state on the LANDSCAPE: its energy sets the shape of each dive, its slope how fast the view rolls, the temperature its colour, and when the state moves into another valley (SAFE, FIGHT, FREEZE) the dive bursts and starts again. Pick another floor in the elevator (FLY ▸) to fly somewhere else; MUSIC adds calm sound (off by default). The magenta boxes are the glide\'s pathway, as synthetic vision draws a flight plan, the next four bright; B hides them.',
+    4: 'A slow flight through the world of the level you are on, one natural form per scale: the cosmic web, the quantum foam, an inner sea of coral and flowers, a murmuration, folded rock, a network. Everything drifts in one current, the fluid. Φ is the speed; POKE is a surge. At Whole Brain the world is the Mandelbulb, the mind, and you dive into it: the surface keeps unfolding as you fall (zoom ×40,000), Φ is how fast you fall, POKE pushes you deeper, and each dive ends in a burst and starts again somewhere new. The dive follows the person\'s state on the LANDSCAPE: its energy sets the shape of each dive, its slope how fast the view rolls, the temperature its colour, and when the state moves into another valley (SAFE, FIGHT, FREEZE) the dive bursts and starts again. Pick another level in the elevator (FLY ▸) to fly somewhere else; MUSIC adds calm sound (off by default). The magenta boxes are the glide\'s pathway, as synthetic vision draws a flight plan, the next four bright; B hides them.',
     11: 'The forms are pictures of each scale, not data: an invitation to look inward the way the programme looks outward.',
   },
   neuron: {
@@ -775,7 +775,7 @@ let popHandler = null;
 const PLACE_CAPTIONS = {
   'brain-hall': {
     title: 'THE GREAT HALL', label: 'interpretive',
-    4: 'The brain as a building: a hall you stand in, with doorways out. The limbic gate leads to the mind chamber, the way up follows a signal from the body to the cortex, the mind palace keeps the twenty-one floors, the cathedral goes down into the ventricles, the arteries back to the heart. The elevator beside you rides the floors. Click a doorway to go.',
+    4: 'The brain as a building: a hall you stand in, with doorways out. The limbic gate leads to the mind chamber, the way up follows a signal from the body to the cortex, the mind palace keeps the twenty-one levels, the cathedral goes down into the ventricles, the arteries back to the heart. The elevator beside you rides the levels. Click a doorway to go.',
   },
   'body-atrium': {
     title: 'THE HEART · LEFT ATRIUM', label: 'interpretive',
@@ -791,7 +791,7 @@ const PLACE_CAPTIONS = {
   },
   palace: {
     title: 'THE MIND PALACE', label: 'interpretive',
-    4: 'The method of loci as a building: the twenty-one levels of the zoom dial as floors of one tower, from the quantum foam to the cosmic web. Ride ▲ ▼ or FLOORS, go through a floor\'s DOOR to its level, PLACE a thought to keep it. A memory aid, not a claim about how memory is stored.',
+    4: 'The method of loci as a building: the twenty-one levels of the zoom dial as levels of one tower, from the quantum foam to the cosmic web. Ride ▲ ▼ or LEVELS, go through a level\'s DOOR to its own view, PLACE a thought to keep it. A memory aid, not a claim about how memory is stored.',
   },
   cathedral: {
     title: 'THE CATHEDRAL', label: 'interpretive',
@@ -897,8 +897,8 @@ function hueOf(hex) {
 // the ureter's waves reach the head and the head's tension and breath reach the ureter. The
 // loop is on when LOOP is pressed at the ureter or the brain (st.body).
 const BODY = { ureter: createUreterModel(), loop: createSomaLoop() };
-// the palace's floors: the universal-21 model's levels, the quantum foam at the bottom
-// a palace floor asked for in the address, applied on the next palace frame
+// the palace's levels: the universal-21 model's levels, the quantum foam at the bottom
+// a palace level asked for in the address, applied on the next palace frame
 let palaceFloorWanted = 0;
 export const PALACE_FLOORS = (() => {
   const by = Object.fromEntries((paletteLevels ?? []).map(l => [l.id, l]));
@@ -1054,15 +1054,15 @@ function makeBrain() {
       const { u, phi, dim, t } = env;
       if (env.palace && env.gl?.go) {
         const pg = env.gl;
-        // a floor asked for in the address (palace=1&pf=N): ride there once the palace exists
+        // a level asked for in the address (palace=1&pf=N): ride there once the palace exists
         if (env.palaceFloor) { pg.go(env.palaceFloor - 1); env.palaceFloor = 0; palaceFloorWanted = 0; }
         pg.render({ time: t, stereo: env.stereo, phi, dim: env.dim });
         if (env.labels) {
           const f = pg.floorInfo(pg.floor);
           const tgt = pg.floorInfo(pg.target);
-          label(ctx, u, pg.riding ? `THE MIND PALACE · riding to floor ${pg.target + 1}: ${tgt?.label ?? ''}` : `THE MIND PALACE · floor ${pg.floor + 1} of ${PALACE_FLOORS.length}: ${f?.label ?? ''}`, 0, -0.72, '#e8d8ff', 'center', 0.032);
+          label(ctx, u, pg.riding ? `THE MIND PALACE · riding to level ${pg.target + 1}: ${tgt?.label ?? ''}` : `THE MIND PALACE · level ${pg.floor + 1} of ${PALACE_FLOORS.length}: ${f?.label ?? ''}`, 0, -0.72, '#e8d8ff', 'center', 0.032);
           label(ctx, u, `${f?.scale ?? ''} · ${f?.sector ?? ''}${f?.id === 'quantum-foam' ? ' · THE HALL OF THE ZERO MOMENT: everything arises and passes, nothing is held' : ''}`, 0, -0.66, f?.id === 'quantum-foam' ? '#a8f0d8' : COLORS.dim, 'center', 0.021);
-          hint(ctx, u, `▲ ▼ ride the floors · DOOR: into this level · PLACE: leave a thought here (${pg.placedCount(pg.floor)} placed) · the method of loci: come back and find it`, 0, 0.84, COLORS.violet, 'center', 0.02);
+          hint(ctx, u, `▲ ▼ ride the levels · DOOR: into this level · PLACE: leave a thought here (${pg.placedCount(pg.floor)} placed) · the method of loci: come back and find it`, 0, 0.84, COLORS.violet, 'center', 0.02);
           label(ctx, u, 'the same grammar at every scale: the palace is a map of the universe, one level up, never the universe itself (no level holds the whole of itself)', 0, 0.9, COLORS.dim, 'center', 0.018);
           if (phi > 0.55) label(ctx, u, env.dim >= 11 ? 'the 11D view: the walls give way; not a building, the manifold it is made of' : 'a building for memory; the 11D view shows the manifold beneath', 0, -0.61, '#ff7ad9', 'center', 0.021);
         }
@@ -2753,7 +2753,7 @@ export function mindDrive(state, phi, resource, dt) {
 
 // THE WORLDS (worlds3d.js): in 3D the domes; in 2D the same map as layers, body at the bottom
 // In 2D the map is a menu (the author, 2 Dec: "click on say life, not work, nor the rows underneath ... actually quite
-// cool to have a 2D interface, like a menu"): every name a button; a floor or a place goes there, a group (BODY, BRAIN,
+// cool to have a 2D interface, like a menu"): every name a button; a level or a place goes there, a group (BODY, BRAIN,
 // STARS ...) opens under itself, ▸ shut, ▾ open; the name under the mouse lit
 function makeWorlds() {
   const hits = [];
@@ -3461,7 +3461,7 @@ export function createExplorer(hooks = {}) {
       <span class="explorer__title">SOMA MACHINE</span>
       <nav class="explorer__crumbs" aria-label="Where you are"></nav>
       <button type="button" class="explorer__places-toggle" aria-expanded="false" title="All the places and how they join (P)">PLACES ▾</button>
-      <nav class="explorer__places" aria-label="The map: every place and page, by section" hidden>${MAP.map(s => `<section class="explorer__group" data-section="${s.id}"><h3 class="explorer__group-name">${s.name}</h3>${s.stops.map(e => `<div class="explorer__place"><button type="button" data-stop="${e.stop}">${e.title}</button>${(e.rooms ?? []).map(([pl, label]) => `<button type="button" class="explorer__sub" data-place="${e.stop}:${pl}">› ${label}</button>`).join('')}${e.note ? `<small>${e.note}</small>` : ''}</div>`).join('')}<h4>PAGES</h4><div class="explorer__page-row">${s.pages.map(([href, label, rooms]) => `<a href="./${href}">${label}</a>${(rooms ?? []).map(([h, l]) => `<a class="explorer__room" href="./${h}">› ${l}</a>`).join('')}`).join('')}</div></section>`).join('')}<section class="explorer__group" data-section="scale"><h3 class="explorer__group-name">THE SCALE</h3><small>the fifth axis: the 21 floors, across every section</small><div class="explorer__page-row explorer__floors">${[...PALACE_FLOORS].reverse().map(f => `<a href="./${scaleLink(f.id)}" title="the level view at ${f.label}">${f.label.toUpperCase()}</a>`).join('')}</div></section></nav>
+      <nav class="explorer__places" aria-label="The map: every place and page, by section" hidden>${MAP.map(s => `<section class="explorer__group" data-section="${s.id}"><h3 class="explorer__group-name">${s.name}</h3>${s.stops.map(e => `<div class="explorer__place"><button type="button" data-stop="${e.stop}">${e.title}</button>${(e.rooms ?? []).map(([pl, label]) => `<button type="button" class="explorer__sub" data-place="${e.stop}:${pl}">› ${label}</button>`).join('')}${e.note ? `<small>${e.note}</small>` : ''}</div>`).join('')}<h4>PAGES</h4><div class="explorer__page-row">${s.pages.map(([href, label, rooms]) => `<a href="./${href}">${label}</a>${(rooms ?? []).map(([h, l]) => `<a class="explorer__room" href="./${h}">› ${l}</a>`).join('')}`).join('')}</div></section>`).join('')}<section class="explorer__group" data-section="scale"><h3 class="explorer__group-name">THE SCALE</h3><small>the fifth axis: the 21 levels, across every section</small><div class="explorer__page-row explorer__floors">${[...PALACE_FLOORS].reverse().map(f => `<a href="./${scaleLink(f.id)}" title="the level view at ${f.label}">${f.label.toUpperCase()}</a>`).join('')}</div></section></nav>
       <button type="button" class="explorer__rooms-toggle" aria-expanded="false" title="Every room in one list: the places' own, the nightclub, the observatory (R)">ROOMS ▾</button>
       <nav class="explorer__places explorer__rooms" aria-label="The rooms" hidden><section class="explorer__group"><h3 class="explorer__group-name">THE PLACES' ROOMS</h3><div class="explorer__page-row explorer__room-list">${ROOMS.map(([href, label, where]) => `<a href="./${href}" title="in ${where}">${label}</a>`).join('')}</div></section>${THEMED.map(r => `<section class="explorer__group" data-room="${r.id}"><h3 class="explorer__group-name">${r.name}</h3><small>${r.note}</small><div class="explorer__page-row explorer__room-list">${r.doors.map(([href, label]) => `<a href="./${href}">${label}</a>`).join('')}</div></section>`).join('')}</nav>
       <div class="explorer__layers" role="group" aria-label="Layers">${[4, 8, 11].map(d => `<button type="button" data-dim="${d}">${d}D</button>`).join('')}</div>
@@ -3476,11 +3476,11 @@ export function createExplorer(hooks = {}) {
       <button type="button" data-act="wayin" title="THE WAY IN (ISS-077): ride from the heart up the arteries to the circle of Willis and the middle cerebral artery, then arrive at the BRAIN cathedral">WAY IN ▸</button>
       <button type="button" data-act="thoughts" aria-pressed="false" title="Thoughts as neural avalanches (ISS-077): many small bursts, a few large; ignition; with the ADHD, ASD and C-PTSD sliders">THOUGHTS</button>
       <label class="explorer__vivid" title="How vivid visual thoughts are (mental imagery varies from none, aphantasia, to very vivid, hyperphantasia)">VIVIDNESS <input type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Vividness" /></label>
-      <button type="button" data-act="palace" aria-pressed="false" title="THE MIND PALACE (ISS-078): the 21 levels of the zoom dial as floors of one tower, from the quantum foam to the cosmic web; ride, go through a door, place a thought">PALACE</button>
-      <button type="button" data-act="pup" title="Up a floor">▲</button>
-      <button type="button" data-act="pdown" title="Down a floor">▼</button>
+      <button type="button" data-act="palace" aria-pressed="false" title="THE MIND PALACE (ISS-078): the 21 levels of the zoom dial as levels of one tower, from the quantum foam to the cosmic web; ride, go through a door, place a thought">PALACE</button>
+      <button type="button" data-act="pup" title="Up a level">▲</button>
+      <button type="button" data-act="pdown" title="Down a level">▼</button>
       <button type="button" data-act="pdoor" title="Through the door: this level's own view">DOOR ▸</button>
-      <button type="button" data-act="pfloors" title="The palace's floors: pick one and ride there (the 21 levels of the elevator, seen from inside the mind)">FLOORS ▤</button>
+      <button type="button" data-act="pfloors" title="The palace's levels: pick one and ride there (the 21 levels of the elevator, seen from inside the mind)">LEVELS ▤</button>
       <button type="button" data-act="pplace" title="Place a thought in this hall (the method of loci)">PLACE</button>
       <button type="button" data-act="mindful" aria-pressed="false" title="MINDFUL (ISS-078): attending without grasping. Thoughts still arise; none pokes the next. The field is not pushed down. Pain arrives but heats the head less">MINDFUL</button>
       <button type="button" data-act="art" title="What the visual thoughts show (ISS-077): the programme's own figures, avant-garde art (public-domain Kandinsky and Klee from museum CC0 files; with RICE on, also the author's own art books, on this machine only), or both">PICTURES: FIGURES</button>
@@ -3526,13 +3526,13 @@ export function createExplorer(hooks = {}) {
       <button type="button" data-act="close" aria-label="Close the mind-body explorer">✕</button>
     </header>
     <div class="explorer__feel" role="group" aria-label="Feeling">${Object.entries(FEELINGS).map(([id, f]) => `<button type="button" data-feel="${id}">${f.label}</button>`).join('')}</div>
-    <aside class="explorer__card" aria-live="polite"><h2></h2><p></p><span class="explorer__label"></span><details class="explorer__where" hidden><summary>WHERE IS THIS FEELING?</summary><div></div></details><details class="explorer__model"><summary>THE MODEL HERE</summary><ul></ul><button type="button" data-model-tour>THE WHOLE MODEL, CLAIM BY CLAIM ▸</button></details><details class="explorer__read"><summary>THIS FLOOR · its mathematics and evidence</summary><div class="explorer__slot" data-slot="read"></div></details></aside>`;
+    <aside class="explorer__card" aria-live="polite"><h2></h2><p></p><span class="explorer__label"></span><details class="explorer__where" hidden><summary>WHERE IS THIS FEELING?</summary><div></div></details><details class="explorer__model"><summary>THE MODEL HERE</summary><ul></ul><button type="button" data-model-tour>THE WHOLE MODEL, CLAIM BY CLAIM ▸</button></details><details class="explorer__read"><summary>THIS LEVEL · its mathematics and evidence</summary><div class="explorer__slot" data-slot="read"></div></details></aside>`;
   document.body.append(root);
   const canvas = root.querySelector('canvas');
   const mainCtx = canvas.getContext('2d');
   let ctx = mainCtx;
   // THE SPINE (ISS-105, DESIGN.md): every element is a place, a view, a control or a setting.
-  // Top bar: where you are (the breadcrumb: the elevator's floor, the stop, the place in it),
+  // Top bar: where you are (the breadcrumb: the elevator's level, the stop, the place in it),
   // the places, the views (4D 8D 11D), SETTINGS. Bottom deck: GO (the routes from here) and DO
   // (what you do now). The settings drawer: everything set once and left (the film stock).
   // The elements are the same ones, moved: their handlers and the tours keep working.
@@ -3706,7 +3706,7 @@ export function createExplorer(hooks = {}) {
         const key = `${id}|${trail.map(t => t.join(':')).join('/')}`;
         if (key !== last) {
           last = key;
-          const floor = k >= 0 ? `FLOOR ${k + 1}: ${PALACE_FLOORS[k].label.toUpperCase()}` : 'ELEVATOR';
+          const floor = k >= 0 ? `LEVEL ${k + 1}: ${PALACE_FLOORS[k].label.toUpperCase()}` : 'ELEVATOR';
           crumbs.innerHTML = `<button type="button" data-crumb="floor" title="Back to the level view, the elevator">${floor}</button>${trail.map(([stop, place, label], n) => `<span>›</span>${n === trail.length - 1 ? `<b>${label}</b>` : `<button type="button" data-crumb="${stop}" data-place="${place}" title="Up to ${label}">${label}</button>`}`).join('')}`;
         }
         for (const g of deck.querySelectorAll('.explorer__deck-group')) g.hidden = ![...g.children].some(c => !c.hidden && !c.classList.contains('explorer__deck-label'));
@@ -3813,7 +3813,7 @@ export function createExplorer(hooks = {}) {
     else if (b?.dataset.pop === 'close' || !inThought) closePop();
   });
   addEventListener('keydown', event => { if (event.key === 'Escape' && !pop.hidden) closePop(); });
-  // THE GREAT HALL: a click on a doorway takes its route; on the elevator, the floors
+  // THE GREAT HALL: a click on a doorway takes its route; on the elevator, the levels
   const lift = document.createElement('section');
   lift.className = 'explorer__lift';
   lift.hidden = true;
@@ -3864,7 +3864,7 @@ export function createExplorer(hooks = {}) {
     liftInPalace = inPalace;
     liftStop = st.stop;
     const here = inPalace ? PALACE_FLOORS[gls['brain-palace']?.floor ?? 0]?.id : hooks.levelId?.();
-    lift.innerHTML = `<h2>${inPalace ? 'THE PALACE · ride to a floor' : 'ELEVATOR · from this thought to any level'}</h2><div class="explorer__lift-floors"></div><button type="button" data-lift="close">◂ BACK</button>`;
+    lift.innerHTML = `<h2>${inPalace ? 'THE PALACE · ride to a level' : 'ELEVATOR · from this thought to any level'}</h2><div class="explorer__lift-floors"></div><button type="button" data-lift="close">◂ BACK</button>`;
     const floors = lift.querySelector('.explorer__lift-floors');
     [...PALACE_FLOORS].reverse().forEach((f, k) => {
       const b = document.createElement('button');
@@ -3948,7 +3948,7 @@ export function createExplorer(hooks = {}) {
     const w = g.pick((event.clientX - r.left) / r.width - 0.5, (event.clientY - r.top) / r.height - 0.5);
     if (w) enterWorld(w);
   });
-  // a dome with domes inside opens; one without is a door: a place, or a floor of the level view
+  // a dome with domes inside opens; one without is a door: a place, or a level's own view
   const enterWorld = w => {
     const g = gls.worlds;
     if (!w || !g) return;
@@ -4346,7 +4346,7 @@ export function createExplorer(hooks = {}) {
     if (fpause) { const g = focusGl ?? (courseOn ? choicesGl : null); fpause.hidden = !courseOn; fpause.textContent = g?.paused ? '▶ GO ON' : '❚❚ PAUSE'; fpause.classList.toggle('active', Boolean(g?.paused)); }
     const mechButton = root.querySelector('[data-act="mech"]');
     if (mechButton) { mechButton.textContent = mechLabel(); mechButton.hidden = !hooks.mechanisms; mechButton.classList.toggle('active', !mech.hidden); mechButton.setAttribute('aria-expanded', String(!mech.hidden)); }
-    // a floor list belongs to the place that opened it (the palace, or this stop's hall)
+    // a level list belongs to the place that opened it (the palace, or this stop's hall)
     if (!lift.hidden && (liftInPalace ? !(st.stop === 'brain' && st.palace) : !(st.hall && st.stop === liftStop))) lift.hidden = true;
     for (const b of root.querySelectorAll('[data-stop]')) b.classList.toggle('active', b.dataset.stop === st.stop);
     root.classList.toggle('explorer--diving', st.diving);
@@ -5146,7 +5146,7 @@ export function createExplorer(hooks = {}) {
     get tower() { return towerPanel.open ? { tower: towerPanel.item.title.replace(/\.lean$/, ''), floor: towerPanel.floor } : st.tower ? { tower: st.tower, floor: st.floor } : null; },
     setTower(tower, floor) { st.tower = tower || ''; st.floor = floor || ''; },
     // the mind palace from the address (ISS-052/078): palace=1 opens it at the brain stop, pf=N
-    // rides to floor N (1 = quantum foam), so a tour can ride it
+    // rides to level N (1 = quantum foam), so a tour can ride it
     setPalace(on, floor) {
       if (on === null || on === undefined) return;
       st.palace = String(on) === '1';
@@ -5157,7 +5157,7 @@ export function createExplorer(hooks = {}) {
     },
     // the ureter's stage (shared by all windows) and view (this window): uo 1-4, uv in|out|both
     get ureterParams() { return { uo: st.uo, uv: st.uv }; },
-    // the mind palace for the address: open, and the floor the car is on (1 = quantum foam)
+    // the mind palace for the address: open, and the level the car is on (1 = quantum foam)
     get palace() { return st.palace ? { floor: palaceFloorWanted || (gls['brain-palace']?.target ?? 0) + 1 } : null; },
     // the great hall and the cathedral for the address (hall=1, cave=1: linkable, tourable)
     get hall() { return st.hall && Boolean(ATRIUMS[st.stop]); },

@@ -1,6 +1,6 @@
 // publicity.mjs: the publicity shots (the author, 30 Nov: "a screenshot of the standard view of the cockpit, with a nice
 // view ... a publicity shot, you have one image to sell everything"). The Soma Machine's cockpit (ship.html, aboard)
-// with the canopy onto a few of its floors, and the vessel at the dock; each framed at 1920 by 1080, the panels' own
+// with the canopy onto a few of its levels, and the vessel at the dock; each framed at 1920 by 1080, the panels' own
 // state, nothing staged that the app does not show. Usage: npm run publicity [-- NAME ...] -> bld/publicity/*.png.
 // The author's one image (30 Nov): cockpit-stellar-labels (the star cut open through the canopy; L fades the hint).
 import { chromium } from 'playwright';
@@ -32,7 +32,7 @@ for (const [name, url, key] of SHOTS.filter(([n]) => !only.length || only.includ
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
   await page.addInitScript(() => sessionStorage.setItem('zusf-abstract-acknowledged', 'true'));
   await page.goto(`${base}${url}`, { waitUntil: 'domcontentloaded', timeout: 120000 });
-  // the canopy is the Soma Machine itself in a frame: give it time to draw its floor
+  // the canopy is the Soma Machine itself in a frame: give it time to draw its level
   await page.waitForTimeout(url.includes('cockpit') ? 25000 : 8000);
   // a key pressed in the canopy (the Soma Machine in its frame): L its labels, H its panels
   if (key) {

@@ -120,13 +120,13 @@ try {
   await mkdir(path.join(tmp, 'p1'), { recursive: true });
   await writeFile(path.join(tmp, 'p1', 'passage.yaml'), 'id: p1\ntitle: A check\nbrief: a check passage\ntarget: {file: bld/writers-check/target.md}\npicks: {}\n');
   await writeFile(path.join(tmp, 'p1', 'copilot.line.md'), 'The mind is not upstairs from the brain.\n');
-  await writeFile(path.join(tmp, 'p1', 'author.line.md'), 'Same floor, another way of seeing it, said plainly.\n');
+  await writeFile(path.join(tmp, 'p1', 'author.line.md'), 'Same level, another way of seeing it, said plainly.\n');
   await writeFile(path.join(tmp, 'target.md'), 'before\n<!-- writers:p1:line -->\n<!-- /writers:p1:line -->\nafter\n');
   ok((await run(['check'])).code === 0, 'writers.py check: the throwaway passage is well formed');
   ok((await run(['pick', 'p1', 'line', 'author'])).code === 0, 'writers.py pick records the choice');
   ok((await run(['apply', 'p1'])).code === 0, 'writers.py apply writes the picks');
   const written = await readFile(path.join(tmp, 'target.md'), 'utf8');
-  ok(written.includes('<!-- writers:p1:line by the author, picked') && written.includes('Same floor, another way') && written.startsWith('before') && written.trim().endsWith('after'), 'the pick lands between its markers, with its credit, and nothing else moves');
+  ok(written.includes('<!-- writers:p1:line by the author, picked') && written.includes('Same level, another way') && written.startsWith('before') && written.trim().endsWith('after'), 'the pick lands between its markers, with its credit, and nothing else moves');
   await rm(tmp, { recursive: true, force: true });
   // 3. the bridge's files: ranges inside the folder, nothing outside
   if (cine.films.length) {

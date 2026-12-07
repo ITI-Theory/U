@@ -5,8 +5,8 @@
 // that key into the running usc-vim through the bridge (POST /keys: only a key on a deck can be sent; local only).
 // Not the remix deck (deck.js, ISS-118).
 // The USM deck (?deck=usm; the author: "the keys drive USM too"): the Soma Machine's own keys, sent on the screens'
-// channel (soma-screens, every window of the machine in this browser; no bridge): the floors, ▲ and ▼ (it follows
-// the floor the machine is on), POKE at three strengths, the field's FX, the cockpit camera.
+// channel (soma-screens, every window of the machine in this browser; no bridge): the levels, ▲ and ▼ (it follows
+// the level the machine is on), POKE at three strengths, the field's FX, the cockpit camera.
 // URL: ?deck=pfd | mfd | usm [&page=LEAN LOGIC] [&bridge=http://127.0.0.1:8765]
 
 const $ = id => document.getElementById(id);
@@ -15,7 +15,7 @@ const BRIDGE = (params.get('bridge') || localStorage.getItem('mother-bridge') ||
 const MFD_PAGES = ['BUILD AND GIT', 'LEAN LOGIC', 'LEAN TYPES', 'MARKDOWN'];
 let layout = null;
 let mode = ['mfd', 'usm'].includes(params.get('deck')) ? params.get('deck') : 'pfd';
-// the floors, smallest first (vessel-forms.js's order, the elevator's)
+// the levels, smallest first (vessel-forms.js's order, the elevator's)
 const FLOORS = ['quantum-foam', 'string-boundary', 'nuclear', 'atomic', 'molecular', 'cellular-synaptic', 'whole-brain-cemi', 'human-vertebrate',
   'animal-swarm', 'society-city', 'geological', 'planetary', 'orbital-system', 'stellar', 'compact-object', 'galactic-disc', 'galactic-halo',
   'galaxy-cluster', 'cosmic-filaments', 'observable-universe', 'cosmic-web'];
@@ -34,7 +34,7 @@ const USM = {
   '7,3': { label: 'CAMERA\nFOLLOWS', group: 'camera', send: { type: 'camera', mode: 'follow' } },
 };
 const USM_COLOURS = { floor: '#5ee7ff', poke: '#ffd166', fx: '#b388ff', step: '#56f0a2', camera: '#ff9f43' };
-// the screens' channel: what the machine shows (its floor), and where the USM deck's keys go
+// the screens' channel: what the machine shows (its level), and where the USM deck's keys go
 const channel = 'BroadcastChannel' in globalThis ? new BroadcastChannel('soma-screens') : null;
 const me = `keys-${Math.random().toString(36).slice(2)}`;
 let floorNow = null;

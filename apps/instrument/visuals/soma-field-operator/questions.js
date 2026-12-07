@@ -151,7 +151,7 @@ export function greenProfiles(x, kappa = 1) {
 
 // READING (ISS-142, the author: "neither of us can decide ... let's do 3, and hedge as well as an option"):
 // which reading of the field equation the gravity question draws. Core.programmeReading is undecided,
-// so both are drawn by default; BY LEVEL reads the floor's own form, read off its equation (TTheory/Reading.lean,
+// so both are drawn by default; BY LEVEL reads the level's own form, read off its equation (TTheory/Reading.lean,
 // the generator's `form`): screened, oscillating, massless (k = 0: the sign does not arise, Newton exact) or other.
 export const READING_CHOICES = [
   { id: 'undecided', label: 'UNDECIDED (BOTH)' },
@@ -217,7 +217,7 @@ function drawGreenProfiles(canvas) {
   ctx.fillStyle = 'rgba(234,245,255,0.75)'; ctx.fillText('Newton −1/r', px(0.62), py(-1 / 0.62) + 20);
   if (reading === 'by-level' && floorForm(GRAVITY_FLOOR) === 'massless') {
     ctx.fillStyle = '#f6c75a'; ctx.font = '700 13px Space Mono, monospace';
-    ctx.fillText("BY LEVEL: this floor's equation is Poisson's (k = 0): the sign does not arise; Newton exact", pad.l + 8, H - pad.b - 24);
+    ctx.fillText("BY LEVEL: this level's equation is Poisson's (k = 0): the sign does not arise; Newton exact", pad.l + 8, H - pad.b - 24);
   }
   canvas.dataset.reading = reading;
   canvas.dataset.curves = shown.join(' ');

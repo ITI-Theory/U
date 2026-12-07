@@ -1,10 +1,10 @@
 // currents.js: the currents at every floor (ISS-127; the author, 1 Dec: "gliders like to see thermals ... in a pulsar
 // it would be winds ... laminar air flow"). A layer over the Soma Machine's view (CURRENTS, beside CONTOURS): streaks
-// follow the floor's own real flow (registry/currents.yaml, through generated/app-data.js `currents`): the probability
+// follow the level's own real flow (registry/currents.yaml, through generated/app-data.js `currents`): the probability
 // current round an atom, ion currents along an axon, the circulation, mantle and stellar convection, the winds' bands,
 // the solar and pulsar winds, a disc's rotation, infall, streaming along filaments, the Hubble flow. The flow is
 // SOURCED; the drawing is a schematic of its pattern, not to scale and not a simulation. Drawn in screen space, so it
-// sits over every floor's renderer whatever its scale. Pure velocity fields (`velocity`) are exported for the check.
+// sits over every level's renderer whatever its scale. Pure velocity fields (`velocity`) are exported for the check.
 
 const TAU = Math.PI * 2;
 
@@ -123,7 +123,7 @@ export function createCurrents(anchor, data) {
     const w = canvas.width, h = canvas.height, unit = Math.min(w, h) / 2, cx = w / 2, cy = h / 2;
     // fade the old streaks (the canvas stays transparent)
     ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = 'rgba(0,0,0,0.12)'; ctx.fillRect(0, 0, w, h); ctx.restore();
-    if (!flow) { label(`CURRENTS · ${data.none?.[on] ?? 'No flow is drawn for this floor yet.'}`, ''); return; }
+    if (!flow) { label(`CURRENTS · ${data.none?.[on] ?? 'No flow is drawn for this level yet.'}`, ''); return; }
     ctx.strokeStyle = COLOURS[flow.pattern] ?? '#ffffff';
     ctx.globalAlpha = 0.75; ctx.lineWidth = Math.max(1, unit / 400);
     ctx.beginPath();

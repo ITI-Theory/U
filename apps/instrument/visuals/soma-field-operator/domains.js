@@ -1,7 +1,7 @@
 // domains.js: the academic dependent-type browser in the app (ISS-141; TTheory/Browser.lean). Beside the observation
-// layers, DOMAINS: fourteen switches, T-Theory's own and the books'. With domains D on, the floor σ in view shows
+// layers, DOMAINS: fourteen switches, T-Theory's own and the books'. With domains D on, the level σ in view shows
 // Soma(D, σ) = Σ φ : Field σ, Π d ∈ D, Layer(d, σ, φ): the physics as it is, and for each domain on its layer there,
-// that is its book's ledger rows placed on the floor (public/model/layers.json, `make -C sherlock usm-data`; the floors
+// that is its book's ledger rows placed on the floor (public/model/layers.json, `make -C sherlock usm-data`; the levels
 // Sherlock's suggestion in registry/book-floors.yaml, the author confirming). Non-interference, on the screen: the
 // domains only add this panel; they never change the view (Browser.non-interference; domains-check.mjs checks it).
 // The switches persist in localStorage; ?domains=law,philosophy opens with those on.
@@ -23,7 +23,7 @@ export function createDomains(switchesEl, panelEl) {
   fetch(`${import.meta.env.BASE_URL}model/layers.json`).then(r => (r.ok ? r.json() : null)).catch(() => null).then(d => {
     data = d;
     if (!data) { switchesEl.innerHTML = '<small>no layers.json (make -C sherlock usm-data)</small>'; return; }
-    switchesEl.innerHTML = data.domains.map(d => `<label title="${esc(d.label)}: its book's claims on this floor"><input type="checkbox" data-domain="${d.id}"${on.has(d.id) ? ' checked' : ''} /> ${esc(d.label)}</label>`).join('');
+    switchesEl.innerHTML = data.domains.map(d => `<label title="${esc(d.label)}: its book's claims on this level"><input type="checkbox" data-domain="${d.id}"${on.has(d.id) ? ' checked' : ''} /> ${esc(d.label)}</label>`).join('');
     switchesEl.addEventListener('change', e => {
       const id = e.target?.dataset?.domain;
       if (!id) return;
@@ -37,7 +37,7 @@ export function createDomains(switchesEl, panelEl) {
   function row(r) {
     const st = stateId(r.state);
     return `<li data-row="${esc(r.id)}"><b style="color:${COLOUR[st] ?? '#ccc'}" title="the model's state">${esc(st.replace('_', '-').toUpperCase())}</b> `
-      + `${words(r.text)}${r.confirmed ? '' : ' <i title="the floor is Sherlock\'s suggestion (registry/book-floors.yaml)">suggested</i>'}</li>`;
+      + `${words(r.text)}${r.confirmed ? '' : ' <i title="the level is Sherlock\'s suggestion (registry/book-floors.yaml)">suggested</i>'}</li>`;
   }
 
   function render(force = false) {
@@ -50,20 +50,20 @@ export function createDomains(switchesEl, panelEl) {
     if (!ds.length) { panelEl.innerHTML = ''; return; }
     const here = (data.layers[floor] ?? {});
     const n = ds.reduce((s, d) => s + (here[d.id]?.length ?? 0), 0);
-    let html = `<header>AT THIS FLOOR: <b>${esc(String(floor ?? '').toUpperCase())}</b> · ${ds.length} DOMAIN${ds.length > 1 ? 'S' : ''} ON · ${n} CLAIM${n === 1 ? '' : 'S'}</header>`;
+    let html = `<header>AT THIS LEVEL: <b>${esc(String(floor ?? '').toUpperCase())}</b> · ${ds.length} DOMAIN${ds.length > 1 ? 'S' : ''} ON · ${n} CLAIM${n === 1 ? '' : 'S'}</header>`;
     for (const d of ds) {
       const rows = here[d.id] ?? [];
       html += `<section data-domain="${d.id}"><h4>${esc(d.label)} <small>${rows.length || 'silent here'}</small></h4>${rows.length ? `<ul>${rows.map(row).join('')}</ul>` : ''}</section>`;
     }
     const across = ds.flatMap(d => (data.across[d.id] ?? []).map(r => ({ ...r, domain: d.id })));
-    if (across.length) html += `<details><summary>ACROSS THE FLOORS (${across.length})</summary><ul>${across.map(row).join('')}</ul></details>`;
+    if (across.length) html += `<details><summary>ACROSS THE LEVELS (${across.length})</summary><ul>${across.map(row).join('')}</ul></details>`;
     if (data.common?.length) html += `<details><summary>COMMON TO THE BOOKS (${data.common.length})</summary><ul>${data.common.map(row).join('')}</ul></details>`;
     html += '<footer>The physics is untouched: the domains add layers, never alter the view (Browser.non-interference). A bridge shows only with both its domains on.</footer>';
     panelEl.innerHTML = html;
   }
 
   return {
-    /** Called each frame with the floor in view; re-renders only when it or the switches change. */
+    /** Called each frame with the level in view; re-renders only when it or the switches change. */
     update(levelId) { if (levelId !== floor) { floor = levelId; render(); } },
     get on() { return [...on]; },
     set(ids) {

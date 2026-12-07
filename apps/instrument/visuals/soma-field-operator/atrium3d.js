@@ -44,7 +44,7 @@ const KINDS = {
       { id: 'cathedral', angle: 0, label: 'THE CATHEDRAL', sub: 'down the foramen and the aqueduct to the fourth ventricle', color: '#a78bfa' },
       { id: 'thought', angle: -0.95, label: 'THE LIMBIC GATE', sub: 'the hinge between body and mind: into the mind chamber', color: '#ff7aa8' },
       { id: 'tunnel', angle: 0.95, label: 'THE WAY UP', sub: 'a signal from the body, through the gates to the cortex', color: '#ffd166' },
-      { id: 'palace', angle: -1.95, label: 'THE MIND PALACE', sub: 'twenty-one floors: the method of loci', color: '#5ee7ff' },
+      { id: 'palace', angle: -1.95, label: 'THE MIND PALACE', sub: 'twenty-one levels: the method of loci', color: '#5ee7ff' },
       { id: 'wayin', angle: 1.95, label: 'THE ARTERIES', sub: 'back the way in, to the heart', color: '#ff4d5e' },
     ],
   },

@@ -1,7 +1,7 @@
 // sideways.js: SIDEWAYS (sideways.html; ISS-121, the chats' sideways-time, 20261007_222230: "parallel zooms side by
 // side, and sideways through time like a DJ's deck"). Two decks, each the Soma Machine in a frame (index.html?
-// tile=canopy&link=mood: its own place, the mood shared), each on its own floor and era: side by side, or MIXED, B
-// over A, the crossfader between them. SPIN turns a deck through the eras on the beat, like a record. The floors and
+// tile=canopy&link=mood: its own place, the mood shared), each on its own level and era: side by side, or MIXED, B
+// over A, the crossfader between them. SPIN turns a deck through the eras on the beat, like a record. The levels and
 // the 84 eras are the app's own (generated/app-data.js, as the cockpit's drums).
 // URL: ?a=stellar&ea=12&b=atomic&eb=-1&mix=1&x=0.5
 

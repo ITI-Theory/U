@@ -1,16 +1,16 @@
 // palace3d.js: the mind palace (ISS-078). The memory palace (the method of loci) is old and
 // real: you place what you want to keep in rooms you can walk through; it uses the
 // hippocampus's sense of place. The programme's own claim makes this palace the universe: the
-// same response grammar at every scale, so the palace's floors are the 21 levels of the zoom
+// same response grammar at every scale, so the palace's storeys are the 21 levels of the zoom
 // dial, from the quantum foam at the bottom to the cosmic web at the top. One tower, one
-// elevator; each floor a round hall dressed by its sector: stone strata, a crowd's lights,
-// molecules, stars in the vault. A DOOR on each floor opens that level's own view (the app's
+// elevator; each level a round hall dressed by its sector: stone strata, a crowd's lights,
+// molecules, stars in the vault. A DOOR on each level opens that level's own view (the app's
 // level renderers). FX (Φ above one half; author, 14 Oct: "def FX for the palace") lights the
 // halls: walls glowing in their sector's colour, lights drifting through the programme's pink
 // and blue, the fog thinning, a cloud of coloured motes, placed thoughts glowing; at Φ up to
 // one half the palace is as it was. And the walls give way: with the field high they bend and
 // fold, the building becoming what the author chose instead of a palace ("why a palace? I
-// picked an 11d manifold", May/June 2026; HAL-UAT 14 Oct). The foam floor is the hall of the zero moment (mindfulness: everything
+// picked an 11d manifold", May/June 2026; HAL-UAT 14 Oct). The foam level is the hall of the zero moment (mindfulness: everything
 // arises and passes, nothing is held). PLACE puts a thought in the hall; it stays there.
 // Interpretive: a building for the mind, not a claim about the cosmos.
 
@@ -94,7 +94,7 @@ function hallTexture(style, label, k) {
     for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(167,139,250,${0.3 + 0.7 * rnd()})`; g.fillRect(rnd() * 1024, rnd() * 256, 2, 2); }
   }
   g.globalAlpha = 1;
-  // the floor's name, carved over the door (the door faces the elevator)
+  // the level's name, carved over the door (the door faces the elevator)
   g.font = 'bold 30px "Space Mono", monospace';
   g.fillStyle = 'rgba(255,255,255,0.85)';
   g.textAlign = 'center';
@@ -107,7 +107,7 @@ function hallTexture(style, label, k) {
   return t;
 }
 
-// floors: [{ id, label, sector, scale }], bottom (quantum foam) first
+// levels: [{ id, label, sector, scale }], bottom (quantum foam) first
 export function createPalace3D(floors) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ antialias: true }); } catch { return null; }
@@ -243,7 +243,7 @@ export function createPalace3D(floors) {
     render(state) {
       const dt = Math.min(0.05, last ? state.time - last : 0.016);
       last = state.time;
-      // the car rides smoothly to the chosen floor
+      // the car rides smoothly to the chosen level
       const goal = level * FLOOR_H;
       carY += (goal - carY) * Math.min(1, dt * 1.6);
       car.position.y = carY + 0.1;

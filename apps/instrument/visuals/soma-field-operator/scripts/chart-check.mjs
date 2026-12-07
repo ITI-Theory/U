@@ -1,6 +1,6 @@
 // chart-check.mjs: THE CHART TABLE (chart.html, ISS-121) beside the Soma Machine in one browser: it follows the
-// machine's floor; a floor looked up on the map does not move the machine (PLANNING); GO does (the machine's address
-// changes, the table follows again); the documents carry the floor's papers with DOIs; a tour shows as a route.
+// machine's level; a level looked up on the map does not move the machine (PLANNING); GO does (the machine's address
+// changes, the table follows again); the documents carry the level's papers with DOIs; a tour shows as a route.
 // Usage: npm run check:chart (screenshot: bld/chart.png).
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
@@ -27,14 +27,14 @@ await chart.goto(`${base}/chart.html`, { timeout: 120000 });
 await chart.waitForFunction(() => window.chartTable, null, { timeout: 60000 });
 await chart.waitForFunction(() => window.chartTable.here.level, null, { timeout: 20000 }).catch(() => {});
 const c0 = await chart.evaluate(() => ({ here: window.chartTable.here, floors: window.chartTable.floors, eras: window.chartTable.eras }));
-ok(c0.floors >= 20 && c0.eras >= 80, `the map: ${c0.floors} floors, ${c0.eras} eras`);
+ok(c0.floors >= 20 && c0.eras >= 80, `the map: ${c0.floors} levels, ${c0.eras} eras`);
 ok(c0.here.level === 'stellar', `it follows the machine: here is ${c0.here.level}`);
 
 await chart.click('#ct-svg .row[data-level="atomic"]');
 await chart.waitForTimeout(1500);
 const looked = await chart.evaluate(() => ({ sel: window.chartTable.sel, follow: window.chartTable.follow, go: !document.querySelector('#ct-go').hidden }));
 const stay = await machine.evaluate(() => location.hash);
-ok(looked.sel.level === 'atomic' && !looked.follow && looked.go && stay.includes('level=stellar'), 'a floor looked up: PLANNING, GO offered, the machine stays where it was');
+ok(looked.sel.level === 'atomic' && !looked.follow && looked.go && stay.includes('level=stellar'), 'a level looked up: PLANNING, GO offered, the machine stays where it was');
 
 await chart.click('#ct-tabs [data-tab="papers"]');
 const papers = await chart.evaluate(() => [...document.querySelectorAll('#ct-body a.item')].map(a => a.href));

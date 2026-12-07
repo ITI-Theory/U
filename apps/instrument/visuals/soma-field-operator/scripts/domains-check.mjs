@@ -1,6 +1,6 @@
 // domains-check.mjs: the academic browser in the app (domains.js, public/model/layers.json; ISS-141, TTheory/Browser.lean).
-// With no domain on there is no panel; switching domains on shows exactly those domains' layers at the floor in view
-// (nothing outside D), each floor its own rows; and the view is untouched (non-interference on the screen: the render
+// With no domain on there is no panel; switching domains on shows exactly those domains' layers at the level in view
+// (nothing outside D), each level its own rows; and the view is untouched (non-interference on the screen: the render
 // state and the address the same with the domains on as off). ?domains= opens with them on. Screenshots
 // bld/domains-*.png. Usage: npm run check:domains.
 import { chromium } from 'playwright';
@@ -39,7 +39,7 @@ ok(JSON.stringify(shown.sort()) === JSON.stringify(['geophysics', 'law', 'tTheor
 const stellar = layers.layers.stellar ?? {};
 const want = ['tTheory', 'geophysics', 'law'].reduce((s, d) => s + (stellar[d]?.length ?? 0), 0);
 const rows = await page.locator('#domains-panel section li').count();
-ok(rows === want, `at the stellar floor the layers hold ${want} rows of those domains, and ${rows} are shown`);
+ok(rows === want, `at the stellar level the layers hold ${want} rows of those domains, and ${rows} are shown`);
 ok(await view() === before, 'the view is untouched: the render state and the address the same (non-interference)');
 await shot('stellar');
 
@@ -47,7 +47,7 @@ await page.goto(`${base}/index.html?domains=trauma,neuroscience#level=human-vert
 await page.waitForFunction(() => window.__somaDomains?.ready(), null, { timeout: 90000 });
 await page.waitForTimeout(6000);
 const h = await page.evaluate(() => ({ on: window.__somaDomains.on, n: document.querySelectorAll('#domains-panel section li').length, head: document.querySelector('#domains-panel header')?.textContent }));
-ok(h.on.includes('trauma') && h.on.includes('neuroscience') && h.n >= 10, `?domains= opens with them on: at the body's floor ${h.n} rows (${h.head})`);
+ok(h.on.includes('trauma') && h.on.includes('neuroscience') && h.n >= 10, `?domains= opens with them on: at the body's level ${h.n} rows (${h.head})`);
 await shot('body');
 await page.evaluate(() => window.__somaDomains.set([]));
 await page.waitForTimeout(800);

@@ -11,10 +11,10 @@
 //                map (the orbits as laser lines, a grid for the plane, a stem from each world down to it, moved by
 //                Kepler's equation, orbits.js), and the five worlds as small domes fanned above it; a click on one makes
 //                it the target: its hologram on the dash (left, as Elite's target), and the world itself outside
-//   THE HUD      the televator as the curved line over the canopy (the 21 floors, smallest left; a click, the wheel or
+//   THE HUD      the televator as the curved line over the canopy (the 21 levels, smallest left; a click, the wheel or
 //                ↑ ↓); SpaceEngine's heading tape, crosshair and telemetry; a bracket on the target; Elite's two angled
-//                panels, NAV (the floor, the date) and TARGET (the world, the horn, leaving)
-// Abstract by rule: made-up worlds, a made-up ship; the floors and eras are the model's.
+//                panels, NAV (the level, the date) and TARGET (the world, the horn, leaving)
+// Abstract by rule: made-up worlds, a made-up ship; the levels and eras are the model's.
 import * as THREE from 'three';
 import { position, outline } from './orbits.js';
 import { worlds } from './generated/app-data.js';
@@ -215,7 +215,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   const key = new THREE.DirectionalLight('#fff1dc', 1.4); key.position.copy(LIGHT); scene.add(key);
   const glow = new THREE.PointLight('#ff8a2a', 2.2, 3, 2); glow.position.set(0, 0.9, -0.75); scene.add(glow);
 
-  // a floor with a world of its own (worlds.js: the cell, the neurons, the delta, the cosmic web ...): outside the canopy
+  // a level with a world of its own (worlds.js: the cell, the neurons, the delta, the cosmic web ...): outside the canopy
   // is that world, its haze round the ship; elsewhere, the stars and the target world
   let ownWorld = null, ownFloor = null, lastLv = -1;
   function swapOutside(id) {
@@ -248,8 +248,8 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   let jumpStyle = (() => { try { return localStorage.getItem(JUMP_KEY) === 'shield' ? 'shield' : 'zoom'; } catch { return 'zoom'; } })();
   let jump = null, fieldByHand = false, shieldLevel = 0, lastSync = 0, shieldPeak = 0;
   // THE MICRO ZOOM (the author, 4 Dec: "shrink the vessel that little bit more, so all looks bigger ... on the HUD a
-  // coloured line moves down as I shrink ... it won't be to scale"): within a floor, -1 to 1 (1 the vessel smaller), the
-  // world grown about the point looked at when it began, up to MICRO_DECADES; it resets at the next floor
+  // coloured line moves down as I shrink ... it won't be to scale"): within a level, -1 to 1 (1 the vessel smaller), the
+  // world grown about the point looked at when it began, up to MICRO_DECADES; it resets at the next level
   const MICRO_DECADES = 0.7;
   let micro = 0, microFocus = null, microRate = 0, lastMicro = 0;
   function setMicro(v) {
@@ -319,7 +319,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   // (the author, 4 Dec 00:50: "badly missing is actual movement ... for the level changes, the first stop is the nearest
   // televator on screen: take 20 seconds to move the craft to it, then do the level change, then carry on the journey
   // ... in the body maps we have ILS and landing strips, and that's where televators are"). ▶ flies the route: at each
-  // floor a CRUISE (the ship moving through the world, the leg's own time and speed, the way the pilot looks); then the
+  // level a CRUISE (the ship moving through the world, the leg's own time and speed, the way the pilot looks); then the
   // APPROACH: a televator ahead, where you look, at the end of its landing strip, flown to on an ILS for 20 s (the
   // localizer and glide slope needles centring, the outer, middle and inner markers lit and sounded as the voyage's
   // are); the JUMP through its gate; the next cruise. ❚❚ holds; ■ goes back to the start. ?tourspeed=N flies it N times faster.
@@ -477,7 +477,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     const n = nextWaypoint();
     if (!n) { tour = { phase: 'arrived', t: 0, dur: 0, speed: 0, label: tour?.label ?? '' }; flying = false; bar.dataset.run = 'stop'; tourLog.push('arrived'); refresh(); return; }
     const spec = readRoute()[n.k] ?? {};
-    const door = (n.floor < 0 || n.floor === getLevel()) && (spec.chamber || chamberId);   // a place on this floor: a doorway
+    const door = (n.floor < 0 || n.floor === getLevel()) && (spec.chamber || chamberId);   // a place on this level: a doorway
     if (n.floor < 0 && !door) { nextLeg(); startCruise(spec); refresh(); return; }       // a world only: no televator
     heading.copy(lookHeading());
     side.crossVectors(heading, new THREE.Vector3(0, 1, 0)).normalize();
@@ -515,7 +515,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
         else { tour.phase = 'jump'; tourLog.push('jump'); nextLeg(); refresh(); }
       }
     } else if (tour.phase === 'door') {
-      // through the doorway (or the televator, with a floor's zoom): the chamber fades, the next is made, it fades in
+      // through the doorway (or the televator, with a level's zoom): the chamber fades, the next is made, it fades in
       if (!tour.swapped && tour.t >= 1.2) { tour.swapped = true; tele.visible = false; nextLeg(); showChamber(tour.spec.chamber ?? null); chamberLayer.style.opacity = '1'; refresh(); }
       if (tour.swapped && tour.t >= 2.6 && !jump) startCruise(tour.spec);
     } else if (tour.phase === 'jump') {
@@ -829,14 +829,14 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     if (lines.length) { const h = fitLines(lines, SR, CYAN, 0.22); h.rotation.x = -0.25; shipDome.add(h); shipDome.userData.holo = h; }
   }
 
-  // THE JOURNEY: NOW in the middle, its floor's own body (vessel-forms.js) in amber; NEXT and the waypoints after it to the
-  // right, in cyan, each its floor's body or its world; laser lines from each to the next; a click on one flies there
+  // THE JOURNEY: NOW in the middle, its level's own body (vessel-forms.js) in amber; NEXT and the waypoints after it to the
+  // right, in cyan, each its level's body or its world; laser lines from each to the next; a click on one flies there
   const journey = new THREE.Group(); holos.add(journey);
   let journeyKey = '';
   function holoFor(wp, r, color) {
     if (wp.world) { const w = bodies.find(b => b.id === wp.world); if (w) { const b = new THREE.Mesh(new THREE.SphereGeometry(r * 0.5, 32, 24), worldMaterial(w, { holo: true })); b.position.y = r * 0.5; return b; } }
     const id = wp.floor >= 0 ? floors[wp.floor].id : null;
-    // a floor with a world of its own: its generator's rule in small (the zoomable idea on the table, ISS-159)
+    // a level with a world of its own: its generator's rule in small (the zoomable idea on the table, ISS-159)
     const gen = id && worldForFloor(id);
     if (gen && WORLDS[gen].holo) return fitLines(WORLDS[gen].holo(), r, color, 0.8);
     return fitLines(formLines(id ? formFor(id) : 'ship'), r, color, 0.7);
@@ -937,10 +937,10 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   bar.className = 'cp3-taskbar';
   bar.innerHTML = `<span>ROUTE</span><button type="button" data-bar="routes" title="The route: THE GRAND TOUR (the cosmic web to the cell) or THE MAGICAL TRIP (inside the brain to inside the lungs, through the neon chambers); a click loads the other">GRAND TOUR</button><button type="button" data-run="start" title="Fly the route: a leg every few seconds">▶</button><button type="button" data-run="pause" title="Pause: hold here">❚❚</button><button type="button" data-run="stop" title="Stop: back to where the route began">■</button><i></i><span>LOOK</span>${[['l', '◀', 'Look left'], ['u', '▲', 'Look up'], ['d', '▼', 'Look down'], ['r', '▶', 'Look right'], ['c', '⊙', 'Look ahead']].map(([k, t, h]) => `<button type="button" data-look="${k}" title="${h}">${t}</button>`).join('')}
     <i></i><span>VIEW</span>${[['cockpit', 'COCKPIT', 'In the seat, under the canopy'], ['follow', 'FOLLOW', 'Outside, behind the vessel: the LOOK arrows and the mouse go round it'], ['front', 'FRONT', 'At the vessel\'s tip: no cockpit, just the window']].map(([k, t, h]) => `<button type="button" data-view="${k}" title="${h} (V)">${t}</button>`).join('')}<button type="button" data-bar="hud" title="The HUD on the glass, on or off (H)">HUD</button><button type="button" data-bar="pose" title="Stand (the table at your waist, the world under the glass floor) or sit">STAND</button>
-    <i></i><span>JUMP</span><button type="button" data-jump="zoom" title="Between floors: zoom, towards where you look">ZOOM</button><button type="button" data-jump="shield" title="Between floors: the force field closes, the scene changes, it opens">SHIELD</button><button type="button" data-bar="field" title="The force field over the glass, by hand (G)">⛨</button>
+    <i></i><span>JUMP</span><button type="button" data-jump="zoom" title="Between levels: zoom, towards where you look">ZOOM</button><button type="button" data-jump="shield" title="Between levels: the force field closes, the scene changes, it opens">SHIELD</button><button type="button" data-bar="field" title="The force field over the glass, by hand (G)">⛨</button>
     <i></i><button type="button" data-bar="stereo" title="3D for a 3D projector or TV and its glasses (S): OFF, HALF (side by side, squeezed: the usual HDMI 3D input), FULL (side by side, each eye native). The same setting as the engine room's; its DEPTH slider sets the depth">3D</button>
     <i></i><button type="button" data-bar="efb" title="The EFB (Tab)">▭ EFB</button><button type="button" data-bar="full" title="Full screen (F)">⛶ FULL</button>
-    <span class="cp3-keys" title="↑ ↓ the floor · ← → the date · N the next leg · P plan this floor · M the dome · 1–5 a world · Tab the EFB · V the view · H the HUD · G the force field · S 3D · the wheel or Shift ↑ ↓ the micro zoom · drag to look round · Space the horn · F full screen · Esc outside">KEYS ⓘ</span>`;
+    <span class="cp3-keys" title="↑ ↓ the level · ← → the date · N the next leg · P plan this level · M the dome · 1–5 a world · Tab the EFB · V the view · H the HUD · G the force field · S 3D · the wheel or Shift ↑ ↓ the micro zoom · drag to look round · Space the horn · F full screen · Esc outside">KEYS ⓘ</span>`;
   container.append(bar);
   for (const b of [...bar.querySelectorAll('button'), ...efb.querySelectorAll('button')]) b.classList.add('ui-own');
   // the look, as the pilot left it (the author raised it: kept), a little up by default
@@ -1040,11 +1040,11 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   });
   let W = 1, H = 1;
 
-  // ---------------------------------------------------------------- the route: waypoints, each a zoom (a floor), a world, a place
+  // ---------------------------------------------------------------- the route: waypoints, each a zoom (a level), a world, a place
   // MY ROUTE (tour.js's `soma-route`, the same route the app, the worlds and the [T]-Elevator show): a waypoint is a
   // view; its floor (level=) makes it a zoom change, its world (world=) a target, its place (voyage=) a stop in the app
   const ROUTE = 'soma-route';
-  const flown = [];                                           // { from, to, at } floor indices, this flight
+  const flown = [];                                           // { from, to, at } level indices, this flight
   let flying = false;
   whilePlaying(() => flying);                                 // a journey flying is watched: no idle pause till it ends
   const readRoute = () => { try { return JSON.parse(localStorage.getItem(ROUTE) || '[]'); } catch { return []; } };
@@ -1088,7 +1088,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     bar.dataset.run = flying ? 'start' : cmd === 'pause' && began ? 'pause' : 'stop';
     refresh();
   }
-  // the default route (route-default.js), loaded when the cockpit opens with none and no floor of its own in the address
+  // the default route (route-default.js), loaded when the cockpit opens with none and no level of its own in the address
   // (a fresh start, START: THE COCKPIT): the cockpit goes to its start, the waypoints ahead; STOP comes back here
   const PRESET_KEY = 'soma-route-preset';
   let activeRoute = ROUTES.find(r => r.key === params.get('route')) ?? (() => { try { return ROUTES.find(r => r.key === localStorage.getItem(PRESET_KEY)); } catch { return null; } })() ?? DEFAULT_ROUTE;
@@ -1136,7 +1136,7 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
   function drawHud() {
     const lv = getLevel(), n = floors.length, nx = nextWaypoint();
     let s = `<polyline class="cp3-gauge" points="${curve(-1)}" />`;
-    // THE FLOORS: the largest at the top; a tick a floor, ▶ where we are, ▷ the next waypoint's floor
+    // THE LEVELS: the largest at the top; a tick a level, ▶ where we are, ▷ the next waypoint's level
     for (let i = 0; i < n; i++) {
       const [x, y] = gaugePoint(-1, 1 - i / (n - 1)), here = i === lv;
       s += `<g class="cp3-tick${here ? ' is-here' : ''}" data-floor="${i}"><line x1="${x}" y1="${y}" x2="${x + (here ? 14 : i % 5 === 0 ? 10 : 6)}" y2="${y}" />`
@@ -1148,12 +1148,12 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
       const [px, py] = gaugePoint(-1, 1 - nx.floor / (n - 1));
       s += `<path class="cp3-cursor is-next" d="M${px - 20} ${py - 6} L${px - 8} ${py} L${px - 20} ${py + 6} Z" /><text class="cp3-glabel is-next" x="${px + 18}" y="${py + 4}">NEXT ${nx.floor + 1} ${esc(short(nx.floor))}</text>`;
     }
-    if (micro) {                                         // the micro zoom: a line from ▶ towards the next floor down (or up)
+    if (micro) {                                         // the micro zoom: a line from ▶ towards the next level down (or up)
       const [mx, my] = gaugePoint(-1, THREE.MathUtils.clamp(1 - (lv - micro * 0.9) / (n - 1), 0, 1));
       s += `<line class="cp3-micro" x1="${mx - 22}" y1="${my}" x2="${mx + 16}" y2="${my}" /><text class="cp3-glabel cp3-microt" x="${mx + 20}" y="${my + 4}">μ ${micro > 0 ? '▼' : '▲'}${Math.round(Math.abs(micro) * 100)}%</text>`;
     }
     const [tx0, ty0] = gaugePoint(-1, 0);
-    s += `<text class="cp3-small" x="${tx0}" y="${ty0 - 14}" text-anchor="middle">THE FLOORS</text>`;
+    s += `<text class="cp3-small" x="${tx0}" y="${ty0 - 14}" text-anchor="middle">THE LEVELS</text>`;
     // the right gauge, as set: Φ in segments (Elite's point-defence bars), or the date's eras, or none
     if (gauge !== 'none') {
       s += `<polyline class="cp3-gauge" points="${curve(1)}" />`;
@@ -1203,10 +1203,10 @@ export function createCockpit3d({ container, floors, eras, getLevel, setLevel, g
     // the zoom rate (Garmin's airspeed box): decades a second while a leg is flown, settling back to nought
     const since = (performance.now() - lastLegAt) / 1000;
     rate = since < 2.5 ? lastLegDec / 2.5 * (1 - since / 2.5) * 2 : 0;
-    if (Math.abs(microRate) > Math.abs(rate)) rate = -microRate;   // shrinking is down the floors: ▼
+    if (Math.abs(microRate) > Math.abs(rate)) rate = -microRate;   // shrinking is down the levels: ▼
     s += `<g class="cp3-boxg"><text class="cp3-small" x="${cx - 240}" y="${cy - 26}">ZOOM RATE</text><rect class="cp3-box" x="${cx - 240}" y="${cy - 18}" width="92" height="24" /><text class="cp3-boxt big" x="${cx - 194}" y="${cy}" text-anchor="middle">${rate > 0.05 ? '▲' : rate < -0.05 ? '▼' : ' '}${Math.abs(rate).toFixed(1)}</text><text class="cp3-small" x="${cx - 240}" y="${cy + 20}">DECADES / S</text></g>`;
-    // the scale (Garmin's altitude box): this floor's length, a power of ten
-    s += `<g class="cp3-boxg"><text class="cp3-small" x="${cx + 148}" y="${cy - 26}">SCALE</text><rect class="cp3-box" x="${cx + 148}" y="${cy - 18}" width="92" height="24" /><text class="cp3-boxt big" x="${cx + 194}" y="${cy}" text-anchor="middle">10^${expOf(lv)} m</text><text class="cp3-small" x="${cx + 148}" y="${cy + 20}">FLOOR ${lv + 1}/${n}${micro ? ` · μ${micro > 0 ? '▼' : '▲'}${Math.round(Math.abs(micro) * 100)}%` : ''}</text></g>`;
+    // the scale (Garmin's altitude box): this level's length, a power of ten
+    s += `<g class="cp3-boxg"><text class="cp3-small" x="${cx + 148}" y="${cy - 26}">SCALE</text><rect class="cp3-box" x="${cx + 148}" y="${cy - 18}" width="92" height="24" /><text class="cp3-boxt big" x="${cx + 194}" y="${cy}" text-anchor="middle">10^${expOf(lv)} m</text><text class="cp3-small" x="${cx + 148}" y="${cy + 20}">LEVEL ${lv + 1}/${n}${micro ? ` · μ${micro > 0 ? '▼' : '▲'}${Math.round(Math.abs(micro) * 100)}%` : ''}</text></g>`;
     // the next waypoint (Garmin's WPT / DIS / ETE)
     if (nx) {
       const dis = nx.floor >= 0 ? decadesBetween(lv, nx.floor) : 0;

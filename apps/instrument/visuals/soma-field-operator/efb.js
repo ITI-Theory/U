@@ -3,9 +3,9 @@
 // part of the EFB ... a route is a series of waypoints, a waypoint can also be a zoom change, otherwise like a normal
 // nav system"). MSFS's Electronic Flight Bag in the Soma Machine's terms: a tablet with a sidebar and a dock of apps.
 //   FLIGHT PLAN  MY ROUTE (tour.js's `soma-route`, the same route the app, the worlds and the [T]-Elevator show) as
-//                waypoints: each a ZOOM (a floor), a WORLD (a target) and/or a PLACE (a stop in the app); add, move, drop;
+//                waypoints: each a ZOOM (a level), a WORLD (a target) and/or a PLACE (a stop in the app); add, move, drop;
 //                NEXT LEG sequences the cockpit to the next waypoint
-//   MAP          the vertical profile: the route through the 21 floors, where we are, the legs flown
+//   MAP          the vertical profile: the route through the 21 levels, where we are, the legs flown
 //   WORLDS       the five made-up worlds, one the target
 //   NAV LOG      the legs flown this flight
 //   SETTINGS     the cockpit's right gauge; START: THE COCKPIT
@@ -25,7 +25,7 @@ const ROUTE = 'soma-route';
 const readRoute = () => { try { return JSON.parse(localStorage.getItem(ROUTE) || '[]'); } catch { return []; } };
 const writeRoute = r => { try { localStorage.setItem(ROUTE, JSON.stringify(r.slice(0, 24))); } catch { /* private mode */ } dispatchEvent(new CustomEvent('soma-route')); render(); };
 
-// the floors and the worlds of its own (the cockpit's, when it answers, are the same model's)
+// the levels and the worlds of its own (the cockpit's, when it answers, are the same model's)
 const byId = new Map(levels.map(l => [l.id, l]));
 const model = models.find(m => m.id === 'universal-20-branch') ?? models[0];
 const ownFloors = model.levels.map(e => byId.get(e.level)).filter(Boolean)
@@ -47,7 +47,7 @@ hello();
 setInterval(() => { if (!live()) hello(); renderStatus(); }, 2500);
 const tell = m => { line?.postMessage(m); setTimeout(hello, 200); };
 
-// a waypoint, read: its floor, world and place, and how it is named
+// a waypoint, read: its level, world and place, and how it is named
 function waypoint(step) {
   const q = new URLSearchParams(step.view ?? '');
   const fi = floors().findIndex(f => f.id === q.get('level'));
@@ -101,8 +101,8 @@ function plan() {
   const worldOpts = worlds().map(w => `<option value="${w.id}">${esc(w.name)} · ${esc(w.kind)}</option>`).join('');
   const placeOpts = PLACES.map(p => `<option value="${p.stop}">${esc(p.section)} · ${esc(p.title)}</option>`).join('');
   return `<h1>FLIGHT PLAN <small>MY ROUTE · ${route.length} WAYPOINT${route.length === 1 ? '' : 'S'}</small></h1>
-    <p class="efb__sub">A route is a series of waypoints; a waypoint is a ZOOM (a floor), a WORLD (a target) or a PLACE in the app, or more than one. The cockpit flies the zooms and the worlds; NEXT LEG goes to the next waypoint and takes it off the plan.</p>
-    <table><thead><tr><th>#</th><th>TYPE</th><th>WAYPOINT</th><th>FLOOR · SCALE</th><th>Δ</th><th></th><th></th></tr></thead>
+    <p class="efb__sub">A route is a series of waypoints; a waypoint is a ZOOM (a level), a WORLD (a target) or a PLACE in the app, or more than one. The cockpit flies the zooms and the worlds; NEXT LEG goes to the next waypoint and takes it off the plan.</p>
+    <table><thead><tr><th>#</th><th>TYPE</th><th>WAYPOINT</th><th>LEVEL · SCALE</th><th>Δ</th><th></th><th></th></tr></thead>
     <tbody>${live() ? `<tr class="is-now"><td>▶</td><td><span class="tag zoom">NOW</span></td><td>${esc(floors()[here]?.label.toUpperCase())}${st.world ? ` · ${esc(worlds().find(w => w.id === st.world)?.name)}` : ''}</td><td>${here + 1} · ${esc(floors()[here]?.scale)}</td><td></td><td>HERE</td><td></td></tr>` : ''}
     ${rows || '<tr><td colspan="7">No waypoints yet: add one below, or build a route in the app (MY ROUTE).</td></tr>'}</tbody></table>
     <div class="bar"><button class="btn is-go" data-do="next" ${live() ? '' : 'disabled'}>⏭ NEXT LEG</button>
@@ -123,18 +123,18 @@ function map() {
   const grid = fl.map((f, i) => `<line x1="${x0 - 8}" y1="${y(i)}" x2="${x1}" y2="${y(i)}" stroke="#141b28" /><text x="${x0 - 12}" y="${y(i) + 3}" text-anchor="end" fill="${i === here ? '#39ff9e' : '#7d88a6'}">${i + 1} ${esc(f.label.toUpperCase().slice(0, 22))}</text>`).join('');
   const path = pts.map((p, k) => `${x(k)},${y(p.fi)}`).join(' ');
   const dots = pts.map((p, k) => `<circle cx="${x(k)}" cy="${y(p.fi)}" r="${k === 0 && here >= 0 ? 7 : 5}" fill="${k === 0 && here >= 0 ? '#39ff9e' : '#5ee7ff'}" /><text x="${x(k)}" y="${y(p.fi) - 10}" text-anchor="middle" fill="#c9d4f2">${esc(String(p.name).slice(0, 14))}</text>`).join('');
-  return `<h1>MAP <small>THE VERTICAL PROFILE: THE ROUTE THROUGH THE 21 FLOORS</small></h1>
-    <p class="efb__sub">As MSFS's vertical profile, with the zoom for the height: each waypoint a point at its floor, the legs between them.</p>
+  return `<h1>MAP <small>THE VERTICAL PROFILE: THE ROUTE THROUGH THE 21 LEVELS</small></h1>
+    <p class="efb__sub">As MSFS's vertical profile, with the zoom for the height: each waypoint a point at its level, the legs between them.</p>
     <svg viewBox="0 0 ${Wd} ${Hd}" width="100%" style="max-height:62vh">${grid}${pts.length > 1 ? `<polyline points="${path}" fill="none" stroke="#ff9a2e" stroke-width="2.5" />` : ''}${dots}</svg>`;
 }
 
 // SHIP: what the console's screens did, in the EFB now (the author: "all in the EFB")
 function ship() {
   const here = live() ? floors().findIndex(f => f.id === st.floor) : -1, dis = live() ? '' : 'disabled';
-  return `<h1>SHIP <small>${live() ? `FLOOR ${here + 1}/${floors().length} · ${esc(floors()[here]?.label.toUpperCase())} · ${esc(floors()[here]?.scale)}` : 'NOT CONNECTED'}</small></h1>
+  return `<h1>SHIP <small>${live() ? `LEVEL ${here + 1}/${floors().length} · ${esc(floors()[here]?.label.toUpperCase())} · ${esc(floors()[here]?.scale)}` : 'NOT CONNECTED'}</small></h1>
     <p class="efb__sub">${live() ? `The date: ${esc(st.era ?? 'today')} · Φ ${Number(st.phi).toFixed(2)}` : 'Open the cockpit to fly it from here.'}</p>
     <h3>THE ROUTE</h3><div class="bar"><button class="btn is-go" data-run="start" ${dis}>▶ START</button><button class="btn" data-run="pause" ${dis}>❚❚ PAUSE</button><button class="btn" data-run="stop" ${dis}>■ STOP</button><button class="btn" data-do="next" ${dis}>⏭ NEXT LEG</button></div>
-    <h3>THE FLOOR</h3><div class="bar"><button class="btn" data-act="down" ${dis}>▼ DOWN</button><button class="btn" data-act="up" ${dis}>▲ UP</button></div>
+    <h3>THE LEVEL</h3><div class="bar"><button class="btn" data-act="down" ${dis}>▼ DOWN</button><button class="btn" data-act="up" ${dis}>▲ UP</button></div>
     <h3>THE DATE</h3><div class="bar"><button class="btn" data-act="earlier" ${dis}>◂ EARLIER</button><button class="btn" data-act="later" ${dis}>LATER ▸</button><button class="btn" data-act="now" ${dis}>NOW</button></div>
     <h3>THE SHIP</h3><div class="bar"><button class="btn" data-act="horn" ${dis}>♪ HORN</button><button class="btn" data-act="leave" ${dis}>◂ GO OUTSIDE</button><button class="btn" data-act="app" ${dis}>THE APP ▸</button></div>`;
 }
@@ -159,7 +159,7 @@ function settings() {
   const g = st?.gauge ?? 'phi';
   let start = 'worlds'; try { start = localStorage.getItem(START_KEY) || 'worlds'; } catch { /* private mode */ }
   return `<h1>SETTINGS</h1>
-    <h3>THE COCKPIT'S RIGHT GAUGE</h3><p class="efb__sub">Down the right of the glass; the floors are always on the left.</p>
+    <h3>THE COCKPIT'S RIGHT GAUGE</h3><p class="efb__sub">Down the right of the glass; the levels are always on the left.</p>
     ${[['phi', 'Φ · THE FIELD'], ['date', 'THE DATE (the eras)'], ['none', 'NONE']].map(([id, name]) => `<label class="opt"><input type="radio" name="gauge" value="${id}" ${g === id ? 'checked' : ''} ${live() ? '' : 'disabled'} /> ${name}</label>`).join('')}
     <h3>THE LOOK</h3><p class="efb__sub">The worlds outside the canopy and the chambers: the app's setting.</p>
     ${[['neon', 'NEON · fluorescence on the dark'], ['warm', 'WARM · the film\'s backlit resin, an exhibition\'s photoreal warm']].map(([id, name]) => `<label class="opt"><input type="radio" name="look" value="${id}" ${bioLook() === id ? 'checked' : ''} /> ${name}</label>`).join('')}
