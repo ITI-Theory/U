@@ -474,7 +474,7 @@ Exported shapes:
 - televator: the [T]-Elevator (registry/televator.yaml, ISS-121): aspects, moves, the floors note, the
   place-to-case links, and worms (place -> Sherlock's MAC/FAC routes: to, test, document, line, quote,
   similarity, beyond).
-- rooms: the rooms (registry/rooms.yaml, ISS-122), each with its four outputs and how each is made.
+- rooms: the rooms that make something (registry/usm.yaml's vessel rooms, ISS-122), each with its four outputs and how each is made.
 - studio: the studio standard (registry/studio/standard.yaml, ISS-120).
 - consoleRules: the console's sections, the standard's slots by section, the channel's Twister (registry/audio/console.yaml).
 
@@ -1208,19 +1208,22 @@ def load_televator(level_ids: set[str]) -> dict[str, Any]:
 
 
 def load_rooms() -> dict[str, Any]:
-    """registry/rooms.yaml (ISS-122): the rooms, each with four outputs and how each is made."""
-    path = REGISTRY_ROOT / "rooms.yaml"
+    """The rooms that make something (ISS-122), from the USM's model (registry/usm.yaml, the vessel's rooms: one list
+    since 7 Dec; registry/rooms.yaml folded in): each with its four outputs and how each is made, its line, how it opens."""
+    path = REGISTRY_ROOT / "usm.yaml"
     if not path.exists():
         return {}
-    rooms = (load_yaml(path) or {}).get("rooms") or {}
+    rooms = {r["id"]: {"title": r["name"], "for": r.get("for", ""), "say": r.get("say", ""), "opens": r.get("opens", ""),
+                       "outputs": r["outputs"]}
+             for r in ((load_yaml(path) or {}).get("vessel") or {}).get("rooms") or [] if r.get("outputs")}
     errors = []
     for rid, room in rooms.items():
-        outs = room.get("outputs") or []
+        outs = room["outputs"]
         if len(outs) != 4:
-            errors.append(f"registry/rooms.yaml {rid}: {len(outs)} outputs, a room has four")
+            errors.append(f"registry/usm.yaml room {rid}: {len(outs)} outputs, a room that makes things has four")
         for o in outs:
             if not o.get("name") or not o.get("how"):
-                errors.append(f"registry/rooms.yaml {rid}: an output needs a name and how it is made")
+                errors.append(f"registry/usm.yaml room {rid}: an output needs a name and how it is made")
     if errors:
         raise SystemExit("\n".join(errors))
     return rooms

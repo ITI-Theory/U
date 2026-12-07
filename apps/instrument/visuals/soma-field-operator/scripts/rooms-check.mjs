@@ -97,18 +97,18 @@ try {
   await page.goto(`${base}#level=whole-brain-cemi&lens=on&dim=4&voyage=brain&hall=1`, { waitUntil: 'domcontentloaded', timeout: 120000 });
   await page.waitForSelector('.explorer__guide', { timeout: 60000 });
   await page.waitForTimeout(2000);
-  await page.locator('.explorer__guide', { hasText: 'WRITERS' }).click();
-  await page.waitForSelector('.room--writers:not([hidden]) .room__output', { timeout: 60000 });
+  await page.locator('.explorer__guide', { hasText: 'STUDY' }).click();
+  await page.waitForSelector('.room--study:not([hidden]) .room__output', { timeout: 60000 });
   const wr = await (await fetch(`http://127.0.0.1:${PORT}/writers/room`)).json();
-  ok((await text(page, '.room--writers .gallery__room')).includes('THE CHOSEN TEXT'), "the Writers' Room shows its four outputs");
+  ok((await text(page, '.room--study .gallery__room')).includes('THE CHOSEN TEXT'), "the Study shows its four outputs");
   if (wr.passages?.length) {
     const pas = wr.passages[0];
-    const body = await section(page, 'writers', pas.title);
+    const body = await section(page, 'study', pas.title);
     ok(['FOR A NEWCOMER', 'FOR A GENERAL READER', 'FOR A SPECIALIST', "THE FILM'S ONE LINE"].every(l => body.includes(l)), 'a passage shows its four levels');
-    const tops = await page.locator('.room--writers .writers__cell.is-top').count();
+    const tops = await page.locator('.room--study .writers__cell.is-top').count();
     ok(tops === Object.values(pas.levels).filter(r => r.cells.length).length, `each level with a version has its top scorer first (${tops})`);
     ok(body.includes('not written yet') && body.includes('writers.py ask'), 'a missing version says how it gets written');
-    await page.locator('.room--writers').screenshot({ path: path.join(out, 'writers-1-passage.png') });
+    await page.locator('.room--study').screenshot({ path: path.join(out, 'writers-1-passage.png') });
   }
   // pick and write, in a throwaway copy with a throwaway target (U/bld), deleted afterwards
   const py3 = process.platform === 'win32' ? 'python' : 'python3';

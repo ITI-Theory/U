@@ -52,7 +52,7 @@ theorem places_on_levels : misplaced = [] := by native_decide
 def allViews : List (String × String × String) :=
   places.flatMap (fun p => p.views.map fun (k, v) => (p.code, k, v)) ++
   later.flatMap (fun p => p.views.map fun (k, v) => (p.name, k, v)) ++
-  rooms.flatMap (fun (i, _, vs) => vs.map fun (k, v) => (i, k, v)) ++
+  rooms.flatMap (fun (i, _, _, _, vs) => vs.map fun (k, v) => (i, k, v)) ++
   vesselViews.map (fun (k, v) => ("vessel", k, v)) ++
   ways.flatMap (fun (n, vs) => vs.map fun (k, v) => (n, k, v)) ++
   documents.flatMap (fun (n, vs) => vs.map fun (k, v) => (n, k, v)) ++

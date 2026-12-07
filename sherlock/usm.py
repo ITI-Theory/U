@@ -34,6 +34,8 @@ def parse(view: str) -> tuple[str, str]:
     """An address as (kind, key): what the app must have for it to open."""
     if view.startswith("cockpit:"):
         return ("chamber", view[len("cockpit:"):])
+    if view.startswith("event:"):
+        return ("event", view[len("event:"):])   # a room opened by an event (rooms.js, gallery.js)
     parts = urlsplit(view)
     page, q, h = parts.path, parse_qs(parts.query), parse_qs(parts.fragment)
     if page == "index.html" and "voyage" in h:
@@ -71,7 +73,9 @@ def app_lists() -> dict[str, list[str]]:
     presets = [p["name"] for g in gens["generators"] for p in g["presets"]]
     worlds = yaml.safe_load((REG / "worlds.yaml").read_text(encoding="utf-8"))["worlds"]
     pages = sorted(p.name for p in APP.glob("*.html"))
-    return {"stop": stops, "chamber": chambers, "voyage": voyage, "role": roles, "preset": presets, "page": pages,
+    # the rooms opened by an event: what rooms.js and gallery.js listen for
+    events = sorted({e for f in ("rooms.js", "gallery.js") for e in re.findall(r"addEventListener\('(soma-[\w-]+)'", (APP / f).read_text(encoding="utf-8"))})
+    return {"stop": stops, "chamber": chambers, "voyage": voyage, "role": roles, "preset": presets, "page": pages, "event": events,
             "deep": [w["id"] for w in worlds if re.fullmatch(r"d\d+", w["id"])],
             "world": [w["id"] for w in worlds if re.fullmatch(r"t\d+", w["id"])],
             "_floors": [(w["id"], w["floor"]) for w in worlds if w.get("floor")]}
@@ -154,9 +158,10 @@ def main() -> int:
         "",
         f"def doors : List (String × String) := {llist(model.get('doors', []), lambda d: '(' + lstr(d[0]) + ', ' + lstr(d[1]) + ')')}",
         "",
-        "/-- The vessel's rooms: id, name, views. -/",
-        "def rooms : List (String × String × List (String × String)) := [",
-        ",\n".join(f"  ({lstr(r['id'])}, {lstr(r['name'])}, {views(r['views'])})" for r in rooms),
+        "/-- The vessel's rooms: id, name, its casual line (the main menu's), how it opens (an event, a screen, or \"\"),",
+        "    views. -/",
+        "def rooms : List (String × String × String × String × List (String × String)) := [",
+        ",\n".join(f"  ({lstr(r['id'])}, {lstr(r['name'])}, {lstr(r.get('say', ''))}, {lstr(r.get('opens', ''))}, {views(r['views'])})" for r in rooms),
         "]",
         "",
         f"def vesselViews : List (String × String) := {views(model['vessel'].get('views', []))}",

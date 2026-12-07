@@ -38,7 +38,7 @@ def main (args : List String) : IO UInt32 := do
     s!"  \"places\": {jarr (places.map placeJson)},\n" ++
     s!"  \"later\": {jarr (later.map placeJson)},\n" ++
     s!"  \"doors\": {jarr (doors.map fun (a, b) => jarr [jstr a, jstr b])},\n" ++
-    s!"  \"rooms\": {jarr (rooms.map fun (i, n, vs) => "{" ++ s!"\"id\": {jstr i}, \"name\": {jstr n}, \"views\": {jviews vs}" ++ "}")},\n" ++
+    s!"  \"rooms\": {jarr (rooms.map fun (i, n, s, o, vs) => "{" ++ s!"\"id\": {jstr i}, \"name\": {jstr n}, \"say\": {jstr s}, \"opens\": {jstr o}, \"views\": {jviews vs}" ++ "}")},\n" ++
     s!"  \"journeys\": {jarr (journeys.map fun (i, n, st) => "{" ++ s!"\"id\": {jstr i}, \"name\": {jstr n}, \"stops\": {jarr (st.map jstr)}" ++ "}")},\n" ++
     s!"  \"findings\": \{\"noView\": {jarr (noView.map jstr)}, \"journeyFaults\": {jarr (journeyFaults.map fun (j, f) => jarr [jstr j, jstr f])}}\n" ++
     "}\n"

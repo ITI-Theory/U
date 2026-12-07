@@ -110,19 +110,109 @@ doors:
   - [HV-HRT, HV-LUL]
   - [CS-NEU, CS-SOM]
 
-# THE VESSEL (one, picked in HANGAR; its shape per level, its rooms fixed: the author, 6 Dec). Each room's views.
+# THE VESSEL (one: the Soma Machine itself; its shape per level, its rooms fixed: the author, 6 and 7 Dec).
 vessel:
   name: THE VESSEL
   views: ["hangar.html", "ship.html"]   # HANGAR: the start, where the vessel is picked and the flight planned
+  # THE ROOMS, ONE LIST (the author, 7 Dec: 13 rooms; registry/rooms.yaml folded in). Each: its name, its casual line
+  # (`say`: the main menu's tile), whom it is for, how it opens (`opens`: an event or a screen; else its first
+  # view), what it makes (`outputs`: how each is made), and its views (`event:NAME` a room opened by an event).
   rooms:
-    - {id: cockpit, name: THE COCKPIT, views: ["ship.html?view=cockpit", "chart.html", "efb.html", "keys.html", "index.html#voyage=score", "index.html?screen=cockpit", "index.html?screen=remote"]}
-    - {id: library, name: THE LIBRARY, views: ["library.html", "library.html?shelf=books", "library.html?shelf=papers"]}
-    - {id: nightclub, name: THE NIGHTCLUB, views: ["cymatics.html", "index.html#voyage=score&kc=cave&dim=11", "index.html#voyage=score&kc=mind&dim=11", "index.html#voyage=score&kc=stargate&dim=11"]}
-    - {id: observatory, name: THE OBSERVATORY, views: ["sky.html", "index.html#voyage=worlds", "deep.html"]}
-    - {id: engine-room, name: THE ENGINE ROOM, views: ["index.html?screen=engine", "index.html?screen=maintenance", "index.html?screen=level", "tiles.html", "sideways.html", "overview.html"]}
-    - {id: changing-room, name: THE CHANGING ROOM, views: ["changing.html"]}
-    - {id: lab, name: THE LAB, views: ["sim.html", "filaments.html"]}
-    - {id: scanner, name: THE SCANNER, views: ["bodymap.html", "aura.html"]}
+    - id: cockpit
+      name: "THE COCKPIT"
+      say: "fly: the glass, the HUD, the EFB with your flight plan"
+      for: "the pilot"
+      views: ["ship.html?view=cockpit", "chart.html", "efb.html", "keys.html", "index.html#voyage=score", "index.html?screen=cockpit", "index.html?screen=remote"]
+    - id: library
+      name: "THE LIBRARY"
+      say: "every book and paper, to read"
+      for: "the reader"
+      views: ["library.html", "library.html?shelf=books", "library.html?shelf=papers"]
+    - id: study
+      name: "THE STUDY"
+      say: "write, and weigh versions side by side: yours, H-AL's, Copilot's, MOTHER's; you pick"
+      for: "the author, choosing among four authors"
+      opens: "soma-writers-room"
+      outputs:
+        - {"name": "the chosen text", "how": "PICK, then WRITE THE PICKS (python sherlock/writers.py apply <id>), into the target between its markers"}
+        - {"name": "the credits", "how": "every pick keeps its author and its date (Me/writers/<id>/passage.yaml)", "private": true}
+        - {"name": "the scores", "how": "python sherlock/writers.py report (length, sentences, bridges, labels: a guide, never a verdict)"}
+        - {"name": "the differences", "how": "each version against the level's top scorer, word by word"}
+      views: ["event:soma-writers-room"]
+    - id: workshop
+      name: "THE WORKSHOP"
+      say: "build and mend the machine: the code, the Lean, Sherlock, Neovim beside the prose"
+      for: "the builder"
+      views: ["index.html?screen=usc"]
+    - id: lab
+      name: "THE LAB"
+      say: "experiment with the machine's worlds: the generators and the simulator"
+      for: "the experimenter"
+      views: ["filaments.html", "sim.html"]
+    - id: bodymap
+      name: "THE BODY MAP"
+      say: "notice where you feel something: an ache, a buzz, a numb spot; see it glow, let it settle"
+      for: "you"
+      views: ["bodymap.html", "aura.html"]
+    - id: observatory
+      name: "THE OBSERVATORY"
+      say: "the sky above the valley, and the deep sky beyond it"
+      for: "the stargazer"
+      views: ["sky.html", "deep.html", "system.html", "index.html#voyage=worlds"]
+    - id: nightclub
+      name: "THE NIGHTCLUB"
+      say: "the music made visible: the neon cave, the Mandelbulb, the stargate"
+      for: "the dancer"
+      views: ["cymatics.html", "index.html#voyage=score&kc=cave&dim=11", "index.html#voyage=score&kc=mind&dim=11", "index.html#voyage=score&kc=stargate&dim=11", "index.html#voyage=brain&cave=1", "wormhole.html"]
+    - id: music
+      name: "THE MUSIC ROOM"
+      say: "The score, its versions and the deck; Live is the instrument behind it, and every sound you hear here is Live's own bounce."
+      for: "the composer and the musician"
+      opens: "soma-music-room"
+      outputs:
+        - {"name": "the printed score", "how": "make -C ../Me/music print (A3 full score, A4 parts, the costs)", "private": true}
+        - {"name": "the stems", "how": "bounced by Live, per group (registry/studio/standard.yaml), into Me/music/bounces", "private": true}
+        - {"name": "the master", "how": "bounced by Live, each version through the chosen desk (SSL, iZotope, UAD or Live: the standard's desks), into Me/music/bounces", "private": true}
+        - {"name": "the Live set", "how": "saved by the author (OneDrive\\prj\\Music\\Soma)", "private": true}
+      views: ["event:soma-music-room"]
+    - id: cinema
+      name: "THE CINEMA"
+      say: "the films: journeys recorded, compiled with a viewer's baseline, played on Live's clock"
+      for: "the viewer"
+      opens: "soma-cinema"
+      outputs:
+        - {"name": "the film", "how": "node scripts/compile-film.mjs (bld/film), played by FILM"}
+        - {"name": "its versions", "how": "node scripts/compile-film.mjs --viewer <neutral | cptsd | asd | adhd>"}
+        - {"name": "trailers", "how": "make film-render (a range, 4K, frame by frame)"}
+        - {"name": "the recordings", "how": "OBS's Soma collection (make obs-soma), into Videos\\Soma", "private": true}
+      views: ["event:soma-cinema"]
+    - id: gallery
+      name: "A GALLERY OF THOUGHTS"
+      say: "The art book's rooms and plates; the public face of what the machine makes."
+      for: "the public and the reader"
+      opens: "soma-gallery"
+      outputs:
+        - {"name": "plates", "how": "make -C Part2/book/gallery-of-thoughts plates"}
+        - {"name": "the art book", "how": "make -C Part2/book/gallery-of-thoughts"}
+        - {"name": "book figures", "how": "npm run capture (registry/gallery.yaml)"}
+        - {"name": "the film's stills", "how": "make film-render"}
+      views: ["event:soma-gallery"]
+    - id: changing-room
+      name: "THE CHANGING ROOM"
+      say: "try on a level's own body, then go through the door as it"
+      for: "the traveller"
+      views: ["changing.html"]
+    - id: engine-room
+      name: "THE ENGINE ROOM"
+      say: "Every setting in one place: the screens, the camera, the effects, the relay."
+      for: "the operator"
+      opens: "?screen=engine"
+      outputs:
+        - {"name": "layouts", "how": "LAYOUT in the engine room (ISS-069)"}
+        - {"name": "presets", "how": "the settings drawer; RICE (ISS-075)"}
+        - {"name": "the machine's state", "how": "WHEREAMI; the address of any view"}
+        - {"name": "logs", "how": "MOTHER's bridge; make -C sherlock"}
+      views: ["index.html?screen=engine", "index.html?screen=maintenance", "index.html?screen=level", "tiles.html", "sideways.html", "overview.html"]
 
 # JOURNEYS, by place code (stage B: the cockpit reads them from here; route-default.js goes)
 journeys:

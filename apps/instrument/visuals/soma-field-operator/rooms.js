@@ -1,6 +1,6 @@
 // rooms.js: the Music Room and the Cinema (ISS-122), beside the Engine Room and A Gallery of Thoughts. Author,
 // 19 Oct 2026: "if we have an engine room, have we got a music room, and or a gallery? ... Cinema". A room is a
-// workplace with its purpose, its people and its four outputs (registry/rooms.yaml). The Writers' Room (ISS-123):
+// workplace with its purpose, its people and its four outputs (registry/usm.yaml's rooms). The Study (ISS-123; was the Writers' Room):
 // four authors by four reader levels, scored and compared by sherlock/writers.py; the author picks. A room shows what exists
 // and opens the tools; it makes nothing: music is made in Ableton Live (ISS-120, the rule), films by the
 // compiler (docs/PIPELINE.md). The public side (the rooms, the studio standard, the viewers) is the registry's;
@@ -24,7 +24,8 @@ const mb = n => `${(n / 1048576).toFixed(n > 1048576 * 10 ? 0 : 1)} MB`;
 const when = s => new Date(s * 1000).toLocaleString();
 const VIEWER = new Map((VIEWERS ?? []).map(v => [v.id, v.title]));
 
-function createRoom(id, sectionsOf) {
+// `api`: the bridge's name for the room's data, where it differs from the model's id (the study: /writers)
+function createRoom(id, sectionsOf, api = id) {
   const room = ROOMS?.[id] ?? { title: id.toUpperCase(), outputs: [] };
   const root = document.createElement('section');
   root.className = `gallery room room--${id}`;
@@ -49,7 +50,7 @@ function createRoom(id, sectionsOf) {
   async function open() {
     root.hidden = false;
     body.innerHTML = '<p>Looking at what exists…</p>';
-    data = await fetchJson(`/${id}/room`);
+    data = await fetchJson(`/${api}/room`);
     sections = sectionsOf(room, data);
     nav.innerHTML = sections.map((s, i) => `<button type="button" data-section="${i}"><b>${esc(s.title)}</b><small>${esc(s.sub ?? '')}</small></button>`).join('');
     show(section);
@@ -235,7 +236,7 @@ export function createRooms() {
   const cinema = createRoom('cinema', cinemaSections);
   addEventListener('soma-music-room', () => music.open());
   addEventListener('soma-cinema', () => cinema.open());
-  const writers = createRoom('writers', writersSections);
+  const writers = createRoom('study', writersSections, 'writers');
   addEventListener('soma-writers-room', () => writers.open());
   return { music, cinema, writers };
 }

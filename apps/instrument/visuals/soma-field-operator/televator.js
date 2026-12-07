@@ -199,7 +199,7 @@ export function createTelevator(hooks) {
       const cls = route.index === null ? '' : pt.i === route.index + 1 ? ' next' : pt.i === route.index ? ' now' : '';
       parts.push(`<circle cx="${pt.x}" cy="${pt.y}" r="${cls ? 4.2 : 3}" class="stop${cls}"><title>${esc(route.title)} · step ${pt.i + 1}</title></circle><text x="${pt.x + 5}" y="${pt.y - 4}" class="stopnum">${pt.i + 1}</text>`);
     }
-    // the rooms: a door each, along the top (registry/rooms.yaml); a door opens its room
+    // the rooms that make something: a door each, along the top (registry/usm.yaml's rooms); a door opens its room
     const ids = Object.keys(ROOMS ?? {});
     ids.forEach((id, k) => {
       const w = 224 / Math.max(1, ids.length);
