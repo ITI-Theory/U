@@ -12286,9 +12286,31 @@ machine only; `python Me/reading/fetch.py`).
       social, from outside evidence.
 - [ ] H-AL: what the chats already said about each paper's subject; the gaps, the issues, the jackpot ideas (answers
       private, Me/notebooklm/hal-answers/).
+      (7 Dec 14:xx, Copilot) ASKED: the 23 papers added to the H-AL theory notebook as one source (17 of 50); five
+      questions, the answers in Me/notebooklm/hal-answers/hal-concepts-in-interaction-2026-12-07.md, checked against
+      the papers' text (one term invented, flagged there). First reading, to be judged by the Lean table, not taken as
+      it stands: H-AL marks 16 ADDS, 5 SILENT (Enfield's choice architectures, Karmazyn-Raz's play sampling, Viertel's
+      religious words, Deroy's smell, Borghi's inner speech), 2 CONFLICTS; its ADDS are generous (resemblances counted
+      as mechanisms). THE TWO CONFLICTS, the real findings: Lopes da Cunha et al. (cerebellar patients impaired on
+      social concepts) against the books giving social concepts to cortex and limbic axis alone; Winter
+      (cross-linguistic: abstract concepts are not in general more emotional) against the books anchoring abstract
+      concepts in the limbic axis. To check in the books' own text first. THE IMPORTS: Bolis, Dumas and Schilbach
+      (collective psychophysiology, inter-personalized psychiatry) for the dyad and the coupling (a coupling that
+      changes in time, not a fixed matrix); Andrade-Lotero et al. (pooled ground: offloading understanding onto
+      others' labels) for the USM as an externalisation instrument; Barca et al. (emotion concepts mapped by
+      mouse-tracking curvature, with resting HRV, rMSSD) for the knobs and the strap; Gandolfi, Pickering and Garrod
+      (commentaries on alignment, shared control) for the somatic loop; Mannella and Tummolini (competence-driven
+      concept formation) for the pre-verbal.
 - [ ] CONCEPT, OURS: the issue says "concept" throughout; do we, and in one sense? (The author: "vs topic, thread,
       etc.") At first sight not: the affidavits' `concepts: [...]` are topic tags; Sherlock's concepts are Cyc
       constants; the Lean's are types; a chat's thread is a subject. To settle and write down (a glossary line each).
+      (7 Dec, Copilot) The papers' senses (H-AL, checked): a concept as an inner device (Shea, the O-axis), as a choice
+      architecture met in interaction (Enfield, the I-axis), as a possibility for selection in action
+      (Rączaszek-Leonardi and Zubek); abstractness as relative to the task (Langland-Hassan's trial concreteness). Ours,
+      four senses under one word: an attractor basin (the field papers), a Cyc constant (Sherlock), a Lean type (the
+      model), and in the affidavits a TOPIC TAG (`concepts: [SomaMachine, Music]`, which names subjects, not concepts).
+      FOR THE AUTHOR: rename the affidavits' field to `topics` (chats.py and the Chat model read it), and keep
+      "concept" for the first three, each with its register named; a glossary line each (draft in H-AL's Q5).
 - [ ] (7 Dec 13:1x) 20261206_230533 cyc-non-language-base: THE CASE FOR CYC, IN THE BOOKS AND PAPERS (the author: "a
       massive point, and justifies the use of OpenCyc ... papers and books should reflect this"; 13:24: "BECAUSE we
       used Cyc we get ... and ONLY: I can't find anything else remotely close: the only REALISTIC way"). Of Hurlburt's
