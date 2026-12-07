@@ -12221,5 +12221,15 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       MAGICAL TRIP's mind hall now opens a real stop (voyage=thought&hall=1). check:hangar PASS; check:ship: both
       expeditions flown to their ends from the model (80 cases ok); its START: HANGAR case waited 15 s for a redirect
       on a cold server under load: now up to 60 s (alone it redirects in 1 to 2 s).
+      (7 Dec, Copilot) FLOOR → LEVEL, stages 1 and 2 of 3: the words (310 comments, labels and texts in 50 files,
+      8a97e288), then the code's names (some 220 bindings in 25 files: LEVELS, levelOf, worldForLevel, PALACE_LEVELS,
+      GRAVITY_LEVEL...), both by a parser (acorn): never a property, a field or an address. Kept, being real floors: the
+      cockpit's glass floor, the ship's field-line floor, the tunnel's and the valley's, the flight's floor tiles, the
+      Lean tower's storeys, the hippocampus's. Left for stage 3: names whose new form is already taken in their file
+      (explorer.js's and efb.js's `floor`/`floors` beside a `level`), the data's fields (`floor:` in the generators'
+      presets, generators.json and Generators.lean) and the addresses (`pf`, `selffloor`, `data-floor`), which saved
+      links and tours use. Checks pass: keys, chart, changing, sideways, domains, deep, settings, hangar, ship,
+      explorer, televator (its remote-UP step fails on the old code as well: a flake, left). settings-check waits for
+      what it reads (IDLE PAUSE: three frames; SELF: the last copy's message) instead of fixed times.
 - [ ] THE REBUILD, stage C, THE VIEWS, one renderer at a time, to THE RULES (the worlds' pages, D-10 among them; the
       explorer's stops; the cockpit; the atlas); one full build at the end.

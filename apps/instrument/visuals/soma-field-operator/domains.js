@@ -18,7 +18,7 @@ const words = s => esc(String(s).replace(/\$/g, '')).replace(/`([^`]+)`/g, '<spa
 export function createDomains(switchesEl, panelEl) {
   const params = new URLSearchParams(location.search);
   let on = new Set((params.get('domains') ?? localStorage.getItem(KEY) ?? '').split(',').filter(Boolean));
-  let data = null, floor = null, shown = '';
+  let data = null, level = null, shown = '';
 
   fetch(`${import.meta.env.BASE_URL}model/layers.json`).then(r => (r.ok ? r.json() : null)).catch(() => null).then(d => {
     data = d;
@@ -42,15 +42,15 @@ export function createDomains(switchesEl, panelEl) {
 
   function render(force = false) {
     if (!data) return;
-    const key = `${floor}|${[...on].sort().join(',')}`;
+    const key = `${level}|${[...on].sort().join(',')}`;
     if (!force && key === shown) return;
     shown = key;
     const ds = data.domains.filter(d => on.has(d.id));
     panelEl.hidden = ds.length === 0;
     if (!ds.length) { panelEl.innerHTML = ''; return; }
-    const here = (data.layers[floor] ?? {});
+    const here = (data.layers[level] ?? {});
     const n = ds.reduce((s, d) => s + (here[d.id]?.length ?? 0), 0);
-    let html = `<header>AT THIS LEVEL: <b>${esc(String(floor ?? '').toUpperCase())}</b> · ${ds.length} DOMAIN${ds.length > 1 ? 'S' : ''} ON · ${n} CLAIM${n === 1 ? '' : 'S'}</header>`;
+    let html = `<header>AT THIS LEVEL: <b>${esc(String(level ?? '').toUpperCase())}</b> · ${ds.length} DOMAIN${ds.length > 1 ? 'S' : ''} ON · ${n} CLAIM${n === 1 ? '' : 'S'}</header>`;
     for (const d of ds) {
       const rows = here[d.id] ?? [];
       html += `<section data-domain="${d.id}"><h4>${esc(d.label)} <small>${rows.length || 'silent here'}</small></h4>${rows.length ? `<ul>${rows.map(row).join('')}</ul>` : ''}</section>`;
@@ -64,7 +64,7 @@ export function createDomains(switchesEl, panelEl) {
 
   return {
     /** Called each frame with the level in view; re-renders only when it or the switches change. */
-    update(levelId) { if (levelId !== floor) { floor = levelId; render(); } },
+    update(levelId) { if (levelId !== level) { level = levelId; render(); } },
     get on() { return [...on]; },
     set(ids) {
       on = new Set(ids); localStorage.setItem(KEY, ids.join(','));

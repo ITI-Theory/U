@@ -54,7 +54,7 @@ import { DRAWER_CHOICES, createRouteDrawer } from './route-drawer.js';
 import { HEART_CHOICES, createHeartbeatPoke } from './heartbeat-poke.js';
 import { createScreens, createEngineRoom, createMaintenanceDeck, screenRole, LINKED_KEYS } from './screens.js';
 import { createUscScreen } from './usc-screen.js';
-import { createExplorer, LEVEL_STOPS, STOP_LEVELS, STOPS as VOYAGE_STOPS, PALACE_FLOORS } from './explorer.js';
+import { createExplorer, LEVEL_STOPS, STOP_LEVELS, STOPS as VOYAGE_STOPS, PALACE_LEVELS } from './explorer.js';
 import { createElevator } from './elevator.js';
 import { createTelevator } from './televator.js';
 import { createRooms } from './rooms.js';
@@ -3415,7 +3415,7 @@ televator.update();
   const bar = document.createElement('header');
   bar.className = 'levels-bar';
   bar.innerHTML = `<span class="levels-bar__title">SOMA MACHINE</span><span class="levels-bar__crumb"></span>
-    <nav class="levels-bar__places" aria-label="The map: its sections and the scale">${APP_MAP.map(s => `<span class="levels-bar__section" data-section="${s.id}"><button type="button" class="levels-bar__open" aria-expanded="false">${s.short} ▾</button>${sectionMenu(s)}</span>`).join('')}<span class="levels-bar__section" data-section="scale"><button type="button" class="levels-bar__open" aria-expanded="false">SCALE ▾</button><div class="levels-bar__menu" hidden><h6>THE 21 LEVELS</h6>${[...PALACE_FLOORS].reverse().map(f => `<a href="./${scaleLink(f.id)}">${f.label}</a>`).join('')}</div></span></nav>
+    <nav class="levels-bar__places" aria-label="The map: its sections and the scale">${APP_MAP.map(s => `<span class="levels-bar__section" data-section="${s.id}"><button type="button" class="levels-bar__open" aria-expanded="false">${s.short} ▾</button>${sectionMenu(s)}</span>`).join('')}<span class="levels-bar__section" data-section="scale"><button type="button" class="levels-bar__open" aria-expanded="false">SCALE ▾</button><div class="levels-bar__menu" hidden><h6>THE 21 LEVELS</h6>${[...PALACE_LEVELS].reverse().map(f => `<a href="./${scaleLink(f.id)}">${f.label}</a>`).join('')}</div></span></nav>
     <span class="levels-bar__dims">${[4, 8, 11].map(d => `<button type="button" data-dim="${d}">${d}D</button>`).join('')}</span>
     <span class="levels-bar__dims" title="The view: 3D or flat 2D (the author, 2 Dec: \"seem to have lost the 2d/3d switch\")">${['3d', '2d'].map(v => `<button type="button" data-view="${v}">${v.toUpperCase()}</button>`).join('')}</span>
     <button type="button" class="levels-bar__settings">SETTINGS ▾</button>`;

@@ -108,7 +108,7 @@ function hallTexture(style, label, k) {
 }
 
 // levels: [{ id, label, sector, scale }], bottom (quantum foam) first
-export function createPalace3D(floors) {
+export function createPalace3D(levels) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ antialias: true }); } catch { return null; }
   const canvas = renderer.domElement;
@@ -127,7 +127,7 @@ export function createPalace3D(floors) {
   const lamp = new THREE.PointLight('#b8c8ff', 1.3, 14, 1.2);
   scene.add(lamp);
 
-  const halls = floors.map((f, k) => {
+  const halls = levels.map((f, k) => {
     const style = STYLE[f.sector] ?? STYLE['named-solution'];
     const y = k * FLOOR_H;
     const group = new THREE.Group();
@@ -208,8 +208,8 @@ export function createPalace3D(floors) {
     return { f, group, wall, door, glow, motes, sparks, placed: [], base: { wall: new THREE.Color(style.wall), glow: new THREE.Color(style.glow) } };
   });
   // the shaft and the car: a glass column in the middle, a ring that rides it
-  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, floors.length * FLOOR_H, 24, 1, true), new THREE.MeshBasicMaterial({ color: '#5ee7ff', transparent: true, opacity: 0.08, side: THREE.DoubleSide, depthWrite: false }));
-  shaft.position.y = floors.length * FLOOR_H / 2;
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, levels.length * FLOOR_H, 24, 1, true), new THREE.MeshBasicMaterial({ color: '#5ee7ff', transparent: true, opacity: 0.08, side: THREE.DoubleSide, depthWrite: false }));
+  shaft.position.y = levels.length * FLOOR_H / 2;
   scene.add(shaft);
   const car = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.04, 8, 48), new THREE.MeshBasicMaterial({ color: '#5ee7ff' }));
   car.rotation.x = Math.PI / 2;

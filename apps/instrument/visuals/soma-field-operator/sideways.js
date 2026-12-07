@@ -11,7 +11,7 @@ import * as data from './generated/app-data.js';
 import { backToMachine } from './home.js';
 const byId = new Map(data.levels.map(l => [l.id, l]));
 const model = data.models.find(m => m.id === 'universal-20-branch') ?? data.models[0];
-const FLOORS = model.levels.map(e => byId.get(e.level)).filter(Boolean);
+const LEVELS = model.levels.map(e => byId.get(e.level)).filter(Boolean);
 const ERAS = data.eras;
 const deck = {
   a: { floor: params.get('a') ?? 'stellar', era: Number(params.get('ea') ?? -1), spin: null },
@@ -23,7 +23,7 @@ let x = Math.max(0, Math.min(1, Number(params.get('x') ?? 0.5)));
 const hashOf = d => `level=${d.floor}&dim=4&ui=clean&layout=desktop${ERAS[d.era] ? `&era=${ERAS[d.era].id}` : ''}`;
 function show(side) {
   const d = deck[side];
-  if (!byId.has(d.floor)) d.floor = FLOORS[0].id;
+  if (!byId.has(d.floor)) d.floor = LEVELS[0].id;
   d.era = Math.max(-1, Math.min(ERAS.length - 1, d.era));
   const frame = $(`sw-frame-${side}`);
   const hash = hashOf(d);
@@ -51,7 +51,7 @@ function remember() {
 }
 for (const side of ['a', 'b']) {
   const other = side === 'a' ? 'b' : 'a';
-  $(`sw-floor-${side}`).innerHTML = FLOORS.map((l, i) => `<option value="${l.id}">${i + 1} · ${l.label}</option>`).join('');
+  $(`sw-floor-${side}`).innerHTML = LEVELS.map((l, i) => `<option value="${l.id}">${i + 1} · ${l.label}</option>`).join('');
   $(`sw-era-${side}`).max = String(ERAS.length - 1);
   $(`sw-floor-${side}`).addEventListener('change', e => { deck[side].floor = e.target.value; show(side); });
   $(`sw-era-${side}`).addEventListener('input', e => { deck[side].era = Number(e.target.value); show(side); });
@@ -72,4 +72,4 @@ $('sw-x').value = String(x);
 $('sw-x').addEventListener('input', e => { x = Number(e.target.value); blend(); });
 $('sw-back').onclick = backToMachine;
 blend();
-window.sideways = { deck, floors: FLOORS.length, eras: ERAS.length, get mixed() { return mixed; }, get x() { return x; }, show, blend };
+window.sideways = { deck, floors: LEVELS.length, eras: ERAS.length, get mixed() { return mixed; }, get x() { return x; }, show, blend };

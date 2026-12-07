@@ -24,5 +24,5 @@ export const GENERATORS = [
 export const WORLDS = Object.fromEntries(GENERATORS.flatMap(g => Object.entries(g.presets).map(([k, v]) => [k, { ...v, generator: g.id, file: g.file, create: o => g.create(k, o), holo: () => g.holo(k) }])));
 export const createWorld = (preset, opts) => (WORLDS[preset] ?? WORLDS.cell).create(opts);
 /** The preset whose world is that level's, or null. A preset with `outside: false` is on the generators' page only. */
-export const worldForFloor = floorId => Object.keys(WORLDS).find(k => WORLDS[k].floor === floorId && WORLDS[k].outside !== false) ?? null;
+export const worldForLevel = levelId => Object.keys(WORLDS).find(k => WORLDS[k].floor === levelId && WORLDS[k].outside !== false) ?? null;
 export { loadNumbers };

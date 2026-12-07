@@ -17,7 +17,7 @@ import { rooted } from './who.js';
 
 const ROW = 28;
 // the dimension levels, top first: d, the band, its layer button (4/8/11) and where it opens
-const DIM_FLOORS = [
+const DIM_LEVELS = [
   { d: 11, band: 'MIND · cortical field (D9-11)', dim: 11, stop: 'thought' },
   { d: 10, band: 'MIND · cortical field (D9-11)', dim: 11, stop: 'thought' },
   { d: 9, band: 'MIND · cortical field (D9-11)', dim: 11, stop: 'thought' },
@@ -30,7 +30,7 @@ const DIM_FLOORS = [
   { d: 2, band: 'spacetime: space (D1-4)', dim: 4, stop: 'body' },
   { d: 1, band: 'spacetime: space (D1-4)', dim: 4, stop: 'body' },
 ];
-export const DIMENSION_FLOORS = DIM_FLOORS;
+export const DIMENSION_LEVELS = DIM_LEVELS;
 const CLAIM_KEYS = [['physical', 'P'], ['field', 'F'], ['mind', 'M']];
 
 function escapeHtml(text) {
@@ -53,7 +53,7 @@ export function createElevator(hooks = {}) {
     </nav>
     <div class="elevator__axis" data-panel="dimension" hidden>
       <p class="elevator__note">The model's eleven dimensions in three bands (P20; the limbic hinge, P14): D1-4 spacetime, physically real; D5-7 the propagator space; D8 the limbic hinge; D9-11 the cortical mind field. A type correspondence, not physical M-theory (derived under assumptions). A level opens its picture at its layer.</p>
-      <ol class="elevator__dims">${DIM_FLOORS.map(f => `<li><button type="button" data-dfloor="${f.d}" class="${f.d === 8 ? 'is-hinge' : ''}"><b>D${f.d}</b> <span>${f.band}</span></button></li>`).join('')}</ol>
+      <ol class="elevator__dims">${DIM_LEVELS.map(f => `<li><button type="button" data-dfloor="${f.d}" class="${f.d === 8 ? 'is-hinge' : ''}"><b>D${f.d}</b> <span>${f.band}</span></button></li>`).join('')}</ol>
     </div>
     <div class="elevator__axis" data-panel="frequency" hidden>
       <p class="elevator__note">The brain's rhythms at the whole-brain level, as EEG measures them (sourced: the standard bands, Buzsaki and Draguhn 2004). Drawn 20x slower than real. Which of the model's types a band carries no paper says yet: a model gap (interpretive).</p>
@@ -75,7 +75,7 @@ export function createElevator(hooks = {}) {
       <div class="elevator__car" aria-hidden="true"></div>
       <ol class="elevator__floors"></ol>
     </div>`;
-  const floorsEl = element.querySelector('.elevator__floors');
+  const levelsEl = element.querySelector('.elevator__floors');
   const car = element.querySelector('.elevator__car');
   const readout = element.querySelector('.elevator__readout');
   const fieldEl = element.querySelector('.elevator__field');
@@ -99,22 +99,22 @@ export function createElevator(hooks = {}) {
   const hzOf = v => 10 ** Number(v);
   radioIn.addEventListener('input', () => { radioOut.textContent = `${hzOf(radioIn.value).toFixed(2)} Hz`; });
   radioIn.addEventListener('change', () => hooks.onRadio?.(hzOf(radioIn.value)));
-  let floors = [];
+  let levels = [];
   let key = '';
   let lastTop = -1;
   let lastText = '';
   let lastCurrent = '';
 
-  function setFloors(list) {
+  function setLevels(list) {
     const next = list.map(f => `${f.id}:${f.dims[8] ? 1 : 0}${f.dims[11] ? 1 : 0}:${f.stop ?? ''}`).join('|');
     if (next === key) return;
     key = next;
-    floors = list;
+    levels = list;
     lastTop = -1;
     lastCurrent = '';
-    floorsEl.style.height = `${floors.length * ROW}px`;
-    floorsEl.innerHTML = floors.map((f, i) => `
-      <li class="elevator__floor" data-floor="${i}" style="top:${(floors.length - 1 - i) * ROW}px" title="${escapeHtml(f.label)}: ${escapeHtml(f.field)}">
+    levelsEl.style.height = `${levels.length * ROW}px`;
+    levelsEl.innerHTML = levels.map((f, i) => `
+      <li class="elevator__floor" data-floor="${i}" style="top:${(levels.length - 1 - i) * ROW}px" title="${escapeHtml(f.label)}: ${escapeHtml(f.field)}">
         <span class="elevator__scale">${escapeHtml(scaleText(f.exponent))}</span>
         <span class="elevator__name">${escapeHtml(f.label)}</span>
         <span class="elevator__lamps"><b class="on">4</b><b class="${f.dims[8] ? 'on' : ''}">8</b><b class="${f.dims[11] ? 'on' : ''}">11</b></span>
@@ -131,7 +131,7 @@ export function createElevator(hooks = {}) {
     if (ax) { showAxis(ax.dataset.axis); return; }
     const df = event.target.closest('[data-dfloor]');
     if (df) {
-      const f = DIM_FLOORS.find(x => x.d === Number(df.dataset.dfloor));
+      const f = DIM_LEVELS.find(x => x.d === Number(df.dataset.dfloor));
       for (const b of element.querySelectorAll('[data-dfloor]')) b.classList.toggle('is-current', b === df);
       hooks.onDimension?.(f);
       return;
@@ -164,25 +164,25 @@ export function createElevator(hooks = {}) {
       hooks.onStepOut?.(step.dataset.step);
       return;
     }
-    const floor = event.target.closest('[data-floor]');
-    if (floor) hooks.onFloor?.(Number(floor.dataset.floor));
+    const level = event.target.closest('[data-floor]');
+    if (level) hooks.onFloor?.(Number(level.dataset.floor));
   });
 
   // carIndex: continuous level position of the car; currentId: the level it is heading for
   function update({ carIndex, currentId, moving }) {
-    if (!floors.length) return;
-    const top = Math.round((floors.length - 1 - carIndex) * ROW);
+    if (!levels.length) return;
+    const top = Math.round((levels.length - 1 - carIndex) * ROW);
     if (top !== lastTop) {
       lastTop = top;
       car.style.transform = `translateY(${top}px)`;
     }
     if (currentId !== lastCurrent) {
       lastCurrent = currentId;
-      for (const li of floorsEl.children) li.classList.toggle('is-current', floors[Number(li.dataset.floor)]?.id === currentId);
+      for (const li of levelsEl.children) li.classList.toggle('is-current', levels[Number(li.dataset.floor)]?.id === currentId);
     }
-    const target = floors.find(f => f.id === currentId);
-    const near = floors[Math.max(0, Math.min(floors.length - 1, Math.round(carIndex)))];
-    let text = `LEVEL ${floors.indexOf(target) + 1} / ${floors.length} · ${target?.label ?? ''} · ℓ ≈ ${scaleText(target?.exponent)}${target?.tau ? ` · τ ≈ ${target.tau}` : ''}`;
+    const target = levels.find(f => f.id === currentId);
+    const near = levels[Math.max(0, Math.min(levels.length - 1, Math.round(carIndex)))];
+    let text = `LEVEL ${levels.indexOf(target) + 1} / ${levels.length} · ${target?.label ?? ''} · ℓ ≈ ${scaleText(target?.exponent)}${target?.tau ? ` · τ ≈ ${target.tau}` : ''}`;
     if (moving && target && near && target.exponent !== null && near.exponent !== null && target.id !== near.id) {
       const d = target.exponent - near.exponent;
       text = `RIDING ${d >= 0 ? 'UP' : 'DOWN'} · scale ×10^${fmt(d)} · k ×10^${fmt(-d)} · ${near.label} → ${target.label}`;
@@ -199,5 +199,5 @@ export function createElevator(hooks = {}) {
   }
 
   syncRadio();
-  return { element, setFloors, update, showAxis, get axis() { return axis; } };
+  return { element, setFloors: setLevels, update, showAxis, get axis() { return axis; } };
 }

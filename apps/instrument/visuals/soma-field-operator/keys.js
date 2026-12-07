@@ -16,15 +16,15 @@ const MFD_PAGES = ['BUILD AND GIT', 'LEAN LOGIC', 'LEAN TYPES', 'MARKDOWN'];
 let layout = null;
 let mode = ['mfd', 'usm'].includes(params.get('deck')) ? params.get('deck') : 'pfd';
 // the levels, smallest first (vessel-forms.js's order, the elevator's)
-const FLOORS = ['quantum-foam', 'string-boundary', 'nuclear', 'atomic', 'molecular', 'cellular-synaptic', 'whole-brain-cemi', 'human-vertebrate',
+const LEVELS = ['quantum-foam', 'string-boundary', 'nuclear', 'atomic', 'molecular', 'cellular-synaptic', 'whole-brain-cemi', 'human-vertebrate',
   'animal-swarm', 'society-city', 'geological', 'planetary', 'orbital-system', 'stellar', 'compact-object', 'galactic-disc', 'galactic-halo',
   'galaxy-cluster', 'cosmic-filaments', 'observable-universe', 'cosmic-web'];
-const floorKey = (label, level) => ({ label, group: 'floor', send: { type: 'set', params: { level } }, level });
+const levelKey = (label, level) => ({ label, group: 'floor', send: { type: 'set', params: { level } }, level });
 const USM = {
-  '0,0': floorKey('QUANTUM\nFOAM', 'quantum-foam'), '1,0': floorKey('ATOM', 'atomic'), '2,0': floorKey('MOLECULE', 'molecular'), '3,0': floorKey('CELL', 'cellular-synaptic'),
-  '4,0': floorKey('BRAIN', 'whole-brain-cemi'), '5,0': floorKey('HUMAN', 'human-vertebrate'), '6,0': floorKey('SWARM', 'animal-swarm'), '7,0': floorKey('CITY', 'society-city'),
-  '0,1': floorKey('EARTH', 'geological'), '1,1': floorKey('PLANET', 'planetary'), '2,1': floorKey('SOLAR\nSYSTEM', 'orbital-system'), '3,1': floorKey('STAR', 'stellar'),
-  '4,1': floorKey('PULSAR', 'compact-object'), '5,1': floorKey('GALAXY', 'galactic-disc'), '6,1': floorKey('CLUSTER', 'galaxy-cluster'), '7,1': floorKey('COSMIC\nWEB', 'cosmic-web'),
+  '0,0': levelKey('QUANTUM\nFOAM', 'quantum-foam'), '1,0': levelKey('ATOM', 'atomic'), '2,0': levelKey('MOLECULE', 'molecular'), '3,0': levelKey('CELL', 'cellular-synaptic'),
+  '4,0': levelKey('BRAIN', 'whole-brain-cemi'), '5,0': levelKey('HUMAN', 'human-vertebrate'), '6,0': levelKey('SWARM', 'animal-swarm'), '7,0': levelKey('CITY', 'society-city'),
+  '0,1': levelKey('EARTH', 'geological'), '1,1': levelKey('PLANET', 'planetary'), '2,1': levelKey('SOLAR\nSYSTEM', 'orbital-system'), '3,1': levelKey('STAR', 'stellar'),
+  '4,1': levelKey('PULSAR', 'compact-object'), '5,1': levelKey('GALAXY', 'galactic-disc'), '6,1': levelKey('CLUSTER', 'galaxy-cluster'), '7,1': levelKey('COSMIC\nWEB', 'cosmic-web'),
   '0,2': { label: 'POKE\nSOFT', group: 'poke', send: { type: 'poke', strength: 0.3 } }, '1,2': { label: 'POKE', group: 'poke', send: { type: 'poke', strength: 0.6 } },
   '2,2': { label: 'POKE\nHARD', group: 'poke', send: { type: 'poke', strength: 1 } },
   '4,2': { label: 'FIELD\nOFF', group: 'fx', send: { type: 'fx', value: 0 } }, '5,2': { label: 'FIELD\nHALF', group: 'fx', send: { type: 'fx', value: 0.5 } },
@@ -37,11 +37,11 @@ const USM_COLOURS = { floor: '#5ee7ff', poke: '#ffd166', fx: '#b388ff', step: '#
 // the screens' channel: what the machine shows (its level), and where the USM deck's keys go
 const channel = 'BroadcastChannel' in globalThis ? new BroadcastChannel('soma-screens') : null;
 const me = `keys-${Math.random().toString(36).slice(2)}`;
-let floorNow = null;
+let levelNow = null;
 channel?.addEventListener('message', ({ data }) => {
-  if (data?.type === 'view' && typeof data.shared === 'string') floorNow = new URLSearchParams(data.shared).get('level') ?? floorNow;
-  if (data?.type === 'set' && data.params?.level) floorNow = data.params.level;
-  if (mode === 'usm') $('dk-name').textContent = `the Soma Machine${floorNow ? `: ${floorNow}` : ''}`;
+  if (data?.type === 'view' && typeof data.shared === 'string') levelNow = new URLSearchParams(data.shared).get('level') ?? levelNow;
+  if (data?.type === 'set' && data.params?.level) levelNow = data.params.level;
+  if (mode === 'usm') $('dk-name').textContent = `the Soma Machine${levelNow ? `: ${levelNow}` : ''}`;
 });
 const tell = message => {
   const m = { ...message, from: me, mid: `${me}-${Math.random().toString(36).slice(2, 10)}` };
@@ -55,7 +55,7 @@ const status = text => { $('dk-status').textContent = text; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 function drawUsm() {
-  $('dk-name').textContent = `the Soma Machine${floorNow ? `: ${floorNow}` : ''}`;
+  $('dk-name').textContent = `the Soma Machine${levelNow ? `: ${levelNow}` : ''}`;
   const cells = [];
   for (let r = 0; r < 4; r++) for (let c = 0; c < 8; c++) {
     const k = USM[`${c},${r}`];
@@ -130,23 +130,23 @@ function usmKey(button) {
   button.classList.add('sent');
   setTimeout(() => button.classList.remove('sent'), 180);
   if (k.step) {
-    const i = Math.max(0, FLOORS.indexOf(floorNow ?? 'human-vertebrate'));
-    const next = FLOORS[Math.max(0, Math.min(FLOORS.length - 1, i + k.step))];
+    const i = Math.max(0, LEVELS.indexOf(levelNow ?? 'human-vertebrate'));
+    const next = LEVELS[Math.max(0, Math.min(LEVELS.length - 1, i + k.step))];
     tell({ type: 'set', params: { level: next } });
-    floorNow = next;
+    levelNow = next;
   } else {
     tell(k.send);
-    if (k.level) floorNow = k.level;
+    if (k.level) levelNow = k.level;
   }
-  status(channel ? `told the machine: ${k.label.replace('\n', ' ').toLowerCase()}${floorNow ? ` (now ${floorNow})` : ''}` : 'this browser has no channel to the machine');
-  $('dk-name').textContent = `the Soma Machine${floorNow ? `: ${floorNow}` : ''}`;
+  status(channel ? `told the machine: ${k.label.replace('\n', ' ').toLowerCase()}${levelNow ? ` (now ${levelNow})` : ''}` : 'this browser has no channel to the machine');
+  $('dk-name').textContent = `the Soma Machine${levelNow ? `: ${levelNow}` : ''}`;
 }
 $('dk-usm').onclick = () => { mode = 'usm'; draw(); };
 $('dk-pfd').onclick = () => { mode = 'pfd'; draw(); };
 $('dk-mfd').onclick = () => { mode = 'mfd'; draw(); };
 $('dk-full').onclick = () => document.documentElement.requestFullscreen?.().catch(() => {});
 
-window.keysDeck = { ready: false, last: null, error: null, told: [], get mode() { return mode; }, get page() { return page; }, get floor() { return floorNow; } };
+window.keysDeck = { ready: false, last: null, error: null, told: [], get mode() { return mode; }, get page() { return page; }, get floor() { return levelNow; } };
 if (mode === 'usm') draw();
 fetch(`${BRIDGE}/keys/layout`).then(r => r.json()).then(j => {
   if (!j.ok) throw new Error(j.error);

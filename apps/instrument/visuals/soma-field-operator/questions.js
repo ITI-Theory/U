@@ -160,11 +160,11 @@ export const READING_CHOICES = [
   { id: 'by-level', label: 'BY LEVEL' },
 ];
 let reading = 'undecided';
-const GRAVITY_FLOOR = 'galactic-halo'; // the gravity question's floor (registry/questions)
-const floorForm = id => formLevels.find(l => l.id === id)?.form ?? 'other';
+const GRAVITY_LEVEL = 'galactic-halo'; // the gravity question's floor (registry/questions)
+const levelForm = id => formLevels.find(l => l.id === id)?.form ?? 'other';
 const byLevelCurves = form => ({ screened: ['screened'], oscillating: ['green'], massless: [] })[form] ?? ['green', 'screened'];
 const readingCurves = () => ({ undecided: ['green', 'screened'], screened: ['screened'], oscillating: ['green'],
-  'by-level': byLevelCurves(floorForm(GRAVITY_FLOOR)) })[reading] ?? ['green', 'screened'];
+  'by-level': byLevelCurves(levelForm(GRAVITY_LEVEL)) })[reading] ?? ['green', 'screened'];
 /** Set the reading and redraw every gravity question's profile on the page. */
 export function setReading(id) {
   reading = READING_CHOICES.some(c => c.id === id) ? id : 'undecided';
@@ -215,7 +215,7 @@ function drawGreenProfiles(canvas) {
   if (shown.includes('green')) { ctx.fillStyle = '#ff3bce'; ctx.fillText('Green, −cos(kr)/r', px(1.75), py(greenProfiles(1.75).green) - 10); }
   if (shown.includes('screened')) { ctx.fillStyle = '#f6c75a'; ctx.fillText('screened, −e^(−kr)/r', px(1.45), py(greenProfiles(1.45).screened) + 22); }
   ctx.fillStyle = 'rgba(234,245,255,0.75)'; ctx.fillText('Newton −1/r', px(0.62), py(-1 / 0.62) + 20);
-  if (reading === 'by-level' && floorForm(GRAVITY_FLOOR) === 'massless') {
+  if (reading === 'by-level' && levelForm(GRAVITY_LEVEL) === 'massless') {
     ctx.fillStyle = '#f6c75a'; ctx.font = '700 13px Space Mono, monospace';
     ctx.fillText("BY LEVEL: this level's equation is Poisson's (k = 0): the sign does not arise; Newton exact", pad.l + 8, H - pad.b - 24);
   }

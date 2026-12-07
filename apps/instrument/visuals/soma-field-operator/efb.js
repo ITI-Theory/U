@@ -28,7 +28,7 @@ const writeRoute = r => { try { localStorage.setItem(ROUTE, JSON.stringify(r.sli
 // the levels and the worlds of its own (the cockpit's, when it answers, are the same model's)
 const byId = new Map(levels.map(l => [l.id, l]));
 const model = models.find(m => m.id === 'universal-20-branch') ?? models[0];
-const ownFloors = model.levels.map(e => byId.get(e.level)).filter(Boolean)
+const ownLevels = model.levels.map(e => byId.get(e.level)).filter(Boolean)
   .map(f => ({ id: f.id, label: f.label, scale: String(f.length_scale?.display ?? f.length_scale ?? '').replace('[object Object]', '') }));
 const ownWorlds = ['t1', 't2', 't3', 't4', 't5'].map(id => allWorlds.find(w => w.id === id)).filter(Boolean)
   .map(w => ({ id: w.id, name: w.name, kind: w.kind, cls: String(w.class).replace(/([a-z])([A-Z])/g, '$1 $2'), note: w.note }));
@@ -37,7 +37,7 @@ const PLACES = MAP.flatMap(s => s.stops.map(x => ({ stop: x.stop, title: x.title
 let st = null;                      // the cockpit's state, while it answers
 let lastHeard = 0;
 let app = params.get('app') || 'plan';
-const floors = () => st?.floors ?? ownFloors;
+const floors = () => st?.floors ?? ownLevels;
 const worlds = () => st?.worlds ?? ownWorlds;
 const live = () => st && Date.now() - lastHeard < 6000;
 const line = 'BroadcastChannel' in globalThis ? new BroadcastChannel('soma-cockpit') : null;
@@ -97,7 +97,7 @@ function plan() {
       <td>${wp.fi >= 0 ? `${wp.fi + 1} · ${esc(floors()[wp.fi].scale)}` : '—'}</td><td>${delta}</td><td>${isNext ? 'NEXT' : ''}</td>
       <td><button class="btn mini" data-move="${k}:-1" title="Earlier">▲</button> <button class="btn mini" data-move="${k}:1" title="Later">▼</button> <button class="btn mini" data-drop="${k}" title="Drop">✕</button></td></tr>`;
   }).join('');
-  const floorOpts = floors().map((f, i) => `<option value="${f.id}">${i + 1} · ${esc(f.label)}</option>`).reverse().join('');
+  const levelOpts = floors().map((f, i) => `<option value="${f.id}">${i + 1} · ${esc(f.label)}</option>`).reverse().join('');
   const worldOpts = worlds().map(w => `<option value="${w.id}">${esc(w.name)} · ${esc(w.kind)}</option>`).join('');
   const placeOpts = PLACES.map(p => `<option value="${p.stop}">${esc(p.section)} · ${esc(p.title)}</option>`).join('');
   return `<h1>FLIGHT PLAN <small>MY ROUTE · ${route.length} WAYPOINT${route.length === 1 ? '' : 'S'}</small></h1>
@@ -107,7 +107,7 @@ function plan() {
     ${rows || '<tr><td colspan="7">No waypoints yet: add one below, or build a route in the app (MY ROUTE).</td></tr>'}</tbody></table>
     <div class="bar"><button class="btn is-go" data-do="next" ${live() ? '' : 'disabled'}>⏭ NEXT LEG</button>
       <button class="btn" data-do="here" ${live() ? '' : 'disabled'}>+ HERE</button>
-      <select data-pick="floor">${floorOpts}</select><button class="btn" data-do="floor">+ ZOOM</button>
+      <select data-pick="floor">${levelOpts}</select><button class="btn" data-do="floor">+ ZOOM</button>
       <select data-pick="world">${worldOpts}</select><button class="btn" data-do="world">+ WORLD</button>
       <select data-pick="place">${placeOpts}</select><button class="btn" data-do="place">+ PLACE</button>
       <button class="btn" data-do="clear">CLEAR</button><button class="btn" data-do="default" title="${esc(DEFAULT_ROUTE.name)}">LOAD: EXPEDITION 01 · THE GRAND TOUR</button><button class="btn" data-do="magic" title="${esc(MAGIC_ROUTE.name)}">LOAD: EXPEDITION 02 · THE MAGICAL TRIP</button></div>`;

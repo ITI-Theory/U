@@ -23,7 +23,7 @@ const obj = DEEP.find(w => w.id === (params.get('obj') ?? 'd1')) ?? DEEP[0];
 let seed = Number(params.get('seed') ?? 7);
 
 const G = 6.674e-11, MSUN = 1.989e30, RSUN = 6.957e8, C = 2.998e8, LY = 9.461e15, YEAR = 3.156e7;
-const FLOORS = [['stellar', 'STELLAR · LEVEL 14'], ['compact-object', 'COMPACT OBJECTS · LEVEL 15'], ['galactic-disc', 'GALACTIC DISC · LEVEL 16'],
+const LEVELS = [['stellar', 'STELLAR · LEVEL 14'], ['compact-object', 'COMPACT OBJECTS · LEVEL 15'], ['galactic-disc', 'GALACTIC DISC · LEVEL 16'],
   ['galactic-halo', 'GALACTIC HALO · LEVEL 17'], ['galaxy-cluster', 'GALAXIES · LEVEL 18']];
 const fmt = (x, d = 2) => x >= 1e4 || (x < 0.01 && x > 0) ? x.toExponential(d).replace('e+', 'e') : x.toLocaleString(undefined, { maximumFractionDigits: d });
 
@@ -535,7 +535,7 @@ const BUILD = { Star: buildStar, Barycenter: buildBinary, WhiteDwarf: buildWhite
 BUILD[obj.kind](obj);
 
 // the picker, by level
-$('dp-pick').innerHTML = FLOORS.map(([f, label]) => {
+$('dp-pick').innerHTML = LEVELS.map(([f, label]) => {
   const items = DEEP.filter(w => w.floor === f);
   return items.length ? `<div><div class="grp">${label}</div><div class="row">${items.map(w => `<a href="./deep.html?obj=${w.id}" class="${w.id === obj.id ? 'on' : ''}" title="${w.note.replace(/"/g, '&quot;')}">${w.name} · ${short(w)}</a>`).join('')}</div></div>` : '';
 }).join('');

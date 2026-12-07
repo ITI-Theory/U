@@ -15,7 +15,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const byId = new Map(data.levels.map(l => [l.id, l]));
 const model = data.models.find(m => m.id === 'universal-20-branch') ?? data.models[0];
-const FLOORS = model.levels.map(e => byId.get(e.level)).filter(Boolean);
+const LEVELS = model.levels.map(e => byId.get(e.level)).filter(Boolean);
 const SECTOR = { 'micro-physical': 0x8fd8ff, network: 0xb388ff, organismal: 0xff9f9f, collective: 0x56f0a2, geological: 0xff9f43, systemic: 0xffd166, cosmological: 0xc9b8ff };
 const ML = MORPH.lines, MP = MORPH.points, H = 2.2;
 // scale time (TTheory/ScaleTime.lean): a body's own clock is its level's response time; one tick of it, against ours
@@ -55,7 +55,7 @@ const segs = pts => {
   }
   return out;
 };
-const costumes = FLOORS.map((l, i) => {
+const costumes = LEVELS.map((l, i) => {
   const form = formFor(l.id);
   return { floor: l.id, n: i + 1, label: l.label, sector: l.sector, form, name: FORMS[form].name, what: FORMS[form].what,
     child: l.explain?.cookie?.text ?? l.explain?.general ?? '', draft: !!l.explain?.cookie?.draft, clock: clockLine(l),

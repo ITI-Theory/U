@@ -6,7 +6,7 @@
 import { levels, models } from './generated/app-data.js';
 
 const LEVEL = new Map(levels.map(l => [l.id, l]));
-const FLOORS = (models.find(m => m.id === 'universal-21')?.levels ?? []).map(x => x.level);
+const LEVELS = (models.find(m => m.id === 'universal-21')?.levels ?? []).map(x => x.level);
 const STOP = { worlds: 'THE WORLDS', human: 'HUMAN', body: 'BODY', wayin: 'WAY IN', brain: 'BRAIN', limbic: 'LIMBIC', thought: 'THOUGHT', neuron: 'NEURON', network: 'MEMORY', landscape: 'LANDSCAPE', dyad: 'DYAD', tunnel: 'WAY UP', ureter: 'URETER', flight: 'FLY', score: 'SCORE' };
 const BODY = {
   worlds: 'everywhere: the map', human: 'the whole body', body: 'the chest: the heart', wayin: 'the arteries: heart to head',
@@ -29,11 +29,11 @@ export function whereAmI(hash) {
   const p = new URLSearchParams(String(hash ?? '').replace(/^#/, ''));
   const stop = p.get('voyage');
   const lv = LEVEL.get(p.get('level'));
-  const k = FLOORS.indexOf(p.get('level'));
+  const k = LEVELS.indexOf(p.get('level'));
   // in the mind palace each storey is a level of the zoom: the scale is the level you stand on, the body's own level
   // after it (the author's UAT, 1 Dec: "wherami says scale floor 8, on main screen it says mind palace, floor 1")
   const pf = stop === 'brain' && p.get('palace') === '1' ? Number(p.get('pf')) : NaN;
-  const plv = pf >= 1 && pf <= FLOORS.length ? LEVEL.get(FLOORS[pf - 1]) : null;
+  const plv = pf >= 1 && pf <= LEVELS.length ? LEVEL.get(LEVELS[pf - 1]) : null;
   const scaleOf = (n, l) => `${n >= 0 ? `LEVEL ${n + 1} · ` : ''}${String(l?.label ?? '?').toUpperCase()}${l?.length_scale ? ` · ${l.length_scale}` : ''}`;
   return {
     time: new Date().toTimeString().slice(0, 8),

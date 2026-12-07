@@ -10,41 +10,41 @@ export const SELF_CHOICES = [
 ];
 
 /** How many live levels are drawn below this one (each copy is a whole machine: two is enough to see it). */
-export const MAX_FLOORS = 2;
+export const MAX_LEVELS = 2;
 
 /** This window's level: 0 for the machine itself, n for the copy n levels down (?selffloor=n). */
-export function floorOf(search = location.search) {
+export function levelOf(search = location.search) {
   const n = Number(new URLSearchParams(search).get('selffloor'));
   return Number.isInteger(n) && n > 0 ? n : 0;
 }
 
 /** The frame's address one level down: this view, linked (it follows the place), its level counted. */
-export function nextFloorUrl(href, floor) {
+export function nextLevelUrl(href, level) {
   const url = new URL(href);
-  url.searchParams.set('selffloor', String(floor + 1));
+  url.searchParams.set('selffloor', String(level + 1));
   url.searchParams.delete('tile');
   return url.toString();
 }
 
 export function createSelfModel() {
-  const floor = floorOf();
+  const level = levelOf();
   const box = document.createElement('figure');
   box.className = 'self-model';
   box.hidden = true;
-  box.dataset.floor = String(floor + 1);
-  box.innerHTML = `<figcaption>LEVEL ${floor + 1} · a map of the level above, never the whole</figcaption>`;
+  box.dataset.floor = String(level + 1);
+  box.innerHTML = `<figcaption>LEVEL ${level + 1} · a map of the level above, never the whole</figcaption>`;
   document.body.append(box);
-  if (floor > 0) document.body.classList.add('is-self-copy');
+  if (level > 0) document.body.classList.add('is-self-copy');
   let frame = null;
 
   return {
-    floor,
+    floor: level,
     set(mode) {
       const on = mode === 'nest';
       box.hidden = !on;
       if (!on) { frame?.remove(); frame = null; box.querySelector('.self-model__empty')?.remove(); return; }
       if (frame || box.querySelector('.self-model__empty')) return;
-      if (floor + 1 > MAX_FLOORS) {
+      if (level + 1 > MAX_LEVELS) {
         const empty = document.createElement('p');
         empty.className = 'self-model__empty';
         empty.textContent = 'No level holds the whole of itself: here the copies stop. Maps nest forever; the territory is never here.';
@@ -52,9 +52,9 @@ export function createSelfModel() {
         return;
       }
       frame = document.createElement('iframe');
-      frame.title = `The machine, level ${floor + 1}`;
+      frame.title = `The machine, level ${level + 1}`;
       // the copy opens with SELF on, so it holds the next level; it follows this one's place (same origin)
-      const url = new URL(nextFloorUrl(location.href, floor));
+      const url = new URL(nextLevelUrl(location.href, level));
       const hash = new URLSearchParams(url.hash.slice(1));
       hash.set('self', 'nest');
       url.hash = hash.toString();

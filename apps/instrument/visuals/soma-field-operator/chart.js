@@ -18,8 +18,8 @@ const params = new URLSearchParams(location.search);
 
 const byId = new Map(data.levels.map(l => [l.id, l]));
 const model = data.models.find(m => m.id === 'universal-20-branch') ?? data.models[0];
-const FLOORS = model.levels.map(e => byId.get(e.level)).filter(Boolean);
-const floorIndex = new Map(FLOORS.map((l, i) => [l.id, i]));
+const LEVELS = model.levels.map(e => byId.get(e.level)).filter(Boolean);
+const levelIndex = new Map(LEVELS.map((l, i) => [l.id, i]));
 const ATLAS = Object.keys(data.shelf?.chapters ?? {});
 const ERAS = data.eras;
 const BANDS = [...new Set(ERAS.map(e => e.band))];
@@ -52,12 +52,12 @@ const SECTOR_BOOKS = {
 const ALWAYS = ['ttheory-book-gateway', 'ttheory-fractal-programme'];
 
 // a row for every level: an era between two levels sits on the nearest floor (in the Atlas's order)
-function floorOf(levelId) {
-  if (floorIndex.has(levelId)) return levelId;
+function levelOf(levelId) {
+  if (levelIndex.has(levelId)) return levelId;
   const at = ATLAS.indexOf(levelId);
   if (at < 0) return null;
   let best = null, gap = Infinity;
-  for (const f of FLOORS) {
+  for (const f of LEVELS) {
     const d = Math.abs(ATLAS.indexOf(f.id) - at);
     if (ATLAS.includes(f.id) && d < gap) { gap = d; best = f.id; }
   }
@@ -152,7 +152,7 @@ function tex(s) {
 // the map
 // across: each band of time gets room for at least 12 eras, so the short bands (geology, the fossils) stay readable
 const X0 = 285, X1 = 930, XNOW = 965, Y0 = 50;
-let Y1 = 690, rowH = (Y1 - Y0) / FLOORS.length;
+let Y1 = 690, rowH = (Y1 - Y0) / LEVELS.length;
 const bandRoom = BANDS.map(b => Math.max(12, ERAS.filter(e => e.band === b).length));
 const roomTotal = bandRoom.reduce((a, b) => a + b, 0);
 const eraX = new Map();
@@ -166,7 +166,7 @@ const eraX = new Map();
 }
 const bandSpan = k => { const a = bandRoom.slice(0, k).reduce((s, n) => s + n, 0); return [X0 + (X1 - X0) * a / roomTotal, X0 + (X1 - X0) * (a + bandRoom[k]) / roomTotal]; };
 const xOf = era => (era == null || !eraX.has(era) ? XNOW : eraX.get(era));
-const yOf = level => { const f = floorOf(level); const i = f == null ? 0 : floorIndex.get(f); return Y1 - rowH * (i + 0.5); };
+const yOf = level => { const f = levelOf(level); const i = f == null ? 0 : levelIndex.get(f); return Y1 - rowH * (i + 0.5); };
 
 function drawMap() {
   // the map fills the panel: the view box is as tall as the panel is, relative to 1000 across
@@ -174,7 +174,7 @@ function drawMap() {
   const vh = svg.clientWidth > 0 ? Math.max(500, Math.round(1000 * svg.clientHeight / svg.clientWidth)) : 700;
   svg.setAttribute('viewBox', `0 0 1000 ${vh}`);
   Y1 = vh - 12;
-  rowH = (Y1 - Y0) / FLOORS.length;
+  rowH = (Y1 - Y0) / LEVELS.length;
   const out = [];
   // the bands of time across the top
   BANDS.forEach((band, k) => {
@@ -185,7 +185,7 @@ function drawMap() {
   out.push(`<text x="${XNOW}" y="${Y0 - 26}" text-anchor="middle" font-size="12" style="fill:#e8eefc">NOW</text>`);
   out.push(`<text x="${(X0 + X1) / 2}" y="${Y0 - 10}" text-anchor="middle" font-size="10" style="fill:#5a6a90">the eras in order, not to scale →</text>`);
   // the levels: a row each, tap to look it up
-  FLOORS.forEach((l, i) => {
+  LEVELS.forEach((l, i) => {
     const y = Y1 - rowH * (i + 1);
     const cls = ['row', l.id === state.here.level ? 'here' : '', l.id === state.sel.level ? 'sel' : ''].join(' ');
     out.push(`<g class="${cls}" data-level="${l.id}"><rect x="0" y="${y}" width="1000" height="${rowH}" />`
@@ -229,7 +229,7 @@ const pub = r => r.doi ? `doi:${r.doi}` : (r.status === 'pending-upload' ? 'not 
 
 function bodyFor(l) {
   if (!l) return '<p class="note">Waiting for the Soma Machine: open it in this browser (or set the relay), or tap a level on the map.</p>';
-  const n = (floorIndex.get(l.id) ?? -1) + 1;
+  const n = (levelIndex.get(l.id) ?? -1) + 1;
   const where = l.id === state.here.level ? 'where the machine is' : 'looked up (the machine is elsewhere)';
   if (state.tab === 'here') {
     const c = l.claims ?? {};
@@ -253,7 +253,7 @@ function bodyFor(l) {
       + `<h3>The books</h3>${shelf}<h3>The course chapters</h3>${ch}<h3>The open textbooks</h3>${reading}`;
   }
   if (state.tab === 'eras') {
-    const here = ERAS.filter(e => floorOf(e.level) === l.id);
+    const here = ERAS.filter(e => levelOf(e.level) === l.id);
     return `<h2>${esc(l.label)}: its eras</h2><p class="note">${here.length} on this level. Tap one to look it up; GO takes the machine there and then.</p>`
       + (here.map(e => `<button type="button" class="item${e.id === state.sel.era ? ' sel' : ''}${e.id === state.here.era ? ' here' : ''}" data-era="${e.id}">`
         + `${esc(e.time?.display ?? '')} · ${esc(e.label)} <span class="badge ${esc(e.badge)}">${esc(e.badge ?? '')}</span><small>${esc(e.summary ?? '')}</small></button>`).join('')
@@ -282,7 +282,7 @@ function draw() {
   for (const b of document.querySelectorAll('#ct-tabs button')) b.classList.toggle('on', b.dataset.tab === state.tab);
   const h = byId.get(state.here.level);
   const he = ERAS[eraIndex.get(state.here.era)];
-  $('ct-here').textContent = h ? `▸ ${(floorIndex.get(h.id) ?? -1) + 1} · ${h.label} · ${he ? `${he.label} (${he.time?.display ?? ''})` : 'now'}` : 'waiting for the Soma Machine';
+  $('ct-here').textContent = h ? `▸ ${(levelIndex.get(h.id) ?? -1) + 1} · ${h.label} · ${he ? `${he.label} (${he.time?.display ?? ''})` : 'now'}` : 'waiting for the Soma Machine';
   const s = state.sel;
   const differs = s.level && (s.level !== state.here.level || (s.era && s.era !== state.here.era));
   $('ct-go').hidden = !differs;
@@ -328,5 +328,5 @@ draw();
 
 window.chartTable = {
   get here() { return { ...state.here }; }, get sel() { return { ...state.sel }; }, get follow() { return state.follow; },
-  get route() { return state.route; }, floors: FLOORS.length, eras: ERAS.length, told, look, go, floorOf,
+  get route() { return state.route; }, floors: LEVELS.length, eras: ERAS.length, told, look, go, floorOf: levelOf,
 };

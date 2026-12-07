@@ -214,8 +214,8 @@ const MINIS = {
     return t => { const k = Math.floor(t / 3) % 6; const at = k === 0 ? new THREE.Vector3(0, 0.45, 0.25) : small[k - 1].position.clone().add(new THREE.Vector3(0, 0.08, 0)); attn.position.lerp(at, 0.08); };
   },
   palace(g, c) {
-    const floors = [];
-    for (let k = 0; k < 21; k++) { const f = new THREE.Mesh(new THREE.BoxGeometry(0.7 - k * 0.012, 0.03, 0.7 - k * 0.012), new THREE.MeshBasicMaterial({ color: k % 5 ? c : '#ff7ad9', transparent: true, opacity: 0.55 })); f.position.y = 0.15 + k * 0.065; floors.push(f); g.add(f); }
+    const levels = [];
+    for (let k = 0; k < 21; k++) { const f = new THREE.Mesh(new THREE.BoxGeometry(0.7 - k * 0.012, 0.03, 0.7 - k * 0.012), new THREE.MeshBasicMaterial({ color: k % 5 ? c : '#ff7ad9', transparent: true, opacity: 0.55 })); f.position.y = 0.15 + k * 0.065; levels.push(f); g.add(f); }
     const car = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.1, 0.12), new THREE.MeshBasicMaterial({ color: '#ffd166' }));
     car.position.x = 0.45;
     g.add(car);

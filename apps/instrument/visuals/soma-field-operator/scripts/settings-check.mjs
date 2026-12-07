@@ -229,11 +229,15 @@ await choose('#self-mode', 'nest');
 // each level is a whole copy of the machine: in software rendering two of them can take more than 14 s to load
 for (let k = 0; k < 60 && !page.frames().some(fr => /selffloor=2/.test(fr.url())); k++) await page.waitForTimeout(1000);
 await page.waitForTimeout(4000);
-const floors = await page.evaluate(() => document.querySelector('.self-model iframe')?.getAttribute('src') ?? '');
+const levels = await page.evaluate(() => document.querySelector('.self-model iframe')?.getAttribute('src') ?? '');
 const f1 = page.frames().find(fr => /selffloor=1/.test(fr.url()));
 const f2 = page.frames().find(fr => /selffloor=2/.test(fr.url()));
-const empty = f2 ? await f2.evaluate(() => document.querySelector('.self-model__empty')?.textContent ?? '').catch(() => '') : '';
-ok(/selffloor=1/.test(floors) && await hashHas('self') === 'nest', 'SELF nest: level 1, a live copy of the machine; hash self=nest');
+let empty = '';
+for (let k = 0; f2 && k < 60 && !/never here/.test(empty); k++) {
+  empty = await f2.evaluate(() => document.querySelector('.self-model__empty')?.textContent ?? '').catch(() => '');
+  if (!/never here/.test(empty)) await page.waitForTimeout(1000);
+}
+ok(/selffloor=1/.test(levels) && await hashHas('self') === 'nest', 'SELF nest: level 1, a live copy of the machine; hash self=nest');
 ok(Boolean(f1) && Boolean(f2), 'SELF: level 1 holds level 2 (maps nest)');
 ok(/never here/.test(empty), 'SELF: the last level is empty and says why (no level holds the whole of itself)');
 const others = await page.evaluate(() => ({ book: document.querySelector('.book-panel').hidden, hall: document.querySelector('.hall-map').hidden,
