@@ -91,7 +91,7 @@ def main() -> int:
     for f in sorted((REG / "levels").glob("*.yaml")):
         d = yaml.safe_load(f.read_text(encoding="utf-8"))
         lo, hi = scale(d.get("length_scale", ""))
-        levels.append((d["id"], d.get("code", ""), d.get("sector", ""), lo, hi))
+        levels.append((d["id"], d.get("code", ""), d.get("sector", ""), lo, hi, d.get("label", d["id"])))
     viewed = set()
     for f in (REG / "models").glob("*.yaml"):
         for lv in yaml.safe_load(f.read_text(encoding="utf-8")).get("levels", []):
@@ -116,8 +116,8 @@ def main() -> int:
         "",
         "namespace UsmModelData",
         "",
-        "/-- A registry level: id, code, sector, scale 10^lo to 10^hi m, and whether a model shows it (its view, with the",
-        "    [T]-Elevator: the televator). -/",
+        "/-- A registry level: id, code, sector, scale 10^lo to 10^hi m, whether a model shows it (its view, with the",
+        "    [T]-Elevator: the televator), and its name (the registry's label). -/",
         "structure Level where",
         "  id : String",
         "  code : String",
@@ -125,6 +125,7 @@ def main() -> int:
         "  lo : Int",
         "  hi : Int",
         "  view : Bool",
+        "  name : String",
         "  deriving Repr",
         "",
         "/-- A place: its code, name, level, the generator preset it is (or \"\"), the app's views of it as (kind, key),",
@@ -139,7 +140,7 @@ def main() -> int:
         "  deriving Repr",
         "",
         "def levels : List Level := [",
-        ",\n".join(f"  ⟨{lstr(i)}, {lstr(c)}, {lstr(s)}, {lo}, {hi}, {'true' if i in viewed else 'false'}⟩" for i, c, s, lo, hi in levels),
+        ",\n".join(f"  ⟨{lstr(i)}, {lstr(c)}, {lstr(s)}, {lo}, {hi}, {'true' if i in viewed else 'false'}, {lstr(n)}⟩" for i, c, s, lo, hi, n in levels),
         "]",
         "",
         "def places : List Place := [",

@@ -55,12 +55,15 @@ if (window.top === window && new URLSearchParams(location.search).get('ui') !== 
     .pagenav__look h6 { margin: 0; }
     .pagenav__fx { font: inherit; background: #05070e; color: #5ee7ff; border: 1px solid rgba(94,231,255,.35); padding: 1px 4px; }
     .pagenav__look label { display: flex; gap: 4px; align-items: center; cursor: pointer; }
+    .pagenav__where { display: inline-flex; flex-direction: column; line-height: 1.15; }
+    .pagenav__where small { color: #9fb4ff; font-size: 9.5px; letter-spacing: .08em; }
+    .pagenav__hist[hidden] { display: none; }
     body.clean .pagenav, body.show-mode .pagenav, body.ui-clean .pagenav { display: none; }`;
   document.head.append(style);
   const nav = document.createElement('nav');
   nav.className = 'pagenav';
   nav.setAttribute('aria-label', 'The Soma Machine: where this page is, and the others');
-  nav.innerHTML = `<a href="${esc(homeHref())}" class="pagenav__back">◂ THE SOMA MACHINE</a><span>${found ? `${esc(found.g)} › <b>${esc(found.label.replace(/^› /, ''))}</b>` : `<b>${esc(document.title.split('·')[0].trim())}</b>`}</span>
+  nav.innerHTML = `<button type="button" class="ui-own pagenav__hist" title="Back where you were (back is history)" hidden>◂ BACK</button><a href="${esc(homeHref())}" class="pagenav__back" title="The way out: back to the Soma Machine, as you left it">◂ THE SOMA MACHINE</a><span class="pagenav__where">${found ? `${esc(found.g)} › <b>${esc(found.label.replace(/^› /, ''))}</b>` : `<b>${esc(document.title.split('·')[0].trim())}</b>`}</span>
     <button type="button" class="ui-own" data-menu="pages" aria-expanded="false">PAGES ▾</button>
     <button type="button" class="ui-own" data-menu="rooms" aria-expanded="false">ROOMS ▾</button>
     <div class="pagenav__menu pagenav__rooms"><div><h6>THE PLACES' ROOMS</h6>${ROOMS.map(([href, label, where]) =>
@@ -83,5 +86,33 @@ if (window.top === window && new URLSearchParams(location.search).get('ui') !== 
   addEventListener('click', e => { if (!nav.contains(e.target)) show(null); });
   addEventListener('keydown', e => { if (e.key === 'Escape') show(null); });
   document.body.append(nav);
-  window.pagenav = { here: found ?? null };
+  window.pagenav = { here: found ?? null, place: null };
+  // BACK is history (THE RULES, 4): shown when this page was reached from another of the machine's
+  const hist = nav.querySelector('.pagenav__hist');
+  let fromHere = false;
+  try { fromHere = Boolean(document.referrer) && new URL(document.referrer).origin === location.origin; } catch { /* no referrer */ }
+  hist.hidden = !(fromHere && history.length > 1);
+  hist.addEventListener('click', () => history.back());
+  // LEVEL › PLACE (THE RULES, 2: one place, named): the place this page shows, by its code, read from the USM's model
+  import('./usm-model.js').then(({ usm }) => {
+    const box = nav.querySelector('.pagenav__where');
+    const score = a => {
+      const [p, q] = a.split('#')[0].split('?');
+      if (p !== here) return 0;
+      const want = [...new URLSearchParams(q ?? '')];
+      return want.every(([k, v]) => here_q.get(k) === v) ? 1 + want.length : 0;
+    };
+    let best = null, top = 0;
+    for (const p of [...usm.places, ...(usm.later ?? [])]) for (const a of p.addresses) { const s = score(a); if (s > top) { top = s; best = p; } }
+    const level = id => usm.levels.find(l => l.id === id);
+    if (best) {
+      const lv = level(best.level);
+      box.innerHTML = `<small>${esc(lv?.code ?? '')} · ${esc(String(lv?.name ?? best.level).toUpperCase())}</small><b>${esc(best.code)} · ${esc(best.name)}</b>`;
+      box.title = `This place is ${best.code} on the level ${lv?.name ?? best.level}; other levels by the [T]-Elevator`;
+      window.pagenav.place = best.code;
+      return;
+    }
+    const room = (usm.rooms ?? []).find(r => r.views.some(([k, v]) => k === 'page' && v.split('?')[0] === here));
+    if (room) box.innerHTML = `<small>THE VESSEL</small><b>${esc(room.name)}</b>`;
+  }).catch(() => { /* no model: the page's group and name stay */ });
 }

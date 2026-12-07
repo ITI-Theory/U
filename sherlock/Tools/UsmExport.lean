@@ -8,7 +8,7 @@ import UsmModel
 /-!
 # `lake exe usm OUTDIR`: the USM's model for the app (ISS-160)
 
-Writes `usm.json`: the levels (code, sector, scale, view, places), the places (code, name, level, world, views), the
+Writes `usm.json`: the levels (code, sector, scale, view, name, places), the places (code, name, level, world, views), the
 doors, the vessel's rooms, the journeys, the coverage against the target, and what the rules found (UsmModel.lean).
 The app reads it (the rebuild's stage B): never a hand-kept list of what exists.
 -/
@@ -23,7 +23,7 @@ def jarr (xs : List String) : String := "[" ++ ", ".intercalate xs ++ "]"
 def jviews (vs : List (String × String)) : String := jarr (vs.map fun (k, v) => jarr [jstr k, jstr v])
 
 def levelJson (l : Level) : String :=
-  "{" ++ s!"\"id\": {jstr l.id}, \"code\": {jstr l.code}, \"sector\": {jstr l.sector}, \"lo\": {l.lo}, \"hi\": {l.hi}, \"view\": {l.view}, \"places\": {count l.id}" ++ "}"
+  "{" ++ s!"\"id\": {jstr l.id}, \"code\": {jstr l.code}, \"sector\": {jstr l.sector}, \"lo\": {l.lo}, \"hi\": {l.hi}, \"view\": {l.view}, \"name\": {jstr l.name}, \"places\": {count l.id}" ++ "}"
 
 def placeJson (p : Place) : String :=
   "{" ++ s!"\"code\": {jstr p.code}, \"name\": {jstr p.name}, \"level\": {jstr p.level}, \"world\": {jstr p.world}, \"views\": {jviews p.views}, \"addresses\": {jarr (p.addresses.map jstr)}" ++ "}"

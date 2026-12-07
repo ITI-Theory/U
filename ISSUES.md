@@ -12231,5 +12231,12 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       links and tours use. Checks pass: keys, chart, changing, sideways, domains, deep, settings, hangar, ship,
       explorer, televator (its remote-UP step fails on the old code as well: a flake, left). settings-check waits for
       what it reads (IDLE PAUSE: three frames; SELF: the last copy's message) instead of fixed times.
+      (7 Dec, Copilot) LEVEL › PLACE AND BACK ON EVERY PAGE (THE RULES 1, 2, 4): pagenav.js, the strip on the 27
+      standalone pages, names the place the page shows from usm.json: the level's code and name over the place's code
+      and name (HV · HUMAN / VERTEBRATE over HV-HRT · THE HEART); a vessel's room as THE VESSEL over its name; else the
+      page's group as before. ◂ BACK (history) beside ◂ THE SOMA MACHINE (the way out), shown only when the page was
+      reached from the machine. The model's levels now carry their names (usm.py, UsmExport.lean). check:pagenav: the
+      strip, BACK, and all 70 place pages in the model, each naming its own place and opening without an error; it
+      found voyage.html?to=heart (HV-HRT's address) broken: a voyage to where it starts, now coming from the brain.
 - [ ] THE REBUILD, stage C, THE VIEWS, one renderer at a time, to THE RULES (the worlds' pages, D-10 among them; the
       explorer's stops; the cockpit; the atlas); one full build at the end.

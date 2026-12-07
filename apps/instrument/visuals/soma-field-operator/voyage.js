@@ -1176,6 +1176,8 @@ function frame() {
 // ---------------------------------------------------------------- start
 state.from = PLACES[params.get('from')] ? params.get('from') : 'heart';
 state.to = PLACES[params.get('to')] ? params.get('to') : 'brain';
+// a voyage to where it would start (?to=heart, the heart's address in the USM's model) comes the other way
+if (state.from === state.to) state.from = state.to === 'heart' ? 'brain' : 'heart';
 state.via = PLACES[params.get('via')] ? params.get('via') : '';
 state.view = params.get('view') === 'inside' ? 'inside' : 'outside';
 state.fluor = params.get('fluor') === '1';
