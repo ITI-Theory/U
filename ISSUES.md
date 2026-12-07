@@ -12287,6 +12287,16 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       (4) SETTINGS, small. Each tile a picture AND a short casual line saying what is there. Named MAIN MENU (MAIN for
       short; the way back on every page ◂ MAIN MENU); START means start again: the splash. HANGAR as built is to be
       replaced (its flight plan is the EFB's).
+      (7 Dec 22:4x to 23:1x, DECIDED in chat, the author:) WELCOME first on the menu, one click, no options; JOURNEY's
+      CONTINUE (RESUME is the pause screen's); the strap's state quiet (an outline when not connected, the normal case;
+      never flashing). A film is not a journey: a recorded journey, watched in THE CINEMA. THE ROOMS, ONE LIST (six lists
+      found: usm.yaml's 8, registry/rooms.yaml's 5 with the Engine Room twice, pages.js THEMED copies, its "places'
+      rooms", the TOOLS section, rooms.js's events): 13 in the model: cockpit, library, STUDY (was the writers' room),
+      WORKSHOP (new: coding, Neovim beside the prose, Lean, Sherlock), lab, the body map's room (was the scanner; its
+      name open), observatory, nightclub, music room, cinema, gallery, changing room, engine room; the rest derived. The
+      places' "rooms" (the great hall, the mind palace ...) are CHAMBERS; MINI GOLF is THE VALLEYS (the app's own word).
+      RULES 11 and 12 (the draft, 3.7): THE INSTRUMENT, EVERYWHERE (the knobs a layer over every page, mid-flight);
+      ONE WAY TO FLY (only from JOURNEY; ADD TO FLIGHT PLAN elsewhere). The author, 23:11: "ok to start refactor now".
 
 ## ISS-161: Concepts in interaction (Phil. Trans. B 378(1870)) as Sherlock's test of new information: what [T]-Theory does for the social — OPEN
 

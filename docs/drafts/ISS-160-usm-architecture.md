@@ -306,8 +306,12 @@ about the screen.
 6. **SPARE THE GPU**: a heavy mode pauses when idle (idle.js, done 6 Dec).
 7. **ONE MODEL**: the app never hard-codes a list the model holds (places, journeys, rooms, charts).
 8. **LIVE BY DEFAULT**: a scene is drawn live; baked only where a renderer cannot afford live.
-9. **ONE VESSEL**: picked in HANGAR, its shape per level, its rooms fixed.
+9. **ONE VESSEL**: the Soma Machine itself; its shape per level, its rooms fixed (13, the model's list).
 10. **HONEST LABELS**: what is made up says so; what is interpretive says so (THEORY-STATUS's labels).
+11. **THE INSTRUMENT, EVERYWHERE** (the author, 7 Dec): the controls for the emotions (the seven modes, the 32
+    emotions, the heart) are a layer over every page, mode and room, mid-flight and mid-film; never a place.
+12. **ONE WAY TO FLY** (the author, 7 Dec): a flight starts only in JOURNEY (free flight or an expedition, the plan
+    in the EFB); a place found anywhere else offers ADD TO FLIGHT PLAN, never a side door into flight.
 
 ## 4. Builders and generators versus the app
 
