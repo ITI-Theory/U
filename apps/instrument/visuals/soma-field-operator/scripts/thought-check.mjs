@@ -61,7 +61,8 @@ try {
   ok(await page.evaluate(() => getComputedStyle(document.querySelector('.efb__side')).display === 'none'), 'printed: the chart and the nav log only');
   await page.screenshot({ path: path.join(out, 'map-print.png') });
   await page.emulateMedia({ media: 'screen' });
-  // THE LEG's audio (ISS-164): the Grand Tour loaded, each leg shows its line from the audio model
+  // THE LEG's audio (ISS-164): REDUNDANT and hidden (9 Dec, the author: the wrong structure); the case kept off
+  if (false) {
   await page.evaluate(() => { window.efb.app = 'plan'; });
   await page.locator('[data-do="default"]').click();
   await page.waitForTimeout(400);
@@ -69,6 +70,7 @@ try {
   ok(snd.length === 8 && snd[0][0] === 'CW-WEB>CF-VOI' && snd.every(s => s[1].includes('NO DIRECTION')),
     `THE LEG: the Grand Tour's ${snd.length} legs each show their audio (${snd[0]?.join(' ')})`);
   await page.screenshot({ path: path.join(out, 'plan-audio.png') });
+  }
   // THE COCKPIT flies it in place, link by link, then takes it off the plan
   await page.evaluate(step => localStorage.setItem('soma-route', JSON.stringify([step])), thoughtStep(chain, 'end', 0.9, 'check'));
   await page.goto(`${base}/ship.html?view=cockpit&level=whole-brain-cemi&tourspeed=8`);

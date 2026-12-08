@@ -108,7 +108,8 @@ function plan() {
     // THE LEG's audio (ISS-164): made in the Music Studio, shown here, for a leg between two of the model's places
     const before = k ? route[k - 1].code : [DEFAULT_ROUTE, MAGIC_ROUTE].find(R => R?.id === step.from)?.start.code;
     const la = before && step.code ? legAudio(before, step.code) : null;
-    const sound = la ? ` <span class="tag sound" data-leg="${esc(`${la.from}>${la.to}`)}" title="This leg's audio, made in the Music Studio: ${esc(la.direction.join(' + ') || 'no direction yet')}">♪ ${esc(la.state.toUpperCase())}</span>` : '';
+    // REDUNDANT, hidden (9 Dec, the author: the wrong structure, ISS-164): the leg's ♪ line
+    const sound = la && false ? ` <span class="tag sound" data-leg="${esc(`${la.from}>${la.to}`)}" title="This leg's audio, made in the Music Studio: ${esc(la.direction.join(' + ') || 'no direction yet')}">♪ ${esc(la.state.toUpperCase())}</span>` : '';
     const inner = wp.thought && unfolded.has(k) ? wp.thought.chain.map((c, i) => `<tr class="sub"><td></td><td></td><td>${i ? `<i>${esc(c.rel)}</i> ` : ''}${esc(words(c.concept))}</td>
       <td colspan="4">${i ? `<span class="stress" style="width:${Math.round(4 + 60 * wp.links[i - 1])}px" title="the stress on this link: ${wp.links[i - 1].toFixed(2)}"></span>` : ''}</td></tr>`).join('') : '';
     return `<tr class="${isNext ? 'is-next' : ''}"><td>${String(k + 1).padStart(2, '0')}</td><td>${tags}</td><td>${name} ${go}${sound}</td>

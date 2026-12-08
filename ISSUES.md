@@ -12635,7 +12635,7 @@ Eddie Cochran; a child's book read in an exaggerated way; Gregorian chant); the 
 Link Wray, the Jesus and Mary Chain); and the line: the Soma Machine "shouldn't really be generating anything much",
 the copyright 100% his.
 
-- [x] THE MODEL (as ISS-160 for the visuals): a leg's audio as typed parts: its direction (inherited: the overall, the
+- [ ] THE MODEL (as ISS-160 for the visuals): a leg's audio as typed parts: its direction (inherited: the overall, the
       movement, the leg; overridable), its tabs (1 the text and a voice, gated; 2 song, chant or poetry; 3 and 4
       refinements), a tab's four versions once it makes music, the one picked; the voices (the author, H-AL, MOTHER);
       in Lean, every leg of a tour with its tabs or a named gap.
@@ -12648,9 +12648,16 @@ the copyright 100% his.
       after tab 1's gate passed), the voices, at most four versions with the picked one among them; worked examples for
       each. Found and pinned (`all_await_direction`): all 14 legs of both expeditions wait for a direction. A wrong
       registry (a stray leg, an unknown style, tab 2 alone) fails the build.
+      REOPENED (9 Dec 00:10, the author: "MusicStudio.Has.Legs, Legs.Has.expeditions ... ask HAL what was already
+      discussed"): the wrong anchor. The record (H-AL, checked: Me/notebooklm/hal-answers/hal-live-structure-2026-12-09.md):
+      the talkover is per ZOOM LEVEL ("the 20 zoom levels. so that 20 x a few minute of me talking. then, i repeat the
+      speech, but talk in a very OTT way, like reading a children book", 18 Nov), beside the suite (5 symphonies x 4
+      movements). The model's unit to be set from the record with the author before it is rebuilt; AudioModel.lean kept.
 - [ ] THE GATE: the voice analysed (rhythm, pitch range, pace) against thresholds; too flat, a request for another take
       (more theatrical, more pitch, longer words); the analysis a measurement, the decision the author's.
-- [x] THE MUSIC STUDIO's panel: the legs of a tour listed, a leg's tabs opened, made there; THE LEG shows them (the EFB).
+      (9 Dec, the author: "use ableton live 12 for audio, not python"): the take recorded and analysed IN LIVE 12 (its
+      microphones are set up, 29 Nov), reMIDI 4 and Scaler 3 after it (22 Nov); never Python, never the app.
+- [ ] THE MUSIC STUDIO's panel: the legs of a tour listed, a leg's tabs opened, made there; THE LEG shows them (the EFB).
       (9 Dec 00:2x, Copilot) `lake exe audio` (sherlock/Tools/AudioExport.lean) writes public/model/audio.json: every leg
       of every journey with the direction it plays to and where that comes from (the leg, its movement, the journey),
       its tabs and its state, as AudioModel.lean decides them (audio-model.js reads it, as usm-model.js reads usm.json).
@@ -12659,5 +12666,7 @@ the copyright 100% his.
       EFB's flight plan: each leg between two of the model's places carries its ♪ line (the state; the direction on
       hover). check:rooms and check:thought PASS (14 legs; a leg's four tabs; the Grand Tour's 8 legs in the plan).
       Making a tab (recording, the versions) waits for THE GATE.
+      REOPENED (9 Dec): THE LEGS and the EFB's ♪ line hidden and marked REDUNDANT (rooms.js, efb.js; their check cases
+      off), with the model above.
 - [ ] FOR THE AUTHOR: the thresholds of the gate heard on his own takes; the first tour to try it on.
 
