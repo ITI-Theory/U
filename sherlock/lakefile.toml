@@ -225,6 +225,14 @@ name = "UsmModel"
 name = "usm"
 root = "Tools.UsmExport"
 
+# The audio model (ISS-164): registry/audio.yaml (generated: `python audio.py`), a leg's tabs decided
+[[lean_lib]]
+name = "AudioModelData"
+srcDir = "../bld/sherlock/lean"
+
+[[lean_lib]]
+name = "AudioModel"
+
 # The books against the visuals (ISS-151): the names (generated: `python thinkers.py`), and what is missing where
 [[lean_lib]]
 name = "ThinkersData"

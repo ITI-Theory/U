@@ -1,0 +1,45 @@
+# THE AUDIO MODEL (ISS-164): a leg's audio in tabs, made in the Music Studio, shown on the leg.
+# Read by sherlock/audio.py into Lean (bld/sherlock/lean/AudioModelData.lean); sherlock/AudioModel.lean decides
+# (`make -C sherlock audio`). The legs are not listed here: they are the USM's journeys (registry/usm.yaml), each
+# pair of stops, so the audio follows the tours as they change.
+#
+# The author, 8 Dec: "imagine a tabbed panel, with all the text for a particular movement/scene, journey between two
+# waypoints ... in tab 1 is that text, that an AI could speak, or I could choose to speak it"; tab 1 analysed and, if
+# too flat, taken again; tab 2 "TRIES to redo the text in a more song like / Gregorian chant / poetry-ish" form; tabs 3
+# and 4 optional refinements; inside a tab that makes music, four versions to pick from; "before all this, we need some
+# hints on direction", per leg, and an overall one, "by movement or whatever ... point is, I don't just sing crap and
+# hand it over to an AI".
+#
+# The rules Lean holds:
+#   a leg's direction is its own, else its movement's, else its journey's (overall);
+#   no tab is made without a direction;
+#   the tabs in order: tab 1 first; tab 2 only after tab 1's gate passed (the gate is the author's decision);
+#   a voice is one of `voices`; a style is one of `styles`;
+#   a tab has at most `versions` versions, and the one picked is one of them.
+schema_version: 1
+
+voices: [author, hal, mother]     # who speaks tab 1: the author, or an AI (H-AL, MOTHER)
+versions: 4                        # a tab that makes music: up to four versions, one picked
+
+tabs:
+  - {n: 1, id: spoken, what: "the leg's text spoken, the author's voice or an AI's; analysed (rhythm, pitch, pace) and gated"}
+  - {n: 2, id: sung, what: "the text redone to be sung: song, chant or poetry"}
+  - {n: 3, id: refine, what: "a refinement (optional)"}
+  - {n: 4, id: refine-2, what: "a second refinement (optional)"}
+
+# DIRECTIONS' WORDS: the styles on the record (H-AL, 8 Dec, checked against Me/chats:
+# Me/notebooklm/hal-answers/hal-audio-framework-2026-12-08.md). A direction is one or more of these.
+styles:
+  - {id: spoken-rock, said: "2026-11-13", what: "50s and 60s spoken rock; Eddie Cochran's Summertime Blues, but less singing"}
+  - {id: childs-book, said: "2026-11-18", what: "a child's book read in a very exaggerated way, almost singing, the legato lengthening"}
+  - {id: gregorian-chant, said: "2026-11-18", what: "Gregorian chant"}
+  - {id: hymn, said: "2026-11-11", what: "hymns where the words match the music (O Come All Ye Faithful): the hidden melody found"}
+  - {id: poetry, said: "2026-11-11", what: "the words rewritten as a song or a poem"}
+  - {id: surf, said: "2026-11-22", what: "early-60s surf, very raw: Dick Dale, Link Wray, the Jesus and Mary Chain (for the quantum foam)"}
+
+# THE JOURNEYS' AUDIO: by USM journey id. direction: the overall; movements: named runs of legs with their own;
+# legs: by "FROM>TO" (place codes), each with its own direction, its text, its tabs:
+#   tabs: [{n: 1, voice: author, take: <file>, gate: none|redo|pass, versions: 0, picked: 0}, ...]
+journeys:
+  grand: {direction: [], movements: [], legs: {}}
+  magic: {direction: [], movements: [], legs: {}}

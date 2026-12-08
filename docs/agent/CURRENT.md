@@ -6,7 +6,21 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (8 Dec 2026, evening: each level's languages and when a level is a subject; the fishing)
+## Now (8 Dec 2026, late: stabilising; the audio framework, architecture first; the studios)
+
+- **Stabilising (the author: "nothing new open ... let's start stabilising"):** the open boxes the author must do are
+  sorted out of the issues: his UAT walks go to uat/checklist.yaml (`HAL uat`; 7 steps from ISS-157 to ISS-160: the
+  windows, the cockpit, its views, the night's pictures, the two expeditions, the generators, the dome), a pointer
+  left in each issue. His questions (ISS-158's OPEN lines, ISS-159's figure, ISS-163's plug) are asked one at a time.
+- **ISS-164, the audio framework (the music bundle first, its architecture before the productions):** per leg a
+  direction (the overall, the movement, the leg), tab 1 the text spoken and gated, tab 2 sung (song, chant, poetry),
+  3 and 4 refinements, four versions to pick inside a music tab; "I don't just sing crap and hand it over to an AI".
+  THE MODEL built: registry/audio.yaml, sherlock/AudioModel.lean (`make -C sherlock audio`): the legs are the USM's
+  journeys; all 14 wait for a direction. ISS-107, 112, 119, 124, 125 (the productions) are ON-HOLD until it stands.
+- **THE MUSIC STUDIO and THE FILM STUDIO (registry/usm.yaml, 14 rooms):** audio made in the Music Studio, visuals in
+  the Film Studio, both shown on the leg; the Lab the technical bench. check:journey, rooms, console PASS.
+
+## Before (8 Dec 2026, evening: each level's languages and when a level is a subject; the fishing)
 
 - **ISS-163 (the author's question: what is the language of each level, and when is a level a subject?):** every level
   speaks a physical language (its dominant interactions) and, from the cell up, a sign language. The test, the

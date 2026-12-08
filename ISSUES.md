@@ -12635,10 +12635,19 @@ Eddie Cochran; a child's book read in an exaggerated way; Gregorian chant); the 
 Link Wray, the Jesus and Mary Chain); and the line: the Soma Machine "shouldn't really be generating anything much",
 the copyright 100% his.
 
-- [ ] THE MODEL (as ISS-160 for the visuals): a leg's audio as typed parts: its direction (inherited: the overall, the
+- [x] THE MODEL (as ISS-160 for the visuals): a leg's audio as typed parts: its direction (inherited: the overall, the
       movement, the leg; overridable), its tabs (1 the text and a voice, gated; 2 song, chant or poetry; 3 and 4
       refinements), a tab's four versions once it makes music, the one picked; the voices (the author, H-AL, MOTHER);
       in Lean, every leg of a tour with its tabs or a named gap.
+      (8 Dec 23:5x, Copilot) registry/audio.yaml (the voices, the four tabs, up to four versions, the record's six
+      styles as a direction's words: spoken rock, a child's book, Gregorian chant, hymn, poetry, surf; each journey's
+      overall, movements and legs); sherlock/audio.py copies it; sherlock/AudioModel.lean decides (`make -C sherlock
+      audio`). The legs are the USM's journeys, pair by pair, so the audio follows the tours. Held: nothing stray (a
+      journey, leg or movement the USM lacks), a leg in one movement, the styles known, THE DIRECTION inherited (the
+      leg's, else its movement's, else the overall), THE PRINCIPLE (no tab without a direction), the order (tab 2 only
+      after tab 1's gate passed), the voices, at most four versions with the picked one among them; worked examples for
+      each. Found and pinned (`all_await_direction`): all 14 legs of both expeditions wait for a direction. A wrong
+      registry (a stray leg, an unknown style, tab 2 alone) fails the build.
 - [ ] THE GATE: the voice analysed (rhythm, pitch range, pace) against thresholds; too flat, a request for another take
       (more theatrical, more pitch, longer words); the analysis a measurement, the decision the author's.
 - [ ] THE MUSIC STUDIO's panel: the legs of a tour listed, a leg's tabs opened, made there; THE LEG shows them (the EFB).

@@ -16,7 +16,7 @@ NEXTKB_URL := https://www.qrg.northwestern.edu/nextkb/nextkb_files_20190107.zip
 NEXTKB_ZIP := $(RAW)/nextkb_files_20190107.zip
 NEXTKB_SHA := 5489856b64c9db1c69965ecb6a9a82382ddffd3fdf76c571b8bbde97405d7b79
 
-.PHONY: usm reading cycids subjects semtrans-check generators anymap geotime moviefacts sitemap thinkers before-after bait-floors book-floors nlm-pack names devgraph footprint how cite chat-pages chat-markup usc-lsp layer-check equations-match ai-use cover-letters counts-check axioms usm-links field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
+.PHONY: usm audio reading cycids subjects semtrans-check generators anymap geotime moviefacts sitemap thinkers before-after bait-floors book-floors nlm-pack names devgraph footprint how cite chat-pages chat-markup usc-lsp layer-check equations-match ai-use cover-letters counts-check axioms usm-links field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
 
 help:
 	$(info Sherlock (ISS-055), outputs in bld/sherlock/)
@@ -45,6 +45,7 @@ help:
 	$(info   usm         the USM as a model: options from 4D up, what each shows, which papers nothing shows (ISS-127))
 	$(info   reading     papers read against the books: each once, anchors standing, counts (ISS-161))
 	$(info   cycids      OpenCyc by ID: the two OWL files one structure (Lean); the thought concepts' IDs (ISS-161/162))
+	$(info   audio       a leg's audio in tabs: its direction, the gate, the versions, on the USM's journeys (ISS-164))
 	$(info   subjects    when is a level a subject: the profiles under each philosophy's test (ISS-163))
 	$(info   app-audit   USC on the Soma Machine: screenshots, OCR, the page's text, checked in Lean (LEVELS="..."; Windows OCR; ISS-127))
 	$(info   links       the linker: papers, issues, chats and the method's rows in one graph; what nothing links to (ISS-126))
@@ -464,6 +465,12 @@ usm:
 	LEAN_NUM_THREADS=2 lake build UsmModel
 	lake exe usm ../bld/sherlock
 	cp ../bld/sherlock/usm.json $(APPDIR)/public/model/usm.json
+
+# The audio model (ISS-164): registry/audio.yaml on the USM's journeys; directions, tabs, the gate's order decided
+audio:
+	$(PYTHON) usm.py
+	$(PYTHON) audio.py
+	LEAN_NUM_THREADS=2 lake build AudioModel
 
 # The books against the visuals (ISS-151): the names read (thinkers.py), the gaps both ways pinned in Lean
 thinkers:
