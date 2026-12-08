@@ -6,7 +6,33 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (7 Dec 2026, overnight: the USM's architecture agreed and the rebuild begun; the FX renderer; LEVEL)
+## Now (8 Dec 2026, night: the main menu and the rooms; language between people; a thought as a path, flown)
+
+- **ISS-160, the refactor (7 Dec evening, after the author's first look):** THE MAIN MENU (menu.html: WELCOME, JOURNEY
+  with CONTINUE, FIELD ATLAS, ROOMS; SETTINGS small) in HANGAR's place (marked REDUNDANT); 13 rooms in one list
+  (registry/usm.yaml; rooms.yaml folded in), the places' rooms now CHAMBERS, MINI GOLF THE VALLEYS; JOURNEY's
+  CONDITIONS (TIME the era, WEATHER the inner starting state); the cockpit as a room AT REST. **Rule 11** built: THE
+  INSTRUMENT on every page (instrument-layer.js: the seven knobs, HOLD, the weather; held, they lead the filters and
+  the explorer's knobs; check:instrument). **Rule 12**: every side door into the cockpit opens it at rest (the
+  vessel's ENTER among them). **The live vessel** behind the menu (menu-vessel.js: the 13 rooms in cutaway, the 21
+  forms smallest to largest, the buzzing field).
+- **ISS-161, Concepts in interaction (Phil. Trans. B 378(1870)) read against the books:** Sherlock's table in Lean
+  (`make -C sherlock reading`: adds 2, partly 4, silent 17, conflicts 0). The finding: no account of language between
+  people. The Society book's new chapter "Language Between People" (the author's reaction quoted at his request),
+  Rewiring's double empathy, Philosophy's limits of a common-sense store; glossary (concept, thread, topic, type);
+  USM.md: no sensor needed, the strap optional. A private share note for the author's psychotherapist (Me/reading/
+  rstb-378-1870/share: a 13-page PDF and the 13 open papers, zipped). **CYC BY ID**: OpenCyc's two OWL files one
+  structure, decided in Lean (`make -C sherlock cycids`: 116,822 names an exact renaming of the IDs, the 193,308
+  links the same set).
+- **ISS-162, a thought as a path (found 8 Dec):** unsymbolized thinking (Hurlburt) as a wordless chain through typed
+  concepts, its stress at the end, along the way or both (P25's action; the author's examples). In P25, the
+  Philosophy book, the glossary, the booklets, USM.md. Built: + THOUGHT in the EFB's flight plan (folded as one
+  waypoint, unfolded on a tap), the cockpit flying it in place link by link, the EFB's MAP as a route map (the thought
+  an airway by its stress, the nav log, PRINT); the chains' links checked by ID in Lean (159 of 160; one pinned).
+- **Checks run tonight, one at a time:** thought, instrument, journey (+ ENTER at rest, + the live vessel), fx,
+  pagenav, explorer, ship, the books (Society, Rewiring, Philosophy), P25, reading, cycids, usm, privacy.
+
+## Before (7 Dec 2026, overnight: the USM's architecture agreed and the rebuild begun; the FX renderer; LEVEL)
 
 - **ISS-160, the USM's architecture, agreed with the author (6 to 7 Dec), each answer a dated box:** levels (31, a
   two-letter code each), places (a code each, the key, as an airport's), the vessel and its rooms, journeys, modes
@@ -56,75 +82,13 @@ the other working documents are listed in [docs/agent/README.md](README.md).
 - **Waiting for the author:** ISS-160's review (the USM architecture draft), ISS-157's strays, 3D on the projector,
   the tours' pacing (ISS-158's UAT boxes), `make dist`, and whether TUBES goes outside the canopy (ISS-159).
 
-## Before (4 Dec 2026, overnight: the cockpit flies; the biological world's generators; the USM's architecture drafted)
-
-- **3 Dec evening to 4 Dec: the 3D cockpit (ISS-158), ship.html?view=cockpit.** Round (a 360° canopy and ring desk,
-  drag to look), standing by default; the HUD on the glass (THE FLOORS, Φ, Garmin's compass, rates, WPT), on/off; VIEW
-  COCKPIT / FOLLOW / FRONT; the JUMP between floors (ZOOM, or SHIELD: a hex force field closes, the scene changes, it
-  opens); the micro zoom (the wheel); 3D side by side for the projector (the app's stereo setting); the EFB (efb.html).
-  ▶ flies a route with movement: a cruise at each floor, a 20 s ILS approach to a televator at the end of its landing
-  strip, the jump through its gate. Two EXPEDITIONS (route-default.js): 01 THE GRAND TOUR, the cosmic web down nine
-  floors to the cytoplasm, every generated world on the way; 02 THE MAGICAL TRIP, inside the brain to inside the lungs
-  through the explorer's neon chambers (doorways and a gold light tunnel between them, a televator into the blood, the
-  voyage to the alveoli). Departure through an airlock (after Human Universe, Madrid 2026).
-- **The biological world (ISS-159): generators, not scenes.** Four rules, each at two ends of the zoom, the table in
-  Lean (sherlock/Generators.lean, `make -C sherlock generators`): FILAMENTS (the cell ↔ the cosmic web), BRANCHING (the
-  neurons ↔ a delta; by the brain's measured criticality, Ansell and Kovács 2024, and Rall's law; avalanches at
-  σ = 2Φ), FOAM (trabecular bone ↔ the cosmic voids, raymarched), CLOUD (the cytoplasm ↔ a nebula). Each measures
-  itself (d_f, porosity, fill). worlds.js the registry; filaments.html shows all eight; outside the canopy at their
-  floors; the NOW dome holds the floor's rule in small; THE SLICE cuts the foam into a mountain range. THE LOOK, NEON or WARM (bio-look.js; SETTINGS › LOOK, the EFB,
-  the page). The paper cited in paper/bibliography.bib and THEORY-STATUS.md's "Outside Evidence".
-- **ISS-160, the USM's architecture as a model: a draft for the author** (docs/drafts/ISS-160-usm-architecture.md).
-  The six hand-kept lists of what the app is, typed in Lean (floors, the places of a floor, ways, routes), the app an
-  interpreter of usm.json. Waiting for his review; its three questions in the issue.
-- **Checks.** check:ship 75 cases (the views, the jump, the shield, 3D, the micro zoom, both expeditions flown to their
-  ends, the look); sitemap 60 proved. Known: on a busy machine every check's first load of index.html can pass 30 s
-  (vite transforming main.js cold); check:settings, check:voyage and check:console timed out so, with or without the
-  night's changes (tested). Fixed for all: scripts/check-defaults.mjs (every check's pages wait up to 120 s to load,
-  `node --import` in package.json) and vite's `server.warmup` (main.js, ship.js, explorer.js, cockpit3d.js transformed
-  as the server starts); settings, voyage, console and ship then PASS. Still timing-sensitive under load: a few of
-  check:settings' cases with fixed waits (DOCK RAIL, HUD BAR, now waited for): a rerun passes.
-
-## Before (3 Dec 2026, night: the Any map in Lean, ASK SHERLOCK, the simulator; 2 Dec: the look, the map, the sweep)
-
-- **1–2 Dec, the author's UAT through the night (ISS-149, ISS-150).** THE MAP (pages.js), the window manager (TILE/MAX, THE
-  BAR, MOTHER attached, the pager's five desks with USC's own), the voyage (YOU, the walls, THROUGH, TUNNEL). The look
-  kept (05:1x): VIOLET, polished silver buttons, one soft gold accent everywhere, violet frames (theme.js); NEON only by
-  `?look=neon`. The Engine Room back on the map (MACHINE).
-- **New issues:** ISS-151 the crossroads (spec docs/drafts/ISS-151-crossroads.md, waiting for the author's review),
-  ISS-152 the library (the HTML editions in the app), ISS-153 the rooms (ROOMS ▾: library, nightclub, observatory).
-- **ISS-154, the sweep.** H-AL's scope of the views (Me/notebooklm/hal-answers/hal-views-2026-12-02.md; HAL-UAT's conversation restarted, it
-  had passed 50 MB). `npm run check:buttons` (on a frozen build, BASE=...): 67 views, 987 buttons, none dead, none
-  covered after the fixes. Open: LIMBIC ▸'s hang, H-AL's unbuilt items. SETTINGS › START AT (11D by default).
-- **3 Dec: ISS-155, the Any map, in Lean** (`make -C sherlock anymap`; sherlock/AnyMap, Tools/AnyMap.lean,
-  AnyMapQueries). Any bounded by OpenCyc (NextKB): 45,198 located classes, 135,594 possible scenes; the machine shows 73.
-  The higher levels, WHAT NEXT, the simulator's ingredients and recipes, THE AREAS (15 books + life, roots, authorities,
-  Biology 2e and Physical Geology chapters). The tool rule (stored): prototype anywhere, the end tool is Lean.
-  App: ASK SHERLOCK in MOTHER (sherlock-ask.js, no model), THE SIMULATOR (sim.html), THE FILTERS (fx.js: neon,
-  Kandinsky, kaleidoscope, CRT, VHS, thermal, trails). H-AL on music and the simulator: Me/notebooklm/hal-answers/hal-music-reality-2026-12-03.md.
-  The end goal (the author's): the USM as a proved site map, missing pages greyed.
-- **3 Dec, 06:19 on: the author's six-hour sprint ("as many of the open points as possible").** Know-how written down
-  (docs/agent/HOWTO.md, read at the start). ROOMS ▾ and the themed rooms (nightclub, observatory, library); THE BEAT
-  (beat.js) and the nightclub's filters; the mind chamber's NEUROTYPE and its heart; Menger crystals in the neon cave;
-  THE STARGATE (the score's sixth setting); the murmuration's birds; the bar in groups. In Lean: the words of Any
-  (Tools/Lexicon.lean; ASK SHERLOCK reads words, LIVE through the bridge), the geological time scale (the ICS chart,
-  two slips in the published data pinned), the site map (every page reachable, no dead end), the books against the
-  visuals (ThinkersQueries), every score against itself (ScoreChecks). The graph's thread card (what was said, where
-  in the chat), the USC screen's links, THE LIBRARY (every book and paper, read here), the chart table's open
-  textbooks, the observatory's eyepiece. Each in ISSUES.md with its date; decisions for the author marked there.
-- **3 Dec, later: the chapters and the River Film's facts.** Astronomy 2e, Psychology 2e and Introduction to Philosophy
-  chapters in AnyMap.Areas; a chapter also covered by a scene (`shownBy`, checked by the kernel). The filters over every
-  view (fx-overlay.js). ISS-156: paper/proofs/MovieFacts.lean (`lake build MovieFacts`), the River Film as typed facts
-  and symbol triples, checked against the prose and its copies (drift pinned: the author decides later). `:UscSide`
-  (`<leader>us`, SHELL profile "side"): the prose left, the Lean right, linked by `-- prose:` anchors.
-- **3 Dec, the sprint's last hours: three issues closed.** ISS-152 (the library linked from every panel at the place:
-  library-link.js; the books' editions found by domain, the philosophy edition built, the papers' figures shown),
-  ISS-153 (the rooms: FILM and LASERS, THE BEAT from MIDI) and ISS-154 (LIMBIC ▸ on the deck; the PLACES ▾ map kept
-  inside a narrow tile and scrolled). Cymatics LISTENs (the microphone drives the plate). The ICS slips were already
-  reported upstream (i-c-stratigraphy/chart#109, #110, #111): nothing to send.
-
 ## Next
 
+0. AUTHOR (8 Dec morning): the MAIN MENU's live vessel (its rooms, its forms, its buzz: too much, too little?); THE
+   INSTRUMENT's tab on any page (the knobs mid-flight); + THOUGHT in the EFB, fly one, the MAP and PRINT; the new
+   chapter (bld/books/book-social-science.pdf) and the share note; then ISS-162's open questions: the 32 emotions and
+   the heart in the instrument, the thought concepts beyond the Any map's 73, the mode-3 argument in your words; the
+   body map room's name.
 0. AUTHOR (7 Dec morning): look at HANGAR (the default start), the strip on any page (LEVEL › PLACE, ◂ BACK), SUBTLE
    and PSYTRANCE (PAGES ▾ › FILTER), the bone and arteries in turn at the human level, D-10 and its neighbours (and
    `?redundant=1`: may the hidden rows go?); then: the data's FLOOR fields
