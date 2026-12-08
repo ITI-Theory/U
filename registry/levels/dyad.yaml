@@ -46,6 +46,7 @@ profile:  # ISS-163: its two languages, and whether it talks to itself about its
   integration: medium
   workspace: no
   threshold: no
+  blanket: partial  # an autonomous self (a Markov blanket kept up by acting; Kirchhoff et al. 2018): living parts, the whole debated
   horizon: "a relationship's span"
   label: interpretive
   note: "a couple talks about itself, but the books do not merge two persons into one subject (its mind row; the Philosophy book)"

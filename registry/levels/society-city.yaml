@@ -49,6 +49,7 @@ profile:  # ISS-163: its two languages, and whether it talks to itself about its
   integration: medium
   workspace: partial
   threshold: no
+  blanket: partial  # an autonomous self (a Markov blanket kept up by acting; Kirchhoff et al. 2018): living parts, the whole debated
   horizon: "decades to centuries"
   label: interpretive
   note: "a city keeps statistics and news about itself and steers by them: it talks to itself about itself, yet its parts are loosely integrated and the books claim no city mind"

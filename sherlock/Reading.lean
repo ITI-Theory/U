@@ -60,6 +60,13 @@ theorem concepts_in_interaction :
     ((rowsOf "rstb-378-1870").length, count "rstb-378-1870" "adds", count "rstb-378-1870" "partly",
       count "rstb-378-1870" "silent", count "rstb-378-1870" "conflicts") = (23, 2, 4, 17, 0) := by native_decide
 
+/-- "Levels and minds" (ISS-163's fishing): 21 works; none the books add to, six they speak to in part, fifteen they
+are silent on (most of them theories the programme missed: causal emergence, minds at every scale, Markov blankets,
+Gaia, biosemiotics), none they conflict with. -/
+theorem levels_and_minds :
+    ((rowsOf "levels-and-minds").length, count "levels-and-minds" "adds", count "levels-and-minds" "partly",
+      count "levels-and-minds" "silent", count "levels-and-minds" "conflicts") = (21, 0, 6, 15, 0) := by native_decide
+
 -- whether the issue's own DOI list was here (Me) or only the table's
 #eval sets.map fun (s, k, ds) => (s, if k then "issue list from Me" else "table's own list", ds.length)
 -- each anchor and the line it stands on

@@ -43,6 +43,7 @@ profile:  # ISS-163: its two languages, and whether it talks to itself about its
   integration: high
   workspace: yes
   threshold: unknown
+  blanket: yes  # an autonomous self (a Markov blanket kept up by acting; Kirchhoff et al. 2018): living
   horizon: "a season, a route"
   label: interpretive
   note: "a body schema and self-monitoring; birds among the animals the 2024 New York Declaration on Animal Consciousness names; the books neither claim nor deny their threshold (its mind row: not a claim about human-like mind)"

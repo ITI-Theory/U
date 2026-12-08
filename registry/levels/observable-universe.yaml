@@ -50,6 +50,7 @@ profile:  # ISS-163: its two languages, and whether it talks to itself about its
   integration: low
   workspace: no
   threshold: unknown
+  blanket: no  # an autonomous self (a Markov blanket kept up by acting; Kirchhoff et al. 2018): not living
   horizon: "the age of the universe"
   label: interpretive
   note: "gravity is its physical language; no sign code is known, and none has been looked for: the books keep a self-aware cosmos an open hypothesis (its mind row)"

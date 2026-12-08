@@ -52,6 +52,7 @@ profile:  # ISS-163: its two languages, and whether it talks to itself about its
   integration: high
   workspace: yes
   threshold: yes
+  blanket: yes  # an autonomous self (a Markov blanket kept up by acting; Kirchhoff et al. 2018): living
   horizon: "a lifetime and beyond (plans, writing)"
   label: interpretive
   note: "the person: speech to others and to itself; the books' threshold claimed (open hypothesis)"

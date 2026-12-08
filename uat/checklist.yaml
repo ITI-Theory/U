@@ -209,6 +209,11 @@ steps:
     title: "The BOFH Monster: misuse the app on purpose; nothing breaks, nothing overclaims"
     url: "#voyage=human&dim=11&phi=0.5"
     do: "POKE forty times; switch stops mid-dive; FX to 0 and 1 rapidly; open it on a phone; read every caption a hostile journalist would quote: is the label there?"
+  - id: app-bodymap
+    kind: app
+    title: "The body map and the SOMABUOY (ISS-146): a body scan, the journey inside, a buoy launched"
+    url: "bodymap.html"
+    do: "do a body scan with the map; go inside; launch a buoy and let it float as the poke's source; how does it feel? the words and places right? the instruments on channel 3, the words' pitches"
   # 5. hardware and decisions
   - id: hw-strap-twister
     kind: manual

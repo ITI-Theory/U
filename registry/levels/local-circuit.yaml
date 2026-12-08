@@ -46,6 +46,7 @@ profile:  # ISS-163: its two languages, and whether it talks to itself about its
   integration: medium
   workspace: no
   threshold: no
+  blanket: no  # an autonomous self (a Markov blanket kept up by acting; Kirchhoff et al. 2018): not living
   horizon: "milliseconds to seconds"
   label: interpretive
   note: "routing and integration, no model of the circuit itself (its mind row: not reportable awareness)"

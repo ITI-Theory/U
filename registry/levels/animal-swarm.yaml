@@ -47,6 +47,7 @@ profile:  # ISS-163: its two languages, and whether it talks to itself about its
   integration: medium
   workspace: no
   threshold: no
+  blanket: partial  # an autonomous self (a Markov blanket kept up by acting; Kirchhoff et al. 2018): living parts, the whole debated
   horizon: "seconds to a migration"
   label: interpretive
   note: "scale-free correlations without a group self-model (its mind row: no group subject)"

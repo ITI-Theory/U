@@ -37,7 +37,7 @@ def main() -> int:
     body = j.join(
         f"⟨{s(i)}, {s(c)}, {s(lab)}, [{', '.join(s(x) for x in p.get('forces', []))}], {s(p.get('signs', ''))}, "
         f"{s(word(p.get('self_talk', '')))}, {s(word(p.get('integration', '')))}, {s(word(p.get('workspace', '')))}, "
-        f"{s(word(p.get('threshold', '')))}, {s(p.get('horizon', ''))}⟩"
+        f"{s(word(p.get('threshold', '')))}, {s(word(p.get('blanket', '')))}, {s(p.get('horizon', ''))}⟩"
         for _, i, c, lab, p in rows)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(f"""/-
@@ -48,7 +48,7 @@ Do not edit: run `make -C sherlock subjects`.
 namespace LevelProfilesData
 
 /-- A level's profile as written: id, code, label, forces, signs, self_talk, integration, workspace, threshold,
-horizon. -/
+blanket, horizon. -/
 structure Row where
   id : String
   code : String
@@ -59,6 +59,7 @@ structure Row where
   integration : String
   workspace : String
   threshold : String
+  blanket : String
   horizon : String
 
 /-- The levels, smallest to largest. -/

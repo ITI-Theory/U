@@ -1,0 +1,151 @@
+# Levels and minds: the fishing for ISS-163 (U ISSUES.md; the author, 8 Dec: "go wild fishing, the full works: try to find
+# NEW theories that we missed, and our errors"). Twenty-one works on the question the issue asks of every level: its
+# physical language (scale and law, emergence), its sign language (biosemiotics), and whether it is a subject (minds at
+# every scale, the boundary of a self, the consciousness theories the plugs stand for, the living Earth, the cosmos).
+# Chosen by Copilot on 8 Dec, each DOI checked on Crossref; the abstracts (OpenAlex, Semantic Scholar) are private
+# (Me/reading/levels-and-minds). One row per work (key: its entry in paper/bibliography.bib): its main claim (a paraphrase
+# of the abstract, or for the two without one of the work's well-known argument, so marked), and what [T]-Theory's own
+# texts do with it:
+#   adds      the books supply a mechanism, a quantity or a prediction for it (the anchor quotes where)
+#   partly    the books speak to one layer of it (the note says which), not to its main claim
+#   silent    the books say nothing on it: a gap (no anchor; the note says what is missing, and MISSED marks a theory the
+#             programme should take in)
+#   conflicts the books say something its evidence goes against (the anchor quotes our claim)
+# An anchor is a quote that must stand in its file (sherlock/Reading.lean checks it: `make -C sherlock reading`).
+# The verdicts are the books as they were when read (8 Dec, before the take-in): the Philosophy book's boundary
+# criterion and the Complex Systems book's causal emergence now cite eleven of the fifteen silent works (ISS-163).
+set: levels-and-minds
+title: "Levels and minds: scale and law, minds at every scale, the living Earth, signs (ISS-163)"
+papers:
+  - doi: 10.1126/science.177.4047.393
+    key: anderson1972more
+    who: Anderson
+    claim: "at each level of complexity new properties appear, and new laws: the reductionist hypothesis does not imply a constructionist one (no abstract; the essay's argument)"
+    verdict: partly
+    anchor: {file: books/T-Theory/complex-systems/book-complex-systems.md, quote: 'Anderson''s lesson that "more is different" explains why new effective variables can be real without being fundamental'}
+    note: "cited for effective variables; the books do not yet say what a level's own law is, the physical language ISS-163 gives each level"
+  - doi: 10.1073/pnas.97.1.28
+    key: laughlin2000theory
+    who: Laughlin, Pines
+    claim: "the laws that matter at each scale are emergent protectorates, insensitive to the microscopic theory: the 'theory of everything' explains little of what we see"
+    verdict: partly
+    anchor: {file: books/T-Theory/complex-systems/book-complex-systems.md, quote: "The programme's main scientific bridge is the renormalisation group, but at present it is more programme than result."}
+    note: "the books' zoom is a renormalisation reading of the same idea, and say themselves it is more programme than result"
+  - doi: 10.1073/pnas.1314922110
+    key: hoel2013causal
+    who: Hoel, Albantakis, Tononi
+    claim: "causal emergence: a macro description can carry more causal information than the micro one it supervenes on"
+    verdict: silent
+    note: "MISSED: a measure of which level does the causal work, which the zoom has no test for; it could decide when a level is real rather than a way of looking"
+  - doi: 10.1371/journal.pcbi.1008289
+    key: rosas2020reconciling
+    who: Rosas, Mediano, Jensen, Seth, et al.
+    claim: "a quantitative theory of causal emergence in multivariate data: downward causation and causal decoupling, measurable"
+    verdict: silent
+    note: "MISSED: emergence measured from data, the zoom's levels testable against time series (the strap, the knobs' records)"
+  - doi: 10.3389/fnsys.2022.768201
+    key: levin2022tame
+    who: Levin
+    claim: "TAME: minds everywhere, compared by the scale of the goals a system can pursue (its cognitive light cone), across evolved and engineered bodies"
+    verdict: silent
+    note: "MISSED: the mind-side zoom the author asked for; the books' 'Levin' is S. M. Levin's tensegrity and Levine's trauma work, never M. Levin"
+  - doi: 10.3389/fpsyg.2019.02688
+    key: levin2019boundary
+    who: Levin
+    claim: "the computational boundary of a self: bioelectric networks bind cells into larger selves with larger goals; the self's boundary can change"
+    verdict: silent
+    note: "MISSED: how parts become a subject, the combination problem the Philosophy book leaves open, with experiments"
+  - doi: 10.3390/e24060819
+    key: fields2022competency
+    who: Fields, Levin
+    claim: "competent navigation of arbitrary spaces (morphological, physiological, behavioural) as the invariant of cognition across embodiments"
+    verdict: silent
+    note: "MISSED: a common measure of intelligence for every level's space, the 11D row's"
+  - doi: 10.1098/rsif.2013.0475
+    key: friston2013life
+    who: Friston
+    claim: "any random dynamical system with a Markov blanket will appear to self-organise and to infer its world: life as an inevitable property"
+    verdict: silent
+    note: "MISSED: a statistical boundary of a self, a boundary criterion the Philosophy book asks for; an ERROR found: the pre-verbal paper lists Friston (2010) in its references but never cites it"
+  - doi: 10.1098/rsif.2017.0792
+    key: kirchhoff2018blankets
+    who: Kirchhoff, Parr, Palacios, Friston, Kiverstein
+    claim: "Markov blankets nest: blankets of blankets, from cells to people, each an autonomous system under active inference"
+    verdict: silent
+    note: "MISSED: nested selves, level by level: a plug for ISS-163 (a level is a subject when it has its own blanket)"
+  - doi: 10.1038/nrn.2016.44
+    key: tononi2016iit
+    who: Tononi, Boly, Massimini, Koch
+    claim: "IIT: consciousness is integrated information, a maximally irreducible cause-effect structure, measurable in principle"
+    verdict: partly
+    anchor: {file: books/T-Theory/philosophy/book-philosophy.md, quote: "Integrated Information Theory, in Tononi's early formulation, proposes that consciousness corresponds to a system's capacity to integrate information"}
+    note: "a neighbour theory in the books, and now one of the plugs; the later formulation (cause-effect structure) not taken in"
+  - doi: 10.1016/j.neuron.2020.01.026
+    key: mashour2020gnw
+    who: Mashour, Roelfsema, Changeux, Dehaene
+    claim: "the global neuronal workspace: conscious access as non-linear ignition that makes a representation available to the whole brain"
+    verdict: partly
+    anchor: {file: books/T-Theory/philosophy/book-philosophy.md, quote: "GWT supplies access and report architecture."}
+    note: "a neighbour theory and a plug; ignition as a threshold event lies close to the books' own threshold, a comparison not yet made"
+  - doi: 10.1038/s41583-022-00587-4
+    key: seth2022theories
+    who: Seth, Bayne
+    claim: "a review of the four families of theory of consciousness: higher-order, global workspace, re-entry and predictive processing, integrated information"
+    verdict: partly
+    anchor: {file: books/T-Theory/neuroscience/book-neuroscience.md, quote: "Global workspace models emphasise broadcast and reportability; integrated information theory emphasises intrinsic causal structure"}
+    note: "the books compare the neighbours; higher-order theories are missing from the plugs"
+  - doi: 10.1016/j.tics.2020.07.007
+    key: birch2020dimensions
+    who: Birch, Schnell, Clayton
+    claim: "animal consciousness varies along five dimensions: perceptual and evaluative richness, integration at a time and across time, self-consciousness"
+    verdict: silent
+    note: "MISSED: the profile's yes/no is one dimension of five; the bird, open under the books' threshold, needs this"
+  - doi: 10.3402/tellusa.v26i1-2.9731
+    key: lovelock1974gaia
+    who: Lovelock, Margulis
+    claim: "the Gaia hypothesis: the biosphere has kept the Earth's surface fit for life by active homeostasis while the Sun brightened"
+    verdict: silent
+    note: "MISSED: the planet living by feedback, the profile's reading of the planetary level, with its source"
+  - doi: 10.1016/j.tree.2019.05.001
+    key: doolittle2019gaia
+    who: Doolittle
+    claim: "Gaia makes evolutionary sense if persistence, not only reproduction, can be selected: the biosphere as an individual"
+    verdict: silent
+    note: "the critic's case for Gaia, from the critic of 1981: when a planet counts as one individual, a question the profile answers by feedback"
+  - doi: 10.1017/S147355042100029X
+    key: frank2022planetary
+    who: Frank, Grinspoon, Walker
+    claim: "intelligence as a planetary-scale process: a technosphere may be a planetary transition, something that happens to a planet"
+    verdict: silent
+    note: "MISSED: the civilisational level's candidate self-model (the profile names it); the Earth may be growing one"
+  - doi: 10.3389/fphy.2020.525731
+    key: vazza2020cosmic
+    who: Vazza, Feletti
+    claim: "the brain's neuronal network and the cosmic web show a tantalising similarity in structure, network measures and memory capacity"
+    verdict: silent
+    note: "the app's FILAMENTS generator puts the cell and the cosmic web under one rule; no book says it or cites this; the signal times differ by twenty orders"
+  - doi: 10.1016/s0303-2647(01)00104-6
+    key: pattee2001physics
+    who: Pattee
+    claim: "the physics of symbols: life needs symbols (codes, measurement, control) that physical law alone does not describe, bridged by non-integrable constraints"
+    verdict: silent
+    note: "MISSED: where the sign language begins and why physics alone does not give it, the second language of ISS-163"
+  - doi: 10.1007/s00114-008-0368-x
+    key: barbieri2008biosemiotics
+    who: Barbieri
+    claim: "biosemiotics: life is semiosis; codes (genetic, signal transduction) are as real as matter and energy"
+    verdict: silent
+    note: "MISSED: the codes the profile names, from the cell up"
+  - doi: 10.1162/biot.2009.4.2.167
+    key: kull2009theses
+    who: Kull, Deacon, Emmeche, Hoffmeyer, Stjernfelt
+    claim: "theses on biosemiotics: semiosis defines life; signs are relations; the organism is a semiotic system (no abstract; the theses' content)"
+    verdict: silent
+    note: "MISSED: a theoretical biology of signs, the frame for the sign language at every living level"
+  - doi: 10.1080/05568641.2015.1106709
+    key: shani2015cosmopsychism
+    who: Shani
+    claim: "cosmopsychism: one all-pervading cosmic consciousness is the ultimate, and individual minds are its aspects"
+    verdict: partly
+    anchor: {file: books/T-Theory/philosophy/book-philosophy.md, quote: "panpsychists debate micro-, macro-, and cosmopsychist subjects"}
+    note: "named in the books, and a plug; the author's 'universe as a conscious somatic being' is its question"

@@ -4862,6 +4862,9 @@ packets; waits for a real strap.
       Uses beyond the score (author, 13 Oct: "I can see the benefit"): the body stop's heart, the
       landscape's noise, the dyad's rhythm from a real heart; the author to say which he sees.
 - UAT with a real strap: moved to `uat/checklist.yaml`, step `hw-strap` (16 Oct).
+- [ ] (8 Dec, moved from ISS-161) RECORD THE KNOBS AGAINST THE HEART: the knob settings over time, held with the strap's
+      readings (a journey's record), so the reports can meet an outside measure: an optional research use. No sensor is
+      ever required (the author, 8 Dec: "this isnt another electro-rubbish kit").
 
 ---
 
@@ -8477,6 +8480,14 @@ and their verdicts change: that is the witness.
       Atlas model is that contract's first draft.
       (29 Nov 02:xx, Copilot; the ledgers after the repairs and relabels:) The Atlas: 111 agree, 35 unrecorded (USM's own sourced and simulated parts); sector IV's catalogue row holds
       in the branch reading (P11.CatalogueAsBranch), labelled derived-under-assumptions, as the Atlas says.
+- [ ] (8 Dec, found by ISS-163's fishing) REFERENCES LISTED, NEVER CITED: 30 entries in seven papers' hand-written
+      reference lists whose author appears nowhere in the paper's text (a strict check: the surname absent from the
+      body). The pre-verbal manifold (10: Baron-Cohen 2002, Cicchetti 1996, Edwards 1998, Friston 2010, Lawson 2014,
+      Macfie 2009, Pellicano 2012, Pennebaker 1997, Plotsky 1999, Tuckey 2002); the Soma-Field book (Gendlin 1978, Levine
+      2010, Ogden 2006, Schore 2001, Vitiello 2001); the patient's view (Garfinkel 2016, Murray 2018, Ogden 2006, Schore
+      2001); quantum-soma-penrose and its three translations (Kadowaki 1998, Rotondo 2018); the synthesis (Kadowaki 1998);
+      the Soma-Field paper (Vitiello 2001); the physical substrate (Garfinkel 2016). Each to cite where it belongs, or
+      drop; a published paper gets a new version, never an edit in place.
 
 ## ISS-131: Writing up USC: what it did, how it works, how to use it — IN-PROGRESS
 {{Tags area.sherlock, area.papers, area.books}}
@@ -10585,7 +10596,7 @@ H-AL not asked: HAL-UAT's one conversation is now too long to load (RPCResponseT
 
 **Closed 2026-12-06:** folded into ISS-160 (the author, 6 Dec: fewer issues); its open boxes moved there (the two on H-AL's conversation to the desk, ISS-081).
 
-## ISS-146: The body map and the SOMABUOY: a body scan, the journey inside, the source that stays — OPEN
+## ISS-146: The body map and the SOMABUOY: a body scan, the journey inside, the source that stays — CLOSED
 {{Tags area.app}}
 {{Fields date.created=2026-11-30, date.start=2026-11-30, date.end=, epic=ISS-132-big-bang}}
 
@@ -10708,6 +10719,9 @@ Nothing diagnoses anything; a person's own map is kept in their browser only.
       3D. Now ship.js moves the console's RADAR instrument into the 3D cockpit on its own, a small scope low on the
       right above the taskbar, shown only when the body map has contacts, and hidden with the HUD, in 3D and outside.
       Pick a contact, APPROACH: the voyage there, as before (ship.html, ship.js).
+
+**Closed 8 Dec 2026 (Copilot):** every box done; what is left is the author's UAT (the scan, the journey, a buoy, the
+words and places, channel 3), now a step in the UAT checklist (uat/checklist.yaml `app-bodymap`, `HAL uat`).
 
 ## ISS-147: What the AI knows at the start: USC in the AI's start, the "how" as well as the "where" — CLOSED
 {{Tags area.ops, area.sherlock}}
@@ -12327,7 +12341,7 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       (the BUZZ; interpretive). About 30 frames a second, one pixel a pixel, stopped while hidden. The hull moved to
       vessel-hull.js (pure; ship.js re-exports it). check:journey gains the live vessel (rooms, then forms); ship passes.
 
-## ISS-161: Concepts in interaction (Phil. Trans. B 378(1870)) as Sherlock's test of new information: what [T]-Theory does for the social — OPEN
+## ISS-161: Concepts in interaction (Phil. Trans. B 378(1870)) as Sherlock's test of new information: what [T]-Theory does for the social — CLOSED
 
 The author, 7 Dec 12:41: "new, and I think very relevant to me ... what does [T]-Theory actually do for society or
 social ... those papers are multi-disciplinary, so might give a common way to thread them all? Or get Sherlock to tell
@@ -12398,7 +12412,7 @@ machine only; `python Me/reading/fetch.py`).
       Lean checking every paper has one.
       (8 Dec, Copilot) `make -C sherlock reading`: a file rule on reading.py, registry/reading-sets/*.yaml, the books
       and Me/reading/*/papers.yaml, so it reruns when any changes. docs/agent/HOWTO.md#reading; procedures.yaml.
-- [ ] (7 Dec 13:1x) 20261206_230533 cyc-non-language-base: THE CASE FOR CYC, IN THE BOOKS AND PAPERS (the author: "a
+- [x] (7 Dec 13:1x) 20261206_230533 cyc-non-language-base: THE CASE FOR CYC, IN THE BOOKS AND PAPERS (the author: "a
       massive point, and justifies the use of OpenCyc ... papers and books should reflect this"; 13:24: "BECAUSE we
       used Cyc we get ... and ONLY: I can't find anything else remotely close: the only REALISTIC way"). Of Hurlburt's
       five modes, unsymbolized thinking (mode 3) is the one words cannot carry; Cyc's concepts are fixed by their
@@ -12449,7 +12463,7 @@ machine only; `python Me/reading/fetch.py`).
       distinct; 159 of the 160 kind-of links they take are single ID links; the one not, Desert under
       GeographicalRegion, is NextKB's (2019) and not the 2012 release's: pinned by name. Still to do: Sherlock's own
       NextKB names to IDs (the CycKB modules); a third labelling in another language (Wikidata).
-- [ ] (7 Dec 13:1x) MODES 4 AND 5 ARE PARTLY INPUTS ALREADY (corrects ISS-160's "without sensors"): sensory awareness
+- [x] (7 Dec 13:1x) MODES 4 AND 5 ARE PARTLY INPUTS ALREADY (corrects ISS-160's "without sensors"): sensory awareness
       (4) by the microphone (cymatics' LISTEN) and sound out; feelings (5) by the Bluetooth chest strap (heart.js) and
       the seven modes and 32 emotions out. The strap is the outside measure H-AL said Varela's method needs: with the
       knobs' records held against the heart, the USM moves from an externalisation instrument towards a
@@ -12458,9 +12472,9 @@ machine only; `python Me/reading/fetch.py`).
       strap named as optional; a section, Optional: the heart strap: what the
       strap gives (RMSSD, breath, coherence: heart.js), what the machine does with it today (explorer hrvNoise,
       score.js safety), Barca's finding beside it, and what is missing.
-- [ ] RECORD THE KNOBS AGAINST THE HEART: the knob settings over time, held with the strap's readings (a journey's
+- [-] RECORD THE KNOBS AGAINST THE HEART: the knob settings over time, held with the strap's readings (a journey's
       record), so the reports can meet an outside measure: an optional research use. No sensor is ever required (the
-      author, 8 Dec: "this isnt another electro-rubbish kit").
+      author, 8 Dec: "this isnt another electro-rubbish kit"). (8 Dec) Moved to ISS-091, the chest strap's issue.
 - [x] (7 Dec evening, the author: "For someone, me, with autism, no language between people is quite an eye opener";
       8 Dec 00:2x: "too funny to keep private, so quote as necessary") THE LANGUAGE GAP, IN THE BOOKS (8 Dec, Copilot):
       the Society book's new chapter "Language Between People: The Missing Layer" (#language-between-people: how
@@ -12473,7 +12487,12 @@ machine only; `python Me/reading/fetch.py`).
       `{{AddSection file#id}}` and the review table by `{{ReadingSet file}}` (new in lib/format/macros.lua), zipped
       with the 13 open papers (CC BY 4.0) and a README; the 10 not open stay out, listed in its references by DOI.
 
-## ISS-162: A thought as a path: unsymbolized thinking as a chain through typed concepts, flown as a waypoint — OPEN
+**Closed 8 Dec 2026 (Copilot):** the papers read (Sherlock's table in Lean, `make -C sherlock reading`), the language gap
+written into the books, the share note, Cyc by ID, the glossary, USM.md. Routed: the knobs' record against the heart to
+ISS-091; the mode-3 argument in the author's words to ISS-163; the levels question this issue opened is ISS-163.
+
+
+## ISS-162: A thought as a path: unsymbolized thinking as a chain through typed concepts, flown as a waypoint — CLOSED
 
 Found 8 Dec 01:4x, from ISS-161 (the case for Cyc as mode 3). The author: "pretty sure I already got this covered ...
 integral path of thoughts ... this should be in USM. paths and chains"; on the stress of moving down a thought from a
@@ -12516,6 +12535,10 @@ single-barrier account as a limiting case), the integral (along the way: the pat
 - [x] IN LEAN: a chain is a list of IDs each joined to the next by a relation the KB holds (after ISS-161's CYC BY ID).
       (8 Dec) sherlock/CycIdsQueries.lean: every thought concept an ID; 159 of 160 links single ID links, one pinned.
 
+**Closed 8 Dec 2026 (Copilot):** every box done (P25, the Philosophy book, the glossary, the booklets, USM.md, the
+thought waypoint, the route map, the chains by ID in Lean). Its loose ends moved to ISS-163: the mode-3 argument in the
+author's words (its FOR THE AUTHOR box) and the thought concepts beyond the Any map's 73 (its take-in's next steps).
+
 ## ISS-163: Each level's languages, and when a level is a subject: a profile per level, the criterion a plug — IN-PROGRESS
 
 The author, 8 Dec 17:2x: "level -> language? ... physics applies everywhere, but at human level the language is NL (plus
@@ -12551,12 +12574,38 @@ panpsychism, cosmopsychism, illusionism), each computed over the same profile; w
       INSTITUTIONS (a record of themselves, steered by); with integration, only the brain, the bird, the person; the
       person a subject under every serious test; THE PLANET AN AGGREGATE UNDER EVERY SERIOUS TEST (living by feedback,
       not a self-model); the research map: eleven disputed levels, the cell to the cosmos.
-- [ ] THE BOOKS: the Philosophy book's boundary criterion (it asks for one, l.2472: "boundary criteria must be explicit"):
+- [x] THE BOOKS: the Philosophy book's boundary criterion (it asks for one, l.2472: "boundary criteria must be explicit"):
       the plug, the table, what each philosophy says of the Earth, a society, the cosmos.
-- [ ] OTHER BIG THEORY CHANGES, in the same pass: the open theory issues read for what this touches (ISS-130's level
+      (8 Dec, Copilot) DONE: chapter 15, div #boundary-criterion (the two languages, the self-model test, the plugs,
+      what they find; three ledger rows); the fishing's sources taken in; the Complex Systems book's #causal-emergence.
+      Both books build.
+- [x] OTHER BIG THEORY CHANGES, in the same pass: the open theory issues read for what this touches (ISS-130's level
       counts, ISS-141, ISS-142, ISS-161, ISS-162).
-- [ ] THE FISHING, the full works: a reading set for the levels question (scale and law, minds at every scale, Gaia,
+      (8 Dec, Copilot) READ: ISS-161 and ISS-162 settled and closed (their loose ends here and in ISS-091). ISS-130's
+      level counts: the profiles use the registry's 31 (the Atlas's model), so they add no fourth numbering. ISS-141's
+      "each paper's equations as Lean" and this issue's Penrose atlas are one piece of work (the physical language per
+      level as equation families): left with ISS-141, named in the next-steps box. ISS-142 (USM for others to extend
+      the theory) is untouched by this. No other open issue changes the theory's claims.
+- [x] THE FISHING, the full works: a reading set for the levels question (scale and law, minds at every scale, Gaia,
       the cosmic web against the brain, biosemiotics, the philosophies the plugs stand for), read against the books like
       ISS-161; new theories the books never cite; our errors (Sherlock's own checks re-run).
+      (8 Dec 19:xx, Copilot) DONE. THE READING: registry/reading-sets/levels-and-minds.yaml, 21 works (each DOI
+      checked on Crossref; two of my DOIs were wrong and corrected), abstracts private in Me/reading/levels-and-minds;
+      `make -C sherlock reading` pins adds 0, partly 6, silent 15, conflicts 0. THE THEORIES MISSED (silent, and the
+      programme should take them in): causal emergence (Hoel 2013, Rosas 2020: which level does the causal work, the
+      zoom's missing test); minds at every scale (M. Levin's TAME, the computational boundary of a self, Fields and
+      Levin: the books' "Levin" was S. M. Levin and Levine); Markov blankets (Friston 2013, Kirchhoff 2018: a self's
+      statistical boundary, nested); Gaia (Lovelock and Margulis 1974, Doolittle 2019); planetary intelligence (Frank,
+      Grinspoon and Walker 2022); the animal dimensions (Birch 2020); biosemiotics (Pattee, Barbieri, Kull et al.); the
+      cosmic web and the brain (Vazza and Feletti 2020). TAKEN IN: the Philosophy book's boundary criterion cites the
+      signs' beginning, blankets, the light cone, Gaia, the technosphere, Vazza; the Complex Systems book gains causal
+      emergence as the zoom's test (div #causal-emergence); 20 bibliography entries. OUR ERRORS: no public text states
+      a conscious universe or planet as fact (checked); 30 references listed and never cited (ISS-130's new box); the
+      pre-verbal paper's Friston (2010) among them.
+- [ ] THE TAKE-IN'S NEXT STEPS (from the fishing; the Markov-blanket plug DONE 8 Dec: `blanket:` in each profile,
+      `markovBlanket` in TTheory/Subjects.lean, its selves the cell, the brain, the bird, the person, pinned): the
+      profile's yes/no widened to Birch's five dimensions; the integration grades measured by causal emergence rather
+      than read; the thought concepts beyond the Any map's 73 (from ISS-162, closed), by ID; the physical language
+      per level as Penrose's equation families (with ISS-141's equations).
 - [ ] FOR THE AUTHOR: the table read; the default plug kept or changed; the mode-3 argument in his words (ISS-162).
 

@@ -50,6 +50,7 @@ profile:  # ISS-163: its two languages, and whether it talks to itself about its
   integration: medium
   workspace: partial
   threshold: no
+  blanket: partial  # an autonomous self (a Markov blanket kept up by acting; Kirchhoff et al. 2018): living parts, the whole debated
   horizon: "generations"
   label: interpretive
   note: "institutions report on and audit themselves; institutional memory is not feeling (its mind row)"

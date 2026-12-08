@@ -48,6 +48,7 @@ profile:  # ISS-163: its two languages, and whether it talks to itself about its
   integration: medium
   workspace: no
   threshold: no
+  blanket: yes  # an autonomous self (a Markov blanket kept up by acting; Kirchhoff et al. 2018): living
   horizon: "the cell's chemical surroundings, seconds to hours"
   label: interpretive
   note: "the first codes (biosemiotics); a cell senses and regulates its own state, a minimal self-model at most (Levin's minimal agency)"

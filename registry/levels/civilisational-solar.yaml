@@ -47,6 +47,7 @@ profile:  # ISS-163: its two languages, and whether it talks to itself about its
   integration: low
   workspace: partial
   threshold: no
+  blanket: partial  # an autonomous self (a Markov blanket kept up by acting; Kirchhoff et al. 2018): living parts, the whole debated
   horizon: "centuries, and the first plans beyond a planet"
   label: interpretive
   note: "a level of two substrates (civilisations, orbital systems); the technosphere's record of itself is the candidate planetary self-model (Frank, Grinspoon and Walker 2022)"

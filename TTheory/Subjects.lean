@@ -60,11 +60,12 @@ structure Profile where
   integration : Grade
   workspace : Tri
   threshold : Tri
+  blanket : Tri
 
 /-- A row read into a profile, or nothing if a value is not one of the words. -/
 def Profile.read (r : Row) : Option Profile := do
   pure ⟨r.id, r.code, r.forces, r.signs, ← Tri.read r.selfTalk, ← Grade.read r.integration,
-    ← Tri.read r.workspace, ← Tri.read r.threshold⟩
+    ← Tri.read r.workspace, ← Tri.read r.threshold, ← Tri.read r.blanket⟩
 
 /-- The levels' profiles, smallest to largest. -/
 def profiles : List Profile := rows.filterMap Profile.read
@@ -108,6 +109,11 @@ def iit : Plug := ⟨"IIT", "integrated information above a cut-off", fun p => m
 /-- Global workspace theory: a broadcast its whole can use. -/
 def workspace : Plug := ⟨"global workspace", "a broadcast the whole system can use", fun p => p.workspace.verdict⟩
 
+/-- A self, not necessarily a conscious one: a Markov blanket kept up by acting, far from equilibrium (Friston 2013;
+Kirchhoff et al. 2018). Living levels yes; collectives of the living, and the planet's biosphere, open. -/
+def markovBlanket : Plug := ⟨"Markov blanket (a self)", "an autonomous self: a blanket kept up by acting",
+  fun p => p.blanket.verdict⟩
+
 /-- Panpsychism: everything has an experiential aspect, however small. -/
 def panpsychism : Plug := ⟨"panpsychism", "every level, a little", fun _ => .subject⟩
 
@@ -119,9 +125,11 @@ def cosmopsychism : Plug := ⟨"cosmopsychism", "only the whole", fun p =>
 def illusionism : Plug := ⟨"illusionism", "none, as described", fun _ => .aggregate⟩
 
 /-- The plugs, the author's first. -/
-def plugs : List Plug := [selfTalk, selfTalkIntegrated, threshold, iit, workspace, panpsychism, cosmopsychism, illusionism]
+def plugs : List Plug :=
+  [selfTalk, selfTalkIntegrated, threshold, iit, workspace, markovBlanket, panpsychism, cosmopsychism, illusionism]
 
-/-- The plugs that test a profile (the others say the same of every level). -/
+/-- The plugs that test a profile for consciousness (the blanket tests for a self; the others say the same of
+every level). -/
 def serious : List Plug := [selfTalk, selfTalkIntegrated, threshold, iit, workspace]
 
 def under (pl : Plug) (v : Verdict) : List String := (profiles.filter (pl.test · == v)).map (·.code)
@@ -156,6 +164,12 @@ theorem planet_aggregate : serious.all (fun pl => (profiles.find? (·.code == "P
 cell and between the planet and the cosmic web is an aggregate under all of them. -/
 theorem disputed_levels :
     disputed = ["CS", "LC", "AS", "BD", "FL", "DY", "HG", "SC", "RI", "CV", "OU"] := by native_decide
+
+/-- The blanket's selves: the cell, the brain, the bird, the person; every collective of the living, and the planet,
+open. A self is not yet a subject: the cell is one, and the consciousness tests leave it open. -/
+theorem blanket_selves :
+    (under markovBlanket .subject, under markovBlanket .open) =
+      (["CS", "WB", "BD", "HV"], ["AS", "FL", "DY", "HG", "CR", "SC", "RI", "CV", "PL"]) := by native_decide
 
 -- the whole table: each plug, the levels it calls subjects, and those it leaves open
 #eval plugs.map fun pl => (pl.name, under pl .subject, under pl .open)

@@ -51,6 +51,7 @@ profile:  # ISS-163: its two languages, and whether it talks to itself about its
   integration: low
   workspace: no
   threshold: no
+  blanket: no  # an autonomous self (a Markov blanket kept up by acting; Kirchhoff et al. 2018): not living
   horizon: "none"
   label: interpretive
   note: "quantum gravity's regime; no structure to carry a sign"

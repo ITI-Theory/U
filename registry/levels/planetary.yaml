@@ -46,6 +46,7 @@ profile:  # ISS-163: its two languages, and whether it talks to itself about its
   integration: low
   workspace: no
   threshold: no
+  blanket: partial  # an autonomous self (a Markov blanket kept up by acting; Kirchhoff et al. 2018): living parts, the whole debated
   horizon: "none"
   label: interpretive
   note: "living by feedback (Gaia: self-regulation) but no self-model: the biologist's 'living' without 'conscious'; the self-model it may grow is the technosphere's (the civilisational level)"
