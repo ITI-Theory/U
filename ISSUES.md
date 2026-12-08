@@ -12416,9 +12416,18 @@ machine only; `python Me/reading/fetch.py`).
       atomic names verbatim; the rest from the English label: Men_s_clothing, Teen_apparel). So the readable KB is not
       a renaming by CycL name, and proving the two KBs the same structure (a bijection keeping every edge) is a real
       check. Licence CC BY 3.0 (the OWL header), kept on the generated files.
-- [ ] CYC BY ID, IN LEAN: two KBs from the two OWL files (bld/, never committed; raw in U.Ops); the theorem that they
+- [x] CYC BY ID, IN LEAN: two KBs from the two OWL files (bld/, never committed; raw in U.Ops); the theorem that they
       are one structure under the name map; Sherlock's NextKB names mapped to IDs; later a third labelling (Wikidata's
       words in other languages through the Wikipedia sameAs links) to show the same IDs under another language.
+      (8 Dec 03:xx, Copilot) BUILT: `make -C sherlock cycids`. cycids.py copies both files (bld/, never committed);
+      `lake exe cycids` (Tools/CycIds.lean, run time: too large for terms) DECIDES ONE STRUCTURE: 116,822 names, each
+      exactly one ID, no ID named twice or left unnamed; under the renaming the 193,308 subClassOf links the same set (0
+      added, 0 lost; 8,319 to owl:Thing and xsd:* are the same URI in both). 48,260 concepts carry English word strings,
+      68,562 none (each still has a label made from its name). The first run said NOT ONE STRUCTURE: those 8,319, my
+      check's slip, not OpenCyc's. CycIdsQueries.lean (native_decide): the thought concepts (ISS-162) all have IDs,
+      distinct; 159 of the 160 kind-of links they take are single ID links; the one not, Desert under
+      GeographicalRegion, is NextKB's (2019) and not the 2012 release's: pinned by name. Still to do: Sherlock's own
+      NextKB names to IDs (the CycKB modules); a third labelling in another language (Wikidata).
 - [ ] (7 Dec 13:1x) MODES 4 AND 5 ARE PARTLY INPUTS ALREADY (corrects ISS-160's "without sensors"): sensory awareness
       (4) by the microphone (cymatics' LISTEN) and sound out; feelings (5) by the Bluetooth chest strap (heart.js) and
       the seven modes and 32 emotions out. The strap is the outside measure H-AL said Varela's method needs: with the
@@ -12483,5 +12492,6 @@ single-barrier account as a limiting case), the integral (along the way: the pat
       mark where it sits at the end; under it a nav log (waypoint, kind, leg, conditions), printable on one sheet.
       (8 Dec 03:xx) BUILT: the EFB's MAP: the profile, the thought an airway (tap: its concepts), CONDITIONS (the era,
       the weather inside), the nav log with each thought's stress and S, ⎙ PRINT (print CSS: the chart and log only).
-- [ ] IN LEAN: a chain is a list of IDs each joined to the next by a relation the KB holds (after ISS-161's CYC BY ID).
+- [x] IN LEAN: a chain is a list of IDs each joined to the next by a relation the KB holds (after ISS-161's CYC BY ID).
+      (8 Dec) sherlock/CycIdsQueries.lean: every thought concept an ID; 159 of 160 links single ID links, one pinned.
 

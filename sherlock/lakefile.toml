@@ -241,6 +241,19 @@ srcDir = "../bld/sherlock/lean"
 [[lean_lib]]
 name = "Reading"
 
+# OpenCyc by ID (ISS-161 CYC BY ID): the two OWL files one structure (`lake exe cycids`, run-time: 116,822 classes), and
+# the thought concepts' IDs as theorems (generated: `python cycids.py`)
+[[lean_lib]]
+name = "CycIdsData"
+srcDir = "../bld/sherlock/lean"
+
+[[lean_lib]]
+name = "CycIdsQueries"
+
+[[lean_exe]]
+name = "cycids"
+root = "Tools.CycIds"
+
 # The zoomable structure (ISS-159): the app's generators, their presets at their floors, the brain's exponents
 # (Ansell and Kovacs 2024) and Rall's law, checked; `lake exe generators ../bld/sherlock` writes generators.json
 [[lean_lib]]

@@ -41,3 +41,4 @@ procedures:
   - { id: usm, what: "the USM's model: levels, places, rooms, journeys and THE RULES in Lean; usm.json for the app", run: ["make -C sherlock usm"], doc: docs/agent/HOWTO.md#usm }
   - { id: thinkers, what: "the books against the visuals, both ways: the gaps pinned in Lean", run: ["make -C sherlock thinkers"], doc: docs/SHERLOCK.md }
   - { id: reading, what: "a set of papers read against the books: each once, anchors standing, counts (Lean)", run: ["make -C sherlock reading"], doc: docs/agent/HOWTO.md#reading }
+  - { id: cycids, what: "OpenCyc by ID: the two OWL files one structure (Lean); the thought concepts' IDs", run: ["make -C sherlock cycids"], doc: docs/agent/HOWTO.md#reading }

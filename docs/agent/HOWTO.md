@@ -140,6 +140,12 @@ yourself: H-AL's readings count resemblances as mechanisms and invent conflicts.
 prints the table, `{{AddSection FILE#id}}` quotes a book's chapter or a fenced div (lib/format/macros.lua); a one-off
 note built that way: Me/reading/rstb-378-1870/share (`make`, Git Bash). ISS-161.
 
+**OpenCyc by ID.** `make -C sherlock cycids`: sherlock/cycids.py copies the 2012-05-10 release's two OWL files (the
+permanent IDs and the readable names, private in U.Ops/opencyc/raw) into bld/sherlock/cycids/*.tsv; `lake exe cycids`
+(Tools/CycIds.lean) decides at run time that the names are a renaming of the IDs and the subClassOf links one set
+(bld/sherlock/cycids.md; exit 1 if not); CycIdsQueries.lean pins the thought concepts' IDs and links (ISS-162). Too
+large for Lean terms (116,822 classes), so read at run time; a link to owl:Thing or xsd:* is the same URI in both.
+
 ## sweep: press every button of every view
 
 `npm run check:buttons`, on a frozen build so a file save does not reload the page: `npx vite build --outDir
