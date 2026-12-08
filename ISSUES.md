@@ -7997,6 +7997,13 @@ and their verdicts change: that is the witness.
       (29 Nov 23:5x, Copilot) Arithmetic only, the framing stays yours: the cheatsheet's panel gave 7/11 as 93.2%
       and 3/11 as 97.1% of Planck's values; they are 92.9% (P21: 0.929) and 96.9% (P22: 3.1% high). Corrected; no
       affidavit held them.
+      DECIDED (9 Dec 00:53, the author, in chat): A, one story, the method's (P3's rows, the Background book): 7/11 the
+      zeroth order (his own framing, 15 Oct, checked: "is 7/11 a leading-order term, like Boyle's law before van der
+      Waals, with a correction still to find?"), 6.6σ low as it stands; "95.5%" removed (21/22 is a shortfall); 15/22
+      the method's pre-registered candidate for the correction, labelled as the AI's proposal (H-AL, checked: 15/22,
+      1/22 and 95.5% are not in his words), with its 13% look-elsewhere caveat. In P21, P22, the cheatsheet, the
+      philosophy and physics books. ALL IN THIS RELEASE (the author: "we have to release EVERYTHING ... a big bang
+      release"): no "next version" waits.
 - [x] Gravity's k is the cosmic mode (σ ≥ 18): wherever k(σ) is given per scale (cheatsheet 158-160). Row GRAV-2.
       (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) The cheatsheet's 20-scale map says
       it: gravity's k is the cosmic one (σ ≥ 18, k ≈ H₀/c); a local k would be a graviton mass the waves exclude
@@ -8105,7 +8112,7 @@ and their verdicts change: that is the witness.
       AI-written figure parameters, as the Calm-Shame slip was, ISSUES 4804).
       DECIDED (9 Dec 00:50, the author, in chat): A, the text is right: fear drives shame more strongly than shame
       drives fear. The figures follow it: A.3's couplings swapped (Shame-from-Fear the larger), A.5's and "The
-      Interpolation"'s blends recomputed from them, at the book's next version; P6.direction then holds.
+      Interpolation"'s blends recomputed from them, in this release (the big bang); P6.direction then holds.
 - [x] (28 Nov, found by the Lean model, TTheory/P8.lean: four refuted claims) The Tensor's River Film against its own
       score table (0-9). Threshold 1's condition "Safety < 2, Fear > 7" holds at no column (Fear's largest value is 7).
       Threshold 2's condition is "Language < 1" in the table's note and "Language = 0" in the phase text, and Language's
@@ -8297,7 +8304,7 @@ and their verdicts change: that is the witness.
       atlas-31 (one of the last books). Copilot's analysis (git history): P11's catalogue is universal-21 from 12 Jul;
       the registry took it 1 Oct; P16 was aligned to it 29 Nov. OUT OF DATE, not separate models: P20 and the Lean's
       ScaleStep (16 Jul: 6 Axon, 10 City, 13 Solar system) and the booklet's "20-Scale Map" (an Atlas-like human run
-      squeezed into 20, with the ion-channel slip). To do: both brought to the universal one (P20 at its next version,
+      squeezed into 20, with the ion-channel slip). To do: both brought to the universal one (P20 in this release,
       ScaleStep with its proofs kept; the booklet's map generated from registry/models/universal-21.yaml); every
       document names its model, its counts checked in Lean against it.
 - [ ] (28 Nov, found by the Lean model, TTheory/P20.lean: refuted) The Universal Somatic Field (P20) and its Lean:
