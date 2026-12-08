@@ -8496,6 +8496,12 @@ and their verdicts change: that is the witness.
       2001); quantum-soma-penrose and its three translations (Kadowaki 1998, Rotondo 2018); the synthesis (Kadowaki 1998);
       the Soma-Field paper (Vitiello 2001); the physical substrate (Garfinkel 2016). Each to cite where it belongs, or
       drop; a published paper gets a new version, never an edit in place.
+      (9 Dec 00:4x, Copilot) THE COUNT WAS WRONG. That check took any surname in an entry, so co-authors counted
+      (Plotsky, Tuckey and Edwards are co-authors of Anand 1999, Meins 2002 and Felitti 1998; the first two ARE cited).
+      A second pass (first author and year) gives 59 candidates in ten papers, but it too is wrong: some papers cite
+      by pandoc key ([@ho1998], [@johnson2026b]) and some by name alone ("Popp argues"), which neither pass reads.
+      Next: the check as Sherlock's (Lean decides; a translator reads each paper's entries and its citations in all
+      three forms), its list pinned, then each paper fixed at its next version.
 
 ## ISS-131: Writing up USC: what it did, how it works, how to use it — IN-PROGRESS
 {{Tags area.sherlock, area.papers, area.books}}
