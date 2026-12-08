@@ -1,5 +1,5 @@
 // journey-check.mjs: THE MAIN MENU, JOURNEY and the FIELD ATLAS (ISS-160, 7 Dec; HANGAR split in two after a menu), in a
-// real browser. The menu: its tiles (WELCOME first), the live vessel (its rooms, then its forms), the vessel's 13 rooms (the model's), Esc to START AGAIN (the splash).
+// real browser. The menu: its tiles (WELCOME first), the live vessel (its rooms, then its forms), the vessel's 14 rooms (the model's), Esc to START AGAIN (the splash).
 // The atlas: 31 levels, a place's + FLIGHT PLAN into MY ROUTE (never a flight: rule 12). JOURNEY: the model read; FROM → TO
 // checked by the model's rule (doors on one level, a path; no door, no FLY; another level, the televator); a place as the
 // cockpit's waypoint; the vessel's ENTER at rest (rule 12); CONDITIONS (the era in the cockpit's address, the weather kept and colouring the filter); FLY an
@@ -29,11 +29,11 @@ try {
   await page.goto(`${base}/menu.html`);
   await page.waitForFunction(() => window.mainMenu, null, { timeout: 60000 });
   const mm = await page.evaluate(() => window.mainMenu);
-  ok(mm.tiles.join() === 'WELCOME,JOURNEY,FIELD ATLAS,ROOMS' && mm.rooms === 13, `the main menu: ${mm.tiles.join(', ')}; ${mm.rooms} rooms`);
+  ok(mm.tiles.join() === 'WELCOME,JOURNEY,FIELD ATLAS,ROOMS' && mm.rooms === 14, `the main menu: ${mm.tiles.join(', ')}; ${mm.rooms} rooms`);
   // THE LIVE VESSEL: the rooms inside, turning; then the forms, smallest to largest; its field buzzing
   await page.waitForFunction(() => window.mainMenu.vessel?.running, null, { timeout: 60000 });
   const lv = await page.evaluate(() => ({ phase: mainMenu.vessel.phase, rooms: mainMenu.vessel.rooms, forms: mainMenu.vessel.forms, named: document.querySelectorAll('.mm-vroom').length }));
-  ok(lv.phase === 'rooms' && lv.rooms === 13 && lv.named === 13 && lv.forms >= 20, `the live vessel: its ${lv.rooms} rooms named inside, then ${lv.forms} forms`);
+  ok(lv.phase === 'rooms' && lv.rooms === 14 && lv.named === 14 && lv.forms >= 20, `the live vessel: its ${lv.rooms} rooms named inside, then ${lv.forms} forms`);
   await page.waitForTimeout(2500);
   await page.screenshot({ path: path.join(out, 'menu.png') });
   await page.waitForFunction(() => window.mainMenu.vessel.phase === 'forms' && window.mainMenu.vessel.form !== 'ship', null, { timeout: 30000 });
@@ -42,7 +42,7 @@ try {
   await page.screenshot({ path: path.join(out, 'menu-forms.png') });
   ok(f1 && f1 !== 'ship', `then it becomes the levels' bodies (now ${f1})`);
   await page.click('#mm-rooms-tile');
-  ok(await page.evaluate(() => !document.getElementById('mm-rooms').hidden && document.querySelectorAll('.mm-room').length === 13), 'ROOMS: the 13, each with its line and doors');
+  ok(await page.evaluate(() => !document.getElementById('mm-rooms').hidden && document.querySelectorAll('.mm-room').length === 14), 'ROOMS: the 14, each with its line and doors');
   await page.keyboard.press('Escape');
   ok(await page.evaluate(() => document.getElementById('mm-rooms').hidden), 'Esc closes the rooms first');
   await page.keyboard.press('Escape');

@@ -2,7 +2,7 @@
 // interior with the rooms? nightclub etc? makes a visual point that it has rooms ... that view rotates for say 5-10s.
 // then the machine morphs smallest -> largest -> default ... make it more emf ... really BUZZZZZ. so this shows it's a
 // soma field, and diff zoom shapes"). One loop, about half a minute:
-//   THE ROOMS   the sub in cutaway, turning: the hull's wire faint, the 13 rooms inside on two decks (the model's list,
+//   THE ROOMS   the sub in cutaway, turning: the hull's wire faint, the 14 rooms inside on two decks (the model's list,
 //               pages.js ROOMS), each named; a name is a door (its room's first door)
 //   THE FORMS   it becomes each level's own body in turn, the smallest (a wave packet) to the largest (a node of the
 //               cosmic web), point by point (vessel-forms.js: every form the same 64 lines of 48 points), then the sub

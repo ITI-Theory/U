@@ -52,7 +52,7 @@ const section = async (page, room, name) => { await page.locator(`.room--${room}
 try {
   const page = await pageWith(`http://127.0.0.1:${PORT}`);
   // 1. the Music Room
-  await page.locator('.explorer__guide', { hasText: 'MUSIC ROOM' }).click();
+  await page.locator('.explorer__guide', { hasText: 'MUSIC STUDIO' }).click();
   await page.waitForSelector('.room--music:not([hidden]) .room__output', { timeout: 20000 });
   const outs = await text(page, '.room--music .gallery__room');
   ok(['THE PRINTED SCORE', 'THE STEMS', 'THE MASTER', 'THE LIVE SET'].every(o => outs.includes(o)), 'the Music Room shows its four outputs');
@@ -139,7 +139,7 @@ try {
   ok(foreign.status === 403, 'a foreign origin is refused (403)');
   // 4. without the bridge
   const lone = await pageWith('http://127.0.0.1:9');
-  await lone.locator('.explorer__guide', { hasText: 'MUSIC ROOM' }).click();
+  await lone.locator('.explorer__guide', { hasText: 'MUSIC STUDIO' }).click();
   await lone.waitForSelector('.room--music:not([hidden]) .room__output', { timeout: 20000 });
   const alone = await text(lone, '.room--music .gallery__room');
   ok(alone.includes('bridge is not running') && alone.includes('THE PRINTED SCORE'), 'without the bridge: the private side is the author\'s, the public side still shows');

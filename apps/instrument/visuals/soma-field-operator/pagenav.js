@@ -1,6 +1,6 @@
 // pagenav.js: one strip on every standalone page (the author's UAT, 1 Dec, ISS-149: "no back button or other nav ...
 // whereami? ... otherwise it's not part of anything"). ◂ THE SOMA MACHINE, where this page is (its group › the page),
-// PAGES ▾, every page by its group and the places' chambers, and ROOMS ▾, the vessel's 13 rooms (the model's, ISS-160). Top centre by default; a page whose top centre is taken (the voyage's compass)
+// PAGES ▾, every page by its group and the places' chambers, and ROOMS ▾, the vessel's 14 rooms (the model's, ISS-160). Top centre by default; a page whose top centre is taken (the voyage's compass)
 // says <meta name="pagenav" content="bottom">. Hidden in a frame, with ?ui=clean, and while the page is in its own
 // clean or projecting mode (body.clean, body.show-mode).
 import './idle.js';

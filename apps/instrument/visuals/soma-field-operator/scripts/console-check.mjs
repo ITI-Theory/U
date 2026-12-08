@@ -67,7 +67,7 @@ async function pick(page, sel, value) { await page.locator(`.console ${sel}`).se
 try {
   const page = await pageWith(`http://127.0.0.1:${PORT}`);
   // 1. the channel view
-  await page.locator('.explorer__guide', { hasText: 'MUSIC ROOM' }).click();
+  await page.locator('.explorer__guide', { hasText: 'MUSIC STUDIO' }).click();
   await page.waitForSelector('.room--music:not([hidden]) .room__output', { timeout: 20000 });
   await page.locator('.room--music button', { hasText: 'OPEN THE CONSOLE' }).click();
   await page.waitForSelector('.console:not([hidden]) .console__section', { timeout: 20000 });

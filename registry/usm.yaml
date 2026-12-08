@@ -158,7 +158,7 @@ vessel:
         - {"at": "index.html?screen=usc", "name": "USC: THE CLAIMS"}
     - id: lab
       name: "THE LAB"
-      say: "experiment with the machine's worlds: the generators and the simulator"
+      say: "the technical bench: experiment with the machine's worlds, the generators and the simulator"
       for: "the experimenter"
       views:
         - {"at": "filaments.html", "name": "THE GENERATORS"}
@@ -191,8 +191,8 @@ vessel:
         - {"at": "index.html#voyage=brain&cave=1", "name": "THE CATHEDRAL'S STARGATE"}
         - {"at": "wormhole.html", "name": "THE WORMHOLE"}
     - id: music
-      name: "THE MUSIC ROOM"
-      say: "The score, its versions and the deck; Live is the instrument behind it, and every sound you hear here is Live's own bounce."
+      name: "THE MUSIC STUDIO"
+      say: "The score, its versions and the deck; a leg's audio made here and shown on the leg (ISS-164); Live is the instrument behind it, and every sound you hear here is Live's own bounce."
       for: "the composer and the musician"
       opens: "soma-music-room"
       outputs:
@@ -201,7 +201,13 @@ vessel:
         - {"name": "the master", "how": "bounced by Live, each version through the chosen desk (SSL, iZotope, UAD or Live: the standard's desks), into Me/music/bounces", "private": true}
         - {"name": "the Live set", "how": "saved by the author (OneDrive\\prj\\Music\\Soma)", "private": true}
       views:
-        - {"at": "event:soma-music-room", "name": "THE MUSIC ROOM"}
+        - {"at": "event:soma-music-room", "name": "THE MUSIC STUDIO"}
+    - id: film-studio
+      name: "THE FILM STUDIO"
+      say: "A leg's visuals made here and shown on the leg: its scene, its look, its filter, beside its audio from the Music Studio; the Cinema plays what the two studios make (the author, 8 Dec)."
+      for: "the director"
+      views:
+        - {"at": "efb.html", "name": "THE LEGS (the EFB's flight plan)"}
     - id: cinema
       name: "THE CINEMA"
       say: "the films: journeys recorded, compiled with a viewer's baseline, played on Live's clock"

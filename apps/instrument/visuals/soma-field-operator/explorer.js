@@ -3620,7 +3620,7 @@ export function createExplorer(hooks = {}) {
     galleryButton.addEventListener('click', event => { event.stopPropagation(); dispatchEvent(new CustomEvent('soma-gallery')); });
     motherButton.before(galleryButton);
     // the Music Room and the Cinema (ISS-122): the rooms beside the Gallery
-    for (const [label, ev, title] of [['MUSIC ROOM', 'soma-music-room', 'The Music Room: the score, its versions, the deck; Live is the instrument behind it'], ['CINEMA', 'soma-cinema', 'The Cinema: the compiled films, their versions, the recordings'], ['STUDY', 'soma-writers-room', 'The Study: four authors by four reader levels; the top scorer first; you pick']]) {
+    for (const [label, ev, title] of [['MUSIC STUDIO', 'soma-music-room', 'The Music Studio: the score, its versions, the deck; Live is the instrument behind it'], ['CINEMA', 'soma-cinema', 'The Cinema: the compiled films, their versions, the recordings'], ['STUDY', 'soma-writers-room', 'The Study: four authors by four reader levels; the top scorer first; you pick']]) {
       const roomButton = document.createElement('button');
       roomButton.type = 'button';
       roomButton.className = 'explorer__guide';
@@ -3660,7 +3660,7 @@ export function createExplorer(hooks = {}) {
     spot.replaceWith(
       grp('GO', 'Where to go: every place (P), every room (R)', [bar.querySelector('.explorer__places-toggle'), bar.querySelector('.explorer__rooms-toggle')]),
       grp('SEE', 'How to see it: the dimensions, 2D or 3D', [bar.querySelector('.explorer__layers:not(.explorer__views)'), views]),
-      grp('ROOMS', 'The level view\'s rooms: the gallery, the music room, the cinema, the writers', [...bar.querySelectorAll('.explorer__guide')].filter(b => b !== guideBtn)),
+      grp('ROOMS', 'The level view\'s rooms: the gallery, the music studio, the cinema, the writers', [...bar.querySelectorAll('.explorer__guide')].filter(b => b !== guideBtn)),
       grp('ASK', 'Who to ask: the guide (the tours) and MOTHER', [guideBtn, bar.querySelector('.explorer__mother')]),
       grp('PANELS', 'The drawers: the settings and the telemetry', [toggle, bar.querySelector('.explorer__tele-toggle')]));
     const look = document.createElement('div');

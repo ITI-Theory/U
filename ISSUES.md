@@ -5958,7 +5958,7 @@ impact. Findings (15 Oct):
       numbers (Phi_0 ~ 0.4 M_Pl, now 1.43; 2.9% / 6.8%, now 3.1% / 7.1%). And the data point
       to dark energy weakening over time (DESI), not to more dark matter. Recorded, no work.
 
-## ISS-107: The music film (Part A) and the tensor film from music (Part B) — OPEN
+## ISS-107: The music film (Part A) and the tensor film from music (Part B) — ON-HOLD (after ISS-164, the audio architecture)
 
 {{Tags area.app, area.art}}
 {{Fields date.created=2026-10-15, date.start=, date.end=, epic=}}
@@ -6208,7 +6208,7 @@ Facts and Copilot's view:
       (29 Nov 22:xx, Copilot) Routed parked to ISS-082 (the voices; the author, 13 Oct: "all issues re my voice etc,
       they can be moved to someday"): it is that issue's voice training.
 
-## ISS-112: A universe from a score: SpaceEngine, Ableton, one clock — OPEN
+## ISS-112: A universe from a score: SpaceEngine, Ableton, one clock — ON-HOLD (after ISS-164, the audio architecture)
 
 {{Tags area.app, area.art}}
 {{Fields date.created=2026-10-16, date.start=, date.end=, epic=}}
@@ -6735,7 +6735,7 @@ feelings can drive named parameters rather than guessed CCs, and presets can be 
       music-score.js); not built: the day's knobs and heart rate to a score, the 0-10 wall-of-sound knob, the
       emotion knobs driving timbre and morphing with their equations.
 
-## ISS-119: The film written up: a paper (P26) and its chapter in Music and the Arts — OPEN
+## ISS-119: The film written up: a paper (P26) and its chapter in Music and the Arts — ON-HOLD (after ISS-164, the audio architecture)
 
 {{Tags area.papers, area.books, area.art}}
 {{Fields date.created=2026-10-19, date.start=2026-10-19, date.end=, epic=}}
@@ -7074,7 +7074,7 @@ four, never the one who decides.
       in apps/instrument/mother/.venv, then `python sherlock/writers.py ask televator-forward --author hal`
       (and mother); your own versions: author.<level>.md in Me/writers/televator-forward (or by voice). Then pick.
 
-## ISS-124: The hook: a theme from the author's own voice, developed by the emotional score — OPEN
+## ISS-124: The hook: a theme from the author's own voice, developed by the emotional score — ON-HOLD (after ISS-164, the audio architecture)
 
 {{Tags area.instrument, area.art}}
 {{Fields date.created=2026-10-20, date.start=2026-10-20, date.end=, epic=}}
@@ -7136,7 +7136,7 @@ the theme instead of inventing notes); 3 the orchestration and the printed score
       text-to-song and text-to-song-rule, 20261118_215825 symphony-before-release: the author's sessions (from 1
       Dec, Ableton set up). Melodyne is in the first session's steps (Me/music/README.md).
 
-## ISS-125: Scenes, recorded once: the 30-minute film "Be the size" and the tours from the same scenes — OPEN
+## ISS-125: Scenes, recorded once: the 30-minute film "Be the size" and the tours from the same scenes — ON-HOLD (after ISS-164, the audio architecture)
 
 {{Tags area.instrument, area.art, area.books}}
 {{Fields date.created=2026-10-20, date.start=2026-10-20, date.end=, epic=}}
@@ -12344,6 +12344,11 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       FIELD, a dipole's field lines round it, a fast flicker running along them and the hull's wire shivering with it
       (the BUZZ; interpretive). About 30 frames a second, one pixel a pixel, stopped while hidden. The hull moved to
       vessel-hull.js (pure; ship.js re-exports it). check:journey gains the live vessel (rooms, then forms); ship passes.
+- [x] (8 Dec 21:1x, the author: "how about Music Studio, Film Studio and keep labs for tech work?") THE STUDIOS: THE MUSIC
+      ROOM becomes THE MUSIC STUDIO (its id and event kept: links stay), where a leg's audio is made (ISS-164), shown on
+      the leg; THE FILM STUDIO, new, the director's: a leg's visuals made there and shown on the leg, its first door the
+      EFB's legs; THE LAB the technical bench; THE CINEMA plays what the studios make. 14 rooms (registry/usm.yaml).
+
 
 ## ISS-161: Concepts in interaction (Phil. Trans. B 378(1870)) as Sherlock's test of new information: what [T]-Theory does for the social — CLOSED
 
@@ -12613,4 +12618,37 @@ panpsychism, cosmopsychism, illusionism), each computed over the same profile; w
       than read; the thought concepts beyond the Any map's 73 (from ISS-162, closed), by ID; the physical language
       per level as Penrose's equation families (with ISS-141's equations).
 - [ ] FOR THE AUTHOR: the table read; the default plug kept or changed; the mode-3 argument in his words (ISS-162).
+
+## ISS-164: The audio framework: a leg's audio in tabs, made in the Music Studio, shown on the leg — OPEN
+
+The author, 8 Dec 20:3x to 21:1x, on stabilising: the music bundle first, the architecture before the productions ("it's
+the same as for visuals: what scenes CAN I use? but for audio"). The framework is a tool for producers; the productions
+(ISS-107, 112, 119, 124, 125: his own films and tours, his voice over them) are ON-HOLD until it exists. Its parts:
+ISS-117 (one state, compiled once, played live), ISS-118 (NKS, the sound from the score), ISS-120 (the standard track,
+Live, the console), ISS-123 (text as a 4x4: four authors per passage).
+
+THE DESIGN (his words, 20:50): "imagine a tabbed panel, with all the text for a particular movement/scene, journey
+between two waypoints ... in tab 1 is that text, that an AI could speak, or I could choose to speak it. So level one is
+normal text + my voice. We analyse my talking, find a rhythm, 'uncompress' my talking if too monotone ... if bad, it
+asks me to redo, but more theatrical, more pitch diffs, make words longer. If good, step 2 TRIES to redo the text in a
+more song-like / Gregorian chant / poetry-ish ... to really help me sing it. Steps 3 and 4 are optional refinements ...
+before all this, we need some hints on direction, eg Dick Dale ... once we can actually produce music at a tab, I go into
+that, another 4 tabs, with various versions, that I pick." 20:55: the direction "per leg, and ideally an overall
+direction, but that could be by movement or whatever ... point is, I don't just sing crap and hand it over to an AI."
+21:08: "made in music room, shown on leg" (the Music Studio, ISS-160). Follow the layout of his Traktor Kontrol F1 (4x4)
+as an extra. The record (H-AL, 8 Dec, checked: Me/notebooklm/hal-answers/hal-audio-framework-2026-12-08.md): 11 Nov,
+"rather than use text to speech ... I'll speak it myself ... find the hidden melody ... rewrite the words in more like a
+song like fashion or even a poetry ... cut it up to MIDI ... reMIDI"; the styles (spoken rock, "less singing" than
+Eddie Cochran; a child's book read in an exaggerated way; Gregorian chant); the music per level (the foam: Dick Dale,
+Link Wray, the Jesus and Mary Chain); and the line: the Soma Machine "shouldn't really be generating anything much",
+the copyright 100% his.
+
+- [ ] THE MODEL (as ISS-160 for the visuals): a leg's audio as typed parts: its direction (inherited: the overall, the
+      movement, the leg; overridable), its tabs (1 the text and a voice, gated; 2 song, chant or poetry; 3 and 4
+      refinements), a tab's four versions once it makes music, the one picked; the voices (the author, H-AL, MOTHER);
+      in Lean, every leg of a tour with its tabs or a named gap.
+- [ ] THE GATE: the voice analysed (rhythm, pitch range, pace) against thresholds; too flat, a request for another take
+      (more theatrical, more pitch, longer words); the analysis a measurement, the decision the author's.
+- [ ] THE MUSIC STUDIO's panel: the legs of a tour listed, a leg's tabs opened, made there; THE LEG shows them (the EFB).
+- [ ] FOR THE AUTHOR: the thresholds of the gate heard on his own takes; the first tour to try it on.
 

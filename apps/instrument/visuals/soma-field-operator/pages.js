@@ -67,7 +67,7 @@ export const GROUPS = MAP.map(s => [s.name, s.pages.flatMap(([href, label, rooms
 export const SECTION_OF_STOP = Object.fromEntries(MAP.flatMap(s => s.stops.map(x => [x.stop, s.id])));
 export const STOP_TITLE = Object.fromEntries(MAP.flatMap(s => s.stops.map(x => [x.stop, x.title])));
 
-// THE ROOMS (ISS-160, the author, 7 Dec: one list, the model's): the vessel's 13 rooms, each with its doors, from
+// THE ROOMS (ISS-160, the author, 7 Dec: one list, the model's): the vessel's 14 rooms, each with its doors, from
 // registry/usm.yaml (generated/vessel-rooms.js). A room opened by an event opens in the main app (index.html?room=ID).
 const doorHref = (room, at) => (at.startsWith('event:') ? `index.html?room=${room.id}` : at);
 export const ROOMS = VESSEL_ROOMS.map(r => ({ id: r.id, name: r.name, note: r.say, opens: r.opens,
