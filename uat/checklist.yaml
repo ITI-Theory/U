@@ -133,9 +133,9 @@ steps:
     do: "Open [T] (the dock). At the brain: FORWARD, cycle the tube to THE MIND CHAMBER, GO: are you in the mind, the device still there? In the Great Hall: FORWARD to THE LIMBIC GATE. At the molecular floor: WORM: the limbic system with Sherlock's scores (0.14, 0.17) and P11's own words; GO. UP and DOWN, then TIME to an era. Does it look and read right; is the philosophy (WHAT IT MEANS) what you mean? `npm run check:televator` runs the same walk headless."
   - id: app-rooms
     kind: app
-    title: "The Music Room and the Cinema: the rooms beside the Engine Room and the Gallery (ISS-122)"
+    title: "The Music Studio and the Cinema: the rooms beside the Engine Room and the Gallery (ISS-122)"
     url: "#voyage=brain&hall=1"
-    do: "With MOTHER's bridge running: MUSIC ROOM in the top bar: the four outputs (the printed suite's pages and costs), THE SCORE (13 movements in 4 parts), THE VERSIONS, THE STANDARD; OPEN THE DECK. CINEMA: THE FILMS, PLAY one (Esc ends it). WRITERS: the passage's four levels, the top scorer first, the missing versions saying how they get written; PICK one, WRITE THE PICKS into the draft (docs/drafts/ISS-121-televator-philosophy.md). Do the rooms say what you mean, and are the four outputs the right four? `npm run check:rooms` runs the same walk headless."
+    do: "With MOTHER's bridge running: MUSIC STUDIO in the top bar: the four outputs (the printed suite's pages and costs), THE SCORE (13 movements in 4 parts), THE VERSIONS, THE STANDARD; OPEN THE DECK. CINEMA: THE FILMS, PLAY one (Esc ends it). WRITERS: the passage's four levels, the top scorer first, the missing versions saying how they get written; PICK one, WRITE THE PICKS into the draft (docs/drafts/ISS-121-televator-philosophy.md). Do the rooms say what you mean, and are the four outputs the right four? `npm run check:rooms` runs the same walk headless."
   - id: app-elevators
     kind: app
     title: "The three elevators: SCALE, DIMENSION (D1-11), FREQUENCY (the EEG bands); the overview desk's THE THREE ELEVATORS (ISS-101)"
@@ -185,6 +185,41 @@ steps:
     kind: manual
     title: "SHOW mode, the music film: the mix drives the machine (ROOTED; ISS-107)"
     do: "make show-cues MIX=<the Ozora WAV>; in the app, rooted: MOTHER /show; pick the WAV and bld/show/cues.json; PLAY; do the scenes change on phrases and drops, does Φ pulse with the kick, is the picture clean? Then REC + PLAY for a minute (share this tab with audio) and check the webm"
+  # 3b. the cockpit, the expeditions and the worlds (moved from ISS-157 to ISS-160, 8 Dec)
+  - id: app-windows
+    kind: app
+    title: "Windows from a place (ISS-157): ROOMS and PLACES, the library and the chart, a lift, a panel"
+    url: "#voyage=brain&hall=1"
+    do: "From a place: ROOMS ▾ and PLACES ▾; the library and the chart as windows; ⇗ on a lift (the LIFT window); ▢ on a panel; ◂ from a page opened on its own. Do they open where you expect and come back?"
+  - id: app-cockpit
+    kind: app
+    title: "The cockpit as the first screen (ISS-158): the gauges, the screens, the tablet, the EFB, the taskbar"
+    url: "ship.html?view=cockpit"
+    do: "START: THE COCKPIT. The gauges, the screens, the tablet and the EFB, the taskbar: does each say what it is and do what it says?"
+  - id: app-cockpit-views
+    kind: app
+    title: "The cockpit's views (ISS-158): ROUND, FOLLOW and FRONT, the jump both ways, the micro zoom, standing, 3D"
+    url: "ship.html?view=cockpit"
+    do: "VIEW: ROUND, FOLLOW, FRONT; a floor change both ways (ZOOM and SHIELD); the micro zoom (wheel or Shift ↑ ↓); STAND and SEAT; 3D on the projector (HALF is the usual side-by-side input; DEPTH in the engine room if it strains)."
+  - id: app-night-pictures
+    kind: manual
+    title: "The night's pictures (ISS-158): bld/app-audit/night-4dec/index.html"
+    do: "Open bld/app-audit/night-4dec/index.html: the eight worlds in NEON and WARM, the airlock, the gold tunnel, the approach, the trip's chambers. Which look right, which not?"
+  - id: app-expeditions
+    kind: app
+    title: "The two expeditions at their own speed (ISS-158): THE GRAND TOUR (about 4 min), THE MAGICAL TRIP (about 4.5 min)"
+    url: "ship.html?view=cockpit"
+    do: "ROUTE: EXP 01 then EXP 02, ▶ each to its end. The speed of each section; the order and the places; the voyage's leg the longest in the trip. Open: the voyage's own places (the heart, the brain's capillaries) as waypoints flown inside; FOAM and CLOUD (the bone, the voids, a nebula) in the tour?"
+  - id: app-generators
+    kind: app
+    title: "The biological generators (ISS-159): the cell, the cosmic web, the neurons, the delta"
+    url: "filaments.html"
+    do: "On the page and from the cockpit: the cell and the cosmic web, the look against the pictures; the neurons and the delta, σ at Φ 0.5, 0.2 and 0.8 on the page."
+  - id: app-cockpit-worlds
+    kind: app
+    title: "The 3D cockpit's dome and worlds, the arc (ISS-145, now ISS-160): the look against Elite and SpaceEngine"
+    url: "ship.html?view=cockpit"
+    do: "The dome and the worlds outside it, the arc; side by side with Elite Dangerous and SpaceEngine: what is missing, what is better?"
   # 4. the film (ISS-052): watch it whole, record it, review every line
   - id: film-river-90
     kind: app

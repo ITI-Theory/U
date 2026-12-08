@@ -11624,8 +11624,7 @@ back from a page (the strip's ◂, five pages' own BACK) opened a bare index.htm
       (5 Dec, Copilot) Fixed in the app, not the test: the tiles filled the window's full height and the bottom bar's
       rule then pushed the lowest tile up over its neighbour. The tiles now fill the height above the bar, and the
       rule leaves a tile alone (panels.js). check:tiles and check:wm PASS.
-- [ ] UAT (the author): ROOMS ▾ and PLACES ▾ from a place, the library and the chart as windows, ⇗ on a lift (the LIFT
-      window), ▢ on a panel, ◂ from a page opened on its own.
+The author's UAT of the windows: UAT now a step in uat/checklist.yaml (`HAL uat`), 8 Dec: `app-windows`.
 - [x] (5 Dec, Copilot) A Lean check of the fit (SiteMapQueries.lean, `make -C sherlock sitemap`): sitemap.py writes the
       map's sections and their scenes (stops, rooms, pages) and each Any-map area's scenes (anymap.json, AnyMap.lean's
       own count); Lean holds each section to its areas (BODY: life, neuroscience; MIND: the mind's books, life; WORLDS:
@@ -11714,7 +11713,7 @@ though?"); START: THE COCKPIT an option, THE WORLDS still the default.
       that place (the app's view) or only fly its floor? Today: the floor, and THE APP ▸ opens the place.
 - [ ] OPEN (the author): the two "most stunning" places for BIOLOGY (Copilot picked the cathedral and the neuron's soma;
       the bloodstream and the mind chamber are the others).
-- [ ] UAT (the author): the cockpit as the first screen; the gauges, the screens, the tablet and the EFB, the taskbar.
+The author's UAT of the cockpit as the first screen: UAT now a step in uat/checklist.yaml (`HAL uat`), 8 Dec: `app-cockpit`.
 - [ ] OPEN (the author): the right gauge per floor? Φ by default; which others (the date, the heart, the load, the
       claims' state at this floor ...) and whether the floor chooses it; if it does, the floors stay on the left.
 - [ ] OPEN (the author): the arc as a TIME BAR ("may work for a time bar though?"): the eras along the top of the glass,
@@ -11781,14 +11780,8 @@ though?"); START: THE COCKPIT an option, THE WORLDS still the default.
 - [x] (5 Dec 04:xx, Copilot; found by check:ship) The cockpit's `route` and `chamber` readouts had been commented out by
       a comment of mine earlier in the night (cockpit3d.js, the nowHolo getter); restored. Switching ROUTE on the
       taskbar also clears a chamber the other route left outside; the airlock still opens on the start's own.
-- [ ] UAT (the author): the night's pictures first, bld/app-audit/night-4dec/index.html (the eight worlds in NEON and
-      WARM, the airlock, the gold tunnel, the approach, the trip's chambers).
-- [ ] UAT (the author): THE MAGICAL TRIP at its own speed (about four and a half minutes; the voyage's leg the longest).
-- [ ] UAT (the author): THE GRAND TOUR at its own speed (about four minutes); the speed of each section; the order and
-      the places. Open: the voyage's own places (the heart, the brain's capillaries) as waypoints flown inside, its ILS
-      and the cockpit's one approach; FOAM and CLOUD would add the bone, the voids, a nebula to the tour.
-- [ ] UAT (the author): the round cockpit, FOLLOW and FRONT, the jump both ways, the micro zoom, standing; 3D on the
-      projector (HALF is the usual side-by-side input; the DEPTH slider in the engine room if it strains).
+The author's UAT of the night's pictures, the two expeditions and the cockpit's views: UAT now a step in uat/checklist.yaml (`HAL uat`), 8 Dec: `app-night-pictures`,
+`app-expeditions`, `app-cockpit-views`.
 - [ ] NOT YET (Copilot): the [T]-Elevator's FORWARD and WORM in the cockpit (a waypoint of their own?); the cyan
       rings on the struts (decoration, keep or drop?). (5 Dec: the radar and APPROACH are in the 3D cockpit now,
       ISS-146's box; the console screens they read small on went with the console.)
@@ -11838,8 +11831,7 @@ filament network first.
       every generator's presets) and the cockpit (outside the canopy at each preset's floor) read it; a new generator is
       one line. In the round cockpit each world is turned behind as well (shared geometry), except the cell, already
       all round (doubled, its glow washed the canopy white: the author's "really weird screen", 4 Dec).
-- [ ] UAT (the author): the cell and the cosmic web, on the page and from the cockpit; the look against the pictures.
-- [ ] UAT (the author): the neurons and the delta; σ at Φ 0.5, 0.2, 0.8 on the page.
+The author's UAT of the generators (the cell, the cosmic web, the neurons, the delta): UAT now a step in uat/checklist.yaml (`HAL uat`), 8 Dec: `app-generators`.
 - [x] (4 Dec, Copilot) FOAM (foam.js): a Voronoi foam, walls where cells meet, raymarched in a shell round the ship
       (the ship's field keeps a bubble clear). THE BONE (floor 8): trabecular bone under fluorescence, the label
       (calcein) glowing at the walls' edges, alizarin growth bands across, gyroid holes through the plates; measured
@@ -12136,7 +12128,7 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       unwinding it; the 9 Oct rule stays for the field's 11D view. (b) The field's: lift the 9 Oct rule. And for
       the theory: tonight's model reads C3 as the fibre over each point of P3 (CompactSpace.syz, open), so "a
       sideways shift at every level" would be a move along the fibre, not the base; interpretive, for you to judge.)
-- [ ] (from ISS-145) UAT (the author): the 3D cockpit, the dome and the worlds, the arc; the look against Elite and SpaceEngine.
+(from ISS-145) The author's UAT of the 3D cockpit's dome and worlds: UAT now a step in uat/checklist.yaml (`HAL uat`), 8 Dec: `app-cockpit-worlds`.
 - [ ] (from ISS-151) THE AUTHOR'S REVIEW of the spec (DEV decision), then the build: the fork scene, `chain=` in the address, the depth
       in WHEREAMI and the moving map, thinker cards, a small Lean `Chain` with the books' theorems.
 - [ ] (from ISS-151) SHERLOCK, THE BOOKS AGAINST THE VISUALS, both ways: every thinker and idea in the books (the philosophy book's
