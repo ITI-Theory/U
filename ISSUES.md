@@ -7940,8 +7940,11 @@ and their verdicts change: that is the witness.
       correlation (the cheatsheet, P10, the philosophy book reworded; P14 gains the Wick-rotation remark), and a damping
       term (γ∂ₜΦ: the field fades and rings, e^{-t/τₘ}cos ωt, τₘ = 2/γ) is stated as the extension for the body's
       real-time memory; in Lean beside `kernel_euclidean`. Not in the author's words in the chats (searched 9 Dec: the
-      kernel came in through the drafting). He recalls a question of about a week ago on tensor oscillation effects at
-      the edges: H-AL asked (9 Dec).
+      kernel came in through the drafting). His flag of 27 Nov 14:55 (checked): "'The fix is a word ("Euclidean
+      correlation") or a damping term.' is an innocuous phrase but needs following up". The question he recalled (H-AL,
+      checked: 1 Dec 00:34, "one option had tensor options ... at diff scales ... are these ideas connected?"): the master
+      equation's gaps, answered as a field rank per level (scalar, vector, tensor; ISS-052). They join: each level's
+      equation carries its rank and, where it remembers, its damping (ISS-141's per-level equations).
 - [ ] The pre-verbal claim follows the kernel: cheatsheet 224-225, the soma-field paper 1320, P18. CS19.
       (9 Dec) With C: the pre-verbal imprint is held by the attractors (the Hopfield W); with damping it fades with τₘ
       unless an attractor holds it. Reworded so at each place.
