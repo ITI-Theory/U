@@ -18,7 +18,10 @@ abstract: |
   and path-integral languages; defines a candidate state space, admissible
   paths, action functional and observables; and lists data that could
   discriminate a single-barrier explanation from a distributed path-cost
-  explanation. No clinical mechanism is established here `open-hypothesis`.
+  explanation. It also reads a thought, unsymbolized thinking above all, as a
+  path through typed concepts whose cost is carried in the affect register: at
+  its end, along it, or both `open-hypothesis`. No clinical mechanism is
+  established here `open-hypothesis`.
 ---
 
 # Question
@@ -179,6 +182,61 @@ or action estimates improve prediction after the local barrier variable is known
 `open-hypothesis`. A null result is also informative: if neither model predicts
 better than simple covariates, the programme's transition language is weakened
 `open-hypothesis`.
+
+# A thought as a path
+
+The same grammar applies to thinking `open-hypothesis`. Descriptive Experience
+Sampling finds five phenomena common in people's inner experience: inner speech,
+inner seeing, unsymbolized thinking, feelings and sensory awareness
+[@heavey2008phenomena]. Unsymbolized thinking is the experience of a definite,
+differentiated thought with no words, images or other symbols present to the
+person [@hurlburt2008unsymbolized]. It is the hardest of the five for any account
+built from language, because there is nothing worded to point to.
+
+The proposal is that such a thought is a path: a chain of concepts traversed
+from a start $a$ to an end $p$, each step a typed relation between them
+`open-hypothesis`. Nothing in a chain needs to be a word, provided a concept's
+identity is not a word. A typed knowledge base shows that this can be built
+`interpretive`. In OpenCyc, each concept is an opaque, language-neutral
+identifier; its English names are annotations on it; a composite concept is
+built from identifiers (puppy is the function JuvenileFn applied to Dog, and its
+identifier is formed from theirs); and its place among other concepts is stated
+between identifiers alone. Words can be read off a chain afterwards, in any
+language with a lexicon for it, without being part of the chain. This is a
+claim about structure: that a network whose nodes are not words can carry a
+definite, directed thought. It is not a claim that minds store OpenCyc
+`interpretive`.
+
+A chain is one register. The cost of moving down it, the stress from $a$ to $p$,
+is carried in another: the affective and bodily state of the earlier sections
+`open-hypothesis`. The two are coupled by the field; they are not one thing
+`interpretive`. The action $S[\gamma]$ then says where the stress of a thought
+sits, and the author's own examples cover its cases `interpretive`:
+
+- **At the end.** A hundred small steps, each easy, towards one dreaded final
+  act. The stress sits at the endpoint: the boundary term $\Phi$, which is the
+  single-barrier account as a limiting case `derived-under-assumptions`.
+- **Along the way.** Two hours of a routine update. No step is hard and nothing
+  is at stake, but every step costs. The stress is the integral of $L$ over the
+  route, with no single barrier to point to: the genuinely path-sensitive case
+  `open-hypothesis`.
+- **Both.** A long costly route ending in a hard step: the full action
+  `derived-under-assumptions`.
+
+This gives the five phenomena a common form `open-hypothesis`. Inner speech and
+inner seeing are chains read out in words or images; unsymbolized thinking is a
+chain with no read-out; feelings and sensory awareness are the affect and body
+register in which a chain's cost is felt. It also gives two predictions that
+could fail `open-hypothesis`. Sampled during a chain of thought, reported stress
+(and, if a person chooses to wear one, a heart-rate-variability estimate) should
+rise at the end in the first case and accumulate with the number of steps in the
+second; and a chain thought before should cost less the next time along the
+same route than along a new one of the same length.
+
+The Soma Machine shows such paths `interpretive`. Its journeys are routes
+through the model's levels; in its thought chamber, the options of a plan leave
+as paths, and the one travelled before is grooved and brighter. No sensor is
+required to use it: the person's own reports are the instrument.
 
 # Formal development path
 

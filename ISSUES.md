@@ -12442,3 +12442,36 @@ machine only; `python Me/reading/fetch.py`).
       share, `make` in Git Bash): 13 pages, the chapter and both paragraphs quoted from the books by
       `{{AddSection file#id}}` and the review table by `{{ReadingSet file}}` (new in lib/format/macros.lua), zipped
       with the 13 open papers (CC BY 4.0) and a README; the 10 not open stay out, listed in its references by DOI.
+
+## ISS-162: A thought as a path: unsymbolized thinking as a chain through typed concepts, flown as a waypoint — OPEN
+
+Found 8 Dec 01:4x, from ISS-161 (the case for Cyc as mode 3). The author: "pretty sure I already got this covered ...
+integral path of thoughts ... this should be in USM. paths and chains"; on the stress of moving down a thought from a
+to p (01:58): "two things ... that's why it's a field ... BUT it can be either": the stress at the end (100 small
+tasks before one dreaded act), along the way (a two-hour update, "each step"), or both; and (02:02) "def want to fly
+through thoughts ... can it be just another waypoint, but maybe collapsing the inner route?". 01:54: "the full works".
+
+THE IDEA. Of Hurlburt's five frequent phenomena (Heavey and Hurlburt 2008), unsymbolized thinking is a definite
+thought with no words or images (Hurlburt and Akhter 2008). It is a PATH: a chain of concepts from a to p, each step a
+typed relation; no step needs a word, because a concept's identity is not a word (OpenCyc's permanent IDs, ISS-161).
+The chain is one register; its cost, the stress from a to p, is carried in the affect register; the field couples
+the two (they are not one thing). P25's action S = integral of L + Phi says where the stress sits: Phi (the end: the
+single-barrier account as a limiting case), the integral (along the way: the path-sensitive case), or both.
+
+- [x] P25 (Path-Sensitive Transitions, pending upload, so changed in place): a section "A thought as a path" and a
+      sentence in the abstract; heavey2008phenomena, hurlburt2008unsymbolized in the bibliography (Crossref checked).
+- [x] THE PHILOSOPHY BOOK: the mode-3 argument (Cyc's IDs as why a chain can be wordless; the English-only catch): div #thought-paths, after #cyc-limits;
+      the book builds.
+- [x] THE GLOSSARY (field atlas): Path. THE CHEATSHEETS: a line where the modes are (books.yaml: the Philosophy
+      booklet's audit; the Society booklet's gains the language gap, ISS-161).
+- [x] docs/USM.md: thoughts as paths; the thought chamber's paths named for what they are.
+- [ ] THE THOUGHT WAYPOINT (the author's design, 02:02): in JOURNEY's flight plan, + THOUGHT adds a waypoint that is a
+      chain a to p through the concept network; shown collapsed (one waypoint, as an airway is one line of a plan) and
+      unfolded on a tap; flown link by link like the levels (rule 12, one way to fly); each link's stress from the
+      knobs (no sensor needed), shown at the end, along the way or both.
+- [ ] THE ROUTE MAP (the author, 02:0x: "do we get to see a route map of our journey ... one screen ... keep it a
+      technical chart/map"): the EFB's MAP (today a bare vertical profile) as a chart: levels by code up the side as
+      altitudes, the legs along; thoughts as airways, folded, unfolding on a tap; each leg's stress as line weight, a
+      mark where it sits at the end; under it a nav log (waypoint, kind, leg, conditions), printable on one sheet.
+- [ ] IN LEAN: a chain is a list of IDs each joined to the next by a relation the KB holds (after ISS-161's CYC BY ID).
+

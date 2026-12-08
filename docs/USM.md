@@ -31,6 +31,18 @@ a cheatsheet for someone new to it (`HAL usc issues` to start).
 | The Engine Room | the relay, the bridge, MOTHER and H-AL; USC: THE MODEL'S STATE (the claims by state, the ledgers, the axioms, the findings; public/model/usc.json from `usc.py app`) | README: MOTHER / H-AL terminal |
 | USC (`?screen=usc`) | the Soma Machine as USC's GUI: every claim with its computed state, its document's label and the verdict, filtered by state, document and words (public/model/claims.json from `usc.py app`) | ISS-132 |
 
+## Thoughts as paths
+
+A journey is a route through the levels; a thought is a route too, through concepts (ISS-162). Of the five
+phenomena of inner experience, unsymbolized thinking is a definite thought with no words or images: the machine reads
+it as a chain from one concept to another, each step a typed relation, no word needed at any step (the Philosophy
+book; *Path-Sensitive Transition Dynamics*, "A thought as a path"; an open hypothesis). The stress of moving along it
+sits at its end, along the way, or both, and is set on the knobs. Today the thought chamber draws a plan's options as
+paths leaving it, the one travelled before grooved and brighter. To come: + THOUGHT in the flight plan, a waypoint
+that is a chain through the concept network, shown folded as one waypoint (as an airway is one line of a real plan)
+and unfolded on a tap, flown link by link; and the EFB's MAP as a technical chart: the route's profile, thoughts as
+airways, each leg's stress as line weight, and a printable nav log.
+
 ## Optional: the heart strap
 
 Nothing has to be worn: what a person sets on the knobs is their own report, and that is the instrument. If they

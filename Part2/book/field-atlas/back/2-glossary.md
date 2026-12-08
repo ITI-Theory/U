@@ -76,6 +76,8 @@
 
 **Orbital resonance.** A commensurate relation between orbital periods or frequencies. Resonance can stabilise, destabilise, or structure planetary and satellite systems.
 
+**Path.** A route through a state space, costed as a whole rather than at one barrier (*Path-Sensitive Transition Dynamics*). The programme also reads a thought as a path: a chain of concepts from one to another, each step a typed relation, with no word needed at any step; the stress of moving along it sits at its end, along its length, or both. An open hypothesis.
+
 **Phase space.** The space of possible states of a dynamical system. A trajectory in phase space records how the system changes over time.
 
 **Propagator.** An operator or kernel that carries a state, disturbance, or probability amplitude from one place or time to another. Green's functions are common propagators.
