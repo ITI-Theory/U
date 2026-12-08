@@ -41,9 +41,17 @@ export function setWeather(id) {
   try { localStorage.setItem(WEATHER_KEY, WEATHERS.some(x => x.id === id) ? id : 'none'); } catch { /* private mode */ }
 }
 
-/** The modes now: what the score plays, or else the weather inside (its starting state), or null when neither. */
+// THE INSTRUMENT's knobs (instrument-layer.js, rule 11), when held: read here from their store, so this file needs no UI
+function heldKnobs() {
+  try { const k = JSON.parse(localStorage.getItem('soma-knobs') || 'null'); return k?.held ? clean(k.values) : null; } catch { return null; }
+}
+
+/** The modes now: what the score plays, else THE INSTRUMENT's knobs when held, else the weather inside (its starting
+ * state), or null when none. */
 export function currentModes() {
   if (performance.now() - at < 3000) return latest;
+  const held = heldKnobs();
+  if (held) return held;
   const w = readWeather();
   return w.modes ? clean(w.modes) : null;
 }

@@ -3,6 +3,7 @@
 // no options), JOURNEY (with CONTINUE: the last journey), FIELD ATLAS, ROOMS (the model's 13); SETTINGS and the strap
 // small, top right; Esc STARTS AGAIN (the splash). Light: pictures, no 3D.
 import './idle.js';
+import './instrument-layer.js';
 import { ROOMS } from './pages.js';
 
 const $ = id => document.getElementById(id);

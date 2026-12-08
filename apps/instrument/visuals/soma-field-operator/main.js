@@ -1,5 +1,6 @@
 import { idleMinutes, setIdleMinutes } from './idle.js';
 import './theme.js';
+import './instrument-layer.js';
 import { startFxOverlay, fxSelect } from './fx-overlay.js';
 import { beatSelect } from './beat.js';
 import { MAP as APP_MAP, scaleLink } from './pages.js';

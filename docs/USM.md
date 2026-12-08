@@ -31,6 +31,13 @@ a cheatsheet for someone new to it (`HAL usc issues` to start).
 | The Engine Room | the relay, the bridge, MOTHER and H-AL; USC: THE MODEL'S STATE (the claims by state, the ledgers, the axioms, the findings; public/model/usc.json from `usc.py app`) | README: MOTHER / H-AL terminal |
 | USC (`?screen=usc`) | the Soma Machine as USC's GUI: every claim with its computed state, its document's label and the verdict, filtered by state, document and words (public/model/claims.json from `usc.py app`) | ISS-132 |
 
+## The instrument, on every page
+
+The knobs are not a place: a tab on the right edge of every page (THE INSTRUMENT) opens the seven modes, Safety to
+the Pre-verbal, and the weather inside. Moving a knob takes HOLD: the knobs then stand for the modes in every window
+and on every page you go to, mid-flight too, and the filters follow them while no score plays; RELEASE gives the modes
+back (`instrument-layer.js`; ISS-160, rule 11; `npm run check:instrument`).
+
 ## Thoughts as paths
 
 A journey is a route through the levels; a thought is a route too, through concepts (ISS-162). Of the five

@@ -12305,6 +12305,14 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       presets), LIVE (the chest strap, as MSFS's live weather), CUSTOM (the knobs); and it changes in flight (the score,
       the knobs, the strap: rule 11). The author's first idea, with MSFS itself as the GUI: "if you made it rain in the
       FS, it made the music sadder, and more importantly vice versa": the modes driving the FX and the music, and back.
+- [x] RULE 11, THE INSTRUMENT, EVERYWHERE (8 Dec 04:xx, Copilot): instrument-layer.js, imported by main.js, pagenav.js
+      and menu.js, so on every page (none in a frame, none with ?ui=clean, none while clean or projecting): a tab on the
+      right edge; open, the seven knobs (Safety to the Pre-verbal), HOLD / RELEASE, ZERO, the weather inside. A knob
+      moved takes HOLD: the knobs stand for the modes in every window (soma-knobs, kept across pages: mid-flight); the
+      filters follow them while no score plays (fx-modes currentModes: the score, else the held knobs, else the
+      weather); the explorer's knobs follow them as MIDI IN's do. No sensor. npm run check:instrument (10 cases); fx,
+      pagenav, explorer, journey pass. Not yet in it: the 32 emotions (the app has no list of them with their modes to
+      pick from) and the heart (the explorer's ♥ and the strap, where they were).
 
 ## ISS-161: Concepts in interaction (Phil. Trans. B 378(1870)) as Sherlock's test of new information: what [T]-Theory does for the social — OPEN
 

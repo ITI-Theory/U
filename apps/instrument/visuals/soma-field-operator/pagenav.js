@@ -4,6 +4,7 @@
 // says <meta name="pagenav" content="bottom">. Hidden in a frame, with ?ui=clean, and while the page is in its own
 // clean or projecting mode (body.clean, body.show-mode).
 import './idle.js';
+import './instrument-layer.js';
 import { GROUPS, ROOMS, CHAMBERS } from './pages.js';
 import { bindSwitches } from './theme.js';
 import { startFxOverlay, fxSelect } from './fx-overlay.js';

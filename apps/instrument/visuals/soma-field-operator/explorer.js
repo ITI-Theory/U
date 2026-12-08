@@ -70,6 +70,7 @@ const viewerPreset = id => viewers?.find(v => v.id === (id || 'v2021')) ?? viewe
 import { createExplorerMusic } from './explorer-music.js';
 import { createMidiOut } from './midi-out.js';
 import { startMidiIn } from './midi-in.js';
+import { onKnobs } from './instrument-layer.js';
 import { createTowerPanel } from './tower.js';
 import { createCathedral3D } from './cathedral3d.js';
 import { createPalace3D } from './palace3d.js';
@@ -4094,6 +4095,15 @@ export function createExplorer(hooks = {}) {
       hooks.onChange?.();
     }
   }).then(status => { midiInStatus = status; });
+  // THE INSTRUMENT (instrument-layer.js, rule 11): its knobs, while held, turn these as a controller's encoders do
+  onKnobs(k => {
+    if (!k.held) return;
+    for (const id of Object.keys(st.knobs)) {
+      st.knobs[id] = k.values[id] ?? 0;
+      const input = knobRow.querySelector(`[data-knob="${id}"]`);
+      if (input) input.value = String(st.knobs[id]);
+    }
+  });
   for (const input of knobRow.querySelectorAll('input')) {
     input.addEventListener('input', () => { st.knobs[input.dataset.knob] = Number(input.value); });
   }
