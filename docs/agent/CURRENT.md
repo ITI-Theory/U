@@ -6,7 +6,23 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (8 Dec 2026, night: the main menu and the rooms; language between people; a thought as a path, flown)
+## Now (8 Dec 2026, evening: each level's languages and when a level is a subject; the fishing)
+
+- **ISS-163 (the author's question: what is the language of each level, and when is a level a subject?):** every level
+  speaks a physical language (its dominant interactions) and, from the cell up, a sign language. The test, the
+  author's: a subject talks to itself about itself (a self-model; feedback alone is living, not conscious). Made a
+  plug: 31 profiles in registry/levels (`profile:`), eight philosophies' tests plus a Markov-blanket self in
+  TTheory/Subjects.lean (`make -C sherlock subjects`). Pinned: the books' threshold reproduces the atlas (brain,
+  person); self-talk alone admits a city and its institutions; with integration only brain, bird, person; the planet
+  an aggregate under every serious test; eleven levels disputed. The Philosophy book's chapter 15 gains the boundary
+  criterion; Complex Systems gains causal emergence.
+- **The fishing:** a second reading set (levels-and-minds, 21 works, `make -C sherlock reading`): silent on 15, most of
+  them theories missed (causal emergence, M. Levin, Markov blankets, Gaia, biosemiotics, planetary intelligence), now
+  cited; our errors: 30 references listed and never cited (ISS-130); none states a conscious cosmos as fact.
+- **Settled:** ISS-161, ISS-162, ISS-146 closed (loose ends routed); RECORD in THE INSTRUMENT (ISS-091). The day's count:
+  live issues 48 → 46, open boxes 292 → 291 (all 317 → 316).
+
+## Before (8 Dec 2026, night: the main menu and the rooms; language between people; a thought as a path, flown)
 
 - **ISS-160, the refactor (7 Dec evening, after the author's first look):** THE MAIN MENU (menu.html: WELCOME, JOURNEY
   with CONTINUE, FIELD ATLAS, ROOMS; SETTINGS small) in HANGAR's place (marked REDUNDANT); 13 rooms in one list
@@ -84,6 +100,8 @@ the other working documents are listed in [docs/agent/README.md](README.md).
 
 ## Next
 
+0. AUTHOR (8 Dec evening): ISS-163's table (`make -C sherlock subjects`) and its choice: does self-talk alone admit a
+   city, or does a subject need integration too? The boundary criterion in the Philosophy book, ch. 15.
 0. AUTHOR (8 Dec morning): the MAIN MENU's live vessel (its rooms, its forms, its buzz: too much, too little?); THE
    INSTRUMENT's tab on any page (the knobs mid-flight); + THOUGHT in the EFB, fly one, the MAP and PRINT; the new
    chapter (bld/books/book-social-science.pdf) and the share note; then ISS-162's open questions: the 32 emotions and

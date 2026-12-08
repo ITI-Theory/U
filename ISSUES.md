@@ -4841,7 +4841,8 @@ From ISS-052 (author, 13 Oct: its own issue, parked; unparked 13 Oct afternoon: 
 benefit"). Coded and checked with sample
 packets; waits for a real strap.
 
-- [ ] (10 Oct 23:50, coded, to test in UAT with a real strap) A Bluetooth heart-rate
+- [x] (10 Oct 23:50, coded, to test in UAT with a real strap; 8 Dec: the code done, its test is the UAT checklist's
+      `hw-strap`) A Bluetooth heart-rate
       chest strap: heart.js (Web Bluetooth, the standard Heart Rate service 0x180D and
       measurement 0x2A37: 8- or 16-bit rate, RR intervals kept for HRV), ♥ STRAP on the
       SCORE stop (Chrome or Edge, https or localhost); while connected it drives the
@@ -4862,9 +4863,12 @@ packets; waits for a real strap.
       Uses beyond the score (author, 13 Oct: "I can see the benefit"): the body stop's heart, the
       landscape's noise, the dyad's rhythm from a real heart; the author to say which he sees.
 - UAT with a real strap: moved to `uat/checklist.yaml`, step `hw-strap` (16 Oct).
-- [ ] (8 Dec, moved from ISS-161) RECORD THE KNOBS AGAINST THE HEART: the knob settings over time, held with the strap's
+- [x] (8 Dec, moved from ISS-161) RECORD THE KNOBS AGAINST THE HEART: the knob settings over time, held with the strap's
       readings (a journey's record), so the reports can meet an outside measure: an optional research use. No sensor is
       ever required (the author, 8 Dec: "this isnt another electro-rubbish kit").
+      (8 Dec, Copilot) DONE: THE INSTRUMENT's ● RECORD (instrument-layer.js): once a second, on every page, the knobs,
+      HOLD and the weather, and the heart beside them while a strap publishes (explorer.js `publishHeart`, a `soma-heart`
+      channel); ⇩ SAVE a JSON file; an hour at most. check:instrument (RECORD, STOP, SAVE) passes.
 
 ---
 

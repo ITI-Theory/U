@@ -70,7 +70,7 @@ const viewerPreset = id => viewers?.find(v => v.id === (id || 'v2021')) ?? viewe
 import { createExplorerMusic } from './explorer-music.js';
 import { createMidiOut } from './midi-out.js';
 import { startMidiIn } from './midi-in.js';
-import { onKnobs } from './instrument-layer.js';
+import { onKnobs, publishHeart } from './instrument-layer.js';
 import { createTowerPanel } from './tower.js';
 import { createCathedral3D } from './cathedral3d.js';
 import { createPalace3D } from './palace3d.js';
@@ -4124,6 +4124,8 @@ export function createExplorer(hooks = {}) {
       if (rrIntervals.length > 300) rrIntervals.splice(0, rrIntervals.length - 300);
       hrInput.value = String(Math.max(50, Math.min(140, st.bpm)));
       hrOut.textContent = String(st.bpm);
+      // the heart to every window: THE INSTRUMENT's RECORD keeps it beside the knobs (ISS-091)
+      publishHeart({ bpm: st.bpm, ...(rrIntervals.length > 20 ? hrvFromRR(rrIntervals) ?? {} : {}) });
     },
     onStatus(text) { strapStatus = text; syncUi(); },
   });

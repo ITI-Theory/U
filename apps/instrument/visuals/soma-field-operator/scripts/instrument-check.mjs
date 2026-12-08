@@ -1,6 +1,7 @@
 // instrument-check.mjs: THE INSTRUMENT, EVERYWHERE (ISS-160 rule 11), in a real browser. The knobs' layer on the main
 // menu, JOURNEY, the app and the cockpit; a knob moved takes HOLD and the filters follow it (fx-modes); the knobs carried
-// to the next page (mid-flight); RELEASE gives the modes back; a weather sets where they start; none in a frame (the page
+// to the next page (mid-flight); RELEASE gives the modes back; a weather sets where they start; RECORD and SAVE (the
+// knobs over time, the heart beside them); none in a frame (the page
 // round it has its own), none with ?ui=clean. Screenshots to bld/instrument/. Usage: npm run check:instrument.
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -50,6 +51,16 @@ try {
   await page.click('[data-w="stormy"]');
   const w = await page.evaluate(() => ({ weather: localStorage.getItem('soma-weather'), F: window.instrument.knobs.values.F }));
   ok(w.weather === 'stormy' && w.F === 0.7, `a weather: kept, the knobs start from it (fear ${w.F})`);
+  // RECORD (ISS-091): the knobs once a second, the heart beside them when a strap publishes one; SAVE a JSON file
+  await page.click('[data-rec]');
+  await turn('A', 0.6);
+  await page.evaluate(async () => { const m = await import('/instrument-layer.js'); m.publishHeart({ bpm: 72, rmssd: 41, breath: 6, coherence: 0.7 }); });
+  await page.waitForTimeout(2600);
+  const rec = await page.evaluate(() => window.instrument.record);
+  ok(rec.on && rec.samples >= 2 && rec.last?.values?.A === 0.6 && rec.last?.heart?.bpm === 72, `RECORD: ${rec.samples} samples, the knobs and the heart beside them (bpm ${rec.last?.heart?.bpm})`);
+  await page.click('[data-rec]');
+  const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 15000 }), page.click('[data-save]')]);
+  ok(!(await page.evaluate(() => window.instrument.record.on)) && /^soma-record-.*\.json$/.test(dl.suggestedFilename()), `STOP, then SAVE: ${dl.suggestedFilename()}`);
   // THE APP (main.js)
   await page.goto(`${base}/index.html?start=explorer`);
   await page.waitForFunction(() => window.instrument, null, { timeout: 120000 });

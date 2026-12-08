@@ -7,6 +7,9 @@
 // (soma-knobs), so a flight carries them from page to page. No sensor: the person's own setting is the instrument.
 // Imported by main.js, pagenav.js and menu.js (every page); not in a frame (the page round it has its own), nor with
 // ?ui=clean, nor while a page is clean or projecting.
+// RECORD (ISS-091; the author, 8 Dec: an optional research use, "not another electro-rubbish kit"): once a second, on
+// whatever page, the knobs, HOLD and the weather, and the strap's heart beside them when one is connected (the explorer
+// publishes it: publishHeart); SAVE downloads the record as JSON. The knobs alone are a record; no sensor is needed.
 import { WEATHERS, readWeather, setWeather } from './fx-modes.js';
 
 export const KNOB_IDS = ['S', 'F', 'C', 'A', 'G', 'L', 'PV'];
@@ -27,6 +30,42 @@ export function writeKnobs(k) {
   dispatchEvent(new CustomEvent('soma-knobs', { detail: v }));
   return v;
 }
+// THE HEART, when a strap is connected (explorer.js publishes it, once a second): { bpm, rmssd, breath, coherence, at }
+const heartChannel = 'BroadcastChannel' in globalThis ? new BroadcastChannel('soma-heart') : null;
+let heart = null, heartSent = 0;
+heartChannel?.addEventListener('message', e => { if (e.data?.bpm) heart = { ...e.data, at: Date.now() }; });
+/** The strap's reading, published to every window (at most once a second). */
+export function publishHeart(h) {
+  if (!(h?.bpm > 0)) return;
+  heart = { bpm: Math.round(h.bpm), rmssd: h.rmssd ?? null, breath: h.breath ?? null, coherence: h.coherence ?? null, at: Date.now() };
+  if (heart.at - heartSent > 1000) { heartSent = heart.at; heartChannel?.postMessage(heart); }
+}
+
+// THE RECORD: { on, started, samples: [{ t, held, values, weather, heart }] }, one sample a second, an hour at most
+const REC = 'soma-knobs-record';
+const readRecord = () => { try { return JSON.parse(localStorage.getItem(REC) || 'null') ?? { on: false, started: 0, samples: [] }; } catch { return { on: false, started: 0, samples: [] }; } };
+const writeRecord = r => { try { localStorage.setItem(REC, JSON.stringify(r)); } catch { /* full or private */ } return r; };
+function sampleRecord() {
+  const r = readRecord();
+  if (!r.on) return r;
+  const t = Math.floor((Date.now() - r.started) / 1000);
+  if (r.samples.length && r.samples.at(-1).t >= t) return r;        // another window took this second
+  const k = readKnobs();
+  let weather = 'none'; try { weather = localStorage.getItem('soma-weather') || 'none'; } catch { /* private */ }
+  r.samples.push({ t, held: k.held, values: k.values, weather, heart: heart && Date.now() - heart.at < 5000 ? { bpm: heart.bpm, rmssd: heart.rmssd, breath: heart.breath, coherence: heart.coherence } : null });
+  if (r.samples.length > 3600) r.samples.splice(0, r.samples.length - 3600);
+  return writeRecord(r);
+}
+function saveRecord() {
+  const r = readRecord();
+  const blob = new Blob([JSON.stringify({ what: 'the Soma Machine: the knobs over time, and the heart where a strap was connected (an optional record; not a clinical measure)', started: new Date(r.started).toISOString(), samples: r.samples }, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `soma-record-${new Date(r.started || Date.now()).toISOString().slice(0, 16).replace(/[:T]/g, '-')}.json`;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
 /** fn({ held, values }) whenever the knobs move, in this window or another. */
 export function onKnobs(fn) {
   channel?.addEventListener('message', e => { if (e.data?.values) fn(e.data); });
@@ -65,7 +104,7 @@ function mount() {
   el.innerHTML = `<button type="button" class="inst__tab" title="THE INSTRUMENT: the seven modes, on every page, mid-flight too"><b>◉</b>INSTRUMENT</button>
     <div class="inst__panel" hidden><header><b>THE INSTRUMENT</b><small>the seven modes, as you set them · no sensor</small></header>
     <div class="inst__knobs">${KNOB_IDS.map(id => `<label title="${KNOB_NAMES[id]}"><input type="range" min="0" max="1" step="0.05" value="0" data-k="${id}" aria-label="${KNOB_NAMES[id]}" /><span>${id}</span><small>${KNOB_NAMES[id]}</small></label>`).join('')}</div>
-    <div class="inst__row"><button type="button" data-hold title="HOLD: the knobs stand for the modes in every window; RELEASE gives them back">HOLD</button><button type="button" data-zero>ZERO</button></div>
+    <div class="inst__row"><button type="button" data-hold title="HOLD: the knobs stand for the modes in every window; RELEASE gives them back">HOLD</button><button type="button" data-zero>ZERO</button><button type="button" data-rec title="RECORD: the knobs once a second on every page, and the heart beside them if a strap is connected (optional)">● RECORD</button><button type="button" data-save title="SAVE the record as a JSON file">⇩ SAVE</button></div>
     <div class="inst__row" title="THE WEATHER INSIDE: where a journey begins (JOURNEY's CONDITIONS)">${WEATHERS.filter(w => w.id !== 'live').map(w => `<button type="button" data-w="${w.id}" title="${w.say}">${w.name}</button>`).join('')}</div>
     <div class="inst__say"></div></div>`;
   for (const b of el.querySelectorAll('button')) b.classList.add('ui-own');   // its own look, not the theme's buttons
@@ -78,7 +117,12 @@ function mount() {
     el.querySelector('[data-hold]').textContent = k.held ? 'HELD · RELEASE' : 'HOLD';
     const w = readWeather();
     for (const b of el.querySelectorAll('[data-w]')) b.classList.toggle('is-on', b.dataset.w === w.id);
-    say.textContent = k.held ? 'The knobs stand for the modes, on every page, until RELEASE.' : `The weather inside: ${w.say}.`;
+    const r = readRecord();
+    el.querySelector('[data-rec]').classList.toggle('is-on', r.on);
+    el.querySelector('[data-rec]').textContent = r.on ? `■ STOP · ${r.samples.length} S` : '● RECORD';
+    el.querySelector('[data-save]').disabled = !r.samples.length;
+    say.textContent = r.on ? `Recording: the knobs once a second${heart && Date.now() - heart.at < 5000 ? ', and the heart' : ''}, on every page.`
+      : k.held ? 'The knobs stand for the modes, on every page, until RELEASE.' : `The weather inside: ${w.say}.`;
   };
   el.querySelector('.inst__tab').addEventListener('click', () => { panel.hidden = !panel.hidden; });
   el.addEventListener('input', e => {
@@ -89,7 +133,9 @@ function mount() {
   el.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || b.classList.contains('inst__tab')) return;
     const k = readKnobs();
-    if (b.hasAttribute('data-hold')) show(writeKnobs({ ...k, held: !k.held }));
+    if (b.hasAttribute('data-rec')) { const r = readRecord(); writeRecord(r.on ? { ...r, on: false } : { on: true, started: Date.now(), samples: [] }); sampleRecord(); show(k); }
+    else if (b.hasAttribute('data-save')) saveRecord();
+    else if (b.hasAttribute('data-hold')) show(writeKnobs({ ...k, held: !k.held }));
     else if (b.hasAttribute('data-zero')) show(writeKnobs({ held: k.held, values: {} }));
     else if (b.dataset.w) {
       setWeather(b.dataset.w);
@@ -100,7 +146,9 @@ function mount() {
   onKnobs(show);
   addEventListener('storage', e => { if (e.key === KEY || e.key === 'soma-weather') show(readKnobs()); });
   show(readKnobs());
+  setInterval(() => { if (readRecord().on) { sampleRecord(); show(readKnobs()); } }, 1000);
   window.instrument = {
+    get record() { const r = readRecord(); return { on: r.on, samples: r.samples.length, last: r.samples.at(-1) ?? null }; },
     get knobs() { return readKnobs(); },
     get open() { return !panel.hidden; },
     toggle() { panel.hidden = !panel.hidden; },
