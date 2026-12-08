@@ -1,7 +1,8 @@
 // menu.js: THE MAIN MENU (ISS-160; the author, 7 Dec, after MSFS's main screen: "some big buttons with some small buttons
 // for settings ... as well as pictures, text describing what there is"). Not a place: a menu. WELCOME first (one click,
 // no options), JOURNEY (with CONTINUE: the last journey), FIELD ATLAS, ROOMS (the model's 13); SETTINGS and the strap
-// small, top right; Esc STARTS AGAIN (the splash). Light: pictures, no 3D.
+// small, top right; Esc STARTS AGAIN (the splash). Behind it, the live vessel (menu-vessel.js: its rooms, its forms, its
+// field), loaded only where WebGL runs and motion is wanted (else the picture, as before; ?still=1 keeps the picture).
 import './idle.js';
 import './instrument-layer.js';
 import { ROOMS } from './pages.js';
@@ -43,4 +44,11 @@ addEventListener('keydown', e => {
   location.href = './index.html';
 });
 
-window.mainMenu = { rooms: ROOMS.length, tiles: [...document.querySelectorAll('.mm-tile b')].map(b => b.textContent), continue: Boolean(last?.url) };
+// THE LIVE VESSEL, behind the tiles (the author, 7 Dec: the rooms inside, a turn, the forms smallest to largest, the buzz)
+let vessel = null;
+const webgl = (() => { try { return Boolean(document.createElement('canvas').getContext('webgl2')); } catch { return false; } })();
+if (webgl && !matchMedia('(prefers-reduced-motion: reduce)').matches && new URLSearchParams(location.search).get('still') !== '1') {
+  import('./menu-vessel.js').then(m => { vessel = m.startMenuVessel(document.querySelector('.mm-back'), ROOMS); }).catch(() => { /* the picture stays */ });
+}
+
+window.mainMenu = { get vessel() { return vessel; }, rooms: ROOMS.length, tiles: [...document.querySelectorAll('.mm-tile b')].map(b => b.textContent), continue: Boolean(last?.url) };

@@ -12318,6 +12318,14 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       EFB's ◂ THE COCKPIT, START: THE COCKPIT (index.html), PAGES ▾ › THE COCKPIT (pages.js: the model's own door,
       usm.yaml), the voyage's way back. HANGAR's own (redundant, hidden) left. journey check + the ENTER case, ship,
       pagenav pass; make -C sherlock usm (one_model) holds.
+- [x] THE LIVE VESSEL on the MAIN MENU (the author's idea, 7 Dec, "a pls"; 8 Dec 05:xx, Copilot): menu-vessel.js,
+      behind the tiles, loaded only where WebGL runs and motion is wanted (else the picture; ?still=1 keeps it): THE
+      ROOMS, the sub in cutaway turning for 8 s, its 13 rooms (the model's) inside on two decks, the cockpit under the
+      canopy, the engine room at the tail, each name a door; THE FORMS, it becomes the levels' 21 bodies in turn, the
+      smallest (a wave packet) to the largest (a node of the cosmic web), a second each, then home to the sub; THE
+      FIELD, a dipole's field lines round it, a fast flicker running along them and the hull's wire shivering with it
+      (the BUZZ; interpretive). About 30 frames a second, one pixel a pixel, stopped while hidden. The hull moved to
+      vessel-hull.js (pure; ship.js re-exports it). check:journey gains the live vessel (rooms, then forms); ship passes.
 
 ## ISS-161: Concepts in interaction (Phil. Trans. B 378(1870)) as Sherlock's test of new information: what [T]-Theory does for the social — OPEN
 
