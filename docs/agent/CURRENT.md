@@ -12,6 +12,21 @@ the other working documents are listed in [docs/agent/README.md](README.md).
    as Sherlock's: a translator reads each paper's reference entries and its citations in all three forms (author and
    year, a pandoc key `[@key]`, a name alone), Lean decides which entry is never cited, the list pinned. Then each
    paper at its next version: the work cited where the paper already discusses it, or dropped; nothing invented.
+2. **The Evolution (ISS-133):** Phase Dot's affidavit (the Origins chapter's record), then each period's narrative from
+   the chronicle, every paragraph citing its prompts, checked by Sherlock.
+3. **Background, Book 0 (ISS-134):** an entry per concept (the standard idea, cited; its role in [T]-Theory; where it was
+   discussed; the method row's verdict, not the chat's).
+4. **The cheat sheets (ISS-114):** Dist's old builds rebuilt from the booklets before `make dist`.
+5. **P20's Lean (ISS-130):** the field equation put into the structure (no longer satisfied by G = 0); the paper's
+   words stay the author's.
+6. **The chat models joined to the paper models (ISS-126).**
+7. **[T]-Theory as a Lean model (ISS-141):** its dev boxes.
+8. **The models as a library (ISS-140):** OpenCyc and the public models as a Lake package; NextKB's credit shown.
+9. **ISS-160, the USM rebuild:** its dev boxes not waiting on the review.
+
+The author's decisions first (9 Dec, in chat, one at a time), each recorded in its box: the scale dial, the memory
+kernel, the C-PTSD asymmetry, the cosmological fractions, LimbicTunnel's axiom, "co-identification", the River Film's
+score, P15's and P20's titles.
 
 ## Now (8 Dec 2026, late: stabilising; the audio framework, architecture first; the studios)
 
