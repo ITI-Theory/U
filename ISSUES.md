@@ -12606,8 +12606,9 @@ panpsychism, cosmopsychism, illusionism), each computed over the same profile; w
       emergence as the zoom's test (div #causal-emergence); 20 bibliography entries. OUR ERRORS: no public text states
       a conscious universe or planet as fact (checked); 30 references listed and never cited (ISS-130's new box); the
       pre-verbal paper's Friston (2010) among them.
-- [ ] THE TAKE-IN'S NEXT STEPS (from the fishing; the Markov-blanket plug DONE 8 Dec: `blanket:` in each profile,
-      `markovBlanket` in TTheory/Subjects.lean, its selves the cell, the brain, the bird, the person, pinned): the
+      And a Markov-blanket plug (8 Dec): `blanket:` in each profile, `markovBlanket` in TTheory/Subjects.lean, its
+      selves the cell, the brain, the bird, the person (pinned): a self, not necessarily a conscious one.
+- [ ] THE TAKE-IN'S NEXT STEPS (from the fishing; what is left): the
       profile's yes/no widened to Birch's five dimensions; the integration grades measured by causal emergence rather
       than read; the thought concepts beyond the Any map's 73 (from ISS-162, closed), by ID; the physical language
       per level as Penrose's equation families (with ISS-141's equations).
