@@ -6,6 +6,13 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
+## TONIGHT (9 Dec, the night list: the author asleep; Copilot works it in order, one check at a time)
+
+1. **ISS-130, references listed and never cited (the author, 00:26: "a good idea for when I go to bed"):** the check
+   as Sherlock's: a translator reads each paper's reference entries and its citations in all three forms (author and
+   year, a pandoc key `[@key]`, a name alone), Lean decides which entry is never cited, the list pinned. Then each
+   paper at its next version: the work cited where the paper already discusses it, or dropped; nothing invented.
+
 ## Now (8 Dec 2026, late: stabilising; the audio framework, architecture first; the studios)
 
 - **Stabilising (the author: "nothing new open ... let's start stabilising"):** the open boxes the author must do are
