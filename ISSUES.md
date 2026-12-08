@@ -8051,6 +8051,7 @@ and their verdicts change: that is the witness.
       steps). Left, with titles in the way: P20's title says "Twenty Scale Levels", P19, P21, the thesis preamble,
       P16 ("twenty scales") and the cheatsheet's "20-Scale Map" count 20. desk: Copilot's guess: "20 steps, 21
       levels" in each, P20's title the author's.
+      (9 Dec) Decided with the dial box below: each names its model; the universal one for the papers.
 - [x] (28 Nov, found by the Lean model, ISS-141: TTheory/P2.lean and P4.lean, each a refuted claim) QUANT-EXP-1's
       numbers across P2 and P4. (1) P4 (soma-field-synthesis, "The Experiment") gives the classical baseline as
       T_eff = 0.01; P2, the experiment's own paper, T = 0.02 (P4.baseline). (2) P4's results table gives the quantum
@@ -8276,6 +8277,15 @@ and their verdicts change: that is the witness.
       observable universe), and in it a slip: σ 1-2 "Nuclear / atomic — ion channel gating, τ_m ~ 10⁻²³ s" (ion
       channels gate in milliseconds, at the molecular scale). Left for the one-dial decision; when the dial is
       chosen, the map is generated from it.
+      DECIDED (9 Dec 00:4x, the author, in chat): not one count, a model per use ("in the USM you pick the config
+      first", 27 Nov; "the logic of how many ... the result of looking at the lean model", 27 Nov), and no more models
+      than needed: canonical-5, THE UNIVERSAL ONE (universal-21; 20-branch is its repair, not a second ladder) and
+      atlas-31 (one of the last books). Copilot's analysis (git history): P11's catalogue is universal-21 from 12 Jul;
+      the registry took it 1 Oct; P16 was aligned to it 29 Nov. OUT OF DATE, not separate models: P20 and the Lean's
+      ScaleStep (16 Jul: 6 Axon, 10 City, 13 Solar system) and the booklet's "20-Scale Map" (an Atlas-like human run
+      squeezed into 20, with the ion-channel slip). To do: both brought to the universal one (P20 at its next version,
+      ScaleStep with its proofs kept; the booklet's map generated from registry/models/universal-21.yaml); every
+      document names its model, its counts checked in Lean against it.
 - [ ] (28 Nov, found by the Lean model, TTheory/P20.lean: refuted) The Universal Somatic Field (P20) and its Lean:
       (1) "For fixed x, x' -> G(x, x') [= e^{ik|x-x'|}/(4pi|x-x'|)] satisfies the SHO equation d2G/dx'2 + k^2 G =
       delta(x' - x)": the 3D G satisfies the radial equation G'' + k^2 G = -(2/r) G' (proved), not the
