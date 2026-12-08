@@ -8103,6 +8103,9 @@ and their verdicts change: that is the witness.
       Shame-from-Fear 0.1, the other way, and A.5's and "The Interpolation"'s blends inherit it (0.3477 / 0.2523,
       0.4192 / 0.2762). For the author: which way, then the figures' parameters at the next version (they are
       AI-written figure parameters, as the Calm-Shame slip was, ISSUES 4804).
+      DECIDED (9 Dec 00:50, the author, in chat): A, the text is right: fear drives shame more strongly than shame
+      drives fear. The figures follow it: A.3's couplings swapped (Shame-from-Fear the larger), A.5's and "The
+      Interpolation"'s blends recomputed from them, at the book's next version; P6.direction then holds.
 - [x] (28 Nov, found by the Lean model, TTheory/P8.lean: four refuted claims) The Tensor's River Film against its own
       score table (0-9). Threshold 1's condition "Safety < 2, Fear > 7" holds at no column (Fear's largest value is 7).
       Threshold 2's condition is "Language < 1" in the table's note and "Language = 0" in the phase text, and Language's
