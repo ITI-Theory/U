@@ -8092,6 +8092,11 @@ and their verdicts change: that is the witness.
       (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) Not done: Moriarty's planted
       "axiom called proved" lives on it since 28 Nov (philosophy row 27). desk: retire it and move the plant, or
       give it P2.Record's content; Copilot's guess: give it the content, keep the plant elsewhere.
+      DECIDED (9 Dec 00:57, the author, in chat): B + C. C: the run's result proved from its record (P2.Record: the
+      Awe occupancy 0.25 to 0.41 under a fast anneal against 0 of 200 in the cold classical run), a theorem, no axiom.
+      B: the axiom then states the general claim P2 argues (quantum escape beats classical at W = 8, 10, 12; named
+      quantities for the two probabilities, obligation #4's model begun), labelled empirical, C's theorem its evidence;
+      `#print axioms` shows what rests on the simulation. Moriarty's plant moves to another target. In this release.
 - [ ] (28 Nov, met while modelling P4 and P5, ISS-141) Two papers cite the programme's own papers under old
       titles: P4's table and P5's references give P2 as "Quantum Soma and the Penrose Gap" (Dist/PAPERS.yaml: "Quantum
       Topology and Trauma: From The Emperor's New Mind to a Testable Model of Attractor Reachability") and P5 gives P1 as
