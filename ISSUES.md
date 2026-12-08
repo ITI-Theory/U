@@ -12313,6 +12313,11 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       weather); the explorer's knobs follow them as MIDI IN's do. No sensor. npm run check:instrument (10 cases); fx,
       pagenav, explorer, journey pass. Not yet in it: the 32 emotions (the app has no list of them with their modes to
       pick from) and the heart (the explorer's ♥ and the strap, where they were).
+- [x] RULE 12, ONE WAY TO FLY, the side doors closed (8 Dec 04:xx, Copilot): five ways into the cockpit that were not
+      JOURNEY now open it AT REST (a room: look round, the EFB; "SET OFF A JOURNEY"): the vessel's ENTER (ship.js), the
+      EFB's ◂ THE COCKPIT, START: THE COCKPIT (index.html), PAGES ▾ › THE COCKPIT (pages.js: the model's own door,
+      usm.yaml), the voyage's way back. HANGAR's own (redundant, hidden) left. journey check + the ENTER case, ship,
+      pagenav pass; make -C sherlock usm (one_model) holds.
 
 ## ISS-161: Concepts in interaction (Phil. Trans. B 378(1870)) as Sherlock's test of new information: what [T]-Theory does for the social — OPEN
 

@@ -509,6 +509,10 @@ async function enter() {
     requestAnimationFrame(step);
   });
   document.body.classList.add('in-cockpit');
+  // ONE WAY TO FLY (rule 12): boarded from the vessel, the cockpit is a room, AT REST; a flight is set off in JOURNEY
+  const q = new URLSearchParams(location.search);
+  q.set('rest', '1');
+  history.replaceState(null, '', `${location.pathname}?${q}`);
   showCockpit();
 }
 function leave() {

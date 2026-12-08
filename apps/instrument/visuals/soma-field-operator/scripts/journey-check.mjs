@@ -2,7 +2,7 @@
 // real browser. The menu: its tiles (WELCOME first), the vessel's 13 rooms (the model's), Esc to START AGAIN (the splash).
 // The atlas: 31 levels, a place's + FLIGHT PLAN into MY ROUTE (never a flight: rule 12). JOURNEY: the model read; FROM → TO
 // checked by the model's rule (doors on one level, a path; no door, no FLY; another level, the televator); a place as the
-// cockpit's waypoint; CONDITIONS (the era in the cockpit's address, the weather kept and colouring the filter); FLY an
+// cockpit's waypoint; the vessel's ENTER at rest (rule 12); CONDITIONS (the era in the cockpit's address, the weather kept and colouring the filter); FLY an
 // expedition (the cockpit under way, the idle pause seeing it play); the menu's CONTINUE. Screenshots to bld/journey/.
 // Usage: npm run check:journey. Exit 1 on any failure or page error.
 import { mkdir } from 'node:fs/promises';
@@ -88,6 +88,16 @@ try {
   await page.waitForTimeout(1500);
   ok(await page.evaluate(() => window.ship.cockpit.level === 'human-vertebrate' && /SET OFF A JOURNEY/.test(document.querySelector('.cp3-rest')?.textContent ?? '')),
     'THE COCKPIT AT REST (a room): the keys do not fly it; it says SET OFF A JOURNEY');
+  // ENTER from the vessel boards the cockpit AT REST too (rule 12: no side door into flight)
+  await page.goto(`${base}/ship.html?level=human-vertebrate`);
+  await page.waitForFunction(() => window.ship?.enter, null, { timeout: 120000 });
+  await page.evaluate(() => window.ship.enter());
+  await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null, { timeout: 120000 });
+  const lv0 = await page.evaluate(() => window.ship.cockpit.level);
+  await page.keyboard.press('ArrowDown');
+  await page.waitForTimeout(1500);
+  ok(await page.evaluate(lv => /rest=1/.test(location.search) && window.ship.cockpit.level === lv && Boolean(document.querySelector('.cp3-rest')), lv0),
+    'the vessel\'s ENTER: the cockpit at rest, a room (rule 12)');
   ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
 } catch (e) {
   ok(false, `the check ran to the end (${e.message.split('\n')[0]})`);

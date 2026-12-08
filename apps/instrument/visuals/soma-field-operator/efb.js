@@ -215,7 +215,7 @@ function settings() {
     <h3>THE LOOK</h3><p class="efb__sub">The worlds outside the canopy and the chambers: the app's setting.</p>
     ${[['neon', 'NEON · fluorescence on the dark'], ['warm', 'WARM · the film\'s backlit resin, an exhibition\'s photoreal warm']].map(([id, name]) => `<label class="opt"><input type="radio" name="look" value="${id}" ${bioLook() === id ? 'checked' : ''} /> ${name}</label>`).join('')}
     <h3>START</h3><label class="opt"><input type="checkbox" data-start ${start === 'cockpit' ? 'checked' : ''} /> THE COCKPIT is the Soma Machine's first screen (else THE WORLDS)</label>
-    <p class="efb__sub">${document.body.classList.contains('embed') ? 'This EFB is in the cockpit: ⇗ on its frame pops it out to its own window.' : '<a class="btn" href="./ship.html?view=cockpit">◂ THE COCKPIT</a>'}</p>`;
+    <p class="efb__sub">${document.body.classList.contains('embed') ? 'This EFB is in the cockpit: ⇗ on its frame pops it out to its own window.' : '<a class="btn" href="./ship.html?view=cockpit&rest=1" title="The cockpit as a room, at rest: a flight is set off in JOURNEY (rule 12)">◂ THE COCKPIT</a>'}</p>`;
 }
 
 root.addEventListener('click', e => {

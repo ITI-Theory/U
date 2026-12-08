@@ -1189,7 +1189,7 @@ $('vy-sigma').value = state.sigma;
 buildPlan();
 const tt = treeTotals();
 $('vy-totals').textContent = `${TOTALS.quoted}; ${TOTALS.note}. Here, Murray's law hung under these named vessels (${(tt.named_m).toFixed(1)} m of them) down to 8 µm gives about ${(tt.capillaries / 1e9).toFixed(0)} billion capillaries (from a 25 mm aorta, ${generations(25)} halvings): the counts' order.`;
-$('vy-back').onclick = () => { location.href = params.get('back') === 'bodymap' ? './bodymap.html' : params.get('back') === 'ship' ? './ship.html?view=cockpit' : './index.html'; };
+$('vy-back').onclick = () => { location.href = params.get('back') === 'bodymap' ? './bodymap.html' : params.get('back') === 'ship' ? './ship.html?view=cockpit&rest=1' : './index.html'; };
 if (params.get('back') === 'bodymap') $('vy-back').textContent = '◂ THE BODY MAP';
 if (params.get('back') === 'ship') $('vy-back').textContent = '◂ THE COCKPIT';
 if (BUOY) {

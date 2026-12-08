@@ -12,7 +12,7 @@
     try {
       const q = new URLSearchParams(location.search), s = q.get('start');
       if (location.hash.replace(/^#/, '') || q.has('tile') || q.has('screen') || q.has('room') || q.has('settings') || s === 'worlds') return;
-      const pages = { menu: './menu.html', hangar: './menu.html', vessel: './ship.html', changing: './changing.html', cockpit: './ship.html?view=cockpit' };
+      const pages = { menu: './menu.html', hangar: './menu.html', vessel: './ship.html', changing: './changing.html', cockpit: './ship.html?view=cockpit&rest=1' };
       const go = pages[s] ?? (s ? null : pages[localStorage.getItem('soma-start') ?? 'menu']);
       if (!go) return;
       if (s || sessionStorage.getItem('zusf-abstract-acknowledged') === 'true') location.replace(go);
