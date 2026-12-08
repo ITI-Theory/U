@@ -471,6 +471,8 @@ audio:
 	$(PYTHON) usm.py
 	$(PYTHON) audio.py
 	LEAN_NUM_THREADS=2 lake build AudioModel
+	lake exe audio ../bld/sherlock
+	cp ../bld/sherlock/audio.json $(APPDIR)/public/model/audio.json
 
 # The books against the visuals (ISS-151): the names read (thinkers.py), the gaps both ways pinned in Lean
 thinkers:

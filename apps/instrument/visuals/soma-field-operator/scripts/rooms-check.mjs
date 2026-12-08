@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // rooms-check.mjs: the Music Room and the Cinema (rooms.js, ISS-122) in a real browser, against the bridge's
 // room routes (MOTHER's request handler alone, on a spare port: no NotebookLM, the running bridge untouched):
-//   1. the Music Room opens from the explorer's top bar: its four outputs (the printed suite's pages and costs
+//   1. the Music Room opens from the explorer's top bar: THE LEGS (ISS-164: every leg, its four tabs); its four outputs (the printed suite's pages and costs
 //      when Me/music has one), the score's movements by part, the versions, the studio standard;
 //      OPEN THE DECK opens the deck;
 //   2. the Cinema: the compiled films, PLAY hands one to FILM and the film runs; Esc ends it;
@@ -13,7 +13,7 @@
 
 import { spawn } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
@@ -60,7 +60,19 @@ try {
   if (room.print) ok(outs.includes(`${room.print.conductor_pages} A3 pages`), `the printed score: ${room.print.conductor_pages} A3 pages, about ${room.print.conductor_cost} ${room.print.currency}`);
   ok(outs.includes('Live is the instrument behind this room'), 'it says the sound is Live\'s own');
   await page.locator('.room--music').screenshot({ path: path.join(out, 'music-1-outputs.png') });
-  const score = await section(page, 'music', 'THE SCORE');
+  // THE LEGS (ISS-164): every leg of every journey from the audio model, its direction and its four tabs
+const audioModel = JSON.parse(readFileSync(path.join(appDir, 'public', 'model', 'audio.json'), 'utf8'));
+const legsText = await section(page, 'music', 'THE LEGS');
+const legRows = await page.locator('.room--music .room__legs > li').count();
+ok(legRows === audioModel.legs.length && legsText.includes('EXPEDITION 01'), `THE LEGS: ${legRows} legs of ${audioModel.legs.length}, by journey`);
+const firstLeg = audioModel.legs[0];
+await page.locator(`.room--music [data-leg="${firstLeg.from}>${firstLeg.to}"] summary`).click();
+const legOpen = await text(page, `.room--music [data-leg="${firstLeg.from}>${firstLeg.to}"]`);
+ok(['TAB 1 · SPOKEN', 'TAB 2 · SUNG', 'TAB 3', 'TAB 4'].every(s => legOpen.includes(s)) && legOpen.includes(firstLeg.state),
+  `a leg opens on its four tabs and its state (${firstLeg.state})`);
+ok(firstLeg.direction.length || legOpen.includes('waits for a direction'), 'with no direction, every tab waits for one (nothing made without it)');
+await page.locator('.room--music').screenshot({ path: path.join(out, 'music-legs.png') });
+const score = await section(page, 'music', 'THE SCORE');
   if (room.suite) ok(score.includes(room.suite.movements[0].title) && score.includes(room.suite.movements.at(-1).title), `the score: ${room.suite.movements.length} movements, first to last`);
   await page.locator('.room--music').screenshot({ path: path.join(out, 'music-2-score.png') });
   const versions = await section(page, 'music', 'THE VERSIONS');

@@ -233,6 +233,10 @@ srcDir = "../bld/sherlock/lean"
 [[lean_lib]]
 name = "AudioModel"
 
+[[lean_exe]]
+name = "audio"
+root = "Tools.AudioExport"
+
 # The books against the visuals (ISS-151): the names (generated: `python thinkers.py`), and what is missing where
 [[lean_lib]]
 name = "ThinkersData"

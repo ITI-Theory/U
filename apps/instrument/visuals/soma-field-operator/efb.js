@@ -19,6 +19,7 @@ import { START_KEY } from './start.js';
 import { bioLook, setBioLook, onBioLook } from './bio-look.js';
 import { DEFAULT_ROUTE, MAGIC_ROUTE } from './route-default.js';
 import { loadConcepts, chainBetween, linkStress, action, words, thoughtStep, isThought, WHERE } from './thought-paths.js';
+import { legAudio } from './audio-model.js';
 
 const params = new URLSearchParams(location.search);
 if (params.get('embed') === '1') document.body.classList.add('embed');
@@ -104,9 +105,13 @@ function plan() {
     const go = live() ? `<button class="btn mini" data-goto="${k}" title="Fly there: the waypoints before it are passed">GO ▸</button>`
       : wp.place ? `<a class="btn mini" href="./index.html#${esc(wp.view)}" title="Open this place in the app">OPEN ▸</a>` : '';
     const name = wp.thought ? `<span class="fold" data-fold="${k}" title="Unfold or fold the thought's inner route">${unfolded.has(k) ? '▾' : '▸'} ${esc(wp.name)}</span> <small>${wp.links.length} LINKS · ${esc(WHERE.find(x => x[0] === wp.thought.where)?.[1] ?? '')} · S ${wp.S.toFixed(1)}</small>` : esc(wp.name);
+    // THE LEG's audio (ISS-164): made in the Music Studio, shown here, for a leg between two of the model's places
+    const before = k ? route[k - 1].code : [DEFAULT_ROUTE, MAGIC_ROUTE].find(R => R?.id === step.from)?.start.code;
+    const la = before && step.code ? legAudio(before, step.code) : null;
+    const sound = la ? ` <span class="tag sound" data-leg="${esc(`${la.from}>${la.to}`)}" title="This leg's audio, made in the Music Studio: ${esc(la.direction.join(' + ') || 'no direction yet')}">♪ ${esc(la.state.toUpperCase())}</span>` : '';
     const inner = wp.thought && unfolded.has(k) ? wp.thought.chain.map((c, i) => `<tr class="sub"><td></td><td></td><td>${i ? `<i>${esc(c.rel)}</i> ` : ''}${esc(words(c.concept))}</td>
       <td colspan="4">${i ? `<span class="stress" style="width:${Math.round(4 + 60 * wp.links[i - 1])}px" title="the stress on this link: ${wp.links[i - 1].toFixed(2)}"></span>` : ''}</td></tr>`).join('') : '';
-    return `<tr class="${isNext ? 'is-next' : ''}"><td>${String(k + 1).padStart(2, '0')}</td><td>${tags}</td><td>${name} ${go}</td>
+    return `<tr class="${isNext ? 'is-next' : ''}"><td>${String(k + 1).padStart(2, '0')}</td><td>${tags}</td><td>${name} ${go}${sound}</td>
       <td>${wp.fi >= 0 ? `${wp.fi + 1} · ${esc(floors()[wp.fi].scale)}` : wp.thought ? 'IN PLACE' : '—'}</td><td>${delta}</td><td>${isNext ? 'NEXT' : ''}</td>
       <td><button class="btn mini" data-move="${k}:-1" title="Earlier">▲</button> <button class="btn mini" data-move="${k}:1" title="Later">▼</button> <button class="btn mini" data-drop="${k}" title="Drop">✕</button></td></tr>${inner}`;
   }).join('');

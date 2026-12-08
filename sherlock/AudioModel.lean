@@ -75,6 +75,16 @@ def directionIn (ov : List (String × List String)) (mv : List Movement) (lg : L
 
 def direction (j a b : String) : List String := directionIn overall movements legs j a b
 
+/-- Where a leg's direction comes from: "leg", "movement", "journey", or "none". -/
+def directionFrom (j a b : String) : String :=
+  let own := ((legs.find? fun l => l.journey == j && l.src == a && l.dst == b).map (·.direction)).getD []
+  let mov := ((movements.find? fun m => m.journey == j && m.legs.contains (a, b)).map (·.direction)).getD []
+  let all := ((overall.find? (·.1 == j)).map (·.2)).getD []
+  if !own.isEmpty then "leg" else if !mov.isEmpty then "movement" else if !all.isEmpty then "journey" else "none"
+
+def movementOf (j a b : String) : String :=
+  ((movements.find? fun m => m.journey == j && m.legs.contains (a, b)).map (·.id)).getD ""
+
 /-! ## The tabs' rules -/
 
 def tabOf (ts : List Tab) (n : Nat) : Option Tab := ts.find? (·.n == n)

@@ -12650,6 +12650,14 @@ the copyright 100% his.
       registry (a stray leg, an unknown style, tab 2 alone) fails the build.
 - [ ] THE GATE: the voice analysed (rhythm, pitch range, pace) against thresholds; too flat, a request for another take
       (more theatrical, more pitch, longer words); the analysis a measurement, the decision the author's.
-- [ ] THE MUSIC STUDIO's panel: the legs of a tour listed, a leg's tabs opened, made there; THE LEG shows them (the EFB).
+- [x] THE MUSIC STUDIO's panel: the legs of a tour listed, a leg's tabs opened, made there; THE LEG shows them (the EFB).
+      (9 Dec 00:2x, Copilot) `lake exe audio` (sherlock/Tools/AudioExport.lean) writes public/model/audio.json: every leg
+      of every journey with the direction it plays to and where that comes from (the leg, its movement, the journey),
+      its tabs and its state, as AudioModel.lean decides them (audio-model.js reads it, as usm-model.js reads usm.json).
+      The Music Studio's THE LEGS (rooms.js): the journeys, each leg by its places' names, opened on its four tabs, each
+      tab saying what it waits for (with no direction, every tab waits for one); the directions' words under them. The
+      EFB's flight plan: each leg between two of the model's places carries its ♪ line (the state; the direction on
+      hover). check:rooms and check:thought PASS (14 legs; a leg's four tabs; the Grand Tour's 8 legs in the plan).
+      Making a tab (recording, the versions) waits for THE GATE.
 - [ ] FOR THE AUTHOR: the thresholds of the gate heard on his own takes; the first tour to try it on.
 

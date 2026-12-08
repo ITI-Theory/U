@@ -24,8 +24,9 @@ const mb = n => `${(n / 1048576).toFixed(n > 1048576 * 10 ? 0 : 1)} MB`;
 const when = s => new Date(s * 1000).toLocaleString();
 const VIEWER = new Map((VIEWERS ?? []).map(v => [v.id, v.title]));
 
-// `api`: the bridge's name for the room's data, where it differs from the model's id (the study: /writers)
-function createRoom(id, sectionsOf, api = id) {
+// `api`: the bridge's name for the room's data, where it differs from the model's id (the study: /writers);
+// `extra`: the public model a room also reads, loaded when it opens (the Music Studio: the legs' audio)
+function createRoom(id, sectionsOf, api = id, extra = null) {
   const room = ROOMS?.[id] ?? { title: id.toUpperCase(), outputs: [] };
   const root = document.createElement('section');
   root.className = `gallery room room--${id}`;
@@ -51,7 +52,7 @@ function createRoom(id, sectionsOf, api = id) {
     root.hidden = false;
     body.innerHTML = '<p>Looking at what exists…</p>';
     data = await fetchJson(`/${api}/room`);
-    sections = sectionsOf(room, data);
+    sections = sectionsOf(room, data, extra ? await extra() : null);
     nav.innerHTML = sections.map((s, i) => `<button type="button" data-section="${i}"><b>${esc(s.title)}</b><small>${esc(s.sub ?? '')}</small></button>`).join('');
     show(section);
   }
@@ -90,7 +91,37 @@ function outputs(room, status) {
 }
 const privateNote = data => data?.error ? `<p class="room__note">${esc(data.error)}</p>` : '';
 
-function musicSections(room, data) {
+// THE LEGS (ISS-164): every leg of every journey, its direction and its four tabs, from the audio model (Lean).
+// Made here, shown on the leg (the EFB). The author, 8 Dec: "I don't just sing crap and hand it over to an AI":
+// nothing is made on a leg without a direction.
+const loadAudio = () => Promise.all([import('./audio-model.js'), import('./usm-model.js')])
+  .then(([a, u]) => ({ ...a, usm: u.usm, placeByCode: u.placeByCode }))
+  .catch(() => null);
+const FROM = { leg: 'its own', movement: 'its movement\'s', journey: 'the journey\'s', none: '' };
+function legsSection(m) {
+  if (!m) return { title: 'THE LEGS', sub: 'not loaded', html: '<h3>THE LEGS</h3><p class="room__note">The audio model is not built: make -C sherlock audio.</p>' };
+  const { audio, tabLine, usm, placeByCode } = m;
+  const name = c => placeByCode[c]?.name ?? c;
+  const words = d => d.map(s => s.toUpperCase().replace(/-/g, ' ')).join(' + ');
+  const journeys = usm.journeys.map(j => {
+    const legs = audio.legs.filter(l => l.journey === j.id);
+    const overall = legs.find(l => l.directionFrom === 'journey')?.direction ?? [];
+    return `<h4>${esc(j.name)} <small>${legs.length} legs · overall: ${overall.length ? esc(words(overall)) : 'no direction yet'}</small></h4>
+      <ul class="room__list room__list--plain room__legs">${legs.map(l => `<li data-leg="${esc(`${l.from}>${l.to}`)}"><details><summary><b>${esc(name(l.from))} → ${esc(name(l.to))}</b>
+        <small>${esc(l.from)} → ${esc(l.to)} · ${l.direction.length ? `${esc(words(l.direction))} (${esc(FROM[l.directionFrom])})` : 'no direction'}${l.state !== 'no direction' ? ` · <span class="room__state">${esc(l.state)}</span>` : ''}</small></summary>
+        <div class="room__outputs">${audio.tabs.map(t => `<div class="room__output${l.tabs.some(x => x.n === t.n) ? ' is-made' : ''}"><b>TAB ${t.n} · ${esc(t.id.toUpperCase())}</b><span>${esc(tabLine(l, t.n))}</span><small>${esc(t.what)}</small></div>`).join('')}</div>
+      </details></li>`).join('')}</ul>`;
+  }).join('');
+  const waiting = audio.legs.filter(l => !l.direction.length).length;
+  return { title: 'THE LEGS', sub: `${audio.legs.length} legs · ${waiting} without a direction`, html: `<h3>THE LEGS <small>a leg's audio in tabs: made here, shown on the leg (ISS-164)</small></h3>
+    <p>Every leg of every journey, between two of its places. A leg plays to a DIRECTION: its own, else its movement's, else the journey's. Nothing is made on a leg without one. TAB 1 is the leg's text spoken, the author's voice or an AI's, measured and gated (the author passes it or takes it again); TAB 2 the text redone to be sung; TABS 3 and 4 refinements. A tab that makes music has up to ${audio.versions} versions; the author picks one.</p>
+    ${journeys}
+    <h4>THE DIRECTIONS' WORDS <small>the styles on the record (registry/audio.yaml)</small></h4>
+    <table class="room__table"><tr><th>style</th><th>said</th></tr>${audio.styles.map(s => `<tr><td>${esc(s.id.toUpperCase().replace(/-/g, ' '))}</td><td>${esc(s.what)}</td></tr>`).join('')}</table>
+    <p class="room__note">The model is Lean's (sherlock/AudioModel.lean, make -C sherlock audio); a direction is set in registry/audio.yaml.</p>` };
+}
+
+function musicSections(room, data, model) {
   const bounces = data?.bounces ?? [];
   const masters = bounces.filter(b => /(^|\/)master\.[a-z0-9]+$/i.test(b.name));
   const stems = bounces.filter(b => !masters.includes(b));
@@ -137,6 +168,7 @@ function musicSections(room, data) {
     { title: 'THE FOUR OUTPUTS', sub: 'what this room makes', html: `<h3>${esc(room.title)} <small>its four outputs</small></h3>${privateNote(data)}${outputs(room, status)}
       <p>Every sound here is Live's own bounce: music is made in Ableton Live, never outside it. Live is the instrument behind this room.</p>
       <p class="room__actions"><button type="button" data-event="soma-deck">OPEN THE DECK</button> <button type="button" data-event="soma-console" title="ISS-120: Console 1's idea over the author's plugins">OPEN THE CONSOLE</button></p>` },
+    legsSection(model),
     { title: 'THE SCORE', sub: suite ? `${suite.movements.length} movements` : 'private', html: suite
       ? `<h3>${esc(suite.title)} <small>${esc(suite.take)}</small></h3>${parts.map(p => `<h4>${esc(p.name)}</h4><ul class="room__list room__list--plain">${p.movements.map(m => `<li><b>${esc(m.title)}</b> <small>${esc((m.phases ?? []).join(', '))} · ${m.bars} bars · ${m.minutes} min</small></li>`).join('')}</ul>`).join('')}
         <p class="room__note">The movements are named by their two leading feelings until the author names them (Me/music/movements.yaml).</p>`
@@ -232,7 +264,7 @@ function writersSections(room, data) {
 }
 
 export function createRooms() {
-  const music = createRoom('music', musicSections);
+  const music = createRoom('music', musicSections, 'music', loadAudio);
   const cinema = createRoom('cinema', cinemaSections);
   addEventListener('soma-music-room', () => music.open());
   addEventListener('soma-cinema', () => cinema.open());

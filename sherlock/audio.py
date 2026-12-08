@@ -91,6 +91,8 @@ def main() -> None:
         f"def maxVersions : Nat := {int(d.get('versions', 4))}",
         f"def tabIds : List (Nat × String) := [{', '.join(f'({int(t['n'])}, {lstr(t['id'])})' for t in d.get('tabs') or [])}]",
         f"def styles : List String := {llist(s['id'] for s in d.get('styles') or [])}",
+        f"def styleWhat : List (String × String) := [{', '.join(f'({lstr(s['id'])}, {lstr(s['what'])})' for s in d.get('styles') or [])}]",
+        f"def tabWhat : List (Nat × String) := [{', '.join(f'({int(x['n'])}, {lstr(x['what'])})' for x in d.get('tabs') or [])}]",
         "",
         "/-- Each journey's overall direction. -/",
         "def overall : List (String × List String) := [",
