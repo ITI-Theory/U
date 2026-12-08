@@ -2,8 +2,9 @@
 
 USM, the Universal Soma Machine, is [T]-Theory made visible: one field from the whole person to the cosmos, each
 level with what the model holds about it. It is an **externalisation instrument**: a person expresses what is going on
-inside (inner speech, inner seeing, thinking without words, feelings, the body's sensations) through controls, with one
-optional body sensor (a heart strap, below), and flies it as journeys through a typed model of the world's levels, played back with sound and light.
+inside (inner speech, inner seeing, thinking without words, feelings, the body's sensations) through controls, with no
+body sensors (it is not another electrode kit: the person is the instrument; a heart strap can be added, below), and
+flies it as journeys through a typed model of the world's levels, played back with sound and light.
 Experience is data for interpretation here, not proof (the Philosophy book's line); how that could be studied, and what
 is not claimed, is in the USM's paper (ISS-160). This page says how to open it, what you see, and where each part is
 described; the details live in the app's [README](../apps/instrument/visuals/soma-field-operator/README.md).
@@ -30,9 +31,10 @@ a cheatsheet for someone new to it (`HAL usc issues` to start).
 | The Engine Room | the relay, the bridge, MOTHER and H-AL; USC: THE MODEL'S STATE (the claims by state, the ledgers, the axioms, the findings; public/model/usc.json from `usc.py app`) | README: MOTHER / H-AL terminal |
 | USC (`?screen=usc`) | the Soma Machine as USC's GUI: every claim with its computed state, its document's label and the verdict, filtered by state, document and words (public/model/claims.json from `usc.py app`) | ISS-132 |
 
-## The body's own measure: the heart strap
+## Optional: the heart strap
 
-What a person sets on the knobs is their own report. A standard Bluetooth heart strap (Polar, Garmin, Wahoo; Chrome
+Nothing has to be worn: what a person sets on the knobs is their own report, and that is the instrument. If they
+want, a standard Bluetooth heart strap (Polar, Garmin, Wahoo; Chrome
 or Edge) adds a measure from outside the report: `heart.js` reads the rate and the beat-to-beat intervals and
 estimates heart-rate variability (RMSSD), breathing rate and coherence. Two of the five modes already have inputs this
 way: sensory awareness through the microphone, feelings through the strap. The machine uses it today: low variability,

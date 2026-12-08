@@ -12414,7 +12414,8 @@ machine only; `python Me/reading/fetch.py`).
       the seven modes and 32 emotions out. The strap is the outside measure H-AL said Varela's method needs: with the
       knobs' records held against the heart, the USM moves from an externalisation instrument towards a
       neurophenomenological method (the USM paper, stated with care).
-      (8 Dec 01:4x, Copilot) docs/USM.md: "no body sensors" corrected; a section, The body's own measure: what the
+      (8 Dec 01:4x, Copilot) docs/USM.md: "no body sensors" kept as the point (the author: "this isnt another electro-rubbish kit"), the
+      strap named as optional; a section, Optional: the heart strap: what the
       strap gives (RMSSD, breath, coherence: heart.js), what the machine does with it today (explorer hrvNoise,
       score.js safety), Barca's finding beside it, and what is missing.
 - [ ] RECORD THE KNOBS AGAINST THE HEART: the knob settings over time, held with the strap's readings (a journey's
