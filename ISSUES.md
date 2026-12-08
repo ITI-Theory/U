@@ -12409,6 +12409,16 @@ machine only; `python Me/reading/fetch.py`).
       a lexicon string, but each has a label made from its name, so they are not concepts without words. Sherlock
       today reads NextKB by NAME; keyed by ID (cycAnnot:label gives the map) its findings would hold under any
       relabelling. FOR THE AUTHOR: the mode-3 argument, and whether Sherlock moves to IDs (in Lean).
+      (8 Dec 01:4x, the author: "two owl files, so we have two lean knowledge bases ... have both") CHECKED: U.Ops's
+      opencyc-latest IS the 2012-05-10 permanent file (Version 2.0.0, the readable's twin: 119,941 classes, 193,309
+      subClassOf each). THREE NAMINGS, not two: the ID; the CycL name (cycAnnot:label, what NextKB and so Sherlock use;
+      one name held by two IDs); and the readable file's URI, which is NOT the CycL name for half (48,060 of 100,794
+      atomic names verbatim; the rest from the English label: Men_s_clothing, Teen_apparel). So the readable KB is not
+      a renaming by CycL name, and proving the two KBs the same structure (a bijection keeping every edge) is a real
+      check. Licence CC BY 3.0 (the OWL header), kept on the generated files.
+- [ ] CYC BY ID, IN LEAN: two KBs from the two OWL files (bld/, never committed; raw in U.Ops); the theorem that they
+      are one structure under the name map; Sherlock's NextKB names mapped to IDs; later a third labelling (Wikidata's
+      words in other languages through the Wikipedia sameAs links) to show the same IDs under another language.
 - [ ] (7 Dec 13:1x) MODES 4 AND 5 ARE PARTLY INPUTS ALREADY (corrects ISS-160's "without sensors"): sensory awareness
       (4) by the microphone (cymatics' LISTEN) and sound out; feelings (5) by the Bluetooth chest strap (heart.js) and
       the seven modes and 32 emotions out. The strap is the outside measure H-AL said Varela's method needs: with the
