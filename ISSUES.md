@@ -12419,7 +12419,8 @@ machine only; `python Me/reading/fetch.py`).
       strap gives (RMSSD, breath, coherence: heart.js), what the machine does with it today (explorer hrvNoise,
       score.js safety), Barca's finding beside it, and what is missing.
 - [ ] RECORD THE KNOBS AGAINST THE HEART: the knob settings over time, held with the strap's readings (a journey's
-      record), so the reports meet an outside measure. Until then the USM is an externalisation instrument only.
+      record), so the reports can meet an outside measure: an optional research use. No sensor is ever required (the
+      author, 8 Dec: "this isnt another electro-rubbish kit").
 - [x] (7 Dec evening, the author: "For someone, me, with autism, no language between people is quite an eye opener";
       8 Dec 00:2x: "too funny to keep private, so quote as necessary") THE LANGUAGE GAP, IN THE BOOKS (8 Dec, Copilot):
       the Society book's new chapter "Language Between People: The Missing Layer" (#language-between-people: how

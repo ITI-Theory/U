@@ -45,9 +45,9 @@ curvature of their mouse paths when choosing) and found the map differs with res
 (Phil. Trans. B 378(1870), 2023, doi 10.1098/rstb.2021.0367). The field model gives a mechanism for that (the body's
 state changes the landscape's temperature and coupling), and the machine already acts it out. What it does not yet do
 is keep a record: the knob settings over time held against the strap's readings. With that record, the knobs' reports
-could be compared with an outside measure, which is what Varela's neurophenomenology asks of first-person methods;
-without it, the machine remains an externalisation instrument. Recording is to be built (ISS-161); nothing here is a
-clinical measure.
+could be compared with an outside measure, which is what Varela's neurophenomenology asks of first-person methods:
+a research use for those who choose it, not a requirement. The machine is the externalisation instrument with or
+without it. Recording is to be built (ISS-161); nothing here is a clinical measure.
 
 ## How it is kept true
 
