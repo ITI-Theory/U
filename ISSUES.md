@@ -7936,7 +7936,15 @@ and their verdicts change: that is the witness.
       memory: say so, or add a damping term to the equation. Cheatsheet 39-40; P10 163, 178, 180, 240, 528;
       the philosophy book 166, 583, 729; P14 287 is right in its setting (add the Wick-rotation remark).
       Claims CS10, T10, P9, E10; Lean `kernel_euclidean`, `kernel_not_mode`, `rest_mode`.
+      DECIDED (9 Dec 00:46, the author, in chat): C, both. The kernel is said to be what it is, the field's Euclidean
+      correlation (the cheatsheet, P10, the philosophy book reworded; P14 gains the Wick-rotation remark), and a damping
+      term (γ∂ₜΦ: the field fades and rings, e^{-t/τₘ}cos ωt, τₘ = 2/γ) is stated as the extension for the body's
+      real-time memory; in Lean beside `kernel_euclidean`. Not in the author's words in the chats (searched 9 Dec: the
+      kernel came in through the drafting). He recalls a question of about a week ago on tensor oscillation effects at
+      the edges: H-AL asked (9 Dec).
 - [ ] The pre-verbal claim follows the kernel: cheatsheet 224-225, the soma-field paper 1320, P18. CS19.
+      (9 Dec) With C: the pre-verbal imprint is held by the attractors (the Hopfield W); with damping it fades with τₘ
+      unless an attractor holds it. Reworded so at each place.
 - [x] "deep narrow minima" becomes "deep minima": cheatsheet 95. CS11; Lean `Fishing.Kramers.narrower_faster`.
       (29 Nov 07:40, Copilot) Done in the cheatsheet (d13a117); CS11 re-frozen, its verdict now consistent (`make -C sherlock check`: 562 of 562).
 - [x] Kramers' friction γ in the formula: cheatsheet 108-109, P10 263. CS12, T11.
