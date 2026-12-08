@@ -30,6 +30,10 @@ can no longer reload: README.md, "AI sessions".
 - **Login expired:** the author runs `apps/instrument/mother/.venv/Scripts/notebooklm login` (a browser); an AI
   cannot. **"Conversation too large"** (about 50 MB): `--new --yes` deletes the conversation, so ask the author
   first.
+- **It stalls** ("this write could not be confirmed ... no streamed chat bytes for 180s"): the read timeout is 180 s by
+  default. Look first, `notebooklm.exe history -n <id> -l 1 --json --show-all`: the question recorded with an empty
+  answer means nothing came back, so ask again with `--timeout 600`. Never resend without looking (a duplicate turn).
+  Run long asks in the background and go on meanwhile.
 - **H-AL can be wrong** about the code (it said cymatics uses an AnalyserNode; it does not): check what it says
   against the files before acting on it.
 
