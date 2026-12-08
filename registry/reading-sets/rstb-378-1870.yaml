@@ -1,0 +1,160 @@
+# Concepts in interaction: social engagement and inner experiences. Phil. Trans. R. Soc. B 378(1870), 2023,
+# eds A. M. Borghi, A. Osinska, A. Roepstorff, J. Raczaszek-Leonardi. Read against [T]-Theory as Sherlock's test of new
+# information (ISSUES.md ISS-161; the author, 7 Dec: "what does [T]-Theory actually do for society or social?").
+#
+# One row per paper (key: its entry in paper/bibliography.bib): its main claim (a paraphrase of the abstract), and what [T]-Theory's own texts do with it:
+#   adds      the books supply a mechanism, a quantity or a prediction for it (the anchor quotes where)
+#   partly    the books speak to one layer of it (the note says which), not to its main claim
+#   silent    the books say nothing on it: a gap (no anchor; the note says what is missing)
+#   conflicts the books say something its evidence goes against (the anchor quotes our claim)
+# Judged by Copilot on 7 Dec from the abstracts and the books' own lines. H-AL's first reading (private) counted
+# resemblances as mechanisms and invented two conflicts; neither is taken here. An anchor is a quote that must stand in
+# its file (sherlock/Reading.lean checks it: `make -C sherlock reading`, which also says on which line).
+# The papers themselves are private (Me/reading/rstb-378-1870); this file names them by DOI only.
+set: rstb-378-1870
+title: "Concepts in interaction: social engagement and inner experiences (Phil. Trans. R. Soc. B 378(1870), 2023)"
+papers:
+  - doi: 10.1098/rstb.2021.0351
+    key: borghi2023concepts
+    who: Borghi, Osinska, Roepstorff, Raczaszek-Leonardi (the editors)
+    claim: "concepts, the abstract above all, are made and held in social interaction and inner experience, not in one head alone"
+    verdict: partly
+    anchor: {file: books/T-Theory/social-science/book-social-science.md, quote: "Above that are interaction scripts, roles, and expectations."}
+    note: "the books name the layer of scripts and expectations above the body's signals, and model only the body's"
+  - doi: 10.1098/rstb.2021.0352
+    key: enfield2023choice
+    who: Enfield
+    claim: "a word's concept is a choice architecture: the responses it makes due in an interaction"
+    verdict: silent
+    note: "no account of meaning in interaction, of what a word commits a hearer to"
+  - doi: 10.1098/rstb.2021.0353
+    key: shea2023plug
+    who: Shea
+    claim: "concepts are plug-and-play devices: working-memory pointers into rich simulations"
+    verdict: silent
+    note: "the books make no claim about what a concept is in a mind; Sherlock's Cyc constants are a design choice, not a theory of concepts"
+  - doi: 10.1098/rstb.2021.0355
+    key: langlandhassan2023context
+    who: Langland-Hassan, Davis
+    claim: "abstract concepts can be held without language; abstractness is relative to the task"
+    verdict: silent
+    note: "bears on the case for Cyc as mode 3 (ISS-161), which no book makes yet"
+  - doi: 10.1098/rstb.2021.0356
+    key: raczaszek2023love
+    who: Raczaszek-Leonardi, Zubek
+    claim: "love is not an inner representation but a pattern of interaction over time"
+    verdict: partly
+    anchor: {file: books/T-Theory/philosophy/book-philosophy.md, quote: "Rapport as co-regulation, social trust as spectral gap"}
+    note: "the books treat rapport as co-regulation, a pattern between two; not love, nor concepts as interaction"
+  - doi: 10.1098/rstb.2021.0357
+    key: defelice2023learning
+    who: De Felice, Hamilton, Ponari, Vigliocco
+    claim: "learning with another (interaction) beats learning from another (observation)"
+    verdict: silent
+    note: "no claim that two-way coupling changes learning"
+  - doi: 10.1098/rstb.2021.0358
+    key: karmazynraz2023sampling
+    who: Karmazyn-Raz, Smith
+    claim: "parent-toddler play makes the statistics a child learns from"
+    verdict: silent
+    note: "no developmental account of how concepts are sampled"
+  - doi: 10.1098/rstb.2021.0359
+    key: viertel2023religious
+    who: Viertel, Reis, Rohlfing
+    claim: "children learn abstract (religious) words in dialogue and by their own construction"
+    verdict: silent
+    note: "no account of word learning"
+  - doi: 10.1098/rstb.2021.0360
+    key: andradelotero2023division
+    who: Andrade-Lotero, Ortiz-Duque, Velasco-Garcia, Goldstone
+    claim: "people offload understanding onto others' labels: the division of linguistic labour"
+    verdict: silent
+    note: "the USM's externalisation (docs/USM.md) is the inverse, a person putting inner states out onto a machine; no book treats offloading meaning onto a community"
+  - doi: 10.1098/rstb.2021.0361
+    key: olsen2023abstraction
+    who: Olsen, Tylen
+    claim: "interaction and diversity between people drive abstraction"
+    verdict: silent
+    note: "no claim that a group's diversity shapes its concepts"
+  - doi: 10.1098/rstb.2021.0362
+    key: gandolfi2023alignment
+    who: Gandolfi, Pickering, Garrod
+    claim: "alignment in dialogue by shared control, social cognition and metacognition"
+    verdict: partly
+    anchor: {file: books/T-Theory/social-science/book-social-science.md, quote: "estimate phase-locking value, cross-recurrence, and time-varying coupling"}
+    note: "the books measure the body's alignment (phase-locking, time-varying coupling), not alignment in what is said"
+  - doi: 10.1098/rstb.2021.0363
+    key: pexman2023social
+    who: Pexman, Diveica, Binney
+    claim: "abstract concepts are grounded in social experience: a social-semantic network in the brain"
+    verdict: silent
+    note: "no account of social meaning in the brain"
+  - doi: 10.1098/rstb.2021.0364
+    key: lopesdacunha2023cerebellum
+    who: Lopes da Cunha et al.
+    claim: "cerebellar patients are impaired on social concepts: the cerebellum takes part"
+    verdict: silent
+    note: "the books never mention the cerebellum (an AI assistant's first reading claimed a conflict here; there is none)"
+  - doi: 10.1098/rstb.2021.0365
+    key: bolis2023attunement
+    who: Bolis, Dumas, Schilbach
+    claim: "interpersonal attunement as a multi-scale dynamical process: inter-personalised psychiatry"
+    verdict: adds
+    anchor: {file: books/T-Theory/psychiatry-asd/book-psychiatry-asd.md, quote: "An Arnold tongue is the region in parameter space where coupled oscillators lock."}
+    note: "a mechanism and a prediction: two lock only inside a coupling window that the setting widens or narrows (the ASD book's synchronisation bandwidth; the Social Science book's design measures it)"
+  - doi: 10.1098/rstb.2021.0366
+    key: banks2023grounding
+    who: Banks, Connell
+    claim: "concrete and abstract categories differ across eleven sensorimotor dimensions, interoception among them"
+    verdict: silent
+    note: "no account of how categories are grounded"
+  - doi: 10.1098/rstb.2021.0367
+    key: barca2023emotional
+    who: Barca, Candidi, Lancia, Maglianella, Pezzulo
+    claim: "the mental space of emotion concepts, mapped by mouse-tracking, differs with resting heart-rate variability"
+    verdict: adds
+    anchor: {file: books/T-Theory/psychiatry-asd/book-psychiatry-asd.md, quote: "bodily arousal and interoceptive signals can change the effective temperature and coupling matrix at runtime"}
+    note: "a mechanism for the finding (derived under assumptions): the body's state reshapes the emotion landscape; and a measure for the knobs and the strap"
+  - doi: 10.1098/rstb.2021.0368
+    key: winter2023abstract
+    who: Winter
+    claim: "across languages, abstract concepts are not in general more emotional than concrete ones"
+    verdict: silent
+    note: "the books make no claim about abstract concepts and emotion (an AI assistant's first reading claimed a conflict here; there is none)"
+  - doi: 10.1098/rstb.2021.0369
+    key: deroy2023olfactory
+    who: Deroy
+    claim: "smell resists abstraction for communicative and metacognitive reasons, not perceptual ones"
+    verdict: silent
+    note: "nothing on smell"
+  - doi: 10.1098/rstb.2021.0370
+    key: mannella2023kick
+    who: Mannella, Tummolini
+    claim: "concept formation kick-started by intrinsically motivated learning"
+    verdict: silent
+    note: "no account of how the pre-verbal organises itself"
+  - doi: 10.1098/rstb.2021.0371
+    key: borghi2023inner
+    who: Borghi, Fernyhough
+    claim: "inner speech helps with abstract concepts when grounding runs short (words as social tools)"
+    verdict: silent
+    note: "inner speech appears nowhere in the books; the seven modes' Language is a level, not a mechanism"
+  - doi: 10.1098/rstb.2021.0372
+    key: liu2023alignment
+    who: Liu, Lupyan
+    claim: "people align concepts across distant domains by shared relational structure"
+    verdict: partly
+    anchor: {file: books/T-Theory/philosophy/book-philosophy.md, quote: "are tested by structure mapping (SME and MAC/FAC)"}
+    note: "the same method (structure mapping) Sherlock uses to compare claims; no claim about how people do it"
+  - doi: 10.1098/rstb.2021.0373
+    key: henningsen2023language
+    who: Henningsen-Schomers, Garagnani, Pulvermueller
+    claim: "in a brain-constrained network, labels sharpen categories and speed concept formation"
+    verdict: silent
+    note: "no model of how words shape categories"
+  - doi: 10.1098/rstb.2021.0375
+    key: dove2023language
+    who: Dove
+    claim: "language is part of embodied cognition: a tool and a neuroenhancement, not a label"
+    verdict: silent
+    note: "no account of language in cognition"

@@ -12323,12 +12323,19 @@ machine only; `python Me/reading/fetch.py`).
 - [x] THE PAPERS: all 23 in hand, each checked by the DOI printed in it (7 Dec 13:4x): 9 by the fetcher (open
       repository copies through Unpaywall, six of them the authors' submitted versions), 14 by the author by hand (PMC
       and the publisher, Winter's 0368 included). Me/reading/rstb-378-1870/papers.yaml says where each came from.
-- [ ] THE SHERLOCK TABLE (in Lean, as the backtests): each paper's main claim placed on [T]-Theory's types (the dyad
+- [x] THE SHERLOCK TABLE (in Lean, as the backtests): each paper's main claim placed on [T]-Theory's types (the dyad
       and collective levels, the seven modes, the coupling W, the 32 emotions, externalisation), marked ADDS (a
       mechanism or a prediction [T]-Theory supplies), SILENT (a gap) or CONFLICTS (a disconfirmation); the silent and
       the conflicting rows required, so it cannot only confirm. Its result, one page: what [T]-Theory does for the
       social, from outside evidence.
-- [ ] H-AL: what the chats already said about each paper's subject; the gaps, the issues, the jackpot ideas (answers
+      (8 Dec 00:xx, Copilot) DONE: registry/reading-sets/rstb-378-1870.yaml, judged from the abstracts and the books'
+      own lines (H-AL's reading not taken: it counted resemblances as mechanisms). A fourth verdict, PARTLY (the books
+      speak to one layer), so ADDS stays strict. sherlock/Reading.lean: every paper read once (against the issue's own
+      DOI list in Me), every anchor standing in its book, the counts pinned: ADDS 2 (Bolis: the Arnold tongue; Barca:
+      arousal changes temperature and coupling), PARTLY 4 (the editors, Raczaszek-Leonardi, Gandolfi, Liu), SILENT 17,
+      CONFLICTS 0. THE RESULT: [T]-Theory's social is bodies in time with each other; it names the layer of scripts
+      and expectations (the Society book) and has no account of language between people. The silence is the finding.
+- [x] H-AL: what the chats already said about each paper's subject; the gaps, the issues, the jackpot ideas (answers
       private, Me/notebooklm/hal-answers/).
       (7 Dec 14:xx, Copilot) ASKED: the 23 papers added to the H-AL theory notebook as one source (17 of 50); five
       questions, the answers in Me/notebooklm/hal-answers/hal-concepts-in-interaction-2026-12-07.md, checked against
@@ -12363,9 +12370,11 @@ machine only; `python Me/reading/fetch.py`).
       (its Lua filter reads `topic=`, the old `concept=` still), the board (its `topic:` token; `concept:` still read)
       and the development graph. Real concepts keep the word: registry/concepts, the paper affidavits. make -C
       sherlock chats (375 jobs), make -C chats check, gaps all 0, check:board pass. Still to do: the glossary lines.
-- [ ] THE TABLE AS A MAKE TARGET (the author, 15:0x: "so it does run when papers change"): `make -C sherlock reading`
+- [x] THE TABLE AS A MAKE TARGET (the author, 15:0x: "so it does run when papers change"): `make -C sherlock reading`
       rebuilt from Me/reading/<set>/papers.yaml and the verdicts (registry), each verdict with the books' own line,
       Lean checking every paper has one.
+      (8 Dec, Copilot) `make -C sherlock reading`: a file rule on reading.py, registry/reading-sets/*.yaml, the books
+      and Me/reading/*/papers.yaml, so it reruns when any changes. docs/agent/HOWTO.md#reading; procedures.yaml.
 - [ ] (7 Dec 13:1x) 20261206_230533 cyc-non-language-base: THE CASE FOR CYC, IN THE BOOKS AND PAPERS (the author: "a
       massive point, and justifies the use of OpenCyc ... papers and books should reflect this"; 13:24: "BECAUSE we
       used Cyc we get ... and ONLY: I can't find anything else remotely close: the only REALISTIC way"). Of Hurlburt's
@@ -12383,8 +12392,27 @@ machine only; `python Me/reading/fetch.py`).
       THIS ISSUE IS ITS TEST: Borghi (words as social tools) and Dove hold that language and others partly make
       abstract concepts; Langland-Hassan argues for a non-linguistic account. So the books change after the table:
       Cyc may carry the concrete concepts well and the abstract only in part, and that is to be said either way.
+      (8 Dec, Copilot) SAID, the narrow half: the Philosophy book, after "Consensus is not mathematics" (div
+      #cyc-limits): a table of constants models a consensus well and a concept in use weakly (Langland-Hassan, Shea,
+      Borghi and Fernyhough, Dove, the editors); Sherlock uses OpenCyc as a record of agreed kinds; whether such a
+      store could stand as a mode is open, SUMO and Wikidata to be tried first. The strong case (mode 3) stays open:
+      it needs the author's argument, not mine.
 - [ ] (7 Dec 13:1x) MODES 4 AND 5 ARE PARTLY INPUTS ALREADY (corrects ISS-160's "without sensors"): sensory awareness
       (4) by the microphone (cymatics' LISTEN) and sound out; feelings (5) by the Bluetooth chest strap (heart.js) and
       the seven modes and 32 emotions out. The strap is the outside measure H-AL said Varela's method needs: with the
       knobs' records held against the heart, the USM moves from an externalisation instrument towards a
       neurophenomenological method (the USM paper, stated with care).
+- [x] (7 Dec evening, the author: "For someone, me, with autism, no language between people is quite an eye opener";
+      8 Dec 00:2x: "too funny to keep private, so quote as necessary") THE LANGUAGE GAP, IN THE BOOKS (8 Dec, Copilot):
+      the Society book's new chapter "Language Between People: The Missing Layer" (#language-between-people: how
+      the gap was found, the author's reaction quoted, double empathy, three routes as open hypotheses, what would
+      count against it; three ledger rows); Rewiring's double-empathy paragraph after the Arnold-tongue research
+      design (div #double-empathy; Milton 2012); 24 entries in paper/bibliography.bib (the issue's 23, Milton).
+- [x] (8 Dec 00:2x, the author: "my psychotherapist wants a copy of the literature in a zip ... a one off mini pdf of
+      the new chapter plus any other changes, maybe sherlock review") THE SHARE NOTE (private, Me/reading/rstb-378-1870/
+      share, `make` in Git Bash): 13 pages, the chapter and both paragraphs quoted from the books by
+      `{{AddSection file#id}}` and the review table by `{{ReadingSet file}}` (new in lib/format/macros.lua), zipped
+      with the 13 open papers (CC BY 4.0) and a README; the 10 not open stay out, listed in its references by DOI.
+- [ ] THE GLOSSARY LINES: topic, concept (its three registers), type, thread.
+- [ ] docs/USM.md: the strap as the outside measure (Varela) and Barca's method (mouse-tracking curvature with resting
+      HRV) for the knobs.

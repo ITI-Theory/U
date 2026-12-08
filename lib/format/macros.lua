@@ -110,6 +110,70 @@ local function add_file(file)
   end)
 end
 
+-- {{AddSection file#id}}: one chapter or section of another document (the header with that id, down to the next
+-- header of its level or above; or a fenced div with that id), so a one-off selection quotes a book rather than copying it
+local function add_section(spec)
+  local file, id = spec:match("^(.-)#([%w%-_:%.]+)$")
+  if not file then
+    error("AddSection needs file#id, got " .. spec)
+  end
+  local blocks = add_file(file)
+  local result, level = pandoc.List:new(), nil
+  for _, block in ipairs(blocks) do
+    if level then
+      if block.t == "Header" and block.level <= level then
+        break
+      end
+      result:insert(block)
+    elseif block.t == "Div" and block.identifier == id then
+      return block.content
+    elseif block.t == "Header" and block.identifier == id then
+      level = block.level
+      result:insert(block)
+    end
+  end
+  if not level then
+    error("AddSection: no header #" .. id .. " in " .. file)
+  end
+  return result
+end
+
+-- {{ReadingSet file}}: a set of papers read against the books (registry/reading-sets/*.yaml, ISS-161) as a table:
+-- the paper (cited by its key), its claim, the verdict and the note; pandoc reads the YAML, Lean checks it
+local function reading_set(file)
+  local input = PANDOC_STATE.input_files[1]
+  local source = path.normalize(path.join({ path.directory(input), file }))
+  local handle, message = io.open(source)
+  if not handle then
+    error("Cannot read ReadingSet source " .. source .. ": " .. message)
+  end
+  local content = handle:read("*a")
+  handle:close()
+  local meta = pandoc.read("---\n" .. content .. "\n---\n", "markdown").meta
+  local function cell(md)
+    return pandoc.read(md, "markdown").blocks
+  end
+  local rows = {}
+  for _, p in ipairs(meta.papers or {}) do
+    local paper = p.key and ("@" .. pandoc.utils.stringify(p.key))
+      or (pandoc.utils.stringify(p.who) .. " (" .. pandoc.utils.stringify(p.doi) .. ")")
+    table.insert(rows, {
+      cell(paper),
+      cell(pandoc.utils.stringify(p.claim)),
+      cell("**" .. pandoc.utils.stringify(p.verdict) .. "**"),
+      cell(pandoc.utils.stringify(p.note or "")),
+    })
+  end
+  local simple = pandoc.SimpleTable(
+    {},
+    { pandoc.AlignLeft, pandoc.AlignLeft, pandoc.AlignLeft, pandoc.AlignLeft },
+    { 0.24, 0.30, 0.10, 0.36 },
+    { cell("Paper"), cell("Its main claim"), cell("Verdict"), cell("What the books do with it") },
+    rows
+  )
+  return { pandoc.utils.from_simple_table(simple) }
+end
+
 local function insert_pdf(file, recto)
   if not FORMAT:match("latex") then
     return pandoc.List:new()
@@ -372,6 +436,16 @@ function Para(element)
   local file = text:match("^{{AddFile%s+(.+)}}$")
   if file then
     return add_file(file)
+  end
+
+  local section = text:match("^{{AddSection%s+(.+)}}$")
+  if section then
+    return add_section(section)
+  end
+
+  local set = text:match("^{{ReadingSet%s+(.+)}}$")
+  if set then
+    return reading_set(set)
   end
 
   if text == "{{AddPage}}" then

@@ -127,6 +127,19 @@ the journeys' findings pinned) and prints the coverage against 20 places a level
 (copied to the app's public/model). A new page, stop or place: add it to registry/usm.yaml, or the build fails
 (`one_model`). The architecture and the rules: docs/drafts/ISS-160-usm-architecture.md.
 
+## reading: read a set of papers against the books
+
+A set (a journal issue, a reading list) goes in `registry/reading-sets/SET.yaml`: one row a paper, its DOI and `key`
+(its entry in paper/bibliography.bib), who, its main claim (a paraphrase of the abstract), a verdict (adds, partly,
+silent, conflicts) and, unless silent, an `anchor`: a book file and a quote of the books' own words. The papers stay
+private in `Me/reading/SET/` (`python Me/reading/fetch.py`: Crossref, Unpaywall, Europe PMC; what it cannot get, the
+author downloads by hand; papers.yaml records each one's source and licence). `make -C sherlock reading`:
+sherlock/reading.py copies the rows, finds each quote's line, and takes the issue's own DOI list from Me; Reading.lean
+decides (every paper read once, every anchor standing, the counts pinned). Judge from the abstracts and the books
+yourself: H-AL's readings count resemblances as mechanisms and invent conflicts. In a document: `{{ReadingSet FILE}}`
+prints the table, `{{AddSection FILE#id}}` quotes a book's chapter or a fenced div (lib/format/macros.lua); a one-off
+note built that way: Me/reading/rstb-378-1870/share (`make`, Git Bash). ISS-161.
+
 ## sweep: press every button of every view
 
 `npm run check:buttons`, on a frozen build so a file save does not reload the page: `npx vite build --outDir

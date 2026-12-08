@@ -16,7 +16,7 @@ NEXTKB_URL := https://www.qrg.northwestern.edu/nextkb/nextkb_files_20190107.zip
 NEXTKB_ZIP := $(RAW)/nextkb_files_20190107.zip
 NEXTKB_SHA := 5489856b64c9db1c69965ecb6a9a82382ddffd3fdf76c571b8bbde97405d7b79
 
-.PHONY: usm semtrans-check generators anymap geotime moviefacts sitemap thinkers before-after bait-floors book-floors nlm-pack names devgraph footprint how cite chat-pages chat-markup usc-lsp layer-check equations-match ai-use cover-letters counts-check axioms usm-links field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
+.PHONY: usm reading semtrans-check generators anymap geotime moviefacts sitemap thinkers before-after bait-floors book-floors nlm-pack names devgraph footprint how cite chat-pages chat-markup usc-lsp layer-check equations-match ai-use cover-letters counts-check axioms usm-links field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
 
 help:
 	$(info Sherlock (ISS-055), outputs in bld/sherlock/)
@@ -43,6 +43,7 @@ help:
 	$(info   tags        the {{usc:...}} tags in the originals (chats, ISSUES.md): checked, as Lean, joined to the issues (ISS-126))
 	$(info   equations   every equation of the papers, books and levels, classed and matched to its Lean (ISS-128; minutes))
 	$(info   usm         the USM as a model: options from 4D up, what each shows, which papers nothing shows (ISS-127))
+	$(info   reading     papers read against the books: each once, anchors standing, counts (ISS-161))
 	$(info   app-audit   USC on the Soma Machine: screenshots, OCR, the page's text, checked in Lean (LEVELS="..."; Windows OCR; ISS-127))
 	$(info   links       the linker: papers, issues, chats and the method's rows in one graph; what nothing links to (ISS-126))
 	$(info   chats       the chats as Lean models: Me/chats and their affidavits (FILES="..." limits it); private, built in bld/)
@@ -466,6 +467,12 @@ usm:
 thinkers:
 	$(PYTHON) thinkers.py
 	LEAN_NUM_THREADS=2 lake build ThinkersQueries
+
+# Papers read against the books (ISS-161): each read once, each anchor standing in its book, the counts
+$(KB)/ReadingData.lean: reading.py $(wildcard ../registry/reading-sets/*.yaml) $(wildcard ../books/T-Theory/*/book-*.md) $(wildcard $(ROOT)/../../Me/reading/*/papers.yaml)
+	$(PYTHON) reading.py
+reading: $(KB)/ReadingData.lean
+	LEAN_NUM_THREADS=2 lake build Reading
 
 GEOTIME_URL := https://raw.githubusercontent.com/i-c-stratigraphy/chart/main/chart.ttl
 geotime:
