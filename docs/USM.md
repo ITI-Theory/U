@@ -38,10 +38,12 @@ phenomena of inner experience, unsymbolized thinking is a definite thought with 
 it as a chain from one concept to another, each step a typed relation, no word needed at any step (the Philosophy
 book; *Path-Sensitive Transition Dynamics*, "A thought as a path"; an open hypothesis). The stress of moving along it
 sits at its end, along the way, or both, and is set on the knobs. Today the thought chamber draws a plan's options as
-paths leaving it, the one travelled before grooved and brighter. To come: + THOUGHT in the flight plan, a waypoint
-that is a chain through the concept network, shown folded as one waypoint (as an airway is one line of a real plan)
-and unfolded on a tap, flown link by link; and the EFB's MAP as a technical chart: the route's profile, thoughts as
-airways, each leg's stress as line weight, and a printable nav log.
+paths leaving it, the one travelled before grooved and brighter. In the EFB's FLIGHT PLAN, + THOUGHT adds a waypoint
+that is a chain from one concept to another (the Any map's OpenCyc concepts, joined through their nearest shared
+kind), folded as one waypoint, as an airway is one line of a real plan, and unfolded on a tap; the cockpit flies it in
+place, link by link, across the glass. The EFB's MAP is the route map: the profile with the levels for altitudes,
+thoughts as airways drawn as heavy as each link's stress, the conditions, a nav log, and PRINT (`npm run
+check:thought`).
 
 ## Optional: the heart strap
 

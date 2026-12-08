@@ -1,0 +1,83 @@
+// thought-check.mjs: A THOUGHT AS A PATH (ISS-162), in a real browser. The chain between two concepts (anymap.json's
+// OpenCyc kind-of paths) and its stress at the end, along the way, or both (P25's action); in the EFB, + THOUGHT as a
+// waypoint, folded as one line and unfolded on a tap; THE ROUTE MAP (the profile as a chart: the thought an airway, the
+// nav log, PRINT); and the cockpit flying it in place, link by link, then taking it off the plan. Screenshots to
+// bld/thought/. Usage: npm run check:thought. Exit 1 on any failure or page error.
+import { mkdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createServer } from 'vite';
+import { chromium } from 'playwright';
+import { chainBetween, linkStress, action, thoughtStep } from '../thought-paths.js';
+
+const appDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const out = path.resolve(appDir, '../../../../bld/thought');
+await mkdir(out, { recursive: true });
+let failed = 0;
+const ok = (cond, what) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${what}`); if (!cond) failed++; };
+
+// THE CHAIN AND ITS STRESS, without a browser
+const { paths } = JSON.parse(await readFile(path.join(appDir, 'public/model/anymap.json'), 'utf8'));
+const names = Object.keys(paths);
+const chain = chainBetween(paths, 'LimbicSystem', 'FourthVentricle');
+ok(chain?.map(c => c.concept).join(' ') === 'LimbicSystem SolidTangibleThing VentricleOfBrain FourthVentricle'
+  && chain.map(c => c.rel).join('|') === '|is a kind of|has the kind|has the kind', 'a chain: up to the shared kind, down to p, each link typed');
+ok(names.every(a => names.every(b => chainBetween(paths, a, b))), `every two of the ${names.length} concepts joined by a chain`);
+const [e, a, b] = ['end', 'along', 'both'].map(w => linkStress(3, w, 0.8));
+ok(e.join() === '0,0,0.8' && a.join() === '0.8,0.8,0.8' && b.join() === '0.4,0.4,0.8' && action(a) > action(b) && action(b) > action(e),
+  'the stress: at the end (Phi), along the way (the integral of L), both; S ordered');
+
+const server = await createServer({ root: appDir, logLevel: 'error', server: { host: '127.0.0.1', port: 0 } });
+await server.listen();
+const base = `http://127.0.0.1:${server.httpServer.address().port}`;
+const browser = await chromium.launch({ channel: 'chromium', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+const errors = [];
+page.on('pageerror', err => errors.push(String(err)));
+try {
+  // THE EFB: + THOUGHT, folded and unfolded
+  await page.goto(`${base}/efb.html`);
+  await page.waitForFunction(() => window.efb?.concepts > 0, null, { timeout: 60000 });
+  await page.evaluate(() => { localStorage.setItem('soma-route', JSON.stringify([{ view: 'level=whole-brain-cemi', from: 'check' }])); window.efb.app = 'plan'; });
+  await page.selectOption('[data-pick="ta"]', 'LimbicSystem');
+  await page.selectOption('[data-pick="tp"]', 'FourthVentricle');
+  await page.selectOption('[data-pick="tw"]', 'both');
+  await page.fill('[data-pick="tx"]', '0.8');
+  await page.click('[data-do="thought"]');
+  const r = await page.evaluate(() => window.efb.route);
+  ok(r.length === 2 && r[1].thought?.chain.length === 4 && r[1].thought.where === 'both' && r[1].view === 'thought=LimbicSystem~FourthVentricle',
+    `+ THOUGHT: a waypoint, the chain a to p (${r[1]?.label})`);
+  ok(await page.evaluate(() => document.querySelectorAll('.tag.thought').length === 1 && document.querySelectorAll('tr.sub').length === 0), 'in the plan: one line, folded');
+  await page.click('.fold[data-fold="1"]');
+  ok(await page.evaluate(() => document.querySelectorAll('tr.sub').length === 4 && document.querySelectorAll('tr.sub .stress').length === 3), 'tapped: unfolded, its 4 concepts and 3 links by their stress');
+  await page.screenshot({ path: path.join(out, 'plan.png') });
+  // THE ROUTE MAP
+  await page.evaluate(() => { window.efb.app = 'map'; });
+  const m = await page.evaluate(() => ({ airway: document.querySelectorAll('svg g[data-fold]').length, links: document.querySelectorAll('svg g[data-fold] line').length,
+    log: [...document.querySelectorAll('table.navlog tbody tr')].map(tr => tr.children[1].textContent), print: Boolean(document.querySelector('[data-do="print"]')) }));
+  ok(m.airway === 1 && m.links >= 4 && m.log.join() === 'ZOOM,THOUGHT' && m.print, `the route map: the thought an airway (${m.links} strokes, the end bar), the nav log ${m.log.join(', ')}, PRINT`);
+  await page.screenshot({ path: path.join(out, 'map.png') });
+  await page.emulateMedia({ media: 'print' });
+  ok(await page.evaluate(() => getComputedStyle(document.querySelector('.efb__side')).display === 'none'), 'printed: the chart and the nav log only');
+  await page.screenshot({ path: path.join(out, 'map-print.png') });
+  await page.emulateMedia({ media: 'screen' });
+  // THE COCKPIT flies it in place, link by link, then takes it off the plan
+  await page.evaluate(step => localStorage.setItem('soma-route', JSON.stringify([step])), thoughtStep(chain, 'end', 0.9, 'check'));
+  await page.goto(`${base}/ship.html?view=cockpit&level=whole-brain-cemi&tourspeed=8`);
+  await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null, { timeout: 120000 });
+  await page.evaluate(() => new BroadcastChannel('soma-cockpit').postMessage({ type: 'run', cmd: 'start' }));
+  await page.waitForFunction(() => window.ship.cockpit.cockpit3d.tour?.phase === 'thought', null, { timeout: 90000 });
+  const fl = await page.evaluate(() => ({ text: document.querySelector('.cp3-thought')?.textContent ?? '', level: window.ship.cockpit.level }));
+  ok(/THOUGHT/.test(fl.text) && /fourth ventricle/.test(fl.text) && fl.level === 'whole-brain-cemi', `the cockpit: the thought flown in place (${fl.text.slice(0, 70)})`);
+  await page.screenshot({ path: path.join(out, 'cockpit.png') });
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('soma-route') || '[]').length === 0, null, { timeout: 60000 });
+  ok(await page.evaluate(() => window.ship.cockpit.cockpit3d.tour.log.includes('thought') && document.querySelector('.cp3-thought').hidden), 'flown: the waypoint off the plan, the glass clear');
+  ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
+} catch (err) {
+  ok(false, `the check ran to the end (${err.message.split('\n')[0]})`);
+} finally {
+  await browser.close();
+  await server.close();
+}
+console.log(failed ? `thought check: ${failed} FAILED` : 'thought check: PASS');
+process.exit(failed ? 1 : 0);

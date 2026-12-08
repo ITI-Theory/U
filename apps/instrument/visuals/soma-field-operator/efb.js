@@ -3,9 +3,11 @@
 // part of the EFB ... a route is a series of waypoints, a waypoint can also be a zoom change, otherwise like a normal
 // nav system"). MSFS's Electronic Flight Bag in the Soma Machine's terms: a tablet with a sidebar and a dock of apps.
 //   FLIGHT PLAN  MY ROUTE (tour.js's `soma-route`, the same route the app, the worlds and the [T]-Elevator show) as
-//                waypoints: each a ZOOM (a level), a WORLD (a target) and/or a PLACE (a stop in the app); add, move, drop;
+//                waypoints: each a ZOOM (a level), a WORLD (a target) and/or a PLACE (a stop in the app), or a THOUGHT (a
+//                chain of concepts a to p, ISS-162: folded as one waypoint, unfolded on a tap); add, move, drop;
 //                NEXT LEG sequences the cockpit to the next waypoint
-//   MAP          the vertical profile: the route through the 21 levels, where we are, the legs flown
+//   MAP          THE ROUTE MAP (the author, 8 Dec: "one screen ... keep it a technical chart"): the vertical profile, the
+//                levels for altitudes; thoughts as airways, each link's stress as line weight; the nav log; PRINT
 //   WORLDS       the five made-up worlds, one the target
 //   NAV LOG      the legs flown this flight
 //   SETTINGS     the cockpit's right gauge; START: THE COCKPIT
@@ -16,6 +18,7 @@ import { MAP } from './pages.js';
 import { START_KEY } from './start.js';
 import { bioLook, setBioLook, onBioLook } from './bio-look.js';
 import { DEFAULT_ROUTE, MAGIC_ROUTE } from './route-default.js';
+import { loadConcepts, chainBetween, linkStress, action, words, thoughtStep, isThought, WHERE } from './thought-paths.js';
 
 const params = new URLSearchParams(location.search);
 if (params.get('embed') === '1') document.body.classList.add('embed');
@@ -37,6 +40,9 @@ const PLACES = MAP.flatMap(s => s.stops.map(x => ({ stop: x.stop, title: x.title
 let st = null;                      // the cockpit's state, while it answers
 let lastHeard = 0;
 let app = params.get('app') || 'plan';
+let concepts = null;                // the concepts a thought can pass through (thought-paths.js)
+const unfolded = new Set();         // the thought waypoints shown unfolded, by index
+loadConcepts().then(c => { concepts = c; render(); }).catch(() => {});
 const floors = () => st?.floors ?? ownLevels;
 const worlds = () => st?.worlds ?? ownWorlds;
 const live = () => st && Date.now() - lastHeard < 6000;
@@ -49,6 +55,10 @@ const tell = m => { line?.postMessage(m); setTimeout(hello, 200); };
 
 // a waypoint, read: its level, world and place, and how it is named
 function waypoint(step) {
+  if (isThought(step)) {
+    const th = step.thought, ls = linkStress(th.chain.length - 1, th.where, th.amount);
+    return { fi: -1, thought: th, links: ls, S: action(ls), name: step.label ?? step.view, view: step.view ?? '' };
+  }
   const q = new URLSearchParams(step.view ?? '');
   const fi = floors().findIndex(f => f.id === q.get('level'));
   const w = worlds().find(x => x.id === q.get('world'));
@@ -84,8 +94,8 @@ function plan() {
   let prev = here, nextShown = false;
   const rows = route.map((step, k) => {
     const wp = waypoint(step);
-    const tags = `${wp.fi >= 0 ? '<span class="tag zoom">ZOOM</span>' : ''}${wp.w ? '<span class="tag world">WORLD</span>' : ''}${wp.place ? '<span class="tag place">PLACE</span>' : ''}`;
-    const flies = (wp.fi >= 0 && wp.fi !== here) || (wp.w && (!live() || wp.w.id !== st.world));
+    const tags = `${wp.fi >= 0 ? '<span class="tag zoom">ZOOM</span>' : ''}${wp.w ? '<span class="tag world">WORLD</span>' : ''}${wp.place ? '<span class="tag place">PLACE</span>' : ''}${wp.thought ? '<span class="tag thought">THOUGHT</span>' : ''}`;
+    const flies = (wp.fi >= 0 && wp.fi !== here) || (wp.w && (!live() || wp.w.id !== st.world)) || Boolean(wp.thought);
     const isNext = live() && flies && !nextShown;
     if (isNext) nextShown = true;
     const delta = wp.fi >= 0 && prev >= 0 ? decades(prev, wp.fi) : '';
@@ -93,15 +103,25 @@ function plan() {
     // GO flies the cockpit there (never leaves it: the author, 3 Dec); off the cockpit, the place opens in the app
     const go = live() ? `<button class="btn mini" data-goto="${k}" title="Fly there: the waypoints before it are passed">GO ▸</button>`
       : wp.place ? `<a class="btn mini" href="./index.html#${esc(wp.view)}" title="Open this place in the app">OPEN ▸</a>` : '';
-    return `<tr class="${isNext ? 'is-next' : ''}"><td>${String(k + 1).padStart(2, '0')}</td><td>${tags}</td><td>${esc(wp.name)} ${go}</td>
-      <td>${wp.fi >= 0 ? `${wp.fi + 1} · ${esc(floors()[wp.fi].scale)}` : '—'}</td><td>${delta}</td><td>${isNext ? 'NEXT' : ''}</td>
-      <td><button class="btn mini" data-move="${k}:-1" title="Earlier">▲</button> <button class="btn mini" data-move="${k}:1" title="Later">▼</button> <button class="btn mini" data-drop="${k}" title="Drop">✕</button></td></tr>`;
+    const name = wp.thought ? `<span class="fold" data-fold="${k}" title="Unfold or fold the thought's inner route">${unfolded.has(k) ? '▾' : '▸'} ${esc(wp.name)}</span> <small>${wp.links.length} LINKS · ${esc(WHERE.find(x => x[0] === wp.thought.where)?.[1] ?? '')} · S ${wp.S.toFixed(1)}</small>` : esc(wp.name);
+    const inner = wp.thought && unfolded.has(k) ? wp.thought.chain.map((c, i) => `<tr class="sub"><td></td><td></td><td>${i ? `<i>${esc(c.rel)}</i> ` : ''}${esc(words(c.concept))}</td>
+      <td colspan="4">${i ? `<span class="stress" style="width:${Math.round(4 + 60 * wp.links[i - 1])}px" title="the stress on this link: ${wp.links[i - 1].toFixed(2)}"></span>` : ''}</td></tr>`).join('') : '';
+    return `<tr class="${isNext ? 'is-next' : ''}"><td>${String(k + 1).padStart(2, '0')}</td><td>${tags}</td><td>${name} ${go}</td>
+      <td>${wp.fi >= 0 ? `${wp.fi + 1} · ${esc(floors()[wp.fi].scale)}` : wp.thought ? 'IN PLACE' : '—'}</td><td>${delta}</td><td>${isNext ? 'NEXT' : ''}</td>
+      <td><button class="btn mini" data-move="${k}:-1" title="Earlier">▲</button> <button class="btn mini" data-move="${k}:1" title="Later">▼</button> <button class="btn mini" data-drop="${k}" title="Drop">✕</button></td></tr>${inner}`;
   }).join('');
   const levelOpts = floors().map((f, i) => `<option value="${f.id}">${i + 1} · ${esc(f.label)}</option>`).reverse().join('');
   const worldOpts = worlds().map(w => `<option value="${w.id}">${esc(w.name)} · ${esc(w.kind)}</option>`).join('');
   const placeOpts = PLACES.map(p => `<option value="${p.stop}">${esc(p.section)} · ${esc(p.title)}</option>`).join('');
+  const conceptOpts = sel => (concepts?.concepts ?? []).map(c => `<option value="${esc(c)}" ${c === sel ? 'selected' : ''}>${esc(words(c))}</option>`).join('');
+  // + THOUGHT: a chain from a to p through the concepts, its stress set on its own knob (where it sits, how hard)
+  const thoughtAdd = concepts ? `<span class="thought-add"><select data-pick="ta" title="The thought starts at">${conceptOpts('LimbicSystem')}</select> →
+      <select data-pick="tp" title="and ends at">${conceptOpts('HumanBody')}</select>
+      <select data-pick="tw" title="Where the stress sits">${WHERE.map(([id, n]) => `<option value="${id}">${n}</option>`).join('')}</select>
+      <input type="range" data-pick="tx" min="0" max="1" step="0.05" value="0.5" title="How hard: the stress, set on its own knob" />
+      <button class="btn" data-do="thought">+ THOUGHT</button></span>` : '';
   return `<h1>FLIGHT PLAN <small>MY ROUTE · ${route.length} WAYPOINT${route.length === 1 ? '' : 'S'}</small></h1>
-    <p class="efb__sub">A route is a series of waypoints; a waypoint is a ZOOM (a level), a WORLD (a target) or a PLACE in the app, or more than one. The cockpit flies the zooms and the worlds; NEXT LEG goes to the next waypoint and takes it off the plan.</p>
+    <p class="efb__sub">A route is a series of waypoints; a waypoint is a ZOOM (a level), a WORLD (a target) or a PLACE in the app, or more than one; or a THOUGHT, a chain of concepts from one to another, folded as one waypoint as an airway is one line of a plan (tap it to unfold). The cockpit flies the zooms and the worlds, and a thought link by link where it is; NEXT LEG goes to the next waypoint and takes it off the plan.</p>
     <table><thead><tr><th>#</th><th>TYPE</th><th>WAYPOINT</th><th>LEVEL · SCALE</th><th>Δ</th><th></th><th></th></tr></thead>
     <tbody>${live() ? `<tr class="is-now"><td>▶</td><td><span class="tag zoom">NOW</span></td><td>${esc(floors()[here]?.label.toUpperCase())}${st.world ? ` · ${esc(worlds().find(w => w.id === st.world)?.name)}` : ''}</td><td>${here + 1} · ${esc(floors()[here]?.scale)}</td><td></td><td>HERE</td><td></td></tr>` : ''}
     ${rows || '<tr><td colspan="7">No waypoints yet: add one below, or build a route in the app (MY ROUTE).</td></tr>'}</tbody></table>
@@ -110,22 +130,53 @@ function plan() {
       <select data-pick="floor">${levelOpts}</select><button class="btn" data-do="floor">+ ZOOM</button>
       <select data-pick="world">${worldOpts}</select><button class="btn" data-do="world">+ WORLD</button>
       <select data-pick="place">${placeOpts}</select><button class="btn" data-do="place">+ PLACE</button>
+      ${thoughtAdd}
       <button class="btn" data-do="clear">CLEAR</button><button class="btn" data-do="default" title="${esc(DEFAULT_ROUTE.name)}">LOAD: EXPEDITION 01 · THE GRAND TOUR</button><button class="btn" data-do="magic" title="${esc(MAGIC_ROUTE.name)}">LOAD: EXPEDITION 02 · THE MAGICAL TRIP</button></div>`;
 }
 
-// the vertical profile: x the waypoints in order, y the floors (the largest at the top), where we are and the legs flown
+// THE ROUTE MAP: the vertical profile as a technical chart. x the waypoints in order, y the levels (the largest at the
+// top, as altitudes); a thought is an airway flown in place at the level before it, its links drawn by their stress
+// (line weight), a bar at its end when the stress sits there; tap it to unfold its concepts. Under it, the nav log.
 function map() {
-  const fl = floors(), n = fl.length, route = readRoute().map(waypoint).filter(w => w.fi >= 0);
+  const fl = floors(), n = fl.length, steps = readRoute().map(waypoint);
   const here = live() ? fl.findIndex(f => f.id === st.floor) : -1;
-  const pts = [...(here >= 0 ? [{ fi: here, name: 'NOW' }] : []), ...route.map(w => ({ fi: w.fi, name: w.name }))];
-  const Wd = 760, Hd = 420, x0 = 210, x1 = Wd - 30, y = i => 20 + (n - 1 - i) * ((Hd - 40) / (n - 1));
-  const x = k => pts.length < 2 ? (x0 + x1) / 2 : x0 + k * (x1 - x0) / (pts.length - 1);
-  const grid = fl.map((f, i) => `<line x1="${x0 - 8}" y1="${y(i)}" x2="${x1}" y2="${y(i)}" stroke="#141b28" /><text x="${x0 - 12}" y="${y(i) + 3}" text-anchor="end" fill="${i === here ? '#39ff9e' : '#7d88a6'}">${i + 1} ${esc(f.label.toUpperCase().slice(0, 22))}</text>`).join('');
-  const path = pts.map((p, k) => `${x(k)},${y(p.fi)}`).join(' ');
-  const dots = pts.map((p, k) => `<circle cx="${x(k)}" cy="${y(p.fi)}" r="${k === 0 && here >= 0 ? 7 : 5}" fill="${k === 0 && here >= 0 ? '#39ff9e' : '#5ee7ff'}" /><text x="${x(k)}" y="${y(p.fi) - 10}" text-anchor="middle" fill="#c9d4f2">${esc(String(p.name).slice(0, 14))}</text>`).join('');
-  return `<h1>MAP <small>THE VERTICAL PROFILE: THE ROUTE THROUGH THE 21 LEVELS</small></h1>
-    <p class="efb__sub">As MSFS's vertical profile, with the zoom for the height: each waypoint a point at its level, the legs between them.</p>
-    <svg viewBox="0 0 ${Wd} ${Hd}" width="100%" style="max-height:62vh">${grid}${pts.length > 1 ? `<polyline points="${path}" fill="none" stroke="#ff9a2e" stroke-width="2.5" />` : ''}${dots}</svg>`;
+  const brain = fl.findIndex(f => /brain/.test(f.id));
+  let at = here >= 0 ? here : steps.find(w => w.fi >= 0)?.fi ?? (brain >= 0 ? brain : Math.floor(n / 2));
+  const pts = [...(here >= 0 ? [{ fi: here, name: 'NOW', k: -1 }] : [])];
+  steps.forEach((w, k) => { if (w.fi >= 0) { at = w.fi; pts.push({ fi: w.fi, name: w.name, k }); } else if (w.thought) pts.push({ fi: at, name: w.name, k, th: w }); });
+  const Wd = 900, Hd = 440, x0 = 250, x1 = Wd - (pts.at(-1)?.th ? 130 : 40), y = i => 22 + (n - 1 - i) * ((Hd - 50) / Math.max(1, n - 1));
+  const slot = pts.length < 2 ? 0 : (x1 - x0) / (pts.length - 1);
+  const x = k => pts.length < 2 ? (x0 + x1) / 2 : x0 + k * slot;
+  const half = Math.max(24, Math.min(90, slot * 0.38));
+  const ends = pts.map((p, k) => p.th ? [x(k) - half, x(k) + half] : [x(k), x(k)]);
+  const grid = fl.map((f, i) => `<line x1="${x0 - 8}" y1="${y(i)}" x2="${x1 + 20}" y2="${y(i)}" stroke="#141b28" /><text x="${x0 - 12}" y="${y(i) + 3}" text-anchor="end" fill="${i === here ? '#39ff9e' : '#7d88a6'}">${i + 1} ${esc(f.label.toUpperCase().slice(0, 22))}</text>`).join('');
+  const legs = pts.slice(1).map((p, k) => `<line x1="${ends[k][1]}" y1="${y(pts[k].fi)}" x2="${ends[k + 1][0]}" y2="${y(p.fi)}" stroke="#ff9a2e" stroke-width="2.5" />`).join('');
+  const marks = pts.map((p, k) => {
+    const cx = x(k), cy = y(p.fi);
+    if (!p.th) return `<circle cx="${cx}" cy="${cy}" r="${p.k < 0 ? 7 : 5}" fill="${p.k < 0 ? '#39ff9e' : '#5ee7ff'}" /><text x="${cx}" y="${cy - 10}" text-anchor="${k === 0 ? 'start' : 'middle'}" fill="#c9d4f2">${esc(String(p.name).slice(0, 16))}</text>`;
+    const th = p.th, L = th.links.length, [a, b] = ends[k], open = unfolded.has(p.k);
+    const tl = `◇ ${String(th.name).toUpperCase().slice(0, 34)}`, tw = 14 + 6.2 * tl.length;
+    const segs = th.links.map((s, i) => `<line x1="${a + (b - a) * i / L}" y1="${cy}" x2="${a + (b - a) * (i + 1) / L}" y2="${cy}" stroke="#c8a2ff" stroke-width="${(1.5 + 7 * s).toFixed(1)}" stroke-linecap="butt" />`).join('');
+    const endBar = th.thought.where !== 'along' ? `<line x1="${b}" y1="${cy - 5 - 12 * th.thought.amount}" x2="${b}" y2="${cy + 5 + 12 * th.thought.amount}" stroke="#c8a2ff" stroke-width="3" />` : '';
+    const ticks = open ? th.thought.chain.map((c, i) => { const tx = a + (b - a) * i / L; return `<circle cx="${tx}" cy="${cy}" r="2.6" fill="#05070c" stroke="#c8a2ff" /><text x="${tx}" y="${cy + 12}" transform="rotate(40 ${tx} ${cy + 12})" fill="#a99bd0" style="font-size:8px">${esc(words(c.concept).slice(0, 26))}</text>`; }).join('') : '';
+    return `<g data-fold="${p.k}" style="cursor:pointer"><title>${esc(th.name)}: ${L} links, S ${th.S.toFixed(1)} (tap to ${open ? 'fold' : 'unfold'})</title><rect x="${a - 4}" y="${cy - 26}" width="${b - a + 8}" height="${open ? 80 : 40}" fill="transparent" />${segs}${endBar}
+      <rect x="${(a + b) / 2 - tw / 2}" y="${cy - 26}" width="${tw}" height="14" rx="3" fill="#120d1e" stroke="#c8a2ff" stroke-width="0.8" /><text x="${(a + b) / 2}" y="${cy - 16}" text-anchor="middle" fill="#e6dcff">${esc(tl)}</text>${ticks}</g>`;
+  }).join('');
+  const era = st?.era ?? null;
+  let weather = null; try { weather = localStorage.getItem('soma-weather'); } catch { /* private mode */ }
+  let prev = here;
+  const logRows = steps.map((w, k) => {
+    const kind = w.thought ? 'THOUGHT' : [w.fi >= 0 && 'ZOOM', w.w && 'WORLD', w.place && 'PLACE'].filter(Boolean).join('+') || '—';
+    const d = w.fi >= 0 && prev >= 0 ? decades(prev, w.fi) : ''; if (w.fi >= 0) prev = w.fi;
+    const stress = w.thought ? `${WHERE.find(x => x[0] === w.thought.where)?.[1] ?? ''} · ${w.thought.amount.toFixed(2)} · S ${w.S.toFixed(1)}` : '';
+    return `<tr><td>${String(k + 1).padStart(2, '0')}</td><td>${kind}</td><td>${esc(w.name)}${w.thought ? ` <small>(${w.links.length} links)</small>` : ''}</td><td>${w.fi >= 0 ? `${w.fi + 1} ${esc(fl[w.fi].label.toUpperCase())}` : w.thought ? 'IN PLACE' : '—'}</td><td>${d}</td><td>${stress}</td></tr>`;
+  }).join('');
+  return `<h1>MAP <small>THE ROUTE MAP · THE VERTICAL PROFILE THROUGH THE ${n} LEVELS</small></h1>
+    <p class="efb__sub">As MSFS's vertical profile, the zoom for the altitude: each waypoint at its level, the legs between them. A thought is an airway flown in place: its line as heavy as each link's stress, a bar at its end when the stress sits there; tap it to unfold its concepts.</p>
+    <svg viewBox="0 0 ${Wd} ${Hd}" width="100%" style="max-height:58vh">${grid}${legs}${marks}</svg>
+    <p class="chart-cond">CONDITIONS · THE ERA <b>${esc(era ?? 'today')}</b> · THE WEATHER INSIDE <b>${esc(weather ?? 'not set')}</b> · ${steps.length} WAYPOINT${steps.length === 1 ? '' : 'S'}</p>
+    <table class="navlog"><thead><tr><th>#</th><th>KIND</th><th>WAYPOINT</th><th>LEVEL</th><th>Δ</th><th>STRESS</th></tr></thead><tbody>${logRows || '<tr><td colspan="6">No waypoints: build the plan in FLIGHT PLAN.</td></tr>'}</tbody></table>
+    <div class="bar noprint"><button class="btn" data-do="print" title="The chart and the nav log on one sheet">⎙ PRINT</button></div>`;
 }
 
 // SHIP: what the console's screens did, in the EFB now (the author: "all in the EFB")
@@ -169,9 +220,10 @@ function settings() {
 
 root.addEventListener('click', e => {
   const a = e.target.closest('[data-app]'); if (a) { app = a.dataset.app; render(); return; }
+  const fo = e.target.closest('[data-fold]'); if (fo) { const k = Number(fo.dataset.fold); if (unfolded.has(k)) unfolded.delete(k); else unfolded.add(k); render(); return; }
   const mv = e.target.closest('[data-move]');
-  if (mv) { const [k, d] = mv.dataset.move.split(':').map(Number), r = readRoute(), j = k + d; if (j >= 0 && j < r.length) { [r[k], r[j]] = [r[j], r[k]]; writeRoute(r); } return; }
-  const dr = e.target.closest('[data-drop]'); if (dr) { const r = readRoute(); r.splice(Number(dr.dataset.drop), 1); writeRoute(r); return; }
+  if (mv) { const [k, d] = mv.dataset.move.split(':').map(Number), r = readRoute(), j = k + d; if (j >= 0 && j < r.length) { [r[k], r[j]] = [r[j], r[k]]; unfolded.clear(); writeRoute(r); } return; }
+  const dr = e.target.closest('[data-drop]'); if (dr) { const r = readRoute(); r.splice(Number(dr.dataset.drop), 1); unfolded.clear(); writeRoute(r); return; }
   const tg = e.target.closest('[data-target]'); if (tg) { tell({ type: 'world', id: tg.dataset.target }); return; }
   const gt = e.target.closest('[data-goto]'); if (gt) { tell({ type: 'goto', k: Number(gt.dataset.goto) }); return; }
   const ac = e.target.closest('[data-act]'); if (ac) { tell({ type: 'act', act: ac.dataset.act }); return; }
@@ -185,7 +237,12 @@ root.addEventListener('click', e => {
   else if (b.dataset.do === 'floor') add(`level=${pick('floor')}`);
   else if (b.dataset.do === 'world') add(`world=${pick('world')}`);
   else if (b.dataset.do === 'place') add(`voyage=${pick('place')}`);
-  else if (b.dataset.do === 'clear') writeRoute([]);
+  else if (b.dataset.do === 'thought' && concepts) {
+    const chain = chainBetween(concepts.paths, pick('ta'), pick('tp'));
+    if (chain && chain.length > 1) writeRoute([...readRoute(), thoughtStep(chain, pick('tw'), Number(pick('tx')))]);
+  }
+  else if (b.dataset.do === 'print') print();
+  else if (b.dataset.do === 'clear') { unfolded.clear(); writeRoute([]); }
   else if (b.dataset.do === 'default' || b.dataset.do === 'magic') { const R = b.dataset.do === 'magic' ? MAGIC_ROUTE : DEFAULT_ROUTE; if (live()) tell({ type: 'default', key: R.key }); else writeRoute(R.waypoints.map(w => ({ ...w, from: R.id }))); }
 });
 root.addEventListener('change', e => {
@@ -196,4 +253,4 @@ root.addEventListener('change', e => {
 addEventListener('storage', e => { if (e.key === ROUTE) render(); });
 onBioLook(() => { if (app === 'settings') render(); });
 render();
-window.efb = { get app() { return app; }, set app(a) { app = a; render(); }, get live() { return Boolean(live()); }, get route() { return readRoute(); } };
+window.efb = { get app() { return app; }, set app(a) { app = a; render(); }, get live() { return Boolean(live()); }, get route() { return readRoute(); }, get concepts() { return concepts?.concepts.length ?? 0; }, get unfolded() { return [...unfolded]; } };

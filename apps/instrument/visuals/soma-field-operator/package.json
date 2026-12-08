@@ -23,6 +23,7 @@
     "check:graph": "node --import ./scripts/check-defaults.mjs scripts/graph-check.mjs",
     "check:ship": "node --import ./scripts/check-defaults.mjs scripts/ship-check.mjs",
     "check:journey": "node --import ./scripts/check-defaults.mjs scripts/journey-check.mjs",
+    "check:thought": "node --import ./scripts/check-defaults.mjs scripts/thought-check.mjs",
     "check:pagenav": "node --import ./scripts/check-defaults.mjs scripts/pagenav-check.mjs",
     "check:fx": "node --import ./scripts/check-defaults.mjs scripts/fx-check.mjs",
     "check:bodymap": "node --import ./scripts/check-defaults.mjs scripts/bodymap-check.mjs",

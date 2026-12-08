@@ -44,6 +44,26 @@
   .card b { color: var(--cyan); } .card p { margin: 4px 0 8px; font-size: 11px; color: var(--dim); }
   svg text { font: 10px 'Space Mono', monospace; }
   label.opt { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+  .tag.thought { color: #c8a2ff; }
+  tr.sub td { font-size: 11px; color: var(--dim); border-bottom-color: #0e131d; padding-top: 2px; padding-bottom: 2px; }
+  tr.sub td i { color: #8a7bb0; font-style: normal; }
+  .stress { display: inline-block; height: 6px; background: #c8a2ff; border-radius: 3px; vertical-align: middle; }
+  .fold { cursor: pointer; color: #c8a2ff; }
+  .thought-add { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 4px 8px; border: 1px dashed #4a3d6b; border-radius: 6px; }
+  .thought-add input[type=range] { width: 90px; accent-color: #c8a2ff; }
+  table.navlog { margin-top: 10px; }
+  .chart-cond { font-size: 11px; color: var(--dim); margin: 6px 0 0; }
+  .chart-cond b { color: var(--text); font-weight: 400; }
+  /* THE ROUTE MAP printed: one journey on one sheet, the chart and the nav log only */
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    .efb { position: static !important; display: block !important; border: 0 !important; box-shadow: none !important; }
+    .efb__side, .efb__dock, .noprint { display: none !important; }
+    .efb__main { padding: 0 !important; overflow: visible !important; }
+    h1, h1 small, .efb__sub, .chart-cond, .chart-cond b, td, th { color: #000 !important; }
+    svg text { fill: #000 !important; }
+    svg { max-height: none !important; }
+  }
 </style>
 </head>
 <body>

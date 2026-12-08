@@ -493,6 +493,7 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     const n = nextWaypoint();
     if (!n) { tour = { phase: 'arrived', t: 0, dur: 0, speed: 0, label: tour?.label ?? '' }; flying = false; bar.dataset.run = 'stop'; tourLog.push('arrived'); refresh(); return; }
     const spec = readRoute()[n.k] ?? {};
+    if (n.thought) { startThought(n, spec); return; }
     const door = (n.floor < 0 || n.floor === getLevel()) && (spec.chamber || chamberId);   // a place on this level: a doorway
     if (n.floor < 0 && !door) { nextLeg(); startCruise(spec); refresh(); return; }       // a world only: no televator
     heading.copy(lookHeading());
@@ -503,7 +504,38 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     tour = { phase: 'approach', t: 0, dur: spec.approach ?? APPROACH_S, door, speed: tour?.speed ?? 3, label: spec.label ?? levels[n.floor].label.toUpperCase(), d0, dev: (Math.random() < 0.5 ? -1 : 1) * 0.14 * d0, gs: 0.08 * d0, dist: d0, wp: n, spec, marks: new Set(), lit: null, litAt: 0 };
     tourLog.push('approach');
   }
-  function endTour() { tour = null; tele.visible = false; airlock.visible = false; tunnel.visible = false; travel.set(0, 0, 0); showChamber(null); chamberLayer.style.opacity = '1'; }
+  // A THOUGHT (ISS-162): flown in place, link by link, its chain of concepts across the glass, each link lit as it is
+  // passed and drawn as heavy as its stress (set on the waypoint's knob: at the end, along the way, or both); then the
+  // waypoint leaves the plan and the cruise goes on. No sensor: the stress is what the person set.
+  const THOUGHT_LINK_S = 2.4;
+  let thoughtEl = null;
+  const linkWeights = th => { const L = th.chain.length - 1, a = Math.max(0, Math.min(1, Number(th.amount) || 0));
+    return Array.from({ length: L }, (_, i) => th.where === 'end' ? (i === L - 1 ? a : 0) : th.where === 'both' ? (i === L - 1 ? a : a / 2) : a); };
+  const conceptWords = c => String(c).replace(/-/g, ' ').replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase();
+  function drawThought(th, link) {
+    if (!thoughtEl) {
+      thoughtEl = document.createElement('div');
+      thoughtEl.className = 'cp3-thought';
+      thoughtEl.style.cssText = 'position:absolute;left:50%;top:22%;transform:translateX(-50%);z-index:25;max-width:86%;padding:8px 14px;'
+        + 'font:12px "Space Mono",monospace;color:#e6dcff;background:rgba(10,6,20,.72);border:1px solid rgba(200,162,255,.5);border-radius:6px;'
+        + 'display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;pointer-events:none';
+      container.append(thoughtEl);
+    }
+    const ws = linkWeights(th);
+    thoughtEl.hidden = false;
+    thoughtEl.innerHTML = `<b style="color:#c8a2ff;letter-spacing:.12em;margin-right:6px">◇ THOUGHT</b>` + th.chain.map((c, i) => {
+      const passed = i <= link, rel = i ? `<span style="display:inline-block;width:${18 + 30 * ws[i - 1]}px;height:${2 + 8 * ws[i - 1]}px;background:${i <= link ? '#c8a2ff' : '#3a2f55'};border-radius:2px" title="${c.rel}"></span>` : '';
+      return `${rel}<span style="opacity:${passed ? 1 : 0.35}${i === link ? ';color:#fff;text-shadow:0 0 8px #c8a2ff' : ''}">${conceptWords(c.concept)}</span>`;
+    }).join('');
+  }
+  function startThought(n, spec) {
+    heading.copy(lookHeading());
+    tour = { phase: 'thought', t: 0, dur: THOUGHT_LINK_S * (n.thought.chain.length - 1), speed: 0.6, label: `◇ ${spec.label ?? 'THOUGHT'}`.toUpperCase(), spec, thought: n.thought, link: 0 };
+    drawThought(n.thought, 0);
+    tourLog.push('thought');
+    refresh();
+  }
+  function endTour() { if (thoughtEl) thoughtEl.hidden = true; tour = null; tele.visible = false; airlock.visible = false; tunnel.visible = false; travel.set(0, 0, 0); showChamber(null); chamberLayer.style.opacity = '1'; }
   function stepTour(dt, now) {
     if (!tour || !flying) return;
     const ds = dt * tourSpeed;
@@ -536,6 +568,11 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
       if (tour.swapped && tour.t >= 2.6 && !jump) startCruise(tour.spec);
     } else if (tour.phase === 'jump') {
       if (!jump && ownLevel === levels[getLevel()]?.id) startCruise(tour.spec);
+    } else if (tour.phase === 'thought') {
+      travel.addScaledVector(heading, -tour.speed * ds);
+      const link = Math.min(tour.thought.chain.length - 1, Math.floor(tour.t / THOUGHT_LINK_S) + 1);
+      if (link !== tour.link) { tour.link = link; drawThought(tour.thought, link); }
+      if (tour.t >= tour.dur) { lastReached = tour.spec; thoughtEl.hidden = true; nextLeg(); startCruise({}); refresh(); }
     }
   }
   // THE TELEVATOR: a gate facing the approach, a shaft of light through the floors (its rings running down for a zoom in,
@@ -1072,6 +1109,7 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     const lv = getLevel();
     for (const [k, st] of readRoute().entries()) {
       const q = new URLSearchParams(st.view ?? ''), f = levelOfView(st.view ?? ''), w = q.get('world');
+      if (st.thought?.chain?.length > 1) return { k, floor: -1, world: null, place: null, label: st.label ?? null, chamber: null, thought: st.thought };
       if ((f >= 0 && f !== lv) || (w && w !== targetId) || (st.chamber && st.chamber !== chamberId)) return { k, floor: f, world: w, place: q.get('voyage'), label: st.label ?? null, chamber: st.chamber ?? null };
     }
     return null;
@@ -1211,7 +1249,7 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     // the info strips along the top of the glass (Elite's): where, what next; the target and the clock
     const w = bodies.find(b => b.id === targetId), clock = new Date().toTimeString().slice(0, 8);
     s += `<polyline class="cp3-strip" points="${W * 0.2},${H * 0.085} ${W * 0.43},${H * 0.06}" /><polyline class="cp3-strip" points="${W * 0.57},${H * 0.06} ${W * 0.8},${H * 0.085}" />`
-      + `<text class="cp3-stript" x="${W * 0.205}" y="${H * 0.075}" transform="rotate(-3.6 ${W * 0.205} ${H * 0.075})">NAV · ${lv + 1}/${n} ${esc(levels[lv].label.toUpperCase())}${nx ? ` · NEXT ${esc(nx.floor >= 0 ? short(nx.floor) : (nx.world ?? '').toUpperCase())}` : ' · NO ROUTE'}</text>`
+      + `<text class="cp3-stript" x="${W * 0.205}" y="${H * 0.075}" transform="rotate(-3.6 ${W * 0.205} ${H * 0.075})">NAV · ${lv + 1}/${n} ${esc(levels[lv].label.toUpperCase())}${nx ? ` · NEXT ${esc(nx.floor >= 0 ? short(nx.floor) : nx.thought ? `◇ ${nx.label ?? 'THOUGHT'}`.toUpperCase() : (nx.world ?? '').toUpperCase())}` : ' · NO ROUTE'}</text>`
       + `<text class="cp3-stript" x="${W * 0.795}" y="${H * 0.075}" text-anchor="end" transform="rotate(3.6 ${W * 0.795} ${H * 0.075})">INFO · TARGET ${esc(w.name)} ${esc(spaced(w.class).toUpperCase())} · ${clock}</text>`;
     const cx = W / 2, cy = H / 2;
     // the compass: which way we look (the look's yaw), Garmin's heading tape under the strips, N E S W named
@@ -1256,8 +1294,8 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
   // and the glide slope, a diamond each), the marker lamps, the distance, and a bracket on the televator
   function tourHud(cx, cy) {
     const left = Math.max(0, (tour.dur - tour.t) / tourSpeed), mmss = `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}`;
-    const what = { airlock: 'THE AIRLOCK', cruise: 'CRUISE', approach: 'APPROACH', jump: 'THE JUMP', door: 'THE GOLD TUNNEL', arrived: `EXPEDITION ${activeRoute.expedition} COMPLETE` }[tour.phase];
-    let s = `<g class="cp3-boxg"><text class="cp3-small" x="${cx - 240}" y="${cy + 44}">${what}${flying || tour.phase === 'arrived' ? '' : ' · HELD'}</text><rect class="cp3-box" x="${cx - 240}" y="${cy + 50}" width="92" height="24" /><text class="cp3-boxt big" x="${cx - 194}" y="${cy + 68}" text-anchor="middle">${tour.phase === 'cruise' || tour.phase === 'approach' ? mmss : '--'}</text><text class="cp3-small" x="${cx - 240}" y="${cy + 90}">${esc((tour.label ?? '').slice(0, 22))}</text></g>`;
+    const what = { airlock: 'THE AIRLOCK', cruise: 'CRUISE', approach: 'APPROACH', jump: 'THE JUMP', door: 'THE GOLD TUNNEL', thought: 'A THOUGHT', arrived: `EXPEDITION ${activeRoute.expedition} COMPLETE` }[tour.phase];
+    let s = `<g class="cp3-boxg"><text class="cp3-small" x="${cx - 240}" y="${cy + 44}">${what}${flying || tour.phase === 'arrived' ? '' : ' · HELD'}</text><rect class="cp3-box" x="${cx - 240}" y="${cy + 50}" width="92" height="24" /><text class="cp3-boxt big" x="${cx - 194}" y="${cy + 68}" text-anchor="middle">${tour.phase === 'cruise' || tour.phase === 'approach' || tour.phase === 'thought' ? mmss : '--'}</text><text class="cp3-small" x="${cx - 240}" y="${cy + 90}">${esc((tour.label ?? '').slice(0, 22))}</text></g>`;
     if (tour.phase !== 'approach') return s;
     const p = Math.min(1, tour.t / tour.dur), k = (1 - p) ** 1.5, x0 = cx + 148, y0 = cy + 44, sz = 92;
     const loc = THREE.MathUtils.clamp(tour.dev * k / (0.14 * tour.d0), -1, 1), gs = THREE.MathUtils.clamp(-tour.gs * k / (0.08 * tour.d0), -1, 1);

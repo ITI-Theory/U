@@ -367,7 +367,8 @@ export function createTourPlayer({ voice, narration }) {
     const b = event.target.closest('button');
     if (b?.dataset.tab) { go(Number(b.dataset.tab)); return; }
     if (b?.dataset.preset) {
-      if (b.dataset.preset === 'my-route') play(resolveTour({ title: 'My route', steps: myRoute() }), { autoplay: false });
+      // a thought waypoint (ISS-162) is flown in the cockpit, not shown as a view: the app's tour passes it by
+      if (b.dataset.preset === 'my-route') play(resolveTour({ title: 'My route', steps: myRoute().filter(s => !s.thought) }), { autoplay: false });
       else play(presetTour(b.dataset.preset), { autoplay: false });
       return;
     }

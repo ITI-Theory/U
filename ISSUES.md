@@ -12465,13 +12465,23 @@ single-barrier account as a limiting case), the integral (along the way: the pat
 - [x] THE GLOSSARY (field atlas): Path. THE CHEATSHEETS: a line where the modes are (books.yaml: the Philosophy
       booklet's audit; the Society booklet's gains the language gap, ISS-161).
 - [x] docs/USM.md: thoughts as paths; the thought chamber's paths named for what they are.
-- [ ] THE THOUGHT WAYPOINT (the author's design, 02:02): in JOURNEY's flight plan, + THOUGHT adds a waypoint that is a
+- [x] THE THOUGHT WAYPOINT (the author's design, 02:02): in JOURNEY's flight plan, + THOUGHT adds a waypoint that is a
       chain a to p through the concept network; shown collapsed (one waypoint, as an airway is one line of a plan) and
       unfolded on a tap; flown link by link like the levels (rule 12, one way to fly); each link's stress from the
       knobs (no sensor needed), shown at the end, along the way or both.
-- [ ] THE ROUTE MAP (the author, 02:0x: "do we get to see a route map of our journey ... one screen ... keep it a
+      (8 Dec 03:xx, Copilot) BUILT: thought-paths.js (the concepts: anymap.json's 73 OpenCyc kind-of paths, NextKB,
+      checked in Lean by AnyMap; two join through their nearest shared kind, up "is a kind of", down "has the
+      kind"; every pair joins, the longest 18 links; the stress per link from P25's action). The EFB's FLIGHT PLAN:
+      + THOUGHT (from, to, where the stress sits, how hard: the waypoint's own knob), a THOUGHT line folded, unfolded
+      on a tap. The cockpit: a THOUGHT phase, flown in place, the chain across the glass lit link by link, each link as
+      heavy as its stress; then off the plan. The app's MY ROUTE tour passes thoughts by (rule 12). npm run
+      check:thought (11 cases), check:journey pass. The concepts are a starter set: the Any map's 73, by NAME (the IDs
+      after CYC BY ID).
+- [x] THE ROUTE MAP (the author, 02:0x: "do we get to see a route map of our journey ... one screen ... keep it a
       technical chart/map"): the EFB's MAP (today a bare vertical profile) as a chart: levels by code up the side as
       altitudes, the legs along; thoughts as airways, folded, unfolding on a tap; each leg's stress as line weight, a
       mark where it sits at the end; under it a nav log (waypoint, kind, leg, conditions), printable on one sheet.
+      (8 Dec 03:xx) BUILT: the EFB's MAP: the profile, the thought an airway (tap: its concepts), CONDITIONS (the era,
+      the weather inside), the nav log with each thought's stress and S, ⎙ PRINT (print CSS: the chart and log only).
 - [ ] IN LEAN: a chain is a list of IDs each joined to the next by a relation the KB holds (after ISS-161's CYC BY ID).
 
