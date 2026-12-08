@@ -12354,7 +12354,7 @@ machine only; `python Me/reading/fetch.py`).
       mouse-tracking curvature, with resting HRV, rMSSD) for the knobs and the strap; Gandolfi, Pickering and Garrod
       (commentaries on alignment, shared control) for the somatic loop; Mannella and Tummolini (competence-driven
       concept formation) for the pre-verbal.
-- [ ] CONCEPT, OURS: the issue says "concept" throughout; do we, and in one sense? (The author: "vs topic, thread,
+- [x] CONCEPT, OURS: the issue says "concept" throughout; do we, and in one sense? (The author: "vs topic, thread,
       etc.") At first sight not: the affidavits' `concepts: [...]` are topic tags; Sherlock's concepts are Cyc
       constants; the Lean's are types; a chat's thread is a subject. To settle and write down (a glossary line each).
       (7 Dec, Copilot) The papers' senses (H-AL, checked): a concept as an inner device (Shea, the O-axis), as a choice
@@ -12369,7 +12369,9 @@ machine only; `python Me/reading/fetch.py`).
       model (Chat.Thread.topics), gaps.py (G3), kanban, devgraph, footprint, usc.py, MOTHER's bridge, the chronicle
       (its Lua filter reads `topic=`, the old `concept=` still), the board (its `topic:` token; `concept:` still read)
       and the development graph. Real concepts keep the word: registry/concepts, the paper affidavits. make -C
-      sherlock chats (375 jobs), make -C chats check, gaps all 0, check:board pass. Still to do: the glossary lines.
+      sherlock chats (375 jobs), make -C chats check, gaps all 0, check:board pass.
+      (8 Dec 01:3x, the author: "A, into atlas") GLOSSARY: Part2/book/field-atlas/back/2-glossary.md gains Concept
+      (its three registers: basin, Cyc constant, Lean type), Thread, Topic, Type.
 - [x] THE TABLE AS A MAKE TARGET (the author, 15:0x: "so it does run when papers change"): `make -C sherlock reading`
       rebuilt from Me/reading/<set>/papers.yaml and the verdicts (registry), each verdict with the books' own line,
       Lean checking every paper has one.
@@ -12397,11 +12399,26 @@ machine only; `python Me/reading/fetch.py`).
       Borghi and Fernyhough, Dove, the editors); Sherlock uses OpenCyc as a record of agreed kinds; whether such a
       store could stand as a mode is open, SUMO and Wikidata to be tried first. The strong case (mode 3) stays open:
       it needs the author's argument, not mine.
+      (8 Dec 01:3x, the author: "this is what we should actually be talking about": OpenCyc's Permanent IDs) CHECKED
+      in U.Ops/opencyc/raw/opencyc-latest.owl.gz (the permanent-ID OWL; therohk/opencyc-kb has the 2012-05-10 one, 27.5
+      MB; asanchez75/opencyc's are LFS pointers): (1) a concept IS its ID: Dog is Mx4rvVjaoJwpEbGdrcN5Y29ycA, every word
+      (dog, hound, doggies) an annotation on it; (2) a composite concept is built from IDs, not words: puppy is
+      (JuvenileFn Dog), its ID the function's joined to Dog's, its place (a Dog, a JuvenileAnimal) stated between IDs;
+      (3) THE CATCH: the words are English only (239,263 en labels, none in any other language); other languages come
+      only through its 360,018 sameAs links (Wikipedia, WordNet, UMBEL). Not evidence: 68,562 of 116,822 classes lack
+      a lexicon string, but each has a label made from its name, so they are not concepts without words. Sherlock
+      today reads NextKB by NAME; keyed by ID (cycAnnot:label gives the map) its findings would hold under any
+      relabelling. FOR THE AUTHOR: the mode-3 argument, and whether Sherlock moves to IDs (in Lean).
 - [ ] (7 Dec 13:1x) MODES 4 AND 5 ARE PARTLY INPUTS ALREADY (corrects ISS-160's "without sensors"): sensory awareness
       (4) by the microphone (cymatics' LISTEN) and sound out; feelings (5) by the Bluetooth chest strap (heart.js) and
       the seven modes and 32 emotions out. The strap is the outside measure H-AL said Varela's method needs: with the
       knobs' records held against the heart, the USM moves from an externalisation instrument towards a
       neurophenomenological method (the USM paper, stated with care).
+      (8 Dec 01:4x, Copilot) docs/USM.md: "no body sensors" corrected; a section, The body's own measure: what the
+      strap gives (RMSSD, breath, coherence: heart.js), what the machine does with it today (explorer hrvNoise,
+      score.js safety), Barca's finding beside it, and what is missing.
+- [ ] RECORD THE KNOBS AGAINST THE HEART: the knob settings over time, held with the strap's readings (a journey's
+      record), so the reports meet an outside measure. Until then the USM is an externalisation instrument only.
 - [x] (7 Dec evening, the author: "For someone, me, with autism, no language between people is quite an eye opener";
       8 Dec 00:2x: "too funny to keep private, so quote as necessary") THE LANGUAGE GAP, IN THE BOOKS (8 Dec, Copilot):
       the Society book's new chapter "Language Between People: The Missing Layer" (#language-between-people: how
@@ -12413,6 +12430,3 @@ machine only; `python Me/reading/fetch.py`).
       share, `make` in Git Bash): 13 pages, the chapter and both paragraphs quoted from the books by
       `{{AddSection file#id}}` and the review table by `{{ReadingSet file}}` (new in lib/format/macros.lua), zipped
       with the 13 open papers (CC BY 4.0) and a README; the 10 not open stay out, listed in its references by DOI.
-- [ ] THE GLOSSARY LINES: topic, concept (its three registers), type, thread.
-- [ ] docs/USM.md: the strap as the outside measure (Varela) and Barca's method (mouse-tracking curvature with resting
-      HRV) for the knobs.

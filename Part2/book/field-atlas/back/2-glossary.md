@@ -28,6 +28,8 @@
 
 **Compactification.** The modelling step in which extra dimensions are curled or otherwise made small enough that an effective lower-dimensional theory is observed. Its details determine the resulting fields and symmetries.
 
+**Concept.** The programme uses the word in three registers, and says which. In the field papers, a concept is an attractor basin: a state the soma field settles into. In Sherlock, it is an OpenCyc constant: fixed by its axioms and relations, with its English name only a label. In the Lean model, it is a type, so that a category error fails to compile. None of the three is a claim about how a mind holds a concept; the literature on that (concepts made and held between people, abstract concepts carried partly by words) is read against the books in *[T]-Theory: Society*, "Language Between People".
+
 **Coupled oscillator.** An oscillator whose motion influences, and is influenced by, another oscillator. Coupled oscillators can synchronise, phase-lock, drift, or become chaotic.
 
 **Dark energy.** The name for the component driving the observed accelerating expansion of the universe. In standard cosmology it is well modelled by a cosmological constant, though its physical origin remains open.
@@ -100,11 +102,17 @@
 
 **Tensegrity.** A structural principle in which compression elements are stabilised by a continuous tension network. Biological tensegrity is a hypothesis about connective-tissue mechanics.
 
+**Thread.** A subject followed through the author's chats: the prompts that belong to it, wherever they fall in a chat, with the lines where it was said. Threads are how the chats are modelled and checked (Sherlock's chat model); a thread is a line of conversation, not a concept.
+
 **Threshold.** A value at which a system changes regime, such as firing, reporting, or leaving a basin. Thresholds require operational definitions before they become measurements.
+
+**Topic.** A tag naming what a chat thread is about (`topics: [SomaMachine, Music]`). It names a subject, not a concept; the field was called `concepts` until December 2026 and was renamed so the word concept keeps its three registers.
 
 **Turing pattern.** A spatial pattern produced by reaction and diffusion when a uniform state becomes unstable. The term comes from Alan Turing's morphogenesis work.
 
 **Tunnelling.** Quantum passage through a classically forbidden barrier. In the atlas it must not be used as a metaphor for clinical change without an explicit interpretive label.
+
+**Type.** In the Lean model, the kind a thing belongs to (a level, a mode, an emotion, a Cyc collection), checked by the compiler: a statement that puts a thing of one type where another is required does not build. In OpenCyc's vocabulary the matching words are collection and instance; the model keeps Lean's.
 
 **Vagus nerve.** The tenth cranial nerve, carrying major parasympathetic and visceral afferent pathways. It is central to autonomic regulation and interoception.
 

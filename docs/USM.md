@@ -2,8 +2,8 @@
 
 USM, the Universal Soma Machine, is [T]-Theory made visible: one field from the whole person to the cosmos, each
 level with what the model holds about it. It is an **externalisation instrument**: a person expresses what is going on
-inside (inner speech, inner seeing, thinking without words, feelings, the body's sensations) through controls, with no
-body sensors, and flies it as journeys through a typed model of the world's levels, played back with sound and light.
+inside (inner speech, inner seeing, thinking without words, feelings, the body's sensations) through controls, with one
+optional body sensor (a heart strap, below), and flies it as journeys through a typed model of the world's levels, played back with sound and light.
 Experience is data for interpretation here, not proof (the Philosophy book's line); how that could be studied, and what
 is not claimed, is in the USM's paper (ISS-160). This page says how to open it, what you see, and where each part is
 described; the details live in the app's [README](../apps/instrument/visuals/soma-field-operator/README.md).
@@ -29,6 +29,23 @@ a cheatsheet for someone new to it (`HAL usc issues` to start).
 | The screens and tiles | several windows, a tablet through the relay, the layout as a tree (`tiles.html`), real windows on Windows and Linux | README: Tiles |
 | The Engine Room | the relay, the bridge, MOTHER and H-AL; USC: THE MODEL'S STATE (the claims by state, the ledgers, the axioms, the findings; public/model/usc.json from `usc.py app`) | README: MOTHER / H-AL terminal |
 | USC (`?screen=usc`) | the Soma Machine as USC's GUI: every claim with its computed state, its document's label and the verdict, filtered by state, document and words (public/model/claims.json from `usc.py app`) | ISS-132 |
+
+## The body's own measure: the heart strap
+
+What a person sets on the knobs is their own report. A standard Bluetooth heart strap (Polar, Garmin, Wahoo; Chrome
+or Edge) adds a measure from outside the report: `heart.js` reads the rate and the beat-to-beat intervals and
+estimates heart-rate variability (RMSSD), breathing rate and coherence. Two of the five modes already have inputs this
+way: sensory awareness through the microphone, feelings through the strap. The machine uses it today: low variability,
+a sign of stress, shakes the explorer's landscape harder (`hrvNoise`), and it lowers the score's safety reading.
+
+That is close to a published result. Barca and colleagues mapped how people move between emotion concepts (by the
+curvature of their mouse paths when choosing) and found the map differs with resting heart-rate variability
+(Phil. Trans. B 378(1870), 2023, doi 10.1098/rstb.2021.0367). The field model gives a mechanism for that (the body's
+state changes the landscape's temperature and coupling), and the machine already acts it out. What it does not yet do
+is keep a record: the knob settings over time held against the strap's readings. With that record, the knobs' reports
+could be compared with an outside measure, which is what Varela's neurophenomenology asks of first-person methods;
+without it, the machine remains an externalisation instrument. Recording is to be built (ISS-161); nothing here is a
+clinical measure.
 
 ## How it is kept true
 
