@@ -45,3 +45,14 @@ rhyme:
   motion: debris-ring
   with: orbital-system
   note: "Differential rotation shears a belt into arcs in a disc of stars too."
+profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
+  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  forces: [gravity, em]
+  signs: "none"
+  self_talk: no
+  integration: low
+  workspace: no
+  threshold: no
+  horizon: "none"
+  label: interpretive
+  note: "density waves: an attractor, not a sign"

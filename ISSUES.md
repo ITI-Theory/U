@@ -12516,3 +12516,47 @@ single-barrier account as a limiting case), the integral (along the way: the pat
 - [x] IN LEAN: a chain is a list of IDs each joined to the next by a relation the KB holds (after ISS-161's CYC BY ID).
       (8 Dec) sherlock/CycIdsQueries.lean: every thought concept an ID; 159 of 160 links single ID links, one pinned.
 
+## ISS-163: Each level's languages, and when a level is a subject: a profile per level, the criterion a plug — IN-PROGRESS
+
+The author, 8 Dec 17:2x: "level -> language? ... physics applies everywhere, but at human level the language is NL (plus
+other 4) ... we looked at society ... a missing gap for language ... what's the language of the cosmos? ... physics? ...
+gravity, or the physics of the big, all might apply but dominated by a subset of the Penrose equations? ... we have just
+extended theory, but just for society: can we do it for all? ... the universe as a conscious somatic being ... a proper
+model helps ... a zoom operator on the physical substrate, what about intelligence, the mind part? ... a biologist: the
+earth is a living organism vs the earth is a living conscious organism because ...". 17:38, on "a thing must talk to
+itself about itself": "I can go with that ... supposing my choice was wrong? ... can't we have a pluggable philosophy
+object?". 17:42: "add as issue, but then do it ... check open issues for any other BIG theory changes ... then go wild
+fishing, the full works: find NEW theories we missed, and our errors ... fewer tasks/issues open at end of day than at
+start (no cheating)". The root is his own (21 Aug, 20260612 l.41610: "can we add intelligence to a planet ... mirrored
+intelligence ... the laws of physics, the legal laws ... Penrose's Road to Reality ... for each of the 20 levels").
+
+TWO LANGUAGES AT EVERY LEVEL: the physical (the interactions that dominate its structure: effective theory, the zoom as a
+renormalisation flow; the Penrose atlas) and the sign language (a code: something standing for something to a receiver;
+from the cell up). THE TEST, the author's default: a level is a subject when it talks to itself about itself: a
+self-model, a sign standing for its own state, read by it to steer (feedback alone, a thermostat's or Gaia's chemistry,
+is living, not this). PLUGGABLE: the test is one of several (the books' own threshold, IIT, a global workspace,
+panpsychism, cosmopsychism, illusionism), each computed over the same profile; where they disagree is the research map.
+
+- [x] THE PROFILES: each of the 31 levels (registry/levels/<id>.yaml `profile:`): its forces, its sign code, self-talk
+      (a self-model), integration, a workspace, the books' threshold, its horizon (Levin's cognitive light cone); each
+      labelled; consistent with the level's own mind row.
+- [x] IN LEAN: the profile, the plugs (each a precise test, three-valued: subject, aggregate, open), the table; coverage
+      (every level one profile), the books' own plug reproducing the atlas's mind rows, the disagreements pinned
+      (`make -C sherlock subjects`).
+      (8 Dec 18:xx, Copilot) DONE: registry/levels/*.yaml `profile:` (31, each after its mind row; the bird's threshold
+      unknown, not no: its row claims nothing either way); sherlock/subjects.py copies; TTheory/Subjects.lean decides:
+      eight plugs (self-talk, the author's default; self-talk + integration; the books' threshold; IIT; a global
+      workspace; panpsychism; cosmopsychism; illusionism). PINNED: the books' threshold gives the brain and the person,
+      the bird and the cosmos open (the atlas's mind rows, reproduced); SELF-TALK ALONE ADMITS A CITY AND ITS
+      INSTITUTIONS (a record of themselves, steered by); with integration, only the brain, the bird, the person; the
+      person a subject under every serious test; THE PLANET AN AGGREGATE UNDER EVERY SERIOUS TEST (living by feedback,
+      not a self-model); the research map: eleven disputed levels, the cell to the cosmos.
+- [ ] THE BOOKS: the Philosophy book's boundary criterion (it asks for one, l.2472: "boundary criteria must be explicit"):
+      the plug, the table, what each philosophy says of the Earth, a society, the cosmos.
+- [ ] OTHER BIG THEORY CHANGES, in the same pass: the open theory issues read for what this touches (ISS-130's level
+      counts, ISS-141, ISS-142, ISS-161, ISS-162).
+- [ ] THE FISHING, the full works: a reading set for the levels question (scale and law, minds at every scale, Gaia,
+      the cosmic web against the brain, biosemiotics, the philosophies the plugs stand for), read against the books like
+      ISS-161; new theories the books never cite; our errors (Sherlock's own checks re-run).
+- [ ] FOR THE AUTHOR: the table read; the default plug kept or changed; the mode-3 argument in his words (ISS-162).
+

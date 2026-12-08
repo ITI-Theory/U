@@ -40,3 +40,14 @@ former_labels:
   app: NUCLEAR sigma 2
   field_atlas: Scale 2 Nuclear / Quark-Gluon
   operator_contract: 02 / NUCLEAR
+profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
+  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  forces: [strong, weak]
+  signs: "none"
+  self_talk: no
+  integration: low
+  workspace: no
+  threshold: no
+  horizon: "none"
+  label: interpretive
+  note: "bound by the strong force; scattering is not signalling"

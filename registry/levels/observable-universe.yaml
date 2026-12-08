@@ -42,3 +42,14 @@ former_labels:
   app: OBSERVABLE UNIVERSE sigma 19
   field_atlas: Scale 18-20 Cosmic Web to Universal
   operator_contract: 19 / UNIVERSE
+profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
+  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  forces: [gravity]
+  signs: "none known"
+  self_talk: unknown
+  integration: low
+  workspace: no
+  threshold: unknown
+  horizon: "the age of the universe"
+  label: interpretive
+  note: "gravity is its physical language; no sign code is known, and none has been looked for: the books keep a self-aware cosmos an open hypothesis (its mind row)"

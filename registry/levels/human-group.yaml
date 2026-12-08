@@ -38,3 +38,14 @@ former_labels:
   app: none
   field_atlas: none
   operator_contract: new level (path inventory, 2026-10-01)
+profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
+  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  forces: [em]
+  signs: "language, ritual and roles"
+  self_talk: partial
+  integration: medium
+  workspace: partial
+  threshold: no
+  horizon: "a meeting to a tradition"
+  label: interpretive
+  note: "a group reviews itself; each person feels, the group coordinates (its mind row)"

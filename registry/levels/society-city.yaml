@@ -41,3 +41,14 @@ former_labels:
   app: COMMUNITY / CITY sigma 11
   field_atlas: Scale 9 Society / City
   operator_contract: 09 / SOCIETY / CITY
+profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
+  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  forces: [em]
+  signs: "symbolic and institutional (language, media, money, law)"
+  self_talk: yes
+  integration: medium
+  workspace: partial
+  threshold: no
+  horizon: "decades to centuries"
+  label: interpretive
+  note: "a city keeps statistics and news about itself and steers by them: it talks to itself about itself, yet its parts are loosely integrated and the books claim no city mind"

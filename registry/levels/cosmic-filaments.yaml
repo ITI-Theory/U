@@ -38,3 +38,14 @@ former_labels:
   app: folded into OBSERVABLE UNIVERSE
   field_atlas: Scale 18-20 Cosmic Web
   operator_contract: 18 / FILAMENTS
+profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
+  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  forces: [gravity]
+  signs: "none"
+  self_talk: no
+  integration: low
+  workspace: no
+  threshold: no
+  horizon: "none"
+  label: interpretive
+  note: "the cosmic web's threads resemble neural networks in structure (Vazza and Feletti 2020), but a signal along one takes hundreds of millions of years"
