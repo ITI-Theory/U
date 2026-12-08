@@ -3200,9 +3200,9 @@ rebuild by the author. Check whether the exhibit B gap (a showing performs
 the score) closes.
 - [x] Translator, rebuild, affidavits re-run (`gen_rules.py`, 408 Horn rules in `CycRules`).
 
-## ISS-063: Structure mapping over affidavits — OPEN
+## ISS-063: Structure mapping over affidavits — CLOSED
 {{Tags area.proofs, area.theory}}
-{{Fields date.created=2026-10-11, date.start=, date.end=, epic=ISS-055-sherlock}}
+{{Fields date.created=2026-10-11, date.start=, date.end=2026-12-09, epic=ISS-055-sherlock}}
 
 Epic ISS-055 (later). SME (Falkenhainer, Forbus & Gentner 1989) over the
 registry's relational forms: score, correspondences, candidate inferences;
@@ -3330,6 +3330,8 @@ different scales (ZSF's "same as always").
       stays open) The paper's own disclaimers become microtheories (ArtisticDesignMt vs
       ClinicalMt): Sherlock checks that no clinical-context claim is made without evidence.
       The affidavit, and the legal use.
+
+**Closed 9 Dec 2026 (Copilot):** every box done (SME over the registry's relational forms, the CycRef constants, the clinical candidates); its last line, the microtheory version, is built: registry/microtheories.yaml (ClinicalMt, ArtisticDesignMt, TheoryMt) read by sherlock/clinical.py (`make -C sherlock clinical`, 0 candidates).
 
 ## ISS-064: The Law book's affidavit chapter and the Russell reading — CLOSED
 {{Tags area.books}}
@@ -4833,9 +4835,9 @@ extension is wanted as the back door for distribution, after Mk 1.
 
 ---
 
-## ISS-091: The chest strap: heart rate, HRV and breathing from a real strap — OPEN
+## ISS-091: The chest strap: heart rate, HRV and breathing from a real strap — CLOSED
 {{Tags area.instrument}}
-{{Fields date.created=2026-10-13, date.start=, date.end=, epic=}}
+{{Fields date.created=2026-10-13, date.start=, date.end=2026-12-09, epic=}}
 
 From ISS-052 (author, 13 Oct: its own issue, parked; unparked 13 Oct afternoon: "I can see the
 benefit"). Coded and checked with sample
@@ -4869,6 +4871,8 @@ packets; waits for a real strap.
       (8 Dec, Copilot) DONE: THE INSTRUMENT's ● RECORD (instrument-layer.js): once a second, on every page, the knobs,
       HOLD and the weather, and the heart beside them while a strap publishes (explorer.js `publishHeart`, a `soma-heart`
       channel); ⇩ SAVE a JSON file; an hour at most. check:instrument (RECORD, STOP, SAVE) passes.
+
+**Closed 9 Dec 2026 (Copilot):** every box done (the strap's code, its packets, RECORD with the heart beside the knobs). What is left is the author's: a real strap end to end, the UAT checklist's `hw-strap` (`HAL uat`).
 
 ---
 
@@ -10902,9 +10906,9 @@ nebulae: 20261027_221653):
 
 ---
 
-## ISS-149: The speed UAT of 1 Dec: eighteen pages, what the author found — OPEN
+## ISS-149: The speed UAT of 1 Dec: eighteen pages, what the author found — CLOSED
 {{Tags area.app, area.uat}}
-{{Fields date.created=2026-12-01, date.start=2026-12-01, date.end=, epic=ISS-132-big-bang}}
+{{Fields date.created=2026-12-01, date.start=2026-12-01, date.end=2026-12-09, epic=ISS-132-big-bang}}
 
 **Author, 1 Dec 17:4x:** "lets do a speed uat review ... you guide me through as many different types of pages/views,
 you open the page, i type in box, next brings up next page". Copilot opened eighteen pages in turn; the author gave
@@ -11011,6 +11015,8 @@ back and the panels over the split view (fixed, ISS-138). Each finding below, in
       main.js `syncStageLayout`.)
 - [x] Ok as they are: THE VESSEL ("cool"), THE DEEP SKY ("can't find an issue"), SIDEWAYS, A MADE-UP PLANET ("looks
       good"), THE MIND PALACE, THE BODY MAP (but the rule above), CYMATICS (but the NaN).
+
+**Closed 9 Dec 2026 (Copilot):** every finding of the speed UAT done or answered (sixteen boxes); the pages the author passed are listed in its last box.
 
 ## ISS-150: One look, two UIs, one map, and a manager: the Soma Machine's look and feel — OPEN
 
@@ -11572,7 +11578,7 @@ the uses, but I'd like to see it (esp. with my new Stream Deck 32s with the symb
       ⇝ opens, ⊨ realises), and PROSE & LEAN (:UscSide); keys.html shows the same page through the bridge. To use
       them on the decks: `python streamdeck/usc_vim_decks.py` in U.Dot, then import the profiles (double-click).
 
-## ISS-157: One way to move: pages as windows, a panel's four buttons, one LIFT, and the map held to Cyc — IN-PROGRESS
+## ISS-157: One way to move: pages as windows, a panel's four buttons, one LIFT, and the map held to Cyc — CLOSED
 
 The author, 3 Dec 17:34: "clicking on rooms, library, in fact most things on the machine, brings me to either a maxed
 screen or a new view ... and if full page, normally takes me back to the start page ... we need some consistency";
@@ -11639,6 +11645,8 @@ The author's UAT of the windows: UAT now a step in uat/checklist.yaml (`HAL uat`
       we have is, say, 4 apps ... in Ableton Live they have 3 or more major views, piano roll, etc., and you always get
       the option to open in new window; and we have the costume shop, game mode ... any good?" and "the buttons BODY,
       MIND, do they make sense at non-humanoid scale and the brain? they might with the mirror philosophy on".
+
+**Closed 9 Dec 2026 (Copilot):** every box done (pages as windows, the panel's four buttons, one LIFT, the map held to Cyc); its discussion moved to ISS-160's review (6 Dec). What is left is the author's walk: the UAT checklist's `app-windows`.
 
 ## ISS-158: The cockpit first: a proper HUD on the glass, everything else in the cockpit, and the EFB — IN-PROGRESS
 
