@@ -79,6 +79,7 @@ from __future__ import annotations
 
 import sys
 import json
+from pathlib import Path
 import math
 import argparse
 import logging
@@ -100,16 +101,9 @@ except ImportError:
 # Mode constants  (index = MovieMode.dim in Movie.lean)
 # ─────────────────────────────────────────────────────────────────────────────
 
-MODE_NAMES = [
-    "safety",     # dim 0 — ventral vagal, regulated
-    "fear",       # dim 1 — threat mobilisation
-    "curiosity",  # dim 2 — approach, exploration
-    "awe",        # dim 3 — threshold-adjacent wonder
-    "grief",      # dim 4 — loss, parasympathetic collapse
-    "language",   # dim 5 — symbolic, narrative
-    "preverbal",  # dim 6 — deepest, somatic, oldest
-    "shame",      # dim 7 — social evaluation, self-concealment
-]
+# The emotional modes, defined once in TTLib (TTLib/Concepts/Modes.lean; its data TTLib/data/modes.json, ISS-141)
+MODE_NAMES = [m["name"].lower() for m in json.loads(
+    (Path(__file__).resolve().parents[2] / "TTLib" / "data" / "modes.json").read_text(encoding="utf-8"))]
 
 
 # ─────────────────────────────────────────────────────────────────────────────

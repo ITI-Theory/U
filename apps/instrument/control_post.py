@@ -103,6 +103,7 @@ from __future__ import annotations
 
 import sys
 import json
+from pathlib import Path
 import math
 import time
 import threading
@@ -130,16 +131,9 @@ except ImportError:
 # Mode constants — mirror Movie.lean MovieMode.dim
 # ─────────────────────────────────────────────────────────────────────────────
 
-MODE_NAMES = [
-    "safety",     # dim 0
-    "fear",       # dim 1
-    "curiosity",  # dim 2
-    "awe",        # dim 3
-    "grief",      # dim 4
-    "language",   # dim 5
-    "preverbal",  # dim 6
-    "shame",      # dim 7
-]
+# The emotional modes, defined once in TTLib (TTLib/Concepts/Modes.lean; its data TTLib/data/modes.json, ISS-141)
+MODE_NAMES = [m["name"].lower() for m in json.loads(
+    (Path(__file__).resolve().parents[2] / "TTLib" / "data" / "modes.json").read_text(encoding="utf-8"))]
 
 GRID_SIZE = 32  # 32×32 landscape mesh — 1024 points, good TD resolution
 

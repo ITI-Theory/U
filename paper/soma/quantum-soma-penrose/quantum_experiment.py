@@ -42,9 +42,13 @@ import csv
 import time
 import sys
 import os
+import json
+from pathlib import Path
 
 # ── 8 modes: map to 8 qubits ──────────────────────────────────────────────────
-MODES = ['Safety', 'Fear', 'Curiosity', 'Awe', 'Grief', 'Language', 'Preverbal', 'Shame']
+# The eight emotional modes, defined once in TTLib (TTLib/Concepts/Modes.lean; TTLib/data/modes.json, ISS-141)
+MODES = [m["name"] for m in json.loads(
+    (Path(__file__).resolve().parents[3] / "TTLib" / "data" / "modes.json").read_text(encoding="utf-8"))]
 N     = len(MODES)          # 8
 IDX   = {m: i for i, m in enumerate(MODES)}
 

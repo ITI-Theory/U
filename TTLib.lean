@@ -60,6 +60,7 @@ import TTLib.Course
 import TTLib.Atlas
 import TTLib.Hall
 import TTLib.Equations
+import TTLib.Concepts
 
 /-!
 # [T]-Theory

@@ -13,6 +13,7 @@ The made universe is the author's; SpaceEngine itself is not part of the program
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import sys
 from pathlib import Path
@@ -20,7 +21,8 @@ from pathlib import Path
 import yaml
 
 U = Path(__file__).resolve().parents[2]
-MODES = ["S", "F", "C", "A", "G", "L", "PV"]
+# The River Film's modes, defined once in TTLib (TTLib/Concepts/Modes.lean; TTLib/data/modes.json, ISS-141)
+MODES = [m["code"] for m in json.loads((U / "TTLib" / "data" / "modes.json").read_text(encoding="utf-8")) if m["river_film"]]
 SAFE = {"round": round, "min": min, "max": max, "abs": abs, "sqrt": math.sqrt}
 
 

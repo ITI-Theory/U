@@ -12,7 +12,7 @@ Every equation the programme writes is an `Equation` here, defined once: its can
 symbols with their meanings, its default prose, where it comes from, its special cases, and the
 Lean that holds it. The papers, the books, the registry and the app cite it by id (`{{Eq id}}`,
 `lib/format/ttlib.lua`); a document may write its own "where ..." text, which Sherlock reads against
-the default. The export (`TTLib/EquationsExport.lean`) writes `TTLib/data/equations.json`, the library's published
+the default. The export (`TTLib/DataExport.lean`) writes `TTLib/data/equations.json`, the library's published
 data (committed; `make ttlib-check` fails when it is stale).
 
 A baseline equation (standard physics, as indexed from Penrose's *The Road to Reality*) is written

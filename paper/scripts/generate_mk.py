@@ -78,7 +78,7 @@ lines = [
     f"REGISTRY_FRACTAL_PREREQUISITES := {' '.join(fractal_prerequisites)}",
     f"REGISTRY_FRACTAL_TARGETS := {' '.join(fractal_targets)}",
     "",
-    ".PHONY: dist-papers papers-royal ttheory zenodo zenodo-papers zenodo-ttheory nlm nlm-papers nlm-ttheory lulu stuff dist",
+    ".PHONY: dist-papers papers-royal ttheory zenodo zenodo-papers zenodo-ttheory nlm nlm-papers nlm-ttheory lulu stuff dist manifest",
     "",
 ]
 
@@ -169,7 +169,9 @@ for e in entries:
         lines.append(cp(src_of(e), f"{DIST}/stuff/{e['stuff']}"))
 lines.append("")
 
-lines += ["dist: dist-papers ttheory zenodo nlm lulu stuff nlm-uat", ""]
+lines += ["dist: dist-papers ttheory zenodo nlm lulu stuff nlm-uat", "\t$(MAKE) manifest", "",
+          "# Dist/MANIFEST.yaml: every released file, its sha256, its release and commit (ISS-140)",
+          "manifest:", "\tpython paper/scripts/dist_manifest.py", ""]
 
 # nlm-uat: four files for NotebookLM QA comparison -----------------------
 # Each entry generates two rules: copy current PDF as AFTER target.

@@ -14,6 +14,7 @@ Read-back is evidence that the mapping was followed, not that anyone felt anythi
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 import wave
 from pathlib import Path
@@ -23,7 +24,8 @@ import yaml
 
 U = Path(__file__).resolve().parents[1]
 WIN = 2.0     # seconds per window
-MODES = ["S", "F", "C", "A", "G", "L", "PV"]
+# The River Film's modes, defined once in TTLib (TTLib/Concepts/Modes.lean; TTLib/data/modes.json, ISS-141)
+MODES = [m["code"] for m in json.loads((U / "TTLib" / "data" / "modes.json").read_text(encoding="utf-8")) if m["river_film"]]
 # expected curve per measurable channel, from the mapping in explorer-music.js (sound-grammar.yaml)
 EXPECTED = {
     "brightness": lambda m: 400 + 2200 * m["A"] + 600 * m["C"] - 300 * m["G"],

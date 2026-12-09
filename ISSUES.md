@@ -9665,6 +9665,14 @@ map) build on TTLib's concepts; ISS-160 (the app as an interpreter) and ISS-139 
       PREDICTIONS with their data, `equations.py`'s FAMILIES, generate.py's ERA_BANDS, theory-atlas.js ...), each
       moved to TTLib or kept as I/O; the registry's 561 template checks as Lean. The modes first; then the
       predictions as the third-party data tests (the box below).
+      (9 Dec 22:0x, Copilot) The modes done: `TTLib/Concepts/Modes.lean` (eight, their codes, names, meanings and
+      dimensions; the River Film's seven; `dims` and `riverFilm_no_shame` proved), published as
+      `TTLib/data/modes.json` by `TTLib/DataExport.lean` (the export now writes all the library's data; `make
+      ttlib-check` compares the folder). Five Python copies read it (field_render.py, control_post.py, readback.py,
+      universe.py, P2's quantum_experiment.py; each loads the list it had). Left: the Lean copies (Movie.lean's
+      `MovieMode`, 76 uses; MovieFacts' `Thing`, the film's KB, a KB refactor) and, FOR THE AUTHOR, viz.py's
+      eight dimensions labelled "calm, fight, flight, grief, freeze, hyper, flow, joy" (attractors) where the
+      instrument's other files say safety, fear, curiosity ...: which is the instrument's vector?
 - [ ] TTLib 8. CLOSED, AS A LIBRARY IS (the author, 21:3x: "for a lib ... thats static ... imagine ttlib has its own
       repo, how does it access U/bld? ... do you see?"; 21:41: "all the cyc stuff should be under ttlib, so ...
       sherlock just uses ttlib"). What TTLib needs and gives out is in its own tree, so the papers, Sherlock and
@@ -9680,6 +9688,22 @@ map) build on TTLib's concepts; ISS-160 (the app as an interpreter) and ISS-139 
       to-do list. Left: the moves, a library at a time (the papers' proofs into TTLib, the fishing's maths into
       TTLib with Fishing importing it, the generated data into the library, CycTypes as the bridge, OpenCyc as
       `TTLib.Cyc`), then the check switched to a failure.
+- [ ] TTLib 9. THE PAPERS IN TTLIB (the author, 22:0x: "maybe paper.yaml should be generated from lean model ttlib?
+      ... yes pls"; and "`find . |grep yaml` ... thats all we need do"). Dist/PAPERS.yaml mixes what a paper is
+      (id, title, claims, scale, operator, equation, invariant, discipline, depends-on, the books' block identity:
+      theory) with how it is published (DOI, Zenodo status, PDF path, NotebookLM pack: the shipping log). TTLib
+      defines the papers (a `Paper` per chapter, the list of all; `TTLib/data/papers.json`); Dist keeps only the
+      publishing facts, by id; PAPERS.yaml, the merged view, is generated, edited by nobody. "How many papers" is
+      then a theorem, which settles the values report's `Dist-ProgrammePapers` (24 or 26) by structure. Then every
+      YAML, by `find . | grep yaml` (9 Dec: 371 in U, 2 in Dist, 1 in T.Dot; 94 of U's are affidavits, which
+      stay): each sorted theory (TTLib), app (ISS-160, reads TTLib) or record (stays).
+      (9 Dec 22:1x, Copilot) First of it: the books' `hud_equation` (15, plain text, with a sign drift: +δ in two,
+      -δ in one) split, the author: "pls split, the less repetition the better". Eleven cite TTLib (the master
+      equation three times; eight new entries in `TTLib/Equations/Books.lean`: scale-length,
+      escape-probability, linear-update, memory-convolution, affect-response, stochastic-update, winding-number,
+      developmental-weight); four taglines are `hud_line` (F : Cs -> Cs+1, the RG fixed point, Gutenberg-Richter,
+      Nash). 145 equations. `make generate` refreshed the mirror; generate_mk.py now writes ISS-140's `manifest`
+      target (a hand edit it used to drop).
 - [ ] TTLib 7. Links (the author, 21:4x, thoughts): each baseline entry to its OpenStax section (the science books CC
       BY 4.0; Calculus and University Physics CC BY-NC-SA, link only: docs/agent/OPENSTAX-SURVEY.md), with their
       worked exercises; each entry to its references and to the documents that cite it (Sherlock finds them),

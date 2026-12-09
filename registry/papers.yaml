@@ -696,7 +696,7 @@ collections:
     book_number: 1
     audience: "The Generalist"
     hud_scale: "Scale 20: Cosmological Horizon"
-    hud_equation: "(nabla^2 + k^2)G(x, x') = -delta^3(x - x')"
+    hud_equation: '{{Eq master-helmholtz}}'
     hud_operator: "Universal Green Propagator"
     hud_invariant: "One response grammar across physical, somatic, and collective scales"
     hud_observable: "Cross-scale response and correlation structure"
@@ -727,7 +727,7 @@ collections:
     book_number: 2
     audience: "Astrophysicist"
     hud_scale: "Scale 0 (Planck) to Scale 19 (Cosmological)"
-    hud_equation: "(nabla^2 + k^2)G = delta"
+    hud_equation: '{{Eq master-helmholtz}}'
     hud_operator: "Relativistic Green function"
     hud_invariant: "Propagator form under stated scale-map assumptions"
     hud_observable: "Mode spectrum, correlation length, and model-derived density comparisons"
@@ -758,7 +758,7 @@ collections:
     book_number: 5
     audience: "Neuroscientist"
     hud_scale: "Scale 6: Local Circuit / Scale 7: Whole Brain"
-    hud_equation: "ell = 1/k"
+    hud_equation: '{{Eq scale-length}}'
     hud_operator: "Cortical electromagnetic field propagator"
     hud_invariant: "Synchronized local activity can be modelled as a shared macroscopic field"
     hud_observable: "EEG coherence, phase locking, and correlation length"
@@ -789,7 +789,7 @@ collections:
     book_number: 9
     audience: "Clinical Therapist"
     hud_scale: "Scale 8: Person, nervous system, and therapeutic time"
-    hud_equation: "P_escape ~ e^(-Delta H/T)"
+    hud_equation: '{{Eq escape-probability}}'
     hud_operator: "Trauma-well escape propagator"
     hud_invariant: "The person is not identical with the attractor landscape they traverse"
     hud_observable: "Recovery trajectory, basin-depth proxies, and intervention response"
@@ -820,7 +820,7 @@ collections:
     book_number: 7
     audience: "Lean 4 Engineer"
     hud_scale: "Scale 5: Proof kernels, software agents, and multi-agent networks"
-    hud_equation: "x(t+1) = G x(t) + J(t)"
+    hud_equation: '{{Eq linear-update}}'
     hud_operator: "Verified affective-state transition kernel"
     hud_invariant: "Typed proofs preserve declared constraints inside the model"
     hud_observable: "Kernel-checked theorems, runtime cost, and coordination accuracy"
@@ -851,7 +851,7 @@ collections:
     book_number: 4
     audience: "Type Theorist"
     hud_scale: "Scale 20: Field configurations and the 20-scale type hierarchy"
-    hud_equation: "F : Cs -> Cs+1"
+    hud_line: "F : Cs -> Cs+1"
     hud_operator: "Functorial Green transformation"
     hud_invariant: "Structure-preserving maps between scale-indexed field spaces"
     hud_observable: "Lean proof dependencies and transition-map coherence"
@@ -882,7 +882,7 @@ collections:
     book_number: 6
     audience: "Philosopher"
     hud_scale: "Scale 7: Whole Brain; the time axis from the Big Bang to the history of philosophy"
-    hud_equation: "phi(t) = integral of K(t - t') J(t') dt'"
+    hud_equation: '{{Eq memory-convolution}}'
     hud_operator: "Time-invariant response kernel K(t - t')"
     hud_invariant: "One response grammar across eras: the parameters drift, the form of the kernel does not"
     hud_observable: "Threshold crossing, reportable integration, and the social reception of ideas"
@@ -913,7 +913,7 @@ collections:
     book_number: 3
     audience: "Network Researcher"
     hud_scale: "Scale 8 (Organism) to Scale 12 (National Institution)"
-    hud_equation: "Gs approximately Gs+1 near a renormalisation fixed point"
+    hud_line: "Gs approximately Gs+1 near a renormalisation fixed point"
     hud_operator: "Functorial Green transformation"
     hud_invariant: "Typed proofs preserve declared field constraints"
     hud_observable: "Kernel-checked theorems, coordination accuracy, and collective criticality"
@@ -944,7 +944,7 @@ collections:
     book_number: 8
     audience: "The Musicologist"
     hud_scale: "Scale 8: Auditory stimulus, bodily response, memory, and affect"
-    hud_equation: "delta e(t) = Gaffect * s(t)"
+    hud_equation: '{{Eq affect-response}}'
     hud_operator: "BRECVEMA impulse-response propagator"
     hud_invariant: "A stimulus couples through multiple affective pathways"
     hud_observable: "Timing, bodily entrainment, and physiological response"
@@ -975,7 +975,7 @@ collections:
     book_number: 12
     audience: "Geophysicist"
     hud_scale: "Scale 15-17: Geological tectonic soma and rock strata memory"
-    hud_equation: "Gutenberg-Richter b approximately 1"
+    hud_line: "Gutenberg-Richter b approximately 1"
     hud_operator: "Gutenberg-Richter universality class"
     hud_invariant: "Fault geometry can be modelled as storing past rupture constraints"
     hud_observable: "Seismic shock distributions and rock-strata correlations"
@@ -1006,7 +1006,7 @@ collections:
     book_number: 11
     audience: "The Sociologist"
     hud_scale: "Scale 10: Community Trust Networks / Scale 11: Regional Identity"
-    hud_equation: "P(s_i -> 1) = sigma(Sum G_ij * s_j - theta)"
+    hud_equation: '{{Eq stochastic-update}}'
     hud_operator: "Social Hopfield propagator"
     hud_invariant: "Rapport structure may persist across group sizes"
     hud_observable: "Synchronization rates, SQ (Social Intelligence) spectral gap, and cultural propagation speed"
@@ -1037,7 +1037,7 @@ collections:
     book_number: 15
     audience: "Quantitative Economist"
     hud_scale: "Scale 13: Civilisational Economic Landscape"
-    hud_equation: "Nash(G) corresponds to argmin H(e) only for potential games"
+    hud_line: "Nash(G) corresponds to argmin H(e) only for potential games"
     hud_operator: "Economic attractor operator"
     hud_invariant: "Valuation signals may preserve structure across trades"
     hud_observable: "Systemic risk proximity (xi -> infinity), volatility clusters, and attractor dwell times"
@@ -1068,7 +1068,7 @@ collections:
     book_number: 13
     audience: "Legal Scholar"
     hud_scale: "Scale 12: National Institutional Field"
-    hud_equation: "n = 1/(2 pi) integral d theta"
+    hud_equation: '{{Eq winding-number}}'
     hud_operator: "Juridical holonomy operator (a count of turns round a loop of change)"
     hud_invariant: "Rights are read as intended invariants under institutional deformation"
     hud_observable: "Rule-of-law access, institutional blockage, and persistence of constraints"
@@ -1099,7 +1099,7 @@ collections:
     book_number: 14
     audience: "PPE Researcher"
     hud_scale: "Scale 7 (Mind) to Scale 13 (Market)"
-    hud_equation: "(nabla^2 + k^2)G = delta"
+    hud_equation: '{{Eq master-helmholtz}}'
     hud_operator: "Scale-invariant USF operator"
     hud_invariant: "One proposed response grammar across the three pillars of PPE"
     hud_observable: "Institutional stability, agent alignment, and cross-scale correlation"
@@ -1130,7 +1130,7 @@ collections:
     book_number: 10
     audience: "Psychiatrist"
     hud_scale: "Scale 6: Pre-verbal sensitive window / Scale 8: Adult phenotype"
-    hud_equation: "f(tau d) = tanh(tau d / tau c)"
+    hud_equation: '{{Eq developmental-weight}}'
     hud_operator: "Neurodivergent operator stack"
     hud_invariant: "Structural modifications may be persistent yet transformable"
     hud_observable: "Sensory thresholds (T_k), noise levels (T_eff), and trauma winding numbers"

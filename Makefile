@@ -44,8 +44,8 @@ help:
 	$(info   atlas-html      build the Field Atlas HTML edition)
 	$(info   lean            build Lean proofs)
 	$(info   lean-seq        the Lean model one module at a time, imports first [MODULES="TTLib.P11 ..."]: one Lean process)
-	$(info   ttlib-check     fails if TTLib/data/equations.json is stale against the Lean)
-	$(info   ttlib           TTLib's equations exported for the papers, books and app (TTLib/data/equations.json, committed)
+	$(info   ttlib-check     fails if TTLib/data/ is stale against the Lean)
+	$(info   ttlib           TTLib's equations exported for the papers, books and app (TTLib/data/, committed)
 	$(info   lean-update     update Lean dependencies, apply patches, rebuild)
 	$(info   visualize-library  every {{Visualize}} figure in one file (bld/visualize/library.pdf; ISS-051))
 	$(info   visualize-coverage which display equations have a figure (bld/visualize/coverage.md; ISS-051))
@@ -140,20 +140,20 @@ lean:
 lean-seq:
 	$(PYTHON) sherlock/lean_seq.py $(MODULES)
 
-# TTLib's equations (ISS-141): the catalogue built, then exported into the library as its published data
-# (TTLib/data/equations.json, committed: a paper's {{Eq id}} reads the library, never this repo's bld/).
+# TTLib's data (ISS-141): the equations and the concepts built, then exported into the library as its published
+# data (TTLib/data/, committed: a paper's {{Eq id}} reads the library, never this repo's bld/).
 # lib/format/ttlib.lua, registry.lua, generate.py and sherlock/equations.py read it. ttlib-check exports again into
 # bld/ and fails if the committed file differs. One Lean process at a time.
 .PHONY: ttlib ttlib-check
 ttlib:
-	LEAN_NUM_THREADS=2 lake build TTLib.Equations
-	LEAN_NUM_THREADS=2 lake env lean TTLib/EquationsExport.lean
+	LEAN_NUM_THREADS=2 lake build TTLib.Equations TTLib.Concepts
+	LEAN_NUM_THREADS=2 lake env lean TTLib/DataExport.lean
 
 ttlib-check:
-	LEAN_NUM_THREADS=2 lake build TTLib.Equations
-	TTLIB_OUT=bld/ttlib/equations.check.json LEAN_NUM_THREADS=2 lake env lean TTLib/EquationsExport.lean
-	cmp -s TTLib/data/equations.json bld/ttlib/equations.check.json || \
-	  (echo "TTLib/data/equations.json is stale: run make ttlib and commit it"; exit 1)
+	LEAN_NUM_THREADS=2 lake build TTLib.Equations TTLib.Concepts
+	TTLIB_OUT=bld/ttlib/check LEAN_NUM_THREADS=2 lake env lean TTLib/DataExport.lean
+	diff -rq TTLib/data bld/ttlib/check || \
+	  (echo "TTLib/data is stale: run make ttlib and commit it"; exit 1)
 
 # After a dependency change: lake update, re-apply lean/patches/v4.33, cache get, build
 lean-update:
