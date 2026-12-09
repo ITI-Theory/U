@@ -8371,6 +8371,12 @@ and their verdicts change: that is the witness.
       differs from the appendix's table (P8) in safety (t = 0.7-0.9: 0.1, 0.2, 0.5 against 2, 4, 7), curiosity
       (0.8, 0.9), fear (0.8) and language (0.7: 0.05 against 1). Decide which is the score, and generate the
       other from it (ISS-141: the YAML from the model). Same family as P8's threshold items.
+      DECIDED (9 Dec 01:02, the author, in chat): A, P8 is the score (the composition, in his paper; the file says it
+      was transcribed from it). river-film.yaml generated from P8's table (0-9 scaled by 1/9, so 9 is full activation;
+      the file had 1/10 and mis-copied safety at 0.7-0.9 and language at 0.7); the thresholds take P8's own conditions
+      (T1: Safety ≤ 2 and Fear ≥ 7; T2: Language ≤ 1 and Pre-verbal ≥ 9), at the times where they hold (0.5 and 0.7,
+      or columns added at 0.52 and 0.74); Lean checks each holds at its time. His attestation (18 Oct) stands: the
+      score is his. In this release.
 - [x] (28 Nov, found by the Lean model, TTheory/Books/Gateway.lean: the label check) The Gateway book's Evidence
       Ledger against the model (#labels): 15 of 20 labels agree, 3 understated, 1 unrecorded, 1 disagrees.
       (1) Disagrees: "FieldAxioms.lean functions as an axiom registry; results depending on it are
