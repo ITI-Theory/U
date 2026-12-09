@@ -61,6 +61,15 @@ try {
   ok(await page.evaluate(() => getComputedStyle(document.querySelector('.efb__side')).display === 'none'), 'printed: the chart and the nav log only');
   await page.screenshot({ path: path.join(out, 'map-print.png') });
   await page.emulateMedia({ media: 'screen' });
+  // CHARTS (ISS-158): the library at a floor, from the model
+  await page.evaluate(() => { window.efb.app = 'charts'; });
+  await page.selectOption('[data-pick="cf"]', 'whole-brain-cemi');
+  const ch = await page.evaluate(() => ({ floor: window.efb.chartFloor, h: document.querySelector('.efb__main h3')?.textContent,
+    eq: document.querySelector('table.chart code')?.textContent, claims: document.querySelectorAll('table.chart')[1]?.querySelectorAll('tbody tr').length,
+    papers: [...document.querySelectorAll('table.chart')[2]?.querySelectorAll('tbody tr td:first-child') ?? []].map(td => td.textContent) }));
+  ok(ch.floor === 'whole-brain-cemi' && ch.h?.startsWith('WHOLE BRAIN') && ch.eq?.includes('CEMI') && ch.claims === 3 && ch.papers.join() === 'P5,P13',
+    `CHARTS: the brain's chart (${ch.claims} claims beside the Atlas, papers ${ch.papers.join(', ')})`);
+  await page.screenshot({ path: path.join(out, 'charts.png') });
   // THE LEG's audio (ISS-164): REDUNDANT and hidden (9 Dec, the author: the wrong structure); the case kept off
   if (false) {
   await page.evaluate(() => { window.efb.app = 'plan'; });

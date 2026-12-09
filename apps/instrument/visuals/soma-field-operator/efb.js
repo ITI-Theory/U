@@ -6,6 +6,9 @@
 //                waypoints: each a ZOOM (a level), a WORLD (a target) and/or a PLACE (a stop in the app), or a THOUGHT (a
 //                chain of concepts a to p, ISS-162: folded as one waypoint, unfolded on a tap); add, move, drop;
 //                NEXT LEG sequences the cockpit to the next waypoint
+//   CHARTS       THE LIBRARY AT A FLOOR (ISS-158, the author, 9 Dec: "charts first"): the floor's chart table from the
+//                model (its scale, time, substrate, field and equation; its claims beside the Field Atlas's rows; the
+//                papers and collections about it, with their DOIs); the cockpit's floor while it answers
 //   MAP          THE ROUTE MAP (the author, 8 Dec: "one screen ... keep it a technical chart"): the vertical profile, the
 //                levels for altitudes; thoughts as airways, each link's stress as line weight; the nav log; PRINT
 //   WORLDS       the five made-up worlds, one the target
@@ -41,6 +44,7 @@ const PLACES = MAP.flatMap(s => s.stops.map(x => ({ stop: x.stop, title: x.title
 let st = null;                      // the cockpit's state, while it answers
 let lastHeard = 0;
 let app = params.get('app') || 'plan';
+let chartFloor = params.get('floor');   // CHARTS: the floor shown (else the cockpit's, else the first)
 let concepts = null;                // the concepts a thought can pass through (thought-paths.js)
 const unfolded = new Set();         // the thought waypoints shown unfolded, by index
 loadConcepts().then(c => { concepts = c; render(); }).catch(() => {});
@@ -73,10 +77,10 @@ const decades = (a, b) => {
   return Number.isFinite(d) ? `${d > 0 ? '▲' : d < 0 ? '▼' : '='}${Math.abs(d)}` : '';
 };
 
-const APPS = [['plan', '✈', 'FLIGHT PLAN'], ['map', '⇕', 'MAP'], ['ship', '⛭', 'SHIP'], ['worlds', '◎', 'WORLDS'], ['log', '≡', 'NAV LOG'], ['settings', '⚙', 'SETTINGS']];
+const APPS = [['plan', '✈', 'FLIGHT PLAN'], ['charts', '▦', 'CHARTS'], ['map', '⇕', 'MAP'], ['ship', '⛭', 'SHIP'], ['worlds', '◎', 'WORLDS'], ['log', '≡', 'NAV LOG'], ['settings', '⚙', 'SETTINGS']];
 function render() {
   const appsHtml = APPS.map(([id, icon, name]) => `<button type="button" data-app="${id}" class="${app === id ? 'is-on' : ''}"><b>${icon}</b>${name}</button>`).join('');
-  root.innerHTML = `<nav class="efb__side">${appsHtml}</nav><main class="efb__main">${({ plan, map, ship, worlds: worldsApp, log, settings })[app]()}</main>
+  root.innerHTML = `<nav class="efb__side">${appsHtml}</nav><main class="efb__main">${({ plan, charts, map, ship, worlds: worldsApp, log, settings })[app]()}</main>
     <nav class="efb__dock">${APPS.slice(0, 5).map(([id, icon, name]) => `<button type="button" data-app="${id}" class="${app === id ? 'is-on' : ''}"><b>${icon}</b>${name}</button>`).join('')}
     <span class="efb__status"></span></nav>`;
   for (const b of root.querySelectorAll('button')) b.classList.add('ui-own');   // the EFB's own look, not the app's buttons
@@ -212,6 +216,33 @@ function log() {
       || `<tr><td colspan="5">${live() ? 'No legs yet.' : 'Not connected: the log is the cockpit\'s.'}</td></tr>`}</tbody></table>`;
 }
 
+// CHARTS: the library at a floor, read from the model (registry/levels through generate.py)
+function charts() {
+  const ids = floors().map(f => f.id);
+  const id = (chartFloor && byId.has(chartFloor)) ? chartFloor : (live() && byId.has(st.floor)) ? st.floor : ids[0];
+  const L = byId.get(id);
+  if (!L) return '<h1>CHARTS</h1><p class="efb__sub">No floor in the model.</p>';
+  const opts = floors().map((f, i) => `<option value="${f.id}" ${f.id === id ? 'selected' : ''}>${i + 1} · ${esc(f.label)}</option>`).reverse().join('');
+  const txt = v => esc(typeof v === 'object' && v ? (v.display ?? JSON.stringify(v)) : v);
+  const rows = [['SCALE', txt(L.length_scale)], ['RESPONSE', `${txt(L.response_time)}${L.response_time_basis ? ` <small>${esc(L.response_time_basis)}</small>` : ''}`],
+    ['SUBSTRATE', txt(L.substrate)], ['FIELD', txt(L.field)], ['EQUATION', `<code>${esc(L.equation)}</code>`]]
+    .filter(([, v]) => v && v !== 'undefined').map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('');
+  const claims = Object.entries(L.claims ?? {}).map(([k, label]) => `<tr><th>${esc(k.toUpperCase())}</th><td><span class="tag">${esc(label)}</span></td>
+    <td>${esc(L.atlas_rows?.[k] ?? '')}</td></tr>`).join('');
+  const item = s => `<tr><td>${esc(s.id)}</td><td>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title)}</td>
+    <td>${esc(s.doi ?? '')}</td><td>${esc(s.publication_label ?? s.status ?? '')}</td></tr>`;
+  const papers = (L.resolved_sources ?? []).map(item).join('');
+  const books = (L.related_collections ?? []).map(item).join('');
+  return `<h1>CHARTS <small>THE LIBRARY AT A FLOOR</small></h1>
+    <p class="efb__sub">Each floor's chart, from the model: what the floor is, what [T]-Theory claims there and with what label (beside the Field Atlas's row), and the papers and collections about it.${live() ? ' The cockpit\'s floor is shown unless you pick another.' : ''}</p>
+    <p><select data-pick="cf" title="The floor">${opts}</select></p>
+    <h3>${esc(L.label.toUpperCase())} <small>${esc(L.code ?? '')}</small></h3>
+    <table class="chart"><tbody>${rows}</tbody></table>
+    <h3>THE CLAIMS</h3><table class="chart"><thead><tr><th>LAYER</th><th>LABEL</th><th>THE FIELD ATLAS</th></tr></thead><tbody>${claims || '<tr><td colspan="3">None recorded.</td></tr>'}</tbody></table>
+    <h3>THE PAPERS</h3><table class="chart"><thead><tr><th>ID</th><th>TITLE</th><th>DOI</th><th></th></tr></thead><tbody>${papers || '<tr><td colspan="4">No paper names this floor yet.</td></tr>'}</tbody></table>
+    ${books ? `<h3>THE COLLECTIONS</h3><table class="chart"><thead><tr><th>ID</th><th>TITLE</th><th>DOI</th><th></th></tr></thead><tbody>${books}</tbody></table>` : ''}`;
+}
+
 function settings() {
   const g = st?.gauge ?? 'phi';
   let start = 'worlds'; try { start = localStorage.getItem(START_KEY) || 'worlds'; } catch { /* private mode */ }
@@ -253,10 +284,11 @@ root.addEventListener('click', e => {
 });
 root.addEventListener('change', e => {
   if (e.target.name === 'gauge') tell({ type: 'gauge', gauge: e.target.value });
+  if (e.target.matches('[data-pick="cf"]')) { chartFloor = e.target.value; render(); }
   if (e.target.name === 'look') setBioLook(e.target.value);
   if (e.target.matches('[data-start]')) { try { localStorage.setItem(START_KEY, e.target.checked ? 'cockpit' : 'worlds'); } catch { /* private mode */ } }
 });
 addEventListener('storage', e => { if (e.key === ROUTE) render(); });
 onBioLook(() => { if (app === 'settings') render(); });
 render();
-window.efb = { get app() { return app; }, set app(a) { app = a; render(); }, get live() { return Boolean(live()); }, get route() { return readRoute(); }, get concepts() { return concepts?.concepts.length ?? 0; }, get unfolded() { return [...unfolded]; } };
+window.efb = { get app() { return app; }, set app(a) { app = a; render(); }, get live() { return Boolean(live()); }, get route() { return readRoute(); }, get concepts() { return concepts?.concepts.length ?? 0; }, get unfolded() { return [...unfolded]; }, get chartFloor() { return chartFloor; } };

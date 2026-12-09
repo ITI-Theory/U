@@ -11988,9 +11988,15 @@ The author's UAT of the cockpit as the first screen: UAT now a step in uat/check
       floor), checklists (a tour as a checklist), the aircraft (the vessel's form and skin), a pilot book (the flights
       kept). Which first?
       DECIDED (9 Dec 01:36, the author, in chat): "charts first, then do the rest". In order:
-- [ ] EFB CHARTS: each floor's chart table, the library at that floor (the books' and papers' sections about the level,
+- [x] EFB CHARTS: each floor's chart table, the library at that floor (the books' and papers' sections about the level,
       from the model); check:thought's EFB case.
       Its thread: 20261127_033130 efb-charts ("charts first, then the rest", 9 Dec).
+      (9 Dec 04:1x, Copilot) DONE: the EFB's CHARTS app (efb.js, second in the sidebar and the dock): a floor (the
+      cockpit's while it answers, else any) and its chart from the model: scale, response time, substrate, field,
+      equation; its claims with their labels beside the Field Atlas's rows; the papers about it (resolved_sources,
+      with DOIs) and the collections. check:thought's CHARTS case (the brain: 3 claims, P5 and P13) and check:ship pass.
+- [ ] EFB CHARTS, the books' sections: an index of the books' sections per level (the domain books and the course,
+      beyond the Field Atlas's rows), generated from the model, so a floor's chart lists them too.
 - [ ] EFB PILOT BOOK: the flights kept (each journey flown, when, its route, its RECORD of the knobs).
 - [ ] EFB CHECKLISTS: a tour as a checklist (each waypoint ticked as flown, what to look at there).
 - [ ] EFB AIRCRAFT: the vessel's form and skin (HANGAR's, in the EFB).
