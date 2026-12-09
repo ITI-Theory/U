@@ -12696,6 +12696,9 @@ panpsychism, cosmopsychism, illusionism), each computed over the same profile; w
       than read; the thought concepts beyond the Any map's 73 (from ISS-162, closed), by ID; the physical language
       per level as Penrose's equation families (with ISS-141's equations).
 - [ ] FOR THE AUTHOR: the table read; the default plug kept or changed; the mode-3 argument in his words (ISS-162).
+      (9 Dec 01:18, the author, in chat) The default plug DECIDED: A, self-talk alone, his test as he said it ("talks
+      to itself about itself"): a city and its institutions are subjects (the society papers, 8 Dec); self-talk with
+      integration stays a plug. Left for him: the table read, the mode-3 argument in his words.
 
 ## ISS-164: The audio framework: a leg's audio in tabs, made in the Music Studio, shown on the leg — OPEN
 
