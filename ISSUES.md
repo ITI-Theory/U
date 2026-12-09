@@ -12110,11 +12110,50 @@ The author's UAT of the night's pictures, the two expeditions and the cockpit's 
       Popper and Eccles's dualism), Uexküll's Umwelt as the lived world, and the Soma Machine as a World 3 object that
       corrected the papers; Appendix C two rows; three references (the Springer DOI checked); docs/USM.md and the USM
       draft's paper section say the same.
-- [ ] THE VESSEL BY ITS MEDIUM (the author, 9 Dec 17:53: "what happens if I change to a sub in a coral reef ... the
+- [x] THE VESSEL BY ITS MEDIUM (the author, 9 Dec 17:53: "what happens if I change to a sub in a coral reef ... the
       outside world, how the machine moves in that world, is completely different ... still the same machine ... like
       the car in James Bond's The Spy Who Loved Me ... we need different displays ... in space we might need those 3
       star domes like in Elite Dangerous"): each level's medium (air, water, ground, space, ...) from the model; the
       cockpit's movement and its displays follow it, the machine the same.
+      (9 Dec 18:3x, Copilot) First form: `medium:` in all 31 registry/levels (space 17, fluid 5, air 4, ground 5;
+      generate.py rejects any other); the cockpit's cruise moves by it (the sub slower, riding the current; the ship
+      faster) and draws a display under the glass (SCANNER, SONAR, ATTITUDE, ROAD); check:ship's case (four levels, four
+      displays). Widened the same evening, below.
+      (9 Dec 19:0x, Copilot) DONE, with the three boxes below (39349055).
+- [x] THE MEDIA AS THE STATES OF MATTER (the author, 9 Dec 18:4x: "from gas->liquid->solid ... plane->car->sub->mole->
+      microscope ... SUN? plasma"): the media become gas (the plane), surface (the car), liquid (the sub), solid (THE
+      MOLE, Thunderbirds), the quantum scales (the microscope, a reverse telescope), vacuum (rocket, ship, station) and
+      plasma (the Sun); each with its display: the Mole's a depth gauge that is a time gauge (deeper is older; at Glarus
+      the thrust puts older Verrucano on younger Flysch, the rule broken). H-AL asked first (his chats on Glarus, the
+      strata, the Mole).
+      (9 Dec 19:0x, Copilot) DONE: registry/levels `medium:` (vacuum 11, particle 5, surface 5, gas 4, liquid 3, solid 2,
+      plasma 1; particle below the molecule, where no state of matter exists); generate.py checks it. The cruise by
+      medium (the Mole slow, the ship fast, the sub riding the current) and a display each: ATTITUDE, ROAD, SONAR, THE
+      STRATA (registry/strata.yaml: Glarus, Verrucano on the Flysch across THE GLARUS THRUST, the Geological Society's
+      account; the Earth to its centre by PREM; every solid level must have a column), HEAT SHIELD (5,772 K), SCANNER,
+      RETICLE (the scale bar, ×10^n). H-AL asked (Me/notebooklm/hal-answers/hal-mole-2026-12-09.md, quotes checked): the
+      author's own on geology is the June line, "rock strata as a document of high-dimensional folding"; Thunderbirds,
+      states of matter and the microscope are not in his chats before today; his 9 Oct "not a flight simulator ...
+      virtual microscope" was settled on 28 Nov (the mind explorer stays the identity; flying is how one moves).
+- [x] THE SCI-FI THEME (the author, 9 Dec: "default, and this Sci-Fi?"): a SETTINGS choice beside DEFAULT (the vessel
+      takes each level's own body, vessel-forms.js): the crafts per medium (plane, car, sub, mole, microscope, rocket,
+      ship, station, a solar probe), and the handovers on the legs that cross media (the car into a plane, The Man with
+      the Golden Gun; the plane into a rocket). The same soma field holding a shape either way.
+      (9 Dec 19:0x, Copilot) DONE: crafts.js (the plane, the car, the sub, the Mole, the microscope, the rocket, the ship
+      of three hulls, the station, the solar probe; checked in Node), the theme in the EFB's AIRCRAFT (DEFAULT or SCI-FI,
+      `soma-vessel-theme`), the craft named on the glass and drawn from FOLLOW; the handovers in the box below.
+- [x] THE HANDOVERS: on a leg that crosses media in SCI-FI, the craft changes on the way (the car becomes a plane, The
+      Man with the Golden Gun; the plane a rocket; the sub surfaces into a car), with ship.js's morph (vessel-forms.js
+      resample: every form the same 64 lines of 48 points).
+      (9 Dec 19:1x, Copilot) DONE: from FOLLOW, a leg that changes the craft morphs it over 1.6 s (both resampled to
+      the same 64 lines of 48 points, eased), "THE CAR BECOMES THE PLANE" under the glass while it does. check:ship's
+      case (the city to the swarm) and check:thought pass.
+- [x] THE SCALE RULE (the author, 9 Dec: the telescope): the cockpit is always the pilot's size; the vessel shrinks to a
+      bubble round it below human scale (the microscope at the smallest: no hull, a lens) and grows round it above (the
+      rocket a cone ahead of the cockpit, the station a bridge at its nose); on the craft and in the outside view.
+      (9 Dec 19:0x, Copilot) DONE: crafts.js hullScale (0.35 at the smallest to 3.5 at the largest, 1 at a person's
+      scale); from FOLLOW the hull is scaled round a canopy bubble that keeps the pilot's size. check:ship: the hull 0.40
+      of the cockpit at the atom, 3.50 at the cosmic web.
 - [ ] THE WHOLE APP (the author: "by clearing this up we will naturally clear up the whole app"): the cockpit's rules
       to carry back: the HUD only what is on the glass; tools in the cockpit (the EFB) not floating panels; one route
       everywhere; a taskbar for the look. To list, view by view, after the UAT.

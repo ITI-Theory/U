@@ -186,11 +186,13 @@ ok(wg.level === wormTo && wg.glass.includes('P11 l.387') && wg.glass.includes('w
   for (const lv of ['atomic', 'cellular-synaptic', 'geological', 'society-city', 'animal-swarm', 'orbital-system', 'stellar', 'galactic-disc', 'cosmic-web']) {
     await go(lv);
     const c = await page.evaluate(() => window.ship.cockpit.cockpit3d.craft);
-    crafts.push([lv, c.id, c.scale, c.theme, c.hull]);
+    crafts.push([lv, c.id, c.scale, c.theme, c.hull, c.handover]);
   }
   const ids = crafts.map(c => c[1]).join(), small = crafts[0][2], big = crafts.at(-1)[2];
   ok(crafts.every(c => c[3] === 'scifi' && c[4] === c[1]) && ids === 'microscope,sub,mole,car,plane,rocket,probe,ship,station' && small < 1 && big > 1,
     `SCI-FI: ${ids.replace(/,/g, ' > ')}; the hull ${small.toFixed(2)} of the cockpit at the atom, ${big.toFixed(2)} at the cosmic web`);
+  const hand = crafts.find(c => c[0] === 'animal-swarm')?.[5];
+  ok(hand === 'THE CAR BECOMES THE PLANE', `the handover on the way from the city to the swarm: ${hand}`);
   await page.keyboard.press('v');   // FOLLOW: the craft seen from outside
   await page.waitForTimeout(600);
   await page.screenshot({ path: `${out}scifi-station.png` });

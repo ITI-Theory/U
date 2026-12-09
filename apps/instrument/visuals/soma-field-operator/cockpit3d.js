@@ -18,7 +18,7 @@
 import * as THREE from 'three';
 import { position, outline } from './orbits.js';
 import { worlds, strata } from './generated/app-data.js';
-import { formLines, formFor, FORMS } from './vessel-forms.js';
+import { formLines, formFor, FORMS, resample, MORPH } from './vessel-forms.js';
 import { CRAFTS, craftFor, hullScale, lengthExp } from './crafts.js';
 import { DEFAULT_ROUTE, OLD_DEFAULTS, ROUTES } from './route-default.js';
 import { WORLDS, createWorld, worldForLevel, worldsForLevel } from './worlds.js';
@@ -1055,6 +1055,26 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     new THREE.LineBasicMaterial({ color: '#5ee7ff', transparent: true, opacity: 0.55 }));
   canopyBubble.position.copy(VESSEL.canopy); canopyBubble.visible = false; scene.add(canopyBubble);
   let outsideHullId = null, outsideKey = '';
+  // THE HANDOVERS (ISS-158): in SCI-FI, a leg that changes the craft morphs it on the way (the car becomes a plane, The
+  // Man with the Golden Gun; the plane a rocket): both resampled to the same 64 lines of 48 points, eased over 1.6 s
+  const HANDOVER_MS = 1600;
+  let handover = null, lastCraft = null;
+  const segmentsOf = pts => {
+    const out = new Float32Array(MORPH.lines * (MORPH.points - 1) * 6);
+    let o = 0;
+    for (let l = 0; l < MORPH.lines; l++) for (let i = 1; i < MORPH.points; i++) {
+      const a = (l * MORPH.points + i - 1) * 3, b = (l * MORPH.points + i) * 3;
+      out.set(pts.subarray(a, a + 3), o); out.set(pts.subarray(b, b + 3), o + 3); o += 6;
+    }
+    return out;
+  };
+  function stepHandover(now) {
+    if (!handover) return;
+    const p = Math.min(1, (now - handover.t0) / HANDOVER_MS), e = p * p * (3 - 2 * p), pos = handover.geo.attributes.position;
+    for (let k = 0; k < handover.from.length; k++) pos.array[k] = handover.from[k] + (handover.to[k] - handover.from[k]) * e;
+    pos.needsUpdate = true;
+    if (p >= 1) { handover = null; refresh(); }
+  }
   function linesGeometry(lines) {
     const pos = [];
     for (const l of lines) for (let i = 1; i < l.length; i++) pos.push(...l[i - 1], ...l[i]);
@@ -1072,7 +1092,14 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     for (const o of [...outsideHull.children]) { o.geometry?.dispose(); outsideHull.remove(o); }
     const lines = theme === 'scifi' ? CRAFTS[c.id].lines() : (c.id === 'ship' ? null : formLines(c.id));
     outsideHullId = lines ? c.id : 'ship';
-    if (lines) outsideHull.add(new THREE.LineSegments(linesGeometry(lines), hullMat));
+    const was = lastCraft;
+    lastCraft = theme === 'scifi' ? c.id : null;
+    if (lines && theme === 'scifi' && was && was !== c.id) {
+      const from = segmentsOf(resample(CRAFTS[was].lines())), to = segmentsOf(resample(lines));
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(from.slice(), 3));
+      outsideHull.add(new THREE.LineSegments(geo, hullMat));
+      handover = { from, to, geo, t0: performance.now(), name: `${CRAFTS[was].name} BECOMES ${CRAFTS[c.id].name}` };
+    } else if (lines) outsideHull.add(new THREE.LineSegments(linesGeometry(lines), hullMat));
     const s = c.scale;
     outsideHull.rotation.set(0, Math.PI, 0); outsideHull.scale.setScalar(s);
     outsideHull.position.set(VESSEL.canopy.x, VESSEL.canopy.y - 0.3 * s, VESSEL.canopy.z - 0.6 + 2 * s);   // the nose just ahead of the canopy
@@ -1308,6 +1335,7 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
   function mediumHud(cx) {
     const m = mediumOf(getLevel()), M = MEDIA[m], y = H * 0.86, r = Math.min(W * 0.07, H * 0.09), L = levels[getLevel()];
     let g = `<g class="cp3-medium" data-medium="${m}"><text class="cp3-small" x="${cx - r * 1.8}" y="${y + 4}" text-anchor="end">${M.name} · ${esc(craftNow().name)} · ${M.display}</text>`;
+    if (handover) g += `<text class="cp3-small cp3-handover" x="${cx - r * 1.8}" y="${y + 20}" text-anchor="end" fill="#5ee7ff">${esc(handover.name)}</text>`;
     if (m === 'vacuum') {           // Elite's scanner: an ellipse, the worlds on stalks
       g += `<ellipse class="cp3-seg" cx="${cx}" cy="${y}" rx="${r * 1.6}" ry="${r * 0.5}" fill="none" /><ellipse class="cp3-seg" cx="${cx}" cy="${y}" rx="${r * 0.8}" ry="${r * 0.25}" fill="none" />`;
       bodies.slice(0, 8).forEach((b, k) => { const a = (k / 8) * Math.PI * 2 + 0.4, x = cx + Math.cos(a) * r * 1.3, yy = y + Math.sin(a) * r * 0.4, h = ((k * 37) % 11 - 5) * 2.4;
@@ -1638,6 +1666,7 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     if (lastFrame) quality.step(now - lastFrame);
     const fdt = Math.min(0.1, lastFrame ? (now - lastFrame) / 1000 : 0);
     stepTour(fdt, now); lastFrame = now;
+    stepHandover(now);
     stepTunnel(fdt * tourSpeed, tour?.phase === 'door' ? Math.sin(Math.PI * Math.min(1, tour.t / 2.6)) * 1.4 : 0);
     animateTele(t);
     renderChamber(t);
@@ -1672,7 +1701,7 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     get running() { return running; },
     get target() { return targetId; },
     get plan() { const n = nextWaypoint(); return { floors: planLevels().map(i => levels[i].id), flown: flown.map(l => [levels[l.from].id, levels[l.to].id]), next: n ? { floor: levels[n.floor]?.id ?? null, world: n.world, era: n.era >= 0 ? eras[n.era].id : null } : null }; },
-    get gauge() { return gauge; }, get phi() { return phi; }, get medium() { return mediumOf(getLevel()); }, get craft() { const c = craftNow(); return { theme, id: c.id, name: c.name, scale: c.scale, hull: outsideHullId }; }, setTheme, get efbOpen() { return !efb.hidden; },
+    get gauge() { return gauge; }, get phi() { return phi; }, get medium() { return mediumOf(getLevel()); }, get craft() { const c = craftNow(); return { theme, id: c.id, name: c.name, scale: c.scale, hull: outsideHullId, handover: handover?.name ?? null }; }, setTheme, get efbOpen() { return !efb.hidden; },
     openEfb,
     get outside() { return ownWorld ? ownWorld.preset : 'world'; },
     /** The level's worlds in turn: which, and the next now (for the checks). */
