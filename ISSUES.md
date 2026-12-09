@@ -11820,8 +11820,10 @@ though?"); START: THE COCKPIT an option, THE WORLDS still the default.
       brain); arriving only flies, THE APP ▸ opens the place on request (his rule, 3 Dec: GO never leaves the cockpit).
 - [ ] The canopy shows the floor's own scene (from the model: the floor's place's chamber or world), not the target
       world at every floor; check:ship's case for it.
-- [ ] OPEN (the author): the two "most stunning" places for BIOLOGY (Copilot picked the cathedral and the neuron's soma;
+- [x] OPEN (the author): the two "most stunning" places for BIOLOGY (Copilot picked the cathedral and the neuron's soma;
       the bloodstream and the mind chamber are the others).
+      DECIDED (9 Dec 01:44, the author, in chat): A, superseded: the two expeditions are the routes (THE MAGICAL TRIP is
+      the biology journey); BIOLOGY stays only so an old stored route is recognised (route-default.js OLD_DEFAULTS).
 The author's UAT of the cockpit as the first screen: UAT now a step in uat/checklist.yaml (`HAL uat`), 8 Dec: `app-cockpit`.
 - [x] OPEN (the author): the right gauge per floor? Φ by default; which others (the date, the heart, the load, the
       claims' state at this floor ...) and whether the floor chooses it; if it does, the floors stay on the left.
