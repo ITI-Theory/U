@@ -22,6 +22,7 @@ filters:
   - type: citeproc
   - ../lib/format/breakable-tokens.lua
   - ../lib/format/counts.lua
+  - ../lib/format/fieldreading.lua
   - ../lib/format/licence.lua
 variables:
   documentclass: memoir
@@ -38,3 +39,5 @@ variables:
   header-includes: |
     \usepackage{amsmath}
     \usepackage{amssymb}
+metadata:
+  field-readings: ../bld/sherlock/field-readings.json   # lib/format/fieldreading.lua (make -C sherlock field-readings)

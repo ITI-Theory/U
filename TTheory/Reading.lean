@@ -28,6 +28,9 @@ there the sign does not arise (`massless_both`), and Newton is exact. And floors
 in scale time (`ScaleTime.not_similar`): the sign decides which floors share a clock's picture. `Core.levelReading`'s
 sector guess (earth and cosmos screened, the rest oscillating) was superseded by `floorForm` and removed at the full
 build of 1 Dec.
+
+The reading by regime (ISS-142, decided 9 Dec, `Core.programmeReading`): one equation gives both readings, each in its
+regime (`regime`, the last section); a floor's form is its usual regime.
 -/
 
 namespace TTheory.Reading
@@ -256,8 +259,79 @@ def cRanks : Claim where
 
 instance : Witness cRanks := .of ⟨rank_census, tensor_floors_unscreened⟩
 
-/-- The sign and the rank by level's claims. -/
-def claims : List Claim := [cSource, cMassless, cCensus, cReduces, cRanks]
+/-! ## The reading by regime
+
+The author's decision of 9 Dec (ISS-142, D): both readings, from one equation. In the master equation's Klein-Gordon
+form, `(∂ₜ²/v² - ∇² + k²) Φ = J`, a disturbance of frequency `ω` has the spatial wavenumber `p` with
+`ω² = v²(p² + k²)` (the dispersion, `Fishing.KleinGordon.dispersion`). Faster than the floor's own frequency `kv`, `p`
+is real: the disturbance travels, the oscillating reading. Slower, `p² < 0`: it decays over a range `1/κ`,
+`ω² = v²(k² - κ²)`, the screened reading; a static source is screened over `1/k`. -/
+
+/-- The reading a disturbance of frequency `ω` gets on a floor of wavenumber `k` and speed `v`. -/
+noncomputable def regime (ω k v : ℝ) : Core.Reading :=
+  if (k * v) ^ 2 < ω ^ 2 then .oscillating else .screened
+
+theorem regime_oscillating_iff (ω k v : ℝ) : regime ω k v = .oscillating ↔ (k * v) ^ 2 < ω ^ 2 := by
+  unfold regime
+  split_ifs with h <;> simp [h]
+
+theorem regime_screened_of_slow {ω k v : ℝ} (h : ω ^ 2 < (k * v) ^ 2) : regime ω k v = .screened := by
+  unfold regime
+  rw [if_neg (not_lt.mpr h.le)]
+
+/-- Faster than `kv`, the disturbance travels: a real wavenumber `p > 0` with `ω² = v²(p² + k²)`. -/
+theorem fast_travels {v : ℝ} (hv : v ≠ 0) {k ω : ℝ} (h : (k * v) ^ 2 < ω ^ 2) :
+    ∃ p : ℝ, 0 < p ∧ ω ^ 2 = v ^ 2 * (p ^ 2 + k ^ 2) := by
+  have hv2 : 0 < v ^ 2 := lt_of_le_of_ne (sq_nonneg v) (Ne.symm (pow_ne_zero 2 hv))
+  have hpos : 0 < ω ^ 2 / v ^ 2 - k ^ 2 := by
+    rw [sub_pos, lt_div_iff₀ hv2]
+    linarith [show (k * v) ^ 2 = k ^ 2 * v ^ 2 by ring]
+  refine ⟨Real.sqrt (ω ^ 2 / v ^ 2 - k ^ 2), Real.sqrt_pos.mpr hpos, ?_⟩
+  rw [Real.sq_sqrt hpos.le]
+  field_simp
+  ring
+
+/-- Slower than `kv`, it is screened: a range `1/κ`, `κ > 0`, with `ω² = v²(k² - κ²)`. -/
+theorem slow_screened {v : ℝ} (hv : v ≠ 0) {k ω : ℝ} (h : ω ^ 2 < (k * v) ^ 2) :
+    ∃ κ : ℝ, 0 < κ ∧ ω ^ 2 = v ^ 2 * (k ^ 2 - κ ^ 2) := by
+  have hv2 : 0 < v ^ 2 := lt_of_le_of_ne (sq_nonneg v) (Ne.symm (pow_ne_zero 2 hv))
+  have hpos : 0 < k ^ 2 - ω ^ 2 / v ^ 2 := by
+    rw [sub_pos, div_lt_iff₀ hv2]
+    linarith [show (k * v) ^ 2 = k ^ 2 * v ^ 2 by ring]
+  refine ⟨Real.sqrt (k ^ 2 - ω ^ 2 / v ^ 2), Real.sqrt_pos.mpr hpos, ?_⟩
+  rw [Real.sq_sqrt hpos.le]
+  field_simp
+  ring
+
+/-- A static source is screened, over the range `1/k`: the only `κ > 0` is `k`. -/
+theorem static_range {v : ℝ} (hv : v ≠ 0) {k : ℝ} (hk : 0 < k) :
+    regime 0 k v = .screened ∧ ∀ κ : ℝ, 0 < κ → (0 : ℝ) ^ 2 = v ^ 2 * (k ^ 2 - κ ^ 2) → κ = k := by
+  refine ⟨regime_screened_of_slow ?_, fun κ hκ h => ?_⟩
+  · have : 0 < (k * v) ^ 2 := lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 (mul_ne_zero hk.ne' hv)))
+    simpa using this
+  · have h1 : v ^ 2 * (k ^ 2 - κ ^ 2) = 0 := by rw [← h]; ring
+    rcases mul_eq_zero.mp h1 with h2 | h2
+    · exact absurd h2 (pow_ne_zero 2 hv)
+    · have h3 : (k - κ) * (k + κ) = 0 := by rw [← h2]; ring
+      rcases mul_eq_zero.mp h3 with h4 | h4
+      · linarith
+      · linarith
+
+def cRegime : Claim where
+  id := "Reading.regime"
+  text := "One equation, both readings (ISS-142, decided 9 Dec): in the master equation's Klein-Gordon form a \
+    disturbance faster than the floor's own frequency kv travels as a wave (a real wavenumber p, ω² = v²(p² + k²)), a \
+    slower one is screened (a range 1/κ, ω² = v²(k² - κ²)), and a static source is screened over 1/k."
+  statement := ∀ v k ω : ℝ, v ≠ 0 →
+    (regime ω k v = .oscillating → ∃ p : ℝ, 0 < p ∧ ω ^ 2 = v ^ 2 * (p ^ 2 + k ^ 2)) ∧
+    (ω ^ 2 < (k * v) ^ 2 → regime ω k v = .screened ∧ ∃ κ : ℝ, 0 < κ ∧ ω ^ 2 = v ^ 2 * (k ^ 2 - κ ^ 2))
+
+instance : Witness cRegime := .of fun v k ω hv =>
+  ⟨fun h => fast_travels hv ((regime_oscillating_iff ω k v).mp h),
+   fun h => ⟨regime_screened_of_slow h, slow_screened hv h⟩⟩
+
+/-- The sign and the rank by level's claims, and the reading by regime. -/
+def claims : List Claim := [cSource, cMassless, cCensus, cReduces, cRanks, cRegime]
 
 #status claims
 

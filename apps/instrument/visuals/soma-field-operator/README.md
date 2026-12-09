@@ -201,8 +201,10 @@ manifest, the worker in control, a reload with the network off).
 Each is a select in SETTINGS with its own hash (the screen reference), and each choice is declared in the
 visualisation contract (`TTheory/Contract.lean`), so Lean decides that the app shows it (ISS-142).
 
-- **READING** (`#reading=`): which reading of the field equation the gravity question draws: UNDECIDED (both,
-  the default: the programme's choice is not to choose, `Core.programmeReading`), SCREENED (∇² − k²: e^(−kr)/r),
+- **READING** (`#reading=`): which reading of the field equation the gravity question draws: BY REGIME (both, the
+  default: the programme's reading, `Core.programmeReading`, decided 9 Dec; one equation, the oscillating profile a
+  disturbance faster than kv, the screened one slower or static: `TTheory.Reading.regime`), UNDECIDED (both, the
+  edition of 28 Nov to 9 Dec), SCREENED (∇² − k²: e^(−kr)/r),
   OSCILLATING (∇² + k²: cos(kr)/r), BY LEVEL (each level its own, read off its equation: `TTheory.Reading.floorForm`;
   gravity's levels k = 0, where both coincide).
 - **DREAM** (`#dream=`, `dream.js`): idea (2). STATE, the whole machine dreams (a warm veil, attractors rising

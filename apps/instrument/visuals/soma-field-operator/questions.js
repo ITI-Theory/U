@@ -149,25 +149,27 @@ export function greenProfiles(x, kappa = 1) {
   return { newton: -1 / x, gr: -(1 / x + (x * x) / 2), green: -Math.cos(kappa * x) / x, screened: -Math.exp(-kappa * x) / x };
 }
 
-// READING (ISS-142, the author: "neither of us can decide ... let's do 3, and hedge as well as an option"):
-// which reading of the field equation the gravity question draws. Core.programmeReading is undecided,
-// so both are drawn by default; BY LEVEL reads the level's own form, read off its equation (TTheory/Reading.lean,
+// READING (ISS-142): which reading of the field equation the gravity question draws. Core.programmeReading is
+// by regime (the author's decision of 9 Dec: one equation, both readings; TTheory.Reading.regime): both are drawn by
+// default, the oscillating profile a disturbance faster than kv, the screened one a slower one or a static source.
+// UNDECIDED (both, the edition of 28 Nov to 9 Dec) stays a choice; BY LEVEL reads the level's own form, read off its equation (TTheory/Reading.lean,
 // the generator's `form`): screened, oscillating, massless (k = 0: the sign does not arise, Newton exact) or other.
 export const READING_CHOICES = [
+  { id: 'by-regime', label: 'BY REGIME (ω AGAINST kv)' },
   { id: 'undecided', label: 'UNDECIDED (BOTH)' },
   { id: 'screened', label: 'SCREENED (∇² − k²)' },
   { id: 'oscillating', label: 'OSCILLATING (∇² + k²)' },
   { id: 'by-level', label: 'BY LEVEL' },
 ];
-let reading = 'undecided';
+let reading = 'by-regime';
 const GRAVITY_LEVEL = 'galactic-halo'; // the gravity question's floor (registry/questions)
 const levelForm = id => formLevels.find(l => l.id === id)?.form ?? 'other';
 const byLevelCurves = form => ({ screened: ['screened'], oscillating: ['green'], massless: [] })[form] ?? ['green', 'screened'];
-const readingCurves = () => ({ undecided: ['green', 'screened'], screened: ['screened'], oscillating: ['green'],
+const readingCurves = () => ({ 'by-regime': ['green', 'screened'], undecided: ['green', 'screened'], screened: ['screened'], oscillating: ['green'],
   'by-level': byLevelCurves(levelForm(GRAVITY_LEVEL)) })[reading] ?? ['green', 'screened'];
 /** Set the reading and redraw every gravity question's profile on the page. */
 export function setReading(id) {
-  reading = READING_CHOICES.some(c => c.id === id) ? id : 'undecided';
+  reading = READING_CHOICES.some(c => c.id === id) ? id : 'by-regime';
   document.querySelectorAll('.gravity-question-green').forEach(drawGreenProfiles);
 }
 

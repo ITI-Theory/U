@@ -10356,6 +10356,15 @@ pm run check:settings: every choice through its select. Best guesses to
       the by-level guess is each level's usual regime. Core.Reading gains it (the reading a function of ω against kv);
       each of the 125 sentences says its regime; with the rank and the damping per level (ISS-130's kernel decision).
       In this release.
+      (9 Dec 03:5x, Copilot) Done but the damping per level: Core.Reading gains `byRegime`, the programme's reading
+      (`programme_byRegime`; undecided stays a choice); TTheory.Reading.regime (ω against kv) with `fast_travels` (a
+      real wavenumber p, ω² = v²(p² + k²)), `slow_screened` (a range 1/κ, ω² = v²(k² − κ²)) and `static_range` (a
+      static source screened over 1/k): claim Reading.regime kernel-verified. The sentences say their regime by the
+      edition, not by hand: lib/format/fieldreading.lua's default is now `by-regime` ("(the oscillating reading,
+      ∇² + k², its regime: ω > kv)"), and the papers' defaults run it too (they did not): 126 sentences in 45
+      documents (P20's shows it). The app's READING defaults to BY REGIME (both drawn; check:settings passes); the
+      tour language and generate.py accept it; BUILD.md, the app README, fieldreading.py say so. The rank per level
+      is Reading.floorRank (1 Dec). Left: the damping per level (γ per floor, with ISS-130's kernel).
 - [x] (28 Nov 21:xx) The hall's doors in the book's words: each door carries the philosophy volume's own reading of that
       thinker (its section title); two more lit where the book reads a thinker in the model's terms: Heraclitus ("P10's
       kernels depend on elapsed time; the response is history-laden": P10's retarded kernel) and Aristotle ("E_body ⊗

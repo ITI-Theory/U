@@ -42,18 +42,18 @@ await page.waitForTimeout(9000);
 
 // READING
 const drawn = () => page.evaluate(() => document.querySelector('.gravity-question-green')?.dataset.reading);
-ok(await drawn() === 'undecided' && await hashHas('reading') === null, 'READING: undecided by default, not in the hash');
-for (const r of ['screened', 'oscillating', 'by-level', 'undecided']) {
+ok(await drawn() === 'by-regime' && await hashHas('reading') === null, 'READING: by regime by default (the decision of 9 Dec), not in the hash');
+for (const r of ['screened', 'oscillating', 'by-level', 'undecided', 'by-regime']) {
   await choose('#reading-mode', r);
   await page.waitForTimeout(300);
-  ok(await drawn() === r && await hashHas('reading') === (r === 'undecided' ? null : r), `READING ${r}: drawn, hash ${await hashHas('reading')}`);
+  ok(await drawn() === r && await hashHas('reading') === (r === 'by-regime' ? null : r), `READING ${r}: drawn, hash ${await hashHas('reading')}`);
 }
 // BY LEVEL is the level's own form (TTheory/Reading.lean): the gravity question's halo obeys Poisson (k = 0), so
 // neither sign is drawn, only Newton and GR
 await choose('#reading-mode', 'by-level');
 await page.waitForTimeout(300);
 ok(await page.evaluate(() => document.querySelector('.gravity-question-green')?.dataset.curves) === '', 'READING by-level: the halo is massless (Poisson): no sign drawn, Newton exact');
-await choose('#reading-mode', 'undecided');
+await choose('#reading-mode', 'by-regime');
 await page.waitForTimeout(300);
 
 // DREAM

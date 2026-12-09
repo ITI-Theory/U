@@ -135,24 +135,28 @@ def cOscillating : Claim where
 
 instance : Witness cOscillating := .of ⟨@Fishing.Gravity.wave_solves⟩
 
-/-- The readings of the master equation: the two proved above, each level its own, or none chosen. -/
+/-- The readings of the master equation: the two proved above, each level its own, by regime, or none chosen. -/
 inductive Reading where
   | screened | oscillating
   /-- each level reads it its own way: read off its own equation (`TTheory.Reading.floorForm`) -/
   | byLevel
+  /-- one equation, both readings: a disturbance faster than the floor's own frequency `kv` travels (oscillating), a
+      slower one is screened (`TTheory.Reading.regime`) -/
+  | byRegime
   /-- not chosen: both stay, and the books say so where they choose one -/
   | undecided
   deriving DecidableEq, Repr
 
 /-- The readings a user can pick (USM's READING setting, ISS-142). -/
-def readings : List Reading := [.undecided, .screened, .oscillating, .byLevel]
+def readings : List Reading := [.undecided, .screened, .oscillating, .byLevel, .byRegime]
 
-/-- The programme's reading (author, 28 Nov 19:xx: "neither of us can decide ... let's do 3, and hedge as
-    well as an option ... if we genuinely can't decide ... then that's our decision"): undecided. Both
-    readings stay proved (`cScreened`, `cOscillating`); whether nature reads it screened is open (`cSign`). -/
-def programmeReading : Reading := .undecided
+/-- The programme's reading. Undecided from 28 Nov (the author: "neither of us can decide ... let's do 3, and hedge as
+    well as an option ... if we genuinely can't decide ... then that's our decision"); decided 9 Dec 01:15 (ISS-142,
+    D): both, from one equation, each in its regime (`TTheory.Reading.regime`: ω against kv). Both readings stay
+    proved (`cScreened`, `cOscillating`); whether nature reads it screened on every floor is open (`cSign`). -/
+def programmeReading : Reading := .byRegime
 
-theorem programme_undecided : programmeReading = .undecided ∧ readings.length = 4 := ⟨rfl, rfl⟩
+theorem programme_byRegime : programmeReading = .byRegime ∧ readings.length = 5 := ⟨rfl, rfl⟩
 
 /-- Whether one reading, the screened, holds on every floor: open (COID-GRAV-1), and superseded: each floor reads
     its own equation (`TTheory.Reading`, 1 Dec), and gravity's floors are `k = 0`, where both readings coincide. -/

@@ -110,7 +110,7 @@ With `ui=clean` the tour card becomes a HUD line at the bottom of the window.
 | `thinkers` | the hall of philosophers (ISS-142): `hall` (3D), `map` (quiet, with your philosophies), `both`, `off`. Not `hall`, which is the explorer's atrium (`hall=1`) |
 | `book` | the book as an impulse: `side` (your scrolling), `cinema` (it plays itself), `follow` (the scene opens its paragraph), `off` |
 | `dream` | dreams: `state`, `idle` (after 45 s alone), `lens`, `place` (the dream room), `off` |
-| `reading` | the field equation's reading the gravity question draws: `undecided` (both), `screened`, `oscillating`, `by-level` |
+| `reading` | the field equation's reading the gravity question draws: `by-regime` (both, each in its regime: the default), `undecided` (both), `screened`, `oscillating`, `by-level` |
 | `self` | `nest`: the machine inside itself, floor under floor; `off` |
 
 The mind-body explorer is a simple 2D voyage inside a person, over the level view; `dim`

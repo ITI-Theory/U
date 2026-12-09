@@ -1432,8 +1432,8 @@ const state = {
   w8: loadChoice('usm-w8', W8_CHOICES, 'grid'),
   // One state, two screens (two-screens.js, ISS-127): the level read in physics' words and the mind's, side by side.
   screens: loadChoice('usm-screens', TWO_SCREENS_CHOICES, 'one'),
-  // The field equation's reading the gravity question draws (questions.js, ISS-142): undecided, both.
-  reading: loadChoice('usm-reading', READING_CHOICES, 'undecided'),
+  // The field equation's reading the gravity question draws (questions.js, ISS-142): by regime, both.
+  reading: loadChoice('usm-reading', READING_CHOICES, 'by-regime'),
   // Dreams (dream.js, ISS-142, idea 2): awake, a state, a drift when idle, a lens, a place.
   dream: loadChoice('usm-dream', DREAM_CHOICES, 'off'),
   // The hall of philosophers (hall.js, ISS-142, idea 7): closed, the 3D hall, the quiet map, both.
@@ -2608,7 +2608,7 @@ function hashForState() {
   if (state.aperture !== 'round') params.set('aperture', state.aperture);
   if (state.w8 !== 'grid') params.set('w8', state.w8);
   if (state.screens !== 'one') params.set('screens', state.screens);
-  if (state.reading !== 'undecided') params.set('reading', state.reading);
+  if (state.reading !== 'by-regime') params.set('reading', state.reading);
   if (state.dream !== 'off') params.set('dream', state.dream);
   if (state.hall !== 'off') params.set('thinkers', state.hall);
   if (state.book !== 'off') params.set('book', state.book);
