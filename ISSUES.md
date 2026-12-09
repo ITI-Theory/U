@@ -11961,6 +11961,8 @@ though?"); START: THE COCKPIT an option, THE WORLDS still the default.
       brain); arriving only flies, THE APP ▸ opens the place on request (his rule, 3 Dec: GO never leaves the cockpit).
 - [ ] The canopy shows the floor's own scene (from the model: the floor's place's chamber or world), not the target
       world at every floor; check:ship's case for it.
+      Its thread (9 Dec): 20261127_033130 more-decisions, the cockpit's part (the tablet kept, the canopy, the
+      gauges, the time bar, the figure for scale, FORWARD and WORM); efb-charts is the EFB CHARTS box below.
 - [x] OPEN (the author): the two "most stunning" places for BIOLOGY (Copilot picked the cathedral and the neuron's soma;
       the bloodstream and the mind chamber are the others).
       DECIDED (9 Dec 01:44, the author, in chat): A, superseded: the two expeditions are the routes (THE MAGICAL TRIP is
@@ -11986,6 +11988,7 @@ The author's UAT of the cockpit as the first screen: UAT now a step in uat/check
       DECIDED (9 Dec 01:36, the author, in chat): "charts first, then do the rest". In order:
 - [ ] EFB CHARTS: each floor's chart table, the library at that floor (the books' and papers' sections about the level,
       from the model); check:thought's EFB case.
+      Its thread: 20261127_033130 efb-charts ("charts first, then the rest", 9 Dec).
 - [ ] EFB PILOT BOOK: the flights kept (each journey flown, when, its route, its RECORD of the knobs).
 - [ ] EFB CHECKLISTS: a tour as a checklist (each waypoint ticked as flown, what to look at there).
 - [ ] EFB AIRCRAFT: the vessel's form and skin (HANGAR's, in the EFB).
@@ -12941,6 +12944,8 @@ the copyright 100% his.
       the talkover is per ZOOM LEVEL ("the 20 zoom levels. so that 20 x a few minute of me talking. then, i repeat the
       speech, but talk in a very OTT way, like reading a children book", 18 Nov), beside the suite (5 symphonies x 4
       movements). The model's unit to be set from the record with the author before it is rebuilt; AudioModel.lean kept.
+      Its threads (9 Dec): 20261127_033130 audio-setup (frameworks first: the audio model and the Music Studio)
+      and live12-not-python (the audio is Ableton Live 12's).
 - [ ] THE GATE: the voice analysed (rhythm, pitch range, pace) against thresholds; too flat, a request for another take
       (more theatrical, more pitch, longer words); the analysis a measurement, the decision the author's.
       (9 Dec, the author: "use ableton live 12 for audio, not python"): the take recorded and analysed IN LIVE 12 (its
