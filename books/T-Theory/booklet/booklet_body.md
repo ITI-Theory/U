@@ -38,7 +38,9 @@ $$\left(\frac{1}{v_s^2}\partial_t^2 - \nabla^2 + k^2\right)\Phi_{\mu\nu}(x,t) = 
 $$G_R(r,\tau) = \frac{v_s}{4\pi r}\,e^{-kv_s\tau}\,\delta(\tau - r/v_s)\,\theta(\tau)$$
 
 **Somatic Memory Kernel:**
-$$K(\tau) = K_0\,e^{-\tau/\tau_m}\,\theta(\tau),\quad \tau_m = \frac{1}{kv_s}$$
+$$K(\tau) = K_0\,e^{-\tau/\tau_m}\,\theta(\tau)$$
+in imaginary time the field's correlation, $\tau_m = 1/kv_s$; as a memory in real time it needs the
+damping term $\gamma\partial_t\Phi$, then $\tau_m = 2/\gamma$ (undamped, the field rings, not fades)
 
 **General solution** (field = integral of all past sources):
 $$\Phi(x,t) = \Phi^{(0)}(x,t) + \int_{-\infty}^{t}\!\!dt'\!\int\!d^3x'\;G_R\,J$$
@@ -215,9 +217,9 @@ EC junction. For CPTSD with $\kappa_\text{EC} \ll 1$: somatic $\gg$ cognitive ef
 **God-Knob** = field temperature parameter. SSRIs raise $T$ by serotonergic coupling.
 Titrated trauma processing = temperature regulation within the therapeutic window.
 
-**Pre-verbal manifold** ($\sigma = 6$, before language acquisition): large $k$, rapid
-memory decay. Pre-verbal material encoded at frequencies that cannot project onto the
-language channel. Explains inaccessibility to verbal recall; motivates somatic entry.
+**Pre-verbal manifold** ($\sigma = 6$, before language acquisition): the kernel decays fast,
+but the structure it formed stays, in the coupling $W$ and its attractors. Pre-verbal material
+encoded at frequencies that cannot project onto the language channel. Explains inaccessibility to verbal recall; motivates somatic entry.
 
 # VIII · Lean 4 Verification Status
 

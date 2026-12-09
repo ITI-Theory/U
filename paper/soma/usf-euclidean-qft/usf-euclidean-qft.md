@@ -262,7 +262,10 @@ $$
 causal ($G_R(\tau) = 0$ for $\tau < 0$) and bounded (`somaticRetardedPropagator_isRetarded`).
 The underdamped form $\theta(t)\,e^{-\gamma t}\sin(\omega t)/\omega$, which changes sign, is causal
 for the same reason (the step $\theta$), but its theorem is not in the Lean. This retarded propagator is compared with the Minkowski continuation of the
-Euclidean GFF propagator under $t_E \to it$. The two proof surfaces are thus
+Euclidean GFF propagator under $t_E \to it$. Under that Wick rotation the same exponential,
+$e^{-k v_s \tau_E}$, is the free field's correlation in imaginary time: there it needs no
+damping (Sherlock's `kernel_euclidean`). As a decay in real time it needs the damping term
+this kernel assumes, the master equation's extension in the temporal dynamics paper. The two proof surfaces are thus
 complementary under the free-field identification:
 
 | Proof | File | Statement |

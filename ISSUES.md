@@ -7944,7 +7944,7 @@ and their verdicts change: that is the witness.
       (29 Nov, Copilot: resolved by the author's decisions, 28 Nov) The reading (screened or oscillating) stays undecided, as an
       edition setting that marks each sentence choosing one (lib/format/fieldreading.lua, ISS-142); the source is written -δ
       everywhere in 3D (P11.eq1-2-repaired; the equation match, ISS-128: 0 errors).
-- [ ] The memory kernel (desk: which fix). e^{-τ/τₘ} is the field's Euclidean correlation, not a real-time
+- [x] The memory kernel (desk: which fix). e^{-τ/τₘ} is the field's Euclidean correlation, not a real-time
       memory: say so, or add a damping term to the equation. Cheatsheet 39-40; P10 163, 178, 180, 240, 528;
       the philosophy book 166, 583, 729; P14 287 is right in its setting (add the Wick-rotation remark).
       Claims CS10, T10, P9, E10; Lean `kernel_euclidean`, `kernel_not_mode`, `rest_mode`.
@@ -7957,9 +7957,18 @@ and their verdicts change: that is the witness.
       checked: 1 Dec 00:34, "one option had tensor options ... at diff scales ... are these ideas connected?"): the master
       equation's gaps, answered as a field rank per level (scalar, vector, tensor; ISS-052). They join: each level's
       equation carries its rank and, where it remembers, its damping (ISS-141's per-level equations).
-- [ ] The pre-verbal claim follows the kernel: cheatsheet 224-225, the soma-field paper 1320, P18. CS19.
+      (9 Dec 03:2x, Copilot) DONE. P10 says what the kernel is (undamped the field rings, `kernel_not_mode`; the decay
+      is the Euclidean correlation, τₘ = 1/(k vₛ), `kernel_euclidean`; a real-time memory with the damping term γ∂ₜΦ,
+      τₘ = 2/γ), its trauma sentence and its EEG prediction in both readings (the damped one: τₘ the inverse
+      linewidth); P14 gains the Wick-rotation remark; the Gateway booklet's kernel line and the philosophy book (three
+      places) likewise. In Lean, sherlock/Fishing/KleinGordon.lean §5: `damped_solves` (e^{-γt/2}cos Ωt solves
+      φ'' + γφ' + (kv)²φ = 0 when Ω² = (kv)² - γ²/4) and `damped_envelope` (|φ| ≤ e^{-γt/2}: τₘ = 2/γ). P14 added to
+      bibliography.bib (johnson2026euclidean). Built: Fishing.KleinGordon; P10, P14, the Soma-Field paper, the booklet.
+- [x] The pre-verbal claim follows the kernel: cheatsheet 224-225, the soma-field paper 1320, P18. CS19.
       (9 Dec) With C: the pre-verbal imprint is held by the attractors (the Hopfield W); with damping it fades with τₘ
       unless an attractor holds it. Reworded so at each place.
+      (9 Dec 03:2x, Copilot) DONE: the Soma-Field paper (two places: what persists is the structure the trace formed in
+      W, the kernel fades) and the booklet's pre-verbal manifold say so.
 - [x] "deep narrow minima" becomes "deep minima": cheatsheet 95. CS11; Lean `Fishing.Kramers.narrower_faster`.
       (29 Nov 07:40, Copilot) Done in the cheatsheet (d13a117); CS11 re-frozen, its verdict now consistent (`make -C sherlock check`: 562 of 562).
 - [x] Kramers' friction γ in the formula: cheatsheet 108-109, P10 263. CS12, T11.

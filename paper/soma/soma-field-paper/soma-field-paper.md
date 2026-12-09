@@ -1314,7 +1314,8 @@ of Appendix B are not theoretical abstractions: the C-PTSD memory kernel of B.2 
 installed pre-verbally, at approximately eighteen months of age, during a developmental
 trauma that predates language acquisition entirely. No narrative trace of the origin
 event exists — there was no verbal capacity with which to encode one. Only the field
-echo remains, and a measurable physical asymmetry in the body that received it. The
+echo remains (in the model, the attractor structure the early trace formed in $W$; the
+kernel itself fades), and a measurable physical asymmetry in the body that received it. The
 ASD and ADHD operator modifications of Appendix B.4 and B.3, respectively, were the
 instruments by which the model was subsequently constructed: the monotropic attractor
 structure of B.4 provided the capacity for sustained engagement with an entirely
@@ -2002,7 +2003,10 @@ memory. Decay times $\tau_k$ tend to be longer (the trace has no verbal reinforc
 working against it, but also no verbal processing available to shorten it). For post-verbal
 trauma: traces have dual encoding — somatic and narrative — and the narrative component
 is partially accessible through linguistic therapy, though the somatic component persists
-independently.
+independently. In the model, what persists for decades is not the kernel itself: with the
+master equation's damping term every kernel fades with its $\tau_k$. What persists is the
+structure the trace formed, the coupling matrix $W$ and its attractors; the kernel's
+long decay is how that structure was laid down, not how it is kept.
 
 Illustrative Lean-style pseudocode (not a current repository theorem surface):
 

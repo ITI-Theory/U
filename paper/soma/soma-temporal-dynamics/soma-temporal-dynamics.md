@@ -173,14 +173,27 @@ memory: it is the integral of past influences.
 ## Definition
 
 The **Somatic Memory Kernel** $K(t - t')$ is the temporal part of the retarded
-Green's function, integrated over the spatial variables:
+Green's function, integrated over the spatial variables. For it to decay in real time
+the master equation needs a damping term (below); with it, in the overdamped limit,
 
 $$K(\tau) = \int d^3x\; G_R(x,\tau;\,0,0) = K_0\,e^{-\tau/\tau_m}\,\theta(\tau)$$
 
 {{Visualize | definition | function-plot:soma | f="where(x<0,0,exp(-x/tau_m))"; vary=tau_m:1,10,100; x=[0,300]; xlabel="elapsed time $\tau$ (illustrative units)"; ylabel="$K(\tau)/K_0$" }} The memory kernel $K(\tau) = K_0\,e^{-\tau/\tau_m}\,\theta(\tau)$ at three illustrative timescales $\tau_m$ spanning two orders of magnitude, corresponding qualitatively to the short-, medium- and long-term memory regimes described in the text.
 
-where $\tau_m = 1/(k v_s)$ is the **somatic memory timescale** — the characteristic
-time over which the field retains the influence of past events.
+where $\tau_m$ is the **somatic memory timescale** — the characteristic time over which
+the field retains the influence of past events.
+
+**What the kernel is.** Without damping, the master equation's retarded response does
+not decay: it rings at $\omega = k v_s$ (Sherlock's Lean proves that $e^{-\tau/\tau_m}$ is
+not a mode of the undamped equation, `kernel_not_mode`, sherlock/Fishing/KleinGordon.lean).
+The decaying form is then the field's correlation in imaginary (Euclidean) time,
+$\tau = it$, with $\tau_m = 1/(k v_s)$ exactly (`kernel_euclidean`): the reading of the
+Euclidean field theory [@johnson2026euclidean]. As a memory in real time it needs the damping term
+of the master equation's extension, $\gamma\,\partial_t\Phi$: the field then fades as it
+rings, $K(\tau) = K_0\,e^{-\tau/\tau_m}\cos(\omega\tau)\,\theta(\tau)$, with $\tau_m = 2/\gamma$, and
+in the overdamped limit the decay above. Both readings are kept: the Euclidean one for the
+field theory, the damped one for the body's memory, whose timescale is then set by the
+medium's dissipation.
 
 The memory kernel is an exponentially decaying function of elapsed time. Recent
 events (small $\tau$) have full influence; distant events have exponentially
@@ -216,9 +229,10 @@ the memory is permanent.
 The characteristic symptom of PTSD and complex PTSD — the involuntary
 re-experiencing of traumatic events as if they were present — receives a precise
 account in the memory kernel framework. A traumatic event creates a very deep,
-narrow well in the energy landscape AND a very long memory timescale: the $k$
-parameter of the trauma-well basin is anomalously small, meaning the kernel decay
-constant $\tau_m = 1/(k v_s)$ is anomalously large.
+narrow well in the energy landscape AND a very long memory timescale: the trauma-well
+basin's damping is anomalously weak, meaning the kernel decay constant $\tau_m = 2/\gamma$
+is anomalously large (in the Euclidean reading, its $k$ is anomalously small and
+$\tau_m = 1/(k v_s)$ large).
 
 Re-experiencing occurs when a present stimulus (a sensory trigger) generates a
 source current $J(x,t)$ that overlaps with the memory kernel of the trauma: the
@@ -454,8 +468,10 @@ detectable record of the universe's infancy.
 The temporal dynamics framework makes several predictions that are, in principle,
 directly testable with existing technology.
 
-**Memory timescale from EEG spectral width**: The somatic memory timescale
-$\tau_m = 1/(k v_s)$ is inversely proportional to the effective wavenumber $k$.
+**Memory timescale from EEG spectral width**: In real time the somatic memory timescale
+is the inverse of the spectral linewidth: a damped oscillation's peak has width $\gamma$, and
+$\tau_m = 2/\gamma$ (in the Euclidean reading, $\tau_m = 1/(k v_s)$, inversely proportional to
+the effective wavenumber $k$).
 In neural tissue, $k$ is related to the centre frequency and bandwidth of the
 dominant EEG oscillation: broader spectral peaks correspond to larger effective
 $k$ (shorter memory), narrower peaks to smaller $k$ (longer memory). A systematic

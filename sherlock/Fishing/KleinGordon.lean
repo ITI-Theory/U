@@ -27,8 +27,11 @@ Not formalised: the massive retarded propagator. The standard result (e.g. Morse
 δ(τ - r/v)/(4πr) plus a J₁ Bessel tail inside the light cone, with no factor e^{-kvτ}. The row
 records it as cited, open.
 
-Evidence labels: 1-4 `kernel-verified` statements about these functions. Which equation the
-programme means, with or without damping, is the author's decision (ISS-126).
+5. The extension (the author, 9 Dec, ISS-130: C, both): with a damping term γ∂ₜ the rest mode
+   e^{-γt/2}cos(Ωt) solves the equation (`damped_solves`) and fades within e^{-t/τₘ}, τₘ = 2/γ (`damped_envelope`).
+
+Evidence labels: 1-5 `kernel-verified` statements about these functions. Which equation the programme means: both, the
+author decided (9 Dec): the Euclidean reading for the field theory, the damped one for the body's real-time memory.
 -/
 
 open Real
@@ -127,6 +130,69 @@ theorem kernel_not_mode {k v : ℝ} (hk : k ≠ 0) (hv : v ≠ 0) (t : ℝ) :
     linear_combination kernel_tachyonic hv k t
   rw [e]
   exact mul_ne_zero (mul_ne_zero two_ne_zero (pow_ne_zero 2 hk)) (Real.exp_pos _).ne'
+
+/-! ## 5. The extension: damping (the author's decision, 9 Dec, ISS-130: C)
+
+With a damping term γ∂ₜ the rest mode (p = 0) obeys φ'' + γφ' + (kv)²φ = 0. Its underdamped solution
+φ(t) = e^{-γt/2} cos(Ωt), Ω² = (kv)² - γ²/4, fades as it rings, within the envelope e^{-t/τₘ}, τₘ = 2/γ. So a
+real-time memory needs the damping term; the Euclidean reading (3d) needs none. Both are kept: the Euclidean for the
+field theory (P14), the damped for the body's memory (P10). -/
+
+/-- The damped rest mode and its first two derivatives. -/
+noncomputable def damped (γ Ω t : ℝ) : ℝ := Real.exp (-(γ / 2) * t) * Real.cos (Ω * t)
+noncomputable def damped' (γ Ω t : ℝ) : ℝ :=
+  Real.exp (-(γ / 2) * t) * (-(γ / 2) * Real.cos (Ω * t) - Ω * Real.sin (Ω * t))
+noncomputable def damped'' (γ Ω t : ℝ) : ℝ :=
+  Real.exp (-(γ / 2) * t) * ((γ ^ 2 / 4 - Ω ^ 2) * Real.cos (Ω * t) + γ * Ω * Real.sin (Ω * t))
+
+theorem hasDerivAt_envelope (γ t : ℝ) :
+    HasDerivAt (fun t => Real.exp (-(γ / 2) * t)) (-(γ / 2) * Real.exp (-(γ / 2) * t)) t := by
+  have := ((hasDerivAt_id' t).const_mul (-(γ / 2))).exp
+  refine this.congr_deriv ?_
+  ring
+
+theorem damped_d1 (γ Ω t : ℝ) : HasDerivAt (damped γ Ω) (damped' γ Ω t) t := by
+  have hc : HasDerivAt (fun t => Real.cos (Ω * t)) (-(Real.sin (Ω * t)) * Ω) t := by
+    have := ((hasDerivAt_id' t).const_mul Ω).cos
+    refine this.congr_deriv ?_
+    ring
+  have h := (hasDerivAt_envelope γ t).mul hc
+  unfold damped
+  refine h.congr_deriv ?_
+  simp only [damped']
+  ring
+
+theorem damped_d2 (γ Ω t : ℝ) : HasDerivAt (damped' γ Ω) (damped'' γ Ω t) t := by
+  have hc : HasDerivAt (fun t => Real.cos (Ω * t)) (-(Real.sin (Ω * t)) * Ω) t := by
+    have := ((hasDerivAt_id' t).const_mul Ω).cos
+    refine this.congr_deriv ?_
+    ring
+  have hs : HasDerivAt (fun t => Real.sin (Ω * t)) (Real.cos (Ω * t) * Ω) t := by
+    have := ((hasDerivAt_id' t).const_mul Ω).sin
+    refine this.congr_deriv ?_
+    ring
+  have hg : HasDerivAt (fun t => -(γ / 2) * Real.cos (Ω * t) - Ω * Real.sin (Ω * t))
+      (-(γ / 2) * (-(Real.sin (Ω * t)) * Ω) - Ω * (Real.cos (Ω * t) * Ω)) t :=
+    (hc.const_mul (-(γ / 2))).sub (hs.const_mul Ω)
+  have h := (hasDerivAt_envelope γ t).mul hg
+  unfold damped'
+  refine h.congr_deriv ?_
+  simp only [damped'']
+  ring
+
+/-- 5a. The damped rest mode solves φ'' + γφ' + (kv)²φ = 0 when Ω² = (kv)² - γ²/4. -/
+theorem damped_solves (γ Ω k v t : ℝ) (h : Ω ^ 2 = (k * v) ^ 2 - γ ^ 2 / 4) :
+    damped'' γ Ω t + γ * damped' γ Ω t + (k * v) ^ 2 * damped γ Ω t = 0 := by
+  have e : (k * v) ^ 2 = Ω ^ 2 + γ ^ 2 / 4 := by linarith
+  simp only [damped, damped', damped'']
+  rw [e]
+  ring
+
+/-- 5b. It fades within the envelope e^{-γt/2} = e^{-t/τₘ}, τₘ = 2/γ: the memory timescale is set by the damping. -/
+theorem damped_envelope (γ Ω t : ℝ) : |damped γ Ω t| ≤ Real.exp (-(γ / 2) * t) := by
+  unfold damped
+  rw [abs_mul, abs_of_pos (Real.exp_pos _)]
+  exact mul_le_of_le_one_right (Real.exp_pos _).le (Real.abs_cos_le_one _)
 
 /-- 4. Swapped: the equation decays in space (the gravity catch) and rings in time, while the
     memory kernel, a decay in time, is not one of its solutions. -/
