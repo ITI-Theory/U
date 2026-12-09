@@ -8921,8 +8921,11 @@ Ops:
       (20260717_100350, sen-thesis; written in 29 Nov from `usc.py gaps`)
 - [ ] Intelligence at levels where it should not naturally exist; God as the feeling of togetherness
       (20260817_173527, intelligence-levels; written in 29 Nov from `usc.py gaps`)
-- [ ] The three extra dimensions of intelligence at every level, mirrored: academic substance? (20260825_025816,
+- [x] The three extra dimensions of intelligence at every level, mirrored: academic substance? (20260825_025816,
       mirrored-intelligence; written in 29 Nov from `usc.py gaps`)
+      DECIDED (9 Dec 01:22, the author, in chat): A, folded into ISS-163: the MIRROR reading of the subject model (every
+      level can be read with the mind's three dimensions; the plug says where that is literal and where a lens); a
+      section in the philosophy book's chapter 15. Routed to ISS-163.
 - [x] Answer A from mainstream sources against answer B from T-Theory: time and gravity (20260908_174528,
       compare-mode; written in 29 Nov from `usc.py gaps`)
       (1 Dec 06:1x, Copilot) Built: MOTHER's compare (apps/instrument/mother/bridge.py, DIFF_PROMPT: "Answer A is
@@ -9152,7 +9155,8 @@ Sherlock could check), and whom to approach and how. The threads, queued here:
       DECIDED (9 Dec 01:21, the author, in chat): A, after the big bang. The paper is P13, The Missing Limbic Layer (the
       FM-HN; his words, 26 Nov: "the first paper basically ... is the field modified hopfield network"), the journal
       Elsevier's BioSystems (22 Nov); the cover letter cites Release 3.0 and its DOIs; the AI-use declaration in first.
-- [ ] After Release 3.0: P13 to BioSystems, its cover letter (the release, the DOIs, the AI-use declaration).
+- [ ] After Release 3.0: P13 to BioSystems, its cover letter (the release, the DOIs, the AI-use declaration): peer
+      review and the first journal (20261127_033130 peer-review).
 - [x] (29 Nov 01:xx, Copilot) The AI-use declaration as a Sherlock check: every paper says what the AI did, in the journal's words.
       `make -C sherlock ai-use` (sherlock/ai_use.py): a declaration is the front matter's `ai-use:` or a heading that names
       it; the script never writes one, it gives the evidence: per paper the commits to its source and how many carry the
@@ -12701,6 +12705,9 @@ panpsychism, cosmopsychism, illusionism), each computed over the same profile; w
       profile's yes/no widened to Birch's five dimensions; the integration grades measured by causal emergence rather
       than read; the thought concepts beyond the Any map's 73 (from ISS-162, closed), by ID; the physical language
       per level as Penrose's equation families (with ISS-141's equations).
+- [ ] (9 Dec, from ISS-135, the author: A) MIRRORED INTELLIGENCE (20260825_025816 mirrored-intelligence): the MIRROR
+      reading of the subject model: every level read with the mind's three dimensions (the 11D model's, 5 Aug), the
+      plug saying where it is literal and where a lens; a section in the philosophy book's chapter 15 (#boundary-criterion).
 - [ ] FOR THE AUTHOR: the table read; the default plug kept or changed; the mode-3 argument in his words (ISS-162).
       (9 Dec 01:18, the author, in chat) The default plug DECIDED: A, self-talk alone, his test as he said it ("talks
       to itself about itself"): a city and its institutions are subjects (the society papers, 8 Dec); self-talk with
