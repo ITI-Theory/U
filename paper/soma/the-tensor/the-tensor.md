@@ -194,7 +194,7 @@ which it is played.
 TITLE:        The River Film (working title)
 DURATION:     t in [0, 1]  (maps to approximately 90 minutes at kappa_v = 1.0)
 PRIMARY MODES: Safety, Fear, Curiosity, Awe, Grief, Language, Pre-verbal
-THRESHOLD EVENTS: 2  (at t = 0.52 and t = 0.74)
+THRESHOLD EVENTS: 2  (at t = 0.52 and t = 0.71)
 DEFAULT KAPPA: depth=0.7, velocity=1.0, resonance=0.0, texture=0.4,
                coupling_scale=1.0
 ```
@@ -219,7 +219,7 @@ PREVERBAL 1    1    1    2    3    5    7    9    6    3    1
 
   ≠ = threshold crossing event
   THRESHOLD 1 at t ≈ 0.52: Safety≤2, Fear≥7 → AWE begins rise  (field tips)
-  THRESHOLD 2 at t ≈ 0.74: Language≤1, PREVERBAL≥9 → GRIEF opens fully
+  THRESHOLD 2 at t ≈ 0.71: Language≤1, PREVERBAL≥9 → GRIEF opens fully
               (the encounter; the deepest attractor)
 ```
 
@@ -296,7 +296,7 @@ from; the current into the heart has it. Not a decision. A discovery.
 *In the session container:* the fear peaks and does not discharge. The story
 cannot be picked up again. Not a decision. A discovery.
 
-**Phase 3: The Deep River** $t \in [0.52, 0.74]$
+**Phase 3: The Deep River** $t \in [0.52, 0.71]$
 
 Awe rises toward maximum. Fear falls — it has been superseded, not resolved.
 Language approaches silence. Pre-verbal is dominant. Safety is minimal. The
@@ -321,7 +321,7 @@ self. It does not speak in sentences.
 the body at its oldest position. Only the breath and the heartbeat. Nobody
 needs to speak.
 
-**Threshold 2** $t \approx 0.74$
+**Threshold 2** $t \approx 0.71$
 
 The second instanton-like score event. Language at its floor ($1$), Pre-verbal $= 9$. The encounter.
 This threshold does not go to a higher activation — it goes to a deeper
@@ -341,7 +341,7 @@ loss, the one before memory. Grief opens fully.
 *In the session container:* the freeze lifts. Grief comes: not sadness, the
 oldest loss, as it was.
 
-**Phase 4: Return** $t \in [0.74, 1.0]$
+**Phase 4: Return** $t \in [0.71, 1.0]$
 
 The journey reverses. But not to the same place. The return is asymmetric:
 the basin topology has changed. Safety rises, but along a different path.
@@ -635,7 +635,7 @@ score:
     0.52:         [THRESHOLD_1]
     0.6:          [0.10, 0.40, 0.30, 0.60, 0.40, 0.10, 0.70]
     0.7:          [0.10, 0.20, 0.20, 0.90, 0.50, 0.05, 0.90]
-    0.74:         [THRESHOLD_2]
+    0.71:         [THRESHOLD_2]
     0.8:          [0.20, 0.10, 0.30, 0.70, 0.60, 0.20, 0.60]
     0.9:          [0.50, 0.10, 0.50, 0.40, 0.40, 0.60, 0.20]
     1.0:          [0.90, 0.10, 0.50, 0.20, 0.20, 0.90, 0.10]
@@ -650,7 +650,7 @@ score:
       hold_until_ready: true
 
     - id: T2
-      t: 0.74
+      t: 0.71
       from_basin: [awe-onset]
       to_basin: [encounter]
       condition: "L < 0.1 AND PV > 0.85"

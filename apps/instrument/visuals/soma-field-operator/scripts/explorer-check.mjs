@@ -37,7 +37,8 @@ import { createThread, topicOf } from '../mother-thread.js';
 // the River Film score, parsed by hand from its keyframes (no YAML parser in the check)
 const scoreText = readFileSync(new URL('../../../../../registry/scores/river-film.yaml', import.meta.url), 'utf8');
 const keyframes = [...scoreText.matchAll(/^- \[([\d.]+), \[([^\]]+)\]\]/gm)].map(m => [Number(m[1]), m[2].split(',').map(Number)]);
-const river = { minutes: 90, keyframes, thresholds: [{ id: 'T1', t: 0.52 }, { id: 'T2', t: 0.74 }], defaults: { kappa_d: 0.7 } };
+const thresholds = [...scoreText.matchAll(/^- \{id: (T\d), t: ([\d.]+)/gm)].map(m => ({ id: m[1], t: Number(m[2]) }));
+const river = { minutes: 90, keyframes, thresholds, defaults: { kappa_d: 0.7 } };
 // seconds from story-time start until the player passes `until`, under a heart signal
 function scoreRun({ start, until, kr, bpm, hdot }) {
   const p = createScorePlayer(river, { kappaV: 3, start });

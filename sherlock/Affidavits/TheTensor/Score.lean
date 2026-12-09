@@ -13,8 +13,9 @@ Findings, each a theorem below:
    (Projection, "the score drives the viewer") the screen signal drops out.
 3. Threshold 1 ("F > 0.7") is never reached by the score: fear peaks at
    exactly 0.70, so the default rendering (κ_r = 0) holds at T1 for ever.
-4. Threshold 2 ("L < 0.1 AND PV > 0.85") holds at t = 0.70 but not at its
-   declared t = 0.74, nor anywhere in [0.72, 0.8].
+4. Threshold 2 ("L < 0.1 AND PV > 0.85") holds at t = 0.70 and at 0.71, where
+   the paper puts it since 9 Dec; not at 0.74, where it read before, nor anywhere
+   in [0.72, 0.8].
 5. The chart and the keyframes, the same score twice, differ in 11 of 77
    values, all at t ≥ 0.7.
 -/
@@ -93,7 +94,10 @@ def PV7 (s : Nat) : Nat := 90 * (100 - s) + 60 * s
 
 theorem threshold2_holds_at_070 : L7 0 < 1000 ∧ PV7 0 > 8500 := by decide
 
-/-- At the declared t = 0.74: L = 0.11 and PV = 0.78; the condition fails. -/
+/-- At t = 0.71, where the paper puts it since 9 Dec: L = 0.065 and PV = 0.87; the condition holds. -/
+theorem threshold2_holds_at_071 : L7 10 < 1000 ∧ PV7 10 > 8500 := by decide
+
+/-- At t = 0.74, where the paper put it until 9 Dec: L = 0.11 and PV = 0.78; the condition fails. -/
 theorem threshold2_fails_at_074 : ¬ (L7 40 < 1000 ∧ PV7 40 > 8500) := by decide
 
 /-- Threshold 2's condition fails on all of [0.72, 0.8] (PV ≤ 0.84). -/

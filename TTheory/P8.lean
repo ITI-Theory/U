@@ -18,9 +18,9 @@ and DOI are in `Dist/PAPERS.yaml` (P8).
 
 A film defined as a score: seven emotional modes over story-time, threshold events at which the
 field tips, control knobs, and the model equation of the somatic loop. The River Film's score is a
-table, so its claims can be held to the table: the phases agree with it; the two threshold events'
-conditions and times do not, and the resonance knob sits on a different arrow in the equation than
-in its definition.
+table, so its claims can be held to the table: the phases and the two threshold events agree with
+it (the events' conditions and times since 9 Dec), and the resonance knob sits on a different arrow
+in the equation than in its definition.
 -/
 
 namespace TTheory.P8
@@ -53,7 +53,7 @@ theorem phase1 : ∀ k : Fin 11, k.val ≤ 2 → 7 ≤ safety k ∧ curiosity k 
     preverbal k ≤ language k := by
   decide
 
-/-- Phase 3, the Deep River (`0.52 ≤ t ≤ 0.74`, columns 0.6 and 0.7): "Awe rises toward maximum.
+/-- Phase 3, the Deep River (`0.52 ≤ t ≤ 0.71`, columns 0.6 and 0.7): "Awe rises toward maximum.
     Fear falls ... Language approaches silence": Awe reaches the scale's top, Fear falls, Language
     is at its least. -/
 theorem phase3 :
@@ -62,15 +62,15 @@ theorem phase3 :
 
 /-! ## The threshold events, against the table
 
-"THRESHOLD EVENTS: 2 (at t = 0.52 and t = 0.74)". Under the table: "THRESHOLD 1 at t ≈ 0.52:
-Safety<2, Fear>7"; "THRESHOLD 2 at t ≈ 0.71: Language<1, PREVERBAL≥9". In the phase text: "Threshold
-2, t ≈ 0.74 ... Language = 0, Pre-verbal = 9". On a 0-9 scale the table's Fear never exceeds 7 and
-its Language never goes below 1, so neither condition holds at any column; and threshold 2 has two
-times. -/
+"THRESHOLD EVENTS: 2 (at t = 0.52 and t = 0.71)". Under the table: "THRESHOLD 1 at t ≈ 0.52:
+Safety≤2, Fear≥7"; "THRESHOLD 2 at t ≈ 0.71: Language≤1, PREVERBAL≥9". In the phase text: "Safety
+≤ 2, Fear ≥ 7 (its peak)" and "Language at its floor (1), Pre-verbal = 9". Each condition holds at
+the column before its event (0.5 and 0.7). Until 9 Dec the conditions read Fear > 7 and Language = 0,
+which no column reaches, and threshold 2 had two times (0.74 and the note's 0.71). -/
 
 /-- Threshold 2's time, as the score parameters and the phase text give it, and as the table's note
     gives it (hundredths). -/
-def threshold2Params : ℕ := 74
+def threshold2Params : ℕ := 71
 def threshold2Note : ℕ := 71
 
 /-! ## The somatic loop
@@ -127,28 +127,28 @@ instance : Witness cPhase3 := .of phase3
 
 def cThreshold1 : Claim where
   id := "P8.threshold-1"
-  text := "Threshold 1 at t ≈ 0.52: Safety < 2, Fear > 7. The field tips."
-  statement := ∃ k : Fin 11, safety k < 2 ∧ 7 < fear k
+  text := "Threshold 1 at t ≈ 0.52: Safety ≤ 2, Fear ≥ 7 (its peak). The field tips."
+  statement := ∃ k : Fin 11, safety k ≤ 2 ∧ 7 ≤ fear k
 
-/-- Refuted by the table: Fear's largest value is 7. -/
-instance : Refutation cThreshold1 :=
-  .of (by show ¬ ∃ k : Fin 11, safety k < 2 ∧ 7 < fear k; decide)
+/-- At the column `t = 0.5`: Safety 2, Fear 7. -/
+instance : Witness cThreshold1 :=
+  .of (by show ∃ k : Fin 11, safety k ≤ 2 ∧ 7 ≤ fear k; decide)
 
 def cThreshold2 : Claim where
   id := "P8.threshold-2"
-  text := "Threshold 2: Language = 0 (the note: Language < 1), Pre-verbal = 9. The encounter."
-  statement := ∃ k : Fin 11, language k = 0 ∧ preverbal k = 9
+  text := "Threshold 2: Language at its floor (1), Pre-verbal = 9. The encounter."
+  statement := ∃ k : Fin 11, language k = 1 ∧ (∀ j, language k ≤ language j) ∧ preverbal k = 9
 
-/-- Refuted by the table: Language's smallest value is 1. -/
-instance : Refutation cThreshold2 :=
-  .of (by show ¬ ∃ k : Fin 11, language k = 0 ∧ preverbal k = 9; decide)
+/-- At the column `t = 0.7`: Language 1, its least, and Pre-verbal 9. -/
+instance : Witness cThreshold2 :=
+  .of (by show ∃ k : Fin 11, language k = 1 ∧ (∀ j, language k ≤ language j) ∧ preverbal k = 9; decide)
 
 def cThreshold2Time : Claim where
   id := "P8.threshold-2-time"
-  text := "Two threshold events, at t = 0.52 and t = 0.74 (the table's note: t ≈ 0.71)."
+  text := "Two threshold events, at t = 0.52 and t = 0.71 (the table's note: t ≈ 0.71)."
   statement := threshold2Params = threshold2Note
 
-instance : Refutation cThreshold2Time := .of (by show ¬ threshold2Params = threshold2Note; decide)
+instance : Witness cThreshold2Time := .of rfl
 
 def cProjection : Claim where
   id := "P8.projection"

@@ -71,10 +71,6 @@ theorem nuclear_rank_differs :
     catalogueRank.lookup 3 = some 2 := by
   decide
 
-/-- Scale 13 gives N ≈ 10⁶ oscillation modes (line 683) and, six lines
-later, about 10⁷ acoustic modes (line 689). Exponents. -/
-theorem stellar_modes_differ : (6 : Nat) ≠ 7 := by decide
-
 /-- "The five axioms in §10" (line 1110): the §10 table has four rows
 (lines 1034-1037). -/
 theorem axioms_four_not_five :

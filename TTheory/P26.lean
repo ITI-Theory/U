@@ -14,12 +14,13 @@ import Mathlib
 `Dist/PAPERS.yaml` (P26).
 
 P26 compiles one emotional score, The River Film, to picture and sound. The score it plays is the
-registry's (`registry/scores/river-film.yaml`), whose keyframes are transcribed below so that the
-paper's statements about it can be held to it. Its shape checks (eleven keyframes of seven modes,
+registry's (`registry/scores/river-film.yaml`); the keyframes below are the ones P26 quotes, The
+Tensor's appendix (P8, ×100), so that the paper's statements can be held to them. (Since 9 Dec the
+file is generated from P8's printed chart, ISS-156.) Its shape checks (eleven keyframes of seven modes,
 six phases; at 45 minutes safety 0.20 and fear 0.70). Its thresholds do not: fear never exceeds 0.7
 anywhere (its largest keyframe is 0.70, and the renderer's smoothstep stays between keyframes), so
-T1's condition never holds; T2's holds at the keyframe `t = 0.7` but not at `t = 0.74`, where the
-paper and the file put it. And the file is not The Tensor's appendix: on its own scale it differs
+T1's condition never holds; T2's holds from the keyframe `t = 0.7` to about `t = 0.725`, so at
+`t = 0.71`, where the paper and the file put it (they read 0.74 until 9 Dec, where it fails). And the file is not The Tensor's appendix: on its own scale it differs
 from the appendix's table (P8) in safety, curiosity, fear and language. What a listener feels is
 open, as the paper says.
 -/
@@ -41,7 +42,7 @@ def L : Fin 11 → ℕ := ![90, 90, 80, 70, 50, 30, 10, 5, 20, 60, 90]
 def PV : Fin 11 → ℕ := ![10, 10, 10, 20, 30, 50, 70, 90, 60, 20, 10]
 
 /-- The six phases' start times (hundredths). -/
-def phases : List ℕ := [0, 25, 52, 53, 74, 75]
+def phases : List ℕ := [0, 25, 52, 53, 71, 72]
 
 theorem shape : phases.length = 6 ∧ (∀ k, S k ≤ 100 ∧ F k ≤ 100) ∧ S 5 = 20 ∧ F 5 = 70 := by
   decide
@@ -65,22 +66,22 @@ theorem fear_capped (i : Fin 10) (e : ℚ) (h0 : 0 ≤ e) (h1 : e ≤ 1) :
   rw [div_le_iff₀ (by norm_num)]
   nlinarith
 
-/-! ## Threshold 2: "T2 at `t = 0.74`, when language falls below 0.1 and the pre-verbal exceeds
+/-! ## Threshold 2: "T2 at `t = 0.71`, when language falls below 0.1 and the pre-verbal exceeds
 0.85"
 
-At the keyframe `t = 0.7` both hold. At `t = 0.74`, `s = 0.4` and `e = 0.352`: language is 0.1028
-and the pre-verbal 0.7944. -/
+At the keyframe `t = 0.7` both hold. At `t = 0.71`, `s = 0.1` and `e = 0.028`: language is 0.0542
+and the pre-verbal 0.8916; both still hold. -/
 
-def e074 : ℚ := 0.4 ^ 2 * (3 - 2 * 0.4)
+def e071 : ℚ := 0.1 ^ 2 * (3 - 2 * 0.1)
 
 theorem keys78 : L 7 = 5 ∧ L 8 = 20 ∧ PV 7 = 90 ∧ PV 8 = 60 := by decide
 
-theorem t2 : (L 7 < 10 ∧ 85 < PV 7) ∧ e074 = 0.352 ∧
-    between (L 7) (L 8) e074 = 0.1028 ∧ between (PV 7) (PV 8) e074 = 0.7944 := by
+theorem t2 : (L 7 < 10 ∧ 85 < PV 7) ∧ e071 = 0.028 ∧
+    between (L 7) (L 8) e071 = 0.0542 ∧ between (PV 7) (PV 8) e071 = 0.8916 := by
   obtain ⟨h1, h2, h3, h4⟩ := keys78
-  refine ⟨by decide, by norm_num [e074], ?_, ?_⟩
-  · rw [h1, h2]; norm_num [between, e074]
-  · rw [h3, h4]; norm_num [between, e074]
+  refine ⟨by decide, by norm_num [e071], ?_, ?_⟩
+  · rw [h1, h2]; norm_num [between, e071]
+  · rw [h3, h4]; norm_num [between, e071]
 
 /-! ## The file and the appendix
 
@@ -112,13 +113,11 @@ instance : Refutation cThreshold1 := .of fun ⟨i, e, h0, h1, h⟩ =>
 
 def cThreshold2 : Claim where
   id := "P26.threshold-2"
-  text := "T2 at t = 0.74, when language falls below 0.1 and the pre-verbal exceeds 0.85."
-  statement := between (L 7) (L 8) e074 < 0.1 ∧ 0.85 < between (PV 7) (PV 8) e074
+  text := "T2 at t = 0.71, when language falls below 0.1 and the pre-verbal exceeds 0.85."
+  statement := between (L 7) (L 8) e071 < 0.1 ∧ 0.85 < between (PV 7) (PV 8) e071
 
-/-- At `t = 0.74` language is 0.1028 and the pre-verbal 0.7944 (the condition holds at
-    `t = 0.7`). -/
-instance : Refutation cThreshold2 := .of fun ⟨h, _⟩ => by
-  rw [t2.2.2.1] at h; norm_num at h
+/-- At `t = 0.71` language is 0.0542 and the pre-verbal 0.8916. -/
+instance : Witness cThreshold2 := .of ⟨by rw [t2.2.2.1]; norm_num, by rw [t2.2.2.2]; norm_num⟩
 
 def cTranscribed : Claim where
   id := "P26.transcribed"

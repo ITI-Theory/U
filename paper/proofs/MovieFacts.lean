@@ -63,15 +63,15 @@ def departure : Phase := ⟨.Departure, 0, 25, "The boat leaves the last town. T
 -- prose: "Phase 2: Descent"
 def descent : Phase := ⟨.Descent, 25, 52, "The river narrows. Something navigable is becoming something that navigates you."⟩
 -- prose: "Phase 3: The Deep River"
-def deepRiver : Phase := ⟨.DeepRiver, 52, 74, "It does not speak in sentences. It does not need to."⟩
+def deepRiver : Phase := ⟨.DeepRiver, 52, 71, "It does not speak in sentences. It does not need to."⟩
 -- prose: "Phase 4: Return"
-def «return» : Phase := ⟨.Return, 74, 100, "The river widens. Light returns. The world has not changed. You have."⟩
+def «return» : Phase := ⟨.Return, 71, 100, "The river widens. Light returns. The world has not changed. You have."⟩
 def phases : List Phase := [departure, descent, deepRiver, «return»]
 
 -- prose: "THRESHOLD 1 at t"
 def threshold₁ : Threshold := ⟨.Threshold₁, 52, [(.Safety, 2)], [(.Fear, 7)], .Awe⟩
 -- prose: "THRESHOLD 2 at t"
-def threshold₂ : Threshold := ⟨.Threshold₂, 74, [(.Language, 1)], [(.Preverbal, 9)], .Grief⟩
+def threshold₂ : Threshold := ⟨.Threshold₂, 71, [(.Language, 1)], [(.Preverbal, 9)], .Grief⟩
 def thresholds : List Threshold := [threshold₁, threshold₂]
 
 /-- The Trilogy of Containers: three settings, one score. -/
@@ -132,9 +132,9 @@ def facts : List Fact := [
   -- prose: "Phase 3: The Deep River"
   DeepRiver ∊ .Phase,   DeepRiver ⊑ RiverFilm,   DeepRiver ⏱ 52,   DeepRiver ≻ Descent,
   -- prose: "Threshold 2"
-  Threshold₂ ∊ .Threshold, Threshold₂ ⊑ RiverFilm, Threshold₂ ⏱ 74, Threshold₂ ⇝ Grief,
+  Threshold₂ ∊ .Threshold, Threshold₂ ⊑ RiverFilm, Threshold₂ ⏱ 71, Threshold₂ ⇝ Grief,
   -- prose: "Phase 4: Return"
-  Return ∊ .Phase,      Return ⊑ RiverFilm,      Return ⏱ 74,      Return ≻ DeepRiver,
+  Return ∊ .Phase,      Return ⊑ RiverFilm,      Return ⏱ 71,      Return ≻ DeepRiver,
   -- prose: "**River**"
   River ∊ .Container,   River ⊨ RiverFilm,
   -- prose: "**Body**"

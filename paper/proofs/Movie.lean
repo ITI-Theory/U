@@ -179,10 +179,10 @@ def riverThreshold1 : ThresholdEvent := {
   holdUntilReady := true
 }
 
-/-- Threshold 2 of The River Film: the encounter (t ≈ 0.74).
+/-- Threshold 2 of The River Film: the encounter (t ≈ 0.71).
     Condition (P8): Language ≤ 1, Preverbal ≥ 9 (of 9). -/
 def riverThreshold2 : ThresholdEvent := {
-  storyTime      := 0.74
+  storyTime      := 0.71
   fromBasin      := "awe-dominant / pre-verbal"
   toBasin        := "encounter / grief-open"
   condition      := fun e =>
@@ -296,7 +296,7 @@ def EmotionScore.step (e : Array Float) (coupling : Array Coupling)
 --       ≠T1   0.52 (THRESHOLD 1)
 --       0.60  0.10  0.40  0.30  0.60  0.40  0.10  0.70  0.00
 --       0.70  0.10  0.20  0.20  0.90  0.50  0.05  0.90  0.00
---       ≠T2   0.74 (THRESHOLD 2)
+--       ≠T2   0.71 (THRESHOLD 2)
 --       0.80  0.20  0.10  0.30  0.70  0.60  0.20  0.60  0.00
 --       0.90  0.50  0.10  0.50  0.40  0.40  0.60  0.20  0.00
 --       1.00  0.90  0.10  0.50  0.20  0.20  0.90  0.10  0.00
@@ -306,7 +306,7 @@ def theRiverFilm : EmotionScore := {
   version  := "0.1"
   coupling := riverCoupling
   keyframes := #[
-    -- generated from P8's printed score / 9 by sherlock/film_from_prose.py; 0.52 and 0.74 hold the tenth before
+    -- generated from P8's printed score / 9 by sherlock/film_from_prose.py; 0.52 and 0.71 hold the tenth before
     { t := 0.00, e := #[1.00, 0.11, 0.33, 0.11, 0.11, 1.00, 0.11, 0.00] },
     { t := 0.10, e := #[0.89, 0.11, 0.56, 0.11, 0.11, 1.00, 0.11, 0.00] },
     { t := 0.20, e := #[0.78, 0.22, 0.78, 0.11, 0.11, 0.89, 0.11, 0.00] },
@@ -316,7 +316,7 @@ def theRiverFilm : EmotionScore := {
     { t := 0.52, e := #[0.22, 0.78, 0.56, 0.44, 0.33, 0.33, 0.56, 0.00] },
     { t := 0.60, e := #[0.11, 0.44, 0.33, 0.67, 0.44, 0.11, 0.78, 0.00] },
     { t := 0.70, e := #[0.22, 0.22, 0.22, 1.00, 0.44, 0.11, 1.00, 0.00] },
-    { t := 0.74, e := #[0.22, 0.22, 0.22, 1.00, 0.44, 0.11, 1.00, 0.00] },
+    { t := 0.71, e := #[0.22, 0.22, 0.22, 1.00, 0.44, 0.11, 1.00, 0.00] },
     { t := 0.80, e := #[0.44, 0.22, 0.44, 0.78, 0.67, 0.33, 0.67, 0.00] },
     { t := 0.90, e := #[0.78, 0.11, 0.67, 0.44, 0.44, 0.78, 0.33, 0.00] },
     { t := 1.00, e := #[1.00, 0.11, 0.56, 0.22, 0.22, 1.00, 0.11, 0.00] }
