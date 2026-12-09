@@ -11984,6 +11984,11 @@ The author's UAT of the cockpit as the first screen: UAT now a step in uat/check
 - [ ] The time bar on the glass from registry/eras.yaml (▶ now, ▷ the next waypoint's date) and + DATE in the EFB's
       flight plan; the cockpit flies a date waypoint (TIME, as JOURNEY's CONDITIONS sets it); check:ship and
       check:thought's EFB cases.
+      (9 Dec 05:4x, Copilot) Done but its own place: + DATE in the EFB's flight plan (the 84 eras; the waypoint tagged
+      DATE, its date shown); the cockpit flies a date waypoint (era= in a waypoint: NEXT LEG and GO set the era, as
+      JOURNEY's CONDITIONS do; ship.js's setEra); the time bar draws ▷ the next waypoint's date beside ▶ now. check:ship
+      (▷ PLANCK EPOCH, N flies to it) and check:thought (+ DATE) pass. Left: the time bar is the right gauge's DATE
+      setting; with the right side Φ and the floor's gauge (the gauge box), it needs a place of its own on the glass.
 - [x] OPEN (the author): the rest of MSFS's EFB, in our terms: charts (each floor's chart table, the library at the
       floor), checklists (a tour as a checklist), the aircraft (the vessel's form and skin), a pilot book (the flights
       kept). Which first?

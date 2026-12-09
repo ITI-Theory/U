@@ -140,6 +140,19 @@ await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null,
   pl = await page.evaluate(() => window.ship.cockpit.cockpit3d.plan);
   ok((await page.evaluate(() => window.ship.cockpit.level)) === planned && pl.floors.length === 0 && pl.flown.length >= 3,
     `N: the leg flown back to ${planned}, the waypoint done, the legs in the log (${pl.flown.length})`);
+// + DATE (ISS-158): a date waypoint; ▷ its era on the time bar (the DATE gauge) beside ▶ now; N flies to it
+await page.evaluate(() => { localStorage.setItem('soma-route', JSON.stringify([{ view: 'era=planck-epoch', from: 'check' }]));
+  new BroadcastChannel('soma-cockpit').postMessage({ type: 'gauge', gauge: 'date' }); });
+await page.waitForTimeout(500);
+const dNext = await page.evaluate(() => window.ship.cockpit.cockpit3d.plan.next);
+const dBar = await page.textContent('.cp3-hud');
+await page.keyboard.press('n');
+await page.waitForTimeout(500);
+const dNow = await page.evaluate(() => [window.ship.cockpit.era, window.ship.cockpit.cockpit3d.plan.next]);
+ok(dNext?.era === 'planck-epoch' && dBar.includes('▷ PLANCK EPOCH') && dNow[0] === 'planck-epoch' && dNow[1] === null,
+  `+ DATE: ▷ ${dNext?.era} on the time bar, N flies to it (now ${dNow[0]}), the waypoint done`);
+await page.evaluate(() => { document.getElementById('sh-date-off')?.click(); new BroadcastChannel('soma-cockpit').postMessage({ type: 'gauge', gauge: 'phi' }); });
+await page.waitForTimeout(300);
 // THE PILOT BOOK (ISS-158): the cockpit keeps the flight as it is flown
 const pb = await page.evaluate(() => JSON.parse(localStorage.getItem('soma-pilot-book') || '[]'));
 ok(pb.length >= 1 && pb.at(-1).legs.length === pl.flown.length && Array.isArray(pb.at(-1).route),

@@ -97,6 +97,12 @@ try {
     `CHECKLISTS: ${cl.head}: ${cl.flown} ticked as flown, one by hand; LOAD AS ROUTE, ${rt.length} waypoints`);
   await page.screenshot({ path: path.join(out, 'checklists.png') });
   await page.evaluate(() => localStorage.removeItem('soma-checklist'));
+  // + DATE (ISS-158): a date waypoint in the plan
+  await page.evaluate(() => { localStorage.setItem('soma-route', '[]'); window.efb.app = 'plan'; });
+  await page.selectOption('[data-pick="era"]', 'planck-epoch');
+  await page.click('[data-do="date"]');
+  const dr = await page.evaluate(() => ({ route: window.efb.route, tag: document.querySelectorAll('.tag.date').length }));
+  ok(dr.route.length === 1 && dr.route[0].view === 'era=planck-epoch' && dr.tag === 1, `+ DATE: a waypoint, ${dr.route[0]?.view}, tagged DATE`);
   // THE LEG's audio (ISS-164): REDUNDANT and hidden (9 Dec, the author: the wrong structure); the case kept off
   if (false) {
   await page.evaluate(() => { window.efb.app = 'plan'; });

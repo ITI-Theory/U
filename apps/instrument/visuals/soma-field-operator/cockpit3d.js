@@ -149,7 +149,7 @@ function domeLines(r, color = HUD, opacity = 0.55) {
   return g;
 }
 
-export function createCockpit3d({ container, floors: levels, eras, getLevel, setLevel, getEra, stepEra, horn, leave, openApp, shipObject }) {
+export function createCockpit3d({ container, floors: levels, eras, getLevel, setLevel, getEra, setEra, stepEra, horn, leave, openApp, shipObject }) {
   const bodies = WORLD_IDS.map(id => worlds.find(w => w.id === id)).filter(Boolean);
   const star = worlds.find(w => w.id === 't0');
   const params = new URLSearchParams(location.search);
@@ -931,6 +931,7 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     const r = readRoute(), st = r[k]; if (!st) return;
     const q = new URLSearchParams(st.view ?? ''), f = levelOfView(st.view ?? '');
     if (q.get('world')) select(q.get('world'));
+    setEraTo(eraOfView(st.view ?? ''));
     if (f >= 0) goLevel(f);
     writeRoute(r.slice(k + 1));                  // the waypoints before it are passed, it is reached
   }
@@ -1104,11 +1105,15 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
   const writeRoute = r => { try { localStorage.setItem(ROUTE, JSON.stringify(r.slice(0, 24))); } catch { /* private mode */ } dispatchEvent(new CustomEvent('soma-route')); };
   const levelOfView = v => levels.findIndex(f => f.id === new URLSearchParams(v).get('level'));
   const planLevels = () => readRoute().map(st => levelOfView(st.view ?? '')).filter(i => i >= 0);
+  const eraOfView = v => { const id = new URLSearchParams(v).get('era'); return id ? eras.findIndex(e => e.id === id) : -1; };
+  const setEraTo = i => { if (i < 0 || i === getEra()) return; if (setEra) setEra(i); refresh(); };
   // the next waypoint: the first in the route that is not where we are (a zoom, or a world to target)
   function nextWaypoint() {
     const lv = getLevel();
     for (const [k, st] of readRoute().entries()) {
       const q = new URLSearchParams(st.view ?? ''), f = levelOfView(st.view ?? ''), w = q.get('world');
+      const era = eraOfView(st.view ?? '');                      // a DATE waypoint (ISS-158): TIME, as JOURNEY's CONDITIONS
+      if (era >= 0 && era !== getEra() && f < 0 && !w) return { k, floor: -1, world: null, place: null, label: st.label ?? null, chamber: null, era };
       if (st.thought?.chain?.length > 1) return { k, floor: -1, world: null, place: null, label: st.label ?? null, chamber: null, thought: st.thought };
       if ((f >= 0 && f !== lv) || (w && w !== targetId) || (st.chamber && st.chamber !== chamberId)) return { k, floor: f, world: w, place: q.get('voyage'), label: st.label ?? null, chamber: st.chamber ?? null };
     }
@@ -1195,6 +1200,7 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     const n = nextWaypoint();
     if (!n) { flying = false; return false; }
     lastReached = readRoute()[n.k] ?? null;
+    setEraTo(eraOfView(lastReached?.view ?? ''));
     if (n.world && bodies.some(b => b.id === n.world)) select(n.world);
     if (n.floor >= 0) goLevel(n.floor);
     // a waypoint reached leaves the plan, as a nav system sequences to the next
@@ -1253,6 +1259,9 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
       } else {
         const e = getEra(), m = eras.length;
         for (let k = 0; k < m; k += Math.max(1, Math.round(m / 24))) { const [x, y] = gaugePoint(1, k / (m - 1)); s += `<line class="cp3-seg" x1="${x - 4}" y1="${y}" x2="${x - 10}" y2="${y}" />`; }
+        // ▷ the next waypoint's date (a DATE waypoint, or a waypoint's era) beside ▶ now: the time bar
+        const ne = readRoute().map(st => eraOfView(st.view ?? '')).find(i => i >= 0 && i !== e) ?? -1;
+        if (ne >= 0) { const [nx, ny] = gaugePoint(1, ne / (m - 1)); s += `<path class="cp3-cursor is-next" d="M${nx + 20} ${ny - 6} L${nx + 8} ${ny} L${nx + 20} ${ny + 6} Z" fill="none" /><text class="cp3-glabel" x="${nx - 16}" y="${ny + 4}" text-anchor="end">▷ ${esc(eras[ne].label.toUpperCase())}</text>`; }
         const [ex, ey] = gaugePoint(1, e < 0 ? 1 : e / (m - 1));
         s += `<path class="cp3-cursor" d="M${ex + 20} ${ey - 6} L${ex + 8} ${ey} L${ex + 20} ${ey + 6} Z" /><text class="cp3-glabel is-here" x="${ex - 16}" y="${ey + 4}" text-anchor="end">${esc(e < 0 ? 'TODAY' : eras[e].label.toUpperCase())}</text>`;
       }
@@ -1540,7 +1549,7 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     select,
     get running() { return running; },
     get target() { return targetId; },
-    get plan() { const n = nextWaypoint(); return { floors: planLevels().map(i => levels[i].id), flown: flown.map(l => [levels[l.from].id, levels[l.to].id]), next: n ? { floor: levels[n.floor]?.id ?? null, world: n.world } : null }; },
+    get plan() { const n = nextWaypoint(); return { floors: planLevels().map(i => levels[i].id), flown: flown.map(l => [levels[l.from].id, levels[l.to].id]), next: n ? { floor: levels[n.floor]?.id ?? null, world: n.world, era: n.era >= 0 ? eras[n.era].id : null } : null }; },
     get gauge() { return gauge; }, get phi() { return phi; }, get efbOpen() { return !efb.hidden; },
     openEfb,
     get outside() { return ownWorld ? ownWorld.preset : 'world'; },

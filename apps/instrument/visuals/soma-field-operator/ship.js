@@ -394,6 +394,7 @@ function start3d() {
     container: $('sh-cockpit'), floors: cockpit.floors, eras: cockpit.eras,
     getLevel: () => cockpit.level, setLevel: i => { cockpit.level = i; showCockpit(); },
     getEra: () => cockpit.era,
+    setEra: i => { cockpit.era = i; showCockpit(); },   // a date waypoint (ISS-158): the era set, not stepped
     stepEra: d => $(d < 0 ? 'sh-date-back' : d > 0 ? 'sh-date-on' : 'sh-date-off').click(),
     horn: () => $('sh-horn').click(), leave: () => $('sh-leave').click(), openApp: () => $('sh-app').click(),
     shipObject: ship,

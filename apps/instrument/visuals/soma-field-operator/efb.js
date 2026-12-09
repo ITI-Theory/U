@@ -22,7 +22,7 @@
 //   SETTINGS     the cockpit's right gauge; START: THE COCKPIT
 // One page wherever it is: in the cockpit's overlay (?embed=1), popped out to its own window, or as a window in the
 // app; it talks to the cockpit over a BroadcastChannel ('soma-cockpit'), and works on its own when none answers.
-import { levels, models, worlds as allWorlds, tours } from './generated/app-data.js';
+import { levels, models, worlds as allWorlds, tours, eras } from './generated/app-data.js';
 import { MAP } from './pages.js';
 import { START_KEY } from './start.js';
 import { bioLook, setBioLook, onBioLook } from './bio-look.js';
@@ -90,8 +90,9 @@ function waypoint(step) {
   const fi = floors().findIndex(f => f.id === q.get('level'));
   const w = worlds().find(x => x.id === q.get('world'));
   const place = PLACES.find(p => p.stop === q.get('voyage'));
-  const name = step.label ?? [place?.title, w?.name, fi >= 0 ? floors()[fi].label.toUpperCase() : null].filter(Boolean)[0] ?? step.view;
-  return { fi, w, place, name, view: step.view ?? '' };
+  const era = eras.find(e => e.id === q.get('era'));     // a DATE waypoint (ISS-158)
+  const name = step.label ?? [place?.title, w?.name, fi >= 0 ? floors()[fi].label.toUpperCase() : null, era ? era.label.toUpperCase() : null].filter(Boolean)[0] ?? step.view;
+  return { fi, w, place, era, name, view: step.view ?? '' };
 }
 const exp = s => Number(String(s).match(/10\^?(-?\d+(?:\.\d+)?)/)?.[1] ?? NaN);
 const decades = (a, b) => {
@@ -121,8 +122,8 @@ function plan() {
   let prev = here, nextShown = false;
   const rows = route.map((step, k) => {
     const wp = waypoint(step);
-    const tags = `${wp.fi >= 0 ? '<span class="tag zoom">ZOOM</span>' : ''}${wp.w ? '<span class="tag world">WORLD</span>' : ''}${wp.place ? '<span class="tag place">PLACE</span>' : ''}${wp.thought ? '<span class="tag thought">THOUGHT</span>' : ''}`;
-    const flies = (wp.fi >= 0 && wp.fi !== here) || (wp.w && (!live() || wp.w.id !== st.world)) || Boolean(wp.thought);
+    const tags = `${wp.fi >= 0 ? '<span class="tag zoom">ZOOM</span>' : ''}${wp.w ? '<span class="tag world">WORLD</span>' : ''}${wp.place ? '<span class="tag place">PLACE</span>' : ''}${wp.thought ? '<span class="tag thought">THOUGHT</span>' : ''}${wp.era ? '<span class="tag date">DATE</span>' : ''}`;
+    const flies = (wp.fi >= 0 && wp.fi !== here) || (wp.w && (!live() || wp.w.id !== st.world)) || Boolean(wp.thought) || (wp.era && (!live() || wp.era.label !== st.era));
     const isNext = live() && flies && !nextShown;
     if (isNext) nextShown = true;
     const delta = wp.fi >= 0 && prev >= 0 ? decades(prev, wp.fi) : '';
@@ -139,7 +140,7 @@ function plan() {
     const inner = wp.thought && unfolded.has(k) ? wp.thought.chain.map((c, i) => `<tr class="sub"><td></td><td></td><td>${i ? `<i>${esc(c.rel)}</i> ` : ''}${esc(words(c.concept))}</td>
       <td colspan="4">${i ? `<span class="stress" style="width:${Math.round(4 + 60 * wp.links[i - 1])}px" title="the stress on this link: ${wp.links[i - 1].toFixed(2)}"></span>` : ''}</td></tr>`).join('') : '';
     return `<tr class="${isNext ? 'is-next' : ''}"><td>${String(k + 1).padStart(2, '0')}</td><td>${tags}</td><td>${name} ${go}${sound}</td>
-      <td>${wp.fi >= 0 ? `${wp.fi + 1} · ${esc(floors()[wp.fi].scale)}` : wp.thought ? 'IN PLACE' : '—'}</td><td>${delta}</td><td>${isNext ? 'NEXT' : ''}</td>
+      <td>${wp.fi >= 0 ? `${wp.fi + 1} · ${esc(floors()[wp.fi].scale)}` : wp.thought ? 'IN PLACE' : wp.era ? esc(wp.era.time?.display ?? '') : '—'}</td><td>${delta}</td><td>${isNext ? 'NEXT' : ''}</td>
       <td><button class="btn mini" data-move="${k}:-1" title="Earlier">▲</button> <button class="btn mini" data-move="${k}:1" title="Later">▼</button> <button class="btn mini" data-drop="${k}" title="Drop">✕</button></td></tr>${inner}`;
   }).join('');
   const levelOpts = floors().map((f, i) => `<option value="${f.id}">${i + 1} · ${esc(f.label)}</option>`).reverse().join('');
@@ -162,6 +163,7 @@ function plan() {
       <select data-pick="floor">${levelOpts}</select><button class="btn" data-do="floor">+ ZOOM</button>
       <select data-pick="world">${worldOpts}</select><button class="btn" data-do="world">+ WORLD</button>
       <select data-pick="place">${placeOpts}</select><button class="btn" data-do="place">+ PLACE</button>
+      <select data-pick="era" title="A date: the eras, the Big Bang to today">${eras.map(e => `<option value="${e.id}">${esc(e.label)} · ${esc(e.time?.display ?? '')}</option>`).join('')}</select><button class="btn" data-do="date" title="A DATE waypoint: the cockpit flies to that era (TIME)">+ DATE</button>
       ${thoughtAdd}
       <button class="btn" data-do="clear">CLEAR</button><button class="btn" data-do="default" title="${esc(DEFAULT_ROUTE.name)}">LOAD: EXPEDITION 01 · THE GRAND TOUR</button><button class="btn" data-do="magic" title="${esc(MAGIC_ROUTE.name)}">LOAD: EXPEDITION 02 · THE MAGICAL TRIP</button></div>`;
 }
@@ -363,6 +365,7 @@ root.addEventListener('click', e => {
   else if (b.dataset.do === 'floor') add(`level=${pick('floor')}`);
   else if (b.dataset.do === 'world') add(`world=${pick('world')}`);
   else if (b.dataset.do === 'place') add(`voyage=${pick('place')}`);
+  else if (b.dataset.do === 'date') add(`era=${pick('era')}`);
   else if (b.dataset.do === 'thought' && concepts) {
     const chain = chainBetween(concepts.paths, pick('ta'), pick('tp'));
     if (chain && chain.length > 1) writeRoute([...readRoute(), thoughtStep(chain, pick('tw'), Number(pick('tx')))]);
