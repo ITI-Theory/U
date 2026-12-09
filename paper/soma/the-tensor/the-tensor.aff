@@ -7,24 +7,28 @@ affidavit P8 "The Tensor"
 
   claim A1
     quote "Two operating modes:" lines [144, 150] kind internalCount
+    states [Affidavit.TheTensor.Score.operatingModes.length ≠ 2 ∧ Affidavit.TheTensor.Score.operatingModes.Nodup]
     finding "the table under it has three (Projection, Resonance, Mirror)"
     contradicted by Affidavit.TheTensor.Score.operating_modes_not_two label kernelVerified
     check [(2 : Nat) ≠ 3]
 
   claim A2
     quote "The score drives the viewer." lines [94, 136, 148] kind internalArithmetic
+    states [∀ (grad lam eta S S' : Int), Affidavit.TheTensor.Score.rhs grad 0 lam S eta = Affidavit.TheTensor.Score.rhs grad 0 lam S' eta]
     finding "the model equation puts kappa_r on the film-to-viewer term, so at kappa_r = 0 (Projection) the
       screen signal drops out; the knob table defines kappa_r as the weight of the viewer on the film"
     contradicted by Affidavit.TheTensor.Score.projection_screen_drops_out label kernelVerified
 
   claim A3
     quote "condition: \"F >= 0.7 AND A rising\"" lines [648] kind internalArithmetic
+    states [(Affidavit.TheTensor.Score.keyframes[5]).F ≥ 70]
     finding "fear reaches 0.70 at the keyframe t = 0.5 (and never exceeds it); threshold 1 fires there"
     confirmed by Affidavit.TheTensor.Score.threshold1_reached label kernelVerified
     fixed "9 Dec (ISS-139, 8c042e1d; it read F > 0.7, which never fires)"
 
   claim A4
     quote "THRESHOLD EVENTS: 2  (at t = 0.52 and t = 0.71)" lines [197, 222, 653] kind internalArithmetic
+    states [Affidavit.TheTensor.Score.L7 10 < 1000 ∧ Affidavit.TheTensor.Score.PV7 10 > 8500]
     finding "the condition holds at 0.70 and at 0.71 (L = 0.065, PV = 0.87) and fails on all of [0.72, 0.8];
       the parameters, the chart's note and the YAML now agree on 0.71"
     confirmed by Affidavit.TheTensor.Score.threshold2_holds_at_071 label kernelVerified
@@ -32,12 +36,14 @@ affidavit P8 "The Tensor"
 
   claim A5
     quote "EMOTIONAL SCORE: THE RIVER FILM" lines [189, 545] kind internalDuplicateMismatch
+    states [Affidavit.TheTensor.Score.differences = [0, 0, 0, 0, 0, 0, 0, 3, 4, 4, 0]]
     finding "the chart and the keyframes differ in 11 of 77 values, all at t >= 0.7"
     contradicted by Affidavit.TheTensor.Score.chart_keyframes_differ label kernelVerified
 
   claim A6
     quote "| Language | $e_L$ | Symbolic, conceptual, narrative organisation |" lines [50, 60]
     kind opencycTyping reading TheTensorMt formal "(isa Language EmotionalQuantityType)"
+    states [Cyc.Holds Affidavit.TheTensor.T Cyc.Sentence.falsum]
     finding "Fear, Awe, Grief, Curiosity and Shame are OpenCyc emotions; Safety and Pre-verbal are not;
       Language as an emotional mode makes Arabic both an information store and a scalar interval"
     contradicted by Affidavit.TheTensor.language_mode_contradiction label derivedUnderAssumptions
@@ -46,6 +52,7 @@ affidavit P8 "The Tensor"
     quote "All three are the same score: the same film in the score's sense" lines [506]
     kind opencycTyping reading TheTensorSameFilmReadingMt
     formal "(and (genlWorks TheRiverFilm-River TheRiverFilm-Body) (genlWorks TheRiverFilm-Body TheRiverFilm-River))"
+    states [Cyc.Holds Affidavit.TheTensor.Containers.F Cyc.Sentence.falsum]
     finding "genlWorks is antisymmetric, so the two films are equal, which unique names forbid"
     contradicted by Affidavit.TheTensor.Containers.same_film_contradiction label derivedUnderAssumptions
     fixed "12 Oct (4c659220; it read 'All three are the same film.'): the same score, as B2 reads it"
@@ -53,6 +60,7 @@ affidavit P8 "The Tensor"
   claim B2
     quote "All three are the same score: the same film in the score's sense" lines [506]
     kind opencycTyping reading TheTensorScoreReadingMt formal "(genlWorks TheRiverFilm-River TheRiverFilm-Score)"
+    states [Cyc.Holds Affidavit.TheTensor.Containers.S (Affidavit.TheTensor.Containers.rel "generalizations" Affidavit.TheTensor.Containers.river Affidavit.TheTensor.Containers.score)]
     finding "as three refinements of one score (OpenCyc's story-to-plot relation) the claim is consistent"
     consistent by Affidavit.TheTensor.Containers.score_generalises_river label derivedUnderAssumptions
 
@@ -66,6 +74,7 @@ affidavit P8 "The Tensor"
   claim B4
     quote "All three are the same score: the same film in the score's sense" lines [506]
     kind opencycSlip reading TheTensorScoreReadingMt formal "(parts TheRiverFilm-Score TheRiverFilm-River)"
+    states [Cyc.Holds Affidavit.TheTensor.Containers.S (Affidavit.TheTensor.Containers.rel "parts" Affidavit.TheTensor.Containers.score Affidavit.TheTensor.Containers.river)]
     finding "OpenCyc's genlInverse genlWorks parts makes the river film a part of its score, the reverse of
       genlWorks' gloss"
     confirmed by Affidavit.TheTensor.Containers.river_part_of_score label derivedUnderAssumptions reported

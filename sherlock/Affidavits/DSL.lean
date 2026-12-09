@@ -25,7 +25,10 @@ affidavit P8 "The Tensor"
 
 Elaborating it checks, in Lean: the frozen version is the named blob; every quote is in it; every theorem it
 cites exists; every `check [...]` holds (`decide`). `make -C sherlock aff` checks every `.aff` in the
-repository. The verdicts are `confirmed`, `contradicted`, `consistent`, `notProvable` and `open`.
+repository. `states [p]` is the contract proper: the cited theorem must prove exactly `p` (the finding, as a
+proposition: for a contradicted claim, what contradicts the document), and nothing it rests on may use `sorry`; a claim may be written first, `open`, and its Lean
+after. `predicts "..." falsified if "..." against obs` is a claim about the world: it must say what would break
+it, and its observation must exist (TTLib/Observations). The verdicts are `confirmed`, `contradicted`, `consistent`, `notProvable` and `open`.
 -/
 
 namespace Affidavit.DSL
@@ -41,6 +44,7 @@ syntax &"open" : affVerdict
 
 syntax affClaim := &"claim" ident
   (&"quote" str)? (&"lines" "[" num,* "]")? (&"kind" ident)? (&"reading" ident)? (&"formal" str)?
+  (&"states" "[" term "]")? (&"predicts" str)? (&"falsified" " if " str)? (&"against" ident,+)?
   (&"finding" str)? affVerdict (" by " ident)? (&"label" ident)? (&"check" "[" term,* "]")?
   (&"fixed" str)? (&"reported")?
 
@@ -88,9 +92,27 @@ partial def part (c : Syntax) (kw : String) : Option Syntax :=
       let quote := squash (q[1].isStrLit?.getD "")
       unless (text.splitOn quote).length > 1 do
         throwErrorAt q s!"{doc} {id}: the quote is not in {file} at {commit}"
+    let verdict := (c.getArgs.find? (·.getKind.toString.startsWith "Affidavit.DSL.affVerdict")).map
+      (·[0].getAtomVal) |>.getD ""
+    let states := (part c "states").map fun s => (⟨s[2]⟩ : Term)
+    if let some p := part c "predicts" then
+      unless (part c "falsified").isSome do
+        throwErrorAt p s!"{doc} {id}: a prediction needs `falsified if ...`: what would break it"
+    if let some a := part c "against" then
+      for o in a[1].getSepArgs do
+        discard <| liftTermElabM <| realizeGlobalConstNoOverloadWithInfo o
     if let some b := part c "by" then
       let thm := b[1]
-      discard <| liftTermElabM <| realizeGlobalConstNoOverloadWithInfo thm
+      let name ← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo thm
+      let axs ← liftCoreM <| collectAxioms name
+      if axs.contains ``sorryAx then
+        throwErrorAt thm s!"{doc} {id}: {name} uses sorry; a contract is fulfilled only by a proof"
+      if let some s := states then
+        let proof : Term := ⟨mkIdent name⟩
+        elabCommand (← `(example : $s := $proof))
+    else if states.isSome && verdict != "open" && verdict != "notProvable" then
+      throwErrorAt c s!"{doc} {id}: it states a proposition and is {verdict}, but names no proof (`by ...`)"
+
     if let some k := part c "check" then
       for t in k[2].getSepArgs do
         let t : Term := ⟨t⟩

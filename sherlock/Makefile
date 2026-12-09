@@ -245,12 +245,12 @@ usc:
 # checked by Lean: the frozen blob, every quote, every cited theorem, every check. One Lean process at a time.
 .PHONY: aff
 aff:
-	cd .. && LEAN_NUM_THREADS=2 lake build Affidavits
+	cd .. && LEAN_NUM_THREADS=2 lake build Affidavits TTLib.Observations
 	@mkdir -p ../bld/sherlock/aff
 	@cd .. && for f in $$(git ls-files '*.aff'); do \
 	  out=bld/sherlock/aff/$$(basename $$f .aff).lean; \
 	  { printf 'import Affidavits.DSL %s\n' "$$(sed -n 's/^uses //p' $$f | tr ' \n' '\n\n' | sed '/^$$/d; s/^/import /' | tr '\n' ' ')"; sed 's/^uses /-- uses /' $$f; } > $$out; \
-	  echo "aff: $$f"; (cd sherlock && LEAN_NUM_THREADS=2 lake env lean ../$$out) || exit 1; \
+	  echo "aff: $$f"; LEAN_NUM_THREADS=2 lake env lean $$out || exit 1; \
 	done
 
 # The [T]-Theory model as JSON (ISS-136): every claim's computed state and every ledger's verdicts, for

@@ -9716,10 +9716,12 @@ map) build on TTLib's concepts; ISS-160 (the app as an interpreter) and ISS-139 
       checked by git, every quote found, every cited theorem resolved, every `check [...]` decided; a wrong quote,
       a missing theorem or a false check fails at its line, each tested); `make -C sherlock aff` wraps each `.aff`
       (its `uses` line the imports) and checks it. The sample: `paper/soma/the-tensor/the-tensor.aff`, P8's ten
-      claims translated from its YAML, passing. Left: (a) `states <prop>`, the contract proper (the cited theorem
-      must prove exactly it, no sorry), so a claim can be written first and its Lean after; (b) `predicts`, with
-      `falsified if` and `against` an observation (TTLib/Observations), and the census counting predictions,
-      falsifiers, met and survived; (c) the symbolic notation (❝quote❞ ¶lines, ∵, ✓ ✗ ◇ ⊬, ⊢, ⊨, ⟦Mt⟧, ∊ ⊑ ⊂, ↻),
+      claims translated from its YAML, passing. (9 Dec 23:5x) Done: (a) `states [p]`, the contract proper: the cited
+      theorem must prove exactly `p` (the finding as a proposition), and nothing it rests on may use sorry; a
+      claim stated but unproved must be `open`; P8's nine proved claims state theirs. (b) `predicts "..."
+      falsified if "..." against obs`: a prediction without its falsifier fails, and its observation must exist
+      in TTLib/Observations (the check runs from U's root, where TTLib is visible). Each tested failing and
+      passing. Left: the census counting predictions, falsifiers, met and survived; (c) the symbolic notation (❝quote❞ ¶lines, ∵, ✓ ✗ ◇ ⊬, ⊢, ⊨, ⟦Mt⟧, ∊ ⊑ ⊂, ↻),
       shown to the author on 9 Dec, as Lean notation; (d) the formal Cyc strings as triples type-checked against
       TTLib.Cyc; (e) the other 93 affidavits translated, then the YAML and registry.py's checks retired; (f) the
       chat affidavits in Me (`.aff` already, YAML inside) in the same language.
