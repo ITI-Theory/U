@@ -4327,6 +4327,8 @@ other work.
       Graviton's `dial_needs_18`). Options: (a) the Lean dial follows universal-20-branch (P11's own repair: compact
       objects a branch, 13b), lengths strictly rising; (b) universal-21 as it is, StrictMono refuted and said; (c) the
       lengths stay the uniform 10^{3n-35} and only the names change. Copilot's view: (a). Then ISS-130's dial box.
+- [ ] (9 Dec, the night) NotebookLM's login has expired again: `apps/instrument/mother/.venv/Scripts/notebooklm login`
+      (a browser; docs/agent/HOWTO.md). Until then H-AL and MOTHER cannot be asked (ISS-123's versions wait on it).
 
 ## ISS-082: The voices: the author's own, and a licence-clean public one — PARKED
 {{Tags area.app, area.instrument}}
