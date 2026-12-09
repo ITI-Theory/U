@@ -6,37 +6,38 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## TONIGHT (9 Dec, the night list: the author asleep; Copilot works it in order, one check at a time)
+## Now (9 Dec 2026, night: the night list worked; the decisions carried out; the issues reviewed)
 
-1. **ISS-130, references listed and never cited (the author, 00:26: "a good idea for when I go to bed"):** the check
-   as Sherlock's: a translator reads each paper's reference entries and its citations in all three forms (author and
-   year, a pandoc key `[@key]`, a name alone), Lean decides which entry is never cited, the list pinned. Then each
-   paper at its next version: the work cited where the paper already discusses it, or dropped; nothing invented.
-2. **The Evolution (ISS-133):** Phase Dot's affidavit (the Origins chapter's record), then each period's narrative from
-   the chronicle, every paragraph citing its prompts, checked by Sherlock.
-3. **Background, Book 0 (ISS-134):** an entry per concept (the standard idea, cited; its role in [T]-Theory; where it was
-   discussed; the method row's verdict, not the chat's).
-4. **The cheat sheets (ISS-114):** Dist's old builds rebuilt from the booklets before `make dist`.
-5. **P20's Lean (ISS-130):** the field equation put into the structure (no longer satisfied by G = 0); the paper's
-   words stay the author's.
-6. **The chat models joined to the paper models (ISS-126).**
-7. **[T]-Theory as a Lean model (ISS-141):** its dev boxes.
-8. **The models as a library (ISS-140):** OpenCyc and the public models as a Lake package; NextKB's credit shown.
-9. **ISS-160, the USM rebuild:** its dev boxes not waiting on the review.
-10. **The AI-use statements (ISS-137):** each paper's `ai-use:` drafted from bld/sherlock/ai-use.md in Elsevier's form,
-   and the preamble's; marked drafts for the author.
-11. **Tonight's decisions carried out (ISS-130, 140, 142, 156, 163, 135, 137):** each DECIDED line in its box (9 Dec
-   00:3x to 01:3x), in the papers, books, Lean and registry, one at a time, checked.
-12. **End of night: the open issues reviewed (the author, 9 Dec 02:3x: "go through the open issues/tasks ... some
-   repetition, some tasks just copied from chats"):** duplicates merged, boxes copied from chats routed or closed with
-   their reason, ISSUES.md and the count brought up to date.
+The author's 27 decisions (9 Dec, in chat, one at a time) and the night list, worked in order from about 01:45 to
+04:xx, each item committed and recorded in its box in ISSUES.md. Gaps: all 0 but G2 (the 17 parked music threads).
+Open boxes, all issues: 316 → 279; 47 issues not closed (37 open or in progress).
 
-The author's decisions (9 Dec 00:3x to 01:3x, in chat, one at a time) are DONE, each recorded in its box: the model
-per use (the universal one), the kernel, C-PTSD, the fractions, quant_exp_1, co-identification, the River Film and its
-couplings, P15's and P20's titles, the release id, the reading by regime, the default plug, The Evolution's title, P13
-first, mirrored intelligence, migrant flows, the AI-use drafts.
+- **Done:** the citation check (Sherlock: every entry cited, 14 papers) and refcheck (every DOI its work, 557
+  entries; P21's DESI table corrected to DR2: "in tension", for the author to read); the cheat sheets; P15's and
+  P20's titles; P20's field equation in the structure; the River Film's couplings (ISS-156 closed); quant_exp_1 (B +
+  C); C-PTSD's figures; the fractions (7/11 the leading order); the memory kernel (both readings, damping proved);
+  the papers count the universal model's 21 levels; the release id in every artefact (licence.lua's release line,
+  PDF subject, Dist/MANIFEST.yaml at `make dist`); the reading by regime (Core.Reading `byRegime`,
+  TTheory.Reading.regime proved; the papers and books tag each one-reading sentence with its regime; the app's
+  READING defaults to it); the AI-use statements drafted for all 31 papers (marked drafts; ai-use.lua prints an
+  approved one before the references); P16's migration section; the mirror reading in the philosophy book; The
+  Evolution's December chapter; Book 0 brought to the decisions. The whole TTheory model rebuilt after Core's change
+  (56 of 56 modules).
+- **The review (the author's end-of-night request):** duplicates merged (the gap-routing G1 boxes into their threads'
+  own boxes in ten issues; ISS-133's two layer-2 boxes; ISS-160's two five-modes boxes; ISS-141's nextkb-frames three
+  times; ISS-135's two 196-player orchestras; ISS-140's release box into ISS-114's steps); author boxes made pointers
+  to the desk (ISS-120, ISS-139); repl-modelling routed to ISS-142; a triage note on ISS-135's loose ends; the chat's
+  threads that were marked implemented but are not built set back to queued (audio, levels, cockpit, EFB charts).
+- **For the author (the desk, ISS-081, and these):** the Lean dial on universal-21 (the catalogue is not
+  length-ordered; Copilot recommends universal-20-branch); P21's weaker DESI verdict to read; the 31 AI-use drafts
+  and the preamble's reworded paragraph to approve (delete `ai-use-status: draft`); NotebookLM's login has expired
+  again (`notebooklm login`), so H-AL cannot be asked until it is renewed.
+- **Left from the list:** the chat models joined to the paper models (ISS-126), ISS-141's dev boxes, the models as a
+  Lake library (ISS-140), ISS-160's dev boxes, the cockpit items (ISS-158: canopy scene, gauges, time bar, EFB charts,
+  + MIND / + WORM; ISS-159: the crew figure), the booklet's map generated from universal-21 (after the dial), the
+  damping per level (ISS-142).
 
-## Now (8 Dec 2026, late: stabilising; the audio framework, architecture first; the studios)
+## Before (8 Dec 2026, late: stabilising; the audio framework, architecture first; the studios)
 
 - **Stabilising (the author: "nothing new open ... let's start stabilising"):** the open boxes the author must do are
   sorted out of the issues: his UAT walks go to uat/checklist.yaml (`HAL uat`; 7 steps from ISS-157 to ISS-160: the
