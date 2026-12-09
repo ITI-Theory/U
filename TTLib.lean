@@ -61,6 +61,7 @@ import TTLib.Atlas
 import TTLib.Hall
 import TTLib.Equations
 import TTLib.Concepts
+import TTLib.Observations
 
 /-!
 # [T]-Theory

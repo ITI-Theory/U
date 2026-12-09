@@ -10252,6 +10252,16 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       datasets (20261126_140957); Pantheon+ for the cosmology (20260812_202133, now sherlock/Fishing/Cosmology.lean);
       QUANT-EXP-1, P2's dataset. How the data itself enters Lean (a pinned file and its summary as rationals, as the
       fishing does) to be designed with the author.
+      (9 Dec 22:3x, Copilot; the author, 20:43: "testing against 3rd party data ... now is a good time to do that,
+      no? tests our new model, too?") Begun with cosmology: `TTLib/Observations/Cosmology.lean` holds Planck 2018
+      (Ω_Λ, Ω_m, Ω_b, Ω_DM with Ω_m's error borrowed, Ω_K with BAO) and DESI DR2 (evolving dark energy at 2.8 to
+      4.2σ) once, with their sources, and the programme's predictions against them as claims, the verdicts
+      proved: Ω_Λ = 7/11 more than 6.5σ off and Ω_b = 1/22 more than 6.4σ off (refuted within 2σ), Ω_DM = 3/11
+      within 1.2σ, the flat fit 15/22 and 7/22 within 0.4σ (pre-registered, post hoc), P21's 5σ falsifier not met
+      by DESI. Published as `TTLib/data/observations.json`; `sherlock/impact.py` reads it (its NUMBERS were a
+      copy). Left: `Fishing.Cosmology`'s literals to cite it; Pantheon+; the other data sets named above (the
+      PNAS 13 auditory-emotion dimensions, the modern Hopfield network on identical data sets, QUANT-EXP-1),
+      each its module under `TTLib/Observations/`; impact.py's PREDICTIONS for P22 and P14 as claims.
 - [ ] The equations: each paper's equations as Lean (the proofs' own where they exist), chapter by chapter.
 - [x] cite_check: a document's claims against the model (the affidavits' successor). (29 Nov 04:30, Copilot)
       `python sherlock/usc.py cite [FILE ...]` (`make -C sherlock cite`): every ledger row the spans place in a

@@ -146,11 +146,11 @@ lean-seq:
 # bld/ and fails if the committed file differs. One Lean process at a time.
 .PHONY: ttlib ttlib-check
 ttlib:
-	LEAN_NUM_THREADS=2 lake build TTLib.Equations TTLib.Concepts
+	LEAN_NUM_THREADS=2 lake build TTLib.Equations TTLib.Concepts TTLib.Observations
 	LEAN_NUM_THREADS=2 lake env lean TTLib/DataExport.lean
 
 ttlib-check:
-	LEAN_NUM_THREADS=2 lake build TTLib.Equations TTLib.Concepts
+	LEAN_NUM_THREADS=2 lake build TTLib.Equations TTLib.Concepts TTLib.Observations
 	TTLIB_OUT=bld/ttlib/check LEAN_NUM_THREADS=2 lake env lean TTLib/DataExport.lean
 	diff -rq TTLib/data bld/ttlib/check || \
 	  (echo "TTLib/data is stale: run make ttlib and commit it"; exit 1)

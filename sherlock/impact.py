@@ -27,14 +27,13 @@ OUT = U / "bld" / "sherlock" / "impact.md"
 CLASS_SCORE = {"A": 3, "B": 2, "C": 1, "D": 0, "E": 0}
 LABEL_SCORE = {"kernel-verified": 3, "empirical-result": 3, "simulated": 2, "derived-under-assumptions": 1, "interpretive": 0, "open-hypothesis": 0}
 
-# the programme's numbers against observation (CosmologicalConstant.lean; Planck 2018 values and
-# their published 1-sigma errors; Planck quotes none for Omega_DM alone, so it borrows Omega_m's, as the course
-# and P3 do: ISS-130, Cosmo-DarkMatter-Sigma)
-NUMBERS = [
-    ("Omega_Lambda (dark energy)", 7 / 11, 0.6847, 0.0073, "CosmologicalConstant.lean: Omega_Lambda_USF = 7/11"),
-    ("Omega_DM (dark matter)", 3 / 11, 0.2645, 0.0073, "CosmologicalConstant.lean: Omega_DM_USF = 3/11"),
-    ("Omega_b (baryons)", 1 / 22, 0.0493, 0.0006, "CosmologicalConstant.lean: Omega_b_USF = 1/22"),
-]
+# the programme's numbers against observation: TTLib's third-party data (TTLib/Observations/Cosmology.lean, where
+# the observations are defined once and the verdicts proved; published as TTLib/data/observations.json, ISS-141)
+_OBS = __import__("json").loads((U / "TTLib" / "data" / "observations.json").read_text(encoding="utf-8"))
+_BY_ID = {o["id"]: o for o in _OBS["observations"]}
+NUMBERS = [(p["text"], p["predicted"], _BY_ID[p["observation"]]["value"], _BY_ID[p["observation"]]["sigma"],
+            f"{p['source']} ({_BY_ID[p['observation']]['dataset']})")
+           for p in _OBS["predictions"] if p["source"] == "P21"]
 
 # the programme's predictions that an experiment could break, with the latest data checked
 # (15 Oct 2026); a null result never confirms, it only fails to refute
