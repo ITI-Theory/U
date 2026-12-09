@@ -8108,6 +8108,11 @@ and their verdicts change: that is the witness.
       Dist/PAPERS.yaml has them, in P4 (table, text, data table, references), P5's references, P1 (two places),
       the bibliography's johnson2026c and the philosophy book's row. Left: co-identification's second sense (P5's
       Bridge 3), the author's word.
+      DECIDED (9 Dec 01:00, the author, in chat): A, one word one sense. Co-identification is the method (his use, H-AL
+      checked: "my paper on the methodology itself", 27 Nov); between two people the word is ATTUNEMENT (his: "attunement
+      and kinesthetic resonance"); co-identification for two people came in through the drafting. P3's subtitle in
+      Dist/PAPERS.yaml and its mirrors becomes the source's ("A Method for Structural Import Across Scientific Domains",
+      "A Formal Model of Therapeutic Attunement" goes); P5's Bridge 3 and P3's line 673 say attunement. In this release.
 - [ ] (28 Nov, found by the Lean model, TTheory/P6.lean: P6.direction refuted) The book's figures draw the C-PTSD
       asymmetry in opposite directions. The text (soma-field-book 710): "fear activates shame more strongly than shame
       activates fear"; by A.2 (ė = We + θ) entry W[i][j] is how strongly j drives i. "The Modification" (796) raises
