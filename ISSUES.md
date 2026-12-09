@@ -12003,7 +12003,11 @@ The author's UAT of the generators (the cell, the cosmic web, the neurons, the d
 - [ ] THE BODY'S INTERIORS, real (BodyParts3D, CC BY, a finer cut than the app's 99% reduction): inside the heart (the
       chambers, the valves' cords), the aortic arch, the real ventricles; and the bloodstream's 3D lining (11 Oct:
       "oval things in the walls, mesh curtains, hair").
-- [ ] OPEN (the author): a figure for scale (a crew member, as the film's) or the ship alone?
+- [x] OPEN (the author): a figure for scale (a crew member, as the film's) or the ship alone?
+      DECIDED (9 Dec 01:37, the author, in chat): A, a crew member beside the ship, small, on by default, off in
+      SETTINGS.
+- [ ] THE FIGURE FOR SCALE: a crew member beside the ship in the generators' worlds (the page and the cockpit), on by
+      default, a SETTINGS switch; check:ship's case.
 
 ## ISS-160: The USM's architecture as a model: the places of each floor typed, the app an interpreter of it — OPEN
 
