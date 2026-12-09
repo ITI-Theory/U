@@ -4,8 +4,8 @@ document: P20
 title: "The Universal Somatic Field: Green's Functions as Scale-Invariant Oscillators across the Twenty-One Levels of the Universal Catalogue"
 source:
   file: paper/soma/universal-somatic-field/universal-somatic-field.md
-  commit: 8743f5e
-  sha256: adf53da2c60e074be5ba2bee2a3b44e45b2f65ad7b5b5dbd7dbf84d110db8827
+  commit: 919f907e
+  sha256: dbb378e799ef130f4a64f66d1d6671195262c28853c85cddad813b59c8802c26
 lean: []
 microtheories: {}
 claims:
@@ -60,20 +60,19 @@ claims:
     check: [{template: sum, args: [4, 7, 11]}]
     disposition: none
   - id: U5
-    quote: Twenty Scale Levels
-    lines: [2, 191, 196, 205, 592]
+    quote: Twenty-One Levels of the Universal Catalogue
+    lines: [2, 68, 144, 204, 206, 541]
     kind: internal-count
     finding: >-
-      the dial's own indices run 0 to 19 inclusive (19+1=20 levels), matching
-      the title's "Twenty Scale Levels", the "20-step scale hierarchy" and
-      "20 scales of physical reality"
+      the dial's indices run 0 to 20 inclusive (21 levels), matching the title's "Twenty-One Levels"; the
+      body's counts cite TTLib's (card_levels)
     verdict: consistent
     label: kernel-verified
     lean: null
-    check: [{template: sum, args: [19, 1, 20]}]
+    check: [{template: sum, args: [20, 1, 21]}]
     values:
-      - {quantity: USF-ScaleLevelCount, value: 20}
-    disposition: none
+      - {quantity: USF-ScaleLevelCount, value: 21}
+    disposition: fixed 9 Dec (ISS-139, 919f907e; it read Twenty Scale Levels, indices 0 to 19)
   - id: U6
     quote: '| Scale | Level | Substrate | Green''s function role |'
     lines: [195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205]
@@ -189,7 +188,7 @@ claims:
 #   when $J = 0$ is proved by `funext` and `simp`; it is true by definition
 #   of the update." (lines 492-494)
   - id: U12
-    quote: Twenty Scale Levels
+    quote: Twenty-One Levels of the Universal Catalogue
     lines: [2]
     kind: ledger
     finding: the document lists axioms but never mentions quant_exp_1 and greens_achieves_minimum_energy, axioms of modules it cites (make -C sherlock ledger)
@@ -199,14 +198,13 @@ claims:
     ledger: make -C sherlock ledger (bld/sherlock/ledger.md)
     disposition: open
   - id: U13
-    quote: 'Twenty Scale Levels'
+    quote: 'Twenty-One Levels of the Universal Catalogue'
     lines: [2]
     kind: cross-paper
     finding: >-
-      twenty scale levels (0-19), where the programme's Lean has ScaleLevel := Fin 21
-      (UniversalSomaticField.lean) and P11 has 21 (0-20)
-    verdict: contradicted
+      twenty-one levels (0-20), as the programme's Lean (TTLib's Level, Fin 21) and P11
+    verdict: confirmed
     label: kernel-verified
     lean: null
-    check: [{template: ne, args: [20, 21]}]
-    disposition: open
+    check: [{template: eq, args: [21, 21]}]
+    disposition: fixed 9 Dec (ISS-139, 919f907e; it read twenty scale levels, 0-19)

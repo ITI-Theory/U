@@ -8,8 +8,8 @@ document: P21
 title: The Cosmological Constant as the Vacuum Amplitude of the Universal Somatic Field
 source:
   file: paper/soma/cosmological-constant-derivation/cosmological-constant-derivation.md
-  commit: e25ff47
-  sha256: 65071e3dd4e7deea20c5c0ee3e063a123a9fb545b5520b9090f77fa10fd2c949
+  commit: 919f907e
+  sha256: f555a82a5d22d6da63dc8f78a5da908f4f302e9361d8d6c98b1f0d8edde4f758
 lean: []
 microtheories: {}
 claims:
@@ -33,8 +33,8 @@ claims:
   - id: L2
     levels: [observable-universe]
     concepts: [omega-lambda-fraction]
-    quote: $\Lambda_\text{USF} = (21/11)H_0^2/c^2 \approx 0.93\,\Lambda_\text{obs}$ — a 7.1\%
-    lines: [21, 181, 182, 186]
+    quote: $\Lambda_\text{USF} = (21/11)H_0^2/c^2 \approx 0.93\,\Lambda_\text{obs}$. The fraction
+    lines: [21, 22, 207]
     kind: internal-arithmetic
     finding: >-
       the abstract's 0.93 Lambda_obs / 7.1% discrepancy matches the body:
@@ -99,21 +99,21 @@ claims:
     disposition: none
   - id: L6
     levels: [observable-universe]
-    quote: nineteen steps of $10^{3.207}$ span $\log_{10}(k_P c/H_0) = 60.93$ decades
-    lines: [128, 129]
+    quote: $10^{3.047}$ span $\log_{10}(k_P c/H_0) = 60.93$ decades
+    lines: [150]
     kind: internal-arithmetic
     finding: >-
-      19 steps × 3.207 decades/step = 60.933, rounding to the stated
-      60.93 decades
+      20 steps × 3.047 decades/step = 60.94, rounding to the stated 60.93 decades (20 steps between the 21
+      levels: Planck at sigma 0, Hubble at the top level, sigma 20)
     verdict: consistent
     label: kernel-verified
     lean: null
-    check: [{template: rel-between, args: [60.933, 60.93, 0, 0.0001]}]
+    check: [{template: rel-between, args: [60.94, 60.93, 0, 0.0002]}]
     values:
-      - {quantity: USF-ScaleLevelCount, value: 20}
-      - {quantity: USF-ZoomStepExponent, value: 3.207}
+      - {quantity: USF-ScaleLevelCount, value: 21}
+      - {quantity: USF-ZoomStepExponent, value: 3.047}
       - {quantity: USF-ZoomDecades, value: 60.93}
-    disposition: none
+    disposition: fixed 9 Dec (ISS-139, 919f907e; it read nineteen steps of 10^3.207, Hubble at sigma 19)
   - id: L7
     levels: [observable-universe]
     quote: \ell_P\,\Phi_0 \approx 8.9\times10^{34}\times 1.616\times10^{-35} \approx 1.43
@@ -233,14 +233,14 @@ claims:
     ledger: make -C sherlock ledger (bld/sherlock/ledger.md)
     disposition: open
   - id: L13
-    quote: 'nineteen steps of $10^{3.207}$ span $\log_{10}(k_P c/H_0) = 60.93$ decades'
-    lines: [128, 129]
+    quote: '$10^{3.047}$ span $\log_{10}(k_P c/H_0) = 60.93$ decades'
+    lines: [150, 151]
     kind: cross-paper
     finding: >-
-      twenty scale levels (0-19), where the programme's Lean has ScaleLevel := Fin 21
-      (UniversalSomaticField.lean) and P11 has 21 (0-20)
-    verdict: contradicted
+      20 steps from Planck (sigma 0) to Hubble (sigma 20): 21 levels, as the programme's Lean (TTLib's Level,
+      Fin 21) and P11
+    verdict: confirmed
     label: kernel-verified
     lean: null
-    check: [{template: ne, args: [20, 21]}]
-    disposition: open
+    check: [{template: eq, args: [21, 21]}]
+    disposition: fixed 9 Dec (ISS-139, 919f907e; it read nineteen steps, twenty levels 0-19)

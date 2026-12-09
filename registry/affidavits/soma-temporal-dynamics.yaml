@@ -8,8 +8,8 @@ document: P10
 title: "Temporal Dynamics of the Universal Somatic Field: Retarded Propagators, Transition Rates, and the Memory of Feeling"
 source:
   file: paper/soma/soma-temporal-dynamics/soma-temporal-dynamics.md
-  commit: db050b07
-  sha256: c0f7b21d9e269b0b2563450787c3a55b51363bb72d5390022f401034392af6db
+  commit: 919f907e
+  sha256: afe89c312bd125b52ccbe22bd3c01e021a4c832ee6dca4c796488670d83b6cd3
 lean: []
 microtheories: {}
 symbols:
@@ -32,24 +32,20 @@ equations:
     note: k (1/m) times v_s (m/s) is 1/s, inverted is s, matching tau_m's stated unit
 claims:
   - id: T1
-    quote: '\mathrm{Scale}_{20}'
-    lines: [422, 429, 496, 514]
+    quote: '\sum_{\sigma : \mathrm{Level}}'
+    lines: [535]
     kind: internal-duplicate-mismatch
     finding: >-
-      the proposed USF type sums over $\sigma : \mathrm{Scale}_{20}$ (a 20-element
-      type, indices 0..19), but the same paragraph's own Zoom Operator row gives
-      $\sigma \in \{0,\ldots,20\}$ (21 values) and the cosmological-scale example
-      a few lines earlier explicitly uses $\sigma = 19$--$20$, an index outside
-      Scale_20's range, so the paper's two statements of the scale count disagree
-      by one (20 vs 21)
-    verdict: contradicted
+      the proposed USF type sums over the 21 levels (sigma 0 to 20, TTLib's Level), as the Zoom Operator row
+      and the cosmological example (sigma = 19--20) need
+    verdict: confirmed
     label: kernel-verified
     lean: null
-    check: [{template: diff, args: [21, 20, 1]}]
+    check: [{template: eq, args: [21, 21]}]
     values:
-      - {quantity: USF-ScaleLevelCount, value: 20}
       - {quantity: USF-ScaleLevelCount, value: 21}
-    disposition: open
+      - {quantity: USF-ScaleLevelCount, value: 21}
+    disposition: fixed 9 Dec (ISS-139, 919f907e; it summed over Scale_20, a 20-element type)
   - id: T2
     quote: these three objects provide a kinematic language
     lines: [522, 523, 524, 525, 526, 527, 528]
