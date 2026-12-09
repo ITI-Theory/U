@@ -10,7 +10,7 @@ the other working documents are listed in [docs/agent/README.md](README.md).
 
 The author's 27 decisions (9 Dec, in chat, one at a time) and the night list, worked in order from about 01:45 to
 04:xx, each item committed and recorded in its box in ISSUES.md. Gaps: all 0 but G2 (the 17 parked music threads).
-Open boxes, all issues: 316 → 279; 47 issues not closed (37 open or in progress).
+Open boxes, all issues: 316 → 277; 47 issues not closed.
 
 - **Done:** the citation check (Sherlock: every entry cited, 14 papers) and refcheck (every DOI its work, 557
   entries; P21's DESI table corrected to DR2: "in tension", for the author to read); the cheat sheets; P15's and
