@@ -8389,7 +8389,7 @@ and their verdicts change: that is the witness.
       mutually uncoupled (abstract, section 3, the trajectory); (3) the formal-status row says the homotopy
       axiom's hypotheses fail for W₈; (4) the docstring was fixed 28 Nov, the paper's seven directions are right.
       Model: P24.norm-w8-repaired, P24.relax-repaired.
-- [ ] (28 Nov, found by the Lean model, TTheory/P26.lean: refuted) Compose once, play live (P26), and the score
+- [x] (28 Nov, found by the Lean model, TTheory/P26.lean: refuted) Compose once, play live (P26), and the score
       file registry/scores/river-film.yaml it plays: (1) T1 "when fear exceeds 0.7 while awe rises": the file's
       largest fear is 0.70 (t = 0.5), and score.js's smoothstep stays between keyframes, so fear never exceeds
       0.7 and T1's condition never holds (the threshold fires only because it is scheduled at 0.52). (2) T2 "at
@@ -8404,6 +8404,13 @@ and their verdicts change: that is the witness.
       (T1: Safety ≤ 2 and Fear ≥ 7; T2: Language ≤ 1 and Pre-verbal ≥ 9), at the times where they hold (0.5 and 0.7,
       or columns added at 0.52 and 0.74); Lean checks each holds at its time. His attestation (18 Oct) stands: the
       score is his. In this release.
+      (9 Dec 04:0x, Copilot) DONE. P8 gains its COUPLINGS block (the six, printed beside the score);
+      sherlock/film_from_prose.py writes registry/scores/river-film.yaml and Movie.lean's keyframes, couplings and
+      threshold conditions from P8 (the 0 to 9 read as ninths; at 0.52 and 0.74 the tenth before held, so the field
+      tips there); film_yaml.py and ScoreChecks read `>=` and `<=`. MovieFacts `no_drift` (both copies agree with the
+      prose at every tenth; was `drift_pinned`) and `couplings_agree`; ScoreChecks `conditions_hold` (none fails; was
+      `conditions_hold_but_one`). Built: Movie, MovieFacts, ScoreChecks; the app's data regenerated; explorer-check 66
+      PASS.
 - [x] (28 Nov, found by the Lean model, TTheory/Books/Gateway.lean: the label check) The Gateway book's Evidence
       Ledger against the model (#labels): 15 of 20 labels agree, 3 understated, 1 unrecorded, 1 disagrees.
       (1) Disagrees: "FieldAxioms.lean functions as an axiom registry; results depending on it are
@@ -11669,7 +11676,7 @@ cosmic web, galaxy clusters, swarms, the universe as a class).
       the largest untouched branches ranked; the analysis report of the app and the basis of a site map whose
       coverage is a theorem.
 
-## ISS-156: The River Film as facts: the prose's statements in native Lean, typed and in symbols, checked — OPEN
+## ISS-156: The River Film as facts: the prose's statements in native Lean, typed and in symbols, checked — CLOSED
 
 The author, 3 Dec 05:1x: "can we look at the river film, and describe it alongside the text we have, in Lean, not
 necessarily as a DSL ... `Film myMovie` or `myMovie ∈ Film`, the old formal or type-theoretic style ... a human-readable
@@ -11685,7 +11692,7 @@ the uses, but I'd like to see it (esp. with my new Stream Deck 32s with the symb
       at 0.5; Language 1, Pre-verbal 9 at 0.7) and the opened mode rises (by the kernel); the facts match the typed
       layer (the kernel); Movie.lean (`theRiverFilm`) and the YAML (translated by sherlock/film_yaml.py) have the
       prose's title, length and threshold times (compiled).
-- [ ] DEV decision (the author): the copies have DRIFTED from the prose, the same way in both: eleven values from t = 0.7
+- [x] DEV decision (the author): the copies have DRIFTED from the prose, the same way in both: eleven values from t = 0.7
       on (the copies return more slowly: Safety at 0.8 is 2 where the prose says 4, Language at 0.9 is 6 where it says 7
       ...), pinned in `drift_pinned`. Prose right (fix the YAML and Movie.lean), or the copies (fix the table)? And the
       couplings: the prose gives none; Movie.lean has six, the YAML four (Movie.lean adds Safety and Fear holding each
@@ -11698,6 +11705,8 @@ the uses, but I'd like to see it (esp. with my new Stream Deck 32s with the symb
       DECIDED (9 Dec 01:12, the author, in chat): C, all six couplings written into P8's prose (fear → awe +0.4, awe →
       grief +0.3, language ⇄ pre-verbal −0.6 each way, safety ⇄ fear −0.5 each way: the see-saw the table already shows
       at t = 0 to 0.6, the polyvagal form), and the YAML and Movie.lean generated from P8. In this release.
+      (9 Dec 04:0x) Done: see ISS-130's River Film box (P8's couplings; the copies generated; `no_drift`,
+      `couplings_agree`, `conditions_hold`).
 - [x] The prose beside its facts (the author, 3 Dec: "can you open Neovim in USM with a left and right pane, with the
       text on the left, Lean on the right? or can you link them better already?"): `:UscSide` (apps/nvim/lua/usc/side.lua)
       opens the-tensor.md left and MovieFacts.lean right; the Lean's `-- source:` line names the prose, and 22
@@ -11724,6 +11733,8 @@ the uses, but I'd like to see it (esp. with my new Stream Deck 32s with the symb
       Stream Deck: the six symbols on the MFD's BUILD AND GIT page, typed as text (∊ is a, ⊑ part of, ≻ follows, ⏱ at,
       ⇝ opens, ⊨ realises), and PROSE & LEAN (:UscSide); keys.html shows the same page through the bridge. To use
       them on the decks: `python streamdeck/usc_vim_decks.py` in U.Dot, then import the profiles (double-click).
+
+**Closed 9 Dec 2026 (Copilot):** every box done: the River Film's prose in native Lean (MovieFacts), the side-by-side view, and the author's call (9 Dec: P8 is the score, all six couplings in its prose) carried out: the copies are generated from P8 and agree with it (`no_drift`, `couplings_agree`, ScoreChecks' `conditions_hold`).
 
 ## ISS-157: One way to move: pages as windows, a panel's four buttons, one LIFT, and the map held to Cyc — CLOSED
 

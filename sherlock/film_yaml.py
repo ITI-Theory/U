@@ -4,7 +4,7 @@
 against itself).
 
 A translator only: the numbers as they are, story-time and activations in hundredths (Nat), the modes in the file's
-order; a threshold's condition as clauses (`F > 0.7 AND A rising` → (F, gt, 70), (A, rising, 0)); whether the score
+order; a threshold's condition as clauses (`F > 0.7 AND A rising` → (F, gt, 70), (A, rising, 0); `>=`, `<=` → ge, le); whether the score
 is attested by the person whose emotions it is (ISS-115). Lean decides whether they agree.
 
     python sherlock/film_yaml.py      # registry/scores/river-film.yaml -> bld/film/RiverFilmYaml.lean, fis-2021 -> Fis2021Yaml, ...
@@ -26,10 +26,10 @@ def module(stem: str) -> str:
 def clauses(cond: str) -> str:
     out = []
     for part in re.split(r"\s+AND\s+", cond or ""):
-        m = re.match(r"\s*(\w+)\s*([<>])\s*([\d.]+)\s*$", part)
+        m = re.match(r"\s*(\w+)\s*([<>]=?)\s*([\d.]+)\s*$", part)
         r = re.match(r"\s*(\w+)\s+rising\s*$", part)
         if m:
-            out.append(f"({s(m[1])}, {s('gt' if m[2] == '>' else 'lt')}, {h(m[3])})")
+            out.append(f"({s(m[1])}, {s({'>': 'gt', '<': 'lt', '>=': 'ge', '<=': 'le'}[m[2]])}, {h(m[3])})")
         elif r:
             out.append(f"({s(r[1])}, \"rising\", 0)")
         elif part.strip():

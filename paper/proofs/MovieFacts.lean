@@ -93,6 +93,13 @@ def score : List (Thing × List Nat) := [
 /-- A mode's printed value at a tenth of story-time. -/
 def value (m : Thing) (tenth : Nat) : Nat := ((score.lookup m).getD []).getD tenth 0
 
+/-- The couplings, as printed (W*: the first mode drives the second), in hundredths. -/
+-- prose: "COUPLINGS: THE RIVER FILM"
+def couplings : List (Thing × Thing × Int) := [
+  (.Fear, .Awe, 40), (.Awe, .Grief, 30), (.Language, .Preverbal, -60), (.Preverbal, .Language, -60),
+  (.Safety, .Fear, -50), (.Fear, .Safety, -50)
+]
+
 /-! ## §2 Facts (optional notation) -/
 
 inductive Fact where
@@ -174,12 +181,15 @@ theorem facts_match_thresholds :
 /-- The modes in Movie.lean's order (MovieMode.dim) and the YAML's. -/
 def order : List Thing := [.Safety, .Fear, .Curiosity, .Awe, .Grief, .Language, .Preverbal]
 
-/-- Where a copy's keyframes differ from the printed table: (mode, tenth, the prose ×10, the copy), in hundredths. -/
+/-- A printed value (0 to 9, 9 full activation) in hundredths of 1: `v/9`, rounded. -/
+def ninths (v : Nat) : Nat := (v * 200 + 9) / 18
+
+/-- Where a copy's keyframes differ from the printed table: (mode, tenth, the prose /9, the copy), in hundredths. -/
 def driftOf (copy : List (Nat × List Nat)) : List (Thing × Nat × Nat × Nat) :=
   (List.range 11).flatMap fun k =>
     let row := ((copy.find? (·.1 == k * 10)).map (·.2)).getD []
     (order.zip (List.range 7)).filterMap fun (m, i) =>
-      let p := value m k * 10
+      let p := ninths (value m k)
       let c := row.getD i 0
       if p == c then none else some (m, k, p, c)
 
@@ -199,17 +209,24 @@ theorem yaml_title_thresholds :
     RiverFilmYaml.title == theFilm.title && RiverFilmYaml.minutes == theFilm.minutes &&
     RiverFilmYaml.thresholds.map (·.2) == thresholds.map (·.time) := by native_decide
 
-/-- The drift, pinned (3 Dec): Movie.lean and the YAML agree with each other and differ from the printed table in
-eleven places, all from t = 0.7 on (the second threshold and the Return): Safety at 0.7, 0.8, 0.9 (prose 2, 4, 7;
-copies 1, 2, 5), Grief at 0.7 (prose 4, copies 5), Language at 0.7, 0.8, 0.9 (prose 1, 3, 7; copies 0.5, 2, 6),
-Fear at 0.8 (2, 1), Curiosity at 0.8, 0.9 (4, 6; 3, 5), Pre-verbal at 0.9 (3, 2). The copies return more slowly than
-the prose. Which is right is the author's call (ISS-156); until then a change on either side breaks this. -/
-theorem drift_pinned : driftOf movieKeyframes = driftOf RiverFilmYaml.keyframes := by native_decide
+/-- The copies agree with the prose at every tenth. Until 9 Dec they had drifted in eleven places from t = 0.7 on
+(pinned as `drift_pinned`, 3 Dec), and read the table as tenths (0.9 for 9). The author, 9 Dec: P8 is the score; the
+copies are generated from it (sherlock/film_from_prose.py), its 0 to 9 read as ninths (9 is full activation). -/
+theorem no_drift : driftOf movieKeyframes = [] ∧ driftOf RiverFilmYaml.keyframes = [] := by native_decide
 
-#eval driftOf movieKeyframes
+/-- A weight in hundredths, signed. -/
+def centi (x : Float) : Int :=
+  if x < 0 then -(((-x) * 100).round.toUInt64.toNat : Int) else ((x * 100).round.toUInt64.toNat : Int)
 
-/-- The couplings: the prose gives none (only the scale κ_W); Movie.lean has six, the YAML four (Movie.lean adds
-Safety and Fear holding each other down). Pinned until the author says which. -/
-theorem couplings_pinned : theRiverFilm.coupling.size = 6 ∧ RiverFilmYaml.coupling.length = 4 := by native_decide
+/-- The YAML's names for the modes. -/
+def yamlId : Thing → String
+  | .Safety => "S" | .Fear => "F" | .Curiosity => "C" | .Awe => "A" | .Grief => "G" | .Language => "L"
+  | .Preverbal => "PV" | _ => ""
+
+/-- The couplings: the prose's six (written in on 9 Dec, the author's call: all six), and both copies have them, in
+the prose's order and weights. -/
+theorem couplings_agree :
+    RiverFilmYaml.coupling == couplings.map (fun (a, b, w) => (yamlId a, yamlId b, w)) &&
+    (theRiverFilm.coupling.toList.map (centi ·.weight)) == couplings.map (·.2.2) := by native_decide
 
 end RiverFilm

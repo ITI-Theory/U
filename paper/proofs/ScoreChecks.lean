@@ -48,6 +48,8 @@ def valueIn (s : Score) (row : List Nat) (m : String) : Option Nat := (s.modes.i
 def clauseHolds (s : Score) (t : Nat) : String × String × Nat → Bool
   | (m, "gt", x) => ((frameAt s t).bind (valueIn s · m)).any (· > x)
   | (m, "lt", x) => ((frameAt s t).bind (valueIn s · m)).any (· < x)
+  | (m, "ge", x) => ((frameAt s t).bind (valueIn s · m)).any (· ≥ x)
+  | (m, "le", x) => ((frameAt s t).bind (valueIn s · m)).any (· ≤ x)
   | (m, "rising", _) => match (frameAt s t).bind (valueIn s · m), (frameAfter s t).bind (valueIn s · m) with
     | some a, some b => b ≥ a
     | _, _ => false
@@ -68,15 +70,15 @@ def conditionsHold (s : Score) : Bool :=
 theorem keyframes_well_formed : scores.all keyframesWellFormed = true := by decide
 theorem phases_in_order : scores.all phasesInOrder = true := by decide
 theorem thresholds_at_phases : scores.all thresholdsAtPhases = true := by decide
-/-- The conditions that do not hold in their own score: one, pinned. The River Film's copies (this YAML and
-Movie.lean) state Threshold 1 as Fear above 0.70; the prose says at least 7 (MovieFacts, `threshold₁`), and the
-score's Fear at t = 0.5 is exactly 0.70: so the copies' strict `>` never holds at the keyframe. With the copies'
-drift, the author's call (ISS-156): the prose's "at least", or the copies'. Every other condition holds. -/
+/-- The conditions that do not hold in their own score. Until 9 Dec one did: the River Film's copies stated
+Threshold 1 as Fear above 0.70 where the prose says at least 7, and the strict `>` never held at the keyframe. The
+author (9 Dec): P8 is the score; the copies are now generated from it (sherlock/film_from_prose.py), with the prose's
+"at most" and "at least", and every condition holds at its time. -/
 def failing : List (String × String × (String × String × Nat)) :=
   scores.flatMap (fun s => s.thresholds.flatMap (fun (id, t) =>
     (((s.conditions.lookup id).getD []).filter (fun c => !clauseHolds s t c)).map (fun c => (s.title, id, c))))
 
-theorem conditions_hold_but_one : failing = [("The River Film", "T1", ("F", "gt", 70))] := by decide
+theorem conditions_hold : failing = [] := by decide
 
 /-- Whose the numbers are: the River Film's attested, the 2021 film's an estimate (pinned). -/
 theorem attestation_pinned : riverFilm.attested = true ∧ film2021.attested = false := by decide

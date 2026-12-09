@@ -166,29 +166,29 @@ structure ThresholdEvent where
   -- No 'deriving Repr': condition is a function type (Array Float → Bool)
 
 /-- Threshold 1 of The River Film: fear → awe (t ≈ 0.52).
-    Condition: Fear (dim 1) > 0.70 AND Awe (dim 3) rising. -/
+    Condition (P8): Safety ≤ 2, Fear ≥ 7 (of 9). -/
 def riverThreshold1 : ThresholdEvent := {
   storyTime      := 0.52
   fromBasin      := "descent / hypervigilance"
   toBasin        := "awe-onset"
   condition      := fun e =>
+    let safety := e.getD 0 0.0
     let fear := e.getD 1 0.0
-    let awe  := e.getD 3 0.0
-    fear > 0.70 && awe > 0.30
+    safety ≤ 0.22 && fear ≥ 0.78
   windowSize     := 0.04
   holdUntilReady := true
 }
 
 /-- Threshold 2 of The River Film: the encounter (t ≈ 0.74).
-    Condition: Language (dim 5) < 0.10 AND Pre-verbal (dim 6) > 0.85. -/
+    Condition (P8): Language ≤ 1, Preverbal ≥ 9 (of 9). -/
 def riverThreshold2 : ThresholdEvent := {
   storyTime      := 0.74
   fromBasin      := "awe-dominant / pre-verbal"
   toBasin        := "encounter / grief-open"
   condition      := fun e =>
-    let lang := e.getD 5 1.0
-    let pv   := e.getD 6 0.0
-    lang < 0.10 && pv > 0.85
+    let language := e.getD 5 0.0
+    let preverbal := e.getD 6 0.0
+    language ≤ 0.11 && preverbal ≥ 1.00
   windowSize     := 0.04
   holdUntilReady := true
 }
@@ -306,19 +306,20 @@ def theRiverFilm : EmotionScore := {
   version  := "0.1"
   coupling := riverCoupling
   keyframes := #[
-    { t := 0.00, e := #[0.90, 0.10, 0.30, 0.10, 0.10, 0.90, 0.10, 0.00] },  -- Departure
-    { t := 0.10, e := #[0.80, 0.10, 0.50, 0.10, 0.10, 0.90, 0.10, 0.00] },
-    { t := 0.20, e := #[0.70, 0.20, 0.70, 0.10, 0.10, 0.80, 0.10, 0.00] },
-    { t := 0.30, e := #[0.50, 0.30, 0.80, 0.20, 0.10, 0.70, 0.20, 0.00] },  -- Descent begins
-    { t := 0.40, e := #[0.30, 0.50, 0.70, 0.30, 0.20, 0.50, 0.30, 0.00] },
-    { t := 0.50, e := #[0.20, 0.70, 0.50, 0.40, 0.30, 0.30, 0.50, 0.00] },  -- Threshold approach
-    -- THRESHOLD 1 at t=0.52: Fear>0.7, Awe rising → AWE onset
-    { t := 0.60, e := #[0.10, 0.40, 0.30, 0.60, 0.40, 0.10, 0.70, 0.00] },  -- Deep River
-    { t := 0.70, e := #[0.10, 0.20, 0.20, 0.90, 0.50, 0.05, 0.90, 0.00] },  -- Threshold approach
-    -- THRESHOLD 2 at t=0.74: Language<0.1, Preverbal>0.85 → ENCOUNTER
-    { t := 0.80, e := #[0.20, 0.10, 0.30, 0.70, 0.60, 0.20, 0.60, 0.00] },  -- Return begins
-    { t := 0.90, e := #[0.50, 0.10, 0.50, 0.40, 0.40, 0.60, 0.20, 0.00] },  -- Return
-    { t := 1.00, e := #[0.90, 0.10, 0.50, 0.20, 0.20, 0.90, 0.10, 0.00] }   -- Home (different basin)
+    -- generated from P8's printed score / 9 by sherlock/film_from_prose.py; 0.52 and 0.74 hold the tenth before
+    { t := 0.00, e := #[1.00, 0.11, 0.33, 0.11, 0.11, 1.00, 0.11, 0.00] },
+    { t := 0.10, e := #[0.89, 0.11, 0.56, 0.11, 0.11, 1.00, 0.11, 0.00] },
+    { t := 0.20, e := #[0.78, 0.22, 0.78, 0.11, 0.11, 0.89, 0.11, 0.00] },
+    { t := 0.30, e := #[0.56, 0.33, 0.89, 0.22, 0.11, 0.78, 0.22, 0.00] },
+    { t := 0.40, e := #[0.33, 0.56, 0.78, 0.33, 0.22, 0.56, 0.33, 0.00] },
+    { t := 0.50, e := #[0.22, 0.78, 0.56, 0.44, 0.33, 0.33, 0.56, 0.00] },
+    { t := 0.52, e := #[0.22, 0.78, 0.56, 0.44, 0.33, 0.33, 0.56, 0.00] },
+    { t := 0.60, e := #[0.11, 0.44, 0.33, 0.67, 0.44, 0.11, 0.78, 0.00] },
+    { t := 0.70, e := #[0.22, 0.22, 0.22, 1.00, 0.44, 0.11, 1.00, 0.00] },
+    { t := 0.74, e := #[0.22, 0.22, 0.22, 1.00, 0.44, 0.11, 1.00, 0.00] },
+    { t := 0.80, e := #[0.44, 0.22, 0.44, 0.78, 0.67, 0.33, 0.67, 0.00] },
+    { t := 0.90, e := #[0.78, 0.11, 0.67, 0.44, 0.44, 0.78, 0.33, 0.00] },
+    { t := 1.00, e := #[1.00, 0.11, 0.56, 0.22, 0.22, 1.00, 0.11, 0.00] }
   ]
   thresholds := #[riverThreshold1, riverThreshold2]
   defaults   := ControlKnobs.riverDefault
