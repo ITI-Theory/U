@@ -4316,6 +4316,13 @@ other work.
       author's notebook is full (50 of 50): the index replaces or joins one source there, the author's call.)
       (30 Nov 20:3x: `notebooklm login` renewed (default profile). The old notebook's 45 sources are all ready,
       chats-vol01..07 among them: accepted there, so the question is whether it reads past 500,000 words in them.)
+- [ ] desk: (9 Dec 03:1x, Copilot, from ISS-130's dial decision) THE LEAN DIAL ON THE UNIVERSAL MODEL needs one call:
+      the universal catalogue is not ordered by length (registry/levels: 14 compact objects 10^3 to 10^10 m, below 13
+      stellar's 10^11; 20 the cosmic web 10^26 m, equal to 19 the observable universe), so the registry's lengths in the
+      Lean would refute TTheory/Core's `StrictMono characteristicLength` and move the fishing pins (Fishing.Scales,
+      Graviton's `dial_needs_18`). Options: (a) the Lean dial follows universal-20-branch (P11's own repair: compact
+      objects a branch, 13b), lengths strictly rising; (b) universal-21 as it is, StrictMono refuted and said; (c) the
+      lengths stay the uniform 10^{3n-35} and only the names change. Copilot's view: (a). Then ISS-130's dial box.
 
 ## ISS-082: The voices: the author's own, and a licence-clean public one — PARKED
 {{Tags area.app, area.instrument}}
@@ -8352,7 +8359,8 @@ and their verdicts change: that is the witness.
       `FieldEquation.G_ne_zero` (never the zero function); TTheory/P20's `P20.field-everywhere` is now a Witness, not a
       Refutation; Books.lean's example moved to what is still refuted (the 3D G as an oscillator; the 1D proved); P20's
       verification list says so. Built one at a time: UniversalSomaticField, TTheory.P20, EffectSpec,
-      CosmologicalConstant, TTheory.P23, TTheory.Books.Common. Left: (2), the lengths and names on the universal model.
+      CosmologicalConstant, TTheory.P23, TTheory.Books.Common. Left: (2), the lengths and names on the universal model (the desk, ISS-081:
+      the catalogue is not ordered by length, a call for the author).
 - [x] (28 Nov, found by the Lean model, TTheory/P21.lean: refuted) The cosmological constant (P21): (1) "The 7.1%
       agreement between 7/11 and the current Omega_Lambda = 0.6847 is an empirical consistency check": against
       Planck's 0.6847 +- 0.0073 it is more than 6.5 sigma low (Fishing.Cosmology.published_misses), so it is a
