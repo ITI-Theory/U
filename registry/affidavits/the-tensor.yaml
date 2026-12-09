@@ -4,8 +4,8 @@ document: P8
 title: The Tensor
 source:
   file: paper/soma/the-tensor/the-tensor.md
-  commit: 87a7a77f
-  sha256: 8d25c4067ca02d1d46b7f0f873f164831beb57122a81f030f2e879b171fc0d68
+  commit: 8c042e1d
+  sha256: d2ff966a654041cd57803b740c679fda143c17b0143ea24de20d9541e5e0ff99
 exhibits: {A: SH1, B: SH1}
 microtheories:
   TheTensorMt: the paper's typing of its seven modes
@@ -39,14 +39,14 @@ claims:
     lean: Affidavit.TheTensor.Score.projection_screen_drops_out
     disposition: open
   - id: A3
-    quote: 'condition: "F > 0.7 AND A rising"'
-    lines: [566]
+    quote: 'condition: "F >= 0.7 AND A rising"'
+    lines: [648]
     kind: internal-arithmetic
-    finding: fear peaks at exactly 0.70 and is at most 0.70 at every rational story-time; Threshold 1 never fires
-    verdict: contradicted
+    finding: fear reaches 0.70 at the keyframe t = 0.5 (and never exceeds it); threshold 1 fires there
+    verdict: confirmed
     label: kernel-verified
-    lean: Affidavit.TheTensor.Score.threshold1_unreached
-    disposition: open
+    lean: Affidavit.TheTensor.Score.threshold1_reached
+    disposition: fixed 9 Dec (ISS-139, 8c042e1d; it read F > 0.7, which never fires)
   - id: A4
     quote: 'THRESHOLD EVENTS: 2  (at t = 0.52 and t = 0.71)'
     lines: [197, 222, 653]

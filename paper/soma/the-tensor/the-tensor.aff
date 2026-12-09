@@ -3,7 +3,7 @@
 uses Affidavits.TheTensor.Score Affidavits.TheTensor.Language Affidavits.TheTensor.Containers
 
 affidavit P8 "The Tensor"
-  source "paper/soma/the-tensor/the-tensor.md" frozen "87a7a77f" blob "7dced6c859353600a4b4649d3b15220da1615ac6"
+  source "paper/soma/the-tensor/the-tensor.md" frozen "8c042e1d" blob "455583044b0b766b2903e552b7d5b3725452b4c8"
 
   claim A1
     quote "Two operating modes:" lines [144, 150] kind internalCount
@@ -18,9 +18,10 @@ affidavit P8 "The Tensor"
     contradicted by Affidavit.TheTensor.Score.projection_screen_drops_out label kernelVerified
 
   claim A3
-    quote "condition: \"F > 0.7 AND A rising\"" lines [566] kind internalArithmetic
-    finding "fear peaks at exactly 0.70 and is at most 0.70 at every rational story-time; Threshold 1 never fires"
-    contradicted by Affidavit.TheTensor.Score.threshold1_unreached label kernelVerified
+    quote "condition: \"F >= 0.7 AND A rising\"" lines [648] kind internalArithmetic
+    finding "fear reaches 0.70 at the keyframe t = 0.5 (and never exceeds it); threshold 1 fires there"
+    confirmed by Affidavit.TheTensor.Score.threshold1_reached label kernelVerified
+    fixed "9 Dec (ISS-139, 8c042e1d; it read F > 0.7, which never fires)"
 
   claim A4
     quote "THRESHOLD EVENTS: 2  (at t = 0.52 and t = 0.71)" lines [197, 222, 653] kind internalArithmetic
