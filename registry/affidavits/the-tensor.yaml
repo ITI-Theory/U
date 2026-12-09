@@ -4,8 +4,8 @@ document: P8
 title: The Tensor
 source:
   file: paper/soma/the-tensor/the-tensor.md
-  commit: 2d36eaf
-  sha256: 0ec7a4dfe0d36413ea2e1e597fed624cebc5a26e98138a0d3fe7a46aada1e012
+  commit: 87a7a77f
+  sha256: 8d25c4067ca02d1d46b7f0f873f164831beb57122a81f030f2e879b171fc0d68
 exhibits: {A: SH1, B: SH1}
 microtheories:
   TheTensorMt: the paper's typing of its seven modes
@@ -48,17 +48,17 @@ claims:
     lean: Affidavit.TheTensor.Score.threshold1_unreached
     disposition: open
   - id: A4
-    quote: 'THRESHOLD EVENTS: 2  (at t = 0.52 and t = 0.74)'
-    lines: [179, 204, 574]
+    quote: 'THRESHOLD EVENTS: 2  (at t = 0.52 and t = 0.71)'
+    lines: [197, 222, 653]
     kind: internal-arithmetic
-    finding: the condition holds at 0.70 and fails at 0.74 and on all of [0.72, 0.8]; the chart's t ≈ 0.71 is right
-    verdict: contradicted
+    finding: the condition holds at 0.70 and at 0.71 (L = 0.065, PV = 0.87) and fails on all of [0.72, 0.8]; the parameters, the chart's note and the YAML now agree on 0.71
+    verdict: confirmed
     label: kernel-verified
-    lean: Affidavit.TheTensor.Score.threshold2_fails_at_074
+    lean: Affidavit.TheTensor.Score.threshold2_holds_at_071
     values:
-      - {quantity: TheTensor-Threshold2Time, value: 0.74}
       - {quantity: TheTensor-Threshold2Time, value: 0.71}
-    disposition: open
+      - {quantity: TheTensor-Threshold2Time, value: 0.71}
+    disposition: fixed 9 Dec (ISS-139, 87a7a77f; it read 0.74, outside the condition's window)
   - id: A5
     quote: 'EMOTIONAL SCORE: THE RIVER FILM'
     lines: [189, 545]
@@ -84,8 +84,8 @@ claims:
     lean: Affidavit.TheTensor.language_mode_contradiction
     disposition: open
   - id: B1
-    quote: All three are the same film.
-    lines: [426]
+    quote: 'All three are the same score: the same film in the score''s sense'
+    lines: [506]
     kind: opencyc-typing
     reading: TheTensorSameFilmReadingMt
     mapping: {same film: genlWorks both ways}
@@ -94,10 +94,10 @@ claims:
     verdict: contradicted
     label: derived-under-assumptions
     lean: Affidavit.TheTensor.Containers.same_film_contradiction
-    disposition: open
+    disposition: "fixed 12 Oct (4c659220; it read 'All three are the same film.'): the same score, as B2 reads it"
   - id: B2
-    quote: All three are the same film.
-    lines: [426]
+    quote: 'All three are the same score: the same film in the score''s sense'
+    lines: [506]
     kind: opencyc-typing
     reading: TheTensorScoreReadingMt
     formal: (genlWorks TheRiverFilm-River TheRiverFilm-Score)
@@ -118,8 +118,8 @@ claims:
     lean: null
     disposition: open
   - id: B4
-    quote: All three are the same film.
-    lines: [426]
+    quote: 'All three are the same score: the same film in the score''s sense'
+    lines: [506]
     kind: opencyc-slip
     reading: TheTensorScoreReadingMt
     formal: (parts TheRiverFilm-Score TheRiverFilm-River)

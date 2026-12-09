@@ -13,34 +13,30 @@ document: P7
 title: "Field Notes from the Inside: A Patient-Constructed Model of Emotional Dynamics"
 source:
   file: paper/soma/soma-field-patient-pov/soma-field-patient-pov.md
-  commit: 299724e
-  sha256: 0962567b4cc7587afaf50c07c03eb59316bb35b1f021e73cb4f7daaef3ee6538
+  commit: 3644f267
+  sha256: a7bd43617521b8907c103b9bab2b16de503a17fa1b5a8ce63389a0e3bee5b5ec
 lean: []
 microtheories: {}
 claims:
   - id: V1
-    quote: 'The instrument designed in Section 6'
-    lines: [60, 164, 405, 518, 587]
+    quote: 'The instrument designed in Section 8'
+    lines: [171, 540, 609]
     kind: internal-duplicate-mismatch
     finding: >-
-      both "the instrument designed in Section 6" (Background) and "the most
-      important clinical implication suggested by Section 6" (Clinical
-      Implications) refer to "The Soma-Field Instrument", but counting this
-      paper's own top-level headings in order (A Note on Method = 1 through
-      References = 12) that section is the 8th, not the 6th — the companion
-      technical paper's correct "Section 6" citation for the same instrument
-      (where it genuinely is the 6th section) was carried over unchanged even
-      though this paper inserts two extra top-level sections ahead of it (A
-      Note on Method; The Neurodivergent Field), shifting the instrument two
-      sections later
-    verdict: contradicted
+      both "the instrument designed in Section 8" (Background) and "the most
+      important clinical implication suggested by Section 8" (Clinical
+      Implications) refer to "The Soma-Field Instrument", the 8th of this
+      paper's own top-level headings (A Note on Method = 1 through
+      References = 12); the companion technical paper's "Section 6" is its own
+      numbering, where the instrument is the 6th
+    verdict: confirmed
     label: kernel-verified
     lean: null
-    check: [{template: diff, args: [8, 6, 2]}]
+    check: [{template: eq, args: [8, 8]}]
     values:
-      - {quantity: SomaField-InstrumentSectionStated, value: 6}
-      - {quantity: SomaField-InstrumentSectionActual, value: 8}
-    disposition: open
+      - {quantity: POV-InstrumentSectionStated, value: 8}
+      - {quantity: POV-InstrumentSectionActual, value: 8}
+    disposition: fixed 9 Dec (ISS-139, 3644f267; it read Section 6, carried over from P2)
   - id: V2
     quote: 'all three appendices from the companion paper'
     lines: [692, 693, 694, 695, 696]

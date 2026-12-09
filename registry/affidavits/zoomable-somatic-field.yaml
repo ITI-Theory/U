@@ -4,8 +4,8 @@ document: P11
 title: The Zoomable Universal Somatic Field
 source:
   file: paper/soma/zoomable-somatic-field/zoomable-somatic-field.md
-  commit: 3c97a44
-  sha256: 79536841bf2e51c9f9eb849bea362de6fb8ec7ff57c0b289ed3eb24d17de0022
+  commit: 3644f267
+  sha256: 0fc6b7756f20f79cb0b9014aa7e2978253d10d5d05713afb1b5dde6cf1d0a902
 microtheories:
   ZoomableSomaticFieldMt: the paper's claims about consciousness, typed
 lean:
@@ -26,7 +26,7 @@ symbols:
   dxdt: '1'
 equations:
   - id: Q1
-    quote: $(\nabla^2 + k^2)G(x,x') = \delta(x-x')$
+    quote: $(\nabla^2 + k^2)G(x,x') = -\delta(x-x')$
     lines: [11]
     twin: k**2*G = delta3
     note: the Helmholtz equation term by term (the Laplacian has the units of k squared); G is 1/m in three dimensions
@@ -110,18 +110,18 @@ claims:
     disposition: open
   - id: D5
     levels: [stellar]
-    quote: $N \approx 10^6$ oscillation modes
-    lines: [683, 689]
+    quote: $N \approx 10^7$ oscillation modes
+    lines: [718, 724]
     kind: internal-duplicate-mismatch
-    finding: Scale 13 gives 10^6 modes and, six lines later, about 10^7
-    verdict: contradicted
+    finding: Scale 13 gives 10^7 modes and, six lines later, about 10^7 acoustic modes (the Sun's helioseismic count)
+    verdict: confirmed
     label: kernel-verified
-    lean: Affidavit.ZSF.Numbers.stellar_modes_differ
-    check: [{template: ne, args: [1e6, 1e7]}]
+    lean: null
+    check: [{template: eq, args: [1e7, 1e7]}]
     values:
-      - {quantity: USF-StellarModeCount, value: 1e6}
       - {quantity: USF-StellarModeCount, value: 1e7}
-    disposition: open
+      - {quantity: USF-StellarModeCount, value: 1e7}
+    disposition: fixed 9 Dec (ISS-139, 3644f267; it read 10^6)
   - id: D6
     quote: The five axioms in §10 represent the genuine frontier of the formalisation.
     lines: [774, 1032, 1110]
