@@ -6,6 +6,7 @@ length_scale: 10^5 m
 response_time: 10^13 s
 response_time_basis: tectonic deformation (around a million years)
 substrate: tectonic plates and fault systems
+medium: solid  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: elastic and seismic Green function
 equation: \rho\,\partial_{tt}u_i=C_{ijkl}\partial_j\partial_k u_l
 explain:

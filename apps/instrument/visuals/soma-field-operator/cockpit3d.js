@@ -17,8 +17,9 @@
 // Abstract by rule: made-up worlds, a made-up ship; the levels and eras are the model's.
 import * as THREE from 'three';
 import { position, outline } from './orbits.js';
-import { worlds } from './generated/app-data.js';
-import { formLines, formFor } from './vessel-forms.js';
+import { worlds, strata } from './generated/app-data.js';
+import { formLines, formFor, FORMS } from './vessel-forms.js';
+import { CRAFTS, craftFor, hullScale, lengthExp } from './crafts.js';
 import { DEFAULT_ROUTE, OLD_DEFAULTS, ROUTES } from './route-default.js';
 import { WORLDS, createWorld, worldForLevel, worldsForLevel } from './worlds.js';
 import { stereoMode, setStereoMode, renderStereo, STEREO_VIEW_MODES, cappedRatio, adaptiveQuality } from './stereo-depth.js';
@@ -564,7 +565,9 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
       return;
     }
     if (tour.phase === 'cruise') {
-      travel.addScaledVector(heading, -tour.speed * ds);
+      const md = mediumOf(getLevel());
+      travel.addScaledVector(heading, -tour.speed * MEDIA[md].speed * ds);
+      travel.y = md === 'liquid' ? Math.sin(now / 1400) * 0.5 : md === 'vacuum' ? Math.sin(now / 5000) * 0.2 : 0;   // the sub rides the current
       if (tour.t >= tour.dur) startApproach();
     } else if (tour.phase === 'approach') {
       const p = Math.min(1, tour.t / tour.dur), dist = 3 + (tour.d0 - 3) * (1 - p) ** 1.15;
@@ -1042,12 +1045,50 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     vessel.visible = false;
     scene.add(vessel);
   }
+  // THE OUTSIDE HULL (ISS-158): seen from FOLLOW, the vessel is the level's own body (DEFAULT) or its medium's craft
+  // (SCI-FI), and THE SCALE RULE holds: the canopy (the cockpit) stays the pilot's size, the hull shrinks to a bubble
+  // round it below human scale and grows round it above (crafts.js hullScale). Where the level has no body of its own,
+  // the ship itself (ship.js's, cloned above).
+  const hullMat = new THREE.LineBasicMaterial({ color: '#ffb347', transparent: true, opacity: 0.85 });
+  const outsideHull = new THREE.Group(); outsideHull.visible = false; scene.add(outsideHull);
+  const canopyBubble = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.SphereGeometry(0.8, 16, 10)),
+    new THREE.LineBasicMaterial({ color: '#5ee7ff', transparent: true, opacity: 0.55 }));
+  canopyBubble.position.copy(VESSEL.canopy); canopyBubble.visible = false; scene.add(canopyBubble);
+  let outsideHullId = null, outsideKey = '';
+  function linesGeometry(lines) {
+    const pos = [];
+    for (const l of lines) for (let i = 1; i < l.length; i++) pos.push(...l[i - 1], ...l[i]);
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); return g;
+  }
+  function applyOutsideVisibility() {
+    const follow = view === 'follow', own = outsideHull.children.length > 0;
+    outsideHull.visible = follow && own; canopyBubble.visible = follow && own;
+    if (vessel) vessel.visible = follow && !own;
+  }
+  function updateOutsideHull() {
+    const L = levels[getLevel()], c = craftNow(), key = `${theme}|${L?.id}`;
+    if (key === outsideKey) return;
+    outsideKey = key;
+    for (const o of [...outsideHull.children]) { o.geometry?.dispose(); outsideHull.remove(o); }
+    const lines = theme === 'scifi' ? CRAFTS[c.id].lines() : (c.id === 'ship' ? null : formLines(c.id));
+    outsideHullId = lines ? c.id : 'ship';
+    if (lines) outsideHull.add(new THREE.LineSegments(linesGeometry(lines), hullMat));
+    const s = c.scale;
+    outsideHull.rotation.set(0, Math.PI, 0); outsideHull.scale.setScalar(s);
+    outsideHull.position.set(VESSEL.canopy.x, VESSEL.canopy.y - 0.3 * s, VESSEL.canopy.z - 0.6 + 2 * s);   // the nose just ahead of the canopy
+    applyOutsideVisibility();
+  }
+  function setTheme(th) {
+    theme = th === 'scifi' ? 'scifi' : 'default';
+    try { localStorage.setItem(THEME_KEY, theme); } catch { /* private mode */ }
+    outsideKey = ''; updateOutsideHull(); refresh();
+  }
   function setView(v, keep = true) {
     if (!VIEWS.includes(v)) return;
     view = v;
     const inside = v === 'cockpit';
     cage.visible = holos.visible = tablet.visible = v !== 'front';
-    if (vessel) vessel.visible = v === 'follow';
+    applyOutsideVisibility();
     for (const b of bar.querySelectorAll('[data-view]')) b.classList.toggle('is-on', b.dataset.view === v);
     container.classList.toggle('cp3-outside', !inside);
     if (keep) try { localStorage.setItem(VIEW_KEY, v); } catch { /* private */ }
@@ -1241,6 +1282,66 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
   };
   const curve = side => Array.from({ length: 33 }, (_, k) => gaugePoint(side, k / 32).map(v => v.toFixed(1)).join(' ')).join(',');
   const short = i => levels[i].label.toUpperCase().replace(/\s*\/\s*/g, '/');
+  // THE VESSEL BY ITS MEDIUM (ISS-158; the author, 9 Dec: "a sub in a coral reef ... the same machine ... different
+  // displays"; then "from gas->liquid->solid ... plane->car->sub->mole->microscope ... SUN? plasma"): each level's medium
+  // is the state of matter its vessel moves through (registry/levels `medium:`); it sets how the machine moves and the
+  // display under the glass. Below the molecule no state of matter exists: the microscope looks, it does not travel.
+  const MEDIA = {
+    gas: { name: 'GAS', speed: 1, display: 'ATTITUDE' },
+    surface: { name: 'SURFACE', speed: 0.8, display: 'ROAD' },
+    liquid: { name: 'LIQUID', speed: 0.55, display: 'SONAR' },
+    solid: { name: 'SOLID', speed: 0.3, display: 'STRATA' },
+    plasma: { name: 'PLASMA', speed: 1.2, display: 'HEAT SHIELD' },
+    vacuum: { name: 'VACUUM', speed: 1.6, display: 'SCANNER' },
+    particle: { name: 'PARTICLES', speed: 0.25, display: 'RETICLE' },
+  };
+  const mediumOf = i => (MEDIA[levels[i]?.medium] ? levels[i].medium : 'gas');
+  // THE THEME (SETTINGS, the EFB's AIRCRAFT): DEFAULT, the vessel takes the level's own body (vessel-forms.js); SCI-FI,
+  // the craft for its medium (crafts.js). Either way the same soma field holding a shape.
+  const THEME_KEY = 'soma-vessel-theme';
+  let theme = (() => { try { return localStorage.getItem(THEME_KEY) === 'scifi' ? 'scifi' : 'default'; } catch { return 'default'; } })();
+  const craftNow = () => {
+    const L = levels[getLevel()], md = mediumOf(getLevel());
+    const id = theme === 'scifi' ? craftFor(md, lengthExp(L)) : formFor(L?.id);
+    return { id, name: theme === 'scifi' ? CRAFTS[id].name : (FORMS[id]?.name ?? 'THE SHIP'), scale: hullScale(lengthExp(L)) };
+  };
+  function mediumHud(cx) {
+    const m = mediumOf(getLevel()), M = MEDIA[m], y = H * 0.86, r = Math.min(W * 0.07, H * 0.09), L = levels[getLevel()];
+    let g = `<g class="cp3-medium" data-medium="${m}"><text class="cp3-small" x="${cx - r * 1.8}" y="${y + 4}" text-anchor="end">${M.name} · ${esc(craftNow().name)} · ${M.display}</text>`;
+    if (m === 'vacuum') {           // Elite's scanner: an ellipse, the worlds on stalks
+      g += `<ellipse class="cp3-seg" cx="${cx}" cy="${y}" rx="${r * 1.6}" ry="${r * 0.5}" fill="none" /><ellipse class="cp3-seg" cx="${cx}" cy="${y}" rx="${r * 0.8}" ry="${r * 0.25}" fill="none" />`;
+      bodies.slice(0, 8).forEach((b, k) => { const a = (k / 8) * Math.PI * 2 + 0.4, x = cx + Math.cos(a) * r * 1.3, yy = y + Math.sin(a) * r * 0.4, h = ((k * 37) % 11 - 5) * 2.4;
+        g += `<line class="cp3-seg" x1="${x}" y1="${yy}" x2="${x}" y2="${yy - h}" /><circle cx="${x}" cy="${yy - h}" r="${b.id === targetId ? 3.5 : 2.2}" fill="${b.id === targetId ? '#fff' : '#ffcf9a'}" />`; });
+    } else if (m === 'liquid') {    // the sub's sonar: rings and a sweep
+      g += [1, 0.66, 0.33].map(k => `<circle class="cp3-seg" cx="${cx}" cy="${y}" r="${r * k}" fill="none" />`).join('')
+        + `<line class="cp3-sweep" x1="${cx}" y1="${y}" x2="${cx}" y2="${y - r}" stroke="#5ee7ff"><animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${y}" to="360 ${cx} ${y}" dur="3s" repeatCount="indefinite" /></line>`;
+    } else if (m === 'surface') {   // the car's road: two edges to a vanishing point, the centre line running
+      g += `<line class="cp3-seg" x1="${cx - r * 1.8}" y1="${y + r * 0.6}" x2="${cx - 6}" y2="${y - r * 0.6}" /><line class="cp3-seg" x1="${cx + r * 1.8}" y1="${y + r * 0.6}" x2="${cx + 6}" y2="${y - r * 0.6}" />`
+        + `<line class="cp3-road" x1="${cx}" y1="${y + r * 0.6}" x2="${cx}" y2="${y - r * 0.6}" stroke="#ffd166" stroke-dasharray="8 8"><animate attributeName="stroke-dashoffset" from="0" to="-16" dur="0.6s" repeatCount="indefinite" /></line>`;
+    } else if (m === 'solid') {     // the Mole's strata: the column, deeper is older (or deeper in), the drill head going down
+      const col = strata?.[L?.id];
+      const layers = col?.layers ?? [];
+      const top = y - r * 0.9, hh = (r * 1.8) / Math.max(1, layers.length), x0 = cx - r * 0.25, w = r * 0.5;
+      g += `<text class="cp3-small" x="${cx + r * 0.4}" y="${top - 6}">${esc(col?.title ?? 'THE STRATA')}</text>`;
+      layers.forEach((ly, k) => {
+        const yy = top + k * hh;
+        if (ly.thrust) g += `<line class="cp3-thrust" x1="${x0 - 8}" y1="${yy + hh / 2}" x2="${x0 + w + 8}" y2="${yy + hh / 2}" stroke="#ff5a5a" stroke-dasharray="5 3" /><text class="cp3-small" x="${x0 + w + 12}" y="${yy + hh / 2 + 4}" fill="#ff8a8a">${esc(ly.name)}: ${esc(ly.what)}</text>`;
+        else g += `<rect class="cp3-seg" x="${x0}" y="${yy + 1}" width="${w}" height="${hh - 2}" fill="rgba(255,179,71,${0.08 + 0.05 * (k % 3)})" /><text class="cp3-small" x="${x0 + w + 12}" y="${yy + hh / 2 + 4}">${esc(ly.name)} · ${ly.age_ma ? `${ly.period}, ${ly.age_ma[0]}–${ly.age_ma[1]} Ma` : `${ly.depth_km[0]}–${ly.depth_km[1]} km`}</text>`;
+      });
+      g += `<path class="cp3-mole" d="M${x0 - 14} ${top} l8 -5 v10 z" fill="#ffd166"><animateTransform attributeName="transform" type="translate" from="0 0" to="0 ${r * 1.8}" dur="20s" repeatCount="indefinite" /></path>`;
+    } else if (m === 'plasma') {    // the probe's heat shield: the Sun's surface temperature (IAU 2015: 5772 K) on an arc
+      g += `<path class="cp3-seg" d="M${cx - r} ${y + r * 0.3} A ${r} ${r} 0 0 1 ${cx + r} ${y + r * 0.3}" fill="none" /><path d="M${cx - r} ${y + r * 0.3} A ${r} ${r} 0 0 1 ${cx + r * 0.6} ${y - r * 0.55}" fill="none" stroke="#ff7a3a" stroke-width="4" />`
+        + `<text class="cp3-small" x="${cx}" y="${y + r * 0.3}" text-anchor="middle">THE SURFACE 5,772 K</text>`;
+    } else if (m === 'particle') {  // the microscope's reticle: the field of view and its scale bar, the magnification
+      const ex = lengthExp(L);
+      g += `<circle class="cp3-seg" cx="${cx}" cy="${y}" r="${r}" fill="none" /><line class="cp3-seg" x1="${cx - r}" y1="${y}" x2="${cx + r}" y2="${y}" /><line class="cp3-seg" x1="${cx}" y1="${y - r}" x2="${cx}" y2="${y + r}" />`
+        + `<line x1="${cx + r * 0.2}" y1="${y + r * 0.7}" x2="${cx + r * 0.7}" y2="${y + r * 0.7}" stroke="#ffd166" stroke-width="3" /><text class="cp3-small" x="${cx + r * 0.45}" y="${y + r * 0.62}" text-anchor="middle">10^${ex} m · ×10^${-ex}</text>`;
+    } else {                        // the plane's attitude: the horizon and its pitch ladder
+      g += `<line class="cp3-seg" x1="${cx - r * 1.6}" y1="${y}" x2="${cx + r * 1.6}" y2="${y}" />`
+        + [-2, -1, 1, 2].map(k => `<line class="cp3-seg" x1="${cx - r * 0.4}" y1="${y + k * r * 0.25}" x2="${cx + r * 0.4}" y2="${y + k * r * 0.25}" />`).join('');
+    }
+    return g + '</g>';
+  }
   function drawHud() {
     const lv = getLevel(), n = levels.length, nx = nextWaypoint();
     let s = `<polyline class="cp3-gauge" points="${curve(-1)}" />`;
@@ -1327,6 +1428,7 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     }
     s += `<g class="cp3-cross"><line x1="${cx - 22}" y1="${H / 2}" x2="${cx - 8}" y2="${H / 2}" /><line x1="${cx + 8}" y1="${H / 2}" x2="${cx + 22}" y2="${H / 2}" /><line x1="${cx}" y1="${H / 2 - 22}" x2="${cx}" y2="${H / 2 - 8}" /><line x1="${cx}" y1="${H / 2 + 8}" x2="${cx}" y2="${H / 2 + 22}" /></g>`;
     if (tour) s += tourHud(cx, cy);
+    s += mediumHud(cx);
     s += '<g class="cp3-bracket"></g>';
     hud.innerHTML = s;
   }
@@ -1364,13 +1466,13 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
   const fmt = n => Number(n).toLocaleString('en-GB');
   const spaced = c => String(c).replace(/([a-z])([A-Z])/g, '$1 $2');
   function drawPanels() { buildJourney(); }
-  function refresh() { drawHud(); drawPanels(); publish(); }
+  function refresh() { updateOutsideHull(); drawHud(); drawPanels(); publish(); }
 
   // ---------------------------------------------------------------- the EFB's line to the cockpit (one channel, any window)
   const efbLine = 'BroadcastChannel' in globalThis ? new BroadcastChannel('soma-cockpit') : null;
   function publish() {
     efbLine?.postMessage({
-      type: 'state', floor: levels[getLevel()].id, world: targetId, phi, gauge, era: eras[getEra()]?.label ?? null,
+      type: 'state', floor: levels[getLevel()].id, world: targetId, phi, gauge, theme, medium: mediumOf(getLevel()), craft: craftNow().name, era: eras[getEra()]?.label ?? null,
       floors: levels.map(f => ({ id: f.id, label: f.label, scale: String(f.length_scale?.display ?? f.length_scale ?? '').replace('[object Object]', '') })),
       worlds: bodies.map(b => ({ id: b.id, name: b.name, kind: b.kind, cls: spaced(b.class), note: b.note })),
       flown: flown.map(l => ({ from: levels[l.from].id, to: levels[l.to].id, at: l.at })),
@@ -1383,6 +1485,7 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     else if (m.type === 'world') select(m.id);
     else if (m.type === 'next') nextLeg();
     else if (m.type === 'gauge') setGauge(m.gauge);
+    else if (m.type === 'theme') setTheme(m.theme);
     else if (m.type === 'goto') flyToWaypoint(m.k);
     else if (m.type === 'default') { run('stop'); loadDefault(ROUTES.find(r => r.key === m.key) ?? DEFAULT_ROUTE); }
     else if (m.type === 'act' && ['up', 'down', 'earlier', 'later', 'now', 'horn', 'leave', 'app'].includes(m.act)) { act(m.act); return; }
@@ -1569,7 +1672,7 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     get running() { return running; },
     get target() { return targetId; },
     get plan() { const n = nextWaypoint(); return { floors: planLevels().map(i => levels[i].id), flown: flown.map(l => [levels[l.from].id, levels[l.to].id]), next: n ? { floor: levels[n.floor]?.id ?? null, world: n.world, era: n.era >= 0 ? eras[n.era].id : null } : null }; },
-    get gauge() { return gauge; }, get phi() { return phi; }, get efbOpen() { return !efb.hidden; },
+    get gauge() { return gauge; }, get phi() { return phi; }, get medium() { return mediumOf(getLevel()); }, get craft() { const c = craftNow(); return { theme, id: c.id, name: c.name, scale: c.scale, hull: outsideHullId }; }, setTheme, get efbOpen() { return !efb.hidden; },
     openEfb,
     get outside() { return ownWorld ? ownWorld.preset : 'world'; },
     /** The level's worlds in turn: which, and the next now (for the checks). */

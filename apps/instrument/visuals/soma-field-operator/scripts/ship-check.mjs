@@ -162,6 +162,42 @@ await page.keyboard.press('n');
 await page.waitForFunction(to => window.ship.cockpit.level === to, wormTo, { timeout: 60000 }).catch(() => {});
 const wg = await page.evaluate(() => ({ level: window.ship.cockpit.level, glass: document.querySelector('.cp3-worm:not([hidden])')?.textContent ?? '' }));
 ok(wg.level === wormTo && wg.glass.includes('P11 l.387') && wg.glass.includes('worldsheet'), `+ WORM: N jumps to ${wg.level}, the claim on the glass (${wg.glass.slice(0, 48)}...)`);
+// THE VESSEL BY ITS MEDIUM (ISS-158): the level's state of matter sets the display under the glass; SCI-FI its craft,
+// and THE SCALE RULE the hull's size against the cockpit's
+{
+  const go = async lv => { await page.evaluate(f => new BroadcastChannel('soma-cockpit').postMessage({ type: 'go', floor: f }), lv);
+    await page.waitForFunction(f => window.ship.cockpit.level === f, lv, { timeout: 60000 }).catch(() => {}); await page.waitForTimeout(300); };
+  const seen = [];
+  for (const [lv, md, el] of [['cellular-synaptic', 'liquid', '.cp3-sweep'], ['society-city', 'surface', '.cp3-road'], ['animal-swarm', 'gas', 'line'],
+    ['geological', 'solid', '.cp3-thrust'], ['stellar', 'plasma', 'path'], ['atomic', 'particle', 'circle'], ['galaxy-cluster', 'vacuum', 'ellipse']]) {
+    await go(lv);
+    const r = await page.evaluate(sel => ({ md: window.ship.cockpit.cockpit3d.medium, hud: document.querySelector('.cp3-medium')?.dataset.medium,
+      has: Boolean(document.querySelector(`.cp3-medium ${sel}`)), label: document.querySelector('.cp3-medium text')?.textContent }), el);
+    seen.push(r.md === md && r.hud === md && r.has ? r.label : `WRONG at ${lv}: ${JSON.stringify(r)}`);
+  }
+  ok(seen.every(s => !s.startsWith('WRONG')), `the media: ${seen.join(' / ')}`);
+  await go('geological');
+  const col = await page.evaluate(() => [...document.querySelectorAll('.cp3-medium text')].map(x => x.textContent).join(' | '));
+  ok(col.includes('GLARUS') && col.includes('Verrucano') && col.includes('THE GLARUS THRUST') && col.includes('Flysch'), `the Mole's strata at Glarus: older on younger (${col.slice(0, 90)}...)`);
+  // SCI-FI: the craft per medium, and the hull's scale against the cockpit's (below human a bubble, above it grows)
+  await page.evaluate(() => new BroadcastChannel('soma-cockpit').postMessage({ type: 'theme', theme: 'scifi' }));
+  await page.waitForTimeout(300);
+  const crafts = [];
+  for (const lv of ['atomic', 'cellular-synaptic', 'geological', 'society-city', 'animal-swarm', 'orbital-system', 'stellar', 'galactic-disc', 'cosmic-web']) {
+    await go(lv);
+    const c = await page.evaluate(() => window.ship.cockpit.cockpit3d.craft);
+    crafts.push([lv, c.id, c.scale, c.theme, c.hull]);
+  }
+  const ids = crafts.map(c => c[1]).join(), small = crafts[0][2], big = crafts.at(-1)[2];
+  ok(crafts.every(c => c[3] === 'scifi' && c[4] === c[1]) && ids === 'microscope,sub,mole,car,plane,rocket,probe,ship,station' && small < 1 && big > 1,
+    `SCI-FI: ${ids.replace(/,/g, ' > ')}; the hull ${small.toFixed(2)} of the cockpit at the atom, ${big.toFixed(2)} at the cosmic web`);
+  await page.keyboard.press('v');   // FOLLOW: the craft seen from outside
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: `${out}scifi-station.png` });
+  await page.keyboard.press('v'); await page.keyboard.press('v');
+  await page.evaluate(() => new BroadcastChannel('soma-cockpit').postMessage({ type: 'theme', theme: 'default' }));
+  await page.waitForTimeout(300);
+}
 // THE PILOT BOOK (ISS-158): the cockpit keeps the flight as it is flown
 const pb = await page.evaluate(() => JSON.parse(localStorage.getItem('soma-pilot-book') || '[]'));
 const flownNow = (await page.evaluate(() => window.ship.cockpit.cockpit3d.plan.flown)).length;
@@ -182,7 +218,7 @@ ok(pb.length >= 1 && pb.at(-1).legs.length === flownNow && Array.isArray(pb.at(-
     const want = before === 'field' ? 'silver' : 'field';
     await fr.evaluate(v => document.querySelector(`input[name="skin"][value="${v}"]`).click(), want);
     await page.waitForTimeout(600);
-    const now = await efbFrame.locator('.efb__main h3 + p b').textContent();
+    const now = await efbFrame.locator('.efb__main h3 + p b').first().textContent();
     ok((await st()).skin === want && now.length > 0, `AIRCRAFT: the vessel now ${now}; its skin set from the EFB (${before} to ${want})`);
     await fr.evaluate(v => document.querySelector(`input[name="skin"][value="${v}"]`)?.click(), before);
     await fr.evaluate(() => document.querySelector('input[name="skin"]:checked')?.focus());

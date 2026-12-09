@@ -6,6 +6,7 @@ length_scale: 10^-32 m
 response_time: 10^-41 s
 response_time_basis: light-crossing time of the string scale
 substrate: worldsheet and compactification boundary
+medium: particle  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: worldsheet propagator
 equation: G_{\mathrm{string}}(s,s')=-\frac{\alpha'}{2}\log\lvert s-s'\rvert^2
 explain:

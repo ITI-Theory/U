@@ -6,6 +6,7 @@ length_scale: 10^-9 m
 response_time: 10^-13 s
 response_time_basis: bond vibration period (tens of femtoseconds)
 substrate: chemical bond and molecular conformation
+medium: particle  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: electron-density response
 equation: H\psi=E\psi
 explain:

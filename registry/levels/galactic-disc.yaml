@@ -6,6 +6,7 @@ length_scale: 10^20 m
 response_time: 10^16 s
 response_time_basis: galactic rotation period (about 230 million years)
 substrate: galaxy, gas, stars, and halo
+medium: vacuum  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: gravitational potential and density wave
 equation: \nabla^2\Phi=4\pi G\rho
 explain:

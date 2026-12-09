@@ -6,6 +6,7 @@ length_scale: 10^11 m
 response_time: 10^2 s
 response_time_basis: solar p-mode oscillation (about five minutes)
 substrate: stellar field
+medium: plasma  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: helioseismic Green function
 equation: (\nabla^2+k_{13}^2)G_{13}=-\delta
 explain:

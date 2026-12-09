@@ -6,6 +6,7 @@ length_scale: 10^26 m
 response_time: 10^17 s
 response_time_basis: Hubble time (1/H0, about 14.5 billion years)
 substrate: cosmic web, clusters, voids, and metric
+medium: vacuum  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: retarded gravitational response
 equation: \Box h_{\mu\nu}=-16\pi G\,T_{\mu\nu}
 explain:

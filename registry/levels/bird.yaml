@@ -6,6 +6,7 @@ length_scale: 10^0 m
 response_time: 10^-1 s
 response_time_basis: avian reaction time
 substrate: avian body
+medium: gas  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: aerodynamic forcing and muscle/gravity response
 equation: M_b\ddot{\mathbf x}=\mathbf F_{\mathrm{aero}}+\mathbf F_{\mathrm{gravity}}+\mathbf F_{\mathrm{muscle}}
 explain:

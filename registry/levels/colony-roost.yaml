@@ -6,6 +6,7 @@ length_scale: 10^3 m
 response_time: 10^5 s
 response_time_basis: daily roosting cycle
 substrate: avian colony or roost network
+medium: gas  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: continuity and density flow
 equation: \dot{\rho}_b+\nabla\cdot(\rho_b\mathbf v_b)=0
 explain:

@@ -6,6 +6,7 @@ length_scale: 10^6 to 10^11 m
 response_time: 10^10 s
 response_time_basis: civilisational change (centuries)
 substrate: large social systems or orbital systems
+medium: vacuum  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: attractor landscape or gravitational/orbital response
 equation: \nabla^2\Phi=4\pi G\rho
 explain:

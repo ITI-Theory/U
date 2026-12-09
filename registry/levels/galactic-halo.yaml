@@ -6,6 +6,7 @@ length_scale: 10^22 m
 response_time: 10^17 s
 response_time_basis: halo dynamical time (billions of years)
 substrate: galactic halo mass distribution
+medium: vacuum  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: Poisson-Vlasov density wave
 equation: \nabla^2\Phi_{16}=4\pi G\rho_{\mathrm{halo}}
 explain:

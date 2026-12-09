@@ -1,0 +1,31 @@
+# THE MOLE's columns (ISS-158, the vessel by its medium; the author, 9 Dec: the Mole from Thunderbirds drills the solid
+# levels). Deeper is older (superposition) until a thrust breaks the rule: at Glarus the Permian Verrucano lies on the
+# Tertiary Flysch. The cockpit's depth gauge at a solid level is one of these columns, read top to bottom.
+# Ages are the international chronostratigraphic chart's period bounds (ICS 2023/09), in millions of years; depths in
+# km (PREM). Labels: the columns are sourced; the Mole drilling them is the machine's picture (interpretive).
+
+sources:
+  glarus: "The Geological Society of London, Plate tectonic stories: Glarus (Verrucano pushed at least 40 km north over Cretaceous carbonates and the Tertiary Sardona Flysch)"
+  ics: "International Commission on Stratigraphy, International Chronostratigraphic Chart v2023/09"
+  prem: "Dziewonski, A. M. and Anderson, D. L. (1981), Preliminary reference Earth model, Physics of the Earth and Planetary Interiors 25, 297-356"
+
+columns:
+  geological:
+    title: GLARUS · THE THRUST
+    place: The Glarus thrust (Swiss Tectonic Arena Sardona, a UNESCO World Heritage site)
+    source: glarus
+    layers:
+      - {name: Verrucano, what: "red-green conglomerates, sandstones and volcanics", period: Permian, age_ma: [299, 252]}
+      - {thrust: true, name: THE GLARUS THRUST, what: "older on younger: moved at least 40 km north"}
+      - {name: Sardona Flysch, what: "deep-marine shales and sandstones", period: Paleogene (Eocene), age_ma: [56, 34]}
+      - {name: Helvetic limestones, what: "shallow-sea carbonates", period: Cretaceous, age_ma: [145, 66]}
+      - {name: Helvetic limestones, what: "shallow-sea carbonates", period: Jurassic, age_ma: [201, 145]}
+  planetary:
+    title: THE EARTH · TO ITS CENTRE
+    place: The Earth's interior, by the reference Earth model
+    source: prem
+    layers:
+      - {name: Crust, what: "rock, continental on average about 35 km thick", depth_km: [0, 35]}
+      - {name: Mantle, what: "solid silicate rock, flowing over millions of years", depth_km: [35, 2891]}
+      - {name: Outer core, what: "liquid iron and nickel: the geodynamo", depth_km: [2891, 5150]}
+      - {name: Inner core, what: "solid iron and nickel", depth_km: [5150, 6371]}

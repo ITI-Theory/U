@@ -6,6 +6,7 @@ length_scale: 10^3 m
 response_time: 10^6 s
 response_time_basis: spread of behaviour through a city (weeks)
 substrate: urban infrastructure and social network
+medium: surface  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: social interaction and diffusion kernel
 equation: \partial_t u=D\nabla^2u+f(u)
 explain:

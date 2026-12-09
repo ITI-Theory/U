@@ -31,6 +31,7 @@ import { DEFAULT_ROUTE, MAGIC_ROUTE } from './route-default.js';
 import { loadConcepts, chainBetween, linkStress, action, words, thoughtStep, isThought, WHERE } from './thought-paths.js';
 import { legAudio } from './audio-model.js';
 import { FORMS, formFor } from './vessel-forms.js';
+import { CRAFTS } from './crafts.js';
 
 const params = new URLSearchParams(location.search);
 if (params.get('embed') === '1') {
@@ -69,7 +70,7 @@ const worlds = () => st?.worlds ?? ownWorlds;
 const live = () => st && Date.now() - lastHeard < 6000;
 const line = 'BroadcastChannel' in globalThis ? new BroadcastChannel('soma-cockpit') : null;
 let vessel = null;                  // the ship's skin and form, while it answers (ship.js)
-const stateKey = s => JSON.stringify(s ? [s.floor, s.world, s.gauge, s.era, s.flown?.length, s.floors?.length, s.worlds?.length] : null);
+const stateKey = s => JSON.stringify(s ? [s.floor, s.world, s.gauge, s.era, s.theme, s.flown?.length, s.floors?.length, s.worlds?.length] : null);
 line?.addEventListener('message', ({ data }) => {
   if (data?.type === 'state') {
     // re-drawn only when what the page shows changed (Φ only in SHIP): a page re-drawn at the cockpit's rate loses an
@@ -257,9 +258,12 @@ function aircraft() {
   return `<h1>AIRCRAFT <small>THE VESSEL</small></h1>
     <p class="efb__sub">The vessel takes each floor's own self-holding body (the vessel as a dependent type, one form per level; inside, the cockpit stays the same). Its forms are interpretive pictures of each level's real entity.</p>
     <h3>NOW</h3><p>${now ? `<b>${esc(FORMS[now].name)}</b> · AT ${esc(name(here).toUpperCase())}: ${esc(FORMS[now].what)}` : 'Not connected: open the cockpit to see the vessel\'s form now.'}</p>
+    <h3>THE THEME</h3><p class="efb__sub">DEFAULT: the vessel takes each level's own body. SCI-FI: the craft for the state of matter it moves through (plane, car, sub, the Mole, the microscope; rocket, ship and station in vacuum; a solar probe in plasma). Seen from FOLLOW; the cockpit stays your size, the hull shrinks round it below human scale and grows above.${live() && st.craft ? ` Now: <b>${esc(st.craft)}</b> in ${esc(String(st.medium ?? '').toUpperCase())}.` : ''}</p>
+    ${[['default', 'DEFAULT · THE LEVEL\'S OWN BODY'], ['scifi', 'SCI-FI · THE CRAFT FOR ITS MEDIUM']].map(([id, n]) => `<label class="opt"><input type="radio" name="theme" value="${id}" ${(st?.theme ?? 'default') === id ? 'checked' : ''} ${live() ? '' : 'disabled'} /> ${n}</label>`).join('')}
     <h3>THE SKIN</h3>${skins.map(([id, n]) => `<label class="opt"><input type="radio" name="skin" value="${id}" ${vessel?.skin === id ? 'checked' : ''} ${can ? '' : 'disabled'} /> ${n}</label>`).join('')}
     ${can ? '' : '<p class="efb__sub">The skin is set on the ship: open the cockpit.</p>'}
-    <h3>THE FORMS</h3><table class="chart"><thead><tr><th>FORM</th><th>AT</th><th>WHAT</th></tr></thead><tbody>${rows}</tbody></table>`;
+    <h3>THE FORMS</h3><table class="chart"><thead><tr><th>FORM</th><th>AT</th><th>WHAT</th></tr></thead><tbody>${rows}</tbody></table>
+    <h3>THE CRAFTS (SCI-FI)</h3><table class="chart"><thead><tr><th>CRAFT</th><th>WHAT</th></tr></thead><tbody>${Object.values(CRAFTS).map(c => `<tr><td>${esc(c.name)}</td><td>${esc(c.what)}</td></tr>`).join('')}</tbody></table>`;
 }
 
 // CHECKLISTS: a tour, step by step; ticked as flown (the cockpit's legs this flight) or by hand (kept per tour)
@@ -398,6 +402,7 @@ root.addEventListener('change', e => {
   }
   if (e.target.name === 'look') setBioLook(e.target.value);
   if (e.target.name === 'skin') tell({ type: 'skin', skin: e.target.value });
+  if (e.target.name === 'theme') tell({ type: 'theme', theme: e.target.value });
   if (e.target.matches('[data-start]')) { try { localStorage.setItem(START_KEY, e.target.checked ? 'cockpit' : 'worlds'); } catch { /* private mode */ } }
 });
 addEventListener('storage', e => { if (e.key === ROUTE || (e.key === 'soma-pilot-book' && app === 'book')) render(); });

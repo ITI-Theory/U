@@ -6,6 +6,7 @@ length_scale: 10^0 m
 response_time: 10^1 s
 response_time_basis: bodily affective response (seconds to minutes)
 substrate: biotensegrity body, nervous system, and cortex
+medium: surface  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: somatic CEMI and limbic response
 equation: \gamma\dot{e}=-\nabla H(e)+\sqrt{2D}\,\xi(t)+J(t)
 explain:

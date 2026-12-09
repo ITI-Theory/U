@@ -6,6 +6,7 @@ length_scale: 10^4 to 10^5 m
 response_time: 10^8 s
 response_time_basis: institutional change (years)
 substrate: regional geography and institutional constraints
+medium: surface  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: cultural and geographic propagation
 equation: (\nabla^2+k_{\mathrm{geo}}^2)G_{\mathrm{geo}}=-\delta
 explain:
