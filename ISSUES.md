@@ -9168,6 +9168,9 @@ Sherlock could check), and whom to approach and how. The threads, queued here:
       "Declaration of Originality" calls the writing all the author's own while Copilot co-authored commits to it.
 - [ ] AUTHOR: each paper's `ai-use:` statement (the evidence beside it in bld/sherlock/ai-use.md), and the preamble's
       declaration reworded to say what the AI did.
+      DECIDED (9 Dec 01:27, the author, in chat): A, Copilot drafts them (the night list): one per paper from Sherlock's
+      evidence, in Elsevier's form, and the preamble's; each marked a draft, checked by Sherlock against its evidence;
+      the author reads and approves before the release.
 - [x] (29 Nov 01:xx, Copilot) The cover letter, from the paper's affidavit (what it claims, what is proved, what is open).
       `python sherlock/cover_letter.py SLUG [JOURNAL]` (`make -C sherlock cover-letters`: all 27 papers with a model):
       the title and DOI from the affidavit and Dist/PAPERS.yaml, then what is proved, derived, open and refuted, each

@@ -23,10 +23,15 @@ the other working documents are listed in [docs/agent/README.md](README.md).
 7. **[T]-Theory as a Lean model (ISS-141):** its dev boxes.
 8. **The models as a library (ISS-140):** OpenCyc and the public models as a Lake package; NextKB's credit shown.
 9. **ISS-160, the USM rebuild:** its dev boxes not waiting on the review.
+10. **The AI-use statements (ISS-137):** each paper's `ai-use:` drafted from bld/sherlock/ai-use.md in Elsevier's form,
+   and the preamble's; marked drafts for the author.
+11. **Tonight's decisions carried out (ISS-130, 140, 142, 156, 163, 135, 137):** each DECIDED line in its box (9 Dec
+   00:3x to 01:3x), in the papers, books, Lean and registry, one at a time, checked.
 
-The author's decisions first (9 Dec, in chat, one at a time), each recorded in its box: the scale dial, the memory
-kernel, the C-PTSD asymmetry, the cosmological fractions, LimbicTunnel's axiom, "co-identification", the River Film's
-score, P15's and P20's titles.
+The author's decisions (9 Dec 00:3x to 01:3x, in chat, one at a time) are DONE, each recorded in its box: the model
+per use (the universal one), the kernel, C-PTSD, the fractions, quant_exp_1, co-identification, the River Film and its
+couplings, P15's and P20's titles, the release id, the reading by regime, the default plug, The Evolution's title, P13
+first, mirrored intelligence, migrant flows, the AI-use drafts.
 
 ## Now (8 Dec 2026, late: stabilising; the audio framework, architecture first; the studios)
 
