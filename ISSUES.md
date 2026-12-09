@@ -8103,6 +8103,13 @@ and their verdicts change: that is the witness.
       P16 ("twenty scales") and the cheatsheet's "20-Scale Map" count 20. desk: Copilot's guess: "20 steps, 21
       levels" in each, P20's title the author's.
       (9 Dec) Decided with the dial box below: each names its model; the universal one for the papers.
+      (9 Dec 03:xx, Copilot) The universal count where the papers counted twenty: P20 (abstract, "Twenty-one
+      scale levels", the dial's heading, the Σ over Scale₂₁ with 21 fibers, claim 2, conclusion), P16 (twice), the
+      thesis preamble (twice), the booklet's Σ-types (Scale₂₁; the Zoom Operator's Λ keeps Scale₂₀, its 20 steps) and
+      its ScaleUniverse line. The course already names its model ("The Field Atlas registers thirty-one levels").
+      P19 says "scales 0 to 20". Left: P21's "nineteen steps to Scale 19" (its derivation's range, with the dial on
+      the desk); P20's scaleNames table and the booklet's 20-row map wait for ScaleStep brought to universal-21
+      (desk), the map then generated from registry/models/universal-21.yaml; the counts checked in Lean.
 - [x] (28 Nov, found by the Lean model, ISS-141: TTheory/P2.lean and P4.lean, each a refuted claim) QUANT-EXP-1's
       numbers across P2 and P4. (1) P4 (soma-field-synthesis, "The Experiment") gives the classical baseline as
       T_eff = 0.01; P2, the experiment's own paper, T = 0.02 (P4.baseline). (2) P4's results table gives the quantum

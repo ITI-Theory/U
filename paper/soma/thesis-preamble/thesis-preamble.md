@@ -55,7 +55,7 @@ not a physical M-theory derivation. Planck-scale compactification and the
 classical 8D low-energy limit remain model assumptions.
 
 **The scale-invariant architecture** (the Zoomable Universal Somatic Field,
-zUSF) proposes that the same Green's-function form governs dynamics at 20 scales
+zUSF) proposes that the same Green's-function form governs dynamics at 21 scale levels
 spanning 61 orders of magnitude, from quantum foam (10⁻³⁵ m) to the cosmic
 web (10²⁶ m).  A zoom operator `Z(s)` leaves the field equation form-invariant
 under scale transformations. Consciousness is modelled as a threshold predicate
@@ -223,7 +223,7 @@ The six foundational papers that establish the theory in its original form:
 
 - **Universal Somatic Field** — the 15-page capstone; M-theory isomorphism;
   consciousness threshold; the theory as a whole
-- **Zoomable Universal Somatic Field** (zUSF) — the magnum opus; 20 scales,
+- **Zoomable Universal Somatic Field** (zUSF) — the magnum opus; 21 scale levels,
   61 orders of magnitude; the zoom operator; full falsifiability ledger
 
 ## Appendix: Formal Lean 4 Verifications

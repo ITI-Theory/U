@@ -37,10 +37,8 @@ $$\left(\frac{1}{v_s^2}\partial_t^2 - \nabla^2 + k^2\right)\Phi_{\mu\nu}(x,t) = 
 **Retarded propagator** — causal, $\tau = t - t' > 0$:
 $$G_R(r,\tau) = \frac{v_s}{4\pi r}\,e^{-kv_s\tau}\,\delta(\tau - r/v_s)\,\theta(\tau)$$
 
-**Somatic Memory Kernel:**
-$$K(\tau) = K_0\,e^{-\tau/\tau_m}\,\theta(\tau)$$
-in imaginary time the field's correlation, $\tau_m = 1/kv_s$; as a memory in real time it needs the
-damping term $\gamma\partial_t\Phi$, then $\tau_m = 2/\gamma$ (undamped, the field rings, not fades)
+**Somatic Memory Kernel:** $K(\tau) = K_0\,e^{-\tau/\tau_m}\,\theta(\tau)$. Euclidean: the correlation,
+$\tau_m = 1/kv_s$. Real time: needs damping $\gamma\partial_t\Phi$, then $\tau_m = 2/\gamma$.
 
 **General solution** (field = integral of all past sources):
 $$\Phi(x,t) = \Phi^{(0)}(x,t) + \int_{-\infty}^{t}\!\!dt'\!\int\!d^3x'\;G_R\,J$$
@@ -56,8 +54,8 @@ the attractor landscape. Therapeutic window: $T_\text{field} \in [T_\text{min}, 
 The soma-field has a rigorous type-theoretic formulation in Homotopy Type Theory,
 machine-verified in Lean 4 using Mathlib and Physlib.
 
-**The Σ-type** — soma-field as a fiber bundle over the 20-scale base:
-$$\mathrm{SomaField} \;\equiv\; \sum_{(\sigma\,:\,\mathrm{Scale}_{20})} \mathrm{Substrate}(\sigma)$$
+**The Σ-type** — soma-field as a fiber bundle over the 21-level base:
+$$\mathrm{SomaField} \;\equiv\; \sum_{(\sigma\,:\,\mathrm{Scale}_{21})} \mathrm{Substrate}(\sigma)$$
 
 where $\mathrm{Substrate}(\sigma) : \mathrm{Type}$ is the physical substrate at scale $\sigma$.
 The base space is the 20-point scale hierarchy; each fiber is a field configuration.
@@ -72,7 +70,7 @@ The inequality $t' < t$ is a *proof term* — the Lean 4 kernel enforces the arr
 of time at compile time. A causal violation is a type error, not a runtime error.
 
 **The full USF type:**
-$$\mathrm{USF} \;\equiv\; \sum_{(\sigma\,:\,\mathrm{Scale}_{20})} \bigl(\mathrm{Substrate}(\sigma) \times G_R(\sigma)\bigr)$$
+$$\mathrm{USF} \;\equiv\; \sum_{(\sigma\,:\,\mathrm{Scale}_{21})} \bigl(\mathrm{Substrate}(\sigma) \times G_R(\sigma)\bigr)$$
 
 **BFSS cortex** — coordinates emerge from Hermitian matrix eigenvalues (not fixed a priori):
 $$\begin{aligned}
@@ -217,9 +215,9 @@ EC junction. For CPTSD with $\kappa_\text{EC} \ll 1$: somatic $\gg$ cognitive ef
 **God-Knob** = field temperature parameter. SSRIs raise $T$ by serotonergic coupling.
 Titrated trauma processing = temperature regulation within the therapeutic window.
 
-**Pre-verbal manifold** ($\sigma = 6$, before language acquisition): the kernel decays fast,
-but the structure it formed stays, in the coupling $W$ and its attractors. Pre-verbal material
-encoded at frequencies that cannot project onto the language channel. Explains inaccessibility to verbal recall; motivates somatic entry.
+**Pre-verbal manifold** ($\sigma = 6$, before language): the kernel decays fast; the structure
+stays, in $W$ and its attractors, at frequencies that cannot project onto the language
+channel. Explains inaccessibility to verbal recall; motivates somatic entry.
 
 # VIII · Lean 4 Verification Status
 
@@ -229,7 +227,7 @@ encoded at frequencies that cannot project onto the language channel. Explains i
 - `LimbicHopfield.lean` — FM-HN Correspondence Principle; ASC/CPTSD/ADHD as distinct dynamical regimes with specific $\beta$ profiles
 - `SwarmPropagator.lean` — $O(N^2)$ coordination lower bound is tight (no algorithmic shortcut)
 - `LimbicTunnel.lean` — WKB amplitude $\Theta(W) = \exp(-8\sqrt{2W}/3)$; orbifold fixed-point theorem; boundary conditions
-- `ScaleUniverse.lean` — consciousness threshold (sharp spectral gap dichotomy); 20-scale `ScaleUniverse` type; Zoom Operator well-typedness
+- `ScaleUniverse.lean` — consciousness threshold (sharp spectral gap dichotomy); 21-level `ScaleUniverse` type; Zoom Operator well-typedness
 - `BFSSIsomorphism.lean` — cortex eigenvalue emergence via Mathlib `IsHermitian.eigenvalues`; D3-brane gauge field identification; Hořava-Witten orbifold
 - `QuantumSim.lean` — Born probability of $|\text{awe}\rangle > 0$ after WKB gate (simulated; no hardware claim)
 - `Benchmark.lean` — FM-HN vs. classical timing; O(N²) bound demonstrated computationally

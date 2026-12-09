@@ -58,7 +58,7 @@ The central proposal of this paper is that the SHO of string theory can be
 read as the Green's function of the field substrate. A "string" is modelled
 not as a material loop in this account, but as a relational act: the
 substrate's impulse response. This identification is scale-invariant as a
-model hypothesis across the 20-level scale dial.
+model hypothesis across the twenty-one levels of the scale dial (σ = 0 to 20).
 
 The second claim is that this scale-invariant Green's function framework
 provides the mathematical language for a theory of embodied consciousness —
@@ -134,7 +134,7 @@ position. The string spectrum is the spectrum of the propagator.
 
 **3. Scale invariance is encoded.** The Green's function equation
 $(\nabla^2 + k^2) G = -\delta$ is represented at every scale (with $k$ varying)
-in the model. One equation form. Twenty scale levels.
+in the model. One equation form. Twenty-one scale levels.
 
 ---
 
@@ -194,10 +194,10 @@ negative well;
 full trajectory trapping and empirical escape rates remain separate proof
 obligations.
 
-## The 20-Scale Dial
+## The Scale Dial: Twenty-One Levels
 
-The architecture is explicitly scale-invariant. The 20-step scale hierarchy
-is type-encoded in `UniversalSomaticField.scaleNames`:
+The architecture is explicitly scale-invariant. The hierarchy of twenty-one levels
+(σ = 0 to 20, twenty steps) is type-encoded in `UniversalSomaticField.scaleNames` (`Fin 21`):
 
 | Scale | Level | Substrate | Green's function role |
 |---|---|---|---|
@@ -354,9 +354,9 @@ The 11D decomposition is not merely a dimensional accounting exercise. In
 Homotopy Type Theory, the full soma-field configuration space is a
 **dependent sum type** (Σ-type):
 
-$$\text{SomaField} \;\equiv\; \sum_{\sigma\,:\,\mathrm{Scale}_{20}} \mathrm{Substrate}(\sigma)$$
+$$\text{SomaField} \;\equiv\; \sum_{\sigma\,:\,\mathrm{Scale}_{21}} \mathrm{Substrate}(\sigma)$$
 
-{{Visualize | schreibers-modal-homotopy-type-theory | type-decomposition:soma | whole="SomaField"; parts="Substrate(0), Substrate(1), $\cdots$, Substrate(19)"; op=oplus }} The dependent sum above as a schematic of its 20 fibers, drawn as equal-width boxes since the equation gives no dimension for $\mathrm{Substrate}(\sigma)$ at each scale (only four of the twenty terms are shown, the rest elided by $\cdots$) — a type-level picture of the sum, not a claim about the fibers' relative sizes.
+{{Visualize | schreibers-modal-homotopy-type-theory | type-decomposition:soma | whole="SomaField"; parts="Substrate(0), Substrate(1), $\cdots$, Substrate(20)"; op=oplus }} The dependent sum above as a schematic of its 21 fibers, drawn as equal-width boxes since the equation gives no dimension for $\mathrm{Substrate}(\sigma)$ at each scale (only four of the twenty-one terms are shown, the rest elided by $\cdots$) — a type-level picture of the sum, not a claim about the fibers' relative sizes.
 
 where $\mathrm{Substrate}(\sigma) : \mathrm{Type}$ is the physical substrate type
 at scale level $\sigma \in \{0,\ldots,19\}$. This is analogous to a **fiber bundle**:
@@ -531,7 +531,7 @@ comparison with M-theory. *Status: proved in Lean 4 as a type/product
 isomorphism, not as physical compactification.*
 
 **Claim 2 (scale-invariant):** The same Green's function equation is used to model
-field propagation at all 20 scale levels. *Status: represented by inhabited
+field propagation at all twenty-one scale levels. *Status: represented by inhabited
 field-equation structures; the distributional Green's-function identity
 remains open.*
 
@@ -613,7 +613,7 @@ in consciousness studies would benefit greatly from such a list.
 # Conclusion
 
 The Universal Somatic Field is a single structural equation — the Green's
-function — applied consistently across 20 scales of physical reality. Its
+function — applied consistently across twenty-one scale levels of physical reality. Its
 central proposal, that the SHO of string theory can be read as the impulse
 response of the field substrate, reframes the ontological puzzle of the
 "vibrating string" as a field-response question.

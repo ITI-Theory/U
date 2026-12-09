@@ -36,7 +36,7 @@ $$(\nabla^2 + k^2)\, G(x, x') = -\delta(x - x') \tag{1}$$
 
 {{Visualize | introduction | function-plot:wave | f="cos(k*x)/(4*pi*x)"; vary=k:1,2,4; x=[0.2,10]; xlabel="separation $|x-x'|$"; ylabel="$\mathrm{Re}\,G$" }} The real part of the free-space Green's function, equation (1), at three illustrative wavenumbers $k$: an oscillation whose envelope decays as $1/|x-x'|$ — the same propagator form this paper evaluates at Scales 7-10 with geography-specific boundary conditions.
 
-for field propagation at twenty scales from quantum foam to the observable
+for field propagation at twenty-one scale levels from quantum foam to the observable
 universe. Scales 7–9 on the USF dial correspond to animal swarms, human
 organisms, and societal-scale dynamics. This paper presents worked examples at
 exactly these scales, drawn from human geography.
@@ -232,7 +232,7 @@ where biological agents aggregate into collective phenomena and where physical
 geography provides the boundary conditions.
 
 The USF framework's proposal — that the same equation can be evaluated across
-twenty scales — receives illustrative geographic cases here.
+twenty-one scale levels — receives illustrative geographic cases here.
 The Thames Valley corridor is not a special case; it is a particularly
 legible one. The same physics operates in every geographic feature. The
 parabolic bowl of the Klöntalersee, the Thames Valley wave-guide, and the
