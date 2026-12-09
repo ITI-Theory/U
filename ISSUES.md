@@ -8557,6 +8557,12 @@ and their verdicts change: that is the witness.
       by pandoc key ([@ho1998], [@johnson2026b]) and some by name alone ("Popp argues"), which neither pass reads.
       Next: the check as Sherlock's (Lean decides; a translator reads each paper's entries and its citations in all
       three forms), its list pinned, then each paper fixed at its next version.
+      (9 Dec 01:5x, Copilot) BUILT: `make -C sherlock citations` (sherlock/citations.py copies each paper's hand-written
+      entries and its `nocite:` list, and its citations in all three forms; sherlock/Citations.lean decides cited, named
+      only, or never cited). First run, pinned (`never_cited_pinned`): 15 papers, 247 entries: 177 cited, 16 named
+      only, 54 never cited (30 of them in six citeproc papers' `nocite:` lists, the form the first pass never read).
+      Found on the way: P2's "translations" in its folder (.de, .fr, .it) were English copies of May's version (author
+      "[Author Name]"), unused (the real ones are generated into bld/papers by translate_papers.py): marked .OBSOLETE.
 
 ## ISS-131: Writing up USC: what it did, how it works, how to use it — IN-PROGRESS
 {{Tags area.sherlock, area.papers, area.books}}

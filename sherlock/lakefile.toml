@@ -253,6 +253,14 @@ srcDir = "../bld/sherlock/lean"
 [[lean_lib]]
 name = "Reading"
 
+# References listed and never cited (ISS-130): the papers' lists and citations (generated: `python citations.py`), decided
+[[lean_lib]]
+name = "CitationsData"
+srcDir = "../bld/sherlock/lean"
+
+[[lean_lib]]
+name = "Citations"
+
 # OpenCyc by ID (ISS-161 CYC BY ID): the two OWL files one structure (`lake exe cycids`, run-time: 116,822 classes), and
 # the thought concepts' IDs as theorems (generated: `python cycids.py`)
 [[lean_lib]]
