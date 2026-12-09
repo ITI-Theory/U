@@ -21,7 +21,9 @@ abstract: |
   transmission and which decay. A third example — the Klöntalersee basin in Glarus,
     Switzerland — models the parabolic resonator structure of a glacially
   carved valley as an acoustic Green's function evaluator at the geological scale
-  (geological in kind; the basin itself is about 3 km long). The framework extends the Universal Somatic Field to geography as a
+  (geological in kind; the basin itself is about 3 km long). A sketch at the regional scale
+  reads migration along a route as a propagating front, a model of flows only, with the
+  test real crossing counts could give it. The framework extends the Universal Somatic Field to geography as a
   modelling exercise: the same formal operator can be evaluated wherever fields
   propagate through bounded media, but substrate equivalence remains a hypothesis.
 ai-use: |
@@ -53,7 +55,8 @@ geographic substrates is a modelling hypothesis to be tested
 [@johnsonzsf2026, §2]. The question is what the physical substrate,
 propagator, and boundary conditions look like at each scale, and whether the
 model predictions match observable patterns. Two examples from the same geographic corridor (the
-Thames Valley, England) and one from the Swiss Alps are examined.
+Thames Valley, England) and one from the Swiss Alps are examined, with a sketch at the regional
+scale: migration along a route as a propagating front (§2.5).
 
 ---
 
@@ -177,6 +180,46 @@ different; the comparison is at the level of the propagator form, $k$, and the
 physical interpretation of $G$.
 
 *The equation has not changed. Only the substrate has.*
+
+## 2.5  Migration as a Propagating Front
+
+The corridor's mechanism does not depend on what moves along it. Equation (1) can be
+evaluated one step further out, at the regional scale ($10^5$–$10^6$ m, beyond Scale 9's
+city), for flows of people along a migration route: a corridor of coasts, crossings and
+transit hubs, as the Thames Valley is a corridor of towns. This is a model of flows, never
+a claim about people: the field's amplitude is a density of movements along a route, and
+the model says nothing about who moves, why, or what any policy should be.
+
+**The substrate and the source.** Let $\rho(x,t)$ be the density of movements per unit
+length of the route and $J(x,t)$ the change at its origin that sets them going (a conflict,
+a failed harvest, a crossing opened or closed). The response along the route is $G$
+convolved with $J$, as in equation (1). Coasts, borders and controlled crossings are the
+boundary conditions: they play the part the Chilterns and the North Downs play in §2.1, and
+select which modes the route carries.
+
+**Two regimes, one equation.** The programme reads its master equation by regime
+[@johnsonzsf2026]. In its time-dependent form a change at the origin with frequency $\omega$
+faster than the route's own frequency $kv$ ($v$ the speed at which movements travel along
+the route, $1/k$ the reach of a steady pressure) travels down the corridor as a front: the
+oscillating reading, which equation (1) writes. A slower change is screened: the same
+equation with $-\kappa^2$ in place of $+k^2$, $\kappa^2 = k^2 - \omega^2/v^2$, felt only within
+about $1/\kappa$ of its source. A sudden change sends a front down the route; a slow one
+raises the level near the origin and fades with distance.
+
+**Closures as boundaries.** A closed crossing enters the model as a reflecting boundary, not
+as the removal of the source. The front that meets it is reflected, and where the corridor
+branches, part of it continues into the neighbouring route. So the model predicts that
+closing one route raises the flow on the routes beside it, after a delay of about the
+branch's length divided by $v$: a displacement between routes, not a fall in the total,
+since the source is unchanged.
+
+**What data could test.** The observable is the published monthly count of crossings by
+route. The model's two numbers per route, $k$ and $v$, would be fitted on one period and the
+response to a later change predicted. Until such a fit is made this section is a modelling
+sketch, not a result; a paper of its own would follow only if the fit shows something. The
+coordination of many agents through a shared propagator is treated as a design problem in
+related work [@johnsonswarm2026]; here the propagator is only read, never used to steer
+anyone.
 
 ---
 

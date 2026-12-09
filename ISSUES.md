@@ -7957,7 +7957,7 @@ and their verdicts change: that is the witness.
       checked: 1 Dec 00:34, "one option had tensor options ... at diff scales ... are these ideas connected?"): the master
       equation's gaps, answered as a field rank per level (scalar, vector, tensor; ISS-052). They join: each level's
       equation carries its rank and, where it remembers, its damping (ISS-141's per-level equations).
-      (9 Dec 03:2x, Copilot) DONE. P10 says what the kernel is (undamped the field rings, `kernel_not_mode`; the decay
+      (9 Dec 03:0x, Copilot) DONE. P10 says what the kernel is (undamped the field rings, `kernel_not_mode`; the decay
       is the Euclidean correlation, τₘ = 1/(k vₛ), `kernel_euclidean`; a real-time memory with the damping term γ∂ₜΦ,
       τₘ = 2/γ), its trauma sentence and its EEG prediction in both readings (the damped one: τₘ the inverse
       linewidth); P14 gains the Wick-rotation remark; the Gateway booklet's kernel line and the philosophy book (three
@@ -7967,7 +7967,7 @@ and their verdicts change: that is the witness.
 - [x] The pre-verbal claim follows the kernel: cheatsheet 224-225, the soma-field paper 1320, P18. CS19.
       (9 Dec) With C: the pre-verbal imprint is held by the attractors (the Hopfield W); with damping it fades with τₘ
       unless an attractor holds it. Reworded so at each place.
-      (9 Dec 03:2x, Copilot) DONE: the Soma-Field paper (two places: what persists is the structure the trace formed in
+      (9 Dec 03:0x, Copilot) DONE: the Soma-Field paper (two places: what persists is the structure the trace formed in
       W, the kernel fades) and the booklet's pre-verbal manifold say so.
 - [x] "deep narrow minima" becomes "deep minima": cheatsheet 95. CS11; Lean `Fishing.Kramers.narrower_faster`.
       (29 Nov 07:40, Copilot) Done in the cheatsheet (d13a117); CS11 re-frozen, its verdict now consistent (`make -C sherlock check`: 562 of 562).
@@ -8103,7 +8103,7 @@ and their verdicts change: that is the witness.
       P16 ("twenty scales") and the cheatsheet's "20-Scale Map" count 20. desk: Copilot's guess: "20 steps, 21
       levels" in each, P20's title the author's.
       (9 Dec) Decided with the dial box below: each names its model; the universal one for the papers.
-      (9 Dec 03:xx, Copilot) The universal count where the papers counted twenty: P20 (abstract, "Twenty-one
+      (9 Dec 03:2x, Copilot) The universal count where the papers counted twenty: P20 (abstract, "Twenty-one
       scale levels", the dial's heading, the Σ over Scale₂₁ with 21 fibers, claim 2, conclusion), P16 (twice), the
       thesis preamble (twice), the booklet's Σ-types (Scale₂₁; the Zoom Operator's Λ keeps Scale₂₀, its 20 steps) and
       its ScaleUniverse line. The course already names its model ("The Field Atlas registers thirty-one levels").
@@ -8978,11 +8978,17 @@ appears, with its fate, in The Evolution's open points (ISS-133).
 
 USF:
 - [ ] Study the tectonic region of Glarus: video of the rock strata (Phase Dot 20260506_05, glarus-strata)
-- [ ] Migrant flows related to the swarm and estuary work in the papers: a new paper? (20260801_144037, swarm-flows)
+- [x] Migrant flows related to the swarm and estuary work in the papers: a new paper? (20260801_144037, swarm-flows)
       DECIDED (9 Dec 01:26, the author, in chat): A, a section in P16, "migration as a propagating front", on P16's own
       equation (1) at the regional scale (it already covers the swarm, Scale 8); P19 cited as related work only (P16
       depends on P11 alone, in the prose and the Lean: checked). A model of flows, never a claim about people. A new
       paper only later, if the section shows something real data can test. In this release.
+      (9 Dec 03:4x, Copilot) Done: P16 §2.5 "Migration as a Propagating Front" on equation (1) at the regional scale:
+      the substrate and the source, the two regimes (a sudden change a front, a slow one screened within 1/κ, the
+      programme's reading by regime), closures as reflecting boundaries (the model predicts displacement between
+      routes, not a fall in the total), and the test (monthly crossing counts by route; k and v fitted, a later change
+      predicted). "A model of flows, never a claim about people" in its first paragraph; P19 cited as related work
+      (its bib entry now carries its DOI, 10.5281/zenodo.21874622); a line each in the abstract and introduction.
 - [ ] Run the tunnelling code tested on a simulated quantum computer on a real one (20260930_221057, real-quantum)
 - [ ] The Eiger North Face as the mirror for a laser measuring the valley's wobble (20261101_161018, eiger-laser)
 - [ ] Complexity theory, information theory (20261118_215825, theory-areas)
@@ -9265,7 +9271,7 @@ Sherlock could check), and whom to approach and how. The threads, queued here:
       DECIDED (9 Dec 01:27, the author, in chat): A, Copilot drafts them (the night list): one per paper from Sherlock's
       evidence, in Elsevier's form, and the preamble's; each marked a draft, checked by Sherlock against its evidence;
       the author reads and approves before the release.
-      (9 Dec 04:xx, Copilot) Drafted, all 31: each paper's front matter has `ai-use:` in Elsevier's words (GitHub
+      (9 Dec 03:3x, Copilot) Drafted, all 31: each paper's front matter has `ai-use:` in Elsevier's words (GitHub
       Copilot, for what its evidence shows: the text; the citations checked against Crossref where it cites; the figures
       from its equations where it draws them; the Lean 4 where it has some; and Google Search's AI Mode and NotebookLM
       for discussing the ideas, from the chats' sources: 271 AI Mode threads, 17 NotebookLM, 31 Copilot) and
@@ -9508,7 +9514,7 @@ generated, not in git ... so we must export as artifacts ... am i right?"
       keeps its own version beside it.
 - [x] The release id in every artefact: the colophon line, the PDF metadata, Dist/MANIFEST, the tag (from the decision
       above).
-      (9 Dec 03:xx, Copilot) Done but the tag: registry/release.yaml is the one place (id 3.0, name, tag);
+      (9 Dec 03:1x, Copilot) Done but the tag: registry/release.yaml is the one place (id 3.0, name, tag);
       lib/format/licence.lua prints "Release 3.0 (December 2026), built from commit …" under every licence line and
       sets the PDF's subject "[T]-Theory, Release 3.0" (tried on swarm-propagator.pdf: pdfinfo and pdftotext show both);
       check_licences.py --pdfs fails a PDF without it; `make dist` ends with `make manifest`
@@ -10366,7 +10372,7 @@ pm run check:settings: every choice through its select. Best guesses to
       the by-level guess is each level's usual regime. Core.Reading gains it (the reading a function of ω against kv);
       each of the 125 sentences says its regime; with the rank and the damping per level (ISS-130's kernel decision).
       In this release.
-      (9 Dec 03:5x, Copilot) Done but the damping per level: Core.Reading gains `byRegime`, the programme's reading
+      (9 Dec 03:3x, Copilot) Done but the damping per level: Core.Reading gains `byRegime`, the programme's reading
       (`programme_byRegime`; undecided stays a choice); TTheory.Reading.regime (ω against kv) with `fast_travels` (a
       real wavenumber p, ω² = v²(p² + k²)), `slow_screened` (a range 1/κ, ω² = v²(k² − κ²)) and `static_range` (a
       static source screened over 1/k): claim Reading.regime kernel-verified. The sentences say their regime by the
