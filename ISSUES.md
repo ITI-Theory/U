@@ -6379,10 +6379,15 @@ Tasks:
 - [ ] Zenodo: sandbox rehearsal, then live; DOIs everywhere (ISS-001; tokens: AUTHOR, environment
       only, never a file).
 - [ ] The app as a release: the preview line on t-theory.org removed, make app-publish.
-- [ ] At `make dist` (Mon 19): Dist's cheat sheets are old builds (no author, licence or link; the
+- [x] At `make dist` (Mon 19): Dist's cheat sheets are old builds (no author, licence or link; the
       stuff/ one is the one-page card that still says "0 sorries, all 4 obligations closed"): make
       dist refreshes them from the booklets; then `python sherlock/standalone.py` must pass for
       Dist too, and Dist/stuff/README.md's cheat sheet entry is rewritten for the four-page sheet.
+      (9 Dec 02:3x, Copilot) Checked: make dist does refresh them from booklet-gateway.pdf (lib/mk/dist.mk 53, 141,
+      168), and standalone.py already reads Dist's sheets (its DOCS); Dist/stuff/README.md now describes the four-page
+      Gateway booklet (Dist 535cbc9). Dist's PDFs are old only because make dist last ran on 4 Oct: they refresh with
+      the release's own `make dist` (the box above). Before it, the booklet's scale map is generated from the universal
+      model (ISS-130's dial decision).
 - [~] The web site: the notebook link ("ask the theory" first, ISS-109's last gap), the three
       users (U, the scientist), the attribution line. (16 Oct: written, web/home.md; Sherlock's
       presence: 0 gaps. Still, Wed 21: drop the preview line, `make web-publish`, the author
