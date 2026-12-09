@@ -24,6 +24,7 @@ help:
 	$(info   lean-gen    NextKB to Lean, one module per microtheory (MT="BiologyMt ..." limits it))
 	$(info   lean        build the core and all microtheories, one Lean process at a time (hours, several GB))
 	$(info   affidavits  check the affidavits in Affidavits/, after lean; then check and ledger; reports in bld/sherlock/)
+	$(info   aff         every .aff affidavit checked by Lean: frozen blob, quotes, theorems, checks)
 	$(info   check       the claims registry: sources, quotes, cited theorems; affidavits.md, values.md)
 	$(info   ledger      documents' claims about the programme's Lean (all affidavits' documents, or LEDGER_DOCS=...); ledger.md)
 	$(info   delta       ID=<affidavit> [REV=...]: what an edit did to its claims; delta-<ID>.md)
@@ -238,6 +239,19 @@ before-after:
 # USC's one command for every editor (ISS-132): compiler-style findings in bld/sherlock/usc.txt.
 usc:
 	$(PYTHON) usc.py check
+
+# Every affidavit in the `.aff` language (ISS-141; Affidavits/DSL.lean), beside its document: each wrapped in
+# bld/sherlock/aff/ (its `uses` line the import, one line, so Lean's line numbers are the file's plus one) and
+# checked by Lean: the frozen blob, every quote, every cited theorem, every check. One Lean process at a time.
+.PHONY: aff
+aff:
+	cd .. && LEAN_NUM_THREADS=2 lake build Affidavits
+	@mkdir -p ../bld/sherlock/aff
+	@cd .. && for f in $$(git ls-files '*.aff'); do \
+	  out=bld/sherlock/aff/$$(basename $$f .aff).lean; \
+	  { printf 'import Affidavits.DSL %s\n' "$$(sed -n 's/^uses //p' $$f | tr ' \n' '\n\n' | sed '/^$$/d; s/^/import /' | tr '\n' ' ')"; sed 's/^uses /-- uses /' $$f; } > $$out; \
+	  echo "aff: $$f"; (cd sherlock && LEAN_NUM_THREADS=2 lake env lean ../$$out) || exit 1; \
+	done
 
 # The [T]-Theory model as JSON (ISS-136): every claim's computed state and every ledger's verdicts, for
 # every viewer. After `lake build TTLib` (module by module after a change to Claims or Labels).

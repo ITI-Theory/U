@@ -9704,6 +9704,36 @@ map) build on TTLib's concepts; ISS-160 (the app as an interpreter) and ISS-139 
       developmental-weight); four taglines are `hud_line` (F : Cs -> Cs+1, the RG fixed point, Gutenberg-Richter,
       Nash). 145 equations. `make generate` refreshed the mirror; generate_mk.py now writes ISS-140's `manifest`
       target (a hand edit it used to drop).
+- [ ] TTLib 10. THE AFFIDAVIT AS A CONTRACT, IN LEAN: `.aff` beside its document (the author, 22:4x-23:2x: "how do
+      we get the affidavits out of yaml? new dsl?"; "the dsl files ... should live by the md files"; "the
+      affidavit is the contract and the proof ... we could write it first, and then use that to create the lean";
+      "Predicts ... that's a good name for a field"; "Holy Philosophers, BatCode!!! ... ship it"). The name from
+      Me/chats 20261118_215825 ("well, they are Affidavits") and the contract from 20261120_140700 ("Artifact-
+      agnostic .aff (Affidavit) contracts ... bind any text file, MIDI score, or compiled binary ... to Lean 4
+      declarations"). An affidavit is evidence about one frozen version, so it lives beside the document, never in
+      it; git keeps the originals (`git show commit:file`).
+      (9 Dec 23:2x, Copilot) Built: `sherlock/Affidavits/DSL.lean` (the `affidavit` command: the frozen blob
+      checked by git, every quote found, every cited theorem resolved, every `check [...]` decided; a wrong quote,
+      a missing theorem or a false check fails at its line, each tested); `make -C sherlock aff` wraps each `.aff`
+      (its `uses` line the imports) and checks it. The sample: `paper/soma/the-tensor/the-tensor.aff`, P8's ten
+      claims translated from its YAML, passing. Left: (a) `states <prop>`, the contract proper (the cited theorem
+      must prove exactly it, no sorry), so a claim can be written first and its Lean after; (b) `predicts`, with
+      `falsified if` and `against` an observation (TTLib/Observations), and the census counting predictions,
+      falsifiers, met and survived; (c) the symbolic notation (❝quote❞ ¶lines, ∵, ✓ ✗ ◇ ⊬, ⊢, ⊨, ⟦Mt⟧, ∊ ⊑ ⊂, ↻),
+      shown to the author on 9 Dec, as Lean notation; (d) the formal Cyc strings as triples type-checked against
+      TTLib.Cyc; (e) the other 93 affidavits translated, then the YAML and registry.py's checks retired; (f) the
+      chat affidavits in Me (`.aff` already, YAML inside) in the same language.
+      H-AL's review (9 Dec 23:1x, Me/notebooklm/hal-answers/hal-signoff-ttlib-2026-12-09.md): the design matches
+      the author's earlier decisions on all seven points; one correction taken (15/22 was found after the fact and
+      recorded as a prediction to test, not pre-registered: TTLib/Observations/Cosmology.lean reworded). Missed,
+      to hook to TTLib and the `.aff`: the evidence badges (TTLib's labels) on every claim; P3's negative control
+      per co-identification row; provenance and the human authorship attestation in each `.aff`; Moriarty and the
+      BOFH run on TTLib and the `.aff`; the 4x4 author editor (ISS-123); the chat models' triage (ISS-126); the four
+      product interfaces (CLI, VS Code, Neovim, NotebookLM manifest); the theory's structure in TTLib (the levels
+      with their scale time and sign, M11 = M4 x P3 x L1 x C3, the microtheories, the 32 knobs and J_user); a REPL
+      (the author, 27 Nov: "a user can start modelling something, easily ... typelevel design is the goal"); the
+      Einstein backtest run through the new path; Mode 3 hooks (OpenCyc constants as language-free concepts);
+      heart.js driving scale time.
 - [ ] TTLib 7. Links (the author, 21:4x, thoughts): each baseline entry to its OpenStax section (the science books CC
       BY 4.0; Calculus and University Physics CC BY-NC-SA, link only: docs/agent/OPENSTAX-SURVEY.md), with their
       worked exercises; each entry to its references and to the documents that cite it (Sherlock finds them),

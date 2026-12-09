@@ -21,7 +21,8 @@ the statements of `Fishing.Cosmology` and in the papers.
   preferred at 2.8σ to 4.2σ by the supernova sample used.
 
 The predictions: P21's budget Ω_Λ = 7/11, Ω_DM = 3/11, Ω_b = 1/22 (`CosmologicalConstant.lean`); the flat fit
-15/22, pre-registered by Sherlock's fishing (`Fishing.Cosmology.flat_fit`) for the next surveys; P21's
+15/22, found after the fact by Sherlock's fishing (27 Nov, `Fishing.Cosmology.flat_fit`) and
+recorded as a prediction to test against the next surveys, not as a result; P21's
 falsifier, w ≠ -1 at 5σ.
 -/
 
@@ -63,9 +64,9 @@ def Prediction.sigmas (p : Prediction) : ℚ := |p.predicted - p.observation.val
 def pLambda : Prediction := ⟨"p21-omega-lambda", "Ω_Λ = 7/11", 7 / 11, omegaLambda, "P21"⟩
 def pDM : Prediction := ⟨"p21-omega-dm", "Ω_DM = 3/11", 3 / 11, omegaDM, "P21"⟩
 def pB : Prediction := ⟨"p21-omega-b", "Ω_b = 1/22", 1 / 22, omegaB, "P21"⟩
-def pFlatLambda : Prediction := ⟨"flat-omega-lambda", "Ω_Λ = 15/22 (flat; pre-registered)", 15 / 22,
+def pFlatLambda : Prediction := ⟨"flat-omega-lambda", "Ω_Λ = 15/22 (flat; recorded after the fact as a prediction)", 15 / 22,
   omegaLambda, "Fishing.Cosmology.flat_fit"⟩
-def pFlatM : Prediction := ⟨"flat-omega-m", "Ω_m = 7/22 (flat; pre-registered)", 7 / 22, omegaM,
+def pFlatM : Prediction := ⟨"flat-omega-m", "Ω_m = 7/22 (flat; recorded after the fact as a prediction)", 7 / 22, omegaM,
   "Fishing.Cosmology.flat_fit"⟩
 
 def predictions : List Prediction := [pLambda, pDM, pB, pFlatLambda, pFlatM]
@@ -124,7 +125,8 @@ instance : Refutation cB := .of fun h => absurd h (not_le.mpr (lt_trans (by norm
 def cFlat : Claim where
   id := "data.flat-fit"
   text := "Flat, with the shortfall as dark energy: Ω_Λ = 15/22 and Ω_m = 7/22 lie within 0.4σ of Planck 2018 \
-    (pre-registered for the next surveys; post hoc, so not yet evidence)."
+    (found after the fact on 27 Nov and recorded as a prediction for the next surveys: not evidence; a
+    grid of step 1/22 lands this close by chance about 13% of the time)."
   statement := pFlatLambda.sigmas < 0.4 ∧ pFlatM.sigmas < 0.4
 
 instance : Witness cFlat := .of flat_within

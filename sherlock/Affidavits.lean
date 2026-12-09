@@ -1,3 +1,4 @@
+import Affidavits.DSL
 import Affidavits.TheTensor.Score
 import Affidavits.TheTensor.Language
 import Affidavits.TheTensor.Containers
