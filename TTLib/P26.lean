@@ -17,10 +17,11 @@ P26 compiles one emotional score, The River Film, to picture and sound. The scor
 registry's (`registry/scores/river-film.yaml`); the keyframes below are the ones P26 quotes, The
 Tensor's appendix (P8, ×100), so that the paper's statements can be held to them. (Since 9 Dec the
 file is generated from P8's printed chart, ISS-156.) Its shape checks (eleven keyframes of seven modes,
-six phases; at 45 minutes safety 0.20 and fear 0.70). Its thresholds do not: fear never exceeds 0.7
-anywhere (its largest keyframe is 0.70, and the renderer's smoothstep stays between keyframes), so
-T1's condition never holds; T2's holds from the keyframe `t = 0.7` to about `t = 0.725`, so at
-`t = 0.71`, where the paper and the file put it (they read 0.74 until 9 Dec, where it fails). And the file is not The Tensor's appendix: on its own scale it differs
+six phases; at 45 minutes safety 0.20 and fear 0.70), and so do its thresholds since 9 Dec: T1's
+condition, fear reaching 0.7, holds at the keyframe `t = 0.5` (it read "exceeds" before, which fear,
+at most 0.70 everywhere, never does); T2's holds from the keyframe `t = 0.7` to about `t = 0.725`, so
+at `t = 0.71`, where the paper and the file put it (they read 0.74 before, where it fails). And the
+file is not The Tensor's appendix: on its own scale it differs
 from the appendix's table (P8) in safety, curiosity, fear and language. What a listener feels is
 open, as the paper says.
 -/
@@ -103,13 +104,15 @@ instance : Witness cShape := .of shape
 
 def cThreshold1 : Claim where
   id := "P26.threshold-1"
-  text := "Two thresholds, held when crossed: T1 at t = 0.52, when fear exceeds 0.7 while awe \
+  text := "Two thresholds, held when crossed: T1 at t = 0.52, when fear reaches 0.7 while awe \
     rises."
-  statement := ∃ (i : Fin 10) (e : ℚ), 0 ≤ e ∧ e ≤ 1 ∧ 0.7 < between (F i.castSucc) (F i.succ) e
+  statement := ∃ (i : Fin 10) (e : ℚ), 0 ≤ e ∧ e ≤ 1 ∧ 0.7 ≤ between (F i.castSucc) (F i.succ) e
 
-/-- Fear never exceeds 0.70, at a keyframe or between. -/
-instance : Refutation cThreshold1 := .of fun ⟨i, e, h0, h1, h⟩ =>
-  absurd (fear_capped i e h0 h1) (not_le.mpr h)
+/-- At the keyframe t = 0.5 fear is 0.70 (it read "exceeds" until 9 Dec, which fear never does:
+    `fear_capped`). -/
+instance : Witness cThreshold1 := .of ⟨4, 1, by norm_num, le_refl _, by
+  have h : F (4 : Fin 10).castSucc = 50 ∧ F (4 : Fin 10).succ = 70 := by decide
+  rw [h.1, h.2]; norm_num [between]⟩
 
 def cThreshold2 : Claim where
   id := "P26.threshold-2"

@@ -77,12 +77,16 @@ theorem interp_le {a b c p q : Nat} (ha : a ≤ c) (hb : b ≤ c) (hp : p ≤ q)
 
 theorem fear_peaks_at_070 : ∀ f ∈ keyframes, f.F ≤ 70 := by decide
 
-/-- Threshold 1 never fires on the score: between keyframes i and i+1, at
-every rational story-time, fear ×100 is at most 70 (the condition is > 70). -/
+/-- Fear never exceeds 0.70: between keyframes i and i+1, at every rational story-time, fear ×100 is at
+most 70. Under the condition as it read until 9 Dec (F > 0.7), threshold 1 never fired. -/
 theorem threshold1_unreached (i : Nat) (hi : i + 1 < keyframes.length) (p q : Nat)
     (hp : p ≤ q) :
     (keyframes[i]'(by omega)).F * (q - p) + (keyframes[i + 1]'hi).F * p ≤ 70 * q :=
   interp_le (fear_peaks_at_070 _ (List.getElem_mem _)) (fear_peaks_at_070 _ (List.getElem_mem _)) hp
+
+/-- Threshold 1 as it reads since 9 Dec (F ≥ 0.7, the author: "reaches"): it fires at the keyframe
+t = 0.5, where fear is 0.70. -/
+theorem threshold1_reached : (keyframes[5]'(by decide)).F ≥ 70 := by decide
 
 /-- The chart's own T1 condition ("Safety<2, Fear>7"): fear never exceeds 7. -/
 theorem threshold1_chart_unreached :

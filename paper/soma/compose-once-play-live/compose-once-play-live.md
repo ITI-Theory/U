@@ -85,7 +85,7 @@ The River Film is a file in the programme's registry
 (`registry/scores/river-film.yaml`), transcribed from The Tensor's appendix.
 It has eleven keyframes of the seven modes, six phases with a line each
 (*Departure*: "The boat leaves the last town. The journey has begun."), and two
-thresholds, held when crossed: T1 at $t = 0.52$, when fear exceeds 0.7 while
+thresholds, held when crossed: T1 at $t = 0.52$, when fear reaches 0.7 while
 awe rises, and T2 at $t = 0.71$, when language falls below 0.1 and the
 pre-verbal exceeds 0.85. Its nominal length is ninety minutes; any length can
 be compiled.

@@ -82,7 +82,7 @@ A threshold event is declared as:
 
 ```
 THRESHOLD  t = 0.58  FROM: [hypervigilance]  TO: [awe]
-           condition: e_F > 0.7 AND e_A rising
+           condition: e_F >= 0.7 AND e_A rising
            duration: 0.04  (narrow window)
 ```
 
@@ -645,7 +645,7 @@ score:
       t: 0.52
       from_basin: [approach, hypervigilance]
       to_basin: [awe-onset]
-      condition: "F > 0.7 AND A rising"
+      condition: "F >= 0.7 AND A rising"
       instanton_depth: kappa_d
       hold_until_ready: true
 
