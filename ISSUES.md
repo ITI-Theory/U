@@ -4139,6 +4139,10 @@ other work.
       (1 Dec 15:4x, the author's DEV decisions, form 1: probably done: confirmed, ticked)
 - [ ] (ISS-139, 27 Nov) The Field Atlas, Sector V: the path Galactic to Cosmic gains stellar-cluster (the app's route
       changes; Copilot's suggestion), or the sector's prose says "the sector's sequence". One word from the author.
+      The detail (moved from ISS-139, 9 Dec): the sector calls stellar-cluster to cosmic-web (seven) "the registry
+      sequence" of the path, but the path has six (from galactic-disc; stellar-cluster is only on full-atlas); the
+      path's way needs an edge stellar-cluster--galactic-disc. Copilot suggests the path, as the sector is the path's
+      own chapter.
 
 ### To read
 
@@ -6335,6 +6339,9 @@ The READMEs (five in .github-private, two in .github):
 {{Tags area.release}}
 {{Fields date.created=2026-10-16, date.start=2026-10-16, date.end=, epic=ISS-114-release-2026-10-21}}
 
+(9 Dec, the end-of-night review) The October date passed with these boxes open; the release is now Release 3.0,
+the big bang (ISS-132, which this issue feeds), and the open boxes below are its release steps.
+
 Author, 16 Oct 17:40: the current epic is the release of [T]-Theory, on or by 21.10.2026, Zenodo
 included. The printed books available online where needed, not necessarily bought yet, at 0%
 commission. "It's doable, easily."
@@ -6371,6 +6378,9 @@ Tasks:
 - [ ] UAT reading and the app walk (AUTHOR): `HAL uat` runs `uat/checklist.yaml` (the gates, the
       PDFs, the app walk, hardware, decisions).
 - [ ] make dist, checksums, Dist committed (ISS-001).
+      (9 Dec, the end-of-night review, merged from ISS-140) Every book and paper rebuilt first, so that each carries
+      the release line; `make dist` now ends by writing Dist/MANIFEST.yaml; then `check_licences.py --pdfs` and
+      `dist_manifest.py --check` pass.
 - [ ] Zenodo: sandbox rehearsal, then live; DOIs everywhere (ISS-001; tokens: AUTHOR, environment
       only, never a file).
 - [ ] The app as a release: the preview line on t-theory.org removed, make app-publish.
@@ -6392,6 +6402,7 @@ Tasks:
       that, not us), not ordered. The free PDFs are on Zenodo; the print is for those who want
       paper. The Field Atlas at bookfactory later (ISS-040).
 - [ ] Tag U and Dist together; CURRENT.md and the README updated.
+      (9 Dec, the end-of-night review) The tag is v3.0.0 (ISS-140, decided 9 Dec: "Release 3.0 (December 2026)").
 - [ ] Which notebook is the public one (ec1a7e74 or 16368cb3, ISS-113): AUTHOR.
 Progress, 16 Oct (evening): release-check dry run, 21 PASS / 5 FAIL at first, then 24 PASS / 3 WARN /
 2 FAIL after fixes (c27aa69): the Φ slider's Sherlock anchor (renamed Φ THE FIELD), the new area tags,
@@ -6803,8 +6814,8 @@ Monday it's symphonic orchestration". The rule, kept in docs/agent/CURRENT.md an
       of spaces (an impulse through its Snapins, resampled in Live, played by LoadIR). Sherlock's check knows
       alternatives, desks (two on is a problem), Live's own devices and racks; the Music Room shows the desks, the
       lanes and the budget.
-- [ ] AUTHOR: approve or change version 2 (the strip's standard settings; the groups' members; the desks'
-      devices; the delivery loudness).
+- [ ] AUTHOR, on the desk (ISS-081): approve or change the standard's version 2 (the strip's settings, the groups'
+      members, the desks' devices, the delivery loudness). (A pointer since the end-of-night review, 9 Dec.)
 - [x] (20 Oct 02:1x: SSL's 22 and UAD's 30 in Live's list; the standard's desks use Live's names (UAD's are long:
       "UADx API 2500 Bus Compressor"); SSL Native Bus Compressor 2 installed at 02:1x and in Live's list, the SSL glue as planned
       (G3 MultiBusComp for an hour); Sherlock's self-test on Live's names, 15 of 15) The desks' plugin names
@@ -6829,6 +6840,7 @@ Monday it's symphonic orchestration". The rule, kept in docs/agent/CURRENT.md an
       source, or off the standard tracks).
 - [ ] AUTHOR, in Live: the standard as Live's own (a track preset or rack "Soma Standard" in the User
       Library, a template set).
+      On the desk (ISS-081), with the standard's approval (noted in the end-of-night review, 9 Dec).
 - [x] (19 Oct 23:4x: sherlock/studio.py, `make -C sherlock studio [SET=<set.als>] [TRACKS=<regex>]`: reads a Live set (gzipped
       XML, racks' branches in order), and per standard track, group, return and the master says a slot missing or out of
       order (problems), an undeclared device (a proposal to the author), and on or off (shown, never judged); a device
@@ -6848,6 +6860,7 @@ Monday it's symphonic orchestration". The rule, kept in docs/agent/CURRENT.md an
 - [ ] The test of one track, by the author's hands: a violin to standard (Serum 2, Snap Heap, the desk's
       strip) in the Violins A group (Snap Heap on): Live passes the macros and the CC lanes, the CPU of the
       chain. (Corrected 19 Oct: Phase Plant takes no audio, so not "Serum 2 into Phase Plant".)
+      On the desk (ISS-081), with the standard's approval (noted in the end-of-night review, 9 Dec).
 
 **Live and the River Film**
 - [ ] HAL: `uat/RC3/hal-live-workflow-2026-10-19.md` (what the author decided in the chats; Live's
@@ -6902,8 +6915,7 @@ Monday it's symphonic orchestration". The rule, kept in docs/agent/CURRENT.md an
       control's section and name, declared homes where the standard decided; lib/audio/console_index.py, `make console-index`
       (a self-test of the placing): 58 plugins from about 2,000 presets in Me/music/console (private): homes Dynamics 14,
       Space 14, EQ and filter 13, Wrong 9, Drive 5, Out 2, Source 1) A private index of the NKS plugins by section (Me), the console's data.
-- [ ] AUTHOR: the Studio manuals notebook (OneDrive\lib\manuals and its README; SSL's guides as web
-      sources); UAD's and Melodyne's manuals into the folder once installed.
+- [ ] AUTHOR, on the desk (ISS-081): the Studio manuals notebook. (A pointer since the end-of-night review, 9 Dec.)
 
 **The pipeline**
 - [ ] The workflow as a graph of assets, each registered once and reused (a film frame a book
@@ -9439,10 +9451,8 @@ registry 1 of 1. Outside U, not yet: the org page and Dist's README.
       the six paths they name (Organism to Dyadic Care, Performance Ensemble, Engineered Agent Network, Assembly to
       Institution, Geological to Stellar, Galactic to Cosmic) by label and levels against registry/paths; Sector V's
       Planck 2018 values and the 7/11, 3/11 agree with the papers. 495 checks.
-- [ ] AUTHOR (Sector V, S1): the sector calls stellar-cluster to cosmic-web (seven) "the registry sequence" of the path
-      Galactic to Cosmic, but that path has six (from galactic-disc; stellar-cluster is only on full-atlas). Either the
-      path gains stellar-cluster (an edge stellar-cluster--galactic-disc; the app's route changes) or the prose says
-      "the sector's sequence". Copilot's suggestion: the path, as the sector is the path's own chapter.
+- [ ] AUTHOR, on the desk (ISS-081): Sector V's path, one word (stellar-cluster on the path, or the prose says
+      "the sector's sequence"). (A pointer since the end-of-night review, 9 Dec; the detail moved to the desk.)
 - [x] (27 Nov) The Field Atlas's theory chapters 4, 4a, 5, 6 (10 claims). Caught: ch. 4 read the eleven's blocks
       against the papers (P3 "a spatial vacuum block" for dark matter, L1 "a line factor", C3 the dark-energy block);
       the papers: P3 the propagator, L1 the limbic axis, C3 the cortex, X7 = P3 x L1 x C3 the compact seven behind 7/11,
@@ -9506,8 +9516,8 @@ generated, not in git ... so we must export as artifacts ... am i right?"
       check_licences.py --pdfs fails a PDF without it; `make dist` ends with `make manifest`
       (paper/scripts/dist_manifest.py writes Dist/MANIFEST.yaml: 116 files, sha256, each PDF's release and commit
       read from its own text; `--check`). Tried and removed (105 of today's PDFs predate it); BUILD.md rule 4d.
-- [ ] At the release: rebuild every book and paper, `make dist` (writes Dist/MANIFEST.yaml), `check_licences.py
-      --pdfs` and `dist_manifest.py --check` pass, then tag v3.0.0 on U and Dist.
+      The tag and the rebuild are the release's own steps: ISS-114's "make dist" and "Tag U and Dist" boxes (merged
+      there in the end-of-night review, 9 Dec).
 - [ ] The public models as a Lake package, built at the release.
 - [ ] (author, 27 Nov 21:5x: "where is the big lean code that has the cyc kb? ... this should be a library, no?") Yes.
       Today OpenCyc is a Lake library only inside the sherlock package (lakefile.toml: Cyc committed; CycKB, CycRules,
