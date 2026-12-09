@@ -4,8 +4,8 @@ document: P11
 title: The Zoomable Universal Somatic Field
 source:
   file: paper/soma/zoomable-somatic-field/zoomable-somatic-field.md
-  commit: 3644f267
-  sha256: 0fc6b7756f20f79cb0b9014aa7e2978253d10d5d05713afb1b5dde6cf1d0a902
+  commit: 68366249
+  sha256: 27f9971349f03c46ce54bf385a6cdc9af35d25da9ac1e04d09f23decf5cf4349
 microtheories:
   ZoomableSomaticFieldMt: the paper's claims about consciousness, typed
 lean:
@@ -26,8 +26,9 @@ symbols:
   dxdt: '1'
 equations:
   - id: Q1
-    quote: $(\nabla^2 + k^2)G(x,x') = -\delta(x-x')$
+    quote: the Helmholtz Green's function {{Eq master-helmholtz}}
     lines: [11]
+    cites: master-helmholtz   # since 9 Dec the abstract cites TTLib's entry; the twin checks that entry
     twin: k**2*G = delta3
     note: the Helmholtz equation term by term (the Laplacian has the units of k squared); G is 1/m in three dimensions
   - id: Q2
@@ -96,18 +97,18 @@ claims:
     disposition: open
   - id: D4
     levels: [nuclear, atomic]
-    quote: from $N \approx 10^2$ at nuclear scale
-    lines: [27, 344, 440, 465]
+    quote: from $N \approx 10^5$ at nuclear scale
+    lines: [27, 359, 456, 481]
     kind: internal-duplicate-mismatch
-    finding: equation (10) and the abstract give 10^2 at Scale 2; the Scale 2 entry gives 10^5 (10^2 is Scale 3's value)
-    verdict: contradicted
+    finding: equation (10) (TTLib's mind-rank, built from its data) and the abstract give 10^5 at Scale 2, as the Scale 2 entry does; 10^2 is Scale 3's per-atom value
+    verdict: confirmed
     label: kernel-verified
-    lean: Affidavit.ZSF.Numbers.nuclear_rank_differs
-    check: [{template: ne, args: [1e2, 1e5]}]
+    lean: Affidavit.ZSF.Numbers.nuclear_rank_agrees
+    check: [{template: eq, args: [1e5, 1e5]}]
     values:
-      - {quantity: USF-MindRank-Scale2, value: 1e2}
       - {quantity: USF-MindRank-Scale2, value: 1e5}
-    disposition: open
+      - {quantity: USF-MindRank-Scale2, value: 1e5}
+    disposition: fixed 9 Dec (ISS-139, $h; it read 10^2, Scale 3's value copied)
   - id: D5
     levels: [stellar]
     quote: $N \approx 10^7$ oscillation modes

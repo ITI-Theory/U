@@ -57,17 +57,16 @@ theorem molecular_limbic_eight_orders : (-1 : Int) - (-9) = 8 ∧ (8 : Int) ≠ 
 
 /-! ## Values given twice -/
 
-/-- Equation (10): mind rank N(σ) as a power of ten at σ = 2, 6, 15. -/
-def equation10 : List (Nat × Nat) := [(2, 2), (6, 14), (15, 11)]
+/-- Equation (10): mind rank N(σ) as a power of ten at σ = 2, 6, 15 (since 9 Dec TTLib's mind-rank). -/
+def equation10 : List (Nat × Nat) := [(2, 5), (6, 14), (15, 11)]
 
-/-- The same ranks in the catalogue's "Mind matrix" entries (lines 440, 465,
-536, 731), with Scale 3 (atomic) for comparison. -/
+/-- The same ranks in the catalogue's "Mind matrix" entries, with Scale 3 (atomic) for comparison. -/
 def catalogueRank : List (Nat × Nat) := [(2, 5), (3, 2), (6, 14), (15, 11)]
 
-/-- Equation (10) and the abstract give N ≈ 10² at Scale 2 (nuclear); the
-Scale 2 entry gives 10⁵. Scales 6 and 15 agree; 10² is Scale 3's value. -/
-theorem nuclear_rank_differs :
-    (equation10.filter fun (s, e) => catalogueRank.lookup s != some e) = [(2, 2)] ∧
+/-- Equation (10) and the catalogue agree at every scale (until 9 Dec equation (10) and the abstract gave
+10² at Scale 2, Scale 3's value). -/
+theorem nuclear_rank_agrees :
+    (equation10.filter fun (s, e) => catalogueRank.lookup s != some e) = [] ∧
     catalogueRank.lookup 3 = some 2 := by
   decide
 
