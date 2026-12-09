@@ -44,8 +44,9 @@ eleven dimensions decomposed as $4 + 3 + 1 + 3$, spacetime, the propagator, the 
 [@P21].
 
 **The method's verdict.** The counts are arithmetic and kernel-checked; that the dimensions are these is the
-programme's modelling choice, and the master equation's sign is still open (`COID-GRAV-1`). Labels:
-`kernel-verified` for the counts, `interpretive` for the reading.
+programme's modelling choice. The master equation's sign is read by regime (decided 9 December 2026): a
+disturbance faster than a level's own frequency $kv$ oscillates, a slower one is screened (`TTheory.Reading.regime`).
+Labels: `kernel-verified` for the counts and the regimes, `interpretive` for the reading.
 
 ## The zoom: one equation at every scale {#sec:bg-zoom}
 
@@ -53,8 +54,8 @@ programme's modelling choice, and the master equation's sign is still open (`COI
 theory's parameters change as the scale changes [@wilson1971].
 
 **In [T]-Theory.** The zoom operator: the same equation at every scale from the Planck length to the cosmic
-horizon, with a scale-dependent $k(\sigma)$, and the dial continuous between named positions [@P11]. The paper's
-abstract says twenty-one scale levels and its body twenty: one count to settle (ISS-130).
+horizon, with a scale-dependent $k(\sigma)$, and the dial continuous between named positions [@P11]: twenty-one levels, $\sigma = 0$ to $20$, the universal
+catalogue the papers count (settled 9 December 2026; the Field Atlas counts its own thirty-one, a finer model).
 
 **The method's verdict.** The level hierarchy is a formal structure in Lean; that one response grammar holds at
 every level is an organising idea, testable level by level. Labels: `kernel-verified` for the
@@ -91,7 +92,10 @@ response to a mass.
 
 **The method's verdict.** `COID-GRAV-1`: exploratory, scope S1, five open assumptions. The first is the sign:
 the documents write $+k^2$ (a wavenumber, oscillation) where gravity needs $-k^2$ (a mass, decay), and the
-equation census found the source term written with three different signs. `COID-GRAV-2` adds the bound on a
+equation census found the source term written with three different signs. The sign is now read by regime
+(decided 9 December 2026): both forms come from the time-dependent master equation, the oscillating one for a
+disturbance faster than $kv$, the screened one for a slower or static source, and on gravity's own levels $k = 0$,
+where the two coincide with Newton (`TTheory.Reading`). `COID-GRAV-2` adds the bound on a
 massive graviton from gravitational waves, $m_g \le 1.27 \times 10^{-23}$ eV/$c^2$, which limits how large $k$
 can be where gravity is measured. Labels: the physics `kernel-verified`; the reading
 `open-hypothesis`.
@@ -107,8 +111,10 @@ $\tau_m = 1/kv$.
 
 **The method's verdict.** `COID-KG-1`: exploratory, S1, two open assumptions. The Lean shows that the kernel
 does not solve the real-time equation: it is the field's Euclidean correlation, right in imaginary time and
-wrong when read as a memory in real time, which would need a damping term the master equation does not have.
-Labels: the finding `kernel-verified`; the memory reading `open-hypothesis`.
+wrong when read as a memory in real time. Both readings are kept (decided 9 December 2026): as a memory in real
+time the kernel is the damped equation's, a term $\gamma\partial_t\varphi$ added, whose solutions are proved to decay
+as $e^{-\gamma t/2}$; whether the field is damped so is open. Labels: the findings `kernel-verified`; the memory
+reading `open-hypothesis`.
 
 ## A fifth dimension: Kaluza and Klein {#sec:bg-kk}
 
@@ -129,11 +135,13 @@ the witness for the sign of $k^2$ above: one row's theorem closing another's ope
 **The idea.** In Friedmann's cosmology the energy fractions add to one, $\Omega_\Lambda + \Omega_m + \Omega_r
 + \Omega_K = 1$. Planck 2018 measures $\Omega_\Lambda = 0.6847 \pm 0.0073$ [@planck2018cosmology].
 
-**In [T]-Theory.** Dimension counting: $\Omega_\Lambda = 7/11$, $\Omega_c = 3/11$, $\Omega_b = 1/22$.
+**In [T]-Theory.** Dimension counting: $\Omega_\Lambda = 7/11$, $\Omega_c = 3/11$, $\Omega_b = 1/22$, read as the leading
+order, the ideal value before its corrections, as Boyle's law is for a real gas.
 
-**The method's verdict.** `COID-COSMO-1` is falsified: $7/11 = 0.636$ lies 6.6σ below Planck, and the three
-fractions sum to $21/22$, a shortfall. `COID-COSMO-2` pre-registers the flat closure, $\Omega_\Lambda = 15/22
-= 0.682$, within 0.4σ of Planck; but a grid of 22nds comes that close to any value about 13 per cent of the
+**The method's verdict.** `COID-COSMO-1`, read as exact, is falsified: $7/11 = 0.636$ lies 6.6σ below Planck,
+7.1 per cent low, and the three fractions sum to $21/22$, a shortfall, not a fit; as the leading order it stands,
+with its correction (the $G_2$ moduli) open. `COID-COSMO-2` pre-registers the flat closure, $\Omega_\Lambda = 15/22
+= 0.682$, a reading proposed in the AI-assisted analysis, within 0.4σ of Planck; but a grid of 22nds comes that close to any value about 13 per cent of the
 time, so the next surveys decide. `COID-COSMO-3`, the fractions fixed at every epoch, is falsified: it would
 leave the universe no decelerating era. Labels: the arithmetic `kernel-verified`; the counting
 `open-hypothesis`.
@@ -279,7 +287,7 @@ predict new facts or only absorb old ones [@lakatos1978methodology].
 data.
 
 **The method's verdict.** The failure ledger is public: two of the programme's rows are falsified (the budget
-$7/11$, and fractions fixed at every epoch), and the flat closure $15/22$ is registered for the next surveys
+$7/11$ read as exact, and fractions fixed at every epoch), and the flat closure $15/22$ is registered for the next surveys
 instead of being counted as a success (see the cosmological budget in the physics chapter). Label
 `interpretive`.
 

@@ -4832,14 +4832,11 @@ extension is wanted as the back door for distribution, after Mk 1.
 - [ ] Marketplace pre-release and Open VSX (publisher account, screenshots, a public build).
       (14 Oct, prepared: CHANGELOG.md, homepage, bugs, gallery banner; the README's two screenshots
       and settings current. Left for the author: the publisher accounts and the decision to publish.)
-- [ ] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
-      or to route elsewhere (implemented, parked, discarded):
-      20260515_235128 lean-scribe-plugin: Lean Scribe as a plugin project, starting from the paper written; three
-        writing styles.
 - [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260515_235128
       lean-scribe-plugin: open. Lean Scribe as a plugin project with three writing styles (the app's SCRIBE,
       scribe.js, is a read-only reader).
-
+      MERGED here (9 Dec, the end-of-night review): the G1 box of 29 Nov that listed this thread as "not yet written
+      in", the same thread twice.
 ---
 
 ## ISS-091: The chest strap: heart rate, HRV and breathing from a real strap — CLOSED
@@ -5208,25 +5205,20 @@ filing for SOMAGRAM, check before a commercial cover).
 - [ ] The author's cut (numbers from the contact sheet).
 - [ ] The author's shoot with SNAP: the cathedral (calm, one thought, it grows, seven, the
       echo) and the palace's cosmos floor with the field at full.
-- [ ] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
-      or to route elsewhere (implemented, parked, discarded):
-      20260605_204722 art-and-drift: An art project (drones, the Eiger, Wagner); geology and biology as branching
-        histories; the USM pun (JohnsonUSM, CarterUSM).
-      20261006_190130 art-book: The art book and the A3 landscape budget.
-      20260501_04 mountain-cinema: 3D projection under a tarp on a mountainside at night: hologauze, projector,
-        carrying it up.
-      20260506_05 mountain-installation: The mountain installation: the studio carried up, the furniture, drone and
-        photogrammetry, neuro-phenomenology as its name.
-      20260506_05 art-movement: Art by instructions, a type generator, the manual compiled with its proof as its
-        hash; the neuro-symbolic art movement; where [T]-Theory is going; the gateway drug into pure Lean.
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261006_190130
       art-book: built. The Field Atlas, A3 landscape for printfactory.ch (Part2/book/field-atlas).
+      MERGED here (9 Dec, the end-of-night review): the G1 box of 29 Nov that listed this thread as "not yet written
+      in", the same thread twice.
 - [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260506_05
       art-movement: partly built. Field Realism, the art movement, is written (Part2/book/t-theory); not built: art
       by instructions, a type generator, the manual compiled with its proof as its hash.
+      MERGED here (9 Dec, the end-of-night review): the G1 box of 29 Nov that listed this thread as "not yet written
+      in", the same thread twice.
 - [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260501_04
       mountain-cinema, 20260506_05 mountain-installation and 20260605_204722 art-and-drift: the author's. The
       projection under a tarp, the installation carried up, the drones and the Eiger.
+      MERGED here (9 Dec, the end-of-night review): the G1 box of 29 Nov that listed this thread as "not yet written
+      in", the same thread twice.
 
 ## ISS-098: Levels of visualisation, by viewer (double dispatch) — CLOSED
 {{Tags area.visualize, area.app, area.books}}
@@ -5911,14 +5903,12 @@ grammar's three gaps closed by it.
 - [ ] Next: the levels view in the shell (fix 4), after the author's walk (UAT, `uat/checklist.yaml`).
 - [~] The art pass (fix 10), starting with the palace (and the cathedral's pale 3D stone). (16 Oct:
       the palace and the cathedral done, to the great hall's standard; the other places next.)
-- [ ] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
-      or to route elsewhere (implemented, parked, discarded):
-      20260825_025816 poke-table: BRECVEMA as input or response; a poke button per level; a belief as a poke; fight,
-        flight, freeze as different Green's functions.
 - [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260825_025816
       poke-table: partly built. BRECVEMA sits under POKE ▾ (MECHANISMS, explorer.js) and there is a POKE at every
       level; not built: a belief as a poke; fight, flight and freeze as different Green's functions (the mini golf
       has them as basins, minigolf3d.js, not as propagators).
+      MERGED here (9 Dec, the end-of-night review): the G1 box of 29 Nov that listed this thread as "not yet written
+      in", the same thread twice.
 
 ## ISS-106: Where could [T]-Theory have an impact? Einstein, wormholes, and a casino survey — CLOSED
 
@@ -6286,14 +6276,12 @@ clear of therapy claims.
       .mid files to drop in later.
 - [x] The pitch, written: "create a new universe", humorous, labelled. (16 Oct: web/PITCH.md,
       the author's words, then the score-to-universe generator, `speculative`.)
-- [ ] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
-      or to route elsewhere (implemented, parked, discarded):
-      20260928_223150 se-fusion: SpaceEngine in 3D fused with his photos; holo-gauze; several projectors; the PC.
-      20260511_09 mandelbrot-music: 3D Mandelbrots synced to music, now or on a later rig.
 - [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260511_09
       mandelbrot-music and 20260928_223150 se-fusion: open. The Mandelbulb is in the tunnel (tunnel3d.js) and the
       show pokes on each drop (show.js); not built: the Mandelbulb synced to the music, and SpaceEngine in 3D fused
       with the author's photos (the author's rig).
+      MERGED here (9 Dec, the end-of-night review): the G1 box of 29 Nov that listed this thread as "not yet written
+      in", the same thread twice.
 
 ## ISS-113: The organisation's READMEs, and the old jokes worth keeping — CLOSED
 
@@ -6728,19 +6716,14 @@ feelings can drive named parameters rather than guessed CCs, and presets can be 
 - [x] (27 Nov) The chats' threads queued here (`chats.py route`, checked against this issue): 20261006_190130 music-score, 20261016_220251 day-to-orchestra, 20261017_134719 score-196, composer-conductor,
       split-counterpoint, morph-scales, sources-structure, 20261019_174001 suite-structure, 20261109_001116
       emotion-to-music and wall-of-sound-knob.
-- [ ] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
-      or to route elsewhere (implemented, parked, discarded):
-      20260830_153930 nks-desk: An NKS screen and eight knobs without Push: tablet, X-Touch Minis, the M32, the ERAE
-        2; NKS for Live's own browser.
-      20261018_220300 scaler-nks: An NKS library for Scaler 3, like the one for Serum 2.
-      20261020_124851 field-to-score: From the day's emotion knobs and heart rate to a score: MIDI first, the
-        pipeline in steps.
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261017_134719
       composer-conductor: built. Compose once, play live: the composer at compose time, the conductor at play time
       (paper/soma/compose-once-play-live).
 - [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260830_153930
       nks-desk and 20261018_220300 scaler-nks: partly built. NKS presets are read (lib/audio/nks.py, make nks); not
       built: the NKS screen with eight knobs (X-Touch Minis, the ERAE), a library for Scaler 3.
+      MERGED here (9 Dec, the end-of-night review): the G1 box of 29 Nov that listed this thread as "not yet written
+      in", the same thread twice.
 - [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261006_190130
       music-score, 20261017_134719 score-196, sources-structure, split-counterpoint and morph-scales,
       20261019_174001 suite-structure: the author's, with the studio standard's lanes (registry/studio) and the
@@ -6750,6 +6733,8 @@ feelings can drive named parameters rather than guessed CCs, and presets can be 
       field-to-score, 20261109_001116 wall-of-sound-knob and emotion-to-music: open. MIDI out exists (midi-out.js,
       music-score.js); not built: the day's knobs and heart rate to a score, the 0-10 wall-of-sound knob, the
       emotion knobs driving timbre and morphing with their equations.
+      MERGED here (9 Dec, the end-of-night review): the G1 box of 29 Nov that listed this thread as "not yet written
+      in", the same thread twice.
 
 ## ISS-119: The film written up: a paper (P26) and its chapter in Music and the Arts — ON-HOLD (after ISS-164, the audio architecture)
 
@@ -6941,17 +6926,13 @@ Monday it's symphonic orchestration". The rule, kept in docs/agent/CURRENT.md an
 - [x] (27 Nov) The chats' threads queued here (`chats.py route`, checked against this issue): 20261111_003044 studio-screens and controllers, 20261017_213255 emotion-mixer, 20261019_202005 synth-as-fx,
       20261111_011130 dj-routing and controller-cheatsheet, 20261008_190711 music-studio, 20261109_001116
       reading-workflow, 20261113_211502 guitar-rig.
-- [ ] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
+- [x] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
       or to route elsewhere (implemented, parked, discarded):
       20260516_230924 twisters: The Midi Fighter Twisters in BOME.
       (29 Nov 23:4x) twisters routed implemented: registry/audio/console.yaml (two Twisters on screen); the BOME
       session was hardware debugging.
-      20260813_010131 music-mini-pc: A music-only mini PC (Live, Traktor, Pro Tools, Cubase, Phase Plant, Serum) on
-        battery; a 10-inch screen; the projector for programming.
-      20260927_152827 motu-live: Routing the MOTU 8A in Live; a volume limit for the active monitors; cue out to the
-        headphone amp.
-      20260509_08 track-plan: A production plan in four phases (the engine, harmony with Scaler, the ear candy, the
-        arrangement).
+      (9 Dec, the end-of-night review) Done: twisters implemented; music-mini-pc, motu-live and track-plan each
+      have their own box below (G9's, 30 Nov), so their copies here are removed.
 - [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260509_08
       track-plan, 20260813_010131 music-mini-pc, 20260817_173527 controllers, 20260927_152827 motu-live,
       20261008_190711 music-studio, 20261111_003044 studio-screens and controllers, 20261111_011130 dj-routing and
@@ -7137,20 +7118,20 @@ the theme instead of inventing notes); 3 the orchestration and the printed score
       the production plan (Phase Dot, 9 May), Push 2 and Scaler 3 (17 Aug), the music-only mini PC (13 Aug); and two
       from 18 Nov, not built: a movement's brief as a requirement in Lean with its check ("the foam as early-60s surf
       music"; Sherlock on scores), and copyright when a movement is "inspired by" a song or person.
-- [ ] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
-      or to route elsewhere (implemented, parked, discarded):
-      20261020_124851 tune-copyright: Is a hummed, recorded tune the author's own.
-      20261118_215825 sherlock-on-music: Sherlock on music scores: a requirement in a Lean file and its check.
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261020_124851
       the-hook and voice-seed: built 29 Nov. The hook from the author's voice to a theme and a piece
       (Me/music/hook.py, make hook-ready); the spoken tour as the seed is the first session's to try.
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261118_215825
       sherlock-on-music: built. The score as a Lean requirement with its check (the River Film's score,
       paper/proofs/Movie.lean; TTheory/P25.lean).
+      MERGED here (9 Dec, the end-of-night review): the G1 box of 29 Nov that listed this thread as "not yet written
+      in", the same thread twice.
 - [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261020_124851
       tune-copyright, 20261023_202404 voice-to-song, 20261101_161018 voice-orchestra, 20261113_110301 vocal-models,
       text-to-song and text-to-song-rule, 20261118_215825 symphony-before-release: the author's sessions (from 1
       Dec, Ableton set up). Melodyne is in the first session's steps (Me/music/README.md).
+      MERGED here (9 Dec, the end-of-night review): the G1 box of 29 Nov that listed this thread as "not yet written
+      in", the same thread twice.
 
 ## ISS-125: Scenes, recorded once: the 30-minute film "Be the size" and the tours from the same scenes — ON-HOLD (after ISS-164, the audio architecture)
 
@@ -7434,17 +7415,6 @@ directly or through a core; 26 Nov, USC as Sherlock and MTC, the `{{usc:...}}` t
       drifted or superseded -> discarded with the reason. `lake env lean sherlock/ChatCoverage.lean`: 428 of 428
       threads covered, every route decided by Lean (the issues model and git). The author may re-route any thread
       (`chats.py route`); the coverage is recomputed.
-- [ ] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
-      or to route elsewhere (implemented, parked, discarded):
-      20261122_173241 generate-equations: Turn USC from a check into a generator: find new equations and
-        relationships (the acorn; Penrose's book).
-      20261123_171439 md-to-lean: Each Markdown file compiles to a Lean file in the build directory, in a Lake
-        library.
-      20261126_140957 old-proofs-emf: Redo old proofs such as Einstein's 3D to 4D with the 3D EMF added.
-      20261126_140957 new-physics: Quantum gravity and new physics 'for free' as a test of the theory (find treasure
-        or the flaw).
-      20261126_140957 nlm-format: The format for NotebookLM once tagged: Markdown, a USC manifest and an open agenda
-        (not PDF, N3 or Lean).
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260605_204722
       combine-two-models and 20260612_184004 federated-to-one: built. The papers' Lean as one model (TTheory/, one
       Lake library importing them; sherlock/ChatQueries.lean asks it).
@@ -7454,9 +7424,13 @@ directly or through a core; 26 Nov, USC as Sherlock and MTC, the `{{usc:...}}` t
 - [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261122_173241
       generate-equations, 20261126_140957 old-proofs-emf and new-physics: open (USF research). USC as a generator of
       new equations; Einstein's 3D to 4D redone with the 3D EMF; quantum gravity as a test.
+      MERGED here (9 Dec, the end-of-night review): the G1 box of 29 Nov that listed this thread as "not yet written
+      in", the same thread twice.
 - [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261123_171439
       md-to-lean: partly built. The chats and the issues compile to Lean (chats.py claims_lean, issues_lean) and the
       books are modelled (TTheory/Books); not built: each Markdown file to a Lean file in the build directory.
+      MERGED here (9 Dec, the end-of-night review): the G1 box of 29 Nov that listed this thread as "not yet written
+      in", the same thread twice.
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261126_140957
       architecture-md: open. docs/SHERLOCK.md has USC's working record; no ARCHITECTURE.md with Sherlock, the
       linker, MTC, Moriarty, the tags and the visual audit.
@@ -7475,6 +7449,8 @@ directly or through a core; 26 Nov, USC as Sherlock and MTC, the `{{usc:...}}` t
       NotebookLM login has expired (`notebooklm login`, for the author); then `make -C Me/notebooklm load
       NB=HAL-THEORY GROUPS=packs` and delete the hand-made source. The scope check's own pack waits on
       HAL-UAT's decision (ISS-145).
+      MERGED here (9 Dec, the end-of-night review): the G1 box of 29 Nov that listed this thread as "not yet written
+      in", the same thread twice.
 
 ## ISS-127: USM as a model: what the Soma Machine shows, and its options from 4D up — CLOSED
 {{Tags area.app, area.sherlock, area.visualize, project.soma-field-operator}}
@@ -8937,6 +8913,12 @@ the chats are full of, and what a course reader lacks.
       Me/chats/affidavits/concepts.yaml) instead of by month; each entry: the standard idea (cited, not from
       the chats), its role in [T]-Theory (the papers, the Lean, the method's row if there is one), where it
       was discussed (chat and prompts), and its evidence label.
+      (9 Dec 03:5x, Copilot) The entries brought to tonight's decisions: the field (the sign read by regime), the zoom
+      (twenty-one levels, the universal catalogue; the Atlas's thirty-one a finer model), Green's functions (the sign
+      by regime; gravity's levels k = 0), Klein-Gordon and memory (both readings; the damped extension proved, its
+      application open), the budget (7/11 the leading order, falsified only as exact; 15/22 the AI-assisted
+      analysis's candidate) and the ledger line. TTheory/Books/Background.lean's c9 carries the damping proofs (still
+      open, as labelled). The book builds. Left: entries for concepts not yet covered.
 - [ ] Checked, not copied: the chats' explanations contain errors the fishing found (the memory kernel, the
       sign of k², exp(-2S) called an amplitude); every entry gets Sherlock's affidavit, and where a method row
       exists (sherlock/Fishing) the entry states the row's verdict, not the chat's.
@@ -8958,19 +8940,19 @@ the chats are full of, and what a course reader lacks.
       theory). AUTHOR: confirm.
 - [x] (27 Nov) Queued here: 20260807_144656 public-notebook and 20260807_144833 ask-the-theory ('come and ask the
       theory': a public notebook with a few sources instead of fifty).
-- [ ] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
+- [x] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
       or to route elsewhere (implemented, parked, discarded):
-      20260810_025721 reader-questions: How long the programme would have taken before AI; reader questions (social
-        clubs, rock and roll, instantons, 140 BPM, THC).
       20261127_033130 chats-to-course: Another AI's reading of the chats, from chaos to order: the course's
         background.
       (29 Nov 23:4x) chats-to-course routed implemented: it is this book (books/T-Theory/background).
-- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260807_144656
-      public-notebook and 20260807_144833 ask-the-theory: built. MOTHER, the public notebook
-      (apps/instrument/mother/README.md), 'ask the theory' first in the presence (registry/presence.yaml, ISS-111).
+      (9 Dec, the end-of-night review) Done: chats-to-course implemented; reader-questions has its own box below
+      (G9's, 30 Nov), so its copy here is removed.
 - [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260810_025721
       reader-questions: open. The readers' questions (how long the programme would have taken before AI, and others)
       as a page.
+- [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260807_144656
+      public-notebook and 20260807_144833 ask-the-theory: built. MOTHER, the public notebook
+      (apps/instrument/mother/README.md), 'ask the theory' first in the presence (registry/presence.yaml, ISS-111).
 
 ## ISS-135: Ideas from the chats waiting for a home (the loose ends no issue covered) — OPEN
 {{Tags area.sherlock}}
@@ -9291,11 +9273,10 @@ Sherlock could check), and whom to approach and how. The threads, queued here:
       the title and DOI from the affidavit and Dist/PAPERS.yaml, then what is proved, derived, open and refuted, each
       claim in the paper's words with its state from the kernel (bld/usc/model.json); the paper's own `ai-use:` when it
       has one; what only the author can say marked [AUTHOR: ...]. Example: bld/sherlock/cover-letters/zoomable-somatic-field.md.
-- [ ] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
-      or to route elsewhere (implemented, parked, discarded):
-      20260817_173527 juslin-email: An email to Patrik Juslin about BRECVEMA; his current work.
 - [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260817_173527
       juslin-email: the author's. An email to Patrik Juslin about BRECVEMA.
+      MERGED here (9 Dec, the end-of-night review): the G1 box of 29 Nov that listed this thread as "not yet written
+      in", the same thread twice.
 
 ## ISS-138: First impressions: polish before "please review" — IN-PROGRESS
 {{Tags area.release}}
@@ -10123,18 +10104,15 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       coverage findings the editors read); it writes tags.txt now.
 - [ ] The binary: `lean_exe sherlock` (`--json`, `--lsp`); the editors call it.
 - [ ] The YAML and the app's data generated from the model; `Usm` reads it.
-- [ ] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
-      or to route elsewhere (implemented, parked, discarded):
-      20261127_033130 model-t-theory: Model the levels, and [T]-Theory itself, fully in Lean: the chats' theory as a
-        model.
-      20261127_033130 nextkb-frames: NextKB's frame and model extraction, QP and analogical processing in Lean (23
-        Nov): read the chats again.
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261127_033130
       model-t-theory: built. The levels and [T]-Theory as a Lean model (TTheory/).
+      MERGED here (9 Dec, the end-of-night review): the G1 box of 29 Nov that listed this thread as "not yet written
+      in", the same thread twice.
 - [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261127_033130
       nextkb-frames: partly built. NextKB's lexicon is used (TTheory/Experiments/ControlledEnglish.lean); not built:
       frame and model extraction, QP and analogical processing in Lean.
-
+      MERGED here (9 Dec, the end-of-night review): the G1 box of 29 Nov that listed this thread as "not yet written
+      in", the same thread twice.
 - [x] (1 Dec 01:17, the author in the changing room in a pulsar's costume: "at big scales, things take billions of years
       to change ... is there a relativistic XYZ happening? ... it's fast for them ... [T]-Theory relativity? ... maybe
       this should be in a proof in papers ... if important, should be elevated") Scale time, kept apart from

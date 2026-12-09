@@ -98,8 +98,11 @@ opaque row9 : Prop
 
 def c9 : Claim where
   id := "Background.kg-memory"
-  text := "The kernel read as a memory in real time (it would need a damping term)."
-  statement := row9
+  text := "The kernel read as a memory in real time: the damped equation's (a term γ∂ₜφ added), whose \
+      solutions are proved to decay as e^{-γt/2}; whether the field is damped so is open (decided 9 Dec: both \
+      readings kept)."
+  statement := (Nonempty (type_of% @Fishing.KleinGordon.damped_solves) ∧
+    Nonempty (type_of% @Fishing.KleinGordon.damped_envelope)) ∧ row9
 
 opaque row10 : Prop
 
