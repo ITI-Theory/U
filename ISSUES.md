@@ -8975,6 +8975,15 @@ here so that none is lost and each is decided once: give it an issue of its own,
 or drop it with a reason (AUTHOR; `chats.py route STAMP THREAD DISPOSITION [REF]` moves the thread). Each
 appears, with its fate, in The Evolution's open points (ISS-133).
 
+(9 Dec, the end-of-night review; Copilot's triage, a best guess, for the author's pass) Merged: the two 196-player
+orchestras (one box); routed: repl-modelling to ISS-142 (its design point 5). Partly built or with a likely home,
+each still the author's call: glarus-strata (the GLARUS terrain page, the thrust from the Copernicus DEM; not the
+video of the strata); conditions-in-music (the River Film's C-PTSD, ASD and ADHD sliders move the film and its music;
+not the generated music from poetry); intelligence-levels (the subject model, ISS-163, says at which levels a mind
+is claimed; "God as the feeling of togetherness" has no home); real-quantum (quant_exp_1 decided 9 Dec: the claim
+empirical, the simulated run its evidence; a run on hardware would be its next evidence); theory-areas (the levels'
+fishing, ISS-163, took in causal emergence, an information-theory measure; the rest open).
+
 USF:
 - [ ] Study the tectonic region of Glarus: video of the rock strata (Phase Dot 20260506_05, glarus-strata)
 - [x] Migrant flows related to the swarm and estuary work in the papers: a new paper? (20260801_144037, swarm-flows)
@@ -8992,11 +9001,14 @@ USF:
 - [ ] The Eiger North Face as the mirror for a laser measuring the valley's wobble (20261101_161018, eiger-laser)
 - [ ] Complexity theory, information theory (20261118_215825, theory-areas)
 - [ ] Trauma in the universe's history: the early epochs as a one-way window, U(0) against Me(0) (20260605_204722, universe-trauma)
-- [ ] The 196 helicopters with musicians, the orchestra on a roller coaster: a thought experiment for the swarm paper (20260605_204722, helicopter-orchestra)
 
 USM:
 - [ ] A bash CLI that plays the body double, with text to speech (20260614_191425, body-double-tool)
-- [ ] A portaledge on the Eiger's North Face, 196 speaker drones as the orchestra; the line for a paper (20260718_203907, eiger-drones)
+- [ ] The 196-player orchestra in the air: a portaledge on the Eiger's North Face with 196 speaker drones as the
+      orchestra, the line for a paper (20260718_203907, eiger-drones); and 196 helicopters with musicians, the
+      orchestra on a roller coaster, a thought experiment for the swarm paper (20260605_204722,
+      helicopter-orchestra). MERGED (9 Dec, the end-of-night review): two boxes for one idea; the 196-player set-up
+      itself is left in ISS-118 (score-196).
 - [ ] The 20 zoom levels as projected scenes with equation-driven sound: an exhibition, '[T]-Theory: from foam to field' (20260825_025816, exhibition)
 - [ ] A virtual wand (a 6D mouse) in a 2.5 m holo-gauze cube; the wand as a camera into the fractal body, other physics per scale (20260830_150157, wand-cube)
 - [ ] Seeing GR in action; T-Theory's stronger fluctuation towards the edge of the universe; cosmic 'trauma' (systems reorganising after a collision) for the app's poke (20261031_232755, ttheory-in-the-sky)
@@ -9036,8 +9048,10 @@ Ops:
       notebook beside MOTHER's: `HAL mother ask "q" --compare` prints both and what [T]-Theory adds.
 - [ ] Object orientation as the vocative ('door, close'); Smalltalk; a formal theory of OO (20261025_160728,
       vocative-oo; written in 29 Nov from `usc.py gaps`)
-- [ ] A big Lean model in a REPL: a user starts modelling something, easily (20261127_033130, repl-modelling;
+- [x] A big Lean model in a REPL: a user starts modelling something, easily (20261127_033130, repl-modelling;
       written in 29 Nov from `usc.py gaps`)
+      (9 Dec, the end-of-night review) ROUTED to ISS-142 (`chats.py route ... queued ISS-142`): it is that issue's design
+      point 5, the tour that ends in a REPL where a user adds her ideas as code; the same idea twice.
 
 ## ISS-136: Thinking with USC: recall, browse, see and write one's thoughts (four use cases) — IN-PROGRESS
 {{Tags area.sherlock, area.app}}
@@ -10327,6 +10341,8 @@ development result"). The answers, each now a rule:
    What is missing: the path inside USM (the tour that ends in the REPL; an editor in the page for a user with no
    install, vim keys optional; her model saved as her layer; USC compiling it to Lean on a machine, the browser
    checking only its form); and the wiring diagrams (string diagrams) as an editor of the same DSL.
+   (Routed here 9 Dec from ISS-135: 20261127_033130 repl-modelling, "a big Lean model in a REPL: a user starts
+   modelling something, easily", the same point.)
 6. **USM also behaves like an abstract flight and space simulator** (author: "that's why I want the USM to ALSO
    behave like an abstract space/flight sim ... it's all there"): flight plans (tours, the route drawer), the HUD,
    autopilot, the Televator; SpaceEngine and Pilot2ATC's layouts (ISS-127). Against ISS-052 (9 Oct: "not a flight
