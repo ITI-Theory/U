@@ -169,7 +169,7 @@ $$\text{SomaField11D} \cong \text{Spacetime} \times \text{CompactSpace7D}$$
 
 ## The Limbic Axis as the Horava-Witten Orbifold
 
-In Horava-Witten M-theory (1996), the compact direction is an orbifold
+In Hořava–Witten M-theory [@witten1995; @horava1996], the compact direction is an orbifold
 $S^1/\mathbb{Z}_2$ — a line segment with two 10-dimensional boundary
 spacetimes at each end. This is the mechanism by which M-theory reduces to
 the heterotic string in the strong-coupling limit.
@@ -258,11 +258,11 @@ each is complete at its own level.
 
 ## The Classical Gap
 
-The hard problem of consciousness (Chalmers 1995) asks why physical processes
+The hard problem of consciousness [@chalmers1995] asks why physical processes
 give rise to subjective experience. Most field-theoretic approaches to
 consciousness either (a) ignore the problem, treating awareness as an
 epiphenomenon, or (b) eliminate physical reality in favour of a purely
-mental ontology (Hoffman 2019).
+mental ontology [@hoffman2019].
 
 The USF takes a third path as a hypothesis: consciousness is modelled as a
 **phase transition** in the field, not as a separate substance and not as an
@@ -320,7 +320,7 @@ a resonance that is hard to damp.
 
 ## McFadden's CEMI Theory
 
-McFadden (2002a, 2002b) proposes that consciousness correlates with the
+McFadden [-@mcfadden2002a; -@mcfadden2002b] proposes that consciousness correlates with the
 brain's endogenous electromagnetic field — the CEMI field. Neurons firing
 synchronously generate a macroscopic EMF that feeds back onto firing thresholds,
 creating a global integrating field.
@@ -337,7 +337,7 @@ are structural analogies until independently tested.
 
 ## Schreiber's Modal Homotopy Type Theory
 
-Urs Schreiber (2013–present) develops a formalisation of M-theory and quantum
+Urs Schreiber [-@schreiber2013, and later work] develops a formalisation of M-theory and quantum
 field theory in dependent type theory (Modal HoTT). The key insight is that
 differential geometry and quantum field theory can be expressed as structures
 internal to $\infty$-toposes equipped with modal operators.
@@ -418,7 +418,7 @@ five companion files:
 
 | File | Key results |
 |---|---|
-| `LimbicTunnel.lean` | `V_nonneg`, `barrier_height`, `wkbAmplitude_pos`, `gradient_traps_near_neg1`; trajectory trapping and QUANT-EXP-1 rates are separate obligations |
+| `LimbicTunnel.lean` | `V_nonneg`, `barrier_height`, `wkbAmplitude_pos`, `gradient_traps_near_neg1`; trajectory trapping and QUANT-EXP-1 rates [@johnson2026c] are separate obligations |
 | `MTheoryIsomorphism.lean` | `somaField_iso_mtheory`, `organism_hierarchy`, `X7_is_7D_product`, `scale_invariance_full` |
 | `LimbicHopfield.lean` | correspondence_principle, stress_raises_temp, adhd_hotter_than_autism |
 | `SwarmPropagator.lean` | `propagator_beats_classical`, `jam_resistant`, `speedup_monotone_in_K`; global optimality holds for an energy the propagator minimises (the class `GreenMinimises`), no axiom |
@@ -522,7 +522,7 @@ update.
 
 The USF makes four claims that can be evaluated independently:
 
-**Claim 1 (structural):** The 11-dimensional decomposition of the Soma-Field
+**Claim 1 (structural):** The 11-dimensional decomposition of the Soma-Field [@johnson2026b]
 is structurally isomorphic to the stated 11D product decomposition used for
 comparison with M-theory. *Status: proved in Lean 4 as a type/product
 isomorphism, not as physical compactification.*
@@ -637,18 +637,3 @@ organism.
 
 ::: {#refs}
 :::
-
----
-nocite: |
-  @johnson2026b
-  @johnson2026c
-  @mcfadden2002a
-  @mcfadden2002b
-  @ramsauer2020
-  @vaswani2017
-  @witten1995
-  @horava1996
-  @chalmers1995
-  @hoffman2019
-  @schreiber2013
-...

@@ -53,10 +53,12 @@ def count (st : String) : Nat := (papers.map fun p => (inState st p).length).fol
 /-- Per paper, how many entries in a state. -/
 def perPaper (st : String) : List (String × Nat) := (report st).map fun (f, xs) => (f, xs.length)
 
-/-- Found (9 Dec 01:5x, the check's first run): 54 entries never cited in 12 papers, 16 named only in 4. The earlier
-counts were wrong both ways (30 by any surname, so co-authors counted; 59 by first author and year, blind to keys and
-names). Each fix to a paper changes this pin. -/
-theorem never_cited_pinned : count "never cited" = 54 ∧ count "named" = 16 := by native_decide
+/-- The first run (9 Dec 01:5x) found 54 entries never cited in 12 papers and 16 named only in 4 (the earlier counts
+were wrong both ways: 30 by any surname, so co-authors counted; 59 by first author and year, blind to keys and names).
+Fixed the same night, paper by paper: each work cited where the paper discusses it, or dropped from a `nocite:` list
+where it does not; one fabricated entry (Garfinkel 2016) and two garbled ones (P2's Shadows, Rotondo) corrected. Now
+every listed work is cited. -/
+theorem every_entry_cited : count "never cited" = 0 ∧ count "named" = 0 := by native_decide
 
 #eval perPaper "never cited"
 

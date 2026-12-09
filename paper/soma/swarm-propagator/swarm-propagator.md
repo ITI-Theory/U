@@ -302,7 +302,8 @@ conditions and engineering constraints change; the algebraic form does not.
 
 ## Relation to Attention Mechanisms
 
-The softmax attention mechanism in Transformers [@vaswani2017] is
+The softmax attention mechanism in Transformers [@vaswani2017], itself a modern
+Hopfield retrieval step [@ramsauer2020], is
 structurally analogous to the propagator update. The attention matrix
 $A = \text{softmax}(QK^T / \sqrt{d})$ plays the role of $G$; the value
 update $V' = A \cdot V$ plays the role of $G \cdot s$.
@@ -372,5 +373,4 @@ nocite: |
   @mcfadden2002a
   @mcfadden2002b
   @vaswani2017
-  @ramsauer2020
 ...

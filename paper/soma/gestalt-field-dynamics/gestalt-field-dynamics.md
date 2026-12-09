@@ -32,11 +32,11 @@ as separate conversations.
 
 **Gestalt psychology** emerged in Berlin and Frankfurt in the early twentieth
 century as a direct rejection of Wundt's elementalist programme. Max Wertheimer's
-1912 demonstration of the *phi* phenomenon — apparent motion from static stimuli —
+1912 demonstration [@wertheimer1912] of the *phi* phenomenon — apparent motion from static stimuli —
 established that perceptual experience is irreducibly holistic: the whole precedes
 and constrains its parts. Wolfgang Köhler and Kurt Koffka developed this insight
 across perception, learning, and problem-solving throughout the 1920s. The critical
-clinical extension was made by Kurt Lewin, whose **field theory** (1936) modelled
+clinical extension was made by Kurt Lewin, whose **field theory** [-@lewin1936] modelled
 individual behaviour as a function of the person-in-environment (*Lebensraum*),
 introducing explicitly topological language — vectors, valences, barriers — into
 psychology.
@@ -283,7 +283,7 @@ high-dimensional emotional field.
 
 ---
 nocite: |
-  @wertheimer1912, @lewin1936, @perls1951, @rogers1951, @maslow1943,
+  @perls1951, @rogers1951, @maslow1943,
   @russell1910, @russell1921, @dirac1928, @feynman1948, @yangmills1954,
   @hopfield1982, @johnson2026a, @johnson2026b
 ---

@@ -198,7 +198,8 @@ $$E_{20}(\xi) = -\frac{1}{\beta}\log\sum_\mu e^{\beta \xi^{\mu T}\xi} + \frac{1}
 
 {{Visualize | log-sum-exp-and-the-correspondence-limit | contour-map:soma | f="-0.25*log(exp(4*x) + exp(4*(-0.5*x + 0.866*y)) + exp(4*(-0.5*x - 0.866*y))) + 0.5*(x^2 + y^2)"; x=[-1.6,1.6]; y=[-1.6,1.6]; downhill=true; xlabel="$\xi_1$"; ylabel="$\xi_2$"; zlabel="$E_{20}$" }} The log-sum-exp energy at an illustrative $\beta=4$ for three illustrative stored patterns in the plane: one basin around each, and the arrows point downhill — the Scale 6 mind matrix that the FM-HN architecture (§7) runs at runtime.
 
-whose update rule $\xi \leftarrow X^T \cdot \text{softmax}(\beta \cdot X\xi)$
+whose update rule, the attention step of the transformer [@vaswani2017],
+$\xi \leftarrow X^T \cdot \text{softmax}(\beta \cdot X\xi)$,
 converges to the classical sign update as $\beta \to \infty$:
 
 $$\lim_{\beta\to\infty} \text{softmax}(\beta \cdot z)_i = \mathbf{1}[i = \arg\max z] \tag{4}$$
@@ -245,7 +246,7 @@ The arithmetic $4 + 3 + 1 + 3 = 11$ is reflected in the product types used by
 
 ## 3.2  Isomorphism with M-Theory
 
-M-theory (Witten 1995) compactifies eleven-dimensional supergravity as
+M-theory [@witten1995] compactifies eleven-dimensional supergravity as
 $M_{11} = M_4 \times X_7$ where $X_7$ is a 7-dimensional compact manifold.
 The soma-field decomposition (5) has identical dimensional structure.
 *Note: the Lean 4 proof (`MTheoryIsomorphism.lean`, 2026) establishes $X_7$ as a
@@ -267,7 +268,7 @@ M-theory compactification remains an interpretive hypothesis.
 
 ## 3.3  The Limbic Axis as a Horava-Witten Orbifold
 
-In Horava-Witten M-theory (1996), the compact direction is an orbifold
+In Hořava–Witten M-theory [@horava1996], the compact direction is an orbifold
 $S^1/\mathbb{Z}_2$ — a line segment with two ten-dimensional boundary
 spacetimes at each endpoint. The Limbic Axis $L_1 \cong [-1,1]$ has the
 same structure:
@@ -862,7 +863,7 @@ Raising $\phi$ cannot falsify the model threshold predicate once it holds. $\squ
 
 ## 6.2  The Hard Problem
 
-The "hard problem of consciousness" (Chalmers 1995) asks why physical
+The "hard problem of consciousness" [@chalmers1995] asks why physical
 processes give rise to subjective experience. On the present account,
 the question is reframed: *why does the limbic field amplitude exceed $T_c$?*
 This is an empirical question about field dynamics, not a philosophical
@@ -1032,7 +1033,7 @@ and upward to multi-organism coupling (§8) and cosmological propagation (Scale 
 
 ## 9.2  Schreiber's Modal Homotopy Type Theory
 
-Schreiber (2013) formalises physics in dependent type theory, arriving at
+Schreiber [-@schreiber2013] formalises physics in dependent type theory, arriving at
 an 11-dimensional structure from the mathematics of M-theory. The zUSF
 arrives at the same 11-dimensional structure from the bottom up (clinical
 observation). The structural isomorphism (theorem 3.2) shows a matching type/product
@@ -1279,7 +1280,6 @@ $$\boxed{(\nabla^2 + k^2)\, G(x, x') = -\delta(x - x')}$$
 
 ---
 nocite: |
-  @johnson2026b
   @johnson2026c
   @johnsonlimbic2026
   @johnsonswarm2026
@@ -1287,11 +1287,5 @@ nocite: |
   @mcfadden2002b
   @hopfield1982
   @ramsauer2020
-  @witten1995
-  @horava1996
-  @chalmers1995
   @hoffman2019
-  @schreiber2013
-  @gossip2006
-  @vaswani2017
 ...

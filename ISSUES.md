@@ -8543,7 +8543,7 @@ and their verdicts change: that is the witness.
       Atlas model is that contract's first draft.
       (29 Nov 02:xx, Copilot; the ledgers after the repairs and relabels:) The Atlas: 111 agree, 35 unrecorded (USM's own sourced and simulated parts); sector IV's catalogue row holds
       in the branch reading (P11.CatalogueAsBranch), labelled derived-under-assumptions, as the Atlas says.
-- [ ] (8 Dec, found by ISS-163's fishing) REFERENCES LISTED, NEVER CITED: 30 entries in seven papers' hand-written
+- [x] (8 Dec, found by ISS-163's fishing) REFERENCES LISTED, NEVER CITED: 30 entries in seven papers' hand-written
       reference lists whose author appears nowhere in the paper's text (a strict check: the surname absent from the
       body). The pre-verbal manifold (10: Baron-Cohen 2002, Cicchetti 1996, Edwards 1998, Friston 2010, Lawson 2014,
       Macfie 2009, Pellicano 2012, Pennebaker 1997, Plotsky 1999, Tuckey 2002); the Soma-Field book (Gendlin 1978, Levine
@@ -8563,6 +8563,19 @@ and their verdicts change: that is the witness.
       only, 54 never cited (30 of them in six citeproc papers' `nocite:` lists, the form the first pass never read).
       Found on the way: P2's "translations" in its folder (.de, .fr, .it) were English copies of May's version (author
       "[Author Name]"), unused (the real ones are generated into bld/papers by translate_papers.py): marked .OBSOLETE.
+      (9 Dec 02:2x, Copilot) DONE, pinned `every_entry_cited` (218 entries, all cited). Each paper's works cited where it
+      already discusses them (P2, the synthesis, the Soma-Field paper and book, the patient's view, P18, and the
+      citeproc papers P11, P13, P19, P20, experimental-validation, gestalt-field-dynamics, as real pandoc citations), or
+      dropped from a `nocite:` list where the paper never discusses them (Vaswani 2017 and Ramsauer 2020 from P20; Boyd
+      et al.'s gossip algorithms and the Soma-Field paper from P11; co-identification from P13). Levine 2010 added to the
+      synthesis (named there). FABRICATED, replaced: Garfinkel 2016 ("Interoception in autism: A review and research
+      agenda", Neurosci. Biobehav. Rev. 65; its DOI is Homberg et al.'s) is in truth Garfinkel, Tiley, O'Keeffe,
+      Harrison, Seth & Critchley, Biological Psychology 114, 117-126 (bibliography.bib and three papers). GARBLED,
+      corrected from Crossref: P2's "Shadows of the Mind" (Penrose's alone) and Rotondo 2018 (Open quantum
+      generalisation of Hopfield neural networks, J. Phys. A 51, 115301). All 13 PDFs build; none has an unresolved key.
+- [ ] (9 Dec, from the citation check) EVERY REFERENCE EXISTS: one fabricated entry found by chance means the rest are
+      unchecked. A Sherlock check: each DOI in bibliography.bib and the papers' lists resolves (Crossref) to its title and
+      first author; entries without a DOI looked up by title; the mismatches listed for a fix.
 
 ## ISS-131: Writing up USC: what it did, how it works, how to use it — IN-PROGRESS
 {{Tags area.sherlock, area.papers, area.books}}

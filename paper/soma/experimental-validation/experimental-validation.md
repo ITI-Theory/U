@@ -32,8 +32,8 @@ keywords: [Soma-Field, Hopfield network, quantum tunnelling, MNIST, Kuramoto, GH
 A formal proof establishes that a claim is *necessarily true* given its premises.
 An experiment establishes that the claim is *actually observable* in a specific
 physical or computational substrate.  The USF programme has prioritised the
-former — theorem-specific Lean results, an axiom registry, no remaining real
-`sorry` project-wide (five were closed in October 2026), and one exact 8-qubit statevector simulation (QUANT-EXP-1).
+former [@johnsonzsf2026; @johnson2026b] — theorem-specific Lean results, an axiom registry, no remaining real
+`sorry` project-wide (five were closed in October 2026), and one exact 8-qubit statevector simulation (QUANT-EXP-1 [@johnson2026c]).
 This paper addresses the latter.
 
 The motivation is practical.  When a reviewer or collaborator asks *"but does it actually work faster?"*, pointing
@@ -74,7 +74,7 @@ space) and attempting to reach `musicalAwePattern` (ME+AJ-dominant awe attractor
 | Hopfield 1982 | `sign(W·e)` | None (classical) |
 | Hopfield 2016 | `x³` polynomial activation [@krotov2016dense] | None (classical) |
 | Hopfield 2020 | `softmax(β·W·e)` attention [@ramsauer2020hopfield] | None (classical) |
-| FM-HN USF 2026 | Limbic β modulation + WKB gate | $T = \exp(-8\sqrt{2W}/3)$ |
+| FM-HN USF 2026 [@johnsonlimbic2026] | Limbic β modulation + WKB gate | $T = \exp(-8\sqrt{2W}/3)$ |
 
 The metric is: final L1 distance from `musicalAwePattern` after `K_MAX = 2000`
 iterations.  Classical models converge, but to the wrong attractor.  The FM-HN
@@ -111,7 +111,7 @@ Langevin dynamics converged to the awe attractor.
 The result is not a surprise.  Three theorems predicted it before the experiment
 was run:
 
-**`propagator_beats_classical` (SwarmPropagator.lean, kernel-verified arithmetic):**
+**`propagator_beats_classical` (SwarmPropagator.lean [@johnsonswarm2026], kernel-verified arithmetic):**
 The propagator application costs O(N²); classical iteration costs O(N·K). The
 formal theorem proves the propagator cost is lower only when `N < K`. It is a cost
 comparison under that premise, not a universal runtime advantage.
@@ -408,9 +408,4 @@ nocite: |
   @krotov2016dense
   @kuramoto1984chemical
   @greenberger1989going
-  @johnson2026b
-  @johnson2026c
-  @johnsonzsf2026
-  @johnsonswarm2026
-  @johnsonlimbic2026
 ...
