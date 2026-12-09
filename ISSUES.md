@@ -9148,7 +9148,11 @@ Sherlock could check), and whom to approach and how. The threads, queued here:
 20261120_140700 publishers-review, 20261122_173241 proof-and-experiment and first-paper-review,
 20261126_140957 first-paper.
 
-- [ ] AUTHOR: after the big bang (ISS-132), or before it: the first paper for review and the journal.
+- [x] AUTHOR: after the big bang (ISS-132), or before it: the first paper for review and the journal.
+      DECIDED (9 Dec 01:21, the author, in chat): A, after the big bang. The paper is P13, The Missing Limbic Layer (the
+      FM-HN; his words, 26 Nov: "the first paper basically ... is the field modified hopfield network"), the journal
+      Elsevier's BioSystems (22 Nov); the cover letter cites Release 3.0 and its DOIs; the AI-use declaration in first.
+- [ ] After Release 3.0: P13 to BioSystems, its cover letter (the release, the DOIs, the AI-use declaration).
 - [x] (29 Nov 01:xx, Copilot) The AI-use declaration as a Sherlock check: every paper says what the AI did, in the journal's words.
       `make -C sherlock ai-use` (sherlock/ai_use.py): a declaration is the front matter's `ai-use:` or a heading that names
       it; the script never writes one, it gives the evidence: per paper the commits to its source and how many carry the
