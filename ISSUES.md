@@ -8016,6 +8016,8 @@ and their verdicts change: that is the witness.
       m, 61 decades (P21's 60.93 is the same span). The Lean's header now says sixty-one orders (was eleven) and
       characteristicLength's docstring says what it computes (10^{3n-35}: 10²⁵ at 20) and that scaleNames agrees
       with it only at 0 and 1. Left: one dial for both, the box below on the dial (the author's).
+      (9 Dec) Settled by the dial decision below: the universal model (universal-21), characteristicLength derived
+      from it; the cheatsheet's and P21's spans stated in it.
 - [ ] P15's title (the OS axioms "for the interacting" field) against its content (two conjectures), at
       its next version. I7.
       (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) Not changed (titles are the
@@ -8337,6 +8339,9 @@ and their verdicts change: that is the witness.
       (4) said in the formal-verification list (type-inhabitation facts; ⟨11, rfl⟩), the table no longer lists
       them as key results; the SwarmPropagator row says no axiom (stale since 28 Nov). Left: (2)
       characteristicLength from the dial (the dial box).
+      DECIDED (9 Dec 01:07, the author, in chat): P20's title "The Universal Somatic Field: Green's Functions as
+      Scale-Invariant Oscillators across the Twenty-One Levels of the Universal Catalogue" (the model named, decision
+      1; the oscillator kept in its true form, u = rG, which the text then uses). In this release.
 - [x] (28 Nov, found by the Lean model, TTheory/P21.lean: refuted) The cosmological constant (P21): (1) "The 7.1%
       agreement between 7/11 and the current Omega_Lambda = 0.6847 is an empirical consistency check": against
       Planck's 0.6847 +- 0.0073 it is more than 6.5 sigma low (Fishing.Cosmology.published_misses), so it is a
