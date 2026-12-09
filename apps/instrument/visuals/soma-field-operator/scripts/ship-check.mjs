@@ -140,6 +140,10 @@ await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null,
   pl = await page.evaluate(() => window.ship.cockpit.cockpit3d.plan);
   ok((await page.evaluate(() => window.ship.cockpit.level)) === planned && pl.floors.length === 0 && pl.flown.length >= 3,
     `N: the leg flown back to ${planned}, the waypoint done, the legs in the log (${pl.flown.length})`);
+// THE PILOT BOOK (ISS-158): the cockpit keeps the flight as it is flown
+const pb = await page.evaluate(() => JSON.parse(localStorage.getItem('soma-pilot-book') || '[]'));
+ok(pb.length >= 1 && pb.at(-1).legs.length === pl.flown.length && Array.isArray(pb.at(-1).route),
+  `the pilot book: this flight kept, ${pb.at(-1)?.legs.length} legs, the route it began with (${pb.at(-1)?.route.length})`);
   // THE EFB: Tab opens the tablet over the cockpit, the EFB page in it, its plan the same route
   await page.keyboard.press('Tab');
   await page.waitForTimeout(500);

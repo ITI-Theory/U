@@ -70,6 +70,18 @@ try {
   ok(ch.floor === 'whole-brain-cemi' && ch.h?.startsWith('WHOLE BRAIN') && ch.eq?.includes('CEMI') && ch.claims === 3 && ch.papers.join() === 'P5,P13',
     `CHARTS: the brain's chart (${ch.claims} claims beside the Atlas, papers ${ch.papers.join(', ')})`);
   await page.screenshot({ path: path.join(out, 'charts.png') });
+  // THE PILOT BOOK: a kept flight, and the knobs' RECORD seconds inside it
+  await page.evaluate(() => {
+    const t0 = Date.now() - 120000;
+    localStorage.setItem('soma-pilot-book', JSON.stringify([{ id: t0, legs: [{ from: 'human-vertebrate', to: 'whole-brain-cemi', at: t0 + 5000 },
+      { from: 'whole-brain-cemi', to: 'cellular-synaptic', at: t0 + 20000 }], route: ['level=whole-brain-cemi', 'level=cellular-synaptic'] }]));
+    localStorage.setItem('soma-knobs-record', JSON.stringify({ on: false, started: t0, samples: Array.from({ length: 30 }, (_, t) => ({ t, held: [], values: {} })) }));
+    window.efb.app = 'book';
+  });
+  const bk = await page.evaluate(() => [...document.querySelectorAll('table.book tbody tr:first-child td')].map(td => td.textContent.trim()));
+  ok(bk[2] === '2' && bk[3].includes('→') && bk[5] === '2' && bk[6] === '30 s', `PILOT BOOK: the flight, its ${bk[2]} legs (${bk[3]}), its route, RECORD ${bk[6]}`);
+  await page.screenshot({ path: path.join(out, 'pilot-book.png') });
+  await page.evaluate(() => { localStorage.removeItem('soma-pilot-book'); localStorage.removeItem('soma-knobs-record'); });
   // THE LEG's audio (ISS-164): REDUNDANT and hidden (9 Dec, the author: the wrong structure); the case kept off
   if (false) {
   await page.evaluate(() => { window.efb.app = 'plan'; });

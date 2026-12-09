@@ -1114,7 +1114,19 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     }
     return null;
   }
-  function logLeg(from, to) { if (from !== to) { flown.push({ from, to, at: Date.now() }); if (flown.length > 40) flown.shift(); } }
+  function logLeg(from, to) { if (from !== to) { flown.push({ from, to, at: Date.now() }); if (flown.length > 40) flown.shift(); keepFlight(); } }
+  // THE PILOT BOOK (ISS-158): every flight kept on this machine as it is flown (the EFB shows it, open or not): when, its
+  // legs, and the route as it stood when the flight began (a route is used up as it is flown)
+  let flightId = 0;
+  function keepFlight() {
+    let book = []; try { book = JSON.parse(localStorage.getItem('soma-pilot-book') || '[]'); } catch { /* private mode */ }
+    if (!flightId) flightId = flown[0].at;
+    const legs = flown.map(l => ({ from: levels[l.from].id, to: levels[l.to].id, at: l.at }));
+    const i = book.findIndex(f => f.id === flightId);
+    const route = i >= 0 ? book[i].route : readRoute().map(s => s.label ?? s.view ?? '').slice(0, 24);
+    if (i >= 0) book[i] = { id: flightId, legs, route }; else book.push({ id: flightId, legs, route });
+    try { localStorage.setItem('soma-pilot-book', JSON.stringify(book.slice(-50))); } catch { /* private mode */ }
+  }
   let rate = 0, lastLegAt = 0, lastLegDec = 0, began = null, lastReached = null;
   // AT REST (the author, 7 Dec: the cockpit as a room, rule 12 ONE WAY TO FLY): opened from ROOMS (?rest=1) the cockpit is
   // there to sit in, look out of and use the EFB; nothing moves until a journey is set off from JOURNEY

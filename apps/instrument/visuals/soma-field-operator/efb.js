@@ -9,6 +9,8 @@
 //   CHARTS       THE LIBRARY AT A FLOOR (ISS-158, the author, 9 Dec: "charts first"): the floor's chart table from the
 //                model (its scale, time, substrate, field and equation; its claims beside the Field Atlas's rows; the
 //                papers and collections about it, with their DOIs); the cockpit's floor while it answers
+//   PILOT BOOK   the flights kept (the cockpit writes each as it is flown: when, its legs, the route it began with), with
+//                the seconds of the knobs' RECORD that fall inside it, where RECORD was on
 //   MAP          THE ROUTE MAP (the author, 8 Dec: "one screen ... keep it a technical chart"): the vertical profile, the
 //                levels for altitudes; thoughts as airways, each link's stress as line weight; the nav log; PRINT
 //   WORLDS       the five made-up worlds, one the target
@@ -77,10 +79,10 @@ const decades = (a, b) => {
   return Number.isFinite(d) ? `${d > 0 ? '▲' : d < 0 ? '▼' : '='}${Math.abs(d)}` : '';
 };
 
-const APPS = [['plan', '✈', 'FLIGHT PLAN'], ['charts', '▦', 'CHARTS'], ['map', '⇕', 'MAP'], ['ship', '⛭', 'SHIP'], ['worlds', '◎', 'WORLDS'], ['log', '≡', 'NAV LOG'], ['settings', '⚙', 'SETTINGS']];
+const APPS = [['plan', '✈', 'FLIGHT PLAN'], ['charts', '▦', 'CHARTS'], ['book', '▤', 'PILOT BOOK'], ['map', '⇕', 'MAP'], ['ship', '⛭', 'SHIP'], ['worlds', '◎', 'WORLDS'], ['log', '≡', 'NAV LOG'], ['settings', '⚙', 'SETTINGS']];
 function render() {
   const appsHtml = APPS.map(([id, icon, name]) => `<button type="button" data-app="${id}" class="${app === id ? 'is-on' : ''}"><b>${icon}</b>${name}</button>`).join('');
-  root.innerHTML = `<nav class="efb__side">${appsHtml}</nav><main class="efb__main">${({ plan, charts, map, ship, worlds: worldsApp, log, settings })[app]()}</main>
+  root.innerHTML = `<nav class="efb__side">${appsHtml}</nav><main class="efb__main">${({ plan, charts, book, map, ship, worlds: worldsApp, log, settings })[app]()}</main>
     <nav class="efb__dock">${APPS.slice(0, 5).map(([id, icon, name]) => `<button type="button" data-app="${id}" class="${app === id ? 'is-on' : ''}"><b>${icon}</b>${name}</button>`).join('')}
     <span class="efb__status"></span></nav>`;
   for (const b of root.querySelectorAll('button')) b.classList.add('ui-own');   // the EFB's own look, not the app's buttons
@@ -216,6 +218,31 @@ function log() {
       || `<tr><td colspan="5">${live() ? 'No legs yet.' : 'Not connected: the log is the cockpit\'s.'}</td></tr>`}</tbody></table>`;
 }
 
+// THE PILOT BOOK: the flights the cockpit kept, newest first
+const readBook = () => { try { return JSON.parse(localStorage.getItem('soma-pilot-book') || '[]'); } catch { return []; } };
+function recordSeconds(from, to) {
+  let r = null; try { r = JSON.parse(localStorage.getItem('soma-knobs-record') || 'null'); } catch { /* private mode */ }
+  if (!r?.samples?.length) return 0;
+  return r.samples.filter(s => { const at = r.started + s.t * 1000; return at >= from && at <= to; }).length;
+}
+function book() {
+  const flights = readBook();
+  const name = id => floors().find(f => f.id === id)?.label.toUpperCase() ?? id;
+  const rows = flights.map((f, k) => {
+    const a = f.legs[0], z = f.legs.at(-1), when = new Date(f.id);
+    const span = decades(floors().findIndex(x => x.id === a?.from), floors().findIndex(x => x.id === z?.to));
+    const rec = recordSeconds(f.id - 1000, (z?.at ?? f.id) + 60000);
+    return `<tr><td>${k + 1}</td><td>${when.toLocaleDateString('en-CA')} ${when.toTimeString().slice(0, 5)}</td><td>${f.legs.length}</td>
+      <td>${esc(name(a?.from))} → ${esc(name(z?.to))}</td><td>${span}</td><td title="${esc((f.route ?? []).join(' · '))}">${(f.route ?? []).length}</td>
+      <td>${rec ? `${rec} s` : '—'}</td></tr>`;
+  }).reverse().join('');
+  return `<h1>PILOT BOOK <small>THE FLIGHTS KEPT ON THIS MACHINE</small></h1>
+    <p class="efb__sub">The cockpit keeps each flight as it is flown: when, its legs, and the route it began with (hover the count). RECORD: the seconds of the knobs' record inside the flight, where RECORD (THE INSTRUMENT) was on.</p>
+    <table class="book"><thead><tr><th>#</th><th>DATE</th><th>LEGS</th><th>FROM → TO</th><th>Δ</th><th>ROUTE</th><th>RECORD</th></tr></thead><tbody>
+    ${rows || '<tr><td colspan="7">No flights yet: fly a leg in the cockpit.</td></tr>'}</tbody></table>
+    ${flights.length ? '<p><button class="btn" data-do="clearbook" title="Forget every flight kept on this machine">CLEAR THE BOOK</button></p>' : ''}`;
+}
+
 // CHARTS: the library at a floor, read from the model (registry/levels through generate.py)
 function charts() {
   const ids = floors().map(f => f.id);
@@ -279,6 +306,7 @@ root.addEventListener('click', e => {
     if (chain && chain.length > 1) writeRoute([...readRoute(), thoughtStep(chain, pick('tw'), Number(pick('tx')))]);
   }
   else if (b.dataset.do === 'print') print();
+  else if (b.dataset.do === 'clearbook') { try { localStorage.removeItem('soma-pilot-book'); } catch { /* private mode */ } render(); }
   else if (b.dataset.do === 'clear') { unfolded.clear(); writeRoute([]); }
   else if (b.dataset.do === 'default' || b.dataset.do === 'magic') { const R = b.dataset.do === 'magic' ? MAGIC_ROUTE : DEFAULT_ROUTE; if (live()) tell({ type: 'default', key: R.key }); else writeRoute(R.waypoints.map(w => ({ ...w, from: R.id }))); }
 });
@@ -288,7 +316,7 @@ root.addEventListener('change', e => {
   if (e.target.name === 'look') setBioLook(e.target.value);
   if (e.target.matches('[data-start]')) { try { localStorage.setItem(START_KEY, e.target.checked ? 'cockpit' : 'worlds'); } catch { /* private mode */ } }
 });
-addEventListener('storage', e => { if (e.key === ROUTE) render(); });
+addEventListener('storage', e => { if (e.key === ROUTE || (e.key === 'soma-pilot-book' && app === 'book')) render(); });
 onBioLook(() => { if (app === 'settings') render(); });
 render();
 window.efb = { get app() { return app; }, set app(a) { app = a; render(); }, get live() { return Boolean(live()); }, get route() { return readRoute(); }, get concepts() { return concepts?.concepts.length ?? 0; }, get unfolded() { return [...unfolded]; }, get chartFloor() { return chartFloor; } };

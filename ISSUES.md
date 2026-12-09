@@ -11997,7 +11997,12 @@ The author's UAT of the cockpit as the first screen: UAT now a step in uat/check
       with DOIs) and the collections. check:thought's CHARTS case (the brain: 3 claims, P5 and P13) and check:ship pass.
 - [ ] EFB CHARTS, the books' sections: an index of the books' sections per level (the domain books and the course,
       beyond the Field Atlas's rows), generated from the model, so a floor's chart lists them too.
-- [ ] EFB PILOT BOOK: the flights kept (each journey flown, when, its route, its RECORD of the knobs).
+- [x] EFB PILOT BOOK: the flights kept (each journey flown, when, its route, its RECORD of the knobs).
+      (9 Dec 04:2x, Copilot) DONE: the cockpit keeps each flight as it is flown (cockpit3d.js keepFlight: localStorage
+      soma-pilot-book, the last 50: when, its legs, the route as it stood when the flight began), so the book fills
+      whether the EFB is open or not; the EFB's PILOT BOOK lists them (date, legs, from and to, the span in decades, the
+      route, and RECORD: the seconds of the knobs' record inside the flight, where RECORD was on); CLEAR THE BOOK.
+      check:ship (the flight kept) and check:thought (the book and its RECORD seconds) pass.
 - [ ] EFB CHECKLISTS: a tour as a checklist (each waypoint ticked as flown, what to look at there).
 - [ ] EFB AIRCRAFT: the vessel's form and skin (HANGAR's, in the EFB).
 - [x] (4 Dec, Copilot) THE THIRD PASS (the author, 3 Dec 23:20 to 4 Dec 00:30), cockpit3d.js, the taskbar:
