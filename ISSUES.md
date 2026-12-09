@@ -11612,6 +11612,9 @@ the uses, but I'd like to see it (esp. with my new Stream Deck 32s with the symb
       other down), pinned in `couplings_pinned`. And (3 Dec, ScoreChecks `conditions_hold_but_one`): the copies state
       Threshold 1 as Fear ABOVE 0.70, the prose as AT LEAST 7, and the score's Fear at t = 0.5 is exactly 0.70: the
       copies' strict condition never holds at the keyframe. The same call: the prose's "at least", or the copies'.
+      (9 Dec 01:0x) Settled by ISS-130's River Film decision (the author: A, P8 is the score): the prose is right, the
+      YAML and Movie.lean generated from it; "at least", not "above". Left: the couplings (the prose none, Movie.lean
+      six, the YAML four).
 - [x] The prose beside its facts (the author, 3 Dec: "can you open Neovim in USM with a left and right pane, with the
       text on the left, Lean on the right? or can you link them better already?"): `:UscSide` (apps/nvim/lua/usc/side.lua)
       opens the-tensor.md left and MovieFacts.lean right; the Lean's `-- source:` line names the prose, and 22
