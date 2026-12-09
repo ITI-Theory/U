@@ -3,12 +3,15 @@
 -- placeholder if the document has one (the Field Atlas colophon), else at the end of the
 -- document. `licence: none` in the metadata opts out (single art pages, cheat sheets).
 -- List it last among the filters, after citeproc, so it follows the references.
+-- Under the line goes the release (ISS-140, registry/release.yaml) and the commit the document was
+-- built from; the release id also goes into the PDF's subject.
 
 local stringify = pandoc.utils.stringify
 
-local function registry()
-  local dir = pandoc.path.directory(PANDOC_SCRIPT_FILE)
-  local path = pandoc.path.join({ dir, '..', '..', 'registry', 'licences.yaml' })
+local root = pandoc.path.join({ pandoc.path.directory(PANDOC_SCRIPT_FILE), '..', '..' })
+
+local function registry(name)
+  local path = pandoc.path.join({ root, 'registry', name or 'licences.yaml' })
   local f = io.open(path, 'r')
   if not f then
     error('licence.lua: cannot read ' .. path)
@@ -34,11 +37,26 @@ local function line()
   return out
 end
 
+local function commit()
+  local ok, out = pcall(pandoc.pipe, 'git', { '-C', root, 'describe', '--always', '--dirty', '--abbrev=8', '--exclude=*' }, '')
+  return ok and out:gsub('%s+$', '') or nil
+end
+
+local function release_line(rel)
+  local c = commit()
+  return stringify(rel.name) .. (c and (', built from commit ' .. c) or '') .. '.'
+end
+
 function Pandoc(doc)
   if doc.meta.licence and stringify(doc.meta.licence) == 'none' then
     return nil
   end
+  local rel = registry('release.yaml')
+  if not doc.meta.subject then
+    doc.meta.subject = '[T]-Theory, Release ' .. stringify(rel.id)
+  end
   local blocks = pandoc.read(line(), 'markdown+autolink_bare_uris').blocks
+  blocks:extend(pandoc.read(release_line(rel), 'markdown').blocks)
   local placed = false
   doc.blocks = doc.blocks:walk({
     Div = function(div)

@@ -8,7 +8,7 @@ REGISTRY_PAPER_ROYAL_TARGETS := omnibus-royal
 REGISTRY_FRACTAL_PREREQUISITES := 
 REGISTRY_FRACTAL_TARGETS := fractal-thesis vol1 vol2 vol3 book-gateway book-physics book-neuroscience book-clinical-psychology book-computer-science book-formal-mathematics book-consciousness book-complex-systems book-music-arts book-geophysics book-social-science book-economics book-law book-ppe book-psychiatry-asd
 
-.PHONY: dist-papers papers-royal ttheory zenodo zenodo-papers zenodo-ttheory nlm nlm-papers nlm-ttheory lulu stuff dist
+.PHONY: dist-papers papers-royal ttheory zenodo zenodo-papers zenodo-ttheory nlm nlm-papers nlm-ttheory lulu stuff dist manifest
 
 dist-papers: registry-papers
 	cp -f $(PAPERS_BLD)/soma-field-paper.pdf                         $(DIST)/papers/soma-field-paper.pdf
@@ -168,6 +168,11 @@ stuff: registry-fractal
 	cp -f $(BOOKS_BLD)/booklet-gateway.pdf                           $(DIST)/stuff/ttheory-cheatsheet.pdf
 
 dist: dist-papers ttheory zenodo nlm lulu stuff nlm-uat
+	$(MAKE) manifest
+
+# Dist/MANIFEST.yaml: every released file, its sha256, its release and commit (ISS-140)
+manifest:
+	python paper/scripts/dist_manifest.py
 
 nlm-uat: dist-papers ttheory
 	cp -f $(DIST)/papers/omnibus-a4.pdf                              $(DIST)/nlm-uat/C1v2-omnibus-v2-AFTER.pdf

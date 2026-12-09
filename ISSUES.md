@@ -9489,8 +9489,16 @@ generated, not in git ... so we must export as artifacts ... am i right?"
       DECIDED (9 Dec 01:14, the author, in chat): C, "Release 3.0 (December 2026)" in the colophons and Dist/MANIFEST,
       `3.0` in the PDF metadata, the tag v3.0.0 on U and Dist (after v2.0.0 and the rc3.x candidates). Each Zenodo paper
       keeps its own version beside it.
-- [ ] The release id in every artefact: the colophon line, the PDF metadata, Dist/MANIFEST, the tag (from the decision
+- [x] The release id in every artefact: the colophon line, the PDF metadata, Dist/MANIFEST, the tag (from the decision
       above).
+      (9 Dec 03:xx, Copilot) Done but the tag: registry/release.yaml is the one place (id 3.0, name, tag);
+      lib/format/licence.lua prints "Release 3.0 (December 2026), built from commit …" under every licence line and
+      sets the PDF's subject "[T]-Theory, Release 3.0" (tried on swarm-propagator.pdf: pdfinfo and pdftotext show both);
+      check_licences.py --pdfs fails a PDF without it; `make dist` ends with `make manifest`
+      (paper/scripts/dist_manifest.py writes Dist/MANIFEST.yaml: 116 files, sha256, each PDF's release and commit
+      read from its own text; `--check`). Tried and removed (105 of today's PDFs predate it); BUILD.md rule 4d.
+- [ ] At the release: rebuild every book and paper, `make dist` (writes Dist/MANIFEST.yaml), `check_licences.py
+      --pdfs` and `dist_manifest.py --check` pass, then tag v3.0.0 on U and Dist.
 - [ ] The public models as a Lake package, built at the release.
 - [ ] (author, 27 Nov 21:5x: "where is the big lean code that has the cyc kb? ... this should be a library, no?") Yes.
       Today OpenCyc is a Lake library only inside the sherlock package (lakefile.toml: Cyc committed; CycKB, CycRules,

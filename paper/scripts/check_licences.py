@@ -97,6 +97,7 @@ def main() -> int:
         docs = reg["documents"]
         holder = reg["holder"].split(" (")[0]
         short = lic[docs["text"]]["short"]
+        release = yaml.safe_load((U / "registry" / "release.yaml").read_text(encoding="utf-8"))["name"]
         for pattern in docs["pdfs"]:
             found = sorted(U.glob(pattern))
             if not found:
@@ -107,6 +108,8 @@ def main() -> int:
                 text = " ".join(r.stdout.decode("utf-8", "replace").split())
                 if r.returncode or holder not in text or short not in text:
                     errors.append(f"{pdf.relative_to(U).as_posix()}: no licence line ({holder}, {short}); rebuild it")
+                elif release not in text:
+                    errors.append(f"{pdf.relative_to(U).as_posix()}: no release line ({release}); rebuild it")
     for e in errors:
         print(f"FAIL  {e}")
     if skipped:

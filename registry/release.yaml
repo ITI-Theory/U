@@ -1,0 +1,10 @@
+# The release (ISS-140): the one place its id is decided. lib/format/licence.lua prints `name` and the
+# build's commit under every book's and paper's licence line and puts `id` in the PDF's subject;
+# paper/scripts/dist_manifest.py writes Dist/MANIFEST.yaml with it at the end of `make dist`;
+# check_licences.py --pdfs checks every built PDF names it. File names never carry it (their links
+# live on the org page, Zenodo, Lulu and NotebookLM).
+# Author's decision, 9 Dec 2026 01:14 (ISS-140, form C). Each Zenodo paper keeps its own version.
+
+id: "3.0"
+name: "Release 3.0 (December 2026)"
+tag: v3.0.0   # on U and Dist when the release is made (after v2.0.0 and the rc3.x candidates)

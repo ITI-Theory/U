@@ -70,8 +70,13 @@ textbook edition) is built the same way:
    `::: licence` placeholder where the document has one (the Atlas
    colophon), else at the end. Never type it per document; `licence: none`
    in the metadata opts out (cheat sheets, single art pages).
-   `check_licences.py --pdfs` (release check 14c) fails on a built PDF
-   without it.
+   Under it goes the release, `registry/release.yaml`'s `name`, and the
+   commit the document was built from; the release `id` goes into the
+   PDF's subject (ISS-140). `check_licences.py --pdfs` (release check 14c)
+   fails on a built PDF without either line. `make dist` ends by writing
+   Dist/MANIFEST.yaml (`paper/scripts/dist_manifest.py`: every released
+   file, its sha256, the release and commit its own line states;
+   `--check` compares Dist with it).
 5. **No build scripts that write markup.** Python (or any other language)
    must not generate Markdown, LaTeX or HTML for a document build. Allowed
    uses of Python: validators (`check_*.py`), figure generation (matplotlib
