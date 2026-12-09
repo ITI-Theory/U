@@ -5,6 +5,7 @@ Authors: Alistair Johnson
 -/
 import TTheory.Core
 import TTheory.P11
+import Fishing.KleinGordon
 
 /-!
 # The master equation's sign, floor by floor
@@ -330,8 +331,55 @@ instance : Witness cRegime := .of fun v k ω hv =>
   ⟨fun h => fast_travels hv ((regime_oscillating_iff ω k v).mp h),
    fun h => ⟨regime_screened_of_slow h, slow_screened hv h⟩⟩
 
-/-- The sign and the rank by level's claims, and the reading by regime. -/
-def claims : List Claim := [cSource, cMassless, cCensus, cReduces, cRanks, cRegime]
+/-! ## The damping, floor by floor
+
+ISS-142 and ISS-130's kernel decision (9 Dec): as a memory in real time the kernel is the damped equation's,
+`γ ∂ₜΦ` added, with `τₘ = 2/γ` (`Fishing.KleinGordon.damped_solves`, `damped_envelope`). Each floor's `γ` is read off
+its own response time, registry/levels' `response_time` (sourced per floor, its basis named there): `γ = 2/τ`. That
+reading is interpretive (the floor's response time taken as its memory time); what follows is proved: after one
+response time a floor's memory has fallen to at most `1/e`. -/
+
+/-- Each floor's response time, as the power of ten in seconds (registry/levels/<id>.yaml `response_time`). -/
+def floorResponseExp : String → ℤ
+  | "quantum-foam" => -44 | "string-boundary" => -41 | "nuclear" => -23 | "atomic" => -16 | "molecular" => -13
+  | "cellular-synaptic" => -3 | "whole-brain-cemi" => -1 | "human-vertebrate" => 1 | "animal-swarm" => 0
+  | "society-city" => 6 | "geological" => 13 | "planetary" => 3 | "orbital-system" => 7 | "stellar" => 2
+  | "compact-object" => -3 | "galactic-disc" => 16 | "galactic-halo" => 17 | "galaxy-cluster" => 17
+  | "cosmic-filaments" => 17 | "observable-universe" => 17 | "cosmic-web" => 17
+  | _ => 0
+
+/-- A floor's response time in seconds. -/
+noncomputable def floorTau (f : String) : ℝ := (10 : ℝ) ^ floorResponseExp f
+
+/-- A floor's damping, `γ = 2/τ`. -/
+noncomputable def floorDamping (f : String) : ℝ := 2 / floorTau f
+
+theorem floorTau_pos (f : String) : 0 < floorTau f := zpow_pos (by norm_num) _
+
+/-- The memory time `2/γ` is the floor's response time. -/
+theorem memory_time (f : String) : 2 / floorDamping f = floorTau f := by
+  have h := (floorTau_pos f).ne'
+  unfold floorDamping; field_simp
+
+/-- After one response time a floor's damped memory has fallen to at most `1/e`, whatever its frequency. -/
+theorem memory_fades (f : String) (Ω : ℝ) :
+    |Fishing.KleinGordon.damped (floorDamping f) Ω (floorTau f)| ≤ Real.exp (-1) := by
+  have h := (floorTau_pos f).ne'
+  have e : -(floorDamping f / 2) * floorTau f = -1 := by unfold floorDamping; field_simp
+  simpa [e] using Fishing.KleinGordon.damped_envelope (floorDamping f) Ω (floorTau f)
+
+def cDamping : Claim where
+  id := "Reading.damping"
+  text := "The damping per floor (ISS-142): each floor's γ read off its own response time, γ = 2/τ (an interpretive \
+    reading of the registry's sourced times); then the memory time 2/γ is the floor's response time, and after one \
+    response time the damped memory has fallen to at most 1/e, at any frequency."
+  statement := ∀ f : String, 2 / floorDamping f = floorTau f ∧
+    ∀ Ω : ℝ, |Fishing.KleinGordon.damped (floorDamping f) Ω (floorTau f)| ≤ Real.exp (-1)
+
+instance : Witness cDamping := .of fun f => ⟨memory_time f, memory_fades f⟩
+
+/-- The sign and the rank by level's claims, the reading by regime and the damping. -/
+def claims : List Claim := [cSource, cMassless, cCensus, cReduces, cRanks, cRegime, cDamping]
 
 #status claims
 

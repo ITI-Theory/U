@@ -10307,9 +10307,9 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       time-in-app: half built. The time slider (time-axis.js); left: the app running in Lean inside the editor
       (Neovim's :SherlockProve asks Lean about one declaration, apps/nvim; not the app).
 
-## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — OPEN
+## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — CLOSED
 {{Tags area.app, area.sherlock, area.theory}}
-{{Fields date.created=2026-11-28, date.start=2026-11-28, date.end=, epic=ISS-132-big-bang}}
+{{Fields date.created=2026-11-28, date.start=2026-11-28, date.end=2026-12-09, epic=ISS-132-big-bang}}
 
 **The design chat, 28 Nov 19:xx** (the author's offer: "a 5-min design chat ... things that might massively steer the
 development result"). The answers, each now a rule:
@@ -10379,7 +10379,7 @@ pm run check:settings: every choice through its select. Best guesses to
       the papers mostly oscillating (27 to 4: the Helmholtz form), the books too (36 to 11), but the Field Atlas mostly
       screened (15 to 2: its theory chapters on Green's functions), the course too (11 to 4), the level texts mixed (8
       to 5); the app's gravity question was oscillating, the core screened, until today. A finding, not yet a fix.
-- [ ] AUTHOR: with the reading undecided, reword the choosing sentences to say which reading they use and why (or say
+- [x] AUTHOR: with the reading undecided, reword the choosing sentences to say which reading they use and why (or say
       "in the oscillating reading"); the list above is the worklist, document by document.
       DECIDED (9 Dec 01:15, the author, in chat): D, both from one equation. In the master equation (Klein-Gordon form;
       sherlock/Fishing/KleinGordon.lean's dispersion) a disturbance faster than the level's own frequency (ω > kv)
@@ -10396,6 +10396,11 @@ pm run check:settings: every choice through its select. Best guesses to
       documents (P20's shows it). The app's READING defaults to BY REGIME (both drawn; check:settings passes); the
       tour language and generate.py accept it; BUILD.md, the app README, fieldreading.py say so. The rank per level
       is Reading.floorRank (1 Dec). Left: the damping per level (γ per floor, with ISS-130's kernel).
+      (9 Dec 19:4x, Copilot) The damping per level DONE: TTheory/Reading.lean `floorDamping` (γ = 2/τ, τ each floor's own
+      response time from registry/levels, sourced there; the reading interpretive), `memory_time` (2/γ is the floor's
+      response time) and `memory_fades` (after one response time the damped memory is at most 1/e, any frequency,
+      from Fishing.KleinGordon.damped_envelope): claim Reading.damping kernel-verified, 7 of 7. generate.py fails if
+      the registry's times and the Lean's table disagree.
 - [x] (28 Nov 21:xx) The hall's doors in the book's words: each door carries the philosophy volume's own reading of that
       thinker (its section title); two more lit where the book reads a thinker in the model's terms: Heraclitus ("P10's
       kernels depend on elapsed time; the response is history-laden": P10's retarded kernel) and Aristotle ("E_body ⊗

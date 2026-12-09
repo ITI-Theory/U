@@ -249,6 +249,10 @@ def load_registry() -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[di
             if not isinstance(rhyme, dict) or rhyme.get("motion") not in ("sliding-plates", "debris-ring") \
                     or rhyme.get("with") not in known or rhyme.get("with") == level_id or not rhyme.get("note"):
                 errors.append(f"{path.relative_to(REPO_ROOT)}: rhyme needs motion (sliding-plates | debris-ring), with (another level id) and note")
+        lean_tau = LEAN_RESPONSE.get(level_id)  # ISS-142: TTheory/Reading.lean's floorResponseExp copies response_time
+        rt = re.match(r"10\^(-?\d+) s$", str(level.get("response_time", "")))
+        if lean_tau is not None and (not rt or int(rt.group(1)) != lean_tau):
+            errors.append(f"{path.relative_to(REPO_ROOT)}: response_time {level.get('response_time')} differs from TTheory/Reading.lean's floorResponseExp ({lean_tau})")
         if level.get("medium") not in MEDIA:  # ISS-158: the state of matter the vessel moves through at this level
             errors.append(f"{path.relative_to(REPO_ROOT)}: medium must be one of {', '.join(MEDIA)}")
         level["resolved_sources"] = resolve_sources(level.get("sources", []), papers)
@@ -1156,6 +1160,8 @@ def load_hubs(level_ids: set[str]) -> dict[str, Any]:
 
 
 MEDIA = ("gas", "surface", "liquid", "solid", "plasma", "vacuum", "particle")
+# TTheory/Reading.lean's floorResponseExp (ISS-142: the damping per floor, gamma = 2/tau), read here so the two agree
+LEAN_RESPONSE = {k: int(v) for k, v in re.findall(r'\| "([a-z-]+)" => (-?\d+)', (REPO_ROOT / "TTheory" / "Reading.lean").read_text(encoding="utf-8").split("def floorResponseExp", 1)[1].split("| _ =>", 1)[0])}
 
 
 def load_strata(levels: list[dict[str, Any]]) -> dict[str, Any]:
