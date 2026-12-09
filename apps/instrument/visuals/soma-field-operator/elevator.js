@@ -70,6 +70,7 @@ export function createElevator(hooks = {}) {
       <div class="elevator__law" title="The same law on every level; only the substrate and the boundary change">(∇² + k²) G = δ</div>
       <div class="elevator__readout" aria-live="polite"></div>
       <div class="elevator__field"></div>
+    <div class="elevator__nextdoor" hidden></div>
     </header>
     <div class="elevator__shaft" data-panel="scale">
       <div class="elevator__car" aria-hidden="true"></div>
@@ -79,6 +80,18 @@ export function createElevator(hooks = {}) {
   const car = element.querySelector('.elevator__car');
   const readout = element.querySelector('.elevator__readout');
   const fieldEl = element.querySelector('.elevator__field');
+  // NEXT DOOR (ISS-052, the 7 Oct chat: "other buildings next door for other paths"): the other paths that pass through
+  // this floor, each a lift of its own beside this one; a click steps across into it, at the same floor
+  const nextDoorEl = element.querySelector('.elevator__nextdoor');
+  let nextDoorKey = '';
+  function setNextDoor(list) {
+    const k = list.map(p => p.id).join('|');
+    if (k === nextDoorKey) return;
+    nextDoorKey = k;
+    nextDoorEl.hidden = !list.length;
+    nextDoorEl.innerHTML = list.length ? `<span title="Other paths through this floor: other lifts, next door">NEXT DOOR</span>`
+      + list.map(p => `<button type="button" class="elevator__step" data-path="${escapeHtml(p.id)}" title="${escapeHtml(p.purpose ?? '')}">${escapeHtml(p.label)} ▸</button>`).join('') : '';
+  }
   const radio = element.querySelector('.elevator__radio');
   const radioIn = element.querySelector('[data-radio]');
   const radioOut = element.querySelector('[data-radio-out]');
@@ -150,6 +163,8 @@ export function createElevator(hooks = {}) {
       hooks.onRadio?.(hz);
       return;
     }
+    const door = event.target.closest('[data-path]');
+    if (door) { event.stopPropagation(); hooks.onPath?.(door.dataset.path); return; }
     if (event.target.closest('[data-wormhole]')) { event.stopPropagation(); hooks.onWormhole?.(); return; }
     if (event.target.closest('[data-voyage]')) { event.stopPropagation(); hooks.onVoyage?.(); return; }
     const fly = event.target.closest('[data-fly]');
@@ -199,5 +214,5 @@ export function createElevator(hooks = {}) {
   }
 
   syncRadio();
-  return { element, setFloors: setLevels, update, showAxis, get axis() { return axis; } };
+  return { element, setFloors: setLevels, update, setNextDoor, showAxis, get axis() { return axis; } };
 }

@@ -1577,6 +1577,8 @@ const elevator = createElevator({
   },
   // a page as a window over the app (page-windows.js), not a jump out of it
   onWormhole: () => { if (!window.somaNavigate?.('./wormhole.html', 'THE WORMHOLE')) location.href = './wormhole.html'; },
+  // NEXT DOOR: step across into another path's lift, at the same floor
+  onPath: id => { if (!pathsById.has(id)) return; routeSelect.value = id; routeSelect.dispatchEvent(new Event('change')); },
   onVoyage: () => { if (!window.somaNavigate?.('./voyage.html', 'THE VOYAGE')) location.href = './voyage.html'; },
   // an elevator exit opens into the stop's atrium where it has one (ISS-103)
   onStepOut: stop => { explorer.enterAtrium(stop); openExplorerAt(stop); },
@@ -1611,6 +1613,7 @@ function updateElevator() {
     }
   }
   elevator.update({ carIndex, currentId: state.levelId, moving: Math.abs(state.visualScale - state.scale) > 0.02 });
+  elevator.setNextDoor(registryPaths.filter(p => p.id !== state.route && p.id !== 'full-atlas' && p.nodes?.includes(state.levelId)));
 }
 // The dive (explorer human stop -> body): the camera flies into the jellyfish human's
 // chest while FX rises to full and the view blurs as it passes the skin.

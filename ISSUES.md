@@ -2344,9 +2344,9 @@ book, the Atlas textbook and two Fractal books (docs/VISUALIZE.md).
 
 ---
 
-## ISS-052: The Soma Machine is a mind-body explorer, flown like a simulator — OPEN
+## ISS-052: The Soma Machine is a mind-body explorer, flown like a simulator — CLOSED
 {{Tags area.instrument}}
-{{Fields date.created=2026-10-09, date.start=, date.end=, epic=}}
+{{Fields date.created=2026-10-09, date.start=, date.end=2026-12-09, epic=}}
 
 Author, 9 Oct (evening), after the Gestalt therapist's question "why a
 presentation?" (ISS-047): the notes about a cockpit, a front window and flying
@@ -2656,7 +2656,7 @@ Steps:
       floor, ISS-071; the fly-through is left as a later tour move) City, next: towers clickable (open the concept, its Lean file and paper);
       a fly-through from the city down the avenue to the mountains as a tour
       move; the city grows as Sherlock's registry grows.
-- [ ] (13 Oct, part: the readout shows τ, the level's response time, beside ℓ, and the
+- [x] (13 Oct, part: the readout shows τ, the level's response time, beside ℓ, and the
       carrier field retypes as the car rides, "passing → riding to"; N(σ) waits for a
       sourced value: only ScaleUniverse's tensor_rank exists, and it rests on sorry; 14 Oct: it
       rests on no sorry now (FLRWData), but only three levels instantiate it (human, brain,
@@ -2669,6 +2669,9 @@ Steps:
       `floorRank` (0 scalar, 1 vector, 2 tensor, — the body's internal state) with the floor's own form, e.g. at the
       stellar floor "N(σ) 0 SCALAR · OSCILLATING" (settings-check). The stops have grown as places (DYAD, THE WORLDS,
       the voyage) in the places bar. Left: other buildings next door for other paths, a design for the author.)
+      (9 Dec 19:3x, Copilot) DONE: NEXT DOOR in the elevator (elevator.js): the other paths through this floor, each a
+      lift beside this one (at the person: animal to flock, dyadic care, assembly to institution, micro to life, the
+      ensemble); a click steps across into it at the same floor. check:settings' case passes.
 - [x] DYAD stop (10 Oct): two people, two rhythms (Kuramoto, as the dyad level),
       coupling across the contact boundary; Φ widens the gap (drift, rupture),
       RESOURCE strengthens the coupling (attuned even when hot), POKE is a

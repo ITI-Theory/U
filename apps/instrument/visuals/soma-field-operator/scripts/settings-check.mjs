@@ -274,6 +274,18 @@ ok(bar.look === 'reticle', `APERTURE: the reticle reaches the eye (${bar.look})`
 await page.evaluate(() => { location.hash = 'level=stellar&dim=4&hud=scale&aperture=round'; });
 await page.waitForTimeout(800);
 
+// NEXT DOOR (ISS-052): the elevator lists the other paths through this floor; a click steps across into one
+await page.evaluate(() => { location.hash = 'level=human-vertebrate&dim=4'; });
+await page.waitForFunction(() => [...document.querySelectorAll('.elevator__nextdoor [data-path]')].some(b => b.dataset.path === 'animal-to-flock'), null, { timeout: 30000 }).catch(() => {});
+const doors = await page.evaluate(() => [...document.querySelectorAll('.elevator__nextdoor [data-path]')].map(b => b.dataset.path));
+const route0 = await page.evaluate(() => document.querySelector('#route').value);
+if (doors.length) await page.evaluate(id => document.querySelector(`.elevator__nextdoor [data-path="${id}"]`).click(), doors[0]);
+await page.waitForTimeout(400);
+const route1 = await page.evaluate(() => document.querySelector('#route').value);
+ok(doors.length === 5 && doors.includes('dyadic-care') && !doors.includes('geological-to-stellar') && !doors.includes(route0) && route1 === doors[0], `NEXT DOOR at the person (on ${route0}): ${doors.join(', ')}; stepped across into ${route1}`);
+await page.evaluate(id => { const s = document.querySelector('#route'); s.value = id; s.dispatchEvent(new Event('change')); location.hash = 'level=stellar&dim=4&hud=scale&aperture=round'; }, route0);
+await page.waitForTimeout(800);
+
 // DOCK ▸ RAIL and DRAWER ▸ ROUTE (ISS-127): the panels as buttons down the left edge, the path as a flight plan
 await choose('#dock-mode', 'rail');
 await choose('#drawer-mode', 'route');
