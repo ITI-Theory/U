@@ -6,6 +6,17 @@ orcid: "0009-0007-2194-0850"
 institute: "Independent Researcher, Zurich, Switzerland"
 date: "2026"
 lang: en-GB
+ai-use: |
+  During the preparation of this work the author used GitHub Copilot (in Visual Studio Code) in order to edit
+  and check the text and write and check the Lean 4 formalisation, and Google Search's AI Mode and NotebookLM in
+  order to discuss and test the ideas while developing them. After using these tools, the author reviewed and
+  edited the content as needed and takes full responsibility for the content of the published article.
+ai-use-status: draft   # ISS-137: Copilot's draft from Sherlock's evidence (make -C sherlock ai-use); the author approves
+originality-draft: |   # ISS-137: the Declaration of Originality's second paragraph, reworded (a draft)
+  The mathematical framework, the clinical interpretations, the Lean 4 formalisations, the quantum
+  experiment design and results, and the writing are my own work, except where explicit citation is
+  given; the AI tools named in the declaration of AI use assisted as stated there, and I reviewed and
+  take full responsibility for everything they touched.
 ---
 
 \clearpage

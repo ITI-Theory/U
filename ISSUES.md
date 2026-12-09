@@ -9265,6 +9265,16 @@ Sherlock could check), and whom to approach and how. The threads, queued here:
       DECIDED (9 Dec 01:27, the author, in chat): A, Copilot drafts them (the night list): one per paper from Sherlock's
       evidence, in Elsevier's form, and the preamble's; each marked a draft, checked by Sherlock against its evidence;
       the author reads and approves before the release.
+      (9 Dec 04:xx, Copilot) Drafted, all 31: each paper's front matter has `ai-use:` in Elsevier's words (GitHub
+      Copilot, for what its evidence shows: the text; the citations checked against Crossref where it cites; the figures
+      from its equations where it draws them; the Lean 4 where it has some; and Google Search's AI Mode and NotebookLM
+      for discussing the ideas, from the chats' sources: 271 AI Mode threads, 17 NotebookLM, 31 Copilot) and
+      `ai-use-status: draft`. The preamble also has `originality-draft:`, its second paragraph reworded. Sherlock:
+      ai_use.py counts drafts apart (0 declared, 31 drafts) and fails a statement that leaves out Copilot where commits
+      carry its trailer; the preamble's printed paragraph is still flagged until approved. lib/format/ai-use.lua (every
+      paper's defaults) prints an approved one as Elsevier's section before the references (tried: P13 before its
+      References); cover letters say "approve Copilot's draft". To approve: read each, edit, delete its
+      `ai-use-status: draft` line; for the preamble, the draft paragraph replaces the printed one.
 - [x] (29 Nov 01:xx, Copilot) The cover letter, from the paper's affidavit (what it claims, what is proved, what is open).
       `python sherlock/cover_letter.py SLUG [JOURNAL]` (`make -C sherlock cover-letters`: all 27 papers with a model):
       the title and DOI from the affidavit and Dist/PAPERS.yaml, then what is proved, derived, open and refuted, each

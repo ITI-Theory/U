@@ -77,6 +77,11 @@ textbook edition) is built the same way:
    Dist/MANIFEST.yaml (`paper/scripts/dist_manifest.py`: every released
    file, its sha256, the release and commit its own line states;
    `--check` compares Dist with it).
+   A paper's declaration of AI use is its front matter's `ai-use:` (ISS-137),
+   printed by `lib/format/ai-use.lua` as Elsevier's section just before the
+   references; one still marked `ai-use-status: draft` (Copilot's draft) is
+   not printed. `make -C sherlock ai-use` checks each against the commits it
+   is written from.
 5. **No build scripts that write markup.** Python (or any other language)
    must not generate Markdown, LaTeX or HTML for a document build. Allowed
    uses of Python: validators (`check_*.py`), figure generation (matplotlib

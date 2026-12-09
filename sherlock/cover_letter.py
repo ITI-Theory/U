@@ -48,7 +48,10 @@ def ai_use(path: Path) -> str | None:
     m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
     fm = yaml.safe_load(m.group(1)) if m else {}
     v = (fm or {}).get("ai-use")
-    return str(v).strip() if v else None
+    if not v:
+        return None
+    draft = str((fm or {}).get("ai-use-status") or "") == "draft"
+    return ("[AUTHOR: approve Copilot's draft (ai-use-status: draft, ISS-137):] " if draft else "") + " ".join(str(v).split())
 
 
 def one_line(s: str, n: int = 220) -> str:

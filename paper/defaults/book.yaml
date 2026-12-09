@@ -20,6 +20,7 @@ filters:
   - ../lib/format/breakable-tokens.lua
   - ../lib/format/counts.lua
   - ../lib/format/fieldreading.lua
+  - ../lib/format/ai-use.lua
   - ../lib/format/licence.lua
 variables:
   colorlinks: true

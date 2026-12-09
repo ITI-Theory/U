@@ -4,6 +4,13 @@ subtitle: "The Soma-Field Theory of Emotional Life"
 author: "Alistair Johnson"
 date: "2026"
 description: "A first-year university-level introduction to the soma-field model of emotion, trauma, and embodied change — written for lay readers, mental health professionals, and anyone who has wondered why the body holds what the mind cannot explain."
+ai-use: |
+  During the preparation of this work the author used GitHub Copilot (in Visual Studio Code) in order to edit
+  and check the text, draw the figures from the paper's own equations and write and check the Lean 4
+  formalisation, and Google Search's AI Mode and NotebookLM in order to discuss and test the ideas while
+  developing them. After using these tools, the author reviewed and edited the content as needed and takes full
+  responsibility for the content of the published article.
+ai-use-status: draft   # ISS-137: Copilot's draft from Sherlock's evidence (make -C sherlock ai-use); the author approves
 ---
 
 \newpage
