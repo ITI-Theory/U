@@ -57,7 +57,7 @@ This is the sole master registry for public research records. It is the release/
 | --- | --- | --- | --- | --- |
 | P1 | `soma-field-paper` | The Soma-Field: A Wave-Based Model of Emotional Dynamics | published | 10.5281/zenodo.20350515 |
 | P2 | `quantum-soma-penrose` | Quantum Topology and Trauma: A Soma-Field Model of Limbic Gate Tunnelling | published | 10.5281/zenodo.20351230 |
-| P3 | `mathematical-co-identification` | Mathematical Co-identification: A Formal Model of Therapeutic Attunement | published | 10.5281/zenodo.20287981 |
+| P3 | `mathematical-co-identification` | Mathematical Co-identification: A Method for Structural Import Across Scientific Domains | published | 10.5281/zenodo.20287981 |
 | P4 | `soma-field-synthesis` | The Soma-Field Research Programme: A Synthesis | published | 10.5281/zenodo.20460118 |
 | P5 | `soma-physical-substrate` | The Physical Substrate of the Soma-Field | published | 10.5281/zenodo.20460357 |
 | P6 | `soma-field-book` | A Voyage into Trauma: The Soma-Field as Lived Experience | published | 10.5281/zenodo.20460455 |

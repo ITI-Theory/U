@@ -31,8 +31,8 @@ abstract: |
   Three explicit bridges are proposed. Fascial armoring is modelled as high energy
   barriers in the attractor landscape; myofascial release is hypothesised as barrier
   lowering rather than barrier crossing; therapist-client physiological entrainment
-  is proposed as a possible physical analogue of mathematical co-identification
-  [@johnson2026a]. Each bridge generates testable predictions outside the
+  is proposed as a possible physical analogue of attunement (one person's soma-field
+  modified by contact with another's). Each bridge generates testable predictions outside the
   computational domain.
 keywords:
   - soma-field
@@ -421,7 +421,7 @@ produce gradual, integrative shifts; sessions that trigger a crossing of a high
 barrier (large, rapid state transition) should produce different qualitative reports.
 The model predicts this without any additional assumptions.
 
-## Bridge 3: Therapist-Client Entrainment = Co-Identification
+## Bridge 3: Therapist-Client Entrainment = Attunement
 
 **Physical hypothesis** [@mccratychildre2010]: In some therapeutic or rapport-rich
 contacts, measurable physiological entrainment may occur between participants —
@@ -430,7 +430,7 @@ The strength, specificity, and outcome relevance of this entrainment remain empi
 questions.
 
 **Formal correspondence**: This is proposed as a physical analogue of
-**co-identification** [@johnson2026a] — the process by which the observer's
+**attunement** — the process by which the observer's
 soma-field is modelled as modified by contact with another's soma-field. The
 mathematical treatment describes tensor product coupling; the candidate physical
 implementation is fascial and electromagnetic entrainment. Therapeutic resonance is
@@ -501,8 +501,8 @@ be associated with measurable tissue-level changes. Whether these are the same
 phenomenon at two levels of description remains an open empirical question.
 
 Bridge 3 — therapist-client entrainment as a possible physical analogue of
-co-identification — connects this to the broader programme [@johnson2026a]. The
-mathematics of co-identification now has a proposed physical correlate: fascial and
+attunement — connects this to the broader programme [@johnson2026b]. The
+mathematics of attunement (two coupled soma-fields) now has a proposed physical correlate: fascial and
 electromagnetic entrainment, to be tested for measurability, manipulability, and
 outcome relevance.
 

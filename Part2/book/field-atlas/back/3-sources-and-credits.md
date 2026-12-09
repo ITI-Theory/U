@@ -6,7 +6,7 @@ This atlas belongs to the Soma-Field and Universal Somatic Field research progra
 
 1. *The Soma-Field: A Wave-Based Model of Emotional Dynamics*
 2. *Quantum Topology and Trauma: From The Emperor's New Mind to a Testable Model of Attractor Reachability*
-3. *Mathematical Co-identification: A Formal Model of Therapeutic Attunement*
+3. *Mathematical Co-identification: A Method for Structural Import Across Scientific Domains*
 4. *The Soma-Field Research Programme: Method, Model, and Computational Test*
 5. *The Physical Substrate of the Soma-Field*
 6. *A Voyage into Trauma: The Soma-Field as Lived Experience*
@@ -23,7 +23,7 @@ This atlas belongs to the Soma-Field and Universal Somatic Field research progra
 17. *The Mathematical Foundations of Gestalt Field Dynamics: Formalising the Soma-Field via Russellian Neutral Monism*
 18. *The Pre-Verbal Manifold: A Soma-Field Case Study of Acquired Neurodevelopmental Phenotypes*
 19. *Single-Step Multi-Agent Coordination via Green's Function Propagators: A Macroscopic Brane Projection Framework*
-20. *The Universal Somatic Field: Green's Functions as Scale-Invariant Oscillators across Twenty Scale Levels*
+20. *The Universal Somatic Field: Green's Functions as Scale-Invariant Oscillators across the Twenty-One Levels of the Universal Catalogue*
 21. *The Cosmological Constant as the Vacuum Amplitude of the Universal Somatic Field*
 22. *Dark Matter as the Spatial Vacuum of the Universal Somatic Field: Ω_DM = 3/11*
 23. *The [T]-Theory Phenomena: Self-Propagating Field Dynamics and the Cultural Programme*

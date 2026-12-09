@@ -1,11 +1,11 @@
-# Sherlock affidavit (DRAFT): Osterwalder–Schrader Axioms for the Interacting Universal Somatic Field: Reflection Positivity under Hopfield Coupling (P15). Schema: sherlock/registry.py.
+# Sherlock affidavit (DRAFT): Towards the Osterwalder–Schrader Axioms for the Interacting Universal Somatic Field: A Proof Programme under Hopfield Coupling (P15). Schema: sherlock/registry.py.
 # Recomputed checks found no internal numeric contradiction in the paper's proof-obligation counts,
 # illustrative Hopfield matrix, critical-coupling arithmetic, UV-regulator monotonicity, or phase table.
 # One Lean-surface statement is recorded as a sourced ledger item for later ledger checking: the proposed
 # interacting theorem is described by the paper itself as not yet present in the proof surface.
 id: usf-interacting-qft
 document: P15
-title: "Osterwalder–Schrader Axioms for the Interacting Universal Somatic Field: Reflection Positivity under Hopfield Coupling"
+title: "Towards the Osterwalder–Schrader Axioms for the Interacting Universal Somatic Field: A Proof Programme under Hopfield Coupling"
 source:
   file: paper/soma/usf-interacting-qft/usf-interacting-qft.md
   commit: db050b07

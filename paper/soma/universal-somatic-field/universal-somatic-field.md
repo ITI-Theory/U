@@ -1,5 +1,5 @@
 ---
-title: "The Universal Somatic Field: Green's Functions as Scale-Invariant Oscillators across Twenty Scale Levels"
+title: "The Universal Somatic Field: Green's Functions as Scale-Invariant Oscillators across the Twenty-One Levels of the Universal Catalogue"
 author: "Alistair Johnson"
 orcid: "0009-0007-2194-0850"
 institute: "Independent Researcher, Zurich, Switzerland"

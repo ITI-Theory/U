@@ -61,7 +61,7 @@ canonical_papers:
 
   - id: P3
     slug: mathematical-co-identification
-    title: "Mathematical Co-identification: A Formal Model of Therapeutic Attunement"
+    title: "Mathematical Co-identification: A Method for Structural Import Across Scientific Domains"
     source_title: "Mathematical Co-identification: A Method for Structural Import Across Scientific Domains"
     discipline: "Philosophy of science; methodology"
     level: "masters"
@@ -243,7 +243,7 @@ canonical_papers:
 
   - id: P15
     slug: usf-interacting-qft
-    title: "Osterwalder–Schrader Axioms for the Interacting Universal Somatic Field: Reflection Positivity under Hopfield Coupling"
+    title: "Towards the Osterwalder–Schrader Axioms for the Interacting Universal Somatic Field: A Proof Programme under Hopfield Coupling"
     discipline: "Mathematical physics"
     level: "phd-programme"
     doi: "10.5281/zenodo.21874331"
@@ -320,7 +320,7 @@ canonical_papers:
 
   - id: P20
     slug: universal-somatic-field
-    title: "The Universal Somatic Field: Green's Functions as Scale-Invariant Oscillators across Twenty Scale Levels"
+    title: "The Universal Somatic Field: Green's Functions as Scale-Invariant Oscillators across the Twenty-One Levels of the Universal Catalogue"
     discipline: "Theoretical physics; consciousness studies"
     level: "masters-phd-proposal"
     doi: "10.5281/zenodo.21874683"

@@ -261,6 +261,14 @@ srcDir = "../bld/sherlock/lean"
 [[lean_lib]]
 name = "Citations"
 
+# Every reference exists (ISS-130): bibliography.bib against Crossref (generated: `python refcheck.py`), decided
+[[lean_lib]]
+name = "RefCheckData"
+srcDir = "../bld/sherlock/lean"
+
+[[lean_lib]]
+name = "RefCheck"
+
 # OpenCyc by ID (ISS-161 CYC BY ID): the two OWL files one structure (`lake exe cycids`, run-time: 116,822 classes), and
 # the thought concepts' IDs as theorems (generated: `python cycids.py`)
 [[lean_lib]]

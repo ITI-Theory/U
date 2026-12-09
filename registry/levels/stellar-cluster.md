@@ -52,7 +52,7 @@ Galactic-centre clusters are dense stellar systems around central massive black 
 
 The programme reads this level as a transition from single resonant plasma objects to collective gravitational ensembles `interpretive` [@johnson2026usf]. It carries up stellar composition, ages, winds, remnants, and orbital histories, while individual convection cells, flares, and most stellar surface detail are integrated out into population variables `derived-under-assumptions`.
 
-In *The Universal Somatic Field: Green's Functions as Scale-Invariant Oscillators across Twenty Scale Levels*, clustered stars illustrate that response may be statistical rather than local `interpretive` [@johnson2026usf]. The claim is not that clusters feel or deliberate `interpretive`. The [T]-Theory statement is only that perturbations propagate through a many-body potential and leave recoverable structure in phase space `interpretive`.
+In *The Universal Somatic Field: Green's Functions as Scale-Invariant Oscillators across the Twenty-One Levels of the Universal Catalogue*, clustered stars illustrate that response may be statistical rather than local `interpretive` [@johnson2026usf]. The claim is not that clusters feel or deliberate `interpretive`. The [T]-Theory statement is only that perturbations propagate through a many-body potential and leave recoverable structure in phase space `interpretive`.
 
 The status is not formal proof of a new cluster law; it is a scale placement and response analogy derived under the programme's catalogue assumptions `derived-under-assumptions`.
 

@@ -2802,7 +2802,7 @@ The twenty-five papers form the public spine of the programme. Their titles matt
 |---|---|---|
 | P1 | *The Soma-Field: A Wave-Based Model of Emotional Dynamics* | The core field/Hopfield affect model `derived-under-assumptions`. |
 | P2 | *Quantum Topology and Trauma: A Soma-Field Model of Limbic Gate Tunnelling* | QUANT-EXP-1 and barrier-crossing formalism `simulated`. |
-| P3 | *Mathematical Co-identification: A Formal Model of Therapeutic Attunement* | The theorem-transfer method `interpretive`. |
+| P3 | *Mathematical Co-identification: A Method for Structural Import Across Scientific Domains* | The theorem-transfer method `interpretive`. |
 | P4 | *The Soma-Field Research Programme: A Synthesis* | Programme map and claim overview `interpretive`. |
 | P5 | *The Physical Substrate of the Soma-Field* | Candidate biological substrate `open-hypothesis`. |
 | P6 | *A Voyage into Trauma: The Soma-Field as Lived Experience* | First-person and pedagogical account `interpretive`. |
