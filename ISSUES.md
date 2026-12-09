@@ -11615,6 +11615,9 @@ the uses, but I'd like to see it (esp. with my new Stream Deck 32s with the symb
       (9 Dec 01:0x) Settled by ISS-130's River Film decision (the author: A, P8 is the score): the prose is right, the
       YAML and Movie.lean generated from it; "at least", not "above". Left: the couplings (the prose none, Movie.lean
       six, the YAML four).
+      DECIDED (9 Dec 01:12, the author, in chat): C, all six couplings written into P8's prose (fear → awe +0.4, awe →
+      grief +0.3, language ⇄ pre-verbal −0.6 each way, safety ⇄ fear −0.5 each way: the see-saw the table already shows
+      at t = 0 to 0.6, the polyvagal form), and the YAML and Movie.lean generated from P8. In this release.
 - [x] The prose beside its facts (the author, 3 Dec: "can you open Neovim in USM with a left and right pane, with the
       text on the left, Lean on the right? or can you link them better already?"): `:UscSide` (apps/nvim/lua/usc/side.lua)
       opens the-tensor.md left and MovieFacts.lean right; the Lean's `-- source:` line names the prose, and 22
