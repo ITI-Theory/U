@@ -365,6 +365,10 @@ paper names that study and its two questions (externalising inner states by manu
 sessions; whether the feedback changes the states, against reflecting unaided), it does not claim them. Not claimed:
 phenomenology in the physics sense; M-theory beyond the type-level map (the Physics book, l.158; the Philosophy book,
 ch. 11).
+Its frame (9 Dec, the author): in Popper's three worlds the USM is a World 3 object, the theory made enterable; the
+cockpit flies World 1, the mind is the same field read from inside (not a second world, against Popper and Eccles's
+dualism), and the lived world is Uexküll's Umwelt, the body's coupling to its surroundings (the Philosophy book, ch. 17).
+And its first result: building it corrected the papers (the reading by regime, ISS-142; the count of levels, ISS-130).
 Sections: the problem (a visualisation of a 21-floor theory drifts from its theory); the model (3.1-3.6); the
 checks (what is proved, what is only tested: the look is not); the generators and their cited numbers (the brain's
 criticality, Rall); the cockpit and routes as a reading of the model; what Lean cannot do here (rendering, the look,

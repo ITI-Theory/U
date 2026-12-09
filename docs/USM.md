@@ -9,6 +9,13 @@ Experience is data for interpretation here, not proof (the Philosophy book's lin
 is not claimed, is in the USM's paper (ISS-160). This page says how to open it, what you see, and where each part is
 described; the details live in the app's [README](../apps/instrument/visuals/soma-field-operator/README.md).
 
+**Where it sits (the author, 9 Dec).** In Popper's three worlds (physical, mental, the products of minds) the USM is a
+World 3 object: the theory made into a place one can enter (the Philosophy book, ch. 17; interpretive). Its cockpit flies
+the real world, the levels as physics describes them, like a flight simulator; it never flies "into the mind", which on
+the programme's reading is the same field from inside, reached by other routes (the explorer's halls and doors, DREAM,
+the MIRROR lens), the subject test (ISS-163) saying whose mind is shown. The vessel changes with the world it is in (its
+form per level, the CHANGING ROOM); its LIBRARY and CINEMA hold the books and films.
+
 ## Open it
 
 - In a browser: [t-theory.org](https://www.t-theory.org) (reads: the tours, the model, the levels).
