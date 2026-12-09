@@ -171,12 +171,39 @@ is the compiler's account of that month, and this book is its first product.
 ::: {.chronicle from="202611" to="202611"}
 :::
 
+# December 2026: the machine and the big bang
+
+December opened with the question November had left: [the sign that could not be decided, now to change per
+level, and whether a dependent type could make it automatic]{.chat ref="20261127_033130" p="190"}. It could:
+each level's reading is read off its own equation. The same night asked [whether changing the base equation
+would set Sherlock fishing for new physics]{.chat ref="20261127_033130" p="191"} and [whether the theory as a
+whole could become a Lean model, a set of dependent types]{.chat ref="20261127_033130" p="194-195"}; both became
+the work of the month, the model and the fishing that checked the papers against the literature.
+
+The Soma Machine grew into a place. The tour was to be [fifteen minutes that cover everything, real but made to
+sell]{.chat ref="20261127_033130" p="210"}; the inside was to feel [like Fantastic Voyage]{.chat
+ref="20261127_033130" p="223"}; and the way to fly it came from a game, [a cockpit laid out like a table in a
+glass cage]{.chat ref="20261127_033130" p="281"}, with [a view from outside, following or in front]{.chat
+ref="20261127_033130" p="297"}. The issues became a board, [linked to each other and to the chats]{.chat
+ref="20261127_033130" p="207"}.
+
+Not every step was a step forward. On 8 December the audio was rebuilt in the wrong tool, and the correction
+was plain: [the audio is made in Ableton Live 12, and H-AL is asked before a design]{.chat
+ref="20261127_033130" p="392"}. The work stopped for a reset, and that night the open decisions were taken one
+by one, [all of them, before the work began]{.chat ref="20261127_033130" p="395"}, on one rule: [everything is
+released at once, a big bang]{.chat ref="20261127_033130" p="401"}. The night list that followed carried them
+out, and its last task was [the issues themselves, read again for what had been copied twice]{.chat
+ref="20261127_033130" p="420"}.
+
+::: {.chronicle from="202612" to="202612"}
+:::
+
 # Where it stands
 
 ::: {.chronicle-totals}
 :::
 
-By the end of November 2026 the work had become three products released as one: the theory in its papers and
+By December 2026 the work had become three products released as one: the theory in its papers and
 books, the Soma Machine that shows it, and the compiler that checks both, in an editor's tab and in Neovim
 [as the release plan has it]{.chat ref="20261127_033130" p="30"}. The compiler had checked its own write-up
 and compiled the conversations that made it, and this book is one of the things it made from them.

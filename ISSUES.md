@@ -8836,8 +8836,6 @@ cites the prompts it comes from, so Sherlock can write its affidavit against the
 - [x] (27 Nov) Layer 1, generated (no language model): the chronicle, period by period, of what was raised, what
       became of it and where it lives now (commit, issue, paper), with the open points listed as they stand
       (`chats.py` from the affidavits and tags; Markdown, built by Make and pandoc like the books).
-- [ ] Layer 2, written: the narrative per period from layer 1 (the LLM pass), every paragraph citing its
-      prompts (STAMP:Pn); Sherlock checks that the cited prompts exist and say it.
 - [x] (author, 27 Nov 17:09) Public: "phase dot ... raw ... private ... condensed ... public"; "the 'how' it all
       came about (the journey) as interesting as the treasure" (his Indiana Jones holiday, 20261122_173241).
 - [ ] It doubles as H-AL's and NotebookLM's source: a few volumes instead of 349 chats (H-AL's notebook is
@@ -8879,6 +8877,13 @@ cites the prompts it comes from, so Sherlock can write its affidavit against the
       written the same evening: every period has its story, 41 citations, all checked. The citation is a span, `[text]{.chat ref="STAMP" p="N-M"}`, rendered by chronicle.lua
       and checked by `usc.py check` (the chat must exist, the prompts must be in it; a negative test passes):
       the first tag the books defined for USC (the circle, ISS-126).
+      (9 Dec 03:4x, Copilot) December written: "December 2026: the machine and the big bang" (the sign per level, the
+      fishing, the Lean model, the tour, the cockpit, the audio's correction, the decisions and the big bang; 12
+      citations of 20261127_033130, prompts 190 to 420; `usc.py check` 0 errors), its chronicle (17 threads, the
+      chronicle regenerated) and "Where it stands" dated December; the book builds, 64 pages. MERGED here (9 Dec,
+      the end-of-night review): the box "Layer 2, written: the narrative per period from layer 1, every paragraph
+      citing its prompts (STAMP:Pn); Sherlock checks that the cited prompts exist and say it", the same task. Left:
+      "and say it": Sherlock checks that a cited prompt exists, not that it says what the span says.
 - [x] Triage feeds it: 216 of the 285 threads are not yet triaged; each routed thread changes its line.
       (29 Nov 23:1x, Copilot) Every thread triaged: 481 in all the affidavits (247 implemented, 149 queued, 78
       discarded, 7 parked; the drill-down of 29 Nov, `usc.py gaps`); the chronicle now has 360 threads (34
