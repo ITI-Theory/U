@@ -7082,6 +7082,8 @@ four, never the one who decides.
 - [ ] AUTHOR: H-AL's and MOTHER's versions: NotebookLM's login has expired (19 Oct 22:4x): `notebooklm login`
       in apps/instrument/mother/.venv, then `python sherlock/writers.py ask televator-forward --author hal`
       (and mother); your own versions: author.<level>.md in Me/writers/televator-forward (or by voice). Then pick.
+      (9 Dec 04:0x, the end-of-night review) Tried `writers.py ask televator-forward --author hal`: the login has expired
+      again (it worked on 8 Dec), so it still needs `notebooklm login` first; then Copilot can run both asks.
 
 ## ISS-124: The hook: a theme from the author's own voice, developed by the emotional score — ON-HOLD (after ISS-164, the audio architecture)
 
