@@ -187,7 +187,8 @@ exists: a locally observable excitation. The same structure — field always pre
 consciousness only when threshold crossed — is the core of the Soma-Field Model.*
 
 This paper does not claim that emotions are quantum phenomena in any literal sense: the
-soma-field is a classical field, not a quantised one. The claim is stronger and more
+soma-field is a classical field, not a quantised one. (A literal quantum field theory of the brain exists:
+the dissipative model of Vitiello, 2001. The soma-field model does not take that step.) The claim is stronger and more
 specific than analogy: the mathematical object being constructed — the Green’s function
 of a coupled field manifold — is formally of the same *type* as the objects that arise in
 QFT, differing only in the dimensionality of the manifold and the nature of the probe.
@@ -1442,8 +1443,9 @@ affect regulation, and infant mental health. *Infant Mental Health Journal*, *22
 Van der Kolk, B. (2014). *The Body Keeps the Score: Brain, Mind, and Body in the Healing
 of Trauma*. Viking.
 
-Garfinkel, S. N., et al. (2016). Interoception in autism: A review and research agenda.
-*Neuroscience & Biobehavioral Reviews*, *65*, 1–11.
+Garfinkel, S. N., Tiley, C., O'Keeffe, S., Harrison, N. A., Seth, A. K., & Critchley, H. D. (2016).
+Discrepancies between dimensions of interoception in autism: Implications for emotion and anxiety.
+*Biological Psychology*, *114*, 117–126. https://doi.org/10.1016/j.biopsycho.2015.12.003
 
 Murray, D. (2018). Monotropism — an interest-based account of autism.
 In *Encyclopedia of Autism Spectrum Disorders*. Springer.

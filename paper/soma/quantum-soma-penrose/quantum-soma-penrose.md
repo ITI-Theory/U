@@ -50,8 +50,9 @@ In *The Emperor's New Mind* (1989), Roger Penrose made a four-step argument:
 2. Therefore, human consciousness is *non-computational* in the classical sense.
 3. The only non-computable physics known is quantum gravity (specifically, objective
    reduction of the quantum state, "OR").
-4. Therefore, consciousness requires quantum gravity — a claim he later developed with
-   anaesthesiologist Stuart Hameroff into the Orchestrated Objective Reduction (Orch-OR)
+4. Therefore, consciousness requires quantum gravity — a claim he developed in *Shadows of the
+   Mind* (Penrose, 1994) and later, with anaesthesiologist Stuart Hameroff, into the Orchestrated
+   Objective Reduction (Orch-OR)
    hypothesis, locating the quantum mechanism in microtubule dynamics within neurons.
 
 The argument has been productive and controversial in equal measure. Penrose's identification
@@ -110,8 +111,10 @@ low-noise classical baseline does not.
 
 # The Quantum Extension
 
-The quantum extension replaces the classical Hopfield energy with the transverse-field
-Ising Hamiltonian:
+The quantum extension replaces the classical Hopfield energy (Hopfield, 1982) with the
+transverse-field Ising Hamiltonian, the model of quantum annealing (Kadowaki & Nishimori, 1998).
+Quantum generalisations of the Hopfield network itself have also been studied as open quantum
+systems (Rotondo et al., 2018); the extension here is the transverse-field model:
 
 $$\hat{H}_Q = -\frac{1}{2}\sum_{ij} W_{ij}\, \hat{\sigma}^z_i \hat{\sigma}^z_j
   - \sum_i b_i\, \hat{\sigma}^z_i - \Gamma \sum_i \hat{\sigma}^x_i$$
@@ -444,8 +447,8 @@ This work exists because ten years of psychotherapy moved the barriers far enoug
 Penrose, R. (1989). *The Emperor's New Mind: Concerning Computers, Minds, and the Laws
 of Physics*. Oxford University Press.
 
-Penrose, R., & Hameroff, S. (1994). Shadows of the Mind: A Search for the Missing
-Science of Consciousness. Oxford University Press.
+Penrose, R. (1994). *Shadows of the Mind: A Search for the Missing Science of
+Consciousness*. Oxford University Press.
 
 Hopfield, J. J. (1982). Neural networks and physical systems with emergent collective
 computational abilities. *PNAS*, 79(8), 2554–2558.
@@ -453,9 +456,9 @@ computational abilities. *PNAS*, 79(8), 2554–2558.
 Kadowaki, T., & Nishimori, H. (1998). Quantum annealing in the transverse Ising model.
 *Physical Review E*, 58(5), 5355.
 
-Rotondo, P., Lagomarsino, M. C., & Viola, G. (2018). Replica cluster variational method:
-The replica symmetric solution for the 2D random bond Ising model.
-*Journal of Physics A*, 51(17).
+Rotondo, P., Marcuzzi, M., Garrahan, J. P., Lesanovsky, I., & Müller, M. (2018). Open
+quantum generalisation of Hopfield neural networks. *Journal of Physics A: Mathematical
+and Theoretical*, 51(11), 115301. https://doi.org/10.1088/1751-8121/aaabcb
 
 ---
 

@@ -430,7 +430,8 @@ conditions or from their sum.
 ## Complex PTSD: Memory Kernel and Asymmetric Coupling
 
 C-PTSD adds a **memory kernel** in the model: past activations leave exponentially
-decaying echoes.
+decaying echoes. Early relational trauma shapes the developing systems of affect regulation
+themselves (Schore, 2001); in the model, its trace is this kernel.
 
 $$\dot{\mathbf{e}}(t) = -\nabla H(\mathbf{e}(t))
   + \int_0^t K_{\text{trauma}}(t - s)\, \mathbf{e}(s)\, ds + \eta(t)$$
@@ -487,12 +488,13 @@ ASC modifies the **projection kernels** and the **coupling matrix sparsity**.
 
 The projection kernel $K_i(x)$ determines which somatic regions contribute to the
 $i$-th emotional mode. In ASC, some regions are over-weighted (sensory sensitivity)
-and others under-weighted (interoceptive under-registration). The named-feeling state
+and others under-weighted (interoceptive under-registration; in autism, interoceptive accuracy
+and self-reported sensibility come apart: Garfinkel et al., 2016). The named-feeling state
 vector is produced from a differently sampled version of the same somatic field.
 
 The coupling matrix is sparser — fewer strong cross-modal connections — producing
 deeper individual attractor basins with higher inter-basin barriers. This is
-monotropism: the field settles deeply into one attractor at a time and requires
+monotropism (Murray, 2018): the field settles deeply into one attractor at a time and requires
 disproportionate energy to transition. The author confirms that this is an accurate
 description of his attentional and emotional experience, and that it has both
 significant disadvantages (transitions are hard, unexpected context changes are
@@ -575,7 +577,7 @@ unsurprising.
 
 As a research and psychoeducational prompt, the model suggests asking not "What emotion
 do you feel?" but "What is present in the body right now, even if it cannot be named?"
-This aligns with Focussing-oriented and sensorimotor approaches, and has been
+This aligns with Focussing-oriented (Gendlin, 1978) and sensorimotor approaches (Ogden et al., 2006), and has been
 considerably more productive in the author's experience for elevated $T_i$ values or
 modified somatic-to-neural projection.
 
@@ -667,8 +669,9 @@ regulation? *Social Policy and Society*, *1*(2), 95–105.
 
 Damasio, A. (1994). *Descartes' Error: Emotion, Reason and the Human Brain*. Putnam.
 
-Garfinkel, S. N., et al. (2016). Interoception in autism: A review and research agenda.
-*Neuroscience & Biobehavioral Reviews*, *65*, 1–11.
+Garfinkel, S. N., Tiley, C., O'Keeffe, S., Harrison, N. A., Seth, A. K., & Critchley, H. D. (2016).
+Discrepancies between dimensions of interoception in autism: Implications for emotion and anxiety.
+*Biological Psychology*, *114*, 117–126. https://doi.org/10.1016/j.biopsycho.2015.12.003
 
 Gendlin, E. T. (1978). *Focusing*. Everest House.
 
@@ -684,8 +687,8 @@ Jamison, K. R. (1995). *An Unquiet Mind: A Memoir of Moods and Madness*. Knopf.
 Levine, P. A. (2010). *In an Unspoken Voice: How the Body Releases Trauma and Restores
 Goodness*. North Atlantic Books.
 
-Murray, D. (2018). Monotropism — an interest-based account of autism. In *Encyclopedia
-of Autism Spectrum Disorders*. Springer.
+Murray, D. (2018). Monotropism – an interest based account of autism. In F. R. Volkmar (Ed.),
+*Encyclopedia of Autism Spectrum Disorders*. Springer. https://doi.org/10.1007/978-1-4614-6435-8_102269-1
 
 Ogden, P., Minton, K., & Pain, C. (2006). *Trauma and the Body: A Sensorimotor Approach
 to Psychotherapy*. W. W. Norton.

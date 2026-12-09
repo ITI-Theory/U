@@ -521,8 +521,9 @@ Craig, A. D. (2003). Interoception: the sense of the physiological condition of 
 body. *Current Opinion in Neurobiology*, 13(4), 500–505.
 https://doi.org/10.1016/S0959-4388(03)00090-4
 
-Garfinkel, S. N., et al. (2016). Interoception in autism: A review and research
-agenda. *Neuroscience & Biobehavioral Reviews*, 65, 1–11.
+Garfinkel, S. N., Tiley, C., O'Keeffe, S., Harrison, N. A., Seth, A. K., & Critchley, H. D. (2016).
+Discrepancies between dimensions of interoception in autism: Implications for emotion and anxiety.
+*Biological Psychology*, *114*, 117–126. https://doi.org/10.1016/j.biopsycho.2015.12.003
 https://doi.org/10.1016/j.neubiorev.2016.03.013
 
 Ho, M.-W. (1998). *The Rainbow and the Worm: The Physics of Organisms*. World

@@ -77,12 +77,12 @@ prediction, error minimisation.
 The complementary system — the limbic system, responsible for valuation, threat
 detection, arousal modulation, and the somatic state reinstatement that underlies
 trauma — had no comparable field-theoretic treatment in this research programme. The clinical literature
-described it richly (Porges, van der Kolk, Levine). The neuroscience described its
+described it richly (Porges, 2011; van der Kolk, 2014; Levine, 2010). The neuroscience described its
 anatomy. Neither provided a model from which predictions could be derived and tested.
 
 Simultaneously, the psychology of music had reached a similar ceiling. A 991-page
 handbook (Juslin and Sloboda, 2010) treated music-induced emotion almost entirely
-through Russell's valence–arousal circumplex: a static two-dimensional map. The
+through Russell's valence–arousal circumplex (Russell, 1980): a static two-dimensional map. The
 circumplex describes *where* a listener is, not *how* they move, what traps them,
 or what allows escape. No comparably specified soma-field dynamical model of music-induced affect existed in this programme.
 
@@ -341,7 +341,8 @@ The prediction was registered in the Zenodo v1 deposit of the Soma-Field paper
 
 *Quantum Topology and Trauma: From The Emperor's New Mind to a Testable Model of Attractor Reachability* (Johnson, 2026c) reports QUANT-EXP-1: an exact
 8-qubit statevector simulation on a 256-dimensional Hilbert space, implementing the
-Soma-Field Hopfield Hamiltonian with a transverse-field quantum annealing schedule.
+Soma-Field Hopfield Hamiltonian with a transverse-field quantum annealing schedule
+(Kadowaki & Nishimori, 1998).
 
 The experimental design:
 
@@ -392,7 +393,7 @@ model. QUANT-EXP-1 is a PASS.
 ## The Penrose Connection
 
 The paper situates this result in the context of Penrose's argument about
-non-computability and consciousness. The connection is not that consciousness requires
+non-computability and consciousness (Penrose, 1989). The connection is not that consciousness requires
 quantum mechanics in general. The connection is more specific:
 
 Penrose argued for a *gap* between classical computation and aspects of consciousness.
@@ -640,6 +641,9 @@ Theory, Research, Applications*. Oxford University Press.
 
 Kadowaki, T., & Nishimori, H. (1998). Quantum annealing in the transverse Ising model.
 *Physical Review E*, 58(5), 5355–5363.
+
+Levine, P. A. (2010). *In an Unspoken Voice: How the Body Releases Trauma and Restores
+Goodness*. North Atlantic Books.
 
 Penrose, R. (1989). *The Emperor's New Mind: Concerning Computers, Minds, and the
 Laws of Physics*. Oxford University Press.
