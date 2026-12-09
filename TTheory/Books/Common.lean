@@ -100,12 +100,11 @@ instance [h : Witness P2.cColdRun] [g : Witness P2.cShift] : Witness cReachabili
 def cLean : Claim where
   id := "Books.lean"
   text := "Lean checks formal statements against definitions and axioms, not their intended \
-    worldly interpretation: the 'field equation at every scale' type-checks, and its reading, an \
-    actual field equation, is refuted (P20)."
-  statement := (∀ n, Nonempty (SomaField.Universal.FieldEquation n)) ∧
-    P20.cFieldEverywhere.denial
+    worldly interpretation: the 1D oscillator's Green's function is proved (greens_fn_is_SHO), and \
+    its reading for the 3D field, 'the 3D G is an oscillator', is refuted (P20; only u = rG is)."
+  statement := P20.cSHO.statement ∧ P20.cIdentification.denial
 
-instance [r : Refutation P20.cFieldEverywhere] : Witness cLean :=
-  .of ⟨SomaField.Universal.scale_invariance_inhabited, r.disproof⟩
+instance [w : Witness P20.cSHO] [r : Refutation P20.cIdentification] : Witness cLean :=
+  .of ⟨w.proof, r.disproof⟩
 
 end TTheory.Books

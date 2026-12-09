@@ -8347,6 +8347,12 @@ and their verdicts change: that is the witness.
       DECIDED (9 Dec 01:07, the author, in chat): P20's title "The Universal Somatic Field: Green's Functions as
       Scale-Invariant Oscillators across the Twenty-One Levels of the Universal Catalogue" (the model named, decision
       1; the oscillator kept in its true form, u = rG, which the text then uses). In this release.
+      (9 Dec 03:0x, Copilot) Title done (Dist, the sources, make generate). (3) FIXED IN THE LEAN: FieldEquation holds
+      its wavenumber only and its Green's function is determined, `FieldEquation.G` = sin(k|x'-x|)/(2k), with
+      `FieldEquation.G_ne_zero` (never the zero function); TTheory/P20's `P20.field-everywhere` is now a Witness, not a
+      Refutation; Books.lean's example moved to what is still refuted (the 3D G as an oscillator; the 1D proved); P20's
+      verification list says so. Built one at a time: UniversalSomaticField, TTheory.P20, EffectSpec,
+      CosmologicalConstant, TTheory.P23, TTheory.Books.Common. Left: (2), the lengths and names on the universal model.
 - [x] (28 Nov, found by the Lean model, TTheory/P21.lean: refuted) The cosmological constant (P21): (1) "The 7.1%
       agreement between 7/11 and the current Omega_Lambda = 0.6847 is an empirical consistency check": against
       Planck's 0.6847 +- 0.0073 it is more than 6.5 sigma low (Fishing.Cosmology.published_misses), so it is a

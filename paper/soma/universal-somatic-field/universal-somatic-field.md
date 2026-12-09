@@ -422,15 +422,18 @@ five companion files:
 | `MTheoryIsomorphism.lean` | `somaField_iso_mtheory`, `organism_hierarchy`, `X7_is_7D_product`, `scale_invariance_full` |
 | `LimbicHopfield.lean` | correspondence_principle, stress_raises_temp, adhd_hotter_than_autism |
 | `SwarmPropagator.lean` | `propagator_beats_classical`, `jam_resistant`, `speedup_monotone_in_K`; global optimality holds for an energy the propagator minimises (the class `GreenMinimises`), no axiom |
-| `UniversalSomaticField.lean` | `consciousness_dichotomy`, `consciousness_monotone`, `greens_fn_is_SHO`; `scale_invariance_inhabited` and `universal_field_theory` are type-inhabitation facts (below) |
+| `UniversalSomaticField.lean` | `consciousness_dichotomy`, `consciousness_monotone`, `greens_fn_is_SHO`, `FieldEquation.G_ne_zero` (the equation's own Green's function, never zero) |
 
 Open or assumption-bound items include:
 - `greens_fn_is_SHO` — proves the classical (two-sided, unit slope jump) SHO
   identity; the distributional identity requires Schwartz/PDE infrastructure.
 - `scale_invariance_inhabited`, `field_at_every_scale`, `universal_field_theory`,
-  `sft_encapsulates_cemi` — type-inhabitation facts: `FieldEquation n` holds a
-  wavenumber and a function with no equation, so it is inhabited with $G = 0$; they
-  assert no field equation until the equation is put in the structure.
+  `sft_encapsulates_cemi` — `FieldEquation n` is now fixed by its wavenumber: its
+  Green's function is the oscillator's, $\sin(k|x'-x|)/(2k)$ (`FieldEquation.G`), not a
+  free choice, and `FieldEquation.G_ne_zero` proves it never the zero function. So at
+  every scale the equation has a non-trivial solution with that scale's wavenumber;
+  which wavenumber each scale has is set by the dial, and in 3D the oscillator is the
+  radial $u = rG$ (above). (Until this version $G$ was free, and $G = 0$ passed.)
 - `universe_is_11D_organism` — a definition/witness of the model predicate
   (`⟨11, rfl⟩` of a structure holding only `dim = 11`), not cosmological evidence.
 - `cosmological_correspondence` — shows inhabited field-equation structure at

@@ -74,19 +74,18 @@ noncomputable def characteristicLength (n : ScaleLevel) : ℝ :=
   Real.exp (Real.log 10 * (n.val * 3 - 35))
 
 /-- The field equation at any scale: (∇² + k²(n)) G = δ.
-    The scale parameter k(n) changes; the form of the equation does not. -/
+    The scale parameter k(n) changes; the form of the equation does not. The equation is fixed by its
+    wavenumber: its Green's function is not a free choice but determined (`FieldEquation.G`, below). -/
 structure FieldEquation (n : ScaleLevel) where
   /-- Wavenumber at this scale. -/
   k : ℝ
   hk : 0 < k
-  /-- The Green's function at this scale. -/
-  G : ℝ → ℝ → ℝ
 
 /-- Scale invariance: the field equation has the same structural form at every scale.
     Formally: the type `FieldEquation n` is inhabited for all n. -/
 theorem scale_invariance_inhabited (n : ScaleLevel) :
     Nonempty (FieldEquation n) :=
-  ⟨⟨1, one_pos, fun _ _ => 0⟩⟩
+  ⟨⟨1, one_pos⟩⟩
 
 /-- One branch of the 1-D SHO Green's function: `sin (k x) / (2 k)`. -/
 noncomputable def shoBranch (k x : ℝ) : ℝ := Real.sin (k * x) / (2 * k)
@@ -97,6 +96,23 @@ noncomputable def shoSlope (k x : ℝ) : ℝ := Real.cos (k * x) / 2
 /-- The 1-D SHO Green's function with the source at the origin:
     `G(x) = sin (k |x|) / (2 k)`. -/
 noncomputable def shoGreen (k x : ℝ) : ℝ := Real.sin (k * |x|) / (2 * k)
+
+/-- The Green's function of the field equation at its scale, `G(x, x') = sin(k|x' - x|)/(2k)`: determined by the
+    equation (`greens_fn_is_SHO` proves it solves it), not chosen. In 3D the oscillator is the radial `u = rG`
+    (TTheory/P20.lean). Until 9 Dec `G` was a free field of `FieldEquation`, so `G = 0` passed. -/
+noncomputable def FieldEquation.G {n : ScaleLevel} (eq : FieldEquation n) (x x' : ℝ) : ℝ :=
+  shoGreen eq.k (x' - x)
+
+/-- The Green's function answers its source: it is never the zero function (at `x' - x = π/(2k)` it is `1/(2k)`). -/
+theorem FieldEquation.G_ne_zero {n : ScaleLevel} (eq : FieldEquation n) : eq.G ≠ fun _ _ => 0 := by
+  intro h
+  have hk := eq.hk
+  have h1 := congrFun (congrFun h 0) (π / (2 * eq.k))
+  have hpos : 0 < π / (2 * eq.k) := by positivity
+  have hk2 : eq.k * (π / (2 * eq.k)) = π / 2 := by field_simp
+  simp only [FieldEquation.G, shoGreen, sub_zero, abs_of_pos hpos, hk2, Real.sin_pi_div_two] at h1
+  have : (0 : ℝ) < 1 / (2 * eq.k) := by positivity
+  linarith
 
 /-- The SHO identity: the Green's function of a harmonic system is itself
     the oscillator that string theory requires,

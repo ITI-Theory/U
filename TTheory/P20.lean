@@ -75,11 +75,6 @@ theorem length_9 : characteristicLength ⟨9, by norm_num⟩ < 1 := by
   norm_num
   linarith
 
-/-! ## The field equation's type -/
-
-/-- `FieldEquation n` is a wavenumber and any function: `G = 0` is one. -/
-def zeroField (n : ScaleLevel) : FieldEquation n := ⟨1, one_pos, fun _ _ => 0⟩
-
 /-! ## The double well and the drift
 
 "`V(x) = W·(x² - 1)²` ... a valley at each stated endpoint"; the volitional section's drift
@@ -158,8 +153,9 @@ def cFieldEverywhere : Claim where
     (scale_invariance_inhabited, universal_field_theory, sft_encapsulates_cemi)."
   statement := ∀ (n : ScaleLevel) (eq : FieldEquation n), eq.G ≠ fun _ _ => 0
 
-/-- `FieldEquation n` holds any function: the zero function is one, and it answers no source. -/
-instance : Refutation cFieldEverywhere := .of fun h => h 0 (zeroField 0) rfl
+/-- Refuted until 9 Dec (`FieldEquation n` held any function, the zero one among them). Now the equation fixes its
+    Green's function, the oscillator's, and that answers its source: never zero. -/
+instance : Witness cFieldEverywhere := .of fun _ eq => eq.G_ne_zero
 
 def cConsciousness : Claim where
   id := "P20.consciousness"
