@@ -216,6 +216,20 @@ PREVERBAL 1    1    1    2    3    5    7    9    6    3    1
               (the encounter; the deepest attractor)
 ```
 
+The modes are not independent. Six couplings (the matrix $W^*$, scaled by $\kappa_W$) make the
+score's two see-saws and its two openings explicit:
+
+```
+COUPLINGS: THE RIVER FILM   (W*: the mode on the left drives the mode on the right)
+
+  FEAR      → AWE        +0.4   fear tips into awe near the threshold
+  AWE       → GRIEF      +0.3   awe opens grief
+  LANGUAGE  → PREVERBAL  −0.6   words hold the pre-verbal down
+  PREVERBAL → LANGUAGE   −0.6   and the pre-verbal holds words down
+  SAFETY    → FEAR       −0.5   safety holds fear down (the polyvagal see-saw)
+  FEAR      → SAFETY     −0.5   and fear holds safety down
+```
+
 ## Phase Descriptions
 
 **Phase 1: Departure** $t \in [0, 0.25]$

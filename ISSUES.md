@@ -8592,9 +8592,23 @@ and their verdicts change: that is the witness.
       Harrison, Seth & Critchley, Biological Psychology 114, 117-126 (bibliography.bib and three papers). GARBLED,
       corrected from Crossref: P2's "Shadows of the Mind" (Penrose's alone) and Rotondo 2018 (Open quantum
       generalisation of Hopfield neural networks, J. Phys. A 51, 115301). All 13 PDFs build; none has an unresolved key.
-- [ ] (9 Dec, from the citation check) EVERY REFERENCE EXISTS: one fabricated entry found by chance means the rest are
+- [x] (9 Dec, from the citation check) EVERY REFERENCE EXISTS: one fabricated entry found by chance means the rest are
       unchecked. A Sherlock check: each DOI in bibliography.bib and the papers' lists resolves (Crossref) to its title and
       first author; entries without a DOI looked up by title; the mismatches listed for a fix.
+      (9 Dec 03:3x, Copilot) BUILT: `make -C sherlock refcheck` (sherlock/refcheck.py fetches each bibliography.bib entry's
+      Crossref record, by DOI or by a title search, cached in bld/sherlock/crossref, and asks doi.org for a DOI Crossref
+      lacks; sherlock/RefCheck.lean decides). Pinned `every_doi_its_work`: 557 entries, 378 match, 10 DOIs registered
+      elsewhere (DataCite: Zenodo, arXiv), 0 DOIs pointing at another work, 0 broken; 169 without a DOI not found by
+      search (books mostly; the 20 articles among them read by hand: real, except DESI's). FIXED: Schore 2001's DOI (it
+      was Kivijärvi et al.'s); Einthoven 1903's and de Bruijn 1970's DOIs (broken; Crossref's); Prialnik 2009's broken
+      DOI dropped (the book is not in Crossref); johnsonsoma2026's PsyArXiv DOI (the preprint was refused: no registrar
+      has it) replaced by the Soma-Field paper's Zenodo DOI and title. DESI: the entry `desi2025dr1` carried an invented
+      title for arXiv:2503.14738, which is DR2's "Results II"; corrected (desi2025dr2), DR1 added (desi2024vi). AND P21's
+      DESI table was wrong (a Pantheon+ w₀ = -0.990 DESI never report, DR1 values under DR2's citation) and its verdict
+      ("consistent with Pantheon+") rested on it: replaced by DR2's own values (Pantheon+ -0.838 ± 0.055 at 2.8σ, Union3
+      3.8σ, DESY5 4.2σ, DESI + CMB 3.1σ; read from the paper's text), the verdict now "consistent with BAO alone, in
+      2.8-4.2σ tension with BAO + CMB + SNe, falsified at 5σ", a correction note in the paper; TTheory/P21's `desi`
+      theorem follows; the Gateway booklet's line too. For the author's reading: P21's claim is weaker, honestly.
 
 ## ISS-131: Writing up USC: what it did, how it works, how to use it — IN-PROGRESS
 {{Tags area.sherlock, area.papers, area.books}}

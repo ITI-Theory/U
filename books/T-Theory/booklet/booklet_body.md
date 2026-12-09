@@ -15,7 +15,7 @@
 - $\Omega_\Lambda = 7/11$ **(92.9%)**: dark energy as compactified vacuum
 - $\Omega_c = 3/11$ **(96.9%)**: dark matter as spatial vacuum; gravity only;
 	no direct detection possible
-- $w = -1$ exact: live knife-edge test, DESI DR1 and Euclid
+- $w = -1$ exact: live knife-edge test; DESI DR2 with CMB and supernovae prefers $w_0 > -1$ at $2.8$–$4.2\sigma$ (not yet $5\sigma$); Euclid
 
 *[T]-Theory accounts for **95.5%** of the total mass-energy of the universe via
 a zero-parameter geometric derivation.*

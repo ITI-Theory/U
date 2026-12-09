@@ -306,26 +306,30 @@ energy. Any detection of $w \neq -1$ would **falsify this paper's claim** that
 $\Lambda$ is a classical USF condensate; it would require either a dynamical
 (quintessence) field or a modification to the USF framework at Scale 19–20.
 
-*Current status (DESI 2025, arXiv:2503.14738 [@desi2025dr1]):* The tension is
-**strongly dataset-dependent**:
+*Current status (DESI DR2, arXiv:2503.14738 [@desi2025dr2]):* With a time-varying equation of
+state ($w_0$, $w_a$), DESI BAO combined with the CMB prefer $w_0 > -1$ and $w_a < 0$, and DESI
+report $\Lambda$CDM (this paper's $w = -1$) disfavoured at:
 
-| Dataset combination | $w_0$ | $\sigma$ from $w_0=-1$ | Consistent with USF? |
+| Dataset combination | $w_0$ | $w_a$ | $\Lambda$CDM disfavoured at |
 |---|---|---|---|
-| DESI BAO only | $-0.990\pm0.050$ | $0.2\sigma$ | **YES** |
-| DESI + CMB + Pantheon+ | $-0.990\pm0.130$ | $0.1\sigma$ | **YES** |
-| DESI + CMB + Union3 | $-0.640\pm0.110$ | $3.3\sigma$ | Tension |
-| DESI + CMB + DES SN5YR | $-0.727\pm0.067$ | $4.1\sigma$ | **NO** (two-sided $p \approx 4\times10^{-5}$, about 1 in 24,000) |
+| DESI + CMB | — | — | $3.1\sigma$ |
+| DESI + CMB + Pantheon+ | $-0.838\pm0.055$ | $-0.62^{+0.22}_{-0.19}$ | $2.8\sigma$ |
+| DESI + CMB + Union3 | $-0.667\pm0.088$ | $-1.09^{+0.31}_{-0.27}$ | $3.8\sigma$ |
+| DESI + CMB + DESY5 | $-0.752\pm0.057$ | $-0.86^{+0.23}_{-0.20}$ | $4.2\sigma$ |
 
-In this table the strongest tension appears in the DES SN5YR supernova
-combination, while Pantheon+ gives $w_0 = -0.990$, indistinguishable from
-$-1$. This pattern is consistent with, but does not prove, a systematic offset
-or modelling difference in one supernova compilation. Independent future
-supernova and BAO samples can test whether the tension persists.
+DESI BAO alone are consistent with flat $\Lambda$CDM, as they were in the first release
+[@desi2024vi], where a constant $w$ fitted to BAO alone gave $w = -0.99^{+0.15}_{-0.13}$. The
+preference for evolving dark energy depends on the supernova sample and on the CMB data used;
+no combination reaches $5\sigma$, and DESI name an unknown systematic in one or more datasets
+as the alternative.
 
-**Current verdict:** USF is *consistent* with DESI BAO + Pantheon+ (the
-more mature dataset). The DES SN5YR tension, if confirmed as physical rather
-than systematic, would falsify this cosmological-constant model. This is one
-of the most important live tests of the proposal.
+**Current verdict:** The USF predicts $w = -1$ exactly. It is consistent with DESI BAO alone,
+and in tension, at $2.8$–$4.2\sigma$, with DESI combined with the CMB and supernovae. If that
+preference reaches $5\sigma$ in independent data (Euclid, DESI's final release), this
+cosmological-constant model is falsified. This is one of the most important live tests of the
+proposal. (Corrected in this version: the earlier table mixed values from DESI's first release
+with a Pantheon+ entry, $w_0 = -0.990$, that DESI does not report, and concluded consistency
+with Pantheon+.)
 
 **Null variation of Λ with redshift.** The USF condensate amplitude is fixed
 by the Planck-scale boundary condition at $\sigma = 0$ and does not evolve

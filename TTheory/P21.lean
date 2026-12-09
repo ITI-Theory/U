@@ -47,11 +47,13 @@ theorem numbers :
 /-- The second figure's "Hubble wavenumber `H₀/c = 7.29e-27`": it is `7.2816 × 10⁻²⁷`. -/
 theorem hubble_wavenumber : 7.28e-27 < hOverC ∧ hOverC < 7.285e-27 := by norm_num [hOverC]
 
-/-- The DESI table's distances from `w₀ = -1`: `0.2σ`, `0.1σ`, `3.3σ`, `4.1σ`. -/
-theorem desi : |(-0.990 : ℚ) + 1| / 0.050 = 0.2 ∧ |(-0.990 : ℚ) + 1| / 0.130 < 0.1 ∧
-    3.25 < |(-0.640 : ℚ) + 1| / 0.110 ∧ |(-0.640 : ℚ) + 1| / 0.110 < 3.35 ∧
-    4.05 < |(-0.727 : ℚ) + 1| / 0.067 ∧ |(-0.727 : ℚ) + 1| / 0.067 < 4.15 := by
-  norm_num [abs_of_pos]
+/-- The DESI DR2 table (arXiv:2503.14738, corrected 9 Dec: the earlier table mixed DR1 values with a Pantheon+
+`w₀ = -0.990` DESI do not report): each combination's `w₀` lies above `-1` by about `2.9`, `3.8` and `4.4` of its own
+errors (Pantheon+, Union3, DESY5). DESI's own significances, `2.8σ`, `3.8σ`, `4.2σ`, compare models in `(w₀, w_a)`. -/
+theorem desi : 2.9 < (1 - 0.838 : ℚ) / 0.055 ∧ (1 - 0.838 : ℚ) / 0.055 < 3 ∧
+    3.75 < (1 - 0.667 : ℚ) / 0.088 ∧ (1 - 0.667 : ℚ) / 0.088 < 3.8 ∧
+    4.3 < (1 - 0.752 : ℚ) / 0.057 ∧ (1 - 0.752 : ℚ) / 0.057 < 4.4 := by
+  norm_num
 
 /-! ## P21's claims -/
 
@@ -67,9 +69,9 @@ def cNumbers : Claim where
     0.485 < 1 / (3 * (0.6847 : ℚ)) ∧ 1 / (3 * (0.6847 : ℚ)) < 0.495 ∧
     (1.43 : ℚ) ^ 2 < 3 * 0.6847 ∧ 3 * 0.6847 < (1.435 : ℚ) ^ 2 ∧
     3.2065 < (60.93 : ℚ) / 19 ∧ (60.93 : ℚ) / 19 < 3.2075) ∧
-    (|(-0.990 : ℚ) + 1| / 0.050 = 0.2 ∧ |(-0.990 : ℚ) + 1| / 0.130 < 0.1 ∧
-    3.25 < |(-0.640 : ℚ) + 1| / 0.110 ∧ |(-0.640 : ℚ) + 1| / 0.110 < 3.35 ∧
-    4.05 < |(-0.727 : ℚ) + 1| / 0.067 ∧ |(-0.727 : ℚ) + 1| / 0.067 < 4.15)
+    (2.9 < (1 - 0.838 : ℚ) / 0.055 ∧ (1 - 0.838 : ℚ) / 0.055 < 3 ∧
+    3.75 < (1 - 0.667 : ℚ) / 0.088 ∧ (1 - 0.667 : ℚ) / 0.088 < 3.8 ∧
+    4.3 < (1 - 0.752 : ℚ) / 0.057 ∧ (1 - 0.752 : ℚ) / 0.057 < 4.4)
 
 instance : Witness cNumbers := .of ⟨numbers, desi⟩
 

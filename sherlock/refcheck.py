@@ -29,7 +29,8 @@ UA = "ITI-Theory Sherlock refcheck (https://t-theory.org)"
 
 
 def norm(s: str) -> str:
-    s = re.sub(r"\\[a-zA-Z]+\s*", "", s or "")
+    s = (s or "").replace("{", "").replace("}", "")
+    s = re.sub(r"\\[a-zA-Z]+\s*", "", s)
     s = re.sub(r"\\.", "", s)
     s = "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
     s = re.sub(r"<[^>]+>", " ", s)
@@ -84,6 +85,9 @@ def record(e: dict, offline: bool) -> dict | None:
     if how == "search":
         items = msg.get("items") or []
         msg = items[0] if items else {}
+    if how == "doi" and not msg.get("title"):
+        h = fetch("https://doi.org/api/handles/" + urllib.parse.quote(e["doi"]))   # DataCite (Zenodo), arXiv, OSF ...
+        msg = {"DOI": "doi.org:" + ("ok" if (h or {}).get("responseCode") == 1 else "none")}
     rec = {"how": how, "found": bool(msg), "title": (msg.get("title") or [""])[0],
            "author": ((msg.get("author") or [{}])[0].get("family") or "") if msg else "",
            "year": str(((msg.get("issued") or {}).get("date-parts") or [[""]])[0][0] or ""), "doi": msg.get("DOI", "")}
