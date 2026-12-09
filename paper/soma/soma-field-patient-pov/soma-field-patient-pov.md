@@ -168,7 +168,7 @@ neurobiological account of three hierarchically organised autonomic states: vent
 The author can confirm these findings from direct observation. He can also add, as a
 data point: the experience of being in a freeze state while simultaneously being expected
 to report on one's emotional state is an exercise in the epistemological limits of
-self-report. The instrument designed in Section 6 is a partial response to this problem.
+self-report. The instrument designed in Section 8 is a partial response to this problem.
 
 ## The Felt Sense and Sub-Perceptual Emotion
 
@@ -606,7 +606,7 @@ to him by qualified practitioners. He offers it here as a contribution to the fi
 
 ## Neurodivergent Profiles as Structural Realities
 
-The most important clinical implication suggested by Section 6 is this: for people with ASD,
+The most important clinical implication suggested by Section 8 is this: for people with ASD,
 ADHD, and C-PTSD, the challenge of emotional regulation is not a motivational or
 characterological failure. It is a structural consequence of specific operator
 modifications to the dynamics. The composed modifier produces a field that is

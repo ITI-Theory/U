@@ -715,7 +715,7 @@ $N$-body problem.
 ## Scale 13 — Stellar ($10^{11}$ m)
 
 **Equation parameters:** $k = \omega/c_s$ (sound speed in stellar plasma
-$c_s \approx 100$ km/s); $N \approx 10^6$ oscillation modes.
+$c_s \approx 100$ km/s); $N \approx 10^7$ oscillation modes.
 
 **Physical substrate:** Stars: thermonuclear plasma in hydrostatic equilibrium,
 bounded by radiation pressure and gravity.
