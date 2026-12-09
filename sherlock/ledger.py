@@ -41,14 +41,14 @@ MODULES = {".".join(f.relative_to(d).with_suffix("").parts)
 
 
 def model_modules() -> set[str]:
-    """The publications' Lean model (TTheory/): its modules and the namespaces they open, which a book cites as its
-    model (`TTheory.Books.SocialScience`, `...SocialScience.Dyadic`): a module, not a declaration to resolve."""
+    """The publications' Lean model (TTLib/): its modules and the namespaces they open, which a book cites as its
+    model (`TTLib.Books.SocialScience`, `...SocialScience.Dyadic`): a module, not a declaration to resolve."""
     out = set()
-    for f in (U / "TTheory").rglob("*.lean"):
+    for f in (U / "TTLib").rglob("*.lean"):
         mod = ".".join(f.relative_to(U).with_suffix("").parts)
         out.add(mod)
         for ns in re.findall(r"^\s*namespace\s+([\w.]+)", f.read_text(encoding="utf-8"), re.M):
-            out.add(ns if ns.startswith("TTheory.") else f"{mod}.{ns}")
+            out.add(ns if ns.startswith("TTLib.") else f"{mod}.{ns}")
     return out
 
 
@@ -243,9 +243,9 @@ def judge() -> int:
     import subprocess
     claims = json.loads((OUT / "ledger-claims.json").read_text(encoding="utf-8"))
     sources = {f.stem: f.read_text(encoding="utf-8") for f in PROOFS.glob("*.lean")}
-    # the publications' model (TTheory/, ISS-141): a module is judged when a citation names it (`TTheory.P13.cold_limit`);
-    # bare names are looked for in paper/proofs only, so the hundred-odd TTheory modules are not all loaded
-    ttheory = {".".join(f.relative_to(U).with_suffix("").parts) for f in (U / "TTheory").rglob("*.lean")}
+    # the publications' model (TTLib/, ISS-141): a module is judged when a citation names it (`TTLib.P13.cold_limit`);
+    # bare names are looked for in paper/proofs only, so the hundred-odd TTLib modules are not all loaded
+    ttheory = {".".join(f.relative_to(U).with_suffix("").parts) for f in (U / "TTLib").rglob("*.lean")}
     mods = set()
     for c in claims:
         parts = c["name"].split(".")

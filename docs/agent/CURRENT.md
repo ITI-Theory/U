@@ -18,10 +18,10 @@ Open boxes, all issues: 316 → 277; 47 issues not closed.
   C); C-PTSD's figures; the fractions (7/11 the leading order); the memory kernel (both readings, damping proved);
   the papers count the universal model's 21 levels; the release id in every artefact (licence.lua's release line,
   PDF subject, Dist/MANIFEST.yaml at `make dist`); the reading by regime (Core.Reading `byRegime`,
-  TTheory.Reading.regime proved; the papers and books tag each one-reading sentence with its regime; the app's
+  TTLib.Reading.regime proved; the papers and books tag each one-reading sentence with its regime; the app's
   READING defaults to it); the AI-use statements drafted for all 31 papers (marked drafts; ai-use.lua prints an
   approved one before the references); P16's migration section; the mirror reading in the philosophy book; The
-  Evolution's December chapter; Book 0 brought to the decisions. The whole TTheory model rebuilt after Core's change
+  Evolution's December chapter; Book 0 brought to the decisions. The whole TTLib model rebuilt after Core's change
   (56 of 56 modules). The EFB's four apps after the author's order (ISS-158): CHARTS (the library at a floor),
   PILOT BOOK (the cockpit keeps each flight), CHECKLISTS (a tour ticked as flown), AIRCRAFT (the vessel's form and
   skin); Esc now works from inside the EFB; + DATE, a date waypoint the cockpit flies, ▷ the next date on the time
@@ -63,7 +63,7 @@ Open boxes, all issues: 316 → 277; 47 issues not closed.
   speaks a physical language (its dominant interactions) and, from the cell up, a sign language. The test, the
   author's: a subject talks to itself about itself (a self-model; feedback alone is living, not conscious). Made a
   plug: 31 profiles in registry/levels (`profile:`), eight philosophies' tests plus a Markov-blanket self in
-  TTheory/Subjects.lean (`make -C sherlock subjects`). Pinned: the books' threshold reproduces the atlas (brain,
+  TTLib/Subjects.lean (`make -C sherlock subjects`). Pinned: the books' threshold reproduces the atlas (brain,
   person); self-talk alone admits a city and its institutions; with integration only brain, bird, person; the planet
   an aggregate under every serious test; eleven levels disputed. The Philosophy book's chapter 15 gains the boundary
   criterion; Complex Systems gains causal emergence.

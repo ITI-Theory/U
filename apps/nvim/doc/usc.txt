@@ -25,7 +25,7 @@ COMMANDS                                                        *usc-commands*
 :UscLayout {tree}    This tab laid out as the Soma Machine's tiles are (ISS-143): `h(` side by side,
                      `v(` stacked, `*2` twice the share, e.g. `:UscLayout v(chat*2,h(ideas,term))`.
                      A leaf opens `chat` (the newest chat in Me/chats/Inbox), `ideas`, `issues`,
-                     `current` (docs/agent/CURRENT.md), `census` (TTheory/Census.lean) or `term`;
+                     `current` (docs/agent/CURRENT.md), `census` (TTLib/Census.lean) or `term`;
                      any other name an empty scratch buffer. The tiles page's `app:nvim{...}` tile
                      starts Neovide with it (MOTHER's bridge), so the config must load usc.nvim.
 :UscSide [lean]      A document beside its Lean facts, linked (ISS-156); default the River Film's
@@ -78,7 +78,7 @@ COMMANDS                                                        *usc-commands*
 
 THE MODEL BESIDE THE TEXT                                       *usc-model*
 
-Every publication of the programme is modelled in Lean (TTheory). In a book, the course or the Atlas,
+Every publication of the programme is modelled in Lean (TTLib). In a book, the course or the Atlas,
 each line a claim models gets a sign in its claim's state colour (highlight groups UscKernelVerified,
 UscDerived, UscFrontier, UscOpen, UscRefuted, UscInconsistent) and, at the end of the line, the verdict
 of the document's label against that state (agrees, understated, unrecorded, UNBACKED, CONTRADICTED).

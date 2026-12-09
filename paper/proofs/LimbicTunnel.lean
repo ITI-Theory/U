@@ -228,7 +228,7 @@ opaque classicalEscape : ℝ → ℝ
     anneal leaves the Fear basin with higher probability than the classical dynamics. Its evidence is the run, not
     a proof: Awe-dominant occupancy 0.25 to 0.41 under a fast anneal against 0 of 200 in a cold classical run
     (simulated annealing not tested; paper/soma/quantum-soma-penrose/quantum-soma-penrose.md §QUANT-EXP-1), proved
-    from its record in TTheory/P2.lean (`P2.run`). `#print axioms` shows what rests on it. Until 9 Dec this axiom
+    from its record in TTLib/P2.lean (`P2.run`). `#print axioms` shows what rests on it. Until 9 Dec this axiom
     stated only `0 < wkbProbability W`, which `wkbProbability_pos` proves: it said nothing new. -/
 axiom quant_exp_1 (W : ℝ) (hW : W = 8 ∨ W = 10 ∨ W = 12) :
     classicalEscape W < quantumEscape W

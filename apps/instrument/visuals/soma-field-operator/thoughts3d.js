@@ -281,8 +281,8 @@ async function main() {
       const c = p.claim;
       const why = p.how === 'named' ? `here because the claim names it ("${esc(p.matched.split('|')[0])}"): the theory's own place`
         : p.how === 'mechanism' ? `here because the claim names a BRECVEMA mechanism; its brain regions (Juslin 2013): ${esc(p.why)}`
-          : `here by its paper or book (${esc(c.module.replace('TTheory.', ''))}), a guess by subject`;
-      $('b3-node').innerHTML = `<h2>${esc(c.id)}</h2><p><span class="b3-tag" style="background:${EVIDENCE[p.evidence]}">${esc(c.state)}</span> a claim · ${esc(c.module.replace('TTheory.', ''))}</p>`
+          : `here by its paper or book (${esc(c.module.replace('TTLib.', ''))}), a guess by subject`;
+      $('b3-node').innerHTML = `<h2>${esc(c.id)}</h2><p><span class="b3-tag" style="background:${EVIDENCE[p.evidence]}">${esc(c.state)}</span> a claim · ${esc(c.module.replace('TTLib.', ''))}</p>`
         + `<p>${esc(c.text)}</p><p>${text}</p><p><i>${why}</i></p><p>${fly.replace(' · ', '')}</p>`
         + `<p><a href="./index.html?screen=usc&claim=${encodeURIComponent(c.id)}">ITS PAPER, ITS ISSUES, ITS CHATS (THE USC SCREEN) ▸</a></p>`;
       window.thoughts3d.selected = c.id;

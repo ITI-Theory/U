@@ -175,7 +175,7 @@ export function createUscScreen({ base = '' } = {}) {
       });
       statesEl.append(b);
     }
-    for (const m of [...new Set(claims.map(c => c.module))].sort()) docEl.add(new Option(m.replace(/^TTheory\./, ''), m));
+    for (const m of [...new Set(claims.map(c => c.module))].sort()) docEl.add(new Option(m.replace(/^TTLib\./, ''), m));
     render();
     const want = new URLSearchParams(location.search).get('claim');
     if (want) show(claims.find(c => c.id === want));

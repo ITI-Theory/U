@@ -19,7 +19,7 @@ readings:
   fillers:
     :SUBJECT:
       pred: causes-Underspecified
-      type: HeartRate-TTheory
+      type: HeartRate-TTLib
 - id: tensor-130
   line: 130
   quote: may allow the score velocity to increase
@@ -62,7 +62,7 @@ readings:
   fillers:
     :SUBJECT:
       pred: fe_attribute
-      type: FeltSafety-TTheory
+      type: FeltSafety-TTLib
 - id: tensor-230b
   line: 230
   quote: Fear rises.

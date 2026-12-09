@@ -45,7 +45,7 @@ def artefact(ref: str, papers: dict[str, str]) -> tuple[str, str] | None:
     for prefix, nid, label in [("books/T-Theory/", "art:books", "the books"), ("Part2/book/field-atlas-textbook", "art:course", "the course"),
                                ("Part2/book/field-atlas", "art:atlas", "the Field Atlas"), ("apps/instrument", "art:usm", "the Soma Machine"),
                                ("apps/nvim", "art:nvim", "usc.nvim"), ("apps/vscode", "art:vscode", "the VS Code extension"),
-                               ("sherlock/", "art:sherlock", "Sherlock (USC)"), ("TTheory", "art:lean", "the Lean model"),
+                               ("sherlock/", "art:sherlock", "Sherlock (USC)"), ("TTLib", "art:lean", "the Lean model"),
                                ("paper/proofs", "art:lean", "the Lean model"), ("registry/", "art:registry", "the registry"),
                                ("lib/", "art:lib", "the build (lib)"), ("docs/", "art:docs", "the docs"), ("web/", "art:web", "t-theory.org"),
                                ("Makefile", "art:build", "the build"), ("README", "art:docs", "the docs"), ("voice/", "art:me", "Me (private tools)"),

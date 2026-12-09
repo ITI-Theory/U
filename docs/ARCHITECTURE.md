@@ -10,7 +10,7 @@ against the chats they came from. This page is the map; each part's own document
 the chats (Me/chats) ──► affidavits (threads, fates) ──► triage, gaps ──► ISSUES.md (boxes)
         │                                                                     │
         ▼                                                                     ▼
-the documents (papers, books) ──► affidavits (claims) ──► the ledger ◄── the Lean model (TTheory/, sherlock/)
+the documents (papers, books) ──► affidavits (claims) ──► the ledger ◄── the Lean model (TTLib/, sherlock/)
                                                               │                  │
                                                               ▼                  ▼
                                                the export (bld/usc/model.json) ──► the app (USM): its data,
@@ -21,10 +21,10 @@ the documents (papers, books) ──► affidavits (claims) ──► the ledger
 
 ## The model: the Lean source of truth
 
-- **[T]-Theory as Lean** (`TTheory/`, `TTheory.lean`, the census `TTheory/Census.lean`): a chapter per paper and book;
-  every claim a `Claim` with its witness (`TTheory/Claims.lean`), its state computed by the kernel (kernel-verified,
-  derived under assumptions, open, refuted, inconsistent). The floors' own forms and ranks (`TTheory/Reading.lean`), the
-  academic browser's type (`TTheory/Browser.lean`), M-theory's web (`TTheory/MTheoryWeb.lean`). How to build it:
+- **[T]-Theory as Lean** (`TTLib/`, `TTLib.lean`, the census `TTLib/Census.lean`): a chapter per paper and book;
+  every claim a `Claim` with its witness (`TTLib/Claims.lean`), its state computed by the kernel (kernel-verified,
+  derived under assumptions, open, refuted, inconsistent). The floors' own forms and ranks (`TTLib/Reading.lean`), the
+  academic browser's type (`TTLib/Browser.lean`), M-theory's web (`TTLib/MTheoryWeb.lean`). How to build it:
   [LEAN.md](LEAN.md), [BUILD.md](BUILD.md); the axioms: [AXIOMS.md](AXIOMS.md); the evidence labels:
   `docs/agent/THEORY-STATUS.md`.
 - **The method** (P3's co-identification, `sherlock/Method/`): a row imports a structure from a source domain into a

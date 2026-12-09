@@ -134,7 +134,7 @@ music entrainment, tectonic criticality) follows from this single propagator.
 ## Formal verification
 
 **Sherlocked.** Every publication of the programme (the papers, the books, the course and the Field Atlas)
-is modelled in Lean 4 (`TTheory.lean`): each claim's state is computed from a witness or a refutation, never
+is modelled in Lean 4 (`TTLib.lean`): each claim's state is computed from a witness or a refutation, never
 set by hand, and each evidence label in the books is checked against it. The model also refutes some of the
 programme's own statements; they are listed in [docs/VERIFICATION.md](docs/VERIFICATION.md) (generated:
 `make -C sherlock verification`), and each one's place and repair is an ISS-130 box.

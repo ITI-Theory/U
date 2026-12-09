@@ -617,9 +617,9 @@ Such studies would also protect the programme from its own language. Words like 
 
 ## The ledger against the model {.unnumbered}
 
-Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.PPE`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTLib.Books.PPE`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
 
-::: {.model-ledger ledger="TTheory.Books.PPE.ledger"}
+::: {.model-ledger ledger="TTLib.Books.PPE.ledger"}
 :::
 
 # [T]-Theory Cheatsheet

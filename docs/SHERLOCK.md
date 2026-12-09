@@ -14,8 +14,8 @@ decisions D1-D12: ISS-055, `prj/.adm/issues/ISS-055-sherlock.md`. Commands:
 **Where it is going (ISS-141, from 27 Nov).** All of [T]-Theory becomes one Lean model, and Lean the
 source of truth: OpenCyc generated whole as native Lean (`lake exe cyc-native`: collections as sets,
 argument types as types, microtheories as classes, no Cyc words such as `genls`); a claim's state
-computed from its witnesses, never typed (`TTheory/Claims.lean`); controlled English as the readable
-layer between prose and Lean (`TTheory/Experiments/ControlledEnglish.lean`); the Python tools and YAML
+computed from its witnesses, never typed (`TTLib/Claims.lean`); controlled English as the readable
+layer between prose and Lean (`TTLib/Experiments/ControlledEnglish.lean`); the Python tools and YAML
 affidavits retired as their Lean replacements land. It stays neuro-symbolic, with the boundary in one
 place: a language model only proposes (claims, facts, candidates, code); what is kept is Lean, checked by
 the kernel and rebuilt offline. The commands below are today's; ISS-141 says which are replaced.
@@ -111,7 +111,7 @@ as accepted, as a compiler's warning is silenced with a reason, never quietly.
      kernel checks it from the data, no Lean to write;
    - what templates cannot say: a Lean theorem in `sherlock/Affidavits/<Doc>/`
      (core Lean for numbers; `CycKB.UniversalVocabularyMt`, `Cyc.Typing` and
-     `Cyc.TTheory` for typing, the document's microtheory inheriting
+     `Cyc.TTLib` for typing, the document's microtheory inheriting
      `TTheoryVocabularyMt`, one microtheory per reading), named in `lean:`;
    - `mapping` (word to OpenCyc constant, from `lookup.py`), `formal`
      (CycL-shaped sentence), `values` (quoted quantities, for cross-document
@@ -164,7 +164,7 @@ as prose.
 The spike (`sherlock/Cyc/Types/Spike.lean`, 13 Oct) takes the first case the issue named.
 `FieldAxioms.PerceptIsPropagatorPole` says a percept *is* a pole of the somatic propagator. OpenCyc
 types a percept as a `Perceiving`, an event and so a `TemporalThing`; the programme's
-`PropagatorPole-TTheory` (added to the vocabulary for this, since OpenCyc's "pole" is a rod, a
+`PropagatorPole-TTLib` (added to the vocabulary for this, since OpenCyc's "pole" is a rod, a
 planet's pole or an ethnic group) is a `MathematicalOrComputationalThing`; NextKB says the two are
 disjoint. `percept_is_not_pole` proves the literal reading a contradiction. The coherent reading
 is that a percept is *modelled by* a pole, a map `Percept → Pole`, and that is how the Lean axiom
@@ -174,7 +174,7 @@ model's "=" between quantities, not an identity of kinds. Emotions are already t
 
 Decided so far: the slice mode of the readings (NextKB facts as axioms in one microtheory, the
 programme's definitions marked as such); OpenCyc's own constants where they exist, the programme's
-`-TTheory` constants where they do not. For the author: whether every co-identification axiom of
+`-TTLib` constants where they do not. For the author: whether every co-identification axiom of
 `FieldAxioms.lean` ("X IS Y") should be restated as a map with its typing (the readings check
 already reports each such sentence's literal reading), and whether the concept registry and the
 app's type guard should read the same types.
@@ -197,7 +197,7 @@ run at a time, so run the targets one after another.
 | `make -C sherlock links` | papers, issues, chats and the method's rows in one graph; what nothing links to |
 | `make -C sherlock method` / `backtests` | P3's protocol as Lean (`Method/`), and the Einstein backtest (`backtests/Einstein1905.lean`) |
 | `make -C sherlock fishing` | the method's rows on [T]-Theory (`Fishing/`): the ledger and the bait (open assumptions); it starts from the floor type's bait |
-| `make -C sherlock bait-floors` | the bait from the floor type (`TTheory/Reading.lean`): the floors of another form to linearise, the gauge assumption, the floors sharing a form; remade whenever the floor table changes (`bld/sherlock/bait-floors.md`) |
+| `make -C sherlock bait-floors` | the bait from the floor type (`TTLib/Reading.lean`): the floors of another form to linearise, the gauge assumption, the floors sharing a form; remade whenever the floor table changes (`bld/sherlock/bait-floors.md`) |
 | `make -C sherlock before-after` | the before/after pictures made from the model: gravity by level, the sign by floor, trapping and tunnelling, the ringdown in scale time, the floor type (`bld/before-after/`) |
 | `make -C sherlock equations` | every equation in the documents, classed, beside its Lean (`bld/sherlock/equations.md`) |
 | `make -C sherlock usm` / `app-audit` | the app as a model; the app as seen (screenshots, Windows OCR, about 35 minutes) |

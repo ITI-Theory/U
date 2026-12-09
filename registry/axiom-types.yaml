@@ -12,24 +12,24 @@ axioms:
   - name: PerceptIsPropagatorPole
     line: 99
     left: {word: percept, type: Perceiving}
-    right: {word: pole of the somatic propagator, type: PropagatorPole-TTheory}
+    right: {word: pole of the somatic propagator, type: PropagatorPole-TTLib}
   - name: AttractorIsHopfieldMinimum
     line: 116
-    left: {word: attractor, type: Attractor-TTheory}
-    right: {word: local minimum of the Hopfield energy, type: HopfieldMinimum-TTheory}
+    left: {word: attractor, type: Attractor-TTLib}
+    right: {word: local minimum of the Hopfield energy, type: HopfieldMinimum-TTLib}
   - name: TherapyIsRGFlow
     line: 138
     left: {word: therapy, type: PsychologicalTherapy}
-    right: {word: renormalisation-group flow, type: RGFlow-TTheory}
+    right: {word: renormalisation-group flow, type: RGFlow-TTLib}
   - name: HRVIsSomaFieldSpectralDensity
     line: 306
-    left: {word: heart rate variability, type: HeartRateVariability-TTheory}
-    right: {word: spectral density of the somatic propagator, type: SpectralDensity-TTheory}
+    left: {word: heart rate variability, type: HeartRateVariability-TTLib}
+    right: {word: spectral density of the somatic propagator, type: SpectralDensity-TTLib}
   - name: CoIdentificationIsAbduction
     line: 343
-    left: {word: co-identification, type: CoIdentification-TTheory}
-    right: {word: abduction, type: Abduction-TTheory}
+    left: {word: co-identification, type: CoIdentification-TTLib}
+    right: {word: abduction, type: Abduction-TTLib}
   - name: SomaFieldIsQUBO
     line: 425
-    left: {word: the Soma-Field, type: SomaField-TTheory}
-    right: {word: a QUBO, type: QUBO-TTheory}
+    left: {word: the Soma-Field, type: SomaField-TTLib}
+    right: {word: a QUBO, type: QUBO-TTLib}

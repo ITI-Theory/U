@@ -199,19 +199,19 @@ manifest, the worker in control, a reload with the network off).
 ## The philosophy settings: READING, DREAM, HALL
 
 Each is a select in SETTINGS with its own hash (the screen reference), and each choice is declared in the
-visualisation contract (`TTheory/Contract.lean`), so Lean decides that the app shows it (ISS-142).
+visualisation contract (`TTLib/Contract.lean`), so Lean decides that the app shows it (ISS-142).
 
 - **READING** (`#reading=`): which reading of the field equation the gravity question draws: BY REGIME (both, the
   default: the programme's reading, `Core.programmeReading`, decided 9 Dec; one equation, the oscillating profile a
-  disturbance faster than kv, the screened one slower or static: `TTheory.Reading.regime`), UNDECIDED (both, the
+  disturbance faster than kv, the screened one slower or static: `TTLib.Reading.regime`), UNDECIDED (both, the
   edition of 28 Nov to 9 Dec), SCREENED (∇² − k²: e^(−kr)/r),
-  OSCILLATING (∇² + k²: cos(kr)/r), BY LEVEL (each level its own, read off its equation: `TTheory.Reading.floorForm`;
+  OSCILLATING (∇² + k²: cos(kr)/r), BY LEVEL (each level its own, read off its equation: `TTLib.Reading.floorForm`;
   gravity's levels k = 0, where both coincide).
 - **DREAM** (`#dream=`, `dream.js`): idea (2). STATE, the whole machine dreams (a warm veil, attractors rising
   and blending); DRIFT, the same after 45 s alone, any touch wakes it; LENS, the level read as a dream
   (interpretive); PLACE, the dream room (metaballs rising through a porous surface, the level's words floating
   up; WAKE or Esc).
-- **HALL** (`#thinkers=`, `hall.js`; not `hall=`, the explorer's atrium): idea (7), the hall of philosophers, from the model (`TTheory.Hall`, exported to
+- **HALL** (`#thinkers=`, `hall.js`; not `hall=`, the explorer's atrium): idea (7), the hall of philosophers, from the model (`TTLib.Hall`, exported to
   `public/model/hall.json` by `make -C sherlock usm-data`): a door for each thinker on the philosophy band, lit
   as bright as the claim the model reads in them (a dark door: a thinker not yet read). THE HALL is a 3D corridor
   (arrows or the wheel to walk, click a door), THE MAP the same quietly, with YOUR PHILOSOPHIES: star a thinker,

@@ -54,13 +54,13 @@ Third-party material keeps its own licence, and its header says so:
 - **`axiom` only for a paper's stated assumption**, named for what it assumes and listed by `#print axioms`.
   OpenCyc needs none (its facts are microtheory fields).
 - **`sorry` only as a marked frontier**: a claim stated exactly and not yet proved. `#status` shows it.
-- **Claims** are `Claim`s with a witness or a refutation as an instance (`TTheory.Claims`); their state is computed
+- **Claims** are `Claim`s with a witness or a refutation as an instance (`TTLib.Claims`); their state is computed
   by `#status`, never typed.
-- **A chapter** (one per paper, `TTheory/P<n>.lean`) reads like the paper: a module header naming the paper
+- **A chapter** (one per paper, `TTLib/P<n>.lean`) reads like the paper: a module header naming the paper
   (its id, pointing to `Dist/PAPERS.yaml`), sections in the paper's order with a few lines of its argument,
   the equations as Lean (the paper's own proofs imported, not restated), and at the end its claims and
   `#status`.
 - **Notation** of the programme's own (`⊑`, `⊔`, `⊓`) is `scoped` to the namespace that defines it.
-- **At most two Lean processes at a time** on this machine (the author, 13 Oct). `lake build TTheory` runs modules in parallel (Lake
-  has no jobs limit); `make lean-seq` builds the model one module at a time, imports first (`MODULES="TTheory.P11"`:
+- **At most two Lean processes at a time** on this machine (the author, 13 Oct). `lake build TTLib` runs modules in parallel (Lake
+  has no jobs limit); `make lean-seq` builds the model one module at a time, imports first (`MODULES="TTLib.P11"`:
   that module and what imports it), so it counts as one process.

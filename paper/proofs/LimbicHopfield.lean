@@ -52,7 +52,7 @@ For stored patterns that are well-separated (‖xₙ − xₘ‖ >> 0):
 
 This is nearest-pattern retrieval, which the 1982 update also reaches from inside a
 pattern's basin; the two differ on mirror images (the 1982 energy is even). Proved in the
-model as `TTheory.P13.cold_limit` (ISS-130).
+model as `TTLib.P13.cold_limit` (ISS-130).
 
 ─────────────────────────────────────────────────────────────────────────────
 

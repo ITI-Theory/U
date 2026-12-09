@@ -22,7 +22,7 @@ really generated from it.
 |---|---|---|
 | thoughts → chats | the author thinks aloud with the AIs and H-AL | Me/chats (Inbox, the takeouts), `HAL copilot save` |
 | chats → USC | Sherlock reads the chats: threads, thoughts, issues, the claims made | sherlock/chats.py → the Lean libraries Chats, Issues; ISSUES.md |
-| USC → md + config + Lean | what survives is written down as the theory: prose, the registry, the formal model | papers' and books' markdown; registry/*.yaml; TTheory/*.lean (= USF) |
+| USC → md + config + Lean | what survives is written down as the theory: prose, the registry, the formal model | papers' and books' markdown; registry/*.yaml; TTLib/*.lean (= USF) |
 | USF → USM | the theory's levels, places and types become the machine's model, with the sources (footage, NextKB, anatomy, terrain) | registry/levels and models; Generators.lean; this draft's section 3 |
 | model → generators → renderers | the builders bake what must be baked, the generators make the scenes, the renderers draw them | make, pandoc + Lua, `lake exe …`; the generators' JS; the app |
 | → the products | papers, books (print, from USF directly); the atlas (a book of the model); the app, the tours (live); the film and the music (one journey on one clock) | bld/ (the products), Dist (the released) |

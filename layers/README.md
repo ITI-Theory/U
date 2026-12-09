@@ -25,7 +25,7 @@ give its witness (`proof:`, a Lean term or `by` tactics): the kernel checks it, 
 Check a layer: `python sherlock/usc.py layer layers/my-reading.usc` (or, in VS Code, USC: Check this Layer; in
 Neovim, `:UscLayer`). It is compiled to Lean (`bld/layers/`) and each claim's state appears at its line. The ids a
 claim can rest on are the model's (`bld/usc/model.json`, from `make -C sherlock export`); a wrong id is reported with
-the nearest ones. It needs the model built (`lake build TTheory`). The browser (the Soma Machine) reads; an install
+the nearest ones. It needs the model built (`lake build TTLib`). The browser (the Soma Machine) reads; an install
 writes: this is the install's side.
 
 `example-practitioner.usc` is an example, not a person: write yours beside it. `starter-method.usc` is where the

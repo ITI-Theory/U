@@ -10,7 +10,7 @@ says where each part lives and how to read a claim in it. It points; the facts l
 | The papers | `paper/soma/<slug>/<slug>.md`; titles, DOIs and status in [`Dist/PAPERS.yaml`](https://github.com/ITI-Theory/Dist/blob/main/PAPERS.yaml) |
 | The books | `books/T-Theory/<book>/` (one per discipline, the Gateway, the booklet) |
 | The course and the Field Atlas | `Part2/book/field-atlas-textbook/`, `Part2/book/field-atlas/` |
-| Each publication's Lean model | `TTheory/` (`TTheory/P11.lean` for P11, `TTheory/Books/Physics.lean` for the physics book, ...) |
+| Each publication's Lean model | `TTLib/` (`TTLib/P11.lean` for P11, `TTLib/Books/Physics.lean` for the physics book, ...) |
 | The verification report | [docs/VERIFICATION.md](VERIFICATION.md) (`make -C sherlock verification`) |
 | The axioms: what each assumes, what rests on it | [docs/AXIOMS.md](AXIOMS.md) (`make -C sherlock axioms`) |
 | What a paper was checked for | its affidavit, `registry/affidavits/<slug>.yaml` ([docs/SHERLOCK.md](SHERLOCK.md)) |

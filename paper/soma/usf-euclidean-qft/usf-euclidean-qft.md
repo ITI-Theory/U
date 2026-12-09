@@ -185,7 +185,7 @@ $$
 Under the identification $m \leftrightarrow k$, the free-field USF is
 represented by the Gaussian Free Field. The formal covariance kernels coincide at
 $p = 2\pi\xi$: OSforGFF writes its propagator $1/((2\pi)^2|\xi|^2 + m^2)$, with momentum
-as a frequency $\xi$ (`TTheory.P14.propagators_coincide`). Identifying this
+as a frequency $\xi$ (`TTLib.P14.propagators_coincide`). Identifying this
 representation with the physical USF remains a model assumption.
 
 ### 4.2 The Lean 4 proof
@@ -289,7 +289,7 @@ retarded kernel.
 The clustering axiom (OS4) states that connected two-point functions vanish at
 large Euclidean separation; it gives no rate. For the free field the covariance
 decays exponentially: OSforGFF's `GFFPropagator.decayBound` gives the rate $k/2$
-(`TTheory.P14.covariance_decays`), and the standard 4D free-field form
+(`TTLib.P14.covariance_decays`), and the standard 4D free-field form
 
 $$
 \langle\phi(x)\phi(0)\rangle_{\text{conn}} \sim e^{-k|x|}
@@ -330,7 +330,7 @@ coupling strength. Proving OS axioms for the interacting theory would require:
    Glimm–Jaffe framework [@glimm1987quantum] for $\phi^4$ theory provides the
    template once the interaction has a quartic term. The Hopfield potential as
    the companion paper writes it, $V = -\tfrac12\sum_{ab} W_{ab}\phi^a\phi^b$, is quadratic
-   in any number of components (`TTheory.P14.hopfieldV_quadratic`): that theory
+   in any number of components (`TTLib.P14.hopfieldV_quadratic`): that theory
    stays Gaussian and needs no Glimm–Jaffe. A trauma phase with wells needs a
    quartic term (e.g. the double well of `LimbicTunnel.lean`), and that lift is
    the $\phi^4$ programme.

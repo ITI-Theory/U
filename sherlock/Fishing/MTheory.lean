@@ -1,13 +1,13 @@
 import Mathlib
 import Method
-import TTheory.Reading
-import TTheory.MTheoryWeb
-import TTheory.CompactSpace
+import TTLib.Reading
+import TTLib.MTheoryWeb
+import TTLib.CompactSpace
 
 /-!
 # Fishing: M-theory's fields that T-Theory lacks (USC; ISS-126, ISS-141)
 
-The map from T-Theory to M-theory (TTheory/MTheoryWeb.lean, 1 Dec 2026) keeps the dimensions and the metric, not the
+The map from T-Theory to M-theory (TTLib/MTheoryWeb.lean, 1 Dec 2026) keeps the dimensions and the metric, not the
 3-form and not the gravitino; the full isomorphism is open, and its two halves are the bait. Two catches:
 
 **COID-C3-1, the 3-form.** Reduced to four dimensions, a 3-form gauge field has no propagating states (a p-form in D
@@ -74,21 +74,21 @@ def row3form : Method.Row where
 theorem susy_count : 11 * (11 - 3) / 2 + (11 - 2 : ℕ).choose 3 = (11 - 3) * 16 := by decide
 
 /-- Every floor's field is bosonic: a scalar, a vector, a tensor, or an internal state. -/
-theorem floors_bosonic : ∀ f ∈ TTheory.Reading.floors,
-    TTheory.Reading.floorRank f = .scalar ∨ TTheory.Reading.floorRank f = .vector ∨
-      TTheory.Reading.floorRank f = .tensor ∨ TTheory.Reading.floorRank f = .internal := by decide
+theorem floors_bosonic : ∀ f ∈ TTLib.Reading.floors,
+    TTLib.Reading.floorRank f = .scalar ∨ TTLib.Reading.floorRank f = .vector ∨
+      TTLib.Reading.floorRank f = .tensor ∨ TTLib.Reading.floorRank f = .internal := by decide
 
 /-- The fermions catch as a row. -/
 def rowFermions : Method.Row where
   id := "COID-F-1"
   source := "bosonic fields with fermionic sources (QED: the electron's current sources the photon; Peskin and Schroeder)"
-  target := "T-Theory's floors: their fields (TTheory/Reading.lean) and the source every floor obeys"
+  target := "T-Theory's floors: their fields (TTLib/Reading.lean) and the source every floor obeys"
   signature := [(.operatorForm, "a bosonic field's operator with matter as its source, -δ"),
     (.symmetry, "no supersymmetry: nothing pairs a floor's field with a fermion")]
   imported := "fermions enter T-Theory as sources, not as fields; T-Theory is not supersymmetric"
   assumptions := [
     ⟨"every floor's field is bosonic", .lean ``Fishing.MTheory.floors_bosonic⟩,
-    ⟨"every floor's source is -δ: where matter enters", .lean ``TTheory.Reading.source_is_minus_delta⟩,
+    ⟨"every floor's source is -δ: where matter enters", .lean ``TTLib.Reading.source_is_minus_delta⟩,
     ⟨"matter's sources are fermionic currents", .cited "Peskin and Schroeder, An Introduction to Quantum Field Theory (QED)"⟩,
     ⟨"where the gravitino would be, if T-Theory were to match M-theory's fields",
       .open_ "the bait: a fermionic partner for the tensor floors (gravity's), and supersymmetry with it (answered: COID-F-2, the gravitino truncated)"⟩]
@@ -120,7 +120,7 @@ third objection that remains (de Sitter); **COID-F-2** answers the gravitino.
   and the flux along spacetime is odd under the interval's ℤ₂ (Hořava and Witten 1996): it cannot be one constant on
   L₁; its value is set by the walls' sources, which is where the de Sitter question points too. The sources give X₇
   three shapes (Lean's flat ℝ³ × ℝ × ℝ³, August; CY₃ × S¹/ℤ₂, the omnibus; compact G₂, open): the author chose
-  CY₃ × S¹/ℤ₂ (1 Dec; TTheory/CompactSpace.lean): h¹¹ flux integers, the 7/11 surviving the interval.
+  CY₃ × S¹/ℤ₂ (1 Dec; TTLib/CompactSpace.lean): h¹¹ flux integers, the 7/11 surviving the interval.
 * **What fixes n.** Nothing yet: Brown and Teitelboim's membranes discharge the flux a step at a time; where the
   discharge stops is open.
 * **What stays open, said plainly.** Freund and Rubin's solution of eleven-dimensional supergravity is anti-de Sitter
@@ -231,9 +231,9 @@ def row3formRepair : Method.Row where
     ⟨"Ω_Λ is the compact axes' share of the flux's stress",
       .open_ "interpretive: a share of the stress's magnitudes read as the share of the energy density (COID-COSMO-1's rule)"⟩,
     ⟨"X₇'s shape fits the flux",
-      .assumed "the author's choice (1 Dec): X₇ = CY₃ × S¹/ℤ₂ (TTheory/CompactSpace.lean): L₁ the interval, the flux along spacetime odd, set by the walls (CompactSpace.walls, open)"⟩,
-    ⟨"on CY₃ the flux integers are h¹¹: one on the quintic, six on Tian and Yau's", .lean ``TTheory.CompactSpace.counts⟩,
-    ⟨"odd across the walls, the same stress: the 7/11 survives the interval", .lean ``TTheory.CompactSpace.odd_flux_stress⟩,
+      .assumed "the author's choice (1 Dec): X₇ = CY₃ × S¹/ℤ₂ (TTLib/CompactSpace.lean): L₁ the interval, the flux along spacetime odd, set by the walls (CompactSpace.walls, open)"⟩,
+    ⟨"on CY₃ the flux integers are h¹¹: one on the quintic, six on Tian and Yau's", .lean ``TTLib.CompactSpace.counts⟩,
+    ⟨"odd across the walls, the same stress: the 7/11 survives the interval", .lean ``TTLib.CompactSpace.odd_flux_stress⟩,
     ⟨"what fixes the flux integer n",
       .open_ "Brown and Teitelboim's membranes discharge the flux a step at a time; where it stops is not derived"⟩,
     ⟨"the net four-dimensional Λ is positive",
@@ -253,15 +253,15 @@ theorem truncation_shape (g : ℝ → ℝ → ℝ) (b : ℝ) : (0 : ℝ) * g 0 b
 def rowGravitino : Method.Row where
   id := "COID-F-2"
   source := "eleven-dimensional supergravity's bosonic truncation (Cremmer, Julia and Scherk 1978)"
-  target := "T-Theory's fields: the metric's floors and the vacuum's flux (TTheory/MTheoryWeb.lean)"
+  target := "T-Theory's fields: the metric's floors and the vacuum's flux (TTLib/MTheoryWeb.lean)"
   signature := [(.symmetry, "supersymmetry broken by truncation: the fermions set to zero"),
     (.operatorForm, "the fermions enter every fermion equation at least linearly, the boson equations at least quadratically")]
   imported := "the gravitino's place is zero: T-Theory is supergravity's bosonic sector, a consistent truncation"
   assumptions := [
-    ⟨"T-Theory carries the metric (floors) and the 3-form (the vacuum); the gravitino is truncated", .lean ``TTheory.MTheoryWeb.bosonic_sector⟩,
+    ⟨"T-Theory carries the metric (floors) and the 3-form (the vacuum); the gravitino is truncated", .lean ``TTLib.MTheoryWeb.bosonic_sector⟩,
     ⟨"setting a field to zero solves an equation at least linear in it", .lean ``Fishing.MTheory.truncation_shape⟩,
     ⟨"the fermions appear so in eleven-dimensional supergravity, so the bosonic truncation is consistent", .cited "Cremmer, Julia and Scherk 1978; Duff, Nilsson and Pope 1986"⟩,
-    ⟨"matter's fermions are sources, -δ", .lean ``TTheory.Reading.source_is_minus_delta⟩]
+    ⟨"matter's fermions are sources, -δ", .lean ``TTLib.Reading.source_is_minus_delta⟩]
   prediction := "no superpartners and no gravitino at any scale; the full field isomorphism with M-theory is not claimed"
   disconfirmation := "a T-Theory claim that needs the gravitino's states (rule 1); or a fermion condensate needed for the vacuum (rule 1)"
   negativeControl := ⟨"full supergravity, where the 128 fermions match the 128 bosons", .lean ``Fishing.MTheory.susy_count⟩

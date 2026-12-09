@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """lean_seq.py (ISS-141): build the Lean model one module at a time, in dependency order, so at most one Lean
-process runs (`lake build TTheory` runs modules in parallel and Lake has no jobs limit; the house rule is at most
+process runs (`lake build TTLib` runs modules in parallel and Lake has no jobs limit; the house rule is at most
 two Lean processes, so another build or the judge can run beside this one).
 
-    python sherlock/lean_seq.py                    every TTheory module (make lean-seq)
-    python sherlock/lean_seq.py TTheory.P11 ...    those, and everything that imports them (after a change)
+    python sherlock/lean_seq.py                    every TTLib module (make lean-seq)
+    python sherlock/lean_seq.py TTLib.P11 ...    those, and everything that imports them (after a change)
     python sherlock/lean_seq.py --plan [...]       the order only
 
 Each module is built after its imports, so each `lake build <module>` compiles that one module. Times and results
@@ -25,16 +25,16 @@ IMPORT = re.compile(r"^import\s+(.+)$", re.M)
 
 
 def modules() -> dict[str, set[str]]:
-    """Every TTheory module and the TTheory modules it imports."""
+    """Every TTLib module and the TTLib modules it imports."""
     out = {}
-    for f in (U / "TTheory").rglob("*.lean"):
+    for f in (U / "TTLib").rglob("*.lean"):
         name = ".".join(f.relative_to(U).with_suffix("").parts)
         text = f.read_text(encoding="utf-8")
         head = text.split("\nnamespace", 1)[0]
-        out[name] = {m for line in IMPORT.findall(head) for m in line.split() if m.startswith("TTheory")}
-    root = U / "TTheory.lean"
+        out[name] = {m for line in IMPORT.findall(head) for m in line.split() if m.startswith("TTLib")}
+    root = U / "TTLib.lean"
     if root.exists():
-        out["TTheory"] = {m for line in IMPORT.findall(root.read_text(encoding="utf-8")) for m in line.split() if m.startswith("TTheory")}
+        out["TTLib"] = {m for line in IMPORT.findall(root.read_text(encoding="utf-8")) for m in line.split() if m.startswith("TTLib")}
     return out
 
 
@@ -76,7 +76,7 @@ def main(argv: list[str]) -> int:
     graph = modules()
     unknown = wanted - set(graph)
     if unknown:
-        print(f"lean-seq: not TTheory modules: {', '.join(sorted(unknown))}")
+        print(f"lean-seq: not TTLib modules: {', '.join(sorted(unknown))}")
         return 2
     seq = order(graph, wanted or None)
     if plan_only:

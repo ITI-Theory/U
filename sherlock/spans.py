@@ -140,11 +140,11 @@ def main():
         for r in l["rows"]:
             r["text"] = text.get(r["claim"], "")
         name = l["name"]
-        if name.startswith("TTheory.Books."):
+        if name.startswith("TTLib.Books."):
             got = book_spans(name.split(".")[2], l)
-        elif name == "TTheory.Course.ledger":
+        elif name == "TTLib.Course.ledger":
             got = text_spans(l, COURSE, ["chapters", "parts", "appendices", "."])
-        elif name == "TTheory.Atlas.ledger":
+        elif name == "TTLib.Atlas.ledger":
             got = text_spans(l, ATLAS, ["front", "theory", "voyage", "sectors", "back", "figures", "."])
         else:
             continue

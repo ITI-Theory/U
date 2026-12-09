@@ -509,9 +509,9 @@ The book's answer to its title is therefore austere. There is not yet a complete
 
 ## The ledger against the model {.unnumbered}
 
-Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.FormalMathematics`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed. Rows 1-5 (the scale universe) are checked in a module of their own (`TTheory.Books.FormalMathematics.Scales`: Physlib cannot share the model's environment) and are not in this table.
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTLib.Books.FormalMathematics`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed. Rows 1-5 (the scale universe) are checked in a module of their own (`TTLib.Books.FormalMathematics.Scales`: Physlib cannot share the model's environment) and are not in this table.
 
-::: {.model-ledger ledger="TTheory.Books.FormalMathematics.ledger"}
+::: {.model-ledger ledger="TTLib.Books.FormalMathematics.ledger"}
 :::
 
 # [T]-Theory Cheatsheet

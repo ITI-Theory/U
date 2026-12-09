@@ -80,7 +80,7 @@ beside them when a strap is connected; ⇩ SAVE downloads it as JSON (ISS-091). 
 
 ## How it is kept true
 
-- **The visualisation contract** (`TTheory/Contract.lean`): every core concept of the theory has a declared view,
+- **The visualisation contract** (`TTLib/Contract.lean`): every core concept of the theory has a declared view,
   checked in Lean against what the app has (`make -C sherlock contract`).
 - **The app audit** (`make -C sherlock app-audit`, ISS-127): every level at 4D, 8D and 11D captured; what the page
   says and what the screen shows (OCR, and measured contrast) checked in Lean: nothing from a higher row leaks into

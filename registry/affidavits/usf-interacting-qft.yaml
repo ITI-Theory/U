@@ -119,11 +119,11 @@ claims:
     quote: coupling reduces to a positive effective mass, checked in the programme's Lean
     lines: [235]
     kind: ledger
-    finding: the single-component theorem now compiles in the programme's model (TTheory.P15.below_critical, with kEff); USF_OSAxioms.lean does not have it yet, as section 3 says
+    finding: the single-component theorem now compiles in the programme's model (TTLib.P15.below_critical, with kEff); USF_OSAxioms.lean does not have it yet, as section 3 says
     verdict: confirmed
     label: sourced
     lean: null
-    ledger: TTheory/P15.lean (below_critical, kEff)
+    ledger: TTLib/P15.lean (below_critical, kEff)
     values:
       - {quantity: InteractingQFT-ProposedLeanDeclarationCount, value: 2}
     disposition: fixed 29 Nov (ISS-130 sprint, db050b07; it read 'not yet present in the proof surface')

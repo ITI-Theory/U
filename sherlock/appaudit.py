@@ -271,7 +271,7 @@ def features() -> int:
 
 def hall() -> int:
     """The hall of philosophers for the app (ISS-142, idea 7): the doors (bld/usc/hall-doors.json, from
-    TTheory.Hall) with each claim's computed state (bld/usc/model.json); a claim the export does not list
+    TTLib.Hall) with each claim's computed state (bld/usc/model.json); a claim the export does not list
     (a thinker not yet read) is open. Writes the app's public/model/hall.json."""
     usc = U / "bld" / "usc"
     doors = json.loads((usc / "hall-doors.json").read_text(encoding="utf-8"))["doors"]
@@ -290,7 +290,7 @@ def hall() -> int:
         return f.is_relative_to(public)
 
     layers = [l for l in (json.loads(f.read_text(encoding="utf-8")) for f in sorted((U / "bld" / "layers").glob("*.json"))) if is_public(l)]
-    out.write_text(json.dumps({"generated": "by sherlock/appaudit.py hall from TTheory.Hall and bld/layers; do not edit",
+    out.write_text(json.dumps({"generated": "by sherlock/appaudit.py hall from TTLib.Hall and bld/layers; do not edit",
                                "doors": doors, "layers": layers}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     lit = sum(d["state"] != "open" for d in doors)
     print(f"hall: {len(doors)} doors, {lit} lit, {len(layers)} layers -> {out}")

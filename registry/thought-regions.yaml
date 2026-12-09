@@ -26,7 +26,7 @@ regions:
 
 # topic: region (Me/chats/affidavits/topics.yaml's names). A topic not listed goes to NOT YET PLACED.
 topics:
-  TTheory: default            # the theory itself: the big picture, imagined
+  TTLib: default            # the theory itself: the big picture, imagined
   TTheoryCore: default
   Philosophy: default
   Teaching: default           # others' minds
@@ -100,7 +100,7 @@ sides:
   Televator: right
   VisualAudit: right
   Music: right
-  TTheory: right
+  TTLib: right
   TTheoryCore: right
   Clinical: right
 
@@ -141,7 +141,7 @@ part_of:
   Publishing: frontopolar
   Engineering: frontopolar
   Philosophy: mpfc
-  TTheory: pcc
+  TTLib: pcc
   TTheoryCore: pcc
   Teaching: tpj
   Music: a1
@@ -187,58 +187,58 @@ mechanisms:
   - {match: "musical expectancy",      region: somatomotor, part: a1,          juslin: "the left perisylvian cortex, Broca's area (beside the auditory cortex)"}
   - {match: "aesthetic judg",          region: limbic,      part: ofc,         juslin: "the orbitofrontal cortex (preliminary)"}
 modules:
-  TTheory.P1: [limbic, amygdala]          # the Soma-Field: emotional dynamics
-  TTheory.P1.Cyc: [hippocampus, atl]      # its OpenCyc grounding: knowledge
-  TTheory.P2: [limbic, amygdala]          # trauma, attractor reachability
-  TTheory.P3: [default, tpj]              # co-identification: therapeutic attunement
-  TTheory.P4: [control, dlpfc]            # the programme's method
-  TTheory.P5: [attention, ips]            # the physical substrate
-  TTheory.P6: [salience, insula]          # trauma as lived experience
-  TTheory.P7: [salience, insula]          # the patient's view from inside
-  TTheory.P8: [attention, ips]            # the tensor
-  TTheory.P9: [somatomotor, a1]           # music: BRECVEMA
-  TTheory.P10: [hippocampus, hippocampus] # temporal dynamics, the memory kernel
-  TTheory.P11: [visual, dorsal]           # the zoom: scale, where
-  TTheory.P12: [salience, acc]            # benchmarks: tests
-  TTheory.P13: [limbic, amygdala]         # the missing limbic layer
-  TTheory.P14: [control, dlpfc]           # the OS axioms: formal rules
-  TTheory.P15: [control, dlpfc]
-  TTheory.P16: [visual, dorsal]           # the geographic field: landscapes
-  TTheory.P17: [default, mpfc]            # Gestalt, neutral monism: philosophy
-  TTheory.P18: [default, tpj]             # the pre-verbal manifold
-  TTheory.P19: [default, tpj]             # many agents
-  TTheory.P20: [attention, ips]           # Green's functions on twenty scales
-  TTheory.P21: [attention, ips]           # the cosmological constant
-  TTheory.P22: [attention, ips]           # dark matter
-  TTheory.P23: [default, pcc]             # the phenomena, the culture
-  TTheory.P24: [attention, ips]           # G2 symmetry breaking
-  TTheory.P25: [control, frontopolar]     # paths and their costs
-  TTheory.P26: [somatomotor, a1]          # the score, played live
-  TTheory.SH1: [control, dlpfc]           # Sherlock
-  TTheory.Core: [default, pcc]            # the core
-  TTheory.Atlas: [visual, v1]             # the Field Atlas: plates
-  TTheory.Hall: [visual, v1]              # the app's hall
-  TTheory.Course: [default, tpj]          # teaching
-  TTheory.ScaleTime: [cerebellum, cerebellum]  # each floor's own clock: timing (1 Dec)
-  TTheory.Reading: [attention, ips]       # the master equation read on each floor
-  TTheory.Browser: [control, dlpfc]       # the academic browser's type: formal rules
-  TTheory.MTheoryWeb: [attention, ips]    # M-theory's web: the dimensions
-  TTheory.CompactSpace: [attention, ips]  # the compact space, Tian-Yau
-  TTheory.P3Rows: [default, tpj]          # P3's other rows: co-identification, as P3
-  TTheory.Books.Gateway: [default, pcc]
-  TTheory.Books.Common: [default, pcc]
-  TTheory.Books.Philosophy: [default, mpfc]
-  TTheory.Books.Background: [hippocampus, hippocampus]
-  TTheory.Books.ComputerScience: [control, dlpfc]
-  TTheory.Books.Law: [control, dlpfc]
-  TTheory.Books.MusicArts: [somatomotor, a1]
-  TTheory.Books.PsychiatryASD: [default, tpj]
-  TTheory.Books.ClinicalPsychology: [limbic, amygdala]
-  TTheory.Books.PPE: [limbic, ofc]
-  TTheory.Books.FormalMathematics: [attention, ips]
-  TTheory.Books.Neuroscience: [salience, insula]
-  TTheory.Books.SocialScience: [default, tpj]
-  TTheory.Books.Economics: [limbic, ofc]
-  TTheory.Books.Geophysics: [visual, dorsal]
-  TTheory.Books.ComplexSystems: [attention, ips]
-  TTheory.Books.Physics: [attention, ips]
+  TTLib.P1: [limbic, amygdala]          # the Soma-Field: emotional dynamics
+  TTLib.P1.Cyc: [hippocampus, atl]      # its OpenCyc grounding: knowledge
+  TTLib.P2: [limbic, amygdala]          # trauma, attractor reachability
+  TTLib.P3: [default, tpj]              # co-identification: therapeutic attunement
+  TTLib.P4: [control, dlpfc]            # the programme's method
+  TTLib.P5: [attention, ips]            # the physical substrate
+  TTLib.P6: [salience, insula]          # trauma as lived experience
+  TTLib.P7: [salience, insula]          # the patient's view from inside
+  TTLib.P8: [attention, ips]            # the tensor
+  TTLib.P9: [somatomotor, a1]           # music: BRECVEMA
+  TTLib.P10: [hippocampus, hippocampus] # temporal dynamics, the memory kernel
+  TTLib.P11: [visual, dorsal]           # the zoom: scale, where
+  TTLib.P12: [salience, acc]            # benchmarks: tests
+  TTLib.P13: [limbic, amygdala]         # the missing limbic layer
+  TTLib.P14: [control, dlpfc]           # the OS axioms: formal rules
+  TTLib.P15: [control, dlpfc]
+  TTLib.P16: [visual, dorsal]           # the geographic field: landscapes
+  TTLib.P17: [default, mpfc]            # Gestalt, neutral monism: philosophy
+  TTLib.P18: [default, tpj]             # the pre-verbal manifold
+  TTLib.P19: [default, tpj]             # many agents
+  TTLib.P20: [attention, ips]           # Green's functions on twenty scales
+  TTLib.P21: [attention, ips]           # the cosmological constant
+  TTLib.P22: [attention, ips]           # dark matter
+  TTLib.P23: [default, pcc]             # the phenomena, the culture
+  TTLib.P24: [attention, ips]           # G2 symmetry breaking
+  TTLib.P25: [control, frontopolar]     # paths and their costs
+  TTLib.P26: [somatomotor, a1]          # the score, played live
+  TTLib.SH1: [control, dlpfc]           # Sherlock
+  TTLib.Core: [default, pcc]            # the core
+  TTLib.Atlas: [visual, v1]             # the Field Atlas: plates
+  TTLib.Hall: [visual, v1]              # the app's hall
+  TTLib.Course: [default, tpj]          # teaching
+  TTLib.ScaleTime: [cerebellum, cerebellum]  # each floor's own clock: timing (1 Dec)
+  TTLib.Reading: [attention, ips]       # the master equation read on each floor
+  TTLib.Browser: [control, dlpfc]       # the academic browser's type: formal rules
+  TTLib.MTheoryWeb: [attention, ips]    # M-theory's web: the dimensions
+  TTLib.CompactSpace: [attention, ips]  # the compact space, Tian-Yau
+  TTLib.P3Rows: [default, tpj]          # P3's other rows: co-identification, as P3
+  TTLib.Books.Gateway: [default, pcc]
+  TTLib.Books.Common: [default, pcc]
+  TTLib.Books.Philosophy: [default, mpfc]
+  TTLib.Books.Background: [hippocampus, hippocampus]
+  TTLib.Books.ComputerScience: [control, dlpfc]
+  TTLib.Books.Law: [control, dlpfc]
+  TTLib.Books.MusicArts: [somatomotor, a1]
+  TTLib.Books.PsychiatryASD: [default, tpj]
+  TTLib.Books.ClinicalPsychology: [limbic, amygdala]
+  TTLib.Books.PPE: [limbic, ofc]
+  TTLib.Books.FormalMathematics: [attention, ips]
+  TTLib.Books.Neuroscience: [salience, insula]
+  TTLib.Books.SocialScience: [default, tpj]
+  TTLib.Books.Economics: [limbic, ofc]
+  TTLib.Books.Geophysics: [visual, dorsal]
+  TTLib.Books.ComplexSystems: [attention, ips]
+  TTLib.Books.Physics: [attention, ips]

@@ -1,0 +1,206 @@
+/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
+import TTLib.Books.Common
+import TTLib.P3
+import TTLib.P4
+import TTLib.P12
+import TTLib.P13
+import TTLib.P19
+
+/-!
+# Computer science · the fractal programme's volume
+
+A book restates the papers: each ledger row is chained to the chapter that carries it, to the
+programme's Lean as stated there (`type_of%`), or to the books' common claims. Row 8's benchmark
+(`Benchmark.lean`) is `noncomputable`: Lean cannot run it, so its output is not recorded here.
+
+Source: `books/T-Theory/computer-science/book-computer-science.md`. Includes: P19, P12, P4, P3, P1.
+-/
+
+namespace TTLib.Books.ComputerScience
+
+open TTLib TTLib.Label TTLib.Books
+
+opaque row1 : Prop
+
+def c1 : Claim where
+  id := "ComputerScience.ledger-1"
+  text := "Affective State Propagator is this volume's G-ID."
+  statement := row1
+
+opaque row2 : Prop
+
+def c2 : Claim where
+  id := "ComputerScience.ledger-2"
+  text := "USF can be represented computationally as state, source, propagator, and response."
+  statement := row2
+
+def c3 : Claim where
+  id := "ComputerScience.ledger-3"
+  text := "Hopfield energy is the finite attractor-landscape basis for the affect model."
+  statement := P2.cRecap.statement
+
+instance [h : Witness P2.cRecap] : Witness c3 := .of h.proof
+instance [r : Refutation P2.cRecap] : Refutation c3 := .of r.disproof
+
+opaque row4 : Prop
+
+def c4 : Claim where
+  id := "ComputerScience.ledger-4"
+  text := "Modern Hopfield attention is structurally relevant to propagator-style updates."
+  statement := row4
+
+def c5 : Claim where
+  id := "ComputerScience.ledger-5"
+  text := "FM-HN temperature and weight modulation are encoded in `LimbicHopfield.lean`."
+  statement := P13.cCorrespondence.statement
+
+instance [h : Witness P13.cCorrespondence] : Witness c5 := .of h.proof
+instance [r : Refutation P13.cCorrespondence] : Refutation c5 := .of r.disproof
+
+def c6 : Claim where
+  id := "ComputerScience.ledger-6"
+  text := "Stress raises formal temperature under positive parameters in the encoded model."
+  statement := type_of% @LimbicHopfield.stress_raises_temp
+
+instance : Witness c6 := .of @LimbicHopfield.stress_raises_temp
+
+opaque row7 : Prop
+
+def c7 : Claim where
+  id := "ComputerScience.ledger-7"
+  text := "FM-HN biological adequacy is not established by those theorems."
+  statement := row7
+
+opaque row8 : Prop
+
+def c8 : Claim where
+  id := "ComputerScience.ledger-8"
+  text := "The four-model benchmark is a simulation/demonstration."
+  statement := row8
+
+def c10 : Claim where
+  id := "ComputerScience.ledger-10"
+  text := "`propagator_beats_classical` proves $N^2<NK$ for $K>N$."
+  statement := type_of% @SomaField.SwarmPropagator.propagator_beats_classical
+
+instance : Witness c10 := .of @SomaField.SwarmPropagator.propagator_beats_classical
+
+def c11 : Claim where
+  id := "ComputerScience.ledger-11"
+  text := "Propagator break-even is at $K=N$."
+  statement := type_of% @SomaField.SwarmPropagator.breakeven_at_N
+
+instance : Witness c11 := .of @SomaField.SwarmPropagator.breakeven_at_N
+
+def c12 : Claim where
+  id := "ComputerScience.ledger-12"
+  text := "Classical one-round cost is lower than dense propagator cost for $N>1$."
+  statement := type_of% @SomaField.SwarmPropagator.classical_wins_single_round
+
+instance : Witness c12 := .of @SomaField.SwarmPropagator.classical_wins_single_round
+
+def c13 : Claim where
+  id := "ComputerScience.ledger-13"
+  text := "Jam resistance holds for one local evaluation after $G$ is distributed."
+  statement := type_of% @SomaField.SwarmPropagator.jam_resistant
+
+instance : Witness c13 := .of @SomaField.SwarmPropagator.jam_resistant
+
+def c14 : Claim where
+  id := "ComputerScience.ledger-14"
+  text := "Green-function global energy optimality rests on a named hypothesis in the file."
+  statement := P12.cSwarmRepaired.statement
+
+instance [h : Witness P12.cSwarmRepaired] : Witness c14 := .of h.proof
+instance [r : Refutation P12.cSwarmRepaired] : Refutation c14 := .of r.disproof
+
+opaque row19 : Prop
+
+def c19 : Claim where
+  id := "ComputerScience.ledger-19"
+  text := "Operator runtime fields are visual controls, not measurements."
+  statement := row19
+
+opaque row20 : Prop
+
+def c20 : Claim where
+  id := "ComputerScience.ledger-20"
+  text := "Operator source authority should live outside browser renderers."
+  statement := row20
+
+opaque row21 : Prop
+
+def c21 : Claim where
+  id := "ComputerScience.ledger-21"
+  text := "Cross-scale affect display requires substrate retyping."
+  statement := row21
+
+opaque row22 : Prop
+
+def c22 : Claim where
+  id := "ComputerScience.ledger-22"
+  text := "Sherlock is built as a neuro-symbolic compiler for the programme's papers (paper SH1)."
+  statement := row22
+
+opaque row23 : Prop
+
+def c23 : Claim where
+  id := "ComputerScience.ledger-23"
+  text := "AI-assisted discovery accelerates search but does not change justification."
+  statement := row23
+
+opaque row24 : Prop
+
+def c24 : Claim where
+  id := "ComputerScience.ledger-24"
+  text := "Alignment as landscape compatibility is a research framing."
+  statement := row24
+
+opaque row25 : Prop
+
+def c25 : Claim where
+  id := "ComputerScience.ledger-25"
+  text := "A generated claim graph is the natural next computing deliverable."
+  statement := row25
+
+/-- The ledger, row by row, with the book's labels. -/
+def ledger : List (List Label × Claim) :=
+  [([interpretive], c1),
+   ([interpretive], c2),
+   ([kernelVerified], c3),
+   ([interpretive], c4),
+   ([kernelVerified], c5),
+   ([kernelVerified], c6),
+   ([openHypothesis], c7),
+   ([simulated], c8),
+   ([simulated], cStatevector),
+   ([kernelVerified], c10),
+   ([kernelVerified], c11),
+   ([kernelVerified], c12),
+   ([kernelVerified], c13),
+   ([derivedUnderAssumptions], c14),
+   ([kernelVerified], cThreshold),
+   ([openHypothesis], cCalibrated),
+   ([derivedUnderAssumptions], cRegistry),
+   ([empiricalResult], cNoSorry),
+   ([interpretive], c19),
+   ([interpretive], c20),
+   ([interpretive], c21),
+   ([sourced], c22),
+   ([interpretive], c23),
+   ([openHypothesis], c24),
+   ([openHypothesis], c25)]
+
+#labels ledger
+
+/-- The book's claims: its ledger, and the included papers'. -/
+def claims : List Claim :=
+  ledger.map (·.2) ++ P19.claims ++ P12.claims ++ P4.claims ++ P3.claims ++ P1.claims
+
+#status claims
+
+end TTLib.Books.ComputerScience

@@ -194,7 +194,7 @@ claims:
     quote: '`softmax_limit_argmax` and `correspondence_limit`, not yet proved in `LimbicHopfield.lean` (the first limit is in the model, above);'
     lines: [385]
     kind: ledger
-    finding: the list names the obligations as not yet proved (softmax_limit_argmax's limit proved in the model, TTheory.P13.cold_limit, cited at line 247; energy_descent_modern restated as <=), and the ledger reads them so (planned, no declaration yet in LimbicHopfield.lean)
+    finding: the list names the obligations as not yet proved (softmax_limit_argmax's limit proved in the model, TTLib.P13.cold_limit, cited at line 247; energy_descent_modern restated as <=), and the ledger reads them so (planned, no declaration yet in LimbicHopfield.lean)
     verdict: consistent
     label: kernel-verified
     lean: null

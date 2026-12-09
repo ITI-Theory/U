@@ -252,7 +252,7 @@ same update everywhere: the 1982 energy is even and stores each pattern's mirror
 image too (from the state $(1,-1,-1,-1)$ with the one pattern $(1,1,1,1)$, the 1982
 update goes to the mirror $(-1,-1,-1,-1)$, the 2020 update to the pattern, at every
 $\beta$). $\arg\max z$ picks an index, not a sign vector. The limit is proved in
-the model (`TTheory.P13.cold_limit`); in `LimbicHopfield.lean` it is still listed as
+the model (`TTLib.P13.cold_limit`); in `LimbicHopfield.lean` it is still listed as
 `softmax_limit_argmax`, not yet proved there.
 
 {{Visualize | the-correspondence-principle | function-plot:soma | f="1/(1 + exp(-beta*x))"; vary=beta:1,4,32; x=[-3,3]; value_at=0.5; expect_value=0.6225; xlabel="score difference $z_1 - z_2$"; ylabel="$\mathrm{softmax}(\beta z)_1$" }} With two candidates the softmax weight on the first is a smooth step. As $\beta$ grows (colder, calmer) the step sharpens towards the 1982 rule: all weight on the larger score. The program checked $0.6225$ at $\beta = 1$, $z_1 - z_2 = 0.5$.

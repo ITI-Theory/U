@@ -1,6 +1,6 @@
 import Mathlib
 import Method
-import TTheory.Method
+import TTLib.Method
 
 /-!
 # The Einstein backtest, 1905 (USC; ISS-126)
@@ -156,7 +156,7 @@ def row : Method.Row where
 
 #guard row.wellFormed
 
-/-! ## The same row, at the type level (TTheory.Method, ISS-141)
+/-! ## The same row, at the type level (TTLib.Method, ISS-141)
 
 Over all real numbers the conclusion is false: that is `gap`. The law is about bodies, so the row
 speaks of one radiating body as measured: its quantities are `opaque` (Lean knows nothing of their
@@ -176,8 +176,8 @@ opaque m0B : ℝ
 opaque m1B : ℝ
 opaque CB : ℝ
 
-/-- The backtest as a `TTheory.Method.Row`. -/
-def row1905 : TTheory.Method.Row where
+/-- The backtest as a `TTLib.Method.Row`. -/
+def row1905 : TTLib.Method.Row where
   id := "COID-EINSTEIN-1905"
   source := "the relativistic kinetic energy m c² (γ - 1), Planck's lemma (1907)"
   target := "a body emitting light L (Einstein, November 1905)"
@@ -198,12 +198,12 @@ opaque massEnergyRatio : ℝ
 class Tests1905 : Prop where
   rainville2005 : |massEnergyRatio - 1| < 4e-7
 
-def cTested : TTheory.Claim where
+def cTested : TTLib.Claim where
   id := "COID-EINSTEIN-1905.test"
   text := "Rainville et al. (2005): ΔE = Δm c² to 4 parts in 10⁷."
   statement := ∀ [Tests1905], |massEnergyRatio - 1| < 4e-7
 
-instance : TTheory.Witness cTested := .of fun [h : Tests1905] => h.rainville2005
+instance : TTLib.Witness cTested := .of fun [h : Tests1905] => h.rainville2005
 
 #status row1905.claims ++ [cTested]
 

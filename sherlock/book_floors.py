@@ -4,7 +4,7 @@
     python sherlock/book_floors.py suggest   # registry/book-floors.yaml: Sherlock's floor for each row (the author corrects)
     python sherlock/book_floors.py app       # apps/.../public/model/layers.json: the DOMAINS panel's content
 
-The browser's type (TTheory/Browser.lean) is Soma(D, σ) = Σ φ : Field σ, Π d ∈ D, Layer(d, σ, φ): a domain's layer at a
+The browser's type (TTLib/Browser.lean) is Soma(D, σ) = Σ φ : Field σ, Π d ∈ D, Layer(d, σ, φ): a domain's layer at a
 floor. Here a layer is the domain's book's ledger rows placed on that floor (their words and their states, from the
 model's export, bld/usc/model.json). The floor is suggested from the row's words (registry/floor-words.yaml); a row whose
 floor the author sets and marks `confirmed: true` keeps it on every rerun. A row matching no floor's words spans the
@@ -25,25 +25,25 @@ WORDS = U / "registry" / "floor-words.yaml"
 OUT = U / "registry" / "book-floors.yaml"
 APP = U / "apps" / "instrument" / "visuals" / "soma-field-operator" / "public" / "model" / "layers.json"
 
-# The ledgers' modules to the browser's domains (TTheory.Browser.Domain); T-Theory's own: the Gateway, the physics
+# The ledgers' modules to the browser's domains (TTLib.Browser.Domain); T-Theory's own: the Gateway, the physics
 # volume, Book 0, the Atlas and the Course.
 DOMAIN = {
-    "TTheory.Atlas": "tTheory", "TTheory.Course": "tTheory", "TTheory.Books.Background": "tTheory",
-    "TTheory.Books.Gateway": "tTheory", "TTheory.Books.Physics": "tTheory",
-    "TTheory.Books.FormalMathematics": "mathematics", "TTheory.Books.Neuroscience": "neuroscience",
-    "TTheory.Books.ComputerScience": "computing", "TTheory.Books.ClinicalPsychology": "trauma",
-    "TTheory.Books.Philosophy": "philosophy", "TTheory.Books.ComplexSystems": "complexSystems",
-    "TTheory.Books.MusicArts": "musicArts", "TTheory.Books.Geophysics": "geophysics",
-    "TTheory.Books.SocialScience": "society", "TTheory.Books.Economics": "economics", "TTheory.Books.Law": "law",
-    "TTheory.Books.PPE": "ppe", "TTheory.Books.PsychiatryASD": "rewiring",
+    "TTLib.Atlas": "tTheory", "TTLib.Course": "tTheory", "TTLib.Books.Background": "tTheory",
+    "TTLib.Books.Gateway": "tTheory", "TTLib.Books.Physics": "tTheory",
+    "TTLib.Books.FormalMathematics": "mathematics", "TTLib.Books.Neuroscience": "neuroscience",
+    "TTLib.Books.ComputerScience": "computing", "TTLib.Books.ClinicalPsychology": "trauma",
+    "TTLib.Books.Philosophy": "philosophy", "TTLib.Books.ComplexSystems": "complexSystems",
+    "TTLib.Books.MusicArts": "musicArts", "TTLib.Books.Geophysics": "geophysics",
+    "TTLib.Books.SocialScience": "society", "TTLib.Books.Economics": "economics", "TTLib.Books.Law": "law",
+    "TTLib.Books.PPE": "ppe", "TTLib.Books.PsychiatryASD": "rewiring",
 }
 LABEL = {"tTheory": "T-THEORY", "mathematics": "MATHEMATICS", "neuroscience": "NEUROSCIENCE", "computing": "COMPUTING",
          "trauma": "TRAUMA", "philosophy": "PHILOSOPHY", "complexSystems": "COMPLEX SYSTEMS", "musicArts": "MUSIC AND ARTS",
          "geophysics": "GEOPHYSICS", "society": "SOCIETY", "economics": "ECONOMICS", "law": "LAW", "ppe": "PPE",
          "rewiring": "REWIRING", "mTheory": "M-THEORY"}
 # Domains read from a chapter's claims rather than a book's ledger (no ledger: the claims are the content). M-theory's web
-# and the compact space (TTheory/MTheoryWeb.lean, CompactSpace.lean): the switch the author asked for (1 Dec, ISS-127).
-CLAIM_DOMAIN = {"TTheory.MTheoryWeb": "mTheory", "TTheory.CompactSpace": "mTheory"}
+# and the compact space (TTLib/MTheoryWeb.lean, CompactSpace.lean): the switch the author asked for (1 Dec, ISS-127).
+CLAIM_DOMAIN = {"TTLib.MTheoryWeb": "mTheory", "TTLib.CompactSpace": "mTheory"}
 
 
 def patterns() -> dict[str, list[re.Pattern]]:
@@ -120,7 +120,7 @@ def app() -> int:
         t = table.get(r["id"], {})
         item = {"id": r["id"], "text": r["text"][:400], "state": r["state"], "labels": r["labels"], "verdict": r["verdict"],
                 "confirmed": bool(t.get("confirmed"))}
-        if r["claim"].startswith("TTheory.Books.c"):    # the books' common claims (Books.Common): once, not per book
+        if r["claim"].startswith("TTLib.Books.c"):    # the books' common claims (Books.Common): once, not per book
             common[r["id"]] = item
         elif t.get("floor"):
             layers.setdefault(t["floor"], {}).setdefault(r["domain"], []).append(item)

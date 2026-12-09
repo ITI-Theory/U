@@ -142,7 +142,7 @@ function orderedQuestions(questions) {
 
 // Radial profiles in units of GM/r0 against x = r/r0, where r0 is the zero-gravity radius
 // (attraction balanced by Lambda: Lambda c^2 / 3 = GM / r0^3). GR, weak field:
-// Phi = -(1/x + x^2/2). The programme's Green function, in its two readings (TTheory.Core):
+// Phi = -(1/x + x^2/2). The programme's Green function, in its two readings (TTLib.Core):
 // oscillating, (nabla^2 + k^2) G = delta, real part -cos(kappa x)/x; screened, (nabla^2 - k^2) G = delta,
 // -exp(-kappa x)/x; kappa = k r0 = 1 for the picture. All tend to Newton's -1/x as x -> 0.
 export function greenProfiles(x, kappa = 1) {
@@ -150,9 +150,9 @@ export function greenProfiles(x, kappa = 1) {
 }
 
 // READING (ISS-142): which reading of the field equation the gravity question draws. Core.programmeReading is
-// by regime (the author's decision of 9 Dec: one equation, both readings; TTheory.Reading.regime): both are drawn by
+// by regime (the author's decision of 9 Dec: one equation, both readings; TTLib.Reading.regime): both are drawn by
 // default, the oscillating profile a disturbance faster than kv, the screened one a slower one or a static source.
-// UNDECIDED (both, the edition of 28 Nov to 9 Dec) stays a choice; BY LEVEL reads the level's own form, read off its equation (TTheory/Reading.lean,
+// UNDECIDED (both, the edition of 28 Nov to 9 Dec) stays a choice; BY LEVEL reads the level's own form, read off its equation (TTLib/Reading.lean,
 // the generator's `form`): screened, oscillating, massless (k = 0: the sign does not arise, Newton exact) or other.
 export const READING_CHOICES = [
   { id: 'by-regime', label: 'BY REGIME (ω AGAINST kv)' },

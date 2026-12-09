@@ -1,4 +1,4 @@
 import Cyc.Core
 import Cyc.Typing
-import Cyc.TTheory
+import Cyc.TTLib
 import Cyc.Rules

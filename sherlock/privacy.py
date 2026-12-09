@@ -30,7 +30,7 @@ ME = ROOT.parent / "Me"
 W, MIN = 12, 5
 TEXT = re.compile(r"\.(md|yaml|yml|js|mjs|py|tex|lua|html|txt|json|bib|csv|lean)$", re.I)
 # the Lean is published too (1 Dec, the author: the model, the proofs, the fishing): H-AL quoting it is no leak
-PUBLISHED = re.compile(r"^(paper/soma/|paper/[^/]+\.md$|books/|Part2/|registry/(levels|paths|concepts|tours|examples|questions)/|TTheory/|paper/proofs/|sherlock/Fishing/)")
+PUBLISHED = re.compile(r"^(paper/soma/|paper/[^/]+\.md$|books/|Part2/|registry/(levels|paths|concepts|tours|examples|questions)/|TTLib/|paper/proofs/|sherlock/Fishing/)")
 PUBLIC = [("U", U), ("Dist", ROOT / "Dist"), ("t-theory.org", ROOT / "t-theory.org"), (".github", ROOT / ".github")]
 
 

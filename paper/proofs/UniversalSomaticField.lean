@@ -99,7 +99,7 @@ noncomputable def shoGreen (k x : ℝ) : ℝ := Real.sin (k * |x|) / (2 * k)
 
 /-- The Green's function of the field equation at its scale, `G(x, x') = sin(k|x' - x|)/(2k)`: determined by the
     equation (`greens_fn_is_SHO` proves it solves it), not chosen. In 3D the oscillator is the radial `u = rG`
-    (TTheory/P20.lean). Until 9 Dec `G` was a free field of `FieldEquation`, so `G = 0` passed. -/
+    (TTLib/P20.lean). Until 9 Dec `G` was a free field of `FieldEquation`, so `G = 0` passed. -/
 noncomputable def FieldEquation.G {n : ScaleLevel} (eq : FieldEquation n) (x x' : ℝ) : ℝ :=
   shoGreen eq.k (x' - x)
 

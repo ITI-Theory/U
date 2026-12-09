@@ -34,7 +34,7 @@ async function run() {
     const idx = model.buildIndex(JSON.parse(fs.readFileSync(mj, 'utf8')), JSON.parse(fs.readFileSync(sj, 'utf8')));
     const rows = idx.byFile.get('books/T-Theory/physics/book-physics.md');
     ok(`the model beside the physics book (${rows ? rows.size : 0} lines)`, rows && rows.size >= 20);
-    const c12 = idx.claims.get('TTheory.Books.Physics.c12');
+    const c12 = idx.claims.get('TTLib.Books.Physics.c12');
     ok('Physics row 12 back to its line', model.statedAt(idx, c12.name).some(p => p.file.endsWith('book-physics.md')));
   }
   ok('stopFor still finds a stop', require(path.join(ext.extensionPath, 'extension.js')).stopFor('the amygdala and the limbic system') === 'limbic');

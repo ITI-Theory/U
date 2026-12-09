@@ -1,5 +1,5 @@
 // hall.js (ISS-142, the philosophy ideas, (7) "a hall of philosophers: a door each, with its claim's live state").
-// The doors come from the model (TTheory.Hall, through public/model/hall.json): each thinker on the philosophy
+// The doors come from the model (TTLib.Hall, through public/model/hall.json): each thinker on the philosophy
 // band, with what [T]-Theory reads in them and that claim's computed state. Both forms the author wanted, as
 // one setting (HALL): THE HALL, a 3D corridor of doors, each lit as bright as its claim stands (a dark door is a
 // thinker not yet read); THE MAP, the same quietly (thinker, claim, state); or both. The philosophy track
@@ -266,7 +266,7 @@ export function createHall({ base = '', onClose } = {}) {
       lens.append(p);
     }
     const s = document.createElement('small');
-    s.textContent = 'INTERPRETIVE · each reading rests on its door\'s claim (TTheory.Hall); the level\'s rows are the model\'s';
+    s.textContent = 'INTERPRETIVE · each reading rests on its door\'s claim (TTLib.Hall); the level\'s rows are the model\'s';
     lens.append(s);
   }
 

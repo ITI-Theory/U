@@ -10,7 +10,7 @@ What it gives a document:
     when a document is opened or saved, or when those files change; a client that asks (initializationOptions
     `publishAll`, as VS Code's does) gets every file's, open or not, then a `usc/published` notification;
   * hover: on a model claim id (`P10.retarded`, `Books.registry`, `Hall.spinoza` ...) or a claim's Lean name
-    (`TTheory.P10.cRetarded`): its words and its computed state, from the model's export (bld/usc/model.json);
+    (`TTLib.P10.cRetarded`): its words and its computed state, from the model's export (bld/usc/model.json);
   * completion: model claim ids, after `rests-on:` in a layer (.usc) and anywhere a claim id is being typed;
   * definition: from a claim id to its Lean declaration;
   * logic checked as typed (ISS-136): an ISS-NNN that does not exist and a paper id past the catalogue are errors at
@@ -197,7 +197,7 @@ class Server:
 
     def claim_for(self, word: str) -> dict | None:
         self.load_model()
-        return self.claims.get(word) or self.by_name.get(word) or self.by_name.get(f"TTheory.{word}")
+        return self.claims.get(word) or self.by_name.get(word) or self.by_name.get(f"TTLib.{word}")
 
     def hover(self, params: dict):
         c = self.claim_for(self.word_at(params["textDocument"]["uri"], params["position"]))
@@ -355,7 +355,7 @@ def check() -> int:
     h = request(2, "textDocument/hover", {"textDocument": {"uri": uri}, "position": {"line": ln, "character": col}})
     ok(bool(h) and "P10.retarded" in h["contents"]["value"] and "kernel-verified" in h["contents"]["value"], "hover: P10.retarded, its words and state")
     d = request(3, "textDocument/definition", {"textDocument": {"uri": uri}, "position": {"line": ln, "character": col}})
-    ok(bool(d) and d["uri"].endswith("TTheory/P10.lean"), f"definition: to its Lean ({(d or {}).get('uri', '')[-20:]})")
+    ok(bool(d) and d["uri"].endswith("TTLib/P10.lean"), f"definition: to its Lean ({(d or {}).get('uri', '')[-20:]})")
     send({"jsonrpc": "2.0", "method": "textDocument/didChange", "params": {"textDocument": {"uri": uri, "version": 2},
           "contentChanges": [{"text": text + "\nclaim new-one: Something.\n  rests-on: P7.\n"}]}})
     nl = len((text + "\nclaim new-one: Something.\n  rests-on: P7.\n").split("\n")) - 2

@@ -6,7 +6,7 @@ lang: en-GB
 model-data: bld/usc/model.json
 ---
 
-Every publication of the programme is modelled in Lean 4 (`TTheory.lean`, ISS-141): the papers
+Every publication of the programme is modelled in Lean 4 (`TTLib.lean`, ISS-141): the papers
 (P1–P26 and the Sherlock paper, SH1), the books, the course and the Field Atlas. A claim is a
 proposition. Its state is computed, never set: *kernel-verified* when a witness proves it on
 Lean's standard axioms alone, *derived under assumptions* when the witness rests on a further
@@ -20,7 +20,7 @@ Nothing here is typed.
 
 # The papers
 
-::: {.model-totals modules="TTheory.P,TTheory.SH1"}
+::: {.model-totals modules="TTLib.P,TTLib.SH1"}
 :::
 
 ## What the model refutes
@@ -29,7 +29,7 @@ Each of these is an ISS-130 box ("found by the Lean model"), with the place in t
 repair. None is a measurement: they are slips of arithmetic, statements stronger than their proofs,
 and an axiom that proves False.
 
-::: {.model-refuted modules="TTheory.P,TTheory.SH1"}
+::: {.model-refuted modules="TTLib.P,TTLib.SH1"}
 :::
 
 # The labels
@@ -45,8 +45,8 @@ or weaken the label); *contradicted*, a claim the model refutes.
 # Reproducing it
 
 ```
-lake build TTheory                 # the model (module by module after a change to Claims or Labels)
-lake env lean TTheory/Census.lean  # the papers' states, claim by claim
-lake env lean TTheory/Export.lean  # bld/usc/model.json, which this report is laid out from
+lake build TTLib                 # the model (module by module after a change to Claims or Labels)
+lake env lean TTLib/Census.lean  # the papers' states, claim by claim
+lake env lean TTLib/Export.lean  # bld/usc/model.json, which this report is laid out from
 make -C sherlock verification      # this report
 ```

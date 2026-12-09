@@ -14,7 +14,7 @@ M.leaves = {
   ideas = function(r) return vim.fs.normalize(r .. "/../../Me/chats/ideas.md") end,
   issues = function(r) return r .. "/ISSUES.md" end,
   current = function(r) return r .. "/docs/agent/CURRENT.md" end,
-  census = function(r) return r .. "/TTheory/Census.lean" end,
+  census = function(r) return r .. "/TTLib/Census.lean" end,
   term = "term",
 }
 

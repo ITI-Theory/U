@@ -11,11 +11,11 @@ packs:
       M-theory's web and its compact space, the linearised floors and the M-theory fishing; with P11's scale-time
       draft and the floors' bait.
     files:
-      - TTheory/Reading.lean
-      - TTheory/ScaleTime.lean
-      - TTheory/Browser.lean
-      - TTheory/MTheoryWeb.lean
-      - TTheory/CompactSpace.lean
+      - TTLib/Reading.lean
+      - TTLib/ScaleTime.lean
+      - TTLib/Browser.lean
+      - TTLib/MTheoryWeb.lean
+      - TTLib/CompactSpace.lean
       - sherlock/Fishing/Linear.lean
       - sherlock/Fishing/MTheory.lean
       - paper/soma/zoomable-somatic-field/drafts/4.3-scale-time.md

@@ -6,7 +6,7 @@ import Cyc.Types
 `FieldAxioms.PerceptIsPropagatorPole` says, in the papers' words, that a percept *is* a pole
 of the somatic propagator. Read with OpenCyc's collections it cannot be literal: a percept is a
 `Perceiving`, an event (`TemporalThing`), and a pole is a mathematical object
-(`MathematicalOrComputationalThing`, the programme's `PropagatorPole-TTheory` in
+(`MathematicalOrComputationalThing`, the programme's `PropagatorPole-TTLib` in
 registry/vocabulary.yaml); OpenCyc says the two are disjoint. `percept_is_not_pole` below shows
 it as a type error: one term with both types is a contradiction. The coherent reading is that a
 percept is *modelled by* a pole, a map from one type to the other, which is how the Lean axiom
@@ -32,7 +32,7 @@ axiom g4 : Holds NK (genls (.c "Event") (.c "Situation"))
 axiom g5 : Holds NK (genls (.c "Situation") (.c "TemporallyExistingThing"))
 axiom g6 : Holds NK (genls (.c "TemporallyExistingThing") (.c "TemporalThing"))
 /-- The programme's definition (TTheoryVocabularyMt, registry/vocabulary.yaml). -/
-axiom v1 : Holds NK (genls (.c "PropagatorPole-TTheory") (.c "MathematicalObject"))
+axiom v1 : Holds NK (genls (.c "PropagatorPole-TTLib") (.c "MathematicalObject"))
 -- NextKB: a mathematical object is a mathematical or computational thing
 axiom g7 : Holds NK (genls (.c "MathematicalObject") (.c "MathematicalThing"))
 axiom g8 : Holds NK (genls (.c "MathematicalThing") (.c "MathematicalOrComputationalThing"))
@@ -42,7 +42,7 @@ axiom d1 : Holds NK (disjointWith (.c "TemporalThing") (.c "MathematicalOrComput
 /-- A percept, as OpenCyc types it. -/
 abbrev Percept : Type := Inst NK "Perceiving"
 /-- A pole of the somatic propagator, as the programme defines it. -/
-abbrev Pole : Type := Inst NK "PropagatorPole-TTheory"
+abbrev Pole : Type := Inst NK "PropagatorPole-TTLib"
 
 /-- Every percept is a temporal thing (a coercion along `genls`). -/
 def Percept.temporal (p : Percept) : Inst NK "TemporalThing" :=

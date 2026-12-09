@@ -596,9 +596,9 @@ Society is not a pendulum clock, a flock, a magnet, or a neural network. It is m
 
 ## The ledger against the model {.unnumbered}
 
-Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.SocialScience`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed. Row 5 (the dyadic propagator) is checked in a module of its own (`TTheory.Books.SocialScience.Dyadic`: DyadicField cannot share the model's environment) and is not in this table.
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTLib.Books.SocialScience`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed. Row 5 (the dyadic propagator) is checked in a module of its own (`TTLib.Books.SocialScience.Dyadic`: DyadicField cannot share the model's environment) and is not in this table.
 
-::: {.model-ledger ledger="TTheory.Books.SocialScience.ledger"}
+::: {.model-ledger ledger="TTLib.Books.SocialScience.ledger"}
 :::
 
 # [T]-Theory Cheatsheet

@@ -76,8 +76,8 @@ def pipeline():
             import textwrap
             help_ = "\n".join(textwrap.wrap(re.sub(r"\s*\(.*$", "", helps.get(t, "")), 42))
             lines.append(f"  {q(t)} [label={q(t + chr(10) + help_)}];")
-    lines.append("  \"TTheory\" [label=\"lake build TTheory\\n(the model: every publication, the core)\", fillcolor=\"#c8ecc8\"];")
-    lines.append("  \"TTheory\" -> \"export\";")
+    lines.append("  \"TTLib\" [label=\"lake build TTLib\\n(the model: every publication, the core)\", fillcolor=\"#c8ecc8\"];")
+    lines.append("  \"TTLib\" -> \"export\";")
     for t, ds in deps.items():
         for d in ds:
             lines.append(f"  {q(d)} -> {q(t)};")
@@ -119,7 +119,7 @@ def main():
     # Each document's ledger and what its rows rest on.
     docs = 0
     for l in model["ledgers"]:
-        doc = l["name"].replace("TTheory.Books.", "").replace("TTheory.", "").replace(".ledger", "")
+        doc = l["name"].replace("TTLib.Books.", "").replace("TTLib.", "").replace(".ledger", "")
         names, edges = [], set()
         for r in l["rows"]:
             n = r["claim"]
@@ -155,7 +155,7 @@ def main():
             # DOT's record syntax: a left-justified line ends in \l; written out, not through q()
             fields = "".join(safe(f"{f['name']} : {f['type'][:48]}") + "\\l" for f in st["fields"])
             kind = "class " if st["class"] else ""
-            label = "{" + safe(kind + st["name"].replace("TTheory.", "")) + "|" + fields + "}"
+            label = "{" + safe(kind + st["name"].replace("TTLib.", "")) + "|" + fields + "}"
             fill = "#e8e0f4" if st["class"] else "#f4f4e8"
             lines.append(f"    {q(st['name'])} [shape=record, style=filled, fillcolor={q(fill)}, label=\"{label}\"];")
         # a grid: rows of three, held by invisible edges

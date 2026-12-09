@@ -14,111 +14,111 @@
 microtheory: TTheoryVocabularyMt
 
 constants:
-  - name: Propagator-TTheory
+  - name: Propagator-TTLib
     genls: [MathematicalObject]
     words: [propagator]
     comment: A Green's function G(x, x') of the field equation (nabla^2 + k^2) G = delta, the response at x to a source at x'.
-  - name: PropagatorPole-TTheory
+  - name: PropagatorPole-TTLib
     genls: [MathematicalObject]
     words: [pole]
     comment: A pole of a propagator, a complex frequency where the response diverges (a resonance); not OpenCyc's Pole-Rod, AxialPoleOfPlanet or Poles (ISS-063).
-  - name: RGFlow-TTheory
+  - name: RGFlow-TTLib
     genls: [MathematicalObject]
     words: [flow]
     comment: "A renormalisation-group flow, couplings carried from one scale of resolution to another (RenormalisationGroup.lean); a mathematical object, not an event (ISS-063)."
-  - name: SpectralDensity-TTheory
+  - name: SpectralDensity-TTLib
     genls: [MathematicalObject]
     words: [spectrum]
     comment: "A power spectral density, the power of a signal per frequency (as in HRV's spectrum)."
-  - name: HeartRateVariability-TTheory
+  - name: HeartRateVariability-TTLib
     genls: [PhysiologicalQuantity]
     words: [hrv, variability]
     comment: "Heart rate variability, the beat-to-beat variation of the heart rate (RMSSD, its spectrum)."
-  - name: HopfieldMinimum-TTheory
+  - name: HopfieldMinimum-TTLib
     genls: [MathematicalObject]
     words: [minimum]
     comment: "A local minimum of a Hopfield network's energy, where recall settles."
-  - name: QUBO-TTheory
+  - name: QUBO-TTLib
     genls: [MathematicalObject]
     words: [qubo]
     comment: "A quadratic unconstrained binary optimisation problem (the Ising/Hopfield energy as an annealer takes it)."
-  - name: CoIdentification-TTheory
+  - name: CoIdentification-TTLib
     genls: [Reasoning]
     words: [co-identification]
     comment: "Mathematical co-identification (P3): identifying one system's structure with another's and transferring results."
-  - name: Abduction-TTheory
+  - name: Abduction-TTLib
     genls: [Reasoning]
     words: [abduction]
     comment: "Abductive inference, to the best explanation (not OpenCyc's abducting, a kidnapping)."
-  - name: Attractor-TTheory
+  - name: Attractor-TTLib
     genls: [MathematicalObject]
     words: [attractor]
     comment: A state or set of states of a dynamical model that nearby trajectories approach (an emotional basin in the programme's models).
-  - name: EnergyLandscape-TTheory
+  - name: EnergyLandscape-TTLib
     genls: [MathematicalObject]
     words: [landscape]
     comment: The energy function of a model over its state space, pictured as terrain (not OpenCyc's Landscape, a topographical feature).
-  - name: EnergyBarrier-TTheory
+  - name: EnergyBarrier-TTLib
     genls: [MathematicalObject]
     words: [barrier]
     comment: A ridge of the energy landscape separating two basins; its height sets how hard a transition is.
-  - name: LimbicGate-TTheory
+  - name: LimbicGate-TTLib
     genls: [MathematicalObject]
     words: [gate]
     comment: A barrier on a path through the model's state space that opens when the limbic field is above its height (LimbicTunnel.lean).
-  - name: Threshold-TTheory
+  - name: Threshold-TTLib
     genls: [ScalarQuantity]
     words: [threshold]
     comment: A value of a model quantity at which its behaviour changes (not OpenCyc's Threshold, part of a building).
-  - name: MemoryKernel-TTheory
+  - name: MemoryKernel-TTLib
     genls: [MathematicalObject]
     words: [kernel]
     comment: The memory kernel K(tau) of the programme's temporal dynamics, weighting the past in the present response.
-  - name: CouplingMatrix-TTheory
+  - name: CouplingMatrix-TTLib
     genls: [MathematicalObject]
     words: [matrix]
     comment: The coupling matrix W between emotion modes (W_ij > 0, mode j amplifies mode i).
-  - name: Coupling-TTheory
+  - name: Coupling-TTLib
     genls: [ScalarQuantity]
     words: [coupling]
     comment: The strength of an interaction between two modes or two people in a model.
-  - name: HopfieldNetwork-TTheory
+  - name: HopfieldNetwork-TTLib
     genls: [MathematicalObject]
     words: [hopfield]
     comment: A Hopfield network as a mathematical model of associative memory (not OpenCyc's NeuralNetwork, an AI program).
-  - name: LimbicField-TTheory
+  - name: LimbicField-TTLib
     genls: [ScalarQuantity]
     words: [phi]
     comment: The order parameter Phi of the programme's models (the limbic field, the FX slider); a model quantity, interpretive.
-  - name: SomaField-TTheory
+  - name: SomaField-TTLib
     genls: [Field-LogicalOrPhysical]
     words: [soma-field]
     comment: The programme's field of emotional states; whether it is physical is an open hypothesis, so it is placed under Field-LogicalOrPhysical.
-  - name: UniversalSomaticField-TTheory
+  - name: UniversalSomaticField-TTLib
     genls: [Field-LogicalOrPhysical]
     words: [usf]
     comment: The Universal Somatic Field, the soma-field at every scale; its physical reading is an open hypothesis.
-  - name: CosmologicalConstant-TTheory
+  - name: CosmologicalConstant-TTLib
     genls: [PhysicalQuantity]
     words: [lambda]
     comment: The cosmological constant Lambda of general relativity, which the programme compares with its derived value.
-  - name: FeltSafety-TTheory
+  - name: FeltSafety-TTLib
     genls: [FeelingAttribute]
     words: [safety]
     comment: The feeling of being safe, a mode of the programme's models (OpenCyc has only SafetyFn).
-  - name: HeartRate-TTheory
+  - name: HeartRate-TTLib
     genls: [Rate, PhysiologicalQuantity]
     words: [heart rate]
     comment: The number of heartbeats per unit time.
-  - name: Tempo-TTheory
+  - name: Tempo-TTLib
     genls: [Frequency]
     words: [tempo]
     comment: The pace of music, beats per unit time.
-  - name: NeuralSynchrony-TTheory
+  - name: NeuralSynchrony-TTLib
     genls: [ScalarQuantity]
     words: [synchrony]
     comment: The degree to which neural oscillations are in phase (Kuramoto's order parameter r in the programme's models).
-  - name: Dyad-TTheory
+  - name: Dyad-TTLib
     genls: [SocialGroup]
     words: [dyad, dyadic]
     comment: Two people treated as one coupled system.

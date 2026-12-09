@@ -500,9 +500,9 @@ The physics of music and affect, then, is not a reduction of art to equations. I
 
 ## The ledger against the model {.unnumbered}
 
-Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.MusicArts`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTLib.Books.MusicArts`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
 
-::: {.model-ledger ledger="TTheory.Books.MusicArts.ledger"}
+::: {.model-ledger ledger="TTLib.Books.MusicArts.ledger"}
 :::
 
 # [T]-Theory Cheatsheet

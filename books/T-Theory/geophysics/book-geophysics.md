@@ -503,9 +503,9 @@ The geological soma, then, is not a final doctrine. It is an invitation to make 
 
 ## The ledger against the model {.unnumbered}
 
-Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.Geophysics`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTLib.Books.Geophysics`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
 
-::: {.model-ledger ledger="TTheory.Books.Geophysics.ledger"}
+::: {.model-ledger ledger="TTLib.Books.Geophysics.ledger"}
 :::
 
 # [T]-Theory Cheatsheet

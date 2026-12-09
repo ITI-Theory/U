@@ -67,7 +67,7 @@ def main() -> int:
             continue
         parents = [p for p in kb["genls"].get(cls, []) if not NOISE.search(p)]
         sibs = sorted({s for p in parents for s in children.get(p, [])
-                       if s != cls and not NOISE.search(s) and not s.endswith("-TTheory") and kind in ancestors(kb, s)})
+                       if s != cls and not NOISE.search(s) and not s.endswith("-TTLib") and kind in ancestors(kb, s)})
         unnamed = [s for s in sibs if not named(s)]
         for s in unnamed:
             seen_unnamed.setdefault(s, []).append(c["id"])

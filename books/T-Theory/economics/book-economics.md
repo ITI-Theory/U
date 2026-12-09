@@ -560,9 +560,9 @@ If the programme succeeds, it will not be because it declared economics to be ph
 
 ## The ledger against the model {.unnumbered}
 
-Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.Economics`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTLib.Books.Economics`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
 
-::: {.model-ledger ledger="TTheory.Books.Economics.ledger"}
+::: {.model-ledger ledger="TTLib.Books.Economics.ledger"}
 :::
 
 # [T]-Theory Cheatsheet

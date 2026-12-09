@@ -797,10 +797,10 @@ use.)</li>
 note (docs/SHERLOCK.md, last section) and the spike
 (sherlock/Cyc/Types/Spike.lean): Percept, Pole and Emotion as types; “a
 percept is a pole”, read literally, is a contradiction in NextKB
-(Perceiving is a TemporalThing, PropagatorPole-TTheory a
+(Perceiving is a TemporalThing, PropagatorPole-TTLib a
 MathematicalOrComputationalThing, disjoint), so the coherent reading is
 a map, which is how FieldAxioms already writes it.
-PropagatorPole-TTheory and “percept” added to the vocabulary. For the
+PropagatorPole-TTLib and “percept” added to the vocabulary. For the
 author: restate every “X IS Y” axiom as a typed map? the concept
 registry and the app’s type guard on the same types?) (13 Oct, author:
 “let Sherlock type both sides, turn only the refuted ones into maps,
@@ -3599,7 +3599,7 @@ P26 (<code>make -C sherlock</code>), as for the other papers. (29 Nov,
 found done) registry/affidavits/compose-once-play-live.yaml (ISS-139:
 frozen at b544d6c, three claims;
 <code>python sherlock/registry.py</code>: OK), and its Lean model
-TTheory/P26.lean.</label></li>
+TTLib/P26.lean.</label></li>
 </ul>
 </div></details>
 <details class="issue" data-tags="area.instrument,area.art,area.build">
@@ -4612,7 +4612,7 @@ deep link in HTML and the online PDF, a printed reference (”USM: Scale
 dial &gt; Organism”) plus the link in print; local PDFs link to stable
 published URLs. Build it with the core; meanwhile the books’ visual
 concepts (the Atlas first) are noted as they are modelled. (29 Nov
-03:xx, Copilot) Both parts: the contract (TTheory/Contract.lean, 28 Nov;
+03:xx, Copilot) Both parts: the contract (TTLib/Contract.lean, 28 Nov;
 17 of 17 shown) and the documents’ pointers: a figure’s
 <code>usm=&lt;view&gt;</code> (lib/format/visualize.lua,
 docs/VISUALIZE.md) puts “(in the Soma Machine: Stellar, 4D)” after its
@@ -4650,7 +4650,7 @@ state (kernel-verified solid, derived tethered to its class, open a
 ghost, refuted cracked, inconsistent flickering); USM reads the census,
 so it cannot overclaim; (9) the book as an impulse (Ch. 19): reading
 inside USM, the text a source J(t), scrolling is time. (29 Nov, Copilot)
-All nine shown: the contract’s ideas 1-9 (TTheory/Contract.lean,
+All nine shown: the contract’s ideas 1-9 (TTLib/Contract.lean,
 kernel-verified against the app’s model), each a setting with its hash
 (READING, DREAM, the two screens, EYE FEELING, SELF, the hall, epistemic
 light, BOOK; docs/USM.md).</label></p></li>
@@ -4677,9 +4677,9 @@ the course and the Atlas (the Atlas’s screenshots then follow the
 refactor as a delta), the chat prototype, the core and the contract,
 then the refactor; ideas from the chats join as deltas.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />(28 Nov 19:30) The
-contract, first form: TTheory/Contract.lean
+contract, first form: TTLib/Contract.lean
 (<code>make -C sherlock contract</code>). Each concept of the core
-(TTheory.Core) declares the views that must show it (every level’s
+(TTLib.Core) declares the views that must show it (every level’s
 physical, field or mind row; a switch of the page) and Lean decides each
 against the app’s model (UsmData): shown (kernel-verified), missing
 (open: no view declared; a new concept is missing until shown), wrong
@@ -4698,7 +4698,7 @@ Atlas’s plates in the contract: the app’s model (UsmData,
 (explorer.js STOPS) and the Atlas’s 31 plates (atlas.yaml: the voyage,
 the palace, the city of code, the sectors’ worlds; each plate’s stop and
 whether its capture exists); the Atlas model keeps each plate-caption
-row’s plate id (TTheory.Atlas.plateRows). Contract.atlas-plates, decided
+row’s plate id (TTLib.Atlas.plateRows). Contract.atlas-plates, decided
 by Lean: every plate the Atlas captions is captured from the app at a
 stop the app has (kernel-verified; <code>platesMissing</code> lists any
 that fail). When USM changes, a plate whose stop goes or whose capture
@@ -4714,7 +4714,7 @@ now: 5 shown, 11 missing (W8, the emotion language, the nine ideas), 0
 wrong; PHYSICS and MIRROR unbacked.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />(28 Nov 18:xx,
 Copilot, the sprint: each a setting with a screen reference, each a best
-guess) The missing views, built as options. W8: TTheory.Core’s W8 over ℚ
+guess) The missing views, built as options. W8: TTLib.Core’s W8 over ℚ
 (<code>w8q_eq</code>: entry by entry the real W8) exported to
 bld/usc/core.json, copied to the app by
 <code>make -C sherlock usm-data</code> (public/model/core.json); w8.js
@@ -4840,7 +4840,7 @@ alias kept), which rebuilds LimbicTunnel and what imports it. (29 Nov
 <code>_pos</code>, <code>_lt_one</code>) in LimbicTunnel;
 <code>wkbAmplitude</code> kept as an alias so the documents’ citations
 resolve. QuantumSim, P2, P11, P12, P13 and the formal-mathematics book
-use the new name. Rebuilt one module at a time (41 TTheory modules, 52
+use the new name. Rebuilt one module at a time (41 TTLib modules, 52
 min); the model’s counts unchanged (800 claims, 282 kernel-verified; 524
 agree), all 27 cited names resolve, the ledger judge: 625 citations, the
 1 planted fault.</label></li>
@@ -4955,7 +4955,7 @@ their model: the course (ch. 1, 4: the Atlas’s 31), the papers (“twenty”
 foam; the USF-ScaleLevelCount DIFFER), the books. Papers at their next
 version only.</label></li>
 <li><label><input type="checkbox" />(28 Nov, found by the Lean model,
-ISS-141: TTheory/P2.lean and P4.lean, each a refuted claim)
+ISS-141: TTLib/P2.lean and P4.lean, each a refuted claim)
 QUANT-EXP-1’s numbers across P2 and P4. (1) P4 (soma-field-synthesis,
 “The Experiment”) gives the classical baseline as T_eff = 0.01; P2, the
 experiment’s own paper, T = 0.02 (P4.baseline). (2) P4’s results table
@@ -4983,13 +4983,13 @@ Penrose Gap” (Dist/PAPERS.yaml: “Quantum Topology and Trauma: From The
 Emperor’s New Mind to a Testable Model of Attractor Reachability”) and
 P5 gives P1 as “… and Its Clinical Implications”. And
 “co-identification” has two senses: P3’s method (a relabelling between
-domains, <code>TTheory.Method</code>) and P5’s Bridge 3 (“the observer’s
+domains, <code>TTLib.Method</code>) and P5’s Bridge 3 (“the observer’s
 soma-field … modified by contact with another’s”, registry/papers.yaml’s
 P3 title “A Formal Model of Therapeutic Attunement”). For the author:
 one sense per word, or name the second (attunement); titles from
 Dist/PAPERS.yaml at the next versions.</label></li>
 <li><label><input type="checkbox" />(28 Nov, found by the Lean model,
-TTheory/P6.lean: P6.direction refuted) The book’s figures draw the
+TTLib/P6.lean: P6.direction refuted) The book’s figures draw the
 C-PTSD asymmetry in opposite directions. The text (soma-field-book 710):
 “fear activates shame more strongly than shame activates fear”; by A.2
 (ė = We + θ) entry W[i][j] is how strongly j drives i. “The
@@ -5001,7 +5001,7 @@ which way, then the figures’ parameters at the next version (they are
 AI-written figure parameters, as the Calm-Shame slip was, ISSUES
 4804).</label></li>
 <li><label><input type="checkbox" />(28 Nov, found by the Lean model,
-TTheory/P8.lean: four refuted claims) The Tensor’s River Film against
+TTLib/P8.lean: four refuted claims) The Tensor’s River Film against
 its own score table (0-9). Threshold 1’s condition “Safety &lt; 2, Fear
 &gt; 7” holds at no column (Fear’s largest value is 7). Threshold 2’s
 condition is “Language &lt; 1” in the table’s note and “Language = 0” in
@@ -5013,7 +5013,7 @@ the viewer”), but the model equation ė_V = -∇H_V + κ_r λ S(t) + η_V puts
 it on the screen’s effect on the viewer, so at κ_r = 0 the screen does
 not reach the viewer: one of the two should change (two coupling
 constants, one per direction, would say both).</label></li>
-<li><label><input type="checkbox" />(28 Nov, ISS-141, TTheory/P7.lean)
+<li><label><input type="checkbox" />(28 Nov, ISS-141, TTLib/P7.lean)
 P7 calls the hyperarousal-shutdown oscillation “a limit cycle generated
 by the antisymmetric component of W”. The antisymmetric part does no
 work (proved: eᵀAe = 0), so the state circles rather than descends; but
@@ -5021,14 +5021,14 @@ on its own (linear) it gives neutral circles, not an isolated limit
 cycle, which needs nonlinear terms. Say “circling” or “rotational flow”,
 or name the nonlinearity that makes it a limit cycle.</label></li>
 <li><label><input type="checkbox" />(28 Nov, found by the Lean model,
-TTheory/P9.lean: P9.pilot-occupancy refuted) The music paper’s pilot:
+TTLib/P9.lean: P9.pilot-occupancy refuted) The music paper’s pilot:
 “duration 114.88 s … nearest-attractor occupancy: regulated_calm 5594
 samples, grief 45 samples” at 50 Hz: 5639 samples of 5744, so 105 (2.1
 s) are not accounted for. Either a third state, or samples excluded (the
 exclusion policy allows dropouts), which the pilot should then say. (Its
 7.31 transitions/min checks: 14 in 114.88 s.)</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov, found by the
-Lean model, TTheory/P11.lean: two refuted claims) The zoomable field
+Lean model, TTLib/P11.lean: two refuted claims) The zoomable field
 (P11): (1) eq. (1) “(∇² + k²) G = δ” with eq. (2) “G =
 e^{ik|x-x’|}/(4π|x-x’|)”: that G gives a flux of -1 out of a small
 sphere, so it solves (1) with -δ (P10 writes the source as -J,
@@ -5057,7 +5057,7 @@ registry/models/universal-20-branch.yaml, the app’s default USF MODEL
 visualisation contract’s dial (17/17). Export: P11 2 refuted, 2 repaired
 and kernel-verified; 0 inconsistent anywhere.</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov, found by the
-Lean model, TTheory/P12.lean: CRITICAL)
+Lean model, TTLib/P12.lean: CRITICAL)
 paper/proofs/SwarmPropagator.lean, the module P12 cites for its cost
 comparison, has `axiom greens_achieves_minimum_energy (G) (s) (E :
 SwarmState n -&gt; R) : forall s’, E (propagatorStep G s) &lt;= E s’:
@@ -5071,7 +5071,7 @@ the axiom. (28 Nov) Repaired in the model and the module
 anywhere.</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov 18:xx, Copilot’s
 best guess under the sprint rule, easy to change) The repair, in the
-model: TTheory/P12.lean’s class <code>GreenMinimises G E</code> (the
+model: TTLib/P12.lean’s class <code>GreenMinimises G E</code> (the
 hypothesis tying E to G: the propagator step minimises this E) and the
 claim <code>P12.cSwarmRepaired</code> (global optimality for the E the
 class names), kernel-verified. The five book rows of the cause (1) below
@@ -5096,20 +5096,20 @@ called it an axiom says so no more (the paper md, computer science
 row 35, and their Lean mirrors); Moriarty’s planted “axiom called
 proved” moved to quant_exp_1 (philosophy row 27): caught (41 to
 43).</label></li>
-<li><label><input type="checkbox" />(28 Nov, TTheory/P12.lean) P12
+<li><label><input type="checkbox" />(28 Nov, TTLib/P12.lean) P12
 states the tunnelling gate as T = exp(-W) and cites QuantumSim.lean,
 whose wkbGate turns by wkbAmplitude W = exp(-8 sqrt(2W)/3) (its
 docstring says about exp(-W/2)): three gates. At W = 8: exp(-8) against
 exp(-32/3). One formula, in the paper, the docstring and the
 code.</label></li>
-<li><label><input type="checkbox" />(28 Nov, TTheory/P12.lean)
+<li><label><input type="checkbox" />(28 Nov, TTLib/P12.lean)
 UniversalSomaticField.lean has
 <code>axiom sft_iso_modal_hott : True and</code>axiom
 sft_grounds_hoffman : True: vacuous, they assert nothing; the names
 suggest results that are not there. State them, or mark them as
 placeholders where they are cited.</label></li>
 <li><label><input type="checkbox" />(28 Nov, found by the Lean model,
-TTheory/P13.lean: refuted) The missing limbic layer (P13), Corollary
+TTLib/P13.lean: refuted) The missing limbic layer (P13), Corollary
 (Classical Limit): “as beta -&gt; infinity, the 2020 update converges
 pointwise to the 1982 sign update” and “the 1982 Hopfield Network is the
 cold limit of the FM-HN”. The cold limit is proved
@@ -5123,7 +5123,7 @@ with a vector. Say “limit: nearest-pattern retrieval, which the 1982
 network also reaches from inside a basin”, and the same in the
 Discussion (“provably identical to the 1982 network”) and P11, which
 repeats it.</label></li>
-<li><label><input type="checkbox" />(28 Nov, TTheory/P13.lean)
+<li><label><input type="checkbox" />(28 Nov, TTLib/P13.lean)
 LimbicHopfield.lean lists energy_descent_modern as E20(xi_{t+1}) &lt;
 E20(xi_t) for each step: strict, so false at every fixed point (one
 pattern 1, state 1). Ramsauer et al. prove &lt;=. P13 also asks for
@@ -5131,7 +5131,7 @@ Phi_min ~ sigma^-1 (T_WKB - T0) with T_WKB defined nowhere, and cites
 wkbAmplitude_pos (Theta(W) &gt; 0) for an escape probability bounded
 below by Theta(W), which it does not give.</label></li>
 <li><label><input type="checkbox" />(28 Nov, found by the Lean model,
-TTheory/P14.lean) The USF as a Euclidean QFT (P14): (1) Section 5.2
+TTLib/P14.lean) The USF as a Euclidean QFT (P14): (1) Section 5.2
 cites TemporalDynamics.lean for a theorem on G_R(t) = theta(t) e^{-gamma
 t} sin(omega t)/omega; the theorem there
 (somaticRetardedPropagator_isRetarded) is about theta(tau) e^{-k v_s
@@ -5147,7 +5147,7 @@ decay. (3) OSforGFF’s propagator is 1/((2pi)<sup>2|xi|</sup>2 + m^2)
 (momentum as frequency): “the formal covariance kernels coincide” at p =
 2pi xi; say so in 4.1.</label></li>
 <li><label><input type="checkbox" />(28 Nov, found by the Lean model,
-TTheory/P14.lean and P15.lean: refuted) The interacting USF. P15 writes
+TTLib/P14.lean and P15.lean: refuted) The interacting USF. P15 writes
 V = -1/2 sum_ab W_ab phi^a phi^b: a quadratic form in any number of
 components (V(t phi) = t^2 V(phi)). So (1) P15 2.2 “quadratic in
 single-component fields but quartic in multi-component fields” and P14 6
@@ -5162,12 +5162,12 @@ needs a quartic term, e.g. the double well of LimbicTunnel; say which
 lift supplies it (section 1 hints at one), and that is then the phi^4
 programme. (3) The proposed Lean in section 3 does not compile as
 written (mu_GFF takes the dimension first; k_eff’s positivity must be an
-instance); TTheory/P15.lean proves it. (4) dmu_kappa ~ e^{-kappa V}
+instance); TTLib/P15.lean proves it. (4) dmu_kappa ~ e^{-kappa V}
 dmu_0 for the quadratic V is not a density in infinite volume (Gaussian
 measures of different mass are mutually singular); define mu_kappa as
 the GFF at k_eff instead.</label></li>
 <li><label><input type="checkbox" />(28 Nov, found by the Lean model,
-TTheory/P16.lean: refuted) The geographic field (P16): (1) 2.1 “Patterns
+TTLib/P16.lean: refuted) The geographic field (P16): (1) 2.1 “Patterns
 with a characteristic wavelength shorter than the corridor width decay
 within a few kilometres. Patterns with a wavelength matched to the
 corridor geometry propagate”: backwards. In a corridor of width a the
@@ -5184,7 +5184,7 @@ G gives -delta). (4) The conclusion’s “seismic counterpart records a
 ten-million-year wave” against section 3’s “This is not a literal
 seismic wave”.</label></li>
 <li><label><input type="checkbox" />(28 Nov, found by the Lean model,
-TTheory/P17.lean: refuted) Gestalt field dynamics (P17), Proof 2: “when
+TTLib/P17.lean: refuted) Gestalt field dynamics (P17), Proof 2: “when
 W is additionally negative semi-definite, H(e) is bounded from below”.
 Not with the linear term: W = 0 and b = 1 give H(e) = -e. Negative
 definite W bounds it (H &gt;= -|b|^2/(2 lambda) mode by mode), or b in
@@ -5192,7 +5192,7 @@ the range of W. Also “W symmetric ensures the gradient is well-defined”:
 the gradient always exists; symmetry makes -grad H equal We + b. The
 Lyapunov step itself is proved for any number of modes.</label></li>
 <li><label><input type="checkbox" />(28 Nov, found by the Lean model,
-TTheory/P19.lean: refuted) The swarm propagator (P19): (1) “G in R^{NxN}
+TTLib/P19.lean: refuted) The swarm propagator (P19): (1) “G in R^{NxN}
 is the Gram matrix of the field’s Green’s function: G_ij = G(p_i, p_j)”
 with G = e^{ik|x-x’|}/(4pi|x-x’|): that G diverges at x = x’, so the
 matrix has no diagonal, and it is complex. Say which regularised kernel
@@ -5214,7 +5214,7 @@ geological. The Lean dial (ScaleUniverse.ScaleStep): 5 Cellular, 6 Axon,
 13 Solar system. One dial, in Lean (ScaleStep), and every paper and the
 app read it (the YAML generated from it).</label></li>
 <li><label><input type="checkbox" />(28 Nov, found by the Lean model,
-TTheory/P20.lean: refuted) The Universal Somatic Field (P20) and its
+TTLib/P20.lean: refuted) The Universal Somatic Field (P20) and its
 Lean: (1) “For fixed x, x’ -&gt; G(x, x’) [= e^{ik|x-x’|}/(4pi|x-x’|)]
 satisfies the SHO equation d2G/dx’2 + k^2 G = delta(x’ - x)”: the 3D G
 satisfies the radial equation G’’ + k^2 G = -(2/r) G’ (proved), not the
@@ -5233,7 +5233,7 @@ these are type-inhabitation facts. (4) universe_is_11D_organism
 (“conscious by definition”) is ⟨11, rfl⟩ of a structure holding only dim
 = 11.</label></li>
 <li><label><input type="checkbox" />(28 Nov, found by the Lean model,
-TTheory/P21.lean: refuted) The cosmological constant (P21): (1) “The
+TTLib/P21.lean: refuted) The cosmological constant (P21): (1) “The
 7.1% agreement between 7/11 and the current Omega_Lambda = 0.6847 is an
 empirical consistency check”: against Planck’s 0.6847 +- 0.0073 it is
 more than 6.5 sigma low (Fishing.Cosmology.published_misses), so it is a
@@ -5247,7 +5247,7 @@ the open axiom calabi_yau_rg_coefficients”: its statement (a rigid
 attractor and scale factors above 1) says nothing about a 7%
 correction.</label></li>
 <li><label><input type="checkbox" />(28 Nov, found by the Lean model,
-TTheory/P24.lean: refuted) G2 symmetry breaking (P24): (1) ||W8||_F =
+TTLib/P24.lean: refuted) G2 symmetry breaking (P24): (1) ||W8||_F =
 3.877: ||W8||_F^2 = 15.04 exactly, so 3.8781…, i.e. 3.878 (||dW||_F =
 1.876 and the ratio 0.484 check). (2) “Each coupling relaxes toward
 6/5”: the G2 ideal (6/5) I8 has 0 between mechanisms, as the same
@@ -5261,7 +5261,7 @@ degrees of freedom”: traceless symmetric 8x8 matrices have 35; the
 paper’s “seven independent eigenvalue directions” is the right
 statement.</label></li>
 <li><label><input type="checkbox" />(28 Nov, found by the Lean model,
-TTheory/P26.lean: refuted) Compose once, play live (P26), and the score
+TTLib/P26.lean: refuted) Compose once, play live (P26), and the score
 file registry/scores/river-film.yaml it plays: (1) T1 “when fear exceeds
 0.7 while awe rises”: the file’s largest fear is 0.70 (t = 0.5), and
 score.js’s smoothstep stays between keyframes, so fear never exceeds 0.7
@@ -5275,7 +5275,7 @@ safety (t = 0.7-0.9: 0.1, 0.2, 0.5 against 2, 4, 7), curiosity (0.8,
 score, and generate the other from it (ISS-141: the YAML from the
 model). Same family as P8’s threshold items.</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov, found by the
-Lean model, TTheory/Books/Gateway.lean: the label check) The Gateway
+Lean model, TTLib/Books/Gateway.lean: the label check) The Gateway
 book’s Evidence Ledger against the model (#labels): 15 of 20 labels
 agree, 3 understated, 1 unrecorded, 1 disagrees. (1) Disagrees:
 “FieldAxioms.lean functions as an axiom registry; results depending on
@@ -5288,7 +5288,7 @@ syntax, not a registry. (2) Understated, could be kernel-verified: the
 Hopfield attractors (P1 descent, P3), the fractions 7/11 and 3/11 as
 arithmetic (P21, P22), co-identification needing strict criteria (P3’s
 negative control). (3) Unrecorded: “no real sorry remains”
-(empirical-result): true for TTheory (the census: 0 frontier), not yet
+(empirical-result): true for TTLib (the census: 0 frontier), not yet
 recorded for paper/proofs. (4) Inherited: the book includes P11 whole,
 so P11’s two refutations (eq. 1-2’s sign, the catalogue’s order) are the
 Gateway’s too. (5) Reword, not refuted: “reached the Awe basin with a
@@ -5325,7 +5325,7 @@ understated, 1 unrecorded, 0 unbacked, 0 contradicted (was 39 and 8
 unbacked). The other books’ registry rows point to the same claim. The
 generator (philskel) no longer skips FieldAxioms.</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov, found by the
-Lean model, TTheory/Books/Physics.lean: the label check) The physics
+Lean model, TTLib/Books/Physics.lean: the label check) The physics
 volume’s ledger: 13 of 22 agree, 5 understated, 1 unrecorded, 3
 unbacked, 0 contradicted. Unbacked (the label promises a derivation the
 model does not hold): row 12 “P21 identifies Lambda with a vacuum
@@ -5341,7 +5341,7 @@ papers and carries their 15 refutations. (29 Nov 02:xx, Copilot; the
 ledgers after the repairs and relabels:) Physics: 21 agree, 1
 unrecorded.</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov, found by the
-Lean model, TTheory/Books/*.lean: the label check) The specialist
+Lean model, TTLib/Books/*.lean: the label check) The specialist
 volumes’ ledgers against the model; each book’s #labels line (agree,
 understated, unrecorded, unbacked, contradicted): formal mathematics 17
 1 2 1 1 (rows 1-5 in .Scales: 4 agree, 1 understated); neuroscience 15 2
@@ -5471,7 +5471,7 @@ unbacked, 0 contradicted (complex systems 3 holds in the branch reading,
 P11.CatalogueAsBranch); unrecorded only, 0 to 4 a volume: measurements
 the model does not hold.</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov, found by the
-Lean model, TTheory/Books/Background.lean) Book 0’s verdicts against the
+Lean model, TTLib/Books/Background.lean) Book 0’s verdicts against the
 model: 25 agree, 2 understated, 1 unrecorded, 1 unbacked, 0
 contradicted. Unbacked: “qualitative process theory: not a row, a tool
 of the compiler” is labelled derived-under-assumptions; a tool is not a
@@ -5483,7 +5483,7 @@ al. 2005), sourced, not in the model. (29 Nov 02:xx, Copilot; the
 ledgers after the repairs and relabels:) Background: 28 agree, 1
 unrecorded (Rainville et al. 2005, a measurement).</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov, found by the
-Lean model, TTheory/Course.lean: the label check) The course
+Lean model, TTLib/Course.lean: the label check) The course
 (Part2/book/field-atlas-textbook) has no ledger: its 98 labelled
 sentences and table rows, less 21 that mention a label without making a
 claim (the label table, the exercises and their answers, chapter 15’s
@@ -5512,7 +5512,7 @@ Nov 02:xx, Copilot; the ledgers after the repairs and relabels:) The
 course: 52 agree, 24 unrecorded (the textbook measurements, rightly
 empirical-result); chapters 6 and 8 corrected (fb83825).</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov, found by the
-Lean model, TTheory/Atlas.lean: the label check) The Field Atlas
+Lean model, TTLib/Atlas.lean: the label check) The Field Atlas
 (Part2/book/field-atlas): 151 labelled sentences, less 5 (the city of
 code’s ring legends and sentences about the labels), are 146 claims: 104
 agree, 4 understated, 32 unrecorded, 5 unbacked, 1 contradicted. (1)
@@ -5809,7 +5809,7 @@ reuse sense: its own Lake package (OpenCyc: Cyc + the generated KB,
 rules and types; NextKB is CC BY 4.0, so with attribution), versioned by
 tag, the generated sources and the toolchain’s .olean shipped as a
 release artefact (as Mathlib’s cache) so that nobody rebuilds 2.6 GB;
-Sherlock and the TTheory model (ISS-141) require it.</label></p></li>
+Sherlock and the TTLib model (ISS-141) require it.</label></p></li>
 <li><p><label><input type="checkbox" />(27 Nov, ISS-141) Software that
 ships OpenCyc (the sherlock binary, the editor extensions, the release
 of the OpenCyc library) shows NextKB’s credit text in a user-visible
@@ -5911,9 +5911,9 @@ v4.33.0 with the same aesop and batteries pins: U’s root project
 (SomaField: the papers’ proofs, Mathlib, physlib, OSforGFF) and
 sherlock/ (OpenCyc: Cyc, the KB, the affidavits’ Lean, aesop, no
 Mathlib). The model needs both (the equations and the knowledge): a
-library <code>TTheory</code> in the root project, requiring OpenCyc by
-path; its top file <code>TTheory.lean</code> the one a reader opens,
-chapters under <code>TTheory/</code>, prose in <code>/-! -/</code>
+library <code>TTLib</code> in the root project, requiring OpenCyc by
+path; its top file <code>TTLib.lean</code> the one a reader opens,
+chapters under <code>TTLib/</code>, prose in <code>/-! -/</code>
 blocks, the papers’ equations imported from their proofs, not
 restated.</p>
 <p><strong>The big picture (27 Nov 22:5x; the author: “no python,
@@ -5924,7 +5924,7 @@ physlib … T-theory, all of it, modelled in lean”):</strong></p>
 mathematics and physics; OpenCyc as native Lean for common knowledge
 (collections as types, <code>fact A ⊑ B</code>, collection-types as
 classes, microtheories as namespaces; generated whole from NextKB by a
-Lean metaprogram); <code>TTheory.Core</code> for how far each thing
+Lean metaprogram); <code>TTLib.Core</code> for how far each thing
 stands (Claim, Witness, Refutation, <code>#status</code>: the receipt of
 every claim is its axioms, as an ATMS label).</li>
 <li>The languages, tagless-final: one class per kind of thing T-Theory
@@ -5935,7 +5935,7 @@ interpreters: meaning (Mathlib/physlib/sets, with proofs), text (the
 papers’ and books’ sentences, LaTeX), OpenCyc (typing), the app’s data
 (the Soma Machine; what the registry YAML is today) and JSON (the
 binary). Strings only ever as an interpreter’s output.</li>
-<li>The model: <code>TTheory.lean</code>, read top to bottom. A chapter
+<li>The model: <code>TTLib.lean</code>, read top to bottom. A chapter
 per paper (P1 to P27), each read like the paper: its equations as
 Mathlib/physlib, its claims with witnesses or refutations, the papers’
 own proofs imported, never restated. The books are views over the
@@ -5949,7 +5949,7 @@ recompiled, so a retracted premise takes everything resting on it down
 with it.</li>
 <li>The product: one <code>lean_exe sherlock</code> (REPL,
 <code>--json</code>, <code>--lsp</code>), the editors thin glue; the
-libraries (OpenCyc, TTheory) released with their compiled files
+libraries (OpenCyc, TTLib) released with their compiled files
 (ISS-140); a Python API for third parties only.</li>
 </ol>
 <ul class="task-list">
@@ -5960,7 +5960,7 @@ models, the paths), so that the 31, the sectors’ 5+4+10+5+7,
 canonical-5’s 28 and Sector V’s missing stellar-cluster follow by
 compilation. Shown to the author before the next piece.</label></li>
 <li><label><input type="checkbox" checked="" />(27 Nov 22:xx) P1 begun
-as Lean, <code>TTheory/P1.lean</code>, the author’s choice (“lets do it
+as Lean, <code>TTLib/P1.lean</code>, the author’s choice (“lets do it
 on my first paper first”; the form approved: “yes”). Its core compiles
 with no sorry: eqs (1)-(3) one function (Hopfield = Ising = soma); the
 companion SomaField.lean is eq (3) with b = 0 and its
@@ -5972,7 +5972,7 @@ equivalence principle; eq (18) and the paper’s Layer 2 special case;
 terms.</label></li>
 <li><label><input type="checkbox" checked="" />(27 Nov) Witnesses and
 states (the spec of 26 Nov; the author: “the use of witnesses to trigger
-new states as other includes change”): <code>TTheory/Core.lean</code>, a
+new states as other includes change”): <code>TTLib/Core.lean</code>, a
 Claim and a <code>Witness</code> class whose instances chain, and
 <code>#status</code>, which computes each claim’s state from its
 witness’s axioms (kernel-verified; derived under assumptions, the axioms
@@ -5987,7 +5987,7 @@ author: “by using cyc tags … a compile time check?”): yes, as
 paper/proofs/EmotionCyc.lean already does (a name compiles only if
 OpenCyc proves its type; 25 of 28 names in EmotionOntology failed). For
 P1: its emotions, mechanisms and Table 2 typed in
-<code>TTheory/P1/Cyc.lean</code> (apart: it imports
+<code>TTLib/P1/Cyc.lean</code> (apart: it imports
 UniversalVocabularyMt); a fifth state, refuted, when OpenCyc proves the
 negation.</label></li>
 <li><label><input type="checkbox" checked="" />(27 Nov 23:xx) The
@@ -6005,10 +6005,10 @@ chose A + C (types, genls as coercions, rules as classes) and an
 experiment of both, P1 first, “dont assume that its too large to slurp
 in”.</label></li>
 <li><label><input type="checkbox" checked="" />(27 Nov) Experiment, step
-1, on P1’s own NextKB facts. String model (TTheory/P1/Cyc.lean): works,
+1, on P1’s own NextKB facts. String model (TTLib/P1/Cyc.lean): works,
 receipts name the NextKB facts (ATMS labels), Anxiety open; 8 minutes
 for four Aesop queries over UniversalVocabularyMt. A + C
-(TTheory/Experiments/OpenCycNative.lean): genls chains are Lean’s own
+(TTLib/Experiments/OpenCycNative.lean): genls chains are Lean’s own
 coercions; a microtheory’s genls is a scoped instance, true only where
 it is opened (checked both ways); a category error (the limbic system as
 an agent) is a type error; collection-types (BrainRegionType) are
@@ -6021,7 +6021,7 @@ Both natives compile in seconds at this size.</label></li>
 (the author: “another BIG usage of a BIG lean model is in a REPL, a user
 can start modelling something, easily … typelevel design is the goal …
 formal notation U … a people experiment … speak german OR english AND
-live in ZH for 10 years”): TTheory/Experiments/StudyDesign.lean.
+live in ZH for 10 years”): TTLib/Experiments/StudyDesign.lean.
 OpenCyc’s words natively (languageSpoken and residesInRegion typed by
 their arg1Isa/arg2Isa; Person genls SocialBeing genls IntelligentAgent,
 so a person fits languageSpoken by Lean’s own coercions); the criterion
@@ -6038,7 +6038,7 @@ programme’s pattern (paper/proofs/EmotionOntology.lean, “Final Tagless
 Emotion DSL”: one vocabulary, five interpreters; the chats of 12 Jun, 8
 Oct, 9 Nov), and the mechanism for “Lean the source, the rest
 generated”: every output an interpreter of the one term.
-TTheory/Experiments/StudyTagless.lean: <code>class Criteria</code>, the
+TTLib/Experiments/StudyTagless.lean: <code>class Criteria</code>, the
 criterion once, <code>(German ⊔ English) ⊓ Zürich₁₀</code>, and three
 interpreters: meaning (a set of people: Anna admitted, Ben refuted),
 text (“(speaks German or speaks English), and has lived in Zürich for at
@@ -6053,7 +6053,7 @@ coercion); OpenCyc’s vocabulary only in the provenance beside a fact
 <li><label><input type="checkbox" checked="" />(27 Nov) “just import all
 the Px models … and see what happens” (the author; the big model may be
 BASED on the papers’ Lean, not restate it):
-TTheory/Experiments/AllPapers.lean. Found: USF_OSAxioms (OSforGFF)
+TTLib/Experiments/AllPapers.lean. Found: USF_OSAxioms (OSforGFF)
 cannot load beside the three physlib papers (MTheoryIsomorphism,
 RenormalisationGroup, ScaleUniverse): both libraries define a top-level
 <code>SpaceTime</code>. The other 28 and EmotionCyc (OpenCyc’s
@@ -6076,7 +6076,7 @@ it); and FieldAxioms’ 20 named assumptions with their own words. Each
 with where it is and the documents that name it.</label></li>
 <li><label><input type="checkbox" checked="" />(27 Nov) Individuals and
 disjointness, both ways (the author: “explore”):
-TTheory/Experiments/Individuals.lean, on NextKB’s FemaleHuman,
+TTLib/Experiments/Individuals.lean, on NextKB’s FemaleHuman,
 HumanAdult ⊑ HomoSapiens and HumanAdult disjoint from Embryo. Every
 collection a type: works, but a second type for Anna needs a second term
 and an identity axiom, disjointness a ≠ through a common supertype, and
@@ -6103,7 +6103,7 @@ inconsistent one has no instance and the kernel stays consistent); the
 whole of OpenCyc, always; Moriarty and the functor into this
 plan.</label></li>
 <li><label><input type="checkbox" checked="" />(27 Nov) Microtheories as
-classes, tested (TTheory/Experiments/Microtheories.lean): Anna
+classes, tested (TTLib/Experiments/Microtheories.lean): Anna
 kernel-verified in PeopleMt with no axioms at all; “Anna is an embryo”
 refuted in PeopleMt; birds fly and penguins do not, each in its own
 microtheory: Tweety refuted in PenguinMt, and in the two together
@@ -6124,7 +6124,7 @@ careful”. NextKB’s own license.txt checked: CC BY 4.0, so generated
 OpenCyc files carry its required credit text, the source archive’s
 SHA-256 and what the translation changed; software that ships OpenCyc
 shows the credit (ISS-140); papers using it cite Forbus and Hinrichs
-(2017). All TTheory files now have the header and no line over 100
+(2017). All TTLib files now have the header and no line over 100
 characters; all compile, the states unchanged.</label></li>
 <li><label><input type="checkbox" checked="" />(27 Nov) Abstract against
 body (the author: “will we be able, in lean, to say that say, the
@@ -6180,7 +6180,7 @@ built: (a) a paper is a microtheory: its assumptions (today’s 14 axioms)
 and its holes become fields of its class, a later paper fills one by an
 instance, and no global axiom remains; (b) the chapters are the document
 models, the projections, with a TTheoryCore above them (the claims
-machinery, now <code>TTheory.Core</code>, to be renamed); (c) QP fits P1
+machinery, now <code>TTLib.Core</code>, to be renamed); (c) QP fits P1
 directly: its couplings are qualitative influences, and the sign
 alignment (an influence’s sign is the sign of the force’s slope, W_ij)
 can be proved now. The author confirmed (28 Nov 00:1x): (a) yes; (b)
@@ -6200,7 +6200,7 @@ open to frontier on the next build; with proofs they would be
 kernel-verified. The 14 programme axioms (in paper/proofs) become fields
 the same way as their papers become chapters.</label></li>
 <li><label><input type="checkbox" />(b) Rename the claims machinery
-(TTheory.Core to TTheory.Claims: done 28 Nov); TTheoryCore above the
+(TTLib.Core to TTLib.Claims: done 28 Nov); TTheoryCore above the
 chapters, with the projection theorems (TTheoryCore -&gt;
 P<n>).</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov 00:xx; the
@@ -6290,7 +6290,7 @@ author, on who says the Lean matches the text: “read, carefully,
 https://attempto.ifi.uzh.ch/site/docs/writing_owl_in_ace.html”; and of
 its three routes, hand-written triples, NLP extraction and controlled
 English: “use lean instead of python … lets see what works”)
-TTheory/Experiments/ControlledEnglish.lean: Attempto Controlled English
+TTLib/Experiments/ControlledEnglish.lean: Attempto Controlled English
 (ACE, Zürich) read into Lean, not OWL, with no APE, Prolog or Python.
 <code>ace "…"</code> reads controlled English at compile time (prose
 outside it is a compile error); the sentences are a tagless-final class
@@ -6340,7 +6340,7 @@ says “for Free-Form Text”, papers.yaml and Dist/PAPERS.yaml “for Natural
 Language”.</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov 02:xx, overnight;
 the author: “model [T]-theory … for the morning”) P2 as a chapter
-(TTheory/P2.lean, afd0dd3): 12 claims, all kernel-verified, 6 of them in
+(TTLib/P2.lean, afd0dd3): 12 claims, all kernel-verified, 6 of them in
 a context; the abstract 6 of 6. Arithmetic and analysis the paper
 states, proved: its recap Hamiltonian is P1’s eq. (3); the barrier
 (+1.025 at 0.45, 2.025 above Fear, Awe below); the Arrhenius factors
@@ -6355,21 +6355,21 @@ proves (0 &lt; wkbAmplitude W); it carries no empirical content (proved
 in P2 as quant_exp_1_is_a_theorem). For the author: retire the axiom, or
 give it the run’s content.</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov 03:xx) The method
-at the type level (TTheory/Method.lean, 784241f; the author’s tip: keep
+at the type level (TTLib/Method.lean, 784241f; the author’s tip: keep
 it usable for the 1905 backtest): a co-identification is a relabelling;
 an import a source theorem with its target check as a class (Verified);
 a registered row carries premises, conclusion, transfer and negative
 control as proofs, so a row without a control does not compile; #status
 computes its S1 claim, the claim itself (open until the premises are
 checked in the target, Row.Holds) and the control. P3 as a chapter
-(TTheory/P3.lean) runs it on the paper’s own row COID-ENG-2: Hopfield’s
+(TTLib/P3.lean) runs it on the paper’s own row COID-ENG-2: Hopfield’s
 descent proved (the exact energy change of one update), its premises
 checked on P1’s companion W8 (symmetric, diagonal 6/5), and its
 disconfirmation criterion met by a two-node asymmetric counterexample
 (energy -1/2 to +1/2), which is P1’s C-PTSD case. 6 claims
 kernel-verified; abstract 4/4.</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov 03:xx) The
-Einstein backtest as a TTheory.Method.Row (row1905, beside the old
+Einstein backtest as a TTLib.Method.Row (row1905, beside the old
 Method.Row): over all reals the conclusion is false (that is
 <code>gap</code>), so the row speaks of one radiating body as measured
 (opaque quantities); #status: the transfer (S1, mass_drop_exact)
@@ -6382,11 +6382,11 @@ MethodQueries, the fishing rows) once nothing uses it.</label></li>
 COID-BS-HEAT-1 (Black-Scholes to the heat equation, the worked external
 example: the transform proved), COID-PROP-1, COID-RG-5.</label></li>
 <li><label><input type="checkbox" checked="" />Building:
-<code>lake build TTheory</code> runs modules in parallel (it does not
+<code>lake build TTLib</code> runs modules in parallel (it does not
 honour LEAN_NUM_THREADS for jobs), so with another Lean build running it
 exceeds two processes; build one module per command. (29 Nov 03:xx,
-Copilot) <code>make lean-seq [MODULES="TTheory.P11 ..."]</code>
-(sherlock/lean_seq.py): the TTheory modules in import order, one
+Copilot) <code>make lean-seq [MODULES="TTLib.P11 ..."]</code>
+(sherlock/lean_seq.py): the TTLib modules in import order, one
 <code>lake build</code> each, so one Lean process; with MODULES, those
 and what imports them (after a change); <code>--plan</code> prints the
 order; bld/lean-seq.log, stopping at the first failure.
@@ -6500,16 +6500,16 @@ chapter: costs chained, the table (= speedupDemo) and figures (row sums,
 the ring doubly stochastic, det(M - l I) = 0 at 1/2, 3/5, 1); one-step
 consensus forces 11^T/N (proved); the Gram diagonal (green diverges) and
 the CEMI scale refuted; P12’s axiom inconsistent. The dial claim is in
-TTheory.P19.Dial: ScaleUniverse imports Physlib, whose SpaceTime clashes
+TTLib.P19.Dial: ScaleUniverse imports Physlib, whose SpaceTime clashes
 with OSforGFF’s (P14, P15), so the two cannot share an environment and
-TTheory does not import it (as TTheory.P1.Cyc). 3 kv, 2 refuted, 1
+TTLib does not import it (as TTLib.P1.Cyc). 3 kv, 2 refuted, 1
 inconsistent.</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov 06:01) P20 as a
 chapter: greens_fn_is_SHO chained; the 3D G’s radial equation proved;
 the dimensions (P11), the well and drift, consciousness and volitional
 theorems chained; the 3D G as oscillator, characteristicLength and
 FieldEquation’s field equation refuted (ISS-130); modal HoTT open. The
-table against the Lean dial agrees (TTheory.P20.Dial). 6 kv, 1 open, 3
+table against the Lean dial agrees (TTLib.P20.Dial). 6 kv, 1 open, 3
 refuted.</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov 06:09) P21 as a
 chapter: the arithmetic (H0/c from 67.36 km/s/Mpc as a rational;
@@ -6561,18 +6561,18 @@ renderer’s smoothstep; shape and the 45-minute values checked; T1 never
 fires, T2 not at 0.74, and the file is not the appendix: refuted
 (ISS-130); the listener’s experience open. 1 kv, 1 open, 3 refuted. With
 it every paper in Dist/PAPERS.yaml (P1-P26, SH1) has a chapter in
-TTheory.</label></li>
+TTLib.</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov 07:00) The
-census: TTheory/Census.lean, every chapter’s claims in one #status (lake
-env lean TTheory/Census.lean, 78 s): 209 claims, 131 kernel-verified, 0
+census: TTLib/Census.lean, every chapter’s claims in one #status (lake
+env lean TTLib/Census.lean, 78 s): 209 claims, 131 kernel-verified, 0
 derived, 0 frontier, 41 open, 35 refuted, 2 inconsistent
 (SwarmPropagator’s axiom, cited by P12 and P19). With the two dial
 modules (which cannot share the environment: Physlib against OSforGFF),
 211: 132 kernel-verified, 36 refuted.</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov 14:05) The books
-begin. TTheory/Labels.lean: #labels, a document’s evidence labels (an
+begin. TTLib/Labels.lean: #labels, a document’s evidence labels (an
 inductive Label, not strings) against the computed states: agrees,
-understated, unrecorded, disagrees. TTheory/Books/Gateway.lean: the
+understated, unrecorded, disagrees. TTLib/Books/Gateway.lean: the
 gateway book, its 20 ledger rows chained to the paper chapters (P1, P2,
 P3, P11, P20, P21, P22) and P11’s claims (included whole): 15 agree, 3
 understated, 1 unrecorded, 1 disagrees (ISS-130). A paper finding now
@@ -6580,18 +6580,18 @@ reaches the book on the next build.</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov 14:27) The
 verdict split: unbacked (the label stronger than the state: add the Lean
 or weaken the label) and contradicted (the model refutes it).
-TTheory/Books/Common.lean: the rows the ledgers share, written once.
-TTheory/Books/Physics.lean: 13 agree, 5 understated, 1 unrecorded, 3
+TTLib/Books/Common.lean: the rows the ledgers share, written once.
+TTLib/Books/Physics.lean: 13 agree, 5 understated, 1 unrecorded, 3
 unbacked; with its nine papers 66 kv, 23 open, 15 refuted.</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov 15:30) The
-specialist volumes: TTheory/Books/ FormalMathematics, Neuroscience,
+specialist volumes: TTLib/Books/ FormalMathematics, Neuroscience,
 ComputerScience, Economics, PPE (shares the economics rows), Geophysics,
 Law, MusicArts, ClinicalPsychology, ComplexSystems, PsychiatryASD,
 SocialScience and Philosophy (Appendix A: every
 <code>File.lean::Name</code> cited is checked as
 <code>Nonempty (type_of% @Name)</code>, a theorem by its statement, a
 definition by its existence), each with its #labels line, imported by
-TTheory (the counts are the #labels lines, not copied). Three modules
+TTLib (the counts are the #labels lines, not copied). Three modules
 stand apart, as the dials do: FormalMathematics.Scales (Physlib),
 Philosophy.Dyadic and SocialScience.Dyadic (DyadicField’s root J against
 SchwartzNuclear’s). Claims fix: a context is a Prop-valued class only
@@ -6600,7 +6600,7 @@ census unchanged (131 kv, 41 open, 35 refuted, 2 inconsistent). The
 findings are ISS-130’s specialist-volumes box. Next: the small books,
 then the course and the Field Atlas.</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov 15:45) P1 against
-native OpenCyc: TTheory/P1/Cyc.lean rewritten on bld/opencyc (author:
+native OpenCyc: TTLib/P1/Cyc.lean rewritten on bld/opencyc (author:
 “EmotionCyc … a very, very early effort … too old already?”). An anchor
 is a constant with its fact as a proof under
 <code>[UniversalVocabularyMt]</code>, taken from the part that holds it
@@ -6611,19 +6611,19 @@ are none). 30 s, no Aesop search (the first form took an Aesop search
 over all of UniversalVocabularyMt per anchor). EmotionCyc (11 Oct:
 strings, Holds sentences) is superseded in form, kept as history (the
 programme’s Lean, not edited); its finding stands (25 of Interpreter 4’s
-28 names are not OpenCyc’s). TTheory now imports it (through Background)
+28 names are not OpenCyc’s). TTLib now imports it (through Background)
 and the census counts it: 213 claims, 134 kernel-verified, 42 open, 35
-refuted, 2 inconsistent. TTheory/Books/Background.lean: Book 0, each
+refuted, 2 inconsistent. TTLib/Books/Background.lean: Book 0, each
 entry’s verdict and label a claim, chained to the chapters, the fishing
 and the 1905 backtest (ISS-130).</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov 16:30) The
-course: TTheory/Course.lean, the textbook’s 77 labelled claims
+course: TTLib/Course.lean, the textbook’s 77 labelled claims
 (sentences and summary-table rows, extracted; a mention of a label is
 not a claim), chained to the chapters or open, with #labels; the dyadic
-row in TTheory/Course/Dyadic.lean, apart. TTheory imports it; the census
+row in TTLib/Course/Dyadic.lean, apart. TTLib imports it; the census
 unchanged. Next: the Field Atlas.</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov 16:50) The Field
-Atlas: TTheory/Atlas.lean, its 146 labelled claims (plates and prose),
+Atlas: TTLib/Atlas.lean, its 146 labelled claims (plates and prose),
 the theory’s chained, the plates’ open until USM witnesses them
 (ISS-127). Every publication is now in the model: the papers (P1-P26,
 SH1), the books (Gateway, Physics, the specialist volumes, Philosophy,
@@ -6656,7 +6656,7 @@ margins, states as code so programme-refs does not read “P2” as a
 citation). The course and the Atlas (Part2, no ledger section) to
 follow, as an appendix each, when the author says where.</label></li>
 <li><label><input type="checkbox" checked="" />(28 Nov 19:10) The core:
-TTheory/Core.lean, each concept once. (1) The dial: a
+TTLib/Core.lean, each concept once. (1) The dial: a
 <code>Ladder</code> class (levels in order, lengths strictly
 increasing), the universal ladder an instance (10^(3n-35) m; proved),
 the repair of P11’s catalogue order. (2) W8: the programme’s W8ℝ,
@@ -6692,7 +6692,7 @@ OpenCycNative<code>(the root, importing everything) in 8.4 s, peak 865 MB. Impor
 Displeasure<code>) and through inheritance by instance search alone (</code>[BiologyMt]`,
 via BaseKB). Whole-build cost from scratch: about 2 h (vocabulary and
 parts) plus 3.5 h (microtheories). Next: P1’s Cyc anchors against native
-OpenCyc (TTheory.P1.Cyc), and disjointWith across
+OpenCyc (TTLib.P1.Cyc), and disjointWith across
 microtheories.</label></li>
 <li><label><input type="checkbox" checked="" />The chats’ threads: a
 thread’s state (implemented, queued) from a witness in the model, not
@@ -6713,7 +6713,7 @@ the idea would be that discussion has the lean for that, and is then
 available somewhere else”) A dataset comparison is written once in Lean,
 in its own module, where the chat discussed it (the module names the
 chat and thread), and every paper that uses it imports it:
-<code>TTheory/Data/...</code>. From the chats so far: the UC Berkeley /
+<code>TTLib/Data/...</code>. From the chats so far: the UC Berkeley /
 PNAS 13 auditory-emotion dimensions for the instrument (20260716_203112,
 20260612_184004); the modern Hopfield network (2018) on identical
 datasets (Phase Dot 20260516_11); a benchmark solver on public datasets
@@ -6875,7 +6875,7 @@ Ideas (2), (7), (9) as their options, each a setting with a hash, each
 choice declared in the contract (ISS-127: now 16 of 17 shown, only (5)
 missing): DREAM (dream.js: STATE, DRIFT after 45 s alone, LENS, PLACE
 the dream room); HALL (hall.js: the 3D hall, the quiet map, both; doors
-from TTheory.Hall, 18 doors, 5 lit: Russell, Spinoza, Kant, Gabriel,
+from TTLib.Hall, 18 doors, 5 lit: Russell, Spinoza, Kant, Gabriel,
 Cantor; a dark door is a thinker not yet read, the list of what to model
 next); BOOK (book.js: SIDE, your scrolling the impulses; CINEMA, it
 plays itself; FOLLOW, the scene opens the paragraph naming its level;

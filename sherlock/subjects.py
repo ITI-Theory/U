@@ -1,6 +1,6 @@
 """subjects.py: the levels' profiles for Lean (ISS-163: each level's languages, and when a level is a subject).
 
-    python sherlock/subjects.py      # -> bld/ttheory/LevelProfilesData.lean; decided by TTheory/Subjects.lean
+    python sherlock/subjects.py      # -> bld/ttheory/LevelProfilesData.lean; decided by TTLib/Subjects.lean
 
 A translator only: it copies each level's `profile:` (registry/levels/<id>.yaml) as strings, in scale order (the level's
 length scale), with its code and label. Lean parses the values, applies each philosophy's test and pins the table.

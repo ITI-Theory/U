@@ -400,9 +400,9 @@ The invitation is therefore modest and serious: read the evidence, test the pred
 
 ## The ledger against the model {.unnumbered}
 
-Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.Gateway`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTLib.Books.Gateway`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
 
-::: {.model-ledger ledger="TTheory.Books.Gateway.ledger"}
+::: {.model-ledger ledger="TTLib.Books.Gateway.ledger"}
 :::
 
 {{AddPage}}

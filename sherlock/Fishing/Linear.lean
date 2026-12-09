@@ -5,7 +5,7 @@ import Fishing.KaluzaKlein
 /-!
 # Fishing: the floors of another form, linearised (USC; ISS-126, ISS-141)
 
-The floor type (TTheory/Reading.lean, 1 Dec 2026) reads each floor's form off its own equation: screened, massless,
+The floor type (TTLib/Reading.lean, 1 Dec 2026) reads each floor's form off its own equation: screened, massless,
 oscillating, or of another form. Seven are of another form (the bait, bld/sherlock/bait-floors.md). Linearised round a
 steady state, the textbook's way, each falls into one of the three; checked here where the calculus is short:
 
@@ -91,7 +91,7 @@ theorem worldsheet_flux {r : ℝ} (hr : 0 < r) :
 def row : Method.Row where
   id := "COID-LIN-1"
   source := "linearisation round a steady state (the textbook's: Schrödinger with a constant potential, Ornstein-Uhlenbeck, reaction-diffusion, Toner-Tu, Rayleigh-Bénard, the 2D propagator)"
-  target := "the seven floors of another form in TTheory/Reading.lean: molecular, human-vertebrate, society-city, animal-swarm, planetary, string-boundary, quantum-foam"
+  target := "the seven floors of another form in TTLib/Reading.lean: molecular, human-vertebrate, society-city, animal-swarm, planetary, string-boundary, quantum-foam"
   signature := [(.operatorForm, "linearised, each floor's operator is ∂² ± k² (or its time-relaxation analogue)"),
     (.poles, "oscillating: real k; screened: imaginary k (a decay length); massless: k = 0")]
   imported := "molecular: oscillating where E > V, screened where E < V; human-vertebrate: screened (relaxation); society-city: screened, range √(D/a); animal-swarm: oscillating (sound); planetary: screened below onset; string-boundary: massless in 2D (flux -1); quantum-foam: massless (assumed)"

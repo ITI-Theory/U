@@ -13,7 +13,7 @@ contradiction between documents shows up in a microtheory that inherits
 both.
 -/
 
-namespace Cyc.TTheory
+namespace Cyc.TTLib
 
 open Sentence
 
@@ -29,4 +29,4 @@ theorem liftTT {φ : Sentence} (h : Holds UV φ) : Holds TT φ := inherit tt_uv 
 theorem liftDoc {m : Mt} {φ : Sentence} (hm : GenlMt m TT) (h : Holds UV φ) : Holds m φ :=
   inherit hm (liftTT h)
 
-end Cyc.TTheory
+end Cyc.TTLib

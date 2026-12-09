@@ -1,7 +1,7 @@
 # H-AL on the theory of 1 Dec 2026 (ISS-141)
 
 The author, 1 Dec: "run all this new stuff by H-AL ... very important". Each question states tonight's claim (in the
-Lean: TTheory/Reading.lean, ScaleTime.lean, Browser.lean, MTheoryWeb.lean; sherlock/Fishing/Linear.lean, MTheory.lean)
+Lean: TTLib/Reading.lean, ScaleTime.lean, Browser.lean, MTheoryWeb.lean; sherlock/Fishing/Linear.lean, MTheory.lean)
 and asks H-AL to test it against the sources: the papers, the books, the chats. Answers: Me/notebooklm/hal-answers/
 (they quote the chats).
 

@@ -30,13 +30,13 @@ readings:
   fillers:
     :SUBJECT:
       pred: causes-Underspecified
-      type: FeltSafety-TTheory
+      type: FeltSafety-TTLib
     :OBJECT:
       pred: fe_attribute
       type: LevelOfPain
   qp:
     sign: '-'
-    constrainer: FeltSafety-TTheory
+    constrainer: FeltSafety-TTLib
     constrained: LevelOfPain
   rejected:
   - word: reduce
@@ -44,13 +44,13 @@ readings:
     fillers:
       :SUBJECT:
         pred: causes-Underspecified
-        type: FeltSafety-TTheory
+        type: FeltSafety-TTLib
       :OBJECT:
         pred: fe_attribute
         type: LevelOfPain
     qp:
       sign: '-'
-      constrainer: FeltSafety-TTheory
+      constrainer: FeltSafety-TTLib
       constrained: LevelOfPain
     why: NextKB's scale sense of reduce is typed IncreaseAction, so it licenses +, not -
 - id: p1-701

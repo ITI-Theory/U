@@ -40,7 +40,7 @@ structure Step where
 
 /-- What USC starts from: the author's and the programme's own files, never written by USC. -/
 def sources : List String :=
-  ["TTheory/ (the Lean model)", "the papers and books (Markdown)", "ISSUES.md", "Me/chats and their affidavits",
+  ["TTLib/ (the Lean model)", "the papers and books (Markdown)", "ISSUES.md", "Me/chats and their affidavits",
    "the app's code (apps/instrument/visuals/soma-field-operator)", "the {{usc:...}} tags", "the fishing (sherlock/Fishing)"]
 
 /-- The steps, in the order a build runs them. -/
@@ -48,16 +48,16 @@ def steps : List Step := [
   { name := "issues", does := "ISSUES.md as Lean: every issue, its status and its boxes", stage := .model,
     target := "issues", reads := ["ISSUES.md"], writes := ["Issues.lean"] },
   { name := "export", does := "the [T]-Theory model as JSON: every claim's state as the kernel computed it, every ledger's verdicts",
-    stage := .model, target := "export", reads := ["TTheory/ (the Lean model)"], writes := ["bld/usc/model.json"] },
+    stage := .model, target := "export", reads := ["TTLib/ (the Lean model)"], writes := ["bld/usc/model.json"] },
   { name := "spans", does := "where each labelled row stands in its document", stage := .model, target := "spans",
     reads := ["bld/usc/model.json", "the papers and books (Markdown)"], writes := ["bld/usc/spans.json"] },
   { name := "ledger", does := "each document's labels against the model, the cited Lean names judged by Lean",
-    stage := .judge, target := "ledger", reads := ["the papers and books (Markdown)", "TTheory/ (the Lean model)"],
+    stage := .judge, target := "ledger", reads := ["the papers and books (Markdown)", "TTLib/ (the Lean model)"],
     writes := ["bld/sherlock/ledger.txt"] },
   { name := "cite", does := "a document's claims against the model, at their lines (the affidavits' successor)",
     stage := .judge, target := "cite", reads := ["bld/usc/model.json", "bld/usc/spans.json"], writes := ["bld/sherlock/cite.txt"] },
   { name := "equations", does := "each master equation in a normal form against the model's sign", stage := .judge,
-    target := "equations-match", reads := ["the papers and books (Markdown)", "TTheory/ (the Lean model)"],
+    target := "equations-match", reads := ["the papers and books (Markdown)", "TTLib/ (the Lean model)"],
     writes := ["bld/sherlock/equations-match.txt"] },
   { name := "check", does := "the fast findings for every editor: tags, the fishing's open assumptions, coverage",
     stage := .judge, target := "usc", reads := ["the {{usc:...}} tags", "the fishing (sherlock/Fishing)", "ISSUES.md"],

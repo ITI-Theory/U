@@ -1,7 +1,7 @@
 // w8.js (ISS-127, the visualisation contract): W8, the eight mechanisms' couplings, shown from the model.
 //
-// The numbers are not typed here: TTheory.Core.W8q (proved equal, entry by entry, to the programme's
-// W8ℝ) is written by `lake env lean TTheory/Export.lean` and copied into public/model/core.json by
+// The numbers are not typed here: TTLib.Core.W8q (proved equal, entry by entry, to the programme's
+// W8ℝ) is written by `lake env lean TTLib/Export.lean` and copied into public/model/core.json by
 // `make -C sherlock usm-data`. Two ways to see it, a setting (the author, 28 Nov: "where you have some
 // choices, implement both with option in settings"): GRID, an 8×8 table in the BRECVEMA inspector, each
 // cell coloured by its sign and strength; CHORDS, lines between the mechanism nodes of the 11D layer, as

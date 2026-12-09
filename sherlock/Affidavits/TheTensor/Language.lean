@@ -1,6 +1,6 @@
 import CycKB.UniversalVocabularyMt
 import Cyc.Typing
-import Cyc.TTheory
+import Cyc.TTLib
 
 /-!
 # The Tensor, part 2: its seven modes typed against OpenCyc (ISS-055)
@@ -29,12 +29,12 @@ open Cyc Sentence
 abbrev T : Mt := .c "TheTensorMt"
 abbrev UV : Mt := .c "UniversalVocabularyMt"
 
-axiom tensor_tt : GenlMt T TTheory.TT
+axiom tensor_tt : GenlMt T TTLib.TT
 
 /-- The paper's claim, typed: Language is an emotional mode. -/
 axiom claim_language : Holds T (isa (.c "Language") (.c "EmotionalQuantityType"))
 
-theorem lift {φ : Sentence} (h : Holds UV φ) : Holds T φ := TTheory.liftDoc tensor_tt h
+theorem lift {φ : Sentence} (h : Holds UV φ) : Holds T φ := TTLib.liftDoc tensor_tt h
 
 /-! ## The modes OpenCyc agrees are emotions -/
 

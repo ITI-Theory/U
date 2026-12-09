@@ -70,11 +70,11 @@ def letter(aff: dict, claims: list[dict], journal: str) -> str:
     declared = ai_use(source)
     L = [f"# Cover letter: {title}", "",
          f"Drafted by `sherlock/cover_letter.py` from the affidavit `registry/affidavits/{slug}.yaml` and the Lean model "
-         f"(`TTheory/{doc}.lean`); every state below is computed by the kernel. Marked [AUTHOR: ...]: only the author can say it.",
+         f"(`TTLib/{doc}.lean`); every state below is computed by the kernel. Marked [AUTHOR: ...]: only the author can say it.",
          "", "---", "", f"Dear Editor{f' of {journal}' if journal else ''},", "",
          f"I submit *{title}*" + (f" (preprint: https://doi.org/{rec['doi']})" if rec.get("doi") else "")
          + f" for consideration{f' in {journal}' if journal else ''}. [AUTHOR: why this journal, in a sentence.]", "",
-         f"Every claim of the paper is stated in Lean 4 (the module `TTheory.{doc}`, in the public repository ITI-Theory/U), "
+         f"Every claim of the paper is stated in Lean 4 (the module `TTLib.{doc}`, in the public repository ITI-Theory/U), "
          f"and its status is computed by Lean's kernel rather than asserted: of its {len(mine)} modelled claims, "
          f"{len(proved)} are proved, {len(derived)} derived under stated assumptions, {len(opened)} open, and {len(refuted)} "
          "refuted by the model itself.", ""]
