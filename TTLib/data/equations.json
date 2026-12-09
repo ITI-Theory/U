@@ -318,6 +318,31 @@
   "difference": "",
   "cases": [],
   "baseline": ""},
+ {"where":
+  "where $\\Lambda$ is the zoom map (one step up the dial), $\\mathrm{Step}$ is the twenty steps between neighbouring levels, and $\\mathrm{Substrate}(\\sigma)$ is the physical substrate at level $\\sigma$.",
+  "tex":
+  "\\Lambda : (\\sigma : \\mathrm{Step}) \\to \\mathrm{Substrate}(\\sigma) \\to \\mathrm{Substrate}(\\sigma + 1)",
+  "symbols":
+  [{"tex": "\\Lambda",
+    "meaning": "the zoom map (one step up the dial)",
+    "concept": ""},
+   {"tex": "\\mathrm{Step}",
+    "meaning": "the twenty steps between neighbouring levels",
+    "concept": ""},
+   {"tex": "\\mathrm{Substrate}(\\sigma)",
+    "meaning": "the physical substrate at level $\\sigma$",
+    "concept": ""}],
+  "sources": [{"document": "P20"}, {"document": "booklet"}],
+  "prose":
+  "Zooming is a map from each level's substrate to the next one's, a step at a time.",
+  "name": "The zoom map",
+  "levels": [],
+  "lean": [],
+  "id": "zoom-map",
+  "family": "scaling",
+  "difference": "",
+  "cases": [],
+  "baseline": ""},
  {"where": "",
   "tex":
   "\\partial_t\\mathbf v+\\lambda(\\mathbf v\\cdot\\nabla)\\mathbf v=-\\nabla P+D_T\\nabla^2\\mathbf v",

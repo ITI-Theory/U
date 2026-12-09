@@ -532,7 +532,7 @@ spatial Σ-type (the soma-field as a dependent sum over scale levels, modelled i
 propagator as a function that takes a causality proof). Together they suggest the
 full USF type:
 
-$$\text{USF} \;\equiv\; \sum_{\sigma : \mathrm{Scale}_{20}} \left( \mathrm{Substrate}(\sigma) \;\times\; G_R(\sigma) \right)$$
+$$\text{USF} \;\equiv\; \sum_{\sigma : \mathrm{Level}} \left( \mathrm{Substrate}(\sigma) \;\times\; G_R(\sigma) \right)$$
 
 {{Visualize | the-time-variable-in-the-lean-4-formalisation | type-decomposition:soma | whole="one scale fibre of USF"; parts="Substrate($\sigma$), retarded $G_R(\sigma)$"; op=times }} One fibre of the dependent sum above: each scale carries a substrate together with its retarded propagator. Equal widths are used because the equation gives types, not dimensions.
 

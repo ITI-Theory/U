@@ -53,7 +53,7 @@ with the **vacuum field amplitude** at the cosmological scale, not with the
 zero-point energy of all modes.
 
 **Definition.** The cosmological somatic field is the restriction of the USF
-propagator to Scale 19–20 ($\sigma = 19$, observable universe). Rather than
+propagator to its top level ($\sigma = 20$, the observable universe). Rather than
 constructing the vacuum state via the standard summation of Simple Harmonic
 Oscillator (SHO) decoupling modes — which produces the $10^{117}$ ZPE
 catastrophe — the USF defines the vacuum expectation value through
@@ -117,12 +117,12 @@ the geometric RG flow (kernel-checked in `RenormalisationGroup.lean` as
 `geometricFlow_waveEquation`):
 $$k(\sigma) = k_0\,/\,\Lambda_Z^\sigma$$
 
-{{Visualize | derivation-of-phi_0-sim-m_textpl-from-compactification | function-plot:cosmic | f="10^(-3.207*x)"; x=[0,19]; logy=true; value_at=19; expect_value=10^(-60.93); expect_tol=0.01; xlabel="zoom step $\sigma$"; ylabel="$k(\sigma)/k_0$" }} The zoom relation above over the nineteen steps from the Planck scale to Scale 19: each step of $\Lambda_Z=10^{3.207}$ (stated below) divides the wavenumber by the same factor, and the program checked that after 19 steps it has fallen by the stated 60.93 decades.
+{{Visualize | derivation-of-phi_0-sim-m_textpl-from-compactification | function-plot:cosmic | f="10^(-3.0465*x)"; x=[0,20]; logy=true; value_at=20; expect_value=10^(-60.93); expect_tol=0.01; xlabel="zoom step $\sigma$"; ylabel="$k(\sigma)/k_0$" }} The zoom relation above over the {{Val steps | form=word}} steps from the Planck scale to the top level: each step of $\Lambda_Z=10^{3.047}$ (stated below) divides the wavenumber by the same factor, and the program checked that after {{Val steps}} steps it has fallen by the stated 60.93 decades.
 
-where $\Lambda_Z$ is the scale factor of the zoom step. At $\sigma=19$:
-$$k_{19} = k_P / \Lambda_Z^{19} = H_0/c$$
+where $\Lambda_Z$ is the scale factor of the zoom step. At the top level, $\sigma=20$:
+$$k_{20} = k_P / \Lambda_Z^{20} = H_0/c$$
 
-{{Visualize | derivation-of-phi_0-sim-m_textpl-from-compactification | log-scale:cosmic | items="Planck wavenumber $k_P$=6.19e34, Hubble wavenumber $H_0/c$=7.28e-27"; range=[-27,35]; unit="m$^{-1}$" }} The endpoint relation in the equation spans about 61 decades, from the Planck wavenumber to the Hubble wavenumber. This is the same scale gap that the nineteen zoom steps bridge.
+{{Visualize | derivation-of-phi_0-sim-m_textpl-from-compactification | log-scale:cosmic | items="Planck wavenumber $k_P$=6.19e34, Hubble wavenumber $H_0/c$=7.28e-27"; range=[-27,35]; unit="m$^{-1}$" }} The endpoint relation in the equation spans about 61 decades, from the Planck wavenumber to the Hubble wavenumber. This is the same scale gap that the {{Val steps | form=word}} zoom steps bridge.
 
 The **field amplitude** transforms under the zoom as:
 $$\Phi_0^{(\sigma)} = \Phi_0^{(0)} \cdot (k_\sigma/k_0)^{\Delta_\Phi}$$
@@ -146,8 +146,8 @@ $$\Lambda_\text{USF} \sim k_\text{cosm}^2\cdot M_\text{Pl}^2 / M_\text{Pl}^2 = k
 {{Visualize | derivation-of-phi_0-sim-m_textpl-from-compactification | function-plot:cosmic | f="x^2"; x=[0,2]; value_at=1; expect_value=1; xlabel="relative cosmic wavenumber $k_\text{cosm}/k_0$"; ylabel="relative $\Lambda_\text{USF}$" }} After the Planck factors cancel, the estimate is quadratic in the cosmic wavenumber. The program checked the normalised point $k_\text{cosm}/k_0=1 \mapsto \Lambda/\Lambda_0=1$.
 
 **What is input and what is predicted.** The numbers below use the measured
-$H_0$, and $k_\text{cosm} = H_0/c$ enters through the zoom: nineteen steps of
-$10^{3.207}$ span $\log_{10}(k_P c/H_0) = 60.93$ decades, so unless the zoom step
+$H_0$, and $k_\text{cosm} = H_0/c$ enters through the zoom: {{Val steps | form=word}} steps of
+$10^{3.047}$ span $\log_{10}(k_P c/H_0) = 60.93$ decades, so unless the zoom step
 is fixed independently of $H_0$, $k_\text{cosm}$ is an input. $H_0$ then cancels
 in $\Lambda_\text{USF}/\Lambda_\text{obs}$: the quantitative content of this paper
 is the dimensionless prediction $\Omega_\Lambda = 7/11$ given the measured $H_0$,

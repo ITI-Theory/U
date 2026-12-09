@@ -61,7 +61,8 @@ where $\mathrm{Substrate}(\sigma) : \mathrm{Type}$ is the physical substrate at 
 The base space is the 20-point scale hierarchy; each fiber is a field configuration.
 
 **The Zoom Operator** — dependent type constructor between adjacent fibers:
-$$\Lambda : (\sigma : \mathrm{Scale}_{20}) \to \mathrm{Substrate}(\sigma) \to \mathrm{Substrate}(\sigma + 1)$$
+
+{{Eq zoom-map | where=none}}
 
 **Causality as a proof argument** — the retarded propagator's full type:
 $$G_R : (t\;t' : \mathrm{Time}) \to (t' < t) \to \mathrm{Space} \to \mathrm{Space} \to \mathrm{Field}$$

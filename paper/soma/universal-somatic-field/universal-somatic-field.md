@@ -376,7 +376,7 @@ realisation of this scale-indexed construction.
 The **Zoom Operator** $\Lambda_\sigma$ is the dependent type constructor mapping
 between adjacent fibers:
 
-$$\Lambda : (\sigma : \mathrm{Scale}_{20}) \to \mathrm{Substrate}(\sigma) \to \mathrm{Substrate}(\sigma + 1)$$
+{{Eq zoom-map | where=none}}
 
 {{Visualize | schreibers-modal-homotopy-type-theory | process-diagram:soma | steps="scale $\sigma$, substrate at $\sigma$, substrate at $\sigma+1$"; layout=line; edges="choose fibre, apply $\Lambda$"; expect_steps=3 }} The Zoom Operator type as a process: choose a scale, take that scale's substrate, and map it to the adjacent substrate. The diagram shows the type flow, not a metric rescaling.
 

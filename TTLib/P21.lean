@@ -16,7 +16,7 @@ and DOI are in `Dist/PAPERS.yaml` (P21).
 P21 takes `Λ` to be the background amplitude of the USF at the Hubble wavenumber and, by counting
 compact dimensions, `Ω_Λ = 7/11`. With `H₀` measured, its quantitative content is that ratio (the
 paper says so). Its arithmetic checks: `(H₀/c)² = 5.30 × 10⁻⁵³ m⁻²`, `Λ_obs = 1.09 × 10⁻⁵²`,
-`(21/11)(H₀/c)² = 1.01 × 10⁻⁵²`, `0.929`, `0.49`, `√(3Ω_Λ) = 1.43`, `60.93/19 = 3.207`, and the DESI
+`(21/11)(H₀/c)² = 1.01 × 10⁻⁵²`, `0.929`, `0.49`, `√(3Ω_Λ) = 1.43`, `60.93/20 = 3.047` (it read 19 steps of 3.207 until 9 Dec: Hubble is the top level, σ = 20), and the DESI
 table's σ. But 7/11 is not "an empirical consistency check" against Planck's `0.6847 ± 0.0073`: it
 is more than 6.5σ below it (the fishing's `published_misses`). The equation of state `w = -1` and
 the compactification correction are open; `usf_equation_of_state` and `calabi_yau_rg_coefficients`
@@ -41,7 +41,7 @@ theorem numbers :
     0.929 < (7 / 11 : ℚ) / 0.6847 ∧ (7 / 11 : ℚ) / 0.6847 < 0.9295 ∧
     0.485 < 1 / (3 * (0.6847 : ℚ)) ∧ 1 / (3 * (0.6847 : ℚ)) < 0.495 ∧
     (1.43 : ℚ) ^ 2 < 3 * 0.6847 ∧ 3 * 0.6847 < (1.435 : ℚ) ^ 2 ∧
-    3.2065 < (60.93 : ℚ) / 19 ∧ (60.93 : ℚ) / 19 < 3.2075 := by
+    3.0460 < (60.93 : ℚ) / 20 ∧ (60.93 : ℚ) / 20 < 3.0470 := by
   norm_num [hOverC]
 
 /-- The second figure's "Hubble wavenumber `H₀/c = 7.29e-27`": it is `7.2816 × 10⁻²⁷`. -/
@@ -60,15 +60,15 @@ theorem desi : 2.9 < (1 - 0.838 : ℚ) / 0.055 ∧ (1 - 0.838 : ℚ) / 0.055 < 3
 def cNumbers : Claim where
   id := "P21.numbers"
   text := "Λ_obs = 3Ω_Λ H₀²/c² ≈ 1.09e-52 m⁻²; H₀²/c² ≈ 5.30e-53; Λ_USF = (21/11) H₀²/c² ≈ \
-    1.01e-52; ratios 0.929 and 0.49; ℓ_P Φ₀ ≈ 1.43 = √(3Ω_Λ); 60.93 decades in 19 steps of \
-    10^3.207; the DESI table's σ."
+    1.01e-52; ratios 0.929 and 0.49; ℓ_P Φ₀ ≈ 1.43 = √(3Ω_Λ); 60.93 decades in 20 steps of \
+    10^3.047; the DESI table's σ."
   statement := (5.30e-53 < hOverC ^ 2 ∧ hOverC ^ 2 < 5.31e-53 ∧
     1.085e-52 < 3 * 0.6847 * hOverC ^ 2 ∧ 3 * 0.6847 * hOverC ^ 2 < 1.095e-52 ∧
     1.005e-52 < 21 / 11 * hOverC ^ 2 ∧ 21 / 11 * hOverC ^ 2 < 1.015e-52 ∧
     0.929 < (7 / 11 : ℚ) / 0.6847 ∧ (7 / 11 : ℚ) / 0.6847 < 0.9295 ∧
     0.485 < 1 / (3 * (0.6847 : ℚ)) ∧ 1 / (3 * (0.6847 : ℚ)) < 0.495 ∧
     (1.43 : ℚ) ^ 2 < 3 * 0.6847 ∧ 3 * 0.6847 < (1.435 : ℚ) ^ 2 ∧
-    3.2065 < (60.93 : ℚ) / 19 ∧ (60.93 : ℚ) / 19 < 3.2075) ∧
+    3.0460 < (60.93 : ℚ) / 20 ∧ (60.93 : ℚ) / 20 < 3.0470) ∧
     (2.9 < (1 - 0.838 : ℚ) / 0.055 ∧ (1 - 0.838 : ℚ) / 0.055 < 3 ∧
     3.75 < (1 - 0.667 : ℚ) / 0.088 ∧ (1 - 0.667 : ℚ) / 0.088 < 3.8 ∧
     4.3 < (1 - 0.752 : ℚ) / 0.057 ∧ (1 - 0.752 : ℚ) / 0.057 < 4.4)

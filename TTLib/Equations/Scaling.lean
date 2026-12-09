@@ -40,6 +40,19 @@ def eqMindRank : Equation where
   sources := [.document "P11"]
   levels := ["nuclear", "whole-brain-cemi", "galactic-disc", "observable-universe"]
 
-def all : List Equation := [eqMindRank]
+/-- The zoom map: one step of the dial carries a level's substrate to the next (P20, the booklet). It is
+    indexed by the twenty steps, not the twenty-one levels (`TTLib.Step`); both read `Scale₂₀` until 9 Dec. -/
+def eqZoomMap : Equation where
+  id := "zoom-map"
+  name := "The zoom map"
+  family := "scaling"
+  tex := "\\Lambda : (\\sigma : \\mathrm{Step}) \\to \\mathrm{Substrate}(\\sigma) \\to \\mathrm{Substrate}(\\sigma + 1)"
+  symbols := [⟨"\\Lambda", "the zoom map (one step up the dial)", ""⟩,
+    ⟨"\\mathrm{Step}", "the twenty steps between neighbouring levels", ""⟩,
+    ⟨"\\mathrm{Substrate}(\\sigma)", "the physical substrate at level $\\sigma$", ""⟩]
+  prose := "Zooming is a map from each level's substrate to the next one's, a step at a time."
+  sources := [.document "P20", .document "booklet"]
+
+def all : List Equation := [eqMindRank, eqZoomMap]
 
 end TTLib.Scaling
