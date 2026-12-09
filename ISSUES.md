@@ -11823,8 +11823,13 @@ though?"); START: THE COCKPIT an option, THE WORLDS still the default.
 - [ ] OPEN (the author): the two "most stunning" places for BIOLOGY (Copilot picked the cathedral and the neuron's soma;
       the bloodstream and the mind chamber are the others).
 The author's UAT of the cockpit as the first screen: UAT now a step in uat/checklist.yaml (`HAL uat`), 8 Dec: `app-cockpit`.
-- [ ] OPEN (the author): the right gauge per floor? Φ by default; which others (the date, the heart, the load, the
+- [x] OPEN (the author): the right gauge per floor? Φ by default; which others (the date, the heart, the load, the
       claims' state at this floor ...) and whether the floor chooses it; if it does, the floors stay on the left.
+      DECIDED (9 Dec 01:33, the author, in chat): A, Φ always plus the floor's own gauge, named in its level's profile
+      (registry/levels: the brain the heart, the cosmos the date, a society level the claims' state ...); the floors
+      stay on the left; the app reads it from the model.
+- [ ] The floor's gauge: `gauge:` in each level's profile, through usm.py into the model, the cockpit drawing Φ and it;
+      check:ship's case.
 - [ ] OPEN (the author): the arc as a TIME BAR ("may work for a time bar though?"): the eras along the top of the glass,
       ▶ the date and ▷ the next waypoint's date; then a waypoint can be a date as well as a zoom.
 - [ ] OPEN (the author): the rest of MSFS's EFB, in our terms: charts (each floor's chart table, the library at the
