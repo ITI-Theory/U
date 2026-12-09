@@ -6,7 +6,7 @@ The USF framework has, in this volume, been presented in its most rigorous form:
 
 The following results are fully established, in the sense of having Lean 4 proofs that type-check under the Lean kernel:
 
-- The `ScaleUniverse` type is well-formed: the 20-scale hierarchy is a consistent dependent type.
+- The `ScaleUniverse` type is well-formed: the {{Val levels}}-level hierarchy is a consistent dependent type.
 - The somatic field equation is well-typed at each scale with the appropriate coupling constants.
 - The consciousness threshold theorem: the dichotomy between spectral-gap-open (experience-supporting) and spectral-gap-closed (non-experience-supporting) is sharp.
 - The propagator reduction to electromagnetic Green's function in the appropriate limit.

@@ -55,9 +55,9 @@ variables:
   fontsize: 11pt
   linestretch: 1.3
 filters:
-  - ../../../lib/format/ttlib.lua
   - ../../../lib/format/usc-tags.lua
   - ../../../lib/format/registry.lua
+  - ../../../lib/format/ttlib.lua
   - ../../../lib/format/unicode-glyphs.lua
   - ../../../lib/format/model.lua
   - ../../../lib/format/fieldreading.lua

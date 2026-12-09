@@ -28,6 +28,9 @@ local function protect(text)
   while true do
     local s, e = text:find("{{%s*Visualize", pos)
     local s2, e2 = text:find("{{%s*Eq%s", pos)
+    if not s2 then s2, e2 = text:find("{{%s*Val%s", pos) end
+    local s3, e3 = text:find("{{%s*Val%s", pos)
+    if s3 and s2 and s3 < s2 then s2, e2 = s3, e3 end
     local format = "visualize"
     if s2 and (not s or s2 < s) then s, e, format = s2, e2, "ttlib" end
     if not s then break end

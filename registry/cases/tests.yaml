@@ -58,7 +58,7 @@ tests:
   - id: p20-one-equation-twenty-scales
     document: P20
     line: 129
-    quote: 'One equation form. Twenty scale levels.'
+    quote: 'One equation form. {{Val levels | form=Word}} scale levels.'
     pairs: [[p20-universal-field, zsf-scale-0], [p20-universal-field, zsf-scale-1], [p20-universal-field, zsf-scale-2], [p20-universal-field, zsf-scale-3], [p20-universal-field, zsf-scale-4], [p20-universal-field, zsf-scale-5], [p20-universal-field, zsf-scale-6], [p20-universal-field, zsf-scale-7], [p20-universal-field, zsf-scale-8], [p20-universal-field, zsf-scale-9], [p20-universal-field, zsf-scale-10], [p20-universal-field, zsf-scale-11], [p20-universal-field, zsf-scale-12], [p20-universal-field, zsf-scale-13], [p20-universal-field, zsf-scale-14], [p20-universal-field, zsf-scale-15-16], [p20-universal-field, zsf-scale-17-18], [p20-universal-field, zsf-scale-19-20]]
   - id: p20-structural-equation-all-levels
     document: P20

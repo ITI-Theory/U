@@ -4,7 +4,7 @@ Complex systems science has a recurring embarrassment. The phenomena it studies 
 
 This book presents a framework that offers a principled answer. The reason the same equations appear at every scale is that there is a single master equation — the Universal Somatic Field equation — that generates those dynamics at every scale as instantiations of the same underlying field theory. Scale-invariance is not an accident of proximity to criticality. It is a mathematical consequence of the compactification geometry of the field theory.
 
-## The 20-Scale Architecture
+## The {{Val levels}}-Level Architecture
 
 The USF framework defines a `ScaleUniverse` type covering 20 discrete scales, from quantum (scale 0) to cosmological (scale 19). At each scale, the somatic field equation takes the same form, with coupling constants that scale according to a specific power law determined by the compactification geometry. The power law is not fitted to data; it is derived from the moduli space of the compactification — the same mathematics that determines the Standard Model coupling constants in string phenomenology.
 
@@ -40,6 +40,6 @@ What emergence *is*, in this picture, is the appearance of new *effective* degre
 
 The papers assembled here develop the USF framework from the complex systems perspective: scale-invariance first (the zoomable somatic field paper), geographic dynamics next (the geographic somatic field paper), swarm coordination (the swarm propagator), and Gestalt field dynamics. The intended reader is comfortable with nonlinear dynamics, statistical mechanics, and network science, and need not have physics or neuroscience background.
 
-Chapter 2 (zoomable somatic field) develops the `ScaleUniverse` type and the 20-scale renormalisation group. Chapter 3 (geographic somatic field) shows the empirical applications in geography, linguistics, and animal behaviour. Chapter 4 (swarm propagator) develops the O(N²) coordination result. Chapter 5 (Gestalt field dynamics) connects to perceptual psychology. The final chapter draws the research agenda: what measurements would test the renormalisation group predictions, and what the USF framework implies for the design of complex adaptive systems.
+Chapter 2 (zoomable somatic field) develops the `ScaleUniverse` type and the renormalisation group over its {{Val steps | form=word}} steps. Chapter 3 (geographic somatic field) shows the empirical applications in geography, linguistics, and animal behaviour. Chapter 4 (swarm propagator) develops the O(N²) coordination result. Chapter 5 (Gestalt field dynamics) connects to perceptual psychology. The final chapter draws the research agenda: what measurements would test the renormalisation group predictions, and what the USF framework implies for the design of complex adaptive systems.
 
 The same equation, every time. The question is: what does it imply at your scale?

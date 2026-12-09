@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Concepts.Modes
+import TTLib.Concepts.Scale
 
 /-!
 # The programme's concepts (TTLib)

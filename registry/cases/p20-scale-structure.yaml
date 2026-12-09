@@ -1,9 +1,9 @@
-# P20, the 20-scale structure over which the same field equation is evaluated.
+# P20, the 21-level structure over which the same field equation is evaluated.
 id: p20-scale-structure
 document: P20
 source: {file: paper/soma/universal-somatic-field/universal-somatic-field.md, commit: 401efc1, sha256: e11b7d4fb63338b33df0591088ad60661685219441391a46a13ea57f3d03a067}
 scale: ""
-name: "USF 20-scale structure"
+name: "USF 21-level structure"
 facts:
   - {s: (obeysMasterEquation ScaleField), line: 207}
   - {s: (wavenumberSetBy ScaleField ScaleDependentK), line: 207}

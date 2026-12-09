@@ -36,7 +36,7 @@ one-sentence answer is:
 > identical to M-theory — and then verified the identification formally.
 > The governing equation turns out to be the same one that describes
 > gravitational wave propagation, synaptic transmission, and earthquake
-> dynamics.  It is one equation, twenty scales.*
+> dynamics.  It is one equation, {{Val levels | form=word}} levels.*
 
 This paper justifies that sentence for an astrophysics audience.  It does
 not assume familiarity with the clinical or psychological papers in the
@@ -198,7 +198,7 @@ scale.  The content of each field equation — the value of $k(\sigma)$,
 the boundary conditions, the symmetry group — is scale-specific.  But the
 structural form, equation (1), is invariant.
 
-The twenty scales span sixty-one orders of magnitude:
+The {{Val levels | form=word}} levels span sixty-one orders of magnitude:
 
 $$10^{-35}\,\text{m (Planck)} \longrightarrow 10^{26}\,\text{m (Hubble)}$$
 
@@ -229,7 +229,7 @@ theorem establishes that the *structural conditions* are satisfiable.
 
 The following claims are verified:
 
-- Scale invariance (field equation inhabited at all 20 scales)
+- Scale invariance (field equation inhabited at all {{Val levels}} levels)
 - Cosmological correspondence ($\sigma = 19$ case)
 - Organism hierarchy ($4 \subset 8 \subset 11$)
 - Consciousness threshold is a sharp dichotomy

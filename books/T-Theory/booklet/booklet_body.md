@@ -150,9 +150,9 @@ the vacuum expectation of the somatic tensor trace.
 $$11D \xrightarrow{\text{project}} 7D \xrightarrow{\text{project}} 4D$$
 A rock is a 4D organism. A jellyfish is a 7D organism. A human is an 11D organism.
 
-# V · The 20-Scale Map
+# V · The {{Val levels}}-Level Map
 
-The same Helmholtz equation governs all 20 scales. Coupling constants $k(\sigma)$
+The same Helmholtz equation governs all {{Val levels}} levels. Coupling constants $k(\sigma)$
 come via the Zoom Operator $\Lambda$ from the $G_2$ moduli geometry (open), not as free
 parameters; gravity's $k$ is the cosmic one ($\sigma \ge 18$), as the waves require.
 

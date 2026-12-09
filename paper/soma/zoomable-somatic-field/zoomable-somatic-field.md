@@ -311,7 +311,7 @@ type constructor:
 
 $$\Lambda : \text{ScaleLevel} \to \text{FieldEquation} \tag{9}$$
 
-{{Visualize | definition | log-scale:cosmic | items="Planck=1e-35, nucleus=1e-15, atom=1e-10, cell=1e-6, brain=1e-1, body=1, city=1e3, planet=1e6, galaxy=1e20, universe=1e26"; unit="m" }} The domain of $\Lambda$: a selection of the 21 scale levels on one powers-of-ten line. To each, the Zoom Operator assigns its own field equation (wavenumber, boundary conditions, substrate); the form of the equation stays the same.
+{{Visualize | definition | log-scale:cosmic | items="Planck=1e-35, nucleus=1e-15, atom=1e-10, cell=1e-6, brain=1e-1, body=1, city=1e3, planet=1e6, galaxy=1e20, universe=1e26"; unit="m" }} The domain of $\Lambda$: a selection of the {{Val levels}} scale levels on one powers-of-ten line. To each, the Zoom Operator assigns its own field equation (wavenumber, boundary conditions, substrate); the form of the equation stays the same.
 
 where $\text{ScaleLevel} = \text{Fin}(21)$ and $\text{FieldEquation}(\sigma)$
 packages the wavenumber $k(\sigma)$, boundary conditions, and substrate type.
@@ -324,9 +324,9 @@ structure FieldEquation (n : ScaleLevel) where
   G : ℝ → ℝ → ℝ
 ```
 
-**Remark on the choice of 21 levels.** The dial is continuous: equation (1)
+**Remark on the choice of {{Val levels}} levels.** The dial is continuous: equation (1)
 holds at every scale, not only at the 21 named positions (levels 0 to 20, 20 steps
-between them). The 21 levels are a pedagogical discretization, not a fundamental quantity. The choice is motivated
+between them). The {{Val levels}} levels are a pedagogical discretization, not a fundamental quantity. The choice is motivated
 by two considerations. First, the observable span from the Planck length
 ($\ell_P \approx 10^{-35}$ m) to the Hubble radius ($c/H_0 \approx 10^{26}$ m)
 is 61 decades; at a resolution of approximately 3 decades per step — the
@@ -373,9 +373,9 @@ a change in one forces a change in the other.](figures/FA_dual_scaling.png){widt
 
 ---
 
-# The Twenty-Scale Catalogue
+# The {{Val levels | form=Title}}-Level Catalogue
 
-This section instantiates equation (1) at each of the twenty-one scale levels (0 to 20).
+This section instantiates equation (1) at each of the {{Val levels | form=word}} scale levels (0 to 20).
 For each level we state: the physical substrate, the Green's function
 interpretation, the mind matrix, and the equation parameters. The pattern
 is invariant: only the labels change.

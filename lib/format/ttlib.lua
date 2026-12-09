@@ -82,6 +82,24 @@ local function render(body)
   return blocks
 end
 
+-- {{Val id | form=word|Word|Title|digits}}: a count from TTLib (TTLib/data/values.json), never typed.
+local values
+local function value(body)
+  if not values then
+    local f = io.open(root .. "/TTLib/data/values.json", "r")
+    if not f then error("ttlib.lua: TTLib/data/values.json is missing; run `make ttlib`") end
+    values = {}
+    for _, v in ipairs(pandoc.json.decode(f:read("a"), false)) do values[v.id] = v end
+    f:close()
+  end
+  local id = body:match("^%s*Val%s+([%w%-%.]+)")
+  local form = body:match("form%s*=%s*(%w+)") or "digits"
+  local v = values[id]
+  if not v then error("ttlib.lua: no value `" .. tostring(id) .. "` in TTLib (TTLib/data/values.json)") end
+  if form == "word" then return v.word elseif form == "Word" then return v.Word elseif form == "Title" then return v.Title end
+  return tostring(math.floor(v.value))
+end
+
 local function macro_of(para)
   if #para.content == 1 and para.content[1].t == "RawInline" and para.content[1].format == "ttlib" then
     return (para.content[1].text:match("^{{(.*)}}$"))
@@ -98,7 +116,9 @@ function Pandoc(doc)
   end }
   return doc:walk { RawInline = function(el)
     if el.format == "ttlib" then
-      local _, _, tex = lookup(el.text:match("^{{(.*)}}$"))
+      local body = el.text:match("^{{(.*)}}$")
+      if body:match("^%s*Val%s") then return pandoc.Str(value(body)) end
+      local _, _, tex = lookup(body)
       return pandoc.Math("InlineMath", tex)
     end
   end }

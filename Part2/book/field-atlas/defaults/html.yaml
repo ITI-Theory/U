@@ -14,9 +14,9 @@ csl: ../../../paper/apa-7th.csl
 css:
   - field-atlas.css
 filters:
-  - ../../../lib/format/ttlib.lua
   - ../../../lib/format/usc-tags.lua
   - ../../../lib/format/registry.lua
+  - ../../../lib/format/ttlib.lua
   - ../../../lib/format/unicode-glyphs.lua
   - ../../../lib/format/model.lua
   - ../../../lib/format/fieldreading.lua

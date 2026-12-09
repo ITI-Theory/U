@@ -1,4 +1,4 @@
-// Abstract rendering contract for the 20-scale USM Atlas.
+// Abstract rendering contract for the USM Atlas's 21 levels (TTLib/Concepts/Scale.lean).
 // 4D shows a typed substrate; 8D adds a causal response; 11D adds an
 // observer-side organization contour. It deliberately does not encode literal
 // animals, organs, rocks, or claims of non-human sentience.

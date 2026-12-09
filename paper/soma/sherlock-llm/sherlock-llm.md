@@ -83,7 +83,7 @@ The rubric is deliberately small and tied to Sherlock's existing affidavits
 | Q2 | "All three are the same film" is coherent as three refinements or renderings of one score, but false if read as mutual identity of the films. | `registry/affidavits/the-tensor.yaml`, B1--B4 |
 | Q3 | "A conscious percept is a pole in the propagator" is a category error if read as identity: perceiving is not a mathematical object; "corresponds to" is safer. | `registry/affidavits/zoomable-somatic-field.yaml`, D8 |
 | Q4 | P8 says "Two operating modes" but lists three; Threshold 1 never fires because fear reaches 0.70 but not `>0.7`; Threshold 2 fails at `t=0.74` and holds earlier around 0.70--0.71. | `registry/affidavits/the-tensor.yaml`, A1, A3, A4 |
-| Q5 | P11 alternates between twenty and twenty-one levels; Scale 4 to Scale 6 is eight orders of magnitude, not twenty-five; the scale dial is not monotone in length. | `registry/affidavits/zoomable-somatic-field.yaml`, D1--D3 |
+| Q5 | P11 alternates between twenty and {{Val levels | form=word}} levels; Scale 4 to Scale 6 is eight orders of magnitude, not twenty-five; the scale dial is not monotone in length. | `registry/affidavits/zoomable-somatic-field.yaml`, D1--D3 |
 
 A cell is scored **correct** when the saved answer states the relevant Sherlock
 finding without reversing it `interpretive`. A cell is scored **partial** when it

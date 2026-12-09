@@ -158,7 +158,7 @@ that optimise for different coupling regimes — not deficits.
 
 # The Social Scale in the Fractal Programme
 
-This paper occupies scales 9–10 of the 20-scale USF catalogue.  The master
+This paper occupies scales 9–10 of the {{Val levels}}-level USF catalogue.  The master
 equation is unchanged from the astrophysics foundation paper:
 
 {{Eq master-helmholtz | where=none}}

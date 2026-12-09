@@ -207,7 +207,7 @@ modules:
   TTLib.P17: [default, mpfc]            # Gestalt, neutral monism: philosophy
   TTLib.P18: [default, tpj]             # the pre-verbal manifold
   TTLib.P19: [default, tpj]             # many agents
-  TTLib.P20: [attention, ips]           # Green's functions on twenty scales
+  TTLib.P20: [attention, ips]           # Green's functions on twenty-one levels
   TTLib.P21: [attention, ips]           # the cosmological constant
   TTLib.P22: [attention, ips]           # dark matter
   TTLib.P23: [default, pcc]             # the phenomena, the culture

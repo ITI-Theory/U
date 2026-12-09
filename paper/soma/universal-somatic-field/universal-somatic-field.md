@@ -65,7 +65,7 @@ The central proposal of this paper is that the SHO of string theory can be
 read as the Green's function of the field substrate. A "string" is modelled
 not as a material loop in this account, but as a relational act: the
 substrate's impulse response. This identification is scale-invariant as a
-model hypothesis across the twenty-one levels of the scale dial (σ = 0 to 20).
+model hypothesis across the {{Val levels | form=word}} levels of the scale dial (σ = 0 to 20).
 
 The second claim is that this scale-invariant Green's function framework
 provides the mathematical language for a theory of embodied consciousness —
@@ -141,7 +141,7 @@ position. The string spectrum is the spectrum of the propagator.
 
 **3. Scale invariance is encoded.** The Green's function equation
 $(\nabla^2 + k^2) G = -\delta$ is represented at every scale (with $k$ varying)
-in the model. One equation form. Twenty-one scale levels.
+in the model. One equation form. {{Val levels | form=Word}} scale levels.
 
 ---
 
@@ -201,9 +201,9 @@ negative well;
 full trajectory trapping and empirical escape rates remain separate proof
 obligations.
 
-## The Scale Dial: Twenty-One Levels
+## The Scale Dial: {{Val levels | form=Title}} Levels
 
-The architecture is explicitly scale-invariant. The hierarchy of twenty-one levels
+The architecture is explicitly scale-invariant. The hierarchy of {{Val levels | form=word}} levels
 (σ = 0 to 20, twenty steps) is type-encoded in `UniversalSomaticField.scaleNames` (`Fin 21`):
 
 | Scale | Level | Substrate | Green's function role |
@@ -538,7 +538,7 @@ comparison with M-theory. *Status: proved in Lean 4 as a type/product
 isomorphism, not as physical compactification.*
 
 **Claim 2 (scale-invariant):** The same Green's function equation is used to model
-field propagation at all twenty-one scale levels. *Status: represented by inhabited
+field propagation at all {{Val levels | form=word}} scale levels. *Status: represented by inhabited
 field-equation structures; the distributional Green's-function identity
 remains open.*
 
@@ -620,7 +620,7 @@ in consciousness studies would benefit greatly from such a list.
 # Conclusion
 
 The Universal Somatic Field is a single structural equation — the Green's
-function — applied consistently across twenty-one scale levels of physical reality. Its
+function — applied consistently across {{Val levels | form=word}} scale levels of physical reality. Its
 central proposal, that the SHO of string theory can be read as the impulse
 response of the field substrate, reframes the ontological puzzle of the
 "vibrating string" as a field-response question.

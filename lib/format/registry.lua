@@ -133,10 +133,14 @@ local function raw_equations(path)
   return out
 end
 
+-- The macros ({{Visualize}}, TTLib's {{Eq}} and {{Val}}) protected as in the documents' own reader, so the
+-- filters after this one (lib/format/ttlib.lua runs after registry.lua in the Atlas builds) resolve them.
+local protect = dofile(pandoc.path.join({pandoc.path.directory(PANDOC_SCRIPT_FILE), "visualize-reader.lua"})).protect
+
 local function read_markdown_doc(path)
   local s = read_file(path)
   if not s then error("missing Markdown file: " .. path) end
-  return pandoc.read(s, "markdown+yaml_metadata_block+tex_math_dollars+citations+smart")
+  return pandoc.read(protect(s), "markdown+yaml_metadata_block+tex_math_dollars+citations+smart")
 end
 
 local function parse_inlines(s)
