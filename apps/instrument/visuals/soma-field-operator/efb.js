@@ -11,6 +11,8 @@
 //                papers and collections about it, with their DOIs); the cockpit's floor while it answers
 //   PILOT BOOK   the flights kept (the cockpit writes each as it is flown: when, its legs, the route it began with), with
 //                the seconds of the knobs' RECORD that fall inside it, where RECORD was on
+//   CHECKLISTS   a tour as a checklist: each step what to look at there, ticked when the cockpit has flown to its level
+//                this flight, or by hand; LOAD AS ROUTE makes the tour the flight plan
 //   MAP          THE ROUTE MAP (the author, 8 Dec: "one screen ... keep it a technical chart"): the vertical profile, the
 //                levels for altitudes; thoughts as airways, each link's stress as line weight; the nav log; PRINT
 //   WORLDS       the five made-up worlds, one the target
@@ -18,7 +20,7 @@
 //   SETTINGS     the cockpit's right gauge; START: THE COCKPIT
 // One page wherever it is: in the cockpit's overlay (?embed=1), popped out to its own window, or as a window in the
 // app; it talks to the cockpit over a BroadcastChannel ('soma-cockpit'), and works on its own when none answers.
-import { levels, models, worlds as allWorlds } from './generated/app-data.js';
+import { levels, models, worlds as allWorlds, tours } from './generated/app-data.js';
 import { MAP } from './pages.js';
 import { START_KEY } from './start.js';
 import { bioLook, setBioLook, onBioLook } from './bio-look.js';
@@ -79,10 +81,10 @@ const decades = (a, b) => {
   return Number.isFinite(d) ? `${d > 0 ? '▲' : d < 0 ? '▼' : '='}${Math.abs(d)}` : '';
 };
 
-const APPS = [['plan', '✈', 'FLIGHT PLAN'], ['charts', '▦', 'CHARTS'], ['book', '▤', 'PILOT BOOK'], ['map', '⇕', 'MAP'], ['ship', '⛭', 'SHIP'], ['worlds', '◎', 'WORLDS'], ['log', '≡', 'NAV LOG'], ['settings', '⚙', 'SETTINGS']];
+const APPS = [['plan', '✈', 'FLIGHT PLAN'], ['charts', '▦', 'CHARTS'], ['book', '▤', 'PILOT BOOK'], ['checks', '☑', 'CHECKLISTS'], ['map', '⇕', 'MAP'], ['ship', '⛭', 'SHIP'], ['worlds', '◎', 'WORLDS'], ['log', '≡', 'NAV LOG'], ['settings', '⚙', 'SETTINGS']];
 function render() {
   const appsHtml = APPS.map(([id, icon, name]) => `<button type="button" data-app="${id}" class="${app === id ? 'is-on' : ''}"><b>${icon}</b>${name}</button>`).join('');
-  root.innerHTML = `<nav class="efb__side">${appsHtml}</nav><main class="efb__main">${({ plan, charts, book, map, ship, worlds: worldsApp, log, settings })[app]()}</main>
+  root.innerHTML = `<nav class="efb__side">${appsHtml}</nav><main class="efb__main">${({ plan, charts, book, checks, map, ship, worlds: worldsApp, log, settings })[app]()}</main>
     <nav class="efb__dock">${APPS.slice(0, 5).map(([id, icon, name]) => `<button type="button" data-app="${id}" class="${app === id ? 'is-on' : ''}"><b>${icon}</b>${name}</button>`).join('')}
     <span class="efb__status"></span></nav>`;
   for (const b of root.querySelectorAll('button')) b.classList.add('ui-own');   // the EFB's own look, not the app's buttons
@@ -218,6 +220,32 @@ function log() {
       || `<tr><td colspan="5">${live() ? 'No legs yet.' : 'Not connected: the log is the cockpit\'s.'}</td></tr>`}</tbody></table>`;
 }
 
+// CHECKLISTS: a tour, step by step; ticked as flown (the cockpit's legs this flight) or by hand (kept per tour)
+let checkTour = params.get('tour') || 'grand-tour';
+const readTicks = () => { try { return JSON.parse(localStorage.getItem('soma-checklist') || '{}'); } catch { return {}; } };
+const stepLevel = s => new URLSearchParams(s.view ?? '').get('level');
+function checks() {
+  const tour = tours.find(x => x.id === checkTour) ?? tours[0];
+  if (!tour) return '<h1>CHECKLISTS</h1><p class="efb__sub">No tours in the model.</p>';
+  const hand = new Set(readTicks()[tour.id] ?? []);
+  const reached = new Set(live() ? [st.floor, ...(st.flown ?? []).map(l => l.to)] : []);
+  const name = id => floors().find(f => f.id === id)?.label.toUpperCase() ?? byId.get(id)?.label.toUpperCase() ?? '';
+  let done = 0;
+  const rows = tour.steps.map((s, k) => {
+    const lv = stepLevel(s), flownTo = lv && reached.has(lv), on = flownTo || hand.has(k);
+    if (on) done++;
+    return `<tr class="${on ? 'is-done' : ''}"><td>${String(k + 1).padStart(2, '0')}</td>
+      <td><label title="${flownTo ? 'Flown: the cockpit reached this level this flight' : 'Tick by hand'}"><input type="checkbox" data-tick="${k}" ${on ? 'checked' : ''} ${flownTo ? 'disabled' : ''} /></label></td>
+      <td>${esc(lv ? name(lv) : (s.view ?? ''))}</td><td>${esc(s.say ?? '')}</td><td>${s.label ? `<span class="tag">${esc(s.label)}</span>` : ''}</td></tr>`;
+  }).join('');
+  const opts = tours.map(x => `<option value="${x.id}" ${x.id === tour.id ? 'selected' : ''}>${esc(x.title)} · ${x.steps.length}</option>`).join('');
+  return `<h1>CHECKLISTS <small>${esc(tour.title.toUpperCase())} · ${done} OF ${tour.steps.length}</small></h1>
+    <p class="efb__sub">${esc(tour.summary ?? '')} Each step says what to look at there; it is ticked when the cockpit has flown to its level this flight, or by hand.</p>
+    <p><select data-pick="ct" title="The tour">${opts}</select> <button class="btn" data-do="tourroute" title="Make this tour the flight plan">LOAD AS ROUTE</button>
+      <button class="btn" data-do="untick" title="Clear the ticks made by hand">CLEAR TICKS</button></p>
+    <table class="checklist"><thead><tr><th>#</th><th>✓</th><th>WHERE</th><th>WHAT TO LOOK AT</th><th>LABEL</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
 // THE PILOT BOOK: the flights the cockpit kept, newest first
 const readBook = () => { try { return JSON.parse(localStorage.getItem('soma-pilot-book') || '[]'); } catch { return []; } };
 function recordSeconds(from, to) {
@@ -306,6 +334,8 @@ root.addEventListener('click', e => {
     if (chain && chain.length > 1) writeRoute([...readRoute(), thoughtStep(chain, pick('tw'), Number(pick('tx')))]);
   }
   else if (b.dataset.do === 'print') print();
+  else if (b.dataset.do === 'tourroute') { const tour = tours.find(x => x.id === checkTour) ?? tours[0]; unfolded.clear(); writeRoute(tour.steps.map(s => ({ view: s.view, label: stepLevel(s) ? undefined : s.say?.slice(0, 40), from: tour.id }))); }
+  else if (b.dataset.do === 'untick') { const all = readTicks(); delete all[checkTour]; try { localStorage.setItem('soma-checklist', JSON.stringify(all)); } catch { /* private mode */ } render(); }
   else if (b.dataset.do === 'clearbook') { try { localStorage.removeItem('soma-pilot-book'); } catch { /* private mode */ } render(); }
   else if (b.dataset.do === 'clear') { unfolded.clear(); writeRoute([]); }
   else if (b.dataset.do === 'default' || b.dataset.do === 'magic') { const R = b.dataset.do === 'magic' ? MAGIC_ROUTE : DEFAULT_ROUTE; if (live()) tell({ type: 'default', key: R.key }); else writeRoute(R.waypoints.map(w => ({ ...w, from: R.id }))); }
@@ -313,10 +343,16 @@ root.addEventListener('click', e => {
 root.addEventListener('change', e => {
   if (e.target.name === 'gauge') tell({ type: 'gauge', gauge: e.target.value });
   if (e.target.matches('[data-pick="cf"]')) { chartFloor = e.target.value; render(); }
+  if (e.target.matches('[data-pick="ct"]')) { checkTour = e.target.value; render(); }
+  if (e.target.matches('[data-tick]')) {
+    const all = readTicks(), k = Number(e.target.dataset.tick), s = new Set(all[checkTour] ?? []);
+    if (e.target.checked) s.add(k); else s.delete(k);
+    all[checkTour] = [...s]; try { localStorage.setItem('soma-checklist', JSON.stringify(all)); } catch { /* private mode */ } render();
+  }
   if (e.target.name === 'look') setBioLook(e.target.value);
   if (e.target.matches('[data-start]')) { try { localStorage.setItem(START_KEY, e.target.checked ? 'cockpit' : 'worlds'); } catch { /* private mode */ } }
 });
 addEventListener('storage', e => { if (e.key === ROUTE || (e.key === 'soma-pilot-book' && app === 'book')) render(); });
 onBioLook(() => { if (app === 'settings') render(); });
 render();
-window.efb = { get app() { return app; }, set app(a) { app = a; render(); }, get live() { return Boolean(live()); }, get route() { return readRoute(); }, get concepts() { return concepts?.concepts.length ?? 0; }, get unfolded() { return [...unfolded]; }, get chartFloor() { return chartFloor; } };
+window.efb = { get app() { return app; }, set app(a) { app = a; render(); }, get live() { return Boolean(live()); }, get route() { return readRoute(); }, get concepts() { return concepts?.concepts.length ?? 0; }, get unfolded() { return [...unfolded]; }, get chartFloor() { return chartFloor; }, get checkTour() { return checkTour; } };

@@ -12003,7 +12003,11 @@ The author's UAT of the cockpit as the first screen: UAT now a step in uat/check
       whether the EFB is open or not; the EFB's PILOT BOOK lists them (date, legs, from and to, the span in decades, the
       route, and RECORD: the seconds of the knobs' record inside the flight, where RECORD was on); CLEAR THE BOOK.
       check:ship (the flight kept) and check:thought (the book and its RECORD seconds) pass.
-- [ ] EFB CHECKLISTS: a tour as a checklist (each waypoint ticked as flown, what to look at there).
+- [x] EFB CHECKLISTS: a tour as a checklist (each waypoint ticked as flown, what to look at there).
+      (9 Dec 04:2x, Copilot) DONE: the EFB's CHECKLISTS: any of the model's 29 tours, each step what to look at there
+      (its words) with its evidence label; ticked when the cockpit has flown to its level this flight (its legs and
+      its floor), or by hand (kept per tour, CLEAR TICKS); LOAD AS ROUTE makes the tour the flight plan.
+      check:thought's case (a cockpit's state on the channel: 2 ticked as flown, 1 by hand, 3 of 5; the route 5).
 - [ ] EFB AIRCRAFT: the vessel's form and skin (HANGAR's, in the EFB).
 - [x] (4 Dec, Copilot) THE THIRD PASS (the author, 3 Dec 23:20 to 4 Dec 00:30), cockpit3d.js, the taskbar:
       VIEW: COCKPIT, FOLLOW (outside, behind the vessel: ship.js's own, cloned, its canopy round the seat; the look goes

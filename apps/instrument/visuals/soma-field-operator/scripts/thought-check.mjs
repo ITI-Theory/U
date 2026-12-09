@@ -82,6 +82,21 @@ try {
   ok(bk[2] === '2' && bk[3].includes('→') && bk[5] === '2' && bk[6] === '30 s', `PILOT BOOK: the flight, its ${bk[2]} legs (${bk[3]}), its route, RECORD ${bk[6]}`);
   await page.screenshot({ path: path.join(out, 'pilot-book.png') });
   await page.evaluate(() => { localStorage.removeItem('soma-pilot-book'); localStorage.removeItem('soma-knobs-record'); });
+  // CHECKLISTS: a tour, ticked as flown (a cockpit's state on the channel) and by hand; LOAD AS ROUTE
+  await page.evaluate(() => { window.efb.app = 'checks'; });
+  await page.selectOption('[data-pick="ct"]', 'blue-rubber-ball');
+  await page.evaluate(() => new BroadcastChannel('soma-cockpit').postMessage({ type: 'state', floor: 'quantum-foam', world: null,
+    flown: [{ from: 'quantum-foam', to: 'atomic', at: Date.now() }] }));
+  await page.waitForTimeout(300);
+  await page.check('[data-tick="4"]');
+  const cl = await page.evaluate(() => ({ head: document.querySelector('.efb__main h1 small')?.textContent,
+    flown: document.querySelectorAll('table.checklist input:disabled:checked').length, done: document.querySelectorAll('table.checklist tr.is-done').length }));
+  await page.click('[data-do="tourroute"]');
+  const rt = await page.evaluate(() => window.efb.route);
+  ok(cl.flown === 2 && cl.done === 3 && cl.head?.includes('3 OF 5') && rt.length === 5 && rt.every(s => s.from === 'blue-rubber-ball'),
+    `CHECKLISTS: ${cl.head}: ${cl.flown} ticked as flown, one by hand; LOAD AS ROUTE, ${rt.length} waypoints`);
+  await page.screenshot({ path: path.join(out, 'checklists.png') });
+  await page.evaluate(() => localStorage.removeItem('soma-checklist'));
   // THE LEG's audio (ISS-164): REDUNDANT and hidden (9 Dec, the author: the wrong structure); the case kept off
   if (false) {
   await page.evaluate(() => { window.efb.app = 'plan'; });
