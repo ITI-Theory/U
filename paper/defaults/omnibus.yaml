@@ -15,6 +15,7 @@ syntax-highlighting: tango
 include-in-header:
   - omnibus.tex
 filters:
+  - ../lib/format/ttlib.lua
   - ../lib/format/usc-tags.lua
   - filters/omnibus.lua
   - ../lib/format/visualize.lua

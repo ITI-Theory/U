@@ -8,7 +8,7 @@ response_time_basis: interpersonal coupling over a conversation
 substrate: two coupled organisms
 medium: surface  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: interpersonal propagator and entrainment
-equation: \lvert\omega_A-\omega_B\rvert<\Delta\omega_{\mathrm{lock}}(\kappa)
+equation: '{{Eq level-dyad}}'
 explain:
   cookie:
     text: A dyad means two living bodies responding to each other. The model keeps them as two separate people while looking
@@ -24,7 +24,7 @@ atlas_rows:
   physical: Two distinct organisms in shared space, with separate bodies and histories.
   field: Interpersonal coupling, entrainment, delay, and phase-lock response between two systems.
   mind: Joint contours are explanatory overlays only; the model does not merge two persons into one subject.
-  equation_setting: \lvert\omega_A-\omega_B\rvert<\Delta\omega_{\mathrm{lock}}(\kappa)
+  equation_setting: '{{Eq level-dyad}}'
 claims:
   physical: FORMAL
   field: SOURCED
@@ -40,7 +40,7 @@ former_labels:
   field_atlas: route-only
   operator_contract: organism-couple-dyad
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [em]
   signs: "language and gesture between two"
   self_talk: partial

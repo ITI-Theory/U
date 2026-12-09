@@ -357,9 +357,9 @@ field is never still. This is not pathology; it is physics.
 
 ## The Hopfield Energy Function
 
-$$H(\mathbf{e}) = -\frac{1}{2}\,\mathbf{e}^\top W\,\mathbf{e} - \boldsymbol{\theta} \cdot \mathbf{e}$$
+{{Eq hopfield-energy}}
 
-{{Visualize | the-hopfield-energy-function | energy-landscape:soma | U="x^4/4 - x^2/2 - theta*x"; vary=theta:-0.3,0,0.3; x=[-2,2]; xlabel="state $e$"; ylabel="$H$"; label=fig:pov-hopfield-energy }} The patient-facing Hopfield energy in one coordinate: the threshold term tilts the attractor landscape without changing the two-basin form.
+{{Visualize | the-hopfield-energy-function | energy-landscape:soma | U="x^4/4 - x^2/2 - b*x"; vary=b:-0.3,0,0.3; x=[-2,2]; xlabel="state $e$"; ylabel="$H$"; label=fig:pov-hopfield-energy }} The patient-facing Hopfield energy in one coordinate: the threshold term tilts the attractor landscape without changing the two-basin form.
 
 
 The field always moves toward lower $H$. The stable states of the system are the

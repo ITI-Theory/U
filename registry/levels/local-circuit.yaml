@@ -8,7 +8,7 @@ response_time_basis: gamma to beta oscillation period
 substrate: axon, local circuit, and cortical column
 medium: liquid  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: propagating neural current
-equation: (v_s^{-2}\partial_t^2-\nabla^2+k^2)\Phi=-J
+equation: '{{Eq level-local-circuit}}'
 explain:
   cookie:
     text: A local brain circuit is a small neighbourhood of connected nerve cells. A signal can travel through it like a ripple
@@ -24,7 +24,7 @@ atlas_rows:
   physical: Axons, cortical columns, and local neural circuits at millimetre-to-centimetre scale.
   field: Anisotropic neural-current and phase-propagation field through a local circuit.
   mind: Local integration and thresholded pattern routing are treated as circuit information processing, not reportable awareness.
-  equation_setting: (v_s^{-2}\partial_t^2-\nabla^2+k^2)\Phi=-J
+  equation_setting: '{{Eq level-local-circuit}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -40,7 +40,7 @@ former_labels:
   field_atlas: app-only refinement
   operator_contract: zoom 6 Local circuit
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [em]
   signs: "neural (spikes and their timing)"
   self_talk: no

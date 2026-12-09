@@ -1,0 +1,28 @@
+/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
+import TTLib.Equations.Master
+import TTLib.Equations.Hopfield
+import TTLib.Equations.Registry
+import TTLib.Equations.Penrose
+
+/-!
+# The programme's equations, all of them (TTLib)
+
+One list of every `Equation`, family by family. Each id is unique; the export
+(`TTLib/EquationsExport.lean`) writes this list for the papers, the books, the registry and the app.
+-/
+
+namespace TTLib
+
+def catalogue : List Equation := Master.all ++ Hopfield.all ++ Registry.all ++ Penrose.all
+
+-- Every id once.
+#guard (catalogue.map (·.id)).eraseDups.length == catalogue.length
+
+-- A symbol's meaning has no comma: the default "where ..." text joins the meanings with commas.
+#guard catalogue.all fun e => e.symbols.all fun s => (s.meaning.splitOn ", ").length == 1
+
+end TTLib

@@ -8,7 +8,7 @@ response_time_basis: cluster crossing time (around a million years)
 substrate: stars, stellar neighborhood, and cluster
 medium: vacuum  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: helioseismic and gravitational response
-equation: \Box h_{\mu\nu}=-16\pi G\,T_{\mu\nu}
+equation: '{{Eq level-observable-universe}}'
 explain:
   cookie:
     text: Stars and clusters pull on each other through gravity. Their patterns change slowly compared with everyday life.
@@ -24,7 +24,7 @@ atlas_rows:
   physical: Stars, stellar neighbourhoods, clusters, and gravitationally related stellar populations.
   field: Helioseismic, stellar-radiation, and gravitational response across clustered stellar systems.
   mind: Cluster memory is orbital distribution, stellar history, and mode persistence; no stellar-cluster subject is implied.
-  equation_setting: \Box h_{\mu\nu}=-16\pi G\,T_{\mu\nu}
+  equation_setting: '{{Eq level-observable-universe}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -39,7 +39,7 @@ former_labels:
   field_atlas: Wave Scale 13-15 range
   operator_contract: app sigma 17
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [gravity]
   signs: "none"
   self_talk: no

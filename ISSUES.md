@@ -9605,8 +9605,8 @@ Decided:
   (each with its meaning and concept), the default prose, its source (a P-paper, or Penrose's chapter for a
   baseline) and its special cases. `{{Eq id}}` prints the equation and the default "where ..." text; a paper may
   override the text locally, and Sherlock checks the override against the default.
-- **Hopfield's bias is b** (not θ; θ stays for thresholds). Its five documents (P15, P3, P20, P7, the booklet)
-  write three forms with five different "where" texts; P15 calls the eight modes "BRECVEMA".
+- **Hopfield's bias is b** (not θ; θ stays for thresholds). Its five documents (P2, P3, P7, P9, the booklet)
+  write three forms with five different "where" texts; P2 calls the eight modes "BRECVEMA".
 - **Penrose's The Road to Reality** (registry/catalogues/penrose-road-to-reality.yaml, 62 equations) is TTLib's
   baseline layer: the standard equations in our own words, linked to the [T] forms by the difference class (A-E);
   where Physlib has an equation, TTLib points to it.
@@ -9621,13 +9621,70 @@ map) build on TTLib's concepts; ISS-160 (the app as an interpreter) and ISS-139 
 
 - [ ] TTLib 0. The rename: TTheory to TTLib (folder, namespace, lakefile, imports, census, generate.py, Makefiles, the
       book build, the affidavits' lean names, the docs), one module at a time.
-- [ ] TTLib 1. The equation entry (`TTLib/Equation.lean`) and a family per file (`TTLib/Equations/`); the export
+      (9 Dec 20:50, Copilot) Renamed: `git mv`, 4,041 references in 213 files (quantity names such as
+      `TTheory-VolI-Pages` and `TTheoryVocabularyMt` kept; the affidavits' frozen fields hold none); in Me only the
+      chat affidavits' `ref:` witnesses. ISSUES.md keeps the old name in its history. Left: the full build
+      (`make lean-seq`), then the model's export (the Atlas's ledgers read `TTLib.*`).
+- [x] TTLib 1. The equation entry (`TTLib/Equation.lean`) and a family per file (`TTLib/Equations/`); the export
       (`bld/ttlib/equations.json`); the generic macro (`lib/format/ttlib.lua`, `{{Eq id}}`, a local `where=`).
+      (9 Dec 21:3x, Copilot) Done: `Equation` (LaTeX, symbols, default prose, sources, cases, the Lean that holds
+      it, levels, baseline and difference); the "where ..." text generated from the symbols (a `#guard`: no
+      meaning has a comma); `make ttlib` builds and exports. `{{Eq id | case=c; where="..."|none; tag=n;
+      punct=","}}`, a display alone in its paragraph, inline in a sentence or a table cell; protected by
+      visualize-reader.lua, wired first in all 27 defaults files. The registry cites the same way
+      (`equation: '{{Eq id}}'`), resolved by generate.py (the app's data came out identical) and registry.lua.
 - [ ] TTLib 2. Sherlock: an inline equation already in TTLib flagged; an override against its default; the census of
       the families in two or more documents (the author's list, a family at a time).
-- [ ] TTLib 3. The pilots: the master equation (Helmholtz, screened, Klein-Gordon) and Hopfield (b; five documents).
-- [ ] TTLib 4. The Penrose baseline: the catalogue's equations as entries; the levels' `equation` and the app's
+      (9 Dec 21:3x, Copilot) Built: `python sherlock/equations.py ttlib` (copies written out, own texts against the
+      symbols, bld/sherlock/equations-census.md); the levels' pages are among its sources. Left: the census, a
+      family at a time with the author (30 shared equations, among them the trauma kernel written two ways,
+      e^{-|τ|/τ_k} and e^{-τ/τ_k}, in soma-field-paper itself); the levels' pages cite once registry.lua resolves
+      them (it reads them after ttlib.lua has run).
+- [x] TTLib 3. The pilots: the master equation (Helmholtz, screened, Klein-Gordon) and Hopfield (b; five documents).
+      (9 Dec 21:3x, Copilot) Done. The master equation: three forms, k a wavenumber and m a mass (the ISS-126
+      letter), with their cases (3D, Yukawa, Coulomb, one frequency, static) and their Lean (greens_fn_is_SHO,
+      wave_solves, yukawa_solves, dispersion, kk_reduction, two_signs); cited by P11 (its equation (1) and its
+      abstract), P16, the philosophy, astrophysics, social-intelligence, complex-systems and neuroscience books.
+      Hopfield: one form with b, and `HopfieldDemo.energy` proved its case b = 0; cited by P2, P3, P4, P7, P9,
+      P17, five books and the booklet (13 places). P2's own text kept, without "BRECVEMA" (Juslin's eight
+      mechanisms; the eight listed are the River Film's modes and Shame). DECIDED (9 Dec 21:1x, the author:
+      "take the risk ... q is what is correct"): vectors bold (e, b, x), matrices and scalars plain, upright bold
+      as the papers write it; the books' plain e and b changed with the equations' own sentences.
+- [x] TTLib 4. The Penrose baseline: the catalogue's equations as entries; the levels' `equation` and the app's
       compare view read the export.
+      (9 Dec 21:3x, Copilot) Done, with all the registry's equations: the author, 21:0x, "worth checking ... if more
+      could easily be moved into the lean model?". `TTLib/Equations/Registry.lean` (72: the levels, the worked
+      examples, the eras; shared ones once) and `TTLib/Equations/Penrose.lean` (61, the catalogue's own words); 137
+      equations in all. Symbols and default texts for these, family by family.
+- [ ] TTLib 6. Beyond equations (the author, 21:2x: "not just equations, other hidden stuff, too"; "AI -> Python
+      (I/O), Me -> Lean (knows and decides)"): the theory's facts in the registry (the levels, concepts and
+      vocabulary, level-types, microtheories, axiom-types, model.yaml, the eras, examples, cases, analogies,
+      regions, strata, currents) into TTLib; the app's content (usm.yaml, paths, tours, scenes ...) stays with
+      ISS-160 and reads TTLib; Sherlock's records stay. Then the facts in code: Sherlock's census of theory facts
+      and verdicts in Python and JS (28 tables found on 9 Dec: the seven modes in six Python files, `impact.py`'s
+      PREDICTIONS with their data, `equations.py`'s FAMILIES, generate.py's ERA_BANDS, theory-atlas.js ...), each
+      moved to TTLib or kept as I/O; the registry's 561 template checks as Lean. The modes first; then the
+      predictions as the third-party data tests (the box below).
+- [ ] TTLib 8. CLOSED, AS A LIBRARY IS (the author, 21:3x: "for a lib ... thats static ... imagine ttlib has its own
+      repo, how does it access U/bld? ... do you see?"; 21:41: "all the cyc stuff should be under ttlib, so ...
+      sherlock just uses ttlib"). What TTLib needs and gives out is in its own tree, so the papers, Sherlock and
+      the USM require it as they require Mathlib. The chain: Mathlib, Physlib -> TTLib (with `TTLib.Cyc`, OpenCyc
+      from NextKB, inside: its 2.5 GB of .olean a release artefact as Mathlib's cache, never git; NextKB's CC BY
+      4.0 credit in TTLib's NOTICE; Cyc's words only in `TTLib.Cyc`, reached through the bridge) -> Sherlock (the
+      tool) -> the papers, books, USM; the private layer (chats, issues, the desk) generated in bld/, never in a
+      package. This replaces ISS-140's separate OpenCyc package.
+      (9 Dec 21:5x, Copilot) Step 1 done: the export is the library's published data, `TTLib/data/equations.json`,
+      committed; `make ttlib-check` fails when it is stale; ttlib.lua, registry.lua, generate.py and equations.py
+      read it. Step 2: `lake env lean TTLib/Closure.lean` lists TTLib's imports from outside (9 Dec: about 30 of
+      the papers' proof libraries, Sherlock's Fishing and Einstein1905, three generated in bld/, OpenCyc); the
+      to-do list. Left: the moves, a library at a time (the papers' proofs into TTLib, the fishing's maths into
+      TTLib with Fishing importing it, the generated data into the library, CycTypes as the bridge, OpenCyc as
+      `TTLib.Cyc`), then the check switched to a failure.
+- [ ] TTLib 7. Links (the author, 21:4x, thoughts): each baseline entry to its OpenStax section (the science books CC
+      BY 4.0; Calculus and University Physics CC BY-NC-SA, link only: docs/agent/OPENSTAX-SURVEY.md), with their
+      worked exercises; each entry to its references and to the documents that cite it (Sherlock finds them),
+      both ways in the HTML; an entry's plot form, so `{{Visualize ... eq=id}}` draws from it; NotebookLM's
+      diagrams linked with H-AL's provenance, never in the library.
 - [ ] TTLib 5. The public library at the release (moved from ISS-140): a Lake package, doc-gen4's pages, diagrams.
 
 **The spec** (pointed to, not copied): Me/chats 20261118_215825 (Sherlock as a Lean DSL, `Sherlock/DSL.lean` and

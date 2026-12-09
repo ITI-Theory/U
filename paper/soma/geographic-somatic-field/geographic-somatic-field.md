@@ -41,7 +41,7 @@ ai-use-status: draft   # ISS-137: Copilot's draft from Sherlock's evidence (make
 The Universal Somatic Field [@johnsonzsf2026] formalises a scale-indexed Helmholtz
 Green's function equation:
 
-$$(\nabla^2 + k^2)\, G(x, x') = -\delta(x - x') \tag{1}$$
+{{Eq master-helmholtz | where=none; tag=1}}
 
 {{Visualize | introduction | function-plot:wave | f="cos(k*x)/(4*pi*x)"; vary=k:1,2,4; x=[0.2,10]; xlabel="separation $|x-x'|$"; ylabel="$\mathrm{Re}\,G$" }} The real part of the free-space Green's function, equation (1), at three illustrative wavenumbers $k$: an oscillation whose envelope decays as $1/|x-x'|$ — the same propagator form this paper evaluates at Scales 7-10 with geography-specific boundary conditions.
 

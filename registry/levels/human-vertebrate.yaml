@@ -8,7 +8,7 @@ response_time_basis: bodily affective response (seconds to minutes)
 substrate: biotensegrity body, nervous system, and cortex
 medium: surface  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: somatic CEMI and limbic response
-equation: \gamma\dot{e}=-\nabla H(e)+\sqrt{2D}\,\xi(t)+J(t)
+equation: '{{Eq level-human-vertebrate}}'
 explain:
   cookie:
     text: A body, brain, and senses work together when something happens. This view follows how a safe poke, sound, or feeling
@@ -26,7 +26,7 @@ atlas_rows:
   field: Full somatic CEMI/limbic response field with sensory, musical, touch, voice, and interoceptive forcing terms.
   mind: The organism-level mind matrix is the bounded model for reported self, memory, emotion, and regulation; clinical implications
     require validation.
-  equation_setting: \gamma\dot{e}=-\nabla H(e)+\sqrt{2D}\,\xi(t)+J(t)
+  equation_setting: '{{Eq level-human-vertebrate}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -46,7 +46,7 @@ former_labels:
   field_atlas: Scale 8 Human Organism
   operator_contract: 07 / ORGANISM
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [em, gravity]
   signs: "language, gesture, and the other four modes of inner experience"
   self_talk: yes

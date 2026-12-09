@@ -16,7 +16,7 @@ abstract: |
 
 **G-ID:** *Scale-Invariant Propagator — $G$ invariant under renormalisation-group flow, where invariance means preservation of a declared response form under specified coarse-graining, not an established physical identity across all substrates* `open-hypothesis`.
 
-For complex-systems science, a propagator is a disciplined way to ask what a disturbance does after it enters a medium. In the simplest field-theoretic notation, a source $J$ produces a response $\phi$ through a kernel $G$: $\phi = G * J$, or, in a common spatial idealisation, $(\nabla^2+k^2)G(x,x')=-\delta(x-x')$. The same grammar appears in diffusion, wave propagation, linear response, network Green functions, seismic inversions, and susceptibility near critical points. The attraction of the Universal Somatic Field (USF) framework is that it treats this response grammar as the organising object of the programme `interpretive`.
+For complex-systems science, a propagator is a disciplined way to ask what a disturbance does after it enters a medium. In the simplest field-theoretic notation, a source $J$ produces a response $\phi$ through a kernel $G$: $\phi = G * J$, or, in a common spatial idealisation, {{Eq master-helmholtz}}. The same grammar appears in diffusion, wave propagation, linear response, network Green functions, seismic inversions, and susceptibility near critical points. The attraction of the Universal Somatic Field (USF) framework is that it treats this response grammar as the organising object of the programme `interpretive`.
 
 The book works mainly across mesoscopic and collective scales: organism, dyad, swarm, city, institution, and culture. In the programme's notation this is roughly the band from animal and interpersonal dynamics through geographic and social organisation, while remembering that the exact twenty-scale discretisation is pedagogical rather than a measured taxonomy `derived-under-assumptions`. The zoom note is therefore: this is the complex-systems volume for scales where local interaction, coarse-graining, feedback, topology, and long-range correlation matter more than microscopic substrate detail.
 
@@ -401,9 +401,9 @@ That sequence is the scientific meaning of scale discipline in this volume, and 
 
 ## The ledger against the model {.unnumbered}
 
-Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.ComplexSystems`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTLib.Books.ComplexSystems`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
 
-::: {.model-ledger ledger="TTheory.Books.ComplexSystems.ledger"}
+::: {.model-ledger ledger="TTLib.Books.ComplexSystems.ledger"}
 :::
 
 # [T]-Theory Cheatsheet

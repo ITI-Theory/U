@@ -13,6 +13,7 @@ syntax-highlighting: tango
 include-in-header:
   - journal.tex
 filters:
+  - ../lib/format/ttlib.lua
   - ../lib/format/usc-tags.lua
   - ../lib/format/visualize.lua
   - filters/strip-keywords.lua

@@ -8,7 +8,7 @@ response_time_basis: halo dynamical time (billions of years)
 substrate: galactic halo mass distribution
 medium: vacuum  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: Poisson-Vlasov density wave
-equation: \nabla^2\Phi_{16}=4\pi G\rho_{\mathrm{halo}}
+equation: '{{Eq level-galactic-halo}}'
 explain:
   cookie:
     text: A galaxy halo is the wider gravitational region around a galaxy. We infer it from motion and lensing rather than
@@ -24,7 +24,7 @@ atlas_rows:
   physical: Extended dark-matter and gas halo around a galaxy, inferred from rotation and lensing.
   field: Halo gravitational potential sourced by extended mass density.
   mind: Halo memory is inferred mass-distribution structure; it is not a hidden subject.
-  equation_setting: \nabla^2\Phi_{16}=4\pi G\rho_{\mathrm{halo}}
+  equation_setting: '{{Eq level-galactic-halo}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -40,7 +40,7 @@ former_labels:
   field_atlas: not separately plated
   operator_contract: 16 / GALACTIC HALO
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [gravity]
   signs: "none"
   self_talk: no

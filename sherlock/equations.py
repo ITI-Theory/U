@@ -2,6 +2,8 @@
 
   python sherlock/equations.py lean     bld/sherlock/lean/EquationsData.lean (and a census on stdout)
   python sherlock/equations.py check    the normal form's own check (cases, and the match's verdicts)
+  python sherlock/equations.py ttlib    TTLib against the documents: its equations written out (cite them), the own texts
+                                        against the symbols, and the census of shared equations not yet in TTLib
   python sherlock/equations.py match    each form of the master equation in a normal form, against the model's own
                                         (bld/sherlock/equations-match.txt, compiler style; exit 1 on an error)
 
@@ -29,7 +31,8 @@ LANG = re.compile(r"\.(de|fr|it|es)\.md$")
 
 def sources() -> list[Path]:
     fs = sorted((U / "paper" / "soma").glob("*/*.md")) + sorted((U / "books" / "T-Theory").glob("**/*.md")) \
-        + sorted((U / "Part2" / "book").glob("**/*.md"))  # the course and the Field Atlas too (ISS-128)
+        + sorted((U / "Part2" / "book").glob("**/*.md")) \
+        + sorted((U / "registry" / "levels").glob("*.md"))  # the course, the Field Atlas (ISS-128), the levels' pages
     return [f for f in fs if not LANG.search(f.name) and "OBSOLETE" not in str(f) and f.name.upper() == f.name.upper()
             and not any(part.startswith(".") for part in f.relative_to(U).parts)  # scratch folders (.rewrite-scratch)
             and not f.name.startswith(("README", "PAPER2_", "CHANGELOG"))]
@@ -257,6 +260,20 @@ def check() -> int:
     return 1 if failed else 0
 
 
+CITED: set[str] = set()  # registry places that cite TTLib ('{{Eq id}}'), resolved for the census, not copies
+
+
+def resolve(tex: str, where: str) -> str:
+    m = re.match(r"^\{\{\s*Eq\s+([\w.-]+)(?:\s*\|?\s*case\s*=\s*([\w-]+))?\s*\}\}$", str(tex).strip())
+    if not m or not TTLIB.exists():
+        return tex
+    CITED.add(where)
+    e = {x["id"]: x for x in json.loads(TTLIB.read_text(encoding="utf-8"))}.get(m.group(1))
+    if not e:
+        return tex
+    return next((c["tex"] for c in e["cases"] if c["id"] == m.group(2)), e["tex"]) if m.group(2) else e["tex"]
+
+
 def gather() -> list[tuple]:
     rows = []
     for f in sources():
@@ -267,8 +284,74 @@ def gather() -> list[tuple]:
         y = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
         for key, tex in (("equation", y.get("equation")), ("equation_setting", (y.get("atlas_rows") or {}).get("equation_setting"))):
             if tex:
-                rows.append((p.relative_to(U).as_posix() + "#" + key, 0, True, tex, classify(tex)))
+                where = p.relative_to(U).as_posix() + "#" + key
+                tex = resolve(tex, where)
+                rows.append((where, 0, True, tex, classify(tex)))
     return rows
+
+
+TTLIB = U / "TTLib" / "data" / "equations.json"
+EQ_MACRO = re.compile(r"\{\{\s*Eq\s+([\w.-]+)(.*?)\}\}", re.S)
+
+
+def same(tex: str) -> str:
+    """The comparison form: canon, with \\tfrac and \\dfrac as \\frac and the font of bold vectors dropped."""
+    t = re.sub(r"\\(tag|label)\{[^}]*\}", "", canon(tex)).replace("\\tfrac", "\\frac").replace("\\dfrac", "\\frac")
+    t = re.sub(r"\\(mathbf|boldsymbol|bm)\{(\w)\}", r"\2", t)
+    t = re.sub(r"\\frac(\d)(\d)", r"\\frac{\1}{\2}", t).replace("^{\\top}", "^\\top")
+    return t.rstrip(".,;")
+
+
+def ttlib(rows: list[tuple]) -> int:
+    """TTLib against the documents (ISS-141): the copies of its equations written out, the overrides of its
+    default text against the symbols, and the census of the equations written in two or more files."""
+    if not TTLIB.exists():
+        print(f"equations ttlib: {TTLIB.relative_to(U).as_posix()} is missing; run `make ttlib`")
+        return 1
+    cat = json.loads(TTLIB.read_text(encoding="utf-8"))
+    known = {}
+    for e in cat:
+        known[same(e["tex"])] = e["id"]
+        for c in e["cases"]:
+            known[same(c["tex"])] = f'{e["id"]} | case={c["id"]}'
+    found, census = [], {}
+    for a, line, display, tex, _ in rows:
+        if a in CITED:
+            continue
+        k = same(tex)
+        if k in known:
+            found.append(f"{a}:{line}: warning: TTLib has this equation: cite it with {{{{Eq {known[k]}}}}}")
+        elif display and len(k) > 6:
+            census.setdefault(k, (tex, set()))[1].add(a.split("#")[0])
+    by_id = {e["id"]: e for e in cat}
+    for f in sources():
+        text = f.read_text(encoding="utf-8")
+        for m in EQ_MACRO.finditer(text):
+            line = text.count("\n", 0, m.start()) + 1
+            e = by_id.get(m.group(1))
+            where = re.search(r'where\s*=\s*"([^"]*)"', m.group(2) or "")
+            if not e:
+                found.append(f"{f.relative_to(U).as_posix()}:{line}: error: no equation `{m.group(1)}` in TTLib")
+            elif where:
+                own = same(where.group(1))
+                missing = [s["tex"] for s in e["symbols"] if same(s["tex"]) not in own]
+                if missing:
+                    found.append(f"{f.relative_to(U).as_posix()}:{line}: warning: the own text for {e['id']} leaves out "
+                                 + ", ".join(f"${x}$" for x in missing) + f" (the default: {e['where']})")
+    shared = sorted(((len(fs), tex, sorted(fs)) for tex, fs in census.values() if len(fs) > 1), key=lambda x: (-x[0], x[1]))
+    lines = ["# Equations written in two or more files, not yet in TTLib (sherlock/equations.py ttlib)", "",
+             "Each is a candidate for one TTLib entry (ISS-141): the author chooses the form and the text.", ""]
+    lines += [f"- {n} files: ${tex}$ ({', '.join(fs)})" for n, tex, fs in shared]
+    (OUT.parent / "equations-census.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    out = OUT.parent / "equations-ttlib.txt"
+    out.write_text("\n".join(found) + ("\n" if found else ""), encoding="utf-8", newline="\n")
+    for x in found:
+        print(x)
+    errors = sum(": error:" in x for x in found)
+    print(f"equations ttlib: {len(cat)} in TTLib; {errors} errors, {len(found) - errors} warnings -> "
+          f"{out.relative_to(U).as_posix()}; {len(shared)} shared equations not yet in TTLib -> "
+          f"{(OUT.parent / 'equations-census.md').relative_to(U).as_posix()}")
+    return 1 if errors else 0
 
 
 def main() -> int:
@@ -278,6 +361,8 @@ def main() -> int:
     if len(sys.argv) > 1 and sys.argv[1] == "check":
         return check()
     rows = gather()
+    if len(sys.argv) > 1 and sys.argv[1] == "ttlib":
+        return ttlib(rows)
     if len(sys.argv) > 1 and sys.argv[1] == "match":
         model = U / "bld" / "usc" / "model.json"
         states = {c["id"]: c.get("state", "") for c in json.loads(model.read_text(encoding="utf-8"))["claims"]} if model.exists() else {}

@@ -8,7 +8,7 @@ response_time_basis: avian reaction time
 substrate: avian body
 medium: gas  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: aerodynamic forcing and muscle/gravity response
-equation: M_b\ddot{\mathbf x}=\mathbf F_{\mathrm{aero}}+\mathbf F_{\mathrm{gravity}}+\mathbf F_{\mathrm{muscle}}
+equation: '{{Eq level-bird}}'
 explain:
   cookie:
     text: A bird is a living body moving through air. The model follows forces like lift, gravity, and muscle work.
@@ -22,7 +22,7 @@ atlas_rows:
   physical: An avian body with wings, muscles, gravity load, and aerodynamic surfaces.
   field: Aerodynamic forcing plus muscle and gravity response on the bird body.
   mind: Bird-level organization means sensorimotor control and flight state, not a claim about human-like mind.
-  equation_setting: M_b\ddot{\mathbf x}=\mathbf F_{\mathrm{aero}}+\mathbf F_{\mathrm{gravity}}+\mathbf F_{\mathrm{muscle}}
+  equation_setting: '{{Eq level-bird}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -37,7 +37,7 @@ former_labels:
   field_atlas: not a Field Atlas level
   operator_contract: bird-flock 07 / BIRD
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [em, gravity]
   signs: "song, calls and display"
   self_talk: yes

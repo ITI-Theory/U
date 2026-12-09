@@ -1,6 +1,8 @@
 # Local data downloads (never committed)
 data/
 !data/.gitkeep
+# TTLib's published data (ISS-141): the library's own, committed
+!TTLib/data/
 
 # Lean build artefacts
 .lake/

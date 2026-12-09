@@ -23,6 +23,7 @@ variables:
   fontsize: 10pt
   linestretch: 1.08
 filters:
+  - ../../../lib/format/ttlib.lua
   - ../../../lib/format/usc-tags.lua
   - ../../../lib/format/registry.lua
   - ../../../lib/format/unicode-glyphs.lua

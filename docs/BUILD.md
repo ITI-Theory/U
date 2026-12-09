@@ -108,7 +108,7 @@ textbook edition) is built the same way:
    environment variables only).
 
 **The field equation's reading is an edition setting** (ISS-142). The programme reads it by regime (decided 9 Dec:
-one equation, both readings, `TTheory.Reading.regime`); `lib/format/fieldreading.lua` (in every paper's, book's, the
+one equation, both readings, `TTLib.Reading.regime`); `lib/format/fieldreading.lua` (in every paper's, book's, the
 course's and the Atlas's defaults) tags each sentence that uses one reading, from `bld/sherlock/field-readings.json`
 (`make -C sherlock field-readings`). The default edition (`field-reading: by-regime`) names each sentence's reading and
 its regime (ω > kv oscillating, ω < kv screened); `undecided` names the reading only; `make -C books/T-Theory html PANDOC="pandoc -M field-reading=screened"`
@@ -118,6 +118,12 @@ its regime (ω > kv oscillating, ω < kv screened); `undecided` names the readin
 book's defaults): `[349]{.count of="bld/…/file.json" at="chats.#"}` keeps the prose's number when the build agrees,
 sets the build's and says so when not (`-M counts-strict=true`: the build stops), and names the file when it is
 not built yet; `#` is a length. Its check: `make -C sherlock counts-check`.
+
+**An equation comes from TTLib** (ISS-141). `lib/format/ttlib.lua` (first in every defaults file's filters, the
+macro protected by visualize-reader.lua): `{{Eq id}}` prints the equation and its default text from
+`TTLib/data/equations.json`, the library's published data (`make ttlib`; `make ttlib-check`); an unknown id or a
+missing file stops the build. The registry's YAML cites the same way, resolved by generate.py and registry.lua.
+How to add one: docs/agent/HOWTO.md#ttlib.
 
 ## Standard targets (every project Makefile)
 

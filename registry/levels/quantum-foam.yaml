@@ -8,7 +8,7 @@ response_time_basis: Planck time
 substrate: pre-geometric quantum fluctuations
 medium: particle  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: quantum amplitude
-equation: G_P(x,x')=\langle x\mid G\mid x'\rangle
+equation: '{{Eq level-quantum-foam}}'
 explain:
   cookie:
     text: At the tiniest size we can talk about, space is not a smooth sheet yet. This level is a cautious picture of tiny
@@ -27,7 +27,7 @@ atlas_rows:
     of possible geometry.
   mind: 'No literal mind is attributed here. The information row is an interpretive bookkeeping limit: superposed possible
     configurations before decoherence.'
-  equation_setting: G_P(x,x')=\langle x\mid G\mid x'\rangle
+  equation_setting: '{{Eq level-quantum-foam}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -45,7 +45,7 @@ former_labels:
   field_atlas: Scale 0 Planck / Quantum Foam
   operator_contract: zoom 0; catalogue boundary
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [planck]
   signs: "none"
   self_talk: no

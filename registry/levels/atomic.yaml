@@ -8,7 +8,7 @@ response_time_basis: electron orbital period (attoseconds)
 substrate: electron cloud and atomic orbital
 medium: particle  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: electromagnetic response
-equation: G_C(r)=\frac{1}{4\pi r}
+equation: '{{Eq master-screened | case=coulomb}}'
 explain:
   cookie:
     text: An atom is like a tiny centre with an electron cloud around it. The equation describes how an electric poke would
@@ -24,7 +24,7 @@ atlas_rows:
   physical: Electron clouds and atomic orbitals around a nucleus.
   field: Electromagnetic Coulomb response of an orbital-scale charge distribution.
   mind: Orbital state information is treated as configuration bookkeeping only; no mental property is implied.
-  equation_setting: G_C(r)=\frac{1}{4\pi r}
+  equation_setting: '{{Eq master-screened | case=coulomb}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -40,7 +40,7 @@ former_labels:
   field_atlas: implicit between Scale 2 and Scale 4
   operator_contract: 03 / ATOMIC
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [em]
   signs: "none"
   self_talk: no

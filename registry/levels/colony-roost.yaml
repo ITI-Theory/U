@@ -8,7 +8,7 @@ response_time_basis: daily roosting cycle
 substrate: avian colony or roost network
 medium: gas  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: continuity and density flow
-equation: \dot{\rho}_b+\nabla\cdot(\rho_b\mathbf v_b)=0
+equation: '{{Eq level-colony-roost}}'
 explain:
   cookie:
     text: A roost or colony is where many birds gather and organise over time. This level follows density and movement, not
@@ -24,7 +24,7 @@ atlas_rows:
   physical: Bird colony or roost population distributed across a habitat or resting site.
   field: Density and continuity response of birds entering, leaving, and moving through the roost.
   mind: Colony memory is site fidelity, density pattern, and behavioural routine, not a colony subject.
-  equation_setting: \dot{\rho}_b+\nabla\cdot(\rho_b\mathbf v_b)=0
+  equation_setting: '{{Eq level-colony-roost}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -39,7 +39,7 @@ former_labels:
   field_atlas: not a Field Atlas level
   operator_contract: bird-flock 09 / COLONY / ROOST
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [em, gravity]
   signs: "cues and calls"
   self_talk: no

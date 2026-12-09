@@ -2,6 +2,7 @@
 defaults:
   - defaults/book-pdf.yaml
 filters:
+  - ../../lib/format/ttlib.lua
   - ../../lib/format/usc-tags.lua
   - filters/chronicle.lua
 metadata:

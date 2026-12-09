@@ -8,7 +8,7 @@ response_time_basis: spread of behaviour through a city (weeks)
 substrate: urban infrastructure and social network
 medium: surface  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: social interaction and diffusion kernel
-equation: \partial_t u=D\nabla^2u+f(u)
+equation: '{{Eq level-society-city}}'
 explain:
   cookie:
     text: A city is many people, roads, rules, and habits connected together. The model follows how a change might spread
@@ -25,7 +25,7 @@ atlas_rows:
   field: Social interaction and diffusion kernel over encounters, media coupling, and local constraints.
   mind: Cultural attractors such as norms, language, fashions, and dialects are collective memory states, not a literal city
     mind.
-  equation_setting: \partial_t u=D\nabla^2u+f(u)
+  equation_setting: '{{Eq level-society-city}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -43,7 +43,7 @@ former_labels:
   field_atlas: Scale 9 Society / City
   operator_contract: 09 / SOCIETY / CITY
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [em]
   signs: "symbolic and institutional (language, media, money, law)"
   self_talk: yes

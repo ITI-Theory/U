@@ -99,6 +99,28 @@ local function read_yaml(path)
   return meta_to_lua(doc.meta)
 end
 
+-- The registry cites TTLib's equations ('{{Eq id}}', '{{Eq id | case=c}}', ISS-141): resolved from its export.
+local ttlib
+local function ttlib_tex(eq)
+  local body = eq:match("^{{%s*Eq%s+(.-)}}$")
+  if not body then return eq end
+  if not ttlib then
+    local s = read_file(ROOT .. "/TTLib/data/equations.json")
+    if not s then error("registry.lua: TTLib/data/equations.json is missing; run `make ttlib`") end
+    ttlib = {}
+    for _, e in ipairs(pandoc.json.decode(s, false)) do ttlib[e.id] = e end
+  end
+  local id = body:match("^([%w%-%.]+)")
+  local case = body:match("case%s*=%s*([%w%-]+)")
+  local e = ttlib[id]
+  if not e then error("registry.lua: no equation `" .. tostring(id) .. "` in TTLib") end
+  if case then
+    for _, c in ipairs(e.cases) do if c.id == case then return c.tex end end
+    error("registry.lua: `" .. id .. "` has no case `" .. case .. "`")
+  end
+  return e.tex
+end
+
 local function raw_equations(path)
   local s = read_file(path) or ""
   local out = {}
@@ -106,7 +128,7 @@ local function raw_equations(path)
     local eq = line:match("^%s*equation:%s*'(.-)'%s*$") or
       line:match('^%s*equation:%s*"(.-)"%s*$') or
       line:match("^%s*equation:%s*(.-)%s*$")
-    if eq and eq ~= "" then out[#out + 1] = eq end
+    if eq and eq ~= "" then out[#out + 1] = ttlib_tex(eq) end
   end
   return out
 end

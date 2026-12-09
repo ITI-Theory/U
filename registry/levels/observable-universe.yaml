@@ -8,7 +8,7 @@ response_time_basis: Hubble time (1/H0, about 14.5 billion years)
 substrate: cosmic web, clusters, voids, and metric
 medium: vacuum  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: retarded gravitational response
-equation: \Box h_{\mu\nu}=-16\pi G\,T_{\mu\nu}
+equation: '{{Eq level-observable-universe}}'
 explain:
   cookie:
     text: The observable universe is the biggest region we can receive light from. This view is about cosmic structure, not
@@ -25,7 +25,7 @@ atlas_rows:
   field: Linearised gravitational response and stress-energy coupling across the observable universe.
   mind: Cosmic state is mass-energy and metric information; self-aware-cosmos language is an open hypothesis and should not
     be stated as fact.
-  equation_setting: \Box h_{\mu\nu}=-16\pi G\,T_{\mu\nu}
+  equation_setting: '{{Eq level-observable-universe}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -44,7 +44,7 @@ former_labels:
   field_atlas: Scale 18-20 Cosmic Web to Universal
   operator_contract: 19 / UNIVERSE
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [gravity]
   signs: "none known"
   self_talk: unknown

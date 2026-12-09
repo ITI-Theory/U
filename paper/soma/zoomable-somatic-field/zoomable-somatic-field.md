@@ -8,7 +8,7 @@ lang: en-GB
 abstract: |
   We present the Zoomable Universal Somatic Field (zUSF), a scale-invariant
   field-theoretic architecture in which a single structural equation —
-  the Helmholtz Green's function $(\nabla^2 + k^2)G(x,x') = -\delta(x-x')$ —
+  the Helmholtz Green's function {{Eq master-helmholtz}} —
   governs field propagation across twenty-one scale levels, from quantum
   foam ($10^{-35}$ m) to the observable universe ($10^{26}$ m). The central
   identification is that the Simple Harmonic Oscillator required by string
@@ -143,7 +143,7 @@ of this paper.
 
 The foundational equation is the Helmholtz Green's function equation:
 
-$$(\nabla^2 + k^2)\, G(x, x') = -\delta(x - x') \tag{1}$$
+{{Eq master-helmholtz | where=none; tag=1}}
 
 {{Visualize | the-master-equation | function-plot:wave | f="cos(k*x)/(4*pi*x)"; vary=k:1,2,4; x=[0.2,10]; xlabel="separation $|x-x'|$"; ylabel="$\mathrm{Re}\,G$"; label=fig:zsf-master-equation-green }} Equation (1) represented by the same free-space Green-function profile used immediately below: varying $k$ changes the oscillation while the $1/|x-x'|$ envelope keeps the response localised around the source.
 
@@ -152,7 +152,7 @@ where $x, x' \in \mathbb{R}^3$, $k > 0$ is the wavenumber, and
 $\delta$ is the Dirac delta distribution. Equation (1) admits the free-space
 solution:
 
-$$G(x, x') = \frac{e^{ik|x-x'|}}{4\pi|x-x'|} \tag{2}$$
+$$G(\mathbf{x}, \mathbf{x}') = \frac{e^{ik|x-x'|}}{4\pi|x-x'|} \tag{2}$$
 
 {{Visualize | the-master-equation | function-plot:wave | f="cos(k*x)/(4*pi*x)"; vary=k:1,2,4; x=[0.2,10]; xlabel="separation $|x-x'|$"; ylabel="$\mathrm{Re}\,G$" }} The real part of the free-space Green's function, equation (2), at three wavenumbers $k$: an oscillation whose envelope decays as $1/|x-x'|$ — the same propagator, with a different $k(\sigma)$, reappears at every scale of the catalogue below.
 
@@ -161,11 +161,11 @@ point source at $x'$. Three properties are immediate:
 
 1. **Positivity of amplitude**: $|G| > 0$ for all $x \neq x'$.
 2. **Decay**: $|G| \sim 1/r$ as $r = |x-x'| \to \infty$ (radiation condition).
-3. **SHO structure**: For fixed $x$, the function $x' \mapsto G(x, x')$
+3. **SHO structure**: For fixed $x$, the function $x' \mapsto G(\mathbf{x}, \mathbf{x}')$
    satisfies $(\partial^2/\partial {x'}^2 + k^2) G = \delta$ — the harmonic
    oscillator equation in the source variable. (The sign differs from (1) by convention only: in one dimension
    $G = \sin(k|x|)/(2k)$ has a slope jump of $+1$, so $+\delta$; in three, (2) has a flux of $-1$, so $-\delta$
-   [the Lean model of this paper, `TTheory.P11`; corrected 28 November 2026].)
+   [the Lean model of this paper, `TTLib.P11`; corrected 28 November 2026].)
 
 Property 3 is the central structural identification: **the Green's function is the SHO**.
 The SHO of string theory, required at every worldsheet point, is the substrate's
@@ -947,7 +947,7 @@ $$T(t) = T_0, \quad W(t) = W_0 \tag{15}$$
 
 Both coupling terms vanish; the FM-HN reduces to the standard Hopfield network
 with temperature $T_0$. As $T_0 \to 0$ ($\beta \to \infty$) its softmax update becomes
-nearest-pattern retrieval (`TTheory.P13.cold_limit`), which the 1982 update,
+nearest-pattern retrieval (`TTLib.P13.cold_limit`), which the 1982 update,
 $\text{sign}(W_0 \cdot s)$, also reaches from inside a stored pattern's basin:
 
 $$\text{FM-HN update} \to \xi^{\arg\max_\mu \langle \xi^\mu, s\rangle} \quad\text{(the 1982 update agrees inside each basin)}$$
@@ -955,7 +955,7 @@ $$\text{FM-HN update} \to \xi^{\arg\max_\mu \langle \xi^\mu, s\rangle} \quad\tex
 The two are not one update everywhere: the 1982 energy is even and also stores each
 pattern's mirror image, which the 2020 update does not ([@johnsonlimbic2026]).
 
-{{Visualize | correspondence-principle | function-plot:neural | f="tanh(beta*x)"; vary=beta:1,4,20; x=[-2,2]; xlabel="local field $W_0\cdot s$"; ylabel="update" }} A soft single-unit update (tanh) as an illustration of cooling: as the temperature falls ($\beta=1/T_0$ grows) it becomes the sign function, the Hopfield (1982) unit update. The baselines are proved in Lean (`calm_temp_is_baseline`, `calm_weight_is_baseline`); the softmax limit in the model (`TTheory.P13.cold_limit`).
+{{Visualize | correspondence-principle | function-plot:neural | f="tanh(beta*x)"; vary=beta:1,4,20; x=[-2,2]; xlabel="local field $W_0\cdot s$"; ylabel="update" }} A soft single-unit update (tanh) as an illustration of cooling: as the temperature falls ($\beta=1/T_0$ grows) it becomes the sign function, the Hopfield (1982) unit update. The baselines are proved in Lean (`calm_temp_is_baseline`, `calm_weight_is_baseline`); the softmax limit in the model (`TTLib.P13.cold_limit`).
 
 Proof: `calm_temp_is_baseline` and `calm_weight_is_baseline` by `simp`. $\square$
 
@@ -1273,7 +1273,7 @@ available simulation or experimental platforms.
 
 The equation is simple. The implications are large.
 
-$$\boxed{(\nabla^2 + k^2)\, G(x, x') = -\delta(x - x')}$$
+$$\boxed{(\nabla^2 + k^2)\, G(\mathbf{x}, \mathbf{x}') = -\delta(x - x')}$$
 
 {{Visualize | conclusion | function-plot:wave | f="cos(k*x)/(4*pi*x)"; vary=k:1,3,5; x=[0.2,8]; xlabel="separation $|x-x'|$"; ylabel="$G$"; label=fig:zsf-conclusion-master-equation }} The closing boxed equation returns to the same Helmholtz Green-function shape: a source-centred response whose oscillation scale changes with $k$ while the envelope decays with distance.
 

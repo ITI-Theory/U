@@ -53,9 +53,9 @@ that a model derived from clinical observation of emotion turned out to
 
 The governing equation of the Universal Somatic Field (USF) is:
 
-$$(\nabla^2 + k^2)\, G(x, x') = -\delta(x - x') \tag{1}$$
+{{Eq master-helmholtz | where=none; tag=1}}
 
-where $G(x, x')$ is the Green's function of the field at scale $\sigma$,
+where $G(\mathbf{x}, \mathbf{x}')$ is the Green's function of the field at scale $\sigma$,
 $k = k(\sigma)$ is the wavenumber at that scale, and the equation holds in
 the appropriate dimensionality for that scale.
 
@@ -85,7 +85,7 @@ the worldsheet.  This is taken as a primitive assumption: strings vibrate,
 and the SHO describes the vibration.
 
 In the USF framework, the SHO is *derived* rather than assumed.  The Green's
-function $G(x, x')$ satisfying equation (1) is the impulse response of the
+function $G(\mathbf{x}, \mathbf{x}')$ satisfying equation (1) is the impulse response of the
 field substrate at the observation point $x$ to a unit perturbation at the
 source point $x'$.  The SHO equation is precisely the condition that $G$
 satisfies as a function of the source variable:

@@ -13,19 +13,23 @@
 local FORMAT = "markdown+yaml_metadata_block+tex_math_dollars+citations+smart" ..
   "+raw_tex+raw_html+fenced_divs+bracketed_spans+pipe_tables+implicit_figures"
 
-local function wrap(macro)
+local function wrap(macro, format)
   local fence = "`"
   while macro:find(fence, 1, true) do fence = fence .. "`" end
-  return fence .. " " .. macro .. " " .. fence .. "{=visualize}"
+  return fence .. " " .. macro .. " " .. fence .. "{=" .. format .. "}"
 end
 
 -- A macro ends where its braces balance, so LaTeX in a parameter such as
 -- ylabel="$x_{\text{a}}$" (which contains "}}") cannot end it early; an
--- unbalanced macro is an error, not a silently truncated figure.
+-- unbalanced macro is an error, not a silently truncated figure. {{Eq ...}} (TTLib's equations,
+-- lib/format/ttlib.lua) is protected the same way, as a raw inline of format "ttlib".
 local function protect(text)
   local out, pos = {}, 1
   while true do
     local s, e = text:find("{{%s*Visualize", pos)
+    local s2, e2 = text:find("{{%s*Eq%s", pos)
+    local format = "visualize"
+    if s2 and (not s or s2 < s) then s, e, format = s2, e2, "ttlib" end
     if not s then break end
     local depth, i = 2, e + 1
     while i <= #text and depth > 0 do
@@ -37,7 +41,7 @@ local function protect(text)
       error("visualize-reader: unbalanced braces in the macro starting " .. text:sub(s, s + 60):gsub("\n", " "))
     end
     out[#out + 1] = text:sub(pos, s - 1)
-    out[#out + 1] = wrap(text:sub(s, i - 1))
+    out[#out + 1] = wrap(text:sub(s, i - 1), format)
     pos = i
   end
   out[#out + 1] = text:sub(pos)

@@ -18,6 +18,7 @@ variables:
   fontsize: 10pt
   colorlinks: false
 filters:
+  - ../../../lib/format/ttlib.lua
   - ../../../lib/format/usc-tags.lua
   - filters/gallery.lua
   - ../../../lib/format/unicode-glyphs.lua

@@ -8,7 +8,7 @@ response_time_basis: turning wave crossing a flock
 substrate: avian flock
 medium: gas  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: active-matter flock propagation
-equation: \partial_t\mathbf v_b+\lambda_b(\mathbf v_b\cdot\nabla)\mathbf v_b=-\nabla P_b+D_b\nabla^2\mathbf v_b+\mathbf f_{\mathrm{aero}}
+equation: '{{Eq level-flock}}'
 explain:
   cookie:
     text: A flock is many birds adjusting to neighbours while flying. The pattern belongs to the group motion, not to one
@@ -24,8 +24,7 @@ atlas_rows:
   physical: Multiple birds moving as discrete aerodynamic agents in shared airspace.
   field: Flock-scale active-matter velocity field with aerodynamic forcing.
   mind: Flock organization is collective alignment and path selection, not a single group subject.
-  equation_setting: \partial_t\mathbf v_b+\lambda_b(\mathbf v_b\cdot\nabla)\mathbf v_b=-\nabla P_b+D_b\nabla^2\mathbf v_b+\mathbf
-    f_{\mathrm{aero}}
+  equation_setting: '{{Eq level-flock}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -42,7 +41,7 @@ former_labels:
   field_atlas: related to Scale 7 Animal Swarm
   operator_contract: bird-flock 08 / FLOCK
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [em, gravity]
   signs: "cues (seven neighbours)"
   self_talk: no

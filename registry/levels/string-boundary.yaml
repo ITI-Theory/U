@@ -8,7 +8,7 @@ response_time_basis: light-crossing time of the string scale
 substrate: worldsheet and compactification boundary
 medium: particle  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: worldsheet propagator
-equation: G_{\mathrm{string}}(s,s')=-\frac{\alpha'}{2}\log\lvert s-s'\rvert^2
+equation: '{{Eq level-string-boundary}}'
 explain:
   cookie:
     text: This level imagines the tiny vibrating rules that some physics models use before ordinary particles appear. It is
@@ -24,7 +24,7 @@ atlas_rows:
   physical: Worldsheet and compactification boundary variables at the string/Planck transition.
   field: Worldsheet propagator and oscillator-mode response on the compact boundary.
   mind: No mind is assigned. The matrix row is an interpretive index of mode structure and compactification bookkeeping.
-  equation_setting: G_{\mathrm{string}}(s,s')=-\frac{\alpha'}{2}\log\lvert s-s'\rvert^2
+  equation_setting: '{{Eq level-string-boundary}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -40,7 +40,7 @@ former_labels:
   field_atlas: atlas-scale-01.md
   operator_contract: 01 / STRING
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [planck]
   signs: "none"
   self_talk: no

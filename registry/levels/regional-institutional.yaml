@@ -8,7 +8,7 @@ response_time_basis: institutional change (years)
 substrate: regional geography and institutional constraints
 medium: surface  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: cultural and geographic propagation
-equation: (\nabla^2+k_{\mathrm{geo}}^2)G_{\mathrm{geo}}=-\delta
+equation: '{{Eq level-regional-institutional}}'
 explain:
   cookie:
     text: Regions and institutions can guide or block how changes travel. This is a map of constraints, not a claim that a
@@ -24,7 +24,7 @@ atlas_rows:
   physical: Regional geography, infrastructure, institutions, and bounded administrative constraints.
   field: Cultural/geographic propagation through constraint boundaries and institutional channels.
   mind: Institutional memory means persistent rules, procedures, and allowed transitions; it is not a feeling institution.
-  equation_setting: (\nabla^2+k_{\mathrm{geo}}^2)G_{\mathrm{geo}}=-\delta
+  equation_setting: '{{Eq level-regional-institutional}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -44,7 +44,7 @@ rhyme:
   with: geological
   note: "Institutions lock and slip: strain builds slowly, then sudden reform."
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [em]
   signs: "institutional (law, writing, records, audits)"
   self_talk: yes

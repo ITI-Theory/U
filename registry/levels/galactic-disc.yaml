@@ -8,7 +8,7 @@ response_time_basis: galactic rotation period (about 230 million years)
 substrate: galaxy, gas, stars, and halo
 medium: vacuum  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: gravitational potential and density wave
-equation: \nabla^2\Phi=4\pi G\rho
+equation: '{{Eq level-civilisational-solar}}'
 explain:
   cookie:
     text: A galaxy is a huge turning system of stars, gas, and gravity. This level follows large waves and pulls across that
@@ -24,7 +24,7 @@ atlas_rows:
   physical: Stars, gas clouds, dust, dark matter halo components, and spiral-arm density structure.
   field: Gravitational potential, density waves, stellar winds, and supernova impulse response.
   mind: Galactic memory is phase-space distribution, rotation curve, and density-wave attractor structure, not consciousness.
-  equation_setting: \nabla^2\Phi=4\pi G\rho
+  equation_setting: '{{Eq level-civilisational-solar}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -47,7 +47,7 @@ rhyme:
   with: orbital-system
   note: "Differential rotation shears a belt into arcs in a disc of stars too."
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [gravity, em]
   signs: "none"
   self_talk: no

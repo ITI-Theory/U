@@ -8,7 +8,7 @@ response_time_basis: cluster crossing time (around a billion years)
 substrate: galaxy cluster
 medium: vacuum  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: BAO / cosmological perturbation kernel
-equation: (\partial_\eta^2+2\mathcal H\partial_\eta-c_s^2\nabla^2)G_{17}=\delta^{(4)}
+equation: '{{Eq level-galaxy-cluster}}'
 explain:
   cookie:
     text: A galaxy cluster is many galaxies held together by gravity. This level follows large shared motions in that cluster.
@@ -23,7 +23,7 @@ atlas_rows:
   physical: Multiple galaxies, intracluster gas, dark matter, and large gravitational potential wells.
   field: Cluster-scale gravitational and acoustic/metric perturbation response.
   mind: Cluster memory is mass distribution, merger history, and mode structure, not awareness.
-  equation_setting: (\partial_\eta^2+2\mathcal H\partial_\eta-c_s^2\nabla^2)G_{17}=\delta^{(4)}
+  equation_setting: '{{Eq level-galaxy-cluster}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -39,7 +39,7 @@ former_labels:
   field_atlas: not separately plated
   operator_contract: 17 / CLUSTER
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [gravity]
   signs: "none"
   self_talk: no

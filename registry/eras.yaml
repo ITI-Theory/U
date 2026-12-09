@@ -15,7 +15,7 @@ eras:
   sources:
   - planck2018cosmology
   - P11
-  equation: t_P=\sqrt{\hbar G/c^5}
+  equation: '{{Eq era-planck-epoch}}'
 - id: gut-inflation
   label: GUT / inflationary era
   band: cosmic
@@ -30,7 +30,7 @@ eras:
   sources:
   - planck2018cosmology
   - peebles1980large
-  equation: a(t)\propto e^{Ht}
+  equation: '{{Eq era-gut-inflation}}'
 - id: electroweak
   label: Electroweak epoch
   band: cosmic
@@ -44,7 +44,7 @@ eras:
   sources:
   - planck2018cosmology
   - peskin1995qft
-  equation: V(\phi)=\lambda(\phi^2-\eta^2)^2
+  equation: '{{Eq era-electroweak}}'
 - id: quark-epoch
   label: Quark epoch
   band: cosmic
@@ -58,7 +58,7 @@ eras:
   sources:
   - planck2018cosmology
   - peskin1995qft
-  equation: \Lambda_{\mathrm{QCD}}\sim 200\,\mathrm{MeV}
+  equation: '{{Eq era-quark-epoch}}'
 - id: hadron-epoch
   label: Hadron epoch
   band: cosmic
@@ -72,7 +72,7 @@ eras:
   sources:
   - planck2018cosmology
   - peskin1995qft
-  equation: G_Y(r)=e^{-m_\pi r}/(4\pi r)
+  equation: '{{Eq era-hadron-epoch}}'
 - id: neutrino-decoupling
   label: Neutrino decoupling
   band: cosmic
@@ -86,7 +86,7 @@ eras:
   sources:
   - planck2018cosmology
   - peebles1980large
-  equation: T_\nu<T_\gamma
+  equation: '{{Eq era-neutrino-decoupling}}'
 - id: big-bang-nucleosynthesis
   label: Big Bang nucleosynthesis
   band: cosmic
@@ -100,7 +100,7 @@ eras:
   sources:
   - planck2018cosmology
   - peebles1980large
-  equation: p+n\rightarrow{}^2\mathrm{H}+\gamma
+  equation: '{{Eq era-big-bang-nucleosynthesis}}'
 - id: recombination
   label: Recombination / CMB release
   band: cosmic
@@ -115,7 +115,7 @@ eras:
   sources:
   - planck2018cosmology
   - P23
-  equation: 1+z_*\approx 1090
+  equation: '{{Eq era-recombination}}'
 - id: dark-ages
   label: Cosmic dark ages
   band: cosmic

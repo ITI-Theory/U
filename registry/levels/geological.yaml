@@ -8,7 +8,7 @@ response_time_basis: tectonic deformation (around a million years)
 substrate: tectonic plates and fault systems
 medium: solid  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: elastic and seismic Green function
-equation: \rho\,\partial_{tt}u_i=C_{ijkl}\partial_j\partial_k u_l
+equation: '{{Eq level-geological}}'
 explain:
   cookie:
     text: Rocks and faults can hold stress for a very long time. A quake is one way that stored stress can suddenly move.
@@ -23,7 +23,7 @@ atlas_rows:
   physical: Tectonic plates, faults, elastic rock, stress-bearing crust, and lithospheric slabs.
   field: Seismic P-wave, S-wave, and surface-wave Green response through elastic rock.
   mind: 'Crustal stress distribution is geological memory: stored deformation and constraint, not awareness.'
-  equation_setting: \rho\,\partial_{tt}u_i=C_{ijkl}\partial_j\partial_k u_l
+  equation_setting: '{{Eq level-geological}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -41,7 +41,7 @@ former_labels:
   field_atlas: Scale 10 Geological / Seismic
   operator_contract: 10 / GEOLOGICAL
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [gravity, em]
   signs: "none"
   self_talk: no

@@ -75,6 +75,20 @@ An exe in U's root package will not link here (its dependencies need a C compile
 - `at` is a keyword (not a field name);
 - inside a namespace, a structure's name hides an inductive's constructor of the same name: write `.Phase`.
 
+## ttlib: an equation in TTLib, cited by id
+
+TTLib (ISS-141) is the library: Lean defines, the documents cite. An equation is an `Equation` in a family file
+under `TTLib/Equations/` (its LaTeX, its symbols with their meanings, its default prose, its sources, its cases, the
+Lean that holds it), listed in `TTLib/Equations.lean`'s `catalogue`. `make ttlib` builds it and writes the library's
+published data, `TTLib/data/equations.json` (commit it; `make ttlib-check` fails when it is stale). A paper, book or
+registry YAML cites it: `{{Eq id}}` alone in its paragraph is the display with its "where ..." text; parameters
+`case=`, `where="..."` (the document's own text; `where=none` drops it), `tag=`, `punct=","`; inside a sentence or a
+table cell it is the equation inline; in YAML `equation: '{{Eq id}}'`. `python sherlock/equations.py ttlib`: the
+copies written out that should cite, the own texts against the symbols, and the census of the equations shared by
+two or more files (bld/sherlock/equations-census.md). Notation: vectors bold (`\mathbf{e}`), matrices and scalars
+plain; a symbol's meaning has no comma (a `#guard`). TTLib is closed: `lake env lean TTLib/Closure.lean` lists its
+imports from outside it.
+
 ## app: run and test the Soma Machine
 
 The guide: docs/USM.md. Dev server: `npm run start` in the app folder (or `npx vite --host 127.0.0.1 --port 5299

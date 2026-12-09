@@ -52,7 +52,7 @@ chapters:
     title: Three worlds and three deep mysteries
   key_equations:
   - name: model satisfaction
-    latex: \mathcal M\models\varphi
+    latex: '{{Eq penrose-1-model-satisfaction}}'
     section: '1.2'
   levels: []
   tt_counterpart: []
@@ -69,10 +69,10 @@ chapters:
     title: Relation to physical space
   key_equations:
   - name: Pythagorean metric
-    latex: a^2+b^2=c^2
+    latex: '{{Eq penrose-2-pythagorean-metric}}'
     section: '2.1'
   - name: constant-curvature line element
-    latex: ds^2=\frac{4\,|dz|^2}{(1-|z|^2)^2}
+    latex: '{{Eq penrose-2-constant-curvature-line-element}}'
     section: '2.4'
   levels:
   - id: orbital-system
@@ -100,7 +100,7 @@ chapters:
     title: Discrete numbers in the physical world
   key_equations:
   - name: number tower
-    latex: \mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R\subset\mathbb C
+    latex: '{{Eq penrose-3-number-tower}}'
     section: '3.2'
   levels:
   - id: quantum-foam
@@ -125,10 +125,10 @@ chapters:
     title: Caspar Wessel's complex plane
   key_equations:
   - name: imaginary unit
-    latex: i^2=-1
+    latex: '{{Eq penrose-4-imaginary-unit}}'
     section: '4.1'
   - name: complex coordinate
-    latex: z=x+iy
+    latex: '{{Eq penrose-4-complex-coordinate}}'
     section: '4.4'
   levels:
   - id: quantum-foam
@@ -155,10 +155,10 @@ chapters:
     title: Relations to modern particle physics
   key_equations:
   - name: Euler formula
-    latex: e^{i\theta}=\cos\theta+i\sin\theta
+    latex: '{{Eq penrose-5-euler-formula}}'
     section: '5.1'
   - name: complex logarithm
-    latex: \log z=\ln|z|+i\arg z
+    latex: '{{Eq penrose-5-complex-logarithm}}'
     section: '5.2'
   levels:
   - id: atomic
@@ -183,10 +183,10 @@ chapters:
     title: Integration
   key_equations:
   - name: derivative
-    latex: f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}
+    latex: '{{Eq penrose-6-derivative}}'
     section: '6.2'
   - name: fundamental theorem
-    latex: \int_a^b f'(x)\,dx=f(b)-f(a)
+    latex: '{{Eq penrose-6-fundamental-theorem}}'
     section: '6.6'
   levels:
   - id: cellular-synaptic
@@ -222,7 +222,7 @@ chapters:
     title: Analytic continuation
   key_equations:
   - name: Cauchy integral formula
-    latex: f(a)=\frac{1}{2\pi i}\oint_\Gamma\frac{f(z)}{z-a}\,dz
+    latex: '{{Eq penrose-7-cauchy-integral-formula}}'
     section: '7.2'
   levels:
   - id: quantum-foam
@@ -249,10 +249,10 @@ chapters:
     title: The Riemann sphere
   key_equations:
   - name: Riemann sphere
-    latex: \widehat{\mathbb C}=\mathbb C\cup\{\infty\}
+    latex: '{{Eq penrose-8-riemann-sphere}}'
     section: '8.3'
   - name: conformal metric
-    latex: ds'^2=|f'(z)|^2ds^2
+    latex: '{{Eq penrose-8-conformal-metric}}'
     section: '8.2'
   levels:
   - id: quantum-foam
@@ -279,10 +279,10 @@ chapters:
     title: Hyperfunctions
   key_equations:
   - name: Fourier transform
-    latex: \hat f(k)=\int_{-\infty}^{\infty}f(x)e^{-ikx}\,dx
+    latex: '{{Eq penrose-9-fourier-transform}}'
     section: '9.4'
   - name: inverse transform
-    latex: f(x)=\frac{1}{2\pi}\int_{-\infty}^{\infty}\hat f(k)e^{ikx}\,dk
+    latex: '{{Eq penrose-9-inverse-transform}}'
     section: '9.4'
   levels:
   - id: local-circuit
@@ -312,7 +312,7 @@ chapters:
     title: The Cauchy-Riemann equations
   key_equations:
   - name: Cauchy-Riemann equations
-    latex: \partial_xu=\partial_yv,\quad \partial_yu=-\partial_xv
+    latex: '{{Eq penrose-10-cauchy-riemann-equations}}'
     section: '10.5'
   levels:
   - id: planetary
@@ -339,10 +339,10 @@ chapters:
     title: Grassmann algebras
   key_equations:
   - name: quaternion units
-    latex: i^2=j^2=k^2=ijk=-1
+    latex: '{{Eq penrose-11-quaternion-units}}'
     section: '11.1'
   - name: Clifford relation
-    latex: \gamma^\mu\gamma^\nu+\gamma^\nu\gamma^\mu=2\eta^{\mu\nu}I
+    latex: '{{Eq penrose-11-clifford-relation}}'
     section: '11.5'
   levels:
   - id: quantum-foam
@@ -369,10 +369,10 @@ chapters:
     title: Tensors
   key_equations:
   - name: nilpotent exterior derivative
-    latex: d^2=0
+    latex: '{{Eq penrose-12-nilpotent-exterior-derivative}}'
     section: '12.6'
   - name: tensor transformation
-    latex: T'^{a}{}_{b}=\frac{\partial x'^a}{\partial x^c}\frac{\partial x^d}{\partial x'^b}T^{c}{}_{d}
+    latex: '{{Eq penrose-12-tensor-transformation}}'
     section: '12.8'
   levels:
   - id: geological
@@ -405,10 +405,10 @@ chapters:
     title: Unitary groups
   key_equations:
   - name: Lie bracket
-    latex: '[X,Y]=XY-YX'
+    latex: '{{Eq penrose-13-lie-bracket}}'
     section: '13.6'
   - name: unitarity
-    latex: U^\dagger U=I
+    latex: '{{Eq penrose-13-unitarity}}'
     section: '13.9'
   levels:
   - id: nuclear
@@ -438,10 +438,10 @@ chapters:
     title: Symplectic manifolds
   key_equations:
   - name: geodesic equation
-    latex: \frac{d^2x^\mu}{d\tau^2}+\Gamma^\mu_{\alpha\beta}\frac{dx^\alpha}{d\tau}\frac{dx^\beta}{d\tau}=0
+    latex: '{{Eq penrose-14-geodesic-equation}}'
     section: '14.5'
   - name: curvature commutator
-    latex: '[\nabla_\mu,\nabla_\nu]V^\rho=R^\rho{}_{\sigma\mu\nu}V^\sigma'
+    latex: '{{Eq penrose-14-curvature-commutator}}'
     section: '14.4'
   levels:
   - id: planetary
@@ -474,10 +474,10 @@ chapters:
     title: Bundle curvature
   key_equations:
   - name: gauge curvature
-    latex: F=dA+A\wedge A
+    latex: '{{Eq penrose-15-gauge-curvature}}'
     section: '15.8'
   - name: covariant derivative
-    latex: D_\mu=\partial_\mu+A_\mu
+    latex: '{{Eq penrose-15-covariant-derivative}}'
     section: '15.7'
   levels:
   - id: nuclear
@@ -507,7 +507,7 @@ chapters:
     title: Sizes of infinity in physics
   key_equations:
   - name: Cantor theorem
-    latex: '|\mathcal P(S)|>|S|'
+    latex: '{{Eq penrose-16-cantor-theorem}}'
     section: '16.4'
   levels: []
   tt_counterpart:
@@ -525,10 +525,10 @@ chapters:
     title: Spacetime for general relativity
   key_equations:
   - name: Newton equation
-    latex: m\ddot{\mathbf x}=\mathbf F
+    latex: '{{Eq penrose-17-newton-equation}}'
     section: '17.3'
   - name: null cone
-    latex: ds^2=0
+    latex: '{{Eq penrose-17-null-cone}}'
     section: '17.7'
   levels:
   - id: orbital-system
@@ -561,10 +561,10 @@ chapters:
     title: Relativistic energy and momentum
   key_equations:
   - name: Minkowski interval
-    latex: ds^2=c^2dt^2-dx^2-dy^2-dz^2
+    latex: '{{Eq penrose-18-minkowski-interval}}'
     section: '18.1'
   - name: relativistic energy
-    latex: E^2=p^2c^2+m^2c^4
+    latex: '{{Eq penrose-18-relativistic-energy}}'
     section: '18.7'
   levels:
   - id: compact-object
@@ -594,13 +594,13 @@ chapters:
     title: Cosmological constant; Weyl tensor
   key_equations:
   - name: Maxwell equations
-    latex: \nabla_\mu F^{\mu\nu}=\mu_0J^\nu
+    latex: '{{Eq penrose-19-maxwell-equations}}'
     section: '19.2'
   - name: Einstein equation
-    latex: G_{\mu\nu}+\Lambda g_{\mu\nu}=\frac{8\pi G}{c^4}T_{\mu\nu}
+    latex: '{{Eq example-gravity-rubber-sheet-4d-baseline}}'
     section: '19.6'
   - name: Weyl tensor split
-    latex: R_{\mu\nu\rho\sigma}=C_{\mu\nu\rho\sigma}+\text{Ricci terms}
+    latex: '{{Eq penrose-19-weyl-tensor-split}}'
     section: '19.7'
   levels:
   - id: whole-brain-cemi
@@ -639,10 +639,10 @@ chapters:
     title: Lagrangian treatment of fields
   key_equations:
   - name: Euler-Lagrange equation
-    latex: \frac{d}{dt}\frac{\partial L}{\partial \dot q_i}-\frac{\partial L}{\partial q_i}=0
+    latex: '{{Eq penrose-20-euler-lagrange-equation}}'
     section: '20.1'
   - name: Hamilton equations
-    latex: \dot q_i=\frac{\partial H}{\partial p_i},\quad \dot p_i=-\frac{\partial H}{\partial q_i}
+    latex: '{{Eq penrose-20-hamilton-equations}}'
     section: '20.2'
   levels:
   - id: molecular
@@ -681,10 +681,10 @@ chapters:
     title: Probability distribution in a wavefunction
   key_equations:
   - name: Schroedinger equation
-    latex: i\hbar\frac{\partial}{\partial t}\psi=\hat H\psi
+    latex: '{{Eq penrose-21-schroedinger-equation}}'
     section: '21.3'
   - name: Born density
-    latex: \rho(x)=|\psi(x)|^2
+    latex: '{{Eq penrose-21-born-density}}'
     section: '21.9'
   levels:
   - id: quantum-foam
@@ -711,10 +711,10 @@ chapters:
     title: Riemann sphere of two-state systems
   key_equations:
   - name: unitary evolution
-    latex: '|\psi(t)\rangle=U(t)|\psi(0)\rangle'
+    latex: '{{Eq penrose-22-unitary-evolution}}'
     section: '22.4'
   - name: Pauli algebra
-    latex: \sigma_i\sigma_j=\delta_{ij}I+i\epsilon_{ijk}\sigma_k
+    latex: '{{Eq penrose-22-pauli-algebra}}'
     section: '22.8'
   levels:
   - id: quantum-foam
@@ -742,10 +742,10 @@ chapters:
     title: Quantum teleportation
   key_equations:
   - name: Bell state
-    latex: '|\Phi^+\rangle=\frac{|00\rangle+|11\rangle}{\sqrt2}'
+    latex: '{{Eq penrose-23-bell-state}}'
     section: '23.3'
   - name: CHSH bound
-    latex: '|E(a,b)+E(a,b'')+E(a'',b)-E(a'',b'')|\le 2'
+    latex: '{{Eq penrose-23-chsh-bound}}'
     section: '23.3'
   levels:
   - id: quantum-foam
@@ -770,10 +770,10 @@ chapters:
     title: The Dirac equation
   key_equations:
   - name: Klein-Gordon equation
-    latex: (\Box+m^2c^2/\hbar^2)\psi=0
+    latex: '{{Eq penrose-24-klein-gordon-equation}}'
     section: '24.4'
   - name: Dirac equation
-    latex: (i\hbar\gamma^\mu\partial_\mu-mc)\psi=0
+    latex: '{{Eq penrose-24-dirac-equation}}'
     section: '24.7'
   levels:
   - id: quantum-foam
@@ -800,10 +800,10 @@ chapters:
     title: Coloured quarks
   key_equations:
   - name: Standard Model gauge group
-    latex: SU(3)_C\times SU(2)_L\times U(1)_Y
+    latex: '{{Eq penrose-25-standard-model-gauge-group}}'
     section: '25.5'
   - name: Yang-Mills action
-    latex: S_{YM}=-\frac14\int F^a_{\mu\nu}F^{a\mu\nu}\,d^4x
+    latex: '{{Eq penrose-25-yang-mills-action}}'
     section: '25.6'
   levels:
   - id: nuclear
@@ -830,10 +830,10 @@ chapters:
     title: Renormalization
   key_equations:
   - name: path integral
-    latex: Z=\int\mathcal D\phi\,e^{iS[\phi]/\hbar}
+    latex: '{{Eq penrose-26-path-integral}}'
     section: '26.6'
   - name: canonical commutator
-    latex: '[a_{\mathbf p},a^\dagger_{\mathbf q}]=\delta^{(3)}(\mathbf p-\mathbf q)'
+    latex: '{{Eq penrose-26-canonical-commutator}}'
     section: '26.2'
   levels:
   - id: quantum-foam
@@ -864,13 +864,13 @@ chapters:
     title: Conformal diagrams
   key_equations:
   - name: Boltzmann entropy
-    latex: S=k_B\log\Omega
+    latex: '{{Eq penrose-27-boltzmann-entropy}}'
     section: '27.3'
   - name: black-hole entropy
-    latex: S_{BH}=\frac{k_Bc^3A}{4G\hbar}
+    latex: '{{Eq penrose-27-black-hole-entropy}}'
     section: '27.10'
   - name: Friedmann equation
-    latex: H^2=\frac{8\pi G}{3}\rho-\frac{kc^2}{a^2}+\frac{\Lambda c^2}{3}
+    latex: '{{Eq penrose-27-friedmann-equation}}'
     section: '27.11'
   levels:
   - id: compact-object
@@ -903,10 +903,10 @@ chapters:
     title: Cosmological parameters
   key_equations:
   - name: slow-roll Friedmann
-    latex: H^2\simeq\frac{8\pi G}{3}V(\phi)
+    latex: '{{Eq penrose-28-slow-roll-friedmann}}'
     section: '28.4'
   - name: Weyl low-entropy condition
-    latex: C_{\mu\nu\rho\sigma}\approx0\quad\text{near the initial boundary}
+    latex: '{{Eq penrose-28-weyl-low-entropy-condition}}'
     section: '28.8'
   levels:
   - id: galaxy-cluster
@@ -936,10 +936,10 @@ chapters:
     title: Unconventional ontologies
   key_equations:
   - name: density matrix
-    latex: \rho=\sum_i p_i|\psi_i\rangle\langle\psi_i|
+    latex: '{{Eq penrose-29-density-matrix}}'
     section: '29.3'
   - name: unit trace
-    latex: \operatorname{tr}\rho=1
+    latex: '{{Eq penrose-29-unit-trace}}'
     section: '29.3'
   levels:
   - id: quantum-foam
@@ -966,10 +966,10 @@ chapters:
     title: FELIX and related proposals
   key_equations:
   - name: objective-reduction timescale
-    latex: \tau\sim\frac{\hbar}{E_G}
+    latex: '{{Eq penrose-30-objective-reduction-timescale}}'
     section: '30.9'
   - name: Schroedinger-Newton system
-    latex: i\hbar\partial_t\psi=\left(-\frac{\hbar^2}{2m}\nabla^2+m\Phi\right)\psi,\quad \nabla^2\Phi=4\pi Gm|\psi|^2
+    latex: '{{Eq penrose-30-schroedinger-newton-system}}'
     section: '30.12'
   levels:
   - id: quantum-foam
@@ -1001,10 +1001,10 @@ chapters:
     title: D-brane perspective
   key_equations:
   - name: supersymmetry algebra
-    latex: \{Q_\alpha,\bar Q_{\dot\beta}\}=2\sigma^\mu_{\alpha\dot\beta}P_\mu
+    latex: '{{Eq penrose-31-supersymmetry-algebra}}'
     section: '31.3'
   - name: compactification ansatz
-    latex: M^{10}\cong M^4\times K^6
+    latex: '{{Eq penrose-31-compactification-ansatz}}'
     section: '31.14'
   levels:
   - id: string-boundary
@@ -1031,7 +1031,7 @@ chapters:
     title: Spin networks
   key_equations:
   - name: Ashtekar bracket
-    latex: \{A^i_a(x),E^b_j(y)\}=8\pi G\gamma\,\delta^b_a\delta^i_j\delta^{(3)}(x-y)
+    latex: '{{Eq penrose-32-ashtekar-bracket}}'
     section: '32.3'
   levels:
   - id: quantum-foam
@@ -1057,10 +1057,10 @@ chapters:
     title: The non-linear graviton
   key_equations:
   - name: twistor incidence
-    latex: \omega^A=i x^{AA'}\pi_{A'}
+    latex: '{{Eq penrose-33-twistor-incidence}}'
     section: '33.5'
   - name: twistor norm
-    latex: Z^\alpha\bar Z_\alpha=\omega^A\bar\pi_A+\pi_{A'}\bar\omega^{A'}
+    latex: '{{Eq penrose-33-twistor-norm}}'
     section: '33.5'
   levels:
   - id: quantum-foam

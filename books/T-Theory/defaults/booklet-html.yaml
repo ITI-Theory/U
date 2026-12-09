@@ -8,5 +8,6 @@ css: ../../lib/format/site.css
 metadata-files:
   - books.yaml
 filters:
+  - ../../lib/format/ttlib.lua
   - ../../lib/format/usc-tags.lua
   - ../../lib/format/macros.lua

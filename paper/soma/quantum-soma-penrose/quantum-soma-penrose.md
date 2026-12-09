@@ -80,15 +80,10 @@ The gap is not in Planck-scale gravity. It is in **attractor topology**.
 The Soma-Field Model (see `soma-field-paper.md` for the full treatment) represents
 emotional dynamics as a continuous field evolving on a Hopfield energy landscape:
 
-$$H(\mathbf{e}) = -\frac{1}{2}\, \mathbf{e}^\top W\, \mathbf{e} - \mathbf{b}^\top \mathbf{e}$$
+{{Eq hopfield-energy | where="where $\mathbf{e} \in \mathbb{R}^8$ is the emotional state vector over eight modes (Safety, Fear, Curiosity, Awe, Grief, Language, Preverbal, Shame), $W$ is the emotional coupling matrix encoding which modes amplify or suppress each other, and $\mathbf{b}$ is the bias vector encoding intrinsic resting-state preferences."}}
 
 {{Visualize | the-soma-field-model-a-recap | energy-landscape:soma | U="x^4/4 - x^2/2 - b*x"; vary=b:-0.25,0,0.25; x=[-2,2]; xlabel="emotional coordinate $e$"; ylabel="$H$"; label=fig:quantum-soma-energy-recap }} The recap Hamiltonian reduced to one coordinate: coupling creates an attractor landscape and the bias term tilts the preferred basin.
 
-
-where $\mathbf{e} \in \mathbb{R}^8$ is the emotional state vector over eight BRECVEMA
-modes (Safety, Fear, Curiosity, Awe, Grief, Language, Preverbal, Shame), $W$ is the
-emotional coupling matrix encoding which modes amplify or suppress each other, and
-$\mathbf{b}$ is the bias vector encoding intrinsic resting-state preferences.
 
 Under classical Langevin dynamics, the system evolves as:
 

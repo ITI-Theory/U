@@ -1,0 +1,77 @@
+/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
+import UniversalSomaticField
+import Fishing.Gravity
+import Fishing.KleinGordon
+import Fishing.KaluzaKlein
+import TTLib.Equation
+
+/-!
+# The master equation (TTLib equations)
+
+The programme's one equation in its three forms: Helmholtz (oscillation), screened (decay) and
+Klein-Gordon (in time). The census of ISS-128 found documents writing the first and the last with
+one letter `k` for two things; here `k` is a wavenumber and `m` a mass, and each form names the
+Lean that solves it. The forms are related by their cases: Klein-Gordon at a single frequency with
+no mass is Helmholtz with `k = ω/v` (`Fishing.KaluzaKlein.two_signs`); static, it is the screened
+form.
+-/
+
+namespace TTLib.Master
+
+def symG : Symbol := ⟨"G(\\mathbf{x},\\mathbf{x}')",
+  "the field's response at $\\mathbf{x}$ to a unit poke at $\\mathbf{x}'$ (the Green's function)", ""⟩
+def symDelta : Symbol := ⟨"\\delta", "the poke (a unit impulse)", ""⟩
+
+def eqHelmholtz : Equation where
+  id := "master-helmholtz"
+  name := "The master equation, Helmholtz form"
+  family := "master"
+  tex := "(\\nabla^2 + k^2)\\,G(\\mathbf{x},\\mathbf{x}') = -\\delta(\\mathbf{x}-\\mathbf{x}')"
+  symbols := [symG, ⟨"k", "the wavenumber ($\\omega/v$ for a field at one frequency)", ""⟩, symDelta]
+  prose := "A poke at one point answers everywhere as an oscillation: the same operator at every scale, \
+    with $k$ set by the scale's own wave."
+  sources := [.document "P11"]
+  cases := [⟨"three-d", "\\text{in three dimensions}",
+    "G(r) = \\frac{e^{ikr}}{4\\pi r}"⟩]
+  lean := [``SomaField.Universal.greens_fn_is_SHO, ``Fishing.Gravity.wave_solves]
+
+def eqScreened : Equation where
+  id := "master-screened"
+  name := "The master equation, screened form"
+  family := "master"
+  tex := "(\\nabla^2 - m^2)\\,G(\\mathbf{x},\\mathbf{x}') = -\\delta(\\mathbf{x}-\\mathbf{x}')"
+  symbols := [symG, ⟨"m", "the mass of the carrier (its inverse is the response's range)", ""⟩,
+    symDelta]
+  prose := "With a massive carrier the response decays instead of oscillating: a poke reaches about \
+    $1/m$ and fades."
+  sources := [.document "P11"]
+  cases := [
+    ⟨"yukawa", "\\text{in three dimensions}", "G_Y(r) = \\frac{e^{-mr}}{4\\pi r}"⟩,
+    ⟨"coulomb", "m = 0", "G_C(r) = \\frac{1}{4\\pi r}"⟩]
+  lean := [``Fishing.Gravity.yukawa_solves]
+  levels := ["nuclear", "atomic"]
+
+def eqKleinGordon : Equation where
+  id := "master-klein-gordon"
+  name := "The master equation in time, Klein-Gordon form"
+  family := "master"
+  tex := "\\left(\\frac{1}{v^2}\\partial_t^2 - \\nabla^2 + m^2\\right)\\Phi = -J"
+  symbols := [⟨"\\Phi", "the field", ""⟩, ⟨"v", "the propagation speed at the scale", ""⟩,
+    ⟨"m", "the mass", ""⟩, ⟨"J", "the source", ""⟩]
+  prose := "The master equation in time: a plane wave solves it exactly when \
+    $\\omega^2 = v^2(p^2 + m^2)$."
+  sources := [.document "P10", .document "booklet"]
+  cases := [
+    ⟨"one-frequency", "m = 0,\\ \\Phi = \\psi\\cos\\omega t",
+      "(\\nabla^2 + (\\omega/v)^2)\\,\\psi = J"⟩,
+    ⟨"static", "\\partial_t\\Phi = 0", "(\\nabla^2 - m^2)\\,\\Phi = J"⟩]
+  lean := [``Fishing.KleinGordon.dispersion, ``Fishing.KaluzaKlein.kk_reduction,
+    ``Fishing.KaluzaKlein.two_signs]
+
+def all : List Equation := [eqHelmholtz, eqScreened, eqKleinGordon]
+
+end TTLib.Master

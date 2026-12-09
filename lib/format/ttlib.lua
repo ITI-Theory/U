@@ -1,0 +1,105 @@
+-- ttlib.lua (ISS-141, TTLib): an equation cited by id, printed from the model.
+--
+--   {{Eq hopfield-energy}}
+--   {{Eq hopfield-energy | case=no-bias; where=none}}
+--   {{Eq master-helmholtz | tag=1; punct=","; where="where $k$ is the scale's wavenumber."}}
+--   ... the energy {{Eq hopfield-energy}} models ...      (inside a sentence or a table: the equation alone)
+--
+-- The equation's LaTeX and its default "where ..." text come from TTLib (TTLib/data/equations.json, the library's
+-- published data, written by `make ttlib`). Parameters: `case` prints a special case
+-- instead; `where` replaces the default text (Sherlock reads the two against each other), `where=none` drops
+-- it; `tag` numbers the display; `punct` ends it with the sentence's comma or full stop. Alone in its paragraph
+-- the macro is a display with its text; inside a sentence or a table cell, the equation inline. Nothing is copied into the source:
+-- an unknown id, or the export missing, stops the build.
+
+local root = (PANDOC_SCRIPT_FILE or ""):match("^(.-)[\\/]?lib[\\/]format[\\/]ttlib%.lua$") or "."
+if root == "" then root = "." end
+local catalogue
+
+local function load()
+  if catalogue then return catalogue end
+  local path = root .. "/TTLib/data/equations.json"
+  local f = io.open(path, "r")
+  if not f then error("ttlib.lua: " .. path .. " is missing; run `make ttlib` (the TTLib equations' export)") end
+  local list = pandoc.json.decode(f:read("a"), false)
+  f:close()
+  catalogue = {}
+  for _, e in ipairs(list) do catalogue[e.id] = e end
+  return catalogue
+end
+
+-- `id | key=value; key="value with; and spaces"`
+local function parse(body)
+  local id, rest = body:match("^%s*Eq%s+([%w%-%.]+)%s*(.-)%s*$")
+  if not id then error("ttlib.lua: cannot read the macro {{" .. body .. "}}") end
+  local params = {}
+  rest = rest:gsub("^|%s*", "")
+  local i = 1
+  while i <= #rest do
+    local k, j = rest:match("^%s*([%w%-]+)%s*=%s*()", i)
+    if not k then break end
+    local v
+    if rest:sub(j, j) == '"' then
+      local close = rest:find('"', j + 1, true)
+      if not close then error("ttlib.lua: an unclosed quote in {{" .. body .. "}}") end
+      v, i = rest:sub(j + 1, close - 1), close + 1
+    else
+      local stop = rest:find(";", j, true) or (#rest + 1)
+      v, i = rest:sub(j, stop - 1):gsub("%s+$", ""), stop
+    end
+    params[k] = v
+    i = (rest:find("[^;%s]", i)) or (#rest + 1)
+  end
+  return id, params
+end
+
+local function inlines(markdown)
+  local doc = pandoc.read(markdown, "markdown+tex_math_dollars")
+  return doc.blocks[1] and doc.blocks[1].content or pandoc.Inlines {}
+end
+
+local function lookup(body)
+  local id, p = parse(body)
+  local e = load()[id]
+  if not e then error("ttlib.lua: no equation `" .. id .. "` in TTLib (TTLib/data/equations.json)") end
+  local tex = e.tex
+  if p.case then
+    local found
+    for _, c in ipairs(e.cases) do if c.id == p.case then found = c end end
+    if not found then error("ttlib.lua: `" .. id .. "` has no case `" .. p.case .. "`") end
+    tex = found.tex
+  end
+  if p.punct then tex = tex .. p.punct end
+  return e, p, tex
+end
+
+local function render(body)
+  local e, p, tex = lookup(body)
+  if p.tag then tex = tex .. " \\tag{" .. p.tag .. "}" end
+  local blocks = { pandoc.Para { pandoc.Math("DisplayMath", tex) } }
+  local where = p.where or e.where
+  if where ~= "none" and where ~= "" then blocks[#blocks + 1] = pandoc.Para(inlines(where)) end
+  return blocks
+end
+
+local function macro_of(para)
+  if #para.content == 1 and para.content[1].t == "RawInline" and para.content[1].format == "ttlib" then
+    return (para.content[1].text:match("^{{(.*)}}$"))
+  end
+  local text = pandoc.utils.stringify(para)
+  return text:match("^%s*{{%s*(Eq%s.-)}}%s*$")
+end
+
+-- Displays first (a macro alone in its paragraph), then what is left inline.
+function Pandoc(doc)
+  doc = doc:walk { Para = function(para)
+    local body = macro_of(para)
+    if body then return render(body) end
+  end }
+  return doc:walk { RawInline = function(el)
+    if el.format == "ttlib" then
+      local _, _, tex = lookup(el.text:match("^{{(.*)}}$"))
+      return pandoc.Math("InlineMath", tex)
+    end
+  end }
+end

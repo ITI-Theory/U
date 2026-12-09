@@ -8,7 +8,7 @@ response_time_basis: Earth free-oscillation period (0S2, about 54 minutes)
 substrate: planetary interior, atmosphere, and magnetic system
 medium: solid  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: convection, heat flux, and planetary modes
-equation: \rho(D_t\mathbf u)=-\nabla P+\eta\nabla^2\mathbf u+\rho\mathbf g
+equation: '{{Eq level-planetary}}'
 explain:
   cookie:
     text: A planet has heat, air or rock flows, gravity, and magnetic patterns. This level watches slow, whole-planet motion.
@@ -23,7 +23,7 @@ atlas_rows:
   physical: Planetary interior, core, mantle, crust, atmosphere/ocean coupling, and magnetic system.
   field: Thermodynamic convection, heat-flux, geodynamo, atmospheric/oceanic, and normal-mode response.
   mind: Planetary equilibrium and reversal histories are regulatory memory, not planetary consciousness.
-  equation_setting: \rho(D_t\mathbf u)=-\nabla P+\eta\nabla^2\mathbf u+\rho\mathbf g
+  equation_setting: '{{Eq level-planetary}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -40,7 +40,7 @@ former_labels:
   field_atlas: Scale 11-12 Planetary / Mantle
   operator_contract: 11 / PLANETARY
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [gravity, em]
   signs: "none known (the biosphere's chemistry couples; it does not signal)"
   self_talk: no

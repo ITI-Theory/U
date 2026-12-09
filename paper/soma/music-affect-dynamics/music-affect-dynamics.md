@@ -117,7 +117,7 @@ of emotional mode $i$.  The eight modes are: *calm*, *anger/fight*,
 
 ## Energy Function and Attractors
 
-$$H(\mathbf{e}) = -\tfrac{1}{2}\,\mathbf{e}^\top W\,\mathbf{e} - \mathbf{b}^\top\mathbf{e}$$
+{{Eq hopfield-energy | where=none}}
 
 The coupling matrix $W$ (symmetric, negative semi-definite on the basin of each
 attractor) encodes which emotional modes co-activate and which compete.

@@ -66,15 +66,15 @@ One final caution governs every page. Psychiatry has a long history of turning d
 
 Psychiatric language usually begins with clusters: persistent inattention, restricted and repetitive patterns, intrusive memories, avoidance, negative self-concept, emotional dysregulation, sensory differences, social communication differences, dissociation, sleep disturbance, shutdown, meltdowns, executive dysfunction. A field-theoretic language begins with transition rules. It asks how a system moves, not only what can be observed at a moment. This change of grammar is the main contribution of this volume `interpretive`.
 
-An operator in this book is not a hidden essence. It is a rule for response. If an affective state is represented as a vector $e(t)$ and its landscape by a Hopfield energy
+An operator in this book is not a hidden essence. It is a rule for response. If an affective state is represented as a vector $\mathbf{e}(t)$ and its landscape by a Hopfield energy
 
-$$H(e) = -\tfrac12 e^\top W e - b^\top e,$$
+{{Eq hopfield-energy | where=none; punct=","}}
 
-{{Visualize | operator-language-for-psychiatry | energy-landscape:neural | U="-exp(-(x+1.5)^2/0.3) - 0.5*exp(-x^2/0.3) - 0.85*exp(-(x-1.5)^2/0.2)"; x=[-3,3]; xlabel="affective state (illustrative slice)"; ylabel="$H$" }} An illustrative one-dimensional slice through the energy function above: several valleys, each a stable affective state under this reading. The actual number, depth, and position of the valleys are set by the coupling matrix $W$ and bias $b$, which this general form leaves unspecified.
+{{Visualize | operator-language-for-psychiatry | energy-landscape:neural | U="-exp(-(x+1.5)^2/0.3) - 0.5*exp(-x^2/0.3) - 0.85*exp(-(x-1.5)^2/0.2)"; x=[-3,3]; xlabel="affective state (illustrative slice)"; ylabel="$H$" }} An illustrative one-dimensional slice through the energy function above: several valleys, each a stable affective state under this reading. The actual number, depth, and position of the valleys are set by the coupling matrix $W$ and bias $\mathbf{b}$, which this general form leaves unspecified.
 
-then $W$ encodes co-activation and inhibition, $b$ encodes bias, and the field evolves under a gradient term, noise, and input:
+then $W$ encodes co-activation and inhibition, $\mathbf{b}$ encodes bias, and the field evolves under a gradient term, noise, and input:
 
-$$\gamma \dot e = -\nabla H(e) + \sqrt{2D}\,\xi(t) + J(t).$$
+$$\gamma\dot{\mathbf{e}} = -\nabla H(\mathbf{e}) + \sqrt{2D}\,\xi(t) + J(t).$$
 
 {{Visualize | operator-language-for-psychiatry | distribution:neural | pdf="exp(-(-exp(-(x+1.5)^2/0.3) - 0.5*exp(-x^2/0.3) - 0.85*exp(-(x-1.5)^2/0.2))/D)"; D=0.15; x=[-3,3]; xlabel="affective state (illustrative slice)"; ylabel="stationary probability density" }} The stationary (Boltzmann-like) distribution implied by the Langevin equation above over the same illustrative landscape, with input $J(t)=0$ and an illustrative noise level $D=0.15$: the state settles mostly into the deepest well. A larger $D$ (higher effective temperature) would spread the distribution across the wells instead; neither value is measured.
 
@@ -537,9 +537,9 @@ This is the point at which a book on rewiring should end: not with a technique, 
 
 ## The ledger against the model {.unnumbered}
 
-Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.PsychiatryASD`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTLib.Books.PsychiatryASD`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
 
-::: {.model-ledger ledger="TTheory.Books.PsychiatryASD.ledger"}
+::: {.model-ledger ledger="TTLib.Books.PsychiatryASD.ledger"}
 :::
 
 # [T]-Theory Cheatsheet

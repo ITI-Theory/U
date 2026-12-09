@@ -46,12 +46,46 @@ DISALLOWED_EQUATION_PATTERNS = [
 ]
 
 
+# The registry cites TTLib's equations ('{{Eq id}}', '{{Eq id | case=c}}', ISS-141): each is resolved from TTLib's
+# export (`make ttlib`) as the YAML is read, so the app's data holds the LaTeX and Lean is its one source.
+TTLIB_EQUATIONS = REPO_ROOT / "TTLib" / "data" / "equations.json"
+EQ_CITE = re.compile(r"^\{\{\s*Eq\s+([\w.-]+)(?:\s*\|?\s*case\s*=\s*([\w-]+))?\s*\}\}$")
+EQ_INLINE = re.compile(r"\{\{\s*Eq\s+[\w.-]+(?:\s*\|?\s*case\s*=\s*[\w-]+)?\s*\}\}")
+_ttlib: dict[str, Any] | None = None
+
+
+def ttlib_tex(value: Any) -> Any:
+    global _ttlib
+    if isinstance(value, dict):
+        return {k: ttlib_tex(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [ttlib_tex(v) for v in value]
+    if not isinstance(value, str) or not value.startswith("{{"):
+        return value
+    m = EQ_CITE.match(value.strip())
+    if not m:
+        raise ValueError(f"cannot read the TTLib citation {value!r}")
+    if _ttlib is None:
+        if not TTLIB_EQUATIONS.exists():
+            raise SystemExit(f"{TTLIB_EQUATIONS.relative_to(REPO_ROOT)} is missing; run `make ttlib`")
+        _ttlib = {e["id"]: e for e in json.loads(TTLIB_EQUATIONS.read_text(encoding="utf-8"))}
+    e = _ttlib.get(m.group(1))
+    if e is None:
+        raise ValueError(f"no equation {m.group(1)!r} in TTLib")
+    if m.group(2):
+        cases = {c["id"]: c["tex"] for c in e["cases"]}
+        if m.group(2) not in cases:
+            raise ValueError(f"TTLib's {m.group(1)!r} has no case {m.group(2)!r}")
+        return cases[m.group(2)]
+    return e["tex"]
+
+
 def load_yaml(path: Path) -> dict[str, Any]:
     with path.open("r", encoding="utf-8") as handle:
         data = yaml.safe_load(handle) or {}
     if not isinstance(data, dict):
         raise ValueError(f"{path}: expected a YAML mapping")
-    return data
+    return ttlib_tex(data)
 
 
 def slugify(value: str) -> str:
@@ -155,7 +189,11 @@ def extract_front_matter_field(path: Path, key: str) -> Any:
     data = yaml.safe_load(match.group(1)) or {}
     if not isinstance(data, dict):
         return None
-    return data.get(key)
+    value = data.get(key)
+    # an equation the prose cites from TTLib ({{Eq id}}), as the reader sees it: inline LaTeX
+    if isinstance(value, str):
+        value = EQ_INLINE.sub(lambda m: "$" + ttlib_tex(m.group(0)) + "$", value)
+    return value
 
 
 def validate_equation(value: Any, location: str, errors: list[str]) -> None:
@@ -249,10 +287,10 @@ def load_registry() -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[di
             if not isinstance(rhyme, dict) or rhyme.get("motion") not in ("sliding-plates", "debris-ring") \
                     or rhyme.get("with") not in known or rhyme.get("with") == level_id or not rhyme.get("note"):
                 errors.append(f"{path.relative_to(REPO_ROOT)}: rhyme needs motion (sliding-plates | debris-ring), with (another level id) and note")
-        lean_tau = LEAN_RESPONSE.get(level_id)  # ISS-142: TTheory/Reading.lean's floorResponseExp copies response_time
+        lean_tau = LEAN_RESPONSE.get(level_id)  # ISS-142: TTLib/Reading.lean's floorResponseExp copies response_time
         rt = re.match(r"10\^(-?\d+) s$", str(level.get("response_time", "")))
         if lean_tau is not None and (not rt or int(rt.group(1)) != lean_tau):
-            errors.append(f"{path.relative_to(REPO_ROOT)}: response_time {level.get('response_time')} differs from TTheory/Reading.lean's floorResponseExp ({lean_tau})")
+            errors.append(f"{path.relative_to(REPO_ROOT)}: response_time {level.get('response_time')} differs from TTLib/Reading.lean's floorResponseExp ({lean_tau})")
         if level.get("medium") not in MEDIA:  # ISS-158: the state of matter the vessel moves through at this level
             errors.append(f"{path.relative_to(REPO_ROOT)}: medium must be one of {', '.join(MEDIA)}")
         level["resolved_sources"] = resolve_sources(level.get("sources", []), papers)
@@ -898,7 +936,7 @@ def textbook_label_levels() -> tuple[dict[str, str], dict[str, str]]:
     return level_of, chapter_of
 
 
-# The master equation's sign by floor (TTheory/Reading.lean, the author 1 Dec: "so it's auto?"): a level's form is
+# The master equation's sign by floor (TTLib/Reading.lean, the author 1 Dec: "so it's auto?"): a level's form is
 # read off its own equation; for the model's floors it must agree with the Lean table, which is the source.
 FORM_RULES = [
     ("screened", [r"e\^\{-m", r"-\\lambda\^\{-2\}", r"\\nabla\^2-k"]),
@@ -915,7 +953,7 @@ def field_form(equation: str) -> str:
 
 
 def annotate_forms(levels: list[dict[str, Any]]) -> None:
-    lean = REPO_ROOT / "TTheory" / "Reading.lean"
+    lean = REPO_ROOT / "TTLib" / "Reading.lean"
     src = lean.read_text(encoding="utf-8") if lean.exists() else ""
     block = lambda start, end: src[src.find(start):src.find(end, src.find(start))] if start in src else ""
     row = r'\| "([a-z-]+)" => \.(\w+)'
@@ -925,12 +963,12 @@ def annotate_forms(levels: list[dict[str, Any]]) -> None:
     for level in levels:
         form = field_form(str(level.get("equation", "")))
         if level["id"] in table and table[level["id"]] != form:
-            wrong.append(f"{level['id']}: its equation reads {form}, TTheory/Reading.lean says {table[level['id']]}")
+            wrong.append(f"{level['id']}: its equation reads {form}, TTLib/Reading.lean says {table[level['id']]}")
         level["form"] = table.get(level["id"], form)
         if level["id"] in ranks:
             level["rank"] = ranks[level["id"]]
     if wrong:
-        raise SystemExit("the sign by floor disagrees with the Lean (TTheory/Reading.lean):\n  " + "\n  ".join(wrong))
+        raise SystemExit("the sign by floor disagrees with the Lean (TTLib/Reading.lean):\n  " + "\n  ".join(wrong))
 
 
 def load_currents() -> dict[str, Any]:
@@ -1160,8 +1198,8 @@ def load_hubs(level_ids: set[str]) -> dict[str, Any]:
 
 
 MEDIA = ("gas", "surface", "liquid", "solid", "plasma", "vacuum", "particle")
-# TTheory/Reading.lean's floorResponseExp (ISS-142: the damping per floor, gamma = 2/tau), read here so the two agree
-LEAN_RESPONSE = {k: int(v) for k, v in re.findall(r'\| "([a-z-]+)" => (-?\d+)', (REPO_ROOT / "TTheory" / "Reading.lean").read_text(encoding="utf-8").split("def floorResponseExp", 1)[1].split("| _ =>", 1)[0])}
+# TTLib/Reading.lean's floorResponseExp (ISS-142: the damping per floor, gamma = 2/tau), read here so the two agree
+LEAN_RESPONSE = {k: int(v) for k, v in re.findall(r'\| "([a-z-]+)" => (-?\d+)', (REPO_ROOT / "TTLib" / "Reading.lean").read_text(encoding="utf-8").split("def floorResponseExp", 1)[1].split("| _ =>", 1)[0])}
 
 
 def load_strata(levels: list[dict[str, Any]]) -> dict[str, Any]:

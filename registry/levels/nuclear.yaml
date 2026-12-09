@@ -8,7 +8,7 @@ response_time_basis: strong-interaction time scale
 substrate: quark, gluon, and hadron system
 medium: particle  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: short-range nuclear response
-equation: G_Y(r)=\frac{e^{-mr}}{4\pi r}
+equation: '{{Eq master-screened | case=yukawa}}'
 explain:
   cookie:
     text: Inside atoms, tiny particles stick together using very short-range forces. A small poke only reaches a very short
@@ -24,7 +24,7 @@ atlas_rows:
   physical: Quarks, gluons, baryons, and short-range confinement inside hadrons and nuclei.
   field: Colour/QCD interaction field, approximated here by a massive short-range Green response.
   mind: 'The S-matrix is the bounded information object: it records possible scattering outcomes, not subjective experience.'
-  equation_setting: G_Y(r)=\frac{e^{-mr}}{4\pi r}
+  equation_setting: '{{Eq master-screened | case=yukawa}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -42,7 +42,7 @@ former_labels:
   field_atlas: Scale 2 Nuclear / Quark-Gluon
   operator_contract: 02 / NUCLEAR
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [strong, weak]
   signs: "none"
   self_talk: no

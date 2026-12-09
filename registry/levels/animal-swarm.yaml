@@ -8,7 +8,7 @@ response_time_basis: turning wave crossing a flock or school
 substrate: agents, animal flock, or active-matter swarm
 medium: gas  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: alignment and collective velocity field
-equation: \partial_t\mathbf v+\lambda(\mathbf v\cdot\nabla)\mathbf v=-\nabla P+D_T\nabla^2\mathbf v
+equation: '{{Eq level-animal-swarm}}'
 explain:
   cookie:
     text: A flock or swarm can move together even though each animal is separate. This level studies the group pattern, not
@@ -24,7 +24,7 @@ atlas_rows:
   physical: Individual birds, fish, insects, drones, or agents moving in three-dimensional space.
   field: Active-matter velocity and alignment field propagated through local neighbour interactions.
   mind: Swarm intelligence means collective pattern selection and distributed decision structure, not a literal group subject.
-  equation_setting: \partial_t\mathbf v+\lambda(\mathbf v\cdot\nabla)\mathbf v=-\nabla P+D_T\nabla^2\mathbf v
+  equation_setting: '{{Eq level-animal-swarm}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -41,7 +41,7 @@ former_labels:
   field_atlas: Scale 7 Animal Swarm / Murmuration
   operator_contract: 08 / ANIMAL SWARM
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [em, gravity]
   signs: "cues (alarm calls, pheromones, motion)"
   self_talk: no

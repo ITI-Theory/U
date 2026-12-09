@@ -40,23 +40,21 @@ Any phrase that makes this volume sound like a practice manual needs immediate q
 
 Trauma science already has a rich vocabulary. Clinicians speak of arousal, avoidance, intrusive re-experiencing, dissociation, attachment, shame, procedural memory, defensive response, and relational repair. Developmental clinicians speak of right-brain maturation, mentalisation, disorganised attachment, and the long afterlife of early adversity [@schore2001]. Somatic traditions speak of bodily tracking, movement, orienting, titration, pendulation, and the felt sense [@levine2010; @ogden2006]. Polyvagal theory has given many practitioners a vivid language of ventral, sympathetic, and dorsal states [@porges2011], while critics have challenged its anatomical and phylogenetic claims, including the interpretation of respiratory sinus arrhythmia as a direct vagal index, and urged a more cautious reading [@grossman2007toward]. Cognitive and behavioural traditions retain the discipline of explicit formulation, exposure, skills, and outcome measurement. EMDR, trauma-focused CBT, narrative approaches, psychodynamic work, phase-based care, and body-oriented therapies already form a heterogeneous field. SFT enters this field not as a replacement but as a proposed cross-language model (`open-hypothesis`).
 
-The proposal is that the familiar word "stuck" can be made mathematically sharper. In SFT, an affective state is represented by a finite vector $e(t)$ moving in an energy landscape,
+The proposal is that the familiar word "stuck" can be made mathematically sharper. In SFT, an affective state is represented by a finite vector $\mathbf{e}(t)$ moving in an energy landscape,
 
-$$
-H(e) = -\tfrac12 e^\top W e - b^\top e,
-$$
+{{Eq hopfield-energy | where=none; punct=","}}
 
-{{Visualize | introduction-a-map-that-must-not-become-a-protocol | energy-landscape:soma | U="-exp(-(x+1.5)^2/0.3) - 0.5*exp(-x^2/0.3) - 0.85*exp(-(x-1.5)^2/0.2)"; x=[-3,3]; xlabel="affective state (illustrative slice)"; ylabel="$H$" }} An illustrative one-dimensional slice through the energy function above: several valleys, each a candidate stable affective state under this reading. The actual number, depth, and position of the valleys are set by the coupling matrix $W$ and bias $b$, which this general form leaves unspecified.
+{{Visualize | introduction-a-map-that-must-not-become-a-protocol | energy-landscape:soma | U="-exp(-(x+1.5)^2/0.3) - 0.5*exp(-x^2/0.3) - 0.85*exp(-(x-1.5)^2/0.2)"; x=[-3,3]; xlabel="affective state (illustrative slice)"; ylabel="$H$" }} An illustrative one-dimensional slice through the energy function above: several valleys, each a candidate stable affective state under this reading. The actual number, depth, and position of the valleys are set by the coupling matrix $W$ and bias $\mathbf{b}$, which this general form leaves unspecified.
 
 with noisy dynamics of the general Langevin form
 
 $$
-\gamma\dot e = -\nabla H(e) + \sqrt{2D}\,\xi(t) + J(t).
+\gamma\dot{\mathbf{e}} = -\nabla H(\mathbf{e}) + \sqrt{2D}\,\xi(t) + J(t).
 $$
 
 {{Visualize | introduction-a-map-that-must-not-become-a-protocol | distribution:soma | pdf="exp(-(-exp(-(x+1.5)^2/0.3) - 0.5*exp(-x^2/0.3) - 0.85*exp(-(x-1.5)^2/0.2))/D)"; D=0.15; x=[-3,3]; xlabel="affective state (illustrative slice)"; ylabel="stationary probability density" }} The stationary (Boltzmann-like) distribution implied by the Langevin equation above over the same illustrative landscape, with perturbation $J(t)=0$ and an illustrative noise level $D=0.15$: the state settles mostly into the deepest well. A larger $D$ (a higher effective temperature) would spread the distribution across the wells instead; neither value is measured.
 
-Here $W$ encodes coupling among affective dimensions, $b$ encodes bias, $D/\gamma$ acts like an effective temperature, $\xi(t)$ represents fluctuation, and $J(t)$ is an external or volitional perturbation (`derived-under-assumptions`). For clinical readers, the point is not the equation itself. The point is the kind of question it makes possible. Does a person return to the same state because of meaning, memory, habit, autonomic constraint, relational expectation, physiological load, or some coupled mixture? What counts as a local skill, what counts as a landscape change, and what would longitudinal evidence look like?
+Here $W$ encodes coupling among affective dimensions, $\mathbf{b}$ encodes bias, $D/\gamma$ acts like an effective temperature, $\xi(t)$ represents fluctuation, and $J(t)$ is an external or volitional perturbation (`derived-under-assumptions`). For clinical readers, the point is not the equation itself. The point is the kind of question it makes possible. Does a person return to the same state because of meaning, memory, habit, autonomic constraint, relational expectation, physiological load, or some coupled mixture? What counts as a local skill, what counts as a landscape change, and what would longitudinal evidence look like?
 
 The trauma-well image is the most accessible entry point. A trauma well is a deep attractor basin in a model landscape. A trigger is not simply an idea that causes distress; it is a perturbation that may push the system into a basin whose exit costs more energy than the person can recruit at that moment (`interpretive`). This is close to ordinary clinical wisdom. Many clients describe being "back there", "swallowed", "gone", or "unable to choose". The field model tries to translate those reports into a research vocabulary: basin depth, basin width, curvature, barrier height, memory kernel, coupling, and temperature (`open-hypothesis`).
 
@@ -102,7 +100,7 @@ ICD-11 C-PTSD offers a fourth caution. The diagnosis recognises that chronic int
 
 The model is strongest when it supports pluralism. In real services, qualified assessment may identify needs involving safety, medical care, psychological treatment, medication, peer support, housing, legal advocacy, occupational accommodation, creative practice, or time. A mathematical model cannot decide or prioritise these needs. It can, at best, help researchers ask why some sequences of support alter state-transition probabilities and others do not. In that sense, the field model belongs to clinical science before it belongs to clinical practice (`open-hypothesis`).
 
-A fair clinical science reading of SFT has five layers. First, there is phenomenology: testimony about what it is like to have affect present below language. Second, there is construct modelling: variables such as $e(t)$, $W$, $T_{\text{eff}}$, $K(t)$, and $J(t)$. Third, there is formal consistency: whether the equations and Lean definitions do what the prose says. Fourth, there is simulation: whether toy systems show predicted transitions. Fifth, there is empirical validation: whether human data support the constructs in a way that changes prediction (`interpretive`). Most of the programme currently lives in the first four layers. Clinical authority would require the fifth.
+A fair clinical science reading of SFT has five layers. First, there is phenomenology: testimony about what it is like to have affect present below language. Second, there is construct modelling: variables such as $\mathbf{e}(t)$, $W$, $T_{\text{eff}}$, $K(t)$, and $J(t)$. Third, there is formal consistency: whether the equations and Lean definitions do what the prose says. Fourth, there is simulation: whether toy systems show predicted transitions. Fifth, there is empirical validation: whether human data support the constructs in a way that changes prediction (`interpretive`). Most of the programme currently lives in the first four layers. Clinical authority would require the fifth.
 
 This layering prevents two opposite errors. The sceptical error is to dismiss the field model because it begins with testimony and analogy. Many useful models begin in phenomenology and analogy. The enthusiastic error is to treat formal elegance as clinical evidence. Mathematics can organise hypotheses; it cannot substitute for outcome data, safety monitoring, cultural competence, or patient choice. A good SFT research programme should be ambitious in modelling and conservative in claims (`interpretive`).
 
@@ -360,11 +358,11 @@ Taken together, these vignettes show the right use of SFT at this stage. The mod
 
 This glossary is included to prevent the most common misreadings. Each term is a research construct unless the context says otherwise. None is an assessment instruction.
 
-**Affect vector $e(t)$.** A finite representation of the person's current affective configuration. It may include dimensions such as fear, anger, grief, calm, shame, interest, or bodily activation depending on the model. It is not the person's real inner life; it is a coordinate choice (`derived-under-assumptions`).
+**Affect vector $\mathbf{e}(t)$.** A finite representation of the person's current affective configuration. It may include dimensions such as fear, anger, grief, calm, shame, interest, or bodily activation depending on the model. It is not the person's real inner life; it is a coordinate choice (`derived-under-assumptions`).
 
 **Coupling matrix $W$.** A model of how affective dimensions influence one another. Positive coupling means co-activation in the model; negative coupling means inhibition. In clinical language, $W$ can represent why shame amplifies withdrawal, why fear inhibits curiosity, or why calm supports social contact. In research language, $W$ must be estimated from data and may not be identifiable in simple designs (`open-hypothesis`).
 
-**Bias $b$.** A baseline tilt in the landscape. Social context, temperament, pain, sleep, medication, developmental history, and current threat may all contribute to bias terms. The concept helps avoid treating every state as a free choice. It should not be used to imply destiny (`interpretive`).
+**Bias $\mathbf{b}$.** A baseline tilt in the landscape. Social context, temperament, pain, sleep, medication, developmental history, and current threat may all contribute to bias terms. The concept helps avoid treating every state as a free choice. It should not be used to imply destiny (`interpretive`).
 
 **Attractor.** A recurrent state or state family toward which the system tends to move. Attractors can be helpful, harmful, protective, costly, or mixed. Regulated calm can be an attractor; so can shame, vigilance, collapse, or compulsive appeasement. Naming an attractor does not explain it; it marks a pattern to investigate (`open-hypothesis`).
 
@@ -597,7 +595,7 @@ This is the minimum standard for a trauma-facing theory in clinical research (`i
 |---|---|---|
 | This volume is a research and educational model, not a clinical treatment manual. | `interpretive` | This volume |
 | Trauma wells model recurrent state capture as attractor basins rather than failures of will. | `open-hypothesis` | *The Soma-Field*; this volume's trauma-topology chapters |
-| $H(e)=-\tfrac12 e^\top W e-b^\top e$ is the finite Hopfield-style energy form used by SFT. | `kernel-verified` | *The Soma-Field* |
+| {{Eq hopfield-energy}} is the finite Hopfield-style energy form used by SFT. | `kernel-verified` | *The Soma-Field* |
 | Effective temperature is a formal analogue for flexibility, rigidity, and volatility, not a validated clinical biomarker. | `open-hypothesis` | *The Missing Limbic Layer*; this volume |
 | Somatic injection is a proposed mechanism class for bodily perturbation, not evidence for any specific intervention. | `open-hypothesis` | *Field Notes from the Inside*; this volume |
 | Polyvagal categories may be used as clinical state-language only with caveats about scientific debate. | `interpretive` | Porges 2011; Grossman and Taylor literature |
@@ -620,9 +618,9 @@ This is the minimum standard for a trauma-facing theory in clinical research (`i
 
 ## The ledger against the model {.unnumbered}
 
-Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.ClinicalPsychology`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTLib.Books.ClinicalPsychology`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
 
-::: {.model-ledger ledger="TTheory.Books.ClinicalPsychology.ledger"}
+::: {.model-ledger ledger="TTLib.Books.ClinicalPsychology.ledger"}
 :::
 
 # [T]-Theory Cheatsheet

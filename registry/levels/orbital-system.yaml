@@ -8,7 +8,7 @@ response_time_basis: orbital period (one year)
 substrate: orbital-system graph
 medium: vacuum  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: gravitational Coulomb response
-equation: G_{12}(r)=-\frac{Gm}{r}
+equation: '{{Eq level-orbital-system}}'
 explain:
   cookie:
     text: An orbital system is made of bodies falling around each other under gravity. The equation is a simple way to describe
@@ -24,7 +24,7 @@ atlas_rows:
   physical: Bodies in orbital relation under gravity at solar-system or satellite-system scale.
   field: Newtonian gravitational potential and orbital response to mass distribution.
   mind: Orbital memory is conserved trajectory structure and resonance history, not cognition.
-  equation_setting: G_{12}(r)=-\frac{Gm}{r}
+  equation_setting: '{{Eq level-orbital-system}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -39,7 +39,7 @@ former_labels:
   field_atlas: inside Scale 13-15 range
   operator_contract: 12 / ORBITAL
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [gravity]
   signs: "none"
   self_talk: no

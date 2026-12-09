@@ -243,7 +243,7 @@ dynamics when its hypotheses are preserved:
 The model represents emotional attractor dynamics with the canonical Hopfield
 energy-function form. The energy function is:
 
-$$H(\mathbf{e}) = -\tfrac{1}{2}\mathbf{e}^{\top} W \mathbf{e} - \mathbf{b}^{\top}\mathbf{e}$$
+{{Eq hopfield-energy | where=none}}
 
 {{Visualize | five-co-identifications | energy-landscape:soma | U="0.25*x^4 - x^2"; x=[-2,2]; expect_minima="-1.414,1.414"; xlabel="one emotional coordinate"; ylabel="illustrative Hopfield energy" }} A one-dimensional slice of the Hopfield energy idea in the equation: two local minima stand in for attractor states separated by an energy barrier. The curve is illustrative; the renderer checked the two minima of this chosen slice.
 

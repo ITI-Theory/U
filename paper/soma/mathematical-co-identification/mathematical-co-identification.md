@@ -425,7 +425,7 @@ corresponding to stable emotional states.
 
 **Typeverse search result:** The Hopfield energy / Ising Hamiltonian:
 
-$$H(\mathbf{e}) = -\frac{1}{2}\mathbf{e}^\top W \mathbf{e} - \boldsymbol{\theta}\cdot\mathbf{e}$$
+{{Eq hopfield-energy}}
 
 {{Visualize | co-identification-ii-the-attractor-landscape-as-ising-hamiltonian | energy-landscape:neural | U="-exp(-(x+1.6)^2/0.3) - 0.6*exp(-x^2/0.3) - 0.9*exp(-(x-1.6)^2/0.15)"; x=[-3,3] }} An illustrative one-dimensional slice through the energy function above: several valleys, each a stable emotional state under the Hopfield/Ising identification; the actual number, depth and position of the valleys are set by the weight matrix $W$ and bias $\boldsymbol\theta$, which this general form leaves unspecified.
 

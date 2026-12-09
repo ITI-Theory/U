@@ -8,7 +8,7 @@ response_time_basis: structure growth time (billions of years)
 substrate: cosmic filaments
 medium: vacuum  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: BAO / web connectivity kernel
-equation: (\partial_\eta^2+2\mathcal H\partial_\eta-c_s^2\nabla^2)G_{18}=\delta^{(4)}
+equation: '{{Eq level-cosmic-filaments}}'
 explain:
   cookie:
     text: Cosmic filaments are giant threads in the web of galaxies. They show where matter gathers on very large scales.
@@ -23,7 +23,7 @@ atlas_rows:
   physical: Large-scale matter filaments connecting clusters across the cosmic web.
   field: Cosmological perturbation response along filamentary dark-matter and baryonic structure.
   mind: Filament memory is the preserved topology of primordial perturbations and later clustering, not cognition.
-  equation_setting: (\partial_\eta^2+2\mathcal H\partial_\eta-c_s^2\nabla^2)G_{18}=\delta^{(4)}
+  equation_setting: '{{Eq level-cosmic-filaments}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -40,7 +40,7 @@ former_labels:
   field_atlas: Scale 18-20 Cosmic Web
   operator_contract: 18 / FILAMENTS
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [gravity]
   signs: "none"
   self_talk: no

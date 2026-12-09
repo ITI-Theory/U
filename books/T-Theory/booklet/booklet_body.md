@@ -31,7 +31,7 @@ Green's function of a tensor field derived from M-theory compactification.
 $$(\nabla^2 + k^2)\,G(x,x') = -\delta^3(x-x')$$
 
 **Time-dependent form** (its static limit: $k$ a mass, screened floors; $k = 0$ on gravity's, where both agree;
-each floor's own: `TTheory.Reading`):
+each floor's own: `TTLib.Reading`):
 $$\left(\frac{1}{v_s^2}\partial_t^2 - \nabla^2 + k^2\right)\Phi_{\mu\nu}(x,t) = -J_{\mu\nu}(x,t)$$
 
 **Retarded propagator** — causal, $\tau = t - t' > 0$:
@@ -90,7 +90,8 @@ human-scale emotional operators to a galaxy.
 # III · Attractor Dynamics
 
 **Hopfield energy landscape:**
-$$H(\mathbf{e}) = -\tfrac{1}{2}\mathbf{e}^\top W\mathbf{e}$$
+
+{{Eq hopfield-energy | case=no-bias; where=none}}
 
 Emotional states are attractor basins; trauma wells are deep minima (depth holds them, not narrowness);
 therapeutic change is landscape modification.

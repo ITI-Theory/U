@@ -17,7 +17,7 @@ procedures:
   - { id: views, what: "the issues by view (the author's desk first)", run: ["python sherlock/usc.py view", "HAL remind"], doc: docs/agent/views/author.md }
   - { id: freeze, what: "freeze a document's claims (an affidavit in registry/affidavits) and check them", run: ["python sherlock/registry.py check", "make -C sherlock check"], doc: docs/SHERLOCK.md }
   - { id: ledger, what: "the documents' ledgers against the Lean model", run: ["make -C sherlock ledger"], doc: docs/SHERLOCK.md }
-  - { id: lean, what: "the Lean model (one module, all of it, the census; at most two Lean processes)", run: ["lake build TTheory", "lake env lean TTheory/Census.lean", "make lean-seq"], doc: docs/BUILD.md }
+  - { id: lean, what: "the Lean model (one module, all of it, the census; at most two Lean processes)", run: ["lake build TTLib", "lake env lean TTLib/Census.lean", "make lean-seq"], doc: docs/BUILD.md }
   - { id: fishing, what: "Sherlock's fishing: the ledger, the bait, the catches as rows", run: ["make -C sherlock fishing", "make -C sherlock bait-floors"], doc: docs/SHERLOCK.md }
   - { id: verification, what: "the verification report from the model's export", run: ["make -C sherlock verification"], doc: docs/VERIFICATION.md }
   - { id: usm-data, what: "the app's data from the model (and the books' layers)", run: ["make -C sherlock usm-data", "make -C sherlock book-floors"], doc: docs/ARCHITECTURE.md }
@@ -38,6 +38,7 @@ procedures:
   - { id: lexicon, what: "NextKB's words for the Any map's classes, in Lean (ASK SHERLOCK's words, LIVE)", run: ["make -C sherlock anymap"], doc: docs/agent/HOWTO.md#anymap }
   - { id: thread-card, what: "a thread's card in the graph: what was said, where in the chat (the bridge reads Me)", run: ["npm run check:graph"], doc: docs/agent/HOWTO.md#bridge }
   - { id: sitemap, what: "every page, role and room reachable, no dead end (the site map in Lean)", run: ["make -C sherlock sitemap"], doc: docs/agent/HOWTO.md#app }
+  - { id: ttlib, what: "an equation once in TTLib, cited by id ({{Eq id}}); its export the library's data; the copies found", run: ["make ttlib", "make ttlib-check", "python sherlock/equations.py ttlib"], doc: docs/agent/HOWTO.md#ttlib }
   - { id: usm, what: "the USM's model: levels, places, rooms, journeys and THE RULES in Lean; usm.json for the app", run: ["make -C sherlock usm"], doc: docs/agent/HOWTO.md#usm }
   - { id: thinkers, what: "the books against the visuals, both ways: the gaps pinned in Lean", run: ["make -C sherlock thinkers"], doc: docs/SHERLOCK.md }
   - { id: reading, what: "a set of papers read against the books: each once, anchors standing, counts (Lean)", run: ["make -C sherlock reading"], doc: docs/agent/HOWTO.md#reading }

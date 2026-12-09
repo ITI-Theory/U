@@ -28,11 +28,11 @@ The caution must come first. [T]-Theory does not prove jurisprudence in Lean. Th
 
 The legal reader may find the field vocabulary foreign, yet law already thinks in comparable forms. Jurists speak of legal positions, powers, immunities, liabilities, burdens, presumptions, standards, doctrines, thresholds, tests, exceptions, chilling effects, safe harbours, channels, barriers, remedies, and institutional competence. Hohfeld's analysis of jural relations is not topological, but it already insists that legal terms have a relational structure: a claim correlates with a duty, a liberty with a no-right, a power with a liability, an immunity with a disability. [@hohfeld1919fundamental; T]-Theory begins from the same relational instinct and asks whether a more dynamic geometry can be put underneath it `interpretive`.
 
-The central legal image is the attractor landscape. In the Soma Field Theory engine, an affective or social state can be represented by a vector $e(t)$ moving over an energy function,
+The central legal image is the attractor landscape. In the Soma Field Theory engine, an affective or social state can be represented by a vector $\mathbf{e}(t)$ moving over an energy function,
 
-$$H(e) = -\tfrac12 e^\top W e - b^\top e.$$
+{{Eq hopfield-energy | where=none; punct="."}}
 
-{{Visualize | introduction-what-law-does-to-a-field | energy-landscape:generic | U="-exp(-(x+1.5)^2/0.3) - 0.7*exp(-x^2/0.25) - 0.9*exp(-(x-1.5)^2/0.2)"; x=[-3,3]; xlabel="institutional-social state (illustrative slice)"; ylabel="$H$" }} An illustrative one-dimensional slice through the energy function above: several valleys, each a stable institutional configuration under this reading. The actual number, depth, and position of the valleys are set by the coupling matrix $W$ and bias $b$, which this general form leaves unspecified.
+{{Visualize | introduction-what-law-does-to-a-field | energy-landscape:generic | U="-exp(-(x+1.5)^2/0.3) - 0.7*exp(-x^2/0.25) - 0.9*exp(-(x-1.5)^2/0.2)"; x=[-3,3]; xlabel="institutional-social state (illustrative slice)"; ylabel="$H$" }} An illustrative one-dimensional slice through the energy function above: several valleys, each a stable institutional configuration under this reading. The actual number, depth, and position of the valleys are set by the coupling matrix $W$ and bias $\mathbf{b}$, which this general form leaves unspecified.
 
 Stable configurations are basins; barriers separate them; perturbations may push the system from one basin to another. In the legal translation, the state vector is not a person's private emotion alone. It is a high-dimensional institutional-social vector: distribution of expectations, compliance, enforcement, judicial signals, administrative practice, social trust, perceived legitimacy, economic incentives, and available remedies. This is not yet an operational state space. It is a modelling proposal `open-hypothesis`.
 
@@ -574,9 +574,9 @@ The next legal task is not another slogan but a pilot study. Choose one right, o
 
 ## The ledger against the model {.unnumbered}
 
-Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTheory.Books.Law`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
+Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTLib.Books.Law`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
 
-::: {.model-ledger ledger="TTheory.Books.Law.ledger"}
+::: {.model-ledger ledger="TTLib.Books.Law.ledger"}
 :::
 
 # [T]-Theory Cheatsheet

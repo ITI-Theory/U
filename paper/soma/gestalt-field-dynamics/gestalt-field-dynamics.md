@@ -120,7 +120,9 @@ To prevent this co-identification from collapsing into pseudo-scientific abstrac
 
 * **Type 0 (Individual Somatic Data):** Discrete physiological metrics (heart-rate variability, cortisol levels, muscular contraction vectors).
 * **Type 1 (Somatic Fields / Attractor Nets):** The global coupling matrix ($W$) and bias vectors ($\mathbf{b}$) defining the Hopfield energy function of the organism:
-  $$H(\mathbf{e}) = -\tfrac{1}{2}\mathbf{e}^{\top} W \mathbf{e} - \mathbf{b}^{\top}\mathbf{e}$$
+
+  {{Eq hopfield-energy | where=none}}
+
 * **Type 2 (Topological Spaces):** The global boundary conditions and holonomy groups ($G_2$) constraining the trajectories of Type 1 fields.
 
 {{Visualize | epistemological-grounding-russellian-neutral-monism-and-type-theory | contour-map:soma | f="0.5*(x^2 + y^2) - 0.6*x*y - 0.2*x - 0.1*y"; x=[-1.5,2]; y=[-1.5,2]; downhill=true; xlabel="$e_1$"; ylabel="$e_2$"; zlabel="$H$" }} The Hopfield energy $H$ of two coupled modes with $W_{11} = W_{22} = -1$, $W_{12} = W_{21} = 0.6$ and $\mathbf{b} = (0.2, 0.1)$: one basin, and the arrows point downhill. Illustrative values.

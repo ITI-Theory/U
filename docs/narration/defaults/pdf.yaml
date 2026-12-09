@@ -11,6 +11,7 @@ variables:
   fontsize: 12pt
   sansfont: TeX Gyre Heros
 filters:
+  - ../../lib/format/ttlib.lua
   - ../../lib/format/usc-tags.lua
   - filters/narrator.lua
   - ../../lib/format/unicode-glyphs.lua

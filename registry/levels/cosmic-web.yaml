@@ -8,7 +8,7 @@ response_time_basis: Hubble time
 substrate: full cosmological boundary
 medium: vacuum  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: retarded light-cone propagator
-equation: G_{20}(x,x')=\frac{\theta(t-t')\delta((x-x')^2)}{2\pi}
+equation: '{{Eq level-cosmic-web}}'
 explain:
   cookie:
     text: The cosmic web is the largest pattern of galaxies, filaments, and empty spaces. The model treats it as a structure
@@ -24,7 +24,7 @@ atlas_rows:
   physical: Full large-scale web of clusters, filaments, voids, and horizon-scale boundary structure.
   field: Retarded gravitational/light-cone propagator over the connected cosmic web.
   mind: The web topology records initial conditions and clustering history; claims beyond that are interpretive.
-  equation_setting: G_{20}(x,x')=\frac{\theta(t-t')\delta((x-x')^2)}{2\pi}
+  equation_setting: '{{Eq level-cosmic-web}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -43,7 +43,7 @@ former_labels:
   field_atlas: Scale 20 in dial title
   operator_contract: 20 / COSMIC WEB
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [gravity]
   signs: "none"
   self_talk: no

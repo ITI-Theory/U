@@ -8,7 +8,7 @@ response_time_basis: neutron-star spin or black-hole ringdown (milliseconds)
 substrate: compact object boundary
 medium: vacuum  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft
 field: quasi-normal mode response
-equation: G_{14}(t)\propto e^{-t/\tau_{\mathrm{ring}}}\cos(\omega_{\mathrm{QNM}}t)
+equation: '{{Eq level-compact-object}}'
 explain:
   cookie:
     text: A compact object is an extremely dense star remnant or black-hole-like system. After a disturbance, it can ring
@@ -24,7 +24,7 @@ atlas_rows:
   physical: Dense stellar remnants or black-hole-like compact systems with strong gravity and ringdown behaviour.
   field: Quasi-normal-mode gravitational response after perturbation.
   mind: The information row is ringdown and horizon/state bookkeeping only; no mental attribution is made.
-  equation_setting: G_{14}(t)\propto e^{-t/\tau_{\mathrm{ring}}}\cos(\omega_{\mathrm{QNM}}t)
+  equation_setting: '{{Eq level-compact-object}}'
 claims:
   physical: SOURCED
   field: SOURCED
@@ -39,7 +39,7 @@ former_labels:
   field_atlas: not separately plated
   operator_contract: 14 / COMPACT OBJECT
 profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTheory/Subjects.lean); every value interpretive, after its mind row and the sources named
+  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
   forces: [gravity, strong]
   signs: "none"
   self_talk: no
