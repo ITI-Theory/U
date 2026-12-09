@@ -10231,6 +10231,12 @@ pm run check:settings: every choice through its select. Best guesses to
       to 5); the app's gravity question was oscillating, the core screened, until today. A finding, not yet a fix.
 - [ ] AUTHOR: with the reading undecided, reword the choosing sentences to say which reading they use and why (or say
       "in the oscillating reading"); the list above is the worklist, document by document.
+      DECIDED (9 Dec 01:15, the author, in chat): D, both from one equation. In the master equation (Klein-Gordon form;
+      sherlock/Fishing/KleinGordon.lean's dispersion) a disturbance faster than the level's own frequency (ω > kv)
+      travels as an oscillating wave, a slower one is screened (range 1/k); each reading is right in its regime, and
+      the by-level guess is each level's usual regime. Core.Reading gains it (the reading a function of ω against kv);
+      each of the 125 sentences says its regime; with the rank and the damping per level (ISS-130's kernel decision).
+      In this release.
 - [x] (28 Nov 21:xx) The hall's doors in the book's words: each door carries the philosophy volume's own reading of that
       thinker (its section title); two more lit where the book reads a thinker in the model's terms: Heraclitus ("P10's
       kernels depend on elapsed time; the response is history-laden": P10's retarded kernel) and Aristotle ("E_body ⊗
