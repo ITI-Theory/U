@@ -11907,9 +11907,14 @@ The author's UAT of the cockpit as the first screen: UAT now a step in uat/check
       taskbar also clears a chamber the other route left outside; the airlock still opens on the start's own.
 The author's UAT of the night's pictures, the two expeditions and the cockpit's views: UAT now a step in uat/checklist.yaml (`HAL uat`), 8 Dec: `app-night-pictures`,
 `app-expeditions`, `app-cockpit-views`.
-- [ ] NOT YET (Copilot): the [T]-Elevator's FORWARD and WORM in the cockpit (a waypoint of their own?); the cyan
+- [x] NOT YET (Copilot): the [T]-Elevator's FORWARD and WORM in the cockpit (a waypoint of their own?); the cyan
       rings on the struts (decoration, keep or drop?). (5 Dec: the radar and APPROACH are in the 3D cockpit now,
       ISS-146's box; the console screens they read small on went with the console.)
+      DECIDED (9 Dec 01:38, the author, in chat): A, FORWARD and WORM become waypoint types (+ MIND, + WORM in the flight
+      plan), so the cockpit flies all four moves of the [T]-Elevator (one device for every move, 19 Oct); the cyan rings
+      stay (they echo the televator's).
+- [ ] + MIND and + WORM in the EFB's flight plan; the cockpit flies FORWARD (to the mind, the same dimension) and WORM
+      as the [T]-Elevator does; check:ship and check:thought's cases.
 - [ ] THE WHOLE APP (the author: "by clearing this up we will naturally clear up the whole app"): the cockpit's rules
       to carry back: the HUD only what is on the glass; tools in the cockpit (the EFB) not floating panels; one route
       everywhere; a taskbar for the look. To list, view by view, after the UAT.
