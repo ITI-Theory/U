@@ -298,6 +298,26 @@
   "difference": "",
   "cases": [],
   "baseline": ""},
+ {"where":
+  "where $N(\\sigma)$ is the tensor rank of the mind matrix at scale $\\sigma$.",
+  "tex":
+  "N(\\sigma) \\approx \\begin{cases} 10^{5} & \\sigma = 2 \\text{ (nuclear)} \\\\ 10^{14} & \\sigma = 6 \\text{ (brain)} \\\\ 10^{11} & \\sigma = 15 \\text{ (galactic)} \\\\ \\infty & \\sigma = 20 \\text{ (universal)} \\end{cases}",
+  "symbols":
+  [{"tex": "N(\\sigma)",
+    "meaning": "the tensor rank of the mind matrix at scale $\\sigma$",
+    "concept": ""}],
+  "sources": [{"document": "P11"}],
+  "prose":
+  "The mind matrix's rank grows with the scale's substrate; physical scale and mind rank zoom together.",
+  "name": "The mind rank by scale",
+  "levels":
+  ["nuclear", "whole-brain-cemi", "galactic-disc", "observable-universe"],
+  "lean": [],
+  "id": "mind-rank",
+  "family": "scaling",
+  "difference": "",
+  "cases": [],
+  "baseline": ""},
  {"where": "",
   "tex":
   "\\partial_t\\mathbf v+\\lambda(\\mathbf v\\cdot\\nabla)\\mathbf v=-\\nabla P+D_T\\nabla^2\\mathbf v",

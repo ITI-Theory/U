@@ -24,7 +24,7 @@ abstract: |
   equation with substrate-appropriate boundary conditions and wavenumber
   $k(\sigma)$ at each scale level $\sigma \in \{0,\ldots,20\}$. The mind
   matrix — the system's information-processing layer — scales via tensor
-  rank $N(\sigma)$, from $N \approx 10^2$ at nuclear scale to $N \to \infty$
+  rank $N(\sigma)$, from $N \approx 10^5$ at nuclear scale to $N \to \infty$
   at cosmic scale; physical and mind dimensions are tethered by a dependent
   pair type and cannot zoom independently.
 
@@ -356,14 +356,9 @@ to $10^{26}$ m ($\sigma=20$).
 
 Mind scaling proceeds through the tensor rank $N(\sigma)$:
 
-$$N(\sigma) \approx \begin{cases}
-10^2 & \sigma = 2 \text{ (nuclear)} \\
-10^{14} & \sigma = 6 \text{ (brain)} \\
-10^{11} & \sigma = 15 \text{ (galactic)} \\
-\infty & \sigma = 20 \text{ (universal)}
-\end{cases} \tag{10}$$
+{{Eq mind-rank | where=none; tag=10}}
 
-{{Visualize | physical-and-mind-scaling | log-scale:cosmic | items="nuclear (σ=2)=1e2, brain (σ=6)=1e14, galactic (σ=15)=1e11"; unit="mind rank N" }} Equation (10)'s three finite values of the mind rank $N(\sigma)$ on a single log line, spanning twelve orders of magnitude; the fourth case, $\sigma=20$ (universal), is $N\to\infty$ and has no position on a finite line.
+{{Visualize | physical-and-mind-scaling | log-scale:cosmic | items="nuclear (σ=2)=1e5, brain (σ=6)=1e14, galactic (σ=15)=1e11"; unit="mind rank N" }} Equation (10)'s three finite values of the mind rank $N(\sigma)$ on a single log line, spanning nine orders of magnitude; the fourth case, $\sigma=20$ (universal), is $N\to\infty$ and has no position on a finite line.
 
 **Theorem (architectural constraint):** Physical scale $\ell(\sigma)$ and
 mind rank $N(\sigma)$ zoom together. They cannot zoom independently.
