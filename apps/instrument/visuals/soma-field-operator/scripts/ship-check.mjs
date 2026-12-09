@@ -196,6 +196,11 @@ ok(wg.level === wormTo && wg.glass.includes('P11 l.387') && wg.glass.includes('w
   await page.keyboard.press('v');   // FOLLOW: the craft seen from outside
   await page.waitForTimeout(600);
   await page.screenshot({ path: `${out}scifi-station.png` });
+  const crewIn = await page.evaluate(() => window.ship.cockpit.cockpit3d.craft.figure);
+  await page.evaluate(() => new BroadcastChannel('soma-cockpit').postMessage({ type: 'figure', on: false })); await page.waitForTimeout(300);
+  const crewOff = await page.evaluate(() => window.ship.cockpit.cockpit3d.craft.figure);
+  await page.evaluate(() => new BroadcastChannel('soma-cockpit').postMessage({ type: 'figure', on: true })); await page.waitForTimeout(300);
+  ok(crewIn === true && crewOff === false, `the figure for scale: a crew member beside the vessel from FOLLOW, switched off and on (${crewIn} ${crewOff})`);
   await page.keyboard.press('v'); await page.keyboard.press('v');
   await page.evaluate(() => new BroadcastChannel('soma-cockpit').postMessage({ type: 'theme', theme: 'default' }));
   await page.waitForTimeout(300);
@@ -300,6 +305,12 @@ await page.waitForFunction(() => window.ship?.cockpit?.cockpit3d?.running, null,
   await sp.goto(`${base}/filaments.html?preset=cell`);
   await sp.waitForFunction(() => window.filaments?.preset === 'cell', null, { timeout: 60000 }).catch(() => {});
   ok(await sp.locator('#fl-slice').isHidden(), 'no SLICE for a world that is not a foam');
+  // THE FIGURE FOR SCALE (ISS-159): the ship and a crew member ahead in view, on by default; FIGURE switches it
+  const fig0 = await sp.evaluate(() => window.filaments.figure);
+  await sp.click('#fl-figure'); const fig1 = await sp.evaluate(() => window.filaments.figure);
+  await sp.click('#fl-figure'); const fig2 = await sp.evaluate(() => window.filaments.figure);
+  await sp.waitForTimeout(1500); await sp.screenshot({ path: `${out}figure-cell.png` });
+  ok(fig0 === true && fig1 === false && fig2 === true, `the figure for scale on the generator page: on by default, FIGURE off and on (${fig0} ${fig1} ${fig2})`);
   // TUBES (tubes.js): the arteries and the mantle's plumes on the page, each measuring its own forks
   for (const [pre, fork] of [['arteries', 'forks'], ['plumes', 'joins']]) {
     await sp.goto(`${base}/filaments.html?preset=${pre}`);

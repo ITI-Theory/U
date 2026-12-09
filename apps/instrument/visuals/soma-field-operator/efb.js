@@ -70,7 +70,7 @@ const worlds = () => st?.worlds ?? ownWorlds;
 const live = () => st && Date.now() - lastHeard < 6000;
 const line = 'BroadcastChannel' in globalThis ? new BroadcastChannel('soma-cockpit') : null;
 let vessel = null;                  // the ship's skin and form, while it answers (ship.js)
-const stateKey = s => JSON.stringify(s ? [s.floor, s.world, s.gauge, s.era, s.theme, s.flown?.length, s.floors?.length, s.worlds?.length] : null);
+const stateKey = s => JSON.stringify(s ? [s.floor, s.world, s.gauge, s.era, s.theme, s.figure, s.flown?.length, s.floors?.length, s.worlds?.length] : null);
 line?.addEventListener('message', ({ data }) => {
   if (data?.type === 'state') {
     // re-drawn only when what the page shows changed (Φ only in SHIP): a page re-drawn at the cockpit's rate loses an
@@ -352,6 +352,7 @@ function settings() {
     ${[['phi', 'Φ · THE FIELD'], ['date', 'THE DATE (the eras)'], ['none', 'NONE']].map(([id, name]) => `<label class="opt"><input type="radio" name="gauge" value="${id}" ${g === id ? 'checked' : ''} ${live() ? '' : 'disabled'} /> ${name}</label>`).join('')}
     <h3>THE LOOK</h3><p class="efb__sub">The worlds outside the canopy and the chambers: the app's setting.</p>
     ${[['neon', 'NEON · fluorescence on the dark'], ['warm', 'WARM · the film\'s backlit resin, an exhibition\'s photoreal warm']].map(([id, name]) => `<label class="opt"><input type="radio" name="look" value="${id}" ${bioLook() === id ? 'checked' : ''} /> ${name}</label>`).join('')}
+    <h3>THE FIGURE FOR SCALE</h3><label class="opt"><input type="checkbox" data-figure ${(st?.figure ?? true) ? 'checked' : ''} ${live() ? '' : 'disabled'} /> A crew member beside the vessel, seen from FOLLOW (and on the generator pages), so the world has a size</label>
     <h3>START</h3><label class="opt"><input type="checkbox" data-start ${start === 'cockpit' ? 'checked' : ''} /> THE COCKPIT is the Soma Machine's first screen (else THE WORLDS)</label>
     <p class="efb__sub">${document.body.classList.contains('embed') ? 'This EFB is in the cockpit: ⇗ on its frame pops it out to its own window.' : '<a class="btn" href="./ship.html?view=cockpit&rest=1" title="The cockpit as a room, at rest: a flight is set off in JOURNEY (rule 12)">◂ THE COCKPIT</a>'}</p>`;
 }
@@ -403,6 +404,7 @@ root.addEventListener('change', e => {
   if (e.target.name === 'look') setBioLook(e.target.value);
   if (e.target.name === 'skin') tell({ type: 'skin', skin: e.target.value });
   if (e.target.name === 'theme') tell({ type: 'theme', theme: e.target.value });
+  if (e.target.matches('[data-figure]')) tell({ type: 'figure', on: e.target.checked });
   if (e.target.matches('[data-start]')) { try { localStorage.setItem(START_KEY, e.target.checked ? 'cockpit' : 'worlds'); } catch { /* private mode */ } }
 });
 addEventListener('storage', e => { if (e.key === ROUTE || (e.key === 'soma-pilot-book' && app === 'book')) render(); });

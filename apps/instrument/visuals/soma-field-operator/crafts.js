@@ -82,3 +82,19 @@ export function hullScale(decades) {
 
 /** A level's length as a power of ten in metres, from its length_scale ("10^-10 m", {display}). */
 export const lengthExp = level => Number(String(level?.length_scale?.display ?? level?.length_scale ?? '').match(/10\^?(-?\d+(?:\.\d+)?)/)?.[1] ?? 0);
+
+/** THE FIGURE FOR SCALE (ISS-159, the author, 9 Dec: "a crew member as the figure for scale"): a crew member in a
+    suit, standing, 1.8 tall (feet at 0), in wire lines; beside the ship it says how big the ship is, and so the world. */
+export function crewLines() {
+  const head = range(25, i => { const a = (i / 24) * TAU; return [Math.cos(a) * 0.14, 1.64 + Math.sin(a) * 0.15, 0]; });
+  const visor = range(13, i => { const a = Math.PI * 1.15 + (i / 12) * Math.PI * 0.7; return [Math.cos(a) * 0.1, 1.66 + Math.sin(a) * 0.08 + 0.1, 0.05]; });
+  return [head, visor,
+    [[0, 1.49, 0], [0, 0.95, 0]],                                   // the spine
+    [[-0.24, 1.4, 0], [0.24, 1.4, 0]],                              // the shoulders
+    [[-0.24, 1.4, 0], [-0.34, 1.1, 0.04], [-0.3, 0.85, 0.08]],      // the arms
+    [[0.24, 1.4, 0], [0.34, 1.1, 0.04], [0.3, 0.85, 0.08]],
+    [[-0.16, 0.95, 0], [0.16, 0.95, 0]],                            // the hips
+    [[-0.13, 0.95, 0], [-0.15, 0.5, 0.02], [-0.15, 0, 0.04], [-0.05, 0, 0.18]],   // the legs, the boots
+    [[0.13, 0.95, 0], [0.15, 0.5, 0.02], [0.15, 0, 0.04], [0.25, 0, 0.18]],
+    ...box(-0.14, 0.14, 1.0, 1.32, -0.2, -0.08)];                   // the pack on the back
+}

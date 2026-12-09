@@ -6,6 +6,7 @@ import { GENERATORS, WORLDS, createWorld, loadNumbers } from './worlds.js';
 import { createSliceWorld } from './foam.js';
 import { stereoMode, setStereoMode, renderStereo, STEREO_VIEW_MODES, cappedRatio, adaptiveQuality } from './stereo-depth.js';
 import { toneWorld, lookOf, bioLook, setBioLook, onBioLook } from './bio-look.js';
+import { CRAFTS, crewLines } from './crafts.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -17,6 +18,23 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(62, 1, 0.1, 2000);
 let slice = params.get('slice') === '1', world = null, phi = Math.min(1, Math.max(0, Number(params.get('phi') ?? 0.5) || 0.5)), drift = true, z = 0;
 const look = { x: 0, y: 0, tx: 0, ty: 0 };
+// THE FIGURE FOR SCALE (ISS-159): the ship and a crew member beside it, ahead in view (shrunk with the ship, as in
+// Fantastic Voyage), so the world has a size; on by default, FIGURE switches it (`soma-crew-figure`, the cockpit's too)
+const FIGURE_KEY = 'soma-crew-figure';
+const wire = (lines, color) => { const pos = []; for (const l of lines) for (let i = 1; i < l.length; i++) pos.push(...l[i - 1], ...l[i]);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  return new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.9, fog: false })); };
+const figure = new THREE.Group();
+const figShip = wire(CRAFTS.sub.lines(), '#ffb347'); figShip.rotation.y = Math.PI * 0.62;
+const figCrew = wire(crewLines(), '#5ee7ff'); figCrew.position.set(2.9, -0.95, 0.4); figCrew.scale.setScalar(0.62);
+figure.add(figShip, figCrew); figure.position.set(3.2, -2.2, -11);
+camera.add(figure); scene.add(camera);
+let figureOn = (() => { try { return localStorage.getItem(FIGURE_KEY) !== 'off'; } catch { return true; } })();
+function showFigure(on = figureOn) {
+  figureOn = on; figure.visible = on;
+  try { localStorage.setItem(FIGURE_KEY, on ? 'on' : 'off'); } catch { /* private mode */ }
+  const b = $('fl-figure'); if (b) { b.textContent = `FIGURE · ${on ? 'ON' : 'OFF'}`; b.classList.toggle('is-on', on); }
+}
 
 function show(preset) {
   if (world) { scene.remove(world.group); world.dispose(); }
@@ -78,4 +96,6 @@ function frame(now) {
 }
 requestAnimationFrame(frame);
 $('fl-slice').addEventListener('click', () => { slice = !slice; show(new URLSearchParams(location.search).get('preset') || 'bone'); });
-window.filaments = { get slice() { return !!world.slice; }, get preset() { return world.preset; }, get stereo() { return stereo; }, get look() { return bioLook(); }, show, get objects() { let n = 0; world.group.traverse(() => n++); return n; } };
+$('fl-figure')?.addEventListener('click', () => showFigure(!figureOn));
+showFigure();
+window.filaments = { get figure() { return figure.visible; }, get slice() { return !!world.slice; }, get preset() { return world.preset; }, get stereo() { return stereo; }, get look() { return bioLook(); }, show, get objects() { let n = 0; world.group.traverse(() => n++); return n; } };

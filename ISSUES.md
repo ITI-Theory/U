@@ -12258,8 +12258,12 @@ The author's UAT of the generators (the cell, the cosmic web, the neurons, the d
 - [x] OPEN (the author): a figure for scale (a crew member, as the film's) or the ship alone?
       DECIDED (9 Dec 01:37, the author, in chat): A, a crew member beside the ship, small, on by default, off in
       SETTINGS.
-- [ ] THE FIGURE FOR SCALE: a crew member beside the ship in the generators' worlds (the page and the cockpit), on by
+- [x] THE FIGURE FOR SCALE: a crew member beside the ship in the generators' worlds (the page and the cockpit), on by
       default, a SETTINGS switch; check:ship's case.
+      (9 Dec 19:5x, Copilot) DONE: a crew member in a suit (crafts.js crewLines, wire, 1.8 tall): on the generator pages
+      beside the sub, ahead in view, shrunk with it (FIGURE · ON, the page's button); in the cockpit standing beside the
+      vessel from FOLLOW, the pilot's size; one switch for both (`soma-crew-figure`, the EFB's SETTINGS). check:ship's
+      two cases pass; bld/ship/figure-cell.png.
 
 ## ISS-160: The USM's architecture as a model: the places of each floor typed, the app an interpreter of it — OPEN
 

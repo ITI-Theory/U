@@ -19,7 +19,7 @@ import * as THREE from 'three';
 import { position, outline } from './orbits.js';
 import { worlds, strata } from './generated/app-data.js';
 import { formLines, formFor, FORMS, resample, MORPH } from './vessel-forms.js';
-import { CRAFTS, craftFor, hullScale, lengthExp } from './crafts.js';
+import { CRAFTS, craftFor, hullScale, lengthExp, crewLines } from './crafts.js';
 import { DEFAULT_ROUTE, OLD_DEFAULTS, ROUTES } from './route-default.js';
 import { WORLDS, createWorld, worldForLevel, worldsForLevel } from './worlds.js';
 import { stereoMode, setStereoMode, renderStereo, STEREO_VIEW_MODES, cappedRatio, adaptiveQuality } from './stereo-depth.js';
@@ -1080,10 +1080,18 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     for (const l of lines) for (let i = 1; i < l.length; i++) pos.push(...l[i - 1], ...l[i]);
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); return g;
   }
+  // THE FIGURE FOR SCALE (ISS-159): a crew member standing beside the vessel, the pilot's size (the cockpit's), so
+  // the vessel and the world have a size from FOLLOW; on by default (`soma-crew-figure`, the generator pages' too)
+  const FIGURE_KEY = 'soma-crew-figure';
+  let figureOn = (() => { try { return localStorage.getItem(FIGURE_KEY) !== 'off'; } catch { return true; } })();
+  const crew = new THREE.LineSegments(linesGeometry(crewLines()), new THREE.LineBasicMaterial({ color: '#5ee7ff', transparent: true, opacity: 0.9 }));
+  crew.position.set(VESSEL.canopy.x + 2.2, VESSEL.canopy.y - 1.6, VESSEL.canopy.z + 0.6); crew.visible = false; scene.add(crew);
+  function setFigure(on) { figureOn = Boolean(on); try { localStorage.setItem(FIGURE_KEY, figureOn ? 'on' : 'off'); } catch { /* private mode */ } applyOutsideVisibility(); publish(); }
   function applyOutsideVisibility() {
     const follow = view === 'follow', own = outsideHull.children.length > 0;
     outsideHull.visible = follow && own; canopyBubble.visible = follow && own;
     if (vessel) vessel.visible = follow && !own;
+    crew.visible = follow && figureOn;
   }
   function updateOutsideHull() {
     const L = levels[getLevel()], c = craftNow(), key = `${theme}|${L?.id}`;
@@ -1500,7 +1508,7 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
   const efbLine = 'BroadcastChannel' in globalThis ? new BroadcastChannel('soma-cockpit') : null;
   function publish() {
     efbLine?.postMessage({
-      type: 'state', floor: levels[getLevel()].id, world: targetId, phi, gauge, theme, medium: mediumOf(getLevel()), craft: craftNow().name, era: eras[getEra()]?.label ?? null,
+      type: 'state', floor: levels[getLevel()].id, world: targetId, phi, gauge, theme, medium: mediumOf(getLevel()), craft: craftNow().name, figure: figureOn, era: eras[getEra()]?.label ?? null,
       floors: levels.map(f => ({ id: f.id, label: f.label, scale: String(f.length_scale?.display ?? f.length_scale ?? '').replace('[object Object]', '') })),
       worlds: bodies.map(b => ({ id: b.id, name: b.name, kind: b.kind, cls: spaced(b.class), note: b.note })),
       flown: flown.map(l => ({ from: levels[l.from].id, to: levels[l.to].id, at: l.at })),
@@ -1514,6 +1522,7 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     else if (m.type === 'next') nextLeg();
     else if (m.type === 'gauge') setGauge(m.gauge);
     else if (m.type === 'theme') setTheme(m.theme);
+    else if (m.type === 'figure') setFigure(m.on);
     else if (m.type === 'goto') flyToWaypoint(m.k);
     else if (m.type === 'default') { run('stop'); loadDefault(ROUTES.find(r => r.key === m.key) ?? DEFAULT_ROUTE); }
     else if (m.type === 'act' && ['up', 'down', 'earlier', 'later', 'now', 'horn', 'leave', 'app'].includes(m.act)) { act(m.act); return; }
@@ -1701,7 +1710,7 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     get running() { return running; },
     get target() { return targetId; },
     get plan() { const n = nextWaypoint(); return { floors: planLevels().map(i => levels[i].id), flown: flown.map(l => [levels[l.from].id, levels[l.to].id]), next: n ? { floor: levels[n.floor]?.id ?? null, world: n.world, era: n.era >= 0 ? eras[n.era].id : null } : null }; },
-    get gauge() { return gauge; }, get phi() { return phi; }, get medium() { return mediumOf(getLevel()); }, get craft() { const c = craftNow(); return { theme, id: c.id, name: c.name, scale: c.scale, hull: outsideHullId, handover: handover?.name ?? null }; }, setTheme, get efbOpen() { return !efb.hidden; },
+    get gauge() { return gauge; }, get phi() { return phi; }, get medium() { return mediumOf(getLevel()); }, get craft() { const c = craftNow(); return { theme, id: c.id, name: c.name, scale: c.scale, hull: outsideHullId, handover: handover?.name ?? null, figure: crew.visible, figureOn }; }, setTheme, get efbOpen() { return !efb.hidden; },
     openEfb,
     get outside() { return ownWorld ? ownWorld.preset : 'world'; },
     /** The level's worlds in turn: which, and the next now (for the checks). */
