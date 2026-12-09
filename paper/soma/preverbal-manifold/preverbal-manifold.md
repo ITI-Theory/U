@@ -246,7 +246,8 @@ The literature on quasi-autism from early deprivation (Rutter et al., 1999, 2007
 
 The author was returned, after hospitalisation, to a household whose
 emotional configuration was hostile to repair. The mother's affective
-pattern is best described in modern terminology as borderline-spectrum,
+pattern is best described in modern terminology as borderline-spectrum
+(for development under this configuration, see Macfie, 2009),
 with the configuration most damaging to a recovering infant: unpredictable
 alternation between intrusion and withdrawal, low contingent responsiveness,
 poor mind-mindedness (Meins et al., 2002), and active hostility to
@@ -277,7 +278,8 @@ sensitive transition (Spitz, 1945; Robertson & Bowlby, 1952; Rutter, 1981).
 
 From age 6 to 16 the author attended a single-sex English independent
 school as a *day pupil*, not a boarder. The distinction matters. Schaverien's
-(2011, 2015) *Boarding School Syndrome* literature concerns the dissociative
+(2011, 2015) *Boarding School Syndrome* literature (and, on the British attitude to
+children behind it, Duffell, 2000) concerns the dissociative
 sequelae of premature parental separation in residential schooling. The
 day-pupil configuration in the same institutions is a less-studied variant
 that Duffell and Bassett (2016) discuss directly: day pupils experience
@@ -436,16 +438,21 @@ The downstream projections of the manifold so configured are:
 
 - **Autism Level 2.** Diminished social-orienting weighting and altered
   perceptual recruitment are proposed as one route by which the adult autistic
-  profile is expressed. This is not a claim that trauma caused the autism.
-  Mottron et al.'s (2006) enhanced perceptual functioning is the *positive* face
-  of the autistic cognitive profile.
+  profile is expressed (in predictive-processing terms, an altered weighting of
+  sensory precision: Pellicano & Burr, 2012; Lawson et al., 2014; within the
+  free-energy framework, Friston, 2010). This is not a claim that trauma caused
+  the autism. Mottron et al.'s (2006) enhanced perceptual functioning is the
+  *positive* face of the autistic cognitive profile, beside the older accounts of
+  a cognitive style (Happé, 1999) and of an extreme male brain (Baron-Cohen, 2002).
 - **ADHD.** The same substrate produces, on attention-pattern scoring,
-  the ADHD profile. The framework is consistent with the comorbidity rate observed
+  the ADHD profile (multifinality: one pathway, several outcomes; Cicchetti &
+  Rogosch, 1996). The framework is consistent with the comorbidity rate observed
   in the epidemiological literature (Rommelse et al., 2010) because the
   two profiles may share substrate features without ceasing to be clinically
   distinct diagnostic categories.
-- **Complex PTSD.** The DSO symptom cluster reads as a direct description
-  of basin properties: affect dysregulation = unstable basin residence;
+- **Complex PTSD.** Cumulative adverse childhood experience predicts adult
+  health on a population scale (Felitti et al., 1998). The DSO symptom cluster
+  reads as a direct description of basin properties: affect dysregulation = unstable basin residence;
   negative self-concept = a deep basin in self-referential space;
   interpersonal difficulties = social-orienting weighting under §3.1–§3.4.
 - **Disorganised attachment.** The freeze-pole basin is the only stable
@@ -557,7 +564,8 @@ constructed externally and explicitly in language.
 
 The Soma-Field framework is, on this reading, partly a description of
 what its author had to do consciously, in writing, because the automatic,
-embodied version was unavailable. The framework's value as a *general*
+embodied version was unavailable (writing about emotional experience is itself a
+known therapeutic process; Pennebaker, 1997). The framework's value as a *general*
 theory of affect must be argued on its own merits and is so argued in
 the parent papers. Its value as *the author's reorganisation strategy*
 is a separate, internal fact, and is noted here for completeness of the

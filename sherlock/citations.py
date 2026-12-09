@@ -83,8 +83,7 @@ def paper(f: Path):
     if not heads and not nocite:
         return None
     body = t[: heads[0].start()] if heads else t
-    body = re.sub(r"(?s)\A---\n.*?\n---\n", "", body)          # the front matter (a nocite list there is not a citation)
-    body = NOCITE.sub("", body)
+    body = NOCITE.sub("", body)    # a nocite list is not a citation; the rest of the front matter (the abstract) is text
     es = []
     for i, m in enumerate(heads):
         refs = t[m.end(): heads[i + 1].start() if i + 1 < len(heads) else len(t)]
@@ -97,10 +96,13 @@ def paper(f: Path):
         return None
     windows = []
     for y in YEAR.finditer(body):
-        w = body[max(0, y.start() - 140): y.start()]
+        w = body[max(0, y.start() - 140): y.start()].replace("et al.", "et al")
         cut = max(w.rfind(". "), w.rfind("\n\n"), w.rfind(")"), w.rfind("]"))
         w = w[cut + 1:] if cut >= 0 else w
         windows.append((y.group(1) + (y.group(2) or ""), " ".join(fold(w).split())))
+        rng = re.match(r"[–-]([a-z])\b", body[y.end(): y.end() + 3]) if y.group(2) else None
+        for c in range(ord(y.group(2) or "a") + 1, ord(rng.group(1)) + 1 if rng else 0):
+            windows.append((y.group(1) + chr(c), " ".join(fold(w).split())))   # a range, 2026a–k: each letter
     keys = sorted({k.lower() for k in KEY.findall(body)} | {k.lower() for k in re.findall(r"@([A-Za-z][\w:-]*)", body)})
     caps = sorted({fold(c) for c in CAP.findall(body)})
     return es, windows, keys, caps

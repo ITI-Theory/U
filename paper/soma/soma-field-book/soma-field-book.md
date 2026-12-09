@@ -49,8 +49,8 @@ modification occurred, which turns out to matter enormously. The fourth is
 landscape.
 
 There is a fifth T that I notice only in retrospect: **Trance** — in two senses
-simultaneously. *A Voyage into Trance* is a 1995 Goa trance compilation by Paul
-Oakenfold; the title of this book is borrowed from it. A trance state is, in the
+simultaneously. *A Voyage into Trance* is a Goa trance compilation by Paul Oakenfold
+(1995); the title of this book is borrowed from it. A trance state is, in the
 language of the Soma-Field Model, a phase transition of the emotional field — a
 threshold crossing guided by sound and rhythm rather than threat. The trance state
 produced by extended rhythmic music at 140 BPM and the freeze response of a traumatised
@@ -245,7 +245,8 @@ calibration has not.
 
 ## The Polyvagal Ladder
 
-In the 1990s, neuroscientist Stephen Porges developed what he called Polyvagal Theory —
+In the 1990s, neuroscientist Stephen Porges developed what he called Polyvagal Theory (collected
+in Porges, 2011) —
 an account of the autonomic nervous system that begins not with the familiar
 fight-or-flight response but with the evolutionary history of the structures involved.
 
@@ -426,7 +427,7 @@ trauma.
 > What is in pain is the brain’s neural map of the foot, which persists in the
 > cortex long after the tissue is gone.
 >
-> Ramachandran’s intervention was a mirror box. A mirror placed along the body’s midline
+> Ramachandran’s intervention was a mirror box (Ramachandran & Hirstein, 1998). A mirror placed along the body’s midline
 > creates a reflection of the intact hand where the absent hand should be. The patient
 > watches the reflection move. The brain’s model updates: *the hand is there, the hand
 > is moving, the hand is fine.* In some patients, the pain decreases or disappears.
@@ -1084,7 +1085,8 @@ organised — that is still forming its basic coupling architecture — under co
 unresolved physiological threat does not develop and then get modified. It develops
 *as* modified. The asymmetric couplings, the elevated vigilance attractor, the memory
 kernel coefficients — these are not perturbations on a pre-existing baseline. They
-are the baseline.
+are the baseline. (Clinically: early relational trauma shapes the development of the right
+brain and of affect regulation itself; Schore, 2001.)
 
 **There is no prior self to recover.** For trauma occurring after the baseline
 architecture is formed ($\tau_d > \tau_c$), there is a counterfactual: the person that
@@ -1340,8 +1342,8 @@ that extends into dimensions not directly accessible to ordinary awareness.
 
 The pre-verbal, the sub-threshold, the procedural — somatic content that drives
 behaviour without entering conscious experience — is the body's version of the curled
-dimensions: real, causally active, not directly observable. Interoceptive practice is
-the project of unfolding them: making accessible what was previously curled below $T$.
+dimensions: real, causally active, not directly observable. Interoceptive practice (one
+form of it is Gendlin's focusing; Gendlin, 1978) is the project of unfolding them: making accessible what was previously curled below $T$.
 
 ## The Valley at Dusk
 
@@ -1577,6 +1579,9 @@ compute emotional interactions combinatorially — to ask what the "Feynman rule
 emotional coupling are, and what composite interactions are possible.
 
 ## The Correspondence Table
+
+The table is a correspondence of mathematical form, not a claim that emotion is a quantum
+field; a literal quantum field theory of the brain is a different claim (Vitiello, 2001).
 
 ```
   ┌──────────────────────────┬────────────────────────────────────┐
@@ -1885,7 +1890,8 @@ emotional mode. Attention modulates the threshold $T$ locally: attended regions 
 their activation brought closer to or above the threshold. Formally: a projection
 operator that selects a subspace of the field.
 
-**B — Body**: the somatic grounding operations — breath, posture, movement, temperature.
+**B — Body**: the somatic grounding operations — breath, posture, movement, temperature
+(as in Somatic Experiencing, Levine, 2010, and sensorimotor psychotherapy, Ogden et al., 2006).
 These directly influence the coupling matrix (changing which modes are activated together)
 and the noise amplitude (breath regulation may reduce effective $\sigma_0$). Formally: a modification
 of the $W$ and $\sigma_0$ parameters.
