@@ -104,11 +104,10 @@ def cells(line: str) -> list[str]:
 
 
 def registry_documents() -> list[str]:
-    """The source file of every affidavit in registry/affidavits (that exists in the repo)."""
-    import yaml
+    """The source file of every affidavit in U (Lean's export, bld/usc/affidavits.json; make -C sherlock aff)."""
     files = []
-    for f in sorted((U / "registry" / "affidavits").glob("*.yaml")):
-        src = ((yaml.safe_load(f.read_text(encoding="utf-8")) or {}).get("source") or {}).get("file")
+    for a in json.loads((U / "bld" / "usc" / "affidavits.json").read_text(encoding="utf-8")):
+        src = None if a.get("repo") else a.get("file")
         if src and (U / src).exists() and src not in files:
             files.append(src)
     return files

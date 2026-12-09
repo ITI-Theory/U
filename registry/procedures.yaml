@@ -15,7 +15,7 @@ procedures:
   - { id: triage, what: "triage the chats' threads (0 errors)", run: ["python sherlock/chats.py triage"], doc: ../../Me/README.md }
   - { id: gaps, what: "meta-Sherlock's gaps G1-G9 (all 0)", run: ["python sherlock/usc.py gaps"], doc: docs/SHERLOCK.md }
   - { id: views, what: "the issues by view (the author's desk first)", run: ["python sherlock/usc.py view", "HAL remind"], doc: docs/agent/views/author.md }
-  - { id: freeze, what: "freeze a document's claims (an affidavit in registry/affidavits) and check them", run: ["python sherlock/registry.py check", "make -C sherlock check"], doc: docs/SHERLOCK.md }
+  - { id: freeze, what: "freeze a document's claims (an affidavit, <doc>.aff beside it) and check them in Lean", run: ["python sherlock/aff.py ID", "make -C sherlock aff"], doc: docs/agent/HOWTO.md#aff }
   - { id: ledger, what: "the documents' ledgers against the Lean model", run: ["make -C sherlock ledger"], doc: docs/SHERLOCK.md }
   - { id: lean, what: "the Lean model (one module, all of it, the census; at most two Lean processes)", run: ["lake build TTLib", "lake env lean TTLib/Census.lean", "make lean-seq"], doc: docs/BUILD.md }
   - { id: fishing, what: "Sherlock's fishing: the ledger, the bait, the catches as rows", run: ["make -C sherlock fishing", "make -C sherlock bait-floors"], doc: docs/SHERLOCK.md }

@@ -1,0 +1,20 @@
+-- Sherlock affidavit: [T]-Theory: A Course, Vectors, Fields and Matrices (ISS-139: the course's worked answers, kernel-checked).
+-- Translated from registry/affidavits/ttheory-course-m5.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-course-m5" "[T]-Theory: A Course, Vectors, Fields and Matrices" document "COURSE"
+  source "Part2/book/field-atlas-textbook/chapters/m5-vectors-matrices.md" frozen "b01d50a" blob "cbb39eb11a161899b34f8411d9facb928cb10a40"
+
+  claim V1
+    quote "$\\lambda^2 - 4\\lambda + 3 = 0$ gives $\\lambda = 1$ and $\\lambda = 3$." lines [130] kind internalArithmetic
+    finding "The course (ISS-139): the roots sum to the trace, 1 + 3 = 4 (and multiply to 3)"
+    confirmed label kernelVerified
+    template "sum" ["1", "3", "4"]
+    disposition "none"
+
+  claim V2
+    quote "with magnitude $\\sqrt{0.25 + 0.04} = 0.54\\,\\mathrm{K\\,m^{-1}}$" lines [68] kind internalArithmetic
+    finding "The course (ISS-139): 0.5 squared + 0.2 squared = 0.25 + 0.04 = 0.29, and 0.54 squared = 0.2916"
+    confirmed label kernelVerified
+    template "sum" ["0.25", "0.04", "0.29"]
+    template "rel-between" ["0.2916", "0.29", "0", "1/100"]
+    disposition "none"

@@ -1,0 +1,124 @@
+-- Sherlock affidavit: The Cosmological Constant as the Vacuum Amplitude of the
+-- Universal Somatic Field (P21).
+-- Sister of registry/affidavits/dark-matter-spatial-vacuum.yaml (P22): both
+-- quote the 7/11 dark-energy fraction against the Planck 2018 baseline, so
+-- USF-DarkEnergyFraction and USF-DarkEnergyFraction-Planck2018 are reused here.
+-- Translated from registry/affidavits/cosmological-constant-derivation.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "cosmological-constant-derivation" "The Cosmological Constant as the Vacuum Amplitude of the Universal Somatic Field" document "P21"
+  source "paper/soma/cosmological-constant-derivation/cosmological-constant-derivation.md" frozen "919f907e" blob "f39a9c5c34484ef4a0e40a67c9b38471288a95dd"
+
+  claim L1
+    levels ["observable-universe"]
+    quote "\\Lambda_\\text{obs} \\approx 1.09\\times10^{-52}\\;\\text{m}^{-2} \\;(7.1\\%\\text{ low})" lines [352, 353, 355] kind internalDuplicateMismatch
+    finding "the stated 7.1% follows from the unrounded values (21/11)x5.30e-53 = 1.0118e-52 and 3x0.6847x5.30e-53 = 1.0887e-52 (7.06%); the displayed roundings 1.01 and 1.09 give 7.34%: rounding, not a contradiction"
+    consistent label kernelVerified
+    template "rel-between" ["1.011818e-52", "1.088673e-52", "0.0705", "0.0715"]
+    template "rel-between" ["1.01e-52", "1.09e-52", "0.073", "0.074"]
+    values ["USF-CosmologicalConstantUSF" ↦ "1.01e-52", "USF-CosmologicalConstantObserved" ↦ "1.09e-52"]
+    disposition "none"
+
+  claim L2
+    levels ["observable-universe"] concepts ["omega-lambda-fraction"]
+    quote "$\\Lambda_\\text{USF} = (21/11)H_0^2/c^2 \\approx 0.93\\,\\Lambda_\\text{obs}$. The fraction" lines [21, 22, 207] kind internalArithmetic
+    finding "the abstract's 0.93 Lambda_obs / 7.1% discrepancy matches the body: 0.6364/0.6847 = 0.929 ≈ 0.93 (93%), and (0.6847 - 7/11)/0.6847 = 7.06%, rounding to the stated 7.1%"
+    consistent label kernelVerified
+    template "rel-between" ["7/11", "0.6847", "0.0705", "0.0715"]
+    values ["USF-DarkEnergyFraction" ↦ "7/11", "USF-DarkEnergyFraction-Planck2018" ↦ "0.6847"]
+    disposition "none"
+
+  claim L3
+    levels ["observable-universe"]
+    quote "$\\Lambda_\\text{USF} \\approx H_0^2/c^2 \\approx 0.49\\,\\Lambda_\\text{obs}$" lines [19, 138, 142, 146] kind internalArithmetic
+    finding "the abstract's first-order ≈0.49 Lambda_obs matches the body: 1/(3×0.6847) = 10000/20541 ≈ 0.4868, rounding to the stated 0.49 (49%)"
+    consistent label kernelVerified
+    template "rel-between" ["10000/20541", "0.49", "0", "0.007"]
+    values ["USF-CosmologicalConstantRatioFirstOrder" ↦ "0.49"]
+    disposition "none"
+
+  claim L4
+    levels ["observable-universe"]
+    quote "\\approx 1.09\\times10^{-52}\\,\\text{m}^{-2} \\quad (\\Omega_\\Lambda = 0.6847,\\;" lines [72, 73, 74, 138] kind internalArithmetic
+    finding "3×0.6847×5.30e-53 = 1.088673e-52, consistent with the stated Lambda_obs ≈ 1.09e-52 and with the stated preliminary Lambda_USF^(1) = H0^2/c^2 ≈ 5.30e-53 it is built from"
+    consistent label kernelVerified
+    template "rel-between" ["1.088673e-52", "1.09e-52", "0", "0.0013"]
+    values ["USF-CosmologicalConstantObserved" ↦ "1.09e-52", "USF-CosmologicalConstantFirstOrder" ↦ "5.3e-53", "USF-DarkEnergyFraction-Planck2018" ↦ "0.6847"]
+    disposition "none"
+
+  claim L5
+    levels ["observable-universe"]
+    quote "value $\\Lambda_\\text{obs} \\approx 1.09 \\times 10^{-52}$ m$^{-2}$ by $10^{117}$" lines [38, 39] kind internalArithmetic
+    finding "6×10^64 m^-2, the quoted zero-point-energy value, lies between 10^116×Lambda_obs (1.09e64) and 10^118×Lambda_obs (1.09e66), consistent with the stated \"overshoots... by 10^117\""
+    consistent label kernelVerified
+    template "lt" ["1.09e64", "6e64"]
+    template "lt" ["6e64", "1.09e66"]
+    values ["USF-CosmologicalConstantObserved" ↦ "1.09e-52"]
+    disposition "none"
+
+  claim L6
+    levels ["observable-universe"]
+    quote "$10^{3.047}$ span $\\log_{10}(k_P c/H_0) = 60.93$ decades" lines [150] kind internalArithmetic
+    finding "20 steps × 3.047 decades/step = 60.94, rounding to the stated 60.93 decades (20 steps between the 21 levels: Planck at sigma 0, Hubble at the top level, sigma 20)"
+    consistent label kernelVerified
+    template "rel-between" ["60.94", "60.93", "0", "0.0002"]
+    values ["USF-ScaleLevelCount" ↦ "21", "USF-ZoomStepExponent" ↦ "3.047", "USF-ZoomDecades" ↦ "60.93"]
+    fixed "9 Dec (ISS-139, 919f907e; it read nineteen steps of 10^3.207, Hubble at sigma 19)"
+
+  claim L7
+    levels ["observable-universe"]
+    quote "\\ell_P\\,\\Phi_0 \\approx 8.9\\times10^{34}\\times 1.616\\times10^{-35} \\approx 1.43" lines [83, 84] kind internalArithmetic
+    finding "8.9e34 × 1.616e-35 = 1.43824, consistent with the stated ≈1.43 (and with sqrt(3×0.6847) ≈ 1.4332, the paper's second route to the same number)"
+    consistent label kernelVerified
+    template "rel-between" ["1.43824", "1.43", "0", "0.006"]
+    values ["USF-VacuumAmplitude" ↦ "8.9e34"]
+    disposition "none"
+
+  claim L8
+    levels ["observable-universe"] concepts ["omega-lambda-fraction"]
+    quote "$$\\Omega_\\text{vac}^\\text{USF} = \\frac{N_\\text{compact}}{N_\\text{total}} = \\frac{7}{11} \\approx 0.6364$$" lines [161] kind internalArithmetic
+    finding "7/11 = 0.636364, consistent with the stated ≈0.6364"
+    consistent label kernelVerified
+    template "rel-between" ["7/11", "0.6364", "0", "0.0001"]
+    values ["USF-DarkEnergyFraction" ↦ "7/11"]
+    disposition "none"
+
+  claim L9
+    levels ["observable-universe"] concepts ["omega-lambda-fraction"]
+    quote "- **7 compact** ($X_7$): vacuum energy cannot propagate in 4D; it" lines [155, 157, 161] kind internalArithmetic
+    finding "7 compact + 4 non-compact = 11 total dimensions, as the paper's own count and the Visualize caption (\"the program checked that they add to 11\") state"
+    consistent label kernelVerified
+    template "sum" ["7", "4", "11"]
+    values ["USF-CompactDimensionCount" ↦ "7", "USF-NonCompactDimensionCount" ↦ "4"]
+    disposition "none"
+
+  claim L10
+    levels ["observable-universe"] concepts ["omega-lambda-fraction"]
+    quote "= \\frac{21}{11}\\,\\frac{H_0^2}{c^2} \\approx 1.01\\times10^{-52}\\;\\text{m}^{-2}$$" lines [176, 177] kind internalArithmetic
+    finding "(21/11)×5.30e-53 ≈ 1.011818e-52, consistent with the stated ≈1.01e-52"
+    consistent label kernelVerified
+    template "rel-between" ["1.01181818e-52", "1.01e-52", "0", "0.0019"]
+    values ["USF-CosmologicalConstantUSF" ↦ "1.01e-52", "USF-CosmologicalConstantFirstOrder" ↦ "5.3e-53", "USF-DarkEnergyFraction" ↦ "7/11"]
+    disposition "none"
+
+  claim L11
+    levels ["observable-universe"] concepts ["omega-lambda-fraction"]
+    quote "This unrefined calculation captures 49\\% of the observed value. The factor $3\\Omega_\\Lambda \\approx 2.05$ is resolved in \\S2.4 by compact-dimension counting, bringing the estimate to 93\\%." lines [146, 147, 148] kind internalArithmetic
+    finding "0.49 (=10000/20541, the first-order ratio) × 21/11 (the compact-dimension correction) = 70000/75317 ≈ 0.929, consistent with the stated transition from 49% to 93%"
+    consistent label kernelVerified
+    template "rel-between" ["70000/75317", "0.93", "0", "0.0007"]
+    values ["USF-CosmologicalConstantRatioFirstOrder" ↦ "0.49", "USF-DarkEnergyFraction-Planck2018" ↦ "0.6847"]
+    disposition "none"
+
+  claim L12
+    quote "Formal Status" lines [] kind ledger
+    finding "the document lists axioms but never mentions sft_iso_modal_hott and sft_grounds_hoffman, axioms of the module it cites (make -C sherlock ledger)"
+    unclear label kernelVerified
+    ledger "make -C sherlock ledger (bld/sherlock/ledger.md)"
+    disposition "open"
+
+  claim L13
+    quote "$10^{3.047}$ span $\\log_{10}(k_P c/H_0) = 60.93$ decades" lines [150, 151] kind crossPaper
+    finding "20 steps from Planck (sigma 0) to Hubble (sigma 20): 21 levels, as the programme's Lean (TTLib's Level, Fin 21) and P11"
+    confirmed label kernelVerified
+    template "eq" ["21", "21"]
+    fixed "9 Dec (ISS-139, 919f907e; it read nineteen steps, twenty levels 0-19)"

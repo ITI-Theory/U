@@ -6,7 +6,7 @@ none, all of NextKB, Sherlock's slice, one microtheory): the slicing
 question, measured. Questions 1-3 need common-sense typing (Sherlock's
 OpenCyc findings); 4-5 are controls on the papers' own numbers (Sherlock's
 arithmetic findings), which OpenCyc should not change. Answers are scored
-against the registry (registry/affidavits/).
+against the affidavits (the .aff files; bld/usc/affidavits.json).
 
 Run with the MOTHER bridge's Python (its NotebookLM login):
     apps/instrument/mother/.venv/Scripts/python.exe sherlock/nlm_test.py --exp N [--q 3,4,5] [--dry-run]

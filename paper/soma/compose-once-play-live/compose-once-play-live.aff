@@ -1,0 +1,29 @@
+-- Sherlock affidavit: P26, Compose Once, Play Live (ISS-139: the last paper without one).
+-- Translated from registry/affidavits/compose-once-play-live.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "compose-once-play-live" "Compose Once, Play Live: An Emotional Score Compiled to Picture and Sound" document "P26"
+  source "paper/soma/compose-once-play-live/compose-once-play-live.md" frozen "b544d6c" blob "f0ac44e0ad16f8a45ae78f49547dd0dc0143725e"
+
+  claim M1
+    quote "at 90 minutes a suite of thirteen movements in four" lines [26] kind internalCount
+    finding "P26 (ISS-139): the table's parts hold 3 + 4 + 3 + 3 = 13 movements"
+    consistent label kernelVerified
+    template "sum" ["3", "4", "3", "3", "13"]
+    values ["RiverFilm-Movements" ↦ "13"]
+    disposition "none"
+
+  claim M2
+    quote "| One: Departure | 3 (144, 144, 144 bars) | 22.5 | Ionian |" lines [279] kind internalArithmetic
+    finding "P26 (ISS-139): the parts' minutes sum to 22.5 + 25.3 + 19.9 + 22.6 = 90.3, within 0.5 per cent of the 90-minute take"
+    consistent label kernelVerified
+    template "sum" ["22.5", "25.3", "19.9", "22.6", "90.3"]
+    template "rel-between" ["90.3", "90", "0", "0.005"]
+    disposition "none"
+
+  claim M3
+    quote "The carving gives thirteen movements of 5.6 to 8.0 minutes" lines [274] kind internalDuplicateMismatch
+    finding "P26 (ISS-139): the longest movement is 8.0 minutes, so \"none over eight minutes\" (the abstract) holds, at the edge"
+    consistent label kernelVerified
+    template "lt" ["5.6", "8.0"]
+    template "eq" ["8.0", "8"]
+    disposition "none"

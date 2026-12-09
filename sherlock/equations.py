@@ -129,19 +129,20 @@ SOURCE_RULES = [  # (class, dim, sign, model claim id, why)
 
 
 def affidavit_rows() -> list[tuple]:
-    """The equations the papers' affidavits record (registry/affidavits/*.yaml `equations:`), each at its quote's
-    line: frozen at the commit the affidavit names, so a mismatch there is for the paper's next version."""
+    """The equations the papers' affidavits record (each .aff's `equation`s, from Lean's export
+    bld/usc/affidavits.json), each at its line in the .aff: frozen at the commit the affidavit names, so a mismatch
+    there is for the paper's next version."""
     rows = []
-    for p in sorted((U / "registry" / "affidavits").glob("*.yaml")):
-        text = p.read_text(encoding="utf-8")
-        a = yaml.safe_load(text) or {}
-        lines = text.splitlines()
-        for eq in a.get("equations") or []:
+    path = U / "bld" / "usc" / "affidavits.json"  # make -C sherlock aff
+    for a in json.loads(path.read_text(encoding="utf-8")) if path.exists() else []:
+        if not a.get("equations"):
+            continue
+        aff = U / a["aff"]
+        lines = aff.read_text(encoding="utf-8").splitlines() if aff.exists() else []
+        for eq in a["equations"]:
             q = str(eq.get("quote") or "")
-            if not q:
-                continue
-            line = next((n for n, l in enumerate(lines, 1) if "quote:" in l and q[:40] in l), 1)
-            rows.append((p.relative_to(U).as_posix(), line, True, q.strip("$"), classify(q.strip("$"))))
+            line = next((n for n, l in enumerate(lines, 1) if f"equation {eq['id']} " in l), 1)
+            rows.append((a["aff"], line, True, q.strip("$"), classify(q.strip("$"))))
     return rows
 
 
@@ -167,7 +168,7 @@ def match(rows: list[tuple], states: dict[str, str]) -> list[str]:
             if nf["source"] == 0:
                 found.append(f"{where}: warning: both signs written for the source; the model's is {'+' if sign > 0 else '-'}δ{basis}: {why}")
             elif nf["source"] != sign:
-                frozen = f.startswith("registry/affidavits/")
+                frozen = f.endswith(".aff")
                 found.append(f"{where}: {'warning' if frozen else 'error'}: " + ("frozen in the affidavit: " if frozen else "") + f"the source's sign is {'+' if nf['source'] > 0 else '-'}δ; the model's is "
                              f"{'+' if sign > 0 else '-'}δ{basis}: {why}" + (f" [{f.split('#')[1]}]" if "#" in f else ""))
     return found
@@ -250,7 +251,7 @@ def check() -> int:
     wrong = match([("x.md", 3, True, r"(\nabla^2+k^2)G=\delta", "helmholtz")], st)
     right = match([("x.md", 3, True, r"(\nabla^2+k^2)G=-\delta", "helmholtz")], st)
     unproved = match([("x.md", 3, True, r"(\nabla^2+k^2)G=\delta", "helmholtz")], {"P11.eq1-2-repaired": "open"})
-    frozen = match([("registry/affidavits/x.yaml", 7, True, r"(\nabla^2+k^2)G=\delta", "helmholtz")], st)
+    frozen = match([("paper/soma/x/x.aff", 7, True, r"(\nabla^2+k^2)G=\delta", "helmholtz")], st)
     for good, what in ((len(wrong) == 1 and "x.md:3: error" in wrong[0], "+δ in 3D: an error"), (right == [], "-δ in 3D: none"),
                        (unproved == [], "no rule while the model's claim is not kernel-verified"),
                        (len(frozen) == 1 and ": warning: frozen in the affidavit" in frozen[0], "an affidavit's frozen quote: a warning")):

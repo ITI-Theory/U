@@ -1,0 +1,90 @@
+-- Sherlock affidavit (DRAFT): The Universal Somatic Field as a Euclidean Quantum
+-- Field Theory: Osterwalder-Schrader Axiom Verification via Lean 4 (P14). Schema:
+-- sherlock/registry.py. All counts and arithmetic were recomputed with Python
+-- (exact Fraction arithmetic) before being written as `check:` templates below.
+-- No internal contradiction was found in this paper's own axiom count, section
+-- organisation, Lean-surface table or repeated numbers; all claims below are
+-- confirmed or consistent positives (none invented).
+-- Translated from registry/affidavits/usf-euclidean-qft.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "usf-euclidean-qft" "The Universal Somatic Field as a Euclidean Quantum Field Theory: Osterwalder–Schrader Axiom Verification via Lean 4" document "P14"
+  source "paper/soma/usf-euclidean-qft/usf-euclidean-qft.md" frozen "641f3b4" blob "3265b48e41866a1358c311e925cc6b7c6b3dc04e"
+
+  claim E1
+    quote "all five Osterwalder" lines [10, 67, 68, 69, 70, 72, 138, 139, 209, 211, 212, 213, 214, 215, 314] kind internalCount
+    finding "the paper's axiom count (five Osterwalder-Schrader axioms, OS0-OS4) is stated identically in five independent places: the abstract (\"all five Osterwalder-Schrader (OS) axioms\"), the Introduction's own numbered list (five items, OS0 through OS4), the quoted Douglas et al. master theorem (\"all five ... axioms (OS0-OS4)\"), the Axiom inventory table (five rows, Section 4.3) and the Conclusion (\"OS0-OS4\"); counting the enumerated OS0..OS4 list gives exactly five axioms throughout"
+    confirmed label kernelVerified
+    template "sum" ["1", "1", "1", "1", "1", "5"]
+    values ["OSQFT-AxiomCount" ↦ "5"]
+    disposition "none"
+
+  claim E2
+    quote "Individual axioms are extracted as corollaries" lines [188, 191, 195, 199, 207, 208, 209, 210, 211, 212, 213, 214, 215] kind internalDuplicateMismatch
+    finding "the Section 4.2 Lean code shows three individually-extracted corollary theorems (USF_OS0_Analyticity, USF_OS3_ReflectionPositivity, USF_OS4_Clustering) plus two axioms left bundled in freefield_USF_satisfies_OS_axioms (OS1, OS2); the Section 4.3 \"Local Lean surface\" table column matches this exactly (three \"imported from OSforGFF\" named-theorem rows, two \"bundled in ...\" rows), and 3 individually-extracted + 2 bundled sums to the paper's own five-axiom count (claim E1)"
+    confirmed label kernelVerified
+    template "sum" ["3", "2", "5"]
+    values ["OSQFT-IndividuallyExtractedAxiomCount" ↦ "3", "OSQFT-BundledAxiomCount" ↦ "2"]
+    disposition "none"
+
+  claim E3
+    quote "Section 2 states the free-field USF" lines [82, 84, 85, 86, 87, 88, 89, 93, 124, 154, 222, 282, 312] kind internalDuplicateMismatch
+    finding "the \"Structure of this paper\" paragraph (Section 1.1) describes Sections 2 through 6 (five sections: free-field USF, the GFF and Douglas et al., the identification and Lean proof, physical interpretation, path to the interacting theory), and the document's own `##` headings confirm exactly those five section titles in that order; together with Section 1 (Introduction, containing the description itself) and Section 7 (Conclusion, left undescribed) that is 5 described + 2 undescribed = 7 top-level sections, matching the paper's own seven `##` headings"
+    confirmed label kernelVerified
+    template "sum" ["5", "2", "7"]
+    values ["OSQFT-DescribedSectionCount" ↦ "5", "OSQFT-TotalSectionCount" ↦ "7"]
+    disposition "none"
+
+  claim E4
+    quote "32\\,000 lines" lines [17, 134, 135] kind internalDuplicateMismatch
+    finding "Douglas, Hoback, Mei and Nissim's GFF Lean formalisation line count is stated identically in two independent places: the abstract (\"0 sorries across 32\\,000 lines\") and Section 3 (\"zero sorries and zero extra axioms, across approximately 32\\,000 lines\") — the same figure (32,000 lines, 0 sorries) is repeated, not contradicted"
+    confirmed label kernelVerified
+    template "eq" ["32000", "32000"]
+    values ["OSQFT-GffLeanLineCount" ↦ "32000"]
+    disposition "none"
+
+  claim E5
+    quote "no real sorry left" lines [13, 216, 217, 333] kind internalDuplicateMismatch
+    finding "the abstract, Section 4.2 and the Conclusion agree: no real sorry left in the repository (the five closed in October 2026), and USF_OSAxioms.lean has none"
+    confirmed label kernelVerified
+    template "eq" ["0", "0"]
+    values ["USF-SorryCount" ↦ "0"]
+    disposition "29 Nov: re-frozen at the document's latest version (ISS-130, the sorry count and QUANT-EXP-1 restated together)"
+
+  claim E6
+    quote "no real sorry left" lines [13, 333] kind crossPaper
+    finding "the paper's count (none left) agrees with USF-SorryCount 0 across the programme (experimental-validation X12, universal-somatic-field U10, soma-field-paper F4)"
+    confirmed label kernelVerified
+    template "eq" ["0", "0"]
+    values ["USF-SorryCount" ↦ "0"]
+    disposition "29 Nov: re-frozen at the document's latest version (ISS-130, the sorry count and QUANT-EXP-1 restated together)"
+
+  claim E7
+    quote "\\mathbb{R}^4" lines [101, 120, 213] kind internalCount
+    finding "the Euclidean spacetime dimension (4) is used consistently: the momentum $p \\in \\mathbb{R}^4$ (Section 2, line 101), the Schwartz test-function space $\\mathcal{S}(\\mathbb{R}^4)$ (line 120), and the OS2 Euclidean-invariance row of the Axiom inventory table, \"$Z$ invariant under $E(4)$\" (line 213) — the Euclidean group's index (4) matches the momentum space's dimension (4) throughout"
+    confirmed label kernelVerified
+    template "eq" ["4", "4"]
+    values ["OSQFT-SpacetimeDimension" ↦ "4"]
+    disposition "none"
+
+  claim E8
+    quote "faster for larger $k$" lines [264, 265, 268, 269, 272] kind internalArithmetic
+    finding "the OS4 clustering figure's caption claims the connected correlator \"falls off exponentially, faster for larger $k$\" for the plotted function $e^{-kx}$ at the caption's own illustrative rates $k=0.5,1,2$ (vary=k:0.5,1,2; line 272); recomputing $e^{-k \\cdot 4}$ (a representative separation inside the plotted range $x=[0,8]$) at $k=2,1,0.5$ gives a nondecreasing sequence (0.000335..., 0.0183..., 0.1353...), i.e. the value is smaller for larger $k$, confirming \"faster for larger $k$\""
+    confirmed label kernelVerified
+    template "monotone" ["0.0003354626279", "0.01831563889", "0.1353352832"]
+    values ["OSQFT-ClusteringVaryKMin" ↦ "0.5", "OSQFT-ClusteringVaryKMax" ↦ "2"]
+    disposition "none"
+
+  claim E9
+    quote "theorem freefield_USF_satisfies_OS_axioms" lines [182, 183, 184, 185, 186, 188, 190, 191, 194, 195, 198, 199] kind internalCount
+    finding "Section 4.2 names four Lean theorems in `USF_OSAxioms.lean`: one master theorem (freefield_USF_satisfies_OS_axioms, lines 182-186) plus three corollaries extracted individually (USF_OS0_Analyticity, USF_OS3_ReflectionPositivity, USF_OS4_Clustering, lines 190-201) — 1 master + 3 corollaries is the 4 named declarations actually shown in the code blocks, consistent with the 3 individually-extracted axioms of claim E2"
+    confirmed label kernelVerified
+    template "sum" ["1", "3", "4"]
+    values ["OSQFT-NamedLeanTheoremCount" ↦ "4"]
+    disposition "none"
+
+  claim E10
+    quote "In the USF context this motivates the Somatic Memory Kernel" lines [274, 275, 276, 277] kind ledger
+    finding "right in this paper's setting: e^{-kvτ} solves the Euclidean (imaginary-time) equation, the clustering of OS4; carried into real time as a memory (P10, the cheatsheet) it is not a solution, so the step from 'motivates' to a memory needs the Wick rotation undone or a damping term"
+    consistent label kernelVerified
+    ledger "sherlock/Fishing/KleinGordon.lean (kernel_euclidean, kernel_not_mode); ISS-126"
+    disposition "open (USC fishing, 27 Nov)"

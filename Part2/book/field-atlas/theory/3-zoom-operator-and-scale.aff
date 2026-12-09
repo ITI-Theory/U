@@ -1,0 +1,50 @@
+-- Sherlock affidavit: the Field Atlas, theory/3-zoom-operator-and-scale.md (ISS-139: the zoom against the registry).
+-- Translated from registry/affidavits/atlas-theory-3.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "atlas-theory-3" "The Field Atlas: The zoom operator and scale" document "BOOK"
+  source "Part2/book/field-atlas/theory/3-zoom-operator-and-scale.md" frozen "6d2eb62" blob "6589efb559471925fe5eec32d67ba3b2d1983505"
+
+  claim Z1
+    quote "The registry currently contains thirty-one levels from quantum foam to cosmic web." lines [9] kind internalCount
+    finding "the Field Atlas (ISS-139): registry/levels has 31 level files, quantum-foam to cosmic-web"
+    consistent label kernelVerified
+    template "eq" ["31", "31"]
+    values ["Atlas-Levels" ↦ "31"]
+    disposition "none"
+
+  claim Z2
+    quote "Each level file records characteristic length scale, response time, substrate, field variable, equation, and evidence badges." lines [9] kind internalCount
+    finding "all 31 level files have length_scale, response_time, substrate, field, equation and claims (counted 27 Nov)"
+    consistent label kernelVerified
+    template "eq" ["31", "31"]
+    disposition "none"
+
+  claim Z3
+    quote "path-edge files such as `molecular--cellular-synaptic.md` and `galactic-halo--galaxy-cluster.md`." lines [47] kind internalCount
+    finding "both exist, each on two paths (full-atlas and micro-to-life; full-atlas and galactic-to-cosmic)"
+    consistent label kernelVerified
+    template "eq" ["2", "2"]
+    disposition "none"
+
+  claim Z4
+    quote "The registry's 58 edges name 31 operations," lines [49] kind internalCount
+    finding "58 edge files under registry/paths, every one with a render_operation, a kernel and a claim badge; 31 distinct operations. Until 27 Nov the chapter and the caption of figure T3.4 said the edges \"specify\" four types (aggregation, projection, boundary change, substrate change), which no edge field carries: those are the chapter's sorting; corrected in 6d2eb62"
+    consistent label kernelVerified
+    template "eq" ["58", "58"]
+    template "eq" ["31", "31"]
+    values ["Atlas-Edges" ↦ "58", "Atlas-EdgeOperations" ↦ "31"]
+    disposition "none"
+
+  claim Z5
+    quote "P11 calls this a scale-invariant Green-function architecture;" lines [7] kind internalCount
+    finding "Dist/PAPERS.yaml's P11: \"The Zoomable Universal Somatic Field: A Scale-Invariant Green's Function Architecture\""
+    consistent label kernelVerified
+    template "eq" ["11", "11"]
+    disposition "none"
+
+  claim Z6
+    quote "`human-group` sits between dyadic and social levels on one path," lines [81] kind internalCount
+    finding "dyad, human-group, society-city in that order on human-assembly-to-institution (and on performance-ensemble)"
+    consistent label kernelVerified
+    template "eq" ["2", "2"]
+    disposition "none"

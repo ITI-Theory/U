@@ -9725,6 +9725,21 @@ map) build on TTLib's concepts; ISS-160 (the app as an interpreter) and ISS-139 
       shown to the author on 9 Dec, as Lean notation; (d) the formal Cyc strings as triples type-checked against
       TTLib.Cyc; (e) the other 93 affidavits translated, then the YAML and registry.py's checks retired; (f) the
       chat affidavits in Me (`.aff` already, YAML inside) in the same language.
+      (10 Dec 00:4x, Copilot) (e) done: all 94 affidavits are `.aff` beside their documents (87 in U, 6 in Dist,
+      claude-advert in sherlock/Affidavits), translated by a one-time script (not kept) and each checked by Lean;
+      the language grew to the YAML's whole schema (levels, concepts, mapping, ledger, values, the units
+      equations, `repo "Dist"`, `unclear`) and its checks (kinds, labels, unique ids, lines in range, numbers,
+      balanced forms, a finding with no proof), each tested failing; the 561 templates are kernel-checked
+      theorems `Sherlock.Check.<id>.<claim>_<k>`. Each affidavit is a module of `AffDocs` with a typed record
+      (`Affidavit.DSL.Record`); sherlock/report/Affidavits.lean writes affidavits.md, values.md (258 quantities,
+      3 differ: the same as the YAML's), palace.json (the same), bld/usc/affidavits.json (the readers' source:
+      usc.py, ledger.py, delta.py, equations.py, cover_letter.py, pack.py, readings.py, moriarty.py) and
+      affidavits-symbolic.md; the census of predictions (0 so far: none is written yet). `make -C sherlock aff`
+      (sherlock/aff.py: files only). Retired as .OBSOLETE: registry/affidavits, registry.py, Tools/Names.lean,
+      Tools/Checks.lean. The author (00:37): the symbols are sugar, so both spellings ("some folk hate symbols,
+      some swear by it"): next, with (d) in one rebuild; then SH1, the law, philosophy and computer-science
+      books and The Evolution describe the affidavit as proof, provenance and falsifier (00:40: "that is an
+      affidavit based on formal logic, no? (actually...better...)"); the VS Code grammar for `.aff`.
       H-AL's review (9 Dec 23:1x, Me/notebooklm/hal-answers/hal-signoff-ttlib-2026-12-09.md): the design matches
       the author's earlier decisions on all seven points; one correction taken (15/22 was found after the fact and
       recorded as a prediction to test, not pre-registered: TTLib/Observations/Cosmology.lean reworded). Missed,

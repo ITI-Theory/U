@@ -428,7 +428,7 @@ The sharpest limit is the oldest rule of natural justice: no one should be a jud
 
 | Claim | Label | Source |
 |---|---|---|
-| A Sherlock affidavit lists a document's claims with quotes, lines, kinds, verdicts and evidence labels, the document frozen by commit and hash. | `kernel-verified` | `registry/affidavits/`; paper SH1 |
+| A Sherlock affidavit lists a document's claims with quotes, lines, kinds, verdicts and evidence labels, the document frozen by commit and hash. | `kernel-verified` | the affidavits (`*.aff`); paper SH1 |
 | Over the programme's 24 papers: 248 claims, 42 problems in 16 papers; twelve are values stated twice differently. | `kernel-verified` | paper SH1 |
 | The ledger finds seventeen cited Lean declarations that disagree with the Lean. | `kernel-verified` | `bld/sherlock/ledger.md` |
 | Prior inconsistent statement, hearsay, judicial notice and cross-examination map onto Sherlock's checks. | `interpretive` | This chapter |

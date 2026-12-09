@@ -1,0 +1,19 @@
+-- Sherlock affidavit: the Field Atlas, theory/4a-the-city-of-code.md (ISS-139).
+-- Translated from registry/affidavits/atlas-theory-4a.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "atlas-theory-4a" "The Field Atlas: The city of code" document "BOOK"
+  source "Part2/book/field-atlas/theory/4a-the-city-of-code.md" frozen "f294c1a" blob "f758c6a0cf2adb7ebc5aa90bf76a200ba82db412"
+
+  claim K1
+    quote "with its amber beams down to the two programme axioms it rests on:" lines [24] kind internalCount
+    finding "paper/proofs/LocalGR.lean: g2_implies_omega_lambda_static (Omega_Lambda 0 = 7/11) chains two axioms, g2_holonomy_implies_rigid_attractor and rigidAttractor_freezes_omega_lambda (lines 69, 78; the file's own chain, lines 12-13)"
+    consistent label kernelVerified
+    template "eq" ["2", "2"]
+    disposition "none"
+
+  claim K2
+    quote "which until October 2026 proved only `True` and now proves the classical Green's-function identity" lines [20] kind internalCount
+    finding "paper/proofs/UniversalSomaticField.lean: greens_fn_is_SHO states both branches' derivatives (u'' = -k^2 u), the branch on each side and the unit jump in slope at 0: the identity, not True; read 27 Nov"
+    consistent label kernelVerified
+    template "diff" ["1", "0", "1"]
+    disposition "none"

@@ -7,7 +7,7 @@ import UniversalSomaticField
 
 Three statements of the same range:
 - the cheatsheet: 10⁻³⁵ m to 10²⁶ m, "61 orders of magnitude";
-- P21: nineteen steps of 10^3.207, 60.93 decades (registry/affidavits/cosmological-constant-derivation.yaml);
+- P21: nineteen steps of 10^3.207, 60.93 decades (paper/soma/cosmological-constant-derivation/cosmological-constant-derivation.aff);
 - the Lean (`SomaField.Universal.characteristicLength`, UniversalSomaticField.lean): 21 levels,
   steps of 10³, from 10⁻³⁵ m to 10²⁵ m, and its docstring says scale 20 ≈ 10²⁶ m (the Hubble radius).
 

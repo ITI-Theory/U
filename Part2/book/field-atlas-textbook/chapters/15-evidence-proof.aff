@@ -1,0 +1,69 @@
+-- 27 Nov 2026 (ISS-131): re-frozen at 13a3fb3 after the backtest section; delta: all 8 claims
+-- unchanged; C9-C10 cover it.
+-- Sherlock affidavit.
+-- Translated from registry/affidavits/ttheory-course.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-course" "[T]-Theory: A Course — Evidence and Proof chapter" document "COURSE"
+  source "Part2/book/field-atlas-textbook/chapters/15-evidence-proof.md" frozen "13a3fb3" blob "404506d7ea0ffc0f585d945938e25280461fa8d5"
+
+  claim C1
+    quote "Every chapter of this course has labelled its claims: `kernel-verified`, `derived-under-assumptions`, `simulated`, `empirical-result`, `interpretive`, `open-hypothesis`." lines [5] kind internalCount
+    finding "the chapter lists six evidence labels"
+    confirmed label kernelVerified
+    template "sum" ["1", "1", "1", "1", "1", "1", "6"]
+
+  claim C2
+    quote "When a scientist says that two things are \"the same\", or that one \"explains\" another, four quite different relations may be meant, and each is checked differently." lines [21] kind internalCount
+    finding "the chapter introduces four relations before listing identity, derivation, simulation and analogy"
+    confirmed label kernelVerified
+    template "eq" ["4", "4"]
+
+  claim C3
+    quote "Measurements of nature are a fifth thing (`empirical-result`): checked by instruments, protocols, statistics and independent replication." lines [28] kind internalCount
+    finding "the chapter distinguishes empirical measurement as a fifth kind of check"
+    confirmed label kernelVerified
+    template "sum" ["4", "1", "5"]
+
+  claim C4
+    quote "The programme's appendix contains twenty-six Lean files." lines [52] kind internalCount
+    finding "the chapter states that the appendix contains twenty-six Lean files"
+    confirmed label kernelVerified
+    template "eq" ["26", "26"]
+
+  claim C5
+    quote "counting what remains gives $2 + 2 + 1 = 5$: two in `BRECVEMAVariational.lean`, two in `DyadicField.lean`, one in `SomaNetwork.lean`." lines [78] kind internalCount
+    finding "the worked example counts five real sorries as 2 + 2 + 1"
+    confirmed label kernelVerified
+    template "sum" ["2", "2", "1", "5"]
+
+  claim C6
+    quote "| Nervous systems use quantum dynamics of this kind | `open-hypothesis`, untested; no hardware or brain data are involved |" lines [145] kind ledger
+    finding "the QUANT-EXP-1 lab table explicitly marks the biological quantum-dynamics reading as untested with no hardware or brain data"
+    confirmed label sourced
+    ledger "source lab table"
+
+  claim C7
+    quote "A level claim should answer six questions, and its label follows from which it can answer: what is the state variable; what operator or rule acts on it; what boundary closes it; what source drives it; what observable is compared with data; and what result would make it weaker?" lines [176] kind internalCount
+    finding "the review protocol lists six questions for a level claim"
+    confirmed label kernelVerified
+    template "sum" ["1", "1", "1", "1", "1", "1", "6"]
+
+  claim C8
+    quote "QUANT-EXP-1 is a `simulated` result about a model; its biological reading is an `open-hypothesis` and it makes no clinical claim." lines [254] kind ledger
+    finding "the chapter summary labels QUANT-EXP-1 as simulation and denies clinical claim status"
+    confirmed label sourced
+    ledger "source summary"
+
+  claim C9
+    quote "**Solution.** At $\\beta = 0.5$: $\\gamma - 1 = 0.1547$, ratio $1.238$. At $\\beta = 0.1$: $\\gamma - 1 = 0.005038$, ratio $1.0076$. At $\\beta = 0.01$: ratio $1.000075$." lines [380] kind internalArithmetic
+    finding "Backtest: Einstein, 1905 (ISS-131): the ratios fall towards 1 as the speed falls, as the limit says; each value is recomputed from γ by scripts/verify_answers.py (P15.6)"
+    consistent label kernelVerified
+    template "monotone" ["1", "1.000075", "1.0076", "1.238"]
+    disposition "none"
+
+  claim C10
+    quote "a direct comparison in 2005 that agreed to four parts in ten million." lines [109] kind crossPaper
+    finding "Backtest: Einstein, 1905 (ISS-131): Rainville et al. (Nature 438, 2005); P3 quotes the same (C15)"
+    notProvable label sourced
+    values ["Rainville2005-Precision" ↦ "4e-7"]
+    disposition "none"

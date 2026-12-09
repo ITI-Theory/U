@@ -24,8 +24,8 @@ help:
 	$(info   lean-gen    NextKB to Lean, one module per microtheory (MT="BiologyMt ..." limits it))
 	$(info   lean        build the core and all microtheories, one Lean process at a time (hours, several GB))
 	$(info   affidavits  check the affidavits in Affidavits/, after lean; then check and ledger; reports in bld/sherlock/)
-	$(info   aff         every .aff affidavit checked by Lean: frozen blob, quotes, theorems, checks)
-	$(info   check       the claims registry: sources, quotes, cited theorems; affidavits.md, values.md)
+	$(info   aff         every .aff affidavit (U and Dist) checked by Lean; affidavits.md, values.md, palace.json, bld/usc/affidavits.json)
+	$(info   check       names, then aff, then the equations' findings)
 	$(info   ledger      documents' claims about the programme's Lean (all affidavits' documents, or LEDGER_DOCS=...); ledger.md)
 	$(info   delta       ID=<affidavit> [REV=...]: what an edit did to its claims; delta-<ID>.md)
 	$(info   rules-gen   OpenCyc's Horn rules to Lean (CycRules), no facts rebuild)
@@ -129,18 +129,12 @@ affidavits:
 	$(MAKE) check
 	$(MAKE) ledger
 
-# The claims registry (registry/affidavits): schema, frozen sources, quotes; every cited
-# theorem exists in the compiled affidavits; the template checks (numbers as data,
-# kernel-checked); reports (affidavits.md, values.md, palace.json).
-check: names
-	cd .. && $(PYTHON) sherlock/registry.py check
+# The affidavits (every .aff, checked by Lean: `aff`), then the equations' findings against them.
+check: names aff
 	cd .. && $(PYTHON) sherlock/equations.py
-	LEAN_NUM_THREADS=2 lake env lean Tools/Names.lean
-	LEAN_NUM_THREADS=2 lake env lean Tools/Checks.lean
-	cd .. && $(PYTHON) sherlock/registry.py report
 
 # Documents' claims about the programme's own Lean: every document with an affidavit
-# (registry/affidavits), or LEDGER_DOCS=... paper sources.
+# (bld/usc/affidavits.json, after `aff`), or LEDGER_DOCS=... paper sources.
 LEDGER_DOCS ?=
 ledger:
 	cd .. && $(PYTHON) sherlock/ledger.py extract $(patsubst ../%,%,$(LEDGER_DOCS))
@@ -240,18 +234,13 @@ before-after:
 usc:
 	$(PYTHON) usc.py check
 
-# Every affidavit in the `.aff` language (ISS-141; Affidavits/DSL.lean), beside its document: each wrapped in
-# bld/sherlock/aff/ (its `uses` line the import, one line, so Lean's line numbers are the file's plus one) and
-# checked by Lean: the frozen blob, every quote, every cited theorem, every check. One Lean process at a time.
+# Every affidavit in the `.aff` language (ISS-141; Affidavits/DSL.lean), beside its document in U or Dist: each
+# built as a module of AffDocs (bld/sherlock/aff/, by aff.py), one Lean process at a time, and checked by Lean: the
+# frozen blob, every quote and line, every cited theorem and its contract, every check and template (kernel-checked).
+# Then report/Affidavits.lean: bld/sherlock/affidavits.md, values.md, palace.json and bld/usc/affidavits.json.
 .PHONY: aff
 aff:
-	cd .. && LEAN_NUM_THREADS=2 lake build Affidavits TTLib.Observations
-	@mkdir -p ../bld/sherlock/aff
-	@cd .. && for f in $$(git ls-files '*.aff'); do \
-	  out=bld/sherlock/aff/$$(basename $$f .aff).lean; \
-	  { printf 'import Affidavits.DSL %s\n' "$$(sed -n 's/^uses //p' $$f | tr ' \n' '\n\n' | sed '/^$$/d; s/^/import /' | tr '\n' ' ')"; sed 's/^uses /-- uses /' $$f; } > $$out; \
-	  echo "aff: $$f"; LEAN_NUM_THREADS=2 lake env lean $$out || exit 1; \
-	done
+	cd .. && $(PYTHON) sherlock/aff.py
 
 # The [T]-Theory model as JSON (ISS-136): every claim's computed state and every ledger's verdicts, for
 # every viewer. After `lake build TTLib` (module by module after a change to Claims or Labels).

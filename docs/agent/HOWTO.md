@@ -40,9 +40,26 @@ can no longer reload: README.md, "AI sessions".
 ## sherlock: use Sherlock
 
 Sherlock is USC's checker: documents' claims as affidavits, checked against OpenCyc and the Lean model. Its tools,
-one table: docs/SHERLOCK.md, "Tools". Most used: `make -C sherlock check`, `make -C sherlock ledger`,
+one table: docs/SHERLOCK.md, "Tools". Most used: `make -C sherlock aff`, `make -C sherlock ledger`,
 `python sherlock/lookup.py WORD` (the Cyc class for a word), `python sherlock/usc.py gaps` and `view`,
 `make -C sherlock anymap`.
+
+## aff: write, refreeze and check an affidavit
+
+An affidavit is Lean: `<doc>.aff` beside its document (`x.md` gets `x.aff`; Dist's beside Dist's file, with
+`repo "Dist"`; one with no source in `sherlock/Affidavits/<id>.aff`). The language and every check it makes:
+`sherlock/Affidavits/DSL.lean`; the sample: `paper/soma/the-tensor/the-tensor.aff`; how to write one:
+docs/SHERLOCK.md, "Writing an affidavit". Check them all with `make -C sherlock aff` (Git Bash; about 30 minutes
+when the language changed, since every affidavit is rebuilt, else only the changed ones), or one with
+`python sherlock/aff.py ID` (no reports). Errors are at the `.aff`'s own line.
+
+- **Refreeze** after the document changed: set `frozen` to `git log -1 --format=%h -- FILE` and `blob` to
+  `git rev-parse COMMIT:FILE` (in `../Dist` for Dist's), then check it: a quote the edit changed fails, at its line.
+- **The records**: each `.aff` is the module `AffDocs.<id>` (bld/sherlock/aff/, written by `sherlock/aff.py`, which
+  only moves files); `sherlock/report/Affidavits.lean` reads them all and writes `bld/sherlock/affidavits.md`,
+  `values.md` (DIFFER: two values of a quantity not equal as rationals), `palace.json` and `bld/usc/affidavits.json`,
+  which Sherlock's Python readers (usc.py, ledger.py, delta.py, cover_letter.py ...) read.
+- The YAML registry (registry/affidavits.OBSOLETE) and registry.py are retired (ISS-141, 10 Dec).
 
 ## anymap: count what part of Any the Soma Machine shows
 

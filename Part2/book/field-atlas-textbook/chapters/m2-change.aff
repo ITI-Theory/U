@@ -1,0 +1,20 @@
+-- Sherlock affidavit: [T]-Theory: A Course, Change (ISS-139: the course's cross-chapter values).
+-- Translated from registry/affidavits/ttheory-course-m2.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-course-m2" "[T]-Theory: A Course, Change" document "COURSE"
+  source "Part2/book/field-atlas-textbook/chapters/m2-change.md" frozen "d297d0d" blob "514bd6565708d39a0190a76156330846e8e99c1f"
+
+  claim M1
+    quote "$\\tau = 5730/0.693 = 8270$ years." lines [112] kind crossPaper
+    finding "The course (ISS-139): 5730/0.693 = 8268.4, so 8270 to three figures; carbon-14's half-life, 5730 years, as chapter 10"
+    confirmed label kernelVerified
+    template "rel-between" ["8270", "5730000/693", "0", "1/1000"]
+    values ["C14-HalfLife-Years" ↦ "5730"]
+    disposition "none"
+
+  claim M2
+    quote "$10\\,000/5730 = 1.75$ half-lives" lines [112] kind internalArithmetic
+    finding "The course (ISS-139): 10000/5730 = 1.745, 1.75 to three figures"
+    confirmed label kernelVerified
+    template "rel-between" ["1.75", "10000/5730", "0", "1/200"]
+    disposition "none"

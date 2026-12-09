@@ -1,0 +1,40 @@
+-- Sherlock affidavit: the Field Atlas, sectors/3-individual-to-collective.md (ISS-139: its levels and paths against the registry).
+-- Translated from registry/affidavits/atlas-sector-3.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "atlas-sector-3" "The Field Atlas: Sector III: Individual to Collective" document "BOOK"
+  source "Part2/book/field-atlas/sectors/3-individual-to-collective.md" frozen "8d19285" blob "dbd1972887dca377c34cb56185005ed280559b87"
+
+  claim T1
+    quote "Its first object is not a larger body but a relation: the dyad." lines [7] kind internalCount
+    finding "Sector III's front matter: ten levels, dyad first; seven on the spine and the bird's three (bird, flock, colony-roost), as the ladder table"
+    consistent label kernelVerified
+    template "sum" ["7", "3", "10"]
+    disposition "none"
+
+  claim T2
+    quote "The path labelled **Organism to Dyadic Care** uses this narrow bridge:" lines [9] kind internalCount
+    finding "registry/paths/dyadic-care is labelled Organism to Dyadic Care: human-vertebrate to dyad, two levels, \"one body becomes two bodies\""
+    consistent label kernelVerified
+    template "eq" ["2", "2"]
+    disposition "none"
+
+  claim T3
+    quote "The path labelled **Performance Ensemble / Audience** makes the group problem especially concrete." lines [11] kind internalCount
+    finding "registry/paths/performance-ensemble, the same label: human-vertebrate, dyad, human-group, society-city (four), ending at the city as the prose says (\"The same path then zooms to the city\")"
+    consistent label kernelVerified
+    template "eq" ["4", "4"]
+    disposition "none"
+
+  claim T4
+    quote "The path labelled **Engineered Agent Network** uses the clean coordination side of this distinction," lines [13] kind internalCount
+    finding "registry/paths/engineered-agent-network, the same label: animal-swarm to society-city, \"from swarms of agents to urban infrastructures\""
+    consistent label kernelVerified
+    template "eq" ["2", "2"]
+    disposition "none"
+
+  claim T5
+    quote "The path labelled **Assembly to Institution** names this progression:" lines [17] kind internalCount
+    finding "registry/paths/human-assembly-to-institution is labelled Assembly to Institution: seven levels, human-vertebrate to species-stellar; the prose names the first six (persons, pairs, groups, cities, institutions, civilisations)"
+    consistent label kernelVerified
+    template "diff" ["7", "6", "1"]
+    disposition "none"

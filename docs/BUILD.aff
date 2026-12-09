@@ -1,0 +1,11 @@
+-- Sherlock affidavit: docs/BUILD.md (the build standard) (ISS-139, the front doors).
+-- Translated from registry/affidavits/front-build.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "front-build" "docs/BUILD.md (the build standard)" document "FRONT"
+  source "docs/BUILD.md" frozen "0eddd77" blob "5cf9b0b93c9720be9ad780d2cab42429188289d7"
+
+  claim F1
+    quote "currently pandoc 3.10.2 with" lines [58] kind crossPaper
+    finding "the front doors (ISS-139): `pandoc --version` on the build machine, 27 Nov: pandoc 3.10.2; a build log, not a template, checks it"
+    notProvable label sourced
+    disposition "none"

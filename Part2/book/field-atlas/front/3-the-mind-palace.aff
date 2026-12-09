@@ -1,0 +1,13 @@
+-- Sherlock affidavit: The Field Atlas, The Mind Palace (ISS-139: the Atlas's counts against the registry and the other documents).
+-- Translated from registry/affidavits/atlas-mind-palace.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "atlas-mind-palace" "The Field Atlas, The Mind Palace" document "ATLAS"
+  source "Part2/book/field-atlas/front/3-the-mind-palace.md" frozen "7b5e1a1" blob "15a677035494e78c45d275a0b488cf2cd927ed66"
+
+  claim P1
+    quote "the zoom dial's 21 levels as floors, quantum foam at the bottom and the cosmic web at the top" lines [10] kind crossPaper
+    finding "The Atlas (ISS-139): the universal-21 model's 21 levels (registry/models/universal-21.yaml), as P11 and P10 count them; the papers that count twenty use the older ladder (ISS-130, the dial)"
+    consistent label sourced
+    ledger "registry/models/universal-21.yaml"
+    values ["USF-ScaleLevelCount" ↦ "21"]
+    disposition "none"

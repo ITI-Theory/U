@@ -1,0 +1,37 @@
+-- Sherlock affidavit: the Field Atlas, theory/5-dark-sectors.md (ISS-139).
+-- Translated from registry/affidavits/atlas-theory-5.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "atlas-theory-5" "The Field Atlas: Dark sectors" document "BOOK"
+  source "Part2/book/field-atlas/theory/5-dark-sectors.md" frozen "f294c1a" blob "0e725c20e00d72af2834abb79b68bf08e5850e97"
+
+  claim D1
+    quote "$\\Omega_\\Lambda=0.6847$, $\\Omega_c=0.2645$, and $\\Omega_b=0.0493$," lines [7] kind internalCount
+    finding "Planck 2018 as the papers quote it (P21, P22); the three sum to 0.9985, the rest radiation and neutrinos"
+    consistent label kernelVerified
+    template "sum" ["6847/10000", "2645/10000", "493/10000", "9985/10000"]
+    values ["USF-DarkEnergyFraction-Planck2018" ↦ "0.6847", "USF-DarkMatterFraction-Planck2018" ↦ "0.2645", "USF-BaryonFraction-Planck2018" ↦ "0.0493"]
+    disposition "none"
+
+  claim D2
+    quote "The factor $21/11$ is written as $3\\times7/11$:" lines [35] kind internalCount
+    finding "3 x 7/11 = 21/11 (P21's Friedmann factor 3 times the compact fraction)"
+    consistent label kernelVerified
+    template "sum" ["7/11", "7/11", "7/11", "21/11"]
+    disposition "none"
+
+  claim D3
+    quote "\\frac{0.6847-7/11}{0.6847}\\approx0.071." lines [44] kind internalCount
+    finding "|7/11 - 0.6847| / 0.6847 = 0.0706: in P21's band [0.0705, 0.0715), as cosmological-constant-derivation's check"
+    consistent label kernelVerified
+    template "rel-between" ["7/11", "0.6847", "0.0705", "0.0715"]
+    values ["USF-DarkEnergyFraction" ↦ "7/11"]
+    disposition "none"
+
+  claim D4
+    quote "\\frac{3/11-0.2645}{0.2645}\\approx0.031." lines [64] kind internalCount
+    finding "|3/11 - 0.2645| / 0.2645 = 0.0311, and 3/11 is the higher (the figure T5.3: \"about 3.1 percent high\"); paper/proofs/CosmologicalConstant.lean's omega_dm_discrepancy_small says the same 3.1%"
+    consistent label kernelVerified
+    template "rel-between" ["3/11", "0.2645", "0.0305", "0.0315"]
+    template "lt" ["0.2645", "3/11"]
+    values ["USF-DarkMatterFraction" ↦ "3/11"]
+    disposition "none"

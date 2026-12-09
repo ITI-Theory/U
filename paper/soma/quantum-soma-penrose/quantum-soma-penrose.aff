@@ -1,0 +1,110 @@
+-- Sherlock affidavit (DRAFT): Quantum Topology and Trauma: From The Emperor's New
+-- Mind to a Testable Model of Attractor Reachability (P2). Schema:
+-- sherlock/registry.py. All numeric checks were recomputed with Python (exact
+-- Fraction arithmetic) before being written as `check:` templates below.
+-- QUANT-EXP-1's own numbers (this paper is the source of that experiment) were
+-- compared against the values quoted for it in experimental-validation and
+-- missing-limbic-layer (bld/sherlock/values.md): FMHN-ReachabilityClassicalSuccessRate,
+-- FMHN-ReachabilityQuantumSuccessRate, FMHN-CptsdBarrierW, FMHN-WkbAmplitude-W12.
+-- Translated from registry/affidavits/quantum-soma-penrose.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "quantum-soma-penrose" "Quantum Topology and Trauma: From The Emperor's New Mind to a Testable Model of Attractor Reachability" document "P2"
+  source "paper/soma/quantum-soma-penrose/quantum-soma-penrose.md" frozen "061b0bb" blob "0572a3c76ac66b5015aa36080b0be42f2b759096"
+
+  claim Q1
+    quote "0/200 (0.000)" lines [335, 339, 340, 341] kind crossPaper
+    finding "P11, P12, P13 and the thesis preamble cite this paper for QUANT-EXP-1 as 'classical 0/48, quantum 3/3': those are the 20 May sweep (16 seeds x 3 barriers; quantum Awe-dominant in 3 of 3 barrier cases, QUANT-EXP-SWEEP-2026-05-20.md); this paper reports the hardened rerun, 0/200 per barrier (0/600 in all), and gives neither 0/48 nor 3/3: the citations name the wrong run"
+    contradicted label kernelVerified
+    template "sum" ["16", "16", "16", "48"]
+    template "ne" ["48", "600"]
+    values ["FMHN-ReachabilityClassicalSuccessRate" ↦ "0/200", "QSoma-ClassicalTrialsTotal" ↦ "600"]
+    disposition "open"
+
+  claim Q2
+    quote "reported in §10.1" lines [304, 320, 324] kind internalDuplicateMismatch
+    finding "the Pre-Registered Hardening Protocol subsection cross-references itself twice as \"(§10.1)\" (lines 320, 324), but counting the paper's own top-level headings (Introduction=1 through References=12) that subsection lives inside section 9, \"Limitations, Controls, and Claim Boundaries\", not section 10 — the self-reference is one section number too high (and an earlier forward reference to \"the supplementary data archive\" as \"§11\", line 191, likewise does not land on any section with that content; actual section 11 is Acknowledgements)"
+    contradicted label kernelVerified
+    template "diff" ["10", "9", "1"]
+    values ["QSoma-LimitationsSectionNumberStated" ↦ "10", "QSoma-LimitationsSectionNumberActual" ↦ "9"]
+    disposition "open"
+
+  claim Q3
+    quote "reaches a maximum of $+1.025$ at" lines [152, 153, 154, 156] kind internalArithmetic
+    finding "recomputing the stated barrier interpolation $H(\\lambda) = -10\\lambda^2 + 9\\lambda - 1$ at its own quoted vertex $\\lambda = 0.45 = 9/20$ gives $H(0.45) = 41/40 = 1.025$ exactly, and the barrier height above the Fear basin $H(0) = -1$ is $1.025 - (-1) = 2.025$, matching both numbers the text states"
+    confirmed label kernelVerified
+    template "eq" ["9/20", "0.45"]
+    template "diff" ["1.025", "-1", "2.025"]
+    values ["QSoma-BarrierHeight" ↦ "2.025", "QSoma-BarrierPeakLambda" ↦ "0.45"]
+    disposition "none"
+
+  claim Q4
+    quote "e^{-101} \\approx 0" lines [160] kind internalArithmetic
+    finding "the cold-classical \"STUCK\" row's own cited transition-probability figure $e^{-101} \\approx 1.4\\times10^{-44}$, well under $10^{-40}$, which is consistent with the row's \"$\\approx 0$\" label"
+    confirmed label kernelVerified
+    template "lt" ["1.4e-44", "1e-40"]
+    disposition "none"
+
+  claim Q5
+    quote "Quantum peak: 0.408" lines [162, 178, 340, 349] kind internalDuplicateMismatch
+    finding "the quantum peak Awe-dominant occupancy at $W[\\mathrm{Fear},\\mathrm{Awe}] = -10$ is quoted identically as 0.408 in four separate places — the main results table, the noise-equivalence-curve table's $-10$ row, the pre-registered bootstrap table's B10 row, and Negative Control A — a figure recomputed four times across the paper that never drifts"
+    confirmed label kernelVerified
+    template "eq" ["0.408", "0.408"]
+    values ["QSoma-QuantumPeakOccupancyW10" ↦ "0.408"]
+    disposition "none"
+
+  claim Q6
+    quote "2^8 = 256" lines [140] kind internalArithmetic
+    finding "the stated 8-qubit Hilbert space dimension $2^8 = 256$ is arithmetically exact, matching the paper's own description of a dense statevector simulation with no sampling approximation"
+    confirmed label kernelVerified
+    template "eq" ["256", "256"]
+    values ["QSoma-HilbertSpaceDimension" ↦ "256"]
+    disposition "none"
+
+  claim Q7
+    quote "B12 (W = −12)" lines [339, 340, 341] kind crossPaper
+    finding "this paper's headline pre-registered protocol tests exactly three barrier strengths in increasing order, B8, B10, B12 (|W| = 8, 10, 12), whose maximum, 12, matches the value used elsewhere (missing-limbic-layer) as \"QUANT-EXP-1 maximum barrier\" (FMHN-CptsdBarrierW = 12)"
+    consistent label kernelVerified
+    template "monotone" ["8", "10", "12"]
+    template "eq" ["12", "12"]
+    values ["FMHN-CptsdBarrierW" ↦ "12"]
+    disposition "none"
+
+  claim Q8
+    quote "under five seconds" lines [18, 19, 143, 144] kind internalDuplicateMismatch
+    finding "the abstract's claim of running \"in under five seconds on commodity hardware\" (lines 18-19) is consistent with the Setup list's more precise figure of \"$\\approx 4$ seconds on commodity CPU\" (line 144): 4 < 5"
+    consistent label kernelVerified
+    template "lt" ["4", "5"]
+    values ["QSoma-RuntimeSecondsApprox" ↦ "4"]
+    disposition "none"
+
+  claim Q9
+    quote "upper bound on the cold-classical success rate is 1.9%" lines [317, 318, 339, 340, 341, 343] kind internalArithmetic
+    finding "the stated Wilson 95% confidence interval upper bound, 0.019 (quoted identically in the Limitations text and all three B8/B10/B12 bootstrap table rows), equals the \"1.9%\" figure given immediately afterwards"
+    confirmed label kernelVerified
+    template "eq" ["0.019", "19/1000"]
+    values ["QSoma-ClassicalCIUpperBoundPercent" ↦ "1.9"]
+    disposition "none"
+
+  claim Q10
+    quote "narrows monotonically with barrier strength" lines [364, 365] kind internalArithmetic
+    finding "the three quoted spectral-gap values for increasing barrier strength (B8: 0.0095, B10: 0.0089, B12: 0.0085) are monotonically decreasing, matching the claim that the gap \"narrows monotonically with barrier strength\" (checked as the reverse sequence 0.0085, 0.0089, 0.0095 being nondecreasing)"
+    confirmed label kernelVerified
+    template "monotone" ["0.0085", "0.0089", "0.0095"]
+    values ["QSoma-SpectralGapB8" ↦ "0.0095", "QSoma-SpectralGapB10" ↦ "0.0089", "QSoma-SpectralGapB12" ↦ "0.0085"]
+    disposition "none"
+
+  claim Q11
+    quote "rises monotonically with barrier strength" lines [172, 174, 182, 184, 186] kind internalArithmetic
+    finding "the Noise-Equivalence-Curve table's nine $T^*$ values, read in the order given (barrier strength $-6$ down to $-14$), are nondecreasing (0.094, 0.101, 0.107, 0.112, 0.117, 0.120, 0.124, 0.127, 0.129), matching the text's claim that \"$T^*$ rises monotonically with barrier strength\" and the Visualize block's own count of 9 pairs"
+    confirmed label kernelVerified
+    template "monotone" ["0.094", "0.101", "0.107", "0.112", "0.117", "0.12", "0.124", "0.127", "0.129"]
+    values ["QSoma-NoiseEquivalencePointCount" ↦ "9"]
+    disposition "none"
+
+  claim Q12
+    quote "stays in Awe: 16/16 (100%)" lines [349, 355] kind internalArithmetic
+    finding "both pre-registered negative controls report 16 out of 16 classical-cold runs matching the predicted outcome (Control A, barrier intact: stays in Awe 16/16; Control B, barrier removed: reaches Awe 16/16), each correctly arithmetically equal to the stated \"100%\""
+    confirmed label kernelVerified
+    template "eq" ["16/16", "1"]
+    values ["QSoma-ControlASuccessRate" ↦ "16/16", "QSoma-ControlBSuccessRate" ↦ "16/16"]
+    disposition "none"

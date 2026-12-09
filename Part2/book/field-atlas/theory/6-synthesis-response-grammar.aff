@@ -1,0 +1,13 @@
+-- Sherlock affidavit: the Field Atlas, theory/6-synthesis-response-grammar.md (ISS-139).
+-- Translated from registry/affidavits/atlas-theory-6.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "atlas-theory-6" "The Field Atlas: Synthesis: the response grammar" document "BOOK"
+  source "Part2/book/field-atlas/theory/6-synthesis-response-grammar.md" frozen "f294c1a" blob "84d414937b45f6a720f90581fd99bb96a52c04d1"
+
+  claim Y1
+    quote "Lean theorem `omega_dm_fraction` proves $\\Omega_{DM}=3/11$ inside the declared model\"" lines [56] kind internalCount
+    finding "paper/proofs/CosmologicalConstant.lean line 91: omega_dm_fraction : (Omega_DM_USF : R) = 3 / 11, by norm_num; the theorem exists and says what the chapter says"
+    consistent label kernelVerified
+    template "eq" ["3/11", "3/11"]
+    values ["USF-DarkMatterFraction" ↦ "3/11"]
+    disposition "none"

@@ -1,0 +1,14 @@
+-- Sherlock affidavit: [T]-Theory: A Course, Cosmology (ISS-139; the course's cosmology).
+-- Translated from registry/affidavits/ttheory-course-ch12.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-course-ch12" "[T]-Theory: A Course, Cosmology" document "COURSE"
+  source "Part2/book/field-atlas-textbook/chapters/12-cosmology-dark-sectors.md" frozen "5129996" blob "0c53f4f29133482a7a0f2292d02caac8327127d8"
+
+  claim K1
+    quote "**Solution.** $7/11 = 0.636$, $7.1\\,\\%$ low. $3/11 = 0.273$, $3.1\\,\\%$ high. $1/22 = 0.045$, $7.8\\,\\%$ low. Sum: $0.955$, against $0.999$ measured;" lines [152] kind internalArithmetic
+    finding "The course (ISS-139): the three fractions sum to 21/22 = 0.9545 (0.955), as P3, Background and SH1 (K14)"
+    confirmed label kernelVerified
+    template "sum" ["7/11", "3/11", "1/22", "21/22"]
+    template "lt" ["0.9545", "21/22"]
+    template "lt" ["21/22", "0.9555"]
+    disposition "none"

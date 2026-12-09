@@ -82,7 +82,7 @@ The first version of this paper described the method and its first three
 exhibits, on one document. This version reports Sherlock run over a whole
 research programme, [T]-Theory: 24 papers, their Lean, and the claims they
 make about each other. The code is in the repository's `sherlock/` directory, the
-claims are in `registry/affidavits/`, every finding is a named Lean theorem
+claims are in the affidavits (a `.aff` file beside each document, itself Lean), every finding is a named Lean theorem
 or a kernel-checked template, and `make -C sherlock all` rebuilds everything
 from the published NextKB archive.
 
@@ -206,9 +206,9 @@ kinds (a count against the list it counts, a value stated twice, arithmetic,
 a unit, a value quoted by another document, a claim about the programme's
 Lean, a typing against OpenCyc). Each candidate is checked by a person before
 it is written down; on the first full paper, about one candidate in eight
-was wrong. The confirmed claims go into the affidavit's registry entry
-(`registry/affidavits/<doc>.yaml`), with the document frozen at a commit and
-its SHA-256; the validator refuses a quote that is not in the frozen text.
+was wrong. The confirmed claims go into the affidavit (`<doc>.aff`, beside
+the document), with the document frozen at a commit and its git blob; Lean,
+elaborating it, refuses a quote that is not in the frozen text.
 
 ## The front end, checked
 

@@ -1,0 +1,21 @@
+-- Sherlock affidavit: The Field Atlas, How to Read (ISS-139: the Atlas's counts against the registry and the other documents).
+-- Translated from registry/affidavits/atlas-how-to-read.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "atlas-how-to-read" "The Field Atlas, How to Read" document "ATLAS"
+  source "Part2/book/field-atlas/front/1-how-to-read.md" frozen "8743f5e" blob "bd37f3e9f4dc3fe4a638f23517448c2a9630fae0"
+
+  claim H1
+    quote "The ladder has thirty-one levels." lines [5] kind crossPaper
+    finding "The Atlas (ISS-139): the five sectors' levels, 5 + 4 + 10 + 5 + 7 = 31 (as the ladder's table), the registry's 31, the course (chapters 1 and 4) and the models' registry"
+    consistent label kernelVerified
+    template "sum" ["5", "4", "10", "5", "7", "31"]
+    values ["Atlas-Levels" ↦ "31"]
+    disposition "none"
+
+  claim H2
+    quote "The five book sectors are numbered I--V, as the app's canonical model labels them," lines [7] kind crossPaper
+    finding "The Atlas (ISS-139): five sectors, I to V, as listed in the paragraph above it"
+    consistent label kernelVerified
+    template "sum" ["1", "1", "1", "1", "1", "5"]
+    values ["Atlas-Sectors" ↦ "5"]
+    disposition "none"

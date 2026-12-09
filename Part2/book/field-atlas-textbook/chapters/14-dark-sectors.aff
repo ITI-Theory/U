@@ -1,0 +1,24 @@
+-- Sherlock affidavit: [T]-Theory: A Course, Dark Sectors (ISS-139; the course's cosmology).
+-- Translated from registry/affidavits/ttheory-course-ch14.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-course-ch14" "[T]-Theory: A Course, Dark Sectors" document "COURSE"
+  source "Part2/book/field-atlas-textbook/chapters/14-dark-sectors.md" frozen "5129996" blob "ac69c42859b6acf235bed7753b1daf83d89d3c96"
+
+  claim D1
+    quote "$$\\frac{0.6847 - 7/11}{0.0073} = 6.6.$$" lines [123] kind crossPaper
+    finding "The course (ISS-139): 0.6847 - 7/11 = 5317/110000, between 6.6 and 6.7 times 0.0073, as P3 (C13) and Background (B1)"
+    confirmed label kernelVerified
+    template "diff" ["0.6847", "7/11", "5317/110000"]
+    template "lt" ["0.04818", "5317/110000"]
+    template "lt" ["5317/110000", "0.04891"]
+    values ["Cosmo-OmegaLambda-Sigma" ↦ "6.6"]
+    disposition "none"
+
+  claim D2
+    quote "For dark matter the gap is $0.0082$; taking the uncertainty of $\\Omega_c$ to be about that of $\\Omega_m$, $0.0073$, it is about one standard deviation," lines [127] kind crossPaper
+    finding "The course (ISS-139): 3/11 - 0.2645 = 905/110000 = 0.0082; over 0.0073 (the uncertainty of the matter fraction, borrowed) it is 1.1 sigma, but the method's row and P3 use the dark-matter fraction's own uncertainty: 1.4 sigma. Both are 'consistent with chance'; the two documents should give one number"
+    confirmed label kernelVerified
+    template "diff" ["3/11", "0.2645", "905/110000"]
+    template "rel-between" ["905/803", "1.1", "0", "0.03"]
+    values ["Cosmo-DarkMatter-Sigma" ↦ "1.1"]
+    disposition "none"

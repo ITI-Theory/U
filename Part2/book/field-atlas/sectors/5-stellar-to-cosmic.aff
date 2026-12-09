@@ -1,0 +1,36 @@
+-- Sherlock affidavit: the Field Atlas, sectors/5-stellar-to-cosmic.md (ISS-139: its levels and paths against the registry).
+-- Translated from registry/affidavits/atlas-sector-5.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "atlas-sector-5" "The Field Atlas: Sector V: Stellar to Cosmic" document "BOOK"
+  source "Part2/book/field-atlas/sectors/5-stellar-to-cosmic.md" frozen "8d19285" blob "9d1cb5c516a8d568857847c7ebeaaa4a8b637034"
+
+  claim S1
+    quote "Its path label is **Galactic to Cosmic**, and its registry sequence is stellar-cluster," lines [7] kind internalCount
+    finding "the sector names seven levels (as its front matter and the ladder table), but registry/paths/galactic-to-cosmic, labelled Galactic to Cosmic, has six: it starts at galactic-disc, without stellar-cluster (which only full-atlas visits). Either the path gains stellar-cluster (an edge to galactic-disc) or the prose calls it the sector's sequence, not the path's (ISS-139)"
+    contradicted label kernelVerified
+    template "diff" ["7", "6", "1"]
+    disposition "open"
+
+  claim S2
+    quote "The last two entries share the same nominal $10^{26}$ m scale" lines [13] kind internalCount
+    finding "observable-universe and cosmic-web are both $10^{26}$ m in the ladder table and registry/levels"
+    consistent label kernelVerified
+    template "eq" ["26", "26"]
+    disposition "none"
+
+  claim S3
+    quote "$\\Omega_\\Lambda=0.6847$, $\\Omega_c=0.2645$, and $H_0=67.36$" lines [15] kind internalCount
+    finding "Planck 2018 as the cosmology papers quote it (P3's 0.6847, the dark-matter paper's 0.2645)"
+    consistent label kernelVerified
+    template "eq" ["6847/10000", "6847/10000"]
+    template "eq" ["2645/10000", "2645/10000"]
+    values ["USF-DarkEnergyFraction-Planck2018" ↦ "0.6847", "USF-DarkMatterFraction-Planck2018" ↦ "0.2645", "Planck2018-H0" ↦ "67.36"]
+    disposition "none"
+
+  claim S4
+    quote "The programme's $7/11$ dark-energy and $3/11$ dark-matter numbers" lines [19] kind internalCount
+    finding "the papers' fractions, labelled derived-under-assumptions here as in P3: 7/11 + 3/11 = 10/11; with the baryons' 1/22 the budget is 21/22 (P3; the course, ch. 12)"
+    consistent label kernelVerified
+    template "sum" ["7/11", "3/11", "10/11"]
+    values ["USF-DarkEnergyFraction" ↦ "7/11", "USF-DarkMatterFraction" ↦ "3/11"]
+    disposition "none"

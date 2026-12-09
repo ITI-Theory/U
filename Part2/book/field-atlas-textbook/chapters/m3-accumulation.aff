@@ -1,0 +1,14 @@
+-- Sherlock affidavit: [T]-Theory: A Course, Accumulation (ISS-139: the course's cross-chapter values).
+-- Translated from registry/affidavits/ttheory-course-m3.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-course-m3" "[T]-Theory: A Course, Accumulation" document "COURSE"
+  source "Part2/book/field-atlas-textbook/chapters/m3-accumulation.md" frozen "d297d0d" blob "b79ddb2ba8a35c92ec2e00779aebb6c3dd42fad7"
+
+  claim A1
+    quote "$I = 3.83 \\times 10^{26}/2.81 \\times 10^{23} = 1360\\,\\mathrm{W\\,m^{-2}}$." lines [170] kind crossPaper
+    finding "The course (ISS-139): 3.83e26 / 2.81e23 = 1363, so 1360; the solar constant as measured (1361); the Sun's luminosity, 3.83e26 W, as chapter 11"
+    confirmed label kernelVerified
+    template "rel-between" ["1360", "383000/281", "0", "1/200"]
+    template "rel-between" ["2.81e23", "2.81236e23", "0", "1/500"]
+    values ["Sun-Luminosity-W" ↦ "3.83e26"]
+    disposition "none"

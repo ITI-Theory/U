@@ -1,0 +1,53 @@
+-- Sherlock affidavit.
+-- Translated from registry/affidavits/sft-demo-case.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "sft-demo-case" "SFT Applied: A Self-Case Analysis" document "D1"
+  source "paper/soma/SFT-DEMO-CASE/SFT-DEMO-CASE.md" frozen "960d403" blob "3faadb8df3be7d331660ee1681d3dc01827f20e0"
+
+  claim D1
+    quote "It is reproduced here as a demonstration of the model's interpretive fit — specifically\nthe delta between standard trauma neuroscience and SFT's proposed formal vocabulary." lines [20, 21] kind ledger
+    finding "the document frames itself as an interpretive demonstration rather than independent clinical evidence"
+    notProvable label interpretive
+    ledger "source framing"
+
+  claim D2
+    quote "This is a modelling claim, not a clinical limit on psychotherapy." lines [68] kind ledger
+    finding "the therapy-barrier statement is explicitly hedged as modelling, not a clinical limit"
+    confirmed label sourced
+    ledger "source hedging"
+
+  claim D3
+    quote "This is not a claim of literal quantum annealing in tissue." lines [86] kind ledger
+    finding "the rucksack-training analogy explicitly denies literal quantum annealing in tissue"
+    confirmed label sourced
+    ledger "source hedging"
+
+  claim D4
+    quote "this is not measured tissue-level $W$ or quantum annealing." lines [99] kind ledger
+    finding "the BDNF/fascia paragraph denies measured tissue-level W and literal quantum annealing"
+    confirmed label sourced
+    ledger "source hedging"
+
+  claim D5
+    quote "The system is described as if it had found a minimal-action transition path." lines [126] kind ledger
+    finding "the encounter is described with an as-if minimal-action reading, not as a measured path"
+    notProvable label interpretive
+    ledger "source interpretation"
+
+  claim D6
+    quote "The writing is not treated here as the cause of\nthe integration; within the model, it is evidence consistent with integration." lines [133, 134] kind ledger
+    finding "the writing is framed as evidence consistent with integration, not the cause of integration"
+    notProvable label interpretive
+    ledger "source interpretation"
+
+  claim D7
+    quote "$f(\\tau_d) = \\tanh(18/36) \\approx 0.46$" lines [163] kind internalArithmetic
+    finding "the developmental-factor calculation uses 18 divided by 36; the text reports about 0.46"
+    confirmed label kernelVerified
+    template "rel-between" ["0.462", "0.46", "0", "0.01"]
+
+  claim D8
+    quote "no causal therapeutic mechanism is established by this case report." lines [187] kind ledger
+    finding "the summary explicitly states that the case report does not establish a causal therapeutic mechanism"
+    confirmed label sourced
+    ledger "source hedging"

@@ -26,12 +26,9 @@ PAPERS = U.parent / "Dist" / "PAPERS.yaml"
 
 
 def affidavits() -> dict[str, dict]:
-    out = {}
-    for p in sorted((U / "registry" / "affidavits").glob("*.yaml")):
-        a = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
-        if a.get("id") and a.get("document"):
-            out[a["id"]] = a
-    return out
+    """The affidavits with a document, from Lean's export (bld/usc/affidavits.json; make -C sherlock aff)."""
+    recs = json.loads((U / "bld" / "usc" / "affidavits.json").read_text(encoding="utf-8"))
+    return {a["id"]: a for a in recs if a.get("document")}
 
 
 def paper_record(slug: str) -> dict:
@@ -66,10 +63,10 @@ def letter(aff: dict, claims: list[dict], journal: str) -> str:
     mine = [c for c in claims if c["id"].split(".")[0] == doc]
     by = lambda *states: [c for c in mine if str(c.get("state", "")).startswith(states)]
     proved, derived, opened, refuted = by("kernel-verified"), by("derived"), by("open", "frontier"), by("refuted", "inconsistent")
-    source = U / aff.get("source", {}).get("file", "")
+    source = U / (aff.get("file") or "")
     declared = ai_use(source)
     L = [f"# Cover letter: {title}", "",
-         f"Drafted by `sherlock/cover_letter.py` from the affidavit `registry/affidavits/{slug}.yaml` and the Lean model "
+         f"Drafted by `sherlock/cover_letter.py` from the affidavit `{aff['aff']}` and the Lean model "
          f"(`TTLib/{doc}.lean`); every state below is computed by the kernel. Marked [AUTHOR: ...]: only the author can say it.",
          "", "---", "", f"Dear Editor{f' of {journal}' if journal else ''},", "",
          f"I submit *{title}*" + (f" (preprint: https://doi.org/{rec['doi']})" if rec.get("doi") else "")
@@ -112,7 +109,7 @@ def main(argv: list[str]) -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     for slug in slugs:
         if slug not in affs:
-            print(f"cover letter: no affidavit {slug!r} (registry/affidavits/)")
+            print(f"cover letter: no affidavit {slug!r} (make -C sherlock aff)")
             return 1
         out = OUT / f"{slug}.md"
         out.write_text(letter(affs[slug], claims, journal), encoding="utf-8", newline="\n")

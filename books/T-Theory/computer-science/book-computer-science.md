@@ -380,7 +380,7 @@ This roadmap is intentionally unromantic. It does not ask the reader to accept t
 | Formal claims fail if theorem references or dependency labels are wrong. | `kernel-verified` / `derived-under-assumptions` | Lean workflow |
 | Numerical claims require manifests, seeds, parameters, and baselines. | `simulated` | Benchmark practice |
 | Human-facing affect claims require calibration and approved data protocols. | `open-hypothesis` | This chapter |
-| A minimal Sherlock began as affidavits, a ledger and two adversarial queries (built October 2026); the full claim graph is next. | `kernel-verified` / `open-hypothesis` | This chapter; `sherlock/`; `registry/affidavits/`; paper SH1 (`paper/soma/sherlock-compiler/`) |
+| A minimal Sherlock began as affidavits, a ledger and two adversarial queries (built October 2026); the full claim graph is next. | `kernel-verified` / `open-hypothesis` | This chapter; `sherlock/`; the affidavits (`*.aff`); paper SH1 (`paper/soma/sherlock-compiler/`) |
 
 # Conclusion: Computing After the Field
 
@@ -425,7 +425,7 @@ That is the standard computer science can contribute: not reverence for a field 
 | Lean is valuable because it exposes definitions, dependencies, axioms, and gaps. | `kernel-verified` | Lean proof surface |
 | FM-HN is an implementable research architecture needing ablation and validation. | `open-hypothesis` | This conclusion |
 | Swarm propagator claims need realistic distributed-systems benchmarks. | `open-hypothesis` | Swarm chapter |
-| Sherlock became a claim auditor (October 2026); the claim graph across papers, Lean, simulations and app is the next step. | `kernel-verified` / `open-hypothesis` | Sherlock discussion; `sherlock/`; `registry/affidavits/`; paper SH1 (`paper/soma/sherlock-compiler/`) |
+| Sherlock became a claim auditor (October 2026); the claim graph across papers, Lean, simulations and app is the next step. | `kernel-verified` / `open-hypothesis` | Sherlock discussion; `sherlock/`; the affidavits (`*.aff`); paper SH1 (`paper/soma/sherlock-compiler/`) |
 
 # Evidence Ledger
 
@@ -452,7 +452,7 @@ That is the standard computer science can contribute: not reverence for a field 
 | Operator runtime fields are visual controls, not measurements. | `interpretive` | Operator README and runtime contract |
 | Operator source authority should live outside browser renderers. | `interpretive` | Operator README |
 | Cross-scale affect display requires substrate retyping. | `interpretive` | `operator-theory.yaml` |
-| Sherlock is built as a neuro-symbolic compiler for the programme's papers (paper SH1). | `sourced` | `sherlock/`; `registry/affidavits/`; paper SH1 (`paper/soma/sherlock-compiler/`) |
+| Sherlock is built as a neuro-symbolic compiler for the programme's papers (paper SH1). | `sourced` | `sherlock/`; the affidavits (`*.aff`); paper SH1 (`paper/soma/sherlock-compiler/`) |
 | AI-assisted discovery accelerates search but does not change justification. | `interpretive` | Mathematical co-identification paper |
 | Alignment as landscape compatibility is a research framing. | `open-hypothesis` | This book |
 | A generated claim graph is the natural next computing deliverable. | `open-hypothesis` | This book |

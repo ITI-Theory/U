@@ -9,6 +9,7 @@ whatever happens. Writes bld/sherlock/moriarty.md: the catch rate, and each miss
 """
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 import sys
@@ -70,7 +71,7 @@ def main(argv: list[str]) -> int:
         stream.reconfigure(encoding="utf-8", errors="replace")
     faults = yaml.safe_load((U / "registry" / "moriarty.yaml").read_text(encoding="utf-8"))["faults"]
     faults = [f for f in faults if not argv or f["id"] in argv]
-    affidavits = {p.stem for p in (U / "registry" / "affidavits").glob("*.yaml")}
+    affidavits = {a["id"] for a in json.loads((U / "bld" / "usc" / "affidavits.json").read_text(encoding="utf-8"))}
     deltas = sorted({Path(f["file"]).stem for f in faults} & affidavits)
     base = measure(deltas)
     rows, surprises = [], 0

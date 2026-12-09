@@ -1,0 +1,56 @@
+-- Sherlock affidavit: Path-Sensitive Transition Dynamics (P25).
+-- P25 is a programme paper of hedged hypotheses: few numbers, no Lean of its own. Its
+-- checkable claims are its counts (three formalisms, five state-space factors, four
+-- signatures, three toy results), its statement that it claims no Lean, and the three toy
+-- results it proposes, proved here on concrete witnesses (sherlock/Affidavits/PathSensitive).
+-- Translated from registry/affidavits/path-sensitive-transitions.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+uses Affidavits.PathSensitive.Toy
+
+affidavit "path-sensitive-transitions" "Path-Sensitive Transition Dynamics: From Local Barriers to Distributed Action Costs" document "P25"
+  source "paper/soma/path-sensitive-transitions/path-sensitive-transitions.md" frozen "b01d50a" blob "d683bac7de8ad994549fdefb9af9ed894c093515"
+  lean ["sherlock/Affidavits/PathSensitive/Toy.lean"]
+
+  claim Q1
+    quote "minimum-action, stochastic-path and path-integral languages" lines [17, 18, 62, 68, 77] kind internalCount
+    finding "the abstract's three path languages are the three formalisms the body then defines, in the same order and none added: minimum-action (line 62), stochastic-path (line 68) and path-integral (line 77)"
+    confirmed label kernelVerified
+    template "eq" ["3", "3"]
+    values ["PathSensitive-FormalismCount" ↦ "3"]
+    disposition "none"
+
+  claim Q2
+    quote "$\\mathcal S = E\\times C\\times M\\times B\\times N$" lines [88, 89, 90, 91, 92] kind internalCount
+    finding "the candidate state space has five factors, and each is then defined once: E affective, C coupling or control, M memory, B bodily and autonomic, N neural or field"
+    confirmed label kernelVerified
+    template "eq" ["5", "5"]
+    values ["PathSensitive-StateSpaceFactorCount" ↦ "5"]
+    disposition "none"
+
+  claim Q3
+    quote "Four observable signatures would support the path-sensitive model" lines [147, 149, 151, 152, 154] kind internalCount
+    finding "\"four observable signatures\" are then listed as First, Second, Third and Fourth: four, none missing"
+    confirmed label kernelVerified
+    template "eq" ["4", "4"]
+    values ["PathSensitive-SignatureCount" ↦ "4"]
+    disposition "none"
+
+  claim Q4
+    quote "One can then prove simple results: equivalence to a barrier" lines [187, 188, 189, 190] kind internalArithmetic
+    finding "the three toy results the paper proposes hold on concrete witnesses, with a route's barrier its highest potential and its action the sum along it: the barrier model treats two routes over one saddle alike; two routes with the same barrier (3) have different actions (3 and 9); and with steps admissible one way only, the forward route exists and the reverse does not. Toy statements, as the paper says, not a mechanism"
+    confirmed by Affidavit.PathSensitive.Toy.same_barrier_different_action label kernelVerified
+    values ["PathSensitive-ToyResultCount" ↦ "3"]
+    disposition "none"
+
+  claim Q5
+    quote "No Lean theorem is claimed in this paper" lines [192] kind ledger
+    finding "the paper cites no Lean declaration of the programme, so the ledger finds nothing to check in it and nothing that disagrees; the statement is true of the text. The toy results of Q4 are this affidavit's, not the paper's"
+    consistent label kernelVerified
+    ledger
+    disposition "none"
+
+  claim Q6
+    quote "No clinical mechanism is established here" lines [21] kind internalDuplicateMismatch
+    finding "the abstract's disclaimer holds through the body: every clinical sentence (trauma, overload, recovery, therapy, clinical data) carries `open-hypothesis`, and `make -C sherlock clinical` reports no unhedged clinical claim in the paper"
+    consistent label interpretive
+    ledger
+    disposition "none"

@@ -1,0 +1,34 @@
+-- Sherlock affidavit: [T]-Theory: Background, Book 0 (ISS-134). USC on its own book: the numbers the
+-- entries take from the method's rows, checked against the rows' sources and the other documents.
+-- Re-frozen at fc3b35c (27 Nov, 22 entries); delta: the claims unchanged.
+-- Translated from registry/affidavits/ttheory-background.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-background" "[T]-Theory: Background" document "BACKGROUND"
+  source "books/T-Theory/background/book-background.md" frozen "fc3b35c" blob "79d307c7420c1bb266fd3b5fe4f714e1cf447e58"
+
+  claim B1
+    quote "`COID-COSMO-1` is falsified: $7/11 = 0.636$ lies 6.6σ below Planck, and the three fractions sum to $21/22$, a shortfall." lines [98, 99] kind internalArithmetic
+    finding "Background, Book 0 (ISS-134): 0.6847 - 7/11 = 5317/110000, between 6.6 and 6.7 times 0.0073; 7/11 + 3/11 + 1/22 = 21/22"
+    confirmed label kernelVerified
+    template "diff" ["0.6847", "7/11", "5317/110000"]
+    template "lt" ["0.04818", "5317/110000"]
+    template "lt" ["5317/110000", "0.04891"]
+    template "sum" ["7/11", "3/11", "1/22", "21/22"]
+    disposition "none"
+
+  claim B2
+    quote "$\\Omega_\\Lambda = 15/22 = 0.682$, within 0.4σ of Planck; but a grid of 22nds comes that close to any value about 13 per cent of the" lines [99, 100] kind crossPaper
+    finding "Background, Book 0 (ISS-134): 0.6847 - 15/22 = 317/110000 < 0.4 x 0.0073; the chance 0.8 x 0.0073 x 22 = 0.128, as P3 C14 states"
+    confirmed label kernelVerified
+    template "diff" ["0.6847", "15/22", "317/110000"]
+    template "lt" ["317/110000", "0.00292"]
+    template "lt" ["0.125", "0.12848"]
+    template "lt" ["0.12848", "0.135"]
+    disposition "none"
+
+  claim B3
+    quote "confirmed to four parts in $10^7$" lines [132, 133] kind crossPaper
+    finding "Background, Book 0 (ISS-134): Rainville et al. 2005; P3 (C15) and the course (C10) quote the same"
+    notProvable label sourced
+    values ["Rainville2005-Precision" ↦ "4e-7"]
+    disposition "none"

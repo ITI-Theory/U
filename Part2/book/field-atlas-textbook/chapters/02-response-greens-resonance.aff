@@ -1,0 +1,29 @@
+-- Sherlock affidavit: [T]-Theory: A Course, Response (ISS-139: the course's worked answers, kernel-checked).
+-- Translated from registry/affidavits/ttheory-course-ch02.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-course-ch02" "[T]-Theory: A Course, Response" document "COURSE"
+  source "Part2/book/field-atlas-textbook/chapters/02-response-greens-resonance.md" frozen "d297d0d" blob "4975375418a481b424da90b2233f5f1a4f512c5a"
+
+  claim R1
+    quote "$\\gamma = 2.0/(2\\times0.50) = 2.0\\,\\mathrm{s^{-1}}$, so $\\zeta = 2.0/20.0 = 0.10$ and $Q = 5.0$." lines [40] kind internalArithmetic
+    finding "The course (ISS-139): gamma = 2.0/1.0 = 2.0, zeta = 2.0/20.0 = 1/10, Q = 1/(2 zeta) = 5"
+    confirmed label kernelVerified
+    template "eq" ["2", "20/10"]
+    template "eq" ["1/10", "20/200"]
+    template "eq" ["5", "10/2"]
+    disposition "none"
+
+  claim R2
+    quote "$v_0 = 0.10/0.50 = 0.20\\,\\mathrm{m\\,s^{-1}}$." lines [72] kind internalArithmetic
+    finding "The course (ISS-139): 0.10/0.50 = 1/5"
+    confirmed label kernelVerified
+    template "eq" ["0.2", "10/50"]
+    disposition "none"
+
+  claim R3
+    quote "$\\omega_0 = \\sqrt{200/0.50} = 20.0\\,\\mathrm{rad\\,s^{-1}}$" lines [40] kind crossPaper
+    finding "The course (ISS-139): 200/0.50 = 400 = 20 squared; the same oscillator, and the same 20 rad/s, as chapter M4"
+    confirmed label kernelVerified
+    template "eq" ["400", "2000/5"]
+    values ["Oscillator-k200-m0.5-Omega0" ↦ "20"]
+    disposition "none"

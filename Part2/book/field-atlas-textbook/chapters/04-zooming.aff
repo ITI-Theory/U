@@ -1,0 +1,12 @@
+-- Sherlock affidavit: [T]-Theory: A Course, Zooming (ISS-139).
+-- Translated from registry/affidavits/ttheory-course-ch04.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-course-ch04" "[T]-Theory: A Course, Zooming" document "COURSE"
+  source "Part2/book/field-atlas-textbook/chapters/04-zooming.md" frozen "9d88bd6" blob "a0065699a2f355d5bdc48952bc35c03575138e05"
+
+  claim Z1
+    quote "The Field Atlas walks through thirty-one levels, from the atom to the cosmic web," lines [5] kind crossPaper
+    finding "The course (ISS-139): the Atlas's 31 levels, as chapter 1"
+    notProvable label sourced
+    values ["Atlas-Levels" ↦ "31"]
+    disposition "none"

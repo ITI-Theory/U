@@ -1,0 +1,21 @@
+-- Sherlock affidavit: [T]-Theory: A Course, Oscillation (ISS-139: the course's worked answers, kernel-checked).
+-- Translated from registry/affidavits/ttheory-course-m4.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-course-m4" "[T]-Theory: A Course, Oscillation" document "COURSE"
+  source "Part2/book/field-atlas-textbook/chapters/m4-oscillation.md" frozen "d297d0d" blob "fa2bb0e0d74cc05fdb20b1bf20770370f3c0be8a"
+
+  claim O1
+    quote "$\\omega_0 = \\sqrt{200/0.50} = 20\\,\\mathrm{rad\\,s^{-1}}$" lines [42] kind crossPaper
+    finding "The course (ISS-139): 200/0.50 = 400 = 20 squared; the same oscillator, and the same 20 rad/s, as chapter 2"
+    confirmed label kernelVerified
+    template "eq" ["400", "2000/5"]
+    values ["Oscillator-k200-m0.5-Omega0" ↦ "20"]
+    disposition "none"
+
+  claim O2
+    quote "$|z| = \\sqrt{9 + 16} = 5$" lines [98] kind internalArithmetic
+    finding "The course (ISS-139): 9 + 16 = 25 = 5 squared; and 53.1 + 90 = 143.1 degrees (multiplying by i turns by a right angle)"
+    confirmed label kernelVerified
+    template "sum" ["9", "16", "25"]
+    template "sum" ["53.1", "90", "143.1"]
+    disposition "none"

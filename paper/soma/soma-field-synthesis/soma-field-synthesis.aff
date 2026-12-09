@@ -1,0 +1,119 @@
+-- Sherlock affidavit (DRAFT): The Soma-Field Research Programme: Method, Model, and
+-- Computational Test (P4, "A Synthesis of Six Papers on Emotional Field Dynamics").
+-- All numeric checks were recomputed with Python (exact
+-- Fraction arithmetic) before being written as `check:` templates below. This paper
+-- synthesises the programme, so every quoted value was compared against
+-- bld/sherlock/values.md and the existing registry/affidavits/*.yaml, in particular
+-- quantum-soma-penrose (QUANT-EXP-1's own numbers) and soma-field-paper, swarm-propagator,
+-- universal-somatic-field, cosmological-constant-derivation (the 11 = 7 + 4 dimension
+-- split, USF-SorryCount).
+-- Translated from registry/affidavits/soma-field-synthesis.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "soma-field-synthesis" "The Soma-Field Research Programme: Method, Model, and Computational Test" document "P4"
+  source "paper/soma/soma-field-synthesis/soma-field-synthesis.md" frozen "db050b07" blob "be28f8f7d9f7642402e8cf48855bba6969414e8e"
+
+  claim Y1
+    quote "Three categories of work remain" lines [556, 558, 563, 570, 576] kind internalCount
+    finding "the \"What Remains\" section announces \"Three categories of work remain outside the scope of these papers\" but then gives four parallel bold-headed categories, not three — Physical hardware test, Peer review, Empirical clinical application, and Physical substrate (the last citing the companion paper Johnson 2026g) — one more than the stated count"
+    contradicted label kernelVerified
+    template "sum" ["1", "1", "1", "1", "4"]
+    template "ne" ["4", "3"]
+    values ["Synth-RemainingWorkCategoriesStated" ↦ "3", "Synth-RemainingWorkCategoriesActual" ↦ "4"]
+    disposition "open"
+
+  claim Y2
+    quote "the current repository still contains seven real" lines [196, 211, 213, 214] kind crossPaper
+    finding "the verification-threshold section says the repository \"still contains seven real `sorry` markers\"; it has none (five were closed in October 2026; count_sorries.py and the Lean export count 0; every other paper that states a count says none): stale, to correct at the synthesis's next version"
+    contradicted label kernelVerified
+    template "ne" ["7", "0"]
+    values ["Synth-SorryCountStated" ↦ "7", "USF-SorryCount" ↦ "0"]
+    disposition "open"
+
+  claim Y3
+    quote "spans six papers" lines [10, 99, 104, 563, 601, 605] kind internalCount
+    finding "the subtitle's and abstract's \"spans six papers\" is exactly accounted for by the Data and Code Availability section: three papers published on Zenodo (Soma-Field, Co-identification, Quantum Soma) plus the three unreviewed programme papers it names (Field Notes from the Inside, Music-Induced Affect, The Tensor) — excluding this synthesis document itself, which the same sentence lists as a separate, fourth, unreviewed item"
+    confirmed label kernelVerified
+    template "sum" ["3", "3", "6"]
+    values ["Synth-ProgrammePaperCount" ↦ "6", "Synth-PublishedPaperCount" ↦ "3", "Synth-UnreviewedProgrammePaperCount" ↦ "3"]
+    disposition "none"
+
+  claim Y4
+    quote "rests on four things" lines [196, 198, 203, 207, 211] kind internalCount
+    finding "\"It rests on four things\" is followed by exactly four numbered items — 1 Inductive structural necessity, 2 Matched formal structure, 3 Scale invariance, 4 Kernel verification — matching the stated count"
+    confirmed label kernelVerified
+    template "sum" ["1", "1", "1", "1", "4"]
+    values ["Synth-ThesisFoundationCount" ↦ "4"]
+    disposition "none"
+
+  claim Y5
+    quote "Five Co-identifications" lines [229, 231, 235, 246, 259, 266, 274] kind internalCount
+    finding "the \"Five Co-identifications\" heading and \"built from five sequential proposed correspondences\" are matched by exactly five numbered \"Co-identification N:\" paragraphs (1 Hopfield, 2 QFT, 3 brane, 4 $G_2$ holonomy, 5 renormalisation group)"
+    confirmed label kernelVerified
+    template "sum" ["1", "1", "1", "1", "1", "5"]
+    values ["Synth-CoIdentificationCount" ↦ "5"]
+    disposition "none"
+
+  claim Y6
+    quote "seven compactified extra dimensions" lines [249, 261, 267] kind crossPaper
+    finding "the body is \"a 3-brane embedded in the 11-dimensional coupling manifold\" whose \"seven compactified extra dimensions\" are modelled with a $G_2$ structure: 7 (compact) + 4 (non-compact, the brane's effective spacetime) = 11, the same 7 + 4 = 11 split already quoted by soma-field-paper, swarm-propagator and universal-somatic-field (USF-TotalDimensionCount, USF-CompactDimensionCount, USF-NonCompactDimensionCount)"
+    confirmed label kernelVerified
+    template "sum" ["7", "4", "11"]
+    values ["USF-TotalDimensionCount" ↦ "11", "USF-CompactDimensionCount" ↦ "7", "USF-NonCompactDimensionCount" ↦ "4"]
+    disposition "none"
+
+  claim Y7
+    quote "three movements and several extensions" lines [13, 95, 99, 104] kind internalCount
+    finding "\"the argument has three movements and several extensions\" is exactly the Movement column of the paper's own six-row table: Method, Model and Computational test (3 rows) are the movements; Lived case and the two Extension rows (the other 3 rows) are the \"several extensions\""
+    confirmed label kernelVerified
+    template "sum" ["1", "1", "1", "3"]
+    values ["Synth-MovementCount" ↦ "3"]
+    disposition "none"
+
+  claim Y8
+    quote "Bootstrap confidence intervals (n = 200 seeds)" lines [368, 369, 375] kind crossPaper
+    finding "this paper's \"Bootstrap confidence intervals (n = 200 seeds)\" for QUANT-EXP-1 correctly cites the hardened rerun's own sample size (quantum-soma-penrose's 0/200-per-barrier figure, 3 barriers x 200 = 600 trials total, QSoma-ClassicalTrialsTotal) rather than the superseded 20 May sweep's 16-seed, 48-trial, \"3/3\" figure that other citing papers give for the same experiment"
+    consistent label kernelVerified
+    template "sum" ["200", "200", "200", "600"]
+    template "ne" ["48", "600"]
+    values ["Synth-BootstrapSeedsPerBarrier" ↦ "200", "QSoma-ClassicalTrialsTotal" ↦ "600"]
+    disposition "none"
+
+  claim Y9
+    quote "narrows monotonically with barrier strength (B8: 0.0095, B10:" lines [383, 384] kind crossPaper
+    finding "the quoted spectral-gap figures (B8: 0.0095, B10: 0.0089, B12: 0.0085) reproduce quantum-soma-penrose's own values exactly (QSoma-SpectralGapB8/B10/B12) and are indeed monotonically decreasing, matching the claim that the gap \"narrows monotonically with barrier strength\""
+    confirmed label kernelVerified
+    template "monotone" ["0.0085", "0.0089", "0.0095"]
+    values ["QSoma-SpectralGapB8" ↦ "0.0095", "QSoma-SpectralGapB10" ↦ "0.0089", "QSoma-SpectralGapB12" ↦ "0.0085"]
+    disposition "none"
+
+  claim Y10
+    quote "is stable at 0.408–0.410 across the three" lines [371] kind internalArithmetic
+    finding "the table now gives P2's bootstrap values for B8, B10 and B12 (0.410, 0.408, 0.409; the anneal scaled with the barrier): their range is 0.408-0.410, as stated; the fixed-anneal curve (0.390-0.417) is named as a separate run"
+    confirmed label kernelVerified
+    template "monotone" ["0.408", "0.409", "0.41"]
+    values ["Synth-QuantumPeakRangeMin" ↦ "0.408", "Synth-QuantumPeakRangeMax" ↦ "0.41"]
+    fixed "29 Nov (ISS-130 sprint, db050b07; it read 0.389-0.416 from a table mixing two runs)"
+
+  claim Y11
+    quote "quantum peak 0.408" lines [368, 375] kind internalArithmetic
+    finding "the hardening-protocol bullet's narrower \"quantum peak 0.408-0.410\" does not contradict the wider Results-table range (Y10): restricted to the three pre-registered barrier strengths B8, B10, B12, the table's own values (0.408, 0.408, 0.409) are nondecreasing and bounded by exactly the quoted [0.408, 0.410]"
+    consistent label kernelVerified
+    template "monotone" ["0.408", "0.408", "0.409", "0.41"]
+    values ["QSoma-QuantumPeakOccupancyW10" ↦ "0.408", "Synth-QuantumPeakBootstrapRangeMax" ↦ "0.41"]
+    disposition "none"
+
+  claim Y12
+    quote "classical 16/16 stay in Awe" lines [377, 380] kind crossPaper
+    finding "both negative controls — \"classical 16/16 stay in Awe\" for Control A (barrier intact, starting from Awe), \"classical 16/16 reach Awe\" for Control B (barrier removed) — match the 100% success rates already quoted for the same two controls in quantum-soma-penrose (QSoma-ControlASuccessRate, QSoma-ControlBSuccessRate)"
+    confirmed label kernelVerified
+    template "eq" ["16/16", "1"]
+    values ["QSoma-ControlASuccessRate" ↦ "16/16", "QSoma-ControlBSuccessRate" ↦ "16/16"]
+    disposition "none"
+
+  claim Y13
+    quote "256-dimensional Hilbert space" lines [338, 340, 341] kind crossPaper
+    finding "the stated \"exact 8-qubit statevector simulation on a 256-dimensional Hilbert space\" is arithmetically exact ($2^8 = 256$) and matches the Hilbert-space dimension already quoted in quantum-soma-penrose (QSoma-HilbertSpaceDimension)"
+    confirmed label kernelVerified
+    template "eq" ["256", "256"]
+    values ["QSoma-HilbertSpaceDimension" ↦ "256"]
+    disposition "none"

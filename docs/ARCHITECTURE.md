@@ -37,8 +37,9 @@ the documents (papers, books) ──► affidavits (claims) ──► the ledger
 
 - **OpenCyc in Lean** (NextKB's microtheories generated as Lean, `make -C sherlock lean-gen lean`): concepts typed by
   their Cyc classes (`make -C sherlock types level-types`), sentences read as Cyc facts (`readings`).
-- **Affidavits** (`registry/affidavits/*.yaml`): a document frozen at a commit and hash, its claims quoted with their
-  lines, kinds, findings and verdicts; checked by `sherlock/registry.py` (`make -C sherlock check`). How to write one:
+- **Affidavits** (`<doc>.aff` beside each document, the `.aff` language in `sherlock/Affidavits/DSL.lean`): a document
+  frozen at a commit and git blob, its claims quoted with their lines, kinds, findings, verdicts and proofs; checked
+  by Lean (`make -C sherlock aff`), each one a typed record (`bld/usc/affidavits.json`). How to write one:
   [SHERLOCK.md](SHERLOCK.md).
 - **The ledger** (`sherlock/ledger.py`, `make -C sherlock ledger`): each document's labels against the model's states
   (agrees, understated, unbacked); **cite** places the claims at their lines (`make -C sherlock cite`); **the equations**

@@ -1,0 +1,13 @@
+-- Sherlock affidavit: [T]-Theory: A Course, Stars and Galaxies (ISS-139: the course's cross-chapter values).
+-- Translated from registry/affidavits/ttheory-course-ch11.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-course-ch11" "[T]-Theory: A Course, Stars and Galaxies" document "COURSE"
+  source "Part2/book/field-atlas-textbook/chapters/11-stars-galaxies.md" frozen "b57f1e8" blob "f525b397ba29fcbbc3afc1619bc2be9bc4c7b4c3"
+
+  claim S1
+    quote "$3.83\\times10^{26}/(3.00\\times10^{8})^2 = 4.3\\times10^{9}\\,\\mathrm{kg\\,s^{-1}}$." lines [114] kind crossPaper
+    finding "The course (ISS-139): L/c^2 = 3.83e26 / 9.00e16 = 4.26e9 kg/s, so 4.3e9 to two figures; the luminosity as chapter M3"
+    confirmed label kernelVerified
+    template "rel-between" ["4300000000", "38300000000/9", "0", "1/50"]
+    values ["Sun-Luminosity-W" ↦ "3.83e26"]
+    disposition "none"

@@ -1,0 +1,13 @@
+-- Sherlock affidavit: [T]-Theory: A Course, Numbers, Units and Scale (ISS-139: the course's worked answers, kernel-checked).
+-- Translated from registry/affidavits/ttheory-course-m1.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-course-m1" "[T]-Theory: A Course, Numbers, Units and Scale" document "COURSE"
+  source "Part2/book/field-atlas-textbook/chapters/m1-numbers-units-scale.md" frozen "d297d0d" blob "b22734f404fa9109dd8162675465dc88ca8cd832"
+
+  claim N1
+    quote "\\dfrac{8}{1.06} \\times 10^{-6-(-10)} = 7.5 \\times 10^{4}$, about seventy-five thousand atoms." lines [40] kind internalArithmetic
+    finding "The course (ISS-139): 8/1.06 = 7.55, 7.5 to two figures; -6 - (-10) = 4"
+    confirmed label kernelVerified
+    template "rel-between" ["7.5", "800/106", "0", "1/100"]
+    template "diff" ["-6", "-10", "4"]
+    disposition "none"

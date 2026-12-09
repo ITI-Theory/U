@@ -419,8 +419,7 @@ def coverage() -> int:
     words = st["words"]
     per_doc = defaultdict(lambda: [0, 0, 0, 0])  # content words, translatable, claims, claims fully translatable
     missing = defaultdict(int)
-    for f in sorted((U / "registry" / "affidavits").glob("*.yaml")):
-        a = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+    for a in json.loads((U / "bld" / "usc" / "affidavits.json").read_text(encoding="utf-8")):
         if not a.get("document"):
             continue
         for c in a.get("claims") or []:

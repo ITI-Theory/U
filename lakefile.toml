@@ -218,3 +218,8 @@ srcDir = "bld/film"
 [[lean_lib]]
 name = "ScoreChecks"
 srcDir = "paper/proofs"
+
+# The affidavits (ISS-141): every .aff (U and Dist) as a module, written by sherlock/aff.py (make -C sherlock aff).
+[[lean_lib]]
+name = "AffDocs"
+srcDir = "bld/sherlock/aff"

@@ -1,0 +1,104 @@
+-- Sherlock affidavit (DRAFT): Field Notes from the Inside: A Patient-Constructed
+-- Model of Emotional Dynamics (P7, the patient-POV companion to the technical
+-- paper P1, soma-field-paper). All numeric checks
+-- were recomputed with Python (exact Fraction arithmetic for counts/integers;
+-- numpy.roots for the one polynomial check, where only the stated rounded value
+-- is confirmed to within 0.1%, mirroring soma-field-paper F11 since this paper
+-- reuses the same energy-landscape figure) before being written as `check:`
+-- templates below. Quantities already quoted by the companion paper
+-- (soma-field-paper, bld/sherlock/values.md) are reused under the same name so
+-- that agreement or disagreement across documents is reported automatically.
+-- Translated from registry/affidavits/soma-field-patient-pov.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "soma-field-patient-pov" "Field Notes from the Inside: A Patient-Constructed Model of Emotional Dynamics" document "P7"
+  source "paper/soma/soma-field-patient-pov/soma-field-patient-pov.md" frozen "3644f267" blob "eb78cca5c6a3408a212f6775071828480a65f13d"
+
+  claim V1
+    quote "The instrument designed in Section 8" lines [171, 540, 609] kind internalDuplicateMismatch
+    finding "both \"the instrument designed in Section 8\" (Background) and \"the most important clinical implication suggested by Section 8\" (Clinical Implications) refer to \"The Soma-Field Instrument\", the 8th of this paper's own top-level headings (A Note on Method = 1 through References = 12); the companion technical paper's \"Section 6\" is its own numbering, where the instrument is the 6th"
+    confirmed label kernelVerified
+    template "eq" ["8", "8"]
+    values ["POV-InstrumentSectionStated" ↦ "8", "POV-InstrumentSectionActual" ↦ "8"]
+    fixed "9 Dec (ISS-139, 3644f267; it read Section 6, carried over from P2)"
+
+  claim V2
+    quote "all three appendices from the companion paper" lines [692, 693, 694, 695, 696] kind internalCount
+    finding "the closing note's \"all three appendices from the companion paper\" is immediately followed by a parenthetical list of four items (categorical formalization, M-theory scale hierarchy, Lean 4 type sketches, and neurodivergent operator mathematics), one more than the stated count of three"
+    contradicted label kernelVerified
+    template "diff" ["4", "3", "1"]
+    values ["POV-AppendixTopicsListedCount" ↦ "4", "POV-AppendixCountStated" ↦ "3"]
+    disposition "open"
+
+  claim V3
+    quote "Table 3. Interaction effects of composed neurodivergent modifiers." lines [289, 312, 369, 508] kind internalDuplicateMismatch
+    finding "in reading order the paper's own table captions run \"Table 1\" (clinical observations mapped onto the perception threshold), \"Table 3\" (the four intelligence quotients), \"Table 2\" (attractor states), then \"Table 3\" again (interaction effects of composed neurodivergent modifiers) — the sequence 1, 3, 2, 3 is not increasing, and the number 3 is reused for two unrelated tables"
+    contradicted label kernelVerified
+    template "not-monotone" ["1", "3", "2", "3"]
+    values ["POV-TableCaptionCount" ↦ "4", "POV-DistinctTableNumbersUsed" ↦ "3"]
+    disposition "open"
+
+  claim V4
+    quote "A MIDI controller with 16 rotary knobs" lines [534] kind internalArithmetic
+    finding "the instrument's own design spec, \"A MIDI controller with 16 rotary knobs. Eight emotional dimensions. Two knobs per dimension\", is arithmetically consistent: eight dimensions at two knobs each account for all sixteen knobs"
+    confirmed label kernelVerified
+    template "sum" ["8", "8", "16"]
+    values ["POV-InstrumentKnobCount" ↦ "16", "POV-EmotionalDimensionCount" ↦ "8", "POV-KnobsPerDimension" ↦ "2"]
+    disposition "none"
+
+  claim V5
+    quote "The four intelligence quotients and their formal status" lines [307, 308, 309, 310, 312] kind crossPaper
+    finding "Table 3's caption \"The four intelligence quotients and their formal status\" matches both its own table's four rows (IQ, EQ, AQ, SQ) and the four-quotient count already quoted by the companion technical paper (SomaField-FormalIntelligenceQuotientCount)"
+    confirmed label kernelVerified
+    template "sum" ["1", "1", "1", "1", "4"]
+    values ["SomaField-FormalIntelligenceQuotientCount" ↦ "4"]
+    disposition "none"
+
+  claim V6
+    quote "expect_minima=\"-1.017,0.982\"" lines [342] kind crossPaper
+    finding "the energy-landscape figure's own annotated minima \"-1.017,0.982\" match, to within 0.01%, the roots of $U'(x) = x^3 - x + 0.035 = 0$ computed from the same potential $U(x) = x^4/4 - x^2/2 + 0.035x$ used in the companion technical paper's identical figure, reproducing its already-verified values exactly"
+    confirmed label kernelVerified
+    template "rel-between" ["1.017", "1.017060905269918", "0", "0.001"]
+    template "rel-between" ["0.982", "0.9820178719278599", "0", "0.001"]
+    values ["SomaField-EnergyLandscapeLeftMinimumStated" ↦ "-1.017", "SomaField-EnergyLandscapeRightMinimumStated" ↦ "0.982"]
+    disposition "none"
+
+  claim V7
+    quote "all five rows in Table 1" lines [283, 284, 285, 286, 287, 289, 291] kind internalCount
+    finding "the perception-threshold section's \"all five rows in Table 1\" matches the table's own five listed clinical observations (field active without a named feeling, sudden unexplained flooding, somatic-only signal, alexithymia, hypervigilance)"
+    confirmed label kernelVerified
+    template "sum" ["1", "1", "1", "1", "1", "5"]
+    values ["POV-PerceptionThresholdTableRowCount" ↦ "5"]
+    disposition "none"
+
+  claim V8
+    quote "In 1982, John Hopfield" lines [215, 665] kind internalDuplicateMismatch
+    finding "the Hopfield-networks subsection's \"In 1982, John Hopfield\" matches the reference list's own \"Hopfield, J. J. (1982)\" entry for the same work"
+    confirmed label kernelVerified
+    template "eq" ["1982", "1982"]
+    values ["POV-HopfieldYear" ↦ "1982"]
+    disposition "none"
+
+  claim V9
+    quote "McCulloch and Pitts built a mathematical brain in 1943" lines [297, 307, 315] kind internalDuplicateMismatch
+    finding "\"McCulloch and Pitts built a mathematical brain in 1943\" is restated consistently by Table 3's \"McCulloch & Pitts, 1943\" row and the following paragraph's \"the column labelled 1943\" callback, the same year given in all three places"
+    confirmed label kernelVerified
+    template "eq" ["1943", "1943"]
+    template "eq" ["1943", "1943"]
+    values ["POV-McCullochPittsYear" ↦ "1943"]
+    disposition "none"
+
+  claim V10
+    quote "three structural modifications to the" lines [408, 427, 452, 474, 492] kind internalCount
+    finding "the neurodivergent-field section's own claim of \"three structural modifications\" is matched by exactly three condition subsections (Complex PTSD, ADHD, Autism Spectrum Condition) ahead of the fourth subsection, explicitly named \"The Composed Condition\", which the text itself describes as their composition rather than a fourth modification"
+    confirmed label kernelVerified
+    template "sum" ["1", "1", "1", "3"]
+    values ["POV-NeurodivergentModifierCount" ↦ "3"]
+    disposition "none"
+
+  claim V11
+    quote "Attractor States: Fight, Flight, Freeze, and Regulated Calm" lines [358, 364, 365, 366, 367, 369] kind internalCount
+    finding "the \"Attractor States: Fight, Flight, Freeze, and Regulated Calm\" heading names four states and Table 2 lists exactly those same four as its rows"
+    confirmed label kernelVerified
+    template "sum" ["1", "1", "1", "1", "4"]
+    values ["POV-AttractorStateCount" ↦ "4"]
+    disposition "none"

@@ -1,0 +1,23 @@
+-- Sherlock affidavit: [T]-Theory: A Course, Frequencies (ISS-139: the course's worked answers, kernel-checked).
+-- Translated from registry/affidavits/ttheory-course-ch03.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-course-ch03" "[T]-Theory: A Course, Frequencies" document "COURSE"
+  source "Part2/book/field-atlas-textbook/chapters/03-frequencies.md" frozen "d297d0d" blob "c9280573a16b06b8cafd0a90e68a57c1ba4003a1"
+
+  claim F1
+    quote "$329.6/261.6 = 1.260$ and $392.0/261.6 = 1.498$. These are close to $5/4 = 1.25$ and $3/2 = 1.5$." lines [72] kind internalArithmetic
+    finding "The course (ISS-139): 329.6/261.6 = 1.25994 and 392.0/261.6 = 1.49847, to three decimals; the just ratios 5/4 and 3/2"
+    confirmed label kernelVerified
+    template "rel-between" ["1.26", "3296/2616", "0", "1/1000"]
+    template "rel-between" ["1.498", "3920/2616", "0", "1/1000"]
+    template "eq" ["1.25", "5/4"]
+    template "eq" ["1.5", "3/2"]
+    disposition "none"
+
+  claim F2
+    quote "In power they are $1/9$ and $1/25$, that is $11\\,\\%$ and $4\\,\\%$." lines [40] kind internalArithmetic
+    finding "The course (ISS-139): 1/9 = 11.1 per cent, 1/25 = 4 per cent"
+    confirmed label kernelVerified
+    template "rel-between" ["0.11", "1/9", "0", "1/50"]
+    template "eq" ["0.04", "1/25"]
+    disposition "none"

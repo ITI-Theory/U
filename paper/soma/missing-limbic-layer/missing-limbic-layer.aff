@@ -1,0 +1,107 @@
+-- Sherlock affidavit: The Missing Limbic Layer (P13).
+-- DRAFT (bld/sherlock/drafts): not yet promoted to registry/affidavits.
+-- Translated from registry/affidavits/missing-limbic-layer.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "missing-limbic-layer" "The Missing Limbic Layer: A Somatic Field Extension of Hopfield Networks via the Correspondence Principle" document "P13"
+  source "paper/soma/missing-limbic-layer/missing-limbic-layer.md" frozen "0b4b1880" blob "6dd7d795bda30588318e81c5d61a4190d495e66b"
+
+  claim M1
+    levels ["whole-brain-cemi", "human-vertebrate"] concepts ["limbic-correspondence-principle"]
+    quote "T = T_0 + \\sigma \\cdot 0 = T_0$ (direct substitution)" lines [150, 162, 195, 196] kind internalArithmetic
+    finding "at the visualised baseline T0=0.25, sigma=2, the correspondence-limit substitution T0 + sigma*0 = T0 holds as the proof claims"
+    confirmed label kernelVerified
+    template "eq" ["0.25", "0.25"]
+    disposition "none"
+
+  claim M2
+    quote "The program checked $\\tanh 2 = 0.964$." lines [110] kind internalArithmetic
+    finding "tanh(2) = 0.96403, within 0.003% of the quoted 0.964"
+    consistent label kernelVerified
+    template "rel-between" ["0.9640275800758169", "0.964", "0", "0.0001"]
+    disposition "none"
+
+  claim M3
+    quote "The program checked $0.6225$ at $\\beta = 1$, $z_1 - z_2 = 0.5$." lines [214] kind internalArithmetic
+    finding "sigmoid(0.5) = 1/(1+e^-0.5) = 0.622459, within 0.007% of the quoted 0.6225"
+    consistent label kernelVerified
+    template "rel-between" ["0.6224593312018546", "0.6225", "0", "0.0001"]
+    disposition "none"
+
+  claim M4
+    levels ["whole-brain-cemi", "human-vertebrate"] concepts ["limbic-tunnelling"]
+    quote "approximately $2.1\\times10^{-6}$" lines [238, 281, 284, 285] kind internalArithmetic
+    finding "Theta(12) = exp(-8*sqrt(24)/3) = 2.1203e-6, within 1% of the quoted \"approximately 2.1e-6\" at the paper's own W=12"
+    consistent label kernelVerified
+    template "rel-between" ["2.1203162733952513e-06", "2.1e-06", "0", "0.012"]
+    values ["FMHN-WkbAmplitude-W12" ↦ "2.1e-06"]
+    disposition "none"
+
+  claim M5
+    quote "$T_\\text{ADHD} \\approx 1.8 \\cdot T_0$." lines [253, 260] kind internalDuplicateMismatch
+    finding "the ADHD operator's 1.8*T0 is restated identically in prose and in the LimbicHopfield.adhdOperator description"
+    consistent label kernelVerified
+    template "eq" ["1.8", "1.8"]
+    values ["FMHN-AdhdTempMultiplier" ↦ "1.8"]
+    disposition "none"
+
+  claim M6
+    quote "$T_\\text{ASC} \\approx 0.4 \\cdot T_0$." lines [264, 271] kind internalDuplicateMismatch
+    finding "the ASC operator's 0.4*T0 is restated identically in prose and in the LimbicHopfield.autismOperator description"
+    consistent label kernelVerified
+    template "eq" ["0.4", "0.4"]
+    values ["FMHN-AscTempMultiplier" ↦ "0.4"]
+    disposition "none"
+
+  claim M7
+    quote "ADHD operates hotter than baseline; ASC operates colder" lines [253, 264, 289] kind internalArithmetic
+    finding "the ADHD multiplier 1.8 exceeds the ASC multiplier 0.4, confirming adhd_hotter_than_autism's claim against the paper's own numbers"
+    confirmed label kernelVerified
+    template "lt" ["0.4", "1.8"]
+    disposition "none"
+
+  claim M8
+    quote "approximately $0.14 \\cdot D$ patterns" lines [79, 107] kind internalDuplicateMismatch
+    finding "the 1982 storage-capacity coefficient 0.14 is restated identically where the 2020 model's exponential capacity is contrasted with it"
+    consistent label kernelVerified
+    template "eq" ["0.14", "0.14"]
+    disposition "none"
+
+  claim M9
+    quote "Awe-dominant states from 0.25 to 0.41, while a cold classical Langevin run from the Fear basin reached Awe in 0 of 200 runs" lines [271, 272, 273, 396] kind internalDuplicateMismatch
+    finding "QUANT-EXP-1's figures (the Awe-dominant occupancy 0.25 to 0.41 under a fast anneal; 0 of 200 cold classical runs) stated alike in the Falsifiability section and the Conclusion"
+    consistent label kernelVerified
+    template "lt" ["0.25", "0.41"]
+    template "eq" ["0", "0"]
+    values ["QuantExp1-AweOccupancyBaseline" ↦ "0.25", "QuantExp1-AweOccupancyAnneal" ↦ "0.41", "FMHN-ReachabilityClassicalSuccessRate" ↦ "0/200"]
+    disposition "29 Nov: re-frozen at the document's latest version (ISS-130, the sorry count and QUANT-EXP-1 restated together)"
+
+  claim M10
+    levels ["whole-brain-cemi", "human-vertebrate"] concepts ["limbic-tunnelling"]
+    quote "W \\in \\{8, 10, 12\\}$ is documented" lines [240, 241, 281, 284] kind internalArithmetic
+    finding "12 is indeed the largest of the QUANT-EXP-1 barrier set {8, 10, 12}, so calling it \"the maximum barrier\" for the C-PTSD operator is correct"
+    confirmed label kernelVerified
+    template "monotone" ["8", "10", "12"]
+    template "eq" ["12", "12"]
+    values ["FMHN-CptsdBarrierW" ↦ "12"]
+    disposition "none"
+
+  claim M11
+    quote "We derive two coupling equations" lines [17, 18, 54, 145, 148, 160] kind internalCount
+    finding "the abstract, introduction and body each say \"two\" coupling/modulation equations, and exactly two are defined (Equation 1, Equation 2)"
+    consistent label kernelVerified
+    template "eq" ["2", "2"]
+    disposition "none"
+
+  claim M12
+    quote "the program checked the calm minima, $\\pm 0.9993$." lines [178] kind internalArithmetic
+    finding "the self-consistency check tanh(4*0.9993) = 0.999326, within 0.003% of the quoted fixed point 0.9993 at the calm beta=4"
+    consistent label kernelVerified
+    template "rel-between" ["0.99932553455154", "0.9993", "0", "0.0001"]
+    disposition "none"
+
+  claim M13
+    quote "`softmax_limit_argmax` and `correspondence_limit`, not yet proved in `LimbicHopfield.lean` (the first limit is in the model, above);" lines [385] kind ledger
+    finding "the list names the obligations as not yet proved (softmax_limit_argmax's limit proved in the model, TTLib.P13.cold_limit, cited at line 247; energy_descent_modern restated as <=), and the ledger reads them so (planned, no declaration yet in LimbicHopfield.lean)"
+    consistent label kernelVerified
+    ledger "make -C sherlock ledger (bld/sherlock/ledger.md)"
+    disposition "reworded 29 Nov (ISS-130 sprint, db050b07), and 30 Nov (0b4b1880) so the ledger reads each as not yet proved; the names stay undeclared until the file proves them"

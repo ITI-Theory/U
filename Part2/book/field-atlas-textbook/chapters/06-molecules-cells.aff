@@ -1,0 +1,13 @@
+-- Sherlock affidavit: [T]-Theory: A Course, Molecules and Cells (ISS-139: the course's worked answers, kernel-checked).
+-- Translated from registry/affidavits/ttheory-course-ch06.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-course-ch06" "[T]-Theory: A Course, Molecules and Cells" document "COURSE"
+  source "Part2/book/field-atlas-textbook/chapters/06-molecules-cells.md" frozen "b57f1e8" blob "16618ad566006e5c15240a861a373f8ee3221162"
+
+  claim C1
+    quote "$50/96.5 = 0.52\\,\\mathrm{eV}$ per molecule, and $0.52/0.0267 = 19$, so one ATP delivers about $19\\,k_BT$." lines [30] kind internalArithmetic
+    finding "The course (ISS-139): 50/96.5 = 0.518 eV and 0.52/0.0267 = 19.5, about 19 (both to the figures given)"
+    confirmed label kernelVerified
+    template "rel-between" ["0.52", "500/965", "0", "1/200"]
+    template "rel-between" ["19", "5200/267", "0", "1/40"]
+    disposition "none"

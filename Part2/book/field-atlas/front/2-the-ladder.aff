@@ -1,0 +1,52 @@
+-- Sherlock affidavit: the Field Atlas, front/2-the-ladder.md (ISS-139: the Atlas's 31 levels at their source).
+-- Translated from registry/affidavits/atlas-ladder.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "atlas-ladder" "The Field Atlas: The ladder" document "BOOK"
+  source "Part2/book/field-atlas/front/2-the-ladder.md" frozen "415e88f" blob "4070c02668e3f20422dd0b59fb036d709fe2d4cc"
+
+  claim L1
+    quote "The table lists the thirty-one registry levels in atlas order." lines [3] kind internalCount
+    finding "the Field Atlas (ISS-139): the table's rows by sector are 5 + 4 + 10 + 5 + 7 = 31, the same levels as the five sector chapters' front matter and registry/levels; the course (ch. 1, 4) and registry/README.md agree"
+    consistent label kernelVerified
+    template "sum" ["5", "4", "10", "5", "7", "31"]
+    values ["Atlas-Levels" ↦ "31"]
+    disposition "none"
+
+  claim L2
+    quote "Quantum Foam | $10^{-35}$ m" lines [7] kind internalArithmetic
+    finding "the first row against the last (Cosmic Web, $10^{26}$ m): 26 - (-35) = 61 orders of magnitude, as the course's ch. 1"
+    consistent label kernelVerified
+    template "diff" ["26", "-35", "61"]
+    values ["Atlas-SpanDecades" ↦ "61"]
+    disposition "none"
+
+  claim L3
+    quote "the ten paths have their own chapter" lines [3] kind internalCount
+    finding "registry/paths has ten paths (animal-to-flock, bird-flock, dyadic-care, engineered-agent-network, full-atlas, galactic-to-cosmic, geological-to-stellar, human-assembly-to-institution, micro-to-life, performance-ensemble)"
+    consistent label kernelVerified
+    template "eq" ["10", "10"]
+    values ["Atlas-Paths" ↦ "10"]
+    disposition "none"
+
+  claim L4
+    quote "The book uses five canonical sectors," lines [41] kind internalCount
+    finding "registry/models/canonical-5.yaml's five bands; the table's sector names now match the sector chapters' titles and the model's labels (27 Nov: three differed, Microphysical substrate, Geological to Compact Object and Galactic to Cosmic Web; corrected in 415e88f, the Atlas being unpublished)"
+    consistent label kernelVerified
+    template "eq" ["5", "5"]
+    values ["USF-CanonicalBands" ↦ "5"]
+    disposition "none"
+
+  claim L5
+    quote "Some programme papers also use a universal 0--20 ladder convention." lines [41] kind internalCount
+    finding "registry/models/universal-21.yaml: sigma 0 to 20, twenty-one coordinates (registry/README.md, the models)"
+    consistent label kernelVerified
+    template "diff" ["20", "-1", "21"]
+    values ["USF-UniversalCoordinates" ↦ "21"]
+    disposition "none"
+
+  claim L6
+    quote "The bird--flock--roost side-path demonstrates overlap explicitly," lines [41] kind internalCount
+    finding "the table places each level once: canonical-5's 28 distinct levels (its three boundary levels in the lower sector) and the bird's three in Sector III; canonical-5 lists the boundaries in two bands and keeps the bird as its own model (bird-flock): the same 31"
+    consistent label kernelVerified
+    template "sum" ["28", "3", "31"]
+    disposition "none"

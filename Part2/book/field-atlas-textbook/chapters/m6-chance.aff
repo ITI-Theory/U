@@ -1,0 +1,24 @@
+-- Sherlock affidavit: [T]-Theory: A Course, Chance (ISS-139: the course's worked answers, kernel-checked).
+-- Translated from registry/affidavits/ttheory-course-m6.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-course-m6" "[T]-Theory: A Course, Chance" document "COURSE"
+  source "Part2/book/field-atlas-textbook/chapters/m6-chance.md" frozen "d297d0d" blob "79590fbae405c448ce2ba0164e58d3783b1f42a0"
+
+  claim P1
+    quote "$\\langle X \\rangle = (1 + 2 + 3 + 4 + 5 + 6)/6 = 3.5$. $\\langle X^2 \\rangle = (1 + 4 + 9 + 16 + 25 + 36)/6 = 15.17$. So $\\sigma^2 = 15.17 - 12.25 = 2.92$" lines [36] kind internalArithmetic
+    finding "The course (ISS-139): 21/6 = 3.5; 91/6 = 15.167; 15.17 - 12.25 = 2.92 (exactly 35/12 = 2.917)"
+    confirmed label kernelVerified
+    template "sum" ["1", "2", "3", "4", "5", "6", "21"]
+    template "eq" ["3.5", "21/6"]
+    template "rel-between" ["15.17", "91/6", "0", "1/1000"]
+    template "diff" ["15.17", "12.25", "2.92"]
+    disposition "none"
+
+  claim P2
+    quote "The mean is $100 \\times 0.5 = 50$, and $\\sigma = \\sqrt{100} \\times 0.5 = 5$. Sixty heads is $2\\sigma$ above the mean." lines [92] kind internalArithmetic
+    finding "The course (ISS-139): 100 x 0.5 = 50; 10 x 0.5 = 5; 60 - 50 = 10 = 2 sigma"
+    confirmed label kernelVerified
+    template "eq" ["50", "100/2"]
+    template "eq" ["5", "10/2"]
+    template "diff" ["60", "50", "10"]
+    disposition "none"

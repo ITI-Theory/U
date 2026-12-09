@@ -2,8 +2,11 @@
 -- sherlock/Affidavits/DSL.lean; checked by `make -C sherlock aff`.
 uses Affidavits.TheTensor.Score Affidavits.TheTensor.Language Affidavits.TheTensor.Containers
 
-affidavit P8 "The Tensor"
+affidavit "the-tensor" "The Tensor" document "P8"
   source "paper/soma/the-tensor/the-tensor.md" frozen "8c042e1d" blob "455583044b0b766b2903e552b7d5b3725452b4c8"
+  exhibits ["A" ↦ "SH1", "B" ↦ "SH1"]
+  microtheories ["TheTensorMt" ↦ "the paper's typing of its seven modes", "TheTensorScoreReadingMt" ↦ "\"the same film\" read as three refinements of one score", "TheTensorSameFilmReadingMt" ↦ "\"the same film\" read as each film including all of the other"]
+  lean ["sherlock/Affidavits/TheTensor/Score.lean", "sherlock/Affidavits/TheTensor/Language.lean", "sherlock/Affidavits/TheTensor/Containers.lean"]
 
   claim A1
     quote "Two operating modes:" lines [144, 150] kind internalCount
@@ -11,6 +14,7 @@ affidavit P8 "The Tensor"
     finding "the table under it has three (Projection, Resonance, Mirror)"
     contradicted by Affidavit.TheTensor.Score.operating_modes_not_two label kernelVerified
     check [(2 : Nat) ≠ 3]
+    disposition "open"
 
   claim A2
     quote "The score drives the viewer." lines [94, 136, 148] kind internalArithmetic
@@ -18,6 +22,7 @@ affidavit P8 "The Tensor"
     finding "the model equation puts kappa_r on the film-to-viewer term, so at kappa_r = 0 (Projection) the
       screen signal drops out; the knob table defines kappa_r as the weight of the viewer on the film"
     contradicted by Affidavit.TheTensor.Score.projection_screen_drops_out label kernelVerified
+    disposition "open"
 
   claim A3
     quote "condition: \"F >= 0.7 AND A rising\"" lines [648] kind internalArithmetic
@@ -32,6 +37,7 @@ affidavit P8 "The Tensor"
     finding "the condition holds at 0.70 and at 0.71 (L = 0.065, PV = 0.87) and fails on all of [0.72, 0.8];
       the parameters, the chart's note and the YAML now agree on 0.71"
     confirmed by Affidavit.TheTensor.Score.threshold2_holds_at_071 label kernelVerified
+    values ["TheTensor-Threshold2Time" ↦ "0.71", "TheTensor-Threshold2Time" ↦ "0.71"]
     fixed "9 Dec (ISS-139, 87a7a77f; it read 0.74, outside the condition's window)"
 
   claim A5
@@ -39,6 +45,7 @@ affidavit P8 "The Tensor"
     states [Affidavit.TheTensor.Score.differences = [0, 0, 0, 0, 0, 0, 0, 3, 4, 4, 0]]
     finding "the chart and the keyframes differ in 11 of 77 values, all at t >= 0.7"
     contradicted by Affidavit.TheTensor.Score.chart_keyframes_differ label kernelVerified
+    disposition "open"
 
   claim A6
     quote "| Language | $e_L$ | Symbolic, conceptual, narrative organisation |" lines [50, 60]
@@ -47,6 +54,7 @@ affidavit P8 "The Tensor"
     finding "Fear, Awe, Grief, Curiosity and Shame are OpenCyc emotions; Safety and Pre-verbal are not;
       Language as an emotional mode makes Arabic both an information store and a scalar interval"
     contradicted by Affidavit.TheTensor.language_mode_contradiction label derivedUnderAssumptions
+    disposition "open"
 
   claim B1
     quote "All three are the same score: the same film in the score's sense" lines [506]
@@ -63,6 +71,7 @@ affidavit P8 "The Tensor"
     states [Cyc.Holds Affidavit.TheTensor.Containers.S (Affidavit.TheTensor.Containers.rel "generalizations" Affidavit.TheTensor.Containers.river Affidavit.TheTensor.Containers.score)]
     finding "as three refinements of one score (OpenCyc's story-to-plot relation) the claim is consistent"
     consistent by Affidavit.TheTensor.Containers.score_generalises_river label derivedUnderAssumptions
+    disposition "open"
 
   claim B3
     quote "because the score is what is being rendered, not the container." lines [428]
@@ -70,6 +79,7 @@ affidavit P8 "The Tensor"
     formal "(performanceOfWork TheRiverFilm-River-Showing1 TheRiverFilm-Score)"
     finding "not provable from OpenCyc (no rule links performanceOfWork to genlWorks)"
     notProvable label derivedUnderAssumptions
+    disposition "open"
 
   claim B4
     quote "All three are the same score: the same film in the score's sense" lines [506]

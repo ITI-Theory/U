@@ -1,0 +1,12 @@
+-- Sherlock affidavit: the Field Atlas, sectors/1-quantum-to-classical.md (ISS-139: its levels and paths against the registry).
+-- Translated from registry/affidavits/atlas-sector-1.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "atlas-sector-1" "The Field Atlas: Sector I: Quantum to Classical" document "BOOK"
+  source "Part2/book/field-atlas/sectors/1-quantum-to-classical.md" frozen "8d19285" blob "1bb818af91a8ae46e9a5a75f4ccd89510c435787"
+
+  claim A1
+    quote "not a single settled theory stretched across five powers of description." lines [9] kind internalCount
+    finding "the Field Atlas (ISS-139): Sector I's front matter lists five levels (quantum-foam, string-boundary, nuclear, atomic, molecular), as the ladder table and canonical-5's band I"
+    consistent label kernelVerified
+    template "eq" ["5", "5"]
+    disposition "none"

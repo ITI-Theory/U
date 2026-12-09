@@ -1,0 +1,19 @@
+-- Sherlock affidavit: [T]-Theory: A Course, Two People and Groups (ISS-139: the course's worked answers, kernel-checked).
+-- Translated from registry/affidavits/ttheory-course-ch08.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-course-ch08" "[T]-Theory: A Course, Two People and Groups" document "COURSE"
+  source "Part2/book/field-atlas-textbook/chapters/08-two-people-groups.md" frozen "b57f1e8" blob "92e02780743db20287e1aa0ff9398bb9ad8e6e4d"
+
+  claim G1
+    quote "$\\sin\\varphi^\\ast = 0.63/0.80 = 0.79$" lines [64] kind internalArithmetic
+    finding "The course (ISS-139): 0.63/0.80 = 0.7875, 0.79 to two decimals"
+    confirmed label kernelVerified
+    template "rel-between" ["0.79", "63/80", "0", "1/200"]
+    disposition "none"
+
+  claim G2
+    quote "With no coupling the gap grows steadily and they realign every $1/0.1 = 10\\,\\mathrm{s}$." lines [74] kind internalArithmetic
+    finding "The course (ISS-139): 1/0.1 = 10"
+    confirmed label kernelVerified
+    template "eq" ["10", "10/1"]
+    disposition "none"

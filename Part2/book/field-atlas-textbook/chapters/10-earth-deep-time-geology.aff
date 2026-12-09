@@ -1,0 +1,20 @@
+-- Sherlock affidavit: [T]-Theory: A Course, The Earth (ISS-139: the course's cross-chapter values).
+-- Translated from registry/affidavits/ttheory-course-ch10.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-course-ch10" "[T]-Theory: A Course, The Earth" document "COURSE"
+  source "Part2/book/field-atlas-textbook/chapters/10-earth-deep-time-geology.md" frozen "b57f1e8" blob "2631869fe68f3bcd2f0f673767954087a5069c4d"
+
+  claim E1
+    quote "$f = 0.25$: exactly two half-lives, $11\\,460$ years." lines [34] kind crossPaper
+    finding "The course (ISS-139): two half-lives of carbon-14, 5730 + 5730 = 11460 years, the half-life as chapter M2"
+    confirmed label kernelVerified
+    template "sum" ["5730", "5730", "11460"]
+    values ["C14-HalfLife-Years" ↦ "5730"]
+    disposition "none"
+
+  claim E2
+    quote "$t = 5730\\times\\log_2(3.33) = 5730\\times1.74 = 9950$ years." lines [34] kind internalArithmetic
+    finding "The course (ISS-139): log2(1/0.30) = 1.737, and 5730 x 1.737 = 9953, so 9950 to three figures (5730 x 1.74, the rounded factor, would give 9970)"
+    confirmed label kernelVerified
+    template "rel-between" ["9950", "9953.01", "0", "1/1000"]
+    disposition "none"

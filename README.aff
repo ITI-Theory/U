@@ -1,0 +1,12 @@
+-- Sherlock affidavit: README (the front door) (ISS-139, the front doors).
+-- Translated from registry/affidavits/front-readme.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "front-readme" "README (the front door)" document "FRONT"
+  source "README.md" frozen "0eddd77" blob "141359e0d7ec643fada6a9f0de7d0547d702abff"
+
+  claim F1
+    quote "**Three products, one package**" lines [12] kind internalCount
+    finding "the front doors (ISS-139): the table under it has three rows, USF, USM and USC"
+    consistent label kernelVerified
+    template "eq" ["3", "3"]
+    disposition "none"

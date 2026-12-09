@@ -67,13 +67,14 @@ one Lean module per microtheory in `bld/sherlock/lean`, OpenCyc's Horn rules
 |---|---|
 | `python sherlock/lookup.py WORD` | candidate OpenCyc constants for a word (FrameNet translations, names), with comment, isa, genls |
 | `python sherlock/chain.py genls\|isa\|disjoint A B` | the OpenCyc path between two constants, printed as the Lean term |
-| `make -C sherlock check` | the registry: frozen sources, quotes, lines, levels, concepts; cited theorems exist; template checks (kernel); reports |
+| `make -C sherlock aff` | every affidavit (`<doc>.aff` beside its document, U's and Dist's), checked by Lean one module at a time: the frozen blob, quotes, lines, kinds, levels, concepts; cited theorems exist, rest on no `sorry` and prove what `states` says; templates and `check`s kernel-checked; predictions name their falsifier and observation. Then the reports and `bld/usc/affidavits.json` (`sherlock/report/Affidavits.lean`). `python sherlock/aff.py ID` checks one |
+| `make -C sherlock check` | `names`, `aff`, then the equations' findings |
 | `make -C sherlock ledger LEDGER_DOCS=...` | documents' claims about the programme's own Lean (axiom, kernel-checked, sorry) against the Lean |
 | `make -C sherlock delta ID=... [REV=...]` | what an edit did to an affidavit's claims (unchanged, edited, probably fixed, lost, new text) |
 | `python sherlock/sme.py ID` | structure mapping between two relational descriptions (`registry/analogies/`) |
 | `python sherlock/macfac.py check\|report` | MAC/FAC over the case library (`registry/cases/`): where else a structure occurs; the documents' sameness claims as tests |
 | `lake build EmotionCyc` (root) | the programme's emotions as OpenCyc types (`Cyc.Types`): a wrong name does not compile |
-| `make -C sherlock affidavits` | every affidavit module, one at a time, then `check` |
+| `make -C sherlock affidavits` | every Lean module under `sherlock/Affidavits/`, one at a time, then `check` |
 | `make -C sherlock level-types` | one set of types: each level's OpenCyc class (registry/level-types.yaml), whether it can bear a feeling (feelsEmotion takes an IndividualAgent) or is a person; a concept typed with a microtheory, or a feeling on a level that cannot feel, is an error; the Soma Machine's human controls read the same verdicts |
 | `make -C sherlock leakage` | biological leakage (ISS-094): a model object (a coupling matrix, an attractor, a propagator) said to *be* a body part, OpenCyc's own (1,349 animal parts), with no map stated and no interpretive label |
 | `make -C sherlock clinical` | sentences claiming a clinical effect with no hedge in the sentence and no evidence label in the paragraph; each document in its context (registry/microtheories.yaml: ClinicalMt and ArtisticDesignMt documents must carry their own disclaimer, and in ArtisticDesignMt a hedge is not enough) |
@@ -87,7 +88,8 @@ one Lean module per microtheory in `bld/sherlock/lean`, OpenCyc's Horn rules
 
 Reports in `bld/sherlock/`: `affidavits.md` (every claim), `values.md` (values
 quoted across documents), `palace.json` (claims by scale level and concept,
-for the Soma Machine), `ledger.md`, `delta-<id>.md`, `sme-<id>.md`.
+for the Soma Machine), `ledger.md`, `delta-<id>.md`, `sme-<id>.md`; the
+affidavits themselves, as Lean records, in `bld/usc/affidavits.json`.
 
 **As a compiler.** The ledger and the clinical check also print their findings the way a
 compiler does, `path:line: error|warning: message` (`bld/sherlock/ledger.txt`). In VS Code,
@@ -99,26 +101,32 @@ as accepted, as a compiler's warning is silenced with a reason, never quietly.
 
 ## Writing an affidavit for a document
 
-1. **Freeze the document**: its commit and SHA-256
-   (`git show <commit>:<file> | sha256sum`). The affidavit is about that text.
+1. **Freeze the document**: its commit and git blob
+   (`git rev-parse <commit>:<file>`). The affidavit is about that text.
 2. **Extract the checkable claims** with the prompt below (an AI agent,
    read-only); verify every candidate yourself: about one in eight is wrong.
-3. **Write the registry entry** `registry/affidavits/<doc>.yaml` (schema in
-   `sherlock/registry.py`): per claim the exact quote (it must be found in the
-   frozen text), lines, kind, finding, verdict, label, and
-   - arithmetic: a `check:` template with the document's numbers (`eq`, `ne`,
+3. **Write the affidavit** `<doc>.aff` beside the document (`x.md` gets
+   `x.aff`; a Dist file's says `repo "Dist"`), in the `.aff` language
+   (`sherlock/Affidavits/DSL.lean`, which documents it; `paper/soma/the-tensor/the-tensor.aff`
+   is the sample): `affidavit "<id>" "<title>" document "P8"`, the `source …
+   frozen … blob …` line, then per claim the exact quote (it must be found in
+   the frozen text), lines, kind, finding, verdict, label, and
+   - arithmetic: a `template` with the document's numbers (`eq`, `ne`,
      `lt`, `sum`, `diff`, `rel-between`, `monotone`, `not-monotone`); the
-     kernel checks it from the data, no Lean to write;
+     kernel checks it, no Lean to write; or `check [p]`, any decidable proposition;
    - what templates cannot say: a Lean theorem in `sherlock/Affidavits/<Doc>/`
      (core Lean for numbers; `CycKB.UniversalVocabularyMt`, `Cyc.Typing` and
      `Cyc.TTLib` for typing, the document's microtheory inheriting
-     `TTheoryVocabularyMt`, one microtheory per reading), named in `lean:`;
+     `TTheoryVocabularyMt`, one microtheory per reading), named by `by`, its
+     module on the `uses` line; `states [p]`, the contract, is what it must prove;
+   - `predicts "…" falsified if "…" against <observation>` for a claim about
+     the world (the observation a TTLib one);
    - `mapping` (word to OpenCyc constant, from `lookup.py`), `formal`
      (CycL-shaped sentence), `values` (quoted quantities, for cross-document
      checks), `levels` and `concepts` (registry ids: where the claim lives in
      the mind palace).
-4. Run `make -C sherlock affidavits` (or `check` when only the registry
-   changed) and `make -C sherlock ledger` for the document.
+4. Run `make -C sherlock aff` (Lean checks every `.aff`; `python sherlock/aff.py <id>`
+   for one) and `make -C sherlock ledger` for the document.
 5. Labels (`docs/agent/THEORY-STATUS.md`): arithmetic on the document's
    numbers is `kernel-verified`; a result against OpenCyc is
    `derived-under-assumptions` (OpenCyc's facts plus the chosen mapping);

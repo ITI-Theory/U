@@ -1,0 +1,19 @@
+-- Sherlock affidavit: [T]-Theory: The Evolution (ISS-139).
+-- Translated from registry/affidavits/ttheory-evolution.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-evolution" "[T]-Theory: The Evolution" document "BOOK"
+  source "books/T-Theory/evolution/book-evolution.md" frozen "c9aeedc" blob "d1c7642e2ee09f6dcb866de31db7f84612763688"
+
+  claim E1
+    quote "The beginning is in the eleven conversations of April and May 2026 that open Phase Dot," lines [53] kind crossPaper
+    finding "The Evolution (ISS-139): Me/chats/phase-dot/index.yaml lists 11 conversations (split_phasedot.py, 27 Nov)"
+    notProvable label sourced
+    values ["PhaseDot-Conversations" ↦ "11"]
+    disposition "none"
+
+  claim E2
+    quote "Six months later that plug-in was built." lines [70] kind internalArithmetic
+    finding "The Evolution (ISS-139): Sheer Luck as a plug-in on 6 May (Phase Dot 20260506_05, prompts 39-42); the VS Code extension's 0.2.0 on 27 Nov: month 11 minus month 5 is 6"
+    consistent label kernelVerified
+    template "diff" ["11", "5", "6"]
+    disposition "none"

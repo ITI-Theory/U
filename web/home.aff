@@ -1,0 +1,11 @@
+-- Sherlock affidavit: web/home.md (t-theory.org) (ISS-139, the front doors).
+-- Translated from registry/affidavits/front-web-home.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "front-web-home" "web/home.md (t-theory.org)" document "FRONT"
+  source "web/home.md" frozen "0eddd77" blob "025649b83b2bc1976dbd582b93a067fdc2a528ea"
+
+  claim F1
+    quote "Text, papers, books and figures:" lines [46] kind crossPaper
+    finding "the front doors (ISS-139): CC BY 4.0 for text, Apache-2.0 for code: as registry/licences.yaml and release-check 14c (PASS)"
+    notProvable label sourced
+    disposition "none"

@@ -1,0 +1,153 @@
+-- 27 Nov 2026 (ISS-131): re-frozen at 13a3fb3 for the next version ("The Protocol as Code");
+-- delta: all 11 claims unchanged; C12-C15 cover the new section.
+-- Sherlock affidavit (DRAFT): Mathematical Co-identification: A Method for
+-- Structural Import Across Scientific Domains (P3).
+-- All counts were recomputed by counting the paper's own headings and numbered
+-- lists; the Black-Scholes worked example was recomputed with Python (math.erf
+-- for the normal CDF) before being written as a `check:` template below. This
+-- paper does not mention QUANT-EXP-1 or ScaleLevel/Fin 21, so the two known
+-- cross-paper issues (docs/agent/CURRENT.md) do not apply here. No contradictions
+-- were found: every count, section cross-reference and worked number checked
+-- against the paper's own text.
+-- Translated from registry/affidavits/mathematical-co-identification.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "mathematical-co-identification" "Mathematical Co-identification: A Method for Structural Import Across Scientific Domains" document "P3"
+  source "paper/soma/mathematical-co-identification/mathematical-co-identification.md" frozen "db050b07" blob "e20c48d0625e3144b87ede3de993b04c9df9a204"
+
+  claim C1
+    quote "Seven historical precedents are examined" lines [26, 258, 278, 298, 311, 332, 343, 353] kind internalCount
+    finding "the abstract's claim of \"seven historical precedents\" matches exactly the seven precedent subsections given under Historical Precedents, in the same order named: Veneziano (1968), Hopfield (1982), Wilson (1971), Black and Scholes (1973), Jaynes (1957), Penrose (1971), Selinger (2010)"
+    confirmed label kernelVerified
+    template "eq" ["7", "7"]
+    values ["CoId-PrecedentCount" ↦ "7"]
+    disposition "none"
+
+  claim C2
+    quote "five sequential co-identifications" lines [29, 369, 404, 420, 438, 460] kind internalCount
+    finding "the abstract's claim of \"five sequential co-identifications\" (propagator, energy function, brane mechanics, G2 holonomy, renormalisation group flow) matches exactly the five \"Co-identification I-V\" subsections under The Soma-Field as a Worked Example, in that same order"
+    confirmed label kernelVerified
+    template "eq" ["5", "5"]
+    values ["CoId-SomaFieldCoIdentificationCount" ↦ "5"]
+    disposition "none"
+
+  claim C3
+    quote "It has three steps" lines [67, 69, 73, 75, 135, 164, 185] kind internalCount
+    finding "the Introduction's claim that the procedure \"has three steps\" is matched by exactly three numbered items immediately following it, and the same three steps are expanded in order as the headed subsections Step One, Step Two and Step Three under The Procedure in Detail"
+    confirmed label kernelVerified
+    template "eq" ["3", "3"]
+    values ["CoId-ProcedureStepCount" ↦ "3"]
+    disposition "none"
+
+  claim C4
+    quote "discussed in Section 7" lines [203, 239, 589] kind internalDuplicateMismatch
+    finding "both forward references to \"Section 7\" for the type-level-vs-substrate failure discussion (the second repeats it as \"failure modes are discussed in Section 7\") correctly land on Failure Modes, which is the paper's own seventh top-level (\"#\") section counting Introduction=1 through References=13"
+    consistent label kernelVerified
+    template "eq" ["7", "7"]
+    values ["CoId-FailureModesSectionNumber" ↦ "7"]
+    disposition "none"
+
+  claim C5
+    quote "Section 10.6 demonstrates a non-Soma transfer" lines [757, 778, 801, 832, 911, 912, 913, 914] kind internalDuplicateMismatch
+    finding "all four in-text subsection citations in the Reviewer-Risk Objections table — \"10.1\" (Minimal Registration Template), \"10.2\" (Disconfirmation Rules), \"10.4\" (Reviewer-Facing Scope Labels) and \"10.6\" (Worked External Example) — correctly match each subsection's own position (1st, 2nd, 4th, 6th) among the nine \"##\" subsections under Falsifiability Protocol for Publication Use"
+    consistent label kernelVerified
+    template "eq" ["1", "1"]
+    template "eq" ["2", "2"]
+    template "eq" ["4", "4"]
+    template "eq" ["6", "6"]
+    disposition "none"
+
+  claim C6
+    quote "symmetric ($J_{ij}=J_{ji}$) and zero on the diagonal" lines [289] kind internalArithmetic
+    finding "the illustrative 4x4 exchange-coupling matrix given for the Hopfield/Ising identification is in fact symmetric (all six off-diagonal pairs equal, J_12=J_21=0.6, J_13=J_31=-0.3, J_14=J_41=0.4, J_23=J_32=0.5, J_24=J_42=-0.2, J_34=J_43=0.3) and zero on its diagonal, exactly as its own caption claims"
+    confirmed label kernelVerified
+    template "eq" ["0.6", "0.6"]
+    template "eq" ["-0.3", "-0.3"]
+    template "eq" ["0.4", "0.4"]
+    template "eq" ["0.5", "0.5"]
+    template "eq" ["-0.2", "-0.2"]
+    template "eq" ["0.3", "0.3"]
+    template "sum" ["0", "0", "0", "0", "0"]
+    values ["CoId-HopfieldIllustrativeMatrixSize" ↦ "4"]
+    disposition "none"
+
+  claim C7
+    quote "prices at $6.80$ (checked)" lines [860] kind internalArithmetic
+    finding "recomputing the standard Black-Scholes closed-form call price at the Visualize block's own stated parameters (S=K=100, r=5%, sigma=0.1, T=1) gives 6.804957708822158, matching the text's rounded \"$6.80$ (checked)\" to within 0.1%"
+    confirmed label kernelVerified
+    template "rel-between" ["6.8", "6.804957708822158", "0", "0.001"]
+    values ["CoId-BlackScholesATMCallPrice" ↦ "6.8"]
+    disposition "none"
+
+  claim C8
+    quote "is an $11 \\times 11$ real symmetric" lines [438, 440, 441] kind crossPaper
+    finding "Co-identification IV's coupling matrix $W$, an $11\\times11$ real symmetric matrix encoding \"an eleven-dimensional emotional space\", agrees with the eleven total dimensions used elsewhere in the programme (USF-TotalDimensionCount, also quoted by soma-field-paper and universal-somatic-field)"
+    consistent label kernelVerified
+    template "eq" ["11", "11"]
+    values ["USF-TotalDimensionCount" ↦ "11", "CoId-CouplingMatrixDimension" ↦ "11"]
+    disposition "none"
+
+  claim C9
+    quote "a seven-dimensional Riemannian manifold with the" lines [438, 445] kind crossPaper
+    finding "the $G_2$ holonomy manifold identified with the coupling matrix's structure in Co-identification IV is described as \"a seven-dimensional Riemannian manifold\", agreeing with the seven compact dimensions used elsewhere in the programme (USF-CompactDimensionCount, also quoted by soma-field-paper, swarm-propagator and cosmological-constant-derivation)"
+    consistent label kernelVerified
+    template "eq" ["7", "7"]
+    values ["USF-CompactDimensionCount" ↦ "7", "CoId-G2ManifoldDimension" ↦ "7"]
+    disposition "none"
+
+  claim C10
+    quote "Tracked claim IDs in ledger scope" lines [794, 795, 796, 864, 921, 922] kind internalCount
+    finding "the four claim IDs listed as \"Tracked claim IDs in ledger scope\" (COID-PROP-1, COID-ENG-2, COID-RG-5, COID-BS-HEAT-1) are exactly the four COID- identifiers introduced earlier in the paper — three rows of the Worked Registration Sketch (Soma-Field) table plus the one import claim named in the Worked External Example — with none added or dropped"
+    confirmed label kernelVerified
+    template "eq" ["4", "4"]
+    values ["CoId-TrackedLedgerClaimIdCount" ↦ "4"]
+    disposition "none"
+
+  claim C11
+    quote "Consider two quantities with superficially compatible units" lines [816, 819, 820, 824, 825, 826] kind internalCount
+    finding "the Negative Control section's lead-in, \"Consider two quantities with superficially compatible units\", is matched by exactly two listed candidates (Candidate A, Candidate B) and exactly two numbered follow-up statements about them, with none left undiscussed"
+    confirmed label kernelVerified
+    template "eq" ["2", "2"]
+    values ["CoId-NegativeControlCandidateCount" ↦ "2"]
+    disposition "none"
+
+  claim C12
+    quote "It holds sixteen rows: the backtest validated at `S3`, two rows falsified, and thirteen exploratory rows at `S1` with 32 open assumptions between them." lines [1009, 1010, 1011] kind internalArithmetic
+    finding "the protocol as code (ISS-131): 1 + 2 + 13 = 16 rows, and the table's Open column, read top to bottom, sums to 32"
+    consistent label kernelVerified
+    template "sum" ["1", "2", "13", "16"]
+    template "sum" ["0", "5", "1", "2", "2", "2", "3", "0", "3", "3", "2", "2", "2", "1", "2", "2", "32"]
+    values ["USC-MethodRows" ↦ "16", "USC-OpenAssumptions" ↦ "32"]
+    disposition "none"
+
+  claim C13
+    quote "the published $\\Omega_\\Lambda = 7/11 = 0.636$ lies 6.6σ below Planck 2018 ($0.6847 \\pm 0.0073$; rule 3)" lines [1014, 1015] kind internalArithmetic
+    finding "the protocol as code (ISS-131): 0.6847 - 7/11 = 5317/110000 = 0.04834, between 6.6 and 6.7 times 0.0073 (0.04818 and 0.04891): 6.6σ as stated"
+    confirmed label kernelVerified
+    template "diff" ["0.6847", "7/11", "5317/110000"]
+    template "lt" ["0.04818", "5317/110000"]
+    template "lt" ["5317/110000", "0.04891"]
+    disposition "none"
+
+  claim C14
+    quote "which gives $\\Omega_\\Lambda = 15/22$ within 0.4σ of Planck. But a grid of 22nds puts some point that close to any value about 13 per cent of the time." lines [1024, 1025, 1026] kind internalArithmetic
+    finding "the protocol as code (ISS-131): 0.6847 - 15/22 = 317/110000 = 0.00288 < 0.4 × 0.0073 = 0.00292; a window of ±0.4σ on a grid of spacing 1/22 is hit with chance 0.8 × 0.0073 × 22 = 0.128, about 13 per cent"
+    confirmed label kernelVerified
+    template "diff" ["0.6847", "15/22", "317/110000"]
+    template "lt" ["317/110000", "0.00292"]
+    template "lt" ["0.125", "0.12848"]
+    template "lt" ["0.12848", "0.135"]
+    disposition "none"
+
+  claim C15
+    quote "a direct comparison of $\\Delta E$ with $\\Delta m\\,c^2$ to four parts in $10^7$" lines [1001, 1002] kind crossPaper
+    finding "the protocol as code (ISS-131): Rainville et al. (Nature 438, 2005): agreement to 4 parts in 10^7; the course (ch. 15) quotes the same; sourced"
+    notProvable label sourced
+    values ["Rainville2005-Precision" ↦ "4e-7"]
+    disposition "none"
+
+  claim C16
+    quote "passes at about one standard deviation by the same counting" lines [1016] kind crossPaper
+    finding "one number now, as the course (ch. 14): 1.1 sigma, the gap 0.0082 over 0.0073, the matter fraction's uncertainty, borrowed because Planck quotes none for Omega_c alone"
+    notProvable label sourced
+    values ["Cosmo-DarkMatter-Sigma" ↦ "1.1"]
+    fixed "29 Nov (ISS-130 sprint, db050b07; it read 1.4 sigma, from an unsourced 0.0057)"

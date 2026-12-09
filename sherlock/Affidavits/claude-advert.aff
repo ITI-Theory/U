@@ -1,0 +1,32 @@
+-- Sherlock affidavit: the Claude advert, exhibit C of SH1 (an example, not a programme document).
+-- Translated from registry/affidavits/claude-advert.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+uses Affidavits.ClaudeAdvert
+
+affidavit "claude-advert" "Did you see the Claude advert?"
+  exhibits ["C" ↦ "SH1"]
+  microtheories ["ClaudeAdvertMt" ↦ "one advert, two showings"]
+  lean ["sherlock/Affidavits/ClaudeAdvert.lean"]
+
+  claim C1
+    quote "\"Did you see the latest advert for Claude?\" \"Yes, on Tuesday.\" \"I saw it on Thursday.\"" lines [] kind opencycTyping
+    reading ClaudeAdvertMt
+    formal "(and (instantiationOfWork ClaudeAdvert-Showing-Tuesday ClaudeAdvert) (instantiationOfWork ClaudeAdvert-Showing-Thursday ClaudeAdvert))"
+    finding "we saw the same thing, one work instantiated by both showings"
+    confirmed by Affidavit.ClaudeAdvert.same_work label derivedUnderAssumptions
+    disposition "example"
+
+  claim C2
+    quote "We clearly didn't see the same thing." lines [] kind opencycTyping
+    reading ClaudeAdvertMt
+    formal "(equals ClaudeAdvert-Showing-Tuesday ClaudeAdvert-Showing-Thursday)"
+    finding "the two showings are two things (unique names)"
+    contradicted by Affidavit.ClaudeAdvert.different_showings label derivedUnderAssumptions
+    disposition "example"
+
+  claim C3
+    quote "the advert I saw on Tuesday is the advert" lines [] kind opencycTyping
+    reading ClaudeAdvertMt
+    formal "(equals ClaudeAdvert-Showing-Tuesday ClaudeAdvert)"
+    finding "a showing taken for the work would be both spatial and aspatial"
+    contradicted by Affidavit.ClaudeAdvert.showing_is_not_the_work label derivedUnderAssumptions
+    disposition "example"

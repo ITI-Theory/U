@@ -1,0 +1,21 @@
+-- Sherlock affidavit: [T]-Theory: A Universal Field Theory of Mind, Body, and Cosmos (Gateway) (ISS-139).
+-- Translated from registry/affidavits/ttheory-gateway.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-gateway" "[T]-Theory: A Universal Field Theory of Mind, Body, and Cosmos (Gateway)" document "BOOK"
+  source "books/T-Theory/gateway/book-gateway.md" frozen "c9aeedc" blob "cb9f126ad322db7c4ef1367c9d5440ed9b751727"
+
+  claim G1
+    quote "uses a Green's-function or energy-landscape grammar across fifteen domains;" lines [89] kind crossPaper
+    finding "Gateway (ISS-139): fifteen domains, as books/T-Theory/Makefile's DOMAINS (15 books, the Gateway among them) and the org page's fifteen domain books"
+    consistent label kernelVerified
+    template "eq" ["15", "15"]
+    values ["TTheory-DomainBooks" ↦ "15"]
+    disposition "none"
+
+  claim G2
+    quote "it uses an eleven-dimensional product structure: ordinary spacetime plus internal sectors associated with propagation, limbic thresholding, and cortical structure." lines [91] kind crossPaper
+    finding "Gateway (ISS-139): spacetime 4, propagation 3, limbic 1, cortex 3: 4 + 3 + 1 + 3 = 11, as P20's decomposition (Background, the field and its dimensions)"
+    consistent label kernelVerified
+    template "sum" ["4", "3", "1", "3", "11"]
+    values ["TTheory-Dimensions" ↦ "11"]
+    disposition "none"

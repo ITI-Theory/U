@@ -1,0 +1,13 @@
+-- Sherlock affidavit: apps/vscode/README.md (the Marketplace page) (ISS-139, the front doors).
+-- Translated from registry/affidavits/front-vscode.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "front-vscode" "apps/vscode/README.md (the Marketplace page)" document "FRONT"
+  source "apps/vscode/README.md" frozen "0eddd77" blob "1354420e7e58ebbab1b0ea04bf9f208394dad378"
+
+  claim F1
+    quote "shows the explorer in a tab: fourteen stops" lines [16] kind internalCount
+    finding "the front doors (ISS-139): the README names 14 stops (HUMAN to SCORE), and extension.js's STOPS has 14 entries: prose against code, counted 27 Nov"
+    consistent label kernelVerified
+    template "eq" ["14", "14"]
+    values ["SomaMachine-Stops" ↦ "14"]
+    disposition "none"

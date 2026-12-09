@@ -1,0 +1,51 @@
+-- Sherlock affidavit: registry/README.md, the models (ISS-130, ISS-139: one zoom operator, several ladders).
+-- Translated from registry/affidavits/registry-models.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "registry-models" "registry/README.md (Models: one zoom operator, several ladders)" document "REGISTRY"
+  source "registry/README.md" frozen "4901c53" blob "da7b770add6329aafaaeb23846ee03ce1534380b"
+
+  claim R1
+    quote "a ladder of five bands (I to V, quantum to cosmic)." lines [29] kind internalCount
+    finding "the shortest ladder (ISS-130): registry/models/canonical-5.yaml has five coordinates, I to V, as zoom-implementations.js's canonicalBands: prose against data, counted 27 Nov"
+    consistent label kernelVerified
+    template "eq" ["5", "5"]
+    values ["USF-CanonicalBands" ↦ "5"]
+    disposition "none"
+
+  claim R2
+    quote "hold twenty-eight levels and list thirty-one," lines [30] kind internalCount
+    finding "canonical-5's bands list 5+5+8+5+8 = 31 entries over 28 distinct levels; the 3 repeated are molecular, human-vertebrate and stellar, the band boundaries (zoom-implementations.js's ranges share their end points)"
+    consistent label kernelVerified
+    template "diff" ["31", "28", "3"]
+    disposition "none"
+
+  claim R3
+    quote "twenty-one coordinates, sigma 0 (the quantum foam) to" lines [32] kind internalCount
+    finding "registry/models/universal-21.yaml has 21 coordinates, 0 quantum-foam to 20 cosmic-web; zoom-implementations.js names 20 equations (01 String to 20 Cosmic Web): the two counts behind the papers' USF-ScaleLevelCount DIFFER (ISS-130)"
+    consistent label kernelVerified
+    template "eq" ["21", "21"]
+    template "diff" ["21", "20", "1"]
+    values ["USF-UniversalCoordinates" ↦ "21"]
+    disposition "none"
+
+  claim R4
+    quote "the Atlas's 31 levels are 21 + 6 + 1 + 3," lines [37] kind internalCount
+    finding "registry/levels has 31 levels: the 21 of universal-21, plus local-circuit, dyad, human-group, regional-institutional, civilisational-solar, species-stellar (6), stellar-cluster (1) and bird, flock, colony-roost (bird-flock, 3); the course's Atlas-Levels (ch. 1 and 4) agree"
+    consistent label kernelVerified
+    template "sum" ["21", "6", "1", "3", "31"]
+    values ["Atlas-Levels" ↦ "31"]
+    disposition "none"
+
+  claim R5
+    quote "`full-atlas` visits 27 of the 31." lines [40] kind internalCount
+    finding "registry/paths/full-atlas/path.yaml has 27 nodes: the 21 and the 6 human-scale drill-downs less species-stellar, plus stellar-cluster; bird, flock, colony-roost and species-stellar are on other paths"
+    consistent label kernelVerified
+    template "eq" ["27", "27"]
+    disposition "none"
+
+  claim R6
+    quote "the USF MODEL control comes before the ZOOM OPERATOR," lines [42] kind internalCount
+    finding "the app asks for the model first (the author, 27 Nov: \"in the USM, you pick the config first\"): in apps/instrument/visuals/soma-field-operator/index.html the USF MODEL select is line 95, the ZOOM OPERATOR slider line 112"
+    consistent label kernelVerified
+    template "lt" ["95", "112"]
+    disposition "none"

@@ -4,7 +4,7 @@
     python sherlock/delta.py zoomable-somatic-field --rev HEAD~3    # a commit
     python sherlock/delta.py zoomable-somatic-field --file F.md     # any file
 
-Re-finds every claim's quote (registry/affidavits/<id>.yaml) in the new text
+Re-finds every claim's quote (the affidavit `<id>`: its .aff, in Lean's export bld/usc/affidavits.json) in the new text
 and classifies it:
 
 - unchanged: the quote is there (its lines may have moved);
@@ -23,15 +23,14 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import json
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-import yaml
-
 U = Path(__file__).resolve().parents[1]
-REG = U / "registry" / "affidavits"
+AFFS = U / "bld" / "usc" / "affidavits.json"  # make -C sherlock aff
 OUT = U / "bld" / "sherlock"
 NUM = re.compile(r"-?\d+(?:\.\d+)?(?:/\d+)?")
 
@@ -86,8 +85,9 @@ def main() -> int:
     ap.add_argument("--rev", help="compare against this commit's version")
     ap.add_argument("--file", type=Path, help="compare against this file")
     args = ap.parse_args()
-    aff = yaml.safe_load((REG / f"{args.id}.yaml").read_text(encoding="utf-8"))
-    src = aff["source"]
+    recs = json.loads(AFFS.read_text(encoding="utf-8"))
+    aff = next(a for a in recs if a["id"] == args.id)
+    src = {"file": aff["file"], "commit": aff["commit"]}
     old = git_show(src["commit"], src["file"]).splitlines()
     if args.file:
         new_text, label = args.file.read_text(encoding="utf-8"), str(args.file)
@@ -98,10 +98,10 @@ def main() -> int:
     new = new_text.splitlines()
 
     shared = set()
-    for other in REG.glob("*.yaml"):
-        if other.stem == args.id:
+    for other in recs:
+        if other["id"] == args.id:
             continue
-        for c in yaml.safe_load(other.read_text(encoding="utf-8")).get("claims") or []:
+        for c in other.get("claims") or []:
             shared.update(v["quantity"] for v in c.get("values") or [])
 
     out = [f"# Delta: {aff['title']}", "", f"Frozen `{src['file']}` at `{src['commit']}` against {label}.", ""]

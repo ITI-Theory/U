@@ -1,0 +1,13 @@
+-- Sherlock affidavit: [T]-Theory: A Course, The Human Level (ISS-139: the course's worked answers, kernel-checked).
+-- Translated from registry/affidavits/ttheory-course-ch07.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-course-ch07" "[T]-Theory: A Course, The Human Level" document "COURSE"
+  source "Part2/book/field-atlas-textbook/chapters/07-human-level.md" frozen "b57f1e8" blob "3565e1cadc573387b1477dcd99e0985a35a664dc"
+
+  claim H1
+    quote "so at $x = \\pm1$, $k = 8\\Delta U = 8$ and $\\tau = 1/8 = 0.125$. Halving the barrier halves the curvature, so $\\tau$ doubles to $0.25$." lines [40] kind internalArithmetic
+    finding "The course (ISS-139): tau = 1/8 = 0.125, and with half the barrier 1/4 = 0.25"
+    confirmed label kernelVerified
+    template "eq" ["0.125", "1/8"]
+    template "eq" ["0.25", "2/8"]
+    disposition "none"

@@ -1,3 +1,4 @@
+import Affidavits.Templates
 import Affidavits.DSL
 import Affidavits.TheTensor.Score
 import Affidavits.TheTensor.Language

@@ -13,7 +13,7 @@ says where each part lives and how to read a claim in it. It points; the facts l
 | Each publication's Lean model | `TTLib/` (`TTLib/P11.lean` for P11, `TTLib/Books/Physics.lean` for the physics book, ...) |
 | The verification report | [docs/VERIFICATION.md](VERIFICATION.md) (`make -C sherlock verification`) |
 | The axioms: what each assumes, what rests on it | [docs/AXIOMS.md](AXIOMS.md) (`make -C sherlock axioms`) |
-| What a paper was checked for | its affidavit, `registry/affidavits/<slug>.yaml` ([docs/SHERLOCK.md](SHERLOCK.md)) |
+| What a paper was checked for | its affidavit, `<slug>.aff` beside the paper ([docs/SHERLOCK.md](SHERLOCK.md)) |
 
 ## How to read a claim
 

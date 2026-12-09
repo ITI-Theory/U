@@ -1,0 +1,124 @@
+-- 27 Nov 2026 (ISS-131): re-frozen at 13a3fb3 after "A second run" was added; delta: all 12 claims
+-- unchanged; K13-K15 cover the new section.
+-- Sherlock affidavit: SH1 v3, Sherlock: A Neuro-Symbolic Compiler for Free-Form Text.
+-- Sherlock run on the paper that describes it (author, 11 Oct 23:28: "make sure you run
+-- sherlock on it"), the writing loop in full. v2 (frozen at 42d3827, the old path
+-- paper/soma/sherlock-affidavit/sherlock-affidavit.md; this file's history) had two
+-- problems: the abstract counted the advert's claims as the papers' (230 + 3 = 233), and
+-- the ledger's "19 documents" predated four affidavits. Both are fixed in v3, whose figures
+-- cover all 24 papers; the quotes now carry the numbers they vouch for (in v2 the table's
+-- claim quoted its header row, so delta could not see the numbers change).
+-- Translated from registry/affidavits/sherlock-compiler.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "sherlock-compiler" "Sherlock: A Neuro-Symbolic Compiler for Free-Form Text" document "SH1"
+  source "paper/soma/sherlock-compiler/sherlock-compiler.md" frozen "13a3fb3" blob "cbbbdd1568d51669d19ef46e71a433f9cd95e5b3"
+
+  claim K1
+    quote "Sherlock has written affidavits for all 24 of the programme's papers, 248 claims, and for Exhibit C, 3 more: 251 claims" lines [23, 24, 428, 429] kind internalDuplicateMismatch
+    finding "v2's problem fixed: the abstract's 248 claims are the papers', and the body adds Exhibit C's 3 to make 251 (248 + 3 = 251); the registry gives the same"
+    consistent label kernelVerified
+    template "sum" ["248", "3", "251"]
+    values ["Sherlock-ClaimsInPapers" ↦ "248"]
+    fixed ""
+
+  claim K2
+    quote "The ledger, over the 24 papers, found 171 citations of Lean names" lines [454] kind internalDuplicateMismatch
+    finding "v2's problem fixed: the ledger now runs over the same 24 papers that have affidavits (bld/sherlock/ledger.md at this commit: 171 citations, 16 disagree)"
+    consistent label kernelVerified
+    template "eq" ["24", "24"]
+    fixed ""
+
+  claim K3
+    quote "251 claims, of which 237 are labelled" lines [429, 430, 431] kind internalArithmetic
+    finding "the evidence labels add up to the claims (237 + 9 + 4 + 1 = 251)"
+    confirmed label kernelVerified
+    template "sum" ["237", "9", "4", "1", "251"]
+    disposition "none"
+
+  claim K4
+    quote "129 are confirmed, 69 consistent, 4 unclear," lines [431, 432, 433, 434] kind internalArithmetic
+    finding "the verdicts add up to the claims (129 + 69 + 4 + 5 + 44 = 251), and 44 - 2 by design = 42 problems"
+    confirmed label kernelVerified
+    template "sum" ["129", "69", "4", "5", "44", "251"]
+    template "sum" ["42", "2", "44"]
+    disposition "none"
+
+  claim K5
+    quote "| A value stated twice, differently | 12 |" lines [438, 439, 440, 441, 442, 443] kind internalCount
+    finding "the table's six kinds add up to the 42 problems (12 + 9 + 8 + 7 + 3 + 3)"
+    confirmed label kernelVerified
+    template "sum" ["12", "9", "8", "7", "3", "3", "42"]
+    disposition "none"
+
+  claim K6
+    quote "Sherlock's affidavit finds eight problems." lines [389] kind internalCount
+    finding "Exhibit D names eight findings, D1 to D8, as P11's affidavit has (eight contradicted claims)"
+    confirmed label kernelVerified
+    template "sum" ["1", "1", "1", "1", "1", "1", "1", "1", "8"]
+    disposition "none"
+
+  claim K7
+    quote "it is a demanding one, for four reasons." lines [82, 84, 89, 96, 101] kind internalCount
+    finding "four bold-headed reasons follow (size and repetition; every kind of claim; its own Lean; written quickly, with AI help)"
+    confirmed label kernelVerified
+    template "sum" ["1", "1", "1", "1", "4"]
+    disposition "none"
+
+  claim K8
+    quote "a shared vocabulary of 33 predicates" lines [227] kind crossPaper
+    finding "registry/cases/vocabulary.yaml at the same commit defines 33 predicates"
+    confirmed label kernelVerified
+    template "eq" ["33", "33"]
+    disposition "none"
+
+  claim K9
+    quote "of seven (fifteen pairs of scales)" lines [409] kind crossPaper
+    finding "registry/cases/tests.yaml has seven P11 tests with pairs, fifteen pairs in all"
+    confirmed label kernelVerified
+    template "eq" ["15", "15"]
+    disposition "none"
+
+  claim K10
+    quote "three need common-sense knowledge no style checker has" lines [516, 443] kind internalDuplicateMismatch
+    finding "the Discussion's three agrees with the table's three category findings against OpenCyc"
+    confirmed label kernelVerified
+    template "eq" ["3", "3"]
+    disposition "none"
+
+  claim K11
+    quote "25 of the 28 OpenCyc names in that file were not in" lines [462] kind crossPaper
+    finding "the NextKB check of 11 Oct (bld/sherlock/lexicon.json) gives 25 of 28 names absent; 28 - 25 = 3 present"
+    confirmed label kernelVerified
+    template "sum" ["25", "3", "28"]
+    disposition "none"
+
+  claim K12
+    quote "It found two problems in the" lines [527, 528, 529, 530, 531] kind internalCount
+    finding "the paper's account of its own check matches the v2 affidavit (two contradicted claims, K1 and K2) and the ledger's two false positives on v2 (Cyc.Types, Rat.div_lt_div_right)"
+    confirmed label kernelVerified
+    template "sum" ["1", "1", "2"]
+    disposition "none"
+
+  claim K13
+    quote "Sixteen rows were registered: the backtest, validated;" lines [745] kind internalArithmetic
+    finding "the second run (ISS-131): 1 validated + 2 falsified + 13 exploratory = 16 rows, as the fishing ledger printed them at 13a3fb3 (make -C sherlock fishing)"
+    consistent label kernelVerified
+    template "sum" ["1", "2", "13", "16"]
+    values ["USC-MethodRows" ↦ "16", "USC-OpenAssumptions" ↦ "32"]
+    disposition "none"
+
+  claim K14
+    quote "The budget $7/11 + 3/11 + 1/22$ sums to $21/22$, so the documents' \"95.5 per cent of the total\" is a shortfall, not a success." lines [752, 753] kind internalArithmetic
+    finding "the second run (ISS-131): 7/11 + 3/11 + 1/22 = 21/22 exactly, and 21/22 = 0.9545... rounds to the documents' 95.5 per cent; the missing 1/22 is the shortfall"
+    confirmed label kernelVerified
+    template "sum" ["7/11", "3/11", "1/22", "21/22"]
+    template "lt" ["0.9545", "21/22"]
+    template "lt" ["21/22", "0.9555"]
+    disposition "none"
+
+  claim K15
+    quote "349 exported chats with 6,507 prompts," lines [698, 699] kind crossPaper
+    finding "the second run (ISS-131): the record's sizes as the build printed them at 13a3fb3: make chats (349 chats, 6507 prompts), make issues (131 issues, 820 boxes), make links (523 nodes, 532 edges), make equations (54 places, 22 documents, 10 classes), make app-audit (93 screens). No template reads a build's output; recorded as values so that a document quoting them differently is flagged"
+    notProvable label sourced
+    values ["USC-Chats" ↦ "349", "USC-Prompts" ↦ "6507", "USC-Issues" ↦ "131", "USC-IssueBoxes" ↦ "820", "USC-LinkNodes" ↦ "523", "USC-LinkEdges" ↦ "532", "USC-EquationPlaces" ↦ "54", "USC-AppScreens" ↦ "93"]
+    disposition "none"

@@ -1,0 +1,67 @@
+-- Sherlock affidavit (DRAFT): The [T]-Theory Phenomena: Self-Propagating Field
+-- Dynamics and the Cultural Programme (P23).
+-- P23 is the programme summary/cultural-fixed-point paper; its only quoted
+-- numeric contents are reused quantities from the companion cosmological-
+-- constant and dark-matter papers (USF-DarkMatterFraction,
+-- USF-NonCompactDimensionCount) and internal repetition/list counts, so the
+-- claims below are mostly cross-paper reuse checks and internal count/
+-- duplicate checks rather than new arithmetic.
+-- Translated from registry/affidavits/ttheory-phenomena.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-phenomena" "The [T]-Theory Phenomena: Self-Propagating Field Dynamics and the Cultural Programme" document "P23"
+  source "paper/soma/ttheory-phenomena/ttheory-phenomena.md" frozen "8e84de3" blob "94b8385d2a1af6a7024217283bd5298176859864"
+
+  claim H1
+    quote "\\Omega_\\mathrm{DM} = 3/11" lines [13] kind crossPaper
+    finding "the abstract's dark-matter fraction matches, with no discrepancy, the value derived and stated in the companion paper it cites (dark-matter-spatial-vacuum.md): Omega_DM = 3/11 exactly"
+    confirmed label kernelVerified
+    template "diff" ["3/11", "3/11", "0"]
+    values ["USF-DarkMatterFraction" ↦ "3/11"]
+    disposition "none"
+
+  claim H2
+    quote "Two companion papers" lines [9, 10, 29, 30, 31] kind internalDuplicateMismatch
+    finding "the abstract's count of \"two companion papers\" matches the two papers actually named by citation in the body (the cosmological-constant paper and the dark-matter paper), with no third companion paper silently added or dropped"
+    confirmed label kernelVerified
+    template "sum" ["1", "1", "2"]
+    values ["Phenomena-CompanionPaperCount" ↦ "2"]
+    disposition "none"
+
+  claim H3
+    quote "underground events, street art, live performance" lines [20, 21, 22, 96, 105, 106] kind internalDuplicateMismatch
+    finding "the abstract's three-item physical-substrate list (underground events, street art, live performance) matches the body's independently phrased three-item lists for the same substrate (\"performances, raves, exhibitions\"; then \"planned live events, performance art, collective experience\"), and the abstract's digital-substrate list is likewise three items (source code, fibre-optic networks, AI context windows), so both substrates keep a matched example count throughout"
+    confirmed label kernelVerified
+    template "eq" ["3", "3"]
+    values ["Phenomena-PhysicalSubstrateExampleCount" ↦ "3", "Phenomena-DigitalSubstrateExampleCount" ↦ "3"]
+    disposition "none"
+
+  claim H4
+    quote "Therapeutic lens (substrate updates)" lines [191, 198, 199, 200, 201, 202, 207] kind internalCount
+    finding "the Formal Status table lists exactly three statements, each with its own Lean name and status (usf_is_fixed_point / proved weak seed; usf_all_scales_inhabited / proved; canonicalTherapeuticLens / definition), with no row missing a name or a status"
+    confirmed label kernelVerified
+    template "sum" ["1", "1", "1", "3"]
+    values ["Phenomena-FormalStatusDeclarationCount" ↦ "3"]
+    disposition "none"
+
+  claim H5
+    quote "the vacuum energy of three spatial dimensions" lines [34, 35] kind crossPaper
+    finding "the \"three spatial dimensions\" whose vacuum energy is discussed matches the companion dark-matter paper's own split of the USF's four non-compact dimensions into one time direction and three non-compact spatial directions (1 + 3 = 4), not a new or inconsistent dimension count"
+    consistent label kernelVerified
+    template "sum" ["1", "3", "4"]
+    values ["USF-NonCompactDimensionCount" ↦ "4", "Phenomena-SpatialDimensionCount" ↦ "3"]
+    disposition "none"
+
+  claim H6
+    quote "Scale 9 swarm dynamics" lines [3, 18, 41, 58, 75, 193, 200, 204, 207, 216] kind internalCount
+    finding "the document names \"Scale 9\" (or \"Scale-9\"/\"scale-9\") ten times for the fixed-point/cultural-propagation claim, in the subtitle, abstract, body, Formal Status table and conclusion, with no occurrence drifting to a different scale number"
+    consistent label kernelVerified
+    template "sum" ["1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "10"]
+    values ["Phenomena-Scale9MentionCount" ↦ "10"]
+    disposition "none"
+
+  claim H7
+    quote "is a concrete instance of the Scale-9 swarm" lines [216] kind crossPaper
+    finding "'Scale-9 swarm dynamics' follows P20's dial (Animal Swarms at Scale 9); in P11 Scale 9 is Society/City and swarms are Scale 8: the index shift between P11 and P20 (universal-somatic-field U1)"
+    unclear label kernelVerified
+    template "ne" ["8", "9"]
+    disposition "open"

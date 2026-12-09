@@ -1,0 +1,21 @@
+-- Sherlock affidavit: [T]-Theory: A Course, Flocks and Swarms (ISS-139: the course's worked answers, kernel-checked).
+-- Translated from registry/affidavits/ttheory-course-ch09.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-course-ch09" "[T]-Theory: A Course, Flocks and Swarms" document "COURSE"
+  source "Part2/book/field-atlas-textbook/chapters/09-flocks-swarms.md" frozen "b57f1e8" blob "471452dd421f227aadaae7430c0e2cf392c9bd03"
+
+  claim W1
+    quote "$0.05\\times\\pi\\times4^2 = 2.5$ neighbours. At double the density, $5.0$." lines [40] kind internalArithmetic
+    finding "The course (ISS-139): 0.05 x pi x 16 = 2.513, 2.5 to two figures; doubled 5.0"
+    confirmed label kernelVerified
+    template "rel-between" ["2.5", "2.513274", "0", "1/100"]
+    template "sum" ["2.5", "2.5", "5"]
+    disposition "none"
+
+  claim W2
+    quote "Diffusion: $40^2/(2\\times10) = 80\\,\\mathrm{s}$. Wave: $40/30 = 1.3\\,\\mathrm{s}$." lines [102] kind internalArithmetic
+    finding "The course (ISS-139): 1600/20 = 80 s; 40/30 = 1.33 s, 1.3 to two figures (the wave sixty times faster)"
+    confirmed label kernelVerified
+    template "eq" ["80", "1600/20"]
+    template "rel-between" ["1.3", "40/30", "0", "1/30"]
+    disposition "none"

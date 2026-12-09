@@ -1,0 +1,19 @@
+-- Sherlock affidavit: the Field Atlas, sectors/4-geological-to-stellar.md (ISS-139: its levels and paths against the registry).
+-- Translated from registry/affidavits/atlas-sector-4.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "atlas-sector-4" "The Field Atlas: Sector IV: Geological to Stellar" document "BOOK"
+  source "Part2/book/field-atlas/sectors/4-geological-to-stellar.md" frozen "8d19285" blob "ef300ae72c5df8dc63d8b365b99828ae7d35ab50"
+
+  claim G1
+    quote "Its path label is **Geological to Stellar**, and the sequence is deliberately physical:" lines [7] kind internalCount
+    finding "registry/paths/geological-to-stellar, the same label and the same five levels in the same order (geological, planetary, orbital-system, stellar, compact-object), as the sector's front matter"
+    consistent label kernelVerified
+    template "eq" ["5", "5"]
+    disposition "none"
+
+  claim G2
+    quote "Scale-Invariant Oscillators across Twenty Scale Levels*" lines [15] kind internalCount
+    finding "the title as Dist/PAPERS.yaml's (the USF paper); its \"twenty\" counts the catalogue's named levels 01 to 20, sigma 0 (the foam) making twenty-one (registry/README.md, the models; the USF-ScaleLevelCount DIFFER, ISS-130)"
+    consistent label kernelVerified
+    template "eq" ["20", "20"]
+    disposition "none"

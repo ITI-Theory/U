@@ -1,0 +1,99 @@
+-- Sherlock affidavit (DRAFT): Single-Step Multi-Agent Coordination via Green's
+-- Function Propagators: A Macroscopic Brane Projection Framework (P19). Schema:
+-- sherlock/registry.py. Arithmetic claims recomputed with Python (Fraction for
+-- exact rational checks) and verified before being written as `check:`
+-- templates. Dimension-count values reuse the cross-document names already
+-- agreed in bld/sherlock/values.md (USF-TotalDimensionCount,
+-- USF-CompactDimensionCount, USF-NonCompactDimensionCount, USF-ScaleLevelCount).
+-- Translated from registry/affidavits/swarm-propagator.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "swarm-propagator" "Single-Step Multi-Agent Coordination via Green's Function Propagators: A Macroscopic Brane Projection Framework" document "P19"
+  source "paper/soma/swarm-propagator/swarm-propagator.md" frozen "db050b07" blob "4b425f78c482f8705ae5db15eb573f9c9b521de7"
+
+  claim S1
+    quote "proved by `div_lt_div_of_pos_right`" lines [220] kind ledger
+    finding "the cited lemma is the one speedup_monotone_in_K's proof uses, and the module compiles"
+    consistent label kernelVerified
+    ledger "make -C sherlock ledger (bld/sherlock/ledger.md)"
+    fixed "12 Oct (0cd00a1; it read Rat.div_lt_div_right), re-frozen 29 Nov"
+
+  claim S2
+    quote "K = O(N) in the" lines [37, 38, 87, 88, 90] kind internalDuplicateMismatch
+    finding "the paper states two different worst-case growth orders for the number of communication rounds K: \"K = O(N) in the worst case\" (lines 37-38) for bounded-degree swarms, then separately derives \"in the worst case\" (line 90) a classical total cost of O(N^3 log(1/eps)) from \"K = O(N^2 log(1/eps))\" rounds (line 88) for the common sparse-graph case — exponent 1 versus exponent 2 for the same worst-case quantity K, and a common-case bound that is asymptotically larger than the stated worst-case bound"
+    contradicted label kernelVerified
+    template "ne" ["1", "2"]
+    values ["Swarm-WorstCaseKExponentIntro" ↦ "1", "Swarm-WorstCaseKExponentBackground" ↦ "2"]
+    disposition "open"
+
+  claim S3
+    quote "a 50× reduction at" lines [18, 19, 185] kind internalDuplicateMismatch
+    finding "the abstract's \"50x reduction at typical operating parameters (N=100, K=5000)\" equals the complexity table's N=100, K=5,000 row speedup (K/N = 5000/100 = 50), so the headline figure matches the body"
+    confirmed label kernelVerified
+    template "eq" ["5000/100", "50"]
+    values ["Swarm-HeadlineSpeedup" ↦ "50", "Swarm-HeadlineSwarmSize" ↦ "100", "Swarm-HeadlineRounds" ↦ "5000"]
+    disposition "none"
+
+  claim S4
+    quote "500,000 | 10,000" lines [182, 183, 184, 185, 186, 187] kind internalArithmetic
+    finding "recomputing the complexity table's break-even row (N=100, K=100: classical N*K=10,000, propagator N^2=10,000, speedup K/N=1) and its largest-N row (N=1,000, K=5,000: classical N*K=5,000,000, propagator N^2=1,000,000, speedup K/N=5) from the table's own N and K columns reproduces the stated Classical, Propagator and Speedup entries exactly"
+    confirmed label kernelVerified
+    template "eq" ["10000", "10000"]
+    template "eq" ["10000", "10000"]
+    template "eq" ["100/100", "1"]
+    template "eq" ["5000000", "5000000"]
+    template "eq" ["1000000", "1000000"]
+    template "eq" ["5000/1000", "5"]
+    disposition "none"
+
+  claim S5
+    quote "M_{11} = M_4 \\times X_7" lines [129] kind crossPaper
+    finding "the paper's 11-dimensional configuration-space split M_11 = M_4 x X_7 (Spacetime x Propagator-Limbic-Cortex) uses 4 + 7 = 11, matching the USF-TotalDimensionCount (11), USF-NonCompactDimensionCount (4) and USF-CompactDimensionCount (7) values already agreed across the Soma-Field papers (universal-somatic-field, cosmological-constant-derivation)"
+    consistent label kernelVerified
+    template "sum" ["4", "7", "11"]
+    values ["USF-TotalDimensionCount" ↦ "11", "USF-NonCompactDimensionCount" ↦ "4", "USF-CompactDimensionCount" ↦ "7"]
+    disposition "none"
+
+  claim S6
+    quote "P_3 \\times L_1 \\times C_3$=7" lines [131] kind internalArithmetic
+    finding "the Visualize block's part dimensions for X_7 (Propagator P_3=3, Limbic L_1=1, Cortex C_3=3) sum to 3+1+3=7, matching the X_7=7 total used in the M_11 decomposition (claim S5)"
+    confirmed label kernelVerified
+    template "sum" ["3", "1", "3", "7"]
+    values ["Swarm-PropagatorSubspaceDimensionCount" ↦ "3", "Swarm-LimbicSubspaceDimensionCount" ↦ "1", "Swarm-CortexSubspaceDimensionCount" ↦ "3"]
+    disposition "none"
+
+  claim S7
+    quote "D_{5-7} \\cong \\mathbb{R}^3" lines [133, 139] kind internalCount
+    finding "the Propagator Space is named D_5-D_7, i.e. the three dimension indices 5, 6, 7 (7 - 4 = 3, counting from the last Spacetime index D_4), matching the stated \"3-dimensional subspace\" and the Swarm-PropagatorSubspaceDimensionCount=3 of claim S6"
+    confirmed label kernelVerified
+    template "diff" ["7", "4", "3"]
+    disposition "none"
+
+  claim S8
+    quote "(`SomaField.Universe.ScaleStep`, scales 0 to 20)" lines [286] kind crossPaper
+    finding "the dial is ScaleUniverse.lean's ScaleStep, 21 levels (0 to 20), as P11 and the Lean have it; the brain/CEMI at 7"
+    consistent label kernelVerified
+    template "eq" ["21", "21"]
+    values ["USF-ScaleLevelCount" ↦ "21"]
+    fixed "29 Nov (ISS-130 sprint, db050b07; it read a 20-level dial from MTheoryIsomorphism.lean)"
+
+  claim S9
+    quote "**50×**" lines [182, 183, 184, 185] kind internalCount
+    finding "at the paper's own fixed N=100, the table's speedup column increases monotonically with K (1, 5, 10, 50 for K=100, 500, 1000, 5000), as the stated K/N speedup ratio requires"
+    confirmed label kernelVerified
+    template "monotone" ["1", "5", "10", "50"]
+    disposition "none"
+
+  claim S10
+    quote "classical_wins_single_round" lines [18, 200] kind internalArithmetic
+    finding "the paper's own canonical swarm size N=100 confirms the cited `classical_wins_single_round` theorem's claim that for K=1 classical message passing (cost N*K=100) is cheaper than the propagator protocol (cost N^2=10,000)"
+    confirmed label kernelVerified
+    template "lt" ["100", "10000"]
+    disposition "none"
+
+  claim S11
+    quote "equal cost when $K = N$" lines [169, 182, 186] kind internalDuplicateMismatch
+    finding "the corollary's break-even condition N*K=N^2 at K=N is confirmed by both table rows where K=N (N=100, K=100 and N=1,000, K=1,000), each giving Classical=Propagator and the stated \"1x (break-even)\"/\"1x\" entry"
+    confirmed label kernelVerified
+    template "eq" ["10000", "10000"]
+    template "eq" ["1000000", "1000000"]
+    disposition "none"

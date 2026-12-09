@@ -362,24 +362,16 @@ else
   warn "node not found: mind explorer check skipped"
 fi
 
-hdr "21. Sherlock affidavits (registry/affidavits, ISS-059)"
-# With OpenCyc built (make -C sherlock all, hours): the registry, the cited theorems and every
-# template check in the Lean kernel. Without it: the registry and the quotes only.
-# Findings and ledger disagreements are the author's to dispose of: they warn, never fail.
-if [[ -d sherlock/.lake/build/lib/lean/CycKB ]]; then
-  SHERLOCK_CHECK=$(make -s -C sherlock check 2>&1)
-  if [[ $? -eq 0 ]]; then
-    ok "Affidavits: $(echo "$SHERLOCK_CHECK" | grep -oE '[0-9]+ of [0-9]+ kernel-checked' | head -1)"
-  else
-    fail "Sherlock affidavits do not check: make -C sherlock check"
-    echo "$SHERLOCK_CHECK" | tail -n 8 | sed 's/^/    /'
-  fi
+hdr "21. Sherlock affidavits (the .aff files, ISS-059, ISS-141)"
+# Every .aff checked by Lean (make -C sherlock aff): the frozen blob, quotes, cited theorems and their contracts,
+# every template check in the kernel. Findings and ledger disagreements are the author's to dispose of: they warn,
+# never fail.
+SHERLOCK_CHECK=$(make -s -C sherlock aff 2>&1)
+if [[ $? -eq 0 ]]; then
+  ok "Affidavits: $(echo "$SHERLOCK_CHECK" | grep -oE '[0-9]+ documents, [0-9]+ claims' | tail -1)"
 else
-  if py sherlock/registry.py check >/dev/null 2>&1; then
-    warn "OpenCyc not built: registry and quotes checked, the Lean checks skipped (make -C sherlock all)"
-  else
-    fail "Sherlock registry: broken source, quote or schema: python sherlock/registry.py check"
-  fi
+  fail "Sherlock affidavits do not check: make -C sherlock aff"
+  echo "$SHERLOCK_CHECK" | grep -E 'error' | head -n 8 | sed 's/^/    /'
 fi
 if [[ -f bld/sherlock/ledger.md ]]; then
   # accepted findings (registry/ledger-accepted.yaml) are listed with their reason, not counted

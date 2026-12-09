@@ -1,0 +1,19 @@
+-- Sherlock affidavit: the Field Atlas, sectors/2-chemistry-to-biology.md (ISS-139: its levels and paths against the registry).
+-- Translated from registry/affidavits/atlas-sector-2.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "atlas-sector-2" "The Field Atlas: Sector II: Chemistry to Biology" document "BOOK"
+  source "Part2/book/field-atlas/sectors/2-chemistry-to-biology.md" frozen "8d19285" blob "844745c24d63a9be70169e859ed9cf406bfda3b7"
+
+  claim B1
+    quote "its first named plate is cellular-synaptic:" lines [7] kind internalCount
+    finding "Sector II's front matter: four levels, cellular-synaptic first and human-vertebrate last (\"The sector now ends with the human/vertebrate organism\"), as the ladder table; canonical-5's band II adds molecular, its lower boundary"
+    consistent label kernelVerified
+    template "eq" ["4", "4"]
+    disposition "none"
+
+  claim B2
+    quote "Scale-Invariant Oscillators across Twenty Scale Levels*." lines [17] kind internalCount
+    finding "the title as Dist/PAPERS.yaml's (the USF paper); its \"twenty\" counts the catalogue's named levels 01 to 20, sigma 0 (the foam) making twenty-one (registry/README.md, the models; the USF-ScaleLevelCount DIFFER, ISS-130)"
+    consistent label kernelVerified
+    template "eq" ["20", "20"]
+    disposition "none"

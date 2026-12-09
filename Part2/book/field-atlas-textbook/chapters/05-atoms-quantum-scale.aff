@@ -1,0 +1,14 @@
+-- Sherlock affidavit: [T]-Theory: A Course, Atoms (ISS-139: the course's worked answers, kernel-checked).
+-- Translated from registry/affidavits/ttheory-course-ch05.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "ttheory-course-ch05" "[T]-Theory: A Course, Atoms" document "COURSE"
+  source "Part2/book/field-atlas-textbook/chapters/05-atoms-quantum-scale.md" frozen "b57f1e8" blob "8eb550fe545f0bec30200ce1d3adb1f42ef684aa"
+
+  claim Q1
+    quote "$E = 13.606\\,(1/4 - 1/9) = 13.606\\times0.13889 = 1.8897\\,\\mathrm{eV}$, so $\\lambda = 1239.84/1.8897 = 656.11\\,\\mathrm{nm}$." lines [76] kind internalArithmetic
+    finding "The course (ISS-139): 1/4 - 1/9 = 5/36 = 0.138889; 1239.84/1.8897 = 656.10 nm (the Balmer alpha line from the Rydberg energy)"
+    confirmed label kernelVerified
+    template "diff" ["1/4", "1/9", "5/36"]
+    template "rel-between" ["0.13889", "5/36", "0", "1/10000"]
+    template "rel-between" ["656.11", "12398400/18897", "0", "1/10000"]
+    disposition "none"

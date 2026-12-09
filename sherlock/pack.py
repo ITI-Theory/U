@@ -14,6 +14,7 @@ words map to (lookup). Writes bld/sherlock/opencyc-pack.md.
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 import zipfile
@@ -60,10 +61,10 @@ def load_uv() -> tuple[dict, dict, set]:
 
 def seeds_from_registry() -> set[str]:
     out = set()
-    for f in (U / "registry" / "affidavits").glob("*.yaml"):
-        for c in yaml.safe_load(f.read_text(encoding="utf-8")).get("claims") or []:
-            out.update(v for v in (c.get("mapping") or {}).values() if isinstance(v, str) and " " not in v)
-            out.update(re.findall(r"\b[A-Z][\w-]+\b", c.get("formal", "")))
+    for a in json.loads((U / "bld" / "usc" / "affidavits.json").read_text(encoding="utf-8")):
+        for c in a.get("claims") or []:
+            out.update(v for _, v in c.get("mapping") or [] if " " not in v)
+            out.update(re.findall(r"\b[A-Z][\w-]+\b", c.get("formal") or ""))
     return out
 
 

@@ -1,0 +1,13 @@
+-- Sherlock affidavit: Dist/PAPERS.yaml, the programme's registry (through its mirror, registry/papers.yaml;
+-- ISS-139). Its structure is checked by release-check and its scripts; its prose (titles, notes) only here.
+-- Translated from registry/affidavits/dist-papers.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
+
+affidavit "dist-papers" "Dist/PAPERS.yaml (the registry)" document "REGISTRY"
+  source "registry/papers.yaml" frozen "a7b9535" blob "be9321e411450827480fadd0622a27e42438b80e"
+
+  claim R1
+    quote "affidavits for 23 programme papers checked in Lean 4" lines [418] kind crossPaper
+    finding "The registry's note on SH1 says 23 papers; SH1 itself (v3) says all 24 (its affidavit K1): the note predated v3. Fixed in Dist the same evening; the registry's prose was in no affidavit until now (ISS-139)"
+    contradicted label kernelVerified
+    template "ne" ["23", "24"]
+    fixed ""
