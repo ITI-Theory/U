@@ -11809,8 +11809,10 @@ though?"); START: THE COCKPIT an option, THE WORLDS still the default.
       NEURON's SOMA (Copilot's pick of the two most striking 3D places; the author to change); the EFB's LOAD: BIOLOGY
       brings it back. The EFB's OPEN ▸ is GO ▸ aboard: it flies the cockpit there and never leaves it. check:ship PASS
       (the journey's domes, BIOLOGY by default, ▶ and ■). bld/app-audit/cockpit-journey.png.
-- [ ] OPEN (the author): "the three tabs": the two console screens went; the tablet stays (the way into the EFB, as
+- [x] OPEN (the author): "the three tabs": the two console screens went; the tablet stays (the way into the EFB, as
       MSFS's is in its cockpit; the taskbar's EFB too). Remove it as well?
+      DECIDED (9 Dec 01:29, the author, in chat): A, keep the tablet (the in-world way in, as MSFS's); the taskbar's EFB
+      the shortcut; one EFB.
 - [ ] OPEN (the author): outside the canopy is the target world (T-2) at every floor. At the brain it could be the
       floor's own scene (the cathedral outside, the neuron at the next); and arriving at a waypoint with a PLACE, enter
       that place (the app's view) or only fly its floor? Today: the floor, and THE APP ▸ opens the place.
