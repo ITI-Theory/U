@@ -8045,7 +8045,7 @@ and their verdicts change: that is the witness.
       with it only at 0 and 1. Left: one dial for both, the box below on the dial (the author's).
       (9 Dec) Settled by the dial decision below: the universal model (universal-21), characteristicLength derived
       from it; the cheatsheet's and P21's spans stated in it.
-- [ ] P15's title (the OS axioms "for the interacting" field) against its content (two conjectures), at
+- [x] P15's title (the OS axioms "for the interacting" field) against its content (two conjectures), at
       its next version. I7.
       (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) Not changed (titles are the
       author's). desk: Copilot proposes "Towards the Osterwalder–Schrader Axioms for the Interacting Universal
@@ -8054,6 +8054,7 @@ and their verdicts change: that is the witness.
       DECIDED (9 Dec 01:05, the author, in chat): A, "Towards the Osterwalder–Schrader Axioms for the Interacting
       Universal Somatic Field: A Proof Programme under Hopfield Coupling" ("it's a big bang ... let's do the right
       thing"). A new version carries the new title; the concept DOI stays; Dist/PAPERS.yaml, then `make generate`.
+      (9 Dec 02:2x) Done: the new title in Dist/PAPERS.yaml, the source, the mirrors (make generate).
 - [x] Sherlock: the sorry count across the affidavits (P14 now says none left since October; E5, E6 and
       the papers' X12, U10 are frozen before): re-freeze them together (dev).
       (29 Nov 08:15, Copilot: measured, not done) A trial re-freeze at each paper's latest commit breaks U10, E5, E6
@@ -8135,7 +8136,7 @@ and their verdicts change: that is the witness.
       philosophy book's ledger row 27 says so (`simulated`), Books.Philosophy's c27 too; Moriarty's plant stays on row 27
       (an empirical axiom called a kernel-checked theorem is still false: caught), its find string updated; P11's axiom
       table row too. Built: LimbicTunnel, TTheory.P2, TTheory.Books.Philosophy; the axioms page regenerated.
-- [ ] (28 Nov, met while modelling P4 and P5, ISS-141) Two papers cite the programme's own papers under old
+- [x] (28 Nov, met while modelling P4 and P5, ISS-141) Two papers cite the programme's own papers under old
       titles: P4's table and P5's references give P2 as "Quantum Soma and the Penrose Gap" (Dist/PAPERS.yaml: "Quantum
       Topology and Trauma: From The Emperor's New Mind to a Testable Model of Attractor Reachability") and P5 gives P1 as
       "... and Its Clinical Implications". And "co-identification" has two senses: P3's method (a relabelling between
@@ -8151,6 +8152,8 @@ and their verdicts change: that is the witness.
       and kinesthetic resonance"); co-identification for two people came in through the drafting. P3's subtitle in
       Dist/PAPERS.yaml and its mirrors becomes the source's ("A Method for Structural Import Across Scientific Domains",
       "A Formal Model of Therapeutic Attunement" goes); P5's Bridge 3 and P3's line 673 say attunement. In this release.
+      (9 Dec 02:3x) Done: co-identification is the method; P5's Bridge 3 and P3's disclaimer say attunement; P3's
+      subtitle its source's.
 - [x] (28 Nov, found by the Lean model, TTheory/P6.lean: P6.direction refuted) The book's figures draw the C-PTSD
       asymmetry in opposite directions. The text (soma-field-book 710): "fear activates shame more strongly than shame
       activates fear"; by A.2 (ė = We + θ) entry W[i][j] is how strongly j drives i. "The Modification" (796) raises
