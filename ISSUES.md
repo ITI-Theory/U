@@ -8885,6 +8885,10 @@ appears, with its fate, in The Evolution's open points (ISS-133).
 USF:
 - [ ] Study the tectonic region of Glarus: video of the rock strata (Phase Dot 20260506_05, glarus-strata)
 - [ ] Migrant flows related to the swarm and estuary work in the papers: a new paper? (20260801_144037, swarm-flows)
+      DECIDED (9 Dec 01:26, the author, in chat): A, a section in P16, "migration as a propagating front", on P16's own
+      equation (1) at the regional scale (it already covers the swarm, Scale 8); P19 cited as related work only (P16
+      depends on P11 alone, in the prose and the Lean: checked). A model of flows, never a claim about people. A new
+      paper only later, if the section shows something real data can test. In this release.
 - [ ] Run the tunnelling code tested on a simulated quantum computer on a real one (20260930_221057, real-quantum)
 - [ ] The Eiger North Face as the mirror for a laser measuring the valley's wobble (20261101_161018, eiger-laser)
 - [ ] Complexity theory, information theory (20261118_215825, theory-areas)
