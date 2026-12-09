@@ -12090,6 +12090,13 @@ The author's UAT of the night's pictures, the two expeditions and the cockpit's 
       stay (they echo the televator's).
 - [ ] + MIND and + WORM in the EFB's flight plan; the cockpit flies FORWARD (to the mind, the same dimension) and WORM
       as the [T]-Elevator does; check:ship and check:thought's cases.
+      (9 Dec, Copilot, not started: a design question first) The waypoints are easy (FORWARD: an aspect or a hall's
+      doorway from televator.js's `entrances`; WORM: a wormhole from the model's `televator.worms`, each with its
+      document and line). What the 3D cockpit shows when it has moved "to the mind" at the same scale is not decided:
+      the [T]-Elevator's FORWARD leads into the explorer's halls and doorways, which the cockpit has no view for (it
+      flies levels, worlds and chambers). Proposal for the author: FORWARD changes the canopy's aspect (4D body, 8D
+      feeling, 11D mind: the canopy view's `dim=`), WORM flies the leg to the wormhole's other end with the document's
+      line on the glass.
 - [ ] THE WHOLE APP (the author: "by clearing this up we will naturally clear up the whole app"): the cockpit's rules
       to carry back: the HUD only what is on the glass; tools in the cockpit (the EFB) not floating panels; one route
       everywhere; a taskbar for the look. To list, view by view, after the UAT.
