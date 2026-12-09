@@ -9381,7 +9381,12 @@ generated, not in git ... so we must export as artifacts ... am i right?"
       process per commit) and the links between issues (an issue naming another; the issues' part of the links model,
       whose other edges need their generator run on the old tree). Since pre-usc-2026-11-27: 49 documents given
       affidavits, 129 claims added, 3 changed, 5 frozen again; 91 links between issues added (381 now).
-- [ ] AUTHOR: the release id's form (`2026.12`?), then the colophon line, the PDF metadata and Dist/MANIFEST.
+- [x] AUTHOR: the release id's form (`2026.12`?), then the colophon line, the PDF metadata and Dist/MANIFEST.
+      DECIDED (9 Dec 01:14, the author, in chat): C, "Release 3.0 (December 2026)" in the colophons and Dist/MANIFEST,
+      `3.0` in the PDF metadata, the tag v3.0.0 on U and Dist (after v2.0.0 and the rc3.x candidates). Each Zenodo paper
+      keeps its own version beside it.
+- [ ] The release id in every artefact: the colophon line, the PDF metadata, Dist/MANIFEST, the tag (from the decision
+      above).
 - [ ] The public models as a Lake package, built at the release.
 - [ ] (author, 27 Nov 21:5x: "where is the big lean code that has the cyc kb? ... this should be a library, no?") Yes.
       Today OpenCyc is a Lake library only inside the sherlock package (lakefile.toml: Cyc committed; CycKB, CycRules,
