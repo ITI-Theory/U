@@ -148,7 +148,25 @@ ok(pb.length >= 1 && pb.at(-1).legs.length === pl.flown.length && Array.isArray(
   await page.keyboard.press('Tab');
   await page.waitForTimeout(500);
   ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.efb)) === true && (await page.locator('.cp3-efb iframe').getAttribute('src')).includes('efb.html'), 'Tab: the EFB opens over the cockpit');
-  await page.keyboard.press('Escape');
+  // AIRCRAFT (ISS-158): the vessel's form at the cockpit's floor, and its skin set from the EFB on the ship
+  {
+    const efbFrame = page.frameLocator('.cp3-efb iframe');
+    const fr = await (await page.locator('.cp3-efb iframe').elementHandle()).contentFrame();   // the cockpit's own EFB
+    // AIRCRAFT held until the ship has answered and the skins can be set
+    await fr.waitForFunction(() => { if (!window.efb) return false; if (window.efb.app !== 'aircraft') window.efb.app = 'aircraft';
+      return Boolean(window.efb.vessel) && document.querySelectorAll('input[name="skin"]:not([disabled])').length === 3; }, null, { timeout: 60000, polling: 250 });
+    const before = (await st()).skin;
+    const want = before === 'field' ? 'silver' : 'field';
+    await fr.evaluate(v => document.querySelector(`input[name="skin"][value="${v}"]`).click(), want);
+    await page.waitForTimeout(600);
+    const now = await efbFrame.locator('.efb__main h3 + p b').textContent();
+    ok((await st()).skin === want && now.length > 0, `AIRCRAFT: the vessel now ${now}; its skin set from the EFB (${before} to ${want})`);
+    await fr.evaluate(v => document.querySelector(`input[name="skin"][value="${v}"]`)?.click(), before);
+    await fr.evaluate(() => document.querySelector('input[name="skin"]:checked')?.focus());
+    await page.waitForTimeout(300);
+  }
+  await page.keyboard.press('Escape');   // the focus is in the EFB's frame: it forwards Esc to the cockpit
+  await page.waitForTimeout(300);
   ok((await page.evaluate(() => window.ship.cockpit.cockpit3d.efb)) === false && (await st()).view === 'cockpit', 'Esc: the EFB put down, still aboard');
   await page.screenshot({ path: `${out}cockpit3d.png` });
   await page.keyboard.press('Escape');

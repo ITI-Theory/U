@@ -13,6 +13,8 @@
 //                the seconds of the knobs' RECORD that fall inside it, where RECORD was on
 //   CHECKLISTS   a tour as a checklist: each step what to look at there, ticked when the cockpit has flown to its level
 //                this flight, or by hand; LOAD AS ROUTE makes the tour the flight plan
+//   AIRCRAFT     the vessel (HANGAR's, ISS-158): its form at the cockpit's floor and at every floor (vessel-forms.js),
+//                and its skin (WIRE, FIELD, SILVER), set from here on the ship
 //   MAP          THE ROUTE MAP (the author, 8 Dec: "one screen ... keep it a technical chart"): the vertical profile, the
 //                levels for altitudes; thoughts as airways, each link's stress as line weight; the nav log; PRINT
 //   WORLDS       the five made-up worlds, one the target
@@ -27,9 +29,14 @@ import { bioLook, setBioLook, onBioLook } from './bio-look.js';
 import { DEFAULT_ROUTE, MAGIC_ROUTE } from './route-default.js';
 import { loadConcepts, chainBetween, linkStress, action, words, thoughtStep, isThought, WHERE } from './thought-paths.js';
 import { legAudio } from './audio-model.js';
+import { FORMS, formFor } from './vessel-forms.js';
 
 const params = new URLSearchParams(location.search);
-if (params.get('embed') === '1') document.body.classList.add('embed');
+if (params.get('embed') === '1') {
+  document.body.classList.add('embed');
+  // Esc inside the tablet puts it down, as it does in the cockpit (the focus is in this frame after a click here)
+  addEventListener('keydown', e => { if (e.key === 'Escape') parent.postMessage({ type: 'efb-key', key: 'Escape' }, location.origin); });
+}
 const root = document.getElementById('efb');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const ROUTE = 'soma-route';
@@ -56,7 +63,18 @@ const floors = () => st?.floors ?? ownLevels;
 const worlds = () => st?.worlds ?? ownWorlds;
 const live = () => st && Date.now() - lastHeard < 6000;
 const line = 'BroadcastChannel' in globalThis ? new BroadcastChannel('soma-cockpit') : null;
-line?.addEventListener('message', ({ data }) => { if (data?.type === 'state') { st = data; lastHeard = Date.now(); render(); } });
+let vessel = null;                  // the ship's skin and form, while it answers (ship.js)
+const stateKey = s => JSON.stringify(s ? [s.floor, s.world, s.gauge, s.era, s.flown?.length, s.floors?.length, s.worlds?.length] : null);
+line?.addEventListener('message', ({ data }) => {
+  if (data?.type === 'state') {
+    // re-drawn only when what the page shows changed (Φ only in SHIP): a page re-drawn at the cockpit's rate loses an
+    // open menu and a click
+    const changed = !live() || stateKey(st) !== stateKey(data) || (app === 'ship' && st.phi !== data.phi);
+    st = data; lastHeard = Date.now();
+    if (changed) render(); else renderStatus();
+  }
+  else if (data?.type === 'vessel') { vessel = data; if (app === 'aircraft') render(); }
+});
 const hello = () => line?.postMessage({ type: 'hello' });
 hello();
 setInterval(() => { if (!live()) hello(); renderStatus(); }, 2500);
@@ -81,10 +99,10 @@ const decades = (a, b) => {
   return Number.isFinite(d) ? `${d > 0 ? '▲' : d < 0 ? '▼' : '='}${Math.abs(d)}` : '';
 };
 
-const APPS = [['plan', '✈', 'FLIGHT PLAN'], ['charts', '▦', 'CHARTS'], ['book', '▤', 'PILOT BOOK'], ['checks', '☑', 'CHECKLISTS'], ['map', '⇕', 'MAP'], ['ship', '⛭', 'SHIP'], ['worlds', '◎', 'WORLDS'], ['log', '≡', 'NAV LOG'], ['settings', '⚙', 'SETTINGS']];
+const APPS = [['plan', '✈', 'FLIGHT PLAN'], ['charts', '▦', 'CHARTS'], ['book', '▤', 'PILOT BOOK'], ['checks', '☑', 'CHECKLISTS'], ['aircraft', '⛴', 'AIRCRAFT'], ['map', '⇕', 'MAP'], ['ship', '⛭', 'SHIP'], ['worlds', '◎', 'WORLDS'], ['log', '≡', 'NAV LOG'], ['settings', '⚙', 'SETTINGS']];
 function render() {
   const appsHtml = APPS.map(([id, icon, name]) => `<button type="button" data-app="${id}" class="${app === id ? 'is-on' : ''}"><b>${icon}</b>${name}</button>`).join('');
-  root.innerHTML = `<nav class="efb__side">${appsHtml}</nav><main class="efb__main">${({ plan, charts, book, checks, map, ship, worlds: worldsApp, log, settings })[app]()}</main>
+  root.innerHTML = `<nav class="efb__side">${appsHtml}</nav><main class="efb__main">${({ plan, charts, book, checks, aircraft, map, ship, worlds: worldsApp, log, settings })[app]()}</main>
     <nav class="efb__dock">${APPS.slice(0, 5).map(([id, icon, name]) => `<button type="button" data-app="${id}" class="${app === id ? 'is-on' : ''}"><b>${icon}</b>${name}</button>`).join('')}
     <span class="efb__status"></span></nav>`;
   for (const b of root.querySelectorAll('button')) b.classList.add('ui-own');   // the EFB's own look, not the app's buttons
@@ -220,6 +238,22 @@ function log() {
       || `<tr><td colspan="5">${live() ? 'No legs yet.' : 'Not connected: the log is the cockpit\'s.'}</td></tr>`}</tbody></table>`;
 }
 
+// AIRCRAFT: the vessel's form, floor by floor, and its skin
+function aircraft() {
+  const here = live() ? st.floor : null, now = here ? formFor(here) : null;
+  const name = id => byId.get(id)?.label ?? id;
+  const rows = Object.entries(FORMS).map(([id, f]) => `<tr class="${id === now ? 'is-next' : ''}"><td>${esc(f.name)}</td>
+    <td>${f.floors.length ? esc(f.floors.map(name).join(', ')) : '—'}</td><td>${esc(f.what)}</td></tr>`).join('');
+  const skins = [['wire', 'WIRE · a wireframe, sparse to a pencil drawing'], ['field', 'FIELD · the wires are field lines: the hull breathes, POKE rings it'], ['silver', 'SILVER · a polished hull, the lines faint over it']];
+  const can = Boolean(vessel);
+  return `<h1>AIRCRAFT <small>THE VESSEL</small></h1>
+    <p class="efb__sub">The vessel takes each floor's own self-holding body (the vessel as a dependent type, one form per level; inside, the cockpit stays the same). Its forms are interpretive pictures of each level's real entity.</p>
+    <h3>NOW</h3><p>${now ? `<b>${esc(FORMS[now].name)}</b> · AT ${esc(name(here).toUpperCase())}: ${esc(FORMS[now].what)}` : 'Not connected: open the cockpit to see the vessel\'s form now.'}</p>
+    <h3>THE SKIN</h3>${skins.map(([id, n]) => `<label class="opt"><input type="radio" name="skin" value="${id}" ${vessel?.skin === id ? 'checked' : ''} ${can ? '' : 'disabled'} /> ${n}</label>`).join('')}
+    ${can ? '' : '<p class="efb__sub">The skin is set on the ship: open the cockpit.</p>'}
+    <h3>THE FORMS</h3><table class="chart"><thead><tr><th>FORM</th><th>AT</th><th>WHAT</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
 // CHECKLISTS: a tour, step by step; ticked as flown (the cockpit's legs this flight) or by hand (kept per tour)
 let checkTour = params.get('tour') || 'grand-tour';
 const readTicks = () => { try { return JSON.parse(localStorage.getItem('soma-checklist') || '{}'); } catch { return {}; } };
@@ -350,9 +384,10 @@ root.addEventListener('change', e => {
     all[checkTour] = [...s]; try { localStorage.setItem('soma-checklist', JSON.stringify(all)); } catch { /* private mode */ } render();
   }
   if (e.target.name === 'look') setBioLook(e.target.value);
+  if (e.target.name === 'skin') tell({ type: 'skin', skin: e.target.value });
   if (e.target.matches('[data-start]')) { try { localStorage.setItem(START_KEY, e.target.checked ? 'cockpit' : 'worlds'); } catch { /* private mode */ } }
 });
 addEventListener('storage', e => { if (e.key === ROUTE || (e.key === 'soma-pilot-book' && app === 'book')) render(); });
 onBioLook(() => { if (app === 'settings') render(); });
 render();
-window.efb = { get app() { return app; }, set app(a) { app = a; render(); }, get live() { return Boolean(live()); }, get route() { return readRoute(); }, get concepts() { return concepts?.concepts.length ?? 0; }, get unfolded() { return [...unfolded]; }, get chartFloor() { return chartFloor; }, get checkTour() { return checkTour; } };
+window.efb = { get app() { return app; }, set app(a) { app = a; render(); }, get live() { return Boolean(live()); }, get route() { return readRoute(); }, get concepts() { return concepts?.concepts.length ?? 0; }, get unfolded() { return [...unfolded]; }, get chartFloor() { return chartFloor; }, get checkTour() { return checkTour; }, get vessel() { return vessel; } };

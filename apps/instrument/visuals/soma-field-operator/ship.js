@@ -293,7 +293,14 @@ canvas.addEventListener('dblclick', e => {
 });
 
 // ---------------------------------------------------------------- the panel
-document.querySelectorAll('[data-skin]').forEach(b => b.addEventListener('click', () => { state.skin = b.dataset.skin; rebuild(); }));
+document.querySelectorAll('[data-skin]').forEach(b => b.addEventListener('click', () => { state.skin = b.dataset.skin; rebuild(); tellVessel(); }));
+// THE EFB's AIRCRAFT (ISS-158): the vessel's skin and form told on the cockpit's channel; the EFB sets the skin
+const vesselLine = 'BroadcastChannel' in globalThis ? new BroadcastChannel('soma-cockpit') : null;
+function tellVessel() { vesselLine?.postMessage({ type: 'vessel', skin: state.skin, form: state.form }); }
+vesselLine?.addEventListener('message', ({ data: m }) => {
+  if (m?.type === 'hello') tellVessel();
+  else if (m?.type === 'skin' && ['wire', 'field', 'silver'].includes(m.skin)) { state.skin = m.skin; rebuild(); tellVessel(); }
+});
 $('sh-density').addEventListener('input', e => { state.density = Number(e.target.value); rebuild(); });
 $('sh-sketch').addEventListener('input', e => { state.sketch = Number(e.target.value); rebuild(); });
 $('sh-poke').addEventListener('click', () => poke());

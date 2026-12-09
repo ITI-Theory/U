@@ -12008,7 +12008,14 @@ The author's UAT of the cockpit as the first screen: UAT now a step in uat/check
       (its words) with its evidence label; ticked when the cockpit has flown to its level this flight (its legs and
       its floor), or by hand (kept per tour, CLEAR TICKS); LOAD AS ROUTE makes the tour the flight plan.
       check:thought's case (a cockpit's state on the channel: 2 ticked as flown, 1 by hand, 3 of 5; the route 5).
-- [ ] EFB AIRCRAFT: the vessel's form and skin (HANGAR's, in the EFB).
+- [x] EFB AIRCRAFT: the vessel's form and skin (HANGAR's, in the EFB).
+      (9 Dec 05:4x, Copilot) DONE: the EFB's AIRCRAFT: the vessel's form now (at the cockpit's floor) and every form with
+      its floors (vessel-forms.js), and its skin (WIRE, FIELD, SILVER) set from the EFB on the ship (ship.js answers on
+      the cockpit's channel: its skin and form; takes a skin). Two fixes on the way: Esc pressed inside the EFB's frame
+      now puts the tablet down (efb.js forwards it, same origin only); the EFB re-draws only when what it shows has
+      changed (it re-drew at the cockpit's rate, which loses an open menu and a click). check:ship's AIRCRAFT case
+      passes (twice). Seen in the check and not explained: the cockpit's EFB once fell back to FLIGHT PLAN a few seconds
+      after AIRCRAFT was set (no click, no reload); the check now holds the app. For the walk: does it happen by hand?
 - [x] (4 Dec, Copilot) THE THIRD PASS (the author, 3 Dec 23:20 to 4 Dec 00:30), cockpit3d.js, the taskbar:
       VIEW: COCKPIT, FOLLOW (outside, behind the vessel: ship.js's own, cloned, its canopy round the seat; the look goes
       round it), FRONT (at the nose, no cockpit: the window only); HUD on/off (on by default). ROUND ("a full 360 view,

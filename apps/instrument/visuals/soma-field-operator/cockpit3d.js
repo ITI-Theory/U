@@ -1458,6 +1458,8 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     e.preventDefault();
   }
   addEventListener('keydown', onKey);
+  // Esc pressed inside the EFB's frame (efb.js forwards it, same origin only): the tablet put down
+  addEventListener('message', e => { if (e.origin === location.origin && e.data?.type === 'efb-key' && e.data.key === 'Escape' && running && !efb.hidden) { openEfb(false); document.activeElement?.blur?.(); window.focus(); } });
 
   function resize() {
     W = container.clientWidth || innerWidth; H = container.clientHeight || innerHeight;
