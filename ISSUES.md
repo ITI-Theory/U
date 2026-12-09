@@ -11830,8 +11830,13 @@ The author's UAT of the cockpit as the first screen: UAT now a step in uat/check
       stay on the left; the app reads it from the model.
 - [ ] The floor's gauge: `gauge:` in each level's profile, through usm.py into the model, the cockpit drawing Φ and it;
       check:ship's case.
-- [ ] OPEN (the author): the arc as a TIME BAR ("may work for a time bar though?"): the eras along the top of the glass,
+- [x] OPEN (the author): the arc as a TIME BAR ("may work for a time bar though?"): the eras along the top of the glass,
       ▶ the date and ▷ the next waypoint's date; then a waypoint can be a date as well as a zoom.
+      DECIDED (9 Dec 01:34, the author, in chat): A, the arc becomes the time bar (registry/eras.yaml), and the flight
+      plan gains + DATE as a waypoint type beside ZOOM, WORLD, PLACE and THOUGHT.
+- [ ] The time bar on the glass from registry/eras.yaml (▶ now, ▷ the next waypoint's date) and + DATE in the EFB's
+      flight plan; the cockpit flies a date waypoint (TIME, as JOURNEY's CONDITIONS sets it); check:ship and
+      check:thought's EFB cases.
 - [ ] OPEN (the author): the rest of MSFS's EFB, in our terms: charts (each floor's chart table, the library at the
       floor), checklists (a tour as a checklist), the aircraft (the vessel's form and skin), a pilot book (the flights
       kept). Which first?
