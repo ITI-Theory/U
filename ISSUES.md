@@ -8022,6 +8022,9 @@ and their verdicts change: that is the witness.
       author's). desk: Copilot proposes "Towards the Osterwalder–Schrader Axioms for the Interacting Universal
       Somatic Field: A Proof Programme under Hopfield Coupling" (Dist/PAPERS.yaml and its mirrors with it). The
       content now says what is reduced and what is open (the P15 box below).
+      DECIDED (9 Dec 01:05, the author, in chat): A, "Towards the Osterwalder–Schrader Axioms for the Interacting
+      Universal Somatic Field: A Proof Programme under Hopfield Coupling" ("it's a big bang ... let's do the right
+      thing"). A new version carries the new title; the concept DOI stays; Dist/PAPERS.yaml, then `make generate`.
 - [x] Sherlock: the sorry count across the affidavits (P14 now says none left since October; E5, E6 and
       the papers' X12, U10 are frozen before): re-freeze them together (dev).
       (29 Nov 08:15, Copilot: measured, not done) A trial re-freeze at each paper's latest commit breaks U10, E5, E6
