@@ -12876,9 +12876,16 @@ panpsychism, cosmopsychism, illusionism), each computed over the same profile; w
       profile's yes/no widened to Birch's five dimensions; the integration grades measured by causal emergence rather
       than read; the thought concepts beyond the Any map's 73 (from ISS-162, closed), by ID; the physical language
       per level as Penrose's equation families (with ISS-141's equations).
-- [ ] (9 Dec, from ISS-135, the author: A) MIRRORED INTELLIGENCE (20260825_025816 mirrored-intelligence): the MIRROR
+- [x] (9 Dec, from ISS-135, the author: A) MIRRORED INTELLIGENCE (20260825_025816 mirrored-intelligence): the MIRROR
       reading of the subject model: every level read with the mind's three dimensions (the 11D model's, 5 Aug), the
       plug saying where it is literal and where a lens; a section in the philosophy book's chapter 15 (#boundary-criterion).
+      (9 Dec 03:4x, Copilot) Done: chapter 15's #boundary-criterion gains the mirror reading (the 11D scaffold's eight
+      dimensions at every level, the mind's three only at a subject; his words, 25 Aug prompt 19, verified: "I'm not
+      saying the moon is intelligent it's a mirror of mine"; under self-talk the mirror literal at the brain, bird,
+      person, city and institutions, a lens elsewhere and where open; other plugs move the line). The same paragraph's
+      hedge ("either societies are subjects, or the test needs a second condition") now says the decision: his test as
+      stated, societies subjects, integration a plug. The app has no plug setting (nothing to change); the Lean's
+      `plugs` lists selfTalk first. The book builds.
 - [ ] FOR THE AUTHOR: the table read; the default plug kept or changed; the mode-3 argument in his words (ISS-162).
       (9 Dec 01:18, the author, in chat) The default plug DECIDED: A, self-talk alone, his test as he said it ("talks
       to itself about itself"): a city and its institutions are subjects (the society papers, 8 Dec); self-talk with
