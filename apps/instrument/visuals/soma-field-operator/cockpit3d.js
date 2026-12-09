@@ -535,6 +535,23 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     tourLog.push('thought');
     refresh();
   }
+  // A WORM waypoint reached (ISS-158): the document's claim on the glass for a while, the evidence of the jump
+  let wormEl = null, wormTimer = 0;
+  function showWorm(w) {
+    if (!w) return;
+    if (!wormEl) {
+      wormEl = document.createElement('div');
+      wormEl.className = 'cp3-worm';
+      wormEl.style.cssText = 'position:absolute;left:50%;top:30%;transform:translateX(-50%);z-index:25;max-width:70%;padding:8px 14px;'
+        + 'font:12px "Space Mono",monospace;color:#d9fbff;background:rgba(4,14,20,.74);border:1px solid rgba(94,231,255,.5);border-radius:6px;pointer-events:none';
+      container.append(wormEl);
+    }
+    const name = id => (levels.find(f => f.id === id)?.label ?? id).toUpperCase();
+    wormEl.innerHTML = `<b style="color:#5ee7ff;letter-spacing:.12em">◎ WORM</b> ${esc(name(w.from))} → ${esc(name(w.to))}<br><i>"${esc(w.quote)}"</i>`
+      + `<br><small style="color:#7d88a6">${esc(w.document)} l.${w.line} · similarity ${Number(w.similarity).toFixed(2)} · interpretive: the document's claim, not a road</small>`;
+    wormEl.hidden = false;
+    clearTimeout(wormTimer); wormTimer = setTimeout(() => { wormEl.hidden = true; }, 9000);
+  }
   function endTour() { if (thoughtEl) thoughtEl.hidden = true; tour = null; tele.visible = false; airlock.visible = false; tunnel.visible = false; travel.set(0, 0, 0); showChamber(null); chamberLayer.style.opacity = '1'; }
   function stepTour(dt, now) {
     if (!tour || !flying) return;
@@ -932,6 +949,7 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     const q = new URLSearchParams(st.view ?? ''), f = levelOfView(st.view ?? '');
     if (q.get('world')) select(q.get('world'));
     setEraTo(eraOfView(st.view ?? ''));
+    showWorm(st.worm);
     if (f >= 0) goLevel(f);
     writeRoute(r.slice(k + 1));                  // the waypoints before it are passed, it is reached
   }
@@ -1201,6 +1219,7 @@ export function createCockpit3d({ container, floors: levels, eras, getLevel, set
     if (!n) { flying = false; return false; }
     lastReached = readRoute()[n.k] ?? null;
     setEraTo(eraOfView(lastReached?.view ?? ''));
+    showWorm(lastReached?.worm);
     if (n.world && bodies.some(b => b.id === n.world)) select(n.world);
     if (n.floor >= 0) goLevel(n.floor);
     // a waypoint reached leaves the plan, as a nav system sequences to the next

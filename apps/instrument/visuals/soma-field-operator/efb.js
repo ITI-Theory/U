@@ -15,6 +15,7 @@
 //                this flight, or by hand; LOAD AS ROUTE makes the tour the flight plan
 //   AIRCRAFT     the vessel (HANGAR's, ISS-158): its form at the cockpit's floor and at every floor (vessel-forms.js),
 //                and its skin (WIRE, FIELD, SILVER), set from here on the ship
+//                + DATE an era as a waypoint; + WORM a wormhole (a document's claim that two levels share a structure)
 //   MAP          THE ROUTE MAP (the author, 8 Dec: "one screen ... keep it a technical chart"): the vertical profile, the
 //                levels for altitudes; thoughts as airways, each link's stress as line weight; the nav log; PRINT
 //   WORLDS       the five made-up worlds, one the target
@@ -22,7 +23,7 @@
 //   SETTINGS     the cockpit's right gauge; START: THE COCKPIT
 // One page wherever it is: in the cockpit's overlay (?embed=1), popped out to its own window, or as a window in the
 // app; it talks to the cockpit over a BroadcastChannel ('soma-cockpit'), and works on its own when none answers.
-import { levels, models, worlds as allWorlds, tours, eras } from './generated/app-data.js';
+import { levels, models, worlds as allWorlds, tours, eras, televator } from './generated/app-data.js';
 import { MAP } from './pages.js';
 import { START_KEY } from './start.js';
 import { bioLook, setBioLook, onBioLook } from './bio-look.js';
@@ -51,6 +52,10 @@ const ownLevels = model.levels.map(e => byId.get(e.level)).filter(Boolean)
 const ownWorlds = ['t1', 't2', 't3', 't4', 't5'].map(id => allWorlds.find(w => w.id === id)).filter(Boolean)
   .map(w => ({ id: w.id, name: w.name, kind: w.kind, cls: String(w.class).replace(/([a-z])([A-Z])/g, '$1 $2'), note: w.note }));
 const PLACES = MAP.flatMap(s => s.stops.map(x => ({ stop: x.stop, title: x.title, section: s.short })));
+// THE WORMHOLES (ISS-158, + WORM): a jump where a document claims two levels share a structure (the [T]-Elevator's WORM,
+// televator.worms from Sherlock's MAC/FAC at build); the cockpit flies the level-to-level ones
+const WORMS = Object.entries(televator?.worms ?? {}).filter(([k]) => k.startsWith('level:'))
+  .flatMap(([k, list]) => list.filter(w => w.to?.level).map(w => ({ from: k.slice(6), to: w.to.level, document: w.document, line: w.line, quote: w.quote, similarity: w.similarity })));
 
 let st = null;                      // the cockpit's state, while it answers
 let lastHeard = 0;
@@ -92,7 +97,7 @@ function waypoint(step) {
   const place = PLACES.find(p => p.stop === q.get('voyage'));
   const era = eras.find(e => e.id === q.get('era'));     // a DATE waypoint (ISS-158)
   const name = step.label ?? [place?.title, w?.name, fi >= 0 ? floors()[fi].label.toUpperCase() : null, era ? era.label.toUpperCase() : null].filter(Boolean)[0] ?? step.view;
-  return { fi, w, place, era, name, view: step.view ?? '' };
+  return { fi, w, place, era, worm: step.worm ?? null, name, view: step.view ?? '' };
 }
 const exp = s => Number(String(s).match(/10\^?(-?\d+(?:\.\d+)?)/)?.[1] ?? NaN);
 const decades = (a, b) => {
@@ -122,7 +127,7 @@ function plan() {
   let prev = here, nextShown = false;
   const rows = route.map((step, k) => {
     const wp = waypoint(step);
-    const tags = `${wp.fi >= 0 ? '<span class="tag zoom">ZOOM</span>' : ''}${wp.w ? '<span class="tag world">WORLD</span>' : ''}${wp.place ? '<span class="tag place">PLACE</span>' : ''}${wp.thought ? '<span class="tag thought">THOUGHT</span>' : ''}${wp.era ? '<span class="tag date">DATE</span>' : ''}`;
+    const tags = `${wp.fi >= 0 ? '<span class="tag zoom">ZOOM</span>' : ''}${wp.w ? '<span class="tag world">WORLD</span>' : ''}${wp.place ? '<span class="tag place">PLACE</span>' : ''}${wp.thought ? '<span class="tag thought">THOUGHT</span>' : ''}${wp.era ? '<span class="tag date">DATE</span>' : ''}${wp.worm ? '<span class="tag worm">WORM</span>' : ''}`;
     const flies = (wp.fi >= 0 && wp.fi !== here) || (wp.w && (!live() || wp.w.id !== st.world)) || Boolean(wp.thought) || (wp.era && (!live() || wp.era.label !== st.era));
     const isNext = live() && flies && !nextShown;
     if (isNext) nextShown = true;
@@ -164,6 +169,7 @@ function plan() {
       <select data-pick="world">${worldOpts}</select><button class="btn" data-do="world">+ WORLD</button>
       <select data-pick="place">${placeOpts}</select><button class="btn" data-do="place">+ PLACE</button>
       <select data-pick="era" title="A date: the eras, the Big Bang to today">${eras.map(e => `<option value="${e.id}">${esc(e.label)} · ${esc(e.time?.display ?? '')}</option>`).join('')}</select><button class="btn" data-do="date" title="A DATE waypoint: the cockpit flies to that era (TIME)">+ DATE</button>
+      <select data-pick="worm" title="A wormhole: two levels a document says share a structure">${WORMS.map((w, i) => `<option value="${i}">${esc(byId.get(w.from)?.label ?? w.from)} → ${esc(byId.get(w.to)?.label ?? w.to)} · ${esc(w.document)} l.${w.line}</option>`).join('')}</select><button class="btn" data-do="worm" title="A WORM waypoint: the cockpit jumps to the level a document says has the same structure, the document's line on the glass">+ WORM</button>
       ${thoughtAdd}
       <button class="btn" data-do="clear">CLEAR</button><button class="btn" data-do="default" title="${esc(DEFAULT_ROUTE.name)}">LOAD: EXPEDITION 01 · THE GRAND TOUR</button><button class="btn" data-do="magic" title="${esc(MAGIC_ROUTE.name)}">LOAD: EXPEDITION 02 · THE MAGICAL TRIP</button></div>`;
 }
@@ -366,6 +372,10 @@ root.addEventListener('click', e => {
   else if (b.dataset.do === 'world') add(`world=${pick('world')}`);
   else if (b.dataset.do === 'place') add(`voyage=${pick('place')}`);
   else if (b.dataset.do === 'date') add(`era=${pick('era')}`);
+  else if (b.dataset.do === 'worm') {
+    const w = WORMS[Number(pick('worm'))];
+    if (w) writeRoute([...readRoute(), { view: `level=${w.to}`, label: `◎ ${(byId.get(w.from)?.label ?? w.from).toUpperCase()} → ${(byId.get(w.to)?.label ?? w.to).toUpperCase()}`, worm: w, from: 'efb' }]);
+  }
   else if (b.dataset.do === 'thought' && concepts) {
     const chain = chainBetween(concepts.paths, pick('ta'), pick('tp'));
     if (chain && chain.length > 1) writeRoute([...readRoute(), thoughtStep(chain, pick('tw'), Number(pick('tx')))]);

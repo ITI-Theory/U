@@ -103,6 +103,11 @@ try {
   await page.click('[data-do="date"]');
   const dr = await page.evaluate(() => ({ route: window.efb.route, tag: document.querySelectorAll('.tag.date').length }));
   ok(dr.route.length === 1 && dr.route[0].view === 'era=planck-epoch' && dr.tag === 1, `+ DATE: a waypoint, ${dr.route[0]?.view}, tagged DATE`);
+  // + WORM (ISS-158): a wormhole as a waypoint, its document kept with it
+  await page.click('[data-do="worm"]');
+  const wr = await page.evaluate(() => ({ step: window.efb.route[1], tag: document.querySelectorAll('.tag.worm').length, n: document.querySelectorAll('[data-pick="worm"] option').length }));
+  ok(wr.step?.worm?.document && wr.step.view === `level=${wr.step.worm.to}` && wr.tag === 1 && wr.n > 10,
+    `+ WORM: ${wr.n} wormholes offered; a waypoint ${wr.step?.label} (${wr.step?.worm?.document} l.${wr.step?.worm?.line}), tagged WORM`);
   // THE LEG's audio (ISS-164): REDUNDANT and hidden (9 Dec, the author: the wrong structure); the case kept off
   if (false) {
   await page.evaluate(() => { window.efb.app = 'plan'; });

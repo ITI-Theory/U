@@ -153,9 +153,19 @@ ok(dNext?.era === 'planck-epoch' && dBar.includes('▷ PLANCK EPOCH') && dNow[0]
   `+ DATE: ▷ ${dNext?.era} on the time bar, N flies to it (now ${dNow[0]}), the waypoint done`);
 await page.evaluate(() => { document.getElementById('sh-date-off')?.click(); new BroadcastChannel('soma-cockpit').postMessage({ type: 'gauge', gauge: 'phi' }); });
 await page.waitForTimeout(300);
+// + WORM (ISS-158): N jumps to the wormhole's level, the document's claim on the glass
+const wormTo = (await page.evaluate(() => window.ship.cockpit.level)) === 'quantum-foam' ? 'string-boundary' : 'quantum-foam';
+await page.evaluate(to => localStorage.setItem('soma-route', JSON.stringify([{ view: `level=${to}`, label: 'WORM', from: 'check',
+  worm: { from: to === 'quantum-foam' ? 'string-boundary' : 'quantum-foam', to, document: 'P11', line: 387, quote: 'worldsheet SHO is G evaluated at the string scale (Scale 1)', similarity: 0.76 } }])), wormTo);
+await page.waitForTimeout(300);
+await page.keyboard.press('n');
+await page.waitForFunction(to => window.ship.cockpit.level === to, wormTo, { timeout: 60000 }).catch(() => {});
+const wg = await page.evaluate(() => ({ level: window.ship.cockpit.level, glass: document.querySelector('.cp3-worm:not([hidden])')?.textContent ?? '' }));
+ok(wg.level === wormTo && wg.glass.includes('P11 l.387') && wg.glass.includes('worldsheet'), `+ WORM: N jumps to ${wg.level}, the claim on the glass (${wg.glass.slice(0, 48)}...)`);
 // THE PILOT BOOK (ISS-158): the cockpit keeps the flight as it is flown
 const pb = await page.evaluate(() => JSON.parse(localStorage.getItem('soma-pilot-book') || '[]'));
-ok(pb.length >= 1 && pb.at(-1).legs.length === pl.flown.length && Array.isArray(pb.at(-1).route),
+const flownNow = (await page.evaluate(() => window.ship.cockpit.cockpit3d.plan.flown)).length;
+ok(pb.length >= 1 && pb.at(-1).legs.length === flownNow && Array.isArray(pb.at(-1).route),
   `the pilot book: this flight kept, ${pb.at(-1)?.legs.length} legs, the route it began with (${pb.at(-1)?.route.length})`);
   // THE EFB: Tab opens the tablet over the cockpit, the EFB page in it, its plan the same route
   await page.keyboard.press('Tab');
