@@ -27,6 +27,9 @@ the other working documents are listed in [docs/agent/README.md](README.md).
    and the preamble's; marked drafts for the author.
 11. **Tonight's decisions carried out (ISS-130, 140, 142, 156, 163, 135, 137):** each DECIDED line in its box (9 Dec
    00:3x to 01:3x), in the papers, books, Lean and registry, one at a time, checked.
+12. **End of night: the open issues reviewed (the author, 9 Dec 02:3x: "go through the open issues/tasks ... some
+   repetition, some tasks just copied from chats"):** duplicates merged, boxes copied from chats routed or closed with
+   their reason, ISSUES.md and the count brought up to date.
 
 The author's decisions (9 Dec 00:3x to 01:3x, in chat, one at a time) are DONE, each recorded in its box: the model
 per use (the universal one), the kernel, C-PTSD, the fractions, quant_exp_1, co-identification, the River Film and its

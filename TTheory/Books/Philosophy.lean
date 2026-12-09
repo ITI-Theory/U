@@ -248,7 +248,7 @@ instance : Witness c26 := .of ⟨⟨@SomaField.QuantumSim.wkbGate_creates_awe⟩
 
 def c27 : Claim where
   id := "Philosophy.ledger-27"
-  text := "`quant_exp_1` as an axiom does not encode the full benchmark."
+  text := "`quant_exp_1` is an empirical axiom: the general claim, its evidence the simulated run."
   statement := Nonempty (type_of% @SomaField.LimbicTunnel.quant_exp_1)
 
 instance : Witness c27 := .of ⟨@SomaField.LimbicTunnel.quant_exp_1⟩

@@ -74,10 +74,10 @@ the Lean: nothing; the model's claims: `Philosophy.ledger-40`.
 
 #### `SomaField.LimbicTunnel.quant_exp_1`
 
-**Where:** `paper/proofs/LimbicTunnel.lean:210` (LimbicTunnel)
+**Where:** `paper/proofs/LimbicTunnel.lean:227` (LimbicTunnel)
 
 ```
-∀ (W : ℝ), W = 8 ∨ W = 10 ∨ W = 12 → 0 < SomaField.LimbicTunnel.wkbAmplitude W
+∀ (W : ℝ), W = 8 ∨ W = 10 ∨ W = 12 → SomaField.LimbicTunnel.classicalEscape W < SomaField.LimbicTunnel.quantumEscape W
 ```
 
 **Rests on it:**
@@ -167,7 +167,7 @@ the Lean: `SomaField.Cosmological.usf_equation_of_state`, `SomaField.LocalGR.g2_
 #### `SomaField.Universal.sft_iso_modal_hott`
 
 **Where:**
-`paper/proofs/UniversalSomaticField.lean:259` (UniversalSomaticField)
+`paper/proofs/UniversalSomaticField.lean:277` (UniversalSomaticField)
 
 ```
 True
@@ -183,7 +183,7 @@ True
 #### `SomaField.Universal.sft_grounds_hoffman`
 
 **Where:**
-`paper/proofs/UniversalSomaticField.lean:268` (UniversalSomaticField)
+`paper/proofs/UniversalSomaticField.lean:287` (UniversalSomaticField)
 
 ```
 True

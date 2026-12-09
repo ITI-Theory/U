@@ -4316,7 +4316,7 @@ other work.
       author's notebook is full (50 of 50): the index replaces or joins one source there, the author's call.)
       (30 Nov 20:3x: `notebooklm login` renewed (default profile). The old notebook's 45 sources are all ready,
       chats-vol01..07 among them: accepted there, so the question is whether it reads past 500,000 words in them.)
-- [ ] desk: (9 Dec 03:1x, Copilot, from ISS-130's dial decision) THE LEAN DIAL ON THE UNIVERSAL MODEL needs one call:
+- [ ] desk: (9 Dec 02:2x, Copilot, from ISS-130's dial decision) THE LEAN DIAL ON THE UNIVERSAL MODEL needs one call:
       the universal catalogue is not ordered by length (registry/levels: 14 compact objects 10^3 to 10^10 m, below 13
       stellar's 10^11; 20 the cosmic web 10^26 m, equal to 19 the observable universe), so the registry's lengths in the
       Lean would refute TTheory/Core's `StrictMono characteristicLength` and move the fishing pins (Fishing.Scales,
@@ -6390,7 +6390,7 @@ Tasks:
       stuff/ one is the one-page card that still says "0 sorries, all 4 obligations closed"): make
       dist refreshes them from the booklets; then `python sherlock/standalone.py` must pass for
       Dist too, and Dist/stuff/README.md's cheat sheet entry is rewritten for the four-page sheet.
-      (9 Dec 02:3x, Copilot) Checked: make dist does refresh them from booklet-gateway.pdf (lib/mk/dist.mk 53, 141,
+      (9 Dec 02:1x, Copilot) Checked: make dist does refresh them from booklet-gateway.pdf (lib/mk/dist.mk 53, 141,
       168), and standalone.py already reads Dist's sheets (its DOCS); Dist/stuff/README.md now describes the four-page
       Gateway booklet (Dist 535cbc9). Dist's PDFs are old only because make dist last ran on 4 Oct: they refresh with
       the release's own `make dist` (the box above). Before it, the booklet's scale map is generated from the universal
@@ -8003,7 +8003,7 @@ and their verdicts change: that is the witness.
       (29 Nov 07:40, Copilot) Done in the cheatsheet (d13a117); CS18 re-frozen, its verdict now consistent (`make -C sherlock check`: 562 of 562).
 - [x] The linearised Einstein limit is assumed (an axiom), not recovered: cheatsheet 144-145. CS21.
       (29 Nov 07:40, Copilot) Done in the cheatsheet (d13a117); CS21 re-frozen, its verdict now consistent (`make -C sherlock check`: 562 of 562).
-- [ ] Ω_Λ = 7/11 as zeroth order; "95.5%" is 1 - 1/22, a shortfall (closure makes it curvature, > 23σ); 15/22
+- [x] Ω_Λ = 7/11 as zeroth order; "95.5%" is 1 - 1/22, a shortfall (closure makes it curvature, > 23σ); 15/22
       pre-registered or not (desk: the fractions): cheatsheet 15, 20; P21 144, 360; P22 466; the philosophy
       book 208, 899; the physics book 160, 214. CS3; rows COSMO-1, 2, 3.
       (29 Nov 23:5x, Copilot) Arithmetic only, the framing stays yours: the cheatsheet's panel gave 7/11 as 93.2%
@@ -8016,6 +8016,12 @@ and their verdicts change: that is the witness.
       1/22 and 95.5% are not in his words), with its 13% look-elsewhere caveat. In P21, P22, the cheatsheet, the
       philosophy and physics books. ALL IN THIS RELEASE (the author: "we have to release EVERYTHING ... a big bang
       release"): no "next version" waits.
+      (9 Dec 03:0x, Copilot) DONE. P21's abstract and conclusion: 7/11 a leading-order term (his Boyle's-law framing), 7.1%
+      low, 6.6σ against Planck's 0.6847 ± 0.0073, the correction (the G₂ moduli) open; the method's 15/22 added as a
+      registered candidate, labelled a reading proposed in the AI-assisted analysis, with its 13% caveat. The Gateway
+      booklet: "accounts for 95.5%" replaced by "the three fractions sum to 21/22: a shortfall, not a fit"; 7/11 "6.6σ low
+      as it stands". The philosophy book (two places) and the physics book say leading order and 6.6σ. P22 already called
+      21/22 an undershoot (kept). Built: P21, the Soma-Field book, the booklet.
 - [x] Gravity's k is the cosmic mode (σ ≥ 18): wherever k(σ) is given per scale (cheatsheet 158-160). Row GRAV-2.
       (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) The cheatsheet's 20-scale map says
       it: gravity's k is the cosmic one (σ ≥ 18, k ≈ H₀/c); a local k would be a graviton mass the waves exclude
@@ -8103,7 +8109,7 @@ and their verdicts change: that is the witness.
       5, 400 steps): 0.416 at -8, 0.398 at -12. Two runs, and P2 now says so. P4 follows P2: T = 0.02, eight modes
       (Safety, Fear, Curiosity, Awe, Grief, Language, Pre-verbal, Shame), the table B8-B12 (n = 200), the fixed-Γ
       curve named as such.
-- [ ] (28 Nov, ISS-141) LimbicTunnel.lean's axiom quant_exp_1 states `0 < wkbAmplitude W`, which the same file
+- [x] (28 Nov, ISS-141) LimbicTunnel.lean's axiom quant_exp_1 states `0 < wkbAmplitude W`, which the same file
       proves; its comment says the axiom carries the empirical rate, which it does not. Retire it, or give it the
       run's content (P2.Record has the numbers).
       (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) Not done: Moriarty's planted
@@ -8114,6 +8120,12 @@ and their verdicts change: that is the witness.
       B: the axiom then states the general claim P2 argues (quantum escape beats classical at W = 8, 10, 12; named
       quantities for the two probabilities, obligation #4's model begun), labelled empirical, C's theorem its evidence;
       `#print axioms` shows what rests on the simulation. Moriarty's plant moves to another target. In this release.
+      (9 Dec 02:5x, Copilot) DONE. LimbicTunnel.lean names `quantumEscape` and `classicalEscape` (opaque: their model is
+      obligation #4) and `quant_exp_1` now states `classicalEscape W < quantumEscape W` at W = 8, 10, 12, labelled
+      empirical; TTheory/P2's `cRun` (`P2.run`) proves the run's result from its `Record` (kernel-verified in Record). The
+      philosophy book's ledger row 27 says so (`simulated`), Books.Philosophy's c27 too; Moriarty's plant stays on row 27
+      (an empirical axiom called a kernel-checked theorem is still false: caught), its find string updated; P11's axiom
+      table row too. Built: LimbicTunnel, TTheory.P2, TTheory.Books.Philosophy; the axioms page regenerated.
 - [ ] (28 Nov, met while modelling P4 and P5, ISS-141) Two papers cite the programme's own papers under old
       titles: P4's table and P5's references give P2 as "Quantum Soma and the Penrose Gap" (Dist/PAPERS.yaml: "Quantum
       Topology and Trauma: From The Emperor's New Mind to a Testable Model of Attractor Reachability") and P5 gives P1 as
@@ -8130,7 +8142,7 @@ and their verdicts change: that is the witness.
       and kinesthetic resonance"); co-identification for two people came in through the drafting. P3's subtitle in
       Dist/PAPERS.yaml and its mirrors becomes the source's ("A Method for Structural Import Across Scientific Domains",
       "A Formal Model of Therapeutic Attunement" goes); P5's Bridge 3 and P3's line 673 say attunement. In this release.
-- [ ] (28 Nov, found by the Lean model, TTheory/P6.lean: P6.direction refuted) The book's figures draw the C-PTSD
+- [x] (28 Nov, found by the Lean model, TTheory/P6.lean: P6.direction refuted) The book's figures draw the C-PTSD
       asymmetry in opposite directions. The text (soma-field-book 710): "fear activates shame more strongly than shame
       activates fear"; by A.2 (ė = We + θ) entry W[i][j] is how strongly j drives i. "The Modification" (796) raises
       Shame-from-Fear to 0.6 against 0.3, as the text says; Appendix A.3's figure has Fear-from-Shame 0.5 and
@@ -8140,6 +8152,10 @@ and their verdicts change: that is the witness.
       DECIDED (9 Dec 00:50, the author, in chat): A, the text is right: fear drives shame more strongly than shame
       drives fear. The figures follow it: A.3's couplings swapped (Shame-from-Fear the larger), A.5's and "The
       Interpolation"'s blends recomputed from them, in this release (the big bang); P6.direction then holds.
+      (9 Dec 03:0x, Copilot) DONE. The Soma-Field book's figures follow the text: A.3's W_C-PTSD swapped (Shame-from-Fear
+      0.5, Fear-from-Shame 0.1), A.5's blend with it (Shame-from-Fear 0.3477, Fear-from-Shame 0.2523), "The
+      Interpolation"'s 4 × 4 blend likewise (0.4192 and 0.2762 swapped); A.3's caption says the direction. TTheory/P6.lean
+      follows: `P6.direction` is now kernel-verified (was refuted), `P6.blend` names which entry is which.
 - [x] (28 Nov, found by the Lean model, TTheory/P8.lean: four refuted claims) The Tensor's River Film against its own
       score table (0-9). Threshold 1's condition "Safety < 2, Fear > 7" holds at no column (Fear's largest value is 7).
       Threshold 2's condition is "Language < 1" in the table's note and "Language = 0" in the phase text, and Language's
@@ -8354,7 +8370,7 @@ and their verdicts change: that is the witness.
       DECIDED (9 Dec 01:07, the author, in chat): P20's title "The Universal Somatic Field: Green's Functions as
       Scale-Invariant Oscillators across the Twenty-One Levels of the Universal Catalogue" (the model named, decision
       1; the oscillator kept in its true form, u = rG, which the text then uses). In this release.
-      (9 Dec 03:0x, Copilot) Title done (Dist, the sources, make generate). (3) FIXED IN THE LEAN: FieldEquation holds
+      (9 Dec 02:2x, Copilot) Title done (Dist, the sources, make generate). (3) FIXED IN THE LEAN: FieldEquation holds
       its wavenumber only and its Green's function is determined, `FieldEquation.G` = sin(k|x'-x|)/(2k), with
       `FieldEquation.G_ne_zero` (never the zero function); TTheory/P20's `P20.field-everywhere` is now a Witness, not a
       Refutation; Books.lean's example moved to what is still refuted (the 3D G as an oscillator; the 1D proved); P20's
@@ -8404,7 +8420,7 @@ and their verdicts change: that is the witness.
       (T1: Safety ≤ 2 and Fear ≥ 7; T2: Language ≤ 1 and Pre-verbal ≥ 9), at the times where they hold (0.5 and 0.7,
       or columns added at 0.52 and 0.74); Lean checks each holds at its time. His attestation (18 Oct) stands: the
       score is his. In this release.
-      (9 Dec 04:0x, Copilot) DONE. P8 gains its COUPLINGS block (the six, printed beside the score);
+      (9 Dec 02:4x, Copilot) DONE. P8 gains its COUPLINGS block (the six, printed beside the score);
       sherlock/film_from_prose.py writes registry/scores/river-film.yaml and Movie.lean's keyframes, couplings and
       threshold conditions from P8 (the 0 to 9 read as ninths; at 0.52 and 0.74 the tenth before held, so the field
       tips there); film_yaml.py and ScoreChecks read `>=` and `<=`. MovieFacts `no_drift` (both copies agree with the
@@ -8602,7 +8618,7 @@ and their verdicts change: that is the witness.
 - [x] (9 Dec, from the citation check) EVERY REFERENCE EXISTS: one fabricated entry found by chance means the rest are
       unchecked. A Sherlock check: each DOI in bibliography.bib and the papers' lists resolves (Crossref) to its title and
       first author; entries without a DOI looked up by title; the mismatches listed for a fix.
-      (9 Dec 03:3x, Copilot) BUILT: `make -C sherlock refcheck` (sherlock/refcheck.py fetches each bibliography.bib entry's
+      (9 Dec 02:3x, Copilot) BUILT: `make -C sherlock refcheck` (sherlock/refcheck.py fetches each bibliography.bib entry's
       Crossref record, by DOI or by a title search, cached in bld/sherlock/crossref, and asks doi.org for a DOI Crossref
       lacks; sherlock/RefCheck.lean decides). Pinned `every_doi_its_work`: 557 entries, 378 match, 10 DOIs registered
       elsewhere (DataCite: Zenodo, arXiv), 0 DOIs pointing at another work, 0 broken; 169 without a DOI not found by
@@ -11705,7 +11721,7 @@ the uses, but I'd like to see it (esp. with my new Stream Deck 32s with the symb
       DECIDED (9 Dec 01:12, the author, in chat): C, all six couplings written into P8's prose (fear → awe +0.4, awe →
       grief +0.3, language ⇄ pre-verbal −0.6 each way, safety ⇄ fear −0.5 each way: the see-saw the table already shows
       at t = 0 to 0.6, the polyvagal form), and the YAML and Movie.lean generated from P8. In this release.
-      (9 Dec 04:0x) Done: see ISS-130's River Film box (P8's couplings; the copies generated; `no_drift`,
+      (9 Dec 02:4x) Done: see ISS-130's River Film box (P8's couplings; the copies generated; `no_drift`,
       `couplings_agree`, `conditions_hold`).
 - [x] The prose beside its facts (the author, 3 Dec: "can you open Neovim in USM with a left and right pane, with the
       text on the left, Lean on the right? or can you link them better already?"): `:UscSide` (apps/nvim/lua/usc/side.lua)

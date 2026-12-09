@@ -18,8 +18,10 @@ abstract: |
   is a natural Planck-scale compactification value. The leading-order estimate
   gives $\Lambda_\text{USF} \approx H_0^2/c^2 \approx 0.49\,\Lambda_\text{obs}$;
   including the compact-dimension fraction (7 compact / 11 total) refines this to
-  $\Lambda_\text{USF} = (21/11)H_0^2/c^2 \approx 0.93\,\Lambda_\text{obs}$ — a 7.1\%
-  discrepancy attributed here to open $G_2$ moduli geometry of $X_7$. Because
+  $\Lambda_\text{USF} = (21/11)H_0^2/c^2 \approx 0.93\,\Lambda_\text{obs}$. The fraction
+  7/11 is a leading-order term, as Boyle's law was before van der Waals: 7.1\% low, which
+  against Planck's $0.6847 \pm 0.0073$ is $6.6\sigma$, so it does not fit as it stands; the
+  correction (the open $G_2$ moduli geometry of $X_7$) is still to be found. Because
   $H_0$ cancels in the ratio, this is equivalently the dimensionless comparison
   $\Omega_\Lambda = 7/11$ against the observed 0.6847, given the measured $H_0$. The full
   physical cosmological correspondence requires linearised general relativity in Mathlib.
@@ -362,9 +364,10 @@ accounts for that factor up to 7.1\%.
 The derivation sidesteps the fine-tuning problem: $\Lambda$ is not
 the sum of vacuum fluctuations but the amplitude of a compactification-scale
 classical condensate. The compact-dimension fraction $7/11$ brings the
-estimate to 93\% of $\Lambda_\text{obs}$, a 7.1\% discrepancy attributed to the
-open $G_2$ moduli correction. Since $H_0$ cancels, this is the prediction
-$\Omega_\Lambda = 7/11$ given the measured $H_0$.
+estimate to 93\% of $\Lambda_\text{obs}$. Since $H_0$ cancels, this is the prediction
+$\Omega_\Lambda = 7/11$ given the measured $H_0$: a leading-order term, $6.6\sigma$ below
+Planck's value as it stands, its correction (the open $G_2$ moduli) still to be found.
+One candidate correction is registered in advance by the method (P3's row COID-COSMO-2, a reading proposed in the AI-assisted analysis, not by the author): the flat closure, which moves the budget's missing $1/22$ to dark energy, gives $\Omega_\Lambda = 15/22 \approx 0.682$, within $0.4\sigma$ of Planck; but a grid of 22nds comes that close to any value about 13 per cent of the time, so the next surveys decide.
 
 The primary remaining formal obligation is linearised GR in Mathlib.
 

@@ -78,7 +78,8 @@ theorem preverbal_fraction {τ : ℝ} (h : τ < 36) : Real.tanh (τ / 36) < Real
 /-! ## Appendix A.5: the blend
 
 "`W(τ_d) = f(τ_d)·W₀ + (1 - f(τ_d))·W_trauma`", and its figure at `f = tanh 1`: the Fear-Shame
-entries 0.3477 and 0.2523, from A.3's `W₀` (0.3 both ways) and `W_C-PTSD` (0.5 and 0.1). -/
+entries 0.2523 (Fear-from-Shame) and 0.3477 (Shame-from-Fear), from A.3's `W₀` (0.3 both ways) and `W_C-PTSD` (0.1
+and 0.5). -/
 
 /-- One entry of the blend. -/
 noncomputable def blend (f w₀ wt : ℝ) : ℝ := f * w₀ + (1 - f) * wt
@@ -108,9 +109,10 @@ def w4CPTSD : Fin 4 → Fin 4 → ℚ :=
 def w3Base : Fin 3 → Fin 3 → ℚ :=
   ![![0, 3/10, -2/5], ![3/10, 0, -3/10], ![-2/5, -3/10, 0]]
 
-/-- Appendix A.3: `W_C-PTSD`. -/
+/-- Appendix A.3: `W_C-PTSD`, Shame-from-Fear 0.5 and Fear-from-Shame 0.1 (corrected 9 Dec, the author's call: the
+    figure drew them the other way round). -/
 def w3CPTSD : Fin 3 → Fin 3 → ℚ :=
-  ![![0, 1/2, -2/5], ![1/10, 0, -3/10], ![-2/5, -3/10, 0]]
+  ![![0, 1/10, -2/5], ![1/2, 0, -3/10], ![-2/5, -3/10, 0]]
 
 /-- "The program checked that `W₀`'s entries sum to the stated illustrative total": −0.6. -/
 theorem w4Base_sum : ∑ i, ∑ j, w4Base i j = -3/5 := by
@@ -130,8 +132,8 @@ theorem delta_asymmetric : w3CPTSD 0 1 - w3Base 0 1 ≠ w3CPTSD 1 0 - w3Base 1 0
 theorem fig4_direction : w4CPTSD 0 1 < w4CPTSD 1 0 := by
   simp [w4CPTSD]; norm_num
 
-/-- In A.3's figure, the other way round: Fear-from-Shame 0.5, Shame-from-Fear 0.1. -/
-theorem figA3_direction : w3CPTSD 1 0 < w3CPTSD 0 1 := by
+/-- In A.3's figure too, since 9 Dec: Shame-from-Fear 0.5, Fear-from-Shame 0.1 (until then drawn the other way). -/
+theorem figA3_direction : w3CPTSD 0 1 < w3CPTSD 1 0 := by
   simp [w3CPTSD]; norm_num
 
 /-! ## P6's claims -/
@@ -155,7 +157,8 @@ instance : Witness cPreverbal := .of fun _ h => preverbal_fraction h
 
 def cBlend : Claim where
   id := "P6.blend"
-  text := "Appendix A.5: at f = tanh(1) the Fear-Shame entries of W(τ_c) are 0.3477 and 0.2523."
+  text := "Appendix A.5: at f = tanh(1) the Fear-Shame entries of W(τ_c) are 0.2523 (Fear-from-Shame) and 0.3477 \
+    (Shame-from-Fear)."
   statement := |blend (Real.tanh 1) 0.3 0.5 - 0.3477| < 0.0001 ∧
     |blend (Real.tanh 1) 0.3 0.1 - 0.2523| < 0.0001
 
@@ -184,11 +187,9 @@ def cDirection : Claim where
     C-PTSD modification."
   statement := w4CPTSD 0 1 < w4CPTSD 1 0 ∧ w3CPTSD 0 1 < w3CPTSD 1 0
 
-/-- Refuted by Appendix A.3's figure, which draws it the other way round (the 4 × 4 figure agrees
-    with the text). -/
-instance : Refutation cDirection := .of fun ⟨_, h⟩ => by
-  have := figA3_direction
-  linarith
+/-- Both figures draw it as the text says. Refuted until 9 Dec by Appendix A.3's figure, which drew it the other way
+    round; the author's call (ISS-130): the text is right, the figures follow it. -/
+instance : Witness cDirection := .of ⟨fig4_direction, figA3_direction⟩
 
 /-- P6's claims. -/
 def claims : List Claim := [cEnergy, cFigures, cDirection, cFraction, cBlend, cPreverbal]

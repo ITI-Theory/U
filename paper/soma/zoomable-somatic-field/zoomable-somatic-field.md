@@ -1087,7 +1087,7 @@ The following table lists representative theorems, proof methods, and files.
 | `universe_is_11D_organism` | definition | Universe satisfies 11D structure | Cosmological boundary conditions |
 | `cosmological_correspondence` | theorem (weak) | weak Scale 19 field-equation inhabitance | full linearised GR in Mathlib |
 | `classical_trapped` | theorem (proved 13 Oct 2026) | gradient flow below the barrier stays in the trauma well (a Lyapunov argument) | none |
-| `quant_exp_1` | axiom | connecting WKB amplitude to QUANT-EXP-1 rates | Probabilistic model of annealing |
+| `quant_exp_1` | axiom (empirical) | QUANT-EXP-1's general claim: quantum escape beats classical at W = 8, 10, 12; its evidence the run | Probabilistic model of annealing |
 
 `greens_fn_is_SHO` was an axiom, then a theorem of `True`; it now proves the
 classical SHO identity (two branches, continuity, unit slope jump; October 2026).

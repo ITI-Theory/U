@@ -75,7 +75,7 @@ def count (st : String) : Nat := (inState st).length
 #eval s!"{entries.length} entries: {count "match"} match, {count "doi mismatch"} DOI mismatches, {count "registered elsewhere"} registered elsewhere, {count "doi broken"} DOIs broken, {count "not found"} not found"
 #eval (inState "doi mismatch").map fun e => (key e, ourTitle e, crTitle e, crAuthor e)
 #eval (inState "doi broken").map key
-/-- Found (9 Dec 03:xx, the first run): one DOI pointing at another work (Schore 2001's, at Kivijärvi et al.) and four
+/-- Found (9 Dec 02:xx, the first run): one DOI pointing at another work (Schore 2001's, at Kivijärvi et al.) and four
 no registrar has (a refused PsyArXiv preprint's for the Soma-Field paper; Einthoven 1903, de Bruijn 1970, Prialnik
 2009), on top of Garfinkel 2016's found by hand the same night. All fixed from Crossref (Prialnik's book has no DOI
 there: dropped). Now every DOI resolves to its own work. -/

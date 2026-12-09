@@ -217,16 +217,21 @@ theorem classical_trapped (p : BarrierParam) (x : ℝ → ℝ)
 theorem quantum_can_escape (W : ℝ) : 0 < wkbProbability W :=
   wkbProbability_pos W
 
-/-- QUANT-EXP-1 formal claim: quantum annealing success probability exceeds
-    classical success probability for W ∈ {8, 10, 12}.
+/-- The probabilities that the dynamics leave the Fear basin over a barrier of height `W` within the run's
+    schedule: a fast transverse-field anneal (`quantumEscape`) and low-noise classical Langevin dynamics
+    (`classicalEscape`). Named here, not modelled: their model, a measure on annealing trajectories, is
+    PROOF OBLIGATION #4. -/
+opaque quantumEscape : ℝ → ℝ
+opaque classicalEscape : ℝ → ℝ
 
-    PROOF OBLIGATION #4: Requires a probabilistic model of annealing trajectories.
-    The simulation evidence (Awe-dominant occupancy 0.25 to 0.41 under a fast anneal; a cold
-    classical run from Fear 0 of 200; simulated annealing not tested) is in:
-    paper/soma/quantum-soma-penrose/quantum-soma-penrose.md §QUANT-EXP-1. -/
+/-- QUANT-EXP-1, the general claim (EMPIRICAL, an axiom: not a theorem): at the tested barriers the quantum
+    anneal leaves the Fear basin with higher probability than the classical dynamics. Its evidence is the run, not
+    a proof: Awe-dominant occupancy 0.25 to 0.41 under a fast anneal against 0 of 200 in a cold classical run
+    (simulated annealing not tested; paper/soma/quantum-soma-penrose/quantum-soma-penrose.md §QUANT-EXP-1), proved
+    from its record in TTheory/P2.lean (`P2.run`). `#print axioms` shows what rests on it. Until 9 Dec this axiom
+    stated only `0 < wkbProbability W`, which `wkbProbability_pos` proves: it said nothing new. -/
 axiom quant_exp_1 (W : ℝ) (hW : W = 8 ∨ W = 10 ∨ W = 12) :
-    -- P(quantum escape) > P(classical escape)
-    0 < wkbProbability W  -- already proved; the axiom says the empirical rate matches
+    classicalEscape W < quantumEscape W
 
 /-! ## 6. The Limbic Dimension as Orbifold Segment
 

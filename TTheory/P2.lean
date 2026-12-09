@@ -398,9 +398,28 @@ def cAdiabatic : Claim where
 
 instance : Witness cAdiabatic := .of adiabatic_time
 
+/-- QUANT-EXP-1's run, proved from its record: the quantum anneal's Awe occupancy (peak 0.408) above the cold
+    classical run's (0), and the classical run reaching Awe in none of its trials at W = 8, 10, 12. The evidence for
+    the empirical axiom `LimbicTunnel.quant_exp_1`. -/
+def cRun : Claim where
+  id := "P2.run"
+  text := "In QUANT-EXP-1's run the fast transverse-field anneal reached the Awe basin (peak occupancy 0.408) \
+    and the cold classical run did not (occupancy 0; 0 successes at W = 8, 10, 12): the evidence for the \
+    empirical axiom quant_exp_1."
+  statement := ∀ [Record], coldAwe < quantumAwePeak ∧ ∀ b ∈ [8, 10, 12], coldSuccesses b = 0
+
+instance : Witness cRun := .of fun [h : Record] => by
+  obtain ⟨_, h0⟩ := h.cold
+  obtain ⟨_, hq⟩ := h.quantum
+  obtain ⟨h8, h10, h12⟩ := h.bootstrap
+  refine ⟨by rw [h0, hq]; norm_num, ?_⟩
+  intro b hb
+  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hb
+  rcases hb with rfl | rfl | rfl <;> assumption
+
 /-- P2's claims, in the paper's order. -/
 def claims : List Claim :=
-  [cRecap, cTopology, cBlock, cSchedule, cBarrier, cArrhenius, cNoiseless, cColdRun, cShift,
+  [cRecap, cTopology, cBlock, cSchedule, cBarrier, cArrhenius, cNoiseless, cColdRun, cShift, cRun,
     cControls, cTables, cBounded, cAdiabatic]
 
 /-- P2's abstract, phrase by phrase, each with the claim of the body that carries it. -/
@@ -420,14 +439,15 @@ def abstract : List (String × Claim) :=
 
 /-! ## A finding in the programme's Lean
 
-`LimbicTunnel.quant_exp_1` is an axiom whose statement, `0 < wkbProbability W` (once `wkbAmplitude`), the same file proves
-(`wkbProbability_pos`); its comment says "the axiom says the empirical rate matches", which the
-statement does not say. As an axiom it adds nothing: the run's numbers are the fields of `Record`
-above. -/
+Until 9 Dec `LimbicTunnel.quant_exp_1` was an axiom whose statement, `0 < wkbProbability W`, the same file proves
+(`wkbProbability_pos`), so as an axiom it added nothing. The author's call (9 Dec, ISS-130: B and C): the axiom now
+states the general claim P2 argues (`classicalEscape W < quantumEscape W`, labelled empirical), and its evidence, the
+run, is proved here from `Record` (`cRun`). -/
 
-/-- The axiom's statement, proved without it. -/
+/-- The old axiom's statement, proved without it. -/
 theorem quant_exp_1_is_a_theorem (W : ℝ) (_ : W = 8 ∨ W = 10 ∨ W = 12) :
     0 < SomaField.LimbicTunnel.wkbProbability W :=
   SomaField.LimbicTunnel.wkbProbability_pos W
+
 
 end TTheory.P2
