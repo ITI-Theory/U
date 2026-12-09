@@ -8792,11 +8792,13 @@ cites the prompts it comes from, so Sherlock can write its affidavit against the
       August), gave the Summer chapter a paragraph: the first release candidates, the Soma Field Operator, the
       names [T]-Theory, USF and USM (21 August), the zoom's paths, t-theory.org, the books without Python; seven
       citations, `usc.py check` 0 errors, privacy 0 leaks.
-- [ ] AUTHOR (desk): the title. Copilot's opinion, 27 Nov: "[T]-Theory: The Evolution" (the spine carries
+- [x] AUTHOR (desk): the title. Copilot's opinion, 27 Nov: "[T]-Theory: The Evolution" (the spine carries
       [T]-Theory, so the title can be the one word, as "Law" is), subtitle "How it came about: Phase Dot,
       condensed" (keeps the link to Phase Dot; "compressed" reads like a zip file). "Explore" fits the VS Code
       package better than the book: "[T]-Theory Explorer" (the Soma Machine is an explorer; USC explores the
       documents), ISS-132.
+      DECIDED (9 Dec 01:19, the author, in chat): A, "[T]-Theory: The Evolution", subtitle "How it came about: Phase
+      Dot, condensed"; spine "[T] The Evolution".
 
 ## ISS-134: [T]-Theory: Background: what the chats explain around the theory, by concept, for the course — IN-PROGRESS
 {{Tags area.books, area.sherlock}}
