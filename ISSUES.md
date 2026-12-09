@@ -9745,6 +9745,10 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       (QRG's structure mapping) as the aso: to cyc: functor; (4) NuLex, WordNet, VerbNet and the narrative functions
       for the text interpreter; (5) TTheoryVocabularyMt, the programme's own 19 constants (registry/vocabulary.yaml
       today), as Lean. readings.py and semtrans.py retire when their Lean lands.
+      Its thread: 20261127_033130 nextkb-frames. State (30 Nov, G9's triage): partly built, NextKB's lexicon used
+      (TTheory/Experiments/ControlledEnglish.lean); not built: frame and model extraction, QP and analogical processing
+      in Lean. MERGED here (9 Dec, the end-of-night review): G9's box for the thread (which had absorbed G1's), the
+      same thread three times.
 - [ ] (author, 28 Nov 00:00: "look for nextkb ap, 23 November 2026 ... Modeling QP ... Modeling AP ... read that one
       carefully") Me/chats 20261123_171439, the fullest statement of the spec: QP in Lean (a sign algebra, processes
       as structures, I+/I-/qprop+/qprop- as Aesop rules, landmarks, envisionment); AP in Lean (SME as structural
@@ -10130,11 +10134,6 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
 - [ ] The YAML and the app's data generated from the model; `Usm` reads it.
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261127_033130
       model-t-theory: built. The levels and [T]-Theory as a Lean model (TTheory/).
-      MERGED here (9 Dec, the end-of-night review): the G1 box of 29 Nov that listed this thread as "not yet written
-      in", the same thread twice.
-- [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261127_033130
-      nextkb-frames: partly built. NextKB's lexicon is used (TTheory/Experiments/ControlledEnglish.lean); not built:
-      frame and model extraction, QP and analogical processing in Lean.
       MERGED here (9 Dec, the end-of-night review): the G1 box of 29 Nov that listed this thread as "not yet written
       in", the same thread twice.
 - [x] (1 Dec 01:17, the author in the changing room in a pulsar's costume: "at big scales, things take billions of years
@@ -12334,6 +12333,9 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       as the machine's OUTPUT, without sensors.
       (7 Dec, Copilot) Corrected in ISS-161: 4 and 5 are partly inputs already (the microphone; the chest strap), and
       mode 3 is the case for Cyc (the books and papers, after ISS-161's test).
+      And 20261207_003800 five-modes-frame: the same five modes (Descriptive Experience Sampling) as the USM's frame,
+      memory, imagination and the witness their timeline, sandbox and mirror. MERGED here (9 Dec, the end-of-night
+      review): its own box said "with five-modes, above"; one frame, two threads.
 - [ ] 20261206_230533 modes-4-5-output: sonification by scale and by the model's state (a dissonance near a type
       collision), and affective weather (light, colour, the camera's breathing); beside the music renderer.
 - [x] 20261206_230533 milkdrop-over-view: a MilkDrop-style pass over the live view (ping-pong feedback), its type and
@@ -12383,14 +12385,12 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       contract, then the refactor; ideas from the chats join as deltas.
 - [ ] (from ISS-127) (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
       or to route elsewhere (implemented, parked, discarded):
-      20260818_175047 einstein-wireframes: Einstein's classic 4D spacetime wireframes beside the USF's versions; is
-        the USF's bending the same.
       20260830_150157 emf-projection: The emotional state as a model projected into a 3D EMF of light, feeding back
         through the eyes; no body sensors.
       20261120_140700 drift-branches: Drift: the offered options not taken; a branch stack; a graph of thoughts; the
         Televator (sideways into the mind, wormholes).
-      20261127_033130 usm-body-graphics: USM: the 80K of inner-body graphics in the chats; the UI after Pilot2ATC
-        and SpaceEngine.
+      (9 Dec, the end-of-night review) einstein-wireframes and usm-body-graphics removed from this list: each has its
+      own box below.
 - [ ] (from ISS-127) (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261126_140957
       dimensions: partly built. 4D, 8D and 11D as the elevator's lamps and the explorer's layers, the limbic 1D as
       the barrier (the atlas's figures); left: the mind's 3D as a sideways shift at every level.
@@ -12447,9 +12447,6 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       not claimed.
 - [ ] 20261127_033130 usm-architecture: this review and the rebuild it decided (the boxes above and below: the three
       layers, the modes, the escape route, THE RULES, the workflow, the renderers with the film and the music).
-- [ ] 20261207_003800 five-modes-frame: the five modes of inner experience (Descriptive Experience Sampling) as the
-      USM's frame, memory, imagination and the witness their timeline, sandbox and mirror (with 20261206_230533
-      five-modes, above).
 - [x] 20261207_003800 scientific-name: a scientific name and a paragraph for the USM (the chat's candidates: a
       somatic-phenomenological synthesizer, a multiscale phenomenological instrument, a phenomenological flight
       simulator), for docs/USM.md and the USM's paper. CAREFUL (the author: "AI had no real background ... more than
