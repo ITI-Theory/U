@@ -22,7 +22,9 @@ Open boxes, all issues: 316 → 279; 47 issues not closed (37 open or in progres
   READING defaults to it); the AI-use statements drafted for all 31 papers (marked drafts; ai-use.lua prints an
   approved one before the references); P16's migration section; the mirror reading in the philosophy book; The
   Evolution's December chapter; Book 0 brought to the decisions. The whole TTheory model rebuilt after Core's change
-  (56 of 56 modules).
+  (56 of 56 modules). The EFB's four apps after the author's order (ISS-158): CHARTS (the library at a floor),
+  PILOT BOOK (the cockpit keeps each flight), CHECKLISTS (a tour ticked as flown), AIRCRAFT (the vessel's form and
+  skin); Esc now works from inside the EFB. check:thought, check:ship, check:instrument pass.
 - **The review (the author's end-of-night request):** duplicates merged (the gap-routing G1 boxes into their threads'
   own boxes in ten issues; ISS-133's two layer-2 boxes; ISS-160's two five-modes boxes; ISS-141's nextkb-frames three
   times; ISS-135's two 196-player orchestras; ISS-140's release box into ISS-114's steps); author boxes made pointers
@@ -31,10 +33,11 @@ Open boxes, all issues: 316 → 279; 47 issues not closed (37 open or in progres
 - **For the author (the desk, ISS-081, and these):** the Lean dial on universal-21 (the catalogue is not
   length-ordered; Copilot recommends universal-20-branch); P21's weaker DESI verdict to read; the 31 AI-use drafts
   and the preamble's reworded paragraph to approve (delete `ai-use-status: draft`); NotebookLM's login has expired
-  again (`notebooklm login`), so H-AL cannot be asked until it is renewed.
+  again (`notebooklm login`), so H-AL cannot be asked until it is renewed. On the walk: whether the cockpit's EFB falls back to
+  FLIGHT PLAN by itself (seen once in a check, not explained).
 - **Left from the list:** the chat models joined to the paper models (ISS-126), ISS-141's dev boxes, the models as a
-  Lake library (ISS-140), ISS-160's dev boxes, the cockpit items (ISS-158: canopy scene, gauges, time bar, EFB charts,
-  + MIND / + WORM; ISS-159: the crew figure), the booklet's map generated from universal-21 (after the dial), the
+  Lake library (ISS-140), ISS-160's dev boxes, the cockpit items (ISS-158: canopy scene, gauges, time bar, + MIND /
+  + WORM, the books' sections per level for CHARTS; ISS-159: the crew figure), the booklet's map generated from universal-21 (after the dial), the
   damping per level (ISS-142).
 
 ## Before (8 Dec 2026, late: stabilising; the audio framework, architecture first; the studios)
