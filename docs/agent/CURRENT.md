@@ -24,9 +24,12 @@ Dist d7d5cae, Me 9e5c81d, U.Dot dc76a1b).
   ledger reads the Lean's own comments (376 citations).
 - **Neovim:** `:UscRead N` (`Space u r`, `r` in the outline) reads an issue with its done boxes folded (ISS-144 job 3).
 - **Issues:** duplicates merged, desk pointers made plain lines, author steps moved onto the desk and placed in the
-  author view (0 warnings). Open: 44 issues, 266 tasks (from 45 and 289).
+  author view (0 warnings). Open: 44 issues, 264 tasks (from 45 and 289).
+- **Checked after the build:** the model's export (866 claims, 18 ledgers), Moriarty (19 of 23 caught; two misses
+  new, ISS-141 box 16), the judge (50 disagreements, none from the move; sorted in box 13), `usc.py check` 0 errors.
 - **Found:** sherlock/AppQueries.lean's white-box guard fails on the 29 Nov screenshots (stale audit, noted in
-  ISS-160); VS Code's Lean server had 47 file workers open, which slows every build.
+  ISS-160); sherlock/Makefile's `usm` defined twice (ISS-127's is `usm-options` now); VS Code's Lean server had 47
+  file workers open, which slows every build.
 
 ## Before (9 to 10 Dec 2026, night: TTLib, the library; the affidavits are Lean)
 

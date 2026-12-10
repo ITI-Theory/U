@@ -28,8 +28,8 @@ faults:
   - id: sign-flipped
     what: a coupling sign flipped in a figure (the P6 Calm-Shame slip, put back)
     file: paper/soma/soma-field-book/soma-field-book.md
-    find: 'matrix="[[0,0.3,-0.4],[0.3,0,-0.3],[-0.4,-0.3,0]]"; matrix2="[[0,0.5,-0.4]'
-    replace: 'matrix="[[0,0.3,-0.4],[0.3,0,0.2],[-0.4,0.2,0]]"; matrix2="[[0,0.5,-0.4]'
+    find: 'matrix="[[0,0.3,-0.4],[0.3,0,-0.3],[-0.4,-0.3,0]]"; matrix2="[[0,0.1,-0.4]'
+    replace: 'matrix="[[0,0.3,-0.4],[0.3,0,0.2],[-0.4,0.2,0]]"; matrix2="[[0,0.1,-0.4]'
     expect: caught
   - id: number-changed
     what: a quoted number changed (3.1% to 1.3% in the dark-matter paper)
@@ -81,7 +81,7 @@ faults:
   - id: stale-sorry-count
     what: a stale count of sorries in prose, no Lean name cited (lesson 1 of ISS-093)
     file: books/T-Theory/law/book-law.md
-    find: "no real `sorry` remains in the repository's own Lean (five were closed in October 2026);"
+    find: "no real `sorry` remains in the repository's own Lean (five were closed in {{When no-real-sorry}});"
     replace: "five real `sorry`s remain across the repository;"
     expect: dot
   - id: matrix-equals-tissue

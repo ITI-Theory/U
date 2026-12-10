@@ -214,7 +214,7 @@ run at a time, so run the targets one after another.
 | `make -C sherlock bait-floors` | the bait from the floor type (`TTLib/Chapters/Reading.lean`): the floors of another form to linearise, the gauge assumption, the floors sharing a form; remade whenever the floor table changes (`bld/sherlock/bait-floors.md`) |
 | `make -C sherlock before-after` | the before/after pictures made from the model: gravity by level, the sign by floor, trapping and tunnelling, the ringdown in scale time, the floor type (`bld/before-after/`) |
 | `make -C sherlock equations` | every equation in the documents, classed, beside its Lean (`bld/sherlock/equations.md`) |
-| `make -C sherlock usm` / `app-audit` | the app as a model; the app as seen (screenshots, Windows OCR, about 35 minutes) |
+| `make -C sherlock usm` / `usm-options` / `app-audit` | the app as a model (ISS-160: registry/usm.yaml, usm.json); its options from 4D up (ISS-127); the app as seen (screenshots, Windows OCR, about 35 minutes) |
 | `python chats.py todo` | the chats with no affidavit yet |
 | `python chats.py route STAMP THREAD DISP [REF]` | route a thread: `implemented REF`, `queued ISS-NNN`, `parked`, `discarded REASON` |
 | `python chats.py triage` | witnesses that do not hold, possible witnesses, loose ends: `Me/chats/triage.md` |

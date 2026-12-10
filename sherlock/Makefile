@@ -44,7 +44,8 @@ help:
 	$(info   usc         USC's findings for every editor, fast (no Lean): tag errors, untriaged tags, the method's open assumptions -> bld/sherlock/usc.txt (ISS-132))
 	$(info   tags        the {{usc:...}} tags in the originals (chats, ISSUES.md): checked, as Lean, joined to the issues (ISS-126))
 	$(info   equations   every equation of the papers, books and levels, classed and matched to its Lean (ISS-128; minutes))
-	$(info   usm         the USM as a model: options from 4D up, what each shows, which papers nothing shows (ISS-127))
+	$(info   usm         the USM's model: registry/usm.yaml, THE RULES in Lean, usm.json for the app (ISS-160))
+	$(info   usm-options the USM's options from 4D up, what each shows, which papers nothing shows (ISS-127))
 	$(info   reading     papers read against the books: each once, anchors standing, counts (ISS-161))
 	$(info   cycids      OpenCyc by ID: the two OWL files one structure (Lean); the thought concepts' IDs (ISS-161/162))
 	$(info   audio       a leg's audio in tabs: its direction, the gate, the versions, on the USM's journeys (ISS-164))
@@ -402,8 +403,9 @@ equations: method
 	cd .. && LEAN_NUM_THREADS=2 lake build Fishing.Equations
 	cd .. && lake env lean sherlock/Fishing/Equations.lean 2>&1 | $(PYTHON) sherlock/equations.py report
 
-# The USM as a model (ISS-127): from the page's controls, the registry and Dist/PAPERS.yaml.
-usm:
+# The USM's options (ISS-127): from the page's controls, the registry and Dist/PAPERS.yaml. (`usm` was this target's
+# name until ISS-160's model took it below, which silently overrode it.)
+usm-options:
 	$(PYTHON) appaudit.py features
 	lake build Usm UsmData UsmQueries
 

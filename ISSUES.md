@@ -9664,8 +9664,9 @@ the way: Papers/Registry.lean's JSON (did not compile), PapersCheck built as a l
 `make ttlib-check`), aff.py read Lean's symbolic copies as affidavits, the inventory wrote 0 files when run from
 sherlock/. For you, on the desk (the author view, DEV 1 and UAT 2): the six OpenCyc names, PAPERS.yaml as a view,
 the chat affidavits' language, `Part2/` and `prj/`, the equations' census, the instrument's vector, the inventory's
-rules. Still running when written: the Lean comments' judge (boxes 13, 15 close on its report), then Moriarty and
-the model's export (boxes 0, 11).
+rules. Later (06:xx): boxes 0, 11 and 15 done (the export: 866 claims; Moriarty 19 of 23); the judge's 50
+disagreements sorted in box 13 (none from the move; SwarmPropagator's comment and the computer-science book fixed);
+box 16 new: the ledger's two misses.
 
 **Author, 27 Nov 21:4x:** "for the levels, eg this 31. why not fully model this in lean, so we are building up a model
 of what t-theory actually is, its in the chats ... so all the logic of How many ... is not some number rather, the
@@ -9709,12 +9710,14 @@ physics equations book ... so long as I've got the one Acorn ... use it to grow 
 Lake package"; ISS-126 (the chat models join the core model), ISS-134 (Background by concept) and ISS-155 (the Any
 map) build on TTLib's concepts; ISS-160 (the app as an interpreter) and ISS-139 (the web) read it.
 
-- [ ] TTLib 0. The rename: TTheory to TTLib (folder, namespace, lakefile, imports, census, generate.py, Makefiles, the
+- [x] TTLib 0. The rename: TTheory to TTLib (folder, namespace, lakefile, imports, census, generate.py, Makefiles, the
       book build, the affidavits' lean names, the docs), one module at a time.
       (9 Dec 20:50, Copilot) Renamed: `git mv`, 4,041 references in 213 files (quantity names such as
       `TTheory-VolI-Pages` and `TTheoryVocabularyMt` kept; the affidavits' frozen fields hold none); in Me only the
       chat affidavits' `ref:` witnesses. ISSUES.md keeps the old name in its history. Left: the full build
       (`make lean-seq`), then the model's export (the Atlas's ledgers read `TTLib.*`).
+      (10 Dec 06:xx, Copilot) DONE: the full build (101 modules, one at a time) and the model's export: `make -C sherlock
+      export`, bld/usc/model.json: 866 claims, 18 ledgers (350 kernel-verified, 12 derived, 472 open, 32 refuted).
 - [x] TTLib 1. The equation entry (`TTLib/Core/Equation.lean`) and a family per file (`TTLib/Equations/`); the export
       (`bld/ttlib/equations.json`); the generic macro (`lib/format/ttlib.lua`, `{{Eq id}}`, a local `where=`).
       (9 Dec 21:3x, Copilot) Done: `Equation` (LaTeX, symbols, default prose, sources, cases, the Lean that holds
@@ -9873,7 +9876,7 @@ map) build on TTLib's concepts; ISS-160 (the app as an interpreter) and ISS-139 
       (prompts in range, topics in topics.yaml, refs resolving), and every reader (chats.py's route() edits a
       thread's disposition in place; gaps, kanban, links, usc) reading Lean's record instead. It changes the daily
       routine (how a new chat's affidavit is written, how a thread is routed). Question: now, or after the release?
-- [ ] TTLib 11. THE LAYOUT, FOLDERS AND NAMES (the author, 10 Dec 01:4x: "TTLib.Papers.P11 is best solution...so
+- [x] TTLib 11. THE LAYOUT, FOLDERS AND NAMES (the author, 10 Dec 01:4x: "TTLib.Papers.P11 is best solution...so
       everything changes...this lib is <12hour old"; "let's make it perfect-ish asap, so we can move on"; READMEs
       "your call"). The rule, Mathlib's applied to a library of documents: a module is its file's path; a
       document's namespace is its place (`TTLib.Papers.P11`, `TTLib.Books.Physics`, `TTLib.Course.*`,
@@ -9885,6 +9888,8 @@ map) build on TTLib's concepts; ISS-160 (the app as an interpreter) and ISS-139 
       its `/-! -/` docstring (doc-gen4's, cannot drift). No `Books/P11`: a book includes a paper by citation.
       Steps: the move and the 709 references in 142 files by a one-time script; `make lean-seq`; TTLib/data, the
       export and the app's model regenerated; ttlib-check and the census; docs/LEAN.md's rule, HOWTO.
+      (10 Dec 06:xx, Copilot) DONE: 101 modules build; `make ttlib`, `ttlib-check` (27 papers agree), the census, `make
+      examples`, the export (box 0) all pass; no path or module name in the docs or code names the old layout (scanned).
 - [x] TTLib 12. THE CLAIMS IN SYMBOLS AND THE HOLES (the author, 01:2x on ClinicalPsychology.lean: "what would the
       symbolic form of that lean file look like"; 01:33: "pick the best one ... do both ... an example directory for
       everything"). Built: TTLib/Core/Symbolic.lean, `#symbolic ledger` (each row ❝words❞ [labels], ⊨ □ words only, ⊨ ≡
@@ -9916,7 +9921,19 @@ map) build on TTLib's concepts; ISS-160 (the app as an interpreter) and ISS-139 
       The counts in Lean comments (a scan for 19/20 levels or steps): UniversalSomaticField's dial (`Fin 21`) said "20
       scales" (fixed); the rest are right or quote a document. Left with the dial (desk): RenormalisationGroup's
       `k : Fin 20` (one coupling per level, so 21?) and ScaleUniverse's `ScaleStep` (20), the old ladder.
-- [ ] TTLib 15. THE AUTHOR'S EYE, AS A TEST (the author, 10 Dec 02:5x: "half a uat, half ... a Moriarty ... look
+      (10 Dec 06:xx, Copilot) The judge after the full build: 376 citations (the documents and the Lean's comments), 50
+      disagree. None from the layout move. Fixed: SwarmPropagator's obligations (`jam_resistant`, optimality as
+      `greens_achieves_minimum_energy` from `GreenMinimises`), Benchmark's `propagator_beats_classical`, and the
+      computer-science book's "an axiom for global optimality" (a hypothesis since 28 Nov). About 25 are the judge's
+      reach, not faults: sherlock's own package (Inst.up, the DSL, the Usm data), Python names (`build_kb`,
+      `merge_vocabulary`), YAML fields (`response_time`, `hud_equation`), Cyc constants, row ids. Some are the extractor
+      misreading the prose: "This is NOT an axiom", "as an axiom it added nothing", the obligations a comment calls pending.
+      Left, older comments naming what is not there: LimbicTunnel (`barrier_monotone` "proved analytically",
+      `quant_exp_1_formal`, `P2.run`), MovieFacts' `drift_pinned`, BFSSIsomorphism's `somaField_bfss_iso`,
+      ScaleUniverse's `ScaleStep.BiologicalAxon` and physlib's `FLRW.FriedmannEquation`, Hopfield's
+      `Matrix.toBilinearForm` (Mathlib's name moved?), Fishing/Expansion's `omega_DM_invariant`. Then the judge's reach
+      (load sherlock's package for sherlock/ files; skip a name in a negated sentence).
+- [x] TTLib 15. THE AUTHOR'S EYE, AS A TEST (the author, 10 Dec 02:5x: "half a uat, half ... a Moriarty ... look
       for python, yaml ... check in comments for old, stale stuff ... does it look wrong ... does it look
       professional ... easy to spot"; "i meant yaml FILES and py FILES"). Built (03:0x): sherlock/report/Inventory.lean
       (`make -C sherlock inventory`, bld/sherlock/inventory.md): every .py and .yaml asked of git and sorted by its
@@ -9932,6 +9949,18 @@ map) build on TTLib's concepts; ISS-160 (the app as an interpreter) and ISS-139 
       1,825 lines over 100 characters (style, not stale).
       Looks, for the author (U's top level is tidy otherwise): `Part2/` (the Atlas and the textbook; a name left from the
       old book structure) and `prj/` beside `.prj`.
+      (10 Dec 06:xx, Copilot) Run after the full build. Moriarty: 19 of 23 faults caught, all seven Lean-side ones among
+      them; two of its faults refreshed (the C-PTSD figure redrawn on 9 Dec; the law book's date now `{{When}}`); the two
+      expected blind spots stay DOTs (a typed count, a stale sorry count in prose); two misses are new (the box below).
+      Fixed on the way: the inventory read and wrote relative to where it ran (0 files from sherlock/; now from the
+      repository's root); sherlock/Makefile defined `usm` twice, ISS-160's silently overriding ISS-127's (that one is
+      `usm-options` now; `usc.py make`: 0 promised targets missing).
+- [ ] TTLib 16. THE LEDGER'S TWO MISSES (Moriarty, 10 Dec): `axiom-called-proved` (the philosophy book's row 27 made to
+      call `quant_exp_1` a kernel-checked theorem) and `proved-called-sorry` (the formal-mathematics book's
+      `brainStemActivatesContagion` row made to say `sorry`) change nothing, though the judge has `quant_exp_1` as an
+      axiom: the extractor's reading of a table row's status. Check also that an event id such as `no-true-theorem` in
+      `{{When}}` is not read as a status word. And TTLib/Core/Contract.lean's docstring names `make -C sherlock usm` for
+      UsmData: `usm-options` now (left until the next change to Contract.lean, which rebuilds most of TTLib).
 - [x] TTLib 14. THE HISTORY AS FACTS (the author, 10 Dec 02:00, reading the philosophy book's "How It Was Made",
       dated in three places: "as this is the history of T-T...should a lot go into TTLib as meta info?"). Agreed
       (Copilot's line): the dated, checkable events into `TTLib.History` (Sherlock built, the last sorries closed,

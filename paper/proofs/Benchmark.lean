@@ -24,7 +24,7 @@ which models can reach the *awe* attractor (musicalAwePattern)?
   Model D — FM-HN USF 2026: limbic β modulation + WKB tunnelling gate.
                              Reaches awe in ONE gate application.
 
-The O(N²) complexity theorem (`onN2_lt_onNK` in SwarmPropagator.lean)
+The O(N²) complexity theorem (`propagator_beats_classical` in SwarmPropagator.lean)
 proves the single-step cost is strictly lower than K-round iteration.
 This file shows it running.
 -/

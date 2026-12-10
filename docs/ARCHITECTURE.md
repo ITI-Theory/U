@@ -74,7 +74,7 @@ the documents (papers, books) ──► affidavits (claims) ──► the ledger
   DOMAINS. What USM shows and how: [USM.md](USM.md).
 - **The visual audit** (`sherlock/appaudit.py`, `make -C sherlock app-audit`): the app's screens photographed, read
   (OCR) and checked in Lean; with the visual grammar (`make -C sherlock grammar`), the contract (`make -C sherlock
-  contract`: the core's concepts against what the app shows) and the USM as a model (`make -C sherlock usm`).
+  contract`: the core's concepts against what the app shows) and the USM's options (`make -C sherlock usm-options`; the USM's model itself is `make -C sherlock usm`, ISS-160).
 
 ## Around it: the editors, the start, the other minds
 

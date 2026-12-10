@@ -69,12 +69,12 @@ precisely the domain of G. A swarm is the field's brane projection onto the
 
 PROOF OBLIGATIONS:
 
-  1. `greens_achieves_consensus`  — G · s converges to the consensus state
-                                    (requires variational calculus / PDE theory)
-  2. `optimality`                 — G · s is the minimum-energy coordination
-                                    (requires convex optimisation theory)
-  3. `jam_resistance`             — without message passing, jamming has no effect
-                                    (follows from K=1 trivially)
+  1. consensus                    — G · s converges to the consensus state
+                                    (not yet in Lean; requires variational calculus / PDE theory)
+  2. optimality                   — `greens_achieves_minimum_energy`, proved from the hypothesis
+                                    `GreenMinimises` (proving that for the field energy is the obligation)
+  3. `jam_resistant`              — without message passing, jamming has no effect
+                                    (proved: K=1, `rfl`)
 
 -/
 
