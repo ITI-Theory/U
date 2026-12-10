@@ -13809,3 +13809,30 @@ local-rag): a local AI model over the 20 books, e.g. to ask how the theory diffe
 prices. NotebookLM is H-AL over the books meanwhile.
 
 - [ ] When a GPU is affordable: choose the model and the index over the books and papers; H-AL's questions as its test.
+
+## ISS-168: Help everywhere, and the documents one click away — OPEN
+{{Tags area.app}}
+{{Fields date.created=2026-12-10, date.start=, date.end=, epic=}}
+
+**The author, 10 Dec 23:10–23:32:** a release essential, built in a USM session. Help in three steps: the tab's hover
+(already there), then a "?" on every panel that dims it and draws numbered boxes over its controls with the key below
+(Microsoft Flight Simulator's style; labels on lines where boxes would hide a 3D view), then MOTHER's help on the same
+entry. "Help is a gift", and not only for beginners. In the USM, links to the documents that matter, where reasonably
+possible, to the HTML or the PDF (a setting, or chosen when opened); the Library holds the HTML too. The links go in the
+"?", so the screens stay clean. The HTML's advantage: it can show every visualization of an equation, not only the
+book's choice.
+
+**Copilot's plan:** one source for each help entry (data, never typed into the UI), read by both MOTHER and the "?";
+each control carries its entry's id, so the boxes follow the layout; the links are computed, not typed: TTLib already
+knows which documents cite which equation, level and value (the ledger), so a "?" lists them, with stable anchors in
+the HTML. The HTML and PDF say the same text (Sherlock reads both); the HTML adds an "all views" part per equation. An
+app check fails on a control without help, or help pointing to a control that is gone.
+
+- [ ] Documents first (they change the documents): stable anchors in the HTML builds (equations, sections, levels);
+      the index from TTLib ids to documents and anchors; the PDF's named destinations to match.
+- [ ] The HTML in the Library beside the PDF; the setting (HTML or PDF) and the choice when opening.
+- [ ] The HTML's "all views" part per equation, from the visualizations' registry.
+- [ ] Help entries as data, one per control; MOTHER's help reads them.
+- [ ] The "?" on every panel: numbered boxes and the key, labels on lines for 3D views, the documents' links, "ask more"
+      (MOTHER).
+- [ ] The app check: every control has its help, every entry its control.
