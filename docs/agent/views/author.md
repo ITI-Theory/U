@@ -30,8 +30,7 @@ sort: manual
 - ISS-132: Register The Evolution and Background
 - ISS-133: the title
 - ISS-124: is the hook the author's method only
-- ISS-081: the 16 loose ends
-- ISS-081: ISS-135's nine ideas
+- ISS-135
 - ISS-081: the boxes that say "queued here
 - ISS-081: route the threads of the chats
 - ISS-081: add `lib/format/usc-tags.lua`

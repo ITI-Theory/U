@@ -8,11 +8,12 @@ import Lean
 /-!
 # Sherlock's ledger judge (root package)
 
-Reads `bld/sherlock/ledger-claims.json` (`sherlock/ledger.py extract`):
+Reads `bld/sherlock/ledger-claims.json` (`sherlock/ledger.py extract`; with `SHERLOCK_LEDGER=ledger-lean`, the Lean
+comments' ledger, `ledger-lean-claims.json`):
 names that documents cite, as `Module.name` or a bare name. Loads one programme module (`SHERLOCK_MODULE`; one Lean process per module,
 so memory stays bounded, and some modules cannot share an environment:
 OSforGFF and Physlib both define `SpaceTime`), resolves the cited names declared
-there, and writes `bld/sherlock/ledger/<Module>.json`: the resolved name, its
+there, and writes `bld/sherlock/ledger/<Module>.json` (or `ledger-lean/`): the resolved name, its
 kind and the axioms it rests on (`sorryAx` shows a sorry). Library names (Mathlib) are resolved too, bare ones by their last component. Python extracts and reports, Lean decides (Sherlock epic, D5).
 Run by `sherlock/ledger.py judge` from the repository root.
 -/
@@ -52,7 +53,8 @@ def result (env : Environment) (cited : String) (n : Name) (mod : String) : IO J
   let some modStr ← IO.getEnv "SHERLOCK_MODULE"
     | throw (IO.userError "set SHERLOCK_MODULE (sherlock/ledger.py judge does)")
   let mod := modStr.toName
-  let text ← IO.FS.readFile "bld/sherlock/ledger-claims.json"
+  let ledger := (← IO.getEnv "SHERLOCK_LEDGER").getD "ledger"
+  let text ← IO.FS.readFile s!"bld/sherlock/{ledger}-claims.json"
   let items ← IO.ofExcept ((← IO.ofExcept (Json.parse text)).getArr?)
   let mut wanted : Array String := #[]
   for item in items do
@@ -106,6 +108,6 @@ def result (env : Environment) (cited : String) (n : Name) (mod : String) : IO J
     if i == idx then
       if let some (.axiomInfo _) := env.find? n then
         axioms := axioms.push (Json.mkObj [("name", toString n), ("kind", "module-axiom"), ("module", modStr)])
-  IO.FS.createDirAll "bld/sherlock/ledger"
-  IO.FS.writeFile s!"bld/sherlock/ledger/{modStr}.json" (Json.pretty (Json.arr (found.toArray.map (·.2) ++ axioms)))
+  IO.FS.createDirAll s!"bld/sherlock/{ledger}"
+  IO.FS.writeFile s!"bld/sherlock/{ledger}/{modStr}.json" (Json.pretty (Json.arr (found.toArray.map (·.2) ++ axioms)))
   IO.println s!"ledger judge {modStr}: {found.size} of {wanted.size} names resolved here"

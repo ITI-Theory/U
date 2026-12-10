@@ -2,7 +2,8 @@
 
     python sherlock/ledger.py extract [paper/soma/<doc>/<doc>.md ...] # -> bld/sherlock/ledger-claims.json
                                        # (no files: every document with an affidavit)
-    python sherlock/ledger.py extract --lean                           # the Lean's own comments and docstrings
+    python sherlock/ledger.py extract --lean                           # the Lean's own comments and docstrings, a
+                                       # ledger of its own: judge --lean, report --lean (bld/sherlock/ledger-lean*)
     python sherlock/ledger.py judge                                    # -> bld/sherlock/ledger/<Module>.json
     python sherlock/ledger.py report                                   # -> bld/sherlock/ledger.md
 
@@ -24,6 +25,7 @@ from pathlib import Path
 
 U = Path(__file__).resolve().parents[1]
 OUT = U / "bld" / "sherlock"
+LEDGER = "ledger"  # the documents' ledger; "ledger-lean" for the Lean's own comments (--lean)
 NAME = re.compile(r"`((?:[A-Z][A-Za-z0-9_]*\.)*[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*)`")
 ABSENT = re.compile(r"does not (exist|have)|doesn't (exist|have)|no such|not in (current )?Mathlib|not in the (programme's )?Lean|does not contain", re.I)
 CLAIMS = [("axiom", re.compile(r"\baxiom", re.I)), ("sorry", re.compile(r"\bsorry|\bproof debts?\b", re.I)),
@@ -260,9 +262,9 @@ def extract(files: list[str]) -> int:
                     said = "module"
                 items.append({"doc": doc, "file": f, "line": i, "name": n, "said": said or "cited", "text": line.strip()[:200]})
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "ledger-claims.json").write_text(json.dumps(items, indent=1, ensure_ascii=False),
+    (OUT / f"{LEDGER}-claims.json").write_text(json.dumps(items, indent=1, ensure_ascii=False),
                                             encoding="utf-8", newline="\n")
-    print(f"bld/sherlock/ledger-claims.json: {len(items)} citations of Lean names in {len(files)} documents")
+    print(f"bld/sherlock/{LEDGER}-claims.json: {len(items)} citations of Lean names in {len(files)} documents")
     return 0
 
 PROOFS = U / "paper" / "proofs"
@@ -273,7 +275,7 @@ def judge() -> int:
     the Module. prefix if given, else modules whose source declares it."""
     import os
     import subprocess
-    claims = json.loads((OUT / "ledger-claims.json").read_text(encoding="utf-8"))
+    claims = json.loads((OUT / f"{LEDGER}-claims.json").read_text(encoding="utf-8"))
     sources = {f.stem: f.read_text(encoding="utf-8") for f in PROOFS.glob("*.lean")}
     # the publications' model (TTLib/, ISS-141): a module is judged when a citation names it (`TTLib.Papers.P13.cold_limit`);
     # bare names are looked for in paper/proofs only, so the hundred-odd TTLib modules are not all loaded
@@ -291,9 +293,9 @@ def judge() -> int:
         mods.update(m for m, src in sources.items() if decl.search(src))
     if not mods:
         mods = {"UniversalSomaticField"}  # still resolve library names
-    shutil.rmtree(OUT / "ledger", ignore_errors=True)
+    shutil.rmtree(OUT / LEDGER, ignore_errors=True)
     for m in sorted(mods):
-        env = dict(os.environ, SHERLOCK_MODULE=m, LEAN_NUM_THREADS="2")
+        env = dict(os.environ, SHERLOCK_MODULE=m, SHERLOCK_LEDGER=LEDGER, LEAN_NUM_THREADS="2")
         r = subprocess.run(["lake", "env", "lean", "sherlock/Ledger/Judge.lean"], cwd=U, env=env,
                            capture_output=True, text=True)
         lines = [l for l in (r.stdout + r.stderr).splitlines() if "OSforGFF" not in l]
@@ -359,10 +361,10 @@ def report() -> int:
     TRIVIAL.update(trivial_names())
     ok = accepted()
     errors: list[str] = []  # compiler style: path:line: error: message (VS Code links them)
-    claims = json.loads((OUT / "ledger-claims.json").read_text(encoding="utf-8"))
+    claims = json.loads((OUT / f"{LEDGER}-claims.json").read_text(encoding="utf-8"))
     results: dict[str, dict] = {}
     module_axioms: dict[str, list[str]] = {}
-    for f in sorted((OUT / "ledger").glob("*.json")):
+    for f in sorted((OUT / LEDGER).glob("*.json")):
         for r in json.loads(f.read_text(encoding="utf-8")):
             if r.get("kind") == "module-axiom":
                 module_axioms.setdefault(r["module"], []).append(r["name"])
@@ -401,16 +403,20 @@ def report() -> int:
             out.append(f"- axioms in the cited modules the document never calls axioms: "
                        + ", ".join(f"`{a}`" for a in silent))
         out.append("")
-    (OUT / "ledger.md").write_text("\n".join(out), encoding="utf-8", newline="\n")
-    (OUT / "ledger.txt").write_text("\n".join(errors) + ("\n" if errors else ""), encoding="utf-8", newline="\n")
+    (OUT / f"{LEDGER}.md").write_text("\n".join(out), encoding="utf-8", newline="\n")
+    (OUT / f"{LEDGER}.txt").write_text("\n".join(errors) + ("\n" if errors else ""), encoding="utf-8", newline="\n")
     for e in errors:
         print(e)
-    print(f"bld/sherlock/ledger.md: {len(claims)} citations, {bad} disagree with the Lean")
+    print(f"bld/sherlock/{LEDGER}.md: {len(claims)} citations, {bad} disagree with the Lean")
     return 0
 
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if "--lean" in sys.argv[2:]:
+        # the Lean comments' ledger is its own, so it never overwrites the documents' judgments (10 Dec: it did, and
+        # every name the documents cite read as missing)
+        LEDGER = "ledger-lean"
     if cmd == "extract":
         sys.exit(extract(sys.argv[2:]))
     if cmd == "judge":

@@ -4131,12 +4131,13 @@ other work.
 - [x] (ISS-120) Push today's commits (U main, Dist, Me); decide on ISS-116's marker in the public
       history (commit 86181e5): rewrite or leave.
       (1 Dec 15:4x, the author's DEV decisions, form 1: everything is pushed; ISS-116's marker left in the history)
-- [ ] (ISS-126, 27 Nov) the 16 loose ends (Me/chats/triage.md). Copilot's suggestion: an issue each for real-
+→ (ISS-126, 27 Nov) the 16 loose ends (Me/chats/triage.md). Copilot's suggestion: an issue each for real-
       quantum (QUANT-EXP-1 on hardware) and local-rag (an offline H-AL over the books); queue conditions-in-
       music and score-to-definition to the audio work (ISS-118/120); park the art (exhibition, eiger-drones,
       eiger-laser, north-face-concerto, wand-cube) together under one issue for the shows; discard or park the
       rest (diagnosis-proof, semantic-db, body-double-tool, swarm-flows, future-domains, ttheory-in-the-sky,
       theory-areas) as the author sees fit.
+      (10 Dec: a pointer now; each idea has its proposal under its box in ISS-135, decided there one by one.)
 - [ ] (ISS-126, 27 Nov) the bait (`make -C sherlock fishing`): which open assumptions to fish next; whether
       D5-8 carry fields in the bulk (KK-1: then R is below tens of microns) or on a brane; whether the
       budget's fractions are today's values only (COSMO-3), and the missing 1/22 (COSMO-2). Recommendation (27
@@ -4300,12 +4301,13 @@ other work.
 - [ ] desk: (29 Nov 21:5x, Copilot) The chats' threads now point at an issue that holds them: the boxes that say
       "queued here from the chats" (`HAL usc issues overnight`). Each: do it there, or route it (implemented,
       parked, discarded). Copilot's guess: read them as they come up in each issue's own work, not in one sitting.
-- [ ] desk: (29 Nov 23:4x, Copilot) ISS-135's nine ideas written in on 29 Nov from `usc.py gaps` (the other 16 have their
+→ desk: (29 Nov 23:4x, Copilot) ISS-135's nine ideas written in on 29 Nov from `usc.py gaps` (the other 16 have their
       guesses in the loose-ends box above). Copilot's guess for each, a word to accept or change: mtheory-counterpoint
       -> ISS-134 (a Background entry beside BRECVEMA); type-cruising -> park; executive-paralysis -> ISS-105 (beside
       fight, flight and freeze in the poke table); sen-thesis -> park (an audience, after the release);
       intelligence-levels and mirrored-intelligence -> ISS-127 (USM's mirrored dimensions); compare-mode -> ISS-134
       (asking one's own AI); vocative-oo -> park; repl-modelling -> ISS-141 (the sherlock binary).
+      (10 Dec: a pointer now; each idea has its proposal under its box in ISS-135, decided there one by one.)
 - [x] (1 Dec 15:4x, the author: "anything that needs me is UAT or DEV ... if dev, we need to sort ASAP ... no uat until
       either DEV is finished OR I change my mind") The waterfall, from now: what needs the author is DEV (a decision or
       his own making, sorted first) or UAT (a look at what is built, after DEV; low priority where only bug fixes are
@@ -9065,6 +9067,7 @@ Evolution still shows each. Copilot's suggestion: B.
 
 USF:
 - [ ] Study the tectonic region of Glarus: video of the rock strata (Phase Dot 20260506_05, glarus-strata)
+      (10 Dec, Copilot proposes) PARK, after the release: the GLARUS terrain page is built; the strata's video is a film's job (ISS-125's scenes).
 - [x] Migrant flows related to the swarm and estuary work in the papers: a new paper? (20260801_144037, swarm-flows)
       DECIDED (9 Dec 01:26, the author, in chat): A, a section in P16, "migration as a propagating front", on P16's own
       equation (1) at the regional scale (it already covers the swarm, Scale 8); P19 cited as related work only (P16
@@ -9077,44 +9080,70 @@ USF:
       predicted). "A model of flows, never a claim about people" in its first paragraph; P19 cited as related work
       (its bib entry now carries its DOI, 10.5281/zenodo.21874622); a line each in the abstract and introduction.
 - [ ] Run the tunnelling code tested on a simulated quantum computer on a real one (20260930_221057, real-quantum)
+      (10 Dec, Copilot proposes) PARK, after the release, then an issue of its own: P2's simulated run stands as the evidence until hardware time is paid for.
 - [ ] The Eiger North Face as the mirror for a laser measuring the valley's wobble (20261101_161018, eiger-laser)
+      (10 Dec, Copilot proposes) PARK with the shows (one issue for the Eiger and the exhibitions, after the release).
 - [ ] Complexity theory, information theory (20261118_215825, theory-areas)
+      (10 Dec, Copilot proposes) CLOSE: covered by the Complex Systems and Computing books (information, complexity).
 - [ ] Trauma in the universe's history: the early epochs as a one-way window, U(0) against Me(0) (20260605_204722, universe-trauma)
+      (10 Dec, Copilot proposes) PARK to ISS-083 (an idea for a later paper; U(0) against Me(0) is speculative).
 
 USM:
 - [ ] A bash CLI that plays the body double, with text to speech (20260614_191425, body-double-tool)
+      (10 Dec, Copilot proposes) CLOSE: a personal tool, not [T]-Theory (or keep it in Me's own notes).
 - [ ] The 196-player orchestra in the air: a portaledge on the Eiger's North Face with 196 speaker drones as the
       orchestra, the line for a paper (20260718_203907, eiger-drones); and 196 helicopters with musicians, the
       orchestra on a roller coaster, a thought experiment for the swarm paper (20260605_204722,
       helicopter-orchestra). MERGED (9 Dec, the end-of-night review): two boxes for one idea; the 196-player set-up
       itself is left in ISS-118 (score-196).
+      (10 Dec, Copilot proposes) PARK with the shows.
 - [ ] The 20 zoom levels as projected scenes with equation-driven sound: an exhibition, '[T]-Theory: from foam to field' (20260825_025816, exhibition)
+      (10 Dec, Copilot proposes) PARK with the shows: the 20 levels in the Soma Machine are its content when it comes.
 - [ ] A virtual wand (a 6D mouse) in a 2.5 m holo-gauze cube; the wand as a camera into the fractal body, other physics per scale (20260830_150157, wand-cube)
+      (10 Dec, Copilot proposes) PARK with the shows.
 - [ ] Seeing GR in action; T-Theory's stronger fluctuation towards the edge of the universe; cosmic 'trauma' (systems reorganising after a collision) for the app's poke (20261031_232755, ttheory-in-the-sky)
+      (10 Dec, Copilot proposes) PARK, after the release: the poke's cosmic trauma is a USM feature for later (ISS-160 stage C).
 - [ ] The valley as strings and the North Face as the soundboard: the cosmos and the Eiger as instruments; the North Face concerto (20261101_161018, north-face-concerto)
+      (10 Dec, Copilot proposes) PARK with the shows.
 - [ ] Separate the music from its abstract emotional definition; reverse-engineer the definition from a film score (Pulp Fiction's surf music) (20261109_001116, score-to-definition)
+      (10 Dec, Copilot proposes) QUEUE to ISS-164 (the audio framework), Ableton's, after the release.
 - [ ] Inject the papers' C-PTSD, autism and ADHD field changes into the generated music (from poetry) (20261109_001116, conditions-in-music)
+      (10 Dec, Copilot proposes) QUEUE to ISS-164: the River Film's sliders already do it for the film; the music from poetry is the audio work's.
 - [ ] An exhibition that explains nothing: aligned to the visitor, then the music shifted to a C-PTSD baseline with the original still heard (20260605_204722, try-this-exhibition)
+      (10 Dec, Copilot proposes) PARK with the shows.
 - [ ] Morph a genre into another (punk to surf) and songs into each other like a DJ, driven by the field (20260605_204722, genre-morph)
+      (10 Dec, Copilot proposes) QUEUE to ISS-164 (Traktor and Live's job), after the release.
 
 USC:
 - [ ] A doctor's diagnosis as a proof from states and facts (20260511_020410, diagnosis-proof)
+      (10 Dec, Copilot proposes) CLOSE: a diagnosis as a proof sits against "not medical advice"; Sherlock's affidavits already prove documents, not people.
 - [ ] What the semantic database does (20260515_235128, semantic-db)
+      (10 Dec, Copilot proposes) CLOSE: answered by what was built: the KB in Lean (NextKB, Sherlock), docs/SHERLOCK.md.
 - [ ] A local AI model (RAG) over the 20 books, e.g. to ask how the theory differs from Einstein's; parked for the GPU prices (20261106_112758, local-rag)
+      (10 Dec, Copilot proposes) PARK, after the release (GPU prices); NotebookLM is H-AL over the books meanwhile.
 - [ ] Hunger and the will to survive: the literature, and the drive defined in H-AL (20260605_204722, will-to-survive)
+      (10 Dec, Copilot proposes) PARK: a paragraph for a paper's next version (the drives), your words.
 
 Ops:
 - [ ] 25-50 new domains as future work (marketing, journalism, vet, sales, acting) (20260817_173527, future-domains)
+      (10 Dec, Copilot proposes) PARK, after the release: the fifteen domain books are the release.
 - [ ] A bridge between M-theory and acoustic counterpoint (Catherine Schmidt-Jones); diagrams of manifolds for lay
       readers; implications (20260516_230924, mtheory-counterpoint; written in 29 Nov from `usc.py gaps`)
+      (10 Dec, Copilot proposes, as on 29 Nov) QUEUE to ISS-134: a Background entry beside BRECVEMA.
 - [ ] Type poaching or type cruising: a type astronaut in the typeverse (20260516_230924, type-cruising; written in
       29 Nov from `usc.py gaps`)
+      (10 Dec, Copilot proposes) PARK to ISS-083 (someday; a playful image of the typeverse).
 - [ ] Executive paralysis beside fight, flight and freeze; waiting for someone to push (20260614_191425,
       executive-paralysis; written in 29 Nov from `usc.py gaps`)
+      (10 Dec, Copilot proposes, as on 29 Nov) QUEUE to ISS-105: beside fight, flight and freeze in the poke table (and a line in the
+      clinical psychology book, in your words).
 - [ ] A teacher learning T-Theory; a master thesis on C-PTSD for SEN teachers; using the work in a primary school
       (20260717_100350, sen-thesis; written in 29 Nov from `usc.py gaps`)
+      (10 Dec, Copilot proposes) PARK to ISS-137 (the work out into the world, after the release).
 - [ ] Intelligence at levels where it should not naturally exist; God as the feeling of togetherness
       (20260817_173527, intelligence-levels; written in 29 Nov from `usc.py gaps`)
+      (10 Dec, Copilot proposes) QUEUE to ISS-160 (the mirrored dimensions; ISS-127 closed into it), with ISS-163's plug
+      (self-talk) answering where a mind is claimed; PARK "God as togetherness" to the philosophy book's next edition.
 - [x] The three extra dimensions of intelligence at every level, mirrored: academic substance? (20260825_025816,
       mirrored-intelligence; written in 29 Nov from `usc.py gaps`)
       DECIDED (9 Dec 01:22, the author, in chat): A, folded into ISS-163: the MIRROR reading of the subject model (every
@@ -9127,6 +9156,7 @@ Ops:
       notebook beside MOTHER's: `HAL mother ask "q" --compare` prints both and what [T]-Theory adds.
 - [ ] Object orientation as the vocative ('door, close'); Smalltalk; a formal theory of OO (20261025_160728,
       vocative-oo; written in 29 Nov from `usc.py gaps`)
+      (10 Dec, Copilot proposes) PARK: the Computing book's next edition.
 - [x] A big Lean model in a REPL: a user starts modelling something, easily (20261127_033130, repl-modelling;
       written in 29 Nov from `usc.py gaps`)
       (9 Dec, the end-of-night review) ROUTED to ISS-142 (`chats.py route ... queued ISS-142`): it is that issue's design
@@ -9449,9 +9479,9 @@ then one paper and the app.
       the HUD and STATE DYNAMICS while it splits the view (not saved: the reader's layout comes back after, panels.js
       `minimise`); WHEREAMI sits in the top bar beside ROLE and folds to its prompt while a question is open.
 
-## ISS-139: The web closes: every document and every make target under USC — IN-PROGRESS
+## ISS-139: The web closes: every document and every make target under USC — CLOSED
 {{Tags area.sherlock, area.release}}
-{{Fields date.created=2026-11-27, date.start=2026-11-27, date.end=, epic=ISS-132-big-bang}}
+{{Fields date.created=2026-11-27, date.start=2026-11-27, date.end=2026-12-10, epic=ISS-132-big-bang}}
 
 **Author, 27 Nov 19:42:** "PAPERS.yaml ... is that under the full umbrella of sherlock? and, what other files should
 be part of this new web? we got them all covered?"; 19:44: "and usc on the makefiles ... if X is never actually
@@ -9569,6 +9599,9 @@ registry 1 of 1. Outside U, not yet: the org page and Dist's README.
       box 9): the scale levels (21, TTLib), the section (8), the threshold (0.71) and P11's ranks (1e5, 1e7) were
       settled on 9 Dec, the values report now from the affidavits' Lean records (bld/sherlock/values.md).
       (10 Dec 05:xx, Copilot) DONE: 0 of 257 differ, the Dist three gone with its READMEs' pointers (box above).
+
+**Closed 10 Dec 2026 (Copilot):** every box done: the documents and make targets under USC (`usc.py make`: 0 promised
+targets missing), the values agree (0 of 257 differ). Left only Sector V's path, the author's word, on the desk (ISS-081).
 
 ## ISS-140: Releases: an id in every artefact, a manifest, the models as a library, what's new — OPEN
 {{Tags area.release, area.sherlock}}
@@ -9961,6 +9994,12 @@ map) build on TTLib's concepts; ISS-160 (the app as an interpreter) and ISS-139 
       axiom: the extractor's reading of a table row's status. Check also that an event id such as `no-true-theorem` in
       `{{When}}` is not read as a status word. And TTLib/Core/Contract.lean's docstring names `make -C sherlock usm` for
       UsmData: `usm-options` now (left until the next change to Contract.lean, which rebuilds most of TTLib).
+      (10 Dec 16:xx, Copilot) FOUND: not the extractor. Both rows are read right (the planted row reads `kernel-checked`).
+      My night run of `extract --lean` and its judge wrote the same files as the documents' ledger and wiped their
+      judgments, so every name the documents cite read as missing (422 "disagree"); a fault on a missing name changes
+      nothing. Fixed: the Lean comments' ledger is its own (`--lean` on extract, judge and report:
+      bld/sherlock/ledger-lean*; Judge.lean reads SHERLOCK_LEDGER). Left: the documents' judge, running again, then
+      Moriarty to confirm both are caught; Contract.lean's docstring.
 - [x] TTLib 14. THE HISTORY AS FACTS (the author, 10 Dec 02:00, reading the philosophy book's "How It Was Made",
       dated in three places: "as this is the history of T-T...should a lot go into TTLib as meta info?"). Agreed
       (Copilot's line): the dated, checkable events into `TTLib.History` (Sherlock built, the last sorries closed,
