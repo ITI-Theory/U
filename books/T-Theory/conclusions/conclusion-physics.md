@@ -18,13 +18,19 @@ Four technical advances are recorded in this volume that deserve highlighting fo
 
 ## Open Questions for Physicists
 
-The framework opens three classes of problems that the physics community is better positioned to address than any other.
+The framework opens four classes of problems that the physics community is better positioned to address than any other.
 
 **Compactification geometry.** The coupling constants of the somatic field are proposed to be determined by the moduli geometry of the $G_2$ compactification (open). Computing them from first principles requires control over the moduli space metric at a level that current string phenomenology has not achieved. This is a string theory problem.
 
 **Field detection.** Designing an instrument that couples directly to the somatic tensor components — rather than to its electromagnetic projection — requires understanding the tensor symmetry group and constructing a sensor that transforms appropriately under the relevant symmetry. This is an experimental physics problem.
 
 **Renormalisation.** The USF Lagrangian has not been fully renormalised. The one-loop corrections, the running of the coupling constants, and the ultraviolet behaviour of the theory are open questions. They are tractable by the methods of quantum field theory, but the calculation has not been done.
+
+**The early universe as a memory.** The trauma kernel describes how an early, strong event shapes a field's later
+landscape: a one-way window, read forward only. At the cosmic scale the question is whether the universe's early epochs
+leave the same kind of imprint on its present state as an early wound leaves on a person's, the universe's initial
+state against a person's (U(0) against Me(0)). Until a quantity can be computed on both sides and compared, this is an
+analogy, offered as a question and not as a result.
 
 ## The Enlarged Physics
 

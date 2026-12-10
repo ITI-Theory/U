@@ -5193,6 +5193,10 @@ territory breaks (the lesson of the identity axioms, ISS-063, at the scale of th
 {{Tags area.books, area.app}}
 {{Fields date.created=2026-10-14, date.start=, date.end=, epic=}}
 
+**The author, 10 Dec 20:45 (the review):** "gallery ships, yep ... default answer is yes ... big bang": the Gallery view
+ships on Monday 14 Dec (the big bang). 20:48: "art book is in the release ... yes": the printed book too (the proof
+read, the cut, the shoot, Lulu's cover: the author's, by Monday).
+
 Author, 14 Oct 17:16: an art book, perhaps in this release. Two clocks: the programme's own
 development time is the main stream (early pictures raw, pencil, as Penrose draws; the pink and
 blue of the programme already there, faintly, fitting in but not quite; growing towards the end);
@@ -5960,6 +5964,9 @@ grammar's three gaps closed by it.
       has them as basins, minigolf3d.js, not as propagators).
       MERGED here (9 Dec, the end-of-night review): the G1 box of 29 Nov that listed this thread as "not yet written
       in", the same thread twice.
+- [ ] (from ISS-135, the review 10 Dec; 20260614_191425 executive-paralysis) EXECUTIVE PARALYSIS beside fight, flight and
+      freeze: waiting for someone to push. In the poke table as a fourth response the poke can show; one line in the
+      clinical psychology book, the author's words.
 
 ## ISS-106: Where could [T]-Theory have an impact? Einstein, wormholes, and a casino survey — CLOSED
 
@@ -6466,10 +6473,10 @@ Out of scope for the 21st (kept open, not blockers): ISS-105's levels-view shell
 ISS-107 the films, ISS-112 the clock, ISS-111 the voice.
 - [x] (27 Nov) The chats' threads queued here (`chats.py route`, checked against this issue): 20261006_190130 release.
 
-## ISS-115: Externalising emotions: what Sherlock needs before a piece can carry them — OPEN
+## ISS-115: Externalising emotions: what Sherlock needs before a piece can carry them — CLOSED
 
 {{Tags area.sherlock, area.art}}
-{{Fields date.created=2026-10-16, date.start=, date.end=, epic=ISS-055-sherlock}}
+{{Fields date.created=2026-10-16, date.start=, date.end=2026-12-10, epic=ISS-055-sherlock}}
 
 Author, 16 Oct 19:20: "if I write a small story (done) and I want to externalise my emotions, have
 I done enough? ... if we use the Soma Machine to modify a piano (e.g. Scaler 3), does that fulfil my
@@ -6516,7 +6523,9 @@ What it cannot check, so what is needed (then choose the music option):
       voice; the answer heard by Whisper large-v3 on this GPU): "Yes, I think that's fine. Thanks for
       asking." registry/scores/river-film.yaml `attested`; `make -C sherlock provenance`: the author's,
       attested. Found on the way: YAML reads an unquoted `on:` as True, so the check now accepts both.
-- [ ] Then the options for sound, Copilot's order (the author chooses): (1) the author performs (his
+- [x] Then the options for sound, Copilot's order (the author chooses): (1) the author performs (his
+      (10 Dec 20:48, the author, the review) DECIDED: (1), the author performs ("i perform was the chilling conclusion"):
+      ISS-164's tab 1, his voice, gated; the field shapes it. (2) is the MIDI out already built; (3) and (4) a tab's refinements.
       voice reading the story, or the Soma Machine ridden live: knobs, the heart strap) and the field
       shapes it; (2) the score drives the sound directly (ISS-107 B, the tensor film); (3) existing
       music modified by the trajectory (a piano through Scaler 3, the mix), where the emotion lives
@@ -6548,6 +6557,8 @@ What it cannot check, so what is needed (then choose the music option):
   Sherlock's provenance test it is someone else's material: the emotion lives only in the steering
   (option 3). To check before a published piece: its licence for use in released works. Whether 4
   adds anything needed: open (its MIDI export and browsing, not the model, decide).
+
+**Closed 10 Dec 2026 (the review):** the sound is the author's own performance (option 1), carried by ISS-164's tabs.
 
 ## ISS-116: What is private stays private: Phase Dot, H-AL's answers, the film notes — CLOSED
 
@@ -6918,6 +6929,8 @@ Monday it's symphonic orchestration". The rule, kept in docs/agent/CURRENT.md an
       orchestral presets chosen by the author; bounced by Live.
 - [ ] The versions: the neutral master, then C-PTSD, ASD, ADHD (Phase Plant and Snap Heap per
       instrument, the macros' automation from the viewer's baseline); bounced per version, stems per group.
+      (10 Dec, the review) Also ISS-135's conditions-in-music (20261109_001116): the papers' field changes in the generated
+      music; merged here, the same work.
 - [ ] Live's playhead (it did not run on 18 Oct: the audio engine on the Matrix's virtual ASIO; the MOTU
       8A's own ASIO is the studio's way).
 - [ ] Orchestration: in movement 7 (Fear and Curiosity) the first violins play one bar in 149 (the
@@ -9041,6 +9054,8 @@ the chats are full of, and what a course reader lacks.
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260807_144656
       public-notebook and 20260807_144833 ask-the-theory: built. MOTHER, the public notebook
       (apps/instrument/mother/README.md), 'ask the theory' first in the presence (registry/presence.yaml, ISS-111).
+- [ ] (from ISS-135, the review 10 Dec; 20260516_230924 mtheory-counterpoint) A Background entry beside BRECVEMA: a bridge
+      between M-theory and acoustic counterpoint (Catherine Schmidt-Jones), with diagrams of manifolds for lay readers.
 
 ## ISS-135: Ideas from the chats waiting for a home (the loose ends no issue covered) — OPEN
 {{Tags area.sherlock}}
@@ -9066,8 +9081,8 @@ decided, and one desk box (ISS-081, "decide ISS-135's queue") counts them: 26 ta
 Evolution still shows each. Copilot's suggestion: B.
 
 USF:
-- [ ] Study the tectonic region of Glarus: video of the rock strata (Phase Dot 20260506_05, glarus-strata)
-      (10 Dec, Copilot proposes) PARK, after the release: the GLARUS terrain page is built; the strata's video is a film's job (ISS-125's scenes).
+- [x] Study the tectonic region of Glarus: video of the rock strata (Phase Dot 20260506_05, glarus-strata)
+      (10 Dec 20:50, the review) PARKED: one issue for the shows, ISS-165.
 - [x] Migrant flows related to the swarm and estuary work in the papers: a new paper? (20260801_144037, swarm-flows)
       DECIDED (9 Dec 01:26, the author, in chat): A, a section in P16, "migration as a propagating front", on P16's own
       equation (1) at the regional scale (it already covers the swarm, Scale 8); P19 cited as related work only (P16
@@ -9079,71 +9094,76 @@ USF:
       routes, not a fall in the total), and the test (monthly crossing counts by route; k and v fitted, a later change
       predicted). "A model of flows, never a claim about people" in its first paragraph; P19 cited as related work
       (its bib entry now carries its DOI, 10.5281/zenodo.21874622); a line each in the abstract and introduction.
-- [ ] Run the tunnelling code tested on a simulated quantum computer on a real one (20260930_221057, real-quantum)
-      (10 Dec, Copilot proposes) PARK, after the release, then an issue of its own: P2's simulated run stands as the evidence until hardware time is paid for.
-- [ ] The Eiger North Face as the mirror for a laser measuring the valley's wobble (20261101_161018, eiger-laser)
-      (10 Dec, Copilot proposes) PARK with the shows (one issue for the Eiger and the exhibitions, after the release).
-- [ ] Complexity theory, information theory (20261118_215825, theory-areas)
-      (10 Dec, Copilot proposes) CLOSE: covered by the Complex Systems and Computing books (information, complexity).
-- [ ] Trauma in the universe's history: the early epochs as a one-way window, U(0) against Me(0) (20260605_204722, universe-trauma)
-      (10 Dec, Copilot proposes) PARK to ISS-083 (an idea for a later paper; U(0) against Me(0) is speculative).
+- [x] Run the tunnelling code tested on a simulated quantum computer on a real one (20260930_221057, real-quantum)
+      (10 Dec 21:07, the review) An issue of its own, after the release: ISS-166.
+- [x] The Eiger North Face as the mirror for a laser measuring the valley's wobble (20261101_161018, eiger-laser)
+      (10 Dec 20:50, the review) PARKED: one issue for the shows, ISS-165.
+- [x] Complexity theory, information theory (20261118_215825, theory-areas)
+      (10 Dec 20:59, the review) CLOSED: covered by the Complex Systems and Computing books.
+- [x] Trauma in the universe's history: the early epochs as a one-way window, U(0) against Me(0) (20260605_204722, universe-trauma)
+      (10 Dec 21:13, the review) CLOSED: written into the physics book's conclusion, an open question ("The early universe as a memory").
 
 USM:
-- [ ] A bash CLI that plays the body double, with text to speech (20260614_191425, body-double-tool)
-      (10 Dec, Copilot proposes) CLOSE: a personal tool, not [T]-Theory (or keep it in Me's own notes).
-- [ ] The 196-player orchestra in the air: a portaledge on the Eiger's North Face with 196 speaker drones as the
+- [x] A bash CLI that plays the body double, with text to speech (20260614_191425, body-double-tool)
+      (10 Dec 20:59, the review) CLOSED, built: H-AL is the body double (the author: "we got it. HAL (with the jellyfish humanoid)").
+- [x] The 196-player orchestra in the air: a portaledge on the Eiger's North Face with 196 speaker drones as the
       orchestra, the line for a paper (20260718_203907, eiger-drones); and 196 helicopters with musicians, the
       orchestra on a roller coaster, a thought experiment for the swarm paper (20260605_204722,
       helicopter-orchestra). MERGED (9 Dec, the end-of-night review): two boxes for one idea; the 196-player set-up
       itself is left in ISS-118 (score-196).
-      (10 Dec, Copilot proposes) PARK with the shows.
-- [ ] The 20 zoom levels as projected scenes with equation-driven sound: an exhibition, '[T]-Theory: from foam to field' (20260825_025816, exhibition)
-      (10 Dec, Copilot proposes) PARK with the shows: the 20 levels in the Soma Machine are its content when it comes.
-- [ ] A virtual wand (a 6D mouse) in a 2.5 m holo-gauze cube; the wand as a camera into the fractal body, other physics per scale (20260830_150157, wand-cube)
-      (10 Dec, Copilot proposes) PARK with the shows.
-- [ ] Seeing GR in action; T-Theory's stronger fluctuation towards the edge of the universe; cosmic 'trauma' (systems reorganising after a collision) for the app's poke (20261031_232755, ttheory-in-the-sky)
-      (10 Dec, Copilot proposes) PARK, after the release: the poke's cosmic trauma is a USM feature for later (ISS-160 stage C).
-- [ ] The valley as strings and the North Face as the soundboard: the cosmos and the Eiger as instruments; the North Face concerto (20261101_161018, north-face-concerto)
-      (10 Dec, Copilot proposes) PARK with the shows.
-- [ ] Separate the music from its abstract emotional definition; reverse-engineer the definition from a film score (Pulp Fiction's surf music) (20261109_001116, score-to-definition)
-      (10 Dec, Copilot proposes) QUEUE to ISS-164 (the audio framework), Ableton's, after the release.
-- [ ] Inject the papers' C-PTSD, autism and ADHD field changes into the generated music (from poetry) (20261109_001116, conditions-in-music)
-      (10 Dec, Copilot proposes) QUEUE to ISS-164: the River Film's sliders already do it for the film; the music from poetry is the audio work's.
-- [ ] An exhibition that explains nothing: aligned to the visitor, then the music shifted to a C-PTSD baseline with the original still heard (20260605_204722, try-this-exhibition)
-      (10 Dec, Copilot proposes) PARK with the shows.
-- [ ] Morph a genre into another (punk to surf) and songs into each other like a DJ, driven by the field (20260605_204722, genre-morph)
-      (10 Dec, Copilot proposes) QUEUE to ISS-164 (Traktor and Live's job), after the release.
+      (10 Dec 20:50, the review) PARKED: one issue for the shows, ISS-165.
+- [x] The 20 zoom levels as projected scenes with equation-driven sound: an exhibition, '[T]-Theory: from foam to field' (20260825_025816, exhibition)
+      (10 Dec 20:50, the review) PARKED: one issue for the shows, ISS-165.
+- [x] A virtual wand (a 6D mouse) in a 2.5 m holo-gauze cube; the wand as a camera into the fractal body, other physics per scale (20260830_150157, wand-cube)
+      (10 Dec 20:50, the review) PARKED: one issue for the shows, ISS-165.
+- [x] Seeing GR in action; T-Theory's stronger fluctuation towards the edge of the universe; cosmic 'trauma' (systems reorganising after a collision) for the app's poke (20261031_232755, ttheory-in-the-sky)
+      (10 Dec 21:13, the review) MOVED to ISS-160 (a cosmos-level poke).
+- [x] The valley as strings and the North Face as the soundboard: the cosmos and the Eiger as instruments; the North Face concerto (20261101_161018, north-face-concerto)
+      (10 Dec 20:50, the review) PARKED: one issue for the shows, ISS-165.
+- [x] Separate the music from its abstract emotional definition; reverse-engineer the definition from a film score (Pulp Fiction's surf music) (20261109_001116, score-to-definition)
+      (10 Dec 20:56, the review) PARKED in ISS-164's later list (analysing audio is Live's; not easy to start here).
+- [x] Inject the papers' C-PTSD, autism and ADHD field changes into the generated music (from poetry) (20261109_001116, conditions-in-music)
+      (10 Dec 20:56, the review) MERGED into ISS-120's versions box (the C-PTSD, ASD, ADHD versions from the viewer's baseline): the same.
+- [x] An exhibition that explains nothing: aligned to the visitor, then the music shifted to a C-PTSD baseline with the original still heard (20260605_204722, try-this-exhibition)
+      (10 Dec 20:50, the review) PARKED: one issue for the shows, ISS-165.
+- [x] Morph a genre into another (punk to surf) and songs into each other like a DJ, driven by the field (20260605_204722, genre-morph)
+      (10 Dec 20:56, the review) MOVED to ISS-164 as a design box, tonight ("quite intricate ... worth a look tonight").
 
 USC:
-- [ ] A doctor's diagnosis as a proof from states and facts (20260511_020410, diagnosis-proof)
-      (10 Dec, Copilot proposes) CLOSE: a diagnosis as a proof sits against "not medical advice"; Sherlock's affidavits already prove documents, not people.
-- [ ] What the semantic database does (20260515_235128, semantic-db)
-      (10 Dec, Copilot proposes) CLOSE: answered by what was built: the KB in Lean (NextKB, Sherlock), docs/SHERLOCK.md.
-- [ ] A local AI model (RAG) over the 20 books, e.g. to ask how the theory differs from Einstein's; parked for the GPU prices (20261106_112758, local-rag)
-      (10 Dec, Copilot proposes) PARK, after the release (GPU prices); NotebookLM is H-AL over the books meanwhile.
+- [x] A doctor's diagnosis as a proof from states and facts (20260511_020410, diagnosis-proof)
+      (10 Dec 20:59, the review) CLOSED: against "not medical advice"; Sherlock proves documents, not people.
+- [x] What the semantic database does (20260515_235128, semantic-db)
+      (10 Dec 20:59, the review) CLOSED, answered by what was built: the KB in Lean (NextKB, Sherlock; docs/SHERLOCK.md).
+- [x] A local AI model (RAG) over the 20 books, e.g. to ask how the theory differs from Einstein's; parked for the GPU prices (20261106_112758, local-rag)
+      (10 Dec 21:07, the review) An issue of its own, after the release: ISS-167.
 - [ ] Hunger and the will to survive: the literature, and the drive defined in H-AL (20260605_204722, will-to-survive)
-      (10 Dec, Copilot proposes) PARK: a paragraph for a paper's next version (the drives), your words.
+      (10 Dec 21:13, the review) DO, Copilot: a paragraph on hunger and the will to survive as a drive, in the paper on the drives (to find), from
+      H-AL's definition; the author approves.
 
 Ops:
-- [ ] 25-50 new domains as future work (marketing, journalism, vet, sales, acting) (20260817_173527, future-domains)
-      (10 Dec, Copilot proposes) PARK, after the release: the fifteen domain books are the release.
-- [ ] A bridge between M-theory and acoustic counterpoint (Catherine Schmidt-Jones); diagrams of manifolds for lay
+- [x] 25-50 new domains as future work (marketing, journalism, vet, sales, acting) (20260817_173527, future-domains)
+      (10 Dec 21:07, the review) CLOSED: written into the Gateway's conclusion as future work ("documented, closed", the author).
+- [x] A bridge between M-theory and acoustic counterpoint (Catherine Schmidt-Jones); diagrams of manifolds for lay
       readers; implications (20260516_230924, mtheory-counterpoint; written in 29 Nov from `usc.py gaps`)
-      (10 Dec, Copilot proposes, as on 29 Nov) QUEUE to ISS-134: a Background entry beside BRECVEMA.
-- [ ] Type poaching or type cruising: a type astronaut in the typeverse (20260516_230924, type-cruising; written in
+      (10 Dec 21:11, the review) MOVED to ISS-134 (a Background entry).
+- [x] Type poaching or type cruising: a type astronaut in the typeverse (20260516_230924, type-cruising; written in
       29 Nov from `usc.py gaps`)
-      (10 Dec, Copilot proposes) PARK to ISS-083 (someday; a playful image of the typeverse).
-- [ ] Executive paralysis beside fight, flight and freeze; waiting for someone to push (20260614_191425,
+      (10 Dec 21:13, the review) CLOSED: written into the computing book's conclusion, Future Directions ("Types as a place to travel").
+- [x] Executive paralysis beside fight, flight and freeze; waiting for someone to push (20260614_191425,
       executive-paralysis; written in 29 Nov from `usc.py gaps`)
-      (10 Dec, Copilot proposes, as on 29 Nov) QUEUE to ISS-105: beside fight, flight and freeze in the poke table (and a line in the
       clinical psychology book, in your words).
+      (10 Dec 21:11, the review) MOVED to ISS-105 (the poke table).
 - [ ] A teacher learning T-Theory; a master thesis on C-PTSD for SEN teachers; using the work in a primary school
       (20260717_100350, sen-thesis; written in 29 Nov from `usc.py gaps`)
-      (10 Dec, Copilot proposes) PARK to ISS-137 (the work out into the world, after the release).
-- [ ] Intelligence at levels where it should not naturally exist; God as the feeling of togetherness
+      (10 Dec 21:09, the review) DO, Copilot: a worked example, an appendix in the Psychiatry and ASD book, "An SEN teacher's
+      master's thesis": the numeric predictions (T_ADHD ≈ 1.8·T₀, T_ASC ≈ 0.4·T₀ from missing-limbic-layer and
+      LimbicHopfield's operators; hysteresis after freeze; co-regulation), each with its Lean witness and what a classroom
+      observation would falsify; no personal detail; research design, not advice. Its affidavit the first `predicts ...
+      falsified if ... against`. (The author: "a social paper ... that has numeric predictions, and that's cool".)
+- [x] Intelligence at levels where it should not naturally exist; God as the feeling of togetherness
       (20260817_173527, intelligence-levels; written in 29 Nov from `usc.py gaps`)
-      (10 Dec, Copilot proposes) QUEUE to ISS-160 (the mirrored dimensions; ISS-127 closed into it), with ISS-163's plug
       (self-talk) answering where a mind is claimed; PARK "God as togetherness" to the philosophy book's next edition.
+      (10 Dec 21:11, the review) MOVED to ISS-160 (the mirrored dimensions); "God as togetherness" with it, into the philosophy book now.
 - [x] The three extra dimensions of intelligence at every level, mirrored: academic substance? (20260825_025816,
       mirrored-intelligence; written in 29 Nov from `usc.py gaps`)
       DECIDED (9 Dec 01:22, the author, in chat): A, folded into ISS-163: the MIRROR reading of the subject model (every
@@ -9154,9 +9174,9 @@ Ops:
       (1 Dec 06:1x, Copilot) Built: MOTHER's compare (apps/instrument/mother/bridge.py, DIFF_PROMPT: "Answer A is
       grounded in mainstream reference sources; Answer B ... in the [T]-Theory research programme"), the baseline
       notebook beside MOTHER's: `HAL mother ask "q" --compare` prints both and what [T]-Theory adds.
-- [ ] Object orientation as the vocative ('door, close'); Smalltalk; a formal theory of OO (20261025_160728,
+- [x] Object orientation as the vocative ('door, close'); Smalltalk; a formal theory of OO (20261025_160728,
       vocative-oo; written in 29 Nov from `usc.py gaps`)
-      (10 Dec, Copilot proposes) PARK: the Computing book's next edition.
+      (10 Dec 21:13, the review) CLOSED: written into the computing book's conclusion, Future Directions ("Object orientation as the vocative").
 - [x] A big Lean model in a REPL: a user starts modelling something, easily (20261127_033130, repl-modelling;
       written in 29 Nov from `usc.py gaps`)
       (9 Dec, the end-of-night review) ROUTED to ISS-142 (`chats.py route ... queued ISS-142`): it is that issue's design
@@ -13202,6 +13222,12 @@ unless said (a heading since 10 Dec, not a task):
       ROOM becomes THE MUSIC STUDIO (its id and event kept: links stay), where a leg's audio is made (ISS-164), shown on
       the leg; THE FILM STUDIO, new, the director's: a leg's visuals made there and shown on the leg, its first door the
       EFB's legs; THE LAB the technical bench; THE CINEMA plays what the studios make. 14 rooms (registry/usm.yaml).
+- [ ] (from ISS-135, the review 10 Dec; 20260817_173527 intelligence-levels) Intelligence at levels where it should not
+      naturally exist: shown with the mirrored dimensions, ISS-163's plug (self-talk) deciding where a mind is claimed.
+      Its second half, God as the feeling of togetherness: a passage in the philosophy book now, before the big bang
+      (Copilot drafts, the author approves; the author, 21:12: "next edition ... that's now").
+- [ ] (from ISS-135, the review 10 Dec; 20261031_232755 ttheory-in-the-sky) A COSMOS-LEVEL POKE: seeing GR in action; the
+      stronger fluctuation towards the universe's edge; cosmic "trauma", systems reorganising after a collision.
 
 
 ## ISS-161: Concepts in interaction (Phil. Trans. B 378(1870)) as Sherlock's test of new information: what [T]-Theory does for the social — CLOSED
@@ -13488,6 +13514,11 @@ panpsychism, cosmopsychism, illusionism), each computed over the same profile; w
 
 ## ISS-164: The audio framework: a leg's audio in tabs, made in the Music Studio, shown on the leg — OPEN
 
+**The author, 10 Dec 20:43 (the review):** the big bang is Monday morning, 14 Dec. The audio's DEV side goes in (the
+model, the Music Studio's panel, each leg showing its audio, "the music: coming" where none is made); the author's music
+(the singing, his takes in Live) is the blocker and need not be done: the release can go without the full audio work,
+"some would be nice". reMIDI 4 stays his hands in Live, no script near its library (20 Oct); the tabs keep him choosing.
+
 The author, 8 Dec 20:3x to 21:1x, on stabilising: the music bundle first, the architecture before the productions ("it's
 the same as for visuals: what scenes CAN I use? but for audio"). The framework is a tool for producers; the productions
 (ISS-107, 112, 119, 124, 125: his own films and tours, his voice over them) are ON-HOLD until it exists. Its parts:
@@ -13546,4 +13577,47 @@ the copyright 100% his.
       REOPENED (9 Dec): THE LEGS and the EFB's ♪ line hidden and marked REDUNDANT (rooms.js, efb.js; their check cases
       off), with the model above.
 - [ ] FOR THE AUTHOR: the thresholds of the gate heard on his own takes; the first tour to try it on.
+- [ ] GENRE-MORPH, the design (the author, 10 Dec 20:56: "quite intricate and will need you to control Live ... worth a
+      look tonight"; from ISS-135, 20260605_204722 prompt 274: "timbre is topology", punk to surf as a deformation of the
+      coupling W): a song or a genre morphing into another like a DJ, driven by the field's trajectory. To design: what
+      morphs (a rack's macro between two chains, Serum 2's or Phase Plant's morph, two decks' crossfade), how the app
+      drives Live (the MIDI out's CCs on the studio standard's lanes, or AbletonOSC), what the author keeps in his hands.
+      Later (parked, the review 10 Dec): score-to-definition, the emotional definition reverse-engineered from a film
+      score (Pulp Fiction's surf), 20261109_001116; analysing audio is Live's.
 
+## ISS-165: The shows: the Eiger, the exhibitions — PARKED
+{{Tags area.instrument, area.app}}
+{{Fields date.created=2026-12-10, date.start=, date.end=, epic=}}
+
+**The author, 10 Dec 20:50 (the review):** "Parked, yes". The live events and installations from the chats, parked
+together for after the big bang (moved from ISS-135, each as it was queued; the Soma Machine's levels are their
+content when they come):
+
+- Study the tectonic region of Glarus: video of the rock strata (Phase Dot 20260506_05, glarus-strata)
+- The Eiger North Face as the mirror for a laser measuring the valley's wobble (20261101_161018, eiger-laser)
+- The 196-player orchestra in the air: a portaledge on the Eiger's North Face with 196 speaker drones as the orchestra, the line for a paper (20260718_203907, eiger-drones); and 196 helicopters with musicians, the orchestra on a roller coaster, a thought experiment for the swarm paper (20260605_204722, helicopter-orchestra). MERGED (9 Dec, the end-of-night review): two boxes for one idea; the 196-player set-up itself is left in ISS-118 (score-196).
+- The 20 zoom levels as projected scenes with equation-driven sound: an exhibition, '[T]-Theory: from foam to field' (20260825_025816, exhibition)
+- A virtual wand (a 6D mouse) in a 2.5 m holo-gauze cube; the wand as a camera into the fractal body, other physics per scale (20260830_150157, wand-cube)
+- The valley as strings and the North Face as the soundboard: the cosmos and the Eiger as instruments; the North Face concerto (20261101_161018, north-face-concerto)
+- An exhibition that explains nothing: aligned to the visitor, then the music shifted to a C-PTSD baseline with the original still heard (20260605_204722, try-this-exhibition)
+
+## ISS-166: QUANT-EXP-1 on a real quantum computer — PARKED
+{{Tags area.theory, area.papers}}
+{{Fields date.created=2026-12-10, date.start=, date.end=, epic=}}
+
+**The author, 10 Dec 21:07 (the review):** a future issue, after the big bang (from ISS-135; the chat 20260930_221057,
+real-quantum). P2's tunnelling code was tested on a simulated quantum computer; `quant_exp_1` is the empirical general
+claim and P2's simulated run its evidence (ISS-130, 9 Dec). Run it on real hardware when time on one is paid for; the
+result goes to P2's next version and the affidavit's falsifier.
+
+- [ ] Choose the hardware and the budget (a cloud quantum service); run P2's circuit; compare with the simulated run.
+
+## ISS-167: A local H-AL: an offline model over the books (RAG) — PARKED
+{{Tags area.ops}}
+{{Fields date.created=2026-12-10, date.start=, date.end=, epic=}}
+
+**The author, 10 Dec 21:07 (the review):** a future issue, after the big bang (from ISS-135; the chat 20261106_112758,
+local-rag): a local AI model over the 20 books, e.g. to ask how the theory differs from Einstein's; parked for the GPU
+prices. NotebookLM is H-AL over the books meanwhile.
+
+- [ ] When a GPU is affordable: choose the model and the index over the books and papers; H-AL's questions as its test.

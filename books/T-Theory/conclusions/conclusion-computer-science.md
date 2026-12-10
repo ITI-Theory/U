@@ -34,4 +34,14 @@ Three research directions follow most directly from the results in this volume.
 
 **Consciousness-sensitive computing.** If the consciousness threshold theorem is correct, there is a principled criterion for whether a computational system supports experience: whether its somatic field amplitude exceeds $T_c$. Designing computational systems that are consciousness-sensitive — that can detect and respond to the experiential state of the user, rather than merely their behaviour — requires operational implementations of the threshold criterion. This is a long-term research direction, but the formal foundation is established.
 
+Two further directions are more speculative.
+
+**Types as a place to travel.** A type system can be explored as well as checked: a type astronaut cruising the
+typeverse, moving from type to type along the relations that join them, as the Soma Machine moves between levels. What
+the explorer finds there (types no program uses yet, regions no library covers) is a map of what can still be built.
+
+**Object orientation as the vocative.** "Door, close": a message sent to an object is an address in the vocative case,
+the object named and then told. Smalltalk made this the whole language. A formal theory of object orientation could
+start from that grammar, with the address as its primitive, rather than from classes and inheritance.
+
 The types check. The proofs are done. The engineering begins.

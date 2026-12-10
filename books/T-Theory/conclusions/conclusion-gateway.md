@@ -14,13 +14,18 @@ The third is **empirical**: the framework makes predictions that can be tested. 
 
 ## What Remains
 
-No framework is complete at first statement. Three classes of open questions follow from the material in this book.
+No framework is complete at first statement. Four classes of open questions follow from the material in this book.
 
 The first is **measurement**. The somatic field is real, but the instruments for measuring it directly do not yet exist. Current instruments (EEG, MEG, fMRI, skin conductance) measure correlates. The field-theoretic framework points toward what a direct measurement would require: a sensor coupled to the tensor components of the somatic field, not merely to its projections onto the scalar electromagnetic field. This is a technology programme, not a physics programme. The physics is done; the engineering has not yet started.
 
 The second is **biological detail**. The framework derives the broad strokes — the Hopfield potential, the Arnold tongue, the WKB barrier formula — from first principles, but fills in the biological coupling constants from order-of-magnitude estimates and consistency conditions. A full specification of the somatic field for a human nervous system requires knowing the coupling constants precisely. That requires experiment.
 
 The third is **cosmological**. The derivation of the cosmological constant as the vacuum expectation value of the somatic tensor trace is tantalising and formally correct, but the numerical value requires a level of control over the compactification geometry that current string phenomenology cannot provide. This is not a refutation; it is an invitation to future work.
+
+The fourth is **reach**. Fifteen domains are written here; the framework's own logic, a field read at the scale where
+a discipline works, invites many more. Marketing, journalism, veterinary medicine, sales and acting were named early
+as candidates, and there are perhaps twenty-five to fifty such domains. Each would need what these books have: its
+scale on the dial, its claims labelled by evidence, its own ledger against the model. They are future work.
 
 ## The Invitation
 
