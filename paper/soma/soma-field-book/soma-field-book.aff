@@ -137,16 +137,16 @@ affidavit "soma-field-book" "A Voyage into Trauma: The Soma-Field Theory of Emot
 
   claim SFB16
     quote "It is the nervous system’s model of the body" lines [438, 439, 440, 441, 442, 443] kind opencycTyping
-    reading SomaFieldBookMt mapping ["soma-field" ↦ "MathematicalObject", "nervous system's model" ↦ "ConceptualWork", "body" ↦ "OrganismPart"]
-    formal "(isa SFB-SomaField ConceptualWork)"
+    reading SomaFieldBookMt mapping ["soma-field" ↦ "MathematicalObject", "nervous system's model" ↦ "CognitiveMap-TTLib", "body" ↦ "OrganismPart"]
+    formal "(isa SFB-SomaField CognitiveMap-TTLib)"
     finding "OpenCyc candidate: the soma-field vector is being typed as the nervous system's model of the body, so the mapping should distinguish the mathematical representation from the biological system that instantiates it"
     notProvable label interpretive
     disposition "open"
 
   claim SFB17
     quote "A geological cross-section is four-dimensional" lines [1306, 1307, 1308, 1309, 1310, 1311] kind opencycTyping
-    reading SomaFieldBookMt mapping ["geological cross-section" ↦ "Map", "four-dimensional" ↦ "TemporalThing", "coupling matrix" ↦ "MathematicalObject"]
-    formal "(isa SFB-GeologicalCrossSection TemporalThing)"
+    reading SomaFieldBookMt mapping ["geological cross-section" ↦ "GeologicalMap-TTLib", "four-dimensional" ↦ "FourDimensionalGeologicalModel-TTLib", "coupling matrix" ↦ "MathematicalObject"]
+    formal "(isa SFB-GeologicalCrossSection FourDimensionalGeologicalModel-TTLib)"
     finding "OpenCyc candidate: the geological cross-section is a two-dimensional representation that encodes time; the typing should capture representation of four-dimensional history, not literal four-dimensional physical extent"
     notProvable label interpretive
     disposition "open"
@@ -154,7 +154,7 @@ affidavit "soma-field-book" "A Voyage into Trauma: The Soma-Field Theory of Emot
   claim SFB18
     quote "fear and shame are coupled" lines [2224, 2225, 2226, 2235] kind opencycTyping
     reading SomaFieldBookMt mapping ["fear" ↦ "FeelingAttribute", "shame" ↦ "FeelingAttribute", "scatter" ↦ "Collision", "coupling vertex" ↦ "MathematicalObject"]
-    formal "(relationAllExists correlatedWith FeelingAttribute FeelingAttribute)"
+    formal "(relationAllExists coupledWith-TTLib FeelingAttribute FeelingAttribute)"
     finding "OpenCyc candidate: the Feynman-diagram language treats emotional modes as lines that can scatter at a vertex; the intended type is a structural diagram of coupling, not particle interaction by emotions as physical particles"
     notProvable label interpretive
     disposition "open"

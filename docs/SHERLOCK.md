@@ -169,7 +169,7 @@ one module per process, what each cited declaration is.
 ## The programme's collections as Lean types (ISS-063, design note)
 
 A word in a paper names a collection: OpenCyc's where OpenCyc has the sense, the programme's
-own (`registry/vocabulary.yaml`, TTheoryVocabularyMt) where it does not. Typed, a collection is
+own (`TTLib/Concepts/Vocabulary.lean`, TTheoryVocabularyMt; checked by `lake exe vocabcheck`) where it does not. Typed, a collection is
 `Cyc.Ty.Inst m c` (`sherlock/Cyc/Types.lean`): the terms microtheory `m` says are instances of
 `c`. `genls` gives a coercion (`Inst.up`); `disjointWith` gives `Inst.apart`, so one term with two
 disjoint types is a contradiction. A category error then fails to type-check instead of passing

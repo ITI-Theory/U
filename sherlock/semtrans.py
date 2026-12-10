@@ -15,7 +15,7 @@ constants exist, each predicate's arity and argument types (`arg1Isa` ...), and 
 `genls` graph. Python reads; the facts are NextKB's, the decisions are the validator's and,
 for types, Lean's (readings.py).
 
-The programme's own vocabulary (registry/vocabulary.yaml, TTheoryVocabularyMt; ISS-089) is
+The programme's own vocabulary (TTLib/Concepts/Vocabulary.lean, TTheoryVocabularyMt; ISS-089) is
 merged in: its constants under their OpenCyc anchors, its words as senses after NextKB's (so
 NextKB's sense numbers do not move), each marked with its source. The merge refuses an anchor
 OpenCyc does not have, a name OpenCyc already uses, a template that does not exist, and a
@@ -165,13 +165,12 @@ def build_kb(z: zipfile.ZipFile) -> dict:
             "disjointWith": {k: sorted(v) for k, v in disjoint.items()}, "disjointOrig": sorted(disjoint_orig)}
 
 
-VOCAB = U / "registry" / "vocabulary.yaml"
+VOCAB = U / "TTLib" / "data" / "vocabulary.json"  # TTLib/Concepts/Vocabulary.lean, exported by `make ttlib`
 
 
 def merge_vocabulary(st: dict, kb: dict) -> list[str]:
     """The programme's vocabulary into both indexes; returns the problems (empty: merged)."""
-    import yaml
-    v = yaml.safe_load(VOCAB.read_text(encoding="utf-8"))
+    v = json.loads(VOCAB.read_text(encoding="utf-8"))
     mt = v["microtheory"]
     opencyc = set(kb["constants"])
     errors: list[str] = []
@@ -267,15 +266,11 @@ def lean_kb() -> dict | None:
 
 def lean_vocab_check() -> list[str] | None:
     """The vocabulary's checks as Lean makes them (`lake exe vocabcheck`, Tools/VocabCheck.lean; ISS-155, 5 Dec): Python
-    only translates registry/vocabulary.yaml into JSON. Its problems, in merge_vocabulary's words; None if Lean is not
+    only copies TTLib's export (TTLib/data/vocabulary.json). Its problems, in merge_vocabulary's words; None if Lean is not
     available. merge_vocabulary's own checks stay as the reference the two are held to."""
     import subprocess
-    import yaml
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "vocabulary.json").write_text(json.dumps(yaml.safe_load(VOCAB.read_text(encoding="utf-8")), ensure_ascii=False),
-                                         encoding="utf-8")
     try:
-        r = subprocess.run(["lake", "exe", "vocabcheck", "../bld/sherlock/vocabulary.json", "../bld/sherlock/raw/nextkb"],
+        r = subprocess.run(["lake", "exe", "vocabcheck", "../TTLib/data/vocabulary.json", "../bld/sherlock/raw/nextkb"],
                            cwd=Path(__file__).resolve().parent, capture_output=True, text=True, encoding="utf-8")
     except OSError as e:
         print(f"note: the Lean vocabulary check is not available ({e}); Python's instead")

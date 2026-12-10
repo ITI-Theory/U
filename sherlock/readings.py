@@ -337,7 +337,7 @@ def lean(rows: list[dict]) -> int:
     def g(a: str, b: str) -> str:
         if f"{a}|{b}" in vocab:  # the programme's own definition, not an OpenCyc fact
             n = f"v_{lean_id(a)}__{lean_id(b)}"
-            facts[n] = f'/-- The programme\'s definition (TTheoryVocabularyMt, registry/vocabulary.yaml). -/\naxiom {n} : Holds NK (genls (.c "{a}") (.c "{b}"))'
+            facts[n] = f'/-- The programme\'s definition (TTheoryVocabularyMt, TTLib/Concepts/Vocabulary.lean). -/\naxiom {n} : Holds NK (genls (.c "{a}") (.c "{b}"))'
         else:
             n = f"g_{lean_id(a)}__{lean_id(b)}"
             facts[n] = f'axiom {n} : Holds NK (genls (.c "{a}") (.c "{b}"))'

@@ -1,6 +1,6 @@
 # The identity axioms of paper/FieldAxioms.lean, typed (ISS-063). Each "X IS Y" axiom names two
 # things; Sherlock types both sides (OpenCyc's collections, or the programme's own in
-# registry/vocabulary.yaml) and asks NextKB whether one thing can be both
+# TTLib/Concepts/Vocabulary.lean) and asks NextKB whether one thing can be both
 # (`python sherlock/readings.py axioms`). Where it cannot (the two collections are disjoint), the
 # literal "is" is a category error and the axiom is read as a map: X is modelled by Y. The Lean
 # statements already say so (an equation between quantities, or an existence of a model); the

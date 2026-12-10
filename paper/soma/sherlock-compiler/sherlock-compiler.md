@@ -265,7 +265,8 @@ proportionality [@forbus1984qp]) licensed by the sense's own type
 The first readings (The Tensor, P1, P6; 15 sentences) gave 5 validated and 10
 with no translation: *amplify* is not in FrameNet, and safety, tempo and heart
 rate are not in OpenCyc. The programme's own vocabulary then became a
-microtheory, `TTheoryVocabularyMt` (`registry/vocabulary.yaml`): 19 constants
+microtheory, `TTheoryVocabularyMt` (first `registry/vocabulary.yaml`, Lean since December:
+`TTLib/Concepts/Vocabulary.lean`): 19 constants
 placed under neutral OpenCyc collections (a model quantity is a
 `ScalarQuantity`, not a physical claim), words for 8 constants OpenCyc
 already has, and 7 verbs typed with OpenCyc event types. It was needed for

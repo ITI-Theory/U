@@ -4149,6 +4149,9 @@ other work.
       for the avant-garde and Pop Art), or drop them from the axis. The detail in ISS-160 ("The gaps above").
       (10 Dec 21:42, the review) DECIDED: Köhler and Lewin onto the axis; the four eras a short passage each (al-Khwarizmi and
       Fibonacci in the mathematics book, the avant-garde and Pop Art in music and arts), Copilot drafts, the author approves.
+      (11 Dec 00:1x, Copilot) DONE: the Gestalt era's label names Köhler and Lewin (registry/eras.yaml); the formal-mathematics
+      book's notation section gains al-Khwarizmi and Fibonacci, the music and arts book's medium section the Russian
+      avant-garde and Pop Art (each sourced, its references in paper/bibliography.bib). For the author to read.
 - [x] (ISS-120) Push today's commits (U main, Dist, Me); decide on ISS-116's marker in the public
       history (commit 86181e5): rewrite or leave.
       (1 Dec 15:4x, the author's DEV decisions, form 1: everything is pushed; ISS-116's marker left in the history)
@@ -4231,6 +4234,10 @@ other work.
       each with what would test it; 8 (Terry-Thomas's golf cheat as the WKB gate) into the Gateway's tunnelling passage
       and the mini golf; 6 checked: the preverbal-manifold paper says autism as pre-verbal C-PTSD is an open hypothesis.
       5 is ISS-165's; Q3.4 (Lean as scaffolding) fixed since (no True theorems, TTLib).
+      (11 Dec 00:1x, Copilot) Written, for the author to read: 4 and 7 as worked cases in the music and arts book (freeze and
+      its voluntary twin; sound as a way out of freeze), each with what would falsify it; 8 in the Gateway beside the
+      simulation (the cad who walks through the hedge; the choice is P20's volitional source term). 6 checked: the preverbal-manifold
+      paper says it does not claim trauma causes autism and leaves the cause unresolved (N = 1).
 - [ ] (ISS-119) Read P26, Compose Once, Play Live (paper/soma/compose-once-play-live), and name the
       suite's thirteen movements (Me/music/movements.yaml `titles:`).
       (10 Dec 22:1x, the review) THE NAMES DONE: two sets (the author: the classical names "look like a classical symphony,
@@ -9243,9 +9250,15 @@ USC:
       (10 Dec 20:59, the review) CLOSED, answered by what was built: the KB in Lean (NextKB, Sherlock; docs/SHERLOCK.md).
 - [x] A local AI model (RAG) over the 20 books, e.g. to ask how the theory differs from Einstein's; parked for the GPU prices (20261106_112758, local-rag)
       (10 Dec 21:07, the review) An issue of its own, after the release: ISS-167.
-- [ ] Hunger and the will to survive: the literature, and the drive defined in H-AL (20260605_204722, will-to-survive)
+- [x] Hunger and the will to survive: the literature, and the drive defined in H-AL (20260605_204722, will-to-survive)
       (10 Dec 21:13, the review) DO, Copilot: a paragraph on hunger and the will to survive as a drive, in the paper on the drives (to find), from
       H-AL's definition; the author approves.
+      (11 Dec 00:2x, Copilot) HELD for the author: no paper defines drives, and in the chat (prompts 309, 312) the will to
+      survive is the Cookie Monster framing's "will for more cookies", which the author kept private (H-AL's item 3,
+      10 Dec). Copilot's suggestion: close it as private, as item 3.
+      (11 Dec 00:3x, the author: "a, cool") KEPT, the idea without the persona: P1's Layer 1 gains "drives as a slow tilt"
+      (hunger and the will to survive as a slowly varying bias toward seeking states; where it fails, the landscape
+      flattens toward freeze), an open hypothesis with its falsifier; for the author to read.
 
 Ops:
 - [x] 25-50 new domains as future work (marketing, journalism, vet, sales, acting) (20260817_173527, future-domains)
@@ -9260,13 +9273,18 @@ Ops:
       executive-paralysis; written in 29 Nov from `usc.py gaps`)
       clinical psychology book, in your words).
       (10 Dec 21:11, the review) MOVED to ISS-105 (the poke table).
-- [ ] A teacher learning T-Theory; a master thesis on C-PTSD for SEN teachers; using the work in a primary school
+- [x] A teacher learning T-Theory; a master thesis on C-PTSD for SEN teachers; using the work in a primary school
       (20260717_100350, sen-thesis; written in 29 Nov from `usc.py gaps`)
       (10 Dec 21:09, the review) DO, Copilot: a worked example, an appendix in the Psychiatry and ASD book, "An SEN teacher's
       master's thesis": the numeric predictions (T_ADHD ≈ 1.8·T₀, T_ASC ≈ 0.4·T₀ from missing-limbic-layer and
       LimbicHopfield's operators; hysteresis after freeze; co-regulation), each with its Lean witness and what a classroom
       observation would falsify; no personal detail; research design, not advice. Its affidavit the first `predicts ...
       falsified if ... against`. (The author: "a social paper ... that has numeric predictions, and that's cool".)
+      (11 Dec 00:4x, Copilot) WRITTEN, for the author to read: the psychiatry and ASD book, "A Worked Example: An SEN
+      Teacher's Master's Thesis": the operators' temperatures (1.8, 0.4; Lean), Kramers' rate turned into five classroom
+      predictions (ADHD switching about 2.4 times; autistic transitions about twenty times rarer; a visual timetable raising
+      an autistic child's transitions about 12 times against 2.7 for a typical child; freeze's way back; co-regulation),
+      measured without sensors, each with what falsifies it. Its affidavit claim (`predicts`) after the rebuild.
 - [x] Intelligence at levels where it should not naturally exist; God as the feeling of togetherness
       (20260817_173527, intelligence-levels; written in 29 Nov from `usc.py gaps`)
       (self-talk) answering where a mind is claimed; PARK "God as togetherness" to the philosophy book's next edition.
@@ -10362,6 +10380,12 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       (10 Dec 21:1x, checked) Built: (1) the FrameNet translations in Lean (Tools/Semtrans.lean, Lexicon.lean; semtrans.py
       takes them from Lean), (5) the vocabulary checked in Lean (vocabcheck). Not built: (2) the QP frames as typed
       influences, (3) the analogy functor, (4) NuLex, WordNet, VerbNet; claims checked through the frames. NOW (the review).
+      (10 Dec 23:5x, Copilot) (5) DONE: TTheoryVocabularyMt is Lean, TTLib/Concepts/Vocabulary.lean (30 constants, a predicate
+      kind, 9 words, 7 verbs; exported to TTLib/data/vocabulary.json; registry/vocabulary.yaml retired); `lake exe vocabcheck`
+      checks predicates too: sound against 165,344 OpenCyc constants. The affidavit language accepts the programme's own
+      constants; soma-field-book SFB16-18 use GeologicalMap-TTLib, FourDimensionalGeologicalModel-TTLib, CognitiveMap-TTLib
+      and coupledWith-TTLib (the author's call, 10 Dec). Left (2)-(4): the QP frames, the analogy functor, NuLex and VerbNet.
+      Two old mentions left on purpose: sherlock/Cyc/Types/Spike.lean (an edit there rebuilds the KB) and a lakefile comment.
 - [ ] (author, 28 Nov 00:00: "look for nextkb ap, 23 November 2026 ... Modeling QP ... Modeling AP ... read that one
       carefully") Me/chats 20261123_171439, the fullest statement of the spec: QP in Lean (a sign algebra, processes
       as structures, I+/I-/qprop+/qprop- as Aesop rules, landmarks, envisionment); AP in Lean (SME as structural
@@ -13377,6 +13401,9 @@ unless said (a heading since 10 Dec, not a task):
       naturally exist: shown with the mirrored dimensions, ISS-163's plug (self-talk) deciding where a mind is claimed.
       Its second half, God as the feeling of togetherness: a passage in the philosophy book now, before the big bang
       (Copilot drafts, the author approves; the author, 21:12: "next edition ... that's now").
+      (11 Dec 00:1x, Copilot) Its second half written: the philosophy book, after the Fathers' coupling of belief and
+      membership: the feeling of togetherness as the subjective side of a coupled group field (Durkheim's collective
+      effervescence), a reading of an experience, not a theology; for the author to read.
 - [ ] (from ISS-135, the review 10 Dec; 20261031_232755 ttheory-in-the-sky) A COSMOS-LEVEL POKE: seeing GR in action; the
       stronger fluctuation towards the universe's edge; cosmic "trauma", systems reorganising after a collision.
 

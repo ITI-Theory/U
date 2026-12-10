@@ -48,7 +48,7 @@ def rules : List (String × Kind) :=
     "registry/examples/", "registry/axiom-types.yaml", "registry/currents.yaml", "registry/eras.yaml",
     "registry/floor-words.yaml", "registry/level-types.yaml", "registry/lenses.yaml", "registry/microtheories.yaml",
     "registry/model.yaml", "registry/regions.yaml", "registry/strata.yaml", "registry/transitions.yaml",
-    "registry/universe.yaml", "registry/vocabulary.yaml", "registry/worlds.yaml", "registry/book-floors.yaml",
+    "registry/universe.yaml", "registry/worlds.yaml", "registry/book-floors.yaml",
     "registry/scopes.yaml", "apps/instrument/visuals/soma-field-operator/operator-theory.yaml",
     "paper/soma/lean-proofs-appendix/catalogue.yaml"].map (·, .theory)) ++
   -- YAML: Sherlock's

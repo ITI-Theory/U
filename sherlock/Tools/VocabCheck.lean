@@ -10,8 +10,9 @@ import Lean.Data.Json
 /-!
 # The programme's vocabulary, checked against OpenCyc (ISS-155, ISS-089)
 
-`lake exe vocabcheck [VOCAB_JSON] [NEXTKB_DIR]` (run from `sherlock/`; defaults `../bld/sherlock/vocabulary.json`,
-`../bld/sherlock/raw/nextkb`). registry/vocabulary.yaml (TTheoryVocabularyMt) gives the programme's own constants,
+`lake exe vocabcheck [VOCAB_JSON] [NEXTKB_DIR]` (run from `sherlock/`; defaults `../TTLib/data/vocabulary.json`,
+`../bld/sherlock/raw/nextkb`). TTLib/Concepts/Vocabulary.lean (TTheoryVocabularyMt, exported to TTLib/data/vocabulary.json)
+gives the programme's own constants,
 each placed under OpenCyc collections, its English words for constants OpenCyc has, and its verbs, each a copy of a
 FrameNet sense's binding template typed with an OpenCyc event type. Before `semtrans.py build` merges it into the
 indexes, this decides it is sound:
@@ -49,6 +50,11 @@ def problems (v : Json) (kb : KbIndexTool.Kb) (opencyc : Std.HashSet String)
     if opencyc.contains n then errs := errs.push s!"{n}: OpenCyc already has this name"
     for g in names c "genls" do
       unless opencyc.contains g || new.contains g do errs := errs.push s!"{n}: anchor {g} is not in OpenCyc"
+  for p in list v "predicates" do
+    let n := field p "name"
+    if opencyc.contains n then errs := errs.push s!"{n}: OpenCyc already has this name"
+    for g in names p "genlPreds" do
+      unless opencyc.contains g do errs := errs.push s!"{n}: its genlPreds {g} is not in OpenCyc"
   for w in list v "words" do
     unless opencyc.contains (field w "constant") do
       errs := errs.push s!"word {field w "word"}: {field w "constant"} is not in OpenCyc"
@@ -83,7 +89,7 @@ def problems (v : Json) (kb : KbIndexTool.Kb) (opencyc : Std.HashSet String)
   return errs
 
 def main (args : List String) : IO UInt32 := do
-  let vpath : System.FilePath := args.headD "../bld/sherlock/vocabulary.json"
+  let vpath : System.FilePath := args.headD "../TTLib/data/vocabulary.json"
   let root : System.FilePath := (args.drop 1).headD "../bld/sherlock/raw/nextkb"
   let v ← IO.ofExcept (Json.parse (← IO.FS.readFile vpath))
   let kb ← KbIndexTool.read root
@@ -93,7 +99,7 @@ def main (args : List String) : IO UInt32 := do
   for e in errs do IO.println s!"FAIL  vocabulary: {e}"
   let mt := field v "microtheory"
   if errs.isEmpty then
-    IO.println s!"vocabulary ({mt}): {(list v "constants").length} constants, {(list v "words").length} words, {(list v "verbs").length} verbs: sound against {opencyc.size} OpenCyc constants"
+    IO.println s!"vocabulary ({mt}): {(list v "constants").length} constants, {(list v "predicates").length} predicates, {(list v "words").length} words, {(list v "verbs").length} verbs: sound against {opencyc.size} OpenCyc constants"
     return 0
   return 1
 

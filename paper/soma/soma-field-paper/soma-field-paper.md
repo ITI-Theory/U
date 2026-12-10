@@ -799,6 +799,19 @@ clinically well-documented phenomenon: anxiety initiated by cardiac irregularity
 caused, because the somatic signal is identical. Disambiguation requires either external
 measurement or deliberate interoceptive inquiry that can distinguish the two sources.
 
+
+**Layer 1 extension: drives as a slow tilt (open hypothesis).** Cardiac acceleration tilts
+the landscape over seconds. The homeostatic drives (hunger, thirst, and the broader will to
+survive) may act the same way over hours: as a slow bias that grows with deprivation and
+tips the landscape toward seeking states, so that the field does not come to rest in its
+lowest basin while a need is unmet. In the energy above this is a second, slowly varying
+tilt, $-\,\gamma\,D(t)\,\boldsymbol{\beta}_D\cdot\mathbf{e}$, with $D(t)$ the deprivation and
+$\boldsymbol{\beta}_D$ the seeking direction. On this reading the will to survive is not an emotion
+among the others but the standing push that keeps the system moving at all; where it fails,
+the landscape flattens toward freeze. This is an `open-hypothesis`: the model predicts that
+deprivation shortens dwell times in resting attractors and lengthens them in seeking ones,
+and it is falsified if, at matched arousal, deprivation leaves both unchanged.
+
 **Layer 2 — Limbic system / emotional memory.** The primary substrate of the Soma-Field
 Model. The coupling matrix $W$, memory kernel $K(\tau)$, Hamiltonian $H(\mathbf{e})$, and
 threshold $T$ all belong here. The limbic layer stores emotional-somatic states and

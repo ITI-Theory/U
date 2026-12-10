@@ -938,14 +938,14 @@ eras:
   - russell1921
   - russell1945history
 - id: gestalt-field-psychology
-  label: Gestalt / field psychology
+  label: 'Gestalt / field psychology: Köhler and Lewin'
   band: philosophy
   theme: modern
   time:
     seconds_after_big_bang: 4.354948768126824e+17
     display: 1920s-1930s
   level: whole-brain-cemi
-  summary: Kohler and Lewin developed organised-field approaches in psychology and behaviour. The app treats person-in-field
+  summary: Köhler and Lewin developed organised-field approaches in psychology and behaviour. The app treats person-in-field
     formalism as a sourced precedent but the [T]-Theory mapping as interpretive.
   badge: INTERPRETIVE
   sources:

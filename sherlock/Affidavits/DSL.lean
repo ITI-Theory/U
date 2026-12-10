@@ -419,6 +419,8 @@ def addTemplate (name : Name) (tmpl : String) (args : List Sherlock.Q) : Command
   let coined := strs (part stx "constants")
   r := { r with constants := coined }
   let mut kb : Option String := none
+  -- the programme's own constants (TTheoryVocabularyMt: TTLib/Concepts/Vocabulary.lean, exported by `make ttlib`)
+  let mut vocab : Option String := none
   for e in stx[12].getArgs do
     let eid := e[1].getId.toString
     let q := strOf e[3]
@@ -481,7 +483,11 @@ def addTemplate (name : Name) (tmpl : String) (args : List Sherlock.Q) : Command
             throwErrorAt pos s!"{id} {cid}: OpenCyc's index is not built: make -C sherlock semtrans-check"
           kb := some (← IO.FS.readFile "bld/sherlock/kb-index-lean.json")
         unless ((kb.getD "").splitOn s!"\"{k}\"").length > 1 do
-          throwErrorAt pos s!"{id} {cid}: {k} is not an OpenCyc constant (nor one this affidavit coins: `constants`)"
+          if vocab.isNone then
+            vocab := some ((← (IO.FS.readFile "TTLib/data/vocabulary.json").toBaseIO).toOption.getD "")
+          unless ((vocab.getD "").splitOn s!"\"name\": \"{k}\"").length > 1 do
+            throwErrorAt pos s!"{id} {cid}: {k} is not an OpenCyc constant, nor the programme's own (TTheoryVocabularyMt), \
+              nor one this affidavit coins (`constants`)"
     for (k, field) in [(``affLevels, "levels"), (``affConcepts, "concepts")] do
       if let some n := findKind c k then
         for x in strsIn n do

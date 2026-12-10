@@ -350,6 +350,24 @@ The fourth reading practice is to notice where the model is silent. It says litt
 
 The final reading practice is compassion for uncertainty. The people most affected by these questions often need help before science is settled. Clinicians must act under uncertainty; patients must live under uncertainty; researchers must study under uncertainty. The field model can organise uncertainty without pretending to remove it. That may be enough for now.
 
+# A Worked Example: An SEN Teacher's Master's Thesis
+
+A teacher of children with special educational needs, planning a master's thesis, asks what this programme could offer a primary-school classroom. The question is a good test of the book's own rule: the model may propose what to look for and how to measure it; it may not diagnose a child, and it is not a teaching manual. What follows is a research design. Every prediction in it is a hypothesis to be tested with consent, with the school's approval, and without assessing any child by the model.
+
+**The model's numbers.** The missing-limbic-layer paper gives two neurodivergent operators as changes of one parameter, the field's effective temperature $T$: an ADHD profile runs hot, $T_\text{ADHD} \approx 1.8\,T_0$, and an autistic profile runs cold, $T_\text{ASC} \approx 0.4\,T_0$ (Lean: `LimbicHopfield.adhdOperator`, `LimbicHopfield.autismOperator`) `derived-under-assumptions`. A hot system leaves any state easily and settles nowhere for long; a cold one settles deeply and leaves rarely. These are toy-model parameters, not measurements of children.
+
+**From temperature to the classroom.** How often a system leaves a state over a barrier of height $\Delta E$ follows Kramers' rate, $r \propto e^{-\Delta E / T}$. Relative to a typical child at $T_0$ the rate is $e^{(\Delta E/T_0)(1 - T_0/T)}$. Take an illustrative barrier of $\Delta E = 2\,T_0$, the effort of leaving one activity for another:
+
+- **Switching (the hot profile).** The model predicts that a child with an ADHD profile leaves an activity about $e^{2(1 - 1/1.8)} \approx 2.4$ times as often as a typical child `open-hypothesis`. In circle time that is shorter stretches of attention on the shared task and more frequent shifts, not less interest.
+- **Staying (the cold profile).** A child with an autistic profile leaves about $e^{2(1 - 1/0.4)} \approx 0.05$ times as often: transitions some twenty times rarer, each one costly `open-hypothesis`.
+- **Scaffolding helps most where the system is coldest.** Lowering the barrier (a visual timetable, a warning before the bell, a familiar transition object) halves $\Delta E$ to $T_0$. The model predicts that this raises a typical child's transition rate by $e^{1} \approx 2.7$ times but an autistic child's by $e^{2.5} \approx 12$ times `open-hypothesis`. This is the design's most distinctive prediction: the same scaffold should help the autistic child far more than the class.
+- **Freeze has a different way back.** Once a child has shut down, the model's hysteresis says that removing the trigger is not enough: the way back is not the way in, so recovery should take much longer than onset `open-hypothesis`.
+- **A regulated adult is part of the field.** Coupling to a calm, present adult should lower the effective barrier out of freeze, shortening recovery compared with the same adult at a distance `open-hypothesis`.
+
+**How to measure it, without sensors.** None of this needs a device on a child. Time-sampled observation by trained observers (who is on the shared task, every thirty seconds), a log of transitions and their latencies, and the timing of shutdown and recovery are enough. The thesis would compare the same children with and without a scaffold, so that each child is their own control.
+
+**What would falsify it.** The design is worth doing because each prediction can fail. If children with ADHD profiles switch no more often than their peers under matched conditions; if a visual timetable helps autistic children's transitions no more than their peers'; if recovery after a shutdown takes no longer than its onset; or if an adult's regulated presence makes no difference to recovery, then the corresponding reading is wrong, and the book should say so. A null result on the scaffold prediction would be especially informative, because it is the one the temperature model makes most sharply.
+
 # Reading The Missing Limbic Layer
 
 The Missing Limbic Layer paper should be read as the formal hinge of this volume. Its claim is that classical and modern Hopfield networks leave out the body: they model associative memory and energy descent but not runtime modulation by somatic state. The paper introduces the Field-Modulated Hopfield Network, in which limbic field amplitude changes temperature and weights while preserving a correspondence limit to baseline Hopfield dynamics `derived-under-assumptions`.
