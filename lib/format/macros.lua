@@ -252,46 +252,82 @@ local function booklet_field_notes(book)
   return blocks
 end
 
+-- The Sherlock HUD (ISS-169): the book's own affidavit in brief, as sherlock/report/Affidavits.lean counts it
+-- (bld/usc/hud.json, written by `make -C sherlock aff`); nothing typed. Missing, it stops the build.
+local hud_root = (PANDOC_SCRIPT_FILE or ""):match("^(.-)[\\/]?lib[\\/]format[\\/]macros%.lua$") or "."
+if hud_root == "" then hud_root = "." end
+local LABELS = { ["kernel-verified"] = "decided by Lean's kernel", ["derived-under-assumptions"] =
+  "derived under stated assumptions", sourced = "sourced", interpretive = "interpretive" }
+
+-- The book beside the booklet: books/T-Theory/<domain>/book-<domain>.md, the booklet's own folder.
+local function hud_record()
+  local domain = path.filename(path.directory(PANDOC_STATE.input_files[1]))
+  local want = "books/T-Theory/" .. domain .. "/book-" .. domain .. ".md"
+  local f = io.open(hud_root .. "/bld/usc/hud.json", "r")
+  if not f then error("macros.lua: bld/usc/hud.json is missing; run `make -C sherlock aff` (the affidavits)") end
+  local all = pandoc.json.decode(f:read("a"), false)
+  f:close()
+  for _, h in ipairs(all) do
+    if h.file == want then return h end
+  end
+  error("macros.lua: no affidavit for " .. want .. " in bld/usc/hud.json")
+end
+
+-- "7 confirmed, 1 consistent": Lean's tally, largest first.
+local function tally_text(t, names)
+  local parts = {}
+  for k, n in pairs(t) do parts[#parts + 1] = { k = k, n = math.floor(n) } end
+  table.sort(parts, function(x, y) return x.n > y.n or (x.n == y.n and x.k < y.k) end)
+  local out = {}
+  for _, x in ipairs(parts) do out[#out + 1] = x.n .. " " .. ((names and names[x.k]) or x.k) end
+  return table.concat(out, ", ")
+end
+
+local function hud_lines(h)
+  local lines = {
+    { "AFFIDAVIT", string.format("%s, frozen at %s: %d of this book's statements checked against its sources and the model.",
+      h.id, h.commit or "?", math.floor(h.claims)) },
+    { "VERDICTS", tally_text(h.verdicts) .. "." },
+    { "DECIDED", tally_text(h.labels, LABELS) .. "." },
+  }
+  local open = h.open or {}
+  lines[#lines + 1] = { "OPEN", #open == 0 and "nothing open." or (table.concat(open, ", ") ..
+    (#open == 1 and " is still open (see the affidavit)." or " are still open (see the affidavit).")) }
+  if h.fixed and h.fixed > 0 then lines[#lines + 1] = { "FIXED", math.floor(h.fixed) .. " found and fixed in the text." } end
+  local preds = h.predictions or {}
+  if #preds == 0 then
+    lines[#lines + 1] = { "PREDICTS", "none recorded in this affidavit." }
+  else
+    for _, p in ipairs(preds) do
+      lines[#lines + 1] = { "PREDICTS", p.id .. ": " .. p.predicts .. (p.falsifiedIf and ("; falsified if " .. p.falsifiedIf) or "") .. "." }
+    end
+  end
+  lines[#lines + 1] = { "MORIARTY", "Does this sheet claim more than its affidavit establishes?" }
+  return lines
+end
+
 local function booklet_evidence_audit(book)
-  local audit = book.sherlock_audit
+  local h = hud_record()
+  local lines = hud_lines(h)
   if FORMAT:match("latex") then
-    local induction_lines = {}
-    for _, induction in ipairs(audit.primary_inductions) do
-      table.insert(induction_lines, "\\texttt{INDUCTION:>} " .. latex_text(induction) .. "\\\\")
+    local body = {}
+    for _, l in ipairs(lines) do
+      body[#body + 1] = "  @@TEXTTT@@{" .. l[1] .. ":>} " .. latex_text(l[2]) .. "\\\\"
     end
     local layout = string.format([[
 \par\vspace{4pt}\noindent\textcolor{hudline}{\rule{\textwidth}{0.35pt}}
 \vspace{1pt}\noindent{\sffamily\tiny\color{hudtext}\textcolor{white}{[} SHERLOCK / EVIDENCE AUDIT \textcolor{white}{]}}\par
 \vspace{2pt}\noindent{\scriptsize\color{hudtext}\raggedright
-  @@TEXTTT@@{WHY:>} The opening claim is a reading guide; it is not itself a proof.\\
-  @@TEXTTT@@{STATUS:>} %s\\
-%s
-  @@TEXTTT@@{FORMAL:>} Label only an explicitly linked Lean theorem or proof output.\\
-  @@TEXTTT@@{SOURCED:>} Label claims grounded in the listed papers or this Cheat Sheet.\\
-  @@TEXTTT@@{INTERPRETIVE:>} Label domain mappings, visualisations, and open hypotheses.\\
-  @@TEXTTT@@{MORIARTY:>} Does this summary claim more than its linked evidence establishes?}
+%s}
 \vspace{2pt}\noindent\textcolor{hudline}{\rule{\textwidth}{0.35pt}}
-]], latex_text(audit.status), table.concat(induction_lines, "\n"))
+]], table.concat(body, "\n"))
     layout = layout:gsub("@@TEXTTT@@", string.char(92) .. "texttt")
     return pandoc.List:new({ pandoc.RawBlock("latex", layout) })
   end
-  local blocks = pandoc.List:new({
-    pandoc.Header(2, "Sherlock / Evidence Audit"),
-    pandoc.Para({ pandoc.Strong({ pandoc.Str("Why:") }), pandoc.Space(), pandoc.Str("The opening claim is a reading guide; it is not itself a proof.") }),
-    labeled_paragraph("Status", audit.status),
-    pandoc.Para({ pandoc.Strong({ pandoc.Str("Primary inductions:") }) }),
-  })
-  local items = pandoc.List:new()
-  for _, induction in ipairs(audit.primary_inductions) do
-    items:insert(pandoc.Plain({ pandoc.Str(meta_text(induction)) }))
-  end
-  blocks:insert(pandoc.BulletList(items))
-  if audit.moriarty_check then
-    blocks:insert(labeled_paragraph("Moriarty attack", audit.moriarty_check.attack))
-    blocks:insert(labeled_paragraph("Counter-logic", audit.moriarty_check.counter_logic))
-  end
-  if FORMAT:match("latex") then
-    blocks:insert(pandoc.RawBlock("latex", "\\normalsize"))
+  local blocks = pandoc.List:new({ pandoc.Header(2, "Sherlock / Evidence Audit") })
+  for _, l in ipairs(lines) do
+    local label = l[1]:sub(1, 1) .. l[1]:sub(2):lower()
+    blocks:insert(labeled_paragraph(label, l[2]))
   end
   return blocks
 end

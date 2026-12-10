@@ -14,17 +14,6 @@ books:
       invariant: "One response grammar across physical, somatic, and collective scales"
       observable: "Cross-scale response and correlation structure"
       historical_observation: "They saw a guitar string. I heard the music."
-    sherlock_audit:
-      status: "Lean files across the programme check formal statements under their stated definitions and axioms (no sorry remains in the programme's own Lean). The inductions below are domain readings: interpretive or open hypotheses unless a theorem is named."
-      primary_inductions:
-        [
-          "SHO as Green-function impulse response: derived under assumptions",
-          "11D field scaffold mirrors a 7+3+1 decomposition: derived under assumptions",
-          "Cross-scale response grammar from Planck to cosmological scales: open hypothesis",
-        ]
-      moriarty_check:
-        attack: "Is the 11D structure a mere design choice or analogy?"
-        counter_logic: "The Lean isomorphism checks a typed decomposition. The biological and physical reading remains a constrained hypothesis, not a necessity proof."
   book-physics:
     title: "[T]-Theory: Physics"
     why:
@@ -43,21 +32,6 @@ books:
         invariant: "Propagator form under stated scale-map assumptions",
         observable: "Mode spectrum, correlation length, and model-derived density comparisons",
       }
-    sherlock_audit:
-      {
-        status: "Lean files cited (MTheoryIsomorphism.lean) check formal statements under their stated definitions and axioms (no sorry remains in the programme's own Lean). The inductions below are domain readings: interpretive or open hypotheses unless a theorem is named.",
-        primary_inductions:
-          [
-            "11D product decomposition as a typed model: kernel-verified (MTheoryIsomorphism.lean, somaField_iso_mtheory)",
-            "Dark-sector fractions from the 7+3+1 dimension budget: derived under assumptions",
-            "SHO as the substrate impulse response: interpretive",
-          ],
-        moriarty_check:
-          {
-            attack: "Does a formal 11D product isomorphism prove a new physical compactification?",
-            counter_logic: "No. It verifies the chosen type structure. Physical identification needs independent assumptions and measurement.",
-          },
-      }
   book-neuroscience:
     title: "[T]-Theory: Neuroscience"
     why:
@@ -75,21 +49,6 @@ books:
         operator: "Cortical electromagnetic field propagator",
         invariant: "Synchronized local activity can be modelled as a shared macroscopic field",
         observable: "EEG coherence, phase locking, and correlation length",
-      }
-    sherlock_audit:
-      {
-        status: "Lean files cited (LimbicHopfield.lean, LimbicTunnel.lean) check formal statements under their stated definitions and axioms (no sorry remains in the programme's own Lean). The inductions below are domain readings: interpretive or open hypotheses unless a theorem is named.",
-        primary_inductions:
-          [
-            "CEMI field as a local view of the universal propagator: open hypothesis",
-            "Neurodivergent profiles as operator modifications: open hypothesis",
-            "Trauma wells as deep isolated minima in an energy landscape: interpretive",
-          ],
-        moriarty_check:
-          {
-            attack: "Does field language directly measure felt experience?",
-            counter_logic: "No. It organizes neural correlates and proposes measurable links; the felt-state calibration remains open.",
-          },
       }
   book-philosophy:
     title: "[T]-Theory: Philosophy"
@@ -110,23 +69,6 @@ books:
         observable: "Threshold crossing, reportable integration, and the social reception of ideas",
         historical_observation: "Russell read philosophers as effects of their societies and causes of later ones.",
       }
-    sherlock_audit:
-      {
-        status: "Formal: consciousness_dichotomy proves only that an amplitude lies below, or at or above, sqrt 2. Everything else here is interpretive or open.",
-        primary_inductions:
-          [
-            "Threshold dichotomy: kernel-verified as arithmetic on the reals",
-            "Consciousness as a threshold crossing: open hypothesis; needs a measure and calibration of Tc",
-            "Experience as the inside of the field (neutral monism): interpretive",
-            "History of philosophy as time-invariant response: interpretive",
-            "A thought as a path (unsymbolized thinking as a wordless chain through typed concepts; its stress at the end, along the way, or both): open hypothesis",
-          ],
-        moriarty_check:
-          {
-            attack: "Does a theorem about a real number say anything about experience?",
-            counter_logic: "No. It fixes the formal predicate; the physical threshold must be measured, and the reading of experience is argued, not proved.",
-          },
-      }
   book-complex-systems:
     title: "[T]-Theory: Complex Systems"
     why:
@@ -141,15 +83,6 @@ books:
       operator: "Functorial Green transformation"
       invariant: "Typed proofs preserve declared field constraints"
       observable: "Kernel-checked theorems, coordination accuracy, and collective criticality"
-    sherlock_audit:
-      status: "Lean files cited (SwarmPropagator.lean, ScaleUniverse.lean) check formal statements under their stated definitions and axioms (no sorry remains in the programme's own Lean). The inductions below are domain readings: interpretive or open hypotheses unless a theorem is named."
-      primary_inductions:
-        - "Propagator coordination beats K-round classical coordination when K exceeds N: kernel-verified (SwarmPropagator.lean, propagator_beats_classical)"
-        - "A scale shift keeps the skeleton (same coupling and rank): kernel-verified (ScaleUniverse.lean, scale_shift_preserves_structure)"
-        - "Renormalisation flow exists for positive initial coupling: kernel-verified (RenormalisationGroup.lean, rg_flow_existence)"
-      moriarty_check:
-        attack: "Does a verified scale map prove that all complex systems obey one physical law?"
-        counter_logic: "No. The proofs check model structure and existence claims; cross-domain universality is an empirical and interpretive extension."
   book-computing:
     title: "[T]-Theory: Computing"
     why:
@@ -169,21 +102,6 @@ books:
         observable: "Kernel-checked theorems, runtime cost, and coordination accuracy",
         historical_observation: "AI has had a brain since 1943. Now it has a body.",
       }
-    sherlock_audit:
-      {
-        status: "Lean files cited (SomaNetwork.lean, SwarmPropagator.lean) check formal statements under their stated definitions and axioms (no sorry remains in the programme's own Lean). The inductions below are domain readings: interpretive or open hypotheses unless a theorem is named.",
-        primary_inductions:
-          [
-            "Propagator cost is an N by N matrix-vector step: derived under assumptions",
-            "Software alignment via matching energy landscapes: open hypothesis",
-            "Single-step coordination as a topological GHZ analogy: interpretive",
-          ],
-        moriarty_check:
-          {
-            attack: "Does Lean verification solve AI alignment?",
-            counter_logic: "No. It checks formal kernels and constraints; alignment claims still require empirical task definitions and safety tests.",
-          },
-      }
   book-mathematics:
     title: "[T]-Theory: Mathematics"
     why:
@@ -201,21 +119,6 @@ books:
         operator: "Functorial Green transformation",
         invariant: "Structure-preserving maps between scale-indexed field spaces",
         observable: "Lean proof dependencies and transition-map coherence",
-      }
-    sherlock_audit:
-      {
-        status: "Lean files cited (ScaleUniverse.lean, MTheoryIsomorphism.lean) check formal statements under their stated definitions and axioms (no sorry remains in the programme's own Lean). The inductions below are domain readings: interpretive or open hypotheses unless a theorem is named.",
-        primary_inductions:
-          [
-            "Scale-shift structure preservation: kernel-checked at the type level, not a law of physics (ScaleUniverse.lean, scale_shift_preserves_structure)",
-            "Nineteen field layers upgraded from placeholders to real types: kernel-verified (ScaleUniverse.lean, nineteen_scales_have_real_types)",
-            "Univalence-style reading of equivalent somatic structures: interpretive",
-          ],
-        moriarty_check:
-          {
-            attack: "Does a typed encoding make experience mathematically identical to the type?",
-            counter_logic: "No. The type disciplines the model; the claim that it captures experience is an interpretation requiring calibration.",
-          },
       }
   book-music:
     title: "[T]-Theory: Music and the Arts"
@@ -235,21 +138,6 @@ books:
         invariant: "A stimulus couples through multiple affective pathways",
         observable: "Timing, bodily entrainment, and physiological response",
       }
-    sherlock_audit:
-      {
-        status: "Lean files cited (SomaField.lean, EmotionOntology.lean) check formal statements under their stated definitions and axioms (no sorry remains in the programme's own Lean). The inductions below are domain readings: interpretive or open hypotheses unless a theorem is named.",
-        primary_inductions:
-          [
-            "Rhythmic entrainment as Arnold tongue frequency locking: interpretive",
-            "Musical catharsis as a hysteretic phase-transition model: open hypothesis",
-            "W matrix eigenspectrum as an aesthetic response taxonomy: open hypothesis",
-          ],
-        moriarty_check:
-          {
-            attack: "Does the model reduce music to mechanics?",
-            counter_logic: "No. It proposes measurable response dynamics while leaving meaning, culture, and listener history as necessary inputs.",
-          },
-      }
   book-trauma:
     title: "[T]-Theory: Trauma"
     why:
@@ -268,21 +156,6 @@ books:
         invariant: "The person is not identical with the attractor landscape they traverse",
         observable: "Recovery trajectory, basin-depth proxies, and intervention response",
       }
-    sherlock_audit:
-      {
-        status: "QUANT-EXP-1 is a simulation (8-qubit statevector, no hardware); THERAPY-2 is an axiom in FieldAxioms.lean, not a theorem. The inductions below are interpretive or open hypotheses.",
-        primary_inductions:
-          [
-            "Trauma as topology through non-contractible-loop barriers: open hypothesis",
-            "Effective therapy as field-temperature regulation: interpretive",
-            "Somatic injection bypassing cognitive-somatic decoupling: open hypothesis",
-          ],
-        moriarty_check:
-          {
-            attack: "Does topology prove a treatment mechanism?",
-            counter_logic: "No. It supplies a candidate geometry for stuckness; clinical use requires measurement, safety, and outcome evidence.",
-          },
-      }
   book-geology:
     title: "[T]-Theory: Geophysics"
     why:
@@ -300,21 +173,6 @@ books:
         operator: "Gutenberg-Richter universality class",
         invariant: "Fault geometry can be modelled as storing past rupture constraints",
         observable: "Seismic shock distributions and rock-strata correlations",
-      }
-    sherlock_audit:
-      {
-        status: "Lean files cited (ScaleUniverse.lean, SwarmPropagator.lean) check formal statements under their stated definitions and axioms (no sorry remains in the programme's own Lean). The inductions below are domain readings: interpretive or open hypotheses unless a theorem is named.",
-        primary_inductions:
-          [
-            "Geological memory as a high-scale analogy to associative memory: interpretive",
-            "Tectonic criticality as a phase-transition model: open hypothesis",
-            "Shared response grammar across geology, swarms, and dialects: open hypothesis",
-          ],
-        moriarty_check:
-          {
-            attack: "Does calling a fault a soma add evidence?",
-            counter_logic: "No. It is a scale analogy unless it yields predictions beyond standard geophysics.",
-          },
       }
   book-society:
     title: "[T]-Theory: Society"
@@ -335,22 +193,6 @@ books:
         observable: "Synchronization rates, SQ (Social Intelligence) spectral gap, and cultural propagation speed",
         historical_observation: "The radio reached forty million people. The field reached them all at once.",
       }
-    sherlock_audit:
-      {
-        status: "Lean files cited (SwarmPropagator.lean, ScaleUniverse.lean) check formal statements under their stated definitions and axioms (no sorry remains in the programme's own Lean). The inductions below are domain readings: interpretive or open hypotheses unless a theorem is named.",
-        primary_inductions:
-          [
-            "Rapport as Huygens-style frequency locking: interpretive",
-            "Social Intelligence as leading eigenvalue of an interaction matrix: open hypothesis",
-            "Cultural propagation speed fit by geographic Green functions: open hypothesis",
-            "Language between people: not modelled (Sherlock's reading of Concepts in interaction: silent on 17 of 23 papers, in conflict with none)",
-          ],
-        moriarty_check:
-          {
-            attack: "Does field language erase agency and institutions?",
-            counter_logic: "No. It proposes measurable coupling variables; agency, history, and institutions remain parameters, not byproducts.",
-          },
-      }
   book-economics:
     title: "[T]-Theory: Economics"
     why:
@@ -368,21 +210,6 @@ books:
         operator: "Economic attractor operator",
         invariant: "Valuation signals may preserve structure across trades",
         observable: "Systemic risk proximity (xi -> infinity), volatility clusters, and attractor dwell times",
-      }
-    sherlock_audit:
-      {
-        status: "Lean files cited (SomaNetwork.lean, RenormalisationGroup.lean) check formal statements under their stated definitions and axioms (no sorry remains in the programme's own Lean). The inductions below are domain readings: interpretive or open hypotheses unless a theorem is named.",
-        primary_inductions:
-          [
-            "Nash equilibrium as Hopfield energy minimum for potential games: derived under assumptions",
-            "Systemic risk as correlation-length divergence near criticality: open hypothesis",
-            "Market crash as somatic phase transition driven by noise amplitude sigma0: interpretive",
-          ],
-        moriarty_check:
-          {
-            attack: "Is every Nash equilibrium a Hopfield minimum?",
-            counter_logic: "No. The equivalence is exact only under potential-game-like assumptions; otherwise it is an analogy.",
-          },
       }
   book-law:
     title: "[T]-Theory: Law"
@@ -402,21 +229,6 @@ books:
         invariant: "Rights are read as intended invariants under institutional deformation",
         observable: "Rule-of-law access, institutional blockage, and persistence of constraints",
       }
-    sherlock_audit:
-      {
-        status: "Lean files cited (MTheoryIsomorphism.lean, ScaleUniverse.lean) check formal statements under their stated definitions and axioms (no sorry remains in the programme's own Lean). The inductions below are domain readings: interpretive or open hypotheses unless a theorem is named.",
-        primary_inductions:
-          [
-            "Rule of law as field ergodicity: interpretive",
-            "Rights as topological invariants: interpretive",
-            "Injustice as non-contractible loops blocking regulated basins: interpretive",
-          ],
-        moriarty_check:
-          {
-            attack: "Does topology make rights objectively unbreakable?",
-            counter_logic: "No. It models stability and obstruction; legal force still comes from institutions, norms, and enforcement.",
-          },
-      }
   book-ppe:
     title: "[T]-Theory: PPE"
     why:
@@ -435,21 +247,6 @@ books:
         invariant: "One proposed response grammar across the three pillars of PPE",
         observable: "Institutional stability, agent alignment, and cross-scale correlation",
       }
-    sherlock_audit:
-      {
-        status: "Lean files cited (UniversalSomaticField.lean, ScaleUniverse.lean) check formal statements under their stated definitions and axioms (no sorry remains in the programme's own Lean). The inductions below are domain readings: interpretive or open hypotheses unless a theorem is named.",
-        primary_inductions:
-          [
-            "Cross-scale alignment as geometric matching of attractor landscapes: open hypothesis",
-            "Policy as a geometric wave-guide for social field propagation: interpretive",
-            "PPE synthesis as a morphism between scale-indexed field spaces: interpretive",
-          ],
-        moriarty_check:
-          {
-            attack: "Does one vocabulary collapse PPE into physics?",
-            counter_logic: "No. It offers a shared modelling language; normative and institutional content still has to be argued separately.",
-          },
-      }
   book-rewiring:
     title: "[T]-Theory: Rewiring"
     why:
@@ -467,19 +264,4 @@ books:
         operator: "Neurodivergent operator stack",
         invariant: "Structural modifications may be persistent yet transformable",
         observable: "Sensory thresholds (T_k), noise levels (T_eff), and trauma winding numbers",
-      }
-    sherlock_audit:
-      {
-        status: "Lean files cited (LimbicHopfield.lean, MTheoryIsomorphism.lean) check formal statements under their stated definitions and axioms (no sorry remains in the programme's own Lean). The inductions below are domain readings: interpretive or open hypotheses unless a theorem is named.",
-        primary_inductions:
-          [
-            "Trauma as topology with non-contractible-loop obstructions: open hypothesis",
-            "ASC and ADHD as operator modifications rather than parameter settings: open hypothesis",
-            "Recovery as forward transformation rather than return to W0: interpretive",
-          ],
-        moriarty_check:
-          {
-            attack: "Does this replace psychiatric diagnosis?",
-            counter_logic: "No. It is a modelling lens for research and design; clinical diagnosis and care remain empirical and professional tasks.",
-          },
       }

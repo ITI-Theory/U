@@ -5,6 +5,8 @@ PROGRAMME_REFS := ../../lib/format/programme-refs.lua ../../lib/format/unicode-g
 BLD := $(BOOKS_BLD)
 # What every build reads first: the includes, TTLib's macros and its data (a changed level or value rebuilds them).
 TTLIB_IN := ../../lib/format/include.lua ../../lib/format/ttlib.lua ../../lib/format/visualize-reader.lua $(wildcard ../../TTLib/data/*.json)
+# The cheat sheets' Sherlock HUD prints each book's affidavit in brief (ISS-169), written by `make -C sherlock aff`.
+HUD := $(wildcard ../../bld/usc/hud.json)
 # TeX and filters shared by the book, volume and omnibus builds: a change must rebuild them.
 BOOK_TEX := ../../lib/format/licence.lua ../../registry/licences.yaml ../../lib/format/ttheory-titlepage.tex ttheory-packages.tex ../../paper/journal.tex ../../lib/format/breakable-tokens.lua ../../lib/format/visualize.lua ../../lib/format/visualize-reader.lua ../../lib/visualize/render.py $(TTLIB_IN)
 # The sources the books and volumes print: the books themselves and the papers they embed with
@@ -77,11 +79,11 @@ $(BLD)/noir-page.pdf: noir-page.md defaults/noir-pdf.yaml noir-header.tex | $(BL
 	$(PANDOC) $< --defaults=defaults/noir-pdf.yaml --output=$@
 	@echo "Built: $@"
 
-$(BLD)/booklet-%.pdf: $$(wildcard */booklet-$$*.md) books.yaml booklet/booklet_body.md format/cheatsheet-header.tex defaults/booklet-pdf.yaml ../../lib/format/macros.lua $(TTLIB_IN) | $(BLD)
+$(BLD)/booklet-%.pdf: $$(wildcard */booklet-$$*.md) books.yaml booklet/booklet_body.md format/cheatsheet-header.tex defaults/booklet-pdf.yaml ../../lib/format/macros.lua $(TTLIB_IN) $(HUD) | $(BLD)
 	$(PANDOC) $< --defaults=defaults/booklet-pdf.yaml --output=$@
 	@echo "Built domain booklet: $@"
 
-$(BLD)/booklet-%.html: $$(wildcard */booklet-$$*.md) books.yaml booklet/booklet_body.md defaults/booklet-html.yaml ../../lib/format/macros.lua ../../lib/format/site.css $(TTLIB_IN) | $(BLD)
+$(BLD)/booklet-%.html: $$(wildcard */booklet-$$*.md) books.yaml booklet/booklet_body.md defaults/booklet-html.yaml ../../lib/format/macros.lua ../../lib/format/site.css $(TTLIB_IN) $(HUD) | $(BLD)
 	$(PANDOC) $< --defaults=defaults/booklet-html.yaml --output=$@
 	@echo "Built domain booklet HTML: $@"
 

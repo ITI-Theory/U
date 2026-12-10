@@ -13840,3 +13840,27 @@ refreeze of the affidavits follows any document change; the UI (help as data, th
 - [ ] The "?" on every panel: numbered boxes and the key, labels on lines for 3D views, the documents' links, "ask more"
       (MOTHER).
 - [ ] The app check: every control has its help, every entry its control.
+
+## ISS-169: Real cheat sheets: Sherlock's own HUD, and one sheet per domain — OPEN
+{{Tags area.books}}
+{{Fields date.created=2026-12-10, date.start=2026-12-10, date.end=, epic=}}
+
+**The author, 10 Dec 23:40 (UAT):** the cheat sheets' Sherlock HUD "has kinda made up data": typed in books.yaml
+(`sherlock_audit`) before Sherlock existed; now each book has its affidavit, so the HUD prints the real record. And
+the sheets share one body "to emphasise the sameness, but that only works if you have them all": the Gateway keeps
+the generic one; each domain's sheet becomes its own ("up to now, the cheatsheets have been cheating"). Follows
+ISS-031 (closed).
+
+- [x] (10 Dec, Copilot: lib/format/include.lua, the first filter) The shared body's TTLib macros printed raw
+      (`{{Val levels}}` on all twelve built sheets); section V's map from TTLib (`{{Levels}}`).
+- [x] (10 Dec, Copilot) The HUD from the book's affidavit: sherlock/report/Affidavits.lean writes bld/usc/hud.json
+      (each document's claims by verdict and label, fixed, open, predictions with falsifiers); macros.lua prints it
+      for the book beside the booklet; `sherlock_audit` retired from books.yaml (its status said "no sorry remains",
+      true, but typed; its inductions were typed). {{Levels | form=brief}} keeps the sheets at four pages.
+- [ ] The HUDs show the affidavits as frozen: refreeze the books' affidavits (Law's L1 is already fixed in the text;
+      philosophy's P8, P9 to cite TTLib's two kernels).
+- [ ] The FIELD NOTES are typed in books.yaml too, on the old ladder ("Scale 12: National Institutional Field"):
+      from TTLib ({{Level}}) with the domain sheets.
+- [ ] The Gateway sheet keeps the shared body; each domain sheet its own: its equations ({{Eq}}), its levels, its
+      identifications, its claims and predictions, and the field equation in the same place on every sheet, with
+      the way back to the Gateway's. Drafted one at a time from each book and its affidavit; the author reads in UAT.

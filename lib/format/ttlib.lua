@@ -144,7 +144,8 @@ end
 
 -- {{Levels}}, alone in its paragraph: the whole dial, one item per level in TTLib's order, each with its name,
 -- substrate, length and response time as powers of ten (TTLib.Levels.extents), and what that time is the time of.
-local function levels_map()
+-- {{Levels | form=brief}}: the name, length and time only (the cheat sheets, four pages).
+local function levels_map(brief)
   level("Level quantum-foam")
   local order = {}
   for _, l in pairs(levels) do order[#order + 1] = l end
@@ -153,12 +154,14 @@ local function levels_map()
   for _, l in ipairs(order) do
     local lo, hi, r = math.floor(l.length_lo), math.floor(l.length_hi), math.floor(l.response)
     local len = lo == hi and string.format("10^{%d}", lo) or string.format("10^{%d}\\text{--}10^{%d}", lo, hi)
-    items[#items + 1] = { pandoc.Plain {
+    local item = pandoc.Inlines {
       pandoc.Strong { pandoc.Math("InlineMath", string.format("\\sigma\\;%d", math.floor(l.coordinate))) },
-      pandoc.Space(), pandoc.Str(l.name), pandoc.Space(), pandoc.Str("—"), pandoc.Space(), pandoc.Str(l.substrate .. ";"),
-      pandoc.Space(), pandoc.Math("InlineMath", "\\ell \\sim " .. len .. "\\,\\mathrm{m}"), pandoc.Str(","), pandoc.Space(),
-      pandoc.Math("InlineMath", string.format("\\tau \\sim 10^{%d}\\,\\mathrm{s}", r)), pandoc.Str(","),
-      pandoc.Space(), pandoc.Str(l.basis) } }
+      pandoc.Space(), pandoc.Str(l.name), pandoc.Space(), pandoc.Str("—"), pandoc.Space() }
+    if not brief then item:extend { pandoc.Str(l.substrate .. ";"), pandoc.Space() } end
+    item:extend { pandoc.Math("InlineMath", "\\ell \\sim " .. len .. "\\,\\mathrm{m}"), pandoc.Str(","), pandoc.Space(),
+      pandoc.Math("InlineMath", string.format("\\tau \\sim 10^{%d}\\,\\mathrm{s}", r)) }
+    if not brief then item:extend { pandoc.Str(","), pandoc.Space(), pandoc.Str(l.basis) } end
+    items[#items + 1] = { pandoc.Plain(item) }
   end
   return { pandoc.BulletList(items) }
 end
@@ -175,7 +178,8 @@ end
 function Pandoc(doc)
   doc = doc:walk { Para = function(para)
     local body = macro_of(para)
-    if body and body:match("^%s*Levels%s*$") then return levels_map() end
+    if body and body:match("^%s*Levels%s*$") then return levels_map(false) end
+    if body and body:match("^%s*Levels%s*|%s*form%s*=%s*brief%s*$") then return levels_map(true) end
     if body then return render(body) end
   end }
   return doc:walk { RawInline = function(el)
@@ -184,7 +188,7 @@ function Pandoc(doc)
       if body:match("^%s*Val%s") then return pandoc.Str(value(body)) end
       if body:match("^%s*When%s") then return pandoc.Str(when(body)) end
       if body:match("^%s*Level%s") then return pandoc.Str(level(body)) end
-      if body:match("^%s*Levels%s*$") then error("ttlib.lua: {{Levels}} is a block: put it alone in its paragraph") end
+      if body:match("^%s*Levels[%s|]") or body:match("^%s*Levels$") then error("ttlib.lua: {{Levels}} is a block: put it alone in its paragraph") end
       local _, _, tex = lookup(body)
       return pandoc.Math("InlineMath", tex)
     end

@@ -17,7 +17,9 @@ environment (`Affidavit.DSL.records`). From them, decided here:
 - `bld/sherlock/affidavits-symbolic.md`: every affidavit in symbols (the author, 9 Dec: "Holy Philosophers,
   BatCode!!!"): ❝quote❞ ¶lines ⟨kind⟩, ⟦reading⟧, ∵ finding, the verdict ✓ ✗ ◇ ⊬ ? ○, ⊢ its proof, [K] [D] [I] [S]
   its label, ⊨ what it states, the templates as arithmetic, ↻ a fix;
-- `bld/usc/affidavits.json`: the records themselves, for every viewer and Sherlock's readers.
+- `bld/usc/affidavits.json`: the records themselves, for every viewer and Sherlock's readers;
+- `bld/usc/hud.json`: each document's record in brief, counted here (its claims by verdict and label, the findings
+  fixed and still open, its predictions with their falsifiers): the cheat sheets' Sherlock HUD prints it (ISS-169).
 
 `lake env lean sherlock/report/Affidavits.lean`, from U's root (`sherlock/aff.py` runs it).
 -/
@@ -40,6 +42,20 @@ def palace (rs : Array Record) (field : Claim → List String) : Json := Id.run 
     acc ++ (r.claims.filter fun c => (field c).contains k).toArray.map fun c => Json.mkObj [
       ("doc", Json.str r.id), ("document", toJson r.document), ("claim", Json.str c.id),
       ("verdict", Json.str c.verdict), ("label", Json.str c.label), ("finding", Json.str c.finding)])
+
+/-- How many of each value, in first-seen order. -/
+def tally (xs : List String) : Json :=
+  Json.mkObj (xs.eraseDups.map fun k => (k, Json.num (xs.count k)))
+
+/-- A document's record in brief, for the cheat sheets' HUD. -/
+def hud (r : Record) : Json :=
+  let cs := r.claims
+  Json.mkObj [("id", Json.str r.id), ("file", toJson r.file), ("commit", toJson r.commit),
+    ("claims", Json.num cs.length), ("verdicts", tally (cs.map (·.verdict))), ("labels", tally (cs.map (·.label))),
+    ("fixed", Json.num (cs.filter fun c => (c.disposition.getD "").startsWith "fixed").length),
+    ("open", Json.arr ((cs.filter fun c => (c.disposition.getD "").startsWith "open").map (Json.str ·.id)).toArray),
+    ("predictions", Json.arr (cs.filterMap fun c => c.predicts.map fun p => Json.mkObj [("id", Json.str c.id),
+      ("predicts", Json.str p), ("falsifiedIf", toJson c.falsifiedIf)]).toArray)]
 
 def verdictSym : String → String
   | "confirmed" => "✓" | "contradicted" => "✗" | "consistent" => "◇" | "not-provable" => "⊬"
@@ -167,6 +183,7 @@ def symbolic (r : Record) : List String := Id.run do
   IO.FS.writeFile "bld/sherlock/palace.json" ((Json.mkObj [("levels", palace rs (·.levels)),
     ("concepts", palace rs (·.concepts))]).pretty ++ "\n")
   IO.FS.writeFile "bld/usc/affidavits.json" ((toJson rs).pretty ++ "\n")
+  IO.FS.writeFile "bld/usc/hud.json" ((Json.arr (rs.map hud)).pretty ++ "\n")
   IO.FS.createDirAll "bld/sherlock/aff-symbolic"
   for r in rs do
     IO.FS.writeFile s!"bld/sherlock/aff-symbolic/{r.id}.aff" ("\n".intercalate (symbolic r))
@@ -192,4 +209,4 @@ def symbolic (r : Record) : List String := Id.run do
   IO.println s!"predictions: {preds.length}, each with its falsifier; {held.length} held against an observation; \
     {met.length} met, {broke.length} falsified, {preds.length - met.length - broke.length} open"
   IO.println s!"affidavits: {rs.size} documents, {claims} claims; values: {qs.size} quantities, {differ} differ; \
-    bld/sherlock/affidavits.md, affidavits-symbolic.md, values.md, palace.json, bld/usc/affidavits.json"
+    bld/sherlock/affidavits.md, affidavits-symbolic.md, values.md, palace.json, bld/usc/affidavits.json, hud.json"

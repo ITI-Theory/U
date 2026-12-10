@@ -156,10 +156,10 @@ A rock is a 4D organism. A jellyfish is a 7D organism. A human is an 11D organis
 The same Helmholtz equation governs all {{Val levels}} levels. Coupling constants $k(\sigma)$
 come via the Zoom Operator $\Lambda$ from the $G_2$ moduli geometry (open), not as free
 parameters; gravity's $k$ is the cosmic one (from the {{Level galactic-disc | form=name}}, level
-{{Level galactic-disc}}, up), as the waves require. Each level below gives its substrate, its length $\ell$ and its
-response time $\tau$, as powers of ten.
+{{Level galactic-disc}}, up), as the waves require. Each level gives its length $\ell$ and response time $\tau$, as
+powers of ten.
 
-{{Levels}}
+{{Levels | form=brief}}
 
 **Geological memory** (level {{Level geological}}): fault zone geometry encodes past ruptures
 as Hopfield patterns. Gutenberg-Richter $b \approx 1$ is empirical; read as a universality class (proposed).
