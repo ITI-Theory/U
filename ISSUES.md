@@ -13870,3 +13870,22 @@ ISS-031 (closed).
 - [ ] The Gateway sheet keeps the shared body; each domain sheet its own: its equations ({{Eq}}), its levels, its
       identifications, its claims and predictions, and the field equation in the same place on every sheet, with
       the way back to the Gateway's. Drafted one at a time from each book and its affidavit; the author reads in UAT.
+
+## ISS-170: 3D belongs to the screen, not the panel — OPEN
+{{Tags area.app}}
+{{Fields date.created=2026-12-11, date.start=, date.end=, epic=}}
+
+**The author, 11 Dec 01:00 (UAT):** 3D moved from the settings to the panel; switching a projector into 3D is "a few
+minutes job ... a real pain (reset default image, correlation)". It should be set at device level: three tablets
+normal, the main screen normal, the projector 3D on, for anything on that device.
+
+**Copilot:** the cause is that 3D and its depth calibration are kept once per browser (localStorage `soma-stereo`,
+stereo-depth.js), so the main screen and a projector window of the same browser share them, and the panels follow
+each other live (cockpit3d.js, filaments-page.js listen for it); `?stereo=` lasts one page. The tablets, separate
+browsers, are already separate.
+
+- [ ] Key 3D mode and depth calibration by the physical screen a window is on (the Window Management API's screen
+      label where the browser gives it, else the screen's size and position); the Engine Room sets "THIS SCREEN: 3D
+      HALF / FULL / OFF" beside the calibration; a window dragged onto the projector follows its screen.
+- [ ] The panels' 3D button switches the screen it is on only; no window follows another's.
+- [ ] An app check: two windows on two screens keep two settings.
