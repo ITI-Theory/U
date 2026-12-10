@@ -20,124 +20,6 @@ local function block_markdown(block)
   return pandoc.write(pandoc.Pandoc({ block }), "markdown")
 end
 
-local function paper_id(file)
-  return path.filename(file):gsub("%.md$", ""):gsub("[^%w]+", "-")
-end
-
-local function heading_id(header)
-  local identifier = header.identifier
-  if identifier == "" then
-    identifier = pandoc.utils.stringify(header):lower():gsub("[^%w]+", "-")
-  end
-  return identifier:gsub("^-", ""):gsub("-$", "")
-end
-
-local function format_paper(blocks, file)
-  local prefix = paper_id(file) .. "-"
-
-  local filter = {
-    Header = function(header)
-      header.identifier = prefix .. heading_id(header)
-      return header
-    end,
-    CodeBlock = function(code)
-      if code.attributes.include and path.is_relative(code.attributes.include) then
-        code.attributes.include = path.normalize(
-          path.join({ path.directory(file), code.attributes.include })
-        )
-      end
-      return code
-    end,
-    Image = function(image)
-      if path.is_relative(image.src) then
-        local source = path.normalize(path.join({ path.directory(file), image.src }))
-        local handle = io.open(source)
-        if handle then
-          handle:close()
-        elseif image.src:match("^figures/") then
-          source = path.normalize(
-            path.join({ path.directory(file), "..", "..", image.src })
-          )
-        end
-        image.src = source:gsub("\\", "/")
-      end
-      return image
-    end,
-  }
-
-  local result = pandoc.List:new()
-  for _, block in ipairs(blocks) do
-    if block.t == "Header" and block.level <= 2
-      and pandoc.utils.stringify(block) == "References" then
-      break
-    end
-    result:insert(block)
-  end
-  return pandoc.walk_block(pandoc.Div(result), filter).content
-end
-
-local function add_paper(file)
-  local handle, message = io.open(file)
-  if not handle then
-    error("Cannot read AddPaper source " .. file .. ": " .. message)
-  end
-
-  local content = handle:read("*a")
-  handle:close()
-
-  local document = system.with_working_directory(path.directory(file), function()
-    return pandoc.read(content, "markdown", PANDOC_READER_OPTIONS)
-  end)
-
-  local title = pandoc.utils.stringify(document.meta.title or paper_id(file))
-  local blocks = pandoc.List:new({ pandoc.Header(1, title) })
-  blocks:extend(format_paper(document.blocks, file))
-  return blocks
-end
-
-local function add_file(file)
-  local input = PANDOC_STATE.input_files[1]
-  local source = path.normalize(path.join({ path.directory(input), file }))
-  local handle, message = io.open(source)
-  if not handle then
-    error("Cannot read AddFile source " .. source .. ": " .. message)
-  end
-
-  local content = handle:read("*a")
-  handle:close()
-  return system.with_working_directory(path.directory(source), function()
-    return pandoc.read(content, "markdown", PANDOC_READER_OPTIONS).blocks
-  end)
-end
-
--- {{AddSection file#id}}: one chapter or section of another document (the header with that id, down to the next
--- header of its level or above; or a fenced div with that id), so a one-off selection quotes a book rather than copying it
-local function add_section(spec)
-  local file, id = spec:match("^(.-)#([%w%-_:%.]+)$")
-  if not file then
-    error("AddSection needs file#id, got " .. spec)
-  end
-  local blocks = add_file(file)
-  local result, level = pandoc.List:new(), nil
-  for _, block in ipairs(blocks) do
-    if level then
-      if block.t == "Header" and block.level <= level then
-        break
-      end
-      result:insert(block)
-    elseif block.t == "Div" and block.identifier == id then
-      return block.content
-    elseif block.t == "Header" and block.identifier == id then
-      level = block.level
-      result:insert(block)
-    end
-  end
-  if not level then
-    error("AddSection: no header #" .. id .. " in " .. file)
-  end
-  return result
-end
-
 -- {{ReadingSet file}}: a set of papers read against the books (registry/reading-sets/*.yaml, ISS-161) as a table:
 -- the paper (cited by its key), its claim, the verdict and the note; pandoc reads the YAML, Lean checks it
 local function reading_set(file)
@@ -303,27 +185,16 @@ local function claim_panel(block)
 ]], columns[1], columns[2]))
 end
 
-local function booklet_body_blocks()
-  local input = PANDOC_STATE.input_files[1]
-  local body_path = path.normalize(path.join({ path.directory(input), "..", "booklet", "booklet_body.md" }))
-  local handle, message = io.open(body_path)
-  if not handle then
-    error("Cannot read shared booklet body " .. body_path .. ": " .. message)
-  end
-  local document = pandoc.read(handle:read("*a"), "markdown", PANDOC_READER_OPTIONS)
-  handle:close()
-
+-- The shared booklet body arrives from include.lua as a div of class booklet-body; its claim panels are laid out by
+-- Div below, and the two columns start at its first section.
+local function booklet_body_layout(div)
   local blocks = pandoc.List:new()
-  for _, block in ipairs(document.blocks) do
+  for _, block in ipairs(div.content) do
     local heading = block.t == "Header" and pandoc.utils.stringify(block) or ""
-    if block.t == "Div" and block.classes:includes("claim-panel") then
-      blocks:insert(claim_panel(block))
-    else
-      if heading == "I · The Master Field Equation" and FORMAT:match("latex") then
-        blocks:insert(pandoc.RawBlock("latex", "\\startcolumns"))
-      end
-      blocks:insert(block)
+    if heading == "I · The Master Field Equation" and FORMAT:match("latex") then
+      blocks:insert(pandoc.RawBlock("latex", "\\startcolumns"))
     end
+    blocks:insert(block)
   end
   return blocks
 end
@@ -331,6 +202,9 @@ end
 function Div(element)
   if element.classes:includes("claim-panel") then
     return claim_panel(element)
+  end
+  if element.classes:includes("booklet-body") then
+    return booklet_body_layout(element)
   end
   return element
 end
@@ -428,19 +302,8 @@ function Para(element)
     return element
   end
 
-  local paper = text:match("^{{AddPaper%s+(.+)}}$")
-  if paper then
-    return add_paper(paper)
-  end
-
-  local file = text:match("^{{AddFile%s+(.+)}}$")
-  if file then
-    return add_file(file)
-  end
-
-  local section = text:match("^{{AddSection%s+(.+)}}$")
-  if section then
-    return add_section(section)
+  if text:match("^{{Add[PFS]%a+%s") or text == "{{BookletBody}}" then
+    error("macros.lua: " .. text .. " is include.lua's: list lib/format/include.lua first among the filters")
   end
 
   local set = text:match("^{{ReadingSet%s+(.+)}}$")
@@ -476,10 +339,6 @@ function Para(element)
 
   if text == "{{BookletHeader}}" then
     return booklet_header(selected_book())
-  end
-
-  if text == "{{BookletBody}}" then
-    return booklet_body_blocks()
   end
 
   if text == "{{BookletWhy}}" then

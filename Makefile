@@ -156,6 +156,8 @@ ttlib-check:
 	  (echo "TTLib/data is stale: run make ttlib and commit it"; exit 1)
 	$(PYTHON) -c "import json, yaml; [json.dump(yaml.safe_load(open(a, encoding='utf-8')), open(b, 'w', encoding='utf-8'), default=str) for a, b in (('../Dist/PAPERS.yaml', 'bld/ttlib/papers-dist.json'), ('registry/papers.yaml', 'bld/ttlib/papers-registry.json'))]"
 	TTLIB_PAPERS=bld/ttlib LEAN_NUM_THREADS=2 lake env lean TTLib/Tools/PapersCheck.lean
+	$(PYTHON) -c "import glob, json, yaml; d = [yaml.safe_load(open(f, encoding='utf-8')) for f in sorted(glob.glob('registry/levels/*.yaml'))]; json.dump({x['id']: x for x in d}, open('bld/ttlib/levels-registry.json', 'w', encoding='utf-8'), default=str)"
+	TTLIB_LEVELS=bld/ttlib/levels-registry.json LEAN_NUM_THREADS=2 lake env lean TTLib/Tools/LevelsCheck.lean
 
 # The examples (examples/README.md; ISS-141): one of each language, written by Lean. After make -C sherlock aff.
 examples:

@@ -182,7 +182,7 @@ author downloads by hand; papers.yaml records each one's source and licence). `m
 sherlock/reading.py copies the rows, finds each quote's line, and takes the issue's own DOI list from Me; Reading.lean
 decides (every paper read once, every anchor standing, the counts pinned). Judge from the abstracts and the books
 yourself: H-AL's readings count resemblances as mechanisms and invent conflicts. In a document: `{{ReadingSet FILE}}`
-prints the table, `{{AddSection FILE#id}}` quotes a book's chapter or a fenced div (lib/format/macros.lua); a one-off
+prints the table, `{{AddSection FILE#id}}` quotes a book's chapter or a fenced div (lib/format/include.lua, the first filter); a one-off
 note built that way: Me/reading/rstb-378-1870/share (`make`, Git Bash). ISS-161.
 
 **OpenCyc by ID.** `make -C sherlock cycids`: sherlock/cycids.py copies the 2012-05-10 release's two OWL files (the

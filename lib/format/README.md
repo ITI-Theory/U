@@ -13,9 +13,12 @@ Book source files use only format-neutral Markdown macros:
 {{AddPage}}
 ```
 
-`macros.lua` applies this shared `AddPaper` policy:
+`include.lua` applies this shared `AddPaper` policy (and reads `AddFile`, `AddSection` and `BookletBody`). It is
+the first filter, after only `ttheory-assemble.lua` where a build assembles books, so what it brings in is expanded
+by `ttlib.lua` and `visualize.lua` like the book's own text:
 
-- reads a paper as Markdown and discards its YAML front matter;
+- reads a paper as Markdown, its macros protected as the book reader does (`visualize-reader.lua`), and discards
+  its YAML front matter;
 - omits a terminal `References` section from each included paper;
 - namespaces included heading identifiers by paper filename;
 - retains the paper title and heading hierarchy for the book-level TOC;

@@ -142,6 +142,27 @@ local function level(body)
   return tostring(math.floor(l.coordinate))
 end
 
+-- {{Levels}}, alone in its paragraph: the whole dial, one item per level in TTLib's order, each with its name,
+-- substrate, length and response time as powers of ten (TTLib.Levels.extents), and what that time is the time of.
+local function levels_map()
+  level("Level quantum-foam")
+  local order = {}
+  for _, l in pairs(levels) do order[#order + 1] = l end
+  table.sort(order, function(a, b) return a.coordinate < b.coordinate end)
+  local items = {}
+  for _, l in ipairs(order) do
+    local lo, hi, r = math.floor(l.length_lo), math.floor(l.length_hi), math.floor(l.response)
+    local len = lo == hi and string.format("10^{%d}", lo) or string.format("10^{%d}\\text{--}10^{%d}", lo, hi)
+    items[#items + 1] = { pandoc.Plain {
+      pandoc.Strong { pandoc.Math("InlineMath", string.format("\\sigma\\;%d", math.floor(l.coordinate))) },
+      pandoc.Space(), pandoc.Str(l.name), pandoc.Space(), pandoc.Str("—"), pandoc.Space(), pandoc.Str(l.substrate .. ";"),
+      pandoc.Space(), pandoc.Math("InlineMath", "\\ell \\sim " .. len .. "\\,\\mathrm{m}"), pandoc.Str(","), pandoc.Space(),
+      pandoc.Math("InlineMath", string.format("\\tau \\sim 10^{%d}\\,\\mathrm{s}", r)), pandoc.Str(","),
+      pandoc.Space(), pandoc.Str(l.basis) } }
+  end
+  return { pandoc.BulletList(items) }
+end
+
 local function macro_of(para)
   if #para.content == 1 and para.content[1].t == "RawInline" and para.content[1].format == "ttlib" then
     return (para.content[1].text:match("^{{(.*)}}$"))
@@ -154,6 +175,7 @@ end
 function Pandoc(doc)
   doc = doc:walk { Para = function(para)
     local body = macro_of(para)
+    if body and body:match("^%s*Levels%s*$") then return levels_map() end
     if body then return render(body) end
   end }
   return doc:walk { RawInline = function(el)
@@ -162,6 +184,7 @@ function Pandoc(doc)
       if body:match("^%s*Val%s") then return pandoc.Str(value(body)) end
       if body:match("^%s*When%s") then return pandoc.Str(when(body)) end
       if body:match("^%s*Level%s") then return pandoc.Str(level(body)) end
+      if body:match("^%s*Levels%s*$") then error("ttlib.lua: {{Levels}} is a block: put it alone in its paragraph") end
       local _, _, tex = lookup(body)
       return pandoc.Math("InlineMath", tex)
     end

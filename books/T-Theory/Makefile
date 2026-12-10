@@ -3,8 +3,10 @@ include ../../lib/mk/paths.mk
 # Shared filters for programme citations (every book that runs citeproc).
 PROGRAMME_REFS := ../../lib/format/programme-refs.lua ../../lib/format/unicode-glyphs.lua ../../registry/papers.yaml
 BLD := $(BOOKS_BLD)
+# What every build reads first: the includes, TTLib's macros and its data (a changed level or value rebuilds them).
+TTLIB_IN := ../../lib/format/include.lua ../../lib/format/ttlib.lua ../../lib/format/visualize-reader.lua $(wildcard ../../TTLib/data/*.json)
 # TeX and filters shared by the book, volume and omnibus builds: a change must rebuild them.
-BOOK_TEX := ../../lib/format/licence.lua ../../registry/licences.yaml ../../lib/format/ttheory-titlepage.tex ttheory-packages.tex ../../paper/journal.tex ../../lib/format/breakable-tokens.lua ../../lib/format/visualize.lua ../../lib/format/visualize-reader.lua ../../lib/visualize/render.py
+BOOK_TEX := ../../lib/format/licence.lua ../../registry/licences.yaml ../../lib/format/ttheory-titlepage.tex ttheory-packages.tex ../../paper/journal.tex ../../lib/format/breakable-tokens.lua ../../lib/format/visualize.lua ../../lib/format/visualize-reader.lua ../../lib/visualize/render.py $(TTLIB_IN)
 # The sources the books and volumes print: the books themselves and the papers they embed with
 # {{AddPaper}} (canonical c: and fractal f: papers). Without these an edited paper never rebuilt
 # the volumes (14 Oct: P2's corrections missing from the omnibus).
@@ -75,11 +77,11 @@ $(BLD)/noir-page.pdf: noir-page.md defaults/noir-pdf.yaml noir-header.tex | $(BL
 	$(PANDOC) $< --defaults=defaults/noir-pdf.yaml --output=$@
 	@echo "Built: $@"
 
-$(BLD)/booklet-%.pdf: $$(wildcard */booklet-$$*.md) books.yaml booklet/booklet_body.md format/cheatsheet-header.tex defaults/booklet-pdf.yaml ../../lib/format/macros.lua | $(BLD)
+$(BLD)/booklet-%.pdf: $$(wildcard */booklet-$$*.md) books.yaml booklet/booklet_body.md format/cheatsheet-header.tex defaults/booklet-pdf.yaml ../../lib/format/macros.lua $(TTLIB_IN) | $(BLD)
 	$(PANDOC) $< --defaults=defaults/booklet-pdf.yaml --output=$@
 	@echo "Built domain booklet: $@"
 
-$(BLD)/booklet-%.html: $$(wildcard */booklet-$$*.md) books.yaml booklet/booklet_body.md defaults/booklet-html.yaml ../../lib/format/macros.lua ../../lib/format/site.css | $(BLD)
+$(BLD)/booklet-%.html: $$(wildcard */booklet-$$*.md) books.yaml booklet/booklet_body.md defaults/booklet-html.yaml ../../lib/format/macros.lua ../../lib/format/site.css $(TTLIB_IN) | $(BLD)
 	$(PANDOC) $< --defaults=defaults/booklet-html.yaml --output=$@
 	@echo "Built domain booklet HTML: $@"
 

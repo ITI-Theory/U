@@ -23,6 +23,7 @@ include-in-header:
   - ../../lib/format/ttheory-titlepage.tex
   - ttheory-packages.tex
 filters:
+  - ../../lib/format/include.lua
   - ../../lib/format/ttlib.lua
   - ../../lib/format/usc-tags.lua
   - filters/ttheory-direct.lua

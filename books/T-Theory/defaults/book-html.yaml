@@ -9,6 +9,7 @@ resource-path:
   - .
   - ../../paper
 filters:
+  - ../../lib/format/include.lua
   - ../../lib/format/ttlib.lua
   - ../../lib/format/usc-tags.lua
   - filters/ttheory-direct.lua

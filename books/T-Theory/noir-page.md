@@ -39,29 +39,29 @@ geometry: "a4paper, margin=0.5in"
 
 \vspace{2.5em}
 
-{\large \textit{Two pills were offered once.}}
+{\large \textit{``This is your last chance. After this, there is no turning back.}}
 
 \vspace{1em}
 
-{\large \textit{One, and the story ends: you wake in your own bed and believe what you like.}}
+{\large \textit{If this book is blue -- the story ends, you wake up in your bed and believe whatever you want to believe.}}
 
 \vspace{1em}
 
-{\large \textit{The other, and you stay in Wonderland, to see how deep the rabbit hole goes.}}
+{\large \textit{If the book is red -- you stay in Wonderland, and I show you how deep the rabbit hole goes.}}
+
+\vspace{1em}
+
+{\large \textit{Remember, all I'm offering is the truth.''}}
 
 \vspace{2em}
 
-{\small \textbf{--- AFTER \textit{THE MATRIX} (1999) ---}}
+{\small \textbf{--- ADAPTED FROM \textit{THE MATRIX} (1999) ---}}
 
 \vspace{1.5em}
 \centerline{\color{artdecogold}\vrule width 3in height 0.5pt}
 \vspace{1.5em}
 
-{\Large \textbf{YOU ARE HOLDING THE RED ONE.}}
-
-\vspace{0.8em}
-
-{\Large \textbf{STILL READING?}}
+{\Large \textbf{WHAT COLOUR IS THE BOOK?}}
 
 \vspace{2.5em}
 

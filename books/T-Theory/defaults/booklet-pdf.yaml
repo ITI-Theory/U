@@ -1,4 +1,4 @@
-from: markdown+raw_tex+tex_math_dollars+yaml_metadata_block+pipe_tables
+from: ../../lib/format/visualize-reader.lua
 to: pdf
 standalone: true
 pdf-engine: xelatex
@@ -14,6 +14,7 @@ include-in-header:
 metadata-files:
   - books.yaml
 filters:
+  - ../../lib/format/include.lua
   - ../../lib/format/ttlib.lua
   - ../../lib/format/usc-tags.lua
   - ../../lib/format/macros.lua

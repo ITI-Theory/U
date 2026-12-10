@@ -155,27 +155,13 @@ A rock is a 4D organism. A jellyfish is a 7D organism. A human is an 11D organis
 
 The same Helmholtz equation governs all {{Val levels}} levels. Coupling constants $k(\sigma)$
 come via the Zoom Operator $\Lambda$ from the $G_2$ moduli geometry (open), not as free
-parameters; gravity's $k$ is the cosmic one ($\sigma \ge 18$), as the waves require.
+parameters; gravity's $k$ is the cosmic one (from the {{Level galactic-disc | form=name}}, level
+{{Level galactic-disc}}, up), as the waves require. Each level below gives its substrate, its length $\ell$ and its
+response time $\tau$, as powers of ten.
 
-- **$\sigma\;0$** Planck / quantum foam — $\hbar_\text{geo}$, $\tau_m \sim 10^{-43}$ s
-- **$\sigma\;1$–$2$** Nuclear / atomic — ion channel gating, $\tau_m \sim 10^{-23}$ s
-- **$\sigma\;3$** Molecular — protein folding, receptor binding, $\tau_m \sim$ ms
-- **$\sigma\;4$** Synaptic — vesicle release, LTP/LTD, $\tau_m \sim$ ms–s
-- **$\sigma\;5$** Cellular — single neuron EM field, spike patterns, $\tau_m \sim$ s
-- **$\sigma\;6$** Local circuit — cortical column, gamma oscillation, $\tau_m \sim$ s–min
-- **$\sigma\;7$** Whole brain — global somatic field, emotional state, $\tau_m \sim$ min–hr
-- **$\sigma\;8$** Dyadic — two-person field, rapport, therapy session, $\tau_m \sim$ hr
-- **$\sigma\;9$** Group / swarm — collective field, team coordination, $\tau_m \sim$ hr–days
-- **$\sigma\;10$** Community — social trust network, $\text{SQ} \equiv \lambda_2(\hat{L}_{ij})$ (the Fiedler value), $\tau_m \sim$ yr
-- **$\sigma\;11$** Regional — dialect spread, cultural identity, $\tau_m \sim$ decade
-- **$\sigma\;12$** National — institutional field, law, $\tau_m \sim$ decade
-- **$\sigma\;13$** Civilisational — economic attractor landscape, $\tau_m \sim$ century
-- **$\sigma\;14$** Species — evolutionary field, $\tau_m \sim$ millennium
-- **$\sigma\;15$–$17$** Geological — tectonic soma, rock strata memory, $\tau_m \sim 10^3$–$10^6$ yr
-- **$\sigma\;18$** Galactic — astrophysical field, $\tau_m \sim 10^8$ yr
-- **$\sigma\;19$** Observable universe — cosmological, $\Lambda \equiv \langle\mathrm{tr}\,\Phi\rangle_0$, $\tau_m \sim 10^{10}$ yr
+{{Levels}}
 
-**Geological memory** ($\sigma = 15$\textendash$17$): fault zone geometry encodes past ruptures
+**Geological memory** (level {{Level geological}}): fault zone geometry encodes past ruptures
 as Hopfield patterns. Gutenberg-Richter $b \approx 1$ is empirical; read as a universality class (proposed).
 
 # VI · Key Identifications Across All Domains
@@ -217,7 +203,7 @@ EC junction. For CPTSD with $\kappa_\text{EC} \ll 1$: somatic $\gg$ cognitive ef
 **God-Knob** = field temperature parameter. SSRIs raise $T$ by serotonergic coupling.
 Titrated trauma processing = temperature regulation within the therapeutic window.
 
-**Pre-verbal manifold** ($\sigma = 6$, before language): the kernel decays fast; the structure
+**Pre-verbal manifold** (level {{Level whole-brain-cemi}}, before language): the kernel decays fast; the structure
 stays, in $W$ and its attractors, at frequencies that cannot project onto the language
 channel. Explains inaccessibility to verbal recall; motivates somatic entry.
 

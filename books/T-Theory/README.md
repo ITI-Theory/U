@@ -53,8 +53,8 @@ No Python script is used to generate Markdown, LaTeX, or HTML for these books.
 
 - Reader-facing book content is source-owned Markdown under
   `books/T-Theory/<domain>/`.
-- Makefiles own the build graph; `lib/format/macros.lua` owns reusable Pandoc
-  directives. Lua transforms source into presentation and is not a content
+- Makefiles own the build graph; `lib/format/include.lua` (first: what a document pulls in) and
+  `lib/format/macros.lua` own reusable Pandoc directives. Lua transforms source into presentation and is not a content
   store.
 - A booklet is front matter with `book_id` plus the `{{Booklet...}}` macros.
   Its text comes from the matching record in `books/T-Theory/books.yaml` and
