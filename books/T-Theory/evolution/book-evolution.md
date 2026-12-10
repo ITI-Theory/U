@@ -195,6 +195,17 @@ released at once, a big bang]{.chat ref="20261127_033130" p="401"}. The night li
 out, and its last task was [the issues themselves, read again for what had been copied twice]{.chat
 ref="20261127_033130" p="420"}.
 
+The night of 9 December asked what would last when the chatting was gone: [the books, the papers, the app,
+and a proper Lean model to go with them]{.chat ref="20261127_033130" p="437"}. The answer was a library,
+TTLib, where [everything reusable lives once]{.chat ref="20261127_033130" p="440"} and every document cites
+it. The affidavits followed, [out of YAML and into a language of their own]{.chat ref="20261127_033130"
+p="466"}: [the contract and the proof, which could even be written first]{.chat ref="20261127_033130"
+p="468"}, with a field for what a claim [predicts]{.chat ref="20261127_033130" p="469"}. Shown in symbols,
+it was [shipped on the spot]{.chat ref="20261127_033130" p="472"}; the symbols became [sugar for the words,
+since some readers hate symbols and some swear by them]{.chat ref="20261127_033130" p="486"}, and the
+author's own verdict was [an affidavit based on formal logic, or better]{.chat ref="20261127_033130"
+p="488"}.
+
 ::: {.chronicle from="202612" to="202612"}
 :::
 

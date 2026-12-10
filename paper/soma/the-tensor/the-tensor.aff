@@ -6,6 +6,7 @@ affidavit "the-tensor" "The Tensor" document "P8"
   source "paper/soma/the-tensor/the-tensor.md" frozen "8c042e1d" blob "455583044b0b766b2903e552b7d5b3725452b4c8"
   exhibits ["A" ↦ "SH1", "B" ↦ "SH1"]
   microtheories ["TheTensorMt" ↦ "the paper's typing of its seven modes", "TheTensorScoreReadingMt" ↦ "\"the same film\" read as three refinements of one score", "TheTensorSameFilmReadingMt" ↦ "\"the same film\" read as each film including all of the other"]
+  constants ["TheRiverFilm-River", "TheRiverFilm-Body", "TheRiverFilm-Score", "TheRiverFilm-River-Showing1"]
   lean ["sherlock/Affidavits/TheTensor/Score.lean", "sherlock/Affidavits/TheTensor/Language.lean", "sherlock/Affidavits/TheTensor/Containers.lean"]
 
   claim A1

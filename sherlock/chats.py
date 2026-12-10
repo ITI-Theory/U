@@ -139,7 +139,10 @@ def parse(path: Path) -> dict:
             index[body] = len(prompts)
         return index[body]
 
-    if PROMPT.search(text):
+    # A Copilot chat is read as Copilot's even when a prompt quotes another product's export (9 Dec: an AI Exporter
+    # chat pasted into a Copilot chat made the whole file read as AI Exporter's, 3 prompts of 503).
+    copilot = head.get("type") == "ai_chat_copilot"
+    if not copilot and PROMPT.search(text):
         # AI Mode: each activity entry holds the thread so far; its prompts are inside the answer.
         entries = list(ENTRY.finditer(text))
         for i, e in enumerate(entries):
@@ -157,7 +160,7 @@ def parse(path: Path) -> dict:
                     q = clean(q)
                     if k and not any(o["after"] == k and o["text"] == q for o in offers):
                         offers.append({"after": k, "text": q})
-    elif EXPORTER.search(text):
+    elif not copilot and EXPORTER.search(text):
         # AI Exporter (a chat saved by hand from the browser or the phone): "# you asked", a "message time:" line,
         # the prompt, then "# googlesearch response" (or another product's) and its answer
         marks = list(EXPORTER.finditer(text))

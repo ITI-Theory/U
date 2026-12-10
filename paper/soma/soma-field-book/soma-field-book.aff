@@ -8,6 +8,7 @@
 affidavit "soma-field-book" "A Voyage into Trauma: The Soma-Field Theory of Emotional Life" document "P6"
   source "paper/soma/soma-field-book/soma-field-book.md" frozen "3c97a44" blob "b3b33253c13b21588185bbff581088f10ad3477e"
   microtheories ["SomaFieldBookMt" ↦ "draft readings from the book's explanatory claims"]
+  constants ["SFB-BodySignal", "SFB-Emotion", "SFB-SomaField", "SFB-GeologicalCrossSection"]
 
   claim SFB1
     quote "24% of the coupling matrix is trauma-formed" lines [1174, 1175, 1176, 1177, 1178, 1185, 1186] kind internalArithmetic
@@ -127,7 +128,7 @@ affidavit "soma-field-book" "A Voyage into Trauma: The Soma-Field Theory of Emot
 
   claim SFB15
     quote "The body signal *is* the emotion" lines [393, 394, 395, 396, 397, 398] kind opencycTyping
-    reading SomaFieldBookMt mapping ["body signal" ↦ "PhysiologicalCondition", "emotion" ↦ "EmotionalState"]
+    reading SomaFieldBookMt mapping ["body signal" ↦ "PhysiologicalCondition", "emotion" ↦ "FeelingAttribute"]
     formal "(equals SFB-BodySignal SFB-Emotion)"
     finding "OpenCyc candidate: read literally, the sentence identifies a physiological signal with an emotional state; a safer formal reading may be representation or realisation rather than strict identity"
     notProvable label interpretive
@@ -135,24 +136,24 @@ affidavit "soma-field-book" "A Voyage into Trauma: The Soma-Field Theory of Emot
 
   claim SFB16
     quote "It is the nervous system’s model of the body" lines [438, 439, 440, 441, 442, 443] kind opencycTyping
-    reading SomaFieldBookMt mapping ["soma-field" ↦ "MathematicalObject", "nervous system's model" ↦ "CognitiveMap", "body" ↦ "OrganismPart"]
-    formal "(isa SFB-SomaField CognitiveMap)"
+    reading SomaFieldBookMt mapping ["soma-field" ↦ "MathematicalObject", "nervous system's model" ↦ "ConceptualWork", "body" ↦ "OrganismPart"]
+    formal "(isa SFB-SomaField ConceptualWork)"
     finding "OpenCyc candidate: the soma-field vector is being typed as the nervous system's model of the body, so the mapping should distinguish the mathematical representation from the biological system that instantiates it"
     notProvable label interpretive
     disposition "open"
 
   claim SFB17
     quote "A geological cross-section is four-dimensional" lines [1306, 1307, 1308, 1309, 1310, 1311] kind opencycTyping
-    reading SomaFieldBookMt mapping ["geological cross-section" ↦ "GeologicalMap", "four-dimensional" ↦ "FourDimensionalThing", "coupling matrix" ↦ "MathematicalObject"]
-    formal "(isa SFB-GeologicalCrossSection FourDimensionalThing)"
+    reading SomaFieldBookMt mapping ["geological cross-section" ↦ "Map", "four-dimensional" ↦ "TemporalThing", "coupling matrix" ↦ "MathematicalObject"]
+    formal "(isa SFB-GeologicalCrossSection TemporalThing)"
     finding "OpenCyc candidate: the geological cross-section is a two-dimensional representation that encodes time; the typing should capture representation of four-dimensional history, not literal four-dimensional physical extent"
     notProvable label interpretive
     disposition "open"
 
   claim SFB18
     quote "fear and shame are coupled" lines [2224, 2225, 2226, 2235] kind opencycTyping
-    reading SomaFieldBookMt mapping ["fear" ↦ "EmotionalState", "shame" ↦ "EmotionalState", "scatter" ↦ "ParticleInteraction", "coupling vertex" ↦ "MathematicalObject"]
-    formal "(relationAllExists coupledWith EmotionalState EmotionalState)"
+    reading SomaFieldBookMt mapping ["fear" ↦ "FeelingAttribute", "shame" ↦ "FeelingAttribute", "scatter" ↦ "Collision", "coupling vertex" ↦ "MathematicalObject"]
+    formal "(relationAllExists correlatedWith FeelingAttribute FeelingAttribute)"
     finding "OpenCyc candidate: the Feynman-diagram language treats emotional modes as lines that can scatter at a vertex; the intended type is a structural diagram of coupling, not particle interaction by emotions as physical particles"
     notProvable label interpretive
     disposition "open"

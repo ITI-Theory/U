@@ -398,6 +398,10 @@ The verdicts are three, and the third matters most. A claim may be proved, contr
 
 The evidence labels play the part of standards of proof. Arithmetic over the document's own numbers is `kernel-verified`: checked by a proof kernel, the analogue of a fact admitted by both sides. A finding against common sense is `derived-under-assumptions`: it rests on the knowledge base's facts and on the mapping of words to concepts, as an expert's conclusion rests on their premises. A reading of a claim is `interpretive`, the analogue of argument rather than evidence `interpretive`.
 
+## The affidavit as an instrument
+
+Since December 2026 a Sherlock affidavit is no longer a list that a program reads; it is itself a program, written in a small language that the proof assistant Lean checks as it reads it, and filed beside the document it concerns. It is not accepted unless every quoted sentence is found in the frozen version at its lines, every proof it relies on exists and proves exactly the proposition the claim states, and every claim about the world names the evidence that would defeat it and the record it is held against `kernel-verified`. In legal terms, the statement, its exhibits and the test of its truth become one instrument, which cannot be filed incomplete: a court tests a statement after it is made, by cross-examination; here the means of testing it is a condition of filing `interpretive`. The same affidavit can be written in words or in symbols, as a contract can be drafted in prose or in a schedule of defined terms; both say the same thing, and either can be read by the other side `interpretive`.
+
 ## Familiar doctrines, new material
 
 Running the form over the programme's 24 papers produced findings that a lawyer would recognise at once `kernel-verified`.
@@ -428,7 +432,7 @@ The sharpest limit is the oldest rule of natural justice: no one should be a jud
 
 | Claim | Label | Source |
 |---|---|---|
-| A Sherlock affidavit lists a document's claims with quotes, lines, kinds, verdicts and evidence labels, the document frozen by commit and hash. | `kernel-verified` | the affidavits (`*.aff`); paper SH1 |
+| A Sherlock affidavit lists a document's claims with quotes, lines, kinds, verdicts and evidence labels, the document frozen by commit and hash; since December 2026 it is itself checked by Lean, its proofs, quotes and falsifiers included. | `kernel-verified` | the affidavits (`*.aff`); paper SH1 |
 | Over the programme's 24 papers: 248 claims, 42 problems in 16 papers; twelve are values stated twice differently. | `kernel-verified` | paper SH1 |
 | The ledger finds seventeen cited Lean declarations that disagree with the Lean. | `kernel-verified` | `bld/sherlock/ledger.md` |
 | Prior inconsistent statement, hearsay, judicial notice and cross-examination map onto Sherlock's checks. | `interpretive` | This chapter |

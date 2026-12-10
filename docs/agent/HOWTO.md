@@ -59,6 +59,10 @@ when the language changed, since every affidavit is rebuilt, else only the chang
   only moves files); `sherlock/report/Affidavits.lean` reads them all and writes `bld/sherlock/affidavits.md`,
   `values.md` (DIFFER: two values of a quantity not equal as rationals), `palace.json` and `bld/usc/affidavits.json`,
   which Sherlock's Python readers (usc.py, ledger.py, delta.py, cover_letter.py ...) read.
+- **Symbols or keywords**: the same language (`✓ ⊢ thm [K]` is `confirmed by thm label kernelVerified`); the table is
+  in `DSL.lean`. The report writes each affidavit in symbols to `bld/sherlock/aff-symbolic/<id>.aff`.
+- **Formal sentences** are checked against OpenCyc's constants (`bld/sherlock/kb-index-lean.json`, from
+  `make -C sherlock semtrans-check`); a constant the document invents goes in the header's `constants [...]`.
 - The YAML registry (registry/affidavits.OBSOLETE) and registry.py are retired (ISS-141, 10 Dec).
 
 ## anymap: count what part of Any the Soma Machine shows

@@ -9740,6 +9740,57 @@ map) build on TTLib's concepts; ISS-160 (the app as an interpreter) and ISS-139 
       some swear by it"): next, with (d) in one rebuild; then SH1, the law, philosophy and computer-science
       books and The Evolution describe the affidavit as proof, provenance and falsifier (00:40: "that is an
       affidavit based on formal logic, no? (actually...better...)"); the VS Code grammar for `.aff`.
+      (10 Dec 01:0x, Copilot) (c) done: every keyword has a symbol (❝"…"❞ ¶ ⟨kind⟩ ⟦Mt⟧ ⌜…⌝ ⊨ ⇝ ↯ ⟂ ∵ ✓ ✗ ◇ ⊬ ? ○ ⊢
+      [K] [D] [I] [S] ⊩ ≔ ↻ ⚑ ⋯ ⟸ @ #), each field its own syntax kind so either spelling parses to the same node
+      (the table in DSL.lean); the report writes each affidavit in symbols, a `.aff` itself
+      (bld/sherlock/aff-symbolic/<id>.aff). (d) done: a formal sentence is read as CycL (Tools/CycParse) and
+      stored as its conjuncts, and every constant in it or in a mapping must be OpenCyc's (NextKB's index, written
+      by `lake exe kbindex`) or coined by the affidavit (`constants [...]`, declared in four). It found six names
+      OpenCyc does not have, all in soma-field-book's interpretive candidates SFB15-18, replaced by the nearest
+      OpenCyc constants (Copilot's choice, for the author to review): EmotionalState -> FeelingAttribute,
+      CognitiveMap -> ConceptualWork, FourDimensionalThing -> TemporalThing, GeologicalMap -> Map,
+      ParticleInteraction -> Collision, coupledWith -> correlatedWith. Written up: SH1 (The affidavit: proof,
+      evidence, refutation; A4 in both spellings; templates and reproducing), the law book (the affidavit as an
+      instrument), the philosophy book (Popper's demand a condition of entry), the computer-science book (the
+      affidavit as a language) and The Evolution's December (the night of 9 Dec, cited by prompt). The VS Code
+      grammar highlights the language (the chats' YAML affidavits still fall back to YAML until (f)). Found on the
+      way and fixed: chats.py read this Copilot chat as an AI Exporter file (an exporter chat pasted into it on 9
+      Dec), 3 prompts of 489; a Copilot export is now read as Copilot's.
+- [ ] TTLib 11. THE LAYOUT, FOLDERS AND NAMES (the author, 10 Dec 01:4x: "TTLib.Papers.P11 is best solution...so
+      everything changes...this lib is <12hour old"; "let's make it perfect-ish asap, so we can move on"; READMEs
+      "your call"). The rule, Mathlib's applied to a library of documents: a module is its file's path; a
+      document's namespace is its place (`TTLib.Papers.P11`, `TTLib.Books.Physics`, `TTLib.Course.*`,
+      `TTLib.Machine.Atlas`); the machinery keeps its short names (`TTLib.Claim`, `Label`, `Witness`, `#status`:
+      concepts, as Mathlib's `Group`), its files in `Core/`. Folders: Core, Papers (P1-P26, P3Rows, SH1, and P1/,
+      P19/, P20/ inside), Books, Course, Chapters (CompactSpace, MTheoryWeb, ScaleTime, Reading, Subjects, Method),
+      Machine (Atlas, Browser, Hall), Equations, Concepts, Observations, Experiments, Tools (Census, Closure,
+      Export, DataExport: run, not imported), data. One README at TTLib's top; each folder's root module carries
+      its `/-! -/` docstring (doc-gen4's, cannot drift). No `Books/P11`: a book includes a paper by citation.
+      Steps: the move and the 709 references in 142 files by a one-time script; `make lean-seq`; TTLib/data, the
+      export and the app's model regenerated; ttlib-check and the census; docs/LEAN.md's rule, HOWTO.
+- [ ] TTLib 12. THE CLAIMS IN SYMBOLS AND THE HOLES (the author, 01:2x on ClinicalPsychology.lean: "what would the
+      symbolic form of that lean file look like"; 01:33: "pick the best one ... do both ... an example directory for
+      everything"). Built: TTLib/Symbolic.lean, `#symbolic ledger` (each row ❝words❞ [labels], ⊨ □ words only, ⊨ ≡
+      a paper's claim ⇐, ⊨ [p] stated here ⊢ its proof, the verdict computed) and `#holes claims` (each document's
+      rows by shape: the census of open contracts). The example: FormalMathematics (all three shapes: 22 rows, □ 5,
+      ≡ 7, ⊨ 10; ✓ 17, ○ 5), each named proof shown (`⊢ awe_is_universal`; Lean's own glue not). `examples/` (10 Dec
+      02:0x): its README links the real files (the-tensor.aff, FormalMathematics.lean) and holds what Lean writes
+      from them (the-tensor.symbolic.aff, formal-mathematics.ledger.txt); `make examples`, `make examples-check`.
+      The symbols proved sugar on six affidavits: each written in symbols checks to the same record. Left:
+      `#holes` in the census; the ledgers and the `.aff` one language (box 10).
+- [ ] TTLib 13. THE COMMENTS IN THE LEAN, CHECKED (the author, 01:5x: "have we checked comments in lean files"). Not
+      yet: Sherlock's ledger reads the papers and books, not the Lean's own docstrings. A first sweep found three
+      stale: RenormalisationGroup's "20 levels" (20 steps), Fishing/Scales' "nineteen steps of 10^3.207" (twenty of
+      10^3.047 since 9 Dec), Templates' "until they are retired" (fixed with the layout move). Next: the ledger run
+      over every module's docstrings (a docstring is a document: its numbers against TTLib's values, the names it
+      cites against the Lean).
+- [ ] TTLib 14. THE HISTORY AS FACTS (the author, 10 Dec 02:00, reading the philosophy book's "How It Was Made",
+      dated in three places: "as this is the history of T-T...should a lot go into TTLib as meta info?"). Agreed
+      (Copilot's line): the dated, checkable events into `TTLib.History` (Sherlock built, the last sorries closed,
+      TTLib founded, the affidavits as Lean ...), each with its evidence (a commit, a chat prompt) and Lean
+      checking their order; the books cite them (`{{When id}}`) and never retype a date. The telling stays in the
+      books; the private stays in Me. Fixed first by hand (02:0x): chapter 2's "not yet a completed system", the
+      "proposed Sherlock audits", and the making's second phase (one paragraph, pointing to The Evolution).
       H-AL's review (9 Dec 23:1x, Me/notebooklm/hal-answers/hal-signoff-ttlib-2026-12-09.md): the design matches
       the author's earlier decisions on all seven points; one correction taken (15/22 was found after the fact and
       recorded as a prediction to test, not pre-registered: TTLib/Observations/Cosmology.lean reworded). Missed,

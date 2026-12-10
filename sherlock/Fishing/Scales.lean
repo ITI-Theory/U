@@ -7,7 +7,7 @@ import UniversalSomaticField
 
 Three statements of the same range:
 - the cheatsheet: 10⁻³⁵ m to 10²⁶ m, "61 orders of magnitude";
-- P21: nineteen steps of 10^3.207, 60.93 decades (paper/soma/cosmological-constant-derivation/cosmological-constant-derivation.aff);
+- P21: twenty steps of 10^3.047 between its 21 levels, 60.93 decades (nineteen of 10^3.207 until 9 Dec) (paper/soma/cosmological-constant-derivation/cosmological-constant-derivation.aff);
 - the Lean (`SomaField.Universal.characteristicLength`, UniversalSomaticField.lean): 21 levels,
   steps of 10³, from 10⁻³⁵ m to 10²⁵ m, and its docstring says scale 20 ≈ 10²⁶ m (the Hubble radius).
 
@@ -18,7 +18,7 @@ Three statements of the same range:
 
 4. `names_vs_lengths`: the Lean's own names (`scaleNames`) and lengths agree only at levels 0 and 1.
 5. `named_steps`: the named scales are unevenly spaced (1 to 17 decades a step), so a uniform zoom
-   (10³ or 10^3.207) cannot be the map between named levels.
+   (10³ or 10^3.047) cannot be the map between named levels.
 
 Evidence label: `kernel-verified`. Which of the three is meant is the author's decision. The
 module's header also says "Eleven orders of magnitude", which is stale.

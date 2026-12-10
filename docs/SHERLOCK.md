@@ -122,9 +122,15 @@ as accepted, as a compiler's warning is silenced with a reason, never quietly.
    - `predicts "…" falsified if "…" against <observation>` for a claim about
      the world (the observation a TTLib one);
    - `mapping` (word to OpenCyc constant, from `lookup.py`), `formal`
-     (CycL-shaped sentence), `values` (quoted quantities, for cross-document
-     checks), `levels` and `concepts` (registry ids: where the claim lives in
-     the mind palace).
+     (a CycL sentence: Lean reads it and checks every constant is OpenCyc's,
+     or one the affidavit coins in its `constants [...]`), `values` (quoted
+     quantities, for cross-document checks), `levels` and `concepts` (registry
+     ids: where the claim lives in the mind palace).
+
+   Every keyword has a symbol (`❝"…"❞ ¶ 3, 4 ⟨count⟩`, `∵ "…"`, `✓ ⊢ thm [K]`
+   …: the table in `DSL.lean`); the two spellings are the same language and
+   may be mixed. Lean writes every affidavit in symbols to
+   `bld/sherlock/aff-symbolic/`.
 4. Run `make -C sherlock aff` (Lean checks every `.aff`; `python sherlock/aff.py <id>`
    for one) and `make -C sherlock ledger` for the document.
 5. Labels (`docs/agent/THEORY-STATUS.md`): arithmetic on the document's

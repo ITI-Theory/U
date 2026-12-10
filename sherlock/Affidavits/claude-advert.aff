@@ -5,6 +5,7 @@ uses Affidavits.ClaudeAdvert
 affidavit "claude-advert" "Did you see the Claude advert?"
   exhibits ["C" ↦ "SH1"]
   microtheories ["ClaudeAdvertMt" ↦ "one advert, two showings"]
+  constants ["ClaudeAdvert", "ClaudeAdvert-Showing-Tuesday", "ClaudeAdvert-Showing-Thursday"]
   lean ["sherlock/Affidavits/ClaudeAdvert.lean"]
 
   claim C1

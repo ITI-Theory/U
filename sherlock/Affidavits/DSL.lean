@@ -5,6 +5,7 @@ Authors: Alistair Johnson
 -/
 import Lean
 import Affidavits.Templates
+import Tools.CycParse
 
 /-!
 # Affidavits as Lean: the `.aff` language (ISS-141; Me/chats 20261118_215825, "well, they are Affidavits")
@@ -13,6 +14,13 @@ An affidavit is Sherlock's evidence about one frozen version of a document: the 
 claims, each with the document's own words, the finding, the verdict and what proves it. It lives beside the
 document (`paper/soma/the-tensor/the-tensor.aff` beside `the-tensor.md`), never inside it: an edit to the
 document would change the version it freezes. The originals are git's: `git show commit:file`.
+
+An affidavit is three things checked together (the author, 10 Dec: "an affidavit based on formal logic, no?
+(actually...better...)"): a proof (each claim a judgement: `states [p]` the proposition, `by thm` its proof, Lean's
+kernel checks `thm : p`; `notProvable` is "not derivable from these premises", never "false"); provenance (the
+frozen blob and the quotes bind it to one exact text, which logic alone never does); and a falsifier (`predicts`
+must say what would break it and be held `against` an observation). The labels say where the logic stops: `[K]` the
+kernel's alone, `[D]` under stated premises (OpenCyc and a chosen mapping), `[I]` a reading, `[S]` sourced.
 
 ```
 affidavit "the-tensor" "The Tensor" document "P8"
@@ -27,6 +35,34 @@ affidavit "the-tensor" "The Tensor" document "P8"
     fixed "9 Dec (87a7a77f; it read 0.74)"
 ```
 
+The same claim in symbols, which are sugar (the author, 10 Dec: "some folk hate symbols, some swear by it"): each
+spelling parses to the same node, a file may mix them, and `sherlock/report/Affidavits.lean` writes every affidavit
+this way (bld/sherlock/aff-symbolic/), each a `.aff` that checks to the same record.
+
+```
+affidavit "the-tensor" "The Tensor" document "P8"
+  ⟸ "paper/soma/the-tensor/the-tensor.md" @ "8c042e1d" # "…"
+  claim A4 ❝"THRESHOLD EVENTS: 2  (at t = 0.52 and t = 0.71)"❞ ¶ 197, 222, 653 ⟨arith⟩
+    ⊨ [Affidavit.TheTensor.Score.L7 10 < 1000 ∧ Affidavit.TheTensor.Score.PV7 10 > 8500]
+    ∵ "the condition holds at 0.70 and 0.71 and fails on [0.72, 0.8]"
+    ✓ ⊢ Affidavit.TheTensor.Score.threshold2_holds_at_071 [K]
+    template "lt" ["0.70", "0.72"]
+    ≔ ["P8-ThresholdEvents" ↦ "2"]
+    ↻ "9 Dec (87a7a77f; it read 0.74)"
+```
+
+| keyword | symbol | | keyword | symbol |
+|---|---|---|---|---|
+| `source` `frozen` `blob` | `⟸` `@` `#` | | `confirmed` `contradicted` `consistent` | `✓` `✗` `◇` |
+| `quote "…"` | `❝"…"❞` | | `notProvable` `unclear` `open` | `⊬` `?` `○` |
+| `lines [1, 2]` | `¶ 1, 2` | | `by` | `⊢` |
+| `kind internalCount` … | `⟨count⟩` `⟨arith⟩` `⟨dup⟩` `⟨unit⟩` `⟨cross⟩` `⟨cyc⟩` `⟨slip⟩` `⟨ledger⟩` | | `label kernelVerified` … | `[K]` `[D]` `[I]` `[S]` |
+| `reading Mt` | `⟦Mt⟧` | | `check [p]` | `⊩ [p]` |
+| `formal "…"` | `⌜"…"⌝` | | `values [q ↦ v]` | `≔ [q ↦ v]` |
+| `states [p]` | `⊨ [p]` | | `fixed "…"` | `↻ "…"` |
+| `predicts` `falsified if` `against` | `⇝` `↯` `⟂` | | `reported` `disposition "…"` | `⚑` `⋯ "…"` |
+| `finding "…"` | `∵ "…"` | | | |
+
 Elaborating it checks, in Lean:
 - the frozen version is the named git blob (`repo "Dist"` for a sibling repository's file); every quote is in
   it, and every line number inside it;
@@ -37,7 +73,10 @@ Elaborating it checks, in Lean:
   as a kernel-checked theorem `Sherlock.Check.<id>.<claim>_<k>`;
 - a `predicts` says what would break it (`falsified if`), and every observation it is held `against` exists (TTLib);
 - kinds and labels are Sherlock's, values are numbers, levels and concepts exist (`registry/levels`,
-  `registry/concepts`), claim ids are unique, a formal form's brackets balance, an equation has its `twin`.
+  `registry/concepts`), claim ids are unique, an equation has its `twin`;
+- a formal sentence is one CycL form (read by `Tools/CycParse`, stored as its conjuncts), and every constant in it
+  or in a mapping is OpenCyc's (NextKB's index, `bld/sherlock/kb-index-lean.json`, written by `lake exe kbindex`)
+  or one the affidavit coins (`constants [...]`).
 
 Each affidavit is then a typed `Record` in the environment (`records`): `make -C sherlock aff` builds every `.aff`
 (U's and Dist's) as a module of `AffDocs`, and `sherlock/report/Affidavits.lean` reads them all (the reports,
@@ -70,6 +109,8 @@ structure Claim where
   reading : Option String := none
   mapping : List (String × String) := []
   formal : Option String := none
+  /-- The formal sentence, read (`Tools/CycParse`): its conjuncts, each a predicate and its arguments. -/
+  sentences : List (List String) := []
   states : Option String := none
   predicts : Option String := none
   falsifiedIf : Option String := none
@@ -111,6 +152,9 @@ structure Record where
   exhibits : List (String × String) := []
   microtheories : List (String × String) := []
   symbols : List (String × String) := []
+  /-- The constants the affidavit coins (the document's own: `TheRiverFilm-River`); every other constant in a formal
+      sentence or a mapping is OpenCyc's. -/
+  constants : List String := []
   /-- The Lean files the affidavit rests on. -/
   leanFiles : List String := []
   equations : List Equation := []
@@ -129,32 +173,45 @@ def labels : List String := ["kernel-verified", "derived-under-assumptions", "in
 
 /-! ## The language -/
 
-declare_syntax_cat affVerdict (behavior := symbol)
-syntax &"confirmed" : affVerdict
-syntax &"contradicted" : affVerdict
-syntax &"consistent" : affVerdict
-syntax &"notProvable" : affVerdict
-syntax &"unclear" : affVerdict
-syntax &"open" : affVerdict
+-- the symbols are sugar (the author, 10 Dec 00:37: "some folk hate symbols, some swear by it"): each spelling
+-- parses to the same node, and a file may mix them. One rule, not a category: in a category declared with
+-- `behavior := symbol` (which the words need), Lean adds no token for a symbol like `✓`.
+syntax affVerdict := &"confirmed" <|> &"contradicted" <|> &"consistent" <|> &"notProvable" <|> &"unclear" <|>
+  &"open" <|> "✓" <|> "✗" <|> "◇" <|> "⊬" <|> "?" <|> "○"
 
 syntax affPair := str " ↦ " str
 syntax affTemplate := &"template" str "[" str,* "]"
-syntax affClaim := &"claim" ident
-  (&"levels" "[" str,* "]")? (&"concepts" "[" str,* "]")?
-  (&"quote" str)? (&"lines" "[" num,* "]")? (&"kind" ident)? (&"reading" ident)? (&"mapping" "[" affPair,* "]")?
-  (&"formal" str)?
-  (&"states" "[" term "]")? (&"predicts" str)? (&"falsified" " if " str)? (&"against" ident,+)?
-  (&"finding" str)? affVerdict (" by " ident)? (&"label" ident)? (&"ledger" (str)?)?
-  (&"check" "[" term,* "]")? affTemplate* (&"values" "[" affPair,* "]")?
-  (&"fixed" str)? (&"reported")? (&"disposition" str)?
+syntax affLevels := &"levels" "[" str,* "]"
+syntax affConcepts := &"concepts" "[" str,* "]"
+syntax affQuote := (&"quote" str) <|> ("❝" str "❞")
+syntax affLines := (&"lines" "[" num,* "]") <|> ("¶" num,+)
+syntax affKind := (&"kind" ident) <|> "⟨count⟩" <|> "⟨arith⟩" <|> "⟨dup⟩" <|> "⟨unit⟩" <|> "⟨cross⟩" <|> "⟨cyc⟩" <|>
+  "⟨slip⟩" <|> "⟨ledger⟩"
+syntax affReading := (&"reading" ident) <|> ("⟦" ident "⟧")
+syntax affMapping := &"mapping" "[" affPair,* "]"
+syntax affFormal := (&"formal" str) <|> ("⌜" str "⌝")
+syntax affStates := (&"states" <|> "⊨") "[" term "]"
+syntax affPredicts := (&"predicts" <|> "⇝") str
+syntax affFalsified := (&"falsified" " if " str) <|> ("↯" str)
+syntax affAgainst := (&"against" <|> "⟂") ident,+
+syntax affFinding := (&"finding" <|> "∵") str
+syntax affBy := (" by " <|> "⊢") ident
+syntax affLabel := (&"label" ident) <|> "[K]" <|> "[D]" <|> "[I]" <|> "[S]"
+syntax affLedger := &"ledger" (str)?
+syntax affCheck := (&"check" <|> "⊩") "[" term,* "]"
+syntax affValues := (&"values" <|> "≔") "[" affPair,* "]"
+syntax affDisposition := (&"fixed" str) <|> ("↻" str) <|> &"reported" <|> "⚑" <|> (&"disposition" str) <|> ("⋯" str)
+syntax affClaim := &"claim" ident (affLevels)? (affConcepts)? (affQuote)? (affLines)? (affKind)? (affReading)?
+  (affMapping)? (affFormal)? (affStates)? (affPredicts)? (affFalsified)? (affAgainst)? (affFinding)? affVerdict
+  (affBy)? (affLabel)? (affLedger)? (affCheck)? affTemplate* (affValues)? (affDisposition)?
 
 syntax affEquation := &"equation" ident &"quote" str &"lines" "[" num,* "]" (&"cites" str)? (&"twin" str)?
   (&"given" "[" affPair,* "]")? (&"expect" str)? (&"tolerance" str)? (&"note" str)?
-syntax affSource := (&"repo" str)? &"source" str &"frozen" str &"blob" str
+syntax affSource := (&"repo" str)? (&"source" <|> "⟸") str (&"frozen" <|> "@") str (&"blob" <|> "#") str
 
 syntax (name := affidavitCmd) "affidavit " str str (&"document" str)? (affSource)?
   (&"exhibits" "[" affPair,* "]")? (&"microtheories" "[" affPair,* "]")? (&"symbols" "[" affPair,* "]")?
-  (&"lean" "[" str,* "]")? affEquation* affClaim* : command
+  (&"constants" "[" str,* "]")? (&"lean" "[" str,* "]")? affEquation* affClaim* : command
 
 /-- Whitespace collapsed, as Markdown's line breaks fall anywhere in a quote. -/
 def squash (s : String) : String := Id.run do
@@ -200,6 +257,79 @@ def pairs (p : Option Syntax) : List (String × String) := match p with
 /-- camelCase to kebab-case (`internalCount` to `internal-count`), as Sherlock writes kinds, labels, verdicts. -/
 def kebab (s : String) : String :=
   s.foldl (fun acc c => if c.isUpper then acc ++ "-" ++ c.toLower.toString else acc.push c) ""
+
+/-- The node of kind `k` under `c` (not entering a nested claim or equation). -/
+partial def findKind (c : Syntax) (k : SyntaxNodeKind) : Option Syntax :=
+  c.getArgs.findSome? fun a =>
+    if a.isOfKind k then some a
+    else if a.isOfKind ``affClaim || a.isOfKind ``affEquation then none
+    else findKind a k
+
+/-- Every node of kind `k` under `c` (not entering a nested claim or equation). -/
+partial def allKind (c : Syntax) (k : SyntaxNodeKind) : Array Syntax :=
+  c.getArgs.foldl (init := #[]) fun acc a =>
+    if a.isOfKind k then acc.push a
+    else if a.isOfKind ``affClaim || a.isOfKind ``affEquation then acc
+    else acc ++ allKind a k
+
+/-- The string literals under a node, in order. -/
+partial def strsIn (s : Syntax) : List String :=
+  match s.isStrLit? with
+  | some v => [v]
+  | none => s.getArgs.toList.flatMap strsIn
+
+partial def numsIn (s : Syntax) : List Nat :=
+  match s.isNatLit? with
+  | some v => [v]
+  | none => s.getArgs.toList.flatMap numsIn
+
+partial def identsIn (s : Syntax) : List Syntax :=
+  if s.isIdent then [s] else s.getArgs.toList.flatMap identsIn
+
+/-- The first token under a node: its keyword or symbol. -/
+partial def firstAtom (s : Syntax) : String :=
+  if s.isAtom then s.getAtomVal.trimAscii.toString
+  else match s.getArgs.toList.filter (fun a => !a.isMissing) with
+    | a :: _ => firstAtom a
+    | [] => ""
+
+def pairsIn (s : Syntax) : List (String × String) :=
+  (allKind s ``affPair).toList.map fun a => (strOf a[0], strOf a[2])
+
+/-- The syntax after the `[` of a node (`states [p]`, `check [p, q]`). -/
+def afterBracket (s : Syntax) : Syntax := Id.run do
+  let args := s.getArgs
+  for i in [0:args.size] do
+    if args[i]!.isAtom && args[i]!.getAtomVal == "[" then return args[i + 1]!
+  return Syntax.missing
+
+def verdictName (a : String) : String := match a with
+  | "✓" => "confirmed" | "✗" => "contradicted" | "◇" => "consistent" | "⊬" => "notProvable"
+  | "?" => "unclear" | "○" => "open" | v => v
+
+def kindName (s : Syntax) : String := match identsIn s with
+  | i :: _ => kebab i.getId.toString
+  | [] => match firstAtom s with
+    | "⟨count⟩" => "internal-count" | "⟨arith⟩" => "internal-arithmetic"
+    | "⟨dup⟩" => "internal-duplicate-mismatch" | "⟨unit⟩" => "internal-unit" | "⟨cross⟩" => "cross-paper"
+    | "⟨cyc⟩" => "opencyc-typing" | "⟨slip⟩" => "opencyc-slip" | "⟨ledger⟩" => "ledger" | a => a
+
+def labelName (s : Syntax) : String := match identsIn s with
+  | i :: _ => kebab i.getId.toString
+  | [] => match firstAtom s with
+    | "[K]" => "kernel-verified" | "[D]" => "derived-under-assumptions" | "[I]" => "interpretive"
+    | "[S]" => "sourced" | a => a
+
+partial def sexprText : OpenCycGen.SExpr → String
+  | .atom s => s
+  | .str s => s!"\"{s}\""
+  | .list xs => "(" ++ " ".intercalate (xs.toList.map sexprText) ++ ")"
+
+/-- The constants of a CycL form (not its variables, numbers or strings). -/
+partial def sexprConstants : OpenCycGen.SExpr → List String
+  | .atom s => if s.startsWith "?" || (s.toList.headD ' ').isDigit || s.startsWith "-" then [] else [s]
+  | .str _ => []
+  | .list xs => xs.toList.flatMap sexprConstants
 
 /-- A number as written ("-0.226", "7/11", "1e5", "6.19e34", "1.4e-5") as an exact rational. -/
 def parseQ (s : String) : Option Sherlock.Q := do
@@ -251,7 +381,14 @@ def addTemplate (name : Name) (tmpl : String) (args : List Sherlock.Q) : Command
     | none => true
   let inRange (ls : List Nat) : Bool := text.isNone || ls.all (fun n => 1 ≤ n && n ≤ nlines)
   let affPath : String := match r.file with
-    | some f => (r.repo.map (s!"../{·}/")).getD "" ++ ((System.FilePath.mk f).withExtension "aff").toString
+    | some f =>
+      let dot := f.toList.reverse.findIdx? (· == '.')
+      let slash := f.toList.reverse.findIdx? (· == '/')
+      let stem := match dot, slash with
+        | some d, some sl => if d < sl then String.ofList (f.toList.take (f.length - (d + 1))) else f
+        | some d, none => String.ofList (f.toList.take (f.length - (d + 1)))
+        | none, _ => f
+      (r.repo.map (s!"../{·}/")).getD "" ++ stem ++ ".aff"
     | none => s!"sherlock/Affidavits/{id}.aff"
   unless ← System.FilePath.pathExists affPath do
     throwErrorAt stx s!"{id}: an affidavit lives beside its source, as {affPath}"
@@ -263,7 +400,10 @@ def addTemplate (name : Name) (tmpl : String) (args : List Sherlock.Q) : Command
   for f in strs (part stx "lean") do
     unless ← System.FilePath.pathExists f do throwErrorAt stx s!"{id}: no Lean file {f}"
   r := { r with leanFiles := strs (part stx "lean") }
-  for e in stx[9].getArgs do
+  let coined := strs (part stx "constants")
+  r := { r with constants := coined }
+  let mut kb : Option String := none
+  for e in stx[10].getArgs do
     let eid := e[1].getId.toString
     let q := strOf e[3]
     unless found q do throwErrorAt e[3] s!"{id} equation {eid}: the quote is not in the frozen source"
@@ -275,49 +415,75 @@ def addTemplate (name : Name) (tmpl : String) (args : List Sherlock.Q) : Command
       id := eid, quote := q, lines := ls, twin := tw, cites := (part e "cites").map (strOf ·[1]),
       given := pairs (part e "given"), expect := (part e "expect").map (strOf ·[1]),
       tolerance := (part e "tolerance").map (strOf ·[1]), note := (part e "note").map (strOf ·[1]) }] }
-  let claimStx := stx[10].getArgs
+  let claimStx := stx[11].getArgs
   let mut seen : List String := []
   let mut quotes := 0
   for c in claimStx do
     let cid := c[1].getId.toString
     if seen.contains cid then throwErrorAt c[1] s!"{id} {cid}: a second claim with this id"
     seen := cid :: seen
-    let need (kw : String) : CommandElabM Syntax := do
-      let some p := part c kw | throwErrorAt c s!"{id} {cid}: no `{kw}`"
+    let need (k : SyntaxNodeKind) (what : String) : CommandElabM Syntax := do
+      let some p := findKind c k | throwErrorAt c s!"{id} {cid}: no `{what}`"
       pure p
-    let q := strOf (← need "quote")[1]
-    unless found q do throwErrorAt (← need "quote") s!"{id} {cid}: the quote is not in the frozen source"
+    let qStx ← need ``affQuote "quote"
+    let q := (strsIn qStx).headD ""
+    unless found q do throwErrorAt qStx s!"{id} {cid}: the quote is not in the frozen source"
     quotes := quotes + 1
-    let ls := nums (part c "lines")
-    unless inRange ls do throwErrorAt (← need "lines") s!"{id} {cid}: a line is outside the source ({nlines} lines)"
-    let kind := kebab (← need "kind")[1].getId.toString
-    unless kinds.contains kind do throwErrorAt (← need "kind") s!"{id} {cid}: the kind {kind} is not one of {kinds}"
-    let label := kebab (← need "label")[1].getId.toString
-    unless labels.contains label do
-      throwErrorAt (← need "label") s!"{id} {cid}: the label {label} is not one of {labels}"
-    let verdictStx := (c.getArgs.find? (·.getKind.toString.startsWith "Affidavit.DSL.affVerdict")).getD c
-    let verdict := verdictStx[0].getAtomVal
-    let formal := (part c "formal").map (strOf ·[1])
-    if let some f := formal then
-      unless (f.toList.filter (· == '(')).length == (f.toList.filter (· == ')')).length do
-        throwErrorAt (← need "formal") s!"{id} {cid}: the formal form's brackets do not balance"
-    for (field, folder) in [("levels", "levels"), ("concepts", "concepts")] do
-      for x in strs (part c field) do
-        unless ← System.FilePath.pathExists s!"registry/{folder}/{x}.yaml" do
-          throwErrorAt (← need field) s!"{id} {cid}: no {field} {x} (registry/{folder})"
-    let p := part c "predicts"
+    let lsStx ← need ``affLines "lines"
+    let ls := numsIn lsStx
+    unless inRange ls do throwErrorAt lsStx s!"{id} {cid}: a line is outside the source ({nlines} lines)"
+    let kStx ← need ``affKind "kind"
+    let kind := kindName kStx
+    unless kinds.contains kind do throwErrorAt kStx s!"{id} {cid}: the kind {kind} is not one of {kinds}"
+    let lStx ← need ``affLabel "label"
+    let label := labelName lStx
+    unless labels.contains label do throwErrorAt lStx s!"{id} {cid}: the label {label} is not one of {labels}"
+    let verdictStx := (findKind c ``affVerdict).getD c
+    let verdict := verdictName (firstAtom verdictStx)
+    let mapping := ((findKind c ``affMapping).map pairsIn).getD []
+    let formalStx := findKind c ``affFormal
+    let formal := formalStx.map fun f => (strsIn f).headD ""
+    let mut sentences : List (List String) := []
+    -- the formal sentence and the mapping in OpenCyc's vocabulary (ISS-141 (d)): read as CycL, every constant
+    -- OpenCyc's (NextKB's index, written in Lean by `lake exe kbindex`) or one the affidavit coins
+    let mut used : List (String × Syntax) := mapping.map fun (_, v) => (v, (findKind c ``affMapping).getD c)
+    if let (some f, some fs) := (formal, formalStx) then
+      let forms := OpenCycGen.parse f.toUTF8
+      let some (OpenCycGen.SExpr.list xs) := (forms[0]? : Option OpenCycGen.SExpr) | throwErrorAt fs s!"{id} {cid}: the formal sentence is not a CycL form"
+      unless forms.size == 1 do throwErrorAt fs s!"{id} {cid}: the formal sentence is more than one form"
+      let conjuncts := match xs.toList with
+        | OpenCycGen.SExpr.atom "and" :: rest => rest
+        | _ => [OpenCycGen.SExpr.list xs]
+      sentences := conjuncts.map fun
+        | OpenCycGen.SExpr.list ys => ys.toList.map sexprText
+        | e => [sexprText e]
+      used := used ++ (sexprConstants (OpenCycGen.SExpr.list xs)).map (·, fs)
+    for (k, pos) in used do
+      unless coined.contains k do
+        if kb.isNone then
+          unless ← System.FilePath.pathExists "bld/sherlock/kb-index-lean.json" do
+            throwErrorAt pos s!"{id} {cid}: OpenCyc's index is not built: make -C sherlock semtrans-check"
+          kb := some (← IO.FS.readFile "bld/sherlock/kb-index-lean.json")
+        unless ((kb.getD "").splitOn s!"\"{k}\"").length > 1 do
+          throwErrorAt pos s!"{id} {cid}: {k} is not an OpenCyc constant (nor one this affidavit coins: `constants`)"
+    for (k, field) in [(``affLevels, "levels"), (``affConcepts, "concepts")] do
+      if let some n := findKind c k then
+        for x in strsIn n do
+          unless ← System.FilePath.pathExists s!"registry/{field}/{x}.yaml" do
+            throwErrorAt n s!"{id} {cid}: no {field} {x} (registry/{field})"
+    let p := findKind c ``affPredicts
     if let some p := p then
-      unless (part c "falsified").isSome do
-        throwErrorAt p s!"{id} {cid}: a prediction needs `falsified if ...`: what would break it"
+      unless (findKind c ``affFalsified).isSome do
+        throwErrorAt p s!"{id} {cid}: a prediction needs `falsified if ...` (↯): what would break it"
     let mut against : List String := []
-    if let some a := part c "against" then
-      for o in a[1].getSepArgs do
+    if let some a := findKind c ``affAgainst then
+      for o in identsIn a do
         let n ← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo o
         against := against ++ [n.toString]
-    let statesStx := (part c "states").map fun s => (⟨s[2]⟩ : Term)
+    let statesStx := (findKind c ``affStates).map fun s => (⟨afterBracket s⟩ : Term)
     let mut lean : Option String := none
-    if let some b := part c "by" then
-      let thm := b[1]
+    if let some b := findKind c ``affBy then
+      let some thm := (identsIn b).head? | throwErrorAt b s!"{id} {cid}: `by` names no theorem"
       let name ← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo thm
       let axs ← liftCoreM <| collectAxioms name
       if axs.contains ``sorryAx then
@@ -329,14 +495,14 @@ def addTemplate (name : Name) (tmpl : String) (args : List Sherlock.Q) : Command
     else if statesStx.isSome && verdict != "open" && verdict != "notProvable" then
       throwErrorAt c s!"{id} {cid}: it states a proposition and is {verdict}, but names no proof (`by ...`)"
     let mut checks : List String := []
-    if let some k := part c "check" then
-      for t in k[2].getSepArgs do
+    if let some k := findKind c ``affCheck then
+      for t in (afterBracket k).getSepArgs do
         let t : Term := ⟨t⟩
         elabCommand (← `(example : $t := by decide))
         checks := checks ++ [toString t.raw.prettyPrint]
     let mut templates : List Check := []
     let docName := Name.mkStr `Sherlock.Check (id.replace "-" "_")
-    for t in parts c "template" do
+    for t in allKind c ``affTemplate do
       let name := strOf t[1]
       let raw := (t[3].getSepArgs.map strOf).toList
       let mut args : List Sherlock.Q := []
@@ -348,24 +514,29 @@ def addTemplate (name : Name) (tmpl : String) (args : List Sherlock.Q) : Command
         throwErrorAt t s!"{id} {cid}: the template {name} {raw} does not hold"
       addTemplate (Name.mkStr docName s!"{cid}_{templates.length}") name args
       templates := templates ++ [{ template := name, args := raw }]
-    let values := (pairs (part c "values")).map fun (qn, v) => ({ quantity := qn, value := v } : Value)
+    let valuesStx := findKind c ``affValues
+    let values := ((valuesStx.map pairsIn).getD []).map fun (qn, v) => ({ quantity := qn, value := v } : Value)
     for v in values do
       if (parseQ v.value).isNone then
-        throwErrorAt (← need "values") s!"{id} {cid}: the value {v.value} of {v.quantity} is not a number"
-    let ledger := (part c "ledger").map fun l => (l[1].getOptional?.map strOf).getD ""
+        throwErrorAt (valuesStx.getD c) s!"{id} {cid}: the value {v.value} of {v.quantity} is not a number"
+    let ledger := (findKind c ``affLedger).map fun l => (strsIn l).headD ""
     if lean.isNone && checks.isEmpty && templates.isEmpty && ledger.isNone &&
         !["notProvable", "open", "unclear"].contains verdict then
       throwErrorAt verdictStx s!"{id} {cid}: a {verdict} finding with no proof: no `by`, `check`, `template` or `ledger`"
-    let disposition :=
-      if let some f := part c "fixed" then some (("fixed " ++ strOf f[1]).trimAscii.toString)
-      else if (part c "reported").isSome then some "reported"
-      else (part c "disposition").map (strOf ·[1])
+    let disposition := (findKind c ``affDisposition).map fun d =>
+      match firstAtom d with
+      | "fixed" | "↻" => ("fixed " ++ (strsIn d).headD "").trimAscii.toString
+      | "reported" | "⚑" => "reported"
+      | _ => (strsIn d).headD ""
+    let fStx ← need ``affFinding "finding"
     r := { r with claims := r.claims ++ [{
-      id := cid, levels := strs (part c "levels"), concepts := strs (part c "concepts"), quote := q, lines := ls,
-      kind, reading := (part c "reading").map (·[1].getId.toString), mapping := pairs (part c "mapping"), formal,
-      states := statesStx.map (toString ·.raw.prettyPrint), predicts := p.map (strOf ·[1]),
-      falsifiedIf := (part c "falsified").map (strOf ·[2]), against,
-      finding := strOf (← need "finding")[1], verdict := kebab verdict, lean, label, ledger, checks, templates,
+      id := cid, levels := ((findKind c ``affLevels).map strsIn).getD [],
+      concepts := ((findKind c ``affConcepts).map strsIn).getD [], quote := q, lines := ls, kind,
+      reading := (findKind c ``affReading).bind fun n => (identsIn n).head?.map (·.getId.toString),
+      mapping, formal, sentences, states := statesStx.map (toString ·.raw.prettyPrint),
+      predicts := p.map fun n => (strsIn n).headD "",
+      falsifiedIf := (findKind c ``affFalsified).map fun n => (strsIn n).headD "", against,
+      finding := (strsIn fStx).headD "", verdict := kebab verdict, lean, label, ledger, checks, templates,
       values, disposition }] }
   modifyEnv (records.addEntry · r)
   let frozen := match r.file with | some f => s!"; {f} frozen at {r.commit.getD ""}" | none => ""

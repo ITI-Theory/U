@@ -4,6 +4,54 @@
   "scopeName": "source.affidavit",
   "patterns": [
     {
+      "comment": "the .aff language (sherlock/Affidavits/DSL.lean), keywords and symbols; the chats' YAML affidavits below",
+      "name": "comment.line.double-dash.affidavit",
+      "match": "--.*$"
+    },
+    {
+      "name": "string.quoted.double.affidavit",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.affidavit",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "keyword.other.affidavit",
+      "match": "\\b(affidavit|uses|document|repo|source|frozen|blob|exhibits|microtheories|symbols|constants|lean|equation|cites|twin|given|expect|tolerance|note|claim|levels|concepts|quote|lines|kind|reading|mapping|formal|states|predicts|falsified|if|against|finding|by|label|ledger|check|template|values|fixed|reported|disposition)\\b"
+    },
+    {
+      "name": "markup.inserted.verdict.affidavit",
+      "match": "\\b(confirmed|consistent)\\b|✓|◇"
+    },
+    {
+      "name": "markup.deleted.verdict.affidavit",
+      "match": "\\bcontradicted\\b|✗"
+    },
+    {
+      "name": "constant.language.verdict.affidavit",
+      "match": "\\b(notProvable|unclear|open)\\b|⊬|○"
+    },
+    {
+      "name": "storage.type.kind.affidavit",
+      "match": "⟨(count|arith|dup|unit|cross|cyc|slip|ledger)⟩|\\b(internal(Count|Arithmetic|DuplicateMismatch|Unit)|crossPaper|opencyc(Typing|Slip))\\b"
+    },
+    {
+      "name": "storage.modifier.label.affidavit",
+      "match": "\\[(K|D|I|S)\\]|\\b(kernelVerified|derivedUnderAssumptions|interpretive|sourced)\\b"
+    },
+    {
+      "name": "keyword.operator.affidavit",
+      "match": "[⟸❝❞¶⟦⟧⌜⌝⊨⇝↯⟂∵⊢⊩≔↻⚑⋯↦@#]"
+    },
+    {
+      "name": "constant.numeric.affidavit",
+      "match": "\\b\\d+(\\.\\d+)?\\b"
+    },
+    {
       "name": "keyword.other.disposition.affidavit",
       "match": "\\b(implemented|queued|parked|discarded|untriaged|pursued|deferred|dropped)\\b"
     },

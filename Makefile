@@ -136,7 +136,7 @@ lean:
 
 # The Lean model one module at a time, imports first (ISS-141): one Lean process, so the judge or another build can
 # run beside it; MODULES="TTLib.P11 ..." builds those and what imports them. Log: bld/lean-seq.log.
-.PHONY: lean-seq
+.PHONY: lean-seq examples examples-check
 lean-seq:
 	$(PYTHON) sherlock/lean_seq.py $(MODULES)
 
@@ -154,6 +154,21 @@ ttlib-check:
 	TTLIB_OUT=bld/ttlib/check LEAN_NUM_THREADS=2 lake env lean TTLib/DataExport.lean
 	diff -rq TTLib/data bld/ttlib/check || \
 	  (echo "TTLib/data is stale: run make ttlib and commit it"; exit 1)
+
+# The examples (examples/README.md; ISS-141): one of each language, written by Lean. After make -C sherlock aff.
+examples:
+	LEAN_NUM_THREADS=2 lake build TTLib.Symbolic TTLib.Books.FormalMathematics
+	LEAN_NUM_THREADS=2 lake env lean examples/Examples.lean
+	cp bld/sherlock/aff-symbolic/the-tensor.aff examples/the-tensor.symbolic.aff
+
+examples-check:
+	LEAN_NUM_THREADS=2 lake build TTLib.Symbolic TTLib.Books.FormalMathematics
+	mkdir -p bld/examples
+	SYMBOLIC_OUT=bld/examples LEAN_NUM_THREADS=2 lake env lean examples/Examples.lean
+	cp bld/sherlock/aff-symbolic/the-tensor.aff bld/examples/the-tensor.symbolic.aff
+	diff -q examples/formal-mathematics.ledger.txt bld/examples/formal-mathematics.ledger.txt && \
+	  diff -q examples/the-tensor.symbolic.aff bld/examples/the-tensor.symbolic.aff || \
+	  (echo "examples/ is stale: run make examples and commit it"; exit 1)
 
 # After a dependency change: lake update, re-apply lean/patches/v4.33, cache get, build
 lean-update:

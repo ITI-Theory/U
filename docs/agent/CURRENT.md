@@ -6,7 +6,34 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (9 Dec 2026, night: the night list worked; the decisions carried out; the issues reviewed)
+## Now (9 to 10 Dec 2026, night: TTLib, the library; the affidavits are Lean)
+
+From about 19:45 on 9 Dec to past 01:30 on 10 Dec, ISS-139's values and ISS-141 (TTLib), all on main.
+
+- **TTLib (ISS-141): [T]-Theory as one closed Lean library** that defines every reusable fact; the documents, the
+  registry, the app and Sherlock cite it. 147 equations (`{{Eq id}}`, lib/format/ttlib.lua), 8 modes, the values (21
+  levels, 20 steps: `Level := Fin 21`, `Step := Fin 20`, cited as `{{Val}}`), 5 observations (Planck 2018, DESI DR2);
+  `make ttlib` writes TTLib/data/*.json, `make ttlib-check`. H-AL signed the design off
+  (Me/notebooklm/hal-answers/hal-signoff-ttlib-2026-12-09.md). The values report: 3 disagreements left, all Dist's.
+- **The affidavits are Lean (ISS-141 box 10):** all 94 are `.aff` beside their documents (6 in Dist), in the
+  language of sherlock/Affidavits/DSL.lean: a proof (`states` checked against `by`, no sorry), provenance (the
+  frozen blob, every quote), a falsifier (`predicts` needs `falsified if` and `against`); OpenCyc's constants
+  checked in formal sentences (six slips found in soma-field-book, replaced); every keyword has a symbol (sugar;
+  the report writes each affidavit in symbols). `make -C sherlock aff` (sherlock/aff.py; about 40 minutes after a
+  change to the language). The reports, palace.json and bld/usc/affidavits.json come from the typed records
+  (sherlock/report/Affidavits.lean); Sherlock's Python readers read that. The YAML registry, registry.py and the
+  old Names/Checks are .OBSOLETE. Written up in SH1, the law, philosophy and computer-science books and The
+  Evolution; the VS Code grammar knows the language.
+- **Fixed on the way:** P7's section, P11's mode count and mind rank (10^5), The Tensor's thresholds (0.71; 0.7
+  reached), P21's 20 steps; chats.py read this Copilot chat as an AI Exporter file (3 prompts of 489).
+- **For the author:** the six OpenCyc replacements in soma-field-book SFB15-18 (ISS-141 box 10); the 3 Dist
+  disagreements (NLM max 31/30, programme papers 24/26, Vol I pages 680/575: `make dist` is the last thing).
+- **Left in ISS-141:** (f) the chat affidavits in Me in the same language; box 9 (PAPERS.yaml's theory half from
+  TTLib); box 6 (the registry's theory YAML and the 561 template facts into TTLib; MovieMode and MovieFacts' Thing
+  citing TTLib's modes); box 8 (the closure moves); box 7 (links); H-AL's missed list (evidence badges, negative
+  controls, provenance, Moriarty and the BOFH on TTLib, the REPL).
+
+## Before (9 Dec 2026, night: the night list worked; the decisions carried out; the issues reviewed)
 
 The author's 27 decisions (9 Dec, in chat, one at a time) and the night list, worked in order from about 01:45 to
 04:xx, each item committed and recorded in its box in ISSUES.md. Gaps: all 0 but G2 (the 17 parked music threads).

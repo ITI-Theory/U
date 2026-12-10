@@ -27,7 +27,7 @@ What we DO prove:
 ## What remains as an honest obligation
 
 The Calabi-Yau moduli calculation that determines the *specific* scale factors
-$\lambda_\sigma$ for each of the 20 levels is still an axiom. The structural
+$\lambda_\sigma$ for each of the 20 steps between the 21 levels is still an axiom. The structural
 statement (flows exist, geometric flow is consistent) is now proved.
 
 ## Why this matters
@@ -86,7 +86,7 @@ theorem rg_flow_existence (k₀ : ℝ) (hk₀ : 0 < k₀) :
 
 /-! ## Honest remaining obligation
 
-The specific scale factors λ_σ for each of the 20 levels (as opposed to the
+The specific scale factors λ_σ for each of the 20 steps between the 21 levels (as opposed to the
 uniform geometric flow proved here) are determined by the Calabi-Yau moduli
 metric.  Computing these from the string theory compactification requires:
 - Control over the Calabi-Yau moduli space metric

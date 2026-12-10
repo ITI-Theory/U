@@ -50,7 +50,7 @@ def labelSym : String → String
   | "sourced" => "[S]" | l => s!"[{l}]"
 
 def kindSym : String → String
-  | "internal-count" => "⟨count⟩" | "internal-arithmetic" => "⟨arith⟩" | "internal-duplicate-mismatch" => "⟨dup≠⟩"
+  | "internal-count" => "⟨count⟩" | "internal-arithmetic" => "⟨arith⟩" | "internal-duplicate-mismatch" => "⟨dup⟩"
   | "internal-unit" => "⟨unit⟩" | "cross-paper" => "⟨cross⟩" | "opencyc-typing" => "⟨cyc⟩"
   | "opencyc-slip" => "⟨slip⟩" | "ledger" => "⟨ledger⟩" | k => s!"⟨{k}⟩"
 
@@ -69,36 +69,66 @@ def templateSym (t : Check) : String :=
   | "not-monotone", xs => s!"¬({" ≤ ".intercalate xs})"
   | n, xs => s!"{n} {xs}"
 
+/-- A Lean string literal. -/
+def esc (s : String) : String :=
+  "\"" ++ ((s.replace "\\" "\\\\").replace "\"" "\\\"" |>.replace "\n" "\\n" |>.replace "\t" "\\t") ++ "\""
+
+def strList (xs : List String) : String := "[" ++ ", ".intercalate (xs.map esc) ++ "]"
+
+def pairList (ps : List (String × String)) : String :=
+  "[" ++ ", ".intercalate (ps.map fun (a, b) => s!"{esc a} ↦ {esc b}") ++ "]"
+
+/-- The affidavit written in symbols: a `.aff` itself (the symbols are sugar, `Affidavits/DSL.lean`), so it checks
+    to the same record. -/
 def symbolic (r : Record) : List String := Id.run do
-  let src := match r.file with
-    | some f => s!"  ⟸  {(r.repo.map (s!"{·}:")).getD ""}{f} @ {r.commit.getD ""} # {(r.blob.getD "").take 7}"
-    | none => ""
-  let mut out := [s!"affidavit {r.id}{(r.document.map (s!" ({·})")).getD ""} \"{r.title}\"{src}", ""]
+  let mods := r.leanFiles.filterMap fun f =>
+    if f.startsWith "sherlock/Affidavits/" && f.endsWith ".lean" then
+      some (((f.drop 9).dropRight 5).toString.replace "/" ".")
+    else none
+  let mods := if mods.isEmpty && r.claims.any (·.lean.isSome) then ["Affidavits"] else mods
+  let mods := if r.claims.any (!·.against.isEmpty) then mods ++ ["TTLib.Observations"] else mods
+  let mut out := [s!"-- {r.aff}, in symbols (written by sherlock/report/Affidavits.lean from its record)"]
+  unless mods.isEmpty do out := out ++ ["uses " ++ " ".intercalate mods]
+  out := out ++ ["", s!"affidavit {esc r.id} {esc r.title}" ++ ((r.document.map (s!" document {esc ·}")).getD "")]
+  if let some f := r.file then
+    out := out ++ [s!"  {(r.repo.map (s!"repo {esc ·} ")).getD ""}⟸ {esc f} @ {esc (r.commit.getD "")} # {esc (r.blob.getD "")}"]
+  unless r.exhibits.isEmpty do out := out ++ [s!"  exhibits {pairList r.exhibits}"]
+  unless r.microtheories.isEmpty do out := out ++ [s!"  microtheories {pairList r.microtheories}"]
+  unless r.symbols.isEmpty do out := out ++ [s!"  symbols {pairList r.symbols}"]
+  unless r.constants.isEmpty do out := out ++ [s!"  constants {strList r.constants}"]
+  unless r.leanFiles.isEmpty do out := out ++ [s!"  lean {strList r.leanFiles}"]
+  for e in r.equations do
+    out := out ++ ["", s!"  equation {e.id} quote {esc e.quote} lines {e.lines}" ++
+      ((e.cites.map (s!" cites {esc ·}")).getD "") ++ s!" twin {esc e.twin}" ++
+      (if e.given.isEmpty then "" else s!" given {pairList e.given}") ++
+      ((e.expect.map (s!" expect {esc ·}")).getD "") ++ ((e.tolerance.map (s!" tolerance {esc ·}")).getD "") ++
+      ((e.note.map (s!" note {esc ·}")).getD "")]
   for c in r.claims do
-    let ls := ",".intercalate (c.lines.map toString)
-    out := out ++ [s!"{c.id}  ❝{c.quote}❞  ¶{ls}   {kindSym c.kind}"]
-    if let some m := c.reading then
-      out := out ++ [s!"    ⟦{m}⟧  {c.formal.getD ""}"]
-    out := out ++ [s!"    ∵ {c.finding}"]
-    if let some st := c.states then out := out ++ [s!"    ⊨ {st}"]
-    if let some p := c.predicts then
-      out := out ++ [s!"    ⇝ {p};  falsified if {c.falsifiedIf.getD "?"}" ++
-        (if c.against.isEmpty then "" else s!";  against {", ".intercalate c.against}")]
-    let proof := match c.lean, c.ledger with
-      | some n, _ => s!" ⊢ {n}"
-      | none, some "" => " ⊢ ledger"
-      | none, some l => s!" ⊢ ledger {l}"
-      | none, none => ""
-    let ar := (c.templates.map templateSym) ++ c.checks
-    let arith := if ar.isEmpty then "" else s!"   ⊨ {"; ".intercalate ar}"
-    out := out ++ [s!"    {verdictSym c.verdict}{proof}   {labelSym c.label}{arith}"]
+    let lv := (if c.levels.isEmpty then "" else s!" levels {strList c.levels}") ++
+      (if c.concepts.isEmpty then "" else s!" concepts {strList c.concepts}")
+    let ls := if c.lines.isEmpty then "lines []" else "¶ " ++ ", ".intercalate (c.lines.map toString)
+    out := out ++ ["", s!"  claim {c.id}{lv} ❝{esc c.quote}❞ {ls} {kindSym c.kind}"]
+    let rf := ((c.reading.map (s!"⟦{·}⟧ ")).getD "") ++
+      (if c.mapping.isEmpty then "" else s!"mapping {pairList c.mapping} ") ++
+      ((c.formal.map (s!"⌜{esc ·}⌝")).getD "")
+    unless rf.isEmpty do out := out ++ [s!"    {rf.trimAscii}"]
+    if let some st := c.states then out := out ++ [s!"    ⊨ [{st}]"]
+    if let some pr := c.predicts then
+      out := out ++ [s!"    ⇝ {esc pr} ↯ {esc (c.falsifiedIf.getD "")}" ++
+        (if c.against.isEmpty then "" else s!" ⟂ {", ".intercalate c.against}")]
+    out := out ++ [s!"    ∵ {esc c.finding}"]
+    let ledger := match c.ledger with | some "" => " ledger" | some l => s!" ledger {esc l}" | none => ""
+    out := out ++ [s!"    {verdictSym c.verdict}{(c.lean.map (s!" ⊢ {·}")).getD ""} {labelSym c.label}{ledger}"]
+    unless c.checks.isEmpty do out := out ++ [s!"    ⊩ [{", ".intercalate c.checks}]"]
+    for t in c.templates do
+      out := out ++ [s!"    template {esc t.template} {strList t.args}  -- {templateSym t}"]
     unless c.values.isEmpty do
-      out := out ++ [s!"    ≔ {", ".intercalate (c.values.map fun v => s!"{v.quantity} = {v.value}")}"]
+      out := out ++ [s!"    ≔ {pairList (c.values.map fun v => (v.quantity, v.value))}"]
     if let some d := c.disposition then
-      if d.startsWith "fixed" then out := out ++ [s!"    ↻ {(d.drop 5).trimAscii}"]
-      else if d != "none" then out := out ++ [s!"    ⋯ {d}"]
-    out := out ++ [""]
-  return out
+      out := out ++ [if d == "reported" then "    ⚑"
+        else if d.startsWith "fixed" then s!"    ↻ {esc (d.drop 5).trimAscii.toString}"
+        else s!"    ⋯ {esc d}"]
+  return out ++ [""]
 
 #eval show CoreM Unit from do
   let rs := (records.getState (← getEnv)).qsort (·.id < ·.id)
@@ -135,12 +165,17 @@ def symbolic (r : Record) : List String := Id.run do
   IO.FS.writeFile "bld/sherlock/palace.json" ((Json.mkObj [("levels", palace rs (·.levels)),
     ("concepts", palace rs (·.concepts))]).pretty ++ "\n")
   IO.FS.writeFile "bld/usc/affidavits.json" ((toJson rs).pretty ++ "\n")
-  let sym := rs.toList.foldl (fun acc r => acc ++ ["```"] ++ symbolic r ++ ["```", ""])
+  IO.FS.createDirAll "bld/sherlock/aff-symbolic"
+  for r in rs do
+    IO.FS.writeFile s!"bld/sherlock/aff-symbolic/{r.id}.aff" ("\n".intercalate (symbolic r))
+  let sym := rs.toList.foldl (fun acc r => acc ++ ["```lean"] ++ symbolic r ++ ["```", ""])
     ["# The affidavits in symbols", "",
-     "From the records (`sherlock/report/Affidavits.lean`). ❝quote❞ ¶lines ⟨kind⟩; ⟦microtheory⟧ formal; ∵ finding; " ++
-     "✓ confirmed, ✗ contradicted, ◇ consistent, ⊬ not provable, ? unclear, ○ open; ⊢ proof; [K] kernel-verified, " ++
-     "[D] derived under assumptions, [I] interpretive, [S] sourced; ⊨ what is checked; ⇝ prediction; ≔ values quoted; " ++
-     "↻ fixed; ⋯ disposition.", ""]
+     "Written from the records by `sherlock/report/Affidavits.lean`; each is a `.aff` itself " ++
+     "(bld/sherlock/aff-symbolic/<id>.aff), the symbols being sugar for the keywords " ++
+     "(`sherlock/Affidavits/DSL.lean`). ❝quote❞ ¶ lines ⟨kind⟩; ⟦microtheory⟧ ⌜formal⌝; ⊨ [what the proof proves]; " ++
+     "⇝ prediction ↯ falsified if ⟂ against; ∵ finding; ✓ confirmed, ✗ contradicted, ◇ consistent, ⊬ not provable, " ++
+     "? unclear, ○ open; ⊢ proof; [K] kernel-verified, [D] derived under assumptions, [I] interpretive, [S] sourced; " ++
+     "⊩ [decided]; ≔ values quoted; ↻ fixed, ⚑ reported, ⋯ disposition.", ""]
   IO.FS.writeFile "bld/sherlock/affidavits-symbolic.md" ("\n".intercalate sym ++ "\n")
   let claims := rs.foldl (· + ·.claims.length) 0
   -- the census of predictions (ISS-141): each names its falsifier (the language insists) and is held against an

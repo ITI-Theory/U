@@ -185,8 +185,45 @@ Cyc's unique names assumption.
 
 ## The affidavit
 
-An affidavit is a Lean file. The document's claims are axioms in a
-microtheory of their own that inherits OpenCyc's vocabulary
+An affidavit is written in a small language of its own, and the language is
+Lean: `the-tensor.aff` sits beside `the-tensor.md`, and Lean checks it as it
+reads it. It is three things at once. It is a proof: each claim states a
+proposition (`states`), names the theorem that proves it (`by`), and the
+kernel checks that the theorem proves exactly that proposition and rests on no
+unfinished proof; "not provable" means not derivable from the stated premises,
+never "false". It is evidence: the document is frozen at a commit and its git
+blob, and every quoted sentence must be found in that frozen text at its
+lines, so the logic is about what the document says, not a paraphrase of it.
+And it is open to refutation: a claim about the world (`predicts`) must say
+what would falsify it and name the observation it is held against, or it does
+not compile. The evidence labels mark where the logic stops: what the kernel
+alone checks, what holds under stated premises (OpenCyc's facts and a chosen
+mapping), what is a reading. A formal sentence is read as CycL, and every
+constant in it must be OpenCyc's or one the affidavit declares as its own.
+
+The same claim can be written in words or in symbols, which are the same
+language (a file may mix them). Claim A4 of Exhibit A:
+
+```
+claim A4
+  quote "THRESHOLD EVENTS: 2  (at t = 0.52 and t = 0.71)" lines [197, 222, 653]
+  kind internalArithmetic
+  states [L7 10 < 1000 ∧ PV7 10 > 8500]
+  finding "the condition holds at 0.70 and 0.71 and fails on [0.72, 0.8]"
+  confirmed by threshold2_holds_at_071 label kernelVerified
+
+claim A4 ❝"THRESHOLD EVENTS: 2  (at t = 0.52 and t = 0.71)"❞ ¶ 197, 222, 653 ⟨arith⟩
+  ⊨ [L7 10 < 1000 ∧ PV7 10 > 8500]
+  ∵ "the condition holds at 0.70 and 0.71 and fails on [0.72, 0.8]"
+  ✓ ⊢ threshold2_holds_at_071 [K]
+```
+
+Each affidavit becomes a typed record when Lean has checked it, and the
+reports (every claim, the values quoted across documents, the claims by scale
+level) are computed from the records.
+
+The typing claims rest on Lean models of their own. The document's claims
+are axioms in a microtheory of their own that inherits OpenCyc's vocabulary
 (`UniversalVocabularyMt`); the findings are theorems. Where a claim can be
 read in two ways, each reading gets its own microtheory, so a contradiction
 under one does not touch the other. A "not provable" result is a test that
@@ -263,8 +300,9 @@ rather than words a lexicon translates. `empirical-result`
 
 Most claims about a document's numbers need no Lean to be written. A claim
 carries a check template with the document's numbers as data (`eq`, `ne`,
-`lt`, `sum`, `diff`, `rel-between`, `monotone`, `not-monotone`), and a single
-Lean file evaluates each one and adds it as a theorem proved by `decide`.
+`lt`, `sum`, `diff`, `rel-between`, `monotone`, `not-monotone`), and Lean,
+reading the affidavit, evaluates each one and adds it as a theorem proved by
+`decide`.
 The kernel checks the arithmetic; the template only says which arithmetic.
 
 ## Across documents
@@ -812,12 +850,13 @@ why.
 
 `make -C sherlock fetch lean-gen rules-gen lean affidavits` downloads NextKB
 (checked by SHA-256), generates the Lean modules and the rules, builds them
-one Lean process at a time (hours, several gigabytes), checks the affidavits
-in `sherlock/Affidavits/` and the registry's template checks, and runs the
+one Lean process at a time (hours, several gigabytes), checks the Lean
+models in `sherlock/Affidavits/` and every affidavit (`make -C sherlock aff`:
+each `.aff` beside its document, with its template checks), and runs the
 ledger over every affidavit's document; the reports are in `bld/sherlock/`.
 `python sherlock/macfac.py report` runs the structure mapping over
 `registry/cases/`; `lake build EmotionCyc` compiles the typed emotions; the
-type spike is `sherlock/Types/Spike.lean`. Exhibit A is
+type spike is `sherlock/Types/Spike.lean`. Exhibit A's affidavit is `paper/soma/the-tensor/the-tensor.aff`, its models
 `TheTensor/Score.lean` (A1 to A5) and `TheTensor/Language.lean` (A6),
 Exhibit B `TheTensor/Containers.lean`, Exhibit C `ClaudeAdvert.lean`,
 Exhibit D `ZSF/`. The second run is

@@ -1,0 +1,69 @@
+-- TTLib.Books.FormalMathematics.ledger, in symbols (`#symbolic`, TTLib/Symbolic.lean): ❝the document's words❞ [labels]; ⊨ □ in words only, ⊨ ≡ a paper's claim ⇐ its proof passes through, ⊨ [p] stated here ⊢ its proof; ✓ proved, ◐ sorry, ○ open, ✗ refuted (computed, never written)
+
+1 (Books.isomorphism) ❝somaField_iso_mtheory: a type/product isomorphism (a Lean round-trip), not by itself a physical compactification proof (P11).❞  [K]
+     ⊨ ≡ P11.cEleven ⇐  ✓
+
+2 ❝Physical M-theory compactification is not established by that product theorem.❞  [H]
+     ⊨ □  ○
+
+3 ❝Physlib oscillator and wave-equation theorems are applied under explicit hypotheses.❞  [K]
+     ⊨ [∀ (v : ℝ) (s : Space.Direction) (f₀ : ℝ → EuclideanSpace ℝ (Fin 3)),   ContDiff ℝ 2 f₀ → …]  ✓ ⊢ SomaField.MTheory.somaticMode_waveEquation
+
+4 (Books.threshold) ❝consciousness_dichotomy: the consciousness threshold theorem is formal arithmetic over a defined predicate, an order split around √2 (P20).❞  [K]
+     ⊨ ≡ P20.cConsciousness ⇐  ✓
+
+5 (Books.calibrated) ❝Consciousness as a threshold crossing (a calibrated limbic phase transition) remains to be measured.❞  [H]
+     ⊨ □  ○
+
+6 ❝`greens_fn_is_SHO` proves the classical SHO identity for $\sin(k|x|)/(2k)$; it no longer states `True`.❞  [K]
+     ⊨ ≡ P20.cSHO ⇐  ✓
+
+7 ❝`USF_OSAxioms.lean` imports OSforGFF results for `mu_GFF k`.❞  [K]
+     ⊨ ≡ P14.cGFF ⇐  ✓
+
+8 ❝Identifying the physical USF with that Gaussian free field is a modelling assumption.❞  [D]
+     ⊨ ≡ P14.cMaster ⇐  ✓
+
+9 ❝`EmotionLang` is a final-tagless algebra with multiple interpreters.❞  [K]
+     ⊨ [Nonempty (EmotionLang String) ∧ Nonempty (EmotionLang Valence) ∧ Nonempty (EmotionLang Cy…]  ✓
+
+10 ❝`awe_is_universal` is true by definition for every `EmotionLang` interpreter.❞  [K]
+     ⊨ [∀ {r : Type} [inst : EmotionLang r], Emotion.awe = EmotionLang.blend EmotionLang.fear Emo…]  ✓ ⊢ awe_is_universal
+
+11 ❝`W8ℝ_isHermitian` proves the exact BRECVEMA coupling matrix is Hermitian.❞  [K]
+     ⊨ [W8ℝ.IsHermitian]  ✓ ⊢ W8ℝ_isHermitian
+
+12 ❝`somaticPropagatorPoles` uses Mathlib eigenvalues of the Hermitian matrix.❞  [K]
+     ⊨ [somaticPropagatorPoles = W8ℝ_isHermitian.eigenvalues]  ✓
+
+13 ❝`perceptIsPropagatorPole_nostalgia` exhibits an eigenvalue residual below one (673/2500 at witness 2).❞  [K]
+     ⊨ ≡ P1.cPoleNostalgia ⇐  ✓
+
+14 ❝`brainStemActivatesContagion` shows one coupling step from the startle pattern activates Contagion (23/25).❞  [K]
+     ⊨ [0 < W8ℝ.mulVec startlePatternℝ ⟨3, TTLib.Books.FormalMathematics.c19._proof_1⟩]  ✓ ⊢ brainStemActivatesContagion
+
+15 (Books.registry) ❝FieldAxioms.lean is an axiom registry; results depending on it are assumption-bound.❞  [D]
+     ⊨ [TTLib.Books.registryAxioms]  ✓
+
+16 ❝No real sorry remains project-wide (five until October 2026), and no declaration proves only `True`; axioms remain.❞  [E]
+     ⊨ □  ○
+
+17 ❝`LimbicTunnel` proves quartic-potential and WKB positivity facts.❞  [K]
+     ⊨ [(∀ (p : SomaField.LimbicTunnel.BarrierParam) (x : ℝ), 0 ≤ SomaField.LimbicTunnel.V p x) ∧…]  ✓
+
+18 ❝`quant_exp_1` is an axiom; QUANT-EXP-1 evidence is simulation output.❞  [≈]
+     ⊨ □  ○
+
+19 ❝`propagator_beats_classical` proves `N * N < N * K` for `0 < N` and `N < K`.❞  [K]
+     ⊨ [∀ (N K : ℕ), 0 < N → N < K → SomaField.SwarmPropagator.propagatorCost N < SomaField.Swarm…]  ✓ ⊢ SomaField.SwarmPropagator.propagator_beats_classical
+
+20 ❝`greens_achieves_minimum_energy` holds only under a named hypothesis, not as a proved variational theorem.❞  [D]
+     ⊨ ≡ P12.cSwarmRepaired ⇐  ✓
+
+21 ❝Cosmological density fractions are model-derived comparisons under assumptions.❞  [K]
+     ⊨ [TTLib.P21.cPartition.statement ∧ TTLib.P22.cFractions.statement]  ✓
+
+22 ❝Co-identification is a protocol for theorem transfer, not automatic validation.❞  [I]
+     ⊨ □  ○
+
+-- 22 rows: □ 5 in words only, ≡ 7 a paper's claim, ⊨ 10 stated here; ✓ 17, ◐ 0, ○ 5, ✗ 0, ‼ 0
