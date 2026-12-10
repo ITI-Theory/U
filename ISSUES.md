@@ -5220,6 +5220,12 @@ Jumbo suits big spreads.
 Order (author): after the release.
       (10 Dec 21:55, the review) CHANGED: no gate; the ART badge on each show feature, features.py checking it. Copilot,
       now; ROOTED's code and its setting removed, SOMA WORLD with it.
+      (11 Dec 00:16, the author) The rooted Atlas goes into the Gallery (ISS-097) as its last room, "Just in case…"
+      (the encore: Motörhead's "Motorhead" closing No Sleep 'til Hammersmith); its spreads are app captures like the
+      Gallery's, re-shot when a scene improves. registry/rooted.yaml splits: the presets and the flashing warning to
+      registry/show.yaml, the spreads to registry/gallery.yaml; Part2/book/rooted-atlas retired. Copilot (00:30): the
+      ART badges on the 28 show features, with features.py checking them, go with ISS-168's per-panel "?" in the USM
+      session (the same places on each panel).
 
 ---
 

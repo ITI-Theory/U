@@ -126,7 +126,7 @@ mechanism (the spark), the route (the paths).
 The atrium standard everywhere (author, 14 Oct): dark stone with thin neon veins, pink above and
 blue below; light from above; the place's own anatomy; drifters; glowing named doorways; walls
 that fold with Φ. The Mind Chamber is the same stone, emptied to a void. The Mandelbulb appears
-only inside a thought. For ROOTED (the unlocked, non-science mode): the Hackers towers, the
+only inside a thought. For the show (ART-labelled features for everyone; ROOTED's mode until 10 Dec, ISS-095): the Hackers towers, the
 avant-garde palettes (the art book keeps them), the Cookie Monster, the CRT terminals, 140 BPM
 psytrance, Mandelbulbs as anatomy.
 
@@ -186,7 +186,7 @@ legible and controllable course.
    mechanism, heart); the pulse down to the heart.
 4. **More places**: the remaining atriums and tubes, by the hubs registry (ISS-103).
 
-Left out (ROOTED or later): the EEG bands as a model quantity (a gap in the papers, ISS-101),
+Left out (the show, or later): the EEG bands as a model quantity (a gap in the papers, ISS-101),
 a threshold slider (the model fixes it), damping as a setting (not yet a model term).
 
 ## The palace and the manifold (author, 15 Oct: keep both)

@@ -88,7 +88,7 @@ import { createLook, LOOK } from './look.js';
 import { createHeartStrap, hrvFromRR } from './heart.js';
 import { createVoice } from './voice.js';
 import { createSnapper } from './snap.js';
-import { who, setWho, rooted, placeName, PROFILES } from './who.js';
+import { who, setWho, placeName, PROFILES } from './who.js';
 import { startChoice, setStart, nextStart, START_NAMES } from './start.js';
 import { reward, bleep } from './nostromo.js';
 
@@ -343,7 +343,7 @@ export const BANDS = [
 ];
 export const BAND_SLOW = 20;
 
-// a thought's own elevator (ROOTED, ISS-095): worlds nested inside it, a map of a map (ISS-096)
+// a thought's own elevator (a show feature, ART; ISS-095): worlds nested inside it, a map of a map (ISS-096)
 const THOUGHT_LEVELS = [
   { name: 'THE SURFACE', sector: 'mind' },
   { name: 'THE CAVE INSIDE', sector: 'cave' },
@@ -1220,7 +1220,7 @@ function makeBrain() {
         }
       }
       if (dim >= 11) {
-        // a band (the frequency elevator) sets the ripples' rate and colour; ROOTED's radio any rate
+        // a band (the frequency elevator) sets the ripples' rate and colour; the radio (ART) any rate
         const band = BANDS.find(x => x.id === env.band);
         const hz = env.bandHz > 0 ? env.bandHz : band?.f ?? 0;
         ripples(ctx, u, -0.05, 0.1, t, hz ? BAND_SLOW / hz : 1.3 - 0.5 * phi, 0.75, band?.color ?? (hz ? '#ff7ad9' : COLORS.cyan), hz ? 0.75 : 0.4, 0.75);
@@ -1243,7 +1243,7 @@ function makeBrain() {
       const bandNow = BANDS.find(x => x.id === env.band);
       const hzNow = env.bandHz > 0 ? env.bandHz : bandNow?.f ?? 0;
       if (dim >= 11 && hzNow && env.labels) {
-        label(ctx, u, env.bandHz > 0 ? `THE RADIO (ROOTED) · tuned to ${hzNow.toFixed(2)} Hz${Math.abs(hzNow - 140 / 60) < 0.01 ? ' (140 BPM: psytrance\'s beat)' : ''} · entrainment, experimental, not a reading` : `EEG BAND: ${bandNow.id.toUpperCase()} · ${bandNow.lo} to ${bandNow.hi} Hz · ${bandNow.say}`, 0, -0.66, bandNow?.color ?? '#ff7ad9', 'center', 0.028);
+        label(ctx, u, env.bandHz > 0 ? `THE RADIO (ART) · tuned to ${hzNow.toFixed(2)} Hz${Math.abs(hzNow - 140 / 60) < 0.01 ? ' (140 BPM: psytrance\'s beat)' : ''} · entrainment, experimental, not a reading` : `EEG BAND: ${bandNow.id.toUpperCase()} · ${bandNow.lo} to ${bandNow.hi} Hz · ${bandNow.say}`, 0, -0.66, bandNow?.color ?? '#ff7ad9', 'center', 0.028);
         label(ctx, u, `sourced: the EEG bands (Buzsaki and Draguhn 2004) · drawn ${BAND_SLOW}x slower than real · which of the model's types a band carries no paper says yet: a model gap (interpretive)`, 0, -0.61, COLORS.dim, 'center', 0.019);
       }
       // deep limbic structures
@@ -3629,11 +3629,6 @@ export function createExplorer(hooks = {}) {
       roomButton.addEventListener('click', event => { event.stopPropagation(); dispatchEvent(new CustomEvent(ev)); });
       motherButton.before(roomButton);
     }
-    const badge = document.createElement('span');
-    badge.className = 'who-badge';
-    badge.textContent = 'ROOTED';
-    badge.hidden = true;
-    bar.querySelector('.explorer__title')?.after(badge);
     // the views (ISS-105, author 22:32): 2D | 3D beside 4D 8D 11D, as in the levels view
     const views = document.createElement('div');
     views.className = 'explorer__layers explorer__views';
@@ -3764,7 +3759,7 @@ export function createExplorer(hooks = {}) {
   const pop = document.createElement('section');
   pop.className = 'explorer__pop';
   pop.hidden = true;
-  pop.innerHTML = '<figure><img alt="" /><figcaption><p class="explorer__pop-caption"></p><p class="explorer__pop-formula"></p><p class="explorer__pop-doc"></p></figcaption></figure><nav class="explorer__pop-nav"><button type="button" data-pop="picture">SEE THE PICTURE</button><button type="button" data-pop="close">◂ BACK TO THE CATHEDRAL</button></nav><nav class="explorer__pop-lift" hidden><b>ITS OWN ELEVATOR (ROOTED)</b>' + THOUGHT_LEVELS.map((f, k) => `<button type="button" data-tfloor="${k}">${f.name}</button>`).join('') + '<small>worlds inside the thought: maps, never the territory (ISS-096)</small></nav>';
+  pop.innerHTML = '<figure><img alt="" /><figcaption><p class="explorer__pop-caption"></p><p class="explorer__pop-formula"></p><p class="explorer__pop-doc"></p></figcaption></figure><nav class="explorer__pop-nav"><button type="button" data-pop="picture">SEE THE PICTURE</button><button type="button" data-pop="close">◂ BACK TO THE CATHEDRAL</button></nav><nav class="explorer__pop-lift"><b>ITS OWN ELEVATOR <i class="elevator__art" title="ART: a show feature, not a claim">ART</i></b>' + THOUGHT_LEVELS.map((f, k) => `<button type="button" data-tfloor="${k}">${f.name}</button>`).join('') + '<small>worlds inside the thought: maps, never the territory (ISS-096)</small></nav>';
   root.append(pop);
   const closePop = () => {
     pop.classList.remove('is-open', 'show-picture');
@@ -3778,8 +3773,6 @@ export function createExplorer(hooks = {}) {
   popHandler = img => {
     if (!img || !pop.hidden) return;
     const g = stageGl('thought-dive');
-    // ROOTED: the thought has its own elevator, worlds inside it (ISS-095)
-    pop.querySelector('.explorer__pop-lift').hidden = !rooted();
     for (const b of pop.querySelectorAll('[data-tfloor]')) b.classList.toggle('active', b.dataset.tfloor === '0');
     if (g) {
       inThought = { img, start: performance.now(), floor: 0 };
@@ -3807,7 +3800,7 @@ export function createExplorer(hooks = {}) {
     event.stopPropagation();
     const b = event.target.closest('[data-pop]');
     const tf = event.target.closest('[data-tfloor]');
-    if (tf && inThought && rooted()) {
+    if (tf && inThought) {
       inThought.floor = Number(tf.dataset.tfloor);
       for (const x of pop.querySelectorAll('[data-tfloor]')) x.classList.toggle('active', x === tf);
       return;
@@ -4339,15 +4332,13 @@ export function createExplorer(hooks = {}) {
     return CAPTIONS[st.stop];
   }
   function syncUi() {
-    // who is exploring (ISS-108): the switch, the ROOTED badge, the names that differ
+    // who is exploring (ISS-108): the switch, the names that differ
     const whoButton = root.querySelector('[data-act="who"]');
     if (whoButton) whoButton.textContent = `EXPLORING AS: ${PROFILES[who() ?? 'u'].label} ⇄`;
     const startButton = root.querySelector('[data-act="start"]');
     if (startButton) startButton.textContent = `START: ${START_NAMES[startChoice()]} ⇄`;
-    const rootBadge = root.querySelector('.who-badge');
-    if (rootBadge) rootBadge.hidden = !rooted();
     STOP_TITLES.worlds = placeName('worlds');
-    // buttons only: the card's THE MODEL HERE box also carries data-stop (it once wiped it, rooted)
+    // buttons only: the card's THE MODEL HERE box also carries data-stop (a rename once wiped it)
     for (const b of root.querySelectorAll('button[data-stop="worlds"]')) b.textContent = STOP_TITLES.worlds;
     for (const b of root.querySelectorAll('[data-place="landscape:golf"]')) b.textContent = `› ${placeName('golf')}`;
     if (typeof syncZoom === 'function') syncZoom();
@@ -5153,7 +5144,7 @@ export function createExplorer(hooks = {}) {
 
   // who is exploring changed (here, in MOTHER, or in another window of this browser)
   addEventListener('soma-who', () => syncUi());
-  addEventListener('storage', event => { if (event.key === 'soma-who' || event.key === 'soma-rooted') syncUi(); });
+  addEventListener('storage', event => { if (event.key === 'soma-who') syncUi(); });
   const api = {
     // the open tower of the city of code and its floor (the hash keys tower and floor)
     // a tower asked for by a link counts before the next frame opens its panel (the hash is rewritten at once)
@@ -5290,7 +5281,7 @@ export function createExplorer(hooks = {}) {
     setFeel(f) { if (FEELINGS[f]) { st.feel = f; syncUi(); } },
     setResource(on) { st.resource = Boolean(on); syncUi(); },
     setLabels(on) { st.labels = Boolean(on); },
-    // the frequency elevator (ISS-101): an EEG band, or (ROOTED's radio) a frequency in Hz
+    // the frequency elevator (ISS-101): an EEG band, or (the radio, ART) a frequency in Hz
     setBand(band, hz) {
       st.band = BANDS.some(x => x.id === band) ? band : '';
       const f = Number(hz);

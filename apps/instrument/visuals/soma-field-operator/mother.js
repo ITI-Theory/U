@@ -8,12 +8,12 @@ import { createThread, chirp } from './mother-thread.js';
 import { FitAddon } from '@xterm/addon-fit';
 import { Terminal } from '@xterm/xterm';
 import '@xterm/xterm/css/xterm.css';
-import { eras, levels, questions, regions, rootedRule } from './generated/app-data.js';
-import { openRootedGate } from './rooted-gate.js';
+import { eras, levels, questions, regions, showData } from './generated/app-data.js';
+import { confirmFlashing } from './flash-warning.js';
 import { FEELINGS } from './explorer.js';
 import { createVoice } from './voice.js';
 import { displayName, isRenamed } from './names.js';
-import { rooted, setRooted, clearanceOk, setWho, PROFILES } from './who.js';
+import { setWho, PROFILES } from './who.js';
 import { teletype, trill, bleep, boot } from './nostromo.js';
 import { EVIDENCE_LABELS, createTourPlayer, extractTourBlock, parseTourBlock, presetIds, presetTour, resolveTour } from './tour.js';
 import { askSherlock, askSherlockLive, sherlockHud } from './sherlock-ask.js';
@@ -35,7 +35,7 @@ const STORAGE = {
 const DEFAULT_BRIDGE = 'http://127.0.0.1:8765';
 // The programme's public notebook (NotebookLM is now served from notebook.google.com).
 const DEFAULT_NOTEBOOK = 'https://notebook.google.com/notebook/16368cb3-6c5f-47b3-8e79-781b77084944';
-const SLASH_COMMANDS = ['/help', '/sherlock', '/obs', '/deck', '/persona mother', '/persona hal', '/compare on', '/compare off', '/speak on', '/speak off', '/speak diff', '/stop', '/observatory on', '/observatory off', '/tours', '/tour', '/play', '/clear', '/shell', '/path', '/path clear', '/who u', '/who scientist', '/teletype on', '/teletype off', '/feel <a mood>', '/film', '/wormhole'];
+const SLASH_COMMANDS = ['/help', '/sherlock', '/obs', '/deck', '/persona mother', '/persona hal', '/compare on', '/compare off', '/speak on', '/speak off', '/speak diff', '/stop', '/observatory on', '/observatory off', '/tours', '/tour', '/play', '/clear', '/shell', '/path', '/path clear', '/who u', '/who scientist', '/teletype on', '/teletype off', '/feel <a mood>', '/film', '/wormhole', '/presets', '/preset <name>', '/show'];
 const COMPLETION_IDS = [...levels.map(level => level.id), ...questions.map(question => question.id), ...eras.map(era => era.id), ...presetIds()].sort();
 
 // NotebookLM has no system prompt, so observatory mode appends this to the question.
@@ -553,23 +553,16 @@ export function createMother({ getContext }) {
     return false;
   }
 
-  // ACCESS (ISS-108): ROOTED is never offered; you ask MOTHER for it, and she asks for your
-  // clearance code (in the page's source, for those who look). Not in /help, on purpose. /who
-  // changes who is exploring; LEAVE ROOT (or /unroot) goes back.
-  let awaitingCode = false;
-  const ROOTED_MENU = [
-    'THE MACHINE IS YOURS. NOTHING IN HERE IS DANGEROUS.',
-    '  SOMA WORLD ......... THE WORLDS, THE THEME-PARK EDITION',
-    '  TELETYPE ........... MOTHER SPEAKS IN 1979 (/teletype off TO SILENCE)',
-    '  RICE ............... THE EXTRAS: NEON, CODE RAIN, THE ROOT MONSTER',
-    '  THE STARGATE ....... IN THE CATHEDRAL\'S AQUEDUCT, EARLIER AND HOTTER',
-    '  THE ROOT MONSTER ... HIS TOUR, IN THE GUIDE',
-    '  COMPANION .......... THE FRACTAL THESIS',
+  // THE SHOW (ISS-095): what was ROOTED's, for everyone since 10 Dec, each a show feature labelled ART; the
+  // presets that flash ask first (flash-warning.js). /presets lists them.
+  const SHOW_MENU = [
+    'THE SHOW: MADE BECAUSE IT LOOKS OR SOUNDS GOOD. ART, NOT THE MODEL\'S READINGS.',
+    '  TELETYPE ........... MOTHER SPEAKS IN 1979 (/teletype on|off)',
+    '  RICE ............... THE AUTHOR\'S EXTRAS: NEON, CODE RAIN, THE ROOT MONSTER, THE HOTTER STARGATE (THE ENGINE ROOM)',
     '  SHOW ............... A MIX AND ITS CUE SHEET AS A FILM (/show)',
     '  THE RADIO .......... THE ELEVATOR\'S FREQUENCY TAB: TUNE THE FIELD',
     '  PRESETS ............ /preset <name>:',
-    ...(rootedRule?.presets ?? []).map(p => `    ${p.id.padEnd(16, '.')} ${p.title}`),
-    'TYPE /rooted FOR THIS LIST. LEAVE ROOT TO GO BACK.',
+    ...(showData?.presets ?? []).map(p => `    ${p.id.padEnd(16, '.')} ${p.title}`),
   ].join('\n');
   async function obsScene(scene) {
     try {
@@ -582,42 +575,17 @@ export function createMother({ getContext }) {
   function accessGate(text) {
     const said = text.trim();
     const echo = shown => { const q = document.createElement('div'); q.className = 'mother-line mother-question'; q.textContent = `> ${shown}`; log.append(q); };
-    if (awaitingCode) {
-      awaitingCode = false;
-      echo('●'.repeat(Math.min(12, said.length)));
-      // the code opens the gate (ISS-095): the over-18 rule and a confirmation; only ENTER roots
-      if (clearanceOk(said)) {
-        type('CLEARANCE ACCEPTED. READ THE RULE AT THE GATE.');
-        openRootedGate({ onEnter: () => { boot(); type(`WELCOME TO ROOTED.\n${ROOTED_MENU}`); }, onDecline: () => type('THE GATE STAYS SHUT. THE MACHINE IS STILL ITS SCIENCE.') });
-      }
-      else { bleep('no'); type('CLEARANCE DENIED. THE CODE IS NOT A SECRET, ONLY HIDDEN. LOOK CLOSER AT THIS MACHINE.'); }
-      return true;
-    }
-    if (/^(\/root|request\s+access|request\s+clearance|access\s+request)\b/i.test(said)) {
-      echo(said);
-      if (rooted()) { type('YOU ARE ALREADY ROOTED.'); return true; }
-      awaitingCode = true;
-      trill(0.5);
-      type('ACCESS RESTRICTED. ENTER CLEARANCE CODE.');
-      return true;
-    }
-    if (/^(\/unroot|leave\s+root)\b/i.test(said)) {
-      echo(said);
-      setRooted(false);
-      type('ROOT RELEASED. THE MACHINE IS BACK TO ITS SCIENCE.');
-      return true;
-    }
     const pm = said.match(/^\/preset\s+([\w-]+)/i);
-    if (pm && rooted()) {
+    if (pm) {
       echo(said);
-      const preset = (rootedRule?.presets ?? []).find(p => p.id === pm[1].toLowerCase());
-      if (!preset) { bleep('no'); type(`NO PRESET ${pm[1].toUpperCase()}. /rooted LISTS THEM.`); return true; }
+      const preset = (showData?.presets ?? []).find(p => p.id === pm[1].toLowerCase());
+      if (!preset) { bleep('no'); type(`NO PRESET ${pm[1].toUpperCase()}. /presets LISTS THEM.`); return true; }
       trill(0.3);
       type(`${preset.title}: ${preset.say.toUpperCase()}.`);
-      location.hash = preset.view;
+      confirmFlashing(() => { location.hash = preset.view; });
       return true;
     }
-    if (/^\/rooted\b/i.test(said) && rooted()) { echo(said); trill(0.3); type(ROOTED_MENU); return true; }
+    if (/^\/presets?\b\s*$/i.test(said)) { echo(said); trill(0.3); type(SHOW_MENU); return true; }
     if (/^\/wormhole\b/i.test(said)) { echo(said); trill(0.3); type('A MORRIS-THORNE WORMHOLE: AN EXACT SOLUTION OF THE EQUATIONS. NONE OBSERVED. OPENING.'); setTimeout(() => { location.href = './wormhole.html'; }, 900); return true; }
     // OBS as the video desk (ISS-117): /obs lists the scenes, /obs <scene> flips to one (Live, SpaceEngine,
     // Mix ...: flip, don't rebuild); through MOTHER's bridge, which keeps OBS's password
@@ -625,7 +593,7 @@ export function createMother({ getContext }) {
     if (om) { echo(said); obsScene(om[1].trim()).then(r => type(r.error ? `OBS: ${r.error.toUpperCase()}${r.scenes ? `. SCENES: ${r.scenes.join(', ').toUpperCase()}` : ''}` : `OBS ${r.collection?.toUpperCase() ?? ''}: ${r.scene.toUpperCase()}. SCENES: ${r.scenes.join(', ').toUpperCase()}.`)); return true; }
     if (/^\/deck\b/i.test(said)) { echo(said); trill(0.3); type('THE DECK. FOUR SLOTS, FOUR LEVELS. PICK EACH SLOT\'S SOURCE; THE LEVELS LAUNCH LIVE\'S SCENES.'); dispatchEvent(new CustomEvent('soma-deck')); return true; }
     if (/^\/film\b/i.test(said)) { echo(said); trill(0.3); type('FILM. PICK A COMPILED FILM (bld/film). IT PLAYS AS ZERO; THE KNOBS MOVE IT FROM THERE. ESC ENDS IT.'); dispatchEvent(new CustomEvent('soma-film')); return true; }
-    if (/^\/show\b/i.test(said) && rooted()) { echo(said); trill(0.4); type('SHOW MODE. PICK THE MIX AND ITS CUE SHEET. ESC ENDS IT.'); dispatchEvent(new CustomEvent('soma-show')); return true; }
+    if (/^\/show\b/i.test(said)) { echo(said); trill(0.4); type('SHOW MODE. PICK THE MIX AND ITS CUE SHEET. ESC ENDS IT.'); dispatchEvent(new CustomEvent('soma-show')); return true; }
     const tt = said.match(/^\/teletype\s+(on|off)\b/i);
     if (tt) {
       echo(said);

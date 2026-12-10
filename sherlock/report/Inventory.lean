@@ -60,7 +60,7 @@ def rules : List (String × Kind) :=
   (["registry/tours/", "registry/paths/", "registry/viewers/", "registry/questions/", "registry/scores/",
     "registry/studio/", "registry/audio/", "registry/audio.yaml", "registry/usm.yaml", "registry/televator.yaml",
     "registry/hubs.yaml", "registry/scenes.yaml", "registry/views.yaml", "registry/users.yaml",
-    "registry/gallery.yaml", "registry/rooted.yaml", "registry/thought-regions.yaml", "apps/",
+    "registry/gallery.yaml", "registry/show.yaml", "registry/thought-regions.yaml", "apps/",
     "docs/narration/"].map (·, .app)) ++
   -- YAML: records and settings
   (["registry/licences.yaml", "registry/procedures.yaml", "registry/release.yaml", "registry/nlm-packs.yaml",

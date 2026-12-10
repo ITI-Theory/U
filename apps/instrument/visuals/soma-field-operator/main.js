@@ -19,7 +19,8 @@ import { getScaleMorphism } from './scale-morphisms.js';
 import { get, has as hasRenderer, register } from './renderers/index.js';
 import { FieldAudio } from './audio/field-audio.js';
 import { createMother } from './mother.js';
-import { who, setWho, profile, rooted } from './who.js';
+import { who, setWho, profile } from './who.js';
+import { rice } from './rice.js';
 import { createWhereAmI } from './whereami.js';
 import { createPokeFx } from './pokefx.js';
 import { createShow } from './show.js';
@@ -130,8 +131,8 @@ const readerRegisters = [
   { id: 'general', label: 'GENERAL' },
   { id: 'specialist', label: 'SPECIALIST', persona: 'root-monster' },
 ];
-// the Root Monster is ROOTED's: its name shows only to those who are rooted (ISS-108)
-const readerLabel = entry => (entry.persona && (entry.persona !== 'root-monster' || rooted()) ? `${entry.label} · ${displayName(entry.persona)}` : entry.label);
+// the Root Monster is RICE's, the author's extras (rice.js; ROOTED's until ISS-095): its name shows with RICE on
+const readerLabel = entry => (entry.persona && (entry.persona !== 'root-monster' || rice()) ? `${entry.label} · ${displayName(entry.persona)}` : entry.label);
 
 function clampIndex(index, length) {
   return Math.max(0, Math.min(Math.max(0, length - 1), index));
@@ -1569,9 +1570,9 @@ const explorer = createExplorer({
   ],
 });
 const elevator = createElevator({
-  // ROOTED rides between levels through a wormhole (the elevator's sci-fi twin, ISS-095)
+  // with RICE on, the elevator rides between levels through a wormhole (its sci-fi twin, ISS-095)
   onFloor: index => {
-    if (!rooted()) { setPathStep(index); return; }
+    if (!rice()) { setPathStep(index); return; }
     elevatorVeil ??= createVeil();
     elevatorVeil.run('wormhole 3s on now', () => setPathStep(index));
   },
@@ -2070,8 +2071,8 @@ canonicalStart.value = state.canonicalStart;
 canonicalEnd.value = state.canonicalEnd;
 for (const registerEntry of readerRegisters) readerRegisterSelect.add(new Option(readerLabel(registerEntry), registerEntry.id));
 addEventListener('soma-names', () => [...readerRegisterSelect.options].forEach((option, k) => { option.text = readerLabel(readerRegisters[k]); }));
-// rooted or not changes the specialist register's label (the Root Monster is ROOTED's)
-addEventListener('soma-who', () => [...readerRegisterSelect.options].forEach((option, k) => { option.text = readerLabel(readerRegisters[k]); }));
+// RICE on or off changes the specialist register's label (the Root Monster is RICE's)
+addEventListener('soma-rice', () => [...readerRegisterSelect.options].forEach((option, k) => { option.text = readerLabel(readerRegisters[k]); }));
 readerRegisterSelect.value = state.reader;
 for (const preset of displayPresets) displayPreset.add(new Option(preset.label, preset.id));
 displayPreset.add(new Option('CUSTOM', 'custom'));
@@ -3089,7 +3090,7 @@ thoughtThresholdInput.addEventListener('input', () => {
   state.thoughtThreshold = Number(thoughtThresholdInput.value);
 });
 const pokeFx = screenRole === 'level' ? createPokeFx() : null;
-// SHOW mode, the music film (ISS-107; ROOTED, MOTHER /show)
+// SHOW mode, the music film (ISS-107; ART, MOTHER /show)
 if (screenRole === 'level') createShow({ explorer });
 // FILM, a compiled film played in sync (ISS-117; MOTHER /film; docs/PIPELINE.md)
 if (screenRole === 'level') createFilm({ explorer });

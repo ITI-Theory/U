@@ -3,7 +3,7 @@
 //   node scripts/record-show.mjs --mix <mix.wav|mp3> --cues <cues.json> [--out bld/show] [--seconds N] [--mute]
 //
 // Opens the app in a real browser window (the GPU renders it in real time; headless is too slow),
-// as ROOTED, loads the mix and its cue sheet into SHOW, presses REC + PLAY and accepts the tab
+// past the flashing warning, loads the mix and its cue sheet into SHOW, presses REC + PLAY and accepts the tab
 // capture itself (Chromium's --auto-accept-this-tab-capture), so nobody has to pick the tab. The
 // show runs in real time: a 90-minute mix takes 90 minutes. --seconds N ends it early (a test).
 // Then ffmpeg makes an mp4 beside the webm. The mix is the author's: the film stays in bld/, out of
@@ -42,7 +42,7 @@ const browser = await chromium.launch({
 let code = 0;
 try {
   const context = await browser.newContext({ viewport: { width: 1920, height: 1080 }, acceptDownloads: true });
-  await context.addInitScript(() => localStorage.setItem('soma-rooted', '1'));
+  await context.addInitScript(() => localStorage.setItem('soma-flash-ok', '1'));
   const page = await context.newPage();
   page.on('pageerror', e => console.error('page error:', e.message));
   await page.goto(base, { waitUntil: 'domcontentloaded', timeout: 120000 });

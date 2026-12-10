@@ -25,12 +25,3 @@ users:
       name: the papers
       sources: [P11, P4, C1v2, presence:notebook, presence:github-org]
     names: {worlds: THE WORLDS, golf: THE BASINS}
-  # never offered: MOTHER grants it (who.js CLEARANCE); tone and extras, not secrets
-  rooted:
-    label: ROOTED
-    side: green
-    reader: specialist
-    companion:
-      name: the Fractal Thesis
-      sources: [C2]
-    names: {worlds: SOMA WORLD, golf: MINI GOLF}

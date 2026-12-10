@@ -1,12 +1,11 @@
 // art-looks.js: the Gallery's filters in the app (ISS-097: "filters for images and video (pencil, retro
 // black-and-white, distortion driven by the field), in the app and in the build; which are ROOTED").
 // The book's are lib/art/filters.py; these are their live twins, SVG filters over the explorer's
-// canvases, ROOTED's (`art=pencil|retro|distort` in the address). PENCIL: the picture's edges in
+// canvases, for everyone, a show feature (ART; `art=pencil|retro|distort` in the address). PENCIL: the picture's edges in
 // graphite on paper. RETRO: black and white, hard contrast and grain, an old film stock. DISTORT: the
 // picture rippled by a turbulence whose strength is the limbic field Φ, read live. A screen recording
 // (SHOW's REC, or any recorder) records the filtered picture, so video follows.
 
-import { rooted } from './who.js';
 
 export const ART_LOOKS = ['pencil', 'retro', 'distort'];
 
@@ -39,7 +38,7 @@ function ensureFilters() {
 
 let current = '';
 export function setArtLook(name) {
-  const want = ART_LOOKS.includes(name) && rooted() ? name : '';
+  const want = ART_LOOKS.includes(name) ? name : '';
   if (want) ensureFilters();
   for (const n of ART_LOOKS) document.body.classList.toggle(`art-${n}`, n === want);
   current = want;

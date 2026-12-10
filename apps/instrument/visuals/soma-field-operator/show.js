@@ -1,5 +1,5 @@
-// show.js: SHOW mode, the music film (ISS-107 A2, A3). ROOTED only (140 BPM psytrance is
-// ROOTED's: DESIGN.md, HAL 15 Oct); MOTHER's /show opens it. The author picks a mix from his own
+// show.js: SHOW mode, the music film (ISS-107 A2, A3). A show feature (ART), for everyone since
+// ROOTED went (ISS-095), after the flashing-light warning (flash-warning.js); MOTHER's /show opens it. The author picks a mix from his own
 // disk and its cue sheet (`make show-cues MIX=...`, lib/show/cues.py); nothing is uploaded or
 // kept. The audio's clock drives the machine: the scene changes on phrase boundaries, the field
 // (Φ) pulses on every beat over a base set by the section (low in a breakdown, rising through a
@@ -7,7 +7,7 @@
 // REC records the tab, picture and sound, to a webm file (the browser's screen capture: you pick
 // this tab), so scene changes are no problem. Esc ends it. Interpretive: a show, not a reading.
 
-import { rooted } from './who.js';
+import { confirmFlashing } from './flash-warning.js';
 import { musicModesAt } from './music-score.js';
 
 // the scenes, cycled on phrase boundaries (hash views the explorer already knows)
@@ -147,6 +147,7 @@ export function createShow({ explorer }) {
     if (act === 'close') panel.hidden = true;
   });
   addEventListener('keydown', event => { if (event.key === 'Escape' && document.body.classList.contains('show-mode')) stop(); });
-  addEventListener('soma-show', () => { if (rooted()) panel.hidden = false; });
-  return { open() { if (rooted()) panel.hidden = false; }, stop };
+  const open = () => confirmFlashing(() => { panel.hidden = false; });
+  addEventListener('soma-show', open);
+  return { open, stop };
 }

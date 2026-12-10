@@ -259,9 +259,9 @@ export function createTourPlayer({ voice, narration }) {
     const route = myRoute();
     const who = (() => { try { return localStorage.getItem('soma-who') || 'u'; } catch { return 'u'; } })();
     const welcome = who === 'scientist' ? 'welcome-scientist' : 'welcome-u';
-    const isRooted = (() => { try { return localStorage.getItem('soma-rooted') === '1'; } catch { return false; } })();
-    // the Root Monster's tour is ROOTED's (ISS-108)
-    const ids = [welcome, ...presetIds().filter(id => !id.startsWith('welcome-') && (isRooted || id !== 'root-monster'))];
+    const isRice = (() => { try { return localStorage.getItem('soma-rice') === '1'; } catch { return false; } })();
+    // the Root Monster's tour is RICE's, the author's extras (rice.js; ROOTED gone, ISS-095)
+    const ids = [welcome, ...presetIds().filter(id => !id.startsWith('welcome-') && (isRice || id !== 'root-monster'))];
     tabsEl.innerHTML = '';
     sayEl.innerHTML = `<span class="tour-card__menu">${ids.map(id => `<button type="button" data-preset="${id}">${PRESETS.get(id)?.title ?? id}</button>`).join('')}<button type="button" data-preset="my-route" ${route.length ? '' : 'disabled'}>MY ROUTE (${route.length})</button>${route.length ? '<button type="button" data-act="clear-route">CLEAR MY ROUTE</button>' : ''}</span><small>+ HERE, on any tour or here, adds where you are to MY ROUTE.</small>${companionHtml()}`;
   }

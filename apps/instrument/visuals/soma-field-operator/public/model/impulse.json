@@ -192,7 +192,7 @@
     },
     {
      "heading": "Memory kernel and delay",
-     "text": "P10's memory kernel is the most important technical source for this chapter. It defines K(τ)=K_0 e^-τ/τ_mtheta(τ), where τ=t-t' and τ_m is the characteristic memory timescale. In the clinical model, recent perturbations have greater weight than distant ones, but some configurations decay slowly and can dominate present response. The paper uses trauma re-experiencing as one application: a present source overlaps with a long-lived kernel, so the past remains active in the present.",
+     "text": "P10's memory kernel is the most important technical source for this chapter. It defines K(τ)=K_0 e^-τ/τ_mtheta(τ), where τ=t-t' and τ_m is the characteristic memory timescale: a real-time memory once the master equation has its damping term, τ_m=2/gamma; the Euclidean field theory reads the same exponential as a correlation in imaginary time. In the clinical model, recent perturbations have greater weight than distant ones, but some configurations decay slowly and can dominate present response. The paper uses trauma re-experiencing as one application: a present source overlaps with a long-lived kernel, so the past remains active in the present.",
      "labels": [
       "derived-under-assumptions",
       "interpretive"

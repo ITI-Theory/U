@@ -1,10 +1,10 @@
 // led.js: the LED film look (ISS-107; author, 16 Oct: Suicide's "Frankie Teardrop", Douglas Hart's film:
-// "old, dark, a low-tech flashing LED matrix, like an old AI"). ROOTED's (a film style, registry/
-// rooted.yaml preset led-2021). Any view becomes a matrix of round LEDs: the picture pixelated into
+// "old, dark, a low-tech flashing LED matrix, like an old AI"). A show feature (ART, a film
+// style, registry/show.yaml preset led-2021), after the flashing-light warning (flash-warning.js). Any view becomes a matrix of round LEDs: the picture pixelated into
 // cells (an SVG filter), four levels of red and amber (an old display's few colours), each cell masked
 // to a dot, and a slow scan line passing down. No new flashing: the light is the view's own.
 
-import { rooted } from './who.js';
+import { confirmFlashing } from './flash-warning.js';
 
 const CELL = 10;
 
@@ -36,9 +36,11 @@ function ensureFilter() {
 }
 
 export function setLed(on) {
-  const want = Boolean(on) && rooted();
-  if (want) ensureFilter();
-  document.body.classList.toggle('led-look', want);
-  document.body.style.setProperty('--led-cell', `${CELL}px`);
+  const apply = want => {
+    if (want) ensureFilter();
+    document.body.classList.toggle('led-look', want);
+    document.body.style.setProperty('--led-cell', `${CELL}px`);
+  };
+  if (on) confirmFlashing(() => apply(true)); else apply(false);
 }
 export const led = () => document.body.classList.contains('led-look');

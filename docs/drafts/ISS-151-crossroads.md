@@ -88,7 +88,7 @@ In `TTLib/` beside Hall.lean, a `Chain` of fields of sense:
 
 ## 7. Not in scope
 
-Real anatomy or physics claims; a judgement of which thinker is right; ROOTED's effects (kept to ROOTED).
+Real anatomy or physics claims; a judgement of which thinker is right; the show's effects (ART-labelled, ISS-095).
 
 ## 8. Questions for H-AL (asked 2 Dec)
 

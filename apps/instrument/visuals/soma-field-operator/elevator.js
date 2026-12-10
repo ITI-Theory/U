@@ -9,11 +9,10 @@
 // D11 in the model's bands, P20 and P14: spacetime D1-4, the propagator space D5-7, the limbic
 // hinge D8, the cortical mind field D9-11; the limbic view is its picture) and FREQUENCY (the
 // brain's rhythms by EEG band, sourced; which of the model's types a band carries is a model gap,
-// labelled). Under the bands, the RADIO (ISS-095): tune any frequency, entrainment; ROOTED's,
-// greyed n/a for everyone else.
+// labelled). Under the bands, the RADIO (ISS-095): tune any frequency, entrainment; a show
+// feature, labelled ART (not a reading of anyone), for everyone since ROOTED went.
 
 import { BANDS } from './explorer.js';
-import { rooted } from './who.js';
 
 const ROW = 28;
 // the dimension levels, top first: d, the band, its layer button (4/8/11) and where it opens
@@ -49,7 +48,7 @@ export function createElevator(hooks = {}) {
     <nav class="elevator__axes" role="tablist" aria-label="Three elevators">
       <button type="button" data-axis="scale" class="active" title="SCALE: the zoom, a cell to the cosmos">SCALE</button>
       <button type="button" data-axis="dimension" title="DIMENSION: D1 to D11, the model's bands (P20); the limbic hinge is D8">DIMENSION</button>
-      <button type="button" data-axis="frequency" title="FREQUENCY: the brain's rhythms by EEG band (sourced); the RADIO is ROOTED's">FREQUENCY</button>
+      <button type="button" data-axis="frequency" title="FREQUENCY: the brain's rhythms by EEG band (sourced); the RADIO under it is ART">FREQUENCY</button>
     </nav>
     <div class="elevator__axis" data-panel="dimension" hidden>
       <p class="elevator__note">The model's eleven dimensions in three bands (P20; the limbic hinge, P14): D1-4 spacetime, physically real; D5-7 the propagator space; D8 the limbic hinge; D9-11 the cortical mind field. A type correspondence, not physical M-theory (derived under assumptions). A level opens its picture at its layer.</p>
@@ -58,8 +57,8 @@ export function createElevator(hooks = {}) {
     <div class="elevator__axis" data-panel="frequency" hidden>
       <p class="elevator__note">The brain's rhythms at the whole-brain level, as EEG measures them (sourced: the standard bands, Buzsaki and Draguhn 2004). Drawn 20x slower than real. Which of the model's types a band carries no paper says yet: a model gap (interpretive).</p>
       <ol class="elevator__bands">${BANDS.slice().reverse().map(b => `<li><button type="button" data-band="${b.id}" style="--band:${b.color}"><b>${b.id.toUpperCase()}</b> <span>${b.lo}-${b.hi} Hz · ${b.say}</span></button></li>`).join('')}</ol>
-      <fieldset class="elevator__radio" disabled>
-        <legend>RADIO · entrainment <i class="elevator__na">n/a · ROOTED</i></legend>
+      <fieldset class="elevator__radio">
+        <legend>RADIO · entrainment <i class="elevator__art" title="ART: a show feature, not a reading of anyone">ART</i></legend>
         <input type="range" min="-0.3" max="2" step="0.01" value="0.368" data-radio aria-label="Tune, 0.5 to 100 Hz">
         <output data-radio-out>2.33 Hz</output>
         <button type="button" data-radio-preset="2.3333">140 BPM</button>
@@ -100,15 +99,7 @@ export function createElevator(hooks = {}) {
     axis = next;
     for (const b of element.querySelectorAll('[data-axis]')) b.classList.toggle('active', b.dataset.axis === axis);
     for (const el of element.querySelectorAll('[data-panel]')) el.hidden = el.dataset.panel !== axis;
-    syncRadio();
   }
-  // the radio is ROOTED's: greyed n/a for everyone else (a tease, ISS-095)
-  function syncRadio() {
-    const on = rooted();
-    radio.disabled = !on;
-    radio.querySelector('.elevator__na').hidden = on;
-  }
-  addEventListener('soma-who', syncRadio);
   const hzOf = v => 10 ** Number(v);
   radioIn.addEventListener('input', () => { radioOut.textContent = `${hzOf(radioIn.value).toFixed(2)} Hz`; });
   radioIn.addEventListener('change', () => hooks.onRadio?.(hzOf(radioIn.value)));
@@ -156,7 +147,7 @@ export function createElevator(hooks = {}) {
       return;
     }
     const preset = event.target.closest('[data-radio-preset]');
-    if (preset && rooted()) {
+    if (preset) {
       const hz = Number(preset.dataset.radioPreset);
       radioIn.value = String(Math.log10(hz));
       radioOut.textContent = `${hz.toFixed(2)} Hz`;
@@ -213,6 +204,5 @@ export function createElevator(hooks = {}) {
     }
   }
 
-  syncRadio();
   return { element, setFloors: setLevels, update, setNextDoor, showAxis, get axis() { return axis; } };
 }

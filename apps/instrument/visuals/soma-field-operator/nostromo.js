@@ -1,10 +1,10 @@
 // nostromo.js: MOTHER's sounds (ISS-108, author 16 Oct: "the Nostromo boot sequence, lots in
 // there ... the typewriter, but there are a few sounds"). Synthesised here (Web Audio), in the
 // spirit of a 1979 ship's computer, not taken from any film: a teletype's chatter as she types,
-// data trills, high bleeps, and a boot sequence. ROOTED's rewards; elsewhere off unless chosen
-// (localStorage 'soma-teletype' = 'on'). Quiet; silent where audio is unavailable.
+// data trills, high bleeps, and a boot sequence. On by default with RICE (the author's extras);
+// otherwise off unless chosen (localStorage 'soma-teletype' = 'on'). Quiet; silent where audio is unavailable.
 
-import { rooted } from './who.js';
+import { rice } from './rice.js';
 
 let ac = null, bus = null;
 function ctx() {
@@ -17,7 +17,7 @@ function ctx() {
   } catch { return null; }
 }
 export function soundOn() {
-  try { const v = localStorage.getItem('soma-teletype'); return v === 'on' || (v !== 'off' && rooted()); } catch { return false; }
+  try { const v = localStorage.getItem('soma-teletype'); return v === 'on' || (v !== 'off' && rice()); } catch { return false; }
 }
 
 // one key of the teletype: a short filtered click with a little body
@@ -77,7 +77,7 @@ export function boot() {
   [1047, 1319, 1568, 2093].forEach((f, k) => tone(a, t0 + 1.35 + k * 0.11, f, 0.1, 0.05, 'square'));
   tone(a, t0 + 1.85, 2093, 0.45, 0.04, 'triangle');
 }
-// a small reward (ROOTED): through a dome, a zap, a thought resolved
+// a small reward (RICE's): through a dome, a zap, a thought resolved
 export function reward() {
   if (!soundOn()) return;
   const a = ctx(); if (!a) return;
