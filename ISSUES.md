@@ -13879,6 +13879,9 @@ ISS-031 (closed).
 minutes job ... a real pain (reset default image, correlation)". It should be set at device level: three tablets
 normal, the main screen normal, the projector 3D on, for anything on that device.
 
+**The author, 00:49:** in the USM session, after ISS-168's help and the ART badges: lower priority, but it needs
+doing before the release.
+
 **Copilot:** the cause is that 3D and its depth calibration are kept once per browser (localStorage `soma-stereo`,
 stereo-depth.js), so the main screen and a projector window of the same browser share them, and the panels follow
 each other live (cockpit3d.js, filaments-page.js listen for it); `?stereo=` lasts one page. The tablets, separate
