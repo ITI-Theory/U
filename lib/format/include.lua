@@ -34,11 +34,20 @@ end
 
 local function format_paper(blocks, file)
   local prefix = paper_id(file) .. "-"
+  -- A figure's context naming one of the paper's sections follows the section's new id.
+  local sections = {}
+  pandoc.walk_block(pandoc.Div(blocks), { Header = function(header) sections[heading_id(header)] = true end })
 
   local filter = {
     Header = function(header)
       header.identifier = prefix .. heading_id(header)
       return header
+    end,
+    RawInline = function(raw)
+      if raw.format ~= "visualize" then return nil end
+      local head, context, rest = raw.text:match("^({{%s*Visualize%s*|%s*)([^|]-)(%s*|.*)$")
+      if context and sections[context] then raw.text = head .. prefix .. context .. rest end
+      return raw
     end,
     CodeBlock = function(code)
       if code.attributes.include and path.is_relative(code.attributes.include) then
