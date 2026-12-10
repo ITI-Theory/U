@@ -202,20 +202,21 @@ obligations.
 ## The Scale Dial: {{Val levels | form=Title}} Levels
 
 The architecture is explicitly scale-invariant. The hierarchy of {{Val levels | form=word}} levels
-(σ = 0 to 20, twenty steps) is type-encoded in `UniversalSomaticField.scaleNames` (`Fin 21`):
+(σ = 0 to 20, {{Val steps | form=word}} steps) is type-encoded in TTLib (`Level := Fin 21`; the universal model's order,
+`TTLib.Levels.order`), from which each row's position and name are taken:
 
 | Scale | Level | Substrate | Green's function role |
 |---|---|---|---|
-| 0 | Planck | Quantum foam | Graviton propagator |
-| 2 | Nuclear | Quark-gluon plasma | Gluon propagator |
-| 5 | Cellular | Neural synapse | Synaptic impulse response |
-| 7 | Brain | CEMI field | Cortical EMF propagator |
-| 8 | Organism | Body | Somatic EMF (full USF) |
-| 9 | Swarm | Drone formation | Jellyfish coordination kernel |
-| 11 | Geological | Seismic waves | Earth's elastic Green's function |
-| 12 | Planetary | Mantle convection | Thermodynamic propagator |
-| 15 | Galactic | Dark matter halo | Gravitational lensing kernel |
-| 19 | Cosmological | Observable universe | Gravitational wave propagator |
+| {{Level quantum-foam}} | {{Level quantum-foam | form=name}} | Quantum foam | Graviton propagator |
+| {{Level nuclear}} | {{Level nuclear | form=name}} | Quark-gluon plasma | Gluon propagator |
+| {{Level cellular-synaptic}} | {{Level cellular-synaptic | form=name}} | Neural synapse | Synaptic impulse response |
+| {{Level whole-brain-cemi}} | {{Level whole-brain-cemi | form=name}} | CEMI field | Cortical EMF propagator |
+| {{Level human-vertebrate}} | {{Level human-vertebrate | form=name}} | Body | Somatic EMF (full USF) |
+| {{Level animal-swarm}} | {{Level animal-swarm | form=name}} | Drone formation | Jellyfish coordination kernel |
+| {{Level geological}} | {{Level geological | form=name}} | Seismic waves | Earth's elastic Green's function |
+| {{Level planetary}} | {{Level planetary | form=name}} | Mantle convection | Thermodynamic propagator |
+| {{Level galactic-halo}} | {{Level galactic-halo | form=name}} | Dark matter halo | Gravitational lensing kernel |
+| {{Level observable-universe}} | {{Level observable-universe | form=name}} | Observable universe | Gravitational wave propagator |
 
 At every level, the structural equation is $(\nabla^2 + k^2(n)) G = -\delta$.
 The boundary conditions and wavenumber $k(n)$ change; the equation does not.

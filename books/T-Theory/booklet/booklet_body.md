@@ -4,7 +4,7 @@
 
 - SHO = Green's function (derived, not postulated as a primitive)
 - 11D manifold = minimum geometry for a conscious vertebrate organism
-- Scale invariance $10^{-35}\text{m}\to10^{26}\text{m}$ (61 orders of magnitude)
+- Scale invariance $10^{-35}\text{m}\to10^{26}\text{m}$ ({{Val decades}} orders of magnitude)
 - Theory is a proposed fixed-point attractor of its own subject matter (see the
 	[T]-Theory phenomena paper)
 :::

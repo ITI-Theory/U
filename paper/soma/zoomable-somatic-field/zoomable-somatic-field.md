@@ -327,9 +327,9 @@ holds at every scale, not only at the 21 named positions (levels 0 to 20, 20 ste
 between them). The {{Val levels}} levels are a pedagogical discretization, not a fundamental quantity. The choice is motivated
 by two considerations. First, the observable span from the Planck length
 ($\ell_P \approx 10^{-35}$ m) to the Hubble radius ($c/H_0 \approx 10^{26}$ m)
-is 61 decades; at a resolution of approximately 3 decades per step — the
-minimum at which the substrate changes qualitatively — this gives
-$61/3 \approx 20$ steps, so 21 positions (levels 0 through 20). Second, the 20
+is {{Val decades}} decades; at a resolution of approximately three decades per step — the
+minimum at which the substrate changes qualitatively — this gives about {{Val steps | form=word}}
+steps, so {{Val levels | form=word}} positions (levels 0 through 20). Second, the 20
 steps coincide with five major qualitative phase transitions at which the
 governing physics changes character, each spanning approximately four steps:
 
@@ -368,6 +368,39 @@ determines both simultaneously. $\square$
 ![Physical scale (left, log metres) and mind rank N (right, log units)
 both increase with $\sigma$ from 0 to 20. The two bars are tethered —
 a change in one forces a change in the other.](figures/FA_dual_scaling.png){width=85%}
+
+## 4.3  Scale Time: Each Level's Own Clock
+
+The zoom operator changes the length at which the field is read. It changes the clock as well: every level of the
+catalogue has its own response time $\tau_\sigma$, the time its Green's function takes to answer a disturbance (a
+millisecond for a neutron star's spin, about five minutes for a star's oscillation, some two hundred million years for
+a galaxy's turn). Measured in that clock, the **scale time** of an event at level $\sigma$ is
+
+$$ s = t / \tau_\sigma . $$
+
+**Similarity.** Suppose two levels share a response *shape* $g$, each stretched by its own clock:
+$G_\sigma(t) = g(t/\tau_\sigma)/\tau_\sigma$. Then in scale time, and with amplitude in units of $1/\tau_\sigma$, the
+two respond identically:
+
+$$ \tau_1\, G_1(\tau_1 s) = g(s) = \tau_2\, G_2(\tau_2 s) . $$
+
+"Slow for us, fast for them" is then the same response read on another clock: a galaxy's billion years is a few of its
+own ticks, as a pulsar's thousand turns are one of our seconds. The statement is exact, and it is limited: it holds
+only between levels whose responses share the shape. A plain decay and a ringing decay are similar on no pair of
+clocks (half a period in, one is positive and the other negative). Which levels of the catalogue share a shape is
+therefore a question for each pair, not a law of the whole ladder. (Lean: `TTLib.Chapters.ScaleTime.similar`,
+`TTLib.Chapters.ScaleTime.not_similar`; *derived*.)
+
+**Support from living bodies.** Among animals the idea is measured. A heart's period and a lifespan both scale as body
+mass to the quarter power [@lindstedt1981], so the number of beats in a lifetime does not depend on the
+mass: on its own clock a mouse lives as long as an elephant (Lean: `TTLib.Chapters.ScaleTime.beats_per_life`, given the two scaling laws).
+Smaller, faster-living animals also resolve finer slices of time [@healy2013]. For stars and galaxies,
+"living" on their own clocks is *interpretive*: the clock is the physics; its experience is the programme's reading.
+
+**Not relativity.** Scale time is a change of units, not a dilation of time. Where relativity is real it is added, not
+replaced: at a neutron star's surface ($r_s/R$ between 0.34 and 0.35) a clock runs at 0.80 to 0.82 of a distant one,
+and light bent round the star shows 75 to 77 per cent of its surface (Schwarzschild; [@beloborodov2002]; Lean:
+`TTLib.Chapters.ScaleTime.pulsar_clock`, `TTLib.Chapters.ScaleTime.pulsar_seen`; *sourced*).
 
 ---
 

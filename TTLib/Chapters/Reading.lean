@@ -5,6 +5,7 @@ Authors: Alistair Johnson
 -/
 import TTLib.Core.Basic
 import TTLib.Papers.P11
+import TTLib.Concepts.Levels
 import Fishing.KleinGordon
 
 /-!
@@ -68,12 +69,8 @@ def floorForm : String → Form
   | "cosmic-web" => .oscillating      -- θ(t - t') δ((x - x')²)/(2π), the light cone
   | _ => .other
 
-/-- The floors, in the model's order. -/
-def floors : List String :=
-  ["quantum-foam", "string-boundary", "nuclear", "atomic", "molecular", "cellular-synaptic", "whole-brain-cemi",
-   "human-vertebrate", "animal-swarm", "society-city", "geological", "planetary", "orbital-system", "stellar",
-   "compact-object", "galactic-disc", "galactic-halo", "galaxy-cluster", "cosmic-filaments", "observable-universe",
-   "cosmic-web"]
+/-- The floors, in the model's order (`TTLib.Levels.order`, defined once). -/
+def floors : List String := TTLib.Levels.order
 
 /-- The reading a floor gives `Core.Reading`: its own where the sign arises; none where `k = 0` (both coincide) or
     the equation is of another form. -/

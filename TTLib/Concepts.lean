@@ -6,6 +6,7 @@ Authors: Alistair Johnson
 import TTLib.Concepts.Modes
 import TTLib.Concepts.Scale
 import TTLib.Concepts.Profiles
+import TTLib.Concepts.Levels
 
 /-!
 # The programme's concepts (TTLib)

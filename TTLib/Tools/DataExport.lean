@@ -34,7 +34,8 @@ open Lean TTLib
   IO.FS.writeFile (dir / "papers.json")
     ((Json.arr (Papers.registry.map Papers.Paper.toJson).toArray).pretty ++ "\n")
   IO.FS.writeFile (dir / "observations.json") (Observations.json.pretty ++ "\n")
+  IO.FS.writeFile (dir / "levels.json") (Levels.toJson.pretty ++ "\n")
   IO.FS.writeFile (dir / "history.json")
     ((Json.arr (History.events.map History.Event.toJson).toArray).pretty ++ "\n")
   IO.println s!"{dir}: {catalogue.length} equations, {Mode.all.length} modes, \
-    {Observations.observations.length} observations, {Papers.registry.length} papers, {History.events.length} events"
+    {Observations.observations.length} observations, {Papers.registry.length} papers, {History.events.length} events, {Levels.order.length} levels"

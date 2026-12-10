@@ -123,6 +123,25 @@ local function when(body)
   return string.format("%s %d", month, math.floor(e.year))
 end
 
+-- {{Level id | form=coordinate|name|code}}: a level of the dial from TTLib (TTLib/data/levels.json, the universal
+-- model's order, TTLib/Concepts/Levels.lean): its position σ by default, never typed.
+local levels
+local function level(body)
+  if not levels then
+    local f = io.open(root .. "/TTLib/data/levels.json", "r")
+    if not f then error("ttlib.lua: TTLib/data/levels.json is missing; run `make ttlib`") end
+    levels = {}
+    for _, l in ipairs(pandoc.json.decode(f:read("a"), false)) do levels[l.id] = l end
+    f:close()
+  end
+  local id = body:match("^%s*Level%s+([%w%-%.]+)")
+  local form = body:match("form%s*=%s*(%w+)") or "coordinate"
+  local l = levels[id]
+  if not l then error("ttlib.lua: no level `" .. tostring(id) .. "` in TTLib (TTLib/data/levels.json)") end
+  if form == "name" then return l.name elseif form == "code" then return l.code end
+  return tostring(math.floor(l.coordinate))
+end
+
 local function macro_of(para)
   if #para.content == 1 and para.content[1].t == "RawInline" and para.content[1].format == "ttlib" then
     return (para.content[1].text:match("^{{(.*)}}$"))
@@ -142,6 +161,7 @@ function Pandoc(doc)
       local body = el.text:match("^{{(.*)}}$")
       if body:match("^%s*Val%s") then return pandoc.Str(value(body)) end
       if body:match("^%s*When%s") then return pandoc.Str(when(body)) end
+      if body:match("^%s*Level%s") then return pandoc.Str(level(body)) end
       local _, _, tex = lookup(body)
       return pandoc.Math("InlineMath", tex)
     end

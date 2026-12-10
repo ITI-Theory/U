@@ -133,7 +133,7 @@ local function raw_equations(path)
   return out
 end
 
--- The macros ({{Visualize}}, TTLib's {{Eq}}, {{Val}} and {{When}}) protected as in the documents' own reader, so the
+-- The macros ({{Visualize}}, TTLib's {{Eq}}, {{Val}}, {{When}} and {{Level}}) protected as in the documents' own reader, so the
 -- filters after this one (lib/format/ttlib.lua runs after registry.lua in the Atlas builds) resolve them.
 local protect = dofile(pandoc.path.join({pandoc.path.directory(PANDOC_SCRIPT_FILE), "visualize-reader.lua"})).protect
 

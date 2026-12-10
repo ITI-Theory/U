@@ -95,7 +95,7 @@ A $1000\,\mathrm{Hz}$ whistle is sounded in helium, where sound travels at $1007
 ## Scale: size and response time {#sec:fields-scale-size-response}
 
 ::: {.learning-objectives}
-- work with powers of ten across the 61 orders of magnitude of the Atlas;
+- work with powers of ten across the {{Val decades}} orders of magnitude of the Atlas;
 - compare a system's response time with the time light takes to cross it;
 - explain why living and social systems respond far more slowly than their size alone suggests.
 :::
@@ -245,7 +245,7 @@ Relative fluctuation of $N$ particles
 
 **[-@sec:fields-waves] Waves.** Waves are travelling or standing field patterns. The source sets the frequency, the medium sets the speed, and boundaries select the normal modes.
 
-**[-@sec:fields-scale-size-response] Scale.** The Atlas spans 61 orders of magnitude in size. Levels at the extremes respond within a few orders of magnitude of their light-crossing time; living and social levels are billions of times slower, governed by internal processes.
+**[-@sec:fields-scale-size-response] Scale.** The Atlas spans {{Val decades}} orders of magnitude in size. Levels at the extremes respond within a few orders of magnitude of their light-crossing time; living and social levels are billions of times slower, governed by internal processes.
 
 **[-@sec:fields-zooming-out-when] Zooming out.** Coarse-graining turns many particles into smooth fields when cells hold enough particles. At every level the book asks four questions: source, medium or kernel, boundary, observable.
 

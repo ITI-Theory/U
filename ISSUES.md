@@ -10755,7 +10755,7 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       similar on any clocks), `pulsar` (real relativity: a neutron star's clock runs at 0.80 to 0.82 of ours and
       75% to 77% of it is seen; Schwarzschild, Beloborodov 2002), `beats` (Lindstedt and Calder: beats in a life do
       not depend on mass). Not called relativity, on purpose.
-- [ ] Scale time into the papers and the app: a short section in P11 drafted for the author to read (the definition,
+- [x] Scale time into the papers and the app: a short section in P11 drafted for the author to read (the definition,
       the theorem, the animals as support, stars and galaxies interpretive); the costumes carrying their clocks in
       the changing room and the vessel ("one tick = 1 ms"), and at the pulsar the HUD's real time dilation and how
       much of the star is seen.
@@ -10769,6 +10769,9 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       object the RELATIVITY that is real there; ship-check.)
       (10 Dec 22:06, the review) READ AND ACCEPTED ("looks good ... looks OK"): into P11 as section 4.3. Copilot: the section,
       the three references, `ScaleTime.not_similar`'s name.
+      (10 Dec 22:4x, Copilot) DONE: in P11 as section 4.3 (bld/papers/zoomable-somatic-field.pdf, p. 15), its Lean cited by the
+      theorems' full names, Lindstedt and Calder 1981, Healy et al. 2013 and Beloborodov 2002 in paper/bibliography.bib
+      (with DOIs); the draft file retired.
 - [x] (1 Dec 01:38, the author: "recall the sign that neither of us could decide on? in the end we said it could change
       per level ... so is this best on the dependent type? so it's auto?") The sign by floor, read off each floor's own
       equation (TTheory/Reading.lean, 3 claims kernel-verified, checked alone): `floorForm` (2 screened: nuclear,

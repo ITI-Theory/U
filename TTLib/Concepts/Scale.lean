@@ -64,6 +64,16 @@ def title (s : String) : String := "-".intercalate ((s.splitOn "-").map String.c
 
 #guard words 21 == "twenty-one" ∧ words 20 == "twenty" ∧ words 7 == "seven"
 
+/-- The span of the levels' own lengths, as powers of ten in metres: the quantum foam (level 0, the Planck length) at
+`10^-35` and the cosmic web (level 20, the Hubble radius) at `10^26` (registry/levels, the universal-21 model). This is
+the levels' span; the dial's uniform steps of three decades (`characteristicLength`) reach `10^25` at level 20, and
+P21's `log₁₀(k_P c/H₀)` is 60.93, its own quantity. -/
+def foamExponent : ℤ := -35
+def cosmicWebExponent : ℤ := 26
+
+/-- The documents' "61 orders of magnitude", a difference, never typed. -/
+theorem span_decades : cosmicWebExponent - foamExponent = 61 := by decide
+
 /-- A count the documents cite: its id, the number (proved where it is defined), and its meaning. -/
 structure Value where
   id : String
@@ -72,9 +82,11 @@ structure Value where
 
 def values : List Value := [
   ⟨"levels", Fintype.card Level, "the scale dial's levels, σ = 0 (quantum foam) to 20 (cosmic web)"⟩,
-  ⟨"steps", Fintype.card Step, "the steps between neighbouring levels"⟩]
+  ⟨"steps", Fintype.card Step, "the steps between neighbouring levels"⟩,
+  ⟨"decades", (cosmicWebExponent - foamExponent).toNat,
+    "the orders of magnitude the levels span, the quantum foam (10^-35 m) to the cosmic web (10^26 m)"⟩]
 
-#guard values.map (·.value) == [21, 20]
+#guard values.map (·.value) == [21, 20, 61]
 
 open Lean in
 def Value.toJson (v : Value) : Json :=
