@@ -6,12 +6,10 @@ orcid: "0009-0007-2194-0850"
 institute: "Independent Researcher, Zurich, Switzerland"
 date: "May 2026"
 ai-use: |
-  During the preparation of this work the author used GitHub Copilot (in Visual Studio Code) in order to edit
-  and check the text and draw the figures from the paper's own equations, and Google Search's AI Mode and
+  During the preparation of this work the author used GitHub Copilot (in Visual Studio Code) in order to draft, edit and check the text and draw the figures from the paper's own equations, and Google Search's AI Mode and
   NotebookLM in order to discuss and test the ideas while developing them. After using these tools, the author
   reviewed and edited the content as needed and takes full responsibility for the content of the published
   article.
-ai-use-status: draft   # ISS-137: Copilot's draft from Sherlock's evidence (make -C sherlock ai-use); the author approves
 ---
 
 \newpage

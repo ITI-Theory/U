@@ -56,12 +56,10 @@ keywords:
   - biofeedback
   - affect regulation
 ai-use: |
-  During the preparation of this work the author used GitHub Copilot (in Visual Studio Code) in order to edit
-  and check the text, format the citations and check each reference against Crossref, draw the figures from the
+  During the preparation of this work the author used GitHub Copilot (in Visual Studio Code) in order to draft, edit and check the text, format the citations and check each reference against Crossref, draw the figures from the
   paper's own equations and write and check the Lean 4 formalisation, and Google Search's AI Mode and NotebookLM
   in order to discuss and test the ideas while developing them. After using these tools, the author reviewed and
   edited the content as needed and takes full responsibility for the content of the published article.
-ai-use-status: draft   # ISS-137: Copilot's draft from Sherlock's evidence (make -C sherlock ai-use); the author approves
 ---
 
 ---
@@ -419,7 +417,7 @@ effective $\tau_k$, changing the amplitude and decay scale of the propagator unt
 residual correlation is negligible.
 
 The specific visual moment: the quantum phase factor is $e^{-i\omega t}$. Remove the $i$
-(Wick rotation) and it becomes $e^{-\omega\tau}$. The memory kernel is $e^{-\tau/\tau_k}$.
+(Wick rotation) and it becomes $e^{-\omega|\tau|}$. The memory kernel is $e^{-|\tau|/\tau_k}$.
 These are the same exponential. The $i$ is the only difference between a quantum field
 that oscillates and a trauma trace that decays.
 
@@ -429,7 +427,7 @@ that oscillates and a trauma trace that decays.
 | Coupling constant | $J_{ij}$ | Coupling matrix entry | $W_{ij}$ |
 | Field mass | $m$ | Inverse decay time | $1/\tau_k$ |
 | Propagator amplitude | $1/2m$ | Trauma trace amplitude | $A_k$ |
-| Euclidean propagator | $G_E(\tau) \propto e^{-m\tau}$ | Memory kernel | $K(\tau) \propto e^{-\tau/\tau_k}$ |
+| Euclidean propagator | $G_E(\tau) \propto e^{-m|\tau|}$ | Memory kernel | $K(\tau) \propto e^{-|\tau|/\tau_k}$ |
 | Vacuum energy | $\langle H \rangle_0$ | Resting field energy | $H(\mathbf{e}_\text{calm})$ |
 | Thermal fluctuation | $k_B T$ | Noise amplitude | $\sigma_0$ |
 | Wick rotation | $t \to -i\tau$ | Real-time Langevin | $\dot{\mathbf{e}} = -\nabla H + \eta$ |

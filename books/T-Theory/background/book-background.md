@@ -106,7 +106,7 @@ can be where gravity is measured. Labels: the physics `kernel-verified`; the rea
 waves with $\omega^2 = v^2(p^2 + k^2)$. In imaginary (Euclidean) time $\tau$ the same operator gives
 correlations that fall off as $e^{-kv\tau}$.
 
-**In [T]-Theory.** The time-dependent master equation and its memory kernel $K(\tau) = K_0 e^{-\tau/\tau_m}$,
+**In [T]-Theory.** The time-dependent master equation and its memory kernel $K(\tau) = K_0 e^{-\tau/\tau_m}\theta(\tau)$,
 $\tau_m = 1/kv$.
 
 **The method's verdict.** `COID-KG-1`: exploratory, S1, two open assumptions. The Lean shows that the kernel

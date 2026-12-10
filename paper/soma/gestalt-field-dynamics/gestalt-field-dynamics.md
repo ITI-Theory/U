@@ -7,12 +7,10 @@ date: "2026"
 lang: en-GB
 abstract: "This paper proposes an interpretive, model-level bridge between the clinical dynamics of Gestalt Psychotherapy and the mathematical architecture of Quantum Field Theory (QFT), utilising Bertrand Russell's Neutral Monism and Type Theory as an epistemological lattice. While Gestalt therapy historically relies on qualitative field descriptions to treat trauma, the Soma-Field model offers a proposed quantitative formalisation and a typed vocabulary for comparing clinical field concepts with field-theoretic structures. We model Gestalt stuckness as non-contractible topological loops with discrete winding numbers within a candidate G2-type manifold. By formalising clinical somatic tracking as a trajectory through an un-obstructed phase space, we frame mind-body dualism as an assumption-bound comparison rather than a closed proof."
 ai-use: |
-  During the preparation of this work the author used GitHub Copilot (in Visual Studio Code) in order to edit
-  and check the text, format the citations and check each reference against Crossref and draw the figures from
+  During the preparation of this work the author used GitHub Copilot (in Visual Studio Code) in order to draft, edit and check the text, format the citations and check each reference against Crossref and draw the figures from
   the paper's own equations, and Google Search's AI Mode and NotebookLM in order to discuss and test the ideas
   while developing them. After using these tools, the author reviewed and edited the content as needed and takes
   full responsibility for the content of the published article.
-ai-use-status: draft   # ISS-137: Copilot's draft from Sherlock's evidence (make -C sherlock ai-use); the author approves
 ---
 
 

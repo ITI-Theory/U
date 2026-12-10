@@ -36,12 +36,10 @@ keywords:
 bibliography: ../../bibliography.bib
 csl: ../../apa-7th.csl
 ai-use: |
-  During the preparation of this work the author used GitHub Copilot (in Visual Studio Code) in order to edit
-  and check the text, format the citations and check each reference against Crossref, draw the figures from the
+  During the preparation of this work the author used GitHub Copilot (in Visual Studio Code) in order to draft, edit and check the text, format the citations and check each reference against Crossref, draw the figures from the
   paper's own equations and write and check the Lean 4 formalisation, and Google Search's AI Mode and NotebookLM
   in order to discuss and test the ideas while developing them. After using these tools, the author reviewed and
   edited the content as needed and takes full responsibility for the content of the published article.
-ai-use-status: draft   # ISS-137: Copilot's draft from Sherlock's evidence (make -C sherlock ai-use); the author approves
 ---
 
 # Introduction: Time in the Somatic Field
@@ -549,7 +547,7 @@ Somatic Field. The model specification now includes:
 | Spatial structure | Attractor landscape | $V[\Phi] = -\frac{1}{2}\Phi \cdot W \cdot \Phi$ (Hopfield) |
 | Spatial propagation | Green's function $G(x,x')$ | $(\nabla^2 + k^2)G = -\delta^3(x-x')$ |
 | Temporal propagation | Retarded propagator $G_R(x,t;x',t')$ | $(\Box + k^2)G_R = \delta^4(x-x')$, $G_R=0$ for $t<t'$ |
-| Memory | Memory kernel $K(\tau)$ | $K_0 e^{-\tau/\tau_m}$ |
+| Memory | Memory kernel $K(\tau)$ | $K_0 e^{-\tau/\tau_m}\theta(\tau)$ |
 | Transition rate | Kramers formula | $\langle T\rangle = \frac{2\pi\gamma}{\omega_A \omega_B} e^{\Delta V/D}$ |
 | Phase transition | Consciousness threshold | Spectral gap opens at $T_c$ |
 | Scale invariance | Zoom Operator $\Lambda$ | $k \mapsto k(\sigma)$ for $\sigma \in \{0,\ldots,20\}$ |

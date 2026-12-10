@@ -86,6 +86,56 @@
     "condition": "\\partial_t\\Phi = 0"}],
   "baseline": ""},
  {"where":
+  "where $\\tau$ is the Euclidean time between two moments, $A_k$ is the weight of the k-th trace, and $\\tau_k$ is the k-th trace's correlation time.",
+  "tex": "K(\\tau) = \\sum_k A_k\\,e^{-|\\tau|/\\tau_k}",
+  "symbols":
+  [{"tex": "\\tau",
+    "meaning": "the Euclidean time between two moments",
+    "concept": ""},
+   {"tex": "A_k", "meaning": "the weight of the k-th trace", "concept": ""},
+   {"tex": "\\tau_k",
+    "meaning": "the k-th trace's correlation time",
+    "concept": ""}],
+  "sources": [{"document": "P1"}, {"document": "P14"}],
+  "prose":
+  "Symmetric in $\\tau$: a correlation, read both ways (the Wick rotation of the field's propagator).",
+  "name": "The trauma kernel as the field's Euclidean correlation",
+  "levels": [],
+  "lean": ["Fishing.KleinGordon.kernel_euclidean"],
+  "id": "kernel-euclidean",
+  "family": "kernel",
+  "difference": "",
+  "cases": [],
+  "baseline": ""},
+ {"where":
+  "where $\\tau$ is the time since the event, $K_0$ is the kernel's strength, $\\tau_m$ is the memory time, and $\\theta$ is the step function (only the past counts).",
+  "tex": "K(\\tau) = K_0\\,e^{-\\tau/\\tau_m}\\,\\theta(\\tau)",
+  "symbols":
+  [{"tex": "\\tau", "meaning": "the time since the event", "concept": ""},
+   {"tex": "K_0", "meaning": "the kernel's strength", "concept": ""},
+   {"tex": "\\tau_m", "meaning": "the memory time", "concept": ""},
+   {"tex": "\\theta",
+    "meaning": "the step function (only the past counts)",
+    "concept": ""}],
+  "sources": [{"document": "P10"}],
+  "prose":
+  "Only the past is remembered. As a real-time memory it needs the damping term: the field then rings as it fades, $e^{-t/\\tau_m}\\cos\\omega t$ with $\\tau_m = 2/\\gamma$.",
+  "name": "The causal memory kernel",
+  "levels": [],
+  "lean":
+  ["Fishing.KleinGordon.kernel_not_mode",
+   "Fishing.KleinGordon.damped_solves",
+   "Fishing.KleinGordon.damped_envelope"],
+  "id": "kernel-memory",
+  "family": "kernel",
+  "difference": "",
+  "cases":
+  [{"tex":
+    "K(\\tau) = K_0\\,e^{-\\tau/\\tau_m}\\cos(\\omega\\tau)\\,\\theta(\\tau)",
+    "id": "damped",
+    "condition": "\\gamma > 0"}],
+  "baseline": ""},
+ {"where":
   "where $\\mathbf{e}$ is the emotional state vector (one component per mode), $W$ is the symmetric coupling matrix (which modes amplify or suppress each other), and $\\mathbf{b}$ is the bias vector (each mode's resting preference: the depth of its attractor).",
   "tex":
   "H(\\mathbf{e}) = -\\tfrac{1}{2}\\,\\mathbf{e}^\\top W\\,\\mathbf{e} - \\mathbf{b}^\\top\\mathbf{e}",

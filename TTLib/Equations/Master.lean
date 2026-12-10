@@ -72,6 +72,33 @@ def eqKleinGordon : Equation where
   lean := [``Fishing.KleinGordon.dispersion, ``Fishing.KaluzaKlein.kk_reduction,
     ``Fishing.KaluzaKlein.two_signs]
 
-def all : List Equation := [eqHelmholtz, eqScreened, eqKleinGordon]
+/-- The two kernels (ISS-130, decided 9 Dec: both): the field's Euclidean correlation, symmetric in `τ`, and the
+causal memory, which only remembers the past (`θ(τ)`) and, with the damping term, rings as it fades. -/
+def eqKernelEuclidean : Equation where
+  id := "kernel-euclidean"
+  name := "The trauma kernel as the field's Euclidean correlation"
+  family := "kernel"
+  tex := "K(\\tau) = \\sum_k A_k\\,e^{-|\\tau|/\\tau_k}"
+  symbols := [⟨"\\tau", "the Euclidean time between two moments", ""⟩,
+    ⟨"A_k", "the weight of the k-th trace", ""⟩, ⟨"\\tau_k", "the k-th trace's correlation time", ""⟩]
+  prose := "Symmetric in $\\tau$: a correlation, read both ways (the Wick rotation of the field's propagator)."
+  sources := [.document "P1", .document "P14"]
+  lean := [``Fishing.KleinGordon.kernel_euclidean]
+
+def eqKernelMemory : Equation where
+  id := "kernel-memory"
+  name := "The causal memory kernel"
+  family := "kernel"
+  tex := "K(\\tau) = K_0\\,e^{-\\tau/\\tau_m}\\,\\theta(\\tau)"
+  symbols := [⟨"\\tau", "the time since the event", ""⟩, ⟨"K_0", "the kernel's strength", ""⟩,
+    ⟨"\\tau_m", "the memory time", ""⟩, ⟨"\\theta", "the step function (only the past counts)", ""⟩]
+  prose := "Only the past is remembered. As a real-time memory it needs the damping term: the field then rings as \
+    it fades, $e^{-t/\\tau_m}\\cos\\omega t$ with $\\tau_m = 2/\\gamma$."
+  sources := [.document "P10"]
+  cases := [⟨"damped", "\\gamma > 0", "K(\\tau) = K_0\\,e^{-\\tau/\\tau_m}\\cos(\\omega\\tau)\\,\\theta(\\tau)"⟩]
+  lean := [``Fishing.KleinGordon.kernel_not_mode, ``Fishing.KleinGordon.damped_solves,
+    ``Fishing.KleinGordon.damped_envelope]
+
+def all : List Equation := [eqHelmholtz, eqScreened, eqKleinGordon, eqKernelEuclidean, eqKernelMemory]
 
 end TTLib.Master

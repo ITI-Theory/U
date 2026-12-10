@@ -4127,6 +4127,11 @@ other work.
       (10 Dec 21:26, the review) DECIDED: TTLib's eight modes are the instrument's (safety, fear, curiosity, awe, grief,
       language, pre-verbal, shame); viz.py is retired; calm, fight, flight and freeze are attractors (P1's Table 2), not
       modes. Copilot: the music book's e(t) figure (book-music-arts.md 48) cites TTLib's modes, the MVP note says so.
+      (10 Dec 22:xx, Copilot) HELD, a question for the morning: the music-affect paper (paper/soma/music-affect-dynamics,
+      109-115) defines its OWN model with those eight (calm, anxiety/flight, grief, freeze, hypervigilance, flow, joy ...,
+      each somatic and cognitive, e ∈ [0,1]^16); the book reports the paper rightly. Changing them changes the paper's
+      model. Copilot's suggestion: (b) TTLib holds both mode sets by name (the instrument's eight; the music-affect
+      model's eight) and each document cites which it means; or (a) the paper adopts TTLib's eight (a theory change).
 - [x] (ISS-141 box 2, 10 Dec) THE EQUATIONS' CENSUS, a family at a time: `python sherlock/equations.py ttlib` lists
       the equations written in two or more documents (30 on 9 Dec, bld/sherlock/equations-census.md); for each family,
       which form is TTLib's (the trauma kernel is written e^{-|τ|/τ_k} and e^{-τ/τ_k}, both in soma-field-paper). Copilot
@@ -4203,20 +4208,35 @@ other work.
 
 ### To read
 
-- [ ] (ISS-141 box 10, 10 Dec) SIX OPENCYC NAMES replaced in soma-field-book SFB15-18 (constants NextKB does not
+- [x] (ISS-141 box 10, 10 Dec) SIX OPENCYC NAMES replaced in soma-field-book SFB15-18 (constants NextKB does not
       have): EmotionalState → FeelingAttribute, CognitiveMap → ConceptualWork, FourDimensionalThing → TemporalThing,
       GeologicalMap → Map, ParticleInteraction → Collision, coupledWith → correlatedWith. Keep or change each.
+      (10 Dec 22:04, the review) DECIDED ("that's the correct way"): FeelingAttribute, Map (for a plain map) and Collision kept;
+      four of the programme's own constants in TTheoryVocabularyMt, each under its OpenCyc parent: GeologicalMap-TTLib
+      (genls Map), FourDimensionalGeologicalModel-TTLib (genls Map: structural geology's 4D, the structure through time),
+      CognitiveMap-TTLib (genls ConceptualWork: the nervous system's model of body and world), coupledWith-TTLib (a
+      predicate under correlatedWith). Copilot: the vocabulary into Lean first (NextKB box (5)), the affidavit language
+      then accepting its constants (checked by vocabcheck), soma-field-book's SFB15-18 using them.
 - [ ] (ISS-141 box 15, 10 Dec) THE INVENTORY'S RULES: `make -C sherlock inventory` sorts every .py and .yaml (450:
       99 theory, 57 Sherlock's, 75 app, 46 record, 62 Python deciding, 111 Python moving files), Copilot's first sort
       (the rules in sherlock/report/Inventory.lean); correct any file in the wrong pile.
 - [ ] (ISS-163, 10 Dec) The level profiles' table (`make -C sherlock subjects`, TTLib/Concepts/Profiles.lean): read
       it; and the mode-3 argument (unsymbolized thinking as a path, ISS-162) in your own words. The default plug is
       decided (A, self-talk alone, 9 Dec).
-- [ ] (ISS-092) Read H-AL's "never written" (Me/notebooklm/hal-answers/hal-never-written-2026-10-16-answers.md,
+- [x] (ISS-092) Read H-AL's "never written" (Me/notebooklm/hal-answers/hal-never-written-2026-10-16-answers.md,
       private): ten ideas from the chats no book covers, and five things a reader would miss. Decide
       what, if anything, goes in a book (the freeze is the end of Sat 17), and what stays private.
+      (10 Dec 22:08, the review) DECIDED: the personal ones stay private (1, 2, 3, 9, 10). Copilot, now: 4 (guitar feedback as
+      an anti-freeze field) and 7 (140 BPM as the freeze state's voluntary twin) into the music and arts book, interpretive,
+      each with what would test it; 8 (Terry-Thomas's golf cheat as the WKB gate) into the Gateway's tunnelling passage
+      and the mini golf; 6 checked: the preverbal-manifold paper says autism as pre-verbal C-PTSD is an open hypothesis.
+      5 is ISS-165's; Q3.4 (Lean as scaffolding) fixed since (no True theorems, TTLib).
 - [ ] (ISS-119) Read P26, Compose Once, Play Live (paper/soma/compose-once-play-live), and name the
       suite's thirteen movements (Me/music/movements.yaml `titles:`).
+      (10 Dec 22:1x, the review) THE NAMES DONE: two sets (the author: the classical names "look like a classical symphony,
+      the later more like songs/tracks ... the genre mixer ... Classical -> B, B like jazz, trance ... just not
+      classical"): `classical` (the two leading feelings) at the genre mixer's A end, `tracks` at B (Harbour, Moorings ...
+      Home, Changed; Me/music/movements.yaml, orchestra.py carries both into movements.json). Left: reading P26.
 - [ ] (ISS-131, 27 Nov) Read the write-up: SH1 "A second run", P3 "The Protocol as Code" (its next version;
       upload to Zenodo when happy), the course ch. 15 "Backtest: Einstein, 1905". Built in bld/papers and
       bld/textbook.
@@ -6978,6 +6998,9 @@ Monday it's symphonic orchestration". The rule, kept in docs/agent/CURRENT.md an
       playable: freeze per track, bounce per group or per section.
 - [ ] Movement 11 (Awe and the Pre-verbal II, canon, 7.6 min) into Live on standard tracks, Serum 2's
       orchestral presets chosen by the author; bounced by Live.
+      (10 Dec 22:1x, Copilot) The score's cut has moved since: movement 11 is now Awe and Grief ("What the River Took");
+      the canon is movements 9-10 (the Pre-verbal and Awe II; Awe and the Pre-verbal). Titles are by movement number, so
+      a new cut renames: keep them with the score.
 - [ ] The versions: the neutral master, then C-PTSD, ASD, ADHD (Phase Plant and Snap Heap per
       instrument, the macros' automation from the viewer's baseline); bounced per version, stems per group.
       (10 Dec, the review) Also ISS-135's conditions-in-music (20261109_001116): the papers' field changes in the generated
@@ -9482,7 +9505,7 @@ Sherlock could check), and whom to approach and how. The threads, queued here:
       it; the script never writes one, it gives the evidence: per paper the commits to its source and how many carry the
       Copilot co-author trailer (bld/sherlock/ai-use.md). Today: 0 of 31 papers declare it; and the thesis preamble's
       "Declaration of Originality" calls the writing all the author's own while Copilot co-authored commits to it.
-- [ ] AUTHOR: each paper's `ai-use:` statement (the evidence beside it in bld/sherlock/ai-use.md), and the preamble's
+- [x] AUTHOR: each paper's `ai-use:` statement (the evidence beside it in bld/sherlock/ai-use.md), and the preamble's
       declaration reworded to say what the AI did.
       DECIDED (9 Dec 01:27, the author, in chat): A, Copilot drafts them (the night list): one per paper from Sherlock's
       evidence, in Elsevier's form, and the preamble's; each marked a draft, checked by Sherlock against its evidence;
@@ -9497,6 +9520,10 @@ Sherlock could check), and whom to approach and how. The threads, queued here:
       paper's defaults) prints an approved one as Elsevier's section before the references (tried: P13 before its
       References); cover letters say "approve Copilot's draft". To approve: read each, edit, delete its
       `ai-use-status: draft` line; for the preamble, the draft paragraph replaces the printed one.
+      (10 Dec 22:27, the review) APPROVED ("whatever, reminds me of 'did you use a calculator'"), with two corrections for
+      truth: "draft, edit and check the text" (Copilot drafted passages too), and the preamble's paragraph: the ideas,
+      framework, clinical interpretations and experiment design the author's own; the Lean 4 and parts of the text written
+      with GitHub Copilot under his direction. `make -C sherlock ai-use`: 31 of 31 declare it, 0 drafts, 0 findings.
 - [x] (29 Nov 01:xx, Copilot) The cover letter, from the paper's affidavit (what it claims, what is proved, what is open).
       `python sherlock/cover_letter.py SLUG [JOURNAL]` (`make -C sherlock cover-letters`: all 27 papers with a model):
       the title and DOI from the affidavit and Dist/PAPERS.yaml, then what is proved, derived, open and refuted, each
@@ -10082,7 +10109,7 @@ map) build on TTLib's concepts; ISS-160 (the app as an interpreter) and ISS-139 
       Fixed on the way: the inventory read and wrote relative to where it ran (0 files from sherlock/; now from the
       repository's root); sherlock/Makefile defined `usm` twice, ISS-160's silently overriding ISS-127's (that one is
       `usm-options` now; `usc.py make`: 0 promised targets missing).
-- [ ] TTLib 16. THE LEDGER'S TWO MISSES (Moriarty, 10 Dec): `axiom-called-proved` (the philosophy book's row 27 made to
+- [x] TTLib 16. THE LEDGER'S TWO MISSES (Moriarty, 10 Dec): `axiom-called-proved` (the philosophy book's row 27 made to
       call `quant_exp_1` a kernel-checked theorem) and `proved-called-sorry` (the formal-mathematics book's
       `brainStemActivatesContagion` row made to say `sorry`) change nothing, though the judge has `quant_exp_1` as an
       axiom: the extractor's reading of a table row's status. Check also that an event id such as `no-true-theorem` in
@@ -10094,6 +10121,9 @@ map) build on TTLib's concepts; ISS-160 (the app as an interpreter) and ISS-139 
       nothing. Fixed: the Lean comments' ledger is its own (`--lean` on extract, judge and report:
       bld/sherlock/ledger-lean*; Judge.lean reads SHERLOCK_LEDGER). Left: the documents' judge, running again, then
       Moriarty to confirm both are caught; Contract.lean's docstring.
+      (10 Dec 22:xx, Copilot) DONE: the documents' judge rerun (667 citations, 8 disagree), Moriarty 21 of 23: both caught
+      (axiom-called-proved 8 -> 10, proved-called-sorry 8 -> 9); the two left are the expected DOTs (count-typed closes with
+      box 17). Contract.lean's docstring goes with its next rebuild.
 - [x] TTLib 14. THE HISTORY AS FACTS (the author, 10 Dec 02:00, reading the philosophy book's "How It Was Made",
       dated in three places: "as this is the history of T-T...should a lot go into TTLib as meta info?"). Agreed
       (Copilot's line): the dated, checkable events into `TTLib.History` (Sherlock built, the last sorries closed,
@@ -10737,6 +10767,8 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       evidence as the care line. Left: the author's read.)
       (02:01, Copilot: the vessel too: the cockpit shows ITS CLOCK and FIELD under the floor, and at the compact
       object the RELATIVITY that is real there; ship-check.)
+      (10 Dec 22:06, the review) READ AND ACCEPTED ("looks good ... looks OK"): into P11 as section 4.3. Copilot: the section,
+      the three references, `ScaleTime.not_similar`'s name.
 - [x] (1 Dec 01:38, the author: "recall the sign that neither of us could decide on? in the end we said it could change
       per level ... so is this best on the dependent type? so it's auto?") The sign by floor, read off each floor's own
       equation (TTheory/Reading.lean, 3 claims kernel-verified, checked alone): `floorForm` (2 screened: nuclear,
@@ -13681,6 +13713,8 @@ the copyright 100% his.
       drives Live (the MIDI out's CCs on the studio standard's lanes, or AbletonOSC), what the author keeps in his hands.
       Later (parked, the review 10 Dec): score-to-definition, the emotional definition reverse-engineered from a film
       score (Pulp Fiction's surf), 20261109_001116; analysing audio is Live's.
+      (10 Dec 22:13, the author) ITS AXIS: classical at A, the chosen genre at B (jazz, trance ...); the score (the emotional
+      definition) fixed, the genre morphs, the movement's title with it (classical names at A, track names at B).
 
 ## ISS-165: The shows: the Eiger, the exhibitions — PARKED
 {{Tags area.instrument, area.app}}

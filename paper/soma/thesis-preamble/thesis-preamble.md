@@ -7,16 +7,9 @@ institute: "Independent Researcher, Zurich, Switzerland"
 date: "2026"
 lang: en-GB
 ai-use: |
-  During the preparation of this work the author used GitHub Copilot (in Visual Studio Code) in order to edit
-  and check the text and write and check the Lean 4 formalisation, and Google Search's AI Mode and NotebookLM in
+  During the preparation of this work the author used GitHub Copilot (in Visual Studio Code) in order to draft, edit and check the text and write and check the Lean 4 formalisation, and Google Search's AI Mode and NotebookLM in
   order to discuss and test the ideas while developing them. After using these tools, the author reviewed and
   edited the content as needed and takes full responsibility for the content of the published article.
-ai-use-status: draft   # ISS-137: Copilot's draft from Sherlock's evidence (make -C sherlock ai-use); the author approves
-originality-draft: |   # ISS-137: the Declaration of Originality's second paragraph, reworded (a draft)
-  The mathematical framework, the clinical interpretations, the Lean 4 formalisations, the quantum
-  experiment design and results, and the writing are my own work, except where explicit citation is
-  given; the AI tools named in the declaration of AI use assisted as stated there, and I reviewed and
-  take full responsibility for everything they touched.
 ---
 
 \clearpage
@@ -107,9 +100,11 @@ I, Alistair Johnson (ORCID: 0009-0007-2194-0850), declare that this work is
 my own original research, conducted independently as an independent researcher
 based in Zurich, Switzerland.
 
-The mathematical framework, the clinical interpretations, the Lean 4
-formalisations, the quantum experiment design and results, and the writing are
-all my own work, except where explicit citation is given.
+The ideas, the mathematical framework, the clinical interpretations and the
+experiment design are my own, except where explicit citation is given. The Lean 4
+formalisations and parts of the text were written with GitHub Copilot under my
+direction, as the declaration of AI use states. I reviewed everything and take
+full responsibility for it.
 
 The Lean 4 proof sources in the Appendix distinguish kernel-checked theorems
 from axioms (current proof surface: v4.33.0; no real `sorry` remains). They are
