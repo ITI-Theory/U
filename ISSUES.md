@@ -13828,6 +13828,10 @@ knows which documents cite which equation, level and value (the ledger), so a "?
 the HTML. The HTML and PDF say the same text (Sherlock reads both); the HTML adds an "all views" part per equation. An
 app check fails on a control without help, or help pointing to a control that is gone.
 
+**The author, 10 Dec 23:40:** "lets do it ... you work out best time to do it". The order: the documents' part
+(anchors, the index, the Library's HTML) in my blocks before the release, after the booklet map and ROOTED, since the
+refreeze of the affidavits follows any document change; the UI (help as data, the "?", the check) in the USM session.
+
 - [ ] Documents first (they change the documents): stable anchors in the HTML builds (equations, sections, levels);
       the index from TTLib ids to documents and anchors; the PDF's named destinations to match.
 - [ ] The HTML in the Library beside the PDF; the setting (HTML or PDF) and the choice when opening.
