@@ -24,6 +24,7 @@ help:
 	$(info   lean-gen    NextKB to Lean, one module per microtheory (MT="BiologyMt ..." limits it))
 	$(info   lean        build the core and all microtheories, one Lean process at a time (hours, several GB))
 	$(info   affidavits  check the affidavits in Affidavits/, after lean; then check and ledger; reports in bld/sherlock/)
+	$(info   typed-counts every number typed before what the model counts, decided against TTLib (bld/sherlock/typed-counts.txt))
 	$(info   inventory   every .py and .yaml sorted: theory, Sherlock's, app, record, Python deciding or moving files)
 	$(info   aff         every .aff affidavit (U and Dist) checked by Lean; affidavits.md, values.md, palace.json, bld/usc/affidavits.json)
 	$(info   check       names, then aff, then the equations' findings)
@@ -240,6 +241,12 @@ usc:
 # built as a module of AffDocs (bld/sherlock/aff/, by aff.py), one Lean process at a time, and checked by Lean: the
 # frozen blob, every quote and line, every cited theorem and its contract, every check and template (kernel-checked).
 # Then report/Affidavits.lean: bld/sherlock/affidavits.md, values.md, palace.json and bld/usc/affidavits.json.
+.PHONY: typed-counts
+# Counts typed in the documents (ISS-141 box 17): Python finds the candidates, Lean decides each against TTLib (a wrong
+# total an error, a right one a warning: cite {{Val}}). bld/sherlock/typed-counts.txt.
+typed-counts:
+	cd .. && $(PYTHON) sherlock/typed_counts.py && LEAN_NUM_THREADS=2 lake env lean sherlock/report/TypedCounts.lean
+
 .PHONY: inventory
 # Every .py and .yaml file sorted (the author's eye, 10 Dec): theory, Sherlock's, app, record, Python deciding or moving
 # files; the two to bring down are theory and Python deciding. bld/sherlock/inventory.md.

@@ -323,7 +323,7 @@ structure FieldEquation (n : ScaleLevel) where
 ```
 
 **Remark on the choice of {{Val levels}} levels.** The dial is continuous: equation (1)
-holds at every scale, not only at the 21 named positions (levels 0 to 20, 20 steps
+holds at every scale, not only at the 21 named positions (levels 0 to 20, {{Val steps}} steps
 between them). The {{Val levels}} levels are a pedagogical discretization, not a fundamental quantity. The choice is motivated
 by two considerations. First, the observable span from the Planck length
 ($\ell_P \approx 10^{-35}$ m) to the Hubble radius ($c/H_0 \approx 10^{26}$ m)

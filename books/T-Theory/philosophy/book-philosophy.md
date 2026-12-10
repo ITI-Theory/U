@@ -245,7 +245,7 @@ The current visual operator is therefore a boundary object. For a philosopher, i
 
 The 15 books should be read similarly. They show that the programme can be routed through physics, neuroscience, trauma, computation, mathematics, philosophy, complex systems, music, geology, society, economics, law, PPE, and neurodivergent clinical framing. They do not, by repetition, multiply evidence. Repeating the same kernel in fifteen wrappers can clarify audiences, but it can also amplify overclaim. This philosophy book therefore treats the books as a corpus to be audited, not as fifteen independent confirmations.
 
-Finally, the claim that the programme has a corpus of 25 papers, 15 books, Lean proofs, simulations, and an app is a claim about production and organisation `empirical-result`. It is not a claim that each produced artefact has equal epistemic standing. A paper can be published on Zenodo and still contain open hypotheses. A Lean file can compile and still rely on axioms. A simulation can pass and still remain inside its model. An app can render a field and still be educational rather than diagnostic. The programme's philosophical seriousness depends on keeping all four sentences true at once.
+Finally, the claim that the programme has a corpus of {{Val programme-papers}} papers, 15 books, Lean proofs, simulations, and an app is a claim about production and organisation `empirical-result`. It is not a claim that each produced artefact has equal epistemic standing. A paper can be published on Zenodo and still contain open hypotheses. A Lean file can compile and still rely on axioms. A simulation can pass and still remain inside its model. An app can render a field and still be educational rather than diagnostic. The programme's philosophical seriousness depends on keeping all four sentences true at once.
 
 There is a further claim about memory and time. The Temporal Dynamics paper treats trauma and memory not merely as contents stored somewhere, but as retarded effects in a causal field. This is philosophically significant because it shifts the question from "where is the memory?" to "how does a past perturbation remain weighted in the present response?". The answer is formal only at the level of kernels and propagators `derived-under-assumptions`; it becomes psychological only when the variables are operationally connected to bodily and neural measures `open-hypothesis`.
 
@@ -2811,7 +2811,7 @@ A philosopher's first duty is therefore bookkeeping. The question is not whether
 
 ## The papers
 
-The twenty-five papers form the public spine of the programme. Their titles matter because each names a different evidential wager rather than a chapter of one already-established theory.
+The {{Val programme-papers | form=word}} papers form the public spine of the programme. Their titles matter because each names a different evidential wager rather than a chapter of one already-established theory.
 
 | ID | Title | Ledger reading |
 |---|---|---|
@@ -2952,7 +2952,7 @@ Naming these failures does not weaken the programme. It gives it shape. A progra
 ## Ledger {.unnumbered .unlisted}
 | Claim | Label | Source |
 |---|---|---|
-| The twenty-five papers form a mixed evidence programme rather than one uniform claim. | `interpretive` | P1-P25; `apps/instrument/visuals/soma-field-operator/GEMINI-SOMA-FIELD-OPERATOR.md` |
+| The {{Val programme-papers | form=word}} papers form a mixed evidence programme rather than one uniform claim. | `interpretive` | P1-P26; `apps/instrument/visuals/soma-field-operator/GEMINI-SOMA-FIELD-OPERATOR.md` |
 | The Hopfield/Langevin affect model is a mathematical modelling core. | `derived-under-assumptions` | P1; P13; `Hopfield.lean`; `LimbicHopfield.lean` |
 | `consciousness_dichotomy` proves only a formal real-number threshold split. | `kernel-verified` | `UniversalSomaticField.lean` |
 | `FieldAxioms.lean` is an axiom registry, not proof of its scientific claims. | `derived-under-assumptions` | `paper/FieldAxioms.lean` |

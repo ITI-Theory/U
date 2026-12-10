@@ -100,7 +100,7 @@ A $1000\,\mathrm{Hz}$ whistle is sounded in helium, where sound travels at $1007
 - explain why living and social systems respond far more slowly than their size alone suggests.
 :::
 
-The Field Atlas registers thirty-one levels, from quantum foam at about $10^{-35}\,\mathrm{m}$ to the cosmic web at about $10^{26}\,\mathrm{m}$. That span is 61 orders of magnitude, too large for any ordinary chart, so sizes are compared by their **logarithms**. On a logarithmic scale equal steps mean equal *ratios*: from an atom ($10^{-10}\,\mathrm{m}$) to a cell ($10^{-6}\,\mathrm{m}$) is four steps, a factor of $10^4$; from a cell to a person ($10^{0}\,\mathrm{m}$) is six more.
+The Field Atlas registers thirty-one levels, from quantum foam at about $10^{-35}\,\mathrm{m}$ to the cosmic web at about $10^{26}\,\mathrm{m}$. That span is {{Val decades}} orders of magnitude, too large for any ordinary chart, so sizes are compared by their **logarithms**. On a logarithmic scale equal steps mean equal *ratios*: from an atom ($10^{-10}\,\mathrm{m}$) to a cell ($10^{-6}\,\mathrm{m}$) is four steps, a factor of $10^4$; from a cell to a person ($10^{0}\,\mathrm{m}$) is six more.
 
 The logarithmic middle of the Atlas is a surprising place. The midpoint of $-35$ and $+26$ is $-4.5$, so the geometric centre of the ladder is $10^{-4.5}\,\mathrm{m} \approx 32\,\mu\mathrm{m}$, roughly the size of a large human cell. Measured by ratios, a cell is as far from the Planck length as it is from the edge of the observable universe.
 

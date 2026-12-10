@@ -78,7 +78,7 @@ category error a compile error.
 
 The first version of this paper described the method and its first three
 exhibits, on one document. This version reports Sherlock run over a whole
-research programme, [T]-Theory: 24 papers, their Lean, and the claims they
+research programme, [T]-Theory, as it stood on 12 October 2026: 24 papers, their Lean, and the claims they
 make about each other. The code is in the repository's `sherlock/` directory, the
 claims are in the affidavits (a `.aff` file beside each document, itself Lean), every finding is a named Lean theorem
 or a kernel-checked template, and `make -C sherlock all` rebuilds everything
@@ -90,7 +90,7 @@ A checker needs a corpus that makes the claims it checks. Sherlock's is
 [T]-Theory, the author's research programme on emotion and field theory, and
 it is a demanding one, for four reasons.
 
-**Size and repetition.** The programme has 24 papers, 15 domain books, a
+**Size and repetition.** On 12 October 2026 the programme had 24 papers, 15 domain books, a
 course and an atlas, written over a few months. Each central claim (how many
 scale levels there are, what an experiment found, which theorem proves what)
 is made in several documents, so a change in one leaves the others behind.
@@ -482,7 +482,7 @@ propagation at every scale from the Planck length to the observable
 universe, and it walks through a catalogue of scales, each ending in a
 sentence beginning "Same as always."
 
-Sherlock's affidavit finds eight problems. The catalogue covers 21 levels,
+Sherlock's affidavit finds eight problems. The catalogue covers {{Val levels}} levels,
 as the abstract and the programme's Lean (`ScaleLevel := Fin 21`) say, but
 the text says "twenty" five times (D1). The scale dial is not monotone in
 length: Scale 14 ($10^3$ m) follows Scale 13 ($10^{11}$ m) (D2). The double

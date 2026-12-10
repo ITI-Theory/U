@@ -232,3 +232,12 @@ Write text with LF endings: Python `open(..., "w", encoding="utf-8", newline="\n
 to `python -`). Compute the new text before opening the file: a write that fails after opening leaves it empty
 (restore with `git checkout -- FILE`). A Make target with the name of a folder is skipped on Windows (paths ignore
 case: `anymap` and `AnyMap/`): declare it `.PHONY`.
+
+## typed-counts: find a count typed where TTLib should be cited
+
+`make -C sherlock typed-counts` (ISS-141 box 17): `sherlock/typed_counts.py` finds every number written before what the
+model counts (levels, steps, decades, papers, modes ...), skipping macros, code and math; `sherlock/report/
+TypedCounts.lean` decides each against TTLib (bld/sherlock/typed-counts.txt). A total that disagrees is an error; one
+that agrees is a warning (cite `{{Val id}}`, `{{Level id}}`); a count in a dated sentence is that time's (history, so
+date it); another quantity goes in the file's `accepted` list with its reason. Moriarty's `count-typed` fault is its
+test. A level's position or name: `{{Level id}}`, `{{Level id | form=name}}` (TTLib/Concepts/Levels.lean).

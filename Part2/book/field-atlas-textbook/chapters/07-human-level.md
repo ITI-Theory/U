@@ -188,7 +188,7 @@ A mood score is recorded once a day. Its relaxation time is $1$ day, and then ov
 - label each claim of the human-level reading correctly.
 :::
 
-The programme's human model is the landscape of this chapter in eight dimensions. A state is a vector $\mathbf{e}$ of eight emotional modes, named Safety, Fear, Curiosity, Awe, Grief, Language, Preverbal and Shame, and the landscape is a Hopfield energy (@ch:cells) with a coupling matrix $W$ and a bias $\mathbf{b}$:
+The programme's human model is the landscape of this chapter in eight dimensions. A state is a vector $\mathbf{e}$ of {{Val modes | form=word}} emotional modes, named Safety, Fear, Curiosity, Awe, Grief, Language, Preverbal and Shame, and the landscape is a Hopfield energy (@ch:cells) with a coupling matrix $W$ and a bias $\mathbf{b}$:
 
 $$H(\mathbf{e}) = -\tfrac12\,\mathbf{e}^{\mathsf T}W\mathbf{e} - \mathbf{b}^{\mathsf T}\mathbf{e}.$$
 

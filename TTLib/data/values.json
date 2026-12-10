@@ -29,4 +29,16 @@
   "meaning": "the numbered papers, P1 onwards",
   "id": "programme-papers",
   "Word": "Twenty-six",
-  "Title": "Twenty-Six"}]
+  "Title": "Twenty-Six"},
+ {"word": "eight",
+  "value": 8,
+  "meaning": "the emotional modes, safety to shame",
+  "id": "modes",
+  "Word": "Eight",
+  "Title": "Eight"},
+ {"word": "seven",
+  "value": 7,
+  "meaning": "the River Film's modes (all but shame)",
+  "id": "river-film-modes",
+  "Word": "Seven",
+  "Title": "Seven"}]

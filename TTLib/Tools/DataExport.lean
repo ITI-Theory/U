@@ -30,7 +30,7 @@ open Lean TTLib
     ((Json.arr (catalogue.map Equation.toJson).toArray).pretty ++ "\n")
   IO.FS.writeFile (dir / "modes.json") ((Json.arr (Mode.all.map Mode.toJson).toArray).pretty ++ "\n")
   IO.FS.writeFile (dir / "values.json")
-    ((Json.arr ((values ++ Papers.values).map Value.toJson).toArray).pretty ++ "\n")
+    ((Json.arr ((values ++ Papers.values ++ Mode.values).map Value.toJson).toArray).pretty ++ "\n")
   IO.FS.writeFile (dir / "papers.json")
     ((Json.arr (Papers.registry.map Papers.Paper.toJson).toArray).pretty ++ "\n")
   IO.FS.writeFile (dir / "observations.json") (Observations.json.pretty ++ "\n")

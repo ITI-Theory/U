@@ -49,7 +49,7 @@ This paper offers an algebraic answer. The 8D BRECVEMA field $W_8$ decomposes
 as the $G_2$-invariant part plus a traceless symmetry-breaking term. The
 $G_2$-invariant part is exactly $\tfrac{6}{5} I_8$ — a diagonal matrix. The
 symmetry-breaking term $\delta W$ is trace-free; at the eigenvalue level its
-eight modes have one sum-zero constraint, leaving seven independent eigenvalue
+{{Val modes | form=word}} modes have one sum-zero constraint, leaving seven independent eigenvalue
 directions. The
 biological emotional system operates on the 8D field, while its traceless
 symmetry-breaking spectrum has seven independent components. This supplies an algebraic

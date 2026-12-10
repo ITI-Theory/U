@@ -40,7 +40,7 @@ No climbing required.
 
 ## 3. What this experiment did
 
-We built a tiny model of the mind using **8 emotional modes**:
+We built a tiny model of the mind using **{{Val modes}} emotional modes**:
 Safety, Fear, Curiosity, Awe, Grief, Language, Preverbal, Shame.
 
 We then created a *landscape*:

@@ -198,7 +198,7 @@ scale.  The content of each field equation — the value of $k(\sigma)$,
 the boundary conditions, the symmetry group — is scale-specific.  But the
 structural form, equation (1), is invariant.
 
-The {{Val levels | form=word}} levels span sixty-one orders of magnitude:
+The {{Val levels | form=word}} levels span {{Val decades | form=word}} orders of magnitude:
 
 $$10^{-35}\,\text{m (Planck)} \longrightarrow 10^{26}\,\text{m (Hubble)}$$
 

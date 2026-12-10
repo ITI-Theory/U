@@ -404,7 +404,7 @@ Since {{When affidavits-lean}} a Sherlock affidavit is no longer a list that a p
 
 ## Familiar doctrines, new material
 
-Running the form over the programme's 24 papers produced findings that a lawyer would recognise at once `kernel-verified`.
+Running the form over the programme's 24 papers (12 October 2026) produced findings that a lawyer would recognise at once `kernel-verified`.
 
 **Prior inconsistent statements.** The largest class of problems, twelve, is a value stated twice in the same document, differently: a scale given ten to the second power in one place and ten to the fifth in another; "two operating modes" heading a table of three. In court a witness who says two things is impeached on the inconsistency, without anyone needing to know which is true; Sherlock does the same and leaves the choice to the author.
 
@@ -433,7 +433,7 @@ The sharpest limit is the oldest rule of natural justice: no one should be a jud
 | Claim | Label | Source |
 |---|---|---|
 | A Sherlock affidavit lists a document's claims with quotes, lines, kinds, verdicts and evidence labels, the document frozen by commit and hash; since December 2026 it is itself checked by Lean, its proofs, quotes and falsifiers included. | `kernel-verified` | the affidavits (`*.aff`); paper SH1 |
-| Over the programme's 24 papers: 248 claims, 42 problems in 16 papers; twelve are values stated twice differently. | `kernel-verified` | paper SH1 |
+| Over the programme's 24 papers (12 October 2026): 248 claims, 42 problems in 16 papers; twelve are values stated twice differently. | `kernel-verified` | paper SH1 |
 | The ledger finds seventeen cited Lean declarations that disagree with the Lean. | `kernel-verified` | `bld/sherlock/ledger.md` |
 | Prior inconsistent statement, hearsay, judicial notice and cross-examination map onto Sherlock's checks. | `interpretive` | This chapter |
 | OpenCyc's work/showing distinction parallels copyright's work/copy distinction. | `interpretive` | This chapter; paper SH1 (Exhibit C) |

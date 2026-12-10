@@ -156,7 +156,7 @@ A method never fails in $20$ runs. Using the rule of three, below what failure r
 - design the controls and sweeps that would strengthen or weaken the result.
 :::
 
-@sec:human-programmes-human-model introduced the programme's quantum experiment [@P2]. Its model has eight emotional modes; a strongly negative coupling between Fear and Awe, $W_{\mathrm{Fear,Awe}} = -10$, builds a high ridge between their valleys, and the state starts in Fear. Three kinds of dynamics are compared on the same landscape: classical noisy dynamics at a low temperature ($T = 0.02$), at a high one ($T = 1.5$), and quantum annealing, an exact simulation of the full $256$-component quantum state of eight two-level modes, slowly switching from a quantum mixing term to the landscape.
+@sec:human-programmes-human-model introduced the programme's quantum experiment [@P2]. Its model has {{Val modes | form=word}} emotional modes; a strongly negative coupling between Fear and Awe, $W_{\mathrm{Fear,Awe}} = -10$, builds a high ridge between their valleys, and the state starts in Fear. Three kinds of dynamics are compared on the same landscape: classical noisy dynamics at a low temperature ($T = 0.02$), at a high one ($T = 1.5$), and quantum annealing, an exact simulation of the full $256$-component quantum state of eight two-level modes, slowly switching from a quantum mixing term to the landscape.
 
 $$U(x) = (x^2 - 1)^2 - 0.3\,x$$ {#eq:ev-toy-landscape}
 

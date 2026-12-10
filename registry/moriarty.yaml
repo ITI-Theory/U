@@ -148,6 +148,7 @@ faults:
   - id: count-typed
     what: a count typed in a paper instead of cited from TTLib (twenty-one levels as words)
     file: paper/soma/zoomable-somatic-field/zoomable-somatic-field.md
-    find: "{{Val levels | form=word}}"
-    replace: "twenty-one"
-    expect: dot
+    find: "at each of the {{Val levels | form=word}} scale levels"
+    replace: "at each of the twenty-one scale levels"
+    check: {run: [[python, sherlock/typed_counts.py], [lake, env, lean, sherlock/report/TypedCounts.lean]], pattern: "(\\d+) right but typed"}
+    expect: caught

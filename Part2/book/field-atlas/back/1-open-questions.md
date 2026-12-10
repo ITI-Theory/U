@@ -12,7 +12,7 @@ This atlas is a map of a research programme, not a record of settled doctrine. T
 
 **`open-hypothesis` Group coupling in music and collective affect.** The music paper predicts that non-uniform groups may synchronise most strongly when music supplies an integrative perturbation. This can be tested with HRV, movement, and timing data across rehearsals or concerts, comparing synchrony before, during, and after shared stimuli against matched control events.
 
-**`open-hypothesis` The eightfold mode structure.** The eight named modes are a useful model grammar, not a proven taxonomy of affective state. A consensus-elicitation study with trained clinicians, followed by blinded coding of state descriptions, could test whether eight clusters outperform six-, seven-, or continuous-dimensional alternatives.
+**`open-hypothesis` The eightfold mode structure.** The {{Val modes | form=word}} named modes are a useful model grammar, not a proven taxonomy of affective state. A consensus-elicitation study with trained clinicians, followed by blinded coding of state descriptions, could test whether eight clusters outperform six-, seven-, or continuous-dimensional alternatives.
 
 **`kernel-verified`/`derived-under-assumptions` Proof-surface closure.** Lean 4 checks formal statements under definitions and axioms. The current surface uses Lean and Mathlib v4.33.0 and includes 20 axioms; its five real `sorry`s were closed in {{When no-real-sorry}}. The test is technical: minimise axiom dependence, and state theorem provenance precisely. Even a fully closed proof surface would verify mathematics, not automatically verify empirical interpretation.
 

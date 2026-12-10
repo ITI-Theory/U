@@ -10176,6 +10176,15 @@ map) build on TTLib's concepts; ISS-160 (the app as an interpreter) and ISS-139 
       `{{Val}}` (Moriarty's count-typed DOT closes); (2) a constant in math (`$...$`) not an `{{Eq}}` or `{{Val}}`, each a
       candidate TTLib value. Python finds the candidates, Lean decides against TTLib; the findings fixed family by
       family. With it: the Atlas's sectors and paths into TTLib (Sector V first).
+      (10 Dec 23:4x, Copilot) (1) BUILT: `make -C sherlock typed-counts` (sherlock/typed_counts.py finds, sherlock/report/
+      TypedCounts.lean decides against TTLib). First run: 28 wrong, sorted to 0. Fixed: the programme's paper count
+      typed 24 or 25 in the philosophy book (now `{{Val programme-papers}}`); SH1's, the computer-science and law books'
+      12 October run dated as such (a dated count is history); accepted with reasons: an energy ratio's 60 orders, the
+      theme issue's 23 papers, SH1's description of a finding. 17 right-but-typed converted to `{{Val}}` (modes and
+      river-film-modes now TTLib values); the music-affect model's eight held (the modes question, desk). Moriarty's
+      count-typed caught (22 -> 23). Found with it: P20's table six positions off (fixed, `{{Level}}`), the booklet's
+      "20-point" base space (21). Left: (2) constants in math; 45 candidates TTLib has no value for yet (the 15 domain
+      books, 11 dimensions, sectors, movements); the Atlas's sectors and paths into TTLib.
 - [ ] TTLib 18. THE REGISTRY BLACKOUT (the author, 21:41: "rename the registry on a full build and see what breaks ...
       before a planned full build"): one command moves registry/ aside, runs the full build, lists what fails, restores
       it whatever happens; each failure is a reader of YAML that should read TTLib (the app's content reads usm.yaml until

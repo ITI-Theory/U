@@ -50,7 +50,7 @@ drone photography. `BUILD` — needs to be generated from script.
 | F10.2 | Fascia under microscopy (Guimberteau-style) | Available stills / paper figures (request) | CITE-WITH-PERMISSION | STUB |
 | F10.3 | Biotensegrity body diagram (Levin) | Redrawn from Levin 2002 with permission | LICENCE NEEDED | STUB |
 | F11.1 | The Soma Field as cyber-hologram body (hero image) | BUILD (Stable Diffusion / Comfy + retouch) | Original | STUB |
-| F11.2 | The eight modes of the field — labelled body diagram | BUILD | Original | STUB |
+| F11.2 | The {{Val modes | form=word}} modes of the field — labelled body diagram | BUILD | Original | STUB |
 | F11.3 | The field above/below the threshold (two ghost-figures) | BUILD | Original | STUB |
 | F12.1 | Energy landscape with named attractors (Calm / Fear / Awe / Freeze) | BUILD (from existing `fig3a_energy_landscape.py`) | Original | BUILD |
 | F12.2 | Trajectory through landscape under perturbation | BUILD | Original | BUILD |

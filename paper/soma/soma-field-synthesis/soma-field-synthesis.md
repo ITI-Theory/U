@@ -351,7 +351,7 @@ Soma-Field Hopfield Hamiltonian with a transverse-field quantum annealing schedu
 
 The experimental design:
 
-- **System**: 8-qubit Hopfield model encoding eight emotional modes (Safety, Fear,
+- **System**: 8-qubit Hopfield model encoding {{Val modes | form=word}} emotional modes (Safety, Fear,
   Curiosity, Awe, Grief, Language, Pre-verbal, Shame). Coupling matrix $W$ set to produce a topological
   barrier between Fear and Awe.
 - **Quantum dynamics**: Transverse-field annealing with schedule

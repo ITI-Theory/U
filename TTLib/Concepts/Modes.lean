@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import Lean.Data.Json
+import TTLib.Concepts.Scale
 
 /-!
 # The emotional modes (TTLib concepts)
@@ -62,6 +63,13 @@ theorem riverFilm_no_shame : shame ∉ riverFilm := by decide
 def toJson (m : Mode) : Lean.Json :=
   Lean.Json.mkObj [("dim", m.dim), ("code", m.code), ("name", m.name), ("meaning", m.meaning),
     ("river_film", riverFilm.contains m)]
+
+/-- The counts the documents cite (`{{Val modes}}`, `{{Val river-film-modes}}`), never typed. -/
+def values : List Value :=
+  [⟨"modes", all.length, "the emotional modes, safety to shame"⟩,
+   ⟨"river-film-modes", riverFilm.length, "the River Film's modes (all but shame)"⟩]
+
+#guard values.map (·.value) == [8, 7]
 
 end Mode
 

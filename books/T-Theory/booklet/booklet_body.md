@@ -54,7 +54,7 @@ the attractor landscape. Therapeutic window: $T_\text{field} \in [T_\text{min}, 
 The soma-field has a rigorous type-theoretic formulation in Homotopy Type Theory,
 machine-verified in Lean 4 using Mathlib and Physlib.
 
-**The Σ-type** — soma-field as a fiber bundle over the 21-level base:
+**The Σ-type** — soma-field as a fiber bundle over the {{Val levels}}-level base:
 $$\mathrm{SomaField} \;\equiv\; \sum_{(\sigma\,:\,\mathrm{Scale}_{21})} \mathrm{Substrate}(\sigma)$$
 
 where $\mathrm{Substrate}(\sigma) : \mathrm{Type}$ is the physical substrate at scale $\sigma$.
