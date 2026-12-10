@@ -73,10 +73,24 @@ local function lookup(body)
   return e, p, tex
 end
 
+-- A displayed equation's link target (ISS-168): an empty anchor `eq-<id>` just before it (`eq-<id>-2` for a second
+-- display of the same id), so a link lands on it: an id in HTML, a named destination in the PDF (\hypertarget;
+-- `book.pdf#nameddest=eq-<id>`).
+local anchors = {}
+local function anchor(id)
+  anchors[id] = (anchors[id] or 0) + 1
+  local name = "eq-" .. id .. (anchors[id] > 1 and ("-" .. anchors[id]) or "")
+  return name
+end
+
 local function render(body)
   local e, p, tex = lookup(body)
   if p.tag then tex = tex .. " \\tag{" .. p.tag .. "}" end
-  local blocks = { pandoc.Para { pandoc.Math("DisplayMath", tex) } }
+  local name = anchor(e.id)
+  -- in LaTeX inside the equation's own paragraph (a block of its own would add an empty line above it)
+  local blocks = FORMAT:match("latex")
+    and { pandoc.Para { pandoc.RawInline("latex", "\\hypertarget{" .. name .. "}{}"), pandoc.Math("DisplayMath", tex) } }
+    or { pandoc.Div({}, pandoc.Attr(name)), pandoc.Para { pandoc.Math("DisplayMath", tex) } }
   local where = p.where or e.where
   if where ~= "none" and where ~= "" then blocks[#blocks + 1] = pandoc.Para(inlines(where)) end
   return blocks
