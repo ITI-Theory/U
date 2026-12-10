@@ -6,7 +6,29 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (9 to 10 Dec 2026, night: TTLib, the library; the affidavits are Lean)
+## Now (10 Dec 2026, overnight: TTLib's layout and facts; the author's eye as a test; the issues brought down)
+
+From about 01:30 to past 05:00 on 10 Dec, ISS-141 boxes 9 to 15 and a pass through ISSUES.md, all on main (U c305b5a9,
+Dist d7d5cae, Me 9e5c81d, U.Dot dc76a1b).
+
+- **TTLib's layout (box 11):** names follow folders (`TTLib.Papers.P11`; Core, Papers, Chapters, Machine, Tools, Books,
+  Equations, Concepts, Observations, Experiments, History); one README at the top, each folder's root module its
+  docstring. All 101 modules build one at a time (`make lean-seq`); `make ttlib`, `make ttlib-check` pass.
+- **Facts into TTLib:** the history (History/Events.lean, 7 events checked against git; `{{When id}}` in 8 books, both
+  atlases, 6 papers), the papers (Papers/Registry.lean, 27; Dist/PAPERS.yaml and registry/papers.yaml agree with it),
+  the level profiles (Concepts/Profiles.lean, typed). The census prints `#holes`: 595 rows, 267 open.
+- **The affidavits:** 94 of 94 check, 535 claims, 0 of 257 quantities differ (Dist's three gone: its READMEs point to
+  PAPERS.yaml). Each says who wrote it; only the author attests. `examples/` shows both languages, written by Lean.
+- **The author's eye as a test (box 15):** `make -C sherlock inventory` sorts every .py and .yaml (62 Python files
+  decide: to Lean, in time); Mathlib headers and docstrings; USC checks paths named in Lean comments (0 stale) and the
+  ledger reads the Lean's own comments (376 citations).
+- **Neovim:** `:UscRead N` (`Space u r`, `r` in the outline) reads an issue with its done boxes folded (ISS-144 job 3).
+- **Issues:** duplicates merged, desk pointers made plain lines, author steps moved onto the desk and placed in the
+  author view (0 warnings). Open: 44 issues, 266 tasks (from 45 and 289).
+- **Found:** sherlock/AppQueries.lean's white-box guard fails on the 29 Nov screenshots (stale audit, noted in
+  ISS-160); VS Code's Lean server had 47 file workers open, which slows every build.
+
+## Before (9 to 10 Dec 2026, night: TTLib, the library; the affidavits are Lean)
 
 From about 19:45 on 9 Dec to past 01:30 on 10 Dec, ISS-139's values and ISS-141 (TTLib), all on main.
 
@@ -151,33 +173,12 @@ Open boxes, all issues: 316 → 277; 47 issues not closed.
   affidavit to prompt 335; gaps all 0, privacy clean.
 - **Known flake:** check:televator's remote-UP step fails on the old code too (pre-existing, left).
 
-## Before (5 Dec 2026, overnight: the cockpit at 4K, the Lean ports, every app check swept)
-
-- **The author's evening on the cockpit (4 Dec).** "Black, unusable" had two causes, both fixed: main.js read
-  `nativeFov` before its declaration when a stored 3D setting was applied at start; and the cockpit made about 5,800
-  draw calls a frame (one Line per hologram stroke), 2–4 fps at his 3840×2400 on the Intel Iris Xe. The holograms are
-  now merged LineSegments (80–160 calls) and the pixels capped and adaptive (stereo-depth.js `cappedRatio`,
-  `adaptiveQuality`): about 35 fps. Both tours "look awesome"; 3D on his Dangbei projector left for later (its steps in
-  ISS-158).
-- **Lean ports (ISS-155).** Tools/Semtrans.lean (`lake exe semtrans`) and Tools/KbIndex.lean (`lake exe kbindex`)
-  give exactly what semtrans.py and build_kb did; semtrans.py now takes both from Lean; `make -C sherlock
-  semtrans-check` compares. ISS-157: the site map's fit checked in Lean (SiteMapQueries.lean), its strays and
-  uncounted pages pinned for the author's decision.
-- **The release check (ISS-138):** only the promotion step fails (10, 12a: `make dist`, the author's).
-- **All 31 app checks swept, one after the other (ISS-138's box).** Real faults fixed: the tiles over the bar, MOTHER's
-  bridge's 220 s import (voices now lazy), the board's thought text (the check faked an old route), the 3D cockpit's
-  lost RADAR (now a scope low on the right, ISS-146), the cockpit's route readouts. Fixed waits replaced by waits for
-  the state in seven checks. Run checks one at a time: side by side they race.
-- **The phone remote (ISS-150):** `index.html?screen=remote`, the [T]-Elevator alone on a phone, driving the big
-  screen (the relay for a real phone); check:televator step 8.
-- **A fifth generator, TUBES (ISS-159):** a tree of tubes by Murray's law, the flow conserved at every fork: THE
-  ARTERIES and THE MANTLE PLUMES on the generators' page (filaments.html), not yet outside the canopy (the author's
-  call). The vocabulary's checks are Lean's too (`lake exe vocabcheck`, ISS-155).
-- **Waiting for the author:** ISS-160's review (the USM architecture draft), ISS-157's strays, 3D on the projector,
-  the tours' pacing (ISS-158's UAT boxes), `make dist`, and whether TUBES goes outside the canopy (ISS-159).
-
 ## Next
 
+0. AUTHOR (10 Dec morning): the desk's new items, in the author view (`HAL usc issues`, DEV 1 and UAT 2): the six
+   OpenCyc names in soma-field-book, PAPERS.yaml as a generated view, the chat affidavits' language (now or after the
+   release), `Part2/` and `prj/`, the equations' census, the instrument's vector, the TIME axis, the extension's
+   publishing, the level profiles' table, the inventory's rules; ISS-135's option (26 boxes into one decision).
 0. AUTHOR (8 Dec evening): ISS-163's table (`make -C sherlock subjects`) and its choice: does self-talk alone admit a
    city, or does a subject need integration too? The boundary criterion in the Philosophy book, ch. 15.
 0. AUTHOR (8 Dec morning): the MAIN MENU's live vessel (its rooms, its forms, its buzz: too much, too little?); THE

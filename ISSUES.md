@@ -9532,8 +9532,10 @@ registry 1 of 1. Outside U, not yet: the org page and Dist's README.
       against 30 (Dist's README, and git); the programme's papers 24, 24 and 26 against the registry's 27; Vol I 680
       pages (lulu, stuff: the two-volume split) against 575. One cause: counts copied from the registry, against the
       rule "facts are pointed to, never copied".
-- [ ] At the release (ISS-132): Dist's READMEs point to Dist/PAPERS.yaml for counts instead of copying them; the
+- [x] At the release (ISS-132): Dist's READMEs point to Dist/PAPERS.yaml for counts instead of copying them; the
       affidavits re-frozen, the values agree.
+      (10 Dec, Copilot) Done now rather than at the release: the READMEs point to PAPERS.yaml (Dist f38148d), the six
+      `.aff` refrozen there (Dist d7d5cae); `python sherlock/aff.py`: 94 of 94, 257 quantities, 0 differ.
 - [x] (27 Nov) The course's cosmology under Sherlock (ch. 12 and 14) and P3's 1.4 sigma as a claim: the values check
       finds the dark-matter distance quoted 1.1 (the course) and 1.4 (P3) (ISS-130). 62 affidavits, 465 checks.
 - [x] (27 Nov) The course's chapters 1, 4 and 13 too (the Atlas's 31 levels; 61 orders of magnitude; 4+3+1+3=11, as
@@ -9558,7 +9560,7 @@ registry 1 of 1. Outside U, not yet: the org page and Dist's README.
       each with its six fields; the named edge files; P11's title. Caught: the chapter and figure T3.4 said the edges
       "specify" four types; the 58 edges name 31 operations and carry no type: the four are the chapter's sorting
       (corrected, 6d2eb62). 514 checks.
-- [ ] (30 Nov, the author: "make sure in issues") The values report after the night's build: 8 of 256 quantities
+- [x] (30 Nov, the author: "make sure in issues") The values report after the night's build: 8 of 256 quantities
       quoted differently (bld/sherlock/values.md). Dist's (3: the NotebookLM max set 31 or 30 PDFs, the programme's
       papers 24 or 26, Vol I's pages 680 or 575) go with `make dist`; the scale levels 20 or 21 (six documents) with
       ISS-130's one scale dial; the rest the author's: the instrument's section 6 or 8 (P1, the patient POV), The
@@ -9566,6 +9568,7 @@ registry 1 of 1. Outside U, not yet: the org page and Dist's README.
       (10 Dec, Copilot) 3 of 258 differ now, all Dist's (the counts its READMEs copied; at `make dist`, ISS-141
       box 9): the scale levels (21, TTLib), the section (8), the threshold (0.71) and P11's ranks (1e5, 1e7) were
       settled on 9 Dec, the values report now from the affidavits' Lean records (bld/sherlock/values.md).
+      (10 Dec 05:xx, Copilot) DONE: 0 of 257 differ, the Dist three gone with its READMEs' pointers (box above).
 
 ## ISS-140: Releases: an id in every artefact, a manifest, the models as a library, what's new — OPEN
 {{Tags area.release, area.sherlock}}
@@ -9653,6 +9656,16 @@ generated, not in git ... so we must export as artifacts ... am i right?"
 
 {{Tags area.sherlock, area.theory}}
 {{Fields date.created=2026-11-27, date.start=2026-11-27, date.end=, epic=ISS-132-big-bang}}
+
+**MORNING SUMMARY (10 Dec, Copilot; the night's work, all committed: U c305b5a9, Dist d7d5cae, Me 9e5c81d).** Box 11
+(the layout) builds: all 101 modules one at a time; `make ttlib` and `ttlib-check` pass (27 papers agree with both
+YAML mirrors). Boxes 2, 12 and 14 done; box 10's affidavits all check (94 of 94, 0 of 257 values differ). Fixed on
+the way: Papers/Registry.lean's JSON (did not compile), PapersCheck built as a library module (now run only by
+`make ttlib-check`), aff.py read Lean's symbolic copies as affidavits, the inventory wrote 0 files when run from
+sherlock/. For you, on the desk (the author view, DEV 1 and UAT 2): the six OpenCyc names, PAPERS.yaml as a view,
+the chat affidavits' language, `Part2/` and `prj/`, the equations' census, the instrument's vector, the inventory's
+rules. Still running when written: the Lean comments' judge (boxes 13, 15 close on its report), then Moriarty and
+the model's export (boxes 0, 11).
 
 **Author, 27 Nov 21:4x:** "for the levels, eg this 31. why not fully model this in lean, so we are building up a model
 of what t-theory actually is, its in the chats ... so all the logic of How many ... is not some number rather, the
