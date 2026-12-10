@@ -1,6 +1,6 @@
 ---
 title: "[T]-Theory: The Evolution"
-subtitle: "How it came about: Phase Dot, condensed"
+subtitle: "Book 0: how it came about (Phase Dot, condensed)"
 author: "Alistair Johnson"
 orcid: "0009-0007-2194-0850"
 institute: "Independent Researcher, Zurich, Switzerland"

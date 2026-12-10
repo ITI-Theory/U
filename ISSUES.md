@@ -9153,6 +9153,10 @@ the chats are full of, and what a course reader lacks.
       naturally book 0"): The Evolution is Book 0 of the series (its origin, not a sixteenth domain: no G-ID, scale or
       field notes; spine "[T] 0 The Evolution"); Background is the course's companion volume (built and registered with
       the course, cited from its chapters). Copilot: the moves, books.yaml, the fractal manifest, PAPERS.yaml via TTLib.
+      (11 Dec 01:1x, Copilot) The text done: The Evolution's subtitle "Book 0", Background's "the course's companion" (front
+      matter, U's README, both Makefiles' help, its defaults). Left: TTLib's two docstrings (with the next TTLib build), the
+      affidavit's header, and the registration with box 9 (PAPERS.yaml from TTLib: The Evolution as C2-book-00, spine
+      "[T] 0 The Evolution"; Background with the course).
 - [x] (27 Nov) Queued here: 20260807_144656 public-notebook and 20260807_144833 ask-the-theory ('come and ask the
       theory': a public notebook with a few sources instead of fifty).
 - [x] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
@@ -13755,6 +13759,10 @@ the copyright 100% his.
       REOPENED (9 Dec): THE LEGS and the EFB's ♪ line hidden and marked REDUNDANT (rooms.js, efb.js; their check cases
       off), with the model above.
 - [ ] FOR THE AUTHOR: the thresholds of the gate heard on his own takes; the first tour to try it on.
+      (11 Dec 01:0x, Copilot) Ready for 11 Dec, the author's one song ("one song tomorrow ... experimental"): the foam,
+      Me/music/README.md "Tomorrow, 11 Dec": the first session (checked: `make hook-ready`, Live listening) mapped onto the
+      tabs (cut 1 spoken, tab 1, gated by ear; cuts 2-3 sung, tab 2; four takes on the theme, SEED=1-4), the direction
+      on record for the foam (surf). The review after it decides the gate's thresholds and the first tour.
 - [ ] GENRE-MORPH, the design (the author, 10 Dec 20:56: "quite intricate and will need you to control Live ... worth a
       look tonight"; from ISS-135, 20260605_204722 prompt 274: "timbre is topology", punk to surf as a deformation of the
       coupling W): a song or a genre morphing into another like a DJ, driven by the field's trajectory. To design: what

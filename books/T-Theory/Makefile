@@ -122,7 +122,7 @@ $(BLD)/ttheory-omnibus.pdf: defaults/assembly.md defaults/omnibus.yaml defaults/
 	$(PANDOC) defaults/assembly.md --defaults=defaults/omnibus.yaml --output=$@
 	@echo "Built: $@"
 
-# The Evolution (ISS-133): the chats condensed, public; its chronicle is generated from the chat models
+# The Evolution, Book 0 of the series (ISS-133): the chats condensed, public; its chronicle is generated from the chat models
 # (`chats.py chronicle`, from the private Me/chats). Not in `pdf` while it is drafted.
 evolution: $(BLD)/book-evolution.pdf
 
@@ -130,7 +130,8 @@ $(BLD)/book-evolution.pdf: evolution/book-evolution.md defaults/evolution-pdf.ya
 	$(PANDOC) $< --defaults=defaults/evolution-pdf.yaml --output=$@
 	@echo "Built: $@"
 
-# Background, Book 0 (ISS-134): the chats by concept, the course's companion; same data as The Evolution.
+# Background (ISS-134): the chats by concept, the course's companion; same data as The Evolution (Book 0, the
+# author 10 Dec: "phase dot compressed is naturally book 0").
 background: $(BLD)/book-background.pdf
 
 $(BLD)/book-background.pdf: background/book-background.md defaults/background-pdf.yaml defaults/book-pdf.yaml filters/chronicle.lua ../../bld/sherlock/chronicle.json $(BOOK_TEX) $(PROGRAMME_REFS) | $(BLD)

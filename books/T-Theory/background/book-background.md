@@ -1,6 +1,6 @@
 ---
 title: "[T]-Theory: Background"
-subtitle: "Book 0: what to know before Book 1"
+subtitle: "The course's companion: what to know first"
 author: "Alistair Johnson"
 orcid: "0009-0007-2194-0850"
 institute: "Independent Researcher, Zurich, Switzerland"
@@ -11,7 +11,7 @@ abstract: |
   ask about the ideas it is built from: a Green's function, Kramers' escape over a barrier, Kaluza and
   Klein's fifth dimension, Gestalt therapy. What no general source can give is the bridge: how the theory
   uses each idea, where, and how well established that use is. This book collects those bridges, by
-  subject. It is Book 0 of the series: what to know before Book 1, and the course's companion. Its record
+  subject. It is the companion of *[T]-Theory: A Course*: what to know first, beside each chapter. Its record
   is the programme's own conversations, compiled by the Universal Semantic Compiler; every explanation is
   checked before it is printed.
 ---

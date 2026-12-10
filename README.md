@@ -17,8 +17,8 @@ across many domains, with every claim labelled by its evidence (a proof checks a
 | **USM**, the Soma Machine | the theory made visible, from the whole person to the cosmos | [t-theory.org](https://www.t-theory.org); `apps/`; the guide: [docs/USM.md](docs/USM.md) |
 | **USC**, the Universal Semantic Compiler | Sherlock and its tools: what documents claim, checked in Lean | `sherlock/`, [docs/SHERLOCK.md](docs/SHERLOCK.md); `apps/vscode` ([T]-Theory Explorer), `apps/nvim` (usc.nvim) |
 
-**Where to start reading:** *[T]-Theory: Background* (Book 0, what to know first; draft), *[T]-Theory: A
-Course* (`make textbook`), and *[T]-Theory: The Evolution* (how it came about; draft). **Where to start
+**Where to start reading:** *[T]-Theory: The Evolution* (Book 0 of the series: how it came about; draft),
+*[T]-Theory: A Course* (`make textbook`) with its companion *[T]-Theory: Background* (what to know first; draft). **Where to start
 checking:** `make help`, then `make -C sherlock help`.
 
 ## Using it

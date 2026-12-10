@@ -1,4 +1,4 @@
-# Background, Book 0 (ISS-134): the domain book's PDF defaults, plus the threads laid out from data.
+# Background, the course's companion (ISS-134): the domain book's PDF defaults, plus the threads laid out from data.
 defaults:
   - defaults/book-pdf.yaml
 filters:
