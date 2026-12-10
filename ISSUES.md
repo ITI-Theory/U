@@ -129,6 +129,8 @@ SHA-256 manifests. Dist is unchanged until UAT acceptance (Dist/README.md step 7
 
 - [ ] At go-live, HAL-UAT becomes H-AL's production notebook (author, 13 Oct: UAT to prod);
       the old, empty HAL notebook (d6cfc42e) is reused for it or deleted then (ISS-050).
+      (10 Dec 21:35, the review) Changed: H-AL's production notebook is built new from the released sources (not HAL-UAT,
+      not the johnsonusm login); the old HAL notebooks deleted then.
 
 - [ ] (from ISS-080) At go-live, refresh H-AL's memory: `make -C Me/chats collate`, then
       replace HAL-UAT's chat volumes (load.py adds by title and never replaces: give it a
@@ -4104,30 +4106,44 @@ other work.
 
 ### To decide
 
-- [ ] (ISS-141 box 9, 10 Dec) PAPERS.YAML AS A VIEW: TTLib now defines the 27 papers (TTLib/Papers/Registry.lean,
+- [x] (ISS-141 box 9, 10 Dec) PAPERS.YAML AS A VIEW: TTLib now defines the 27 papers (TTLib/Papers/Registry.lean,
       papers.json; `make ttlib-check` holds Dist/PAPERS.yaml and registry/papers.yaml to it: they agree). Switch the
       readers (the four paper Makefiles, programme-refs.lua, check_programme_refs.py, usc.py) to papers.json and make
       PAPERS.yaml the generated merged view (TTLib's facts + Dist's DOIs, status, files)? Copilot's suggestion: yes,
       after the release, so nothing moves under `make dist`.
-- [ ] (ISS-141 box 10 (f), 10 Dec) THE CHAT AFFIDAVITS in the `.aff` language (Me/chats/affidavits: YAML inside
+      (10 Dec 21:27, the review) DECIDED: now, not after the release: the readers switch to TTLib's papers.json, PAPERS.yaml generated
+      (TTLib's facts + Dist's DOIs, status, files). Copilot, in the block (ISS-141 box 9).
+- [x] (ISS-141 box 10 (f), 10 Dec) THE CHAT AFFIDAVITS in the `.aff` language (Me/chats/affidavits: YAML inside
       `.aff` files today): now, or after the release? Copilot's suggestion: after (they are private; the public
       affidavits are all Lean already).
-- [ ] (ISS-141 box 15, 10 Dec) TWO NAMES at U's top: `Part2/` (the Atlas and the textbook; a name left from the old book
+      (10 Dec 21:27, the review) DECIDED: now: Me's chat affidavits translated to the `.aff` language. Copilot, in the block (ISS-141 box 10 (f)).
+- [x] (ISS-141 box 15, 10 Dec) TWO NAMES at U's top: `Part2/` (the Atlas and the textbook; a name left from the old book
       structure: `atlas/`?) and `prj/` beside `.prj`. Keep, or rename (Copilot moves and rewrites the references)?
-- [ ] (ISS-141 box 6, 10 Dec) THE INSTRUMENT'S VECTOR: viz.py labels its eight dimensions "calm, fight, flight, grief,
+      (10 Dec 21:27, the review) DECIDED: rename: `Part2/` becomes `atlas/`; `prj/` and `.prj` become one (Copilot picks the direction
+      from their contents and says why). Copilot moves them and rewrites every reference, in the block.
+- [x] (ISS-141 box 6, 10 Dec) THE INSTRUMENT'S VECTOR: viz.py labels its eight dimensions "calm, fight, flight, grief,
       freeze, hyper, flow, joy" (attractors), where the instrument's other files say safety, fear, curiosity ...: which
       is the instrument's? Then it goes into TTLib/Concepts/Modes.lean beside the modes, and viz.py reads it.
-- [ ] (ISS-141 box 2, 10 Dec) THE EQUATIONS' CENSUS, a family at a time: `python sherlock/equations.py ttlib` lists
+      (10 Dec 21:26, the review) DECIDED: TTLib's eight modes are the instrument's (safety, fear, curiosity, awe, grief,
+      language, pre-verbal, shame); viz.py is retired; calm, fight, flight and freeze are attractors (P1's Table 2), not
+      modes. Copilot: the music book's e(t) figure (book-music-arts.md 48) cites TTLib's modes, the MVP note says so.
+- [x] (ISS-141 box 2, 10 Dec) THE EQUATIONS' CENSUS, a family at a time: `python sherlock/equations.py ttlib` lists
       the equations written in two or more documents (30 on 9 Dec, bld/sherlock/equations-census.md); for each family,
       which form is TTLib's (the trauma kernel is written e^{-|τ|/τ_k} and e^{-τ/τ_k}, both in soma-field-paper). Copilot
       then cites it everywhere with `{{Eq id}}`.
+      (10 Dec 21:29, the review) DECIDED, a rule: TTLib's form wins, every copy cites `{{Eq id}}` (a family not yet in TTLib
+      goes in first); only the families whose forms mean different things come to the author. Found at once: the trauma
+      kernel, |τ| at soma-field-paper 409 but e^{-τ/τ_k} at 422 and 432 (and G_E ∝ e^{-mτ}): unbounded for τ < 0;
+      the bars back (the Euclidean correlation, 9 Dec), the kernel into TTLib. Copilot, first in the block.
 - [ ] (ISS-132, ISS-090; 10 Dec) THE EXTENSION'S PUBLISHING: the publisher accounts (Visual Studio Marketplace,
       publisher `iti-theory`; Open VSX), its name ("[T]-Theory Explorer" now; with USC and the books perhaps
       "[T]-Theory"), and the big bang's date (Zenodo, t-theory.org, the Marketplace, Neovim, together). The page is ready
       (apps/vscode/README.md, CHANGELOG.md).
-- [ ] (ISS-160, 10 Dec; from ISS-151) THE TIME AXIS against the books: add Köhler and Lewin to it (or say the
+- [x] (ISS-160, 10 Dec; from ISS-151) THE TIME AXIS against the books: add Köhler and Lewin to it (or say the
       Gestalt school is enough); the four eras to a book (mathematics for al-Khwarizmi and Fibonacci, music and arts
       for the avant-garde and Pop Art), or drop them from the axis. The detail in ISS-160 ("The gaps above").
+      (10 Dec 21:42, the review) DECIDED: Köhler and Lewin onto the axis; the four eras a short passage each (al-Khwarizmi and
+      Fibonacci in the mathematics book, the avant-garde and Pop Art in music and arts), Copilot drafts, the author approves.
 - [x] (ISS-120) Push today's commits (U main, Dist, Me); decide on ISS-116's marker in the public
       history (commit 86181e5): rewrite or leave.
       (1 Dec 15:4x, the author's DEV decisions, form 1: everything is pushed; ISS-116's marker left in the history)
@@ -4138,7 +4154,7 @@ other work.
       rest (diagnosis-proof, semantic-db, body-double-tool, swarm-flows, future-domains, ttheory-in-the-sky,
       theory-areas) as the author sees fit.
       (10 Dec: a pointer now; each idea has its proposal under its box in ISS-135, decided there one by one.)
-- [ ] (ISS-126, 27 Nov) the bait (`make -C sherlock fishing`): which open assumptions to fish next; whether
+- [x] (ISS-126, 27 Nov) the bait (`make -C sherlock fishing`): which open assumptions to fish next; whether
       D5-8 carry fields in the bulk (KK-1: then R is below tens of microns) or on a brane; whether the
       budget's fractions are today's values only (COSMO-3), and the missing 1/22 (COSMO-2). Recommendation (27
       Nov, asked for "best effort"): bulk or brane is mostly wording, since the cheatsheet (IV) already holds
@@ -4148,6 +4164,9 @@ other work.
       interpretive). For the mind side: label D5-11 coordinates of the field's state, so Kaluza-Klein is a
       type-level import (P3 §3.3), with no claim of body-sized spatial dimensions that torsion balances would
       exclude.
+      (10 Dec 21:24, the review) DECIDED already: bulk or brane confirmed 1 Dec (the provisional decisions, form 1), the
+      fractions and 1/22 on 9 Dec. "Fish the rest" is Copilot's, first in the block (it changes documents): every open
+      assumption `make -C sherlock fishing` still lists, each finding a fix in ISS-130.
 - [ ] (ISS-126, 27 Nov) add `lib/format/usc-tags.lua` first in the `filters:` of the 25 defaults files (`git
       grep -l "^filters:" -- "*.yaml"`; the nine without unicode-glyphs.lua are books/T-Theory/defaults/
       booklet-html and booklet-pdf and paper/defaults/book, html, lean-appendix, omnibus-royal, omnibus,
@@ -4157,6 +4176,7 @@ other work.
       files (two more than in 27 Nov's count), each by the prefix its own lib/format filters use; the cheatsheet built
       through it (4 pages, unchanged). Left: usctags.py ALLOWED for paper/ and books/, and the full build's compare
       (with the next `make build`).
+      (10 Dec, the review) Copilot's, with the next planned full build (and the registry blackout, ISS-141 box 18).
 - [x] (ISS-127, 27 Nov) The options in the app: start at `start4D`; the missing switches (M-Theory,
       philosophy, clinical psychiatry) as gates in the model first, then in the page.
       (1 Dec 17:2x, the author's DEV decisions) Done: the app starts in plain 4D with the theory's lens off (main.js:
@@ -4171,12 +4191,15 @@ other work.
 - [x] (ISS-127, 27 Nov) Approve or change the two app fixes the visual audit asks for (ISS-127): the places'
       INTERPRETIVE plates in the 3D scene at 4D and 8D, and the dimension buttons' and claim badges' contrast.
       (1 Dec 15:4x, the author's DEV decisions, form 1: probably done: confirmed, ticked)
-- [ ] (ISS-139, 27 Nov) The Field Atlas, Sector V: the path Galactic to Cosmic gains stellar-cluster (the app's route
+- [x] (ISS-139, 27 Nov) The Field Atlas, Sector V: the path Galactic to Cosmic gains stellar-cluster (the app's route
       changes; Copilot's suggestion), or the sector's prose says "the sector's sequence". One word from the author.
       The detail (moved from ISS-139, 9 Dec): the sector calls stellar-cluster to cosmic-web (seven) "the registry
       sequence" of the path, but the path has six (from galactic-disc; stellar-cluster is only on full-atlas); the
       path's way needs an edge stellar-cluster--galactic-disc. Copilot suggests the path, as the sector is the path's
       own chapter.
+      (10 Dec 21:41, the review) DECIDED: the path matches its sector: it gains stellar-cluster and takes the sector's name,
+      "Stellar to Cosmic". Found behind it (the author: "drift? ttlib?"): the sectors and paths are YAML and the count
+      "seven" typed. Copilot: sectors and paths into TTLib (a sector that disagrees with its path a build error).
 
 ### To read
 
@@ -4224,8 +4247,10 @@ other work.
 ### In Neovim
 
 - [ ] (ISS-129, 27 Nov) first use: `usc-vim` on a chat in Me/chats/Inbox, `<space>ui` on a good line.
-- [ ] (ISS-126, 27 Nov) route the threads of the chats that fail the triage (implemented, queued, parked,
+- [x] (ISS-126, 27 Nov) route the threads of the chats that fail the triage (implemented, queued, parked,
       discarded).
+      (10 Dec 21:5x, the review; Copilot's call, reversible) DONE: `chats.py triage`: 0 errors, 0 loose ends; no thread
+      untriaged in any affidavit (Me/chats/affidavits).
 
 ### Done
 
@@ -4298,9 +4323,11 @@ other work.
 - [x] desk: (29 Nov 21:5x, Copilot) ISS-121 (the Televator) and ISS-122 (the rooms) are OPEN with no open box
       left: close both? Copilot's guess: yes (a new box reopens either when wanted).
       (1 Dec 15:4x, the author's DEV decisions, form 1: yes: both closed; their two later boxes moved, time-in-app to ISS-141, holo-screen to ISS-083)
-- [ ] desk: (29 Nov 21:5x, Copilot) The chats' threads now point at an issue that holds them: the boxes that say
+- [x] desk: (29 Nov 21:5x, Copilot) The chats' threads now point at an issue that holds them: the boxes that say
       "queued here from the chats" (`HAL usc issues overnight`). Each: do it there, or route it (implemented,
       parked, discarded). Copilot's guess: read them as they come up in each issue's own work, not in one sitting.
+      (10 Dec 21:5x, the review; Copilot's call, reversible) A practice, not a task: each queued thread is a box in its own
+      issue and counted there (this box counted them twice).
 → desk: (29 Nov 23:4x, Copilot) ISS-135's nine ideas written in on 29 Nov from `usc.py gaps` (the other 16 have their
       guesses in the loose-ends box above). Copilot's guess for each, a word to accept or change: mtheory-counterpoint
       -> ISS-134 (a Background entry beside BRECVEMA); type-cruising -> park; executive-paralysis -> ISS-105 (beside
@@ -4333,10 +4360,16 @@ other work.
       Somatic Field (412 uses, every published title; 5 strays say "Soma Field"), USM the Soma Machine, and a check
       so it cannot drift. And a UAT session at 18:00 with an occupational therapist (uat/sessions/2026-12-01-ot.md:
       the tour for-occupational-therapy, the body map, the changing room, eleven questions).
-- [ ] (from ISS-145) For the author: HAL-UAT's conversation: export it and clear it, or a fresh notebook for H-AL's questions (the
+- [x] (from ISS-145) For the author: HAL-UAT's conversation: export it and clear it, or a fresh notebook for H-AL's questions (the
       vessel's question is ready: Copilot's session, hal-vessel). The final scope check by H-AL waits on it too
       (thread 20261127_033130 hal-scope-check).
-- [ ] (from ISS-145) (30 Nov evening, Copilot; the author: "we need a long term solution here, given their limits and what i have")
+      (10 Dec 21:35, the review) DECIDED: "lets stop using johnsonusm ... its 'mine'"; "HAL-UAT ... its for uat only ...
+      delete it"; "when we start a new round of uat ... it HAS to be new ... thats what a release is". So: every UAT round
+      builds a NEW HAL-UAT notebook from that release's sources (the capped volumes, the chats index), under the default
+      login; the round's record is its Takeout and hal-answers; the old notebook is deleted after. At go-live H-AL's
+      production notebook is built the same way from the released sources. Copilot: the one command that makes a round's
+      notebook and points ask.py, hal_uat.py and the app (hal_notebook_id) at it.
+- [x] (from ISS-145) (30 Nov evening, Copilot; the author: "we need a long term solution here, given their limits and what i have")
       What was found: the error is the conversation, not the sources. NotebookLM keeps one conversation per notebook
       and it only grows; nothing of it is lost by clearing it: the 27 Nov Takeout saved it
       (Me/chats/Inbox/20261008_190711_notebooklm_HAL_UAT.md, 601 KB) and every scripted question's answer is in
@@ -4364,13 +4397,18 @@ other work.
       author's notebook is full (50 of 50): the index replaces or joins one source there, the author's call.)
       (30 Nov 20:3x: `notebooklm login` renewed (default profile). The old notebook's 45 sources are all ready,
       chats-vol01..07 among them: accepted there, so the question is whether it reads past 500,000 words in them.)
-- [ ] desk: (9 Dec 02:2x, Copilot, from ISS-130's dial decision) THE LEAN DIAL ON THE UNIVERSAL MODEL needs one call:
+      (10 Dec 21:35, the review) DECIDED with the box above: a new notebook each round; (0) and (1) answered.
+- [x] desk: (9 Dec 02:2x, Copilot, from ISS-130's dial decision) THE LEAN DIAL ON THE UNIVERSAL MODEL needs one call:
       the universal catalogue is not ordered by length (registry/levels: 14 compact objects 10^3 to 10^10 m, below 13
       stellar's 10^11; 20 the cosmic web 10^26 m, equal to 19 the observable universe), so the registry's lengths in the
       Lean would refute TTheory/Core's `StrictMono characteristicLength` and move the fishing pins (Fishing.Scales,
       Graviton's `dial_needs_18`). Options: (a) the Lean dial follows universal-20-branch (P11's own repair: compact
       objects a branch, 13b), lengths strictly rising; (b) universal-21 as it is, StrictMono refuted and said; (c) the
       lengths stay the uniform 10^{3n-35} and only the names change. Copilot's view: (a). Then ISS-130's dial box.
+      (10 Dec 21:22, the review) SETTLED BY TTLIB ("this should all be lean"): all three readings are Lean, as the
+      author's rule of 28 Nov asks (choices implemented, an option): the dial's uniform lengths, StrictMono proved
+      (TTLib/Core/Basic.lean); P11's branch reading a microtheory (TTLib/Papers/P11.lean, universal-20-branch); the paper's
+      order (universal-21); Contract.lean lists the reader's choice. RG's `Fin 20` and ScaleStep are steps (Step := Fin 20).
 - [ ] (9 Dec, the night) NotebookLM's login has expired again: `apps/instrument/mother/.venv/Scripts/notebooklm login`
       (a browser; docs/agent/HOWTO.md). Until then H-AL and MOTHER cannot be asked (ISS-123's versions wait on it).
 
@@ -5108,6 +5146,11 @@ asked (uat/RC3/hal-adversaries-2026-10-13.md); its corrections are taken in:
 {{Tags area.app, area.books}}
 {{Fields date.created=2026-10-14, date.start=, date.end=, epic=}}
 
+**The author, 10 Dec 21:55 (the review):** ROOTED dropped ("it just adds a barrier that most people won't understand";
+"its a merge anyway, and our settings cover everything"). No mode: every feature visible, a show feature carries an
+ART badge where the evidence labels sit (this is the visualisation, not a claim); features.py checks the badge, not a
+gate. SOMA WORLD goes with it (THE WORLDS stays).
+
 Author, 14 Oct 14:27: the Soma Machine is, by default, science, as it is; everything there
 because it looks good ("non-science, it-looks-cool") moves into presets behind ROOTED, owned by
 the Root Monster. ROOTED is also the place for experimental things: the elevator gets a radio
@@ -5148,6 +5191,8 @@ Jumbo suits big spreads.
       Gallery, SNAP; and the ten "both" features' show skins (the cathedral's neon and stargate, the
       palace's folding walls, the golf ...). Then features.py checks the gate, not only the tag.
 Order (author): after the release.
+      (10 Dec 21:55, the review) CHANGED: no gate; the ART badge on each show feature, features.py checking it. Copilot,
+      now; ROOTED's code and its setting removed, SOMA WORLD with it.
 
 ---
 
@@ -5534,9 +5579,9 @@ off with the labels. Anatomy for the route, sci-fi for the look.
 - [x] (17 Oct night: look.js texScale and hiresCanvas: the cathedral's stone and panels and the tunnel's wall drawn 2x from 1440p, 4x at 4K; the halls' walls are shaders already; the check on the 4K screen is UAT `app-4k`) High resolution: procedural textures (fractal noise, the arachnoid's web) at the
       display's resolution; checked on the author's 4K screen.
 
-## ISS-104: What the inside should show: physical first, then foam, thoughts, thoughts that stay, paths — OPEN
+## ISS-104: What the inside should show: physical first, then foam, thoughts, thoughts that stay, paths — CLOSED
 {{Tags area.app, area.theory, area.sherlock}}
-{{Fields date.created=2026-10-15, date.start=, date.end=, epic=}}
+{{Fields date.created=2026-10-15, date.start=, date.end=2026-12-10, epic=}}
 
 Author, 15 Oct 16:37 (brain dump):
 - Names: [T]-stop (like an f-stop) for the reading under a somagram; a photograph also records
@@ -5589,7 +5634,9 @@ carried by every somagram taken on it.
       and the tubes, the arteries (WAY IN), the ventricles (the cathedral), the way up, the ureter; the walk on
       their own is UAT `app-physical-places`) Step 1, physical only: the atriums and their tubes as places (ISS-103), without the mind
       layers, for UAT on their own.
-- [ ] The author's chat with HAL on the inside (the brief); his take decides the design.
+- [x] The author's chat with HAL on the inside (the brief); his take decides the design.
+      (10 Dec 21:51, the review) SUPERSEDED by ISS-160's architecture (the inside's places typed in the model); H-AL's view,
+      if wanted, a UAT question once stage C is built.
 - [x] (15 Oct, author: "add these checks; as the model develops we need them") The visual
       grammar: registry/visual-grammar.yaml (12 model terms pinned to Lean or a paper, 10 app
       channels pinned to their code), sherlock/visual_grammar.py (`make -C sherlock grammar`,
@@ -5719,6 +5766,8 @@ the brain's EMF, perhaps quantum. Copilot's reading:
       makes matter (renderers/quantum-foam.js); the string's propagator, G(s, s′) as log|s − s′|, is the next
       level's (renderers/string-boundary.js). Left for UAT: whether it reads as "the poke creates a particle"
       without a label saying so.
+
+**Closed 10 Dec 2026 (the review):** every box done; the design is ISS-160's.
 
 ## ISS-105: The Soma Machine as one instrument: the design (the show piece) — OPEN
 {{Tags area.app}}
@@ -5955,7 +6004,9 @@ grammar's three gaps closed by it.
       their size.
 - [x] (16 Oct, checked: who.js NAMES, rooted: SOMA WORLD; the U and the scientist keep THE WORLDS) SOMA WORLD (author 01:05): THE WORLDS' name in ROOTED only, the theme-park edition (ISS-095:
       ROOTED, the unlocked mode); the science mode keeps THE WORLDS. With ROOTED.
-- [ ] Next: the levels view in the shell (fix 4), after the author's walk (UAT, `uat/checklist.yaml`).
+- [x] Next: the levels view in the shell (fix 4), after the author's walk (UAT, `uat/checklist.yaml`).
+      (10 Dec 21:5x, the review; Copilot's call, reversible) Built by ISS-160's stage B (7 Dec, B1: all 31 levels a view, in
+      the shell); the author's look is the UAT's.
 - [~] The art pass (fix 10), starting with the palace (and the cathedral's pale 3D stone). (16 Oct:
       the palace and the cathedral done, to the great hall's standard; the other places next.)
 - [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20260825_025816
@@ -7183,8 +7234,12 @@ the theme instead of inventing notes); 3 the orchestration and the printed score
 - [x] (20 Oct 14:xx: orchestra --themes, `all`: the whole piece on one theme; a synthetic theme through the composer:
       stated, quickened, inverted, lowered, fragmented by the feelings) Step 2: the theme developed by the emotional score (fear fragments it, grief augments and darkens it,
       curiosity inverts it, awe spreads it into canon), one movement on the foam's theme; MIDI and MusicXML; heard in Live.
-- [ ] AUTHOR: is the hook the author's method only, or a feature for users (18 Oct: the Soma Machine generates no
+- [x] AUTHOR: is the hook the author's method only, or a feature for users (18 Oct: the Soma Machine generates no
       notes for others; its free output is information about music)?
+      (10 Dec 21:49, the review) DECIDED: PUBLIC. "what i first use somehow ends up in usm done properly, so why not
+      everyone? catch is you need ableton live ... if its in, its in ... why hide it, only annoys people". The hook is a
+      feature for users: their own voice, developed by the emotional score, in their own Live (the USM shows the way and
+      what it needs; it still writes no notes of its own; reMIDI, as ever, only in a person's own hands).
 - [x] (27 Nov) The chats' threads queued here (`chats.py route`, checked against this issue): 20261020_124851 the-hook and voice-seed, 20261023_202404 voice-to-song, 20261101_161018 voice-orchestra,
       20261113_110301 text-to-song, text-to-song-rule and vocal-models, 20261118_215825 symphony-before-release.
 - [ ] (author, 27 Nov: "look through chats ... there is LOADS on how to do it, and perhaps a conclusion that I must sing
@@ -8096,6 +8151,8 @@ and their verdicts change: that is the witness.
       with it only at 0 and 1. Left: one dial for both, the box below on the dial (the author's).
       (9 Dec) Settled by the dial decision below: the universal model (universal-21), characteristicLength derived
       from it; the cheatsheet's and P21's spans stated in it.
+      (10 Dec 21:22, the review) Left, Copilot, first in the block: the span into TTLib (its ends and 61 decades, a
+      theorem; P21's 60.93 its own value), the seven documents citing `{{Val}}`.
 - [x] P15's title (the OS axioms "for the interacting" field) against its content (two conjectures), at
       its next version. I7.
       (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) Not changed (titles are the
@@ -8164,6 +8221,8 @@ and their verdicts change: that is the witness.
       (10 Dec, Copilot) P21's "nineteen steps" done on 9 Dec (919f907e: twenty steps of 10^3.047 to the top
       level, Ω_Λ unchanged); the counts are TTLib's now (`Level := Fin 21`, `Step := Fin 20`, `{{Val levels}}`,
       `{{Val steps}}`). Left: the scaleNames table and the booklet's map, with the dial (desk).
+      (10 Dec 21:2x, the review) The dial is settled (TTLib's choices): Copilot's now, in the block: P20's scaleNames
+      table and the booklet's map generated from TTLib's levels, not typed. ("Next version" above means now: nothing is out.)
 - [x] (28 Nov, found by the Lean model, ISS-141: TTheory/P2.lean and P4.lean, each a refuted claim) QUANT-EXP-1's
       numbers across P2 and P4. (1) P4 (soma-field-synthesis, "The Experiment") gives the classical baseline as
       T_eff = 0.01; P2, the experiment's own paper, T = 0.02 (P4.baseline). (2) P4's results table gives the quantum
@@ -8450,6 +8509,8 @@ and their verdicts change: that is the witness.
       verification list says so. Built one at a time: UniversalSomaticField, TTheory.P20, EffectSpec,
       CosmologicalConstant, TTheory.P23, TTheory.Books.Common. Left: (2), the lengths and names on the universal model (the desk, ISS-081:
       the catalogue is not ordered by length, a call for the author).
+      (10 Dec 21:2x, the review) The dial is settled by TTLib (its choices); (2) is Copilot's now, with P20's scaleNames table:
+      the names from TTLib's levels, the lengths the dial's.
 - [x] (28 Nov, found by the Lean model, TTheory/P21.lean: refuted) The cosmological constant (P21): (1) "The 7.1%
       agreement between 7/11 and the current Omega_Lambda = 0.6847 is an empirical consistency check": against
       Planck's 0.6847 +- 0.0073 it is more than 6.5 sigma low (Fishing.Cosmology.published_misses), so it is a
@@ -8705,6 +8766,9 @@ and their verdicts change: that is the witness.
       3.8σ, DESY5 4.2σ, DESI + CMB 3.1σ; read from the paper's text), the verdict now "consistent with BAO alone, in
       2.8-4.2σ tension with BAO + CMB + SNe, falsified at 5σ", a correction note in the paper; TTheory/P21's `desi`
       theorem follows; the Gateway booklet's line too. For the author's reading: P21's claim is weaker, honestly.
+- [ ] (10 Dec, the review) FISH THE REST, Copilot: every open assumption `make -C sherlock fishing` lists (Seismic's
+      b ∝ Δλ/T, WKB's exp(-2S) called an amplitude, the pre-verbal at large k ...), each finding fixed in Lean and the
+      documents, before the big bang.
 
 ## ISS-131: Writing up USC: what it did, how it works, how to use it — CLOSED
 {{Tags area.sherlock, area.papers, area.books}}
@@ -8747,6 +8811,11 @@ backtest chapter, docs/USF.md and docs/USM.md); what is left is the author's rea
 ## ISS-132: EPIC: the big bang: three products, one package (USF, USM, USC) — IN-PROGRESS
 {{Tags area.release, area.app, area.sherlock}}
 {{Fields date.created=2026-11-27, date.start=2026-11-27, date.end=, epic=ISS-132-big-bang}}
+
+**The author, 10 Dec 21:18 (the review):** the big bang is Monday morning, 14 Dec, everything "finished" as far as can be.
+The order: whatever could change the documents comes first (a stronger Sherlock: NextKB's frames, the QP influences,
+Moriarty searching in Lean, controlled English, the `sherlock` binary), so its findings land before anything is frozen;
+then what only shows them.
 
 **Author, 27 Nov 16:49:** "originally we just had the paper/book release to zenodo and the app on the web,
 t-theory.org. very much a big bang ... releasing sherlock to vscode marketplace and neovim equiv. now, those
@@ -8816,6 +8885,7 @@ Plan (each a box; the AUTHOR's are on the desk, ISS-081):
       history, not theory; spine "[T] The Evolution"; its own build), both `pending-upload`, in both mirrors, then
       `make generate` (generate_mk.py writes their targets beside the books' `evolution` and `background`). Copilot's
       recommendation: yes to both, as written.
+      (10 Dec 21:45, the review) Decided with ISS-134's Book 0 box: The Evolution Book 0, Background the course's companion.
 - [x] (27 Nov) Queued here: 20261106_155243 outreach (after the release: comments off, pull requests on, a chat channel).
 - [ ] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261106_155243
       outreach: the author's, after the release.
@@ -9039,6 +9109,10 @@ the chats are full of, and what a course reader lacks.
       without the domain template); the course points to it as well; in the volumes it opens Vol I only if
       Lulu's 800 pages allow, else it stands alone. The Evolution stays outside the series (history, not
       theory). AUTHOR: confirm.
+      (10 Dec 21:45, the review) DECIDED (the author: "background is really for the course ... phase dot compressed is
+      naturally book 0"): The Evolution is Book 0 of the series (its origin, not a sixteenth domain: no G-ID, scale or
+      field notes; spine "[T] 0 The Evolution"); Background is the course's companion volume (built and registered with
+      the course, cited from its chapters). Copilot: the moves, books.yaml, the fractal manifest, PAPERS.yaml via TTLib.
 - [x] (27 Nov) Queued here: 20260807_144656 public-notebook and 20260807_144833 ask-the-theory ('come and ask the
       theory': a public notebook with a few sources instead of fifty).
 - [x] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
@@ -10056,6 +10130,16 @@ map) build on TTLib's concepts; ISS-160 (the app as an interpreter) and ISS-139 
       both ways in the HTML; an entry's plot form, so `{{Visualize ... eq=id}}` draws from it; NotebookLM's
       diagrams linked with H-AL's provenance, never in the library.
 - [ ] TTLib 5. The public library at the release (moved from ISS-140): a Lake package, doc-gen4's pages, diagrams.
+- [ ] TTLib 17. TYPED CONSTANTS, EVERYWHERE (the author, 10 Dec 21:39, on Sector V's "seven": "cant we check for things
+      like this everywhere? random constants? ... checking for tex/math markup is perhaps the easiest"): (1) a typed count,
+      a number before what the model counts (levels, steps, scales, sectors, paths, papers, modes, books, decades) not a
+      `{{Val}}` (Moriarty's count-typed DOT closes); (2) a constant in math (`$...$`) not an `{{Eq}}` or `{{Val}}`, each a
+      candidate TTLib value. Python finds the candidates, Lean decides against TTLib; the findings fixed family by
+      family. With it: the Atlas's sectors and paths into TTLib (Sector V first).
+- [ ] TTLib 18. THE REGISTRY BLACKOUT (the author, 21:41: "rename the registry on a full build and see what breaks ...
+      before a planned full build"): one command moves registry/ aside, runs the full build, lists what fails, restores
+      it whatever happens; each failure is a reader of YAML that should read TTLib (the app's content reads usm.yaml until
+      ISS-160: listed apart). Run before each planned full build; in docs/agent/HOWTO.md.
 
 **The spec** (pointed to, not copied): Me/chats 20261118_215825 (Sherlock as a Lean DSL, `Sherlock/DSL.lean` and
 `Sherlock/Model/`: entity, claim, analogy, cyc_rule, cite_check; cyc_rule replacing Cyc/ + gen_rules.py, cite_check
@@ -10226,6 +10310,9 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       (TTheory/Experiments/ControlledEnglish.lean); not built: frame and model extraction, QP and analogical processing
       in Lean. MERGED here (9 Dec, the end-of-night review): G9's box for the thread (which had absorbed G1's), the
       same thread three times.
+      (10 Dec 21:1x, checked) Built: (1) the FrameNet translations in Lean (Tools/Semtrans.lean, Lexicon.lean; semtrans.py
+      takes them from Lean), (5) the vocabulary checked in Lean (vocabcheck). Not built: (2) the QP frames as typed
+      influences, (3) the analogy functor, (4) NuLex, WordNet, VerbNet; claims checked through the frames. NOW (the review).
 - [ ] (author, 28 Nov 00:00: "look for nextkb ap, 23 November 2026 ... Modeling QP ... Modeling AP ... read that one
       carefully") Me/chats 20261123_171439, the fullest statement of the spec: QP in Lean (a sign algebra, processes
       as structures, I+/I-/qprop+/qprop- as Aesop rules, landmarks, envisionment); AP in Lean (SME as structural
@@ -10286,6 +10373,8 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
           all (22 Nov).
       (12) Lean to LaTeX under semantic keys, one artefact per key so Make stays incremental (23 Nov).
 - [ ] Moriarty in Lean: the attacker that searches for refutations (and for microtheory combinations with no instance).
+      (10 Dec 21:1x, checked) Built: seven of Moriarty's faults checked by Lean. Not built: Moriarty itself is Python that
+      plants faults; the Lean search for refutations and for microtheory combinations with no instance. NOW (the review).
 - [ ] The aso: to cyc: functor: the Somatic Field Ontology mapped to OpenCyc's concepts; where it will not map is a
       finding ("morphism friction": a hidden dualist assumption in the prose).
 - [x] (27 Nov 23:5x) The generator's first step, in Lean (no Python): sherlock/Tools/CycCensus.lean, a compiled
@@ -10323,6 +10412,8 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
 - [ ] Controlled English, next: verbs (OWL properties), cardinality; the words resolved through NextKB's lexicon
       to OpenCyc's constants; the generated microtheories verbalised (the fact names read as ACE); P1's abstract
       in controlled English against its claims.
+      (10 Dec 21:1x, checked) Built: ACE's class and individual sentences at compile time (TTLib/Experiments/
+      ControlledEnglish.lean). Not built: verbs, cardinality, the lexicon's words. NOW (the review).
 - [x] (28 Nov 00:4x) Sanity check asked by the author ("this is getting more complicated ... in the right
       direction?"). Offered: one full P1 slice first, new ideas parked. The author's decision: keep going broadly
       as now; all of it (USC in Lean) in the December release.
@@ -10618,6 +10709,8 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       Fixed on the way: `usctags.py check` overwrote usc.txt with its tag errors alone (dropping the bait and
       coverage findings the editors read); it writes tags.txt now.
 - [ ] The binary: `lean_exe sherlock` (`--json`, `--lsp`); the editors call it.
+      (10 Dec 21:1x, checked) Built: twelve Lean executables (semtrans, lexicon, usm, audio, cycids, kbindex, vocabcheck ...).
+      Not built: the one `sherlock` binary with `--json` and `--lsp` (the LSP is Python, usc_lsp.py). NOW (the review).
 - [ ] The YAML and the app's data generated from the model; `Usm` reads it.
 - [x] (30 Nov, meta-Sherlock's G9: named only by its routing box; Copilot's triage, a best guess) 20261127_033130
       model-t-theory: built. The levels and [T]-Theory as a Lean model (TTheory/).
@@ -12873,13 +12966,17 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       its licence: private or publishable), and the SCORE as the clock a journey runs on, MUSIC a renderer of it (MIDI
       to Ableton) beside the app, the film and the atlas. To put to H-AL once the architecture is cleaner (the chats on
       the film's origins and its music).
-- [ ] (6 Dec 21:4x) THE WHOLE WORKFLOW IN ONE LINE (the author: "if we can get ALL we've done in a line like that, we
+- [x] (6 Dec 21:4x) THE WHOLE WORKFLOW IN ONE LINE (the author: "if we can get ALL we've done in a line like that, we
       have done well"). Copilot's proposal, for the author to confirm (also the draft's section 0):
       thoughts → chats → USC → md + config + Lean (= USF) → USM (model → generators → renderers) → papers · books ·
       atlas · app · tours · film · music → Dist → readers → thoughts; USC also a rail beside every arrow (it checks
       each step: the chats into issues and claims, the claims against OpenCyc, the site map, the app's audit, the
       release check). The print side (papers, books) is rendered from USF's sources directly (make, pandoc, Lua),
       not through the USM's model; the atlas is where the two meet (a book that renders the model).
+      (10 Dec 21:45, the review) CONFIRMED ("its ok"), updated for TTLib: thoughts → chats → USC → TTLib (Lean, the theory:
+      USF) → the documents cite it (md) · the USM's model reads it (model → generators → renderers) → papers · books ·
+      atlas · app · tours · film · music → Dist → readers → thoughts; USC a rail beside every arrow. Copilot: into the
+      draft's section 0 and README.
 - [x] (6 Dec 21:3x) THE AUTHOR: D-10 was only an example: no page tweaks now; first the correct app model, then
       REBUILD THE LOT from it. And a rule from using the app: WHEREVER I AM, AN ESCAPE ROUTE. In a film there can be no
       menu, but there can be the floating taskbar: "just make sure there is something there ... that's what I mean by

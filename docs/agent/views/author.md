@@ -33,7 +33,6 @@ sort: manual
 - ISS-135
 - ISS-081: the boxes that say "queued here
 - ISS-081: route the threads of the chats
-- ISS-081: add `lib/format/usc-tags.lua`
 - ISS-081: decide on ISS-116's marker
 - ISS-120: ISS-116's marker
 - ISS-081: ISS-121 (the Televator) and ISS-122
@@ -41,7 +40,7 @@ sort: manual
 - ISS-052: other buildings next door
 - ISS-105: after the author's walk
 
-## DEV 2 · The theory and the papers' words (decide now; the edits at each paper's next version)
+## DEV 2 · The theory and the papers' words (decide now; the edits now, before the big bang)
 - ISS-130: The memory kernel
 - ISS-130: Ω_Λ = 7/11
 - ISS-130: The scale range
