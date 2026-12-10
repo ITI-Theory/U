@@ -20,7 +20,7 @@ import numpy as np
 
 U = Path(__file__).resolve().parents[2]
 OUT = U / "bld" / "before-after"
-LEAN = (U / "TTLib" / "Reading.lean").read_text(encoding="utf-8")
+LEAN = (U / "TTLib" / "Chapters" / "Reading.lean").read_text(encoding="utf-8")
 ROW = r'\| "([a-z-]+)" => \.(\w+)'
 
 

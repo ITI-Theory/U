@@ -58,7 +58,7 @@ machine-verified in Lean 4 using Mathlib and Physlib.
 $$\mathrm{SomaField} \;\equiv\; \sum_{(\sigma\,:\,\mathrm{Scale}_{21})} \mathrm{Substrate}(\sigma)$$
 
 where $\mathrm{Substrate}(\sigma) : \mathrm{Type}$ is the physical substrate at scale $\sigma$.
-The base space is the 20-point scale hierarchy; each fiber is a field configuration.
+The base space is the {{Val levels}}-point scale hierarchy; each fiber is a field configuration.
 
 **The Zoom Operator** — dependent type constructor between adjacent fibers:
 

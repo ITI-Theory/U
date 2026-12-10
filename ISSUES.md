@@ -8164,7 +8164,7 @@ and their verdicts change: that is the witness.
       (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) The cheatsheet's 20-scale map says
       it: gravity's k is the cosmic one (σ ≥ 18, k ≈ H₀/c); a local k would be a graviton mass the waves exclude
       (Fishing.Graviton).
-- [ ] The scale range: cheatsheet 7 (10²⁶ m, 61 orders), the Lean (10²⁵ m, 60), P21 (19 steps, 60.93
+- [x] The scale range: cheatsheet 7 (10²⁶ m, 61 orders), the Lean (10²⁵ m, 60), P21 (19 steps, 60.93
       decades); and in the Lean `scaleNames` against `characteristicLength` (they agree only at levels 0
       and 1) and the stale "Eleven orders of magnitude" header (dev, UniversalSomaticField.lean). CS2;
       `Fishing.Scales`.
@@ -8176,6 +8176,9 @@ and their verdicts change: that is the witness.
       from it; the cheatsheet's and P21's spans stated in it.
       (10 Dec 21:22, the review) Left, Copilot, first in the block: the span into TTLib (its ends and 61 decades, a
       theorem; P21's 60.93 its own value), the seven documents citing `{{Val}}`.
+      (10 Dec 23:0x, Copilot) DONE: the span in TTLib (TTLib/Concepts/Scale.lean: `foamExponent` -35, `cosmicWebExponent` 26,
+      `span_decades` = 61 a theorem; the dial's uniform 10^25 and P21's 60.93 named as other quantities); six places cite
+      `{{Val decades}}` (P11, the thesis preamble twice, the booklet, the textbook twice).
 - [x] P15's title (the OS axioms "for the interacting" field) against its content (two conjectures), at
       its next version. I7.
       (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) Not changed (titles are the
@@ -8246,6 +8249,11 @@ and their verdicts change: that is the witness.
       `{{Val steps}}`). Left: the scaleNames table and the booklet's map, with the dial (desk).
       (10 Dec 21:2x, the review) The dial is settled (TTLib's choices): Copilot's now, in the block: P20's scaleNames
       table and the booklet's map generated from TTLib's levels, not typed. ("Next version" above means now: nothing is out.)
+      (10 Dec 23:0x, Copilot) P20's table DONE: its rows cite `{{Level id}}` (TTLib/Concepts/Levels.lean, the universal
+      model's order, levels.json); six of its ten positions had been wrong (7 for the brain's 6, 15 for the halo's 16 ...).
+      The booklet's "20-point" base space fixed (21, cited). Left: the booklet's section V map, an older twenty-row ladder
+      (Dyadic, Community, Regional, National, Civilisational, Species): rewritten on the universal model, each level's
+      substrate and memory time from the registry's levels, generated, not typed.
 - [x] (28 Nov, found by the Lean model, ISS-141: TTheory/P2.lean and P4.lean, each a refuted claim) QUANT-EXP-1's
       numbers across P2 and P4. (1) P4 (soma-field-synthesis, "The Experiment") gives the classical baseline as
       T_eff = 0.01; P2, the experiment's own paper, T = 0.02 (P4.baseline). (2) P4's results table gives the quantum
@@ -8505,7 +8513,7 @@ and their verdicts change: that is the witness.
       squeezed into 20, with the ion-channel slip). To do: both brought to the universal one (P20 in this release,
       ScaleStep with its proofs kept; the booklet's map generated from registry/models/universal-21.yaml); every
       document names its model, its counts checked in Lean against it.
-- [ ] (28 Nov, found by the Lean model, TTheory/P20.lean: refuted) The Universal Somatic Field (P20) and its Lean:
+- [x] (28 Nov, found by the Lean model, TTheory/P20.lean: refuted) The Universal Somatic Field (P20) and its Lean:
       (1) "For fixed x, x' -> G(x, x') [= e^{ik|x-x'|}/(4pi|x-x'|)] satisfies the SHO equation d2G/dx'2 + k^2 G =
       delta(x' - x)": the 3D G satisfies the radial equation G'' + k^2 G = -(2/r) G' (proved), not the
       oscillator's (refuted at k = 1, r = pi). The oscillator is the 1D sin(k|x|)/(2k), which greens_fn_is_SHO
@@ -8534,6 +8542,8 @@ and their verdicts change: that is the witness.
       the catalogue is not ordered by length, a call for the author).
       (10 Dec 21:2x, the review) The dial is settled by TTLib (its choices); (2) is Copilot's now, with P20's scaleNames table:
       the names from TTLib's levels, the lengths the dial's.
+      (10 Dec 23:0x, Copilot) (2) DONE: P20's table cites each level's position and name from TTLib (`{{Level id}}`), the
+      lengths the dial's; all four parts done.
 - [x] (28 Nov, found by the Lean model, TTheory/P21.lean: refuted) The cosmological constant (P21): (1) "The 7.1%
       agreement between 7/11 and the current Omega_Lambda = 0.6847 is an empirical consistency check": against
       Planck's 0.6847 +- 0.0073 it is more than 6.5 sigma low (Fishing.Cosmology.published_misses), so it is a

@@ -1,6 +1,7 @@
 id: galactic-to-cosmic
-label: Galactic to Cosmic
+label: Stellar to Cosmic
 nodes:
+- stellar-cluster
 - galactic-disc
 - galactic-halo
 - galaxy-cluster
@@ -8,10 +9,11 @@ nodes:
 - observable-universe
 - cosmic-web
 edges:
+- stellar-cluster--galactic-disc
 - galactic-disc--galactic-halo
 - galactic-halo--galaxy-cluster
 - galaxy-cluster--cosmic-filaments
 - cosmic-filaments--observable-universe
 - observable-universe--cosmic-web
-purpose: 'From a galaxy disc and its dark halo to clusters, filaments, and the observable universe: gravitational response
+purpose: 'From a stellar cluster, through a galaxy disc and its dark halo to clusters, filaments, and the observable universe: gravitational response
   on the largest scales.'

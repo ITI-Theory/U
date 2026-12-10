@@ -953,7 +953,7 @@ def field_form(equation: str) -> str:
 
 
 def annotate_forms(levels: list[dict[str, Any]]) -> None:
-    lean = REPO_ROOT / "TTLib" / "Reading.lean"
+    lean = REPO_ROOT / "TTLib" / "Chapters" / "Reading.lean"
     src = lean.read_text(encoding="utf-8") if lean.exists() else ""
     block = lambda start, end: src[src.find(start):src.find(end, src.find(start))] if start in src else ""
     row = r'\| "([a-z-]+)" => \.(\w+)'
@@ -1199,7 +1199,7 @@ def load_hubs(level_ids: set[str]) -> dict[str, Any]:
 
 MEDIA = ("gas", "surface", "liquid", "solid", "plasma", "vacuum", "particle")
 # TTLib/Chapters/Reading.lean's floorResponseExp (ISS-142: the damping per floor, gamma = 2/tau), read here so the two agree
-LEAN_RESPONSE = {k: int(v) for k, v in re.findall(r'\| "([a-z-]+)" => (-?\d+)', (REPO_ROOT / "TTLib" / "Reading.lean").read_text(encoding="utf-8").split("def floorResponseExp", 1)[1].split("| _ =>", 1)[0])}
+LEAN_RESPONSE = {k: int(v) for k, v in re.findall(r'\| "([a-z-]+)" => (-?\d+)', (REPO_ROOT / "TTLib" / "Chapters" / "Reading.lean").read_text(encoding="utf-8").split("def floorResponseExp", 1)[1].split("| _ =>", 1)[0])}
 
 
 def load_strata(levels: list[dict[str, Any]]) -> dict[str, Any]:

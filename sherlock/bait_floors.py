@@ -16,7 +16,7 @@ import re
 from pathlib import Path
 
 U = Path(__file__).resolve().parents[1]
-LEAN = U / "TTLib" / "Reading.lean"
+LEAN = U / "TTLib" / "Chapters" / "Reading.lean"
 OUT = U / "bld" / "sherlock" / "bait-floors.md"
 FISH = U / "sherlock" / "Fishing"
 ROW = r'\| "([a-z-]+)" => \.(\w+)'
@@ -65,7 +65,7 @@ def main() -> int:
     for k in ("screened", "massless", "oscillating"):
         group = [f for f in floors if form.get(f) == k]
         out.append(f"- **{k}** ({len(group)}): {', '.join(group)}")
-    web = U / "TTLib" / "MTheoryWeb.lean"
+    web = U / "TTLib" / "Chapters" / "MTheoryWeb.lean"
     if web.exists():
         out += ["", "## 4. The fields M-theory has and T-Theory does not (TTLib/Chapters/MTheoryWeb.lean)", "",
                 "`MTheoryWeb.t-to-m`: the dimensions and the metric are matched; the 3-form and the gravitino are not "
