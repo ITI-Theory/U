@@ -5589,7 +5589,7 @@
    "fate": "discarded",
    "month": "202611",
    "chat": "20261127_033130",
-   "reason": "answered in the chat: what holds is the visualisation contract (TTLib/Contract.lean: the app shows the model), not the app proving the theory",
+   "reason": "answered in the chat: what holds is the visualisation contract (TTLib/Core/Contract.lean: the app shows the model), not the app proving the theory",
    "topics": [
     "SomaMachine",
     "TTLib"
@@ -7720,7 +7720,7 @@
    "id": "t:20261207_003800:scientific-name",
    "kind": "idea",
    "label": "scientific-name",
-   "title": "A scientific name and a paragraph of what the USM is: a somatic-phenomenological synthesizer, a multiscale phenomenological instrument, a phenomenological flight simulator (taglines: 'from the inner body to the cosmos'). Phenomenology in both senses: in physics, a theory carried to what is observed; of the mind, the structure of first-person experience. The chat's '[T]-Theory isomorphic with Heterotic M-theory' to be said as the Lean model has it (TTLib/MTheoryWeb.lean): the eleven dimensions in a type-level round trip, the limbic axis as M-theory's interval (the heterotic E8 x E8), the metric kept; not the 3-form, the gravitino or supersymmetry; not by itself a physical equivalence. The author: be careful; more than simple visualisation, not too much more",
+   "title": "A scientific name and a paragraph of what the USM is: a somatic-phenomenological synthesizer, a multiscale phenomenological instrument, a phenomenological flight simulator (taglines: 'from the inner body to the cosmos'). Phenomenology in both senses: in physics, a theory carried to what is observed; of the mind, the structure of first-person experience. The chat's '[T]-Theory isomorphic with Heterotic M-theory' to be said as the Lean model has it (TTLib/Chapters/MTheoryWeb.lean): the eleven dimensions in a type-level round trip, the limbic axis as M-theory's interval (the heterotic E8 x E8), the metric kept; not the 3-form, the gravitino or supersymmetry; not by itself a physical equivalence. The author: be careful; more than simple visualisation, not too much more",
    "product": "USF",
    "fate": "queued",
    "month": "202612",
@@ -12523,115 +12523,115 @@
    }
   ],
   "modules": {
-   "TTLib.P1": [
+   "TTLib.Papers.P1": [
     "limbic",
     "amygdala"
    ],
-   "TTLib.P1.Cyc": [
+   "TTLib.Papers.P1.Cyc": [
     "hippocampus",
     "atl"
    ],
-   "TTLib.P2": [
+   "TTLib.Papers.P2": [
     "limbic",
     "amygdala"
    ],
-   "TTLib.P3": [
+   "TTLib.Papers.P3": [
     "default",
     "tpj"
    ],
-   "TTLib.P4": [
+   "TTLib.Papers.P4": [
     "control",
     "dlpfc"
    ],
-   "TTLib.P5": [
+   "TTLib.Papers.P5": [
     "attention",
     "ips"
    ],
-   "TTLib.P6": [
+   "TTLib.Papers.P6": [
     "salience",
     "insula"
    ],
-   "TTLib.P7": [
+   "TTLib.Papers.P7": [
     "salience",
     "insula"
    ],
-   "TTLib.P8": [
+   "TTLib.Papers.P8": [
     "attention",
     "ips"
    ],
-   "TTLib.P9": [
+   "TTLib.Papers.P9": [
     "somatomotor",
     "a1"
    ],
-   "TTLib.P10": [
+   "TTLib.Papers.P10": [
     "hippocampus",
     "hippocampus"
    ],
-   "TTLib.P11": [
+   "TTLib.Papers.P11": [
     "visual",
     "dorsal"
    ],
-   "TTLib.P12": [
+   "TTLib.Papers.P12": [
     "salience",
     "acc"
    ],
-   "TTLib.P13": [
+   "TTLib.Papers.P13": [
     "limbic",
     "amygdala"
    ],
-   "TTLib.P14": [
+   "TTLib.Papers.P14": [
     "control",
     "dlpfc"
    ],
-   "TTLib.P15": [
+   "TTLib.Papers.P15": [
     "control",
     "dlpfc"
    ],
-   "TTLib.P16": [
+   "TTLib.Papers.P16": [
     "visual",
     "dorsal"
    ],
-   "TTLib.P17": [
+   "TTLib.Papers.P17": [
     "default",
     "mpfc"
    ],
-   "TTLib.P18": [
+   "TTLib.Papers.P18": [
     "default",
     "tpj"
    ],
-   "TTLib.P19": [
+   "TTLib.Papers.P19": [
     "default",
     "tpj"
    ],
-   "TTLib.P20": [
+   "TTLib.Papers.P20": [
     "attention",
     "ips"
    ],
-   "TTLib.P21": [
+   "TTLib.Papers.P21": [
     "attention",
     "ips"
    ],
-   "TTLib.P22": [
+   "TTLib.Papers.P22": [
     "attention",
     "ips"
    ],
-   "TTLib.P23": [
+   "TTLib.Papers.P23": [
     "default",
     "pcc"
    ],
-   "TTLib.P24": [
+   "TTLib.Papers.P24": [
     "attention",
     "ips"
    ],
-   "TTLib.P25": [
+   "TTLib.Papers.P25": [
     "control",
     "frontopolar"
    ],
-   "TTLib.P26": [
+   "TTLib.Papers.P26": [
     "somatomotor",
     "a1"
    ],
-   "TTLib.SH1": [
+   "TTLib.Papers.SH1": [
     "control",
     "dlpfc"
    ],
@@ -12639,11 +12639,11 @@
     "default",
     "pcc"
    ],
-   "TTLib.Atlas": [
+   "TTLib.Machine.Atlas": [
     "visual",
     "v1"
    ],
-   "TTLib.Hall": [
+   "TTLib.Machine.Hall": [
     "visual",
     "v1"
    ],
@@ -12651,27 +12651,27 @@
     "default",
     "tpj"
    ],
-   "TTLib.ScaleTime": [
+   "TTLib.Chapters.ScaleTime": [
     "cerebellum",
     "cerebellum"
    ],
-   "TTLib.Reading": [
+   "TTLib.Chapters.Reading": [
     "attention",
     "ips"
    ],
-   "TTLib.Browser": [
+   "TTLib.Machine.Browser": [
     "control",
     "dlpfc"
    ],
-   "TTLib.MTheoryWeb": [
+   "TTLib.Chapters.MTheoryWeb": [
     "attention",
     "ips"
    ],
-   "TTLib.CompactSpace": [
+   "TTLib.Chapters.CompactSpace": [
     "attention",
     "ips"
    ],
-   "TTLib.P3Rows": [
+   "TTLib.Papers.P3Rows": [
     "default",
     "tpj"
    ],

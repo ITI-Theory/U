@@ -3,6 +3,7 @@
 
 affidavit "atlas-theory-3" "The Field Atlas: The zoom operator and scale" document "BOOK"
   source "Part2/book/field-atlas/theory/3-zoom-operator-and-scale.md" frozen "6d2eb62" blob "6589efb559471925fe5eec32d67ba3b2d1983505"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/atlas-theory-3.yaml"
 
   claim Z1
     quote "The registry currently contains thirty-one levels from quantum foam to cosmic web." lines [9] kind internalCount

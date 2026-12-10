@@ -3,6 +3,7 @@
 
 affidavit "ttheory-course-m3" "[T]-Theory: A Course, Accumulation" document "COURSE"
   source "Part2/book/field-atlas-textbook/chapters/m3-accumulation.md" frozen "d297d0d" blob "b79ddb2ba8a35c92ec2e00779aebb6c3dd42fad7"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-m3.yaml"
 
   claim A1
     quote "$I = 3.83 \\times 10^{26}/2.81 \\times 10^{23} = 1360\\,\\mathrm{W\\,m^{-2}}$." lines [170] kind crossPaper

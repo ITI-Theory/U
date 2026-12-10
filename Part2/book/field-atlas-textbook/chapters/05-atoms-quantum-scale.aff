@@ -3,6 +3,7 @@
 
 affidavit "ttheory-course-ch05" "[T]-Theory: A Course, Atoms" document "COURSE"
   source "Part2/book/field-atlas-textbook/chapters/05-atoms-quantum-scale.md" frozen "b57f1e8" blob "8eb550fe545f0bec30200ce1d3adb1f42ef684aa"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-ch05.yaml"
 
   claim Q1
     quote "$E = 13.606\\,(1/4 - 1/9) = 13.606\\times0.13889 = 1.8897\\,\\mathrm{eV}$, so $\\lambda = 1239.84/1.8897 = 656.11\\,\\mathrm{nm}$." lines [76] kind internalArithmetic

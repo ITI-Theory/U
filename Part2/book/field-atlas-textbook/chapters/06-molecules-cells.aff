@@ -3,6 +3,7 @@
 
 affidavit "ttheory-course-ch06" "[T]-Theory: A Course, Molecules and Cells" document "COURSE"
   source "Part2/book/field-atlas-textbook/chapters/06-molecules-cells.md" frozen "b57f1e8" blob "16618ad566006e5c15240a861a373f8ee3221162"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-ch06.yaml"
 
   claim C1
     quote "$50/96.5 = 0.52\\,\\mathrm{eV}$ per molecule, and $0.52/0.0267 = 19$, so one ATP delivers about $19\\,k_BT$." lines [30] kind internalArithmetic

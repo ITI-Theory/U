@@ -3,6 +3,7 @@
 
 affidavit "ttheory-course-ch04" "[T]-Theory: A Course, Zooming" document "COURSE"
   source "Part2/book/field-atlas-textbook/chapters/04-zooming.md" frozen "9d88bd6" blob "a0065699a2f355d5bdc48952bc35c03575138e05"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-ch04.yaml"
 
   claim Z1
     quote "The Field Atlas walks through thirty-one levels, from the atom to the cosmic web," lines [5] kind crossPaper

@@ -79,7 +79,7 @@ def check_outputs() -> None:
         bare = []
         for line in text.splitlines():
             for m in BARE.finditer(line):
-                # a Lean name, not a reference: TTLib.P11, P2.Record (a line broken inside TTLib.P2.Record)
+                # a Lean name, not a reference: TTLib.Papers.P11, P2.Record (a line broken inside TTLib.Papers.P2.Record)
                 if line[max(0, m.start() - 1):m.start()] == "." or LEAN_TAIL.match(line, m.end()):
                     continue
                 window = line[max(0, m.start() - 25): m.end() + 25]

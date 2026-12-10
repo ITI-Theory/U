@@ -3,6 +3,7 @@
 
 affidavit "ttheory-course-ch02" "[T]-Theory: A Course, Response" document "COURSE"
   source "Part2/book/field-atlas-textbook/chapters/02-response-greens-resonance.md" frozen "d297d0d" blob "4975375418a481b424da90b2233f5f1a4f512c5a"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-ch02.yaml"
 
   claim R1
     quote "$\\gamma = 2.0/(2\\times0.50) = 2.0\\,\\mathrm{s^{-1}}$, so $\\zeta = 2.0/20.0 = 0.10$ and $Q = 5.0$." lines [40] kind internalArithmetic

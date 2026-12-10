@@ -1,35 +1,40 @@
 /-
-  DyadicField.lean — The Dyadic Propagator
-
-  The soma-field model so far describes a single person's emotional field.
-  The dyadic propagator extends this to two coupled soma-fields:
-  the therapist–client dyad, or any two persons in relational contact.
-
-  Core claim (DyadicPropagatorExists):
-    The coupled dyadic system has its own propagator G_AB(λ), whose poles
-    are the *shared modes* of the two fields — the emotional states that
-    become available to both persons through the coupling.
-
-    This formalises Porges' co-regulation: the therapist's regulated
-    ventral-vagal state is a shared attractor pole accessible to the client
-    via the dyadic coupling.
-
-  Architecture:
-    FieldA, FieldB   — the two individual 8-dimensional soma-fields
-    J                — inter-field coupling matrix (8×8)
-    DyadicState      — combined 16-dimensional state (A ⊕ B)
-    dyadicEnergy     — Hopfield energy of the combined system
-    dyadicPropagatorMatrix — (λ·I₁₆ − W_AB), W_AB = block [W8, J; Jᵀ, W8]
-
-  Status: definitions and theorems, no `sorry` (the last ones closed in October 2026).
-  This file is the foundation for the SQ (social intelligence quotient)
-  row in the IQ/EQ/AQ/SQ table of soma-field-patient-pov.md.
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
 -/
 
 import SomaField
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.Ring.Basic
 
+/-!
+# The Dyadic Propagator
+
+The soma-field model so far describes a single person's emotional field.
+The dyadic propagator extends this to two coupled soma-fields:
+the therapist–client dyad, or any two persons in relational contact.
+
+Core claim (DyadicPropagatorExists):
+  The coupled dyadic system has its own propagator G_AB(λ), whose poles
+  are the *shared modes* of the two fields — the emotional states that
+  become available to both persons through the coupling.
+
+  This formalises Porges' co-regulation: the therapist's regulated
+  ventral-vagal state is a shared attractor pole accessible to the client
+  via the dyadic coupling.
+
+Architecture:
+  FieldA, FieldB   — the two individual 8-dimensional soma-fields
+  J                — inter-field coupling matrix (8×8)
+  DyadicState      — combined 16-dimensional state (A ⊕ B)
+  dyadicEnergy     — Hopfield energy of the combined system
+  dyadicPropagatorMatrix — (λ·I₁₆ − W_AB), W_AB = block [W8, J; Jᵀ, W8]
+
+Status: definitions and theorems, no `sorry` (the last ones closed in October 2026).
+This file is the foundation for the SQ (social intelligence quotient)
+row in the IQ/EQ/AQ/SQ table of soma-field-patient-pov.md.
+-/
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- COMBINED DIMENSION
@@ -54,7 +59,6 @@ def mkDyadic (a b : Field8) : DyadicState
     if h : k < 8 then a ⟨k, h⟩
     else b ⟨k - 8, by have : N8 = 8 := rfl; have : N16 = 16 := rfl; omega⟩
 
-
 -- ════════════════════════════════════════════════════════════════════════════
 -- INTER-FIELD COUPLING
 -- ════════════════════════════════════════════════════════════════════════════
@@ -77,7 +81,6 @@ private noncomputable def jOff (a b : Nat) : ℝ :=
   | 0, 0 => 3/10 | 1, 1 => 1/4 | 3, 3 => 7/20 | 5, 5 => 1/5 | _, _ => 0
 
 noncomputable def J (i j : Fin N8) : ℝ := jOff i.val j.val
-
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- DYADIC ENERGY AND DYNAMICS
@@ -122,7 +125,6 @@ noncomputable def runDyadic (s₀ : DyadicState) (dt : ℝ) : Nat → DyadicStat
   | 0     => s₀
   | n + 1 => dyadicStep (runDyadic s₀ dt n) dt
 
-
 -- ════════════════════════════════════════════════════════════════════════════
 -- THE DYADIC PROPAGATOR
 -- ════════════════════════════════════════════════════════════════════════════
@@ -137,7 +139,6 @@ noncomputable def dyadicPropagatorMatrix (ev : ℝ) (i j : Fin N16) : ℝ :=
     perceptible activity in the corresponding dimension. -/
 def coRegulated (s : DyadicState) (i : Fin N8) : Prop :=
   perceptible (dyadicA s) i ∧ perceptible (dyadicB s) i
-
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- ℝ LAYER — block-matrix structure over ℝ for formal proofs
@@ -323,7 +324,6 @@ theorem dyadic_energy_coupling_lowers
     dyadicEnergy (mkDyadic a b) ≤ energy8 a + energy8 b := by
   rw [mkDyadic_eq, dyadicEnergy_eq, energy8_eq, energy8_eq]
   exact dyadic_energy_coupling_lowers_ℝ a b ha hb
-
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- DEMO

@@ -3,12 +3,12 @@ Copyright (c) 2026 Alistair Johnson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
-import TTLib.Claims
+import TTLib.Core.Claims
 
 /-!
 # Experiment (ISS-141): OpenCyc as native Lean, two ways, on P1's vocabulary
 
-The same NextKB facts as `TTLib/P1/Cyc.lean` (which keeps OpenCyc as strings inside an opaque
+The same NextKB facts as `TTLib/Papers/P1/Cyc.lean` (which keeps OpenCyc as strings inside an opaque
 `Holds`, every fact an axiom, Aesop searching them: 8 minutes for four queries over
 UniversalVocabularyMt), written natively. Exploratory: what reads well, what the compiler catches,
 what it costs.

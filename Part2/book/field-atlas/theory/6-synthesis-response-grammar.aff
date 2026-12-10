@@ -3,6 +3,7 @@
 
 affidavit "atlas-theory-6" "The Field Atlas: Synthesis: the response grammar" document "BOOK"
   source "Part2/book/field-atlas/theory/6-synthesis-response-grammar.md" frozen "f294c1a" blob "84d414937b45f6a720f90581fd99bb96a52c04d1"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/atlas-theory-6.yaml"
 
   claim Y1
     quote "Lean theorem `omega_dm_fraction` proves $\\Omega_{DM}=3/11$ inside the declared model\"" lines [56] kind internalCount

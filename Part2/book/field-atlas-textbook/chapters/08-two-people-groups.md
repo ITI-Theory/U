@@ -182,7 +182,7 @@ In the programme's dyadic model, the coupling links Safety to Safety with $J = 0
 
 The co-identification paper models therapeutic attunement as coupling of this kind [@P3]: two eight-mode landscapes joined by $J$ into a sixteen-dimensional one, whose response has poles both at each person's own modes and at new coupled modes that belong to the pair. In the language of @ch:atoms, the coupled poles are the pair's shared resonances; the paper reads them as co-regulated states, available to both people only through the coupling. The swarm paper extends the same propagator to many agents [@P19], and @ch:flocks follows it to flocks.
 
-The Lean file `DyadicField.lean` states that, for non-negative states and non-negative $J$, coupling never raises the combined energy, the conclusion of @ex:groups-shared-calm. The main theorem's proof is complete, including the supporting lemma that splits the sixteen-dimensional sum into its four blocks (its last `sorry` closed in October 2026), so the result is `kernel-verified`: ordinary algebra, now checked by the kernel [@D2].
+The Lean file `DyadicField.lean` states that, for non-negative states and non-negative $J$, coupling never raises the combined energy, the conclusion of @ex:groups-shared-calm. The main theorem's proof is complete, including the supporting lemma that splits the sixteen-dimensional sum into its four blocks (its last `sorry` closed in {{When no-real-sorry}}), so the result is `kernel-verified`: ordinary algebra, now checked by the kernel [@D2].
 
 | Claim | Label |
 |:--|:--|

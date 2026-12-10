@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Books.Common
-import TTLib.P14
-import TTLib.P15
-import TTLib.P22
-import TTLib.P24
+import TTLib.Papers.P14
+import TTLib.Papers.P15
+import TTLib.Papers.P22
+import TTLib.Papers.P24
 
 /-!
 # Physics · the fractal programme's physics volume
@@ -34,9 +34,9 @@ def c1 : Claim where
 def c2 : Claim where
   id := "Physics.ledger-2"
   text := "The affective finite model uses Hopfield energy $H(e)=-\\tfrac12 e^\\top W e-b^\\top e$."
-  statement := P2.cRecap.statement
+  statement := Papers.P2.cRecap.statement
 
-instance [h : Witness P2.cRecap] : Witness c2 := .of h.proof
+instance [h : Witness Papers.P2.cRecap] : Witness c2 := .of h.proof
 
 opaque row4 : Prop
 
@@ -55,15 +55,15 @@ def c5 : Claim where
 def c6 : Claim where
   id := "Physics.ledger-6"
   text := "OS results are imported OSforGFF theorem applications to the Gaussian free field."
-  statement := P14.cGFF.statement
+  statement := Papers.P14.cGFF.statement
 
-instance [h : Witness P14.cGFF] : Witness c6 := .of h.proof
+instance [h : Witness Papers.P14.cGFF] : Witness c6 := .of h.proof
 
 def c7 : Claim where
   id := "Physics.ledger-7"
   text := "Identifying that Gaussian free field with the physical USF is an interpretive model \
       step."
-  statement := P14.Identification
+  statement := Papers.P14.Identification
 
 opaque row12 : Prop
 
@@ -77,9 +77,9 @@ def c13 : Claim where
   text := "With $H_0=67.36$, P21 gives \
       $\\Lambda_{\\mathrm{USF}}\\approx1.01\\times10^{-52}\\,\\mathrm{m}^{-2}$ versus \
       $\\Lambda_{\\mathrm{obs}}\\approx1.09\\times10^{-52}\\,\\mathrm{m}^{-2}$."
-  statement := P21.cNumbers.statement
+  statement := Papers.P21.cNumbers.statement
 
-instance [h : Witness P21.cNumbers] : Witness c13 := .of h.proof
+instance [h : Witness Papers.P21.cNumbers] : Witness c13 := .of h.proof
 
 def c14 : Claim where
   id := "Physics.ledger-14"
@@ -103,22 +103,22 @@ def c16 : Claim where
   id := "Physics.ledger-16"
   text := "Dark-matter clustering, neutrality, and pressurelessness depend on local-geometry and \
       KK assumptions."
-  statement := P22.cPressureless.statement
+  statement := Papers.P22.cPressureless.statement
 
 def c17 : Claim where
   id := "Physics.ledger-17"
   text := "$W_8=(6/5)I_8+\\delta W$ with traceless $\\delta W$ is an algebraic decomposition."
-  statement := P24.cDecomposition.statement
+  statement := Papers.P24.cDecomposition.statement
 
-instance [h : Witness P24.cDecomposition] : Witness c17 := .of h.proof
+instance [h : Witness Papers.P24.cDecomposition] : Witness c17 := .of h.proof
 
 def c18 : Claim where
   id := "Physics.ledger-18"
   text := "The 48.4 per cent symmetry-breaking number is model-specific to the chosen BRECVEMA \
       matrix."
-  statement := P24.cNorms.statement
+  statement := Papers.P24.cNorms.statement
 
-instance [h : Witness P24.cNorms] : Witness c18 := .of h.proof
+instance [h : Witness Papers.P24.cNorms] : Witness c18 := .of h.proof
 
 opaque row21 : Prop
 
@@ -163,8 +163,8 @@ def ledger : List (List Label × Claim) :=
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ P1.claims ++ P2.claims ++ P20.claims ++ P11.claims ++ P21.claims ++
-  P22.claims ++ P24.claims ++ P14.claims ++ P15.claims
+  ledger.map (·.2) ++ Papers.P1.claims ++ Papers.P2.claims ++ Papers.P20.claims ++ Papers.P11.claims ++ Papers.P21.claims ++
+  Papers.P22.claims ++ Papers.P24.claims ++ Papers.P14.claims ++ Papers.P15.claims
 
 #status claims
 

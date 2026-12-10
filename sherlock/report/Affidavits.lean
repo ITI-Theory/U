@@ -97,6 +97,8 @@ def symbolic (r : Record) : List String := Id.run do
   unless r.symbols.isEmpty do out := out ++ [s!"  symbols {pairList r.symbols}"]
   unless r.constants.isEmpty do out := out ++ [s!"  constants {strList r.constants}"]
   unless r.leanFiles.isEmpty do out := out ++ [s!"  lean {strList r.leanFiles}"]
+  if let some w := r.written then out := out ++ [s!"  written {esc w}"]
+  if let some (who, day) := r.attested then out := out ++ [s!"  attested {esc who} on {esc day}"]
   for e in r.equations do
     out := out ++ ["", s!"  equation {e.id} quote {esc e.quote} lines {e.lines}" ++
       ((e.cites.map (s!" cites {esc ·}")).getD "") ++ s!" twin {esc e.twin}" ++
@@ -184,6 +186,9 @@ def symbolic (r : Record) : List String := Id.run do
   let held := preds.filter (!·.against.isEmpty)
   let met := preds.filter fun c => ["confirmed", "consistent"].contains c.verdict
   let broke := preds.filter (·.verdict == "contradicted")
+  let attested := rs.toList.filter (·.attested.isSome)
+  let written := rs.toList.filter (·.written.isSome)
+  IO.println s!"provenance: {written.length} of {rs.size} say who wrote them; {attested.length} attested by the author"
   IO.println s!"predictions: {preds.length}, each with its falsifier; {held.length} held against an observation; \
     {met.length} met, {broke.length} falsified, {preds.length - met.length - broke.length} open"
   IO.println s!"affidavits: {rs.size} documents, {claims} claims; values: {qs.size} quantities, {differ} differ; \

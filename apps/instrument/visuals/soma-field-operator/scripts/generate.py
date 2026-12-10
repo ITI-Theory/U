@@ -287,10 +287,10 @@ def load_registry() -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[di
             if not isinstance(rhyme, dict) or rhyme.get("motion") not in ("sliding-plates", "debris-ring") \
                     or rhyme.get("with") not in known or rhyme.get("with") == level_id or not rhyme.get("note"):
                 errors.append(f"{path.relative_to(REPO_ROOT)}: rhyme needs motion (sliding-plates | debris-ring), with (another level id) and note")
-        lean_tau = LEAN_RESPONSE.get(level_id)  # ISS-142: TTLib/Reading.lean's floorResponseExp copies response_time
+        lean_tau = LEAN_RESPONSE.get(level_id)  # ISS-142: TTLib/Chapters/Reading.lean's floorResponseExp copies response_time
         rt = re.match(r"10\^(-?\d+) s$", str(level.get("response_time", "")))
         if lean_tau is not None and (not rt or int(rt.group(1)) != lean_tau):
-            errors.append(f"{path.relative_to(REPO_ROOT)}: response_time {level.get('response_time')} differs from TTLib/Reading.lean's floorResponseExp ({lean_tau})")
+            errors.append(f"{path.relative_to(REPO_ROOT)}: response_time {level.get('response_time')} differs from TTLib/Chapters/Reading.lean's floorResponseExp ({lean_tau})")
         if level.get("medium") not in MEDIA:  # ISS-158: the state of matter the vessel moves through at this level
             errors.append(f"{path.relative_to(REPO_ROOT)}: medium must be one of {', '.join(MEDIA)}")
         level["resolved_sources"] = resolve_sources(level.get("sources", []), papers)
@@ -936,7 +936,7 @@ def textbook_label_levels() -> tuple[dict[str, str], dict[str, str]]:
     return level_of, chapter_of
 
 
-# The master equation's sign by floor (TTLib/Reading.lean, the author 1 Dec: "so it's auto?"): a level's form is
+# The master equation's sign by floor (TTLib/Chapters/Reading.lean, the author 1 Dec: "so it's auto?"): a level's form is
 # read off its own equation; for the model's floors it must agree with the Lean table, which is the source.
 FORM_RULES = [
     ("screened", [r"e\^\{-m", r"-\\lambda\^\{-2\}", r"\\nabla\^2-k"]),
@@ -963,12 +963,12 @@ def annotate_forms(levels: list[dict[str, Any]]) -> None:
     for level in levels:
         form = field_form(str(level.get("equation", "")))
         if level["id"] in table and table[level["id"]] != form:
-            wrong.append(f"{level['id']}: its equation reads {form}, TTLib/Reading.lean says {table[level['id']]}")
+            wrong.append(f"{level['id']}: its equation reads {form}, TTLib/Chapters/Reading.lean says {table[level['id']]}")
         level["form"] = table.get(level["id"], form)
         if level["id"] in ranks:
             level["rank"] = ranks[level["id"]]
     if wrong:
-        raise SystemExit("the sign by floor disagrees with the Lean (TTLib/Reading.lean):\n  " + "\n  ".join(wrong))
+        raise SystemExit("the sign by floor disagrees with the Lean (TTLib/Chapters/Reading.lean):\n  " + "\n  ".join(wrong))
 
 
 def load_currents() -> dict[str, Any]:
@@ -1198,7 +1198,7 @@ def load_hubs(level_ids: set[str]) -> dict[str, Any]:
 
 
 MEDIA = ("gas", "surface", "liquid", "solid", "plasma", "vacuum", "particle")
-# TTLib/Reading.lean's floorResponseExp (ISS-142: the damping per floor, gamma = 2/tau), read here so the two agree
+# TTLib/Chapters/Reading.lean's floorResponseExp (ISS-142: the damping per floor, gamma = 2/tau), read here so the two agree
 LEAN_RESPONSE = {k: int(v) for k, v in re.findall(r'\| "([a-z-]+)" => (-?\d+)', (REPO_ROOT / "TTLib" / "Reading.lean").read_text(encoding="utf-8").split("def floorResponseExp", 1)[1].split("| _ =>", 1)[0])}
 
 

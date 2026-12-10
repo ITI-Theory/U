@@ -1,36 +1,42 @@
 /-
-  BRECVEMAField.lean — Typed 8D→7D BRECVEMA to CompactX7 Isomorphism
-
-  This file closes the "String placeholder" gap in the USF codebase:
-  it provides a TYPED link between the 8-dimensional BRECVEMA emotional
-  field (SomaField.lean) and the 7-dimensional compact sector X₇
-  (MTheoryIsomorphism.lean: CompactX7 = PropagatorSpace3D × LimbicAxis1D × CortexSpace3D).
-
-  The 8→7 reduction:
-    AestheticJudgement (index 7) is identified as the GAUGE MODE —
-    the integrated evaluative scalar that measures the full somatic response.
-    Fixing it (gauge-fixing) reduces 8D BRECVEMA to 7D SomaticVacuumSector,
-    which maps isomorphically to CompactX7.
-
-  Mechanism ↔ M-theory correspondence:
-    BS(0), RE(1), EC(2)  →  Propagator D₅₋₇  (automatic/brainstem mechanisms)
-    CO(3)                →  Limbic Axis D₈    (social contagion; body-mind boundary)
-    VI(4), EM(5), ME(6)  →  Cortex D₉₋₁₁     (cognitive/top-down mechanisms)
-    AJ(7)               →  GAUGE MODE         (integrated aesthetic evaluation)
-
-  The gauge hypothesis (STEP 3 — open research problem):
-    AJ is the gauge mode IF AND ONLY IF the AJ row of W has zero sum:
-    ∑ j, W AJ j = 0
-    This would mean AJ couples to all other modes symmetrically and carries
-    no net "directional" emotional content — it only measures the integrated
-    field. Identifying whether W8 (SomaField.lean) satisfies this constraint
-    is the research problem that closes Problem 2 (G₂ derivation).
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
 -/
 
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Fin.Basic
 import SomaField
 import MTheoryIsomorphism
+
+/-!
+# Typed 8D→7D BRECVEMA to CompactX7 Isomorphism
+
+This file closes the "String placeholder" gap in the USF codebase:
+it provides a TYPED link between the 8-dimensional BRECVEMA emotional
+field (SomaField.lean) and the 7-dimensional compact sector X₇
+(MTheoryIsomorphism.lean: CompactX7 = PropagatorSpace3D × LimbicAxis1D × CortexSpace3D).
+
+The 8→7 reduction:
+  AestheticJudgement (index 7) is identified as the GAUGE MODE —
+  the integrated evaluative scalar that measures the full somatic response.
+  Fixing it (gauge-fixing) reduces 8D BRECVEMA to 7D SomaticVacuumSector,
+  which maps isomorphically to CompactX7.
+
+Mechanism ↔ M-theory correspondence:
+  BS(0), RE(1), EC(2)  →  Propagator D₅₋₇  (automatic/brainstem mechanisms)
+  CO(3)                →  Limbic Axis D₈    (social contagion; body-mind boundary)
+  VI(4), EM(5), ME(6)  →  Cortex D₉₋₁₁     (cognitive/top-down mechanisms)
+  AJ(7)               →  GAUGE MODE         (integrated aesthetic evaluation)
+
+The gauge hypothesis (STEP 3 — open research problem):
+  AJ is the gauge mode IF AND ONLY IF the AJ row of W has zero sum:
+  ∑ j, W AJ j = 0
+  This would mean AJ couples to all other modes symmetrically and carries
+  no net "directional" emotional content — it only measures the integrated
+  field. Identifying whether W8 (SomaField.lean) satisfies this constraint
+  is the research problem that closes Problem 2 (G₂ derivation).
+-/
 
 namespace SomaField.BRECVEMA
 

@@ -160,6 +160,6 @@ Lean, or weaken the label); *contradicted*, a claim the model refutes.
 ## Reproducing it
 
     lake build TTLib                 # the model (module by module after a change to Claims or Labels)
-    lake env lean TTLib/Census.lean  # the papers' states, claim by claim
-    lake env lean TTLib/Export.lean  # bld/usc/model.json, which this report is laid out from
+    lake env lean TTLib/Tools/Census.lean  # the papers' states, claim by claim
+    lake env lean TTLib/Tools/Export.lean  # bld/usc/model.json, which this report is laid out from
     make -C sherlock verification      # this report

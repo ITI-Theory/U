@@ -3,6 +3,7 @@
 
 affidavit "atlas-sector-5" "The Field Atlas: Sector V: Stellar to Cosmic" document "BOOK"
   source "Part2/book/field-atlas/sectors/5-stellar-to-cosmic.md" frozen "8d19285" blob "9d1cb5c516a8d568857847c7ebeaaa4a8b637034"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/atlas-sector-5.yaml"
 
   claim S1
     quote "Its path label is **Galactic to Cosmic**, and its registry sequence is stellar-cluster," lines [7] kind internalCount

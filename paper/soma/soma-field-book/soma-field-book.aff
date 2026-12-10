@@ -9,6 +9,7 @@ affidavit "soma-field-book" "A Voyage into Trauma: The Soma-Field Theory of Emot
   source "paper/soma/soma-field-book/soma-field-book.md" frozen "3c97a44" blob "b3b33253c13b21588185bbff581088f10ad3477e"
   microtheories ["SomaFieldBookMt" ↦ "draft readings from the book's explanatory claims"]
   constants ["SFB-BodySignal", "SFB-Emotion", "SFB-SomaField", "SFB-GeologicalCrossSection"]
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/soma-field-book.yaml"
 
   claim SFB1
     quote "24% of the coupling matrix is trauma-formed" lines [1174, 1175, 1176, 1177, 1178, 1185, 1186] kind internalArithmetic

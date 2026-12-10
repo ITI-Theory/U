@@ -9,6 +9,7 @@
 
 affidavit "usf-euclidean-qft" "The Universal Somatic Field as a Euclidean Quantum Field Theory: Osterwalder–Schrader Axiom Verification via Lean 4" document "P14"
   source "paper/soma/usf-euclidean-qft/usf-euclidean-qft.md" frozen "641f3b4" blob "3265b48e41866a1358c311e925cc6b7c6b3dc04e"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/usf-euclidean-qft.yaml"
 
   claim E1
     quote "all five Osterwalder" lines [10, 67, 68, 69, 70, 72, 138, 139, 209, 211, 212, 213, 214, 215, 314] kind internalCount

@@ -10,6 +10,7 @@
 
 affidavit "ttheory-phenomena" "The [T]-Theory Phenomena: Self-Propagating Field Dynamics and the Cultural Programme" document "P23"
   source "paper/soma/ttheory-phenomena/ttheory-phenomena.md" frozen "8e84de3" blob "94b8385d2a1af6a7024217283bd5298176859864"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-phenomena.yaml"
 
   claim H1
     quote "\\Omega_\\mathrm{DM} = 3/11" lines [13] kind crossPaper

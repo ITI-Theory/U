@@ -10,6 +10,10 @@ every scale from the cosmos to a single thought. Papers, books, a Field Atlas, L
 an app. Every claim carries its label: proved in Lean, derived under stated assumptions,
 interpretive, or speculative.
 
+Three products, one package: **USF**, the theory (the papers and books, and the theory as a Lean
+library); **USM**, the Soma Machine (the theory made visible, from the whole person to the cosmos);
+and **USC**, the Universal Semantic Compiler (Sherlock: what documents claim, checked in Lean).
+
 ## Ask the theory first
 
 Before the app, ask the theory itself:

@@ -144,7 +144,7 @@ def main():
             got = book_spans(name.split(".")[2], l)
         elif name == "TTLib.Course.ledger":
             got = text_spans(l, COURSE, ["chapters", "parts", "appendices", "."])
-        elif name == "TTLib.Atlas.ledger":
+        elif name == "TTLib.Machine.Atlas.ledger":
             got = text_spans(l, ATLAS, ["front", "theory", "voyage", "sectors", "back", "figures", "."])
         else:
             continue

@@ -10,8 +10,8 @@ import Lean
 
 The templates a claim's numbers are checked by, over exact rationals: `eq`, `ne`, `lt`; `sum x₁ … xₙ s`
 (x₁ + … + xₙ = s); `diff a b d` (a − b = d); `rel-between x ref lo hi` (lo ≤ |x − ref| / ref < hi);
-`monotone`, `not-monotone`. One definition, used by the `.aff` language (`Affidavits/DSL.lean`) and by
-`Tools/Checks.lean` (the YAML's checks, until they are retired).
+`monotone`, `not-monotone`. One definition, used by the `.aff` language (`Affidavits/DSL.lean`), which adds
+each check as a kernel-checked theorem.
 -/
 
 namespace Sherlock

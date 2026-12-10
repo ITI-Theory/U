@@ -7,7 +7,7 @@ import UniversalSomaticField
 import Fishing.Gravity
 import Fishing.KleinGordon
 import Fishing.KaluzaKlein
-import TTLib.Equation
+import TTLib.Core.Equation
 
 /-!
 # The master equation (TTLib equations)

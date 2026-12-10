@@ -3,6 +3,7 @@
 
 affidavit "ttheory-physics" "[T]-Theory: Physics" document "BOOK-physics"
   source "books/T-Theory/physics/book-physics.md" frozen "8743f5e" blob "e9f07659e257c1270ef49fa7e8f1a7a291cc9eb0"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-physics.yaml"
 
   claim Y1
     quote "{{Visualize | propagators-compactification-and-derivation | type-decomposition:soma | whole=\"$M_{11}$\"; parts=\"$M_4$=4, $P_3$=3, $L_1$=1, $C_3$=3\"; expect_total=11 }} The eleven dimensions of the equation above by their parts: spacetime $M_4$, the propagator $P_3$, the limbic axis $L_1$, and the cortex $C_3$. The program checked that they add up to 11." lines [131, 133, 135] kind internalArithmetic

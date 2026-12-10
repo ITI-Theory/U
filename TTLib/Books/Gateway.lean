@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Books.Common
-import TTLib.P3
-import TTLib.P22
+import TTLib.Papers.P3
+import TTLib.Papers.P22
 
 /-!
 # The Gateway · *The Green Propagator*
@@ -55,9 +55,9 @@ def cAttractors : Claim where
   id := "Gateway.attractors"
   text := "Emotional states can be modelled as attractors in a Hopfield-style energy landscape \
     (P1: the field never rises without noise; P3: Hopfield descent, imported)."
-  statement := P1.cDownhill.statement ∧ P3.cDescent.statement
+  statement := Papers.P1.cDownhill.statement ∧ Papers.P3.cDescent.statement
 
-instance [h : Witness P1.cDownhill] [g : Witness P3.cDescent] : Witness cAttractors :=
+instance [h : Witness Papers.P1.cDownhill] [g : Witness Papers.P3.cDescent] : Witness cAttractors :=
   .of ⟨h.proof, g.proof⟩
 
 def cTraumaWells : Claim where
@@ -75,9 +75,9 @@ def cFractions : Claim where
   id := "Gateway.fractions"
   text := "The cosmological fractions 7/11 and 3/11 are model-derived comparisons under \
     assumptions; 3/11 matches a measured density within a few per cent (P21, P22)."
-  statement := P21.cPartition.statement ∧ P22.cFractions.statement
+  statement := Papers.P21.cPartition.statement ∧ Papers.P22.cFractions.statement
 
-instance [h : Witness P21.cPartition] [g : Witness P22.cFractions] : Witness cFractions :=
+instance [h : Witness Papers.P21.cPartition] [g : Witness Papers.P22.cFractions] : Witness cFractions :=
   .of ⟨h.proof, g.proof⟩
 
 def cCorrelates : Claim where
@@ -90,9 +90,9 @@ def cCoidentification : Claim where
   id := "Gateway.co-identification"
   text := "Mathematical co-identification imports structure only when strict matching criteria \
     hold (P3: dimensional compatibility is not sufficient)."
-  statement := P3.cNotSufficient.statement
+  statement := Papers.P3.cNotSufficient.statement
 
-instance [h : Witness P3.cNotSufficient] : Witness cCoidentification := .of h.proof
+instance [h : Witness Papers.P3.cNotSufficient] : Witness cCoidentification := .of h.proof
 
 def cCrossScale : Claim where
   id := "Gateway.cross-scale"
@@ -135,7 +135,7 @@ def ledger : List (List Label × Claim) :=
 #labels ledger
 
 /-- The book's claims: its ledger, and P11's (included whole). -/
-def claims : List Claim := ledger.map (·.2) ++ P11.claims
+def claims : List Claim := ledger.map (·.2) ++ Papers.P11.claims
 
 #status claims
 

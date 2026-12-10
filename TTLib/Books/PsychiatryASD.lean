@@ -4,11 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Books.Common
-import TTLib.P5
-import TTLib.P7
-import TTLib.P12
-import TTLib.P13
-import TTLib.P18
+import TTLib.Papers.P5
+import TTLib.Papers.P7
+import TTLib.Papers.P12
+import TTLib.Papers.P13
+import TTLib.Papers.P18
 
 /-!
 # Psychiatry and autism · the fractal programme's volume
@@ -36,10 +36,10 @@ def c2 : Claim where
   id := "PsychiatryASD.ledger-2"
   text := "FM-HN reduces to baseline parameters at zero limbic modulation in \
       `LimbicHopfield.correspondence_principle`."
-  statement := P13.cCorrespondence.statement
+  statement := Papers.P13.cCorrespondence.statement
 
-instance [h : Witness P13.cCorrespondence] : Witness c2 := .of h.proof
-instance [r : Refutation P13.cCorrespondence] : Refutation c2 := .of r.disproof
+instance [h : Witness Papers.P13.cCorrespondence] : Witness c2 := .of h.proof
+instance [r : Refutation Papers.P13.cCorrespondence] : Refutation c2 := .of r.disproof
 
 def c3 : Claim where
   id := "PsychiatryASD.ledger-3"
@@ -106,10 +106,10 @@ def c10 : Claim where
 def c11 : Claim where
   id := "PsychiatryASD.ledger-11"
   text := "Subthreshold affect can be modelled by a field amplitude below report threshold."
-  statement := P1.cSubPerceptual.statement
+  statement := Papers.P1.cSubPerceptual.statement
 
-instance [h : Witness P1.cSubPerceptual] : Witness c11 := .of h.proof
-instance [r : Refutation P1.cSubPerceptual] : Refutation c11 := .of r.disproof
+instance [h : Witness Papers.P1.cSubPerceptual] : Witness c11 := .of h.proof
+instance [r : Refutation Papers.P1.cSubPerceptual] : Refutation c11 := .of r.disproof
 
 opaque row12 : Prop
 
@@ -212,7 +212,7 @@ def ledger : List (List Label × Claim) :=
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ P13.claims ++ P18.claims ++ P7.claims ++ P12.claims ++ P2.claims ++ P5.claims
+  ledger.map (·.2) ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P7.claims ++ Papers.P12.claims ++ Papers.P2.claims ++ Papers.P5.claims
 
 #status claims
 

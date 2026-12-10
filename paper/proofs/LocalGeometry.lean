@@ -1,27 +1,34 @@
 /-
-  LocalGeometry.lean — Compact Geometry Gate (Local Gate)
-
-  Upgrades two vacuous axioms in G2Compactification.lean:
-    axiom dm_gauge_coupling_zero    := True   →  theorem (PROVED by rfl)
-    axiom rs_gauge_brane_localisation := True →  theorem (from typed local axiom)
-
-  Pattern: LocalGR.lean — typed structures, explicit local axioms with honest
-  proof-obligation comments, then gate theorems proved from them.
-
-  The key insight for dm_gauge_coupling_zero:
-    gaugeCoupling is DEFINED as 0, reflecting the product-manifold factorisation
-    M₁₁ = M₄ × X₇. A field φ : M₃ → ℝ has no X₇ fiber indices; its overlap
-    with any A : X₇ → ℝ is zero by construction. Proof: rfl.
-
-  Axiom chain for rs_gauge_brane_localisation:
-    g2_implies_hw_compactification  (G₂ holonomy → consistent HW orbifold, Berger)
-    hw_zero_mode_4d_coupling        (HW zero mode → finite positive 4D coupling)
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
 -/
+
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Matrix.Basic
 import MTheoryIsomorphism
+
+/-!
+# Compact Geometry Gate (Local Gate)
+
+Upgrades two vacuous axioms in G2Compactification.lean:
+  axiom dm_gauge_coupling_zero    := True   →  theorem (PROVED by rfl)
+  axiom rs_gauge_brane_localisation := True →  theorem (from typed local axiom)
+
+Pattern: LocalGR.lean — typed structures, explicit local axioms with honest
+proof-obligation comments, then gate theorems proved from them.
+
+The key insight for dm_gauge_coupling_zero:
+  gaugeCoupling is DEFINED as 0, reflecting the product-manifold factorisation
+  M₁₁ = M₄ × X₇. A field φ : M₃ → ℝ has no X₇ fiber indices; its overlap
+  with any A : X₇ → ℝ is zero by construction. Proof: rfl.
+
+Axiom chain for rs_gauge_brane_localisation:
+  g2_implies_hw_compactification  (G₂ holonomy → consistent HW orbifold, Berger)
+  hw_zero_mode_4d_coupling        (HW zero mode → finite positive 4D coupling)
+-/
 
 namespace SomaField.LocalGeometry
 

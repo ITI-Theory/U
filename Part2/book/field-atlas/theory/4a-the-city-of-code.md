@@ -17,7 +17,7 @@ Into the tower of UniversalSomaticField, the hub of the programme: its declarati
 :::
 
 ::: {.plate id="city-floor"}
-A floor of that tower: `greens_fn_is_SHO`, which until October 2026 proved only `True` and now proves the classical Green's-function identity of the oscillator (`kernel-verified`).
+A floor of that tower: `greens_fn_is_SHO`, which until {{When no-true-theorem}} proved only `True` and now proves the classical Green's-function identity of the oscillator (`kernel-verified`).
 :::
 
 ::: {.plate id="city-beams"}

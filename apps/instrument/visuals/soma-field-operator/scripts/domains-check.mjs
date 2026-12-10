@@ -1,4 +1,4 @@
-// domains-check.mjs: the academic browser in the app (domains.js, public/model/layers.json; ISS-141, TTLib/Browser.lean).
+// domains-check.mjs: the academic browser in the app (domains.js, public/model/layers.json; ISS-141, TTLib/Machine/Browser.lean).
 // With no domain on there is no panel; switching domains on shows exactly those domains' layers at the level in view
 // (nothing outside D), each level its own rows; and the view is untouched (non-interference on the screen: the render
 // state and the address the same with the domains on as off). ?domains= opens with them on. Screenshots

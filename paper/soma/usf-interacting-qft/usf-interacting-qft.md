@@ -198,7 +198,7 @@ theorem below_critical (k κ W : ℝ) (h : κ * W < k ^ 2) :
 ```
 
 `μ_GFF` takes the dimension first, and the effective mass's positivity is an
-instance. This is checked in the programme's Lean model (`TTLib.P15.below_critical`)
+instance. This is checked in the programme's Lean model (`TTLib.Papers.P15.below_critical`)
 and closes Obligations 1–2 for the single-component case; moving it into
 `USF_OSAxioms.lean` is a copy. The quadratic multi-component case needs the
 product of independent GFF measures; a quartic lift needs new machinery not yet
@@ -213,7 +213,7 @@ theory is critical. In USF terms this is the *trauma attractor transition*:
 below $\kappa_c$ the field is in the Gaussian (healthy) phase with unique
 vacuum; at $\kappa_c$ the correlation length diverges. Above $\kappa_c$ the quadratic
 action has negative mass$^2$ and is unbounded below: it has no minimum, so no attractor
-(`TTLib.P15.no_attractor`). A trauma basin needs a quartic term that bounds the
+(`TTLib.Papers.P15.no_attractor`). A trauma basin needs a quartic term that bounds the
 action again, such as the double well of `LimbicTunnel.lean`; with it, above $\kappa_c$
 the symmetry breaks and the field settles into one of the wells. That lift is the
 $\phi^4$ programme of section 5.
@@ -240,7 +240,7 @@ stated Lean 4 formalisation.
 
 **Reduced (this paper):** the single-component Hopfield USF below critical
 coupling reduces to a positive effective mass, checked in the programme's Lean
-model (`TTLib.P15.below_critical`); the multi-component quadratic theory reduces
+model (`TTLib.Papers.P15.below_critical`); the multi-component quadratic theory reduces
 the same way, mode by mode.
 
 **Open:** OS axioms for a quartic Hopfield lift (the one a trauma phase needs) require the full Glimm–Jaffe

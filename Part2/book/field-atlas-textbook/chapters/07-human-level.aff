@@ -3,6 +3,7 @@
 
 affidavit "ttheory-course-ch07" "[T]-Theory: A Course, The Human Level" document "COURSE"
   source "Part2/book/field-atlas-textbook/chapters/07-human-level.md" frozen "b57f1e8" blob "3565e1cadc573387b1477dcd99e0985a35a664dc"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-ch07.yaml"
 
   claim H1
     quote "so at $x = \\pm1$, $k = 8\\Delta U = 8$ and $\\tau = 1/8 = 0.125$. Halving the barrier halves the curvature, so $\\tau$ doubles to $0.25$." lines [40] kind internalArithmetic

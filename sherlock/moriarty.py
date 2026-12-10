@@ -4,7 +4,9 @@
     python sherlock/moriarty.py hedge-dropped
 
 Each fault changes one file in the working copy; the battery of fast checks runs before (the
-baseline) and after; the fault is caught when any check's result changes. The file is restored
+baseline) and after; the fault is caught when any check's result changes. A fault may name its own check
+(`check: {run: [[cmd ...] ...], pattern: ...}`, for the Lean ones: an affidavit, TTLib), run before, after and once
+more when the file is restored, so what it built is rebuilt from the original. The file is restored
 whatever happens. Writes bld/sherlock/moriarty.md: the catch rate, and each miss, a DOT.
 """
 from __future__ import annotations
@@ -55,6 +57,13 @@ def measure(extra: list[str]) -> dict[str, str]:
     return result
 
 
+def own(check: dict) -> str:
+    """A fault's own check: its pattern's last match in the output, and the exit code."""
+    out, code = run(check["run"])
+    found = re.findall(check.get("pattern", r"(error)"), out)
+    return f"{found[-1] if found else '-'} exit {code}"
+
+
 def apply(fault: dict, text: str) -> str:
     if "append" in fault:
         return text + fault["append"]
@@ -78,16 +87,23 @@ def main(argv: list[str]) -> int:
     for fault in faults:
         path = U / fault["file"]
         original = path.read_bytes()
+        before = dict(base)
+        if fault.get("check"):
+            before["own"] = own(fault["check"])
         try:
             path.write_bytes(apply(fault, original.decode("utf-8")).encode("utf-8"))
             after = measure(deltas)
+            if fault.get("check"):
+                after["own"] = own(fault["check"])
         finally:
             path.write_bytes(original)
-        changed = [k for k in base if after[k] != base[k]]
+            if fault.get("check"):
+                own(fault["check"])
+        changed = [k for k in before if after[k] != before[k]]
         caught = bool(changed)
         surprise = caught != (fault["expect"] == "caught")
         surprises += surprise
-        by = ", ".join(f"{k}: {base[k]} -> {after[k]}" for k in changed) or "nothing changed"
+        by = ", ".join(f"{k}: {before[k]} -> {after[k]}" for k in changed) or "nothing changed"
         rows.append((fault, caught, by, surprise))
         print(f"{'CAUGHT' if caught else 'MISSED'}  {fault['id']}: {by}" + ("   (unexpected)" if surprise else ""))
     n = len(rows)

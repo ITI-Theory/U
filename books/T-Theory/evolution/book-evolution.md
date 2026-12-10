@@ -215,8 +215,8 @@ p="488"}.
 :::
 
 By December 2026 the work had become three products released as one: the theory in its papers and
-books, the Soma Machine that shows it, and the compiler that checks both, in an editor's tab and in Neovim
-[as the release plan has it]{.chat ref="20261127_033130" p="30"}. The compiler had checked its own write-up
+books, the Soma Machine that shows it, and [the compiler that checks both, its own product, in an editor's tab
+and in Neovim]{.chat ref="20261127_033130" p="30"}. The compiler had checked its own write-up
 and compiled the conversations that made it, and this book is one of the things it made from them.
 
 The treasure is not this book's to judge: that is for the papers' readers, the reviewers and the measurements

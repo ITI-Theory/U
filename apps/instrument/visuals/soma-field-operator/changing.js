@@ -18,7 +18,7 @@ const model = data.models.find(m => m.id === 'universal-20-branch') ?? data.mode
 const LEVELS = model.levels.map(e => byId.get(e.level)).filter(Boolean);
 const SECTOR = { 'micro-physical': 0x8fd8ff, network: 0xb388ff, organismal: 0xff9f9f, collective: 0x56f0a2, geological: 0xff9f43, systemic: 0xffd166, cosmological: 0xc9b8ff };
 const ML = MORPH.lines, MP = MORPH.points, H = 2.2;
-// scale time (TTLib/ScaleTime.lean): a body's own clock is its level's response time; one tick of it, against ours
+// scale time (TTLib/Chapters/ScaleTime.lean): a body's own clock is its level's response time; one tick of it, against ours
 function clockLine(l) {
   const m = /10\^(-?\d+(?:\.\d+)?)\s*s/.exec(String(l.response_time ?? ''));
   if (!m) return '';

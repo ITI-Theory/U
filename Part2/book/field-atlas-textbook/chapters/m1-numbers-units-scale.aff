@@ -3,6 +3,7 @@
 
 affidavit "ttheory-course-m1" "[T]-Theory: A Course, Numbers, Units and Scale" document "COURSE"
   source "Part2/book/field-atlas-textbook/chapters/m1-numbers-units-scale.md" frozen "d297d0d" blob "b22734f404fa9109dd8162675465dc88ca8cd832"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-m1.yaml"
 
   claim N1
     quote "\\dfrac{8}{1.06} \\times 10^{-6-(-10)} = 7.5 \\times 10^{4}$, about seventy-five thousand atoms." lines [40] kind internalArithmetic

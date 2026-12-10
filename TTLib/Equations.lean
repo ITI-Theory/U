@@ -14,7 +14,7 @@ import TTLib.Equations.Scaling
 # The programme's equations, all of them (TTLib)
 
 One list of every `Equation`, family by family. Each id is unique; the export
-(`TTLib/DataExport.lean`) writes this list for the papers, the books, the registry and the app.
+(`TTLib/Tools/DataExport.lean`) writes this list for the papers, the books, the registry and the app.
 -/
 
 namespace TTLib

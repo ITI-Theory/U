@@ -1,7 +1,7 @@
-"""bait_floors.py: the fishing's bait from the floor type (TTLib/Reading.lean; the author, 1 Dec: "if we are in some
+"""bait_floors.py: the fishing's bait from the floor type (TTLib/Chapters/Reading.lean; the author, 1 Dec: "if we are in some
 way changing the base equation, does that mean (meta) Sherlock will auto start trying to find new physics ... go
 fishing?"). Read off the model, so a change to the floor table changes the bait: `make -C sherlock fishing` builds it
-first (Make remakes it whenever TTLib/Reading.lean changes).
+first (Make remakes it whenever TTLib/Chapters/Reading.lean changes).
 
   1. the floors whose equation is of another form: linearised round a steady state, each falls into a form; the
      textbook's hint for which, to be fished for (a Lean row per floor closes it);
@@ -46,7 +46,7 @@ def main() -> int:
     form, rank, floors = tables()
     fished = " ".join(p.read_text(encoding="utf-8") for p in FISH.glob("*.lean"))
     out = ["# The bait from the floor type", "",
-           "Made by `sherlock/bait_floors.py` from `TTLib/Reading.lean` (remade whenever the floor table changes; "
+           "Made by `sherlock/bait_floors.py` from `TTLib/Chapters/Reading.lean` (remade whenever the floor table changes; "
            "`make -C sherlock fishing` builds it first). A row in `sherlock/Fishing/` that names a floor closes its bait.", ""]
     other = [f for f in floors if form.get(f) == "other"]
     out += [f"## 1. Floors of another form ({len(other)}): linearise, then which form?", ""]
@@ -67,7 +67,7 @@ def main() -> int:
         out.append(f"- **{k}** ({len(group)}): {', '.join(group)}")
     web = U / "TTLib" / "MTheoryWeb.lean"
     if web.exists():
-        out += ["", "## 4. The fields M-theory has and T-Theory does not (TTLib/MTheoryWeb.lean)", "",
+        out += ["", "## 4. The fields M-theory has and T-Theory does not (TTLib/Chapters/MTheoryWeb.lean)", "",
                 "`MTheoryWeb.t-to-m`: the dimensions and the metric are matched; the 3-form and the gravitino are not "
                 "(`MTheoryWeb.fields-isomorphic` is open). Which floor's field would a 3-form be, and where would fermions "
                 "enter? Each answer a Fishing row; supersymmetry follows only if both come."]

@@ -11,6 +11,7 @@
 
 affidavit "soma-field-synthesis" "The Soma-Field Research Programme: Method, Model, and Computational Test" document "P4"
   source "paper/soma/soma-field-synthesis/soma-field-synthesis.md" frozen "db050b07" blob "be28f8f7d9f7642402e8cf48855bba6969414e8e"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/soma-field-synthesis.yaml"
 
   claim Y1
     quote "Three categories of work remain" lines [556, 558, 563, 570, 576] kind internalCount

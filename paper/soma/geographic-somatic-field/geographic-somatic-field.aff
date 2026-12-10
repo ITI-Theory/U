@@ -7,6 +7,7 @@
 
 affidavit "geographic-somatic-field" "The Geographic Somatic Field: Scale-Invariant Wave Propagation in Human Landscapes" document "P16"
   source "paper/soma/geographic-somatic-field/geographic-somatic-field.md" frozen "db050b07" blob "b5a56c3995219563673a15847ede7faf63f8aecd"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/geographic-somatic-field.yaml"
 
   claim G1
     quote "exactly these scales" lines [40, 41, 42, 121, 148, 149, 181, 224, 225, 226, 264] kind internalCount

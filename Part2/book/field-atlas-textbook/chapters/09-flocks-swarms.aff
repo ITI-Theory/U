@@ -3,6 +3,7 @@
 
 affidavit "ttheory-course-ch09" "[T]-Theory: A Course, Flocks and Swarms" document "COURSE"
   source "Part2/book/field-atlas-textbook/chapters/09-flocks-swarms.md" frozen "b57f1e8" blob "471452dd421f227aadaae7430c0e2cf392c9bd03"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-ch09.yaml"
 
   claim W1
     quote "$0.05\\times\\pi\\times4^2 = 2.5$ neighbours. At double the density, $5.0$." lines [40] kind internalArithmetic

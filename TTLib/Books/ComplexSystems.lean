@@ -4,11 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Books.Common
-import TTLib.P4
-import TTLib.P12
-import TTLib.P16
-import TTLib.P17
-import TTLib.P19
+import TTLib.Papers.P4
+import TTLib.Papers.P12
+import TTLib.Papers.P16
+import TTLib.Papers.P17
+import TTLib.Papers.P19
 
 /-!
 # Complex systems · the fractal programme's volume
@@ -45,11 +45,11 @@ def c3 : Claim where
   id := "ComplexSystems.ledger-3"
   text := "The twenty-scale catalogue is a pedagogical and formal scale architecture, not a \
       measured taxonomy with settled scale count."
-  statement := ∀ [P11.CatalogueAsBranch], P11.cCatalogueRepaired.statement
+  statement := ∀ [Papers.P11.CatalogueAsBranch], Papers.P11.cCatalogueRepaired.statement
 
 /-- The catalogue as repaired (28 Nov, ISS-130): a ladder with compact objects as a branch, in the reading that takes
     it so (the paper's order is refuted, so the row holds under that choice: derived under assumptions). -/
-instance [h : Witness P11.cCatalogueRepaired] : Witness c3 := .of h.proof
+instance [h : Witness Papers.P11.cCatalogueRepaired] : Witness c3 := .of h.proof
 
 opaque row4 : Prop
 
@@ -62,10 +62,10 @@ def c4 : Claim where
 def c5 : Claim where
   id := "ComplexSystems.ledger-5"
   text := "Hopfield energy provides a finite attractor-landscape model for affective dynamics."
-  statement := P2.cRecap.statement
+  statement := Papers.P2.cRecap.statement
 
-instance [h : Witness P2.cRecap] : Witness c5 := .of h.proof
-instance [r : Refutation P2.cRecap] : Refutation c5 := .of r.disproof
+instance [h : Witness Papers.P2.cRecap] : Witness c5 := .of h.proof
+instance [r : Refutation Papers.P2.cRecap] : Refutation c5 := .of r.disproof
 
 opaque row9 : Prop
 
@@ -102,10 +102,10 @@ def c15 : Claim where
   id := "ComplexSystems.ledger-15"
   text := "Global optimality of the Green response in swarm coordination depends on assumptions \
       beyond the arithmetic comparison."
-  statement := P12.cSwarmRepaired.statement
+  statement := Papers.P12.cSwarmRepaired.statement
 
-instance [h : Witness P12.cSwarmRepaired] : Witness c15 := .of h.proof
-instance [r : Refutation P12.cSwarmRepaired] : Refutation c15 := .of r.disproof
+instance [h : Witness Papers.P12.cSwarmRepaired] : Witness c15 := .of h.proof
+instance [r : Refutation Papers.P12.cSwarmRepaired] : Refutation c15 := .of r.disproof
 
 opaque row16 : Prop
 
@@ -118,10 +118,10 @@ def c17 : Claim where
   id := "ComplexSystems.ledger-17"
   text := "Topological-obstruction language requires an explicit state space and invariant before \
       it becomes more than analogy."
-  statement := P17.cImpasse.statement
+  statement := Papers.P17.cImpasse.statement
 
-instance [h : Witness P17.cImpasse] : Witness c17 := .of h.proof
-instance [r : Refutation P17.cImpasse] : Refutation c17 := .of r.disproof
+instance [h : Witness Papers.P17.cImpasse] : Witness c17 := .of h.proof
+instance [r : Refutation Papers.P17.cImpasse] : Refutation c17 := .of r.disproof
 
 opaque row18 : Prop
 
@@ -182,7 +182,7 @@ def ledger : List (List Label × Claim) :=
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ P11.claims ++ P16.claims ++ P19.claims ++ P17.claims ++ P1.claims ++ P4.claims
+  ledger.map (·.2) ++ Papers.P11.claims ++ Papers.P16.claims ++ Papers.P19.claims ++ Papers.P17.claims ++ Papers.P1.claims ++ Papers.P4.claims
 
 #status claims
 

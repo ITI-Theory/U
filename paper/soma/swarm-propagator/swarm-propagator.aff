@@ -9,6 +9,7 @@
 
 affidavit "swarm-propagator" "Single-Step Multi-Agent Coordination via Green's Function Propagators: A Macroscopic Brane Projection Framework" document "P19"
   source "paper/soma/swarm-propagator/swarm-propagator.md" frozen "db050b07" blob "4b425f78c482f8705ae5db15eb573f9c9b521de7"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/swarm-propagator.yaml"
 
   claim S1
     quote "proved by `div_lt_div_of_pos_right`" lines [220] kind ledger

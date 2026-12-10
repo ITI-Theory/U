@@ -3,6 +3,7 @@
 
 affidavit "ttheory-course-m2" "[T]-Theory: A Course, Change" document "COURSE"
   source "Part2/book/field-atlas-textbook/chapters/m2-change.md" frozen "d297d0d" blob "514bd6565708d39a0190a76156330846e8e99c1f"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-m2.yaml"
 
   claim M1
     quote "$\\tau = 5730/0.693 = 8270$ years." lines [112] kind crossPaper

@@ -8,6 +8,7 @@
 affidavit "soma-temporal-dynamics" "Temporal Dynamics of the Universal Somatic Field: Retarded Propagators, Transition Rates, and the Memory of Feeling" document "P10"
   source "paper/soma/soma-temporal-dynamics/soma-temporal-dynamics.md" frozen "919f907e" blob "d2534d7d5b66e1541b7aa0e1adec009f965369e4"
   symbols ["k" ↦ "1/m", "ell" ↦ "m", "v_s" ↦ "m/s", "tau_m" ↦ "s"]
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/soma-temporal-dynamics.yaml"
 
   equation Q1 quote "\\ell = 1/k" lines [107]
     twin "ell = 1/k"

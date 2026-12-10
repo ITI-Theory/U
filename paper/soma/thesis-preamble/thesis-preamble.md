@@ -81,7 +81,7 @@ emotion algebra (simultaneously valid in five semantic domains); the FM-HN
 Correspondence Principle (unifying 1982 and 2020 Hopfield networks); the
 O(N²) swarm coordination complexity theorem; the M-theory type/product isomorphism; and
 scale-invariance inhabitance. The proof sources are included in the Appendix,
-alongside explicit axioms; no real `sorry` remains (October 2026).
+alongside explicit axioms; no real `sorry` remains ({{When no-real-sorry}}).
 
 **Clinical and experimental grounding** is provided by: QUANT-EXP-1, an exact
 8-qubit statevector simulation in which a fast anneal shifts occupancy towards the Awe basin

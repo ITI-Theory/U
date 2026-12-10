@@ -43,7 +43,7 @@ help:
 	$(info   atlas           build the Field Atlas A3 edition)
 	$(info   atlas-html      build the Field Atlas HTML edition)
 	$(info   lean            build Lean proofs)
-	$(info   lean-seq        the Lean model one module at a time, imports first [MODULES="TTLib.P11 ..."]: one Lean process)
+	$(info   lean-seq        the Lean model one module at a time, imports first [MODULES="TTLib.Papers.P11 ..."]: one Lean process)
 	$(info   ttlib-check     fails if TTLib/data/ is stale against the Lean)
 	$(info   ttlib           TTLib's equations exported for the papers, books and app (TTLib/data/, committed)
 	$(info   lean-update     update Lean dependencies, apply patches, rebuild)
@@ -135,7 +135,7 @@ lean:
 	LEAN_NUM_THREADS=2 lake build
 
 # The Lean model one module at a time, imports first (ISS-141): one Lean process, so the judge or another build can
-# run beside it; MODULES="TTLib.P11 ..." builds those and what imports them. Log: bld/lean-seq.log.
+# run beside it; MODULES="TTLib.Papers.P11 ..." builds those and what imports them. Log: bld/lean-seq.log.
 .PHONY: lean-seq examples examples-check
 lean-seq:
 	$(PYTHON) sherlock/lean_seq.py $(MODULES)
@@ -146,23 +146,25 @@ lean-seq:
 # bld/ and fails if the committed file differs. One Lean process at a time.
 .PHONY: ttlib ttlib-check
 ttlib:
-	LEAN_NUM_THREADS=2 lake build TTLib.Equations TTLib.Concepts TTLib.Observations
-	LEAN_NUM_THREADS=2 lake env lean TTLib/DataExport.lean
+	LEAN_NUM_THREADS=2 lake build TTLib.Equations TTLib.Concepts TTLib.Observations TTLib.History TTLib.Papers.Registry
+	LEAN_NUM_THREADS=2 lake env lean TTLib/Tools/DataExport.lean
 
 ttlib-check:
-	LEAN_NUM_THREADS=2 lake build TTLib.Equations TTLib.Concepts TTLib.Observations
-	TTLIB_OUT=bld/ttlib/check LEAN_NUM_THREADS=2 lake env lean TTLib/DataExport.lean
+	LEAN_NUM_THREADS=2 lake build TTLib.Equations TTLib.Concepts TTLib.Observations TTLib.History TTLib.Papers.Registry
+	TTLIB_OUT=bld/ttlib/check LEAN_NUM_THREADS=2 lake env lean TTLib/Tools/DataExport.lean
 	diff -rq TTLib/data bld/ttlib/check || \
 	  (echo "TTLib/data is stale: run make ttlib and commit it"; exit 1)
+	$(PYTHON) -c "import json, yaml; [json.dump(yaml.safe_load(open(a, encoding='utf-8')), open(b, 'w', encoding='utf-8'), default=str) for a, b in (('../Dist/PAPERS.yaml', 'bld/ttlib/papers-dist.json'), ('registry/papers.yaml', 'bld/ttlib/papers-registry.json'))]"
+	TTLIB_PAPERS=bld/ttlib LEAN_NUM_THREADS=2 lake env lean TTLib/Tools/PapersCheck.lean
 
 # The examples (examples/README.md; ISS-141): one of each language, written by Lean. After make -C sherlock aff.
 examples:
-	LEAN_NUM_THREADS=2 lake build TTLib.Symbolic TTLib.Books.FormalMathematics
+	LEAN_NUM_THREADS=2 lake build TTLib.Core.Symbolic TTLib.Books.FormalMathematics
 	LEAN_NUM_THREADS=2 lake env lean examples/Examples.lean
 	cp bld/sherlock/aff-symbolic/the-tensor.aff examples/the-tensor.symbolic.aff
 
 examples-check:
-	LEAN_NUM_THREADS=2 lake build TTLib.Symbolic TTLib.Books.FormalMathematics
+	LEAN_NUM_THREADS=2 lake build TTLib.Core.Symbolic TTLib.Books.FormalMathematics
 	mkdir -p bld/examples
 	SYMBOLIC_OUT=bld/examples LEAN_NUM_THREADS=2 lake env lean examples/Examples.lean
 	cp bld/sherlock/aff-symbolic/the-tensor.aff bld/examples/the-tensor.symbolic.aff

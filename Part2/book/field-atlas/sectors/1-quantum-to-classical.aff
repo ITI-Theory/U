@@ -3,6 +3,7 @@
 
 affidavit "atlas-sector-1" "The Field Atlas: Sector I: Quantum to Classical" document "BOOK"
   source "Part2/book/field-atlas/sectors/1-quantum-to-classical.md" frozen "8d19285" blob "1bb818af91a8ae46e9a5a75f4ccd89510c435787"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/atlas-sector-1.yaml"
 
   claim A1
     quote "not a single settled theory stretched across five powers of description." lines [9] kind internalCount

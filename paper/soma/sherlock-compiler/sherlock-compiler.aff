@@ -12,6 +12,7 @@
 
 affidavit "sherlock-compiler" "Sherlock: A Neuro-Symbolic Compiler for Free-Form Text" document "SH1"
   source "paper/soma/sherlock-compiler/sherlock-compiler.md" frozen "13a3fb3" blob "cbbbdd1568d51669d19ef46e71a433f9cd95e5b3"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/sherlock-compiler.yaml"
 
   claim K1
     quote "Sherlock has written affidavits for all 24 of the programme's papers, 248 claims, and for Exhibit C, 3 more: 251 claims" lines [23, 24, 428, 429] kind internalDuplicateMismatch

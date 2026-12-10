@@ -7,6 +7,7 @@ affidavit "claude-advert" "Did you see the Claude advert?"
   microtheories ["ClaudeAdvertMt" ↦ "one advert, two showings"]
   constants ["ClaudeAdvert", "ClaudeAdvert-Showing-Tuesday", "ClaudeAdvert-Showing-Thursday"]
   lean ["sherlock/Affidavits/ClaudeAdvert.lean"]
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/claude-advert.yaml"
 
   claim C1
     quote "\"Did you see the latest advert for Claude?\" \"Yes, on Tuesday.\" \"I saw it on Thursday.\"" lines [] kind opencycTyping

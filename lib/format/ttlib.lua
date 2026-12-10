@@ -100,6 +100,29 @@ local function value(body)
   return tostring(math.floor(v.value))
 end
 
+-- {{When id | form=month|day|year}}: a dated event of the programme's history from TTLib (TTLib/data/history.json,
+-- TTLib/History.lean: each with its evidence, checked by Lean), never typed: "October 2026", "11 October 2026", "2026".
+local history
+local MONTHS = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+  "November", "December"}
+local function when(body)
+  if not history then
+    local f = io.open(root .. "/TTLib/data/history.json", "r")
+    if not f then error("ttlib.lua: TTLib/data/history.json is missing; run `make ttlib`") end
+    history = {}
+    for _, e in ipairs(pandoc.json.decode(f:read("a"), false)) do history[e.id] = e end
+    f:close()
+  end
+  local id = body:match("^%s*When%s+([%w%-%.]+)")
+  local form = body:match("form%s*=%s*(%w+)") or "month"
+  local e = history[id]
+  if not e then error("ttlib.lua: no event `" .. tostring(id) .. "` in TTLib (TTLib/data/history.json)") end
+  local month = MONTHS[math.floor(e.month)]
+  if form == "year" then return tostring(math.floor(e.year)) end
+  if form == "day" then return string.format("%d %s %d", math.floor(e.day), month, math.floor(e.year)) end
+  return string.format("%s %d", month, math.floor(e.year))
+end
+
 local function macro_of(para)
   if #para.content == 1 and para.content[1].t == "RawInline" and para.content[1].format == "ttlib" then
     return (para.content[1].text:match("^{{(.*)}}$"))
@@ -118,6 +141,7 @@ function Pandoc(doc)
     if el.format == "ttlib" then
       local body = el.text:match("^{{(.*)}}$")
       if body:match("^%s*Val%s") then return pandoc.Str(value(body)) end
+      if body:match("^%s*When%s") then return pandoc.Str(when(body)) end
       local _, _, tex = lookup(body)
       return pandoc.Math("InlineMath", tex)
     end

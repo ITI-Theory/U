@@ -20,7 +20,7 @@ Nothing here is typed.
 
 # The papers
 
-::: {.model-totals modules="TTLib.P,TTLib.SH1"}
+::: {.model-totals modules="TTLib.P,TTLib.Papers.SH1"}
 :::
 
 ## What the model refutes
@@ -29,7 +29,7 @@ Each of these is an ISS-130 box ("found by the Lean model"), with the place in t
 repair. None is a measurement: they are slips of arithmetic, statements stronger than their proofs,
 and an axiom that proves False.
 
-::: {.model-refuted modules="TTLib.P,TTLib.SH1"}
+::: {.model-refuted modules="TTLib.P,TTLib.Papers.SH1"}
 :::
 
 # The labels
@@ -46,7 +46,7 @@ or weaken the label); *contradicted*, a claim the model refutes.
 
 ```
 lake build TTLib                 # the model (module by module after a change to Claims or Labels)
-lake env lean TTLib/Census.lean  # the papers' states, claim by claim
-lake env lean TTLib/Export.lean  # bld/usc/model.json, which this report is laid out from
+lake env lean TTLib/Tools/Census.lean  # the papers' states, claim by claim
+lake env lean TTLib/Tools/Export.lean  # bld/usc/model.json, which this report is laid out from
 make -C sherlock verification      # this report
 ```

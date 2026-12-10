@@ -3,6 +3,7 @@
 
 affidavit "front-build" "docs/BUILD.md (the build standard)" document "FRONT"
   source "docs/BUILD.md" frozen "0eddd77" blob "5cf9b0b93c9720be9ad780d2cab42429188289d7"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/front-build.yaml"
 
   claim F1
     quote "currently pandoc 3.10.2 with" lines [58] kind crossPaper

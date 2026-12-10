@@ -7,6 +7,7 @@ affidavit "the-tensor" "The Tensor" document "P8"
   microtheories ["TheTensorMt" ↦ "the paper's typing of its seven modes", "TheTensorScoreReadingMt" ↦ "\"the same film\" read as three refinements of one score", "TheTensorSameFilmReadingMt" ↦ "\"the same film\" read as each film including all of the other"]
   constants ["TheRiverFilm-River", "TheRiverFilm-Body", "TheRiverFilm-Score", "TheRiverFilm-River-Showing1"]
   lean ["sherlock/Affidavits/TheTensor/Score.lean", "sherlock/Affidavits/TheTensor/Language.lean", "sherlock/Affidavits/TheTensor/Containers.lean"]
+  written "Copilot: written in the language on 9 Dec 2026 (ISS-141) from its YAML affidavit of 12 Oct, then by hand"
 
   claim A1 ❝"Two operating modes:"❞ ¶ 144, 150 ⟨count⟩
     ⊨ [Affidavit.TheTensor.Score.operatingModes.length ≠ 2 ∧ Affidavit.TheTensor.Score.operatingModes.Nodup]

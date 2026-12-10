@@ -368,7 +368,7 @@ function showCockpit() {
   $('sh-drum-era').innerHTML = era ? `${era.label}<small>the era</small>` : '—<small>the era</small>';
   $('sh-drum-time').innerHTML = era ? `${era.time?.display ?? ''}<small>the date</small>` : 'TODAY<small>the date</small>';
   $('sh-where').textContent = `${l.label}${era ? `, ${era.label}` : ''}`;
-  // the level's own clock (scale time, TTLib/ScaleTime.lean) and its field (TTLib/Reading.lean); at a neutron star,
+  // the level's own clock (scale time, TTLib/Chapters/ScaleTime.lean) and its field (TTLib/Chapters/Reading.lean); at a neutron star,
   // the relativity that is real there (ScaleTime.pulsar)
   const field = [l.rank, l.form && l.form !== 'other' ? l.form : null].filter(Boolean).join(', ');
   $('sh-level-clock').innerHTML = `<b>ITS CLOCK</b> one tick ~ ${l.response_time} (about ${sayTime(l.response_time)})${field ? ` · <b>FIELD</b> ${field}` : ''}`

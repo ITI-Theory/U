@@ -3,6 +3,7 @@
 
 affidavit "ttheory-course-m5" "[T]-Theory: A Course, Vectors, Fields and Matrices" document "COURSE"
   source "Part2/book/field-atlas-textbook/chapters/m5-vectors-matrices.md" frozen "b01d50a" blob "cbb39eb11a161899b34f8411d9facb928cb10a40"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-m5.yaml"
 
   claim V1
     quote "$\\lambda^2 - 4\\lambda + 3 = 0$ gives $\\lambda = 1$ and $\\lambda = 3$." lines [130] kind internalArithmetic

@@ -108,7 +108,7 @@ textbook edition) is built the same way:
    environment variables only).
 
 **The field equation's reading is an edition setting** (ISS-142). The programme reads it by regime (decided 9 Dec:
-one equation, both readings, `TTLib.Reading.regime`); `lib/format/fieldreading.lua` (in every paper's, book's, the
+one equation, both readings, `TTLib.Chapters.Reading.regime`); `lib/format/fieldreading.lua` (in every paper's, book's, the
 course's and the Atlas's defaults) tags each sentence that uses one reading, from `bld/sherlock/field-readings.json`
 (`make -C sherlock field-readings`). The default edition (`field-reading: by-regime`) names each sentence's reading and
 its regime (ω > kv oscillating, ω < kv screened); `undecided` names the reading only; `make -C books/T-Theory html PANDOC="pandoc -M field-reading=screened"`

@@ -1,11 +1,11 @@
 -- model.lua: the Lean model's states, laid out from its export (ISS-136, ISS-141).
 --
--- `lake env lean TTLib/Export.lean` (`make -C sherlock export`) writes bld/usc/model.json: every claim
+-- `lake env lean TTLib/Tools/Export.lean` (`make -C sherlock export`) writes bld/usc/model.json: every claim
 -- with its computed state, every ledger with its rows' labels and verdicts. The metadata field
 -- `model-data` names that file. Nothing here computes a state or types a count: every number is the
 -- export's.
 --
---   ::: {.model-totals modules="TTLib.P,TTLib.SH1"} :::
+--   ::: {.model-totals modules="TTLib.P,TTLib.Papers.SH1"} :::
 --       one paragraph: how many claims, and how many in each state (modules: name prefixes, optional)
 --   ::: {.model-labels} :::
 --       a table, one row per document's ledger: its rows by verdict
@@ -17,7 +17,7 @@
 --       side by side (ISS-136 (c)): each row's line in the document, and its claim's Lean with its state
 --       and verdict; needs `model-spans` (bld/usc/spans.json) and the sources at their paths
 --
--- A state is a name (it may hold module names such as TTLib.P2.Record), so it is set as code: the
+-- A state is a name (it may hold module names such as TTLib.Papers.P2.Record), so it is set as code: the
 -- programme-refs filter, which runs later, must not read "P2" in it as a citation.
 
 local data, by_name, missing, spans, side_ledger = nil, {}, nil, nil, nil
@@ -99,7 +99,8 @@ local VERDICTS = { "agrees", "understated", "unrecorded", "UNBACKED", "CONTRADIC
 -- A ledger's document, from its module: TTLib.Books.Physics -> Physics.
 local function document(l)
   local m = (l.at and type(l.at.module) == "string") and l.at.module or l.name
-  return (m:gsub("^TTLib%.Books%.", ""):gsub("^TTLib%.", ""))
+  return (m:gsub("^TTLib%.Books%.", ""):gsub("^TTLib%.Papers%.", ""):gsub("^TTLib%.Chapters%.", "")
+    :gsub("^TTLib%.Machine%.", ""):gsub("^TTLib%.", ""))
 end
 
 local function cells(values)

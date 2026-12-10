@@ -3,6 +3,7 @@
 
 affidavit "atlas-theory-5" "The Field Atlas: Dark sectors" document "BOOK"
   source "Part2/book/field-atlas/theory/5-dark-sectors.md" frozen "f294c1a" blob "0e725c20e00d72af2834abb79b68bf08e5850e97"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/atlas-theory-5.yaml"
 
   claim D1
     quote "$\\Omega_\\Lambda=0.6847$, $\\Omega_c=0.2645$, and $\\Omega_b=0.0493$," lines [7] kind internalCount

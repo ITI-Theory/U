@@ -1,6 +1,6 @@
 -- fieldreading.lua: the field equation's reading, chosen by the edition (ISS-142 (4), the author: "seems like this can
 -- be controlled via settings, no?"). The programme reads the master equation by regime (TTLib.Core.programmeReading,
--- decided 9 Dec: one equation, both readings; TTLib.Reading.regime: a disturbance faster than the floor's own
+-- decided 9 Dec: one equation, both readings; TTLib.Chapters.Reading.regime: a disturbance faster than the floor's own
 -- frequency kv travels, oscillating; a slower one, or a static source, is screened). Some sentences use one reading
 -- (sherlock/fieldreading.py lists them, with the reading each uses, in bld/sherlock/field-readings.json). This filter
 -- tags them, by the edition's setting:

@@ -4,11 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Books.Common
-import TTLib.P4
-import TTLib.P6
-import TTLib.P8
-import TTLib.P9
-import TTLib.P26
+import TTLib.Papers.P4
+import TTLib.Papers.P6
+import TTLib.Papers.P8
+import TTLib.Papers.P9
+import TTLib.Papers.P26
 
 /-!
 # Music and the arts · the fractal programme's volume
@@ -41,10 +41,10 @@ def c2 : Claim where
 def c3 : Claim where
   id := "MusicArts.ledger-3"
   text := "The model uses Hopfield/Langevin-style energy and response dynamics."
-  statement := P9.cEnergy.statement
+  statement := Papers.P9.cEnergy.statement
 
-instance [h : Witness P9.cEnergy] : Witness c3 := .of h.proof
-instance [r : Refutation P9.cEnergy] : Refutation c3 := .of r.disproof
+instance [h : Witness Papers.P9.cEnergy] : Witness c3 := .of h.proof
+instance [r : Refutation Papers.P9.cEnergy] : Refutation c3 := .of r.disproof
 
 opaque row4 : Prop
 
@@ -112,10 +112,10 @@ def c12 : Claim where
 def c13 : Claim where
   id := "MusicArts.ledger-13"
   text := "*The Tensor* defines an artwork as an emotional score rendered through a medium."
-  statement := P8.cTable.statement
+  statement := Papers.P8.cTable.statement
 
-instance [h : Witness P8.cTable] : Witness c13 := .of h.proof
-instance [r : Refutation P8.cTable] : Refutation c13 := .of r.disproof
+instance [h : Witness Papers.P8.cTable] : Witness c13 := .of h.proof
+instance [r : Refutation Papers.P8.cTable] : Refutation c13 := .of r.disproof
 
 opaque row14 : Prop
 
@@ -193,7 +193,7 @@ def ledger : List (List Label × Claim) :=
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ P9.claims ++ P8.claims ++ P6.claims ++ P4.claims ++ P26.claims
+  ledger.map (·.2) ++ Papers.P9.claims ++ Papers.P8.claims ++ Papers.P6.claims ++ Papers.P4.claims ++ Papers.P26.claims
 
 #status claims
 

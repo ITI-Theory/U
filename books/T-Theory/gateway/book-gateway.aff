@@ -3,6 +3,7 @@
 
 affidavit "ttheory-gateway" "[T]-Theory: A Universal Field Theory of Mind, Body, and Cosmos (Gateway)" document "BOOK"
   source "books/T-Theory/gateway/book-gateway.md" frozen "c9aeedc" blob "cb9f126ad322db7c4ef1367c9d5440ed9b751727"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-gateway.yaml"
 
   claim G1
     quote "uses a Green's-function or energy-landscape grammar across fifteen domains;" lines [89] kind crossPaper

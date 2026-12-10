@@ -3,6 +3,7 @@
 
 affidavit "ttheory-course-ch01" "[T]-Theory: A Course, Fields, Waves and Scale" document "COURSE"
   source "Part2/book/field-atlas-textbook/chapters/01-fields-waves-scale.md" frozen "9d88bd6" blob "59bbf6b1946e43f15eded277602fae72cda860b5"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-ch01.yaml"
 
   claim F1
     quote "The Field Atlas registers thirty-one levels, from quantum foam at about $10^{-35}\\,\\mathrm{m}$ to the cosmic web at about $10^{26}\\,\\mathrm{m}$. That span is 61 orders of" lines [103] kind internalArithmetic

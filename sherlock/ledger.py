@@ -2,6 +2,7 @@
 
     python sherlock/ledger.py extract [paper/soma/<doc>/<doc>.md ...] # -> bld/sherlock/ledger-claims.json
                                        # (no files: every document with an affidavit)
+    python sherlock/ledger.py extract --lean                           # the Lean's own comments and docstrings
     python sherlock/ledger.py judge                                    # -> bld/sherlock/ledger/<Module>.json
     python sherlock/ledger.py report                                   # -> bld/sherlock/ledger.md
 
@@ -158,7 +159,38 @@ def camel_names() -> set[str]:
     return names
 
 
+def lean_documents() -> list[str]:
+    """Every Lean file of the programme (TTLib, paper/proofs, sherlock): their comments are documents too (ISS-141,
+    box 13; the author, 10 Dec: "have we checked comments in lean files")."""
+    out = []
+    for d in (U / "TTLib", U / "paper" / "proofs", U / "sherlock"):
+        out += [f.relative_to(U).as_posix() for f in sorted(d.rglob("*.lean"))
+                if ".lake" not in f.parts and "bld" not in f.parts]
+    return out
+
+
+def comments_only(text: str) -> list[str]:
+    """A Lean file's lines with the code blanked: only its comments and docstrings are read (line numbers kept)."""
+    out, depth = [], 0
+    for line in text.splitlines():
+        keep, i = [], 0
+        while i < len(line):
+            if depth == 0 and line.startswith("--", i):
+                keep.append(line[i + 2:]); break
+            if line.startswith("/-", i):
+                depth += 1; i += 2; continue
+            if depth and line.startswith("-/", i):
+                depth -= 1; i += 2; continue
+            if depth:
+                keep.append(line[i])
+            i += 1
+        out.append("".join(keep))
+    return out
+
+
 def extract(files: list[str]) -> int:
+    if files == ["--lean"]:
+        files = lean_documents()
     files = files or (registry_documents() + data_documents())
     data = set(data_documents())
     plain = known_names()
@@ -168,7 +200,8 @@ def extract(files: list[str]) -> int:
     for f in files:
         path = U / f
         doc = path.stem if f not in data else f.replace("/", ":")
-        lines = path.read_text(encoding="utf-8").splitlines()
+        lines = comments_only(path.read_text(encoding="utf-8")) if f.endswith(".lean") else \
+            path.read_text(encoding="utf-8").splitlines()
         header: list[str] | None = None
         for i, line in enumerate(lines, 1):
             is_row = line.lstrip().startswith("|")
@@ -242,7 +275,7 @@ def judge() -> int:
     import subprocess
     claims = json.loads((OUT / "ledger-claims.json").read_text(encoding="utf-8"))
     sources = {f.stem: f.read_text(encoding="utf-8") for f in PROOFS.glob("*.lean")}
-    # the publications' model (TTLib/, ISS-141): a module is judged when a citation names it (`TTLib.P13.cold_limit`);
+    # the publications' model (TTLib/, ISS-141): a module is judged when a citation names it (`TTLib.Papers.P13.cold_limit`);
     # bare names are looked for in paper/proofs only, so the hundred-odd TTLib modules are not all loaded
     ttheory = {".".join(f.relative_to(U).with_suffix("").parts) for f in (U / "TTLib").rglob("*.lean")}
     mods = set()

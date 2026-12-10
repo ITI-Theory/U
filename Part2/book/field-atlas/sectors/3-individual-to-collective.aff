@@ -3,6 +3,7 @@
 
 affidavit "atlas-sector-3" "The Field Atlas: Sector III: Individual to Collective" document "BOOK"
   source "Part2/book/field-atlas/sectors/3-individual-to-collective.md" frozen "8d19285" blob "dbd1972887dca377c34cb56185005ed280559b87"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/atlas-sector-3.yaml"
 
   claim T1
     quote "Its first object is not a larger body but a relation: the dyad." lines [7] kind internalCount

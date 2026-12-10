@@ -3,6 +3,7 @@
 
 affidavit "atlas-sector-2" "The Field Atlas: Sector II: Chemistry to Biology" document "BOOK"
   source "Part2/book/field-atlas/sectors/2-chemistry-to-biology.md" frozen "8d19285" blob "844745c24d63a9be70169e859ed9cf406bfda3b7"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/atlas-sector-2.yaml"
 
   claim B1
     quote "its first named plate is cellular-synaptic:" lines [7] kind internalCount

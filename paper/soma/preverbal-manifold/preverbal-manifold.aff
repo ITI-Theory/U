@@ -6,6 +6,7 @@
 
 affidavit "preverbal-manifold" "The Pre-Verbal Manifold" document "P18"
   source "paper/soma/preverbal-manifold/preverbal-manifold.md" frozen "2d36eaf" blob "1bc41b645946f2f0cad26d5dfeee7ea5cccaf8fd"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/preverbal-manifold.yaml"
 
   claim P1
     quote "The case is presented in five strata" lines [126, 198, 200, 203, 222, 245, 276, 301, 316] kind internalCount

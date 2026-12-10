@@ -3,6 +3,7 @@
 
 affidavit "atlas-sector-4" "The Field Atlas: Sector IV: Geological to Stellar" document "BOOK"
   source "Part2/book/field-atlas/sectors/4-geological-to-stellar.md" frozen "8d19285" blob "ef300ae72c5df8dc63d8b365b99828ae7d35ab50"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/atlas-sector-4.yaml"
 
   claim G1
     quote "Its path label is **Geological to Stellar**, and the sequence is deliberately physical:" lines [7] kind internalCount

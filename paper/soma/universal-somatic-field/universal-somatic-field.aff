@@ -3,6 +3,7 @@
 
 affidavit "universal-somatic-field" "The Universal Somatic Field: Green's Functions as Scale-Invariant Oscillators across the Twenty-One Levels of the Universal Catalogue" document "P20"
   source "paper/soma/universal-somatic-field/universal-somatic-field.md" frozen "919f907e" blob "f38d267f3331dbbc86823caacbb2df495860beb6"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/universal-somatic-field.yaml"
 
   claim U1
     quote "| 8 | Organism | Body | Somatic EMF (full USF) |" lines [199, 200, 201, 565, 566, 567] kind crossPaper

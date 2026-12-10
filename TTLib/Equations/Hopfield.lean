@@ -5,7 +5,7 @@ Authors: Alistair Johnson
 -/
 import Mathlib.Data.Matrix.Mul
 import Hopfield
-import TTLib.Equation
+import TTLib.Core.Equation
 
 /-!
 # The Hopfield energy (TTLib equations)

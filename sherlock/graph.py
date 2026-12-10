@@ -12,6 +12,7 @@ it rests on. `make -C sherlock graph` renders every .dot to .svg (npx @hpcc-js/w
 compiled to WebAssembly, no install).
 """
 import json
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -119,7 +120,7 @@ def main():
     # Each document's ledger and what its rows rest on.
     docs = 0
     for l in model["ledgers"]:
-        doc = l["name"].replace("TTLib.Books.", "").replace("TTLib.", "").replace(".ledger", "")
+        doc = re.sub(r"^TTLib\.(Books\.|Papers\.|Chapters\.|Machine\.)?", "", l["name"]).replace(".ledger", "")
         names, edges = [], set()
         for r in l["rows"]:
             n = r["claim"]
@@ -155,7 +156,7 @@ def main():
             # DOT's record syntax: a left-justified line ends in \l; written out, not through q()
             fields = "".join(safe(f"{f['name']} : {f['type'][:48]}") + "\\l" for f in st["fields"])
             kind = "class " if st["class"] else ""
-            label = "{" + safe(kind + st["name"].replace("TTLib.", "")) + "|" + fields + "}"
+            label = "{" + safe(kind + re.sub(r"^TTLib\.(Papers\.|Chapters\.|Machine\.)?", "", st["name"])) + "|" + fields + "}"
             fill = "#e8e0f4" if st["class"] else "#f4f4e8"
             lines.append(f"    {q(st['name'])} [shape=record, style=filled, fillcolor={q(fill)}, label=\"{label}\"];")
         # a grid: rows of three, held by invisible edges

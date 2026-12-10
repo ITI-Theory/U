@@ -1,17 +1,7 @@
 /-
-  CosmologicalConstant.lean — P21: Λ ≡ ⟨tr Φ⟩₀
-
-  The cosmological constant as the vacuum amplitude of the USF.
-  Core claim: Λ = k²_cosm · Φ₀² / M_Pl² where Φ₀ ≈ 1.4 M_Pl (= √(3 Ω_Λ) M_Pl).
-
-  Leading-order estimate:
-    Λ_USF = (7/11) · 3 H₀²/c² = (21/11) H₀²/c²
-  Observed: Λ_obs = 3 Ω_Λ H₀²/c² ≈ 2.05 H₀²/c².  Ratio: 0.93.
-
-  Formal proof requires:
-    (1) Linearised GR in Mathlib (Box h_μν = -16πG T_μν)
-    (2) Calabi-Yau moduli geometry for the 7% correction
-  Both are open; the numerical estimate is the contribution of this file.
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
 -/
 
 import SomaField
@@ -19,6 +9,22 @@ import UniversalSomaticField
 import LocalGR
 import LocalGeometry
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+/-!
+# P21: Λ ≡ ⟨tr Φ⟩₀
+
+The cosmological constant as the vacuum amplitude of the USF.
+Core claim: Λ = k²_cosm · Φ₀² / M_Pl² where Φ₀ ≈ 1.4 M_Pl (= √(3 Ω_Λ) M_Pl).
+
+Leading-order estimate:
+  Λ_USF = (7/11) · 3 H₀²/c² = (21/11) H₀²/c²
+Observed: Λ_obs = 3 Ω_Λ H₀²/c² ≈ 2.05 H₀²/c².  Ratio: 0.93.
+
+Formal proof requires:
+  (1) Linearised GR in Mathlib (Box h_μν = -16πG T_μν)
+  (2) Calabi-Yau moduli geometry for the 7% correction
+Both are open; the numerical estimate is the contribution of this file.
+-/
 
 namespace SomaField.Cosmological
 
@@ -136,7 +142,6 @@ end SomaField.DarkMatter
 -- norm_num with no approximate computation involved.
 
 namespace SomaField.EnergyBudget
-
 
 /-- The sole input: 7 compact + 3 spatial + 1 temporal = 11 total dimensions.
     This integer equation is the only hypothesis for all three predictions. -/

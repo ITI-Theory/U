@@ -74,6 +74,8 @@ Elaborating it checks, in Lean:
 - a `predicts` says what would break it (`falsified if`), and every observation it is held `against` exists (TTLib);
 - kinds and labels are Sherlock's, values are numbers, levels and concepts exist (`registry/levels`,
   `registry/concepts`), claim ids are unique, an equation has its `twin`;
+- `written "…"` says who wrote it and from what; `attested "Alistair Johnson" on "2026-12-…"` is the author's own
+  signature, and the language accepts no other name;
 - a formal sentence is one CycL form (read by `Tools/CycParse`, stored as its conjuncts), and every constant in it
   or in a mapping is OpenCyc's (NextKB's index, `bld/sherlock/kb-index-lean.json`, written by `lake exe kbindex`)
   or one the affidavit coins (`constants [...]`).
@@ -157,6 +159,10 @@ structure Record where
   constants : List String := []
   /-- The Lean files the affidavit rests on. -/
   leanFiles : List String := []
+  /-- Who wrote the affidavit, and from what (provenance). -/
+  written : Option String := none
+  /-- The author's attestation: his name and the date he read and signed it; a machine never attests. -/
+  attested : Option (String × String) := none
   equations : List Equation := []
   claims : List Claim := []
   deriving ToJson, Inhabited
@@ -166,6 +172,10 @@ initialize records : SimplePersistentEnvExtension Record (Array Record) ←
   registerSimplePersistentEnvExtension {
     addEntryFn := Array.push
     addImportedFn := fun mods => mods.foldl (· ++ ·) #[] }
+
+/-- The programme's author: the only one who attests an affidavit (H-AL's review, 9 Dec: "the human authorship
+    attestation in each `.aff`"). -/
+def author : String := "Alistair Johnson"
 
 def kinds : List String := ["internal-count", "internal-arithmetic", "internal-duplicate-mismatch", "internal-unit",
   "cross-paper", "opencyc-typing", "opencyc-slip", "ledger"]
@@ -211,7 +221,8 @@ syntax affSource := (&"repo" str)? (&"source" <|> "⟸") str (&"frozen" <|> "@")
 
 syntax (name := affidavitCmd) "affidavit " str str (&"document" str)? (affSource)?
   (&"exhibits" "[" affPair,* "]")? (&"microtheories" "[" affPair,* "]")? (&"symbols" "[" affPair,* "]")?
-  (&"constants" "[" str,* "]")? (&"lean" "[" str,* "]")? affEquation* affClaim* : command
+  (&"constants" "[" str,* "]")? (&"lean" "[" str,* "]")? (&"written" str)? (&"attested" str &"on" str)?
+  affEquation* affClaim* : command
 
 /-- Whitespace collapsed, as Markdown's line breaks fall anywhere in a quote. -/
 def squash (s : String) : String := Id.run do
@@ -400,10 +411,15 @@ def addTemplate (name : Name) (tmpl : String) (args : List Sherlock.Q) : Command
   for f in strs (part stx "lean") do
     unless ← System.FilePath.pathExists f do throwErrorAt stx s!"{id}: no Lean file {f}"
   r := { r with leanFiles := strs (part stx "lean") }
+  r := { r with written := (part stx "written").map (strOf ·[1]) }
+  if let some a := part stx "attested" then
+    unless strOf a[1] == author do
+      throwErrorAt a s!"{id}: only the author attests an affidavit ({author}), not {strOf a[1]}"
+    r := { r with attested := some (strOf a[1], strOf a[3]) }
   let coined := strs (part stx "constants")
   r := { r with constants := coined }
   let mut kb : Option String := none
-  for e in stx[10].getArgs do
+  for e in stx[12].getArgs do
     let eid := e[1].getId.toString
     let q := strOf e[3]
     unless found q do throwErrorAt e[3] s!"{id} equation {eid}: the quote is not in the frozen source"
@@ -415,7 +431,7 @@ def addTemplate (name : Name) (tmpl : String) (args : List Sherlock.Q) : Command
       id := eid, quote := q, lines := ls, twin := tw, cites := (part e "cites").map (strOf ·[1]),
       given := pairs (part e "given"), expect := (part e "expect").map (strOf ·[1]),
       tolerance := (part e "tolerance").map (strOf ·[1]), note := (part e "note").map (strOf ·[1]) }] }
-  let claimStx := stx[11].getArgs
+  let claimStx := stx[13].getArgs
   let mut seen : List String := []
   let mut quotes := 0
   for c in claimStx do

@@ -9,4 +9,4 @@
   [[-2, 5], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1], [7, 10], [6, 5]]],
  "mechanisms": ["BS", "RE", "EC", "CO", "VI", "EM", "ME", "AJ"],
  "generated":
- "by `lake env lean TTLib/Export.lean` from TTLib.Core; do not edit"}
+ "by `lake env lean TTLib/Tools/Export.lean` from TTLib.Core; do not edit"}

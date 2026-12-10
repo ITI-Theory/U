@@ -1,6 +1,11 @@
+/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
 import Mathlib
 import Method
-import TTLib.Method
+import TTLib.Chapters.Method
 
 /-!
 # The Einstein backtest, 1905 (USC; ISS-126)
@@ -156,7 +161,7 @@ def row : Method.Row where
 
 #guard row.wellFormed
 
-/-! ## The same row, at the type level (TTLib.Method, ISS-141)
+/-! ## The same row, at the type level (TTLib.Chapters.Method, ISS-141)
 
 Over all real numbers the conclusion is false: that is `gap`. The law is about bodies, so the row
 speaks of one radiating body as measured: its quantities are `opaque` (Lean knows nothing of their
@@ -176,8 +181,8 @@ opaque m0B : ℝ
 opaque m1B : ℝ
 opaque CB : ℝ
 
-/-- The backtest as a `TTLib.Method.Row`. -/
-def row1905 : TTLib.Method.Row where
+/-- The backtest as a `TTLib.Chapters.Method.Row`. -/
+def row1905 : TTLib.Chapters.Method.Row where
   id := "COID-EINSTEIN-1905"
   source := "the relativistic kinetic energy m c² (γ - 1), Planck's lemma (1907)"
   target := "a body emitting light L (Einstein, November 1905)"

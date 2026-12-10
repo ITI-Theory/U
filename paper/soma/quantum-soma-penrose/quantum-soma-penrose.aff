@@ -10,6 +10,7 @@
 
 affidavit "quantum-soma-penrose" "Quantum Topology and Trauma: From The Emperor's New Mind to a Testable Model of Attractor Reachability" document "P2"
   source "paper/soma/quantum-soma-penrose/quantum-soma-penrose.md" frozen "061b0bb" blob "0572a3c76ac66b5015aa36080b0be42f2b759096"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/quantum-soma-penrose.yaml"
 
   claim Q1
     quote "0/200 (0.000)" lines [335, 339, 340, 341] kind crossPaper

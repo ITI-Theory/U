@@ -150,9 +150,9 @@ export function greenProfiles(x, kappa = 1) {
 }
 
 // READING (ISS-142): which reading of the field equation the gravity question draws. Core.programmeReading is
-// by regime (the author's decision of 9 Dec: one equation, both readings; TTLib.Reading.regime): both are drawn by
+// by regime (the author's decision of 9 Dec: one equation, both readings; TTLib.Chapters.Reading.regime): both are drawn by
 // default, the oscillating profile a disturbance faster than kv, the screened one a slower one or a static source.
-// UNDECIDED (both, the edition of 28 Nov to 9 Dec) stays a choice; BY LEVEL reads the level's own form, read off its equation (TTLib/Reading.lean,
+// UNDECIDED (both, the edition of 28 Nov to 9 Dec) stays a choice; BY LEVEL reads the level's own form, read off its equation (TTLib/Chapters/Reading.lean,
 // the generator's `form`): screened, oscillating, massless (k = 0: the sign does not arise, Newton exact) or other.
 export const READING_CHOICES = [
   { id: 'by-regime', label: 'BY REGIME (ω AGAINST kv)' },

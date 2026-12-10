@@ -3,6 +3,7 @@
 
 affidavit "atlas-mind-palace" "The Field Atlas, The Mind Palace" document "ATLAS"
   source "Part2/book/field-atlas/front/3-the-mind-palace.md" frozen "7b5e1a1" blob "15a677035494e78c45d275a0b488cf2cd927ed66"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/atlas-mind-palace.yaml"
 
   claim P1
     quote "the zoom dial's 21 levels as floors, quantum foam at the bottom and the cosmic web at the top" lines [10] kind crossPaper

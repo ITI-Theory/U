@@ -12,12 +12,12 @@ steps:
   # 1. the gates: the machine checks first
   - id: gate-lean
     kind: gate
-    title: "The programme's Lean builds (no sorry, nothing resting on one)"
-    run: "lake build 2>&1 | grep -vE 'OSforGFF|local changes' | tail -6"
+    title: "The programme's Lean builds, one module at a time (no sorry, nothing resting on one)"
+    run: "python sherlock/lean_seq.py 2>&1 | tail -3; lake env lean TTLib/Tools/Census.lean 2>&1 | grep -E 'kernel-verified, ' | tail -1"
   - id: gate-sherlock
     kind: gate
-    title: "Sherlock: the affidavits are kernel-checked; the ledger agrees with the Lean"
-    run: "make -C sherlock check 2>&1 | grep -E 'registry OK|sherlock checks|error' ; python sherlock/ledger.py report | tail -1; python sherlock/clinical.py | tail -1"
+    title: "Sherlock: every affidavit checked by Lean (quotes, proofs, templates); the ledger agrees with the Lean"
+    run: "make -C sherlock aff 2>&1 | grep -E 'affidavits:|provenance:|predictions:|error' ; python sherlock/ledger.py report | tail -1; python sherlock/clinical.py | tail -1"
   - id: gate-wizard
     kind: gate
     title: "The Wizard: every book covers what it promised (registry/scopes.yaml); the gaps read"
@@ -286,3 +286,28 @@ steps:
     kind: manual
     title: "Decision: review P21 and set it to pending-upload (ISS-001)"
     do: "read P21; edit Dist/PAPERS.yaml status"
+  # the editors as the author's workbench (ISS-144, the user phase): built 29 Nov, for the author to try
+  - id: usc-find-issue
+    kind: manual
+    title: "Neovim: find any issue"
+    do: "`:UscIssue 81`; or the outline (`HAL usc issues`), Enter on any box"
+  - id: usc-tick-note
+    kind: manual
+    title: "Neovim: decide, tick or add a note"
+    do: "In the issues outline: `x` ticks or unticks a box (saved), `n` adds a dated note under it"
+  - id: usc-author-view
+    kind: manual
+    title: "Neovim: what needs me"
+    do: "`HAL usc issues` or `Space u o`: the outline in the author view, DEV first, then UAT, then the release; <CR> goes to the box"
+  - id: usc-read-issue
+    kind: manual
+    title: "Neovim: read one issue cleanly"
+    do: "`:UscRead 144` (or `Space u r`, or `r` in the outline): the issue with its done boxes folded to one line each run; zo opens one"
+  - id: usc-whats-new
+    kind: manual
+    title: "Neovim: what changed since yesterday"
+    do: "`Space u n` or `:UscNew [since]` (a date or a commit); Enter on an ISS number goes there"
+  - id: usc-chat-issue
+    kind: manual
+    title: "Neovim: from a chat to its issue and back"
+    do: "In the outline `c` on an issue lists its chats (one opens where its thread starts); in `:UscChat`'s outline each thread shows its issue, `i` opens it"

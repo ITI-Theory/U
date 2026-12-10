@@ -5,10 +5,12 @@ Authors: Alistair Johnson
 -/
 import TTLib.Concepts.Modes
 import TTLib.Concepts.Scale
+import TTLib.Concepts.Profiles
 
 /-!
 # The programme's concepts (TTLib)
 
 Each concept once, typed; the documents, the registry and the app read them. The emotional modes first
-(ISS-141); the registry's concepts, vocabulary and level types to follow.
+(ISS-141); each level's profile, its languages and whether it is a subject (ISS-163); the registry's concepts,
+vocabulary and level types to follow.
 -/

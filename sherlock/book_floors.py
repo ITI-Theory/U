@@ -4,7 +4,7 @@
     python sherlock/book_floors.py suggest   # registry/book-floors.yaml: Sherlock's floor for each row (the author corrects)
     python sherlock/book_floors.py app       # apps/.../public/model/layers.json: the DOMAINS panel's content
 
-The browser's type (TTLib/Browser.lean) is Soma(D, σ) = Σ φ : Field σ, Π d ∈ D, Layer(d, σ, φ): a domain's layer at a
+The browser's type (TTLib/Machine/Browser.lean) is Soma(D, σ) = Σ φ : Field σ, Π d ∈ D, Layer(d, σ, φ): a domain's layer at a
 floor. Here a layer is the domain's book's ledger rows placed on that floor (their words and their states, from the
 model's export, bld/usc/model.json). The floor is suggested from the row's words (registry/floor-words.yaml); a row whose
 floor the author sets and marks `confirmed: true` keeps it on every rerun. A row matching no floor's words spans the
@@ -25,10 +25,10 @@ WORDS = U / "registry" / "floor-words.yaml"
 OUT = U / "registry" / "book-floors.yaml"
 APP = U / "apps" / "instrument" / "visuals" / "soma-field-operator" / "public" / "model" / "layers.json"
 
-# The ledgers' modules to the browser's domains (TTLib.Browser.Domain); T-Theory's own: the Gateway, the physics
+# The ledgers' modules to the browser's domains (TTLib.Machine.Browser.Domain); T-Theory's own: the Gateway, the physics
 # volume, Book 0, the Atlas and the Course.
 DOMAIN = {
-    "TTLib.Atlas": "tTheory", "TTLib.Course": "tTheory", "TTLib.Books.Background": "tTheory",
+    "TTLib.Machine.Atlas": "tTheory", "TTLib.Course": "tTheory", "TTLib.Books.Background": "tTheory",
     "TTLib.Books.Gateway": "tTheory", "TTLib.Books.Physics": "tTheory",
     "TTLib.Books.FormalMathematics": "mathematics", "TTLib.Books.Neuroscience": "neuroscience",
     "TTLib.Books.ComputerScience": "computing", "TTLib.Books.ClinicalPsychology": "trauma",
@@ -42,8 +42,8 @@ LABEL = {"tTheory": "T-THEORY", "mathematics": "MATHEMATICS", "neuroscience": "N
          "geophysics": "GEOPHYSICS", "society": "SOCIETY", "economics": "ECONOMICS", "law": "LAW", "ppe": "PPE",
          "rewiring": "REWIRING", "mTheory": "M-THEORY"}
 # Domains read from a chapter's claims rather than a book's ledger (no ledger: the claims are the content). M-theory's web
-# and the compact space (TTLib/MTheoryWeb.lean, CompactSpace.lean): the switch the author asked for (1 Dec, ISS-127).
-CLAIM_DOMAIN = {"TTLib.MTheoryWeb": "mTheory", "TTLib.CompactSpace": "mTheory"}
+# and the compact space (TTLib/Chapters/MTheoryWeb.lean, CompactSpace.lean): the switch the author asked for (1 Dec, ISS-127).
+CLAIM_DOMAIN = {"TTLib.Chapters.MTheoryWeb": "mTheory", "TTLib.Chapters.CompactSpace": "mTheory"}
 
 
 def patterns() -> dict[str, list[re.Pattern]]:

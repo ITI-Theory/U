@@ -3,6 +3,7 @@
 
 affidavit "ttheory-social-science" "[T]-Theory: Society" document "BOOK-social-science"
   source "books/T-Theory/social-science/book-social-science.md" frozen "7ec7efa" blob "d7d8b0c0e1c6e5da6be93f80db54f0cb24b04da7"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-social-science.yaml"
 
   claim S1
     quote "Zoom note: the primary working scales are $\\sigma=8$ for embodied persons, $\\sigma=9$ for dyads and small groups, $\\sigma=10$ for communities and organisations, and $\\sigma=11$ for regional culture and institutional fields `interpretive`." lines [19] kind internalCount

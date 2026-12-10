@@ -10,8 +10,8 @@ import Lean.Data.Json
 
 The axes of the emotional state vector `𝐞`, one component each: eight modes, the order fixed (a mode's `dim` is
 its index in every array that holds a state). The River Film's score (P8) uses the first seven; P2's quantum
-recap all eight. Defined once here; `paper/proofs/Movie.lean`, the instrument's Python, the score's readers and
-the Soma Machine read them (`TTLib/data/modes.json`, written by `TTLib/DataExport.lean`).
+recap all eight. Defined once here; `paper/proofs/Movie.lean`, P2's experiment scripts, the score's readers and
+the Soma Machine read them (`TTLib/data/modes.json`, written by `TTLib/Tools/DataExport.lean`).
 -/
 
 namespace TTLib

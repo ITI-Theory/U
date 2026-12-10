@@ -4,11 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Books.Common
-import TTLib.P3
-import TTLib.P4
-import TTLib.P12
-import TTLib.P13
-import TTLib.P19
+import TTLib.Papers.P3
+import TTLib.Papers.P4
+import TTLib.Papers.P12
+import TTLib.Papers.P13
+import TTLib.Papers.P19
 
 /-!
 # Computer science · the fractal programme's volume
@@ -41,10 +41,10 @@ def c2 : Claim where
 def c3 : Claim where
   id := "ComputerScience.ledger-3"
   text := "Hopfield energy is the finite attractor-landscape basis for the affect model."
-  statement := P2.cRecap.statement
+  statement := Papers.P2.cRecap.statement
 
-instance [h : Witness P2.cRecap] : Witness c3 := .of h.proof
-instance [r : Refutation P2.cRecap] : Refutation c3 := .of r.disproof
+instance [h : Witness Papers.P2.cRecap] : Witness c3 := .of h.proof
+instance [r : Refutation Papers.P2.cRecap] : Refutation c3 := .of r.disproof
 
 opaque row4 : Prop
 
@@ -56,10 +56,10 @@ def c4 : Claim where
 def c5 : Claim where
   id := "ComputerScience.ledger-5"
   text := "FM-HN temperature and weight modulation are encoded in `LimbicHopfield.lean`."
-  statement := P13.cCorrespondence.statement
+  statement := Papers.P13.cCorrespondence.statement
 
-instance [h : Witness P13.cCorrespondence] : Witness c5 := .of h.proof
-instance [r : Refutation P13.cCorrespondence] : Refutation c5 := .of r.disproof
+instance [h : Witness Papers.P13.cCorrespondence] : Witness c5 := .of h.proof
+instance [r : Refutation Papers.P13.cCorrespondence] : Refutation c5 := .of r.disproof
 
 def c6 : Claim where
   id := "ComputerScience.ledger-6"
@@ -113,10 +113,10 @@ instance : Witness c13 := .of @SomaField.SwarmPropagator.jam_resistant
 def c14 : Claim where
   id := "ComputerScience.ledger-14"
   text := "Green-function global energy optimality rests on a named hypothesis in the file."
-  statement := P12.cSwarmRepaired.statement
+  statement := Papers.P12.cSwarmRepaired.statement
 
-instance [h : Witness P12.cSwarmRepaired] : Witness c14 := .of h.proof
-instance [r : Refutation P12.cSwarmRepaired] : Refutation c14 := .of r.disproof
+instance [h : Witness Papers.P12.cSwarmRepaired] : Witness c14 := .of h.proof
+instance [r : Refutation Papers.P12.cSwarmRepaired] : Refutation c14 := .of r.disproof
 
 opaque row19 : Prop
 
@@ -199,7 +199,7 @@ def ledger : List (List Label × Claim) :=
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ P19.claims ++ P12.claims ++ P4.claims ++ P3.claims ++ P1.claims
+  ledger.map (·.2) ++ Papers.P19.claims ++ Papers.P12.claims ++ Papers.P4.claims ++ Papers.P3.claims ++ Papers.P1.claims
 
 #status claims
 

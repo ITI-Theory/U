@@ -45,7 +45,7 @@ eleven dimensions decomposed as $4 + 3 + 1 + 3$, spacetime, the propagator, the 
 
 **The method's verdict.** The counts are arithmetic and kernel-checked; that the dimensions are these is the
 programme's modelling choice. The master equation's sign is read by regime (decided 9 December 2026): a
-disturbance faster than a level's own frequency $kv$ oscillates, a slower one is screened (`TTLib.Reading.regime`).
+disturbance faster than a level's own frequency $kv$ oscillates, a slower one is screened (`TTLib.Chapters.Reading.regime`).
 Labels: `kernel-verified` for the counts and the regimes, `interpretive` for the reading.
 
 ## The zoom: one equation at every scale {#sec:bg-zoom}
@@ -95,7 +95,7 @@ the documents write $+k^2$ (a wavenumber, oscillation) where gravity needs $-k^2
 equation census found the source term written with three different signs. The sign is now read by regime
 (decided 9 December 2026): both forms come from the time-dependent master equation, the oscillating one for a
 disturbance faster than $kv$, the screened one for a slower or static source, and on gravity's own levels $k = 0$,
-where the two coincide with Newton (`TTLib.Reading`). `COID-GRAV-2` adds the bound on a
+where the two coincide with Newton (`TTLib.Chapters.Reading`). `COID-GRAV-2` adds the bound on a
 massive graviton from gravitational waves, $m_g \le 1.27 \times 10^{-23}$ eV/$c^2$, which limits how large $k$
 can be where gravity is measured. Labels: the physics `kernel-verified`; the reading
 `open-hypothesis`.

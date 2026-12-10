@@ -3,6 +3,7 @@
 
 affidavit "ttheory-course-ch10" "[T]-Theory: A Course, The Earth" document "COURSE"
   source "Part2/book/field-atlas-textbook/chapters/10-earth-deep-time-geology.md" frozen "b57f1e8" blob "2631869fe68f3bcd2f0f673767954087a5069c4d"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-ch10.yaml"
 
   claim E1
     quote "$f = 0.25$: exactly two half-lives, $11\\,460$ years." lines [34] kind crossPaper

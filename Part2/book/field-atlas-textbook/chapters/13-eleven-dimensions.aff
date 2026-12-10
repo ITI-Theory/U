@@ -3,6 +3,7 @@
 
 affidavit "ttheory-course-ch13" "[T]-Theory: A Course, Eleven Dimensions" document "COURSE"
   source "Part2/book/field-atlas-textbook/chapters/13-eleven-dimensions.md" frozen "9d88bd6" blob "69b224eb9056dfb39202958edc01e4eef7c95d76"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-ch13.yaml"
 
   claim E1
     quote "with $4 + 3 + 1 + 3 = 11$," lines [133] kind crossPaper

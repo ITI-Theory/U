@@ -4,11 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Books.Common
-import TTLib.P4
-import TTLib.P12
-import TTLib.P16
-import TTLib.P17
-import TTLib.P19
+import TTLib.Papers.P4
+import TTLib.Papers.P12
+import TTLib.Papers.P16
+import TTLib.Papers.P17
+import TTLib.Papers.P19
 
 /-!
 # Social science · the fractal programme's volume
@@ -46,10 +46,10 @@ def c3 : Claim where
   id := "SocialScience.ledger-3"
   text := "Hopfield energy and Langevin notation provide the finite affective model imported into \
       social readings."
-  statement := P2.cRecap.statement
+  statement := Papers.P2.cRecap.statement
 
-instance [h : Witness P2.cRecap] : Witness c3 := .of h.proof
-instance [r : Refutation P2.cRecap] : Refutation c3 := .of r.disproof
+instance [h : Witness Papers.P2.cRecap] : Witness c3 := .of h.proof
+instance [r : Refutation Papers.P2.cRecap] : Refutation c3 := .of r.disproof
 
 opaque row4 : Prop
 
@@ -117,10 +117,10 @@ def c13 : Claim where
   id := "SocialScience.ledger-13"
   text := "Global optimality of a Green's-function coordination update depends on assumptions \
       beyond the arithmetic theorem."
-  statement := P12.cSwarmRepaired.statement
+  statement := Papers.P12.cSwarmRepaired.statement
 
-instance [h : Witness P12.cSwarmRepaired] : Witness c13 := .of h.proof
-instance [r : Refutation P12.cSwarmRepaired] : Refutation c13 := .of r.disproof
+instance [h : Witness Papers.P12.cSwarmRepaired] : Witness c13 := .of h.proof
+instance [r : Refutation Papers.P12.cSwarmRepaired] : Refutation c13 := .of r.disproof
 
 opaque row14 : Prop
 
@@ -195,7 +195,7 @@ def ledger : List (List Label × Claim) :=
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ P16.claims ++ P19.claims ++ P17.claims ++ P4.claims ++ P1.claims
+  ledger.map (·.2) ++ Papers.P16.claims ++ Papers.P19.claims ++ Papers.P17.claims ++ Papers.P4.claims ++ Papers.P1.claims
 
 #status claims
 

@@ -5,6 +5,7 @@
 
 affidavit "ttheory-course" "[T]-Theory: A Course — Evidence and Proof chapter" document "COURSE"
   source "Part2/book/field-atlas-textbook/chapters/15-evidence-proof.md" frozen "13a3fb3" blob "404506d7ea0ffc0f585d945938e25280461fa8d5"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course.yaml"
 
   claim C1
     quote "Every chapter of this course has labelled its claims: `kernel-verified`, `derived-under-assumptions`, `simulated`, `empirical-result`, `interpretive`, `open-hypothesis`." lines [5] kind internalCount

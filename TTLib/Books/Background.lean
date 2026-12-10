@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Books.Common
-import TTLib.P1.Cyc
-import TTLib.P10
-import TTLib.P21
-import TTLib.SH1
+import TTLib.Papers.P1.Cyc
+import TTLib.Papers.P10
+import TTLib.Papers.P21
+import TTLib.Papers.SH1
 import Einstein1905
 
 /-!
@@ -29,10 +29,10 @@ def c1 : Claim where
   id := "Background.usf-counts"
   text := "The eleven dimensions counted as 4 + 3 + 1 + 3 (P20) and as 7 + 3 + 1 (P21): \
       arithmetic, kernel-checked."
-  statement := P20.cEleven.statement ∧ P11.cLedger.statement
+  statement := Papers.P20.cEleven.statement ∧ Papers.P11.cLedger.statement
 
-instance [h : Witness P20.cEleven] [g : Witness P11.cLedger] : Witness c1 := .of ⟨h.proof, g.proof⟩
-instance [r : Refutation P20.cEleven] : Refutation c1 := .of fun h => r.disproof h.1
+instance [h : Witness Papers.P20.cEleven] [g : Witness Papers.P11.cLedger] : Witness c1 := .of ⟨h.proof, g.proof⟩
+instance [r : Refutation Papers.P20.cEleven] : Refutation c1 := .of fun h => r.disproof h.1
 
 opaque row2 : Prop
 
@@ -89,9 +89,9 @@ def c8 : Claim where
   id := "Background.kg-finding"
   text := "The memory kernel does not solve the real-time equation; it is the field's Euclidean \
       correlation."
-  statement := ¬ P10.cKernel.statement ∧ P10.cEuclidean.statement
+  statement := ¬ Papers.P10.cKernel.statement ∧ Papers.P10.cEuclidean.statement
 
-instance [r : Refutation P10.cKernel] [h : Witness P10.cEuclidean] : Witness c8 :=
+instance [r : Refutation Papers.P10.cKernel] [h : Witness Papers.P10.cEuclidean] : Witness c8 :=
   .of ⟨r.disproof, h.proof⟩
 
 opaque row9 : Prop
@@ -210,9 +210,9 @@ def c22 : Claim where
 def c23 : Claim where
   id := "Background.abduction-model"
   text := "The loop as a Lean model: an import transfers only through its target check."
-  statement := Nonempty (type_of% @TTLib.Method.Import.transfer.{0, 0})
+  statement := Nonempty (type_of% @TTLib.Chapters.Method.Import.transfer.{0, 0})
 
-instance : Witness c23 := .of ⟨@TTLib.Method.Import.transfer.{0, 0}⟩
+instance : Witness c23 := .of ⟨@TTLib.Chapters.Method.Import.transfer.{0, 0}⟩
 
 opaque row24 : Prop
 
@@ -225,10 +225,10 @@ def c25 : Claim where
   id := "Background.structure"
   text := "Run as structure mapping, one 'same structure' claim hides a contradiction (SH1): it \
       stays inside its microtheory."
-  statement := SH1.cContained.statement
+  statement := Papers.SH1.cContained.statement
 
-instance [h : Witness SH1.cContained] : Witness c25 := .of h.proof
-instance [r : Refutation SH1.cContained] : Refutation c25 := .of r.disproof
+instance [h : Witness Papers.SH1.cContained] : Witness c25 := .of h.proof
+instance [r : Refutation Papers.SH1.cContained] : Refutation c25 := .of r.disproof
 
 opaque row26 : Prop
 
@@ -240,10 +240,10 @@ def c26 : Claim where
 def c28 : Claim where
   id := "Background.cyc"
   text := "A result against OpenCyc holds under OpenCyc's facts and the chosen mapping."
-  statement := P1.Cyc.cFeelings.statement
+  statement := Papers.P1.Cyc.cFeelings.statement
 
-instance [h : Witness P1.Cyc.cFeelings] : Witness c28 := .of h.proof
-instance [r : Refutation P1.Cyc.cFeelings] : Refutation c28 := .of r.disproof
+instance [h : Witness Papers.P1.Cyc.cFeelings] : Witness c28 := .of h.proof
+instance [r : Refutation Papers.P1.Cyc.cFeelings] : Refutation c28 := .of r.disproof
 
 opaque row29 : Prop
 

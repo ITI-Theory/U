@@ -38,15 +38,4 @@ former_labels:
   app: compare STELLAR / CLUSTER
   field_atlas: not separately plated
   operator_contract: 17 / CLUSTER
-profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
-  forces: [gravity]
-  signs: "none"
-  self_talk: no
-  integration: low
-  workspace: no
-  threshold: no
-  blanket: no  # an autonomous self (a Markov blanket kept up by acting; Kirchhoff et al. 2018): not living
-  horizon: "none"
-  label: interpretive
-  note: "merger history: memory, not awareness"
+# profile: in TTLib (TTLib/Concepts/Profiles.lean, ISS-163, ISS-141): Lean data, read by Lean

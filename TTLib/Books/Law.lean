@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Books.Common
-import TTLib.P3
-import TTLib.P4
-import TTLib.P5
+import TTLib.Papers.P3
+import TTLib.Papers.P4
+import TTLib.Papers.P5
 
 /-!
 # Law · the fractal programme's volume
@@ -196,7 +196,7 @@ def ledger : List (List Label × Claim) :=
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ P4.claims ++ P20.claims ++ P3.claims ++ P1.claims ++ P5.claims
+  ledger.map (·.2) ++ Papers.P4.claims ++ Papers.P20.claims ++ Papers.P3.claims ++ Papers.P1.claims ++ Papers.P5.claims
 
 #status claims
 

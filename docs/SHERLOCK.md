@@ -14,7 +14,7 @@ decisions D1-D12: ISS-055, `prj/.adm/issues/ISS-055-sherlock.md`. Commands:
 **Where it is going (ISS-141, from 27 Nov).** All of [T]-Theory becomes one Lean model, and Lean the
 source of truth: OpenCyc generated whole as native Lean (`lake exe cyc-native`: collections as sets,
 argument types as types, microtheories as classes, no Cyc words such as `genls`); a claim's state
-computed from its witnesses, never typed (`TTLib/Claims.lean`); controlled English as the readable
+computed from its witnesses, never typed (`TTLib/Core/Claims.lean`); controlled English as the readable
 layer between prose and Lean (`TTLib/Experiments/ControlledEnglish.lean`); the Python tools and YAML
 affidavits retired as their Lean replacements land. It stays neuro-symbolic, with the boundary in one
 place: a language model only proposes (claims, facts, candidates, code); what is kept is Lean, checked by
@@ -211,7 +211,7 @@ run at a time, so run the targets one after another.
 | `make -C sherlock links` | papers, issues, chats and the method's rows in one graph; what nothing links to |
 | `make -C sherlock method` / `backtests` | P3's protocol as Lean (`Method/`), and the Einstein backtest (`backtests/Einstein1905.lean`) |
 | `make -C sherlock fishing` | the method's rows on [T]-Theory (`Fishing/`): the ledger and the bait (open assumptions); it starts from the floor type's bait |
-| `make -C sherlock bait-floors` | the bait from the floor type (`TTLib/Reading.lean`): the floors of another form to linearise, the gauge assumption, the floors sharing a form; remade whenever the floor table changes (`bld/sherlock/bait-floors.md`) |
+| `make -C sherlock bait-floors` | the bait from the floor type (`TTLib/Chapters/Reading.lean`): the floors of another form to linearise, the gauge assumption, the floors sharing a form; remade whenever the floor table changes (`bld/sherlock/bait-floors.md`) |
 | `make -C sherlock before-after` | the before/after pictures made from the model: gravity by level, the sign by floor, trapping and tunnelling, the ringdown in scale time, the floor type (`bld/before-after/`) |
 | `make -C sherlock equations` | every equation in the documents, classed, beside its Lean (`bld/sherlock/equations.md`) |
 | `make -C sherlock usm` / `app-audit` | the app as a model; the app as seen (screenshots, Windows OCR, about 35 minutes) |

@@ -4,11 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Books.Common
-import TTLib.P3
-import TTLib.P5
-import TTLib.P10
-import TTLib.P13
-import TTLib.P18
+import TTLib.Papers.P3
+import TTLib.Papers.P5
+import TTLib.Papers.P10
+import TTLib.Papers.P13
+import TTLib.Papers.P18
 
 /-!
 # Neuroscience · the fractal programme's volume
@@ -59,27 +59,27 @@ def c4 : Claim where
 def c5 : Claim where
   id := "Neuroscience.ledger-5"
   text := "Hopfield networks define attractor memory through an energy landscape."
-  statement := P3.cDescent.statement
+  statement := Papers.P3.cDescent.statement
 
-instance [h : Witness P3.cDescent] : Witness c5 := .of h.proof
-instance [r : Refutation P3.cDescent] : Refutation c5 := .of r.disproof
+instance [h : Witness Papers.P3.cDescent] : Witness c5 := .of h.proof
+instance [r : Refutation Papers.P3.cDescent] : Refutation c5 := .of r.disproof
 
 def c6 : Claim where
   id := "Neuroscience.ledger-6"
   text := "Modern Hopfield networks connect high-capacity attractor retrieval to attention-like \
       operations."
-  statement := P13.cColdLimit.statement
+  statement := Papers.P13.cColdLimit.statement
 
-instance [h : Witness P13.cColdLimit] : Witness c6 := .of h.proof
-instance [r : Refutation P13.cColdLimit] : Refutation c6 := .of r.disproof
+instance [h : Witness Papers.P13.cColdLimit] : Witness c6 := .of h.proof
+instance [r : Refutation Papers.P13.cColdLimit] : Refutation c6 := .of r.disproof
 
 def c7 : Claim where
   id := "Neuroscience.ledger-7"
   text := "FM-HN reduces to standard Hopfield dynamics under the encoded zero-field/calm limit."
-  statement := P13.cCorrespondence.statement
+  statement := Papers.P13.cCorrespondence.statement
 
-instance [h : Witness P13.cCorrespondence] : Witness c7 := .of h.proof
-instance [r : Refutation P13.cCorrespondence] : Refutation c7 := .of r.disproof
+instance [h : Witness Papers.P13.cCorrespondence] : Witness c7 := .of h.proof
+instance [r : Refutation Papers.P13.cCorrespondence] : Refutation c7 := .of r.disproof
 
 opaque row8 : Prop
 
@@ -194,7 +194,7 @@ def ledger : List (List Label × Claim) :=
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ P5.claims ++ P13.claims ++ P18.claims ++ P1.claims ++ P10.claims
+  ledger.map (·.2) ++ Papers.P5.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P1.claims ++ Papers.P10.claims
 
 #status claims
 

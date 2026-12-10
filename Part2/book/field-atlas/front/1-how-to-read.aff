@@ -3,6 +3,7 @@
 
 affidavit "atlas-how-to-read" "The Field Atlas, How to Read" document "ATLAS"
   source "Part2/book/field-atlas/front/1-how-to-read.md" frozen "8743f5e" blob "bd37f3e9f4dc3fe4a638f23517448c2a9630fae0"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/atlas-how-to-read.yaml"
 
   claim H1
     quote "The ladder has thirty-one levels." lines [5] kind crossPaper

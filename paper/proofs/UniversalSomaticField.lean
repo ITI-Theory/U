@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Matrix.Basic
@@ -99,7 +104,7 @@ noncomputable def shoGreen (k x : ℝ) : ℝ := Real.sin (k * |x|) / (2 * k)
 
 /-- The Green's function of the field equation at its scale, `G(x, x') = sin(k|x' - x|)/(2k)`: determined by the
     equation (`greens_fn_is_SHO` proves it solves it), not chosen. In 3D the oscillator is the radial `u = rG`
-    (TTLib/P20.lean). Until 9 Dec `G` was a free field of `FieldEquation`, so `G = 0` passed. -/
+    (TTLib/Papers/P20.lean). Until 9 Dec `G` was a free field of `FieldEquation`, so `G = 0` passed. -/
 noncomputable def FieldEquation.G {n : ScaleLevel} (eq : FieldEquation n) (x x' : ℝ) : ℝ :=
   shoGreen eq.k (x' - x)
 
@@ -147,9 +152,9 @@ theorem greens_fn_is_SHO (n : ScaleLevel) (eq : FieldEquation n) :
   · simp [shoSlope]
     norm_num
 
-/-! ## 2. The 20-Scale Zoom Dial -/
+/-! ## 2. The Zoom Dial: 21 levels, 20 steps -/
 
-/-- The 20 scales of the universal somatic field. -/
+/-- The 21 levels of the universal somatic field (σ = 0 to 20). -/
 def scaleNames : Fin 21 → String
   | ⟨0, _⟩  => "Planck / quantum foam (10⁻³⁵ m)"
   | ⟨1, _⟩  => "String scale (10⁻³² m)"

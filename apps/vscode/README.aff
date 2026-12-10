@@ -3,6 +3,7 @@
 
 affidavit "front-vscode" "apps/vscode/README.md (the Marketplace page)" document "FRONT"
   source "apps/vscode/README.md" frozen "0eddd77" blob "1354420e7e58ebbab1b0ea04bf9f208394dad378"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/front-vscode.yaml"
 
   claim F1
     quote "shows the explorer in a tab: fourteen stops" lines [16] kind internalCount

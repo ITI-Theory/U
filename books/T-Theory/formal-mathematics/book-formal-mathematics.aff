@@ -3,6 +3,7 @@
 
 affidavit "ttheory-formal-mathematics" "[T]-Theory: Mathematics" document "BOOK-formal-mathematics"
   source "books/T-Theory/formal-mathematics/book-formal-mathematics.md" frozen "7ec7efa" blob "34fc0a0f482903048e6e0466cb73c9a97dc6ae40"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-formal-mathematics.yaml"
 
   claim M1
     quote "The central mathematical task is to distinguish four levels. First, there are definitions: `ScaleLevel := Fin 21`; `consciousnessThreshold : Real := Real.sqrt 2`; `isConscious phi := consciousnessThreshold <= phi`; `Spacetime4D := Fin 4 -> Real`; `CompactX7 := PropagatorSpace3D x LimbicAxis1D x CortexSpace3D`. Second, there are by-definition or elementary consequences: `consciousness_dichotomy` is `lt_or_ge phi consciousnessThreshold`; `threshold_positive` follows from positivity of a square root; `volitional_is_autonomous_when_zero` is a `simp` proof about adding zero. Third, there are substantive imported-library applications, such as Physlib's harmonic oscillator and wave-equation results in `MTheoryIsomorphism.lean`, Mathlib's Hermitian spectral machinery in `SomaField.lean`, and OSforGFF's Osterwalder-Schrader theorem in `USF_OSAxioms.lean`. Fourth, there are assumptions, placeholders, and unfinished proofs. The mathematics begins when these levels stop being blurred." lines [29] kind internalCount

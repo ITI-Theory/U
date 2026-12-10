@@ -3,6 +3,7 @@
 
 affidavit "ttheory-ppe" "[T]-Theory: PPE" document "BOOK-ppe"
   source "books/T-Theory/ppe/book-ppe.md" frozen "8743f5e" blob "d6511df6114dfedaceae8e99bcd83809a4da93de"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-ppe.yaml"
 
   claim PPE1
     quote "The book's own argument has four steps. First, it develops rationality and well-being as landscape problems while refusing to equate stability with value. Second, it reads institutions, legitimacy, and collective action as constraint design under conditions of contestation. Third, it brings welfare economics and social choice into the model, showing how Arrow and Sen discipline any talk of collective attractors. Fourth, it offers a method for PPE research: every proposed mapping must be labelled as analogy, co-identification, or identity, with its assumptions and failure conditions exposed. If [T]-Theory survives PPE, it will do so not by dissolving the three disciplines into one but by helping them speak to each other without losing their own tests of truth." lines [41] kind internalCount

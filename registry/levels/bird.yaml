@@ -36,15 +36,4 @@ former_labels:
   app: named solution bird
   field_atlas: not a Field Atlas level
   operator_contract: bird-flock 07 / BIRD
-profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
-  forces: [em, gravity]
-  signs: "song, calls and display"
-  self_talk: yes
-  integration: high
-  workspace: yes
-  threshold: unknown
-  blanket: yes  # an autonomous self (a Markov blanket kept up by acting; Kirchhoff et al. 2018): living
-  horizon: "a season, a route"
-  label: interpretive
-  note: "a body schema and self-monitoring; birds among the animals the 2024 New York Declaration on Animal Consciousness names; the books neither claim nor deny their threshold (its mind row: not a claim about human-like mind)"
+# profile: in TTLib (TTLib/Concepts/Profiles.lean, ISS-163, ISS-141): Lean data, read by Lean

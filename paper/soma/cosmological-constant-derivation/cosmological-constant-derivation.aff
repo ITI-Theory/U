@@ -7,6 +7,7 @@
 
 affidavit "cosmological-constant-derivation" "The Cosmological Constant as the Vacuum Amplitude of the Universal Somatic Field" document "P21"
   source "paper/soma/cosmological-constant-derivation/cosmological-constant-derivation.md" frozen "919f907e" blob "f39a9c5c34484ef4a0e40a67c9b38471288a95dd"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/cosmological-constant-derivation.yaml"
 
   claim L1
     levels ["observable-universe"]

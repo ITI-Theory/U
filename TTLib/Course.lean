@@ -4,11 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Books.Common
-import TTLib.P10
-import TTLib.P19
-import TTLib.P21
-import TTLib.P22
-import TTLib.P24
+import TTLib.Papers.P10
+import TTLib.Papers.P19
+import TTLib.Papers.P21
+import TTLib.Papers.P22
+import TTLib.Papers.P24
 
 /-!
 # The course · The Field Atlas: a textbook, its labelled claims against the model
@@ -187,10 +187,10 @@ def c26 : Claim where
   id := "Course.atoms-26"
   text := "The programme's nostalgia pattern lies near an eigenvector of its $W_8$ with \
       eigenvalue 2; the Lean theorem `perceptIsPropagatorPole_nostalgia` checks residual $673/2500$"
-  statement := P1.cPoleNostalgia.statement
+  statement := Papers.P1.cPoleNostalgia.statement
 
-instance [h : Witness P1.cPoleNostalgia] : Witness c26 := .of h.proof
-instance [r : Refutation P1.cPoleNostalgia] : Refutation c26 := .of r.disproof
+instance [h : Witness Papers.P1.cPoleNostalgia] : Witness c26 := .of h.proof
+instance [r : Refutation Papers.P1.cPoleNostalgia] : Refutation c26 := .of r.disproof
 
 opaque row27 : Prop
 
@@ -223,18 +223,18 @@ def c30 : Claim where
 def c31 : Claim where
   id := "Course.molecules-31"
   text := "The FM-HN reduces to the standard network when $\\Phi = 0$"
-  statement := P11.cFMHN.statement
+  statement := Papers.P11.cFMHN.statement
 
-instance [h : Witness P11.cFMHN] : Witness c31 := .of h.proof
-instance [r : Refutation P11.cFMHN] : Refutation c31 := .of r.disproof
+instance [h : Witness Papers.P11.cFMHN] : Witness c31 := .of h.proof
+instance [r : Refutation Papers.P11.cFMHN] : Refutation c31 := .of r.disproof
 
 def c32 : Claim where
   id := "Course.molecules-32"
   text := "The smooth update tends to Hopfield's sign rule as $\\beta \\to \\infty$"
-  statement := P11.cCorrespondence.statement
+  statement := Papers.P11.cCorrespondence.statement
 
-instance [h : Witness P11.cCorrespondence] : Witness c32 := .of h.proof
-instance [r : Refutation P11.cCorrespondence] : Refutation c32 := .of r.disproof
+instance [h : Witness Papers.P11.cCorrespondence] : Witness c32 := .of h.proof
+instance [r : Refutation Papers.P11.cCorrespondence] : Refutation c32 := .of r.disproof
 
 opaque row33 : Prop
 
@@ -248,10 +248,10 @@ def c34 : Claim where
   text := "The mathematics is standard and the asymmetry follows from it, so the conditional \
       statement *if a state is a deep valley in such a landscape, then it forms faster than it \
       dissolves* is `derived-under-assumptions`."
-  statement := P10.cKramers.statement
+  statement := Papers.P10.cKramers.statement
 
-instance [h : Witness P10.cKramers] : Witness c34 := .of h.proof
-instance [r : Refutation P10.cKramers] : Refutation c34 := .of r.disproof
+instance [h : Witness Papers.P10.cKramers] : Witness c34 := .of h.proof
+instance [r : Refutation Papers.P10.cKramers] : Refutation c34 := .of r.disproof
 
 opaque row35 : Prop
 
@@ -279,10 +279,10 @@ def c37 : Claim where
 def c38 : Claim where
   id := "Course.human-38"
   text := "In an asymmetric landscape, forced entry is fast and noise-driven exit is slow"
-  statement := P10.cKramers.statement
+  statement := Papers.P10.cKramers.statement
 
-instance [h : Witness P10.cKramers] : Witness c38 := .of h.proof
-instance [r : Refutation P10.cKramers] : Refutation c38 := .of r.disproof
+instance [h : Witness Papers.P10.cKramers] : Witness c38 := .of h.proof
+instance [r : Refutation Papers.P10.cKramers] : Refutation c38 := .of r.disproof
 
 opaque row39 : Prop
 
@@ -339,10 +339,10 @@ def c47 : Claim where
 def c48 : Claim where
   id := "Course.flocks-48"
   text := "A single propagator step costs $N^2$ against $NK$, with break-even at $K = N$"
-  statement := P19.cCost.statement
+  statement := Papers.P19.cCost.statement
 
-instance [h : Witness P19.cCost] : Witness c48 := .of h.proof
-instance [r : Refutation P19.cCost] : Refutation c48 := .of r.disproof
+instance [h : Witness Papers.P19.cCost] : Witness c48 := .of h.proof
+instance [r : Refutation Papers.P19.cCost] : Refutation c48 := .of r.disproof
 
 opaque row49 : Prop
 
@@ -432,12 +432,12 @@ def c60 : Claim where
 def c61 : Claim where
   id := "Course.cosmology-61"
   text := "$7/11$, $3/11$, $1/22$ and their discrepancy bounds"
-  statement := P21.cPartition.statement ∧ P22.cFractions.statement
+  statement := Papers.P21.cPartition.statement ∧ Papers.P22.cFractions.statement
 
-instance [h : Witness P21.cPartition] [g : Witness P22.cFractions] : Witness c61 :=
+instance [h : Witness Papers.P21.cPartition] [g : Witness Papers.P22.cFractions] : Witness c61 :=
   .of ⟨h.proof, g.proof⟩
-instance [r : Refutation P21.cPartition] : Refutation c61 := .of fun h => r.disproof h.1
-instance [r : Refutation P22.cFractions] : Refutation c61 := .of fun h => r.disproof h.2
+instance [r : Refutation Papers.P21.cPartition] : Refutation c61 := .of fun h => r.disproof h.1
+instance [r : Refutation Papers.P22.cFractions] : Refutation c61 := .of fun h => r.disproof h.2
 
 opaque row62 : Prop
 
@@ -449,12 +449,12 @@ def c62 : Claim where
 def c63 : Claim where
   id := "Course.cosmology-63"
   text := "The spatial vacuum is pressureless and electrically neutral"
-  statement := P22.cNeutral.statement ∧ P22.cPressureless.statement
+  statement := Papers.P22.cNeutral.statement ∧ Papers.P22.cPressureless.statement
 
-instance [h : Witness P22.cNeutral] [g : Witness P22.cPressureless] : Witness c63 :=
+instance [h : Witness Papers.P22.cNeutral] [g : Witness Papers.P22.cPressureless] : Witness c63 :=
   .of ⟨h.proof, g.proof⟩
-instance [r : Refutation P22.cNeutral] : Refutation c63 := .of fun h => r.disproof h.1
-instance [r : Refutation P22.cPressureless] : Refutation c63 := .of fun h => r.disproof h.2
+instance [r : Refutation Papers.P22.cNeutral] : Refutation c63 := .of fun h => r.disproof h.1
+instance [r : Refutation Papers.P22.cPressureless] : Refutation c63 := .of fun h => r.disproof h.2
 
 opaque row64 : Prop
 
@@ -474,42 +474,42 @@ def c67 : Claim where
   id := "Course.eleven-dimensions-67"
   text := "The arithmetic is `derived-under-assumptions`; the comparison with the universe is \
       checked against Planck data in @ch:cosmology and tested further in @ch:dark-sectors."
-  statement := P11.cLedger.statement
+  statement := Papers.P11.cLedger.statement
 
-instance [h : Witness P11.cLedger] : Witness c67 := .of h.proof
-instance [r : Refutation P11.cLedger] : Refutation c67 := .of r.disproof
+instance [h : Witness Papers.P11.cLedger] : Witness c67 := .of h.proof
+instance [r : Refutation Papers.P11.cLedger] : Refutation c67 := .of r.disproof
 
 def c68 : Claim where
   id := "Course.eleven-dimensions-68"
   text := "The trace arithmetic is formal and checked; reading the seven traceless directions as \
       a broken $G_2$ symmetry of a living system is `derived-under-assumptions` as mathematics \
       and `open-hypothesis` as biology."
-  statement := P24.cDecomposition.statement ∧ P24.cNorms.statement
+  statement := Papers.P24.cDecomposition.statement ∧ Papers.P24.cNorms.statement
 
-instance [h : Witness P24.cDecomposition] [g : Witness P24.cNorms] : Witness c68 :=
+instance [h : Witness Papers.P24.cDecomposition] [g : Witness Papers.P24.cNorms] : Witness c68 :=
   .of ⟨h.proof, g.proof⟩
-instance [r : Refutation P24.cDecomposition] : Refutation c68 := .of fun h => r.disproof h.1
-instance [r : Refutation P24.cNorms] : Refutation c68 := .of fun h => r.disproof h.2
+instance [r : Refutation Papers.P24.cDecomposition] : Refutation c68 := .of fun h => r.disproof h.1
+instance [r : Refutation Papers.P24.cNorms] : Refutation c68 := .of fun h => r.disproof h.2
 
 def c69 : Claim where
   id := "Course.eleven-dimensions-69"
   text := "Eleven-part bookkeeping | dark-sector fractions measured more precisely, and their \
       behaviour with redshift"
-  statement := P11.cLedger.statement
+  statement := Papers.P11.cLedger.statement
 
-instance [h : Witness P11.cLedger] : Witness c69 := .of h.proof
-instance [r : Refutation P11.cLedger] : Refutation c69 := .of r.disproof
+instance [h : Witness Papers.P11.cLedger] : Witness c69 := .of h.proof
+instance [r : Refutation Papers.P11.cLedger] : Refutation c69 := .of r.disproof
 
 def c70 : Claim where
   id := "Course.eleven-dimensions-70"
   text := "Eight-to-seven fold | re-estimating $W_8$ from new data and recomputing trace split, \
       eigenvalues and Frobenius ratio"
-  statement := P24.cDecomposition.statement ∧ P24.cNorms.statement
+  statement := Papers.P24.cDecomposition.statement ∧ Papers.P24.cNorms.statement
 
-instance [h : Witness P24.cDecomposition] [g : Witness P24.cNorms] : Witness c70 :=
+instance [h : Witness Papers.P24.cDecomposition] [g : Witness Papers.P24.cNorms] : Witness c70 :=
   .of ⟨h.proof, g.proof⟩
-instance [r : Refutation P24.cDecomposition] : Refutation c70 := .of fun h => r.disproof h.1
-instance [r : Refutation P24.cNorms] : Refutation c70 := .of fun h => r.disproof h.2
+instance [r : Refutation Papers.P24.cDecomposition] : Refutation c70 := .of fun h => r.disproof h.1
+instance [r : Refutation Papers.P24.cNorms] : Refutation c70 := .of fun h => r.disproof h.2
 
 opaque row71 : Prop
 
@@ -533,12 +533,12 @@ def c73 : Claim where
       = 7/11$ and $\\Omega_{\\mathrm{DM}} = 3/11$ are derived numbers under the sector-count \
       model, `derived-under-assumptions`; their proximity to Planck 2018 is a comparison, not a \
       discovery."
-  statement := P21.cPartition.statement ∧ P22.cFractions.statement
+  statement := Papers.P21.cPartition.statement ∧ Papers.P22.cFractions.statement
 
-instance [h : Witness P21.cPartition] [g : Witness P22.cFractions] : Witness c73 :=
+instance [h : Witness Papers.P21.cPartition] [g : Witness Papers.P22.cFractions] : Witness c73 :=
   .of ⟨h.proof, g.proof⟩
-instance [r : Refutation P21.cPartition] : Refutation c73 := .of fun h => r.disproof h.1
-instance [r : Refutation P22.cFractions] : Refutation c73 := .of fun h => r.disproof h.2
+instance [r : Refutation Papers.P21.cPartition] : Refutation c73 := .of fun h => r.disproof h.1
+instance [r : Refutation Papers.P22.cFractions] : Refutation c73 := .of fun h => r.disproof h.2
 
 opaque row74 : Prop
 
@@ -552,12 +552,12 @@ def c75 : Claim where
   id := "Course.dark-sectors-75"
   text := "$\\Omega_\\Lambda = 7/11$, $\\Omega_{\\mathrm{DM}} = 3/11$ under the sector count | \
       the arithmetic or the assumptions are wrong; Lean checks the arithmetic"
-  statement := P21.cPartition.statement ∧ P22.cFractions.statement
+  statement := Papers.P21.cPartition.statement ∧ Papers.P22.cFractions.statement
 
-instance [h : Witness P21.cPartition] [g : Witness P22.cFractions] : Witness c75 :=
+instance [h : Witness Papers.P21.cPartition] [g : Witness Papers.P22.cFractions] : Witness c75 :=
   .of ⟨h.proof, g.proof⟩
-instance [r : Refutation P21.cPartition] : Refutation c75 := .of fun h => r.disproof h.1
-instance [r : Refutation P22.cFractions] : Refutation c75 := .of fun h => r.disproof h.2
+instance [r : Refutation Papers.P21.cPartition] : Refutation c75 := .of fun h => r.disproof h.1
+instance [r : Refutation Papers.P22.cFractions] : Refutation c75 := .of fun h => r.disproof h.2
 
 opaque row76 : Prop
 

@@ -3,6 +3,7 @@
 
 affidavit "atlas-theory-4a" "The Field Atlas: The city of code" document "BOOK"
   source "Part2/book/field-atlas/theory/4a-the-city-of-code.md" frozen "f294c1a" blob "f758c6a0cf2adb7ebc5aa90bf76a200ba82db412"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/atlas-theory-4a.yaml"
 
   claim K1
     quote "with its amber beams down to the two programme axioms it rests on:" lines [24] kind internalCount

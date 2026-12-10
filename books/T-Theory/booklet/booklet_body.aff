@@ -3,6 +3,7 @@
 
 affidavit "ttheory-cheatsheet" "[T]-Theory Cheatsheet" document "CS1"
   source "books/T-Theory/booklet/booklet_body.md" frozen "6bf24643" blob "32a5f060907f2c3d61f31a49aa021c7c0c6a6ff2"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-cheatsheet.yaml"
 
   claim CS1
     quote "**Proved (Lean 4, 0 sorries)**" lines [3] kind ledger

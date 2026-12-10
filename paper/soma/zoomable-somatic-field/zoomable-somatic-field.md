@@ -165,7 +165,7 @@ point source at $x'$. Three properties are immediate:
    satisfies $(\partial^2/\partial {x'}^2 + k^2) G = \delta$ — the harmonic
    oscillator equation in the source variable. (The sign differs from (1) by convention only: in one dimension
    $G = \sin(k|x|)/(2k)$ has a slope jump of $+1$, so $+\delta$; in three, (2) has a flux of $-1$, so $-\delta$
-   [the Lean model of this paper, `TTLib.P11`; corrected 28 November 2026].)
+   [the Lean model of this paper, `TTLib.Papers.P11`; corrected 28 November 2026].)
 
 Property 3 is the central structural identification: **the Green's function is the SHO**.
 The SHO of string theory, required at every worldsheet point, is the substrate's
@@ -942,7 +942,7 @@ $$T(t) = T_0, \quad W(t) = W_0 \tag{15}$$
 
 Both coupling terms vanish; the FM-HN reduces to the standard Hopfield network
 with temperature $T_0$. As $T_0 \to 0$ ($\beta \to \infty$) its softmax update becomes
-nearest-pattern retrieval (`TTLib.P13.cold_limit`), which the 1982 update,
+nearest-pattern retrieval (`TTLib.Papers.P13.cold_limit`), which the 1982 update,
 $\text{sign}(W_0 \cdot s)$, also reaches from inside a stored pattern's basin:
 
 $$\text{FM-HN update} \to \xi^{\arg\max_\mu \langle \xi^\mu, s\rangle} \quad\text{(the 1982 update agrees inside each basin)}$$
@@ -950,7 +950,7 @@ $$\text{FM-HN update} \to \xi^{\arg\max_\mu \langle \xi^\mu, s\rangle} \quad\tex
 The two are not one update everywhere: the 1982 energy is even and also stores each
 pattern's mirror image, which the 2020 update does not ([@johnsonlimbic2026]).
 
-{{Visualize | correspondence-principle | function-plot:neural | f="tanh(beta*x)"; vary=beta:1,4,20; x=[-2,2]; xlabel="local field $W_0\cdot s$"; ylabel="update" }} A soft single-unit update (tanh) as an illustration of cooling: as the temperature falls ($\beta=1/T_0$ grows) it becomes the sign function, the Hopfield (1982) unit update. The baselines are proved in Lean (`calm_temp_is_baseline`, `calm_weight_is_baseline`); the softmax limit in the model (`TTLib.P13.cold_limit`).
+{{Visualize | correspondence-principle | function-plot:neural | f="tanh(beta*x)"; vary=beta:1,4,20; x=[-2,2]; xlabel="local field $W_0\cdot s$"; ylabel="update" }} A soft single-unit update (tanh) as an illustration of cooling: as the temperature falls ($\beta=1/T_0$ grows) it becomes the sign function, the Hopfield (1982) unit update. The baselines are proved in Lean (`calm_temp_is_baseline`, `calm_weight_is_baseline`); the softmax limit in the model (`TTLib.Papers.P13.cold_limit`).
 
 Proof: `calm_temp_is_baseline` and `calm_weight_is_baseline` by `simp`. $\square$
 
@@ -1096,7 +1096,7 @@ classical SHO identity (two branches, continuity, unit slope jump; October 2026)
 The OSforGFF files support the free Gaussian-field formal model; the
 distributional SHO identity and USF interpretation remain separate obligations.
 
-Cite each result by theorem/status; current proof surface contains no real sorry (five were closed in October 2026) but several axioms/definitions/imported theorem applications/arithmetic facts.
+Cite each result by theorem/status; current proof surface contains no real sorry (five were closed in {{When no-real-sorry}}) but several axioms/definitions/imported theorem applications/arithmetic facts.
 
 ---
 

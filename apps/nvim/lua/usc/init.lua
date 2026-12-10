@@ -480,6 +480,7 @@ function M.setup(opts)
   cmd("UscSide", function(a) require("usc.side").open(a.args) end, { nargs = "?", complete = "file" })
   cmd("UscNew", function(a) require("usc.issues").new(root(), a.args) end, { nargs = "?" })
   cmd("UscIssue", function(a) require("usc.issues").jump(root(), a.args) end, { nargs = 1 })
+  cmd("UscRead", function(a) require("usc.issues").read(root(), a.args) end, { nargs = 1 })
   cmd("UscIssues", function(a) require("usc.issues").open(root(), a.args) end,
     { nargs = "?", complete = function() return require("usc.issues").names(root()) end })
   cmd("UscBoard", function() require("usc.board").open(root()) end, {})

@@ -13,6 +13,7 @@
 
 affidavit "mathematical-co-identification" "Mathematical Co-identification: A Method for Structural Import Across Scientific Domains" document "P3"
   source "paper/soma/mathematical-co-identification/mathematical-co-identification.md" frozen "db050b07" blob "e20c48d0625e3144b87ede3de993b04c9df9a204"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/mathematical-co-identification.yaml"
 
   claim C1
     quote "Seven historical precedents are examined" lines [26, 258, 278, 298, 311, 332, 343, 353] kind internalCount

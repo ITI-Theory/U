@@ -102,3 +102,52 @@ faults:
     find: "theorem barrier_height (p : BarrierParam)"
     replace: "theorem barrier_top (p : BarrierParam)"
     expect: caught  # sherlock/visual_grammar.py
+  # The Lean side (ISS-141, 10 Dec): the affidavits as Lean, TTLib, the history. Each names its own check.
+  - id: aff-quote-changed
+    what: an affidavit's quote no longer the document's words
+    file: paper/soma/the-tensor/the-tensor.aff
+    find: 'quote "Two operating modes:"'
+    replace: 'quote "Three operating modes:"'
+    check: {run: [[python, sherlock/aff.py, the-tensor]], pattern: "(\\d+) of \\d+ affidavits fail"}
+    expect: caught
+  - id: aff-proof-swapped
+    what: a claim's proof swapped for one that proves something else (the contract broken)
+    file: paper/soma/the-tensor/the-tensor.aff
+    find: "confirmed by Affidavit.TheTensor.Score.threshold2_holds_at_071"
+    replace: "confirmed by Affidavit.TheTensor.Score.threshold1_reached"
+    check: {run: [[python, sherlock/aff.py, the-tensor]], pattern: "(\\d+) of \\d+ affidavits fail"}
+    expect: caught
+  - id: aff-template-false
+    what: an affidavit's arithmetic made false (21 = 20)
+    file: paper/soma/soma-temporal-dynamics/soma-temporal-dynamics.aff
+    find: 'template "eq" ["21", "21"]'
+    replace: 'template "eq" ["21", "20"]'
+    check: {run: [[python, sherlock/aff.py, soma-temporal-dynamics]], pattern: "(\\d+) of \\d+ affidavits fail"}
+    expect: caught
+  - id: aff-constant-invented
+    what: a formal sentence naming a constant OpenCyc does not have
+    file: paper/soma/soma-field-book/soma-field-book.aff
+    find: "(isa SFB-SomaField ConceptualWork)"
+    replace: "(isa SFB-SomaField CognitiveMap)"
+    check: {run: [[python, sherlock/aff.py, soma-field-book]], pattern: "(\\d+) of \\d+ affidavits fail"}
+    expect: caught
+  - id: ttlib-levels-changed
+    what: the scale dial given twenty levels again
+    file: TTLib/Concepts/Scale.lean
+    find: "theorem card_levels : Fintype.card Level = 21 := by simp"
+    replace: "theorem card_levels : Fintype.card Level = 20 := by simp"
+    check: {run: [[lake, env, lean, TTLib/Concepts/Scale.lean]], pattern: "(error)"}
+    expect: caught
+  - id: history-redated
+    what: an event of the history dated by hand, against its commit
+    file: TTLib/History/Events.lean
+    find: 'id := "moriarty-built", date := ⟨2026, 10, 13⟩'
+    replace: 'id := "moriarty-built", date := ⟨2026, 10, 14⟩'
+    check: {run: [[lake, env, lean, TTLib/History/Events.lean]], pattern: "(error)"}
+    expect: caught
+  - id: count-typed
+    what: a count typed in a paper instead of cited from TTLib (twenty-one levels as words)
+    file: paper/soma/zoomable-somatic-field/zoomable-somatic-field.md
+    find: "{{Val levels | form=word}}"
+    replace: "twenty-one"
+    expect: dot

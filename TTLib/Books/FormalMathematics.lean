@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Books.Common
-import TTLib.P3
-import TTLib.P12
-import TTLib.P14
-import TTLib.P22
+import TTLib.Papers.P3
+import TTLib.Papers.P12
+import TTLib.Papers.P14
+import TTLib.Papers.P22
 import FieldProofs
 
 /-!
@@ -46,26 +46,26 @@ def c11 : Claim where
   id := "FormalMathematics.ledger-11"
   text := "`greens_fn_is_SHO` proves the classical SHO identity for $\\sin(k|x|)/(2k)$; it no \
       longer states `True`."
-  statement := P20.cSHO.statement
+  statement := Papers.P20.cSHO.statement
 
-instance [h : Witness P20.cSHO] : Witness c11 := .of h.proof
-instance [r : Refutation P20.cSHO] : Refutation c11 := .of r.disproof
+instance [h : Witness Papers.P20.cSHO] : Witness c11 := .of h.proof
+instance [r : Refutation Papers.P20.cSHO] : Refutation c11 := .of r.disproof
 
 def c12 : Claim where
   id := "FormalMathematics.ledger-12"
   text := "`USF_OSAxioms.lean` imports OSforGFF results for `mu_GFF k`."
-  statement := P14.cGFF.statement
+  statement := Papers.P14.cGFF.statement
 
-instance [h : Witness P14.cGFF] : Witness c12 := .of h.proof
-instance [r : Refutation P14.cGFF] : Refutation c12 := .of r.disproof
+instance [h : Witness Papers.P14.cGFF] : Witness c12 := .of h.proof
+instance [r : Refutation Papers.P14.cGFF] : Refutation c12 := .of r.disproof
 
 def c13 : Claim where
   id := "FormalMathematics.ledger-13"
   text := "Identifying the physical USF with that Gaussian free field is a modelling assumption."
-  statement := P14.cMaster.statement
+  statement := Papers.P14.cMaster.statement
 
-instance [h : Witness P14.cMaster] : Witness c13 := .of h.proof
-instance [r : Refutation P14.cMaster] : Refutation c13 := .of r.disproof
+instance [h : Witness Papers.P14.cMaster] : Witness c13 := .of h.proof
+instance [r : Refutation Papers.P14.cMaster] : Refutation c13 := .of r.disproof
 
 def c14 : Claim where
   id := "FormalMathematics.ledger-14"
@@ -100,10 +100,10 @@ def c18 : Claim where
   id := "FormalMathematics.ledger-18"
   text := "`perceptIsPropagatorPole_nostalgia` exhibits an eigenvalue residual below one \
       (673/2500 at witness 2)."
-  statement := P1.cPoleNostalgia.statement
+  statement := Papers.P1.cPoleNostalgia.statement
 
-instance [h : Witness P1.cPoleNostalgia] : Witness c18 := .of h.proof
-instance [r : Refutation P1.cPoleNostalgia] : Refutation c18 := .of r.disproof
+instance [h : Witness Papers.P1.cPoleNostalgia] : Witness c18 := .of h.proof
+instance [r : Refutation Papers.P1.cPoleNostalgia] : Refutation c18 := .of r.disproof
 
 def c19 : Claim where
   id := "FormalMathematics.ledger-19"
@@ -147,17 +147,17 @@ instance : Witness c24 := .of @SomaField.SwarmPropagator.propagator_beats_classi
 def c25 : Claim where
   id := "FormalMathematics.ledger-25"
   text := "`greens_achieves_minimum_energy` holds only under a named hypothesis, not as a proved variational theorem."
-  statement := P12.cSwarmRepaired.statement
+  statement := Papers.P12.cSwarmRepaired.statement
 
-instance [h : Witness P12.cSwarmRepaired] : Witness c25 := .of h.proof
-instance [r : Refutation P12.cSwarmRepaired] : Refutation c25 := .of r.disproof
+instance [h : Witness Papers.P12.cSwarmRepaired] : Witness c25 := .of h.proof
+instance [r : Refutation Papers.P12.cSwarmRepaired] : Refutation c25 := .of r.disproof
 
 def c26 : Claim where
   id := "FormalMathematics.ledger-26"
   text := "Cosmological density fractions are model-derived comparisons under assumptions."
-  statement := P21.cPartition.statement ∧ P22.cFractions.statement
+  statement := Papers.P21.cPartition.statement ∧ Papers.P22.cFractions.statement
 
-instance [h : Witness P21.cPartition] [g : Witness P22.cFractions] : Witness c26 :=
+instance [h : Witness Papers.P21.cPartition] [g : Witness Papers.P22.cFractions] : Witness c26 :=
   .of ⟨h.proof, g.proof⟩
 
 opaque row27 : Prop
@@ -196,7 +196,7 @@ def ledger : List (List Label × Claim) :=
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ P3.claims ++ P1.claims ++ P20.claims ++ P11.claims
+  ledger.map (·.2) ++ Papers.P3.claims ++ Papers.P1.claims ++ Papers.P20.claims ++ Papers.P11.claims
 
 #status claims
 

@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Books.Common
-import TTLib.P10
-import TTLib.Core
+import TTLib.Papers.P10
+import TTLib.Core.Basic
 import FieldAxioms
 import BRECVEMAField
 import BRECVEMAVariational
@@ -164,10 +164,10 @@ instance : Witness c14 := .of ⟨⟨@SomaField.Temporal.retardedDecayFactor_isCa
 def c15 : Claim where
   id := "Philosophy.ledger-15"
   text := "Present response can be read as convolution with past impulse."
-  statement := P10.cRetarded.statement
+  statement := Papers.P10.cRetarded.statement
 
-instance [h : Witness P10.cRetarded] : Witness c15 := .of h.proof
-instance [r : Refutation P10.cRetarded] : Refutation c15 := .of r.disproof
+instance [h : Witness Papers.P10.cRetarded] : Witness c15 := .of h.proof
+instance [r : Refutation Papers.P10.cRetarded] : Refutation c15 := .of r.disproof
 
 
 def c16 : Claim where

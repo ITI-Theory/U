@@ -1,4 +1,4 @@
--- TTLib.Books.FormalMathematics.ledger, in symbols (`#symbolic`, TTLib/Symbolic.lean): ❝the document's words❞ [labels]; ⊨ □ in words only, ⊨ ≡ a paper's claim ⇐ its proof passes through, ⊨ [p] stated here ⊢ its proof; ✓ proved, ◐ sorry, ○ open, ✗ refuted (computed, never written)
+-- TTLib.Books.FormalMathematics.ledger, in symbols (`#symbolic`, TTLib/Core/Symbolic.lean): ❝the document's words❞ [labels]; ⊨ □ in words only, ⊨ ≡ a paper's claim ⇐ its proof passes through, ⊨ [p] stated here ⊢ its proof; ✓ proved, ◐ sorry, ○ open, ✗ refuted (computed, never written)
 
 1 (Books.isomorphism) ❝somaField_iso_mtheory: a type/product isomorphism (a Lean round-trip), not by itself a physical compactification proof (P11).❞  [K]
      ⊨ ≡ P11.cEleven ⇐  ✓
@@ -61,7 +61,7 @@
      ⊨ ≡ P12.cSwarmRepaired ⇐  ✓
 
 21 ❝Cosmological density fractions are model-derived comparisons under assumptions.❞  [K]
-     ⊨ [TTLib.P21.cPartition.statement ∧ TTLib.P22.cFractions.statement]  ✓
+     ⊨ [TTLib.Papers.P21.cPartition.statement ∧ TTLib.Papers.P22.cFractions.statement]  ✓
 
 22 ❝Co-identification is a protocol for theorem transfer, not automatic validation.❞  [I]
      ⊨ □  ○

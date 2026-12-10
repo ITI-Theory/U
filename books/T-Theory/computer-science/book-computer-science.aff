@@ -3,6 +3,7 @@
 
 affidavit "ttheory-computer-science" "[T]-Theory: Computing" document "BOOK-computer-science"
   source "books/T-Theory/computer-science/book-computer-science.md" frozen "7ec7efa" blob "259da229baf21d308fceaa7bcc91c6909f859be3"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-computer-science.yaml"
 
   claim CS1
     quote "The Lean layer is the second concrete deliverable. The proof surface includes files such as `SwarmPropagator.lean`, `LimbicHopfield.lean`, `QuantumSim.lean`, `UniversalSomaticField.lean`, `EmotionOntology.lean`, and `FieldProofs.lean`. The important reading for a software engineer is not \"the corpus is proved\". It is that each theorem has a dependency shape. Some proofs are by definition or `rfl`; some are arithmetic; some use imported libraries; some depend on explicit axioms; five real `sorry`s remain across the proof surface. That dependency shape is what a serious verification culture should expose." lines [41] kind internalCount

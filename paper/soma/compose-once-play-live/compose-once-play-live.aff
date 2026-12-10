@@ -3,6 +3,7 @@
 
 affidavit "compose-once-play-live" "Compose Once, Play Live: An Emotional Score Compiled to Picture and Sound" document "P26"
   source "paper/soma/compose-once-play-live/compose-once-play-live.md" frozen "b544d6c" blob "f0ac44e0ad16f8a45ae78f49547dd0dc0143725e"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/compose-once-play-live.yaml"
 
   claim M1
     quote "at 90 minutes a suite of thirteen movements in four" lines [26] kind internalCount

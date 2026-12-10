@@ -4,6 +4,7 @@
 
 affidavit "dist-papers" "Dist/PAPERS.yaml (the registry)" document "REGISTRY"
   source "registry/papers.yaml" frozen "a7b9535" blob "be9321e411450827480fadd0622a27e42438b80e"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/dist-papers.yaml"
 
   claim R1
     quote "affidavits for 23 programme papers checked in Lean 4" lines [418] kind crossPaper

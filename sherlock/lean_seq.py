@@ -4,7 +4,7 @@ process runs (`lake build TTLib` runs modules in parallel and Lake has no jobs l
 two Lean processes, so another build or the judge can run beside this one).
 
     python sherlock/lean_seq.py                    every TTLib module (make lean-seq)
-    python sherlock/lean_seq.py TTLib.P11 ...    those, and everything that imports them (after a change)
+    python sherlock/lean_seq.py TTLib.Papers.P11 ...    those, and everything that imports them (after a change)
     python sherlock/lean_seq.py --plan [...]       the order only
 
 Each module is built after its imports, so each `lake build <module>` compiles that one module. Times and results

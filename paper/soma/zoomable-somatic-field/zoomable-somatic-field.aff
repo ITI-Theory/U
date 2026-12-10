@@ -8,6 +8,7 @@ affidavit "zoomable-somatic-field" "The Zoomable Universal Somatic Field" docume
   symbols ["k" ↦ "1/m", "r" ↦ "m", "G" ↦ "1/m", "G_e" ↦ "1/m", "delta3" ↦ "1/m**3", "lambda_axon" ↦ "mm", "f" ↦ "Hz", "c_neural" ↦ "m/s", "Theta" ↦ "1", "W" ↦ "1", "x" ↦ "1", "dxdt" ↦ "1"]
   constants ["ZSF-ConsciousPercept"]
   lean ["sherlock/Affidavits/ZSF/Numbers.lean", "sherlock/Affidavits/ZSF/Typing.lean"]
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/zoomable-somatic-field.yaml"
 
   equation Q1 quote "the Helmholtz Green's function {{Eq master-helmholtz}}" lines [11] cites "master-helmholtz"
     twin "k**2*G = delta3"

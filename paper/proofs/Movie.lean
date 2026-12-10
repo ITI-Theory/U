@@ -1,36 +1,40 @@
 /-
-  Movie.lean — The Abstract Movie: Lean High-Level API
-  "The movie is the proof."
-
-  This file IS the specification of The Tensor / the abstract film.
-  It does not describe what to build. It IS the top level of what to build.
-
-  Architecture:
-  ┌─────────────────────────────────────────────────────────────────────┐
-  │  Lean Server  (this file)                                           │
-  │  ├── MovieMode         — the 8 primary emotional modes             │
-  │  ├── CouplingMatrix    — W* for the score                          │
-  │  ├── ThresholdEvent    — instanton declaration                     │
-  │  ├── EmotionScore      — complete abstract film definition         │
-  │  ├── ControlKnobs      — κ: depth, velocity, resonance, texture…  │
-  │  ├── RenderFrame       — per-tick data package sent to renderers   │
-  │  ├── Renderer (class)  — typeclass; any backend can implement it   │
-  │  ├── serverLoop        — 50 Hz IO loop                             │
-  │  └── theRiverFilm      — The River Film encoded as Lean data       │
-  └─────────────────────────────────────────────────────────────────────┘
-           │ stdout (JSON lines)
-           ▼
-  ┌─────────────────────────────────────────────────────────────────────┐
-  │  Python Bridge  (instrument/field_render.py)                        │
-  │  ├── AudioRenderer   — Ableton Live via OSC / MIDI                 │
-  │  └── VisualRenderer  — Mandelbulb renderer via OSC                 │
-  └─────────────────────────────────────────────────────────────────────┘
-
-  Finding problems is the goal.
-  Gaps are marked GAP-MOVIE-n and carried forward to FieldAxioms.lean.
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
 -/
+/-!
+# The Abstract Movie: Lean High-Level API
 
+"The movie is the proof."
 
+This file IS the specification of The Tensor / the abstract film.
+It does not describe what to build. It IS the top level of what to build.
+
+Architecture:
+┌─────────────────────────────────────────────────────────────────────┐
+│  Lean Server  (this file)                                           │
+│  ├── MovieMode         — the 8 primary emotional modes             │
+│  ├── CouplingMatrix    — W* for the score                          │
+│  ├── ThresholdEvent    — instanton declaration                     │
+│  ├── EmotionScore      — complete abstract film definition         │
+│  ├── ControlKnobs      — κ: depth, velocity, resonance, texture…  │
+│  ├── RenderFrame       — per-tick data package sent to renderers   │
+│  ├── Renderer (class)  — typeclass; any backend can implement it   │
+│  ├── serverLoop        — 50 Hz IO loop                             │
+│  └── theRiverFilm      — The River Film encoded as Lean data       │
+└─────────────────────────────────────────────────────────────────────┘
+         │ stdout (JSON lines)
+         ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│  Python Bridge  (field_render.py, retired 9 Dec: .OBSOLETE)         │
+│  ├── AudioRenderer   — Ableton Live via OSC / MIDI                 │
+│  └── VisualRenderer  — Mandelbulb renderer via OSC                 │
+└─────────────────────────────────────────────────────────────────────┘
+
+Finding problems is the goal.
+Gaps are marked GAP-MOVIE-n and carried forward to FieldAxioms.lean.
+-/
 -- ════════════════════════════════════════════════════════════════════════════
 -- §1  MODE VOCABULARY
 --     The clinical mode space of the abstract film.
@@ -75,7 +79,6 @@ def MovieMode.name : MovieMode → String
 def allModes : Array MovieMode :=
   #[.Safety, .Fear, .Curiosity, .Awe, .Grief, .Language, .Preverbal, .Shame]
 
-
 -- ════════════════════════════════════════════════════════════════════════════
 -- §2  CONTROL KNOBS
 --     The six κ parameters: the tuning dials of the rendering function.
@@ -113,7 +116,6 @@ def ControlKnobs.riverDefault : ControlKnobs := {
   couplingScale := 1.00
 }
 
-
 -- ════════════════════════════════════════════════════════════════════════════
 -- §3  COUPLING MATRIX
 --     W* — the score's own mode-interaction structure.
@@ -138,7 +140,6 @@ def riverCoupling : Array Coupling := #[
   { src := .Safety,   dst := .Fear,      weight := -0.50 },  -- safety inhibits fear
   { src := .Fear,     dst := .Safety,    weight := -0.50 }   -- fear inhibits safety
 ]
-
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- §4  THRESHOLD EVENTS
@@ -192,7 +193,6 @@ def riverThreshold2 : ThresholdEvent := {
   windowSize     := 0.04
   holdUntilReady := true
 }
-
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- §5  EMOTION SCORE
@@ -276,7 +276,6 @@ def EmotionScore.step (e : Array Float) (coupling : Array Coupling)
     let v := (e.getD i 0.0) + dt * (delta.getD i 0.0)
     if v < 0.0 then 0.0 else if v > 1.0 then 1.0 else v)
 
-
 -- ════════════════════════════════════════════════════════════════════════════
 -- §6  THE RIVER FILM — encoded as Lean data
 --     "The container is not the film. The score is the film."
@@ -325,7 +324,6 @@ def theRiverFilm : EmotionScore := {
   defaults   := ControlKnobs.riverDefault
 }
 
-
 -- ════════════════════════════════════════════════════════════════════════════
 -- §7  RENDER FRAME
 --     The data package sent to every renderer at each 50 Hz tick.
@@ -351,7 +349,6 @@ structure RenderFrame where
   tickRate     : Nat
   deriving Repr
 
-
 -- ════════════════════════════════════════════════════════════════════════════
 -- §8  RENDERER TYPECLASS
 --     Any backend that can consume a RenderFrame is a Renderer.
@@ -371,15 +368,14 @@ class Renderer (α : Type) where
 def renderAll {α : Type} [Renderer α] (rs : List α) (frame : RenderFrame) : IO Unit :=
   rs.forM (fun r => Renderer.render r frame)
 
-
 -- ════════════════════════════════════════════════════════════════════════════
--- §9  STDOUT RENDERER (Python bridge)
---     Writes JSON lines to stdout; Python reads from stdin.
---     This is the Lean → Python handoff point.
+-- §9  STDOUT RENDERER (the bridge out of Lean)
+--     Writes JSON lines to stdout for any reader. Its Python reader, field_render.py, was retired on
+--     9 Dec 2026 with the rest of the Python instrument; the notes on its side below are kept as history.
 -- ════════════════════════════════════════════════════════════════════════════
 
 /-- The stdout renderer: serialises RenderFrame to JSON and prints to stdout.
-    Python side: `instrument/field_render.py` reads from stdin line by line.
+    Python side (retired 9 Dec, `apps/instrument/field_render.py.OBSOLETE`): it read stdin line by line.
     GAP-MOVIE-4: no real JSON library — hand-rolled Float formatting.
     GAP-MOVIE-5: no acknowledgement / back-pressure from Python side. -/
 structure StdoutRenderer where
@@ -411,7 +407,6 @@ instance : Renderer StdoutRenderer where
                 s!"\"tick\":{frame.tickCount}}"
     IO.println json
 
-
 -- ════════════════════════════════════════════════════════════════════════════
 -- §10  FIELD SERVER STATE
 --      The mutable runtime state of the server loop.
@@ -430,7 +425,6 @@ def ServerState.initial : ServerState := {
   paused      := false
   tickCount   := 0
 }
-
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- §11  SERVER LOOP
@@ -493,7 +487,6 @@ def serverLoop {α : Type} [Renderer α]
     }
   IO.println ("{\"status\":\"complete\",\"ticks\":" ++ toString state.tickCount ++ "}")
 
-
 -- ════════════════════════════════════════════════════════════════════════════
 -- §12  QUICK CHECKS (evaluate without running the loop)
 -- ════════════════════════════════════════════════════════════════════════════
@@ -526,7 +519,6 @@ def serverLoop {α : Type} [Renderer α]
 -- Fear→Awe coupling (+0.4) should nudge Awe up; Safety→Fear (-0.5) pulls Fear down
 #eval EmotionScore.step (theRiverFilm.eval 0.50) riverCoupling 1.0 0.02
 
-
 -- ════════════════════════════════════════════════════════════════════════════
 -- §13  GAPS — remaining open items
 -- ════════════════════════════════════════════════════════════════════════════
@@ -536,7 +528,7 @@ def serverLoop {α : Type} [Renderer α]
                from keyframe at t=0.50."
 
   GAP-MOVIE-2  viewerField is zero.  Needs: HRV → Float array biofeedback.
-               Python side: `instrument/field_render.py` must write e_V JSON
+               Python side (retired 9 Dec, `apps/instrument/field_render.py.OBSOLETE`): it wrote e_V JSON
                back to Lean's stdin.  Requires bidirectional pipe.
 
   GAP-MOVIE-3  renderAll is homogeneous (all renderers must share type α).
@@ -568,7 +560,6 @@ def serverLoop {α : Type} [Renderer α]
   GAP-MOVIE-11 PENDING: Control Post bridge — no ControlMessage parser in
                serverLoop.  Types defined in §14.  Requires GAP-MOVIE-6.
 -/
-
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- §14  THE CONTROL POST — ControlMessage and ControlChannel

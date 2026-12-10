@@ -9,4 +9,17 @@
   "meaning": "the steps between neighbouring levels",
   "id": "steps",
   "Word": "Twenty",
-  "Title": "Twenty"}]
+  "Title": "Twenty"},
+ {"word": "twenty-seven",
+  "value": 27,
+  "meaning":
+  "the programme's papers in the registry, the checker's (SH1) among them",
+  "id": "papers",
+  "Word": "Twenty-seven",
+  "Title": "Twenty-Seven"},
+ {"word": "twenty-six",
+  "value": 26,
+  "meaning": "the numbered papers, P1 onwards",
+  "id": "programme-papers",
+  "Word": "Twenty-six",
+  "Title": "Twenty-Six"}]

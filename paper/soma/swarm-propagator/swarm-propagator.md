@@ -179,7 +179,7 @@ initial state $s$ to the field's stationary distribution conditioned on the
 boundary excitation. This correctness property is separate from the arithmetic
 cost theorem below. It is also a strong one: if every state is to reach consensus
 in one step with its total kept, $G$ is forced to be the averaging matrix
-$\mathbf{1}\mathbf{1}^\top/N$, whatever the field (`TTLib.P19.consensus_forces_average`).
+$\mathbf{1}\mathbf{1}^\top/N$, whatever the field (`TTLib.Papers.P19.consensus_forces_average`).
 The Green's-function geometry plays no part in a correct one-step consensus; it
 shapes what the swarm computes when the step is the field's response, not a consensus.
 

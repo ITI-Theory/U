@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Books.Common
-import TTLib.P3
-import TTLib.P4
-import TTLib.P7
+import TTLib.Papers.P3
+import TTLib.Papers.P4
+import TTLib.Papers.P7
 import TTLib.Books.Economics
 
 /-!
@@ -40,10 +40,10 @@ def c2 : Claim where
 def c3 : Claim where
   id := "PPE.ledger-3"
   text := "Preference can be modelled as a gradient in an affective energy landscape."
-  statement := P1.cForce.statement
+  statement := Papers.P1.cForce.statement
 
-instance [h : Witness P1.cForce] : Witness c3 := .of h.proof
-instance [r : Refutation P1.cForce] : Refutation c3 := .of r.disproof
+instance [h : Witness Papers.P1.cForce] : Witness c3 := .of h.proof
+instance [r : Refutation Papers.P1.cForce] : Refutation c3 := .of r.disproof
 
 opaque row4 : Prop
 
@@ -192,7 +192,7 @@ def ledger : List (List Label × Claim) :=
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ P4.claims ++ P7.claims ++ P20.claims ++ P3.claims ++ P1.claims
+  ledger.map (·.2) ++ Papers.P4.claims ++ Papers.P7.claims ++ Papers.P20.claims ++ Papers.P3.claims ++ Papers.P1.claims
 
 #status claims
 

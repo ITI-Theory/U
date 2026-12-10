@@ -3,6 +3,7 @@
 
 affidavit "ttheory-course-ch08" "[T]-Theory: A Course, Two People and Groups" document "COURSE"
   source "Part2/book/field-atlas-textbook/chapters/08-two-people-groups.md" frozen "b57f1e8" blob "92e02780743db20287e1aa0ff9398bb9ad8e6e4d"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-ch08.yaml"
 
   claim G1
     quote "$\\sin\\varphi^\\ast = 0.63/0.80 = 0.79$" lines [64] kind internalArithmetic

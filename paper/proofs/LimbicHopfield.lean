@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Matrix.Basic
@@ -52,7 +57,7 @@ For stored patterns that are well-separated (‖xₙ − xₘ‖ >> 0):
 
 This is nearest-pattern retrieval, which the 1982 update also reaches from inside a
 pattern's basin; the two differ on mirror images (the 1982 energy is even). Proved in the
-model as `TTLib.P13.cold_limit` (ISS-130).
+model as `TTLib.Papers.P13.cold_limit` (ISS-130).
 
 ─────────────────────────────────────────────────────────────────────────────
 

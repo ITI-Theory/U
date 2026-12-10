@@ -39,15 +39,4 @@ former_labels:
   app: PLANETARY sigma 16
   field_atlas: Scale 11-12 Planetary / Mantle
   operator_contract: 11 / PLANETARY
-profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
-  forces: [gravity, em]
-  signs: "none known (the biosphere's chemistry couples; it does not signal)"
-  self_talk: no
-  integration: low
-  workspace: no
-  threshold: no
-  blanket: partial  # an autonomous self (a Markov blanket kept up by acting; Kirchhoff et al. 2018): living parts, the whole debated
-  horizon: "none"
-  label: interpretive
-  note: "living by feedback (Gaia: self-regulation) but no self-model: the biologist's 'living' without 'conscious'; the self-model it may grow is the technosphere's (the civilisational level)"
+# profile: in TTLib (TTLib/Concepts/Profiles.lean, ISS-163, ISS-141): Lean data, read by Lean

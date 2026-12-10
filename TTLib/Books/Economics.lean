@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Books.Common
-import TTLib.P3
-import TTLib.P4
-import TTLib.P12
-import TTLib.P19
+import TTLib.Papers.P3
+import TTLib.Papers.P4
+import TTLib.Papers.P12
+import TTLib.Papers.P19
 
 /-!
 # Economics · the fractal programme's volume
@@ -49,10 +49,10 @@ def c2 : Claim where
 def c3 : Claim where
   id := "Economics.ledger-3"
   text := "Symmetric pairwise binary interaction games are natural Hopfield-style economic models."
-  statement := P3.cDescent.statement
+  statement := Papers.P3.cDescent.statement
 
-instance [h : Witness P3.cDescent] : Witness c3 := .of h.proof
-instance [r : Refutation P3.cDescent] : Refutation c3 := .of r.disproof
+instance [h : Witness Papers.P3.cDescent] : Witness c3 := .of h.proof
+instance [r : Refutation Papers.P3.cDescent] : Refutation c3 := .of r.disproof
 
 def c4 : Claim where
   id := "Economics.ledger-4"
@@ -113,10 +113,10 @@ def c11 : Claim where
   id := "Economics.ledger-11"
   text := "The global optimality of Green's-function coordination depends on assumptions beyond \
       the arithmetic inequality."
-  statement := P12.cSwarmRepaired.statement
+  statement := Papers.P12.cSwarmRepaired.statement
 
-instance [h : Witness P12.cSwarmRepaired] : Witness c11 := .of h.proof
-instance [r : Refutation P12.cSwarmRepaired] : Refutation c11 := .of r.disproof
+instance [h : Witness Papers.P12.cSwarmRepaired] : Witness c11 := .of h.proof
+instance [r : Refutation Papers.P12.cSwarmRepaired] : Refutation c11 := .of r.disproof
 
 opaque row13 : Prop
 
@@ -190,7 +190,7 @@ def ledger : List (List Label × Claim) :=
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ P19.claims ++ P12.claims ++ P4.claims ++ P3.claims ++ P1.claims
+  ledger.map (·.2) ++ Papers.P19.claims ++ Papers.P12.claims ++ Papers.P4.claims ++ Papers.P3.claims ++ Papers.P1.claims
 
 #status claims
 

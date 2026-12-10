@@ -2,7 +2,8 @@
 -- file ... for a task or a process, such as UAT, or this mini-wrap"): the issues as an outline beside ISSUES.md, each
 -- issue with its boxes under it, sliced by a view (docs/agent/views/NAME.md: a filter, a grouping, a sort, and a hand
 -- order of its own). ISSUES.md is never reordered. Keys in the outline:
---   <CR> the box (or issue) in ISSUES.md    x tick or untick it    n a dated note under it    c its chats
+--   <CR> the box (or issue) in ISSUES.md    r read the issue, its done boxes folded (:UscRead)
+--   x tick or untick it    n a dated note under it    c its chats
 --   v another view    g group by    s sort by    f filter    e edit the view
 --   R read again    q close    za fold a group
 -- The slicing is sherlock/issue_views.py's (`usc.py view`): nothing is parsed here.
@@ -32,7 +33,7 @@ function M.lines(d)
   add(d.title, nil, "title")
   add(("view %s · group %s · sort %s · %d boxes in %d issues"):format(d.name, d.group, d.sort, d.counts.boxes, d.counts.issues), nil, "meta")
   add("filter: " .. table.concat(d.filter, "  |  "), nil, "meta")
-  add("<CR> go  x tick  n note  c chats  v view  g group  s sort  f filter  e edit the view  R reload  q close  za fold", nil, "meta")
+  add("<CR> go  r read  x tick  n note  c chats  v view  g group  s sort  f filter  e edit the view  R reload  q close  za fold", nil, "meta")
   for _, w in ipairs(d.warnings or {}) do add("! " .. w, nil, "warn") end
   for _, g in ipairs(d.groups) do
     local n = 0
@@ -206,6 +207,12 @@ local function keys(buf)
   map("x", M.toggle, "tick or untick the box")
   map("n", M.note, "a dated note under the box (Esc, then :w)")
   map("c", M.chats, "the chats routed to this issue")
+  map("r", function()
+    for row = vim.api.nvim_win_get_cursor(S.win)[1], 1, -1 do
+      local id = vim.api.nvim_buf_get_lines(S.out, row - 1, row, false)[1]:match("^  (ISS%-%d+) ")
+      if id then return M.read(S.root, id) end
+    end
+  end, "read the issue cleanly (its done boxes folded)")
   map("v", function() pick("View", S.data.views, S.name, function(c) M.set({ name = c }) end) end, "another view")
   map("g", function() pick("Group by", S.data.group_choices, S.group, function(c) M.set({ group = c }) end) end, "group by")
   map("s", function() pick("Sort by", S.data.sort_choices, S.sort, function(c) M.set({ sort = c }) end) end, "sort by")
@@ -264,6 +271,46 @@ function M.jump(root, id)
     end
   end
   vim.notify(("USC: no ISS-%03d in ISSUES.md"):format(n), vim.log.levels.WARN)
+end
+
+--- :UscRead {n} (ISS-144 job 3: "read one item cleanly, not 200 lines with done and open mixed"): ISSUES.md at the
+--- issue, each run of done boxes folded to one line, so its text and its open boxes read alone. Still the file itself,
+--- so x, notes and edits work as ever; zo opens a fold, zE removes them all. Returns the folds made ({first, last}).
+function M.read(root, id)
+  local at = M.jump(root, id)
+  if not at then return end
+  local win, L = vim.api.nvim_get_current_win(), vim.api.nvim_buf_get_lines(0, 0, -1, false)
+  local last = #L
+  for i = at + 1, #L do if L[i]:match("^## ISS%-%d+:") then last = i - 1; break end end
+  local function done(i) return L[i]:match("^%s*%- %[x%]") ~= nil end
+  local runs, i = {}, at + 1
+  while i <= last do
+    if done(i) then
+      local first = i
+      repeat
+        i = i + 1
+        while i <= last and L[i]:match("^      ") and not L[i]:match("^%s*%- %[") do i = i + 1 end
+      until i > last or not done(i)
+      runs[#runs + 1] = { first, i - 1 }
+    else
+      i = i + 1
+    end
+  end
+  vim.wo[win].foldmethod, vim.wo[win].foldenable = "manual", true
+  vim.wo[win].foldtext = "v:lua.require'usc.issues'.foldtext()"
+  vim.cmd("normal! zE")
+  for _, r in ipairs(runs) do vim.cmd(("%d,%dfold"):format(r[1], r[2])) end
+  vim.api.nvim_win_set_cursor(win, { at, 0 })
+  vim.cmd("normal! zt")
+  return runs
+end
+
+function M.foldtext()
+  local n = 0
+  for _, l in ipairs(vim.api.nvim_buf_get_lines(0, vim.v.foldstart - 1, vim.v.foldend, false)) do
+    if l:match("^%s*%- %[x%]") then n = n + 1 end
+  end
+  return ("  ✓ %d done (zo opens)"):format(n)
 end
 
 --- :UscNew [since] (ISS-144 job 5): what changed since yesterday (or a date, a commit, a tag), in a split;

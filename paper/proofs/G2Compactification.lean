@@ -1,18 +1,7 @@
 /-
-  G2Compactification.lean — Geometric Architecture of the USF
-
-  Implements the Hořava–Witten orbifold structure, G₂ compactification geometry,
-  Randall–Sundrum gauge localisation, and the two open proof obligations:
-    • kaluza_klein_reduction  (KK reduction → 4D Nonlinear Sigma Model + Hopfield V)
-    • g2_holonomy_stability   (G₂ holonomy → time-invariant compact vacuum, Λ constant)
-
-  Status: structures and axioms fully specified; deep geometry targets marked sorry.
-  Imports from existing modules — no redefinitions.
-
-  Physical correspondence (Propagator D₅₋₇, Limbic Axis D₈, Cortex D₉₋₁₁):
-    LimbicOrbifold = D₈ = S¹/ℤ₂  (domain-wall boundary, isolates gauge sectors)
-    CYThreefold    = D₉₋₁₁ = CY₃ (cortex / higher cognitive functions)
-    G2CompactManifold = X₇ = CY₃ × S¹/ℤ₂ (full compact sector)
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
 -/
 
 import Mathlib.LinearAlgebra.TensorProduct.Basic
@@ -20,6 +9,23 @@ import Mathlib.Data.Real.Basic
 import MTheoryIsomorphism
 import LocalGR
 import LocalGeometry
+
+/-!
+# Geometric Architecture of the USF
+
+Implements the Hořava–Witten orbifold structure, G₂ compactification geometry,
+Randall–Sundrum gauge localisation, and the two open proof obligations:
+  • kaluza_klein_reduction  (KK reduction → 4D Nonlinear Sigma Model + Hopfield V)
+  • g2_holonomy_stability   (G₂ holonomy → time-invariant compact vacuum, Λ constant)
+
+Status: structures and axioms fully specified; deep geometry targets marked sorry.
+Imports from existing modules — no redefinitions.
+
+Physical correspondence (Propagator D₅₋₇, Limbic Axis D₈, Cortex D₉₋₁₁):
+  LimbicOrbifold = D₈ = S¹/ℤ₂  (domain-wall boundary, isolates gauge sectors)
+  CYThreefold    = D₉₋₁₁ = CY₃ (cortex / higher cognitive functions)
+  G2CompactManifold = X₇ = CY₃ × S¹/ℤ₂ (full compact sector)
+-/
 
 -- N.B.: calabi_yau_rg_coefficients already axiomatised in CosmologicalConstant.lean.
 -- The partition ratios 7/11, 3/11, 1/22 are proved there as norm_num theorems.

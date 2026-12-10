@@ -3,6 +3,7 @@
 
 affidavit "ttheory-course-ch03" "[T]-Theory: A Course, Frequencies" document "COURSE"
   source "Part2/book/field-atlas-textbook/chapters/03-frequencies.md" frozen "d297d0d" blob "c9280573a16b06b8cafd0a90e68a57c1ba4003a1"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-ch03.yaml"
 
   claim F1
     quote "$329.6/261.6 = 1.260$ and $392.0/261.6 = 1.498$. These are close to $5/4 = 1.25$ and $3/2 = 1.5$." lines [72] kind internalArithmetic

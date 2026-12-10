@@ -48,7 +48,7 @@ for (const r of ['screened', 'oscillating', 'by-level', 'undecided', 'by-regime'
   await page.waitForTimeout(300);
   ok(await drawn() === r && await hashHas('reading') === (r === 'by-regime' ? null : r), `READING ${r}: drawn, hash ${await hashHas('reading')}`);
 }
-// BY LEVEL is the level's own form (TTLib/Reading.lean): the gravity question's halo obeys Poisson (k = 0), so
+// BY LEVEL is the level's own form (TTLib/Chapters/Reading.lean): the gravity question's halo obeys Poisson (k = 0), so
 // neither sign is drawn, only Newton and GR
 await choose('#reading-mode', 'by-level');
 await page.waitForTimeout(300);

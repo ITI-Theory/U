@@ -13,6 +13,7 @@
 
 affidavit "music-affect-dynamics" "A Dynamical Field Model of Music-Induced Affect: Beyond the Valence–Arousal Circumplex" document "P9"
   source "paper/soma/music-affect-dynamics/music-affect-dynamics.md" frozen "c212e40" blob "9553631a98db1288ed8ce6f0bfbe6894b2bcdd51"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/music-affect-dynamics.yaml"
 
   claim M1
     quote "(brainstem reflex, rhythmic" lines [49, 50, 51, 52] kind crossPaper

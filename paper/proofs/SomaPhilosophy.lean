@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
+/-
 SomaPhilosophy.lean — the philosophy band of the Soma Machine, stated honestly.
 
 Replaces two drafts in the Collected Works chat (`SomaPhilosophy.lean`,

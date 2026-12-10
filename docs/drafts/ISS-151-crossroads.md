@@ -66,11 +66,11 @@ Those marked LEAN have a proved row behind the app's reading.
 | Make a universe | Berkeley | to be is to be perceived: the made world is as real as any, being in a mind | eras.yaml `berkeley` |
 | Each mind | Leibniz | each mind a monad, a whole world from one point of view, windowless | eras.yaml `leibniz`; gallery.yaml |
 | The frame | Kant | you meet any world only as your mind shapes it; the frame is yours | eras.yaml `kant` |
-| The chain itself | Markus Gabriel | *Fields of Sense*: the World as one container of all does not exist; everything exists in a field of sense, and fields sit in fields with no outermost one. The made universe exists, in its field. | registry/reading.yaml; LEAN: `paper/proofs/SomaPhilosophy.lean` (`Sinnfeld`, `zoom_preserves_rules`, `zoom_zoom`), `TTLib/Hall.lean` `cGabriel` |
+| The chain itself | Markus Gabriel | *Fields of Sense*: the World as one container of all does not exist; everything exists in a field of sense, and fields sit in fields with no outermost one. The made universe exists, in its field. | registry/reading.yaml; LEAN: `paper/proofs/SomaPhilosophy.lean` (`Sinnfeld`, `zoom_preserves_rules`, `zoom_zoom`), `TTLib/Machine/Hall.lean` `cGabriel` |
 | A dream inside a dream | Zhuangzi | the butterfly dream: am I a man dreaming a butterfly, or a butterfly dreaming a man? | new: eras.yaml entry needed |
 | Many universes | Everett | many worlds: every branch real, none above the others | new |
 | A universe made by a mind | Bostrom | the simulation argument: a made world may itself be inside one | new |
-| The app's reading | [T]-Theory | each level a fibre over the scale (CompactSpace.syz, open): a move into the mind is along the fibre, not the base | TTLib/CompactSpace.lean (OPEN) |
+| The app's reading | [T]-Theory | each level a fibre over the scale (CompactSpace.syz, open): a move into the mind is along the fibre, not the base | TTLib/Chapters/CompactSpace.lean (OPEN) |
 
 Gabriel is the spine: the chain needs no outermost world, which is his thesis, and the app's one proved reading of
 him (a field zoomed keeps its rules; zooming twice is zooming once) says a universe made in the mind keeps its rules

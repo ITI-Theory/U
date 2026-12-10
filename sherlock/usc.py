@@ -81,9 +81,20 @@ BOOKS = [U / "books" / "T-Theory" / "evolution", U / "books" / "T-Theory" / "bac
 CITE = re.compile(r'\]\{\.chat\s+ref="([^"]+)"(?:\s+p="([^"]+)")?\s*\}')
 
 
+_STOP = set("the a an and or of to in on for is it its that this with as be by at from was were are not but we you "
+             "i my me so if then than there their what which who how when where all any can could would should will "
+             "just like also into about over more most very much have does pls please ok yes now got get".split())
+
+
+def _stems(text: str) -> set[str]:
+    """Content words cut to four letters (a crude stem: ship, shipped), and acronyms (USF)."""
+    out = {w[:4] for w in re.findall(r"[a-z]{3,}", text.lower()) if w not in _STOP}
+    return out | set(re.findall(r"\b[A-Z]{3,}\b", text))
+
+
 def citation_findings() -> list[str]:
     import chats
-    out, cache = [], {}
+    out, cache, texts = [], {}, {}
     for d in BOOKS:
         for f in sorted(d.glob("*.md")):
             text = f.read_text(encoding="utf-8")
@@ -101,6 +112,21 @@ def citation_findings() -> list[str]:
                     bad = [x for x in nums if not 1 <= x <= cache[hits[0]]]
                     if bad:
                         out.append(f"{f.as_posix()}:{n}: error: {ref} has {cache[hits[0]]} prompts, not {bad}")
+                    else:
+                        # "and say it" (ISS-133): a span that shares no word with the prompts it cites is a hint
+                        # to read it again, not a verdict (a paraphrase may use none of the author's words)
+                        if hits[0] not in texts:
+                            texts[hits[0]] = [q["text"] for q in chats.parse(hits[0])["prompts"]]
+                        k, depth = m.start() - 1, 0
+                        while k >= 0 and not (text[k] == "[" and depth == 0):
+                            depth += {"]": 1, "[": -1}.get(text[k], 0)
+                            k -= 1
+                        span = text[k + 1:m.start()]
+                        rng = list(range(nums[0], nums[1] + 1)) if "-" in p and len(nums) == 2 else nums
+                        said = " ".join(texts[hits[0]][k - 1] for k in rng)
+                        if not (_stems(span) & _stems(said)):
+                            out.append(f"{f.as_posix()}:{n}: warning: the span shares no word with {ref} p{p}: "
+                                       f"does the prompt say \"{span[:60]}\"?")
     return out
 
 
@@ -141,7 +167,7 @@ def value_findings() -> list[str]:
 
 
 def check() -> int:
-    found = tag_findings() + citation_findings() + make_findings() + value_findings() + bait_findings() + coverage_findings()
+    found = tag_findings() + citation_findings() + make_findings() + value_findings() + bait_findings() + coverage_findings() + lean_path_findings()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("".join(x + "\n" for x in found), encoding="utf-8", newline="\n")
     for x in found:
@@ -448,6 +474,29 @@ def board_apply(path: str = "") -> int:
         print("board: not applied:", x)
     print(f"board --apply: {applied} moves applied, {len(refused)} reported")
     return 1 if refused else 0
+
+
+LEAN_PATH = re.compile(r"(?<![\w/.-])((?:\.\./)?(?:[\w.-]+/)+[\w.-]+\.(?:lean|md|yaml|yml|py|lua|json|js|mjs|aff|tex|toml|ebnf)(?:\.OBSOLETE)?)\b")
+
+
+def lean_path_findings() -> list[str]:
+    """A file a Lean comment points to that does not exist (ISS-141 box 13; the author, 10 Dec: "do we have a
+    sherlock check for comments in lean?"): after a move, the comment still names the old place. Resolved from U,
+    sherlock/, the file's own folder, Dist and Me; generated files (bld/) and patterns are not checked."""
+    from ledger import comments_only, lean_documents
+    me = U.parent.parent / "Me"
+    out = []
+    for f in lean_documents():
+        path = U / f
+        for n, line in enumerate(comments_only(path.read_text(encoding="utf-8")), 1):
+            for m in LEAN_PATH.finditer(line):
+                ref = m.group(1)
+                if ref.startswith(("bld/", "../bld/", "lean/", "DIR/")) or "..." in ref or any(c in ref for c in "<>*{}"):
+                    continue  # generated, relative to an output folder, or a pattern
+                bases = [U, U / "sherlock", path.parent, U.parent, me.parent]
+                if not any((b / ref).exists() for b in bases):
+                    out.append(f"{f}:{n}: warning: a comment names {ref}, which does not exist (moved or retired?)")
+    return out
 
 
 def coverage_groups() -> tuple[set[str], list[tuple[str, list[str]]]]:

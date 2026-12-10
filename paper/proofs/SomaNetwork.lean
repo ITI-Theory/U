@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Exp
 import SomaField
@@ -33,7 +38,7 @@ The typeclass here is the bridge.
   Lean instance → State = Field8 (from SomaField.lean), proofs use linarith
   Python mirror → State = np.ndarray, implementation calls the GPU
 
-## Python mirror (apps/instrument/soma_network.py)
+## Python mirror (planned, never written: the model has no Python since Dec 2026)
 
   class SomaNetwork(Protocol):
       def dimension(self) -> int: ...
@@ -137,7 +142,7 @@ theorem sft_gate_toward_awe (W : ℝ) (hW : 0 < W) (e : Field8) (i : Fin N8) :
 /-! ## 5. The Python Contract (documentation) -/
 
 /-
-  PYTHON MIRROR: apps/instrument/soma_network.py
+  PYTHON MIRROR (planned, never written): soma_network.py
 
   The Python Protocol below mirrors this Lean typeclass exactly.
   Same method names, same mathematical semantics, different runtime.

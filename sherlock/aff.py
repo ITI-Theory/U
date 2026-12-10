@@ -35,7 +35,7 @@ def files() -> list[tuple[str, Path]]:
         r = subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "*.aff"], cwd=root, capture_output=True,
                            text=True, encoding="utf-8", check=True)
         for rel in r.stdout.split():
-            if ".OBSOLETE" in rel:
+            if ".OBSOLETE" in rel or rel.endswith(".symbolic.aff"):  # an affidavit Lean wrote out in symbols (examples/)
                 continue
             shown = rel if name == "U" else f"../{name}/{rel}"
             found.append((shown, root / rel))

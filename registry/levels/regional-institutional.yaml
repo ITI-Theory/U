@@ -43,15 +43,4 @@ rhyme:
   motion: sliding-plates
   with: geological
   note: "Institutions lock and slip: strain builds slowly, then sudden reform."
-profile:  # ISS-163: its two languages, and whether it talks to itself about itself (a self-model), as each
-  # philosophy's test reads it (TTLib/Subjects.lean); every value interpretive, after its mind row and the sources named
-  forces: [em]
-  signs: "institutional (law, writing, records, audits)"
-  self_talk: yes
-  integration: medium
-  workspace: partial
-  threshold: no
-  blanket: partial  # an autonomous self (a Markov blanket kept up by acting; Kirchhoff et al. 2018): living parts, the whole debated
-  horizon: "generations"
-  label: interpretive
-  note: "institutions report on and audit themselves; institutional memory is not feeling (its mind row)"
+# profile: in TTLib (TTLib/Concepts/Profiles.lean, ISS-163, ISS-141): Lean data, read by Lean

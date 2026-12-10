@@ -3,6 +3,7 @@
 
 affidavit "ttheory-course-ch11" "[T]-Theory: A Course, Stars and Galaxies" document "COURSE"
   source "Part2/book/field-atlas-textbook/chapters/11-stars-galaxies.md" frozen "b57f1e8" blob "f525b397ba29fcbbc3afc1619bc2be9bc4c7b4c3"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-ch11.yaml"
 
   claim S1
     quote "$3.83\\times10^{26}/(3.00\\times10^{8})^2 = 4.3\\times10^{9}\\,\\mathrm{kg\\,s^{-1}}$." lines [114] kind crossPaper

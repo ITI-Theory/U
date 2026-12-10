@@ -3,6 +3,7 @@
 
 affidavit "lean-proofs-appendix" "Appendix: Formal Lean 4 Verifications" document "D2"
   source "paper/soma/lean-proofs-appendix/lean-proofs-appendix.md" frozen "960d403" blob "9350c0192c08b36d59e5825960222d4d86290114"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/lean-proofs-appendix.yaml"
 
   claim L1
     quote "when the Lean kernel accepts a\nfile, it has verified — with mathematical certainty — that every claimed\ntheorem follows from its stated premises, and that every definition is\nwell-typed." lines [16, 17, 18, 19] kind ledger

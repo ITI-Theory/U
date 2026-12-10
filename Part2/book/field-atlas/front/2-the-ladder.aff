@@ -3,6 +3,7 @@
 
 affidavit "atlas-ladder" "The Field Atlas: The ladder" document "BOOK"
   source "Part2/book/field-atlas/front/2-the-ladder.md" frozen "415e88f" blob "4070c02668e3f20422dd0b59fb036d709fe2d4cc"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/atlas-ladder.yaml"
 
   claim L1
     quote "The table lists the thirty-one registry levels in atlas order." lines [3] kind internalCount

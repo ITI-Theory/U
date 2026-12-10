@@ -3,10 +3,10 @@ Copyright (c) 2026 Alistair Johnson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
-import TTLib.Labels
-import TTLib.P2
-import TTLib.P11
-import TTLib.P20
+import TTLib.Core.Labels
+import TTLib.Papers.P2
+import TTLib.Papers.P11
+import TTLib.Papers.P20
 import FieldAxioms
 
 /-!
@@ -61,18 +61,18 @@ def cIsomorphism : Claim where
   id := "Books.isomorphism"
   text := "somaField_iso_mtheory: a type/product isomorphism (a Lean round-trip), not by itself a \
     physical compactification proof (P11)."
-  statement := P11.cEleven.statement
+  statement := Papers.P11.cEleven.statement
 
-instance [h : Witness P11.cEleven] : Witness cIsomorphism := .of h.proof
+instance [h : Witness Papers.P11.cEleven] : Witness cIsomorphism := .of h.proof
 
 def cThreshold : Claim where
   id := "Books.threshold"
   text := "consciousness_dichotomy: the consciousness threshold theorem is formal arithmetic over \
       a \
     defined predicate, an order split around √2 (P20)."
-  statement := P20.cConsciousness.statement
+  statement := Papers.P20.cConsciousness.statement
 
-instance [h : Witness P20.cConsciousness] : Witness cThreshold := .of h.proof
+instance [h : Witness Papers.P20.cConsciousness] : Witness cThreshold := .of h.proof
 
 def cCalibrated : Claim where
   id := "Books.calibrated"
@@ -84,17 +84,17 @@ def cStatevector : Claim where
   id := "Books.statevector"
   text := "QUANT-EXP-1 is an exact eight-qubit statevector simulation: 2⁸ = 256 basis states, 64 \
     of them Awe-dominant (P2), the anneal shifting occupancy towards them."
-  statement := (2 : ℕ) ^ 8 = 256 ∧ P2.cShift.statement
+  statement := (2 : ℕ) ^ 8 = 256 ∧ Papers.P2.cShift.statement
 
-instance [h : Witness P2.cShift] : Witness cStatevector := .of ⟨by norm_num, h.proof⟩
+instance [h : Witness Papers.P2.cShift] : Witness cStatevector := .of ⟨by norm_num, h.proof⟩
 
 def cReachability : Claim where
   id := "Books.reachability"
   text := "QUANT-EXP-1 supports model-class reachability, not hardware, therapy or runtime \
     advantage: cold classical escape zero in the tested runs, Awe occupancy 0.25 → 0.41 (P2)."
-  statement := P2.cColdRun.statement ∧ P2.cShift.statement
+  statement := Papers.P2.cColdRun.statement ∧ Papers.P2.cShift.statement
 
-instance [h : Witness P2.cColdRun] [g : Witness P2.cShift] : Witness cReachability :=
+instance [h : Witness Papers.P2.cColdRun] [g : Witness Papers.P2.cShift] : Witness cReachability :=
   .of ⟨h.proof, g.proof⟩
 
 def cLean : Claim where
@@ -102,9 +102,9 @@ def cLean : Claim where
   text := "Lean checks formal statements against definitions and axioms, not their intended \
     worldly interpretation: the 1D oscillator's Green's function is proved (greens_fn_is_SHO), and \
     its reading for the 3D field, 'the 3D G is an oscillator', is refuted (P20; only u = rG is)."
-  statement := P20.cSHO.statement ∧ P20.cIdentification.denial
+  statement := Papers.P20.cSHO.statement ∧ Papers.P20.cIdentification.denial
 
-instance [w : Witness P20.cSHO] [r : Refutation P20.cIdentification] : Witness cLean :=
+instance [w : Witness Papers.P20.cSHO] [r : Refutation Papers.P20.cIdentification] : Witness cLean :=
   .of ⟨w.proof, r.disproof⟩
 
 end TTLib.Books

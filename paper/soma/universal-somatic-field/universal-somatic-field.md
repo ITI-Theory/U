@@ -448,7 +448,7 @@ Open or assumption-bound items include:
 - `sft_iso_modal_hott` and `sft_grounds_hoffman` — placeholders: both axioms state
   `True`, so they assert nothing yet; the names mark bridges still to be stated.
 
-Every result must be cited by theorem/status; the current proof surface contains no real sorry (five were closed in October 2026) but does contain axioms, definitions, imported theorem applications, and arithmetic.
+Every result must be cited by theorem/status; the current proof surface contains no real sorry (five were closed in {{When no-real-sorry}}) but does contain axioms, definitions, imported theorem applications, and arithmetic.
 
 ---
 

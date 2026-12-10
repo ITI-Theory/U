@@ -24,5 +24,5 @@ only (a contract written first, its Lean to come). The verdicts are computed, ne
 - The Lean: [TTLib/Books/FormalMathematics.lean](../TTLib/Books/FormalMathematics.lean), chosen because it has
   every kind of row.
 - In symbols: [formal-mathematics.ledger.txt](formal-mathematics.ledger.txt), written by `#symbolic`
-  ([TTLib/Symbolic.lean](../TTLib/Symbolic.lean)) from [Examples.lean](Examples.lean): `⊨ □` words only,
+  ([TTLib/Core/Symbolic.lean](../TTLib/Core/Symbolic.lean)) from [Examples.lean](Examples.lean): `⊨ □` words only,
   `⊨ ≡ P1.cPoleNostalgia ⇐` a paper's claim, `⊨ [p] ✓ ⊢ awe_is_universal` stated and proved here.

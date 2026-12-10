@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
 import EmotionOntology
 
 /-!
@@ -114,7 +119,8 @@ theorem love_ne_awe :
 #check @EmotionLang   -- typeclass is here; propagator definition is the gap
 
 /- [CO-ID-2-GAP] Attractor = Hopfield minimum requires the Hopfield energy
-    function in Lean. Present in instrument/field.py (H = ½eᵀWe − bᵀe)
-    and mentioned in src/Hopfield.lean, but not yet a Lean def over EmotionState.
+    function in Lean over EmotionState. The energy H = ½eᵀWe − bᵀe is a Lean def over patterns
+    (`HopfieldDemo.energy`, paper/proofs/Hopfield.lean; TTLib's equation `hopfield-energy`), not yet over
+    EmotionState (the retired instrument computed it in Python: apps/instrument/field.py.OBSOLETE).
     Next step: define `def hopfieldH` in SomaField.lean. -/
 #check @EmotionLabel  -- placeholder; real check needs the energy function

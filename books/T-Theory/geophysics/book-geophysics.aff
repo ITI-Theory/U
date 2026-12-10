@@ -3,6 +3,7 @@
 
 affidavit "ttheory-geophysics" "[T]-Theory: Geophysics" document "BOOK-geophysics"
   source "books/T-Theory/geophysics/book-geophysics.md" frozen "af544a0" blob "3b038f404c8f58285ea56b5790f5ebeea92cd0e4"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-geophysics.yaml"
 
   claim G1
     quote "The book's answer is deliberately tiered. At the first tier, the contact is ordinary mathematics. The elastodynamic Green's tensor $G_{ij}(x,t;x',t')$ is the displacement in direction $i$ at $x,t$ caused by an impulsive unit force in direction $j$ at $x',t'$, subject to the medium's density, elastic moduli, attenuation, anisotropy, interfaces, and boundary conditions. This is a genuine equation-level contact with the programme's master propagator `derived-under-assumptions`. A seismologist does not need a new ontology to recognise it." lines [43, 45, 47] kind internalCount

@@ -22,10 +22,12 @@ sort: manual
 - ISS-081: The options in the app: start at
 - ISS-140: For the author: the privacy check
 - ISS-140: AUTHOR: the release id's form
-- ISS-145: For the author: HAL-UAT's conversation
-- ISS-145: we need a long term solution here
-- ISS-139: AUTHOR (Sector V
+- ISS-081: For the author: HAL-UAT's conversation
+- ISS-081: we need a long term
 - ISS-081: The Field Atlas, Sector V
+- ISS-081: THE TIME AXIS against the books
+- ISS-160: THE WHOLE WORKFLOW IN ONE LINE
+- ISS-132: Register The Evolution and Background
 - ISS-133: the title
 - ISS-124: is the hook the author's method only
 - ISS-081: the 16 loose ends
@@ -51,6 +53,13 @@ sort: manual
 - ISS-130: draw the C-PTSD asymmetry
 - ISS-081: the bait
 - ISS-081: Review the provisional decisions
+- ISS-081: THE LEAN DI
+- ISS-081: THE EQUATIONS' CENSUS
+- ISS-081: THE INSTRUMENT'S VECTOR
+- ISS-081: PAPERS.YAML AS A VIEW
+- ISS-081: THE CHAT AFFIDAVITS in the
+- ISS-081: TWO NAMES at U's top
+- ISS-130: found by the Lean model, TTheory/P20.lean
 - ISS-141: P3's other registered rows
 - ISS-141: Scale time into the papers
 - ISS-142: reword the choosing sentences
@@ -60,7 +69,6 @@ sort: manual
 ## DEV 3 · Your own making (your hands, when you choose: voice, Live, film, art)
 - ISS-124: the foam's four lines
 - ISS-124: I must sing it
-- ISS-124: tune-copyright: Is a hummed
 - ISS-124: the author's sessions
 - ISS-125: read and correct the scenes' words
 - ISS-125: The film's emotional score
@@ -71,19 +79,18 @@ sort: manual
 - ISS-118: The narration as a pipeline
 - ISS-118: nks-desk
 - ISS-118: music-score
-- ISS-120: AUTHOR: approve or change version 2
 - ISS-081: approve or change the standard, version 2
 - ISS-120: Scaler's place
-- ISS-120: the standard as Live's own
 - ISS-120: The test of one track
 - ISS-120: Orchestration: in movement 7
 - ISS-120: track-plan
 - ISS-120: emotion-mixer
-- ISS-120: the Studio manuals notebook
 - ISS-081: the Studio manuals notebook
 - ISS-081: Choose H-AL's voice by ear
 - ISS-081: Recurring, monthly
 - ISS-081: Pages in, by hand
+- ISS-081: NotebookLM's login has expired again
+- ISS-164: FOR THE AUTHOR: the thresholds of the gate
 - ISS-112: configuring Live will be a pain
 - ISS-112: mandelbrot-music
 - ISS-117: A console for the 32 knobs
@@ -114,8 +121,10 @@ sort: manual
 - ISS-136: The chat marked up by its threads
 
 ## UAT 2 · Read what was written
-- ISS-131: Read the three sections
 - ISS-081: Read the write-up
+- ISS-081: The level profiles' table
+- ISS-081: SIX OPENCYC NAMES
+- ISS-081: THE INVENTORY'S RULES
 
 ## UAT 3 · Try it (the app, Neovim, hardware)
 - ISS-001: run the UAT inside the Soma Machine
@@ -125,10 +134,9 @@ sort: manual
 ## RELEASE · At the release (after UAT)
 - ISS-001: the Zenodo sandbox account
 - ISS-114: The big build and release-check
-- ISS-138: at the release
+- ISS-114: make dist, checksums
 - ISS-139: The values report
-- ISS-090: Marketplace pre-release
-- ISS-132: the publisher accounts
+- ISS-081: THE EXTENSION'S PUBLISHING
 - ISS-132: outreach
 - ISS-137: the first paper for review
 - ISS-137: each paper's `ai-use:`

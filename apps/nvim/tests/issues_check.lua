@@ -100,5 +100,22 @@ ok(wait_for(function() return vim.api.nvim_buf_get_name(0):match("usc%-new") ~= 
 local nl = vim.api.nvim_buf_get_lines(0, 0, -1, false)
 ok(nl[1]:match("^What's new, yesterday") ~= nil, nl[1])
 
+-- :UscRead 144 folds each run of done boxes of ISS-144 and leaves every open box and the text unfolded
+vim.cmd("close")
+vim.cmd("UscRead 144")
+local runs = issues.read(root, 144)
+local rl = vim.api.nvim_buf_get_lines(0, 0, -1, false)
+local at, stop = vim.api.nvim_win_get_cursor(0)[1], #rl
+for i = at + 1, #rl do if rl[i]:match("^## ISS%-%d+:") then stop = i - 1; break end end
+local folded_done, open_folded, done_total = 0, 0, 0
+for i = at, stop do
+  local closed = vim.fn.foldclosed(i) ~= -1
+  if rl[i]:match("^%s*%- %[x%]") then done_total = done_total + 1; if closed then folded_done = folded_done + 1 end end
+  if rl[i]:match("^%s*%- %[ %]") and closed then open_folded = open_folded + 1 end
+end
+ok(rl[at]:match("^## ISS%-144:") ~= nil and #runs > 0 and folded_done == done_total and open_folded == 0,
+  (":UscRead 144: %d done boxes in %d folds, no open box folded"):format(done_total, #runs))
+ok(issues.foldtext ~= nil and vim.fn.foldtextresult(runs[1][1]):match("✓ %d+ done") ~= nil, "a fold reads " .. vim.fn.foldtextresult(runs[1][1]))
+
 print(failed == 0 and "issues check: PASS" or ("issues check: %d FAILED"):format(failed))
 vim.cmd(failed == 0 and "qa!" or "cq!")

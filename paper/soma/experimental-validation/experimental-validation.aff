@@ -12,6 +12,7 @@
 
 affidavit "experimental-validation" "Experimental Benchmarks for the Universal Somatic Field Framework: Four-Model Comparison, MNIST Prototype, Macroscopic Synchronisation Analogies, and the God-Knob Hysteresis Test" document "P12"
   source "paper/soma/experimental-validation/experimental-validation.md" frozen "f40d138" blob "da78e7efc33dc0ff47a882fc2a9a9749b6404546"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/experimental-validation.yaml"
 
   claim X1
     quote "A 5×4 MNIST prototype (20-dimensional, matching `D = 20`" lines [159] kind internalArithmetic

@@ -1,31 +1,36 @@
 /-
-  SomaField.lean
-  The Soma-Field Model — 8-dimensional BRECVEMA extension.
-
-  Extended from the 2-dim fear/calm seed to the full 8-mechanism space.
-  Each dimension is one BRECVEMA mechanism (Juslin & Västfjäll 2008; Juslin 2019).
-  The W matrix encodes theoretically grounded pairwise couplings.
-
-  Energy:    H(e) = -½ eᵀ W e      (Hopfield Hamiltonian)
-  Dynamics:  e_{t+1} = e_t + dt·We  (discrete Langevin, no noise)
-
-  Historical note:
-  The original 2-dim prototype (fear/calm) is the restriction of this model to
-  dimensions {BS=0, RE=1}.  W8[0,1]=0 because BS and RE interact only via CO(3).
-  The 2D model was the seed; this 8D model is the full theory.
-
-  Proof obligations (status as of 2026-08-14):
-  1. H bounded below for W8 — PARTIAL: nostalgia_convergence proves ∥W8ℝ·e∥² ≥ 0;
-     spectral bound needs W8ℝ.IsHermitian eigenvalue lower bound (Mathlib available)
-  2. Gradient descent contraction near stored patterns — OPEN (ISS-005)
-  3. Stored patterns are stable minima — perceptIsPropagatorPole_nostalgia: CLOSED 2026-10-03
-     (residual8ℝ nostalgiaPatternℝ 2 = 673/2500 < 1)
-  4. brainStemThenMemory trajectory — first step CLOSED: brainStemActivatesContagion (23/25 > 0)
-  5. Therapeutic W modification — OPEN (Phase 2 / ISS-005)
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
 -/
 
 import EmotionOntology
 import Mathlib.Analysis.Matrix.Spectrum
+
+/-!
+# The Soma-Field Model — 8-dimensional BRECVEMA extension.
+
+Extended from the 2-dim fear/calm seed to the full 8-mechanism space.
+Each dimension is one BRECVEMA mechanism (Juslin & Västfjäll 2008; Juslin 2019).
+The W matrix encodes theoretically grounded pairwise couplings.
+
+Energy:    H(e) = -½ eᵀ W e      (Hopfield Hamiltonian)
+Dynamics:  e_{t+1} = e_t + dt·We  (discrete Langevin, no noise)
+
+Historical note:
+The original 2-dim prototype (fear/calm) is the restriction of this model to
+dimensions {BS=0, RE=1}.  W8[0,1]=0 because BS and RE interact only via CO(3).
+The 2D model was the seed; this 8D model is the full theory.
+
+Proof obligations (status as of 2026-08-14):
+1. H bounded below for W8 — PARTIAL: nostalgia_convergence proves ∥W8ℝ·e∥² ≥ 0;
+   spectral bound needs W8ℝ.IsHermitian eigenvalue lower bound (Mathlib available)
+2. Gradient descent contraction near stored patterns — OPEN (ISS-005)
+3. Stored patterns are stable minima — perceptIsPropagatorPole_nostalgia: CLOSED 2026-10-03
+   (residual8ℝ nostalgiaPatternℝ 2 = 673/2500 < 1)
+4. brainStemThenMemory trajectory — first step CLOSED: brainStemActivatesContagion (23/25 > 0)
+5. Therapeutic W modification — OPEN (Phase 2 / ISS-005)
+-/
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- DIMENSION MAP
@@ -66,7 +71,6 @@ def dimMech : Fin N8 → Mechanism
   | ⟨5, _⟩ => .EpisodicMemory
   | ⟨6, _⟩ => .MusicalExpectancy
   | ⟨7, _⟩ => .AestheticJudgement
-
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- THE COUPLING MATRIX W8
@@ -114,7 +118,6 @@ lemma W8_symm (i j : Fin N8) : W8 i j = W8 j i := by
   · simp only [if_neg h, if_neg (Ne.symm h)]
     rw [min_comm, max_comm]
 
-
 -- ════════════════════════════════════════════════════════════════════════════
 -- FIELD DYNAMICS
 -- ════════════════════════════════════════════════════════════════════════════
@@ -145,7 +148,6 @@ noncomputable def step8 (e : Field8) (dt : ℝ) : Field8 :=
 noncomputable def runField8 (e₀ : Field8) (dt : ℝ) : Nat → Field8
   | 0     => e₀
   | n + 1 => step8 (runField8 e₀ dt n) dt
-
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- STORED PATTERNS (attractors)
@@ -179,13 +181,11 @@ noncomputable def entrainmentPattern : Field8
   | ⟨1, _⟩ =>  1    | ⟨3, _⟩ =>  1/2
   | ⟨0, _⟩ => -(3/10) | _ => 0
 
-
 -- ════════════════════════════════════════════════════════════════════════════
 -- DISPLAY
 -- ════════════════════════════════════════════════════════════════════════════
 
 -- showField8 removed: ℝ has no ToString for #eval display.
-
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- TRAJECTORIES

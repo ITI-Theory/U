@@ -5,7 +5,7 @@ Authors: Alistair Johnson
 -/
 import Mathlib.Tactic.NormNum
 import Lean.Data.Json
-import TTLib.Claims
+import TTLib.Core.Claims
 
 /-!
 # Third-party data: cosmology (TTLib observations)

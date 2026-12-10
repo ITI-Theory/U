@@ -611,7 +611,7 @@ Such studies would also protect the programme from its own language. Words like 
 | QUANT-EXP-1 is exact statevector simulation evidence only. | `simulated` | Synthesis paper; method chapter |
 | Lean checks formal statements against definitions and axioms, not PPE ontology. | `kernel-verified` | Method chapter |
 | `FieldAxioms.lean` functions as an axiom registry for dependent results. | `derived-under-assumptions` | Method chapter |
-| No real `sorry` remains in the programme's own Lean (five were closed in October 2026); axioms remain, so no global "everything is proved" claim is made. | `empirical-result` | Method chapter |
+| No real `sorry` remains in the programme's own Lean (five were closed in {{When no-real-sorry}}); axioms remain, so no global "everything is proved" claim is made. | `empirical-result` | Method chapter |
 | Consciousness and Russellian metaphysics are intentionally deferred to the philosophy volume. | `interpretive` | Scope note in this volume |
 | A PPE claim ledger is the recommended next research instrument. | `open-hypothesis` | Conclusion |
 

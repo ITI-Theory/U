@@ -6,6 +6,7 @@
 
 affidavit "g2-symmetry-breaking" "G2 Symmetry Breaking in the Universal Somatic Field: The Biological Emotional Attractor and Geometric Ideal" document "P24"
   source "paper/soma/g2-symmetry-breaking/g2-symmetry-breaking.md" frozen "db050b07" blob "17053e6e334f35c8cd52e67e3b8722f3e623de95"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/g2-symmetry-breaking.yaml"
 
   claim G1
     levels ["whole-brain-cemi"]

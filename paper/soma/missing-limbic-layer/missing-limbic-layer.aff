@@ -4,6 +4,7 @@
 
 affidavit "missing-limbic-layer" "The Missing Limbic Layer: A Somatic Field Extension of Hopfield Networks via the Correspondence Principle" document "P13"
   source "paper/soma/missing-limbic-layer/missing-limbic-layer.md" frozen "0b4b1880" blob "6dd7d795bda30588318e81c5d61a4190d495e66b"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/missing-limbic-layer.yaml"
 
   claim M1
     levels ["whole-brain-cemi", "human-vertebrate"] concepts ["limbic-correspondence-principle"]
@@ -101,7 +102,7 @@ affidavit "missing-limbic-layer" "The Missing Limbic Layer: A Somatic Field Exte
 
   claim M13
     quote "`softmax_limit_argmax` and `correspondence_limit`, not yet proved in `LimbicHopfield.lean` (the first limit is in the model, above);" lines [385] kind ledger
-    finding "the list names the obligations as not yet proved (softmax_limit_argmax's limit proved in the model, TTLib.P13.cold_limit, cited at line 247; energy_descent_modern restated as <=), and the ledger reads them so (planned, no declaration yet in LimbicHopfield.lean)"
+    finding "the list names the obligations as not yet proved (softmax_limit_argmax's limit proved in the model, TTLib.Papers.P13.cold_limit, cited at line 247; energy_descent_modern restated as <=), and the ledger reads them so (planned, no declaration yet in LimbicHopfield.lean)"
     consistent label kernelVerified
     ledger "make -C sherlock ledger (bld/sherlock/ledger.md)"
     disposition "reworded 29 Nov (ISS-130 sprint, db050b07), and 30 Nov (0b4b1880) so the ledger reads each as not yet proved; the names stay undeclared until the file proves them"

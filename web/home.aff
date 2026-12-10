@@ -3,6 +3,7 @@
 
 affidavit "front-web-home" "web/home.md (t-theory.org)" document "FRONT"
   source "web/home.md" frozen "0eddd77" blob "025649b83b2bc1976dbd582b93a067fdc2a528ea"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/front-web-home.yaml"
 
   claim F1
     quote "Text, papers, books and figures:" lines [46] kind crossPaper

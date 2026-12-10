@@ -3,7 +3,7 @@ Copyright (c) 2026 Alistair Johnson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
-import TTLib.Labels
+import TTLib.Core.Labels
 import EffectSpec
 
 /-!
@@ -11,7 +11,7 @@ import EffectSpec
 
 Rows 1-5 of the formal-mathematics volume's ledger, about `ScaleUniverse.lean`. Apart from
 `TTLib.Books.FormalMathematics` because `ScaleUniverse` imports Physlib, whose `SpaceTime` clashes
-with OSforGFF's; `TTLib` does not import this module (as `TTLib.P19.Dial`).
+with OSforGFF's; `TTLib` does not import this module (as `TTLib.Papers.P19.Dial`).
 
 Row 3's theorem, `nineteen_scales_have_real_types`, is `field_layer_real_type_count = 19 := rfl`
 with the count defined as the literal `19`: it proves nothing about the field layers. The count is

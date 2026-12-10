@@ -107,8 +107,14 @@ registry YAML cites it: `{{Eq id}}` alone in its paragraph is the display with i
 table cell it is the equation inline; in YAML `equation: '{{Eq id}}'`. `python sherlock/equations.py ttlib`: the
 copies written out that should cite, the own texts against the symbols, and the census of the equations shared by
 two or more files (bld/sherlock/equations-census.md). Notation: vectors bold (`\mathbf{e}`), matrices and scalars
-plain; a symbol's meaning has no comma (a `#guard`). TTLib is closed: `lake env lean TTLib/Closure.lean` lists its
+plain; a symbol's meaning has no comma (a `#guard`). TTLib is closed: `lake env lean TTLib/Tools/Closure.lean` lists its
 imports from outside it.
+
+The same for a count and a date: `{{Val levels | form=word}}` ("twenty-one"; `TTLib/Concepts/Scale.lean`) and
+`{{When sherlock-built}}` ("October 2026"; `form=day` "11 October 2026", `form=year`): an event of the programme's
+history, in `TTLib/History/Events.lean` with its evidence (a commit; Lean checks, as it reads the file, that the
+commit exists and carries the date). A document never retypes a count or a dated event; to add one, add it there and
+run `make ttlib`. The layout of the library and what goes where: TTLib/README.md; the rules: docs/LEAN.md.
 
 ## app: run and test the Soma Machine
 

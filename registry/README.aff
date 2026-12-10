@@ -3,6 +3,7 @@
 
 affidavit "registry-models" "registry/README.md (Models: one zoom operator, several ladders)" document "REGISTRY"
   source "registry/README.md" frozen "4901c53" blob "da7b770add6329aafaaeb23846ee03ce1534380b"
+  written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/registry-models.yaml"
 
   claim R1
     quote "a ladder of five bands (I to V, quantum to cosmic)." lines [29] kind internalCount

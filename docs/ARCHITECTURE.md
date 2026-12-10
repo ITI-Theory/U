@@ -21,10 +21,10 @@ the documents (papers, books) ──► affidavits (claims) ──► the ledger
 
 ## The model: the Lean source of truth
 
-- **[T]-Theory as Lean** (`TTLib/`, `TTLib.lean`, the census `TTLib/Census.lean`): a chapter per paper and book;
-  every claim a `Claim` with its witness (`TTLib/Claims.lean`), its state computed by the kernel (kernel-verified,
-  derived under assumptions, open, refuted, inconsistent). The floors' own forms and ranks (`TTLib/Reading.lean`), the
-  academic browser's type (`TTLib/Browser.lean`), M-theory's web (`TTLib/MTheoryWeb.lean`). How to build it:
+- **[T]-Theory as Lean** (`TTLib/`, `TTLib.lean`, the census `TTLib/Tools/Census.lean`): a chapter per paper and book;
+  every claim a `Claim` with its witness (`TTLib/Core/Claims.lean`), its state computed by the kernel (kernel-verified,
+  derived under assumptions, open, refuted, inconsistent). The floors' own forms and ranks (`TTLib/Chapters/Reading.lean`), the
+  academic browser's type (`TTLib/Machine/Browser.lean`), M-theory's web (`TTLib/Chapters/MTheoryWeb.lean`). How to build it:
   [LEAN.md](LEAN.md), [BUILD.md](BUILD.md); the axioms: [AXIOMS.md](AXIOMS.md); the evidence labels:
   `docs/agent/THEORY-STATUS.md`.
 - **The method** (P3's co-identification, `sherlock/Method/`): a row imports a structure from a source domain into a
@@ -45,7 +45,8 @@ the documents (papers, books) ──► affidavits (claims) ──► the ledger
   (agrees, understated, unbacked); **cite** places the claims at their lines (`make -C sherlock cite`); **the equations**
   every equation classed and matched to its Lean (`sherlock/equations.py`, `make -C sherlock equations equations-match`).
 - **Moriarty, the breaker** (`sherlock/moriarty.py`, `registry/moriarty.yaml`): faults planted in a copy of a text, one
-  at a time, to see whether Sherlock catches them; his relatives: leakage (`sherlock/leakage.py`), rivals, the BOFH, the
+  at a time, to see whether Sherlock catches them; a fault in the Lean side (an affidavit's quote, proof or arithmetic,
+  a TTLib count, a dated event) names its own Lean check; a known blind spot is kept as `expect: dot`. His relatives: leakage (`sherlock/leakage.py`), rivals, the BOFH, the
   stress tests (`sherlock/stress_quant.py`).
 
 ## The chats and the issues: the working record

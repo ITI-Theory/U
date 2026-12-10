@@ -1,9 +1,9 @@
 """before_after.py: the before/after pictures, made from the model (the author, 1 Dec: "gemini generated some
 before/after t-theory pics ... are they used, still valid?"). The August set (NotebookLM's, Me/chats/notebooks/
 Papers_Omnibus_NotebookLM_UAT_Deployment_Guide) is not used anywhere, and its first picture drew gravity as standing-wave
-rings, the oscillating reading; by level (TTLib/Reading.lean, 1 Dec) gravity's floors are Poisson's, k = 0, Newton.
+rings, the oscillating reading; by level (TTLib/Chapters/Reading.lean, 1 Dec) gravity's floors are Poisson's, k = 0, Newton.
 These are made from the model instead, so they stay right when it changes: the floor tables are read from
-TTLib/Reading.lean, the formulas are the Lean's, and every panel carries its evidence label and its claim's id.
+TTLib/Chapters/Reading.lean, the formulas are the Lean's, and every panel carries its evidence label and its claim's id.
 
     python lib/visualize/before_after.py      # -> bld/before-after/*.png (or make -C sherlock before-after)
 """
@@ -47,8 +47,8 @@ def badge(ax, label: str, claim: str = "") -> None:
 
 def save(fig, name: str, title: str) -> None:
     fig.suptitle(title, fontsize=13, fontweight="bold", y=1.02)
-    fig.text(0.5, -0.07, "[T]-Theory · made from the model (lib/visualize/before_after.py; TTLib/Reading.lean, "
-             "TTLib/ScaleTime.lean, TTLib/P11.lean)", ha="center", fontsize=7, color="#8a96b8")
+    fig.text(0.5, -0.07, "[T]-Theory · made from the model (lib/visualize/before_after.py; TTLib/Chapters/Reading.lean, "
+             "TTLib/Chapters/ScaleTime.lean, TTLib/Papers/P11.lean)", ha="center", fontsize=7, color="#8a96b8")
     OUT.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / f"{name}.png")
     plt.close(fig)

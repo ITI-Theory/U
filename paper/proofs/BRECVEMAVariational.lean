@@ -1,32 +1,7 @@
 /-
-  BRECVEMAVariational.lean — The Neurodynamical Lagrangian and G₂ Target
-
-  This file sets up Problem 2 of the USF open obligations:
-  Derive the G₂ compactification from the BRECVEMA variational structure
-  rather than postulating it as an axiom.
-
-  Strategy (from the USF research programme):
-  1. Define ℒ[ψ, ∂ψ] — the Neurodynamical Lagrangian over the 8D BRECVEMA space
-  2. Derive Euler-Lagrange equations → emotional field equations of motion
-  3. Identify the moduli space (set of stable vacuum solutions)
-  4. Prove moduli space has G₂ homotopy type (THE open problem)
-
-  The 8→7 constraint (Step 3 — open research problem):
-    For the moduli space to be 7D (matching CompactX7), one mode must be
-    "pure gauge" — determined by the others up to a symmetry.
-    HYPOTHESIS: AestheticJudgement (index 7) is the gauge mode.
-    EVIDENCE: AJ in BRECVEMA theory measures integrated emotional response
-    (not a directional mechanism). If ∑ j, W 7 j = 0 (zero row sum for AJ),
-    then AJ decouples from the dynamics and is the gauge zero-mode.
-    FALSIFICATION: compute this sum from W8ℝ (SomaField.lean). If nonzero,
-    a different mechanism is the gauge mode, or the constraint is more subtle.
-
-  Lean bottlenecks (honest accounting):
-    • Variational calculus (δℒ/δψ = 0) requires functional derivatives in Mathlib
-      — currently partially available via MeasureTheory; full calculus of variations
-      is a Mathlib contribution target for P-future.
-    • G₂ holonomy classification requires Riemannian holonomy in Mathlib
-      — planned but not yet available.
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
 -/
 
 import Mathlib.Analysis.InnerProductSpace.Basic
@@ -35,6 +10,37 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import SomaField
 import MTheoryIsomorphism
 import BRECVEMAField
+
+/-!
+# The Neurodynamical Lagrangian and G₂ Target
+
+This file sets up Problem 2 of the USF open obligations:
+Derive the G₂ compactification from the BRECVEMA variational structure
+rather than postulating it as an axiom.
+
+Strategy (from the USF research programme):
+1. Define ℒ[ψ, ∂ψ] — the Neurodynamical Lagrangian over the 8D BRECVEMA space
+2. Derive Euler-Lagrange equations → emotional field equations of motion
+3. Identify the moduli space (set of stable vacuum solutions)
+4. Prove moduli space has G₂ homotopy type (THE open problem)
+
+The 8→7 constraint (Step 3 — open research problem):
+  For the moduli space to be 7D (matching CompactX7), one mode must be
+  "pure gauge" — determined by the others up to a symmetry.
+  HYPOTHESIS: AestheticJudgement (index 7) is the gauge mode.
+  EVIDENCE: AJ in BRECVEMA theory measures integrated emotional response
+  (not a directional mechanism). If ∑ j, W 7 j = 0 (zero row sum for AJ),
+  then AJ decouples from the dynamics and is the gauge zero-mode.
+  FALSIFICATION: compute this sum from W8ℝ (SomaField.lean). If nonzero,
+  a different mechanism is the gauge mode, or the constraint is more subtle.
+
+Lean bottlenecks (honest accounting):
+  • Variational calculus (δℒ/δψ = 0) requires functional derivatives in Mathlib
+    — currently partially available via MeasureTheory; full calculus of variations
+    is a Mathlib contribution target for P-future.
+  • G₂ holonomy classification requires Riemannian holonomy in Mathlib
+    — planned but not yet available.
+-/
 
 namespace SomaField.Variational
 

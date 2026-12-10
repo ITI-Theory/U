@@ -1285,7 +1285,7 @@ systemic and relational approaches to psychotherapy, that emotional fields are n
 by individual bodies but are co-generated in the space between people. The coupling matrix
 $W$ of a relationship may be as clinically significant as the $W$ of an individual.
 
-**Axiomatic QFT status (update, 2026).** The subsequent paper *The Universal Somatic Field as a Euclidean Quantum Field Theory* applies imported OSforGFF results to a free Gaussian model under $m \leftrightarrow k$. No real sorry remains in the repository's own Lean (five were closed in October 2026), and Minkowski continuation remains within model assumptions. The
+**Axiomatic QFT status (update, 2026).** The subsequent paper *The Universal Somatic Field as a Euclidean Quantum Field Theory* applies imported OSforGFF results to a free Gaussian model under $m \leftrightarrow k$. No real sorry remains in the repository's own Lean (five were closed in {{When no-real-sorry}}), and Minkowski continuation remains within model assumptions. The
 interacting (Hopfield-coupled) theory is addressed in *Osterwalder–Schrader
 Axioms for the Interacting Universal Somatic Field*.
 

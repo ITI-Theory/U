@@ -1,4 +1,4 @@
-// domains.js: the academic dependent-type browser in the app (ISS-141; TTLib/Browser.lean). Beside the observation
+// domains.js: the academic dependent-type browser in the app (ISS-141; TTLib/Machine/Browser.lean). Beside the observation
 // layers, DOMAINS: fourteen switches, T-Theory's own and the books'. With domains D on, the level σ in view shows
 // Soma(D, σ) = Σ φ : Field σ, Π d ∈ D, Layer(d, σ, φ): the physics as it is, and for each domain on its layer there,
 // that is its book's ledger rows placed on the floor (public/model/layers.json, `make -C sherlock usm-data`; the levels

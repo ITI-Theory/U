@@ -1,38 +1,42 @@
 /-
-  EmotionOntology.lean — Final Tagless Emotion DSL
-  "Separating Church and State"
-
-  The pattern:
-    Church = EmotionLang, the abstract algebra.  Use cases ARE the vocabulary.
-             A term like `nostalgia` is a polymorphic def that works for ANY
-             interpreter, with no commitment to semantics.
-    State  = the interpreters — typeclass instances that give the same terms
-             different meanings: pretty-print, reachable-label set, valence, ...
-
-  Origin — banana-rdf Diesel (Scala DSL for OWL2, Alistair Johnson):
-
-      f.ChildlessPerson ≡ (f.Person ⊓ (f.Parent¬))
-      f.Mother          ≡ (f.Woman ⊓ f.Parent)
-      f.hasGrandparent  -- propertyChainAxiom --> (hasParent, hasParent)
-
-  Rendered by the String interpreter as:
-
-      Emotion.childlessness  →  "(person ⊓ ¬parent)"
-      Emotion.nostalgia      →  "[mem]→(joy ⊓ sadness)"
-      Emotion.awe            →  "(fear ⊓ surprise)"
-
-  ──────────────────────────────────────────────────────────────────────────
-  Architecture
-
-  PRIMITIVES     EmotionLabel, Mechanism — atoms for the interpreters
-  ALGEBRA        EmotionLang typeclass   — vocabulary (one method = one use case)
-  TERMS          Emotion namespace       — named defs, polymorphic over any r
-  INTERPRETERS   String / List EmotionLabel / Valence instances
-  THEOREMS       decide on the List EmotionLabel and Valence interpreters
-  OWL ↔ W        correspondence table as closing commentary
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
 -/
+/-!
+# Final Tagless Emotion DSL
 
+"Separating Church and State"
 
+The pattern:
+  Church = EmotionLang, the abstract algebra.  Use cases ARE the vocabulary.
+           A term like `nostalgia` is a polymorphic def that works for ANY
+           interpreter, with no commitment to semantics.
+  State  = the interpreters — typeclass instances that give the same terms
+           different meanings: pretty-print, reachable-label set, valence, ...
+
+Origin — banana-rdf Diesel (Scala DSL for OWL2, Alistair Johnson):
+
+    f.ChildlessPerson ≡ (f.Person ⊓ (f.Parent¬))
+    f.Mother          ≡ (f.Woman ⊓ f.Parent)
+    f.hasGrandparent  -- propertyChainAxiom --> (hasParent, hasParent)
+
+Rendered by the String interpreter as:
+
+    Emotion.childlessness  →  "(person ⊓ ¬parent)"
+    Emotion.nostalgia      →  "[mem]→(joy ⊓ sadness)"
+    Emotion.awe            →  "(fear ⊓ surprise)"
+
+──────────────────────────────────────────────────────────────────────────
+Architecture
+
+PRIMITIVES     EmotionLabel, Mechanism — atoms for the interpreters
+ALGEBRA        EmotionLang typeclass   — vocabulary (one method = one use case)
+TERMS          Emotion namespace       — named defs, polymorphic over any r
+INTERPRETERS   String / List EmotionLabel / Valence instances
+THEOREMS       decide on the List EmotionLabel and Valence interpreters
+OWL ↔ W        correspondence table as closing commentary
+-/
 -- ════════════════════════════════════════════════════════════════════════════
 -- PRIMITIVES — atoms used by interpreters
 -- ════════════════════════════════════════════════════════════════════════════
@@ -59,7 +63,6 @@ inductive Mechanism : Type
   | MusicalExpectancy      -- schema violation/confirmation; slow; cultural
   | AestheticJudgement     -- reflective evaluation; requires expertise
   deriving DecidableEq, Repr
-
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- THE ALGEBRA — use cases as vocabulary
@@ -94,7 +97,6 @@ class EmotionLang (r : Type) where
   /-- Mechanism application: m evokes emotional state e.
       banana-rdf: `f.hasGrandparent -- propertyChainAxiom --> (hasParent, hasParent)` -/
   evoke  : Mechanism → r → r
-
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- TERMS — named expressions; polymorphic over any interpreter
@@ -208,7 +210,6 @@ def brainStemThenMemory : r :=
 
 end Emotion
 
-
 -- ════════════════════════════════════════════════════════════════════════════
 -- INTERPRETERS — the "State" half
 -- Each instance is a complete semantics for the same vocabulary.
@@ -242,7 +243,6 @@ instance : EmotionLang String where
       | .AestheticJudgement     => "aes"
     s!"[{tag}]→{e}"
 
-
 -- ── Interpreter 2 — List EmotionLabel (reachable label set) ─────────────────
 
 /-- Maps each expression to the set of EmotionLabel values it can produce.
@@ -271,7 +271,6 @@ instance : EmotionLang (List EmotionLabel) where
       | .AestheticJudgement     => [.Awe, .Transcendence]
     extra ++ xs
 
-
 -- ── Interpreter 3 — Valence (Russell circumplex projection) ─────────────────
 
 inductive Valence : Type
@@ -296,7 +295,6 @@ instance : EmotionLang Valence where
     | _,         _         => .Mixed
   dampen v  _  := v      -- inhibited state does not change primary valence
   evoke  _  v  := v      -- mechanism modulates but does not invert valence
-
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- THEOREMS — decided against concrete interpreters
@@ -409,7 +407,6 @@ theorem emotionLang_is_universal :
 #eval (Emotion.brainStemThenMemory : List EmotionLabel)
 -- [GeneralArousal, Tension, Fear, NostalgiaLonging, Happiness, Sadness]
 
-
 -- ════════════════════════════════════════════════════════════════════════════
 -- OWL ↔ W CORRESPONDENCE
 -- (connecting to SomaField.lean)
@@ -444,7 +441,6 @@ theorem emotionLang_is_universal :
 
   Added below: OpenCyc (Interpreter 4) and Feynman Diagrams (Interpreter 5).
 -/
-
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- INTERPRETER 4 — OpenCyc (common-sense knowledge base grounding)
@@ -506,7 +502,6 @@ instance : EmotionLang CycRef where
 #eval (Emotion.awe            : CycRef)   -- (T:blend #$Fear #$Surprise)
 #eval (Emotion.contempt       : CycRef)   -- (T:dampen #$Disgust #$Anger)
 #eval (Emotion.acousticFright : CycRef)   -- (T:evokes T:BrainStemReflex #$Fear)
-
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- INTERPRETER 5 — Feynman Diagrams
@@ -603,7 +598,6 @@ def FeynmanDiagram.order : FeynmanDiagram → Nat
 #eval (Emotion.nostalgia    : FeynmanDiagram).order  -- 2  (one probe + one excite)
 #eval (Emotion.brainStemThenMemory : FeynmanDiagram).order  -- 4
 
-
 -- ════════════════════════════════════════════════════════════════════════════
 -- FULL CORRESPONDENCE TABLE (updated)
 -- ════════════════════════════════════════════════════════════════════════════
@@ -618,7 +612,6 @@ def FeynmanDiagram.order : FeynmanDiagram → Nat
   nostalgia           expr    EquivClass          metastable min   T:blend         2-vertex diag
   brainStemThenMemory chain   propertyChain       W_ik · W_kj      T:evokes∘evokes 4-vertex diag
 -/
-
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- OPENCYC CHECKS (formerly Interpreter 6, live TypeDB queries; retired 11 Oct 2026)

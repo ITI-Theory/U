@@ -4,13 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Books.Common
-import TTLib.P4
-import TTLib.P7
-import TTLib.P10
-import TTLib.P12
-import TTLib.P13
-import TTLib.P18
-import TTLib.P25
+import TTLib.Papers.P4
+import TTLib.Papers.P7
+import TTLib.Papers.P10
+import TTLib.Papers.P12
+import TTLib.Papers.P13
+import TTLib.Papers.P18
+import TTLib.Papers.P25
 
 /-!
 # Clinical psychology · the fractal programme's volume
@@ -47,10 +47,10 @@ def c3 : Claim where
   id := "ClinicalPsychology.ledger-3"
   text := "$H(e)=-\\tfrac12 e^\\top W e-b^\\top e$ is the finite Hopfield-style energy form used \
       by SFT."
-  statement := P2.cRecap.statement
+  statement := Papers.P2.cRecap.statement
 
-instance [h : Witness P2.cRecap] : Witness c3 := .of h.proof
-instance [r : Refutation P2.cRecap] : Refutation c3 := .of r.disproof
+instance [h : Witness Papers.P2.cRecap] : Witness c3 := .of h.proof
+instance [r : Refutation Papers.P2.cRecap] : Refutation c3 := .of r.disproof
 
 opaque row4 : Prop
 
@@ -87,10 +87,10 @@ def c7 : Claim where
 def c8 : Claim where
   id := "ClinicalPsychology.ledger-8"
   text := "Memory kernels model the continuing influence of past perturbations on present state."
-  statement := P10.cRetarded.statement
+  statement := Papers.P10.cRetarded.statement
 
-instance [h : Witness P10.cRetarded] : Witness c8 := .of h.proof
-instance [r : Refutation P10.cRetarded] : Refutation c8 := .of r.disproof
+instance [h : Witness Papers.P10.cRetarded] : Witness c8 := .of h.proof
+instance [r : Refutation Papers.P10.cRetarded] : Refutation c8 := .of r.disproof
 
 opaque row9 : Prop
 
@@ -148,18 +148,18 @@ def c16 : Claim where
   id := "ClinicalPsychology.ledger-16"
   text := "The THERAPY-2 topological-intervention claim is an axiom in the programme's formal \
       registry, not clinical evidence."
-  statement := P2.cTopology.statement
+  statement := Papers.P2.cTopology.statement
 
-instance [h : Witness P2.cTopology] : Witness c16 := .of h.proof
-instance [r : Refutation P2.cTopology] : Refutation c16 := .of r.disproof
+instance [h : Witness Papers.P2.cTopology] : Witness c16 := .of h.proof
+instance [r : Refutation Papers.P2.cTopology] : Refutation c16 := .of r.disproof
 
 def c20 : Claim where
   id := "ClinicalPsychology.ledger-20"
   text := "The God-Knob hysteresis idea is a falsifiability target for state-transition research."
-  statement := P12.cHysteresis.statement
+  statement := Papers.P12.cHysteresis.statement
 
-instance [h : Witness P12.cHysteresis] : Witness c20 := .of h.proof
-instance [r : Refutation P12.cHysteresis] : Refutation c20 := .of r.disproof
+instance [h : Witness Papers.P12.cHysteresis] : Witness c20 := .of h.proof
+instance [r : Refutation Papers.P12.cHysteresis] : Refutation c20 := .of r.disproof
 
 opaque row21 : Prop
 
@@ -205,8 +205,8 @@ def ledger : List (List Label × Claim) :=
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ P7.claims ++ P13.claims ++ P18.claims ++ P4.claims ++ P12.claims ++ P1.claims
-  ++ P25.claims
+  ledger.map (·.2) ++ Papers.P7.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P4.claims ++ Papers.P12.claims ++ Papers.P1.claims
+  ++ Papers.P25.claims
 
 #status claims
 

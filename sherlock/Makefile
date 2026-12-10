@@ -24,6 +24,7 @@ help:
 	$(info   lean-gen    NextKB to Lean, one module per microtheory (MT="BiologyMt ..." limits it))
 	$(info   lean        build the core and all microtheories, one Lean process at a time (hours, several GB))
 	$(info   affidavits  check the affidavits in Affidavits/, after lean; then check and ledger; reports in bld/sherlock/)
+	$(info   inventory   every .py and .yaml sorted: theory, Sherlock's, app, record, Python deciding or moving files)
 	$(info   aff         every .aff affidavit (U and Dist) checked by Lean; affidavits.md, values.md, palace.json, bld/usc/affidavits.json)
 	$(info   check       names, then aff, then the equations' findings)
 	$(info   ledger      documents' claims about the programme's Lean (all affidavits' documents, or LEDGER_DOCS=...); ledger.md)
@@ -56,7 +57,7 @@ help:
 	$(info   method      the method's model: P3's co-identification rows, scope labels and the loop (Method/, MethodQueries; ISS-126))
 	$(info   backtests   the system on known history first: Einstein 1905 (backtests/, Lean with U's Mathlib; ISS-126))
 	$(info   fishing     the method on [T]-Theory: gravity in the USF (Fishing/, Lean with U's Mathlib; the ledger and the bait; ISS-126))
-	$(info   bait-floors the bait from the floor type (TTLib/Reading.lean), remade when it changes; fishing starts from it)
+	$(info   bait-floors the bait from the floor type (TTLib/Chapters/Reading.lean), remade when it changes; fishing starts from it)
 	$(info   privacy     what is private stays private: Phase Dot, H-AL's answers, the film notes (needs Me; ISS-116))
 	$(info   provenance  whose emotions a score carries, and whether the author has attested it (ISS-115))
 	$(info   features    every Soma Machine feature tagged science or show, and the author's approvals (ISS-095))
@@ -215,7 +216,7 @@ backtests: method
 # One module at a time (at most two Lean processes); Fishing is the catalogue: the ledger and the bait.
 FISH := Fishing.Gravity Fishing.KleinGordon Fishing.Cosmology Fishing.Scales Fishing.Expansion Fishing.KaluzaKlein Fishing.Kramers Fishing.Locking Fishing.Seismic Fishing.Games Fishing.Networks Fishing.WKB Fishing.Graviton Fishing.Clinical Fishing.Linear Fishing.MTheory Fishing
 # The floor type's bait (sherlock/bait_floors.py), remade whenever the floor table changes; fishing starts from it.
-../bld/sherlock/bait-floors.md: ../TTLib/Reading.lean ../TTLib/MTheoryWeb.lean bait_floors.py $(wildcard Fishing/*.lean)
+../bld/sherlock/bait-floors.md: ../TTLib/Chapters/Reading.lean ../TTLib/Chapters/MTheoryWeb.lean bait_floors.py $(wildcard Fishing/*.lean)
 	$(PYTHON) bait_floors.py
 
 bait-floors: ../bld/sherlock/bait-floors.md
@@ -238,6 +239,12 @@ usc:
 # built as a module of AffDocs (bld/sherlock/aff/, by aff.py), one Lean process at a time, and checked by Lean: the
 # frozen blob, every quote and line, every cited theorem and its contract, every check and template (kernel-checked).
 # Then report/Affidavits.lean: bld/sherlock/affidavits.md, values.md, palace.json and bld/usc/affidavits.json.
+.PHONY: inventory
+# Every .py and .yaml file sorted (the author's eye, 10 Dec): theory, Sherlock's, app, record, Python deciding or moving
+# files; the two to bring down are theory and Python deciding. bld/sherlock/inventory.md.
+inventory:
+	cd .. && LEAN_NUM_THREADS=2 lake env lean sherlock/report/Inventory.lean
+
 .PHONY: aff
 aff:
 	cd .. && $(PYTHON) sherlock/aff.py
@@ -245,7 +252,7 @@ aff:
 # The [T]-Theory model as JSON (ISS-136): every claim's computed state and every ledger's verdicts, for
 # every viewer. After `lake build TTLib` (module by module after a change to Claims or Labels).
 export:
-	cd .. && LEAN_NUM_THREADS=2 lake env lean TTLib/Export.lean
+	cd .. && LEAN_NUM_THREADS=2 lake env lean TTLib/Tools/Export.lean
 
 # Where each modelled row is in its document (ISS-136): bld/usc/spans.json, for the viewers.
 spans: export
@@ -258,7 +265,7 @@ side: spans
 	cd .. && pandoc sherlock/report/side-index.md --lua-filter=lib/format/model.lua -s --eol=lf \
 	  -o bld/usc/side/index.html
 	cd .. && for l in $$($(PYTHON) -c "import json;print(' '.join(x['name'] for x in json.load(open('bld/usc/model.json',encoding='utf-8'))['ledgers']))"); do \
-	  d=$$(echo $$l | sed -e 's/^TTLib\.Books\.//' -e 's/^TTLib\.//' -e 's/\.ledger$$//'); \
+	  d=$$(echo $$l | sed -e 's/^TTLib\.Books\.//' -e 's/^TTLib\.Papers\.//' -e 's/^TTLib\.Chapters\.//' -e 's/^TTLib\.Machine\.//' -e 's/^TTLib\.//' -e 's/\.ledger$$//'); \
 	  pandoc sherlock/report/side.md --lua-filter=lib/format/model.lua -s --mathjax --eol=lf \
 	    -M side-ledger=$$l -M title="$$d: the ledger beside the model" -o bld/usc/side/$$d.html; done
 
@@ -360,7 +367,7 @@ nlm-pack:
 # The visualisation contract (ISS-127): the core's concepts against the Soma Machine's model; shown, missing,
 # wrong, and the switches no concept claims (unbacked).
 contract: usm
-	cd .. && lake build UsmData && LEAN_NUM_THREADS=2 lake env lean TTLib/Contract.lean
+	cd .. && lake build UsmData && LEAN_NUM_THREADS=2 lake env lean TTLib/Core/Contract.lean
 
 # The verification report (ISS-141): laid out from the export by lib/format/model.lua, nothing typed;
 # docs/VERIFICATION.md is the published copy (README's panel links to it).
@@ -512,7 +519,7 @@ cycids: $(KB)/CycIdsData.lean
 
 # When is a level a subject (ISS-163): the levels' profiles (registry/levels) under each philosophy's test, in Lean
 subjects:
-	cd .. && $(PYTHON) sherlock/subjects.py && lake build LevelProfilesData && LEAN_NUM_THREADS=2 lake env lean TTLib/Subjects.lean
+	cd .. && LEAN_NUM_THREADS=2 lake build TTLib.Concepts.Profiles && LEAN_NUM_THREADS=2 lake env lean TTLib/Chapters/Subjects.lean
 
 GEOTIME_URL := https://raw.githubusercontent.com/i-c-stratigraphy/chart/main/chart.ttl
 geotime:
