@@ -146,7 +146,7 @@ lean-seq:
 # bld/ and fails if the committed file differs. One Lean process at a time.
 .PHONY: ttlib ttlib-check
 ttlib:
-	LEAN_NUM_THREADS=2 lake build TTLib.Equations TTLib.Concepts TTLib.Observations TTLib.History TTLib.Papers.Registry TTLib.Books.Series
+	LEAN_NUM_THREADS=2 lake build TTLib.Equations TTLib.Concepts TTLib.Observations TTLib.History TTLib.Papers.Registry TTLib.Books.Series TTLib.Books.Works
 	LEAN_NUM_THREADS=2 lake env lean TTLib/Tools/DataExport.lean
 
 ttlib-check:
