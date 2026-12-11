@@ -4146,6 +4146,11 @@ other work.
       {{Visualize}} captions (no macro in a macro) and the textbook's m4 equations (crossref labels, one referenced).
       `python sherlock/equations.py ttlib`: 0 errors, 4 warnings; 32 shared equations not yet in TTLib. The Atlas's
       "LEVEL n OF 31" (registry.lua) now cites `atlas-levels`.
+      (12 Dec 06:xx, Copilot) The trauma kernel's bars put back where they were missing (P1 at 1956, P6 at 2665, P7 at
+      447; each in a causal convolution, so no value changes). Not yet cited: TTLib's kernel-euclidean is written
+      K(τ), the papers call it K_trauma; a symbol option for `{{Eq}}` (or a second entry) is the author's call. Four
+      more into TTLib (elastodynamics, hopfield-spins, potential-game, quantum-hopfield: each written in a book and
+      its sheet); 28 shared equations left, mostly the papers'.
 - [ ] (ISS-132, ISS-090; 10 Dec) THE EXTENSION'S PUBLISHING: the publisher accounts (Visual Studio Marketplace,
       publisher `iti-theory`; Open VSX), its name ("[T]-Theory Explorer" now; with USC and the books perhaps
       "[T]-Theory"), and the big bang's date (Zenodo, t-theory.org, the Marketplace, Neovim, together). The page is ready
