@@ -1,7 +1,7 @@
 # [T]-Theory: Philosophy
 
-Source for the philosophy volume of the Fractal Thesis (`book-philosophy` in
-`../books.yaml`): `book-philosophy.md` and `booklet-philosophy.md`. The build
+Source for the philosophy volume of the Fractal Thesis (Book 6, *Consciousness*, in
+`TTLib/Books/Series.lean`): `book-philosophy.md` and `booklet-philosophy.md`. The build
 is described in `../README.md`.
 
 ## Decisions (author, 2026-10-01)

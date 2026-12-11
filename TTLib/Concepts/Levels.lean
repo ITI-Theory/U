@@ -124,4 +124,60 @@ def toJson : Json :=
       ("name", Json.str ((p.map (·.name)).getD "")), ("length_lo", int (·.lengthLo)), ("length_hi", int (·.lengthHi)),
       ("response", int (·.response)), ("substrate", str (·.substrate)), ("basis", str (·.basis))]).toArray
 
+/-- A level of the Field Atlas that is not on the dial: its id, code, name and extent. The Atlas reads 31 levels (the
+dial's 21 and these 10, registry/levels); the books' zoom strips use them (the fractal manifest, ISS-083). -/
+structure AtlasLevel where
+  id : String
+  code : String
+  name : String
+  extent : Extent
+  deriving Repr
+
+/-- The Atlas's ten levels off the dial. Translated once from registry/levels (11 Dec); `make ttlib-check` holds the
+registry's files to them. -/
+def atlasOnly : List AtlasLevel := [
+  ⟨"bird", "BD", "Bird", ⟨0, 0, -1, "avian body",
+    "avian reaction time"⟩⟩,
+  ⟨"civilisational-solar", "CV", "Civilisational / Solar", ⟨6, 11, 10, "large social systems or orbital systems",
+    "civilisational change (centuries)"⟩⟩,
+  ⟨"colony-roost", "CR", "Colony / Roost", ⟨3, 3, 5, "avian colony or roost network",
+    "daily roosting cycle"⟩⟩,
+  ⟨"dyad", "DY", "Dyad", ⟨1, 1, 2, "two coupled organisms",
+    "interpersonal coupling over a conversation"⟩⟩,
+  ⟨"flock", "FL", "Flock", ⟨0, 1, 0, "avian flock",
+    "turning wave crossing a flock"⟩⟩,
+  ⟨"human-group", "HG", "Small Group / Crowd / Assembly", ⟨1, 3, 3, "families, teams, audiences, ensembles, crowds, and ritual assemblies",
+    "group response, from a crowd wave in seconds to a meeting or ritual over hours"⟩⟩,
+  ⟨"local-circuit", "LC", "Local Circuit", ⟨-3, -1, -2, "axon, local circuit, and cortical column",
+    "gamma to beta oscillation period"⟩⟩,
+  ⟨"regional-institutional", "RI", "Regional / Institutional", ⟨4, 5, 8, "regional geography and institutional constraints",
+    "institutional change (years)"⟩⟩,
+  ⟨"species-stellar", "SP", "Species / Stellar", ⟨11, 16, 13, "evolutionary population or stellar neighborhood",
+    "speciation (around a million years)"⟩⟩,
+  ⟨"stellar-cluster", "SL", "Stellar / Cluster", ⟨16, 23, 13, "stars, stellar neighborhood, and cluster",
+    "cluster crossing time (around a million years)"⟩⟩
+]
+
+/-- None of them is on the dial. -/
+theorem atlasOnly_off_dial : atlasOnly.all (fun l => !order.contains l.id) = true := by decide
+
+/-- The Atlas's levels: the dial's and the ten more. -/
+def atlas : List String := order ++ atlasOnly.map (·.id)
+
+theorem atlas_length : atlas.length = 31 := by decide
+
+theorem atlas_nodup : atlas.Nodup := by decide
+
+/-- Every Atlas length range runs upward. -/
+theorem atlasOnly_ranges : atlasOnly.all (fun l => decide (l.extent.lengthLo ≤ l.extent.lengthHi)) = true := by decide
+
+open Lean in
+/-- What `atlas-levels.json` holds: the ten levels off the dial, with their extents. -/
+def atlasToJson : Json :=
+  let int := fun (n : ℤ) => Json.num (JsonNumber.fromInt n)
+  Json.arr (atlasOnly.map fun l => Json.mkObj [("id", Json.str l.id), ("code", Json.str l.code),
+    ("name", Json.str l.name), ("length_lo", int l.extent.lengthLo), ("length_hi", int l.extent.lengthHi),
+    ("response", int l.extent.response), ("substrate", Json.str l.extent.substrate),
+    ("basis", Json.str l.extent.basis)]).toArray
+
 end TTLib.Levels

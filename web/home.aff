@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/front-web-home.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "front-web-home" "web/home.md (t-theory.org)" document "FRONT"
-  source "web/home.md" frozen "0eddd77" blob "025649b83b2bc1976dbd582b93a067fdc2a528ea"
+  source "web/home.md" frozen "c305b5a9" blob "38282df2e55393851a8bb7125cd9a84555506538"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/front-web-home.yaml"
 
   claim F1

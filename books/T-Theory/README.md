@@ -56,9 +56,10 @@ No Python script is used to generate Markdown, LaTeX, or HTML for these books.
 - Makefiles own the build graph; `lib/format/include.lua` (first: what a document pulls in) and
   `lib/format/macros.lua` own reusable Pandoc directives. Lua transforms source into presentation and is not a content
   store.
-- A booklet is front matter with `book_id` plus the `{{Booklet...}}` macros.
-  Its text comes from the matching record in `books/T-Theory/books.yaml` and
-  the shared `books/T-Theory/booklet/booklet_body.md`.
+- A booklet is front matter plus the `{{Booklet...}}` macros. Its text comes
+  from its book's cheat sheet in TTLib (`TTLib/Books/Series.lean`, exported to
+  `TTLib/data/books.json`; the booklet's folder names the book), its HUD from
+  the book's affidavit, and the shared `books/T-Theory/booklet/booklet_body.md`.
 - The Gateway is exceptional: its noir page precedes the local TOC
   (`books/T-Theory/format/gateway-template.tex`).
 - PDF-only inserts use `{{AddPDF ...}}` or `{{AddBooklet ...}}`.

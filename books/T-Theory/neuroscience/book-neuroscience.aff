@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-neuroscience.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-neuroscience" "[T]-Theory: Neuroscience" document "BOOK-neuroscience"
-  source "books/T-Theory/neuroscience/book-neuroscience.md" frozen "7ec7efa" blob "a991c5a2479f32d6230350ae13fcc17d200b0327"
+  source "books/T-Theory/neuroscience/book-neuroscience.md" frozen "1e6ca8e0" blob "f632778b9dd8f4362c8356f3a80315415b026e08"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-neuroscience.yaml"
 
   claim N1

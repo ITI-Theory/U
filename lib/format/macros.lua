@@ -93,50 +93,83 @@ local function latex_text(value)
     :gsub("~", "\\textasciitilde{}")
 end
 
+-- The book beside the booklet, from TTLib (TTLib/data/books.json, written by `make ttlib` from TTLib/Books/Series.lean):
+-- the booklet's folder names its book. Its sheet as the booklet macros read it: the why, and the field notes with the
+-- scale in TTLib's words and the equation from TTLib's catalogue (or the book's tagline). Nothing typed here.
+local format_root = (PANDOC_SCRIPT_FILE or ""):match("^(.-)[\\/]?lib[\\/]format[\\/]macros%.lua$") or "."
+if format_root == "" then format_root = "." end
+local function ttlib_data(name)
+  local f = io.open(format_root .. "/TTLib/data/" .. name, "r")
+  if not f then error("macros.lua: TTLib/data/" .. name .. " is missing; run `make ttlib`") end
+  local data = pandoc.json.decode(f:read("a"), false)
+  f:close()
+  return data
+end
+
 local function selected_book()
   if current_book then
     return current_book
   end
-  local input = PANDOC_STATE.input_files[1]
-  local input_handle, input_message = io.open(input)
-  if not input_handle then
-    error("Cannot read booklet source " .. input .. ": " .. input_message)
+  local folder = path.filename(path.directory(PANDOC_STATE.input_files[1]))
+  local book
+  for _, b in ipairs(ttlib_data("books.json")) do
+    if b.folder == folder and type(b.sheet) == "table" then book = b end
   end
-  local input_document = pandoc.read(input_handle:read("*a"), "markdown", PANDOC_READER_OPTIONS)
-  input_handle:close()
-  local book_id = meta_text(input_document.meta.book_id)
-  local registry_path = path.normalize(path.join({ path.directory(input), "..", "books.yaml" }))
-  local registry_handle, registry_message = io.open(registry_path)
-  if not registry_handle then
-    error("Cannot read books registry " .. registry_path .. ": " .. registry_message)
+  if not book then error("macros.lua: no book with a sheet for books/T-Theory/" .. folder .. " in TTLib/data/books.json") end
+  local s = book.sheet
+  local equation = s.line
+  if type(s.equation) == "string" then
+    for _, e in ipairs(ttlib_data("equations.json")) do
+      if e.id == s.equation then equation = { math = e.tex } end
+    end
   end
-  local registry_document = pandoc.read("---\n" .. registry_handle:read("*a") .. "\n---", "markdown", PANDOC_READER_OPTIONS)
-  registry_handle:close()
-  local book = registry_document.meta.books[book_id]
-  if not book then
-    error("Missing books.yaml record for " .. book_id)
-  end
-  current_book = book
+  local text = function(v) return type(v) == "string" and v or nil end
+  current_book = {
+    title = book.title,
+    why = { prose = s.prose, the_gap = s.gap, the_solution = s.solution },
+    field_notes = { g_id = s.gid, reader = s.reader, scale = s.scale, equation = equation, operator = s.operator,
+      invariant = s.invariant, observable = s.observable, historical_observation = text(s.remark) },
+  }
   return current_book
 end
 
+-- A field note as text; the equation, when TTLib has it, as mathematics.
+local function note_latex(value)
+  if type(value) == "table" and value.math then return "$" .. value.math .. "$" end
+  return latex_text(value)
+end
+local function note_inlines(value)
+  if type(value) == "table" and value.math then return { pandoc.Math("InlineMath", value.math) } end
+  return { pandoc.Str(meta_text(value)) }
+end
+
+-- The span the levels cover, in decades (TTLib's `decades`, 61): the header's "61 Decades", never typed.
+local function decades()
+  for _, v in ipairs(ttlib_data("values.json")) do
+    if v.id == "decades" then return tostring(math.floor(v.value)) end
+  end
+  error("macros.lua: no value `decades` in TTLib/data/values.json")
+end
+
 local function labeled_paragraph(label, value)
-  return pandoc.Para({ pandoc.Strong({ pandoc.Str(label .. ":") }), pandoc.Space(), pandoc.Str(meta_text(value)) })
+  local para = pandoc.Para({ pandoc.Strong({ pandoc.Str(label .. ":") }), pandoc.Space() })
+  para.content:extend(note_inlines(value))
+  return para
 end
 
 local function booklet_header(book)
   if FORMAT:match("latex") then
-    return pandoc.List:new({ pandoc.RawBlock("latex", [[
+    return pandoc.List:new({ pandoc.RawBlock("latex", ([[
 \begin{center}
 {\LARGE\bfseries\sffamily [T]-Theory: A Universal Theory of Everything}\\[6pt]
-{\large\sffamily\color{heading} One Equation.\enspace 61 Decades.\enspace Mind, Body, and Cosmos.}
+{\large\sffamily\color{heading} One Equation.\enspace @@DECADES@@ Decades.\enspace Mind, Body, and Cosmos.}
 \end{center}
 \vspace{4pt}
-]]) })
+]]):gsub("@@DECADES@@", decades())) })
   end
   return pandoc.List:new({
     pandoc.Header(1, "[T]-Theory: A Universal Theory of Everything"),
-    pandoc.Para({ pandoc.Emph({ pandoc.Str("One Equation. 61 Decades. Mind, Body, and Cosmos.") }) }),
+    pandoc.Para({ pandoc.Emph({ pandoc.Str("One Equation. " .. decades() .. " Decades. Mind, Body, and Cosmos.") }) }),
   })
 end
 
@@ -213,7 +246,7 @@ local function booklet_field_notes(book)
   local notes = book.field_notes
   if FORMAT:match("latex") then
     local function line(label, value)
-      return string.format("\\texttt{\\textbf{%s:>}} %s\\\\\n", label, latex_text(value))
+      return string.format("\\texttt{\\textbf{%s:>}} %s\\\\\n", label, note_latex(value))
     end
     local identity = line("G-ID", notes.g_id) .. line("READER", notes.reader)
       .. line("SCALE", notes.scale) .. line("EQUATION", notes.equation) .. line("OPERATOR", notes.operator)

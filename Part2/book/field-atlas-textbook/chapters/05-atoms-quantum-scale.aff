@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-course-ch05.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-course-ch05" "[T]-Theory: A Course, Atoms" document "COURSE"
-  source "Part2/book/field-atlas-textbook/chapters/05-atoms-quantum-scale.md" frozen "b57f1e8" blob "8eb550fe545f0bec30200ce1d3adb1f42ef684aa"
+  source "Part2/book/field-atlas-textbook/chapters/05-atoms-quantum-scale.md" frozen "906f8962" blob "442b122a9080750c66d09d7e2e9b41c6aa692e9e"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-ch05.yaml"
 
   claim Q1

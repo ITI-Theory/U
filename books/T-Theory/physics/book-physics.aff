@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-physics.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-physics" "[T]-Theory: Physics" document "BOOK-physics"
-  source "books/T-Theory/physics/book-physics.md" frozen "8743f5e" blob "e9f07659e257c1270ef49fa7e8f1a7a291cc9eb0"
+  source "books/T-Theory/physics/book-physics.md" frozen "c305b5a9" blob "668134ecf4c41a3f092cfaf423e6a69477fda755"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-physics.yaml"
 
   claim Y1
@@ -20,8 +20,8 @@ affidavit "ttheory-physics" "[T]-Theory: Physics" document "BOOK-physics"
     disposition "none"
 
   claim Y3
-    quote "so $\\Lambda_{\\mathrm{USF}}/\\Lambda_{\\mathrm{obs}}=(7/11)/0.6847\\approx0.93$ [@planck2018cosmology] `derived-under-assumptions`. The agreement is at the 7.1 per cent level." lines [214] kind internalArithmetic
-    finding "the cosmology section states Lambda_USF/Lambda_obs=(7/11)/0.6847≈0.93 and a 7.1 percent discrepancy; recomputing the fractional discrepancy gives about 7.06 percent"
+    quote "so $\\Lambda_{\\mathrm{USF}}/\\Lambda_{\\mathrm{obs}}=(7/11)/0.6847\\approx0.93$ [@planck2018cosmology] `derived-under-assumptions`. It is a leading-order term, 7.1 per cent low," lines [215] kind internalArithmetic
+    finding "the cosmology section states Lambda_USF/Lambda_obs=(7/11)/0.6847≈0.93 and a 7.1 percent discrepancy; recomputing the fractional discrepancy gives about 7.06 percent The sentence now reads the 7.1 per cent as a leading-order shortfall, 6.6 sigma against Planck, not an agreement."
     consistent label kernelVerified
     template "rel-between" ["0.6363636363636364", "0.6847", "0.0705", "0.0715"]
     values ["USF-DarkEnergyFraction" ↦ "7/11", "USF-DarkEnergyFraction-Planck2018" ↦ "0.6847"]
@@ -44,8 +44,8 @@ affidavit "ttheory-physics" "[T]-Theory: Physics" document "BOOK-physics"
     disposition "none"
 
   claim Y6
-    quote "| No real `sorry` remains in the programme's own Lean (five were closed in October 2026); axioms remain. | `empirical-result` | Lean proof-file audit |" lines [518] kind ledger
-    finding "true: count_sorries.py and the Lean export (towers.json) count 0; nothing rests on a sorry"
+    quote "| No real `sorry` remains in the programme's own Lean (five were closed in {{When no-real-sorry}}); axioms remain. |" lines [519] kind ledger
+    finding "true: count_sorries.py and the Lean export (towers.json) count 0; nothing rests on a sorry Since 10 Dec the date cites TTLib's history (no-real-sorry)."
     consistent label kernelVerified
     ledger "bld/sherlock/towers.json"
     disposition "29 Nov: re-frozen at the document's latest version (ISS-130, the sorry count and QUANT-EXP-1 restated together)"

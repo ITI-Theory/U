@@ -16,7 +16,7 @@ abstract: |
 
 **G-ID:** *The Rights Invariant — topological propagator for legal precedent and norm diffusion* `interpretive`. In this volume the propagator is the imagined legal counterpart of a Green's function: the response of a normative field to an institutional impulse. A statute, judgment, constitutional amendment, administrative guidance, enforcement pattern, or rights claim is an impulse; its legal and social effects are the propagated response. The "rights invariant" names a proposed topological reading of protected legal interests: some legal positions appear robust not because they are merely costly to remove, but because the system treats their removal as a change of legal kind rather than a smooth policy adjustment `interpretive`.
 
-The zoom note is Scale 12, the national institutional field: courts, agencies, legislatures, professions, enforcement bodies, and publics interacting over years and decades. The book speaks in legal analogies first and mathematics second. Its central warning is that the topology is a research language, not a warrant for telling clients, courts, or citizens what the law presently requires.
+The zoom note is level {{Level society-city}} ({{Level society-city | form=name}}), read here as the national institutional field: courts, agencies, legislatures, professions, enforcement bodies, and publics interacting over years and decades. The book speaks in legal analogies first and mathematics second. Its central warning is that the topology is a research language, not a warrant for telling clients, courts, or citizens what the law presently requires.
 
 # Introduction: What Law Does to a Field
 
@@ -206,7 +206,7 @@ The legal programme needs a research architecture because its most attractive ph
 
 The first task is a legal state space. A state space for law cannot be a single scalar. It must include at least normative text, institutional actor, procedure, enforcement probability, remedy, social meaning, cost of access, temporal delay, and affected class. For a rights domain, the state might encode doctrinal protection, standard of review, exceptions, remedy availability, enforcement frequency, and observed chilling effects. For a regulatory domain, it might encode compliance levels, sanctions, monitoring intensity, industry structure, political feedback, and harm indicators. The model's usefulness depends on disciplined dimensional choices `open-hypothesis`.
 
-The second task is scale. The assignment for this volume places law at Scale 12, the national institutional field, but law operates across scales: interpersonal ordering, municipal administration, national courts, transnational regimes, global platforms, and international law. A zoning dispute, a constitutional challenge, a supply-chain due diligence statute, and a human-rights treaty do not have the same spatial or institutional geometry. The Green's-function aspiration is scale invariance in form, not sameness of content `derived-under-assumptions`.
+The second task is scale. The assignment for this volume places law at level {{Level society-city}} ({{Level society-city | form=name}}), read as the national institutional field, but law operates across scales: interpersonal ordering, municipal administration, national courts, transnational regimes, global platforms, and international law. A zoning dispute, a constitutional challenge, a supply-chain due diligence statute, and a human-rights treaty do not have the same spatial or institutional geometry. The Green's-function aspiration is scale invariance in form, not sameness of content `derived-under-assumptions`.
 
 The third task is source coding. Legal systems produce heterogeneous evidence: statutes, regulations, judgments, pleadings, settlements, enforcement records, budgets, administrative manuals, inspector reports, complaints, surveys, contracts, platform terms, and lived experience. Some are public; some are inaccessible; some are biased by who can litigate. A field model must therefore include missingness and selection effects. Otherwise it will mistake recorded legal activity for the whole legal field.
 
@@ -369,7 +369,7 @@ The legal-theory audience should therefore read the rest of the volume with two 
 | Claim | Label | Source |
 |---|---|---|
 | Legal field modelling requires a multidimensional state space, not a single scalar. | `open-hypothesis` | This chapter |
-| The law volume works at Scale 12 while recognising cross-scale legal phenomena. | `interpretive` | This volume |
+| The law volume works at level {{Level society-city}} ({{Level society-city | form=name}}) while recognising cross-scale legal phenomena. | `interpretive` | This volume |
 | Persistent homology could test rights robustness across stress filtrations. | `open-hypothesis` | This chapter |
 | Ergodicity defect could compare transition probabilities through legal processes. | `open-hypothesis` | This chapter |
 | Spectral-gap proxies could study uncertainty costs and discretionary expansion. | `open-hypothesis` | This chapter |
@@ -551,7 +551,7 @@ The next legal task is not another slogan but a pilot study. Choose one right, o
 
 | Claim | Label | Source |
 |---|---|---|
-| The law volume's G-ID is the Rights Invariant at Scale 12. | `interpretive` | This volume |
+| The law volume's G-ID is the Rights Invariant at level {{Level society-city}} ({{Level society-city | form=name}}). | `interpretive` | This volume |
 | The book offers no legal advice and does not state current doctrine for any jurisdiction. | `interpretive` | This volume |
 | Legal norms can be modelled as modifications of social attractor landscapes. | `interpretive` | Law anchor paper; this volume |
 | Rights-as-topological-invariants is an interpretive reading until operationalised. | `interpretive` | Law anchor paper; this volume |

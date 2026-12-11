@@ -11,8 +11,6 @@ variables:
 include-in-header:
   - format/cheatsheet-header.tex
   - ../../paper/unicode-math-text.tex
-metadata-files:
-  - books.yaml
 filters:
   - ../../lib/format/include.lua
   - ../../lib/format/ttlib.lua

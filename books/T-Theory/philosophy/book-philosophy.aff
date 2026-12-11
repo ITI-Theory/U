@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-philosophy.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-philosophy" "[T]-Theory: Philosophy" document "BOOK-philosophy"
-  source "books/T-Theory/philosophy/book-philosophy.md" frozen "8743f5e" blob "807700b0544f13ccfd6a226cd6688e06e0be84b1"
+  source "books/T-Theory/philosophy/book-philosophy.md" frozen "71e9aea2" blob "def9bbc3773ceae7d05e7daeb43531abbb984e80"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-philosophy.yaml"
 
   claim P1
@@ -35,8 +35,8 @@ affidavit "ttheory-philosophy" "[T]-Theory: Philosophy" document "BOOK-philosoph
     disposition "none"
 
   claim P5
-    quote "| The Lean surface contains axioms and placeholder theorems (no real `sorry` since October 2026); the whole programme is not fully verified. | `empirical-result` | `paper/FieldAxioms.lean`; `paper/scripts/count_sorries.py` |" lines [289] kind ledger
-    finding "true: no real sorry (count_sorries.py 0; the Lean export 0, nothing rests on one), axioms and placeholders remain"
+    quote "| The Lean surface contains axioms and placeholder theorems (no real `sorry` since {{When no-real-sorry}}); the whole programme is not fully verified. |" lines [291] kind ledger
+    finding "true: no real sorry (count_sorries.py 0; the Lean export 0, nothing rests on one), axioms and placeholders remain Since 10 Dec the date cites TTLib's history (no-real-sorry)."
     consistent label kernelVerified
     ledger "bld/sherlock/towers.json"
     disposition "29 Nov: re-frozen at the document's latest version (ISS-130, the sorry count and QUANT-EXP-1 restated together)"
@@ -56,11 +56,12 @@ affidavit "ttheory-philosophy" "[T]-Theory: Philosophy" document "BOOK-philosoph
     disposition "29 Nov: re-frozen at the document's latest version (ISS-130, the sorry count and QUANT-EXP-1 restated together)"
 
   claim P8
-    quote "(\\nabla^2+k^2)G(x,x')=-\\delta(x-x')," lines [174] kind ledger
-    finding "the stationary Helmholtz form and the time-dependent Klein-Gordon form with one letter k for two physics, as in the cheatsheet (CS9)"
-    contradicted label kernelVerified
+    quote "$$\\left(\\frac{1}{v_s^2}\\frac{\\partial^2}{\\partial t^2}-\\nabla^2+k^2\\right)G_R(x,t;x',t')=\\delta^{(3)}(x-x')\\delta(t-t'),$$" lines [180] kind ledger
+    finding "the stationary Helmholtz form and the time-dependent Klein-Gordon form with one letter k for two physics, as in the cheatsheet (CS9) The stationary form is gone: the book keeps one equation, the time-dependent one, with k a mass."
+    consistent label kernelVerified
     ledger "sherlock/Fishing/Gravity.lean (yukawa_not_oscillating); sherlock/Fishing/KaluzaKlein.lean (two_signs); ISS-126"
-    disposition "open (USC fishing, 27 Nov)"
+    fixed "one equation kept, the time-dependent form"
+
 
   claim P9
     quote "K(\\tau)=K_0 e^{-\\tau/\\tau_m}\\theta(\\tau)" lines [166] kind ledger

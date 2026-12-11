@@ -695,7 +695,7 @@ collections:
     spine_code: GATEWAY
     book_number: 1
     audience: "The Generalist"
-    hud_scale: "Scale 20: Cosmological Horizon"
+    hud_scale: "Level 20 Cosmic Web (the cosmological horizon)"
     hud_equation: '{{Eq master-helmholtz}}'
     hud_operator: "Universal Green Propagator"
     hud_invariant: "One response grammar across physical, somatic, and collective scales"
@@ -726,7 +726,7 @@ collections:
     spine_code: PHYSICS
     book_number: 2
     audience: "Astrophysicist"
-    hud_scale: "Scale 0 (Planck) to Scale 19 (Cosmological)"
+    hud_scale: "Levels 0 to 20, the whole dial (from the Planck scale to the cosmological)"
     hud_equation: '{{Eq master-helmholtz}}'
     hud_operator: "Relativistic Green function"
     hud_invariant: "Propagator form under stated scale-map assumptions"
@@ -757,7 +757,7 @@ collections:
     spine_code: NEURO
     book_number: 5
     audience: "Neuroscientist"
-    hud_scale: "Scale 6: Local Circuit / Scale 7: Whole Brain"
+    hud_scale: "Levels 5 Cellular / Synaptic to 6 Whole Brain / CEMI (the local circuit and the whole brain)"
     hud_equation: '{{Eq scale-length}}'
     hud_operator: "Cortical electromagnetic field propagator"
     hud_invariant: "Synchronized local activity can be modelled as a shared macroscopic field"
@@ -788,7 +788,7 @@ collections:
     spine_code: TRAUMA
     book_number: 9
     audience: "Clinical Therapist"
-    hud_scale: "Scale 8: Person, nervous system, and therapeutic time"
+    hud_scale: "Level 7 Human / Vertebrate (the person, the nervous system, and therapeutic time)"
     hud_equation: '{{Eq escape-probability}}'
     hud_operator: "Trauma-well escape propagator"
     hud_invariant: "The person is not identical with the attractor landscape they traverse"
@@ -819,7 +819,7 @@ collections:
     spine_code: CS
     book_number: 7
     audience: "Lean 4 Engineer"
-    hud_scale: "Scale 5: Proof kernels, software agents, and multi-agent networks"
+    hud_scale: "Off the dial (proof kernels, software agents, and multi-agent networks)"
     hud_equation: '{{Eq linear-update}}'
     hud_operator: "Verified affective-state transition kernel"
     hud_invariant: "Typed proofs preserve declared constraints inside the model"
@@ -850,7 +850,7 @@ collections:
     spine_code: MATH
     book_number: 4
     audience: "Type Theorist"
-    hud_scale: "Scale 20: Field configurations and the 20-scale type hierarchy"
+    hud_scale: "Levels 0 to 20, the whole dial (field configurations and the type hierarchy of the levels)"
     hud_line: "F : Cs -> Cs+1"
     hud_operator: "Functorial Green transformation"
     hud_invariant: "Structure-preserving maps between scale-indexed field spaces"
@@ -881,7 +881,7 @@ collections:
     spine_code: MIND
     book_number: 6
     audience: "Philosopher"
-    hud_scale: "Scale 7: Whole Brain; the time axis from the Big Bang to the history of philosophy"
+    hud_scale: "Level 6 Whole Brain / CEMI (the whole brain; the time axis from the Big Bang to the history of philosophy)"
     hud_equation: '{{Eq memory-convolution}}'
     hud_operator: "Time-invariant response kernel K(t - t')"
     hud_invariant: "One response grammar across eras: the parameters drift, the form of the kernel does not"
@@ -912,7 +912,7 @@ collections:
     spine_code: COMPLEX
     book_number: 3
     audience: "Network Researcher"
-    hud_scale: "Scale 8 (Organism) to Scale 12 (National Institution)"
+    hud_scale: "Levels 7 Human / Vertebrate to 9 Society / City (from the organism to the national institution)"
     hud_line: "Gs approximately Gs+1 near a renormalisation fixed point"
     hud_operator: "Functorial Green transformation"
     hud_invariant: "Typed proofs preserve declared field constraints"
@@ -943,7 +943,7 @@ collections:
     spine_code: MUSIC
     book_number: 8
     audience: "The Musicologist"
-    hud_scale: "Scale 8: Auditory stimulus, bodily response, memory, and affect"
+    hud_scale: "Level 7 Human / Vertebrate (auditory stimulus, bodily response, memory, and affect)"
     hud_equation: '{{Eq affect-response}}'
     hud_operator: "BRECVEMA impulse-response propagator"
     hud_invariant: "A stimulus couples through multiple affective pathways"
@@ -974,7 +974,7 @@ collections:
     spine_code: GEO
     book_number: 12
     audience: "Geophysicist"
-    hud_scale: "Scale 15-17: Geological tectonic soma and rock strata memory"
+    hud_scale: "Levels 10 Geological to 11 Planetary (geological tectonic soma and rock strata memory)"
     hud_line: "Gutenberg-Richter b approximately 1"
     hud_operator: "Gutenberg-Richter universality class"
     hud_invariant: "Fault geometry can be modelled as storing past rupture constraints"
@@ -1005,7 +1005,7 @@ collections:
     spine_code: SOC
     book_number: 11
     audience: "The Sociologist"
-    hud_scale: "Scale 10: Community Trust Networks / Scale 11: Regional Identity"
+    hud_scale: "Level 9 Society / City (community trust networks and regional identity)"
     hud_equation: '{{Eq stochastic-update}}'
     hud_operator: "Social Hopfield propagator"
     hud_invariant: "Rapport structure may persist across group sizes"
@@ -1036,7 +1036,7 @@ collections:
     spine_code: ECON
     book_number: 15
     audience: "Quantitative Economist"
-    hud_scale: "Scale 13: Civilisational Economic Landscape"
+    hud_scale: "Level 9 Society / City (the civilisational economic landscape)"
     hud_line: "Nash(G) corresponds to argmin H(e) only for potential games"
     hud_operator: "Economic attractor operator"
     hud_invariant: "Valuation signals may preserve structure across trades"
@@ -1067,7 +1067,7 @@ collections:
     spine_code: LAW
     book_number: 13
     audience: "Legal Scholar"
-    hud_scale: "Scale 12: National Institutional Field"
+    hud_scale: "Level 9 Society / City (the national institutional field)"
     hud_equation: '{{Eq winding-number}}'
     hud_operator: "Juridical holonomy operator (a count of turns round a loop of change)"
     hud_invariant: "Rights are read as intended invariants under institutional deformation"
@@ -1098,7 +1098,7 @@ collections:
     spine_code: PPE
     book_number: 14
     audience: "PPE Researcher"
-    hud_scale: "Scale 7 (Mind) to Scale 13 (Market)"
+    hud_scale: "Levels 6 Whole Brain / CEMI to 9 Society / City (from the mind to the market)"
     hud_equation: '{{Eq master-helmholtz}}'
     hud_operator: "Scale-invariant USF operator"
     hud_invariant: "One proposed response grammar across the three pillars of PPE"
@@ -1129,7 +1129,7 @@ collections:
     spine_code: PSYCH
     book_number: 10
     audience: "Psychiatrist"
-    hud_scale: "Scale 6: Pre-verbal sensitive window / Scale 8: Adult phenotype"
+    hud_scale: "Levels 6 Whole Brain / CEMI to 7 Human / Vertebrate (the pre-verbal sensitive window and the adult phenotype)"
     hud_equation: '{{Eq developmental-weight}}'
     hud_operator: "Neurodivergent operator stack"
     hud_invariant: "Structural modifications may be persistent yet transformable"

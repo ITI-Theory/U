@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-evolution.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-evolution" "[T]-Theory: The Evolution" document "BOOK"
-  source "books/T-Theory/evolution/book-evolution.md" frozen "c9aeedc" blob "d1c7642e2ee09f6dcb866de31db7f84612763688"
+  source "books/T-Theory/evolution/book-evolution.md" frozen "8f4eacd2" blob "9df82fccac53b057a030dd8602a95b95f8aac0f4"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-evolution.yaml"
 
   claim E1

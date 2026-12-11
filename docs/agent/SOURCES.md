@@ -8,7 +8,7 @@ to trust it. Paths are relative to `U/` unless they start with `Me/`.
 1. Lean sources in `paper/proofs/` and `paper/FieldAxioms.lean` for formal
    status (read the statement; see `THEORY-STATUS.md`).
 2. Paper Markdown in `paper/soma/<slug>/` and the registry `Dist/PAPERS.yaml`.
-3. Book sources in `books/T-Theory/` and `books/T-Theory/books.yaml`.
+3. Book sources in `books/T-Theory/`; the series (each book's number, volume and cheat sheet) in `TTLib/Books/Series.lean`.
 4. Chats and notebooks: research history only.
 
 ## Anchors (read in full, 2026-10-01)

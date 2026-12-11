@@ -4,7 +4,7 @@
 -- Translated from registry/affidavits/ttheory-course.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-course" "[T]-Theory: A Course — Evidence and Proof chapter" document "COURSE"
-  source "Part2/book/field-atlas-textbook/chapters/15-evidence-proof.md" frozen "13a3fb3" blob "404506d7ea0ffc0f585d945938e25280461fa8d5"
+  source "Part2/book/field-atlas-textbook/chapters/15-evidence-proof.md" frozen "0963c5d6" blob "0a7ddee77263dc80cd883197e0ee55313bffab22"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course.yaml"
 
   claim C1

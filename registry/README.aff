@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/registry-models.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "registry-models" "registry/README.md (Models: one zoom operator, several ladders)" document "REGISTRY"
-  source "registry/README.md" frozen "4901c53" blob "da7b770add6329aafaaeb23846ee03ce1534380b"
+  source "registry/README.md" frozen "b107a86e" blob "89c8798df4f71d7ccc20257b5a85b6a546792551"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/registry-models.yaml"
 
   claim R1

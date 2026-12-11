@@ -4,7 +4,7 @@
 uses Affidavits.DarkMatter.Numbers
 
 affidavit "dark-matter-spatial-vacuum" "Dark Matter as the Spatial Vacuum of the Universal Somatic Field" document "P22"
-  source "paper/soma/dark-matter-spatial-vacuum/dark-matter-spatial-vacuum.md" frozen "2d728a4" blob "4aa1e2d854e2a8e776c571142b5047b899beff1b"
+  source "paper/soma/dark-matter-spatial-vacuum/dark-matter-spatial-vacuum.md" frozen "ffaa74d2" blob "d4ce2da196c148a0a38a8e28223a3bad1acad6fc"
   lean ["sherlock/Affidavits/DarkMatter/Numbers.lean"]
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/dark-matter-spatial-vacuum.yaml"
 

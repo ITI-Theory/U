@@ -1650,18 +1650,23 @@ def load_tours(questions: list[dict[str, Any]], models: list[dict[str, Any]], er
 
 
 def write_library() -> None:
-    """THE LIBRARY (ISS-152): every paper (Dist/PAPERS.yaml) and book (books/T-Theory/books.yaml) for library.html: its
-    title, discipline and level, DOI and status, its abstract (the paper's front matter; the book's why), and where its
-    HTML edition and PDF are built (bld/papers, bld/books, Dist), which the dev server serves; nothing is copied."""
+    """THE LIBRARY (ISS-152): every paper (Dist/PAPERS.yaml) and book (TTLib's series, TTLib/data/books.json, with
+    Dist's DOI, status and PDF by its id) for library.html: its title, discipline and level (a book's reader and scale),
+    DOI and status, its abstract (the paper's front matter; the book's why), and where its HTML edition and PDF are
+    built (bld/papers, bld/books, Dist), which the dev server serves; nothing is copied."""
     def clean(text: Any) -> str:
         return re.sub(r"\s+", " ", str(text or "")).strip()
     sources = {p.parent.name: p for p in (REPO_ROOT / "paper").rglob("*.md") if p.stem == p.parent.name and "OBSOLETE" not in str(p)}
     items = []
+    dist_entry = {}
     for section, entries in load_yaml(DIST_ROOT / "PAPERS.yaml").items():
         if not isinstance(entries, list):
             continue
         for e in entries:
             if not isinstance(e, dict) or not isinstance(e.get("id"), str):
+                continue
+            dist_entry[e["id"]] = e
+            if e["id"].startswith("C2-book"):
                 continue
             slug = e.get("slug") or slugify(e["id"])
             src = sources.get(slug)
@@ -1671,17 +1676,15 @@ def write_library() -> None:
                           "level": e.get("level", ""), "doi": e.get("doi"), "status": e.get("status", ""),
                           "pdf": f"dist/{e['file']}" if e.get("file") else None, "html": f"bld/papers/{slug}.html",
                           "abstract": clean(abstract)[:1200]})
-    # a book's edition is built under its domain's name (the fractal manifest), found by its title
-    manifest = (load_yaml(REPO_ROOT / "books" / "T-Theory" / "defaults" / "fractal-manifest.yaml").get("fractal_manifest") or {})
-    domain_of = {d.get("title"): d.get("id") for d in manifest.get("domains") or [] if isinstance(d, dict)}
-    for bid, b in (load_yaml(REPO_ROOT / "books" / "T-Theory" / "books.yaml").get("books") or {}).items():
-        notes = b.get("field_notes") or {}
-        edition = f"bld/books/book-{domain_of[b['title']]}.html" if b.get("title") in domain_of else f"bld/books/{bid}.html"
-        items.append({"id": bid, "kind": "book", "section": "books", "slug": bid, "title": b.get("title", bid),
-                      "discipline": notes.get("reader", ""), "level": notes.get("scale", ""), "doi": None, "status": "",
-                      "pdf": None, "html": edition, "abstract": clean((b.get("why") or {}).get("prose"))[:1200]})
+    # the books: TTLib's series (Book 0 to 15); each edition is built under its pdf name (bld/books/<pdf>.html)
+    for b in json.loads((REPO_ROOT / "TTLib" / "data" / "books.json").read_text(encoding="utf-8")):
+        sheet, e = b.get("sheet") or {}, dist_entry.get(b["id"], {})
+        items.append({"id": b["id"], "kind": "book", "section": "books", "slug": b["pdf"], "title": b["title"],
+                      "discipline": sheet.get("reader", ""), "level": sheet.get("scale", ""), "doi": e.get("doi"),
+                      "status": e.get("status", ""), "pdf": f"dist/{e['file']}" if e.get("file") else None,
+                      "html": f"bld/books/{b['pdf']}.html", "abstract": clean(sheet.get("prose"))[:1200]})
     out = APP_ROOT / "public" / "model" / "library.json"
-    out.write_text(json.dumps({"source": "Dist/PAPERS.yaml, the papers' front matter, books/T-Theory/books.yaml (scripts/generate.py)",
+    out.write_text(json.dumps({"source": "Dist/PAPERS.yaml, the papers' front matter, TTLib/data/books.json (scripts/generate.py)",
                                "items": items}, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     print(f"library: {sum(i['kind'] == 'paper' for i in items)} papers, {sum(i['kind'] == 'book' for i in items)} books -> {out.relative_to(APP_ROOT)}")
 

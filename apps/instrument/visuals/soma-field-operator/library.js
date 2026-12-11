@@ -3,7 +3,7 @@
 // cover exists: drawn here, not stored); a click shows its abstract (the paper's own, the book's why), its discipline,
 // level, status and DOI; READ HERE opens the HTML edition in the room, PDF the PDF, DOI the record. The editions are
 // served from where they are built (U/bld, Dist) by the dev server, never copied; one not built says how to build it.
-// The index: public/model/library.json (scripts/generate.py, from Dist/PAPERS.yaml and books.yaml).
+// The index: public/model/library.json (scripts/generate.py, from Dist/PAPERS.yaml and TTLib's series, TTLib/data/books.json).
 // URL: ?shelf=books|papers&find=word&open=P11[&read=1][&at=word] (library-link.js builds these for the panels)
 
 const $ = id => document.getElementById(id);

@@ -15,7 +15,7 @@ it" means), one open textbook as its authority (the licence read on the local co
 docs/agent/BASELINE-SOURCES.md), and its grain, the textbook's chapters. Coverage is counted on the roots now and on
 the chapters next; anything finer is out of scope by rule.
 
-The fifteen books of the fractal thesis (books/T-Theory/books.yaml), and LIFE, the living things the books stand on
+The fifteen books of the fractal thesis (TTLib/Books/Series.lean), and LIFE, the living things the books stand on
 (not a book: the author's question). An area whose subject is not a located thing (mathematics, philosophy) has no
 roots here: said, not forced.
 -/

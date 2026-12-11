@@ -8,7 +8,7 @@ import TTLib.Concepts.Levels
 /-!
 # The registry's level files, held to TTLib
 
-`make ttlib-check` reads registry/levels/<id>.yaml for each of the dial's levels (as one JSON object in
+`make ttlib-check` reads registry/levels/<id>.yaml for each of the Atlas's 31 levels (the dial's 21 and ten more) (as one JSON object in
 `TTLIB_LEVELS`, bld/ttlib/levels-registry.json: the Makefile converts, nothing else) and fails where a file says of its
 level what `TTLib.Levels.extents` does not: its length, response time or substrate, written as the registry writes them
 (`10^5 m`, `10^0 to 10^2 m`, `10^13 s`).
@@ -40,5 +40,14 @@ def lengthText (e : Extent) : String :=
         ("substrate", e.substrate), ("response_time_basis", e.basis)] do
       unless field k == some v do
         errs := errs.push s!"registry/levels/{id}.yaml: {k} is {field k}; TTLib (TTLib/Concepts/Levels.lean) says {v}"
+  for l in atlasOnly do
+    let some q := (j.getObjVal? l.id).toOption
+      | errs := errs.push s!"registry/levels/{l.id}.yaml: missing"
+    let field := fun (k : String) => (q.getObjValAs? String k).toOption
+    for (k, v) in [("code", l.code), ("label", l.name), ("length_scale", lengthText l.extent),
+        ("response_time", power l.extent.response "s"), ("substrate", l.extent.substrate),
+        ("response_time_basis", l.extent.basis)] do
+      unless field k == some v do
+        errs := errs.push s!"registry/levels/{l.id}.yaml: {k} is {field k}; TTLib (TTLib/Concepts/Levels.lean) says {v}"
   unless errs.isEmpty do throw <| IO.userError ("\n".intercalate errs.toList)
-  IO.println s!"levels: registry/levels agrees with TTLib ({extents.length} levels)"
+  IO.println s!"levels: registry/levels agrees with TTLib ({extents.length} on the dial, {atlasOnly.length} more in the Atlas)"

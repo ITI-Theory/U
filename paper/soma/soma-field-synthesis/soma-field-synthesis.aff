@@ -10,7 +10,7 @@
 -- Translated from registry/affidavits/soma-field-synthesis.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "soma-field-synthesis" "The Soma-Field Research Programme: Method, Model, and Computational Test" document "P4"
-  source "paper/soma/soma-field-synthesis/soma-field-synthesis.md" frozen "db050b07" blob "be28f8f7d9f7642402e8cf48855bba6969414e8e"
+  source "paper/soma/soma-field-synthesis/soma-field-synthesis.md" frozen "0963c5d6" blob "6976c72c1672be93f80d3490e4eda3b971284eb4"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/soma-field-synthesis.yaml"
 
   claim Y1

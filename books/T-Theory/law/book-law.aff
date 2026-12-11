@@ -2,15 +2,16 @@
 -- Translated from registry/affidavits/ttheory-law.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-law" "[T]-Theory: Law" document "BOOK-law"
-  source "books/T-Theory/law/book-law.md" frozen "7ec7efa" blob "96f96c24199a017c4f493766884e98a776fddc00"
+  source "books/T-Theory/law/book-law.md" frozen "0963c5d6" blob "d9bf4509a215542e81bd225c746b6fa1a0b3cda7"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-law.yaml"
 
   claim L1
-    quote "The caution must come first. [T]-Theory does not prove jurisprudence in Lean. The Lean proof surface verifies formal statements under definitions and axioms; five real `sorry`s remain across the repository; `FieldAxioms.lean` is an axiom registry, not a database of proven facts about the world. A theorem about a Hopfield energy function does not by itself establish what a right is. A type isomorphism does not make a constitution equivalent to M-theory. A simulation of an 8-qubit model does not validate legal reform. These boundaries are not disclaimers added after the argument. They are part of the method. The legal readings in this book are therefore mostly `interpretive` or `open-hypothesis`; formal machinery can discipline them, but it does not license doctrinal overclaim." lines [27] kind ledger
-    finding "true of the source (five `sorry` markers, in BRECVEMAVariational 2, DyadicField 2, SomaNetwork 1) but incomplete as a measure, since the Lean export (towers.json) shows 20 declarations resting on sorry, including ScaleUniverse's, which depend on one transitively; the sentence should say both"
+    quote "The Lean proof surface verifies formal statements under definitions and axioms; no real `sorry` remains in the repository's own Lean (five were closed in {{When no-real-sorry}});" lines [26] kind ledger
+    finding "true of the source (five `sorry` markers, in BRECVEMAVariational 2, DyadicField 2, SomaNetwork 1) but incomplete as a measure, since the Lean export (towers.json) shows 20 declarations resting on sorry, including ScaleUniverse's, which depend on one transitively; the sentence should say both The sentence now says none remains (five closed), as count_sorries.py and the Lean export (towers.json) count. Since 10 Dec the date cites TTLib's history (no-real-sorry)."
     consistent label kernelVerified
     ledger "bld/sherlock/towers.json"
-    disposition "open"
+    fixed "the sorry count restated: none left"
+
 
   claim L2
     quote "Hart's framework is a useful first checkpoint. Hart's primary rules guide conduct; secondary rules identify, change, and adjudicate primary rules. In field terms, primary rules alter the landscape directly, while secondary rules specify which landscape alterations count as legal alterations. The rule of recognition is especially important: it is not another ordinary barrier but a social practice among officials that identifies valid legal sources. It is therefore close to what this volume calls a meta-constraint: a constraint on the production of constraints `interpretive`. That translation is partial. Hart's internal point of view cannot be reduced to behaviour alone; it is a practical attitude toward rules. Any field model that ignores that internal aspect would miss the legal character of legality." lines [41, 43, 45, 47, 49] kind internalCount

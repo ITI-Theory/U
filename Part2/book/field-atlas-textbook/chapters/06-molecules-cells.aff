@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-course-ch06.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-course-ch06" "[T]-Theory: A Course, Molecules and Cells" document "COURSE"
-  source "Part2/book/field-atlas-textbook/chapters/06-molecules-cells.md" frozen "b57f1e8" blob "16618ad566006e5c15240a861a373f8ee3221162"
+  source "Part2/book/field-atlas-textbook/chapters/06-molecules-cells.md" frozen "906f8962" blob "3974bec979dd77261c63678baf364fa78e612939"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-ch06.yaml"
 
   claim C1

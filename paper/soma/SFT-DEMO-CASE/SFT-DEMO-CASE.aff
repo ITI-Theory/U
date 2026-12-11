@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/sft-demo-case.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "sft-demo-case" "SFT Applied: A Self-Case Analysis" document "D1"
-  source "paper/soma/SFT-DEMO-CASE/SFT-DEMO-CASE.md" frozen "960d403" blob "3faadb8df3be7d331660ee1681d3dc01827f20e0"
+  source "paper/soma/SFT-DEMO-CASE/SFT-DEMO-CASE.md" frozen "ffaa74d2" blob "530b43e3a05720004403bb0386d13c5cc7529b3d"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/sft-demo-case.yaml"
 
   claim D1

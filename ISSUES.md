@@ -13865,8 +13865,20 @@ ISS-031 (closed).
       true, but typed; its inductions were typed). {{Levels | form=brief}} keeps the sheets at four pages.
 - [ ] The HUDs show the affidavits as frozen: refreeze the books' affidavits (Law's L1 is already fixed in the text;
       philosophy's P8, P9 to cite TTLib's two kernels).
-- [ ] The FIELD NOTES are typed in books.yaml too, on the old ladder ("Scale 12: National Institutional Field"):
-      from TTLib ({{Level}}) with the domain sheets.
+- [x] (11 Dec 01:xx, Copilot; the author 00:53: "bye bye yaml, hello lean") The FIELD NOTES were typed three times
+      (books.yaml, Dist's green_id/audience/hud_*, the manifest's green_id) on an old ladder ("Scale 12: National
+      Institutional Field"; society is level 9): TTLib/Books/Series.lean now holds the series (Book 0 to 15, the
+      volumes, each book's sheet: reader, G-ID, levels, equation or tagline, operator ...; theorems: numbered 0 to 15,
+      spines and ids distinct, levels on the dial, equations catalogued); books.json; the sheets print it (SCALE in
+      TTLib's words, the equation as mathematics, "61 Decades" from TTLib); TTLib/Tools/BooksCheck.lean holds Dist's
+      entries to it in `make ttlib-check` (Dist's hud_scale rewritten); books.yaml retired; the Library's books from
+      TTLib with Dist's DOI and status. The Law and PPE books cite {{Level}}.
+- [ ] AUTHOR: one placement per book. The manifest placed each book on 13 Oct (ISS-083) on the Atlas's 31 levels
+      (registry/levels: local-circuit, dyad, human-group, regional-institutional, civilisational-solar ...), for the
+      volumes' zoom strip; the sheets' mapping (10 Dec, the dial's 21 only) is coarser and differs (Law: society-city
+      against society-city, regional-institutional, civilisational-solar). Copilot's suggestion: the 13 Oct placement
+      wins, TTLib gains the Atlas's other ten levels with their extents, the manifest's `levels` and the sheets both
+      read Series.lean.
 - [ ] The Gateway sheet keeps the shared body; each domain sheet its own: its equations ({{Eq}}), its levels, its
       identifications, its claims and predictions, and the field equation in the same place on every sheet, with
       the way back to the Gateway's. Drafted one at a time from each book and its affidavit; the author reads in UAT.

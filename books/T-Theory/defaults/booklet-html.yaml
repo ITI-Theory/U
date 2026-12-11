@@ -5,8 +5,6 @@ embed-resources: true
 html-math-method: mathjax
 eol: lf
 css: ../../lib/format/site.css
-metadata-files:
-  - books.yaml
 filters:
   - ../../lib/format/include.lua
   - ../../lib/format/ttlib.lua

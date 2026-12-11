@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-psychiatry-asd.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-psychiatry-asd" "[T]-Theory: Rewiring" document "BOOK-psychiatry-asd"
-  source "books/T-Theory/psychiatry-asd/book-psychiatry-asd.md" frozen "7ec7efa" blob "e8a0d95b0fe99e68d01f1877ca32cc997c72b793"
+  source "books/T-Theory/psychiatry-asd/book-psychiatry-asd.md" frozen "71e9aea2" blob "12b826c14d534504bf543770f37cff730d0dfd2e"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-psychiatry-asd.yaml"
 
   claim R1
@@ -67,3 +67,11 @@ affidavit "ttheory-psychiatry-asd" "[T]-Theory: Rewiring" document "BOOK-psychia
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "1", "1", "7"]
     disposition "none"
+
+  claim R10
+    quote "The model predicts that this raises a typical child's transition rate by $e^{1} \\approx 2.7$ times but an autistic child's by $e^{2.5} \\approx 12$ times `open-hypothesis`." lines [363] kind internalArithmetic
+    predicts "halving the transition barrier (a visual timetable, a warning, a transition object) raises an autistic child's transition rate far more than a typical child's (Kramers: e^2.5 ~ 12 against e^1 ~ 2.7, with the barrier 2 T0 and T = 0.4 T0)"
+    falsified if "under matched conditions the scaffold helps autistic children's transitions no more than their peers' (the book's own falsifier, line 369)"
+    finding "the SEN worked example (10 Dec): Kramers r ~ e^{-dE/T}; halving the barrier from 2 T0 to T0 multiplies the rate by e^{T0/T}: e^1 ~ 2.7 at T = T0 and e^2.5 ~ 12.2 at T = 0.4 T0, as the book states; measured by observation, no sensors"
+    open label interpretive
+

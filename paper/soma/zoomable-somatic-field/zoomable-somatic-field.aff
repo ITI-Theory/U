@@ -3,7 +3,7 @@
 uses Affidavits.ZSF.Numbers Affidavits.ZSF.Typing
 
 affidavit "zoomable-somatic-field" "The Zoomable Universal Somatic Field" document "P11"
-  source "paper/soma/zoomable-somatic-field/zoomable-somatic-field.md" frozen "68366249" blob "196c1b31efeeeba073dc7974913d59ed8bf2ec74"
+  source "paper/soma/zoomable-somatic-field/zoomable-somatic-field.md" frozen "0963c5d6" blob "d13b703f582ab901ed0b2230d1dae48b115e4848"
   microtheories ["ZoomableSomaticFieldMt" ↦ "the paper's claims about consciousness, typed"]
   symbols ["k" ↦ "1/m", "r" ↦ "m", "G" ↦ "1/m", "G_e" ↦ "1/m", "delta3" ↦ "1/m**3", "lambda_axon" ↦ "mm", "f" ↦ "Hz", "c_neural" ↦ "m/s", "Theta" ↦ "1", "W" ↦ "1", "x" ↦ "1", "dxdt" ↦ "1"]
   constants ["ZSF-ConsciousPercept"]
@@ -30,11 +30,12 @@ affidavit "zoomable-somatic-field" "The Zoomable Universal Somatic Field" docume
     twin "dxdt = -4*W*x*(x**2-1)" given ["W" ↦ "8", "x" ↦ "-0.5"] expect "-12" tolerance "0.001"
 
   claim D1
-    quote "The Twenty-Scale Catalogue" lines [12, 300, 311, 312, 318, 365, 367, 780] kind internalCount
-    finding "the catalogue covers 21 levels (as do the abstract and Fin 21), yet the text says twenty five times"
-    contradicted by Affidavit.ZSF.Numbers.levels_twenty_one_not_twenty label kernelVerified
+    quote "The {{Val levels | form=Title}}-Level Catalogue" lines [407] kind internalCount
+    finding "the catalogue covers 21 levels (as do the abstract and Fin 21), yet the text says twenty five times Since 10 Dec the heading and the text cite TTLib's count ({{Val levels}}, 21); 'twenty' is gone."
+    consistent by Affidavit.ZSF.Numbers.levels_twenty_one_not_twenty label kernelVerified
     values ["USF-ScaleLevelCount" ↦ "21"]
-    disposition "open"
+    fixed "10 Dec: the count cites TTLib (21)"
+
 
   claim D2
     levels ["stellar", "compact-object"]

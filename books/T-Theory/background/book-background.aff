@@ -4,11 +4,11 @@
 -- Translated from registry/affidavits/ttheory-background.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-background" "[T]-Theory: Background" document "BACKGROUND"
-  source "books/T-Theory/background/book-background.md" frozen "fc3b35c" blob "79d307c7420c1bb266fd3b5fe4f714e1cf447e58"
+  source "books/T-Theory/background/book-background.md" frozen "8f4eacd2" blob "38f803df67ddd888b53e5efcfb48c6959c725c9a"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-background.yaml"
 
   claim B1
-    quote "`COID-COSMO-1` is falsified: $7/11 = 0.636$ lies 6.6σ below Planck, and the three fractions sum to $21/22$, a shortfall." lines [98, 99] kind internalArithmetic
+    quote "`COID-COSMO-1`, read as exact, is falsified: $7/11 = 0.636$ lies 6.6σ below Planck, 7.1 per cent low, and the three fractions sum to $21/22$, a shortfall" lines [141, 142] kind internalArithmetic
     finding "Background, Book 0 (ISS-134): 0.6847 - 7/11 = 5317/110000, between 6.6 and 6.7 times 0.0073; 7/11 + 3/11 + 1/22 = 21/22"
     confirmed label kernelVerified
     template "diff" ["0.6847", "7/11", "5317/110000"]
@@ -18,7 +18,7 @@ affidavit "ttheory-background" "[T]-Theory: Background" document "BACKGROUND"
     disposition "none"
 
   claim B2
-    quote "$\\Omega_\\Lambda = 15/22 = 0.682$, within 0.4σ of Planck; but a grid of 22nds comes that close to any value about 13 per cent of the" lines [99, 100] kind crossPaper
+    quote "= 0.682$, a reading proposed in the AI-assisted analysis, within 0.4σ of Planck; but a grid of 22nds comes that close to any value about 13 per cent of the" lines [143, 144] kind crossPaper
     finding "Background, Book 0 (ISS-134): 0.6847 - 15/22 = 317/110000 < 0.4 x 0.0073; the chance 0.8 x 0.0073 x 22 = 0.128, as P3 C14 states"
     confirmed label kernelVerified
     template "diff" ["0.6847", "15/22", "317/110000"]

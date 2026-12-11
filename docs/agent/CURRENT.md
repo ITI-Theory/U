@@ -6,7 +6,31 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (10 Dec 2026, overnight: TTLib's layout and facts; the author's eye as a test; the issues brought down)
+## Now (10 to 11 Dec 2026, evening review and night: decisions carried out; TTLib's facts; real cheat sheets; ROOTED gone)
+
+The review 20:35 to 22:30 on 10 Dec (all its decisions in ISSUES.md), then the work to past 01:00 on 11 Dec, on main.
+The release is Monday 14 Dec, everything at once (the big bang).
+
+- **TTLib's facts:** the two kernels (Euclidean |τ|, causal memory θ(τ)); the span (61 decades, a theorem);
+  `Concepts/Levels.lean` (the 21 levels in order, each with its length, response time and substrate, the span's ends
+  proved against Scale; `make ttlib-check` holds registry/levels to them); `Concepts/Vocabulary.lean` (30 constants,
+  the `-TTLib` ones). Documents cite `{{Level id}}` and `{{Levels}}`; typed counts checked by Lean (`make -C sherlock
+  typed-counts`: 0 wrong).
+- **The build (lib/format/include.lua, first filter):** included papers and the cheat sheets' body are read with
+  their macros protected, so `{{Eq}}`, `{{Val}}`, `{{Visualize}}` in them are expanded (they had printed raw).
+  Displayed `{{Eq id}}` gets a link target `eq-<id>`, HTML and PDF (ISS-168).
+- **Cheat sheets (ISS-169):** Sherlock's HUD prints each book's affidavit (bld/usc/hud.json, Lean); section V is
+  TTLib's map; still four pages. Next: one real sheet per domain, the Gateway's the generic one.
+- **ROOTED gone (ISS-095):** every feature for everyone, the effects RICE's, the flashing warning kept
+  (flash-warning.js); registry/show.yaml; the rooted Atlas is the Gallery's last room, "Just in case…".
+- **Books:** The Evolution is Book 0; Background the course's companion; the Gateway's noir page back to "What colour
+  is the book?"; the domain books' introductions checked: each its own.
+- **The affidavits refrozen** at each document's latest version: 29 quotes re-read, most now citing TTLib, 14
+  findings fixed by the text; the SEN example's prediction with its falsifier (the first prediction in the census).
+- **Issues:** 46 open, 233 tasks. New: ISS-165 to 167 (parked), 168 (help everywhere, documents one click away),
+  169 (real cheat sheets), 170 (3D per screen).
+
+## Before (10 Dec 2026, overnight: TTLib's layout and facts; the author's eye as a test; the issues brought down)
 
 From about 01:30 to past 05:00 on 10 Dec, ISS-141 boxes 9 to 15 and a pass through ISSUES.md, all on main (U c305b5a9,
 Dist d7d5cae, Me 9e5c81d, U.Dot dc76a1b).
@@ -151,37 +175,17 @@ Open boxes, all issues: 316 → 277; 47 issues not closed.
 - **Checks run tonight, one at a time:** thought, instrument, journey (+ ENTER at rest, + the live vessel), fx,
   pagenav, explorer, ship, the books (Society, Rewiring, Philosophy), P25, reading, cycids, usm, privacy.
 
-## Before (7 Dec 2026, overnight: the USM's architecture agreed and the rebuild begun; the FX renderer; LEVEL)
-
-- **ISS-160, the USM's architecture, agreed with the author (6 to 7 Dec), each answer a dated box:** levels (31, a
-  two-letter code each), places (a code each, the key, as an airport's), the vessel and its rooms, journeys, modes
-  (HANGAR, ATLAS, FLIGHT, PAUSED, ARRIVED), THE RULES (ten), the whole workflow in one line; the draft is
-  docs/drafts/ISS-160-usm-architecture.md. The USM named an **externalisation instrument**; its method paper is the
-  USM paper (docs/USM.md; the phenomenology chat, H-AL's test). Tag `pre-usm-rebuild` before the rebuild.
-- **The rebuild, on main:** A, the model in Lean (registry/usm.yaml, `make -C sherlock usm`: UsmModel.lean's rules,
-  usm.json for the app; everything the app has must be in it); B1, every level a view (atlas-31); B2, HANGAR, the
-  start (hangar.html); B3, the cockpit's journeys from the model; B4, **LEVEL › PLACE and ◂ BACK on every page**
-  (pagenav.js, from usm.json; check:pagenav opens all 70 place pages: each names its place, none errs). C1, the worlds'
-  pages (D-10 among them): the level's places in the strip, OTHER LEVELS by the televator; their old rows across
-  levels hidden and marked (`?redundant=1` shows them).
-- **THE FX RENDERER (from the MilkDrop chat):** fx-overlay.js's feedback stage (two framebuffers in turn): **SUBTLE**,
-  the default, and **PSYTRANCE**, led by the score's seven modes from any window (fx-modes.js). check:fx. Checks keep
-  NONE.
-- **A level's worlds in turn:** the human level shows the bone, then the arteries, every 45 s (Generators.lean:
-  `human_in_turn`).
-- **FLOOR → LEVEL** in the app's words (310) and code names (about 220); real floors kept. Left: the data's fields and
-  the addresses (`floor:`, `pf`, `selffloor`, `data-floor`), which saved links use.
-- **The NVIDIA card for checks:** `CHECK_GPU=nvidia` (HOWTO, app); heavy checks halve. SwiftShader stays the baseline.
-- **Chats:** two AI Mode chats landed (`make -C chats page`), H-AL's answers in Me/notebooklm/hal-answers; this chat's
-  affidavit to prompt 335; gaps all 0, privacy clean.
-- **Known flake:** check:televator's remote-UP step fails on the old code too (pre-existing, left).
-
 ## Next
 
-0. AUTHOR (10 Dec morning): the desk's new items, in the author view (`HAL usc issues`, DEV 1 and UAT 2): the six
-   OpenCyc names in soma-field-book, PAPERS.yaml as a generated view, the chat affidavits' language (now or after the
-   release), `Part2/` and `prj/`, the equations' census, the instrument's vector, the TIME axis, the extension's
-   publishing, the level profiles' table, the inventory's rules; ISS-135's option (26 boxes into one decision).
+0. AUTHOR (11 Dec): the song (the foam; Me/music/README.md, "Tomorrow, 11 Dec"); reading the new passages (the SEN
+   worked example, drives as a slow tilt, togetherness, the eras, H-AL's 4, 7 and 8, the three conclusions, P11 §4.3)
+   and P26; two held questions: the music-affect paper's eight modes ((a) TTLib's, or (b) both named: my suggestion)
+   and SH1 (rerun on the release, or the dated 12 Oct snapshot); the Zenodo token and the Marketplace and Open VSX
+   accounts (later).
+0. COPILOT next (11 Dec): the domain cheat sheets one at a time (ISS-169); ISS-168's document side (the index from
+   TTLib ids to documents and anchors, in Lean; the Library's HTML); PAPERS.yaml as a view and Book 0's registration
+   (ISS-141 box 9); then the USM session: the help "?" and the ART badges (ISS-168, ISS-095), 3D per screen
+   (ISS-170); WOW covers last.
 0. AUTHOR (8 Dec evening): ISS-163's table (`make -C sherlock subjects`) and its choice: does self-talk alone admit a
    city, or does a subject need integration too? The boundary criterion in the Philosophy book, ch. 15.
 0. AUTHOR (8 Dec morning): the MAIN MENU's live vessel (its rooms, its forms, its buzz: too much, too little?); THE

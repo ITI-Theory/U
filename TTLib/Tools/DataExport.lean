@@ -8,6 +8,7 @@ import TTLib.Concepts
 import TTLib.Observations
 import TTLib.History
 import TTLib.Papers.Registry
+import TTLib.Books.Series
 
 /-!
 # The library's published data
@@ -16,7 +17,7 @@ import TTLib.Papers.Registry
 files the papers, the books, the registry, the app and Sherlock read (never this repository's `bld/`):
 `equations.json`, every equation of `TTLib.catalogue`; `modes.json`, the emotional modes;
 `values.json`, the counts the prose cites (with their words); `observations.json`, the third-party data and the predictions against them (their σ distances computed here);
-`history.json`, the programme's dated events (`TTLib.History`); `papers.json`, what each paper is
+`history.json`, the programme's dated events (`TTLib.History`); `books.json`, the series (`TTLib.Books.Series`); `atlas-levels.json`, the Atlas's ten levels off the dial; `papers.json`, what each paper is
 (`TTLib.Papers.registry`), whose counts join `values.json`. Committed;
 `make ttlib-check` fails when they are stale.
 -/
@@ -30,13 +31,15 @@ open Lean TTLib
     ((Json.arr (catalogue.map Equation.toJson).toArray).pretty ++ "\n")
   IO.FS.writeFile (dir / "modes.json") ((Json.arr (Mode.all.map Mode.toJson).toArray).pretty ++ "\n")
   IO.FS.writeFile (dir / "values.json")
-    ((Json.arr ((values ++ Papers.values ++ Mode.values).map Value.toJson).toArray).pretty ++ "\n")
+    ((Json.arr ((values ++ Papers.values ++ Mode.values ++ Books.Series.values).map Value.toJson).toArray).pretty ++ "\n")
   IO.FS.writeFile (dir / "papers.json")
     ((Json.arr (Papers.registry.map Papers.Paper.toJson).toArray).pretty ++ "\n")
   IO.FS.writeFile (dir / "observations.json") (Observations.json.pretty ++ "\n")
   IO.FS.writeFile (dir / "vocabulary.json") (Vocabulary.toJson.pretty ++ "\n")
   IO.FS.writeFile (dir / "levels.json") (Levels.toJson.pretty ++ "\n")
+  IO.FS.writeFile (dir / "atlas-levels.json") (Levels.atlasToJson.pretty ++ "\n")
+  IO.FS.writeFile (dir / "books.json") (Books.Series.toJson.pretty ++ "\n")
   IO.FS.writeFile (dir / "history.json")
     ((Json.arr (History.events.map History.Event.toJson).toArray).pretty ++ "\n")
   IO.println s!"{dir}: {catalogue.length} equations, {Mode.all.length} modes, \
-    {Observations.observations.length} observations, {Papers.registry.length} papers, {History.events.length} events, {Levels.order.length} levels"
+    {Observations.observations.length} observations, {Papers.registry.length} papers, {History.events.length} events, {Levels.order.length} levels, {Books.Series.books.length} books"

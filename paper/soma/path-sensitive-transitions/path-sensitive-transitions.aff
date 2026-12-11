@@ -7,7 +7,7 @@
 uses Affidavits.PathSensitive.Toy
 
 affidavit "path-sensitive-transitions" "Path-Sensitive Transition Dynamics: From Local Barriers to Distributed Action Costs" document "P25"
-  source "paper/soma/path-sensitive-transitions/path-sensitive-transitions.md" frozen "b01d50a" blob "d683bac7de8ad994549fdefb9af9ed894c093515"
+  source "paper/soma/path-sensitive-transitions/path-sensitive-transitions.md" frozen "ffaa74d2" blob "f2c5d25ca4edd84131b8dbb27273b41d84aed3a5"
   lean ["sherlock/Affidavits/PathSensitive/Toy.lean"]
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/path-sensitive-transitions.yaml"
 

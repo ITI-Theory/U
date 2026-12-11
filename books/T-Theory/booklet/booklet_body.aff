@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-cheatsheet.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-cheatsheet" "[T]-Theory Cheatsheet" document "CS1"
-  source "books/T-Theory/booklet/booklet_body.md" frozen "6bf24643" blob "32a5f060907f2c3d61f31a49aa021c7c0c6a6ff2"
+  source "books/T-Theory/booklet/booklet_body.md" frozen "608dcbe2" blob "21fb30ca4be63068f77170d7bd4ffd5cf17f550b"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-cheatsheet.yaml"
 
   claim CS1
@@ -12,22 +12,26 @@ affidavit "ttheory-cheatsheet" "[T]-Theory Cheatsheet" document "CS1"
     ledger "docs/agent/THEORY-STATUS.md"
 
   claim CS2
-    quote "Scale invariance $10^{-35}\\text{m}\\to10^{26}\\text{m}$ (61 orders of magnitude)" lines [7] kind internalCount
-    finding "the cheatsheet states the scale range and 61-order span; the arithmetic difference between exponents is 61"
+    quote "Scale invariance $10^{-35}\\text{m}\\to10^{26}\\text{m}$ ({{Val decades}} orders of magnitude)" lines [7] kind internalCount
+    finding "the cheatsheet states the scale range and 61-order span; the arithmetic difference between exponents is 61 Since 10 Dec the span cites TTLib ({{Val decades}}, TTLib.span_decades)."
     confirmed label kernelVerified
     template "diff" ["26", "-35", "61"]
 
   claim CS3
-    quote "*[T]-Theory accounts for **95.5%** of the total mass-energy of the universe via\na zero-parameter geometric derivation.*" lines [20, 21] kind ledger
-    finding "the cheatsheet presents the 95.5 percent cosmology statement; this remains a model-derived comparison, not independent empirical confirmation"
+    quote "The three fractions sum to $21/22$: a shortfall, not a fit." lines [20] kind ledger
+    finding "the cheatsheet presents the 95.5 percent cosmology statement; this remains a model-derived comparison, not independent empirical confirmation The 95.5 per cent 'accounts for' sentence is gone; the sheet now says the fractions fall short (21/22), the leading order with its correction open."
     consistent label sourced
     ledger "docs/agent/THEORY-STATUS.md"
+    fixed "ISS-130: the 95.5% sentence replaced by the shortfall reading"
+
 
   claim CS4
-    quote "The base space is the 20-point scale hierarchy; each fiber is a field configuration." lines [61] kind ledger
-    finding "the cheatsheet states a 20-point scale base, while the later ZSF affidavit records a 21-level catalogue inconsistency"
+    quote "The base space is the {{Val levels}}-point scale hierarchy; each fiber is a field configuration." lines [61] kind ledger
+    finding "the cheatsheet states a 20-point scale base, while the later ZSF affidavit records a 21-level catalogue inconsistency Since 10 Dec the count cites TTLib ({{Val levels}}, 21), as the ZSF catalogue counts."
     consistent label sourced
     ledger "registry/affidavits/zoomable-somatic-field.yaml"
+    fixed "10 Dec: the base's count cites TTLib (21)"
+
 
   claim CS5
     quote "QUANT-EXP-1 (an exact 8-qubit simulation, no hardware): in the model, annealing shifts" lines [119, 120] kind ledger
@@ -42,13 +46,13 @@ affidavit "ttheory-cheatsheet" "[T]-Theory Cheatsheet" document "CS1"
     ledger "docs/agent/THEORY-STATUS.md"
 
   claim CS7
-    quote "**Lean 4: no `sorry`; the axioms are declared and labelled**" lines [242] kind ledger
+    quote "**Lean 4: no `sorry`; the axioms are declared and labelled**" lines [223] kind ledger
     finding "re-frozen at af1e2b8: no real sorry in paper/proofs (checked 27 Nov) and the axioms are labelled; at 960d403 the line claimed 0 sorries and 0 extra axioms, contradicted then"
     consistent label sourced
     ledger "paper/soma/lean-proofs-appendix/lean-proofs-appendix.md"
 
   claim CS8
-    quote "All five OS axioms machine-checked for the free field (`USF_OSAxioms.lean` via OSforGFF ·" lines [244, 245] kind ledger
+    quote "All five OS axioms machine-checked for the free field (`USF_OSAxioms.lean` via OSforGFF ·" lines [225] kind ledger
     finding "the cheatsheet names the OSforGFF-backed OS axiom check; the current status ledger treats this as an imported Gaussian-free-field result applied under the USF identification"
     consistent label sourced
     ledger "docs/agent/THEORY-STATUS.md"
@@ -61,11 +65,12 @@ affidavit "ttheory-cheatsheet" "[T]-Theory Cheatsheet" document "CS1"
     disposition "open (USC fishing, 27 Nov)"
 
   claim CS10
-    quote "K(\\tau) = K_0\\,e^{-\\tau/\\tau_m}\\,\\theta(\\tau),\\quad \\tau_m = \\frac{1}{kv_s}" lines [41] kind ledger
-    finding "the memory kernel is not a solution of the master equation as written (it needs the opposite sign of k² or a damping term); the equation oscillates in time at ω = kv; e^{-τ/τₘ} is the field's Euclidean (imaginary-time) correlation (kernel_euclidean), right in P14's setting, not a real-time memory"
-    contradicted label kernelVerified
+    quote "**Somatic Memory Kernel:** $K(\\tau) = K_0\\,e^{-\\tau/\\tau_m}\\,\\theta(\\tau)$. Euclidean: the correlation, $\\tau_m = 1/kv_s$. Real time: needs damping $\\gamma\\partial_t\\Phi$, then $\\tau_m = 2/\\gamma$." lines [40, 41] kind ledger
+    finding "the memory kernel is not a solution of the master equation as written (it needs the opposite sign of k² or a damping term); the equation oscillates in time at ω = kv; e^{-τ/τₘ} is the field's Euclidean (imaginary-time) correlation (kernel_euclidean), right in P14's setting, not a real-time memory The sheet now says both: the Euclidean correlation (tau_m = 1/k v_s) and, in real time, a damping term (tau_m = 2/gamma); TTLib keeps the two kernels apart (eqKernelEuclidean, eqKernelMemory)."
+    consistent label kernelVerified
     ledger "sherlock/Fishing/KleinGordon.lean (kernel_not_mode, dispersion, kernel_euclidean); ISS-126"
-    disposition "open (USC fishing, 27 Nov)"
+    fixed "the two readings named, as TTLib's two kernels"
+
 
   claim CS11
     quote "trauma wells are deep minima (depth holds them, not narrowness)" lines [96] kind ledger
@@ -124,11 +129,12 @@ affidavit "ttheory-cheatsheet" "[T]-Theory Cheatsheet" document "CS1"
     fixed "29 Nov (ISS-130, the cheatsheet corrected; it read 'deeper trauma wells')"
 
   claim CS19
-    quote "large $k$, rapid" lines [225, 226] kind ledger
-    finding "rapid memory decay at large k rests on the memory kernel's decay, which the master equation as written does not have (CS10)"
-    unclear label derivedUnderAssumptions
+    quote "As $k\\to 0$ (near consciousness threshold $T_c$), $\\ell\\to\\infty$: global integration onset." lines [47] kind ledger
+    finding "rapid memory decay at large k rests on the memory kernel's decay, which the master equation as written does not have (CS10) The clause on rapid memory decay at large k is gone; k now sets the correlation length only."
+    consistent label derivedUnderAssumptions
     ledger "sherlock/Fishing/WKB.lean (preverbal); sherlock/Fishing/KleinGordon.lean (kernel_not_mode); ISS-126"
-    disposition "open (USC fishing, 27 Nov)"
+    fixed "the memory-decay clause removed (CS10)"
+
 
   claim CS20
     quote "The **effective mass** $k$ sets the spatial correlation length $\\ell = 1/k$." lines [46] kind ledger

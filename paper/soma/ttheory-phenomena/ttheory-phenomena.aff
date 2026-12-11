@@ -9,7 +9,7 @@
 -- Translated from registry/affidavits/ttheory-phenomena.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-phenomena" "The [T]-Theory Phenomena: Self-Propagating Field Dynamics and the Cultural Programme" document "P23"
-  source "paper/soma/ttheory-phenomena/ttheory-phenomena.md" frozen "8e84de3" blob "94b8385d2a1af6a7024217283bd5298176859864"
+  source "paper/soma/ttheory-phenomena/ttheory-phenomena.md" frozen "ffaa74d2" blob "b66d3f38aba855b968229a2ecf16568d4a22c27a"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-phenomena.yaml"
 
   claim H1

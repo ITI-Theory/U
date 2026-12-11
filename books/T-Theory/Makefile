@@ -79,11 +79,11 @@ $(BLD)/noir-page.pdf: noir-page.md defaults/noir-pdf.yaml noir-header.tex | $(BL
 	$(PANDOC) $< --defaults=defaults/noir-pdf.yaml --output=$@
 	@echo "Built: $@"
 
-$(BLD)/booklet-%.pdf: $$(wildcard */booklet-$$*.md) books.yaml booklet/booklet_body.md format/cheatsheet-header.tex defaults/booklet-pdf.yaml ../../lib/format/macros.lua $(TTLIB_IN) $(HUD) | $(BLD)
+$(BLD)/booklet-%.pdf: $$(wildcard */booklet-$$*.md) booklet/booklet_body.md format/cheatsheet-header.tex defaults/booklet-pdf.yaml ../../lib/format/macros.lua $(TTLIB_IN) $(HUD) | $(BLD)
 	$(PANDOC) $< --defaults=defaults/booklet-pdf.yaml --output=$@
 	@echo "Built domain booklet: $@"
 
-$(BLD)/booklet-%.html: $$(wildcard */booklet-$$*.md) books.yaml booklet/booklet_body.md defaults/booklet-html.yaml ../../lib/format/macros.lua ../../lib/format/site.css $(TTLIB_IN) $(HUD) | $(BLD)
+$(BLD)/booklet-%.html: $$(wildcard */booklet-$$*.md) booklet/booklet_body.md defaults/booklet-html.yaml ../../lib/format/macros.lua ../../lib/format/site.css $(TTLIB_IN) $(HUD) | $(BLD)
 	$(PANDOC) $< --defaults=defaults/booklet-html.yaml --output=$@
 	@echo "Built domain booklet HTML: $@"
 

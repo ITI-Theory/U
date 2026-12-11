@@ -2,17 +2,18 @@
 -- Translated from registry/affidavits/universal-somatic-field.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "universal-somatic-field" "The Universal Somatic Field: Green's Functions as Scale-Invariant Oscillators across the Twenty-One Levels of the Universal Catalogue" document "P20"
-  source "paper/soma/universal-somatic-field/universal-somatic-field.md" frozen "919f907e" blob "f38d267f3331dbbc86823caacbb2df495860beb6"
+  source "paper/soma/universal-somatic-field/universal-somatic-field.md" frozen "5c6cf42f" blob "fb1bfa49a5b340f35e59db6263b4f4a5f21497d8"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/universal-somatic-field.yaml"
 
   claim U1
-    quote "| 8 | Organism | Body | Somatic EMF (full USF) |" lines [199, 200, 201, 565, 566, 567] kind crossPaper
-    finding "P11's own 20-scale catalogue names Scale 6 Brain/CEMI Field, Scale 7 Organism and Scale 8 Animal Swarms; P20's dial and its correspondence list restate the same three substrates shifted up by one index each (Brain=7, Organism=8, Swarm=9), a one-step scale-index disagreement between the two companion papers that share this catalogue."
-    contradicted label kernelVerified
+    quote "| {{Level human-vertebrate}} | {{Level human-vertebrate | form=name}} | Body | Somatic EMF (full USF) |" lines [214] kind crossPaper
+    finding "P11's own 20-scale catalogue names Scale 6 Brain/CEMI Field, Scale 7 Organism and Scale 8 Animal Swarms; P20's dial and its correspondence list restate the same three substrates shifted up by one index each (Brain=7, Organism=8, Swarm=9), a one-step scale-index disagreement between the two companion papers that share this catalogue. Since 10 Dec P20's table cites TTLib's dial ({{Level}}): the organism is level 7, as P11 has it."
+    consistent label kernelVerified
     template "diff" ["7", "6", "1"]
     template "diff" ["8", "7", "1"]
     template "diff" ["9", "8", "1"]
-    disposition "open"
+    fixed "10 Dec: P20's positions cite TTLib (six of ten had been off)"
+
 
   claim U2
     quote "$$M_{11} = \\underbrace{M_4}_{\\text{Spacetime}} \\times \\underbrace{P_3}_{\\text{Propagator}} \\times \\underbrace{L_1}_{\\text{Limbic}} \\times \\underbrace{C_3}_{\\text{Cortex}}$$" lines [140, 142] kind internalArithmetic

@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-course-ch07.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-course-ch07" "[T]-Theory: A Course, The Human Level" document "COURSE"
-  source "Part2/book/field-atlas-textbook/chapters/07-human-level.md" frozen "b57f1e8" blob "3565e1cadc573387b1477dcd99e0985a35a664dc"
+  source "Part2/book/field-atlas-textbook/chapters/07-human-level.md" frozen "0963c5d6" blob "a03c7c9a40d2bde5057584cf0f6b62474987fabb"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-ch07.yaml"
 
   claim H1

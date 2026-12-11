@@ -7,7 +7,7 @@
 -- Translated from registry/affidavits/soma-physical-substrate.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "soma-physical-substrate" "The Physical Substrate of the Soma-Field: Biotensegrity, Fascial Interoception, and Bioelectric Correlates of Emotional Field Dynamics" document "P5"
-  source "paper/soma/soma-physical-substrate/soma-physical-substrate.md" frozen "2d36eaf" blob "a36f0758d831c9ba23292dd7e4dfc9289c2af7a2"
+  source "paper/soma/soma-physical-substrate/soma-physical-substrate.md" frozen "ffaa74d2" blob "c8181dafa17a9c2ab52705d72f75a63d660860dc"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/soma-physical-substrate.yaml"
 
   claim B1

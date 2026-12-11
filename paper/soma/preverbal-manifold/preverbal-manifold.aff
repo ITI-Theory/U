@@ -5,7 +5,7 @@
 -- Translated from registry/affidavits/preverbal-manifold.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "preverbal-manifold" "The Pre-Verbal Manifold" document "P18"
-  source "paper/soma/preverbal-manifold/preverbal-manifold.md" frozen "2d36eaf" blob "1bc41b645946f2f0cad26d5dfeee7ea5cccaf8fd"
+  source "paper/soma/preverbal-manifold/preverbal-manifold.md" frozen "ffaa74d2" blob "dee1e4f050d74b8a513301b3e7b1f5bed526db72"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/preverbal-manifold.yaml"
 
   claim P1

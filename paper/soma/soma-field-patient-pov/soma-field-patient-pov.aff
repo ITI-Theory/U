@@ -11,7 +11,7 @@
 -- Translated from registry/affidavits/soma-field-patient-pov.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "soma-field-patient-pov" "Field Notes from the Inside: A Patient-Constructed Model of Emotional Dynamics" document "P7"
-  source "paper/soma/soma-field-patient-pov/soma-field-patient-pov.md" frozen "3644f267" blob "eb78cca5c6a3408a212f6775071828480a65f13d"
+  source "paper/soma/soma-field-patient-pov/soma-field-patient-pov.md" frozen "ffaa74d2" blob "9571da145255c438ee5feae06a5f4ba6e72ced5b"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/soma-field-patient-pov.yaml"
 
   claim V1

@@ -146,16 +146,17 @@ lean-seq:
 # bld/ and fails if the committed file differs. One Lean process at a time.
 .PHONY: ttlib ttlib-check
 ttlib:
-	LEAN_NUM_THREADS=2 lake build TTLib.Equations TTLib.Concepts TTLib.Observations TTLib.History TTLib.Papers.Registry
+	LEAN_NUM_THREADS=2 lake build TTLib.Equations TTLib.Concepts TTLib.Observations TTLib.History TTLib.Papers.Registry TTLib.Books.Series
 	LEAN_NUM_THREADS=2 lake env lean TTLib/Tools/DataExport.lean
 
 ttlib-check:
-	LEAN_NUM_THREADS=2 lake build TTLib.Equations TTLib.Concepts TTLib.Observations TTLib.History TTLib.Papers.Registry
+	LEAN_NUM_THREADS=2 lake build TTLib.Equations TTLib.Concepts TTLib.Observations TTLib.History TTLib.Papers.Registry TTLib.Books.Series
 	TTLIB_OUT=bld/ttlib/check LEAN_NUM_THREADS=2 lake env lean TTLib/Tools/DataExport.lean
 	diff -rq TTLib/data bld/ttlib/check || \
 	  (echo "TTLib/data is stale: run make ttlib and commit it"; exit 1)
 	$(PYTHON) -c "import json, yaml; [json.dump(yaml.safe_load(open(a, encoding='utf-8')), open(b, 'w', encoding='utf-8'), default=str) for a, b in (('../Dist/PAPERS.yaml', 'bld/ttlib/papers-dist.json'), ('registry/papers.yaml', 'bld/ttlib/papers-registry.json'))]"
 	TTLIB_PAPERS=bld/ttlib LEAN_NUM_THREADS=2 lake env lean TTLib/Tools/PapersCheck.lean
+	TTLIB_PAPERS=bld/ttlib LEAN_NUM_THREADS=2 lake env lean TTLib/Tools/BooksCheck.lean
 	$(PYTHON) -c "import glob, json, yaml; d = [yaml.safe_load(open(f, encoding='utf-8')) for f in sorted(glob.glob('registry/levels/*.yaml'))]; json.dump({x['id']: x for x in d}, open('bld/ttlib/levels-registry.json', 'w', encoding='utf-8'), default=str)"
 	TTLIB_LEVELS=bld/ttlib/levels-registry.json LEAN_NUM_THREADS=2 lake env lean TTLib/Tools/LevelsCheck.lean
 

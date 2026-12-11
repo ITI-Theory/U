@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/atlas-sector-4.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "atlas-sector-4" "The Field Atlas: Sector IV: Geological to Stellar" document "BOOK"
-  source "Part2/book/field-atlas/sectors/4-geological-to-stellar.md" frozen "8d19285" blob "ef300ae72c5df8dc63d8b365b99828ae7d35ab50"
+  source "Part2/book/field-atlas/sectors/4-geological-to-stellar.md" frozen "0963c5d6" blob "e8d17a3cab4eba2031f9b4bbc9bb61dda9c891d1"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/atlas-sector-4.yaml"
 
   claim G1
@@ -13,8 +13,8 @@ affidavit "atlas-sector-4" "The Field Atlas: Sector IV: Geological to Stellar" d
     disposition "none"
 
   claim G2
-    quote "Scale-Invariant Oscillators across Twenty Scale Levels*" lines [15] kind internalCount
-    finding "the title as Dist/PAPERS.yaml's (the USF paper); its \"twenty\" counts the catalogue's named levels 01 to 20, sigma 0 (the foam) making twenty-one (registry/README.md, the models; the USF-ScaleLevelCount DIFFER, ISS-130)"
+    quote "Scale-Invariant Oscillators across the {{Val levels | form=Title}} Levels of the Universal Catalogue*" lines [15] kind internalCount
+    finding "the title as Dist/PAPERS.yaml's (the USF paper); its \"twenty\" counts the catalogue's named levels 01 to 20, sigma 0 (the foam) making twenty-one (registry/README.md, the models; the USF-ScaleLevelCount DIFFER, ISS-130) Since 10 Dec the title reads twenty-one from TTLib ({{Val levels}}), the catalogue's count."
     consistent label kernelVerified
     template "eq" ["20", "20"]
-    disposition "none"
+    fixed "10 Dec: the title cites TTLib's level count (twenty-one), not 'Twenty'"

@@ -2,11 +2,11 @@
 -- Translated from registry/affidavits/ttheory-clinical-psychology.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-clinical-psychology" "[T]-Theory: Trauma" document "BOOK-clinical-psychology"
-  source "books/T-Theory/clinical-psychology/book-clinical-psychology.md" frozen "7ec7efa" blob "afb87088975fdcb35951f72f93f72d6e86d00b90"
+  source "books/T-Theory/clinical-psychology/book-clinical-psychology.md" frozen "1e6ca8e0" blob "11e2af3499ff7b1522c9ab03467914de330f0346"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-clinical-psychology.yaml"
 
   claim C1
-    quote "A fair clinical science reading of SFT has five layers. First, there is phenomenology: testimony about what it is like to have affect present below language. Second, there is construct modelling: variables such as $e(t)$, $W$, $T_{\\text{eff}}$, $K(t)$, and $J(t)$. Third, there is formal consistency: whether the equations and Lean definitions do what the prose says. Fourth, there is simulation: whether toy systems show predicted transitions. Fifth, there is empirical validation: whether human data support the constructs in a way that changes prediction (`interpretive`). Most of the programme currently lives in the first four layers. Clinical authority would require the fifth." lines [105] kind internalCount
+    quote "A fair clinical science reading of SFT has five layers. First, there is phenomenology" lines [103] kind internalCount
     finding "the clinical-science reading states five layers and names phenomenology, construct modelling, formal consistency, simulation, and empirical validation"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "5"]

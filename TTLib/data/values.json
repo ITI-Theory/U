@@ -41,4 +41,16 @@
   "meaning": "the River Film's modes (all but shame)",
   "id": "river-film-modes",
   "Word": "Seven",
-  "Title": "Seven"}]
+  "Title": "Seven"},
+ {"word": "fifteen",
+  "value": 15,
+  "meaning": "the fractal thesis's domain books, Book 1 to Book 15",
+  "id": "domain-books",
+  "Word": "Fifteen",
+  "Title": "Fifteen"},
+ {"word": "three",
+  "value": 3,
+  "meaning": "the fractal thesis's volumes",
+  "id": "volumes",
+  "Word": "Three",
+  "Title": "Three"}]

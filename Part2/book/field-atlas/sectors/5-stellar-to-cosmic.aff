@@ -2,15 +2,16 @@
 -- Translated from registry/affidavits/atlas-sector-5.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "atlas-sector-5" "The Field Atlas: Sector V: Stellar to Cosmic" document "BOOK"
-  source "Part2/book/field-atlas/sectors/5-stellar-to-cosmic.md" frozen "8d19285" blob "9d1cb5c516a8d568857847c7ebeaaa4a8b637034"
+  source "Part2/book/field-atlas/sectors/5-stellar-to-cosmic.md" frozen "6147d13a" blob "1ed412081c28ed4fbf8d6066f1df2603bafeccc2"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/atlas-sector-5.yaml"
 
   claim S1
-    quote "Its path label is **Galactic to Cosmic**, and its registry sequence is stellar-cluster," lines [7] kind internalCount
-    finding "the sector names seven levels (as its front matter and the ladder table), but registry/paths/galactic-to-cosmic, labelled Galactic to Cosmic, has six: it starts at galactic-disc, without stellar-cluster (which only full-atlas visits). Either the path gains stellar-cluster (an edge to galactic-disc) or the prose calls it the sector's sequence, not the path's (ISS-139)"
-    contradicted label kernelVerified
+    quote "Its path label is **Stellar to Cosmic**, and its registry sequence is stellar-cluster," lines [7] kind internalCount
+    finding "the sector names seven levels (as its front matter and the ladder table), but registry/paths/galactic-to-cosmic, labelled Galactic to Cosmic, has six: it starts at galactic-disc, without stellar-cluster (which only full-atlas visits). Either the path gains stellar-cluster (an edge to galactic-disc) or the prose calls it the sector's sequence, not the path's (ISS-139) Since 10 Dec the path gains stellar-cluster (its edge to galactic-disc) and is labelled Stellar to Cosmic: the sector, its path and its label agree."
+    consistent label kernelVerified
     template "diff" ["7", "6", "1"]
-    disposition "open"
+    fixed "10 Dec: registry/paths/galactic-to-cosmic gains stellar-cluster, labelled Stellar to Cosmic"
+
 
   claim S2
     quote "The last two entries share the same nominal $10^{26}$ m scale" lines [13] kind internalCount

@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/lean-proofs-appendix.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "lean-proofs-appendix" "Appendix: Formal Lean 4 Verifications" document "D2"
-  source "paper/soma/lean-proofs-appendix/lean-proofs-appendix.md" frozen "960d403" blob "9350c0192c08b36d59e5825960222d4d86290114"
+  source "paper/soma/lean-proofs-appendix/lean-proofs-appendix.md" frozen "ffaa74d2" blob "995aa3529c3ef0e7f2f59646c1c977d8c39dff53"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/lean-proofs-appendix.yaml"
 
   claim L1
@@ -18,10 +18,12 @@ affidavit "lean-proofs-appendix" "Appendix: Formal Lean 4 Verifications" documen
     template "eq" ["26", "26"]
 
   claim L3
-    quote "`SomaNetwork.lean` | Common typeclass interface for Hopfield-style networks | Compiles; 2 theorems, 1 open sorry (`sft_ne_classical`)" lines [54] kind internalCount
-    finding "the appendix records one open sorry in SomaNetwork"
+    quote "| `SomaNetwork.lean` | Common typeclass interface for Hopfield-style networks | Compiles; 2 theorems, no sorries:" lines [58] kind internalCount
+    finding "the appendix records one open sorry in SomaNetwork The appendix now records no sorry: sft_ne_classical is proved."
     confirmed label kernelVerified
     template "eq" ["1", "1"]
+    fixed "sft_ne_classical proved; the row updated"
+
 
   claim L4
     quote "`BFSSIsomorphism.lean` | Correspondence with a simplified BFSS matrix model | Compiles; 9 theorems, 2 axioms" lines [57] kind internalCount
@@ -42,10 +44,12 @@ affidavit "lean-proofs-appendix" "Appendix: Formal Lean 4 Verifications" documen
     ledger "docs/agent/THEORY-STATUS.md"
 
   claim L7
-    quote "There are five real Lean `sorry` stubs:\n`BRECVEMAVariational` (2), `DyadicField` (2), and\n`SomaNetwork` (1)." lines [70, 71, 72] kind internalCount
-    finding "the appendix counts five real sorries as 2 + 2 + 1"
+    quote "There is no real Lean `sorry` stub (five until October 2026, when those in `DyadicField` and `SomaNetwork` were proved and `BRECVEMAVariational` was restated with a labelled axiom)." lines [74, 75, 76] kind internalCount
+    finding "the appendix counts five real sorries as 2 + 2 + 1 The appendix now counts none, and says how the five were closed."
     confirmed label kernelVerified
     template "sum" ["2", "2", "1", "5"]
+    fixed "the count restated: none left"
+
 
   claim L8
     quote "A build means Lean accepted the file; individual declarations may be axioms,\n# definitions, arithmetic, imported theorem applications, or sorry-backed placeholders." lines [93, 94] kind ledger

@@ -118,7 +118,7 @@ def registry_documents() -> list[str]:
 
 # Data the books and the app are built from also make claims about the Lean ("kernel-verified
 # (ScaleUniverse.lean, scale_shift_preserves_structure)"), often without backticks.
-DATA_FILES = ["books/T-Theory/books.yaml", "books/T-Theory/defaults/fractal-manifest.yaml",
+DATA_FILES = ["books/T-Theory/defaults/fractal-manifest.yaml",
               "registry/concepts/*.yaml", "registry/tours/*.yaml", "registry/levels/*.yaml",
               "apps/instrument/visuals/soma-field-operator/cheat-sheet-registry.js"]
 

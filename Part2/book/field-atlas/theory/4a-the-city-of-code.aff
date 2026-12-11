@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/atlas-theory-4a.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "atlas-theory-4a" "The Field Atlas: The city of code" document "BOOK"
-  source "Part2/book/field-atlas/theory/4a-the-city-of-code.md" frozen "f294c1a" blob "f758c6a0cf2adb7ebc5aa90bf76a200ba82db412"
+  source "Part2/book/field-atlas/theory/4a-the-city-of-code.md" frozen "c305b5a9" blob "3203a613a4b5fda18f04519612e97bc7a4afaded"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/atlas-theory-4a.yaml"
 
   claim K1
@@ -13,8 +13,8 @@ affidavit "atlas-theory-4a" "The Field Atlas: The city of code" document "BOOK"
     disposition "none"
 
   claim K2
-    quote "which until October 2026 proved only `True` and now proves the classical Green's-function identity" lines [20] kind internalCount
-    finding "paper/proofs/UniversalSomaticField.lean: greens_fn_is_SHO states both branches' derivatives (u'' = -k^2 u), the branch on each side and the unit jump in slope at 0: the identity, not True; read 27 Nov"
+    quote "which until {{When no-true-theorem}} proved only `True` and now proves the classical Green's-function identity" lines [20] kind internalCount
+    finding "paper/proofs/UniversalSomaticField.lean: greens_fn_is_SHO states both branches' derivatives (u'' = -k^2 u), the branch on each side and the unit jump in slope at 0: the identity, not True; read 27 Nov Since 10 Dec the date cites TTLib's history (no-true-theorem)."
     consistent label kernelVerified
     template "diff" ["1", "0", "1"]
     disposition "none"

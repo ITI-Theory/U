@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Books.Common
+import TTLib.Concepts.Levels
 import TTLib.Papers.P3
 import TTLib.Papers.P4
 import TTLib.Papers.P5
@@ -26,7 +27,8 @@ opaque row1 : Prop
 
 def c1 : Claim where
   id := "Law.ledger-1"
-  text := "The law volume's G-ID is the Rights Invariant at Scale 12."
+  text := s!"The law volume's G-ID is the Rights Invariant at level {(Levels.coordinate "society-city").getD 0} \
+    ({((Profiles.all.find? (·.id == "society-city")).map (·.name)).getD ""})."
   statement := row1
 
 opaque row2 : Prop

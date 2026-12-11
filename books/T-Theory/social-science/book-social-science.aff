@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-social-science.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-social-science" "[T]-Theory: Society" document "BOOK-social-science"
-  source "books/T-Theory/social-science/book-social-science.md" frozen "7ec7efa" blob "d7d8b0c0e1c6e5da6be93f80db54f0cb24b04da7"
+  source "books/T-Theory/social-science/book-social-science.md" frozen "327183b0" blob "15bbffa5f3d8be371b370831203adf4cdd2187ef"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-social-science.yaml"
 
   claim S1
