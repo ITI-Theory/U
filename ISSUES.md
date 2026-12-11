@@ -14010,3 +14010,20 @@ answers from the app's own data). After ISS-171, in the same window. The App Sto
 - [ ] AUTHOR (desk): the Google Play developer account ($25), and a closed test with at least 12 testers opted in
       for 14 days in a row (required of new personal accounts before release).
 
+## ISS-173: The University: the course as a room of the Soma Machine — PARKED
+{{Tags area.app, area.books, area.release}}
+{{Fields date.created=2026-12-11, date.start=, date.end=, epic=}}
+
+**The author, 11 Dec 16:2x–16:31:** "for steam, how to make it like a game? easy... add a room...University....enroll,
+yr 1, sem1 etc." Part of Steam (ISS-171), for the new year. The course already exists (the A4 book and its HTML,
+Part2/book/field-atlas-textbook: the chapters and the maths modules M1-M6), the visualizer has its demos, and the
+exercises' answers can be checked by the app (Sherlock, computed, no language model). Following the course and
+passing its exercises completes it. A completion inside the app, never anything that looks like an accredited degree.
+A course elsewhere (Udemy; Coursera only through a partner university) "AFTER peer review, or at least after its
+started, filed": one step at a time.
+
+- [ ] The room: enrol, Year 1 Semester 1 ..., the chapters as modules, each opening the chapter (HTML) and its demos.
+- [ ] Exercises with answers checked by the app; a module passed when its exercises are.
+- [ ] Progress as events on the device (ISS-171: Steam achievements hang off them later).
+- [ ] A course on another platform: after peer review has started (the author).
+
