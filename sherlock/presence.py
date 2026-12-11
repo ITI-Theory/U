@@ -1,16 +1,18 @@
 """The programme's presence (ISS-109): do the places link to each other as they should?
 
-    python sherlock/presence.py        # writes bld/sherlock/presence.md; exit 1 on a broken link
+    python sherlock/presence.py        # writes bld/sherlock/presence.md and qr-codes.png; exit 1 on a broken link
 
 Reads registry/presence.yaml. For each place with a file: every place in `links_to` must be
 linked (its URL, or a path to it) in that file, or it fails; every place in `should_link_to`
 not yet linked is reported as a gap (not a failure). The attribution and the licence holder are
 checked against registry/licences.yaml. No network: URLs are not fetched.
 
-QR codes (`qr_codes:`): each image is decoded (OpenCV, normal and inverted) and must carry its
+QR codes (`qr_codes:`): each image is decoded (OpenCV, normal and inverted; ZXing where OpenCV reads nothing, as
+for the white-on-black stickers) and must carry its
 place's URL exactly, so a change of the web address cannot silently orphan a sticker or a
 booklet. A code marked `printed` is already out in the world: its URL must keep working for good
-(a redirect if the address ever moves). Without OpenCV the decode is reported as a gap.
+(a redirect if the address ever moves). Without OpenCV the decode is reported as a gap. All the codes, each with
+what it carries and its verdict, are drawn on one sheet, bld/sherlock/qr-codes.png, for the eye.
 """
 from __future__ import annotations
 
@@ -52,7 +54,32 @@ def decode_qr(path: Path) -> str | None:
             v, _, _ = det.detectAndDecode(cv2.copyMakeBorder(x, 40, 40, 40, 40, cv2.BORDER_CONSTANT, value=pad))
             if v:
                 return v
-    return ""
+    try:
+        import zxingcpp
+    except ImportError:
+        return ""
+    found = zxingcpp.read_barcodes(cv2.imread(str(path)), try_invert=True)
+    return found[0].text if found else ""
+
+
+def qr_sheet(rows: list[tuple[str, str, str, bool]], out: Path) -> None:
+    """One sheet of every listed code: the image, its file, what it carries, and the verdict."""
+    from PIL import Image, ImageDraw
+    cell, cols = 260, 3
+    sheet = Image.new("RGB", (cols * cell, ((len(rows) + cols - 1) // cols) * (cell + 70)), "white")
+    draw = ImageDraw.Draw(sheet)
+    for k, (f, got, want, good) in enumerate(rows):
+        x, y = (k % cols) * cell, (k // cols) * (cell + 70)
+        path = (U / f).resolve()
+        if path.exists():
+            im = Image.open(path).convert("RGBA")
+            im.thumbnail((cell - 20, cell - 20))
+            bg = Image.new("RGBA", im.size, "white")
+            sheet.paste(Image.alpha_composite(bg, im).convert("RGB"), (x + 10, y + 10))
+        draw.text((x + 10, y + cell - 4), Path(f).name, fill="black")
+        draw.text((x + 10, y + cell + 12), got or "nothing readable", fill="black")
+        draw.text((x + 10, y + cell + 30), ("OK  " if good else "WRONG  ") + "wants " + want, fill=(0, 120, 0) if good else (200, 0, 0))
+    sheet.save(out)
 
 
 def main() -> int:
@@ -78,7 +105,7 @@ def main() -> int:
                 gaps.append(f"{pid} -> {want}: not linked yet ({places[want]['title']})")
             else:
                 ok.append(f"{pid} -> {want}")
-    printed = []
+    printed, sheet = [], []
     for q in reg.get("qr_codes", []):
         f, want = q["file"], places.get(q["place"], {}).get("url", "")
         path = (U / f).resolve()
@@ -86,6 +113,7 @@ def main() -> int:
             gaps.append(f"QR {f}: not here (another repository not checked out?)")
             continue
         got = decode_qr(path)
+        sheet.append((f, got or "", want, got is not None and norm_url(got) == norm_url(want)))
         if got is None:
             gaps.append(f"QR {f}: not decoded (pip install opencv-python-headless)")
         elif norm_url(got) != norm_url(want):
@@ -105,7 +133,9 @@ def main() -> int:
            *[f"- {k}: {cand(v)}" for k, v in reg.get("candidates", {}).items() if k != "checked"], ""]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(out), encoding="utf-8")
-    print(f"bld/sherlock/presence.md: {len(ok)} linked, {len(gaps)} gaps, {len(fails)} failures")
+    if sheet:
+        qr_sheet(sheet, OUT.parent / "qr-codes.png")
+    print(f"bld/sherlock/presence.md: {len(ok)} linked, {len(gaps)} gaps, {len(fails)} failures; qr-codes.png: {len(sheet)} codes")
     for x in fails:
         print(f"  FAIL {x}")
     for x in gaps:

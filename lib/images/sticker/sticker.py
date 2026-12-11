@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
 """sticker.py: the author's [T] sticker with the t-theory.org QR (README.md).
 
-The sticker is the author's drawing (tt-qr-github-t-theory.svg: the black circle, the [T], the white ring), kept as it
-is; only its QR squares are replaced, by the canonical QR (tt-qr-t-theory-org.svg, https://www.t-theory.org/), drawn
-in the same box. Moves shapes only: writes tt-sticker-t-theory-org.svg.
+The sticker is the author's drawing as it was printed: the PNGs tt-qr-github-t-theory.png (screen) and
+tt-qr-github-t-theory-print.png (print), pixel for pixel. Only the QR's box (x 189-610, y 289-710 of 800) is painted
+over with the circle's black and the canonical QR (tt-qr-t-theory-org.svg, https://www.t-theory.org/) drawn in it,
+white, each module on whole pixels. Moves pixels only: writes tt-sticker-t-theory-org.png and -print.png.
 """
 import re
 from pathlib import Path
 
+from PIL import Image, ImageDraw
+
 HERE = Path(__file__).resolve().parent
-OLD, QR, OUT = HERE / "tt-qr-github-t-theory.svg", HERE / "tt-qr-t-theory-org.svg", HERE / "tt-sticker-t-theory-org.svg"
+QR = HERE / "tt-qr-t-theory-org.svg"
+PAIRS = [("tt-qr-github-t-theory.png", "tt-sticker-t-theory-org.png"),
+         ("tt-qr-github-t-theory-print.png", "tt-sticker-t-theory-org-print.png")]
+BOX = (189, 289, 610, 710)  # the printed sticker's QR, inclusive pixels
+BLACK, WHITE = (17, 17, 17, 255), (255, 255, 255, 255)
 QUIET = 4
 
 
@@ -30,20 +37,19 @@ def modules(svg: str) -> tuple[int, set[tuple[int, int]]]:
 
 
 def main() -> None:
-    old = OLD.read_text(encoding="utf-8")
-    rects = re.findall(r'<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)"', old)
-    x0 = min(float(r[0]) for r in rects)
-    y0 = min(float(r[1]) for r in rects)
-    box = max(float(r[0]) + float(r[2]) for r in rects) - x0
     n, cells = modules(QR.read_text(encoding="utf-8"))
-    w = box / n
-    squares = "".join(f'  <rect x="{x0 + c * w:.3f}" y="{y0 + r * w:.3f}" width="{w:.3f}" height="{w:.3f}" fill="#ffffff" shape-rendering="crispEdges" />\n'
-                      for r, c in sorted((r, c) for c, r in cells))
-    body = re.sub(r'  <rect [^>]*/>\n', "", old)
-    body = body.replace('  <circle cx="30.0" cy="30.0" r="29.5"', squares + '  <circle cx="30.0" cy="30.0" r="29.5"')
-    body = body.replace('xmlns="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg"', 'xmlns="http://www.w3.org/2000/svg"')
-    OUT.write_text(body, encoding="utf-8", newline="\n")
-    print(f"{len(rects)} old squares replaced by {len(cells)} ({n} x {n} modules of {w:.3f} mm) -> {OUT.name}")
+    x0, y0, x1, y1 = BOX
+    edge = lambda lo, hi, k: round(lo + k * (hi + 1 - lo) / n)
+    for src, dst in PAIRS:
+        im = Image.open(HERE / src).convert("RGBA")
+        draw = ImageDraw.Draw(im)
+        draw.rectangle(BOX, fill=BLACK)
+        for c, r in cells:
+            draw.rectangle((edge(x0, x1, c), edge(y0, y1, r), edge(x0, x1, c + 1) - 1, edge(y0, y1, r + 1) - 1), fill=WHITE)
+        if src.endswith("-print.png"):
+            im = im.convert("RGB")
+        im.save(HERE / dst)
+        print(f"{src} -> {dst}: its QR replaced by {len(cells)} modules ({n} x {n})")
 
 
 if __name__ == "__main__":
