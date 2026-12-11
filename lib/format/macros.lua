@@ -219,13 +219,14 @@ local function claim_panel(block)
 end
 
 -- The shared booklet body arrives from include.lua as a div of class booklet-body; its claim panels are laid out by
--- Div below, and the two columns start at its first section.
+-- Div below, and the two columns start at its first section (a level-one heading).
 local function booklet_body_layout(div)
   local blocks = pandoc.List:new()
+  local started = false
   for _, block in ipairs(div.content) do
-    local heading = block.t == "Header" and pandoc.utils.stringify(block) or ""
-    if heading == "I · The Master Field Equation" and FORMAT:match("latex") then
+    if not started and block.t == "Header" and block.level == 1 and FORMAT:match("latex") then
       blocks:insert(pandoc.RawBlock("latex", "\\startcolumns"))
+      started = true
     end
     blocks:insert(block)
   end
@@ -371,7 +372,7 @@ function Para(element)
     return element
   end
 
-  if text:match("^{{Add[PFS]%a+%s") or text == "{{BookletBody}}" then
+  if text:match("^{{Add[PFS]%a+%s") or text:match("^{{BookletBody") then
     error("macros.lua: " .. text .. " is include.lua's: list lib/format/include.lua first among the filters")
   end
 

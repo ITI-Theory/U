@@ -15,7 +15,7 @@ local function latex_text(value)
   return tostring(value)
     :gsub("\\", "\\textbackslash{}")
     :gsub("([%%#$&_{}])", "\\%1")
-    :gsub("%^^", "\\textasciicircum{}")
+    :gsub("%^", "\\textasciicircum{}")
     :gsub("~", "\\textasciitilde{}")
 end
 
@@ -214,25 +214,34 @@ local function booklet_pages(domain)
   return pandoc.List:new({ pandoc.Para({ pandoc.Link("Domain cheatsheet", pdf_abs("booklet-" .. booklet_id .. ".pdf")) }) })
 end
 
--- The level ladder from the registry (registry/levels/*.yaml): id, label, length exponent.
+-- TTLib's published data (TTLib/data, written by `make ttlib`).
+local function ttlib_json(name)
+  local text = read_text(project_file("../../TTLib/data/" .. name))
+  return pandoc.json.decode(text, false)
+end
+
+-- The level ladder: the Atlas's 31 levels from TTLib (levels.json, the dial's 21; atlas-levels.json, ten more), each
+-- with its name and smallest length as a power of ten, ordered by size.
 local ladder_cache
 local function ladder()
   if ladder_cache then return ladder_cache end
   ladder_cache = {}
-  local dir = project_file("../../registry/levels")
-  local ok, files = pcall(system.list_directory, dir)
-  if not ok then return ladder_cache end
-  for _, f in ipairs(files) do
-    if f:match("%.yaml$") then
-      local text = read_text(path.join({ dir, f }))
-      local id = text:match("^id: ([%w%-]+)") or text:match("\nid: ([%w%-]+)")
-      local label = text:match("\nlabel: '?([^\n']+)")
-      local e = tonumber((text:match("\nlength_scale: '?10%^{?(%-?[%d%.]+)") or ""))
-      if id and e then ladder_cache[#ladder_cache + 1] = { id = id, label = label or id, e = e } end
+  for _, file in ipairs({ "levels.json", "atlas-levels.json" }) do
+    for _, l in ipairs(ttlib_json(file)) do
+      ladder_cache[#ladder_cache + 1] = { id = l.id, label = l.name, e = l.length_lo }
     end
   end
   table.sort(ladder_cache, function(a, b) return a.e < b.e end)
   return ladder_cache
+end
+
+-- A domain's book in TTLib's series (books.json; built as book-<domain id>): its sheet's levels and G-ID.
+local function book_sheet(domain)
+  local pdf = "book-" .. meta_text(domain.id)
+  for _, b in ipairs(ttlib_json("books.json")) do
+    if b.pdf == pdf and type(b.sheet) == "table" then return b.sheet end
+  end
+  error("ttheory-assemble.lua: no book " .. pdf .. " with a sheet in TTLib/data/books.json")
 end
 
 local function fmt_e(e)
@@ -245,7 +254,7 @@ local function zoom_strip(domain)
   if #all < 2 then return nil, nil end
   local lo, hi = all[1].e, all[#all].e
   local mine = {}
-  for _, id in ipairs(meta_list_values(domain.levels)) do mine[id] = true end
+  for _, id in ipairs(book_sheet(domain).levels) do mine[id] = true end
   local chosen, elo, ehi = {}, nil, nil
   for _, l in ipairs(all) do
     if mine[l.id] then
@@ -254,7 +263,7 @@ local function zoom_strip(domain)
       ehi = ehi and math.max(ehi, l.e) or l.e
     end
   end
-  local whole = #chosen == 0
+  local whole = #chosen == 0 or #chosen == #all
   local headline = string.format("%s decades of magnitude", fmt_e(hi - lo))
   local note = whole and string.format("This book reads the whole ladder, from 10^%s m to 10^%s m.", fmt_e(lo), fmt_e(hi))
     or string.format("This book zooms in on %s (10^%s m to 10^%s m).", table.concat(chosen, ", "), fmt_e(elo), fmt_e(ehi))
@@ -284,7 +293,7 @@ local function book_opening(domain)
   local title = meta_text(domain.title)
   local subtitle = meta_text(domain.subtitle)
   local id = meta_text(domain.id)
-  local green_id = meta_text(domain.green_id)
+  local green_id = book_sheet(domain).gid
   local audience = meta_text(domain.audience)
   local blocks = pandoc.List:new()
   local strip, note = zoom_strip(domain)

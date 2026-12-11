@@ -9,7 +9,7 @@ book_id: book-complex-systems
 
 {{BookletWhy}}
 
-{{BookletBody}}
+{{BookletBody booklet-complex-systems-body.md}}
 
 {{BookletFieldNotes}}
 

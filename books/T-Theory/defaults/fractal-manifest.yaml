@@ -1,3 +1,5 @@
+# Each domain's G-ID and its levels (the zoom strip) are TTLib's (TTLib/Books/Series.lean, TTLib/data/books.json;
+# the 13 Oct placement, ISS-083, moved there on 11 Dec); ttheory-assemble.lua reads them from there.
 fractal_manifest:
   volumes:
     vol1:
@@ -64,14 +66,11 @@ fractal_manifest:
     - c:soma-field-paper
     source_book: gateway/book-gateway.md
     noir_page: true
-    green_id: The Universal Propagator — G(x,x’) at the Hubble scale
   - id: physics
     title: '[T]-Theory: Physics'
     subtitle: Field Equations of Mind
     audience: physicists and astrophysicists
     field: mathematical physics, astrophysics, quantum field theory
-    # where the book sits on the ladder (registry/levels): its zoom note and the 61-decade strip
-    levels: [quantum-foam, string-boundary, nuclear, atomic, stellar, galactic-disc, galactic-halo, galaxy-cluster, cosmic-filaments, cosmic-web, observable-universe]
     papers:
     - c:soma-field-paper
     - c:quantum-soma-penrose
@@ -83,14 +82,11 @@ fractal_manifest:
     - c:usf-euclidean-qft
     - c:usf-interacting-qft
     source_book: physics/book-physics.md
-    green_id: The Master Green’s Function — (∇²+k²)G=δ in relativistic field theory
   - id: neuroscience
     title: '[T]-Theory: Neuroscience'
     subtitle: The Electromagnetic Nervous System
     audience: neuroscientists, cognitive scientists
     field: neuroscience, cognitive neuroscience, computational neuroscience
-    # where the book sits on the ladder (registry/levels): its zoom note and the 61-decade strip
-    levels: [molecular, cellular-synaptic, local-circuit, whole-brain-cemi]
     papers:
     - c:soma-physical-substrate
     - c:missing-limbic-layer
@@ -98,14 +94,11 @@ fractal_manifest:
     - c:soma-field-paper
     - c:soma-temporal-dynamics
     source_book: neuroscience/book-neuroscience.md
-    green_id: The Cortical EMF Propagator — macroscopic field from synchronised neural firing
   - id: clinical-psychology
     title: '[T]-Theory: Trauma'
     subtitle: Trauma as Topology
     audience: clinical psychologists, therapists, psychiatrists
     field: clinical psychology, psychotherapy, trauma studies
-    # where the book sits on the ladder (registry/levels): its zoom note and the 61-decade strip
-    levels: [whole-brain-cemi, human-vertebrate, dyad]
     papers:
     - c:soma-field-patient-pov
     - c:SFT-DEMO-CASE
@@ -116,15 +109,12 @@ fractal_manifest:
     - c:soma-field-paper
     - c:path-sensitive-transitions
     source_book: clinical-psychology/book-clinical-psychology.md
-    green_id: Trauma-Well Resolution — escape probability from a somatic attractor basin
     recto_open: true
   - id: computer-science
     title: '[T]-Theory: Computing'
     subtitle: Verified Emotional Computing
     audience: computer scientists, AI researchers, software engineers
     field: computer science, artificial intelligence, formal verification
-    # where the book sits on the ladder (registry/levels): its zoom note and the 61-decade strip
-    levels: [cellular-synaptic, local-circuit, animal-swarm, flock, human-group]
     papers:
     - c:swarm-propagator
     - c:experimental-validation
@@ -133,7 +123,6 @@ fractal_manifest:
     - c:lean-proofs-appendix
     - c:soma-field-paper
     source_book: computer-science/book-computer-science.md
-    green_id: Affective State Propagator — computational kernel for agent field dynamics
   - id: formal-mathematics
     title: '[T]-Theory: Mathematics'
     subtitle: Dependent Types and the Geometry of Feeling
@@ -148,14 +137,11 @@ fractal_manifest:
     - c:usf-euclidean-qft
     - c:usf-interacting-qft
     source_book: formal-mathematics/book-formal-mathematics.md
-    green_id: Functorial Green’s Function — category-theoretic propagator between field spaces
   - id: consciousness
     title: '[T]-Theory: Philosophy'
     subtitle: Consciousness, Effect, and Proof in the Fractal Programme
     audience: philosophers of mind, consciousness researchers
     field: philosophy of mind, consciousness studies, phenomenology
-    # where the book sits on the ladder (registry/levels): its zoom note and the 61-decade strip
-    levels: [cellular-synaptic, local-circuit, whole-brain-cemi, human-vertebrate]
     papers:
     - c:universal-somatic-field
     - c:quantum-soma-penrose
@@ -167,14 +153,11 @@ fractal_manifest:
     - c:path-sensitive-transitions
     source_book: philosophy/book-philosophy.md
     booklet_id: philosophy
-    green_id: Conscious Percept Propagator Pole — singularity at phase transition threshold Tᴄ
   - id: complex-systems
     title: '[T]-Theory: Complex Systems'
     subtitle: Scale-Free Dynamics
     audience: complex systems researchers, network scientists
     field: complex systems, emergence, self-organisation, network science
-    # where the book sits on the ladder (registry/levels): its zoom note and the 61-decade strip
-    levels: [animal-swarm, flock, colony-roost, human-group, society-city, regional-institutional, geological, planetary]
     papers:
     - c:zoomable-somatic-field
     - c:geographic-somatic-field
@@ -184,29 +167,23 @@ fractal_manifest:
     - c:soma-field-synthesis
     - c:path-sensitive-transitions
     source_book: complex-systems/book-complex-systems.md
-    green_id: Scale-Invariant Propagator — G invariant under renormalisation group flow
     recto_open: true
   - id: music-arts
     title: '[T]-Theory: Music and the Arts'
     subtitle: The Physics of Music and Affect
     audience: musicologists, music psychologists, artists, composers
     field: music psychology, musicology, aesthetics, cognitive science of art
-    # where the book sits on the ladder (registry/levels): its zoom note and the 61-decade strip
-    levels: [whole-brain-cemi, human-vertebrate, dyad, human-group]
     papers:
     - c:music-affect-dynamics
     - c:the-tensor
     - c:soma-field-book
     - c:soma-field-synthesis
     source_book: music-arts/book-music-arts.md
-    green_id: Aesthetic Field Perturbation — BRECVEMA impulse response to musical stimulus
   - id: geophysics
     title: '[T]-Theory: Geophysics'
     subtitle: The Geological Soma
     audience: geophysicists, seismologists, Earth scientists
     field: geophysics, seismology, tectonics, Earth sciences
-    # where the book sits on the ladder (registry/levels): its zoom note and the 61-decade strip
-    levels: [geological, planetary, orbital-system]
     papers:
     - c:geographic-somatic-field
     - c:zoomable-somatic-field
@@ -215,14 +192,11 @@ fractal_manifest:
     - c:soma-field-synthesis
     - c:universal-somatic-field
     source_book: geophysics/book-geophysics.md
-    green_id: Seismic Memory Propagator — elastic Green’s function for crustal wave propagation
   - id: social-science
     title: '[T]-Theory: Society'
     subtitle: The Physics of Society
     audience: sociologists, social psychologists, anthropologists
     field: sociology, social psychology, anthropology, political science
-    # where the book sits on the ladder (registry/levels): its zoom note and the 61-decade strip
-    levels: [dyad, human-group, society-city, regional-institutional]
     papers:
     - c:geographic-somatic-field
     - c:swarm-propagator
@@ -231,14 +205,11 @@ fractal_manifest:
     - c:soma-field-synthesis
     - c:soma-field-paper
     source_book: social-science/book-social-science.md
-    green_id: The Rapport Propagator — social interaction kernel for coordination and contagion waves
   - id: economics
     title: '[T]-Theory: Economics'
     subtitle: Economic Criticality
     audience: economists, game theorists, financial mathematicians
     field: economics, game theory, financial mathematics, mechanism design
-    # where the book sits on the ladder (registry/levels): its zoom note and the 61-decade strip
-    levels: [human-group, society-city, regional-institutional, civilisational-solar]
     papers:
     - c:swarm-propagator
     - c:experimental-validation
@@ -247,14 +218,11 @@ fractal_manifest:
     - c:mathematical-co-identification
     - c:soma-field-paper
     source_book: economics/book-economics.md
-    green_id: The Nash Attractor Resolvent — (H-λ)⁻¹ determining market equilibrium
   - id: law
     title: '[T]-Theory: Law'
     subtitle: Topology of Justice
     audience: legal scholars, jurisprudents, political scientists, policymakers
     field: law, jurisprudence, political theory, regulatory studies
-    # where the book sits on the ladder (registry/levels): its zoom note and the 61-decade strip
-    levels: [society-city, regional-institutional, civilisational-solar]
     papers:
     - c:soma-field-synthesis
     - c:universal-somatic-field
@@ -263,14 +231,11 @@ fractal_manifest:
     - c:soma-field-paper
     - c:soma-physical-substrate
     source_book: law/book-law.md
-    green_id: The Rights Invariant — topological propagator for legal precedent and norm diffusion
   - id: ppe
     title: '[T]-Theory: PPE'
     subtitle: Mind, Market, and Mandate
     audience: PPE students and scholars, political economists, philosophers
     field: philosophy, politics, economics (Oxford PPE tradition)
-    # where the book sits on the ladder (registry/levels): its zoom note and the 61-decade strip
-    levels: [human-group, society-city, regional-institutional, civilisational-solar]
     papers:
     - c:soma-field-synthesis
     - f:soma-game-theory
@@ -280,14 +245,11 @@ fractal_manifest:
     - c:mathematical-co-identification
     - c:soma-field-paper
     source_book: ppe/book-ppe.md
-    green_id: The Mandate Consensus Propagator — collective decision kernel in democratic field theory
   - id: psychiatry-asd
     title: '[T]-Theory: Rewiring'
     subtitle: Neurodivergence and Trauma
     audience: psychiatrists, psychologists, neurodivergent people and their families
     field: psychiatry, clinical psychology, neurodevelopmental conditions
-    # where the book sits on the ladder (registry/levels): its zoom note and the 61-decade strip
-    levels: [cellular-synaptic, whole-brain-cemi, human-vertebrate, dyad]
     papers:
     - c:missing-limbic-layer
     - c:preverbal-manifold
@@ -297,4 +259,3 @@ fractal_manifest:
     - c:quantum-soma-penrose
     - c:soma-physical-substrate
     source_book: psychiatry-asd/book-psychiatry-asd.md
-    green_id: Clinical Operator Propagator — resolvent of the Hopfield Hamiltonian in the clinical regime

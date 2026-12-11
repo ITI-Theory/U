@@ -13,44 +13,15 @@
   {"status": "Programme map; cross-domain identifications remain hypotheses.",
    "solution":
    "Frame the Universal Somatic Field as an 11-dimensional modelling scaffold linked to M-theory by a formal product isomorphism, not by physical identity.",
-   "scope": "the cosmological horizon",
-   "scale": "Level 20 Cosmic Web (the cosmological horizon)",
+   "scope": "from the quantum foam to the cosmological horizon",
+   "scale":
+   "All 31 levels of the Atlas (from the quantum foam to the cosmological horizon)",
    "remark": "They saw a guitar string. I heard the music.",
    "reader": "The Generalist",
    "prose":
    "The same question links a guitar string, a felt emotion, a social encounter, and the night sky: if something happens here, what is felt there? [T]-Theory treats that question as a field problem and gives a reader one equation from which to enter the whole programme.",
    "operator": "Universal Green Propagator",
    "observable": "Cross-scale response and correlation structure",
-   "line": null,
-   "levels": ["cosmic-web"],
-   "invariant":
-   "One response grammar across physical, somatic, and collective scales",
-   "gid": "The Universal Propagator - G(x,x') at the Hubble scale",
-   "gap":
-   "Traditional AI and psychology often model valuation and limbic dynamics separately from field response.",
-   "equation": "master-helmholtz"},
-  "pdf": "book-gateway",
-  "number": 1,
-  "id": "C2-book-01",
-  "folder": "gateway"},
- {"volume": 1,
-  "title": "[T]-Theory: Physics",
-  "spine": "PHYSICS",
-  "sheet":
-  {"status":
-   "Formal model structure checks; physical identification needs measurement.",
-   "solution":
-   "Use the somatic tensor Phi as a proposed modelling field with Lagrangian, propagator, and symmetry terms whose physical interpretation remains open.",
-   "scope": "from the Planck scale to the cosmological",
-   "scale":
-   "Levels 0 to 20, the whole dial (from the Planck scale to the cosmological)",
-   "remark": null,
-   "reader": "Astrophysicist",
-   "prose":
-   "A Green's function is not just a technical solution; it is the most direct account of how a disturbance becomes an effect. [T]-Theory uses that common response law to connect field theory, compactification, and the cosmological questions of dark energy and dark matter.",
-   "operator": "Relativistic Green function",
-   "observable":
-   "Mode spectrum, correlation length, and model-derived density comparisons",
    "line": null,
    "levels":
    ["quantum-foam",
@@ -73,10 +44,61 @@
     "galaxy-cluster",
     "cosmic-filaments",
     "observable-universe",
-    "cosmic-web"],
+    "cosmic-web",
+    "bird",
+    "civilisational-solar",
+    "colony-roost",
+    "dyad",
+    "flock",
+    "human-group",
+    "local-circuit",
+    "regional-institutional",
+    "species-stellar",
+    "stellar-cluster"],
+   "invariant":
+   "One response grammar across physical, somatic, and collective scales",
+   "gid": "The Universal Propagator — G(x,x’) at the Hubble scale",
+   "gap":
+   "Traditional AI and psychology often model valuation and limbic dynamics separately from field response.",
+   "equation": "master-helmholtz"},
+  "pdf": "book-gateway",
+  "number": 1,
+  "id": "C2-book-01",
+  "folder": "gateway"},
+ {"volume": 1,
+  "title": "[T]-Theory: Physics",
+  "spine": "PHYSICS",
+  "sheet":
+  {"status":
+   "Formal model structure checks; physical identification needs measurement.",
+   "solution":
+   "Use the somatic tensor Phi as a proposed modelling field with Lagrangian, propagator, and symmetry terms whose physical interpretation remains open.",
+   "scope": "from the Planck scale to the cosmological",
+   "scale":
+   "11 levels, from level 0 Quantum Foam to level 19 Observable Universe (from the Planck scale to the cosmological)",
+   "remark": null,
+   "reader": "Astrophysicist",
+   "prose":
+   "A Green's function is not just a technical solution; it is the most direct account of how a disturbance becomes an effect. [T]-Theory uses that common response law to connect field theory, compactification, and the cosmological questions of dark energy and dark matter.",
+   "operator": "Relativistic Green function",
+   "observable":
+   "Mode spectrum, correlation length, and model-derived density comparisons",
+   "line": null,
+   "levels":
+   ["quantum-foam",
+    "string-boundary",
+    "nuclear",
+    "atomic",
+    "stellar",
+    "galactic-disc",
+    "galactic-halo",
+    "galaxy-cluster",
+    "cosmic-filaments",
+    "cosmic-web",
+    "observable-universe"],
    "invariant": "Propagator form under stated scale-map assumptions",
    "gid":
-   "The Master Green's Function - (nabla^2+k^2)G=delta in relativistic field theory",
+   "The Master Green’s Function — (∇²+k²)G = δ in relativistic field theory",
    "gap":
    "Standard physics does not treat first-person experience as an operationally measured field variable.",
    "equation": "master-helmholtz"},
@@ -91,9 +113,10 @@
   {"status": "Kernel checks model structure; universality remains empirical.",
    "solution":
    "Use the Zoom Operator and renormalisation flow as a scale-map framework derived within the model assumptions.",
-   "scope": "from the organism to the national institution",
+   "scope":
+   "swarms, flocks and colonies, crowds, cities and regions, the Earth and the planet",
    "scale":
-   "Levels 7 Human / Vertebrate to 9 Society / City (from the organism to the national institution)",
+   "8 levels, from level 8 Animal Swarm to level 11 Planetary (swarms, flocks and colonies, crowds, cities and regions, the Earth and the planet)",
    "remark": null,
    "reader": "Network Researcher",
    "prose":
@@ -102,9 +125,17 @@
    "observable":
    "Kernel-checked theorems, coordination accuracy, and collective criticality",
    "line": "Gs approximately Gs+1 near a renormalisation fixed point",
-   "levels": ["human-vertebrate", "animal-swarm", "society-city"],
+   "levels":
+   ["animal-swarm",
+    "flock",
+    "colony-roost",
+    "human-group",
+    "society-city",
+    "regional-institutional",
+    "geological",
+    "planetary"],
    "invariant": "Typed proofs preserve declared field constraints",
-   "gid": "Scale-Invariant Propagator - G invariant under RG flow",
+   "gid": "Scale-Invariant Propagator — G invariant under RG flow",
    "gap":
    "Complex systems science has many recurring patterns but no settled law tying every case to one field.",
    "equation": null},
@@ -122,7 +153,7 @@
    "Represent proposed field layers as scale-indexed typed objects, then separate checked structure from interpretive readings of experience.",
    "scope": "field configurations and the type hierarchy of the levels",
    "scale":
-   "Levels 0 to 20, the whole dial (field configurations and the type hierarchy of the levels)",
+   "All 31 levels of the Atlas (field configurations and the type hierarchy of the levels)",
    "remark": null,
    "reader": "Type Theorist",
    "prose":
@@ -151,10 +182,20 @@
     "galaxy-cluster",
     "cosmic-filaments",
     "observable-universe",
-    "cosmic-web"],
+    "cosmic-web",
+    "bird",
+    "civilisational-solar",
+    "colony-roost",
+    "dyad",
+    "flock",
+    "human-group",
+    "local-circuit",
+    "regional-institutional",
+    "species-stellar",
+    "stellar-cluster"],
    "invariant": "Structure-preserving maps between scale-indexed field spaces",
    "gid":
-   "Functorial Green's Function - category-theoretic propagator between field spaces",
+   "Functorial Green’s Function — category-theoretic propagator between field spaces",
    "gap":
    "Standard formalisms rarely type experience-like claims by scale, substrate, and response rule.",
    "equation": null},
@@ -171,7 +212,7 @@
    "Model limbic dynamics as a Field-Modulated Hopfield Network that couples CEMI-like fields to attractor dynamics as a testable hypothesis.",
    "scope": "the local circuit and the whole brain",
    "scale":
-   "Levels 5 Cellular / Synaptic to 6 Whole Brain / CEMI (the local circuit and the whole brain)",
+   "4 levels, from level 4 Molecular to level 6 Whole Brain / CEMI (the local circuit and the whole brain)",
    "remark": null,
    "reader": "Neuroscientist",
    "prose":
@@ -179,11 +220,12 @@
    "operator": "Cortical electromagnetic field propagator",
    "observable": "EEG coherence, phase locking, and correlation length",
    "line": null,
-   "levels": ["cellular-synaptic", "whole-brain-cemi"],
+   "levels":
+   ["molecular", "cellular-synaptic", "local-circuit", "whole-brain-cemi"],
    "invariant":
    "Synchronized local activity can be modelled as a shared macroscopic field",
    "gid":
-   "The Cortical EMF Propagator - macroscopic field from synchronised neural firing",
+   "The Cortical EMF Propagator — macroscopic field from synchronised neural firing",
    "gap":
    "Neuro-instruments measure correlates of experience, not experience as a calibrated field variable.",
    "equation": "scale-length"},
@@ -202,7 +244,7 @@
    "scope":
    "the whole brain; the time axis from the Big Bang to the history of philosophy",
    "scale":
-   "Level 6 Whole Brain / CEMI (the whole brain; the time axis from the Big Bang to the history of philosophy)",
+   "4 levels, from level 5 Cellular / Synaptic to level 7 Human / Vertebrate (the whole brain; the time axis from the Big Bang to the history of philosophy)",
    "remark":
    "Russell read philosophers as effects of their societies and causes of later ones.",
    "reader": "Philosopher",
@@ -212,11 +254,15 @@
    "observable":
    "Threshold crossing, reportable integration, and the social reception of ideas",
    "line": null,
-   "levels": ["whole-brain-cemi"],
+   "levels":
+   ["cellular-synaptic",
+    "local-circuit",
+    "whole-brain-cemi",
+    "human-vertebrate"],
    "invariant":
    "One response grammar across eras: the parameters drift, the form of the kernel does not",
    "gid":
-   "Conscious Percept Propagator Pole - threshold Tc (formal predicate; physical threshold open)",
+   "Conscious Percept Propagator Pole — threshold Tc (formal predicate; physical threshold open)",
    "gap":
    "Physical description gives structure; it is silent on what that structure is like from the inside, and on when a system has a unified point of view.",
    "equation": "memory-convolution"},
@@ -234,7 +280,7 @@
    "Use Lean-checked kernels and simulations to formalise proposed affective-state transitions while keeping motivation claims empirical.",
    "scope": "proof kernels, software agents, and multi-agent networks",
    "scale":
-   "Off the dial (proof kernels, software agents, and multi-agent networks)",
+   "5 levels, from level 5 Cellular / Synaptic to Small Group / Crowd / Assembly (proof kernels, software agents, and multi-agent networks)",
    "remark": "AI has had a brain since 1943. Now it has a body.",
    "reader": "Lean 4 Engineer",
    "prose":
@@ -243,10 +289,15 @@
    "observable":
    "Kernel-checked theorems, runtime cost, and coordination accuracy",
    "line": null,
-   "levels": [],
+   "levels":
+   ["cellular-synaptic",
+    "local-circuit",
+    "animal-swarm",
+    "flock",
+    "human-group"],
    "invariant": "Typed proofs preserve declared constraints inside the model",
    "gid":
-   "Affective State Propagator - computational kernel for agent field dynamics",
+   "Affective State Propagator — computational kernel for agent field dynamics",
    "gap":
    "Artificial intelligence lacks a settled formal account of valuation and motivation, which leaves alignment partly under-specified.",
    "equation": "linear-update"},
@@ -264,7 +315,7 @@
    "Model music as a somatic field perturbation where BRECVEMA mechanisms serve as candidate forcing functions.",
    "scope": "auditory stimulus, bodily response, memory, and affect",
    "scale":
-   "Level 7 Human / Vertebrate (auditory stimulus, bodily response, memory, and affect)",
+   "4 levels, from level 6 Whole Brain / CEMI to Small Group / Crowd / Assembly (auditory stimulus, bodily response, memory, and affect)",
    "remark": null,
    "reader": "The Musicologist",
    "prose":
@@ -272,10 +323,10 @@
    "operator": "BRECVEMA impulse-response propagator",
    "observable": "Timing, bodily entrainment, and physiological response",
    "line": null,
-   "levels": ["human-vertebrate"],
+   "levels": ["whole-brain-cemi", "human-vertebrate", "dyad", "human-group"],
    "invariant": "A stimulus couples through multiple affective pathways",
    "gid":
-   "Aesthetic Field Perturbation - BRECVEMA impulse response to musical stimulus",
+   "Aesthetic Field Perturbation — BRECVEMA impulse response to musical stimulus",
    "gap":
    "Music psychology often classifies affect more easily than it models transitions through time.",
    "equation": "affect-response"},
@@ -293,7 +344,7 @@
    "Treat trauma wells and winding numbers as candidate models for constrained recovery paths, not as established clinical mechanisms.",
    "scope": "the person, the nervous system, and therapeutic time",
    "scale":
-   "Level 7 Human / Vertebrate (the person, the nervous system, and therapeutic time)",
+   "Level 6 Whole Brain / CEMI, level 7 Human / Vertebrate and Dyad (the person, the nervous system, and therapeutic time)",
    "remark": null,
    "reader": "Clinical Therapist",
    "prose":
@@ -302,11 +353,11 @@
    "observable":
    "Recovery trajectory, basin-depth proxies, and intervention response",
    "line": null,
-   "levels": ["human-vertebrate"],
+   "levels": ["whole-brain-cemi", "human-vertebrate", "dyad"],
    "invariant":
    "The person is not identical with the attractor landscape they traverse",
    "gid":
-   "Trauma-Well Resolution - escape probability from a somatic attractor basin",
+   "Trauma-Well Resolution — escape probability from a somatic attractor basin",
    "gap":
    "Clinical trauma models often use stuckness as a metaphor without a shared mathematical account of constrained transition.",
    "equation": "escape-probability"},
@@ -324,7 +375,7 @@
    "Model condition-specific operator modifications to test a path from pathology language toward measurable dynamics.",
    "scope": "the pre-verbal sensitive window and the adult phenotype",
    "scale":
-   "Levels 6 Whole Brain / CEMI to 7 Human / Vertebrate (the pre-verbal sensitive window and the adult phenotype)",
+   "4 levels, from level 5 Cellular / Synaptic to Dyad (the pre-verbal sensitive window and the adult phenotype)",
    "remark": null,
    "reader": "Psychiatrist",
    "prose":
@@ -333,10 +384,11 @@
    "observable":
    "Sensory thresholds (T_k), noise levels (T_eff), and trauma winding numbers",
    "line": null,
-   "levels": ["whole-brain-cemi", "human-vertebrate"],
+   "levels":
+   ["cellular-synaptic", "whole-brain-cemi", "human-vertebrate", "dyad"],
    "invariant": "Structural modifications may be persistent yet transformable",
    "gid":
-   "The Pre-Verbal Manifold - structural encoding of early life experience",
+   "The Pre-Verbal Manifold — structural encoding of early life experience",
    "gap":
    "Clinical psychiatry uses categories that can miss early developmental structure and individual response dynamics.",
    "equation": "developmental-weight"},
@@ -353,7 +405,7 @@
    "Use scale-invariant Green-function language for social interaction kernels to test rapport, trust, and propagation as measurable analogues.",
    "scope": "community trust networks and regional identity",
    "scale":
-   "Level 9 Society / City (community trust networks and regional identity)",
+   "4 levels, from Dyad to Regional / Institutional (community trust networks and regional identity)",
    "remark":
    "The radio reached forty million people. The field reached them all at once.",
    "reader": "The Sociologist",
@@ -363,10 +415,10 @@
    "observable":
    "Synchronization rates, SQ (Social Intelligence) spectral gap, and cultural propagation speed",
    "line": null,
-   "levels": ["society-city"],
+   "levels": ["dyad", "human-group", "society-city", "regional-institutional"],
    "invariant": "Rapport structure may persist across group sizes",
    "gid":
-   "The Social Propagator - G_ij as the interaction kernel between agents",
+   "The Social Propagator — Gᵢⱼ as the interaction kernel between agents",
    "gap":
    "Sociology has rich bridges between affect and collective emergence, but no single accepted field formalism for them.",
    "equation": "stochastic-update"},
@@ -383,7 +435,7 @@
    "Apply scale-invariant Green-function language to Gutenberg-Richter-like universality as an analogy to be discriminated empirically.",
    "scope": "geological tectonic soma and rock strata memory",
    "scale":
-   "Levels 10 Geological to 11 Planetary (geological tectonic soma and rock strata memory)",
+   "Level 10 Geological, level 11 Planetary and level 12 Orbital System (geological tectonic soma and rock strata memory)",
    "remark": null,
    "reader": "Geophysicist",
    "prose":
@@ -391,10 +443,10 @@
    "operator": "Gutenberg-Richter universality class",
    "observable": "Seismic shock distributions and rock-strata correlations",
    "line": "Gutenberg-Richter b approximately 1",
-   "levels": ["geological", "planetary"],
+   "levels": ["geological", "planetary", "orbital-system"],
    "invariant":
    "Fault geometry can be modelled as storing past rupture constraints",
-   "gid": "Tectonic Memory Propagator - fault zone memory as field pattern",
+   "gid": "Tectonic Memory Propagator — fault zone memory as field pattern",
    "gap":
    "Geophysics models rupture and memory, but the proposed bridge to somatic field language remains untested.",
    "equation": null},
@@ -411,7 +463,8 @@
    "solution":
    "Use topological invariants and winding-number language as an interpretive model for legal constraints and institutional failure.",
    "scope": "the national institutional field",
-   "scale": "Level 9 Society / City (the national institutional field)",
+   "scale":
+   "Level 9 Society / City, Regional / Institutional and Civilisational / Solar (the national institutional field)",
    "remark": null,
    "reader": "Legal Scholar",
    "prose":
@@ -421,10 +474,10 @@
    "observable":
    "Rule-of-law access, institutional blockage, and persistence of constraints",
    "line": null,
-   "levels": ["society-city"],
+   "levels": ["society-city", "regional-institutional", "civilisational-solar"],
    "invariant":
    "Rights are read as intended invariants under institutional deformation",
-   "gid": "The Rights Invariant - topological stability of the legal landscape",
+   "gid": "The Rights Invariant — topological stability of the legal landscape",
    "gap":
    "Legal theory has many accounts of rights and power, but not a settled topological model of their stability.",
    "equation": "winding-number"},
@@ -442,7 +495,7 @@
    "Use the Zoom Operator to compare field configurations across individual, dyadic, and national scales as a modelling scaffold.",
    "scope": "from the mind to the market",
    "scale":
-   "Levels 6 Whole Brain / CEMI to 9 Society / City (from the mind to the market)",
+   "4 levels, from Small Group / Crowd / Assembly to Civilisational / Solar (from the mind to the market)",
    "remark": null,
    "reader": "PPE Researcher",
    "prose":
@@ -452,9 +505,12 @@
    "Institutional stability, agent alignment, and cross-scale correlation",
    "line": null,
    "levels":
-   ["whole-brain-cemi", "human-vertebrate", "animal-swarm", "society-city"],
+   ["human-group",
+    "society-city",
+    "regional-institutional",
+    "civilisational-solar"],
    "invariant": "One proposed response grammar across the three pillars of PPE",
-   "gid": "The Unified Mandate Propagator - cross-scale institutional coupling",
+   "gid": "The Unified Mandate Propagator — cross-scale institutional coupling",
    "gap":
    "PPE lacks a single formal bridge connecting subjective well-being, market signals, and institutional rules.",
    "equation": "master-helmholtz"},
@@ -471,7 +527,8 @@
    "solution":
    "Compare potential-game Nash equilibria with Hopfield minima and treat crashes as candidate critical transitions under stated assumptions.",
    "scope": "the civilisational economic landscape",
-   "scale": "Level 9 Society / City (the civilisational economic landscape)",
+   "scale":
+   "4 levels, from Small Group / Crowd / Assembly to Civilisational / Solar (the civilisational economic landscape)",
    "remark": null,
    "reader": "Quantitative Economist",
    "prose":
@@ -480,9 +537,13 @@
    "observable":
    "Systemic risk proximity (xi -> infinity), volatility clusters, and attractor dwell times",
    "line": "Nash(G) corresponds to argmin H(e) only for potential games",
-   "levels": ["society-city"],
+   "levels":
+   ["human-group",
+    "society-city",
+    "regional-institutional",
+    "civilisational-solar"],
    "invariant": "Valuation signals may preserve structure across trades",
-   "gid": "The Market Propagator - G_price as the transmission of valuation",
+   "gid": "The Market Propagator — G as the transmission of valuation",
    "gap":
    "Some economic models idealize rational agency and under-model panic, exuberance, and herd behavior.",
    "equation": null},

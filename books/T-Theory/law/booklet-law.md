@@ -9,7 +9,7 @@ book_id: book-law
 
 {{BookletWhy}}
 
-{{BookletBody}}
+{{BookletBody booklet-law-body.md}}
 
 {{BookletFieldNotes}}
 

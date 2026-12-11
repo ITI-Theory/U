@@ -13,7 +13,8 @@ The fractal thesis as a hierarchy: the series holds its books in order (Book 0, 
 domain books); a book belongs to one of the three volumes (or none); a domain book has its cheat sheet, the
 booklet's field notes and its "why". Each sheet places its book on the dial by TTLib's level ids, never by a typed
 number: the author, 10 Dec ("bye bye yaml, hello lean"), after the sheets were found on an older 20-step ladder
-("Scale 12: National Institutional Field"; on the dial, society is level 9). Its equation is the catalogue's,
+("Scale 12: National Institutional Field"; on the dial, society is level 9). Each book's levels are its placement
+of 13 Oct (ISS-083, the fractal manifest's, on the Atlas's 31 levels; the author, 11 Dec: that placement wins). Its equation is the catalogue's,
 or a one-line tagline where the book's identity is a law, not an equation (9 Dec).
 
 Translated once (11 Dec) from Dist/PAPERS.yaml (green_id, audience, hud_*), books/T-Theory/books.yaml (why,
@@ -45,19 +46,47 @@ structure Sheet where
   remark : Option String := none
   deriving Repr
 
-/-- A level's position and name on the dial, from its id. -/
-def levelText (id : String) : String :=
-  s!"{(Levels.coordinate id).getD 0} {((Profiles.all.find? (·.id == id)).map (·.name)).getD id}"
+/-- A level's name: its profile's on the dial, else the Atlas's. -/
+def levelName (id : String) : String :=
+  match Profiles.all.find? (·.id == id) with
+  | some p => p.name
+  | none => ((Levels.atlasOnly.find? (·.id == id)).map (·.name)).getD id
 
-/-- Where a sheet works, in words, written here (the cheat sheets' SCALE and Dist's `hud_scale` print it): one level,
-a run of them, the whole dial, or off it (a book about code, not a size), each with the book's own scope. -/
+/-- A level's smallest length (a power of ten in metres), to order a book's levels by size. -/
+def lengthOf (id : String) : Int :=
+  match Levels.extent id with
+  | some e => e.lengthLo
+  | none => ((Levels.atlasOnly.find? (·.id == id)).map (·.extent.lengthLo)).getD 0
+
+/-- A level in words: "level 9 Society / City" on the dial, its name alone off it. -/
+def levelText (id : String) : String :=
+  match Levels.coordinate id with
+  | some n => s!"level {n} {levelName id}"
+  | none => levelName id
+
+/-- The first letter in capitals. -/
+def capitalised (t : String) : String :=
+  match t.toList with
+  | c :: rest => String.ofList (c.toUpper :: rest)
+  | [] => t
+
+/-- "a", "a and b", "a, b and c". -/
+def joined : List String → String
+  | [] => ""
+  | [a] => a
+  | [a, b] => s!"{a} and {b}"
+  | a :: rest => s!"{a}, {joined rest}"
+
+/-- Where a sheet works, in words, written here (the cheat sheets' SCALE and Dist's `hud_scale` print it): its levels
+from the smallest to the largest (up to three named; more as a run), the whole dial, or off it (a book about code,
+not a size), each with the book's own scope. -/
 def Sheet.scale (s : Sheet) : String :=
-  match s.levels with
-  | [] => s!"Off the dial ({s.scope})"
-  | [l] => s!"Level {levelText l} ({s.scope})"
-  | l :: rest =>
-    if s.levels == Levels.order then s!"Levels 0 to 20, the whole dial ({s.scope})"
-    else s!"Levels {levelText l} to {levelText (rest.getLast?.getD l)} ({s.scope})"
+  let sorted := s.levels.mergeSort fun a b => decide (lengthOf a ≤ lengthOf b)
+  if s.levels.isEmpty then s!"Off the dial ({s.scope})"
+  else if s.levels == Levels.atlas then s!"All 31 levels of the Atlas ({s.scope})"
+  else if s.levels == Levels.order then s!"Levels 0 to 20, the whole dial ({s.scope})"
+  else if sorted.length ≤ 3 then s!"{capitalised (joined (sorted.map levelText))} ({s.scope})"
+  else s!"{sorted.length} levels, from {levelText (sorted.headD "")} to {levelText (sorted.getLast?.getD "")} ({s.scope})"
 
 /-- A book of the series. `folder` is its source under books/T-Theory; `pdf` its build's name. -/
 structure Book where
@@ -107,9 +136,9 @@ def gateway : Book where
   volume := some 1
   sheet := some {
     reader := "The Generalist"
-    gid := "The Universal Propagator - G(x,x') at the Hubble scale"
-    levels := ["cosmic-web"]
-    scope := "the cosmological horizon"
+    gid := "The Universal Propagator — G(x,x’) at the Hubble scale"
+    levels := Levels.atlas
+    scope := "from the quantum foam to the cosmological horizon"
     equation := some "master-helmholtz"
     line := none
     operator := "Universal Green Propagator"
@@ -132,8 +161,8 @@ def physics : Book where
   volume := some 1
   sheet := some {
     reader := "Astrophysicist"
-    gid := "The Master Green's Function - (nabla^2+k^2)G=delta in relativistic field theory"
-    levels := Levels.order
+    gid := "The Master Green’s Function — (∇²+k²)G = δ in relativistic field theory"
+    levels := ["quantum-foam", "string-boundary", "nuclear", "atomic", "stellar", "galactic-disc", "galactic-halo", "galaxy-cluster", "cosmic-filaments", "cosmic-web", "observable-universe"]
     scope := "from the Planck scale to the cosmological"
     equation := some "master-helmholtz"
     line := none
@@ -156,9 +185,9 @@ def complexSystems : Book where
   volume := some 1
   sheet := some {
     reader := "Network Researcher"
-    gid := "Scale-Invariant Propagator - G invariant under RG flow"
-    levels := ["human-vertebrate", "animal-swarm", "society-city"]
-    scope := "from the organism to the national institution"
+    gid := "Scale-Invariant Propagator — G invariant under RG flow"
+    levels := ["animal-swarm", "flock", "colony-roost", "human-group", "society-city", "regional-institutional", "geological", "planetary"]
+    scope := "swarms, flocks and colonies, crowds, cities and regions, the Earth and the planet"
     equation := none
     line := some "Gs approximately Gs+1 near a renormalisation fixed point"
     operator := "Functorial Green transformation"
@@ -180,8 +209,8 @@ def formalMathematics : Book where
   volume := some 1
   sheet := some {
     reader := "Type Theorist"
-    gid := "Functorial Green's Function - category-theoretic propagator between field spaces"
-    levels := Levels.order
+    gid := "Functorial Green’s Function — category-theoretic propagator between field spaces"
+    levels := Levels.atlas
     scope := "field configurations and the type hierarchy of the levels"
     equation := none
     line := some "F : Cs -> Cs+1"
@@ -204,8 +233,8 @@ def neuroscience : Book where
   volume := some 2
   sheet := some {
     reader := "Neuroscientist"
-    gid := "The Cortical EMF Propagator - macroscopic field from synchronised neural firing"
-    levels := ["cellular-synaptic", "whole-brain-cemi"]
+    gid := "The Cortical EMF Propagator — macroscopic field from synchronised neural firing"
+    levels := ["molecular", "cellular-synaptic", "local-circuit", "whole-brain-cemi"]
     scope := "the local circuit and the whole brain"
     equation := some "scale-length"
     line := none
@@ -228,8 +257,8 @@ def consciousness : Book where
   volume := some 2
   sheet := some {
     reader := "Philosopher"
-    gid := "Conscious Percept Propagator Pole - threshold Tc (formal predicate; physical threshold open)"
-    levels := ["whole-brain-cemi"]
+    gid := "Conscious Percept Propagator Pole — threshold Tc (formal predicate; physical threshold open)"
+    levels := ["cellular-synaptic", "local-circuit", "whole-brain-cemi", "human-vertebrate"]
     scope := "the whole brain; the time axis from the Big Bang to the history of philosophy"
     equation := some "memory-convolution"
     line := none
@@ -253,8 +282,8 @@ def computerScience : Book where
   volume := some 1
   sheet := some {
     reader := "Lean 4 Engineer"
-    gid := "Affective State Propagator - computational kernel for agent field dynamics"
-    levels := []
+    gid := "Affective State Propagator — computational kernel for agent field dynamics"
+    levels := ["cellular-synaptic", "local-circuit", "animal-swarm", "flock", "human-group"]
     scope := "proof kernels, software agents, and multi-agent networks"
     equation := some "linear-update"
     line := none
@@ -278,8 +307,8 @@ def musicArts : Book where
   volume := some 3
   sheet := some {
     reader := "The Musicologist"
-    gid := "Aesthetic Field Perturbation - BRECVEMA impulse response to musical stimulus"
-    levels := ["human-vertebrate"]
+    gid := "Aesthetic Field Perturbation — BRECVEMA impulse response to musical stimulus"
+    levels := ["whole-brain-cemi", "human-vertebrate", "dyad", "human-group"]
     scope := "auditory stimulus, bodily response, memory, and affect"
     equation := some "affect-response"
     line := none
@@ -302,8 +331,8 @@ def clinicalPsychology : Book where
   volume := some 2
   sheet := some {
     reader := "Clinical Therapist"
-    gid := "Trauma-Well Resolution - escape probability from a somatic attractor basin"
-    levels := ["human-vertebrate"]
+    gid := "Trauma-Well Resolution — escape probability from a somatic attractor basin"
+    levels := ["whole-brain-cemi", "human-vertebrate", "dyad"]
     scope := "the person, the nervous system, and therapeutic time"
     equation := some "escape-probability"
     line := none
@@ -326,8 +355,8 @@ def psychiatryASD : Book where
   volume := some 2
   sheet := some {
     reader := "Psychiatrist"
-    gid := "The Pre-Verbal Manifold - structural encoding of early life experience"
-    levels := ["whole-brain-cemi", "human-vertebrate"]
+    gid := "The Pre-Verbal Manifold — structural encoding of early life experience"
+    levels := ["cellular-synaptic", "whole-brain-cemi", "human-vertebrate", "dyad"]
     scope := "the pre-verbal sensitive window and the adult phenotype"
     equation := some "developmental-weight"
     line := none
@@ -350,8 +379,8 @@ def socialScience : Book where
   volume := some 3
   sheet := some {
     reader := "The Sociologist"
-    gid := "The Social Propagator - G_ij as the interaction kernel between agents"
-    levels := ["society-city"]
+    gid := "The Social Propagator — Gᵢⱼ as the interaction kernel between agents"
+    levels := ["dyad", "human-group", "society-city", "regional-institutional"]
     scope := "community trust networks and regional identity"
     equation := some "stochastic-update"
     line := none
@@ -375,8 +404,8 @@ def geophysics : Book where
   volume := some 1
   sheet := some {
     reader := "Geophysicist"
-    gid := "Tectonic Memory Propagator - fault zone memory as field pattern"
-    levels := ["geological", "planetary"]
+    gid := "Tectonic Memory Propagator — fault zone memory as field pattern"
+    levels := ["geological", "planetary", "orbital-system"]
     scope := "geological tectonic soma and rock strata memory"
     equation := none
     line := some "Gutenberg-Richter b approximately 1"
@@ -399,8 +428,8 @@ def law : Book where
   volume := some 3
   sheet := some {
     reader := "Legal Scholar"
-    gid := "The Rights Invariant - topological stability of the legal landscape"
-    levels := ["society-city"]
+    gid := "The Rights Invariant — topological stability of the legal landscape"
+    levels := ["society-city", "regional-institutional", "civilisational-solar"]
     scope := "the national institutional field"
     equation := some "winding-number"
     line := none
@@ -423,8 +452,8 @@ def ppe : Book where
   volume := some 3
   sheet := some {
     reader := "PPE Researcher"
-    gid := "The Unified Mandate Propagator - cross-scale institutional coupling"
-    levels := ["whole-brain-cemi", "human-vertebrate", "animal-swarm", "society-city"]
+    gid := "The Unified Mandate Propagator — cross-scale institutional coupling"
+    levels := ["human-group", "society-city", "regional-institutional", "civilisational-solar"]
     scope := "from the mind to the market"
     equation := some "master-helmholtz"
     line := none
@@ -447,8 +476,8 @@ def economics : Book where
   volume := some 3
   sheet := some {
     reader := "Quantitative Economist"
-    gid := "The Market Propagator - G_price as the transmission of valuation"
-    levels := ["society-city"]
+    gid := "The Market Propagator — G as the transmission of valuation"
+    levels := ["human-group", "society-city", "regional-institutional", "civilisational-solar"]
     scope := "the civilisational economic landscape"
     equation := none
     line := some "Nash(G) corresponds to argmin H(e) only for potential games"
@@ -471,8 +500,8 @@ def values : List Value := [
 
 #guard values.map (·.value) == [15, 3]
 
-#guard law.sheet.map (·.scale) == some "Level 9 Society / City (the national institutional field)"
-#guard physics.sheet.map (·.scale) == some "Levels 0 to 20, the whole dial (from the Planck scale to the cosmological)"
+#guard law.sheet.map (·.scale) == some
+  "Level 9 Society / City, Regional / Institutional and Civilisational / Solar (the national institutional field)"
 
 theorem books_numbered : books.map (·.number) = List.range 16 := by decide
 
@@ -483,9 +512,9 @@ theorem ids_distinct : (books.map (·.id)).Nodup := by decide
 /-- Every book's volume is one of the three. -/
 theorem volumes_exist : books.all (fun b => b.volume.all fun v => volumes.any (·.number == v)) = true := by decide
 
-/-- Every sheet's levels are on the dial. -/
-theorem levels_on_dial :
-    books.all (fun b => b.sheet.all fun s => s.levels.all (Levels.order.contains ·)) = true := by decide
+/-- Every sheet's levels are the Atlas's (the dial's 21 and ten more). -/
+theorem levels_in_atlas :
+    books.all (fun b => b.sheet.all fun s => s.levels.all (Levels.atlas.contains ·)) = true := by decide
 
 /-- Every sheet's equation is in the catalogue. -/
 theorem equations_catalogued :

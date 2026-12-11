@@ -9,7 +9,7 @@ book_id: book-physics
 
 {{BookletWhy}}
 
-{{BookletBody}}
+{{BookletBody booklet-physics-body.md}}
 
 {{BookletFieldNotes}}
 

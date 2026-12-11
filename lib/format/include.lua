@@ -8,7 +8,7 @@
 --   {{AddFile path}}        a file's blocks, relative to the document
 --   {{AddSection file#id}}  one section (a header with that id, down to the next of its level) or fenced div
 --   {{BookletBody}}         the cheat sheets' shared body (booklet/booklet_body.md), as a div of class booklet-body,
---                           which macros.lua lays out
+--                           which macros.lua lays out; {{BookletBody file}} a domain sheet's own body (ISS-169)
 
 local path = require "pandoc.path"
 local system = require "pandoc.system"
@@ -147,9 +147,10 @@ local function add_section(spec)
   return result
 end
 
-local function booklet_body()
+local function booklet_body(file)
   local input = PANDOC_STATE.input_files[1]
-  local body_path = path.normalize(path.join({ path.directory(input), "..", "booklet", "booklet_body.md" }))
+  local body_path = file ~= "" and path.normalize(path.join({ path.directory(input), file }))
+    or path.normalize(path.join({ path.directory(input), "..", "booklet", "booklet_body.md" }))
   local handle, message = io.open(body_path)
   if not handle then
     error("Cannot read shared booklet body " .. body_path .. ": " .. message)
@@ -167,5 +168,6 @@ function Para(element)
   if file then return add_file(file) end
   local section = text:match("^{{AddSection%s+(.+)}}$")
   if section then return add_section(section) end
-  if text == "{{BookletBody}}" then return booklet_body() end
+  local body = text:match("^{{BookletBody%s*(.-)%s*}}$")
+  if body then return booklet_body(body) end
 end

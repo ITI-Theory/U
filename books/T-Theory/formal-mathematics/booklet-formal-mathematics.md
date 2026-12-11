@@ -9,7 +9,7 @@ book_id: book-mathematics
 
 {{BookletWhy}}
 
-{{BookletBody}}
+{{BookletBody booklet-formal-mathematics-body.md}}
 
 {{BookletFieldNotes}}
 
