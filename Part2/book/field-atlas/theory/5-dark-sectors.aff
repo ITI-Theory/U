@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/atlas-theory-5.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "atlas-theory-5" "The Field Atlas: Dark sectors" document "BOOK"
-  source "Part2/book/field-atlas/theory/5-dark-sectors.md" frozen "f294c1a" blob "0e725c20e00d72af2834abb79b68bf08e5850e97"
+  source "Part2/book/field-atlas/theory/5-dark-sectors.md" frozen "4435a7f7" blob "4d7515621411b6a5b3384d629a9dd8a02ede0c3c"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/atlas-theory-5.yaml"
 
   claim D1

@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-physics.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-physics" "[T]-Theory: Physics" document "BOOK-physics"
-  source "books/T-Theory/physics/book-physics.md" frozen "c305b5a9" blob "668134ecf4c41a3f092cfaf423e6a69477fda755"
+  source "books/T-Theory/physics/book-physics.md" frozen "4435a7f7" blob "588876339a895d940be8a92fc027040dbea30e00"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-physics.yaml"
 
   claim Y1

@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-course-ch08.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-course-ch08" "[T]-Theory: A Course, Two People and Groups" document "COURSE"
-  source "Part2/book/field-atlas-textbook/chapters/08-two-people-groups.md" frozen "c305b5a9" blob "9437621d550a6493bb05836063ce368a62744bbe"
+  source "Part2/book/field-atlas-textbook/chapters/08-two-people-groups.md" frozen "4435a7f7" blob "aab788ff6793adea15f9a9ab880a98279e92eae9"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-ch08.yaml"
 
   claim G1

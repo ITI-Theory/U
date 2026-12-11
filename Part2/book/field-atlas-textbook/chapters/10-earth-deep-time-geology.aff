@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-course-ch10.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-course-ch10" "[T]-Theory: A Course, The Earth" document "COURSE"
-  source "Part2/book/field-atlas-textbook/chapters/10-earth-deep-time-geology.md" frozen "906f8962" blob "5fc36823f8a3637932c3b167670bd361ef689085"
+  source "Part2/book/field-atlas-textbook/chapters/10-earth-deep-time-geology.md" frozen "4435a7f7" blob "da8d32871b0a131c4eeaf658edea65227de31eae"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-ch10.yaml"
 
   claim E1

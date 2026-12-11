@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-cheatsheet.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-cheatsheet" "[T]-Theory Cheatsheet" document "CS1"
-  source "books/T-Theory/booklet/booklet_body.md" frozen "608dcbe2" blob "21fb30ca4be63068f77170d7bd4ffd5cf17f550b"
+  source "books/T-Theory/booklet/booklet_body.md" frozen "4435a7f7" blob "7a459ef32484496db7c3394f6e9b1b6583cf4eed"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-cheatsheet.yaml"
 
   claim CS1
@@ -65,7 +65,7 @@ affidavit "ttheory-cheatsheet" "[T]-Theory Cheatsheet" document "CS1"
     disposition "open (USC fishing, 27 Nov)"
 
   claim CS10
-    quote "**Somatic Memory Kernel:** $K(\\tau) = K_0\\,e^{-\\tau/\\tau_m}\\,\\theta(\\tau)$. Euclidean: the correlation, $\\tau_m = 1/kv_s$. Real time: needs damping $\\gamma\\partial_t\\Phi$, then $\\tau_m = 2/\\gamma$." lines [40, 41] kind ledger
+    quote "**Somatic Memory Kernel:** {{Eq kernel-memory}}. Euclidean: the correlation, $\\tau_m = 1/kv_s$. Real time: needs damping $\\gamma\\partial_t\\Phi$, then $\\tau_m = 2/\\gamma$." lines [40, 41] kind ledger
     finding "the memory kernel is not a solution of the master equation as written (it needs the opposite sign of k² or a damping term); the equation oscillates in time at ω = kv; e^{-τ/τₘ} is the field's Euclidean (imaginary-time) correlation (kernel_euclidean), right in P14's setting, not a real-time memory The sheet now says both: the Euclidean correlation (tau_m = 1/k v_s) and, in real time, a damping term (tau_m = 2/gamma); TTLib keeps the two kernels apart (eqKernelEuclidean, eqKernelMemory)."
     consistent label kernelVerified
     ledger "sherlock/Fishing/KleinGordon.lean (kernel_not_mode, dispersion, kernel_euclidean); ISS-126"

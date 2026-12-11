@@ -4,7 +4,7 @@
 -- Translated from registry/affidavits/ttheory-background.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-background" "[T]-Theory: Background" document "BACKGROUND"
-  source "books/T-Theory/background/book-background.md" frozen "869effe0" blob "daa9ab23d58509963ab807d21a49b9d1e15cf944"
+  source "books/T-Theory/background/book-background.md" frozen "4435a7f7" blob "12f4229da9c7dacb3ac603e26ab5783cc0de55e5"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-background.yaml"
 
   claim B1

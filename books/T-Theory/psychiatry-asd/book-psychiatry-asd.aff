@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-psychiatry-asd.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-psychiatry-asd" "[T]-Theory: Rewiring" document "BOOK-psychiatry-asd"
-  source "books/T-Theory/psychiatry-asd/book-psychiatry-asd.md" frozen "869effe0" blob "751611b80da5925a9f510641371d06d9b8d798b2"
+  source "books/T-Theory/psychiatry-asd/book-psychiatry-asd.md" frozen "4435a7f7" blob "e3c2441148ef9407dac5a51c8a856edfdb0d494a"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-psychiatry-asd.yaml"
 
   claim R1
