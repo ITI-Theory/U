@@ -9,7 +9,7 @@ book_id: book-philosophy
 
 {{BookletWhy}}
 
-{{BookletBody}}
+{{BookletBody booklet-philosophy-body.md}}
 
 {{BookletFieldNotes}}
 

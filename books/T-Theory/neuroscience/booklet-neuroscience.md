@@ -9,7 +9,7 @@ book_id: book-neuroscience
 
 {{BookletWhy}}
 
-{{BookletBody}}
+{{BookletBody booklet-neuroscience-body.md}}
 
 {{BookletFieldNotes}}
 
