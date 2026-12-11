@@ -55,6 +55,7 @@ import TTLib.Books.PsychiatryASD
 import TTLib.Books.SocialScience
 import TTLib.Books.Philosophy
 import TTLib.Books.Background
+import TTLib.Books.Works
 import TTLib.Core
 import TTLib.Course
 import TTLib.Machine.Atlas
@@ -172,7 +173,9 @@ the book's own evidence labels against the computed states (`TTLib.Labels`).
 * `TTLib.Books.PsychiatryASD`: psychiatry and autism.
 * `TTLib.Books.SocialScience`: social science (row 5 in `.Dyadic`, apart: DyadicField).
 * `TTLib.Books.Philosophy`: philosophy, Appendix A (rows 36-37 in `.Dyadic`, apart: DyadicField).
-* `TTLib.Books.Background`: Book 0, each entry's verdict and label.
+* `TTLib.Books.Background`: Background, the course's companion (not of the Fractal Thesis), each entry's verdict and label.
+* `TTLib.Books.Works`: [T]-Theory's books outside the Fractal Thesis (the Atlas, the course, Background, the Gallery,
+  the art programme), and the counts of all its books.
 
 Each book's counts are its `#labels` line, not copied here.
 

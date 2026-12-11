@@ -51,15 +51,17 @@ async function built(url) {
 async function main() {
   const data = await fetch('./model/library.json').then(r => r.json());
   const items = data.items;
-  let shelf = ['books', 'papers'].includes(params.get('shelf')) ? params.get('shelf') : 'all';
+  let shelf = ['books', 'works', 'papers'].includes(params.get('shelf')) ? params.get('shelf') : 'all';
+  // the shelves (the author, 11 Dec): the Fractal Thesis (Book 0 to 15), [T]-Theory's other books, the papers
+  const SHELF_KIND = { books: 'book', works: 'work', papers: 'paper' };
   $('lb-find').value = params.get('find') ?? '';
   function draw() {
     const q = $('lb-find').value.trim().toLowerCase();
-    const shown = items.filter(i => (shelf === 'all' || (shelf === 'books') === (i.kind === 'book'))
+    const shown = items.filter(i => (shelf === 'all' || i.kind === SHELF_KIND[shelf])
       && (!q || `${i.id} ${i.title} ${i.discipline} ${i.abstract}`.toLowerCase().includes(q)));
     $('lb-shelf').innerHTML = shown.map(i => `<button type="button" class="lb-book" data-id="${esc(i.id)}" title="${esc(i.title)}">${coverSvg(i)}</button>`).join('')
       || '<p class="lb-none">nothing on this shelf says that</p>';
-    $('lb-count').textContent = `${shown.length} of ${items.length}: ${items.filter(i => i.kind === 'book').length} books, ${items.filter(i => i.kind === 'paper').length} papers`;
+    $('lb-count').textContent = `${shown.length} of ${items.length}: the Fractal Thesis's ${items.filter(i => i.kind === 'book').length} books, ${items.filter(i => i.kind === 'work').length} other books, ${items.filter(i => i.kind === 'paper').length} papers`;
     for (const b of document.querySelectorAll('[data-shelf]')) b.classList.toggle('off', b.dataset.shelf !== shelf);
     const qs = new URLSearchParams(location.search);
     shelf === 'all' ? qs.delete('shelf') : qs.set('shelf', shelf);
@@ -69,9 +71,9 @@ async function main() {
   async function open(id) {
     const i = items.find(x => x.id === id);
     if (!i) return;
-    const [html, pdf] = await Promise.all([built(`./${i.html}`), i.pdf ? built(`./${i.pdf}`) : false]);
+    const [html, pdf] = await Promise.all([i.html ? built(`./${i.html}`) : false, i.pdf ? built(`./${i.pdf}`) : false]);
     $('lb-card').innerHTML = `<div class="lb-cover">${coverSvg(i)}</div><h2>${esc(i.title)}</h2>`
-      + `<p class="lb-meta">${esc(i.kind === 'book' ? 'BOOK' : i.id)} · ${esc(i.discipline)}${i.level ? ` · ${esc(i.level)}` : ''}${i.status ? ` · ${esc(i.status.replace(/-/g, ' '))}` : ''}</p>`
+      + `<p class="lb-meta">${esc(i.kind === 'book' ? 'THE FRACTAL THESIS' : i.kind === 'work' ? 'A BOOK OF [T]-THEORY' : i.id)} · ${esc(i.discipline)}${i.level ? ` · ${esc(i.level)}` : ''}${i.status ? ` · ${esc(i.status.replace(/-/g, ' '))}` : ''}</p>`
       + `<p class="lb-abstract">${i.abstract ? withMath(i.abstract) : 'no abstract in its source'}</p>`
       + `<p class="lb-acts">${html ? `<button type="button" data-read="${esc(i.html)}">READ HERE</button>` : `<span title="build it: ${i.kind === 'book' ? 'make -C books/T-Theory html-all' : 'make papers-html'}">READ HERE: not built on this machine</span>`}`
       + `${pdf ? ` <button type="button" data-read="${esc(i.pdf)}">PDF HERE</button> <a href="./${esc(i.pdf)}" target="_blank" rel="noopener">PDF ↗</a>` : ''}`

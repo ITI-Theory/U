@@ -25,7 +25,7 @@ a name that ran the two together.)
 ## The Fractal Thesis's books
 
 Their numbers, titles, readers, placements and volumes are TTLib's (`TTLib/data/books.json`, written by `make ttlib`);
-the documents cite them (`{{Book <folder>}}`, `{{Book <folder> | form=number}}`). `make help` in this directory lists
+the documents cite them by folder (the `Book` macro; `form=number` for its number). `make help` in this directory lists
 the builds: each book, its cheat sheet, the volumes and the omnibus.
 
 ## What the domain books are NOT

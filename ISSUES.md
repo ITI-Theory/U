@@ -14117,8 +14117,75 @@ repair the 3-form is carried, as the vacuum, so the claim is the bosonic structu
       nowhere "proved"); the identification itself interpretive. Physlib has no worldsheet (its string theory is F-theory
       SU(5)) but has `ClassicalMechanics.HarmonicOscillator` and `DampedHarmonicOscillator`: tie `greens_fn_is_SHO` and
       `Fishing.KleinGordon.damped` to them, so the oscillators are Physlib's, not ours.
-- [ ] The key-claim places: the Gateway cheat sheet's panel, the Gateway book, the website's front page, P11, P20, the
+- [x] The key-claim places: the Gateway cheat sheet's panel, the Gateway book, the website's front page, P11, P20, the
       thesis preamble; the Computer Science book (interface and implementation) and Formal Mathematics (the instance).
-- [ ] The rest of the 24 documents with "isomorph..." (about 130 places), each read, not replaced: "isomorphic" kept
-      for the dimensions only.
+      (11 Dec 19:xx, Copilot) Done, with the Philosophy book, README, P20's Zenodo description and the Gateway sheet's
+      opening line (TTLib's Series); P11's abstract (the splash) also drops "a structural derivation" for the string:
+      a reading, interpretive.
+- [x] The rest of the 24 documents with "isomorph..." (about 130 places), each read, not replaced: "isomorphic" kept
+      for the dimensions only. (11 Dec, Copilot) Most were already qualified ("a type/product isomorphism, not physical
+      compactification"); the top-down ones changed ("derived from M-theory compactification", "compactified from
+      M-theory", the opening's "organised through M-theory compactification assumptions").
 - [ ] Affidavits re-frozen; the release build again.
+
+## ISS-175: What [T]-Theory is: the programme, its works and its names, once, in TTLib — OPEN
+{{Tags area.ttlib, area.books, area.app}}
+{{Fields date.created=2026-12-11, date.start=2026-12-11, date.end=, epic=ISS-132-big-bang}}
+
+**The author, 11 Dec 19:3x-20:0x:** "16 books, arent there more?"; "the fractal thesis (FT), the 0-15 ... they are all
+part of t-theory, but not the FT"; on the names: "i started with 3 papers, thought, write a thesis ... it grew ... it
+became clear the thesis itself was fractal ... then ... an entire research programme ... chinese whispers ... fractal
+thesis + research programme -> Fractal programme ... except the programme itself is not fractal"; "papers registry ->
+lean"; "makes sense to have a central 'what is t-t' ... not necessarily an abstract for a paper, but should live in
+ttlib".
+
+**Found (Copilot):** his word was always "fractal thesis" (8 Aug, 6 Oct, 27 Nov); "Fractal Programme" was the agent's
+(commits of 8-9 Aug), fusing thesis and programme. **DECIDED (10/10):** [T]-Theory is the research programme; the
+papers; the Fractal Thesis (Books 0 to 15, three volumes); the other books; TTLib, USM, USC.
+
+- [x] The rename, everywhere it meant Books 0 to 15 (U and Dist; the history kept where it is history: Dist's release
+      log, Lulu's 13 Oct entry, the Gallery's room of 8-9 August "then called the Fractal Programme"); PROGRAMME.md
+      rewritten as the programme's map; the opening's book table cites TTLib (`{{Book <f> | form=number}}`, new).
+- [x] The other books in Lean: TTLib/Books/Works.lean (the Atlas, the course, Background, the Gallery, the art
+      programme; `works.json`; `{{Val thesis-books}}` 16, `{{Val other-books}}` 5, `{{Val all-books}}` 21); the Library's
+      three shelves (THE FRACTAL THESIS, OTHER BOOKS, PAPERS).
+- [ ] What [T]-Theory is, once in TTLib: the statement and the key claims (each its words, its label, its Lean
+      witness), cited by `{{Claim id}}`; the splash shows them (not P11's abstract), as do the home page, the Gateway and
+      PROGRAMME.md.
+- [ ] AUTHOR (desk): *[T]-Theory: A Cultural Field Phenomenon* (Part2/book/t-theory) has no build: a book of the
+      release, or a draft?
+
+## ISS-176: The Fractal Thesis's books, written for their domains (one voice, a thesis each) — OPEN
+{{Tags area.books, area.ttlib}}
+{{Fields date.created=2026-12-11, date.start=2026-12-11, date.end=, epic=ISS-132-big-bang}}
+
+**Found (Copilot, 11 Dec):** but for Philosophy, The Evolution and Background, each book is 63-83% reprinted papers (86
+`{{AddPaper}}`; P1 in 12 books, P4 in 10); its own text 12,000-17,000 words. **The author, 20:0x:** "one good reason to
+write out in domain language is that it just makes it better ... otherwise two languages/styles per book ... the big
+reason to rewrite is to make the book real ... a thesis requires something different ... now we have ttlib, we can make
+it quite safe ... i am game to do this, but step by step ... if i miss monday, so what ... lets go for gold".
+
+**The approach:** each book states its thesis (a TTLib claim with its witness) and argues it in its domain's language;
+the papers are its evidence, cited by DOI and in the Library, not reprinted; facts cited from TTLib (equations, values,
+levels, dates, key claims); its Lean model (TTLib/Books/<Domain>.lean) checks the chapters; affidavits and the checks
+as for every document. One book first, read by the author, then the rest.
+
+- [ ] The pilot: Geophysics (its operator decided 11 Dec): the thesis as a TTLib claim, the chapters, the papers cited,
+      the checks passing. AUTHOR: read it; then the cost per book is known.
+- [ ] The other thirteen domain books (and the Gateway), one by one, each read.
+
+## ISS-177: Low-level claims audited against Lean and outside libraries — OPEN
+{{Tags area.sherlock, area.ttlib}}
+{{Fields date.created=2026-12-11, date.start=, date.end=, epic=ISS-132-big-bang}}
+
+**The author, 11 Dec 20:xx:** "better bad news now than later ... these are low level claims, can we do similar
+elsewhere?" Copilot's four, in this order, each a Lean report that fails on a contradiction and prints findings:
+
+- [ ] Axioms against labels: each witnessed claim's axioms (Lean's own three, or the programme's 33); a
+      `kernel-verified` claim resting on a programme axiom is `derived-under-assumptions` (VERIFICATION says 0 such).
+- [ ] Refuted or open claims still called proved: a document sentence naming such a claim's theorem with a strong verb
+      (proves, derives, shows, establishes, isomorphic, equivalent).
+- [ ] Our definitions against Physlib and Mathlib: `greens_fn_is_SHO` and `Fishing.KleinGordon.damped` against Physlib's
+      harmonic and damped oscillators (MTheoryIsomorphism's SomaticOscillator already is Physlib's); then wave,
+      Klein-Gordon, Coulomb and Yukawa, FLRW where Physlib has them.
+- [ ] Big names, small proofs: each witnessed claim's proof size against its text's promise.

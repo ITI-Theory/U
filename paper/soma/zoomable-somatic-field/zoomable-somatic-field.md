@@ -14,7 +14,8 @@ abstract: |
   identification is that the Simple Harmonic Oscillator required by string
   theory at each worldsheet point can be read as the Green's function of the
   field substrate: the system's impulse response. This reframes the ontological
-  puzzle of the vibrating string as a structural derivation within the model.
+  puzzle of the vibrating string as a reading within the model (interpretive):
+  the string is what the field answers when it is poked.
 
   The architecture decomposes an eleven-dimensional configuration space into
   four canonical subspaces — Spacetime ($4D$), Propagator ($3D$), Limbic

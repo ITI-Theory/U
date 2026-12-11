@@ -564,8 +564,8 @@ collections:
 
   - id: C2
     slug: ttheory-fractal-programme
-    title: "[T]-Theory: The Complete Fractal Programme — Fifteen Domain Books on the Universal Somatic Field"
-    discipline: "Fractal Programme collection"
+    title: "[T]-Theory: The Complete Fractal Thesis — Fifteen Domain Books on the Universal Somatic Field"
+    discipline: "Fractal Thesis collection"
     level: "masters-phd"
     doi: "10.5281/zenodo.21873721"
     zenodo_version_doi: "10.5281/zenodo.21873722"
@@ -583,13 +583,13 @@ collections:
     lulu_spine_author: "Alistair Johnson"
     lulu_linen: Black
     lulu_foil: Gold
-    lulu_title: "[T]-Theory: The Complete Fractal Programme"
+    lulu_title: "[T]-Theory: The Complete Fractal Thesis"
     lulu_category: "Science & Medicine"
 
   - id: C2-vol1
     slug: ttheory-vol1-cosmos-matter
-    title: "[T]-Theory: The Fractal Programme — Volume I: Cosmos and Matter"
-    discipline: "Fractal Programme collection"
+    title: "[T]-Theory: The Fractal Thesis — Volume I: Cosmos and Matter"
+    discipline: "Fractal Thesis collection"
     level: "masters-phd"
     doi: ~
     status: pending-upload
@@ -605,13 +605,13 @@ collections:
     lulu_spine_author: "Alistair Johnson"
     lulu_linen: Black
     lulu_foil: Gold
-    lulu_title: "[T]-Theory: The Fractal Programme — Volume I: Cosmos and Matter"
+    lulu_title: "[T]-Theory: The Fractal Thesis — Volume I: Cosmos and Matter"
     lulu_category: "Science & Medicine"
 
   - id: C2-vol2
     slug: ttheory-vol2-mind-body
-    title: "[T]-Theory: The Fractal Programme — Volume II: Mind and Body"
-    discipline: "Fractal Programme collection"
+    title: "[T]-Theory: The Fractal Thesis — Volume II: Mind and Body"
+    discipline: "Fractal Thesis collection"
     level: "masters-phd"
     doi: ~
     status: pending-upload
@@ -627,13 +627,13 @@ collections:
     lulu_spine_author: "Alistair Johnson"
     lulu_linen: Black
     lulu_foil: Gold
-    lulu_title: "[T]-Theory: The Fractal Programme — Volume II: Mind and Body"
+    lulu_title: "[T]-Theory: The Fractal Thesis — Volume II: Mind and Body"
     lulu_category: "Science & Medicine"
 
   - id: C2-vol3
     slug: ttheory-vol3-culture-society
-    title: "[T]-Theory: The Fractal Programme — Volume III: Culture and Society"
-    discipline: "Fractal Programme collection"
+    title: "[T]-Theory: The Fractal Thesis — Volume III: Culture and Society"
+    discipline: "Fractal Thesis collection"
     level: "masters-phd"
     doi: ~
     status: pending-upload
@@ -649,7 +649,7 @@ collections:
     lulu_spine_author: "Alistair Johnson"
     lulu_linen: Black
     lulu_foil: Gold
-    lulu_title: "[T]-Theory: The Fractal Programme — Volume III: Culture and Society"
+    lulu_title: "[T]-Theory: The Fractal Thesis — Volume III: Culture and Society"
     lulu_category: "Science & Medicine"
 
   - id: CS1
@@ -679,7 +679,7 @@ collections:
     spine_code: EVOLUTION
     book_number: 0
 
-# ── Fractal Programme: the domain books ──────────────────────────────────────
+# ── Fractal Thesis: the domain books ──────────────────────────────────────
 
   - id: C2-book-01
     slug: ttheory-book-gateway

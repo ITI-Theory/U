@@ -1683,10 +1683,16 @@ def write_library() -> None:
                       "discipline": sheet.get("reader", ""), "level": sheet.get("scale", ""), "doi": e.get("doi"),
                       "status": e.get("status", ""), "pdf": f"dist/{e['file']}" if e.get("file") else None,
                       "html": f"bld/books/{b['pdf']}.html", "abstract": clean(sheet.get("prose"))[:1200]})
+    # [T]-Theory's other books (TTLib/data/works.json: the Atlas, the course, Background, the Gallery, the art
+    # programme): on their own shelf, not the Fractal Thesis's; one with no build is listed, its editions null
+    for w in json.loads((REPO_ROOT / "TTLib" / "data" / "works.json").read_text(encoding="utf-8")):
+        items.append({"id": w["id"], "kind": "work", "section": "works", "slug": w["id"], "title": w["title"],
+                      "discipline": w["kind"], "level": "", "doi": None, "status": "" if w["pdf"] else "not built",
+                      "pdf": w["pdf"], "html": w["html"], "abstract": w["subtitle"]})
     out = APP_ROOT / "public" / "model" / "library.json"
-    out.write_text(json.dumps({"source": "Dist/PAPERS.yaml, the papers' front matter, TTLib/data/books.json (scripts/generate.py)",
+    out.write_text(json.dumps({"source": "Dist/PAPERS.yaml, the papers' front matter, TTLib/data/books.json and works.json (scripts/generate.py)",
                                "items": items}, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
-    print(f"library: {sum(i['kind'] == 'paper' for i in items)} papers, {sum(i['kind'] == 'book' for i in items)} books -> {out.relative_to(APP_ROOT)}")
+    print(f"library: {sum(i['kind'] == 'paper' for i in items)} papers, {sum(i['kind'] == 'book' for i in items)} books of the Fractal Thesis, {sum(i['kind'] == 'work' for i in items)} other books -> {out.relative_to(APP_ROOT)}")
 
 
 def write_help() -> None:

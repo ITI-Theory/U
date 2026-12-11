@@ -1,5 +1,5 @@
 {
- "source": "Dist/PAPERS.yaml, the papers' front matter, TTLib/data/books.json (scripts/generate.py)",
+ "source": "Dist/PAPERS.yaml, the papers' front matter, TTLib/data/books.json and works.json (scripts/generate.py)",
  "items": [
   {
    "id": "P1",
@@ -153,7 +153,7 @@
    "status": "needs-new-version",
    "pdf": "dist/papers/zoomable-somatic-field.pdf",
    "html": "bld/papers/zoomable-somatic-field.html",
-   "abstract": "We present the Zoomable Universal Somatic Field (zUSF), a scale-invariant field-theoretic architecture in which a single structural equation — the Helmholtz Green's function $(\\nabla^2 + k^2)\\,G(\\mathbf{x},\\mathbf{x}') = -\\delta(\\mathbf{x}-\\mathbf{x}')$ — governs field propagation across twenty-one scale levels, from quantum foam ($10^{-35}$ m) to the observable universe ($10^{26}$ m). The central identification is that the Simple Harmonic Oscillator required by string theory at each worldsheet point can be read as the Green's function of the field substrate: the system's impulse response. This reframes the ontological puzzle of the vibrating string as a structural derivation within the model. The architecture decomposes an eleven-dimensional configuration space into four canonical subspaces — Spacetime ($4D$), Propagator ($3D$), Limbic Axis ($1D$), Cortex ($3D$) — whose product, built bottom up, implements heterotic M-theory's bosonic structure (a Lean instance: the limbic axis as Hořava-Witten's interval, the metric and the 3-form carried, the gravitino truncated; isomorphic in the dimensions alone, not a physical identity). The Zoom Operator $\\Lambda$ is formalised as a dependen"
+   "abstract": "We present the Zoomable Universal Somatic Field (zUSF), a scale-invariant field-theoretic architecture in which a single structural equation — the Helmholtz Green's function $(\\nabla^2 + k^2)\\,G(\\mathbf{x},\\mathbf{x}') = -\\delta(\\mathbf{x}-\\mathbf{x}')$ — governs field propagation across twenty-one scale levels, from quantum foam ($10^{-35}$ m) to the observable universe ($10^{26}$ m). The central identification is that the Simple Harmonic Oscillator required by string theory at each worldsheet point can be read as the Green's function of the field substrate: the system's impulse response. This reframes the ontological puzzle of the vibrating string as a reading within the model (interpretive): the string is what the field answers when it is poked. The architecture decomposes an eleven-dimensional configuration space into four canonical subspaces — Spacetime ($4D$), Propagator ($3D$), Limbic Axis ($1D$), Cortex ($3D$) — whose product, built bottom up, implements heterotic M-theory's bosonic structure (a Lean instance: the limbic axis as Hořava-Witten's interval, the metric and the 3-form carried, the gravitino truncated; isomorphic in the dimensions alone, not a physical identity)."
   },
   {
    "id": "P12",
@@ -454,8 +454,8 @@
    "kind": "paper",
    "section": "collections",
    "slug": "ttheory-fractal-programme",
-   "title": "[T]-Theory: The Complete Fractal Programme — Fifteen Domain Books on the Universal Somatic Field",
-   "discipline": "Fractal Programme collection",
+   "title": "[T]-Theory: The Complete Fractal Thesis — Fifteen Domain Books on the Universal Somatic Field",
+   "discipline": "Fractal Thesis collection",
    "level": "masters-phd",
    "doi": "10.5281/zenodo.21873721",
    "status": "needs-new-version",
@@ -468,8 +468,8 @@
    "kind": "paper",
    "section": "collections",
    "slug": "ttheory-vol1-cosmos-matter",
-   "title": "[T]-Theory: The Fractal Programme — Volume I: Cosmos and Matter",
-   "discipline": "Fractal Programme collection",
+   "title": "[T]-Theory: The Fractal Thesis — Volume I: Cosmos and Matter",
+   "discipline": "Fractal Thesis collection",
    "level": "masters-phd",
    "doi": null,
    "status": "pending-upload",
@@ -482,8 +482,8 @@
    "kind": "paper",
    "section": "collections",
    "slug": "ttheory-vol2-mind-body",
-   "title": "[T]-Theory: The Fractal Programme — Volume II: Mind and Body",
-   "discipline": "Fractal Programme collection",
+   "title": "[T]-Theory: The Fractal Thesis — Volume II: Mind and Body",
+   "discipline": "Fractal Thesis collection",
    "level": "masters-phd",
    "doi": null,
    "status": "pending-upload",
@@ -496,8 +496,8 @@
    "kind": "paper",
    "section": "collections",
    "slug": "ttheory-vol3-culture-society",
-   "title": "[T]-Theory: The Fractal Programme — Volume III: Culture and Society",
-   "discipline": "Fractal Programme collection",
+   "title": "[T]-Theory: The Fractal Thesis — Volume III: Culture and Society",
+   "discipline": "Fractal Thesis collection",
    "level": "masters-phd",
    "doi": null,
    "status": "pending-upload",
@@ -742,6 +742,76 @@
    "pdf": "dist/papers/book-economics.pdf",
    "html": "bld/books/book-economics.html",
    "abstract": "Markets exchange goods, signals, and affective expectations. [T]-Theory models economic systems as high-scale fields where prices propagate valuation and stability can be studied as attractor residence."
+  },
+  {
+   "id": "atlas",
+   "kind": "work",
+   "section": "works",
+   "slug": "atlas",
+   "title": "[T]-Theory: Field Atlas",
+   "discipline": "atlas",
+   "level": "",
+   "doi": null,
+   "status": "",
+   "pdf": "bld/atlas/field-atlas-a3.pdf",
+   "html": null,
+   "abstract": "The Wave That Is Always There"
+  },
+  {
+   "id": "course",
+   "kind": "work",
+   "section": "works",
+   "slug": "course",
+   "title": "[T]-Theory: A Course",
+   "discipline": "course",
+   "level": "",
+   "doi": null,
+   "status": "",
+   "pdf": "bld/textbook/ttheory-course.pdf",
+   "html": null,
+   "abstract": "Fields, response and scale, from the atom to the cosmos"
+  },
+  {
+   "id": "background",
+   "kind": "work",
+   "section": "works",
+   "slug": "background",
+   "title": "[T]-Theory: Background",
+   "discipline": "companion",
+   "level": "",
+   "doi": null,
+   "status": "",
+   "pdf": "bld/books/book-background.pdf",
+   "html": null,
+   "abstract": "The course's companion: what to know first"
+  },
+  {
+   "id": "gallery",
+   "kind": "work",
+   "section": "works",
+   "slug": "gallery",
+   "title": "A Gallery of Thoughts",
+   "discipline": "gallery",
+   "level": "",
+   "doi": null,
+   "status": "",
+   "pdf": "bld/gallery/gallery-of-thoughts-a3.pdf",
+   "html": null,
+   "abstract": "The theory as pictures, room by room"
+  },
+  {
+   "id": "cultural",
+   "kind": "work",
+   "section": "works",
+   "slug": "cultural",
+   "title": "[T]-Theory: A Cultural Field Phenomenon",
+   "discipline": "art",
+   "level": "",
+   "doi": null,
+   "status": "not built",
+   "pdf": null,
+   "html": null,
+   "abstract": "From Tensor to Trance: The Art Programme of Soma-Field Research"
   }
  ]
 }

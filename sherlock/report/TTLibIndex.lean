@@ -8,6 +8,7 @@ import TTLib.Concepts
 import TTLib.History
 import TTLib.Papers.Registry
 import TTLib.Books.Series
+import TTLib.Books.Works
 
 /-!
 # Where TTLib is cited (ISS-168)
@@ -99,7 +100,7 @@ def known (k : String) : List String :=
   match k with
   | "Eq" => catalogue.map (·.id)
   | "Level" => Levels.atlas
-  | "Val" => (values ++ Papers.values ++ Mode.values ++ Books.Series.values).map (·.id)
+  | "Val" => (values ++ Papers.values ++ Mode.values ++ Books.Series.values ++ Books.Works.values).map (·.id)
   | "When" => History.events.map (·.id)
   | "Book" => Books.Series.books.map (·.folder)
   | _ => []
