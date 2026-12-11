@@ -83,7 +83,8 @@ instance [h : Witness Papers.P2.cRecap] : Witness cEnergy := .of h.proof
 
 def cThreshold : Claim where
   id := "P9.threshold"
-  text := "Mode i crosses into conscious experience when its amplitude exceeds threshold θ."
+  text := "In the model, mode i is perceived exactly when its amplitude exceeds threshold θ (P1's threshold); the \
+    model reads the crossing as conscious experience, a definition, not a measurement."
   statement := ∀ n (es ec : Fin n → ℝ), (∀ i, 0 ≤ es i) → ∀ (θ : ℝ) (i : Fin n),
     Papers.P1.Perceived (fun _ => θ) (fun j => max (es j) (ec j)) i ↔ θ < max (es i) (ec i)
 

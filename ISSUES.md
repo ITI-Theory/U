@@ -14256,7 +14256,23 @@ elsewhere?" Copilot's four, in this order, each a Lean report that fails on a co
       (proves, derives, shows, establishes, isomorphic, equivalent).
       (11 Dec 23:4x) The same report: 3 findings (the formal-mathematics book naming `W8ℝ`), read and honest, recorded
       in the report; the papers: none.
-- [ ] Our definitions against Physlib and Mathlib: `greens_fn_is_SHO` and `Fishing.KleinGordon.damped` against Physlib's
+- [x] Our definitions against Physlib and Mathlib: `greens_fn_is_SHO` and `Fishing.KleinGordon.damped` against Physlib's
       harmonic and damped oscillators (MTheoryIsomorphism's SomaticOscillator already is Physlib's); then wave,
       Klein-Gordon, Coulomb and Yukawa, FLRW where Physlib has them.
+      (11 Dec 23:5x, Copilot) Started: sherlock/Fishing/PhyslibTies.lean, P10's damped rest mode IS Physlib's
+      `DampedHarmonicOscillator` trajectory (unit mass, spring (kv)², damping γ; Physlib's frequency squares to our
+      Ω², its decay rate is γ/2), so Physlib's equation of motion holds of ours (`damped_equationOfMotion`). And P20's
+      Green's-function branch sin(kx)/(2k) IS Physlib's `HarmonicOscillator` trajectory (unit mass, spring k², at the
+      source with velocity 1/2; frequency k), so Physlib's equation of motion holds of it (`branch_equationOfMotion`).
+      Both on Lean's three axioms. Nothing else to tie yet: Physlib has no Helmholtz or Klein-Gordon equation, its
+      wave equation is the time-dependent vector one (ours are the frequency-domain forms), and its FLRW is a
+      placeholder (`def FLRW : Type := sorry`, the Friedmann equations as definitions, no closure or dilution law), so
+      `Fishing.Cosmology`'s closure premise and `Fishing.Expansion`'s dilution stay ours. Revisit with Physlib's next
+      release.
+- [x] Big names, small proofs (`make -C sherlock bignames`, sherlock/report/BigNames.lean): 22 kernel-verified paper
+      claims use a big word; each claim's proof weighed (the programme's declarations its witness reaches, and the
+      library theorems they use). Read, lightest first: two promised more than their proofs. P9.threshold ("crosses
+      into conscious experience"): the proof matches P1's threshold predicate; the paper and the claim now say "in the
+      model ... a definition, not a measurement". P11.eq5-7: now says "a type isomorphism, not a compactification", as
+      P20 does. The rest honest (definitions, conditionals, or their own qualifiers).
 - [ ] Big names, small proofs: each witnessed claim's proof size against its text's promise.

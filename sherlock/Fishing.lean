@@ -5,6 +5,7 @@ Authors: Alistair Johnson
 -/
 import Fishing.Gravity
 import Fishing.KleinGordon
+import Fishing.PhyslibTies
 import Fishing.Cosmology
 import Fishing.Scales
 import Fishing.Expansion

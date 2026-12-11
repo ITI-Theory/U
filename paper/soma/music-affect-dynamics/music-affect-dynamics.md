@@ -140,8 +140,8 @@ $\xi(t)$ is white noise.  The effective temperature is $T_\text{eff} = D/\gamma$
 
 $$\mathcal{P}_i(t) = \mathbf{1}\left[\max(e_i^s,\, e_i^c) > \theta\right]$$
 
-Mode $i$ crosses into conscious experience when its amplitude exceeds
-threshold $\theta$.  Sub-threshold activity is real and causally active
+In the model, mode $i$ crosses into conscious experience when its amplitude exceeds
+threshold $\theta$: that is the model's definition of a felt mode, a reading, not a measurement.  Sub-threshold activity is real and causally active
 but not consciously perceived — matching phenomenological accounts of
 interoception and pre-verbal affect.
 

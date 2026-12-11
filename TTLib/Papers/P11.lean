@@ -160,7 +160,7 @@ instance : Witness cFMHN := .of fun T₀ σ _ W₀ J γ =>
 def cEleven : Claim where
   id := "P11.eq5-7"
   text := "M₁₁ = M₄ × P₃ × L₁ × C₃, X₇ = P₃ × L₁ × C₃ of dimension 7: SomaField₁₁ ≅ Spacetime × \
-    CompactSpace₇ (MTheoryIsomorphism)."
+    CompactSpace₇ (MTheoryIsomorphism), a type isomorphism, not a compactification."
   statement := Module.finrank ℝ SomaField.MTheory.CompactX7 = 7 ∧
     (fun s => SomaField.MTheory.fromMTheory (SomaField.MTheory.toMTheory s)) = id
 
