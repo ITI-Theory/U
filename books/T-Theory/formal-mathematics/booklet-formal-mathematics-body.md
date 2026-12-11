@@ -104,7 +104,7 @@ symmetries, variational principles, conservation laws, assumptions, predictions.
 1. **The finite affect field:** `N8 := 8`, BRECVEMA indices, an exact rational `W8`; deterministic `step8`
 2. **The emotion-language algebra:** syntax separated from interpretation
 3. **The organism architecture:** `Organism4D`, `Organism7D` and the eleven-dimensional record
-4. **The limbic tunnel:** the quartic double well and its WKB amplitude
+4. **The limbic tunnel:** the quartic double well and its WKB tunnelling probability
 5. **The field-modulated Hopfield network:** at zero field it reduces to the classical network
 6. **The swarm propagator:** a complexity model, message passing $N\cdot K$ against one step $N\cdot N$
 7. **The OS surface:** the free-field USF as the GFF under the mass identification

@@ -1780,13 +1780,13 @@ The finite quantum simulator file illustrates another distinction. `QuantumSim.l
 ```lean
 theorem wkbGate_creates_awe (W : ℝ) (hW : 0 < W) :
     (applyOperator (wkbGate W) fearState 1) ≠ 0 := by
-  have hamp : 0 < SomaField.LimbicTunnel.wkbAmplitude W :=
-    SomaField.LimbicTunnel.wkbAmplitude_pos W
-  have hlt1 : SomaField.LimbicTunnel.wkbAmplitude W < 1 :=
-    SomaField.LimbicTunnel.wkbAmplitude_lt_one W hW
-  have hlt_pi : SomaField.LimbicTunnel.wkbAmplitude W < Real.pi :=
+  have hamp : 0 < SomaField.LimbicTunnel.wkbProbability W :=
+    SomaField.LimbicTunnel.wkbProbability_pos W
+  have hlt1 : SomaField.LimbicTunnel.wkbProbability W < 1 :=
+    SomaField.LimbicTunnel.wkbProbability_lt_one W hW
+  have hlt_pi : SomaField.LimbicTunnel.wkbProbability W < Real.pi :=
     lt_trans hlt1 (by linarith [Real.pi_gt_three])
-  have hsin : 0 < Real.sin (SomaField.LimbicTunnel.wkbAmplitude W) :=
+  have hsin : 0 < Real.sin (SomaField.LimbicTunnel.wkbProbability W) :=
     Real.sin_pos_of_pos_of_lt_pi hamp hlt_pi
   simp only [applyOperator, wkbGate, fearState, Fin.sum_univ_two]
   intro h
@@ -3154,7 +3154,7 @@ This ledger lists major claims across the programme and this book. It is not a p
 | 22 | Aesop/co-identification is only weakly encoded. | `derived-under-assumptions` | `FieldAxioms.lean::AesopImplementsCoIdentification` | Existence plus a weak consequent. |
 | 23 | QUANT-EXP-1 is an exact 8-qubit statevector simulation. | `simulated` | P2; P12 | No hardware. |
 | 24 | Quantum model reaches the Awe basin where the cold classical baseline fails. | `simulated` | P2; P12 benchmark reports | Model reachability only. |
-| 25 | WKB amplitude positivity is proved formally. | `kernel-verified` | `LimbicTunnel.lean::SomaField.LimbicTunnel.wkbAmplitude_pos` | Formal double-well scaffold. |
+| 25 | WKB probability positivity is proved formally. | `kernel-verified` | `LimbicTunnel.lean::SomaField.LimbicTunnel.wkbProbability_pos` | Formal double-well scaffold. |
 | 26 | Quantum gate creates nonzero Awe reachability in the toy system. | `kernel-verified` | `QuantumSim.lean::SomaField.QuantumSim.wkbGate_creates_awe`; `quant_exp_1_awe_reachable` | Not sample counts. |
 | 27 | `quant_exp_1` is an empirical axiom: the general claim, its evidence the simulated run. | `simulated` | `LimbicTunnel.lean::SomaField.LimbicTunnel.quant_exp_1` | The run is proved from its record (`P2.run`). |
 | 28 | SFT is type-isomorphic to an 11D product decomposition. | `kernel-verified` | `MTheoryIsomorphism.lean::SomaField.MTheory.somaField_iso_mtheory` | Type/product isomorphism only. |

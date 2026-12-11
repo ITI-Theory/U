@@ -130,7 +130,7 @@ is not a Nash equilibrium because it is a saddle point of $H$, not a minimum.
 The field is trapped in the defection basin (mutual defection, a true local
 minimum) even though the cooperation basin is deeper.  The only way to reach
 cooperation is via the limbic axis — the 1D regulatory coupling — which
-provides the quantum tunnelling amplitude needed to cross the barrier.
+provides the quantum tunnelling probability needed to cross the barrier.
 
 This gives a new interpretation of institutions: formal institutions
 (contracts, laws, norms) are the external field $J_\text{inst}(t)$ that

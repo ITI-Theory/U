@@ -24,7 +24,7 @@ abstract: |
   that cannot tolerate perturbation.  The model makes three testable
   predictions: (1) interpersonal synchrony metrics correlate with dyadic
   propagator pole spacing; (2) therapeutic alliance quality predicts
-  tunnelling amplitude across the social barrier; (3) group cohesion in
+  tunnelling probability across the social barrier; (3) group cohesion in
   organisations follows O(N²) scaling via the swarm propagator rather than
   O(N·K) message-passing.  All structural claims are formally verified in
   the companion Lean 4 file DyadicField.lean.
@@ -131,9 +131,9 @@ is the **Arnold tongue**.  Under the USF identification:
    Heart rate, skin conductance, and neural oscillation phase-locking should
    correlate with the leading eigenvalue gap of $W_{AB}$.
 
-2. **Therapeutic alliance predicts tunnelling amplitude.**
+2. **Therapeutic alliance predicts tunnelling probability.**
    The Working Alliance Inventory score should correlate with the WKB
-   tunnelling amplitude across the social barrier.
+   tunnelling probability across the social barrier.
 
 3. **Group cohesion follows O(N²) scaling.**
    The swarm propagator result (`SwarmPropagator.lean`) predicts O(N²)

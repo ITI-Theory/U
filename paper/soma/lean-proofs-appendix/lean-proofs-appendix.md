@@ -34,7 +34,7 @@ Lean 4 library containing over 200,000 proved results in algebra, analysis,
 topology, number theory, and linear algebra.  When a proof in this appendix
 writes `import Mathlib.Analysis.Matrix.Spectrum`, it is loading the entire
 verified machinery of matrix spectral theory.  The Hopfield energy descent,
-the propagator poles, the WKB amplitude, the M-theory isomorphism — all are
+the propagator poles, the WKB tunnelling probability, the M-theory isomorphism — all are
 built on this verified foundation.
 
 ## What is established in this appendix
@@ -48,7 +48,7 @@ The twenty-six files that follow collectively establish:
 | `FieldProofs.lean` | Promoted axioms; `awe_is_universal` closes with `rfl` | Compiles; contains axioms and theorem-level declarations |
 | `SomaField.lean` | 8D BRECVEMA soma-field; propagator resolvent | Compiles; no sorries; `W8_eq_W8ℝ` ties the dynamics to the ℝ layer |
 | `DyadicField.lean` | Dyadic propagator; co-regulation poles | Compiles; no sorries (the block decomposition and both energy-lowering theorems proved, October 2026) |
-| `LimbicTunnel.lean` | WKB amplitude; classical trapping; quantum advantage | Compiles; theorem-level declarations are cited below |
+| `LimbicTunnel.lean` | WKB tunnelling probability; classical trapping; quantum advantage | Compiles; theorem-level declarations are cited below |
 | `MTheoryIsomorphism.lean` | 11D isomorphism; organism hierarchy | Compiles; theorem-level declarations are cited below |
 | `LimbicHopfield.lean` | FM-HN Correspondence Principle; clinical operators | Compiles; theorem-level declarations are cited below |
 | `SwarmPropagator.lean` | O(N²) < O(NK) coordination; jam resistance | Compiles; theorem-level declarations are cited below |

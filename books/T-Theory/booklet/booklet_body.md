@@ -34,11 +34,12 @@ $$(\nabla^2 + k^2)\,G(x,x') = -\delta^3(x-x')$$
 each floor's own: `TTLib.Chapters.Reading`):
 $$\left(\frac{1}{v_s^2}\partial_t^2 - \nabla^2 + k^2\right)\Phi_{\mu\nu}(x,t) = -J_{\mu\nu}(x,t)$$
 
-**Retarded propagator** — causal, $\tau = t - t' > 0$:
-$$G_R(r,\tau) = \frac{v_s}{4\pi r}\,e^{-kv_s\tau}\,\delta(\tau - r/v_s)\,\theta(\tau)$$
+**Retarded propagator** — causal, $\tau = t - t' > 0$; with damping $\gamma\partial_t\Phi$ at critical $\gamma = 2kv_s$
+(otherwise $e^{-\gamma\tau/2}$ and a $J_1$ tail inside the cone):
+$$G_R(r,\tau) = \frac{1}{4\pi r}\,e^{-kv_s\tau}\,\delta(\tau - r/v_s)\,\theta(\tau)$$
 
 **Somatic Memory Kernel:** {{Eq kernel-memory}}. Euclidean: the correlation,
-$\tau_m = 1/kv_s$. Real time: needs damping $\gamma\partial_t\Phi$, then $\tau_m = 2/\gamma$.
+$\tau_m = 1/kv_s$. Real time: needs damping $\gamma\partial_t\Phi$, then $\tau_m = 2/\gamma$ (ringing), $\approx\gamma/(kv_s)^2$ (overdamped).
 
 **General solution** (field = integral of all past sources):
 $$\Phi(x,t) = \Phi^{(0)}(x,t) + \int_{-\infty}^{t}\!\!dt'\!\int\!d^3x'\;G_R\,J$$
@@ -214,7 +215,7 @@ channel. Explains inaccessibility to verbal recall; motivates somatic entry.
 - `MTheoryIsomorphism.lean` — $\omega^2 = k/m$ via physlib `trajectory_equationOfMotion`; wave equation via `planeWave_waveEquation`; structural 11D type isomorphism
 - `LimbicHopfield.lean` — FM-HN Correspondence Principle; ASC/CPTSD/ADHD as distinct dynamical regimes with specific $\beta$ profiles
 - `SwarmPropagator.lean` — $O(N^2)$ coordination lower bound is tight (no algorithmic shortcut)
-- `LimbicTunnel.lean` — WKB amplitude $\Theta(W) = \exp(-8\sqrt{2W}/3)$; orbifold fixed-point theorem; boundary conditions
+- `LimbicTunnel.lean` — WKB tunnelling probability $\Theta(W) = \exp(-8\sqrt{2W}/3)$; orbifold fixed-point theorem; boundary conditions
 - `ScaleUniverse.lean` — consciousness threshold (sharp spectral gap dichotomy); 21-level `ScaleUniverse` type; Zoom Operator well-typedness
 - `BFSSIsomorphism.lean` — cortex eigenvalue emergence via Mathlib `IsHermitian.eigenvalues`; D3-brane gauge field identification; Hořava-Witten orbifold
 - `QuantumSim.lean` — Born probability of $|\text{awe}\rangle > 0$ after WKB gate (simulated; no hardware claim)

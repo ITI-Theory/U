@@ -4143,13 +4143,13 @@ other work.
       goes in first); only the families whose forms mean different things come to the author. Found at once: the trauma
       kernel, |τ| at soma-field-paper 409 but e^{-τ/τ_k} at 422 and 432 (and G_E ∝ e^{-mτ}): unbounded for τ < 0;
       the bars back (the Euclidean correlation, 9 Dec), the kernel into TTLib. Copilot, first in the block.
-      (12 Dec 05:xx, Copilot) The rule carried out: 17 written-out copies in books, papers, the Atlas and the textbook
+      (11 Dec 05:xx, Copilot) The rule carried out: 17 written-out copies in books, papers, the Atlas and the textbook
       now cite `{{Eq id}}` (TTLib's level-human-vertebrate made bold, \mathbf{e}, as its notation rule says). The levels'
       pages too (8; the Atlas reads them protected, the app does not read them). Left as written, 4: two inside
       {{Visualize}} captions (no macro in a macro) and the textbook's m4 equations (crossref labels, one referenced).
       `python sherlock/equations.py ttlib`: 0 errors, 4 warnings; 32 shared equations not yet in TTLib. The Atlas's
       "LEVEL n OF 31" (registry.lua) now cites `atlas-levels`.
-      (12 Dec 06:xx, Copilot) The trauma kernel's bars put back where they were missing (P1 at 1956, P6 at 2665, P7 at
+      (11 Dec 06:xx, Copilot) The trauma kernel's bars put back where they were missing (P1 at 1956, P6 at 2665, P7 at
       447; each in a causal convolution, so no value changes). Not yet cited: TTLib's kernel-euclidean is written
       K(τ), the papers call it K_trauma; a symbol option for `{{Eq}}` (or a second entry) is the author's call. Four
       more into TTLib (elastodynamics, hopfield-spins, potential-game, quantum-hopfield: each written in a book and
@@ -4223,7 +4223,7 @@ other work.
       "Stellar to Cosmic". Found behind it (the author: "drift? ttlib?"): the sectors and paths are YAML and the count
       "seven" typed. Copilot: sectors and paths into TTLib (a sector that disagrees with its path a build error).
 
-- [x] (ISS-169, 12 Dec) THE G-IDS: the books' "**G-ID:**" lines are typed, and six name a different one from TTLib's
+- [x] (ISS-169, 11 Dec) THE G-IDS: the books' "**G-ID:**" lines are typed, and six name a different one from TTLib's
       (= Dist's green_id and the sheets' FIELD NOTES: the RC1 list of 15 Aug, kept by the 13 Oct manifest; the books'
       wording came with their 1 Oct rewrite, d4ed7f8d). Book: TTLib.
       Rewiring: "Clinical Operator Propagator" : "The Pre-Verbal Manifold". Society: "The Rapport Propagator" : "The
@@ -4240,7 +4240,7 @@ other work.
       the RC1 UAT (23 Aug) proposed six others (it also stamps a made-up "Lean 4 Hash"); books.yaml took the vault's
       (25 Aug) and nothing compared the two; TTLib came from books.yaml. DECIDED: TTLib's, with the three corrections.
       Copilot: done; every book and sheet cites `{{Book <folder> | form=gid|gid_name|gid_term}}`.
-- [x] (ISS-169, 12 Dec) GEOPHYSICS' OPERATOR: TTLib's sheet says "Gutenberg-Richter universality class" (tagline
+- [x] (ISS-169, 11 Dec) GEOPHYSICS' OPERATOR: TTLib's sheet says "Gutenberg-Richter universality class" (tagline
       "b approximately 1"), while the book says no derivation of $b \approx 1$ from the programme is available (the observed
       law is a constraint). Copilot's suggestion: the operator becomes the elastodynamic Green's tensor; the tagline
       stays as the observed law.
@@ -4249,7 +4249,7 @@ other work.
 
 ### To read
 
-- [ ] (ISS-169, 12 Dec) The fifteen cheat sheets (bld/books/booklet-*.pdf, `make -C books/T-Theory booklets`), each
+- [ ] (ISS-169, 11 Dec) The fifteen cheat sheets (bld/books/booklet-*.pdf, `make -C books/T-Theory booklets`), each
       now written from its own book (the Gateway's keeps the shared body): read in UAT.
 - [x] (ISS-141 box 10, 10 Dec) SIX OPENCYC NAMES replaced in soma-field-book SFB15-18 (constants NextKB does not
       have): EmotionalState → FeelingAttribute, CognitiveMap → ConceptualWork, FourDimensionalThing → TemporalThing,
@@ -8856,9 +8856,29 @@ and their verdicts change: that is the witness.
       3.8σ, DESY5 4.2σ, DESI + CMB 3.1σ; read from the paper's text), the verdict now "consistent with BAO alone, in
       2.8-4.2σ tension with BAO + CMB + SNe, falsified at 5σ", a correction note in the paper; TTheory/P21's `desi`
       theorem follows; the Gateway booklet's line too. For the author's reading: P21's claim is weaker, honestly.
-- [ ] (10 Dec, the review) FISH THE REST, Copilot: every open assumption `make -C sherlock fishing` lists (Seismic's
+- [x] (10 Dec, the review) FISH THE REST, Copilot: every open assumption `make -C sherlock fishing` lists (Seismic's
       b ∝ Δλ/T, WKB's exp(-2S) called an amplitude, the pre-verbal at large k ...), each finding fixed in Lean and the
       documents, before the big bang.
+      (11 Dec 17:xx, Copilot) WKB: exp(-2S) is a probability (`Fishing.WKB.probability_is_square`); "amplitude" changed
+      in 18 files (papers, books, the cheat sheet, the appendix's catalogue, TTLib's comments and Philosophy's claim,
+      which cites `wkbProbability_pos`; `wkbAmplitude` kept as an alias). The decisions recorded in the rows as
+      `.assumed "the author's decision ..."`: the sign per floor (1 Dec, TTLib.Chapters.Reading), bulk or brane (1 Dec),
+      SQ = λ₂ (1 Dec), b ≈ 1 empirical (1 Dec; soma-geophysics calls b ∝ Δλ/T a conjecture), 7/11 the zeroth order and
+      15/22 the method's candidate (9 Dec), the damping (9 Dec). Kramers' γ: the cheat sheet carries it; the row has
+      `kramers_friction` (γ only scales the time). "Deeper wells" was corrected 29 Nov; the row now has its witness.
+      KG-1's τₘ: at critical damping γ = 2kv the kernel e^{-kvτ} is a mode (`kernel_critical`); otherwise not.
+      DECIDED (11 Dec 17:3x, the author, in chat: "your second option seems the quality answer"): γ stays free, a floor's
+      own, and P10 is corrected rather than γ tied to k. Done: P10's G_R is e^{-γτ/2} times the massive retarded
+      propagator (μ² = k² - γ²/(4v²); Morse and Feshbach), e^{-kvτ}δ(τ - r/v)/(4πr) only at γ = 2kv; its prefactor
+      was v/(4πr), off by v (checked by the space integral, v²τ): now 1/(4πr). The memory time: 2/γ ringing, 1/(kv) at
+      critical (the shortest), between γ/(2(kv)²) and γ/(kv)² overdamped (`slowRate_bounds`), permanent at k = 0
+      (`slowRate_zero`): P10's "small k remembers long" holds, overdamped. P10's Lean: `P10.damped` (new, witnessed),
+      `P10.long-memory` restated on the overdamped bounds. The cheat sheet's G_R and τₘ, P14's "damped retarded
+      kernel" (the critical case), the kernel equation's overdamped case, Reading.damping's text (ringing only) follow.
+      Found with it: P13's "high β creates very deep, narrow basins" (CLIN-1's error): now the landscape is the same and
+      escape exponentially rarer. Left open by design: the interpretive assumptions (ASC is high β, pre-verbal material
+      at large k, a clinical state as a coordinate, rapport as a phase difference, which game is potential, the
+      flux's share ...): readings, each labelled, not errors.
 
 ## ISS-131: Writing up USC: what it did, how it works, how to use it — CLOSED
 {{Tags area.sherlock, area.papers, area.books}}
@@ -9862,7 +9882,7 @@ generated, not in git ... so we must export as artifacts ... am i right?"
       its own Lake package (OpenCyc: Cyc + the generated KB, rules and types; NextKB is CC BY 4.0, so with
       attribution), versioned by tag, the generated sources and the toolchain's .olean shipped as a release artefact
       (as Mathlib's cache) so that nobody rebuilds 2.6 GB; Sherlock and the TTheory model (ISS-141) require it.
-- [ ] (27 Nov, ISS-141) Software that ships OpenCyc (the sherlock binary, the editor extensions, the release of the
+- [x] (27 Nov, ISS-141) Software that ships OpenCyc (the sherlock binary, the editor extensions, the release of the
       OpenCyc library) shows NextKB's credit text in a user-visible place, as its licence asks
       (bld/sherlock/raw/nextkb/license.txt; docs/LEAN.md, Headers).
 
@@ -9871,6 +9891,12 @@ generated, not in git ... so we must export as artifacts ... am i right?"
       (29 Nov 07:10, Copilot) The editor extensions, done: the credit text verbatim in a Credits section of the VS Code
       extension's README (its Marketplace and Extensions page) and of usc.nvim's (README, `:help usc-credits`). Left: the
       sherlock binary and the OpenCyc library's release, when they exist (ISS-141, ISS-140).
+      (11 Dec 18:0x, Copilot) The Soma Machine too: it ships NextKB's words (words-shown.json, Sherlock's answers), and
+      had the credit only as "NextKB (CC BY 4.0)" under each answer. Now a CREDITS page (credits.html, from the main
+      menu's footer and the splash) shows CREDITS.md's table, where NextKB's credit is verbatim (with the ICS chart's,
+      which was missing too); TTLib's README and docs/SHERLOCK.md carry it as well. Steam-ready: a static page, no
+      bridge. No sherlock binary ships in this release; the OpenCyc library's release (the box above) carries it when
+      it is made.
 - [x] (29 Nov, Copilot, from `usc.py gaps` G1) Queued here from the chats but not yet written in: each to do here,
       or to route elsewhere (implemented, parked, discarded):
       20261127_033130 opencyc-library: The big Lean code with the Cyc KB: where on disc, and a library.
@@ -10053,7 +10079,7 @@ map) build on TTLib's concepts; ISS-160 (the app as an interpreter) and ISS-139 
       READMEs (24, 25 + 1, 31 against the registry's 27 and the folder's 30): they take the counts at `make dist`.
       Left, with the author: the readers (the four paper Makefiles, programme-refs.lua, check_programme_refs.py,
       usc.py) read TTLib's papers.json, and PAPERS.yaml becomes the generated merged view.
-      (12 Dec 04:xx, Copilot) Done: Dist/publishing.yaml is the file to edit (DOI, status, notes, files, make fields,
+      (11 Dec 04:xx, Copilot) Done: Dist/publishing.yaml is the file to edit (DOI, status, notes, files, make fields,
       Lulu, NotebookLM, collections, datasets); `make generate` writes Dist/PAPERS.yaml from it and TTLib
       (paper/scripts/papers_view.py, moving data only: publishing.yaml's lines, comments kept, TTLib's fields put in
       by id), then dist.mk and the mirror as before. The view loads to exactly the data the hand-written file held;
@@ -13891,15 +13917,22 @@ app check fails on a control without help, or help pointing to a control that is
 (anchors, the index, the Library's HTML) in my blocks before the release, after the booklet map and ROOTED, since the
 refreeze of the affidavits follows any document change; the UI (help as data, the "?", the check) in the USM session.
 
-- [ ] Documents first (they change the documents): stable anchors in the HTML builds (equations, sections, levels);
+- [x] Documents first (they change the documents): stable anchors in the HTML builds (equations, sections, levels);
       the index from TTLib ids to documents and anchors; the PDF's named destinations to match.
-      (11 Dec, Copilot) A displayed `{{Eq id}}` has its target `eq-<id>` in HTML and PDF. (12 Dec, Copilot) The index,
+      (11 Dec, Copilot) A displayed `{{Eq id}}` has its target `eq-<id>` in HTML and PDF. (11 Dec, Copilot) The index,
       in Lean: `make -C sherlock ttlib-index` (sherlock/report/TTLibIndex.lean) reads the 242 documents, fails on an
       id TTLib lacks, and writes bld/usc/ttlib-index.json: 284 citations in 67 documents, 50 displayed equations with
       their targets, each with its built HTML and PDF. Found doing it: the books' HTML read plain Markdown, so every
       inline TTLib macro and every `{{Visualize}}` printed raw; book-html.yaml now reads as the PDF does
       (visualize-reader.lua, visualize.lua). Left: anchors for levels and sections (headings have pandoc's ids).
-- [ ] The HTML in the Library beside the PDF; the setting (HTML or PDF) and the choice when opening.
+      (11 Dec 18:3x, Copilot) Levels: `level-<id>` once per document, on its item of the `{{Levels}}` dial if the
+      document has one, else at its first `{{Level id}}` (an id in HTML, `\protect\hypertarget` in the PDF, captions
+      too); TTLibIndex.lean decides the same and lists them. Sections: pandoc's header ids, in the PDF as named
+      destinations too. The PDFs carry them from the release rebuild.
+- [x] The HTML in the Library beside the PDF; the setting (HTML or PDF) and the choice when opening.
+      (11 Dec 18:3x, Copilot) The card: READ HERE (HTML), PDF HERE (the PDF in the room), PDF ↗. SETTINGS › DOCUMENTS
+      (HTML or PDF, per device, HTML by default): a link (`libraryHref(id, { anchor })`) opens that edition at its
+      anchor, `#eq-…` or `#nameddest=eq-…`. `npm run check:library` (new) checks it and the CREDITS page.
 - [ ] The HTML's "all views" part per equation, from the visualizations' registry.
 - [ ] Help entries as data, one per control; MOTHER's help reads them.
 - [ ] The "?" on every panel: numbered boxes and the key, labels on lines for 3D views, the documents' links, "ask more"
@@ -13923,7 +13956,7 @@ ISS-031 (closed).
       for the book beside the booklet; `sherlock_audit` retired from books.yaml (its status said "no sorry remains",
       true, but typed; its inductions were typed). {{Levels | form=brief}} keeps the sheets at four pages.
 - [x] The HUDs show the affidavits as frozen: refreeze the books' affidavits (Law's L1 is already fixed in the text;
-      philosophy's P8, P9 to cite TTLib's two kernels). (11-12 Dec, Copilot) Re-frozen; P9 fixed by the text on 12 Dec
+      philosophy's P8, P9 to cite TTLib's two kernels). (11 Dec, Copilot) Re-frozen; P9 fixed by the text on 11 Dec
       (the book cites `{{Eq kernel-euclidean}}` and `{{Eq kernel-memory}}`); P4's quote was the books paragraph while its
       finding is the cosmology comparison: now the latter. 94 affidavits, 536 claims pass.
 - [x] (11 Dec 01:xx, Copilot; the author 00:53: "bye bye yaml, hello lean") The FIELD NOTES were typed three times
@@ -13944,17 +13977,17 @@ ISS-031 (closed).
 - [x] The Gateway sheet keeps the shared body; each domain sheet its own: its equations ({{Eq}}), its levels, its
       identifications, its claims and predictions, and the field equation in the same place on every sheet, with
       the way back to the Gateway's. Drafted one at a time from each book and its affidavit; the author reads in UAT.
-      (11-12 Dec, Copilot) All fourteen written, each from its book (bodies: books/T-Theory/<domain>/booklet-<domain>-body.md):
+      (11 Dec, Copilot) All fourteen written, each from its book (bodies: books/T-Theory/<domain>/booklet-<domain>-body.md):
       claim panel (what is checked, what would break it), the field equation in section I and the way back to the
       Gateway's, the book's G-ID and equation from TTLib, its argument, worked cases, tests and labelled claims; no
       number typed that TTLib holds. Each exactly four pages, the notes and HUD at the foot of page 4. Reading: desk.
-- [x] (12 Dec, Copilot) Found writing them: the books' zoom notes typed $\sigma$ from an older dial (Society: "$\sigma=8$
+- [x] (11 Dec, Copilot) Found writing them: the books' zoom notes typed $\sigma$ from an older dial (Society: "$\sigma=8$
       for embodied persons", Animal Swarm on TTLib's): each now cites `{{Book <folder> | form=placement}}` (new macro;
       TTLib's Sheet.placement, the SCALE without the scope). Background's "thirty-one" is `{{Val atlas-levels}}`; the
       dial's ends `{{Level}}`; Formal Mathematics no longer says SomaField.lean leaves two sorries (closed 3 Oct:
       `{{When somafield-poles}}`); Philosophy cites the domain-book count and says the wrappers were rewritten
       (`{{When books-rewritten}}`). Affidavits re-frozen.
-- [x] AUTHOR (desk, 12 Dec): Geophysics' operator (the G-IDs decided and done, 11 Dec 16:0x; the operator 16:23).
+- [x] AUTHOR (desk, 11 Dec): Geophysics' operator (the G-IDs decided and done, 11 Dec 16:0x; the operator 16:23).
 
 ## ISS-170: 3D belongs to the screen, not the panel — OPEN
 {{Tags area.app}}

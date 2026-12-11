@@ -560,11 +560,11 @@ state space.
 **Key result.** QUANT-EXP-1 [@johnson2026c]: a fast quantum anneal raises the occupancy of
 the Awe-dominant states from 0.25 to 0.41 (barrier $W \in \{8,10,12\}$), while a cold
 classical Langevin run from the trauma attractor escapes in 0 of 200 runs; classical simulated
-annealing, not tested there, is the stronger rival. WKB tunnelling amplitude:
+annealing, not tested there, is the stronger rival. WKB tunnelling probability:
 $$\Theta(W) = \exp\!\left(-\frac{8\sqrt{2W}}{3}\right) > 0 \quad \forall W > 0 \tag{11}$$
-(proved: `LimbicTunnel.wkbAmplitude_pos`).
+(proved: `LimbicTunnel.wkbProbability_pos`).
 
-{{Visualize | scale-5-cellular-neural-10-6-m | function-plot:quantum | f="exp(-8*sqrt(2*x)/3)"; x=[0,20]; vline="8,10,12"; xlabel="barrier height $W$"; ylabel="$\Theta(W)$" }} The WKB tunnelling amplitude $\Theta(W)$, equation (11): strictly positive for every finite $W$ but exponentially small for a high barrier. The three vertical lines mark the QUANT-EXP-1 barrier heights, $W\in\{8,10,12\}$, where QUANT-EXP-1's fast anneal raised Awe-dominant occupancy from 0.25 to 0.41 and a cold classical run reached Awe in 0 of 200.
+{{Visualize | scale-5-cellular-neural-10-6-m | function-plot:quantum | f="exp(-8*sqrt(2*x)/3)"; x=[0,20]; vline="8,10,12"; xlabel="barrier height $W$"; ylabel="$\Theta(W)$" }} The WKB tunnelling probability $\Theta(W)$, equation (11): strictly positive for every finite $W$ but exponentially small for a high barrier. The three vertical lines mark the QUANT-EXP-1 barrier heights, $W\in\{8,10,12\}$, where QUANT-EXP-1's fast anneal raised Awe-dominant occupancy from 0.25 to 0.41 and a cold classical run reached Awe in 0 of 200.
 
 ---
 
@@ -919,20 +919,20 @@ $$\frac{dx}{dt} = -V'(x) = -4Wx(x^2-1) < 0 \quad \text{for } x \in (-1,0)$$
 
 In the model this traps the system near $x=-1$ under the stated classical
 dynamics. Quantum tunnelling provides a candidate non-classical transition
-route. The WKB amplitude:
+route. The WKB tunnelling probability:
 
 $$\Theta(W) = \exp\!\left(-\frac{8\sqrt{2W}}{3}\right) \tag{12}$$
 
-{{Visualize | the-trauma-attractor | function-plot:soma | f="exp(-8*sqrt(2*x)/3)"; x=[1,12]; value_at=8; expect_value=2.3309e-5; logy=true; xlabel="barrier height $W$"; ylabel="$\Theta(W)$"; label=fig:zsf-wkb-amplitude-check }} The WKB amplitude in equation (12) on a log scale: it remains positive but falls rapidly as the barrier grows. The program checked the value at $W=8$.
+{{Visualize | the-trauma-attractor | function-plot:soma | f="exp(-8*sqrt(2*x)/3)"; x=[1,12]; value_at=8; expect_value=2.3309e-5; logy=true; xlabel="barrier height $W$"; ylabel="$\Theta(W)$"; label=fig:zsf-wkb-amplitude-check }} The WKB tunnelling probability in equation (12) on a log scale: it remains positive but falls rapidly as the barrier grows. The program checked the value at $W=8$.
 
 
-is strictly positive for all finite $W$ (proved: `LimbicTunnel.wkbAmplitude_pos`)
+is strictly positive for all finite $W$ (proved: `LimbicTunnel.wkbProbability_pos`)
 but exponentially small for large $W$. QUANT-EXP-1 is an exact 8-qubit
 statevector simulation: a fast anneal raises the occupancy of the Awe-dominant states from
 0.25 to 0.41 at $W \in \{8,10,12\}$, while a cold classical Langevin run achieves 0 of 200;
 simulated annealing is not tested. It is not a hardware or clinical result.
 
-![WKB tunnelling amplitude $\Theta(W)$ vs. barrier height $W$.
+![WKB tunnelling probability $\Theta(W)$ vs. barrier height $W$.
 QUANT-EXP-1 values ($W=8,10,12$) marked. Classical rate = 0;
 quantum rate = $\Theta > 0$ always.](figures/FS6_wkb_amplitude.png){width=70%}
 
@@ -1038,10 +1038,10 @@ stable attractor) modifies the client's effective barrier via:
 
 $$W_\text{eff} = W \cdot \left(1 - \alpha|G_{TC}|^2\right) \tag{18}$$
 
-{{Visualize | the-relational-field | function-plot:soma | f="12*(1 - alpha*x)"; vary=alpha:0.3,0.6,0.9; x=[0,1]; xlabel="therapeutic alliance $|G_{TC}|^2$"; ylabel="effective barrier $W_\text{eff}$" }} Equation (18) at the stated C-PTSD baseline barrier $W=12$ (§7.3) and three illustrative alliance-coupling strengths $\alpha$: as the alliance deepens, $W_\text{eff}$ falls, and by equation (11) the tunnelling amplitude $\Theta(W_\text{eff})$ rises.
+{{Visualize | the-relational-field | function-plot:soma | f="12*(1 - alpha*x)"; vary=alpha:0.3,0.6,0.9; x=[0,1]; xlabel="therapeutic alliance $|G_{TC}|^2$"; ylabel="effective barrier $W_\text{eff}$" }} Equation (18) at the stated C-PTSD baseline barrier $W=12$ (§7.3) and three illustrative alliance-coupling strengths $\alpha$: as the alliance deepens, $W_\text{eff}$ falls, and by equation (11) the tunnelling probability $\Theta(W_\text{eff})$ rises.
 
 As therapeutic alliance deepens ($|G_{TC}|^2$ grows), $W_\text{eff}$ decreases
-and the WKB tunnelling amplitude $\Theta(W_\text{eff})$ increases. This provides
+and the WKB tunnelling probability $\Theta(W_\text{eff})$ increases. This provides
 a quantitative prediction: the depth of therapeutic alliance should predict the
 rate of symptomatic improvement in trauma-spectrum conditions.
 
@@ -1102,8 +1102,8 @@ The following table lists representative theorems, proof methods, and files.
 | `V_nonneg` | $V(x) \geq 0$ everywhere | `positivity` | LimbicTunnel |
 | `barrier_height` | $V(0) = W$ | `simp`, `ring` | LimbicTunnel |
 | `gradient_traps_near_neg1` | Classical trapped near $x=-1$ | `nlinarith` | LimbicTunnel |
-| `wkbAmplitude_pos` | $\Theta(W) > 0$ for all $W$ | `exp_pos` | LimbicTunnel |
-| `wkbAmplitude_lt_one` | $\Theta(W) < 1$ for $W>0$ | analysis | LimbicTunnel |
+| `wkbProbability_pos` | $\Theta(W) > 0$ for all $W$ | `exp_pos` | LimbicTunnel |
+| `wkbProbability_lt_one` | $\Theta(W) < 1$ for $W>0$ | analysis | LimbicTunnel |
 | `correspondence_principle` | FM-HN $=$ standard HN at $\Phi=0$ | `simp` | LimbicHopfield |
 | `stress_raises_temp` | $\Phi > 0 \Rightarrow T > T_0$ | `linarith` | LimbicHopfield |
 | `adhd_hotter_than_autism` | $T_\text{ASC} < T_0 < T_\text{ADHD}$ | `linarith` | LimbicHopfield |

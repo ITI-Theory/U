@@ -97,7 +97,7 @@ where $J_\text{law}(t)$ is the regulatory driving term.  A regulatory
 intervention at time $t_0$ shifts the energy landscape, redirecting the
 social field towards a new attractor basin.
 
-The optimal regulatory intervention is the WKB tunnelling amplitude:
+The optimal regulatory intervention is the WKB tunnelling probability:
 the minimum $J_\text{law}$ required to move the social field from the
 current equilibrium to the target equilibrium, accounting for the energy
 barrier height.  Under-powered regulation (insufficient $J_\text{law}$)
@@ -106,7 +106,7 @@ unintended consequences.
 
 This gives a formal criterion for regulatory adequacy: a regulation is
 adequate if and only if $|J_\text{law}| \geq T^{-1}$ where $T$ is the
-WKB tunnelling amplitude between the current and target attractors.
+WKB tunnelling probability between the current and target attractors.
 
 # The Rule of Law as Ergodicity
 

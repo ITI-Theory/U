@@ -192,8 +192,8 @@ $$V(x) = W \cdot (x^2 - 1)^2$$
 {{Visualize | the-limbic-axis-as-the-horava-witten-orbifold | energy-landscape:soma | U="W*(x^2-1)^2"; vary=W:1,2,4; x=[-1.8,1.8]; ball=-1; expect_minima="-1,1" }} The double-well potential $V(x)=W(x^2-1)^2$ on the Limbic Axis at three illustrative barrier heights $W$: a valley at each stated endpoint, the somatic pole $x=-1$ and the cortical pole $x=+1$. The program checked both minima.
 
 models the energy barrier between somatic and cortical poles. The WKB ansatz assigns a tunnelling
-amplitude: $\Theta(W) = \exp(-8\sqrt{2W}/3)$, proved positive for all $W > 0$
-in `LimbicTunnel.wkbAmplitude_pos`. The local gradient statement
+probability: $\Theta(W) = \exp(-8\sqrt{2W}/3)$, proved positive for all $W > 0$
+in `LimbicTunnel.wkbProbability_pos`. The local gradient statement
 (`LimbicTunnel.gradient_traps_near_neg1`) describes trapping near the
 negative well;
 full trajectory trapping and empirical escape rates remain separate proof
@@ -424,7 +424,7 @@ five companion files:
 
 | File | Key results |
 |---|---|
-| `LimbicTunnel.lean` | `V_nonneg`, `barrier_height`, `wkbAmplitude_pos`, `gradient_traps_near_neg1`; trajectory trapping and QUANT-EXP-1 rates [@johnson2026c] are separate obligations |
+| `LimbicTunnel.lean` | `V_nonneg`, `barrier_height`, `wkbProbability_pos`, `gradient_traps_near_neg1`; trajectory trapping and QUANT-EXP-1 rates [@johnson2026c] are separate obligations |
 | `MTheoryIsomorphism.lean` | `somaField_iso_mtheory`, `organism_hierarchy`, `X7_is_7D_product`, `scale_invariance_full` |
 | `LimbicHopfield.lean` | correspondence_principle, stress_raises_temp, adhd_hotter_than_autism |
 | `SwarmPropagator.lean` | `propagator_beats_classical`, `jam_resistant`, `speedup_monotone_in_K`; global optimality holds for an energy the propagator minimises (the class `GreenMinimises`), no axiom |

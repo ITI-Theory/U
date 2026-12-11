@@ -306,11 +306,12 @@ Formally: `LimbicHopfield.adhdOperator` sets $T = 1.8 \cdot T_\text{base}$.
 ## Autism Spectrum Condition Operator
 
 Low baseline temperature: $T_\text{ASC} \approx 0.4 \cdot T_0$.
-High $\beta$ creates very deep, narrow attractor basins. The network converges
-extremely reliably to a single attractor but transitions between attractors
+High $\beta$ makes the attractor basins hold: the energy landscape is the same, but
+escape over its walls becomes exponentially rare (Kramers' factor $e^{\beta W}$). The network
+converges extremely reliably to a single attractor but transitions between attractors
 require large perturbations. This represents monotropism in the toy model: intense, stable focus
 with difficulty in shifting. Sensory sensitivities correspond to the
-unusually steep energy walls around each attractor.
+walls counting for more at that temperature: a barrier $W$ weighs as $\beta W$.
 
 Formally: `LimbicHopfield.autismOperator` sets $T = 0.4 \cdot T_\text{base}$.
 

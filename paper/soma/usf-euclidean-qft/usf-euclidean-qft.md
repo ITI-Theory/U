@@ -256,7 +256,8 @@ observables.
 ### 5.2 Connection to the retarded propagator
 
 The temporal dynamics companion paper [@johnson2026temporal] contains a Lean
-theorem for the model's damped retarded kernel:
+theorem for the model's damped retarded kernel, at critical damping $\gamma = 2kv_s$ (otherwise
+its rate is set by $\gamma$ as well as $k$):
 
 $$
 G_R(\tau) = \theta(\tau)\,e^{-k v_s \tau},

@@ -123,9 +123,12 @@ signalling the onset of global integration.
 
 ## The Retarded Green's Function
 
-The retarded Green's function $G_R(x,t;\,x',t')$ satisfies:
+As a memory in real time the field needs the damping term of the master equation's
+extension, $\gamma\,\partial_t\Phi$, with $\gamma$ the medium's dissipation (the memory
+kernel, below, shows why). The retarded Green's function $G_R(x,t;\,x',t')$ of the
+damped equation satisfies:
 
-$$\left(\frac{1}{v_s^2}\frac{\partial^2}{\partial t^2} - \nabla^2 + k^2\right)G_R(x,t;\,x',t') = \delta^{(3)}(x - x')\,\delta(t - t')$$
+$$\left(\frac{1}{v_s^2}\Big(\frac{\partial^2}{\partial t^2} + \gamma\,\frac{\partial}{\partial t}\Big) - \nabla^2 + k^2\right)G_R(x,t;\,x',t') = \delta^{(3)}(x - x')\,\delta(t - t')$$
 
 {{Visualize | the-retarded-greens-function | function-plot:wave | f="where(x>=0, exp(-k*x), 0)"; vary=k:0.5,1,2; x=[-2,8]; value_at=-1; expect_value=0; xlabel="retarded time $t-t'$"; ylabel="$G_R$"; label=fig:temporal-retarded-green }} A causal slice of the retarded Green function: the response is zero before the source time and then decays forward. The program checked the pre-source value.
 
@@ -141,22 +144,40 @@ the somatic field at $(x,t)$ can be influenced only by sources at earlier times
 $t' < t$, never by future events.
 
 In the homogeneous, isotropic case (uniform medium, no preferred direction),
-the retarded Green's function takes the form:
+writing $G_R = e^{-\gamma\tau/2}\,g$ turns the damped equation into the undamped one
+for $g$, with the effective mass $\mu^2 = k^2 - \gamma^2/(4v_s^2)$, whose retarded
+Green's function is standard [@morse1953methods]:
 
-$$G_R(r,\tau) = \frac{v_s}{4\pi r}\,e^{-k v_s \tau}\,\delta(\tau - r/v_s)\,\theta(\tau)$$
+$$G_R(r,\tau) = \frac{e^{-\gamma\tau/2}}{4\pi r}\left[\delta(\tau - r/v_s) - \frac{\mu v_s r\,J_1\big(\mu\sqrt{v_s^2\tau^2 - r^2}\big)}{\sqrt{v_s^2\tau^2 - r^2}}\,\theta(v_s\tau - r)\right]\theta(\tau)$$
 
-{{Visualize | the-retarded-greens-function | function-plot:soma | f="where(x<0, 0, exp(-k*x))"; vary=k:0.2,0.5,1.2; x=[-2,10]; xlabel="elapsed time $\tau$ (units where $v_s=1$)"; ylabel="envelope of $G_R(r,\tau)$" }} The causal envelope of the retarded Green's function, $e^{-k v_s \tau}\,\theta(\tau)$ (illustrated with $v_s=1$): zero before the source event — causality — then an exponential decay whose rate is the effective mass $k$; a small $k$ gives the long memory of a near-critical system, a large $k$ the fast forgetting of a sub-threshold one.
+At critical damping, $\gamma = 2kv_s$, the effective mass vanishes, the tail with it, and
+
+$$G_R(r,\tau) = \frac{1}{4\pi r}\,e^{-k v_s \tau}\,\delta(\tau - r/v_s)\,\theta(\tau)$$
+
+{{Visualize | the-retarded-greens-function | function-plot:soma | f="where(x<0, 0, exp(-g*x/2))"; vary=g:0.4,1,2.4; x=[-2,10]; xlabel="elapsed time $\tau$"; ylabel="envelope of $G_R(r,\tau)$" }} The causal envelope of the retarded Green's function, $e^{-\gamma\tau/2}\,\theta(\tau)$, at three illustrative dampings $\gamma$: zero before the source event — causality — then an exponential decay whose rate is set by the damping.
 
 where $r = |x - x'|$ is the spatial separation, $\tau = t - t' > 0$ is the
-elapsed time, and $\theta(\tau)$ is the Heaviside step function enforcing causality.
+elapsed time, $\theta$ is the Heaviside step function enforcing causality, and
+$J_1$ is the Bessel function of the first kind.
 
-The key feature of this expression is the factor $e^{-k v_s \tau}$: the influence
-of a past perturbation decays exponentially in time, with decay constant $k v_s$.
-The decay rate is determined by the effective mass $k$ — the same parameter that
-sets the spatial correlation length. A small $k$ (near the consciousness threshold,
-or in a highly integrated system) means slow temporal decay: the field "remembers"
-perturbations for a long time. A large $k$ (sub-threshold, highly localised) means
-rapid decay: the field forgets quickly.
+The key feature of this expression is the factor $e^{-\gamma\tau/2}$: the influence
+of a past perturbation decays in time, at a rate set by the damping. Inside the light
+cone the tail rings when the field is underdamped ($\gamma < 2kv_s$, $\mu$ real) and
+creeps when it is overdamped ($\gamma > 2kv_s$). The memory time $\tau_m$, the decay
+time of the field's slowest mode, depends on both $\gamma$ and the effective mass $k$,
+the same parameter that sets the spatial correlation length:
+
+- underdamped, the field rings as it fades: $\tau_m = 2/\gamma$;
+- at critical damping, $\gamma = 2kv_s$: $\tau_m = 1/(k v_s)$, the shortest;
+- overdamped, the slowest mode decays at the rate $\gamma/2 - \sqrt{\gamma^2/4 - k^2v_s^2}$,
+  so $\gamma/(2k^2v_s^2) \le \tau_m \le \gamma/(k^2v_s^2)$ (Sherlock's Lean,
+  `Fishing.KleinGordon.slowRate_bounds`).
+
+Overdamped, a small $k$ (near the consciousness threshold, or in a highly integrated
+system) means slow temporal decay: the field "remembers" perturbations for a long
+time, and as $k \to 0$ the decay rate vanishes (`slowRate_zero`). A large $k$
+(sub-threshold, highly localised) means rapid decay, down to critical damping: the
+field forgets quickly.
 
 ## The General Solution
 
@@ -196,9 +217,9 @@ $\tau = it$, with $\tau_m = 1/(k v_s)$ exactly (`kernel_euclidean`): the reading
 Euclidean field theory [@johnson2026euclidean]. As a memory in real time it needs the damping term
 of the master equation's extension, $\gamma\,\partial_t\Phi$: the field then fades as it
 rings, {{Eq kernel-memory | case=damped}}, with $\tau_m = 2/\gamma$, and
-in the overdamped limit the decay above. Both readings are kept: the Euclidean one for the
+in the overdamped limit the decay above, with $\tau_m \approx \gamma/(k v_s)^2$. Both readings are kept: the Euclidean one for the
 field theory, the damped one for the body's memory, whose timescale is then set by the
-medium's dissipation.
+medium's dissipation and the effective mass.
 
 The memory kernel is an exponentially decaying function of elapsed time. Recent
 events (small $\tau$) have full influence; distant events have exponentially
@@ -233,11 +254,12 @@ the memory is permanent.
 
 The characteristic symptom of PTSD and complex PTSD — the involuntary
 re-experiencing of traumatic events as if they were present — receives a precise
-account in the memory kernel framework. A traumatic event creates a very deep,
-narrow well in the energy landscape AND a very long memory timescale: the trauma-well
-basin's damping is anomalously weak, meaning the kernel decay constant $\tau_m = 2/\gamma$
-is anomalously large (in the Euclidean reading, its $k$ is anomalously small and
-$\tau_m = 1/(k v_s)$ large).
+account in the memory kernel framework. A traumatic event creates a very deep
+well in the energy landscape AND a very long memory timescale $\tau_m$: overdamped, the
+body's regime, because the trauma-well basin's $k$ is anomalously small, so that
+$\tau_m \approx \gamma/(k v_s)^2$ is anomalously large; if the basin rings, because its
+damping is anomalously weak, so that $\tau_m = 2/\gamma$ is large (in the Euclidean reading,
+its $k$ is anomalously small and $\tau_m = 1/(k v_s)$ large).
 
 Re-experiencing occurs when a present stimulus (a sensory trigger) generates a
 source current $J(x,t)$ that overlaps with the memory kernel of the trauma: the

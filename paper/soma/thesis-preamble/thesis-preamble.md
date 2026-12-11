@@ -84,7 +84,7 @@ materials formalised as field trajectories; and lived somatic testimony. These
 materials motivate hypotheses rather than establishing treatment efficacy.
 
 The theory is falsifiable.  Specific predictions are listed in the zUSF paper
-(Part V): the limbic tunnelling amplitude should be measurable via
+(Part V): the limbic tunnelling probability should be measurable via
 magnetoencephalography during somatic threshold events; the dyadic propagator
 poles should correlate with interpersonal synchrony metrics; and the
 consciousness threshold T_c should correspond to a measurable EEG phase

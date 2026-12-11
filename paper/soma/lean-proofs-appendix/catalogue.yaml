@@ -107,15 +107,15 @@ LimbicTunnel.lean:
     states are separated by more than classical gradient descent can bridge.
 
     The WKB (Wentzel–Kramers–Brillouin) approximation gives the tunnelling
-    amplitude as a function of the barrier height W and the action integral.
+    probability as a function of the barrier height W and the action integral.
     The classical trapping theorem establishes that without quantum fluctuations
     (or therapeutic intervention modelled as an external field), the system
     remains trapped in the dysregulated basin.
 
-    **What is formally established here:** `wkbAmplitude` definition,
+    **What is formally established here:** `wkbProbability` definition,
     `classical_trapping` (the system is stuck without tunnelling),
     `quantum_advantage` (tunnelling reaches the regulated basin with non-zero
-    amplitude even when classical paths are blocked), and the D₈ orbifold
+    probability even when classical paths are blocked), and the D₈ orbifold
     barrier potential `V_barrier`.
 MTheoryIsomorphism.lean:
   title: |

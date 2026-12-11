@@ -6,7 +6,32 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (11 to 12 Dec 2026, the night, Copilot alone: the fourteen cheat sheets; the books cite TTLib; PAPERS.yaml generated)
+## Now (11 Dec 2026, the day: G-IDs, the dial, fish the rest, the damped propagator, credits, the Library's links)
+
+The author's day session from 15:00, then Copilot on its own ("downhill ... full speed ahead"), on main.
+
+- **G-IDs (ISS-169, the author's "analyze why" first):** the books' names came from the RC1 generator, TTLib's from a
+  NotebookLM vault (both Aug); now TTLib's everywhere, three corrected; `{{Book <folder> | form=gid|gid_name|gid_term}}`.
+  Geophysics' operator: the elastodynamic Green's tensor (Gutenberg-Richter a constraint). ISS-169 closed.
+- **The dial (ISS-130 boxes 1-2):** `ScaleUniverse.ScaleStep` is the universal model's (Axon gone, CompactObject in);
+  `dial_is_universal` proved; P19, P20 cite `{{Level}}`. VERIFICATION regenerated (232 claims, 160 kernel-verified).
+- **Fish the rest (ISS-130 box 3):** "WKB amplitude" is a probability everywhere (18 files; `probability_is_square`);
+  the 1 and 9 Dec decisions recorded in the rows (`.assumed "the author's decision ..."`); Kramers' γ
+  (`kramers_friction`); the interpretive assumptions stay open by design.
+- **The damped propagator (the author, 17:3x: γ free, P10 corrected):** P10's G_R is e^{-γτ/2} times the massive one
+  (Morse and Feshbach), exact e^{-kvτ}δ only at γ = 2kv; τm = 2/γ ringing, ≈ γ/(kv)² overdamped (`slowRate_bounds`;
+  k → 0 still remembers forever, `slowRate_zero`); its prefactor fixed (1/(4πr), not v/(4πr)); the cheat sheet, P14,
+  P13 ("deep, narrow basins": β changes the escape, not the depth) with it.
+- **Steam (ISS-171, 172, 173, parked):** the full USM in one install, £/$14.99; Play via PWA; the University room. The
+  app stays Steam-ready: nothing assumes the author's machine.
+- **Credits (ISS-140):** the app ships NextKB's words and now shows its credit verbatim on a CREDITS page (credits.html,
+  from the main menu and the splash; CREDITS.md the one list; ICS added); TTLib's README and docs/SHERLOCK.md too.
+- **The Library's links (ISS-168 boxes 1-2):** `level-<id>` anchors (HTML and PDF), in TTLibIndex too; SETTINGS ›
+  DOCUMENTS (HTML or PDF); PDF HERE in the room; `npm run check:library`.
+- **Found:** VS Code's Lean extension leaves a worker per .lean opened through the tools (61 of them, 27 GB): Lean
+  files are read with grep or Get-Content now, never `view`.
+
+## Before (11 Dec 2026, 01:00 to 05:30, the night, Copilot alone: the fourteen cheat sheets; the books cite TTLib; PAPERS.yaml generated)
 
 From the evening of 11 Dec through the night, on main, the author asleep ("just keep going").
 
@@ -30,7 +55,7 @@ From the evening of 11 Dec through the night, on main, the author asleep ("just 
   Course.lean); the trauma kernel's bars back in P1, P6, P7; 7 left written (Visualize captions, the course's
   crossref labels). The Field Atlas's print build failed (the model ledger in two columns): fixed in registry.lua;
   its "OF 31" cites TTLib.
-- **A release build, 12 Dec early morning:** `make papers books textbook` clean (papers 18 min, books 25, course 4);
+- **A release build, 11 Dec early morning:** `make papers books textbook` clean (papers 18 min, books 25, course 4);
   71 PDFs scanned for raw macros: the Gateway printed `{{When}}` raw (it read plain Markdown): fixed. The Field
   Atlas A3 and HTML built; Book 0 rebuilt (64 pages).
 - **For the author (desk, ISS-081):** the G-IDs (six books name another than TTLib's, which is Dist's; a table and a
@@ -213,15 +238,14 @@ Open boxes, all issues: 316 → 277; 47 issues not closed.
 
 ## Next
 
-0. AUTHOR (12 Dec): the desk's two new questions (ISS-081: the G-IDs, Geophysics' operator) and the fifteen cheat
+0. AUTHOR (11 Dec): the desk's two new questions (ISS-081: the G-IDs, Geophysics' operator) and the fifteen cheat
    sheets in UAT; the song (the foam; Me/music/README.md); reading the new passages (the SEN worked example, drives as
    a slow tilt, togetherness, the eras, H-AL's 4, 7 and 8, the three conclusions, P11 §4.3) and P26; two held
    questions: the music-affect paper's eight modes ((a) TTLib's, or (b) both named: my suggestion) and SH1 (rerun on
    the release, or the dated 12 Oct snapshot); the Zenodo token and the Marketplace and Open VSX accounts (later).
-0. COPILOT next (12 Dec): once the G-IDs are decided, every book cites `{{Book <folder> | form=gid}}`; ISS-168's
-   document side (the index from TTLib ids to documents and anchors, in Lean; the Library's HTML); PAPERS.yaml as a
-   view and Book 0's registration (ISS-141 box 9); then the USM session: the help "?" and the ART badges (ISS-168,
-   ISS-095), 3D per screen (ISS-170); WOW covers last.
+0. COPILOT next (11 Dec evening): the release build and its checks (papers, books, textbook; the app checks; the PDF
+   scan); then the USM session: the help "?" as data (ISS-168 boxes 3-6), 3D per screen (ISS-170), Steam-ready; the
+   remaining ISS-141 boxes, ISS-090, ISS-105.
 0. AUTHOR (8 Dec evening): ISS-163's table (`make -C sherlock subjects`) and its choice: does self-talk alone admit a
    city, or does a subject need integration too? The boundary criterion in the Philosophy book, ch. 15.
 0. AUTHOR (8 Dec morning): the MAIN MENU's live vessel (its rooms, its forms, its buzz: too much, too little?); THE
