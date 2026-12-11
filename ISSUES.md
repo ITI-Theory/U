@@ -4141,10 +4141,11 @@ other work.
       kernel, |τ| at soma-field-paper 409 but e^{-τ/τ_k} at 422 and 432 (and G_E ∝ e^{-mτ}): unbounded for τ < 0;
       the bars back (the Euclidean correlation, 9 Dec), the kernel into TTLib. Copilot, first in the block.
       (12 Dec 05:xx, Copilot) The rule carried out: 17 written-out copies in books, papers, the Atlas and the textbook
-      now cite `{{Eq id}}` (TTLib's level-human-vertebrate made bold, \mathbf{e}, as its notation rule says). Left as
-      written, 12: two inside {{Visualize}} captions (no macro in a macro), the textbook's m4 equations (crossref
-      labels, one referenced), and nine on the levels' pages (registry/levels/*.md, which the app reads: to check
-      first). `python sherlock/equations.py ttlib`: 0 errors, 12 warnings; 32 shared equations not yet in TTLib.
+      now cite `{{Eq id}}` (TTLib's level-human-vertebrate made bold, \mathbf{e}, as its notation rule says). The levels'
+      pages too (8; the Atlas reads them protected, the app does not read them). Left as written, 4: two inside
+      {{Visualize}} captions (no macro in a macro) and the textbook's m4 equations (crossref labels, one referenced).
+      `python sherlock/equations.py ttlib`: 0 errors, 4 warnings; 32 shared equations not yet in TTLib. The Atlas's
+      "LEVEL n OF 31" (registry.lua) now cites `atlas-levels`.
 - [ ] (ISS-132, ISS-090; 10 Dec) THE EXTENSION'S PUBLISHING: the publisher accounts (Visual Studio Marketplace,
       publisher `iti-theory`; Open VSX), its name ("[T]-Theory Explorer" now; with USC and the books perhaps
       "[T]-Theory"), and the big bang's date (Zenodo, t-theory.org, the Marketplace, Neovim, together). The page is ready

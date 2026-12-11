@@ -121,6 +121,20 @@ local function ttlib_tex(eq)
   return e.tex
 end
 
+-- The Atlas's level count, TTLib's (`atlas-levels` in TTLib/data/values.json), never typed.
+local atlas_levels
+local function atlas_level_count()
+  if not atlas_levels then
+    local s = read_file(ROOT .. "/TTLib/data/values.json")
+    if not s then error("registry.lua: TTLib/data/values.json is missing; run `make ttlib`") end
+    for _, v in ipairs(pandoc.json.decode(s, false)) do
+      if v.id == "atlas-levels" then atlas_levels = math.floor(v.value) end
+    end
+    if not atlas_levels then error("registry.lua: no value `atlas-levels` in TTLib") end
+  end
+  return atlas_levels
+end
+
 local function raw_equations(path)
   local s = read_file(path) or ""
   local out = {}
@@ -206,6 +220,12 @@ local function columns_div(blocks)
   return pandoc.Div(blocks, attr("", {"columns"}, {}))
 end
 
+-- A block that is or becomes a table: a Table, or a Div that a later filter turns into one (model.lua's model
+-- ledger, ISS-141). A table cannot sit in the print's two columns (longtable), so it goes between them.
+local function is_wide(b)
+  return b.t == "Table" or (b.t == "Div" and b.classes:includes("model-ledger"))
+end
+
 local function split_columns(blocks)
   local out, chunk = {}, {}
   local function flush()
@@ -215,7 +235,7 @@ local function split_columns(blocks)
     end
   end
   for _, b in ipairs(blocks) do
-    if is_image_block(b) or b.t == "Table" then
+    if is_image_block(b) or is_wide(b) then
       flush(); out[#out + 1] = b
     else
       chunk[#chunk + 1] = b
@@ -836,7 +856,7 @@ local function level_spread(level_id, ordinal, labels, edges, examples, missing,
   if opener_open then
     -- Print: the level opens alone on a right-hand page, a centred title over its table.
     out[#out + 1] = opener_open
-    out[#out + 1] = raw_latex("\\begin{center}{\\sffamily\\small\\color[RGB]{96,97,88}LEVEL " .. ordinal .. " OF 31}\\end{center}")
+    out[#out + 1] = raw_latex("\\begin{center}{\\sffamily\\small\\color[RGB]{96,97,88}LEVEL " .. ordinal .. " OF " .. atlas_level_count() .. "}\\end{center}")
     -- The section heading stays (for the TOC and links) but prints as a large centred title.
     out[#out + 1] = raw_latex("\\begingroup\\atlasopenertitle")
     out[#out + 1] = header(2, data.label or level_id, "level-" .. level_id, {"unnumbered"})
