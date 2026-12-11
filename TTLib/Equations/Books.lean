@@ -97,8 +97,48 @@ def eqDevelopmentalWeight : Equation where
     (1 - f(\\tau_d))\\,W_{\\mathrm{trauma}}$."
   sources := [.document "C2-book-10", .document "P1"]
 
+def eqElastodynamics : Equation where
+  id := "elastodynamics"
+  name := "Linear elastodynamics"
+  family := "geophysics"
+  tex := "\\rho\\,\\ddot u_i = \\partial_j \\sigma_{ij} + f_i,\\qquad \\sigma_{ij} = \\lambda\\,\\delta_{ij}\\,\\partial_k u_k+\\mu(\\partial_i u_j+\\partial_j u_i)"
+  symbols := [⟨"\\rho", "the density", ""⟩, ⟨"u_i", "the displacement", ""⟩, ⟨"\\sigma_{ij}", "the stress tensor", ""⟩,
+    ⟨"f_i", "the body force", ""⟩, ⟨"\\lambda", "the first Lamé parameter", ""⟩, ⟨"\\mu", "the shear modulus", ""⟩]
+  prose := "Seismic waves in an isotropic elastic medium: its Green's tensor is the seismic propagator."
+  sources := [.document "C2-book-12"]
+
+def eqHopfieldSpins : Equation where
+  id := "hopfield-spins"
+  name := "The Hopfield energy of binary units"
+  family := "hopfield"
+  tex := "H(s)=-\\frac12\\sum_{i,j}W_{ij}s_is_j-\\sum_i b_is_i"
+  symbols := [⟨"s_i", "a unit's binary state (a player's action)", ""⟩, ⟨"W_{ij}", "the symmetric coupling", ""⟩,
+    ⟨"b_i", "the unit's bias", ""⟩]
+  prose := "With symmetric weights, asynchronous best responses descend it: a potential game's equilibria are its minima."
+  sources := [.document "C2-book-15"]
+
+def eqPotentialGame : Equation where
+  id := "potential-game"
+  name := "An exact potential game"
+  family := "game"
+  tex := "u_i(a_i,s_{-i})-u_i(b_i,s_{-i})=\\Phi(a_i,s_{-i})-\\Phi(b_i,s_{-i})"
+  symbols := [⟨"u_i", "player i's payoff", ""⟩, ⟨"a_i", "one strategy of player i", ""⟩, ⟨"b_i", "another", ""⟩,
+    ⟨"s_{-i}", "the other players' strategies", ""⟩, ⟨"\\Phi", "the potential", ""⟩]
+  prose := "Every unilateral change of payoff is the same change of one potential: no move raises a payoff exactly when none raises $\\Phi$."
+  sources := [.document "C2-book-15"]
+
+def eqQuantumHopfield : Equation where
+  id := "quantum-hopfield"
+  name := "The Hopfield energy with a transverse field"
+  family := "hopfield"
+  tex := "\\hat H_Q=-\\frac12\\sum_{ij}W_{ij}\\hat\\sigma_i^z\\hat\\sigma_j^z-\\sum_i b_i\\hat\\sigma_i^z-\\Gamma\\sum_i\\hat\\sigma_i^x"
+  symbols := [⟨"\\hat\\sigma_i^z", "the Pauli z operator on unit i", ""⟩, ⟨"\\hat\\sigma_i^x", "the Pauli x operator on unit i", ""⟩,
+    ⟨"W_{ij}", "the coupling", ""⟩, ⟨"b_i", "the bias", ""⟩, ⟨"\\Gamma", "the transverse field (the quantum tunnelling)", ""⟩]
+  prose := "The Hopfield energy as an Ising Hamiltonian with a transverse field: the model QUANT-EXP-1 simulates."
+  sources := [.document "C2-book-02", .document "P2"]
+
 def all : List Equation :=
   [eqScaleLength, eqEscape, eqLinearUpdate, eqMemory, eqAffectResponse, eqStochasticUpdate, eqWinding,
-   eqDevelopmentalWeight]
+   eqDevelopmentalWeight, eqElastodynamics, eqHopfieldSpins, eqPotentialGame, eqQuantumHopfield]
 
 end TTLib.Books

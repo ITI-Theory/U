@@ -69,8 +69,7 @@ law at a contact is not the equation for a teleseismic P wave.
 
 In the simplest isotropic elastic case,
 
-$$\rho\,\ddot u_i = \partial_j \sigma_{ij} + f_i,\qquad
-\sigma_{ij} = \lambda\,\delta_{ij}\,\partial_k u_k+\mu(\partial_i u_j+\partial_j u_i).$$
+{{Eq elastodynamics | where=none; punct=.}}
 
 The **representation theorem** gives the observed displacement as the Green's function convolved with a moment
 tensor. Scalar Helmholtz is a pedagogical doorway, not a crustal model. In practice $G$ is computed numerically,

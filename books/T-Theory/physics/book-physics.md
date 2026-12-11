@@ -278,7 +278,8 @@ At organism scale, the USF programme is not primarily a cosmology. It is a dynam
 The model should be read as a coarse-grained effective theory. No one observes $W$ directly in a clinic. A future instrument might infer effective couplings from physiological, behavioural, and report data; until then $W$ is a modelling object. The same is true of the threshold $T_i$ for conscious emotion and $T_c=\sqrt2$ in the formal USF file. `UniversalSomaticField.consciousness_dichotomy` proves that a real amplitude is either below $\sqrt2$ or at/above it. That is arithmetic `kernel-verified`. The claim that human consciousness is a phase transition at a calibrated limbic amplitude is an empirical and philosophical hypothesis `open-hypothesis`.
 
 QUANT-EXP-1 is best understood in this effective-theory setting. It takes an 8-mode Hopfield landscape with a strong Fear--Awe barrier and studies classical low-noise dynamics versus transverse-field quantum annealing. The quantum Hamiltonian is the standard transverse-field Ising form
-$$\hat H_Q=-\frac12\sum_{ij}W_{ij}\hat\sigma_i^z\hat\sigma_j^z-\sum_i b_i\hat\sigma_i^z-\Gamma\sum_i\hat\sigma_i^x.$$
+
+{{Eq quantum-hopfield | where=none; punct=.}}
 
 {{Visualize | quantum-biological-and-symmetry-broken-regimes | energy-landscape:quantum | U="-exp(-(x+1.5)^2/0.3) - 0.5*exp(-x^2/0.3) - 0.85*exp(-(x-1.5)^2/0.2)"; x=[-3,3]; barrier=true; xlabel="basin coordinate (illustrative, classical $\Gamma=0$ limit)"; ylabel="$H$" }} The classical $\Gamma=0$ limit of the Hamiltonian above, illustrated as a 1D landscape with a barrier between basins: this is the picture the cold classical dynamics fails to cross. The transverse-field term at $\Gamma>0$ permits quantum tunnelling-like transitions that this classical reduction cannot show.
 

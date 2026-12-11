@@ -131,7 +131,9 @@ observes $W$ in a clinic; a future instrument might infer it from physiological,
 
 **QUANT-EXP-1:** an eight-mode Hopfield landscape with a strong Fear–Awe barrier, classical low-noise dynamics
 against transverse-field annealing,
-$$\hat H_Q=-\tfrac12\sum_{ij}W_{ij}\hat\sigma_i^z\hat\sigma_j^z-\sum_i b_i\hat\sigma_i^z-\Gamma\sum_i\hat\sigma_i^x,$$
+
+{{Eq quantum-hopfield | where=none; punct=,}}
+
 a dense statevector on $2^8 = 256$ states: cold classical escapes $0/200$ (Wilson $[0, 0.019]$), quantum
 Awe-dominant occupancy $0.408$–$0.410$ against a starting $0.25$ `simulated`. It does not vindicate Orch-OR or
 non-computability; it finds a smaller gap: one classical local dynamic does not cross one constructed barrier.

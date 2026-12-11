@@ -92,10 +92,7 @@ The volume's title, *The Geological Soma*, should therefore be read as a provoca
 
 The natural home for the programme's master equation in geophysics is not earthquake statistics but seismic wave propagation. In the simplest isotropic elastic case the displacement field $u_i(x,t)$ obeys an equation of the form
 
-$$
-\rho\,\ddot u_i = \partial_j \sigma_{ij} + f_i,\qquad
-\sigma_{ij} = \lambda\,\delta_{ij}\,\partial_k u_k+\mu(\partial_i u_j+\partial_j u_i),
-$$
+{{Eq elastodynamics | where=none; punct=,}}
 
 {{Visualize | seismic-greens-functions-and-the-master-equation | convolution:earth | input="exp(-((t-0.3)/0.08)^2)"; kernel="exp(-((t-3)/0.15)^2) + 0.6*exp(-((t-6)/0.3)^2)"; x=[0,12]; input_label="source pulse"; kernel_label="toy Green's function $G$ (P then S)"; output_label="seismogram $= G * $ source"; xlabel="time (s, illustrative)" }} An illustrative reduction of the equation above to a single receiver: a narrow source pulse convolved with a toy Green's function kernel carrying a sharp fast (P) arrival and a broader, larger, slower (S) arrival gives an illustrative seismogram. The real Green's tensor $G_{ij}$ carries receiver direction, path, attenuation, and boundary effects that this scalar toy omits.
 

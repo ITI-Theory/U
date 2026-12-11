@@ -91,7 +91,7 @@ The first task is to protect the strongest claim from overreach. A Nash equilibr
 
 In a finite exact potential game, for every player $i$, every profile of others' strategies $s_{-i}$, and every pair of strategies $a_i,b_i$, the payoff change satisfies
 
-$$u_i(a_i,s_{-i})-u_i(b_i,s_{-i})=\Phi(a_i,s_{-i})-\Phi(b_i,s_{-i}).$$
+{{Eq potential-game | where=none; punct=.}}
 
 {{Visualize | exact-where-exact-nash-equilibrium-potential-games-and-hopfield-energy | contour-map:generic | f="-(x-0.6)^2 - (y-0.4)^2 + 0.3*x*y"; x=[0,1]; y=[0,1]; levels=12; gradient=true }} An illustrative exact potential $\Phi$ over two players' mixed strategies: every better reply climbs $\Phi$, so play climbs to its peak, a Nash equilibrium; with $H=-\Phi$ the same profile is the bottom of a Hopfield-type energy, as the text states.
 
@@ -101,7 +101,7 @@ Rosenthal's congestion games are the canonical finite example: each player's rou
 
 A symmetric pairwise binary-action game gives the Hopfield connection in its most concrete form. Let $s_i\in\{-1,+1\}$ and suppose the interaction payoff can be represented by symmetric weights $W_{ij}=W_{ji}$ and biases $b_i$. Define
 
-$$H(s)=-\frac12\sum_{i,j}W_{ij}s_is_j-\sum_i b_is_i.$$
+{{Eq hopfield-spins | where=none; punct=.}}
 
 {{Visualize | exact-where-exact-nash-equilibrium-potential-games-and-hopfield-energy | energy-landscape:generic | U="-exp(-(x+1.5)^2/0.3) - 0.5*exp(-x^2/0.3) - 0.85*exp(-(x-1.5)^2/0.2)"; x=[-3,3]; xlabel="strategy coordinate (illustrative continuous relaxation of $s$)"; ylabel="$H$" }} An illustrative one-dimensional slice through a continuous relaxation of the energy above: each valley a candidate equilibrium profile. The actual number, depth, and position of the equilibria are set by the coupling weights $W_{ij}$ and biases $b_i$, which this general form leaves unspecified; the real game is over discrete $s_i\in\{-1,+1\}$, not this continuous coordinate.
 

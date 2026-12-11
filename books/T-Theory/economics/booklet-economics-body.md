@@ -76,12 +76,12 @@ programme that began with the body.
 
 In a finite exact potential game, for every player $i$, every $s_{-i}$ and every pair $a_i, b_i$,
 
-$$u_i(a_i,s_{-i})-u_i(b_i,s_{-i})=\Phi(a_i,s_{-i})-\Phi(b_i,s_{-i}).$$
+{{Eq potential-game | where=none; punct=.}}
 
 No unilateral move raises a payoff exactly when none raises $\Phi$; set $H=-\Phi$. **Rosenthal's congestion games**
 are the canonical case. For symmetric pairwise binary actions,
 
-$$H(s)=-\frac12\sum_{i,j}W_{ij}s_is_j-\sum_i b_is_i,$$
+{{Eq hopfield-spins | where=none; punct=,}}
 
 and myopic asynchronous best responses descend it.
 
