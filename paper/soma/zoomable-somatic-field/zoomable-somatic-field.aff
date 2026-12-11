@@ -3,7 +3,7 @@
 uses Affidavits.ZSF.Numbers Affidavits.ZSF.Typing
 
 affidavit "zoomable-somatic-field" "The Zoomable Universal Somatic Field" document "P11"
-  source "paper/soma/zoomable-somatic-field/zoomable-somatic-field.md" frozen "54c249e0" blob "0f0fb38faaf0b8a0f2da08c6742417667d8a38a8"
+  source "paper/soma/zoomable-somatic-field/zoomable-somatic-field.md" frozen "acacbcc3" blob "87bdd877f5d47beab5163f87ff12e70e99bb530f"
   microtheories ["ZoomableSomaticFieldMt" ↦ "the paper's claims about consciousness, typed"]
   symbols ["k" ↦ "1/m", "r" ↦ "m", "G" ↦ "1/m", "G_e" ↦ "1/m", "delta3" ↦ "1/m**3", "lambda_axon" ↦ "mm", "f" ↦ "Hz", "c_neural" ↦ "m/s", "Theta" ↦ "1", "W" ↦ "1", "x" ↦ "1", "dxdt" ↦ "1"]
   constants ["ZSF-ConsciousPercept"]
@@ -14,23 +14,23 @@ affidavit "zoomable-somatic-field" "The Zoomable Universal Somatic Field" docume
     twin "k**2*G = delta3"
     note "the Helmholtz equation term by term (the Laplacian has the units of k squared); G is 1/m in three dimensions"
 
-  equation Q2 quote "$G_e(x,x') = e^{ik|x-x'|}/(4\\pi|x-x'|)$" lines [486]
+  equation Q2 quote "$G_e(x,x') = e^{ik|x-x'|}/(4\\pi|x-x'|)$" lines [487]
     twin "G_e = exp(1j*k*r)/(4*pi*r)"
 
-  equation Q3 quote "$k = \\lambda_\\text{axon}^{-1} \\approx 2000$" lines [503, 504]
+  equation Q3 quote "$k = \\lambda_\\text{axon}^{-1} \\approx 2000$" lines [504, 505]
     twin "k = 1/lambda_axon" given ["lambda_axon" ↦ "0.5"] expect "2000" tolerance "0.01"
 
-  equation Q4 quote "$k = \\omega/c_\\text{neural} \\approx 2\\pi \\times" lines [533, 534]
+  equation Q4 quote "$k = \\omega/c_\\text{neural} \\approx 2\\pi \\times" lines [534, 535]
     twin "k = 2*pi*f/c_neural" given ["f" ↦ "40", "c_neural" ↦ "6"] expect "40" tolerance "0.1"
 
-  equation Q5 quote "$$\\Theta(W) = \\exp\\!\\left(-\\frac{8\\sqrt{2W}}{3}\\right) \\tag{12}$$" lines [859]
+  equation Q5 quote "$$\\Theta(W) = \\exp\\!\\left(-\\frac{8\\sqrt{2W}}{3}\\right) \\tag{12}$$" lines [860]
     twin "Theta = exp(-8*sqrt(2*W)/3)"
 
-  equation Q6 quote "-4Wx(x^2-1) < 0" lines [851]
+  equation Q6 quote "-4Wx(x^2-1) < 0" lines [852]
     twin "dxdt = -4*W*x*(x**2-1)" given ["W" ↦ "8", "x" ↦ "-0.5"] expect "-12" tolerance "0.001"
 
   claim D1
-    quote "The {{Val levels | form=Title}}-Level Catalogue" lines [409] kind internalCount
+    quote "The {{Val levels | form=Title}}-Level Catalogue" lines [410] kind internalCount
     finding "the catalogue covers 21 levels (as do the abstract and Fin 21), yet the text says twenty five times Since 10 Dec the heading and the text cite TTLib's count ({{Val levels}}, 21); 'twenty' is gone."
     consistent by Affidavit.ZSF.Numbers.levels_twenty_one_not_twenty label kernelVerified
     values ["USF-ScaleLevelCount" ↦ "21"]
@@ -39,7 +39,7 @@ affidavit "zoomable-somatic-field" "The Zoomable Universal Somatic Field" docume
 
   claim D2
     levels ["stellar", "compact-object"]
-    quote "Scale 14 — Black Holes and Compact Objects ($10^{3}$–$10^{10}$ m)" lines [682, 700] kind internalArithmetic
+    quote "Scale 14 — Black Holes and Compact Objects ($10^{3}$–$10^{10}$ m)" lines [683, 701] kind internalArithmetic
     finding "the dial is not monotone in length; Scale 14 (10^3 m) follows Scale 13 (10^11 m)"
     contradicted by Affidavit.ZSF.Numbers.dial_not_monotone label kernelVerified
     template "not-monotone" ["-35", "-32", "-15", "-10", "-9", "-6", "-1", "0", "0", "3", "5", "6", "9", "11", "3", "20", "23", "26"]
@@ -48,7 +48,7 @@ affidavit "zoomable-somatic-field" "The Zoomable Universal Somatic Field" docume
 
   claim D3
     levels ["molecular", "whole-brain-cemi"]
-    quote "separated by twenty-five orders of magnitude in characteristic length" lines [476, 494, 531] kind internalArithmetic
+    quote "separated by twenty-five orders of magnitude in characteristic length" lines [477, 495, 532] kind internalArithmetic
     finding "the paper's own headings (10^-9 m, 10^-1 m) give eight orders"
     contradicted by Affidavit.ZSF.Numbers.molecular_limbic_eight_orders label kernelVerified
     template "diff" ["-1", "-9", "8"]
@@ -57,7 +57,7 @@ affidavit "zoomable-somatic-field" "The Zoomable Universal Somatic Field" docume
 
   claim D4
     levels ["nuclear", "atomic"]
-    quote "from $N \\approx 10^5$ at nuclear scale" lines [29, 361, 458, 483] kind internalDuplicateMismatch
+    quote "from $N \\approx 10^5$ at nuclear scale" lines [30, 362, 459, 484] kind internalDuplicateMismatch
     finding "equation (10) (TTLib's mind-rank, built from its data) and the abstract give 10^5 at Scale 2, as the Scale 2 entry does; 10^2 is Scale 3's per-atom value"
     confirmed by Affidavit.ZSF.Numbers.nuclear_rank_agrees label kernelVerified
     template "eq" ["1e5", "1e5"]
@@ -66,7 +66,7 @@ affidavit "zoomable-somatic-field" "The Zoomable Universal Somatic Field" docume
 
   claim D5
     levels ["stellar"]
-    quote "$N \\approx 10^7$ oscillation modes" lines [720, 726] kind internalDuplicateMismatch
+    quote "$N \\approx 10^7$ oscillation modes" lines [721, 727] kind internalDuplicateMismatch
     finding "Scale 13 gives 10^7 modes and, six lines later, about 10^7 acoustic modes (the Sun's helioseismic count)"
     confirmed label kernelVerified
     template "eq" ["1e7", "1e7"]
@@ -74,21 +74,21 @@ affidavit "zoomable-somatic-field" "The Zoomable Universal Somatic Field" docume
     fixed "9 Dec (ISS-139, 3644f267; it read 10^6)"
 
   claim D6
-    quote "The five axioms in §10 represent the genuine frontier of the formalisation." lines [776, 1034, 1112] kind ledger
+    quote "The five axioms in §10 represent the genuine frontier of the formalisation." lines [777, 1035, 1113] kind ledger
     finding "the §10 table has four rows; Lean holds only quant_exp_1 as an axiom (universe_is_11D_organism is a def, two are theorems), and the cited files hold three axioms the table omits"
     contradicted by Affidavit.ZSF.Numbers.axioms_four_not_five label kernelVerified
     ledger "make -C sherlock ledger (bld/sherlock/ledger.md)"
     disposition "open"
 
   claim D7
-    quote "Multi-agent coordination is shown to reduce from $O(N \\cdot K)$ to $O(N^2)$ with $K=1$" lines [54, 591, 1026] kind internalArithmetic
+    quote "Multi-agent coordination is shown to reduce from $O(N \\cdot K)$ to $O(N^2)$ with $K=1$" lines [55, 592, 1027] kind internalArithmetic
     finding "with K = 1 the old cost is already below N^2; the reduction needs K > N, which the abstract omits"
     contradicted by Affidavit.ZSF.Numbers.k_one_is_not_a_reduction label kernelVerified
     disposition "open"
 
   claim D8
     levels ["whole-brain-cemi"] concepts ["consciousness-threshold"]
-    quote "A conscious percept is a **pole in the propagator**" lines [840] kind opencycTyping
+    quote "A conscious percept is a **pole in the propagator**" lines [841] kind opencycTyping
     reading ZoomableSomaticFieldMt mapping ["conscious percept" ↦ "Perceiving", "pole in the propagator" ↦ "MathematicalObject"]
     formal "(isa ZSF-ConsciousPercept MathematicalObject)"
     finding "read as identity, an event of perceiving would be a mathematical object; say \"corresponds to\""
@@ -97,7 +97,7 @@ affidavit "zoomable-somatic-field" "The Zoomable Universal Somatic Field" docume
 
   claim D9
     levels ["observable-universe"] concepts ["omega-lambda-fraction"]
-    quote "$$11 = 7 + 3 + 1.$$" lines [215, 231, 791] kind internalArithmetic
+    quote "$$11 = 7 + 3 + 1.$$" lines [216, 232, 792] kind internalArithmetic
     finding "11 = 4+3+1+3, 7 = 3+1+3 and the energy ledger 7/11 + 3/11 + 1/11 = 1 check out"
     consistent by Affidavit.ZSF.Numbers.dimensions_add_up label kernelVerified
     template "sum" ["4", "3", "1", "3", "11"]
@@ -108,7 +108,7 @@ affidavit "zoomable-somatic-field" "The Zoomable Universal Somatic Field" docume
 
   claim D10
     levels ["whole-brain-cemi"] concepts ["classical-trapping"]
-    quote "$$\\frac{dx}{dt} = -V'(x) = -4Wx(x^2-1) < 0 \\quad \\text{for } x \\in (-1,0)$$" lines [851] kind internalArithmetic
+    quote "$$\\frac{dx}{dt} = -V'(x) = -4Wx(x^2-1) < 0 \\quad \\text{for } x \\in (-1,0)$$" lines [852] kind internalArithmetic
     finding "the trauma gradient is negative on (-1, 0), as stated"
     consistent by Affidavit.ZSF.Numbers.trauma_gradient_negative label kernelVerified
     disposition "none"
