@@ -14190,6 +14190,25 @@ as for every document. One book first, read by the author, then the rest.
       Step E: the book rewritten (thesis stated once; chapters "Checked", "The Swiss Catalogue", "Barrier Crossing and
       the Magnitude Law"; "What the Papers Contribute" cites seven papers, none reprinted; the translation table);
       TTLib/Books/Geophysics.lean's ledger has the nine new rows, all agreeing; affidavit re-frozen (G4 moved, G8 new).
+- [ ] Geophysics to thesis length (the author, 11 Dec 21:27: "def opt 2"; the papers out, the book is 17,600 words of
+      its own, 58 pages; a thesis is 60,000-80,000). Each chapter adds evidence, not length, with TTLib and Lean as in
+      the pilot:
+      - [ ] S, the sensitivity study: the Swiss test under other completeness methods and declustered (registered below).
+      - [ ] N, ambient noise on real records: two Swiss stations cross-correlated, the Green's function emerging,
+            beside the Lean model of `retrieval`.
+      - [ ] G, Prediction 3 made testable: an operator for a fault population, its spectral gap, and the test.
+      - [ ] K, nucleation and aftershocks: Kramers escape against rate-and-state; Omori and ETAS on the catalogue.
+      - [ ] W, the worked cases written seismologically: Glarus, the Klöntalersee, basin response.
+      - [ ] E, the Earth's operator: the elastic, attenuating Green's tensor, from the 1D case to the Earth.
+      REGISTERED (11 Dec, before any of it is computed): S, the sensitivity study. It is designed after Prediction 1
+      failed, so it cannot reverse that verdict; it asks how much the verdict depends on the protocol. Same catalogue,
+      regions and estimator as the pilot. Variants: (a) Mc by b-value stability (Cao and Gao 2002; Woessner and
+      Wiemer 2005: the smallest Mc whose b lies within Shi and Bolt's uncertainty of the mean b over Mc to Mc + 0.5);
+      (b) Mc by goodness of fit, the smallest Mc with residual R <= 10% (Wiemer and Wyss 2000); (c) the pilot's Mc on
+      a catalogue declustered by Gardner and Knopoff's (1974) windows. S1: with (a), Switzerland's b is above the
+      pilot's 0.798 (maximum curvature underestimates Mc, which biases b low). S2: declustering (c) moves
+      Switzerland's b by less than 0.1. S3: Prediction 2 (the Valais above the northern foreland, the 95% intervals
+      apart) holds under (a), (b) and (c). Each verdict Lean's; a failed one reported as failed.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-177: Low-level claims audited against Lean and outside libraries — OPEN
