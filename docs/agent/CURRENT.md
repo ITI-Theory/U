@@ -30,6 +30,9 @@ From the evening of 11 Dec through the night, on main, the author asleep ("just 
   Course.lean); the trauma kernel's bars back in P1, P6, P7; 7 left written (Visualize captions, the course's
   crossref labels). The Field Atlas's print build failed (the model ledger in two columns): fixed in registry.lua;
   its "OF 31" cites TTLib.
+- **A release build, 12 Dec early morning:** `make papers books textbook` clean (papers 18 min, books 25, course 4);
+  71 PDFs scanned for raw macros: the Gateway printed `{{When}}` raw (it read plain Markdown): fixed. The Field
+  Atlas A3 and HTML built; Book 0 rebuilt (64 pages).
 - **For the author (desk, ISS-081):** the G-IDs (six books name another than TTLib's, which is Dist's; a table and a
   suggestion); Geophysics' operator ("Gutenberg-Richter universality class" against the book's "no derivation of
   b ≈ 1"); reading the fifteen sheets.

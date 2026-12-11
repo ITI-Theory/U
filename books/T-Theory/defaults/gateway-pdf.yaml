@@ -1,4 +1,6 @@
-from: markdown+raw_tex+tex_math_dollars+yaml_metadata_block+pipe_tables+table_captions+implicit_figures
+# The macros protected (TTLib's {{Eq}}, {{Val}}, {{When}} ...), as the other books read them: read as plain Markdown,
+# the Gateway printed {{When no-real-sorry}} raw (found 12 Dec).
+from: ../../lib/format/visualize-reader.lua
 standalone: true
 pdf-engine: xelatex
 eol: lf
