@@ -157,13 +157,13 @@ The gradient term pulls the state downhill in the landscape, the noise term supp
 
 Trauma enters as landscape deformation and memory. A trauma well is not simply a strong negative feeling; it is a deep or protected basin, often described by asymmetric coupling, barrier structure, and hysteresis `derived-under-assumptions`. The memory contribution is written with kernels such as
 
-$$K_{\text{trauma}}(\tau)=\sum_k A_k e^{-|\tau|/\tau_k},$$
+{{Eq kernel-euclidean | where=none; punct=","}}
 
 {{Visualize | what-t-theory-claims | function-plot:soma | f="0.6*exp(-abs(x)/2) + 0.4*exp(-abs(x)/20)"; name="$K_\text{trauma}$"; x=[-20,20]; xlabel="lag $\tau$"; ylabel="$K_\text{trauma}(\tau)$" }} An illustrative two-term version of the kernel above: a fast-decaying component ($\tau_1=2$) and a slow, lingering one ($\tau_2=20$), each with an illustrative amplitude. The real number of terms, amplitudes, and time constants are not specified by this general form.
 
 or, in the temporal paper, as a retarded memory kernel derived from the temporal part of a Green's function,
 
-$$K(\tau)=K_0 e^{-\tau/\tau_m}\theta(\tau)$$
+{{Eq kernel-memory | where=none}}
 
 {{Visualize | what-t-theory-claims | function-plot:soma | f="where(x>=0, exp(-x/3), 0)"; name="$K$"; x=[-5,15]; xlabel="lag $\tau$"; ylabel="$K(\tau)/K_0$" }} An illustrative one-sided (causal) exponential decay at $\tau_m=3$: zero before the event, then decaying afterwards, unlike the two-sided kernel above. The real decay time $\tau_m=1/(kv_s)$ is not fixed by this general form.
 
