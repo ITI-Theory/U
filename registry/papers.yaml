@@ -985,7 +985,7 @@ collections:
     book_number: 12
     audience: "Geophysicist"
     hud_scale: "Level 10 Geological, level 11 Planetary and level 12 Orbital System (geological tectonic soma and rock strata memory)"
-    hud_line: "Gutenberg-Richter b measured, not derived: Switzerland about 0.8"
+    hud_line: "Gutenberg-Richter b measured, not derived: Switzerland 0.80 to 0.94 by protocol"
     hud_operator: "Elastodynamic Green’s tensor (the observed law, Gutenberg-Richter, is a constraint, not derived)"
     hud_invariant: "Fault geometry can be modelled as storing past rupture constraints"
     hud_observable: "Seismic shock distributions and rock-strata correlations"
