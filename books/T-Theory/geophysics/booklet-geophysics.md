@@ -9,7 +9,7 @@ book_id: book-geology
 
 {{BookletWhy}}
 
-{{BookletBody}}
+{{BookletBody booklet-geophysics-body.md}}
 
 {{BookletFieldNotes}}
 
