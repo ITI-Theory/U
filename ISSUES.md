@@ -14193,13 +14193,17 @@ as for every document. One book first, read by the author, then the rest.
 - [ ] Geophysics to thesis length (the author, 11 Dec 21:27: "def opt 2"; the papers out, the book is 17,600 words of
       its own, 58 pages; a thesis is 60,000-80,000). Each chapter adds evidence, not length, with TTLib and Lean as in
       the pilot:
-      - [ ] S, the sensitivity study: the Swiss test under other completeness methods and declustered (registered below).
-      - [ ] N, ambient noise on real records: two Swiss stations cross-correlated, the Green's function emerging,
+      - [x] S, the sensitivity study: the Swiss test under other completeness methods and declustered (registered below).
+      - [x] N, ambient noise on real records: two Swiss stations cross-correlated, the Green's function emerging,
             beside the Lean model of `retrieval`.
-      - [ ] G, Prediction 3 made testable: an operator for a fault population, its spectral gap, and the test.
+      - [x] G, Prediction 3 made testable: an operator for a fault population, its spectral gap, and the test.
       - [ ] K, nucleation and aftershocks: Kramers escape against rate-and-state; Omori and ETAS on the catalogue.
       - [ ] W, the worked cases written seismologically: Glarus, the Klöntalersee, basin response.
       - [ ] E, the Earth's operator: the elastic, attenuating Green's tensor, from the 1D case to the Earth.
+      (11 Dec 22:5x, Copilot) S, N and G done, each registered before it was run, decided in Lean (Protocol, NoiseJudge,
+      GapJudge): S1, S2 hold, S3 refuted; N1-N3 hold (2.73 km/s, one-sided); G1, G2 refuted (the predicted direction,
+      not significant). The outlook "Living, Not Thinking" ends the conclusion. The book: 36 ledger rows agree, 0
+      contradicted. K, W and E deferred to the books phase (the author, 22:51: papers first, then the books one by one).
       REGISTERED (11 Dec, before any of it is computed): S, the sensitivity study. It is designed after Prediction 1
       failed, so it cannot reverse that verdict; it asks how much the verdict depends on the protocol. Same catalogue,
       regions and estimator as the pilot. Variants: (a) Mc by b-value stability (Cao and Gao 2002; Woessner and
