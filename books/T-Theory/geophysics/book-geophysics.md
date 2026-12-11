@@ -9,21 +9,26 @@ lang: en-GB
 bibliography: ../../paper/bibliography.bib
 csl: ../../paper/apa-7th.csl
 abstract: |
-  This volume reads the [T]-Theory programme from the standpoint of geophysics and
-  seismology. Its starting point is conservative: modern seismology already uses
-  Green's functions, elastic wave equations, moment tensors, inverse methods,
-  Gutenberg-Richter statistics, Omori aftershock decay, and rate-and-state fault
-  friction. The book does not replace that apparatus. It asks whether the
-  programme's scale-indexed propagator language can be co-identified with a part
-  of that apparatus, and where the mapping becomes only analogy. The strongest
-  contact is equation-level: the seismic response to an impulsive source is an
-  elastic Green's function. The more speculative contacts concern tectonic
-  criticality, geological memory, WKB-like nucleation, and the use of Hopfield
-  energy landscapes to describe locked fault configurations. These are labelled
-  as derived models or open hypotheses, not as established earthquake prediction.
-  The intended reader is a seismologist, geodynamicist, or Earth scientist who
-  wants a disciplined account of what the programme could add, what it cannot
-  claim, and how the geological version could be tested or made to fail.
+  This book argues one thesis from the standpoint of geophysics and seismology. In
+  geophysics the [T]-Theory master equation is the elastodynamic Green's tensor: the
+  programme's response grammar (source, operator, boundary, propagator, observable) is
+  how seismology already works, and that is where the programme should be judged first.
+  Its bolder geological claims must be earned: the Gutenberg-Richter law is a constraint
+  any model has to reproduce, not a consequence the programme already has. The book
+  tests the thesis three ways. Formally, two identities it rests on are checked in Lean:
+  a source spread through the one-dimensional Green's function is d'Alembert's solution,
+  and the Green's function between two stations emerges from the noise they record
+  (with noise from one side, only half of it). On data, three predictions registered
+  before the Swiss Seismological Service's catalogue was fetched are decided:
+  Switzerland's b-value falls narrowly short of the registered range, the extensional
+  Valais has a higher b than the northern foreland as the stress association predicts,
+  and the programme's claim that b tracks a spectral gap cannot yet be tested. In
+  simulation, a single fault patch failing by barrier crossing produces no magnitude
+  law at all, while in an interacting spring-block lattice the coupling sets b and
+  noise-driven escape leaves the power law intact: barrier crossing is a model of when
+  faults fail, not of how large their earthquakes are. The intended reader is a
+  seismologist, geodynamicist or Earth scientist who wants to see what the programme
+  adds, what it cannot claim, and where it has been tested.
 ---
 
 # The Green Propagator
@@ -56,7 +61,9 @@ The audience for this book will also expect honesty about prediction. A WKB nucl
 
 The phrase "geological soma" is therefore not a claim that the Earth feels. It is a shorthand for a medium with long memory, distributed coupling, thresholds, and propagating responses `interpretive`. Rock stores deformation. Fault zones remember previous slip through geometry, damage, gouge, mineralisation, permeability, and contact healing. Sedimentary basins amplify or attenuate waves according to their structure. Subduction zones carry inherited roughness, fluids, thermal gradients, and slab geometry into future rupture behaviour. These are geological facts in ordinary language. The programme's contribution, if it has one, is to place them in a common response-and-memory notation.
 
-The volume follows that discipline. The first chapter develops the seismic Green's function contact in the field's own language: elastodynamics, source representation, reciprocity, attenuation, heterogeneous media, and inverse problems. The second chapter turns to faults, friction, Gutenberg-Richter statistics, Omori decay, rate-and-state nucleation, and criticality debates. The third chapter asks what "memory" could mean in geology and lays out concrete tests of the programme's WKB and Hopfield claims. The paper-reading sections then locate each embedded paper for a geophysical reader, so that even if the printed volume later replaces the papers with cross-references, the argument remains intelligible.
+The thesis of this book, stated once, is this. In geophysics the programme's master equation is the elastodynamic Green's tensor; its response grammar (source, operator, boundary, propagator, observable) is how seismology already works; and its bolder claims must be earned, so that the Gutenberg-Richter law is a constraint any model must reproduce, not a consequence the programme already has.
+
+The volume argues it in steps. The first chapter develops the seismic Green's-function contact in the field's own language: elastodynamics, source representation, reciprocity, attenuation, heterogeneous media and inverse problems. The second turns to faults, friction, Gutenberg-Richter statistics, Omori decay, rate-and-state nucleation and the criticality debates. The next three chapters test the thesis where it can be tested now: the identities it rests on, checked in Lean; a pre-registered test on the Swiss earthquake catalogue; and a synthetic test of the programme's barrier-crossing picture of nucleation. The sixth asks what "memory" could mean in geology and sets out the tests still to come. A last chapter says what each of the programme's papers contributes when read from geophysics; the papers are cited, not reprinted, and each is one step away in the programme's library.
 
 The most important rule is this: identity at the level of an equation does not imply identity at the level of substrate, mechanism, or ontology. A seismic Green's tensor and a neural field propagator may share a formal grammar; they do not share material parameters. A Gutenberg-Richter power law and a critical phase transition may be mathematically connected in a model; the exponent still has to be derived or estimated. A fault-zone memory and a Hopfield attractor may both be energy-landscape phenomena; the mapping must preserve dimensions, variables, kernels, and observables. Mathematical co-identification is not permission to flatten science. It is a stricter demand that the type match before any theorem travels `derived-under-assumptions`.
 
@@ -243,6 +250,101 @@ This statistical discipline should also be applied to claims of universality. Po
 
 The chapter's positive proposal is therefore disciplined synthesis. Use Gutenberg-Richter and Omori not as trophies but as constraints. Use SOC not as a settled foundation but as a debated analogue. Use rate-and-state friction as the first required translation layer. Use WKB only as an effective rare-transition formalism. Use Hopfield energy landscapes only when the stored geological variables can be named. Use spectral gaps only when the operator and data window are specified. Then the geological soma becomes a research programme rather than a metaphor.
 
+# Checked: The Identities the Thesis Rests On
+
+The thesis says that the programme's response grammar is how seismology already works. That is a claim about mathematics before it is a claim about the Earth, and mathematics can be checked. This chapter takes the identities the claim rests on, states them in their simplest exact form, and has them checked by the Lean proof assistant. What Lean checks is narrow and hard: that a statement follows from its definitions, with no step taken on trust. It does not check that the Earth is one-dimensional, lossless or homogeneous; it checks that the identities say what seismologists use them to say. The label is therefore `kernel-verified` for the statements and `derived-under-assumptions` for their use on the Earth.
+
+## A source through the Green's function
+
+The representation theorem is the backbone of waveform modelling: the observed displacement is the source convolved with the medium's Green's function. Its simplest exact case is a uniform string, or a one-dimensional elastic medium of wave speed $c$, set moving by an initial velocity $v_0(x)$. The Green's function of the one-dimensional wave equation is $1/(2c)$ inside the cone $|x - s| < ct$ and zero outside it, and spreading the source through it gives d'Alembert's solution:
+
+$$u(x,t) = \frac{1}{2c}\int_{x-ct}^{x+ct} v_0(s)\,ds = \frac{V(x+ct) - V(x-ct)}{2c}, \qquad V' = v_0 .$$
+
+Lean checks the three things that make this the response to that source: the medium starts at rest, $u(x,0) = 0$ (`dalembert_at_rest`); it takes the source's velocity, $\partial_t u(x,0) = v_0(x)$ (`dalembert_velocity`); and it obeys the wave equation, $\partial_t^2 u = c^2\,\partial_x^2 u$, wherever the source is twice differentiable (`dalembert_wave`). The theorems are in `TTLib.Books.Geophysics.Formal` and rest only on Lean's standard axioms. Nothing here is new to seismology; that is the point. The programme's claim that its grammar is seismology's own is, in this case, not an analogy but a checked identity.
+
+## Green's functions from noise
+
+The second identity is younger and more surprising. Under suitable conditions the cross-correlation of noise recorded at two stations approximates the Green's function between them [@campillo2003long; @shapiro2004emergence]: the Earth's background noise answers the question that an earthquake between the stations would have asked. The programme reads this as the field's response measured without a source of one's own, and if that reading is right it should survive being stated exactly.
+
+The exact statement is made in one dimension and in discrete time. Two stations sit at travel times $d_1$ and $d_2$ from a reference point. White noise arrives from both sides: from the left, reaching a station $d$ after it passed the reference point, and from the right, $d$ before. Each station records the sum. The average product of the two records at lag $\tau$, over the noise, is then one at $\tau = d_2 - d_1$, one at $\tau = d_1 - d_2$, and zero at every other lag (`retrieval`): a pulse travelling from the first station to the second and one travelling back, the causal and anticausal Green's functions between them, whatever the time at which one starts listening.
+
+The same model shows what the method rests on. With noise from one side only, the average product keeps the causal pulse and loses the anticausal one (`one_sided`). Real noise is not white, not evenly spread, and not one-dimensional, and the assumptions of equipartition and source distribution are known to matter [@shapiro2005high]. The proof does not remove those assumptions; it makes them visible. A theorem in which the one-sided case visibly fails is a better guide to the method's limits than a sentence that says "under suitable conditions".
+
+## The magnitude law and the moment law
+
+A third identity is shorter. Magnitude is logarithmic in seismic moment, $\log_{10} M_0 = 1.5\,M + c$ [@hanks1979moment]. A population of earthquakes whose moments follow a power law, $N(\geq M_0) \propto M_0^{-\beta}$, therefore follows the Gutenberg-Richter law with $b = 3\beta/2$; Lean checks the step (`b_from_moment`). The identity matters for the thesis because it says what "deriving Gutenberg-Richter" would mean: deriving the exponent $\beta$ of the moment distribution from a specified fault population. A mean-field population gives $\beta = 1/2$ and so $b = 3/4$; $b = 1$ needs $\beta = 2/3$. The programme has not yet derived either.
+
+## What the checks do not do
+
+Three limits should be stated plainly. The one-dimensional representation is exact for its operator; the Earth's operator is elastic, three-dimensional, attenuating and heterogeneous, and the chapters above say what that adds. The noise identity is exact for white, two-sided noise in discrete time; real records need the corrections the seismological literature has developed. And the magnitude-moment step is exact for the stated scale; real catalogues mix magnitude types and detection limits. These limits are not failures of the checks. They are the boundary between what the programme can prove and what it must measure, and the next two chapters move across it.
+
+# The Swiss Catalogue: A Pre-registered Test
+
+The thesis calls the Gutenberg-Richter law a constraint. A constraint is only as good as the number it fixes, so this chapter measures the number in the author's own country, on public data, under a protocol written down before the data were seen.
+
+## Why Switzerland, and why pre-register
+
+Switzerland is a small country with a dense national seismic network and an open catalogue, maintained by the Swiss Seismological Service at ETH Zurich and served through a standard web service [@sed1983networks]. Its seismicity is moderate and well recorded, and it spans two tectonic regimes close together: the Valais, in the south-west, where faulting is largely extensional and strike-slip, and the northern foreland of the Alps (the Molasse basin, the Jura and the edges of the Rhine Graben), where strike-slip and thrust faulting dominate. Glarus, where the programme began, lies between them.
+
+A b-value is easy to compute and easy to compute wrongly: the result depends on the completeness magnitude, the estimator, the region and the period, and every one of those can be chosen after the fact to give a pleasing answer. The protection is pre-registration. Before any data were fetched, the method and three predictions were written into the programme's issue file and committed to its public repository (11 December 2026, commit `ef2fa814`). The method: the catalogue's earthquakes from 2010 to 2024 with a local magnitude, in four regions (Switzerland as a whole; the Valais, 45.9-46.5° N, 6.8-8.4° E; the northern foreland, 47.2-47.9° N, 7.0-9.6° E; Glarus, 46.8-47.2° N, 8.8-9.4° E, described but not predicted); magnitudes in 0.1 bins; the completeness magnitude by maximum curvature plus 0.2 [@woessner2005assessing]; b by the maximum-likelihood estimate of Aki and Utsu with the bin correction [@aki1965maximum; @utsu1965method],
+
+$$b = \frac{\log_{10} e}{\bar M - (M_c - \Delta M/2)},$$
+
+and a 95% interval from 1000 bootstrap resamples. The predictions:
+
+- **P1, the constraint.** Switzerland's b lies in the conventional range [0.8, 1.2].
+- **P2, the stress association.** b in the Valais exceeds b in the northern foreland, their 95% intervals apart. This is seismology's prediction, not the programme's: across stress regimes, b is highest for normal faulting and lowest for thrust faulting [@schorlemmer2005variations].
+- **P3, the programme's own.** "b tracks the spectral gap": no measurable spectral gap is defined for a fault population, so the prediction cannot yet be tested, and the book says so instead of improvising one.
+
+## What the data say
+
+The catalogue holds 15,444 earthquakes in the period. The script that fetches and summarises it (`books/T-Theory/geophysics/sed_bvalues.py`) writes its numbers into Lean, where the verdicts are decided (`TTLib.Books.Geophysics.Data`); Lean also checks that each b is the maximum-likelihood formula's from its region's mean magnitude.
+
+| Region | Events | $M_c$ | Events at or above $M_c$ | b | 95% interval |
+|---|---|---|---|---|---|
+| Switzerland | 15,444 | 1.0 | 7,480 | 0.798 | 0.781 to 0.814 |
+| Valais | 6,019 | 1.0 | 2,372 | 0.886 | 0.856 to 0.922 |
+| Northern foreland | 1,670 | 1.1 | 872 | 0.761 | 0.714 to 0.805 |
+| Glarus | 866 | 1.0 | 463 | 0.763 | 0.708 to 0.825 |
+
+**P1 fails, narrowly.** Switzerland's b is 0.798, just below the registered lower bound of 0.8, although its interval reaches 0.814. The verdict stands as registered; the registered statement was about the estimate. It is worth saying what this does and does not mean. It does not mean that Swiss earthquakes violate the Gutenberg-Richter law: above the completeness magnitude their numbers fall away exponentially with magnitude, as the law says. It means that the conventional "b near one" is too loose a description of this country, or that the protocol's choices pull the estimate down. Both are plausible. Maximum curvature is known to underestimate the completeness magnitude in catalogues that mix regions and periods of different completeness, and an underestimated $M_c$ biases b low [@woessner2005assessing]; the catalogue was not declustered, and aftershock sequences and swarms move b in either direction. A test with a different completeness method or a declustered catalogue would be worth running, but it would be a new test, labelled as such, not a rescue of this one.
+
+**P2 holds.** The Valais has b = 0.886, the northern foreland 0.761, and their intervals do not overlap. Switzerland reproduces the stress association that Schorlemmer, Wiemer and Wyss found worldwide. The credit belongs to seismology: the programme predicted nothing here that the field had not. That is exactly what the thesis says it should expect. A response-and-memory theory of faults earns its place only if it reproduces such variations and then explains something they do not.
+
+**P3 stays open.** The programme's statement that b tracks the spectral gap of the fault population would become testable once the operator is named (for example, a correlation operator built from a region's inter-event times and locations) together with the window over which its gap is measured. Until then it is an `open-hypothesis`, and the honest verdict is that it was not tested.
+
+Glarus, with b = 0.763, sits with the foreland, as its thrust-dominated setting would lead one to expect; it was described, not predicted.
+
+## What the test says about the thesis
+
+The test supports the thesis in its modest form and corrects it in one place. The modest form: the Gutenberg-Richter law holds and its b varies with stress regime in the way seismology predicts, so any field model of Swiss faults must reproduce both. The correction: "b near one" is not the constraint; the constraint is the measured b and its regional pattern. A programme that wants to derive Gutenberg-Richter must aim at 0.8 in Switzerland and at the difference between the Valais and the foreland, not at a round number.
+
+# Barrier Crossing and the Magnitude Law: A Synthetic Test
+
+The programme reads the nucleation of an earthquake as a state crossing a barrier, by noise or, in its WKB form, by an action-weighted rare transition. The previous chapters asked what that picture must reproduce. This chapter asks what it can produce, by simulation, before any claim about the Earth.
+
+## One fault patch
+
+Take a single fault patch, loaded slowly, that fails either when its stress reaches a threshold or earlier, by escape over the remaining barrier at an Arrhenius rate. This is the programme's barrier crossing in its plainest form. In a run of 2,000 events every event has the same size: one patch fails and resets. Barrier crossing decides when the patch fails, and with enough noise it spreads the failure times, but it produces no distribution of sizes, so there is no magnitude law at all. In hindsight this is obvious. It is still the first thing a geophysicist would ask of the programme's earlier claim that WKB effects produce departures from Gutenberg-Richter at small magnitudes: a single barrier has no magnitudes from which to depart.
+
+## Many interacting patches
+
+Sizes need interaction. The standard minimal model is the spring-block lattice of Olami, Feder and Christensen [@olami1992selforganized]: a grid of patches loaded uniformly, each failing at a threshold and passing a fraction $\alpha$ of its stress to each of its four neighbours, which may then fail in turn. An event's size is the number of patches that fail in it; its moment grows with that number, so the exponent $\beta$ of the size distribution gives $b = 3\beta/2$ as in the previous chapter. $\beta$ was estimated by maximum likelihood from events of size ten or more [@clauset2009power]. The simulation (`books/T-Theory/geophysics/ofc_kramers.py`, a 24 × 24 lattice with open boundaries, 40,000 recorded events per run after 10,000 to settle, its seed fixed) writes its results into Lean, where the verdicts are decided.
+
+| Run | Coupling $\alpha$ | Noise | Largest event | b = 3β/2 |
+|---|---|---|---|---|
+| Threshold failure | 0.15 | none | 178 | 2.06 |
+| Threshold failure | 0.20 | none | 238 | 1.67 |
+| Threshold failure | 0.24 | none | 396 | 1.31 |
+| Barrier crossing, low noise | 0.20 | 0.02 | 311 | 1.72 |
+| Barrier crossing, high noise | 0.20 | 0.08 | 285 | 1.74 |
+
+Three things follow, each checked in Lean against the runs' record. The coupling sets b: as more stress passes between patches, the exponent falls, from 2.06 to 1.67 to 1.31. Failing by noise-driven escape instead of at a hard threshold keeps the power law and moves its exponent by less than 0.1: barrier crossing neither creates the magnitude law nor destroys it. And no run of this small lattice reaches Switzerland's b of about 0.8; a lattice that did would need nearly conservative coupling and a larger size, the regime in which the model is known to show broad scaling.
+
+## What the test says about the thesis
+
+The result sharpens the programme's nucleation claim instead of retiring it. Barrier crossing is a model of when faults fail: of rates, waiting times and their sensitivity to noise and loading. The magnitude law comes from interaction: from how stress passes between parts of a fault system. A programme that wants its WKB action to matter for earthquakes should therefore state it as a correction to nucleation rates inside an interacting network, compared against rate-and-state and ETAS, and not as a source of the Gutenberg-Richter law. The labels are `simulated` for the runs and `interpretive` for this reading of them; the lattice is small, its boundaries open, its escape rate a chosen constant, and its event size a count of failures rather than a moment. Those are the limits of a first synthetic test, and stating them is what makes it one.
+
 # Geological Memory, Inversion, and Tests
 
 Geologists have always worked with memory. A bedding plane, an unconformity, a metamorphic fabric, a fault gouge, a pseudotachylyte vein, a coral terrace, a displaced channel, a turbidite, a varve, a speleothem, a thermochronological age, a palaeomagnetic direction, a cosmogenic exposure date: each is a present trace from which a past state is inferred. Seismologists do the same with waveforms. A seismogram is not the earthquake; it is the medium's recorded response to the earthquake. Geophysics is therefore already an art of reading memory through a propagator.
@@ -285,7 +387,7 @@ The first proposed test concerns WKB-like nucleation in controlled systems. Natu
 
 The second test concerns induced seismicity. Fluid injection, reservoir impoundment, geothermal stimulation, mining, and hydrocarbon operations create catalogues where stressing changes are partly known. They also create ethical and practical urgency. A [T]-Theory model could test whether an action/barrier term improves forecasts over ETAS, Coulomb/rate-state, and operational traffic-light baselines. The prediction should be pre-registered: input data, training period, forecast window, magnitude threshold, spatial grid, evaluation score, and null models. Without that discipline, apparent improvement can be manufactured.
 
-The third test concerns b-value variation. The programme suggests that $b$-value deviations might correlate with coupling parameters. A geophysical version would specify candidate parameters: differential stress proxies, heat flow, fault maturity, roughness, lithology, pore pressure, locking fraction, strain rate, depth, and catalogue completeness. It would then compare whether programme-derived variables explain residual b-value structure beyond known controls. The test must handle magnitude-of-completeness variation, short catalogue bias, spatial smoothing, and aftershock contamination. A single map with suggestive colours is not enough.
+The third test concerns b-value variation. The programme suggests that $b$-value deviations might correlate with coupling parameters. A geophysical version would specify candidate parameters: differential stress proxies, heat flow, fault maturity, roughness, lithology, pore pressure, locking fraction, strain rate, depth, and catalogue completeness. It would then compare whether programme-derived variables explain residual b-value structure beyond known controls. The test must handle magnitude-of-completeness variation, short catalogue bias, spatial smoothing, and aftershock contamination. A single map with suggestive colours is not enough. The Swiss test in this book is a first, small instance of the discipline: three predictions registered before the data, one failed narrowly, one held, one honestly untested.
 
 The fourth test concerns Omori and aftershock kernels. A propagator-based model should compete with ETAS and rate-and-state seismicity-rate formulations. Does it predict temporal decay exponent $p$, productivity, spatial anisotropy, stress-shadow effects, secondary triggering, and finite fault geometry? Can it distinguish afterslip-driven sequences from cascade-driven sequences? Does it predict when aftershock zones expand, contract, or migrate? If the programme only reproduces a generic inverse-time decay after fitting free parameters, it has not added much. If it predicts a kernel from independently measured structure, it has.
 
@@ -321,101 +423,23 @@ The final test is philosophical but important: does the programme make better sc
 
 If this discipline is followed, the programme's strongest geological claim becomes quite modest and potentially fruitful. Seismology is already a science of Green's functions and memory-bearing media. [T]-Theory offers a cross-scale notation that may help formulate rare-transition and geological-memory hypotheses. Those hypotheses must be tested first in systems where the state is observable, then against natural catalogues, and always against existing seismological models `open-hypothesis`. The Earth may be a field system with long memory, but the memory has to be read with the tools of Earth science.
 
-# Reading The Geographic Somatic Field
+# What the Papers Contribute
 
-The Geographic Somatic Field paper is not a seismology paper in the narrow sense. It is included because it teaches a rule that this volume needs: a landscape can act as a boundary condition for propagation. The Thames Valley examples — dialect spread and parakeet flocking — are deliberately far from earthquake science. Their value for the geophysicist is that they separate substrate from response grammar. Speakers, birds, acoustic waves, and seismic waves are not the same things. But in each case a medium, a boundary, an interaction length, and a state variable determine which patterns travel and which decay `interpretive`.
+Seven of the programme's papers bear on this book. Earlier editions printed them in full; this one cites them, because each was written for its own audience and in its own voice, and a geophysicist needs to know what each contributes rather than to read each again. All are in the programme's library, one step away.
 
-The geological reader should pay special attention to the Klöntalersee and Glarus passages. A valley can focus and trap acoustic energy; a nappe records deformation over deep time. The paper's strongest technical contact is the use of Green's functions and boundary conditions. Its weaker material is the rhetorical compression of geological transport into wave language. Read that as analogy unless an operator, timescale, and observable are specified. The paper matters because it makes visible the programme's method of scale translation: keep the equation form only after changing $k$, boundary conditions, substrate, and interpretation.
+*The Geographic Somatic Field* [@johnson2026geophysics] is not seismology in the narrow sense, and it is useful for that reason. Its examples (dialect spread and parakeet flocking in the Thames Valley, the acoustics of the Klöntalersee and the deep-time deformation of the Glarus thrust) separate the substrate from the response grammar: speakers, birds, acoustic waves and seismic waves are different things, but in each a medium, a boundary, an interaction length and a state variable decide which patterns travel and which decay `interpretive`. For a seismologist its lesson is that topography is not background: basins, interfaces and fault geometry shape the response, as corridors and barriers shape diffusion. Its phrase "a ten-million-year wave" is interpretive compression; a preserved overthrust constrains a history of stress and strain but is not a seismogram.
 
-For seismology, the lesson is also cautionary. If geographic boundary conditions can guide dialects, that does not prove that cultural diffusion and seismic propagation are ontologically identical. It shows that formal response kernels can appear in many settings. That is the proper entry point for mathematical co-identification: first match variables and operator structure; then decide what, if anything, transfers. The paper should therefore be read as a worked exercise in boundary-conditioned propagation, not as evidence for earthquake prediction `derived-under-assumptions`.
+*The Zoomable Universal Somatic Field* [@johnsonzsf2026] supplies the scale language: at each scale, name the substrate, the state variable, the characteristic length, the boundary conditions and the propagator. Geological scales are one segment of that catalogue `derived-under-assumptions`. Its Lean results about scale structures are formal results about definitions; they do not show that the crust, a nervous system and the cosmic web are one physical field, and this book uses the scale map only as a notation. Its reading of the string's oscillator as the field's impulse response finds a modest echo in seismology, where a medium's modes are revealed by its response, but nothing in this book depends on it.
 
-A useful exercise for the reader is to rewrite each example in seismological form. What is the source? What is the state variable? What is the medium? What is the boundary condition? What damps the signal? What counts as an observation? In the dialect case, the answers are social and linguistic; in the murmuration case, active-matter alignment; in the valley acoustics case, literal wave propagation. The exercise reveals where co-identification is strong and where analogy begins. It also exposes a likely future use of the programme: as a comparative grammar for propagation in landscapes, not as a claim that all landscapes are the same kind of field.
+The book's earlier anchor paper, on seismic propagation and tectonic criticality, made the programme's most direct geological claims: seismic propagation as the master equation, locked faults as metastable configurations, earthquakes as phase transitions, and three proposed tests (WKB departures from Gutenberg-Richter at small magnitudes, pre-seismic electromagnetic anomalies, and aftershock correlation lengths). This edition takes those claims into its own chapters and tests what can be tested now. The seismic Green's function survives as standard seismology; the Gutenberg-Richter derivation remains open; the WKB claim is restated, after the synthetic test, as a claim about nucleation rates rather than magnitudes; the electromagnetic claim needs prospective controls before it can count as evidence.
 
-The paper should not be mined for exact numerical authority unless the underlying geographic and biological data are independently checked. Its role in this book is structural. It teaches that topography is not background. In seismology, topography, basins, interfaces, and fault geometry shape the response. In human geography, corridors, barriers, and hubs shape diffusion. The shared lesson is boundary-conditioned propagation `interpretive`.
+*The Soma-Field* [@johnson2026b] is the programme's founding paper, written for clinical and computational psychology. It is the source of the programme's formal habits (energy landscapes, attractor basins, thresholds, memory kernels), and its Hopfield component is the part closest to fault mechanics: patterns stored in couplings, dynamics settling into attractors, barriers between them. Faults are not patients, and strata are not autobiographical memory; the mapping becomes useful only when fault variables (friction, state, pore pressure, damage, roughness, stress, lithology) are named `interpretive`. Its simulation of barrier crossing, QUANT-EXP-1, is a statevector model, not an earthquake experiment `simulated`.
 
-{{AddPaper ../../paper/soma/geographic-somatic-field/geographic-somatic-field.md}}
+*Mathematical Co-identification* [@johnsonco2026] states the method this book depends on: a structure may be imported from one science into another only when its type signature matches (dimensions, variables, boundary conditions, symmetries, operator and observables), and a theorem travels only with its assumptions. Its list of failure modes is the checklist this book applies: the seismic Green's function passes it, the Gutenberg-Richter universality claim has not, and the strata-as-memory analogy passes only as analogy.
 
-{{AddPage}}
+*The Soma-Field Research Programme* [@johnson2026synthesis] puts method, model and computational test in one programme. Its rhetoric is sometimes stronger than this book can allow: it can read as though recognising a form ends the debate. A seismologist should be stricter. Recognising a Green's function is the beginning of the work (the elastic tensor, attenuation, source, boundary, frequency band and inversion uncertainty must still be specified); recognising a Hopfield-like energy does not calibrate a fault; recognising a power law does not derive Gutenberg-Richter. Its lasting use here is as a guardrail: a Lean theorem about a definition, a simulated annealing result, a clinical testimony and a seismic catalogue are different kinds of evidence, and this book keeps them apart by label.
 
-# Reading The Zoomable Universal Somatic Field
-
-The Zoomable Universal Somatic Field paper supplies the architecture behind this volume's scale language. It states the programme's most ambitious claim: one Green's-function grammar recurs from microscopic physics through biological and social systems to cosmology. For a geophysicist, the useful part is not the whole metaphysical sweep. It is the idea of a scale-indexed operator: at each scale, one must identify the substrate, state variable, wavenumber or characteristic length, boundary conditions, and propagator. Geological scales then become one segment of a larger response catalogue `derived-under-assumptions`.
-
-The paper should be read with the programme's evidence labels in view. Lean results about scale structures and type/product decompositions are formal results about definitions. They do not prove that the Earth's crust, a nervous system, and the cosmic web are the same physical field. The seismic Green's function case is strong because seismology already has the mathematics. Claims about consciousness thresholds, M-theory isomorphism, or cosmological fractions belong to other evidential categories. This book uses the zoom architecture only as a disciplined notation for geological propagation and memory.
-
-The geological reader may also find the paper's "SHO as Green's function" idea suggestive. Normal modes, resonances, basin response, free oscillations of the Earth, and scattering all teach that a medium's modes are revealed by its response. But the book does not need to accept every string-theoretic interpretation to use that insight. Treat the paper as the programme's scale map, then ask of every geological claim: which operator, which data, which approximation, which failure condition?
-
-The most important caution is proof status. A Lean theorem that a structure has a certain field or that a type-level decomposition is inhabited is not a seismological theorem. It may be `kernel-verified` in its formal context while the physical interpretation remains `interpretive` or `open-hypothesis`. The geological reader should therefore separate three layers: formal scale bookkeeping, mathematical analogy with Green's functions, and empirical Earth science. This book uses only the second and third layers for its main argument.
-
-The paper is also a reminder that scale catalogues are modelling devices. The exact numbering of scales is less important than the demand that every scale name its substrate. Geological work should not depend on whether crustal processes are listed as scale 10, 11, or 12. It should depend on whether the chosen model captures elastic propagation, frictional evolution, memory, and observation at the scale under discussion. That is the practical meaning of zooming for geophysics `derived-under-assumptions`.
-
-{{AddPaper ../../paper/soma/zoomable-somatic-field/zoomable-somatic-field.md}}
-
-{{AddPage}}
-
-# Reading Seismic Propagation and Tectonic Criticality
-
-The anchor paper is the book's most direct geological statement. It identifies seismic propagation with the Helmholtz-style master equation, treats locked faults as metastable energy configurations, reads earthquakes as phase transitions, and proposes three tests: WKB departures from Gutenberg-Richter behaviour at small magnitudes, pre-seismic electromagnetic spectral anomalies, and aftershock correlation lengths with Green's-function decay. It is the place where the programme risks becoming useful or wrong.
-
-A geophysicist should read it in two passes. On the first pass, accept the standard part: seismic waves are Green's functions of an elastic medium, and fault systems can be modelled as metastable, history-dependent, stress-loaded systems. On the second pass, challenge the extensions. The Gutenberg-Richter derivation is not supplied in the paper; it is an `open-hypothesis`. The WKB formula is promising only after $q$, $V(q)$, $E$, and $\hbar_{\text{geo}}$ are defined. The electromagnetic precursor claim needs severe controls. The aftershock kernel must be anisotropic and fault-aware before it can compete with existing models.
-
-This paper matters because it states falsifiable geological claims rather than merely gesturing at similarity. Its current form is too compressed for operational use, but its predictions can be hardened. The best first target is laboratory or induced seismicity, where state variables and forcing are more observable than on major plate-boundary faults. Read the paper as a proposal for a research programme, not as a completed theory of earthquake occurrence `open-hypothesis`.
-
-The reader should also notice the paper's most vulnerable phrases. "The identification is exact" is safe only for the specified wave equation. "Tectonic stress maps directly to trauma topology" is analogy unless a geological state space and topological invariant are supplied. "Quantum-mechanical tunnelling contributions" should be replaced, in geological contexts, by "WKB-like rare-transition contributions" unless a genuine quantum process is meant. "Pre-seismic EM anomalies" must be treated as a fragile hypothesis. These repairs do not weaken the paper's value. They turn it from an assertive manifesto into a testable outline.
-
-A revised version of the anchor paper could become highly useful by adding four tables: standard seismological object, [T]-Theory object, evidence label, and test. For example, seismic Green's tensor maps cleanly to propagator; locked-patch stability maps provisionally to attractor basin; rate-state variable maps to memory coordinate; b-value maps to critical exponent only as an open target. Such a table would let Earth scientists engage the claims without first accepting the wider metaphysics.
-
-{{AddPaper soma-geophysics/soma-geophysics.md}}
-
-{{AddPage}}
-
-# Reading The Soma-Field
-
-The Soma-Field paper is not geological, and that is why it is useful to read carefully. It is the source-domain model from which much of the programme's language comes: energy landscapes, attractor basins, thresholds, memory kernels, and field perturbations. In its own domain it proposes a formal account of embodied emotional dynamics. In this volume those terms are imported only by analogy or by mathematical co-identification under stated assumptions. Faults are not patients. Strata are not autobiographical memory. A rupture is not therapy. The shared object, if there is one, is an energy landscape with stored history and thresholded transitions `interpretive`.
-
-For geophysicists, the paper's Hopfield component is the most relevant. A Hopfield network stores patterns in couplings; dynamics move towards attractors; barriers and basins shape transitions. Fault zones also have couplings, inherited structure, metastability, and transitions. The mapping becomes potentially useful when fault variables are named: friction, state, pore pressure, damage, roughness, stress, and lithology. Without that translation, the clinical language remains metaphor. With it, the Soma-Field paper becomes a vocabulary for asking whether geological systems store and retrieve patterns in a mathematically comparable way.
-
-The clinical claims in the paper must not be treated as geophysical evidence. QUANT-EXP-1, where relevant, is a simulation in an eight-qubit statevector model, not an earthquake experiment. Its value for this volume is conceptual: it demonstrates how the programme frames barrier crossing in a model landscape `simulated`. The geological question is whether a corresponding rare-transition model can be built for faults.
-
-The paper also shows why the language of threshold should be handled carefully. In the clinical model, conscious perception is associated with crossing an amplitude threshold; in geology, rupture begins when a frictional and elastic stability condition fails. Both can be written as threshold phenomena, but the thresholds do different work. One concerns a proposed model of awareness; the other concerns material failure and dynamic sliding. A mathematical analogy between thresholds does not transfer clinical meaning to rock `interpretive`.
-
-For a geophysics audience, the Soma-Field paper is best read as the origin of the programme's formal habits rather than as a source of geological facts. It teaches how Johnson uses fields, Green's functions, Hopfield energy, and memory kernels. This volume then asks which of those habits survive translation into Earth science. Some do: response kernels, energy landscapes, memory, and barriers. Some do not: clinical efficacy, emotional valence, and conscious threshold claims. Keeping that boundary clear is essential.
-
-{{AddPaper ../../paper/soma/soma-field-paper/soma-field-paper.md}}
-
-{{AddPage}}
-
-# Reading The Soma-Field Research Programme
-
-The synthesis paper explains mathematical co-identification, the method on which this volume depends. For geophysics, its most important lesson is not that analogy is bad and identity is good. The lesson is that structural import is legitimate only when the type signature matches: dimensionality, variables, boundary conditions, symmetries, operator, and observables. A theorem about a source domain travels only with its assumptions. If the assumptions fail, the import fails. That rule is the difference between a scientific geological [T]-Theory and a poetic geological [T]-Theory `derived-under-assumptions`.
-
-The paper's rhetoric is sometimes stronger than this book can allow. It often speaks as though co-identification ends debate once a form is recognised. A seismologist should be stricter. Recognising a Green's function is the beginning of the work: one must still specify the elastic tensor, attenuation, source, boundary, frequency band, and inversion uncertainty. Recognising a Hopfield-like energy does not calibrate a fault. Recognising a power law does not derive Gutenberg-Richter. The method is valuable precisely because it gives a checklist for refusing overclaim.
-
-The synthesis also places simulations, formal proofs, and interpretations in one programme. The geophysical reader should keep those evidence types separate. A Lean theorem about a definition, a simulated annealing result, a clinical testimony, and a seismic catalogue are not interchangeable. This book uses the synthesis as a methodological guardrail: make the co-identification explicit, label it, and state how it could fail.
-
-The paper's greatest value for geophysics is its account of failure modes. A co-identification can fail because the dimensions do not match, because boundary conditions differ, because symmetries are broken, because conservation laws do not transfer, because the source and target observables are not the same, or because a theorem's assumptions are absent in the new domain. Every geological claim in this volume should be checked against that list. The seismic Green's function passes many checks; the Gutenberg-Richter universality claim has not yet passed them; the strata-as-memory analogy passes only as analogy.
-
-The synthesis also helps decide what would count as progress. If a programme-derived action law improves laboratory failure forecasts, that does not prove the whole programme. It validates one co-identification under one set of assumptions. If a b-value derivation fails, that does not refute the existence of seismic Green's functions. It refutes or limits one proposed transfer. This modularity is important. It lets geophysicists participate without endorsing every part of [T]-Theory `derived-under-assumptions`.
-
-{{AddPaper ../../paper/soma/soma-field-synthesis/soma-field-synthesis.md}}
-
-{{AddPage}}
-
-# Reading The Universal Somatic Field
-
-The Universal Somatic Field paper gives the broadest version of the programme's Green's-function claim. It argues that the propagator is the common object beneath many scales and connects that claim to eleven-dimensional architecture, formal type decompositions, consciousness thresholds, and cosmological extrapolations. A geophysics volume should not ask readers to accept all of that before considering seismic propagation. Instead, it should extract the part that is already native to Earth science: fields are known by responses, and seismic responses are Green's functions `derived-under-assumptions`.
-
-The paper is useful because it shows why the programme treats geology as more than a loose metaphor. If a scale-indexed response architecture is the programme's core, then Earth's crust is an obvious test case: it is a heterogeneous medium whose impulse responses are observed every day. The paper is also risky because it moves quickly from formal structure to ontology. The programme's evidence boundaries caution that Lean type isomorphisms are not physical derivations, and that cross-scale mappings keep their assumptions. That caution should guide every geological use.
-
-Read this paper last, not first. After the geological chapters, its scale architecture can be seen as a map of possible analogies and co-identifications. Without the geological discipline, it may sound as though one equation explains everything. With that discipline, it becomes a demand: for each scale, state the medium, operator, response, evidence, and failure mode.
-
-The paper's cosmological and consciousness claims should be left to the physics and philosophy volumes. They are not needed for the geophysical argument. The Earth-science contribution of this volume is narrower: it asks whether a propagator-centred field programme can survive contact with seismology. If it can, geology supplies an unusually hard non-biological test of the programme's response grammar. If it cannot, geology marks the boundary of the theory. Either outcome is valuable.
-
-The Universal Somatic Field paper also clarifies why this book includes both standard seismology and speculative tests. A universal theory should not be judged only where it repeats what is already known, nor only where it speculates beyond evidence. It should be judged by the bridge between the two. Seismic Green's functions are known. WKB fault nucleation is speculative. The question is whether the known object constrains the speculative one tightly enough to generate a meaningful test `open-hypothesis`.
-
-{{AddPaper ../../paper/soma/universal-somatic-field/universal-somatic-field.md}}
-
-{{AddPage}}
+*The Universal Somatic Field* [@johnson2026usf] gives the programme's broadest statement: the propagator as the common object beneath many scales, joined to an eleven-dimensional architecture that implements heterotic M-theory's structure, to consciousness thresholds and to cosmology. A geophysics book should not ask its readers to accept all of that before considering seismic propagation, and this one does not. It takes from the paper what is native to Earth science (fields are known by their responses, and seismic responses are Green's functions) and leaves the rest to the physics and philosophy books. Read it last: after the geological chapters its architecture reads as a demand, that every scale state its medium, operator, response, evidence and failure mode.
 
 # Conclusion: The Earth as Field System
 
@@ -423,11 +447,13 @@ The geological version of [T]-Theory stands or falls on whether it can remain us
 
 The strongest conclusion is therefore not that [T]-Theory has derived earthquake prediction. It has not. The strongest conclusion is that geophysics offers one of the programme's best tests because the propagator is already real in the field's mathematics `derived-under-assumptions`. A seismic Green's tensor is an impulse response. A site-response function is boundary-conditioned propagation. A tomographic sensitivity kernel is a response of data to structure. An ambient-noise correlation can approximate an interstation Green's function. These are not borrowed metaphors. They are points where the programme must match an existing technical discipline.
 
+This book has also begun the testing it recommends. The identities the thesis rests on are checked in Lean: a source through the one-dimensional Green's function, and the Green's function between two stations from the noise they share `kernel-verified`. On the Swiss catalogue, three predictions registered before the data were seen were decided: the country's b-value, 0.80, fell narrowly short of the conventional range; the Valais and the northern foreland differ as the stress association predicts; the programme's own spectral-gap claim could not yet be tested `empirical-result`. And in simulation, barrier crossing set when a fault patch failed but not how large its earthquakes were, while the coupling between patches set the magnitude law `simulated`. None of this proves the programme. It shows the thesis surviving its first contact with data, corrected where the data corrected it.
+
 The second conclusion is that the programme's energy-landscape vocabulary is promising but unproven. Locked faults, asperity systems, and frictional patches can be described as metastable configurations. Past slip and inherited structure influence future behaviour. A Hopfield-like description may help formalise this memory, but only after the geological variables are specified. The coupling matrix of a fault is not a feeling; it is a shorthand for frictional, elastic, hydrological, mineralogical, and geometrical couplings. That translation is the next piece of work `open-hypothesis`.
 
 The third conclusion is that the WKB nucleation proposal should be reframed as an effective rare-transition model. Its exponential action form is plausible enough to test in controlled settings and dangerous enough to overstate in public. It should not be advertised as quantum earthquake prediction. It should be compared against Kramers escape, large-deviation theory, rate-and-state nucleation, ETAS, and Coulomb/rate-state seismicity models. If it cannot improve or discriminate against those baselines, it should be discarded. If it can, it becomes a contribution to probabilistic hazard, not prophecy.
 
-The fourth conclusion concerns Gutenberg-Richter and Omori. Both laws are central constraints, not solved examples. A future geological [T]-Theory must either derive the b-value and its variation from a specified universality class or stop saying it has done so. It must either derive aftershock temporal and spatial kernels from a stress/state propagator or treat Omori as an empirical law outside its derivation. The honest label for both in the present volume is `open-hypothesis`.
+The fourth conclusion concerns Gutenberg-Richter and Omori. Both laws are central constraints, not solved examples. A future geological [T]-Theory must either derive the b-value and its variation from a specified universality class or stop saying it has done so. It must either derive aftershock temporal and spatial kernels from a stress/state propagator or treat Omori as an empirical law outside its derivation. The honest label for both in the present volume is `open-hypothesis`. The Swiss test makes the target precise: a derivation must reach the measured b, about 0.8 for the country, and its regional pattern, not a round number.
 
 The fifth conclusion concerns memory. Here the programme is closest to geological intuition. Earth materials record stress, temperature, fluids, deformation, erosion, and time. Fault zones inherit weakness and complexity. Stratigraphy is a partial archive. Geophysical inversion is the art of reading present responses for hidden structure. Calling this "geological soma" is interpretive, but it points to something real: the Earth is not a memoryless medium. Its present operator has been written by its past `interpretive`.
 
@@ -437,7 +463,23 @@ For geophysicists and seismologists, the book's invitation is not to adopt a new
 
 This also means that the book's rhetoric should be read in the direction of geophysics, not away from it. The phrase "tectonic memory propagator" does not ask the reader to abandon elastodynamics for a new ontology. It asks whether the elastodynamic response, the frictional state, and the geological archive can be placed in a single bookkeeping system. The phrase "tectonic criticality" does not settle the SOC debate. It asks whether critical-like observables can be tied to a specified operator and state variable. The phrase "geological soma" does not personify the Earth. It asks whether a material body with history can be described through response, memory, and transition.
 
-The most useful future version of this volume would include fewer slogans and more translation tables. One table would list standard seismological constructs: Green's tensor, moment tensor, site response, attenuation kernel, rate-state variable, Coulomb stress change, ETAS triggering kernel, b-value, Omori $p$, nucleation length, slow-slip recurrence, coda velocity change. A second table would list the programme constructs: propagator, source term, boundary condition, memory kernel, coupling matrix, attractor basin, spectral gap, action barrier, effective temperature. A third would say which pairings are exact, which are derived under assumptions, which are analogies, and which are merely suggestive. That table would be more valuable than another declaration of universality.
+Earlier drafts of this book wished for a translation table instead of slogans. Here it is: seismology's construct, the programme's, and what this book can say of the pairing.
+
+| Seismology | [T]-Theory | Status in this book |
+|---|---|---|
+| Elastodynamic Green's tensor $G_{ij}$ | the propagator | exact for its operator; the one-dimensional case checked in Lean |
+| Moment tensor, source time function | the source term $J$ | exact (the representation theorem); the one-dimensional case checked |
+| Ambient-noise cross-correlation | the field's response, read between two points | checked in a one-dimensional discrete model; on the Earth, under assumptions |
+| Site response, basin amplification | boundary-conditioned propagation | standard seismology; the programme adds nothing new |
+| Attenuation kernel, $Q$ | the damped memory kernel | an analogy until a kernel is specified |
+| Rate-and-state state variable $	heta$ | a memory coordinate | open |
+| Gutenberg-Richter $b$ | the moment exponent, $b = 3\beta/2$ | the relation checked; Switzerland's b about 0.8 measured; not derived |
+| Regional variation of $b$ | none yet | measured (the Valais above the foreland); the programme adds nothing yet |
+| Omori $p$, ETAS kernels | the memory kernel, the propagator | open |
+| Nucleation (rate-and-state, Kramers) | barrier crossing, the WKB action | a model of timing, not of size (simulated) |
+| Stability margin of a fault operator | the spectral gap | untestable until the operator is defined |
+
+That table is more valuable than another declaration of universality.
 
 Such a table would also show where [T]-Theory has nothing new to say. If a site-response problem is already solved by standard wave propagation, the programme should simply recognise it as a native case of response theory. If ETAS fits a catalogue as well as any proposed propagator model, the programme should not claim improvement. If rate-and-state friction explains an aftershock decay under a stress step, the programme should either reproduce that result or stay silent. A universal framework earns trust as much by declining claims as by making them `interpretive`.
 
@@ -497,6 +539,15 @@ The geological soma, then, is not a final doctrine. It is an invitation to make 
 | `paper/FieldAxioms.lean` is an axiom registry; claims depending on it are not world-facts. | `derived-under-assumptions` | Formal proof-surface boundary discussed in this volume |
 | The geological programme should first be tested in laboratory, induced, and well-instrumented systems before major tectonic claims. | `open-hypothesis` | This volume's proposed research path |
 | The book's central geological thesis is a disciplined response-and-memory framework, not deterministic earthquake prediction. | `interpretive` | This volume |
+| The thesis's formal core: a source through the one-dimensional Green's function, Green's functions retrieved from noise, $b = 3\beta/2$. | `kernel-verified` | `TTLib.Books.Geophysics.Data` (thesis), chapter "Checked" |
+| Each region's b is the maximum-likelihood estimate from its events at or above the completeness magnitude. | `empirical-result` | Swiss catalogue [@sed1983networks]; chapter "The Swiss Catalogue" |
+| P1 fails narrowly: Switzerland's b is 0.798, below 0.8, its 95% interval reaching 0.814. | `empirical-result` | Swiss catalogue; pre-registered, commit `ef2fa814` |
+| P2 holds: b in the Valais exceeds b in the northern foreland, the intervals apart. | `empirical-result` | Swiss catalogue; [@schorlemmer2005variations] |
+| P3, b tracks the spectral gap, is untestable until the gap is defined. | `open-hypothesis` | Chapter "The Swiss Catalogue" |
+| One fault patch failing by barrier crossing gives events of one size, no magnitude law. | `simulated` | Chapter "Barrier Crossing and the Magnitude Law" |
+| In the spring-block lattice the coupling sets b: the exponent falls as the coupling rises. | `simulated` | [@olami1992selforganized]; chapter "Barrier Crossing and the Magnitude Law" |
+| Failing by noise-driven escape keeps the lattice's power law and moves its exponent by less than 0.1. | `simulated` | Chapter "Barrier Crossing and the Magnitude Law" |
+| No run of the small lattice reaches Switzerland's b. | `simulated` | Chapter "Barrier Crossing and the Magnitude Law" |
 
 ## The ledger against the model {.unnumbered}
 

@@ -4,8 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Books.Common
-import TTLib.Papers.P4
-import TTLib.Papers.P16
+import TTLib.Books.Geophysics.Data
 
 /-!
 # Geophysics · the Fractal Thesis's book
@@ -14,7 +13,8 @@ A book restates the papers: each ledger row is chained to the chapter that carri
 programme's Lean as stated there (`type_of%`), or to the books' common claims; open rows are
 readings, hypotheses and sourced results the model does not record.
 
-Source: `books/T-Theory/geophysics/book-geophysics.md`. Includes: P16, P11, P1, P4, P20.
+Source: `books/T-Theory/geophysics/book-geophysics.md`. Cites, no longer reprints: P16, P11, P1, P3, P20 and the
+seismic-propagation anchor paper (P4's claims). Its own tests: `Geophysics.Formal`, `Geophysics.Data`.
 -/
 
 namespace TTLib.Books.Geophysics
@@ -177,13 +177,23 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], cLean),
    ([derivedUnderAssumptions], cRegistry),
    ([openHypothesis], c19),
-   ([interpretive], c20)]
+   ([interpretive], c20),
+   ([kernelVerified], Data.cThesis),
+   ([empiricalResult], Data.cMLE),
+   ([empiricalResult], Data.cP1Fails),
+   ([empiricalResult], Data.cP2),
+   ([openHypothesis], Data.cP3),
+   ([simulated], Data.cD1),
+   ([simulated], Data.cD2),
+   ([simulated], Data.cD3),
+   ([simulated], Data.cD4)]
 
 #labels ledger
 
-/-- The book's claims: its ledger, and the included papers'. -/
+/-- The book's claims: its ledger, and the refuted prediction P1 (its verdict is the row `cP1Fails`). The papers
+    are cited, not reprinted: their claims are theirs. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ Papers.P16.claims ++ Papers.P11.claims ++ Papers.P1.claims ++ Papers.P4.claims ++ Papers.P20.claims
+  ledger.map (·.2) ++ [Data.cP1]
 
 #status claims
 
