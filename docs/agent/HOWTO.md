@@ -261,6 +261,23 @@ exactly four pages with the notes and HUD at the foot of page 4: build to /tmp (
 -f 3 -l 4`) and look; notes split across pages 3 and 4 means too little, page 4 holding only the notes too much.
 `make -C books/T-Theory booklets` builds all fifteen.
 
+## book-changed: what a changed book makes stale
+
+Make rebuilds a book's PDF when any book or paper source, the bibliography, TTLib's data (TTLib/data/*.json) or the
+model's export (bld/usc/model.json) is newer; its cheat sheet when its booklet, its body, TTLib's data or the HUD
+(bld/usc/hud.json) is. Make cannot see three things a book's edit stales, so after one, in this order:
+
+1. **The affidavit:** re-freeze `book-<domain>.aff` (section aff) and check it, `python sherlock/aff.py ID`.
+2. **The HUD:** `make -C sherlock aff` rewrites hud.json; until then the cheat sheet (and the book, which embeds it)
+   stops with "hud.json is older than" (the `hud-fresh` guard).
+3. **The cheat sheet's words:** its body and its sheet in `TTLib/Books/Series.lean` (the FIELD NOTES) are written
+   from the book; a changed claim, result or paper list must be carried there by hand (`make ttlib`, `make generate`,
+   `make ttlib-check` after Series.lean).
+
+Then `make -C sherlock export` if the book's Lean model changed (its ledger against the model), `make -C sherlock
+ttlib-index`, and `make -C books/T-Theory book-<domain>`. A bare paper id (P1, P12) in a book's prose is printed as
+that paper's citation: name a book's own predictions or steps otherwise.
+
 ## publishing: change a DOI, a status or a file (Dist/publishing.yaml)
 
 Dist/PAPERS.yaml is generated, edited by nobody (ISS-141 box 9): what each paper and book is comes from TTLib
