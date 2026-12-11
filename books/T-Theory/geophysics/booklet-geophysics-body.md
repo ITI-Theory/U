@@ -203,6 +203,7 @@ authority without the underlying data.
 - A month of noise at two Swiss stations: the Green's function between them at 2.7 km/s, its causal half only, as the one-sided model says `empirical-result`
 - Switzerland's $b$, 2010-2024: 0.80 by maximum curvature, narrowly below the registered [0.8, 1.2]; 0.92 to 0.94 by the methods made for it; the Valais above the foreland under every protocol `empirical-result`
 - Barrier crossing sets when a fault fails, not how large: the coupling sets $b$ `simulated`
+- $b$ against the gap of the branching operator ($1 - n$): positive, not significant `empirical-result`
 - Faults as stored patterns: `open-hypothesis`
 - WKB-like nucleation, as a correction to nucleation rates: `open-hypothesis`
 - $b$ from the programme: not derived

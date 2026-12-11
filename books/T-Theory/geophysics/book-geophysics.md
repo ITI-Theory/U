@@ -28,7 +28,9 @@ abstract: |
   registered sensitivity study then shows how much those verdicts depend on the
   protocol: with completeness magnitudes chosen by the methods designed for the
   purpose, Switzerland's $b$ is 0.92 to 0.94, and the Valais stays above the foreland
-  under every protocol, though not always significantly. In
+  under every protocol, though not always significantly. Given an operator, the
+  triggering operator of a branching model, the programme's claim that $b$ tracks the
+  spectral gap is then tested for the first time, and is not supported. In
   simulation, a single fault patch failing by barrier crossing produces no magnitude
   law at all, while in an interacting spring-block lattice the coupling sets $b$ and
   noise-driven escape leaves the power law intact: barrier crossing is a model of when
@@ -69,7 +71,7 @@ The phrase "geological soma" is therefore not a claim that the Earth feels. It i
 
 The thesis of this book, stated once, is this. In geophysics the programme's master equation is the elastodynamic Green's tensor; its response grammar (source, operator, boundary, propagator, observable) is how seismology already works; and its bolder claims must be earned, so that the Gutenberg-Richter law is a constraint any model must reproduce, not a consequence the programme already has.
 
-The volume argues it in steps. The first chapter develops the seismic Green's-function contact in the field's own language: elastodynamics, source representation, reciprocity, attenuation, heterogeneous media and inverse problems. The second turns to faults, friction, Gutenberg-Richter statistics, Omori decay, rate-and-state nucleation and the criticality debates. The next five chapters test the thesis where it can be tested now: the identities it rests on, checked in Lean; the Green's function between two Swiss stations, retrieved from a month of their noise; a pre-registered test on the Swiss earthquake catalogue; a registered study of how much that test's verdicts depend on its protocol; and a synthetic test of the programme's barrier-crossing picture of nucleation. The eighth asks what "memory" could mean in geology and sets out the tests still to come. A last chapter says what each of the programme's papers contributes when read from geophysics; the papers are cited, not reprinted, and each is one step away in the programme's library.
+The volume argues it in steps. The first chapter develops the seismic Green's-function contact in the field's own language: elastodynamics, source representation, reciprocity, attenuation, heterogeneous media and inverse problems. The second turns to faults, friction, Gutenberg-Richter statistics, Omori decay, rate-and-state nucleation and the criticality debates. The next six chapters test the thesis where it can be tested now: the identities it rests on, checked in Lean; the Green's function between two Swiss stations, retrieved from a month of their noise; a pre-registered test on the Swiss earthquake catalogue; a registered study of how much that test's verdicts depend on its protocol; the programme's own prediction, that $b$ tracks a spectral gap, given an operator and tested; and a synthetic test of the programme's barrier-crossing picture of nucleation. The ninth asks what "memory" could mean in geology and sets out the tests still to come. A last chapter says what each of the programme's papers contributes when read from geophysics; the papers are cited, not reprinted, and each is one step away in the programme's library.
 
 The most important rule is this: identity at the level of an equation does not imply identity at the level of substrate, mechanism, or ontology. A seismic Green's tensor and a neural field propagator may share a formal grammar; they do not share material parameters. A Gutenberg-Richter power law and a critical phase transition may be mathematically connected in a model; the exponent still has to be derived or estimated. A fault-zone memory and a Hopfield attractor may both be energy-landscape phenomena; the mapping must preserve dimensions, variables, kernels, and observables. Mathematical co-identification is not permission to flatten science. It is a stricter demand that the type match before any theorem travels `derived-under-assumptions`.
 
@@ -364,7 +366,7 @@ The catalogue holds 15,444 earthquakes in the period. The script that fetches an
 
 **Prediction 2 holds.** The Valais has $b = 0.886$, the northern foreland 0.761, and their intervals do not overlap. Switzerland reproduces the stress association that Schorlemmer, Wiemer and Wyss found worldwide. The credit belongs to seismology: the programme predicted nothing here that the field had not. That is exactly what the thesis says it should expect. A response-and-memory theory of faults earns its place only if it reproduces such variations and then explains something they do not.
 
-**Prediction 3 stays open.** The programme's statement that $b$ tracks the spectral gap of the fault population would become testable once the operator is named (for example, a correlation operator built from a region's inter-event times and locations) together with the window over which its gap is measured. Until then it is an `open-hypothesis`, and the honest verdict is that it was not tested.
+**Prediction 3 stays open.** The programme's statement that $b$ tracks the spectral gap of the fault population becomes testable only once the operator is named, together with the window over which its gap is measured. In this test it was an `open-hypothesis`, and the honest verdict is that it was not tested. A later chapter names an operator, registers a test and runs it.
 
 Glarus (46.8-47.2° N, 8.8-9.4° E) was not in the registration; it was added afterwards, by the same method, for description only. With $b = 0.763$ it sits with the foreland, as its thrust-dominated setting would lead one to expect, but nothing was predicted for it and nothing is claimed.
 
@@ -454,6 +456,64 @@ The undefined variant deserves a sentence of its own. In the foreland and in Gla
 **For the programme.** The thesis said that the Gutenberg-Richter law is a constraint any model must reproduce. The study sharpens what that means. The constraint is not a number but a number with its protocol: $b$ is 0.80 by one defensible method, 0.92 to 0.94 by two others, 0.75 on a declustered catalogue. A model that claims to derive Switzerland's $b$ must say which of these it derives, and the regional contrast it must reproduce is a consistent direction, not yet a significant gap. A programme whose ambition is to derive laws from a field must be at least as careful about what it derives as the field's own statisticians are about what they measure.
 
 There is a further point about method. The first test's verdicts and this study's sit side by side in the model, each a theorem about its own record. Prediction 1 is refuted in the first test's record; S1 holds in the study's; neither overwrites the other. Nothing was revised after the fact, and everything a reader needs in order to see how the verdicts depend on the choices is in one place, checked.
+
+# Prediction 3 Made Testable: The Gap of the Branching Operator
+
+The first test could not decide Prediction 3, the programme's own: that $b$ tracks the spectral gap of the fault population. It could not, because the programme had never said which operator's gap it meant, and a spectral gap without an operator is not a quantity. The book promised not to improvise one in the middle of a test. This chapter supplies one in advance, registers the test, and runs it.
+
+## Which operator
+
+The programme's anchor paper states the relation as $b \propto \Delta\lambda / k_B T_{\text{eff}}$: $b$ grows with the gap $\Delta\lambda$ of the governing operator and falls with an effective temperature. A gap is the distance of an operator's leading eigenvalue from the point at which the system becomes unstable. Seismology already has an operator of exactly this kind for a population of earthquakes. In the branching models of seismicity, the epidemic-type aftershock sequence (ETAS) model and the self-exciting point processes it descends from, every earthquake can trigger others, and the expected number of direct offspring per event is the branching ratio $n$ [@hawkes1971spectra; @ogata1988statistical]. The branching ratio is the spectral radius of the model's triggering operator: below one the cascade dies out, at one it is critical, above one it explodes. Its gap from criticality is therefore
+
+$$\Delta\lambda = 1 - n .$$
+
+A population far from criticality has a wide gap; one that triggers nearly as many events as it contains has almost none. The programme's relation, read with this operator, says: where a fault population is further from critical triggering, its $b$-value is higher. That is a definite and testable statement, and its direction is the programme's, not the author's of this chapter.
+
+Estimating $n$ by fitting an ETAS model to each piece of a catalogue would bring in a dozen modelling choices. A simpler estimate needs no fitted model. Zaliapin and Ben-Zion's nearest-neighbour method [@zaliapin2008clustering; @zaliapin2013earthquake] measures, for each earthquake, how close it lies to the most plausible earlier event in a combined distance of time, space and magnitude,
+
+$$\eta = t\, r^{d_f}\, 10^{-b M},$$
+
+where $t$ is the time since the earlier event in years, $r$ the distance between epicentres in kilometres, $M$ the earlier event's magnitude, $d_f = 1.6$ a fractal dimension of epicentres and $b = 1$; both are the authors' standard values. In real catalogues $\log_{10}\eta$ has two modes: a background of independent events, and a cluster of events too close to an earlier one to be independent. The fraction of events in the clustered mode estimates the fraction of events triggered by others, which in a stationary branching process is $n$.
+
+## The registered test
+
+The test was registered before anything in it was computed (commit `a0bd45ad`), with one detail fixed afterwards but before it was run (commit `a3388850`): distances are floored at 0.1 kilometres, the catalogue's location precision, so that two events at the same epicentre do not give $\log_{10}\eta = -\infty$.
+
+The events are the Swiss catalogue's at $M \ge 1.6$, the completeness magnitude that b-value stability gave for the whole country in the previous chapter: 2,660 events. The threshold between the two modes is where a two-component Gaussian mixture, fitted once to all of them, crosses. Each unit's $n$ is its fraction of clustered events, and its $b$ is the Aki-Utsu estimate at $M_c = 1.6$. The units are of two kinds. In space, the country is divided into cells of 0.5° of latitude by 0.75° of longitude, kept if they hold at least 80 events. In time, the units are the fifteen calendar years from 2010 to 2024. The test is Spearman's rank correlation between $b$ and $1 - n$, with a one-sided permutation p-value from 10,000 shuffles.
+
+- **G1.** Across cells, $b$ rises with the gap: $\rho > 0$ with $p < 0.05$.
+- **G2.** Across years, the same.
+
+## What the test found
+
+The two modes are clear. The mixture puts them at $\log_{10}\eta = -5.19$ (the clustered events) and $-1.95$ (the background), with equal weights, and the threshold between them at $-3.07$. 1,205 of the 2,660 events, 45 per cent, fall in the clustered mode. Twelve cells hold enough events.
+
+| Cell (latitude, longitude) | Events | Clustered | $n$ | Gap $1 - n$ | $b$ |
+|---|---|---|---|---|---|
+| 45.7-46.2° N, 6.55-7.30° E | 316 | 167 | 0.53 | 0.47 | 1.09 |
+| 45.7-46.2° N, 7.30-8.05° E | 174 | 78 | 0.45 | 0.55 | 1.00 |
+| 46.2-46.7° N, 6.55-7.30° E | 160 | 93 | 0.58 | 0.42 | 1.00 |
+| 46.2-46.7° N, 7.30-8.05° E | 329 | 204 | 0.62 | 0.38 | 0.92 |
+| 46.2-46.7° N, 8.05-8.80° E | 101 | 31 | 0.31 | 0.69 | 1.07 |
+| 46.2-46.7° N, 9.55-10.30° E | 125 | 27 | 0.22 | 0.78 | 1.15 |
+| 46.2-46.7° N, 10.30-10.60° E | 108 | 45 | 0.42 | 0.58 | 1.14 |
+| 46.7-47.2° N, 6.55-7.30° E | 125 | 49 | 0.39 | 0.61 | 0.97 |
+| 46.7-47.2° N, 8.80-9.55° E | 234 | 161 | 0.69 | 0.31 | 0.99 |
+| 46.7-47.2° N, 9.55-10.30° E | 111 | 45 | 0.41 | 0.59 | 0.82 |
+| 47.2-47.7° N, 6.55-7.30° E | 88 | 55 | 0.63 | 0.38 | 0.76 |
+| 47.2-47.7° N, 7.30-8.05° E | 95 | 25 | 0.26 | 0.74 | 0.80 |
+
+The cells differ a great deal. Their clustered fractions run from 0.22 to 0.69, and their $b$-values from 0.76 to 1.15. The years differ less: $n$ from 0.16 in 2010 to 0.60 in 2019, $b$ from 0.81 to 1.10.
+
+**G1 fails.** Across the cells, $\rho = 3/11 \approx 0.27$, with $p = 0.19$. **G2 fails.** Across the years, $\rho = 3/28 \approx 0.11$, with $p = 0.34$. The model does not take these numbers from the script that computed them: it checks that the ranks the script assigned order the cells' and years' values, pair by pair, and computes $\rho$ from the ranks itself (`TTLib.Books.Geophysics.GapJudge`); only the permutation p-values are the script's. Both registered predictions are refuted.
+
+The correlations are positive in both tests, the direction the programme predicts, and the cells show it more than the years. In the table, the cell with the widest gap, in the Engadine, has the highest $b$-value; but the second widest has one of the lowest, and the most clustered cell, the one holding Glarus and the Linth valley, has a middling $b$. But twelve cells and fifteen years are few, and the pattern is weak enough that a reshuffling of the same numbers gives a correlation as large one time in five. The data do not show the relation, and they do not show its absence either: a test of this size could only have detected a strong one.
+
+## What the result means
+
+For Prediction 3 the result is a first verdict where there was none. With the most natural operator seismology offers, the triggering operator of a branching model, and a standard estimate of its gap, the programme's statement that $b$ tracks the gap is not supported by the Swiss catalogue at the registered level. The statement is not refuted in general. Another operator might do better, and the anchor paper's relation also contains an effective temperature that nobody has measured: if it varies from cell to cell as much as the gap does, a rank correlation between $b$ and the gap alone could be washed out even if the relation held. Those are the questions a next test should register. What has changed is that the claim now has a definite form, an operator, a dataset and a verdict, and the book records the verdict as it came out `empirical-result`.
+
+The chapter also shows something about the method. The statement "$b$ tracks the spectral gap" sounded like physics and could not be tested; choosing the operator turned it into a statistical claim about a catalogue in a few hours. Most of the programme's geological claims are of that kind. They become science at the moment the operator and the data window are named, and the naming is the hard part.
 
 # Barrier Crossing and the Magnitude Law: A Synthetic Test
 
@@ -583,7 +643,7 @@ The geological version of [T]-Theory stands or falls on whether it can remain us
 
 The strongest conclusion is therefore not that [T]-Theory has derived earthquake prediction. It has not. The strongest conclusion is that geophysics offers one of the programme's best tests because the propagator is already real in the field's mathematics `derived-under-assumptions`. A seismic Green's tensor is an impulse response. A site-response function is boundary-conditioned propagation. A tomographic sensitivity kernel is a response of data to structure. An ambient-noise correlation can approximate an interstation Green's function. These are not borrowed metaphors. They are points where the programme must match an existing technical discipline.
 
-This book has also begun the testing it recommends. The identities the thesis rests on are checked in Lean: a source through the one-dimensional Green's function, and the Green's function between two stations from the noise they share `kernel-verified`. The second was then measured: a month of noise at two Swiss stations gave the Green's function between them, travelling at 2.73 km/s, and only its causal half, because the winter microseism comes from the north-west `empirical-result`. On the Swiss catalogue, three predictions registered before the data were seen were decided: the country's $b$-value, 0.80, fell narrowly short of the conventional range; the Valais and the northern foreland differ as the stress association predicts; the programme's own spectral-gap claim could not yet be tested. A registered sensitivity study found that the first verdict rests on the choice of completeness magnitude (with the methods designed for it, the country's $b$ is 0.92 to 0.94) and that the regional contrast is consistent in direction but not always significant `empirical-result`. And in simulation, barrier crossing set when a fault patch failed but not how large its earthquakes were, while the coupling between patches set the magnitude law `simulated`. None of this proves the programme. It shows the thesis surviving its first contact with data, corrected where the data corrected it.
+This book has also begun the testing it recommends. The identities the thesis rests on are checked in Lean: a source through the one-dimensional Green's function, and the Green's function between two stations from the noise they share `kernel-verified`. The second was then measured: a month of noise at two Swiss stations gave the Green's function between them, travelling at 2.73 km/s, and only its causal half, because the winter microseism comes from the north-west `empirical-result`. On the Swiss catalogue, three predictions registered before the data were seen were decided: the country's $b$-value, 0.80, fell narrowly short of the conventional range; the Valais and the northern foreland differ as the stress association predicts; the programme's own spectral-gap claim could not yet be tested. A registered sensitivity study found that the first verdict rests on the choice of completeness magnitude (with the methods designed for it, the country's $b$ is 0.92 to 0.94) and that the regional contrast is consistent in direction but not always significant. Given the triggering operator of a branching model, the programme's own claim that $b$ tracks the spectral gap was tested for the first time: the correlation runs the predicted way and is not significant across cells or years `empirical-result`. And in simulation, barrier crossing set when a fault patch failed but not how large its earthquakes were, while the coupling between patches set the magnitude law `simulated`. None of this proves the programme. It shows the thesis surviving its first contact with data, corrected where the data corrected it.
 
 The second conclusion is that the programme's energy-landscape vocabulary is promising but unproven. Locked faults, asperity systems, and frictional patches can be described as metastable configurations. Past slip and inherited structure influence future behaviour. A Hopfield-like description may help formalise this memory, but only after the geological variables are specified. The coupling matrix of a fault is not a feeling; it is a shorthand for frictional, elastic, hydrological, mineralogical, and geometrical couplings. That translation is the next piece of work `open-hypothesis`.
 
@@ -613,7 +673,7 @@ Earlier drafts of this book wished for a translation table instead of slogans. H
 | Regional variation of $b$ | none yet | measured (the Valais above the foreland); the programme adds nothing yet |
 | Omori $p$, ETAS kernels | the memory kernel, the propagator | open |
 | Nucleation (rate-and-state, Kramers) | barrier crossing, the WKB action | a model of timing, not of size (simulated) |
-| Stability margin of a fault operator | the spectral gap | untestable until the operator is defined |
+| Branching ratio $n$ of the triggering operator (ETAS) | the spectral gap, $1 - n$ | defined and tested: $b$ against the gap, positive and not significant |
 
 That table is more valuable than another declaration of universality.
 
@@ -684,6 +744,7 @@ The geological soma, then, is not a final doctrine. It is an invitation to make 
 | N2 holds: only the causal half emerges; the noise is one-sided, as the model's one-sided case says. | `empirical-result` | [@stehly2006study]; chapter "Green's Functions from Swiss Noise" |
 | N3 holds: the arrival grows with the stack; the side without an arrival does not. | `empirical-result` | Chapter "Green's Functions from Swiss Noise" |
 | The arrival travels at 2.7 to 2.8 km/s, a Rayleigh wave in the microseism band. | `empirical-result` | Chapter "Green's Functions from Swiss Noise" |
+| G1 and G2 fail: $b$ and the branching operator's gap $1 - n$ correlate positively but not significantly, across twelve Swiss cells ($\rho = 3/11$, $p = 0.19$) and fifteen years ($\rho = 3/28$, $p = 0.34$). | `empirical-result` | Registered, commit `a0bd45ad`; [@zaliapin2013earthquake]; chapter "Prediction 3 Made Testable" |
 | S1 holds: with the completeness magnitude by $b$-value stability, Switzerland's $b$ (0.943) is above the first test's. | `empirical-result` | Registered, commit `dff47425`; chapter "How Much the Verdicts Depend on the Protocol" |
 | S2 holds: declustering moves Switzerland's $b$ by less than 0.1. | `empirical-result` | [@gardner1974sequence]; chapter "How Much the Verdicts Depend on the Protocol" |
 | S3 fails: under $b$-value stability the Valais stays above the foreland but the intervals overlap. | `empirical-result` | Chapter "How Much the Verdicts Depend on the Protocol" |
