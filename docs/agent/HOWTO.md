@@ -109,6 +109,9 @@ copies written out that should cite, the own texts against the symbols, and the 
 two or more files (bld/sherlock/equations-census.md). Notation: vectors bold (`\mathbf{e}`), matrices and scalars
 plain; a symbol's meaning has no comma (a `#guard`). TTLib is closed: `lake env lean TTLib/Tools/Closure.lean` lists its
 imports from outside it.
+Where each id is cited: `make -C sherlock ttlib-index` (sherlock/report/TTLibIndex.lean) reads every document,
+fails on an id TTLib does not have, and writes bld/usc/ttlib-index.json (each id: the documents, lines, a displayed
+equation's link target `eq-<id>`, the built HTML and PDF), which the app's "?" and the Library read (ISS-168).
 
 The same for a count and a date: `{{Val levels | form=word}}` ("twenty-one"; `TTLib/Concepts/Scale.lean`) and
 `{{When sherlock-built}}` ("October 2026"; `form=day` "11 October 2026", `form=year`): an event of the programme's

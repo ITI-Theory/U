@@ -46,3 +46,4 @@ procedures:
   - { id: typed-counts, what: "a count typed in a document instead of cited from TTLib: decided by Lean, wrong totals errors", run: ["make -C sherlock typed-counts"], doc: docs/agent/HOWTO.md#typed-counts }
   - { id: cheatsheet, what: "a domain cheat sheet from its book: four pages, the notes and HUD at the foot of page 4", run: ["make -C books/T-Theory booklets"], doc: docs/agent/HOWTO.md#cheatsheet }
   - { id: publishing, what: "a DOI, status or file changed in Dist/publishing.yaml; PAPERS.yaml its generated view", run: ["make generate", "make ttlib-check"], doc: docs/agent/HOWTO.md#publishing }
+  - { id: ttlib-index, what: "where each TTLib id is cited: documents, lines, link targets; an unknown id fails (Lean)", run: ["make -C sherlock ttlib-index"], doc: docs/agent/HOWTO.md#ttlib }

@@ -1,4 +1,6 @@
-from: markdown+raw_tex+tex_math_dollars+yaml_metadata_block+pipe_tables+table_captions+implicit_figures
+# Markdown with the macros protected ({{Visualize}}, TTLib's {{Eq}}, {{Val}}, {{Level}} ...), as the PDF reads it:
+# without the reader the HTML printed them raw (found 12 Dec, ISS-168).
+from: ../../lib/format/visualize-reader.lua
 to: html5
 standalone: true
 embed-resources: true
@@ -12,6 +14,7 @@ filters:
   - ../../lib/format/include.lua
   - ../../lib/format/ttlib.lua
   - ../../lib/format/usc-tags.lua
+  - ../../lib/format/visualize.lua
   - filters/ttheory-direct.lua
   - ../../paper/filters/strip-keywords.lua
   - ../../lib/format/macros.lua
@@ -30,3 +33,7 @@ metadata:
   model-data: ../../bld/usc/model.json
   field-readings: ../../bld/sherlock/field-readings.json
   programme-papers: ../../registry/papers.yaml
+  visualize-manifest: ../../bld/books/visualize/manifest.json
+  visualize-src: ../../bld/books/visualize
+  visualize-render: python
+  lean-root: ../../paper/proofs

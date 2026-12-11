@@ -13868,6 +13868,12 @@ refreeze of the affidavits follows any document change; the UI (help as data, th
 
 - [ ] Documents first (they change the documents): stable anchors in the HTML builds (equations, sections, levels);
       the index from TTLib ids to documents and anchors; the PDF's named destinations to match.
+      (11 Dec, Copilot) A displayed `{{Eq id}}` has its target `eq-<id>` in HTML and PDF. (12 Dec, Copilot) The index,
+      in Lean: `make -C sherlock ttlib-index` (sherlock/report/TTLibIndex.lean) reads the 242 documents, fails on an
+      id TTLib lacks, and writes bld/usc/ttlib-index.json: 284 citations in 67 documents, 50 displayed equations with
+      their targets, each with its built HTML and PDF. Found doing it: the books' HTML read plain Markdown, so every
+      inline TTLib macro and every `{{Visualize}}` printed raw; book-html.yaml now reads as the PDF does
+      (visualize-reader.lua, visualize.lua). Left: anchors for levels and sections (headings have pandoc's ids).
 - [ ] The HTML in the Library beside the PDF; the setting (HTML or PDF) and the choice when opening.
 - [ ] The HTML's "all views" part per equation, from the visualizations' registry.
 - [ ] Help entries as data, one per control; MOTHER's help reads them.
