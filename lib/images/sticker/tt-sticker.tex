@@ -1,0 +1,20 @@
+% tt-sticker.tex: the [T]-Theory sticker (docs/PRINT.md, lib/images/sticker/README.md). A black circle; the [T]
+% mark in IBM Plex Serif Bold, with its microdot (a 0.5 pt void where the crossbar meets the stem); the QR code to
+% https://www.t-theory.org/, drawn by the qrcode package from the address itself. White on black, as the 6 May
+% design. Built by `make -C lib/images/sticker`; the address and the mark are set here and nowhere else.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{fontspec}
+\newfontfamily\ttmark{IBMPlexSerif-Bold}[Extension=.otf]
+\usetikzlibrary{calc}
+\usepackage{qrcode}
+\newcommand{\ttaddress}{https://www.t-theory.org/}
+\begin{document}
+\begin{tikzpicture}
+  \fill[black!93] (0,0) circle (40mm);
+  \node[white, inner sep=0pt, font=\ttmark\fontsize{44}{44}\selectfont] (mark) at (0,25mm) {[T]};
+  % the microdot: Plex Serif's cap height 0.698 em, the bold crossbar about 0.09 em deep, so its middle is at
+  % 0.653 em above the baseline, on the axis of the stem (the mark is symmetric)
+  \fill[black!93] ($(mark.base) + (0,0.653*44pt)$) circle (0.25pt);
+  \node[inner sep=0pt] at (0,-9.5mm) {\color{white}\qrcode[height=37mm,level=M]{\ttaddress}};
+\end{tikzpicture}
+\end{document}

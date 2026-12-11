@@ -4,6 +4,21 @@ This directory is the canonical destination for sticker and QR assets. The
 legacy sticker files remain in their current source locations until their
 references and migration have been verified separately.
 
+## The Sticker
+
+`tt-sticker.tex` is the sticker's one source, as decided on 6 May and locked on 2 June 2026 (docs/PRINT.md): a black
+circle; the `[T]` mark in IBM Plex Serif Bold with its microdot (a 0.5 pt void where the crossbar meets the stem,
+visible only under magnification); the QR code to `https://www.t-theory.org/`, drawn by the `qrcode` package from the
+address, white on black. `make -C lib/images/sticker` draws:
+
+- `tt-sticker.pdf` -- the vector master.
+- `tt-sticker.png` -- 800x800, transparent outside the circle, for screens.
+- `tt-sticker-print.png` -- 800x800 on opaque white, for print.
+
+Both PNGs decode to exactly `https://www.t-theory.org/` (OpenCV, read inverted: the code is white on black, as the
+design has it; phone cameras read inverted codes). The earlier sticker (`tt-qr-github-t-theory.*`) set the mark in
+Courier New and pointed at GitHub; it is kept for provenance only.
+
 ## Current Custom-Domain QR Assets
 
 All three files encode `https://www.t-theory.org/`:
