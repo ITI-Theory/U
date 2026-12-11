@@ -299,7 +299,7 @@ is true but not proved here.
 {{Visualize | os4-and-the-somatic-memory-kernel | function-plot:quantum | f="exp(-k*x)"; vary=k:0.5,1,2; x=[0,8]; xlabel="Euclidean separation $|x|$"; ylabel="$\langle\phi(x)\phi(0)\rangle_\text{conn}$" }} The clustering decay above at three illustrative rates $k$: the connected correlator falls off exponentially, faster for larger $k$ — the OS4 property identified with the Somatic Memory Kernel's decay rate $k=1/\tau_m$.
 
 In the USF context this motivates the Somatic Memory Kernel
-$K(\tau) = K_0\,e^{-\tau/\tau_m}\,\theta(\tau)$ introduced in the temporal
+{{Eq kernel-memory}} introduced in the temporal
 dynamics paper. The model identifies the clustering rate with $k = 1/\tau_m$,
 so longer model memory corresponds to smaller $k$ (longer correlation length).
 The kernel is the field's Euclidean correlation; read as a memory in real time it

@@ -78,7 +78,7 @@ A plate moving at $3\,\mathrm{cm}$ per year travels how far in a million years? 
 
 A fault slips when the shear stress across it exceeds its frictional strength. For dry rock the strength is well described by the **Coulomb criterion**
 
-$$\tau = C + \mu\,(\sigma_n - P_f),$$
+{{Eq example-geophysical-glarus-thrust-4d-baseline | where=none; punct=,}}
 
 where $\sigma_n$ is the stress pressing the two sides together, $P_f$ is the pressure of fluid in the pores, which pushes them apart, $C$ is a small cohesion and $\mu$ is the friction coefficient, about $0.6$ to $0.85$ for most rocks. The fluid term solved a long-standing puzzle about Glarus. A slab of rock tens of kilometres long seemed far too strong to push over its base without crumbling. In 1959 Hubbert and Rubey showed that water at high pressure in the fault zone can carry most of the weight of the overlying rock, cutting the friction to a fraction of its dry value.
 

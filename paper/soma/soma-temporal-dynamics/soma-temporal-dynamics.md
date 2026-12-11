@@ -195,7 +195,7 @@ The decaying form is then the field's correlation in imaginary (Euclidean) time,
 $\tau = it$, with $\tau_m = 1/(k v_s)$ exactly (`kernel_euclidean`): the reading of the
 Euclidean field theory [@johnson2026euclidean]. As a memory in real time it needs the damping term
 of the master equation's extension, $\gamma\,\partial_t\Phi$: the field then fades as it
-rings, $K(\tau) = K_0\,e^{-\tau/\tau_m}\cos(\omega\tau)\,\theta(\tau)$, with $\tau_m = 2/\gamma$, and
+rings, {{Eq kernel-memory | case=damped}}, with $\tau_m = 2/\gamma$, and
 in the overdamped limit the decay above. Both readings are kept: the Euclidean one for the
 field theory, the damped one for the body's memory, whose timescale is then set by the
 medium's dissipation.

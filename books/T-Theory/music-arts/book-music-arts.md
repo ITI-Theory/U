@@ -57,9 +57,7 @@ $$
 
 and the response dynamics are written as
 
-$$
-\gamma\dot{\mathbf{e}}=-\nabla H(\mathbf{e})+\sqrt{2D}\,\xi(t)+J(t),
-$$
+{{Eq level-human-vertebrate | where=none; punct=,}}
 
 {{Visualize | introduction-music-as-a-field-art | distribution:soma | pdf="exp(-(-exp(-(x+1.5)^2/0.3) - 0.5*exp(-x^2/0.3) - 0.85*exp(-(x-1.5)^2/0.2))/D)"; D=0.15; x=[-3,3]; xlabel="listener state (illustrative slice)"; ylabel="stationary probability density" }} The stationary (Boltzmann-like) distribution implied by the response dynamics above over the same illustrative landscape, with source $J(t)=0$ and an illustrative noise level $D=0.15$: the listener settles mostly into the deepest basin. A larger $D$ (higher effective temperature $T_{\mathrm{eff}}$) would spread the distribution across the basins instead; neither value is measured.
 

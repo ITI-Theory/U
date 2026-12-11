@@ -118,7 +118,8 @@ This division of labour is important for the papers that follow. The physics rea
 The word "propagator" hides several inequivalent objects. In a hyperbolic classical equation, the retarded Green function $G_R$ vanishes outside the future light cone and encodes causal response. In a quantum theory, the Feynman propagator encodes time-ordered correlation functions and perturbative amplitudes. In constructive Euclidean field theory, Schwinger functions live on a Riemannian signature and need Osterwalder--Schrader reconstruction conditions before they can be read as a relativistic quantum theory. A static Helmholtz Green function solves an elliptic boundary-value problem. The programme is strongest when it says exactly which of these it is using `derived-under-assumptions`.
 
 For organism-scale dynamics, the relevant propagator is often closer to a resolvent or response kernel of a dissipative system than to a relativistic Feynman propagator. A perturbation $J(t)$ changes state through
-$$\phi(t)=\int K(t-t')J(t')\,dt',$$
+
+{{Eq memory-convolution | where=none; punct=,}}
 
 {{Visualize | propagators-compactification-and-derivation | convolution:wave | input="exp(-((t-0.3)/0.08)^2)"; kernel="0.6*exp(-t/2) + 0.4*exp(-t/20)"; x=[0,60]; input_label="perturbation $J$"; kernel_label="illustrative kernel $K$ (fast + slow)"; output_label="response $\phi$"; xlabel="time (illustrative)" }} An illustrative two-term version of the kernel $K$: a fast-decaying component and a slow, lingering one, convolved with a single perturbation to give an illustrative response. The real kernel's shape is not fixed by this general form.
 

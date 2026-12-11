@@ -8,9 +8,7 @@ Modern cosmology fits a small number of parameters to cosmic microwave backgroun
 
 The Friedmann equation for a homogeneous and isotropic universe is
 
-$$
-H^2=\frac{8\pi G}{3}\rho-\frac{kc^2}{a^2}+\frac{\Lambda c^2}{3}.
-$$
+{{Eq penrose-27-friedmann-equation | where=none; punct=.}}
 
 Dividing by $H^2$ gives a dimensionless budget,
 
@@ -28,9 +26,7 @@ Dark matter is inferred gravitationally from galaxy rotation curves, cluster dyn
 
 P21 proposes
 
-$$
-\Lambda_{\mathrm{USF}}=\frac{21}{11}\frac{H_0^2}{c^2}.
-$$
+{{Eq example-gravity-time-bending-8d-life | where=none; punct=.}}
 
 The factor $21/11$ is written as $3\times7/11$: the Friedmann relation for a cosmological constant contributes the factor 3, and the programme's compact/vacuum sector contributes $7/11$. In density-parameter language this corresponds to
 

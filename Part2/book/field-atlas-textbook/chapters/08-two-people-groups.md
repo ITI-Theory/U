@@ -92,7 +92,7 @@ Two locked oscillators have $\Delta\omega/2\kappa = 0.4$. What is the locked pha
 
 In 1975 Yoshiki Kuramoto generalised the pair to a crowd of $N$ oscillators, each with its own natural frequency drawn from a spread, each coupled equally to all the others [@kuramoto1984chemical]:
 
-$$\dot\theta_i = \omega_i + \frac{K}{N}\sum_{j=1}^{N}\sin(\theta_j - \theta_i).$$
+{{Eq level-human-group | where=none; punct=.}}
 
 {{Visualize | sec:groups-many-oscillators-onset | function-plot:generic | f="where(x>Kc, sqrt(abs(1-Kc/x)), 0)"; Kc=2; x=[0,8]; xlabel="coupling $K$"; ylabel="order parameter $r$"; value_at=8; expect_value=0.866 }} Kuramoto's result for a Lorentzian spread of natural frequencies (critical coupling $K_c$, here 2): below $K_c$ there is no collective rhythm, $r=0$; above it $r=\sqrt{1-K_c/K}$ grows towards full synchrony.
 

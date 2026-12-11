@@ -590,7 +590,8 @@
   "cases": [],
   "baseline": ""},
  {"where": "",
-  "tex": "\\gamma\\dot{e}=-\\nabla H(e)+\\sqrt{2D}\\,\\xi(t)+J(t)",
+  "tex":
+  "\\gamma\\dot{\\mathbf{e}}=-\\nabla H(\\mathbf{e})+\\sqrt{2D}\\,\\xi(t)+J(t)",
   "symbols": [],
   "sources": [{"registry": "level", "id": "human-vertebrate"}],
   "prose": "",

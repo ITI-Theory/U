@@ -584,7 +584,7 @@ That last claim can sound relativistic, so it needs a boundary. The truth of an 
 
 ## Memory kernel and delay
 
-P10's memory kernel is the most important technical source for this chapter. It defines $K(\tau)=K_0 e^{-\tau/\tau_m}\theta(\tau)$, where $\tau=t-t'$ and $\tau_m$ is the characteristic memory timescale: a real-time memory once the master equation has its damping term, $\tau_m=2/\gamma$; the Euclidean field theory reads the same exponential as a correlation in imaginary time. In the clinical model, recent perturbations have greater weight than distant ones, but some configurations decay slowly and can dominate present response `derived-under-assumptions`. The paper uses trauma re-experiencing as one application: a present source overlaps with a long-lived kernel, so the past remains active in the present `interpretive`.
+P10's memory kernel is the most important technical source for this chapter. It defines {{Eq kernel-memory}}, where $\tau=t-t'$ and $\tau_m$ is the characteristic memory timescale: a real-time memory once the master equation has its damping term, $\tau_m=2/\gamma$; the Euclidean field theory reads the same exponential as a correlation in imaginary time. In the clinical model, recent perturbations have greater weight than distant ones, but some configurations decay slowly and can dominate present response `derived-under-assumptions`. The paper uses trauma re-experiencing as one application: a present source overlaps with a long-lived kernel, so the past remains active in the present `interpretive`.
 
 The social analogue is not that societies literally have trauma kernels of the same biological kind. The analogue is that societies carry memory with delay. Institutions, myths, legal precedents, educational canons, rituals, archives, monuments, and family stories all give past impulses present weight. Some past perturbations decay quickly; others persist for centuries. A philosopher enters this memory field. His reception depends on what has not decayed `interpretive`.
 
@@ -730,7 +730,7 @@ The Temporal Dynamics paper (P10) develops the time-dependent version of the Uni
 
 The paper then defines a temporal memory kernel
 
-$$K(\tau)=K_0 e^{-\tau/\tau_m}\theta(\tau),$$
+{{Eq kernel-memory | where=none; punct=,}}
 
 {{Visualize | what-p10-actually-says | function-plot:soma | f="where(x>=0, exp(-x/tau_m), 0)"; vary=tau_m:1,3,8; x=[-2,20]; xlabel="elapsed time $\tau$"; ylabel="$K(\tau)/K_0$" }} The kernel above at three illustrative memory timescales $\tau_m$: zero before the event, then a decay whose speed is set by $\tau_m$; a longer $\tau_m$ means the past stays influential for longer. Illustrative values; the text does not fix $\tau_m$ numerically.
 

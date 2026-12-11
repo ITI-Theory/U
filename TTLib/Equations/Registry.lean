@@ -59,7 +59,7 @@ def all : List Equation := [
     tex := "\\dot\\theta_i=\\omega_i+\\frac{K}{N}\\sum_{j=1}^{N}\\sin(\\theta_j-\\theta_i)",
     sources := [.registry "level" "human-group", .registry "example" "choir-synchrony"], levels := ["human-group"] },
   { id := "level-human-vertebrate", name := "The Human / Vertebrate level's equation", family := "level",
-    tex := "\\gamma\\dot{e}=-\\nabla H(e)+\\sqrt{2D}\\,\\xi(t)+J(t)",
+    tex := "\\gamma\\dot{\\mathbf{e}}=-\\nabla H(\\mathbf{e})+\\sqrt{2D}\\,\\xi(t)+J(t)",
     sources := [.registry "level" "human-vertebrate"], levels := ["human-vertebrate"] },
   { id := "level-local-circuit", name := "The Local Circuit level's equation", family := "level",
     tex := "(v_s^{-2}\\partial_t^2-\\nabla^2+k^2)\\Phi=-J",

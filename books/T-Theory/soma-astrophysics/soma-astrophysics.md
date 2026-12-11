@@ -152,7 +152,7 @@ At scale 19 (the observable universe boundary, $10^{26}$ m), the field
 equation (1) becomes the linearised Einstein equation for gravitational
 waves:
 
-$$\Box h_{\mu\nu} = -16\pi G\, T_{\mu\nu}$$
+{{Eq level-observable-universe | where=none}}
 
 The Green's function at this scale is the gravitational wave propagator:
 

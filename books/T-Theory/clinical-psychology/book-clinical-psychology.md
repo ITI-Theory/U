@@ -48,9 +48,7 @@ The proposal is that the familiar word "stuck" can be made mathematically sharpe
 
 with noisy dynamics of the general Langevin form
 
-$$
-\gamma\dot{\mathbf{e}} = -\nabla H(\mathbf{e}) + \sqrt{2D}\,\xi(t) + J(t).
-$$
+{{Eq level-human-vertebrate | where=none; punct=.}}
 
 {{Visualize | introduction-a-map-that-must-not-become-a-protocol | distribution:soma | pdf="exp(-(-exp(-(x+1.5)^2/0.3) - 0.5*exp(-x^2/0.3) - 0.85*exp(-(x-1.5)^2/0.2))/D)"; D=0.15; x=[-3,3]; xlabel="affective state (illustrative slice)"; ylabel="stationary probability density" }} The stationary (Boltzmann-like) distribution implied by the Langevin equation above over the same illustrative landscape, with perturbation $J(t)=0$ and an illustrative noise level $D=0.15$: the state settles mostly into the deepest well. A larger $D$ (a higher effective temperature) would spread the distribution across the wells instead; neither value is measured.
 
@@ -126,9 +124,7 @@ Somatic injection is the term for perturbing the field through bodily channels: 
 
 Memory kernels introduce time. Trauma is not only a stored content; it may be a patterned influence of the past on the present. A kernel $K(t-t')$ describes how a past perturbation at time $t'$ contributes to current state at time $t$. In the programme's notation, a response can be written as
 
-$$
-\phi(t)=\int K(t-t')J(t')\,dt'.
-$$
+{{Eq memory-convolution | where=none; punct=.}}
 
 {{Visualize | trauma-topology-basins-barriers-temperature-memory | convolution:soma | input="exp(-((t-0.3)/0.08)^2)"; kernel="0.6*exp(-t/2) + 0.4*exp(-t/20)"; x=[0,60]; input_label="triggering event $J$"; kernel_label="memory kernel $K$ (fast + slow)"; output_label="present response $\phi$"; xlabel="time since the event (illustrative)" }} An illustrative two-term memory kernel: a fast part that fades quickly and a slow part that lingers, convolved with a single triggering perturbation to give an illustrative present response. The real kernel's shape, and whether it decomposes this way, is not established; the amplitudes and time constants shown are illustrative.
 

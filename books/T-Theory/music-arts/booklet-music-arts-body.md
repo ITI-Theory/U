@@ -48,7 +48,7 @@ report lies, not how the listener moved there. The music-affect model makes the 
 $\mathbf{e}(t) \in [0,1]^{16}$ over eight modes (calm, fight, flight, grief, freeze, hypervigilance, flow, joy),
 each somatic and cognitive, with
 
-$$\gamma\dot{\mathbf{e}}=-\nabla H(\mathbf{e})+\sqrt{2D}\,\xi(t)+J(t).$$
+{{Eq level-human-vertebrate | where=none; punct=.}}
 
 Not a claim that a concert hall is a particle accelerator: a model class in which affective state is a damped,
 noisy, forced trajectory over a landscape.

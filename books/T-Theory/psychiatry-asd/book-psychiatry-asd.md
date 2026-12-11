@@ -74,7 +74,7 @@ An operator in this book is not a hidden essence. It is a rule for response. If 
 
 then $W$ encodes co-activation and inhibition, $\mathbf{b}$ encodes bias, and the field evolves under a gradient term, noise, and input:
 
-$$\gamma\dot{\mathbf{e}} = -\nabla H(\mathbf{e}) + \sqrt{2D}\,\xi(t) + J(t).$$
+{{Eq level-human-vertebrate | where=none; punct=.}}
 
 {{Visualize | operator-language-for-psychiatry | distribution:neural | pdf="exp(-(-exp(-(x+1.5)^2/0.3) - 0.5*exp(-x^2/0.3) - 0.85*exp(-(x-1.5)^2/0.2))/D)"; D=0.15; x=[-3,3]; xlabel="affective state (illustrative slice)"; ylabel="stationary probability density" }} The stationary (Boltzmann-like) distribution implied by the Langevin equation above over the same illustrative landscape, with input $J(t)=0$ and an illustrative noise level $D=0.15$: the state settles mostly into the deepest well. A larger $D$ (higher effective temperature) would spread the distribution across the wells instead; neither value is measured.
 

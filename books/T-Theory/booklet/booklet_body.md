@@ -37,7 +37,7 @@ $$\left(\frac{1}{v_s^2}\partial_t^2 - \nabla^2 + k^2\right)\Phi_{\mu\nu}(x,t) = 
 **Retarded propagator** — causal, $\tau = t - t' > 0$:
 $$G_R(r,\tau) = \frac{v_s}{4\pi r}\,e^{-kv_s\tau}\,\delta(\tau - r/v_s)\,\theta(\tau)$$
 
-**Somatic Memory Kernel:** $K(\tau) = K_0\,e^{-\tau/\tau_m}\,\theta(\tau)$. Euclidean: the correlation,
+**Somatic Memory Kernel:** {{Eq kernel-memory}}. Euclidean: the correlation,
 $\tau_m = 1/kv_s$. Real time: needs damping $\gamma\partial_t\Phi$, then $\tau_m = 2/\gamma$.
 
 **General solution** (field = integral of all past sources):
