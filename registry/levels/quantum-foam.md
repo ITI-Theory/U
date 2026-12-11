@@ -9,7 +9,9 @@ The quantum-foam level names the Planck boundary, near $\ell_P \approx 1.6\times
 The measured physics below this boundary is indirect. Particle experiments test quantum fields and scattering amplitudes at energies far below the Planck energy; cosmology tests early-universe models through radiation, expansion, and structure formation. The Planck scale itself is inferred from $G$, $\hbar$, and $c$, where gravity, quantum action, and relativity become comparable. The resulting energy, $E_P\approx1.22\times10^{19}$ GeV, is far beyond current accelerators, so ordinary statements about this level must distinguish calculation from observation.
 
 A useful ordinary equation is the propagator amplitude
-$$G_P(x,x')=\langle x\mid G\mid x'\rangle,$$
+
+{{Eq level-quantum-foam | where=none; punct=,}}
+
 which says, in words, that the theory asks for an amplitude connecting a source configuration $x'$ to an observed configuration $x$. In Feynman's path-integral form, amplitudes are built by summing alternatives with phases $e^{iS/\hbar}$, where $S$ is the action along a history [@feynman1948; @glimm1987quantum].
 
 Unlike the molecular or atomic levels, there is no stable object here with a laboratory image. The level is defined by the failure of ordinary smoothness: distance, duration, and curvature cannot be treated as classical background quantities all the way down. Different quantum-gravity programmes give different candidate substrates--spin networks, causal sets, strings, loops, or path integrals over geometries--and none is yet empirically settled. The atlas therefore treats this level as a boundary of present theory. What survives as ordinary science is the operator grammar: a local source, a propagator, boundary conditions, and a probability amplitude. What does not survive is any claim that the vacuum is literally a mental field, a visible froth, or an experimentally resolved lattice.

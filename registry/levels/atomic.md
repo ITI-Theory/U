@@ -7,7 +7,9 @@ id: atomic
 The atomic level is the angstrom scale, about $10^{-10}$ m. An atom consists of a compact positively charged nucleus and a surrounding electron state. The nucleus sets the element through its proton number $Z$; the electrons determine most chemical and optical behaviour. Quantum mechanics replaces planetary orbits with wavefunctions and orbitals: probability amplitudes whose squared magnitude gives the probability density for measurement outcomes [@griffiths2018qm].
 
 For static electric response the registry uses the Coulomb Green's function,
-$$G_C(r)=\frac{1}{4\pi r}.$$
+
+{{Eq master-screened | case=coulomb; where=none; punct=.}}
+
 In words, a point charge creates a potential whose strength falls as inverse distance in three spatial dimensions. Physical constants such as $1/\epsilon_0$ are suppressed in the registry form. Because the photon is massless, the electromagnetic interaction has long range, although real atoms are neutral overall and fields can be screened by surrounding charges [@jackson1999].
 
 The quantum atomic problem is governed by a Hamiltonian. For hydrogen, the Schrödinger equation with a Coulomb potential gives discrete bound states and a continuum above ionisation. The Bohr radius, $a_0\approx5.29\times10^{-11}$ m, sets the size of the hydrogen ground state. Energy gaps are typically electron-volts, and photon emission or absorption occurs when the atom changes between allowed energy levels. Spectral lines are among the most precise measurements in physics and astronomy.

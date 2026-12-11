@@ -7,7 +7,9 @@ id: molecular
 The molecular level begins when atoms form stable arrangements through shared, transferred, or correlated electron density. Typical lengths are tenths of a nanometre for bonds and nanometres for small biomolecules. Bond energies are usually electron-volts, thermal energies at room temperature are about $k_BT\approx0.026$ eV, and vibrational motions often occur on femtosecond to picosecond timescales. Molecular shape matters because the electron distribution, nuclear positions, and surrounding environment jointly set the Hamiltonian [@atkins2014physicalchemistry].
 
 The registry displays the compact quantum relation
-$$H\psi=E\psi.$$
+
+{{Eq level-molecular | where=none; punct=.}}
+
 In words, $H$ is the Hamiltonian operator encoding kinetic energy and interactions, $\psi$ is the molecular wavefunction or approximate electronic state, and $E$ is an allowed energy. In practical chemistry, the Born-Oppenheimer approximation often separates fast electronic motion from slower nuclear motion, allowing chemists to compute potential-energy surfaces for molecular geometry [@bornoppenheimer1927].
 
 Chemical bonds are not tiny rods. A covalent bond is a lower-energy arrangement of electron density shared between nuclei; ionic bonding is dominated by electrostatic attraction; hydrogen bonding and van der Waals interactions are weaker but crucial for liquids, crystals, proteins, and DNA. Molecular orbitals, density functional theory, spectroscopy, diffraction, cryo-electron microscopy, and molecular dynamics all measure or model different aspects of this level.
