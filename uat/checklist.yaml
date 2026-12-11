@@ -285,7 +285,7 @@ steps:
   - id: decide-p21
     kind: manual
     title: "Decision: review P21 and set it to pending-upload (ISS-001)"
-    do: "read P21; edit Dist/PAPERS.yaml status"
+    do: "read P21; edit its status in Dist/publishing.yaml, then make generate"
   # the editors as the author's workbench (ISS-144, the user phase): built 29 Nov, for the author to try
   - id: usc-find-issue
     kind: manual

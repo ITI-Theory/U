@@ -80,7 +80,7 @@ help:
 	$(info   remind          the author's open steps from ISSUES.md (ARGS=--titles); also HAL remind)
 	$(info )
 	$(info Housekeeping)
-	$(info   generate        regenerate lib/mk/dist.mk from Dist/PAPERS.yaml)
+	$(info   generate        Dist/PAPERS.yaml from TTLib and Dist/publishing.yaml; lib/mk/dist.mk and the mirror from it)
 	$(info   clean           remove repo-root bld/)
 	@:
 
@@ -154,6 +154,7 @@ ttlib-check:
 	TTLIB_OUT=bld/ttlib/check LEAN_NUM_THREADS=2 lake env lean TTLib/Tools/DataExport.lean
 	diff -rq TTLib/data bld/ttlib/check || \
 	  (echo "TTLib/data is stale: run make ttlib and commit it"; exit 1)
+	$(PYTHON) paper/scripts/papers_view.py --check
 	$(PYTHON) -c "import json, yaml; [json.dump(yaml.safe_load(open(a, encoding='utf-8')), open(b, 'w', encoding='utf-8'), default=str) for a, b in (('../Dist/PAPERS.yaml', 'bld/ttlib/papers-dist.json'), ('registry/papers.yaml', 'bld/ttlib/papers-registry.json'))]"
 	TTLIB_PAPERS=bld/ttlib LEAN_NUM_THREADS=2 lake env lean TTLib/Tools/PapersCheck.lean
 	TTLIB_PAPERS=bld/ttlib LEAN_NUM_THREADS=2 lake env lean TTLib/Tools/BooksCheck.lean
@@ -425,6 +426,7 @@ release-build: uat-build
 release-check: uat-check
 
 generate:
+	$(PYTHON) paper/scripts/papers_view.py
 	$(PYTHON) paper/scripts/generate_mk.py
 	@echo Regenerated lib/mk/dist.mk
 	{ echo '# MIRROR of Dist/PAPERS.yaml - do not edit here. Refresh with: make generate'; cat $(DIST)/PAPERS.yaml; } > registry/papers.yaml

@@ -6,7 +6,7 @@
 REGISTRY_PAPER_TARGETS := main quantum method synthesis substrate book pov tensor music temporal zsf exp limbic osqft intqft geo gestalt preverbal swarm usf cosconst darkmatter phenomena g2break pathsens sh1 film demo-case lean-appendix omnibus-a4
 REGISTRY_PAPER_ROYAL_TARGETS := omnibus-royal
 REGISTRY_FRACTAL_PREREQUISITES := 
-REGISTRY_FRACTAL_TARGETS := fractal-thesis vol1 vol2 vol3 book-gateway book-physics book-neuroscience book-clinical-psychology book-computer-science book-formal-mathematics book-consciousness book-complex-systems book-music-arts book-geophysics book-social-science book-economics book-law book-ppe book-psychiatry-asd
+REGISTRY_FRACTAL_TARGETS := fractal-thesis vol1 vol2 vol3 evolution book-gateway book-physics book-neuroscience book-clinical-psychology book-computer-science book-formal-mathematics book-consciousness book-complex-systems book-music-arts book-geophysics book-social-science book-economics book-law book-ppe book-psychiatry-asd
 
 .PHONY: dist-papers papers-royal ttheory zenodo zenodo-papers zenodo-ttheory nlm nlm-papers nlm-ttheory lulu stuff dist manifest
 
@@ -51,6 +51,7 @@ ttheory: registry-fractal
 	cp -f $(BOOKS_BLD)/ttheory-vol2.pdf                              $(DIST)/papers/ttheory-vol2.pdf
 	cp -f $(BOOKS_BLD)/ttheory-vol3.pdf                              $(DIST)/papers/ttheory-vol3.pdf
 	cp -f $(BOOKS_BLD)/booklet-gateway.pdf                           $(DIST)/papers/ttheory-cheatsheet.pdf
+	cp -f $(BOOKS_BLD)/book-evolution.pdf                            $(DIST)/papers/book-evolution.pdf
 	cp -f $(BOOKS_BLD)/book-gateway.pdf                              $(DIST)/papers/book-gateway.pdf
 	cp -f $(BOOKS_BLD)/book-physics.pdf                              $(DIST)/papers/book-physics.pdf
 	cp -f $(BOOKS_BLD)/book-neuroscience.pdf                         $(DIST)/papers/book-neuroscience.pdf

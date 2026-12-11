@@ -11,7 +11,7 @@ Usage:
     bin/zenodo-publish --sandbox check-token
     bin/zenodo-publish --sandbox rehearse            # every planned record, as sandbox drafts
     bin/zenodo-publish reserve                       # new records: drafts with reserved DOIs
-    bin/zenodo-publish fill-dois                     # write the reserved concept DOIs into PAPERS.yaml
+    bin/zenodo-publish fill-dois                     # the reserved concept DOIs into publishing.yaml
     bin/zenodo-publish --sandbox plan
     bin/zenodo-publish --sandbox create P22
     bin/zenodo-publish --sandbox new-version P11 --update-metadata
@@ -32,8 +32,8 @@ version chain is exercised too. The report is bld/zenodo/sandbox-rehearsal.md.
 
 DOIs before the build: `reserve` creates an unpublished draft (metadata, no file) for each new
 record, with a pre-reserved DOI, and keeps it in Dist/zenodo/reserved.yaml (reserved-sandbox.yaml
-on the sandbox); `fill-dois` writes each concept DOI into PAPERS.yaml (the books cite concept
-DOIs), so the printed books carry their final DOIs; `create` later fills the reserved draft with
+on the sandbox); `fill-dois` writes each concept DOI into Dist/publishing.yaml, and `make generate` in U
+into PAPERS.yaml, the view (the books cite concept DOIs), so the printed books carry their final DOIs; `create` later fills the reserved draft with
 the file instead of making a new one. New versions keep the concept DOI they already have.
 """
 
@@ -60,6 +60,7 @@ except ImportError as exc:  # pragma: no cover - defensive; repo tools already u
 U_ROOT = Path(__file__).resolve().parent.parent
 DIST_ROOT = U_ROOT.parent / "Dist"
 REGISTRY_PATH = DIST_ROOT / "PAPERS.yaml"
+PUBLISHING_PATH = DIST_ROOT / "publishing.yaml"
 METADATA_PATH = DIST_ROOT / "zenodo" / "metadata.yaml"
 COMMUNITY = "iti-theory"
 CREATOR = {
@@ -414,7 +415,7 @@ def load_reserved(sandbox: bool) -> dict:
 
 def save_reserved(sandbox: bool, reserved: dict) -> None:
     head = ("# Drafts with reserved DOIs (bin/zenodo-publish reserve): new records, not published.\n"
-            "# `create` fills these drafts with their files; `fill-dois` copies doi_concept into PAPERS.yaml.\n")
+            "# `create` fills these drafts with their files; `fill-dois` copies doi_concept into publishing.yaml.\n")
     reserved_path(sandbox).write_text(head + yaml.safe_dump(reserved, sort_keys=True, allow_unicode=True),
                                       encoding="utf-8", newline="\n")
 
@@ -457,11 +458,12 @@ def reserve(args: argparse.Namespace) -> int:
 
 
 def fill_dois(args: argparse.Namespace) -> int:
-    """Copy each reserved concept DOI into its PAPERS.yaml entry (only where doi is empty: null, ~ or "")."""
+    """Copy each reserved concept DOI into its Dist/publishing.yaml entry (only where doi is empty: null, ~ or "");
+    `make generate` in U then writes PAPERS.yaml, the view (ISS-141 box 9)."""
     reserved = load_reserved(args.sandbox)
     if args.sandbox:
-        raise ZenodoError("fill-dois writes live DOIs only; sandbox DOIs never go into PAPERS.yaml")
-    lines = REGISTRY_PATH.read_text(encoding="utf-8").split("\n")
+        raise ZenodoError("fill-dois writes live DOIs only; sandbox DOIs never go into publishing.yaml")
+    lines = PUBLISHING_PATH.read_text(encoding="utf-8").split("\n")
     current, filled = None, []
     for i, line in enumerate(lines):
         m = re.match(r"^\s*- id: (\S+)\s*$", line)
@@ -472,8 +474,9 @@ def fill_dois(args: argparse.Namespace) -> int:
             indent = line[: len(line) - len(line.lstrip())]
             lines[i] = f'{indent}doi: "{reserved[current]["doi_concept"]}"'
             filled.append(current)
-    REGISTRY_PATH.write_text("\n".join(lines), encoding="utf-8", newline="\n")
-    print(f"PAPERS.yaml: {len(filled)} DOIs filled ({', '.join(filled) or 'none'}); run `make generate` in U next")
+    PUBLISHING_PATH.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+    print(f"publishing.yaml: {len(filled)} DOIs filled ({', '.join(filled) or 'none'}); run `make generate` in U next "
+          "(it writes PAPERS.yaml)")
     return 0
 
 
