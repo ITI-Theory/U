@@ -90,19 +90,18 @@ Composers have always written trajectories: prepare, withhold, release, thicken,
 often carries the strongest affective vector. A target trajectory is not the listener's experience: the score is
 what the work proposes.
 
-# VI · The Eight Modes, Read as a Field
+# VI · The Model's Sixteen Coordinates
 
-- **Calm:** a wide, shallow basin; low temperature; damping well matched to the pulse
-- **Fight:** mobilisation against a barrier; high drive, narrowing attention, a forward-leaning source
-- **Flight:** an escape vector; the gradient points away; tempo and density rise without settling
-- **Grief:** a deep, slow basin with long memory; descents held open, returns that are never literal
-- **Freeze:** a high barrier with the drive still present; arousal very high, motion stopped
-- **Hypervigilance:** high temperature, many shallow wells, every onset a possible threat
-- **Flow:** a moving basin that carries the listener; entrainment and expectancy in step
-- **Joy:** a basin, an escape, a coupling or a return; expansion with others
+The music-affect paper's own set of eight affective modes (calm, fight, flight, grief, freeze, hypervigilance, flow,
+joy), each with a somatic and a cognitive component: sixteen coordinates, $\mathbf{e}(t)\in[0,1]^{16}$. They are the
+paper's model, reported as the paper defines them; the Soma Machine's eight modes are a different set.
 
-Each mode has a somatic and a cognitive component: the body may be in flight while the appraisal is in calm,
-which is why one passage can feel thrilling and safe at once.
+**The pilot is deliberately modest:** one logged session reports duration, transitions, threshold events and
+attractor occupancies; one hypothesis receives an exploratory pass, the others are not testable in that run. Not a
+confirmation of a theory of music: an existence proof for a logging grammar, recording $H(\mathbf{e})$,
+$\|\nabla H\|$, $T_{\mathrm{eff}}$, threshold events, the nearest attractor and the trajectory `empirical-result`.
+Research begins with independent operators, blinded blocks, physiological co-validation and pre-registered
+disconfirmation criteria. **Let the theory lose locally:** a failed expectancy mapping does not refute entrainment.
 
 # VII · Worked Cases
 
