@@ -223,7 +223,56 @@ local function macro_of(para)
   return text:match("^%s*{{%s*(Eq%s.-)}}%s*$")
 end
 
--- Displays first (a macro alone in its paragraph), then what is left inline.
+-- The symbol in running text (TTLib.Media; the author, 11 Dec 2026): `[T]` set in the mark's face, IBM Plex Serif,
+-- medium weight; the rest of the name in the body's. Headings (titles, running heads), code and maths keep it plain;
+-- the source stays `[T]-Theory`. The symbol's text is TTLib's (TTLib/data/media.json).
+local function symbol()
+  local path = root .. "/TTLib/data/media.json"
+  local f = io.open(path, "r")
+  if not f then error("ttlib.lua: " .. path .. " is missing; run `make ttlib` (TTLib.Media's export)") end
+  local m = pandoc.json.decode(f:read("a"), false)
+  f:close()
+  return m.marks.symbol
+end
+
+local function mark(sym)
+  if FORMAT:match("latex") or FORMAT:match("pdf") then
+    -- self-contained: no template needs a definition; plain where fontspec is absent
+    return pandoc.RawInline("latex", "\\ifdefined\\fontspec{\\fontspec{IBMPlexSerif-Medium}[Extension=.otf]\\relax "
+      .. sym .. "}\\else " .. sym .. "\\fi{}")
+  end
+  if FORMAT:match("html") then return pandoc.Span(pandoc.Str(sym), pandoc.Attr("", { "tt-mark" })) end
+  return pandoc.Str(sym)
+end
+
+local function style_marks(blocks)
+  local sym = symbol()
+  local str = { Str = function(el)
+    local s = el.text
+    if not s:find(sym, 1, true) then return nil end
+    local out, i = pandoc.Inlines {}, 1
+    while true do
+      local a, b = s:find(sym, i, true)
+      if not a then break end
+      if a > i then out:insert(pandoc.Str(s:sub(i, a - 1))) end
+      out:insert(mark(sym))
+      i = b + 1
+    end
+    if i <= #s then out:insert(pandoc.Str(s:sub(i))) end
+    return out
+  end }
+  local function block(b)
+    if b.t == "Header" then return b end
+    if b.t == "Div" then
+      b.content = b.content:map(block)
+      return b
+    end
+    return b:walk(str)
+  end
+  return blocks:map(block)
+end
+
+-- Displays first (a macro alone in its paragraph), then what is left inline, then the symbol in running text.
 function Pandoc(doc)
   doc = doc:walk { Para = function(para)
     local body = macro_of(para)
@@ -231,7 +280,7 @@ function Pandoc(doc)
     if body and body:match("^%s*Levels%s*|%s*form%s*=%s*brief%s*$") then return levels_map(true) end
     if body then return render(body) end
   end }
-  return doc:walk { RawInline = function(el)
+  doc = doc:walk { RawInline = function(el)
     if el.format == "ttlib" then
       local body = el.text:match("^{{(.*)}}$")
       if body:match("^%s*Val%s") then return pandoc.Str(value(body)) end
@@ -247,4 +296,6 @@ function Pandoc(doc)
       return pandoc.Math("InlineMath", tex)
     end
   end }
+  doc.blocks = style_marks(doc.blocks)
+  return doc
 end

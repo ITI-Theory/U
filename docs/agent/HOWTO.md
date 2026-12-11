@@ -285,6 +285,8 @@ round sticker, `[T]-Theory` in books, on the web and on labels), every asset wit
 status (`printed`: out in the world, its address must keep working), the dated story, the printed texts. After a
 change: `make ttlib` (media.json), `make -C lib/images/sticker` (the drawings, from the author's originals: never redraw
 the mark), `make -C sherlock media` (every code decoded, Lean decides; all on one sheet, `bld/sherlock/media.png`).
+In running text the build sets the symbol in the mark's face (IBM Plex Serif Medium; lib/format/ttlib.lua, from
+media.json; headings, code and maths plain): write `[T]-Theory` as it is, never a macro.
 
 ## publishing: change a DOI, a status or a file (Dist/publishing.yaml)
 

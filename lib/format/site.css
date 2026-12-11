@@ -36,3 +36,6 @@ th, td { padding: .5rem; border-bottom: 1px solid #b98b5e; text-align: left; ver
 pre, code { overflow-wrap: anywhere; }
 .page-break { break-before: page; page-break-before: always; }
 @media (max-width: 640px) { body { padding: 1rem; } .claim-panel { grid-template-columns: 1fr; } table { display: block; overflow-x: auto; } }
+
+/* The symbol in running text (TTLib.Media): [T] in the mark's face. */
+.tt-mark { font-family: "IBM Plex Serif", Georgia, serif; font-weight: 500; }
