@@ -64,6 +64,7 @@ import TTLib.Equations
 import TTLib.Concepts
 import TTLib.Observations
 import TTLib.History
+import TTLib.Media
 import TTLib.Papers.Registry
 
 /-!
@@ -153,6 +154,10 @@ views to point to.
 
 **The history.** `TTLib.History`: the programme's dated events, each with its evidence (a commit, its date read
 from git as Lean reads the file); the books cite them (`{{When id}}`) and never retype a date.
+
+**The media.** `TTLib.Media`: the two marks ([T], the symbol; [T]-Theory, the wordmark) and where each is used,
+every sticker, label and QR code with the address it must carry, the mark's dated story and its printed texts: one
+place (11 Dec 2026).
 
 **The books.** A book restates the papers: its claims chain to the chapters, and `#labels` holds
 the book's own evidence labels against the computed states (`TTLib.Labels`).

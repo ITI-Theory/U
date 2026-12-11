@@ -8,10 +8,12 @@ costs.
 
 ## Current authorities
 
+- The marks, stickers, labels and QR codes, their story and printed texts: `TTLib/Media.lean` (the one place;
+  `make -C sherlock media` checks every code; docs/agent/HOWTO.md, section media).
 - Paper DOI, status, and publication metadata: `Dist/PAPERS.yaml`.
 - Release and upload runbook: `Dist/README.md` and `PROCESS.md`.
 - Print/UAT gates: `paper/UAT.md` and `bin/release-check`.
-- Sticker and QR assets: `lib/images/sticker/README.md`.
+- Sticker and label drawings: `lib/images/sticker/README.md` (made from TTLib.Media).
 - Build graph: `make help`; all repeatable actions stay in Makefiles.
 
 ## Decisions retained from the archive

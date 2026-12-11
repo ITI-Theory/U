@@ -1,11 +1,12 @@
-# The [T]-Theory sticker (README.md): the author's original sticker with the t-theory.org QR.
-# The outputs are committed: title pages and cheat sheets include them from any build directory.
+# The [T]-Theory media (README.md): the drawings TTLib.Media lists, made from the author's originals.
+# The outputs are committed: title pages, cheat sheets and Dist include them from any build directory.
 include ../../mk/paths.mk
 PYTHON ?= python
+DRAWINGS := tt-sticker-t-theory-org.png tt-label-symbol.png tt-label-wordmark.png tt-label-strip.png
 
 .PHONY: all
-all: tt-sticker-t-theory-org.png
+all: $(DRAWINGS)
 
-# the author's original sticker (the JPG), its QR box repainted with the canonical QR
-tt-sticker-t-theory-org.png: sticker.py tt-qr-github-t-theory.jpg tt-qr-t-theory-org.svg
-	$(PYTHON) sticker.py
+# TTLib's media (the marks, the assets, the address), the author's sticker and label, the canonical code
+$(DRAWINGS) &: media.py ../../../TTLib/data/media.json tt-qr-github-t-theory.jpg ../../../paper/figures/t-theory-label-pt900.png tt-qr-t-theory-org.svg
+	$(PYTHON) media.py

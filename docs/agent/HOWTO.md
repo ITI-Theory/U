@@ -278,13 +278,13 @@ Then `make -C sherlock export` if the book's Lean model changed (its ledger agai
 ttlib-index`, and `make -C books/T-Theory book-<domain>`. A bare paper id (P1, P12) in a book's prose is printed as
 that paper's citation: name a book's own predictions or steps otherwise.
 
-## qr: check every QR code and sticker at a glance
+## media: the marks, stickers, labels and codes (TTLib.Media, one place)
 
-Every QR image is listed in registry/presence.yaml (`qr_codes:`, each with the place it must point to; `printed: true`
-for codes already out in the world, whose address must keep working). `make -C sherlock presence` decodes each
-(OpenCV, then ZXing for white-on-black stickers) and draws them all on one sheet, `bld/sherlock/qr-codes.png`, each
-with what it carries and OK or WRONG. The sticker is the author's printed drawing with the t-theory.org code:
-`make -C lib/images/sticker` (lib/images/sticker/README.md); never redraw the mark.
+Everything [T]-Theory puts into the world as a sign is in `TTLib/Media.lean`: the marks (`[T]` in papers and on the
+round sticker, `[T]-Theory` in books, on the web and on labels), every asset with the address it must carry and its
+status (`printed`: out in the world, its address must keep working), the dated story, the printed texts. After a
+change: `make ttlib` (media.json), `make -C lib/images/sticker` (the drawings, from the author's originals: never redraw
+the mark), `make -C sherlock media` (every code decoded, Lean decides; all on one sheet, `bld/sherlock/media.png`).
 
 ## publishing: change a DOI, a status or a file (Dist/publishing.yaml)
 

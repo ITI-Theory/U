@@ -4,20 +4,28 @@ This directory is the canonical destination for sticker and QR assets. The
 legacy sticker files remain in their current source locations until their
 references and migration have been verified separately.
 
-## The Sticker
+## The Media (TTLib.Media, the one place)
 
-The sticker is the author's original drawing, `tt-qr-github-t-theory.jpg` (28 May 2026): a black square, the circle
-defined in it by a white line, the thin `[T]` above, the QR below (read on 10 August as the Vitruvian figure: the T
-the man, the brackets the square, the circle the circle). The PNGs and the SVG made from it later lost the square and
-the line (and the SVG asks for a bold `[T]`, declares `xmlns` twice and does not parse); they are provenance only.
+What [T]-Theory puts into the world as a sign is listed once, in `TTLib/Media.lean`: the two marks (`[T]`, the symbol;
+`[T]-Theory`, the wordmark) and where each is used, every sticker, label and QR code with the address it must carry
+and its status (current; printed, so its address must keep working; provenance), the mark's dated story with its
+evidence, and the short printed texts. `make ttlib` writes it to `TTLib/data/media.json`.
 
-Only the QR changes. `sticker.py` takes the JPG pixel for pixel, repaints its QR box (x 189-610, y 289-710 of 800)
-in the circle's black and draws the canonical QR (`tt-qr-t-theory-org.svg`) in it. `make -C lib/images/sticker`
-writes `tt-sticker-t-theory-org.png` (800x800, opaque: the square is part of the drawing).
+The drawings are the author's: the round sticker, `tt-qr-github-t-theory.jpg` (28 May 2026: a black square, the circle
+defined in it by a white line, the thin `[T]`, the QR), and the label, `paper/figures/t-theory-label-pt900.png` (16 May
+2026, for the Brother PT-P900Wc). A new drawing keeps them and changes only the code. `make -C lib/images/sticker`
+(`media.py`) draws, from TTLib's data and the canonical code (`tt-qr-t-theory-org.svg`):
 
-Sherlock checks it with the others (`make -C sherlock presence`, registry/presence.yaml `qr_codes:`): each code is
-decoded (OpenCV, then ZXing for the white-on-black stickers) against its place's address, and all of them are drawn on
-one sheet, `bld/sherlock/qr-codes.png`, each with what it carries and its verdict.
+- `tt-sticker-t-theory-org.png` -- the round sticker, the symbol (the author's JPG, its code's box repainted).
+- `tt-label-symbol.png` -- label A, the symbol and the code (the author's label, its code's box repainted); 36 mm tape.
+- `tt-label-wordmark.png` -- label B, the wordmark, the code and `t-theory.org`; 36 mm tape (TZe-S261).
+- `tt-label-strip.png` -- label C, the wordmark and the address on one line, no code; 24 mm tape (TZe-251).
+
+The labels are 360 dpi: in P-touch Editor, Insert, Image. `make -C sherlock media` decodes every asset (OpenCV, then
+ZXing for white on black) and Lean decides each against TTLib (`sherlock/report/Media.lean`); all of them are drawn on
+one sheet, `bld/sherlock/media.png`, each with what it carries and its verdict. The PNGs and SVG made from the JPG
+later lost the square and the line (the SVG asks for a bold `[T]`, declares `xmlns` twice and does not parse): kept as
+printed provenance.
 
 ## Current Custom-Domain QR Assets
 
