@@ -110,9 +110,7 @@ and $\Lambda_{USF}=(21/11)H_0^2/c^2\approx1.0\times10^{-52}\,\mathrm{m}^{-2}$. T
 
 The density parameters are ratios to the critical density,
 
-$$
-\rho_c=\frac{3H_0^2}{8\pi G}.
-$$
+{{Eq critical-density | where=none; punct=.}}
 
 A physical density becomes $\Omega_i=\rho_i/\rho_c$ for matter or radiation, while the cosmological constant corresponds to
 

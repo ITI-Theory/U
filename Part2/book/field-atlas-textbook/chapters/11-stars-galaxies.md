@@ -158,7 +158,7 @@ GPS satellites orbit at $r = 2.656\times10^{7}\,\mathrm{m}$ from the Earth's cen
 
 A star orbiting in a galaxy at radius $r$ with speed $v$ moves under the pull of all the mass inside its orbit. For a circular orbit, $v^2/r = GM(<r)/r^2$, so
 
-$$M(<r) = \frac{v^2r}{G}.$$
+{{Eq enclosed-mass | where=none; punct=.}}
 
 {{Visualize | sec:stars-weighing-galaxies | function-plot:cosmic | f="((v*1000)^2*(x*kpc)/G/Msun)/1e11"; v=200; kpc=3.09e19; G=6.67e-11; Msun=1.99e30; x=[0,35]; value_at=10; expect_value=0.93; vline="10, 30"; xlabel="radius (kpc)"; ylabel="enclosed mass ($10^{11}$ solar masses)"; height=24% }} For a flat $200\,\mathrm{km\,s^{-1}}$ rotation curve, enclosed mass grows linearly with radius. The red point is the chapter's $10\,\mathrm{kpc}$ worked homework value, about $9.3\times10^{10}$ solar masses; by $30\,\mathrm{kpc}$ the same law gives three times as much.
 

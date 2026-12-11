@@ -60,7 +60,7 @@ $$H^2 = \frac{8\pi G}{3}\rho + \frac{\Lambda c^2}{3} - \frac{kc^2}{a^2},$$
 
 where $\rho$ is the density of matter and radiation, $\Lambda$ is Einstein's **cosmological constant**, $k$ measures the curvature of space and $a$ is the scale factor by which all distances grow. Measurements show that space is flat, $k = 0$, to within a fraction of a per cent. A flat universe expanding at rate $H_0$ must then contain exactly the **critical density**
 
-$$\rho_c = \frac{3H_0^2}{8\pi G},$$
+{{Eq critical-density | where=none; punct=,}}
 
 about $8.5\times10^{-27}\,\mathrm{kg\,m^{-3}}$, the mass of five hydrogen atoms per cubic metre. Each component is quoted as a fraction of it, a **density parameter** $\Omega$. Planck's measurements give [@planck2018cosmology]:
 

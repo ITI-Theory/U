@@ -58,9 +58,7 @@ Category errors appear when a property of one description is asserted in another
 
 The zoom operator can be summarised as
 
-$$
-Z_{a\to b}: (D_a,V_a,L_a,B_a,J_a,O_a)\longrightarrow(D_b,V_b,L_b,B_b,J_b,O_b),
-$$
+{{Eq zoom-tuple | where=none; punct=,}}
 
 where $D$ is domain, $V$ value space, $L$ operator, $B$ boundary, $J$ source, and $O$ observable. A strong formal transfer requires a defined map for each component that matters. A weak analogy may carry only the diagrammatic role of source, kernel, and response. Both uses are allowed when labelled, but they should never be confused.
 

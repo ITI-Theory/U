@@ -6,9 +6,7 @@
 
 The theory chapters reduce to one grammar. A source $J$ disturbs a system. An operator $L$ and boundary condition $B$ define a kernel $G_B$. The response is integrated or summed against that kernel. A projection $O$ turns the internal state into what an observer can record:
 
-$$
-y=O\left[\int G_B(x,x')J(x')\,dx'\right]+\epsilon.
-$$
+{{Eq response-grammar | where=none; punct=.}}
 
 The noise term $\epsilon$ covers measurement error, unresolved variables, and model mismatch. When $L$ is linear, the equation is exact. When $L$ is nonlinear, the equation may describe a linearisation around a state. When no operator is supplied, the diagram is only a hypothesis. [derived-under-assumptions]
 

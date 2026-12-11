@@ -2662,7 +2662,7 @@ $$\dot{\mathbf{e}}(t) = -\nabla H(\mathbf{e}) + \int_0^t K(t-s)\,\mathbf{e}(s)\,
 
 {{Visualize | a.4-the-memory-kernel | convolution:soma | input="exp(-((t-3)/0.4)^2) + exp(-((t-15)/0.4)^2)"; kernel="exp(-t/5)"; x=[0,25]; input_label="two activation episodes"; kernel_label="memory kernel, illustrative $\tau_k=5$"; output_label="field response $\mathbf{e}(t)$"; xlabel="time" }} The full dynamics above as a convolution: two illustrative activation episodes (top) each start a copy of the decaying memory kernel (middle); the field's present state (bottom) is their sum — a second episode arriving before the first has faded adds to, rather than replaces, its trace.
 
-$$K(\tau) = \sum_k A_k\, e^{-|\tau|/\tau_k}$$
+{{Eq kernel-euclidean | where=none}}
 
 {{Visualize | a.4-the-memory-kernel | function-plot:soma | f="A*exp(-x/tau)"; vary=tau:2,5,12; A=1; x=[0,30]; xlabel="time lag $\tau$"; ylabel="$K(\tau)$" }} The appendix kernel formula by itself: illustrative longer decay times keep more of a past activation available to the present dynamics.
 
