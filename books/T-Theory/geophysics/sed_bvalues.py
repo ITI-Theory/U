@@ -105,6 +105,7 @@ def main() -> None:
         "  b : ℚ",
         "  lo : ℚ",
         "  hi : ℚ",
+        "  deriving Inhabited",
         "",
     ]
     for r in rows:

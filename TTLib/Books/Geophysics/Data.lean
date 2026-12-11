@@ -32,44 +32,68 @@ constraint, not derived"), and what this module decides about it:
 
 namespace TTLib.Books.Geophysics.Data
 
-open TTLib Catalogue
+open TTLib
+
+/-! ## The catalogue's record
+
+What the Swiss catalogue gave (`Catalogue`, written by the script from the data). The model names the regions'
+summaries (`opaque`: it knows nothing of their values) and `Catalogued` says what the data gave; a claim resting on the
+data holds *in* `Catalogued` (an `empirical-result`). -/
+
+opaque swissObs : Catalogue.Region
+opaque valaisObs : Catalogue.Region
+opaque forelandObs : Catalogue.Region
+opaque glarusObs : Catalogue.Region
+
+/-- The Swiss Seismological Service's catalogue, 2010 to 2024, as summarised (books/T-Theory/geophysics/sed_bvalues.py). -/
+class Catalogued : Prop where
+  swiss : swissObs = Catalogue.switzerland
+  valais : valaisObs = Catalogue.valais
+  foreland : forelandObs = Catalogue.foreland
+  glarus : glarusObs = Catalogue.glarus
 
 /-- log₁₀ e to eight places, the maximum-likelihood formula's constant. -/
 def log10e : ℚ := 43429448 / 100000000
 
-/-- Each region's b is the formula's, b (mean - (Mc - 0.05)) = log₁₀ e, within the four places it is written to. -/
-def mleAgrees (r : Region) : Prop :=
+/-- A region's b is the formula's, b (mean - (Mc - 0.05)) = log₁₀ e, within the four places it is written to. -/
+def mleAgrees (r : Catalogue.Region) : Prop :=
   |r.b * (r.mean - (r.mc - 1 / 20)) - log10e| ≤ 1 / 1000
-
-theorem mle_agrees : ∀ r ∈ regions, mleAgrees r := by
-  intro r hr
-  simp only [regions, List.mem_cons, List.not_mem_nil, or_false] at hr
-  rcases hr with rfl | rfl | rfl | rfl <;>
-    norm_num [mleAgrees, log10e, abs_le, switzerland, valais, foreland, glarus]
 
 def cMLE : Claim where
   id := "Geophysics.data-mle"
   text := "Each region's b (the Swiss catalogue, 2010 to 2024) is Aki and Utsu's maximum-likelihood estimate from its \
     events at or above the completeness magnitude."
-  statement := ∀ r ∈ regions, mleAgrees r
+  statement := ∀ [Catalogued], mleAgrees swissObs ∧ mleAgrees valaisObs ∧ mleAgrees forelandObs ∧ mleAgrees glarusObs
 
-instance : Witness cMLE := .of mle_agrees
+instance : Witness cMLE := .of fun {h} => by
+  rw [h.swiss, h.valais, h.foreland, h.glarus]
+  norm_num [mleAgrees, log10e, abs_le, Catalogue.switzerland, Catalogue.valais, Catalogue.foreland, Catalogue.glarus]
 
 def cP1 : Claim where
   id := "Geophysics.data-p1"
   text := "Pre-registered P1, the constraint: Switzerland's b lies in [0.8, 1.2]."
-  statement := 4 / 5 ≤ switzerland.b ∧ switzerland.b ≤ 6 / 5
+  statement := ∀ [Catalogued], 4 / 5 ≤ swissObs.b ∧ swissObs.b ≤ 6 / 5
+  denial := ∀ [Catalogued], ¬ (4 / 5 ≤ swissObs.b ∧ swissObs.b ≤ 6 / 5)
 
-/-- Refuted, narrowly: b = 0.798 (its 95% interval 0.781 to 0.814 reaches 0.8). -/
-instance : Refutation cP1 := .of (by norm_num [cP1, switzerland])
+instance : Refutation cP1 := .ofDenial fun {h} => by
+  rw [h.swiss]; norm_num [Catalogue.switzerland]
+
+def cP1Fails : Claim where
+  id := "Geophysics.data-p1-fails"
+  text := "P1 fails, narrowly: Switzerland's b is 0.798, below 0.8, though its 95% interval reaches 0.814."
+  statement := ∀ [Catalogued], swissObs.b < 4 / 5 ∧ 4 / 5 < swissObs.hi
+
+instance : Witness cP1Fails := .of fun {h} => by
+  rw [h.swiss]; norm_num [Catalogue.switzerland]
 
 def cP2 : Claim where
   id := "Geophysics.data-p2"
   text := "Pre-registered P2, the stress association (Schorlemmer et al. 2005): b in the extensional Valais exceeds b \
     in the northern foreland, the 95% intervals apart."
-  statement := foreland.hi < valais.lo
+  statement := ∀ [Catalogued], forelandObs.hi < valaisObs.lo
 
-instance : Witness cP2 := .of (by norm_num [cP2, foreland, valais])
+instance : Witness cP2 := .of fun {h} => by
+  rw [h.valais, h.foreland]; norm_num [Catalogue.foreland, Catalogue.valais]
 
 /-- The programme's own claim, that b tracks the spectral gap: no measurable gap is defined for a fault population. -/
 opaque bTracksGap : Prop
@@ -79,6 +103,70 @@ def cP3 : Claim where
   text := "Pre-registered P3, the programme's: b tracks the spectral gap of the fault population; untestable until \
     that gap is defined as something one can measure."
   statement := bTracksGap
+
+/-! ## The simulation's record
+
+What the synthetic test gave (`Synthetic`, written by books/T-Theory/geophysics/ofc_kramers.py); claims resting on it
+hold *in* `Simulated` (`simulated`). -/
+
+opaque d1Obs : Synthetic.Run
+opaque ofcObs : Synthetic.Run
+opaque ofc015Obs : Synthetic.Run
+opaque ofc024Obs : Synthetic.Run
+opaque lowObs : Synthetic.Run
+opaque highObs : Synthetic.Run
+
+/-- The synthetic runs, as summarised (seed fixed; the runs reproduce). -/
+class Simulated : Prop where
+  d1 : d1Obs = Synthetic.d1_single_patch
+  ofc : ofcObs = Synthetic.d2_ofc
+  ofc015 : ofc015Obs = Synthetic.d2_ofc_a015
+  ofc024 : ofc024Obs = Synthetic.d2_ofc_a024
+  low : lowObs = Synthetic.d3_escape_low
+  high : highObs = Synthetic.d3_escape_high
+
+def cD1 : Claim where
+  id := "Geophysics.synthetic-d1"
+  text := "One patch, loaded slowly and failing by barrier crossing, gives events of one size: timing, no magnitude law."
+  statement := ∀ [Simulated], d1Obs.distinct = 1
+
+instance : Witness cD1 := .of fun {h} => by rw [h.d1]; rfl
+
+def cD2 : Claim where
+  id := "Geophysics.synthetic-d2"
+  text := "In the spring-block lattice the stress passed between patches sets b: the exponent falls as the coupling \
+    rises (alpha 0.15, 0.20, 0.24)."
+  statement := ∀ [Simulated], ofc024Obs.beta < ofcObs.beta ∧ ofcObs.beta < ofc015Obs.beta
+
+instance : Witness cD2 := .of fun {h} => by
+  rw [h.ofc024, h.ofc, h.ofc015]; norm_num [Synthetic.d2_ofc_a024, Synthetic.d2_ofc, Synthetic.d2_ofc_a015]
+
+def cD3 : Claim where
+  id := "Geophysics.synthetic-d3"
+  text := "Failing by noise-driven escape (the programme's barrier crossing) keeps the lattice's power law and moves its \
+    exponent by less than 0.1."
+  statement := ∀ [Simulated], 1000 ≤ lowObs.tail ∧ 1000 ≤ highObs.tail ∧
+    |lowObs.beta - ofcObs.beta| < 1 / 10 ∧ |highObs.beta - ofcObs.beta| < 1 / 10
+
+instance : Witness cD3 := .of fun {h} => by
+  rw [h.low, h.high, h.ofc]
+  norm_num [Synthetic.d3_escape_low, Synthetic.d3_escape_high, Synthetic.d2_ofc, abs_lt]
+
+def cD4 : Claim where
+  id := "Geophysics.synthetic-d4"
+  text := "No run of this small lattice (24 x 24, open boundaries) reaches Switzerland's b: every lattice run's b, 3/2 \
+    beta, is above 1.3, beyond the Swiss interval."
+  statement := ∀ [Simulated] [Catalogued], ∀ r ∈ [ofcObs, ofc015Obs, ofc024Obs, lowObs, highObs],
+    swissObs.hi < 3 / 2 * r.beta
+
+instance : Witness cD4 := .of fun {hs hc} => by
+  rw [hs.ofc, hs.ofc015, hs.ofc024, hs.low, hs.high, hc.swiss]
+  simp only [List.mem_cons, List.not_mem_nil, or_false]
+  rintro r (rfl | rfl | rfl | rfl | rfl) <;>
+    norm_num [Synthetic.d2_ofc, Synthetic.d2_ofc_a015, Synthetic.d2_ofc_a024, Synthetic.d3_escape_low,
+      Synthetic.d3_escape_high, Catalogue.switzerland]
+
+/-! ## The thesis -/
 
 /-- The formal core of the thesis. -/
 def core : Prop :=
@@ -104,51 +192,7 @@ def cThesis : Claim where
 
 instance : Witness cThesis := .of core_holds
 
-open Synthetic in
-def cD1 : Claim where
-  id := "Geophysics.synthetic-d1"
-  text := "One patch, loaded slowly and failing by barrier crossing, gives events of one size: timing, no magnitude law."
-  statement := d1_single_patch.distinct = 1
-
-open Synthetic in
-instance : Witness cD1 := .of (by simp [cD1, d1_single_patch])
-
-open Synthetic in
-def cD2 : Claim where
-  id := "Geophysics.synthetic-d2"
-  text := "In the spring-block lattice the stress passed between patches sets b: the exponent falls as the coupling \
-    rises (alpha 0.15, 0.20, 0.24)."
-  statement := d2_ofc_a024.beta < d2_ofc.beta ∧ d2_ofc.beta < d2_ofc_a015.beta
-
-open Synthetic in
-instance : Witness cD2 := .of (by norm_num [cD2, d2_ofc_a024, d2_ofc, d2_ofc_a015])
-
-open Synthetic in
-def cD3 : Claim where
-  id := "Geophysics.synthetic-d3"
-  text := "Failing by noise-driven escape (the programme's barrier crossing) keeps the lattice's power law and moves its \
-    exponent by less than 0.1."
-  statement := 1000 ≤ d3_escape_low.tail ∧ 1000 ≤ d3_escape_high.tail ∧
-    |d3_escape_low.beta - d2_ofc.beta| < 1 / 10 ∧ |d3_escape_high.beta - d2_ofc.beta| < 1 / 10
-
-open Synthetic in
-instance : Witness cD3 := .of (by norm_num [cD3, d3_escape_low, d3_escape_high, d2_ofc, abs_lt])
-
-open Synthetic in
-def cD4 : Claim where
-  id := "Geophysics.synthetic-d4"
-  text := "Some run of this small lattice (24 x 24, open boundaries) reproduces Switzerland's b, 3/2 beta within its \
-    95% interval."
-  statement := ∃ r ∈ runs, 0 < r.beta ∧ switzerland.lo ≤ 3 / 2 * r.beta ∧ 3 / 2 * r.beta ≤ switzerland.hi
-
-open Synthetic in
-/-- Refuted: every run's b is above 1.3; reaching 0.8 needs a nearly conservative coupling and a larger lattice. -/
-instance : Refutation cD4 := .of (by
-  simp only [cD4, runs, List.mem_cons, List.not_mem_nil, or_false, not_exists, not_and]
-  rintro r (rfl | rfl | rfl | rfl | rfl | rfl) <;>
-    norm_num [d1_single_patch, d2_ofc, d2_ofc_a015, d2_ofc_a024, d3_escape_low, d3_escape_high, switzerland])
-
 /-- The pilot's claims: the thesis, the data's verdicts, the synthetic test's. -/
-def claims : List Claim := [cThesis, cMLE, cP1, cP2, cP3, cD1, cD2, cD3, cD4]
+def claims : List Claim := [cThesis, cMLE, cP1, cP1Fails, cP2, cP3, cD1, cD2, cD3, cD4]
 
 end TTLib.Books.Geophysics.Data

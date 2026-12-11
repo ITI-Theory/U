@@ -107,7 +107,7 @@ def main() -> None:
              "/-- A run: its noise T, its coupling α, its events, how many distinct event sizes, the largest, the events of size at",
              "    least 10 and the maximum-likelihood exponent β of their sizes (0 where there is no tail). -/",
              "structure Run where", "  name : String", "  noise : ℚ", "  alpha : ℚ", "  events : ℕ", "  distinct : ℕ", "  largest : ℕ",
-             "  beta : ℚ", "  tail : ℕ", ""]
+             "  beta : ℚ", "  tail : ℕ", "  deriving Inhabited", ""]
     for name, T, ev, dist, big, beta, ntail, a in rows:
         ident = name.replace("-", "_")
         lines += [f"def {ident} : Run := ⟨\"{name}\", {q(T)}, {q(a)}, {ev}, {dist}, {big}, {q(beta)}, {ntail}⟩", ""]

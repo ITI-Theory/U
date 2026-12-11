@@ -21,6 +21,7 @@ structure Region where
   b : ℚ
   lo : ℚ
   hi : ℚ
+  deriving Inhabited
 
 def switzerland : Region := ⟨"switzerland", 15444, (10000 / 10000 : ℚ), 7480, (14945 / 10000 : ℚ), (7977 / 10000 : ℚ), (7806 / 10000 : ℚ), (8136 / 10000 : ℚ)⟩
 

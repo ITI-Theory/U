@@ -21,6 +21,7 @@ structure Run where
   largest : ℕ
   beta : ℚ
   tail : ℕ
+  deriving Inhabited
 
 def d1_single_patch : Run := ⟨"d1-single-patch", (500 / 10000 : ℚ), (0 / 10000 : ℚ), 2000, 1, 1, (0 : ℚ), 0⟩
 
