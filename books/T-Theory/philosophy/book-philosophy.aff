@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-philosophy.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-philosophy" "[T]-Theory: Philosophy" document "BOOK-philosophy"
-  source "books/T-Theory/philosophy/book-philosophy.md" frozen "71e9aea2" blob "def9bbc3773ceae7d05e7daeb43531abbb984e80"
+  source "books/T-Theory/philosophy/book-philosophy.md" frozen "869effe0" blob "788dd41e21c8bb4c848d6a897e2dd18ac1372771"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-philosophy.yaml"
 
   claim P1
@@ -27,7 +27,7 @@ affidavit "ttheory-philosophy" "[T]-Theory: Philosophy" document "BOOK-philosoph
     disposition "none"
 
   claim P4
-    quote "The corpus of books matters because it shows the programme's diffusion across domains. The first fifteen domain books are largely wrappers and thematic dossiers around a smaller repeated kernel: Soma Field Theory, mathematical co-identification, QUANT-EXP-1, Zoomable USF, limbic Hopfield dynamics, pre-verbal manifold material, and benchmark or swarm papers. Their value is rhetorical routing: generalist, physicist, neuroscientist, therapist, computing reader, mathematician, philosopher, complex-systems reader, music and arts reader, geological reader, social-field reader, economist, legal theorist, PPE reader, and clinical/neurodivergence reader. Their danger is promotion of hypotheses into certainty. This philosophy volume must therefore be less a sixteenth wrapper than an audit of the whole method." lines [206, 212] kind internalArithmetic
+    quote "The cosmology claims are another high-risk high-interest extension. The programme derives or compares numbers such as $\\Omega_\\Lambda=7/11$, $\\Omega_{DM}=3/11$, and $\\Omega_b=1/22$ under named compactification, dimension-counting, GR, and gauge-localisation assumptions. The published comparison says the dark-energy fraction is about seven per cent below the usual observational fraction (a leading-order term, $6.6\\sigma$ low as it stands, its correction open) and the dark-matter fraction is close to Planck 2018 cosmological estimates. These are model-derived comparisons, not independent confirmation of the whole programme `derived-under-assumptions`." lines [208] kind internalArithmetic
     finding "the cosmology discussion computes the 7.1 percent discrepancy from 7/11 against Planck Omega_Lambda=0.6847, matching the book's stated comparison"
     consistent label kernelVerified
     template "rel-between" ["0.6363636363636364", "0.6847", "0.0705", "0.0715"]

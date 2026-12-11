@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-formal-mathematics.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-formal-mathematics" "[T]-Theory: Mathematics" document "BOOK-formal-mathematics"
-  source "books/T-Theory/formal-mathematics/book-formal-mathematics.md" frozen "71e9aea2" blob "f22291eac2a00e0e390241f13585d82e54885637"
+  source "books/T-Theory/formal-mathematics/book-formal-mathematics.md" frozen "869effe0" blob "7e93da292fd5e33d8008b328f6f3859b9e249855"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-formal-mathematics.yaml"
 
   claim M1
@@ -63,7 +63,7 @@ affidavit "ttheory-formal-mathematics" "[T]-Theory: Mathematics" document "BOOK-
     disposition "none"
 
   claim M9
-    quote "The first route is finite exact computation. `SomaField.lean` already has rational entries for the BRECVEMA matrix. A natural next step is to introduce a computable rational matrix parallel to the real matrix, prove transfer to the real version, and close finite inequalities by exact computation. The two current sorries in that file look susceptible to this approach. If the nostalgia residual is really about 0.27 for a specified witness, an exact rational or interval proof should be possible. If the startle-to-contagion activation is 23/25, the proof should not depend on informal arithmetic in a comment. `open-hypothesis`" lines [251, 253, 255, 257, 259, 261, 263] kind internalCount
+    quote "The first route is finite exact computation. `SomaField.lean` already has rational entries for the BRECVEMA matrix. A natural next step is to introduce a computable rational matrix parallel to the real matrix, prove transfer to the real version, and close finite inequalities by exact computation. This is how the file's two sorries were closed on {{When somafield-poles | form=day}}: the nostalgia residual for its witness and the startle-to-contagion activation are exact rationals proved in Lean, not informal arithmetic in a comment. The same route can reach the other stored patterns and the rest of the trajectory. `open-hypothesis`" lines [293] kind internalCount
     finding "the future mathematical work section enumerates seven routes"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "1", "1", "7"]

@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-economics.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-economics" "[T]-Theory: Economics" document "BOOK-economics"
-  source "books/T-Theory/economics/book-economics.md" frozen "327183b0" blob "e6aaecb53fd7c1d5ff7e936c57bda99a85f5a634"
+  source "books/T-Theory/economics/book-economics.md" frozen "869effe0" blob "49e6c386062d145a88b52fbcc7a3c7e30dbb4c17"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-economics.yaml"
 
   claim E1

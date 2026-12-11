@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-clinical-psychology.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-clinical-psychology" "[T]-Theory: Trauma" document "BOOK-clinical-psychology"
-  source "books/T-Theory/clinical-psychology/book-clinical-psychology.md" frozen "1e6ca8e0" blob "11e2af3499ff7b1522c9ab03467914de330f0346"
+  source "books/T-Theory/clinical-psychology/book-clinical-psychology.md" frozen "869effe0" blob "b533641767320757f23a5d65750fb3ea000d6dea"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-clinical-psychology.yaml"
 
   claim C1
