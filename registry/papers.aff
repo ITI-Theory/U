@@ -3,7 +3,7 @@
 -- Translated from registry/affidavits/dist-papers.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "dist-papers" "Dist/PAPERS.yaml (the registry)" document "REGISTRY"
-  source "registry/papers.yaml" frozen "72ea664f" blob "c29d8dc691e9e4d37756950d3399a83df7239c3d"
+  source "registry/papers.yaml" frozen "26b899b3" blob "ea9c5d47a47cb0e3e04c6a0ad1766b17252cfbdb"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/dist-papers.yaml"
 
   claim R1
