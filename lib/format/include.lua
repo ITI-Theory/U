@@ -1,6 +1,6 @@
 -- include.lua: the documents a document pulls in, read before anything else runs. It must be the first filter, so
 -- what it brings in is expanded like the document's own text by the filters after it (TTLib's {{Eq}}, {{Val}},
--- {{When}}, {{Level}} and {{Levels}} by ttlib.lua, {{Visualize}} by visualize.lua): it reads each file with the
+-- {{When}}, {{Level}}, {{Levels}} and {{Book}} by ttlib.lua, {{Visualize}} by visualize.lua): it reads each file with the
 -- macros protected exactly as the book reader does (visualize-reader.lua). Found 10 Dec: run after those filters,
 -- in macros.lua, every included paper and the cheat sheets' shared body printed the macros raw.
 --

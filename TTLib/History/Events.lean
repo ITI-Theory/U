@@ -48,6 +48,10 @@ structure Event where
 
 /-- The events, in order. -/
 def events : List Event := [
+  { id := "books-rewritten", date := ⟨2026, 10, 1⟩, evidence := "U d4ed7f8d",
+    what := "the domain books rewritten as source-owned volumes, no longer generated wrappers" },
+  { id := "somafield-poles", date := ⟨2026, 10, 3⟩, evidence := "U 8d804647",
+    what := "SomaField.lean's two sorries closed: a stored pattern near a propagator pole, a trajectory's first step" },
   { id := "sherlock-built", date := ⟨2026, 10, 11⟩, evidence := "U 456afa6c",
     what := "Sherlock built: OpenCyc in Lean 4 with Aesop, and its first affidavit (The Tensor)" },
   { id := "no-real-sorry", date := ⟨2026, 10, 12⟩, evidence := "U a37a1353",

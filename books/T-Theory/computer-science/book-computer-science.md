@@ -16,7 +16,7 @@ abstract: |
 
 **G-ID:** *Affective State Propagator — computational kernel for agent field dynamics* `derived-under-assumptions`. In this volume the Green propagator is a software interface: given a state vector $x(t)$, a coupling kernel $G$, and a source term $J(t)$, compute a response $x(t+1)=Gx(t)+J(t)$ or its continuous-time analogue. The mathematical language comes from field theory, but the engineering question is familiar. What is the state representation? Which kernel is authoritative? What is precomputed? What is measured at runtime? Which claims are checked by a proof kernel, which are numerical, and which are architectural interpretations?
 
-The scale note for this book is mostly $\sigma=5$ through $\sigma=10$: proof kernels, local software agents, organism-scale affect models, dyads, and multi-agent swarms. When the book mentions higher or lower scales it does so as a typed re-use of a kernel form, not as a claim that cities, drones, or cosmic structures literally have human emotions. The computing task is to preserve the useful invariant--a response grammar under explicit boundary conditions--while retyping the substrate and observables.
+This book works mostly across {{Book computer-science | form=placement}}: proof kernels, local software agents, organism-scale affect models, dyads, and multi-agent swarms. When the book mentions higher or lower scales it does so as a typed re-use of a kernel form, not as a claim that cities, drones, or cosmic structures literally have human emotions. The computing task is to preserve the useful invariant--a response grammar under explicit boundary conditions--while retyping the substrate and observables.
 
 # Introduction: Verified Emotional Computing
 

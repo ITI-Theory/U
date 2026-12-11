@@ -156,6 +156,27 @@ local function level(body)
   return tostring(math.floor(l.coordinate))
 end
 
+-- {{Book folder | form=title|gid|reader|placement|scale}}: a book of the series from TTLib (TTLib/data/books.json,
+-- TTLib/Books/Series.lean), named by its folder under books/T-Theory; its title by default, never typed.
+local books
+local function book(body)
+  if not books then
+    local f = io.open(root .. "/TTLib/data/books.json", "r")
+    if not f then error("ttlib.lua: TTLib/data/books.json is missing; run `make ttlib`") end
+    books = {}
+    for _, b in ipairs(pandoc.json.decode(f:read("a"), false)) do books[b.folder] = b end
+    f:close()
+  end
+  local folder = body:match("^%s*Book%s+([%w%-]+)")
+  local form = body:match("form%s*=%s*(%w+)") or "title"
+  local b = books[folder]
+  if not b then error("ttlib.lua: no book in folder `" .. tostring(folder) .. "` in TTLib (TTLib/data/books.json)") end
+  if form == "title" then return b.title end
+  local value = type(b.sheet) == "table" and b.sheet[form]
+  if type(value) ~= "string" then error("ttlib.lua: book `" .. folder .. "` has no sheet field `" .. form .. "`") end
+  return value
+end
+
 -- {{Levels}}, alone in its paragraph: the whole dial, one item per level in TTLib's order, each with its name,
 -- substrate, length and response time as powers of ten (TTLib.Levels.extents), and what that time is the time of.
 -- {{Levels | form=brief}}: the name, length and time only (the cheat sheets, four pages).
@@ -202,6 +223,7 @@ function Pandoc(doc)
       if body:match("^%s*Val%s") then return pandoc.Str(value(body)) end
       if body:match("^%s*When%s") then return pandoc.Str(when(body)) end
       if body:match("^%s*Level%s") then return pandoc.Str(level(body)) end
+      if body:match("^%s*Book%s") then return pandoc.Inlines(pandoc.read(book(body), "markdown").blocks[1].content) end
       if body:match("^%s*Levels[%s|]") or body:match("^%s*Levels$") then error("ttlib.lua: {{Levels}} is a block: put it alone in its paragraph") end
       local _, _, tex = lookup(body)
       return pandoc.Math("InlineMath", tex)

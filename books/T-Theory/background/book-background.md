@@ -54,8 +54,8 @@ Labels: `kernel-verified` for the counts and the regimes, `interpretive` for the
 theory's parameters change as the scale changes [@wilson1971].
 
 **In [T]-Theory.** The zoom operator: the same equation at every scale from the Planck length to the cosmic
-horizon, with a scale-dependent $k(\sigma)$, and the dial continuous between named positions [@P11]: {{Val levels | form=word}} levels, $\sigma = 0$ to $20$, the universal
-catalogue the papers count (settled 9 December 2026; the Field Atlas counts its own thirty-one, a finer model).
+horizon, with a scale-dependent $k(\sigma)$, and the dial continuous between named positions [@P11]: {{Val levels | form=word}} levels, $\sigma$ from {{Level quantum-foam}} to {{Level cosmic-web}}, the universal
+catalogue the papers count (settled 9 December 2026; the Field Atlas counts its own {{Val atlas-levels | form=word}}, a finer model).
 
 **The method's verdict.** The level hierarchy is a formal structure in Lean; that one response grammar holds at
 every level is an organising idea, testable level by level. Labels: `kernel-verified` for the

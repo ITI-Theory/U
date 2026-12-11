@@ -38,8 +38,8 @@ opaque row2 : Prop
 
 def c2 : Claim where
   id := "SocialScience.ledger-2"
-  text := "The book works mainly at $\\sigma=8$ to $\\sigma=11$, from embodied persons to \
-      regional/institutional fields."
+  text := "The book works mainly across the levels of its placement in the series (TTLib.Books.Series), from \
+      dyads to regional/institutional fields."
   statement := row2
 
 def c3 : Claim where

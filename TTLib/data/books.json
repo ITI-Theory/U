@@ -20,6 +20,7 @@
    "reader": "The Generalist",
    "prose":
    "The same question links a guitar string, a felt emotion, a social encounter, and the night sky: if something happens here, what is felt there? [T]-Theory treats that question as a field problem and gives a reader one equation from which to enter the whole programme.",
+   "placement": "all 31 levels of the Atlas",
    "operator": "Universal Green Propagator",
    "observable": "Cross-scale response and correlation structure",
    "line": null,
@@ -80,6 +81,8 @@
    "reader": "Astrophysicist",
    "prose":
    "A Green's function is not just a technical solution; it is the most direct account of how a disturbance becomes an effect. [T]-Theory uses that common response law to connect field theory, compactification, and the cosmological questions of dark energy and dark matter.",
+   "placement":
+   "11 levels, from level 0 Quantum Foam to level 19 Observable Universe",
    "operator": "Relativistic Green function",
    "observable":
    "Mode spectrum, correlation length, and model-derived density comparisons",
@@ -121,6 +124,7 @@
    "reader": "Network Researcher",
    "prose":
    "Complex systems become more legible when many local interactions are read through response kernels. [T]-Theory treats emergence, criticality, and long-range coordination as a proposed shared grammar, not as a proved universal law.",
+   "placement": "8 levels, from level 8 Animal Swarm to level 11 Planetary",
    "operator": "Functorial Green transformation",
    "observable":
    "Kernel-checked theorems, coordination accuracy, and collective criticality",
@@ -158,6 +162,7 @@
    "reader": "Type Theorist",
    "prose":
    "A good formal system does more than describe an idea: it makes invalid moves impossible. [T]-Theory uses dependent types, proofs, and field geometry to ask which claims about propagation survive machine checking.",
+   "placement": "all 31 levels of the Atlas",
    "operator": "Functorial Green transformation",
    "observable": "Lean proof dependencies and transition-map coherence",
    "line": "F : Cs -> Cs+1",
@@ -217,6 +222,8 @@
    "reader": "Neuroscientist",
    "prose":
    "Neural activity is not only a collection of neurons firing; it is also a field that integrates activity across tissue and time. [T]-Theory treats the cortical electromagnetic field as a testable bridge between local signals, global coordination, and felt state.",
+   "placement":
+   "4 levels, from level 4 Molecular to level 6 Whole Brain / CEMI",
    "operator": "Cortical electromagnetic field propagator",
    "observable": "EEG coherence, phase locking, and correlation length",
    "line": null,
@@ -250,6 +257,8 @@
    "reader": "Philosopher",
    "prose":
    "Russell wrote the history of philosophy as a history of effects: what philosophers did to the societies that received them. [T]-Theory is a theory of response rather than of the push. This book reads the whole programme, and the history of philosophy with it, through one time-invariant response grammar.",
+   "placement":
+   "4 levels, from level 5 Cellular / Synaptic to level 7 Human / Vertebrate",
    "operator": "Time-invariant response kernel K(t - t')",
    "observable":
    "Threshold crossing, reportable integration, and the social reception of ideas",
@@ -285,6 +294,8 @@
    "reader": "Lean 4 Engineer",
    "prose":
    "Software, proof, and coordination all depend on how information moves through a structured system. [T]-Theory treats propagators as computational objects: they can be verified in Lean, tested in networks, and used to reason about collective action.",
+   "placement":
+   "5 levels, from level 5 Cellular / Synaptic to Small Group / Crowd / Assembly",
    "operator": "Verified affective-state transition kernel",
    "observable":
    "Kernel-checked theorems, runtime cost, and coordination accuracy",
@@ -320,6 +331,8 @@
    "reader": "The Musicologist",
    "prose":
    "Music makes a field audible: rhythm, expectation, memory, and bodily response become one moving pattern. [T]-Theory treats art as an instrument for exploring affective propagation, not as decoration added after the science.",
+   "placement":
+   "4 levels, from level 6 Whole Brain / CEMI to Small Group / Crowd / Assembly",
    "operator": "BRECVEMA impulse-response propagator",
    "observable": "Timing, bodily entrainment, and physiological response",
    "line": null,
@@ -349,6 +362,8 @@
    "reader": "Clinical Therapist",
    "prose":
    "A person is not their trauma; trauma can be modelled as a constrained path through an energy landscape. [T]-Theory asks how field temperature, memory, and safe intervention change the chances of leaving a deep attractor.",
+   "placement":
+   "level 6 Whole Brain / CEMI, level 7 Human / Vertebrate and Dyad",
    "operator": "Trauma-well escape propagator",
    "observable":
    "Recovery trajectory, basin-depth proxies, and intervention response",
@@ -380,6 +395,7 @@
    "reader": "Psychiatrist",
    "prose":
    "Neurodivergence and trauma need not be read only as failures of function; they can be modelled as changes in response grammar. [T]-Theory proposes operator modifications for ASC, ADHD, and C-PTSD as hypotheses, not diagnoses.",
+   "placement": "4 levels, from level 5 Cellular / Synaptic to Dyad",
    "operator": "Neurodivergent operator stack",
    "observable":
    "Sensory thresholds (T_k), noise levels (T_eff), and trauma winding numbers",
@@ -411,6 +427,7 @@
    "reader": "The Sociologist",
    "prose":
    "Social dynamics can be modelled with propagation language when individual responses couple into group patterns. [T]-Theory treats team coordination and dialect spread as candidate societal attractors, not as settled laws.",
+   "placement": "4 levels, from Dyad to Regional / Institutional",
    "operator": "Social Hopfield propagator",
    "observable":
    "Synchronization rates, SQ (Social Intelligence) spectral gap, and cultural propagation speed",
@@ -440,6 +457,8 @@
    "reader": "Geophysicist",
    "prose":
    "Tectonic memory can be read as a field configuration that conditions future rupture. [T]-Theory uses rock strata and seismic zones as high-scale analogues of stored patterns, not as proven somatic subjects.",
+   "placement":
+   "level 10 Geological, level 11 Planetary and level 12 Orbital System",
    "operator": "Gutenberg-Richter universality class",
    "observable": "Seismic shock distributions and rock-strata correlations",
    "line": "Gutenberg-Richter b approximately 1",
@@ -469,6 +488,8 @@
    "reader": "Legal Scholar",
    "prose":
    "Justice is discussed through morals, rules, and institutions; it can also be modelled as constraints on reachable social states. [T]-Theory reads rights as proposed invariants of a legal landscape, not as mathematical facts about law.",
+   "placement":
+   "level 9 Society / City, Regional / Institutional and Civilisational / Solar",
    "operator":
    "Juridical holonomy operator (a count of turns round a loop of change)",
    "observable":
@@ -500,6 +521,8 @@
    "reader": "PPE Researcher",
    "prose":
    "Philosophy, politics, and economics can be read as different resolutions on coupled valuation and constraint. [T]-Theory offers PPE a shared response vocabulary without claiming the three fields are literally identical.",
+   "placement":
+   "4 levels, from Small Group / Crowd / Assembly to Civilisational / Solar",
    "operator": "Scale-invariant USF operator",
    "observable":
    "Institutional stability, agent alignment, and cross-scale correlation",
@@ -533,6 +556,8 @@
    "reader": "Quantitative Economist",
    "prose":
    "Markets exchange goods, signals, and affective expectations. [T]-Theory models economic systems as high-scale fields where prices propagate valuation and stability can be studied as attractor residence.",
+   "placement":
+   "4 levels, from Small Group / Crowd / Assembly to Civilisational / Solar",
    "operator": "Economic attractor operator",
    "observable":
    "Systemic risk proximity (xi -> infinity), volatility clusters, and attractor dwell times",

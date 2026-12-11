@@ -16,7 +16,7 @@ abstract: |
 
 **G-ID:** *The Rapport Propagator — social interaction kernel for coordination and contagion waves* `open-hypothesis`. In this book the propagator is the response rule by which one situated embodied system changes the state of another. At the interpersonal scale it is the proposed dyadic coupling operator between two soma-fields; at the group scale it becomes a graph or spatial kernel; at the cultural scale it becomes a geographic transmission function. The same word therefore covers several mathematical objects, and the book will not pretend that this is already one measured physical field. The disciplined claim is that each object can be written as an impulse-response or coupling operator and then compared with data.
 
-Zoom note: the primary working scales are $\sigma=8$ for embodied persons, $\sigma=9$ for dyads and small groups, $\sigma=10$ for communities and organisations, and $\sigma=11$ for regional culture and institutional fields `interpretive`.
+Zoom note: the book works across {{Book social-science | form=placement}}: embodied persons in dyads and small groups, communities and organisations, and regional culture and institutional fields `interpretive`.
 
 # Introduction: A Social Science of Coupled Fields
 
@@ -571,7 +571,7 @@ Society is not a pendulum clock, a flock, a magnet, or a neural network. It is m
 | Claim | Label | Source |
 |---|---|---|
 | The Rapport Propagator is a proposed social interaction kernel for dyadic and group coupling. | `open-hypothesis` | This volume; social-intelligence paper |
-| The book works mainly at $\sigma=8$ to $\sigma=11$, from embodied persons to regional/institutional fields. | `interpretive` | Universal Somatic Field scale language; this volume |
+| The book works mainly across {{Book social-science | form=placement}}, from dyads to regional/institutional fields. | `interpretive` | Universal Somatic Field scale language; this volume |
 | Hopfield energy and Langevin notation provide the finite affective model imported into social readings. | `kernel-verified` | Soma-Field paper; synthesis paper |
 | Rapport as Huygens/Kuramoto-like locking is a structured modelling proposal, not a completed empirical identity. | `open-hypothesis` | social-intelligence paper; Kuramoto literature |
 | The dyadic propagator $G_{AB}(\lambda)$ is defined from a block coupling matrix $W_{AB}$. | `derived-under-assumptions` | social-intelligence paper |

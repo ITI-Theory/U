@@ -21,14 +21,14 @@ end
 
 -- A macro ends where its braces balance, so LaTeX in a parameter such as
 -- ylabel="$x_{\text{a}}$" (which contains "}}") cannot end it early; an
--- unbalanced macro is an error, not a silently truncated figure. {{Eq ...}}, {{Val ...}}, {{When ...}}, {{Level ...}} and {{Levels}} (TTLib's,
+-- unbalanced macro is an error, not a silently truncated figure. {{Eq ...}}, {{Val ...}}, {{When ...}}, {{Level ...}}, {{Levels}} and {{Book ...}} (TTLib's,
 -- lib/format/ttlib.lua) are protected the same way, as a raw inline of format "ttlib".
 local function protect(text)
   local out, pos = {}, 1
   while true do
     local s, e = text:find("{{%s*Visualize", pos)
     local s2, e2
-    for _, name in ipairs({"Eq", "Val", "When", "Level", "Levels"}) do
+    for _, name in ipairs({"Eq", "Val", "When", "Level", "Levels", "Book"}) do
       local a, b = text:find("{{%s*" .. name .. "[%s}]", pos)
       if b and text:sub(b, b) == "}" then b = b - 1 end
       if a and (not s2 or a < s2) then s2, e2 = a, b end

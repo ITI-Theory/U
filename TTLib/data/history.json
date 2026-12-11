@@ -1,5 +1,21 @@
 [{"year": 2026,
   "what":
+  "the domain books rewritten as source-owned volumes, no longer generated wrappers",
+  "month": 10,
+  "id": "books-rewritten",
+  "evidence": "U d4ed7f8d",
+  "day": 1,
+  "date": "2026-10-01"},
+ {"year": 2026,
+  "what":
+  "SomaField.lean's two sorries closed: a stored pattern near a propagator pole, a trajectory's first step",
+  "month": 10,
+  "id": "somafield-poles",
+  "evidence": "U 8d804647",
+  "day": 3,
+  "date": "2026-10-03"},
+ {"year": 2026,
+  "what":
   "Sherlock built: OpenCyc in Lean 4 with Aesop, and its first affidavit (The Tensor)",
   "month": 10,
   "id": "sherlock-built",

@@ -16,7 +16,7 @@ abstract: |
 
 **G-ID:** *The Nash Attractor Resolvent -- $(H-\lambda)^{-1}$ determining market equilibrium*, with evidence label `open-hypothesis` for markets in general and `derived-under-assumptions` where the game is an exact potential game with a specified Hopfield energy. In economics the propagator should be read as a resolvent of adjustment: a way of asking how a perturbation to preferences, payoffs, information, liquidity, or regulation is transmitted through a coupled strategic system. It is not a magic equilibrium oracle. It is a compact notation for the response of an interaction landscape.
 
-The zoom note is Scale $\sigma \approx 13$: civilisational economic landscapes, market microstructure, institutional coordination, and game-theoretic populations. The field variable is not the private inner state of any trader; it is an aggregate state vector whose components may be strategies, positions, order imbalances, beliefs, risk exposures, or institutional constraints, depending on the model. The book asks what follows if those variables are coupled by an energy-like object and driven by noisy adjustment.
+The zoom note covers {{Book economics | form=placement}}: civilisational economic landscapes, market microstructure, institutional coordination, and game-theoretic populations. The field variable is not the private inner state of any trader; it is an aggregate state vector whose components may be strategies, positions, order imbalances, beliefs, risk exposures, or institutional constraints, depending on the model. The book asks what follows if those variables are coupled by an energy-like object and driven by noisy adjustment.
 
 # Introduction: The Equilibrium Is Not Where You Think
 

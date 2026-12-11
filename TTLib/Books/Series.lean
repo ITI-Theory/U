@@ -77,16 +77,19 @@ def joined : List String → String
   | [a, b] => s!"{a} and {b}"
   | a :: rest => s!"{a}, {joined rest}"
 
-/-- Where a sheet works, in words, written here (the cheat sheets' SCALE and Dist's `hud_scale` print it): its levels
-from the smallest to the largest (up to three named; more as a run), the whole dial, or off it (a book about code,
-not a size), each with the book's own scope. -/
-def Sheet.scale (s : Sheet) : String :=
+/-- Where a sheet works, in words, written here (the books' zoom notes cite it mid-sentence,
+`{{Book folder | form=placement}}`): its levels from the smallest to the largest (up to three named; more as a run),
+the whole dial, or off it (a book about code, not a size). -/
+def Sheet.placement (s : Sheet) : String :=
   let sorted := s.levels.mergeSort fun a b => decide (lengthOf a ≤ lengthOf b)
-  if s.levels.isEmpty then s!"Off the dial ({s.scope})"
-  else if s.levels == Levels.atlas then s!"All 31 levels of the Atlas ({s.scope})"
-  else if s.levels == Levels.order then s!"Levels 0 to 20, the whole dial ({s.scope})"
-  else if sorted.length ≤ 3 then s!"{capitalised (joined (sorted.map levelText))} ({s.scope})"
-  else s!"{sorted.length} levels, from {levelText (sorted.headD "")} to {levelText (sorted.getLast?.getD "")} ({s.scope})"
+  if s.levels.isEmpty then "off the dial"
+  else if s.levels == Levels.atlas then s!"all {Levels.atlas.length} levels of the Atlas"
+  else if s.levels == Levels.order then "levels 0 to 20, the whole dial"
+  else if sorted.length ≤ 3 then joined (sorted.map levelText)
+  else s!"{sorted.length} levels, from {levelText (sorted.headD "")} to {levelText (sorted.getLast?.getD "")}"
+
+/-- The placement with the book's own scope (the cheat sheets' SCALE and Dist's `hud_scale` print it). -/
+def Sheet.scale (s : Sheet) : String := s!"{capitalised s.placement} ({s.scope})"
 
 /-- A book of the series. `folder` is its source under books/T-Theory; `pdf` its build's name. -/
 structure Book where
@@ -493,12 +496,13 @@ def economics : Book where
 def books : List Book :=
   [evolution, gateway, physics, complexSystems, formalMathematics, neuroscience, consciousness, computerScience, musicArts, clinicalPsychology, psychiatryASD, socialScience, geophysics, law, ppe, economics]
 
-/-- The counts the documents cite (`{{Val domain-books}}`, `{{Val volumes}}`), computed here. -/
+/-- The counts the documents cite (`{{Val domain-books}}`, `{{Val volumes}}`, `{{Val atlas-levels}}`), computed here. -/
 def values : List Value := [
   ⟨"domain-books", (books.filter (·.sheet.isSome)).length, "the fractal thesis's domain books, Book 1 to Book 15"⟩,
-  ⟨"volumes", volumes.length, "the fractal thesis's volumes"⟩]
+  ⟨"volumes", volumes.length, "the fractal thesis's volumes"⟩,
+  ⟨"atlas-levels", Levels.atlas.length, "the Field Atlas's levels: the dial's and the ten off it"⟩]
 
-#guard values.map (·.value) == [15, 3]
+#guard values.map (·.value) == [15, 3, 31]
 
 #guard law.sheet.map (·.scale) == some
   "Level 9 Society / City, Regional / Institutional and Civilisational / Solar (the national institutional field)"
@@ -533,7 +537,8 @@ def toJson : Json :=
     ("folder", Json.str b.folder), ("pdf", Json.str b.pdf), ("title", Json.str b.title), ("spine", Json.str b.spine),
     ("volume", (b.volume.map fun v => Json.num v).getD Json.null),
     ("sheet", (b.sheet.map fun s => Json.mkObj [("reader", Json.str s.reader), ("gid", Json.str s.gid),
-      ("levels", Json.arr (s.levels.map Json.str).toArray), ("scope", Json.str s.scope), ("scale", Json.str s.scale),
+      ("levels", Json.arr (s.levels.map Json.str).toArray), ("scope", Json.str s.scope),
+      ("placement", Json.str s.placement), ("scale", Json.str s.scale),
       ("equation", str s.equation), ("line", str s.line), ("operator", Json.str s.operator),
       ("invariant", Json.str s.invariant), ("observable", Json.str s.observable), ("status", Json.str s.status),
       ("prose", Json.str s.prose), ("gap", Json.str s.gap), ("solution", Json.str s.solution),
