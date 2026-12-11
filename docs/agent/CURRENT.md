@@ -23,6 +23,11 @@ The release is Monday 14 Dec, everything at once (the big bang).
   TTLib's map; still four pages. Next: one real sheet per domain, the Gateway's the generic one.
 - **ROOTED gone (ISS-095):** every feature for everyone, the effects RICE's, the flashing warning kept
   (flash-warning.js); registry/show.yaml; the rooted Atlas is the Gallery's last room, "Just in case…".
+- **The series in TTLib (TTLib/Books/Series.lean):** Book 0 to 15, the volumes, each book's cheat sheet (reader,
+  G-ID, levels, equation or tagline, operator ...), proved numbered, distinct, on the dial, catalogued; books.yaml
+  retired; Dist's book entries checked (`make ttlib-check`: papers, books, levels all agree); the Atlas's ten levels
+  off the dial in TTLib too. Open, the author's: one placement per book (the manifest's 13 Oct one on the Atlas's
+  31, or the sheets' 10 Dec one on the dial; ISS-169).
 - **Books:** The Evolution is Book 0; Background the course's companion; the Gateway's noir page back to "What colour
   is the book?"; the domain books' introductions checked: each its own.
 - **The affidavits refrozen** at each document's latest version: 29 quotes re-read, most now citing TTLib, 14
@@ -177,7 +182,8 @@ Open boxes, all issues: 316 → 277; 47 issues not closed.
 
 ## Next
 
-0. AUTHOR (11 Dec): the song (the foam; Me/music/README.md, "Tomorrow, 11 Dec"); reading the new passages (the SEN
+0. AUTHOR (11 Dec): one placement per book (ISS-169: the 13 Oct manifest's on the Atlas's 31 levels, my
+   suggestion, or the 10 Dec sheets' on the dial); the song (the foam; Me/music/README.md, "Tomorrow, 11 Dec"); reading the new passages (the SEN
    worked example, drives as a slow tilt, togetherness, the eras, H-AL's 4, 7 and 8, the three conclusions, P11 §4.3)
    and P26; two held questions: the music-affect paper's eight modes ((a) TTLib's, or (b) both named: my suggestion)
    and SH1 (rerun on the release, or the dated 12 Oct snapshot); the Zenodo token and the Marketplace and Open VSX
