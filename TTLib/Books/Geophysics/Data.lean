@@ -19,10 +19,10 @@ constraint, not derived"), and what this module decides about it:
   (`Formal.b_from_moment`).
 * **The data** (`Catalogue`, the Swiss Seismological Service's catalogue, 2010 to 2024, written by
   books/T-Theory/geophysics/sed_bvalues.py): each region's b agrees with the maximum-likelihood formula
-  (`mle_agrees`), and the predictions pre-registered before the data was fetched (ISSUES.md, ISS-176, commit ef2fa814)
-  are decided here: P1 (Switzerland's b in [0.8, 1.2]) refuted, narrowly; P2 (the Valais above the northern foreland,
-  the 95% intervals apart) holds; P3 (b tracks the spectral gap) open: no measurable gap is defined for a fault
-  population.
+  (`mleAgrees`), and the predictions pre-registered before the data was fetched (ISSUES.md, ISS-176, commit ef2fa814)
+  are decided here: prediction 1 (Switzerland's b in [0.8, 1.2]) refuted, narrowly; prediction 2 (the Valais above
+  the northern foreland, the 95% intervals apart) holds; prediction 3 (b tracks the spectral gap) open: no measurable
+  gap is defined for a fault population.
 * **The synthetic test** (`Synthetic`, written by books/T-Theory/geophysics/ofc_kramers.py): one patch failing by
   barrier crossing gives one event size, no magnitude law (`cD1`); in Olami, Feder and Christensen's lattice the
   stress passed between patches sets b, falling as the coupling rises (`cD2`); failing by noise-driven escape
@@ -71,7 +71,7 @@ instance : Witness cMLE := .of fun {h} => by
 
 def cP1 : Claim where
   id := "Geophysics.data-p1"
-  text := "Pre-registered P1, the constraint: Switzerland's b lies in [0.8, 1.2]."
+  text := "Pre-registered prediction 1, the constraint: Switzerland's b lies in [0.8, 1.2]."
   statement := ∀ [Catalogued], 4 / 5 ≤ swissObs.b ∧ swissObs.b ≤ 6 / 5
   denial := ∀ [Catalogued], ¬ (4 / 5 ≤ swissObs.b ∧ swissObs.b ≤ 6 / 5)
 
@@ -80,7 +80,7 @@ instance : Refutation cP1 := .ofDenial fun {h} => by
 
 def cP1Fails : Claim where
   id := "Geophysics.data-p1-fails"
-  text := "P1 fails, narrowly: Switzerland's b is 0.798, below 0.8, though its 95% interval reaches 0.814."
+  text := "Prediction 1 fails, narrowly: Switzerland's b is 0.798, below 0.8, though its 95% interval reaches 0.814."
   statement := ∀ [Catalogued], swissObs.b < 4 / 5 ∧ 4 / 5 < swissObs.hi
 
 instance : Witness cP1Fails := .of fun {h} => by
@@ -88,7 +88,7 @@ instance : Witness cP1Fails := .of fun {h} => by
 
 def cP2 : Claim where
   id := "Geophysics.data-p2"
-  text := "Pre-registered P2, the stress association (Schorlemmer et al. 2005): b in the extensional Valais exceeds b \
+  text := "Pre-registered prediction 2, the stress association (Schorlemmer et al. 2005): b in the extensional Valais exceeds b \
     in the northern foreland, the 95% intervals apart."
   statement := ∀ [Catalogued], forelandObs.hi < valaisObs.lo
 
@@ -100,7 +100,7 @@ opaque bTracksGap : Prop
 
 def cP3 : Claim where
   id := "Geophysics.data-p3"
-  text := "Pre-registered P3, the programme's: b tracks the spectral gap of the fault population; untestable until \
+  text := "Pre-registered prediction 3, the programme's: b tracks the spectral gap of the fault population; untestable until \
     that gap is defined as something one can measure."
   statement := bTracksGap
 

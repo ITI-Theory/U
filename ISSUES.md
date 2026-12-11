@@ -14174,7 +14174,7 @@ as for every document. One book first, read by the author, then the rest.
       the checks passing. AUTHOR: read it; then the cost per book is known.
       (11 Dec 20:3x, Copilot) Step B done: TTLib/Books/Geophysics/Formal.lean (d'Alembert as a source through the 1D
       Green's function; Green's functions retrieved from noise, both sides and one side), kernel-verified.
-      PRE-REGISTERED (11 Dec 20:4x, before any data is fetched): the Swiss Seismological Service's catalogue
+      PRE-REGISTERED (11 Dec 20:22, commit ef2fa814, before any data is fetched; the time was first written "20:4x"): the Swiss Seismological Service's catalogue
       (arclink.ethz.ch fdsnws, earthquakes, 45.7-47.9 N, 5.8-10.6 E, 2010-01-01 to 2025-01-01, local magnitude);
       completeness by maximum curvature + 0.2 (Woessner and Wiemer 2005); b by Aki-Utsu maximum likelihood with
       Utsu's bin correction (0.1 bins), 1000 bootstrap resamples for 95% intervals. P1, the constraint: Switzerland's
@@ -14183,6 +14183,13 @@ as for every document. One book first, read by the author, then the rest.
       7.0-9.6 E; strike-slip and thrust), their 95% intervals apart. P3, the programme's: "b tracks the spectral gap"
       has no measurable spectral gap for a fault population yet: untestable, and the book says so. Each verdict is
       Lean's, from the catalogue's summary; a failed prediction is reported as failed.
+      (11 Dec, Copilot) Step C done: sed_bvalues.py -> Catalogue.lean, judged in Data.lean: P1 fails narrowly (b 0.798,
+      95% 0.781-0.814), P2 holds (Valais 0.886 [0.856, 0.922] > foreland 0.761 [0.714, 0.805]), P3 open. Glarus added
+      afterwards, described only (0.763). Step D: ofc_kramers.py -> Synthetic.lean: one patch has no magnitude law; in
+      the OFC lattice the coupling sets b (2.06, 1.67, 1.31), escape keeps it (1.72, 1.74); no run reaches 0.8.
+      Step E: the book rewritten (thesis stated once; chapters "Checked", "The Swiss Catalogue", "Barrier Crossing and
+      the Magnitude Law"; "What the Papers Contribute" cites seven papers, none reprinted; the translation table);
+      TTLib/Books/Geophysics.lean's ledger has the nine new rows, all agreeing; affidavit re-frozen (G4 moved, G8 new).
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-177: Low-level claims audited against Lean and outside libraries — OPEN

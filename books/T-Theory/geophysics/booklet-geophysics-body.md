@@ -193,12 +193,16 @@ authority without the underlying data.
 
 - ***The Geographic Somatic Field*:** valleys, boundaries, resonance
 - **The Soma-Field Book** and **the Synthesis:** the landscape and the method
+- ***Mathematical Co-identification*:** the checklist before any structure is imported
 - **The physics volume:** the master Green's function and its conventions
 
 # XIV · The Claims, Labelled
 
 - The seismic Green's function: standard; its place in the master equation `derived-under-assumptions`
+- A source through the 1D Green's function; Green's functions from noise: `kernel-verified`
+- Switzerland's b, 2010-2024: 0.80, narrowly below the registered [0.8, 1.2]; the Valais above the foreland `empirical-result`
+- Barrier crossing sets when a fault fails, not how large: the coupling sets b `simulated`
 - Faults as stored patterns: `open-hypothesis`
-- WKB-like nucleation: `open-hypothesis`
-- $b \approx 1$ from the programme: not derived
+- WKB-like nucleation, as a correction to nucleation rates: `open-hypothesis`
+- b from the programme: not derived
 - Earthquake prediction: not claimed

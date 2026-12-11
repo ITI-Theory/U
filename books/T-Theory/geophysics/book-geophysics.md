@@ -286,15 +286,15 @@ The thesis calls the Gutenberg-Richter law a constraint. A constraint is only as
 
 Switzerland is a small country with a dense national seismic network and an open catalogue, maintained by the Swiss Seismological Service at ETH Zurich and served through a standard web service [@sed1983networks]. Its seismicity is moderate and well recorded, and it spans two tectonic regimes close together: the Valais, in the south-west, where faulting is largely extensional and strike-slip, and the northern foreland of the Alps (the Molasse basin, the Jura and the edges of the Rhine Graben), where strike-slip and thrust faulting dominate. Glarus, where the programme began, lies between them.
 
-A b-value is easy to compute and easy to compute wrongly: the result depends on the completeness magnitude, the estimator, the region and the period, and every one of those can be chosen after the fact to give a pleasing answer. The protection is pre-registration. Before any data were fetched, the method and three predictions were written into the programme's issue file and committed to its public repository (11 December 2026, commit `ef2fa814`). The method: the catalogue's earthquakes from 2010 to 2024 with a local magnitude, in four regions (Switzerland as a whole; the Valais, 45.9-46.5° N, 6.8-8.4° E; the northern foreland, 47.2-47.9° N, 7.0-9.6° E; Glarus, 46.8-47.2° N, 8.8-9.4° E, described but not predicted); magnitudes in 0.1 bins; the completeness magnitude by maximum curvature plus 0.2 [@woessner2005assessing]; b by the maximum-likelihood estimate of Aki and Utsu with the bin correction [@aki1965maximum; @utsu1965method],
+A b-value is easy to compute and easy to compute wrongly: the result depends on the completeness magnitude, the estimator, the region and the period, and every one of those can be chosen after the fact to give a pleasing answer. The protection is pre-registration. Before any data were fetched, the method and three predictions were written into the programme's issue file and committed to its public repository (11 December 2026, commit `ef2fa814`). The method: the catalogue's earthquakes from 2010 to 2024 with a local magnitude, in three regions (Switzerland as a whole, 45.7-47.9° N, 5.8-10.6° E; the Valais, 45.9-46.5° N, 6.8-8.4° E; the northern foreland, 47.2-47.9° N, 7.0-9.6° E); magnitudes in 0.1 bins; the completeness magnitude by maximum curvature plus 0.2 [@woessner2005assessing]; b by the maximum-likelihood estimate of Aki and Utsu with the bin correction [@aki1965maximum; @utsu1965method],
 
 $$b = \frac{\log_{10} e}{\bar M - (M_c - \Delta M/2)},$$
 
 and a 95% interval from 1000 bootstrap resamples. The predictions:
 
-- **P1, the constraint.** Switzerland's b lies in the conventional range [0.8, 1.2].
-- **P2, the stress association.** b in the Valais exceeds b in the northern foreland, their 95% intervals apart. This is seismology's prediction, not the programme's: across stress regimes, b is highest for normal faulting and lowest for thrust faulting [@schorlemmer2005variations].
-- **P3, the programme's own.** "b tracks the spectral gap": no measurable spectral gap is defined for a fault population, so the prediction cannot yet be tested, and the book says so instead of improvising one.
+- **Prediction 1, the constraint.** Switzerland's b lies in the conventional range [0.8, 1.2].
+- **Prediction 2, the stress association.** b in the Valais exceeds b in the northern foreland, their 95% intervals apart. This is seismology's prediction, not the programme's: across stress regimes, b is highest for normal faulting and lowest for thrust faulting [@schorlemmer2005variations].
+- **Prediction 3, the programme's own.** "b tracks the spectral gap": no measurable spectral gap is defined for a fault population, so the prediction cannot yet be tested, and the book says so instead of improvising one.
 
 ## What the data say
 
@@ -307,13 +307,13 @@ The catalogue holds 15,444 earthquakes in the period. The script that fetches an
 | Northern foreland | 1,670 | 1.1 | 872 | 0.761 | 0.714 to 0.805 |
 | Glarus | 866 | 1.0 | 463 | 0.763 | 0.708 to 0.825 |
 
-**P1 fails, narrowly.** Switzerland's b is 0.798, just below the registered lower bound of 0.8, although its interval reaches 0.814. The verdict stands as registered; the registered statement was about the estimate. It is worth saying what this does and does not mean. It does not mean that Swiss earthquakes violate the Gutenberg-Richter law: above the completeness magnitude their numbers fall away exponentially with magnitude, as the law says. It means that the conventional "b near one" is too loose a description of this country, or that the protocol's choices pull the estimate down. Both are plausible. Maximum curvature is known to underestimate the completeness magnitude in catalogues that mix regions and periods of different completeness, and an underestimated $M_c$ biases b low [@woessner2005assessing]; the catalogue was not declustered, and aftershock sequences and swarms move b in either direction. A test with a different completeness method or a declustered catalogue would be worth running, but it would be a new test, labelled as such, not a rescue of this one.
+**Prediction 1 fails, narrowly.** Switzerland's b is 0.798, just below the registered lower bound of 0.8, although its interval reaches 0.814. The verdict stands as registered; the registered statement was about the estimate. It is worth saying what this does and does not mean. It does not mean that Swiss earthquakes violate the Gutenberg-Richter law: above the completeness magnitude their numbers fall away exponentially with magnitude, as the law says. It means that the conventional "b near one" is too loose a description of this country, or that the protocol's choices pull the estimate down. Both are plausible. Maximum curvature is known to underestimate the completeness magnitude in catalogues that mix regions and periods of different completeness, and an underestimated $M_c$ biases b low [@woessner2005assessing]; the catalogue was not declustered, and aftershock sequences and swarms move b in either direction. A test with a different completeness method or a declustered catalogue would be worth running, but it would be a new test, labelled as such, not a rescue of this one.
 
-**P2 holds.** The Valais has b = 0.886, the northern foreland 0.761, and their intervals do not overlap. Switzerland reproduces the stress association that Schorlemmer, Wiemer and Wyss found worldwide. The credit belongs to seismology: the programme predicted nothing here that the field had not. That is exactly what the thesis says it should expect. A response-and-memory theory of faults earns its place only if it reproduces such variations and then explains something they do not.
+**Prediction 2 holds.** The Valais has b = 0.886, the northern foreland 0.761, and their intervals do not overlap. Switzerland reproduces the stress association that Schorlemmer, Wiemer and Wyss found worldwide. The credit belongs to seismology: the programme predicted nothing here that the field had not. That is exactly what the thesis says it should expect. A response-and-memory theory of faults earns its place only if it reproduces such variations and then explains something they do not.
 
-**P3 stays open.** The programme's statement that b tracks the spectral gap of the fault population would become testable once the operator is named (for example, a correlation operator built from a region's inter-event times and locations) together with the window over which its gap is measured. Until then it is an `open-hypothesis`, and the honest verdict is that it was not tested.
+**Prediction 3 stays open.** The programme's statement that b tracks the spectral gap of the fault population would become testable once the operator is named (for example, a correlation operator built from a region's inter-event times and locations) together with the window over which its gap is measured. Until then it is an `open-hypothesis`, and the honest verdict is that it was not tested.
 
-Glarus, with b = 0.763, sits with the foreland, as its thrust-dominated setting would lead one to expect; it was described, not predicted.
+Glarus (46.8-47.2° N, 8.8-9.4° E) was not in the registration; it was added afterwards, by the same method, for description only. With b = 0.763 it sits with the foreland, as its thrust-dominated setting would lead one to expect, but nothing was predicted for it and nothing is claimed.
 
 ## What the test says about the thesis
 
@@ -472,7 +472,7 @@ Earlier drafts of this book wished for a translation table instead of slogans. H
 | Ambient-noise cross-correlation | the field's response, read between two points | checked in a one-dimensional discrete model; on the Earth, under assumptions |
 | Site response, basin amplification | boundary-conditioned propagation | standard seismology; the programme adds nothing new |
 | Attenuation kernel, $Q$ | the damped memory kernel | an analogy until a kernel is specified |
-| Rate-and-state state variable $	heta$ | a memory coordinate | open |
+| Rate-and-state state variable $\theta$ | a memory coordinate | open |
 | Gutenberg-Richter $b$ | the moment exponent, $b = 3\beta/2$ | the relation checked; Switzerland's b about 0.8 measured; not derived |
 | Regional variation of $b$ | none yet | measured (the Valais above the foreland); the programme adds nothing yet |
 | Omori $p$, ETAS kernels | the memory kernel, the propagator | open |
@@ -481,7 +481,7 @@ Earlier drafts of this book wished for a translation table instead of slogans. H
 
 That table is more valuable than another declaration of universality.
 
-Such a table would also show where [T]-Theory has nothing new to say. If a site-response problem is already solved by standard wave propagation, the programme should simply recognise it as a native case of response theory. If ETAS fits a catalogue as well as any proposed propagator model, the programme should not claim improvement. If rate-and-state friction explains an aftershock decay under a stress step, the programme should either reproduce that result or stay silent. A universal framework earns trust as much by declining claims as by making them `interpretive`.
+The table also shows where [T]-Theory has nothing new to say. If a site-response problem is already solved by standard wave propagation, the programme should simply recognise it as a native case of response theory. If ETAS fits a catalogue as well as any proposed propagator model, the programme should not claim improvement. If rate-and-state friction explains an aftershock decay under a stress step, the programme should either reproduce that result or stay silent. A universal framework earns trust as much by declining claims as by making them `interpretive`.
 
 There is a final reason to involve geophysics. Earth science is used to deep time and incomplete records. It knows that a theory may be constrained by traces rather than direct observation. It also knows that traces are ambiguous. That combination is precisely the philosophical situation of the wider [T]-Theory programme, which moves between formal structure, simulation, testimony, and interpretation. Geophysics can teach the programme how to reason from partial records without confusing reconstruction with proof.
 
@@ -541,9 +541,9 @@ The geological soma, then, is not a final doctrine. It is an invitation to make 
 | The book's central geological thesis is a disciplined response-and-memory framework, not deterministic earthquake prediction. | `interpretive` | This volume |
 | The thesis's formal core: a source through the one-dimensional Green's function, Green's functions retrieved from noise, $b = 3\beta/2$. | `kernel-verified` | `TTLib.Books.Geophysics.Data` (thesis), chapter "Checked" |
 | Each region's b is the maximum-likelihood estimate from its events at or above the completeness magnitude. | `empirical-result` | Swiss catalogue [@sed1983networks]; chapter "The Swiss Catalogue" |
-| P1 fails narrowly: Switzerland's b is 0.798, below 0.8, its 95% interval reaching 0.814. | `empirical-result` | Swiss catalogue; pre-registered, commit `ef2fa814` |
-| P2 holds: b in the Valais exceeds b in the northern foreland, the intervals apart. | `empirical-result` | Swiss catalogue; [@schorlemmer2005variations] |
-| P3, b tracks the spectral gap, is untestable until the gap is defined. | `open-hypothesis` | Chapter "The Swiss Catalogue" |
+| Prediction 1 fails narrowly: Switzerland's b is 0.798, below 0.8, its 95% interval reaching 0.814. | `empirical-result` | Swiss catalogue; pre-registered, commit `ef2fa814` |
+| Prediction 2 holds: b in the Valais exceeds b in the northern foreland, the intervals apart. | `empirical-result` | Swiss catalogue; the association as in Schorlemmer et al. [-@schorlemmer2005variations] |
+| Prediction 3, b tracks the spectral gap, is untestable until the gap is defined. | `open-hypothesis` | Chapter "The Swiss Catalogue" |
 | One fault patch failing by barrier crossing gives events of one size, no magnitude law. | `simulated` | Chapter "Barrier Crossing and the Magnitude Law" |
 | In the spring-block lattice the coupling sets b: the exponent falls as the coupling rises. | `simulated` | [@olami1992selforganized]; chapter "Barrier Crossing and the Magnitude Law" |
 | Failing by noise-driven escape keeps the lattice's power law and moves its exponent by less than 0.1. | `simulated` | Chapter "Barrier Crossing and the Magnitude Law" |

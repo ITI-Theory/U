@@ -15,6 +15,10 @@ BOOK_TEX := ../../lib/format/licence.lua ../../registry/licences.yaml ../../lib/
 BOOK_TEX += $(wildcard */*.md) $(wildcard ../../paper/soma/*/*.md)
 # The Lean model's export (ISS-141): each book's "ledger against the model" (lib/format/model.lua).
 BOOK_TEX += ../../lib/format/model.lua $(wildcard ../../bld/usc/model.json)
+# The bibliography citeproc reads: a new or corrected entry rebuilds the books.
+BOOK_TEX += ../../paper/bibliography.bib
+# What an HTML edition reads besides its own book: TTLib's data, the model's export, the bibliography.
+BOOK_DATA := $(TTLIB_IN) ../../lib/format/model.lua $(wildcard ../../bld/usc/model.json) ../../paper/bibliography.bib
 PANDOC ?= pandoc
 ifeq ($(OS),Windows_NT)
 GS ?= gswin64c
@@ -79,11 +83,18 @@ $(BLD)/noir-page.pdf: noir-page.md defaults/noir-pdf.yaml noir-header.tex | $(BL
 	$(PANDOC) $< --defaults=defaults/noir-pdf.yaml --output=$@
 	@echo "Built: $@"
 
-$(BLD)/booklet-%.pdf: $$(wildcard */booklet-$$*.md) booklet/booklet_body.md format/cheatsheet-header.tex defaults/booklet-pdf.yaml ../../lib/format/macros.lua $(TTLIB_IN) $(HUD) | $(BLD)
+# A book's affidavit re-frozen after the book changed leaves the HUD stale until `make -C sherlock aff` rewrites it:
+# stop rather than print the old affidavit on the cheat sheet (and in the book, which embeds it).
+.PHONY: hud-fresh
+hud-fresh:
+	@stale="$$(find . -name 'book-*.aff' -newer ../../bld/usc/hud.json 2>/dev/null)"; \
+	if [ -n "$$stale" ]; then echo "bld/usc/hud.json is older than:" $$stale; echo "Run: make -C sherlock aff"; exit 1; fi
+
+$(BLD)/booklet-%.pdf: $$(wildcard */booklet-$$*.md) $$(wildcard */booklet-$$*-body.md) booklet/booklet_body.md format/cheatsheet-header.tex defaults/booklet-pdf.yaml ../../lib/format/macros.lua $(TTLIB_IN) $(HUD) | $(BLD) hud-fresh
 	$(PANDOC) $< --defaults=defaults/booklet-pdf.yaml --output=$@
 	@echo "Built domain booklet: $@"
 
-$(BLD)/booklet-%.html: $$(wildcard */booklet-$$*.md) booklet/booklet_body.md defaults/booklet-html.yaml ../../lib/format/macros.lua ../../lib/format/site.css $(TTLIB_IN) $(HUD) | $(BLD)
+$(BLD)/booklet-%.html: $$(wildcard */booklet-$$*.md) $$(wildcard */booklet-$$*-body.md) booklet/booklet_body.md defaults/booklet-html.yaml ../../lib/format/macros.lua ../../lib/format/site.css $(TTLIB_IN) $(HUD) | $(BLD) hud-fresh
 	$(PANDOC) $< --defaults=defaults/booklet-html.yaml --output=$@
 	@echo "Built domain booklet HTML: $@"
 
@@ -110,11 +121,11 @@ $(BLD)/book-consciousness.pdf: philosophy/book-philosophy.md $(BLD)/booklet-phil
 	$(PANDOC) $< --defaults=defaults/book-pdf.yaml --toc --output=$@
 	@echo "Built domain book: $@ (from philosophy source)"
 
-$(BLD)/book-consciousness.html: philosophy/book-philosophy.md defaults/book-html.yaml filters/ttheory-direct.lua ../../lib/format/macros.lua ../../lib/format/site.css | $(BLD)
+$(BLD)/book-consciousness.html: philosophy/book-philosophy.md defaults/book-html.yaml filters/ttheory-direct.lua ../../lib/format/macros.lua ../../lib/format/site.css $(BOOK_DATA) | $(BLD)
 	$(PANDOC) $< --defaults=defaults/book-html.yaml --output=$@
 	@echo "Built domain book HTML: $@ (from philosophy source)"
 
-$(BLD)/book-%.html: $$(wildcard */book-$$*.md) defaults/book-html.yaml filters/ttheory-direct.lua ../../lib/format/macros.lua ../../lib/format/site.css | $(BLD)
+$(BLD)/book-%.html: $$(wildcard */book-$$*.md) defaults/book-html.yaml filters/ttheory-direct.lua ../../lib/format/macros.lua ../../lib/format/site.css $(BOOK_DATA) | $(BLD)
 	$(PANDOC) $< --defaults=defaults/book-html.yaml --output=$@
 	@echo "Built domain book HTML: $@"
 
