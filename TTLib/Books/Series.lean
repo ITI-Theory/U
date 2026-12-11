@@ -417,7 +417,7 @@ def geophysics : Book where
     scope := "geological tectonic soma and rock strata memory"
     equation := none
     line := some "Gutenberg-Richter b approximately 1"
-    operator := "Gutenberg-Richter universality class"
+    operator := "Elastodynamic Green’s tensor (the observed law, Gutenberg-Richter, is a constraint, not derived)"
     invariant := "Fault geometry can be modelled as storing past rupture constraints"
     observable := "Seismic shock distributions and rock-strata correlations"
     status := "Geological soma is an analogy unless predictions discriminate."

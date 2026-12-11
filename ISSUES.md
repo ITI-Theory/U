@@ -4240,10 +4240,12 @@ other work.
       the RC1 UAT (23 Aug) proposed six others (it also stamps a made-up "Lean 4 Hash"); books.yaml took the vault's
       (25 Aug) and nothing compared the two; TTLib came from books.yaml. DECIDED: TTLib's, with the three corrections.
       Copilot: done; every book and sheet cites `{{Book <folder> | form=gid|gid_name|gid_term}}`.
-- [ ] (ISS-169, 12 Dec) GEOPHYSICS' OPERATOR: TTLib's sheet says "Gutenberg-Richter universality class" (tagline
+- [x] (ISS-169, 12 Dec) GEOPHYSICS' OPERATOR: TTLib's sheet says "Gutenberg-Richter universality class" (tagline
       "b approximately 1"), while the book says no derivation of $b \approx 1$ from the programme is available (the observed
       law is a constraint). Copilot's suggestion: the operator becomes the elastodynamic Green's tensor; the tagline
       stays as the observed law.
+      (11 Dec 16:23, the author: "OK") DECIDED and done: the elastodynamic Green's tensor, Gutenberg-Richter a
+      constraint, not derived (TTLib, Dist regenerated).
 
 ### To read
 
@@ -13948,7 +13950,7 @@ ISS-031 (closed).
       dial's ends `{{Level}}`; Formal Mathematics no longer says SomaField.lean leaves two sorries (closed 3 Oct:
       `{{When somafield-poles}}`); Philosophy cites the domain-book count and says the wrappers were rewritten
       (`{{When books-rewritten}}`). Affidavits re-frozen.
-- [ ] AUTHOR (desk, 12 Dec): Geophysics' operator (the G-IDs decided and done, 11 Dec 16:0x).
+- [x] AUTHOR (desk, 12 Dec): Geophysics' operator (the G-IDs decided and done, 11 Dec 16:0x; the operator 16:23).
 
 ## ISS-170: 3D belongs to the screen, not the panel — OPEN
 {{Tags area.app}}

@@ -483,7 +483,8 @@
    "Tectonic memory can be read as a field configuration that conditions future rupture. [T]-Theory uses rock strata and seismic zones as high-scale analogues of stored patterns, not as proven somatic subjects.",
    "placement":
    "level 10 Geological, level 11 Planetary and level 12 Orbital System",
-   "operator": "Gutenberg-Richter universality class",
+   "operator":
+   "Elastodynamic Green’s tensor (the observed law, Gutenberg-Richter, is a constraint, not derived)",
    "observable": "Seismic shock distributions and rock-strata correlations",
    "line": "Gutenberg-Richter b approximately 1",
    "levels": ["geological", "planetary", "orbital-system"],

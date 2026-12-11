@@ -986,7 +986,7 @@ collections:
     audience: "Geophysicist"
     hud_scale: "Level 10 Geological, level 11 Planetary and level 12 Orbital System (geological tectonic soma and rock strata memory)"
     hud_line: "Gutenberg-Richter b approximately 1"
-    hud_operator: "Gutenberg-Richter universality class"
+    hud_operator: "Elastodynamic Green’s tensor (the observed law, Gutenberg-Richter, is a constraint, not derived)"
     hud_invariant: "Fault geometry can be modelled as storing past rupture constraints"
     hud_observable: "Seismic shock distributions and rock-strata correlations"
     hud_status: "Geological soma is an analogy unless predictions discriminate."
