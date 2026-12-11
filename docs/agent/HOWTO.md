@@ -241,3 +241,28 @@ TypedCounts.lean` decides each against TTLib (bld/sherlock/typed-counts.txt). A 
 that agrees is a warning (cite `{{Val id}}`, `{{Level id}}`); a count in a dated sentence is that time's (history, so
 date it); another quantity goes in the file's `accepted` list with its reason. Moriarty's `count-typed` fault is its
 test. A level's position or name: `{{Level id}}`, `{{Level id | form=name}}` (TTLib/Concepts/Levels.lean).
+
+## cheatsheet: write a domain cheat sheet (four pages)
+
+A domain book's cheat sheet (ISS-169) is `books/T-Theory/<domain>/booklet-<domain>.md`, whose `{{BookletBody
+booklet-<domain>-body.md}}` brings in the body written from that book (the Gateway's keeps the shared body). The
+header, the why, the FIELD NOTES and Sherlock's HUD come from TTLib (`TTLib/Books/Series.lean`, books.json) and the
+book's affidavit (bld/usc/hud.json); the body is the book's own: a claim panel (`::: claim-panel` with `::: proved`,
+what is checked, and `::: numerical-hits`, what would break it), section I the field equation (`{{Eq
+master-helmholtz}}`) and the way back to the Gateway's, section II the book's G-ID and its equation (`{{Eq id}}`),
+then the book's argument, cases, tests, papers and labelled claims, every count, date or level cited (`{{Val}}`,
+`{{When}}`, `{{Level}}`, `{{Book <folder> | form=placement}}`), nothing the book does not say. Lists, not tables
+(longtable fails in the two columns); no Greek inside backticks (the mono font has none). About 12 to 13.5 KB fills
+exactly four pages with the notes and HUD at the foot of page 4: build to /tmp (`pandoc <domain>/booklet-<domain>.md
+--defaults=defaults/booklet-pdf.yaml --output=/tmp/x.pdf` in books/T-Theory), render pages 3 and 4 (`pdftoppm -r 40
+-f 3 -l 4`) and look; notes split across pages 3 and 4 means too little, page 4 holding only the notes too much.
+`make -C books/T-Theory booklets` builds all fifteen.
+
+## publishing: change a DOI, a status or a file (Dist/publishing.yaml)
+
+Dist/PAPERS.yaml is generated, edited by nobody (ISS-141 box 9): what each paper and book is comes from TTLib
+(`TTLib/Papers/Registry.lean`, `TTLib/Books/Series.lean`), how it is published from `Dist/publishing.yaml`, the file
+to edit (DOI, status, notes, files, make fields, Lulu, NotebookLM, collections, datasets). After editing it (or after
+`bin/zenodo-publish fill-dois`, which writes the reserved DOIs there), `make generate` writes PAPERS.yaml
+(paper/scripts/papers_view.py), then lib/mk/dist.mk and the mirror registry/papers.yaml; `make ttlib-check` fails if
+the view is stale or disagrees with TTLib. A paper's title or level is changed in TTLib, never in Dist.
