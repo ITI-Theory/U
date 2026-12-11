@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-course-ch12.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-course-ch12" "[T]-Theory: A Course, Cosmology" document "COURSE"
-  source "Part2/book/field-atlas-textbook/chapters/12-cosmology-dark-sectors.md" frozen "906f8962" blob "6f69ad6f2e9fcdaca95be567034551e077d57fb4"
+  source "Part2/book/field-atlas-textbook/chapters/12-cosmology-dark-sectors.md" frozen "fe433d69" blob "70d2c506c7b3a0eb33606524f4b2a2f98a2ab8f0"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-ch12.yaml"
 
   claim K1

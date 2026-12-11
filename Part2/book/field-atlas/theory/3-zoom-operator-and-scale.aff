@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/atlas-theory-3.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "atlas-theory-3" "The Field Atlas: The zoom operator and scale" document "BOOK"
-  source "Part2/book/field-atlas/theory/3-zoom-operator-and-scale.md" frozen "6d2eb62" blob "6589efb559471925fe5eec32d67ba3b2d1983505"
+  source "Part2/book/field-atlas/theory/3-zoom-operator-and-scale.md" frozen "fe433d69" blob "96d827954b4454d48eb873b966c977fe0653a4e3"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/atlas-theory-3.yaml"
 
   claim Z1

@@ -6,7 +6,7 @@
 -- Translated from registry/affidavits/soma-field-book.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "soma-field-book" "A Voyage into Trauma: The Soma-Field Theory of Emotional Life" document "P6"
-  source "paper/soma/soma-field-book/soma-field-book.md" frozen "947ae64b" blob "e9a6e479250a00415de5e1f0ec8cee51b8831bc5"
+  source "paper/soma/soma-field-book/soma-field-book.md" frozen "fe433d69" blob "216179959e809fb824b2b47f92c2da0b073890c1"
   microtheories ["SomaFieldBookMt" ↦ "draft readings from the book's explanatory claims"]
   constants ["SFB-BodySignal", "SFB-Emotion", "SFB-SomaField", "SFB-GeologicalCrossSection"]
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/soma-field-book.yaml"
