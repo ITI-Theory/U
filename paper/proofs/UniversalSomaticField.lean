@@ -68,13 +68,13 @@ open Real
 
 /-! ## 1. The Scale-Invariant Field Equation -/
 
-/-- A scale level: integer from 0 (Planck/quantum foam) to 20 (observable universe). -/
+/-- A scale level: integer from 0 (quantum foam) to 20 (cosmic web), the universal model's 21 levels. -/
 abbrev ScaleLevel := Fin 21
 
 /-- A uniform characteristic length at scale n: 10^(3n - 35) m, three decades a step, so
     Scale 0 = 10⁻³⁵ m (Planck) and Scale 20 = 10²⁵ m (the documents' span ends at 10²⁶ m).
-    The named scales (`scaleNames`) are not uniform and agree with it only at 0 and 1: one
-    dial for both is ISS-130's open box. -/
+    The named levels (`scaleNames`, the universal model's since 11 Dec, TTLib's names and extents) are
+    not uniform and agree with this formula only at 0 and 1 (`Fishing.Scales.names_vs_lengths`). -/
 noncomputable def characteristicLength (n : ScaleLevel) : ℝ :=
   Real.exp (Real.log 10 * (n.val * 3 - 35))
 
@@ -156,27 +156,27 @@ theorem greens_fn_is_SHO (n : ScaleLevel) (eq : FieldEquation n) :
 
 /-- The 21 levels of the universal somatic field (σ = 0 to 20). -/
 def scaleNames : Fin 21 → String
-  | ⟨0, _⟩  => "Planck / quantum foam (10⁻³⁵ m)"
-  | ⟨1, _⟩  => "String scale (10⁻³² m)"
-  | ⟨2, _⟩  => "Nuclear / quark-gluon (10⁻¹⁵ m)"
-  | ⟨3, _⟩  => "Atomic orbital (10⁻¹⁰ m)"
-  | ⟨4, _⟩  => "Molecular / chemical bond (10⁻⁹ m)"
-  | ⟨5, _⟩  => "Cellular / neural synapse (10⁻⁶ m)"
-  | ⟨6, _⟩  => "Axon / neural fibre (10⁻³ m)"
-  | ⟨7, _⟩  => "Brain / CEMI field (10⁻¹ m)"
-  | ⟨8, _⟩  => "Organism / body (10⁰ m)"
-  | ⟨9, _⟩  => "Swarm / crowd (10¹ m)"
-  | ⟨10, _⟩ => "City / infrastructure (10³ m)"
-  | ⟨11, _⟩ => "Geological / seismic (10⁵ m)"
-  | ⟨12, _⟩ => "Planetary / mantle (10⁶ m)"
-  | ⟨13, _⟩ => "Solar system (10¹¹ m)"
-  | ⟨14, _⟩ => "Stellar neighbourhood (10¹⁶ m)"
-  | ⟨15, _⟩ => "Galactic disc (10²⁰ m)"
-  | ⟨16, _⟩ => "Galactic halo (10²² m)"
-  | ⟨17, _⟩ => "Galaxy cluster (10²³ m)"
-  | ⟨18, _⟩ => "Large-scale structure / filaments (10²⁴ m)"
-  | ⟨19, _⟩ => "Observable universe boundary (10²⁶ m)"
-  | _ => "Cosmic web (full extent)"
+  | ⟨0, _⟩  => "Quantum Foam (10⁻³⁵ m)"
+  | ⟨1, _⟩  => "String / Planck Boundary (10⁻³² m)"
+  | ⟨2, _⟩  => "Nuclear (10⁻¹⁵ m)"
+  | ⟨3, _⟩  => "Atomic (10⁻¹⁰ m)"
+  | ⟨4, _⟩  => "Molecular (10⁻⁹ m)"
+  | ⟨5, _⟩  => "Cellular / Synaptic (10⁻⁶ m)"
+  | ⟨6, _⟩  => "Whole Brain / CEMI (10⁻¹ m)"
+  | ⟨7, _⟩  => "Human / Vertebrate (10⁰ m)"
+  | ⟨8, _⟩  => "Animal Swarm (10⁰–10² m)"
+  | ⟨9, _⟩  => "Society / City (10³ m)"
+  | ⟨10, _⟩ => "Geological (10⁵ m)"
+  | ⟨11, _⟩ => "Planetary (10⁶ m)"
+  | ⟨12, _⟩ => "Orbital System (10⁹ m)"
+  | ⟨13, _⟩ => "Stellar (10¹¹ m)"
+  | ⟨14, _⟩ => "Compact Object (10³–10¹⁰ m)"
+  | ⟨15, _⟩ => "Galactic Disc (10²⁰ m)"
+  | ⟨16, _⟩ => "Galactic Halo (10²² m)"
+  | ⟨17, _⟩ => "Galaxy Cluster (10²³ m)"
+  | ⟨18, _⟩ => "Cosmic Filaments (10²⁴ m)"
+  | ⟨19, _⟩ => "Observable Universe (10²⁶ m)"
+  | _ => "Cosmic Web (10²⁶ m)"
 
 /-- The field equation is instantiated at every scale.
     Same structural type; different boundary conditions. -/
@@ -266,18 +266,18 @@ theorem threshold_positive : 0 < consciousnessThreshold := by
 /-! ## 5. The Unification: SFT encapsulates CEMI, Modal HoTT, and Conscious Agents -/
 
 /-- McFadden CEMI: consciousness correlates with the brain's endogenous EMF field.
-    In SFT: the CEMI field is the Propagator Space (D₅–D₇) at Scale 7 (brain scale).
+    In SFT: the CEMI field is the Propagator Space (D₅–D₇) at level 6 (Whole Brain / CEMI).
     SFT encapsulates CEMI by providing the full 11D field equation of which CEMI
-    is the Scale-7 projection.
+    is the level-6 projection.
 
     **CLOSED — LEAN-USF-4: kernel-verified.**
     `scale_invariance_inhabited` already proves the field equation is inhabited
-    at every scale.  Scale 7 is the brain / CEMI scale. -/
+    at every scale.  Level 6 is the brain / CEMI level (Scale 7 on the dial of 16 Jul). -/
 theorem sft_encapsulates_cemi :
-    -- What is proved: the field equation is inhabited at Scale 7 (the brain, CEMI's scale);
+    -- What is proved: the field equation is inhabited at level 6 (the brain, CEMI's level);
     -- that CEMI is its restriction is the interpretation, not part of the statement (ISS-036)
-    Nonempty (FieldEquation ⟨7, by norm_num⟩) :=
-  scale_invariance_inhabited ⟨7, by norm_num⟩
+    Nonempty (FieldEquation ⟨6, by norm_num⟩) :=
+  scale_invariance_inhabited ⟨6, by norm_num⟩
 
 /-- Schreiber Modal HoTT: physics is formalised in dependent type theory.
     SFT arrives at the same 11D structure from the bottom up (trauma science),
@@ -410,12 +410,12 @@ theorem usf_is_mtheory_retract :
     ∃ L : SomaticLens, ∀ s, L.view (L.review s) = s :=
   ⟨canonicalSomaticLens, canonicalSomaticLens.viewReview⟩
 
-/-- The M-theory/EMF connection: the somatic sector at Scale 7 is the CEMI field.
-    The cosmological sector (Scale 19–20) is the P21/P22 dark sector.
+/-- The M-theory/EMF connection: the somatic sector at level 6 is the CEMI field.
+    The cosmological sector (levels 19–20) is the P21/P22 dark sector.
     Same lens, different scale parameter. -/
-theorem cemi_is_scale7_view (_L : SomaticLens) :
-    ∃ (m : SomaField.Universal.ScaleLevel), m.val = 7 :=
-  ⟨⟨7, by norm_num⟩, rfl⟩
+theorem cemi_is_scale6_view (_L : SomaticLens) :
+    ∃ (m : SomaField.Universal.ScaleLevel), m.val = 6 :=
+  ⟨⟨6, by norm_num⟩, rfl⟩
 
 /-- A therapeutic intervention lens: a PROPER Van Laarhoven lens on the compact
     (somatic) sector of M-theory. The `view`/`set` pair operates on the compact

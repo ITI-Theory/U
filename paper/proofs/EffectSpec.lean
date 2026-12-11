@@ -53,15 +53,15 @@ def stepIndex : ScaleStep → ScaleLevel
   | .AtomicOrbital => 3
   | .MolecularBond => 4
   | .CellularSynapse => 5
-  | .AxonFibre => 6
-  | .BrainCEMI => 7
-  | .OrganismBody => 8
-  | .SwarmCrowd => 9
-  | .CityInfrastructure => 10
-  | .GeologicalSeismic => 11
-  | .PlanetaryMantle => 12
-  | .SolarSystem => 13
-  | .StellarNeighbour => 14
+  | .BrainCEMI => 6
+  | .OrganismBody => 7
+  | .SwarmCrowd => 8
+  | .SocietyCity => 9
+  | .GeologicalSeismic => 10
+  | .PlanetaryMantle => 11
+  | .OrbitalSystem => 12
+  | .Stellar => 13
+  | .CompactObject => 14
   | .GalacticDisc => 15
   | .GalacticHalo => 16
   | .GalaxyCluster => 17
@@ -78,15 +78,15 @@ def stepOfIndex (i : ScaleLevel) : ScaleStep :=
   | 3 => .AtomicOrbital
   | 4 => .MolecularBond
   | 5 => .CellularSynapse
-  | 6 => .AxonFibre
-  | 7 => .BrainCEMI
-  | 8 => .OrganismBody
-  | 9 => .SwarmCrowd
-  | 10 => .CityInfrastructure
-  | 11 => .GeologicalSeismic
-  | 12 => .PlanetaryMantle
-  | 13 => .SolarSystem
-  | 14 => .StellarNeighbour
+  | 6 => .BrainCEMI
+  | 7 => .OrganismBody
+  | 8 => .SwarmCrowd
+  | 9 => .SocietyCity
+  | 10 => .GeologicalSeismic
+  | 11 => .PlanetaryMantle
+  | 12 => .OrbitalSystem
+  | 13 => .Stellar
+  | 14 => .CompactObject
   | 15 => .GalacticDisc
   | 16 => .GalacticHalo
   | 17 => .GalaxyCluster
@@ -104,9 +104,9 @@ def scaleEquiv : ScaleStep ≃ ScaleLevel where
 
 theorem scale_count : Fintype.card ScaleLevel = 21 := by simp
 
-theorem brain_is_scale_seven : stepIndex .BrainCEMI = 7 := rfl
+theorem brain_is_level_six : stepIndex .BrainCEMI = 6 := rfl
 
-theorem organism_is_scale_eight : stepIndex .OrganismBody = 8 := rfl
+theorem organism_is_level_seven : stepIndex .OrganismBody = 7 := rfl
 
 /-! ## 2. Effect specifications -/
 
@@ -114,7 +114,7 @@ theorem organism_is_scale_eight : stepIndex .OrganismBody = 8 := rfl
 abbrev Forcing := ℝ → ℝ → ℝ
 
 /-- What is asked at scale σ, as data. The scale is in the type: an effect written
-    for the brain (σ = 7) cannot be run by a responder for the body (σ = 8). -/
+    for the brain (σ = 6) cannot be run by a responder for the body (σ = 7). -/
 inductive EffectSpec (σ : ScaleLevel) (α : Type) : Type where
   /-- Return a value; nothing happens to the field. -/
   | pure : α → EffectSpec σ α

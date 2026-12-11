@@ -22,15 +22,16 @@ open TTLib
 
 def cDial : Claim where
   id := "P19.dial"
-  text := "The 20-level scale dial maps 5 (biological): neural EMF (CEMI); 9: swarm; 10: city; \
-    12-13: planetary, solar system."
-  statement := SomaField.Effect.stepIndex .BrainCEMI = 5 ∧
-    SomaField.Effect.stepIndex .SwarmCrowd = 9 ∧
-    SomaField.Effect.stepIndex .CityInfrastructure = 10 ∧
-    SomaField.Effect.stepIndex .PlanetaryMantle = 12 ∧ SomaField.Effect.stepIndex .SolarSystem = 13
+  text := "The scale dial maps the brain (Neural EMF, CEMI), the swarm, the city and the planetary and \
+    orbital levels, each cited from TTLib's levels (6, 8, 9, 11-12)."
+  statement := SomaField.Effect.stepIndex .BrainCEMI = 6 ∧
+    SomaField.Effect.stepIndex .SwarmCrowd = 8 ∧
+    SomaField.Effect.stepIndex .SocietyCity = 9 ∧
+    SomaField.Effect.stepIndex .PlanetaryMantle = 11 ∧ SomaField.Effect.stepIndex .OrbitalSystem = 12
 
-/-- The dial has the brain and CEMI field at Scale 7; the rest agree. -/
-instance : Refutation cDial := .of (by show ¬ (_ ∧ _); decide)
+/-- Until 11 Dec the table typed 7, 9, 10 and 12-13 (the Lean's dial of 16 Jul, which agreed with it) and the
+    claim quoted an older "5 (biological)": refuted then. Both are the universal model's now. -/
+instance : Witness cDial := .of (by show _ ∧ _; decide)
 
 #status [cDial]
 

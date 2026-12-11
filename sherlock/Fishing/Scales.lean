@@ -22,7 +22,8 @@ Three statements of the same range:
    top level, so the dial stops an order of magnitude short of the scale it names.
 
 4. `names_vs_lengths`: the Lean's own names (`scaleNames`) and lengths agree only at levels 0 and 1.
-5. `named_steps`: the named scales are unevenly spaced (1 to 17 decades a step), so a uniform zoom
+5. `named_steps`: the named scales are unevenly spaced (up to 17 decades a step, and one step down: the
+   compact objects are smaller than the stars), so a uniform zoom
    (10³ or 10^3.047) cannot be the map between named levels.
 
 Evidence label: `kernel-verified`. Which of the three is meant is the author's decision. The
@@ -54,20 +55,22 @@ theorem below_hubble : 13 * characteristicLength 20 < hubbleRadius := by
   rw [top_scale, hubbleRadius]
   norm_num
 
-/-- The exponents `scaleNames` gives, levels 0 to 19 (UniversalSomaticField.lean). -/
-def namedExp : List Int := [-35, -32, -15, -10, -9, -6, -3, -1, 0, 1, 3, 5, 6, 11, 16, 20, 22, 23, 24, 26]
+/-- The exponents `scaleNames` gives, levels 0 to 19 (UniversalSomaticField.lean; the universal model's since
+    11 Dec, each level's smallest length: `TTLib.Papers.P20.Dial` checks them against TTLib's extents). Until
+    11 Dec, the dial of 16 Jul: -35, -32, -15, -10, -9, -6, -3, -1, 0, 1, 3, 5, 6, 11, 16, 20, 22, 23, 24, 26. -/
+def namedExp : List Int := [-35, -32, -15, -10, -9, -6, -1, 0, 0, 3, 5, 6, 9, 11, 3, 20, 22, 23, 24, 26]
 
 /-- The exponents `characteristicLength` gives: 3n - 35. -/
 def lengthExp : List Int := (List.range 20).map fun n => 3 * (n : Int) - 35
 
-/-- 4. Names and lengths agree only at levels 0 and 1: the brain (level 7) is named 10⁻¹ m and placed at
-    10⁻¹⁴ m, the size of a nucleus. -/
+/-- 4. Names and lengths agree only at levels 0 and 1: the brain (level 6) is named 10⁻¹ m and placed at
+    10⁻¹⁷ m, smaller than a nucleus. -/
 theorem names_vs_lengths :
     ((List.range 20).filter fun n => namedExp[n]! == lengthExp[n]!) = [0, 1] ∧
-      namedExp[7]! = -1 ∧ lengthExp[7]! = -14 := by decide
+      namedExp[6]! = -1 ∧ lengthExp[6]! = -17 := by decide
 
-/-- 5. The named scales are not evenly spaced (steps from 1 to 17 decades), so no single zoom
-    ratio maps one level to the next. -/
+/-- 5. The named scales are not evenly spaced (steps up to 17 decades, one of them down), so no single
+    zoom ratio maps one level to the next. -/
 theorem named_steps : (List.zipWith (· - ·) namedExp.tail namedExp).eraseDups.length > 1 ∧
     (List.zipWith (· - ·) namedExp.tail namedExp).max? = some 17 := by decide
 

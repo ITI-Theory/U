@@ -331,7 +331,7 @@ brain's endogenous electromagnetic field — the CEMI field. Neurons firing
 synchronously generate a macroscopic EMF that feeds back onto firing thresholds,
 creating a global integrating field.
 
-The USF proposes CEMI as the Scale-7 (brain-scale) restriction of the
+The USF proposes CEMI as the brain-scale (level {{Level whole-brain-cemi}}) restriction of the
 Universal Somatic Field. The CEMI field is the Green's function of the
 propagator subspace $P_3$ evaluated at the organism scale. The consciousness
 threshold $T_c$ in the USF is proposed to correspond to a CEMI field amplitude
@@ -592,9 +592,9 @@ evidence level, a Correspondence Principle result: the new theory collapses to
 the existing theory in the appropriate limit. The USF is the proposed master
 correspondence:
 
-- At Scale 7 (brain): USF → CEMI field theory (McFadden)
-- At Scale 8 (organism): USF → the earlier Soma-Field clinical and computational models
-- At Scale 9 (swarm): USF → the Green's-function multi-agent coordination model
+- At level {{Level whole-brain-cemi}} (the brain): USF → CEMI field theory (McFadden)
+- At level {{Level human-vertebrate}} (the organism): USF → the earlier Soma-Field clinical and computational models
+- At level {{Level animal-swarm}} (the swarm): USF → the Green's-function multi-agent coordination model
 - At infinite scale: USF → the formal structure of Modal HoTT (Schreiber)
 - At zero limbic amplitude: USF → classical, non-conscious field dynamics
 

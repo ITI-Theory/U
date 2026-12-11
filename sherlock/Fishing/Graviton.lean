@@ -16,7 +16,7 @@ master equation's static response (GRAV-1, KK-1's zero mode), a nonzero k is a g
 m_g c² = ħ k c, and a Yukawa range λ = 1/k. Gravitational waves bound it: m_g ≤ 1.27 × 10⁻²³ eV/c²
 (LIGO-Virgo-KAGRA, GWTC-3, 2021), so λ ≥ ħc/(m_g c²) ≈ 1.55 × 10¹⁶ m.
 
-1. `local_excluded`: k = 1/ℓ at the solar system's scale (10¹¹ m, `scaleNames` 13) is excluded: its mass is
+1. `local_excluded`: k = 1/ℓ at the solar system's scale (10¹¹ m, the size of the planets' orbits) is excluded: its mass is
    about 2 × 10⁻¹⁸ eV, five orders above the bound.
 2. `cosmic_allowed`: k = H₀/c (the Hubble scale) gives about 1.4 × 10⁻³³ eV, ten orders below it.
 3. `dial_needs_18`: on the Lean's dial (`characteristicLength`, 10^{3σ - 35} m) every level up to σ = 17 is

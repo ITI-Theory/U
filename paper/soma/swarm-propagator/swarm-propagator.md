@@ -293,10 +293,10 @@ maps:
 
 | Scale level | Physical substrate | Field propagator role |
 |---|---|---|
-| 7 (brain) | Neural EMF (CEMI) | Cortical coordination |
-| 9 (swarm / crowd) | Drone swarm | Formation coordination |
-| 10 (city / infrastructure) | Sensor networks | Infrastructure routing |
-| 12–13 (planetary / solar-system) | Satellite constellation | Global coverage |
+| {{Level whole-brain-cemi}} ({{Level whole-brain-cemi | form=name}}) | Neural EMF (CEMI) | Cortical coordination |
+| {{Level animal-swarm}} ({{Level animal-swarm | form=name}}) | Drone swarm | Formation coordination |
+| {{Level society-city}} ({{Level society-city | form=name}}) | Sensor networks | Infrastructure routing |
+| {{Level planetary}}–{{Level orbital-system}} ({{Level planetary | form=name}}, {{Level orbital-system | form=name}}) | Satellite constellation | Global coverage |
 
 The same $G \cdot s$ operation is proposed across these levels. The boundary
 conditions and engineering constraints change; the algebraic form does not.

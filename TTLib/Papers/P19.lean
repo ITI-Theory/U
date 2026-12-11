@@ -16,8 +16,8 @@ P19 replaces `K` rounds of neighbour averaging (`N·K` operations) by one produc
 statement leaves out); its table and figures check, and the protocol matrix's eigenvalues are
 `1/2`, `3/5` and `1`. Two things do not: `G` as "the Gram matrix of the field's Green's function,
 `G_ij = G(p_i, p_j)`" with `G = e^{ik|x-x'|}/(4π|x-x'|)` has no diagonal (the function diverges at
-`x = x'`); and the scale table's "5 (biological): Neural EMF (CEMI)" is Scale 7 on the dial the
-paper cites (`TTLib.Papers.P19.Dial`: the dial's module imports Physlib, whose `SpaceTime` clashes with
+`x = x'`); and the scale table typed its levels ("5 (biological): Neural EMF (CEMI)" once, then 7 on the dial of 16 Jul;
+since 11 Dec it cites TTLib's levels, the universal model the dial now has) (`TTLib.Papers.P19.Dial`: the dial's module imports Physlib, whose `SpaceTime` clashes with
 OSforGFF's, so it cannot share an environment with P14 and is not imported by `TTLib`). A `G`
 that does what the protocol asks, every state to consensus in one step with the total kept, is
 forced: the dense averaging matrix `𝟙𝟙ᵀ/N`, whatever the field. The global optimality axiom is

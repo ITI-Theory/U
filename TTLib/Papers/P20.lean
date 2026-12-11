@@ -20,7 +20,7 @@ honestly stated, and the predicate-level theorems it lists. Three things fail. T
 three-dimensional `G = e^{ik|x-x'|}/(4π|x-x'|)` to "`∂²G/∂x'² + k²G = δ`" in the source variable:
 the 3D `G` satisfies the radial equation `G'' + k²G = -(2/r) G'`, not the oscillator's, which is the
 1D `sin(k|x|)/(2k)` the Lean uses. `characteristicLength` (`10^{3n-35}`) puts the swarm at
-`10⁻⁸` m where `scaleNames` in the same file says `10¹` m. And `FieldEquation n` holds a wavenumber
+`10⁻⁸` m at level 9 where `scaleNames` in the same file says `10³` m (the city; the swarm until 11 Dec). And `FieldEquation n` holds a wavenumber
 and any function at all: the "field equation at every scale" is inhabited by `G = 0`, so
 `scale_invariance_inhabited`, `universal_field_theory` and `sft_encapsulates_cemi` assert no
 equation. The table against the dial is in `TTLib.Papers.P20.Dial`.
@@ -66,7 +66,8 @@ theorem not_oscillator : deriv (deriv (Papers.P11.green 1)) π + 1 ^ 2 * Papers.
 /-! ## The dial's lengths
 
 "`characteristicLength` ... Scale 0 ≈ 10⁻³⁵ m (Planck). Scale 20 ≈ 10²⁶ m (Hubble radius)", and
-`scaleNames 9 = "Swarm / crowd (10¹ m)"`: the formula gives `10⁻⁸` m at Scale 9. -/
+`scaleNames 9 = "Society / City (10³ m)"` ("Swarm / crowd (10¹ m)" until 11 Dec): the formula gives `10⁻⁸` m at
+level 9. -/
 
 theorem length_9 : characteristicLength ⟨9, by norm_num⟩ < 1 := by
   unfold characteristicLength
@@ -141,7 +142,7 @@ instance : Witness cWell := .of ⟨fun p x => ⟨SomaField.LimbicTunnel.V_nonneg
 def cLength : Claim where
   id := "P20.length"
   text := "characteristicLength: Scale 0 ≈ 10⁻³⁵ m ... Scale 20 ≈ 10²⁶ m, the dial of scaleNames \
-    (Scale 9, swarm / crowd, 10¹ m)."
+    (level 9, society / city, 10³ m)."
   statement := 1 ≤ characteristicLength ⟨9, by norm_num⟩
 
 /-- `10^{3·9-35} = 10⁻⁸` m. -/
