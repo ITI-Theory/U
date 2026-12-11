@@ -9,7 +9,7 @@ book_id: book-ppe
 
 {{BookletWhy}}
 
-{{BookletBody}}
+{{BookletBody booklet-ppe-body.md}}
 
 {{BookletFieldNotes}}
 
