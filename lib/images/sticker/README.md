@@ -6,18 +6,17 @@ references and migration have been verified separately.
 
 ## The Sticker
 
-`tt-sticker.tex` is the sticker's one source, as decided on 6 May and locked on 2 June 2026 (docs/PRINT.md): a black
-circle; the `[T]` mark in IBM Plex Serif Bold with its microdot (a 0.5 pt void where the crossbar meets the stem,
-visible only under magnification); the QR code to `https://www.t-theory.org/`, drawn by the `qrcode` package from the
-address, white on black. `make -C lib/images/sticker` draws:
+The sticker is the author's drawing (May 2026: the black circle, the `[T]` above, the QR below, the white ring; read on
+10 August as the Vitruvian figure, the T the man, the brackets the square, the circle the circle). Only its QR changes:
+`sticker.py` takes the drawing (`tt-qr-github-t-theory.svg`) as it is and replaces its QR squares by the canonical QR
+(`tt-qr-t-theory-org.svg`), drawn in the same box. `make -C lib/images/sticker` writes:
 
-- `tt-sticker.pdf` -- the vector master.
-- `tt-sticker.png` -- 800x800, transparent outside the circle, for screens.
-- `tt-sticker-print.png` -- 800x800 on opaque white, for print.
+- `tt-sticker-t-theory-org.svg` -- the sticker, vector.
+- `tt-sticker-t-theory-org.png` -- 800x800, transparent outside the circle, for screens.
+- `tt-sticker-t-theory-org-print.png` -- 800x800 on opaque white, for print.
 
-Both PNGs decode to exactly `https://www.t-theory.org/` (OpenCV, read inverted: the code is white on black, as the
-design has it; phone cameras read inverted codes). The earlier sticker (`tt-qr-github-t-theory.*`) set the mark in
-Courier New and pointed at GitHub; it is kept for provenance only.
+Both PNGs decode to exactly `https://www.t-theory.org/` with ZXing (`zxingcpp.read_barcodes(img, try_invert=True)`;
+the code is white on black, as drawn), which reads the earlier sticker as `https://github.com/ITI-Theory`.
 
 ## Current Custom-Domain QR Assets
 
