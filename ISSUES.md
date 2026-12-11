@@ -4106,6 +4106,9 @@ other work.
 
 ### To decide
 
+- [ ] (ISS-171, ISS-172; 11 Dec, after the release) STEAM and GOOGLE PLAY accounts when you choose to go ahead:
+      Steamworks (the $100 fee, identity and tax, then a month's wait and two weeks of Coming Soon) and the Google Play
+      developer account ($25, then 12 testers for 14 days). Nothing to do before Monday.
 - [x] (ISS-141 box 9, 10 Dec) PAPERS.YAML AS A VIEW: TTLib now defines the 27 papers (TTLib/Papers/Registry.lean,
       papers.json; `make ttlib-check` holds Dist/PAPERS.yaml and registry/papers.yaml to it: they agree). Switch the
       readers (the four paper Makefiles, programme-refs.lua, check_programme_refs.py, usc.py) to papers.json and make
@@ -13968,3 +13971,40 @@ browsers, are already separate.
       HALF / FULL / OFF" beside the calibration; a window dragged onto the projector follows its screen.
 - [ ] The panels' 3D button switches the screen it is on only; no window follows another's.
 - [ ] An app check: two windows on two screens keep two settings.
+## ISS-171: The Soma Machine on Steam: the full USM in one install — PARKED
+{{Tags area.app, area.release}}
+{{Fields date.created=2026-12-11, date.start=, date.end=, epic=}}
+
+**The author, 11 Dec 15:5x–16:2x:** everything stays free (GitHub, t-theory.org, the VS Code and Neovim plugins);
+Steam at 14.99 as the easy option. Its justification: the full USM without a local build. Today the full USM needs
+MOTHER's bridge (apps/instrument/mother/bridge.py, port 8765) running beside the browser: the SHELL's Git Bash,
+Neovim and Python, Sherlock's LIVE lexicon, and MOTHER and H-AL through NotebookLM on the author's login (which
+expires). "a link to a bat file that the user has to run ... forget it ... if it just a setting in steam and steam
+does stuff ... thats the price". The 2.x GB of Sherlock's data (OpenCyc and the Lean libraries) "just a download (or
+just auto install on first usage)". Not by the release: Steam needs about a month after the fee and a public Coming
+Soon page for two weeks; January at the earliest.
+
+- [ ] A desktop build of the app (Electron or Tauri) that starts the bridge itself; no script for the user to run.
+- [ ] Bundled: a portable Neovim with the USC plugin (apps/nvim), a bash on Windows (Linux and the Steam Deck have
+      one), the bridge's Python (or the bridge ported); MOTHER's SHELL works out of the box.
+- [ ] MOTHER's engine is a setting: Sherlock only (offline, no language model) by default, or the user's own key or
+      model. H-AL stays private, never shipped; the author's NotebookLM login is not part of any build.
+- [ ] Sherlock's data on first use (or as optional content), not in the base install; the app itself needs only
+      its own data (public/ about 34 MB, the LIVE lexicon 5 MB).
+- [ ] The store page, trailer and screenshots; the price 14.99; the same build free on GitHub Releases.
+- [ ] AUTHOR (desk): the Steamworks account, the fee ($100), identity and tax, the Coming Soon page.
+
+## ISS-172: The Soma Machine in Google Play, for tablets and phones — PARKED
+{{Tags area.app, area.release}}
+{{Fields date.created=2026-12-11, date.start=, date.end=, epic=}}
+
+**The author, 11 Dec 15:5x:** "play store tablet apps etc....maybe, dunno"; the web app on t-theory.org is the easy
+default. The app is a web app already, so the Play Store version is the same app installed from the browser
+(a PWA) wrapped for the store (a Trusted Web Activity), with the same data; no MOTHER bridge on a phone (Sherlock's
+answers from the app's own data). After ISS-171, in the same window. The App Store (Apple, $99 a year) is not decided.
+
+- [ ] The web app installable (a manifest and offline caching), on t-theory.org first: useful on its own.
+- [ ] The Play Store wrapper (Bubblewrap), its listing and screenshots.
+- [ ] AUTHOR (desk): the Google Play developer account ($25), and a closed test with at least 12 testers opted in
+      for 14 days in a row (required of new personal accounts before release).
+
