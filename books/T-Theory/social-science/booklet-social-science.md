@@ -9,7 +9,7 @@ book_id: book-society
 
 {{BookletWhy}}
 
-{{BookletBody}}
+{{BookletBody booklet-social-science-body.md}}
 
 {{BookletFieldNotes}}
 
