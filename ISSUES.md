@@ -14209,6 +14209,17 @@ as for every document. One book first, read by the author, then the rest.
       pilot's 0.798 (maximum curvature underestimates Mc, which biases b low). S2: declustering (c) moves
       Switzerland's b by less than 0.1. S3: Prediction 2 (the Valais above the northern foreland, the 95% intervals
       apart) holds under (a), (b) and (c). Each verdict Lean's; a failed one reported as failed.
+      REGISTERED (11 Dec, before any waveform is fetched): N, ambient noise on real records. Stations CH.MUTEZ
+      (47.506 N, 7.649 E, the Jura foothills) and CH.PANIX (46.826 N, 9.112 E, the Grisons), 134.0 km apart, MUTEZ to
+      PANIX azimuth 124 degrees; channel LHZ (1 sample/s), 1-31 January 2023, from eida.ethz.ch fdsnws/dataselect.
+      Processing as Bensen et al. (2007): per day, demean, detrend, band-pass 0.1-0.2 Hz (the secondary microseism),
+      one-bit normalisation, spectral whitening over the band; daily cross-correlations C(tau) = <u_MUTEZ(t)
+      u_PANIX(t + tau)>, lags +-200 s, stacked; no instrument correction (timing only). Signal window: lags whose
+      apparent velocity d/|tau| is 2.0-4.0 km/s; noise: the RMS of the stack at |tau| 150-200 s; SNR = the envelope's
+      peak in the signal window over that RMS. N1: the 31-day stack's envelope peaks, on at least one side, inside the
+      signal window with SNR above 5 (the Green's function emerges at a crustal surface-wave speed). N2: the causal side
+      (waves from MUTEZ to PANIX, from the north-west, where the winter microseism comes from) has the larger peak: the
+      noise is one-sided, as `one_sided` models. N3: the 31-day stack's SNR exceeds the first five days' stack's.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-177: Low-level claims audited against Lean and outside libraries — OPEN
