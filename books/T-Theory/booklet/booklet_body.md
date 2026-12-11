@@ -232,4 +232,4 @@ All five OS axioms machine-checked for the free field (`USF_OSAxioms.lean` via O
 - **Retarded propagator causality** → `retardedDecayFactor_isCausal` (`TemporalDynamics.lean`) + OS3
 - **RG equations** → `geometricFlow_waveEquation`, `rg_flow_existence` (`RenormalisationGroup.lean`)
 
-![T-Theory](../../lib/images/sticker/tt-qr-t-theory-org.png)
+![T-Theory](../../lib/images/sticker/tt-sticker-t-theory-org.png)

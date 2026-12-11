@@ -167,6 +167,11 @@ lulu: registry-fractal
 
 stuff: registry-fractal
 	cp -f $(BOOKS_BLD)/booklet-gateway.pdf                           $(DIST)/stuff/ttheory-cheatsheet.pdf
+	$(MAKE) -C lib/images/sticker
+	cp -f lib/images/sticker/tt-sticker-t-theory-org.png               $(DIST)/stuff/t-theory-sticker.png
+	cp -f lib/images/sticker/tt-label-symbol.png                       $(DIST)/stuff/t-theory-label-symbol.png
+	cp -f lib/images/sticker/tt-label-wordmark.png                     $(DIST)/stuff/t-theory-label-wordmark.png
+	cp -f lib/images/sticker/tt-label-strip.png                        $(DIST)/stuff/t-theory-label-strip.png
 
 dist: dist-papers ttheory zenodo nlm lulu stuff nlm-uat
 	$(MAKE) manifest

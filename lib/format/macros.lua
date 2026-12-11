@@ -256,7 +256,7 @@ local function booklet_field_notes(book)
     local analysis = line("INVARIANT", notes.invariant) .. line("OBSERVABLE", notes.observable)
     return pandoc.List:new({ pandoc.RawBlock("latex", string.format([[
 \finishbookletcolumns
-\begin{center}\includegraphics[width=20mm]{../../lib/images/sticker/tt-qr-t-theory-org.png}\end{center}
+\begin{center}\includegraphics[width=24mm]{../../lib/images/sticker/tt-sticker-t-theory-org.png}\end{center}
 \vfill
 \noindent\textcolor{hudline}{\rule{\textwidth}{0.35pt}}
 \vspace{1pt}\noindent{\sffamily\tiny\color{hudtext}\textcolor{white}{[} FIELD NOTES / FIELD SCAN \textcolor{white}{]}\hfill\textcolor{ledorange}{[ ~ AWAITING VALIDATION ]}}\par

@@ -141,8 +141,17 @@ def assets : List Asset := [
     mark := .symbol, place := some githubOrg, status := .printed, source := "the author, 16 May 2026",
     note := "the original label" },
   { id := "dist-sticker", file := "../Dist/stuff/t-theory-sticker.png", form := "round sticker, the download",
-    mark := .symbol, place := some githubOrg, status := .printed, source := "the PNG",
-    note := "Dist's downloadable sticker; to be replaced by the current one" }]
+    mark := .symbol, place := some web, status := .current, source := "lib/images/sticker/tt-sticker-t-theory-org.png",
+    note := "Dist's copy of the sticker (`make stuff`); until 11 Dec 2026 the GitHub one, which stays printed" },
+  { id := "dist-label-symbol", file := "../Dist/stuff/t-theory-label-symbol.png", form := "label A, the download",
+    mark := .symbol, place := some web, status := .current, source := "lib/images/sticker/tt-label-symbol.png",
+    note := "Dist's copy (`make stuff`)" },
+  { id := "dist-label-wordmark", file := "../Dist/stuff/t-theory-label-wordmark.png", form := "label B, the download",
+    mark := .wordmark, place := some web, status := .current, source := "lib/images/sticker/tt-label-wordmark.png",
+    note := "Dist's copy (`make stuff`)" },
+  { id := "dist-label-strip", file := "../Dist/stuff/t-theory-label-strip.png", form := "label C, the download",
+    mark := .wordmark, place := none, status := .current, source := "lib/images/sticker/tt-label-strip.png",
+    note := "Dist's copy (`make stuff`)" }]
 
 /-- The addresses that must never break: every place a printed code points to. -/
 def mustKeep : List String := ["https://github.com/ITI-Theory", "https://www.t-theory.org/"]

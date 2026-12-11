@@ -17,6 +17,9 @@ BOOK_TEX += $(wildcard */*.md) $(wildcard ../../paper/soma/*/*.md)
 BOOK_TEX += ../../lib/format/model.lua $(wildcard ../../bld/usc/model.json)
 # The bibliography citeproc reads: a new or corrected entry rebuilds the books.
 BOOK_TEX += ../../paper/bibliography.bib
+# The sticker on title pages and cheat sheets (TTLib.Media), redrawn from the author's original when it changes.
+STICKER := ../../lib/images/sticker/tt-sticker-t-theory-org.png
+BOOK_TEX += $(STICKER)
 # What an HTML edition reads besides its own book: TTLib's data, the model's export, the bibliography.
 BOOK_DATA := $(TTLIB_IN) ../../lib/format/model.lua $(wildcard ../../bld/usc/model.json) ../../paper/bibliography.bib
 PANDOC ?= pandoc
@@ -83,6 +86,9 @@ $(BLD)/noir-page.pdf: noir-page.md defaults/noir-pdf.yaml noir-header.tex | $(BL
 	$(PANDOC) $< --defaults=defaults/noir-pdf.yaml --output=$@
 	@echo "Built: $@"
 
+$(STICKER): ../../lib/images/sticker/media.py ../../TTLib/data/media.json ../../lib/images/sticker/tt-qr-github-t-theory.jpg ../../lib/images/sticker/tt-qr-t-theory-org.svg
+	$(MAKE) -C ../../lib/images/sticker
+
 # A book's affidavit re-frozen after the book changed leaves the HUD stale until `make -C sherlock aff` rewrites it:
 # stop rather than print the old affidavit on the cheat sheet (and in the book, which embeds it).
 .PHONY: hud-fresh
@@ -90,7 +96,7 @@ hud-fresh:
 	@stale="$$(find . -name 'book-*.aff' -newer ../../bld/usc/hud.json 2>/dev/null)"; \
 	if [ -n "$$stale" ]; then echo "bld/usc/hud.json is older than:" $$stale; echo "Run: make -C sherlock aff"; exit 1; fi
 
-$(BLD)/booklet-%.pdf: $$(wildcard */booklet-$$*.md) $$(wildcard */booklet-$$*-body.md) booklet/booklet_body.md format/cheatsheet-header.tex defaults/booklet-pdf.yaml ../../lib/format/macros.lua $(TTLIB_IN) $(HUD) | $(BLD) hud-fresh
+$(BLD)/booklet-%.pdf: $$(wildcard */booklet-$$*.md) $$(wildcard */booklet-$$*-body.md) booklet/booklet_body.md format/cheatsheet-header.tex defaults/booklet-pdf.yaml ../../lib/format/macros.lua $(TTLIB_IN) $(HUD) $(STICKER) | $(BLD) hud-fresh
 	$(PANDOC) $< --defaults=defaults/booklet-pdf.yaml --output=$@
 	@echo "Built domain booklet: $@"
 
