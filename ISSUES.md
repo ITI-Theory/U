@@ -14172,6 +14172,17 @@ as for every document. One book first, read by the author, then the rest.
 
 - [ ] The pilot: Geophysics (its operator decided 11 Dec): the thesis as a TTLib claim, the chapters, the papers cited,
       the checks passing. AUTHOR: read it; then the cost per book is known.
+      (11 Dec 20:3x, Copilot) Step B done: TTLib/Books/Geophysics/Formal.lean (d'Alembert as a source through the 1D
+      Green's function; Green's functions retrieved from noise, both sides and one side), kernel-verified.
+      PRE-REGISTERED (11 Dec 20:4x, before any data is fetched): the Swiss Seismological Service's catalogue
+      (arclink.ethz.ch fdsnws, earthquakes, 45.7-47.9 N, 5.8-10.6 E, 2010-01-01 to 2025-01-01, local magnitude);
+      completeness by maximum curvature + 0.2 (Woessner and Wiemer 2005); b by Aki-Utsu maximum likelihood with
+      Utsu's bin correction (0.1 bins), 1000 bootstrap resamples for 95% intervals. P1, the constraint: Switzerland's
+      b lies in [0.8, 1.2]. P2, the stress association (Schorlemmer et al. 2005, seismology's, not the programme's):
+      b in the Valais (45.9-46.5 N, 6.8-8.4 E; extensional) exceeds b in the northern foreland (47.2-47.9 N,
+      7.0-9.6 E; strike-slip and thrust), their 95% intervals apart. P3, the programme's: "b tracks the spectral gap"
+      has no measurable spectral gap for a fault population yet: untestable, and the book says so. Each verdict is
+      Lean's, from the catalogue's summary; a failed prediction is reported as failed.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-177: Low-level claims audited against Lean and outside libraries — OPEN
