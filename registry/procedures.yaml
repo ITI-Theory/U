@@ -46,6 +46,7 @@ procedures:
   - { id: typed-counts, what: "a count typed in a document instead of cited from TTLib: decided by Lean, wrong totals errors", run: ["make -C sherlock typed-counts"], doc: docs/agent/HOWTO.md#typed-counts }
   - { id: cheatsheet, what: "a domain cheat sheet from its book: four pages, the notes and HUD at the foot of page 4", run: ["make -C books/T-Theory booklets"], doc: docs/agent/HOWTO.md#cheatsheet }
   - { id: book-changed, what: "a book edited: what make rebuilds, and the affidavit, HUD and cheat sheet it cannot see", run: ["python sherlock/aff.py ID", "make -C sherlock aff", "make -C books/T-Theory book-<domain>"], doc: docs/agent/HOWTO.md#book-changed }
+  - { id: qr, what: "every QR code and sticker decoded against its place, all on one sheet (bld/sherlock/qr-codes.png)", run: ["make -C sherlock presence"], doc: docs/agent/HOWTO.md#qr }
   - { id: publishing, what: "a DOI, status or file changed in Dist/publishing.yaml; PAPERS.yaml its generated view", run: ["make generate", "make ttlib-check"], doc: docs/agent/HOWTO.md#publishing }
   - { id: ttlib-index, what: "where each TTLib id is cited: documents, lines, link targets; an unknown id fails (Lean)", run: ["make -C sherlock ttlib-index"], doc: docs/agent/HOWTO.md#ttlib }
   - { id: help, what: "a panel's help: its entry in registry/help.yaml (what, keys, cites, ask); its ? numbers the controls", run: ["make operator-generate"], doc: docs/agent/HOWTO.md#help }
