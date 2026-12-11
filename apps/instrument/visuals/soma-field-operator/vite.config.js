@@ -73,6 +73,8 @@ export default defineConfig({
         cymatics: fileURLToPath(new URL("./cymatics.html", import.meta.url)),
         // the library: every book and paper, read here (ISS-152)
         library: fileURLToPath(new URL("./library.html", import.meta.url)),
+        // the outside works and their credits, from CREDITS.md (ISS-140: the licences' credits in the work)
+        credits: fileURLToPath(new URL("./credits.html", import.meta.url)),
         efb: fileURLToPath(new URL("./efb.html", import.meta.url)),
         filaments: fileURLToPath(new URL("./filaments.html", import.meta.url)),
         changing: fileURLToPath(new URL("./changing.html", import.meta.url)),

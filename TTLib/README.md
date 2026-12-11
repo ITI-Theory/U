@@ -23,3 +23,9 @@ plan: ISSUES.md, ISS-141.
 Build it one module at a time: `make lean-seq` (`MODULES="TTLib.Papers.P11"` for one and what imports it), never
 `lake build TTLib` (the modules build in parallel and the machine runs out of memory). The state of every claim:
 `lake env lean TTLib/Tools/Census.lean`. A ledger in symbols: `#symbolic` (examples/README.md).
+
+## Credits
+
+TTLib grounds P1 in OpenCyc's terms (`Papers/P1/Cyc`), built in Lean from NextKB (docs/LEAN.md, Headers). As NextKB's licence asks:
+
+> This work includes data from NextKB, which was compiled by the Qualitative Reasoning Group at Northwestern University. NextKB is freely available under the Creative Commons Attribution 4.0 license from http://qrg.northwestern.edu/nextkb/index.html. The included data was created by contributors to the Qualitative Reasoning Group, contributors to Cycorp's OpenCyc, University of California at Berkeley's FrameNet project, the VerbNet project, and Princeton University's WordNet project. For details of attributions, please see http://www.qrg.northwestern.edu/nextkb/license.html

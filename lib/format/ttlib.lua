@@ -156,6 +156,19 @@ local function level(body)
   return tostring(math.floor(l.coordinate))
 end
 
+-- A level's link target (ISS-168): `level-<id>`, once per document: on its item of the `{{Levels}}` dial if the
+-- document has one, else at its first `{{Level id}}` (sherlock/report/TTLibIndex.lean decides the same).
+local level_done = {}
+local function level_anchor(id)
+  if level_done[id] then return nil end
+  level_done[id] = true
+  return "level-" .. id
+end
+local function target(name)
+  if FORMAT:match("latex") then return pandoc.RawInline("latex", "\\protect\\hypertarget{" .. name .. "}{}") end
+  return pandoc.Span({}, pandoc.Attr(name))
+end
+
 -- {{Book folder | form=title|gid|gid_name|gid_term|reader|placement|scale}}: a book of the series from TTLib (TTLib/data/books.json,
 -- TTLib/Books/Series.lean), named by its folder under books/T-Theory; its title by default, never typed.
 local books
@@ -189,7 +202,7 @@ local function levels_map(brief)
   for _, l in ipairs(order) do
     local lo, hi, r = math.floor(l.length_lo), math.floor(l.length_hi), math.floor(l.response)
     local len = lo == hi and string.format("10^{%d}", lo) or string.format("10^{%d}\\text{--}10^{%d}", lo, hi)
-    local item = pandoc.Inlines {
+    local item = pandoc.Inlines { target(level_anchor(l.id)),
       pandoc.Strong { pandoc.Math("InlineMath", string.format("\\sigma\\;%d", math.floor(l.coordinate))) },
       pandoc.Space(), pandoc.Str(l.name), pandoc.Space(), pandoc.Str("—"), pandoc.Space() }
     if not brief then item:extend { pandoc.Str(l.substrate .. ";"), pandoc.Space() } end
@@ -222,7 +235,11 @@ function Pandoc(doc)
       local body = el.text:match("^{{(.*)}}$")
       if body:match("^%s*Val%s") then return pandoc.Str(value(body)) end
       if body:match("^%s*When%s") then return pandoc.Str(when(body)) end
-      if body:match("^%s*Level%s") then return pandoc.Str(level(body)) end
+      if body:match("^%s*Level%s") then
+        local a = level_anchor(body:match("^%s*Level%s+([%w%-%.]+)"))
+        if a then return pandoc.Inlines { target(a), pandoc.Str(level(body)) } end
+        return pandoc.Str(level(body))
+      end
       if body:match("^%s*Book%s") then return pandoc.Inlines(pandoc.read(book(body), "markdown").blocks[1].content) end
       if body:match("^%s*Levels[%s|]") or body:match("^%s*Levels$") then error("ttlib.lua: {{Levels}} is a block: put it alone in its paragraph") end
       local _, _, tex = lookup(body)

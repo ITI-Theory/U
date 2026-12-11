@@ -281,3 +281,8 @@ need a `ref`. A tag without `disp` is listed as untriaged by `make -C sherlock t
 tag inside a line of prose is a mention and is ignored. Tags survive a re-export of a chat
 (`Me/chats/scripts/usc_keep.py`), and `chats.py parse` blanks tag lines, so prompt numbers do not move.
 
+## Credits
+
+Sherlock builds OpenCyc in Lean from NextKB (`make -C sherlock fetch lean-gen`), and its answers quote NextKB's words. As NextKB's licence asks:
+
+> This work includes data from NextKB, which was compiled by the Qualitative Reasoning Group at Northwestern University. NextKB is freely available under the Creative Commons Attribution 4.0 license from http://qrg.northwestern.edu/nextkb/index.html. The included data was created by contributors to the Qualitative Reasoning Group, contributors to Cycorp's OpenCyc, University of California at Berkeley's FrameNet project, the VerbNet project, and Princeton University's WordNet project. For details of attributions, please see http://www.qrg.northwestern.edu/nextkb/license.html

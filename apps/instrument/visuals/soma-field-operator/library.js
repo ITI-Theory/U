@@ -1,10 +1,13 @@
 // library.js: THE LIBRARY (library.html; ISS-152, ISS-153; the author, 2 Dec: "the books and papers in the machine, read
 // here, and linked"). Every book and paper on a shelf, a cover each, generated from its title and its discipline (no
 // cover exists: drawn here, not stored); a click shows its abstract (the paper's own, the book's why), its discipline,
-// level, status and DOI; READ HERE opens the HTML edition in the room, PDF the PDF, DOI the record. The editions are
+// level, status and DOI; READ HERE opens the HTML edition in the room, PDF HERE the PDF in the room (PDF ↗ in a tab of
+// its own), DOI the record. The editions are
 // served from where they are built (U/bld, Dist) by the dev server, never copied; one not built says how to build it.
 // The index: public/model/library.json (scripts/generate.py, from Dist/PAPERS.yaml and TTLib's series, TTLib/data/books.json).
-// URL: ?shelf=books|papers&find=word&open=P11[&read=1][&at=word] (library-link.js builds these for the panels)
+// URL: ?shelf=books|papers&find=word&open=P11[&read=1][&at=word][&anchor=eq-id] (library-link.js builds these for the
+// panels; with read=1 the edition SETTINGS › DOCUMENTS asks for, HTML or PDF)
+import { docFormat } from './library-link.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -71,22 +74,28 @@ async function main() {
       + `<p class="lb-meta">${esc(i.kind === 'book' ? 'BOOK' : i.id)} · ${esc(i.discipline)}${i.level ? ` · ${esc(i.level)}` : ''}${i.status ? ` · ${esc(i.status.replace(/-/g, ' '))}` : ''}</p>`
       + `<p class="lb-abstract">${i.abstract ? withMath(i.abstract) : 'no abstract in its source'}</p>`
       + `<p class="lb-acts">${html ? `<button type="button" data-read="${esc(i.html)}">READ HERE</button>` : `<span title="build it: ${i.kind === 'book' ? 'make -C books/T-Theory html-all' : 'make papers-html'}">READ HERE: not built on this machine</span>`}`
-      + `${pdf ? ` <a href="./${esc(i.pdf)}" target="_blank" rel="noopener">PDF</a>` : ''}`
+      + `${pdf ? ` <button type="button" data-read="${esc(i.pdf)}">PDF HERE</button> <a href="./${esc(i.pdf)}" target="_blank" rel="noopener">PDF ↗</a>` : ''}`
       + `${i.doi ? ` <a href="https://doi.org/${esc(i.doi)}" target="_blank" rel="noopener">DOI ${esc(i.doi)}</a>` : ''}</p>`;
     const qs = new URLSearchParams(location.search);
     qs.set('open', id);
     history.replaceState(null, '', `${location.pathname}?${qs}`);
     window.library.open = id;
-    if (params.get('read') === '1' && html && !opened) { opened = true; read(i.html, params.get('at')); }
+    // a link opens the edition SETTINGS › DOCUMENTS asks for (the other if only that one is built), at its anchor
+    if (params.get('read') === '1' && (html || pdf) && !opened) {
+      opened = true;
+      const asPdf = pdf && (docFormat() === 'pdf' || !html);
+      read(asPdf ? i.pdf : i.html, asPdf ? null : params.get('at'), params.get('anchor'));
+    }
   }
   let opened = false;
   // the edition in the room; with `at`, scrolled to the first place it says that, marked. A concept's name is not
   // always said word for word: then its longest words (six letters or more) are tried, longest first, and the mark
   // shows which was found
-  function read(html, at) {
+  function read(file, at, anchor = null) {
     const frame = $('lb-reader-frame');
+    const isPdf = /\.pdf$/i.test(file);
     frame.onload = () => {
-      if (!at) return;
+      if (!at || isPdf) return;
       try {
         const doc = frame.contentDocument;
         const words = [...new Set(at.split(/\s+/).map(w => w.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, '')).filter(w => w.length >= 6))]
@@ -109,7 +118,8 @@ async function main() {
         window.library.found = null;
       } catch { /* not readable: the edition still opens */ }
     };
-    frame.src = `./${html}`;
+    // an anchor is an id in the HTML and a named destination in the PDF (ttlib.lua makes both)
+    frame.src = `./${file}${anchor ? (isPdf ? `#nameddest=${encodeURIComponent(anchor)}` : `#${encodeURIComponent(anchor)}`) : ''}`;
     $('lb-reader').hidden = false;
   }
   $('lb-shelf').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) open(b.dataset.id); });

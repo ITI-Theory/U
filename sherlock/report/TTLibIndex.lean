@@ -16,8 +16,9 @@ The documents cite TTLib by id: `{{Eq id}}`, `{{Level id}}`, `{{Val id}}`, `{{Wh
 (lib/format/ttlib.lua). This report reads every document (the papers, the books and their cheat sheets, the Field
 Atlas and the course, the levels' pages), finds each citation, and decides here:
 - that every cited id is TTLib's (an unknown id fails the run, at its document and line);
-- for each id, where it is cited: the document, the line, and for a displayed equation its link target, numbered
-  as ttlib.lua numbers it (`eq-<id>`, then `eq-<id>-2` ...; a document's own build), with the built HTML and PDF
+- for each id, where it is cited: the document, the line, and its link target as ttlib.lua makes it: a displayed
+  equation's, numbered (`eq-<id>`, then `eq-<id>-2` ...; a document's own build); a level's, `level-<id>`, once per
+  document (on the `{{Levels}}` dial if it has one, else at the first citation); with the built HTML and PDF
   where the document has them (a paper's `bld/papers/<slug>`, a book's `bld/books/<pdf>`, a sheet's and its body's
   `bld/books/booklet-<folder>.pdf`, the shared body's the Gateway's sheet);
 - which of TTLib's ids no document cites.
@@ -63,11 +64,23 @@ def displayed (lines : Array String) (i : Nat) : Bool :=
   s.startsWith "{{" && s.endsWith "}}" && (s.splitOn "{{").length == 2 &&
     (i == 0 || blank (i - 1)) && blank (i + 1)
 
-/-- The citations of one document, its displayed equations numbered in order. -/
+/-- The line of a `{{Levels}}` dial (alone in its paragraph), if the document has one. -/
+def dialLine (lines : Array String) : Option Nat :=
+  (List.range lines.size).find? fun i =>
+    let s := String.ofList (trimChars (lines[i]!).toList)
+    (s == "{{Levels}}" || (s.startsWith "{{Levels" && (s.splitOn "form=brief").length > 1)) && displayed lines i
+
+/-- The citations of one document: its displayed equations numbered in order; each level's target once, on the
+    dial (which cites every level) if there is one, else at its first citation. -/
 def scanDoc (doc : String) (text : String) : List Cite := Id.run do
   let lines := (text.splitOn "\n").toArray
+  let dial := dialLine lines
   let mut seen : List (String × Nat) := []
+  let mut levelsSeen : List String := []
   let mut out : Array Cite := #[]
+  if let some j := dial then
+    for id in Levels.atlas do
+      out := out.push { kind := "Level", id := id, doc := doc, line := j + 1, anchor := some s!"level-{id}" }
   for i in [0:lines.size] do
     for (k, id) in scanLine lines[i]! do
       let mut anchor := none
@@ -75,6 +88,9 @@ def scanDoc (doc : String) (text : String) : List Cite := Id.run do
         let n := ((seen.find? (·.1 == id)).map (·.2)).getD 0 + 1
         seen := (id, n) :: seen.filter (·.1 != id)
         anchor := some (if n == 1 then s!"eq-{id}" else s!"eq-{id}-{n}")
+      if k == "Level" && dial.isNone && !levelsSeen.contains id then
+        levelsSeen := id :: levelsSeen
+        anchor := some s!"level-{id}"
       out := out.push { kind := k, id := id, doc := doc, line := i + 1, anchor := anchor }
   return out.toList
 
@@ -150,9 +166,10 @@ open TTLibIndex in
   IO.FS.writeFile "bld/usc/ttlib-index.json" ((Json.mkObj [
     ("source", "sherlock/report/TTLibIndex.lean: where each TTLib id is cited (ISS-168)"),
     ("ids", Json.arr entries), ("uncited", Json.arr uncited)]).pretty ++ "\n")
-  let anchors := (cites.filter (·.anchor.isSome)).size
+  let anchors := (cites.filter fun c => c.kind == "Eq" && c.anchor.isSome).size
+  let levelAnchors := (cites.filter fun c => c.kind == "Level" && c.anchor.isSome).size
   let cited := ", ".intercalate (kinds.map fun k =>
     let n := ((cites.filter (·.kind == k)).map (·.id)).toList.eraseDups.length
     s!"{k} {n} of {(known k).length}")
   let ndocs := (cites.map (·.doc)).toList.eraseDups.length
-  IO.println s!"ttlib-index: {cites.size} citations in {ndocs} of {docs.size} documents ({anchors} displayed equations with link targets); TTLib's ids cited: {cited} -> bld/usc/ttlib-index.json"
+  IO.println s!"ttlib-index: {cites.size} citations in {ndocs} of {docs.size} documents ({anchors} displayed equations and {levelAnchors} levels with link targets); TTLib's ids cited: {cited} -> bld/usc/ttlib-index.json"

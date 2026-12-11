@@ -63,7 +63,7 @@ import { createTelevator } from './televator.js';
 import { createRooms } from './rooms.js';
 import { createConsole } from './console.js';
 import { anchorsForLevel } from './renderers/lib/anchors.js';
-import { libraryHref } from './library-link.js';
+import { libraryHref, docFormat, setDocFormat } from './library-link.js';
 
 // A tile of a layout (ISS-143, layout-tree.js): the window's title names it, so a tiling manager finds it.
 const tileName = new URLSearchParams(location.search).get('tile');
@@ -3412,6 +3412,9 @@ televator.update();
     // SETTINGS › IDLE PAUSE (idle.js; ISS-160): minutes with nothing touched and nothing playing before the drawing stops
     const idleSel = document.getElementById('idle-minutes');
     if (idleSel) { idleSel.value = String(idleMinutes()); idleSel.addEventListener('change', () => setIdleMinutes(Number(idleSel.value))); }
+    // SETTINGS › DOCUMENTS (library-link.js; ISS-168): a link to a document opens its HTML or its PDF
+    const docSel = document.getElementById('doc-format');
+    if (docSel) { docSel.value = docFormat(); docSel.addEventListener('change', () => setDocFormat(docSel.value)); }
     // SETTINGS › LOOK (bio-look.js): NEON or WARM, for every window
     const lookSel = document.getElementById('bio-look');
     if (lookSel) import('./bio-look.js').then(({ bioLook, setBioLook, onBioLook }) => {
