@@ -6,7 +6,7 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (11 to 12 Dec 2026, the night, Copilot alone: the fourteen domain cheat sheets; the books cite TTLib)
+## Now (11 to 12 Dec 2026, the night, Copilot alone: the fourteen cheat sheets; the books cite TTLib; PAPERS.yaml generated)
 
 From the evening of 11 Dec through the night, on main, the author asleep ("just keep going").
 
@@ -20,6 +20,16 @@ From the evening of 11 Dec through the night, on main, the author asleep ("just 
   `{{Book <folder> | form=placement}}` (new; Sheet.placement in Lean); `{{Val atlas-levels}}`; the dial's ends by
   `{{Level}}`; two events (`books-rewritten`, `somafield-poles`): Formal Mathematics no longer says SomaField.lean
   leaves two sorries; Philosophy cites TTLib's two kernels (P9 fixed). Affidavits re-frozen: 94, 536 claims pass.
+- **PAPERS.yaml generated (ISS-141 box 9):** Dist/publishing.yaml is the file to edit (DOI, status, files, Lulu);
+  `make generate` writes PAPERS.yaml from it and TTLib (paper/scripts/papers_view.py; loads to the same data as
+  before); `fill-dois` writes publishing.yaml; Book 0 registered (pending review). HOWTO: publishing, cheatsheet.
+- **The index (ISS-168):** `make -C sherlock ttlib-index` (Lean): each TTLib id's documents, lines, link targets.
+  The books' HTML printed every inline macro and `{{Visualize}}` raw: book-html.yaml now reads as the PDF does
+  (all fifteen HTML books rebuilt clean).
+- **Equations cited (box 2's rule):** 34 written-out copies now `{{Eq id}}`; 8 new TTLib entries (Books.lean,
+  Course.lean); the trauma kernel's bars back in P1, P6, P7; 7 left written (Visualize captions, the course's
+  crossref labels). The Field Atlas's print build failed (the model ledger in two columns): fixed in registry.lua;
+  its "OF 31" cites TTLib.
 - **For the author (desk, ISS-081):** the G-IDs (six books name another than TTLib's, which is Dist's; a table and a
   suggestion); Geophysics' operator ("Gutenberg-Richter universality class" against the book's "no derivation of
   b ≈ 1"); reading the fifteen sheets.
