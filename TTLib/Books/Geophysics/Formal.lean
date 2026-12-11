@@ -73,7 +73,7 @@ theorem dalembert_dx {V v : ℝ → ℝ} (hV : ∀ y, HasDerivAt V (v y) y) (c x
   simp only [dalembertX, mul_one]
 
 /-- It solves the wave equation: the second time derivative is `c²` times the second space derivative. -/
-theorem dalembert_wave {V v a : ℝ → ℝ} (hv : ∀ y, HasDerivAt v (a y) y)
+theorem dalembert_wave {v a : ℝ → ℝ} (hv : ∀ y, HasDerivAt v (a y) y)
     {c : ℝ} (hc : c ≠ 0) (x t : ℝ) :
     HasDerivAt (fun s => dalembertT v c x s) (c * (a (x + c * t) - a (x - c * t)) / 2) t ∧
     HasDerivAt (fun y => dalembertX v c y t) ((a (x + c * t) - a (x - c * t)) / (2 * c)) x ∧
@@ -122,6 +122,14 @@ theorem retrieval (d₁ d₂ t τ : ℤ) :
 theorem one_sided (d₁ d₂ t τ : ℤ) : corr recordLeft d₁ d₂ t τ = if τ = d₂ - d₁ then 1 else 0 := by
   simp only [corr, recordLeft, cov, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
   split_ifs <;> simp_all <;> omega
+
+/-! ## 3. A moment law's exponent and Gutenberg-Richter's b
+
+Magnitude is logarithmic in seismic moment, log₁₀ M₀ = 1.5 M + c (Hanks and Kanamori 1979): a moment law N ∝ M₀^{-β}
+is then a magnitude law with b = 3β/2 (the same as `Fishing.Seismic.b_from_moment`, kept here so TTLib stays closed). -/
+
+theorem b_from_moment (logC β c M : ℝ) :
+    (logC - β * (1.5 * (M + 1) + c)) - (logC - β * (1.5 * M + c)) = -(3 / 2 * β) := by ring
 
 #print axioms dalembert_wave
 #print axioms retrieval
