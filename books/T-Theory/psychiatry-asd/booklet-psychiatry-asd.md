@@ -9,7 +9,7 @@ book_id: book-rewiring
 
 {{BookletWhy}}
 
-{{BookletBody}}
+{{BookletBody booklet-psychiatry-asd-body.md}}
 
 {{BookletFieldNotes}}
 
