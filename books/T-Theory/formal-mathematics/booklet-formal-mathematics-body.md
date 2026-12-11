@@ -35,9 +35,9 @@ full sheet is the Gateway's (Book 1).
 Analytically a Green function is an inverse or fundamental solution; in the current source, `FieldEquation n` is a
 designed interface. The research programme: replace prose identifications by structures whose fields state the laws.
 
-# II · The Functorial Green's Function
+# II · {{Book formal-mathematics | form=gid_name}}
 
-**G-ID:** a category-theoretic propagator between field spaces `open-hypothesis`. *Propagator* has two readings that
+**G-ID:** {{Book formal-mathematics | form=gid_term}} `open-hypothesis`. *Propagator* has two readings that
 must not be conflated: an analytic kernel, and a functor between scale-indexed field categories. The zoom note runs
 from the proof surface to the scale-indexed field surface: `ScaleLevel := Fin 21` and the `ScaleStep` constructors
 from the Planck foam to the cosmic web, the whole Atlas as types.

@@ -732,7 +732,7 @@ collections:
     lulu_category: "Science & Medicine"
     block_identity: "Formal Foundation"
     block_colour: Black
-    green_id: "The Master Green’s Function — (∇²+k²)G = δ in relativistic field theory"
+    green_id: "The Master Green’s Function — L_σ G_σ = δ as a response convention"
     spine_code: PHYSICS
     book_number: 2
     audience: "Astrophysicist"
@@ -887,7 +887,7 @@ collections:
     lulu_category: "Science & Medicine"
     block_identity: "Conscious Hardware"
     block_colour: Green
-    green_id: "Conscious Percept Propagator Pole — threshold Tc (formal predicate; physical threshold open)"
+    green_id: "Conscious Percept Propagator Pole — threshold Tc (formal predicate kernel-verified; physical threshold open-hypothesis)"
     spine_code: MIND
     book_number: 6
     audience: "Philosopher"
@@ -918,7 +918,7 @@ collections:
     lulu_category: "Science & Medicine"
     block_identity: "Formal Foundation"
     block_colour: Black
-    green_id: "Scale-Invariant Propagator — G invariant under RG flow"
+    green_id: "Scale-Invariant Propagator — G invariant under RG flow: a declared response form kept under coarse-graining, not an identity across substrates"
     spine_code: COMPLEX
     book_number: 3
     audience: "Network Researcher"

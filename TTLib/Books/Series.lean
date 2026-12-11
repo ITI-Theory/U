@@ -88,6 +88,11 @@ def Sheet.placement (s : Sheet) : String :=
   else if sorted.length ≤ 3 then joined (sorted.map levelText)
   else s!"{sorted.length} levels, from {levelText (sorted.headD "")} to {levelText (sorted.getLast?.getD "")}"
 
+/-- A G-ID's name and its term, either side of its dash ("The Social Propagator", "Gᵢⱼ as the interaction kernel
+between agents"): the sheets' headings cite the name, their lines the term (`{{Book folder | form=gid_name}}`). -/
+def Sheet.gidName (s : Sheet) : String := (s.gid.splitOn " — ").headD s.gid
+def Sheet.gidTerm (s : Sheet) : String := " — ".intercalate ((s.gid.splitOn " — ").drop 1)
+
 /-- The placement with the book's own scope (the cheat sheets' SCALE and Dist's `hud_scale` print it). -/
 def Sheet.scale (s : Sheet) : String := s!"{capitalised s.placement} ({s.scope})"
 
@@ -164,7 +169,7 @@ def physics : Book where
   volume := some 1
   sheet := some {
     reader := "Astrophysicist"
-    gid := "The Master Green’s Function — (∇²+k²)G = δ in relativistic field theory"
+    gid := "The Master Green’s Function — L_σ G_σ = δ as a response convention"
     levels := ["quantum-foam", "string-boundary", "nuclear", "atomic", "stellar", "galactic-disc", "galactic-halo", "galaxy-cluster", "cosmic-filaments", "cosmic-web", "observable-universe"]
     scope := "from the Planck scale to the cosmological"
     equation := some "master-helmholtz"
@@ -188,7 +193,7 @@ def complexSystems : Book where
   volume := some 1
   sheet := some {
     reader := "Network Researcher"
-    gid := "Scale-Invariant Propagator — G invariant under RG flow"
+    gid := "Scale-Invariant Propagator — G invariant under RG flow: a declared response form kept under coarse-graining, not an identity across substrates"
     levels := ["animal-swarm", "flock", "colony-roost", "human-group", "society-city", "regional-institutional", "geological", "planetary"]
     scope := "swarms, flocks and colonies, crowds, cities and regions, the Earth and the planet"
     equation := none
@@ -260,7 +265,7 @@ def consciousness : Book where
   volume := some 2
   sheet := some {
     reader := "Philosopher"
-    gid := "Conscious Percept Propagator Pole — threshold Tc (formal predicate; physical threshold open)"
+    gid := "Conscious Percept Propagator Pole — threshold Tc (formal predicate kernel-verified; physical threshold open-hypothesis)"
     levels := ["cellular-synaptic", "local-circuit", "whole-brain-cemi", "human-vertebrate"]
     scope := "the whole brain; the time axis from the Big Bang to the history of philosophy"
     equation := some "memory-convolution"
@@ -507,6 +512,9 @@ def values : List Value := [
 #guard law.sheet.map (·.scale) == some
   "Level 9 Society / City, Regional / Institutional and Civilisational / Solar (the national institutional field)"
 
+-- Every G-ID is a name and a term, one dash between them.
+#guard books.all (fun b => b.sheet.all fun s => (s.gid.splitOn " — ").length == 2)
+
 theorem books_numbered : books.map (·.number) = List.range 16 := by decide
 
 theorem spines_distinct : (books.map (·.spine)).Nodup := by decide
@@ -537,6 +545,7 @@ def toJson : Json :=
     ("folder", Json.str b.folder), ("pdf", Json.str b.pdf), ("title", Json.str b.title), ("spine", Json.str b.spine),
     ("volume", (b.volume.map fun v => Json.num v).getD Json.null),
     ("sheet", (b.sheet.map fun s => Json.mkObj [("reader", Json.str s.reader), ("gid", Json.str s.gid),
+      ("gid_name", Json.str s.gidName), ("gid_term", Json.str s.gidTerm),
       ("levels", Json.arr (s.levels.map Json.str).toArray), ("scope", Json.str s.scope),
       ("placement", Json.str s.placement), ("scale", Json.str s.scale),
       ("equation", str s.equation), ("line", str s.line), ("operator", Json.str s.operator),

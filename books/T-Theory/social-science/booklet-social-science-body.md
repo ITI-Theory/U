@@ -31,9 +31,9 @@ full sheet is the Gateway's (Book 1).
 Here the propagator is the response rule by which one situated embodied system changes the state of another: a
 dyadic coupling, a graph kernel, a geographic transmission function. Several objects, not yet one measured field.
 
-# II · The Social Propagator
+# II · {{Book social-science | form=gid_name}}
 
-**G-ID:** $G_{ij}$ as the interaction kernel between agents `open-hypothesis`:
+**G-ID:** {{Book social-science | form=gid_term}} `open-hypothesis`:
 
 {{Eq stochastic-update | where=none}}
 

@@ -31,9 +31,9 @@ The full sheet is the Gateway's (Book 1).
 Here the propagator is a disciplined way to ask what a sound does after it enters a listener: an impulse response,
 not a universal solvent for art.
 
-# II · Aesthetic Field Perturbation
+# II · {{Book music-arts | form=gid_name}}
 
-**G-ID:** the BRECVEMA impulse response to a musical stimulus `open-hypothesis`:
+**G-ID:** {{Book music-arts | form=gid_term}} `open-hypothesis`:
 
 {{Eq affect-response | where=none}}
 

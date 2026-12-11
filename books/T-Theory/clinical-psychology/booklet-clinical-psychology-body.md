@@ -30,9 +30,9 @@ The full sheet is the Gateway's (Book 1).
 
 Here the propagator asks how a person's state moves after a perturbation: a research question, not an assessment.
 
-# II · Trauma-Well Resolution
+# II · {{Book clinical-psychology | form=gid_name}}
 
-**G-ID:** escape probability from a somatic attractor basin `open-hypothesis`:
+**G-ID:** {{Book clinical-psychology | form=gid_term}} `open-hypothesis`:
 
 {{Eq escape-probability | where=none}}
 

@@ -156,7 +156,7 @@ local function level(body)
   return tostring(math.floor(l.coordinate))
 end
 
--- {{Book folder | form=title|gid|reader|placement|scale}}: a book of the series from TTLib (TTLib/data/books.json,
+-- {{Book folder | form=title|gid|gid_name|gid_term|reader|placement|scale}}: a book of the series from TTLib (TTLib/data/books.json,
 -- TTLib/Books/Series.lean), named by its folder under books/T-Theory; its title by default, never typed.
 local books
 local function book(body)
@@ -168,7 +168,7 @@ local function book(body)
     f:close()
   end
   local folder = body:match("^%s*Book%s+([%w%-]+)")
-  local form = body:match("form%s*=%s*(%w+)") or "title"
+  local form = body:match("form%s*=%s*([%w_]+)") or "title"
   local b = books[folder]
   if not b then error("ttlib.lua: no book in folder `" .. tostring(folder) .. "` in TTLib (TTLib/data/books.json)") end
   if form == "title" then return b.title end

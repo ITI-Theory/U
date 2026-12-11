@@ -34,8 +34,7 @@ The four-page cheat sheet for this volume summarises its claim, field notes, and
 
 # The Conscious Percept Propagator Pole
 
-**G-ID:** *Conscious Percept Propagator Pole: the threshold $T_c$ (formal
-predicate `kernel-verified`; physical threshold `open-hypothesis`)*
+**G-ID:** *{{Book philosophy | form=gid}}*
 
 Every book in the Fractal Programme opens with the same object seen from a
 different side: a Green's function, the response of a field at one place to a

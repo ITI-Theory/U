@@ -33,10 +33,9 @@ full sheet is the Gateway's (Book 1).
 "The same equation, every time" is a demand for a declared equation every time: which operator, which state space,
 which boundary, which observable. Sameness is not accepted by assertion.
 
-# II · The Scale-Invariant Propagator
+# II · {{Book complex-systems | form=gid_name}}
 
-**G-ID:** $G$ invariant under renormalisation-group flow, where invariance means a declared response form preserved
-under a specified coarse-graining, not an established identity across substrates `open-hypothesis`. A source $J$
+**G-ID:** {{Book complex-systems | form=gid_term}} `open-hypothesis`. A source $J$
 makes a response $\phi$ through a kernel: $\phi = G * J$.
 
 The volume works across the mesoscopic and collective levels: swarms, flocks and colonies, crowds, cities and

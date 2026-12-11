@@ -32,9 +32,9 @@ Not a physical claim about parliament, price or preference: the response grammar
 field (a policy, an argument, a shock, a tax, a judgment, a protest) changes the feasible trajectories of agents
 elsewhere.
 
-# II · The Unified Mandate Propagator
+# II · {{Book ppe | form=gid_name}}
 
-**G-ID:** cross-scale institutional coupling `interpretive`: one proposed response grammar across the three pillars
+**G-ID:** {{Book ppe | form=gid_term}} `interpretive`: one proposed response grammar across the three pillars
 of PPE, from the mind to the market. The zoom runs from the group and the city to the region and the
 civilisation: person, dyad, institution, market, state.
 

@@ -14,7 +14,7 @@ abstract: |
 
 # The Green Propagator
 
-**G-ID:** *Scale-Invariant Propagator — $G$ invariant under renormalisation-group flow, where invariance means preservation of a declared response form under specified coarse-graining, not an established physical identity across all substrates* `open-hypothesis`.
+**G-ID:** *{{Book complex-systems | form=gid}}* `open-hypothesis`.
 
 For complex-systems science, a propagator is a disciplined way to ask what a disturbance does after it enters a medium. In the simplest field-theoretic notation, a source $J$ produces a response $\phi$ through a kernel $G$: $\phi = G * J$, or, in a common spatial idealisation, {{Eq master-helmholtz}}. The same grammar appears in diffusion, wave propagation, linear response, network Green functions, seismic inversions, and susceptibility near critical points. The attraction of the Universal Somatic Field (USF) framework is that it treats this response grammar as the organising object of the programme `interpretive`.
 

@@ -33,9 +33,9 @@ sheet is the Gateway's (Book 1).
 Here the propagator is a software interface: given a state and a source, return the response; its contract is its
 type, its cost and its evidence label.
 
-# II · The Affective State Propagator
+# II · {{Book computer-science | form=gid_name}}
 
-**G-ID:** a computational kernel for agent field dynamics `derived-under-assumptions`, with its update:
+**G-ID:** {{Book computer-science | form=gid_term}} `derived-under-assumptions`, with its update:
 
 {{Eq linear-update | where=none}}
 

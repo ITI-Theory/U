@@ -32,9 +32,9 @@ The full sheet is the Gateway's (Book 1).
 In seismology this needs no import: a force couple, a moment tensor or an acoustic emission, read through what
 displacement is observed at $x$ and $t$ when the medium is perturbed at $x'$ and $t'$, is a Green's function.
 
-# II · The Tectonic Memory Propagator
+# II · {{Book geophysics | form=gid_name}}
 
-**G-ID:** fault-zone memory as a field pattern `open-hypothesis`. Its observed law is Gutenberg–Richter,
+**G-ID:** {{Book geophysics | form=gid_term}} `open-hypothesis`. Its observed law is Gutenberg–Richter,
 
 $$\log_{10} N(M) = a - bM,\qquad b \approx 1,$$
 

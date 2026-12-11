@@ -32,9 +32,9 @@ sheet is the Gateway's (Book 1).
 Economic disturbances propagate: a central-bank announcement, a margin change, a default cascade, a liquidity
 withdrawal. The propagator is a resolvent of adjustment, not an equilibrium oracle.
 
-# II · The Market Propagator
+# II · {{Book economics | form=gid_name}}
 
-**G-ID:** $G$ as the transmission of valuation `open-hypothesis`. Its line: Nash equilibria correspond to minima of
+**G-ID:** {{Book economics | form=gid_term}} `open-hypothesis`. Its line: Nash equilibria correspond to minima of
 $H$ **only for potential games**. The zoom runs from the group and the city to the civilisational economic landscape:
 market microstructure, institutional coordination, populations of players.
 

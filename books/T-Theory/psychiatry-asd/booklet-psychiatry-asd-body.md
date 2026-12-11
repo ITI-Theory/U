@@ -31,9 +31,9 @@ neurodivergence. The full sheet is the Gateway's (Book 1).
 Here the propagator is a disciplined question, not a machine that diagnoses from afar: if a perturbation enters a
 living affective system here, what pattern of response appears there?
 
-# II · The Pre-Verbal Manifold
+# II · {{Book psychiatry-asd | form=gid_name}}
 
-**G-ID:** structural encoding of early life experience `open-hypothesis`; the earlier the modification, the more of
+**G-ID:** {{Book psychiatry-asd | form=gid_term}} `open-hypothesis`; the earlier the modification, the more of
 the coupling it shapes:
 
 {{Eq developmental-weight | where=none}}

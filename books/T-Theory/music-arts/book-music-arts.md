@@ -29,7 +29,7 @@ abstract: |
 
 # The Green Propagator
 
-**G-ID:** *Aesthetic Field Perturbation — BRECVEMA impulse response to musical stimulus*, `open-hypothesis`. In this book the Green propagator is not a mysterious universal solvent for art. It is a disciplined way of asking a familiar music-psychological question: if a listener is perturbed by a pulse, sonority, remembered song, expectation, image, or judgement, what kind of response does the body-field produce, how long does it last, and what route does it take through affective state space?
+**G-ID:** *{{Book music-arts | form=gid}}*, `open-hypothesis`. In this book the Green propagator is not a mysterious universal solvent for art. It is a disciplined way of asking a familiar music-psychological question: if a listener is perturbed by a pulse, sonority, remembered song, expectation, image, or judgement, what kind of response does the body-field produce, how long does it last, and what route does it take through affective state space?
 
 The volume works mainly across {{Book music-arts | form=placement}}: the human organism at the scale of auditory stimulus, bodily response, memory, social coupling, and reportable affect. Where the text speaks about film, installation, projection, or [T]-Theory art practice, it remains at the same human scale unless explicitly marked as a cultural or collective extension. Claims about musical structure are usually `interpretive`; claims about the specific Soma Machine MVP are `derived-under-assumptions` as design commitments; the exploratory music-affect run is `empirical-result` only in the limited pilot sense reported by the source paper.
 

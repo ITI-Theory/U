@@ -58,6 +58,8 @@
     "stellar-cluster"],
    "invariant":
    "One response grammar across physical, somatic, and collective scales",
+   "gid_term": "G(x,x’) at the Hubble scale",
+   "gid_name": "The Universal Propagator",
    "gid": "The Universal Propagator — G(x,x’) at the Hubble scale",
    "gap":
    "Traditional AI and psychology often model valuation and limbic dynamics separately from field response.",
@@ -100,8 +102,9 @@
     "cosmic-web",
     "observable-universe"],
    "invariant": "Propagator form under stated scale-map assumptions",
-   "gid":
-   "The Master Green’s Function — (∇²+k²)G = δ in relativistic field theory",
+   "gid_term": "L_σ G_σ = δ as a response convention",
+   "gid_name": "The Master Green’s Function",
+   "gid": "The Master Green’s Function — L_σ G_σ = δ as a response convention",
    "gap":
    "Standard physics does not treat first-person experience as an operationally measured field variable.",
    "equation": "master-helmholtz"},
@@ -139,7 +142,11 @@
     "geological",
     "planetary"],
    "invariant": "Typed proofs preserve declared field constraints",
-   "gid": "Scale-Invariant Propagator — G invariant under RG flow",
+   "gid_term":
+   "G invariant under RG flow: a declared response form kept under coarse-graining, not an identity across substrates",
+   "gid_name": "Scale-Invariant Propagator",
+   "gid":
+   "Scale-Invariant Propagator — G invariant under RG flow: a declared response form kept under coarse-graining, not an identity across substrates",
    "gap":
    "Complex systems science has many recurring patterns but no settled law tying every case to one field.",
    "equation": null},
@@ -199,6 +206,8 @@
     "species-stellar",
     "stellar-cluster"],
    "invariant": "Structure-preserving maps between scale-indexed field spaces",
+   "gid_term": "category-theoretic propagator between field spaces",
+   "gid_name": "Functorial Green’s Function",
    "gid":
    "Functorial Green’s Function — category-theoretic propagator between field spaces",
    "gap":
@@ -231,6 +240,8 @@
    ["molecular", "cellular-synaptic", "local-circuit", "whole-brain-cemi"],
    "invariant":
    "Synchronized local activity can be modelled as a shared macroscopic field",
+   "gid_term": "macroscopic field from synchronised neural firing",
+   "gid_name": "The Cortical EMF Propagator",
    "gid":
    "The Cortical EMF Propagator — macroscopic field from synchronised neural firing",
    "gap":
@@ -270,8 +281,11 @@
     "human-vertebrate"],
    "invariant":
    "One response grammar across eras: the parameters drift, the form of the kernel does not",
+   "gid_term":
+   "threshold Tc (formal predicate kernel-verified; physical threshold open-hypothesis)",
+   "gid_name": "Conscious Percept Propagator Pole",
    "gid":
-   "Conscious Percept Propagator Pole — threshold Tc (formal predicate; physical threshold open)",
+   "Conscious Percept Propagator Pole — threshold Tc (formal predicate kernel-verified; physical threshold open-hypothesis)",
    "gap":
    "Physical description gives structure; it is silent on what that structure is like from the inside, and on when a system has a unified point of view.",
    "equation": "memory-convolution"},
@@ -307,6 +321,8 @@
     "flock",
     "human-group"],
    "invariant": "Typed proofs preserve declared constraints inside the model",
+   "gid_term": "computational kernel for agent field dynamics",
+   "gid_name": "Affective State Propagator",
    "gid":
    "Affective State Propagator — computational kernel for agent field dynamics",
    "gap":
@@ -338,6 +354,8 @@
    "line": null,
    "levels": ["whole-brain-cemi", "human-vertebrate", "dyad", "human-group"],
    "invariant": "A stimulus couples through multiple affective pathways",
+   "gid_term": "BRECVEMA impulse response to musical stimulus",
+   "gid_name": "Aesthetic Field Perturbation",
    "gid":
    "Aesthetic Field Perturbation — BRECVEMA impulse response to musical stimulus",
    "gap":
@@ -371,6 +389,8 @@
    "levels": ["whole-brain-cemi", "human-vertebrate", "dyad"],
    "invariant":
    "The person is not identical with the attractor landscape they traverse",
+   "gid_term": "escape probability from a somatic attractor basin",
+   "gid_name": "Trauma-Well Resolution",
    "gid":
    "Trauma-Well Resolution — escape probability from a somatic attractor basin",
    "gap":
@@ -403,6 +423,8 @@
    "levels":
    ["cellular-synaptic", "whole-brain-cemi", "human-vertebrate", "dyad"],
    "invariant": "Structural modifications may be persistent yet transformable",
+   "gid_term": "structural encoding of early life experience",
+   "gid_name": "The Pre-Verbal Manifold",
    "gid":
    "The Pre-Verbal Manifold — structural encoding of early life experience",
    "gap":
@@ -434,6 +456,8 @@
    "line": null,
    "levels": ["dyad", "human-group", "society-city", "regional-institutional"],
    "invariant": "Rapport structure may persist across group sizes",
+   "gid_term": "Gᵢⱼ as the interaction kernel between agents",
+   "gid_name": "The Social Propagator",
    "gid":
    "The Social Propagator — Gᵢⱼ as the interaction kernel between agents",
    "gap":
@@ -465,6 +489,8 @@
    "levels": ["geological", "planetary", "orbital-system"],
    "invariant":
    "Fault geometry can be modelled as storing past rupture constraints",
+   "gid_term": "fault zone memory as field pattern",
+   "gid_name": "Tectonic Memory Propagator",
    "gid": "Tectonic Memory Propagator — fault zone memory as field pattern",
    "gap":
    "Geophysics models rupture and memory, but the proposed bridge to somatic field language remains untested.",
@@ -498,6 +524,8 @@
    "levels": ["society-city", "regional-institutional", "civilisational-solar"],
    "invariant":
    "Rights are read as intended invariants under institutional deformation",
+   "gid_term": "topological stability of the legal landscape",
+   "gid_name": "The Rights Invariant",
    "gid": "The Rights Invariant — topological stability of the legal landscape",
    "gap":
    "Legal theory has many accounts of rights and power, but not a settled topological model of their stability.",
@@ -533,6 +561,8 @@
     "regional-institutional",
     "civilisational-solar"],
    "invariant": "One proposed response grammar across the three pillars of PPE",
+   "gid_term": "cross-scale institutional coupling",
+   "gid_name": "The Unified Mandate Propagator",
    "gid": "The Unified Mandate Propagator — cross-scale institutional coupling",
    "gap":
    "PPE lacks a single formal bridge connecting subjective well-being, market signals, and institutional rules.",
@@ -568,6 +598,8 @@
     "regional-institutional",
     "civilisational-solar"],
    "invariant": "Valuation signals may preserve structure across trades",
+   "gid_term": "G as the transmission of valuation",
+   "gid_name": "The Market Propagator",
    "gid": "The Market Propagator — G as the transmission of valuation",
    "gap":
    "Some economic models idealize rational agency and under-model panic, exuberance, and herd behavior.",

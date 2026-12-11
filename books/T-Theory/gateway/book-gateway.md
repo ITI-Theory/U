@@ -12,7 +12,7 @@ csl: ../../paper/apa-7th.csl
 
 # The Green Propagator
 
-**G-ID:** *The Universal Propagator -- $G(x,x')$ at the Hubble scale* (`derived-under-assumptions`)
+**G-ID:** *{{Book gateway | form=gid}}* (`derived-under-assumptions`)
 
 The Green Propagator answers the most basic question a field theory can ask: if something happens here, what is felt there? In this Gateway book it is the invisible thread connecting every chapter, from the vibration of a guitar string to the emotional state of a person in crisis to the expansion of the observable universe. You do not need the mathematics to feel the idea. Look for moments when very different things behave with the same response grammar: a disturbance, a medium, a delay, a shape of return. That sameness is the propagator at work, but the book will distinguish carefully between analogy, mathematical co-identification under stated assumptions, simulation, and empirical result.
 

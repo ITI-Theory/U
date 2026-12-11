@@ -32,9 +32,9 @@ full sheet is the Gateway's (Book 1).
 At neural scale the propagator asks how a perturbation in one part of the system shapes the response elsewhere:
 an impulse response, estimated by perturbing, not a substance.
 
-# II · The Cortical EMF Propagator
+# II · {{Book neuroscience | form=gid_name}}
 
-**G-ID:** the macroscopic field from synchronised neural firing `open-hypothesis`. The zoom note is narrow: from
+**G-ID:** {{Book neuroscience | form=gid_term}} `open-hypothesis`. The zoom note is narrow: from
 molecules and synapses through local circuits to the whole brain's electromagnetic field, the levels of oscillatory
 assemblies and limbic-cortical loops.
 

@@ -28,7 +28,7 @@ abstract: |
 
 # The Green Propagator
 
-**G-ID:** *Clinical Operator Propagator — resolvent of the Hopfield Hamiltonian in the clinical regime* `open-hypothesis`. In psychiatry, a propagator should not be heard as a machine that diagnoses a person from afar. It is a disciplined question: if a perturbation enters a living affective system here, what pattern of response appears there? The clinical operator propagator is the book's name for the response grammar that maps an input — sensory demand, social timing, bodily memory, threat cue, therapeutic relationship, exhaustion, medication state, movement, sleep loss, music, or safety — onto an evolving field state. The mathematical shorthand is the resolvent of a Hopfield-type Hamiltonian, but the psychiatric meaning is simpler: the same person can be understood not only by symptoms, but by transition costs, synchronisation bandwidth, and the accessibility of regions of experience.
+**G-ID:** *{{Book psychiatry-asd | form=gid}}* `open-hypothesis`. In psychiatry, a propagator should not be heard as a machine that diagnoses a person from afar. It is a disciplined question: if a perturbation enters a living affective system here, what pattern of response appears there? The book reads that grammar through clinical operators, the rules that map an input — sensory demand, social timing, bodily memory, threat cue, therapeutic relationship, exhaustion, medication state, movement, sleep loss, music, or safety — onto an evolving field state; the pre-verbal manifold is the structure early life lays into those rules. The mathematical shorthand is the resolvent of a Hopfield-type Hamiltonian, but the psychiatric meaning is simpler: the same person can be understood not only by symptoms, but by transition costs, synchronisation bandwidth, and the accessibility of regions of experience.
 
 The zoom note is deliberately narrow. This book works chiefly across {{Book psychiatry-asd | form=placement}}: pre-verbal development, nervous-system regulation, whole-person affect, and the dyadic encounter. It occasionally points to tissue-scale substrate and culture-scale service design, but it does not ask readers to accept cosmological claims in order to use the clinical vocabulary. The programme's claim here is a modelling proposal, not a medical conclusion `open-hypothesis`.
 
@@ -530,7 +530,7 @@ This is the point at which a book on rewiring should end: not with a technique, 
 
 | Claim | Label | Source |
 |---|---|---|
-| The clinical operator propagator is this book's field-specific reading of response dynamics, not a diagnostic instrument. | `open-hypothesis` | This volume, Green Propagator |
+| The clinical operators are this book's field-specific reading of response dynamics, not a diagnostic instrument. | `open-hypothesis` | This volume, Green Propagator |
 | FM-HN reduces to baseline parameters at zero limbic modulation in `LimbicHopfield.correspondence_principle`. | `kernel-verified` | `paper/proofs/LimbicHopfield.lean` |
 | Stress raises effective temperature within the definitions of `LimbicHopfield.lean`. | `kernel-verified` | `paper/proofs/LimbicHopfield.lean` |
 | ASC as high specificity / high beta / narrow Arnold tongue is a model of some autistic dynamics, not a clinical ontology. | `open-hypothesis` | Autism/CPTSD operator paper; this volume |

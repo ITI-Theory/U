@@ -14,7 +14,7 @@ abstract: |
 
 # The Green Propagator
 
-**G-ID:** *The Rapport Propagator — social interaction kernel for coordination and contagion waves* `open-hypothesis`. In this book the propagator is the response rule by which one situated embodied system changes the state of another. At the interpersonal scale it is the proposed dyadic coupling operator between two soma-fields; at the group scale it becomes a graph or spatial kernel; at the cultural scale it becomes a geographic transmission function. The same word therefore covers several mathematical objects, and the book will not pretend that this is already one measured physical field. The disciplined claim is that each object can be written as an impulse-response or coupling operator and then compared with data.
+**G-ID:** *{{Book social-science | form=gid}}* `open-hypothesis`. In this book the propagator is the response rule by which one situated embodied system changes the state of another. At the interpersonal scale it is the proposed dyadic coupling operator between two soma-fields; at the group scale it becomes a graph or spatial kernel; at the cultural scale it becomes a geographic transmission function. The same word therefore covers several mathematical objects, and the book will not pretend that this is already one measured physical field. The disciplined claim is that each object can be written as an impulse-response or coupling operator and then compared with data.
 
 Zoom note: the book works across {{Book social-science | form=placement}}: embodied persons in dyads and small groups, communities and organisations, and regional culture and institutional fields `interpretive`.
 
@@ -125,7 +125,7 @@ A cross-cultural experiment would be harder. Interaction norms differ: eye conta
 
 Measurement also raises privacy concerns. Physiological synchrony data can reveal stress, attraction, discomfort, exclusion, or health status. A social field science must not become workplace surveillance or automated ranking of relational competence. If the programme is used in organisations, it needs consent, aggregation, task relevance, and safeguards against individual scoring. The evidence label should travel with an ethics label `interpretive`.
 
-The best version of the rapport propagator, then, is not a claim that society has finally been reduced to oscillators. It is a formal invitation: specify the oscillatory processes, estimate the coupling, respect the meaning of the interaction, distinguish synchrony from goodness, and test whether the operator predicts something that existing rapport measures do not. If it does, social science gains a useful bridge between body and relation. If it does not, the metaphor should be retired or narrowed `open-hypothesis`.
+The best version of the rapport propagator (the social propagator between two people), then, is not a claim that society has finally been reduced to oscillators. It is a formal invitation: specify the oscillatory processes, estimate the coupling, respect the meaning of the interaction, distinguish synchrony from goodness, and test whether the operator predicts something that existing rapport measures do not. If it does, social science gains a useful bridge between body and relation. If it does not, the metaphor should be retired or narrowed `open-hypothesis`.
 
 # Networks, Geography, and Organisational Coordination
 
@@ -570,7 +570,7 @@ Society is not a pendulum clock, a flock, a magnet, or a neural network. It is m
 
 | Claim | Label | Source |
 |---|---|---|
-| The Rapport Propagator is a proposed social interaction kernel for dyadic and group coupling. | `open-hypothesis` | This volume; social-intelligence paper |
+| The Social Propagator, $G_{ij}$, is a proposed interaction kernel for dyadic and group coupling; between two people it is the rapport propagator. | `open-hypothesis` | This volume; social-intelligence paper |
 | The book works mainly across {{Book social-science | form=placement}}, from dyads to regional/institutional fields. | `interpretive` | Universal Somatic Field scale language; this volume |
 | Hopfield energy and Langevin notation provide the finite affective model imported into social readings. | `kernel-verified` | Soma-Field paper; synthesis paper |
 | Rapport as Huygens/Kuramoto-like locking is a structured modelling proposal, not a completed empirical identity. | `open-hypothesis` | social-intelligence paper; Kuramoto literature |

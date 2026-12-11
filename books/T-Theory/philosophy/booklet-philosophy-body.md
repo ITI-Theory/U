@@ -33,9 +33,9 @@ of a field at one place to a disturbance at another. The full sheet is the Gatew
 Here the object is a threshold: below it a field propagates without a point of view; above it, the programme says,
 it is organised enough that there is something it is like to be it.
 
-# II · The Conscious Percept Propagator Pole
+# II · {{Book philosophy | form=gid_name}}
 
-**G-ID:** the threshold $T_c$, a formal predicate `kernel-verified` and a physical threshold `open-hypothesis`. The
+**G-ID:** {{Book philosophy | form=gid_term}}. The
 Lean surface holds a theorem about it, and the theorem is true: a real number is less than $\sqrt2$ or not.
 Everything else the threshold is meant to mean has to be found elsewhere: in measurement, in argument, in the
 history of how ideas about minds and fields were received. **That gap between what is proved and what is meant is

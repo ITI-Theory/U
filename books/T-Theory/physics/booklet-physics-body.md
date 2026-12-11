@@ -33,10 +33,9 @@ sheet is the Gateway's (Book 1).
 A Green-function response form, not a single identical physical medium `interpretive`: each scale is its own
 operator, domain, source and boundary condition.
 
-# II · The Green Propagator
+# II · {{Book physics | form=gid_name}}
 
-**G-ID:** the Master Green's Function, $L_\sigma G_\sigma = \delta$ as a response convention
-`derived-under-assumptions`: the response kernel of a linearised operator at scale $\sigma$, with its boundary
+**G-ID:** {{Book physics | form=gid_term}} `derived-under-assumptions`: the response kernel of a linearised operator at scale $\sigma$, with its boundary
 conditions; not a metaphor for connectedness.
 
 The Helmholtz, retarded, Feynman, Euclidean and resolvent Green functions are not interchangeable: the retarded
