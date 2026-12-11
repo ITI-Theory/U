@@ -44,7 +44,7 @@ def row : Method.Row where
     ⟨"the lowest eigenvalue is 0 for every network", .lean ``Fishing.Networks.lowest_is_zero⟩,
     ⟨"zero eigenvalues count the components",
       .lean ``SimpleGraph.card_connectedComponent_eq_finrank_ker_toLin'_lapMatrix⟩,
-    ⟨"SQ means λ₂ (or λ₁ counted from λ₀)", .open_ "the cheatsheet's index: AUTHOR"⟩,
+    ⟨"SQ means λ₂ (or λ₁ counted from λ₀)", .assumed "the author's decision, 1 Dec (ISS-126): SQ = λ₂, the Fiedler value, as the cheatsheet (VI) now writes it"⟩,
     ⟨"a community's trust network is a graph with diffusive coupling", .open_ "interpretive"⟩]
   prediction := "SQ is 0 for a split community and grows with its weakest bridge (Cheeger's bound)"
   disconfirmation := "a connected community with SQ = 0, or synchronisation rates not ordered by λ₂ (rule 3)"

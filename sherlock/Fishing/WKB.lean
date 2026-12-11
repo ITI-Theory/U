@@ -20,13 +20,16 @@ The cheatsheet (III): "WKB tunnelling amplitude: P ≈ exp(-(2/ħ_geo) ∫ √(V
 2. `cheatsheet_drops_mass`: the cheatsheet's formula has √(V - E), not √(2m(V - E)): its exponent is √2
    smaller, so the two agree only if m = 1/2. One of them must change, and QUANT-EXP-1's numbers follow
    the Lean.
-3. exp(-2S) is a transmission probability (the square of an amplitude e^{-S}); both the Lean's name and the
-   cheatsheet's word "amplitude" say otherwise. Recorded, not proved.
+   The cheatsheet now carries the 2m (ISS-130); the theorem stays as the control on the old formula.
+3. `probability_is_square`: exp(-2S) is a transmission probability, the square of the amplitude e^{-S}; the Lean
+   names it `wkbProbability` and the documents say "probability" (ISS-130).
 
 And a reuse (COID-PREVERBAL-1): the cheatsheet's pre-verbal manifold (VII: "large k, rapid memory decay")
 rests on the memory kernel's decay e^{-kvτ}; the master equation as written does not decay in time
-(`Fishing.KleinGordon.kernel_not_mode`), so the claim needs the damping term KG-1 asks for.
-Evidence labels: 1-2 `kernel-verified`; 3 a reading.
+(`Fishing.KleinGordon.kernel_not_mode`). The author decided (9 Dec) that the body's memory is damped; its decay
+time is 1/(kv) at critical damping (`Fishing.KleinGordon.kernel_critical`) and, overdamped, at most γ/(kv)²
+(`Fishing.KleinGordon.slowRate_bounds`): still shorter at large k.
+Evidence labels: 1-3 `kernel-verified`.
 -/
 
 open Real SomaField.LimbicTunnel
@@ -50,6 +53,13 @@ theorem action_integral (p : BarrierParam) :
     integral_pow, intervalIntegral.integral_const]
   unfold wkbAction
   norm_num
+
+/-- 3. The Lean's Θ(W) is the square of the WKB amplitude e^{-S(W)}: a probability. -/
+theorem probability_is_square (W : ℝ) : wkbProbability W = Real.exp (-wkbAction W) ^ 2 := by
+  unfold wkbProbability
+  rw [sq, ← Real.exp_add]
+  congr 1
+  ring
 
 /-- 2. Without the 2m, the exponent differs for every positive barrier. -/
 theorem cheatsheet_drops_mass {W : ℝ} (hW : 0 < W) :
@@ -75,7 +85,7 @@ def row : Method.Row where
     ⟨"the Lean's action is the integral", .lean ``Fishing.WKB.action_integral⟩,
     ⟨"m = ħ = 1", .assumed "the Lean's units; ħ_geo is not given a value"⟩,
     ⟨"E = 0, the well's bottom (the instanton's exponent)", .assumed "standard for the splitting; the zero-point energy shifts the turning points"⟩,
-    ⟨"exp(-2S) is called an amplitude", .open_ "it is a probability (|e^{-S}|²): rename in the Lean and the cheatsheet"⟩]
+    ⟨"exp(-2S) is a probability, the square of the amplitude e^{-S}", .lean ``Fishing.WKB.probability_is_square⟩]
   prediction := "the tunnelling rate falls as exp(-(8/3)√(2W)): at W = 8, 10, 12 as QUANT-EXP-1 uses"
   disconfirmation := "QUANT-EXP-1's exact simulation departing from the WKB exponent at large W (rule 3)"
   negativeControl := ⟨"the cheatsheet's formula, without 2m, gives another exponent", .lean ``Fishing.WKB.cheatsheet_drops_mass⟩
@@ -88,7 +98,9 @@ def preverbal : Method.Row where
   signature := [(.units, "τₘ = 1/(kv), a time")]
   imported := "pre-verbal material decays fast because its k is large"
   assumptions := [
-    ⟨"the master equation decays in time", .open_ "it does not (KG-1): the kernel is not a mode; a damping term is needed (AUTHOR, ISS-126)"⟩,
+    ⟨"memory decays in real time", .lean ``Fishing.KleinGordon.damped_envelope⟩,
+    ⟨"the body's equation has the damping term", .assumed "the author's decision, 9 Dec (ISS-130): damped for the body's memory (KG-1)"⟩,
+    ⟨"the decay is faster at large k: overdamped, the slow rate is at least (kv)²/γ", .lean ``Fishing.KleinGordon.slowRate_bounds⟩,
     ⟨"pre-verbal material sits at large k", .open_ "interpretive (P18)"⟩]
   prediction := "memory for pre-verbal events fades on the time τₘ = 1/(kv) of its scale"
   disconfirmation := "with damping added, a decay time that does not grow as k falls (rule 3)"
@@ -98,5 +110,6 @@ def preverbal : Method.Row where
 
 #print axioms action_integral
 #print axioms cheatsheet_drops_mass
+#print axioms probability_is_square
 
 end Fishing.WKB

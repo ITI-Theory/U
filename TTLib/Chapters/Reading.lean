@@ -334,7 +334,8 @@ ISS-142 and ISS-130's kernel decision (9 Dec): as a memory in real time the kern
 `γ ∂ₜΦ` added, with `τₘ = 2/γ` (`Fishing.KleinGordon.damped_solves`, `damped_envelope`). Each floor's `γ` is read off
 its own response time, registry/levels' `response_time` (sourced per floor, its basis named there): `γ = 2/τ`. That
 reading is interpretive (the floor's response time taken as its memory time); what follows is proved: after one
-response time a floor's memory has fallen to at most `1/e`. -/
+response time a floor's ringing (underdamped) memory has fallen to at most `1/e`. Overdamped, the slow mode lasts
+longer, up to `γ/(kv)²` (`Fishing.KleinGordon.slowRate_bounds`). -/
 
 /-- Each floor's response time, as the power of ten in seconds (registry/levels/<id>.yaml `response_time`). -/
 def floorResponseExp : String → ℤ
@@ -369,7 +370,8 @@ def cDamping : Claim where
   id := "Reading.damping"
   text := "The damping per floor (ISS-142): each floor's γ read off its own response time, γ = 2/τ (an interpretive \
     reading of the registry's sourced times); then the memory time 2/γ is the floor's response time, and after one \
-    response time the damped memory has fallen to at most 1/e, at any frequency."
+    response time the ringing (underdamped) memory has fallen to at most 1/e, at any frequency; overdamped, the slow \
+    mode lasts longer, up to γ/(kv)²."
   statement := ∀ f : String, 2 / floorDamping f = floorTau f ∧
     ∀ Ω : ℝ, |Fishing.KleinGordon.damped (floorDamping f) Ω (floorTau f)| ≤ Real.exp (-1)
 

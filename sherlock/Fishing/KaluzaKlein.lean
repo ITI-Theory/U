@@ -126,7 +126,7 @@ def row : Method.Row where
     ⟨"the stationary (Helmholtz) k is a frequency ω/v, not the mass", .lean ``Fishing.KaluzaKlein.two_signs⟩,
     ⟨"the field across D8 meets the walls with zero slope", .lean ``Fishing.KaluzaKlein.segment_walls⟩,
     ⟨"which fields cross D8 (the bulk) and which stay on the walls",
-      .open_ "recommended (ISS-126): EM and matter on the walls, as IV and Hořava-Witten have it; gravity and the limbic field across D8. AUTHOR"⟩,
+      .assumed "the author's decision, 1 Dec (ISS-126): EM and matter on the walls, as IV and Hořava-Witten have it; gravity and the limbic field across D8; the mind side reads D5-11 as state coordinates"⟩,
     ⟨"the gauge field is g_{μ5}, Maxwell from 5D Einstein", .cited "Kaluza 1921; Klein 1926; not formalised"⟩,
     ⟨"R is below the torsion-balance bound",
       .open_ "if gravity is in the bulk, R is below tens of microns (Eöt-Wash, Lee et al. 2020); the cheatsheet puts D5-8 at somatic scales"⟩]

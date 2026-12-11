@@ -88,7 +88,7 @@ theorem softmax_vanishes {n : ℕ} (z : Fin n → ℝ) {i j : Fin n} (h : z i < 
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hexp
     (fun β => LimbicHopfield.softmax_nonneg β z i) (fun β => softmax_le β z i j)
 
-/-! ## 3. Eleven dimensions; the limbic axis; the tunnelling amplitude -/
+/-! ## 3. Eleven dimensions; the limbic axis; the tunnelling probability -/
 
 /-- "`dx/dt = -V'(x) = -4Wx(x² - 1) < 0` for `x ∈ (-1, 0)`" (§6.3): below the barrier the flow runs
     to the trauma well. -/
@@ -97,7 +97,7 @@ theorem trauma_flow {W x : ℝ} (hW : 0 < W) (h1 : -1 < x) (h0 : x < 0) :
   have : 0 < x * (x ^ 2 - 1) := by nlinarith
   nlinarith
 
-/-- "`Θ(W) = exp(-8√(2W)/3) > 0`" (11, 12) is `LimbicTunnel`'s WKB amplitude. -/
+/-- "`Θ(W) = exp(-8√(2W)/3) > 0`" (11, 12) is `LimbicTunnel`'s WKB tunnelling probability. -/
 theorem theta_is_wkb (W : ℝ) :
     SomaField.LimbicTunnel.wkbProbability W = Real.exp (-(8 * Real.sqrt (2 * W) / 3)) := by
   unfold SomaField.LimbicTunnel.wkbProbability SomaField.LimbicTunnel.wkbAction
@@ -170,7 +170,7 @@ instance : Witness cEleven :=
 def cTrauma : Claim where
   id := "P11.6.3"
   text := "The trauma attractor: dx/dt = -V'(x) = -4Wx(x² - 1) < 0 for x ∈ (-1, 0); the tunnelling \
-    amplitude Θ(W) = exp(-8√(2W)/3) > 0 for every W > 0."
+    probability Θ(W) = exp(-8√(2W)/3) > 0 for every W > 0."
   statement := (∀ W x : ℝ, 0 < W → -1 < x → x < 0 → -(4 * W * x * (x ^ 2 - 1)) < 0) ∧
     ∀ W : ℝ, 0 < Real.exp (-(8 * Real.sqrt (2 * W) / 3))
 

@@ -34,8 +34,13 @@ records it as cited, open.
 
 5. The extension (the author, 9 Dec, ISS-130: C, both): with a damping term γ∂ₜ the rest mode
    e^{-γt/2}cos(Ωt) solves the equation (`damped_solves`) and fades within e^{-t/τₘ}, τₘ = 2/γ (`damped_envelope`).
+   `kernel_critical`: at critical damping γ = 2kv the memory kernel e^{-kvt} is itself a mode, so the cheatsheet's
+   τₘ = 1/(kv) is the damped τₘ = 2/γ exactly then.
+6. `slowMode_solves`, `slowRate_bounds`, `slowRate_zero` (the author, 11 Dec, ISS-130: γ free): overdamped, the slow
+   mode's memory time lies between γ/(2(kv)²) and γ/(kv)², and at k = 0 it is permanent. τₘ = 1/(kv) is the
+   shortest, at critical damping.
 
-Evidence labels: 1-5 `kernel-verified` statements about these functions. Which equation the programme means: both, the
+Evidence labels: 1-6 `kernel-verified` statements about these functions. Which equation the programme means: both, the
 author decided (9 Dec): the Euclidean reading for the field theory, the damped one for the body's real-time memory.
 -/
 
@@ -199,6 +204,72 @@ theorem damped_envelope (γ Ω t : ℝ) : |damped γ Ω t| ≤ Real.exp (-(γ / 
   rw [abs_mul, abs_of_pos (Real.exp_pos _)]
   exact mul_le_of_le_one_right (Real.exp_pos _).le (Real.abs_cos_le_one _)
 
+/-- 5c. At critical damping γ = 2kv the damped rest mode is the memory kernel e^{-kvt}, and it solves
+    φ'' + γφ' + (kv)²φ = 0: τₘ = 1/(kv) and τₘ = 2/γ agree exactly when γ = 2kv. -/
+theorem kernel_critical (k v t : ℝ) :
+    damped (2 * (k * v)) 0 t = kernel k v t ∧
+      damped'' (2 * (k * v)) 0 t + 2 * (k * v) * damped' (2 * (k * v)) 0 t +
+        (k * v) ^ 2 * damped (2 * (k * v)) 0 t = 0 := by
+  refine ⟨?_, damped_solves _ _ k v t (by ring)⟩
+  unfold damped kernel
+  rw [zero_mul, Real.cos_zero, mul_one]
+  congr 1
+  ring
+
+/-! ## 6. The overdamped slow mode (the author's decision, 11 Dec, ISS-130: γ free, P10 corrected)
+
+For γ ≥ 2kv the rest mode does not ring: φ = e^{-st} with s² - γs + (kv)² = 0. Its slow root
+s = γ/2 - √(γ²/4 - (kv)²) lies between (kv)²/γ and 2(kv)²/γ, so the memory time 1/s lies between γ/(2(kv)²) and
+γ/(kv)²: overdamped, a small k still remembers long, and at k = 0 forever. -/
+
+/-- The slow decay rate of the overdamped rest mode. -/
+noncomputable def slowRate (γ k v : ℝ) : ℝ := γ / 2 - Real.sqrt (γ ^ 2 / 4 - (k * v) ^ 2)
+
+/-- The overdamped rest mode, e^{-st}. -/
+noncomputable def slowMode (γ k v t : ℝ) : ℝ := Real.exp (-(slowRate γ k v) * t)
+
+theorem slowMode_d1 (γ k v t : ℝ) :
+    HasDerivAt (slowMode γ k v) (-(slowRate γ k v) * slowMode γ k v t) t := by
+  have h := ((hasDerivAt_id t).const_mul (-(slowRate γ k v))).exp
+  simp only [id_eq, mul_one] at h
+  unfold slowMode
+  convert h using 1
+  ring
+
+theorem slowMode_d2 (γ k v t : ℝ) :
+    HasDerivAt (fun t => -(slowRate γ k v) * slowMode γ k v t)
+      (-(slowRate γ k v) * (-(slowRate γ k v) * slowMode γ k v t)) t :=
+  (slowMode_d1 γ k v t).const_mul _
+
+/-- 6a. Overdamped (γ ≥ 2kv), e^{-st} solves φ'' + γφ' + (kv)²φ = 0. -/
+theorem slowMode_solves {γ k v : ℝ} (h : (k * v) ^ 2 ≤ γ ^ 2 / 4) (t : ℝ) :
+    -(slowRate γ k v) * (-(slowRate γ k v) * slowMode γ k v t) +
+      γ * (-(slowRate γ k v) * slowMode γ k v t) + (k * v) ^ 2 * slowMode γ k v t = 0 := by
+  have hs : Real.sqrt (γ ^ 2 / 4 - (k * v) ^ 2) ^ 2 = γ ^ 2 / 4 - (k * v) ^ 2 :=
+    Real.sq_sqrt (by linarith)
+  unfold slowRate
+  linear_combination (slowMode γ k v t) * hs
+
+/-- 6b. The slow rate lies between (kv)²/γ and 2(kv)²/γ: the memory time between γ/(2(kv)²) and γ/(kv)². -/
+theorem slowRate_bounds {γ k v : ℝ} (hγ : 0 < γ) (h : (k * v) ^ 2 ≤ γ ^ 2 / 4) :
+    (k * v) ^ 2 / γ ≤ slowRate γ k v ∧ slowRate γ k v ≤ 2 * (k * v) ^ 2 / γ := by
+  unfold slowRate
+  set S := Real.sqrt (γ ^ 2 / 4 - (k * v) ^ 2) with hS
+  have hS0 : 0 ≤ S := Real.sqrt_nonneg _
+  have hS2 : S ^ 2 = γ ^ 2 / 4 - (k * v) ^ 2 := Real.sq_sqrt (by linarith)
+  have hSle : S ≤ γ / 2 := by nlinarith [sq_nonneg (k * v)]
+  constructor
+  · rw [div_le_iff₀ hγ]
+    nlinarith [sq_nonneg (γ / 2 - S)]
+  · rw [le_div_iff₀ hγ]
+    nlinarith [mul_nonneg hS0 (sub_nonneg.2 hSle)]
+
+/-- 6c. At k = 0 the slow rate is zero: the memory is permanent. -/
+theorem slowRate_zero {γ : ℝ} (hγ : 0 ≤ γ) (v : ℝ) : slowRate γ 0 v = 0 := by
+  unfold slowRate
+  rw [show γ ^ 2 / 4 - (0 * v) ^ 2 = (γ / 2) ^ 2 by ring, Real.sqrt_sq (by linarith)]
+  ring
+
 /-- 4. Swapped: the equation decays in space (the gravity catch) and rings in time, while the
     memory kernel, a decay in time, is not one of its solutions. -/
 theorem swapped {k v : ℝ} (hk : k ≠ 0) (hv : v ≠ 0) {r : ℝ} (hr : r ≠ 0) :
@@ -219,10 +290,13 @@ def row : Method.Row where
     ⟨"plane waves obey ω² = v²(p² + k²)", .lean ``Fishing.KleinGordon.dispersion⟩,
     ⟨"the static limit is screened in space", .lean ``Fishing.Gravity.yukawa_solves⟩,
     ⟨"III's ω² = v²k² is the rest frequency", .lean ``Fishing.KleinGordon.rest_mode⟩,
-    ⟨"τₘ = 1/(kv) is a decay time",
-      .open_ "under Klein-Gordon 1/(kv) is the rest period over 2π; e^{-kvτ} decays only in Euclidean time (kernel_euclidean); a real-time decay needs a damping term γ∂ₜ: AUTHOR, ISS-126"⟩,
-    ⟨"the retarded propagator carries e^{-kvτ} on the light cone",
-      .open_ "the massive retarded propagator is δ(τ - r/v)/(4πr) plus a J₁ tail inside the cone (Morse and Feshbach), no exponential; not formalised"⟩]
+    ⟨"real-time memory decays, within e^{-t/τₘ}, τₘ = 2/γ", .lean ``Fishing.KleinGordon.damped_envelope⟩,
+    ⟨"the damping term γ∂ₜ is part of the body's real-time equation",
+      .assumed "the author's decision, 9 Dec (ISS-130): both readings, Euclidean for the field theory, damped for the body's memory"⟩,
+    ⟨"τₘ follows from γ and k: 2/γ ringing, 1/(kv) at γ = 2kv, between γ/(2(kv)²) and γ/(kv)² overdamped",
+      .lean ``Fishing.KleinGordon.slowRate_bounds⟩,
+    ⟨"the damped retarded propagator is e^{-γτ/2} times the massive one, μ² = k² - γ²/(4v²) (P10)",
+      .cited "Φ = e^{-γτ/2}ψ by substitution; the massive retarded propagator, δ(τ - r/v)/(4πr) and a J₁ tail: Morse and Feshbach 1953"⟩]
   prediction := "a poke rings at ω = kv and its static field is screened over ℓ = 1/k; nothing decays in time without damping"
   disconfirmation := "the programme means a damped equation; then the source is the telegraph equation, not Klein-Gordon (rule 4)"
   negativeControl := ⟨"the memory kernel: same k, same v, not a solution", .lean ``Fishing.KleinGordon.kernel_not_mode⟩
@@ -233,5 +307,9 @@ def row : Method.Row where
 #print axioms kernel_not_mode
 #print axioms kernel_euclidean
 #print axioms swapped
+#print axioms kernel_critical
+#print axioms slowMode_solves
+#print axioms slowRate_bounds
+#print axioms slowRate_zero
 
 end Fishing.KleinGordon

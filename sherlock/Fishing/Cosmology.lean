@@ -64,7 +64,7 @@ def published : Method.Row :=
      assumptions := [
        ⟨"the partition 7 + 3 + 1 = 11", .lean ``SomaField.EnergyBudget.usf_dimensional_partition⟩,
        ⟨"a dimension's share of 11 is its share of the energy density", .open_ "no derivation (P21)"⟩,
-       ⟨"7/11 is the full value, not zeroth order", .open_ "P21 calls it zeroth order; no correction derived (ISS-106)"⟩]
+       ⟨"7/11 is the zeroth order, its correction still to find", .assumed "the author's decision, 9 Dec (ISS-106): a leading-order term, like Boyle's law before van der Waals; 6.6σ low as it stands"⟩]
      prediction := "Ω_Λ = 7/11 = 0.6364"
      disconfirmation := "Planck-class data more than 5σ from 7/11"
      negativeControl := ⟨"Ω_DM = 3/11 passes (1.1σ) by the same counting: a pass of one row does not save another",
@@ -82,7 +82,7 @@ def row : Method.Row where
     ⟨"the universe is flat", .cited "Planck 2018 + BAO: Ω_K = 0.0007 ± 0.0019"⟩,
     ⟨"the budget as published leaves 1/22", .lean ``Fishing.Cosmology.budget_short⟩,
     ⟨"the missing 1/22 is dark energy",
-      .open_ "no derivation: the time block's other half (P21's baryogenesis factor of 1/2) given to Λ by fiat; AUTHOR"⟩,
+      .assumed "the method's registered candidate, labelled the AI's proposal (the author, 9 Dec, ISS-106); not derived: the time block's other half given to Λ"⟩,
     ⟨"a 0.4σ match is evidence", .open_ "look-elsewhere: 13% by chance on the n/22 grid (chance); post hoc"⟩,
     ⟨"the matter split 6/22 + 1/22", .open_ "Ω_b = 1/22 is 6.4σ from Planck (ISS-106); only the total 7/22 fits"⟩]
   prediction := "pre-registered 27 Nov 2026: flat fits give Ω_Λ = 15/22 = 0.68182 and Ω_m = 7/22 = 0.31818, w = -1"

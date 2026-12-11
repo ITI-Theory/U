@@ -119,13 +119,15 @@
     "concept": ""}],
   "sources": [{"document": "P10"}],
   "prose":
-  "Only the past is remembered. As a real-time memory it needs the damping term: the field then rings as it fades, $e^{-t/\\tau_m}\\cos\\omega t$ with $\\tau_m = 2/\\gamma$.",
+  "Only the past is remembered. As a real-time memory it needs the damping term: the field then rings as it fades, $e^{-t/\\tau_m}\\cos\\omega t$ with $\\tau_m = 2/\\gamma$; overdamped it creeps, with $\\tau_m \\approx \\gamma/(kv)^2$.",
   "name": "The causal memory kernel",
   "levels": [],
   "lean":
   ["Fishing.KleinGordon.kernel_not_mode",
    "Fishing.KleinGordon.damped_solves",
-   "Fishing.KleinGordon.damped_envelope"],
+   "Fishing.KleinGordon.damped_envelope",
+   "Fishing.KleinGordon.slowMode_solves",
+   "Fishing.KleinGordon.slowRate_bounds"],
   "id": "kernel-memory",
   "family": "kernel",
   "difference": "",
@@ -133,7 +135,11 @@
   [{"tex":
     "K(\\tau) = K_0\\,e^{-\\tau/\\tau_m}\\cos(\\omega\\tau)\\,\\theta(\\tau)",
     "id": "damped",
-    "condition": "\\gamma > 0"}],
+    "condition": "\\gamma > 0"},
+   {"tex":
+    "\\tau_m = 1\\big/\\big(\\gamma/2 - \\sqrt{\\gamma^2/4 - k^2v^2}\\big) \\approx \\gamma/(kv)^2",
+    "id": "overdamped",
+    "condition": "\\gamma \\ge 2kv"}],
   "baseline": ""},
  {"where":
   "where $\\mathbf{e}$ is the emotional state vector (one component per mode), $W$ is the symmetric coupling matrix (which modes amplify or suppress each other), and $\\mathbf{b}$ is the bias vector (each mode's resting preference: the depth of its attractor).",

@@ -22,7 +22,9 @@ uses Kramers' escape time for the asymmetry of trauma formation and dissolution.
 27 Nov (`Fishing.KleinGordon`, `Fishing.Kramers`) already proved what this needs, and the chapter's
 claims are witnessed by those theorems. One of them does not hold as written: the equation rings at
 rest (`ω = kv`), so a decaying exponential is not its kernel; it is the field's Euclidean
-correlation, which is P14's setting (ISS-130, "the memory kernel").
+correlation, which is P14's setting (ISS-130, "the memory kernel"). With the damping term (the author, 9 and 11 Dec)
+the paper's retarded propagator carries `e^{-γτ/2}`, and its memory time follows from `γ` and `k`: `1/(kv)` at
+critical damping, up to `γ/(kv)²` overdamped, permanent at `k = 0` (`cDamped`, `cPermanent`).
 -/
 
 namespace TTLib.Papers.P10
@@ -103,15 +105,29 @@ def cEuclidean : Claim where
 
 instance : Witness cEuclidean := .of fun _ hv k t => kernel_euclidean hv k t
 
+def cDamped : Claim where
+  id := "P10.damped"
+  text := "With the damping term γ∂ₜΦ: at critical damping γ = 2kv_s the kernel e^{-kv_sτ} is the damped equation's \
+    rest mode (τₘ = 1/(kv_s)); overdamped, the slow mode e^{-τ/τₘ} solves it."
+  statement := (∀ k v t : ℝ, damped (2 * (k * v)) 0 t = kernel k v t ∧
+      damped'' (2 * (k * v)) 0 t + 2 * (k * v) * damped' (2 * (k * v)) 0 t +
+        (k * v) ^ 2 * damped (2 * (k * v)) 0 t = 0) ∧
+    ∀ γ k v t : ℝ, (k * v) ^ 2 ≤ γ ^ 2 / 4 →
+      -(slowRate γ k v) * (-(slowRate γ k v) * slowMode γ k v t) +
+        γ * (-(slowRate γ k v) * slowMode γ k v t) + (k * v) ^ 2 * slowMode γ k v t = 0
+
+instance : Witness cDamped := .of ⟨kernel_critical, fun _ _ _ t h => slowMode_solves h t⟩
+
 def cPermanent : Claim where
   id := "P10.long-memory"
-  text := "Long-term memory corresponds to near-zero k: in the limit k → 0, the memory is \
-    permanent."
-  statement := (∀ v t : ℝ, kernel 0 v t = 1) ∧
-    ∀ k k' v t : ℝ, 0 < v → 0 < t → k' < k → kernel k v t < kernel k' v t
+  text := "Long-term memory corresponds to near-zero k: overdamped, the decay rate lies between (kv_s)²/γ and \
+    2(kv_s)²/γ, and in the limit k → 0 the memory is permanent."
+  statement := (∀ γ v : ℝ, 0 ≤ γ → slowRate γ 0 v = 0) ∧
+    ∀ γ k v : ℝ, 0 < γ → (k * v) ^ 2 ≤ γ ^ 2 / 4 →
+      (k * v) ^ 2 / γ ≤ slowRate γ k v ∧ slowRate γ k v ≤ 2 * (k * v) ^ 2 / γ
 
 instance : Witness cPermanent :=
-  .of ⟨memory_permanent, fun _ _ _ _ hv ht h => smaller_k_longer hv ht h⟩
+  .of ⟨fun _ v h => slowRate_zero h v, fun _ _ _ hγ h => slowRate_bounds hγ h⟩
 
 def cKramers : Claim where
   id := "P10.kramers"
@@ -126,7 +142,7 @@ instance : Witness cKramers :=
 
 /-- P10's claims, in the paper's order. -/
 def claims : List Claim :=
-  [cDispersion, cRetarded, cKernel, cEuclidean, cPermanent, cKramers]
+  [cDispersion, cRetarded, cKernel, cEuclidean, cDamped, cPermanent, cKramers]
 
 /-- P10's abstract, phrase by phrase. -/
 def abstract : List (String × Claim) :=

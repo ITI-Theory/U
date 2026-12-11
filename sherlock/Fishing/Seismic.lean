@@ -62,8 +62,8 @@ def row : Method.Row where
   assumptions := [
     ⟨"magnitude is logarithmic in moment", .cited "Hanks and Kanamori 1979"⟩,
     ⟨"b = 1 iff β = 2/3", .lean ``Fishing.Seismic.b_is_one_iff⟩,
-    ⟨"the crust's class has β = 2/3", .open_ "no class named; mean field gives β = 1/2, b = 3/4 (mean_field)"⟩,
-    ⟨"b ∝ Δλ/T at a critical point", .open_ "then b → 0 as the gap closes (gap_kills_b): the book's two premises conflict"⟩]
+    ⟨"the crust's class has β = 2/3", .open_ "no class named; mean field gives β = 1/2, b = 3/4 (mean_field); until one is, b ≈ 1 is an empirical input (the author's decision, 1 Dec; cheatsheet V)"⟩,
+    ⟨"b ∝ Δλ/T at a critical point", .open_ "then b → 0 as the gap closes (gap_kills_b): the two premises conflict; soma-geophysics now calls it a conjecture to reconsider"⟩]
   prediction := "b = 3β/2 for the class the crust is in"
   disconfirmation := "the named class's β gives a b outside the observed 0.8 to 1.2 (rule 3)"
   negativeControl := ⟨"N ∝ M^{-b} (the book's prediction 1) is not Gutenberg-Richter's form",

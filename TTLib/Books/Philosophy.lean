@@ -230,10 +230,10 @@ instance : Witness c22 := .of ⟨@AesopImplementsCoIdentification⟩
 
 def c25 : Claim where
   id := "Philosophy.ledger-25"
-  text := "WKB amplitude positivity is proved formally."
-  statement := Nonempty (type_of% @SomaField.LimbicTunnel.wkbAmplitude_pos)
+  text := "WKB probability positivity is proved formally."
+  statement := Nonempty (type_of% @SomaField.LimbicTunnel.wkbProbability_pos)
 
-instance : Witness c25 := .of ⟨@SomaField.LimbicTunnel.wkbAmplitude_pos⟩
+instance : Witness c25 := .of ⟨@SomaField.LimbicTunnel.wkbProbability_pos⟩
 
 
 def c26 : Claim where

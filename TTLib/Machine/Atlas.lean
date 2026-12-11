@@ -732,7 +732,7 @@ def c90 : Claim where
   id := "Atlas.the-path-of-a-thought-90"
   text := "Where a gate is closed the thought can still try to tunnel through, with a chance that \
       falls exponentially with the height of the gap but never reaches zero; Lean checks that the \
-      WKB amplitude behind that chance is positive (`wkbAmplitude_pos`) `kernel-verified`."
+      WKB probability behind that chance is positive (`wkbProbability_pos`) `kernel-verified`."
   statement := Papers.P11.cTrauma.statement
 
 instance [h : Witness Papers.P11.cTrauma] : Witness c90 := .of h.proof

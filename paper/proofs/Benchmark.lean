@@ -115,7 +115,7 @@ noncomputable def runH20 (β : ℝ) (e₀ : Field8) (steps : Nat) : Field8 × Na
 -- ---------------------------------------------------------------------------
 
 noncomputable def wkbTunnelGate (W : ℝ) (e : Field8) : Field8 :=
-  let T := Real.exp (-W)           -- WKB tunnelling amplitude
+  let T := Real.exp (-W)           -- WKB tunnelling probability
   fun i => e i * T + musicalAwePattern i * (1 - T)
 
 noncomputable def runFMHN (W : ℝ) (e₀ : Field8) (steps : Nat) : Field8 × Nat :=

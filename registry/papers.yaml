@@ -672,7 +672,7 @@ collections:
     level: "popular"
     doi: ~
     status: pending-review
-    notes: "Book 0 of the series (ISS-133): the chats condensed, public. Registered 12 Dec; the author reads it before upload and print (Zenodo metadata and Lulu fields then)."
+    notes: "Book 0 of the series (ISS-133): the chats condensed, public. Registered 11 Dec; the author reads it before upload and print (Zenodo metadata and Lulu fields then)."
     file: papers/book-evolution.pdf
     build: fractal
     make_targets: [evolution]

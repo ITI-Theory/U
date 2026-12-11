@@ -6,7 +6,7 @@
 -- Translated from registry/affidavits/soma-temporal-dynamics.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "soma-temporal-dynamics" "Temporal Dynamics of the Universal Somatic Field: Retarded Propagators, Transition Rates, and the Memory of Feeling" document "P10"
-  source "paper/soma/soma-temporal-dynamics/soma-temporal-dynamics.md" frozen "4435a7f7" blob "86c39c163a2b2e877b192b8ca2a06d184200bdb5"
+  source "paper/soma/soma-temporal-dynamics/soma-temporal-dynamics.md" frozen "a8a0e095" blob "b8adfe3dc1914b2afd68a6a957d8e3371a8e8900"
   symbols ["k" ↦ "1/m", "ell" ↦ "m", "v_s" ↦ "m/s", "tau_m" ↦ "s"]
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/soma-temporal-dynamics.yaml"
 
@@ -14,12 +14,12 @@ affidavit "soma-temporal-dynamics" "Temporal Dynamics of the Universal Somatic F
     twin "ell = 1/k"
     note "the wavenumber $k$ (1/m) inverted gives a length (m), the somatic correlation length"
 
-  equation Q2 quote "\\tau_m = 1/(k v_s)" lines [171]
+  equation Q2 quote "\\tau_m = 1/(k v_s)" lines [192]
     twin "tau_m = 1/(k*v_s)" given ["k" ↦ "0.25", "v_s" ↦ "8"] expect "0.5"
     note "k (1/m) times v_s (m/s) is 1/s, inverted is s, matching tau_m's stated unit"
 
   claim T1
-    quote "\\sum_{\\sigma : \\mathrm{Level}}" lines [535] kind internalDuplicateMismatch
+    quote "\\sum_{\\sigma : \\mathrm{Level}}" lines [557] kind internalDuplicateMismatch
     finding "the proposed USF type sums over the 21 levels (sigma 0 to 20, TTLib's Level), as the Zoom Operator row and the cosmological example (sigma = 19--20) need"
     confirmed label kernelVerified
     template "eq" ["21", "21"]
@@ -27,7 +27,7 @@ affidavit "soma-temporal-dynamics" "Temporal Dynamics of the Universal Somatic F
     fixed "9 Dec (ISS-139, 919f907e; it summed over Scale_20, a 20-element type)"
 
   claim T2
-    quote "these three objects provide a kinematic language" lines [522, 523, 524, 525, 526, 527, 528] kind internalCount
+    quote "these three objects provide a kinematic language" lines [544, 545, 546, 547, 548, 549, 550] kind internalCount
     finding "three objects are named, then four aspects the language covers (where, how long, memory, control); loose wording rather than a contradiction"
     unclear label kernelVerified
     template "diff" ["4", "3", "1"]
@@ -35,7 +35,7 @@ affidavit "soma-temporal-dynamics" "Temporal Dynamics of the Universal Somatic F
     disposition "open"
 
   claim T3
-    quote "Section 7 places the results in the context of the" lines [78, 79, 394, 436] kind internalDuplicateMismatch
+    quote "Section 7 places the results in the context of the" lines [78, 79, 416, 458] kind internalDuplicateMismatch
     finding "the Organisation-of-the-Paper paragraph says Section 6 draws clinical implications and Section 7 places the results in the broader USF context, but counting the paper's own top-level headings (Introduction=1 through Therapeutic Intervention=5) the 6th section is actually \"The Temporal Somatic Field Across Scales\" (the broader-context material) and the 7th is \"Implications and Open Questions\" (the clinical-implications material), so the two descriptions are swapped relative to the body"
     contradicted label kernelVerified
     template "diff" ["7", "6", "1"]
@@ -43,21 +43,21 @@ affidavit "soma-temporal-dynamics" "Temporal Dynamics of the Universal Somatic F
     disposition "open"
 
   claim T4
-    quote "\\ell = 1/k" lines [107, 171] kind internalArithmetic
+    quote "\\ell = 1/k" lines [107, 192] kind internalArithmetic
     finding "the somatic correlation length $\\ell = 1/k$ (Section 2) and the somatic memory timescale $\\tau_m = 1/(k v_s)$ (Section 3), two quantities defined independently in different sections, satisfy the wave relation $\\ell = v_s\\,\\tau_m$ exactly, e.g. at illustrative $k=1/4$, $v_s=8$: $\\ell=4$ and $v_s\\,\\tau_m = 8\\times(1/2) = 4$"
     confirmed label kernelVerified
     template "diff" ["4", "4", "0"]
     disposition "none"
 
   claim T5
-    quote "seconds to minutes" lines [184, 190, 196] kind internalArithmetic
+    quote "seconds to minutes" lines [205, 211, 217] kind internalArithmetic
     finding "the paper's three qualitative memory regimes are given in increasing timescale order — short-term ($\\tau_m \\sim$ seconds to minutes), medium-term ($\\tau_m \\sim$ hours to days), long-term ($\\tau_m \\sim$ months to years) — consistent with representative lower-bound durations (1 s, 1 hour = 3600 s, 1 month $\\approx$ 2,592,000 s) being nondecreasing"
     consistent label kernelVerified
     template "monotone" ["1", "3600", "2592000"]
     disposition "none"
 
   claim T6
-    quote "\\tau_m \\sim 10^3$ to $10^6$ years" lines [422, 424, 429, 431] kind internalArithmetic
+    quote "\\tau_m \\sim 10^3$ to $10^6$ years" lines [444, 446, 451, 453] kind internalArithmetic
     finding "the geological-scale memory timescale ($\\sigma=10$, $\\tau_m \\sim 10^3$ to $10^6$ years) and the cosmological-scale memory timescale ($\\sigma=19$--$20$, the Hubble time $\\sim 10^{10}$ years) are nondecreasing with scale index, as required by the paper's own claim that larger scale (smaller $k$) means longer memory"
     consistent label kernelVerified
     template "monotone" ["1000", "1000000", "10000000000"]
@@ -65,7 +65,7 @@ affidavit "soma-temporal-dynamics" "Temporal Dynamics of the Universal Somatic F
     disposition "none"
 
   claim T7
-    quote "the escape time grows exponentially with the barrier-to-diffusion ratio" lines [252, 254] kind internalArithmetic
+    quote "the escape time grows exponentially with the barrier-to-diffusion ratio" lines [274, 276] kind internalArithmetic
     finding "the figure's plotted function $f=2\\pi\\,e^{x}$ (caption states $\\omega_A\\omega_B=1$) matches the Kramers formula $\\langle T\\rangle = (2\\pi/\\omega_A\\omega_B)\\,e^{\\Delta V/D}$ reduced at that value, and is nondecreasing at $x=\\Delta V/D=0,1,2$ ($2\\pi\\approx6.283$, $2\\pi e\\approx17.079$, $2\\pi e^2\\approx46.427$), confirming the caption's \"grows exponentially\" claim"
     confirmed label kernelVerified
     template "monotone" ["6.283185307", "17.079468445", "46.426808715"]
@@ -73,7 +73,7 @@ affidavit "soma-temporal-dynamics" "Temporal Dynamics of the Universal Somatic F
     disposition "none"
 
   claim T8
-    quote "\\delta^4(x-x')" lines [117, 510] kind internalCount
+    quote "\\delta^4(x-x')" lines [117, 532] kind internalCount
     finding "the Unified Kinematic Picture table abbreviates the retarded propagator's source as $\\delta^4(x-x')$, matching the explicit equation given earlier, $\\delta^{(3)}(x-x')\\,\\delta(t-t')$: 3 spatial delta dimensions plus 1 temporal delta dimension is 4, as the shorthand exponent states"
     confirmed label kernelVerified
     template "sum" ["3", "1", "4"]
@@ -88,14 +88,14 @@ affidavit "soma-temporal-dynamics" "Temporal Dynamics of the Universal Somatic F
     disposition "open (USC fishing, 27 Nov)"
 
   claim T10
-    quote "K(\\tau) = \\int d^3x\\; G_R(x,\\tau;\\,0,0) = K_0\\,e^{-\\tau/\\tau_m}\\,\\theta(\\tau)" lines [178] kind ledger
+    quote "K(\\tau) = \\int d^3x\\; G_R(x,\\tau;\\,0,0) = K_0\\,e^{-\\tau/\\tau_m}\\,\\theta(\\tau)" lines [199] kind ledger
     finding "the spatial integral of the retarded Green's function is its zero-momentum mode, which for this operator rings at ω = kv and does not decay; e^{-τ/τₘ} is the field's Euclidean correlation, not its real-time response"
     contradicted label kernelVerified
     ledger "sherlock/Fishing/KleinGordon.lean (rest_mode, kernel_not_mode, kernel_euclidean); ISS-126"
     disposition "open (USC fishing, 27 Nov)"
 
   claim T11
-    quote "\\langle T \\rangle = \\frac{2\\pi\\gamma}{\\omega_A \\omega_B}\\,e^{\\Delta V / D}" lines [263] kind ledger
+    quote "\\langle T \\rangle = \\frac{2\\pi\\gamma}{\\omega_A \\omega_B}\\,e^{\\Delta V / D}" lines [285] kind ledger
     finding "Kramers' overdamped escape time with the friction written, 2 pi gamma/(omega_A omega_B), as in the cheatsheet (CS12)"
     consistent label derivedUnderAssumptions
     ledger "sherlock/Fishing/Kramers.lean (curvatures, arrhenius); ISS-126"

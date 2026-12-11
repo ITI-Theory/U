@@ -9,7 +9,7 @@ import TTLib.Core.Equation
 # The Field Atlas's and the course's shared equations (TTLib equations)
 
 Each was written in both the Field Atlas (Part2/book/field-atlas) and the course (Part2/book/field-atlas-textbook)
-until 12 Dec (`python sherlock/equations.py ttlib`'s census); here once, and both cite it.
+until 11 Dec (`python sherlock/equations.py ttlib`'s census); here once, and both cite it.
 -/
 
 namespace TTLib.Course

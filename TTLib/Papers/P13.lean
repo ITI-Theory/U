@@ -172,7 +172,7 @@ theorem logistic_half : 0.62245 < 1 / (1 + Real.exp (-0.5)) ∧
   · rw [lt_div_iff₀ p]; linarith
   · rw [div_lt_iff₀ p]; linarith
 
-/-- "`LimbicTunnel.wkbAmplitude 12` (approximately `2.1 × 10⁻⁶`)": between `2.1` and `2.2 × 10⁻⁶`
+/-- "`LimbicTunnel.wkbProbability 12` (approximately `2.1 × 10⁻⁶`)": between `2.1` and `2.2 × 10⁻⁶`
     (`8√24/3` lies between `13.06` and `13.07`; `e¹³` from `e` to nine places). -/
 theorem wkb_12 : 2.1e-6 < SomaField.LimbicTunnel.wkbProbability 12 ∧
     SomaField.LimbicTunnel.wkbProbability 12 < 2.2e-6 := by
@@ -282,7 +282,7 @@ def cTrap : Claim where
 instance : Witness cTrap := .of SomaField.LimbicTunnel.gradient_traps_near_neg1
 
 /-- That FM-HN dynamics escape the trauma well with probability at least `Θ(W)`: the paper cites
-    `wkbAmplitude_pos`, which says only that `Θ(W) > 0`. -/
+    `wkbProbability_pos`, which says only that `Θ(W) > 0`. -/
 opaque escapeBound : Prop
 
 def cEscape : Claim where

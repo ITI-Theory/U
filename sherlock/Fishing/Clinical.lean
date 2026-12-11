@@ -49,7 +49,7 @@ theorem anti_freeze {W D₁ D₂ : ℝ} (hW : 0 < W) (h1 : 0 < D₁) (h : D₁ <
 def row : Method.Row where
   id := "COID-CLIN-1"
   source := "Kramers and Arrhenius with D = 1/β: the dwell in a well of depth W grows as e^{βW}"
-  target := "the clinical operators (cheatsheet VII): ASC ∩ CPTSD 'high β ⇒ deeper wells', ADHD's flat landscape, Anti-Freeze"
+  target := "the clinical operators (cheatsheet VII): ASC ∩ CPTSD 'high β ⇒ the same wells hold longer', ADHD's flat landscape, Anti-Freeze"
   signature := [(.units, "β an inverse noise, W an energy: βW dimensionless")]
   imported := "high β lengthens the dwell exponentially; flat landscapes trap nothing; more noise frees"
   assumptions := [
@@ -58,7 +58,7 @@ def row : Method.Row where
     ⟨"flat landscapes do not trap", .lean ``Fishing.Clinical.no_trap_when_flat⟩,
     ⟨"more noise frees (Anti-Freeze)", .lean ``Fishing.Clinical.anti_freeze⟩,
     ⟨"ASC is high β, ADHD high T", .open_ "interpretive (the operators of VII, P18)"⟩,
-    ⟨"'deeper wells' in VII", .open_ "should read 'the same wells hold longer': β changes the escape, not the depth (AUTHOR)"⟩]
+    ⟨"VII's 'the same wells hold longer' (was 'deeper wells', corrected 29 Nov): β changes the escape, not the depth", .lean ``Fishing.Clinical.dwell_grows_with_beta⟩]
   prediction := "in the model, dwell times in a well rise exponentially with β and fall with T; at W ≤ D no state holds"
   disconfirmation := "the programme's simulations showing dwell times not exponential in β at W ≫ D (rule 3)"
   negativeControl := ⟨"β does not enter the well's depth: the barrier is W", .lean ``SomaField.LimbicTunnel.barrier_height⟩

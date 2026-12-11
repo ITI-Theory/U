@@ -3,7 +3,7 @@
 -- Translated from registry/affidavits/missing-limbic-layer.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "missing-limbic-layer" "The Missing Limbic Layer: A Somatic Field Extension of Hopfield Networks via the Correspondence Principle" document "P13"
-  source "paper/soma/missing-limbic-layer/missing-limbic-layer.md" frozen "ffaa74d2" blob "9d8419f5ed8dd999d24f0606dba6ebf16dcdfc97"
+  source "paper/soma/missing-limbic-layer/missing-limbic-layer.md" frozen "a8a0e095" blob "2dac7b26edd946fa2c77a20392fd5281c3ddf94d"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/missing-limbic-layer.yaml"
 
   claim M1
@@ -68,7 +68,7 @@ affidavit "missing-limbic-layer" "The Missing Limbic Layer: A Somatic Field Exte
     disposition "none"
 
   claim M9
-    quote "Awe-dominant states from 0.25 to 0.41, while a cold classical Langevin run from the Fear basin reached Awe in 0 of 200 runs" lines [271, 272, 273, 396] kind internalDuplicateMismatch
+    quote "Awe-dominant states from 0.25 to 0.41, while a cold classical Langevin run from the Fear basin reached Awe in 0 of 200 runs" lines [271, 272, 273, 397] kind internalDuplicateMismatch
     finding "QUANT-EXP-1's figures (the Awe-dominant occupancy 0.25 to 0.41 under a fast anneal; 0 of 200 cold classical runs) stated alike in the Falsifiability section and the Conclusion"
     consistent label kernelVerified
     template "lt" ["0.25", "0.41"]
@@ -101,7 +101,7 @@ affidavit "missing-limbic-layer" "The Missing Limbic Layer: A Somatic Field Exte
     disposition "none"
 
   claim M13
-    quote "`softmax_limit_argmax` and `correspondence_limit`, not yet proved in `LimbicHopfield.lean` (the first limit is in the model, above);" lines [385] kind ledger
+    quote "`softmax_limit_argmax` and `correspondence_limit`, not yet proved in `LimbicHopfield.lean` (the first limit is in the model, above);" lines [386] kind ledger
     finding "the list names the obligations as not yet proved (softmax_limit_argmax's limit proved in the model, TTLib.Papers.P13.cold_limit, cited at line 247; energy_descent_modern restated as <=), and the ledger reads them so (planned, no declaration yet in LimbicHopfield.lean)"
     consistent label kernelVerified
     ledger "make -C sherlock ledger (bld/sherlock/ledger.md)"

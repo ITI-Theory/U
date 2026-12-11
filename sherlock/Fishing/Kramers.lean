@@ -25,9 +25,10 @@ The cheatsheet (III): trauma wells are "deep narrow minima"; the mean escape tim
    with the cheatsheet's field temperature (the therapeutic window, annealing in QUANT-EXP-1): a
    warmer field shortens the dwell exponentially, and a colder one lengthens it.
 
-The cheatsheet's formula is Kramers' overdamped result with the friction set to 1 and ω² = |V''|.
-It omits the friction γ: ⟨T⟩ = 2πγ/(ω_A ω_B) e^{ΔV/D}. That is assumed here, not checked.
-Evidence labels: 1-4 `kernel-verified`; the clinical reading is `interpretive`.
+5. `kramers_friction`: Kramers' overdamped result has the friction, ⟨T⟩ = 2πγ/(ω_A ω_B) e^{ΔV/D}; the cheatsheet
+   wrote it with γ = 1 and now carries γ (the author's decision, 1 Dec, ISS-126). γ only scales the time, so 2-4
+   hold at any fixed γ > 0.
+Evidence labels: 1-5 `kernel-verified`; the clinical reading is `interpretive`.
 -/
 
 open Real SomaField.LimbicTunnel
@@ -51,6 +52,14 @@ theorem curvatures (p : BarrierParam) :
 
 /-- Kramers' mean escape time, as the cheatsheet writes it. -/
 noncomputable def kramers (ωA ωB ΔV D : ℝ) : ℝ := 2 * π / (ωA * ωB) * Real.exp (ΔV / D)
+
+/-- Kramers' mean escape time with the friction γ, as the cheatsheet now writes it. -/
+noncomputable def kramersγ (γ ωA ωB ΔV D : ℝ) : ℝ := 2 * π * γ / (ωA * ωB) * Real.exp (ΔV / D)
+
+/-- 5. The friction only scales the time: the γ = 1 form times γ. -/
+theorem kramers_friction (γ ωA ωB ΔV D : ℝ) : kramersγ γ ωA ωB ΔV D = γ * kramers ωA ωB ΔV D := by
+  unfold kramersγ kramers
+  ring
 
 /-- 2. Deeper holds longer, in Kramers' regime W ≥ D: e^{W₁/D}/W₁ < e^{W₂/D}/W₂. -/
 theorem deeper_slower {D W1 W2 : ℝ} (hD : 0 < D) (hDW : D ≤ W1) (h12 : W1 < W2) :
@@ -90,13 +99,13 @@ def row : Method.Row where
   source := "Kramers' escape from a well over a barrier, overdamped (Kramers 1940; Hänggi, Talkner and Borkovec 1990)"
   target := "trauma persistence in the limbic double well V = W(x² - 1)² (LimbicTunnel; cheatsheet III)"
   signature := [(.operatorForm, "overdamped Langevin in a double well: dx = -V'(x) dt + √(2D) dB"),
-    (.units, "time = 2πγ/(ω_A ω_B) e^{ΔV/D}, with γ set to 1 in the cheatsheet")]
+    (.units, "time = 2πγ/(ω_A ω_B) e^{ΔV/D}, γ a friction")]
   imported := "⟨T⟩ ∝ e^{W/D}/W for the programme's well; depth holds, narrowness does not"
   assumptions := [
     ⟨"the well's curvatures are 8W and -4W", .lean ``Fishing.Kramers.curvatures⟩,
     ⟨"a deeper well holds longer", .lean ``Fishing.Kramers.deeper_slower⟩,
     ⟨"the dwell is exponential in 1/D", .lean ``Fishing.Kramers.arrhenius⟩,
-    ⟨"the friction γ is 1", .assumed "the cheatsheet's formula omits it"⟩,
+    ⟨"the friction γ scales the time and leaves the comparisons", .lean ``Fishing.Kramers.kramers_friction⟩,
     ⟨"W ≫ D (Kramers' regime)", .open_ "no value of W/D is stated; the Field Atlas exercises use W/D = 4 and 5"⟩,
     ⟨"a clinical state is a coordinate in this well, with noise D", .open_ "interpretive (the trauma well)"⟩]
   prediction := "log ⟨T⟩ is linear in 1/D (Arrhenius), slope W; raising the field temperature shortens the dwell exponentially"
@@ -110,5 +119,6 @@ def row : Method.Row where
 #print axioms deeper_slower
 #print axioms narrower_faster
 #print axioms arrhenius
+#print axioms kramers_friction
 
 end Fishing.Kramers

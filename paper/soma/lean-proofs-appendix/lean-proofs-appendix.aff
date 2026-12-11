@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/lean-proofs-appendix.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "lean-proofs-appendix" "Appendix: Formal Lean 4 Verifications" document "D2"
-  source "paper/soma/lean-proofs-appendix/lean-proofs-appendix.md" frozen "ffaa74d2" blob "995aa3529c3ef0e7f2f59646c1c977d8c39dff53"
+  source "paper/soma/lean-proofs-appendix/lean-proofs-appendix.md" frozen "a8a0e095" blob "2771391d6589b95d571c7c81962430837a6f025c"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/lean-proofs-appendix.yaml"
 
   claim L1

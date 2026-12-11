@@ -93,11 +93,14 @@ def eqKernelMemory : Equation where
   symbols := [⟨"\\tau", "the time since the event", ""⟩, ⟨"K_0", "the kernel's strength", ""⟩,
     ⟨"\\tau_m", "the memory time", ""⟩, ⟨"\\theta", "the step function (only the past counts)", ""⟩]
   prose := "Only the past is remembered. As a real-time memory it needs the damping term: the field then rings as \
-    it fades, $e^{-t/\\tau_m}\\cos\\omega t$ with $\\tau_m = 2/\\gamma$."
+    it fades, $e^{-t/\\tau_m}\\cos\\omega t$ with $\\tau_m = 2/\\gamma$; overdamped it creeps, with \
+    $\\tau_m \\approx \\gamma/(kv)^2$."
   sources := [.document "P10"]
-  cases := [⟨"damped", "\\gamma > 0", "K(\\tau) = K_0\\,e^{-\\tau/\\tau_m}\\cos(\\omega\\tau)\\,\\theta(\\tau)"⟩]
+  cases := [⟨"damped", "\\gamma > 0", "K(\\tau) = K_0\\,e^{-\\tau/\\tau_m}\\cos(\\omega\\tau)\\,\\theta(\\tau)"⟩,
+    ⟨"overdamped", "\\gamma \\ge 2kv", "\\tau_m = 1\\big/\\big(\\gamma/2 - \\sqrt{\\gamma^2/4 - k^2v^2}\\big) \\approx \\gamma/(kv)^2"⟩]
   lean := [``Fishing.KleinGordon.kernel_not_mode, ``Fishing.KleinGordon.damped_solves,
-    ``Fishing.KleinGordon.damped_envelope]
+    ``Fishing.KleinGordon.damped_envelope, ``Fishing.KleinGordon.slowMode_solves,
+    ``Fishing.KleinGordon.slowRate_bounds]
 
 def all : List Equation := [eqHelmholtz, eqScreened, eqKleinGordon, eqKernelEuclidean, eqKernelMemory]
 
