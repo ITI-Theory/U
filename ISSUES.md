@@ -14232,6 +14232,8 @@ as for every document. One book first, read by the author, then the rest.
       Switzerland-wide. G1: across cells, Spearman's rho between b and 1 - n is positive with a one-sided permutation p
       below 0.05 (10,000 permutations, seed fixed). G2: the same across years. The programme's direction is the one
       tested: a larger gap, a higher b. Fails if rho <= 0 or p >= 0.05.
+      ADDENDUM (11 Dec, before G is run): epicentral distances in eta are floored at 0.1 km (the catalogue's location
+      precision), so that two events at one epicentre do not give log10 eta = -infinity. Nothing else changes.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-177: Low-level claims audited against Lean and outside libraries — OPEN
