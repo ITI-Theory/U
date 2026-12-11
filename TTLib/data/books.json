@@ -473,7 +473,7 @@
   "sheet":
   {"status": "Geological soma is an analogy unless predictions discriminate.",
    "solution":
-   "Apply scale-invariant Green-function language to Gutenberg-Richter-like universality as an analogy to be discriminated empirically.",
+   "Read the elastodynamic Green's tensor as the programme's propagator, test its claims on public catalogues under pre-registration, and treat barrier crossing as a model of when faults fail, not of how large.",
    "scope": "geological tectonic soma and rock strata memory",
    "scale":
    "Level 10 Geological, level 11 Planetary and level 12 Orbital System (geological tectonic soma and rock strata memory)",
@@ -486,7 +486,7 @@
    "operator":
    "Elastodynamic Green’s tensor (the observed law, Gutenberg-Richter, is a constraint, not derived)",
    "observable": "Seismic shock distributions and rock-strata correlations",
-   "line": "Gutenberg-Richter b approximately 1",
+   "line": "Gutenberg-Richter b measured, not derived: Switzerland about 0.8",
    "levels": ["geological", "planetary", "orbital-system"],
    "invariant":
    "Fault geometry can be modelled as storing past rupture constraints",

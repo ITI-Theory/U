@@ -416,14 +416,14 @@ def geophysics : Book where
     levels := ["geological", "planetary", "orbital-system"]
     scope := "geological tectonic soma and rock strata memory"
     equation := none
-    line := some "Gutenberg-Richter b approximately 1"
+    line := some "Gutenberg-Richter b measured, not derived: Switzerland about 0.8"
     operator := "Elastodynamic Green’s tensor (the observed law, Gutenberg-Richter, is a constraint, not derived)"
     invariant := "Fault geometry can be modelled as storing past rupture constraints"
     observable := "Seismic shock distributions and rock-strata correlations"
     status := "Geological soma is an analogy unless predictions discriminate."
     prose := "Tectonic memory can be read as a field configuration that conditions future rupture. [T]-Theory uses rock strata and seismic zones as high-scale analogues of stored patterns, not as proven somatic subjects."
     gap := "Geophysics models rupture and memory, but the proposed bridge to somatic field language remains untested."
-    solution := "Apply scale-invariant Green-function language to Gutenberg-Richter-like universality as an analogy to be discriminated empirically." }
+    solution := "Read the elastodynamic Green's tensor as the programme's propagator, test its claims on public catalogues under pre-registration, and treat barrier crossing as a model of when faults fail, not of how large." }
 
 /-- Book 13. -/
 def law : Book where
