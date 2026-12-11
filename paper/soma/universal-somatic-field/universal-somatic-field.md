@@ -16,8 +16,11 @@ abstract: |
   replacing it with a relational statement: the string is what the substrate
   answers when asked. The architecture decomposes an 11-dimensional configuration
   space into four canonical subspaces — Spacetime (4D), Propagator (3D), Limbic
-  Axis (1D), Cortex (3D) — whose product is structurally isomorphic to M-theory's
-  11D compactification. Within this framework, the model defines a threshold predicate over a limbic-amplitude variable; phenomenal awareness in biological or cosmic systems remains open.
+  Axis (1D), Cortex (3D) — whose product, built bottom up, implements heterotic
+  M-theory's bosonic structure: its eleven dimensions, the limbic axis as
+  Hořava-Witten's interval, the metric and the 3-form carried, the gravitino
+  truncated (a Lean instance; isomorphic in the dimensions alone; no physical
+  equivalence is claimed). Within this framework, the model defines a threshold predicate over a limbic-amplitude variable; phenomenal awareness in biological or cosmic systems remains open.
   The universe is treated here as a structural test case for that predicate.
   We prove selected algebraic and type-level results in Lean 4 using Mathlib and
   propose that the USF relates to three existing frameworks — McFadden's

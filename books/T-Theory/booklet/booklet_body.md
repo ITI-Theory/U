@@ -4,6 +4,7 @@
 
 - SHO = Green's function (derived, not postulated as a primitive)
 - 11D manifold = minimum geometry for a conscious vertebrate organism
+- Bottom-up implementation of heterotic M-theory's bosonic structure (a Lean instance)
 - Scale invariance $10^{-35}\text{m}\to10^{26}\text{m}$ ({{Val decades}} orders of magnitude)
 - Theory is a proposed fixed-point attractor of its own subject matter (see the
 	[T]-Theory phenomena paper)
@@ -25,7 +26,7 @@ order; the correction is open (the method registers the flat closure, $15/22$, f
 # I · The Master Field Equation
 
 The Universal Somatic Field is governed by a single structural equation — the
-Green's function of a tensor field derived from M-theory compactification.
+Green's function of a tensor field whose eleven dimensions implement heterotic M-theory's structure, bottom up.
 
 **Stationary form** ($k$ a wavenumber: oscillating floors):
 $$(\nabla^2 + k^2)\,G(x,x') = -\delta^3(x-x')$$

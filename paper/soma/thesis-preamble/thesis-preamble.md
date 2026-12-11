@@ -29,10 +29,12 @@ definitions, not a settled fact about the world.
 This was not assumed by importing physics into psychology.  It was derived
 inductively: by counting the minimum functional degrees of freedom required to
 describe a system with a body, an affective field, and a mind, and discovering
-that the result is isomorphic to M-theory's eleven-dimensional architecture.  The
-isomorphism is not a design choice. It is represented by a Lean 4
-type/product isomorphism under the model definitions; its physical
-interpretation remains an open hypothesis.
+that the result implements, bottom up, heterotic M-theory's eleven-dimensional
+structure.  The implementation is not a design choice. It is checked in Lean 4
+as an instance of that structure (`MTheoryWeb.implements`): the eleven
+dimensions, the limbic axis as Hořava-Witten's interval, the metric and the
+3-form carried, the gravitino truncated; it is isomorphic in the dimensions
+alone, and its physical interpretation remains an open hypothesis.
 
 The theory makes its claims precise enough to be falsified.  It provides the
 formal verification infrastructure necessary to evaluate them rigorously.  The

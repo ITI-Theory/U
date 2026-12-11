@@ -126,7 +126,8 @@ Details in `T/AGENTS.md`.
 
 ## The science in one line
 
-The master equation is the Helmholtz Green's function of a tensor field compactified from M-theory:
+The master equation is the Helmholtz Green's function of a tensor field whose eleven dimensions, built bottom up,
+implement heterotic M-theory's bosonic structure (a Lean instance, `MTheoryWeb.implements`; not a physical identity):
 $$(\nabla^2 + k^2)\,G(x,x') = -\delta^3(x-x')$$
 Everything else (trauma topology, quantum tunnelling in the limbic gate, swarm coordination,
 music entrainment, tectonic criticality) follows from this single propagator.

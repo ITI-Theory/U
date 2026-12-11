@@ -18,8 +18,10 @@ abstract: |
 
   The architecture decomposes an eleven-dimensional configuration space into
   four canonical subspaces — Spacetime ($4D$), Propagator ($3D$), Limbic
-  Axis ($1D$), Cortex ($3D$) — whose product is structurally isomorphic to
-  M-theory's eleven-dimensional compactification. The Zoom Operator $\Lambda$
+  Axis ($1D$), Cortex ($3D$) — whose product, built bottom up, implements
+  heterotic M-theory's bosonic structure (a Lean instance: the limbic axis as
+  Hořava-Witten's interval, the metric and the 3-form carried, the gravitino
+  truncated; isomorphic in the dimensions alone, not a physical identity). The Zoom Operator $\Lambda$
   is formalised as a dependent type constructor that instantiates the field
   equation with substrate-appropriate boundary conditions and wavenumber
   $k(\sigma)$ at each scale level $\sigma \in \{0,\ldots,20\}$. The mind
