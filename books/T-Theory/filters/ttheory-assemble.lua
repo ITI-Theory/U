@@ -330,7 +330,7 @@ local function book_opening(domain)
 end
 
 local function gateway_cheatsheet_note()
-  return pandoc.List:new({ pandoc.Header(2, "A Note on the Cheatsheet"), pandoc.Para({ pandoc.Str("The four-page [T]-Theory Cheatsheet appears at the end of this Gateway. It is the programme's standalone public summary: a pre-reading map for the Fractal Programme, the academic papers, and the wider cultural work. Read it now as a preview, or return to it after this book as a compact record of what the Gateway has opened.") }) })
+  return pandoc.List:new({ pandoc.Header(2, "A Note on the Cheatsheet"), pandoc.Para({ pandoc.Str("The four-page [T]-Theory Cheatsheet appears at the end of this Gateway. It is the programme's standalone public summary: a pre-reading map for the Fractal Thesis, the academic papers, and the wider cultural work. Read it now as a preview, or return to it after this book as a compact record of what the Gateway has opened.") }) })
 end
 
 local function book_closing(domain)

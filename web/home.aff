@@ -2,11 +2,11 @@
 -- Translated from registry/affidavits/front-web-home.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "front-web-home" "web/home.md (t-theory.org)" document "FRONT"
-  source "web/home.md" frozen "c305b5a9" blob "38282df2e55393851a8bb7125cd9a84555506538"
+  source "web/home.md" frozen "54c249e0" blob "bf4144ea73ee5180f1db26f5823823725602e593"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/front-web-home.yaml"
 
   claim F1
-    quote "Text, papers, books and figures:" lines [46] kind crossPaper
+    quote "Text, papers, books and figures:" lines [55] kind crossPaper
     finding "the front doors (ISS-139): CC BY 4.0 for text, Apache-2.0 for code: as registry/licences.yaml and release-check 14c (PASS)"
     notProvable label sourced
     disposition "none"

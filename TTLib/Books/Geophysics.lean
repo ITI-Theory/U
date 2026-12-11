@@ -8,7 +8,7 @@ import TTLib.Papers.P4
 import TTLib.Papers.P16
 
 /-!
-# Geophysics · the fractal programme's volume
+# Geophysics · the Fractal Thesis's book
 
 A book restates the papers: each ledger row is chained to the chapter that carries it, to the
 programme's Lean as stated there (`type_of%`), or to the books' common claims; open rows are

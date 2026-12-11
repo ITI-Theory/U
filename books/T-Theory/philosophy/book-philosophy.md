@@ -1,6 +1,6 @@
 ---
 title: "[T]-Theory: Philosophy"
-subtitle: "Consciousness, Effect, and Proof in the Fractal Programme"
+subtitle: "Consciousness, Effect, and Proof in the Fractal Thesis"
 author: "Alistair Johnson"
 orcid: "0009-0007-2194-0850"
 institute: "Independent Researcher, Zurich, Switzerland"
@@ -9,7 +9,7 @@ lang: en-GB
 bibliography: ../../paper/bibliography.bib
 csl: ../../paper/apa-7th.csl
 abstract: |
-  This is the last book of the [T]-Theory Fractal Programme and the one that
+  This is the last book of the [T]-Theory Fractal Thesis and the one that
   looks back on the rest. It treats the programme as a philosopher would:
   asking what it means as well as whether it is true. Bertrand Russell wrote
   the history of philosophy as a history of effects, of what philosophers did
@@ -36,7 +36,7 @@ The four-page cheat sheet for this volume summarises its claim, field notes, and
 
 **G-ID:** *{{Book philosophy | form=gid}}*
 
-Every book in the Fractal Programme opens with the same object seen from a
+Every book in the Fractal Thesis opens with the same object seen from a
 different side: a Green's function, the response of a field at one place to a
 disturbance at another. In this book the object is a threshold. Below it,
 the programme says, a field propagates without a point of view; above it, the

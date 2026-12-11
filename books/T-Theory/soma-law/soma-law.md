@@ -1,6 +1,6 @@
 ---
 title: "Law as Field Constraint: Regulation, Rights, and the Topology of Social Attractor Space"
-subtitle: "Fractal Programme — Regulatory Scale (12–14)"
+subtitle: "Fractal Thesis — Regulatory Scale (12–14)"
 author: "Alistair Johnson"
 orcid: "0009-0007-2194-0850"
 institute: "Independent Researcher, Zurich, Switzerland"

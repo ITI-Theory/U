@@ -1,6 +1,6 @@
 ---
 title: "Seismic Propagation and Tectonic Criticality as Universal Somatic Field Dynamics"
-subtitle: "Fractal Programme — Geological Scale (10–12)"
+subtitle: "Fractal Thesis — Geological Scale (10–12)"
 author: "Alistair Johnson"
 orcid: "0009-0007-2194-0850"
 institute: "Independent Researcher, Zurich, Switzerland"

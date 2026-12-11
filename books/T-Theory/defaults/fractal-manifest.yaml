@@ -3,7 +3,7 @@
 fractal_manifest:
   volumes:
     vol1:
-      title: '[T]-Theory: The Fractal Programme — Volume I: Cosmos and Matter'
+      title: '[T]-Theory: The Fractal Thesis — Volume I: Cosmos and Matter'
       subtitle: Gateway · Physics · Mathematics · Complex Systems · Computing · Geophysics
       domains:
       - gateway
@@ -13,7 +13,7 @@ fractal_manifest:
       - computer-science
       - geophysics
     vol2:
-      title: '[T]-Theory: The Fractal Programme — Volume II: Mind and Body'
+      title: '[T]-Theory: The Fractal Thesis — Volume II: Mind and Body'
       subtitle: Neuroscience · Philosophy · Trauma · Rewiring
       domains:
       - neuroscience
@@ -21,7 +21,7 @@ fractal_manifest:
       - clinical-psychology
       - psychiatry-asd
     vol3:
-      title: '[T]-Theory: The Fractal Programme — Volume III: Culture and Society'
+      title: '[T]-Theory: The Fractal Thesis — Volume III: Culture and Society'
       subtitle: Music and the Arts · Society · Economics · Law · PPE
       domains:
       - music-arts
@@ -32,7 +32,7 @@ fractal_manifest:
       closing_paper: c:ttheory-phenomena
       closing_title: 'Closing: The Gateway to Phase 2'
     omnibus:
-      title: '[T]-Theory: The Complete Fractal Programme'
+      title: '[T]-Theory: The Complete Fractal Thesis'
       subtitle: Fifteen Domain Books on the Universal Somatic Field
       domains:
       - gateway
@@ -57,7 +57,7 @@ fractal_manifest:
   domains:
   - id: gateway
     title: '[T]-Theory: A Universal Field Theory of Mind, Body, and Cosmos'
-    subtitle: An Introduction to the Fractal Programme
+    subtitle: An Introduction to the Fractal Thesis
     audience: curious educated reader with no specialist background
     field: general public / science communication
     papers:
@@ -139,7 +139,7 @@ fractal_manifest:
     source_book: formal-mathematics/book-formal-mathematics.md
   - id: consciousness
     title: '[T]-Theory: Philosophy'
-    subtitle: Consciousness, Effect, and Proof in the Fractal Programme
+    subtitle: Consciousness, Effect, and Proof in the Fractal Thesis
     audience: philosophers of mind, consciousness researchers
     field: philosophy of mind, consciousness studies, phenomenology
     papers:

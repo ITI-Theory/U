@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/front-readme.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "front-readme" "README (the front door)" document "FRONT"
-  source "README.md" frozen "8f4eacd2" blob "606db06601376327eee08cc9a40a4fa2aca28c35"
+  source "README.md" frozen "54c249e0" blob "05bada5a83cbf683629e2d06dc2e7ee0e7c3c88b"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/front-readme.yaml"
 
   claim F1

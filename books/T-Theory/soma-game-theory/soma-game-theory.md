@@ -1,6 +1,6 @@
 ---
 title: "Nash Equilibria as Hopfield Energy Minima: A Field-Theoretic Foundation for Game Theory"
-subtitle: "Fractal Programme — Economic Scale (10–12)"
+subtitle: "Fractal Thesis — Economic Scale (10–12)"
 author: "Alistair Johnson"
 orcid: "0009-0007-2194-0850"
 institute: "Independent Researcher, Zurich, Switzerland"

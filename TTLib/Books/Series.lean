@@ -116,9 +116,9 @@ structure Volume where
   deriving Repr
 
 def volumes : List Volume := [
-  ⟨1, "[T]-Theory: The Fractal Programme — Volume I: Cosmos and Matter", "Gateway · Physics · Mathematics · Complex Systems · Computing · Geophysics"⟩,
-  ⟨2, "[T]-Theory: The Fractal Programme — Volume II: Mind and Body", "Neuroscience · Philosophy · Trauma · Rewiring"⟩,
-  ⟨3, "[T]-Theory: The Fractal Programme — Volume III: Culture and Society", "Music and the Arts · Society · Economics · Law · PPE"⟩
+  ⟨1, "[T]-Theory: The Fractal Thesis — Volume I: Cosmos and Matter", "Gateway · Physics · Mathematics · Complex Systems · Computing · Geophysics"⟩,
+  ⟨2, "[T]-Theory: The Fractal Thesis — Volume II: Mind and Body", "Neuroscience · Philosophy · Trauma · Rewiring"⟩,
+  ⟨3, "[T]-Theory: The Fractal Thesis — Volume III: Culture and Society", "Music and the Arts · Society · Economics · Law · PPE"⟩
 ]
 
 /-- Book 0 (the author, 10 Dec: "phase dot compressed is naturally book 0"): the chats condensed, how it came about.
@@ -155,7 +155,7 @@ def gateway : Book where
     status := "Programme map; cross-domain identifications remain hypotheses."
     prose := "The same question links a guitar string, a felt emotion, a social encounter, and the night sky: if something happens here, what is felt there? [T]-Theory treats that question as a field problem and gives a reader one equation from which to enter the whole programme."
     gap := "Traditional AI and psychology often model valuation and limbic dynamics separately from field response."
-    solution := "Frame the Universal Somatic Field as an 11-dimensional modelling scaffold linked to M-theory by a formal product isomorphism, not by physical identity."
+    solution := "Frame the Universal Somatic Field as an 11-dimensional modelling scaffold, built bottom up, that implements heterotic M-theory's bosonic structure (a Lean instance), not a physical identity."
     remark := some "They saw a guitar string. I heard the music." }
 
 /-- Book 2. -/

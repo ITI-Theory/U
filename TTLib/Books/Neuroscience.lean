@@ -11,7 +11,7 @@ import TTLib.Papers.P13
 import TTLib.Papers.P18
 
 /-!
-# Neuroscience · the fractal programme's volume
+# Neuroscience · the Fractal Thesis's book
 
 A book restates the papers: each ledger row is chained to the chapter that carries it or to the
 books' common claims; open rows are readings, hypotheses and sourced facts the model does not

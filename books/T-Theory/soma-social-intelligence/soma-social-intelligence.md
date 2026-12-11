@@ -1,6 +1,6 @@
 ---
 title: "Social Intelligence as a Field Phenomenon: Rapport, Empathy, and Collective Regulation Under the Universal Somatic Field"
-subtitle: "Fractal Programme — Social Scale (9–10)"
+subtitle: "Fractal Thesis — Social Scale (9–10)"
 author: "Alistair Johnson"
 orcid: "0009-0007-2194-0850"
 institute: "Independent Researcher, Zurich, Switzerland"
@@ -156,7 +156,7 @@ that optimise for different coupling regimes — not deficits.
 
 ---
 
-# The Social Scale in the Fractal Programme
+# The Social Scale in the Fractal Thesis
 
 This paper occupies scales 9–10 of the {{Val levels}}-level USF catalogue.  The master
 equation is unchanged from the astrophysics foundation paper:

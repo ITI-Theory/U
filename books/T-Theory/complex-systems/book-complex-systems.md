@@ -368,7 +368,7 @@ This is also why the volume keeps useful phrases while changing their force. "Em
 A final caution concerns beauty. The programme is aesthetically coherent: Green functions, Hopfield landscapes, scale ladders, topology, and field language fit together elegantly. Complex-systems researchers know that elegant unifications can be generative before they are true, and dangerous when beauty replaces measurement. This book therefore treats elegance as a heuristic. It may guide model construction, but only prediction, proof under assumptions, simulation, and measurement can change an evidence label.
 
 
-The path forward is therefore deliberately modest in sequence and ambitious in scope. Start with one system, one operator, and one falsifiable prediction. Establish whether the response grammar works there. Then ask whether the same grammar survives a controlled change of scale. Only after such steps should the programme speak of universality. This is not a retreat from the Fractal Programme; it is the route by which a fractal claim becomes science rather than style.
+The path forward is therefore deliberately modest in sequence and ambitious in scope. Start with one system, one operator, and one falsifiable prediction. Establish whether the response grammar works there. Then ask whether the same grammar survives a controlled change of scale. Only after such steps should the programme speak of universality. This is not a retreat from the Fractal Thesis; it is the route by which a fractal claim becomes science rather than style.
 
 
 That sequence is the scientific meaning of scale discipline in this volume, and the standard this book adopts.

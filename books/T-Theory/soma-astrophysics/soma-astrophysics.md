@@ -1,6 +1,6 @@
 ---
 title: "The Universe as a Somatic Organism: A Formal Derivation of the 11-Dimensional Manifold from First Principles"
-subtitle: "Fractal Programme — Foundation Paper"
+subtitle: "Fractal Thesis — Foundation Paper"
 author: "Alistair Johnson"
 orcid: "0009-0007-2194-0850"
 institute: "Independent Researcher, Zurich, Switzerland"

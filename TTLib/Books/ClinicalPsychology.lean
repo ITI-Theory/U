@@ -13,7 +13,7 @@ import TTLib.Papers.P18
 import TTLib.Papers.P25
 
 /-!
-# Clinical psychology · the fractal programme's volume
+# Clinical psychology · the Fractal Thesis's book
 
 A book restates the papers: each ledger row is chained to the chapter that carries it, to the
 programme's Lean as stated there (`type_of%`), or to the books' common claims; open rows are

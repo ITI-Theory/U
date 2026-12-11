@@ -11,7 +11,7 @@ import TTLib.Papers.P13
 import TTLib.Papers.P19
 
 /-!
-# Computer science · the fractal programme's volume
+# Computer science · the Fractal Thesis's book
 
 A book restates the papers: each ledger row is chained to the chapter that carries it, to the
 programme's Lean as stated there (`type_of%`), or to the books' common claims. Row 8's benchmark

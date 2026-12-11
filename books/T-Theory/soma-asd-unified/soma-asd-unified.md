@@ -1,6 +1,6 @@
 ---
 title: "Autism and CPTSD as Operator Modifications: A Unified Field-Theoretic Account of Neurodivergence"
-subtitle: "Fractal Programme — Clinical/Psychiatric Scale (6–8)"
+subtitle: "Fractal Thesis — Clinical/Psychiatric Scale (6–8)"
 author: "Alistair Johnson"
 orcid: "0009-0007-2194-0850"
 institute: "Independent Researcher, Zurich, Switzerland"

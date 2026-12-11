@@ -24,7 +24,7 @@ import USF_OSAxioms
 import UniversalSomaticField
 
 /-!
-# Philosophy · the fractal programme's volume, its evidence ledger
+# Philosophy · the Fractal Thesis's book, its evidence ledger
 
 Source: `books/T-Theory/philosophy/book-philosophy.md`, Appendix A. Each row's Source names the
 programme's Lean as `File.lean::Name`; every name cited is checked to exist with the type it has

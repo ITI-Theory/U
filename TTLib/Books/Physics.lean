@@ -10,7 +10,7 @@ import TTLib.Papers.P22
 import TTLib.Papers.P24
 
 /-!
-# Physics · the fractal programme's physics volume
+# Physics · the Fractal Thesis's physics book
 
 A book restates the papers: each ledger row is chained to the chapter that carries it, or to the
 books' common claims (`TTLib.Books.Common`); open rows are readings and hypotheses.

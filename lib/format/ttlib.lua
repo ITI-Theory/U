@@ -169,7 +169,7 @@ local function target(name)
   return pandoc.Span({}, pandoc.Attr(name))
 end
 
--- {{Book folder | form=title|gid|gid_name|gid_term|reader|placement|scale}}: a book of the series from TTLib (TTLib/data/books.json,
+-- {{Book folder | form=title|number|gid|gid_name|gid_term|reader|placement|scale}}: a book of the series from TTLib (TTLib/data/books.json,
 -- TTLib/Books/Series.lean), named by its folder under books/T-Theory; its title by default, never typed.
 local books
 local function book(body)
@@ -185,6 +185,7 @@ local function book(body)
   local b = books[folder]
   if not b then error("ttlib.lua: no book in folder `" .. tostring(folder) .. "` in TTLib (TTLib/data/books.json)") end
   if form == "title" then return b.title end
+  if form == "number" then return tostring(math.floor(b.number)) end
   local value = type(b.sheet) == "table" and b.sheet[form]
   if type(value) ~= "string" then error("ttlib.lua: book `" .. folder .. "` has no sheet field `" .. form .. "`") end
   return value

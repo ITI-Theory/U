@@ -1,101 +1,40 @@
-# The Fractal Programme
+# [T]-Theory, the research programme
 
 ## What this is
 
-The **Fractal Programme** is the second layer of the [T]-Theory research.
+**[T]-Theory** is the research programme: everything below. Its parts, by kind of work, each defined once in TTLib
+(the programme's Lean library), where their counts are computed, never typed here:
 
-The first layer — the 22 papers in `paper/soma/` — is the **canonical core**:
-the deep mathematical and clinical work, written for peer review.
+- **The papers** (`paper/soma/`; `TTLib/Papers/Registry.lean`): where it began, as three papers meant for a thesis,
+  and still the canonical core, written for peer review.
+- **The Fractal Thesis** (this directory; `TTLib/Books/Series.lean`): the thesis that grew and turned out to be
+  fractal. Book 0 (The Evolution: how it came about), Book 1 (the Gateway) and the domain books, each taking the same
+  field problem into its own discipline's language, gathered in three volumes. It is self-similar at every zoom: the
+  Gateway, the volumes, the books, each book's four-page cheat sheet, each sheet's HUD.
+- **The other books** (`TTLib/Books/Works.lean`): the Field Atlas, the course (the Field Atlas textbook), Background
+  (the course's companion), the Gallery of Thoughts, and *[T]-Theory: A Cultural Field Phenomenon* (the art
+  programme). Part of [T]-Theory, not of the Fractal Thesis.
+- **TTLib** (the theory as a Lean library), **the Soma Machine** (USM, the theory made visible) and **Sherlock**
+  (USC, the compiler that checks what the documents claim, in Lean).
 
-The second layer — this directory — is the **translation layer**:
-each paper here takes the same master equation and applies it to a specific
-domain, written for *that domain's audience*, not for physicists or
-mathematicians in general.
+By product the same whole reads: **USF** (the papers, the Fractal Thesis, the other books, TTLib), **USM** and **USC**.
 
-The same Helmholtz Green's function governs everything. The fractal programme
-proves this by demonstrating, in each domain's own language, that the same
-equation which describes quantum foam also describes rap sheet patterns,
-earthquake cycles, and social network dynamics.
+The programme is not itself fractal; the thesis is. (Until 11 Dec 2026 the thesis was called "the Fractal Programme",
+a name that ran the two together.)
 
-This is the programme. We are not waiting 20 years for the geophysicist to
-read the astrophysics paper and figure out the connection. We are doing it now.
+## The Fractal Thesis's books
 
----
+Their numbers, titles, readers, placements and volumes are TTLib's (`TTLib/data/books.json`, written by `make ttlib`);
+the documents cite them (`{{Book <folder>}}`, `{{Book <folder> | form=number}}`). `make help` in this directory lists
+the builds: each book, its cheat sheet, the volumes and the omnibus.
 
-## The map — 15 books (all complete)
+## What the domain books are NOT
 
-All 15 books are built. Run `make all` in this directory to regenerate PDFs.
-Each book is assembled from a domain-specific kappa (`kappas/`) plus 3–7 canonical papers.
-
-| # | Book PDF | Title | Domain |
-|---|---|---|---|
-| 1 | `book-gateway.pdf` | [T]-Theory: A Universal Field Theory of Mind, Body, and Cosmos | General introduction |
-| 2 | `book-physics.pdf` | Field Equations of Mind | Mathematical physics, QFT, astrophysics |
-| 3 | `book-neuroscience.pdf` | The Electromagnetic Nervous System | Neuroscience, cognitive science |
-| 4 | `book-clinical-psychology.pdf` | Trauma as Topology | Clinical psychology, psychotherapy |
-| 5 | `book-computer-science.pdf` | Verified Emotional Computing | Computer science, AI, formal verification |
-| 6 | `book-formal-mathematics.pdf` | Dependent Types and the Geometry of Feeling | Formal mathematics, type theory, HoTT |
-| 7 | `book-consciousness.pdf` | The Hard Problem Dissolved | Consciousness studies, philosophy of mind |
-| 8 | `book-complex-systems.pdf` | Scale-Free Dynamics | Complex systems, emergence, network science |
-| 9 | `book-music-arts.pdf` | The Physics of Music and Affect | Music psychology, musicology, aesthetics |
-| 10 | `book-geophysics.pdf` | The Geological Soma | Geophysics, seismology, Earth sciences |
-| 11 | `book-social-science.pdf` | The Physics of Society | Sociology, social psychology, anthropology |
-| 12 | `book-economics.pdf` | Economic Criticality | Economics, game theory, financial mathematics |
-| 13 | `book-law.pdf` | Topology of Justice | Law, jurisprudence, regulatory studies |
-| 14 | `book-ppe.pdf` | Mind, Market, and Mandate | Philosophy, politics, economics (PPE) |
-| 15 | `book-psychiatry-asd.pdf` | Rewiring the Field | Psychiatry, ASD, neurodivergence, trauma |
-
----
-
-## The Makefile pipeline
-
-Each book is assembled from a domain-specific kappa (AI-generated framing, stored in `kappas/`)
-plus 3–7 canonical papers from `paper/soma/`, merged by `build_fractal_books.py`.
-
-```bash
-make all           # build all 15 books
-make book-physics  # build one book
-make omnibus       # rebuild the combined omnibus PDF
-make kappas        # regenerate kappas via API (requires OPENAI_API_KEY)
-```
-
----
-
-## Reader level guide
-
-Approximate entry level for each book — useful when recommending to colleagues.
-
-| # | Book | Target field | Entry level |
-|---|---|---|---|
-| 1 | `book-gateway.pdf` | General public, science communication | No background required |
-| 2 | `book-physics.pdf` | Mathematical physics, QFT, astrophysics | PhD / postdoc |
-| 3 | `book-formal-mathematics.pdf` | Type theory, HoTT, algebraic topology | PhD |
-| 4 | `book-neuroscience.pdf` | Neuroscience, computational neuroscience | Masters / PhD |
-| 5 | `book-consciousness.pdf` | Philosophy of mind, consciousness studies | Masters / PhD |
-| 6 | `book-complex-systems.pdf` | Complex systems, network science | Masters / PhD |
-| 7 | `book-computer-science.pdf` | CS, AI, formal verification | Masters / PhD |
-| 8 | `book-music-arts.pdf` | Music psychology, musicology, aesthetics | Undergrad II / Masters |
-| 9 | `book-geophysics.pdf` | Geophysics, seismology, Earth sciences | Masters / PhD |
-| 10 | `book-social-science.pdf` | Sociology, social psychology, anthropology | Masters |
-| 11 | `book-economics.pdf` | Economics, game theory, financial maths | Masters / PhD |
-| 12 | `book-law.pdf` | Law, jurisprudence, regulatory studies | Masters (LLM) |
-| 13 | `book-ppe.pdf` | Philosophy, politics, economics (PPE) | Undergrad II / Masters |
-| 14 | `book-clinical-psychology.pdf` | Clinical psychology, psychotherapy, trauma | Masters / PhD (clinical) |
-| 15 | `book-psychiatry-asd.pdf` | Psychiatry, ASD, neurodivergence | Masters / PhD (clinical) |
-
-**Level key:** No background = any curious reader; Undergrad II = 2nd/3rd year; Masters = MSc/MA; PhD = doctoral researcher; Postdoc = active specialist. Level reflects *required background*, not difficulty of the USF argument.
-
----
-
-## What this is NOT
-
-- It is not a rewrite of the existing papers.
-- It is not a simplification or popularisation.
-- It is a **test case**: each paper proves the master equation applies in
-  that domain by deriving domain-specific results from it.
-- The proof is that you do not need to be a physicist to use the framework.
-  The geophysicist gets geophysics results. The game theorist gets game
-  theory results. The equation is the same.
+- They are not a rewrite of the papers, nor a simplification or popularisation.
+- Each is a **test case**: it takes the master equation into one domain and derives that domain's results from it,
+  labelled by what they establish.
+- The point is that you do not need to be a physicist to use the framework. The geophysicist gets geophysics results;
+  the game theorist gets game theory results. The equation is the same.
 
 ---
 
@@ -122,7 +61,7 @@ because it exists in every serious project and is almost never written down.
   reach them, you've                 │                  If yes: PROBLEM NAILED
   nailed the problem                 │                          ▲
           │                          │                          │
- The Wizard ─────────────────────────┼─────────────── Omnibus + Fractal Programme
+ The Wizard ─────────────────────────┼─────────────── Omnibus + Fractal Thesis   
   serialise — AI chats as            │                  integrated, readable by
   Pensieve; capture structure        │                  15 specialist audiences
   before it evaporates               │                          ▲
@@ -165,7 +104,7 @@ been translated — not simplified, translated.
 
 **Right arm — formal outputs (below):** The individual papers are integration
 tests — each must derive its results from the kernel alone. The omnibus and
-fractal programme are system integration across 15 domains. Zenodo and Lulu
+the Fractal Thesis are system integration across its domains. Zenodo and Lulu
 are deployment: the public, citable, printable record.
 
 The V-model proper — the part that counts as methodology — begins at

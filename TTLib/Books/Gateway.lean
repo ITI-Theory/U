@@ -10,7 +10,7 @@ import TTLib.Papers.P22
 /-!
 # The Gateway · *The Green Propagator*
 
-The gateway book of the Fractal Programme, as Lean. Source:
+The gateway book of the Fractal Thesis, as Lean. Source:
 `books/T-Theory/gateway/book-gateway.md`.
 
 A book restates the papers, so its chapter proves little of its own: each claim is chained to the

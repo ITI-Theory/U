@@ -2,11 +2,11 @@
 -- Translated from registry/affidavits/universal-somatic-field.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "universal-somatic-field" "The Universal Somatic Field: Green's Functions as Scale-Invariant Oscillators across the Twenty-One Levels of the Universal Catalogue" document "P20"
-  source "paper/soma/universal-somatic-field/universal-somatic-field.md" frozen "a8a0e095" blob "0704bbeafedfa95c22f0d64a88e58a7f75216773"
+  source "paper/soma/universal-somatic-field/universal-somatic-field.md" frozen "54c249e0" blob "9540df44db6e00c62bdb5cdead07b5aadb1e8180"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/universal-somatic-field.yaml"
 
   claim U1
-    quote "| {{Level human-vertebrate}} | {{Level human-vertebrate | form=name}} | Body | Somatic EMF (full USF) |" lines [214] kind crossPaper
+    quote "| {{Level human-vertebrate}} | {{Level human-vertebrate | form=name}} | Body | Somatic EMF (full USF) |" lines [217] kind crossPaper
     finding "P11's own 20-scale catalogue names Scale 6 Brain/CEMI Field, Scale 7 Organism and Scale 8 Animal Swarms; P20's dial and its correspondence list restate the same three substrates shifted up by one index each (Brain=7, Organism=8, Swarm=9), a one-step scale-index disagreement between the two companion papers that share this catalogue. Since 10 Dec P20's table cites TTLib's dial ({{Level}}): the organism is level 7, as P11 has it."
     consistent label kernelVerified
     template "diff" ["7", "6", "1"]
@@ -16,7 +16,7 @@ affidavit "universal-somatic-field" "The Universal Somatic Field: Green's Functi
 
 
   claim U2
-    quote "$$M_{11} = \\underbrace{M_4}_{\\text{Spacetime}} \\times \\underbrace{P_3}_{\\text{Propagator}} \\times \\underbrace{L_1}_{\\text{Limbic}} \\times \\underbrace{C_3}_{\\text{Cortex}}$$" lines [140, 142] kind internalArithmetic
+    quote "$$M_{11} = \\underbrace{M_4}_{\\text{Spacetime}} \\times \\underbrace{P_3}_{\\text{Propagator}} \\times \\underbrace{L_1}_{\\text{Limbic}} \\times \\underbrace{C_3}_{\\text{Cortex}}$$" lines [143, 145] kind internalArithmetic
     finding "the four subspace dimensions 4+3+1+3 add up to 11, as the prose claims (\"add up to 11\")"
     consistent label kernelVerified
     template "sum" ["4", "3", "1", "3", "11"]
@@ -24,7 +24,7 @@ affidavit "universal-somatic-field" "The Universal Somatic Field: Green's Functi
     disposition "none"
 
   claim U3
-    quote "$$X_7 = P_3 \\times L_1 \\times C_3$$" lines [152, 154] kind internalArithmetic
+    quote "$$X_7 = P_3 \\times L_1 \\times C_3$$" lines [155, 157] kind internalArithmetic
     finding "the compact internal space dimensions 3+1+3 sum to 7, matching the caption's \"3+1+3=7 (checked)\""
     consistent label kernelVerified
     template "sum" ["3", "1", "3", "7"]
@@ -32,14 +32,14 @@ affidavit "universal-somatic-field" "The Universal Somatic Field: Green's Functi
     disposition "none"
 
   claim U4
-    quote "4 + 7 = 11 (both totals checked)" lines [160] kind internalArithmetic
+    quote "4 + 7 = 11 (both totals checked)" lines [163] kind internalArithmetic
     finding "spacetime (4) plus the compact 7-space X7 sum to the stated 11 total, as the isomorphism figure asserts"
     consistent label kernelVerified
     template "sum" ["4", "7", "11"]
     disposition "none"
 
   claim U5
-    quote "Twenty-One Levels of the Universal Catalogue" lines [2, 68, 144, 204, 206, 541] kind internalCount
+    quote "Twenty-One Levels of the Universal Catalogue" lines [2, 71, 147, 207, 209, 544] kind internalCount
     finding "the dial's indices run 0 to 20 inclusive (21 levels), matching the title's \"Twenty-One Levels\"; the body's counts cite TTLib's (card_levels)"
     consistent label kernelVerified
     template "sum" ["20", "1", "21"]
@@ -47,7 +47,7 @@ affidavit "universal-somatic-field" "The Universal Somatic Field: Green's Functi
     fixed "9 Dec (ISS-139, 919f907e; it read Twenty Scale Levels, indices 0 to 19)"
 
   claim U6
-    quote "| Scale | Level | Substrate | Green's function role |" lines [195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205] kind internalArithmetic
+    quote "| Scale | Level | Substrate | Green's function role |" lines [198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208] kind internalArithmetic
     finding "the ten sampled scale indices printed in the 20-Scale Dial table (0,2,5,7,8,9,11,12,15,19) are strictly increasing, consistent with the stated 0-19 range"
     consistent label kernelVerified
     template "monotone" ["0", "2", "5", "7", "8", "9", "11", "12", "15", "19"]
@@ -55,7 +55,7 @@ affidavit "universal-somatic-field" "The Universal Somatic Field: Green's Functi
 
   claim U7
     levels ["observable-universe"] concepts ["omega-lambda-fraction"]
-    quote "The fractions 7/11 and 3/11 follow exactly from the proposed dimensional partition" lines [533, 534] kind crossPaper
+    quote "The fractions 7/11 and 3/11 follow exactly from the proposed dimensional partition" lines [536, 537] kind crossPaper
     finding "with the compact X7=7 (lines 152-154) and the Limbic Axis L1=1 (lines 140-142) from this paper's own 11D partition, 7+3+1=11, so the quoted 7/11 and 3/11 fractions plus the remaining 1/11 sum exactly to 1, matching the dark-energy/dark-matter fractions used in the companion papers"
     consistent label kernelVerified
     template "sum" ["7", "3", "1", "11"]
@@ -64,7 +64,7 @@ affidavit "universal-somatic-field" "The Universal Somatic Field: Green's Functi
     disposition "none"
 
   claim U8
-    quote "(Spacetime + Propagator + Limbic)" lines [140, 142, 224] kind internalArithmetic
+    quote "(Spacetime + Propagator + Limbic)" lines [143, 145, 227] kind internalArithmetic
     finding "spacetime (4) plus propagator (3) plus limbic (1) sum to 8, matching the tier's own name \"8D organism\""
     consistent label kernelVerified
     template "sum" ["4", "3", "1", "8"]
@@ -72,7 +72,7 @@ affidavit "universal-somatic-field" "The Universal Somatic Field: Green's Functi
     disposition "none"
 
   claim U9
-    quote "five companion files" lines [404, 405, 407, 408, 409, 410, 411, 412, 413] kind internalCount
+    quote "five companion files" lines [407, 408, 410, 411, 412, 413, 414, 415, 416] kind internalCount
     finding "the table immediately below lists exactly five files (LimbicTunnel, MTheoryIsomorphism, LimbicHopfield, SwarmPropagator, UniversalSomaticField), matching \"five companion files\""
     consistent label kernelVerified
     template "eq" ["5", "5"]
@@ -80,7 +80,7 @@ affidavit "universal-somatic-field" "The Universal Somatic Field: Green's Functi
     disposition "none"
 
   claim U10
-    quote "the current proof surface contains no real sorry" lines [433, 592, 593] kind internalDuplicateMismatch
+    quote "the current proof surface contains no real sorry" lines [436, 595, 596] kind internalDuplicateMismatch
     finding "no real sorry remains on the proof surface (five closed in October 2026), stated twice; count_sorries.py and the Lean export count 0"
     consistent label kernelVerified
     template "eq" ["0", "0"]
@@ -88,7 +88,7 @@ affidavit "universal-somatic-field" "The Universal Somatic Field: Green's Functi
     disposition "29 Nov: re-frozen at the document's latest version (ISS-130, the sorry count and QUANT-EXP-1 restated together)"
 
   claim U11
-    quote "\\mathbb{R}^8$ is a time-dependent vector in the" lines [452, 484, 488, 539] kind internalCount
+    quote "\\mathbb{R}^8$ is a time-dependent vector in the" lines [455, 487, 491, 542] kind internalCount
     finding "the volitional source space is given as 8-dimensional three ways: $\\mathbb{R}^8$, the Lean `Field8` type used in the definitions, and the \"eight-channel BRECVEMA coupling matrix\""
     consistent label kernelVerified
     template "eq" ["8", "8"]

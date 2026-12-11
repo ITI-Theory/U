@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-computer-science.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-computer-science" "[T]-Theory: Computing" document "BOOK-computer-science"
-  source "books/T-Theory/computer-science/book-computer-science.md" frozen "0bb1c5aa" blob "8080c98b3ec736273ba5db0846e647174a27ec67"
+  source "books/T-Theory/computer-science/book-computer-science.md" frozen "54c249e0" blob "9b930e12fd53a6b1390708df6955fd7fd88ef843"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-computer-science.yaml"
 
   claim CS1
@@ -42,7 +42,7 @@ affidavit "ttheory-computer-science" "[T]-Theory: Computing" document "BOOK-comp
 
 
   claim CS6
-    quote "The Soma Field Operator implements a parallel architecture in the visual layer. It is a Three.js app with modules for theory atlas entries, cheat-sheet registries, scale morphisms, zoom implementations, scene coverage, and runtime rendering. Its README states that new hard-coded theory, publication, scale, route, equation, G-ID, or claim tables should not be added to JavaScript. Authority remains outside the bundle: `Dist/PAPERS.yaml` owns publication metadata and G-IDs; `operator-theory.yaml` owns routes, visual contracts, scale transitions, and claim boundaries; paper Markdown and Lean proofs own scientific prose, equations, and proof status." lines [199] kind internalCount
+    quote "The Soma Field Operator implements a parallel architecture in the visual layer. It is a Three.js app with modules for theory atlas entries, cheat-sheet registries, scale morphisms, zoom implementations, scene coverage, and runtime rendering. Its README states that new hard-coded theory, publication, scale, route, equation, G-ID, or claim tables should not be added to JavaScript. Authority remains outside the bundle: `Dist/PAPERS.yaml` owns publication metadata and G-IDs; `operator-theory.yaml` owns routes, visual contracts, scale transitions, and claim boundaries; paper Markdown and Lean proofs own scientific prose, equations, and proof status." lines [201] kind internalCount
     finding "the Operator authority paragraph names three external sources of theory authority: Dist/PAPERS.yaml, operator-theory.yaml, and paper Markdown/Lean proofs"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "3"]

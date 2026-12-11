@@ -1,6 +1,6 @@
 ---
 title: "[T]-Theory: A Universal Field Theory of Mind, Body, and Cosmos"
-subtitle: "An Introduction to the Fractal Programme"
+subtitle: "An Introduction to the Fractal Thesis"
 author: "Alistair Johnson"
 orcid: "0009-0007-2194-0850"
 institute: "Independent Researcher, Zurich, Switzerland"
@@ -22,7 +22,7 @@ There is a question that serious scientists rarely ask aloud: why does anything 
 
 The Universal Somatic Field is the [T]-Theory answer. It is proposed as a physical tensor field, like a field of gravitation or electromagnetism in mathematical form, whose internal structure describes the changing shape of sensation, emotion, and awareness (`open-hypothesis`). The claim is mathematical before it is metaphysical: the programme encodes an eleven-dimensional product structure, attractor dynamics, and threshold predicates, then asks whether lived and biological experience instantiate that structure (`derived-under-assumptions`). Lean can check definitions and theorems against their axioms; it cannot by itself make a field real in the world. That discipline matters throughout this book.
 
-The chapters that follow work at three connected layers. First comes the theory: the field equation, its tensor structure, and its energy landscape, introduced without requiring specialist mathematics. Second comes evidence: predictions about state transitions, trauma wells, coupling, and measurable correlates, with simulations and proof claims labelled by what they actually establish. Third come implications for medicine, physics, art, and ordinary life. The Gateway is the opening volume of a fractal programme: the same field problem is taken up in the languages of physics, neuroscience, clinical practice, music, law, economics, and cosmology.
+The chapters that follow work at three connected layers. First comes the theory: the field equation, its tensor structure, and its energy landscape, introduced without requiring specialist mathematics. Second comes evidence: predictions about state transitions, trauma wells, coupling, and measurable correlates, with simulations and proof claims labelled by what they actually establish. Third come implications for medicine, physics, art, and ordinary life. The Gateway is the opening volume of a fractal thesis: the same field problem is taken up in the languages of physics, neuroscience, clinical practice, music, law, economics, and cosmology.
 
 This is the gateway. Follow the logic, retain scepticism where the evidence requires it, and look for the same propagator at work across different scales. The stone is in the water. Watch the ripples.
 
@@ -76,9 +76,9 @@ The Gateway therefore begins with response because response is neutral enough to
 
 Once that question is learned, the rest of the programme becomes less strange. Physics, psychology, music, and social life are not being flattened into one another. They are being compared through a shared response grammar. Sometimes the comparison will remain analogy. Sometimes it may become a mathematical co-identification under assumptions. Sometimes it will fail. The value of the framework lies partly in forcing those differences into the open.
 
-# The Fractal Programme in Plain Language
+# The Fractal Thesis in Plain Language
 
-The phrase *fractal programme* can sound grander than it needs to. Here it means that the same kind of structure is examined at different scales and in different disciplines. A fern is not a coastline, and a coastline is not a lung, but fractal thinking notices recurring forms of branching, roughness, and scale. [T]-Theory makes a similar move with response. It asks whether a disturbance-response structure recurs from quantum fields to bodies, from bodies to social systems, and from social systems to cosmology (`interpretive`).
+The phrase *fractal thesis* can sound grander than it needs to. Here it means that the same kind of structure is examined at different scales and in different disciplines. A fern is not a coastline, and a coastline is not a lung, but fractal thinking notices recurring forms of branching, roughness, and scale. [T]-Theory makes a similar move with response. It asks whether a disturbance-response structure recurs from quantum fields to bodies, from bodies to social systems, and from social systems to cosmology (`interpretive`).
 
 The Gateway volume is the general entrance. Other volumes speak the languages of their fields. The physics volume can discuss Green's functions, compactification, and cosmological fractions directly. The neuroscience volume can ask about cortical electromagnetic fields and limbic coupling. The clinical volumes can ask about trauma, neurodivergence, and therapeutic caution. The music volume can ask how rhythm, expectation, and harmonic tension perturb affective state. The law and economics volumes can ask how constraints shape collective attractors. The Gateway must do something different: it must make the question legible before the reader has specialist tools.
 
@@ -412,7 +412,7 @@ Each row of the Evidence Ledger: its labels against the state the Lean model com
 
 # Technical Foundation: The Zoomable Universal Somatic Field
 
-*The academic Rosetta Stone for the [T]-Theory Fractal Programme.*
+*The academic Rosetta Stone for the [T]-Theory Fractal Thesis.*
 
 The foundation paper below is included because the Gateway should not end as only an accessible metaphor. It zooms out from the human-scale Soma-Field model to the cross-scale Green's-function architecture: the claim that a common response equation can be instantiated with different substrates, boundary conditions, and scale parameters (`derived-under-assumptions`). Read it as the formal bridge from this introductory volume to the specialist books. Its Lean and cosmological claims should be read with the same discipline used throughout this Gateway: type-level and arithmetic results where checked; physical interpretation under assumptions; cross-scale ontology as an open research programme.
 
@@ -422,6 +422,6 @@ The foundation paper below is included because the Gateway should not end as onl
 
 # [T]-Theory Cheatsheet
 
-The four-page [T]-Theory Cheatsheet is the programme's standalone public summary: a pre-reading map for the Fractal Programme, academic papers, and wider cultural work. Read it as a preview or return to it after this book as a compact record of what the Gateway has opened.
+The four-page [T]-Theory Cheatsheet is the programme's standalone public summary: a pre-reading map for the Fractal Thesis, academic papers, and wider cultural work. Read it as a preview or return to it after this book as a compact record of what the Gateway has opened.
 
 {{AddBooklet ../bld/booklet-gateway.pdf recto}}
