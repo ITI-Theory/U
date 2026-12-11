@@ -6,17 +6,16 @@ references and migration have been verified separately.
 
 ## The Sticker
 
-The sticker is the author's drawing as it was printed in May 2026 (the black circle, the thin `[T]` above, the QR below;
-read on 10 August as the Vitruvian figure: the T the man, the brackets the square, the circle the circle). Only its QR
-changes. `sticker.py` takes the printed PNGs (`tt-qr-github-t-theory.png`, `-print.png`) pixel for pixel, repaints
-their QR box (x 189-610, y 289-710 of 800) black and draws the canonical QR (`tt-qr-t-theory-org.svg`) in it. The
-PNGs, not the SVG, are the drawing: the SVG asks for Courier New bold, which the printed stickers do not show.
-`make -C lib/images/sticker` writes:
+The sticker is the author's original drawing, `tt-qr-github-t-theory.jpg` (28 May 2026): a black square, the circle
+defined in it by a white line, the thin `[T]` above, the QR below (read on 10 August as the Vitruvian figure: the T
+the man, the brackets the square, the circle the circle). The PNGs and the SVG made from it later lost the square and
+the line (and the SVG asks for a bold `[T]`, declares `xmlns` twice and does not parse); they are provenance only.
 
-- `tt-sticker-t-theory-org.png` -- 800x800, transparent outside the circle, for screens.
-- `tt-sticker-t-theory-org-print.png` -- 800x800 on opaque white, for print.
+Only the QR changes. `sticker.py` takes the JPG pixel for pixel, repaints its QR box (x 189-610, y 289-710 of 800)
+in the circle's black and draws the canonical QR (`tt-qr-t-theory-org.svg`) in it. `make -C lib/images/sticker`
+writes `tt-sticker-t-theory-org.png` (800x800, opaque: the square is part of the drawing).
 
-Sherlock checks them with the others (`make -C sherlock presence`, registry/presence.yaml `qr_codes:`): each code is
+Sherlock checks it with the others (`make -C sherlock presence`, registry/presence.yaml `qr_codes:`): each code is
 decoded (OpenCV, then ZXing for the white-on-black stickers) against its place's address, and all of them are drawn on
 one sheet, `bld/sherlock/qr-codes.png`, each with what it carries and its verdict.
 
