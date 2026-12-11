@@ -15,7 +15,8 @@ proved so far (`somaField_iso_mtheory`, P11.eq5-7) is a type-level round trip of
 M₁₁ = M₄ × P₃ × L₁ × C₃ ≅ M₄ × X₇; the books' ledger already says it is not by itself a physical equivalence. Here
 M-theory is modelled as T-Theory now is: a family of theories joined by arrows (Witten 1995; Hořava and Witten 1996;
 Polchinski, String Theory, vol. 2): M-theory in eleven dimensions; on a circle, type IIA; on an interval (the orbifold
-S¹/ℤ₂), the heterotic E₈ × E₈; and the ten-dimensional ones joined by T- and S-duality. Proved: the dimensions along
+S¹/ℤ₂), the heterotic E₈ × E₈; and the ten-dimensional ones joined by T- and S-duality. The key claim (11 Dec,
+ISS-174) is the implementation, below: T-Theory implements heterotic M-theory's bosonic structure, bottom up. Proved: the dimensions along
 the arrows; the Kaluza-Klein split of the fields on a circle (a metric into a metric, a vector and a scalar; a p-form
 into a p-form and a (p-1)-form, Pascal's rule), for every dimension; the on-shell count, 44 + 84 = 128 bosons (matched
 by the gravitino's 128 fermions: supersymmetry, sourced, not proved here). And the map from T-Theory, with what it
@@ -160,6 +161,55 @@ def cBosonic : Claim where
 
 instance : Witness cBosonic := .of bosonic_sector
 
+/-! ## The implementation (ISS-174; the author, 11 Dec: "a bottom up implementation ... should be one of t-theories key
+claims")
+
+Heterotic M-theory's structure as an interface, and T-Theory as an implementation of it: a model in the logician's
+sense, the way a program implements an interface (his "#include", 25 Jun). The interface asks for eleven dimensions,
+one of them an interval whose removal leaves the heterotic ten, and each bosonic field (the metric, the 3-form)
+carried, not truncated; the gravitino may be truncated (then no supersymmetry). T-Theory's instance: its dimensions
+4 + 3 + 1 + 3, the limbic axis the interval, the metric its tensor floors, the 3-form its vacuum, the gravitino set to
+zero. The instance is checked by the kernel; that the body's field is read so, built up level by level, is the reading
+(interpretive). "Isomorphic" is kept for the dimensions alone (`cMap`). -/
+
+/-- Heterotic M-theory's bosonic structure, as an interface a model implements. -/
+class HeteroticInterface (T : Type) where
+  /-- The model's dimensions, in blocks. -/
+  dims : List ℕ
+  /-- Which block is the interval (Hořava and Witten's S¹/ℤ₂). -/
+  interval : ℕ
+  eleven : dims.sum = dim .m11
+  interval_one : dims[interval]? = some 1
+  heterotic_ten : dims.sum - 1 = dim .heteroticE8
+  /-- How the model carries each of M-theory's fields. -/
+  carries : MField → CarriedAs
+  bosonic : carries .metric ≠ .truncated ∧ carries .threeForm ≠ .truncated
+
+/-- [T]-Theory, as the thing that implements the interface. -/
+inductive TTheory where
+  | model
+
+/-- [T]-Theory implements it: the limbic axis (the third block) the interval, the metric its floors, the 3-form its
+    vacuum, the gravitino truncated. -/
+instance : HeteroticInterface TTheory where
+  dims := tDims
+  interval := 2
+  eleven := by decide
+  interval_one := by decide
+  heterotic_ten := by decide
+  carries := carriedAs
+  bosonic := by decide
+
+def cImplements : Claim where
+  id := "MTheoryWeb.implements"
+  text := "[T]-Theory is a bottom-up implementation of heterotic M-theory's bosonic structure: built upward from the \
+    body's field, level by level, it arrives at eleven dimensions (4 + 3 + 1 + 3), the limbic axis as Horava-Witten's \
+    interval (without it, the heterotic ten), the metric as its tensor floors and the 3-form as its vacuum; the \
+    gravitino is truncated, so no supersymmetry, and no physical equivalence is claimed."
+  statement := Nonempty (HeteroticInterface TTheory)
+
+instance : Witness cImplements := .of ⟨inferInstance⟩
+
 /-- The full field isomorphism, open: T-Theory carrying M-theory's 3-form and gravitino (and so supersymmetry). The
     bait: which floor's field would they be? (1 Dec: the bosonic half is `cBosonic`; the gravitino is truncated by
     design, so the full isomorphism is no longer T-Theory's claim.) -/
@@ -172,7 +222,7 @@ def cFields : Claim where
   statement := fieldsIsomorphic
 
 /-- The web's claims. -/
-def claims : List Claim := [cArrows, cKK, cBosons, cMap, cBosonic, cFields]
+def claims : List Claim := [cArrows, cKK, cBosons, cMap, cBosonic, cImplements, cFields]
 
 #status claims
 

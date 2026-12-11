@@ -1689,6 +1689,57 @@ def write_library() -> None:
     print(f"library: {sum(i['kind'] == 'paper' for i in items)} papers, {sum(i['kind'] == 'book' for i in items)} books -> {out.relative_to(APP_ROOT)}")
 
 
+def write_help() -> None:
+    """HELP EVERYWHERE (ISS-168): registry/help.yaml, one entry per panel, for the panels' "?" (help.js) and MOTHER's
+    /help. Each cite (`Eq id`, `Level id`, `Val id`, as the documents write them) becomes READ links: the Library's
+    papers and books that cite it, at their anchors (bld/usc/ttlib-index.json, `make -C sherlock ttlib-index`)."""
+    data = load_yaml(REGISTRY_ROOT / "help.yaml") or {}
+    panels = data.get("panels") or {}
+    errors: list[str] = []
+    cited = [c for e in panels.values() if isinstance(e, dict) for c in e.get("cites") or []]
+    index_path = REPO_ROOT / "bld" / "usc" / "ttlib-index.json"
+    if cited and not index_path.exists():
+        raise SystemExit(f"registry/help.yaml cites TTLib: {index_path.relative_to(REPO_ROOT)} is missing; run `make -C sherlock ttlib-index`")
+    index = {(e["kind"], e["id"]): e["cited"] for e in json.loads(index_path.read_text(encoding="utf-8"))["ids"]} if cited else {}
+    library = json.loads((APP_ROOT / "public" / "model" / "library.json").read_text(encoding="utf-8"))["items"]
+    by_file = {}
+    for item in library:
+        for f in (item.get("html"), item.get("pdf")):
+            if f:
+                by_file[Path(f).name] = item
+    out = {}
+    for pid, e in panels.items():
+        if not isinstance(e, dict) or not str(e.get("what") or "").strip():
+            errors.append(f"registry/help.yaml {pid}: needs `what`")
+            continue
+        docs = []
+        for c in e.get("cites") or []:
+            kind, _, cid = str(c).partition(" ")
+            if (kind, cid) not in index:
+                errors.append(f"registry/help.yaml {pid}: `{c}` is cited by no document TTLib's index knows")
+                continue
+            per_cite = 0
+            for cite in sorted(index[(kind, cid)], key=lambda x: x["anchor"] is None):
+                item = next((by_file[Path(f).name] for f in (cite.get("html"), cite.get("pdf")) if f and Path(f).name in by_file), None)
+                # two documents a cite, the anchored first, six a panel: a few to read, not the index
+                if not item or item["id"] in {d["id"] for d in docs} or per_cite >= 2 or len(docs) >= 6:
+                    continue
+                per_cite += 1
+                docs.append({"id": item["id"], "title": item["title"], "kind": item["kind"], "cite": c, "anchor": cite["anchor"]})
+        keys = e.get("keys") or {}
+        if not isinstance(keys, dict):
+            errors.append(f"registry/help.yaml {pid}: `keys` maps a CSS selector to its words")
+            keys = {}
+        out[pid] = {"what": re.sub(r"\s+", " ", e["what"]).strip(), "keys": [{"sel": k, "text": v} for k, v in keys.items()],
+                    "docs": docs, "ask": e.get("ask") or ""}
+    if errors:
+        raise SystemExit("\n".join(errors))
+    path = APP_ROOT / "public" / "model" / "help.json"
+    path.write_text(json.dumps({"source": "registry/help.yaml, its cites resolved by TTLib's index (scripts/generate.py)",
+                                "panels": out}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(f"help: {len(out)} panels, {sum(len(x['docs']) for x in out.values())} links to the documents -> {path.relative_to(APP_ROOT)}")
+
+
 def main() -> None:
     examples = load_examples()
     registry = load_registry()
@@ -1699,6 +1750,7 @@ def main() -> None:
     concepts = load_concepts()
     write_outputs(*registry, examples=examples, questions=questions, tours=tours, reading=reading, concepts=concepts, reminders=reminders)
     write_library()
+    write_help()
 
 
 if __name__ == "__main__":

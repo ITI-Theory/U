@@ -59,10 +59,10 @@ export function createTelevator(hooks) {
   el.innerHTML = `
     <header class="televator__head" title="${esc(TV?.floorsNote ?? '')}"><span class="televator__where"></span></header>
     <div class="televator__pad">
-      <button type="button" data-move="up">▲ ${esc(MOVES.up?.label ?? 'UP')}</button>
-      <button type="button" data-move="forward">▶ ${esc(MOVES.forward?.label ?? 'FORWARD')}</button>
-      <button type="button" data-move="worm">◎ ${esc(MOVES.worm?.label ?? 'WORM')}</button>
-      <button type="button" data-move="down">▼ ${esc(MOVES.down?.label ?? 'DOWN')}</button>
+      <button type="button" data-move="up" data-help="${esc(MOVES.up?.say ?? '')}">▲ ${esc(MOVES.up?.label ?? 'UP')}</button>
+      <button type="button" data-move="forward" data-help="${esc(MOVES.forward?.say ?? '')}">▶ ${esc(MOVES.forward?.label ?? 'FORWARD')}</button>
+      <button type="button" data-move="worm" data-help="${esc(MOVES.worm?.say ?? '')}">◎ ${esc(MOVES.worm?.label ?? 'WORM')}</button>
+      <button type="button" data-move="down" data-help="${esc(MOVES.down?.say ?? '')}">▼ ${esc(MOVES.down?.label ?? 'DOWN')}</button>
     </div>
     <div class="televator__view" aria-live="polite"></div>
     <label class="televator__time"><span>${esc(MOVES.time?.label ?? 'TIME')}</span>

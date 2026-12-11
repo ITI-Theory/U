@@ -19,6 +19,7 @@ import { getScaleMorphism } from './scale-morphisms.js';
 import { get, has as hasRenderer, register } from './renderers/index.js';
 import { FieldAudio } from './audio/field-audio.js';
 import { createMother } from './mother.js';
+import { createHelp } from './help.js';
 import { who, setWho, profile } from './who.js';
 import { rice } from './rice.js';
 import { createWhereAmI } from './whereami.js';
@@ -3315,6 +3316,9 @@ panelManager.registerPanel(document.querySelector('.mother-terminal'), { id: 'mo
   });
   panelManager.addSystem?.(cmd);
 }
+// HELP EVERYWHERE (help.js, ISS-168): a panel's "?" numbers its controls and shows its entry; ASK MORE is MOTHER's
+createHelp({ askMother: question => { panelManager.minimise('mother', false); mother.open(question); } });
+window.somaPanels = panelManager;
 // THE PAGER (ISS-150): four desks on the bar, HERE and the three tablets', each drawn as a small screen
 {
   const uscDesk = createUscDesk({ panelManager });

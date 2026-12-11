@@ -13934,10 +13934,26 @@ refreeze of the affidavits follows any document change; the UI (help as data, th
       (HTML or PDF, per device, HTML by default): a link (`libraryHref(id, { anchor })`) opens that edition at its
       anchor, `#eq-…` or `#nameddest=eq-…`. `npm run check:library` (new) checks it and the CREDITS page.
 - [ ] The HTML's "all views" part per equation, from the visualizations' registry.
-- [ ] Help entries as data, one per control; MOTHER's help reads them.
+- [x] Help entries as data, one per control; MOTHER's help reads them.
+      (11 Dec 20:xx, Copilot) registry/help.yaml, one entry per panel (what it is for, keys for the controls whose hover
+      text is missing, the TTLib ids whose documents are READ, MOTHER's question) -> public/model/help.json
+      (scripts/generate.py, the documents resolved by TTLib's index); a control's words otherwise are its own hover text,
+      not typed twice (the [T]-Elevator's moves now carry registry/televator.yaml's `say`). MOTHER: `/help <panel>`.
+      HOWTO: help.
 - [ ] The "?" on every panel: numbered boxes and the key, labels on lines for 3D views, the documents' links, "ask more"
       (MOTHER).
+      (11 Dec 20:xx, Copilot) Done but the labels on lines: help.js (the "?" in every title bar, panels.js) dims the panel,
+      boxes and numbers its controls (a page window's inside its frame), the key beside it, READ (the documents at
+      their anchors, HTML or PDF by SETTINGS › DOCUMENTS) and ASK MOTHER MORE. Over a 3D view the boxes are outlines
+      only; the labels on lines are left.
 - [ ] The app check: every control has its help, every entry its control.
+      (11 Dec 20:xx, Copilot) The bridge (`make -C sherlock usm-bridge`; the author's idea: the app checked by Lean at
+      build time): the app opened as a reader would, what it shows written down (bld/usm/app.json), Lean deciding it
+      against TTLib (sherlock/report/USMBridge.lean): the 12 panels each with their entry and every control the "?" boxes
+      explained (0 failures after 3 keys added); every model's elevator TTLib's levels, the dial in its order, the
+      universal model's elevator the dial itself. Its first run caught my own mistakes too (a select set by hand reads
+      stale floors; "floors rise in length" is false for the dial). Left: USC's four windows (registered only when its
+      desk is visited) and the page windows, so "every entry its control" holds for the 12 main panels only.
 
 ## ISS-169: Real cheat sheets: Sherlock's own HUD, and one sheet per domain — CLOSED
 {{Tags area.books}}
@@ -14064,3 +14080,45 @@ started, filed": one step at a time.
 - [ ] Progress as events on the device (ISS-171: Steam achievements hang off them later).
 - [ ] A course on another platform: after peer review has started (the author).
 
+## ISS-174: [T]-Theory implements heterotic M-theory, bottom up: the wording and the key claim — OPEN
+{{Tags area.papers, area.books, area.ttlib}}
+{{Fields date.created=2026-12-11, date.start=2026-12-11, date.end=, epic=ISS-132-big-bang}}
+
+**The author, 11 Dec 19:xx:** "re the isomorphism between t-theory and m-theory ... pretty sure i said t-T is a lens on
+heterotic m-theory ... another view point is that it a bottom up implementation of m-t ... or even AN implementation???
+... it would change claims"; then, to Copilot's check of the chats and its suggestion: "yes, thats good ... try and
+emphasis whats important ... i think a bottom up imp is more imp ... and should be one of t-theories key claims ... in
+CS etc, and in web site".
+
+**What the chats say (Copilot, 11 Dec):** "lens" is not in his words; "an implementation based on it ... a hash include"
+(25 Jun, Mind_Body), "derived bottom up AND isomorphic" (28 Jun), "a bottom up rewrite of M theory" (10 Jul), "this is
+their model, this is mine, and this is how they match; if someone wants to call that isomorphic, that's up to them" (12
+Jul), "isomorphic with Heterotic M-theory" (7 Dec). What Lean proves (TTLib/Chapters/MTheoryWeb.lean, 1 Dec): an
+isomorphism of the dimensions, not of the fields (11 = 4 + 3 + 1 + 3; without the limbic axis the heterotic ten, the axis
+Hořava-Witten's interval; the metric carried; not the 3-form, not the gravitino).
+
+**DECIDED (11 Dec, the author):** the key claim is a bottom-up implementation: "[T]-Theory is a bottom-up
+implementation of heterotic M-theory's structure: built upward from the body's measured field, level by level, it
+arrives at M-theory's eleven dimensions, with the limbic axis as Hořava-Witten's interval and the metric carried; Lean
+checks the implementation. It does not yet implement M-theory's 3-form or gravitino, and claims no physical
+equivalence." "Isomorphic" only for the dimensions, where Lean proves it. (Copilot, writing the Lean: since the 1 Dec
+repair the 3-form is carried, as the vacuum, so the claim is the bosonic structure, the gravitino alone truncated.)
+
+- [x] The Lean first: the implementation as an `instance` (M-theory's dimensional interface, implemented by T-Theory's
+      dimensions, interval and metric) in MTheoryWeb.lean, and a TTLib claim the documents cite.
+      (11 Dec 21:xx, Copilot) `class HeteroticInterface` (eleven dimensions, one an interval leaving the heterotic ten,
+      the metric and the 3-form carried, the gravitino free to be truncated) and `instance : HeteroticInterface TTheory`
+      (4 + 3 + 1 + 3, the limbic axis the interval, the metric its floors, the 3-form its vacuum, the gravitino
+      truncated), checked by the kernel; the claim `MTheoryWeb.implements`, witnessed.
+- [ ] (the author, 11 Dec: "a sim argument for the string in str theory is the greens ... a top claim ... in lean? vs
+      physlib?") The string's oscillator implemented as the field's impulse response, with the same discipline: proved,
+      `greens_fn_is_SHO` (1D: sin(k|x|)/(2k) the oscillator's Green's function) and `Fishing.Linear.worldsheet_flux` (the
+      worldsheet propagator the 2D massless one); refuted, P20.identification (the 3D G is radial, not the 1D SHO:
+      nowhere "proved"); the identification itself interpretive. Physlib has no worldsheet (its string theory is F-theory
+      SU(5)) but has `ClassicalMechanics.HarmonicOscillator` and `DampedHarmonicOscillator`: tie `greens_fn_is_SHO` and
+      `Fishing.KleinGordon.damped` to them, so the oscillators are Physlib's, not ours.
+- [ ] The key-claim places: the Gateway cheat sheet's panel, the Gateway book, the website's front page, P11, P20, the
+      thesis preamble; the Computer Science book (interface and implementation) and Formal Mathematics (the instance).
+- [ ] The rest of the 24 documents with "isomorph..." (about 130 places), each read, not replaced: "isomorphic" kept
+      for the dimensions only.
+- [ ] Affidavits re-frozen; the release build again.

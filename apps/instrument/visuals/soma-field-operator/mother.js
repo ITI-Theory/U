@@ -18,6 +18,7 @@ import { teletype, trill, bleep, boot } from './nostromo.js';
 import { EVIDENCE_LABELS, createTourPlayer, extractTourBlock, parseTourBlock, presetIds, presetTour, resolveTour } from './tour.js';
 import { askSherlock, askSherlockLive, sherlockHud } from './sherlock-ask.js';
 import { whilePlaying } from './idle.js';
+import { libraryHref } from './library-link.js';
 
 const STORAGE = {
   mode: 'mother-mode',
@@ -35,7 +36,7 @@ const STORAGE = {
 const DEFAULT_BRIDGE = 'http://127.0.0.1:8765';
 // The programme's public notebook (NotebookLM is now served from notebook.google.com).
 const DEFAULT_NOTEBOOK = 'https://notebook.google.com/notebook/16368cb3-6c5f-47b3-8e79-781b77084944';
-const SLASH_COMMANDS = ['/help', '/sherlock', '/obs', '/deck', '/persona mother', '/persona hal', '/compare on', '/compare off', '/speak on', '/speak off', '/speak diff', '/stop', '/observatory on', '/observatory off', '/tours', '/tour', '/play', '/clear', '/shell', '/path', '/path clear', '/who u', '/who scientist', '/teletype on', '/teletype off', '/feel <a mood>', '/film', '/wormhole', '/presets', '/preset <name>', '/show'];
+const SLASH_COMMANDS = ['/help', '/help <panel>', '/sherlock', '/obs', '/deck', '/persona mother', '/persona hal', '/compare on', '/compare off', '/speak on', '/speak off', '/speak diff', '/stop', '/observatory on', '/observatory off', '/tours', '/tour', '/play', '/clear', '/shell', '/path', '/path clear', '/who u', '/who scientist', '/teletype on', '/teletype off', '/feel <a mood>', '/film', '/wormhole', '/presets', '/preset <name>', '/show'];
 const COMPLETION_IDS = [...levels.map(level => level.id), ...questions.map(question => question.id), ...eras.map(era => era.id), ...presetIds()].sort();
 
 // NotebookLM has no system prompt, so observatory mode appends this to the question.
@@ -453,6 +454,22 @@ export function createMother({ getContext }) {
 
   function handleCommand(command) {
     const [verb, ...rest] = command.split(/\s+/);
+    if (verb === '/help' && rest[0]) {
+      // a panel's help (registry/help.yaml, ISS-168): the same entry its "?" shows, from the app's own data
+      const id = rest.join('-').toLowerCase();
+      fetch('./model/help.json').then(r => r.json()).then(d => {
+        const e = d.panels?.[id];
+        const ids = Object.keys(d.panels ?? {});
+        log.insertAdjacentHTML('beforeend', e
+          ? `<div class="mother-answer"><p class="mother-section">HELP · ${escapeHtml(id.toUpperCase())}</p><p>${escapeHtml(e.what)}</p>`
+            + (e.keys?.length ? `<p>${e.keys.map(k => escapeHtml(k.text)).join('<br>')}</p>` : '')
+            + (e.docs?.length ? `<p>READ: ${e.docs.map(x => `<a href="${escapeHtml(libraryHref(x.id, { anchor: x.anchor ?? '' }))}">${escapeHtml(x.title)}</a>`).join(' · ')}</p>` : '')
+            + `<p>The panel's ? numbers its controls. Ask me more: ${escapeHtml(e.ask || '')}</p></div>`
+          : `<div class="mother-answer"><p>NO HELP CALLED ${escapeHtml(id)}. PANELS: ${escapeHtml(ids.join(', '))}</p></div>`);
+        log.scrollTop = log.scrollHeight;
+      }).catch(() => type('HELP IS NOT LOADED (public/model/help.json)'));
+      return true;
+    }
     if (verb === '/help') {
       log.insertAdjacentHTML('beforeend', helpHtml());
       log.scrollTop = log.scrollHeight;

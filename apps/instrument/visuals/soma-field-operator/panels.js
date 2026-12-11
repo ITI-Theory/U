@@ -198,6 +198,7 @@ export function createPanelManager({ clean = false, onCleanChange = () => {}, po
     bar.innerHTML = `
       <span class="wm-titlebar__grip" aria-hidden="true"></span>
       <strong class="wm-titlebar__title"></strong>
+      <button class="wm-titlebar__button wm-titlebar__button--help" type="button" aria-label="Help for this panel" data-help="?: this panel's help: its controls numbered, what each does, what to read (help.js)">?</button>
       <button class="wm-titlebar__button wm-titlebar__button--min" type="button" aria-label="Minimise panel" data-help="MIN: down to the bar">_</button>
       <button class="wm-titlebar__button wm-titlebar__button--max" type="button" aria-label="Maximise panel" data-help="MAX: over the whole place, again to restore (or double-click the title)">▢</button>
       <button class="wm-titlebar__button wm-titlebar__button--pop" type="button" aria-label="Pop out into its own window" data-help="POP OUT: into its own window, kept in step; the other windows leave it out while it is open">⇗</button>
@@ -212,6 +213,11 @@ export function createPanelManager({ clean = false, onCleanChange = () => {}, po
     bar.querySelector('.wm-titlebar__button--dock')?.addEventListener('click', event => {
       event.stopPropagation();
       if (closes) entry.onClose(); else setMinimized(entry.id, true);
+    });
+    // HELP (ISS-168): the panel says it wants its help; help.js draws it
+    bar.querySelector('.wm-titlebar__button--help').addEventListener('click', event => {
+      event.stopPropagation();
+      document.dispatchEvent(new CustomEvent('wm-help', { detail: { id: entry.id, element: entry.element, title } }));
     });
     bar.querySelector('.wm-titlebar__button--max').addEventListener('click', event => { event.stopPropagation(); toggleMax(entry); });
     bar.querySelector('.wm-titlebar__button--pop').addEventListener('click', event => { event.stopPropagation(); popOut(entry); });
@@ -535,5 +541,5 @@ export function createPanelManager({ clean = false, onCleanChange = () => {}, po
       setMinimized(entry.id, Boolean(s.minimized));
     }
   }
-  return { registerPanel, show, remove, toggleMax, popOut, setCleanMode, resetLayout, visiblePanelRects, dockInside, setDockMode, minimise, addSystem, snapshot, restore, isClean: () => cleanMode };
+  return { ids: () => [...panels.keys()], registerPanel, show, remove, toggleMax, popOut, setCleanMode, resetLayout, visiblePanelRects, dockInside, setDockMode, minimise, addSystem, snapshot, restore, isClean: () => cleanMode };
 }

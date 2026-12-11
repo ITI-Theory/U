@@ -26,6 +26,20 @@ body.wm-solo-window .wm-titlebar__button, body.wm-solo-window .wm-resize { displ
 .wm-titlebar__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wm-titlebar__button { width: auto; min-width: 20px; min-height: 18px; margin: 0 0 0 auto; padding: 0 5px; color: var(--text); border: 1px solid rgba(234,245,255,.26); background: rgba(5,7,14,.42); font-size: 10px; line-height: 1; cursor: pointer; }
 .wm-titlebar__button + .wm-titlebar__button { margin-left: 2px; }
+/* HELP EVERYWHERE (help.js, ISS-168): the panel dimmed, its controls boxed and numbered, the key beside it */
+.wm-titlebar__button--help { font-weight: 700; color: var(--accent, #5ee7ff); }
+.help-overlay { position: fixed; inset: 0; z-index: 100000; }
+.help-overlay__dim { position: fixed; background: rgba(2, 4, 10, .62); outline: 1px solid rgba(94, 231, 255, .5); }
+.help-overlay__box { position: fixed; border: 2px solid #ffd84d; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.6); pointer-events: none; }
+.help-overlay__box b { position: absolute; top: -9px; left: -9px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px; background: #ffd84d; color: #05070e; font: 700 10px/16px 'Space Mono', monospace; text-align: center; }
+.help-overlay__card { position: fixed; overflow: auto; padding: 12px 14px; background: rgba(5, 7, 14, .96); border: 1px solid #ffd84d; color: #e8eefc; font: 12px/1.45 'Space Mono', Consolas, monospace; }
+.help-overlay__card h2 { margin: 2px 0 6px; font-size: 14px; color: #ffd84d; letter-spacing: .05em; }
+.help-overlay__kicker { margin: 0; color: rgba(232,238,252,.6); font-size: 10px; letter-spacing: .1em; }
+.help-overlay__keys { margin: 8px 0; padding-left: 26px; }
+.help-overlay__keys li { margin: 3px 0; }
+.help-overlay__keys li::marker { color: #ffd84d; font-weight: 700; }
+.help-overlay__read a { color: #5ee7ff; }
+.help-overlay__acts button { margin-right: 6px; }
 .wm-titlebar__button:hover, .wm-titlebar__button:focus-visible { color: var(--ink); background: var(--cyan); }
 .wm-resize { position: absolute; right: 3px; bottom: 3px; z-index: 3; width: 15px; height: 15px; cursor: nwse-resize; opacity: .68; background: linear-gradient(135deg, transparent 0 45%, rgba(20,229,255,.85) 46% 55%, transparent 56%), linear-gradient(135deg, transparent 0 64%, rgba(255,59,206,.78) 65% 74%, transparent 75%); }
 .wm-dock { position: fixed; z-index: 120; left: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; max-width: min(760px, calc(100vw - 24px)); pointer-events: auto; }

@@ -1,0 +1,118 @@
+# HELP EVERYWHERE (ISS-168): one entry per panel of the Soma Machine, the one source of its help. The panel's "?"
+# (help.js) dims the panel, numbers its controls and shows this entry under them; MOTHER's `/help <panel>` prints the
+# same entry, and its ASK MORE asks her `ask`. Read by scripts/generate.py into public/model/help.json.
+#
+#   <panel id>:            the id the panel is registered with (panels.js registerPanel)
+#     what:                what the panel is for, in a sentence or three, for anyone
+#     keys:                optional: a control's own words, by CSS selector, where its hover text is missing or thin
+#                          (every other control's key is its hover text: `data-help`, `title` or `aria-label`)
+#     cites:               optional: TTLib ids, as the documents cite them (`Eq id`, `Level id`, `Val id`): the papers and
+#                          books that cite them are listed under READ, each at its anchor (bld/usc/ttlib-index.json)
+#     ask:                 optional: the question ASK MORE puts to MOTHER
+#
+# `npm run check:help` fails on a panel without an entry, a control the "?" cannot explain, or a key whose control is
+# gone.
+
+panels:
+  controls:
+    what: >-
+      The machine's settings for the view: which dimensions you look with (4D the body, 8D feeling, 11D the mind), the
+      model, the reader's register, the eye and the HUD, and the extras (dreams, the hall, the dual clock ...). CHEAT
+      SHEET shows the selected claim with its source and its proof status.
+    keys:
+      ".operator-manual > summary": "HOW TO OPERATE: the four steps, in order: the dimensions, the zoom, BRECVEMA, the cheat sheet"
+      ".atlas-coverage > summary": "ATLAS COVERAGE: how much of each level the app draws, and what is still missing"
+    cites: [Eq zoom-map, Val levels, Eq master-helmholtz]
+    ask: What do the field controls change, and what stays the same when I switch from 4D to 11D?
+  morphism:
+    what: >-
+      The level you are at, written as the theory writes it: the space it lives in, the state, the field equation and
+      the level's own law. − and + step down and up through the model's levels.
+    cites: [Eq master-helmholtz, Eq zoom-tuple, Eq mind-rank]
+    ask: Explain the equations on the morphism wall for the level I am at.
+  mother:
+    what: >-
+      MOTHER, the machine's voice: ask about what you are looking at. With the local bridge she answers here from the
+      programme's notebook (H-AL); without it she copies your question, with the view, for the public notebook.
+      /help lists her commands; /help with a panel's name gives that panel's help.
+    keys:
+      ".mother-input": "Type a question about the view, or a command (/help for the list)"
+      ".mother-tabs [data-tab=\"chat\"]": "CHAT: talk to MOTHER (or H-AL) about the view"
+      ".mother-tabs [data-tab=\"shell\"]": "SHELL: a terminal on this machine, through the local bridge (not on a website or a store install)"
+    ask: What can you tell me about this view?
+  scribe:
+    what: >-
+      SCRIBE, the programme's own sources (papers, books, Lean) in a read-only editor with vim keys. :e opens a file, gd
+      on a Lean name goes to its tower in the city of code, gs to its place in the machine.
+    ask: How do I find the Lean behind a claim in SCRIBE?
+  tour:
+    what: >-
+      THE GUIDE: the tours, each a list of steps that moves the machine and says a line at every stop. Choose a tour,
+      play, pause or step; the machine goes where the step says.
+    ask: Which tour should I take first?
+  whats-different:
+    what: >-
+      WHAT'S DIFFERENT?: a question about the level, answered twice, by ordinary physics and by [T]-Theory, so you can
+      see what the theory adds and what it leaves alone.
+    keys:
+      ".question-card__mother": "ASK MOTHER: this question, with the view, put to MOTHER"
+      ".question-card__next": "NEXT: the question this one leads to"
+    cites: [Eq response-grammar]
+    ask: What does [T]-Theory add at this level that ordinary physics does not?
+  state-dynamics:
+    what: >-
+      STATE DYNAMICS: the field's state moving in its energy landscape: the wells it settles in, the barrier between
+      them, how long it stays and how it escapes (noise, or tunnelling). The traces are the model's, simulated.
+    cites: [Eq hopfield-energy, Eq escape-probability, Eq kernel-memory]
+    ask: Why does the state stay in one well, and what makes it cross to the other?
+  sherlock:
+    what: >-
+      SHERLOCK: the concepts of this level, each with its class in the knowledge base and the state of its Lean (proved,
+      stated, or missing). The tally says how much of the level the Lean covers.
+    keys:
+      ".sherlock-panel__more > summary": "CONCEPTS: open the list, each concept with its class and its Lean"
+    ask: Which concepts at this level are proved in Lean, and which are only stated?
+  eye-hud:
+    what: >-
+      THE HUD: where you are and what size you are. The eye feels the zoom as a change of size; the instruments show the
+      scale, the level and its time.
+    cites: [Val decades, Val levels]
+    ask: How big am I at this level, and how fast does time run here?
+  elevator:
+    what: >-
+      THE ELEVATOR: the zoom as a lift. The model's levels from the smallest at the bottom; each shows its length, its
+      dimension layers and its claims. Choose a floor to ride there; STEP OUT into the explorer.
+    cites: [Val levels, Eq zoom-map]
+    ask: What changes from one floor of the elevator to the next?
+  televator:
+    what: >-
+      THE [T]-ELEVATOR: every move from where you are: up and down the scales, forward from matter to mind at the same
+      scale, and through time. Each move is an address, so a link, a tour step and a move are the same thing.
+    cites: [Val levels, Eq zoom-tuple]
+    ask: What are the moves of the [T]-Elevator, and where does each take me?
+  compare-examples:
+    what: >-
+      COMPARE EXAMPLES: one worked example on two cards: the ordinary 4D account on the left, the same event read by the
+      field on the right.
+    cites: [Eq response-grammar]
+    ask: Walk me through this worked example, the ordinary reading and the field's.
+  usc-board:
+    what: >-
+      THE BOARD: the issues as a kanban and the thoughts they came from; with the local bridge a card can be moved, and a
+      click opens the issue in the editor.
+    ask: What is on the board, and what is being worked on now?
+  usc-claims:
+    what: >-
+      USC: every claim of the [T]-Theory model with the state the Lean kernel computed for it, the label its document
+      gives it and the verdict, filtered by state, document or words.
+    ask: Which claims are refuted, and why?
+  usc-graph:
+    what: >-
+      THE DEVELOPMENT GRAPH: every public thread of the chats, placed by the month it was first said and coloured by
+      what became of it (built, queued, parked, a dead end), joined to where it went.
+    ask: What became of the ideas in the development graph?
+  usc-mind:
+    what: >-
+      THE MIND MODELS: the chats' threads as points of light in the real brain, each in the part its topic belongs to,
+      and the theory's own layers beside them.
+    ask: What do the points of light in the brain stand for?

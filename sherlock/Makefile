@@ -16,7 +16,7 @@ NEXTKB_URL := https://www.qrg.northwestern.edu/nextkb/nextkb_files_20190107.zip
 NEXTKB_ZIP := $(RAW)/nextkb_files_20190107.zip
 NEXTKB_SHA := 5489856b64c9db1c69965ecb6a9a82382ddffd3fdf76c571b8bbde97405d7b79
 
-.PHONY: usm audio citations ttlib-index refcheck reading cycids subjects semtrans-check generators anymap geotime moviefacts sitemap thinkers before-after bait-floors book-floors nlm-pack names devgraph footprint how cite chat-pages chat-markup usc-lsp layer-check equations-match ai-use cover-letters counts-check axioms usm-links field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
+.PHONY: usm audio citations ttlib-index usm-bridge refcheck reading cycids subjects semtrans-check generators anymap geotime moviefacts sitemap thinkers before-after bait-floors book-floors nlm-pack names devgraph footprint how cite chat-pages chat-markup usc-lsp layer-check equations-match ai-use cover-letters counts-check axioms usm-links field-readings export spans side graph contract usm-data verification usc issues tags links app-audit usm equations method backtests fishing chats writers studio help fetch lean-gen lean affidavits all clean check ledger delta rules-gen types towers readings readings-lean skyline clinical level-types leakage grammar impact presence model rivals bofh standalone gallery privacy provenance features views
 
 help:
 	$(info Sherlock (ISS-055), outputs in bld/sherlock/)
@@ -512,6 +512,12 @@ citations:
 # Where each TTLib id is cited (ISS-168): the documents read, the ids checked against TTLib, in Lean.
 ttlib-index:
 	cd .. && LEAN_NUM_THREADS=2 lake env lean sherlock/report/TTLibIndex.lean
+
+# The bridge (ISS-168): the app opened as a reader opens it, what it shows written down (bld/usm/app.json), and Lean
+# deciding it against TTLib: every elevator's floors TTLib's, the dial in its order, every panel and control helped
+usm-bridge:
+	cd ../apps/instrument/visuals/soma-field-operator && npm run --silent bridge
+	cd .. && LEAN_NUM_THREADS=2 lake env lean sherlock/report/USMBridge.lean
 
 # Every reference exists (ISS-130): each bibliography entry against Crossref (cached in bld/sherlock/crossref), decided in Lean
 refcheck:

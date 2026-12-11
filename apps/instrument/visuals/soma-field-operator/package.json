@@ -30,6 +30,7 @@
     "check:bodymap": "node --import ./scripts/check-defaults.mjs scripts/bodymap-check.mjs",
     "check:settings": "node --import ./scripts/check-defaults.mjs scripts/settings-check.mjs",
     "check:library": "node --import ./scripts/check-defaults.mjs scripts/library-check.mjs",
+    "bridge": "node --import ./scripts/check-defaults.mjs scripts/bridge.mjs",
     "check:mobile": "node --import ./scripts/check-defaults.mjs scripts/mobile-check.mjs",
     "check:pwa": "npm run build && node --import ./scripts/check-defaults.mjs scripts/pwa-check.mjs",
     "cytoscape": "node scripts/cytoscape-desktop.mjs",

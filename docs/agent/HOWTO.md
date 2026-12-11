@@ -269,3 +269,26 @@ to edit (DOI, status, notes, files, make fields, Lulu, NotebookLM, collections, 
 `bin/zenodo-publish fill-dois`, which writes the reserved DOIs there), `make generate` writes PAPERS.yaml
 (paper/scripts/papers_view.py), then lib/mk/dist.mk and the mirror registry/papers.yaml; `make ttlib-check` fails if
 the view is stale or disagrees with TTLib. A paper's title or level is changed in TTLib, never in Dist.
+
+## help: a panel's "?" and its entry
+
+Help is data (ISS-168): `registry/help.yaml`, one entry per panel (its id as registered in panels.js): `what` (what the
+panel is for), optional `keys` (a CSS selector and its words, for a control whose hover text is missing or thin),
+`cites` (TTLib ids as the documents cite them, `Eq id`, `Val id`, `Level id`: the documents that cite them become READ
+links at their anchors) and `ask` (MOTHER's question). `make operator-generate` writes `public/model/help.json`
+(it needs `make -C sherlock ttlib-index` first). In the app: a panel's "?" (help.js) numbers the controls it shows; a
+control's words are its key, else its own hover text (`data-help`, `title`, `aria-label`), else its label's or group's;
+a label of three words or more explains itself. MOTHER: `/help <panel>`. A control whose words come from other data
+gets them from there (the [T]-Elevator's moves: registry/televator.yaml `say`), never typed twice.
+
+## usm-bridge: what the app shows, checked in Lean
+
+`make -C sherlock usm-bridge` (ISS-168; the author, 11 Dec: "the app can 'ask' Lean ... compile time only"): `npm run
+bridge` opens the app as a reader would (each USF MODEL by its address, `#model=<id>`; never by setting a select by
+hand) and writes what it shows to bld/usm/app.json; `sherlock/report/USMBridge.lean` decides it against TTLib. It fails
+when an elevator shows a floor TTLib does not know, the dial's levels out of the dial's order, the universal model's
+elevator not the dial, a panel without its help entry, or a control its "?" cannot explain; it prints findings (the
+Atlas's levels missing from atlas-31, a level off the dial below a larger one, a panel with no control showing). Length
+is not the floors' rule: the dial puts the compact object after the stellar level. To check something new the app
+shows: add it to bridge.mjs's JSON and decide it in USMBridge.lean.
+

@@ -118,7 +118,7 @@ export function createElevator(hooks = {}) {
     lastCurrent = '';
     levelsEl.style.height = `${levels.length * ROW}px`;
     levelsEl.innerHTML = levels.map((f, i) => `
-      <li class="elevator__floor" data-floor="${i}" style="top:${(levels.length - 1 - i) * ROW}px" title="${escapeHtml(f.label)}: ${escapeHtml(f.field)}">
+      <li class="elevator__floor" data-floor="${i}" data-level-id="${escapeHtml(f.id)}" style="top:${(levels.length - 1 - i) * ROW}px" title="${escapeHtml(f.label)}: ${escapeHtml(f.field)}">
         <span class="elevator__scale">${escapeHtml(scaleText(f.exponent))}</span>
         <span class="elevator__name">${escapeHtml(f.label)}</span>
         <span class="elevator__lamps"><b class="on">4</b><b class="${f.dims[8] ? 'on' : ''}">8</b><b class="${f.dims[11] ? 'on' : ''}">11</b></span>
