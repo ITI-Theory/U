@@ -9,7 +9,7 @@ book_id: book-trauma
 
 {{BookletWhy}}
 
-{{BookletBody}}
+{{BookletBody booklet-clinical-psychology-body.md}}
 
 {{BookletFieldNotes}}
 
