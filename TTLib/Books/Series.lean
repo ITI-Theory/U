@@ -416,7 +416,7 @@ def geophysics : Book where
     levels := ["geological", "planetary", "orbital-system"]
     scope := "geological tectonic soma and rock strata memory"
     equation := none
-    line := some "Gutenberg-Richter b measured, not derived: Switzerland about 0.8"
+    line := some "Gutenberg-Richter b measured, not derived: Switzerland 0.80 to 0.94 by protocol"
     operator := "Elastodynamic Green’s tensor (the observed law, Gutenberg-Richter, is a constraint, not derived)"
     invariant := "Fault geometry can be modelled as storing past rupture constraints"
     observable := "Seismic shock distributions and rock-strata correlations"

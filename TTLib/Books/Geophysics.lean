@@ -5,6 +5,7 @@ Authors: Alistair Johnson
 -/
 import TTLib.Books.Common
 import TTLib.Books.Geophysics.Data
+import TTLib.Books.Geophysics.Protocol
 
 /-!
 # Geophysics · the Fractal Thesis's book
@@ -14,7 +15,7 @@ programme's Lean as stated there (`type_of%`), or to the books' common claims; o
 readings, hypotheses and sourced results the model does not record.
 
 Source: `books/T-Theory/geophysics/book-geophysics.md`. Cites, no longer reprints: P16, P11, P1, P3, P20 and the
-seismic-propagation anchor paper (P4's claims). Its own tests: `Geophysics.Formal`, `Geophysics.Data`.
+seismic-propagation anchor paper (P4's claims). Its own tests: `Geophysics.Formal`, `Geophysics.Data`, `Geophysics.Protocol`.
 -/
 
 namespace TTLib.Books.Geophysics
@@ -183,6 +184,12 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], Data.cP1Fails),
    ([empiricalResult], Data.cP2),
    ([openHypothesis], Data.cP3),
+   ([empiricalResult], Protocol.cS1),
+   ([empiricalResult], Protocol.cS2),
+   ([empiricalResult], Protocol.cS3Stability),
+   ([empiricalResult], Protocol.cS3Declustered),
+   ([empiricalResult], Protocol.cGoodnessUndefined),
+   ([empiricalResult], Protocol.cMcDecides),
    ([simulated], Data.cD1),
    ([simulated], Data.cD2),
    ([simulated], Data.cD3),
@@ -190,10 +197,10 @@ def ledger : List (List Label × Claim) :=
 
 #labels ledger
 
-/-- The book's claims: its ledger, and the refuted prediction P1 (its verdict is the row `cP1Fails`). The papers
-    are cited, not reprinted: their claims are theirs. -/
+/-- The book's claims: its ledger, and the refuted predictions, prediction 1 and S3 (their verdicts are the rows
+    `cP1Fails` and `cS3Stability`). The papers are cited, not reprinted: their claims are theirs. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ [Data.cP1]
+  ledger.map (·.2) ++ [Data.cP1, Protocol.cS3]
 
 #status claims
 

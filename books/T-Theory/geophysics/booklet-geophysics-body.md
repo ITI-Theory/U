@@ -200,7 +200,7 @@ authority without the underlying data.
 
 - The seismic Green's function: standard; its place in the master equation `derived-under-assumptions`
 - A source through the 1D Green's function; Green's functions from noise: `kernel-verified`
-- Switzerland's b, 2010-2024: 0.80, narrowly below the registered [0.8, 1.2]; the Valais above the foreland `empirical-result`
+- Switzerland's b, 2010-2024: 0.80 by maximum curvature, narrowly below the registered [0.8, 1.2]; 0.92 to 0.94 by the methods made for it; the Valais above the foreland under every protocol `empirical-result`
 - Barrier crossing sets when a fault fails, not how large: the coupling sets b `simulated`
 - Faults as stored patterns: `open-hypothesis`
 - WKB-like nucleation, as a correction to nucleation rates: `open-hypothesis`

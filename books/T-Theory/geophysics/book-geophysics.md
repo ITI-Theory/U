@@ -22,7 +22,11 @@ abstract: |
   before the Swiss Seismological Service's catalogue was fetched are decided:
   Switzerland's b-value falls narrowly short of the registered range, the extensional
   Valais has a higher b than the northern foreland as the stress association predicts,
-  and the programme's claim that b tracks a spectral gap cannot yet be tested. In
+  and the programme's claim that b tracks a spectral gap cannot yet be tested. A
+  registered sensitivity study then shows how much those verdicts depend on the
+  protocol: with completeness magnitudes chosen by the methods designed for the
+  purpose, Switzerland's b is 0.92 to 0.94, and the Valais stays above the foreland
+  under every protocol, though not always significantly. In
   simulation, a single fault patch failing by barrier crossing produces no magnitude
   law at all, while in an interacting spring-block lattice the coupling sets b and
   noise-driven escape leaves the power law intact: barrier crossing is a model of when
@@ -63,7 +67,7 @@ The phrase "geological soma" is therefore not a claim that the Earth feels. It i
 
 The thesis of this book, stated once, is this. In geophysics the programme's master equation is the elastodynamic Green's tensor; its response grammar (source, operator, boundary, propagator, observable) is how seismology already works; and its bolder claims must be earned, so that the Gutenberg-Richter law is a constraint any model must reproduce, not a consequence the programme already has.
 
-The volume argues it in steps. The first chapter develops the seismic Green's-function contact in the field's own language: elastodynamics, source representation, reciprocity, attenuation, heterogeneous media and inverse problems. The second turns to faults, friction, Gutenberg-Richter statistics, Omori decay, rate-and-state nucleation and the criticality debates. The next three chapters test the thesis where it can be tested now: the identities it rests on, checked in Lean; a pre-registered test on the Swiss earthquake catalogue; and a synthetic test of the programme's barrier-crossing picture of nucleation. The sixth asks what "memory" could mean in geology and sets out the tests still to come. A last chapter says what each of the programme's papers contributes when read from geophysics; the papers are cited, not reprinted, and each is one step away in the programme's library.
+The volume argues it in steps. The first chapter develops the seismic Green's-function contact in the field's own language: elastodynamics, source representation, reciprocity, attenuation, heterogeneous media and inverse problems. The second turns to faults, friction, Gutenberg-Richter statistics, Omori decay, rate-and-state nucleation and the criticality debates. The next four chapters test the thesis where it can be tested now: the identities it rests on, checked in Lean; a pre-registered test on the Swiss earthquake catalogue; a registered study of how much that test's verdicts depend on its protocol; and a synthetic test of the programme's barrier-crossing picture of nucleation. The seventh asks what "memory" could mean in geology and sets out the tests still to come. A last chapter says what each of the programme's papers contributes when read from geophysics; the papers are cited, not reprinted, and each is one step away in the programme's library.
 
 The most important rule is this: identity at the level of an equation does not imply identity at the level of substrate, mechanism, or ontology. A seismic Green's tensor and a neural field propagator may share a formal grammar; they do not share material parameters. A Gutenberg-Richter power law and a critical phase transition may be mathematically connected in a model; the exponent still has to be derived or estimated. A fault-zone memory and a Hopfield attractor may both be energy-landscape phenomena; the mapping must preserve dimensions, variables, kernels, and observables. Mathematical co-identification is not permission to flatten science. It is a stricter demand that the type match before any theorem travels `derived-under-assumptions`.
 
@@ -307,7 +311,7 @@ The catalogue holds 15,444 earthquakes in the period. The script that fetches an
 | Northern foreland | 1,670 | 1.1 | 872 | 0.761 | 0.714 to 0.805 |
 | Glarus | 866 | 1.0 | 463 | 0.763 | 0.708 to 0.825 |
 
-**Prediction 1 fails, narrowly.** Switzerland's b is 0.798, just below the registered lower bound of 0.8, although its interval reaches 0.814. The verdict stands as registered; the registered statement was about the estimate. It is worth saying what this does and does not mean. It does not mean that Swiss earthquakes violate the Gutenberg-Richter law: above the completeness magnitude their numbers fall away exponentially with magnitude, as the law says. It means that the conventional "b near one" is too loose a description of this country, or that the protocol's choices pull the estimate down. Both are plausible. Maximum curvature is known to underestimate the completeness magnitude in catalogues that mix regions and periods of different completeness, and an underestimated $M_c$ biases b low [@woessner2005assessing]; the catalogue was not declustered, and aftershock sequences and swarms move b in either direction. A test with a different completeness method or a declustered catalogue would be worth running, but it would be a new test, labelled as such, not a rescue of this one.
+**Prediction 1 fails, narrowly.** Switzerland's b is 0.798, just below the registered lower bound of 0.8, although its interval reaches 0.814. The verdict stands as registered; the registered statement was about the estimate. It is worth saying what this does and does not mean. It does not mean that Swiss earthquakes violate the Gutenberg-Richter law: above the completeness magnitude their numbers fall away exponentially with magnitude, as the law says. It means that the conventional "b near one" is too loose a description of this country, or that the protocol's choices pull the estimate down. Both are plausible. Maximum curvature is known to underestimate the completeness magnitude in catalogues that mix regions and periods of different completeness, and an underestimated $M_c$ biases b low [@woessner2005assessing]; the catalogue was not declustered, and aftershock sequences and swarms move b in either direction. A test with a different completeness method or a declustered catalogue is worth running, but it is a new test, labelled as such, not a rescue of this one; the next chapter runs it.
 
 **Prediction 2 holds.** The Valais has b = 0.886, the northern foreland 0.761, and their intervals do not overlap. Switzerland reproduces the stress association that Schorlemmer, Wiemer and Wyss found worldwide. The credit belongs to seismology: the programme predicted nothing here that the field had not. That is exactly what the thesis says it should expect. A response-and-memory theory of faults earns its place only if it reproduces such variations and then explains something they do not.
 
@@ -317,7 +321,90 @@ Glarus (46.8-47.2° N, 8.8-9.4° E) was not in the registration; it was added af
 
 ## What the test says about the thesis
 
-The test supports the thesis in its modest form and corrects it in one place. The modest form: the Gutenberg-Richter law holds and its b varies with stress regime in the way seismology predicts, so any field model of Swiss faults must reproduce both. The correction: "b near one" is not the constraint; the constraint is the measured b and its regional pattern. A programme that wants to derive Gutenberg-Richter must aim at 0.8 in Switzerland and at the difference between the Valais and the foreland, not at a round number.
+The test supports the thesis in its modest form and corrects it in one place. The modest form: the Gutenberg-Richter law holds and its b varies with stress regime in the way seismology predicts, so any field model of Swiss faults must reproduce both. The correction: "b near one" is not the constraint; the constraint is the measured b and its regional pattern. A programme that wants to derive Gutenberg-Richter must aim at Switzerland's measured b and at the difference between the Valais and the foreland, not at a round number; the next chapter shows that the measured b itself depends on how it is measured.
+
+# How Much the Verdicts Depend on the Protocol
+
+The previous chapter's verdicts came from one protocol, and a protocol is a set of choices. Each was defensible, and each could have been made otherwise: another way to find the completeness magnitude, another treatment of aftershocks, another estimator. A verdict that holds only under one set of choices says as much about the choices as about the Earth. The way to find out is a sensitivity study: the same data, the same question, under the other defensible choices, each stated in advance.
+
+This study was designed after Prediction 1 had failed, and that fixes what it can do. It cannot reverse the verdict: a failed prediction followed by a search for the protocol under which it would have held is the familiar route to a false result, and the programme's pre-registration exists to close it. What the study can do is say how much the verdict tells us. So it was registered in the same way as the first test, before anything in it was computed: its variants and three predictions of its own were committed to the programme's issue file on the evening of 11 December 2026 (commit `dff47425`), together with the rule that each verdict is Lean's and that a failed prediction is reported as failed. The catalogue, the regions, the magnitude bins and the estimator are the first test's; only the choices under study change.
+
+## The completeness magnitude
+
+A catalogue records every earthquake above some magnitude and a falling fraction of those below it. The completeness magnitude $M_c$ is the magnitude above which the record is taken to be whole, and the Gutenberg-Richter fit uses only the events at or above it. The choice matters in one direction more than the other. Set $M_c$ too high and one discards good data, so the estimate is noisier but not biased. Set it too low and one includes a band of magnitudes in which small events are missing; the distribution looks flatter than it is, and b comes out low.
+
+The first test found $M_c$ by maximum curvature, the magnitude bin with the most events, plus 0.2 as a correction [@woessner2005assessing]. It is quick and robust, and it is known to underestimate $M_c$ when a catalogue joins regions or periods of different completeness. A national catalogue over fifteen years does both: the network was densified during the period, and station spacing differs between the Alpine valleys and the foreland. The study tried the two methods designed to do better.
+
+**(a) b-value stability.** Above the true completeness magnitude, raising $M_c$ further should change b only by chance; below it, raising $M_c$ removes the deficit and b climbs. The method looks for the point where b stops climbing [@cao2002temporal; @woessner2005assessing]. For each candidate $M_c$ it computes b and compares it with the mean $\bar b$ of the estimates at $M_c, M_c + 0.1, \dots, M_c + 0.5$. It takes the smallest $M_c$ for which the difference lies within the estimate's own uncertainty, as given by Shi and Bolt [@shi1982standard]:
+
+$$\left|\bar b - b(M_c)\right| \le \delta b, \qquad \delta b = 2.3\, b^2 \sqrt{\frac{\sum_{i=1}^{n} (M_i - \bar M)^2}{n(n-1)}} .$$
+
+**(b) Goodness of fit.** A Gutenberg-Richter law with the estimated b, scaled to the number of events above $M_c$, predicts how many events fall in each magnitude bin. The method takes the smallest $M_c$ for which the observed counts $B_i$ and the predicted counts $S_i$ differ by at most ten per cent of the events [@wiemer2000minimum]:
+
+$$\frac{100}{n} \sum_i \left|B_i - S_i\right| \le 10 .$$
+
+Wiemer and Wyss, who proposed the method, fall back on another level, or on maximum curvature, when no magnitude meets the criterion. The registration named the ten per cent criterion and no fallback, so where no $M_c$ meets it the variant is reported as undefined for that region, not repaired.
+
+Both methods were required to leave at least fifty events above $M_c$, and stability needs fifty above $M_c + 0.5$, so that each b in the comparison is an estimate rather than an accident.
+
+## Aftershocks
+
+The Gutenberg-Richter law is usually stated for a catalogue's independent events, and the maximum-likelihood estimate assumes independent magnitudes. Real catalogues are clustered in space and time: aftershock sequences and swarms add many events whose magnitudes are not independent draws. Declustering removes the dependent events and keeps the rest. It is not a neutral operation. Every method embodies a model of what an aftershock is, and the remaining catalogue inherits the model's errors [@vanstiphout2012seismicity].
+
+**(c) Declustered.** The study used the oldest and simplest method, Gardner and Knopoff's windows [@gardner1974sequence]: an event is removed if it is smaller than an earlier event and falls inside that event's window, which grows with magnitude in distance and in time. In the fitted form commonly used [@vanstiphout2012seismicity], an event of magnitude $M$ has a window of $L$ kilometres and $T$ days,
+
+$$\log_{10} L = 0.1238\,M + 0.983, \qquad \log_{10} T = \begin{cases} 0.5409\,M - 0.547, & M < 6.5, \\ 0.032\,M + 2.7389, & M \ge 6.5 . \end{cases}$$
+
+The windows were fitted to southern California's seismicity, not Switzerland's, and they treat swarms, which are common in the Alps and are not mainshock-aftershock sequences, as if they were. With those limits stated, the method removed 5,903 of the 15,444 events, leaving 9,541. The pilot's completeness method, maximum curvature plus 0.2, was then applied to what was left, so that variant (c) changes only the treatment of aftershocks.
+
+## The registered predictions
+
+Three predictions were registered with the variants.
+
+- **S1.** With the completeness magnitude by b-value stability, Switzerland's b is above the pilot's 0.798. This is what the known bias of maximum curvature predicts: if the pilot's $M_c$ was too low, a better one is higher and so is b.
+- **S2.** Declustering moves Switzerland's b by less than 0.1. Declustering is known to lower b in many catalogues, but by amounts that are usually small next to the differences between regions.
+- **S3.** Prediction 2, the Valais above the northern foreland with their 95% intervals apart, holds under each of the three variants. This asks whether the stress association found in the first test is a property of the regions or of the protocol.
+
+## What the study found
+
+The script that computes the variants (`books/T-Theory/geophysics/sed_sensitivity.py`) reads the catalogue already fetched for the first test and writes its numbers into Lean, where the verdicts are decided (`TTLib.Books.Geophysics.Protocol`). The intervals are again from 1000 bootstrap resamples with the seed fixed, so the study reproduces exactly.
+
+| Region | Variant | $M_c$ | Events at or above $M_c$ | b | 95% interval |
+|---|---|---|---|---|---|
+| Switzerland | first test (maximum curvature) | 1.0 | 7,480 | 0.798 | 0.781 to 0.814 |
+| | (a) b-value stability | 1.6 | 2,660 | 0.943 | 0.909 to 0.979 |
+| | (b) goodness of fit | 1.5 | 3,221 | 0.921 | 0.892 to 0.952 |
+| | (c) declustered | 1.0 | 5,199 | 0.751 | 0.733 to 0.769 |
+| Valais | first test | 1.0 | 2,372 | 0.886 | 0.856 to 0.922 |
+| | (a) b-value stability | 1.4 | 1,082 | 0.938 | 0.885 to 0.995 |
+| | (b) goodness of fit | 0.8 | 3,427 | 0.856 | 0.827 to 0.886 |
+| | (c) declustered | 0.8 | 2,202 | 0.813 | 0.782 to 0.845 |
+| Northern foreland | first test | 1.1 | 872 | 0.761 | 0.714 to 0.805 |
+| | (a) b-value stability | 1.6 | 392 | 0.862 | 0.783 to 0.945 |
+| | (b) goodness of fit | none | | | undefined |
+| | (c) declustered | 1.1 | 637 | 0.710 | 0.664 to 0.765 |
+| Glarus | first test | 1.0 | 463 | 0.763 | 0.708 to 0.825 |
+| | (a) b-value stability | 1.4 | 259 | 0.913 | 0.807 to 1.045 |
+| | (b) goodness of fit | none | | | undefined |
+| | (c) declustered | 1.0 | 208 | 0.751 | 0.662 to 0.864 |
+
+**S1 holds.** With the completeness magnitude by b-value stability, Switzerland's $M_c$ rises from 1.0 to 1.6 and b from 0.798 to 0.943. Goodness of fit, which the prediction did not cover, agrees: $M_c$ 1.5, b 0.921.
+
+**S2 holds.** Declustering lowers Switzerland's b from 0.798 to 0.751, by 0.047. It lowers every region's b, by between 0.01 and 0.08: the dependent events it removes are disproportionately small, as they are in sequences that produce many small aftershocks.
+
+**S3 fails.** The Valais's b is above the foreland's under every variant in which both are defined: 0.938 against 0.862 under stability, 0.813 against 0.710 declustered. But under stability the foreland's completeness magnitude rises to 1.6, only 392 events remain, and its interval widens to reach 0.945, overlapping the Valais's, which begins at 0.885. Declustered, the intervals stay apart. Under goodness of fit the comparison cannot be made, because no completeness magnitude meets the criterion in the foreland. Each of these is checked in Lean against the study's record; the prediction as registered, separation under all three, is refuted.
+
+The undefined variant deserves a sentence of its own. In the foreland and in Glarus no single Gutenberg-Richter law fits the binned counts to within ten per cent above any completeness magnitude that leaves fifty events. These are small catalogues, a few hundred to under two thousand events, shaped by swarms and individual sequences, and their magnitude distributions are lumpy at the resolution of 0.1 units. That is not a failure of the law; it is a reminder that a b-value is a fit, and a fit should report how well it fits.
+
+## What the study means for the first test
+
+**For Prediction 1.** The verdict stands as registered: Switzerland's b, estimated as the protocol said, is 0.798, and 0.798 is below 0.8. But the study shows that the verdict was a verdict about the protocol as much as about Switzerland. With a completeness magnitude chosen by either method designed for the purpose, Switzerland's b is 0.92 to 0.94, comfortably inside the conventional range (the model records this as `cMcDecides`). Maximum curvature put $M_c$ at 1.0; stability and fit put it at 1.5 and 1.6. Between those magnitudes the catalogue is not complete across the whole country for the whole period, which is the bias the method is known for. The reading a seismologist should take away is: estimated with care, Switzerland's b is a little above 0.9; the quick estimate is 0.80; and a range prediction that sits close to a boundary must name the completeness method, because the method can decide it. Prediction 1 did name its method, and that is why it fails instead of being reinterpreted.
+
+**For Prediction 2.** The direction of the stress association is robust: the extensional Valais has the higher b under every protocol that can compare it with the foreland. Its strength at the 95% level is not. With the stricter completeness magnitude, the foreland keeps too few events to separate it from the Valais. The honest summary is that the Swiss catalogue points the way Schorlemmer, Wiemer and Wyss's global result predicts, consistently, and that whether it does so significantly depends on how many small foreland earthquakes one is prepared to count.
+
+**For the programme.** The thesis said that the Gutenberg-Richter law is a constraint any model must reproduce. The study sharpens what that means. The constraint is not a number but a number with its protocol: b is 0.80 by one defensible method, 0.92 to 0.94 by two others, 0.75 on a declustered catalogue. A model that claims to derive Switzerland's b must say which of these it derives, and the regional contrast it must reproduce is a consistent direction, not yet a significant gap. A programme whose ambition is to derive laws from a field must be at least as careful about what it derives as the field's own statisticians are about what they measure.
+
+There is a further point about method. The first test's verdicts and this study's sit side by side in the model, each a theorem about its own record. Prediction 1 is refuted in the first test's record; S1 holds in the study's; neither overwrites the other. Nothing was revised after the fact, and everything a reader needs in order to see how the verdicts depend on the choices is in one place, checked.
 
 # Barrier Crossing and the Magnitude Law: A Synthetic Test
 
@@ -339,7 +426,7 @@ Sizes need interaction. The standard minimal model is the spring-block lattice o
 | Barrier crossing, low noise | 0.20 | 0.02 | 311 | 1.72 |
 | Barrier crossing, high noise | 0.20 | 0.08 | 285 | 1.74 |
 
-Three things follow, each checked in Lean against the runs' record. The coupling sets b: as more stress passes between patches, the exponent falls, from 2.06 to 1.67 to 1.31. Failing by noise-driven escape instead of at a hard threshold keeps the power law and moves its exponent by less than 0.1: barrier crossing neither creates the magnitude law nor destroys it. And no run of this small lattice reaches Switzerland's b of about 0.8; a lattice that did would need nearly conservative coupling and a larger size, the regime in which the model is known to show broad scaling.
+Three things follow, each checked in Lean against the runs' record. The coupling sets b: as more stress passes between patches, the exponent falls, from 2.06 to 1.67 to 1.31. Failing by noise-driven escape instead of at a hard threshold keeps the power law and moves its exponent by less than 0.1: barrier crossing neither creates the magnitude law nor destroys it. And no run of this small lattice reaches Switzerland's b, whether the first test's 0.80 or the careful estimate's 0.94; a lattice that did would need nearly conservative coupling and a larger size, the regime in which the model is known to show broad scaling.
 
 ## What the test says about the thesis
 
@@ -447,13 +534,13 @@ The geological version of [T]-Theory stands or falls on whether it can remain us
 
 The strongest conclusion is therefore not that [T]-Theory has derived earthquake prediction. It has not. The strongest conclusion is that geophysics offers one of the programme's best tests because the propagator is already real in the field's mathematics `derived-under-assumptions`. A seismic Green's tensor is an impulse response. A site-response function is boundary-conditioned propagation. A tomographic sensitivity kernel is a response of data to structure. An ambient-noise correlation can approximate an interstation Green's function. These are not borrowed metaphors. They are points where the programme must match an existing technical discipline.
 
-This book has also begun the testing it recommends. The identities the thesis rests on are checked in Lean: a source through the one-dimensional Green's function, and the Green's function between two stations from the noise they share `kernel-verified`. On the Swiss catalogue, three predictions registered before the data were seen were decided: the country's b-value, 0.80, fell narrowly short of the conventional range; the Valais and the northern foreland differ as the stress association predicts; the programme's own spectral-gap claim could not yet be tested `empirical-result`. And in simulation, barrier crossing set when a fault patch failed but not how large its earthquakes were, while the coupling between patches set the magnitude law `simulated`. None of this proves the programme. It shows the thesis surviving its first contact with data, corrected where the data corrected it.
+This book has also begun the testing it recommends. The identities the thesis rests on are checked in Lean: a source through the one-dimensional Green's function, and the Green's function between two stations from the noise they share `kernel-verified`. On the Swiss catalogue, three predictions registered before the data were seen were decided: the country's b-value, 0.80, fell narrowly short of the conventional range; the Valais and the northern foreland differ as the stress association predicts; the programme's own spectral-gap claim could not yet be tested. A registered sensitivity study found that the first verdict rests on the choice of completeness magnitude (with the methods designed for it, the country's b is 0.92 to 0.94) and that the regional contrast is consistent in direction but not always significant `empirical-result`. And in simulation, barrier crossing set when a fault patch failed but not how large its earthquakes were, while the coupling between patches set the magnitude law `simulated`. None of this proves the programme. It shows the thesis surviving its first contact with data, corrected where the data corrected it.
 
 The second conclusion is that the programme's energy-landscape vocabulary is promising but unproven. Locked faults, asperity systems, and frictional patches can be described as metastable configurations. Past slip and inherited structure influence future behaviour. A Hopfield-like description may help formalise this memory, but only after the geological variables are specified. The coupling matrix of a fault is not a feeling; it is a shorthand for frictional, elastic, hydrological, mineralogical, and geometrical couplings. That translation is the next piece of work `open-hypothesis`.
 
 The third conclusion is that the WKB nucleation proposal should be reframed as an effective rare-transition model. Its exponential action form is plausible enough to test in controlled settings and dangerous enough to overstate in public. It should not be advertised as quantum earthquake prediction. It should be compared against Kramers escape, large-deviation theory, rate-and-state nucleation, ETAS, and Coulomb/rate-state seismicity models. If it cannot improve or discriminate against those baselines, it should be discarded. If it can, it becomes a contribution to probabilistic hazard, not prophecy.
 
-The fourth conclusion concerns Gutenberg-Richter and Omori. Both laws are central constraints, not solved examples. A future geological [T]-Theory must either derive the b-value and its variation from a specified universality class or stop saying it has done so. It must either derive aftershock temporal and spatial kernels from a stress/state propagator or treat Omori as an empirical law outside its derivation. The honest label for both in the present volume is `open-hypothesis`. The Swiss test makes the target precise: a derivation must reach the measured b, about 0.8 for the country, and its regional pattern, not a round number.
+The fourth conclusion concerns Gutenberg-Richter and Omori. Both laws are central constraints, not solved examples. A future geological [T]-Theory must either derive the b-value and its variation from a specified universality class or stop saying it has done so. It must either derive aftershock temporal and spatial kernels from a stress/state propagator or treat Omori as an empirical law outside its derivation. The honest label for both in the present volume is `open-hypothesis`. The Swiss test makes the target precise: a derivation must reach the measured b, 0.80 to 0.94 for the country depending on the protocol, which it must therefore name, and its regional pattern, not a round number.
 
 The fifth conclusion concerns memory. Here the programme is closest to geological intuition. Earth materials record stress, temperature, fluids, deformation, erosion, and time. Fault zones inherit weakness and complexity. Stratigraphy is a partial archive. Geophysical inversion is the art of reading present responses for hidden structure. Calling this "geological soma" is interpretive, but it points to something real: the Earth is not a memoryless medium. Its present operator has been written by its past `interpretive`.
 
@@ -473,7 +560,7 @@ Earlier drafts of this book wished for a translation table instead of slogans. H
 | Site response, basin amplification | boundary-conditioned propagation | standard seismology; the programme adds nothing new |
 | Attenuation kernel, $Q$ | the damped memory kernel | an analogy until a kernel is specified |
 | Rate-and-state state variable $\theta$ | a memory coordinate | open |
-| Gutenberg-Richter $b$ | the moment exponent, $b = 3\beta/2$ | the relation checked; Switzerland's b about 0.8 measured; not derived |
+| Gutenberg-Richter $b$ | the moment exponent, $b = 3\beta/2$ | the relation checked; Switzerland's b measured, 0.80 to 0.94 by protocol; not derived |
 | Regional variation of $b$ | none yet | measured (the Valais above the foreland); the programme adds nothing yet |
 | Omori $p$, ETAS kernels | the memory kernel, the propagator | open |
 | Nucleation (rate-and-state, Kramers) | barrier crossing, the WKB action | a model of timing, not of size (simulated) |
@@ -544,6 +631,12 @@ The geological soma, then, is not a final doctrine. It is an invitation to make 
 | Prediction 1 fails narrowly: Switzerland's b is 0.798, below 0.8, its 95% interval reaching 0.814. | `empirical-result` | Swiss catalogue; pre-registered, commit `ef2fa814` |
 | Prediction 2 holds: b in the Valais exceeds b in the northern foreland, the intervals apart. | `empirical-result` | Swiss catalogue; the association as in Schorlemmer et al. [-@schorlemmer2005variations] |
 | Prediction 3, b tracks the spectral gap, is untestable until the gap is defined. | `open-hypothesis` | Chapter "The Swiss Catalogue" |
+| S1 holds: with the completeness magnitude by b-value stability, Switzerland's b (0.943) is above the first test's. | `empirical-result` | Registered, commit `dff47425`; chapter "How Much the Verdicts Depend on the Protocol" |
+| S2 holds: declustering moves Switzerland's b by less than 0.1. | `empirical-result` | [@gardner1974sequence]; chapter "How Much the Verdicts Depend on the Protocol" |
+| S3 fails: under b-value stability the Valais stays above the foreland but the intervals overlap. | `empirical-result` | Chapter "How Much the Verdicts Depend on the Protocol" |
+| Declustered, the Valais and the foreland stay apart. | `empirical-result` | Chapter "How Much the Verdicts Depend on the Protocol" |
+| Goodness of fit at a 10% residual is undefined in the foreland and Glarus. | `empirical-result` | [@wiemer2000minimum]; chapter "How Much the Verdicts Depend on the Protocol" |
+| With either registered completeness method Switzerland's b is inside [0.8, 1.2]: the first test's failure rests on its completeness magnitude. | `empirical-result` | Chapter "How Much the Verdicts Depend on the Protocol" |
 | One fault patch failing by barrier crossing gives events of one size, no magnitude law. | `simulated` | Chapter "Barrier Crossing and the Magnitude Law" |
 | In the spring-block lattice the coupling sets b: the exponent falls as the coupling rises. | `simulated` | [@olami1992selforganized]; chapter "Barrier Crossing and the Magnitude Law" |
 | Failing by noise-driven escape keeps the lattice's power law and moves its exponent by less than 0.1. | `simulated` | Chapter "Barrier Crossing and the Magnitude Law" |
