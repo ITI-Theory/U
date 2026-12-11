@@ -444,7 +444,7 @@ $$\dot{\mathbf{e}}(t) = -\nabla H(\mathbf{e}(t))
 {{Visualize | complex-ptsd-memory-kernel-and-asymmetric-coupling | convolution:soma | input="exp(-((t-1.5)^2)/0.3)"; kernel="exp(-t/tau)"; tau=2; x=[0,10]; n=300; input_label="state history"; kernel_label="$K_\text{trauma}$"; output_label="memory term"; expect_area=1.9298; expect_tol=0.02; label=fig:pov-trauma-kernel-convolution }} The memory-kernel term in the equation as a convolution: a past activation is carried forward by a decaying trauma kernel before re-entering the present dynamics.
 
 
-$$K_{\text{trauma}}(\tau) = \sum_{k} A_k\, e^{-\tau / \tau_k}$$
+$$K_{\text{trauma}}(\tau) = \sum_{k} A_k\, e^{-|\tau| / \tau_k}$$
 
 {{Visualize | complex-ptsd-memory-kernel-and-asymmetric-coupling | function-plot:soma | f1="0.6*exp(-x/2) + 0.4*exp(-x/20)"; name1="kernel"; f2="0.6*exp(-x/2)"; name2="fast part"; f3="0.4*exp(-x/20)"; name3="slow part"; x=[0,60]; xlabel="time since the event $\tau$"; ylabel="$K(\tau)$" }} A two-term memory kernel: a fast part that fades in days and a slow part that lingers. Illustrative amplitudes and time constants.
 

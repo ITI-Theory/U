@@ -1953,7 +1953,7 @@ $$\dot{\mathbf{e}}(t) = -\nabla H(\mathbf{e}(t))
 
 The trauma memory kernel is a sum of decaying traces, one per encoded traumatic event:
 
-$$K_{\text{trauma}}(\tau) = \sum_{k} A_k\, e^{-\tau / \tau_k}$$
+$$K_{\text{trauma}}(\tau) = \sum_{k} A_k\, e^{-|\tau| / \tau_k}$$
 
 {{Visualize | b.2-complex-ptsd-the-memory-kernel-and-asymmetric-coupling | function-plot:soma | f="A*exp(-x/tau)"; vary=tau:2,6,18; A=1; x=[0,40]; xlabel="time since activation $\tau$"; ylabel="$K_\text{trauma}(\tau)$" }} Three illustrative decay times in the trauma kernel: larger $\tau_k$ leaves a longer echo, while reducing $A_k$ would lower the whole curve.
 
