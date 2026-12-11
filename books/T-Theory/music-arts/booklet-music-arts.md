@@ -9,7 +9,7 @@ book_id: book-music
 
 {{BookletWhy}}
 
-{{BookletBody}}
+{{BookletBody booklet-music-arts-body.md}}
 
 {{BookletFieldNotes}}
 
