@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-geophysics.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-geophysics" "[T]-Theory: Geophysics" document "BOOK-geophysics"
-  source "books/T-Theory/geophysics/book-geophysics.md" frozen "869effe0" blob "87e93ee008384df423e829a7d179a2f1245fa5c1"
+  source "books/T-Theory/geophysics/book-geophysics.md" frozen "a98e3aa0" blob "20708edf0c37466451654a41cd60056749fab147"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-geophysics.yaml"
 
   claim G1
