@@ -14110,13 +14110,17 @@ repair the 3-form is carried, as the vacuum, so the claim is the bosonic structu
       the metric and the 3-form carried, the gravitino free to be truncated) and `instance : HeteroticInterface TTheory`
       (4 + 3 + 1 + 3, the limbic axis the interval, the metric its floors, the 3-form its vacuum, the gravitino
       truncated), checked by the kernel; the claim `MTheoryWeb.implements`, witnessed.
-- [ ] (the author, 11 Dec: "a sim argument for the string in str theory is the greens ... a top claim ... in lean? vs
+- [x] (the author, 11 Dec: "a sim argument for the string in str theory is the greens ... a top claim ... in lean? vs
       physlib?") The string's oscillator implemented as the field's impulse response, with the same discipline: proved,
       `greens_fn_is_SHO` (1D: sin(k|x|)/(2k) the oscillator's Green's function) and `Fishing.Linear.worldsheet_flux` (the
       worldsheet propagator the 2D massless one); refuted, P20.identification (the 3D G is radial, not the 1D SHO:
       nowhere "proved"); the identification itself interpretive. Physlib has no worldsheet (its string theory is F-theory
       SU(5)) but has `ClassicalMechanics.HarmonicOscillator` and `DampedHarmonicOscillator`: tie `greens_fn_is_SHO` and
       `Fishing.KleinGordon.damped` to them, so the oscillators are Physlib's, not ours.
+      (12 Dec 00:xx, Copilot) Done: Fishing.PhyslibTies (ISS-177 audit 3): the 1D branch IS Physlib's harmonic
+      oscillator's trajectory, P10's rest mode its damped one; the claims P20.physlib-sho and P10.physlib-damped,
+      kernel-verified; P20 and P10 say so; the key claim `oscillator` in TTLib.Programme. The string remains a reading
+      (interpretive): Physlib has no worldsheet.
 - [x] The key-claim places: the Gateway cheat sheet's panel, the Gateway book, the website's front page, P11, P20, the
       thesis preamble; the Computer Science book (interface and implementation) and Formal Mathematics (the instance).
       (11 Dec 19:xx, Copilot) Done, with the Philosophy book, README, P20's Zenodo description and the Gateway sheet's
@@ -14149,9 +14153,13 @@ papers; the Fractal Thesis (Books 0 to 15, three volumes); the other books; TTLi
 - [x] The other books in Lean: TTLib/Books/Works.lean (the Atlas, the course, Background, the Gallery, the art
       programme; `works.json`; `{{Val thesis-books}}` 16, `{{Val other-books}}` 5, `{{Val all-books}}` 21); the Library's
       three shelves (THE FRACTAL THESIS, OTHER BOOKS, PAPERS).
-- [ ] What [T]-Theory is, once in TTLib: the statement and the key claims (each its words, its label, its Lean
+- [x] What [T]-Theory is, once in TTLib: the statement and the key claims (each its words, its label, its Lean
       witness), cited by `{{Claim id}}`; the splash shows them (not P11's abstract), as do the home page, the Gateway and
       PROGRAMME.md.
+      (12 Dec 00:xx, Copilot) TTLib/Programme.lean: the statement, USF/USM/USC, five key claims (implements, eleven,
+      oscillator, memory, threshold), each an existing claim cited by name; programme.json; `{{Claim id}}` (its words),
+      `| form=title`, `| form=label` (its state, the model's). The home page cites the key claim (its build now runs
+      the TTLib filter). Left for the release build: the splash (generate.py `zUSFAbstract` still reads P11's abstract).
 - [ ] AUTHOR (desk): *[T]-Theory: A Cultural Field Phenomenon* (Part2/book/t-theory) has no build: a book of the
       release, or a draft?
 
