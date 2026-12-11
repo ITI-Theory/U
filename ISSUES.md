@@ -4220,7 +4220,7 @@ other work.
       "Stellar to Cosmic". Found behind it (the author: "drift? ttlib?"): the sectors and paths are YAML and the count
       "seven" typed. Copilot: sectors and paths into TTLib (a sector that disagrees with its path a build error).
 
-- [ ] (ISS-169, 12 Dec) THE G-IDS: the books' "**G-ID:**" lines are typed, and six name a different one from TTLib's
+- [x] (ISS-169, 12 Dec) THE G-IDS: the books' "**G-ID:**" lines are typed, and six name a different one from TTLib's
       (= Dist's green_id and the sheets' FIELD NOTES: the RC1 list of 15 Aug, kept by the 13 Oct manifest; the books'
       wording came with their 1 Oct rewrite, d4ed7f8d). Book: TTLib.
       Rewiring: "Clinical Operator Propagator" : "The Pre-Verbal Manifold". Society: "The Rapport Propagator" : "The
@@ -4232,6 +4232,11 @@ other work.
       Which wording does TTLib hold? Then each book cites `{{Book <folder> | form=gid}}` (the macro exists) and Dist
       follows by `make ttlib-check`. Copilot's suggestion: TTLib's names stand (registered, on the sheets); the
       subtitles take the books' hardenings (Physics, Complex Systems, Philosophy); the six books' paragraphs adjusted.
+      (11 Dec 16:0x, the author: "this actually looks like drift, so def use ttlib as standard, but b4 you change
+      locally ... analyze why") Why: the books' names are RC1's generator's (15 Aug, ca92c199); a NotebookLM vault in
+      the RC1 UAT (23 Aug) proposed six others (it also stamps a made-up "Lean 4 Hash"); books.yaml took the vault's
+      (25 Aug) and nothing compared the two; TTLib came from books.yaml. DECIDED: TTLib's, with the three corrections.
+      Copilot: done; every book and sheet cites `{{Book <folder> | form=gid|gid_name|gid_term}}`.
 - [ ] (ISS-169, 12 Dec) GEOPHYSICS' OPERATOR: TTLib's sheet says "Gutenberg-Richter universality class" (tagline
       "b approximately 1"), while the book says no derivation of $b \approx 1$ from the programme is available (the observed
       law is a constraint). Copilot's suggestion: the operator becomes the elastodynamic Green's tensor; the tagline
@@ -13940,7 +13945,7 @@ ISS-031 (closed).
       dial's ends `{{Level}}`; Formal Mathematics no longer says SomaField.lean leaves two sorries (closed 3 Oct:
       `{{When somafield-poles}}`); Philosophy cites the domain-book count and says the wrappers were rewritten
       (`{{When books-rewritten}}`). Affidavits re-frozen.
-- [ ] AUTHOR (desk, 12 Dec): the G-IDs (six books name another than TTLib's) and Geophysics' operator.
+- [ ] AUTHOR (desk, 12 Dec): Geophysics' operator (the G-IDs decided and done, 11 Dec 16:0x).
 
 ## ISS-170: 3D belongs to the screen, not the panel — OPEN
 {{Tags area.app}}
