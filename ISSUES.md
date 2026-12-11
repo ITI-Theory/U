@@ -14220,6 +14220,18 @@ as for every document. One book first, read by the author, then the rest.
       signal window with SNR above 5 (the Green's function emerges at a crustal surface-wave speed). N2: the causal side
       (waves from MUTEZ to PANIX, from the north-west, where the winter microseism comes from) has the larger peak: the
       noise is one-sided, as `one_sided` models. N3: the 31-day stack's SNR exceeds the first five days' stack's.
+      REGISTERED (11 Dec, before it is computed): G, Prediction 3 made testable. The programme's statement (the anchor
+      paper, soma-geophysics: b proportional to the spectral gap over an effective temperature) needs an operator. The
+      operator: the triggering operator of a branching (Hawkes, ETAS) model of the catalogue, whose spectral radius is
+      the branching ratio n (Hawkes 1971); its gap from criticality is 1 - n. n is estimated without a fitted model, as
+      the fraction of clustered events by Zaliapin and Ben-Zion's (2013) nearest-neighbour proximity, eta = t r^1.6
+      10^(-M) (t in years, r in km, the parent's M; d_f 1.6 and b 1 as theirs), the threshold where a two-component
+      Gaussian mixture on log10 eta crosses, fitted once to the whole catalogue. Events: the pilot's catalogue at M >=
+      1.6 (S's b-value-stability Mc for Switzerland). b: Aki-Utsu at Mc 1.6. Units: (space) cells of 0.5 deg latitude by
+      0.75 deg longitude from 45.7 N, 5.8 E, kept with at least 80 events; (time) the fifteen calendar years 2010-2024,
+      Switzerland-wide. G1: across cells, Spearman's rho between b and 1 - n is positive with a one-sided permutation p
+      below 0.05 (10,000 permutations, seed fixed). G2: the same across years. The programme's direction is the one
+      tested: a larger gap, a higher b. Fails if rho <= 0 or p >= 0.05.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-177: Low-level claims audited against Lean and outside libraries — OPEN
