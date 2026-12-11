@@ -6,7 +6,25 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (10 to 11 Dec 2026, evening review and night: decisions carried out; TTLib's facts; real cheat sheets; ROOTED gone)
+## Now (11 to 12 Dec 2026, the night, Copilot alone: the fourteen domain cheat sheets; the books cite TTLib)
+
+From the evening of 11 Dec through the night, on main, the author asleep ("just keep going").
+
+- **Cheat sheets (ISS-169):** all fourteen domain sheets written, each from its own book
+  (books/T-Theory/<domain>/booklet-<domain>-body.md; the Gateway keeps the shared body): a claim panel (what is
+  checked, what would break it), the field equation in section I with the way back to the Gateway's, the G-ID and
+  equation from TTLib, the book's argument, cases, tests and labelled claims. All fifteen exactly four pages
+  (`make -C books/T-Theory booklets`). The music sheet names the music-affect paper's eight modes as the paper's.
+- **Placement (the author: the 13 Oct one):** TTLib has the Atlas's 31 levels; the manifest and sheets read Series.lean.
+- **The books cite TTLib** (found writing the sheets): their zoom notes typed $\sigma$ from an older dial; now
+  `{{Book <folder> | form=placement}}` (new; Sheet.placement in Lean); `{{Val atlas-levels}}`; the dial's ends by
+  `{{Level}}`; two events (`books-rewritten`, `somafield-poles`): Formal Mathematics no longer says SomaField.lean
+  leaves two sorries; Philosophy cites TTLib's two kernels (P9 fixed). Affidavits re-frozen: 94, 536 claims pass.
+- **For the author (desk, ISS-081):** the G-IDs (six books name another than TTLib's, which is Dist's; a table and a
+  suggestion); Geophysics' operator ("Gutenberg-Richter universality class" against the book's "no derivation of
+  b ≈ 1"); reading the fifteen sheets.
+
+## Before (10 to 11 Dec 2026, evening review and night: decisions carried out; TTLib's facts; real cheat sheets; ROOTED gone)
 
 The review 20:35 to 22:30 on 10 Dec (all its decisions in ISSUES.md), then the work to past 01:00 on 11 Dec, on main.
 The release is Monday 14 Dec, everything at once (the big bang).
@@ -182,16 +200,15 @@ Open boxes, all issues: 316 → 277; 47 issues not closed.
 
 ## Next
 
-0. AUTHOR (11 Dec): one placement per book (ISS-169: the 13 Oct manifest's on the Atlas's 31 levels, my
-   suggestion, or the 10 Dec sheets' on the dial); the song (the foam; Me/music/README.md, "Tomorrow, 11 Dec"); reading the new passages (the SEN
-   worked example, drives as a slow tilt, togetherness, the eras, H-AL's 4, 7 and 8, the three conclusions, P11 §4.3)
-   and P26; two held questions: the music-affect paper's eight modes ((a) TTLib's, or (b) both named: my suggestion)
-   and SH1 (rerun on the release, or the dated 12 Oct snapshot); the Zenodo token and the Marketplace and Open VSX
-   accounts (later).
-0. COPILOT next (11 Dec): the domain cheat sheets one at a time (ISS-169); ISS-168's document side (the index from
-   TTLib ids to documents and anchors, in Lean; the Library's HTML); PAPERS.yaml as a view and Book 0's registration
-   (ISS-141 box 9); then the USM session: the help "?" and the ART badges (ISS-168, ISS-095), 3D per screen
-   (ISS-170); WOW covers last.
+0. AUTHOR (12 Dec): the desk's two new questions (ISS-081: the G-IDs, Geophysics' operator) and the fifteen cheat
+   sheets in UAT; the song (the foam; Me/music/README.md); reading the new passages (the SEN worked example, drives as
+   a slow tilt, togetherness, the eras, H-AL's 4, 7 and 8, the three conclusions, P11 §4.3) and P26; two held
+   questions: the music-affect paper's eight modes ((a) TTLib's, or (b) both named: my suggestion) and SH1 (rerun on
+   the release, or the dated 12 Oct snapshot); the Zenodo token and the Marketplace and Open VSX accounts (later).
+0. COPILOT next (12 Dec): once the G-IDs are decided, every book cites `{{Book <folder> | form=gid}}`; ISS-168's
+   document side (the index from TTLib ids to documents and anchors, in Lean; the Library's HTML); PAPERS.yaml as a
+   view and Book 0's registration (ISS-141 box 9); then the USM session: the help "?" and the ART badges (ISS-168,
+   ISS-095), 3D per screen (ISS-170); WOW covers last.
 0. AUTHOR (8 Dec evening): ISS-163's table (`make -C sherlock subjects`) and its choice: does self-talk alone admit a
    city, or does a subject need integration too? The boundary criterion in the Philosophy book, ch. 15.
 0. AUTHOR (8 Dec morning): the MAIN MENU's live vessel (its rooms, its forms, its buzz: too much, too little?); THE

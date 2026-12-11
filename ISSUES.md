@@ -4209,8 +4209,27 @@ other work.
       "Stellar to Cosmic". Found behind it (the author: "drift? ttlib?"): the sectors and paths are YAML and the count
       "seven" typed. Copilot: sectors and paths into TTLib (a sector that disagrees with its path a build error).
 
+- [ ] (ISS-169, 12 Dec) THE G-IDS: the books' "**G-ID:**" lines are typed, and six name a different one from TTLib's
+      (= Dist's green_id and the sheets' FIELD NOTES: the RC1 list of 15 Aug, kept by the 13 Oct manifest; the books'
+      wording came with their 1 Oct rewrite, d4ed7f8d). Book: TTLib.
+      Rewiring: "Clinical Operator Propagator" : "The Pre-Verbal Manifold". Society: "The Rapport Propagator" : "The
+      Social Propagator". Geophysics: "Seismic Memory Propagator (elastic Green's function)" : "Tectonic Memory
+      Propagator". PPE: "The Mandate Consensus Propagator" : "The Unified Mandate Propagator". Economics: "The Nash
+      Attractor Resolvent" : "The Market Propagator". Law: same name, "topological propagator for legal precedent" :
+      "topological stability of the legal landscape". Hardenings, not drift: Physics "$L_\sigma G_\sigma=\delta$ as a
+      response convention" : "(∇²+k²)G = δ in relativistic field theory"; Complex Systems' and Philosophy's caveats.
+      Which wording does TTLib hold? Then each book cites `{{Book <folder> | form=gid}}` (the macro exists) and Dist
+      follows by `make ttlib-check`. Copilot's suggestion: TTLib's names stand (registered, on the sheets); the
+      subtitles take the books' hardenings (Physics, Complex Systems, Philosophy); the six books' paragraphs adjusted.
+- [ ] (ISS-169, 12 Dec) GEOPHYSICS' OPERATOR: TTLib's sheet says "Gutenberg-Richter universality class" (tagline
+      "b approximately 1"), while the book says no derivation of $b \approx 1$ from the programme is available (the observed
+      law is a constraint). Copilot's suggestion: the operator becomes the elastodynamic Green's tensor; the tagline
+      stays as the observed law.
+
 ### To read
 
+- [ ] (ISS-169, 12 Dec) The fifteen cheat sheets (bld/books/booklet-*.pdf, `make -C books/T-Theory booklets`), each
+      now written from its own book (the Gateway's keeps the shared body): read in UAT.
 - [x] (ISS-141 box 10, 10 Dec) SIX OPENCYC NAMES replaced in soma-field-book SFB15-18 (constants NextKB does not
       have): EmotionalState → FeelingAttribute, CognitiveMap → ConceptualWork, FourDimensionalThing → TemporalThing,
       GeologicalMap → Map, ParticleInteraction → Collision, coupledWith → correlatedWith. Keep or change each.
@@ -13863,8 +13882,10 @@ ISS-031 (closed).
       (each document's claims by verdict and label, fixed, open, predictions with falsifiers); macros.lua prints it
       for the book beside the booklet; `sherlock_audit` retired from books.yaml (its status said "no sorry remains",
       true, but typed; its inductions were typed). {{Levels | form=brief}} keeps the sheets at four pages.
-- [ ] The HUDs show the affidavits as frozen: refreeze the books' affidavits (Law's L1 is already fixed in the text;
-      philosophy's P8, P9 to cite TTLib's two kernels).
+- [x] The HUDs show the affidavits as frozen: refreeze the books' affidavits (Law's L1 is already fixed in the text;
+      philosophy's P8, P9 to cite TTLib's two kernels). (11-12 Dec, Copilot) Re-frozen; P9 fixed by the text on 12 Dec
+      (the book cites `{{Eq kernel-euclidean}}` and `{{Eq kernel-memory}}`); P4's quote was the books paragraph while its
+      finding is the cosmology comparison: now the latter. 94 affidavits, 536 claims pass.
 - [x] (11 Dec 01:xx, Copilot; the author 00:53: "bye bye yaml, hello lean") The FIELD NOTES were typed three times
       (books.yaml, Dist's green_id/audience/hud_*, the manifest's green_id) on an old ladder ("Scale 12: National
       Institutional Field"; society is level 9): TTLib/Books/Series.lean now holds the series (Book 0 to 15, the
@@ -13873,15 +13894,27 @@ ISS-031 (closed).
       TTLib's words, the equation as mathematics, "61 Decades" from TTLib); TTLib/Tools/BooksCheck.lean holds Dist's
       entries to it in `make ttlib-check` (Dist's hud_scale rewritten); books.yaml retired; the Library's books from
       TTLib with Dist's DOI and status. The Law and PPE books cite {{Level}}.
-- [ ] AUTHOR: one placement per book. The manifest placed each book on 13 Oct (ISS-083) on the Atlas's 31 levels
+- [x] AUTHOR: one placement per book. (11 Dec, the author: (a), the 13 Oct placement; Copilot, cde5bac7: TTLib
+      gained the Atlas's ten other levels, the manifest's `levels` and the sheets read Series.lean.) The manifest placed each book on 13 Oct (ISS-083) on the Atlas's 31 levels
       (registry/levels: local-circuit, dyad, human-group, regional-institutional, civilisational-solar ...), for the
       volumes' zoom strip; the sheets' mapping (10 Dec, the dial's 21 only) is coarser and differs (Law: society-city
       against society-city, regional-institutional, civilisational-solar). Copilot's suggestion: the 13 Oct placement
       wins, TTLib gains the Atlas's other ten levels with their extents, the manifest's `levels` and the sheets both
       read Series.lean.
-- [ ] The Gateway sheet keeps the shared body; each domain sheet its own: its equations ({{Eq}}), its levels, its
+- [x] The Gateway sheet keeps the shared body; each domain sheet its own: its equations ({{Eq}}), its levels, its
       identifications, its claims and predictions, and the field equation in the same place on every sheet, with
       the way back to the Gateway's. Drafted one at a time from each book and its affidavit; the author reads in UAT.
+      (11-12 Dec, Copilot) All fourteen written, each from its book (bodies: books/T-Theory/<domain>/booklet-<domain>-body.md):
+      claim panel (what is checked, what would break it), the field equation in section I and the way back to the
+      Gateway's, the book's G-ID and equation from TTLib, its argument, worked cases, tests and labelled claims; no
+      number typed that TTLib holds. Each exactly four pages, the notes and HUD at the foot of page 4. Reading: desk.
+- [x] (12 Dec, Copilot) Found writing them: the books' zoom notes typed $\sigma$ from an older dial (Society: "$\sigma=8$
+      for embodied persons", Animal Swarm on TTLib's): each now cites `{{Book <folder> | form=placement}}` (new macro;
+      TTLib's Sheet.placement, the SCALE without the scope). Background's "thirty-one" is `{{Val atlas-levels}}`; the
+      dial's ends `{{Level}}`; Formal Mathematics no longer says SomaField.lean leaves two sorries (closed 3 Oct:
+      `{{When somafield-poles}}`); Philosophy cites the domain-book count and says the wrappers were rewritten
+      (`{{When books-rewritten}}`). Affidavits re-frozen.
+- [ ] AUTHOR (desk, 12 Dec): the G-IDs (six books name another than TTLib's) and Geophysics' operator.
 
 ## ISS-170: 3D belongs to the screen, not the panel — OPEN
 {{Tags area.app}}
