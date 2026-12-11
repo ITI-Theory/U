@@ -157,18 +157,20 @@ local function labeled_paragraph(label, value)
   return para
 end
 
+-- The title: a theory of anything, not of everything (the author, 3 Dec: "T -> Any, so it just is"; the chat
+-- 20261122_134703, toe-or-toa): one template that takes any domain, not one rigid universe.
 local function booklet_header(book)
   if FORMAT:match("latex") then
     return pandoc.List:new({ pandoc.RawBlock("latex", ([[
 \begin{center}
-{\LARGE\bfseries\sffamily [T]-Theory: A Universal Theory of Everything}\\[6pt]
+{\LARGE\bfseries\sffamily [T]-Theory: A Universal Theory of Anything}\\[6pt]
 {\large\sffamily\color{heading} One Equation.\enspace @@DECADES@@ Decades.\enspace Mind, Body, and Cosmos.}
 \end{center}
 \vspace{4pt}
 ]]):gsub("@@DECADES@@", decades())) })
   end
   return pandoc.List:new({
-    pandoc.Header(1, "[T]-Theory: A Universal Theory of Everything"),
+    pandoc.Header(1, "[T]-Theory: A Universal Theory of Anything"),
     pandoc.Para({ pandoc.Emph({ pandoc.Str("One Equation. " .. decades() .. " Decades. Mind, Body, and Cosmos.") }) }),
   })
 end
