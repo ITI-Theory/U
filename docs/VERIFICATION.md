@@ -5,25 +5,24 @@ exports (bld/). Do not edit: change the model or the source, and rebuild. -->
 
 *The verification report: every publication as a Lean model*
 
-Every publication of the programme is modelled in Lean 4
-(`TTLib.lean`, ISS-141): the papers (P1–P26 and the Sherlock paper,
-SH1), the books, the course and the Field Atlas. A claim is a
-proposition. Its state is computed, never set: *kernel-verified* when a
-witness proves it on Lean’s standard axioms alone, *derived under
-assumptions* when the witness rests on a further axiom, *open* when
-there is neither witness nor refutation, *refuted* when a refutation
-proves it false, and *inconsistent* when both exist, which no consistent
-model allows. The books, the course and the Atlas carry their own
-evidence labels; each label is checked against the state of the claim it
-labels.
+Every publication of the programme is modelled in Lean 4 (`TTLib.lean`,
+ISS-141): the papers (P1–P26 and the Sherlock paper, SH1), the books,
+the course and the Field Atlas. A claim is a proposition. Its state is
+computed, never set: *kernel-verified* when a witness proves it on
+Lean’s standard axioms alone, *derived under assumptions* when the
+witness rests on a further axiom, *open* when there is neither witness
+nor refutation, *refuted* when a refutation proves it false, and
+*inconsistent* when both exist, which no consistent model allows. The
+books, the course and the Atlas carry their own evidence labels; each
+label is checked against the state of the claim it labels.
 
 Every number below is the export’s (`make -C sherlock export`), laid out
 by `lib/format/model.lua`. Nothing here is typed.
 
 ## The papers
 
-231 claims: 152 kernel-verified, 0 derived under assumptions, 0
-frontier, 42 open, 37 refuted, 0 inconsistent.
+232 claims: 160 kernel-verified, 0 derived under assumptions, 0
+frontier, 42 open, 30 refuted, 0 inconsistent.
 
 ### What the model refutes
 
@@ -80,14 +79,11 @@ proves False.
   B8/B10/B12 (the bootstrap table); the noise-equivalence table gives
   the quantum peak at each barrier: the two agree where both report.
   (`refuted`)
-- `P20.field-everywhere`: At every level the structural equation is
-  (∇² + k²(n)) G = δ (scale_invariance_inhabited,
-  universal_field_theory, sft_encapsulates_cemi). (`refuted`)
 - `P20.identification`: G(x, x') = e^{ik\|x-x'\|}/(4π\|x-x'\|): for
   fixed x, x' ↦ G(x, x') satisfies the SHO equation ∂²G/∂x'² + k²G =
   δ(x' - x), away from the singularity. (`refuted`)
 - `P20.length`: characteristicLength: Scale 0 ≈ 10⁻³⁵ m ... Scale 20 ≈
-  10²⁶ m, the dial of scaleNames (Scale 9, swarm / crowd, 10¹ m).
+  10²⁶ m, the dial of scaleNames (level 9, society / city, 10³ m).
   (`refuted`)
 - `P21.consistency`: The 7.1% agreement between 7/11 and the current Ω_Λ
   = 0.6847 is an empirical consistency check (Planck 2018, ± 0.0073:
@@ -101,10 +97,6 @@ proves False.
 - `P24.relax`: Healthy processing: each coupling relaxes toward 6/5, the
   coupling of the G₂-symmetric ideal W_G₂ = (6/5) I₈, in which all eight
   mechanisms are equally coupled. (`refuted`)
-- `P26.threshold-1`: Two thresholds, held when crossed: T1 at t = 0.52,
-  when fear exceeds 0.7 while awe rises. (`refuted`)
-- `P26.threshold-2`: T2 at t = 0.74, when language falls below 0.1 and
-  the pre-verbal exceeds 0.85. (`refuted`)
 - `P26.transcribed`: The River Film is a file in the programme's
   registry (registry/scores/river-film.yaml), transcribed from The
   Tensor's appendix. (`refuted`)
@@ -112,17 +104,8 @@ proves False.
   temperature (T_eff = 0.01). (`refuted`)
 - `P4.peaks`: Quantum peak occupancy is stable at 0.389-0.416 across the
   full range (W = -6 to -14), as P2 reports it. (`refuted`)
-- `P6.direction`: Fear activates shame more strongly than shame
-  activates fear, as the figures draw the C-PTSD modification.
-  (`refuted`)
 - `P8.projection`: Projection (κ_r ≈ 0): the score drives the viewer, as
   in classical cinema. (`refuted`)
-- `P8.threshold-1`: Threshold 1 at t ≈ 0.52: Safety \< 2, Fear \> 7. The
-  field tips. (`refuted`)
-- `P8.threshold-2`: Threshold 2: Language = 0 (the note: Language \< 1),
-  Pre-verbal = 9. The encounter. (`refuted`)
-- `P8.threshold-2-time`: Two threshold events, at t = 0.52 and t = 0.74
-  (the table's note: t ≈ 0.71). (`refuted`)
 - `P9.pilot-occupancy`: Pilot: nearest-attractor occupancy
   regulated_calm 5594 samples, grief 45 samples (the session: 114.88 s
   at 50 Hz). (`refuted`)
@@ -137,7 +120,6 @@ Lean, or weaken the label); *contradicted*, a claim the model refutes.
 
 | Document           | Rows | Agree | Understated | Unrecorded | Unbacked | Contradicted |
 |--------------------|------|-------|-------------|------------|----------|--------------|
-| Atlas              | 146  | 111   | 0           | 35         | 0        | 0            |
 | Background         | 29   | 28    | 0           | 1          | 0        | 0            |
 | ClinicalPsychology | 22   | 22    | 0           | 0          | 0        | 0            |
 | ComplexSystems     | 21   | 21    | 0           | 0          | 0        | 0            |
@@ -155,6 +137,7 @@ Lean, or weaken the label); *contradicted*, a claim the model refutes.
 | PsychiatryASD      | 22   | 21    | 0           | 1          | 0        | 0            |
 | SocialScience      | 19   | 19    | 0           | 0          | 0        | 0            |
 | Course             | 76   | 52    | 0           | 24         | 0        | 0            |
+| Atlas              | 146  | 111   | 0           | 35         | 0        | 0            |
 | **All**            | 603  | 524   | 0           | 79         | 0        | 0            |
 
 ## Reproducing it

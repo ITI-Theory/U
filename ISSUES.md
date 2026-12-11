@@ -8282,7 +8282,7 @@ and their verdicts change: that is the witness.
       MODEL control before its ZOOM OPERATOR. Written up in registry/README.md ("Models: one zoom operator, several
       ladders": the Atlas's 31 = 21 + 6 at the human scale + 1 stellar + 3 the bird's); affidavit registry-models (6
       claims; Atlas-Levels 31 agrees across the course and the registry).
-- [ ] The documents that count levels name their model: the course (ch. 1, 4: the Atlas's 31), the papers ("twenty"
+- [x] The documents that count levels name their model: the course (ch. 1, 4: the Atlas's 31), the papers ("twenty"
       = the catalogue's named 01 to 20, "twenty-one" = sigma 0 to 20 with the foam; the USF-ScaleLevelCount DIFFER),
       the books. Papers at their next version only.
       (29 Nov 23:xx, Copilot, sprint; papers at this release's versions) P11 done (21 = σ 0 to 20, 20
@@ -8307,6 +8307,7 @@ and their verdicts change: that is the witness.
       The booklet's "20-point" base space fixed (21, cited). Left: the booklet's section V map, an older twenty-row ladder
       (Dyadic, Community, Regional, National, Civilisational, Species): rewritten on the universal model, each level's
       substrate and memory time from the registry's levels, generated, not typed.
+      (11 Dec 17:xx, Copilot) The booklet's section V map is TTLib's (`{{Levels | form=brief}}`, 10 Dec): done.
 - [x] (28 Nov, found by the Lean model, ISS-141: TTheory/P2.lean and P4.lean, each a refuted claim) QUANT-EXP-1's
       numbers across P2 and P4. (1) P4 (soma-field-synthesis, "The Experiment") gives the classical baseline as
       T_eff = 0.01; P2, the experiment's own paper, T = 0.02 (P4.baseline). (2) P4's results table gives the quantum
@@ -8547,7 +8548,7 @@ and their verdicts change: that is the witness.
       figures' e^{-d} (G_ii = 1), text and caption; (2) one-step consensus forces 11ᵀ/N
       (consensus_forces_average): said, with what the geometry is for; (3) the dial is ScaleUniverse.lean's
       ScaleStep, the brain at 7; (4) 0 < N < K.
-- [ ] (28 Nov, found by the Lean model: P11, P16, P19) The scale dial is numbered three ways. P11's catalogue: 6
+- [x] (28 Nov, found by the Lean model: P11, P16, P19) The scale dial is numbered three ways. P11's catalogue: 6
       Brain, 7 Organism, 8 Swarms, 9 Society, 10 Geological, 11 Planetary, 12 Orbital, 13 Stellar. P16: 7 Animal
       Swarms, 8 organism, 9 societal, 10 geological. The Lean dial (ScaleUniverse.ScaleStep): 5 Cellular, 6 Axon,
       7 Brain/CEMI, 8 Organism, 9 Swarm, 10 City, 11 Geological, 12 Planetary, 13 Solar system. One dial, in Lean
@@ -8566,6 +8567,9 @@ and their verdicts change: that is the witness.
       squeezed into 20, with the ion-channel slip). To do: both brought to the universal one (P20 in this release,
       ScaleStep with its proofs kept; the booklet's map generated from registry/models/universal-21.yaml); every
       document names its model, its counts checked in Lean against it.
+      (11 Dec 17:xx, Copilot; the author: Lean is a document, "do now") ScaleStep is the universal model's, its proofs
+      kept: TTLib.Papers.P20.Dial proves `dial_is_universal`; scaleNames TTLib's names and extents; P19's table cites
+      the levels (P19.dial now kernel-verified), P20's passages too (f70fd9ed).
 - [x] (28 Nov, found by the Lean model, TTheory/P20.lean: refuted) The Universal Somatic Field (P20) and its Lean:
       (1) "For fixed x, x' -> G(x, x') [= e^{ik|x-x'|}/(4pi|x-x'|)] satisfies the SHO equation d2G/dx'2 + k^2 G =
       delta(x' - x)": the 3D G satisfies the radial equation G'' + k^2 G = -(2/r) G' (proved), not the
@@ -13902,9 +13906,9 @@ refreeze of the affidavits follows any document change; the UI (help as data, th
       (MOTHER).
 - [ ] The app check: every control has its help, every entry its control.
 
-## ISS-169: Real cheat sheets: Sherlock's own HUD, and one sheet per domain — OPEN
+## ISS-169: Real cheat sheets: Sherlock's own HUD, and one sheet per domain — CLOSED
 {{Tags area.books}}
-{{Fields date.created=2026-12-10, date.start=2026-12-10, date.end=, epic=}}
+{{Fields date.created=2026-12-10, date.start=2026-12-10, date.end=2026-12-11, epic=}}
 
 **The author, 10 Dec 23:40 (UAT):** the cheat sheets' Sherlock HUD "has kinda made up data": typed in books.yaml
 (`sherlock_audit`) before Sherlock existed; now each book has its affidavit, so the HUD prints the real record. And

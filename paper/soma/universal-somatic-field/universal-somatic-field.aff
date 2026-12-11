@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/universal-somatic-field.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "universal-somatic-field" "The Universal Somatic Field: Green's Functions as Scale-Invariant Oscillators across the Twenty-One Levels of the Universal Catalogue" document "P20"
-  source "paper/soma/universal-somatic-field/universal-somatic-field.md" frozen "5c6cf42f" blob "fb1bfa49a5b340f35e59db6263b4f4a5f21497d8"
+  source "paper/soma/universal-somatic-field/universal-somatic-field.md" frozen "f70fd9ed" blob "ded053eda35b83c5a06ee300348100fe7e2a522c"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/universal-somatic-field.yaml"
 
   claim U1

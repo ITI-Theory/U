@@ -1,10 +1,10 @@
 {
  "generated": "by `python sherlock/usc.py app` from the model's export; do not edit",
  "claims": {
-  "total": 841,
-  "refuted": 37,
+  "total": 866,
+  "refuted": 32,
   "open": 472,
-  "kernel_verified": 320,
+  "kernel_verified": 350,
   "inconsistent": 0,
   "frontier": 0,
   "derived": 12
@@ -23,11 +23,11 @@
  "findings": {
   "usc": {
    "error": 0,
-   "warning": 47,
+   "warning": 46,
    "note": 0
   },
   "sherlock": {
-   "error": 0,
+   "error": 13,
    "warning": 0,
    "note": 0
   },
