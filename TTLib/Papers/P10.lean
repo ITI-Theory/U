@@ -6,6 +6,7 @@ Authors: Alistair Johnson
 import TTLib.Core.Claims
 import Fishing.KleinGordon
 import Fishing.Kramers
+import Fishing.PhyslibTies
 
 /-!
 # P10 · Temporal Dynamics of the Universal Somatic Field
@@ -140,9 +141,22 @@ def cKramers : Claim where
 instance : Witness cKramers :=
   .of ⟨fun _ _ _ _ _ hA hB hD h => kramers_rises hA hB hD h, Fishing.Kramers.arrhenius⟩
 
+/-- The damped rest mode is Physlib's damped harmonic oscillator, not one that looks like it (ISS-177, audit 3). -/
+def cPhyslibDamped : Claim where
+  id := "P10.physlib-damped"
+  text := "The underdamped rest mode e^{-γt/2} cos Ωt is Physlib's damped harmonic oscillator (unit mass, spring \
+    constant (kv_s)², damping γ): its frequency squares to Ω², its decay rate is γ/2, and its trajectory is the rest \
+    mode, so Physlib's equation of motion holds of it."
+  statement := ∀ {k v γ : ℝ} (hkv : 0 < k * v) (hγ : 0 ≤ γ), γ ^ 2 < 4 * (k * v) ^ 2 →
+    (Fishing.PhyslibTies.osc k v γ hkv hγ).EquationOfMotion
+      (fun t : Time => Fishing.KleinGordon.damped γ (Fishing.PhyslibTies.osc k v γ hkv hγ).angularFrequency t •
+        Fishing.PhyslibTies.e₁)
+
+instance : Witness cPhyslibDamped := .of fun hkv hγ h => Fishing.PhyslibTies.damped_equationOfMotion hkv hγ h
+
 /-- P10's claims, in the paper's order. -/
 def claims : List Claim :=
-  [cDispersion, cRetarded, cKernel, cEuclidean, cDamped, cPermanent, cKramers]
+  [cDispersion, cRetarded, cKernel, cEuclidean, cDamped, cPhyslibDamped, cPermanent, cKramers]
 
 /-- P10's abstract, phrase by phrase. -/
 def abstract : List (String × Claim) :=

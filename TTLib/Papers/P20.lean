@@ -5,6 +5,7 @@ Authors: Alistair Johnson
 -/
 import TTLib.Papers.P11
 import UniversalSomaticField
+import Fishing.PhyslibTies
 
 /-!
 # P20 · The Universal Somatic Field
@@ -190,9 +191,19 @@ def cModalHoTT : Claim where
     the scale levels; Hoffman's conscious agents as its first-person reading."
   statement := modalHoTT
 
+/-- The SHO branch is Physlib's harmonic oscillator, not one that looks like it (ISS-177, audit 3). -/
+def cPhyslibSHO : Claim where
+  id := "P20.physlib-sho"
+  text := "The branch sin(kx)/(2k) of greens_fn_is_SHO is Physlib's harmonic oscillator (unit mass, spring constant \
+    k², at the source with velocity 1/2): Physlib's trajectory is the branch, so its equation of motion holds of it."
+  statement := ∀ {k : ℝ} (hk : 0 < k), ClassicalMechanics.HarmonicOscillator.EquationOfMotion (Fishing.PhyslibTies.sho k hk)
+    (fun t : Time => SomaField.Universal.shoBranch k t • Fishing.PhyslibTies.e₁)
+
+instance : Witness cPhyslibSHO := .of fun hk => Fishing.PhyslibTies.branch_equationOfMotion hk
+
 /-- P20's claims, in the paper's order. -/
 def claims : List Claim :=
-  [cIdentification, cSHO, cRadial, cEleven, cWell, cFieldEverywhere, cLength, cConsciousness,
+  [cIdentification, cSHO, cPhyslibSHO, cRadial, cEleven, cWell, cFieldEverywhere, cLength, cConsciousness,
     cModalHoTT, cVolitional]
 
 #status claims

@@ -119,7 +119,10 @@ harmonic oscillator.
 **Lean status** (`UniversalSomaticField.greens_fn_is_SHO`): Lean proves the
 classical form of the SHO identity: $G(x)=\sin(k|x|)/(2k)$ solves
 $G''+k^2G=0$ on each side of the source, is continuous there, and its slope
-jumps by exactly 1, the unit impulse. The distributional statement
+jumps by exactly 1, the unit impulse. The branch is not merely like an oscillator: with unit
+mass and spring constant $k^2$, started at the source with velocity $1/2$, Physlib's own harmonic
+oscillator follows exactly $\sin(kx)/(2k)$, so the library's equation of motion holds of it
+(`Fishing.PhyslibTies.branch_is_trajectory`). The distributional statement
 $G''+k^2G=\delta$ awaits Schwartz-space/PDE scaffolding.
 
 The "vibrating string" is therefore the substrate's answer function. There is

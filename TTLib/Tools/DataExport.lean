@@ -11,6 +11,7 @@ import TTLib.Papers.Registry
 import TTLib.Books.Series
 import TTLib.Books.Works
 import TTLib.Media
+import TTLib.Programme
 
 /-!
 # The library's published data
@@ -19,7 +20,7 @@ import TTLib.Media
 files the papers, the books, the registry, the app and Sherlock read (never this repository's `bld/`):
 `equations.json`, every equation of `TTLib.catalogue`; `modes.json`, the emotional modes;
 `values.json`, the counts the prose cites (with their words); `observations.json`, the third-party data and the predictions against them (their σ distances computed here);
-`history.json`, the programme's dated events (`TTLib.History`); `books.json`, the Fractal Thesis (`TTLib.Books.Series`); `works.json`, [T]-Theory's other books (`TTLib.Books.Works`); `media.json`, the marks, the assets and their story (`TTLib.Media`); `atlas-levels.json`, the Atlas's ten levels off the dial; `papers.json`, what each paper is
+`history.json`, the programme's dated events (`TTLib.History`); `books.json`, the Fractal Thesis (`TTLib.Books.Series`); `works.json`, [T]-Theory's other books (`TTLib.Books.Works`); `media.json`, the marks, the assets and their story (`TTLib.Media`); `programme.json`, what [T]-Theory is: the statement, the products, the key claims (`TTLib.Programme`); `atlas-levels.json`, the Atlas's ten levels off the dial; `papers.json`, what each paper is
 (`TTLib.Papers.registry`), whose counts join `values.json`. Committed;
 `make ttlib-check` fails when they are stale.
 -/
@@ -43,6 +44,7 @@ open Lean TTLib
   IO.FS.writeFile (dir / "books.json") (Books.Series.toJson.pretty ++ "\n")
   IO.FS.writeFile (dir / "works.json") (Books.Works.toJson.pretty ++ "\n")
   IO.FS.writeFile (dir / "media.json") (Media.toJson.pretty ++ "\n")
+  IO.FS.writeFile (dir / "programme.json") (Programme.toJson.pretty ++ "\n")
   IO.FS.writeFile (dir / "history.json")
     ((Json.arr (History.events.map History.Event.toJson).toArray).pretty ++ "\n")
   IO.println s!"{dir}: {catalogue.length} equations, {Mode.all.length} modes, \

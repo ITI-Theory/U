@@ -223,6 +223,40 @@ local function macro_of(para)
   return text:match("^%s*{{%s*(Eq%s.-)}}%s*$")
 end
 
+-- {{Claim id}}: a key claim of what [T]-Theory is (TTLib.Programme, programme.json), in its own words;
+-- {{Claim id | form=title}} its title; {{Claim id | form=label}} its state, the model's (bld/usc/model.json, `make -C
+-- sherlock export`), in the evidence labels' words. An unknown id, or the data missing, stops the build.
+local programme, states
+local function claim(body)
+  local id = body:match("^%s*Claim%s+([%w%-]+)")
+  local form = body:match("form%s*=%s*([%w]+)") or "text"
+  if not programme then
+    local f = io.open(root .. "/TTLib/data/programme.json", "r")
+    if not f then error("ttlib.lua: TTLib/data/programme.json is missing; run `make ttlib`") end
+    programme = pandoc.json.decode(f:read("a"), false)
+    f:close()
+  end
+  local key
+  for _, k in ipairs(programme.keys) do if k.id == id then key = k end end
+  if not key then error("ttlib.lua: {{Claim " .. tostring(id) .. "}}: no such key claim in TTLib.Programme") end
+  if form == "title" then return key.title end
+  if form == "label" then
+    if not states then
+      states = {}
+      local f = io.open(root .. "/bld/usc/model.json", "r")
+      if not f then error("ttlib.lua: {{Claim " .. id .. " | form=label}} needs bld/usc/model.json (make -C sherlock export)") end
+      for _, c in ipairs(pandoc.json.decode(f:read("a"), false).claims) do states[c.id] = c.state end
+      f:close()
+    end
+    local st = states[key.claim] or error("ttlib.lua: no state for " .. key.claim .. " in bld/usc/model.json")
+    if st:match("^kernel%-verified") then return "proved in Lean" end
+    if st:match("^derived") then return "derived under assumptions" end
+    if st:match("^refuted") then return "refuted" end
+    return "open"
+  end
+  return key.text
+end
+
 -- The symbol in running text (TTLib.Media; the author, 11 Dec 2026): `[T]` set in the mark's face, IBM Plex Serif,
 -- medium weight; the rest of the name in the body's. Headings (titles, running heads), code and maths keep it plain;
 -- the source stays `[T]-Theory`. The symbol's text is TTLib's (TTLib/data/media.json).
@@ -290,6 +324,7 @@ function Pandoc(doc)
         if a then return pandoc.Inlines { target(a), pandoc.Str(level(body)) } end
         return pandoc.Str(level(body))
       end
+      if body:match("^%s*Claim%s") then return pandoc.Inlines(pandoc.read(claim(body), "markdown").blocks[1].content) end
       if body:match("^%s*Book%s") then return pandoc.Inlines(pandoc.read(book(body), "markdown").blocks[1].content) end
       if body:match("^%s*Levels[%s|]") or body:match("^%s*Levels$") then error("ttlib.lua: {{Levels}} is a block: put it alone in its paragraph") end
       local _, _, tex = lookup(body)

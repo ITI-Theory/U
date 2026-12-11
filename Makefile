@@ -274,9 +274,10 @@ anatomy:
 .PHONY: web web-publish
 web: bld/web/index.html
 
-bld/web/index.html: web/home.md
+# It cites TTLib (the key claims, {{Claim id}}): the reader and ttlib.lua expand them from TTLib/data and the model.
+bld/web/index.html: web/home.md lib/format/visualize-reader.lua lib/format/ttlib.lua $(wildcard TTLib/data/*.json) $(wildcard bld/usc/model.json)
 	mkdir -p $(dir $@)
-	pandoc $< --from=markdown --to=html5 --standalone --eol=lf --output=$@
+	pandoc $< --from=lib/format/visualize-reader.lua --to=html5 --standalone --eol=lf --lua-filter=lib/format/ttlib.lua --output=$@
 
 web-publish: bld/web/index.html
 	cp $< ../t-theory.org/index.html

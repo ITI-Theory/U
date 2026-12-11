@@ -65,6 +65,7 @@ import TTLib.Concepts
 import TTLib.Observations
 import TTLib.History
 import TTLib.Media
+import TTLib.Programme
 import TTLib.Papers.Registry
 
 /-!
@@ -158,6 +159,9 @@ from git as Lean reads the file); the books cite them (`{{When id}}`) and never 
 **The media.** `TTLib.Media`: the two marks ([T], the symbol; [T]-Theory, the wordmark) and where each is used,
 every sticker, label and QR code with the address it must carry, the mark's dated story and its printed texts: one
 place (11 Dec 2026).
+
+**What [T]-Theory is.** `TTLib.Programme`: the statement, the products (USF, USM, USC) and the key claims, each an
+existing claim cited by name; documents cite them with `{{Claim id}}` (11 Dec 2026, ISS-175).
 
 **The books.** A book restates the papers: its claims chain to the chapters, and `#labels` holds
 the book's own evidence labels against the computed states (`TTLib.Labels`).

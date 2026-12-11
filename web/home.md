@@ -16,12 +16,12 @@ and **USC**, the Universal Semantic Compiler (Sherlock: what documents claim, ch
 
 ## The key claim
 
-Built bottom up, from the body's measured field level by level, the theory arrives at the shape of
-heterotic M-theory: eleven dimensions, with the limbic axis (from body to mind) as Hořava and
-Witten's interval, and the metric and the 3-form carried. In Lean this is an *implementation* of
-M-theory's structure, an instance the kernel checks (*proved*). It is not a claim that the two are
-physically the same, and M-theory's gravitino is left out. String theory's vibrating string is read
-as the field's impulse response, its answer to a poke (*interpretive*).
+{{Claim implements}} (*{{Claim implements | form=label}}*: an *implementation* of M-theory's structure,
+an instance the kernel checks.)
+
+String theory's vibrating string is read as the field's impulse response, its answer to a poke
+(*interpretive*); the response itself is an oscillator in the library's own sense (*{{Claim oscillator |
+form=label}}*). The other key claims, each with its Lean, are in TTLib (`TTLib/Programme.lean`).
 
 ## Ask the theory first
 

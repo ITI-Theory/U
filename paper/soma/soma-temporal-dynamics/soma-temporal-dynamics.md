@@ -167,7 +167,10 @@ creeps when it is overdamped ($\gamma > 2kv_s$). The memory time $\tau_m$, the d
 time of the field's slowest mode, depends on both $\gamma$ and the effective mass $k$,
 the same parameter that sets the spatial correlation length:
 
-- underdamped, the field rings as it fades: $\tau_m = 2/\gamma$;
+- underdamped, the field rings as it fades: $\tau_m = 2/\gamma$; its rest mode
+  $e^{-\gamma t/2}\cos\Omega t$ is Physlib's damped harmonic oscillator, unit mass, spring constant
+  $(kv_s)^2$, damping $\gamma$, whose frequency squares to $\Omega^2$ and whose decay rate is $\gamma/2$
+  (`Fishing.PhyslibTies.damped_is_trajectory`);
 - at critical damping, $\gamma = 2kv_s$: $\tau_m = 1/(k v_s)$, the shortest;
 - overdamped, the slowest mode decays at the rate $\gamma/2 - \sqrt{\gamma^2/4 - k^2v_s^2}$,
   so $\gamma/(2k^2v_s^2) \le \tau_m \le \gamma/(k^2v_s^2)$ (Sherlock's Lean,
