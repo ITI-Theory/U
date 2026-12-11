@@ -127,7 +127,7 @@ is constant — the classical models are literally special cases of FM-HN with
 the tunnelling gate disabled.
 
 **`quant_exp_1_awe_reachable` (QuantumSim.lean, kernel-verified):**
-The theorem establishes positive overlap in the formal WKB-gate model for any W > 0; it does not encode full QUANT-EXP-1 sample counts or clinical reachability.
+The theorem establishes positive overlap in the formal WKB-gate model for any $W > 0$; it does not encode full QUANT-EXP-1 sample counts or clinical reachability.
 
 ---
 
@@ -177,14 +177,14 @@ legible.
 
 ## 3.1  The Kuramoto Order Parameter
 
-The Kuramoto model describes N coupled oscillators with natural frequencies ωᵢ.
+The Kuramoto model describes $N$ coupled oscillators with natural frequencies $\omega_i$.
 The order parameter $r = N^{-1} |\sum_j e^{i\theta_j}|$ measures global
-synchronisation: r = 0 is incoherence, r = 1 is perfect phase-lock
+synchronisation: $r = 0$ is incoherence, $r = 1$ is perfect phase-lock
 [@kuramoto1984chemical].
 
 **USF mapping.** Each oscillator is an agent with a field state $e_j$.
 Synchronisation = all agents sharing a common pole of the propagator.
-The soma-field Green's function $G$ achieves r → 1 in one matrix-vector
+The soma-field Green's function $G$ achieves $r \to 1$ in one matrix-vector
 product $G \cdot \mathbf{s}$.  Classical gossip-based synchronisation requires
 O(N·K) rounds.
 
@@ -198,11 +198,11 @@ one global update.
 
 A GHZ state is an N-qubit maximally entangled state:
 $|\text{GHZ}\rangle = (|0\rangle^{\otimes N} + |1\rangle^{\otimes N}) / \sqrt{2}$.
-Measuring one qubit collapses all N instantaneously — this is non-local
+Measuring one qubit collapses all $N$ instantaneously — this is non-local
 single-step coordination [@greenberger1989going].
 
 **USF mapping.** The propagator $G$ acts analogously: applying $G$ to the
-swarm state propagates the collective attractor to all N agents in one step,
+swarm state propagates the collective attractor to all $N$ agents in one step,
 without sequential message-passing.  The "GHZ measurement" is $G \cdot \mathbf{s}$;
 the "collapse" is the swarm adopting the dominant eigenvector of $W$.
 
@@ -210,12 +210,12 @@ the "collapse" is the swarm adopting the dominant eigenvector of $W$.
 
 | Protocol | Cost |
 |---|---|
-| Classical gossip | O(N·K) where K ≫ N for convergence |
-| Quantum GHZ | O(1) — one measurement collapses all N |
+| Classical gossip | $O(N \cdot K)$ where $K \gg N$ for convergence |
+| Quantum GHZ | $O(1)$ — one measurement collapses all $N$ |
 | USF propagator | O(N²) — one matrix-vector product, K = 1 |
 
 The USF protocol is classical (no quantum hardware required) and is modelled as
-sharing the relevant *coordination structure* of GHZ: one operation, all N agents
+sharing the relevant *coordination structure* of GHZ: one operation, all $N$ agents
 updated.
 
 ## 3.3  The Britain 1939 Scenario
@@ -229,14 +229,14 @@ phase-lock driven by a single pulse.
 1939 broadcast. The "radio broadcast" is modelled as a source term
 $J_{\text{user}}(t)$, analogous to the volitional injection defined in
 `UniversalSomaticField.lean`. A dense exact propagator would distribute the impulse
-to all N = 45 × 10⁶ agents in O(N²) operations with K = 1; this illustrates
+to all $N = 45 \times 10^6$ agents in $O(N^2)$ operations with $K = 1$; this illustrates
 single-step global coupling, not lower computational cost.
 
 **Comparison.** Classical gossip-based propagation across 45 million nodes with
 average degree 5 would require many sparse local updates, while a dense exact USF
 propagator would require O(N²) = O(2 × 10¹⁵) operations for one matrix-vector
 application. The formal theorem `propagator_beats_classical` cannot be instantiated
-with N = 45,000,000 and K = 5 because its premise is `N < K`. The Chamberlain
+with $N = 45{,}000{,}000$ and $K = 5$ because its premise is `N < K`. The Chamberlain
 broadcast is therefore used only as an intuitive example of one-to-many source
 coupling.
 
@@ -293,7 +293,7 @@ test is therefore an empirical/model benchmark, not a completed Lean consequence
 
 QUANT-EXP-1 (published in `quantum-soma-penrose`) is an exact 8-qubit statevector
 simulation. It reports that a fast transverse-field anneal raises the occupancy of the
-Awe-dominant states from 0.25 to 0.41 at barriers W ∈ {8, 10, 12}, where a cold classical
+Awe-dominant states from 0.25 to 0.41 at barriers $W \in \{8, 10, 12\}$, where a cold classical
 Langevin run started in the Fear basin reaches Awe in 0 of 200 runs. Classical simulated
 annealing, which it does not test, is the stronger rival.
 
@@ -317,7 +317,7 @@ replication.
 
 The `quant_exp_1_awe_reachable` theorem in `QuantumSim.lean` formalises the
 connection: the Born probability of |awe⟩ is strictly positive after the WKB
-gate for any W > 0.  QUANT-EXP-1 at W = 8 is one data point; the theorem
+gate for any $W > 0$.  QUANT-EXP-1 at $W = 8$ is one data point; the theorem
 covers all W.
 
 ---
@@ -364,7 +364,7 @@ The following claims require further experimental work:
 
 3. **Physical MNIST** (full 28×28 images): the `Benchmark.lean` prototype
    uses 20-dimensional representations.  Extension to full MNIST would require
-   either a 784-dimensional W matrix or a hierarchical encoding.
+   either a 784-dimensional $W$ matrix or a hierarchical encoding.
 
 ## The Sherlock–Moriarty audit criterion
 
@@ -377,7 +377,7 @@ for the single point of failure.  Applied to this paper's benchmarks:
 - **Moriarty:** "The benchmark uses a specific W8 matrix with specific
   pattern vectors.  The claim might not generalise to arbitrary matrices."
 - **Response:** The `wkbGate_creates_awe` theorem in `QuantumSim.lean`
-  proves non-zero target overlap for *any* W > 0. The specific matrix is
+  proves non-zero target overlap for *any* $W > 0$. The specific matrix is
   illustrative; convergence and matrix-generalisation claims require the benchmark
   assumptions. Moriarty's attack is narrowed but not fully eliminated.
 

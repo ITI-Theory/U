@@ -37,16 +37,16 @@ ai-use: |
 Multi-agent systems face a fundamental coordination bottleneck. Whether the
 agents are autonomous drones, data-centre nodes, or robotic units, achieving
 a globally consistent state requires each agent to exchange information with
-its neighbours across multiple communication rounds. The number of rounds K
+its neighbours across multiple communication rounds. The number of rounds $K$
 required for consensus scales with the diameter of the communication graph —
-for a swarm of N agents with bounded-degree connectivity, K = O(N) in the
+for a swarm of $N$ agents with bounded-degree connectivity, $K = O(N)$ in the
 worst case.
 
-The computational cost of this protocol is O(N · K). For large N with slow
+The computational cost of this protocol is $O(N \cdot K)$. For large $N$ with slow
 convergence (K ≫ N), this becomes expensive in both computation and energy.
-More critically, the protocol's dependence on K sequential communication
+More critically, the protocol's dependence on $K$ sequential communication
 rounds introduces a single point of failure: any disruption to communication
-in round r propagates forward through all remaining rounds. This makes
+in round $r$ propagates forward through all remaining rounds. This makes
 classical swarm coordination intrinsically vulnerable to interference.
 
 We propose a different foundation. Rather than modelling agents as discrete
@@ -56,7 +56,7 @@ the swarm is a section of the field at agent positions. The dynamics of the
 field are governed by a Green's function $G : \mathbb{R}^N \to \mathbb{R}^N$
 that propagates excitations instantaneously across the entire field.
 
-The key idealised result: evaluating $G \cdot s$ once replaces K rounds of
+The key idealised result: evaluating $G \cdot s$ once replaces $K$ rounds of
 message passing when $G$ encodes the relevant field solution and $s$ is
 available to the evaluator. The update cost becomes O(N²) with one propagator
 application.

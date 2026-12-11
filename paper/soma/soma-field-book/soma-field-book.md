@@ -528,7 +528,7 @@ The next chapter is about that structure.
 
 ---
 
-![Figure 2.2. The soma-field oscillates continuously. Most of the time its modes remain below the perception threshold T (dashed line) — sub-threshold activity that drives physiology and behaviour invisibly. Only a sufficiently large excitation crosses T into felt experience. In this model, interoceptive training and somatic therapy can be described, in part, as changing effective access to T. *Author's original figure.*](figures/fig0_field_mode.png){width=90%}
+![Figure 2.2. The soma-field oscillates continuously. Most of the time its modes remain below the perception threshold $T$ (dashed line) — sub-threshold activity that drives physiology and behaviour invisibly. Only a sufficiently large excitation crosses $T$ into felt experience. In this model, interoceptive training and somatic therapy can be described, in part, as changing effective access to $T$. *Author's original figure.*](figures/fig0_field_mode.png){width=90%}
 
 ---
 
@@ -895,7 +895,7 @@ The threshold is where the physics and the clinical presentation most visibly co
 
 ---
 
-![Figure 4.2. The perception threshold T. Mode i (grey) oscillates continuously but never crosses T — it is sub-perceptual, influencing behaviour and physiology without entering felt experience. Mode j (blue) rises through T and becomes a consciously felt emotion. The threshold is the key parameter that distinguishes somatic activation from emotional awareness; its value varies across individuals and can be modified by interoceptive practice, arousal level, and therapeutic work. *Author's original figure.*](figures/fig2_threshold.png){width=90%}
+![Figure 4.2. The perception threshold $T$. Mode $i$ (grey) oscillates continuously but never crosses $T$ — it is sub-perceptual, influencing behaviour and physiology without entering felt experience. Mode $j$ (blue) rises through $T$ and becomes a consciously felt emotion. The threshold is the key parameter that distinguishes somatic activation from emotional awareness; its value varies across individuals and can be modified by interoceptive practice, arousal level, and therapeutic work. *Author's original figure.*](figures/fig2_threshold.png){width=90%}
 
 ---
 

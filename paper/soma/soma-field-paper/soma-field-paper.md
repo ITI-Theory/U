@@ -185,9 +185,9 @@ persist as observable particles. The vacuum is active, but sub-threshold.
                                                                       created
 ```
 *Figure 0. A single field mode in quantum field theory. The field oscillates continuously.
-Below the detection threshold T, excitations are sub-threshold — real and causally active,
+Below the detection threshold $T$, excitations are sub-threshold — real and causally active,
 but not detectable as particles. The quantum vacuum is not empty; it is a field in constant
-motion that never quite crosses the threshold. When the amplitude does cross T, a particle
+motion that never quite crosses the threshold. When the amplitude does cross $T$, a particle
 exists: a locally observable excitation. The same structure — field always present,
 consciousness only when threshold crossed — is the core of the Soma-Field Model.*
 
@@ -750,7 +750,7 @@ The dimensional parallel with gravity is exact: gravitational acceleration $g$ c
 units m/s$^2$; cardiac acceleration $\dot{H}$ carries units beats/s$^2$. Both are
 accelerations; both describe a force field rather than a position. Gravity does not tell
 you where a test mass is — it tells you how it will move next. Cardiac acceleration tells
-you not the current BPM but the direction of the next one: the N+1 state.
+you not the current BPM but the direction of the next one: the $N+1$ state.
 
 In the soma-field, $\dot{H}(t)$ enters the dynamics not as noise modulation but as a
 **landscape tilt** — a time-varying bias added to the Hamiltonian that tips the energy
@@ -1535,7 +1535,7 @@ The Soma-Field Model proposes an analogous compactification tower for emotional 
 |---|---|---|
 | 11D M-theory spacetime | Full emotional manifold (all body-mind modes) | Micro (sub-perceptual fluctuations) |
 | 7D compact G₂ manifold | Emotional coupling structure (topology of W) | Meso (dispositional patterns) |
-| 4D effective spacetime | Observable somatic-emotional field **E**(x,t) | Meso (felt sense, sub-threshold) |
+| 4D effective spacetime | Observable somatic-emotional field $\mathbf{E}(x,t)$ | Meso (felt sense, sub-threshold) |
 | 1D worldsheet | Conscious percept (single named feeling) | Macro (threshold-crossing) |
 
 *Table A1. The compactification tower: M-theory levels and their Soma-Field analogues.*
@@ -1595,19 +1595,19 @@ geometry — a different topology, a different set of stable attractors.
 Define four categories:
 
 **𝓜 (Manifold Category)**
-- *Objects*: emotional manifold configurations M with G₂ holonomy structure
+- *Objects*: emotional manifold configurations $M$ with $G_2$ holonomy structure
 - *Morphisms*: smooth deformations δM preserving the G₂ 3-form Ω
 
 **𝓕 (Field Category)**
-- *Objects*: field configurations **E**(x,t) on the soma — sections of a bundle over body × time
+- *Objects*: field configurations $\mathbf{E}(x,t)$ on the soma — sections of a bundle over body × time
 - *Morphisms*: field evolution operators (propagators, Green's functions)
 
 **𝓢 (State Category)**
-- *Objects*: emotional state vectors **e** ∈ ℝⁿ with energy function H(**e**)
-- *Morphisms*: energy-gradient flows — paths **e**(t) satisfying ė = −∇H(**e**)
+- *Objects*: emotional state vectors $\mathbf{e} \in \mathbb{R}^n$ with energy function $H(\mathbf{e})$
+- *Morphisms*: energy-gradient flows — paths $\mathbf{e}(t)$ satisfying $\dot{\mathbf{e}} = -\nabla H(\mathbf{e})$
 
 **𝓟 (Perception Category)**
-- *Objects*: conscious percepts — threshold-crossing events (emotion i, intensity, timestamp)
+- *Objects*: conscious percepts — threshold-crossing events (emotion $i$, intensity, timestamp)
 - *Morphisms*: temporal sequences of percepts (the stream of conscious emotional experience)
 
 The pipeline is a chain of functors:
@@ -1673,7 +1673,7 @@ be reconstructed from the boundary data.
 
 In the Soma-Field context, the holographic correspondence maps as follows:
 
-- **Bulk**: the full emotional field **E**(x,t) — high-dimensional, continuous, distributed
+- **Bulk**: the full emotional field $\mathbf{E}(x,t)$ — high-dimensional, continuous, distributed
 - **Boundary**: the stream of conscious percepts in **𝓟** — lower-dimensional, discrete, local
 
 The holographic principle implies that the boundary data (conscious experience) encodes all
@@ -1963,7 +1963,7 @@ its decay time (the timescale over which the event's echo fades). **Therapeutic
 processing is represented as reducing $A_k$ and/or reducing the effective $\tau_k$** — the echo becomes quieter and
 shorter-lived. Full processing corresponds, in the model, to $A_k \to 0$.
 
-**2. W asymmetry** (enables limit cycles). In the C-PTSD model, the standard symmetry $W = W^\top$
+**2. $W$ asymmetry** (enables limit cycles). In the C-PTSD model, the standard symmetry $W = W^\top$
 is broken. The coupling matrix acquires an antisymmetric component:
 
 $$W_{\text{PTSD}} = W_{\text{sym}} + W_{\text{anti}}, \quad W_{\text{anti}} = -W_{\text{anti}}^\top$$
@@ -2197,7 +2197,7 @@ The interaction effects are non-trivial and clinically recognisable:
 |---|---|---|
 | ADHD noise + C-PTSD limit cycles | High-temperature oscillation | Rapid cycling between hyperarousal and shutdown; difficult to titrate |
 | ADHD noise + ASC deep basins | High temperature fights deep wells | Long wind-up before hyperfocus; rapid exit once perturbed |
-| C-PTSD memory + ASC sparse W | Echoes activate narrow pathways | Trauma triggers are specific and apparently disproportionate; hard for others to anticipate |
+| C-PTSD memory + ASC sparse $W$ | Echoes activate narrow pathways | Trauma triggers are specific and apparently disproportionate; hard for others to anticipate |
 | All three | See above, composed | Wide tolerance window required; regulation is genuinely harder, not a matter of effort |
 
 *Table B1. Interaction effects of composed neurodivergent modifiers.*
@@ -2637,7 +2637,7 @@ The convergence theorem is the main theorem of the Hopfield network formalism. I
 guarantee that the energy function $H$ does the work we claim it does. For the C-PTSD
 case, that guarantee does not hold without additional analysis. In the Lean-style sketch
 (Appendix A.5), this is the `sorry` inside `classifyAttractor` — but it is a more
-significant sorry than it first appears, because the asymmetric W case requires a
+significant sorry than it first appears, because the asymmetric $W$ case requires a
 different mathematical tool (Lyapunov stability analysis for non-symmetric systems, or
 explicit cycle detection) rather than the standard Hopfield argument.
 
