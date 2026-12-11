@@ -9,7 +9,7 @@ book_id: book-economics
 
 {{BookletWhy}}
 
-{{BookletBody}}
+{{BookletBody booklet-economics-body.md}}
 
 {{BookletFieldNotes}}
 
