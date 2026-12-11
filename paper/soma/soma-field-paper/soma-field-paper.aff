@@ -7,7 +7,7 @@
 -- Translated from registry/affidavits/soma-field-paper.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "soma-field-paper" "The Soma-Field: A Wave-Based Model of Emotional Dynamics and Its Clinical Implications" document "P1"
-  source "paper/soma/soma-field-paper/soma-field-paper.md" frozen "947ae64b" blob "9e9f96a48a4c9bfd203e45c15802985353f8c7ec"
+  source "paper/soma/soma-field-paper/soma-field-paper.md" frozen "0316fb5d" blob "a989f2e7e621e32de0558d1eaef07ef58c2d2e3b"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/soma-field-paper.yaml"
 
   claim F1

@@ -8,7 +8,7 @@
 -- Translated from registry/affidavits/swarm-propagator.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "swarm-propagator" "Single-Step Multi-Agent Coordination via Green's Function Propagators: A Macroscopic Brane Projection Framework" document "P19"
-  source "paper/soma/swarm-propagator/swarm-propagator.md" frozen "f70fd9ed" blob "64f66c1911291d95cb70526d4cb8e229d3ab14e3"
+  source "paper/soma/swarm-propagator/swarm-propagator.md" frozen "0316fb5d" blob "21f4c18c7765e6e898f214cbb09709cd4cc858f6"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/swarm-propagator.yaml"
 
   claim S1
@@ -19,7 +19,7 @@ affidavit "swarm-propagator" "Single-Step Multi-Agent Coordination via Green's F
     fixed "12 Oct (0cd00a1; it read Rat.div_lt_div_right), re-frozen 29 Nov"
 
   claim S2
-    quote "K = O(N) in the" lines [37, 38, 87, 88, 90] kind internalDuplicateMismatch
+    quote "$K = O(N)$ in the" lines [37, 38, 87, 88, 90] kind internalDuplicateMismatch
     finding "the paper states two different worst-case growth orders for the number of communication rounds K: \"K = O(N) in the worst case\" (lines 37-38) for bounded-degree swarms, then separately derives \"in the worst case\" (line 90) a classical total cost of O(N^3 log(1/eps)) from \"K = O(N^2 log(1/eps))\" rounds (line 88) for the common sparse-graph case — exponent 1 versus exponent 2 for the same worst-case quantity K, and a common-case bound that is asymptotically larger than the stated worst-case bound"
     contradicted label kernelVerified
     template "ne" ["1", "2"]

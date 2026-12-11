@@ -11,7 +11,7 @@
 -- Translated from registry/affidavits/experimental-validation.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "experimental-validation" "Experimental Benchmarks for the Universal Somatic Field Framework: Four-Model Comparison, MNIST Prototype, Macroscopic Synchronisation Analogies, and the God-Knob Hysteresis Test" document "P12"
-  source "paper/soma/experimental-validation/experimental-validation.md" frozen "ffaa74d2" blob "472c341ef390f733bc9cd73d167c53b54379183c"
+  source "paper/soma/experimental-validation/experimental-validation.md" frozen "0316fb5d" blob "ab5dbba80e8bb4d2aae98afafe8355d9a3e86cc4"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/experimental-validation.yaml"
 
   claim X1
@@ -23,7 +23,7 @@ affidavit "experimental-validation" "Experimental Benchmarks for the Universal S
     disposition "none"
 
   claim X2
-    quote "with N = 45,000,000 and K = 5 because its premise is `N < K`" lines [234] kind internalArithmetic
+    quote "with $N = 45{,}000{,}000$ and $K = 5$ because its premise is `N < K`" lines [234] kind internalArithmetic
     finding "N = 45,000,000 is not less than K = 5 (45,000,000 > 5), so the premise `N < K` of `propagator_beats_classical` does indeed fail for these numbers, confirming the stated conclusion that the theorem \"cannot be instantiated\" with them"
     confirmed label kernelVerified
     template "lt" ["5", "45000000"]
@@ -39,7 +39,7 @@ affidavit "experimental-validation" "Experimental Benchmarks for the Universal S
     disposition "none"
 
   claim X4
-    quote "barriers W ∈ {8, 10, 12}" lines [291] kind internalCount
+    quote "barriers $W \\in \\{8, 10, 12\\}$" lines [291] kind internalCount
     finding "the barrier values at which QUANT-EXP-1's anneal is reported, W ∈ {8, 10, 12}, number three"
     confirmed label kernelVerified
     template "eq" ["3", "3"]
@@ -54,7 +54,7 @@ affidavit "experimental-validation" "Experimental Benchmarks for the Universal S
     disposition "none"
 
   claim X6
-    quote "45 × 10⁶ agents" lines [219, 227, 234] kind internalDuplicateMismatch
+    quote "45 \\times 10^6$ agents" lines [219, 227, 234] kind internalDuplicateMismatch
     finding "the Britain 1939 agent count N is restated in three notations — \"approximately 45 million\" (line 219), \"45 × 10⁶\" (line 227), and \"45,000,000\" (line 234) — all equal to 45,000,000"
     consistent label kernelVerified
     template "eq" ["45e6", "45000000"]
