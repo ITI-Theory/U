@@ -9,7 +9,7 @@ book_id: book-computing
 
 {{BookletWhy}}
 
-{{BookletBody}}
+{{BookletBody booklet-computer-science-body.md}}
 
 {{BookletFieldNotes}}
 
