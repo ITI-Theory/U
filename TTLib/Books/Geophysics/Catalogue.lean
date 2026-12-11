@@ -6,7 +6,7 @@ Authors: Alistair Johnson
 import Mathlib
 
 /-! The Swiss Seismological Service's catalogue, summarised (2010 to 2024, local magnitude): written by
-books/T-Theory/geophysics/data/sed_bvalues.py from the data; do not edit. Judged in `Data.lean`. -/
+books/T-Theory/geophysics/sed_bvalues.py from the data; do not edit. Judged in `Data.lean`. -/
 
 namespace TTLib.Books.Geophysics.Catalogue
 

@@ -17,7 +17,7 @@ constraint, not derived"), and what this module decides about it:
   are retrieved from noise from both sides (half from one side); and a moment law's exponent β gives b = 3β/2
   (`Formal.b_from_moment`).
 * **The data** (`Catalogue`, the Swiss Seismological Service's catalogue, 2010 to 2024, written by
-  books/T-Theory/geophysics/data/sed_bvalues.py): each region's b agrees with the maximum-likelihood formula
+  books/T-Theory/geophysics/sed_bvalues.py): each region's b agrees with the maximum-likelihood formula
   (`mle_agrees`), and the predictions pre-registered before the data was fetched (ISSUES.md, ISS-176, commit ef2fa814)
   are decided here: P1 (Switzerland's b in [0.8, 1.2]) refuted, narrowly; P2 (the Valais above the northern foreland,
   the 95% intervals apart) holds; P3 (b tracks the spectral gap) open: no measurable gap is defined for a fault
