@@ -14247,10 +14247,15 @@ as for every document. One book first, read by the author, then the rest.
 **The author, 11 Dec 20:xx:** "better bad news now than later ... these are low level claims, can we do similar
 elsewhere?" Copilot's four, in this order, each a Lean report that fails on a contradiction and prints findings:
 
-- [ ] Axioms against labels: each witnessed claim's axioms (Lean's own three, or the programme's 33); a
+- [x] Axioms against labels: each witnessed claim's axioms (Lean's own three, or the programme's 33); a
       `kernel-verified` claim resting on a programme axiom is `derived-under-assumptions` (VERIFICATION says 0 such).
-- [ ] Refuted or open claims still called proved: a document sentence naming such a claim's theorem with a strong verb
+      (11 Dec 23:4x, Copilot) `make -C sherlock lowlevel` (sherlock/leancites.py moves, sherlock/report/LowLevel.lean
+      decides): 615 citations of paper/proofs declarations in the papers and books; 0 named in a `kernel-verified`
+      paragraph, or called proved in a paragraph that never names its axioms, while resting on a programme axiom.
+- [x] Refuted or open claims still called proved: a document sentence naming such a claim's theorem with a strong verb
       (proves, derives, shows, establishes, isomorphic, equivalent).
+      (11 Dec 23:4x) The same report: 3 findings (the formal-mathematics book naming `W8ℝ`), read and honest, recorded
+      in the report; the papers: none.
 - [ ] Our definitions against Physlib and Mathlib: `greens_fn_is_SHO` and `Fishing.KleinGordon.damped` against Physlib's
       harmonic and damped oscillators (MTheoryIsomorphism's SomaticOscillator already is Physlib's); then wave,
       Klein-Gordon, Coulomb and Yukawa, FLRW where Physlib has them.
