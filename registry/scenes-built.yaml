@@ -1,0 +1,9 @@
+# What is built in the Soma Machine against the books' {{Scene id | where | what}} tags (the tag is the requirement;
+# this file says what answers it). `make -C sherlock scenes` collects the tags and decides, in Lean, which are wanted,
+# partly built or built, and fails if a scene here answers no tag. docs/agent/HOWTO.md#scene. Not registry/scenes.yaml
+# (ISS-125's narrated scenes: a place and its spoken words); a scene built here can become one of those, same id.
+#   state: built (the scene as the tag asks) | partial (a part of it; `has` says which)
+#   check: the command that shows it works; route: where it opens in the app
+scenes:
+  - {id: flock-protocols, state: partial, has: "the engine (flock-sim.js, the registered rules) and its check; not yet the renderer, the controls or flying in it", check: "npm run check:flock", route: "", issue: "ISS-176"}
+  - {id: reef-school, state: partial, has: "the reef (the Simulator's coral-reef recipe: coral, rock, fish, jellyfish); not yet a school run by the flock's rules", check: "", route: "sim.html?recipe=coral-reef", issue: "ISS-155"}

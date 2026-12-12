@@ -95,6 +95,19 @@ judged by worth (done now, Future Work, or dropped):
    (flocks, schools, herds); the book named none but the flock. A Lean query over Sherlock's OpenCyc data is the end
    tool (ask before building it); reading the TSV is the prototype.
 
+## scene: a book asks the Soma Machine for a scene
+
+Where a chapter's science would look good in the USM, say so there, in one paragraph of its own:
+`{{Scene id | where | what}}` (id in kebab case; where: the machine's place, e.g. THE SWARM; what: what the visitor
+should see and do). It is a requirement and its check in one (the author, 12 Dec 2026). In print it is a note, "In the
+Soma Machine (where): what" (`lib/format/macros.lua`; a malformed tag fails the build). `make -C sherlock scenes`
+collects every tag in books/ and paper/ (`sherlock/scenes.py` -> `bld/sherlock/lean/ScenesData.lean`) against
+`registry/scenes-built.yaml` (each scene built or partial, what it has, its check) and `SceneQueries.lean` lists the
+scenes wanted, partial and built, failing if a built scene answers no tag or one id asks for two scenes. When a scene
+is built, add or update its entry there. Not `registry/scenes.yaml`, which holds ISS-125's narrated scenes (a place and
+its spoken words); a built scene can become one of those under the same id. First tags: Complex Systems,
+`flock-protocols` and `reef-school`.
+
 ## sherlock: use Sherlock
 
 Sherlock is USC's checker: documents' claims as affidavits, checked against OpenCyc and the Lean model. Its tools,

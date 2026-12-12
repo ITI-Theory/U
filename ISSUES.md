@@ -13095,6 +13095,12 @@ generated from it. The draft: docs/drafts/ISS-160-usm-architecture.md (the six h
 places of a floor as a dependent type, ways, routes, generators, options; builders vs generators vs stages vs the app;
 the rule "the app never hard-codes a list Lean writes"; four phases; the paper's outline).
 
+- [ ] (12 Dec 21:4x) The books' requests: `{{Scene id | where | what}}` tags where the science is (the author: "a
+      requirement and a check, all in one ... we collate all the tags for scene, analyse"); `make -C sherlock scenes`
+      lists them wanted, partial or built against registry/scenes-built.yaml (HOWTO scene). First two, Complex Systems:
+      flock-protocols (partial: the engine flock-sim.js and check:flock; the renderer, the controls and flying in the
+      flock to come: the author, "can the usm fly in a flock ... yes please") and reef-school (partial: the Simulator's
+      coral-reef recipe; a school run by the flock's rules to come).
 - [x] (4 Dec, Copilot) The draft, for review.
 - [x] (4 Dec, Copilot) Its appendix: the inventory today, measured from the app's lists, floor by floor. The human 45
       places, the brain 19; nine floors only their level view; the rest 2 to 6. The "20 per floor" target is far off

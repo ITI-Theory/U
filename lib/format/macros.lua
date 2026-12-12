@@ -383,6 +383,18 @@ function Para(element)
     return reading_set(set)
   end
 
+  -- {{Scene id | where | what}}: a scene the Soma Machine should show, stated where the science is; a requirement and
+  -- its check in one (Sherlock collects every tag, `make -C sherlock scenes`, against registry/scenes.yaml). Printed
+  -- as a note: where in the machine, and what to see there.
+  local scene_id, scene_where, scene_what = text:match("^{{Scene%s+([%w%-]+)%s*|%s*(.-)%s*|%s*(.-)%s*}}$")
+  if scene_id then
+    local note = pandoc.read("**In the Soma Machine** (" .. scene_where .. "): " .. scene_what, "markdown").blocks
+    return pandoc.Div({ pandoc.BlockQuote(note) }, pandoc.Attr("scene-" .. scene_id, { "usm-scene" }))
+  end
+  if text:match("^{{Scene") then
+    error("macros.lua: a Scene tag is {{Scene id | where | what}}: " .. text)
+  end
+
   if text == "{{AddPage}}" then
     if FORMAT:match("latex") then
       return pandoc.RawBlock("latex", "\\clearpage")

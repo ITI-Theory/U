@@ -458,6 +458,13 @@ book-sweep: chats
 	lake build BookSweep
 	lake env lean BookSweepQueries.lean
 
+# The scenes the books ask of the Soma Machine: every {{Scene}} tag against registry/scenes-built.yaml (wanted,
+# partial, built); fails on a built scene no tag asks for.
+scenes:
+	$(PYTHON) scenes.py
+	lake build ScenesData
+	lake env lean SceneQueries.lean
+
 privacy:
 	$(PYTHON) privacy.py
 
