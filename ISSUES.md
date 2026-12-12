@@ -6569,6 +6569,10 @@ subset (ISS-141: TTLib closed, the SpaceTime clash, the public library, the comm
 Moriarty, the Cyc functor, controlled English and the binary after the release); the USM's release subset (ISS-160,
 ISS-150, ISS-155, ISS-117, ISS-170, ISS-168, ISS-097; the audio, ISS-118/120/164, the author's in Live); the full
 rebuild and every gate; the author's reading; the steps below. Builds run in the background while the writing goes on.
+For the USM's release subset (the author, 18:0x, on the NotebookLM login: "no way can i release something to steam that
+the users have to do this"): the app's features that reach MOTHER's bridge (apps/instrument/mother, port 8765: ASK
+SHERLOCK LIVE, the chats' threads) run on the author's machine; for the release each is shipped with the app, served
+online, or switched off, decided, not left to chance. The NotebookLM CLI is development tooling only.
 
 Author, 16 Oct 17:40: the current epic is the release of [T]-Theory, on or by 21.10.2026, Zenodo
 included. The printed books available online where needed, not necessarily bought yet, at 0%

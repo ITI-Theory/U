@@ -72,14 +72,14 @@ The compactification language requires particular care. The Lean theorem `MTheor
 
 The same distinction applies to the Simple Harmonic Oscillator claim. The papers' attractive idea is that the oscillator need not be postulated as a little material string; it can appear as the impulse response of a field operator. Away from a source singularity, Helmholtz slices solve oscillator equations, and the Lean surface now imports physlib harmonic-oscillator and wave-equation facts. Within that framework, the SHO structure is derived from field-response form rather than added as a primitive `derived-under-assumptions`. But the leap from that mathematical observation to a physical string-theory derivation remains conditional on the field identification and compactification programme. In this book "derived" always means "derived inside the stated model", not "settled as fundamental physics".
 
-The cosmological material is similar. P21 no longer asks the reader to treat $\Omega_\Lambda(z)$ as a constant fraction at every redshift. It identifies $\Lambda$ with a vacuum amplitude; $\Lambda$ is constant. The fraction $7/11$ is a leading-order dimensional partition used to compare the model's present-day dark-energy density with Planck 2018 TT,TE,EE+lowE+lensing values. With $H_0=67.36\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, the text now gives
+The cosmological material is similar. P21 no longer asks the reader to treat $\Omega_\Lambda(z)$ as a constant fraction at every redshift. It identifies $\Lambda$ with a vacuum amplitude; $\Lambda$ is constant. The fraction $7/11$ is a leading-order dimensional partition used to compare the model's present-day dark-energy density with Planck 2018 TT,TE,EE+lowE+lensing values; the chapter "The Sky's Verdict" holds it to the newer ACT and DESI data as well, where it misses by more. With $H_0=67.36\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, the text now gives
 $$\Lambda_{\mathrm{USF}}=\frac{21}{11}\frac{H_0^2}{c^2}\approx 1.01\times10^{-52}\,\mathrm{m}^{-2},$$
 
 {{Visualize | introduction-field-equations-of-mind | log-scale:cosmic | items="$\Lambda_\text{USF}$=1.01e-52, $\Lambda_\text{obs}$=1.09e-52"; unit="m^{-2}" }} The equation above's model estimate and the observed value on the same log scale: close enough to be interesting, with the model about 7 per cent below the observed value. The ratio is quoted as 0.93; the agreement is a comparison, not independent confirmation.
 
 where $\Lambda_{\mathrm{obs}}\approx1.09\times10^{-52}\,\mathrm{m}^{-2}$ and the ratio is $0.93$ `derived-under-assumptions`. The numerical proximity is not independent confirmation. It is a model-derived comparison that lives or dies with the compactification, GR, vacuum-amplitude, and correction assumptions.
 
-QUANT-EXP-1 also needs a clean boundary. It is an exact 8-qubit dense statevector simulation of a transverse-field Ising/Hopfield landscape. It reports cold classical non-escape across the hardened barriers and a quantum Awe-dominant peak around $0.408$--$0.410$ `simulated`. It did not use D-Wave, IBM, or other quantum hardware. It does not prove therapy, consciousness, or runtime quantum advantage. Its value for physicists is narrower and still real: it supplies a transparent model in which transverse-field dynamics reaches a basin that the tested low-noise classical dynamics does not. That is a useful simulation of reachability in one landscape class.
+QUANT-EXP-1 also needs a clean boundary. It is an exact 8-qubit dense statevector simulation of a transverse-field Ising/Hopfield landscape. It reports cold classical non-escape across the hardened barriers and a quantum Awe-dominant peak around $0.408$--$0.410$ `simulated`. It did not use D-Wave, IBM, or other quantum hardware. It does not prove therapy, consciousness, or runtime quantum advantage. Its value for physicists is narrower than it first looked. Two chapters of this book rerun it. With the classical runs started where the anneal effectively starts, at random states, they reach Awe in most cases, so the contrast belonged to the starting states ("The Quantum Contrast, Re-run"); and on eighteen random landscapes of six to ten modes, started alike, the classical runs find the ground state more often than the anneal on every one ("QUANT-EXP-1 at Scale") `simulated`. What remains is a transparent, exact model of a small anneal: a teaching instrument for tunnelling, not evidence of an advantage.
 
 What, then, should a physicist take from the volume? Not that physics has already absorbed experience. Not that a proof assistant has verified cosmology. Not that an 8-qubit simulation demonstrates a clinical mechanism. The proposition is more modest and more demanding: field theory supplies a precise language in which these claims can be written sharply enough to be wrong. The papers develop a chain from affective Hopfield dynamics, through quantum reachability, through 11D response bookkeeping, to cosmological comparisons and $G_2$-style symmetry breaking. This book's original prose supplies the warnings, units, labels, and physical reading needed to keep that chain from becoming a slogan.
 
@@ -256,7 +256,7 @@ That is why this book does not require the reader to believe that emotion, dark 
 
 Progress would first be formal. The proof surface should separate theorem, axiom, placeholder, and `sorry` so clearly that no prose can accidentally promote one status into another. A revised `FieldAxioms.lean` could be renamed or annotated as a conjecture and assumption registry. QUANT-EXP-1 could encode its empirical counts or probability inequalities rather than relying on an axiom `quant_exp_1`. The interacting Hopfield field could state precisely which OS axioms survive and which fail. The $G_2$ files could distinguish algebraic octonionic decomposition from metric holonomy throughout `open-hypothesis`.
 
-Progress would next be computational. The simulation suite should include baseline sensitivity, schedule dependence, noise robustness, finite-size scaling, and alternative classical methods. A physicist will not be persuaded by a comparison to one cold Langevin baseline if simulated annealing, cluster updates, nonlocal proposals, or path-sampling methods cross the barrier. That would not necessarily destroy the topological story, but it would change its target from "classical cannot" to "this local low-noise classical dynamic does not." The narrower claim is often the more valuable one `simulated`.
+Progress would next be computational. The simulation suite should include baseline sensitivity, schedule dependence, noise robustness, finite-size scaling, and alternative classical methods. A physicist will not be persuaded by a comparison to one cold Langevin baseline if simulated annealing, cluster updates, nonlocal proposals, or path-sampling methods cross the barrier. That would not necessarily destroy the topological story, but it would change its target from "classical cannot" to "this local low-noise classical dynamic does not." The narrower claim is often the more valuable one `simulated`. This book has now run the two simplest of these checks, matched starts and finite-size scaling, and both went against the claim: started alike, the cold classical dynamic does not fail where the anneal succeeds, at the paper's size or at any size tested ("The Quantum Contrast, Re-run"; "QUANT-EXP-1 at Scale"). The topological story, if it is to return, needs a landscape and a protocol on which it survives those two checks first.
 
 Progress would then be experimental. On the biological side, an instrument would need to infer state variables and couplings with known error bars. On the quantum side, hardware tests would need to show that an annealer or gate model reproduces the statevector pattern after calibration and noise analysis. On the cosmological side, perturbation observables would need to be computed. On the compactification side, the claimed moduli correction would need a sign and magnitude from geometry. Each route has a null result that should be welcomed: a failed detector, a failed hardware reproduction, an inconsistent perturbation spectrum, or a wrong correction sign would localise the error `open-hypothesis`.
 
@@ -876,17 +876,17 @@ For physicists, the most productive reading is to ask what would make the model 
 
 The paper also introduces a useful cross-language discipline. A claim can be written in QFT notation, categorical language, Lean sketches, and clinical prose. Agreement across notations is not proof, but disagreement exposes where the model is under-specified. Read the appendices in that spirit: the `sorry` markers and proof obligations are not embarrassments to hide; they are the map of the remaining physics.
 
-In this book, the chapter "Memory Near a Transition" gives its thresholds a measurable consequence: a field near its threshold remembers longer, as the square of its correlation length.
+What the paper should claim now is narrower and more useful. Its thresholds are mean-field thresholds: the chapter "Memory Near a Transition" proves that the damped field remembers longer near a threshold, as the square of its correlation length, and "The Interacting Field at Its Critical Coupling" that the memory time diverges as the inverse distance to the critical coupling. Those are measurable consequences: if a person's affective state is modelled as this field, its autocorrelation time should lengthen before a threshold is crossed, with a named exponent. That prediction belongs to the clinical books to register against time series; it is the paper's best route from a vocabulary to a test `derived-under-assumptions`.
 
 ## Quantum Topology and Trauma
 
 The quantum paper should be read as a controlled simulation study. Its 8-qubit Ising/Hopfield instance has analytic ground truth, a deliberately difficult Fear--Awe barrier, and a transparent transverse-field annealing schedule. The reported contrast is not between human therapy and a quantum computer; it is between a tested low-noise classical dynamics and an exact statevector transverse-field evolution on the same model landscape `simulated`.
 
-The paper's Penrose framing is provocative but should not distract from the narrower result. Penrose's large claim concerned classical computation and consciousness; this paper identifies a specific attractor-topology limitation in one model. It therefore gives physicists something cleaner than a metaphysical argument: a Hamiltonian, a Hilbert space of 256 states, a schedule, baseline dynamics, controls, and reproducible counts. The hardened version to remember is cold classical $0/200$ at B8/B10/B12 and quantum peak Awe occupancy near $0.41$ `simulated`.
+The paper's Penrose framing is provocative but should not distract from the narrower result. Penrose's large claim concerned classical computation and consciousness; this paper identifies a specific attractor-topology limitation in one model. It therefore gives physicists something cleaner than a metaphysical argument: a Hamiltonian, a Hilbert space of 256 states, a schedule, baseline dynamics, controls, and reproducible counts. The hardened version reports cold classical $0/200$ at B8/B10/B12 and quantum peak Awe-dominant occupancy near $0.41$ `simulated`; the two chapters of this book that rerun it change how those numbers should be read.
 
 The correct next physics questions are obvious. Does the result persist under alternative schedules, noise models, and larger landscapes? Can hardware reproduce the statevector behaviour? Is there a rigorous probabilistic theorem connecting barrier topology to escape rates in this class? Until then, the result is model-class reachability evidence and an invitation to formal analysis, not proof of a quantum mechanism in brains.
 
-In this book, the chapter "The Quantum Contrast, Re-run" repeats its headline comparison with the classical and quantum runs started alike, and finds that the contrast belongs to the starting states.
+Those questions have now been asked. "The Quantum Contrast, Re-run" starts the classical runs where the anneal effectively starts, at random states, and they reach Awe in 46 of 64 cases: the contrast belonged to the starting states, not the dynamics. It also finds, exactly, that the landscape's minimum is not the Awe state but 24 states with Awe and Grief, which is why the Awe state's own probability ends near zero. "QUANT-EXP-1 at Scale" runs both dynamics, started alike, on eighteen random landscapes of six to ten modes, and the classical runs find the ground state more often on every one. What remains is an exact, transparent simulation of a small transverse-field anneal on an affective landscape: a good teaching instrument for tunnelling, and no evidence of an advantage `simulated`.
 
 ## The Universal Somatic Field
 
@@ -896,7 +896,7 @@ The paper's most useful contribution for physics is its insistence that the resp
 
 Lean names should be read precisely. `somaField_iso_mtheory` checks a product isomorphism. `consciousness_dichotomy` checks an order split around $\sqrt2$. Imported OS results apply to a Gaussian free-field object. None of these makes the biological or cosmological interpretation automatic. The paper is best treated as a map of a research programme, not as a completed unification.
 
-In this book, the chapter "Memory Near a Transition" shows that its memory time $\tau_m = 1/(kv)$ is the critically damped special case.
+Three of its central objects have been held to proof or data in this book. The memory time $\tau_m = 1/(kv)$ is the critically damped special case of the damped field ("Memory Near a Transition"). The scale-invariant architecture, read as one response shape at every level, fails against the levels' measured quality factors ("Scale Time"). And its consciousness threshold, read as a critical coupling, is exactly where the programme's field-theoretic proofs stop ("The Interacting Field at Its Critical Coupling"). What survives is the response grammar itself, proved in its forms and stated once as the book's thesis ("The Grammar, Checked") `kernel-verified`.
 
 ## The Zoomable Universal Somatic Field
 
@@ -906,7 +906,7 @@ Its treatment of existing theories is also valuable. McFadden's CEMI field appea
 
 The paper's proof-status table should be read with the current ledger in mind. It contains strong formal objects and explicit axioms, but project-wide "no sorry" rhetoric is no longer accurate. Its cosmological fractions, consciousness threshold, and $G_2$ language should be brought forward with the evidence labels used here: arithmetic or type facts where checked, model-derived comparisons where assumptions enter, and open hypotheses where physical calibration is absent.
 
-In this book, the chapter "The Zoom: Is the Ladder Geometric?" holds its equal-step ladder to the dial's own lengths, where it fails.
+The paper's one quantitative scale law, equal steps of $10^{3.047}$, is tested in "The Zoom: Is the Ladder Geometric?" against the dial's own lengths, and fails: four levels lie on the ladder. "Gravity in the Grammar" adds a second refutation from the other side: if the zoom's $k(\sigma)$ were the field's mass at each level, gravity could not hold the planets in their orbits. The repair the book proposes is physics' own, a step that depends on the level, of which the running of $\alpha$ is the best-measured example ("The Zoom Physics Already Has"). The paper should keep its scale discipline, each level with its own substrate and operator, and drop the single ratio `empirical-result`.
 
 ## The Cosmological Constant as Vacuum Amplitude
 
@@ -916,7 +916,7 @@ Read the derivation as a model-derived comparison. It does not solve the cosmolo
 
 The paper's most important clarification is that $\Lambda$ is constant. The fraction $7/11$ is used for a present-day density comparison under the model; it is not a claim that $\Omega_\Lambda(z)$ is constant. Any future development must therefore confront expansion history, perturbations, and dark-energy constraints with that distinction explicit.
 
-In this book, the chapter "The Sky's Verdict" holds $7/11$ and $w=-1$ to ACT DR6 and DESI DR2.
+"The Sky's Verdict" holds $7/11$ and $w=-1$ to ACT DR6 and DESI DR2. The fraction misses every dataset, by more than seven standard deviations; the equation of state survives the paper's own falsifier, a five-sigma detection, but three of four DESI combinations pass three sigma. The paper's leading-order framing, $7/11$ as a zeroth-order term awaiting a correction, is the right one, and the data show what it costs: the correction is not a refinement but the whole of the agreement. Until it is computed from the geometry of the compact dimensions, with a sign and a size, the fraction is a conjecture about that geometry, not a result about the sky `empirical-result`.
 
 ## Dark Matter as the Spatial Vacuum
 
@@ -926,7 +926,7 @@ The density fraction is the easy part. The physical behaviour is the hard part. 
 
 The paper is useful because it states the needed properties clearly: clustering, neutrality, and $w\simeq0$. Treat its Lean-backed arithmetic as arithmetic; treat its local-geometry neutrality and pressure claims as assumptions or derived consequences of assumptions. The research path is perturbative cosmology, not further numerological comparison.
 
-In this book, the chapter "The Sky's Verdict" measures $3/11$ against ACT's physical densities with their own errors, and it is more than five standard deviations high.
+"The Sky's Verdict" measures $3/11$ against ACT's physical densities with their own errors, and it is more than five standard deviations high; $1/22$ for the baryons is as far low. The matter share the paper implies, $3/11 + 1/22 = 7/22$, agrees with the microwave background alone and fails once DESI's acoustic scale is added. The paper's earlier closeness came from comparing with the total matter density's larger error. Its physical programme, clustering, neutrality and pressurelessness, is untouched by this and remains the more interesting part `empirical-result`.
 
 ## G₂ Symmetry Breaking
 
@@ -936,7 +936,7 @@ Physicists should appreciate both the usefulness and the limit. Traceless decomp
 
 Read this paper as an algebraic compatibility result. It strengthens the programme by replacing a vague 8-to-7 handwave with a concrete decomposition. It also sharpens the remaining obligation: to derive or reject the geometric $G_2$ compactification, rather than borrowing its prestige from the notation.
 
-In this book, the chapter "What G₂ Says About the Coupling Matrix" computes the invariant part: the split is right, and the breaking it measures is the couplings' share of the norm under any group.
+"What $G_2$ Says About the Coupling Matrix" computes the invariant part. Because every self-coupling is $6/5$, the paper's split is the $G_2$-invariant one whichever mechanism plays the octonions' real unit, and its 48.4 per cent is simply the share of the norm carried by the couplings between mechanisms, the same under any group. The paper now says so. What would make $G_2$ do work is a distinguished mechanism, or couplings that respect the octonions' three-form: both computable on the paper's own table `kernel-verified`.
 
 ## The Universal Somatic Field as a Euclidean Quantum Field Theory
 
@@ -944,7 +944,7 @@ This paper places the free field in constructive quantum field theory. Its argum
 
 The formal part is strong and imported. The Osterwalder–Schrader results for the Gaussian free field were proved in Lean 4 by Douglas, Hoback, Mei and Nissim, and the programme's file applies them by name to the free field at mass $k$; those applications are kernel-checked `kernel-verified`. The physical claim is the identification itself, $m \leftrightarrow k$, which is a modelling step, not a theorem. A physicist should read the paper as showing that the free model is a well-posed Euclidean field theory, not that the somatic field is one.
 
-In this book, the chapter "The Interacting Field at Its Critical Coupling" shows where the imported theorem's hypothesis, a positive mass, gives out.
+"The Interacting Field at Its Critical Coupling" shows where the imported theorem's hypothesis, a positive mass, gives out: at the critical coupling the mass vanishes and the clustering the fifth axiom describes has rate zero. The paper's identification of the clustering rate with the memory time, $k = 1/\tau_m$, holds for the Euclidean correlation and, in real time, only at critical damping ("Memory Near a Transition"). Both are now stated in the paper's "Tested Since" section `kernel-verified`.
 
 ## Osterwalder–Schrader Axioms for the Interacting Universal Somatic Field
 
@@ -952,7 +952,7 @@ This paper is a proof programme, not a result. It asks what it would take to kee
 
 Provisional reductions are given for the first two; the last two, and the multi-component interacting theory, are open. Read it as a precise statement of where constructive field theory would have to be extended for the programme's interacting model to be a quantum field theory, and as an invitation to the people who could do it `open-hypothesis`.
 
-In this book, the chapter "The Interacting Field at Its Critical Coupling" computes the approach to its critical coupling and shows that its proofs stop there.
+"The Interacting Field at Its Critical Coupling" computes the approach to the critical coupling: the squared mass closes linearly, so the correlation length grows as the inverse square root of the distance and, with damping, the memory time as its inverse. It also shows why the paper's later obligations matter: above the critical coupling a basin needs a quartic term, and with it the problem becomes the $\phi^4$ theory's, constructed in two and three dimensions and trivial in four. The paper's open obligations are therefore constructive field theory's own, partly solved, and the right people to ask are named `open-hypothesis`.
 
 # Conclusion: What a Physics of Response Would Require
 
@@ -969,6 +969,36 @@ The status of the hard problem should remain modest in this physics book. A fiel
 If the programme fails, it may still leave useful tools: a labelled claim ledger, a correspondence-principle method for cross-domain theorem transfer, a warning about proof-versus-world slippage, and a set of simulations that make affective landscapes computationally explicit. If it succeeds, it will not be because the words "M-theory" or "$G_2$" were placed near "emotion." It will be because a response kernel, defined with the precision physicists demand, predicted something that existing models did not and survived an attempt to destroy it.
 
 This is therefore not a book asking physicists for belief. It asks for calculation. Compute the moduli correction. Write the interacting OS problem or show why it fails. Derive the perturbation spectra. Build the null experiment. Tighten the Lean statements so theorem, axiom, and placeholder cannot be rhetorically exchanged. The equations are not the end of the matter; they are the beginning of accountability.
+
+## What This Book Tested
+
+This volume did not only read the programme; it tested it, in the way the geophysics book tested the crust. Each test was registered in the project's issue log before it was computed, with its data, its method and its criterion, and each verdict is a theorem in the book's Lean model, not a sentence in its prose.
+
+The verdicts divide cleanly. Where a claim is about the form of a response, it holds and is proved: Yukawa's static Green's function and its range, Newton's law as its massless limit, the damped mode's memory and its critical slowing down, the approach to the interacting field's critical coupling, the running of a coupling with the scale. Where a claim is about a single object across the levels, it fails, and the data say by how much: the eleven's partition misses the microwave background and DESI's galaxies; the equal-step zoom misses the dial's own lengths and cannot be gravity's mass; no single response shape spans quality factors from below one half to above ten million; and the quantum contrast belonged to its starting states, and on random landscapes started alike classical dynamics does better at every size tested. The papers have been corrected where the tests found them wrong, each in a section that records what was tested since.
+
+That is not a small outcome for a programme. It has a proved core, a list of refuted extensions with their numbers, and a short list of the computations that would turn the rest into physics.
+
+## Future Work
+
+The next tests, each chosen because it could come out against the programme, and each to be registered before it is
+run:
+
+- **The compact geometry's correction.** The cosmology papers' fractions need a correction from the geometry of the
+  compact dimensions. A computed correction, with a sign and a size, can be held to ACT and DESI exactly as the raw
+  fractions were. Without it the fractions are conjectures about that geometry.
+- **A stronger classical rival, and a longer anneal.** Parallel tempering and simulated annealing from the same random
+  starts at matched cost, and anneals slow enough to approach the adiabatic regime, on the same random landscapes as
+  "QUANT-EXP-1 at Scale". If an advantage exists anywhere in the programme's model class, this is where it would show.
+- **$G_2$ with a distinguished mechanism.** A coupling matrix measured rather than chosen, in which one mechanism's
+  self-coupling differs from the others', would give $G_2$'s two-parameter invariant part something to fit; a symmetric
+  coupling among the other seven breaks $G_2$ entirely, since $G_2$ acts irreducibly on them.
+- **The early-warning hand-off.** The prediction "Memory Near a Transition" and "The Interacting Field at Its Critical
+  Coupling" derive, that autocorrelation lengthens before a threshold with a named exponent, to be registered in the
+  Complex Systems book on climate and ecological records, and in the clinical books on affective time series.
+- **A zoom with a beta function.** For one span of the dial where the levels' own theories allow it, from nuclei to
+  atoms, a computed flow of the relevant coupling between the levels, compared with the dial's spacing there.
+- **The interacting field beyond its threshold.** The single-component theory with a quartic term in two and three
+  dimensions, where constructive field theory has the tools, as the formal home of the programme's basins.
 
 ## A Minimal Falsification Programme
 
