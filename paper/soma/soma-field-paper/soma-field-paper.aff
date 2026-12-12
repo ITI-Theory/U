@@ -7,7 +7,7 @@
 -- Translated from registry/affidavits/soma-field-paper.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "soma-field-paper" "The Soma-Field: A Wave-Based Model of Emotional Dynamics and Its Clinical Implications" document "P1"
-  source "paper/soma/soma-field-paper/soma-field-paper.md" frozen "0385e822" blob "6a7e1fa6b6eba0da903fcccebd79186a6e1ac769"
+  source "paper/soma/soma-field-paper/soma-field-paper.md" frozen "832a306d" blob "243753ca2708e2c17140396b8f2cc462df646b21"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/soma-field-paper.yaml"
 
   claim F1
@@ -19,7 +19,7 @@ affidavit "soma-field-paper" "The Soma-Field: A Wave-Based Model of Emotional Dy
     disposition "open"
 
   claim F2
-    quote "more than 24% of the coupling matrix is trauma-formed" lines [1935, 1937, 1992] kind internalArithmetic
+    quote "more than 24% of the coupling matrix is trauma-formed" lines [1950, 1952, 2007] kind internalArithmetic
     finding "the developmental-time section infers from \"the structural fraction is below $\\tanh(1) \\approx 0.76$\" that \"more than 24% of the coupling matrix is trauma-formed\", but the precise bound is $1-\\tanh(1) = 0.238406\\ldots$ (the paper's own stated value $\\tanh(1)\\approx0.7616$, used three lines earlier, gives the same figure), which is below 24%, not above it — the rounding of $\\tanh(1)$ down to two decimals (0.76) flips the direction of the inequality that the text draws from it"
     contradicted label kernelVerified
     template "lt" ["0.238405844044235", "0.24"]
@@ -68,7 +68,7 @@ affidavit "soma-field-paper" "The Soma-Field: A Wave-Based Model of Emotional Dy
     disposition "none"
 
   claim F8
-    quote "installed pre-verbally, at approximately eighteen months of age" lines [1280, 1935] kind internalArithmetic
+    quote "installed pre-verbally, at approximately eighteen months of age" lines [1280, 1950] kind internalArithmetic
     finding "the provenance note's \"installed pre-verbally, at approximately eighteen months of age\" is consistent with Appendix B.2.1's own definition of the pre-verbal regime ($\\tau_d < \\tau_c$, with $\\tau_c \\approx 36$ months, \"the approximate onset of verbal encoding capacity\"): 18 months is below the stated 36-month threshold, so the provenance note's own case falls inside the model's own pre-verbal category it invokes two sections later"
     consistent label kernelVerified
     template "lt" ["18", "36"]
@@ -84,7 +84,7 @@ affidavit "soma-field-paper" "The Soma-Field: A Wave-Based Model of Emotional Dy
     disposition "none"
 
   claim F10
-    quote "The program checked $f(36) = \\tanh 1 = 0.7616$" lines [1935, 1937] kind internalArithmetic
+    quote "The program checked $f(36) = \\tanh 1 = 0.7616$" lines [1950, 1952] kind internalArithmetic
     finding "recomputing $\\tanh(1)$ gives 0.7615941559557649, matching the paper's own stated \"$f(36) = \\tanh 1 = 0.7616$\" to within 0.001% — the four-decimal rounding is correct even though the two-decimal rounding used two lines later (\"$\\approx 0.76$\", see F2) is not precise enough to support the \">24%\" inference drawn from it"
     confirmed label kernelVerified
     template "rel-between" ["0.7616", "0.7615941559557649", "0", "0.001"]
@@ -101,7 +101,7 @@ affidavit "soma-field-paper" "The Soma-Field: A Wave-Based Model of Emotional Dy
     disposition "none"
 
   claim F12
-    quote "expect_steps=5" lines [1539, 1559, 1563] kind internalCount
+    quote "expect_steps=5" lines [1554, 1574, 1578] kind internalCount
     finding "the functor-chain figure's own \"expect_steps=5\" annotation matches the number of categories it names in sequence — $\\mathcal{M}$, $\\mathcal{F}$, $\\mathcal{S}$, $\\mathcal{P}$, $\\mathcal{O}$ — even though the section heading calls them \"The Four Categories\" (only $\\mathcal{M}, \\mathcal{F}, \\mathcal{S}, \\mathcal{P}$ are formally defined as categories of the model; $\\mathcal{O}$ is explicitly \"any output category\", a family rather than a fifth defined one, so the heading and the 5-step chain do not conflict)"
     confirmed label kernelVerified
     template "eq" ["5", "5"]
