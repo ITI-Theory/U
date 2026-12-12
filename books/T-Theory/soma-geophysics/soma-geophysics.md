@@ -37,7 +37,8 @@ waves are the Green's functions of this medium.  Tectonic stress accumulation
 is a field-level analogue of the trauma topology described in the clinical
 USF.
 
-The identification is exact.  The consequences are testable.
+The identification is one of form.  The consequences are testable, and the Geophysics book has tested several
+("Tested since", below).
 
 # The Master Equation at the Geological Scale
 
@@ -56,8 +57,9 @@ The wavenumber changes; the form of the equation does not.
 
 **Scale invariance at the geological scale**: The seismic propagator
 satisfies the same structural theorems as the neural impulse propagator
-at scale 7 and the gravitational wave propagator at scale 19.  This is
-not an analogy; it is a consequence of scale invariance.
+at scale 7 and the gravitational wave propagator at scale 19.  Whether this
+is more than a shared form is a test, not a consequence: the crust's
+measured dispersion needs a layered operator of its own ("Tested since").
 
 # Tectonic Stress as Somatic Field Energy
 
@@ -144,6 +146,23 @@ pole — the resonant frequency of the stress field approaching criticality.
 **Testable prediction 3**: The spatial correlation length of aftershock
 sequences follows the Green's function decay of the seismic propagator,
 matching the $e^{-kr}/r$ Yukawa form at scale 10.
+
+# Tested Since (December 2026)
+
+The Geophysics book registered tests of this paper's claims before computing them and let Lean decide
+(`TTLib.Books.Geophysics`):
+
+- **The operator.** Between two Swiss stations the crust's surface waves disperse normally: the longer periods
+  arrive first (2.85 against 2.73 km/s). A Helmholtz or Klein-Gordon form with a constant $k$ disperses the other
+  way, and a mass term cannot stand in for the crust's layering. The form holds at each frequency in a uniform
+  medium; the layered crust needs its own operator. The same grammar, the level's own operator.
+- **$b$ and the spectral gap.** Measured with the triggering operator's gap (one minus the branching ratio), $b$
+  does not track it at the registered level, across regions or across years.
+- **WKB and the magnitude law.** A single patch crossing a barrier gives events of one size, no magnitude law;
+  sizes need interaction (a spring-block lattice). The WKB correction at small magnitudes remains a prediction,
+  inside an interacting network.
+- **Switzerland's $b$.** 0.798, narrowly below the registered range [0.8, 1.2]; higher in the extensional Valais
+  than in the northern foreland, as the stress association predicts.
 
 # Conclusion
 
