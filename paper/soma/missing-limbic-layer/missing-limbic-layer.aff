@@ -3,7 +3,7 @@
 -- Translated from registry/affidavits/missing-limbic-layer.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "missing-limbic-layer" "The Missing Limbic Layer: A Somatic Field Extension of Hopfield Networks via the Correspondence Principle" document "P13"
-  source "paper/soma/missing-limbic-layer/missing-limbic-layer.md" frozen "a8a0e095" blob "2dac7b26edd946fa2c77a20392fd5281c3ddf94d"
+  source "paper/soma/missing-limbic-layer/missing-limbic-layer.md" frozen "0385e822" blob "75a480524382ce330fbe0fbcc5efdb4f3ba50d7b"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/missing-limbic-layer.yaml"
 
   claim M1

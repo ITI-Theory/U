@@ -6,7 +6,7 @@
 -- Translated from registry/affidavits/soma-temporal-dynamics.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "soma-temporal-dynamics" "Temporal Dynamics of the Universal Somatic Field: Retarded Propagators, Transition Rates, and the Memory of Feeling" document "P10"
-  source "paper/soma/soma-temporal-dynamics/soma-temporal-dynamics.md" frozen "57614c6d" blob "3451df353c787a6d8bf6f5fb159d39c7509629c6"
+  source "paper/soma/soma-temporal-dynamics/soma-temporal-dynamics.md" frozen "0385e822" blob "0affff385eb006e7a6f2c55342b61c1deb7c4f1e"
   symbols ["k" ↦ "1/m", "ell" ↦ "m", "v_s" ↦ "m/s", "tau_m" ↦ "s"]
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/soma-temporal-dynamics.yaml"
 
@@ -95,7 +95,7 @@ affidavit "soma-temporal-dynamics" "Temporal Dynamics of the Universal Somatic F
     disposition "open (USC fishing, 27 Nov)"
 
   claim T11
-    quote "\\langle T \\rangle = \\frac{2\\pi\\gamma}{\\omega_A \\omega_B}\\,e^{\\Delta V / D}" lines [288] kind ledger
+    quote "{{Eq kramers-escape-time | where=none}}" lines [307] kind ledger
     finding "Kramers' overdamped escape time with the friction written, 2 pi gamma/(omega_A omega_B), as in the cheatsheet (CS12)"
     consistent label derivedUnderAssumptions
     ledger "sherlock/Fishing/Kramers.lean (curvatures, arrhenius); ISS-126"

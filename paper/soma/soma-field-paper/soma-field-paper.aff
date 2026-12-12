@@ -7,11 +7,11 @@
 -- Translated from registry/affidavits/soma-field-paper.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "soma-field-paper" "The Soma-Field: A Wave-Based Model of Emotional Dynamics and Its Clinical Implications" document "P1"
-  source "paper/soma/soma-field-paper/soma-field-paper.md" frozen "0316fb5d" blob "a989f2e7e621e32de0558d1eaef07ef58c2d2e3b"
+  source "paper/soma/soma-field-paper/soma-field-paper.md" frozen "0385e822" blob "6a7e1fa6b6eba0da903fcccebd79186a6e1ac769"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/soma-field-paper.yaml"
 
   claim F1
-    quote "Section 9.2 explicitly labels pilot support and companion-only scope" lines [1304, 1317, 1320, 1360] kind internalDuplicateMismatch
+    quote "Section 9.2 explicitly labels pilot support and companion-only scope" lines [1306, 1319, 1322, 1362] kind internalDuplicateMismatch
     finding "the reviewer-risk table attributes the scope-label explanation (\"pilot support and companion-only scope\") to \"Section 9.2\", but counting the Conclusion's own `##` subsections in order (9.1 Publication Claim Registry, 9.2 Claim-Evidence-Result Matrix, 9.3 Replication Package Requirements, 9.4 Reviewer-Risk Objections and Responses) the sentence \"Scope labels: S1 = structural; S2 = predictive; S3 = independently replicated\" actually appears in 9.1, immediately after the claim registry table, not in 9.2 (the Claim-Evidence-Result Matrix, which lists evidence artifacts and result status and never uses the words \"pilot\" or \"companion-only\"); the citation is off by one subsection"
     contradicted label kernelVerified
     template "diff" ["2", "1", "1"]
@@ -19,7 +19,7 @@ affidavit "soma-field-paper" "The Soma-Field: A Wave-Based Model of Emotional Dy
     disposition "open"
 
   claim F2
-    quote "more than 24% of the coupling matrix is trauma-formed" lines [1933, 1935, 1990] kind internalArithmetic
+    quote "more than 24% of the coupling matrix is trauma-formed" lines [1935, 1937, 1992] kind internalArithmetic
     finding "the developmental-time section infers from \"the structural fraction is below $\\tanh(1) \\approx 0.76$\" that \"more than 24% of the coupling matrix is trauma-formed\", but the precise bound is $1-\\tanh(1) = 0.238406\\ldots$ (the paper's own stated value $\\tanh(1)\\approx0.7616$, used three lines earlier, gives the same figure), which is below 24%, not above it — the rounding of $\\tanh(1)$ down to two decimals (0.76) flips the direction of the inequality that the text draws from it"
     contradicted label kernelVerified
     template "lt" ["0.238405844044235", "0.24"]
@@ -27,7 +27,7 @@ affidavit "soma-field-paper" "The Soma-Field: A Wave-Based Model of Emotional Dy
     disposition "open"
 
   claim F3
-    quote "obtained by *compactifying* 7 extra dimensions onto" lines [28, 1454, 1468, 1469] kind crossPaper
+    quote "obtained by *compactifying* 7 extra dimensions onto" lines [28, 1456, 1470, 1471] kind crossPaper
     finding "the compactification tower (Table A1) gives the 11-dimensional emotional manifold as a 4-dimensional effective spacetime obtained by compactifying 7 extra dimensions onto a G$_2$ manifold (also called \"the seven-dimensional geometry\" when discussed as $W$'s topology), consistent with the abstract's \"eleven-dimensional coupling manifold\" and with the same 11 = 7 + 4 split quoted by other programme papers (USF-TotalDimensionCount, USF-CompactDimensionCount, USF-NonCompactDimensionCount)"
     confirmed label kernelVerified
     template "sum" ["7", "4", "11"]
@@ -35,7 +35,7 @@ affidavit "soma-field-paper" "The Soma-Field: A Wave-Based Model of Emotional Dy
     disposition "none"
 
   claim F4
-    quote "No real sorry remains in the repository's own Lean (five were closed in {{When no-real-sorry}})" lines [1299] kind crossPaper
+    quote "No real sorry remains in the repository's own Lean (five were closed in {{When no-real-sorry}})" lines [1301] kind crossPaper
     finding "no real sorry remains (five closed in October 2026), stated in the QFT status update and again in Appendix C.9; count_sorries.py and the Lean export count 0 Since 10 Dec the date cites TTLib's history (no-real-sorry)."
     confirmed label kernelVerified
     template "eq" ["0", "0"]
@@ -43,7 +43,7 @@ affidavit "soma-field-paper" "The Soma-Field: A Wave-Based Model of Emotional Dy
     disposition "29 Nov: re-frozen at the document's latest version (ISS-130, the sorry count and QUANT-EXP-1 restated together)"
 
   claim F5
-    quote "Section 6 describes the Soma-Field" lines [112, 113, 941, 1024] kind internalDuplicateMismatch
+    quote "Section 6 describes the Soma-Field" lines [112, 113, 943, 1026] kind internalDuplicateMismatch
     finding "the Introduction's organisation paragraph says \"Section 6 describes the Soma-Field Instrument ... Section 7 addresses clinical implications\", and counting the paper's own top-level headings in order (Introduction = 1 through Clinical Implications = 7) the 6th is indeed \"The Soma-Field Instrument\" (line 941) and the 7th is indeed \"Clinical Implications\" (line 1024) — unlike the analogous claim in the companion soma-temporal-dynamics affidavit (T3), this paper's forward-reference is not swapped"
     confirmed label kernelVerified
     template "eq" ["6", "6"]
@@ -52,7 +52,7 @@ affidavit "soma-field-paper" "The Soma-Field: A Wave-Based Model of Emotional Dy
     disposition "none"
 
   claim F6
-    quote "Three hierarchically organised layers" lines [698, 699, 705, 769, 795] kind internalCount
+    quote "Three hierarchically organised layers" lines [700, 701, 707, 771, 797] kind internalCount
     finding "the Three-Layer Architecture section's own count (\"Three hierarchically organised layers contribute to field dynamics\") matches the number of layers it goes on to name — Layer 1 (line 705), Layer 2 (line 769), Layer 3 (line 795); the \"Layer 1 extension\" (line 717) is explicitly a refinement of Layer 1, not a fourth layer"
     confirmed label kernelVerified
     template "eq" ["3", "3"]
@@ -68,7 +68,7 @@ affidavit "soma-field-paper" "The Soma-Field: A Wave-Based Model of Emotional Dy
     disposition "none"
 
   claim F8
-    quote "installed pre-verbally, at approximately eighteen months of age" lines [1278, 1933] kind internalArithmetic
+    quote "installed pre-verbally, at approximately eighteen months of age" lines [1280, 1935] kind internalArithmetic
     finding "the provenance note's \"installed pre-verbally, at approximately eighteen months of age\" is consistent with Appendix B.2.1's own definition of the pre-verbal regime ($\\tau_d < \\tau_c$, with $\\tau_c \\approx 36$ months, \"the approximate onset of verbal encoding capacity\"): 18 months is below the stated 36-month threshold, so the provenance note's own case falls inside the model's own pre-verbal category it invokes two sections later"
     consistent label kernelVerified
     template "lt" ["18", "36"]
@@ -76,7 +76,7 @@ affidavit "soma-field-paper" "The Soma-Field: A Wave-Based Model of Emotional Dy
     disposition "none"
 
   claim F9
-    quote "pre-verbal trauma in approximately 1968" lines [1295, 1298] kind internalArithmetic
+    quote "pre-verbal trauma in approximately 1968" lines [1297, 1300] kind internalArithmetic
     finding "the causal-chain paragraph's \"a pre-verbal trauma in approximately 1968\" and \"fifty-seven years later, that system's accurate interoceptive signal was dismissed\" are arithmetically consistent with the acute somatic emergency dated elsewhere in the same section to 2025 (1968 + 57 = 2025)"
     confirmed label kernelVerified
     template "diff" ["2025", "1968", "57"]
@@ -84,7 +84,7 @@ affidavit "soma-field-paper" "The Soma-Field: A Wave-Based Model of Emotional Dy
     disposition "none"
 
   claim F10
-    quote "The program checked $f(36) = \\tanh 1 = 0.7616$" lines [1933, 1935] kind internalArithmetic
+    quote "The program checked $f(36) = \\tanh 1 = 0.7616$" lines [1935, 1937] kind internalArithmetic
     finding "recomputing $\\tanh(1)$ gives 0.7615941559557649, matching the paper's own stated \"$f(36) = \\tanh 1 = 0.7616$\" to within 0.001% — the four-decimal rounding is correct even though the two-decimal rounding used two lines later (\"$\\approx 0.76$\", see F2) is not precise enough to support the \">24%\" inference drawn from it"
     confirmed label kernelVerified
     template "rel-between" ["0.7616", "0.7615941559557649", "0", "0.001"]
@@ -92,7 +92,7 @@ affidavit "soma-field-paper" "The Soma-Field: A Wave-Based Model of Emotional Dy
     disposition "none"
 
   claim F11
-    quote "expect_minima=\"-1.017,0.982\"" lines [688] kind internalArithmetic
+    quote "expect_minima=\"-1.017,0.982\"" lines [690] kind internalArithmetic
     finding "the one-mode energy landscape figure's own potential $U(x) = x^4/4 - x^2/2 + 0.035x$ has stationary points where $U'(x) = x^3 - x + 0.035 = 0$; solving this cubic gives roots at approximately $-1.017061$, $0.035043$ (the local maximum, the barrier) and $0.982018$ — matching the caption's own annotated minima \"-1.017,0.982\" to within 0.01%"
     confirmed label kernelVerified
     template "rel-between" ["1.017", "1.017060905269918", "0", "0.001"]
@@ -101,7 +101,7 @@ affidavit "soma-field-paper" "The Soma-Field: A Wave-Based Model of Emotional Dy
     disposition "none"
 
   claim F12
-    quote "expect_steps=5" lines [1537, 1557, 1561] kind internalCount
+    quote "expect_steps=5" lines [1539, 1559, 1563] kind internalCount
     finding "the functor-chain figure's own \"expect_steps=5\" annotation matches the number of categories it names in sequence — $\\mathcal{M}$, $\\mathcal{F}$, $\\mathcal{S}$, $\\mathcal{P}$, $\\mathcal{O}$ — even though the section heading calls them \"The Four Categories\" (only $\\mathcal{M}, \\mathcal{F}, \\mathcal{S}, \\mathcal{P}$ are formally defined as categories of the model; $\\mathcal{O}$ is explicitly \"any output category\", a family rather than a fifth defined one, so the heading and the 5-step chain do not conflict)"
     confirmed label kernelVerified
     template "eq" ["5", "5"]

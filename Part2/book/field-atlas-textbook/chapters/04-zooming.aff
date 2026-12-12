@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-course-ch04.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-course-ch04" "[T]-Theory: A Course, Zooming" document "COURSE"
-  source "Part2/book/field-atlas-textbook/chapters/04-zooming.md" frozen "906f8962" blob "46dd5cb876be957437753c2724ebe092f9f2f460"
+  source "Part2/book/field-atlas-textbook/chapters/04-zooming.md" frozen "0385e822" blob "81d2aad00f9ad352243a42c332a2c8dfe17b95d7"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-ch04.yaml"
 
   claim Z1

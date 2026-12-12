@@ -5,7 +5,7 @@
 -- Translated from registry/affidavits/gestalt-field-dynamics.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "gestalt-field-dynamics" "The Mathematical Foundations of Gestalt Field Dynamics: Formalising the Soma-Field via Russellian Neutral Monism" document "P17"
-  source "paper/soma/gestalt-field-dynamics/gestalt-field-dynamics.md" frozen "ffaa74d2" blob "73af3c029958422ae8c283d1a0d900a31b4bfaf9"
+  source "paper/soma/gestalt-field-dynamics/gestalt-field-dynamics.md" frozen "0385e822" blob "0e92f7856bd7b9c59cf3577ba39a54e17815d8f8"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/gestalt-field-dynamics.yaml"
 
   claim G1

@@ -8,7 +8,7 @@
 -- Translated from registry/affidavits/swarm-propagator.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "swarm-propagator" "Single-Step Multi-Agent Coordination via Green's Function Propagators: A Macroscopic Brane Projection Framework" document "P19"
-  source "paper/soma/swarm-propagator/swarm-propagator.md" frozen "0316fb5d" blob "21f4c18c7765e6e898f214cbb09709cd4cc858f6"
+  source "paper/soma/swarm-propagator/swarm-propagator.md" frozen "0385e822" blob "6118b44eb8cb9330ceed0f6c7982845c8476ac2e"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/swarm-propagator.yaml"
 
   claim S1

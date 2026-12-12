@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-course-m4.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-course-m4" "[T]-Theory: A Course, Oscillation" document "COURSE"
-  source "Part2/book/field-atlas-textbook/chapters/m4-oscillation.md" frozen "d297d0d" blob "fa2bb0e0d74cc05fdb20b1bf20770370f3c0be8a"
+  source "Part2/book/field-atlas-textbook/chapters/m4-oscillation.md" frozen "0385e822" blob "ef215a297e13fd3513b8e5ecdaf17fba3411f77a"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-m4.yaml"
 
   claim O1

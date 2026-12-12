@@ -6,7 +6,7 @@
 -- Translated from registry/affidavits/soma-field-book.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "soma-field-book" "A Voyage into Trauma: The Soma-Field Theory of Emotional Life" document "P6"
-  source "paper/soma/soma-field-book/soma-field-book.md" frozen "0316fb5d" blob "eddaa4d5b093e152049b44b7d791aa40878cd72e"
+  source "paper/soma/soma-field-book/soma-field-book.md" frozen "0385e822" blob "1bac9e171759d70ccae9d8117d34d5368eeae1ff"
   microtheories ["SomaFieldBookMt" ↦ "draft readings from the book's explanatory claims"]
   constants ["SFB-BodySignal", "SFB-Emotion", "SFB-SomaField", "SFB-GeologicalCrossSection"]
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/soma-field-book.yaml"
@@ -20,7 +20,7 @@ affidavit "soma-field-book" "A Voyage into Trauma: The Soma-Field Theory of Emot
     disposition "open"
 
   claim SFB2
-    quote "Figure 9.2. The ABCD operator circuit." lines [1856, 1912] kind internalCount
+    quote "Figure 9.2. The ABCD operator circuit." lines [1857, 1913] kind internalCount
     finding "Chapter 9 assigns the label Figure 9.2 twice: first to the Soma-Field instrument pipeline image and later to the ABCD operator circuit; counting captions with the literal label \"Figure 9.2.\" gives two captions, not one unique figure number"
     contradicted label kernelVerified
     template "ne" ["2", "1"]
@@ -28,7 +28,7 @@ affidavit "soma-field-book" "A Voyage into Trauma: The Soma-Field Theory of Emot
     disposition "open"
 
   claim SFB3
-    quote "their `sorry` markers identify work not formalised" lines [114, 115, 116, 117, 2641, 2642, 2643, 2644] kind internalCount
+    quote "their `sorry` markers identify work not formalised" lines [114, 115, 116, 117, 2642, 2643, 2644, 2645] kind internalCount
     finding "the reader guidance says Appendix B's Lean sketches have `sorry` markers, and Appendix B says `sorry` marks open proof obligations, but the fenced Lean code in Appendix B contains zero `sorry` tokens; the prose describes markers that are not present in the displayed sketches"
     contradicted label kernelVerified
     template "eq" ["0", "0"]
@@ -37,7 +37,7 @@ affidavit "soma-field-book" "A Voyage into Trauma: The Soma-Field Theory of Emot
     disposition "open"
 
   claim SFB4
-    quote "There are four T's in this book" lines [43, 44, 45, 46, 47, 48, 51, 2528, 2530, 2540, 2549, 2555, 2560, 2573] kind internalDuplicateMismatch
+    quote "There are four T's in this book" lines [43, 44, 45, 46, 47, 48, 51, 2529, 2531, 2541, 2550, 2556, 2561, 2574] kind internalDuplicateMismatch
     finding "the Preface and Epilogue each enumerate five T-terms once Trance is added, but the lists are not the same: the Preface has Trauma, Threshold, Time, Transformation, Trance, while the Epilogue has Theory, Threshold, Time, Transformation, Trance; four names overlap and one name differs"
     contradicted label kernelVerified
     template "sum" ["4", "1", "5"]
@@ -72,7 +72,7 @@ affidavit "soma-field-book" "A Voyage into Trauma: The Soma-Field Theory of Emot
     disposition "none"
 
   claim SFB8
-    quote "The instrument tracks seven primary dimensions" lines [1820, 1827, 1831, 1835, 1839, 1843, 1847, 1851] kind internalCount
+    quote "The instrument tracks seven primary dimensions" lines [1821, 1828, 1832, 1836, 1840, 1844, 1848, 1852] kind internalCount
     finding "the instrument section states seven primary dimensions and the boxed list contains exactly seven numbered entries, matching the Figure 9.1 caption that each dimension corresponds to a model parameter or derived quantity"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "1", "1", "7"]
@@ -80,7 +80,7 @@ affidavit "soma-field-book" "A Voyage into Trauma: The Soma-Field Theory of Emot
     disposition "none"
 
   claim SFB9
-    quote "organised around four operators" lines [1860, 1862, 1868, 1874, 1880] kind internalCount
+    quote "organised around four operators" lines [1861, 1863, 1869, 1875, 1881] kind internalCount
     finding "the ABCD section states four operators and then lists exactly A Attention, B Body, C Coupling and D Dynamics"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "4"]
@@ -88,7 +88,7 @@ affidavit "soma-field-book" "A Voyage into Trauma: The Soma-Field Theory of Emot
     disposition "none"
 
   claim SFB10
-    quote "three distinct phases of the field" lines [1660, 1661, 1668, 1674, 1680, 1690, 1691] kind internalCount
+    quote "three distinct phases of the field" lines [1661, 1662, 1669, 1675, 1681, 1691, 1692] kind internalCount
     finding "the phase-diagram section states three field phases and the diagram names exactly the sympathetic, ventral vagal and dorsal vagal phases, matching the caption's three polyvagal states"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "3"]
@@ -96,7 +96,7 @@ affidavit "soma-field-book" "A Voyage into Trauma: The Soma-Field Theory of Emot
     disposition "none"
 
   claim SFB11
-    quote "Table 7.1. Formal correspondences" lines [1567, 1568, 1569, 1570, 1571, 1572, 1573, 1574, 1575, 1576, 1579] kind internalCount
+    quote "Table 7.1. Formal correspondences" lines [1568, 1569, 1570, 1571, 1572, 1573, 1574, 1575, 1576, 1577, 1580] kind internalCount
     finding "Table 7.1 contains ten correspondence rows between QFT quantities and Soma-Field analogues before its caption"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "10"]
@@ -104,7 +104,7 @@ affidavit "soma-field-book" "A Voyage into Trauma: The Soma-Field Theory of Emot
     disposition "none"
 
   claim SFB12
-    quote "Appendix C: The Cross-Language Correspondence Table" lines [2689, 2693, 2694, 2695, 2696, 2697, 2698, 2699, 2700, 2701, 2702, 2703, 2704, 2705, 2706, 2707] kind internalCount
+    quote "Appendix C: The Cross-Language Correspondence Table" lines [2690, 2694, 2695, 2696, 2697, 2698, 2699, 2700, 2701, 2702, 2703, 2704, 2705, 2706, 2707, 2708] kind internalCount
     finding "Appendix C's cross-language table contains fifteen mapping rows, from symmetric monoidal category through symmetry breaking"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "15"]
@@ -112,7 +112,7 @@ affidavit "soma-field-book" "A Voyage into Trauma: The Soma-Field Theory of Emot
     disposition "none"
 
   claim SFB13
-    quote "emotion vector **e**(t) ∈ ℝ¹¹" lines [1856] kind crossPaper
+    quote "emotion vector **e**(t) ∈ ℝ¹¹" lines [1857] kind crossPaper
     finding "Figure 9.2's real-time emotion vector dimension is 11, agreeing with the existing corpus value USF-TotalDimensionCount = 11 used by the programme's dimensional affidavits"
     confirmed label kernelVerified
     template "eq" ["11", "11"]
@@ -152,7 +152,7 @@ affidavit "soma-field-book" "A Voyage into Trauma: The Soma-Field Theory of Emot
     disposition "open"
 
   claim SFB18
-    quote "fear and shame are coupled" lines [2224, 2225, 2226, 2235] kind opencycTyping
+    quote "fear and shame are coupled" lines [2225, 2226, 2227, 2236] kind opencycTyping
     reading SomaFieldBookMt mapping ["fear" ↦ "FeelingAttribute", "shame" ↦ "FeelingAttribute", "scatter" ↦ "Collision", "coupling vertex" ↦ "MathematicalObject"]
     formal "(relationAllExists coupledWith-TTLib FeelingAttribute FeelingAttribute)"
     finding "OpenCyc candidate: the Feynman-diagram language treats emotional modes as lines that can scatter at a vertex; the intended type is a structural diagram of coupling, not particle interaction by emotions as physical particles"
