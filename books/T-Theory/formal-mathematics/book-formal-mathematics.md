@@ -348,6 +348,38 @@ The appendix problem is therefore also a publishing problem. Mathematical prose 
 | The Lean appendix is an index; current Lean source is authoritative. | `interpretive` | appendix versus proof files |
 | A generated appendix could expose axioms, sorries, and proof categories directly. | `open-hypothesis` | proof-audit workflow |
 
+# What the Kernel Trusts
+
+The previous chapter ended by asking for an appendix that would be generated rather than written: one that lists, for every theorem, the axioms it rests on. A logician picking up this volume would ask for the same thing first. A Lean theorem is only as good as what its proof ultimately uses, and Lean will say exactly what that is. This chapter reports the answer for the whole of the programme's library, TTLib, with one error of the auditor's own on the way.
+
+## What "axiom" means to the kernel
+
+Every proof Lean accepts is checked against a small kernel, and every proof bottoms out in definitions, in earlier theorems, and in axioms: statements the kernel accepts without proof. Lean itself relies on three. `propext` says that propositions which imply each other are equal. `Quot.sound` says that elements related by a quotient's relation become equal in the quotient; function extensionality follows from it. `Classical.choice` says that from a proof that some object exists one may obtain one; the law of the excluded middle follows from it with the other two. Mathlib uses all three freely, and a mathematician using Mathlib accepts them as ordinary mathematics. Anything beyond them is an assumption of the particular development, and a reader needs to know where it is used.
+
+The programme has such assumptions, and they are meant to be visible. `paper/FieldAxioms.lean` declares its named ones, `PerceptIsPropagatorPole`, `TherapyIsRGFlow` and the rest, as the previous chapter described, and some of the proof modules declare a few more. The question for the library is not whether these exist but where its theorems use them.
+
+## The registration and the tool
+
+The test was registered in the project's issue log before any axiom was collected (ISSUES.md, ISS-176). A Lean tool, `TTLib/Tools/Axioms.lean`, walks every declaration in the library's modules and follows every constant its statement and its proof use, down through Mathlib and Lean's core, collecting the axioms at the bottom. Two predictions were registered. K1: no declaration in the library depends on `sorryAx`, the axiom behind an unfinished proof. K2: none depends on any axiom beyond Lean's three, because the library was designed to carry hypotheses as classes and observations as opaque constants, never as axioms.
+
+## The auditor's error
+
+The first run reported both predictions holding, and it was wrong. Before writing the result down, one theorem was set against Lean's own `#print axioms`: Lean said the theorem used all three standard axioms, the tool said none. The tool had asked each declaration for its value through a function that, in this version of Lean, returns nothing for theorems; it had therefore read every statement and no proof. Fixed to read the proofs of theorems, definitions and opaque constants, it agreed with `#print axioms` on the test theorem and was run again. The error is worth recording because it is the general one: an audit of proofs is itself a program, and it needs the same check against an independent answer that any other program does `empirical-result`.
+
+## What the kernel trusts
+
+The library has 6,310 declarations in 128 modules. 3,552 use no axiom at all: their proofs are pure computation and definitional unfolding. The rest use the standard three, propext in 2,705 declarations, `Classical.choice` in 2,121 and `Quot.sound` in 2,122, mostly through Mathlib's real numbers, whose construction and order are classical `empirical-result`.
+
+K1 holds. No declaration in the library rests on an unfinished proof `empirical-result`.
+
+K2 fails. Forty declarations rest on 22 of the programme's own axioms. Most of them do so through one claim, the books' common row that the axiom registry exists, whose statement names the registry's assumptions; the others are Philosophy's witnesses for its rows on trauma as attractor deformation, attractors as Hopfield minima, therapy as a renormalisation flow, co-identification as abduction and as proof search, QUANT-EXP-1, and the local general-relativity chain, and one row of the Atlas's `empirical-result`. The design statement registered as K2 was wrong in its letter: the library does use axioms beyond Lean's. It was right in its intent in a weaker and more useful form: every such use is a claim that says it rests on an assumption, and every one of those rows, the registry's, Philosophy's seven and the Atlas's, carries the label derived under assumptions, not kernel-verified.
+
+The census found one thing nobody had listed. Of the 22 axioms, 20 appear in the generated axiom chapter, `docs/AXIOMS.md`. Two did not: `EmotionState.nonempty` and `WindingNumber.nonempty`, axioms that the opaque types of the field registry are inhabited. They are harmless, since each type has an obvious element in any intended model, but an axiom that is harmless and unlisted is still unlisted. The extraction that writes the axiom chapter skipped declarations that begin with an attribute; it now reads them, and the chapter lists all five such axioms of the registry `empirical-result`.
+
+## What it gives the reader
+
+The generated appendix the previous chapter asked for now exists in two parts. `docs/AXIOMS.md` lists every axiom of the proof modules and every named assumption, with what rests on each. The kernel census lists, for the library as a whole, which declarations rest on anything beyond Lean's three, and fails loudly when an unfinished proof appears. A reader who wants to know whether a claim in any of the series' books is kernel-verified, or kernel-verified only under the programme's assumptions, can now find out without trusting the prose, including this chapter's `interpretive`.
+
 # Notation Discipline for This Volume
 
 Notation is itself a historical achievement, and the programme's dependence on it is worth one paragraph. Around 820, al-Khwarizmi's treatise on calculation by completion and balancing gave algebra its name and its first systematic method: an unknown, a standard form, and operations (completing the square among them) that turn a problem into a procedure [@rosen1831algebra; @berggren1986islam] `sourced`. In 1202 Fibonacci's *Liber Abaci* carried the Hindu-Arabic numerals and their arithmetic into Latin Europe, with the rabbit problem whose recurrence still bears his name [@sigler2002fibonacci] `sourced`. Both are on the Soma Machine's time axis. What they share with this volume is the point of notation: a good symbol turns a judgement into a calculation that anyone can check. A Lean declaration is the latest step in the same line, a statement a machine can check `interpretive`.

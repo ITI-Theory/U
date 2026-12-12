@@ -14808,7 +14808,9 @@ as for every document. One book first, read by the author, then the rest.
       it: 20 of the 22 are listed in docs/AXIOMS.md; EmotionState.nonempty and WindingNumber.nonempty
       (paper/FieldAxioms.lean:69, 72, with CouplingMatrix, Propagator and TherapyOp's) are not: inhabitation axioms for
       opaque types, harmless, but unlisted. Listed (22:4x): axioms.py's pattern skipped `@[instance] axiom X.nonempty` (an attribute first, a dotted name);
-      widened, docs/AXIOMS.md regenerated with all five Nonempty axioms. To do: K2's finding into the chapter.
+      widened, docs/AXIOMS.md regenerated with all five Nonempty axioms. Written (22:5x): "What the Kernel Trusts", after
+      the axiom registry chapter; every axiom-resting row checked: the registry's, Philosophy's seven and the Atlas's c15
+      all labelled derived under assumptions.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-178: The 4D baseline: Penrose's equations in Lean, the index, the book — OPEN
