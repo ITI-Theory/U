@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-physics.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-physics" "[T]-Theory: Physics" document "BOOK-physics"
-  source "books/T-Theory/physics/book-physics.md" frozen "067b2637" blob "7f8199acd5edf7661b2075e084a62d0f0e054814"
+  source "books/T-Theory/physics/book-physics.md" frozen "52a3a935" blob "e8015d34bf71c45f44c7b6f7458ff59cfb971e8f"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-physics.yaml"
 
   claim Y1
@@ -44,7 +44,7 @@ affidavit "ttheory-physics" "[T]-Theory: Physics" document "BOOK-physics"
     disposition "none"
 
   claim Y6
-    quote "| No real `sorry` remains in the programme's own Lean (five were closed in {{When no-real-sorry}}); axioms remain. |" lines [962] kind ledger
+    quote "| No real `sorry` remains in the programme's own Lean (five were closed in {{When no-real-sorry}}); axioms remain. |" lines [1002] kind ledger
     finding "true: count_sorries.py and the Lean export (towers.json) count 0; nothing rests on a sorry Since 10 Dec the date cites TTLib's history (no-real-sorry)."
     consistent label kernelVerified
     ledger "bld/sherlock/towers.json"
