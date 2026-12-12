@@ -14752,6 +14752,22 @@ as for every document. One book first, read by the author, then the rest.
       live minus playback against the acceleration. To register when the book comes up in the waterfall. The swarm's
       kinematics (what the ground hears: Doppler, the dictator's chord against the zero centre's glissando) are in
       Complex Systems, "The Orchestra in the Swarm".
+- [ ] Formal Mathematics (from 12 Dec 21:3x; 13,400 own words, six Reading stubs). The book-gaps step: the chats
+      (29 pending threads; the book predates TTLib: federated-to-one, books-as-dts, readable-model and equations are
+      TTLib's claims, ledgers and {{Eq}} now, its own open route 5; diagnosis-proof to the clinical books; the rest
+      tooling or the USM); the neighbours (logicians and type theorists: what does the kernel trust?); the book's own
+      routes 2 (a Green function that carries its equation) and 3 (positions against transitions).
+      REGISTERED (12 Dec 21:4x, Copilot, before any axiom is collected; the book's own ask, "The Axiom Registry and the
+      Appendix Problem": "a robust future appendix would be generated rather than written ... which named theorems depend
+      on local axioms"). Formal Mathematics, what the kernel trusts. A Lean tool (TTLib/Tools/Axioms.lean, run by
+      `lake env lean`) collects, with Lean's own `collectAxioms`, the axioms every declaration in a TTLib module depends
+      on (TTLib's root as imported; the dial modules excluded, as in the census). K1: no TTLib declaration depends on
+      `sorryAx`. K2: outside TTLib.Experiments, no TTLib declaration depends on any axiom beyond propext,
+      Classical.choice and Quot.sound (the library's design: hypotheses as classes, observations as opaques, never
+      axioms; `native_decide` would break it through Lean.ofReduceBool). Reported, not judged: the declarations
+      counted; those using each standard axiom; the Experiments' axioms and their users. The verdicts the tool's, in
+      Lean; a failed one reported as failed. The chapter "What the Kernel Trusts", the generated appendix the book
+      asked for.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-178: The 4D baseline: Penrose's equations in Lean, the index, the book — OPEN

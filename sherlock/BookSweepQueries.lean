@@ -22,3 +22,4 @@ open BookSweep
 #eval sweepTopics Chats.all philosophy
 #eval sweepTopics Chats.all complexSystems
 #eval sweepTopics Chats.all musicArts
+#eval sweepTopics Chats.all formalMathematics

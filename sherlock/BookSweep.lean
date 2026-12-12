@@ -70,7 +70,12 @@ def complexSystems : Spec :=
 def musicArts : Spec :=
   ⟨"Music and Arts", ["Music"], ["music", "orchestra", "song", "Ableton", "art", "painting", "film", "helicopter"]⟩
 
-def books : List Spec := [geophysics, physics, philosophy, complexSystems, musicArts]
+def formalMathematics : Spec :=
+  ⟨"Formal Mathematics", ["LeanModelOfDocument", "Equations", "OpenCycInLean", "Lake", "EpistemicGrades"],
+    ["Lean", "proof", "theorem", "axiom", "sorry", "type theory", "HoTT", "category", "Mathlib", "kernel",
+    "dependent type", "topolog", "homotop", "isomorph", "formalis", "formaliz"]⟩
+
+def books : List Spec := [geophysics, physics, philosophy, complexSystems, musicArts, formalMathematics]
 
 /-- The acceptance test: the author's helicopter orchestra (5 Jun 2026), queued and in no book, is found for the music
     book without being looked for. -/
