@@ -14300,6 +14300,23 @@ as for every document. One book first, read by the author, then the rest.
             wavelength from layer thickness and viscosity contrast) against measured Alpine folds; the G2 reading
             interpretive. (4) The Klöntalersee, a registered field protocol for a temporary station on the delta
             (AUTHOR, the desk: he camps there). (5) The muscle-twitch metaphor quoted in "Living, Not Thinking".
+      - [ ] C, the crust's memory measured (H-AL's golden nugget). REGISTERED (12 Dec 15:5x, Copilot, before any waveform
+            is fetched; station and rain gauge chosen from metadata only). Theory: the programme's memory kernel K(t) =
+            K0 e^(-t/tau) as a response, dv/v = (rain * K)(t), the master grammar response = G * source. Data: CH.WGT
+            (913.9 m, 15 km NW of Glarus), LHZ, LHN, LHE (1 sps), 2021-01-01 to 2023-12-31, eida.ethz.ch; MeteoSwiss
+            daily precipitation at Glarus (GLA, ogd-smn_gla_d), the same days. Method (passive image interferometry,
+            Sens-Schoenfelder and Wegler 2006): per day and component, demean, detrend, 5% taper, band-pass 0.1-0.4 Hz,
+            sign-bit; the three cross-component correlations (Z-N, Z-E, N-E) of 1-hour windows, stacked per day; the
+            reference the mean of all days; dv/v by stretching (+-1%, step 0.01%) of the coda, lags 10-60 s on both
+            sides, the three pairs averaged; a day kept if its best stretching correlation is at least 0.5 in all three
+            pairs. Models, least squares on the kept days, each with a constant and an annual sinusoid (temperature,
+            snow): M0, no rain; M1, + a (rain * e^(-t/tau)), tau on a grid 1-200 days (one parameter more); M2, + a rain
+            the same day. AIC = n ln(RSS/n) + 2p. C1 (the measurement works): at least 70% of days kept. C2 (rain with
+            memory): AIC(M0) - AIC(M1) >= 10 and a < 0 (rain lowers the speed). C3 (memory, not the same day): AIC(M2) -
+            AIC(M1) >= 10 and tau >= 2 days. C4 (out of sample): fitted on 2021-2022, M1 predicts 2023 with a smaller RMS
+            error than M0. books/T-Theory/geophysics/c_cwi.py writes TTLib/Books/Geophysics/Coda.lean; the verdicts
+            Lean's (CJudge.lean); a failed one reported as failed. The band is the 1 sps channels' (0.1-0.4 Hz, deeper
+            than the shallow water table the rain reaches): a null may say the band, not the crust.
       (11 Dec 22:5x, Copilot) S, N and G done, each registered before it was run, decided in Lean (Protocol, NoiseJudge,
       GapJudge): S1, S2 hold, S3 refuted; N1-N3 hold (2.73 km/s, one-sided); G1, G2 refuted (the predicted direction,
       not significant). The outlook "Living, Not Thinking" ends the conclusion. The book: 36 ledger rows agree, 0
