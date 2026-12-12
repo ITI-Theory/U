@@ -14703,6 +14703,22 @@ as for every document. One book first, read by the author, then the rest.
       of 20 at every size (else 500 steps are too few for the large flock, and the test says so). Reported, not judged:
       every cell's count and median, D beside Z. The script books/T-Theory/complex-systems/flock_size.py writes
       TTLib/Books/ComplexSystems/Size.lean; the verdicts Lean's (SizeJudge.lean); a failed one reported as failed.
+      REGISTERED (12 Dec 20:4x, Copilot, before the data are read; the file downloaded, not opened). Complex Systems, the
+      threshold as a pole (found by the book-gaps step: epidemiology's expectation, OpenCyc's Epidemic and
+      RumorPropagation). The claim (the programme's grammar: a transition is a pole of the propagator): on a network,
+      an outbreak (SIR, equivalently bond percolation with transmissibility T) becomes possible where the
+      non-backtracking propagator diverges, T_c = 1/lambda_B, lambda_B the spectral radius of the non-backtracking
+      matrix (Karrer, Newman and Zdeborova 2014, doi:10.1103/PhysRevLett.113.208702); clustering, which real networks
+      have, pushes the true threshold above it (Radicchi 2015, doi:10.1103/PhysRevE.91.010801). Data: SNAP's ca-GrQc
+      (the arXiv General Relativity collaboration network, Leskovec et al. 2007), undirected, self-loops and duplicates
+      dropped, its largest connected component. lambda_B from the 2N x 2N matrix [[A, I - D], [I, 0]] (its largest
+      real eigenvalue); lambda_A the adjacency's. The simulated threshold: bond percolation at T = 0.005, 0.010, ...,
+      0.400; 100 realisations each (seed 0); the susceptibility chi(T), the mean over realisations of the sum of the
+      squared sizes of all clusters but the largest, divided by N; T_sim the T of chi's maximum. P1 (the pole): T_sim
+      lies within 20% of 1/lambda_B. P2: 1/lambda_B is closer to T_sim than 1/lambda_A is. Reported, not judged: N, the
+      edges, <k>, the clustering coefficient, 1/<k>, the configuration model's <k>/(<k^2> - <k>), the largest cluster's
+      share at T_sim and at 2 T_sim. The script books/T-Theory/complex-systems/pole_network.py writes
+      TTLib/Books/ComplexSystems/Pole.lean; the verdicts Lean's (PoleJudge.lean); a failed one reported as failed.
 - [x] Philosophy, the re-check (12 Dec 20:5x; answers private, Me/notebooklm/hal-answers/2026-12-12-philosophy-recheck-
       q1/q2.md; the new PDF is source 89285137): all seven new passages accurate, no overstatement; the last review's
       seven topics "dealt with adequately". Still missing for an expert: T_c's empirical calibration and the Hopfield to
