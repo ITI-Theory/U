@@ -14464,6 +14464,21 @@ as for every document. One book first, read by the author, then the rest.
       The OS proofs need k_eff > 0, so they stop at kappa_c: the programme proves the approach to a transition, not
       the transition; the trauma basin needs a quartic term (phi^4: constructed in 2, 3 dimensions, glimm1987quantum;
       trivial in 4, aizenman2021marginal). Ledger 36 agree. 18,600 words.
+      - [ ] H-AL's review of Physics (12 Dec 15:4x; answers private, Me/notebooklm/hal-answers/2026-12-12-physics-q*.md;
+            the theory notebook's cheatsheet refreshed first: Dist's PDF of 13 Aug replaced by today's build, whose
+            "geological memory = Hopfield patterns" line is now labelled interpretive). Triaged (Q1 to follow):
+            TO REGISTER, in order: (1) H-AL's golden nugget, scale time (the 1 Dec chats; the app's NOW dial): as stated,
+            G = g(t/tau)/tau, it is true by assumption; the test is whether the floors share one response shape, decided
+            from published quality factors (Earth's 0S2, solar p-modes, a neuron's membrane...): one shape, one Q.
+            (2) The zoom physics already has: QED's running alpha (1/137 to about 1/128 at the Z, PDG) and the one-loop
+            beta function, in Lean: the level-dependent step the Zoom chapter asks for. (3) A fair annealing benchmark:
+            the anneal against simulated annealing and parallel tempering from the same starts at equal cost, on
+            growing landscapes (the quantum chapter's open question). (4) The CMB power spectrum and LIGO ringdown
+            (Q3), only where the programme makes a prediction to test.
+            ELSEWHERE: critical slowing on ice cores and EEG (Complex Systems, the clinical books); the Penrose index
+            (ISS-178). DECLINED: "Freund-Rubin flux proves 7/11" (H-AL's invention); Kaluza-Klein against Eöt-Wash (the
+            programme names no compact radius to test).
+
       REGISTERED (12 Dec 14:4x, Copilot, before anything is run; the author, 14:34: "keep going like this"). Physics,
       QUANT-EXP-1's contrast (P2's quantum experiment, paper/soma/quantum-soma-penrose/quantum_experiment.py, unchanged
       but for the start and the time). Read from the code, not run: the quantum anneal starts in the uniform
