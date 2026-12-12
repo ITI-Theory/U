@@ -9,7 +9,7 @@
 -- Translated from registry/affidavits/quantum-soma-penrose.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "quantum-soma-penrose" "Quantum Topology and Trauma: From The Emperor's New Mind to a Testable Model of Attractor Reachability" document "P2"
-  source "paper/soma/quantum-soma-penrose/quantum-soma-penrose.md" frozen "58c71719" blob "101b6f3062219c20b7dfa1188cdda500fa026f25"
+  source "paper/soma/quantum-soma-penrose/quantum-soma-penrose.md" frozen "4a2e7ecb" blob "9c480791afab34c01031a91a2c0bbcf1c9f8b82e"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/quantum-soma-penrose.yaml"
 
   claim Q1
@@ -87,7 +87,7 @@ affidavit "quantum-soma-penrose" "Quantum Topology and Trauma: From The Emperor'
     disposition "none"
 
   claim Q10
-    quote "narrows monotonically with barrier strength" lines [376, 377] kind internalArithmetic
+    quote "narrows monotonically with barrier strength" lines [380, 381] kind internalArithmetic
     finding "the three quoted spectral-gap values for increasing barrier strength (B8: 0.0095, B10: 0.0089, B12: 0.0085) are monotonically decreasing, matching the claim that the gap \"narrows monotonically with barrier strength\" (checked as the reverse sequence 0.0085, 0.0089, 0.0095 being nondecreasing)"
     confirmed label kernelVerified
     template "monotone" ["0.0085", "0.0089", "0.0095"]
