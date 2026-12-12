@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-geophysics.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-geophysics" "[T]-Theory: Geophysics" document "BOOK-geophysics"
-  source "books/T-Theory/geophysics/book-geophysics.md" frozen "9e45ff0d" blob "a0301e093fae52fbcdc7b82cb28b41debe57ce00"
+  source "books/T-Theory/geophysics/book-geophysics.md" frozen "77539984" blob "f93c33ebe2a13861f09eba030e97650a79004292"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-geophysics.yaml"
 
   claim G1
@@ -20,28 +20,28 @@ affidavit "ttheory-geophysics" "[T]-Theory: Geophysics" document "BOOK-geophysic
     disposition "none"
 
   claim G3
-    quote "The first proposed test concerns WKB-like nucleation in controlled systems. Natural earthquakes are difficult because the state is poorly observed and recurrence is slow. Laboratory stick-slip experiments, biaxial fault apparatus, rotary shear, and acoustic-emission monitored rock failure offer better initial targets. There one can control normal stress, loading rate, pore pressure, roughness, temperature, and material; record acoustic emissions; image deformation; and observe repeated failures. A reaction coordinate $q$ could be learned from the experiment, and an action-like variable could be tested against failure probability. Success in the lab would not prove natural prediction, but failure in the lab would be informative." lines [627, 629, 631, 633, 635, 637, 639, 641] kind internalCount
+    quote "The first proposed test concerns WKB-like nucleation in controlled systems. Natural earthquakes are difficult because the state is poorly observed and recurrence is slow. Laboratory stick-slip experiments, biaxial fault apparatus, rotary shear, and acoustic-emission monitored rock failure offer better initial targets. There one can control normal stress, loading rate, pore pressure, roughness, temperature, and material; record acoustic emissions; image deformation; and observe repeated failures. A reaction coordinate $q$ could be learned from the experiment, and an action-like variable could be tested against failure probability. Success in the lab would not prove natural prediction, but failure in the lab would be informative." lines [674, 676, 678, 680, 682, 684, 686, 688] kind internalCount
     finding "the proposed geological test suite enumerates eight tests, from controlled WKB-like nucleation to basin/topographic Green functions"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "1", "1", "1", "8"]
     disposition "none"
 
   claim G4
-    quote "Earlier drafts of this book wished for a translation table instead of slogans. Here it is: seismology's construct, the programme's, and what this book can say of the pairing." lines [707] kind internalCount
+    quote "Earlier drafts of this book wished for a translation table instead of slogans. Here it is: seismology's construct, the programme's, and what this book can say of the pairing." lines [754] kind internalCount
     finding "the conclusion's translation table pairs three things: seismology's construct, the programme's, and what the book can say of the pairing"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "3"]
     fixed "11 Dec (ISS-176): the anchor paper's reading proposed four tables (seismology, [T]-Theory, label, test); the rewrite gives one, with the label and the test as its status column"
 
   claim G5
-    quote "The strongest conclusion is therefore not that [T]-Theory has derived earthquake prediction. It has not. The strongest conclusion is that geophysics offers one of the programme's best tests because the propagator is already real in the field's mathematics `derived-under-assumptions`. A seismic Green's tensor is an impulse response. A site-response function is boundary-conditioned propagation. A tomographic sensitivity kernel is a response of data to structure. An ambient-noise correlation can approximate an interstation Green's function. These are not borrowed metaphors. They are points where the programme must match an existing technical discipline." lines [689, 693, 695, 697, 699] kind internalCount
+    quote "The strongest conclusion is therefore not that [T]-Theory has derived earthquake prediction. It has not. The strongest conclusion is that geophysics offers one of the programme's best tests because the propagator is already real in the field's mathematics `derived-under-assumptions`. A seismic Green's tensor is an impulse response. A site-response function is boundary-conditioned propagation. A tomographic sensitivity kernel is a response of data to structure. An ambient-noise correlation can approximate an interstation Green's function. These are not borrowed metaphors. They are points where the programme must match an existing technical discipline." lines [736, 740, 742, 744, 746] kind internalCount
     finding "the conclusion section gives five conclusions about earthquake prediction, energy landscapes, WKB, Gutenberg-Richter/Omori, and geological memory"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "5"]
     disposition "none"
 
   claim G6
-    quote "The practical research path is staged. First, translate the programme's variables into rate-and-state, fracture, and elastic language. Second, test rare-transition action laws in laboratory stick-slip and acoustic-emission systems. Third, test induced-seismicity catalogues where forcing is partly known. Fourth, examine $b$-value, Omori, and aftershock-kernel predictions against strict null models. Fifth, attempt natural tectonic applications only when the smaller systems have constrained the parameters. Sixth, publish failures as carefully as successes. A programme that claims universality should welcome hard local tests." lines [701] kind internalCount
+    quote "The practical research path is staged. First, translate the programme's variables into rate-and-state, fracture, and elastic language. Second, test rare-transition action laws in laboratory stick-slip and acoustic-emission systems. Third, test induced-seismicity catalogues where forcing is partly known. Fourth, examine $b$-value, Omori, and aftershock-kernel predictions against strict null models. Fifth, attempt natural tectonic applications only when the smaller systems have constrained the parameters. Sixth, publish failures as carefully as successes. A programme that claims universality should welcome hard local tests." lines [748] kind internalCount
     finding "the practical research path is staged in three steps: translation, laboratory tests, and induced-seismicity tests"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "3"]
