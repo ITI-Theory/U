@@ -14496,6 +14496,18 @@ as for every document. One book first, read by the author, then the rest.
             ELSEWHERE: critical slowing on ice cores and EEG (Complex Systems, the clinical books); the Penrose index
             (ISS-178). DECLINED: "Freund-Rubin flux proves 7/11" (H-AL's invention); Kaluza-Klein against Eöt-Wash (the
             programme names no compact radius to test).
+      REGISTERED (12 Dec 16:5x, Copilot, before the quality factors are computed; the sources chosen and their numbers
+      read, as for the sky): Physics, scale time. The claim (the 1 Dec chats; the app's NOW dial): a floor's response is
+      one shape g stretched by its own time, G(t) = g(t/tau)/tau, so in scale time every floor responds alike. A
+      shape's stretch-free measure is its quality factor Q (cycles of ringing before it fades, omega/decay rate):
+      one shape, one Q. The floors, one from each regime with a cited measurement: atomic, hydrogen's 2p-1s line
+      (NIST: A = 6.2648e8 /s at 121.567 nm; Q = 2 pi nu / A); nuclear, lead-208's giant dipole resonance (E 13.5 MeV,
+      Gamma 4 MeV, Berman and Fultz 1975; Q = E/Gamma); planetary, the Earth's 0S2 (Q 501.7, Roult et al. 2006);
+      compact object, a Schwarzschild black hole's fundamental l = 2 mode (M omega = 0.3737 - 0.0890 i, Berti,
+      Cardoso and Starinets 2009; Q = Re/(2 Im)); cellular, the passive membrane (Hodgkin and Huxley 1952), first
+      order, relaxing without ringing (Q at most 1/2). S1: the floors' Q lie within a factor 10 of each other. S2,
+      weaker: the four that ring lie within a factor 100. Each verdict Lean's (TTLib/Books/Physics/ScaleTime.lean);
+      a failed one reported as failed.
 
       REGISTERED (12 Dec 14:4x, Copilot, before anything is run; the author, 14:34: "keep going like this"). Physics,
       QUANT-EXP-1's contrast (P2's quantum experiment, paper/soma/quantum-soma-penrose/quantum_experiment.py, unchanged
