@@ -211,6 +211,38 @@ The common requirement is precision about evidence labels. A by-definition proof
 | OS axioms apply to the imported Gaussian free field object. | `derived-under-assumptions` | `USF_OSAxioms.lean` |
 | Many advertised stronger claims are credible proof targets rather than finished results. | `open-hypothesis` | cross-file proof obligations |
 
+# A Green Function That Carries Its Equation
+
+The book opened by separating two readings of *propagator*: the analytic Green function, an operator's inverse, and the type-theoretic `ZoomStep`, a map from one scale's `FieldEquation` to another's. This chapter puts the first reading on ground where it can be proved outright, and asks what the second would have to carry to deserve the name. `interpretive`
+
+Start with what the programme already has. `FieldEquation n` holds a wavenumber `k > 0`, and since 9 Dec its Green function is no longer a free field (`G = 0` used to pass) but a definition, `FieldEquation.G`, the oscillator kernel $\sin(k|x'-x|)/(2k)$. `greens_fn_is_SHO` proves that kernel answers its equation in the only way a pointwise statement can: on each side of the source it solves $u''=-k^2u$, and at the source its slope jumps by one. That is the distributional equation $(\partial_x^2+k^2)G=\delta$ taken apart into branches and a jump condition. It is correct and kernel-checked (ledger row 11), but the equation is spread over five conjuncts, and nothing in the type ties the kernel to the operator. `kernel-verified`
+
+On a lattice the equation becomes a single identity. Take a ring of $n$ sites with unit spacing and the operator
+$$(Lf)_i=(2+k^2)\,f_i-f_{i+1}-f_{i-1},$$
+indices read modulo $n$. This is $-\Delta+k^2$, the massive, Euclidean form: the screened-Poisson operator of electrostatics in a medium and the lattice Klein--Gordon operator after Wick rotation. The delta function becomes the identity matrix, and "$G$ is the Green function of $L$" becomes $LG=1$. `TTLib.Books.FormalMathematics.Green` defines `ringOp n k2` as exactly this matrix and proves, for every ring of at least two sites and every $k^2>0$, that a matrix $G$ exists with $LG=1$ and $GL=1$. `kernel-verified`
+
+The proof is the oldest tool in the box. In each row the diagonal entry is $2+k^2$ and the off-diagonal entries are $-1$ and $-1$ (one entry of $-2$ on a two-site ring, where the two neighbours coincide), so their absolute values sum to at most two. The diagonal strictly dominates. Gershgorin's theorem [@gershgorin1931abgrenzung; @varga2004gersgorin] puts every eigenvalue in a disc around $2+k^2$ of radius at most two, which excludes zero, so the determinant does not vanish; Mathlib has it as `det_ne_zero_of_sum_row_lt_diag`. The Green matrix is then the inverse, and `mul_nonsing_inv` and `nonsing_inv_mul` give the two equations. The Lean proof is about forty lines; most of it is the bookkeeping that the two shifted indicators, $j=i+1$ and $i=j+1$, each pick out one site. `kernel-verified`
+
+The module packages the result as a `GreenPair`: an operator, a kernel, and the two equations as fields. A value of that type cannot exist without its equations. That is the design point. A `GreenPair` cannot be built with a zero kernel, or with a kernel for a different operator, because the fields would not typecheck. The 9 Dec repair of `FieldEquation.G` made the continuum kernel a definition rather than a free field; the lattice pair goes one step further and makes the equation part of the object. `kernel-verified`
+
+The sign of $k^2$ matters, and the lattice shows why. The book's Helmholtz form, $(\nabla^2+k^2)G=\pm\delta$, becomes on the ring $(L_Hf)_i=f_{i+1}+f_{i-1}-(2-k^2)\,f_i$, whose eigenvalues are $k^2-4\sin^2(\pi m/n)$. For particular $k$ one of them is zero: the ring resonates, $L_H$ has no inverse, and there is no Green matrix until a boundary condition or an $i\varepsilon$ prescription picks one. The massive form has eigenvalues $k^2+4\sin^2(\pi m/n)>0$ and never resonates. So the theorem here is not a proof of the oscillatory kernel's lattice analogue; it is a proof that the Euclidean one exists unconditionally, which is why constructive field theory, and the OS chapter's Gaussian free field, work on the Euclidean side. Whether the programme's kernel is Helmholtz, massive, retarded, or Feynman is a modelling choice with mathematical consequences, as the Physics volume insists. `derived-under-assumptions`
+
+What is not proved is listed as a set of targets, each of a size a Mathlib contributor could take on. First, the explicit kernel: on the infinite chain the Green function is $G(j)=e^{-\kappa|j|}/(2\sinh\kappa)$ with $\cosh\kappa=1+k^2/2$, and on the ring it is the periodic sum of that. The decay length $1/\kappa$ is the lattice version of the field's correlation length. Second, positivity: $L$ is an M-matrix, so every entry of $G$ is positive, the discrete statement that a source pushes the field the same way everywhere. Third, the continuum limit: with spacing $h$ and $k^2=m^2h^2$, $G/h$ should converge to $e^{-m|x|}/(2m)$. None of these is stated in the module. Each would turn a sentence in the papers into a theorem. `open-hypothesis`
+
+The second reading of *propagator* is where this chapter bears on the programme. `ZoomStep n m` carries a positive factor and a map `op : FieldEquation n → FieldEquation m`, and nothing else. It says that a scale's equation is sent to another scale's, not what happens to the Green function on the way. With pairs in hand the obligation can be written down. A zoom from a fine ring to a coarse one is a coarse-graining matrix $P$, and a zoom deserves the name propagator-preserving if the coarse pair's kernel is the fine kernel seen through $P$, $G_{\text{coarse}}=PG_{\text{fine}}P^{\top}$, up to a stated rescaling of $k$. Block-spin renormalisation is exactly this question, and for the Gaussian lattice field it has an answer that can be computed. The `factor` field of `ZoomStep` would then stop being a free positive number and become the ratio that answer forces. `open-hypothesis`
+
+The chapter's lesson is small and general. A Green function is a pair, not a function, and a formal library should store it as a pair. Where the programme's types already do this, as `FieldEquation.G` now does with its kernel, the kernel-checked claims are about the right object. Where they do not, as `ZoomStep` does not, the gap is a definition waiting to be written, not a proof waiting to be found. `interpretive`
+
+## Ledger
+
+| Claim | Label | Source |
+|---|---|---|
+| The ring's massive operator $-\Delta+k^2$ is invertible and its Green matrix satisfies $LG=1=GL$. | `kernel-verified` | `TTLib.Books.FormalMathematics.Green` |
+| The continuum kernel `FieldEquation.G` solves its equation branch-wise with a unit slope jump. | `kernel-verified` | `greens_fn_is_SHO` |
+| The lattice Helmholtz form resonates for particular $k$; the massive form never does. | `derived-under-assumptions` | eigenvalues $k^2\mp4\sin^2(\pi m/n)$ |
+| Explicit kernel, positivity and continuum limit are proof targets. | `open-hypothesis` | this chapter |
+| A propagator-preserving `ZoomStep` would carry the coarse-graining law for its kernel. | `open-hypothesis` | `UniversalSomaticField.lean` |
+
 # Proof Status as Mathematical Content
 
 The formal proof status is not an administrative detail appended to the science. In this repository it is itself mathematical content. The same English phrase can name at least five different proof situations: a definitional equality, an elementary arithmetic theorem, an imported library theorem, an axiom, or an unfinished proof. A reader who collapses those situations will misunderstand the programme even if every formula is copied correctly.
@@ -569,6 +601,7 @@ The book's answer to its title is therefore austere. There is not yet a complete
 | `greens_achieves_minimum_energy` holds only under a named hypothesis, not as a proved variational theorem. | `derived-under-assumptions` | `SwarmPropagator.lean` |
 | Cosmological density fractions are model-derived comparisons under assumptions. | `kernel-verified` | cosmology papers and LocalGR/geometry axioms |
 | Co-identification is a protocol for theorem transfer, not automatic validation. | `interpretive` | Mathematical co-identification paper |
+| On a ring of at least two sites the massive lattice operator $-\Delta+k^2$ is invertible, and its Green matrix satisfies $LG=1=GL$. | `kernel-verified` | `TTLib.Books.FormalMathematics.Green` |
 
 ## The ledger against the model {.unnumbered}
 
