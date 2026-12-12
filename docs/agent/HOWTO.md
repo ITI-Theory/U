@@ -47,6 +47,8 @@ can no longer reload: README.md, "AI sessions".
   begin each question "A new question, about one source only: <title>". Check every finding against the files.
   A re-check (new chapters after a review): replace the book's source (`source delete`, then add the new PDF), and ask
   two questions only, the new chapters' accuracy and whether the last review's findings were dealt with.
+  Mind the compute: two full reviews (eight long answers) used up the five-hour window on 12 Dec; `notebooklm.exe
+  usage` shows it and when it resets ("rate limited or rejected" means it is spent). Queue the rest after the reset.
 - **H-AL can be wrong** about the code (it said cymatics uses an AnalyserNode; it does not): check what it says
   against the files before acting on it.
 
