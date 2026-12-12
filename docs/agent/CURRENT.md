@@ -6,7 +6,32 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (11 Dec 2026, the day: G-IDs, the dial, fish the rest, the damped propagator, credits, the Library's links)
+## Now (12 Dec 2026, the night: papers done-ish, Penrose in Lean, Geophysics complete, books stand alone)
+
+The author from 01:00 ("go go go"), then Copilot on its own from 03:xx ("bed for me ... keep going"), on main.
+
+- **Manifesto retired:** *Cultural Field Phenomenon* (28 May) kept in Me/archive/ITI-Theory-U, `.OBSOLETE` in U; off
+  Works.lean (4 other books); TTLib.Media dates it. Field Realism stays the art's label.
+- **Papers done, as far as Copilot can take them (ISS-141, ISS-177):** equations live once (the 23 shared into
+  TTLib/Equations/Shared.lean, 56 sites cite `{{Eq}}`, which takes a crossref `label=`; census 0 warnings); typed
+  counts 0 wrong (`dimensions`, `m-theory-dimensions` values; Lean proves them equal); gates green (ttlib-check, 94
+  affidavits, verification, lowlevel, bignames, media). Left for the author: the eight modes (desk), UAT, Zenodo.
+- **Penrose in Lean (ISS-178, new):** TTLib/Penrose/InLean.lean grades the 61 key equations: 15 proved, 19 held, 7 ours
+  (TTLib/Penrose/Ours.lean: Boltzmann, Born, Bell, density matrices, Bekenstein-Hawking, Cauchy-Riemann), 11 stated,
+  9 missing; every name and proof checked, nothing on sorryAx. GR is being merged into Physlib (checked: its gravity
+  branch, grlab), so not ours. The app's 4D view shows each level's share (`npm run check:baseline`). The full index
+  from the PDF: chapters 17-22 (private, session files), paused. Planned: the 4D Baseline book (a course companion).
+- **The Gateway's frame:** `{{Doors}}` from TTLib/Books/Doors.lean, the doors computed from the books' sheets; its prose
+  last.
+- **Geophysics complete (ISS-176):** K (Kramers against rate-and-state proved; Swiss sequences decay slower than 1/t),
+  W (the quarter-wave law proved; Glarus 2.43 Hz, Walenstadt 0.56 Hz, no peak at Linthal), E (Klein-Gordon's dispersion
+  proved; the Swiss crust disperses the other way); each registered before it was computed, decided in Lean.
+- **Books stand alone (the author, 08:xx):** each book prints its papers; the volumes print the books with pointers
+  (79), the papers' omnibus the papers. Geophysics 266 pages with its seven papers; vol1-3 build.
+- **Next:** Physics (Book 2): its thesis and registered tests need the author's choice (proposal in ISS-176); then the
+  other books one by one; the Gateway's prose last.
+
+## Before (11 Dec 2026, the day: G-IDs, the dial, fish the rest, the damped propagator, credits, the Library's links)
 
 The author's day session from 15:00, then Copilot on its own ("downhill ... full speed ahead"), on main.
 

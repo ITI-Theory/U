@@ -14238,6 +14238,12 @@ as for every document. One book first, read by the author, then the rest.
             "same operator at every scale" corrected: the same grammar, the level's own operator. Next to register: a
             dispersion curve (FTAN) and attenuation from the same noise.
             K, W and E done: Geophysics' thesis-length chapters complete.
+- [ ] Physics next (12 Dec 08:xx, Copilot's proposal, for the author to choose): its thesis "the response grammar is
+      physics' Green's function, and the eleven's partition is tested by the sky". Tests to register: (1) the
+      partition on three datasets at once, Planck 2018, ACT DR6 + Planck, DESI DR2 + CMB + SN (Ω_Λ = 7/11 is 6.6 σ off
+      Planck already; Ω_DM = 3/11 at 1.1 σ); (2) P21's w = -1 exactly against DESI DR2's evolving dark energy (2.8-4.2
+      σ); (3) the Yukawa form's nuclear range against the pion (identical in the limit: a check, not a test). P22
+      makes no rotation-curve prediction (its dark matter is CDM by design), so a SPARC test would not test it.
       (11 Dec 22:5x, Copilot) S, N and G done, each registered before it was run, decided in Lean (Protocol, NoiseJudge,
       GapJudge): S1, S2 hold, S3 refuted; N1-N3 hold (2.73 km/s, one-sided); G1, G2 refuted (the predicted direction,
       not significant). The outlook "Living, Not Thinking" ends the conclusion. The book: 36 ledger rows agree, 0
