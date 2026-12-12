@@ -14656,6 +14656,12 @@ as for every document. One book first, read by the author, then the rest.
       condition. The script books/T-Theory/complex-systems/flock_sim.py writes TTLib/Books/ComplexSystems/Flock.lean;
       the verdicts Lean's (FlockJudge.lean); a failed one reported as failed. The Soma Machine to run the same rules
       live (swarm renderer), its numbers checked against the record.
+      (12 Dec 19:4x, Copilot) Judged (TTLib/Books/ComplexSystems/FlockJudge.lean, counts and medians computed in Lean):
+      S1, S2, S3 hold; S4 refuted. Intact: C median 4 steps (50/50), D 67.5 (50/50), Z 83 (48/50). Lost: C 45/50 (the
+      leader among the lost), D 50/50 (67.5), Z 48/50 (87). Stubborn: C 50/50 (4), D 0/50, Z 0/50. The trade-off: central
+      control buys speed and immunity to inertia, at a single point of failure; shared control (kernel or neighbours)
+      survives loss and is held by 10% stubborn. "A Flock Without a Brain", after the active-matter chapter. Next: the
+      Soma Machine's swarm renderer to run the same rules live; Social Science's ladder (flock, stadium wave, society).
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-178: The 4D baseline: Penrose's equations in Lean, the index, the book — OPEN
