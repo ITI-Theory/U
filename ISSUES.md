@@ -14326,6 +14326,10 @@ as for every document. One book first, read by the author, then the rest.
             error than M0. books/T-Theory/geophysics/c_cwi.py writes TTLib/Books/Geophysics/Coda.lean; the verdicts
             Lean's (CJudge.lean); a failed one reported as failed. The band is the 1 sps channels' (0.1-0.4 Hz, deeper
             than the shallow water table the rain reaches): a null may say the band, not the crust.
+            (12 Dec 16:1x, Copilot) Judged (CKernel proves the kernel causal and exponential; CJudge): C1 fails (172 of
+            1,095 days), C2 and C3 fail (tau 4 d; no rain and same-day rain score better), C4 holds emptily (0.06%):
+            dv/v scatters 0.44%, ten times a hydrological signal: the band, not the crust. In the book as "The Crust's
+            Memory, Measured"; the 1-5 Hz version in its Future Work (the author to choose: several GB).
       - [ ] A, aftershocks in space: soma-geophysics' prediction 3 (the spatial decay of aftershocks follows the seismic
             propagator's Yukawa form, e^(-kr)/r). REGISTERED (12 Dec 16:0x, Copilot, before any distance is computed).
             Data: chapter K's catalogue and mainshocks (SED 2010-2024; ML >= 3.5, none within 10 km and 30 days after a
@@ -14337,6 +14341,10 @@ as for every document. One book first, read by the author, then the rest.
             AIC(Y) <= AIC(P). Reported, not tested: lambda, q and d, and the background fraction. The script
             books/T-Theory/geophysics/a_spatial.py writes TTLib/Books/Geophysics/Spatial.lean; the verdict Lean's
             (AJudge.lean); a failed one reported as failed.
+            (12 Dec 16:1x, Copilot) Judged (AJudge, with the ring cancellation proved): A1 fails by 0.19 in AIC (153.67
+            against 153.48) on 88 aftershocks: no evidence either way; the Yukawa range, 0.55 km, is the catalogue's
+            resolution. In the book as "Aftershocks in Space". Geophysics: 30,600 words with its cheatsheet, over the
+            minimum; ledger 55 agree; H-AL's re-check queued after the compute window's reset.
       (11 Dec 22:5x, Copilot) S, N and G done, each registered before it was run, decided in Lean (Protocol, NoiseJudge,
       GapJudge): S1, S2 hold, S3 refuted; N1-N3 hold (2.73 km/s, one-sided); G1, G2 refuted (the predicted direction,
       not significant). The outlook "Living, Not Thinking" ends the conclusion. The book: 36 ledger rows agree, 0
@@ -14508,6 +14516,11 @@ as for every document. One book first, read by the author, then the rest.
       order, relaxing without ringing (Q at most 1/2). S1: the floors' Q lie within a factor 10 of each other. S2,
       weaker: the four that ring lie within a factor 100. Each verdict Lean's (TTLib/Books/Physics/ScaleTime.lean);
       a failed one reported as failed.
+      (12 Dec 16:2x, Copilot) Judged: S1 and S2 fail: Q at most 1/2 (the membrane), 2.1 (a black hole), 3.4 (lead-208),
+      502 (the Earth), above 10^7 (hydrogen). The strong form of scale time refuted; kept: each floor a clock and a Q
+      (the app's NOW shows the first). "Scale Time: One Shape at Every Floor?"; ledger 44 agree; 23,800 words with
+      the cheatsheet. Next: "The Grammar, Checked" (the thesis chapter) and alpha's running; the fair annealing
+      benchmark to future work (P2's stress test covers most of it).
 
       REGISTERED (12 Dec 14:4x, Copilot, before anything is run; the author, 14:34: "keep going like this"). Physics,
       QUANT-EXP-1's contrast (P2's quantum experiment, paper/soma/quantum-soma-penrose/quantum_experiment.py, unchanged
