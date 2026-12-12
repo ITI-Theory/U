@@ -2,11 +2,11 @@
 -- Translated from registry/affidavits/ttheory-physics.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-physics" "[T]-Theory: Physics" document "BOOK-physics"
-  source "books/T-Theory/physics/book-physics.md" frozen "0385e822" blob "b9f425234b40837b0df842c491315e5d896b3ed8"
+  source "books/T-Theory/physics/book-physics.md" frozen "4caff30d" blob "d3971d6a039fe9cebf41f55bbf366bba53e4a1d1"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-physics.yaml"
 
   claim Y1
-    quote "{{Visualize | propagators-compactification-and-derivation | type-decomposition:soma | whole=\"$M_{11}$\"; parts=\"$M_4$=4, $P_3$=3, $L_1$=1, $C_3$=3\"; expect_total=11 }} The eleven dimensions of the equation above by their parts: spacetime $M_4$, the propagator $P_3$, the limbic axis $L_1$, and the cortex $C_3$. The program checked that they add up to 11." lines [132, 133, 137] kind internalArithmetic
+    quote "{{Visualize | propagators-compactification-and-derivation | type-decomposition:soma | whole=\"$M_{11}$\"; parts=\"$M_4$=4, $P_3$=3, $L_1$=1, $C_3$=3\"; expect_total=11 }} The {{Val dimensions | form=word}} dimensions of the equation above by their parts: spacetime $M_4$, the propagator $P_3$, the limbic axis $L_1$, and the cortex $C_3$. The program checked that they add up to 11." lines [132, 133, 137] kind internalArithmetic
     finding "the compactification/product section adds M4, P3, L1, and C3 to the stated 11-dimensional structure"
     confirmed label kernelVerified
     template "sum" ["4", "3", "1", "3", "11"]

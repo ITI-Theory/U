@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-gateway.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-gateway" "[T]-Theory: A Universal Field Theory of Mind, Body, and Cosmos (Gateway)" document "BOOK"
-  source "books/T-Theory/gateway/book-gateway.md" frozen "54c249e0" blob "f59568882dd39af6013938b85dd411e3e11a9b19"
+  source "books/T-Theory/gateway/book-gateway.md" frozen "4caff30d" blob "91d86bd5ff8da3fa977ccd57b22001b040bca5ec"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-gateway.yaml"
 
   claim G1

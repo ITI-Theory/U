@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/atlas-theory-4.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "atlas-theory-4" "The Field Atlas: Eleven dimensions and M-theory" document "BOOK"
-  source "Part2/book/field-atlas/theory/4-eleven-dimensions-m-theory.md" frozen "fb83825d" blob "63e79dfec92eec0df4d65642ee942a5eceb45062"
+  source "Part2/book/field-atlas/theory/4-eleven-dimensions-m-theory.md" frozen "4caff30d" blob "ae3a215230589735e5a68c3471d4c7d45d6d82c6"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/atlas-theory-4.yaml"
 
   claim E1

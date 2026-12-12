@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-course-ch13.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-course-ch13" "[T]-Theory: A Course, Eleven Dimensions" document "COURSE"
-  source "Part2/book/field-atlas-textbook/chapters/13-eleven-dimensions.md" frozen "0963c5d6" blob "41a976c95ee8e1bb0f52d192e247fbd4708e1d28"
+  source "Part2/book/field-atlas-textbook/chapters/13-eleven-dimensions.md" frozen "4caff30d" blob "7b40e51a673cd385580a65b1cd0bd51fb0457587"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-course-ch13.yaml"
 
   claim E1
