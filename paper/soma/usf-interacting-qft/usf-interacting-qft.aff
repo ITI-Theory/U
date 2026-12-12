@@ -6,7 +6,7 @@
 -- Translated from registry/affidavits/usf-interacting-qft.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "usf-interacting-qft" "Towards the Osterwalder–Schrader Axioms for the Interacting Universal Somatic Field: A Proof Programme under Hopfield Coupling" document "P15"
-  source "paper/soma/usf-interacting-qft/usf-interacting-qft.md" frozen "ffaa74d2" blob "2caec9d71a85aefd733a925a8fe127774a84db9f"
+  source "paper/soma/usf-interacting-qft/usf-interacting-qft.md" frozen "d175c2ee" blob "fd4ca1327a320fe415cc6184a6ef5b1a0597bf83"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/usf-interacting-qft.yaml"
 
   claim I1
@@ -64,7 +64,7 @@ affidavit "usf-interacting-qft" "Towards the Osterwalder–Schrader Axioms for t
     disposition "none"
 
   claim I7
-    quote "coupling reduces to a positive effective mass, checked in the programme's Lean" lines [235] kind ledger
+    quote "coupling reduces to a positive effective mass, checked in the programme's Lean" lines [244] kind ledger
     finding "the single-component theorem now compiles in the programme's model (TTLib.Papers.P15.below_critical, with kEff); USF_OSAxioms.lean does not have it yet, as section 3 says"
     confirmed label sourced
     ledger "TTLib/Papers/P15.lean (below_critical, kEff)"
