@@ -14537,6 +14537,17 @@ as for every document. One book first, read by the author, then the rest.
       exceeds the graviton bound of GWTC-3 (Abbott et al. 2021, arXiv:2112.06861: m_g <= 2.42e-23 eV/c^2, a range
       hbar c / (m_g c^2) above 8e15 m). And the check, proved: at k = 0 the response is Newton's 1/r. Each verdict Lean's
       (TTLib/Books/Physics/GravityJudge.lean, from ZoomJudge's ladder); a failed one reported as failed.
+      REGISTERED (12 Dec 17:4x, Copilot, before anything is run): Physics, QUANT-EXP-1 at scale (the finite-size scaling
+      "What Would Count as Progress" asks for; H-AL's Q3 and Q4). Landscapes: random Hopfield instances, n modes, W
+      symmetric with W_ij uniform in [-1, 1] (i < j), zero diagonal, b_i uniform in [0, 1], energy -1/2 e.We - b.e on
+      bitstrings; six per n (seeds 0-5); n = 6, 8, 10. Quantum: the paper's anneal (H(s) = (1-s) H_driver + s H_problem,
+      H_driver = -Gamma sum sigma_x, Gamma = 2, linear, from |+>^n), total time 10, dt 1/50; P_Q, the final probability
+      of the ground space (the states within 1e-9 of the minimum). Classical: the paper's Langevin (continuous, T =
+      0.02, dt 0.005, 6000 steps) from uniformly random bitstrings, 64 seeds; P_C, the fraction whose final state,
+      rounded at 1/2, is in the ground space. F1: the mean over landscapes of P_Q - P_C is positive at every n and grows
+      from n = 6 to n = 10. F2: at n = 10, P_Q > P_C on at least half the landscapes. books/T-Theory/physics/
+      q_scale.py writes TTLib/Books/Physics/Scaling.lean; the verdicts Lean's (ScalingJudge.lean); a failed one reported
+      as failed.
 
       REGISTERED (12 Dec 14:4x, Copilot, before anything is run; the author, 14:34: "keep going like this"). Physics,
       QUANT-EXP-1's contrast (P2's quantum experiment, paper/soma/quantum-soma-penrose/quantum_experiment.py, unchanged
