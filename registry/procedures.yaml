@@ -50,4 +50,5 @@ procedures:
   - { id: publishing, what: "a DOI, status or file changed in Dist/publishing.yaml; PAPERS.yaml its generated view", run: ["make generate", "make ttlib-check"], doc: docs/agent/HOWTO.md#publishing }
   - { id: ttlib-index, what: "where each TTLib id is cited: documents, lines, link targets; an unknown id fails (Lean)", run: ["make -C sherlock ttlib-index"], doc: docs/agent/HOWTO.md#ttlib }
   - { id: help, what: "a panel's help: its entry in registry/help.yaml (what, keys, cites, ask); its ? numbers the controls", run: ["make operator-generate"], doc: docs/agent/HOWTO.md#help }
+  - { id: penrose-lean, what: "Penrose's baseline equations graded proved/held/ours/missing against Mathlib, Physlib and ours; Lean checks every name and proof", run: ["make ttlib"], doc: docs/agent/HOWTO.md#penrose-lean }
   - { id: usm-bridge, what: "what the app shows (elevators, panels, help) written down and decided against TTLib in Lean", run: ["make -C sherlock usm-bridge"], doc: docs/agent/HOWTO.md#usm-bridge }

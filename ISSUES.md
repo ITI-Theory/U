@@ -10292,6 +10292,12 @@ map) build on TTLib's concepts; ISS-160 (the app as an interpreter) and ISS-139 
       count-typed caught (22 -> 23). Found with it: P20's table six positions off (fixed, `{{Level}}`), the booklet's
       "20-point" base space (21). Left: (2) constants in math; 45 candidates TTLib has no value for yet (the 15 domain
       books, 11 dimensions, sectors, movements); the Atlas's sectors and paths into TTLib.
+      (12 Dec 02:4x, Copilot) Typed counts: 0 wrong; 9 right but typed, the music model's eight modes, held for the
+      modes question (desk); 2 candidates, the Atlas's five sectors (with the sectors and paths into TTLib). New values:
+      `dimensions` (TTLib.Programme, the eleven summed from Chapters.MTheoryWeb.tDims) and `m-theory-dimensions` (`dim
+      .m11`): a sentence about M-theory cites M-theory's, and `t_to_m` proves the two equal; 29 sites cite them, the
+      levels and the domain books. The checker reads accepted readings first (a title's count is a name) and no longer
+      counts a cross-reference label (`@ch:eleven-dimensions`) as prose. Left: (2) constants in math.
 - [ ] TTLib 18. THE REGISTRY BLACKOUT (the author, 21:41: "rename the registry on a full build and see what breaks ...
       before a planned full build"): one command moves registry/ aside, runs the full build, lists what fails, restores
       it whatever happens; each failure is a reader of YAML that should read TTLib (the app's content reads usm.yaml until
@@ -14252,6 +14258,32 @@ as for every document. One book first, read by the author, then the rest.
       ADDENDUM (11 Dec, before G is run): epicentral distances in eta are floored at 0.1 km (the catalogue's location
       precision), so that two events at one epicentre do not give log10 eta = -infinity. Nothing else changes.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
+
+## ISS-178: The 4D baseline: Penrose's equations in Lean, the index, the book — OPEN
+{{Tags area.ttlib, area.books}}
+{{Fields date.created=2026-12-12, date.start=2026-12-12, date.end=, epic=ISS-132-big-bang}}
+
+**The author, 12 Dec 01:4x-02:1x**, on a search that said "virtually all" of Penrose's equations are missing from
+Mathlib and Physlib: a computed answer instead; then "i'd use the pdf ... our own definitive list"; "for the usm,
+imagine that its in 4d only, nothing new ... having the penrose equations all there would certainly help reinforce that
+viewpoint"; "its also likely a whole new book ... part of the course". Decided: a course companion, arranged by
+physics topic (not the book's order), named equations only in our own notation, Penrose cited per equation; no
+working steps, no copied figures (drawn from the maths instead); the title does not use his.
+
+- [x] The checklist (12 Dec 02:5x, Copilot): `TTLib/Penrose/InLean.lean` grades the catalogue's 61 key equations:
+      13 proved (our statement, the library's theorem; Lean checks the proof uses it), 19 held, 2 ours (Klein-Gordon's
+      dispersion), 27 missing; no row rests on `sorryAx`. `make ttlib` writes TTLib/data/penrose-lean.json
+      (TTLib/Tools/PenroseExport.lean). HOWTO `penrose-lean`.
+- [ ] The app's page: the 61 rows with their grades on the 4D-baseline side of the compare card.
+- [ ] `Equation.baseline` a dependent type: a [T] equation's baseline must be an id of the index (Lean refuses a
+      dangling one).
+- [ ] The full index from the PDF (pilot: chapter 21, 40 displays, 25 named, about 17 held; session file
+      penrose-pilot-ch21.yaml, private): every chapter's named equations, our LaTeX, section and page; steps counted only.
+- [ ] Freebies for Physlib (after checking upstream): the full Pauli product, the γ anticommutator, a Bell state,
+      Boltzmann's S = k log Ω, Born's density; de Broglie, Planck's E = hν and his law with its two limits. The author
+      vouches and opens the pull requests (desk).
+- [ ] The book: "The 4D Baseline: standard physics, checked in Lean" (working title), a course companion in
+      `TTLib/Books/Works.lean`, after the Gateway frame.
 
 ## ISS-177: Low-level claims audited against Lean and outside libraries — OPEN
 {{Tags area.sherlock, area.ttlib}}

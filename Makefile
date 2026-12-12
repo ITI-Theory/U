@@ -148,10 +148,14 @@ lean-seq:
 ttlib:
 	LEAN_NUM_THREADS=2 lake build TTLib.Equations TTLib.Concepts TTLib.Observations TTLib.History TTLib.Papers.Registry TTLib.Books.Series TTLib.Books.Works
 	LEAN_NUM_THREADS=2 lake env lean TTLib/Tools/DataExport.lean
+	LEAN_NUM_THREADS=2 lake build TTLib.Penrose.InLean
+	LEAN_NUM_THREADS=2 lake env lean TTLib/Tools/PenroseExport.lean
 
 ttlib-check:
 	LEAN_NUM_THREADS=2 lake build TTLib.Equations TTLib.Concepts TTLib.Observations TTLib.History TTLib.Papers.Registry TTLib.Books.Series
 	TTLIB_OUT=bld/ttlib/check LEAN_NUM_THREADS=2 lake env lean TTLib/Tools/DataExport.lean
+	LEAN_NUM_THREADS=2 lake build TTLib.Penrose.InLean
+	TTLIB_OUT=bld/ttlib/check LEAN_NUM_THREADS=2 lake env lean TTLib/Tools/PenroseExport.lean
 	diff -rq TTLib/data bld/ttlib/check || \
 	  (echo "TTLib/data is stale: run make ttlib and commit it"; exit 1)
 	$(PYTHON) paper/scripts/papers_view.py --check

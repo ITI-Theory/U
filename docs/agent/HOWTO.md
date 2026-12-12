@@ -292,6 +292,18 @@ the mark), `make -C sherlock media` (every code decoded, Lean decides; all on on
 In running text the build sets the symbol in the mark's face (IBM Plex Serif Medium; lib/format/ttlib.lua, from
 media.json; headings, code and maths plain): write `[T]-Theory` as it is, never a macro.
 
+## penrose-lean: which of Penrose's equations the libraries hold (TTLib.Penrose.InLean)
+
+Each baseline equation (`TTLib.Penrose.all`, the catalogue registry/catalogues/penrose-road-to-reality.yaml) has a row in
+`TTLib/Penrose/InLean.lean`: `proved` (our statement, proved there by the library theorem it names; Lean checks the
+proof uses it), `held` (the library's declaration, with what it states), `ours` (our Lean, in no library: what could
+go upstream) or `missing` (with why). Every name is written with double backticks (a wrong name does not compile) and
+nothing named may rest on `sorryAx`. To grade a row: find the declaration in `.lake/packages/mathlib` or `physlib`
+(Physlib is a module-system package: a theorem outside its file's `public section` is private, so cite the public one
+it rests on), then `make ttlib` (it builds the module and writes TTLib/data/penrose-lean.json). The module imports
+Physlib, so TTLib's root does not import it (OSforGFF's `SpaceTime` clashes). A theorem's body is read with
+`value? (allowOpaque := true)` (plain `value?` returns none for theorems in Lean 4.33).
+
 ## publishing: change a DOI, a status or a file (Dist/publishing.yaml)
 
 Dist/PAPERS.yaml is generated, edited by nobody (ISS-141 box 9): what each paper and book is comes from TTLib
