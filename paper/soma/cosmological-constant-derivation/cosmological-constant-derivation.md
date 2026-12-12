@@ -369,7 +369,7 @@ The Physics book registered tests of this paper's numbers before deciding them i
   (with the three supernova samples). This paper's falsifier, 5$\sigma$, is not met; three of the four pass
   3$\sigma$.
 - **The zoom's equal steps.** Held to the lengths of the dial's own levels (TTLib), the ladder
-  $\log_{10} L(\sigma) = -34.79 + 3.0465\,\sigma$ fits four of the 21 levels within two decades: the two ends, which
+  $\log_{10} L(\sigma) = -34.79 + 3.0465\,\sigma$ fits four of the {{Val levels}} levels within two decades: the two ends, which
   it fits by construction, the string boundary and the compact objects. The levels' lengths rise at 2.69 decades a
   step, 11.6% below the ladder's, unevenly: seventeen decades in the one step from the string boundary to the nucleus.
   A ladder of equal steps between fixed ends has its step fixed by the ends, so the step carries nothing beyond

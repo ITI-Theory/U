@@ -1275,7 +1275,7 @@ borrow certainty from one another.
 The Physics book registered a test of the zoom before deciding it in Lean (`TTLib.Books.Physics.ZoomJudge`):
 
 - **The zoom's equal steps.** Held to the lengths of the dial's own levels (TTLib), the ladder
-  $\log_{10} L(\sigma) = -34.79 + 3.0465\,\sigma$ fits four of the 21 levels within two decades: the two ends, which
+  $\log_{10} L(\sigma) = -34.79 + 3.0465\,\sigma$ fits four of the {{Val levels}} levels within two decades: the two ends, which
   it fits by construction, the string boundary and the compact objects. The levels' lengths rise at 2.69 decades a
   step, 11.6% below the ladder's, unevenly: seventeen decades in the one step from the string boundary to the nucleus.
   A ladder of equal steps between fixed ends has its step fixed by the ends, so the step carries nothing beyond
