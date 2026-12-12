@@ -473,6 +473,51 @@ The chapter's lesson for the programme is a small correction with a large conseq
 | At critical damping the memory time is $1/(kv)$: the cheatsheet's $\tau_m$ is this special case. | `kernel-verified` | `Slowing.lean` |
 | As the mass vanishes, $r/m^2 \to 1/\gamma$: memory time $\propto \xi^2$, dynamic exponent $z = 2$ (mean-field model A). | `kernel-verified` | `Slowing.lean`; Hohenberg and Halperin |
 
+# The Interacting Field at Its Critical Coupling
+
+The programme's field theory has a boundary, and the book has located it paper by paper. P14 imports a theorem: the Gaussian free field of every positive mass satisfies the five Osterwalder–Schrader axioms, from which a relativistic quantum field theory can be reconstructed [@osterwalder1973]. The programme's free field inherits them only through an identification, the master equation's propagator with the free field's covariance, which the Lean model keeps as an explicit assumption: kernel-verified in that context, not outright `derived-under-assumptions`. P15 then couples the modes through the Hopfield matrix and asks what survives. For a single component the coupling is quadratic, and its effect is a shift of the mass,
+
+$$k_{\mathrm{eff}}^2 = k^2 - \kappa W,$$
+
+so below the critical coupling $\kappa_c = k^2/W$ the interacting field is a free field with a smaller mass, and the axioms follow from P14's, again in a context: that the interacting measure is that free field (`TTLib.Papers.P15`, `Reduction`) `derived-under-assumptions`. Above $\kappa_c$ the squared mass is negative and the action has no minimum; P15's claim that the field there "settles into an attractor" is refuted in its Lean model, because there is nothing to settle into `kernel-verified`.
+
+This chapter looks at the critical coupling itself, where the two regimes meet. It is the place the programme cares about most: its thresholds, its trauma basin, its phase transition all live there. It is also, as the proofs show, exactly where its proofs stop.
+
+## The approach to the critical coupling
+
+The squared mass closes linearly in the distance to the critical coupling,
+
+$$k^2 - \kappa W = W(\kappa_c - \kappa),$$
+
+which Lean proves (`TTLib.Books.Physics.Critical`, `cGap`) `kernel-verified`. The correlation length, $\xi = 1/k_{\mathrm{eff}}$, therefore grows as $(\kappa_c - \kappa)^{-1/2}$: the correlation-length exponent is $\nu = 1/2$, the mean-field value. The previous chapter showed that the damped field's memory time grows as the square of the correlation length. Joined, the two give the memory time's divergence at the critical coupling, and Lean proves it directly: with damping $\gamma$ and speed $v$,
+
+$$\lim_{\kappa\to\kappa_c^-} (\kappa_c - \kappa)\,\tau(\kappa) = \frac{\gamma}{W v^2},$$
+
+so the memory time diverges as $(\kappa_c - \kappa)^{-1}$ (`cMemory`) `kernel-verified`. In the language of critical phenomena, $z\nu = 2 \cdot \tfrac12 = 1$. As the coupling approaches its critical value, the field remembers longer without bound, and it does so at a rate fixed by three named quantities: the damping, the coupling's strength and the field's speed.
+
+## Where the proofs stop
+
+The free-field theorem that P14 imports holds for every positive mass. Its Lean statement carries the hypothesis as an instance, $0 < k_{\mathrm{eff}}$, and P15's reduction passes it on. At $\kappa_c$ the hypothesis fails: the mass is zero, the exponential clustering that the fifth axiom describes has rate zero, and the correlation length is infinite. Nothing in the programme's proof surface speaks about the field at its critical coupling or beyond it. This is not a gap in the proofs. It is their content: the reduction says that below threshold the interacting field is a free field in disguise, and a free field has no threshold behaviour except the approach to it computed above `derived-under-assumptions`.
+
+So the programme's field theory, as proved, contains the approach to a transition and not the transition. To go further it needs a term that the single-component model lacks. Above $\kappa_c$ the quadratic action is unbounded below; physics stabilises it with a quartic term, $\lambda\phi^4$, and then the critical point is that of the $\phi^4$ theory. That changes the exponents. Mean-field values hold above four dimensions; in three, fluctuations move them to the Wilson–Fisher fixed point, with a correlation-length exponent near 0.63, not one half [@wilson1971rg]. And it changes the mathematics. The $\phi^4$ theory has been constructed rigorously, satisfying the Osterwalder–Schrader axioms, in two and three Euclidean dimensions [@glimm1987quantum]; in four it is trivial at its critical point, its scaling limit a free field [@aizenman2021marginal]. P15's ultraviolet and infinite-volume obligations are therefore not open problems of a new kind. They are the constructive field theory programme itself, solved below four dimensions and closed, negatively, at four.
+
+## What this means for the programme
+
+Three consequences follow, each sharper than the paper's own statement.
+
+First, the programme's thresholds are, in its proved form, mean-field thresholds. The exponents $\nu = 1/2$ and $z = 2$ are what the equation gives; a level whose measured transitions show other exponents is not described by this equation without fluctuations or a quartic term `derived-under-assumptions`.
+
+Second, the regime the programme calls the trauma basin requires the quartic term. Without it there is no basin, only an instability; with it there are two minima for a single component, and the basin is the broken-symmetry phase of $\phi^4$. That is a well-defined model with known physics: domain walls, hysteresis, nucleation. Its use for trauma is a modelling hypothesis, and it is a better one than a quadratic action can support `open-hypothesis`.
+
+Third, the critical point is where the programme's measurable predictions are strongest. The memory time's divergence as $(\kappa_c - \kappa)^{-1}$ is a prediction about time series: as a system approaches its threshold, its recovery from small perturbations slows in proportion to the inverse distance. This is the early-warning signal of the previous chapter with its exponent named. It is the natural test for the clinical books, and for this one a reason to say plainly that the interesting physics is at the boundary of what has been proved.
+
+## Ledger
+
+| Claim | Label | Source |
+|---|---|---|
+| Below $\kappa_c$ the squared mass closes linearly, $k^2 - \kappa W = W(\kappa_c - \kappa)$: $\xi \propto (\kappa_c - \kappa)^{-1/2}$. | `kernel-verified` | `Critical.lean` |
+| With damping, $(\kappa_c - \kappa)\,\tau \to \gamma/(Wv^2)$: the memory time diverges as $(\kappa_c - \kappa)^{-1}$. | `kernel-verified` | `Critical.lean` |
+
 # Quantum, Biological, and Symmetry-Broken Regimes
 
 At organism scale, the USF programme is not primarily a cosmology. It is a dynamical model of body--brain affect, using a field vocabulary to represent sub-perceptual persistence and thresholded awareness. The finite model is Hopfield-like: the system has a state vector, a coupling matrix, an energy landscape, and attractor basins. That vocabulary is familiar to physicists because it resembles spin-glass and associative-memory models. The novelty is the interpretation of the state components as affective and somatic modes `derived-under-assumptions`.
@@ -737,6 +782,8 @@ The third decisive document would be a measured perturbation experiment at organ
 | Overdamped, the memory time $1/r$ lies between $\gamma/(2m^2)$ and $\gamma/m^2$. | `kernel-verified` | `Slowing.lean` |
 | At critical damping the memory time is $1/(kv)$: the cheatsheet's $\tau_m$ is this special case. | `kernel-verified` | `Slowing.lean` |
 | As the mass vanishes, memory time grows as $\xi^2$: dynamic exponent $z = 2$ (mean-field model A). | `kernel-verified` | `Slowing.lean`; Hohenberg and Halperin |
+| Below $\kappa_c$ the squared mass closes linearly, $k^2 - \kappa W = W(\kappa_c - \kappa)$. | `kernel-verified` | `Critical.lean` |
+| With damping, the memory time diverges as $(\kappa_c - \kappa)^{-1}$ at the critical coupling. | `kernel-verified` | `Critical.lean` |
 
 ## The ledger against the model {.unnumbered}
 
