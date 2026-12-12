@@ -14378,6 +14378,11 @@ as for every document. One book first, read by the author, then the rest.
       damping (the cheatsheet's tau_m = 1/(kv) is that special case), r/m^2 -> 1/gamma as m -> 0 (critical slowing
       down, z = 2, mean-field model A; hohenberg1977dynamic). Handed on as a prediction for the clinical and psychiatric
       books: autocorrelation time rises before a threshold (scheffer2009early). Ledger 34 agree. 17,600 words.
+      (12 Dec 15:xx, Copilot) "The Interacting Field at Its Critical Coupling" (Critical.lean): k^2 - kappa W =
+      W(kappa_c - kappa) (nu = 1/2); with damping (kappa_c - kappa) tau -> gamma/(W v^2) (memory diverges, z nu = 1).
+      The OS proofs need k_eff > 0, so they stop at kappa_c: the programme proves the approach to a transition, not
+      the transition; the trauma basin needs a quartic term (phi^4: constructed in 2, 3 dimensions, glimm1987quantum;
+      trivial in 4, aizenman2021marginal). Ledger 36 agree. 18,600 words.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-178: The 4D baseline: Penrose's equations in Lean, the index, the book — OPEN
