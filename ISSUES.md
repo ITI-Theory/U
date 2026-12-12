@@ -14274,7 +14274,10 @@ working steps, no copied figures (drawn from the maths instead); the title does 
       13 proved (our statement, the library's theorem; Lean checks the proof uses it), 19 held, 2 ours (Klein-Gordon's
       dispersion), 27 missing; no row rests on `sorryAx`. `make ttlib` writes TTLib/data/penrose-lean.json
       (TTLib/Tools/PenroseExport.lean). HOWTO `penrose-lean`.
-- [ ] The app's page: the 61 rows with their grades on the 4D-baseline side of the compare card.
+- [x] The app (12 Dec 03:xx, Copilot): with [T] off (the 4D view), the morphism wall shows each level's share
+      ("IN LEAN · 16 OF 24 HERE · 34 OF 61 OF PENROSE'S KEY EQUATIONS") and each equation with its grade; the cheat
+      sheet lists them with their Lean names. generate.py `baselineLean` from penrose-lean.json; `npm run
+      check:baseline` (shown in 4D, hidden with [T] on; screenshot bld/baseline/).
 - [ ] `Equation.baseline` a dependent type: a [T] equation's baseline must be an id of the index (Lean refuses a
       dangling one).
 - [ ] The full index from the PDF (pilot: chapter 21, 40 displays, 25 named, about 17 held; session file

@@ -10,7 +10,7 @@ import { createUscDesk } from './usc-desk.js';
 import { updateStereo } from './stereo-depth.js';
 import { displayName } from './names.js';
 import * as THREE from 'three';
-import { leanTowers, scribeIndex, levelFigures, currents as currentsData } from './generated/app-data.js';
+import { leanTowers, scribeIndex, levelFigures, currents as currentsData, baselineLean } from './generated/app-data.js';
 import { createCurrents } from './currents.js';
 import { createDomains } from './domains.js';
 import { levels as registryLevels, paths as registryPaths, models as registryModels, eras as registryEras, lenses as registryLenses, coverage as registryCoverage, zSplash, zSplashTitle, sourceResolver, examples as registryExamples, questions as registryQuestions, reading as registryReading, concepts as registryConcepts, reminders as registryReminders } from './generated/app-data.js';
@@ -1745,6 +1745,7 @@ const wallState = document.querySelector('#wall-state');
 const wallDynamics = document.querySelector('#wall-dynamics');
 const wallLevelLaw = document.querySelector('#wall-level-law');
 const wallDimensions = document.querySelector('#wall-dimensions');
+const wallBaseline = document.querySelector('#wall-baseline');
 const wallStatus = document.querySelector('#wall-status');
 const brecvemaButton = document.querySelector('#brecvema');
 const cheatSheetBadge = document.querySelector('#cheat-sheet-badge');
@@ -2185,6 +2186,45 @@ function renderCanonicalExpansion() {
   }
 }
 
+// The 4D view's wall: how much of this level's standard physics Lean holds, each equation with its grade.
+function renderWallBaseline(plate) {
+  const rows = baselineLean.byLevel?.[plate.id] ?? [];
+  wallBaseline.hidden = state.tTheory || !rows.length;
+  wallBaseline.replaceChildren();
+  if (wallBaseline.hidden) return;
+  const c = baselineLean.counts;
+  const head = document.createElement('p');
+  head.className = 'wall-baseline__head';
+  head.textContent = `IN LEAN · ${rows.filter(r => r.grade !== 'missing').length} OF ${rows.length} HERE · `
+    + `${c.proved + c.held + c.ours} OF ${c.rows} OF PENROSE'S KEY EQUATIONS`;
+  const list = document.createElement('ul');
+  for (const r of rows) {
+    const li = document.createElement('li');
+    const chip = document.createElement('span');
+    chip.className = `wall-baseline__grade grade-${r.grade}`;
+    chip.textContent = r.grade.toUpperCase();
+    li.title = r.grade === 'missing' ? r.note : `${r.library}: ${r.decl}`;
+    li.append(chip, ` ${r.name} §${r.section}`);
+    list.append(li);
+  }
+  wallBaseline.append(head, list);
+}
+
+// The physics baseline in Lean (TTLib/Penrose/InLean.lean): Penrose's key equations at this level, each with its grade
+// (proved here by a library theorem, held by Mathlib or Physlib, ours, or missing). Shown when [T] is off: the 4D view.
+function addBaselineLean(container, sheet) {
+  const rows = baselineLean.byLevel?.[sheet.id] ?? [];
+  if (!rows.length) return;
+  const c = baselineLean.counts;
+  const held = rows.filter(r => r.grade !== 'missing').length;
+  addLedgerLine(container, 'IN LEAN', `${held} of ${rows.length} of Penrose's key equations at this level `
+    + `(all levels: ${c.proved + c.held + c.ours} of ${c.rows})`);
+  for (const r of rows) {
+    addLedgerLine(container, `${r.grade.toUpperCase()} §${r.section}`,
+      r.grade === 'missing' ? `${r.name}: ${r.note}` : `${r.name}: ${r.library} ${r.decl}`);
+  }
+}
+
 function addLedgerLine(container, key, value) {
   const line = document.createElement('p');
   if (key) {
@@ -2399,6 +2439,16 @@ function renderCheatSheetLedger(sheet, edge) {
       addLedgerLine(block, 'ID', sheet.renderer?.id ?? 'placeholder');
       addLedgerLine(block, 'STATUS', registryCoverage.available_renderer_ids.includes(sheet.renderer?.id) ? 'IMPLEMENTED' : 'PLACEHOLDER');
     }
+    cheatSheetLedger.append(block);
+  }
+  // The 4D view: standard physics at this level, and how much of it Lean holds (shown whenever [T] is off).
+  if (!state.tTheory && baselineLean.byLevel?.[sheet.id]?.length) {
+    const block = document.createElement('section');
+    block.className = 'cheat-ledger-section';
+    const heading = document.createElement('h3');
+    heading.textContent = 'PHYSICS BASELINE IN LEAN';
+    block.append(heading);
+    addBaselineLean(block, sheet);
     cheatSheetLedger.append(block);
   }
 }
@@ -2896,6 +2946,7 @@ function updateScaleReadout() {
     ? equationToLatex(baselineEquation(plate))
     : plate.equation;
   wallLevelLaw.dataset.tex = isFeeling ? 'G_R\\ast J\\;\\Rightarrow\\;\\text{causal response}' : isHuman ? '\\operatorname{Spec}(X)=\\text{integrated organization}' : '\\text{physics baseline at selected scale}';
+  renderWallBaseline(plate);
   wallDimensions.replaceChildren();
   wallDimensions.append('SOURCE: ');
   if (plate.resolved_sources?.[0]) appendSourceLink(wallDimensions, plate.resolved_sources[0]);

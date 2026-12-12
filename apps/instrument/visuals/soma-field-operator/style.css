@@ -294,6 +294,15 @@ body.t-theory-off .equation-wall .equation-notes span:nth-child(2) { display: no
 .equation-block { display: flex; align-items: center; min-height: 58px; margin: 0 0 16px; padding: 12px 0; border-top: 1px solid rgba(234,245,255,.16); color: #d7e8f6; font-size: 18px; overflow-wrap: anywhere; }
 .equation-block.primary { min-height: 72px; color: var(--cyan); border-top: 2px solid var(--cyan); font-size: 27px; }
 .equation-block .katex-display { margin: 0; width: 100%; overflow-x: auto; overflow-y: hidden; }
+.wall-baseline { margin: 0 0 14px; padding: 10px 0 0; border-top: 1px solid rgba(234,245,255,.16); font: 400 11px/1.4 'Space Mono', monospace; color: #d7e8f6; max-height: 220px; overflow-y: auto; }
+.wall-baseline__head { margin: 0 0 8px; color: var(--cyan); font-weight: 700; }
+.wall-baseline ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 18px; }
+.wall-baseline li { margin: 0 0 4px; break-inside: avoid; }
+.wall-baseline__grade { display: inline-block; min-width: 62px; padding: 0 4px; border: 1px solid currentColor; font-size: 10px; text-align: center; }
+.wall-baseline__grade.grade-proved { color: #7cf2a5; }
+.wall-baseline__grade.grade-held { color: #7cc8f2; }
+.wall-baseline__grade.grade-ours { color: #f2d27c; }
+.wall-baseline__grade.grade-missing { color: #f27c9a; }
 .equation-block .katex { font-size: 1em; }
 .equation-notes { display: grid; gap: 8px; margin-top: 24px; padding-top: 15px; border-top: 1px solid rgba(255,59,206,.35); color: var(--pink); font: 700 10px/1.35 'Space Mono', monospace; }
 .field-note { position: fixed; right: 24px; bottom: 20px; margin: 0; color: rgba(234,245,255,.7); font-size: 10px; text-align: right; }
