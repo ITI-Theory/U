@@ -14230,7 +14230,14 @@ as for every document. One book first, read by the author, then the rest.
             W1 refuted (Linthal), W2 holds, W3 holds as registered (Linthal's maximum is not a peak); holds: Walenstadt's
             fill more than four times Glarus's. The places written seismologically (the Glarus thrust; Urnerboden 2017,
             Elm 2020 from chapter K's catalogue). Next to register: a temporary station on the Klöntalersee's delta.
-      - [ ] E, the Earth's operator: the elastic, attenuating Green's tensor, from the 1D case to the Earth.
+      - [x] E, the Earth's operator: the elastic, attenuating Green's tensor, from the 1D case to the Earth.
+            (12 Dec 06:xx, Copilot; registered c9f06b24) Proved (EJudge): E0a Klein-Gordon without mass does not
+            disperse; E0b with mass its group velocity (proved as dω/dk) rises with k. Data (e_dispersion.py,
+            Dispersion.lean; N's records, 0.05-0.1 Hz): E1 holds (47 s, SNR 105), E2 holds (2.85 against 2.73 km/s,
+            two samples): normal dispersion, the layered crust's, the reverse of the Klein-Gordon form's. The thesis'
+            "same operator at every scale" corrected: the same grammar, the level's own operator. Next to register: a
+            dispersion curve (FTAN) and attenuation from the same noise.
+            K, W and E done: Geophysics' thesis-length chapters complete.
       (11 Dec 22:5x, Copilot) S, N and G done, each registered before it was run, decided in Lean (Protocol, NoiseJudge,
       GapJudge): S1, S2 hold, S3 refuted; N1-N3 hold (2.73 km/s, one-sided); G1, G2 refuted (the predicted direction,
       not significant). The outlook "Living, Not Thinking" ends the conclusion. The book: 36 ledger rows agree, 0

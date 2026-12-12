@@ -633,6 +633,47 @@ The basin answers, and it answers as the propagator says it should: a resonance 
 
 The Klöntalersee has no station on its shore, so its case remains a prediction: a lake in a glacial trough, whose sediments should ring at a frequency set by their thickness. A temporary instrument on the lake's delta for a few days would measure it. That is the next registration for this chapter, and its answer, unlike the paper's image of a valley as an instrument, could come out wrong.
 
+# The Earth's Operator: From One Dimension to the Crust
+
+The book's formal core began with the simplest Green's function there is, a source on a line answering through the one-dimensional wave equation (chapter "Checked"). The Earth is not a line. This chapter asks which operator the Earth's answer actually comes from, and tests the programme's own candidate against it. The test was registered before it was computed (commit `c9f06b24`).
+
+## From the line to the Earth
+
+In a homogeneous, isotropic elastic solid the Green's function is a tensor, Stokes's solution of 1849: a point force radiates a compressional wave and a shear wave, each spreading as $1/r$ in the far field, with radiation patterns set by the force's direction [@aki2002quantitative]. Real rock adds two things. It absorbs: a wave of frequency $f$ travelling a distance $r$ at speed $v$ loses amplitude by $e^{-\pi f r / Q v}$, with $Q$ the rock's quality factor. And it is not homogeneous: the crust stiffens with depth, from soft sediments at the surface to granite and gneiss below. A free surface on top of such a structure traps energy in surface waves, and because waves of longer period reach deeper and faster rock, surface waves of different periods travel at different speeds. They disperse.
+
+## The programme's candidate
+
+The programme's master equation in time is the Klein-Gordon equation, $\left(\frac{1}{v^2}\partial_t^2 - \nabla^2 + m^2\right)\Phi = -J$ (TTLib's `master-klein-gordon`). A plane wave solves it exactly when $\omega = v\sqrt{k^2 + m^2}$ (`Fishing.KleinGordon.dispersion`). Two things follow, both proved in Lean (`TTLib.Books.Geophysics.EJudge`).
+
+- **E0a.** Without mass every wavenumber travels at $v$: the equation does not disperse `kernel-verified`.
+- **E0b.** With mass the group velocity is the derivative $d\omega/dk = v k / \sqrt{k^2 + m^2}$, and it rises with $k$: in the Klein-Gordon form, higher frequencies travel faster `kernel-verified`.
+
+A crust that stiffens with depth does the opposite: lower frequencies travel faster. That is called normal dispersion, and it gives a sharp question for the Swiss data: in which order do the speeds come?
+
+## The registered test
+
+Chapter N retrieved the Green's function between the stations MUTEZ, in the Jura foothills, and PANIX, in the Grisons, 134 kilometres apart, from a month of noise in the band 0.1-0.2 Hz (periods of 5 to 10 seconds): an arrival at 49 seconds, 2.73 kilometres per second. The same records, processed in exactly the same way in the band 0.05-0.1 Hz (periods of 10 to 20 seconds), test the order.
+
+- **E1.** At 10-20 seconds the stack has a causal arrival in the 2.0-4.0 km/s window with a signal-to-noise ratio above 5.
+- **E2.** It travels faster than the 5-10 second arrival: normal dispersion, the reverse of the Klein-Gordon form's ordering.
+
+The analysis is `books/T-Theory/geophysics/e_dispersion.py`; it reproduces chapter N's band first, then runs the longer one, and writes both into Lean.
+
+## What the test found
+
+| Band | Periods | Arrival | Signal to noise | Group velocity |
+|---|---|---|---|---|
+| 0.1-0.2 Hz | 5-10 s | 49 s | 55 | 2.73 km/s |
+| 0.05-0.1 Hz | 10-20 s | 47 s | 105 | 2.85 km/s |
+
+The first row reproduces chapter N exactly. **E1 holds**: at the longer periods the Green's function emerges even more clearly. **E2 holds**: the longer periods arrive two seconds earlier, at 2.85 against 2.73 kilometres per second `empirical-result`. The records are sampled once a second, so the difference is two samples. It is small, and its sign is the one a layered crust gives, and the opposite of the Klein-Gordon form's.
+
+## What the result means
+
+For the thesis this is a correction of its strongest phrase. The programme says the same operator acts at every scale. At the scale of the Swiss crust, at periods of seconds, the operator that the data follow is the layered elastic one: it disperses normally, because its rock stiffens with depth. The master equation's Klein-Gordon form disperses the other way, and a mass term cannot stand in for the Earth's layering `interpretive`. What does recur across scales is the grammar the book has used throughout: a source, a medium, a Green's function, a response read at a receiver. The operator inside the grammar is the level's own, and here it is the seismologist's.
+
+The test is a first point on a curve. Seismologists measure dispersion across many periods at once and invert the curve for the crust's velocity with depth; attenuation enters the same operator as an imaginary part of the speed and can be measured from the same noise. Both are the next registrations for this chapter. They would turn the book's last claim about the Earth's operator from a sign into a profile.
+
 # Geological Memory, Inversion, and Tests
 
 Geologists have always worked with memory. A bedding plane, an unconformity, a metamorphic fabric, a fault gouge, a pseudotachylyte vein, a coral terrace, a displaced channel, a turbidite, a varve, a speleothem, a thermochronological age, a palaeomagnetic direction, a cosmogenic exposure date: each is a present trace from which a past state is inferred. Seismologists do the same with waveforms. A seismogram is not the earthquake; it is the medium's recorded response to the earthquake. Geophysics is therefore already an art of reading memory through a propagator.
@@ -856,6 +897,8 @@ Nothing in that example makes the planet conscious, and the book claims nothing 
 | W0: a soft layer of thickness $h$ and shear velocity $v$ over rock first resonates at $f_0 = v/(4h)$, and a thicker layer lower. | `kernel-verified` | `TTLib.Books.Geophysics.WJudge`; chapter "Glarus and the Linth Valley" |
 | W1 fails: Linthal shows no H/V peak above 2. W2 holds: the rock station at Linth-Limmern has none. W3 holds as registered: the peak frequency falls downstream (Linthal's maximum is not a peak). | `empirical-result` | Registered, commit `c2fab7a5`; [@nakamura1989method; @sesame2004guidelines]; chapter "Glarus and the Linth Valley" |
 | Glarus and Walenstadt resonate clearly (H/V 3.0 at 2.43 Hz, 4.9 at 0.56 Hz): by the quarter-wavelength law the fill at Walenstadt is more than four times thicker. | `empirical-result` | Chapter "Glarus and the Linth Valley" |
+| E0: the master equation in time (Klein-Gordon) does not disperse without mass; with mass its group velocity $v k/\sqrt{k^2 + m^2}$ rises with $k$, higher frequencies faster. | `kernel-verified` | `TTLib.Books.Geophysics.EJudge`; chapter "The Earth's Operator" |
+| E1 and E2 hold: between MUTEZ and PANIX the 10-20 s arrival emerges (SNR 105) and travels faster (2.85 km/s) than the 5-10 s one (2.73 km/s): normal dispersion, the layered crust's, the reverse of the Klein-Gordon form's. | `empirical-result` | Registered, commit `c9f06b24`; chapter "The Earth's Operator" |
 | S1 holds: with the completeness magnitude by $b$-value stability, Switzerland's $b$ (0.943) is above the first test's. | `empirical-result` | Registered, commit `dff47425`; chapter "How Much the Verdicts Depend on the Protocol" |
 | S2 holds: declustering moves Switzerland's $b$ by less than 0.1. | `empirical-result` | [@gardner1974sequence]; chapter "How Much the Verdicts Depend on the Protocol" |
 | S3 fails: under $b$-value stability the Valais stays above the foreland but the intervals overlap. | `empirical-result` | Chapter "How Much the Verdicts Depend on the Protocol" |

@@ -10,6 +10,7 @@ import TTLib.Books.Geophysics.NoiseJudge
 import TTLib.Books.Geophysics.GapJudge
 import TTLib.Books.Geophysics.KJudge
 import TTLib.Books.Geophysics.WJudge
+import TTLib.Books.Geophysics.EJudge
 
 /-!
 # Geophysics · the Fractal Thesis's book
@@ -19,7 +20,7 @@ programme's Lean as stated there (`type_of%`), or to the books' common claims; o
 readings, hypotheses and sourced results the model does not record.
 
 Source: `books/T-Theory/geophysics/book-geophysics.md`. Cites, no longer reprints: P16, P11, P1, P3, P20 and the
-seismic-propagation anchor paper (P4's claims). Its own tests: `Geophysics.Formal`, `Geophysics.Data`, `Geophysics.NoiseJudge`, `Geophysics.Protocol`, `Geophysics.GapJudge`, `Geophysics.KJudge`, `Geophysics.WJudge`.
+seismic-propagation anchor paper (P4's claims). Its own tests: `Geophysics.Formal`, `Geophysics.Data`, `Geophysics.NoiseJudge`, `Geophysics.Protocol`, `Geophysics.GapJudge`, `Geophysics.KJudge`, `Geophysics.WJudge`, `Geophysics.EJudge`.
 -/
 
 namespace TTLib.Books.Geophysics
@@ -202,6 +203,10 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], WJudge.cW2),
    ([empiricalResult], WJudge.cW3),
    ([empiricalResult], WJudge.cGlarus),
+   ([kernelVerified], EJudge.cNoMass),
+   ([kernelVerified], EJudge.cRises),
+   ([empiricalResult], EJudge.cE1),
+   ([empiricalResult], EJudge.cE2),
    ([empiricalResult], Protocol.cS1),
    ([empiricalResult], Protocol.cS2),
    ([empiricalResult], Protocol.cS3Stability),
