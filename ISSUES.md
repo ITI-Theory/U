@@ -14298,8 +14298,10 @@ as for every document. One book first, read by the author, then the rest.
             data, public. (2) Space-time ETAS: chapter K's named next test, and soma-geophysics' prediction 3, the
             aftershocks' spatial Yukawa decay, on the Swiss catalogue. (3) Folding: Biot's buckling law (fold
             wavelength from layer thickness and viscosity contrast) against measured Alpine folds; the G2 reading
-            interpretive. (4) The Klöntalersee, a registered field protocol for a temporary station on the delta
-            (AUTHOR, the desk: he camps there). (5) The muscle-twitch metaphor quoted in "Living, Not Thinking".
+            interpretive.
+            CUT (the author, 15:48: "you got it"; "chaper W definely stays"): the Klöntalersee field protocol, the
+            campsite as a resonator, the muscle-twitch metaphor: the chats' personal Glarus thread, not the book's. The
+            3D terrain is the USM's (done there).
       - [ ] C, the crust's memory measured (H-AL's golden nugget). REGISTERED (12 Dec 15:5x, Copilot, before any waveform
             is fetched; station and rain gauge chosen from metadata only). Theory: the programme's memory kernel K(t) =
             K0 e^(-t/tau) as a response, dv/v = (rain * K)(t), the master grammar response = G * source. Data: CH.WGT
