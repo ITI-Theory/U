@@ -302,6 +302,28 @@ The chats asked for a tool, a Lean plugin for string diagrams, so that diagrams 
 | Classical coupling through a block is a direct sum (32), not a tensor product (256). | `derived-under-assumptions` | `Rosetta.cDyadic`; `FieldAxioms.lean` §9 |
 | Mathlib's string diagram widget can draw `SomaCategory`'s processes once it is a monoidal category. | `open-hypothesis` | `Mathlib.Tactic.Widget.StringDiagram` |
 
+# A Winding Number That Is a Theorem
+
+The Categorical Soma Field Theory has a second half. `FieldAxioms.lean` gives every state a winding number, a topological charge, and asserts that smooth processes cannot change it: THERAPY-2, which says a trauma with non-zero winding cannot be resolved by any smooth intervention, and its categorical form, a winding functor that every smooth process preserves. Both are axioms. The winding number lives in an opaque type, not in the integers; smoothness is an opaque predicate; the state is opaque. Nothing in the file says what winds, so the axioms can be neither checked nor refuted (`TopologicalTraumaRequiresTopologicalIntervention`, `QuantumTunnelingChangesWindingNumber` and `WindingFunctorPreservesTopology`, all in `FieldAxioms.lean`). This chapter proves the mathematics the axioms gesture at, on the simplest carrier that has it. `kernel-verified`
+
+The carrier is a closed loop of phases. Put $N$ sites in a ring, give each a phase on a clock of $m$ ticks, and record each phase as an integer. The step from one site to the next goes the short way round the clock, Lean's balanced remainder `Int.bmod`, and the loop's turning is the sum of its steps. `TTLib.Books.FormalMathematics.Winding` proves three things. The turning is always a whole number of turns: $m$ divides it, because the steps differ from the raw differences by multiples of $m$ and the raw differences cancel round the ring (`turning_dvd`). Call a deformation smooth when every site moves by less than a quarter turn and every step, before and after, is shorter than a quarter turn. Then a smooth deformation leaves the turning unchanged (`smooth_preserves`), and so does any chain of them (`chain_preserves`). And the loop that goes once round a clock of eight ticks in eight sites cannot be smoothed into the constant loop by any chain: its turning is eight, the constant loop's is zero, and both are computed by the kernel (`no_smooth_unwinding`). `kernel-verified`
+
+This is the axiom's mathematical content, made exact, and the exactness shows what it costs. Topological protection is a theorem only once *smooth* is defined, and the definition needs both conditions. Small moves alone are not enough: a step already near half a turn can be pushed across the cut by the smallest move, and the turning changes by a whole turn. Physicists call that a phase slip, and in two dimensions the defects that carry it are the vortices of Kosterlitz and Thouless [@kosterlitz1973ordering; @nakahara2003]. On a lattice every loop can be unwound by moves of one tick; somewhere along the way a step must grow to a quarter turn or more. So the protection is never absolute. It is the cost of making one step large, an energy barrier: in the XY model a bond's energy is $1-\cos$ of its step, which is largest at half a turn. `derived-under-assumptions`
+
+The quantum axiom that follows THERAPY-2, `QuantumTunnelingChangesWindingNumber`, places the escape in quantum tunnelling: a classical smooth process cannot cross the barrier, and a transverse field can. The physics of phase slips says more and less than that. Less, because a classical system at a finite temperature crosses the barrier too, by thermal activation, at a rate falling exponentially with the barrier over the temperature; Langer and Ambegaokar worked out exactly this rate for the phase slips that give a thin superconducting wire its resistance [@langer1967intrinsic]. The noise term of the programme's own Langevin equation is such a temperature. More, because a slip, thermal or quantum, is a single local event with a rate, which is something a model can predict and an experiment can count. The axiom pair sets classical against quantum. The theorem and the slip rate set small steps against large ones, and noise against barrier height. `derived-under-assumptions`
+
+What remains open is the identification. The theorem is about phases on a ring; it applies to an emotional state only when that state is given phases, a ring to carry them, and a reason the ring closes. The files do not supply these. A candidate exists in the programme's own material, the oscillating modes of the somatic field, whose phases around a closed cycle of states could wind. But until the carrier is defined the clinical reading, smooth therapies that cannot unwind a trauma and large ones that can, is an analogy with a theorem beside it, not a consequence of one. What this chapter adds is the form a consequence would have to take: a defined carrier, a defined smoothness, and a barrier whose height could be measured. `interpretive`
+
+## Ledger
+
+| Claim | Label | Source |
+|---|---|---|
+| A closed loop of phases on a clock of $m$ ticks turns a whole number of times. | `kernel-verified` | `Winding.turning_dvd` |
+| Deformations keeping every move and every step under a quarter turn, and chains of them, preserve the winding; once round eight ticks cannot be smoothed flat. | `kernel-verified` | `Winding.chain_preserves`; `no_smooth_unwinding` |
+| `FieldAxioms`' winding number, smoothness and states are opaque; THERAPY-2 and the winding functor are axioms. | `kernel-verified` | `FieldAxioms.lean` |
+| Protection is a barrier, not an absolute: a phase slip crosses it, thermally as well as by tunnelling. | `derived-under-assumptions` | Kosterlitz and Thouless; Langer and Ambegaokar |
+| An emotional state's winding needs a defined carrier of phases before the theorem applies to it. | `interpretive` | this chapter |
+
 # Proof Status as Mathematical Content
 
 The formal proof status is not an administrative detail appended to the science. In this repository it is itself mathematical content. The same English phrase can name at least five different proof situations: a definitional equality, an elementary arithmetic theorem, an imported library theorem, an axiom, or an unfinished proof. A reader who collapses those situations will misunderstand the programme even if every formula is copied correctly.
@@ -670,6 +692,8 @@ The book's answer to its title is therefore austere. There is not yet a complete
 | Coarse-graining two or more sites has no inverse, but its rescaled dagger is a right inverse and refining by it projects onto block-constant fields. | `kernel-verified` | `TTLib.Books.FormalMathematics.Rosetta` |
 | The transpose of a stochastic process need not be stochastic; its reversal against a positive stationary state is stochastic and undoes itself. | `kernel-verified` | `TTLib.Books.FormalMathematics.Rosetta` |
 | Two coupled 16-dimensional systems live on a 32-dimensional direct sum, not a 256-dimensional tensor product. | `kernel-verified` | `TTLib.Books.FormalMathematics.Rosetta` |
+| A closed loop of phases on a clock of $m$ ticks turns a whole number of times. | `kernel-verified` | `TTLib.Books.FormalMathematics.Winding` |
+| Chains of deformations keeping every move and every step under a quarter turn preserve a loop's winding; once round eight ticks cannot be smoothed flat. | `kernel-verified` | `TTLib.Books.FormalMathematics.Winding` |
 
 ## The ledger against the model {.unnumbered}
 
