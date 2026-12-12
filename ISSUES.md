@@ -14598,6 +14598,31 @@ as for every document. One book first, read by the author, then the rest.
       Systems, the clinical books); structure-mapping over ancient texts (future work). DECLINED: Q4's golden nugget as
       stated ("non-computable topological causal curvature": an overclaim the claim discipline exists to stop); its
       sound part, a level is a subject when it reads a sign of itself, is ch. 15's boundary criterion already.
+- [ ] Complex Systems (from 12 Dec 18:4x; 12,600 words, three essays, "How the Programme Could Fail", seven
+      "Reading" stubs).
+      REGISTERED (12 Dec 18:5x, Copilot, before anything is computed; the dates read from their table, the data
+      downloaded and not yet analysed). Complex Systems, early warning in the ice. The claim (the book's ch. 2: "threshold
+      crossings in such systems may behave as phase transitions, with measurable precursors"; Physics's Critical.lean
+      and Slowing.lean: the memory time grows without bound as the coupling nears its critical value): if Greenland's
+      abrupt warmings are critical crossings, the record slows before them, its lag-1 autocorrelation (AR1) rising.
+      Data: NGRIP d18O at 20-year resolution on GICC05 (NOAA, gicc05-60ka-20yr.txt). Events and dates: Rasmussen et al.
+      2014 (QSR, doi:10.1016/j.quascirev.2014.09.007), Table 2 (the Copenhagen file): each warming's preceding stadial
+      runs from "Start of GS-n" to "Start of GI-n"; the Holocene's from GS-1 (12,896 b2k) to 11,703; GI-1e's from
+      GS-2.1a (17,480) to 14,692; GI-2.2's from GS-3 (27,540) to 23,340. The last 2 points before each onset are dropped
+      (the transition's 40-60 year definition uncertainty), and the DO warmings kept are those whose stadial then gives
+      at least 30 points: GI-2.2, 3, 4, 5.1, 5.2, 6, 7c, 8c, 9, 10, 11, 12c, 14e, 15.2 (14; GI-2.1, 13c, 15.1 and
+      16.1c have shorter stadials). Method (Dakos et al. 2008, PNAS, doi:10.1073/pnas.0802430105): in each segment,
+      residuals from a Gaussian kernel smoother of bandwidth 10% of the segment's length; AR1 by lag-1 autocorrelation
+      in a window of half the segment, moved one point at a time; Kendall's tau of AR1 against time; its p-value from
+      1,000 AR(1) surrogates of the segment's residuals (same length, variance and lag-1 coefficient; seed 0), one-sided
+      (the fraction with tau at least the observed). Variance's tau reported beside it, not judged. E1: before the
+      Holocene, AR1's tau > 0 with p < 0.05. E2: before the DO warmings, tau > 0 with p < 0.05 in at least 7 of the 14.
+      E3, weaker (sign only): tau > 0 in at least 11 of the 14 (a sign test's one-sided p < 0.03). GI-1e reported,
+      not judged. Expected from the literature, read before registering: Dakos et al. found AR1 rising before the
+      Younger Dryas's end (GISP2); Ditlevsen and Johnsen 2010 (GRL, doi:10.1029/2010GL044486) found no such rise
+      before the DO events and read them as noise-induced. The script books/T-Theory/complex-systems/ews_ngrip.py writes
+      TTLib/Books/ComplexSystems/EarlyWarning.lean; the verdicts Lean's (EarlyWarningJudge.lean); a failed one reported
+      as failed.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-178: The 4D baseline: Penrose's equations in Lean, the index, the book — OPEN
