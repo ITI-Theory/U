@@ -10,6 +10,7 @@ import TTLib.Papers.P14
 import TTLib.Papers.P22
 import FieldProofs
 import TTLib.Books.FormalMathematics.Green
+import TTLib.Books.FormalMathematics.Positions
 
 /-!
 # Formal mathematics · the Fractal Thesis's book
@@ -192,7 +193,11 @@ def ledger : List (List Label × Claim) :=
    ([derivedUnderAssumptions], c25),
    ([kernelVerified], c26),
    ([interpretive], c27),
-   ([kernelVerified], Green.cRingGreen)]
+   ([kernelVerified], Green.cRingGreen),
+   ([kernelVerified], Positions.cPositions),
+   ([kernelVerified], Positions.cTransitions),
+   ([kernelVerified], Positions.cGauge),
+   ([kernelVerified], Positions.cGroupoid)]
 
 #labels ledger
 
