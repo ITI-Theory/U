@@ -94,7 +94,15 @@ An exe in U's root package will not link here (its dependencies need a C compile
 - an anonymous constructor `⟨...⟩` needs every field, the defaulted ones too;
 - a `/-- -/` doc comment before `#eval` is an error (use `--`);
 - `at` is a keyword (not a field name);
-- inside a namespace, a structure's name hides an inductive's constructor of the same name: write `.Phase`.
+- inside a namespace, a structure's name hides an inductive's constructor of the same name: write `.Phase`;
+- `decide` cannot reduce ℚ arithmetic (Rat's gcd sticks in the kernel): decide a computation over data in integers
+  (scale by a power of ten, as `TTLib.Books.Physics.ZoomJudge` and `Landscape` do), and prove ℚ facts with `norm_num`;
+- `∀ n ∈ List.range 256, ...` by `decide` needs `set_option maxRecDepth 8000 in` before the theorem;
+- a module edited but not rebuilt is read stale by `lake env lean` on its importers: `lake build` the edited module
+  first (the ledger printed old claim texts until it was);
+- a registered verdict on published or recorded numbers: `opaque` observations, a `class Published`/`Recorded` saying
+  they are the record, claims `∀ [Published], ...` (`SkyJudge`, `QuantumJudge`); the ledger reads them as
+  "kernel-verified in context", which an `empirical-result` label agrees with.
 
 ## ttlib: an equation in TTLib, cited by id
 
