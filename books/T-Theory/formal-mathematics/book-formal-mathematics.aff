@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-formal-mathematics.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-formal-mathematics" "[T]-Theory: Mathematics" document "BOOK-formal-mathematics"
-  source "books/T-Theory/formal-mathematics/book-formal-mathematics.md" frozen "58018e0d" blob "491eb08ceb0b06449e9c3031ece1a312cca1458d"
+  source "books/T-Theory/formal-mathematics/book-formal-mathematics.md" frozen "fb39f142" blob "3ecb906ed8a6c7943663f6bc89d333c1783fa23e"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-formal-mathematics.yaml"
 
   claim M1
@@ -56,14 +56,14 @@ affidavit "ttheory-formal-mathematics" "[T]-Theory: Mathematics" document "BOOK-
     disposition "none"
 
   claim M8
-    quote "The formal proof status is not an administrative detail appended to the science. In this repository it is itself mathematical content. The same English phrase can name at least five different proof situations: a definitional equality, an elementary arithmetic theorem, an imported library theorem, an axiom, or an unfinished proof. A reader who collapses those situations will misunderstand the programme even if every formula is copied correctly." lines [307, 309, 311, 313, 315, 317, 319] kind internalCount
+    quote "The formal proof status is not an administrative detail appended to the science. In this repository it is itself mathematical content. The same English phrase can name at least five different proof situations: a definitional equality, an elementary arithmetic theorem, an imported library theorem, an axiom, or an unfinished proof. A reader who collapses those situations will misunderstand the programme even if every formula is copied correctly." lines [329, 331, 333, 335, 337, 339, 341] kind internalCount
     finding "the proof-status section distinguishes six proof situations/classes, including theorem-shaped documentation"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "1", "6"]
     disposition "none"
 
   claim M9
-    quote "The first route is finite exact computation. `SomaField.lean` already has rational entries for the BRECVEMA matrix. A natural next step is to introduce a computable rational matrix parallel to the real matrix, prove transfer to the real version, and close finite inequalities by exact computation. This is how the file's two sorries were closed on {{When somafield-poles | form=day}}: the nostalgia residual for its witness and the startle-to-contagion activation are exact rationals proved in Lean, not informal arithmetic in a comment. The same route can reach the other stored patterns and the rest of the trajectory. `open-hypothesis`" lines [384] kind internalCount
+    quote "The first route is finite exact computation. `SomaField.lean` already has rational entries for the BRECVEMA matrix. A natural next step is to introduce a computable rational matrix parallel to the real matrix, prove transfer to the real version, and close finite inequalities by exact computation. This is how the file's two sorries were closed on {{When somafield-poles | form=day}}: the nostalgia residual for its witness and the startle-to-contagion activation are exact rationals proved in Lean, not informal arithmetic in a comment. The same route can reach the other stored patterns and the rest of the trajectory. `open-hypothesis`" lines [406] kind internalCount
     finding "the future mathematical work section enumerates seven routes"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "1", "1", "7"]
