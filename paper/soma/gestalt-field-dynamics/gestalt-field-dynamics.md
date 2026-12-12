@@ -278,6 +278,13 @@ If such a driven path exists, the model represents resolution as a transition
 from a non-zero to a zero winding number. Whether a given client experiences
 clinical resolution is an empirical matter outside this derivation.
 
+# Tested Since (December 2026)
+
+- **Transitions as poles** (the Complex Systems book, `TTLib.Books.ComplexSystems.PoleJudge`): on a real network the
+  transition belonged not to the propagator's first pole but to a later one whose mode spans the system; the first
+  poles' modes sat on a few dozen nodes. Where this paper reads a whole's formation as a pole of the field's response,
+  the pole meant is one whose mode spans the whole, and its participation is the measure.
+
 # Conclusion
 
 By mapping selected clinical methodologies of Gestalt therapy onto the Soma-Field model, we offer a formal model for analysing some psychotherapy dynamics rather than a proof that radical psychology and modern quantum field mathematics describe the same neutral events.

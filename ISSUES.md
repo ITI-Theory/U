@@ -14764,6 +14764,19 @@ as for every document. One book first, read by the author, then the rest.
       QUANT-EXP-1 at scale; the rest the USM's, USC's or ISS-178's), Complex Systems 7 (the helicopter orchestra taken in
       and routed to Music and Arts; migrant flows as a swarm routed to Social Science; the rest TTLib's, the linker's or
       the USM's: the elevator's SMALL GROUP thread stays queued where it is). Music and Arts: 71, for its turn.
+- [ ] Complex Systems, H-AL's review (12 Dec 22:4x; answers private, Me/notebooklm/hal-answers/2026-12-12-complex-
+      systems-q1..q4.md; source 7e4a2791). Triaged (23:1x): Q1 (overstated, contradicted): the papers still read every
+      threshold as critical and every transition as the first pole: "Tested Since (December 2026)" added to the swarm
+      paper (one step is averaging: consensus_forces_average; 67.5 steps; the fixed-range kernel a design, not a flock),
+      the Soma-Field paper and the synthesis (the ice: noise-induced crossings; the pole: not the first), Gestalt (a
+      whole's pole is one whose mode spans the whole); the book: the scalar k = 0 a reduction of Toner-Tu's Goldstone
+      modes; the turning wave's equation is the phase's (d'Alembert, linearised); the one-step paragraph; the pole's
+      "sharper form" made falsifiable (the participation rule fixed in advance, registered as future work). Q2 (the chats):
+      the helicopters covered; causal emergence, large-N Kuramoto, multiplex networks to Future Work. Q3/Q4: the golden
+      nugget, the operator RG, made concrete as a future registered test (block coarse-graining of the simulated flock:
+      do the blocks obey alignment again, with renormalised couplings?), with causal emergence on the flock's own data
+      and the bulk-pole rule. DECLINED: "a scalar Green function cannot carry a spin wave" (the linearised phase
+      equation is d'Alembert's, Attanasi et al.'s own). Left for the book: traffic and crowds (a fresh session); 30k.
 - [x] Physics, the re-check (12 Dec 21:5x; answers private, Me/notebooklm/hal-answers/2026-12-12-physics-recheck-q1/
       q2.md; the new PDF, with "Response and Fluctuation", is source 3489a441): every new chapter accurate; the last
       review's five asks "dealt with adequately". Still missing for a physicist: a beta function from the programme's

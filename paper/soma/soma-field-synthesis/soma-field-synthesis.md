@@ -600,6 +600,18 @@ not as established treatments or proven substrate identities.
 
 ---
 
+# Tested Since (December 2026)
+
+The domain books have since registered tests of the programme's claims before computing them, each decided in Lean;
+those bearing on this synthesis:
+
+- **QUANT-EXP-1** (the Physics book, `QuantumJudge`, `ScalingJudge`): with the classical run started where the quantum
+  one starts, most classical runs reach the target basin, and on random landscapes of growing size classical dynamics
+  beat the anneal at every size tested. The contrast reported above belonged to the starting states.
+- **Thresholds and poles** (the Complex Systems book, `EarlyWarningJudge`, `PoleJudge`): Greenland's abrupt warmings
+  showed no critical slowing (noise-induced crossings); a network's outbreak threshold was not its propagator's first
+  pole but a later one whose mode spans the network.
+
 # Data and Code Availability
 
 All papers, simulation code, result tables, figures, and Lean 4 proof files are

@@ -1486,6 +1486,21 @@ Independent Researcher, Zurich, Switzerland. Email: alistair.johnson\@johnsonusm
 
 ---
 
+# Tested Since (December 2026)
+
+Two of this paper's readings were tested by the Complex Systems book, each registered before it was computed and
+decided in Lean:
+
+- **Thresholds as critical transitions** (`TTLib.Books.ComplexSystems.EarlyWarningJudge`). If threshold crossings are
+  critical, a record slows before them. Before none of Greenland's sixteen abrupt warmings (NGRIP, 60,000 years) did
+  the record's lag-1 autocorrelation rise significantly; before the Holocene it fell. Those crossings were noise
+  carrying the system over a barrier that did not move, the landscape's other route (Kramers), not critical
+  transitions. A threshold should be called critical only where slowing is measured.
+- **A transition as the propagator's pole** (`TTLib.Books.ComplexSystems.PoleJudge`). On a real collaboration network
+  the outbreak threshold was six times the first pole of the network's propagator: the first poles belonged to modes
+  confined to a few dozen nodes. A transition is a pole whose mode spans the system, not necessarily the first; the
+  rule that picks it (the mode's participation) is the next test.
+
 # Appendix A: Categorical Formalization and the M-Theory Scale Hierarchy
 
 *This appendix is addressed to readers with a background in mathematics, theoretical physics,

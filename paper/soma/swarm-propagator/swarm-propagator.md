@@ -342,6 +342,21 @@ energy at once, which is false; corrected 28 November 2026.)
 
 ---
 
+# Tested Since (December 2026)
+
+The Complex Systems book registered two tests of this paper's protocol before running them, each decided in Lean:
+
+- **One step, against a dictator and against local rules** (`TTLib.Books.ComplexSystems.FlockJudge`). A flock of 400
+  turning through a right angle: the precomputed Green kernel turned it faster than local rules (a median of 67.5
+  steps against 83) and survived the loss of a tenth of the agents as well as they did; a tenth of stubborn agents held
+  it in every seed, as they held local rules. The single step is a step of averaging, not of the turn: exact consensus
+  in one step forces the kernel to the uniform average (`consensus_forces_average`, above), in which the field's
+  geometry plays no part; the Green kernel spreads influence across the flock in one step and still needs many to turn it.
+- **The kernel's range against real flocks** (the book's section "The flock's range, checked"). The figures' kernel
+  $e^{-d/\ell}$ has a fixed range; starling flocks' correlation length grows with the flock, $\xi \approx 0.35L$
+  (Cavagna et al. 2010), and their turns travel as undamped waves (Attanasi et al. 2014). The fixed-range kernel is a
+  design for engineered swarms, not a model of a natural flock.
+
 # Conclusion
 
 Classical multi-agent coordination pays a cost of O(N·K) for K rounds of
