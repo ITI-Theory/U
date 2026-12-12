@@ -14238,12 +14238,6 @@ as for every document. One book first, read by the author, then the rest.
             "same operator at every scale" corrected: the same grammar, the level's own operator. Next to register: a
             dispersion curve (FTAN) and attenuation from the same noise.
             K, W and E done: Geophysics' thesis-length chapters complete.
-- [ ] Physics next (12 Dec 08:xx, Copilot's proposal, for the author to choose): its thesis "the response grammar is
-      physics' Green's function, and the eleven's partition is tested by the sky". Tests to register: (1) the
-      partition on three datasets at once, Planck 2018, ACT DR6 + Planck, DESI DR2 + CMB + SN (Ω_Λ = 7/11 is 6.6 σ off
-      Planck already; Ω_DM = 3/11 at 1.1 σ); (2) P21's w = -1 exactly against DESI DR2's evolving dark energy (2.8-4.2
-      σ); (3) the Yukawa form's nuclear range against the pion (identical in the limit: a check, not a test). P22
-      makes no rotation-curve prediction (its dark matter is CDM by design), so a SPARC test would not test it.
       (11 Dec 22:5x, Copilot) S, N and G done, each registered before it was run, decided in Lean (Protocol, NoiseJudge,
       GapJudge): S1, S2 hold, S3 refuted; N1-N3 hold (2.73 km/s, one-sided); G1, G2 refuted (the predicted direction,
       not significant). The outlook "Living, Not Thinking" ends the conclusion. The book: 36 ledger rows agree, 0
@@ -14320,6 +14314,37 @@ as for every document. One book first, read by the author, then the rest.
       tested: a larger gap, a higher b. Fails if rho <= 0 or p >= 0.05.
       ADDENDUM (11 Dec, before G is run): epicentral distances in eta are floored at 0.1 km (the catalogue's location
       precision), so that two events at one epicentre do not give log10 eta = -infinity. Nothing else changes.
+- [ ] Physics next (12 Dec 08:xx, Copilot's proposal, for the author to choose): its thesis "the response grammar is
+      physics' Green's function, and the eleven's partition is tested by the sky". Tests to register: (1) the
+      partition on three datasets at once, Planck 2018, ACT DR6 + Planck, DESI DR2 + CMB + SN (Ω_Λ = 7/11 is 6.6 σ off
+      Planck already; Ω_DM = 3/11 at 1.1 σ); (2) P21's w = -1 exactly against DESI DR2's evolving dark energy (2.8-4.2
+      σ); (3) the Yukawa form's nuclear range against the pion (identical in the limit: a check, not a test). P22
+      makes no rotation-curve prediction (its dark matter is CDM by design), so a SPARC test would not test it.
+      REGISTERED (12 Dec, Copilot, before the verdicts are computed; the author, 07:0x: "ok, so next? books?"). Physics,
+      the sky. Unlike chapters S-E the data are published numbers, read today from the papers while choosing them
+      (each paper's headline flat-LambdaCDM combination, not the best-fitting): this registration fixes the datasets,
+      the comparisons and the criterion, not ignorance of the values. The criterion is TTLib.Observations.Cosmology's
+      (9 Dec): a prediction agrees if it lies within 2 sigma of the dataset's value, the dataset's sigma alone (the
+      theory carries none). The datasets: Planck 2018 TT,TE,EE+lowE+lensing (already judged, 9 Dec); P-ACT, ACT DR6
+      with Planck's power spectra (Louis et al. 2025, arXiv:2503.14452, eq. 44: Omega_m 0.312 +- 0.007); DESI DR2 BAO
+      with the CMB (DESI 2025, arXiv:2503.14738: Omega_m 0.3027 +- 0.0036). Reported beside them, not counted as a
+      third independent set (it shares DESI DR2's BAO): P-ACT-LB2, with CMB lensing and DESI DR2 BAO (Omega_m 0.3003
+      +- 0.0035). Omega_Lambda is 1 - Omega_m (flat; radiation, 1e-4, neglected), with Omega_m's sigma.
+      P1, the matter share: the budget's Omega_DM + Omega_b = 3/11 + 1/22 = 7/22 (also the flat fit's Omega_m, recorded
+      27 Nov "for the next surveys") lies within 2 sigma of Omega_m in P-ACT and in DESI DR2 + CMB, each judged.
+      P2, the dark-energy share: Omega_Lambda = 7/11 lies within 2 sigma of 1 - Omega_m in P-ACT and in DESI DR2 + CMB.
+      P3, the dark sector split: from P-ACT-LB's quoted Omega_b h^2 = 0.0226 +- 0.0001, Omega_c h^2 = 0.118 +- 0.001,
+      H0 = 68.22 +- 0.36 (the abstract's): Omega_c = omega_c / h^2 and Omega_b = omega_b / h^2, sigma propagated to first
+      order with the inputs taken as independent (sigma^2 = (s_omega / h^2)^2 + (2 Omega s_h / h)^2); Omega_DM = 3/11 and
+      Omega_b = 1/22 each within 2 sigma (compared as squares, exact in Q).
+      P4, the equation of state: P21's w = -1 exactly against DESI DR2's evolving dark energy (w0 > -1, wa < 0), whose
+      preference over LambdaCDM is 3.1 sigma (DESI + CMB), 2.8 (+ Pantheon+), 3.8 (+ Union3), 4.2 (+ DESY5). P4a, P21's
+      own falsifier: no combination reaches 5 sigma. P4b, the conventional line of evidence: no combination reaches
+      3 sigma. Both judged; P4a decides P21's falsifier, P4b is reported beside it.
+      C (a check, not a test: Yukawa built the form so): the master equation's static Green's function in three
+      dimensions, e^(-mr)/r, solves the radial equation G'' + 2G'/r = m^2 G off the origin and falls by e over 1/m;
+      with m the charged pion's mass (PDG 139.57039 MeV, hbar c 197.3269804 MeV fm) its range is 1.41 fm, the nuclear
+      force's. Each verdict Lean's (TTLib/Books/Physics/SkyJudge.lean); a failed one reported as failed.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-178: The 4D baseline: Penrose's equations in Lean, the index, the book — OPEN
