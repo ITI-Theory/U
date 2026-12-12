@@ -44,7 +44,9 @@ can no longer reload: README.md, "AI sessions".
   declined with the reason) in ISS-176. HAL advises; it does not sign off.
   Before a review, refresh the notebook's sources the book's papers come from (the pilot found H-AL quoting Dist's
   cheatsheet PDF of 13 Aug, long corrected at source). H-AL also answered an earlier conversation's question once:
-  begin each question "A new question, about one source only: <title>". Check every finding against the files.
+  begin each question "A new question, about one source only: <title>", and pass `-s <source id>` (ask's option):
+  without it the long conversation drifted to an earlier book twice; with it the answer kept to the book. Check every
+  finding against the files.
   A re-check (new chapters after a review): replace the book's source (`source delete`, then add the new PDF), and ask
   two questions only, the new chapters' accuracy and whether the last review's findings were dealt with.
   Mind the compute: two full reviews (eight long answers) used up the five-hour window on 12 Dec; `notebooklm.exe

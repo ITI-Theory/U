@@ -169,9 +169,10 @@ The Geophysics book registered tests of this paper's claims before computing the
 
 # Conclusion
 
-Seismic propagation is a Green's function.  Tectonic criticality is a
-topological phase transition.  Rock strata are field memory.  This is the
-identification.  The method used to find it is documented in the Mathematical
+Seismic propagation is a Green's function.  Tectonic criticality is read here
+as a topological phase transition, and rock strata as field memory: proposals,
+not results.  This is the identification; "Tested Since" records what of it has
+held.  The method used to find it is documented in the Mathematical
 Co-identification paper.  That method is now history.  The structure stands.
 
 ---

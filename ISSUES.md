@@ -14345,6 +14345,12 @@ as for every document. One book first, read by the author, then the rest.
             against 153.48) on 88 aftershocks: no evidence either way; the Yukawa range, 0.55 km, is the catalogue's
             resolution. In the book as "Aftershocks in Space". Geophysics: 30,600 words with its cheatsheet, over the
             minimum; ledger 55 agree; H-AL's re-check queued after the compute window's reset.
+            (12 Dec 17:2x) H-AL's re-check (Me/notebooklm/hal-answers/2026-12-12-geophysics-recheck-*.md), triaged:
+            FIXED: the single-station correlation no longer called a Green's function; epicentral distances a stated
+            limit of A; the paper's "Tested Since" records prediction 3; its closing lines say proposals, not results.
+            DECLINED: "post-hoc override" (A1 is recorded failed; "undecided" is a separate claim, as W's Glarus); C4
+            "overstated" (the text says emptily, 0.06%). Dealt with, per H-AL: the earlier findings (the paper, the
+            cheatsheet, the coda-wave chapter). Geophysics dev-done: READY FOR THE AUTHOR'S READING.
       (11 Dec 22:5x, Copilot) S, N and G done, each registered before it was run, decided in Lean (Protocol, NoiseJudge,
       GapJudge): S1, S2 hold, S3 refuted; N1-N3 hold (2.73 km/s, one-sided); G1, G2 refuted (the predicted direction,
       not significant). The outlook "Living, Not Thinking" ends the conclusion. The book: 36 ledger rows agree, 0
