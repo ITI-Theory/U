@@ -16,6 +16,8 @@ import TTLib.Books.Physics.G2Reading
 import TTLib.Books.Physics.Landscape
 import TTLib.Books.Physics.QuantumJudge
 import TTLib.Books.Physics.ScaleTime
+import TTLib.Books.Physics.Thesis
+import TTLib.Books.Physics.Running
 
 /-!
 # Physics · the Fractal Thesis's physics book
@@ -181,6 +183,8 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], ZoomJudge.cForced),
    ([kernelVerified], ZoomJudge.cZoom),
    ([kernelVerified], ZoomJudge.cBohr),
+   ([kernelVerified], Running.cFlow),
+   ([kernelVerified], Running.cLeptons),
    ([kernelVerified], Slowing.cRoot),
    ([kernelVerified], Slowing.cBounds),
    ([kernelVerified], Slowing.cCritical),
@@ -194,7 +198,8 @@ def ledger : List (List Label × Claim) :=
    ([simulated], QuantumJudge.cQ2a),
    ([simulated], QuantumJudge.cBasin),
    ([simulated], QuantumJudge.cFear),
-   ([empiricalResult], ScaleTime.cSpan)]
+   ([empiricalResult], ScaleTime.cSpan),
+   ([kernelVerified], Thesis.cThesis)]
 
 #labels ledger
 

@@ -426,6 +426,43 @@ The dial's span survives. Its two ends are the Planck length and the Hubble leng
 | Z2 fails narrowly: the dial's log lengths rise at 2.69 decades per step, 11.6 per cent below 3.05. | `kernel-verified` | `TTLib.Levels`; `ZoomJudge.lean` |
 | The Bohr radius $\hbar c/(m_e c^2 \alpha)$ is $5.29\times10^{-11}$ m: a scale set by a coupling. | `kernel-verified` | CODATA 2018; `ZoomJudge.lean` |
 
+# The Zoom Physics Already Has: The Running of $\alpha$
+
+The Zoom chapter ended on a repair. Equal steps from the Planck length to the Hubble length are refuted by the dial's own lengths; what moves the description of nature from one level to the next, in physics as it is, is a flow whose step depends on the level, written as a beta function. This chapter shows that flow in its best-measured case, because it is the clearest picture of what the programme's zoom would have to become.
+
+## A coupling that runs
+
+The fine-structure constant, $\alpha \approx 1/137$, is the strength of the electromagnetic interaction measured at long distances, where an electron is seen from far away. Seen from closer, at higher energy, it is stronger. The vacuum around a charge is filled with virtual pairs of charged particles that partly screen it, and a probe that comes closer sees less of the screen. Quantum electrodynamics computes how $\alpha$ changes with the energy scale $\mu$ of the probe. At one loop,
+
+$$\frac{d\alpha}{d\ln\mu} = b\,\alpha^2,\qquad b = \frac{2}{3\pi}\sum_f N_f Q_f^2,$$
+
+where the sum runs over the charged particles lighter than $\mu$, each with its charge $Q_f$ and its number of colours $N_f$. The solution is
+
+$$\frac{1}{\alpha(\mu)} = \frac{1}{\alpha(\mu_0)} - b \ln\frac{\mu}{\mu_0},$$
+
+and Lean proves that it solves the flow (`TTLib.Books.Physics.Running`, `cFlow`) `kernel-verified`. The inverse coupling falls linearly in the logarithm of the scale, a straight line on the same kind of axis the dial uses. But the slope $b$ is not fixed: it counts the particles lighter than the scale, so it changes each time the scale passes a particle's mass. The line is a broken line, with a kink at each threshold.
+
+## The measured flow
+
+At long distances $1/\alpha = 137.036$; at the mass of the Z boson, 91 GeV, it is 127.951 [@pdg2024]. The three charged leptons account for a computable part of the fall. Between its own mass and the Z each lepton adds $2/(3\pi)$ to the slope, so their leading-logarithm share is $(2/3\pi)\ln\big(M_Z^3/(m_e m_\mu m_\tau)\big)$. With the masses from the Particle Data Group, Lean bounds it between 4.7 and 4.9 (`cLeptons`) `kernel-verified`: about half of the fall of 9.1. The other half comes from the quarks, whose contribution at low energy cannot be computed in perturbation theory because the strong force binds them into hadrons there. It is measured instead, from the rate at which electrons and positrons annihilate into hadrons, and fed into the same flow. The running of $\alpha$ is a calculation where the physics is simple and a measurement where it is not.
+
+## What the programme's zoom would need
+
+Set beside the Zoom chapter's ladder, the running of $\alpha$ shows three things a physical zoom has and an equal-step one lacks.
+
+1. **Steps set by content.** The slope changes at each particle's mass. The levels where something switches on are where the flow bends, and between them it is straight. The dial's uneven spacing, seventeen decades with nothing in one step and two and a half decades a step from the nucleus to the stars, is what such a flow looks like when read as a list of levels.
+2. **Logarithms, not powers.** The coupling changes by a fixed amount per decade of scale, not by a fixed factor per level. A zoom built on the flow would step in the logarithm of the scale with a slope that depends on the level.
+3. **Measurement where computation stops.** Where the theory is strongly coupled, as the quarks are at low energy, the flow is fed with data. A programme that wants a zoom across the levels of the body or of society would need the same: a computed flow where the level's own theory allows one, and measured input where it does not.
+
+None of this is new physics; that is the point. The programme's zoom, as written, is a single ratio; physics' zoom is a flow with a beta function, and its steps are set by what lives at each level. The chapter "The Grammar, Checked" asks what it would take to move the programme's zoom from the first to the second.
+
+## Ledger
+
+| Claim | Label | Source |
+|---|---|---|
+| The one-loop running $\alpha(L) = 1/(1/\alpha_0 - bL)$ solves $d\alpha/dL = b\alpha^2$: the inverse coupling falls linearly in the log of the scale, its slope set by the charged particles lighter than the scale. | `kernel-verified` | `Running.lean` |
+| The charged leptons' leading-log share of $1/\alpha$'s fall to the Z lies between 4.7 and 4.9, about half of it. | `kernel-verified` | PDG; `Running.lean` |
+
 # Memory Near a Transition: Critical Slowing Down
 
 The programme's memory time has a formula. The cheatsheet and P14 write it as $\tau_m = 1/(kv)$: the field's mass $k$, its speed $v$, and the time over which a disturbance is remembered, all in one line. The chapter "Green Functions and Memory" asked what a memory kernel is in physics. This chapter asks when the formula is right, and finds that it is right in one case and that the general case is more interesting: near a transition, memory lengthens as the square of the distance over which the field is correlated. That is critical slowing down, one of the best-established phenomena in physics, and the programme's own equation contains it once the equation is allowed to forget.
@@ -714,6 +751,49 @@ The programme can accommodate these demands. Indeed, its emphasis on response ke
 | Penrose relevance is attractor-topology analogy, not Orch-OR confirmation. | `interpretive` | Quantum Soma paper; Penrose reference |
 | $W_8=W_{G_2}+\delta W$ is algebraic; compact $G_2$ holonomy remains open. | `derived-under-assumptions` | G2 paper; `BRECVEMAVariational.lean` |
 
+# The Grammar, Checked
+
+This book began with a thesis: the response grammar of [T]-Theory, a response equal to a source convolved with a kernel, is physics' Green's function. Every chapter since has held some part of that sentence to a proof or to data. This chapter collects the verdicts, says what the thesis now means, and states it once as a claim the Lean model checks.
+
+## What was held to what
+
+| The grammar's claim | Held to | Verdict | Chapter |
+|---|---|---|---|
+| The static response with a mass is Yukawa's $e^{-mr}/r$; its range is $1/m$ | Lean; the pion's mass | proved; 1.41 fm, the nuclear force's | The Sky's Verdict |
+| The eleven's partition sets today's universe | ACT DR6, DESI DR2 | the matter share holds on the CMB alone; the rest fails | The Sky's Verdict |
+| One zoom, equal steps from Planck to Hubble | the dial's own lengths | fails: four of the levels on the ladder | The Zoom |
+| The memory time is $1/(kv)$ | Lean, the damped equation | only at critical damping; near a transition it grows as $\xi^2$ | Memory Near a Transition |
+| The interacting field's threshold | Lean, P15's reduction | the approach proved; the proofs stop at the threshold | The Interacting Field |
+| $G_2$ breaks the coupling matrix's symmetry | Lean, the matrix | the split is right; its measure is the couplings' share under any group | What $G_2$ Says |
+| Quantum dynamics reaches what classical cannot | the paper's code, matched starts | the contrast was the starting states | The Quantum Contrast, Re-run |
+| One response shape at every floor | published quality factors | fails: from below one half to above ten million | Scale Time |
+
+Read down the verdict column and a pattern appears. Where a claim is about the *form* of a response, a propagator with a mass, a damped mode, a pole whose real part is a frequency and whose imaginary part a decay, it holds, and Lean proves it. Where a claim is about a *single* object across levels, one ladder, one memory time, one shape, one set of fractions, it fails, and the data say how. The geophysics book found the same in the crust: the noise between two stations gives the Green's function between them, exactly as the grammar says, and the crust's dispersion runs the other way from the master equation's, because the crust's operator is its own.
+
+## The thesis, restated
+
+The thesis survives in a narrower and stronger form. Every level's linear response is a retarded Green's function of its own operator, and every such response is described by the same few objects: a source, a kernel, and the kernel's poles, each pole a frequency and a decay. That is the grammar. It is physics' own, and it is shared by every level on the dial, because it is what linear response means. What the programme adds is the decision to read every level in it: to ask of a nucleus, a planet, a body and a mind the same questions, where the poles are, what moves them, what the memory time is.
+
+What the thesis cannot claim is a single operator, a single ratio or a single shape. The levels differ in exactly the numbers the grammar names: the mass that sets a range, the damping that sets a memory, the quality factor that says how long a level rings. Those numbers are not consequences of the grammar; they are the physics of each level, and finding them is the work.
+
+The part of the thesis that is proved is stated once in the Lean model (`TTLib.Books.Physics.Thesis`): the master equation's static Green's function with a mass is Yukawa's; its damped mode forgets at the mass's rate exactly at critical damping, and ever more slowly as the mass vanishes, as $1/m^2$; an interacting field's squared mass closes linearly at its critical coupling `kernel-verified`. Each of these is a statement about the grammar's form. None is a statement about the world until a level's own numbers are put into it, which is what the registered tests did.
+
+## What would strengthen it
+
+Three things would move the thesis from a vocabulary to a theory.
+
+1. **A level's numbers predicted, not fitted.** The grammar names the mass, the damping and the quality factor. A theory would predict one of them at some level from something measured elsewhere. None of the programme's papers does yet; the cosmology papers tried, with the eleven's fractions, and the sky refused them.
+2. **A flow between levels.** The zoom as equal steps failed. A zoom with a step that depends on the level, a beta function, is what physics already uses between its own levels; the chapter "The Zoom Physics Already Has" shows its best-measured example.
+3. **A threshold crossed in the proofs.** The interacting field's proofs stop at the critical coupling, where the programme's most interesting claims live. A quartic term, and the constructive field theory that handles it, would carry them across.
+
+The grammar is correct, and it is common to all of physics. The programme's claim on it is that it is enough to read everything, from atoms to minds. This book has shown where that reading is exact and where it is only a way of asking. Both are worth having. The difference between them is the difference between a language and a law.
+
+## Ledger
+
+| Claim | Label | Source |
+|---|---|---|
+| The thesis as far as it is proved: the Yukawa form; memory $1/m$ at critical damping, growing as $1/m^2$; the gap closing linearly at the critical coupling. | `kernel-verified` | `Thesis.lean` |
+
 # What the Papers Contribute
 
 The nine papers behind this book are printed after it, as published, each in its own voice. This chapter reads them as a physicist would: what each contributes, where its claims are strong, and which chapter of this book now tests them. The papers stand as written; where the book has found an error, the paper is corrected at its source.
@@ -892,6 +972,8 @@ The third decisive document would be a measured perturbation experiment at organ
 | Twenty equal steps between fixed ends have their step fixed by the ends: $\Lambda_Z$ carries nothing beyond $H_0$. | `kernel-verified` | `ZoomJudge.lean` |
 | The zoom against the dial: four levels within two decades of the ladder; the slope 2.69 decades per step, 11.6 per cent below 3.05. | `kernel-verified` | `TTLib.Levels`; `ZoomJudge.lean` |
 | The Bohr radius $\hbar c/(m_e c^2 \alpha)$ is $5.29\times10^{-11}$ m: a scale set by a coupling. | `kernel-verified` | CODATA 2018; `ZoomJudge.lean` |
+| The one-loop running of $\alpha$ solves its flow: the inverse coupling falls linearly in the log of the scale, its slope set by the particles lighter than the scale. | `kernel-verified` | `Running.lean` |
+| The charged leptons' leading-log share of $1/\alpha$'s fall to the Z lies between 4.7 and 4.9, about half of it. | `kernel-verified` | PDG; `Running.lean` |
 | Overdamped, the slow rate $r = \gamma/2 - \sqrt{\gamma^2/4 - m^2}$ is a root of $r^2 - \gamma r + m^2$. | `kernel-verified` | `Slowing.lean` |
 | Overdamped, the memory time $1/r$ lies between $\gamma/(2m^2)$ and $\gamma/m^2$. | `kernel-verified` | `Slowing.lean` |
 | At critical damping the memory time is $1/(kv)$: the cheatsheet's $\tau_m$ is this special case. | `kernel-verified` | `Slowing.lean` |
@@ -906,6 +988,7 @@ The third decisive document would be a measured perturbation experiment at organ
 | A slower anneal ends more in the Awe basin (0.41, 0.88, 0.9999 at total times 1, 10, 100); from a random bitstring, cold classical runs reach Awe in 46 of 64 seeds. | `simulated` | `QuantumJudge.lean` |
 | From the Fear state no cold classical run reaches Awe, as the paper found. | `simulated` | `QuantumJudge.lean` |
 | The floors' quality factors span more than six orders of magnitude: no common response shape in scale time. | `empirical-result` | `ScaleTime.lean` |
+| The thesis as far as it is proved: the Yukawa form; memory $1/m$ at critical damping, growing as $1/m^2$; the gap closing linearly at the critical coupling. | `kernel-verified` | `Thesis.lean` |
 
 ## The ledger against the model {.unnumbered}
 
