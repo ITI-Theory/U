@@ -14330,6 +14330,17 @@ as for every document. One book first, read by the author, then the rest.
             1,095 days), C2 and C3 fail (tau 4 d; no rain and same-day rain score better), C4 holds emptily (0.06%):
             dv/v scatters 0.44%, ten times a hydrological signal: the band, not the crust. In the book as "The Crust's
             Memory, Measured"; the 1-5 Hz version in its Future Work (the author to choose: several GB).
+      - [ ] C2, the crust's memory in the right band (the author, 17:27: "if it needs to be redone, now please ... this
+            big bang release will stay for a while"). REGISTERED (12 Dec 17:3x, Copilot, before the waveforms are
+            fetched; one 4-hour HHZ record, 1 June 2022, fetched only to size the download, not analysed). As C but:
+            CH.WGT's HHZ, HHN, HHE (100 sps), 00:00-04:00 UTC each day (the night's lower cultural noise), 2021-2023;
+            per hour and component demean, detrend, 5% taper, band-pass 1-5 Hz, decimate to 20 sps, sign-bit; the three
+            cross-component correlations of the four hours stacked per day; the stretching stack for day d the mean of
+            days d-2..d+2 (a 5-day centred window, as is usual for dv/v); the reference the mean of all days; dv/v by
+            stretching (+-1%, step 0.01%) of the coda, lags 4-20 s on both sides; a day kept if its best correlation is
+            at least 0.5 in all three pairs. Models, C1-C4 and the rain (MeteoSwiss GLA) as in C, except that AIC counts
+            n/5 effective days (the 5-day stacks' overlap). Thresholds unchanged. books/T-Theory/geophysics/c2_cwi.py
+            writes TTLib/Books/Geophysics/Coda2.lean; the verdicts Lean's (C2Judge.lean); a failed one reported as failed.
       - [ ] A, aftershocks in space: soma-geophysics' prediction 3 (the spatial decay of aftershocks follows the seismic
             propagator's Yukawa form, e^(-kr)/r). REGISTERED (12 Dec 16:0x, Copilot, before any distance is computed).
             Data: chapter K's catalogue and mainshocks (SED 2010-2024; ML >= 3.5, none within 10 km and 30 days after a
