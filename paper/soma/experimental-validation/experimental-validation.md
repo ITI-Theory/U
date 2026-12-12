@@ -272,7 +272,7 @@ were smooth and reversible — the USF claim would be falsified.
 
 The God-Knob is $J_{\text{user}}(t)$ as defined in `UniversalSomaticField.lean`:
 
-$$\dot{e} = -\nabla H(e) + J_{\text{user}}(t) + \eta(t)$$
+{{Eq gradient-flow | case=driven; where=none}}
 
 The hysteresis test directly measures the *asymmetry* of this source term's
 effect.  The `volitional_update` function in `UniversalSomaticField.lean`

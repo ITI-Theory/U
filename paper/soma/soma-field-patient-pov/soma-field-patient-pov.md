@@ -263,7 +263,7 @@ The field has two coupled components:
 
 These are not separate systems:
 
-$$\mathbf{E}(x,t) = \mathbf{E}_\text{body}(x,t) \otimes \mathbf{E}_\text{neural}(x,t)$$
+{{Eq body-neural-field | where=none}}
 
 {{Visualize | emotions-as-a-persistent-wave-field | type-decomposition:soma | whole="$\mathbf{E}(x,t)$"; parts="$\mathbf{E}_\text{body}$, $\mathbf{E}_\text{neural}$"; op=times }} The coupling above: one field, not two systems. No dimensions are stated in the general model (equal widths).
 
@@ -274,7 +274,7 @@ $$\mathbf{E}(x,t) = \mathbf{E}_\text{body}(x,t) \otimes \mathbf{E}_\text{neural}
 Not all field activity is consciously perceived. Each emotional mode $i$ has a
 threshold $T_i$:
 
-$$\text{Emotion } i \text{ is consciously perceived} \iff |\mathbf{E}_i(t)| > T_i$$
+{{Eq conscious-threshold | where=none}}
 
 {{Visualize | the-perception-threshold | function-plot:soma | f="abs(sin(x)*(0.6 + 0.5*exp(-(x-9)^2/4)))"; x=[0,18]; hline=0.8; xlabel="time $t$"; ylabel="$|E_i(t)|$" }} A field mode that is always active and crosses the threshold $T_i$ (the line) only during a burst: only then is it consciously perceived. Illustrative.
 
@@ -342,7 +342,7 @@ mode $j$ on mode $i$:
 
 The field evolves according to the energy gradient plus noise:
 
-$$\dot{\mathbf{e}}(t) = -\nabla H(\mathbf{e}) + \eta(t)$$
+{{Eq gradient-flow | where=none}}
 
 {{Visualize | the-interaction-of-emotional-modes | energy-landscape:soma | U="x^4/4 - x^2/2 + 0.035*x"; x=[-1.8,1.8]; ball=-1; expect_minima="-1.017,0.982" }} A one-mode slice of the energy landscape $H$: two valleys separated by a barrier. The state rolls downhill (the $-\nabla H$ term) and noise $\eta$ can carry it over the barrier. Illustrative.
 
@@ -444,7 +444,7 @@ $$\dot{\mathbf{e}}(t) = -\nabla H(\mathbf{e}(t))
 {{Visualize | complex-ptsd-memory-kernel-and-asymmetric-coupling | convolution:soma | input="exp(-((t-1.5)^2)/0.3)"; kernel="exp(-t/tau)"; tau=2; x=[0,10]; n=300; input_label="state history"; kernel_label="$K_\text{trauma}$"; output_label="memory term"; expect_area=1.9298; expect_tol=0.02; label=fig:pov-trauma-kernel-convolution }} The memory-kernel term in the equation as a convolution: a past activation is carried forward by a decaying trauma kernel before re-entering the present dynamics.
 
 
-$$K_{\text{trauma}}(\tau) = \sum_{k} A_k\, e^{-|\tau| / \tau_k}$$
+{{Eq kernel-euclidean | case=trauma; where=none}}
 
 {{Visualize | complex-ptsd-memory-kernel-and-asymmetric-coupling | function-plot:soma | f1="0.6*exp(-x/2) + 0.4*exp(-x/20)"; name1="kernel"; f2="0.6*exp(-x/2)"; name2="fast part"; f3="0.4*exp(-x/20)"; name3="slow part"; x=[0,60]; xlabel="time since the event $\tau$"; ylabel="$K(\tau)$" }} A two-term memory kernel: a fast part that fades in days and a slow part that lingers. Illustrative amplitudes and time constants.
 

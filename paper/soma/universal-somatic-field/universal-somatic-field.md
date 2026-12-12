@@ -99,7 +99,7 @@ oscillators? — is deferred.
 The Green's function of the Helmholtz equation $(\nabla^2 + k^2) G = -\delta$
 satisfies:
 
-$$G(x, x') = \frac{e^{ik|x-x'|}}{4\pi|x-x'|}$$
+{{Eq master-helmholtz | case=points; where=none}}
 
 {{Visualize | the-identification | function-plot:wave | f="cos(k*x)/(4*pi*x)"; vary=k:1,2,4; x=[0.2,10]; xlabel="separation $|x-x'|$"; ylabel="$\mathrm{Re}\,G$" }} The real part of the free-space Green's function at three wavenumbers $k$: an oscillation whose envelope decays as $1/|x-x'|$ — the propagator form the paper proposes as the SHO of string theory at every scale.
 
@@ -481,7 +481,7 @@ protocols.
 
 We extend the dynamics with a **volitional source term** $J_{\text{user}}(t)$:
 
-$$\dot{e} = -\nabla H(e) + J_{\text{user}}(t) + \eta(t)$$
+{{Eq gradient-flow | case=driven; where=none}}
 
 {{Visualize | the-somatic-injection | function-plot:soma | f1="-4*x*(x^2-1)"; name1="no injection"; f2="-4*x*(x^2-1)+0.8"; name2="with $J_\text{user}=0.8$"; x=[-1.6,1.6]; hline="0"; xlabel="state $e$ in an illustrative double well"; ylabel="drift" }} Adding a user source term tilts the same illustrative drift field: zero crossings and preferred motion shift rather than merely adding noise. The caption's $J_\text{user}=0.8$ is illustrative.
 

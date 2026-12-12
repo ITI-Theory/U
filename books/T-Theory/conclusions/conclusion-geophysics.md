@@ -12,7 +12,7 @@ The third advance is the **WKB nucleation formula**: a prediction of earthquake 
 
 The WKB formula for earthquake nucleation is:
 
-$$P_\text{nucl} \approx \exp\left(-\frac{2}{\hbar_\text{geo}}\int_{q_1}^{q_2} \sqrt{2m\,(V(q) - E)}\,dq\right)$$
+{{Eq nucleation-tunnelling | where=none}}
 
 Implementing this formula in practice requires three inputs:
 

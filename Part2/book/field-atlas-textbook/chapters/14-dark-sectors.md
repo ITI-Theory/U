@@ -20,7 +20,7 @@ Powers of ten and logarithms (@sec:m-scale-powers); exponentials (@sec:m-change-
 
 A star in a circular orbit is held by the gravity of the mass inside its orbit. Setting the gravitational pull equal to the force needed to keep it on the circle, $GMm/r^2 = mv^2/r$, gives
 
-$$M(<r) = \frac{v^2 r}{G}.$$ {#eq:dark-orbit-mass}
+{{Eq enclosed-mass | label=eq:dark-orbit-mass; punct="."; where=none}}
 
 {{Visualize | eq:dark-orbit-mass | function-plot:cosmic | f1="230^2*r/4.30e-6"; name1="230 km/s"; f2="200^2*r/4.30e-6"; name2="200 km/s"; var=r; x=[0,50]; y=[0,7e11]; value_at=8.2; legend=below; xlabel="orbital radius (kpc)"; ylabel="mass inside the orbit ($M_\odot$)"; height=30% }} At fixed speed, @eq:dark-orbit-mass makes the enclosed mass grow linearly with radius. The marked point is the Milky Way example in this section: $230\,\mathrm{km\,s^{-1}}$ at $8.2\,\mathrm{kpc}$ gives about $10^{11}\,M_\odot$.
 

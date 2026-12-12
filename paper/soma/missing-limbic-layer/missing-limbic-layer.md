@@ -176,7 +176,7 @@ to Hopfield dynamics.
 
 **Equation 1 — Temperature Modulation:**
 
-$$T(t) = T_0 + \sigma \cdot \Phi_\text{limbic}(t)$$
+{{Eq limbic-temperature | where=none}}
 
 {{Visualize | the-two-coupling-equations | function-plot:soma | f="0.25 + sigma*x"; vary=sigma:0.5,1,2; x=[0,1]; value_at=0; expect_value=0.25; xlabel="limbic field $\Phi_\text{limbic}$"; ylabel="temperature $T$" }} Equation 1 before inversion: with illustrative $T_0=0.25$, temperature rises linearly as the limbic field increases, faster for stronger coupling. The program checked the baseline $T(0)=0.25$.
 
@@ -190,7 +190,7 @@ and the softmax distribution flattens — energy barriers become traversable.
 
 **Equation 2 — Weight Modulation (Ephaptic Gain):**
 
-$$W(t) = W_0 + \gamma \cdot \Phi_\text{limbic}(t) \cdot J$$
+{{Eq limbic-weights | where=none}}
 
 {{Visualize | the-two-coupling-equations | matrix-heatmap:soma | matrix="[[0,1,-1],[1,0,-1],[-1,-1,0]]"; matrix2="[[0,1+gamma*Phi,-1],[1+gamma*Phi,0,-1+gamma*Phi],[-1,-1+gamma*Phi,0]]"; gamma=0.5; Phi=0.6; titles="baseline $W_0$, modulated $W(t)$"; diff=true; rows="1,2,3"; cols="1,2,3"; expect_sum=-2; expect_sum2=-0.8 }} Equation 2 as an illustrative before-and-after weight matrix: the limbic gain changes selected connections while preserving the zero diagonal. The program checked the baseline and modulated matrix sums.
 
@@ -221,7 +221,7 @@ predictions of the theory it extends in the appropriate limit.
 **Theorem (Correspondence Principle, Lean-verified):**
 Under zero model somatic stress $\Phi_\text{limbic} = 0$:
 
-$$T(t) = T_0, \quad W(t) = W_0$$
+{{Eq limbic-baseline | where=none}}
 
 {{Visualize | the-correspondence-principle | data-points:neural | points="1:0.25,2:1"; names="$T_0$, $W_0$"; expect_n=2; xlabel="baseline"; ylabel="normalised value"; label=fig:limbic-correspondence-baselines }} In the zero-field correspondence limit the runtime parameters reduce to their baselines; the two displayed placeholders mark the constants that remain.
 
@@ -240,7 +240,7 @@ result about the modulation equations.
 **Corollary (Classical Limit):** As $\beta \to \infty$ (cold, calm, $T \to 0$),
 the softmax weights concentrate on the best-matching stored pattern:
 
-$$\lim_{\beta \to \infty} \text{softmax}(\beta \cdot z)_i = \mathbf{1}[i = \arg\max z]$$
+{{Eq softmax-limit | where=none}}
 
 so the 2020 update becomes **nearest-pattern retrieval**: from any state it returns
 the stored pattern that best matches it, in one step. The 1982 network also reaches

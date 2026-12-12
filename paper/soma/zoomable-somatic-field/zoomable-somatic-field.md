@@ -153,7 +153,7 @@ where $x, x' \in \mathbb{R}^3$, $k > 0$ is the wavenumber, and
 $\delta$ is the Dirac delta distribution. Equation (1) admits the free-space
 solution:
 
-$$G(\mathbf{x}, \mathbf{x}') = \frac{e^{ik|x-x'|}}{4\pi|x-x'|} \tag{2}$$
+{{Eq master-helmholtz | case=points; where=none; tag=2}}
 
 {{Visualize | the-master-equation | function-plot:wave | f="cos(k*x)/(4*pi*x)"; vary=k:1,2,4; x=[0.2,10]; xlabel="separation $|x-x'|$"; ylabel="$\mathrm{Re}\,G$" }} The real part of the free-space Green's function, equation (2), at three wavenumbers $k$: an oscillation whose envelope decays as $1/|x-x'|$ — the same propagator, with a different $k(\sigma)$, reappears at every scale of the catalogue below.
 
@@ -210,7 +210,7 @@ whose update rule, the attention step of the transformer [@vaswani2017],
 $\xi \leftarrow X^T \cdot \text{softmax}(\beta \cdot X\xi)$,
 converges to the classical sign update as $\beta \to \infty$:
 
-$$\lim_{\beta\to\infty} \text{softmax}(\beta \cdot z)_i = \mathbf{1}[i = \arg\max z] \tag{4}$$
+{{Eq softmax-limit | where=none; tag=4}}
 
 {{Visualize | log-sum-exp-and-the-correspondence-limit | function-plot:soma | f="1/(1 + exp(-beta*x))"; vary=beta:1,4,32; x=[-3,3]; xlabel="score difference $z_1 - z_2$ (two candidates)"; ylabel="$\mathrm{softmax}(\beta z)_1$" }} softmax$(\beta z)_1$ for two candidates as $\beta$ grows: the smooth step sharpens towards the $\arg\max$ rule of equation (4) — the correspondence limit the FM-HN architecture (§7) relies on.
 
@@ -951,11 +951,11 @@ of a single architecture parameterised by the limbic field amplitude $\Phi$.
 
 Two runtime coupling equations:
 
-$$T(t) = T_0 + \sigma \cdot \Phi_\text{limbic}(t) \tag{13}$$
+{{Eq limbic-temperature | where=none; tag=13}}
 
 {{Visualize | architecture | function-plot:soma | f="T0 + sigma*x"; T0=0.25; vary=sigma:0.5,1,2; x=[0,1]; value_at=0; expect_value=0.25; xlabel="$\Phi_\text{limbic}$"; ylabel="$T(t)$"; label=fig:zsf-temperature-runtime }} Equation (13) as a runtime line: limbic amplitude raises the temperature above the baseline $T_0$. The program checked the displayed baseline value at zero limbic field.
 
-$$W(t) = W_0 + \gamma \cdot \Phi_\text{limbic}(t) \cdot J \tag{14}$$
+{{Eq limbic-weights | where=none; tag=14}}
 
 {{Visualize | architecture | function-plot:soma | f="T0 + sigma*x"; T0=0.25; vary=sigma:0.5,1,2; x=[0,1]; xlabel="limbic field amplitude $\Phi_\text{limbic}$ (illustrative)"; ylabel="temperature $T(t)$" }} Equation (13) with an illustrative baseline $T_0=0.25$ at three illustrative limbic coupling strengths $\sigma$: as the limbic field rises, the temperature increases and the effective inverse temperature $\beta=1/T$ drops, flattening the softmax distribution.
 
@@ -969,7 +969,8 @@ the ephaptic gain coefficient.
 
 **Theorem (Lean 4 kernel-checked, `LimbicHopfield.correspondence_principle`):**
 Under zero somatic stress $\Phi = 0$:
-$$T(t) = T_0, \quad W(t) = W_0 \tag{15}$$
+
+{{Eq limbic-baseline | where=none; tag=15}}
 
 {{Visualize | architecture | data-points:soma | points="1:0.25,2:1"; names="$T_0$, $W_0$"; expect_n=2; xlabel="baseline quantity"; ylabel="normalised value"; label=fig:zsf-correspondence-baselines }} The correspondence-principle limit in equation (15): the runtime terms collapse to the two baselines, here drawn as normalised placeholders because the paper states the form rather than measured values.
 

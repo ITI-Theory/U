@@ -8,7 +8,7 @@ This book presents evidence that the universe has a *master* Green's function �
 
 The Universal Somatic Field is defined by a tensor-valued field equation whose free-space propagator takes the form
 
-$$G_{\mu\nu}(x, x') = \langle \Phi_\mu(x)\, \Phi_\nu(x') \rangle_0$$
+{{Eq two-point-function | where=none}}
 
 where $\Phi_{\mu\nu}$ is the somatic tensor and the expectation value is taken in the vacuum of the field. The claim — demonstrated in the papers that follow — is that this propagator reduces to the standard electromagnetic Green's function in the appropriate limits, to the linearised gravitational Green's function in the weak-field, low-frequency limit, and to a Hopfield-network energy functional in the neural-coupling limit.
 

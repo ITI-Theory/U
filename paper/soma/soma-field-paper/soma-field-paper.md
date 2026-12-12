@@ -379,13 +379,15 @@ further to emotional dynamics.
 **The Wick rotation — why the same exponential appears in QM and in memory:**
 
 In quantum mechanics, the time evolution operator is a complex phase:
-$$U(t) = e^{-i\hat{H}t/\hbar}$$
+
+{{Eq time-evolution | where=none}}
 
 {{Visualize | the-formal-correspondences-where-the-link-was-seen | function-plot:quantum | f="cos(omega*x)"; vary=omega:1,2,4; x=[0,10]; xlabel="time $t$ (illustrative, $\hat H/\hbar\to\omega$)"; ylabel="$\mathrm{Re}\,U(t)$" }} The real part of the quantum time-evolution operator above, at three illustrative frequencies: before Wick rotation the factor oscillates rather than decays.
 
 
 Substitute $t \to -i\tau$ (the *Wick rotation* — replacing real time with imaginary time):
-$$e^{-i\hat{H}(-i\tau)/\hbar} = e^{-\hat{H}\tau/\hbar}$$
+
+{{Eq time-evolution | case=wick; where=none}}
 
 {{Visualize | the-formal-correspondences-where-the-link-was-seen | function-plot:quantum | f="exp(-k*x)"; vary=k:0.5,1,2; x=[0,6]; xlabel="imaginary time $\tau$ (illustrative, $\hat H/\hbar\to k$)"; ylabel="$e^{-\hat H\tau/\hbar}$" }} After the substitution the same factor is a real decay: larger illustrative $\hat H/\hbar$ gives a shorter correlation time.
 
@@ -404,7 +406,7 @@ $$G_E(\tau) = \langle\phi(0)\,\phi(\tau)\rangle_{\text{QFT}} = \frac{1}{2m}\,e^{
 {{Visualize | the-formal-correspondences-where-the-link-was-seen | function-plot:quantum | f="exp(-m*abs(x))/(2*m)"; vary=m:0.5,1,2; x=[-6,6]; xlabel="Euclidean time $\tau$"; ylabel="$G_E(\tau)$" }} The Euclidean propagator of a free field of mass $m$ at three masses: a symmetric exponential, narrower and taller for smaller $1/m$.
 
 
-$$K_{\text{trauma}}(\tau) = \sum_k A_k\,e^{-|\tau|/\tau_k}$$
+{{Eq kernel-euclidean | case=trauma; where=none}}
 
 {{Visualize | the-formal-correspondences-where-the-link-was-seen | function-plot:soma | f1="0.6*exp(-x/2) + 0.4*exp(-x/20)"; name1="kernel"; f2="0.6*exp(-x/2)"; name2="fast part"; f3="0.4*exp(-x/20)"; name3="slow part"; x=[0,60]; xlabel="time since the event $\tau$"; ylabel="$K(\tau)$" }} A two-term memory kernel: a fast part that fades in days and a slow part that lingers. Illustrative amplitudes and time constants.
 
@@ -639,7 +641,7 @@ This field has two coupled components:
 These two components are not separate systems. They are coupled — each continuously
 influencing the other. The total emotional field is their combined state:
 
-$$\mathbf{E}(x,t) = \mathbf{E}_\text{body}(x,t) \otimes \mathbf{E}_\text{neural}(x,t)$$
+{{Eq body-neural-field | where=none}}
 
 {{Visualize | emotions-as-a-persistent-wave-field | type-decomposition:soma | whole="$\mathbf{E}(x,t)$"; parts="$\mathbf{E}_\text{body}$, $\mathbf{E}_\text{neural}$"; op=times }} The tensor product in the equation, drawn as two coupled factors of one field: the body wave and neural wave are components of a single state, not two separate readouts.
 
@@ -666,7 +668,7 @@ threshold** $T_i$ for each emotional mode $i$. Below this threshold, the emotion
 sub-perceptual: it exists, it influences behaviour and physiology, but it does not surface as
 a named conscious feeling.
 
-$$\text{Emotion } i \text{ is consciously perceived} \iff |\mathbf{E}_i(t)| > T_i$$
+{{Eq conscious-threshold | where=none}}
 
 {{Visualize | the-perception-threshold | function-plot:soma | f="abs(sin(x)*(0.6 + 0.5*exp(-(x-9)^2/4)))"; x=[0,18]; hline=0.8; xlabel="time $t$"; ylabel="$|E_i(t)|$" }} A field mode that is always active and crosses the threshold $T_i$ (the line) only during a burst: only then is the emotion perceived. Illustrative.
 
@@ -710,7 +712,7 @@ emotional mode $i$.
 
 The field evolves according to the energy gradient:
 
-$$\dot{\mathbf{e}}(t) = -\nabla H(\mathbf{e}) + \eta(t)$$
+{{Eq gradient-flow | where=none}}
 
 {{Visualize | the-interaction-of-emotional-modes | energy-landscape:soma | U="x^4/4 - x^2/2 + 0.035*x"; x=[-1.8,1.8]; ball=-1; expect_minima="-1.017,0.982" }} A one-mode slice of the energy landscape $H$: two valleys separated by a barrier. The state rolls downhill (the $-\nabla H$ term) and noise $\eta$ can carry it over the barrier.
 
@@ -1953,7 +1955,7 @@ $$\dot{\mathbf{e}}(t) = -\nabla H(\mathbf{e}(t))
 
 The trauma memory kernel is a sum of decaying traces, one per encoded traumatic event:
 
-$$K_{\text{trauma}}(\tau) = \sum_{k} A_k\, e^{-|\tau| / \tau_k}$$
+{{Eq kernel-euclidean | case=trauma; where=none}}
 
 {{Visualize | b.2-complex-ptsd-the-memory-kernel-and-asymmetric-coupling | function-plot:soma | f="A*exp(-x/tau)"; vary=tau:2,6,18; A=1; x=[0,40]; xlabel="time since activation $\tau$"; ylabel="$K_\text{trauma}(\tau)$" }} Three illustrative decay times in the trauma kernel: larger $\tau_k$ leaves a longer echo, while reducing $A_k$ would lower the whole curve.
 
@@ -1993,14 +1995,14 @@ Let $\tau_d \in [0, \infty)$ denote the developmental age in months at which the
 traumatic modification occurred. The character of the modification interpolates continuously
 with $\tau_d$:
 
-$$W(\tau_d) = f(\tau_d)\cdot W_0 + \bigl(1 - f(\tau_d)\bigr)\cdot W_{\text{trauma}}$$
+{{Eq developmental-blend | where=none}}
 
 {{Visualize | b.2.1-developmental-time-parameterisation | matrix-heatmap:soma | matrix="[[0,0.3,-0.4,0.2],[0.3,0,-0.3,0.1],[-0.4,-0.3,0,-0.2],[0.2,0.1,-0.2,0]]"; matrix2="[[0,0.33576,-0.4,0.2],[0.26424,0,-0.3,0.1],[-0.4,-0.3,0,-0.2],[0.2,0.1,-0.2,0]]"; rows="Fear,Shame,Calm,Anger"; cols="Fear,Shame,Calm,Anger"; titles="$W_0$ (illustrative baseline), $W(\tau_c)$ at $f=\tanh(1)\approx0.76$ (illustrative)"; diff=true; diff_title="the blend, minus baseline (illustrative)" }} The equation above, blending the illustrative baseline $W_0$ of "B.2" with the same illustrative $W_{\text{trauma}}$ at the checked ratio $f(\tau_c)\approx0.76$ (the figure above): at this developmental age the blend is close to, but not identical to, $W_0$. No concrete $W_0$ or $W_{\text{trauma}}$ is given in the general model; the entries are illustrative.
 
 where $W_0$ is the neurotypical coupling baseline, $W_{\text{trauma}}$ is the
 asymmetric modification matrix, and $f$ is a smooth interpolation:
 
-$$f(\tau_d) = \tanh\!\left(\frac{\tau_d}{\tau_c}\right), \qquad \tau_c \approx 36 \text{ months}$$
+{{Eq developmental-weight | case=measured; where=none}}
 
 {{Visualize | b.2.1-developmental-time-parameterisation | function-plot:soma | f="tanh(x/36)"; x=[0,120]; value_at=36; expect_value=0.7616; xlabel="age at the adverse experience $\tau_d$ (months)"; ylabel="$f(\tau_d)$" }} The structural fraction $f(\tau_d) = \tanh(\tau_d/36\,\text{months})$: adversity before about three years of age reshapes more of the coupling matrix. The program checked $f(36) = \tanh 1 = 0.7616$.
 

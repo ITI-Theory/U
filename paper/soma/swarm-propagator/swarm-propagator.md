@@ -112,7 +112,7 @@ unit excitation at $x'$. For the Helmholtz operator
 $\mathcal{L} = \nabla^2 + k^2$, the free-space Green's function in three
 dimensions is:
 
-$$G(x, x') = \frac{e^{ik|x-x'|}}{4\pi|x-x'|}$$
+{{Eq master-helmholtz | case=points; where=none}}
 
 {{Visualize | greens-functions-and-field-propagation | function-plot:wave | f="cos(k*x)/(4*pi*x)"; vary=k:1,2,4; x=[0.2,10]; xlabel="separation $|x-x''|$"; ylabel="$\mathrm{Re}\,G$" }} The real part of the free-space Green's function at three wavenumbers $k$: an oscillation whose envelope decays as $1/|x-x'|$ — a single evaluation propagates the field from source to observation point, without the iterative rounds of classical consensus.
 

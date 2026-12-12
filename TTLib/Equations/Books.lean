@@ -96,6 +96,8 @@ def eqDevelopmentalWeight : Equation where
   prose := "The earlier the modification, the more of the coupling it shapes: $W(\\tau_d) = f(\\tau_d)\\,W_0 + \
     (1 - f(\\tau_d))\\,W_{\\mathrm{trauma}}$."
   sources := [.document "C2-book-10", .document "P1"]
+  cases := [⟨"measured", "\\tau_c \\approx 36\\text{ months}",
+    "f(\\tau_d) = \\tanh\\!\\left(\\frac{\\tau_d}{\\tau_c}\\right), \\qquad \\tau_c \\approx 36 \\text{ months}"⟩]
 
 def eqElastodynamics : Equation where
   id := "elastodynamics"

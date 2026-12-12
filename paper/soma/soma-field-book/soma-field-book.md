@@ -630,7 +630,7 @@ tendency toward high activation.
 The dynamics — the way the field moves through state space over time — follows from this
 energy function. The field always moves *downhill*: toward lower values of $H$.
 
-$$\dot{\mathbf{e}} = -\nabla H(\mathbf{e}) + \eta(t)$$
+{{Eq gradient-flow | where=none}}
 
 {{Visualize | the-hamiltonian | energy-landscape:soma | U="x^4/4 - x^2/2 + 0.04*x"; x=[-1.8,1.8]; ball=-1; expect_minima="-1.02,0.98" }} The dynamics equation in one illustrative dimension: the deterministic term points downhill toward a basin while the noise term can jostle the state over the barrier.
 
@@ -944,7 +944,7 @@ proportional to $K(\tau)$.
 
 For C-PTSD, the memory kernel takes the form:
 
-$$K_{\text{trauma}}(\tau) = \sum_k A_k\, e^{-|\tau|/\tau_k}$$
+{{Eq kernel-euclidean | case=trauma; where=none}}
 
 {{Visualize | the-memory-kernel | function-plot:soma | f="A1*exp(-abs(x)/tau1) + A2*exp(-abs(x)/tau2)"; A1=1; tau1=3; A2=0.4; tau2=30; x=[-60,60]; xlabel="time since trace activation $\tau$ (illustrative units)"; ylabel="$K_\text{trauma}(\tau)$ (illustrative $A_k$)" }} The memory kernel above as a sum of two illustrative traces: a fast-fading one ($\tau_1$) and a slow-fading one ($\tau_2$) — the structural reason an early, long-lived trace can still shape the field long after a later, shorter one has faded.
 
@@ -1112,7 +1112,7 @@ because it changes the therapeutic question.
 The coupling matrix for a traumatised nervous system can be written as a function of
 developmental age:
 
-$$W(\tau_d) = f(\tau_d)\cdot W_0 + \bigl(1 - f(\tau_d)\bigr)\cdot W_{\text{trauma}}$$
+{{Eq developmental-blend | where=none}}
 
 {{Visualize | the-interpolation | matrix-heatmap:soma | matrix="[[0,0.3,-0.4,0.2],[0.3,0,-0.3,0.1],[-0.4,-0.3,0,-0.2],[0.2,0.1,-0.2,0]]"; matrix2="[[0,0.2762,-0.3285,0.2715],[0.4192,0,-0.2523,0.1477],[-0.3285,-0.2523,0,-0.1642],[0.2715,0.1477,-0.1642,0]]"; rows="Fear, Shame, Calm, Anger"; cols="Fear, Shame, Calm, Anger"; titles="baseline $W_0$ (illustrative), $W(\tau_c)$ at $f=\tanh(1)\approx0.76$ (illustrative)"; expect_sum=-0.6 }} The equation above as illustrative matrices: $W_0$ (left, same illustrative baseline as "The Modification") blended with an illustrative fully trauma-formed $W_{\text{trauma}}$ at the checked ratio $f(\tau_c)\approx0.76$ from the figure below — at this developmental age the blend is close to, but not identical to, $W_0$. The program checked that $W_0$'s entries sum to the stated illustrative total; the blend itself is illustrative, since no concrete $W_0$ or $W_{\text{trauma}}$ is given in the general model.
 
@@ -1507,7 +1507,8 @@ trauma memory. It requires a single substitution.
 
 In quantum mechanics, the state of a system evolves in time via the time evolution
 operator:
-$$U(t) = e^{-i\hat{H}t/\hbar}$$
+
+{{Eq time-evolution | where=none}}
 
 {{Visualize | the-wick-rotation-one-substitution | function-plot:quantum | f="cos(omega*x)"; vary=omega:1,2,4; x=[0,10]; xlabel="time $t$ (illustrative, $\hat H/\hbar\to\omega$)"; ylabel="$\mathrm{Re}\,U(t)$" }} The real part of the time-evolution operator above, at three illustrative frequencies $\omega$ standing in for $\hat H/\hbar$: a quantum state oscillates in time rather than decaying — the behaviour the Wick rotation below removes.
 
@@ -1518,7 +1519,7 @@ rather than decaying.
 Now make the substitution $t \to -i\tau$ — replacing real time with imaginary time. This
 is the **Wick rotation**, named after Gian-Carlo Wick (1954):
 
-$$e^{-i\hat{H}(-i\tau)/\hbar} = e^{-\hat{H}\tau/\hbar}$$
+{{Eq time-evolution | case=wick; where=none}}
 
 {{Visualize | the-wick-rotation-one-substitution | function-plot:quantum | f="exp(-k*x)"; vary=k:0.5,1,2; x=[0,5]; xlabel="imaginary time $\tau$ (illustrative, $\hat H/\hbar\to k$)"; ylabel="$e^{-\hat H\tau/\hbar}$" }} The substitution above turns the oscillation of the previous figure into this real decaying exponential — the Boltzmann weight of statistical mechanics, and the shape of the trauma memory kernel two sections on.
 
@@ -1531,7 +1532,7 @@ and thermal physics.
 
 And the memory kernel for C-PTSD trauma?
 
-$$K_{\text{trauma}}(\tau) = \sum_k A_k\, e^{-|\tau|/\tau_k}$$
+{{Eq kernel-euclidean | case=trauma; where=none}}
 
 {{Visualize | the-wick-rotation-one-substitution | function-plot:soma | f="A*exp(-abs(x)/tau)"; vary=tau:2,6,18; A=1; x=[-30,30]; xlabel="time separation $\tau$"; ylabel="$K_\text{trauma}(\tau)$" }} The trauma kernel has the same two-sided decaying shape as the Euclidean propagator: longer illustrative $\tau_k$ values leave correlations across a wider time interval.
 
@@ -2669,12 +2670,12 @@ $$\dot{\mathbf{e}}(t) = -\nabla H(\mathbf{e}) + \int_0^t K(t-s)\,\mathbf{e}(s)\,
 
 ### A.5 Developmental Time Parameterisation
 
-$$W(\tau_d) = f(\tau_d)\cdot W_0 + \bigl(1 - f(\tau_d)\bigr)\cdot W_{\text{trauma}}$$
+{{Eq developmental-blend | where=none}}
 
 {{Visualize | a.5-developmental-time-parameterisation | matrix-heatmap:soma | matrix="[[0,0.3,-0.4],[0.3,0,-0.3],[-0.4,-0.3,0]]"; matrix2="[[0,0.2523,-0.4],[0.3477,0,-0.3],[-0.4,-0.3,0]]"; rows="Fear,Shame,Calm"; cols="Fear,Shame,Calm"; titles="$W_0$ (illustrative), $W(\tau_c)$ at $f=\tanh(1)$"; diff=true; diff_title="blend minus baseline (illustrative)" }} The developmental interpolation at $\tau_d=\tau_c$: the matrix is mostly baseline but still carries an illustrative asymmetric trauma component.
 
 
-$$f(\tau_d) = \tanh\!\left(\frac{\tau_d}{\tau_c}\right), \qquad \tau_c \approx 36 \text{ months}$$
+{{Eq developmental-weight | case=measured; where=none}}
 
 {{Visualize | a.5-developmental-time-parameterisation | function-plot:soma | f="tanh(x/36)"; x=[0,120]; value_at=36; expect_value=0.7616; xlabel="developmental age $\tau_d$ (months)"; ylabel="$f(\tau_d)$" }} The structural fraction used in the interpolation: at the text's $\tau_c\approx36$ months the checked value is $\tanh(1)\approx0.7616$.
 

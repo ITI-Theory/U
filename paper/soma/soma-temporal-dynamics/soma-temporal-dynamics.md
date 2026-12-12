@@ -152,7 +152,7 @@ $$G_R(r,\tau) = \frac{e^{-\gamma\tau/2}}{4\pi r}\left[\delta(\tau - r/v_s) - \fr
 
 At critical damping, $\gamma = 2kv_s$, the effective mass vanishes, the tail with it, and
 
-$$G_R(r,\tau) = \frac{1}{4\pi r}\,e^{-k v_s \tau}\,\delta(\tau - r/v_s)\,\theta(\tau)$$
+{{Eq retarded-green-damped | where=none}}
 
 {{Visualize | the-retarded-greens-function | function-plot:soma | f="where(x<0, 0, exp(-g*x/2))"; vary=g:0.4,1,2.4; x=[-2,10]; xlabel="elapsed time $\tau$"; ylabel="envelope of $G_R(r,\tau)$" }} The causal envelope of the retarded Green's function, $e^{-\gamma\tau/2}\,\theta(\tau)$, at three illustrative dampings $\gamma$: zero before the source event — causality — then an exponential decay whose rate is set by the damping.
 
@@ -189,7 +189,7 @@ at time $t$ is:
 
 $$\Phi_{\mu\nu}(x,t) = \Phi_{\mu\nu}^{(0)}(x,t) + \int_{-\infty}^{t} dt'\int d^3x'\; G_R(x,t;\,x',t')\,J_{\mu\nu}(x',t')$$
 
-{{Visualize | the-general-solution | convolution:soma | input="exp(-((t-1)/0.2)^2) + exp(-((t-9)/0.2)^2)"; kernel="exp(-t/5)"; x=[0,20]; input_label="two sensory events"; kernel_label="memory kernel, $\tau_m = 5$"; output_label="field response $\Phi$"; xlabel="time" }} The general solution as a convolution: two sensory events (top) each start a copy of the decaying memory kernel $K(\tau) = K_0\,e^{-\tau/\tau_m}\,\theta(\tau)$ (middle); the field's present state (bottom) is their sum — the integral of past influences. A second event arriving before the first has decayed adds to, rather than replaces, the trace of the first. Illustrative pulses and $\tau_m$.
+{{Visualize | the-general-solution | convolution:soma | input="exp(-((t-1)/0.2)^2) + exp(-((t-9)/0.2)^2)"; kernel="exp(-t/5)"; x=[0,20]; input_label="two sensory events"; kernel_label="memory kernel, $\tau_m = 5$"; output_label="field response $\Phi$"; xlabel="time" }} The general solution as a convolution: two sensory events (top) each start a copy of the decaying memory kernel {{Eq kernel-memory}} (middle); the field's present state (bottom) is their sum — the integral of past influences. A second event arriving before the first has decayed adds to, rather than replaces, the trace of the first. Illustrative pulses and $\tau_m$.
 
 where $\Phi_{\mu\nu}^{(0)}$ is the homogeneous solution (the field in the absence
 of external sources, evolving freely from initial conditions). The integral
@@ -207,7 +207,7 @@ the master equation needs a damping term (below); with it, in the overdamped lim
 
 $$K(\tau) = \int d^3x\; G_R(x,\tau;\,0,0) = K_0\,e^{-\tau/\tau_m}\,\theta(\tau)$$
 
-{{Visualize | definition | function-plot:soma | f="where(x<0,0,exp(-x/tau_m))"; vary=tau_m:1,10,100; x=[0,300]; xlabel="elapsed time $\tau$ (illustrative units)"; ylabel="$K(\tau)/K_0$" }} The memory kernel $K(\tau) = K_0\,e^{-\tau/\tau_m}\,\theta(\tau)$ at three illustrative timescales $\tau_m$ spanning two orders of magnitude, corresponding qualitatively to the short-, medium- and long-term memory regimes described in the text.
+{{Visualize | definition | function-plot:soma | f="where(x<0,0,exp(-x/tau_m))"; vary=tau_m:1,10,100; x=[0,300]; xlabel="elapsed time $\tau$ (illustrative units)"; ylabel="$K(\tau)/K_0$" }} The memory kernel {{Eq kernel-memory}} at three illustrative timescales $\tau_m$ spanning two orders of magnitude, corresponding qualitatively to the short-, medium- and long-term memory regimes described in the text.
 
 where $\tau_m$ is the **somatic memory timescale** — the characteristic time over which
 the field retains the influence of past events.
@@ -304,7 +304,7 @@ effective temperature is low and the dynamics are diffusive rather than ballisti
 the mean first-passage time $\langle T \rangle$ from attractor basin A to
 attractor basin B, with friction $\gamma$, is:
 
-$$\langle T \rangle = \frac{2\pi\gamma}{\omega_A \omega_B}\,e^{\Delta V / D}$$
+{{Eq kramers-escape-time | where=none}}
 
 {{Visualize | transition-rate-in-the-time-domain | function-plot:soma | f="2*pi*exp(x)"; x=[0,6]; logy=true; xlabel="barrier height over diffusion, $\Delta V/D$"; ylabel="$\langle T \rangle$ (model units, $\gamma/(\omega_A\omega_B)=1$)" }} The Kramers mean first-passage time, illustrated with $\gamma/(\omega_A\omega_B) = 1$: the escape time grows exponentially with the barrier-to-diffusion ratio — the formal basis for the asymmetry between fast trauma formation (a small effective barrier, driven from above) and slow dissolution (the full barrier, from below).
 
@@ -538,7 +538,7 @@ The formal statement of causality — that $G_R = 0$ for $t < t'$ — can be rep
 as a **dependent type constraint** in the Lean 4 type system. In the proposed
 type-theoretic reading, the retarded propagator has the type:
 
-$$G_R : (t\,t' : \mathrm{Time}) \to (t' < t) \to \mathrm{Space} \to \mathrm{Space} \to \mathrm{Field}$$
+{{Eq retarded-green-type | where=none}}
 
 {{Visualize | the-time-variable-in-the-lean-4-formalisation | process-diagram:soma | steps="choose times, supply proof $t'<t$, apply spatial points, return field"; layout=line; edges="causality premise, arguments, value"; expect_steps=4 }} The proposed type signature as a pipeline: a call to the retarded propagator must pass through the causality proof before it can return a field value. The program checks the four typed stages in the diagram.
 

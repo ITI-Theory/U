@@ -160,7 +160,7 @@ City traffic data are published as monthly totals. Can they show a weekly rhythm
 
 Everything so far is standard physics and signal processing. The programme behind the Atlas packages it into a single bookkeeping device, the **zoom operator**, which maps a description at one level $a$ to a description at another level $b$ [@P11]:
 
-$$Z_{a \to b}: (D_a, V_a, L_a, B_a, J_a, O_a) \longrightarrow (D_b, V_b, L_b, B_b, J_b, O_b),$$ {#eq:zoom-operator}
+{{Eq zoom-tuple | label=eq:zoom-operator; punct=","; where=none}}
 
 {{Visualize | sec:zoom-operator | type-decomposition:generic | whole="description at level $a$"; parts="$D_a$, $V_a$, $L_a$, $B_a$, $J_a$, $O_a$"; iso="$D_b$, $V_b$, $L_b$, $B_b$, $J_b$, $O_b$"; iso_label="$Z_{a\to b}$" }} The zoom operator carries all six labels at once: domain, values, operator, boundary, source and observable at level $a$ map to their counterparts at level $b$.
 

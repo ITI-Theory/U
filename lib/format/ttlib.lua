@@ -3,12 +3,15 @@
 --   {{Eq hopfield-energy}}
 --   {{Eq hopfield-energy | case=no-bias; where=none}}
 --   {{Eq master-helmholtz | tag=1; punct=","; where="where $k$ is the scale's wavenumber."}}
+--   {{Eq enclosed-mass | label=eq:dark-orbit-mass; punct="."; where=none}}
 --   ... the energy {{Eq hopfield-energy}} models ...      (inside a sentence or a table: the equation alone)
 --
 -- The equation's LaTeX and its default "where ..." text come from TTLib (TTLib/data/equations.json, the library's
 -- published data, written by `make ttlib`). Parameters: `case` prints a special case
 -- instead; `where` replaces the default text (Sherlock reads the two against each other), `where=none` drops
--- it; `tag` numbers the display; `punct` ends it with the sentence's comma or full stop. Alone in its paragraph
+-- it; `tag` numbers the display; `label` gives it a pandoc-crossref label (`eq:...`, so `@eq:...` still refers to
+-- it and crossref numbers it: this filter runs before pandoc-crossref); `punct` ends it with the sentence's comma or
+-- full stop. Alone in its paragraph
 -- the macro is a display with its text; inside a sentence or a table cell, the equation inline. Nothing is copied into the source:
 -- an unknown id, or the export missing, stops the build.
 
@@ -87,10 +90,20 @@ local function render(body)
   local e, p, tex = lookup(body)
   if p.tag then tex = tex .. " \\tag{" .. p.tag .. "}" end
   local name = anchor(e.id)
+  local display = { pandoc.Math("DisplayMath", tex) }
+  if p.label then
+    if not p.label:match("^eq:[%w%-]+$") then error("ttlib.lua: {{Eq " .. e.id .. "}}: a label is `eq:...`, not `" .. p.label .. "`") end
+    if p.tag then error("ttlib.lua: {{Eq " .. e.id .. "}}: `tag` or `label`, not both (crossref numbers a labelled display)") end
+    display = { display[1], pandoc.Space(), pandoc.Str("{#" .. p.label .. "}") }
+  end
   -- in LaTeX inside the equation's own paragraph (a block of its own would add an empty line above it)
-  local blocks = FORMAT:match("latex")
-    and { pandoc.Para { pandoc.RawInline("latex", "\\hypertarget{" .. name .. "}{}"), pandoc.Math("DisplayMath", tex) } }
-    or { pandoc.Div({}, pandoc.Attr(name)), pandoc.Para { pandoc.Math("DisplayMath", tex) } }
+  local blocks
+  if FORMAT:match("latex") then
+    table.insert(display, 1, pandoc.RawInline("latex", "\\hypertarget{" .. name .. "}{}"))
+    blocks = { pandoc.Para(display) }
+  else
+    blocks = { pandoc.Div({}, pandoc.Attr(name)), pandoc.Para(display) }
+  end
   local where = p.where or e.where
   if where ~= "none" and where ~= "" then blocks[#blocks + 1] = pandoc.Para(inlines(where)) end
   return blocks

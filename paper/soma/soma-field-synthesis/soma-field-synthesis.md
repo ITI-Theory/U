@@ -257,7 +257,7 @@ the Green's function — of an eleven-dimensional coupling manifold. The particl
 comparison is a formal analogy between poles in propagators, not a claim that conscious
 emotion is a quantum particle.
 
-$$G(\omega) = \frac{1}{\omega^2 - m^2 + i\epsilon}$$
+{{Eq feynman-propagator | where=none}}
 
 {{Visualize | five-co-identifications | complex-plane:quantum | points="m - 0.05*j, -m + 0.05*j"; names="omega=+m,omega=-m"; poles=true; m=1 }} The two poles of the propagator above, at an illustrative mass/correlation parameter $m=1$: the Feynman $i\epsilon$ prescription moves them slightly off the real $\omega$-axis (shift exaggerated here for visibility).
 

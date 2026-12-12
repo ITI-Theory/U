@@ -37,7 +37,8 @@ $$\left(\frac{1}{v_s^2}\partial_t^2 - \nabla^2 + k^2\right)\Phi_{\mu\nu}(x,t) = 
 
 **Retarded propagator** — causal, $\tau = t - t' > 0$; with damping $\gamma\partial_t\Phi$ at critical $\gamma = 2kv_s$
 (otherwise $e^{-\gamma\tau/2}$ and a $J_1$ tail inside the cone):
-$$G_R(r,\tau) = \frac{1}{4\pi r}\,e^{-kv_s\tau}\,\delta(\tau - r/v_s)\,\theta(\tau)$$
+
+{{Eq retarded-green-damped | where=none}}
 
 **Somatic Memory Kernel:** {{Eq kernel-memory}}. Euclidean: the correlation,
 $\tau_m = 1/kv_s$. Real time: needs damping $\gamma\partial_t\Phi$, then $\tau_m = 2/\gamma$ (ringing), $\approx\gamma/(kv_s)^2$ (overdamped).
@@ -67,7 +68,8 @@ The base space is the {{Val levels}}-point scale hierarchy; each fiber is a fiel
 {{Eq zoom-map | where=none}}
 
 **Causality as a proof argument** — the retarded propagator's full type:
-$$G_R : (t\;t' : \mathrm{Time}) \to (t' < t) \to \mathrm{Space} \to \mathrm{Space} \to \mathrm{Field}$$
+
+{{Eq retarded-green-type | where=none}}
 
 The inequality $t' < t$ is a *proof term* — the Lean 4 kernel enforces the arrow
 of time at compile time. A causal violation is a type error, not a runtime error.
@@ -110,7 +112,8 @@ opens at $|\phi| > T_c$. Below: diffusive dynamics, no stable attractors, no exp
 Above: ordered phase, stable phenomenal states (qualia = attractor basin topology).
 
 **Kramers mean first-passage time** (overdamped, friction $\gamma$):
-$$\langle T \rangle = \frac{2\pi\gamma}{\omega_A\,\omega_B}\,e^{\Delta V / D}$$
+
+{{Eq kramers-escape-time | where=none}}
 
 **Trauma asymmetry:** formation time $\ll$ dissolution time. Formation: barrier
 crossed from above (external forcing). Escape: from inside the well, exponentially

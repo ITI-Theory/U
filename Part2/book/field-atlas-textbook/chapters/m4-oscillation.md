@@ -76,7 +76,7 @@ A wheel turns at $33\tfrac{1}{3}$ revolutions per minute. What is its angular fr
 
 The circle picture needs two coordinates for one oscillation. Complex numbers pack them into one number. Define a new number $i$ with
 
-$$i^2 = -1.$$ {#eq:m-osc-i}
+{{Eq penrose-4-imaginary-unit | label=eq:m-osc-i; punct="."; where=none}}
 
 {{Visualize | sec:m-osc-complex | complex-plane:wave | points="1, j, -1"; names="$1$, $i$, $i^2$"; arrows=true; unit_circle=true; radius=1.4; height=30% }} Starting from $1$ on the unit circle, one multiplication by $i$ gives a quarter-turn to $i$ and a second gives the point $-1$, which is exactly the statement $i^2 = -1$.
 
@@ -114,7 +114,7 @@ Multiply $(1 + 2i)(3 - i)$, and check that the modulus of the product is the pro
 
 What is $e$ raised to an imaginary power? Using the series of the Going Further box in @sec:m-change-relaxation and $i^2 = -1$, the real and imaginary terms separate into the series for cosine and sine. The result is **Euler's formula**:
 
-$$e^{i\theta} = \cos\theta + i\sin\theta.$$ {#eq:m-osc-euler}
+{{Eq penrose-5-euler-formula | label=eq:m-osc-euler; punct="."; where=none}}
 
 The number $e^{i\theta}$ lies on the circle of radius one at angle $\theta$. As $\theta$ grows it goes round the circle: the exponential of an imaginary number *is* rotation. At $\theta = \pi$ the formula gives $e^{i\pi} = -1$, linking the five most important numbers in mathematics in one line.
 

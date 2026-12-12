@@ -61,7 +61,8 @@ This is a model class, not an observation. It inherits the strength of Hopfield 
 The physics volume therefore begins from an austere rule. A claim may be formal, numerical, simulated, empirical, interpretive, or open. The Lean kernel can check that a theorem follows from definitions and axioms; it cannot check that a human field variable is the right variable or that a clinical word names the same state as a mathematical attractor. The current proof surface contains valuable checked objects, and the five real `sorry`s it contained until {{When no-real-sorry}}, in `BRECVEMAVariational.lean`, `DyadicField.lean`, and `SomaNetwork.lean`, are closed; its axioms remain. `FieldAxioms.lean` is an axiom registry. Results depending on it are not theorems about nature; they are consequences of stated premises `derived-under-assumptions`.
 
 For physicists, the most interesting object is the proposed somatic tensor $\Phi$ and its two-point function
-$$G_{\mu\nu}(x,x')=\langle \Phi_\mu(x)\Phi_\nu(x')\rangle_0.$$
+
+{{Eq two-point-function | where=none; punct="."}}
 
 {{Visualize | introduction-field-equations-of-mind | function-plot:quantum | f="exp(-m*abs(x))/(2*m)"; vary=m:0.5,1,2; x=[-6,6]; xlabel="separation $x-x'$"; ylabel="$G(x-x')$" }} An illustrative one-dimensional free-field reduction of the two-point function above, $G(x-x')=e^{-m|x-x'|}/(2m)$, at three illustrative masses $m$: narrower and taller for a larger mass. The full tensor two-point function's indices, state, and substrate are suppressed in this reduction.
 
@@ -130,7 +131,8 @@ The OS material sits at a different level. `USF_OSAxioms.lean` imports OSforGFF 
 This matters because reflection positivity is not a rhetorical badge. OS3 is the condition that allows a Euclidean measure to define a positive Hilbert space after reconstruction. Clustering controls the decay of correlations. Analyticity and Euclidean covariance are part of the machinery that keeps Wick rotation honest. If the interacting Hopfield-coupled field violates the assumptions, the imported free-field theorem does not follow it. A physicist should therefore treat the OS result as a clean free-field base case, not as a completed axiomatic QFT for emotional dynamics `derived-under-assumptions`.
 
 The compactification picture has a similar base-case structure. The programme writes
-$$M_{11}=M_4\times P_3\times L_1\times C_3,$$
+
+{{Eq eleven-parts | punct=","; where=none}}
 
 {{Visualize | propagators-compactification-and-derivation | type-decomposition:soma | whole="$M_{11}$"; parts="$M_4$=4, $P_3$=3, $L_1$=1, $C_3$=3"; expect_total=11 }} The eleven dimensions of the equation above by their parts: spacetime $M_4$, the propagator $P_3$, the limbic axis $L_1$, and the cortex $C_3$. The program checked that they add up to 11.
 

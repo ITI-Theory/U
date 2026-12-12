@@ -132,7 +132,7 @@ $$E(x,t)=E_{\text{body}}(x,t)\otimes E_{\text{neural}}(x,t),$$
 
 whose components may remain active below reportable awareness `derived-under-assumptions`. A conscious emotion in mode $i$ is modelled as a threshold crossing,
 
-$$\text{Emotion } i \text{ is consciously perceived}\iff |E_i(t)|>T_i,$$
+{{Eq conscious-threshold | where=none; punct=","}}
 
 {{Visualize | what-t-theory-claims | function-plot:soma | f="abs(x)"; name="$|E_i|$"; x=[-3,3]; hline=1.4142; value_at=1.4142; expect_value=1.4142; xlabel="field amplitude $E_i$"; ylabel="$|E_i|$" }} An illustrative amplitude $|E_i|$ against the threshold $T_i$ (dotted line, here the Lean example's $\sqrt2$): above the line the emotion is modelled as consciously perceived, below it as sub-perceptual. The program checked $|\sqrt2|=\sqrt2$.
 
@@ -184,7 +184,7 @@ with $G_R=0$ for $t<t'$ `derived-under-assumptions`. Philosophically, this lets 
 
 The hierarchy of organismal description is 4D, 8D, and 11D. The 4D level is the physical spacetime substrate $M_4$. The 8D feeling organism is $M_4+P_3+L_1$, adding a propagator sector and a limbic axis `derived-under-assumptions`. The 11D thinking organism is
 
-$$M_{11}=M_4\times P_3\times L_1\times C_3,$$
+{{Eq eleven-parts | punct=","; where=none}}
 
 {{Visualize | what-t-theory-claims | type-decomposition:soma | whole="$M_{11}$"; parts="$M_4$=4, $P_3$=3, $L_1$=1, $C_3$=3"; expect_total=11 }} The eleven dimensions of the equation above by their parts: spacetime $M_4$, the propagator $P_3$, the limbic axis $L_1$, and the cortex $C_3$. The program checked that they add up to 11.
 

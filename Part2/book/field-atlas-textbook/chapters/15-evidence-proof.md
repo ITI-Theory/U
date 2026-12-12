@@ -201,7 +201,7 @@ If the quantum success rate stays high from $W = -6$ to $W = -14$ while the cold
 
 The programme's synthesis chapter of the Field Atlas reduces every level to one sentence, the **response grammar**: a source $J$ drives a system whose operator and boundary define a kernel $G$, and an observer records a projection $O$ of the response, plus noise:
 
-$$y = O\left[\int G_B(x, x')\,J(x')\,dx'\right] + \epsilon.$$ {#eq:ev-grammar}
+{{Eq response-grammar | label=eq:ev-grammar; punct="."; where=none}}
 
 {{Visualize | eq:ev-grammar | process-diagram:generic | steps="source $J$, kernel $G_B$, response $G_B * J$, observer $O$, data $y$"; edges="drive, integrate, observe, record"; layout=line; expect_steps=5; label=fig:ev-grammar; height=24% }} The chapter's response grammar as a shared form of description: a source $J$ drives a boundary-conditioned kernel $G_B$, the response is integrated, an observer $O$ projects it, and the recorded result is $y$ with additive noise $\epsilon$.
 

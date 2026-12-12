@@ -36,7 +36,9 @@ def eqHelmholtz : Equation where
     with $k$ set by the scale's own wave."
   sources := [.document "P11"]
   cases := [⟨"three-d", "\\text{in three dimensions}",
-    "G(r) = \\frac{e^{ikr}}{4\\pi r}"⟩]
+    "G(r) = \\frac{e^{ikr}}{4\\pi r}"⟩,
+    ⟨"points", "\\text{in three dimensions, between two points}",
+    "G(x, x') = \\frac{e^{ik|x-x'|}}{4\\pi|x-x'|}"⟩]
   lean := [``SomaField.Universal.greens_fn_is_SHO, ``Fishing.Gravity.wave_solves]
 
 def eqScreened : Equation where
@@ -83,6 +85,7 @@ def eqKernelEuclidean : Equation where
     ⟨"A_k", "the weight of the k-th trace", ""⟩, ⟨"\\tau_k", "the k-th trace's correlation time", ""⟩]
   prose := "Symmetric in $\\tau$: a correlation, read both ways (the Wick rotation of the field's propagator)."
   sources := [.document "P1", .document "P14"]
+  cases := [⟨"trauma", "\\text{the traces of trauma}", "K_{\\text{trauma}}(\\tau) = \\sum_k A_k\\, e^{-|\\tau|/\\tau_k}"⟩]
   lean := [``Fishing.KleinGordon.kernel_euclidean]
 
 def eqKernelMemory : Equation where

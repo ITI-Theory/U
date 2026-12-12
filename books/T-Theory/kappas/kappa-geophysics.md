@@ -28,7 +28,7 @@ The most specific and testable prediction of the framework is the WKB estimate f
 
 The WKB formula gives the transition probability as:
 
-$$P_\text{nucl} \approx \exp\left(-\frac{2}{\hbar_\text{geo}}\int_{q_1}^{q_2} \sqrt{2m\,(V(q) - E)}\,dq\right)$$
+{{Eq nucleation-tunnelling | where=none}}
 
 where $\hbar_\text{geo}$ is the effective geological action quantum (determined by the thermal noise in the fault zone), $V(q)$ is the potential energy of the fault system as a function of the nucleation coordinate $q$, and $E$ is the current stress energy. This is the standard WKB tunnelling formula, applied to the fault system as a degree of freedom in the somatic field energy landscape.
 

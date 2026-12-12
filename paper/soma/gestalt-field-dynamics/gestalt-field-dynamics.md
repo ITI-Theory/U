@@ -110,7 +110,7 @@ scaffold by treating the conscious emotional percept as a proposed
 physical-mathematical event—specifically, the one-dimensional impulse response
 (the Green's function) of an eleven-dimensional coupling manifold:
 
-$$G(\omega) = \frac{1}{\omega^2 - m^2 + i\epsilon}$$
+{{Eq feynman-propagator | where=none}}
 
 {{Visualize | epistemological-grounding-russellian-neutral-monism-and-type-theory | function-plot:quantum | f="1/sqrt((x^2 - m^2)^2 + 0.01)"; vary=m:1,2; x=[0,3]; expect_peak_x=1; expect_tol=0.01; xlabel="frequency $\omega$"; ylabel="$|G(\omega)|$ (with $\epsilon = 0.1$)" }} The size of the propagator: a sharp peak (the pole) where the frequency $\omega$ meets the mass $m$. The program checked that the peak for $m = 1$ lies at $\omega = 1$. Illustrative $\epsilon$.
 
