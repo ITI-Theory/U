@@ -14763,6 +14763,12 @@ as for every document. One book first, read by the author, then the rest.
       noise gives 0.5). Each seed's a_b, sigma_b and R^2_b reported; the criteria on the means over seeds. The script
       books/T-Theory/complex-systems/flock_rg.py writes TTLib/Books/ComplexSystems/RG.lean; the verdicts Lean's
       (RGJudge.lean); a failed one reported as failed.
+      (12 Dec 23:5x, Copilot) Judged (RGJudge.lean): R1, R2, R3 all refuted. Means over ten seeds, b = 1, 4, 16, 64: a
+      0.854, 0.33, 0.030, 0.003; R^2 0.464, 0.17, 0.014, 0.000; x = 0.51 (decided in Lean from the noise itself:
+      x < c iff s1^3 s4 < 4^(10c) s16 s64^3). What holds (cFades): the one-step coupling fades at every scale, the
+      noise falls as independent averaging (x >= 1/2). Caveat, in the book: time was not rescaled with the block, so
+      "irrelevant" is not earned; the next test to register rescales time (a block's step ~ l^z birds' steps).
+      "The flock renormalised", in A Flock Without a Brain.
       (12 Dec 21:0x, Copilot) Judged (PoleJudge.lean): P1 refuted (T_sim 0.14 against 1/lambda_B 0.0225, six times off);
       P2 passes nominally (1/lambda_A 0.0219); what holds: T_sim more than five times the first pole and within 15% of
       1/<k> (0.155). N 4,158, edges 13,422, clustering 0.557. A diagnostic after the verdict, labelled so in the book:
