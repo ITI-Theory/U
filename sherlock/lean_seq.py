@@ -22,6 +22,9 @@ from pathlib import Path
 U = Path(__file__).resolve().parents[1]
 LOG = U / "bld" / "lean-seq.log"
 IMPORT = re.compile(r"^import\s+(.+)$", re.M)
+# Tools run on demand with `lake env lean FILE`, never built here: their work runs at compile time (Axioms: the
+# kernel census, about nine minutes).
+ON_DEMAND = {"TTLib.Tools.Axioms"}
 
 
 def modules() -> dict[str, set[str]]:
@@ -29,6 +32,8 @@ def modules() -> dict[str, set[str]]:
     out = {}
     for f in (U / "TTLib").rglob("*.lean"):
         name = ".".join(f.relative_to(U).with_suffix("").parts)
+        if name in ON_DEMAND:
+            continue
         text = f.read_text(encoding="utf-8")
         head = text.split("\nnamespace", 1)[0]
         out[name] = {m for line in IMPORT.findall(head) for m in line.split() if m.startswith("TTLib")}

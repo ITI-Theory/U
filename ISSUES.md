@@ -14112,6 +14112,21 @@ just auto install on first usage)". Not by the release: Steam needs about a mont
 Soon page for two weeks; January at the earliest.
 
 - [ ] A desktop build of the app (Electron or Tauri) that starts the bridge itself; no script for the user to run.
+- [ ] PRE-FLIGHT (the author, 12 Dec 22:0x-22:1x: "user setup, nlm logins time outs, git accounts (neovim) (username, no
+      passwords), privat HAL (adress), devices/ midi controllers.... audio channel (milkdrop on steam accepts audio in
+      ... and microphone) ... this is not in the web app ... would make my like so much easier too ... be the app for
+      steam in the future"; not started, the author's word). One screen, one row per subsystem, each a light, a reason
+      and a fix: NotebookLM (each profile's login and expiry from `notebooklm usage`; the login opened from the button),
+      git and Neovim (user names from git config; credentials stay in git's credential manager), private HAL (its
+      address, whether it answers), devices (MIDI controllers via Web MIDI; Ableton and AbletonOSC; OBS), audio (the
+      visualiser's input, the microphone, live levels), the bridge (started by the app, its health). One user config
+      outside every repository (e.g. %APPDATA%\SomaMachine\config.toml) read by the bridge, HAL, Neovim and the app;
+      secrets only in the OS keychain or the tools' own stores; each check as data (name, probe, fix) so that `HAL
+      copilot start` can run the same checks headless. Estimate (Copilot, 22:1x): the screen in today's app through
+      the bridge, half a day (most probes exist: /usage, /live/state, /obs; Web MIDI and enumerateDevices in the
+      browser; new: /preflight, the config file, the login button, the screen); the desktop shell 2-4 days (packaging
+      the bridge the fiddly part); Steam 1-2 weeks, later. The shell: Tauri if Windows first (WebView2 is Chromium),
+      Electron if the Mac matters early (WebKit has no Web MIDI).
 - [ ] Bundled: a portable Neovim with the USC plugin (apps/nvim), a bash on Windows (Linux and the Steam Deck have
       one), the bridge's Python (or the bridge ported); MOTHER's SHELL works out of the box.
 - [ ] MOTHER's engine is a setting: Sherlock only (offline, no language model) by default, or the user's own key or
@@ -14709,6 +14724,11 @@ as for every document. One book first, read by the author, then the rest.
       of 20 at every size (else 500 steps are too few for the large flock, and the test says so). Reported, not judged:
       every cell's count and median, D beside Z. The script books/T-Theory/complex-systems/flock_size.py writes
       TTLib/Books/ComplexSystems/Size.lean; the verdicts Lean's (SizeJudge.lean); a failed one reported as failed.
+      (12 Dec 22:0x, Copilot) Judged (SizeJudge.lean): G0, G1, G2 refuted. Intact, Z turns 14 of 20 at N = 100 (five
+      informed: noisier), 20 at 400 and 1600. With 1% stubborn Z turns 6, 13, 13 (D 18, 18, 20): larger flocks cope as
+      well or better; with 2%, Z 2, 2, 0 (D 9, 9, 2). What holds (cSharpens): the line lies between 1% and 2% at every
+      size and sharpens with size (D's drop from 1% to 2%: 9 at 100, 18 at 1600; Z's 4 and 13): a transition, not a
+      slope. Section "Does size change the line?" in the flock chapter.
       REGISTERED (12 Dec 20:4x, Copilot, before the data are read; the file downloaded, not opened). Complex Systems, the
       threshold as a pole (found by the book-gaps step: epidemiology's expectation, OpenCyc's Epidemic and
       RumorPropagation). The claim (the programme's grammar: a transition is a pole of the propagator): on a network,
@@ -14775,6 +14795,18 @@ as for every document. One book first, read by the author, then the rest.
       counted; those using each standard axiom; the Experiments' axioms and their users. The verdicts the tool's, in
       Lean; a failed one reported as failed. The chapter "What the Kernel Trusts", the generated appendix the book
       asked for.
+      (12 Dec 22:1x, Copilot) Run (TTLib/Tools/Axioms.lean; on demand, not in lean-seq: nine minutes). A first run
+      read only the statements (ConstantInfo.value? gives no proof for theorems in this Lean) and wrongly reported K2
+      holding; caught by setting one theorem against `#print axioms`, fixed (theorems', definitions' and opaques'
+      values read), re-run. 6,310 declarations in 128 TTLib modules: 3,552 use no axiom; propext 2,705,
+      Classical.choice 2,121, Quot.sound 2,122. K1 holds (no sorryAx). K2 FAILS: 40 declarations rest on 22 of the
+      programme's axioms (FieldAxioms' named assumptions, LocalGR's two, LimbicTunnel.quant_exp_1, Variational's
+      moduli_space_is_G2_homotopy, two Nonempty axioms), through the books' registry claim (Books.Common.cRegistry) and
+      seven of Philosophy's witnesses (c13, c17, c18, c21, c22, c27, c44) and Atlas c15: the library's design statement
+      ("never axioms") was wrong; it rests on the named assumptions exactly where its claims say so. A check beside
+      it: 20 of the 22 are listed in docs/AXIOMS.md; EmotionState.nonempty and WindingNumber.nonempty
+      (paper/FieldAxioms.lean:69, 72, with CouplingMatrix, Propagator and TherapyOp's) are not: inhabitation axioms for
+      opaque types, harmless, but unlisted. To do: list them (axioms.py), and turn K2's finding into the chapter.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-178: The 4D baseline: Penrose's equations in Lean, the index, the book — OPEN

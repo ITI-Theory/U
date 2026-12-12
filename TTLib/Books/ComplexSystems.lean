@@ -13,6 +13,7 @@ import TTLib.Books.ComplexSystems.EarlyWarningJudge
 import TTLib.Books.ComplexSystems.FlockJudge
 import TTLib.Books.ComplexSystems.LadderJudge
 import TTLib.Books.ComplexSystems.PoleJudge
+import TTLib.Books.ComplexSystems.SizeJudge
 
 /-!
 # Complex systems · the Fractal Thesis's book
@@ -26,6 +27,7 @@ P4. Its own tests: `ComplexSystems.EarlyWarningJudge` (critical slowing before G
 `ComplexSystems.FlockJudge` (a flock steered by a dictator, a one-step kernel or no centre, simulated),
 `ComplexSystems.LadderJudge` (how few stubborn members hold a flock without a centre),
 `ComplexSystems.PoleJudge` (the outbreak threshold against the network propagator's first pole, ca-GrQc),
+`ComplexSystems.SizeJudge` (the stubborn line at three sizes),
 registered before they were judged (ISS-176).
 -/
 
@@ -189,17 +191,18 @@ def ledger : List (List Label × Claim) :=
    ([simulated], FlockJudge.cTradeoff),
    ([simulated], FlockJudge.cMechanism),
    ([simulated], LadderJudge.cCommitment),
-   ([empiricalResult], PoleJudge.cFirstPole)]
+   ([empiricalResult], PoleJudge.cFirstPole),
+   ([simulated], SizeJudge.cSharpens)]
 
 #labels ledger
 
-/-- The book's claims: its ledger, the refuted registered predictions (their verdicts are the rows `cNone`, `cTradeoff`, `cMechanism`, `cCommitment` and `cFirstPole`), and the
+/-- The book's claims: its ledger, the refuted registered predictions (their verdicts are the rows `cNone`, `cTradeoff`, `cMechanism`, `cCommitment`, `cFirstPole` and `cSharpens`), and the
     included papers'. -/
 def claims : List Claim :=
   ledger.map (·.2) ++ [EarlyWarningJudge.cE1, EarlyWarningJudge.cE2, EarlyWarningJudge.cE3,
     FlockJudge.cS1, FlockJudge.cS2, FlockJudge.cS3, FlockJudge.cS4,
     LadderJudge.cL1, LadderJudge.cL2, LadderJudge.cL3,
-    PoleJudge.cP1, PoleJudge.cP2] ++ Papers.P11.claims ++ Papers.P16.claims ++ Papers.P19.claims ++ Papers.P17.claims ++ Papers.P1.claims ++ Papers.P4.claims
+    PoleJudge.cP1, PoleJudge.cP2, SizeJudge.cG0, SizeJudge.cG1, SizeJudge.cG2] ++ Papers.P11.claims ++ Papers.P16.claims ++ Papers.P19.claims ++ Papers.P17.claims ++ Papers.P1.claims ++ Papers.P4.claims
 
 #status claims
 
