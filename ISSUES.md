@@ -14366,6 +14366,13 @@ as for every document. One book first, read by the author, then the rest.
       2 decades. Reported, not tested: the response times against the same ladder (P21 states nothing of time).
       Each verdict Lean's (TTLib/Books/Physics/ZoomJudge.lean), from TTLib's own lengths; a failed one reported as
       failed.
+      (12 Dec 14:xx, Copilot) Judged (ZoomJudge, by evaluation over TTLib.Levels.extents, integers in 1e-4 decades): Z1
+      fails (atomic 15.7 decades off), Z3 fails (4 of 21: foam, string boundary, compact objects, cosmic web; the ends
+      by construction), Z2 fails narrowly (slope 2073/770 = 2.69, 11.6% below 3.0465). Proved besides: the step is
+      forced by the ends (H0 an input, as P21 says); the Bohr radius 52,917 fm (a scale set by a coupling). The chapter
+      "The Zoom: Is the Ladder Geometric?" (after "The Sky's Verdict"): the dial is where physics found structure,
+      unevenly (the desert, 17 decades in one step); the repair is a level-dependent step, a beta function. Ledger 30
+      agree. Physics 16,500 words.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-178: The 4D baseline: Penrose's equations in Lean, the index, the book — OPEN
