@@ -366,6 +366,66 @@ The honest summary for a physicist is short. As stated, the eleven's partition d
 | P3: $3/11$ and $1/22$ each miss P-ACT-LB's fractions by more than $5.5\sigma$ ($3.5\sigma$ with $\Omega_m$'s error). | `empirical-result` | ACT DR6; `SkyJudge.lean` |
 | P4: $w = -1$ survives P21's $5\sigma$ falsifier; three of four DESI DR2 combinations pass $3\sigma$. | `empirical-result` | DESI DR2; `SkyJudge.lean` |
 
+# The Zoom: Is the Ladder Geometric?
+
+The zoomable field is the programme's boldest structural claim in physics. One field is read at every scale, and a single operator, the Zoom, carries it from one level to the next. P21 states the operator as a law, not a picture: the wavenumber at step $\sigma$ is
+
+$$k(\sigma) = \frac{k_P}{\Lambda_Z^{\sigma}},\qquad \Lambda_Z = 10^{3.047},$$
+
+so that {{Val steps | form=word}} steps carry the Planck wavenumber $k_P$ down to the Hubble wavenumber $H_0/c$, {{Val decades | form=word}} decades. The geometric flow behind it is kernel-checked in the programme's Lean as a statement about these functions (`geometricFlow_waveEquation`) `kernel-verified`. Whether the world's levels sit on it is a different question, and the programme has the data to ask it: TTLib holds each level of the dial with its own length, translated once from the level registry and checked against it on every build (`TTLib.Levels.extents`). This chapter holds the zoom to the dial. The test was registered before its verdicts were computed (ISS-176, commit `86f8f543`), and it is decided in Lean (`TTLib.Books.Physics.ZoomJudge`).
+
+## What the law predicts
+
+If every step is the same factor, the level at step $\sigma$ has length $\ell_P\,\Lambda_Z^{\sigma}$, or in decades
+
+$$\log_{10} L(\sigma) = -34.79 + 3.0465\,\sigma,$$
+
+a straight line on a logarithmic axis, from the Planck length at the quantum foam to the Hubble length at the top. Three things were registered. **Z1**: every level's length lies within two decades of the line, which allows half a step and the rounding of lengths recorded as powers of ten. **Z2**: the least-squares slope of the levels' log lengths against their step lies within ten per cent of 3.0465. **Z3**, the weakest: at least two thirds of the levels, fourteen of twenty-one, lie within the two decades.
+
+One property of the line has to be stated before any data are read, because it limits what agreement could mean. A ladder of twenty equal steps between fixed ends has its step fixed by the ends; Lean proves the one line of algebra (`cForced`) `kernel-verified`. With the Planck length and the Hubble length given, the step carries no information beyond $H_0$, as P21 itself says. The first and last levels therefore lie on the line by construction. The test is in the middle.
+
+## What the dial says
+
+| Level | Step | Its length | The line | Off by |
+|---|---|---|---|---|
+| Quantum foam | {{Level quantum-foam}} | $10^{-35}$ m | $10^{-34.8}$ | on it |
+| String boundary | {{Level string-boundary}} | $10^{-32}$ m | $10^{-31.7}$ | on it |
+| Nuclear | {{Level nuclear}} | $10^{-15}$ m | $10^{-28.7}$ | 13.7 decades |
+| Atomic | {{Level atomic}} | $10^{-10}$ m | $10^{-25.7}$ | 15.7 decades |
+| Whole brain | {{Level whole-brain-cemi}} | $10^{-1}$ m | $10^{-16.5}$ | 15.5 decades |
+| Planetary | {{Level planetary}} | $10^{6}$ m | $10^{-1.3}$ | 7.3 decades |
+| Compact object | {{Level compact-object}} | $10^{3}$–$10^{10}$ m | $10^{7.9}$ | inside its range |
+| Galactic disc | {{Level galactic-disc}} | $10^{20}$ m | $10^{10.9}$ | 9.1 decades |
+| Observable universe | {{Level observable-universe}} | $10^{26}$ m | $10^{23.1}$ | 2.9 decades |
+| Cosmic web | {{Level cosmic-web}} | $10^{26}$ m | $10^{26.1}$ | on it |
+
+**Z1 fails**, by a wide margin: the atomic level lies 15.7 decades from the line. **Z3 fails**: four levels of twenty-one lie within two decades, the two ends that are on it by construction, the string boundary one step from the first, and the compact objects, whose recorded range spans seven decades `kernel-verified`. **Z2 fails narrowly.** The dial's lengths do rise with its step, at $2073/770 \approx 2.69$ decades per step, 11.6 per cent below the zoom's 3.05 `kernel-verified`. The average climb is close to the law's; the climb itself is not even.
+
+The shape of the failure is the finding. Between the string boundary and the nucleus the dial jumps seventeen decades in one step; from the nucleus to the stars it climbs twenty-six decades in eleven steps, about two and a half each; and the compact objects, a branch beside the stars, step back down. A geometric ladder has none of these features. The dial is a list of the places where physics has found structure, and physics has found it unevenly. Between $10^{-32}$ and $10^{-15}$ metres, the range particle physicists call the desert, nothing is known to live at all.
+
+## Why physics' scales are not a ladder
+
+The reason is old and well understood. A physical scale is not a power of a fixed ratio; it is a combination of constants with a coupling in it. The atom's size is the Bohr radius,
+
+$$a_0 = \frac{\hbar c}{m_e c^2\,\alpha} \approx 5.29\times10^{-11}\,\mathrm{m},$$
+
+which Lean computes from the CODATA constants as 52,917 femtometres (`cBohr`) `kernel-verified`. It is set by the electron's mass and by the fine-structure constant, $1/137$: a weaker electromagnetic coupling would make atoms larger in proportion. The nucleus is set by the strong interaction's scale, about a femtometre, where its coupling becomes large; a star by the balance of gravity, the weakest coupling of all, against pressure. The levels' separations are ratios of couplings and masses, and those ratios are not powers of one number. Renormalisation explains why each level can be described on its own terms, with its own effective variables [@wilson1971rg]; it does not predict that the levels are evenly spaced, and in the world they are not.
+
+This matters for the programme in two ways. First, the zoom as stated is a statement about functions, true in Lean and false as a description of the dial: the geometric flow is a kernel-checked theorem about $k(\sigma)$, and the dial's lengths refute the reading of $\sigma$ as the world's levels. Second, the repair is clear, and it is physics' own. A zoom with a step that depends on the level, $\Lambda_Z(\sigma)$, is a flow with a beta function: what moves the field from one level to the next is the running of the couplings that set each level's scale. That is a much larger claim to compute and a much better one to make. It also changes P21's arithmetic. If the steps are not equal, the cosmic wavenumber does not follow from $k_P$ and a count of steps, and it was in any case an input, $H_0$, by the algebra above.
+
+## What survives
+
+The dial's span survives. Its two ends are the Planck length and the Hubble length, {{Val decades | form=word}} decades apart, and the programme's levels fill the span in order, but for the compact objects' branch, rising on average at a rate within twelve per cent of the zoom's. The response grammar survives too: each level, as the geophysics book found for the crust and the previous chapter for the nucleus, has a propagator of the same form with its own operator and its own mass. What does not survive is the single ratio. The zoom is a ladder with rungs where physics put them, not where a step size would.
+
+## Ledger
+
+| Claim | Label | Source |
+|---|---|---|
+| Twenty equal steps between fixed ends have their step fixed by the ends: $\Lambda_Z$ carries nothing beyond $H_0$. | `kernel-verified` | `ZoomJudge.lean` |
+| Z1, Z3 fail: four of the dial's levels lie within two decades of the zoom ladder; the atomic level 15.7 decades from it. | `kernel-verified` | `TTLib.Levels`; `ZoomJudge.lean` |
+| Z2 fails narrowly: the dial's log lengths rise at 2.69 decades per step, 11.6 per cent below 3.05. | `kernel-verified` | `TTLib.Levels`; `ZoomJudge.lean` |
+| The Bohr radius $\hbar c/(m_e c^2 \alpha)$ is $5.29\times10^{-11}$ m: a scale set by a coupling. | `kernel-verified` | CODATA 2018; `ZoomJudge.lean` |
+
 # Quantum, Biological, and Symmetry-Broken Regimes
 
 At organism scale, the USF programme is not primarily a cosmology. It is a dynamical model of body--brain affect, using a field vocabulary to represent sub-perceptual persistence and thresholded awareness. The finite model is Hopfield-like: the system has a state vector, a coupling matrix, an energy landscape, and attractor basins. That vocabulary is familiar to physicists because it resembles spin-glass and associative-memory models. The novelty is the interpretation of the state components as affective and somatic modes `derived-under-assumptions`.
@@ -421,7 +481,7 @@ For cosmology, the issue is sharper. The model moves from Planck-scale compactif
 
 For QUANT-EXP-1, finite-size scaling is the analogous demand. Eight qubits are transparent and exact. They are not enough to establish how barrier traversal behaves as the number of modes grows. Does the spectral gap close exponentially? Does the target occupancy persist? Do classical nonlocal methods erase the contrast? Does decoherence in hardware destroy the effect? A scale claim about quantum reachability needs a sequence of instances, not only one clean toy landscape `simulated`.
 
-The programme can accommodate these demands. Indeed, its emphasis on response kernels almost invites a renormalisation treatment: the object that flows under coarse-graining is the effective propagator. But until those flows are computed, scale invariance remains an architectural hypothesis, not an established law.
+The programme can accommodate these demands. Indeed, its emphasis on response kernels almost invites a renormalisation treatment: the object that flows under coarse-graining is the effective propagator. But until those flows are computed, scale invariance remains an architectural hypothesis, not an established law. The chapter "The Zoom: Is the Ladder Geometric?" holds the one flow the programme states exactly, P21's equal steps, to the dial's own lengths, and it fails there.
 
 ## Ledger
 
@@ -623,6 +683,9 @@ The third decisive document would be a measured perturbation experiment at organ
 | No DESI DR2 combination prefers evolving dark energy at P21's $5\sigma$. | `empirical-result` | DESI DR2; `SkyJudge.lean` |
 | With P-ACT-LB's $\Omega_m$ error, $3/11$ is still more than $3.5\sigma$ from $\Omega_c$ (not registered). | `empirical-result` | ACT DR6; `SkyJudge.lean` |
 | The partition against the sky: $7/22$ agrees with the CMB alone and misses with DESI; $7/11$, $3/11$ and $1/22$ miss; $w=-1$ passes $5\sigma$, not $3\sigma$. | `empirical-result` | ACT DR6, DESI DR2; `SkyJudge.lean` |
+| Twenty equal steps between fixed ends have their step fixed by the ends: $\Lambda_Z$ carries nothing beyond $H_0$. | `kernel-verified` | `ZoomJudge.lean` |
+| The zoom against the dial: four levels within two decades of the ladder; the slope 2.69 decades per step, 11.6 per cent below 3.05. | `kernel-verified` | `TTLib.Levels`; `ZoomJudge.lean` |
+| The Bohr radius $\hbar c/(m_e c^2 \alpha)$ is $5.29\times10^{-11}$ m: a scale set by a coupling. | `kernel-verified` | CODATA 2018; `ZoomJudge.lean` |
 
 ## The ledger against the model {.unnumbered}
 

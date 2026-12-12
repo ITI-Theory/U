@@ -9,6 +9,7 @@ import TTLib.Papers.P15
 import TTLib.Papers.P22
 import TTLib.Papers.P24
 import TTLib.Books.Physics.SkyJudge
+import TTLib.Books.Physics.ZoomJudge
 
 /-!
 # Physics · the Fractal Thesis's physics book
@@ -18,7 +19,8 @@ books' common claims (`TTLib.Books.Common`); open rows are readings and hypothes
 
 Source: `books/T-Theory/physics/book-physics.md`. Includes: P1, P2, P20, P11, P21, P22, P24, P14,
 P15. Its own tests: `Physics.SkyJudge` (the eleven's partition and w = -1 against ACT DR6 and DESI DR2; Yukawa's
-range, a check), registered before they were judged (ISS-176).
+range, a check); `Physics.ZoomJudge` (P21's zoom ladder against the dial's own lengths); registered before they
+were judged (ISS-176).
 -/
 
 namespace TTLib.Books.Physics
@@ -165,15 +167,18 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], SkyJudge.cP1Pact),
    ([empiricalResult], SkyJudge.cP4a),
    ([empiricalResult], SkyJudge.cP3Robust),
-   ([empiricalResult], SkyJudge.cSky)]
+   ([empiricalResult], SkyJudge.cSky),
+   ([kernelVerified], ZoomJudge.cForced),
+   ([kernelVerified], ZoomJudge.cZoom),
+   ([kernelVerified], ZoomJudge.cBohr)]
 
 #labels ledger
 
-/-- The book's claims: its ledger, the refuted registered predictions (their verdicts are the row `cSky`), and
+/-- The book's claims: its ledger, the refuted registered predictions (their verdicts are the rows `cSky` and `cZoom`), and
     the included papers'. -/
 def claims : List Claim :=
   ledger.map (·.2) ++ [SkyJudge.cP1Desi, SkyJudge.cP1LB2, SkyJudge.cP2Pact, SkyJudge.cP2Desi, SkyJudge.cP3DM,
-    SkyJudge.cP3B, SkyJudge.cP4b] ++ Papers.P1.claims ++ Papers.P2.claims ++ Papers.P20.claims ++ Papers.P11.claims ++ Papers.P21.claims ++
+    SkyJudge.cP3B, SkyJudge.cP4b, ZoomJudge.cZ1, ZoomJudge.cZ2, ZoomJudge.cZ3] ++ Papers.P1.claims ++ Papers.P2.claims ++ Papers.P20.claims ++ Papers.P11.claims ++ Papers.P21.claims ++
   Papers.P22.claims ++ Papers.P24.claims ++ Papers.P14.claims ++ Papers.P15.claims
 
 #status claims
