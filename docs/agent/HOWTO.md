@@ -63,6 +63,18 @@ can no longer reload: README.md, "AI sessions".
 - **H-AL can be wrong** about the code (it said cymatics uses an AnalyserNode; it does not): check what it says
   against the files before acting on it.
 
+## book-sweep: the chats against a book
+
+Before a book goes to the author's reading (ISS-114, dev-done point 7), after H-AL's review: `make -C sherlock
+book-sweep` regenerates the chat model and runs `sherlock/BookSweepQueries.lean`. For each book in `BookSweep.books`
+(its topic tags and the words that mark its matter in a thread's topic) it lists the threads that touch the book and
+are neither implemented nor discarded. Its acceptance test: the author's helicopter orchestra (5 Jun 2026), queued and
+in no book, is found for the music book unasked. Add a book's `Spec` when its turn comes. The output names private
+threads, so save it to the session folder, never to U. Triage each: taken into the book (then `python sherlock/chats.py
+route STAMP THREAD implemented "path"`), its Future Work, routed (`queued "ISS-NNN"`), or declined with the reason in
+the book's ISS-176 entry. Most hits are noise from the words (rock and roll for "rock"); the tags are coarse (no
+Geophysics tag), so the words matter.
+
 ## sherlock: use Sherlock
 
 Sherlock is USC's checker: documents' claims as affidavits, checked against OpenCyc and the Lean model. Its tools,

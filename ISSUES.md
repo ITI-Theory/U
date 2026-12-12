@@ -6540,7 +6540,11 @@ overstated, the chats' uncovered, an expert's missing) and each finding is triag
 to suggest new geo content && to review what you already did ... we update the system as we go"). H-AL advises; the
 author's reading signs off. Geophysics is the pilot (HOWTO hal). A fourth question, bold: the golden nugget and new
 chapter titles (the author, 15:18: "be bold, think big ... did we miss the golden nugget"). It is feedback, not a
-test: "the only check is that we asked and considered".
+test: "the only check is that we asked and considered". And the chats swept (the author, 20:2x, on his helicopter
+orchestra, queued in June and in no book: "how could you have found that with out me ... apply that logic, to the books
+as we do them"): `make -C sherlock book-sweep` lists, from the chat model, every thread touching the book (its tags,
+words in its topic) that is neither implemented nor discarded; each is triaged (taken in, Future Work, routed with
+`chats.py route`, or declined: noise or another home). H-AL reads only its notebooks; the sweep reads every chat.
 A re-check when chapters are added after a review (the author, 16:2x: "not everytime should we run hal...but adding a
 new chpater(s) must surely qualify"): the book's new PDF replaces its source, and two questions on the delta: the new
 chapters' accuracy against the rest of the book, and whether the last review's findings were dealt with. No bold
@@ -6548,10 +6552,10 @@ question again; small edits trigger none.
 
 | Book | Own words (12 Dec) | Stubs | State |
 |---|---|---|---|
-| Geophysics | 27,000 | 0 | (1)-(4) met; (5) to check; (6) short |
-| Philosophy | 95,000 | 0 | gates to run |
+| Geophysics | 30,600 | 0 | READY for the author's reading (12 Dec); C2 judged since (20:4x) |
+| Philosophy | 95,000 | 0 | READY for the author's reading (12 Dec 21:0x: review, re-check, chat sweep done) |
 | Physics | 18,600 | 9 | under way (ISS-176) |
-| Complex Systems | 12,600 | 7 | |
+| Complex Systems | 16,500 | 0 | tests done (E, flock, ladder); gates, H-AL review next |
 | Formal Mathematics | 14,400 | 6 | |
 | Computer Science | 13,600 | 6 | |
 | Neuroscience | 12,300 | 5 | |
@@ -14336,7 +14340,7 @@ as for every document. One book first, read by the author, then the rest.
             1,095 days), C2 and C3 fail (tau 4 d; no rain and same-day rain score better), C4 holds emptily (0.06%):
             dv/v scatters 0.44%, ten times a hydrological signal: the band, not the crust. In the book as "The Crust's
             Memory, Measured"; the 1-5 Hz version in its Future Work (the author to choose: several GB).
-      - [ ] C2, the crust's memory in the right band (the author, 17:27: "if it needs to be redone, now please ... this
+      - [x] C2, the crust's memory in the right band (the author, 17:27: "if it needs to be redone, now please ... this
             big bang release will stay for a while"). REGISTERED (12 Dec 17:3x, Copilot, before the waveforms are
             fetched; one 4-hour HHZ record, 1 June 2022, fetched only to size the download, not analysed). As C but:
             CH.WGT's HHZ, HHN, HHE (100 sps), 00:00-04:00 UTC each day (the night's lower cultural noise), 2021-2023;
@@ -14348,6 +14352,12 @@ as for every document. One book first, read by the author, then the rest.
             n/5 effective days (the 5-day stacks' overlap). Thresholds unchanged. books/T-Theory/geophysics/c2_cwi.py
             writes TTLib/Books/Geophysics/Coda2.lean; the verdicts Lean's (C2Judge.lean); a failed one reported as failed.
             Deviation, recorded before the run: WGT's HH channels are 200 sps, not 100; decimated to the same 20 sps.
+            (12 Dec 20:4x, Copilot) Judged (TTLib/Books/Geophysics/C2Judge.lean): C1 holds (1,020 of 1,095 nights kept;
+            dv/v scatter 0.13%, under a third of the low band's); C2, C3, C4 fail (rain with memory, tau 134 d, a < 0,
+            improves AIC on no rain by 2.9 and on same-day rain by 3.9; out of sample 2023 its RMS 1.137e-3 against no
+            rain's 1.114e-3). The band was not the reason: at CH.WGT rain adds nothing beyond the seasons. Chapter C:
+            "In the right band" and "What the result means" rewritten; Future Work: another source (an aquifer's level,
+            measured snowmelt), not another band.
       - [ ] A, aftershocks in space: soma-geophysics' prediction 3 (the spatial decay of aftershocks follows the seismic
             propagator's Yukawa form, e^(-kr)/r). REGISTERED (12 Dec 16:0x, Copilot, before any distance is computed).
             Data: chapter K's catalogue and mainshocks (SED 2010-2024; ML >= 3.5, none within 10 km and 30 days after a
@@ -14668,7 +14678,10 @@ as for every document. One book first, read by the author, then the rest.
       flock-sim.js, the same rules, its own generator) gives the leader lost in 2 seeds and a tie; `npm run check:flock`
       therefore checks S2 by its mechanism, and S1, S3, S4's failure and the trade-off by their verdicts: PASS. Left
       for the USM: the renderer and its controls (protocol, lost, stubborn, the turn on a poke), to be designed with the
-      author. The book: the seven Reading stubs made one chapter, "What the Papers Contribute" (each paper's "Since
+      author. DECIDED (the author, 12 Dec 20:1x: "if the question is can the usm fly in a flock, the answer is yes
+      please!!!"): the visitor flies as one bird of the flock, the rules running around them, their own turn the informed
+      minority's (or the dictator's); the turn can drive Live through the bridge (pitch bend per section; the sound in
+      Ableton, as decided). The book: the seven Reading stubs made one chapter, "What the Papers Contribute" (each paper's "Since
       tested"), the papers an appendix; "What This Book Tested" and "Future Work" in the Conclusion.
       REGISTERED (12 Dec 20:0x, Copilot, before it is run; Future Work's third test). Complex Systems, the stubbornness
       ladder: where does shared control stop turning? The flock model, parameters and success rule as registered above
@@ -14680,6 +14693,28 @@ as for every document. One book first, read by the author, then the rest.
       (stubborn outnumbering the informed). L3: the same two for D. Reported, not judged: every share's count and median.
       The script books/T-Theory/complex-systems/flock_ladder.py writes TTLib/Books/ComplexSystems/Ladder.lean; the
       verdicts Lean's (LadderJudge.lean); a failed one reported as failed.
+- [x] Philosophy, the re-check (12 Dec 20:5x; answers private, Me/notebooklm/hal-answers/2026-12-12-philosophy-recheck-
+      q1/q2.md; the new PDF is source 89285137): all seven new passages accurate, no overstatement; the last review's
+      seven topics "dealt with adequately". Still missing for an expert: T_c's empirical calibration and the Hopfield to
+      free-energy derivation, both labelled open in the book already (ch. 16, 17; ch. 15): no change. The chat sweep
+      (make -C sherlock book-sweep): 13 pending threads touch it; mirrored intelligence and the USM's name covered (ch.
+      15, 16); the five modes taken in today (ch. 16; their USM half, modes 4-5 as output, stays with ISS-160); the rest
+      tooling or the USM. Philosophy READY for the author's reading.
+      The sweep for the others (12 Dec 21:0x): Geophysics 10 (the Glarus nappe read in the book already; the strata
+      video, the Eiger laser and the mountain cinema are the USM's and art's; the rest noise: "rock" as in rock and
+      roll), Physics 16 (gravity as a test and the field-modified Hopfield paper covered; real quantum hardware moot after
+      QUANT-EXP-1 at scale; the rest the USM's, USC's or ISS-178's), Complex Systems 7 (the helicopter orchestra taken in
+      and routed to Music and Arts; migrant flows as a swarm routed to Social Science; the rest TTLib's, the linker's or
+      the USM's: the elevator's SMALL GROUP thread stays queued where it is). Music and Arts: 71, for its turn.
+- [ ] Music and Arts, its lead test candidate (the author, 12 Dec 20:2x: "music and arts, yes"; his helicopter orchestra,
+      the chat of 5 Jun 2026, thread helicopter-orchestra, queued to ISS-135, in no book until today): two orchestras on
+      one path, one of players and one of loudspeakers playing their recording; on the ground the kinematics (Doppler,
+      delays, the turning wave) cancel and the difference is what the body adds, the "ooh" of a hump-back bridge carried
+      into breath (wind players) and bow weight (strings). No helicopters needed: a car, a lift or a motion platform, a
+      wind player beside a speaker playing her own recording, an accelerometer on the seat; the body's response kernel,
+      live minus playback against the acceleration. To register when the book comes up in the waterfall. The swarm's
+      kinematics (what the ground hears: Doppler, the dictator's chord against the zero centre's glissando) are in
+      Complex Systems, "The Orchestra in the Swarm".
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-178: The 4D baseline: Penrose's equations in Lean, the index, the book — OPEN

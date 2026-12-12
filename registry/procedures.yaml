@@ -30,6 +30,7 @@ procedures:
   - { id: anymap, what: "the Any map: what part of Any the machine shows, against OpenCyc (Lean)", run: ["make -C sherlock anymap"], doc: docs/agent/HOWTO.md#anymap }
   - { id: ask-sherlock, what: "ask Sherlock in the app (MOTHER, no model) or from a script", run: ["/sherlock"], doc: docs/agent/HOWTO.md#ask-sherlock }
   - { id: privacy, what: "nothing private in a public place (H-AL's answers live in Me)", run: ["python sherlock/privacy.py"], doc: docs/agent/HOWTO.md#hal }
+  - { id: book-sweep, what: "the chats against a book before its reading: pending threads that touch it, to triage", run: ["make -C sherlock book-sweep"], doc: docs/agent/HOWTO.md#book-sweep }
   - { id: sweep, what: "press every button of every view (on a frozen build)", run: ["npm run check:buttons"], doc: docs/agent/HOWTO.md#sweep }
   - { id: bridge, what: "MOTHER's bridge (port 8765) and its SHELL profiles", run: ["apps/instrument/mother/run_bridge.ps1"], doc: docs/agent/HOWTO.md#bridge }
   - { id: nvim, what: "the Neovim plugin's checks; prose beside its Lean (:UscSide)", run: ["nvim --headless --clean -l apps/nvim/tests/side_check.lua"], doc: docs/agent/HOWTO.md#nvim }

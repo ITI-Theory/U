@@ -453,6 +453,11 @@ chats: tags
 	$(PYTHON) chats.py lean $(FILES)
 	lake build Chat Chats ChatQueries
 
+# The chats against each book (ISS-114, dev-done point 7): pending threads per book, to triage before the reading.
+book-sweep: chats
+	lake build BookSweep
+	lake env lean BookSweepQueries.lean
+
 privacy:
 	$(PYTHON) privacy.py
 

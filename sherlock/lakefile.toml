@@ -50,6 +50,13 @@ srcDir = "../bld/sherlock/lean"
 [[lean_lib]]
 name = "ChatQueries"
 
+# The chats against each book (ISS-114, dev-done point 7): the pending threads that touch a book.
+[[lean_lib]]
+name = "BookSweep"
+
+[[lean_lib]]
+name = "BookSweepQueries"
+
 # The method's model: P3's co-identification procedure, registration rows and the loop (ISS-126).
 [[lean_lib]]
 name = "Method"
