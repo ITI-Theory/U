@@ -45,6 +45,8 @@ can no longer reload: README.md, "AI sessions".
   Before a review, refresh the notebook's sources the book's papers come from (the pilot found H-AL quoting Dist's
   cheatsheet PDF of 13 Aug, long corrected at source). H-AL also answered an earlier conversation's question once:
   begin each question "A new question, about one source only: <title>". Check every finding against the files.
+  A re-check (new chapters after a review): replace the book's source (`source delete`, then add the new PDF), and ask
+  two questions only, the new chapters' accuracy and whether the last review's findings were dealt with.
 - **H-AL can be wrong** about the code (it said cymatics uses an AnalyserNode; it does not): check what it says
   against the files before acting on it.
 

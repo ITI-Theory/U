@@ -586,6 +586,28 @@ The test refutes neither rate-and-state friction nor barrier crossing; it refute
 
 For the thesis the result is sharper than the earlier claim it replaces. The programme said barrier crossing explains nucleation and aftershocks. The proved part says it explains the jump and names its noise, $D = A\sigma$, and does not explain the decay. The measured part says the Swiss decay is slower than the simplest friction law allows, so neither picture alone describes the country's aftershocks. Both statements can be checked by anyone with the catalogue and the code, and one of them by anyone with Lean.
 
+# Aftershocks in Space: Is the Decay a Propagator's?
+
+Chapter K asked how aftershocks die away in time. The paper behind this book makes a prediction about space as well: that the spatial decay of an aftershock sequence follows the seismic propagator's own form, the Yukawa $e^{-kr}/r$ of a field with a mass. Seismology has its own description, a power law: the density of aftershocks falls with distance as $(r^2 + d^2)^{-q}$, flat inside a core of size $d$ and steep outside it [@felzer2006decay]. The two forms are not the same, and a large enough catalogue could tell them apart. This chapter registered the comparison before any distance was computed (ISS-176, commit `4ea6c83d`) and lets Lean decide it (`TTLib.Books.Geophysics.AJudge`).
+
+## What the forms predict on a map
+
+One step of geometry sets the test up. On a map, the number of aftershocks at distance $r$ from the mainshock is the areal density times the circumference of the ring, $2\pi r$. For the Yukawa form the ring's $r$ cancels the form's $1/r$, so the distances themselves are exponentially distributed, with a range $\lambda = 1/k$; Lean proves the cancellation (`cRing`) `kernel-verified`. For the power law the distances follow $r(r^2 + d^2)^{-q}$, which rises from zero, peaks near the core and falls as a power. An exponential and a power law differ most in their tails: whether aftershocks ten times farther out than the typical one are rare or merely uncommon.
+
+## The registered test
+
+The data are chapter K's: the Swiss catalogue from 2010 to 2024, its 31 mainshocks of magnitude 3.5 and above, and every event of magnitude 1.6 or more between 0.01 and 10 days after each, between half a kilometre and thirty kilometres away. Both forms were fitted by maximum likelihood to the stacked distances, each with a uniform background for events that merely happen to fall nearby. **A1**, the paper's prediction: the Yukawa form fits at least as well as the power law once the power law's extra parameter is charged for (the Akaike criterion).
+
+## What the test found
+
+There are 88 aftershocks in the window; half lie within 0.94 kilometres of their mainshock. The Yukawa fit has a range of 0.55 kilometres and attributes 7 per cent of the events to background; the power law a core of 0.84 kilometres and an exponent of 2.5. Their Akaike scores are 153.67 and 153.48.
+
+**A1 fails, by 0.19.** By the letter of the registration the power law wins `empirical-result`. By any reasonable reading neither does: a difference below 2 is no evidence either way, and Lean records it so (`cUndecided`) `empirical-result`. The more telling number is the range. Swiss epicentres are located to within about a kilometre; a range of half a kilometre is the size of the catalogue's errors, not a property of the crust's response. At this magnitude the aftershocks of a Swiss sequence sit on top of their mainshock, inside the resolution, and the shape of their decay cannot be read from them.
+
+## What the result means
+
+The prediction is not refuted; it is untested by data that cannot resolve it, and the registration has made that visible instead of letting a fit with a plausible range stand as support. Two routes would decide it. Relocated catalogues, with relative locations good to a hundred metres, resolve the near field of small sequences. Larger sequences, with rupture lengths of kilometres, carry their aftershocks out far enough for the tail to matter, and the comparison there is a staple of statistical seismology, where the power law has held [@felzer2006decay]. A field reading of aftershocks would have to say why a propagator's exponential range appears as a power law at scales where it can be measured: a distribution of ranges, perhaps, as a layered crust has a distribution of speeds. That is the reading this book has reached elsewhere: the same grammar, each level its own operator.
+
 # Glarus and the Linth Valley: The Basin Answers
 
 The paper behind this book used Glarus and the Klöntalersee as images: a valley that rings like an instrument, a nappe that holds a ten-million-year wave. The images are worth keeping only if the places can be written about as a seismologist would write about them. This chapter does that, and tests the one claim about them that a month of instrument time can decide: that a soft valley fill answers the ground's motion at a frequency of its own. The test was registered before any waveform was fetched (commit `c2fab7a5`).
@@ -673,6 +695,29 @@ The first row reproduces chapter N exactly. **E1 holds**: at the longer periods 
 For the thesis this is a correction of its strongest phrase. The programme says the same operator acts at every scale. At the scale of the Swiss crust, at periods of seconds, the operator that the data follow is the layered elastic one: it disperses normally, because its rock stiffens with depth. The master equation's Klein-Gordon form disperses the other way, and a mass term cannot stand in for the Earth's layering `interpretive`. What does recur across scales is the grammar the book has used throughout: a source, a medium, a Green's function, a response read at a receiver. The operator inside the grammar is the level's own, and here it is the seismologist's.
 
 The test is a first point on a curve. Seismologists measure dispersion across many periods at once and invert the curve for the crust's velocity with depth; attenuation enters the same operator as an imaginary part of the speed and can be measured from the same noise. Both are the next registrations for this chapter. They would turn the book's last claim about the Earth's operator from a sign into a profile.
+
+# The Crust's Memory, Measured: Coda Waves and Rain
+
+The programme's memory kernel, $K(\tau) = K_0 e^{-\tau/\tau_m}$, says that a field remembers a disturbance for a time $\tau_m$, fading exponentially. In the body that memory is hard to measure. In the crust there is a direct method. Ambient noise, correlated between components of one station, gives a Green's function day after day, as chapter N found between two stations; its late part, the coda, is made of waves scattered many times through the rock, and if the rock's seismic speed changes by a fraction $\delta v/v$, the whole coda is stretched by that fraction [@sens2006passive]. Seismologists use this to watch the crust soften after earthquakes and with the seasons, and one of the clearest signals is water: rain raises the pore pressure in the shallow crust, the speed drops, and it recovers as the water drains. A drop that follows rain and fades is exactly the programme's grammar, a response equal to the source convolved with a kernel, and the kernel's time is a memory that can be measured.
+
+## The registered test
+
+The test was registered before any waveform was fetched (ISS-176, commit `4bd53660`). The station is CH.WGT, a broadband sensor at 914 metres fifteen kilometres north-west of Glarus; the rain is MeteoSwiss's daily total at Glarus; the period is 2021 to 2023. For each day the three components were filtered to 0.1 to 0.4 Hz, the band of the station's continuous low-rate channels, reduced to their signs, and cross-correlated in hourly windows; each day's coda, between 10 and 60 seconds of lag, was compared with the three-year average by stretching, and the stretch that matched best is that day's $\delta v/v$. A day counted if its best match reached a correlation of 0.5 on all three component pairs. Three models were then fitted to the counted days, each with the seasons in it: no rain; rain convolved with $e^{-t/\tau}$, with $\tau$ chosen from one to two hundred days; and rain on the same day only.
+
+Lean proves the kernel's two defining properties before the data are read: its response to a day's rain is zero before the rain and falls by the same factor $e^{-1/\tau}$ each day after it (`TTLib.Books.Geophysics.CKernel`) `kernel-verified`.
+
+- **C1.** The measurement works: at least 70 per cent of days count.
+- **C2.** Rain with memory explains $\delta v/v$ beyond the seasons, by at least 10 in the Akaike criterion, and rain lowers the speed.
+- **C3.** The memory matters: the kernel beats same-day rain by at least 10, with $\tau$ of two days or more.
+- **C4.** Fitted on 2021 and 2022, the kernel predicts 2023 better than no rain.
+
+## What the test found
+
+**C1 fails.** Only 172 of the 1,095 days pass the correlation threshold `empirical-result`. **C2 and C3 fail**: the kernel's best memory is four days and its coefficient has the expected sign, but it scores worse than no rain at all, and same-day rain scores better than both `empirical-result`. **C4 holds, emptily**: the kernel's prediction error for 2023 is smaller than no rain's by 0.06 per cent, which is no information `empirical-result`. The reason is in one number: on the days that count, $\delta v/v$ scatters by 0.44 per cent, about ten times the size of a hydrological signal (`cBand`) `empirical-result`. The measurement did not resolve the crust's speed from day to day.
+
+## What the result means
+
+This is a failure of the instrument as registered, not of the crust or the kernel, and the registration said in advance that it might be: a band of 0.1 to 0.4 Hz samples the crust kilometres deep, below the shallow water that rain reaches, and one station's daily correlations at those periods are noisy. The published hydrological signals are measured at one to a few hertz, from many days or many station pairs stacked. The book records the null as it is, and the test as the next one to register in the right band: the same station's 100-sample-per-second channels, 1 to 5 Hz, with the same models and thresholds. Until then the programme's memory kernel has a measurable form in the crust and a proved shape, and no measured time.
 
 # Geological Memory, Inversion, and Tests
 
@@ -844,6 +889,23 @@ If some bold claims succeed, the same discipline will be needed even more. A suc
 
 The geological soma, then, is not a final doctrine. It is an invitation to make the Earth's long memory mathematically explicit and empirically accountable. The Earth already answers perturbations with waves, deformation, relaxation, and records. The task is to ask better questions of those answers.
 
+## Future Work
+
+The tests this book has registered, run and recorded leave a short list of the next ones, each chosen because it could
+come out against the programme:
+
+- **The crust's memory in the right band.** Chapter C's protocol on CH.WGT's 100-sample-per-second channels, 1 to 5 Hz.
+- **Aftershocks in space, resolved.** Chapter A's comparison on a relocated catalogue, or on sequences large enough
+  for their tails to count.
+- **The crust's operator.** Surface-wave dispersion between many station pairs, inverted for the layered crust that
+  chapter E found the Klein-Gordon form cannot stand in for.
+- **A controlled push.** The Basel geothermal injection of 2006 as a known source: the seismicity's response to it,
+  and its decay after shut-in, against rate-and-state.
+- **Folding.** Biot's buckling law, fold wavelength from layer thickness and viscosity contrast, against measured
+  Alpine folds: the physics behind the picture of strata as a folded record.
+- **The laboratory.** Precursors of stick-slip in rock-friction experiments: critical slowing down before failure,
+  where the state is observed and the barrier can be named.
+
 ## Outlook: Living, Not Thinking
 
 A biologist can say that the Earth is a living organism and mean something definite; to say that it is a conscious one is a different claim. The question belongs to philosophy, and the programme's Philosophy book takes it up in full. But it rests on facts that are geophysical, and this book has met each of them, so it is fair to end by placing them.
@@ -899,6 +961,11 @@ Nothing in that example makes the planet conscious, and the book claims nothing 
 | Glarus and Walenstadt resonate clearly (H/V 3.0 at 2.43 Hz, 4.9 at 0.56 Hz): by the quarter-wavelength law the fill at Walenstadt is more than four times thicker. | `empirical-result` | Chapter "Glarus and the Linth Valley" |
 | E0: the master equation in time (Klein-Gordon) does not disperse without mass; with mass its group velocity $v k/\sqrt{k^2 + m^2}$ rises with $k$, higher frequencies faster. | `kernel-verified` | `TTLib.Books.Geophysics.EJudge`; chapter "The Earth's Operator" |
 | E1 and E2 hold: between MUTEZ and PANIX the 10-20 s arrival emerges (SNR 105) and travels faster (2.85 km/s) than the 5-10 s one (2.73 km/s): normal dispersion, the layered crust's, the reverse of the Klein-Gordon form's. | `empirical-result` | Registered, commit `c9f06b24`; chapter "The Earth's Operator" |
+| C0: the memory kernel's response to a day's rain is zero before the rain and falls by $e^{-1/\tau}$ each day after it. | `kernel-verified` | `TTLib.Books.Geophysics.CKernel`; chapter "The Crust's Memory, Measured" |
+| C1, C2 and C3 fail: 172 of 1,095 days pass; rain with memory does not beat no rain or same-day rain. C4 holds emptily (0.06%). | `empirical-result` | Registered, commit `4bd53660`; [@sens2006passive]; chapter "The Crust's Memory, Measured" |
+| At 0.1-0.4 Hz one station's daily $\delta v/v$ scatters by 0.44%, about ten times a hydrological signal: the band, not the crust. | `empirical-result` | Chapter "The Crust's Memory, Measured" |
+| A0: a Yukawa areal density puts $2\pi e^{-r/\lambda}$ in the ring at distance $r$: its epicentral distances are exponential. | `kernel-verified` | `TTLib.Books.Geophysics.AJudge`; chapter "Aftershocks in Space" |
+| A1 fails by 0.19 in AIC against a power law, no evidence either way, on 88 aftershocks; the Yukawa range, 0.55 km, is the catalogue's resolution. | `empirical-result` | Registered, commit `4ea6c83d`; [@felzer2006decay]; chapter "Aftershocks in Space" |
 | S1 holds: with the completeness magnitude by $b$-value stability, Switzerland's $b$ (0.943) is above the first test's. | `empirical-result` | Registered, commit `dff47425`; chapter "How Much the Verdicts Depend on the Protocol" |
 | S2 holds: declustering moves Switzerland's $b$ by less than 0.1. | `empirical-result` | [@gardner1974sequence]; chapter "How Much the Verdicts Depend on the Protocol" |
 | S3 fails: under $b$-value stability the Valais stays above the foreland but the intervals overlap. | `empirical-result` | Chapter "How Much the Verdicts Depend on the Protocol" |

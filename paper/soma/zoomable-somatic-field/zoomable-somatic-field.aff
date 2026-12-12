@@ -3,7 +3,7 @@
 uses Affidavits.ZSF.Numbers Affidavits.ZSF.Typing
 
 affidavit "zoomable-somatic-field" "The Zoomable Universal Somatic Field" document "P11"
-  source "paper/soma/zoomable-somatic-field/zoomable-somatic-field.md" frozen "d175c2ee" blob "e32fb27841455a412bedb3bc584b81de214ee231"
+  source "paper/soma/zoomable-somatic-field/zoomable-somatic-field.md" frozen "8d8acf4f" blob "795fce224917a826f17f36aa0f5b178ba4c42b57"
   microtheories ["ZoomableSomaticFieldMt" ↦ "the paper's claims about consciousness, typed"]
   symbols ["k" ↦ "1/m", "r" ↦ "m", "G" ↦ "1/m", "G_e" ↦ "1/m", "delta3" ↦ "1/m**3", "lambda_axon" ↦ "mm", "f" ↦ "Hz", "c_neural" ↦ "m/s", "Theta" ↦ "1", "W" ↦ "1", "x" ↦ "1", "dxdt" ↦ "1"]
   constants ["ZSF-ConsciousPercept"]

@@ -6541,6 +6541,10 @@ to suggest new geo content && to review what you already did ... we update the s
 author's reading signs off. Geophysics is the pilot (HOWTO hal). A fourth question, bold: the golden nugget and new
 chapter titles (the author, 15:18: "be bold, think big ... did we miss the golden nugget"). It is feedback, not a
 test: "the only check is that we asked and considered".
+A re-check when chapters are added after a review (the author, 16:2x: "not everytime should we run hal...but adding a
+new chpater(s) must surely qualify"): the book's new PDF replaces its source, and two questions on the delta: the new
+chapters' accuracy against the rest of the book, and whether the last review's findings were dealt with. No bold
+question again; small edits trigger none.
 
 | Book | Own words (12 Dec) | Stubs | State |
 |---|---|---|---|
