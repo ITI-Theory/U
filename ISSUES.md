@@ -14235,6 +14235,16 @@ as for every document. One book first, read by the author, then the rest.
       GapJudge): S1, S2 hold, S3 refuted; N1-N3 hold (2.73 km/s, one-sided); G1, G2 refuted (the predicted direction,
       not significant). The outlook "Living, Not Thinking" ends the conclusion. The book: 36 ledger rows agree, 0
       contradicted. K, W and E deferred to the books phase (the author, 22:51: papers first, then the books one by one).
+      REGISTERED (12 Dec, before any of it is computed): E, the Earth's operator, by its dispersion. Theory, in Lean:
+      the master equation in time (Klein-Gordon) has omega^2 = v^2 (k^2 + m^2); without mass every frequency travels at
+      v (no dispersion); with mass the group velocity d omega/dk = v^2 k / omega rises with k: higher frequencies
+      travel faster. A crust whose speed grows with depth disperses the other way (longer periods reach deeper, faster
+      rock). Data: chapter N's records (CH.MUTEZ, CH.PANIX, LHZ, 1-31 January 2023, cached) and N's processing
+      unchanged but for the band, 0.05-0.1 Hz (periods 10-20 s). E1: the 31-day stack's causal side has an arrival in
+      the 2.0-4.0 km/s window with SNR above 5. E2: its group velocity (the distance over the envelope peak's lag)
+      exceeds N's at 0.1-0.2 Hz (2.73 km/s): normal dispersion, lower frequencies faster, the ordering of a crust that
+      stiffens with depth and the reverse of the Klein-Gordon form's. Each verdict Lean's; a failed one reported as
+      failed.
       REGISTERED (12 Dec, before any waveform is fetched; stations chosen from metadata only): W, basin response in
       the Linth and Seez valleys. Theory, in Lean: a soft layer of thickness h and shear velocity v over a rigid base
       answers first at f0 = v/(4h), where its one-dimensional transfer function's cosine vanishes, and a thicker layer
