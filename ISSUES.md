@@ -14345,6 +14345,15 @@ as for every document. One book first, read by the author, then the rest.
       dimensions, e^(-mr)/r, solves the radial equation G'' + 2G'/r = m^2 G off the origin and falls by e over 1/m;
       with m the charged pion's mass (PDG 139.57039 MeV, hbar c 197.3269804 MeV fm) its range is 1.41 fm, the nuclear
       force's. Each verdict Lean's (TTLib/Books/Physics/SkyJudge.lean); a failed one reported as failed.
+      (12 Dec, Copilot; de6b7779) Judged (SkyJudge, in the context Published: the papers' numbers as recorded in
+      TTLib.Observations.Cosmology): P1 holds on P-ACT (0.88 sigma), fails on DESI DR2 + CMB (4.30; P-ACT-LB2 5.11);
+      P2 fails (7.4, 16.9); P3 fails (3/11 and 1/22 each 5.59 sigma; not registered, with P-ACT-LB's Omega_m error
+      0.005 in place of the first-order one, 3/11 still 3.8); P4a holds (highest 4.2), P4b fails (3 of 4 reach 3 sigma);
+      C proved (the radial equation with its derivatives; 1.414 fm). The Planck comparison's 1.1 sigma for 3/11 came
+      from the borrowed error. The chapter "The Sky's Verdict" (before "Quantum, Biological ..."); six ledger rows
+      (27 agree, 1 unrecorded as before); louis2025act; affidavit re-frozen (Y4's quote shortened). Physics 15,100
+      words of its own text. Next for Physics: the thesis chapters (the Green's function as the grammar; the OS
+      boundary), each with its own registered test where one exists.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-178: The 4D baseline: Penrose's equations in Lean, the index, the book — OPEN

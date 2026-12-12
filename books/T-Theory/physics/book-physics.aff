@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-physics.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-physics" "[T]-Theory: Physics" document "BOOK-physics"
-  source "books/T-Theory/physics/book-physics.md" frozen "4caff30d" blob "d3971d6a039fe9cebf41f55bbf366bba53e4a1d1"
+  source "books/T-Theory/physics/book-physics.md" frozen "80400776" blob "61a3efd4dedd4d3e6625779b498af7c0badbb78c"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-physics.yaml"
 
   claim Y1
@@ -28,7 +28,7 @@ affidavit "ttheory-physics" "[T]-Theory: Physics" document "BOOK-physics"
     disposition "none"
 
   claim Y4
-    quote "compared with the Planck 2018 TT,TE,EE+lowE+lensing value $0.2645$ [@planck2018cosmology]. In prose this is a 3.1 per cent high discrepancy. The model then has to explain why this spatial vacuum gravitates, clusters, has no Standard Model gauge charge, and behaves as cold pressureless matter with $w\\simeq0$. The file supplies formal claims such as `spatial_vacuum_em_neutral` and `spatial_vacuum_pressure_zero`, but those depend on the programme's local-geometry assumptions `derived-under-assumptions`." lines [221, 225] kind internalArithmetic
+    quote "compared with the Planck 2018 TT,TE,EE+lowE+lensing value $0.2645$ [@planck2018cosmology]. In prose this is a 3.1 per cent high discrepancy." lines [225, 229] kind internalArithmetic
     finding "the dark-matter fraction line states 3/11≈0.2727, and 3 divided by 11 is within 0.0002 (relative) of the quoted value"
     consistent label kernelVerified
     template "rel-between" ["0.2727272727272727", "0.2727", "0", "0.0002"]
@@ -44,7 +44,7 @@ affidavit "ttheory-physics" "[T]-Theory: Physics" document "BOOK-physics"
     disposition "none"
 
   claim Y6
-    quote "| No real `sorry` remains in the programme's own Lean (five were closed in {{When no-real-sorry}}); axioms remain. |" lines [521] kind ledger
+    quote "| No real `sorry` remains in the programme's own Lean (five were closed in {{When no-real-sorry}}); axioms remain. |" lines [616] kind ledger
     finding "true: count_sorries.py and the Lean export (towers.json) count 0; nothing rests on a sorry Since 10 Dec the date cites TTLib's history (no-real-sorry)."
     consistent label kernelVerified
     ledger "bld/sherlock/towers.json"
