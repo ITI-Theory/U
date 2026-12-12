@@ -21,4 +21,4 @@ open Lean TTLib.PenroseInLean
   IO.FS.createDirAll dir
   IO.FS.writeFile (dir / "penrose-lean.json") (toJson.pretty ++ "\n")
   IO.println s!"penrose-lean: {rows.length} equations: {count "proved"} proved, {count "held"} held, \
-    {count "ours"} ours, {count "missing"} missing"
+    {count "ours"} ours, {count "stated"} stated, {count "missing"} missing"

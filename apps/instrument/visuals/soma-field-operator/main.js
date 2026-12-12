@@ -2193,9 +2193,11 @@ function renderWallBaseline(plate) {
   wallBaseline.replaceChildren();
   if (wallBaseline.hidden) return;
   const c = baselineLean.counts;
+  const inLean = rows.filter(r => IN_LEAN.has(r.grade)).length;
+  const stated = rows.filter(r => r.grade === 'stated').length;
   const head = document.createElement('p');
   head.className = 'wall-baseline__head';
-  head.textContent = `IN LEAN · ${rows.filter(r => r.grade !== 'missing').length} OF ${rows.length} HERE · `
+  head.textContent = `IN LEAN · ${inLean} OF ${rows.length} HERE${stated ? ` (+${stated} STATED)` : ''} · `
     + `${c.proved + c.held + c.ours} OF ${c.rows} OF PENROSE'S KEY EQUATIONS`;
   const list = document.createElement('ul');
   for (const r of rows) {
@@ -2210,18 +2212,22 @@ function renderWallBaseline(plate) {
   wallBaseline.append(head, list);
 }
 
+// The grades that mean the equation holds in Lean (proved here by a library theorem, held by a library, or ours);
+// `stated` is written in Lean but not proved, `missing` is neither.
+const IN_LEAN = new Set(['proved', 'held', 'ours']);
+
 // The physics baseline in Lean (TTLib/Penrose/InLean.lean): Penrose's key equations at this level, each with its grade
 // (proved here by a library theorem, held by Mathlib or Physlib, ours, or missing). Shown when [T] is off: the 4D view.
 function addBaselineLean(container, sheet) {
   const rows = baselineLean.byLevel?.[sheet.id] ?? [];
   if (!rows.length) return;
   const c = baselineLean.counts;
-  const held = rows.filter(r => r.grade !== 'missing').length;
+  const held = rows.filter(r => IN_LEAN.has(r.grade)).length;
   addLedgerLine(container, 'IN LEAN', `${held} of ${rows.length} of Penrose's key equations at this level `
-    + `(all levels: ${c.proved + c.held + c.ours} of ${c.rows})`);
+    + `(all levels: ${c.proved + c.held + c.ours} of ${c.rows}; ${c.stated} more stated)`);
   for (const r of rows) {
     addLedgerLine(container, `${r.grade.toUpperCase()} §${r.section}`,
-      r.grade === 'missing' ? `${r.name}: ${r.note}` : `${r.name}: ${r.library} ${r.decl}`);
+      r.grade === 'missing' ? `${r.name}: ${r.note}` : `${r.name}: ${r.library} ${r.decl}${r.grade === 'stated' ? ' (stated, not proved)' : ''}`);
   }
 }
 

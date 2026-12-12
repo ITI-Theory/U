@@ -35,11 +35,11 @@ try {
   await page.waitForFunction(() => (document.querySelector('#cheat-sheet-ledger')?.textContent ?? '').includes('IN LEAN'),
     null, { timeout: 60000 });
   const text = await ledger(page);
-  const held = expected.filter(r => r.grade !== 'missing').length;
+  const held = expected.filter(r => ['proved', 'held', 'ours'].includes(r.grade)).length;
   ok(text.includes(`IN LEAN: ${held} of ${expected.length} of Penrose's key equations at this level`),
     `4D view, ${level}: ${held} of ${expected.length} in Lean`);
   const c = lean.counts;
-  ok(text.includes(`all levels: ${c.proved + c.held + c.ours} of ${c.rows}`), `the whole baseline: ${c.proved + c.held + c.ours} of ${c.rows}`);
+  ok(text.includes(`all levels: ${c.proved + c.held + c.ours} of ${c.rows}; ${c.stated} more stated`), `the whole baseline: ${c.proved + c.held + c.ours} of ${c.rows}, ${c.stated} stated`);
   for (const r of expected) {
     const name = equations.find(e => e.id === r.id).name;
     ok(text.includes(`${r.grade.toUpperCase()} §`) && text.includes(name), `  ${r.grade}: ${name}`);

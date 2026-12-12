@@ -302,6 +302,7 @@ body.t-theory-off .equation-wall .equation-notes span:nth-child(2) { display: no
 .wall-baseline__grade.grade-proved { color: #7cf2a5; }
 .wall-baseline__grade.grade-held { color: #7cc8f2; }
 .wall-baseline__grade.grade-ours { color: #f2d27c; }
+.wall-baseline__grade.grade-stated { color: #c9a7f2; }
 .wall-baseline__grade.grade-missing { color: #f27c9a; }
 .equation-block .katex { font-size: 1em; }
 .equation-notes { display: grid; gap: 8px; margin-top: 24px; padding-top: 15px; border-top: 1px solid rgba(255,59,206,.35); color: var(--pink); font: 700 10px/1.35 'Space Mono', monospace; }

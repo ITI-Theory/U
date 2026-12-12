@@ -301,7 +301,7 @@ media.json; headings, code and maths plain): write `[T]-Theory` as it is, never 
 Each baseline equation (`TTLib.Penrose.all`, the catalogue registry/catalogues/penrose-road-to-reality.yaml) has a row in
 `TTLib/Penrose/InLean.lean`: `proved` (our statement, proved there by the library theorem it names; Lean checks the
 proof uses it), `held` (the library's declaration, with what it states), `ours` (our Lean, in no library: what could
-go upstream) or `missing` (with why). Every name is written with double backticks (a wrong name does not compile) and
+go upstream; TTLib/Penrose/Ours.lean), `stated` (our typed definition, no theorem yet) or `missing` (with why). Every name is written with double backticks (a wrong name does not compile) and
 nothing named may rest on `sorryAx`. To grade a row: find the declaration in `.lake/packages/mathlib` or `physlib`
 (Physlib is a module-system package: a theorem outside its file's `public section` is private, so cite the public one
 it rests on), then `make ttlib` (it builds the module and writes TTLib/data/penrose-lean.json). The module imports

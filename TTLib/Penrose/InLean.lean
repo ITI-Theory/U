@@ -31,6 +31,7 @@ import Physlib.Relativity.PauliMatrices.Basic
 import Physlib.Relativity.Tensors.RealTensor.Vector.Causality.LightLike
 import Fishing.KleinGordon
 import TTLib.Equations.Penrose
+import TTLib.Penrose.Ours
 
 /-!
 # Penrose's *The Road to Reality* in Lean: which equations the libraries hold (TTLib)
@@ -42,8 +43,11 @@ the catalogue's, in our own words) is, row by row, one of:
 * **proved**: stated here in our own words and proved by the library's theorem, which the proof uses (checked);
 * **held**: the library has the equation as a declaration (a definition, or a theorem in its own form), named here
   with what it states;
-* **ours**: proved in the programme's own Lean (`Fishing`), in no library yet: what could be offered upstream;
-* **missing**: in neither library, nor ours.
+* **ours**: proved in the programme's own Lean (`Fishing`, `TTLib.PenroseOurs`), in no library yet: what could be
+  offered upstream;
+* **stated**: written as our own typed Lean definitions (`TTLib.PenroseOurs`), well-formed, no theorem yet (the
+  author, 12 Dec: "we know we cant do all the penrose proofs, but can still implement most of it");
+* **missing**: in neither library, nor ours. General relativity's rows wait for Physlib's gravity branch (ISS-178).
 
 Checked here when Lean reads the file: the rows are the catalogue's, in its order; every name exists (written with
 double backticks, a name that does not exist does not compile); a proved row's proof uses the library theorem it
@@ -134,19 +138,21 @@ inductive Holding where
   | proved (lib : Library) (thm by_ : Name)
   | held (lib : Library) (decl : Name) (note : String)
   | ours (decl : Name) (note : String)
+  | stated (decl : Name) (note : String)
   | missing (note : String)
   deriving Repr
 
 def Holding.grade : Holding → String
-  | .proved .. => "proved" | .held .. => "held" | .ours .. => "ours" | .missing .. => "missing"
+  | .proved .. => "proved" | .held .. => "held" | .ours .. => "ours" | .stated .. => "stated"
+  | .missing .. => "missing"
 
 /-- Every row, in the catalogue's order. -/
 def rows : List (String × Holding) := [
   ("penrose-1-model-satisfaction", .held .mathlib ``FirstOrder.Language.Sentence.Realize
     "a sentence true in a structure (model theory's satisfaction)"),
   ("penrose-2-pythagorean-metric", .proved .mathlib ``pythagoras ``norm_add_sq_eq_norm_sq_add_norm_sq_real),
-  ("penrose-2-constant-curvature-line-element", .missing
-    "Mathlib has the upper half-plane's hyperbolic distance, not the disc's line element"),
+  ("penrose-2-constant-curvature-line-element", .stated ``TTLib.PenroseOurs.poincare
+    "the Poincaré disc's line element 4|dz|²/(1-|z|²)²"),
   ("penrose-3-number-tower", .proved .mathlib ``number_tower ``Complex.ofReal_injective),
   ("penrose-4-imaginary-unit", .proved .mathlib ``imaginary_unit ``Complex.I_sq),
   ("penrose-4-complex-coordinate", .proved .mathlib ``complex_coordinate ``Complex.re_add_im),
@@ -164,21 +170,20 @@ def rows : List (String × Holding) := [
     "the Fourier transform on a real inner product space (Mathlib's convention puts 2π in the exponent)"),
   ("penrose-9-inverse-transform", .held .mathlib ``Continuous.fourierInv_fourier_eq
     "Fourier inversion, for a continuous integrable function with an integrable transform"),
-  ("penrose-10-cauchy-riemann-equations", .missing
-    "Mathlib states holomorphy as conformality (Complex.conformalAt_iff_differentiableAt_or_differentiableAt_comp_conj), not the partial derivatives"),
+  ("penrose-10-cauchy-riemann-equations", .proved .mathlib ``TTLib.PenroseOurs.cauchy_riemann ``HasDerivAt.comp_ofReal),
   ("penrose-11-quaternion-units", .proved .mathlib ``quaternion_units ``QuaternionAlgebra.ext),
   ("penrose-11-clifford-relation", .proved .mathlib ``clifford_relation ``CliffordAlgebra.ι_mul_ι_add_swap),
   ("penrose-12-nilpotent-exterior-derivative", .held .mathlib ``extDeriv_extDeriv
     "d ∘ d = 0 for smooth differential forms"),
-  ("penrose-12-tensor-transformation", .missing
-    "Physlib has Lorentz tensors and their group action, not the general coordinate change"),
+  ("penrose-12-tensor-transformation", .stated ``TTLib.PenroseOurs.transform
+    "a (1,1) tensor under a coordinate change with Jacobian J: J T J⁻¹"),
   ("penrose-13-lie-bracket", .proved .mathlib ``lie_bracket ``Ring.lie_def),
   ("penrose-13-unitarity", .proved .mathlib ``unitarity ``Unitary.star_mul_self_of_mem),
   ("penrose-14-geodesic-equation", .missing "no Christoffel symbols or geodesics in either library"),
   ("penrose-14-curvature-commutator", .missing "no Riemann curvature of a connection in either library"),
-  ("penrose-15-gauge-curvature", .missing
-    "Physlib has the electromagnetic field strength (the abelian F = dA), not the non-abelian curvature"),
-  ("penrose-15-covariant-derivative", .missing "no gauge covariant derivative in either library"),
+  ("penrose-15-gauge-curvature", .stated ``TTLib.PenroseOurs.gaugeCurvature
+    "F_μν = ∂_μA_ν - ∂_νA_μ + [A_μ, A_ν] for a matrix-valued potential (Physlib has the abelian F = dA)"),
+  ("penrose-15-covariant-derivative", .stated ``TTLib.PenroseOurs.covDeriv "D_μψ = ∂_μψ + A_μψ"),
   ("penrose-16-cantor-theorem", .proved .mathlib ``cantor_theorem ``Cardinal.cantor),
   ("penrose-17-newton-equation", .held .physlib ``ClassicalMechanics.FreeParticle.NewtonsSecondLaw
     "Newton's second law, for a free particle"),
@@ -199,49 +204,56 @@ def rows : List (String × Holding) := [
   ("penrose-21-schroedinger-equation", .held .physlib
     ``QuantumMechanics.OneDimension.HarmonicOscillator.schrodingerOperator
     "the Schrödinger operator, time-independent, for the harmonic oscillator"),
-  ("penrose-21-born-density", .missing "no Born rule in either library"),
+  ("penrose-21-born-density", .proved .mathlib ``TTLib.PenroseOurs.born_normalised ``MeasureTheory.integral_div),
   ("penrose-22-unitary-evolution", .held .physlib ``QuantumMechanics.FiniteTarget.timeEvolution
     "the time-evolution operator exp(-iHt/ħ)"),
   ("penrose-22-pauli-algebra", .held .physlib ``PauliMatrix.pauliMatrix_anticommutator
     "the anticommutator half: σᵢσⱼ + σⱼσᵢ = 2δᵢⱼ"),
-  ("penrose-23-bell-state", .missing "no entangled states in either library"),
+  ("penrose-23-bell-state", .ours ``TTLib.PenroseOurs.bell_entangled
+    "normalised (bell_normalised) and not a product state"),
   ("penrose-23-chsh-bound", .held .mathlib ``CHSH_inequality_of_comm
     "the CHSH bound for commuting observables (the classical bound; Tsirelson's in tsirelson_inequality)"),
   ("penrose-24-klein-gordon-equation", .ours ``Fishing.KleinGordon.dispersion
     "a plane wave solves it exactly at the dispersion relation"),
-  ("penrose-24-dirac-equation", .missing "Physlib has Dirac spinors and the γ matrices, not the equation"),
+  ("penrose-24-dirac-equation", .stated ``TTLib.PenroseOurs.DiracEq "(iħγ^μ∂_μ - mc)ψ = 0 on Physlib's γ matrices"),
   ("penrose-25-standard-model-gauge-group", .held .physlib ``StandardModel.GaugeGroupI "SU(3) × SU(2) × U(1)"),
-  ("penrose-25-yang-mills-action", .missing "no Yang-Mills action in either library"),
+  ("penrose-25-yang-mills-action", .stated ``TTLib.PenroseOurs.yangMills "the Lagrangian density -¼ tr F_μν F^μν"),
   ("penrose-26-path-integral", .missing "no path integral in either library"),
   ("penrose-26-canonical-commutator", .missing
     "Physlib proves the position-momentum commutator [x, p] = iħ, not the field modes'"),
-  ("penrose-27-boltzmann-entropy", .missing "Physlib's ensembles have entropy, not S = k log Ω"),
-  ("penrose-27-black-hole-entropy", .missing "no black holes in either library"),
+  ("penrose-27-boltzmann-entropy", .ours ``TTLib.PenroseOurs.boltzmann
+    "the Gibbs entropy of Ω equally likely states is log Ω"),
+  ("penrose-27-black-hole-entropy", .ours ``TTLib.PenroseOurs.bh_quarter_area
+    "k c³A/(4Għ) is a quarter of the area in Planck areas ħG/c³"),
   ("penrose-27-friedmann-equation", .held .physlib ``Cosmology.FLRW.FriedmannEquation.FirstOrderFriedmann
     "the first Friedmann equation, as a condition on the scale factor and the density"),
-  ("penrose-28-slow-roll-friedmann", .missing "no inflation in either library"),
-  ("penrose-28-weyl-low-entropy-condition", .missing "a conjecture (Penrose's), not an equation of a library"),
-  ("penrose-29-density-matrix", .missing "no density matrices in this Physlib"),
-  ("penrose-29-unit-trace", .missing "no density matrices in this Physlib"),
-  ("penrose-30-objective-reduction-timescale", .missing "a conjecture (Penrose's), not an equation of a library"),
-  ("penrose-30-schroedinger-newton-system", .missing "no Schrödinger-Newton system in either library"),
+  ("penrose-28-slow-roll-friedmann", .stated ``TTLib.PenroseOurs.SlowRoll "H² = (8πG/3) V(φ)"),
+  ("penrose-28-weyl-low-entropy-condition", .missing
+    "a conjecture (Penrose's) about the Weyl tensor: waits for Physlib's general relativity"),
+  ("penrose-29-density-matrix", .ours ``TTLib.PenroseOurs.pure_density
+    "a normalised pure state |ψ⟩⟨ψ| is positive semi-definite with trace one"),
+  ("penrose-29-unit-trace", .ours ``TTLib.PenroseOurs.pure_density "the same theorem: its trace is one"),
+  ("penrose-30-objective-reduction-timescale", .stated ``TTLib.PenroseOurs.reductionTime
+    "τ = ħ/E_G, Penrose's conjecture, stated as a definition"),
+  ("penrose-30-schroedinger-newton-system", .stated ``TTLib.PenroseOurs.SchrodingerNewton
+    "iħ∂_tψ = (-ħ²/2m ∇² + mΦ)ψ with ∇²Φ = 4πGm|ψ|², on Mathlib's Laplacian"),
   ("penrose-31-supersymmetry-algebra", .missing "no supersymmetry in either library"),
   ("penrose-31-compactification-ansatz", .missing "no compactification in either library"),
   ("penrose-32-ashtekar-bracket", .missing "no loop quantum gravity in either library"),
-  ("penrose-33-twistor-incidence", .missing "no twistors in either library"),
-  ("penrose-33-twistor-norm", .missing "no twistors in either library")]
+  ("penrose-33-twistor-incidence", .stated ``TTLib.PenroseOurs.incident "ω = i x π, x a 2×2 matrix"),
+  ("penrose-33-twistor-norm", .stated ``TTLib.PenroseOurs.twistorNorm "ω·π̄ + π·ω̄")]
 
 /-- The rows are the catalogue's, in its order. -/
 theorem rows_are_the_catalogue : rows.map (·.1) = TTLib.Penrose.all.map (·.id) := by decide
 
 def count (g : String) : Nat := (rows.filter (·.2.grade == g)).length
 
-#guard [count "proved", count "held", count "ours", count "missing"].sum == rows.length
+#guard [count "proved", count "held", count "ours", count "stated", count "missing"].sum == rows.length
 
 /-! ## The checks: each proof uses its library theorem; nothing rests on `sorryAx` -/
 
 def names : Holding → List Name
-  | .proved _ t b => [t, b] | .held _ d _ => [d] | .ours d _ => [d] | .missing _ => []
+  | .proved _ t b => [t, b] | .held _ d _ => [d] | .ours d _ => [d] | .stated d _ => [d] | .missing _ => []
 
 run_meta do
   let env ← getEnv
@@ -263,12 +275,13 @@ def Holding.toJson (id : String) : Holding → Json
       ("theorem", toString b)]
   | .held l d n => Json.mkObj [("id", id), ("grade", "held"), ("library", l.name), ("decl", toString d), ("note", n)]
   | .ours d n => Json.mkObj [("id", id), ("grade", "ours"), ("library", "ours"), ("decl", toString d), ("note", n)]
+  | .stated d n => Json.mkObj [("id", id), ("grade", "stated"), ("library", "ours"), ("decl", toString d), ("note", n)]
   | .missing n => Json.mkObj [("id", id), ("grade", "missing"), ("note", n)]
 
 def toJson : Json := Json.mkObj [
   ("source", "TTLib/Penrose/InLean.lean"),
   ("counts", Json.mkObj [("rows", rows.length), ("proved", count "proved"), ("held", count "held"),
-    ("ours", count "ours"), ("missing", count "missing")]),
+    ("ours", count "ours"), ("stated", count "stated"), ("missing", count "missing")]),
   ("rows", Json.arr (rows.map fun (id, h) => h.toJson id).toArray)]
 
 end TTLib.PenroseInLean

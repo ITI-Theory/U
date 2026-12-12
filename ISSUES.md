@@ -14362,6 +14362,14 @@ working steps, no copied figures (drawn from the maths instead); the title does 
       write our own GR: at the Lean upgrade (ISS-085; we are on 4.33) the GR rows become `held` by Physlib, and
       `linearised_einstein` is attempted from Physlib's linearized metric. Our own `stated` work keeps to the rows no
       one is doing (gauge curvature, Yang-Mills, Schrödinger-Newton, the Bell state, density matrices, twistors).
+      (12 Dec 07:xx, Copilot) DONE for the rows no one is doing: TTLib/Penrose/Ours.lean proves Boltzmann's S = k log Ω
+      (from Gibbs), Born's density normalised, the Bell state normalised and entangled, a pure state a density matrix
+      of unit trace, Bekenstein-Hawking's quarter area, the Cauchy-Riemann equations (by Mathlib's comp_ofReal); and
+      states the covariant derivative, gauge curvature, Yang-Mills, Dirac (on Physlib's γ), Schrödinger-Newton (on
+      Mathlib's Laplacian), slow roll, the reduction time, the tensor law, the Poincaré disc, twistor incidence and
+      norm. The checklist: 15 proved, 19 held, 7 ours, 11 stated, 9 missing (41 of 61 hold in Lean; 52 at least
+      stated); the 9: GR's four (Physlib's branch), the path integral, the field commutator, supersymmetry,
+      compactification, Ashtekar. The app counts `stated` apart ("+n STATED").
 
 ## ISS-177: Low-level claims audited against Lean and outside libraries — OPEN
 {{Tags area.sherlock, area.ttlib}}
