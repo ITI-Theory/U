@@ -166,8 +166,10 @@ powers of ten.
 
 {{Levels | form=brief}}
 
-**Geological memory** (level {{Level geological}}): fault zone geometry encodes past ruptures
-as Hopfield patterns. Gutenberg-Richter $b \approx 1$ is empirical; read as a universality class (proposed).
+**Geological memory** (level {{Level geological}}): fault zone geometry may be read as storing past ruptures
+like Hopfield patterns (interpretive, until the state variables are named). Gutenberg-Richter $b \approx 1$ is
+empirical; read as a universality class (proposed). Tested in the Geophysics book: Switzerland's $b$ 0.798; $b$ does
+not track the triggering gap.
 
 # VI · Key Identifications Across All Domains
 
