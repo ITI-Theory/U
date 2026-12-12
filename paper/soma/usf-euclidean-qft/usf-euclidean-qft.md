@@ -346,6 +346,15 @@ target.
 
 ---
 
+## Tested Since (December 2026)
+
+The identification of the clustering rate with $k = 1/\tau_m$ holds for the Euclidean correlation: the kernel
+$e^{-\tau/\tau_m}$ solves the field equation in imaginary time, not in real time, where the field's modes ring.
+A real-time memory needs damping. With damping $\gamma$, a mode at rest forgets at the rate $kv$ only at critical
+damping; overdamped, its memory time lies between $\gamma/(2(kv)^2)$ and $\gamma/(kv)^2$ and grows as the square of
+the correlation length near a transition (dynamic exponent 2, mean-field model A). Proved in Lean
+(`TTLib.Books.Physics.Slowing`; Sherlock's `Fishing.KleinGordon`).
+
 ## 7 Conclusion
 
 Under the free-Gaussian identification, the formal model inherits OS0–OS4 from

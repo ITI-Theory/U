@@ -451,6 +451,19 @@ dark matter, not the core somatic field theory.
 
 ---
 
+# Tested Since (December 2026)
+
+The Physics book registered tests of this paper's fractions before deciding them in Lean (`TTLib.Books.Physics`,
+`SkyJudge`):
+
+- **The matter share $3/11 + 1/22 = 7/22$.** Within 0.9$\sigma$ of $\Omega_m$ for ACT DR6 with Planck's spectra
+  (the CMB alone); 4.3$\sigma$ high for DESI DR2 BAO with the CMB.
+- **The split.** From ACT DR6's physical densities with their own errors ($\Omega_c h^2 = 0.118 \pm 0.001$,
+  $\Omega_b h^2 = 0.0226 \pm 0.0001$, $H_0 = 68.22 \pm 0.36$), $\Omega_{\mathrm{DM}} = 3/11$ is 5.6$\sigma$ high
+  and $\Omega_b = 1/22$ 5.6$\sigma$ low. The 3.1% above looks close only against
+  the total matter density's error (0.0073), the one Planck quotes; the dark-matter fraction's own, from ACT's
+  densities, is less than half of it (0.0034), and $3/11$ lies more than five of those from the measured value.
+
 # Conclusion
 
 Dimensional counting in the 11D USF compactification predicts the dark matter

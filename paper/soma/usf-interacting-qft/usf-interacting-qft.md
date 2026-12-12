@@ -227,6 +227,15 @@ within the scale-dependent USF architecture [@johnson2026usf]:
 
 ---
 
+## Tested Since (December 2026)
+
+The reduction below $\kappa_c$ needs $k_{\mathrm{eff}} > 0$, and so stops at $\kappa_c$. Approaching it, the squared
+mass closes linearly, $k^2 - \kappa W = W(\kappa_c - \kappa)$, so the correlation length grows as
+$(\kappa_c - \kappa)^{-1/2}$; with damping the memory time diverges as $(\kappa_c - \kappa)^{-1}$ (proved in Lean,
+`TTLib.Books.Physics.Critical`). Above $\kappa_c$ the quadratic action has no minimum, so a basin there needs a
+quartic term: the critical point becomes the $\phi^4$ theory's, constructed in two and three dimensions and trivial
+in four.
+
 ## 5 Open Problems and Conclusion
 
 The interacting USF presents a tractable research programme at the interface

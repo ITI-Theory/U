@@ -357,6 +357,24 @@ the FM-HN correspondence principle.
 
 ---
 
+# Tested Since (December 2026)
+
+The Physics book registered tests of this paper's numbers before deciding them in Lean (`TTLib.Books.Physics`,
+`SkyJudge`, `ZoomJudge`):
+
+- **$\Omega_\Lambda = 7/11$ against newer data.** Below $1 - \Omega_m$ by 7.4$\sigma$ for ACT DR6 with Planck's
+  spectra (P-ACT) and by 16.9$\sigma$ for DESI DR2 BAO with the CMB, as against 6.6$\sigma$ for Planck 2018. The
+  correction this paper leaves open is the whole of the agreement.
+- **$w = -1$.** DESI DR2 prefers dark energy that evolves at 3.1$\sigma$ (with the CMB), 2.8, 3.8 and 4.2$\sigma$
+  (with the three supernova samples). This paper's falsifier, 5$\sigma$, is not met; three of the four pass
+  3$\sigma$.
+- **The zoom's equal steps.** Held to the lengths of the dial's own levels (TTLib), the ladder
+  $\log_{10} L(\sigma) = -34.79 + 3.0465\,\sigma$ fits four of the 21 levels within two decades: the two ends, which
+  it fits by construction, the string boundary and the compact objects. The levels' lengths rise at 2.69 decades a
+  step, 11.6% below the ladder's, unevenly: seventeen decades in the one step from the string boundary to the nucleus.
+  A ladder of equal steps between fixed ends has its step fixed by the ends, so the step carries nothing beyond
+  $H_0$. The repair is a step that depends on the level, a flow with a beta function (`ZoomJudge`).
+
 # Conclusion
 
 The cosmological constant is the vacuum expectation value of the somatic tensor
