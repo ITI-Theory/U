@@ -600,6 +600,52 @@ What would show one is the comparison the paper's own limitations name: the anne
 | From a random bitstring, cold classical runs reach Awe in 46 of 64 seeds; from Fear, in none. | `simulated` | `QuantumJudge.lean` |
 | At the paper's total time the anneal ends in the ground space with probability 0.17; at 100, in the Awe basin with 0.9999. | `simulated` | `QuantumJudge.lean` |
 
+# Scale Time: One Shape at Every Floor?
+
+The programme's dial runs from the Planck length to the Hubble length, and each level has a response time of its own: a millisecond for a cell, seconds for a body, an hour for the Earth's slowest ringing, billions of years for a galaxy. The application shows it on the dial as "now", the time in which that level answers. In the chats of 1 December the idea was taken one step further. If each floor's response has a common shape $g$, stretched by its own time $\tau$, so that $G_\tau(t) = g(t/\tau)/\tau$, then measured in scale time, $s = t/\tau$, every floor responds identically: slow for us, fast for them. A reviewer reading this book called that idea its golden nugget, the result a physicist would remember. This chapter tests it. The test was registered before anything was computed (ISS-176, commit `7759f5f7`) and is decided in Lean (`TTLib.Books.Physics.ScaleTime`).
+
+## What one shape would mean
+
+Stretching a response in time changes its timescale and nothing else. Every property of the shape that does not depend on the timescale survives the stretch, and so must be the same at every floor if the shape is. The plainest such property is the quality factor $Q$: the frequency of a response divided by the rate at which it fades, or, roughly, how many times it rings before it falls silent. A bell has a high $Q$; a door closing on a damper has a $Q$ below one half and does not ring at all. One shape stretched across the floors means one $Q$ across the floors. That turns an elegant claim into a test that published measurements can decide.
+
+## The floors
+
+The registration took one floor from each regime where the response has been measured and cited, read in each case from the source:
+
+- **Atomic.** Hydrogen's first excited state decays to the ground state at $A = 6.2648 \times 10^8$ per second, emitting at 121.567 nanometres [@nistasd]. Its $Q$ is the light's angular frequency over the decay rate, $2\pi\nu/A$.
+- **Nuclear.** Lead-208's giant dipole resonance, the whole nucleus's protons oscillating against its neutrons, sits at 13.5 MeV with a width of 4 MeV [@berman1975giant]. Its $Q$ is the energy over the width.
+- **Planetary.** The Earth's gravest football-shaped oscillation, ${}_0S_2$, rings with a period of 54 minutes and $Q = 501.7$, measured on superconducting gravimeters [@roult2006q].
+- **Compact object.** A black hole rings down after a merger; for a non-rotating hole the fundamental mode has $M\omega = 0.3737 - 0.0890\,i$, so $Q$ is the real part over twice the imaginary one [@berti2009quasinormal].
+- **Cellular.** The passive membrane of a neuron is a resistor and capacitor in parallel [@hodgkin1952quantitative]. It answers a pulse by relaxing, first order, without ringing: $Q$ at most one half.
+
+**S1**, the claim: the floors' $Q$ lie within a factor ten of each other. **S2**, a weaker form for the floors that ring: the four of them within a factor one hundred.
+
+## What the floors say
+
+| Floor | Quality factor |
+|---|---|
+| Cellular, the passive membrane | at most $1/2$ (no ringing) |
+| Compact object, a black hole's ringdown | about 2.1 |
+| Nuclear, lead-208's giant resonance | 3.4 |
+| Planetary, the Earth's ${}_0S_2$ | 502 |
+| Atomic, hydrogen's 2p line | more than ten million |
+
+**S1 fails, and S2 fails** `empirical-result`. Lean proves hydrogen's $Q$ exceeds $10^7$, the black hole's is below 2.1, and the membrane's is at most one half; the floors that ring differ by more than six orders of magnitude, and with the membrane, which does not ring, by more than seven (`cSpan`). There is no common shape. A hydrogen atom rings ten million times before it falls silent; a black hole twice; a neuron's membrane not at all.
+
+## What the result means
+
+The failure is informative because it says exactly what differs from floor to floor. $Q$ is set by how strongly a system's oscillation couples to whatever carries its energy away. The atom's excited electron couples to the electromagnetic field only through the fine-structure constant, weakly, so it rings for a long time. The black hole's ringing is carried off by the very gravitational waves that make it, so it dies in a cycle or two. The nucleus shares its collective motion among many internal states and damps fast; the Earth loses its ringing slowly to friction in the mantle. These are four different damping mechanisms, and the quality factors are their fingerprints.
+
+The grammar survives this, as it has elsewhere in the book. Each floor's response is a propagator of the same family: a pole in the complex frequency plane, whose real part is the frequency and whose imaginary part is the decay. What the floors do not share is where the pole sits, and in particular the ratio of its two parts, which is $Q$. Scale time removes the real part, the floor's own clock. It cannot remove the ratio, and that ratio is most of what makes a floor itself. The chapter "Memory Near a Transition" found the same from the other side: the memory time is $1/(kv)$ only at one particular damping, and the damping is a property of the floor, not of the field.
+
+So the idea in its strong form is refuted: the floors do not respond alike in scale time. A weaker form remains, and is worth keeping: each floor's response is described by the same two numbers, a clock and a quality factor, and a floor can be placed on the dial by both. The application's "now" shows the first. Adding the second would show what the dial cannot otherwise show: how long each level remembers.
+
+## Ledger
+
+| Claim | Label | Source |
+|---|---|---|
+| The floors' quality factors run from at most $1/2$ (the membrane) through 2 (a black hole), 3.4 (a nucleus) and 502 (the Earth) to more than $10^7$ (hydrogen): no common shape in scale time. | `empirical-result` | NIST; Berman and Fultz; Roult et al.; Berti et al.; `ScaleTime.lean` |
+
 # Quantum, Biological, and Symmetry-Broken Regimes
 
 At organism scale, the USF programme is not primarily a cosmology. It is a dynamical model of body--brain affect, using a field vocabulary to represent sub-perceptual persistence and thresholded awareness. The finite model is Hopfield-like: the system has a state vector, a coupling matrix, an energy landscape, and attractor basins. That vocabulary is familiar to physicists because it resembles spin-glass and associative-memory models. The novelty is the interpretation of the state components as affective and somatic modes `derived-under-assumptions`.
@@ -859,6 +905,7 @@ The third decisive document would be a measured perturbation experiment at organ
 | At the paper's total time the anneal ends in the ground space with probability below one half: it is not adiabatic. | `simulated` | `QuantumJudge.lean` |
 | A slower anneal ends more in the Awe basin (0.41, 0.88, 0.9999 at total times 1, 10, 100); from a random bitstring, cold classical runs reach Awe in 46 of 64 seeds. | `simulated` | `QuantumJudge.lean` |
 | From the Fear state no cold classical run reaches Awe, as the paper found. | `simulated` | `QuantumJudge.lean` |
+| The floors' quality factors span more than six orders of magnitude: no common response shape in scale time. | `empirical-result` | `ScaleTime.lean` |
 
 ## The ledger against the model {.unnumbered}
 
