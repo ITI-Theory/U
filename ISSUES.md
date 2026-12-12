@@ -14693,6 +14693,16 @@ as for every document. One book first, read by the author, then the rest.
       (stubborn outnumbering the informed). L3: the same two for D. Reported, not judged: every share's count and median.
       The script books/T-Theory/complex-systems/flock_ladder.py writes TTLib/Books/ComplexSystems/Ladder.lean; the
       verdicts Lean's (LadderJudge.lean); a failed one reported as failed.
+      REGISTERED (12 Dec 20:4x, Copilot, before it is run). Complex Systems, the ladder by size: does a flock without a
+      centre tolerate fewer stubborn members as it grows? (Couzin et al. 2005: the informed share needed to lead falls
+      as a group grows; the stubborn side untested.) The flock model and success rule as registered (commit e5d4d376),
+      the density kept: N = 100, 400, 1600 in discs of radius 5, 10, 20; 5% informed (5, 20, 80); the stubborn share
+      s = 0, 1, 2, 3% of N (drawn from the uninformed); protocols D and Z; seeds 0-19 per cell. G1 (the hypothesis:
+      tolerance shrinks with size): with 1% stubborn, Z succeeds in fewer seeds at N = 1600 than at N = 100. G2: with
+      1% stubborn at N = 1600, Z succeeds in at most 10 of 20. G0, a check: intact (s = 0), Z succeeds in at least 15
+      of 20 at every size (else 500 steps are too few for the large flock, and the test says so). Reported, not judged:
+      every cell's count and median, D beside Z. The script books/T-Theory/complex-systems/flock_size.py writes
+      TTLib/Books/ComplexSystems/Size.lean; the verdicts Lean's (SizeJudge.lean); a failed one reported as failed.
 - [x] Philosophy, the re-check (12 Dec 20:5x; answers private, Me/notebooklm/hal-answers/2026-12-12-philosophy-recheck-
       q1/q2.md; the new PDF is source 89285137): all seven new passages accurate, no overstatement; the last review's
       seven topics "dealt with adequately". Still missing for an expert: T_c's empirical calibration and the Hopfield to
