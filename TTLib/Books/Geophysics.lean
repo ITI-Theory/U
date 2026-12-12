@@ -9,6 +9,7 @@ import TTLib.Books.Geophysics.Protocol
 import TTLib.Books.Geophysics.NoiseJudge
 import TTLib.Books.Geophysics.GapJudge
 import TTLib.Books.Geophysics.KJudge
+import TTLib.Books.Geophysics.WJudge
 
 /-!
 # Geophysics · the Fractal Thesis's book
@@ -18,7 +19,7 @@ programme's Lean as stated there (`type_of%`), or to the books' common claims; o
 readings, hypotheses and sourced results the model does not record.
 
 Source: `books/T-Theory/geophysics/book-geophysics.md`. Cites, no longer reprints: P16, P11, P1, P3, P20 and the
-seismic-propagation anchor paper (P4's claims). Its own tests: `Geophysics.Formal`, `Geophysics.Data`, `Geophysics.NoiseJudge`, `Geophysics.Protocol`, `Geophysics.GapJudge`, `Geophysics.KJudge`.
+seismic-propagation anchor paper (P4's claims). Its own tests: `Geophysics.Formal`, `Geophysics.Data`, `Geophysics.NoiseJudge`, `Geophysics.Protocol`, `Geophysics.GapJudge`, `Geophysics.KJudge`, `Geophysics.WJudge`.
 -/
 
 namespace TTLib.Books.Geophysics
@@ -196,6 +197,11 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], KJudge.cRecovery),
    ([kernelVerified], KJudge.cOmori),
    ([empiricalResult], KJudge.cSlow),
+   ([kernelVerified], WJudge.cQuarter),
+   ([kernelVerified], WJudge.cThicker),
+   ([empiricalResult], WJudge.cW2),
+   ([empiricalResult], WJudge.cW3),
+   ([empiricalResult], WJudge.cGlarus),
    ([empiricalResult], Protocol.cS1),
    ([empiricalResult], Protocol.cS2),
    ([empiricalResult], Protocol.cS3Stability),
@@ -213,7 +219,7 @@ def ledger : List (List Label × Claim) :=
     `cP1Fails` and `cS3Stability`). The papers are cited, not reprinted: their claims are theirs. -/
 def claims : List Claim :=
   ledger.map (·.2) ++ [Data.cP1, Protocol.cS3, NoiseJudge.cAcausalFlat, GapJudge.cG1, GapJudge.cG2,
-    KJudge.cK1, KJudge.cK2]
+    KJudge.cK1, KJudge.cK2, WJudge.cW1]
 
 #status claims
 

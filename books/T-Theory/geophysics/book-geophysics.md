@@ -586,6 +586,53 @@ The test refutes neither rate-and-state friction nor barrier crossing; it refute
 
 For the thesis the result is sharper than the earlier claim it replaces. The programme said barrier crossing explains nucleation and aftershocks. The proved part says it explains the jump and names its noise, $D = A\sigma$, and does not explain the decay. The measured part says the Swiss decay is slower than the simplest friction law allows, so neither picture alone describes the country's aftershocks. Both statements can be checked by anyone with the catalogue and the code, and one of them by anyone with Lean.
 
+# Glarus and the Linth Valley: The Basin Answers
+
+The paper behind this book used Glarus and the Klöntalersee as images: a valley that rings like an instrument, a nappe that holds a ten-million-year wave. The images are worth keeping only if the places can be written about as a seismologist would write about them. This chapter does that, and tests the one claim about them that a month of instrument time can decide: that a soft valley fill answers the ground's motion at a frequency of its own. The test was registered before any waveform was fetched (commit `c2fab7a5`).
+
+## The places
+
+Glarus sits on one of the clearest thrusts in the Alps. Along the Glarus thrust, older Permian rock was carried tens of kilometres north over younger Flysch, and the contact is exposed for anyone to touch; the region is a UNESCO World Heritage site for that reason. The thrust is a record of finite strain, not a wave: what the paper called a ten-million-year wave is best read as a deformation history `interpretive`. The region is also seismically active now. Its $b$-value in the Swiss catalogue, 0.76, is among the lowest in the country (chapter "The Swiss Catalogue"), and two of the largest sequences of the last fifteen years were near it: the $M_L$ 4.6 Urnerboden earthquake of 6 March 2017, about six kilometres from Linthal, and the $M_L$ 4.3 Elm earthquake of 25 October 2020, whose 58 aftershocks are the largest sequence in chapter K. In June 2024 an $M_L$ 4.4 event occurred about ten kilometres west of the Klöntalersee.
+
+The Linth flows north from Linthal past Glarus into the Walensee basin, and its valley is a glacial trough: the ice cut it deeper than the river could, and the trough has since filled with lake and river sediments. Such fills are soft compared with the rock beneath, and a soft layer on hard rock traps shear waves between its surface and its base.
+
+## Why a soft layer rings
+
+The physics is the one-dimensional Green's function of the "Checked" chapter, between two boundaries. A shear wave travelling up through a layer of thickness $h$ and shear velocity $v$ is reflected at the free surface and again at the base, and the layer's transfer function is $1/\cos(2\pi f h / v)$. Lean proves (`TTLib.Books.Geophysics.WJudge`) that its first resonance is at
+
+$$f_0 = \frac{v}{4h},$$
+
+where the cosine vanishes, with no resonance below it; and that a thicker layer of the same material answers lower `kernel-verified`. This is the quarter-wavelength law of site response, and it is what makes basin amplification a hazard: shaking near $f_0$ is amplified. It can be measured without an earthquake. Ambient noise is dominated by surface waves, and the ratio of the horizontal to the vertical noise spectrum peaks near the fill's fundamental frequency [@nakamura1989method; @sesame2004guidelines].
+
+## The registered test
+
+Four stations of the Swiss network carry the same accelerometer. Three stand on the valley floor: Linthal (SLTM2), Glarus at the cantonal hospital (SGLK), and Walenstadt at the head of the Walensee (SWAS). One stands on rock, at the Linth-Limmern power plant at 1,860 metres (LLS). Three mornings of ambient noise, 5 to 7 March 2024 from 08:00 to 12:00 UTC, were cut into one-minute windows, transients removed by a fixed amplitude rule, and the horizontal-to-vertical ratio computed in each window after Konno-Ohmachi smoothing and averaged geometrically. A station's peak is its largest ratio between 0.5 and 10 Hz.
+
+- **W1.** Each valley-floor station has a peak above 2.
+- **W2.** The rock station has none.
+- **W3.** The peak frequency falls downstream, from Linthal to Glarus to Walenstadt, as the fill thickens towards the lake.
+
+The analysis is `books/T-Theory/geophysics/w_hv.py`; it writes its record into Lean, where the verdicts are decided.
+
+## What the test found
+
+| Station | Site | Windows kept | $f_0$ (Hz) | Peak $A_0$ |
+|---|---|---|---|---|
+| SLTM2, Linthal | valley floor | 650 of 715 | 9.6 | 1.53 |
+| SGLK, Glarus | valley floor | 718 of 720 | 2.43 | 3.01 |
+| SWAS, Walenstadt | valley floor | 697 of 720 | 0.56 | 4.90 |
+| LLS, Linth-Limmern | rock | 699 of 720 | 7.7 | 1.14 |
+
+**W1 fails.** Glarus and Walenstadt resonate clearly; Linthal does not. Its largest ratio, 1.53 at the top of the band, is not a peak at all, so the valley floor there either has little soft fill or a fill too stiff to stand out from the rock. **W2 holds.** The rock station's ratio stays near one across the band. **W3 holds as registered**, but only Glarus and Walenstadt carry it: Linthal's frequency is the position of a maximum, not of a resonance.
+
+What holds clearly is the pair downstream `empirical-result`. Glarus answers at 2.4 Hz with a ratio of 3, Walenstadt at 0.56 Hz with a ratio of 5. By the quarter-wavelength law the fill at Walenstadt is more than four times thicker than at Glarus for the same material. With a shear velocity of 400 metres per second, an ordinary value for young lake and river sediments, the fills would be about 40 and 180 metres thick; the real velocities grow with depth, so these are orders of magnitude, not measurements `interpretive`.
+
+## What the result means
+
+The basin answers, and it answers as the propagator says it should: a resonance set by the fill's thickness and stiffness, read from the ground's noise without an earthquake. That is the programme's "boundary-conditioned propagation" in its most literal and least novel form, and the book should say so: nothing here is new seismology, which is why it is a good place to show the method working. The failure at Linthal is the useful part. A worked case is only worked if it can come out differently from the picture, and at the head of the valley it did.
+
+The Klöntalersee has no station on its shore, so its case remains a prediction: a lake in a glacial trough, whose sediments should ring at a frequency set by their thickness. A temporary instrument on the lake's delta for a few days would measure it. That is the next registration for this chapter, and its answer, unlike the paper's image of a valley as an instrument, could come out wrong.
+
 # Geological Memory, Inversion, and Tests
 
 Geologists have always worked with memory. A bedding plane, an unconformity, a metamorphic fabric, a fault gouge, a pseudotachylyte vein, a coral terrace, a displaced channel, a turbidite, a varve, a speleothem, a thermochronological age, a palaeomagnetic direction, a cosmogenic exposure date: each is a present trace from which a past state is inferred. Seismologists do the same with waveforms. A seismogram is not the earthquake; it is the medium's recorded response to the earthquake. Geophysics is therefore already an art of reading memory through a propagator.
@@ -806,6 +853,9 @@ Nothing in that example makes the planet conscious, and the book claims nothing 
 | K0b: with the barrier held low Kramers' rate is constant; Dieterich's falls: the decay is the barrier's recovery. | `kernel-verified` | `TTLib.Books.Geophysics.KJudge`; chapter "Nucleation and Aftershocks" |
 | K0c: Dieterich's rate obeys $R(t) \le r(1 + t_a/t)$, Omori's law with $p = 1$ as a bound. | `kernel-verified` | `TTLib.Books.Geophysics.KJudge`; chapter "Nucleation and Aftershocks" |
 | K1 and K2 fail: the stacked Omori-Utsu $p$ is 0.85 (0.69 to 0.99), and the ETAS $p$ is 0.87, so its branching ratio is infinite; the Swiss sequences decay more slowly than $1/t$. | `empirical-result` | Registered, commit `af07e746`; [@ogata1983estimation; @ogata1988statistical]; chapter "Nucleation and Aftershocks" |
+| W0: a soft layer of thickness $h$ and shear velocity $v$ over rock first resonates at $f_0 = v/(4h)$, and a thicker layer lower. | `kernel-verified` | `TTLib.Books.Geophysics.WJudge`; chapter "Glarus and the Linth Valley" |
+| W1 fails: Linthal shows no H/V peak above 2. W2 holds: the rock station at Linth-Limmern has none. W3 holds as registered: the peak frequency falls downstream (Linthal's maximum is not a peak). | `empirical-result` | Registered, commit `c2fab7a5`; [@nakamura1989method; @sesame2004guidelines]; chapter "Glarus and the Linth Valley" |
+| Glarus and Walenstadt resonate clearly (H/V 3.0 at 2.43 Hz, 4.9 at 0.56 Hz): by the quarter-wavelength law the fill at Walenstadt is more than four times thicker. | `empirical-result` | Chapter "Glarus and the Linth Valley" |
 | S1 holds: with the completeness magnitude by $b$-value stability, Switzerland's $b$ (0.943) is above the first test's. | `empirical-result` | Registered, commit `dff47425`; chapter "How Much the Verdicts Depend on the Protocol" |
 | S2 holds: declustering moves Switzerland's $b$ by less than 0.1. | `empirical-result` | [@gardner1974sequence]; chapter "How Much the Verdicts Depend on the Protocol" |
 | S3 fails: under $b$-value stability the Valais stays above the foreland but the intervals overlap. | `empirical-result` | Chapter "How Much the Verdicts Depend on the Protocol" |

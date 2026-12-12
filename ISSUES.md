@@ -14223,7 +14223,13 @@ as for every document. One book first, read by the author, then the rest.
             mainshocks, 218 aftershocks; K1 refuted (stacked p 0.85, 95% 0.69-0.99); K2 refuted (ETAS p 0.87 < 1,
             the branching ratio infinite); holds: the Swiss sequences decay more slowly than 1/t. Chapter "Nucleation
             and Aftershocks"; four ledger rows. Next to register: a spatial ETAS and sequence-by-sequence fits.
-      - [ ] W, the worked cases written seismologically: Glarus, the Klöntalersee, basin response.
+      - [x] W, the worked cases written seismologically: Glarus, the Klöntalersee, basin response.
+            (12 Dec 05:xx, Copilot; registered c2fab7a5) Proved (WJudge): W0a the quarter-wavelength resonance
+            f0 = v/(4h) is the first; W0b a thicker layer answers lower. Data (w_hv.py, Basins.lean; H/V of three
+            mornings' noise): Glarus 2.43 Hz (A0 3.0), Walenstadt 0.56 Hz (4.9), Linthal no peak (1.53), rock 1.14.
+            W1 refuted (Linthal), W2 holds, W3 holds as registered (Linthal's maximum is not a peak); holds: Walenstadt's
+            fill more than four times Glarus's. The places written seismologically (the Glarus thrust; Urnerboden 2017,
+            Elm 2020 from chapter K's catalogue). Next to register: a temporary station on the Klöntalersee's delta.
       - [ ] E, the Earth's operator: the elastic, attenuating Green's tensor, from the 1D case to the Earth.
       (11 Dec 22:5x, Copilot) S, N and G done, each registered before it was run, decided in Lean (Protocol, NoiseJudge,
       GapJudge): S1, S2 hold, S3 refuted; N1-N3 hold (2.73 km/s, one-sided); G1, G2 refuted (the predicted direction,
