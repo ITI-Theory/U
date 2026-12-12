@@ -15,8 +15,9 @@ abstract: |
   the tested Soma-Field attractor landscape, a low-noise classical Langevin run started
   in the Fear basin does not cross the specified barrier, while a fast transverse-field
   anneal from the uniform superposition shifts occupancy towards the Awe basin. The two
-  runs are measured differently, and classical simulated annealing, the stronger rival,
-  is not part of the comparison (see the limitations).
+  runs are measured differently and start differently: started like the anneal, from a
+  random bitstring, the cold classical runs reach Awe in 46 of 64 cases; and classical
+  simulated annealing, the stronger rival, is not part of the comparison (see the limitations).
   The simulation QUANT-EXP-1 (May 2026) demonstrates this result on an 8-qubit
   Hopfield instance with analytic ground truth, running in under five seconds on
   commodity hardware with no quantum device required. The contribution is threefold:
@@ -267,11 +268,13 @@ barrier encoding for trauma, and demonstrates that quantum annealing traverses t
 barriers where low-noise classical dynamics does not. The model makes a falsifiable
 prediction: given an emotionally realistic coupling matrix with topological trauma encoding,
 the exact 8-qubit statevector simulation reaches Awe-dominant model basins that the tested low-noise classical baseline
-dynamics does not reach at equivalent noise temperature.
+dynamics, started in the Fear basin, does not reach at equivalent noise temperature (started from a random bitstring,
+as the anneal effectively is, it does: limitations, item 6).
 
 This is not a claim that AI *is* conscious. It is a claim that **topological reachability
 is a capability exhibited by the quantum formulation in this model class and not exhibited
-by the tested low-noise classical baseline**.
+by the tested low-noise classical baseline started in the Fear basin**; with matched starts the contrast does not
+hold (limitations, item 6).
 
 ---
 
@@ -361,6 +364,15 @@ of a state space, not as a diagnosis.
    classical dynamics can. The result is therefore a model result about occupancy under a fast
    sweep, not an advantage over classical optimisation. The stress test reuses this paper's
    code (Sherlock, `stress_quant.py`).
+   **Matched starts (added December 2026; the Physics book, "The Quantum Contrast, Re-run", registered before it
+   was run).** Started from a uniformly random bitstring, what measuring the anneal's starting superposition
+   gives, the cold classical runs (B10, $T = 0.02$) reach Awe in 46 of 64 seeds; from the Fear state, in none. The
+   contrast is between the two starting points, not between the two dynamics. The landscape's minimum is not the
+   Awe state: the lowest energy, $-2.3$, is held by 24 states with Awe and Grief on (the Awe state is at $-2.0$),
+   which is why the Awe state's own probability ends near zero, and why the spectral gap must close at $s = 1$: the
+   narrowing late in the anneal is that degeneracy opening, not a tunnelling bottleneck. A slower anneal ends in
+   the Awe basin with probability 0.88 (total time 10) and 0.9999 (100), and in the 24-state ground space with 0.46
+   and 0.83 (TTLib: `TTLib.Books.Physics.Landscape`, `QuantumJudge`).
 
 ## Pre-Registered Hardening Protocol — Completed (May 2026)
 
@@ -383,7 +395,8 @@ barrier strengths. The effect is robust, not a lucky schedule.
 
 Classical cold starting from Awe stays in Awe: 16/16 (100%). Quantum peak: 0.408.
 **PASS.** Confirms direction: the barrier blocks Fear → Awe, not the reverse. Awe is
-a stable global minimum; neither regime drifts away from it once there.
+stable; neither regime drifts away from it once there. (The global minimum is not the Awe
+state but 24 states with Awe and Grief on: limitations, item 6.)
 
 **3. Negative control B — barrier removed (W[Fear, Awe] = +0.4).**
 
@@ -397,8 +410,9 @@ cold-classical dynamics. Remove the barrier and classical freely crosses.
   peak (0.408–0.410).
 - Both control outcomes match pre-registered predictions exactly.
 - Spectral gap narrows monotonically with barrier strength
-  (B8: 0.0095; B10: 0.0089; B12: 0.0085) and reaches its minimum at $s \approx 0.999$,
-  confirming the tunnelling bottleneck is late in the anneal as expected.
+  (B8: 0.0095; B10: 0.0089; B12: 0.0085) and reaches its minimum at $s \approx 0.999$.
+  (Read in December: at $s = 1$ the lowest level is 24-fold degenerate, so the gap must close
+  there; the late narrowing is that degeneracy, not a tunnelling bottleneck: limitations, item 6.)
 
 **Verdict: the bounded reachability claim stands.** The difference from cold-classical
 dynamics is not a schedule artefact or a geometric accident, and it survives all
@@ -411,7 +425,8 @@ item 6 of the limitations sets out, and it is not an advantage over classical op
 
 This paper presents QUANT-EXP-1: an exact 8-qubit statevector simulation demonstrating
 that the exact statevector simulation reaches Awe-dominant model basins that
-low-noise classical Langevin dynamics cannot reach, across all tested barrier strengths.
+low-noise classical Langevin dynamics started in the Fear basin cannot reach, across all tested barrier strengths;
+started from a random bitstring, as the anneal effectively is, the classical runs reach Awe in 46 of 64 cases.
 Awe-dominant occupancy rises from the 0.25 of the starting superposition to 0.41; the Awe
 state itself ends below 0.01, and classical simulated annealing, not tested here, is the
 stronger rival (limitations, item 6).

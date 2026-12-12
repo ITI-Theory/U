@@ -555,6 +555,51 @@ Each is a computation the programme can do in Lean on its own table. Until one i
 | Whichever mechanism is the real unit, the closest $G_2$-invariant matrix to $W_8$ is $\tfrac65 I_8$: the paper's split is right. | `kernel-verified` | `G2Reading.lean`; G2 paper |
 | $\delta W$ is exactly $W_8$'s off-diagonal part: its 48.4 per cent is the couplings' share of the norm, under any group. | `kernel-verified` | `G2Reading.lean`; G2 paper |
 
+# The Quantum Contrast, Re-run
+
+The quantum paper's headline is a contrast. Across three barrier strengths, low-noise classical Langevin dynamics reached the Awe basin in none of its runs, while an exact eight-qubit transverse-field anneal reached "Awe-dominant" occupancy of about 0.41 every time. The paper reads this as a reachability effect: quantum dynamics reaches a basin that cold classical dynamics cannot. A stress test in October, reusing the paper's own code, already narrowed the reading: the anneal starts in the uniform superposition, which has Awe-dominant probability 0.25 before anything happens; it is a fast sweep, of total time 1; the Awe state itself ends with probability below 0.01; and simulated annealing, the obvious classical rival, was not part of the comparison. The paper now states all of this in its limitations, and its Lean model records it (`TTLib.Papers.P2`) `simulated`.
+
+This chapter asks the remaining question, the one a physicist would ask first: is the comparison like with like? It was registered before anything was run (ISS-176, commit `57033f60`), uses the paper's code unchanged but for the starting state and the anneal's duration (`books/T-Theory/physics/q_contrast.py`), and is decided in Lean (`TTLib.Books.Physics.Landscape`, `QuantumJudge`).
+
+## Two different starts
+
+The two runs do not begin in the same place. The classical runs start in the Fear state, inside the Fear basin, and must cross the barrier to count. The quantum run starts in the uniform superposition over all 256 states, which is outside every basin and partly inside Awe's already. Lean counts it exactly: 64 of the 256 states have Awe on and Fear off, so the quantum criterion, an Awe-dominant probability of at least 0.2, is met by the starting state, at $64/256 = 1/4$ (`cStart`) `kernel-verified`.
+
+The fair classical counterpart of the uniform superposition is the state one gets by measuring it: a uniformly random bitstring. **Q1** asked whether the contrast survives that start: whether cold classical runs from a random bitstring still reach Awe in fewer than a fifth of cases. It does not. From a random start, 46 of 64 runs reach Awe; from the Fear state, as the paper found, none do `simulated`. The contrast was between two starting points, not between two kinds of dynamics. Cold classical dynamics cannot leave the Fear basin; started elsewhere, it mostly finds Awe on its own.
+
+## The landscape, exactly
+
+The script says that Awe is the global minimum. Lean enumerates all 256 states and finds otherwise. The lowest energy, $-2.3$, is held by 24 states, every one of them with Awe and Grief on and Fear off: the Awe–Grief coupling of 0.3 lowers the energy when Grief joins, and the modes with no bias and no coupling (or only a mutual one, as Language and Preverbal have) can take either value at no cost. The Awe state alone sits at $-2.0$, and Fear's at $-1.0$ (`cGround`) `kernel-verified`. The "Awe basin" is a 24-fold degenerate ground space, and the Awe state is not in it. That is why its probability ends near zero however the anneal is run.
+
+The degeneracy also explains a number the paper reads as physics. Its spectral gap narrows to about 0.009 late in the anneal, at $s \approx 0.999$, which the paper calls "the tunnelling bottleneck". But at $s = 1$ the Hamiltonian is the classical energy, whose lowest level is 24-fold degenerate, so the gap between the two lowest levels must close to zero there whatever the barrier. A gap of 0.009 just before the end is the degeneracy opening up, not a barrier being tunnelled `derived-under-assumptions`.
+
+## A slower anneal
+
+**Q2** ran the same anneal for longer. At the paper's total time, 1, the final probability of the ground space is 0.17, well below a half: the sweep is far from adiabatic, as registered (Q2a) `simulated`. At total time 100 it is 0.83, short of the registered 0.9 (Q2b fails) `simulated`. But the Awe-dominant probability tells the other half of the story:
+
+| Total time | Ground space | Awe-dominant | Awe state |
+|---|---|---|---|
+| 1 | 0.17 | 0.41 | 0.007 |
+| 10 | 0.46 | 0.88 | 0.014 |
+| 100 | 0.83 | 0.9999 | 0.008 |
+
+A slow anneal ends in the Awe basin with certainty; what it does not quite do in time 100 is settle among the 24 near-equal states inside it. The barrier between Fear and Awe is not what slows it. The quantum dynamics does reach Awe, and reliably when given time `simulated`. So, from a random start, does the classical dynamics, most of the time.
+
+## What the experiment shows
+
+Read with matched starts, QUANT-EXP-1 shows three ordinary things, each worth knowing. A landscape with a strong barrier traps cold local dynamics in whichever basin it starts in. A transverse-field anneal, which starts spread over every state, is never trapped, because it never starts in a basin. And a slow anneal finds the lowest basin, as the adiabatic theorem says it must. None of these is a reachability advantage of quantum over classical dynamics: the comparison that showed one compared a trapped start with a spread one.
+
+What would show one is the comparison the paper's own limitations name: the anneal against classical simulated annealing, or against Langevin dynamics from the same spread of starts, at equal cost, on landscapes of growing size. That is the finite-size scaling the chapter "What Would Count as Progress" asked for, and it remains open `open-hypothesis`. Until it is done, the quantum paper's result is a property of its starting states, and the paper says so (its limitations, item 6, corrected with this chapter's numbers).
+
+## Ledger
+
+| Claim | Label | Source |
+|---|---|---|
+| The anneal's uniform start already has Awe-dominant probability $64/256 = 1/4$, above the 0.2 success line. | `kernel-verified` | `Landscape.lean` |
+| The minimum energy $-2.3$ is held by 24 states with Awe and Grief on; the Awe state alone is at $-2.0$. | `kernel-verified` | `Landscape.lean` |
+| From a random bitstring, cold classical runs reach Awe in 46 of 64 seeds; from Fear, in none. | `simulated` | `QuantumJudge.lean` |
+| At the paper's total time the anneal ends in the ground space with probability 0.17; at 100, in the Awe basin with 0.9999. | `simulated` | `QuantumJudge.lean` |
+
 # Quantum, Biological, and Symmetry-Broken Regimes
 
 At organism scale, the USF programme is not primarily a cosmology. It is a dynamical model of body--brain affect, using a field vocabulary to represent sub-perceptual persistence and thresholded awareness. The finite model is Hopfield-like: the system has a state vector, a coupling matrix, an energy landscape, and attractor basins. That vocabulary is familiar to physicists because it resembles spin-glass and associative-memory models. The novelty is the interpretation of the state components as affective and somatic modes `derived-under-assumptions`.
@@ -809,6 +854,11 @@ The third decisive document would be a measured perturbation experiment at organ
 | With damping, the memory time diverges as $(\kappa_c - \kappa)^{-1}$ at the critical coupling. | `kernel-verified` | `Critical.lean` |
 | Whichever mechanism is the real unit, the closest $G_2$-invariant matrix to $W_8$ is $\tfrac65 I_8$. | `kernel-verified` | `G2Reading.lean` |
 | $\delta W$ is exactly $W_8$'s off-diagonal part: its 48.4 per cent is the couplings' share of the norm. | `kernel-verified` | `G2Reading.lean` |
+| The anneal's uniform start already has Awe-dominant probability $1/4$, above the 0.2 success line. | `kernel-verified` | `Landscape.lean` |
+| The minimum energy is held by 24 states with Awe and Grief on; the Awe state alone is not a minimum. | `kernel-verified` | `Landscape.lean` |
+| At the paper's total time the anneal ends in the ground space with probability below one half: it is not adiabatic. | `simulated` | `QuantumJudge.lean` |
+| A slower anneal ends more in the Awe basin (0.41, 0.88, 0.9999 at total times 1, 10, 100); from a random bitstring, cold classical runs reach Awe in 46 of 64 seeds. | `simulated` | `QuantumJudge.lean` |
+| From the Fear state no cold classical run reaches Awe, as the paper found. | `simulated` | `QuantumJudge.lean` |
 
 ## The ledger against the model {.unnumbered}
 

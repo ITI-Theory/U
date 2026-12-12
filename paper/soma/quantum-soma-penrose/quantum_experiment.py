@@ -13,7 +13,8 @@ Connects to: THERAPY-2 TopologicalTraumaRequiresTopologicalFix (src/SomaAxioms.l
 Setup (8 qubits = 256-dimensional Hilbert space):
   MODES = [Safety, Fear, Curiosity, Awe, Grief, Language, Preverbal, Shame]
   W     = riverCoupling matrix (from Movie.lean) + barrier modification
-  b     = bias: b[Fear]=1.0 (local min), b[Awe]=2.0 (global min)
+  b     = bias: b[Fear]=1.0 (local min), b[Awe]=2.0 (deeper; the global minimum, -2.3, is 24 states
+          with Awe and Grief on: TTLib.Books.Physics.Landscape)
   Barrier: W[Fear,Awe] = W[Awe,Fear] = -10.0 (mutual exclusion)
     → forces any Fear→Awe path through the empty state (energy barrier +1.0)
     → continuous path H(λ) has max +1.025 at λ=0.45 (analytically verified)
@@ -21,7 +22,7 @@ Setup (8 qubits = 256-dimensional Hilbert space):
 Analytically:
   H(Fear)    = -1.0   (local minimum)
   H(empty)   =  0.0   (barrier, +1.0 above Fear)
-  H(Awe)     = -2.0   (global minimum)
+  H(Awe)     = -2.0   (below Fear; not the minimum: Awe+Grief is -2.3)
   H(Fear+Awe)= +2.0   (mutual exclusion enforced, very high energy)
   Barrier continuous landscape: H(λ) = -10λ² + 9λ - 1, max at λ=0.45 → +1.025
 
@@ -71,7 +72,7 @@ def experiment_hamiltonian():
     """
     W[Fear,Awe] = -10.0: mutual exclusion → barrier along any Fear→Awe path.
     b[Fear] = 1.0: Fear is a genuine local minimum.
-    b[Awe]  = 2.0: Awe is the global minimum (deeper well).
+    b[Awe]  = 2.0: Awe is the deeper well (the global minimum, -2.3, is Awe with Grief: 24 states).
 
     Barrier height (discrete):   H(empty) - H(Fear) = 0 - (-1) = 1.0
     Barrier height (continuous):  max H(λ) - H(Fear) = 1.025 - (-1) = 2.025
@@ -82,7 +83,7 @@ def experiment_hamiltonian():
     W[IDX['Fear'], IDX['Awe']] = -10.0
     W[IDX['Awe'], IDX['Fear']] = -10.0
     b[IDX['Fear']] = 1.0   # local attractor
-    b[IDX['Awe']]  = 2.0   # global attractor
+    b[IDX['Awe']]  = 2.0   # the deeper attractor (with Grief, the minimum)
     return W, b
 
 

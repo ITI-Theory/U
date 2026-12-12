@@ -13,6 +13,8 @@ import TTLib.Books.Physics.ZoomJudge
 import TTLib.Books.Physics.Slowing
 import TTLib.Books.Physics.Critical
 import TTLib.Books.Physics.G2Reading
+import TTLib.Books.Physics.Landscape
+import TTLib.Books.Physics.QuantumJudge
 
 /-!
 # Physics · the Fractal Thesis's physics book
@@ -24,7 +26,8 @@ Source: `books/T-Theory/physics/book-physics.md`. Includes: P1, P2, P20, P11, P2
 P15. Its own tests: `Physics.SkyJudge` (the eleven's partition and w = -1 against ACT DR6 and DESI DR2; Yukawa's
 range, a check); `Physics.ZoomJudge` (P21's zoom ladder against the dial's own lengths); `Physics.Slowing`
 (the damped slow mode: critical slowing down, z = 2);
-`Physics.Critical` (P15's critical coupling: ν = 1/2, zν = 1); `Physics.G2Reading` (P24's split); registered before they
+`Physics.Critical` (P15's critical coupling: ν = 1/2, zν = 1); `Physics.G2Reading` (P24's split);
+`Physics.Landscape`, `Physics.QuantumJudge` (QUANT-EXP-1 with a matched start); registered before they
 were judged (ISS-176).
 -/
 
@@ -183,15 +186,21 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Critical.cGap),
    ([kernelVerified], Critical.cMemory),
    ([kernelVerified], G2Reading.cSplit),
-   ([kernelVerified], G2Reading.cOffDiagonal)]
+   ([kernelVerified], G2Reading.cOffDiagonal),
+   ([kernelVerified], Landscape.cStart),
+   ([kernelVerified], Landscape.cGround),
+   ([simulated], QuantumJudge.cQ2a),
+   ([simulated], QuantumJudge.cBasin),
+   ([simulated], QuantumJudge.cFear)]
 
 #labels ledger
 
-/-- The book's claims: its ledger, the refuted registered predictions (their verdicts are the rows `cSky` and `cZoom`), and
+/-- The book's claims: its ledger, the refuted registered predictions (their verdicts are the rows `cSky`, `cZoom` and `cBasin`), and
     the included papers'. -/
 def claims : List Claim :=
   ledger.map (·.2) ++ [SkyJudge.cP1Desi, SkyJudge.cP1LB2, SkyJudge.cP2Pact, SkyJudge.cP2Desi, SkyJudge.cP3DM,
-    SkyJudge.cP3B, SkyJudge.cP4b, ZoomJudge.cZ1, ZoomJudge.cZ2, ZoomJudge.cZ3] ++ Papers.P1.claims ++ Papers.P2.claims ++ Papers.P20.claims ++ Papers.P11.claims ++ Papers.P21.claims ++
+    SkyJudge.cP3B, SkyJudge.cP4b, ZoomJudge.cZ1, ZoomJudge.cZ2, ZoomJudge.cZ3,
+    QuantumJudge.cQ1, QuantumJudge.cQ2b] ++ Papers.P1.claims ++ Papers.P2.claims ++ Papers.P20.claims ++ Papers.P11.claims ++ Papers.P21.claims ++
   Papers.P22.claims ++ Papers.P24.claims ++ Papers.P14.claims ++ Papers.P15.claims
 
 #status claims
