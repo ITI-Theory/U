@@ -6,25 +6,31 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (12 Dec 2026, the evening to midnight: three books ready, the kernel census, the flock renormalised, a Green pair)
+## Now (12-13 Dec 2026, the evening past midnight: three books ready, the flock renormalised twice, CSFT taken at its word)
 
 The author from 18:00 ("sat night and I'm on fire"), on main; Copilot in the foreground, runs in the background.
 
 - **READY for the author's reading (ISS-114 table):** Geophysics (C2 judged since: at 1-5 Hz the measurement works,
   rain adds nothing beyond the seasons), Philosophy (H-AL's review triaged, re-check clean, chat sweep), Physics
   (re-check clean; new "Response and Fluctuation": causality proved, the FDT and its violation by living matter).
-- **Complex Systems (~20,000 words; H-AL review triaged; The flock renormalised judged: R1-R3 refuted, the one-step
-  block coupling fades 0.854 → 0.003 by b = 64, x = 0.51; time not rescaled, the next test):** Early Warning in the Ice (no slowing before
+- **Complex Systems (~21,000 words; H-AL review triaged; The flock renormalised: R1-R3 refuted (one step), then on the
+  block's own clock T1-T3 refuted (b = 16: a 0.20 diffusive, 0.079 ballistic, 0.030 one step): the clock recovers
+  part, the coupling still falls; next, a flow (many b, z fitted, inertial flock)):** Early Warning in the Ice (no slowing before
   16 abrupt warmings: noise-induced), the flock's range (massless), the turn as a wave, A Flock Without a Brain (the
   dictator's speed and single point of failure against shared control's robustness and capture by inertia), the
   stubbornness ladder (2% hold a flock 5% try to turn) and by size (the line sharpens: a transition), The Threshold as
   a Pole (ca-GrQc: the first pole is a clique's), The Orchestra in the Swarm, What the Papers Contribute, Future Work.
   Parked for a fresh session: traffic (the phantom jam) and crowds (Hajj turbulence), after reading the model papers.
-- **Formal Mathematics (~16,500 words):** A Green Function That Carries Its Equation (TTLib.Books.FormalMathematics.Green:
+- **Formal Mathematics (~20,000 words):** The Rosetta Stone, Taken at Its Word (TTLib.Books.FormalMathematics.Rosetta:
+  FieldAxioms §9's Categorical Soma Field Theory checked on matrices: dagger laws; coarse-graining has a dagger, no
+  inverse; the dagger of a stochastic process is the reversal against its stationary state; the dyadic block is a
+  direct sum, not a tensor; Mathlib's #string_diagram widget is the 'untangle' plugin of the Rosetta chats),
+  Positions and Transitions (zoom factors = ratios of one wavenumber per level; 20 free steps; one invisible scale;
+  a groupoid; ZoomStep coherence), A Green Function That Carries Its Equation (TTLib.Books.FormalMathematics.Green:
   the ring's -Δ+k² invertible by Gershgorin, LG = 1 = GL, a `GreenPair`; ledger row 28 kernel-verified), The Library
   the Book Asked For, What the Kernel Trusts (TTLib/Tools/Axioms.lean, on demand: K1 holds,
   K2 fails, 40 declarations on 22 programme axioms, all labelled derived-under-assumptions; two unlisted Nonempty
-  axioms found, axioms.py fixed). Next: positions against transitions; length to 30k; H-AL review.
+  axioms found, axioms.py fixed). Next: length to 30k; H-AL review; CSFT's winding functor (FieldAxioms §9).
 - **New process (HOWTO):** book-sweep (the chats against a book, Lean: `make -C sherlock book-sweep`), book-gaps (the
   chats, the neighbours' expectations, where the book is in OpenCyc), the `{{Scene}}` tag (a book asks the USM for a
   scene: requirement and check, `make -C sherlock scenes`).
