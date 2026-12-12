@@ -20,6 +20,7 @@ import TTLib.Books.Physics.Thesis
 import TTLib.Books.Physics.Running
 import TTLib.Books.Physics.GravityJudge
 import TTLib.Books.Physics.ScalingJudge
+import TTLib.Books.Physics.Response
 
 /-!
 # Physics · the Fractal Thesis's physics book
@@ -204,7 +205,8 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], ScaleTime.cSpan),
    ([kernelVerified], Thesis.cThesis),
    ([kernelVerified], GravityJudge.cNewton),
-   ([empiricalResult], GravityJudge.cMassless)]
+   ([empiricalResult], GravityJudge.cMassless),
+   ([kernelVerified], Response.cCausal)]
 
 #labels ledger
 
