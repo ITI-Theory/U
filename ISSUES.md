@@ -14781,6 +14781,12 @@ as for every document. One book first, read by the author, then the rest.
       ballistic clock): the same with z = 1. T3 (to the largest block): with z = 2, a_64 >= 0.25. Criteria on the means
       over seeds. The script books/T-Theory/complex-systems/flock_rg_clock.py writes
       TTLib/Books/ComplexSystems/RGClock.lean; the verdicts Lean's (RGClockJudge.lean); a failed one reported as failed.
+      (13 Dec 00:2x, Copilot) Judged (RGClockJudge.lean): T0 holds (b = 1 fits equal R1-R3's, every seed, both clocks);
+      T1, T2, T3 refuted. Means at b = 16: z = 2 a 0.20, R^2 0.079; z = 1 a 0.079, R^2 0.035 (birds 0.854, 0.464); at
+      b = 64, z = 2: a 0.11 (seeds -0.07 to 0.32, 14-17 blocks). What holds (cClockHelps): the clock recovers part of
+      the coupling (b = 4: 0.50 / 0.41 / 0.33 diffusive / ballistic / one step; b = 16: 0.20 / 0.079 / 0.030) but it
+      falls with the block on every clock. Book: "The flock renormalised", two paragraphs added; Future Work: a flow
+      (many b, z fitted, inertial flock).
       (12 Dec 21:0x, Copilot) Judged (PoleJudge.lean): P1 refuted (T_sim 0.14 against 1/lambda_B 0.0225, six times off);
       P2 passes nominally (1/lambda_A 0.0219); what holds: T_sim more than five times the first pole and within 15% of
       1/<k> (0.155). N 4,158, edges 13,422, clustering 0.557. A diagnostic after the verdict, labelled so in the book:

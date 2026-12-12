@@ -15,6 +15,7 @@ import TTLib.Books.ComplexSystems.LadderJudge
 import TTLib.Books.ComplexSystems.PoleJudge
 import TTLib.Books.ComplexSystems.SizeJudge
 import TTLib.Books.ComplexSystems.RGJudge
+import TTLib.Books.ComplexSystems.RGClockJudge
 
 /-!
 # Complex systems · the Fractal Thesis's book
@@ -30,6 +31,7 @@ P4. Its own tests: `ComplexSystems.EarlyWarningJudge` (critical slowing before G
 `ComplexSystems.PoleJudge` (the outbreak threshold against the network propagator's first pole, ca-GrQc),
 `ComplexSystems.SizeJudge` (the stubborn line at three sizes),
 `ComplexSystems.RGJudge` (the flock renormalised: block coarse-graining of the zero-centre flock),
+`ComplexSystems.RGClockJudge` (the same blocks on their own clock, time rescaled with the block),
 registered before they were judged (ISS-176).
 -/
 
@@ -195,18 +197,20 @@ def ledger : List (List Label × Claim) :=
    ([simulated], LadderJudge.cCommitment),
    ([empiricalResult], PoleJudge.cFirstPole),
    ([simulated], SizeJudge.cSharpens),
-   ([simulated], RGJudge.cFades)]
+   ([simulated], RGJudge.cFades),
+   ([simulated], RGClockJudge.cClockHelps)]
 
 #labels ledger
 
-/-- The book's claims: its ledger, the refuted registered predictions (their verdicts are the rows `cNone`, `cTradeoff`, `cMechanism`, `cCommitment`, `cFirstPole`, `cSharpens` and `cFades`), and the
+/-- The book's claims: its ledger, the refuted registered predictions (their verdicts are the rows `cNone`, `cTradeoff`, `cMechanism`, `cCommitment`, `cFirstPole`, `cSharpens`, `cFades` and `cClockHelps`), and the
     included papers'. -/
 def claims : List Claim :=
   ledger.map (·.2) ++ [EarlyWarningJudge.cE1, EarlyWarningJudge.cE2, EarlyWarningJudge.cE3,
     FlockJudge.cS1, FlockJudge.cS2, FlockJudge.cS3, FlockJudge.cS4,
     LadderJudge.cL1, LadderJudge.cL2, LadderJudge.cL3,
     PoleJudge.cP1, PoleJudge.cP2, SizeJudge.cG0, SizeJudge.cG1, SizeJudge.cG2,
-    RGJudge.cR1, RGJudge.cR2, RGJudge.cR3] ++ Papers.P11.claims ++ Papers.P16.claims ++ Papers.P19.claims ++ Papers.P17.claims ++ Papers.P1.claims ++ Papers.P4.claims
+    RGJudge.cR1, RGJudge.cR2, RGJudge.cR3, RGClockJudge.cT0, RGClockJudge.cT1, RGClockJudge.cT2,
+    RGClockJudge.cT3] ++ Papers.P11.claims ++ Papers.P16.claims ++ Papers.P19.claims ++ Papers.P17.claims ++ Papers.P1.claims ++ Papers.P4.claims
 
 #status claims
 
