@@ -14354,6 +14354,18 @@ as for every document. One book first, read by the author, then the rest.
       (27 agree, 1 unrecorded as before); louis2025act; affidavit re-frozen (Y4's quote shortened). Physics 15,100
       words of its own text. Next for Physics: the thesis chapters (the Green's function as the grammar; the OS
       boundary), each with its own registered test where one exists.
+      REGISTERED (12 Dec 13:4x, Copilot, before the verdicts are computed; the author, 13:38: "keep going ... one book
+      at a time"). Physics, the zoom. P21 (cosmological-constant-derivation, "The Zoom Operator") states
+      k(sigma) = k_P / Lambda_Z^sigma, Lambda_Z = 10^3.047 (60.93 decades in 20 steps, H0 an input): the level at dial
+      step sigma has length l_P Lambda_Z^sigma, log10 L(sigma) = -34.79 + 3.0465 sigma (l_P = 1/k_P, k_P = 6.19e34 per
+      m). The levels' own lengths are TTLib's (TTLib.Levels.extents, powers of ten, a range for two levels; the dial's
+      order, 21 levels, sigma 0-20), visible to anyone; this fixes the comparison, not ignorance of it. Z1: every
+      level's length range lies within 2 decades (half a step and the powers' rounding) of L(sigma), the distance
+      taken to the nearer end of the range. Z2: the least-squares slope of the levels' log lengths (a range's
+      midpoint) against sigma lies within 10% of 3.0465. Z3: at least 14 of the 21 levels (two thirds) lie within the
+      2 decades. Reported, not tested: the response times against the same ladder (P21 states nothing of time).
+      Each verdict Lean's (TTLib/Books/Physics/ZoomJudge.lean), from TTLib's own lengths; a failed one reported as
+      failed.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-178: The 4D baseline: Penrose's equations in Lean, the index, the book — OPEN
