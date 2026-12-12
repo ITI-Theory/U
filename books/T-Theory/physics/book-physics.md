@@ -226,7 +226,7 @@ $$\Omega_{\mathrm{DM}}^{\mathrm{USF}}=\frac{3}{11}\approx0.2727,$$
 
 {{Visualize | cosmological-limit-and-dark-sector-accounting | log-scale:cosmic | items="$\Omega_\text{DM}^\text{USF}$=0.2727, $\Omega_\text{DM}^\text{Planck}$=0.2645"; unit="dimensionless fraction" }} The equation above's model fraction and the Planck value on the same log scale: close, with the model about 3.1 per cent high. The agreement is a comparison under the stated compactification and local-geometry assumptions, not independent confirmation.
 
-compared with the Planck 2018 TT,TE,EE+lowE+lensing value $0.2645$ [@planck2018cosmology]. In prose this is a 3.1 per cent high discrepancy. The model then has to explain why this spatial vacuum gravitates, clusters, has no Standard Model gauge charge, and behaves as cold pressureless matter with $w\simeq0$. The file supplies formal claims such as `spatial_vacuum_em_neutral` and `spatial_vacuum_pressure_zero`, but those depend on the programme's local-geometry assumptions `derived-under-assumptions`.
+compared with the Planck 2018 TT,TE,EE+lowE+lensing value $0.2645$ [@planck2018cosmology]. In prose this is a 3.1 per cent high discrepancy. Measured with the physical densities' own errors (chapter "The Sky's Verdict"), it is more than five standard deviations high. The model then has to explain why this spatial vacuum gravitates, clusters, has no Standard Model gauge charge, and behaves as cold pressureless matter with $w\simeq0$. The file supplies formal claims such as `spatial_vacuum_em_neutral` and `spatial_vacuum_pressure_zero`, but those depend on the programme's local-geometry assumptions `derived-under-assumptions`.
 
 The dark-matter paper's best feature is that it lists falsifiers. If the component has pressure inconsistent with cold dark matter, couples electromagnetically, fails to cluster, or produces no distinguishable structure from standard CDM, the spatial-vacuum reading loses force. A further challenge is degeneracy: a model that reproduces only the background density fraction can be observationally indistinguishable from many dark-sector parametrisations. To become physics rather than numerology, the USF dark-sector proposal needs perturbation theory, lensing predictions, structure-growth signatures, and a clear treatment of baryons and radiation `open-hypothesis`.
 
@@ -272,6 +272,99 @@ The volume's strongest claim, then, is not that [T]-Theory is already a new phys
 | $\Omega_{\mathrm{DM}}=3/11$ is arithmetic from sector counting. | `kernel-verified` | `CosmologicalConstant.lean` |
 | Spatial-vacuum pressurelessness and neutrality depend on local-geometry assumptions. | `derived-under-assumptions` | Dark Matter paper; `LocalGeometry.lean` |
 | Perturbation-level cosmological predictions remain open. | `open-hypothesis` | P21/P22 falsification sections |
+
+# The Sky's Verdict: The Eleven's Partition Against ACT and DESI
+
+The previous chapter read the cosmology papers' numbers as comparisons, not fits, and ended on their virtue: they are rigid enough to fail. This chapter holds them to the newest data. It is the physics book's counterpart of the geophysics book's registered tests: the comparisons, the datasets and the criterion were written down first (ISSUES.md, ISS-176, commit `31acb570`), and every verdict is decided in Lean (`TTLib.Books.Physics.SkyJudge`), not in prose.
+
+One difference from a seismic test has to be said at the start. A seismogram is fetched after the registration, so the registration is made in ignorance of the outcome. Cosmological parameters are published in abstracts. The values used here were read while the datasets were chosen, so what the registration fixes is the choice: each paper's headline flat-$\Lambda$CDM combination, not the one that suits the programme best, and the criterion already in use for Planck since 9 December, agreement within two standard deviations of the dataset's own error. The theory carries no error of its own: its fractions are exact.
+
+## The datasets
+
+Three measurements of the present-day universe now constrain the matter density at the level of a per cent or better.
+
+- **Planck 2018** (TT,TE,EE+lowE+lensing), the comparison every paper of the programme already makes: $\Omega_m = 0.3153 \pm 0.0073$, $\Omega_\Lambda = 0.6847 \pm 0.0073$ [@planck2018cosmology].
+- **P-ACT**, the Atacama Cosmology Telescope's sixth data release combined with Planck's larger-scale power spectra, the cosmic microwave background alone: $\Omega_m = 0.312 \pm 0.007$ [@louis2025act].
+- **DESI DR2 with the CMB**, the Dark Energy Spectroscopic Instrument's baryon acoustic oscillations from more than fourteen million galaxies and quasars, combined with the CMB: $\Omega_m = 0.3027 \pm 0.0036$ [@desi2025dr2].
+
+A fourth, P-ACT-LB2 (ACT and Planck with CMB lensing and DESI DR2's BAO, $\Omega_m = 0.3003 \pm 0.0035$), is reported beside them but not counted as independent: it shares DESI's BAO. In a flat universe the dark-energy share is $1 - \Omega_m$ with the same error; radiation, about $10^{-4}$, is below every error here `sourced`.
+
+## What the partition predicts
+
+The eleven dimensions are counted out as seven compact, three spatial and one of time. P21 gives the compact block to dark energy, $\Omega_\Lambda = 7/11 \approx 0.636$; P22 gives the spatial block to dark matter, $\Omega_{\mathrm{DM}} = 3/11 \approx 0.273$, and half the time block to baryons, $\Omega_b = 1/22 \approx 0.045$. The matter share is therefore $3/11 + 1/22 = 7/22 \approx 0.318$. The three shares sum to $21/22$, not one; P22 says so, and its Lean model proves that the missing twenty-second cannot be curvature, which Planck excludes. A flat reading in which the missing share is dark energy, $\Omega_\Lambda = 15/22$ and $\Omega_m = 7/22$, was found after the fact on 27 November and recorded then as a prediction for the next surveys. Both readings give the same matter share, so the matter share is the sharpest single number the partition offers `kernel-verified`.
+
+The registered tests were four.
+
+- **P1.** The matter share $7/22$ lies within $2\sigma$ of $\Omega_m$ in P-ACT and in DESI DR2 with the CMB.
+- **P2.** $\Omega_\Lambda = 7/11$ lies within $2\sigma$ of $1 - \Omega_m$ in both.
+- **P3.** From P-ACT-LB's physical densities ($\Omega_b h^2 = 0.0226 \pm 0.0001$, $\Omega_c h^2 = 0.118 \pm 0.001$, $H_0 = 68.22 \pm 0.36\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$), $\Omega_{\mathrm{DM}} = 3/11$ and $\Omega_b = 1/22$ each lie within $2\sigma$ of $\omega/h^2$, the error carried to first order with the inputs taken as independent.
+- **P4.** P21's $w = -1$ exactly, against DESI DR2's preference for evolving dark energy: **P4a**, P21's own falsifier, no combination reaches $5\sigma$; **P4b**, the conventional line of evidence, no combination reaches $3\sigma$.
+
+## The matter share
+
+| Dataset | $\Omega_m$ | $7/22$ from it |
+|---|---|---|
+| Planck 2018 | $0.3153 \pm 0.0073$ | $0.4\sigma$ |
+| P-ACT (CMB alone) | $0.312 \pm 0.007$ | $0.9\sigma$ |
+| DESI DR2 + CMB | $0.3027 \pm 0.0036$ | $4.3\sigma$ |
+| P-ACT-LB2 (reported) | $0.3003 \pm 0.0035$ | $5.1\sigma$ |
+
+**P1 holds on the CMB and fails with DESI.** The microwave background alone, from either telescope, puts the matter density where the partition does. Adding DESI's acoustic scale halves the error and moves the value down, and the partition's $7/22$ is then more than four standard deviations high `empirical-result`. The direction is DESI's: its BAO alone prefer a lower matter density, $0.2975 \pm 0.0086$, and in $\Lambda$CDM the CMB and DESI already disagree mildly, at $2.3\sigma$ [@desi2025dr2]. That tension is not the programme's to resolve, but the verdict depends on it: if the BAO-CMB discrepancy is a systematic error, the matter share may recover; if it is the first sign of dark energy that evolves, the background in which $7/22$ is compared is not $\Lambda$CDM at all.
+
+## The dark-energy share
+
+**P2 fails on every dataset.** In a flat universe $1 - \Omega_m$ is $0.688 \pm 0.007$ for P-ACT and $0.6973 \pm 0.0036$ for DESI with the CMB; $7/11$ is $7.4\sigma$ and $16.9\sigma$ below them. Against Planck it was already $6.6\sigma$ `empirical-result`. P21 has always presented $7/11$ as a leading-order term with an open correction of about seven per cent, and the book read it so in the previous chapter. The newer data sharpen the point: the correction is not a refinement but the whole of the agreement, and without it the compact-sector count does not describe the sky.
+
+The two results together say something the partition's arithmetic hides. Because $7/11 + 7/22 = 21/22$, no flat dataset can agree with both the dark-energy share and the matter share unless its error is larger than about $0.011$; every dataset here has a smaller one. The partition as stated cannot fit a flat universe at this precision. The flat reading $15/22$ fits the CMB-only matter share, and with DESI it fails with the matter share.
+
+## The dark sector's split
+
+P3 asks the partition's finer question: not the total matter, but its division into dark matter and baryons. Planck quotes no error for the dark-matter fraction alone, so the programme's comparisons until now borrowed $\Omega_m$'s, $0.0073$, and found $3/11$ within $1.1\sigma$ of $0.2645$. ACT's abstract quotes the physical densities themselves, from which the fractions follow as $\omega/h^2$ with $h = H_0/100$.
+
+| Fraction | From P-ACT-LB | Error, first order | Partition | Distance |
+|---|---|---|---|---|
+| $\Omega_c = \omega_c/h^2$ | $0.2535$ | $0.0034$ | $3/11 \approx 0.2727$ | $5.6\sigma$ |
+| $\Omega_b = \omega_b/h^2$ | $0.0486$ | $0.0006$ | $1/22 \approx 0.0455$ | $5.6\sigma$ |
+
+**P3 fails, for both.** The dark-matter fraction is too high and the baryon fraction too low, each by more than five standard deviations `empirical-result`. The first-order error treats $\omega_c$ and $H_0$ as independent, and in a CMB fit they are not. As a check on that error, not registered, take instead the same combination's own error on the total matter density, $0.005$: half as large again as the first-order one, and a fair guide to the dark-matter fraction's, since the baryons are measured far more precisely than the total. With it, $3/11$ is still more than $3.5\sigma$ from $\Omega_c$ `empirical-result`. The earlier agreement within about one standard deviation came from the borrowed error, not from the data.
+
+## The equation of state
+
+P21 says the dark energy is a classical condensate in its regulated vacuum with $w = p/\rho = -1$ exactly: a cosmological constant. Its stated falsifier is a detection of $w \neq -1$ at five standard deviations. DESI's second release, fitted with an equation of state that may change with time, $w(a) = w_0 + w_a(1-a)$, prefers $w_0 > -1$ and $w_a < 0$ over a constant:
+
+| Combination | Preference over $\Lambda$CDM |
+|---|---|
+| DESI DR2 BAO + CMB | $3.1\sigma$ |
+| + Pantheon+ supernovae | $2.8\sigma$ |
+| + Union3 supernovae | $3.8\sigma$ |
+| + DESY5 supernovae | $4.2\sigma$ |
+
+**P4a holds; P4b fails.** No combination reaches P21's five standard deviations, so the paper's own falsifier is not met `empirical-result`. Three of the four cross three, the line at which a physicist begins to call a result evidence `empirical-result`. A constant $\Lambda$ is the default of cosmology, not a speciality of the programme, so this verdict is shared with $\Lambda$CDM: if DESI's preference grows to five standard deviations with the next release, P21's condensate falls with the cosmological constant. That is what rigidity buys. Unlike a model with a free $w(z)$, the programme cannot absorb the result.
+
+## Yukawa's range: a check
+
+The book's thesis is that the response grammar is physics' Green's function. The cleanest place to see the claim do work outside cosmology is the static master equation with a mass, $(-\nabla^2 + m^2)G = \delta$, whose Green's function in three dimensions is Yukawa's $e^{-mr}/r$ [@yukawa1935interaction]. Lean computes its first and second derivatives and proves that off the origin it solves the radial equation
+
+$$G'' + \frac{2}{r}G' = m^2 G,$$
+
+and that its exponential falls by a factor $e$ over the distance $1/m$: the force's range `kernel-verified`. With the charged pion's mass, $139.57039\,\mathrm{MeV}$, and $\hbar c = 197.3269804\,\mathrm{MeV\,fm}$ [@pdg2024], the range $\hbar c/m_\pi c^2$ is $1.41\,\mathrm{fm}$, the reach of the nuclear force `sourced`. This is a check, not a test. Yukawa wrote the form to fit that range, so it cannot fail. It is included because it shows what the grammar is for: the same propagator with a different mass is a different force, and the mass is read off from the range. That is the sense in which the programme's propagator is one form at every scale, the form fixed and the level's operator its own, as the geophysics book found for the crust.
+
+## What the sky says
+
+The partition's matter share agrees with the microwave background, from Planck and from ACT, and fails once DESI's acoustic scale is added; its dark-energy share fails everywhere, and its split of the matter into dark matter and baryons fails when the split is measured with its own errors. Its equation of state survives the paper's own falsifier but not the line of evidence, in company with the cosmological constant itself. None of the verdicts depends on prose: each is a theorem about the published numbers, and a reader who doubts one can change a number in `TTLib.Observations.Cosmology` and watch the proof break.
+
+The honest summary for a physicist is short. As stated, the eleven's partition does not describe the present-day universe at the precision now available. The correction that P21 and P22 leave open, a geometry of the compact dimensions that moves the simple counts, is not a detail but the whole remaining burden. Until it is computed with a sign and a size, the fractions are the programme's most memorable numbers and its least supported.
+
+## Ledger
+
+| Claim | Label | Source |
+|---|---|---|
+| Off the origin $e^{-mr}/r$ solves $G'' + (2/r)G' = m^2 G$ and falls by $e$ over $1/m$. | `kernel-verified` | `SkyJudge.lean` |
+| With the charged pion's mass the range is $1.41\,\mathrm{fm}$. | `sourced` | PDG 2024; `SkyJudge.lean` |
+| P1: $7/22$ lies within $2\sigma$ of P-ACT's $\Omega_m$; it misses DESI DR2 + CMB ($4.3\sigma$). | `empirical-result` | ACT DR6, DESI DR2; `SkyJudge.lean` |
+| P2: $7/11$ misses $1 - \Omega_m$ in every dataset ($7\sigma$ and more). | `empirical-result` | ACT DR6, DESI DR2; `SkyJudge.lean` |
+| P3: $3/11$ and $1/22$ each miss P-ACT-LB's fractions by more than $5.5\sigma$ ($3.5\sigma$ with $\Omega_m$'s error). | `empirical-result` | ACT DR6; `SkyJudge.lean` |
+| P4: $w = -1$ survives P21's $5\sigma$ falsifier; three of four DESI DR2 combinations pass $3\sigma$. | `empirical-result` | DESI DR2; `SkyJudge.lean` |
 
 # Quantum, Biological, and Symmetry-Broken Regimes
 
@@ -524,6 +617,12 @@ The third decisive document would be a measured perturbation experiment at organ
 | `FieldAxioms.lean` is an axiom registry, not a theorem file about the world. | `derived-under-assumptions` | `FieldAxioms.lean` |
 | Direct detection of a somatic tensor remains an undeveloped experimental problem. | `open-hypothesis` | Conclusion and paper limitations |
 | Perturbative cosmology for P21/P22 remains to be done. | `open-hypothesis` | P21/P22 falsification sections |
+| Off the origin Yukawa's $e^{-mr}/r$ solves the radial equation $G'' + (2/r)G' = m^2 G$ and falls by $e$ over $1/m$. | `kernel-verified` | `SkyJudge.lean` |
+| With the charged pion's mass the Yukawa range $\hbar c/m_\pi c^2$ is $1.41\,\mathrm{fm}$. | `sourced` | PDG 2024; `SkyJudge.lean` |
+| The matter share $7/22$ lies within $2\sigma$ of P-ACT's $\Omega_m$. | `empirical-result` | ACT DR6; `SkyJudge.lean` |
+| No DESI DR2 combination prefers evolving dark energy at P21's $5\sigma$. | `empirical-result` | DESI DR2; `SkyJudge.lean` |
+| With P-ACT-LB's $\Omega_m$ error, $3/11$ is still more than $3.5\sigma$ from $\Omega_c$ (not registered). | `empirical-result` | ACT DR6; `SkyJudge.lean` |
+| The partition against the sky: $7/22$ agrees with the CMB alone and misses with DESI; $7/11$, $3/11$ and $1/22$ miss; $w=-1$ passes $5\sigma$, not $3\sigma$. | `empirical-result` | ACT DR6, DESI DR2; `SkyJudge.lean` |
 
 ## The ledger against the model {.unnumbered}
 

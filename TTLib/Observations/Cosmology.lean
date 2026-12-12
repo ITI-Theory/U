@@ -18,7 +18,9 @@ the statements of `Fishing.Cosmology` and in the papers.
 * Planck 2018, TT,TE,EE+lowE+lensing, base ΛCDM (`planck2018cosmology`); Ω_K with BAO. Planck quotes no error
   for Ω_DM alone, so it borrows Ω_m's, as the course and P3 do (ISS-130, Cosmo-DarkMatter-Sigma).
 * DESI DR2 BAO with CMB and supernovae (DESI 2025, arXiv:2503.14738; arXiv:2507.09981): evolving dark energy
-  preferred at 2.8σ to 4.2σ by the supernova sample used.
+  preferred at 2.8σ to 4.2σ by the supernova sample used; with the CMB alone, Ω_m in flat ΛCDM.
+* ACT DR6 (Louis et al. 2025, arXiv:2503.14452, `louis2025act`): P-ACT (with Planck's power spectra), P-ACT-LB
+  (with CMB lensing and DESI DR1 BAO), P-ACT-LB2 (with DESI DR2 BAO).
 
 The predictions: P21's budget Ω_Λ = 7/11, Ω_DM = 3/11, Ω_b = 1/22 (`CosmologicalConstant.lean`); the flat fit
 15/22, found after the fact by Sherlock's fishing (27 Nov, `Fishing.Cosmology.flat_fit`) and
@@ -48,7 +50,32 @@ def omegaDM : Observation := ⟨"planck2018-omega-dm", "Ω_DM", 0.2645, 0.0073,
 def omegaK : Observation := ⟨"planck2018-omega-k", "Ω_K", 0.0007, 0.0019, planck2018 ++ " with BAO",
   "planck2018cosmology"⟩
 
-def observations : List Observation := [omegaLambda, omegaM, omegaB, omegaDM, omegaK]
+/-- ACT DR6 with Planck's power spectra (P-ACT), and with CMB lensing and DESI BAO (P-ACT-LB: DR1; P-ACT-LB2:
+    DR2), base ΛCDM (Louis et al. 2025, eq. 44 and the abstract). -/
+def pact : String := "P-ACT, ACT DR6 with Planck's power spectra, base ΛCDM"
+def pactLB : String := "P-ACT-LB, ACT DR6 and Planck with CMB lensing and DESI DR1 BAO, base ΛCDM"
+
+def pactOmegaM : Observation := ⟨"pact-omega-m", "Ω_m", 0.312, 0.007, pact, "louis2025act"⟩
+def pactLB2OmegaM : Observation := ⟨"pact-lb2-omega-m", "Ω_m", 0.3003, 0.0035,
+  "P-ACT-LB2, ACT DR6 and Planck with CMB lensing and DESI DR2 BAO, base ΛCDM", "louis2025act"⟩
+def pactLBOmegaBh2 : Observation := ⟨"pact-lb-omega-b-h2", "Ω_b h²", 0.0226, 0.0001, pactLB, "louis2025act"⟩
+def pactLBOmegaCh2 : Observation := ⟨"pact-lb-omega-c-h2", "Ω_c h²", 0.118, 0.001, pactLB, "louis2025act"⟩
+def pactLBH0 : Observation := ⟨"pact-lb-h0", "H₀ (km/s/Mpc)", 68.22, 0.36, pactLB, "louis2025act"⟩
+def pactLBOmegaM : Observation := ⟨"pact-lb-omega-m", "Ω_m", 0.303, 0.005, pactLB, "louis2025act"⟩
+
+/-- DESI DR2 BAO with the CMB, flat ΛCDM (DESI 2025). -/
+def desiOmegaM : Observation := ⟨"desi-dr2-cmb-omega-m", "Ω_m", 0.3027, 0.0036,
+  "DESI DR2 BAO with the CMB, flat ΛCDM", "desi2025dr2"⟩
+
+/-- Ω_Λ = 1 - Ω_m in a flat universe (radiation, about 10⁻⁴, neglected), with Ω_m's σ. -/
+def flatLambda (o : Observation) (id : String) : Observation :=
+  ⟨id, "Ω_Λ (1 - Ω_m, flat)", 1 - o.value, o.sigma, o.dataset, o.source⟩
+
+def pactOmegaLambda : Observation := flatLambda pactOmegaM "pact-omega-lambda"
+def desiOmegaLambda : Observation := flatLambda desiOmegaM "desi-dr2-cmb-omega-lambda"
+
+def observations : List Observation := [omegaLambda, omegaM, omegaB, omegaDM, omegaK, pactOmegaM, pactLB2OmegaM,
+  pactLBOmegaBh2, pactLBOmegaCh2, pactLBH0, pactLBOmegaM, desiOmegaM, pactOmegaLambda, desiOmegaLambda]
 
 /-- A prediction of the programme against an observation. -/
 structure Prediction where
@@ -69,7 +96,16 @@ def pFlatLambda : Prediction := ⟨"flat-omega-lambda", "Ω_Λ = 15/22 (flat; re
 def pFlatM : Prediction := ⟨"flat-omega-m", "Ω_m = 7/22 (flat; recorded after the fact as a prediction)", 7 / 22, omegaM,
   "Fishing.Cosmology.flat_fit"⟩
 
-def predictions : List Prediction := [pLambda, pDM, pB, pFlatLambda, pFlatM]
+/-- The budget's matter share, Ω_DM + Ω_b = 3/11 + 1/22 = 7/22, and its dark-energy share 7/11, against the
+    newer datasets (registered 12 Dec, ISS-176, commit 31acb570; judged in `TTLib.Books.Physics.SkyJudge`). -/
+def pMPact : Prediction := ⟨"budget-omega-m-pact", "Ω_m = 3/11 + 1/22 = 7/22", 7 / 22, pactOmegaM, "P21, P22"⟩
+def pMDesi : Prediction := ⟨"budget-omega-m-desi", "Ω_m = 3/11 + 1/22 = 7/22", 7 / 22, desiOmegaM, "P21, P22"⟩
+def pMLB2 : Prediction := ⟨"budget-omega-m-pact-lb2", "Ω_m = 3/11 + 1/22 = 7/22", 7 / 22, pactLB2OmegaM, "P21, P22"⟩
+def pLambdaPact : Prediction := ⟨"p21-omega-lambda-pact", "Ω_Λ = 7/11", 7 / 11, pactOmegaLambda, "P21"⟩
+def pLambdaDesi : Prediction := ⟨"p21-omega-lambda-desi", "Ω_Λ = 7/11", 7 / 11, desiOmegaLambda, "P21"⟩
+
+def predictions : List Prediction := [pLambda, pDM, pB, pFlatLambda, pFlatM, pMPact, pMDesi, pMLB2, pLambdaPact,
+  pLambdaDesi]
 
 /-! ## The verdicts -/
 
@@ -95,6 +131,11 @@ structure Tension where
 
 def desiDR2 : Tension := ⟨"desi-dr2-evolving-de", 2.8, 4.2,
   "DESI DR2 BAO with CMB and supernovae", "arXiv:2503.14738; arXiv:2507.09981"⟩
+
+/-- DESI DR2's preference for evolving dark energy (w₀ > -1, wₐ < 0) over ΛCDM, combination by combination
+    (DESI 2025, §VII). -/
+def desiPreferences : List (String × ℚ) :=
+  [("DESI DR2 BAO + CMB", 3.1), ("+ Pantheon+", 2.8), ("+ Union3", 3.8), ("+ DESY5", 4.2)]
 
 /-- P21's own falsifier for w = -1 is a 5σ preference: DESI DR2's highest is below it. -/
 theorem desi_below_falsifier : desiDR2.high < 5 := by norm_num [desiDR2]
@@ -152,6 +193,8 @@ def json : Json :=
       ("predicted", toJson (toFloat p.predicted)), ("observation", p.observation.id),
       ("sigmas", toJson (toFloat p.sigmas)), ("source", p.source)]).toArray),
     ("tensions", Json.arr #[Json.mkObj [("id", desiDR2.id), ("low", toJson (toFloat desiDR2.low)),
-      ("high", toJson (toFloat desiDR2.high)), ("dataset", desiDR2.dataset), ("source", desiDR2.source)]])]
+      ("high", toJson (toFloat desiDR2.high)), ("dataset", desiDR2.dataset), ("source", desiDR2.source),
+      ("combinations", Json.arr (desiPreferences.map fun (c, s) => Json.mkObj [("data", c),
+        ("sigma", toJson (toFloat s))]).toArray)]])]
 
 end TTLib.Observations
