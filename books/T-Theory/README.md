@@ -37,7 +37,7 @@ books; the papers' omnibus collects the papers. So:
 - **A volume** (`vol1`-`vol3`, `fractal-thesis`, `omnibus`) prints the books without their papers: each
   `{{AddPaper}}` and each `book-papers` division becomes a one-line pointer to the book's edition and the papers'
   omnibus (`filters/ttheory-assemble.lua`).
-- **The papers' omnibus** (`paper/`, `make -C paper omnibus`) prints every paper once.
+- **The papers' omnibus** (`paper/omnibus.md`, built by `paper/Makefile`) prints every paper once.
 
 `defaults/fractal-manifest.yaml` lists each book's papers (`c:` canonical, under `paper/soma/`; `f:` a book's own, in
 this folder, such as `soma-geophysics/`).
