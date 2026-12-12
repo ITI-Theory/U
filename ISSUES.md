@@ -14719,6 +14719,11 @@ as for every document. One book first, read by the author, then the rest.
       edges, <k>, the clustering coefficient, 1/<k>, the configuration model's <k>/(<k^2> - <k>), the largest cluster's
       share at T_sim and at 2 T_sim. The script books/T-Theory/complex-systems/pole_network.py writes
       TTLib/Books/ComplexSystems/Pole.lean; the verdicts Lean's (PoleJudge.lean); a failed one reported as failed.
+      (12 Dec 21:0x, Copilot) Judged (PoleJudge.lean): P1 refuted (T_sim 0.14 against 1/lambda_B 0.0225, six times off);
+      P2 passes nominally (1/lambda_A 0.0219); what holds: T_sim more than five times the first pole and within 15% of
+      1/<k> (0.155). N 4,158, edges 13,422, clustering 0.557. A diagnostic after the verdict, labelled so in the book:
+      the top six eigenvectors put 98-100% of their weight on about 50 nodes (the large collaborations' cliques): the
+      first poles are local; the network's transition is a later pole's. "The Threshold as a Pole", after the flock.
 - [x] Philosophy, the re-check (12 Dec 20:5x; answers private, Me/notebooklm/hal-answers/2026-12-12-philosophy-recheck-
       q1/q2.md; the new PDF is source 89285137): all seven new passages accurate, no overstatement; the last review's
       seven topics "dealt with adequately". Still missing for an expert: T_c's empirical calibration and the Hopfield to
