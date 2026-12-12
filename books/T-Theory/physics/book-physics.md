@@ -683,6 +683,46 @@ So the idea in its strong form is refuted: the floors do not respond alike in sc
 |---|---|---|
 | The floors' quality factors run from at most $1/2$ (the membrane) through 2 (a black hole), 3.4 (a nucleus) and 502 (the Earth) to more than $10^7$ (hydrogen): no common shape in scale time. | `empirical-result` | NIST; Berman and Fultz; Roult et al.; Berti et al.; `ScaleTime.lean` |
 
+# Gravity in the Grammar
+
+The programme reaches from the body to the cosmos, and at the cosmic end its levels are held together by gravity. Yet none of its papers derives gravity, and the cheatsheet says why: the step from the field's biological coupling to the linearised Einstein equation is assumed, an axiom of the formal files. This chapter asks what the grammar itself says about gravity, and tests the one place where the programme's own structure makes a claim about it: the zoom's mass at each level.
+
+## Newton as the massless limit
+
+The master equation's static response to a point source with mass $k$ is Yukawa's $e^{-kr}/r$. With no mass it is $1/r$, Newton's potential, and Lean proves that it solves the radial Laplace equation away from the source (`TTLib.Books.Physics.GravityJudge`, `cNewton`) `kernel-verified`. Sherlock's reading of the cheatsheet (`Fishing.Gravity`) went further and found what the grammar does not supply: the equation is linear, so any multiple of a solution is one, and Newton's constant $G$, how strongly a mass pulls, is an input, as Planck's constant was for Einstein in 1905; nor does the grammar say that the field's static amplitude is the gravitational potential, or that the force attracts. Read in the grammar, gravity is the static response to a mass with $k = 0$, with its strength and its sign taken from measurement `derived-under-assumptions`.
+
+The dynamical theory is a different matter. General relativity's weak-field limit is a massless wave equation for a spin-two field, the same grammar with a tensor in place of a scalar; the full theory is not linear and is not a Green's function. It is also not the programme's to write. General relativity is being formalised in Physlib, the physics library this book's Lean model imports, and the programme's GR rows will cite it there when it lands (ISS-178). This book takes gravity as physics has it and asks only how it sits in the programme's structure.
+
+## The zoom as gravity's mass?
+
+The programme's zoom assigns each level a wavenumber, $k(\sigma) = k_P/\Lambda_Z^{\sigma}$, falling by a factor $10^{3.047}$ a step from the Planck scale to the Hubble scale. If that $k$ were the mass of the field at each level, gravity included, its Yukawa range at level $\sigma$ would be the zoom's length there, and Newton's law would hold only within it. That reading is not forced by the papers, which leave the question open; but it is the natural one for a programme that says one field with one scale law runs through every level, and it is testable. It was registered before the verdicts were computed (ISS-176, commit `6f2b82af`).
+
+- **G1.** At the orbital-system level, where the planets move and Newton's inverse square is verified to high precision [@will2014confrontation], the range reaches one astronomical unit.
+- **G2.** At every level where gravity is measured, from the planets to the cosmic web, the range exceeds the bound that gravitational waves set on a graviton's mass. The third catalogue of LIGO, Virgo and KAGRA finds $m_g \le 2.42 \times 10^{-23}\,\mathrm{eV}/c^2$ [@abbott2021gwtc3tgr], a range $\hbar c/(m_g c^2)$ of more than $8 \times 10^{15}$ metres, about a light-year.
+
+## What the test found
+
+**G1 fails**, by more than nine orders of magnitude. The zoom's length at the orbital-system level is $10^{1.77}$ metres, about sixty metres; a field that massive would not reach from the Sun to the Earth. **G2 fails** at every level from the planets to the galactic halo, where the zoom's range is below the graviton bound; it is satisfied only from the galaxy clusters up, where the zoom's lengths reach $10^{17}$ metres and beyond (`cMassless`) `empirical-result`.
+
+The result says something exact about the programme's structure. Where gravity is measured it is the grammar's massless member: its $k$ is zero, not the level's. The zoom's $k(\sigma)$ therefore cannot be one field's mass at every level for every interaction. At most it is a scale attached to each level, a wavelength of that level's own responses, as the Zoom chapter found the dial's lengths to be, and gravity is the one interaction that does not take it. At the top of the dial the zoom's length becomes the Hubble length, and there it agrees with cosmology, by construction: the ladder was fitted to end there.
+
+## What the programme should say
+
+Three statements are left, each sharper than the cheatsheet's axiom.
+
+1. **Gravity is massless in the grammar.** Newton's law is the master equation's response with $k = 0$, proved; its strength $G$ and its sign are inputs.
+2. **The zoom is not a mass.** A level's $k(\sigma)$ may label the level; it cannot be the mass of the field that carries gravity there, or the planets would not orbit.
+3. **General relativity is borrowed, not derived.** The weak-field limit is the massless grammar with a tensor; the rest is Einstein's, and will be cited from Physlib, not rebuilt.
+
+That is a modest place for gravity in a programme that reaches the cosmos, and an honest one. It also shows where the programme's levels are joined by more than a dial: at the cosmic end the joint is gravity, and gravity is the one field on the dial whose mass is known to be zero.
+
+## Ledger
+
+| Claim | Label | Source |
+|---|---|---|
+| With no mass the master equation's static response is Newton's $1/r$, solving the radial Laplace equation off the origin. | `kernel-verified` | `GravityJudge.lean` |
+| With the zoom's $k(\sigma)$ as gravity's mass, its range at the orbital level would be about 60 m and below the graviton bound up to the galactic halo: where gravity is measured, its $k$ is zero, not the zoom's. | `empirical-result` | Will 2014; GWTC-3; `GravityJudge.lean` |
+
 # Quantum, Biological, and Symmetry-Broken Regimes
 
 At organism scale, the USF programme is not primarily a cosmology. It is a dynamical model of body--brain affect, using a field vocabulary to represent sub-perceptual persistence and thresholded awareness. The finite model is Hopfield-like: the system has a state vector, a coupling matrix, an energy landscape, and attractor basins. That vocabulary is familiar to physicists because it resembles spin-glass and associative-memory models. The novelty is the interpretation of the state components as affective and somatic modes `derived-under-assumptions`.
@@ -989,6 +1029,8 @@ The third decisive document would be a measured perturbation experiment at organ
 | From the Fear state no cold classical run reaches Awe, as the paper found. | `simulated` | `QuantumJudge.lean` |
 | The floors' quality factors span more than six orders of magnitude: no common response shape in scale time. | `empirical-result` | `ScaleTime.lean` |
 | The thesis as far as it is proved: the Yukawa form; memory $1/m$ at critical damping, growing as $1/m^2$; the gap closing linearly at the critical coupling. | `kernel-verified` | `Thesis.lean` |
+| With no mass the master equation's static response is Newton's $1/r$. | `kernel-verified` | `GravityJudge.lean` |
+| With the zoom's $k(\sigma)$ as gravity's mass, the planets could not orbit and the graviton bound fails up to the galactic halo: gravity's $k$ is zero, not the zoom's. | `empirical-result` | Will 2014; GWTC-3; `GravityJudge.lean` |
 
 ## The ledger against the model {.unnumbered}
 
