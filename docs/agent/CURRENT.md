@@ -6,7 +6,36 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (12 Dec 2026, the night: papers done-ish, Penrose in Lean, Geophysics complete, books stand alone)
+## Now (12 Dec 2026, the evening: three books ready, the book-gaps step, Scene tags, the kernel census)
+
+The author from 18:00 ("sat night and I'm on fire"), on main; Copilot in the foreground, runs in the background.
+
+- **READY for the author's reading (ISS-114 table):** Geophysics (C2 judged since: at 1-5 Hz the measurement works,
+  rain adds nothing beyond the seasons), Philosophy (H-AL's review triaged, re-check clean, chat sweep), Physics
+  (re-check clean; new "Response and Fluctuation": causality proved, the FDT and its violation by living matter).
+- **Complex Systems (16,500 → ~19,000 words; tests done, H-AL review next):** Early Warning in the Ice (no slowing before
+  16 abrupt warmings: noise-induced), the flock's range (massless), the turn as a wave, A Flock Without a Brain (the
+  dictator's speed and single point of failure against shared control's robustness and capture by inertia), the
+  stubbornness ladder (2% hold a flock 5% try to turn) and by size (the line sharpens: a transition), The Threshold as
+  a Pole (ca-GrQc: the first pole is a clique's), The Orchestra in the Swarm, What the Papers Contribute, Future Work.
+  Parked for a fresh session: traffic (the phantom jam) and crowds (Hajj turbulence), after reading the model papers.
+- **Formal Mathematics started (14,300 words):** What the Kernel Trusts (TTLib/Tools/Axioms.lean, on demand: K1 holds,
+  K2 fails, 40 declarations on 22 programme axioms, all labelled derived-under-assumptions; two unlisted Nonempty
+  axioms found, axioms.py fixed). Next: TTLib as the claim ledger the book asked for; a Green function that carries
+  its equation; positions against transitions.
+- **New process (HOWTO):** book-sweep (the chats against a book, Lean: `make -C sherlock book-sweep`), book-gaps (the
+  chats, the neighbours' expectations, where the book is in OpenCyc), the `{{Scene}}` tag (a book asks the USM for a
+  scene: requirement and check, `make -C sherlock scenes`).
+- **USM:** flock-sim.js (the registered rules) and `npm run check:flock`; "fly in the flock" decided; the pre-flight
+  screen and an Electron desktop shell specified (ISS-171 area), not started.
+- **Penrose index via NotebookLM's cold profile:** chapters 1-16, 22-29 answered (two asks each, session files);
+  30-34 wait for the rate limit; then merge and check pages.
+- **Waiting on the author:** the NotebookLM login (expired 22:2x; the Complex Systems review is ready to ask); the
+  reading of Geophysics, Philosophy, Physics.
+- **Next:** Complex Systems' review and gates; Formal Mathematics; the `{{Lean}}` macro and "The Book in Lean"
+  appendix; `{{Tour}}` (a tour DSL compiling to registry/tours); the pre-flight screen.
+
+## Before (12 Dec 2026, the night: papers done-ish, Penrose in Lean, Geophysics complete, books stand alone)
 
 The author from 01:00 ("go go go"), then Copilot on its own from 03:xx ("bed for me ... keep going"), on main.
 
