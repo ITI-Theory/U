@@ -14162,8 +14162,11 @@ papers; the Fractal Thesis (Books 0 to 15, three volumes); the other books; TTLi
       the TTLib filter). The splash (the author, 12 Dec 00:54: "ttlib pls for the splash"): its title is TTLib's headline,
       its paragraphs the statement and the key claims each with its computed state, its source TTLib/Programme.lean
       (generate.py `zSplash`, `zSplashTitle`; `npm run check:splash`); H-AL's two tours' splash steps rewritten for it.
-- [ ] AUTHOR (desk): *[T]-Theory: A Cultural Field Phenomenon* (Part2/book/t-theory) has no build: a book of the
-      release, or a draft?
+- [x] AUTHOR (desk): *[T]-Theory: A Cultural Field Phenomenon* (Part2/book/t-theory) has no build: a book of the
+      release, or a draft? (12 Dec, the author: "copy it to Me/ (somewhere) and then retire it". Neither: the Field
+      Realism manifesto of 28 May, overtaken and wrong for the release. Kept as written in
+      Me/archive/ITI-Theory-U/cultural-field-phenomenon-V1; retired here as Part2/book/t-theory.OBSOLETE; off
+      TTLib/Books/Works.lean (4 other books, 20 in all); TTLib/Media.lean's story dates its declaration and retirement.)
 
 ## ISS-176: The Fractal Thesis's books, written for their domains (one voice, a thesis each) — OPEN
 {{Tags area.books, area.ttlib}}

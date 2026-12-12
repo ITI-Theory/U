@@ -798,20 +798,6 @@
    "pdf": "bld/gallery/gallery-of-thoughts-a3.pdf",
    "html": null,
    "abstract": "The theory as pictures, room by room"
-  },
-  {
-   "id": "cultural",
-   "kind": "work",
-   "section": "works",
-   "slug": "cultural",
-   "title": "[T]-Theory: A Cultural Field Phenomenon",
-   "discipline": "art",
-   "level": "",
-   "doi": null,
-   "status": "not built",
-   "pdf": null,
-   "html": null,
-   "abstract": "From Tensor to Trance: The Art Programme of Soma-Field Research"
   }
  ]
 }

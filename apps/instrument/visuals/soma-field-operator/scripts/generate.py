@@ -1716,8 +1716,8 @@ def write_library() -> None:
                       "discipline": sheet.get("reader", ""), "level": sheet.get("scale", ""), "doi": e.get("doi"),
                       "status": e.get("status", ""), "pdf": f"dist/{e['file']}" if e.get("file") else None,
                       "html": f"bld/books/{b['pdf']}.html", "abstract": clean(sheet.get("prose"))[:1200]})
-    # [T]-Theory's other books (TTLib/data/works.json: the Atlas, the course, Background, the Gallery, the art
-    # programme): on their own shelf, not the Fractal Thesis's; one with no build is listed, its editions null
+    # [T]-Theory's other books (TTLib/data/works.json: the Atlas, the course, Background, the Gallery): on their own
+    # shelf, not the Fractal Thesis's; one with no build is listed, its editions null
     for w in json.loads((REPO_ROOT / "TTLib" / "data" / "works.json").read_text(encoding="utf-8")):
         items.append({"id": w["id"], "kind": "work", "section": "works", "slug": w["id"], "title": w["title"],
                       "discipline": w["kind"], "level": "", "doi": None, "status": "" if w["pdf"] else "not built",

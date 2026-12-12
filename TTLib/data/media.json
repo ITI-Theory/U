@@ -15,9 +15,10 @@
    "The T stands for Tensor. It also stands for Trance. The pun only works if the mathematics is real.",
    "state": "draft, 10 Aug 2026",
    "id": "tensor-trance"},
-  {"where": "Part2/book/t-theory/t-theory.md (cited, not copied)",
+  {"where":
+   "the art's label (docs/PRINT.md); first declared in the manifesto of 28 May 2026",
    "text": "Field Realism: the Field Realists say the field is real.",
-   "state": "written",
+   "state": "the label stands; the manifesto retired, 12 Dec 2026",
    "id": "manifesto"}],
  "story":
  [{"what":
@@ -34,6 +35,11 @@
   {"what":
    "the sticker committed: a black square, the circle defined by a white line, the thin [T], the code to GitHub; with it the label",
    "id": "sticker",
+   "evidence": "U 60110e2b",
+   "date": "2026-05-28"},
+  {"what":
+   "Field Realism declared: the manifesto [T]-Theory: A Cultural Field Phenomenon, the mark read through Da Vinci's Vitruvian Man (the brackets as the circle and the square), Tensor and Trance",
+   "id": "field-realism",
    "evidence": "U 60110e2b",
    "date": "2026-05-28"},
   {"what":
@@ -54,7 +60,12 @@
    "the sticker's code changed to t-theory.org, the drawing kept; the two marks and the labels set out; the media given one place, here",
    "id": "sticker-new-code",
    "evidence": "U 2160a975",
-   "date": "2026-12-11"}],
+   "date": "2026-12-11"},
+  {"what":
+   "the manifesto retired, kept as written in the author's archive: overtaken (the Vitruvian reading of 10 Aug, one field at every scale) and wrong for the release; Field Realism stays the art's label",
+   "id": "manifesto-retired",
+   "evidence": "chat Inbox/20261127_033130_usc_chat_model.md",
+   "date": "2026-12-12"}],
  "places":
  {"web": "https://www.t-theory.org/",
   "github-org": "https://github.com/ITI-Theory"},

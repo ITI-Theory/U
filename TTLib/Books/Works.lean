@@ -22,11 +22,11 @@ open Lean
 
 /-- What kind of book it is. -/
 inductive Kind where
-  | atlas | course | companion | gallery | art
+  | atlas | course | companion | gallery
   deriving DecidableEq, Repr
 
 def Kind.name : Kind → String
-  | .atlas => "atlas" | .course => "course" | .companion => "companion" | .gallery => "gallery" | .art => "art"
+  | .atlas => "atlas" | .course => "course" | .companion => "companion" | .gallery => "gallery"
 
 /-- A book of [T]-Theory outside the Fractal Thesis: its id, title and subtitle (its source's), its source folder, and
     where it is built (the PDF and HTML editions, `none` when it has no build). -/
@@ -49,9 +49,7 @@ def others : List Work := [
   ⟨"background", "[T]-Theory: Background", "The course's companion: what to know first", .companion,
     "books/T-Theory/background", some "bld/books/book-background.pdf", none⟩,
   ⟨"gallery", "A Gallery of Thoughts", "The theory as pictures, room by room", .gallery,
-    "Part2/book/gallery-of-thoughts", some "bld/gallery/gallery-of-thoughts-a3.pdf", none⟩,
-  ⟨"cultural", "[T]-Theory: A Cultural Field Phenomenon", "From Tensor to Trance: The Art Programme of Soma-Field Research",
-    .art, "Part2/book/t-theory", none, none⟩]
+    "Part2/book/gallery-of-thoughts", some "bld/gallery/gallery-of-thoughts-a3.pdf", none⟩]
 
 /-- No other book shares an id with another, or a folder with the Fractal Thesis's books. -/
 theorem others_distinct : (others.map (·.id)).Nodup := by decide
@@ -61,10 +59,10 @@ theorem others_distinct : (others.map (·.id)).Nodup := by decide
 /-- The counts the documents cite. -/
 def values : List Value := [
   ⟨"thesis-books", Series.books.length, "the Fractal Thesis's books, Book 0 to Book 15"⟩,
-  ⟨"other-books", others.length, "[T]-Theory's books outside the Fractal Thesis (the Atlas, the course, Background, the Gallery, the art programme)"⟩,
+  ⟨"other-books", others.length, "[T]-Theory's books outside the Fractal Thesis (the Atlas, the course, Background, the Gallery)"⟩,
   ⟨"all-books", Series.books.length + others.length, "all of [T]-Theory's books"⟩]
 
-#guard values.map (·.value) == [16, 5, 21]
+#guard values.map (·.value) == [16, 4, 20]
 
 def Work.toJson (w : Work) : Json :=
   let opt := fun (o : Option String) => (o.map Json.str).getD Json.null

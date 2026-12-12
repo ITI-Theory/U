@@ -12,8 +12,9 @@ The author, 11 Dec 2026: "have the 'media' strategy, the history, etc, sorted ..
 and the text too". Everything [T]-Theory puts into the world as a sign lives here: the two marks and where each is
 used; every sticker, label and QR code, with the address it must carry and whether it is already out in the world;
 the story of the mark, dated, each fact with its evidence; and the short texts that are printed about it. The long
-text, the Field Realism manifesto and the Vitruvian parallel, is `Part2/book/t-theory/t-theory.md`; it is cited,
-not copied. `make ttlib` writes TTLib/data/media.json; the drawings are made from it by `make -C lib/images/sticker`,
+text, the Field Realism manifesto of 28 May 2026, is retired: kept as written in the author's archive
+(`Me/archive/ITI-Theory-U/cultural-field-phenomenon-V1`), its lasting parts carried here. `make ttlib` writes
+TTLib/data/media.json; the drawings are made from it by `make -C lib/images/sticker`,
 and Sherlock checks every code against it (`make -C sherlock media`), drawing them all on one sheet.
 
 Checked here (theorems): the ids are unique; the story is in order; every asset still in use carries the web's
@@ -182,7 +183,8 @@ def texts : List Text := [
       proportion is universal. The brackets contain a tensor field to show that feeling is." },
   { id := "tensor-trance", where_ := "the colophon, after the Vitruvian text", state := "draft, 10 Aug 2026",
     text := "The T stands for Tensor. It also stands for Trance. The pun only works if the mathematics is real." },
-  { id := "manifesto", where_ := "Part2/book/t-theory/t-theory.md (cited, not copied)", state := "written",
+  { id := "manifesto", where_ := "the art's label (docs/PRINT.md); first declared in the manifesto of 28 May 2026",
+    state := "the label stands; the manifesto retired, 12 Dec 2026",
     text := "Field Realism: the Field Realists say the field is real." }]
 
 /-! ## The story -/
@@ -204,6 +206,9 @@ def story : List Moment := [
   { id := "sticker", date := (2026, 5, 28), evidence := "U 60110e2b",
     what := "the sticker committed: a black square, the circle defined by a white line, the thin [T], the code to \
       GitHub; with it the label" },
+  { id := "field-realism", date := (2026, 5, 28), evidence := "U 60110e2b",
+    what := "Field Realism declared: the manifesto [T]-Theory: A Cultural Field Phenomenon, the mark read through Da \
+      Vinci's Vitruvian Man (the brackets as the circle and the square), Tensor and Trance" },
   { id := "print-spec", date := (2026, 6, 2), evidence := "U a1011f70",
     what := "the print specification locked: covers, foil, the sticker as dust jacket (since archived; docs/PRINT.md \
       keeps its decisions)" },
@@ -213,7 +218,10 @@ def story : List Moment := [
     what := "the code to t-theory.org made; the GitHub stickers kept, printed" },
   { id := "sticker-new-code", date := (2026, 12, 11), evidence := "U 2160a975",
     what := "the sticker's code changed to t-theory.org, the drawing kept; the two marks and the labels set out; \
-      the media given one place, here" }]
+      the media given one place, here" },
+  { id := "manifesto-retired", date := (2026, 12, 12), evidence := "chat Inbox/20261127_033130_usc_chat_model.md",
+    what := "the manifesto retired, kept as written in the author's archive: overtaken (the Vitruvian reading of \
+      10 Aug, one field at every scale) and wrong for the release; Field Realism stays the art's label" }]
 
 def Moment.iso (m : Moment) : String :=
   let pad := fun (n : Nat) => if n < 10 then s!"0{n}" else toString n

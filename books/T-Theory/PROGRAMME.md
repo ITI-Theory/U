@@ -12,8 +12,7 @@
   field problem into its own discipline's language, gathered in three volumes. It is self-similar at every zoom: the
   Gateway, the volumes, the books, each book's four-page cheat sheet, each sheet's HUD.
 - **The other books** (`TTLib/Books/Works.lean`): the Field Atlas, the course (the Field Atlas textbook), Background
-  (the course's companion), the Gallery of Thoughts, and *[T]-Theory: A Cultural Field Phenomenon* (the art
-  programme). Part of [T]-Theory, not of the Fractal Thesis.
+  (the course's companion) and the Gallery of Thoughts. Part of [T]-Theory, not of the Fractal Thesis.
 - **TTLib** (the theory as a Lean library), **the Soma Machine** (USM, the theory made visible) and **Sherlock**
   (USC, the compiler that checks what the documents claim, in Lean).
 
