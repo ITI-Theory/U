@@ -14807,7 +14807,8 @@ as for every document. One book first, read by the author, then the rest.
       ("never axioms") was wrong; it rests on the named assumptions exactly where its claims say so. A check beside
       it: 20 of the 22 are listed in docs/AXIOMS.md; EmotionState.nonempty and WindingNumber.nonempty
       (paper/FieldAxioms.lean:69, 72, with CouplingMatrix, Propagator and TherapyOp's) are not: inhabitation axioms for
-      opaque types, harmless, but unlisted. To do: list them (axioms.py), and turn K2's finding into the chapter.
+      opaque types, harmless, but unlisted. Listed (22:4x): axioms.py's pattern skipped `@[instance] axiom X.nonempty` (an attribute first, a dotted name);
+      widened, docs/AXIOMS.md regenerated with all five Nonempty axioms. To do: K2's finding into the chapter.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-178: The 4D baseline: Penrose's equations in Lean, the index, the book — OPEN

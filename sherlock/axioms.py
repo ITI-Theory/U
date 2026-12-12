@@ -58,7 +58,7 @@ def main() -> int:
                      "lean": sorted(x["name"] for _, x in decls if d["name"] in (x.get("own_axioms") or []) and x["name"] != d["name"])})
     if FIELD_AXIOMS.exists():
         src = FIELD_AXIOMS.read_text(encoding="utf-8")
-        for m in re.finditer(r"^\s*axiom\s+(\w+)\b(.*?)(?=\n\s*\n|\n\s*/--|\n\s*axiom\s|\Z)", src, re.M | re.S):
+        for m in re.finditer(r"^\s*(?:@\[[^\]]*\]\s*)?axiom\s+([\w.]+)(.*?)(?=\n\s*\n|\n\s*/--|\n\s*(?:@\[[^\]]*\]\s*)?axiom\s|\Z)", src, re.M | re.S):
             line = src[: m.start()].count("\n") + 1
             rows.append({"name": m.group(1), "kind": "assumption", "module": "FieldAxioms", "file": "paper/FieldAxioms.lean",
                          "line": line, "statement": re.sub(r"\s+", " ", m.group(2)).strip(), "doc": docstring(src, line),

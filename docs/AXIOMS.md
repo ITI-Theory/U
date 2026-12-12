@@ -21,7 +21,7 @@ build.
 
 #### `SomaField.BFSS.d3brane_yang_mills`
 
-**Where:** `paper/proofs/BFSSIsomorphism.lean:199` (BFSSIsomorphism)
+**Where:** `paper/proofs/BFSSIsomorphism.lean:204` (BFSSIsomorphism)
 
 ```
 ∀ (_F : SomaField.BFSS.D3BraneField), True
@@ -35,7 +35,7 @@ build.
 
 #### `SomaField.BFSS.bfss_classical_limit`
 
-**Where:** `paper/proofs/BFSSIsomorphism.lean:204` (BFSSIsomorphism)
+**Where:** `paper/proofs/BFSSIsomorphism.lean:209` (BFSSIsomorphism)
 
 ```
 ∀ (_M₁ _M₂ : SomaField.BFSS.BFSSCortex), ∃ comm_vanishes, comm_vanishes
@@ -48,7 +48,7 @@ build.
 #### `SomaField.Variational.moduli_space_is_G2_homotopy`
 
 **Where:**
-`paper/proofs/BRECVEMAVariational.lean:111` (BRECVEMAVariational)
+`paper/proofs/BRECVEMAVariational.lean:117` (BRECVEMAVariational)
 
 ```
 ∀ (L : SomaField.Variational.NeurodynamicalLagrangian), SomaField.Variational.gauge_constraint L.coupling → (∀ (i j : Fin 8), L.coupling i j = L.coupling j i) → Matrix.trace L.coupling = 0 → ∃ f, Function.Injective f
@@ -62,7 +62,7 @@ the Lean: nothing; the model's claims: `Philosophy.ledger-40`.
 #### `USF.usf_topological_partition`
 
 **Where:**
-`paper/proofs/G2Compactification.lean:95` (G2Compactification)
+`paper/proofs/G2Compactification.lean:101` (G2Compactification)
 
 ```
 7 / 11 + 3 / 11 + 1 / 22 = 21 / 22 ∧ 7 / 11 > 0 ∧ 3 / 11 > 0 ∧ 1 / 22 > 0
@@ -74,7 +74,7 @@ the Lean: nothing; the model's claims: `Philosophy.ledger-40`.
 
 #### `SomaField.LimbicTunnel.quant_exp_1`
 
-**Where:** `paper/proofs/LimbicTunnel.lean:227` (LimbicTunnel)
+**Where:** `paper/proofs/LimbicTunnel.lean:232` (LimbicTunnel)
 
 ```
 ∀ (W : ℝ), W = 8 ∨ W = 10 ∨ W = 12 → SomaField.LimbicTunnel.classicalEscape W < SomaField.LimbicTunnel.quantumEscape W
@@ -88,7 +88,7 @@ the Lean: nothing; the model's claims: `Philosophy.ledger-27`.
 
 #### `SomaField.LocalGeometry.g2_implies_hw_compactification`
 
-**Where:** `paper/proofs/LocalGeometry.lean:69` (LocalGeometry)
+**Where:** `paper/proofs/LocalGeometry.lean:76` (LocalGeometry)
 
 ```
 ∃ hw, hw.R_c < 1
@@ -101,7 +101,7 @@ the Lean: `SomaField.LocalGeometry.brane_localisation_from_g2`, `SomaField.Local
 
 #### `SomaField.LocalGeometry.hw_zero_mode_4d_coupling`
 
-**Where:** `paper/proofs/LocalGeometry.lean:76` (LocalGeometry)
+**Where:** `paper/proofs/LocalGeometry.lean:83` (LocalGeometry)
 
 ```
 ∀ (hw : SomaField.LocalGeometry.HWCompactification), ∃ g11 > 0, SomaField.LocalGeometry.hw_4d_coupling hw g11 > 0
@@ -114,7 +114,7 @@ the Lean: `SomaField.LocalGeometry.brane_localisation_from_g2`, `USF.rs_gauge_br
 
 #### `SomaField.LocalGR.linearised_einstein`
 
-**Where:** `paper/proofs/LocalGR.lean:57` (LocalGR)
+**Where:** `paper/proofs/LocalGR.lean:64` (LocalGR)
 
 ```
 ∀ (h : SomaField.LocalGR.MetricPerturbation) (T : SomaField.LocalGR.StressEnergyTensor) (G_N : ℝ), 0 < G_N → ∃ box_h, ∃ c < 0, ∀ (μ ν : Fin 4), box_h μ ν = c * G_N * T.T μ ν
@@ -126,7 +126,7 @@ the Lean: `SomaField.LocalGeometry.brane_localisation_from_g2`, `USF.rs_gauge_br
 
 #### `SomaField.LocalGR.g2_holonomy_implies_rigid_attractor`
 
-**Where:** `paper/proofs/LocalGR.lean:65` (LocalGR)
+**Where:** `paper/proofs/LocalGR.lean:72` (LocalGR)
 
 ```
 ∃ V φ₀, SomaField.LocalGR.RigidAttractor V φ₀
@@ -139,7 +139,7 @@ the Lean: `SomaField.Cosmological.usf_equation_of_state`, `SomaField.LocalGR.g2_
 
 #### `SomaField.LocalGR.rigidAttractor_freezes_omega_lambda`
 
-**Where:** `paper/proofs/LocalGR.lean:72` (LocalGR)
+**Where:** `paper/proofs/LocalGR.lean:79` (LocalGR)
 
 ```
 ∀ {V : ℝ → ℝ} {φ₀ : ℝ}, SomaField.LocalGR.RigidAttractor V φ₀ → ∃ Ω_Λ, (∀ (z : ℝ), HasDerivAt Ω_Λ 0 z) ∧ Ω_Λ 0 = 7 / 11
@@ -153,7 +153,7 @@ the Lean: `SomaField.Cosmological.usf_equation_of_state`, `SomaField.LocalGR.g2_
 #### `SomaField.RG.calabi_yau_rg_coefficients`
 
 **Where:**
-`paper/proofs/RenormalisationGroup.lean:101` (RenormalisationGroup)
+`paper/proofs/RenormalisationGroup.lean:106` (RenormalisationGroup)
 
 ```
 ∃ sc_coeffs V φ₀, SomaField.LocalGR.RigidAttractor V φ₀ ∧ ∀ (σ : Fin 19), 1 < sc_coeffs σ
@@ -167,7 +167,7 @@ the Lean: `SomaField.Cosmological.usf_equation_of_state`, `SomaField.LocalGR.g2_
 #### `SomaField.Universal.sft_iso_modal_hott`
 
 **Where:**
-`paper/proofs/UniversalSomaticField.lean:277` (UniversalSomaticField)
+`paper/proofs/UniversalSomaticField.lean:282` (UniversalSomaticField)
 
 ```
 True
@@ -183,7 +183,7 @@ True
 #### `SomaField.Universal.sft_grounds_hoffman`
 
 **Where:**
-`paper/proofs/UniversalSomaticField.lean:287` (UniversalSomaticField)
+`paper/proofs/UniversalSomaticField.lean:292` (UniversalSomaticField)
 
 ```
 True
@@ -201,6 +201,71 @@ True
 The registry of the programme’s working hypotheses (CO-ID, THERAPY,
 METHOD, GAP, QUANT …), stated in Lean so that a claim resting on one
 names it; a lean_lib since 28 Nov.
+
+#### `EmotionState.nonempty`
+
+**Where:** `paper/FieldAxioms.lean:69` (FieldAxioms)
+
+```
+: Nonempty EmotionState
+```
+
+**Rests on it:**
+the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-18`, `Philosophy.ledger-19`.
+
+**Named in:** nothing
+
+#### `CouplingMatrix.nonempty`
+
+**Where:** `paper/FieldAxioms.lean:70` (FieldAxioms)
+
+```
+: Nonempty CouplingMatrix
+```
+
+**Rests on it:**
+the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-18`, `Philosophy.ledger-19`.
+
+**Named in:** nothing
+
+#### `Propagator.nonempty`
+
+**Where:** `paper/FieldAxioms.lean:71` (FieldAxioms)
+
+```
+: Nonempty Propagator
+```
+
+**Rests on it:**
+the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-18`, `Philosophy.ledger-19`.
+
+**Named in:** nothing
+
+#### `WindingNumber.nonempty`
+
+**Where:** `paper/FieldAxioms.lean:72` (FieldAxioms)
+
+```
+: Nonempty WindingNumber
+```
+
+**Rests on it:**
+the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-18`, `Philosophy.ledger-19`.
+
+**Named in:** nothing
+
+#### `TherapyOp.nonempty`
+
+**Where:** `paper/FieldAxioms.lean:73` (FieldAxioms)
+
+```
+: Nonempty TherapyOp
+```
+
+**Rests on it:**
+the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-18`, `Philosophy.ledger-19`.
+
+**Named in:** nothing
 
 #### `PerceptIsPropagatorPole`
 
@@ -231,7 +296,7 @@ names it; a lean_lib since 28 Nov.
 the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-16`.
 
 **Named in:**
-`books/T-Theory/formal-mathematics/book-formal-mathematics.md`, `books/T-Theory/philosophy/book-philosophy.md`
+`books/T-Theory/formal-mathematics/book-formal-mathematics.md`, `books/T-Theory/formal-mathematics/booklet-formal-mathematics-body.md`, `books/T-Theory/philosophy/book-philosophy.md`, `books/T-Theory/philosophy/booklet-philosophy-body.md`
 
 #### `AttractorIsHopfieldMinimum`
 
@@ -254,7 +319,7 @@ the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-16`.
 the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-13`, `Philosophy.ledger-17`.
 
 **Named in:**
-`books/T-Theory/formal-mathematics/book-formal-mathematics.md`, `books/T-Theory/philosophy/book-philosophy.md`
+`books/T-Theory/formal-mathematics/book-formal-mathematics.md`, `books/T-Theory/formal-mathematics/booklet-formal-mathematics-body.md`, `books/T-Theory/philosophy/book-philosophy.md`
 
 #### `TherapyIsRGFlow`
 
@@ -284,7 +349,7 @@ the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-13`,
 the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-18`.
 
 **Named in:**
-`books/T-Theory/formal-mathematics/book-formal-mathematics.md`, `books/T-Theory/philosophy/book-philosophy.md`
+`books/T-Theory/formal-mathematics/book-formal-mathematics.md`, `books/T-Theory/formal-mathematics/booklet-formal-mathematics-body.md`, `books/T-Theory/philosophy/book-philosophy.md`
 
 #### `TopologicalTraumaRequiresTopologicalIntervention`
 
@@ -397,7 +462,7 @@ the Lean: nothing; the model's claims: `Books.registry`.
 the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-22`.
 
 **Named in:**
-`books/T-Theory/formal-mathematics/book-formal-mathematics.md`, `books/T-Theory/philosophy/book-philosophy.md`, `paper/soma/mathematical-co-identification/mathematical-co-identification.md`
+`books/T-Theory/formal-mathematics/book-formal-mathematics.md`, `books/T-Theory/formal-mathematics/booklet-formal-mathematics-body.md`, `books/T-Theory/philosophy/book-philosophy.md`, `paper/soma/mathematical-co-identification/mathematical-co-identification.md`
 
 #### `HypnopompicStateOptimisesCoIdentification`
 
