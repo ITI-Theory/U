@@ -5,12 +5,12 @@
 -- Translated from registry/affidavits/g2-symmetry-breaking.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "g2-symmetry-breaking" "G2 Symmetry Breaking in the Universal Somatic Field: The Biological Emotional Attractor and Geometric Ideal" document "P24"
-  source "paper/soma/g2-symmetry-breaking/g2-symmetry-breaking.md" frozen "0963c5d6" blob "98e0bdbf9b7b0dbaf3fdce02519e8d24e5d95cbb"
+  source "paper/soma/g2-symmetry-breaking/g2-symmetry-breaking.md" frozen "6aee847e" blob "ff18aba0781847f77f00511527c0c8b6eabe7fb5"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/g2-symmetry-breaking.yaml"
 
   claim G1
     levels ["whole-brain-cemi"]
-    quote "\\|W_8\\|_F = 3.878" lines [112] kind internalArithmetic
+    quote "\\|W_8\\|_F = 3.878" lines [113] kind internalArithmetic
     finding "recomputing the Frobenius norm from the paper's own W_8 entries gives sum-of-squares 376/25 = 15.04, so ||W_8||_F = sqrt(15.04) = 3.878143886..., which rounds to 3.878, as the paper now says (||dW||_F = 1.876 is correct)"
     confirmed label kernelVerified
     template "rel-between" ["3.878143886", "3.878", "0", "0.0001"]
@@ -19,7 +19,7 @@ affidavit "g2-symmetry-breaking" "G2 Symmetry Breaking in the Universal Somatic 
 
   claim G2
     levels ["whole-brain-cemi"]
-    quote "= 0.484 \\quad (48.4\\%\\text{ symmetry broken})" lines [110] kind internalArithmetic
+    quote "= 0.484 \\quad (48.4\\%\\text{ symmetry broken})" lines [111] kind internalArithmetic
     finding "the ratio ||dW||_F/||W_8||_F computed exactly from the matrix entries is sqrt(11/47) = 0.48377945..., which rounds to 0.484 (48.4%), as stated"
     confirmed label kernelVerified
     template "rel-between" ["0.4837794468", "0.484", "0", "0.0005"]
@@ -28,7 +28,7 @@ affidavit "g2-symmetry-breaking" "G2 Symmetry Breaking in the Universal Somatic 
 
   claim G3
     levels ["whole-brain-cemi"]
-    quote "sum $48/5=9.6$ checked" lines [75] kind internalArithmetic
+    quote "sum $48/5=9.6$ checked" lines [76] kind internalArithmetic
     finding "the eight diagonal entries of W_8 (each 6/5, the self-coupling) sum to 48/5 = 9.6, as the figure caption states"
     confirmed label kernelVerified
     template "sum" ["6/5", "6/5", "6/5", "6/5", "6/5", "6/5", "6/5", "6/5", "48/5"]
@@ -37,7 +37,7 @@ affidavit "g2-symmetry-breaking" "G2 Symmetry Breaking in the Universal Somatic 
 
   claim G4
     levels ["whole-brain-cemi"]
-    quote "\\tfrac{48}{5} - \\tfrac{48}{5} = 0" lines [105] kind internalArithmetic
+    quote "\\tfrac{48}{5} - \\tfrac{48}{5} = 0" lines [106] kind internalArithmetic
     finding "tr(W_8) = 48/5 and 8*(6/5) = 48/5, so tr(dW) = tr(W_8) - 8*(6/5) = 0 exactly, confirming dW is traceless as claimed"
     confirmed label kernelVerified
     template "diff" ["48/5", "48/5", "0"]
@@ -45,7 +45,7 @@ affidavit "g2-symmetry-breaking" "G2 Symmetry Breaking in the Universal Somatic 
 
   claim G5
     levels ["whole-brain-cemi"]
-    quote "Their sum is exactly zero" lines [113, 117] kind internalArithmetic
+    quote "Their sum is exactly zero" lines [114, 118] kind internalArithmetic
     finding "the eight eigenvalues as printed (rounded to 3 d.p.) sum to -0.002, a rounding residual from rounding each eigenvalue independently; the exact sum is 0 because it equals tr(dW), which is 0 by construction (claim G4)"
     consistent label kernelVerified
     template "sum" ["0.984", "0.718", "0.591", "0.113", "-0.226", "-0.585", "-0.742", "-0.855", "-0.002"]
@@ -53,7 +53,7 @@ affidavit "g2-symmetry-breaking" "G2 Symmetry Breaking in the Universal Somatic 
 
   claim G6
     levels ["whole-brain-cemi"]
-    quote "$-0.742$, $-0.855$" lines [113, 115] kind internalArithmetic
+    quote "$-0.742$, $-0.855$" lines [114, 116] kind internalArithmetic
     finding "diagonalising dW (the paper's own matrix) gives eigenvalues -0.8545..., -0.7415..., -0.5850..., -0.2260..., 0.1134..., 0.5915..., 0.7182..., 0.9839...; the smallest magnitude (0.855) and the largest (0.984) agree with the stated eigenvalues to within 0.06%"
     confirmed label kernelVerified
     template "rel-between" ["0.85452776", "0.855", "0", "0.001"]
@@ -63,7 +63,7 @@ affidavit "g2-symmetry-breaking" "G2 Symmetry Breaking in the Universal Somatic 
 
   claim G7
     levels ["whole-brain-cemi"]
-    quote "any traceless $8\\times8$ matrix has seven independent" lines [26] kind internalCount
+    quote "any traceless $8\\times8$ matrix has seven independent" lines [27] kind internalCount
     finding "an 8x8 matrix has 8 eigenvalues; tracelessness is one linear constraint on their sum, leaving 8 - 1 = 7 independent eigenvalue directions, as claimed"
     confirmed label kernelVerified
     template "diff" ["8", "1", "7"]
@@ -71,7 +71,7 @@ affidavit "g2-symmetry-breaking" "G2 Symmetry Breaking in the Universal Somatic 
 
   claim G8
     levels ["whole-brain-cemi"] concepts ["brecvema-brain-stem", "brecvema-rhythmic-entrainment", "brecvema-evaluative-conditioning", "brecvema-contagion", "brecvema-visual-imagery", "brecvema-episodic-memory", "brecvema-musical-expectancy", "brecvema-aesthetic-judgement"]
-    quote "(BRECVEMA, eight mechanisms)" lines [40, 61, 62] kind internalCount
+    quote "(BRECVEMA, eight mechanisms)" lines [41, 62, 63] kind internalCount
     finding "the paper names exactly eight mechanisms (BrainStem, Rhythmic Entrainment, Evaluative Conditioning, Contagion, Visual Imagery, Episodic Memory, Musical Expectancy, Aesthetic Judgement), matching the 8x8 size of W_8 and the stated count"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "1", "1", "1", "8"]
@@ -80,7 +80,7 @@ affidavit "g2-symmetry-breaking" "G2 Symmetry Breaking in the Universal Somatic 
 
   claim G9
     levels ["whole-brain-cemi"]
-    quote "$$W_{G_2} = \\frac{6}{5} I_8$$" lines [73, 75] kind internalDuplicateMismatch
+    quote "$$W_{G_2} = \\frac{6}{5} I_8$$" lines [74, 76] kind internalDuplicateMismatch
     finding "the self-coupling 6/5 used to define W_{G_2} equals the 1.2 diagonal entries given for W_{G_2} in the heatmap's matrix argument"
     consistent label kernelVerified
     template "eq" ["6/5", "1.2"]
@@ -88,7 +88,7 @@ affidavit "g2-symmetry-breaking" "G2 Symmetry Breaking in the Universal Somatic 
 
   claim G10
     levels ["whole-brain-cemi"] concepts ["brecvema-musical-expectancy", "brecvema-aesthetic-judgement"]
-    quote "\\delta W_{ME,AJ} = +0.7" lines [98, 128] kind internalDuplicateMismatch
+    quote "\\delta W_{ME,AJ} = +0.7" lines [99, 136] kind internalDuplicateMismatch
     finding "the ME-AJ coupling is quoted twice: $+7/10$ in the coupling table and $+0.7$ in the physical-interpretation list; the two agree exactly"
     consistent label kernelVerified
     template "eq" ["7/10", "0.7"]
