@@ -715,9 +715,17 @@ Lean proves the kernel's two defining properties before the data are read: its r
 
 **C1 fails.** Only 172 of the 1,095 days pass the correlation threshold `empirical-result`. **C2 and C3 fail**: the kernel's best memory is four days and its coefficient has the expected sign, but it scores worse than no rain at all, and same-day rain scores better than both `empirical-result`. **C4 holds, emptily**: the kernel's prediction error for 2023 is smaller than no rain's by 0.06 per cent, which is no information `empirical-result`. The reason is in one number: on the days that count, $\delta v/v$ scatters by 0.44 per cent, about ten times the size of a hydrological signal (`cBand`) `empirical-result`. The measurement did not resolve the crust's speed from day to day.
 
+## In the right band
+
+The first test failed for a reason the registration named in advance, so the second was registered before its waveforms were fetched, in the band where hydrological signals are published (ISS-176, commit `ed653d7d`). The same station's high-rate channels were filtered to 1 to 5 Hz, which samples the upper kilometre or so of the crust, where rain's water goes; only the four hours after midnight were used, when traffic and machinery are quietest; each day's correlations were stacked with the two days either side, as is usual for $\delta v/v$; and the coda was taken between 4 and 20 seconds. The models and thresholds were C's, except that the Akaike criterion counted one effective day in five, because neighbouring five-day stacks share four of their days. One deviation was recorded before the run: the station's high-rate channels turned out to record 200 samples a second, not 100, and were decimated to the same 20.
+
+**C1 now holds.** 1,020 of the 1,095 nights pass the correlation threshold, and on them $\delta v/v$ scatters by 0.13 per cent, under a third of the low band's scatter `empirical-result`. The instrument works. **C2, C3 and C4 still fail.** The best kernel has the expected sign, rain lowering the speed, and a long memory of 134 days, but it improves on no rain by only 2.9 in the Akaike criterion, against the 10 registered; it beats same-day rain by 3.9; and fitted on 2021 and 2022 it predicts 2023 slightly worse than the seasons alone `empirical-result`. The record and its judge (`TTLib.Books.Geophysics.Coda2`, `C2Judge`) prove each verdict from the numbers.
+
 ## What the result means
 
-This is a failure of the instrument as registered, not of the crust or the kernel, and the registration said in advance that it might be: a band of 0.1 to 0.4 Hz samples the crust kilometres deep, below the shallow water that rain reaches, and one station's daily correlations at those periods are noisy. The published hydrological signals are measured at one to a few hertz, from many days or many station pairs stacked. The book records the null as it is, and the test as the next one to register in the right band: the same station's 100-sample-per-second channels, 1 to 5 Hz, with the same models and thresholds. Until then the programme's memory kernel has a measurable form in the crust and a proved shape, and no measured time.
+The excuse is gone, and that is the result. In the band where the method is known to work, at a station where it does work, rain adds nothing to the crust's speed that the seasons do not already carry. The 134-day memory the fit prefers is itself close to a season, which suggests that whatever slow loading the crust feels here, snowmelt, groundwater or temperature, is already in the seasonal terms, and that the daily rain at Glarus is the wrong source for it `interpretive`. Published hydrological signals come from sites with shallow, responsive water tables and from many station pairs stacked; one station on Alpine rock may simply not have one.
+
+For the programme the outcome is clean. Its memory kernel has a proved shape in the crust (`CKernel`) and a measurement that resolves the crust's speed to about a tenth of a per cent; the particular source it was registered against, rain, does not drive that speed at this station beyond the seasons. The kernel's time in the crust remains unmeasured, and the next test is a different source, not a different band.
 
 # Geological Memory, Inversion, and Tests
 
@@ -894,7 +902,8 @@ The geological soma, then, is not a final doctrine. It is an invitation to make 
 The tests this book has registered, run and recorded leave a short list of the next ones, each chosen because it could
 come out against the programme:
 
-- **The crust's memory in the right band.** Chapter C's protocol on CH.WGT's 100-sample-per-second channels, 1 to 5 Hz.
+- **The crust's memory, another source.** Chapter C's protocol at 1 to 5 Hz, against a source the crust is known to
+  feel: a station on a shallow aquifer with its groundwater level, or the seasons' snowmelt measured, not modelled.
 - **Aftershocks in space, resolved.** Chapter A's comparison on a relocated catalogue, or on sequences large enough
   for their tails to count.
 - **The crust's operator.** Surface-wave dispersion between many station pairs, inverted for the layered crust that
@@ -964,6 +973,8 @@ Nothing in that example makes the planet conscious, and the book claims nothing 
 | C0: the memory kernel's response to a day's rain is zero before the rain and falls by $e^{-1/\tau}$ each day after it. | `kernel-verified` | `TTLib.Books.Geophysics.CKernel`; chapter "The Crust's Memory, Measured" |
 | C1, C2 and C3 fail: 172 of 1,095 days pass; rain with memory does not beat no rain or same-day rain. C4 holds emptily (0.06%). | `empirical-result` | Registered, commit `4bd53660`; [@sens2006passive]; chapter "The Crust's Memory, Measured" |
 | At 0.1-0.4 Hz one station's daily $\delta v/v$ scatters by 0.44%, about ten times a hydrological signal: the band, not the crust. | `empirical-result` | Chapter "The Crust's Memory, Measured" |
+| At 1-5 Hz the measurement works (C1 holds: 1,020 of 1,095 nights kept, $\delta v/v$ scattering 0.13%). | `empirical-result` | Registered, commit `ed653d7d`; chapter "The Crust's Memory, Measured" |
+| C2, C3 and C4 fail at 1-5 Hz as well: rain adds 2.9 in AIC beyond the seasons and predicts 2023 no better than none. The band was not the reason. | `empirical-result` | Chapter "The Crust's Memory, Measured"; `Geophysics.C2Judge` |
 | A0: a Yukawa areal density puts $2\pi e^{-r/\lambda}$ in the ring at distance $r$: its epicentral distances are exponential. | `kernel-verified` | `TTLib.Books.Geophysics.AJudge`; chapter "Aftershocks in Space" |
 | A1 fails by 0.19 in AIC against a power law, no evidence either way, on 88 aftershocks; the Yukawa range, 0.55 km, is the catalogue's resolution. | `empirical-result` | Registered, commit `4ea6c83d`; [@felzer2006decay]; chapter "Aftershocks in Space" |
 | S1 holds: with the completeness magnitude by $b$-value stability, Switzerland's $b$ (0.943) is above the first test's. | `empirical-result` | Registered, commit `dff47425`; chapter "How Much the Verdicts Depend on the Protocol" |

@@ -13,6 +13,7 @@ import TTLib.Books.Geophysics.WJudge
 import TTLib.Books.Geophysics.EJudge
 import TTLib.Books.Geophysics.CKernel
 import TTLib.Books.Geophysics.CJudge
+import TTLib.Books.Geophysics.C2Judge
 import TTLib.Books.Geophysics.AJudge
 
 /-!
@@ -23,7 +24,7 @@ programme's Lean as stated there (`type_of%`), or to the books' common claims; o
 readings, hypotheses and sourced results the model does not record.
 
 Source: `books/T-Theory/geophysics/book-geophysics.md`. Cites, no longer reprints: P16, P11, P1, P3, P20 and the
-seismic-propagation anchor paper (P4's claims). Its own tests: `Geophysics.Formal`, `Geophysics.Data`, `Geophysics.NoiseJudge`, `Geophysics.Protocol`, `Geophysics.GapJudge`, `Geophysics.KJudge`, `Geophysics.WJudge`, `Geophysics.EJudge`, `Geophysics.CKernel`, `Geophysics.CJudge`, `Geophysics.AJudge`.
+seismic-propagation anchor paper (P4's claims). Its own tests: `Geophysics.Formal`, `Geophysics.Data`, `Geophysics.NoiseJudge`, `Geophysics.Protocol`, `Geophysics.GapJudge`, `Geophysics.KJudge`, `Geophysics.WJudge`, `Geophysics.EJudge`, `Geophysics.CKernel`, `Geophysics.CJudge`, `Geophysics.C2Judge`, `Geophysics.AJudge`.
 -/
 
 namespace TTLib.Books.Geophysics
@@ -214,6 +215,8 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], CKernel.cDecay),
    ([empiricalResult], CJudge.cC4),
    ([empiricalResult], CJudge.cBand),
+   ([empiricalResult], C2Judge.cC1),
+   ([empiricalResult], C2Judge.cCrust),
    ([kernelVerified], AJudge.cRing),
    ([empiricalResult], AJudge.cUndecided),
    ([empiricalResult], Protocol.cS1),
@@ -233,7 +236,8 @@ def ledger : List (List Label × Claim) :=
     `cP1Fails` and `cS3Stability`). The papers are cited, not reprinted: their claims are theirs. -/
 def claims : List Claim :=
   ledger.map (·.2) ++ [Data.cP1, Protocol.cS3, NoiseJudge.cAcausalFlat, GapJudge.cG1, GapJudge.cG2,
-    KJudge.cK1, KJudge.cK2, WJudge.cW1, CJudge.cC1, CJudge.cC2, CJudge.cC3, AJudge.cA1]
+    KJudge.cK1, KJudge.cK2, WJudge.cW1, CJudge.cC1, CJudge.cC2, CJudge.cC3, C2Judge.cC2, C2Judge.cC3,
+    C2Judge.cC4, AJudge.cA1]
 
 #status claims
 
