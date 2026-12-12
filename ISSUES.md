@@ -6535,7 +6535,9 @@ corrected in them; (6) its own text, the cheatsheet included and the papers' ins
 (the page count is the printer's); (7) H-AL has reviewed it (its PDF in the theory notebook; three questions:
 overstated, the chats' uncovered, an expert's missing) and each finding is triaged (the author, 15:0x-15:1x: "get HAL
 to suggest new geo content && to review what you already did ... we update the system as we go"). H-AL advises; the
-author's reading signs off. Geophysics is the pilot (HOWTO hal).
+author's reading signs off. Geophysics is the pilot (HOWTO hal). A fourth question, bold: the golden nugget and new
+chapter titles (the author, 15:18: "be bold, think big ... did we miss the golden nugget"). It is feedback, not a
+test: "the only check is that we asked and considered".
 
 | Book | Own words (12 Dec) | Stubs | State |
 |---|---|---|---|
