@@ -14581,6 +14581,23 @@ as for every document. One book first, read by the author, then the rest.
       below 0.5 (not adiabatic); Q2b, at tau = 100 it is at least 0.9 (the adiabatic theorem's regime). The script
       books/T-Theory/physics/q_contrast.py writes TTLib/Books/Physics/Quantum.lean; the verdicts Lean's
       (QuantumJudge.lean); a failed one reported as failed. Finite-size scaling stays open.
+- [ ] Philosophy: H-AL's review (12 Dec; answers private, Me/notebooklm/hal-answers/2026-12-12-philosophy-q*.md),
+      triaged. Q1 (overstates): the Physics findings carried in (the zoom, the memory time, the quantum contrast, the
+      sky; ledger row 24). Q2 (the chats not covered) and Q3 (what an expert expects), checked against the book
+      (grep): absent were Varela and the five modes (the chats of 6-7 Dec, ISS-160), Whitehead's process philosophy,
+      predictive processing, epistemic against ontic structural realism, Searle, Lakatos, Craver. TAKEN IN (12 Dec
+      18:4x, Copilot): ch. 15, structural realism divided (Worrall; Ladyman and Ross: the programme needs relata),
+      Whitehead and Griffin's compound individuals, predictive processing (Clark, Hohwy, Friston, Seth; the Hopfield
+      landscape is no generative model; the bridge open), Searle (the Chinese Room is chapter 11's point; biological
+      naturalism agrees on the substrate, not the Russellian step); ch. 16, first-person method (Varela; DES's five;
+      the Soma Machine an externalisation instrument, ISS-160's decision); ch. 17, Craver's mutual manipulability as
+      the field's test; ch. 18, "The programme in Lakatos's terms" (the core corroborated where it predicts little that
+      is new, the belt's novel predictions mostly refuted; the registry the guard). Nine references, DOIs checked at
+      Crossref. ELSEWHERE: Q3's tests: SubjectsJudge is the book's Subjects.lean already; W8 against Cowen and
+      Keltner's emotion maps (the Neuroscience book, registered there first); hysteresis at anaesthesia (Complex
+      Systems, the clinical books); structure-mapping over ancient texts (future work). DECLINED: Q4's golden nugget as
+      stated ("non-computable topological causal curvature": an overclaim the claim discipline exists to stop); its
+      sound part, a level is a subject when it reads a sign of itself, is ch. 15's boundary criterion already.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-178: The 4D baseline: Penrose's equations in Lean, the index, the book — OPEN
