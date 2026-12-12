@@ -19,6 +19,7 @@ import TTLib.Books.Physics.ScaleTime
 import TTLib.Books.Physics.Thesis
 import TTLib.Books.Physics.Running
 import TTLib.Books.Physics.GravityJudge
+import TTLib.Books.Physics.ScalingJudge
 
 /-!
 # Physics · the Fractal Thesis's physics book
@@ -199,6 +200,7 @@ def ledger : List (List Label × Claim) :=
    ([simulated], QuantumJudge.cQ2a),
    ([simulated], QuantumJudge.cBasin),
    ([simulated], QuantumJudge.cFear),
+   ([simulated], ScalingJudge.cClassical),
    ([empiricalResult], ScaleTime.cSpan),
    ([kernelVerified], Thesis.cThesis),
    ([kernelVerified], GravityJudge.cNewton),
@@ -211,7 +213,8 @@ def ledger : List (List Label × Claim) :=
 def claims : List Claim :=
   ledger.map (·.2) ++ [SkyJudge.cP1Desi, SkyJudge.cP1LB2, SkyJudge.cP2Pact, SkyJudge.cP2Desi, SkyJudge.cP3DM,
     SkyJudge.cP3B, SkyJudge.cP4b, ZoomJudge.cZ1, ZoomJudge.cZ2, ZoomJudge.cZ3,
-    QuantumJudge.cQ1, QuantumJudge.cQ2b, ScaleTime.cS1, ScaleTime.cS2, GravityJudge.cG1, GravityJudge.cG2] ++ Papers.P1.claims ++ Papers.P2.claims ++ Papers.P20.claims ++ Papers.P11.claims ++ Papers.P21.claims ++
+    QuantumJudge.cQ1, QuantumJudge.cQ2b, ScaleTime.cS1, ScaleTime.cS2, GravityJudge.cG1, GravityJudge.cG2,
+    ScalingJudge.cF1, ScalingJudge.cF2] ++ Papers.P1.claims ++ Papers.P2.claims ++ Papers.P20.claims ++ Papers.P11.claims ++ Papers.P21.claims ++
   Papers.P22.claims ++ Papers.P24.claims ++ Papers.P14.claims ++ Papers.P15.claims
 
 #status claims

@@ -373,6 +373,10 @@ of a state space, not as a diagnosis.
    narrowing late in the anneal is that degeneracy opening, not a tunnelling bottleneck. A slower anneal ends in
    the Awe basin with probability 0.88 (total time 10) and 0.9999 (100), and in the 24-state ground space with 0.46
    and 0.83 (TTLib: `TTLib.Books.Physics.Landscape`, `QuantumJudge`).
+   **At scale (added December 2026; registered before it was run).** On 18 random Hopfield landscapes of 6, 8 and
+   10 modes, with this paper's anneal (total time 10) and Langevin dynamics started alike from random bitstrings,
+   the classical runs end in the ground state more often than the anneal on every landscape (mean 0.86, 0.68, 0.86
+   against 0.30, 0.31, 0.25): no advantage at any size tested (`TTLib.Books.Physics.ScalingJudge`).
 
 ## Pre-Registered Hardening Protocol — Completed (May 2026)
 

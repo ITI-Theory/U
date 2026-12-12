@@ -626,7 +626,7 @@ A slow anneal ends in the Awe basin with certainty; what it does not quite do in
 
 Read with matched starts, QUANT-EXP-1 shows three ordinary things, each worth knowing. A landscape with a strong barrier traps cold local dynamics in whichever basin it starts in. A transverse-field anneal, which starts spread over every state, is never trapped, because it never starts in a basin. And a slow anneal finds the lowest basin, as the adiabatic theorem says it must. None of these is a reachability advantage of quantum over classical dynamics: the comparison that showed one compared a trapped start with a spread one.
 
-What would show one is the comparison the paper's own limitations name: the anneal against classical simulated annealing, or against Langevin dynamics from the same spread of starts, at equal cost, on landscapes of growing size. That is the finite-size scaling the chapter "What Would Count as Progress" asked for, and it remains open `open-hypothesis`. Until it is done, the quantum paper's result is a property of its starting states, and the paper says so (its limitations, item 6, corrected with this chapter's numbers).
+What would show one is the comparison the paper's own limitations name: the anneal against classical simulated annealing, or against Langevin dynamics from the same spread of starts, at equal cost, on landscapes of growing size. That is the finite-size scaling the chapter "What Would Count as Progress" asked for; the next chapter runs it. Until it is done, the quantum paper's result is a property of its starting states, and the paper says so (its limitations, item 6, corrected with this chapter's numbers).
 
 ## Ledger
 
@@ -636,6 +636,36 @@ What would show one is the comparison the paper's own limitations name: the anne
 | The minimum energy $-2.3$ is held by 24 states with Awe and Grief on; the Awe state alone is at $-2.0$. | `kernel-verified` | `Landscape.lean` |
 | From a random bitstring, cold classical runs reach Awe in 46 of 64 seeds; from Fear, in none. | `simulated` | `QuantumJudge.lean` |
 | At the paper's total time the anneal ends in the ground space with probability 0.17; at 100, in the Awe basin with 0.9999. | `simulated` | `QuantumJudge.lean` |
+
+# QUANT-EXP-1 at Scale
+
+The previous chapter ended on the comparison the quantum paper's own limitations name and do not make: the anneal against classical dynamics started alike, on landscapes of growing size. Eight qubits are one instance; a claim about reachability is a claim about how it scales. This chapter makes that comparison. It was registered before anything was run (ISS-176, commit `c5869f58`) and is decided in Lean (`TTLib.Books.Physics.ScalingJudge`).
+
+## The protocol
+
+The landscapes are random Hopfield instances, the same kind of energy function as the paper's: $n$ modes, couplings drawn uniformly between $-1$ and $1$, biases between 0 and 1, six landscapes at each of $n = 6$, $8$ and $10$. On each, two dynamics are run with the paper's own methods. The anneal starts in the uniform superposition and moves the Hamiltonian from the transverse field to the landscape over a total time of 10; its score $P_Q$ is the final probability of the ground state. The classical runs are the paper's low-noise Langevin dynamics, started from 64 random bitstrings, which is what the anneal's starting state gives when measured; their score $P_C$ is the fraction that end in the ground state. Two predictions were registered. **F1**: the anneal's advantage, the mean of $P_Q - P_C$, is positive at every size and grows from six modes to ten. **F2**: at ten modes the anneal wins on at least half the landscapes.
+
+## What the runs found
+
+| Modes | Anneal, mean $P_Q$ | Classical, mean $P_C$ | Landscapes the anneal wins |
+|---|---|---|---|
+| 6 | 0.30 | 0.86 | 0 of 6 |
+| 8 | 0.31 | 0.68 | 0 of 6 |
+| 10 | 0.25 | 0.86 | 0 of 6 |
+
+**F1 fails and F2 fails.** On every one of the eighteen landscapes, the classical runs end in the ground state more often than the anneal, and the anneal's advantage is negative at every size, with no trend towards zero (`cClassical`) `simulated`. A cold, local, classical dynamics started at random finds the lowest basin of a random Hopfield landscape most of the time; an anneal of this duration finds it a third of the time or less.
+
+## What the result means
+
+Two readings must be kept apart. The first is about quantum annealing in general, and this chapter says nothing about it: a longer anneal, a better schedule or a different driver can do much better, and the literature on quantum annealing is a literature about exactly those choices. The second is about the programme's claim, which is specific: that the anneal *reaches basins that cold classical dynamics cannot*. With the two dynamics started alike, at the paper's settings, on landscapes of the paper's kind, the reverse holds at every size tested. The previous chapter found the contrast to belong to the starting states on the paper's own landscape; this one finds that on random landscapes, started alike, classical dynamics is the more reliable of the two.
+
+So the quantum chapter of the programme should be rewritten around what remains true: an exact simulation of a small transverse-field anneal on an affective energy landscape, a teaching instrument for the idea of tunnelling, and no evidence of an advantage. The quantum paper's limitations now say so, with these numbers.
+
+## Ledger
+
+| Claim | Label | Source |
+|---|---|---|
+| On 18 random landscapes of 6, 8 and 10 modes, cold classical runs from random starts end in the ground state more often than the anneal on every one; its advantage is negative at every size. | `simulated` | `ScalingJudge.lean` |
 
 # Scale Time: One Shape at Every Floor?
 
@@ -1027,6 +1057,7 @@ The third decisive document would be a measured perturbation experiment at organ
 | At the paper's total time the anneal ends in the ground space with probability below one half: it is not adiabatic. | `simulated` | `QuantumJudge.lean` |
 | A slower anneal ends more in the Awe basin (0.41, 0.88, 0.9999 at total times 1, 10, 100); from a random bitstring, cold classical runs reach Awe in 46 of 64 seeds. | `simulated` | `QuantumJudge.lean` |
 | From the Fear state no cold classical run reaches Awe, as the paper found. | `simulated` | `QuantumJudge.lean` |
+| On 18 random landscapes of 6-10 modes, classical runs from random starts beat the anneal on every one. | `simulated` | `ScalingJudge.lean` |
 | The floors' quality factors span more than six orders of magnitude: no common response shape in scale time. | `empirical-result` | `ScaleTime.lean` |
 | The thesis as far as it is proved: the Yukawa form; memory $1/m$ at critical damping, growing as $1/m^2$; the gap closing linearly at the critical coupling. | `kernel-verified` | `Thesis.lean` |
 | With no mass the master equation's static response is Newton's $1/r$. | `kernel-verified` | `GravityJudge.lean` |
