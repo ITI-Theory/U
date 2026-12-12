@@ -2,7 +2,7 @@
 
 ## 1. Dimensional bookkeeping
 
-![Figure T4.1 — The programme's bookkeeping split M4 × P3 × L1 × C3 totals eleven dimensions but is not a physical compactification by itself.](figures/theory/T4_1_dimension_blocks.png){width=92%}
+![Figure T4.1 — The programme's bookkeeping split M4 × P3 × L1 × C3 totals {{Val dimensions | form=word}} dimensions but is not a physical compactification by itself.](figures/theory/T4_1_dimension_blocks.png){width=92%}
 
 A dimension is an independent coordinate needed to specify position in a chosen space. Ordinary spacetime in general relativity is four-dimensional: three spatial coordinates plus one time coordinate. String theory and M-theory use additional dimensions because the consistency of their extended objects and supersymmetries demands more coordinates in the underlying mathematical theory. The textbook baseline is separate from the programme's dimensional budget; see Penrose 2004, chs. 31 and 32 for the standard string/M-theory entry points.
 
@@ -86,7 +86,7 @@ The Fano plane in the figure is a mnemonic, not a proof. A proof defines the oct
 
 There are three distinct uses of compactification language in the surrounding work. The first is standard physics: extra dimensions are compact, and their geometry determines lower-dimensional spectra and interactions. The second is the P21/P22 sector budget: fractions of an eleven-part decomposition are compared with cosmological density parameters. The third is the P24 fold from an eight-mode matrix toward seven independent symmetry-breaking directions.
 
-Keeping the readings separate avoids a false syllogism. It would be wrong to argue that because M-theory has eleven dimensions and the programme has an eleven-part count, the programme has derived M-theory. It would also be wrong to dismiss all comparisons because one reading is not a complete compactification. Each claim gets its own test: Kaluza-Klein spectra for physical compactification, Planck comparison and redshift behaviour for dark-sector fractions, and matrix/data re-estimation for the gauge fold. [derived-under-assumptions; open-hypothesis]
+Keeping the readings separate avoids a false syllogism. It would be wrong to argue that because M-theory has {{Val m-theory-dimensions | form=word}} dimensions and the programme has an eleven-part count, the programme has derived M-theory. It would also be wrong to dismiss all comparisons because one reading is not a complete compactification. Each claim gets its own test: Kaluza-Klein spectra for physical compactification, Planck comparison and redshift behaviour for dark-sector fractions, and matrix/data re-estimation for the gauge fold. [derived-under-assumptions; open-hypothesis]
 
 ## 8. The eight-to-seven fold
 

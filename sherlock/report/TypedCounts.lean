@@ -6,6 +6,7 @@ Authors: Alistair Johnson
 import TTLib.Concepts.Scale
 import TTLib.Concepts.Modes
 import TTLib.Papers.Registry
+import TTLib.Programme
 
 /-!
 # Typed counts, decided against TTLib (ISS-141 box 17)
@@ -23,18 +24,20 @@ open Lean TTLib
 "400 steps" of a simulation or the "120 orders of magnitude" of the cosmological-constant problem are other
 quantities). -/
 def totals : List (List String × Nat × String × Nat × Nat) :=
-  let v (id : String) := ((values ++ Papers.values).find? (·.id == id)).map (·.value) |>.getD 0
+  let v (id : String) := ((values ++ Papers.values ++ Programme.values).find? (·.id == id)).map (·.value) |>.getD 0
   [ (["level", "levels", "scale levels", "scale-levels", "scale level"], v "levels", "levels", 15, 25),
     (["step", "steps"], v "steps", "steps", 15, 24),
     (["decades", "orders of magnitude"], v "decades", "decades", 50, 70),
     (["papers"], v "programme-papers", "programme-papers", 20, 40),
-    (["modes"], Mode.all.length, "the modes (TTLib/Concepts/Modes.lean)", 6, 9) ]
+    (["modes"], Mode.all.length, "the modes (TTLib/Concepts/Modes.lean)", 6, 9),
+    (["dimensions"], v "dimensions", "dimensions", 9, 12) ]
 
 /-- Other models' totals TTLib knows: the River Film's seven modes (`Mode.riverFilm`), the Field Atlas's thirty-one
 levels (registry/models/atlas-31). A count equal to one of these is that model's, typed. -/
 def otherModels : List (String × Nat × String) :=
   [("modes", Mode.riverFilm.length, "the River Film's modes (Mode.riverFilm)"),
-   ("levels", 31, "the Field Atlas's levels (atlas-31)"), ("level", 31, "the Field Atlas's levels (atlas-31)")]
+   ("levels", 31, "the Field Atlas's levels (atlas-31)"), ("level", 31, "the Field Atlas's levels (atlas-31)"),
+   ("dimensions", 10, "string theory's ten, eleven less the circle (Chapters.MTheoryWeb, `dim .heteroticE8`)")]
 
 /-- Counts read and accepted (file, the typed words, why): another quantity than the model's. -/
 def accepted : List (String × String × String) :=
@@ -46,12 +49,29 @@ def accepted : List (String × String × String) :=
       "describes a finding: P19, P20, P21 counted 20, P11 and the Lean 21"),
    ("paper/soma/sherlock-compiler/sherlock-compiler.md", "24 papers",
       "SH1's run over the programme of 12 October 2026 (dated in its abstract and its size paragraph)"),
+   ("Part2/book/field-atlas-textbook/chapters/13-eleven-dimensions.md", "Eleven Dimensions",
+      "the chapter's title, the topic's name (its prose cites the values)"),
+   ("Part2/book/field-atlas/theory/4-eleven-dimensions-m-theory.md", "Eleven dimensions",
+      "the chapter's title, the topic's name (its prose cites the values)"),
+   ("paper/soma/compose-once-play-live/compose-once-play-live.md", "thirteen movements",
+      "the carving's result for one score, not a model's total"),
+   ("paper/soma/dark-matter-spatial-vacuum/dark-matter-spatial-vacuum.md", "five sectors",
+      "the observed energy budget's sectors, measured fractions side by side"),
+   ("paper/soma/sherlock-compiler/sherlock-compiler.md", "15 domain books",
+      "SH1's run over the programme of 12 October 2026 (dated in the sentence)"),
+   ("books/T-Theory/formal-mathematics/book-formal-mathematics.md", "twenty-scale",
+      "history: what the prose called it until 9 Dec (dated in the sentence)"),
+   ("books/T-Theory/formal-mathematics/book-formal-mathematics.md", "Nineteen scale",
+      "the count a theorem proves (field_layer types), not the dial's total"),
+   ("Part2/book/field-atlas-textbook/chapters/13-eleven-dimensions.md", "eleven sectors",
+      "the false syllogism the chapter quotes in order to refute it"),
+   ("Part2/book/gallery-of-thoughts/rooms/08-fifteen-books.md", "fifteen domain books",
+      "history: the books of 8 and 9 August 2026 (dated in the sentence)"),
    ("books/T-Theory/social-science/book-social-science.md", "23 papers",
       "Concepts in interaction, the Phil. Trans. B theme issue (Borghi et al. 2023), not the programme")]
 
 /-- The words TTLib has no value for yet, when they are counted as totals: candidates. -/
-def candidates : List (String × Nat) := [("books", 12), ("scales", 15), ("scale", 15), ("dimensions", 10),
-  ("sectors", 4), ("movements", 10)]
+def candidates : List (String × Nat) := [("books", 12), ("scales", 15), ("scale", 15), ("sectors", 4), ("movements", 10)]
 
 #eval show IO Unit from do
   let top ← IO.Process.output { cmd := "git", args := #["rev-parse", "--show-toplevel"] }
@@ -75,13 +95,15 @@ def candidates : List (String × Nat) := [("books", 12), ("scales", 15), ("scale
       if let some (_, _, which) := otherModels.find? (fun (w, k, _) => w == noun && k == n) then
         out := out.push s!"{at_}: info: \"{get "typed"}\" is {which}: name the model, cite it once TTLib holds it"
         continue
+      -- an accepted reading first: a title's count is a name, right or not
+      if accepted.any (fun (f, t, _) => f == get "file" && t == get "typed") then
+        out := out.push s!"{at_}: info: \"{get "typed"}\" accepted (sherlock/report/TypedCounts.lean, `accepted`)"
+        continue
       -- papers: the programme's 26, or 27 with the checker's own (SH1), are both TTLib's
       let ok := n == want || (id == "programme-papers" && n == want + 1)
       if ok then
         warns := warns + 1
         out := out.push s!"{at_}: warning: \"{get "typed"}\" is right but typed: cite TTLib ({id})"
-      else if accepted.any (fun (f, t, _) => f == get "file" && t == get "typed") then
-        out := out.push s!"{at_}: info: \"{get "typed"}\" accepted (sherlock/report/TypedCounts.lean, `accepted`)"
       else if dated then
         out := out.push s!"{at_}: info: \"{get "typed"}\" in a dated sentence: that time's count (TTLib's today is {want})"
       else if model then
@@ -90,6 +112,9 @@ def candidates : List (String × Nat) := [("books", 12), ("scales", 15), ("scale
         errs := errs + 1
         out := out.push s!"{at_}: error: \"{get "typed"}\": TTLib has {want} ({id})"
     | none =>
+      if accepted.any (fun (f, t, _) => f == get "file" && t == get "typed") then
+        out := out.push s!"{at_}: info: \"{get "typed"}\" accepted (sherlock/report/TypedCounts.lean, `accepted`)"
+        continue
       if let some (_, least) := candidates.find? (·.1 == noun) then
         if n ≥ least then
           cands := cands + 1

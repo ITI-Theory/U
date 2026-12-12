@@ -49,7 +49,7 @@ that its definitions are empirically adequate; `derived-under-assumptions`, a re
 ask in which file, from which assumptions.
 
 **The reader's contract:** a chain of increasingly risky extensions (the Hopfield model, the quantum simulation,
-eleven dimensions, cosmology, $G_2$), each inheriting the risks before it. A good programme degrades gracefully:
+{{Val dimensions | form=word}} dimensions, cosmology, $G_2$), each inheriting the risks before it. A good programme degrades gracefully:
 the cosmology may fail and the organism model survive. The book is modular because the evidence is; claims about
 trauma, consciousness and neurodivergence are mechanisms under investigation, never treatment advice.
 
@@ -172,7 +172,7 @@ operator class, a spectral property, an energy functional or a reconstruction th
 
 - **The Soma-Field:** an effective model, affective states in a Hopfield landscape
 - **Quantum Topology and Trauma:** QUANT-EXP-1, an exact eight-qubit simulation of barrier traversal `simulated`
-- **The Universal Somatic Field** and its **zoomable** form: the response formalism lifted to eleven dimensions
+- **The Universal Somatic Field** and its **zoomable** form: the response formalism lifted to {{Val dimensions | form=word}} dimensions
   and {{Val levels | form=word}} levels
 - **The Cosmological Constant** and **Dark Matter as the Spatial Vacuum:** the dark-sector accounting
 - **$G_2$ Symmetry Breaking:** a traceless decomposition, 48.4 per cent model-specific `kernel-verified`

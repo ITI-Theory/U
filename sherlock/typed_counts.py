@@ -27,7 +27,8 @@ NUMBER = r"(?P<n>\d{1,3}|(?:twenty|thirty|forty|fifty|sixty)(?:-(?:one|two|three
          r"seventeen|eighteen|nineteen|twenty)"
 NOUN = r"(?P<noun>levels?|scales?|steps|scale[- ]levels|decades|orders of magnitude|sectors|paths|papers|modes|books|" \
        r"dimensions|movements|equations)"
-COUNT = re.compile(r"(?<![\w.$\\{/-])" + NUMBER + r"(?:[- ]|\s+)" + r"(?:(?:named|scale|emotional|affective|domain)\s+)?"
+# not after ":" either: a cross-reference label (@ch:eleven-dimensions) is an identifier, not prose
+COUNT = re.compile(r"(?<![\w.$\\{/:-])" + NUMBER + r"(?:[- ]|\s+)" + r"(?:(?:named|scale|emotional|affective|domain)\s+)?"
                    + NOUN + r"\b", re.I)
 MODEL = re.compile(r"Field Atlas|the Atlas|Atlas's|catalogue|canonical|branch|River Film|BRECVEMA|BFSS|M-theory|"
                    r"heptad|the film|the paper's|of P\d+|Penrose", re.I)

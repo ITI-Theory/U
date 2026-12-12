@@ -134,7 +134,7 @@ The compactification picture has a similar base-case structure. The programme wr
 
 {{Eq eleven-parts | punct=","; where=none}}
 
-{{Visualize | propagators-compactification-and-derivation | type-decomposition:soma | whole="$M_{11}$"; parts="$M_4$=4, $P_3$=3, $L_1$=1, $C_3$=3"; expect_total=11 }} The eleven dimensions of the equation above by their parts: spacetime $M_4$, the propagator $P_3$, the limbic axis $L_1$, and the cortex $C_3$. The program checked that they add up to 11.
+{{Visualize | propagators-compactification-and-derivation | type-decomposition:soma | whole="$M_{11}$"; parts="$M_4$=4, $P_3$=3, $L_1$=1, $C_3$=3"; expect_total=11 }} The {{Val dimensions | form=word}} dimensions of the equation above by their parts: spacetime $M_4$, the propagator $P_3$, the limbic axis $L_1$, and the cortex $C_3$. The program checked that they add up to 11.
 
 with $P_3$ a propagator sector, $L_1$ a limbic axis, and $C_3$ a cortical or information sector. In Lean these are products of simple types, with maps `toMTheory` and `fromMTheory` proving a round-trip. This is useful because it prevents casual dimension drift. It also exposes the precise shortage: a type product is not a compact Riemannian 7-manifold with $G_2$ holonomy, a spectrum, moduli stabilisation, and low-energy physics `kernel-verified`.
 

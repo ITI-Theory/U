@@ -77,7 +77,7 @@ structure used throughout the USF programme
 [@johnson2026usf; @johnson2026cosconst].
 
 The total vacuum energy is $\rho_\text{vac} = k^2_\text{cosm}\,\Phi_0^2/M_\text{Pl}^2$,
-distributed among the 11 dimensions by the block decomposition of $\Phi_{MN}$:
+distributed among the {{Val dimensions}} dimensions by the block decomposition of $\Phi_{MN}$:
 $$\Phi_{MN} = \begin{pmatrix}
   \Phi_{00} & \Phi_{0i} & \Phi_{0a} \\
   \Phi_{i0} & \Phi_{ij} & \Phi_{ia} \\

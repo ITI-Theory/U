@@ -39,7 +39,7 @@ The ideas [T]-Theory adds: the field and its dimensions, the zoom across scales,
 function (the physics chapter's first entry).
 
 **In [T]-Theory.** The Universal Somatic Field: one master equation of that kind, read at every scale, on
-eleven dimensions decomposed as $4 + 3 + 1 + 3$, spacetime, the propagator, the limbic dimension and cortex
+{{Val dimensions | form=word}} dimensions decomposed as $4 + 3 + 1 + 3$, spacetime, the propagator, the limbic dimension and cortex
 [@P20]. The cosmology paper counts the same eleven as $7 + 3 + 1$: seven compact, three spatial, one of time
 [@P21].
 

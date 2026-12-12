@@ -83,4 +83,15 @@ def toJson : Json :=
     ("papers", Papers.registry.length),
     ("thesisBooks", Books.Series.books.length)]
 
+/-- The counts the documents cite, never typed: the dimensions of the eleven, summed from their parts
+    (`Chapters.MTheoryWeb.tDims`; `{{Val dimensions | form=word}}`), and M-theory's (`Chapters.MTheoryWeb.dim .m11`;
+    `{{Val m-theory-dimensions | form=word}}`). The same number, two facts: a sentence about M-theory cites M-theory's,
+    and `Chapters.MTheoryWeb.t_to_m` proves the two equal. -/
+def values : List Value :=
+  [⟨"dimensions", Chapters.MTheoryWeb.tDims.sum,
+    "the dimensions of the eleven: spacetime 4, the field 3, the limbic axis 1, the mind 3"⟩,
+   ⟨"m-theory-dimensions", Chapters.MTheoryWeb.dim .m11, "M-theory's dimensions"⟩]
+
+#guard values.map (·.value) == [11, 11]
+
 end TTLib.Programme

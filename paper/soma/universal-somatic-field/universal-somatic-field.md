@@ -154,11 +154,11 @@ in the model. One equation form. {{Val levels | form=Word}} scale levels.
 ## The Decomposition
 
 The Universal Somatic Field decomposes the configuration space of any physical
-system into four canonical subspaces, totalling 11 dimensions:
+system into four canonical subspaces, totalling {{Val dimensions}} dimensions:
 
 $$M_{11} = \underbrace{M_4}_{\text{Spacetime}} \times \underbrace{P_3}_{\text{Propagator}} \times \underbrace{L_1}_{\text{Limbic}} \times \underbrace{C_3}_{\text{Cortex}}$$
 
-{{Visualize | the-decomposition | type-decomposition:soma | whole="$\mathcal{M}_{11}$"; parts="$M_4$ spacetime=4, $P_3$ propagator=3, $L_1$ limbic=1, $C_3$ cortex=3"; expect_total=11 }} The eleven dimensions of the equation above by their parts, each as wide as its dimension: spacetime $M_4$, the propagator $P_3$, the limbic axis $L_1$ and the cortex $C_3$. The program checks that they add up to 11.
+{{Visualize | the-decomposition | type-decomposition:soma | whole="$\mathcal{M}_{11}$"; parts="$M_4$ spacetime=4, $P_3$ propagator=3, $L_1$ limbic=1, $C_3$ cortex=3"; expect_total=11 }} The {{Val dimensions | form=word}} dimensions of the equation above by their parts, each as wide as its dimension: spacetime $M_4$, the propagator $P_3$, the limbic axis $L_1$ and the cortex $C_3$. The program checks that they add up to 11.
 
 | Subspace | Dim | Physical role | Mathematical role |
 |---|---|---|---|

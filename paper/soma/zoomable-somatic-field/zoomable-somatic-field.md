@@ -232,7 +232,7 @@ in interaction with its environment. We decompose $\mathcal{M}_{11}$ as:
 
 $$\mathcal{M}_{11} = \underbrace{M_4}_{\text{Spacetime}} \times \underbrace{P_3}_{\text{Propagator}} \times \underbrace{L_1}_{\text{Limbic}} \times \underbrace{C_3}_{\text{Cortex}} \tag{5}$$
 
-{{Visualize | decomposition | type-decomposition:soma | whole="$\mathcal{M}_{11}$"; parts="$M_4$ spacetime=4, $P_3$ propagator=3, $L_1$ limbic=1, $C_3$ cortex=3"; expect_total=11 }} The eleven dimensions of equation (5) by their parts, each as wide as its dimension: spacetime $M_4$, the propagator $P_3$, the limbic axis $L_1$ and the cortex $C_3$. The program checks that they add up to 11.
+{{Visualize | decomposition | type-decomposition:soma | whole="$\mathcal{M}_{11}$"; parts="$M_4$ spacetime=4, $P_3$ propagator=3, $L_1$ limbic=1, $C_3$ cortex=3"; expect_total=11 }} The {{Val dimensions | form=word}} dimensions of equation (5) by their parts, each as wide as its dimension: spacetime $M_4$, the propagator $P_3$, the limbic axis $L_1$ and the cortex $C_3$. The program checks that they add up to 11.
 
 The four subspaces are:
 
@@ -841,7 +841,7 @@ condition is met dynamically is an empirical question.
 **Same as always.** The gravitational wave propagator at Scale 20 is formally
 identical to the Coulomb propagator at Scale 3 (both are $1/r$ forms of
 equation (1) with $k=0$) and to the synaptic transfer function at Scale 5.
-One equation. Twenty-one scales.
+One equation. {{Val levels | form=Word}} scales.
 
 ## The Cosmic Energy Ledger
 

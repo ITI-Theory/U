@@ -26,7 +26,7 @@ order; the correction is open (the method registers the flat closure, $15/22$, f
 # I · The Master Field Equation
 
 The Universal Somatic Field is governed by a single structural equation — the
-Green's function of a tensor field whose eleven dimensions implement heterotic M-theory's structure, bottom up.
+Green's function of a tensor field whose {{Val dimensions | form=word}} dimensions implement heterotic M-theory's structure, bottom up.
 
 **Stationary form** ($k$ a wavenumber: oscillating floors):
 $$(\nabla^2 + k^2)\,G(x,x') = -\delta^3(x-x')$$

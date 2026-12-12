@@ -108,7 +108,7 @@ documented in the Open Research Problems section of the zUSF paper.
 
 # The 11-Dimensional Derivation
 
-The eleven dimensions are not imported from M-theory.  They are derived by
+The {{Val dimensions | form=word}} dimensions are not imported from M-theory.  They are derived by
 counting the minimum degrees of freedom of a system that is simultaneously:
 
 1. **Physical** — occupying spacetime (4 dimensions: 3 spatial + time)
@@ -121,7 +121,7 @@ counting the minimum degrees of freedom of a system that is simultaneously:
 
 This gives $4 + 3 + 1 + 3 = 11$.
 
-The isomorphism to M-theory's eleven dimensions is a theorem.  The seven
+The isomorphism to M-theory's {{Val m-theory-dimensions | form=word}} dimensions is a theorem.  The seven
 compact dimensions in M-theory correspond to the seven non-spacetime
 dimensions in this derivation: the three field-propagator dimensions
 (encoding the BRECVEMA mechanisms in the biological case, and the gauge

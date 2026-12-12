@@ -78,4 +78,17 @@
   "meaning": "all of [T]-Theory's books",
   "id": "all-books",
   "Word": "Twenty",
-  "Title": "Twenty"}]
+  "Title": "Twenty"},
+ {"word": "eleven",
+  "value": 11,
+  "meaning":
+  "the dimensions of the eleven: spacetime 4, the field 3, the limbic axis 1, the mind 3",
+  "id": "dimensions",
+  "Word": "Eleven",
+  "Title": "Eleven"},
+ {"word": "eleven",
+  "value": 11,
+  "meaning": "M-theory's dimensions",
+  "id": "m-theory-dimensions",
+  "Word": "Eleven",
+  "Title": "Eleven"}]
