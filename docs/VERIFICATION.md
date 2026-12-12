@@ -21,7 +21,7 @@ by `lib/format/model.lua`. Nothing here is typed.
 
 ## The papers
 
-233 claims: 161 kernel-verified, 0 derived under assumptions, 0
+235 claims: 163 kernel-verified, 0 derived under assumptions, 0
 frontier, 42 open, 30 refuted, 0 inconsistent.
 
 ### What the model refutes
@@ -127,7 +127,7 @@ Lean, or weaken the label); *contradicted*, a claim the model refutes.
 | Economics          | 20   | 20    | 0           | 0          | 0        | 0            |
 | FormalMathematics  | 22   | 20    | 0           | 2          | 0        | 0            |
 | Gateway            | 20   | 19    | 0           | 1          | 0        | 0            |
-| Geophysics         | 20   | 16    | 0           | 4          | 0        | 0            |
+| Geophysics         | 40   | 36    | 0           | 4          | 0        | 0            |
 | Law                | 24   | 23    | 0           | 1          | 0        | 0            |
 | MusicArts          | 20   | 19    | 0           | 1          | 0        | 0            |
 | Neuroscience       | 20   | 17    | 0           | 3          | 0        | 0            |
@@ -138,7 +138,7 @@ Lean, or weaken the label); *contradicted*, a claim the model refutes.
 | SocialScience      | 19   | 19    | 0           | 0          | 0        | 0            |
 | Course             | 76   | 52    | 0           | 24         | 0        | 0            |
 | Atlas              | 146  | 111   | 0           | 35         | 0        | 0            |
-| **All**            | 603  | 524   | 0           | 79         | 0        | 0            |
+| **All**            | 623  | 544   | 0           | 79         | 0        | 0            |
 
 ## Reproducing it
 

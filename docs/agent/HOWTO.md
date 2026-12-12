@@ -103,7 +103,8 @@ under `TTLib/Equations/` (its LaTeX, its symbols with their meanings, its defaul
 Lean that holds it), listed in `TTLib/Equations.lean`'s `catalogue`. `make ttlib` builds it and writes the library's
 published data, `TTLib/data/equations.json` (commit it; `make ttlib-check` fails when it is stale). A paper, book or
 registry YAML cites it: `{{Eq id}}` alone in its paragraph is the display with its "where ..." text; parameters
-`case=`, `where="..."` (the document's own text; `where=none` drops it), `tag=`, `punct=","`; inside a sentence or a
+`case=`, `where="..."` (the document's own text; `where=none` drops it), `tag=`, `punct=","`, `label=eq:...` (a
+pandoc-crossref label, so `@eq:...` still refers to it; not with `tag=`); inside a sentence or a
 table cell it is the equation inline; in YAML `equation: '{{Eq id}}'`. `python sherlock/equations.py ttlib`: the
 copies written out that should cite, the own texts against the symbols, and the census of the equations shared by
 two or more files (bld/sherlock/equations-census.md). Notation: vectors bold (`\mathbf{e}`), matrices and scalars
@@ -117,7 +118,10 @@ The same for a count and a date: `{{Val levels | form=word}}` ("twenty-one"; `TT
 `{{When sherlock-built}}` ("October 2026"; `form=day` "11 October 2026", `form=year`): an event of the programme's
 history, in `TTLib/History/Events.lean` with its evidence (a commit; Lean checks, as it reads the file, that the
 commit exists and carries the date). A document never retypes a count or a dated event; to add one, add it there and
-run `make ttlib`. The layout of the library and what goes where: TTLib/README.md; the rules: docs/LEAN.md.
+run `make ttlib`. The dimensions: `{{Val dimensions}}` (the eleven, 4 + 3 + 1 + 3) and `{{Val m-theory-dimensions}}`
+(M-theory's): equal numbers, two facts; a sentence about M-theory cites M-theory's. The Gateway's doors: `{{Doors}}`,
+alone in its paragraph (TTLib/Books/Doors.lean: each domain book's reader, question and equation or tagline, from its
+sheet). The layout of the library and what goes where: TTLib/README.md; the rules: docs/LEAN.md.
 
 ## app: run and test the Soma Machine
 
