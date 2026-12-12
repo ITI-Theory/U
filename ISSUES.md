@@ -14769,6 +14769,18 @@ as for every document. One book first, read by the author, then the rest.
       noise falls as independent averaging (x >= 1/2). Caveat, in the book: time was not rescaled with the block, so
       "irrelevant" is not earned; the next test to register rescales time (a block's step ~ l^z birds' steps).
       "The flock renormalised", in A Flock Without a Brain.
+      REGISTERED (12 Dec 23:4x, Copilot, before any code is written; the author, 23:40: "CS caveat, look at now?").
+      Complex Systems, the flock renormalised on its own clock: does the block rule survive when time is rescaled with
+      the block? The same ten flocks as R1-R3 (flock_rg.py's simulation, seeds 0-9, unchanged), the same blocks, headings
+      and drives. A block b birds in size is sqrt(b) birds across; its step is tau_b = b^(z/2) birds' steps, for two
+      dynamic exponents fixed now: z = 1 (ballistic, a wave: tau = 1, 2, 4, 8) and z = 2 (diffusive, as a flock without
+      inertia should be: tau = 1, 4, 16, 64). For each start step t of the record with t + tau inside it, the block's
+      turn is its heading's change from t to t + tau (wrapped), fitted through the origin against its drive at t: the
+      coupling a_b, the noise sigma_b, R^2_b, per z. T0, a check: at b = 1, tau = 1 the fit equals R1-R3's (same flocks).
+      T1 (the rule survives on the diffusive clock): with z = 2, R^2_16 >= R^2_1 / 2 and a_16 >= 0.25. T2 (on the
+      ballistic clock): the same with z = 1. T3 (to the largest block): with z = 2, a_64 >= 0.25. Criteria on the means
+      over seeds. The script books/T-Theory/complex-systems/flock_rg_clock.py writes
+      TTLib/Books/ComplexSystems/RGClock.lean; the verdicts Lean's (RGClockJudge.lean); a failed one reported as failed.
       (12 Dec 21:0x, Copilot) Judged (PoleJudge.lean): P1 refuted (T_sim 0.14 against 1/lambda_B 0.0225, six times off);
       P2 passes nominally (1/lambda_A 0.0219); what holds: T_sim more than five times the first pole and within 15% of
       1/<k> (0.155). N 4,158, edges 13,422, clustering 0.557. A diagnostic after the verdict, labelled so in the book:
