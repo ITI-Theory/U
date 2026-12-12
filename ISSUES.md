@@ -14125,8 +14125,9 @@ Soon page for two weeks; January at the earliest.
       copilot start` can run the same checks headless. Estimate (Copilot, 22:1x): the screen in today's app through
       the bridge, half a day (most probes exist: /usage, /live/state, /obs; Web MIDI and enumerateDevices in the
       browser; new: /preflight, the config file, the login button, the screen); the desktop shell 2-4 days (packaging
-      the bridge the fiddly part); Steam 1-2 weeks, later. The shell: Tauri if Windows first (WebView2 is Chromium),
-      Electron if the Mac matters early (WebKit has no Web MIDI).
+      the bridge the fiddly part); Steam 1-2 weeks, later. The shell: Electron (the author, 22:3x: "isnt that what vscode
+      uses?": yes; one Chromium everywhere, Web MIDI and WebGL as today, Node for the bridge, the logins and the devices;
+      about 150-200 MB). Tauri the lighter alternative on Windows only (WebView2 is Chromium; macOS WebKit has no Web MIDI).
 - [ ] Bundled: a portable Neovim with the USC plugin (apps/nvim), a bash on Windows (Linux and the Steam Deck have
       one), the bridge's Python (or the bridge ported); MOTHER's SHELL works out of the box.
 - [ ] MOTHER's engine is a setting: Sherlock only (offline, no language model) by default, or the user's own key or
