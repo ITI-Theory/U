@@ -14373,6 +14373,11 @@ as for every document. One book first, read by the author, then the rest.
       "The Zoom: Is the Ladder Geometric?" (after "The Sky's Verdict"): the dial is where physics found structure,
       unevenly (the desert, 17 decades in one step); the repair is a level-dependent step, a beta function. Ledger 30
       agree. Physics 16,500 words.
+      (12 Dec 14:xx, Copilot) Theory, no registered test (none honest): "Memory Near a Transition" (Slowing.lean): the
+      damped slow mode's rate a root of r^2 - gamma r + m^2, bounded m^2/gamma..2m^2/gamma, equal to m at critical
+      damping (the cheatsheet's tau_m = 1/(kv) is that special case), r/m^2 -> 1/gamma as m -> 0 (critical slowing
+      down, z = 2, mean-field model A; hohenberg1977dynamic). Handed on as a prediction for the clinical and psychiatric
+      books: autocorrelation time rises before a threshold (scheffer2009early). Ledger 34 agree. 17,600 words.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-178: The 4D baseline: Penrose's equations in Lean, the index, the book — OPEN
