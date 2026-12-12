@@ -42,6 +42,9 @@ can no longer reload: README.md, "AI sessions".
   chats); what the chats discussed that it does not cover; what an expert in the field expects that is missing; and a bold one, the golden nugget and new chapter titles.
   Feedback, not a test: the check is that we asked and considered. The answers to Me/notebooklm/hal-answers/<date>-<book>-q*.md; each finding triaged (fixed, registered as a test, or
   declined with the reason) in ISS-176. HAL advises; it does not sign off.
+  Before a review, refresh the notebook's sources the book's papers come from (the pilot found H-AL quoting Dist's
+  cheatsheet PDF of 13 Aug, long corrected at source). H-AL also answered an earlier conversation's question once:
+  begin each question "A new question, about one source only: <title>". Check every finding against the files.
 - **H-AL can be wrong** about the code (it said cymatics uses an AnalyserNode; it does not): check what it says
   against the files before acting on it.
 

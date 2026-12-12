@@ -14281,6 +14281,25 @@ as for every document. One book first, read by the author, then the rest.
             "same operator at every scale" corrected: the same grammar, the level's own operator. Next to register: a
             dispersion curve (FTAN) and attenuation from the same noise.
             K, W and E done: Geophysics' thesis-length chapters complete.
+      - [ ] H-AL's review, the pilot (12 Dec 15:1x-15:5x; ISS-114 point 7; answers private, Me/notebooklm/hal-answers/
+            2026-12-12-geophysics-q*.md). Triaged:
+            FIXED: the appended paper soma-geophysics overstated what the chapters refute (its "identification is
+            exact", "not an analogy"; b and the gap; WKB): corrected in its voice, with a "Tested Since" section. The
+            "b = 1 derived, not empirically fitted" and "geologic memory = Hopfield pattern" lines H-AL quoted are in
+            Dist's cheatsheet PDF of 13 Aug, corrected at source on 29 Nov (db050b07): rebuilt at release; the theory
+            notebook's stale sources (that PDF, the 1 Dec omnibus) to refresh before the next review.
+            DECLINED: the 3D Glarus terrain (the app's, not the book's); "Kramers explains Omori" and "WKB makes the
+            magnitude law" (not the papers' claims: H-AL overreached).
+            TO REGISTER (new chapters, in H-AL's and Copilot's order): (1) THE GOLDEN NUGGET (Q3 and Q4 both rank it
+            first): coda-wave interferometry, the crust's velocity change dv/v from the same noise as chapter N, its
+            memory measured. An M4 (Elm 2020) is likely too small for a co-seismic drop; the strong Swiss signal is
+            dv/v's delayed response to rain and groundwater (Sens-Schoenfelder and Wegler 2006): dv/v = rain * an
+            exponential kernel, tau fitted, against a no-memory and a logarithmic model; SED noise and MeteoSwiss
+            data, public. (2) Space-time ETAS: chapter K's named next test, and soma-geophysics' prediction 3, the
+            aftershocks' spatial Yukawa decay, on the Swiss catalogue. (3) Folding: Biot's buckling law (fold
+            wavelength from layer thickness and viscosity contrast) against measured Alpine folds; the G2 reading
+            interpretive. (4) The Klöntalersee, a registered field protocol for a temporary station on the delta
+            (AUTHOR, the desk: he camps there). (5) The muscle-twitch metaphor quoted in "Living, Not Thinking".
       (11 Dec 22:5x, Copilot) S, N and G done, each registered before it was run, decided in Lean (Protocol, NoiseJudge,
       GapJudge): S1, S2 hold, S3 refuted; N1-N3 hold (2.73 km/s, one-sided); G1, G2 refuted (the predicted direction,
       not significant). The outlook "Living, Not Thinking" ends the conclusion. The book: 36 ledger rows agree, 0
