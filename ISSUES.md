@@ -6520,6 +6520,44 @@ The READMEs (five in .github-private, two in .github):
 (9 Dec, the end-of-night review) The October date passed with these boxes open; the release is now Release 3.0,
 the big bang (ISS-132, which this issue feeds), and the open boxes below are its release steps.
 
+**The waterfall (12 Dec 14:5x; the author: "i think we have all this, really just turning it now into waterfall"; "by
+done, that doesnt mean frozen ... books is UAT and dev.. (and uat of sherlock)"; "line count is the honest added
+value, page count is for the printers/lulu"; order "i really dont care, so long as its efficient").**
+
+*Done* means ready to use, not frozen. The papers are done when a book can start from them; a book that finds an issue
+in a paper or in Sherlock is their UAT, and the fix goes back to the source (ISS-130's way) before the book is done.
+
+A book is *dev-done* (before the author reads it) when: (1) no "Reading <paper>" stub is left, each paper argued in the
+book's own chapters and printed in its appendix; (2) its thesis is a TTLib claim and its Lean ledger has 0
+contradicted, 0 unbacked; (3) each honest test is registered before it is run and decided in Lean, a failure reported
+as one; (4) the gates pass: its affidavit, typed counts, the PDF, the citations; (5) what it found in the papers is
+corrected in them; (6) its own text, the cheatsheet included and the papers' inserts excluded, is 60,000-80,000 words
+(the page count is the printer's).
+
+| Book | Own words (12 Dec) | Stubs | State |
+|---|---|---|---|
+| Geophysics | 27,000 | 0 | (1)-(4) met; (5) to check; (6) short |
+| Philosophy | 95,000 | 0 | gates to run |
+| Physics | 18,600 | 9 | under way (ISS-176) |
+| Complex Systems | 12,600 | 7 | |
+| Formal Mathematics | 14,400 | 6 | |
+| Computer Science | 13,600 | 6 | |
+| Neuroscience | 12,300 | 5 | |
+| Clinical Psychology | 16,700 | 8 | |
+| Psychiatry and ASD | 17,200 | 7 | |
+| Music and Arts | 16,900 | 5 | |
+| Social Science | 17,500 | 6 | |
+| Law | 17,700 | 6 | |
+| PPE | 16,900 | 7 | |
+| Economics | 16,300 | 6 | |
+| Gateway | 12,900 | 3 | last (its frame done) |
+
+The order: the books one by one, each correcting its papers; the papers' last boxes (ISS-177, ISS-174); USC's release
+subset (ISS-141: TTLib closed, the SpaceTime clash, the public library, the comments, typed constants; the DSL,
+Moriarty, the Cyc functor, controlled English and the binary after the release); the USM's release subset (ISS-160,
+ISS-150, ISS-155, ISS-117, ISS-170, ISS-168, ISS-097; the audio, ISS-118/120/164, the author's in Live); the full
+rebuild and every gate; the author's reading; the steps below. Builds run in the background while the writing goes on.
+
 Author, 16 Oct 17:40: the current epic is the release of [T]-Theory, on or by 21.10.2026, Zenodo
 included. The printed books available online where needed, not necessarily bought yet, at 0%
 commission. "It's doable, easily."
