@@ -2547,7 +2547,10 @@
     "concept": ""},
    {"tex": "\\Delta V", "meaning": "the barrier's height", "concept": ""},
    {"tex": "D", "meaning": "the noise strength", "concept": ""}],
-  "sources": [{"document": "P10"}, {"document": "booklet"}],
+  "sources":
+  [{"document": "P10"},
+   {"document": "booklet"},
+   {"baseline": "Kramers (1940)"}],
   "prose":
   "The time to leave a basin grows exponentially with the barrier: a deep pattern holds.",
   "name": "Kramers' mean escape time from a basin",
@@ -2557,7 +2560,7 @@
   "family": "hopfield",
   "difference": "",
   "cases": [],
-  "baseline": "Kramers (1940)"},
+  "baseline": ""},
  {"where":
   "where $\\hat{H}$ is the Hamiltonian, $t$ is time, and $\\hbar$ is the reduced Planck constant.",
   "tex": "U(t) = e^{-i\\hat{H}t/\\hbar}",
@@ -2578,7 +2581,7 @@
   [{"tex": "e^{-i\\hat{H}(-i\\tau)/\\hbar} = e^{-\\hat{H}\\tau/\\hbar}",
     "id": "wick",
     "condition": "t \\to -i\\tau"}],
-  "baseline": "penrose-21-schroedinger-equation"},
+  "baseline": "penrose-22-unitary-evolution"},
  {"where":
   "where $W_0$ is the neurotypical coupling, $W_{\\text{trauma}}$ is the modified coupling, and $f(\\tau_d)$ is the developmental weight.",
   "tex":

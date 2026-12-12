@@ -541,6 +541,51 @@ Three things follow, each checked in Lean against the runs' record. The coupling
 
 The result sharpens the programme's nucleation claim instead of retiring it. Barrier crossing is a model of when faults fail: of rates, waiting times and their sensitivity to noise and loading. The magnitude law comes from interaction: from how stress passes between parts of a fault system. A programme that wants its WKB action to matter for earthquakes should therefore state it as a correction to nucleation rates inside an interacting network, compared against rate-and-state and ETAS, and not as a source of the Gutenberg-Richter law. The labels are `simulated` for the runs and `interpretive` for this reading of them; the lattice is small, its boundaries open, its escape rate a chosen constant, and its event size a count of failures rather than a moment. Those are the limits of a first synthetic test, and stating them is what makes it one.
 
+# Nucleation and Aftershocks: Kramers Against Rate-and-State
+
+The synthetic chapter ended with an instruction: state barrier crossing as a correction to nucleation rates, and compare it with rate-and-state friction and with the branching models of seismicity. This chapter does both, first on paper, where the comparison can be proved, then on the Swiss catalogue, where it can fail. Everything in it was registered before it was computed (commit `af07e746`).
+
+## Two laws for the same moment
+
+Rate-and-state friction gives seismology its standard account of what a sudden stress change does to the rate of earthquakes. Dieterich [-@dieterich1994constitutive] showed that a population of faults, each nucleating according to laboratory friction, answers a stress step $\Delta\tau$ with a seismicity rate
+
+$$R(t) = \frac{r}{1 - \left(1 - e^{-\Delta\tau/A\sigma}\right) e^{-t/t_a}},$$
+
+where $r$ is the background rate, $A\sigma$ the direct effect of friction times the normal stress, and $t_a$ the duration of the aftershock sequence. The programme's account of nucleation is Kramers' [@kramers1940]: a state escapes over a barrier at a rate that grows exponentially as the barrier falls, so lowering it by $\Delta\tau$ multiplies the rate by $e^{\Delta\tau/D}$, with $D$ the noise.
+
+Three things about the two laws are proved in Lean (`TTLib.Books.Geophysics.KJudge`), for all values of their parameters.
+
+- **K0a.** At the moment of the step the two jumps agree: Dieterich's rate at $t = 0$ is exactly Kramers' with $D = A\sigma$, and the two agree only when the noise is $A\sigma$ `kernel-verified`. The programme's barrier noise, which it had left as a free effective temperature, is thereby identified with a quantity measured in the laboratory.
+- **K0b.** Kramers' rate with the barrier held low is the same at every later time; Dieterich's falls `kernel-verified`. The decay of an aftershock sequence is therefore not a property of barrier crossing at all. It comes from the barrier's recovery, which rate-and-state describes with its state variable and the programme's picture does not contain.
+- **K0c.** Dieterich's rate never exceeds $r(1 + t_a/t)$ `kernel-verified`. That is Omori's law with $p = 1$ [@omori1894on; @utsu1961statistical], here as a bound that follows from the friction law, not a fit.
+
+Read together, the three say where barrier crossing fits. It is right about the instant of a stress change, and right in a way that names its noise. It is silent about what happens next, which is the larger part of what aftershocks are.
+
+## The registered test
+
+The Swiss catalogue of the earlier chapters supplies the sequences. Its events at $M \ge 1.6$, chapter G's completeness level, number 2,660. A mainshock is an event of $M_L \ge 3.5$ that does not itself follow a larger event within 10 kilometres and 30 days. Its aftershocks are the events at $M \ge 1.6$ within 10 kilometres of it and between 0.01 and 100 days after it.
+
+- **K1.** Stacking all the sequences, the Omori-Utsu law $n(t) = K/(t + c)^p$ fitted by maximum likelihood [@ogata1983estimation] gives a $p$ whose 95 per cent interval, from 1,000 bootstrap resamples of the mainshocks, contains 1, rate-and-state's value.
+- **K2.** A temporal ETAS model [@ogata1988statistical] fitted by maximum likelihood to the whole catalogue has a finite branching ratio, below 1 and within 0.15 of the clustered fraction chapter G found by a different method.
+
+The analysis is `books/T-Theory/geophysics/k_aftershocks.py`; it writes its record into Lean, and the verdicts are decided there.
+
+## What the test found
+
+The catalogue holds 31 mainshocks, from $M_L$ 3.5 to 4.7, with 218 aftershocks between them: most sequences are small, and four of them, in 2013, 2017, 2019 and 2020, hold more than half of all the aftershocks. Stacked, the sequences fit the Omori-Utsu law with $c = 0.009$ days, about thirteen minutes, and $p = 0.85$.
+
+**K1 fails, narrowly.** The 95 per cent interval for $p$ runs from 0.69 to 0.99. It stops just short of 1.
+
+**K2 fails.** The ETAS fit puts about 31 per cent of the catalogue in its background and the rest in triggered cascades, with a productivity exponent $\alpha = 1.20$ and an Omori exponent $p = 0.87$. With $p$ below 1 the triggering kernel has no finite integral, so the branching ratio the registration defined is infinite, and the comparison with chapter G's 45 per cent cannot be made. Lean decides this from the fitted $p$ itself, not from the script's report of it.
+
+What holds is the shared finding of both fits: the Swiss sequences decay more slowly than $1/t$ `empirical-result`. The stacked law's whole interval lies below 1, and the ETAS exponent, fitted to every event rather than to the 31 sequences, lies below 1 as well.
+
+## What the result means
+
+The test refutes neither rate-and-state friction nor barrier crossing; it refutes the simplest version of their prediction for this catalogue. K0c bounds the decay of one sequence produced by one stress step on a population of identical faults. A real sequence is many steps on many different faults, and a catalogue the size of Switzerland, read in time alone, also overlaps sequences that have nothing to do with one another. Both effects are known to flatten the apparent decay, and either could give $p$ below 1 without any failure of the friction law `interpretive`. Separating them needs a spatial ETAS model and sequence-by-sequence fits, and the largest Swiss sequences are big enough for that. That is the next test to register.
+
+For the thesis the result is sharper than the earlier claim it replaces. The programme said barrier crossing explains nucleation and aftershocks. The proved part says it explains the jump and names its noise, $D = A\sigma$, and does not explain the decay. The measured part says the Swiss decay is slower than the simplest friction law allows, so neither picture alone describes the country's aftershocks. Both statements can be checked by anyone with the catalogue and the code, and one of them by anyone with Lean.
+
 # Geological Memory, Inversion, and Tests
 
 Geologists have always worked with memory. A bedding plane, an unconformity, a metamorphic fabric, a fault gouge, a pseudotachylyte vein, a coral terrace, a displaced channel, a turbidite, a varve, a speleothem, a thermochronological age, a palaeomagnetic direction, a cosmogenic exposure date: each is a present trace from which a past state is inferred. Seismologists do the same with waveforms. A seismogram is not the earthquake; it is the medium's recorded response to the earthquake. Geophysics is therefore already an art of reading memory through a propagator.
@@ -757,6 +802,10 @@ Nothing in that example makes the planet conscious, and the book claims nothing 
 | N3 holds: the arrival grows with the stack; the side without an arrival does not. | `empirical-result` | Chapter "Green's Functions from Swiss Noise" |
 | The arrival travels at 2.7 to 2.8 km/s, a Rayleigh wave in the microseism band. | `empirical-result` | Chapter "Green's Functions from Swiss Noise" |
 | G1 and G2 fail: $b$ and the branching operator's gap $1 - n$ correlate positively but not significantly, across twelve Swiss cells ($\rho = 3/11$, $p = 0.19$) and fifteen years ($\rho = 3/28$, $p = 0.34$). | `empirical-result` | Registered, commit `a0bd45ad`; [@zaliapin2013earthquake]; chapter "Prediction 3 Made Testable" |
+| K0a: at a stress step, Dieterich's rate-and-state rate and Kramers' escape rate jump by the same factor, and agree exactly when Kramers' noise is $A\sigma$. | `kernel-verified` | `TTLib.Books.Geophysics.KJudge`; [@dieterich1994constitutive; @kramers1940]; chapter "Nucleation and Aftershocks" |
+| K0b: with the barrier held low Kramers' rate is constant; Dieterich's falls: the decay is the barrier's recovery. | `kernel-verified` | `TTLib.Books.Geophysics.KJudge`; chapter "Nucleation and Aftershocks" |
+| K0c: Dieterich's rate obeys $R(t) \le r(1 + t_a/t)$, Omori's law with $p = 1$ as a bound. | `kernel-verified` | `TTLib.Books.Geophysics.KJudge`; chapter "Nucleation and Aftershocks" |
+| K1 and K2 fail: the stacked Omori-Utsu $p$ is 0.85 (0.69 to 0.99), and the ETAS $p$ is 0.87, so its branching ratio is infinite; the Swiss sequences decay more slowly than $1/t$. | `empirical-result` | Registered, commit `af07e746`; [@ogata1983estimation; @ogata1988statistical]; chapter "Nucleation and Aftershocks" |
 | S1 holds: with the completeness magnitude by $b$-value stability, Switzerland's $b$ (0.943) is above the first test's. | `empirical-result` | Registered, commit `dff47425`; chapter "How Much the Verdicts Depend on the Protocol" |
 | S2 holds: declustering moves Switzerland's $b$ by less than 0.1. | `empirical-result` | [@gardner1974sequence]; chapter "How Much the Verdicts Depend on the Protocol" |
 | S3 fails: under $b$-value stability the Valais stays above the foreland but the intervals overlap. | `empirical-result` | Chapter "How Much the Verdicts Depend on the Protocol" |

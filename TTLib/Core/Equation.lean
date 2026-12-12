@@ -69,6 +69,8 @@ structure Equation where
   cases : List EqCase := []
   lean : List Name := []
   levels : List String := []
+  /-- The id of the standard equation this one departs from (a `TTLib.Penrose` row), or empty; `TTLib.catalogue`
+      proves every one names an equation it holds. -/
   baseline : String := ""
   difference : Difference := .none
   deriving Repr, Inhabited

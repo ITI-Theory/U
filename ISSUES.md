@@ -14216,7 +14216,13 @@ as for every document. One book first, read by the author, then the rest.
       - [x] N, ambient noise on real records: two Swiss stations cross-correlated, the Green's function emerging,
             beside the Lean model of `retrieval`.
       - [x] G, Prediction 3 made testable: an operator for a fault population, its spectral gap, and the test.
-      - [ ] K, nucleation and aftershocks: Kramers escape against rate-and-state; Omori and ETAS on the catalogue.
+      - [x] K, nucleation and aftershocks: Kramers escape against rate-and-state; Omori and ETAS on the catalogue.
+            (12 Dec 04:xx, Copilot; registered af07e746) Proved (KJudge): K0a the jumps agree exactly when D = A sigma;
+            K0b Kramers' rate with the barrier held low is constant, Dieterich's falls (the decay is the barrier's
+            recovery); K0c Dieterich's R(t) <= r (1 + t_a/t). Data (k_aftershocks.py, Aftershocks.lean): 31
+            mainshocks, 218 aftershocks; K1 refuted (stacked p 0.85, 95% 0.69-0.99); K2 refuted (ETAS p 0.87 < 1,
+            the branching ratio infinite); holds: the Swiss sequences decay more slowly than 1/t. Chapter "Nucleation
+            and Aftershocks"; four ledger rows. Next to register: a spatial ETAS and sequence-by-sequence fits.
       - [ ] W, the worked cases written seismologically: Glarus, the Klöntalersee, basin response.
       - [ ] E, the Earth's operator: the elastic, attenuating Green's tensor, from the 1D case to the Earth.
       (11 Dec 22:5x, Copilot) S, N and G done, each registered before it was run, decided in Lean (Protocol, NoiseJudge,

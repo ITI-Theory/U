@@ -26,6 +26,9 @@ def catalogue : List Equation := Master.all ++ Hopfield.all ++ Books.all ++ Scal
 -- Every id once.
 #guard (catalogue.map (·.id)).eraseDups.length == catalogue.length
 
+-- A [T] form's baseline is an equation of the catalogue: a dangling or invented baseline does not compile.
+#guard catalogue.all (fun e => e.baseline == "" || catalogue.any (·.id == e.baseline))
+
 -- A symbol's meaning has no comma: the default "where ..." text joins the meanings with commas.
 #guard catalogue.all fun e => e.symbols.all fun s => (s.meaning.splitOn ", ").length == 1
 

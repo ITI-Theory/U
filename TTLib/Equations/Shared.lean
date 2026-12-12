@@ -58,8 +58,7 @@ def eqKramers : Equation where
     ⟨"\\omega_B", "the curvature frequency at the barrier's top", ""⟩,
     ⟨"\\Delta V", "the barrier's height", ""⟩, ⟨"D", "the noise strength", ""⟩]
   prose := "The time to leave a basin grows exponentially with the barrier: a deep pattern holds."
-  sources := [.document "P10", .document "booklet"]
-  baseline := "Kramers (1940)"
+  sources := [.document "P10", .document "booklet", .baseline "Kramers (1940)"]
 
 def eqTimeEvolution : Equation where
   id := "time-evolution"
@@ -70,7 +69,7 @@ def eqTimeEvolution : Equation where
   prose := "In real time the factor oscillates; in imaginary time it decays (the Wick rotation)."
   sources := [.document "P1", .document "P6"]
   cases := [⟨"wick", "t \\to -i\\tau", "e^{-i\\hat{H}(-i\\tau)/\\hbar} = e^{-\\hat{H}\\tau/\\hbar}"⟩]
-  baseline := "penrose-21-schroedinger-equation"
+  baseline := "penrose-22-unitary-evolution"
 
 def eqDevelopmentalBlend : Equation where
   id := "developmental-blend"
