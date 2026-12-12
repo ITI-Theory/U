@@ -6,6 +6,7 @@ Authors: Alistair Johnson
 import Mathlib.Tactic
 import TTLib.Concepts.Scale
 import TTLib.Core.Claims
+import UniversalSomaticField
 
 /-!
 # Formal Mathematics: positions against transitions (ISS-176)
@@ -22,6 +23,11 @@ answer. A family of zoom factors `f n m` *composes* when going `n → m → p` i
 * two wavenumber profiles give the same factors exactly when one is a constant multiple of the other
   (`ratios_eq_iff`): the positions carry one number more, an overall scale no zoom can see;
 * composing factors form a groupoid: `f n n = 1` and `f n m * f m n = 1` (`groupoid`).
+
+And for the programme's own `ZoomStep`: a zoom is *coherent* when it scales every equation's wavenumber by its factor.
+Identity and composition preserve coherence (`coherent_refl`, `coherent_comp`). Coherence alone does not make separate
+zooms compose, since `FieldEquation n` admits any wavenumber at level `n`; when the wavenumber is a function of the
+level and the zoom respects it, a coherent zoom's factor is forced to `k m / k n` (`coherent_factor`), the ratios above.
 -/
 
 namespace TTLib.Books.FormalMathematics.Positions
@@ -155,7 +161,43 @@ def cGroupoid : Claim where
 
 instance : Witness cGroupoid := .of fun _ hf hp n m => groupoid hf hp n m
 
+
+section Zoom
+
+open SomaField.Universal SomaField.Lens
+
+/-- A zoom is coherent when it scales every equation's wavenumber by its factor. -/
+def Coherent {n m : ScaleLevel} (z : ZoomStep n m) : Prop := ∀ e : FieldEquation n, (z.op e).k = z.factor * e.k
+
+theorem coherent_refl (n : ScaleLevel) : Coherent (ZoomStep.refl n) := fun e => by
+  simp [ZoomStep.refl]
+
+theorem coherent_comp {n m p : ScaleLevel} {z₁ : ZoomStep n m} {z₂ : ZoomStep m p} (h₁ : Coherent z₁)
+    (h₂ : Coherent z₂) : Coherent (z₁.comp z₂) := fun e => by
+  simp only [ZoomStep.comp, Function.comp, h₂ (z₁.op e), h₁ e]
+  ring
+
+/-- With a wavenumber for each level that the zoom respects, a coherent zoom's factor is the ratio `k m / k n`. -/
+theorem coherent_factor {n m : ScaleLevel} {z : ZoomStep n m} (h : Coherent z) (k : ScaleLevel → ℝ)
+    (e : FieldEquation n) (he : e.k = k n) (hz : (z.op e).k = k m) : z.factor = k m / k n := by
+  rw [← he, ← hz, h e, mul_div_cancel_right₀ _ e.hk.ne']
+
+end Zoom
+
+def cCoherent : Claim where
+  id := "FormalMathematics.zoom-coherent"
+  text := "A ZoomStep is coherent when it scales every equation's wavenumber by its factor; identity and composition \
+    preserve coherence, and with a wavenumber per level that the zoom respects, a coherent zoom's factor is k(m)/k(n)."
+  statement := (∀ n, Coherent (SomaField.Lens.ZoomStep.refl n)) ∧
+    (∀ n m p (z₁ : SomaField.Lens.ZoomStep n m) (z₂ : SomaField.Lens.ZoomStep m p), Coherent z₁ → Coherent z₂ →
+      Coherent (z₁.comp z₂)) ∧
+    ∀ n m (z : SomaField.Lens.ZoomStep n m), Coherent z → ∀ (k : SomaField.Universal.ScaleLevel → ℝ)
+      (e : SomaField.Universal.FieldEquation n), e.k = k n → (z.op e).k = k m → z.factor = k m / k n
+
+instance : Witness cCoherent := .of ⟨coherent_refl, fun _ _ _ _ _ h₁ h₂ => coherent_comp h₁ h₂,
+  fun _ _ _ h k e he hz => coherent_factor h k e he hz⟩
+
 /-- The chapter's claims. -/
-def claims : List Claim := [cPositions, cTransitions, cGauge, cGroupoid]
+def claims : List Claim := [cPositions, cTransitions, cGauge, cGroupoid, cCoherent]
 
 end TTLib.Books.FormalMathematics.Positions

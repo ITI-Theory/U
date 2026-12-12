@@ -11,6 +11,7 @@ import TTLib.Papers.P22
 import FieldProofs
 import TTLib.Books.FormalMathematics.Green
 import TTLib.Books.FormalMathematics.Positions
+import TTLib.Books.FormalMathematics.Rosetta
 
 /-!
 # Formal mathematics · the Fractal Thesis's book
@@ -197,7 +198,12 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Positions.cPositions),
    ([kernelVerified], Positions.cTransitions),
    ([kernelVerified], Positions.cGauge),
-   ([kernelVerified], Positions.cGroupoid)]
+   ([kernelVerified], Positions.cGroupoid),
+   ([kernelVerified], Positions.cCoherent),
+   ([kernelVerified], Rosetta.cDagger),
+   ([kernelVerified], Rosetta.cCoarse),
+   ([kernelVerified], Rosetta.cReversal),
+   ([kernelVerified], Rosetta.cDyadic)]
 
 #labels ledger
 
