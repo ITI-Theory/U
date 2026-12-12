@@ -4,42 +4,41 @@ This book set follows the repository build standard: Make orchestrates, pandoc c
 
 ## Build targets
 
-Run from the repository root:
+Run from the repository root (`make -C books/T-Theory help` lists them all):
 
 ```sh
-make -C books/T-Theory all
-make -C books/T-Theory vol1
-make -C books/T-Theory vol2
-make -C books/T-Theory vol3
-make -C books/T-Theory fractal-thesis
-make -C books/T-Theory html
+make -C books/T-Theory all              # every book and booklet
+make -C books/T-Theory book-geophysics  # one book: book-<folder>
+make -C books/T-Theory booklets         # the four-page cheat sheets
+make -C books/T-Theory vol1             # vol2, vol3: the volumes; fractal-thesis, omnibus: all three
+make -C books/T-Theory evolution        # Book 0; background: the course's companion
+make -C books/T-Theory html             # html-all: every book's HTML edition
+make -C books/T-Theory check
 ```
 
 Outputs are written to `bld/books/` at the repository root.
 
-## Primary outputs
+## Which books
 
-- `book-gateway.pdf`
-- `book-physics.pdf`
-- `book-complex-systems.pdf`
-- `book-formal-mathematics.pdf`
-- `book-neuroscience.pdf`
-- `book-consciousness.pdf`
-- `book-computer-science.pdf`
-- `book-music-arts.pdf`
-- `book-clinical-psychology.pdf`
-- `book-psychiatry-asd.pdf`
-- `book-social-science.pdf`
-- `book-geophysics.pdf`
-- `book-law.pdf`
-- `book-ppe.pdf`
-- `book-economics.pdf`
-- `ttheory-vol1.pdf`
-- `ttheory-vol2.pdf`
-- `ttheory-vol3.pdf`
-- `ttheory-omnibus.pdf`
-- `booklet-<domain>.pdf` and split `booklet-<domain>-1.pdf` … `booklet-<domain>-4.pdf`
-- HTML samples: `book-gateway.html`, `book-physics.html`, `booklet-gateway.html`
+The series is TTLib's, not this README's: Book 0 to Book 15, their folders, PDF names, volumes and cheat sheets are
+`TTLib/Books/Series.lean` (exported to `TTLib/data/books.json`); the other books (the Atlas, the course, Background,
+the Gallery) are `TTLib/Books/Works.lean`. A book's PDF is `book-<pdf>.pdf`, its cheat sheet `booklet-<folder>.pdf`;
+the volumes are `ttheory-vol1.pdf` to `ttheory-vol3.pdf` and `ttheory-omnibus.pdf`. Counts in prose cite TTLib
+(`{{Val thesis-books}}`, `{{Val domain-books}}`), never a typed number.
+
+## Papers in the books and the volumes
+
+A book PDF cites the papers it rests on; it does not reprint them. A volume prints each book followed by its papers,
+as `defaults/fractal-manifest.yaml` lists them (`c:` a canonical paper under `paper/soma/`, `f:` a paper in this
+folder, such as `soma-geophysics/`, a volume's anchor paper); a paper printed earlier in the same volume is not
+repeated (`filters/ttheory-assemble.lua`).
+
+## Before a book is built
+
+A book's affidavit (`<folder>/book-<folder>.aff`) is re-frozen after every edit (docs/agent/HOWTO.md `book-changed`);
+`hud-fresh` stops a cheat-sheet build while an affidavit is newer than `bld/sherlock/hud.json` (run
+`make -C sherlock aff`). The Gateway's doors (`{{Doors}}`) and every `{{Eq}}`, `{{Val}}` and `{{Book}}` come from
+`TTLib/data/` (`make ttlib`).
 
 ## Build files
 
