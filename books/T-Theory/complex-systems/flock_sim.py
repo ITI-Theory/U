@@ -43,7 +43,7 @@ def knn_graph(pos):
     return a / a.sum(axis=1, keepdims=True)
 
 
-def setup(seed):
+def setup(seed, stubborn_n=STUBBORN):
     rng = np.random.default_rng(seed)
     r = RADIUS * np.sqrt(rng.random(N))
     phi = 2 * np.pi * rng.random(N)
@@ -52,12 +52,12 @@ def setup(seed):
     informed = rng.choice(N, INFORMED, replace=False)
     leader = informed[0]
     lost = rng.choice(N, LOST, replace=False)
-    stubborn = rng.choice(np.setdiff1d(np.arange(N), informed), STUBBORN, replace=False)
+    stubborn = rng.choice(np.setdiff1d(np.arange(N), informed), stubborn_n, replace=False)
     return pos, theta, informed, leader, lost, stubborn
 
 
-def run(seed, protocol, condition):
-    pos, theta, informed, leader, lost, stubborn = setup(seed)
+def run(seed, protocol, condition, stubborn_n=STUBBORN):
+    pos, theta, informed, leader, lost, stubborn = setup(seed, stubborn_n)
     noise = np.random.default_rng([seed, 1]).normal(0.0, SD, (STEPS, N))
     present = np.ones(N, bool)
     held = np.zeros(N, bool)
