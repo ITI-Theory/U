@@ -6572,7 +6572,9 @@ rebuild and every gate; the author's reading; the steps below. Builds run in the
 For the USM's release subset (the author, 18:0x, on the NotebookLM login: "no way can i release something to steam that
 the users have to do this"): the app's features that reach MOTHER's bridge (apps/instrument/mother, port 8765: ASK
 SHERLOCK LIVE, the chats' threads) run on the author's machine; for the release each is shipped with the app, served
-online, or switched off, decided, not left to chance. The NotebookLM CLI is development tooling only.
+online, or switched off, decided, not left to chance. The NotebookLM CLI is development tooling only. Decided (the
+author, 12 Dec 18:0x): the paid desktop app may offer optional AI links (NotebookLM, or another AI), set up properly in
+the app, never essential to it; the web app has every bridge and AI feature switched off (essentially read-only).
 
 Author, 16 Oct 17:40: the current epic is the release of [T]-Theory, on or by 21.10.2026, Zenodo
 included. The printed books available online where needed, not necessarily bought yet, at 0%

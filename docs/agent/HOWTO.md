@@ -51,6 +51,15 @@ can no longer reload: README.md, "AI sessions".
   two questions only, the new chapters' accuracy and whether the last review's findings were dealt with.
   Mind the compute: two full reviews (eight long answers) used up the five-hour window on 12 Dec; `notebooklm.exe
   usage` shows it and when it resets ("rate limited or rejected" means it is spent). Queue the rest after the reset.
+- **Two accounts, kept apart** (12 Dec): the default profile (the author's own account) holds H-AL, MOTHER and the reviews;
+  the `cold` profile (`notebooklm.exe -p cold ...`, the author's second account, no compute meter) holds only
+  private reading work, such as the Penrose index (notebook "Penrose index (private)", ISS-178). A stuck `-p cold
+  login` (the window closes at once on stale cookies; `--browser-cookies chrome` fails while Chrome is open, the
+  database locked): rename `%USERPROFILE%\.notebooklm\profiles\cold\browser_profile`, then the author logs in again.
+- **Indexing a book's equations** (the Penrose pilot, chapter 18): one ask for the chapter (YAML: section, printed
+  page, standard name, LaTeX written fresh, steps counted, figures by kind) found 11 of the 18 known; a second ask
+  pointed at the pages with displays found the other 7 and 4 more. So two asks per chapter, then check the page
+  numbers (one off in 3 of 18) against the rendered pages.
 - **H-AL can be wrong** about the code (it said cymatics uses an AnalyserNode; it does not): check what it says
   against the files before acting on it.
 
