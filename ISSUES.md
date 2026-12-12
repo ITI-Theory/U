@@ -14521,6 +14521,16 @@ as for every document. One book first, read by the author, then the rest.
       (the app's NOW shows the first). "Scale Time: One Shape at Every Floor?"; ledger 44 agree; 23,800 words with
       the cheatsheet. Next: "The Grammar, Checked" (the thesis chapter) and alpha's running; the fair annealing
       benchmark to future work (P2's stress test covers most of it).
+      REGISTERED (12 Dec 17:1x, Copilot, before the verdicts are computed; the bounds read from their sources):
+      Physics, gravity in the grammar. Sherlock's Fishing.Gravity reads gravity as the master equation's static response
+      with k -> 0 "at the scales where gravity is measured", and leaves open whether a level's k follows P21's zoom,
+      k(sigma) = k_P / Lambda_Z^sigma (range l_P Lambda_Z^sigma, ZoomJudge's ladder). The test: if gravity's mass at a
+      level is the zoom's k(sigma), its Yukawa range there is the ladder's length. G1: at the orbital-system level
+      (sigma 12, the planets' orbits, where Newton's inverse square is verified; Will 2014) the range reaches 1 AU
+      (1.496e11 m). G2: at every level where gravity is measured (planetary to cosmic web, sigma 11-20) the range
+      exceeds the graviton bound of GWTC-3 (Abbott et al. 2021, arXiv:2112.06861: m_g <= 2.42e-23 eV/c^2, a range
+      hbar c / (m_g c^2) above 8e15 m). And the check, proved: at k = 0 the response is Newton's 1/r. Each verdict Lean's
+      (TTLib/Books/Physics/GravityJudge.lean, from ZoomJudge's ladder); a failed one reported as failed.
 
       REGISTERED (12 Dec 14:4x, Copilot, before anything is run; the author, 14:34: "keep going like this"). Physics,
       QUANT-EXP-1's contrast (P2's quantum experiment, paper/soma/quantum-soma-penrose/quantum_experiment.py, unchanged
