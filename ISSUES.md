@@ -6531,8 +6531,11 @@ A book is *dev-done* (before the author reads it) when: (1) no "Reading <paper>"
 book's own chapters and printed in its appendix; (2) its thesis is a TTLib claim and its Lean ledger has 0
 contradicted, 0 unbacked; (3) each honest test is registered before it is run and decided in Lean, a failure reported
 as one; (4) the gates pass: its affidavit, typed counts, the PDF, the citations; (5) what it found in the papers is
-corrected in them; (6) its own text, the cheatsheet included and the papers' inserts excluded, is 60,000-80,000 words
-(the page count is the printer's); (7) H-AL has reviewed it (its PDF in the theory notebook; three questions:
+corrected in them; (6) its own text, the cheatsheet included and the papers' inserts excluded, is at least 30,000 words, about 100
+pages of our layout (the author, 15:5x: "a minimum content limit of 100 pages ... if there is more content then dont
+stop at 100"; it replaced 60,000-80,000). Length follows worth, not the reverse: each candidate chapter is done now
+if it is really worth it, put in the book's future work, or dropped ("it not a race ... a whole new book ... we have
+to do it"); the page count is the printer's; (7) H-AL has reviewed it (its PDF in the theory notebook; three questions:
 overstated, the chats' uncovered, an expert's missing) and each finding is triaged (the author, 15:0x-15:1x: "get HAL
 to suggest new geo content && to review what you already did ... we update the system as we go"). H-AL advises; the
 author's reading signs off. Geophysics is the pilot (HOWTO hal). A fourth question, bold: the golden nugget and new
