@@ -14339,6 +14339,11 @@ working steps, no copied figures (drawn from the maths instead); the title does 
       dangling one).
 - [ ] The full index from the PDF (pilot: chapter 21, 40 displays, 25 named, about 17 held; session file
       penrose-pilot-ch21.yaml, private): every chapter's named equations, our LaTeX, section and page; steps counted only.
+      (12 Dec 08:xx, Copilot) Chapters 17-22 indexed (session file penrose-index.yaml, private; 22 to §22.8): about
+      115 named equations, most held by Physlib or Mathlib; the large missing block is chapter 19's GR (Physlib's
+      branch); freebies found: the mass-centre conserved quantity, relativistic angular momentum, normal modes and
+      their orthogonality, Heisenberg's picture and equation in finite dimension. A display map of all 34 chapters (386
+      pages with displays) is in the session file r2r-map.json. Paused for the books (the author: finish before new).
 - [ ] Freebies for Physlib (after checking upstream): the full Pauli product, the γ anticommutator, a Bell state,
       Boltzmann's S = k log Ω, Born's density; de Broglie, Planck's E = hν and his law with its two limits. The author
       vouches and opens the pull requests (desk).
