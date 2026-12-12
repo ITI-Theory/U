@@ -14229,6 +14229,19 @@ as for every document. One book first, read by the author, then the rest.
       GapJudge): S1, S2 hold, S3 refuted; N1-N3 hold (2.73 km/s, one-sided); G1, G2 refuted (the predicted direction,
       not significant). The outlook "Living, Not Thinking" ends the conclusion. The book: 36 ledger rows agree, 0
       contradicted. K, W and E deferred to the books phase (the author, 22:51: papers first, then the books one by one).
+      REGISTERED (12 Dec, before any waveform is fetched; stations chosen from metadata only): W, basin response in
+      the Linth and Seez valleys. Theory, in Lean: a soft layer of thickness h and shear velocity v over a rigid base
+      answers first at f0 = v/(4h), where its one-dimensional transfer function's cosine vanishes, and a thicker layer
+      answers lower. Data: the Swiss network's EpiSensor accelerometers (channels HGE, HGN, HGZ), on the valley floor
+      CH.SLTM2 (Linthal, 648 m), CH.SGLK (Glarus, Kantonsspital, 481 m), CH.SWAS (Walenstadt, 426 m), and on rock
+      CH.LLS (Linth-Limmern, 1860 m); 5-7 March 2024, 08:00-12:00 UTC each day (cultural noise), eida.ethz.ch
+      fdsnws/dataselect. H/V (Nakamura 1989; SESAME 2004): 60 s windows, demeaned, detrended, 5% taper, amplitude
+      spectra smoothed by Konno-Ohmachi (b = 40), H the quadratic mean of the two horizontals, H/V per window, its
+      geometric mean over windows; a window is dropped if its RMS on any component exceeds three times that
+      component's median window RMS. A peak: the largest H/V in 0.5-10 Hz, its frequency f0 and amplitude A0. W1: each
+      valley-floor station has A0 > 2. W2: the rock station has A0 <= 2. W3: f0 falls downstream, f0(SLTM2) >
+      f0(SGLK) > f0(SWAS), as the glacially overdeepened fill thickens towards the Walensee. Each verdict Lean's; a
+      failed one reported as failed.
       REGISTERED (12 Dec, before any of it is computed): K, nucleation and aftershocks. Theory, in Lean (no data):
       Dieterich's (1994) seismicity rate after a stress step dtau, R(t) = r / (1 - (1 - e^(-dtau/(A sigma)))
       e^(-t/t_a)), against Kramers' escape rate over a barrier lowered by dtau, r e^(dtau/D). K0a: the two jumps at
