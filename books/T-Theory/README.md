@@ -28,10 +28,19 @@ the volumes are `ttheory-vol1.pdf` to `ttheory-vol3.pdf` and `ttheory-omnibus.pd
 
 ## Papers in the books and the volumes
 
-A book PDF cites the papers it rests on; it does not reprint them. A volume prints each book followed by its papers,
-as `defaults/fractal-manifest.yaml` lists them (`c:` a canonical paper under `paper/soma/`, `f:` a paper in this
-folder, such as `soma-geophysics/`, a volume's anchor paper); a paper printed earlier in the same volume is not
-repeated (`filters/ttheory-assemble.lua`).
+The author, 12 Dec 2026: on a bookshelf a reader has one book, so each book stands on its own; the volumes collect the
+books; the papers' omnibus collects the papers. So:
+
+- **A book** prints in full the papers it rests on, each pulled in from the paper's own source at build time by
+  `{{AddPaper path}}` (`lib/format/include.lua`); never a copy. Geophysics gathers them at its end as an appendix, in a
+  `::: {.book-papers}` division; the other books print each after the chapter that introduces it.
+- **A volume** (`vol1`-`vol3`, `fractal-thesis`, `omnibus`) prints the books without their papers: each
+  `{{AddPaper}}` and each `book-papers` division becomes a one-line pointer to the book's edition and the papers'
+  omnibus (`filters/ttheory-assemble.lua`).
+- **The papers' omnibus** (`paper/`, `make -C paper omnibus`) prints every paper once.
+
+`defaults/fractal-manifest.yaml` lists each book's papers (`c:` canonical, under `paper/soma/`; `f:` a book's own, in
+this folder, such as `soma-geophysics/`).
 
 ## Before a book is built
 

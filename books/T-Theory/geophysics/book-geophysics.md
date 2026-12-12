@@ -754,7 +754,7 @@ If this discipline is followed, the programme's strongest geological claim becom
 
 # What the Papers Contribute
 
-Seven of the programme's papers bear on this book. Earlier editions printed them in full; this one cites them, because each was written for its own audience and in its own voice, and a geophysicist needs to know what each contributes rather than to read each again. All are in the programme's library, one step away.
+Seven of the programme's papers bear on this book, and all seven are printed in full at its end, so that the book stands on its own. Each was written for its own audience and in its own voice, so this chapter says what each contributes to geophysics before the reader meets it, and which of its claims the chapters above have tested.
 
 *The Geographic Somatic Field* [@johnson2026geophysics] is not seismology in the narrow sense, and it is useful for that reason. Its examples (dialect spread and parakeet flocking in the Thames Valley, the acoustics of the Klöntalersee and the deep-time deformation of the Glarus thrust) separate the substrate from the response grammar: speakers, birds, acoustic waves and seismic waves are different things, but in each a medium, a boundary, an interaction length and a state variable decide which patterns travel and which decay `interpretive`. For a seismologist its lesson is that topography is not background: basins, interfaces and fault geometry shape the response, as corridors and barriers shape diffusion. Its phrase "a ten-million-year wave" is interpretive compression; a preserved overthrust constrains a history of stress and strain but is not a seismogram.
 
@@ -915,6 +915,29 @@ Nothing in that example makes the planet conscious, and the book claims nothing 
 Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTLib.Books.Geophysics`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
 
 ::: {.model-ledger ledger="TTLib.Books.Geophysics.ledger"}
+:::
+
+::: {.book-papers}
+\appendix
+
+# The Papers {.unnumbered}
+
+The seven papers the chapter "What the Papers Contribute" introduces, as published, each in its own voice. Their claims are read through this book's evidence labels and its ledger.
+
+{{AddPaper ../../paper/soma/geographic-somatic-field/geographic-somatic-field.md}}
+
+{{AddPaper ../../paper/soma/zoomable-somatic-field/zoomable-somatic-field.md}}
+
+{{AddPaper soma-geophysics/soma-geophysics.md}}
+
+{{AddPaper ../../paper/soma/soma-field-paper/soma-field-paper.md}}
+
+{{AddPaper ../../paper/soma/mathematical-co-identification/mathematical-co-identification.md}}
+
+{{AddPaper ../../paper/soma/soma-field-synthesis/soma-field-synthesis.md}}
+
+{{AddPaper ../../paper/soma/universal-somatic-field/universal-somatic-field.md}}
+
 :::
 
 # [T]-Theory Cheatsheet

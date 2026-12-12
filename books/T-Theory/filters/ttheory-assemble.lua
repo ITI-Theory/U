@@ -359,8 +359,14 @@ local function transform_source_book(domain)
       if part then blocks:insert(pandoc.Header(1, "Part: " .. part, pandoc.Attr("", { "unnumbered" })))
       else blocks:insert(block) end
     elseif text:match("^{{AddPaper%s+(.+)}}$") then
+      -- A volume collects books, not papers (the author, 12 Dec 2026: each book stands on its own with its papers;
+      -- the papers' omnibus collects the papers): a pointer instead of the paper.
       local file = text:match("^{{AddPaper%s+(.+)}}$")
-      blocks:extend(paper_blocks(file, meta_text(domain.title), true))
+      local title = paper_title(read_markdown_file(file), project_file(file))
+      blocks:insert(plain_emph(title .. " is printed in full in this book's own edition and in the papers' omnibus."))
+    elseif block.t == "Div" and block.classes:includes("book-papers") then
+      -- a book's papers appendix: the book edition's, not the volume's
+      blocks:insert(plain_emph("The papers this book rests on are printed in full in its own edition and in the papers' omnibus."))
     elseif text == "{{AddPage}}" then
       blocks:insert(pagebreak())
     elseif text:match("^{{AddBooklet") or text:match("^{{AddPDF") then
