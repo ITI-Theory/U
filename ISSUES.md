@@ -14322,6 +14322,17 @@ as for every document. One book first, read by the author, then the rest.
             error than M0. books/T-Theory/geophysics/c_cwi.py writes TTLib/Books/Geophysics/Coda.lean; the verdicts
             Lean's (CJudge.lean); a failed one reported as failed. The band is the 1 sps channels' (0.1-0.4 Hz, deeper
             than the shallow water table the rain reaches): a null may say the band, not the crust.
+      - [ ] A, aftershocks in space: soma-geophysics' prediction 3 (the spatial decay of aftershocks follows the seismic
+            propagator's Yukawa form, e^(-kr)/r). REGISTERED (12 Dec 16:0x, Copilot, before any distance is computed).
+            Data: chapter K's catalogue and mainshocks (SED 2010-2024; ML >= 3.5, none within 10 km and 30 days after a
+            larger event); their aftershocks M >= 1.6, 0.01-10 days after, epicentral distance 0.5-30 km, stacked.
+            Models for the distances r (maximum likelihood on [0.5, 30] km), each with a uniform background (areal
+            density constant, its fraction fitted): Y, the programme's, areal density e^(-r/lambda)/r, so the distance
+            density e^(-r/lambda) (2 parameters); P, seismology's, areal density (r^2 + d^2)^(-q), the distance density
+            r (r^2 + d^2)^(-q) (3 parameters; Felzer and Brodsky 2006's decay is of this kind). A1 (the prediction):
+            AIC(Y) <= AIC(P). Reported, not tested: lambda, q and d, and the background fraction. The script
+            books/T-Theory/geophysics/a_spatial.py writes TTLib/Books/Geophysics/Spatial.lean; the verdict Lean's
+            (AJudge.lean); a failed one reported as failed.
       (11 Dec 22:5x, Copilot) S, N and G done, each registered before it was run, decided in Lean (Protocol, NoiseJudge,
       GapJudge): S1, S2 hold, S3 refuted; N1-N3 hold (2.73 km/s, one-sided); G1, G2 refuted (the predicted direction,
       not significant). The outlook "Living, Not Thinking" ends the conclusion. The book: 36 ledger rows agree, 0
