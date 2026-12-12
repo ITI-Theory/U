@@ -10,6 +10,7 @@ import TTLib.Papers.P22
 import TTLib.Papers.P24
 import TTLib.Books.Physics.SkyJudge
 import TTLib.Books.Physics.ZoomJudge
+import TTLib.Books.Physics.Slowing
 
 /-!
 # Physics · the Fractal Thesis's physics book
@@ -19,7 +20,8 @@ books' common claims (`TTLib.Books.Common`); open rows are readings and hypothes
 
 Source: `books/T-Theory/physics/book-physics.md`. Includes: P1, P2, P20, P11, P21, P22, P24, P14,
 P15. Its own tests: `Physics.SkyJudge` (the eleven's partition and w = -1 against ACT DR6 and DESI DR2; Yukawa's
-range, a check); `Physics.ZoomJudge` (P21's zoom ladder against the dial's own lengths); registered before they
+range, a check); `Physics.ZoomJudge` (P21's zoom ladder against the dial's own lengths); `Physics.Slowing`
+(the damped slow mode: critical slowing down, z = 2); registered before they
 were judged (ISS-176).
 -/
 
@@ -170,7 +172,11 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], SkyJudge.cSky),
    ([kernelVerified], ZoomJudge.cForced),
    ([kernelVerified], ZoomJudge.cZoom),
-   ([kernelVerified], ZoomJudge.cBohr)]
+   ([kernelVerified], ZoomJudge.cBohr),
+   ([kernelVerified], Slowing.cRoot),
+   ([kernelVerified], Slowing.cBounds),
+   ([kernelVerified], Slowing.cCritical),
+   ([kernelVerified], Slowing.cSlowing)]
 
 #labels ledger
 

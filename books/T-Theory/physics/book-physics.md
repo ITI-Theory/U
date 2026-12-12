@@ -181,7 +181,7 @@ The temporal distinction between retarded and Euclidean kernels is important her
 
 {{Visualize | lean:TemporalDynamics.retardedDecayFactor_isCausal | convolution:wave | input="exp(-((t-1)/0.05)^2)/(0.05*sqrt(pi)) + 0.6*exp(-((t-5)/0.05)^2)/(0.05*sqrt(pi))"; kernel="exp(-0.3*t)*sin(3*t)"; x=[0,14]; input_label="input: two kicks"; kernel_label="retarded kernel $G$"; output_label="response $y = G * u$"; label=fig:physics-retarded-response; height=40% }} A retarded response. Each kick starts a delayed copy of the kernel $G$, which is zero before its kick; the response is the sum of the copies. That the decay factor vanishes for the wrong time order is proved in Lean (`retardedDecayFactor_isCausal`); the kernel shape here is an illustration.
 
-For physicists, a good future version of the model would infer $K(\tau)$ from time-series data and compare candidate kernel families. Does the decay require one timescale or many? Are there oscillatory components? Are the kernels state-dependent? Does a perturbation shift a pole, change a residue, or alter noise temperature? These are response-function questions in the ordinary sense. They turn psychological words into measurable hypotheses without pretending that the measurements already exist.
+For physicists, a good future version of the model would infer $K(\tau)$ from time-series data and compare candidate kernel families. Does the decay require one timescale or many? Are there oscillatory components? Are the kernels state-dependent? Does a perturbation shift a pole, change a residue, or alter noise temperature? These are response-function questions in the ordinary sense. They turn psychological words into measurable hypotheses without pretending that the measurements already exist. The chapter "Memory Near a Transition" answers one of them for the programme's own damped equation: how the memory time depends on the mass and the damping.
 
 ## Ledger
 
@@ -425,6 +425,53 @@ The dial's span survives. Its two ends are the Planck length and the Hubble leng
 | Z1, Z3 fail: four of the dial's levels lie within two decades of the zoom ladder; the atomic level 15.7 decades from it. | `kernel-verified` | `TTLib.Levels`; `ZoomJudge.lean` |
 | Z2 fails narrowly: the dial's log lengths rise at 2.69 decades per step, 11.6 per cent below 3.05. | `kernel-verified` | `TTLib.Levels`; `ZoomJudge.lean` |
 | The Bohr radius $\hbar c/(m_e c^2 \alpha)$ is $5.29\times10^{-11}$ m: a scale set by a coupling. | `kernel-verified` | CODATA 2018; `ZoomJudge.lean` |
+
+# Memory Near a Transition: Critical Slowing Down
+
+The programme's memory time has a formula. The cheatsheet and P14 write it as $\tau_m = 1/(kv)$: the field's mass $k$, its speed $v$, and the time over which a disturbance is remembered, all in one line. The chapter "Green Functions and Memory" asked what a memory kernel is in physics. This chapter asks when the formula is right, and finds that it is right in one case and that the general case is more interesting: near a transition, memory lengthens as the square of the distance over which the field is correlated. That is critical slowing down, one of the best-established phenomena in physics, and the programme's own equation contains it once the equation is allowed to forget.
+
+## The equation that forgets
+
+The master equation as first written, the Klein–Gordon form, does not forget. Sherlock's reading of the cheatsheet proved that its modes ring for ever, that the memory kernel $e^{-t/\tau_m}$ is not one of its solutions, and that the kernel is instead the field's correlation in imaginary time: right as a Euclidean statement, wrong as a real-time memory (`Fishing.KleinGordon`) `kernel-verified`. Real memory needs damping. On 9 December the author decided that both readings stand: the Euclidean one for the field theory, the damped one for the body's real-time memory. A mode at rest of the damped equation obeys
+
+$$\ddot x + \gamma\,\dot x + m^2 x = 0,\qquad m = kv,$$
+
+the equation of every damped oscillator in physics. Its behaviour has three regimes, set by the damping $\gamma$ against twice the mass.
+
+**Underdamped** ($m > \gamma/2$), the mode rings inside a decaying envelope $e^{-\gamma t/2}$, and the memory time is $2/\gamma$ whatever the mass: the damping alone decides how long the system remembers (`Fishing.KleinGordon.damped_envelope`) `kernel-verified`.
+
+**Critically damped** ($m = \gamma/2$), the mode decays without ringing as fast as it can, at rate $m$. Lean proves that here the slow rate equals the mass exactly (`TTLib.Books.Physics.Slowing`, `cCritical`), so the memory time is $1/m = 1/(kv)$: the cheatsheet's formula `kernel-verified`. The formula is therefore not a law of the field but a property of one boundary between two regimes.
+
+**Overdamped** ($m < \gamma/2$), the mode creeps back without ringing, and its slow part decays at
+
+$$r = \frac{\gamma}{2} - \sqrt{\frac{\gamma^2}{4} - m^2},$$
+
+a root of the characteristic polynomial $r^2 - \gamma r + m^2$ (`cRoot`) `kernel-verified`. Lean bounds it: $m^2/\gamma \le r \le 2m^2/\gamma$, so the memory time $1/r$ lies between $\gamma/(2m^2)$ and $\gamma/m^2$ (`cBounds`) `kernel-verified`. In this regime the memory time grows as the mass falls, and grows fast.
+
+## Critical slowing down
+
+A field's mass is the inverse of its correlation length, $\xi = 1/k$: a heavy field forgets its neighbours within a short distance, a light one is correlated far. In statistical physics the mass is the distance from a critical point. As a system approaches a continuous transition, its correlation length diverges and its mass vanishes. Lean proves what the damped master equation then does to memory: as $m \to 0$,
+
+$$\frac{r}{m^2} \to \frac{1}{\gamma},\qquad\text{so}\qquad \tau = \frac{1}{r} \approx \frac{\gamma}{m^2} = \frac{\gamma\,\xi^2}{v^2}$$
+
+(`cSlowing`) `kernel-verified`. The memory time grows as the square of the correlation length. Physicists write this $\tau \propto \xi^z$ and call $z$ the dynamic exponent; the damped master equation has $z = 2$. That is van Hove's value, the mean-field dynamic exponent of a non-conserved order parameter, model A in Hohenberg and Halperin's classification [@hohenberg1977dynamic]. The programme's damped field is, near its transitions, a mean-field model A.
+
+The identification is exact and it is a constraint. Fluctuations correct mean-field exponents, and in three dimensions model A's dynamic exponent is close to, but above, two. Systems whose order parameter is conserved, a binary alloy separating by diffusion, are model B, with $z = 4$ in mean field; fluids, whose order parameter couples to flow, are model H. A level of the programme that claims the damped master equation must therefore also claim the dynamics of model A at that level's transitions, and the claim can be wrong: if a level's order parameter is conserved, or coupled to a flow, its memory slows down differently `derived-under-assumptions`.
+
+## Why this matters beyond physics
+
+Critical slowing down is the physical basis of the early-warning signals studied across ecology, climate and medicine [@scheffer2009early]. A system approaching a tipping point recovers more slowly from small perturbations, so its fluctuations become more autocorrelated and larger before the transition. The programme speaks often of thresholds: the consciousness threshold, the trauma basin, the phase transition above $\kappa_c$ that P15 described and its Lean refuted. The damped master equation gives those words a measurable consequence. If a person's affective state is a damped field near a threshold, its memory time should lengthen, its autocorrelation rise, before the threshold is crossed, as the square of the field's correlation length `open-hypothesis`. That is a prediction for the clinical and psychiatric books to register against time-series data, not a result of this one. It is the kind of prediction a physics of response should make: not that experience is a field, but that if it is modelled as this field, a named quantity must change in a named way before a named event.
+
+The chapter's lesson for the programme is a small correction with a large consequence. $\tau_m = 1/(kv)$ holds at critical damping and nowhere else. In general the memory time depends on the damping, and near a transition it depends on the distance to the transition, squared. The formula should be written as the special case it is, and the general one used where thresholds are claimed.
+
+## Ledger
+
+| Claim | Label | Source |
+|---|---|---|
+| Overdamped, the slow rate $r = \gamma/2 - \sqrt{\gamma^2/4 - m^2}$ is a root of $r^2 - \gamma r + m^2$. | `kernel-verified` | `Slowing.lean` |
+| Overdamped, the memory time $1/r$ lies between $\gamma/(2m^2)$ and $\gamma/m^2$. | `kernel-verified` | `Slowing.lean` |
+| At critical damping the memory time is $1/(kv)$: the cheatsheet's $\tau_m$ is this special case. | `kernel-verified` | `Slowing.lean` |
+| As the mass vanishes, $r/m^2 \to 1/\gamma$: memory time $\propto \xi^2$, dynamic exponent $z = 2$ (mean-field model A). | `kernel-verified` | `Slowing.lean`; Hohenberg and Halperin |
 
 # Quantum, Biological, and Symmetry-Broken Regimes
 
@@ -686,6 +733,10 @@ The third decisive document would be a measured perturbation experiment at organ
 | Twenty equal steps between fixed ends have their step fixed by the ends: $\Lambda_Z$ carries nothing beyond $H_0$. | `kernel-verified` | `ZoomJudge.lean` |
 | The zoom against the dial: four levels within two decades of the ladder; the slope 2.69 decades per step, 11.6 per cent below 3.05. | `kernel-verified` | `TTLib.Levels`; `ZoomJudge.lean` |
 | The Bohr radius $\hbar c/(m_e c^2 \alpha)$ is $5.29\times10^{-11}$ m: a scale set by a coupling. | `kernel-verified` | CODATA 2018; `ZoomJudge.lean` |
+| Overdamped, the slow rate $r = \gamma/2 - \sqrt{\gamma^2/4 - m^2}$ is a root of $r^2 - \gamma r + m^2$. | `kernel-verified` | `Slowing.lean` |
+| Overdamped, the memory time $1/r$ lies between $\gamma/(2m^2)$ and $\gamma/m^2$. | `kernel-verified` | `Slowing.lean` |
+| At critical damping the memory time is $1/(kv)$: the cheatsheet's $\tau_m$ is this special case. | `kernel-verified` | `Slowing.lean` |
+| As the mass vanishes, memory time grows as $\xi^2$: dynamic exponent $z = 2$ (mean-field model A). | `kernel-verified` | `Slowing.lean`; Hohenberg and Halperin |
 
 ## The ledger against the model {.unnumbered}
 
