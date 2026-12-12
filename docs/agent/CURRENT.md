@@ -28,8 +28,14 @@ The author from 01:00 ("go go go"), then Copilot on its own from 03:xx ("bed for
   proved; the Swiss crust disperses the other way); each registered before it was computed, decided in Lean.
 - **Books stand alone (the author, 08:xx):** each book prints its papers; the volumes print the books with pointers
   (79), the papers' omnibus the papers. Geophysics 266 pages with its seven papers; vol1-3 build.
-- **Next:** Physics (Book 2): its thesis and registered tests need the author's choice (proposal in ISS-176); then the
-  other books one by one; the Gateway's prose last.
+- **Physics (Book 2) under way (ISS-176; the author, 07:0x and 13:38: "keep going ... one book at a time"):** four
+  chapters, each in Lean (TTLib/Books/Physics/): "The Sky's Verdict" (registered 31acb570: 7/22 holds on the CMB alone,
+  fails with DESI DR2; 7/11, 3/11, 1/22 miss; w = -1 passes P21's 5 sigma, not 3 sigma), "The Zoom" (registered
+  86f8f543: P21's equal-step ladder fails against the dial's own lengths, 4 of 21 levels), "Memory Near a Transition"
+  (tau_m = 1/(kv) only at critical damping; z = 2), "The Interacting Field at Its Critical Coupling" (nu = 1/2, memory
+  diverges as 1/(kappa_c - kappa); the OS proofs stop at kappa_c). Ledger 36 agree; 18,600 words (a thesis 60-80k).
+- **Next:** Physics' further chapters (the Green's function as the grammar across physics; quantum reachability's
+  finite-size scaling; G2 as algebra vs holonomy), then the other books one by one; the Gateway's prose last.
 
 ## Before (11 Dec 2026, the day: G-IDs, the dial, fish the rest, the damped propagator, credits, the Library's links)
 
