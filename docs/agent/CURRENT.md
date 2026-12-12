@@ -28,14 +28,21 @@ The author from 01:00 ("go go go"), then Copilot on its own from 03:xx ("bed for
   proved; the Swiss crust disperses the other way); each registered before it was computed, decided in Lean.
 - **Books stand alone (the author, 08:xx):** each book prints its papers; the volumes print the books with pointers
   (79), the papers' omnibus the papers. Geophysics 266 pages with its seven papers; vol1-3 build.
-- **Physics (Book 2) under way (ISS-176; the author, 07:0x and 13:38: "keep going ... one book at a time"):** four
-  chapters, each in Lean (TTLib/Books/Physics/): "The Sky's Verdict" (registered 31acb570: 7/22 holds on the CMB alone,
-  fails with DESI DR2; 7/11, 3/11, 1/22 miss; w = -1 passes P21's 5 sigma, not 3 sigma), "The Zoom" (registered
-  86f8f543: P21's equal-step ladder fails against the dial's own lengths, 4 of 21 levels), "Memory Near a Transition"
-  (tau_m = 1/(kv) only at critical damping; z = 2), "The Interacting Field at Its Critical Coupling" (nu = 1/2, memory
-  diverges as 1/(kappa_c - kappa); the OS proofs stop at kappa_c). Ledger 36 agree; 18,600 words (a thesis 60-80k).
-- **Next:** Physics' further chapters (the Green's function as the grammar across physics; quantum reachability's
-  finite-size scaling; G2 as algebra vs holonomy), then the other books one by one; the Gateway's prose last.
+- **The waterfall (ISS-114, the author 14:5x-16:2x):** done means ready to use, not frozen; a book's dev-done: no stubs,
+  ledger clean, tests registered and Lean-decided, gates, its papers corrected, at least 30,000 words of its own (the
+  cheatsheet in, the papers out; length follows worth: do, future work, or drop), and H-AL's review triaged (advisory;
+  a two-question re-check after new chapters). The table of books and the order are in ISS-114.
+- **GEOPHYSICS: READY FOR THE AUTHOR'S READING** (bld/books/book-geophysics.pdf, 273 pages; 30,600 words): new C (the
+  crust's memory by coda waves against rain: C1-C3 fail, the band not the crust) and A (aftershocks in space: A1 fails
+  by 0.19 AIC, undecided); Future Work; soma-geophysics corrected ("Tested Since"); H-AL's review and re-check triaged.
+  The author's call: C in the 1-5 Hz band (several GB).
+- **Physics under way** (~26,700 words; ledger 49 agree): the sky, the zoom, alpha's running, memory, the critical
+  coupling, G2, the quantum contrast re-run (the contrast was the starting states; the minimum is 24 Awe+Grief
+  states), scale time (Q from 1/2 to 10^7: no one shape), gravity (massless; the zoom's k is not its mass), "The
+  Grammar, Checked" (the thesis as a TTLib claim). Papers corrected: P2, P21, P22, P24, the zoomable field, P14,
+  P15. H-AL's review triaged. Running: QUANT-EXP-1 at scale (registered c5869f58).
+- **Next:** Physics' scaling chapter and its re-check; Philosophy's gates and review; then Complex Systems and Formal
+  Mathematics (the author's order is open), Neuroscience, the clinical pair; the Gateway's prose last.
 
 ## Before (11 Dec 2026, the day: G-IDs, the dial, fish the rest, the damped propagator, credits, the Library's links)
 
