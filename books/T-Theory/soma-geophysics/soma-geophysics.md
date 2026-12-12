@@ -161,6 +161,9 @@ The Geophysics book registered tests of this paper's claims before computing the
 - **WKB and the magnitude law.** A single patch crossing a barrier gives events of one size, no magnitude law;
   sizes need interaction (a spring-block lattice). The WKB correction at small magnitudes remains a prediction,
   inside an interacting network.
+- **Prediction 3, aftershocks in space.** Registered and run on the Swiss catalogue: the Yukawa form fails as
+  registered, by 0.19 in AIC against a power law, on 88 aftershocks, which is no evidence either way; its fitted
+  range, 0.55 km, is the catalogue's location error. A relocated catalogue or larger sequences would decide it.
 - **Switzerland's $b$.** 0.798, narrowly below the registered range [0.8, 1.2]; higher in the extensional Valais
   than in the northern foreland, as the stress association predicts.
 
