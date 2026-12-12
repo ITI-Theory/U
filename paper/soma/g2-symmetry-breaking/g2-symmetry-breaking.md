@@ -15,7 +15,8 @@ abstract: |
   anisotropy. The model matrix $W_8$ (coupling values chosen by the author,
   informed by the mechanism account of Juslin et al. [@juslin2010mechanisms]; not
   measured couplings) is $48.4\%$ symmetry-broken from this ideal:
-  $\|\delta W\|_F / \|W_8\|_F = 0.484$, a figure that depends on the chosen values.
+  $\|\delta W\|_F / \|W_8\|_F = 0.484$, a figure that depends on the chosen values: since every
+  self-coupling is $6/5$, it is the share of the norm carried by the couplings between mechanisms.
   The symmetry-breaking matrix is traceless (its eigenvalues sum to zero) and
   corresponds to specific emotional dynamics: strong positive anisotropy in the
   VI–EM and ME–AJ couplings; negative anisotropy in the BS–AJ channel (stress
@@ -119,6 +120,13 @@ $$\|\delta W\|_F = 1.876, \quad \|W_8\|_F = 3.878$$
 {{Visualize | the-decomposition-of-w₈ | data-points:soma | points="1:1.876,2:3.878"; names="$\|\delta W\|_F$, $\|W_8\|_F$"; fit=none; expect_n=2; xlabel="norm"; ylabel="Frobenius norm" }} The two Frobenius norms quoted in the equation, plotted on the same scale: the symmetry-breaking part is smaller than the full model matrix. The program checked that both quoted numbers are present in the plotted data.
 
 $$\frac{\|\delta W\|_F}{\|W_8\|_F} = 0.484 \quad (48.4\%\text{ symmetry broken})$$
+
+Because every diagonal entry of $W_8$ is $6/5$, $\delta W$ is exactly $W_8$'s off-diagonal part (the heatmap below has
+a zero diagonal). The $48.4\%$ is therefore the share of the norm carried by the couplings between mechanisms, and the
+split is the same under every group that fixes the identity, $O(8)$ as well as $G_2$. With any one mechanism as the
+octonions' real unit, $\tfrac{6}{5} I_8$ is also the closest matrix of Schur's two-parameter $G_2$-invariant form
+$\lambda_0 P_0 + \lambda_1 P_1$, so the split is $G_2$'s; what $G_2$ would add beyond it needs a distinguished
+mechanism or a test against the octonions' three-form (both proved in TTLib, `TTLib.Books.Physics.G2Reading`).
 
 The eigenvalues of $\delta W$ (sorted):
 $+0.984$, $+0.718$, $+0.591$, $+0.113$, $-0.226$, $-0.585$, $-0.742$, $-0.855$
