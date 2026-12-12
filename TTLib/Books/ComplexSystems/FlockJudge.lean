@@ -24,10 +24,12 @@ namespace TTLib.Books.ComplexSystems.FlockJudge
 open TTLib Flock
 
 opaque runsObs : List Run
+opaque leaderLostObs : List Bool
 
 /-- The record, as the script wrote it. -/
 class Recorded : Prop where
   runs : runsObs = Flock.runs
+  leaderLost : leaderLostObs = Flock.leaderLost
 
 /-- Insertion into a sorted list (structural, so the kernel evaluates it). -/
 def insert (x : Nat) : List Nat → List Nat
@@ -108,6 +110,16 @@ def cTradeoff : Claim where
 instance : Witness cTradeoff := .of fun {h} => by
   rw [h.runs]; decide
 
-def claims : List Claim := [cS1, cS2, cS3, cS4, cTradeoff]
+def cMechanism : Claim where
+  id := "ComplexSystems.s2-mechanism"
+  text := "What S2 rests on: with 10% lost, the dictator fails in exactly the seeds whose leader is among the lost (5 \
+    of 50 here, 5 expected); S2's margin over the zero centre (45 to 48) is within the chance of that draw, and the \
+    Soma Machine's own runs, with another generator, tie. The mechanism is the robust part."
+  statement := ∀ [Recorded], (pick runsObs 0 1).times.map (· == 0) = leaderLostObs
+
+instance : Witness cMechanism := .of fun {h} => by
+  rw [h.runs, h.leaderLost]; decide
+
+def claims : List Claim := [cS1, cS2, cS3, cS4, cTradeoff, cMechanism]
 
 end TTLib.Books.ComplexSystems.FlockJudge

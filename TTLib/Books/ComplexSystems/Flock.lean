@@ -33,4 +33,7 @@ def runs : List Run :=
    ⟨"Z", "lost", [94, 100, 64, 105, 270, 72, 460, 73, 66, 80, 82, 74, 64, 88, 79, 83, 87, 67, 72, 65, 96, 135, 0, 111, 92, 97, 91, 64, 82, 95, 92, 87, 81, 89, 91, 65, 414, 99, 341, 64, 89, 75, 77, 386, 60, 72, 120, 99, 0, 79]⟩,
    ⟨"Z", "stubborn", [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]⟩]
 
+/-- For each seed, whether the centre's leader is among the lost. -/
+def leaderLost : List Bool := [true, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, true, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false]
+
 end TTLib.Books.ComplexSystems.Flock

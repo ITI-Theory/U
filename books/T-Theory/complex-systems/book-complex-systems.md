@@ -168,7 +168,7 @@ Four criteria were registered. S1, the swarm paper's claim: intact, the kernel t
 
 ## What came back
 
-The dictator is fast: a median of 4 steps, in every intact run, against 67.5 for the kernel and 83 for the zero centre. The kernel is faster than local rules, as the swarm paper says: S1 holds. Losing a tenth of the flock costs the dictator exactly what it costs to lose the dictator: it fails in 5 of the 50 seeds, the ones in which the leader was among the lost, while the kernel and the zero centre succeed in 50 and 48 of 50 and barely slow (the zero centre's median rises from 83 to 87 steps). S2 and S3 hold.
+The dictator is fast: a median of 4 steps, in every intact run, against 67.5 for the kernel and 83 for the zero centre. The kernel is faster than local rules, as the swarm paper says: S1 holds. Losing a tenth of the flock costs the dictator exactly what it costs to lose the dictator: it fails in 5 of the 50 seeds, the ones in which the leader was among the lost, while the kernel and the zero centre succeed in 50 and 48 of 50 and barely slow (the zero centre's median rises from 83 to 87 steps). S2 and S3 hold. S2 holds narrowly, and the record says why: the dictator fails in exactly the five seeds whose leader is among the lost, which is what a tenth lost gives on average, and the zero centre's two failures are close enough that another draw could tie them. The Soma Machine runs the same rules with its own random generator, and there the leader was lost in only two seeds and the counts tied. What does not depend on the draw is the mechanism, which the judge proves seed by seed: the dictator's failures are its leader's.
 
 The stubborn condition reverses the picture. The dictator ignores stubborn agents entirely: they are not consulted, and it turns the flock in all 50 seeds. The kernel and the zero centre do not turn it in a single seed. Forty agents held on the old heading outweigh twenty pulling toward the new one, whether their influence spreads through a precomputed kernel or through neighbours: S4 fails, in every seed. The record and its judge (`ComplexSystems.Flock`, `ComplexSystems.FlockJudge`) compute the counts and medians from the fifty runs and prove the verdicts: S1, S2 and S3 hold, S4 is refuted `simulated`.
 
@@ -179,6 +179,8 @@ The trade-off is sharp and, once seen, obvious. Central control buys speed and i
 For the swarm paper the result is a qualified success. Its one-step kernel is faster than local rules, as claimed, and as robust to loss; but it is no more robust to stubborn members than local rules are, because a global average is still an average. A precomputed Green matrix spreads information further in one step; it does not change whose information counts.
 
 For the programme's wider question, the flock without a brain, the result says where a brain's advantage would lie. Natural flocks sit at the zero end, and the simulation shows what that costs them: a few birds that refuse to turn can hold a flock that has no leader to overrule them. Real flocks escape this, as far as anyone has measured, because their members are not stubborn: a starling has no reason to keep its heading against its neighbours. Human groups do have reasons, and that is where the question passes from complex systems to social science: what a crowd, an institution or a society does when some of its members hold on, and whether a sign, a rule or a leader is what lets it turn anyway `interpretive`. The registered counts above are the first measurement of that trade-off the programme has; the interpretation is a proposal.
+
+The Soma Machine carries the same rules, so that a visitor can fly the flock rather than read about it (`flock-sim.js`). Its check runs them over fifty seeds of its own and confirms that they reach the book's verdicts: the kernel faster than the zero centre, the zero centre robust to loss and held by stubbornness, the dictator immune to stubbornness and failing exactly when its leader is lost. The book's numbers stay the record's; the machine shows the same model moving.
 
 # How the Programme Could Fail
 
@@ -304,7 +306,11 @@ The programme's least attractive possibility is totalising rhetoric. If every pr
 
 The complex-systems reader may finally ask why emotion belongs in this book at all. The answer is that many complex systems contain agents, and agents are not neutral particles. They value, fear, attend, ignore, affiliate, avoid, remember, and regulate. A theory that links internal landscapes to collective response could be valuable even if its universal field ontology remains unproved. This is the distinctive contribution of the Soma-Field engine to complex systems: it asks how the inside of the unit changes the outside of the system.
 
-# Reading The Zoomable Universal Somatic Field
+# What the Papers Contribute
+
+Seven papers carry this book's argument; six are printed at the end, in their own voice, and the seventh, *Path-Sensitive Transition Dynamics*, in the Trauma volume. This chapter reads each for a complex-systems reader: what it offers, what it assumes, and, where this book or the physics book has tested it since, what the test found.
+
+## The Zoomable Universal Somatic Field
 
 The Zoomable Universal Somatic Field paper is the architectural centre of this volume. Complex-systems readers should not begin by asking whether its largest claims are already established. They should ask what kind of scale architecture it offers. The paper presents a Green-function master equation, an eleven-dimensional decomposition, a zoom operator, a catalogue of scales, and a falsification section. Its useful contribution is to force every scale claim to name a propagator, substrate, boundary condition, and observable `derived-under-assumptions`.
 
@@ -314,11 +320,9 @@ The complex-systems reader should pay particular attention to the sections on sc
 
 Also notice the paper's useful self-limiting features: it names falsification conditions, distinguishes scale enumeration from exact scale count, and leaves room for domain-specific boundary terms. Those features make it more valuable to complex-systems readers than the strongest unification claims. They provide handles for criticism, replication, and reduction to local models.
 
-{{AddPaper ../../paper/soma/zoomable-somatic-field/zoomable-somatic-field.md}}
+Since tested. The physics book put the zoom's ladder against the lengths of the programme's own levels and found it not geometric, and found that the zoom's step cannot be gravity's mass. This book adds a second instance of the same lesson: a flock's correlation length grows with the flock, so its kernel's mass is zero at the flock's scale (the section "The flock's range, checked"). The master equation's $k$ is fixed by each system, by its symmetries and its gaps, not handed down by a ladder `derived-under-assumptions`.
 
-{{AddPage}}
-
-# Reading The Geographic Somatic Field
+## The Geographic Somatic Field
 
 The Geographic Somatic Field paper is the best place to test whether the programme can speak to real complex systems without collapsing them into one ontology. Its central idea is strong and modest enough to be useful: geography supplies boundary conditions. Corridors, basins, lakes, transport routes, and settlement patterns shape propagation. This is true in diffusion, ecology, acoustics, epidemiology, linguistics, and urban systems. The paper translates that fact into the Soma-Field response grammar `interpretive`.
 
@@ -328,11 +332,7 @@ The paper would become much stronger with fitted data: spatial-temporal maps, pa
 
 A useful reader's exercise is to redraw each example as a graph, a spatial kernel, and a boundary-value problem. The exercise will reveal which claims are already operational and which require new data. It will also prevent an easy mistake: confusing a vivid geographic metaphor with a fitted geographic model. A complex-systems reader can then ask for uncertainty, residuals, and held-out prediction rather than accepting visual plausibility. The same model should say where the feature should not travel, because negative predictions are essential to geography.
 
-{{AddPaper ../../paper/soma/geographic-somatic-field/geographic-somatic-field.md}}
-
-{{AddPage}}
-
-# Reading Single-Step Multi-Agent Coordination
+## Single-Step Multi-Agent Coordination
 
 The Swarm Propagator paper is the volume's most operational contribution. It takes a familiar problem — coordinating many agents — and reframes it as a field-response problem. Instead of repeated local messages, a precomputed Green matrix maps sources to coordinated responses. Under the paper's assumptions, the arithmetic comparison between repeated rounds and a single matrix-vector operation is clear, and selected complexity statements have Lean backing as statements about the encoded cost model `kernel-verified`.
 
@@ -342,11 +342,9 @@ The paper also provides a model of how the whole [T]-Theory programme should wri
 
 The paper should be read alongside active-matter and distributed-systems baselines. Its question is not merely whether $O(N^2)$ is smaller than a repeated message process in an abstract cost model. The question is when a global kernel is the right compressed representation of the collective dynamics, and when locality, adaptation, and changing geometry defeat it. That makes it a benchmark paper rather than a universal coordination proof, and benchmarks are often more useful than slogans.
 
-{{AddPaper ../../paper/soma/swarm-propagator/swarm-propagator.md}}
+Since tested. The chapter "A Flock Without a Brain" registered the paper's protocol against a dictator and against local rules. Its one-step kernel did turn a flock faster than local rules (S1 held) and survived the loss of a tenth of the agents as well as they did; and it was held by a tenth of stubborn agents in every seed, exactly as local rules were. A precomputed Green matrix spreads information further per step; it does not change whose information counts `simulated`. The same section on the flock's range shows that the paper's fixed-range kernel is a design for engineered swarms, not a model of a natural flock, whose range is set by symmetry.
 
-{{AddPage}}
-
-# Reading Gestalt Field Dynamics
+## Gestalt Field Dynamics
 
 The Gestalt Field Dynamics paper may seem less central to complex systems than the geographic or swarm papers, but it raises a core emergence problem: how do local elements become a whole? Gestalt theory historically insisted that perception is organised, not assembled additively from independent sensations. Complex systems has a parallel intuition: collective variables can be real even when no individual component contains the whole pattern `interpretive`.
 
@@ -356,11 +354,7 @@ For complex-systems purposes, the testable question is whether the field model p
 
 It is nevertheless important for this book because complex systems often studies pattern completion, closure, and whole-formation without a clinical vocabulary. The Gestalt paper shows how the Soma-Field programme tries to move from experience-near descriptions to landscape mathematics. Whether that move succeeds is a testable question, but the translation itself is valuable. It gives complex-systems researchers a way to discuss perceptual wholes without treating wholes as either magic or mere labels. It also shows why topology needs explicit state spaces before its clinical terms can be carried outward into other systems with scientific control and measurable variables.
 
-{{AddPaper ../../paper/soma/gestalt-field-dynamics/gestalt-field-dynamics.md}}
-
-{{AddPage}}
-
-# Reading The Soma-Field
+## The Soma-Field
 
 The Soma-Field paper supplies the affective engine that the other papers scale outward. It introduces the body-brain field, thresholded conscious report, Hopfield energy, coupling matrix, memory kernel, and clinical vocabulary. For this volume, the central object is not therapy; it is the attractor landscape. Affect is modelled as a dynamical system with basins, barriers, noise, and forcing. That makes it legible to complex-systems scientists even when they do not accept the programme's broader ontology `derived-under-assumptions`.
 
@@ -370,11 +364,9 @@ Nevertheless, the paper is important because it explains why this programme is n
 
 This is the paper to reread whenever the cross-scale language becomes too abstract. It gives the programme its reason for caring about thresholds, memory, body, and reportability. For complex-systems purposes, it turns an agent from a point mass or node into a dynamical medium with history. That change of unit is one of the programme's most important modelling provocations. It is where affective science enters collective dynamics rather than being appended afterwards as a decorative parameter after the collective model is built.
 
-{{AddPaper ../../paper/soma/soma-field-paper/soma-field-paper.md}}
+Since tested. The chapter "Early Warning in the Ice" put the landscape's two routes across a barrier to the climate record: a basin that flattens before the jump, which slows the record down, and a fixed basin escaped by noise, which gives no warning. Before none of Greenland's sixteen abrupt warmings did the record slow; the warmings were kicks, not slides `empirical-result`. The landscape survives the test, through its noise-driven route; the reading of every threshold as a phase transition does not.
 
-{{AddPage}}
-
-# Reading The Soma-Field Research Programme
+## The Soma-Field Research Programme
 
 The synthesis paper is a map of the programme's self-understanding. It introduces mathematical co-identification, summarises the model, reports QUANT-EXP-1 as an exact statevector simulation, discusses the lived case, and lists extensions. For complex-systems readers, its most important contribution is methodological: claims should move from structural analogy to co-identification to formal proof or empirical test only when the relevant assumptions are visible `interpretive`.
 
@@ -384,15 +376,13 @@ The synthesis also shows the programme's risk: once many domains are assembled, 
 
 The synthesis is also the place where readers can see the programme's internal standards emerging: claim registries, proof-status distinctions, simulation reports, and publication paths. Those standards are not yet perfect, but they are exactly the kind of bookkeeping that an ambitious cross-domain complex-systems theory needs if it is to remain corrigible. Read this synthesis as the map of claims, but let each claim stand only where its own evidence label allows it to stand. This row-by-row reading is the safest way to use a synthesis paper responsibly in complex-systems work.
 
-{{AddPaper ../../paper/soma/soma-field-synthesis/soma-field-synthesis.md}}
+Since tested. The physics book re-ran QUANT-EXP-1 with the classical run started where the quantum one starts, and the contrast did not survive: from a matched start most classical runs reach the target basin, and on random landscapes of growing size classical dynamics from random starts beat the anneal at every size tested `simulated`. The synthesis's description above is of the experiment as first reported; the physics book's chapters "The Quantum Contrast, Re-run" and "QUANT-EXP-1 at Scale" are its current state.
 
-{{AddPage}}
-
-# Reading Path-Sensitive Transition Dynamics
+## Path-Sensitive Transition Dynamics
 
 One paper printed in the Trauma volume belongs to this book's argument: *Path-Sensitive Transition Dynamics*. It replaces a pointwise question about transitions, how high is the ridge here, with a functional one, what does the whole route cost, using minimum-action and path-integral methods familiar from the study of rare events in complex systems `derived-under-assumptions`. For a complex-systems reader it is the programme's statement that some regime shifts may be limited by accumulated path cost rather than a single tipping point, with the observables that would distinguish the two `open-hypothesis`. It is printed in full in the Trauma volume.
 
-{{AddPage}}
+Since tested. The ice is this paper's natural example. A warming that comes without slowing is a rare event across a barrier that did not move, which is the case the paper's minimum-action methods were built for: not how high the ridge is, but what the route over it costs and how often noise pays it `derived-under-assumptions`. The early-warning chapter's negative result is therefore not a gap in the programme's tools; it says which of them the climate record calls for.
 
 # Conclusion: Emergence With Assumption Gates
 
@@ -445,6 +435,20 @@ The path forward is therefore deliberately modest in sequence and ambitious in s
 
 That sequence is the scientific meaning of scale discipline in this volume, and the standard this book adopts.
 
+## What This Book Tested
+
+This volume did not only read the programme; it tested it, in the way the physics and geophysics books did. Each test was registered in the project's issue log before it was computed, with its data or its model, its method and its criteria, and each verdict is a theorem in the book's Lean model.
+
+Three things were put to the test, and the answers share a shape. The ice asked whether the programme's thresholds behave as phase transitions, slowing before they cross; before none of Greenland's sixteen abrupt warmings did the record slow, so the warmings were noise carrying the climate over a barrier that stayed where it was `empirical-result`. The starlings asked what the master equation's mass is for a flock; their correlation length grows with the flock, so it is zero `derived-under-assumptions`. The simulated flock asked what a centre buys; it buys speed and immunity to stubborn members at the price of a single point of failure, while shared control, through a precomputed kernel or through neighbours, survives loss and is held by a stubborn tenth `simulated`.
+
+In each case the response grammar held as a form and the system fixed what the grammar leaves open: which route across the barrier, what mass, whose information counts. That is the pattern the physics book found as well. The programme's equations describe how media respond; they do not decide in advance what each medium is like, and where the programme decided in advance, as in calling every threshold critical, the data overruled it.
+
+## Future Work
+
+Four tests follow directly and should be registered before they are run. The first is the other half of the criticality chapter's conditional, hysteresis: a system crossed by noise need not show a loop, a system crossed at a fold must, and records exist in which both directions of a shift were observed. The second is the flock's turning wave: the starlings' turns travel at a constant speed with little loss [@attanasi2014information], which is what a massless wave equation predicts; the published speeds can be set against the master equation's dispersion. The third is a stubbornness ladder: at what share of stubborn members does a shared-control flock stop turning, and does that share shrink or grow with the flock's size. The fourth passes to the social science book, because it needs the layer this book does not model: whether a sign, a rule or a leader is what lets a human group turn when some of its members hold on.
+
+Two longer programmes remain where the introduction left them. The causal-emergence measure would test whether a level of the zoom does more causal work than the level below it; and an explicit renormalisation map, one coupling at one scale predicted from another without refitting, would be the first result that earns the word universality `open-hypothesis`.
+
 # Evidence Ledger
 
 | Claim | Label | Source |
@@ -472,6 +476,7 @@ That sequence is the scientific meaning of scale discipline in this volume, and 
 | The programme's strongest near-term tests are within-domain predictions before cross-scale ontological claims. | `open-hypothesis` | Complex-systems validation methodology |
 | Before none of Greenland's 16 abrupt warmings does NGRIP's lag-1 autocorrelation rise significantly; before the Holocene it falls. Registered E1-E3 refuted: the warmings are noise-induced, not critical crossings. | `empirical-result` | Early Warning in the Ice; `ComplexSystems.EarlyWarningJudge` |
 | One flock of 400, three ways of steering it: the dictator turns it in 4 steps and ignores 10% stubborn agents but fails when its leader is lost (45 of 50); the kernel and the zero centre survive 10% lost (50, 48 of 50) and are held by 10% stubborn in every seed (0 of 50). S1-S3 hold, S4 refuted. | `simulated` | A Flock Without a Brain; `ComplexSystems.FlockJudge` |
+| With 10% lost, the dictator fails in exactly the seeds whose leader is among the lost; S2's margin over the zero centre is within the chance of that draw. | `simulated` | A Flock Without a Brain; `ComplexSystems.FlockJudge` |
 
 ## The ledger against the model {.unnumbered}
 
@@ -479,6 +484,36 @@ Each row of the Evidence Ledger: its labels against the state the Lean model com
 
 ::: {.model-ledger ledger="TTLib.Books.ComplexSystems.ledger"}
 :::
+
+\appendix
+
+# The Papers {.unnumbered}
+
+The six papers the chapter "What the Papers Contribute" introduces, as published, each in its own voice. Their claims are read through this book's evidence labels and its ledger.
+
+{{AddPaper ../../paper/soma/zoomable-somatic-field/zoomable-somatic-field.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/geographic-somatic-field/geographic-somatic-field.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/swarm-propagator/swarm-propagator.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/gestalt-field-dynamics/gestalt-field-dynamics.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/soma-field-paper/soma-field-paper.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/soma-field-synthesis/soma-field-synthesis.md}}
+
+{{AddPage}}
 
 # [T]-Theory Cheatsheet
 

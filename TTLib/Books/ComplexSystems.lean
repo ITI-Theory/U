@@ -182,11 +182,12 @@ def ledger : List (List Label × Claim) :=
    ([interpretive], c20),
    ([openHypothesis], c21),
    ([empiricalResult], EarlyWarningJudge.cNone),
-   ([simulated], FlockJudge.cTradeoff)]
+   ([simulated], FlockJudge.cTradeoff),
+   ([simulated], FlockJudge.cMechanism)]
 
 #labels ledger
 
-/-- The book's claims: its ledger, the refuted registered predictions (their verdicts are the rows `cNone` and `cTradeoff`), and the
+/-- The book's claims: its ledger, the refuted registered predictions (their verdicts are the rows `cNone`, `cTradeoff` and `cMechanism`), and the
     included papers'. -/
 def claims : List Claim :=
   ledger.map (·.2) ++ [EarlyWarningJudge.cE1, EarlyWarningJudge.cE2, EarlyWarningJudge.cE3,

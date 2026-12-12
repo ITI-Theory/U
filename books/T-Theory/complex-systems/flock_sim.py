@@ -106,6 +106,7 @@ def main():
             med = float(np.median(ok)) if ok else float("nan")
             print(f"{protocol} {condition:8s} success {len(ok):2d}/{SEEDS} median {med}", flush=True)
 
+    leader_lost = [bool(np.isin(setup(s)[3], setup(s)[4])) for s in range(SEEDS)]
     runs = ",\n".join(
         f'   ⟨"{p}", "{c}", {record[(p, c)]}⟩' for p in PROTOCOLS for c in CONDITIONS)
     lean = f'''/-
@@ -134,6 +135,9 @@ structure Run where
 
 def runs : List Run :=
   [{runs.lstrip()}]
+
+/-- For each seed, whether the centre's leader is among the lost. -/
+def leaderLost : List Bool := {str(leader_lost).replace("True", "true").replace("False", "false")}
 
 end TTLib.Books.ComplexSystems.Flock
 '''

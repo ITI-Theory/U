@@ -55,7 +55,8 @@
     "terrain": "python scripts/terrain-prep.py",
     "menu-pictures": "node --import ./scripts/check-defaults.mjs scripts/menu-pictures.mjs",
     "check:splash": "node scripts/splash-check.mjs",
-    "check:baseline": "node scripts/baseline-check.mjs"
+    "check:baseline": "node scripts/baseline-check.mjs",
+    "check:flock": "node scripts/flock-check.mjs"
   },
   "dependencies": {
     "@codemirror/lang-markdown": "^6.5.2",

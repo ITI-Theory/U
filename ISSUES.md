@@ -14662,6 +14662,14 @@ as for every document. One book first, read by the author, then the rest.
       control buys speed and immunity to inertia, at a single point of failure; shared control (kernel or neighbours)
       survives loss and is held by 10% stubborn. "A Flock Without a Brain", after the active-matter chapter. Next: the
       Soma Machine's swarm renderer to run the same rules live; Social Science's ladder (flock, stadium wave, society).
+      (12 Dec 20:2x, Copilot) S2 is narrow: the dictator fails in exactly the seeds whose leader is among the lost (5 of
+      50, proved seed by seed: FlockJudge.cMechanism; the record gained leaderLost, the runs unchanged); the zero centre
+      fails in 2, so another draw can tie them. The Soma Machine's engine (apps/instrument/visuals/soma-field-operator/
+      flock-sim.js, the same rules, its own generator) gives the leader lost in 2 seeds and a tie; `npm run check:flock`
+      therefore checks S2 by its mechanism, and S1, S3, S4's failure and the trade-off by their verdicts: PASS. Left
+      for the USM: the renderer and its controls (protocol, lost, stubborn, the turn on a poke), to be designed with the
+      author. The book: the seven Reading stubs made one chapter, "What the Papers Contribute" (each paper's "Since
+      tested"), the papers an appendix; "What This Book Tested" and "Future Work" in the Conclusion.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-178: The 4D baseline: Penrose's equations in Lean, the index, the book — OPEN
