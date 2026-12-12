@@ -14631,6 +14631,31 @@ as for every document. One book first, read by the author, then the rest.
       significant (the largest, GI-7c, tau +0.65, p 0.11); GI-1e tau +0.16, p 0.42. Deviation, stated in the record:
       GI-9 gives 29 points, not 30 (the registration counted the end points inclusively); kept as listed. The warmings
       read as noise-induced (Kramers), not critical crossings. "Early Warning in the Ice", after the criticality chapter.
+      REGISTERED (12 Dec 19:1x, Copilot, before any code is written; the author, 19:09: "lets go with this"). Complex
+      Systems, a flock without a brain: the dictator, the kernel and the zero centre. The question (the author, 12 Dec:
+      "a bird swarm doesnt have a brain, but acts like it has ... dictator vs zero?"): what does central coordination buy
+      in speed, and what does it cost in robustness? One simulated flock, three ways of steering it. Agents: N = 400 in
+      the plane, positions uniform in a disc of radius 10, speed 0.1 per step, headings 0 at the start plus Gaussian
+      noise (sd 0.05 rad); each step a heading is set from a weighted mean of headings, then turned by Gaussian noise
+      (sd 0.1 rad), and the agent moves. The target heading is pi/2; informed agents add 0.5 times the target vector to
+      their weighted mean before normalising. Protocols: C, the centre (the dictator): one informed leader, and every
+      other agent takes the leader's heading; D, the one-step kernel (the swarm paper's protocol): the Green matrix
+      precomputed once from the starting positions, R = (I - 0.9 A0)^-1 with A0 the row-normalised graph of each agent's
+      7 nearest neighbours and itself, R row-normalised, fixed for the run; 5% informed (20 agents); Z, the zero centre:
+      each agent averages itself and its 7 nearest neighbours (Ballerini et al. 2008), recounted every step; the same 5%
+      informed. Conditions: intact; lost, 10% of agents (40, at random, the leader and the informed eligible) removed
+      before the turn, neither seen nor moving (D keeps its precomputed matrix, the lost rows and columns dropped and the
+      rows renormalised); stubborn, 10% (40, at random from the agents neither informed nor the leader) keep heading 0
+      and are seen. Seeds 0-49; each seed fixes positions, the informed, the lost and the stubborn alike for the three
+      protocols. A run succeeds when the mean of the active agents' headings (neither lost nor stubborn) projected on
+      the target reaches 0.8 within 500 steps; its turn time is the first such step. S1 (the swarm paper's claim:
+      speed): intact, D's median turn time is shorter than Z's. S2 (the dictator's price): lost, C succeeds in fewer
+      seeds than Z. S3 (the zero centre's robustness): lost, Z succeeds in at least 45 of 50 seeds, its median turn
+      time at most 20% above intact. S4 (a goal against inertia): stubborn, Z succeeds in at least 25 of 50 seeds (5%
+      with a goal against 10% held). Reported, not judged: every protocol's success count and median time in every
+      condition. The script books/T-Theory/complex-systems/flock_sim.py writes TTLib/Books/ComplexSystems/Flock.lean;
+      the verdicts Lean's (FlockJudge.lean); a failed one reported as failed. The Soma Machine to run the same rules
+      live (swarm renderer), its numbers checked against the record.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-178: The 4D baseline: Penrose's equations in Lean, the index, the book — OPEN
