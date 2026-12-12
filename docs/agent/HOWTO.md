@@ -121,6 +121,10 @@ run `make ttlib`. The layout of the library and what goes where: TTLib/README.md
 
 ## app: run and test the Soma Machine
 
+The splash is what [T]-Theory is, from TTLib (TTLib/Programme.lean: headline, statement, key claims; their states
+from bld/usc/model.json): after changing it, `make ttlib`, `make -C sherlock export`, `make operator-generate`, then
+`npm run check:splash` (the title, the six paragraphs, the source; a screenshot in bld/splash/).
+
 The guide: docs/USM.md. Dev server: `npm run start` in the app folder (or `npx vite --host 127.0.0.1 --port 5299
 --strictPort` beside the author's). Tests are Playwright scripts, `npm run check:*`; launch Chromium with
 `--use-angle=d3d11` or WebGL views draw nothing. On a first visit the splash screen covers the page: click by

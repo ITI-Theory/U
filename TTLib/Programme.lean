@@ -29,6 +29,9 @@ namespace TTLib.Programme
 
 open Lean TTLib
 
+/-- The headline, the statement in four words (the splash's title). -/
+def headline : String := "One field, every scale"
+
 /-- The statement (the home page's words, the author's, 11 Dec 2026). -/
 def statement : String :=
   "[T]-Theory is a research programme that proposes one field, read at every scale from the cosmos to a single \
@@ -52,7 +55,7 @@ structure Key where
 /-- The key claims, in the order the documents give them. The first is the author's (11 Dec 2026: "a bottom up imp is
     more imp ... and should be one of t-theories key claims"). -/
 def keys : List Key := [
-  { id := "implements", title := "A bottom-up implementation of heterotic M-theory",
+  { id := "implements", title := "M-theory, built bottom up",
     claim := Chapters.MTheoryWeb.cImplements, reading := "" },
   { id := "eleven", title := "Eleven dimensions, a type isomorphism", claim := Papers.P20.cEleven,
     reading := "not a compactification, and no physical equivalence" },
@@ -71,6 +74,7 @@ theorem key_ids_unique : (keys.map (·.id)).Nodup := by decide
     file gives the words and the ids, the export the states). -/
 def toJson : Json :=
   Json.mkObj [
+    ("headline", headline),
     ("statement", statement),
     ("products", Json.arr (products.map fun (n, w) => Json.mkObj [("name", n), ("what", w)]).toArray),
     ("keys", Json.arr (keys.map fun k => Json.mkObj [("id", k.id), ("title", k.title), ("claim", k.claim.id),

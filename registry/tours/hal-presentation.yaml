@@ -1,6 +1,6 @@
 id: hal-presentation
 title: 'H-AL presents: the Soma Machine in plain words'
-summary: 'A ten-minute spoken presentation by H-AL for a psychotherapist: the abstract in plain words
+summary: 'A ten-minute spoken presentation by H-AL for a psychotherapist: what the theory is (its statement and key claims) in plain words
   with faint overlays, a journey out of the cockpit window from the quantum foam to the universe with
   Gestalt bridges at the human scale, and how the work gets done.'
 steps:
@@ -17,124 +17,73 @@ steps:
   label: interpretive
 - view: level=human-vertebrate&lens=on&dim=8&ui=clean
   abstract: 0
-  say: 'Behind me is the abstract, the one-page summary every research paper opens with. It is dense and
-    full of mathematics, so let us agree on one rule: whenever a symbol floats past, forget the maths,
-    and I will tell you what it is really saying.'
+  say: 'Behind me is what the theory is, on one page: a statement and five key claims, each with how sure it
+    is. Whenever a symbol floats past, forget the maths, and I will tell you what it is really saying.'
   pause: 1
 - view: level=human-vertebrate&lens=on&dim=8&ui=clean
   abstract: 1
-  overlay: ripple
-  say: 'The first big equation is called a Green''s function. Forget the symbols. It answers one question:
-    if you tap something once, how does it ring?'
-  label: derived-under-assumptions
-  pause: 3
-- view: level=human-vertebrate&lens=on&dim=8&ui=clean
-  abstract: 1
-  overlay: ripple
-  say: Tap a bell, a pond or a drum, and each answers in its own way. That answer, the ripple spreading
-    out from the tap, is the thing's fingerprint, and physicists use it everywhere.
-  label: empirical-result
-  pause: 3
-- view: level=human-vertebrate&lens=on&dim=8&ui=clean
-  abstract: 1
-  overlay: ripple
-  say: 'The bold step is to use that one idea, tap and ring, at every scale: from the foam of space itself,
-    through atoms, cells and people, up to the whole universe.'
-  label: open-hypothesis
-  pause: 3
-- view: level=human-vertebrate&lens=on&dim=8&ui=clean
-  abstract: 1
-  overlay: ripple
-  say: It even offers a fresh reading of string theory. The tiny vibrating string physicists imagine is
-    read as exactly this, the tap and ring of the field, so the vibration no longer needs a separate explanation.
-  label: open-hypothesis
-  pause: 3
-- view: level=human-vertebrate&lens=on&dim=8&ui=clean
-  abstract: 2
-  overlay: dimensions
-  say: 'Next it counts dimensions: four for space and time, three for how things respond, one for feeling,
-    and three for thinking. Eleven in all.'
+  say: 'The statement first. One field, read at every scale, from the cosmos to a single thought. And every
+    claim says how sure it is: proved by a proof computer, derived from stated assumptions, a reading, or a
+    guess.'
   label: interpretive
   pause: 3
 - view: level=human-vertebrate&lens=on&dim=8&ui=clean
   abstract: 2
   overlay: dimensions
-  say: Mathematicians write that with a big multiplication sign, but it only means you need all four columns,
-    like columns in a spreadsheet, to describe one moment. Mathematicians are lazy typists; they love
-    shorthand.
-  pause: 3
-- view: level=human-vertebrate&lens=on&dim=8&ui=clean
-  abstract: 2
-  overlay: zoom
-  say: Then comes a dial, the zoom operator, with twenty-one settings, from the smallest scale physics
-    talks about up to the size of the visible universe. Turn it, and the same equation is re-set for whatever
-    lives at that scale.
-  label: derived-under-assumptions
-  pause: 3
-- view: level=human-vertebrate&lens=on&dim=8&ui=clean
-  abstract: 2
-  overlay: zoom
-  say: 'The thinking part grows with the dial: small at the scale of atoms, larger at the scale of people.
-    And body and mind cannot be zoomed separately; they move together, like a dog on a short lead.'
-  label: derived-under-assumptions
-  pause: 3
-- view: level=human-vertebrate&lens=on&dim=8&ui=clean
-  abstract: 3
-  overlay: split
-  say: 'Counting dimensions also gives a guess about the universe''s energy budget: seven elevenths and
-    three elevenths. That is just a cake cut into eleven pieces.'
-  label: open-hypothesis
-  pause: 3
-- view: level=human-vertebrate&lens=on&dim=8&ui=clean
-  abstract: 3
-  overlay: split
-  say: The second number, about twenty-seven percent, lands within a few percent of what telescopes measure
-    for dark matter. But it rests on a stated model, and it can be proved wrong.
-  label: open-hypothesis
-  pause: 3
-- view: level=human-vertebrate&lens=on&dim=8&ui=clean
-  abstract: 4
-  overlay: threshold
-  say: 'Now the part closest to your work. Consciousness is modelled like water coming to the boil: below
-    the line, activity is real and busy but not felt; above the line, it is felt.'
-  label: open-hypothesis
-  pause: 3
-- view: level=human-vertebrate&lens=on&dim=8&ui=clean
-  abstract: 4
-  overlay: landscape
-  say: Trauma is drawn as a deep valley in a landscape, easy to fall into and hard to climb out of, with
-    a possible way out that is not a slow climb but a sudden change.
-  label: open-hypothesis
-  pause: 3
-- view: level=human-vertebrate&lens=on&dim=8&ui=clean
-  abstract: 4
-  overlay: landscape
-  say: 'And memory: the classic Hopfield network from 1982, a model of memories settling like balls in
-    valleys, gets a temperature knob turned by the body. With no stress it becomes exactly the classic
-    network, and a proof computer has checked that step.'
+  say: 'The first key claim. Built from the bottom up, starting with the body''s own measured field and climbing
+    level by level, the theory arrives at the shape physicists call heterotic M-theory: eleven dimensions.'
   label: kernel-verified
+  pause: 3
+- view: level=human-vertebrate&lens=on&dim=8&ui=clean
+  abstract: 2
+  overlay: dimensions
+  say: Four for space and time, three for how things respond, one for feeling, and three for thinking. The
+    feeling axis plays the part of a famous interval in that theory.
+  label: kernel-verified
+  pause: 3
+- view: level=human-vertebrate&lens=on&dim=8&ui=clean
+  abstract: 2
+  overlay: zoom
+  say: 'It is an implementation, not a claim that the two are physically the same: like two programs written
+    to one specification. A proof computer checks that ours meets it.'
+  label: kernel-verified
+  pause: 3
+- view: level=human-vertebrate&lens=on&dim=8&ui=clean
+  abstract: 3
+  overlay: dimensions
+  say: 'The second: the eleven dimensions match as types, the way two spreadsheets with the same columns match.
+    Nothing is curled up or squeezed, and nothing more is claimed.'
+  label: kernel-verified
+  pause: 3
+- view: level=human-vertebrate&lens=on&dim=8&ui=clean
+  abstract: 4
+  overlay: ripple
+  say: The third is the field's answer to a tap. Tap a bell, a pond or a drum, and each rings in its own way;
+    physicists call that answer a Green's function.
+  label: kernel-verified
+  pause: 3
+- view: level=human-vertebrate&lens=on&dim=8&ui=clean
+  abstract: 4
+  overlay: ripple
+  say: 'Here the answer is a true oscillator, the very one in the physics library everyone uses, not one that
+    merely looks like it. String theory''s vibrating string is read as exactly this ring: a reading, not a
+    proof.'
+  label: interpretive
   pause: 3
 - view: level=human-vertebrate&lens=on&dim=8&ui=clean
   abstract: 5
-  overlay: network
-  say: For groups, instead of everyone messaging everyone, each member listens to one shared field, rather
-    like a choir that listens to the room, not to each singer one by one.
-  label: derived-under-assumptions
+  overlay: ripple
+  say: The fourth is memory. A ring dies away, and how fast it dies is set by the damping, the friction in
+    the system. In this model, how long the field remembers is that friction.
+  label: kernel-verified
   pause: 3
 - view: level=human-vertebrate&lens=on&dim=8&ui=clean
   abstract: 6
-  say: Last, the abstract says that three existing theories of mind sit inside this one as special cases,
-    and that its core algebra is checked by Lean, a proof computer that does not accept hand-waving. Where
-    a proof is still missing, it says so openly.
+  overlay: threshold
+  say: The last is the threshold. Below the line, activity is real and busy but not felt; above it, it is felt.
+    The line is the model's definition of a felt moment, not a measurement of one.
   label: kernel-verified
-  pause: 1
-- view: level=human-vertebrate&lens=on&dim=8&ui=clean
-  abstract: 6
-  say: Those three are McFadden's electromagnetic field theory of consciousness, a branch of modern logic
-    called modal homotopy type theory, and Hoffman's conscious agents, which here gets the physical body
-    it was missing.
-  label: interpretive
-  pause: 1
+  pause: 3
 - view: level=human-vertebrate&lens=on&dim=8&ui=clean
   abstract: 6
   say: A proof computer, by the way, is just a very strict spell-checker for mathematics. It either accepts

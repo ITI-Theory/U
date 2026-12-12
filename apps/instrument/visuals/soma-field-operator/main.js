@@ -13,7 +13,7 @@ import * as THREE from 'three';
 import { leanTowers, scribeIndex, levelFigures, currents as currentsData } from './generated/app-data.js';
 import { createCurrents } from './currents.js';
 import { createDomains } from './domains.js';
-import { levels as registryLevels, paths as registryPaths, models as registryModels, eras as registryEras, lenses as registryLenses, coverage as registryCoverage, zUSFAbstract, sourceResolver, examples as registryExamples, questions as registryQuestions, reading as registryReading, concepts as registryConcepts, reminders as registryReminders } from './generated/app-data.js';
+import { levels as registryLevels, paths as registryPaths, models as registryModels, eras as registryEras, lenses as registryLenses, coverage as registryCoverage, zSplash, zSplashTitle, sourceResolver, examples as registryExamples, questions as registryQuestions, reading as registryReading, concepts as registryConcepts, reminders as registryReminders } from './generated/app-data.js';
 import { appraisalDimensions, bodyGrid } from './human-affect.js';
 import { getScaleMorphism } from './scale-morphisms.js';
 import { get, has as hasRenderer, register } from './renderers/index.js';
@@ -293,7 +293,8 @@ const abstractSplashCopy = document.querySelector('#abstract-splash-copy');
 const abstractSplashSource = document.querySelector('#abstract-splash-source');
 const abstractSplashEnter = document.querySelector('#abstract-splash-enter');
 
-renderTextWithMath(abstractSplashCopy, zUSFAbstract);
+document.querySelector('#abstract-splash-title').textContent = zSplashTitle;
+renderTextWithMath(abstractSplashCopy, zSplash);
 abstractSplashSource.replaceChildren();
 abstractSplashSource.append('SOURCE / ');
 appendSourceLink(abstractSplashSource, sourceResolver.abstract_source);
@@ -3670,7 +3671,7 @@ updateScaleReadout();
 // first render falls back to raw TeX; render again once KaTeX has loaded.
 if (!globalThis.katex) {
   document.querySelector('script[src*="katex"]')?.addEventListener('load', () => {
-    renderTextWithMath(abstractSplashCopy, zUSFAbstract);
+    renderTextWithMath(abstractSplashCopy, zSplash);
     renderZoomEquation();
     updateScaleReadout();
   }, { once: true });

@@ -53,7 +53,8 @@
     "check:currents": "node --import ./scripts/check-defaults.mjs scripts/currents-check.mjs",
     "check:fly": "node --import ./scripts/check-defaults.mjs scripts/fly-check.mjs",
     "terrain": "python scripts/terrain-prep.py",
-    "menu-pictures": "node --import ./scripts/check-defaults.mjs scripts/menu-pictures.mjs"
+    "menu-pictures": "node --import ./scripts/check-defaults.mjs scripts/menu-pictures.mjs",
+    "check:splash": "node scripts/splash-check.mjs"
   },
   "dependencies": {
     "@codemirror/lang-markdown": "^6.5.2",

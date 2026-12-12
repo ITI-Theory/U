@@ -4,7 +4,7 @@
 // app's real ids before it runs; unknown steps are dropped, and nothing in a tour
 // is ever executed as code.
 
-import { eras, levels, models, paths, questions, scores, tours, viewers, zUSFAbstract } from './generated/app-data.js';
+import { eras, levels, models, paths, questions, scores, tours, viewers, zSplash } from './generated/app-data.js';
 import { OVERLAYS, createPresentationStage } from './presentation.js';
 import { FEELINGS, STOPS as VOYAGE_STOPS } from './explorer.js';
 import { companion } from './who.js';
@@ -40,7 +40,7 @@ const SCORE_MODES = ['S', 'F', 'C', 'A', 'G', 'L', 'PV'];
 const POKES = { weak: [0.2], strong: [1.0], twice: [1.0, 1.0] };
 // voices a step may ask for (voice.js personas)
 const VOICES = ['hal', 'mother', 'munch'];
-const ABSTRACT_PARAGRAPHS = String(zUSFAbstract ?? '').split('\n\n').length;
+const ABSTRACT_PARAGRAPHS = String(zSplash ?? '').split('\n\n').length;
 
 // Same rules as scripts/generate.py tour_stage_errors.
 export function stageProblems(step) {

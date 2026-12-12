@@ -14,7 +14,7 @@
  "papers": 27,
  "marks": {"wordmark": "[T]-Theory", "symbol": "[T]"},
  "keys":
- [{"title": "A bottom-up implementation of heterotic M-theory",
+ [{"title": "M-theory, built bottom up",
    "text":
    "[T]-Theory is a bottom-up implementation of heterotic M-theory's bosonic structure: built upward from the body's field, level by level, it arrives at eleven dimensions (4 + 3 + 1 + 3), the limbic axis as Horava-Witten's interval (without it, the heterotic ten), the metric as its tensor floors and the 3-form as its vacuum; the gravitino is truncated, so no supersymmetry, and no physical equivalence is claimed.",
    "reading": "",
@@ -44,4 +44,5 @@
    "Emotion i is perceived iff |E_i| > T_i; the companion's `perceptible` is exactly that.",
    "reading": "the model's definition of a felt mode, not a measurement",
    "id": "threshold",
-   "claim": "P1.eq12"}]}
+   "claim": "P1.eq12"}],
+ "headline": "One field, every scale"}

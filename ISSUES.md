@@ -14159,7 +14159,9 @@ papers; the Fractal Thesis (Books 0 to 15, three volumes); the other books; TTLi
       (12 Dec 00:xx, Copilot) TTLib/Programme.lean: the statement, USF/USM/USC, five key claims (implements, eleven,
       oscillator, memory, threshold), each an existing claim cited by name; programme.json; `{{Claim id}}` (its words),
       `| form=title`, `| form=label` (its state, the model's). The home page cites the key claim (its build now runs
-      the TTLib filter). Left for the release build: the splash (generate.py `zUSFAbstract` still reads P11's abstract).
+      the TTLib filter). The splash (the author, 12 Dec 00:54: "ttlib pls for the splash"): its title is TTLib's headline,
+      its paragraphs the statement and the key claims each with its computed state, its source TTLib/Programme.lean
+      (generate.py `zSplash`, `zSplashTitle`; `npm run check:splash`); H-AL's two tours' splash steps rewritten for it.
 - [ ] AUTHOR (desk): *[T]-Theory: A Cultural Field Phenomenon* (Part2/book/t-theory) has no build: a book of the
       release, or a draft?
 
