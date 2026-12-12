@@ -14311,6 +14311,15 @@ working steps, no copied figures (drawn from the maths instead); the title does 
       missing (no general measure). Then `paper/proofs/LocalGR.lean`'s `axiom linearised_einstein` proved from the
       stated Einstein equation (linearised about Minkowski): one of the programme's axioms retired. After Geophysics
       K, W and E (the author: "geo first, then you choose").
+      (12 Dec 03:xx, the author: "re GR, pls check that no one has done this, or similar".) CHECKED, and they have: GR
+      is being merged into Physlib itself (PhyslibAlpha, December 2026: the spherical metric with all its curvatures;
+      the linearized metric and its Riemann curvature; leanprover-community/physlib pull requests), from Physlib's
+      `gravity` branch (69 modules: Christoffel to Einstein, Schwarzschild, Kerr, Reissner-Nordström, FLRW,
+      linearized gravity; vendored by github.com/BishopWolf/physics on Lean 4.36); and github.com/BrandonMYates/grlab
+      (Apache-2.0: chart-level Christoffel, Riemann, Ricci, Einstein, exact solutions machine-checked). So we do not
+      write our own GR: at the Lean upgrade (ISS-085; we are on 4.33) the GR rows become `held` by Physlib, and
+      `linearised_einstein` is attempted from Physlib's linearized metric. Our own `stated` work keeps to the rows no
+      one is doing (gauge curvature, Yang-Mills, Schrödinger-Newton, the Bell state, density matrices, twistors).
 
 ## ISS-177: Low-level claims audited against Lean and outside libraries — OPEN
 {{Tags area.sherlock, area.ttlib}}
