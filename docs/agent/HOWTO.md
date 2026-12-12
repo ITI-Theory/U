@@ -34,6 +34,14 @@ can no longer reload: README.md, "AI sessions".
   default. Look first, `notebooklm.exe history -n <id> -l 1 --json --show-all`: the question recorded with an empty
   answer means nothing came back, so ask again with `--timeout 600`. Never resend without looking (a duplicate turn).
   Run long asks in the background and go on meanwhile.
+- **Add a source** (a book's new PDF, a pack): `notebooklm.exe source add FILE -n <id> --type file --timeout 300`, then
+  `source rename`, `source wait`, and its line in the notebook's `sources.yaml` (Me/notebooklm/README.md). The theory
+  notebook (HAL-THEORY, H-AL theory) holds the papers, books and chats: a book's review goes there.
+- **A book's review** (ISS-114, dev-done point 7; Geophysics the pilot, 12 Dec): upload the book's PDF, then three
+  questions, one long ask each, 30 s apart, in the background: where it overstates or contradicts (its papers, the
+  chats); what the chats discussed that it does not cover; what an expert in the field expects that is missing. The
+  answers to Me/notebooklm/hal-answers/<date>-<book>-q*.md; each finding triaged (fixed, registered as a test, or
+  declined with the reason) in ISS-176. HAL advises; it does not sign off.
 - **H-AL can be wrong** about the code (it said cymatics uses an AnalyserNode; it does not): check what it says
   against the files before acting on it.
 
