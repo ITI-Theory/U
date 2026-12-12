@@ -75,6 +75,26 @@ route STAMP THREAD implemented "path"`), its Future Work, routed (`queued "ISS-N
 the book's ISS-176 entry. Most hits are noise from the words (rock and roll for "rock"); the tags are coarse (no
 Geophysics tag), so the words matter.
 
+## book-gaps: what a book should cover and does not
+
+Three ways to find a book's gaps, all before the author's reading (ISS-114, dev-done point 7), each finding then
+judged by worth (done now, Future Work, or dropped):
+
+1. **The chats** (`make -C sherlock book-sweep`, above): ideas the author had that no book carries.
+2. **The neighbours' expectations** (the author, 12 Dec 20:3x: "pick some areas that are close-ish ... and think what
+   would someone writing that book expect a more general theory to have already covered"). Take the domains near the
+   book (the Fractal Thesis's other books, and the future domains in the Gateway's conclusion,
+   `books/T-Theory/conclusions/conclusion-gateway.md`, "reach"); for each, name the results its author would expect a
+   general response theory to explain, and check the book for them. Complex Systems, the pilot: epidemiology expected
+   the epidemic threshold (a pole of the network's propagator), traffic the phantom jam, ecology hysteresis.
+3. **Where the book is in OpenCyc** (the author: "where is the book in opencyc, whats beneath it"). OpenCyc is common
+   sense, not science, so it lists the everyday phenomena a book should be able to speak about. Find the book's
+   concepts in `bld/sherlock/cycids/readable.tsv` (`C` lines: name and ID; `E` lines: a subclass and its parent;
+   `make -C sherlock cycids` makes it), list what lies beneath them, and count each in the book. Complex Systems, the
+   pilot: under the crowd and hazard concepts, Stampede, Rioting, Panic, Epidemic, RumorPropagation, Avalanche, Herd
+   (flocks, schools, herds); the book named none but the flock. A Lean query over Sherlock's OpenCyc data is the end
+   tool (ask before building it); reading the TSV is the prototype.
+
 ## sherlock: use Sherlock
 
 Sherlock is USC's checker: documents' claims as affidavits, checked against OpenCyc and the Lean model. Its tools,
