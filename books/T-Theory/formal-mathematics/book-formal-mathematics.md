@@ -317,6 +317,35 @@ These open problems are not peripheral. They are the route by which the programm
 | A typed claim ledger would make evidence status queryable. | `interpretive` | repository evidence-label discipline |
 | QUANT-EXP-1 needs a formal probability model to become a theorem. | `simulated` | `LimbicTunnel.lean`; quantum simulation paper |
 
+# The Library the Book Asked For
+
+The fifth of the open routes above asked for a formal claim ledger: a typed database linking each prose claim to its Lean declarations, its proof status and its dependencies, so that a reader could ask which claims depend on the axiom registry, which use the Gaussian free field library, which are blocked by `sorry`, and which have simulation evidence but no theorem. Since this volume's first draft the programme has built one, and it is the library the series now stands on, TTLib. This chapter describes what it is and answers the route's questions from it.
+
+## A claim as a Lean object
+
+In TTLib a claim is a structure with four fields: a short identifier, the document's own words in one line, the statement as a proposition, and its denial, which defaults to the statement's negation (`TTLib.Core.Claims`). A claim is witnessed by an instance of `Witness`, a proof of its statement, or refuted by an instance of `Refutation`, a proof of its denial. Neither is written as a label. The claim's state is computed from whichever instance exists: open if neither, inconsistent if both, and otherwise from the axioms the proof actually uses, which Lean collects. A witness on Lean's three standard axioms alone is kernel-verified; a witness resting on anything more is derived under assumptions, and the state names what it rests on; a witness through `sorry` is a frontier, an unfinished proof marked as one; a refutation is refuted `kernel-verified`.
+
+This is the design decision that matters. In the papers' first form, an evidence label was a word an author chose. In TTLib the state is a fact about the proof, and the author's label is checked against it: each book's ledger lists its rows with their labels, and a command, `#labels`, sets every row's label against its computed state and reports it as agreeing, understated, unrecorded, unbacked or contradicted, with the counts. A row labelled kernel-verified whose proof uses the axiom registry would be reported, not passed over; the books' ledgers are kept at full agreement before a book goes to its reader `kernel-verified`.
+
+## Papers and books as slices
+
+Each paper has its module under `TTLib/Papers/`, and each book its module under `TTLib/Books/`, with the book's own registered tests beneath it. A book's ledger chains each row to the chapter that carries it: to a paper's claim, to a judge's verdict, or to a proposition stated in the book's own words where the model records nothing more. The census (`TTLib/Tools/Census.lean`) reads every chapter at once. On the night of 12 December 2026 the papers' 264 claims stood at 189 kernel-verified, 45 open and 30 refuted, none derived under assumptions, none frontier and none inconsistent; and the books' ledgers held 676 rows, 642 of them stated as Lean propositions, 10 resting on another document's claim, and 24 in words only, with 268 still open `kernel-verified`. The numbers are the model's, not this book's: they change when the model does, and the census prints them again.
+
+The rest of the documents' machinery reads from the same library. An equation is written once, in `TTLib/Equations/`, with its symbols and its sources, and a document cites it by identifier; the book prints the equation the library holds. A count a document states, the number of levels, of dimensions, of domain books, is cited from the library too, and a separate check finds counts typed by hand and compares them with the model. Each book ends with "The ledger against the model", a table generated when the book is built, so that nothing in it is typed. And the library is closed: a check (`TTLib/Tools/Closure.lean`) lists any import from outside TTLib, Mathlib and Physlib, so that the library could stand in a repository of its own.
+
+## The route's four questions, answered
+
+*Which claims depend on the axiom registry?* Every one whose state reads "derived under assumptions", with the axioms named in the state itself. The next chapter's kernel census counts them across the whole library: forty declarations resting on twenty-two of the programme's axioms, and every ledger row among them labelled derived under assumptions `empirical-result`.
+
+*Which are blocked by `sorry`?* Every one whose state reads "frontier". There are none: no claim in the census is a frontier, and the kernel census finds no declaration in the library that depends on `sorryAx` at all `empirical-result`.
+
+*Which use the Gaussian free field library?* This one is not yet a query. The papers on Euclidean field theory import OSforGFF, and their claims are witnessed through it, but the state of a claim records axioms, not the libraries its proof passes through, and OSforGFF's theorems rest on the standard three. A provenance query, which modules a witness's proof reaches, is the natural next tool; the kernel census already walks every dependency and could report modules as well as axioms `open-hypothesis`.
+
+*Which have simulation evidence but no theorem?* Those whose label is simulated and whose state is open; `#labels` already compares the two and would report a simulated row claimed as kernel-verified. QUANT-EXP-1's general claim is the example the programme has: a registry axiom whose evidence is the simulated run, and so a row derived under that assumption, never a theorem `derived-under-assumptions`.
+
+## What it changes for this volume
+
+Three of this book's earlier chapters were written against the source files as they stood, by reading them; their remarks on the proof surface, on stale proof status and on the appendix problem are what led to the library. The library does not make those chapters wrong. It moves their questions from prose to computation. Where an earlier chapter says a claim is kernel-verified, the census now says so or says otherwise, and the census wins `interpretive`.
 # The Axiom Registry and the Appendix Problem
 
 `FieldAxioms.lean` deserves its own mathematical discussion because it is easy to misread. It is not a failed proof file. It is a deliberate register of propositions the programme wants to track. In informal mathematics, a conjecture may live in prose for years; here it has a Lean name and a Lean type. That is progress, provided the word axiom remains visible. The danger begins when later prose quotes an axiom as though it had been promoted.
