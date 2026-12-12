@@ -26,7 +26,7 @@ Finally, the volume treats "mind" as a scale-specific physical problem, not as a
 
 This framing also explains why the book includes cosmology beside organism-scale dynamics. The claim is not that the cosmos has human-like feelings. The claim is that the same response architecture is being stress-tested at its most extreme boundary condition: no nervous system, no local organism, only vacuum sectors and cosmological scales. If the formalism cannot be made coherent there, the failure should be recorded. If it can, the result is still a cosmological model, not an anthropomorphic universe `interpretive`.
 
-The reader should expect the embedded papers to speak more boldly than this framing. They are research papers and programme documents, not neutral review articles. Where they say "is", this book often reads "is modelled as"; where they say "proved", this book asks "proved in which file, from which assumptions?"; where they say "derived", this book asks whether the derivation is physical, formal, or conditional. That translation is not hostile. It is the work required to make ambitious prose legible to physicists `interpretive`.
+The reader should expect the papers printed after the book to speak more boldly than this framing. They are research papers and programme documents, not neutral review articles. Where they say "is", this book often reads "is modelled as"; where they say "proved", this book asks "proved in which file, from which assumptions?"; where they say "derived", this book asks whether the derivation is physical, formal, or conditional. That translation is not hostile. It is the work required to make ambitious prose legible to physicists `interpretive`.
 
 The practical reward of that translation is a cleaner research agenda. A sceptic can reject the cosmology while still testing the Hopfield model; a string theorist can ignore the clinical language while examining the compactification claim; a mathematical physicist can inspect the OS and Lean files without endorsing the metaphysics. The book is modular because the evidence is modular `interpretive`.
 
@@ -38,7 +38,7 @@ They tell the reader not only what is claimed, but how much weight the claim is 
 
 Without that load limit, precision vocabulary becomes another form of persuasion rather than a check on persuasion `interpretive`.
 
-The remaining chapters apply that load limit repeatedly and without exception from this point onward, including every embedded paper here.
+The remaining chapters apply that load limit repeatedly and without exception from this point onward, including every paper printed after it.
 
 # Introduction: Field Equations of Mind
 
@@ -81,7 +81,7 @@ where $\Lambda_{\mathrm{obs}}\approx1.09\times10^{-52}\,\mathrm{m}^{-2}$ and the
 
 QUANT-EXP-1 also needs a clean boundary. It is an exact 8-qubit dense statevector simulation of a transverse-field Ising/Hopfield landscape. It reports cold classical non-escape across the hardened barriers and a quantum Awe-dominant peak around $0.408$--$0.410$ `simulated`. It did not use D-Wave, IBM, or other quantum hardware. It does not prove therapy, consciousness, or runtime quantum advantage. Its value for physicists is narrower and still real: it supplies a transparent model in which transverse-field dynamics reaches a basin that the tested low-noise classical dynamics does not. That is a useful simulation of reachability in one landscape class.
 
-What, then, should a physicist take from the volume? Not that physics has already absorbed experience. Not that a proof assistant has verified cosmology. Not that an 8-qubit simulation demonstrates a clinical mechanism. The proposition is more modest and more demanding: field theory supplies a precise language in which these claims can be written sharply enough to be wrong. The embedded papers develop a chain from affective Hopfield dynamics, through quantum reachability, through 11D response bookkeeping, to cosmological comparisons and $G_2$-style symmetry breaking. This book's original prose supplies the warnings, units, labels, and physical reading needed to keep that chain from becoming a slogan.
+What, then, should a physicist take from the volume? Not that physics has already absorbed experience. Not that a proof assistant has verified cosmology. Not that an 8-qubit simulation demonstrates a clinical mechanism. The proposition is more modest and more demanding: field theory supplies a precise language in which these claims can be written sharply enough to be wrong. The papers develop a chain from affective Hopfield dynamics, through quantum reachability, through 11D response bookkeeping, to cosmological comparisons and $G_2$-style symmetry breaking. This book's original prose supplies the warnings, units, labels, and physical reading needed to keep that chain from becoming a slogan.
 
 ## The Reader's Contract
 
@@ -518,6 +518,43 @@ Third, the critical point is where the programme's measurable predictions are st
 | Below $\kappa_c$ the squared mass closes linearly, $k^2 - \kappa W = W(\kappa_c - \kappa)$: $\xi \propto (\kappa_c - \kappa)^{-1/2}$. | `kernel-verified` | `Critical.lean` |
 | With damping, $(\kappa_c - \kappa)\,\tau \to \gamma/(Wv^2)$: the memory time diverges as $(\kappa_c - \kappa)^{-1}$. | `kernel-verified` | `Critical.lean` |
 
+# What G₂ Says About the Coupling Matrix
+
+The $G_2$ paper offers the programme's cleanest bridge between its eight emotional mechanisms and the seven compact dimensions: write the BRECVEMA coupling matrix as a symmetric ideal plus a remainder,
+
+$$W_8 = \tfrac{6}{5} I_8 + \delta W,\qquad \operatorname{tr}\delta W = 0,$$
+
+call the ideal $G_2$-invariant and the remainder $G_2$-breaking, and measure the breaking: $\|\delta W\|_F / \|W_8\|_F = 0.484$. The Lean model of the paper checks the split, its uniqueness and its norms exactly `kernel-verified`. It also records what fails: the holonomy axiom's hypotheses (a traceless matrix) do not hold for the model's own matrix, whose trace is $48/5$, and the claim that each coupling "relaxes toward 6/5" mistakes the ideal's diagonal for its couplings (`TTLib.Papers.P24`). This chapter asks the question the paper leaves to Lie theory: what does $G_2$ add?
+
+## The invariant part, computed
+
+$G_2$ is the automorphism group of the octonions. It fixes the real unit and acts on the seven imaginary units, so under $G_2$ the eight-dimensional space splits as $\mathbb{R}^1 \oplus \mathbb{R}^7$. By Schur's lemma, which the paper states, a $G_2$-invariant matrix is a combination $\lambda_0 P_0 + \lambda_1 P_1$ of the projections onto the two pieces. That gives an invariant family with two parameters, not one, so the paper's $\tfrac65 I_8$ is a special case, $\lambda_0 = \lambda_1$, and the question is whether the special case is the right one.
+
+The closest invariant matrix to $W_8$ has $\lambda_0 = e^\top W_8 e$, the matrix's entry along the real unit $e$, and $\lambda_1 = (\operatorname{tr} W_8 - e^\top W_8 e)/7$, the average over the other seven. The paper does not say which mechanism is the real unit. It does not need to: every diagonal entry of $W_8$ is $6/5$, so whichever mechanism is chosen, both coefficients are $6/5$ (`TTLib.Books.Physics.G2Reading`, `cSplit`) `kernel-verified`. The paper's ideal is the $G_2$-invariant part, and its split is right.
+
+## What the breaking measures
+
+The same fact has a second consequence, and it is the more important one. Because the diagonal is constant, subtracting $\tfrac65 I_8$ removes the diagonal and nothing else: $\delta W$ is exactly the off-diagonal part of $W_8$, zero on the diagonal and equal to $W_8$ off it (`cOffDiagonal`) `kernel-verified`. The 48.4 per cent "symmetry broken" is the share of the matrix's norm carried by the couplings between mechanisms. It would be the same number with $G_2$ replaced by the full orthogonal group $O(8)$, or by no group at all: any matrix with a constant diagonal splits this way, and the size of the remainder says only how strongly its components are coupled.
+
+So the $G_2$ language adds nothing to this number. It does not make it wrong: the arithmetic is exact, and the invariant part is what the paper says it is. But the bridge it promises, between eight mechanisms and seven compact dimensions, is not carried by the decomposition. A matrix with a constant diagonal has the same split under every group that fixes the identity. What would carry it is a reason why one mechanism plays the octonions' real unit and the other seven its imaginary units: a structure in the couplings that $G_2$ preserves and a smaller symmetry would not. The constant diagonal is the one structure the matrix has, and it is the one that every group preserves.
+
+## What would make $G_2$ do work
+
+Three things would turn the language into a claim.
+
+1. **A distinguished mechanism.** If one mechanism's self-coupling differed from the others', $\lambda_0 \ne \lambda_1$, the invariant part would be genuinely $G_2$'s and not $O(8)$'s, and which mechanism it is would be a finding.
+2. **The octonion multiplication.** $G_2$ preserves a specific three-form on the seven imaginary units, the octonions' multiplication table. A test of $G_2$ would ask whether the couplings among the seven respect that three-form better than chance: whether the coupled triples are the octonions' associative triples.
+3. **Holonomy, honestly.** A $G_2$-holonomy manifold is a seven-dimensional geometry, not an eight-by-eight matrix. The paper's holonomy axiom needs a traceless matrix, which the model's is not. Either the axiom's statement or its use must change.
+
+Each is a computation the programme can do in Lean on its own table. Until one is done, the honest reading of the $G_2$ paper is an exact decomposition of a matrix with a constant diagonal, named after a group that adds no information to it.
+
+## Ledger
+
+| Claim | Label | Source |
+|---|---|---|
+| Whichever mechanism is the real unit, the closest $G_2$-invariant matrix to $W_8$ is $\tfrac65 I_8$: the paper's split is right. | `kernel-verified` | `G2Reading.lean`; G2 paper |
+| $\delta W$ is exactly $W_8$'s off-diagonal part: its 48.4 per cent is the couplings' share of the norm, under any group. | `kernel-verified` | `G2Reading.lean`; G2 paper |
+
 # Quantum, Biological, and Symmetry-Broken Regimes
 
 At organism scale, the USF programme is not primarily a cosmology. It is a dynamical model of body--brain affect, using a field vocabulary to represent sub-perceptual persistence and thresholded awareness. The finite model is Hopfield-like: the system has a state vector, a coupling matrix, an energy landscape, and attractor basins. That vocabulary is familiar to physicists because it resembles spin-glass and associative-memory models. The novelty is the interpretation of the state components as affective and somatic modes `derived-under-assumptions`.
@@ -586,19 +623,21 @@ The programme can accommodate these demands. Indeed, its emphasis on response ke
 | Penrose relevance is attractor-topology analogy, not Orch-OR confirmation. | `interpretive` | Quantum Soma paper; Penrose reference |
 | $W_8=W_{G_2}+\delta W$ is algebraic; compact $G_2$ holonomy remains open. | `derived-under-assumptions` | G2 paper; `BRECVEMAVariational.lean` |
 
-# Reading The Soma-Field
+# What the Papers Contribute
 
-The first embedded paper should be read as the effective-field-theory entry point rather than as the final physics. Its central move is to replace discrete emotion labels with a persistent body--brain field whose thresholded excitations become conscious emotional reports. The useful physics object is the Hopfield energy landscape: attractor basins correspond to stable affective regimes, couplings encode co-activation and inhibition, and noise or forcing terms drive transitions `derived-under-assumptions`.
+The nine papers behind this book are printed after it, as published, each in its own voice. This chapter reads them as a physicist would: what each contributes, where its claims are strong, and which chapter of this book now tests them. The papers stand as written; where the book has found an error, the paper is corrected at its source.
+
+## The Soma-Field
+
+The Soma-Field paper should be read as the effective-field-theory entry point rather than as the final physics. Its central move is to replace discrete emotion labels with a persistent body--brain field whose thresholded excitations become conscious emotional reports. The useful physics object is the Hopfield energy landscape: attractor basins correspond to stable affective regimes, couplings encode co-activation and inhibition, and noise or forcing terms drive transitions `derived-under-assumptions`.
 
 For physicists, the most productive reading is to ask what would make the model measurable. What are the components of $\mathbf{e}(t)$? How is $W$ inferred? Which physiological variables couple to the field, and with what units? How does the model treat asymmetric couplings, non-equilibrium driving, memory, and hysteresis? The paper is strongest when it states these as formal modelling commitments and weakest when clinical language appears to carry more evidence than the mathematics supplies. Its clinical implications are hypotheses and testimony-sensitive interpretations, not efficacy claims `open-hypothesis`.
 
 The paper also introduces a useful cross-language discipline. A claim can be written in QFT notation, categorical language, Lean sketches, and clinical prose. Agreement across notations is not proof, but disagreement exposes where the model is under-specified. Read the appendices in that spirit: the `sorry` markers and proof obligations are not embarrassments to hide; they are the map of the remaining physics.
 
-{{AddPaper ../../paper/soma/soma-field-paper/soma-field-paper.md}}
+In this book, the chapter "Memory Near a Transition" gives its thresholds a measurable consequence: a field near its threshold remembers longer, as the square of its correlation length.
 
-{{AddPage}}
-
-# Reading Quantum Topology and Trauma
+## Quantum Topology and Trauma
 
 The quantum paper should be read as a controlled simulation study. Its 8-qubit Ising/Hopfield instance has analytic ground truth, a deliberately difficult Fear--Awe barrier, and a transparent transverse-field annealing schedule. The reported contrast is not between human therapy and a quantum computer; it is between a tested low-noise classical dynamics and an exact statevector transverse-field evolution on the same model landscape `simulated`.
 
@@ -606,11 +645,9 @@ The paper's Penrose framing is provocative but should not distract from the narr
 
 The correct next physics questions are obvious. Does the result persist under alternative schedules, noise models, and larger landscapes? Can hardware reproduce the statevector behaviour? Is there a rigorous probabilistic theorem connecting barrier topology to escape rates in this class? Until then, the result is model-class reachability evidence and an invitation to formal analysis, not proof of a quantum mechanism in brains.
 
-{{AddPaper ../../paper/soma/quantum-soma-penrose/quantum-soma-penrose.md}}
+In this book, the chapter "The Quantum Contrast, Re-run" repeats its headline comparison with the classical and quantum runs started alike, and finds that the contrast belongs to the starting states.
 
-{{AddPage}}
-
-# Reading The Universal Somatic Field
+## The Universal Somatic Field
 
 The USF paper is the architectural centre of this volume. It states the eleven-dimensional decomposition, the scale-invariant Green-function idea, the threshold model of consciousness, and the type-level relationship to M-theory bookkeeping. It is also where many readers will be tempted to accept too much too quickly. The right reading is layered: the formal type decomposition is one layer, the compactification analogy another, and the physical identification of a somatic field another still `derived-under-assumptions`.
 
@@ -618,11 +655,9 @@ The paper's most useful contribution for physics is its insistence that the resp
 
 Lean names should be read precisely. `somaField_iso_mtheory` checks a product isomorphism. `consciousness_dichotomy` checks an order split around $\sqrt2$. Imported OS results apply to a Gaussian free-field object. None of these makes the biological or cosmological interpretation automatic. The paper is best treated as a map of a research programme, not as a completed unification.
 
-{{AddPaper ../../paper/soma/universal-somatic-field/universal-somatic-field.md}}
+In this book, the chapter "Memory Near a Transition" shows that its memory time $\tau_m = 1/(kv)$ is the critically damped special case.
 
-{{AddPage}}
-
-# Reading The Zoomable Universal Somatic Field
+## The Zoomable Universal Somatic Field
 
 The zoomable paper generalises the architecture across scales. It is the place to look for the programme's scale discipline: each scale $\sigma$ has a substrate, characteristic $k(\sigma)$, boundary conditions, and a version of the response equation. The best physicist's reading is not "the same equation proves all systems are one thing," but "the same response grammar is instantiated under different operators and constraints" `interpretive`.
 
@@ -630,11 +665,9 @@ Its treatment of existing theories is also valuable. McFadden's CEMI field appea
 
 The paper's proof-status table should be read with the current ledger in mind. It contains strong formal objects and explicit axioms, but project-wide "no sorry" rhetoric is no longer accurate. Its cosmological fractions, consciousness threshold, and $G_2$ language should be brought forward with the evidence labels used here: arithmetic or type facts where checked, model-derived comparisons where assumptions enter, and open hypotheses where physical calibration is absent.
 
-{{AddPaper ../../paper/soma/zoomable-somatic-field/zoomable-somatic-field.md}}
+In this book, the chapter "The Zoom: Is the Ladder Geometric?" holds its equal-step ladder to the dial's own lengths, where it fails.
 
-{{AddPage}}
-
-# Reading The Cosmological Constant as Vacuum Amplitude
+## The Cosmological Constant as Vacuum Amplitude
 
 This paper is the volume's most direct challenge to standard cosmological intuition. It proposes that the cosmological constant is not the naive zero-point-energy sum but a vacuum amplitude of the USF tensor trace. The current numerical result is specific: $\Lambda_{\mathrm{USF}}=(21/11)H_0^2/c^2\approx1.01\times10^{-52}\,\mathrm{m}^{-2}$ for $H_0=67.36$, compared with $\Lambda_{\mathrm{obs}}\approx1.09\times10^{-52}\,\mathrm{m}^{-2}$, ratio $0.93$ `derived-under-assumptions`.
 
@@ -642,11 +675,9 @@ Read the derivation as a model-derived comparison. It does not solve the cosmolo
 
 The paper's most important clarification is that $\Lambda$ is constant. The fraction $7/11$ is used for a present-day density comparison under the model; it is not a claim that $\Omega_\Lambda(z)$ is constant. Any future development must therefore confront expansion history, perturbations, and dark-energy constraints with that distinction explicit.
 
-{{AddPaper ../../paper/soma/cosmological-constant-derivation/cosmological-constant-derivation.md}}
+In this book, the chapter "The Sky's Verdict" holds $7/11$ and $w=-1$ to ACT DR6 and DESI DR2.
 
-{{AddPage}}
-
-# Reading Dark Matter as the Spatial Vacuum
+## Dark Matter as the Spatial Vacuum
 
 The dark-matter paper extends dimensional bookkeeping from the compact sector to the three non-compact spatial directions. Its headline value, $\Omega_{\mathrm{DM}}=3/11\approx0.2727$, lies close to the Planck 2018 TT,TE,EE+lowE+lensing dark-matter fraction $0.2645$ [@planck2018cosmology]. The paper then argues that the spatial block should cluster gravitationally, carry no electromagnetic charge, and behave as pressureless matter `derived-under-assumptions`.
 
@@ -654,11 +685,9 @@ The density fraction is the easy part. The physical behaviour is the hard part. 
 
 The paper is useful because it states the needed properties clearly: clustering, neutrality, and $w\simeq0$. Treat its Lean-backed arithmetic as arithmetic; treat its local-geometry neutrality and pressure claims as assumptions or derived consequences of assumptions. The research path is perturbative cosmology, not further numerological comparison.
 
-{{AddPaper ../../paper/soma/dark-matter-spatial-vacuum/dark-matter-spatial-vacuum.md}}
+In this book, the chapter "The Sky's Verdict" measures $3/11$ against ACT's physical densities with their own errors, and it is more than five standard deviations high.
 
-{{AddPage}}
-
-# Reading G₂ Symmetry Breaking
+## G₂ Symmetry Breaking
 
 The G2 paper is narrower and, for that reason, cleaner. It asks how an 8D BRECVEMA emotional mechanism space can relate to a 7D compact-sector story. Its answer is algebraic: decompose $W_8$ into a symmetric ideal $(6/5)I_8$ and a traceless perturbation $\delta W$. The ratio $\|\delta W\|_F/\|W_8\|_F=0.484$ quantifies the symmetry breaking in the chosen coupling matrix `derived-under-assumptions`.
 
@@ -666,29 +695,23 @@ Physicists should appreciate both the usefulness and the limit. Traceless decomp
 
 Read this paper as an algebraic compatibility result. It strengthens the programme by replacing a vague 8-to-7 handwave with a concrete decomposition. It also sharpens the remaining obligation: to derive or reject the geometric $G_2$ compactification, rather than borrowing its prestige from the notation.
 
-{{AddPaper ../../paper/soma/g2-symmetry-breaking/g2-symmetry-breaking.md}}
+In this book, the chapter "What G₂ Says About the Coupling Matrix" computes the invariant part: the split is right, and the breaking it measures is the couplings' share of the norm under any group.
 
-{{AddPage}}
+## The Universal Somatic Field as a Euclidean Quantum Field Theory
 
-# Reading The Universal Somatic Field as a Euclidean Quantum Field Theory
-
-The eighth embedded paper places the free field in constructive quantum field theory. Its argument is short: the USF propagator in momentum space, $G(p)=1/(p^2+k^2)$, has the form of the massive Gaussian free field propagator with mass $m=k$; the Gaussian free field is known to satisfy the five Osterwalder–Schrader axioms; so under that identification the free USF inherits them, including reflection positivity, the condition that allows a physical Hilbert space and Wick rotation to Minkowski signature `derived-under-assumptions`.
+This paper places the free field in constructive quantum field theory. Its argument is short: the USF propagator in momentum space, $G(p)=1/(p^2+k^2)$, has the form of the massive Gaussian free field propagator with mass $m=k$; the Gaussian free field is known to satisfy the five Osterwalder–Schrader axioms; so under that identification the free USF inherits them, including reflection positivity, the condition that allows a physical Hilbert space and Wick rotation to Minkowski signature `derived-under-assumptions`.
 
 The formal part is strong and imported. The Osterwalder–Schrader results for the Gaussian free field were proved in Lean 4 by Douglas, Hoback, Mei and Nissim, and the programme's file applies them by name to the free field at mass $k$; those applications are kernel-checked `kernel-verified`. The physical claim is the identification itself, $m \leftrightarrow k$, which is a modelling step, not a theorem. A physicist should read the paper as showing that the free model is a well-posed Euclidean field theory, not that the somatic field is one.
 
-{{AddPaper ../../paper/soma/usf-euclidean-qft/usf-euclidean-qft.md}}
+In this book, the chapter "The Interacting Field at Its Critical Coupling" shows where the imported theorem's hypothesis, a positive mass, gives out.
 
-{{AddPage}}
+## Osterwalder–Schrader Axioms for the Interacting Universal Somatic Field
 
-# Reading Osterwalder–Schrader Axioms for the Interacting Universal Somatic Field
-
-The ninth embedded paper is a proof programme, not a result. It asks what it would take to keep the Osterwalder–Schrader axioms once the field modes are coupled through a Hopfield matrix, and lists the obligations: a lower bound on the Euclidean action, stability of reflection positivity under the coupling (in the Glimm–Jaffe framework), an ultraviolet regularisation compatible with the coupling matrix, and the thermodynamic limit `open-hypothesis`.
+This paper is a proof programme, not a result. It asks what it would take to keep the Osterwalder–Schrader axioms once the field modes are coupled through a Hopfield matrix, and lists the obligations: a lower bound on the Euclidean action, stability of reflection positivity under the coupling (in the Glimm–Jaffe framework), an ultraviolet regularisation compatible with the coupling matrix, and the thermodynamic limit `open-hypothesis`.
 
 Provisional reductions are given for the first two; the last two, and the multi-component interacting theory, are open. Read it as a precise statement of where constructive field theory would have to be extended for the programme's interacting model to be a quantum field theory, and as an invitation to the people who could do it `open-hypothesis`.
 
-{{AddPaper ../../paper/soma/usf-interacting-qft/usf-interacting-qft.md}}
-
-{{AddPage}}
+In this book, the chapter "The Interacting Field at Its Critical Coupling" computes the approach to its critical coupling and shows that its proofs stop there.
 
 # Conclusion: What a Physics of Response Would Require
 
@@ -784,12 +807,41 @@ The third decisive document would be a measured perturbation experiment at organ
 | As the mass vanishes, memory time grows as $\xi^2$: dynamic exponent $z = 2$ (mean-field model A). | `kernel-verified` | `Slowing.lean`; Hohenberg and Halperin |
 | Below $\kappa_c$ the squared mass closes linearly, $k^2 - \kappa W = W(\kappa_c - \kappa)$. | `kernel-verified` | `Critical.lean` |
 | With damping, the memory time diverges as $(\kappa_c - \kappa)^{-1}$ at the critical coupling. | `kernel-verified` | `Critical.lean` |
+| Whichever mechanism is the real unit, the closest $G_2$-invariant matrix to $W_8$ is $\tfrac65 I_8$. | `kernel-verified` | `G2Reading.lean` |
+| $\delta W$ is exactly $W_8$'s off-diagonal part: its 48.4 per cent is the couplings' share of the norm. | `kernel-verified` | `G2Reading.lean` |
 
 ## The ledger against the model {.unnumbered}
 
 Each row of the Evidence Ledger: its labels against the state the Lean model computes for it (`TTLib.Books.Physics`; the verdicts as in the verification report, `docs/VERIFICATION.md`). Generated when the book is built: nothing in this table is typed.
 
 ::: {.model-ledger ledger="TTLib.Books.Physics.ledger"}
+:::
+
+::: {.book-papers}
+\appendix
+
+# The Papers {.unnumbered}
+
+The nine papers the chapter "What the Papers Contribute" introduces, as published, each in its own voice. Their claims are read through this book's evidence labels and its ledger.
+
+{{AddPaper ../../paper/soma/soma-field-paper/soma-field-paper.md}}
+
+{{AddPaper ../../paper/soma/quantum-soma-penrose/quantum-soma-penrose.md}}
+
+{{AddPaper ../../paper/soma/universal-somatic-field/universal-somatic-field.md}}
+
+{{AddPaper ../../paper/soma/zoomable-somatic-field/zoomable-somatic-field.md}}
+
+{{AddPaper ../../paper/soma/cosmological-constant-derivation/cosmological-constant-derivation.md}}
+
+{{AddPaper ../../paper/soma/dark-matter-spatial-vacuum/dark-matter-spatial-vacuum.md}}
+
+{{AddPaper ../../paper/soma/g2-symmetry-breaking/g2-symmetry-breaking.md}}
+
+{{AddPaper ../../paper/soma/usf-euclidean-qft/usf-euclidean-qft.md}}
+
+{{AddPaper ../../paper/soma/usf-interacting-qft/usf-interacting-qft.md}}
+
 :::
 
 # [T]-Theory Cheatsheet

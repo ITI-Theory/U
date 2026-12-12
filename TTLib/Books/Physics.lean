@@ -12,6 +12,7 @@ import TTLib.Books.Physics.SkyJudge
 import TTLib.Books.Physics.ZoomJudge
 import TTLib.Books.Physics.Slowing
 import TTLib.Books.Physics.Critical
+import TTLib.Books.Physics.G2Reading
 
 /-!
 # Physics · the Fractal Thesis's physics book
@@ -23,7 +24,7 @@ Source: `books/T-Theory/physics/book-physics.md`. Includes: P1, P2, P20, P11, P2
 P15. Its own tests: `Physics.SkyJudge` (the eleven's partition and w = -1 against ACT DR6 and DESI DR2; Yukawa's
 range, a check); `Physics.ZoomJudge` (P21's zoom ladder against the dial's own lengths); `Physics.Slowing`
 (the damped slow mode: critical slowing down, z = 2);
-`Physics.Critical` (P15's critical coupling: ν = 1/2, zν = 1); registered before they
+`Physics.Critical` (P15's critical coupling: ν = 1/2, zν = 1); `Physics.G2Reading` (P24's split); registered before they
 were judged (ISS-176).
 -/
 
@@ -180,7 +181,9 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Slowing.cCritical),
    ([kernelVerified], Slowing.cSlowing),
    ([kernelVerified], Critical.cGap),
-   ([kernelVerified], Critical.cMemory)]
+   ([kernelVerified], Critical.cMemory),
+   ([kernelVerified], G2Reading.cSplit),
+   ([kernelVerified], G2Reading.cOffDiagonal)]
 
 #labels ledger
 
