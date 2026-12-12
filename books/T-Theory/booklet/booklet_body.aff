@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-cheatsheet.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-cheatsheet" "[T]-Theory Cheatsheet" document "CS1"
-  source "books/T-Theory/booklet/booklet_body.md" frozen "4caff30d" blob "03a20e68eb9bfe3816a39dc5fa4051dd370fc0a9"
+  source "books/T-Theory/booklet/booklet_body.md" frozen "e3073626" blob "c7f2d90d5e0173d2a222020786e7df2de250e3b7"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-cheatsheet.yaml"
 
   claim CS1
@@ -46,13 +46,13 @@ affidavit "ttheory-cheatsheet" "[T]-Theory Cheatsheet" document "CS1"
     ledger "docs/agent/THEORY-STATUS.md"
 
   claim CS7
-    quote "**Lean 4: no `sorry`; the axioms are declared and labelled**" lines [228] kind ledger
+    quote "**Lean 4: no `sorry`; the axioms are declared and labelled**" lines [230] kind ledger
     finding "re-frozen at af1e2b8: no real sorry in paper/proofs (checked 27 Nov) and the axioms are labelled; at 960d403 the line claimed 0 sorries and 0 extra axioms, contradicted then"
     consistent label sourced
     ledger "paper/soma/lean-proofs-appendix/lean-proofs-appendix.md"
 
   claim CS8
-    quote "All five OS axioms machine-checked for the free field (`USF_OSAxioms.lean` via OSforGFF ·" lines [230] kind ledger
+    quote "All five OS axioms machine-checked for the free field (`USF_OSAxioms.lean` via OSforGFF ·" lines [232] kind ledger
     finding "the cheatsheet names the OSforGFF-backed OS axiom check; the current status ledger treats this as an imported Gaussian-free-field result applied under the USF identification"
     consistent label sourced
     ledger "docs/agent/THEORY-STATUS.md"
@@ -94,21 +94,21 @@ affidavit "ttheory-cheatsheet" "[T]-Theory Cheatsheet" document "CS1"
     fixed "29 Nov (ISS-130, corrected; it read the exponent without 2m, called an amplitude)"
 
   claim CS14
-    quote "$\\text{SQ} \\equiv \\lambda_2(\\hat{L}_{ij})$, the Fiedler value; measures synchronisation rate" lines [177, 196] kind ledger
+    quote "$\\text{SQ} \\equiv \\lambda_2(\\hat{L}_{ij})$, the Fiedler value; measures synchronisation rate" lines [179, 198] kind ledger
     finding "the lowest eigenvalue of every graph Laplacian is 0, so SQ ≡ λ₁ measures nothing; the synchronisation rate is the Fiedler value λ₂"
     consistent label kernelVerified
     ledger "sherlock/Fishing/Networks.lean (lowest_is_zero); Mathlib card_connectedComponent_eq_finrank_ker_toLin'_lapMatrix; ISS-126"
     fixed "29 Nov (ISS-130, the cheatsheet corrected; it read λ₁, which is 0 for every graph)"
 
   claim CS15
-    quote "Gutenberg-Richter $b \\approx 1$ is empirical; read as a universality class (proposed)." lines [182] kind ledger
+    quote "Gutenberg-Richter $b \\approx 1$ is empirical; read as a universality class (proposed)." lines [184] kind ledger
     finding "b is said to be empirical and the universality-class reading proposed (no class with b = 3 beta/2 = 1 is named; mean field gives 3/4), as the geophysics book says"
     consistent label interpretive
     ledger "sherlock/Fishing/Seismic.lean (b_from_moment, mean_field, gap_kills_b); ISS-126"
     fixed "29 Nov (ISS-130 sprint, db050b07; it read 'derived from universality class')"
 
   claim CS16
-    quote "Hopfield minimum** for potential games (symmetric couplings)" lines [192] kind ledger
+    quote "Hopfield minimum** for potential games (symmetric couplings)" lines [194] kind ledger
     finding "true for exact potential games (symmetric couplings), false in general: matching pennies has no pure Nash equilibrium, so no energy's minima are its equilibria"
     consistent label kernelVerified
     ledger "sherlock/Fishing/Games.lean (potential_max_nash, no_energy); ISS-126"
@@ -122,7 +122,7 @@ affidavit "ttheory-cheatsheet" "[T]-Theory Cheatsheet" document "CS1"
     fixed "29 Nov (ISS-130 sprint, db050b07; it read 'derived ... Calabi-Yau moduli metric')"
 
   claim CS18
-    quote "high $\\beta$ $\\Rightarrow$ the same trauma wells hold longer on" lines [218, 219] kind ledger
+    quote "high $\\beta$ $\\Rightarrow$ the same trauma wells hold longer on" lines [220, 221] kind ledger
     finding "with D = 1/β the well's depth is W whatever β is; a higher β lengthens the escape exponentially from the same well"
     consistent label kernelVerified
     ledger "sherlock/Fishing/Clinical.lean (dwell_grows_with_beta); paper/proofs/LimbicTunnel.lean (barrier_height); ISS-126"
