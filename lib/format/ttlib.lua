@@ -228,6 +228,39 @@ local function levels_map(brief)
   return { pandoc.BulletList(items) }
 end
 
+-- {{Doors}}, alone in its paragraph: the Gateway's doors (TTLib/Books/Doors.lean, gateway-doors.json), volume by
+-- volume: each domain book with its reader, its question and its equation (or its tagline). Computed from the books'
+-- sheets, so a sheet changed is a door changed.
+local function doors_map()
+  local f = io.open(root .. "/TTLib/data/gateway-doors.json", "r")
+  if not f then error("ttlib.lua: TTLib/data/gateway-doors.json is missing; run `make ttlib`") end
+  local d = pandoc.json.decode(f:read("a"), false)
+  f:close()
+  local blocks, items, volume = {}, nil, nil
+  for _, door in ipairs(d.walk) do
+    if door.volume ~= volume then
+      if items then blocks[#blocks + 1] = pandoc.BulletList(items) end
+      volume, items = door.volume, {}
+      blocks[#blocks + 1] = pandoc.Para { pandoc.Strong(pandoc.Inlines(door.volume_title)) }
+    end
+    local item = pandoc.Inlines { pandoc.Strong(pandoc.Inlines(string.format("Book %d · %s", math.floor(door.number), door.title))),
+      pandoc.Str(","), pandoc.Space(), pandoc.Str("for"), pandoc.Space(), pandoc.Str("the"), pandoc.Space() }
+    item:extend(pandoc.Inlines((door.reader:gsub("^[Tt]he ", ""))))
+    item:extend { pandoc.Str("."), pandoc.Space() }
+    item:extend(pandoc.read(door.question, "markdown+tex_math_dollars").blocks[1].content)
+    if door.equation ~= pandoc.json.null and door.equation then
+      local _, _, tex = lookup("Eq " .. door.equation)
+      item:extend { pandoc.Space(), pandoc.Str("Its"), pandoc.Space(), pandoc.Str("equation:"), pandoc.Space(),
+        pandoc.Math("InlineMath", tex), pandoc.Str(".") }
+    elseif door.line ~= pandoc.json.null and door.line then
+      item:extend { pandoc.Space(), pandoc.Emph(pandoc.Inlines(door.line)) }
+    end
+    items[#items + 1] = { pandoc.Plain(item) }
+  end
+  if items then blocks[#blocks + 1] = pandoc.BulletList(items) end
+  return blocks
+end
+
 local function macro_of(para)
   if #para.content == 1 and para.content[1].t == "RawInline" and para.content[1].format == "ttlib" then
     return (para.content[1].text:match("^{{(.*)}}$"))
@@ -323,6 +356,7 @@ end
 function Pandoc(doc)
   doc = doc:walk { Para = function(para)
     local body = macro_of(para)
+    if body and body:match("^%s*Doors%s*$") then return doors_map() end
     if body and body:match("^%s*Levels%s*$") then return levels_map(false) end
     if body and body:match("^%s*Levels%s*|%s*form%s*=%s*brief%s*$") then return levels_map(true) end
     if body then return render(body) end

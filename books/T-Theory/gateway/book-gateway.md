@@ -114,6 +114,12 @@ Fifth: a field has couplings. Nothing in experience changes alone. Breath change
 
 These ideas are common enough to be intuitive and formal enough to be tested. That is why the Gateway can be read without equations while still preparing the reader for the papers that follow. The book's job is not to make the programme easy by removing its difficulty. It is to make the difficulty honest.
 
+# The Doors
+
+Each of the other domain books opens from here. Each takes one reader, one question, and one equation, or, where a single equation would mislead, one line. They are listed as their own cheat sheets state them, volume by volume. The list is computed from the books themselves, so when a book changes, its door changes with it.
+
+{{Doors}}
+
 # Evidence, Proof, and the Discipline of Not Overclaiming
 
 A new reader naturally asks: is any of this true? The only responsible answer is layered. Some parts are formal statements checked by Lean. Some parts are mathematical consequences of chosen models. Some parts are simulations. Some parts are testimony. Some parts are proposed research. The programme becomes more interesting, not less, when those layers are kept distinct.

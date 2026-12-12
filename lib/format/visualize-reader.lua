@@ -28,7 +28,7 @@ local function protect(text)
   while true do
     local s, e = text:find("{{%s*Visualize", pos)
     local s2, e2
-    for _, name in ipairs({"Eq", "Val", "When", "Level", "Levels", "Book", "Claim"}) do
+    for _, name in ipairs({"Eq", "Val", "When", "Level", "Levels", "Book", "Claim", "Doors"}) do
       local a, b = text:find("{{%s*" .. name .. "[%s}]", pos)
       if b and text:sub(b, b) == "}" then b = b - 1 end
       if a and (not s2 or a < s2) then s2, e2 = a, b end
