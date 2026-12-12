@@ -14670,6 +14670,16 @@ as for every document. One book first, read by the author, then the rest.
       for the USM: the renderer and its controls (protocol, lost, stubborn, the turn on a poke), to be designed with the
       author. The book: the seven Reading stubs made one chapter, "What the Papers Contribute" (each paper's "Since
       tested"), the papers an appendix; "What This Book Tested" and "Future Work" in the Conclusion.
+      REGISTERED (12 Dec 20:0x, Copilot, before it is run; Future Work's third test). Complex Systems, the stubbornness
+      ladder: where does shared control stop turning? The flock model, parameters and success rule as registered above
+      (commit e5d4d376), protocols D and Z, 5% informed (20), the stubborn share s = 0, 1, 2, 3, 4, 5, 6, 8, 10% (0, 4,
+      8, 12, 16, 20, 24, 32, 40 agents, drawn as before from the uninformed), seeds 0-19 per share. The hypothesis (a
+      balance, as linear averaging with held agents suggests): a shared-control flock turns while its stubborn are
+      fewer than its informed and stops once they outnumber them. L1: Z succeeds in at least 10 of 20 seeds at s = 1%
+      and at s = 2% (stubborn under half the informed). L2: Z succeeds in fewer than 10 of 20 at s = 6% and at s = 8%
+      (stubborn outnumbering the informed). L3: the same two for D. Reported, not judged: every share's count and median.
+      The script books/T-Theory/complex-systems/flock_ladder.py writes TTLib/Books/ComplexSystems/Ladder.lean; the
+      verdicts Lean's (LadderJudge.lean); a failed one reported as failed.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-178: The 4D baseline: Penrose's equations in Lean, the index, the book — OPEN
