@@ -14623,6 +14623,14 @@ as for every document. One book first, read by the author, then the rest.
       before the DO events and read them as noise-induced. The script books/T-Theory/complex-systems/ews_ngrip.py writes
       TTLib/Books/ComplexSystems/EarlyWarning.lean; the verdicts Lean's (EarlyWarningJudge.lean); a failed one reported
       as failed.
+      Correction to the note above (12 Dec 19:2x, Copilot, from the paper's Fig. 1 caption): Dakos et al.'s Younger
+      Dryas record is the Cariaco Basin's sediment, not GISP2 (GISP2 is their Bolling-Allerod end). The registration's
+      data, method and criteria are unchanged.
+      (12 Dec 19:1x, Copilot) Judged (TTLib/Books/ComplexSystems/EarlyWarningJudge.lean): E1, E2, E3 refuted. Before
+      the Holocene AR1 falls (tau -0.49, p 0.77; variance's tau +0.39); before the DO warmings tau > 0 in 6 of 14, none
+      significant (the largest, GI-7c, tau +0.65, p 0.11); GI-1e tau +0.16, p 0.42. Deviation, stated in the record:
+      GI-9 gives 29 points, not 30 (the registration counted the end points inclusively); kept as listed. The warmings
+      read as noise-induced (Kramers), not critical crossings. "Early Warning in the Ice", after the criticality chapter.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-178: The 4D baseline: Penrose's equations in Lean, the index, the book — OPEN

@@ -9,6 +9,7 @@ import TTLib.Papers.P12
 import TTLib.Papers.P16
 import TTLib.Papers.P17
 import TTLib.Papers.P19
+import TTLib.Books.ComplexSystems.EarlyWarningJudge
 
 /-!
 # Complex systems · the Fractal Thesis's book
@@ -18,7 +19,8 @@ programme's Lean as stated there (`type_of%`), or to the books' common claims; o
 readings, hypotheses and sourced results the model does not record.
 
 Source: `books/T-Theory/complex-systems/book-complex-systems.md`. Includes: P11, P16, P19, P17, P1,
-P4.
+P4. Its own tests: `ComplexSystems.EarlyWarningJudge` (critical slowing before Greenland's abrupt warmings, NGRIP),
+registered before they were judged (ISS-176).
 -/
 
 namespace TTLib.Books.ComplexSystems
@@ -176,13 +178,15 @@ def ledger : List (List Label × Claim) :=
    ([interpretive], c18),
    ([openHypothesis], c19),
    ([interpretive], c20),
-   ([openHypothesis], c21)]
+   ([openHypothesis], c21),
+   ([empiricalResult], EarlyWarningJudge.cNone)]
 
 #labels ledger
 
-/-- The book's claims: its ledger, and the included papers'. -/
+/-- The book's claims: its ledger, the refuted registered predictions (their verdict is the row `cNone`), and the
+    included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ Papers.P11.claims ++ Papers.P16.claims ++ Papers.P19.claims ++ Papers.P17.claims ++ Papers.P1.claims ++ Papers.P4.claims
+  ledger.map (·.2) ++ [EarlyWarningJudge.cE1, EarlyWarningJudge.cE2, EarlyWarningJudge.cE3] ++ Papers.P11.claims ++ Papers.P16.claims ++ Papers.P19.claims ++ Papers.P17.claims ++ Papers.P1.claims ++ Papers.P4.claims
 
 #status claims
 
