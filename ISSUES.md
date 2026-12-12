@@ -14746,6 +14746,23 @@ as for every document. One book first, read by the author, then the rest.
       edges, <k>, the clustering coefficient, 1/<k>, the configuration model's <k>/(<k^2> - <k>), the largest cluster's
       share at T_sim and at 2 T_sim. The script books/T-Theory/complex-systems/pole_network.py writes
       TTLib/Books/ComplexSystems/Pole.lean; the verdicts Lean's (PoleJudge.lean); a failed one reported as failed.
+      REGISTERED (12 Dec 23:0x, Copilot, before any code is written; the author, 22:5x: "can we do that as well ...
+      tonight"; H-AL's golden nugget, made concrete). Complex Systems, the flock renormalised: the programme's first
+      explicit renormalisation step. Does a coarse-grained flock obey the same rule as the birds, with renormalised
+      couplings? The flock: flock_sim.py's zero centre (Z) at N = 1600, radius 20, its rules unchanged, no informed, no
+      stubborn, headings 0 at the start; 300 steps to settle, then 200 recorded; seeds 0-9. The blocks (Kadanoff's
+      block spins): at the first recorded step, a square grid on positions relative to the flock's centre, the cell's
+      side set so that cells hold b agents on average, b = 4, 16, 64; cells with fewer than b/2 agents dropped; the
+      membership kept for the 200 steps; b = 1, each bird its own block. A block's heading: the angle of its members' mean
+      unit vector. A block's drive: the angle from its heading to the mean heading of its 6 nearest blocks (by centroid,
+      each step). Fit, over blocks and steps, the block's turn (its heading's change, wrapped) against its drive by least
+      squares through the origin: the coupling a_b, the residual noise sigma_b, the fit's R^2_b. R1 (the rule survives
+      coarse-graining): R^2_16 >= R^2_1 / 2. R2 (the coupling renormalises, it does not vanish): a_16 >= 0.25. R3 (the
+      massless, scale-free reading: block noise falls more slowly than independent averaging): the exponent x of
+      sigma_b ~ b^-x, the least-squares slope of -log sigma_b on log b over b = 1, 4, 16, 64, is below 0.4 (independent
+      noise gives 0.5). Each seed's a_b, sigma_b and R^2_b reported; the criteria on the means over seeds. The script
+      books/T-Theory/complex-systems/flock_rg.py writes TTLib/Books/ComplexSystems/RG.lean; the verdicts Lean's
+      (RGJudge.lean); a failed one reported as failed.
       (12 Dec 21:0x, Copilot) Judged (PoleJudge.lean): P1 refuted (T_sim 0.14 against 1/lambda_B 0.0225, six times off);
       P2 passes nominally (1/lambda_A 0.0219); what holds: T_sim more than five times the first pole and within 15% of
       1/<k> (0.155). N 4,158, edges 13,422, clustering 0.557. A diagnostic after the verdict, labelled so in the book:
