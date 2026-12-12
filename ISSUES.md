@@ -14223,6 +14223,21 @@ as for every document. One book first, read by the author, then the rest.
       GapJudge): S1, S2 hold, S3 refuted; N1-N3 hold (2.73 km/s, one-sided); G1, G2 refuted (the predicted direction,
       not significant). The outlook "Living, Not Thinking" ends the conclusion. The book: 36 ledger rows agree, 0
       contradicted. K, W and E deferred to the books phase (the author, 22:51: papers first, then the books one by one).
+      REGISTERED (12 Dec, before any of it is computed): K, nucleation and aftershocks. Theory, in Lean (no data):
+      Dieterich's (1994) seismicity rate after a stress step dtau, R(t) = r / (1 - (1 - e^(-dtau/(A sigma)))
+      e^(-t/t_a)), against Kramers' escape rate over a barrier lowered by dtau, r e^(dtau/D). K0a: the two jumps at
+      t = 0 agree exactly when D = A sigma. K0b: Kramers with the barrier held low gives a constant rate: the decay is
+      not Kramers' but the barrier's recovery (rate-and-state's state variable). K0c: Dieterich's rate obeys
+      R(t) <= r (1 + t_a/t) for t > 0, Omori's law with p = 1 as a bound. Data: the pilot's catalogue (SED, 2010-2024,
+      ML, 0.1 bins) at M >= 1.6 (chapter G's). A mainshock: an event of ML >= 3.5 not within 10 km and 30 days after a
+      larger event; its aftershocks: events of M >= 1.6 within 10 km (epicentral) and 0.01 to 100 days after it. K1:
+      the aftershock times of all mainshocks stacked, one Omori-Utsu fit n(t) = K / (t + c)^p by maximum likelihood on
+      [0.01, 100] days (Ogata 1983), its 95% interval by 1000 bootstrap resamples of the mainshocks (seed fixed): the
+      interval contains p = 1, rate-and-state's. K2: a temporal ETAS model (mu, K, alpha, c, p; Ogata 1988) fitted by
+      maximum likelihood to the whole catalogue at M >= 1.6 (magnitudes above 1.6 as productivity); its branching ratio
+      n = K beta / (beta - alpha) c^(1-p) / (p - 1), beta = b ln 10 with b by Aki-Utsu at 1.6 (n infinite if p <= 1
+      or alpha >= beta), is below 1 and within 0.15 of the whole catalogue's clustered fraction by chapter G's
+      Zaliapin-Ben-Zion procedure. Each verdict Lean's; a failed one reported as failed.
       REGISTERED (11 Dec, before any of it is computed): S, the sensitivity study. It is designed after Prediction 1
       failed, so it cannot reverse that verdict; it asks how much the verdict depends on the protocol. Same catalogue,
       regions and estimator as the pilot. Variants: (a) Mc by b-value stability (Cao and Gao 2002; Woessner and
@@ -14287,6 +14302,15 @@ working steps, no copied figures (drawn from the maths instead); the title does 
       vouches and opens the pull requests (desk).
 - [ ] The book: "The 4D Baseline: standard physics, checked in Lean" (working title), a course companion in
       `TTLib/Books/Works.lean`, after the Gateway frame.
+- [ ] A fifth grade, `stated` (the author, 12 Dec 03:xx: "we know we cant do all the penrose proofs, but can still
+      implement most of it"): the equation written as our own typed Lean definitions, no theorem yet. About 24 of the
+      27 missing: the GR block in coordinates on Mathlib's calculus (Christoffel, geodesic, Riemann, Ricci, Weyl,
+      Einstein's G + Λg = κT), gauge curvature, the covariant derivative, Yang-Mills, Dirac on Physlib's γ,
+      Schrödinger-Newton, slow roll, Bekenstein-Hawking, Boltzmann, Born, the Bell state, density matrices, twistor
+      incidence, the supersymmetry algebra; Penrose's two conjectures stated as hypotheses; the path integral stays
+      missing (no general measure). Then `paper/proofs/LocalGR.lean`'s `axiom linearised_einstein` proved from the
+      stated Einstein equation (linearised about Minkowski): one of the programme's axioms retired. After Geophysics
+      K, W and E (the author: "geo first, then you choose").
 
 ## ISS-177: Low-level claims audited against Lean and outside libraries — OPEN
 {{Tags area.sherlock, area.ttlib}}
