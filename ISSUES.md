@@ -14383,6 +14383,20 @@ as for every document. One book first, read by the author, then the rest.
       The OS proofs need k_eff > 0, so they stop at kappa_c: the programme proves the approach to a transition, not
       the transition; the trauma basin needs a quartic term (phi^4: constructed in 2, 3 dimensions, glimm1987quantum;
       trivial in 4, aizenman2021marginal). Ledger 36 agree. 18,600 words.
+      REGISTERED (12 Dec 14:4x, Copilot, before anything is run; the author, 14:34: "keep going like this"). Physics,
+      QUANT-EXP-1's contrast (P2's quantum experiment, paper/soma/quantum-soma-penrose/quantum_experiment.py, unchanged
+      but for the start and the time). Read from the code, not run: the quantum anneal starts in the uniform
+      superposition |+>^8 and counts success as a peak "Awe-dominant" occupancy (Awe = 1, Fear = 0) of at least 0.2;
+      the classical Langevin starts in the Fear state and counts success as Awe >= 0.5; the anneal's total time is 1
+      (dt = 1/steps). Q0 (Lean, exact): in the uniform superposition the Awe-dominant probability is 64/256 = 1/4, so
+      the quantum criterion holds at the start. Q1 (the contrast with a matched start): classical Langevin as the
+      script's (B10: W[Fear,Awe] = -10; T = 0.02, dt 0.005, 6000 steps), started from a uniformly random bitstring
+      (what measuring |+>^8 gives), 64 seeds (4000 + s): the paper's contrast survives if fewer than 20% of seeds
+      reach Awe >= 0.5. Q2 (adiabaticity): the same B10 anneal (Gamma 5, linear) with total time tau = 1 (the
+      paper's), 10, 100 (dt 1/400): Q2a, at tau = 1 the final probability of the problem's ground state |Awe> is
+      below 0.5 (not adiabatic); Q2b, at tau = 100 it is at least 0.9 (the adiabatic theorem's regime). The script
+      books/T-Theory/physics/q_contrast.py writes TTLib/Books/Physics/Quantum.lean; the verdicts Lean's
+      (QuantumJudge.lean); a failed one reported as failed. Finite-size scaling stays open.
 - [ ] The other thirteen domain books (and the Gateway), one by one, each read.
 
 ## ISS-178: The 4D baseline: Penrose's equations in Lean, the index, the book — OPEN
