@@ -6554,7 +6554,7 @@ question again; small edits trigger none.
 |---|---|---|---|
 | Geophysics | 30,600 | 0 | READY for the author's reading (12 Dec); C2 judged since (20:4x) |
 | Philosophy | 95,000 | 0 | READY for the author's reading (12 Dec 21:0x: review, re-check, chat sweep done) |
-| Physics | 18,600 | 9 | under way (ISS-176) |
+| Physics | 30,200 | 0 | READY for the author's reading (12 Dec 22:0x: re-check clean, chat sweep done) |
 | Complex Systems | 16,500 | 0 | tests done (E, flock, ladder); gates, H-AL review next |
 | Formal Mathematics | 14,400 | 6 | |
 | Computer Science | 13,600 | 6 | |
@@ -14743,6 +14743,13 @@ as for every document. One book first, read by the author, then the rest.
       QUANT-EXP-1 at scale; the rest the USM's, USC's or ISS-178's), Complex Systems 7 (the helicopter orchestra taken in
       and routed to Music and Arts; migrant flows as a swarm routed to Social Science; the rest TTLib's, the linker's or
       the USM's: the elevator's SMALL GROUP thread stays queued where it is). Music and Arts: 71, for its turn.
+- [x] Physics, the re-check (12 Dec 21:5x; answers private, Me/notebooklm/hal-answers/2026-12-12-physics-recheck-q1/
+      q2.md; the new PDF, with "Response and Fluctuation", is source 3489a441): every new chapter accurate; the last
+      review's five asks "dealt with adequately". Still missing for a physicist: a beta function from the programme's
+      own action, and CMB perturbation spectra; both stated as open in the book (the Running chapter, Future Work): no
+      change. Added since the review: "Response and Fluctuation" (causality proved, Physics.Response.cCausal: the
+      damped mode's poles lie below the axis; the FDT, which the affective model breaks, as the signature of life; the
+      neighbours' expectation). Physics READY for the author's reading.
 - [ ] Music and Arts, its lead test candidate (the author, 12 Dec 20:2x: "music and arts, yes"; his helicopter orchestra,
       the chat of 5 Jun 2026, thread helicopter-orchestra, queued to ISS-135, in no book until today): two orchestras on
       one path, one of players and one of loudspeakers playing their recording; on the ground the kinematics (Doppler,
