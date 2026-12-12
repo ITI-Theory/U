@@ -14341,6 +14341,7 @@ as for every document. One book first, read by the author, then the rest.
             at least 0.5 in all three pairs. Models, C1-C4 and the rain (MeteoSwiss GLA) as in C, except that AIC counts
             n/5 effective days (the 5-day stacks' overlap). Thresholds unchanged. books/T-Theory/geophysics/c2_cwi.py
             writes TTLib/Books/Geophysics/Coda2.lean; the verdicts Lean's (C2Judge.lean); a failed one reported as failed.
+            Deviation, recorded before the run: WGT's HH channels are 200 sps, not 100; decimated to the same 20 sps.
       - [ ] A, aftershocks in space: soma-geophysics' prediction 3 (the spatial decay of aftershocks follows the seismic
             propagator's Yukawa form, e^(-kr)/r). REGISTERED (12 Dec 16:0x, Copilot, before any distance is computed).
             Data: chapter K's catalogue and mainshocks (SED 2010-2024; ML >= 3.5, none within 10 km and 30 days after a
