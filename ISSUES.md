@@ -14800,6 +14800,11 @@ as for every document. One book first, read by the author, then the rest.
       pole crossing). P3, a check: no car overtakes another in any run. The script
       books/T-Theory/complex-systems/traffic_ov.py writes TTLib/Books/ComplexSystems/Traffic.lean; the verdicts Lean's
       (TrafficJudge.lean); a failed one reported as failed.
+      (13 Dec 03:5x, Copilot) Judged (TrafficJudge.lean): P1, P2, P3 hold. Small kicks: a jam at exactly h = 1.2-2.8,
+      where mode 1's margin is positive, the boundary headways included (the allowance unneeded); large kicks: also a
+      jam at h = 1.1 (margin -0.03), nowhere else on the stable side; no overtaking. The registration said "kicked back"
+      but gave the effect, "its headway to the car ahead nearly closed": the code did the effect (displaced forward).
+      Book: "The Phantom Jam", after The Threshold as a Pole; Scene tag phantom-jam (THE RING ROAD).
 - [x] Complex Systems, H-AL's re-check (13 Dec 01:4x; answers private, Me/notebooklm/hal-answers/2026-12-13-complex-
       systems-recheck-q1/q2.md; source 802d12c9). Q2: all five findings of the 12 Dec review dealt with. Q1, triaged:
       (a) "irrelevant ... would do" overstated: reworded (a one-parameter fit's decay, not a flow; what "irrelevant"
