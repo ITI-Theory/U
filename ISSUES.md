@@ -11123,6 +11123,19 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       time-in-app: half built. The time slider (time-axis.js); left: the app running in Lean inside the editor
       (Neovim's :SherlockProve asks Lean about one declaration, apps/nvim; not the app).
 
+- [ ] The DSL's first outside user: polyvagal theory (Porges 2025; ISS-176's Trauma kick-off, 13 Dec 21:57). Frictions
+      found before a line is written (14 Dec 00:2x, Copilot), each a thing an academic would hit:
+      (1) The source must be frozen in one of our git repos, and a third-party paper's licence decides where: Porges
+      2025 is CC BY-NC-SA 4.0, so its full text may live privately (Me) but not in U, which feeds a sold release. The
+      DSL needs a "private source" form: the affidavit public, the frozen text private, the quotes checked against it.
+      (2) The DSL resolves `repo "X"` as ../X beside U (ITI-Theory's siblings); Me is outside, so an affidavit cannot
+      reach a private source at all yet.
+      (3) Structure needs Lean an academic cannot write: "a hierarchy of autonomic states", "dissolution" (the newest
+      gives way first under threat), "neuroception" (a map from cues to states) need definitions before `states [p]`
+      can say anything. The DSL needs templates for theory shapes (an order and its reversal under a condition; a map
+      from inputs to states; a dose-response; a mechanism with a predicted direction), as Affidavits/Templates.lean has
+      for numbers. The case study writes the polyvagal model as such templates would produce it, and records each
+      template it wished it had.
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — CLOSED
 {{Tags area.app, area.sherlock, area.theory}}
 {{Fields date.created=2026-11-28, date.start=2026-11-28, date.end=2026-12-09, epic=ISS-132-big-bang}}
