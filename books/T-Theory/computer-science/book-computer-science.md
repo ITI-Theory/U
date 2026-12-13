@@ -142,6 +142,29 @@ FM-HN should therefore be understood as a hybrid pattern. It is continuous enoug
 | The four-model basin-crossing benchmark is a simulation, not a general ML result. | `simulated` | Experimental-validation paper; `Benchmark.lean` |
 | Alignment as landscape compatibility is a research framing, not a solved method. | `open-hypothesis` | This chapter |
 
+# The Stronger Baseline
+
+The last chapter ended on a rule: if a model claims that classical networks fail where it succeeds, test it against stronger baselines. The programme's own flagship comparison is the place to apply it. QUANT-EXP-1, in the paper on quantum traversal, builds an eight-mode landscape in which Fear and Awe exclude each other, so that any path from one to the other climbs through the empty state. It then compares two ways across. A cold classical run started in Fear stays there. A quantum anneal, a transverse field switched off over 400 steps, ends with 0.408 of its probability in the Awe-dominant states. The paper's own limitations section, added after a stress test in October, says what was missing: the classical figure is a cold run, and simulated annealing, "the stronger classical rival", was not tested. This chapter tested it, registered before any code was written (ISSUES.md, ISS-176). `simulated`
+
+The test keeps everything the paper fixed. The landscape is the paper's (`experiment_hamiltonian`), over the same 256 states; the measure is the paper's, the final probability of the 64 states with Awe on and Fear off; the quantum anneal is the paper's code with its published settings. The classical rival is the textbook one [@kirkpatrick1983optimization]: start in the Fear state, pick one of the eight modes at random, propose to flip it, accept with the Metropolis probability $\min(1, e^{-\Delta H/T})$, and lower the temperature linearly to zero over 400 sweeps of eight steps. Because there are only 256 states the run need not be sampled. The probability distribution is pushed through the exact transition matrix, so the result has no sampling error at all. Five starting temperatures were fixed in advance, from 0.25 to 4. Three outcomes were registered: Q1, the quantum advantage as the papers read it, the quantum anneal at least 0.10 above the best classical anneal; Q2, the classical rival at least matching it; Q3, the classical rival matching it from at least three of the five starting temperatures.
+
+The classical anneal wins, by a distance. From a starting temperature of 0.5 it ends in the Awe-dominant states with probability 0.992. From every one of the five it ends above the quantum anneal's 0.408, the lowest at 0.68, and with an eighth of the sweeps it still reaches 0.92. The judge (`ComputerScience.Anneal`, `ComputerScience.AnnealJudge`) refutes Q1 and confirms Q2 and Q3. `simulated`
+
+The reason is in the landscape, and it is not subtle. The climb from Fear to the empty state costs one unit of energy. A thermal process crosses a barrier at a rate that falls as $e^{-\Delta H/T}$, so at a temperature of a quarter of the barrier it crosses often, and lowering the temperature slowly then lets it settle into the deeper well, which is Awe with Grief. The cold run fails because it has no temperature, not because the barrier is classical-proof. The quantum anneal, by contrast, is a fast sweep: the paper notes that its smallest spectral gap would need a run of order $10^4$ to be adiabatic, against the run's 1, and that its starting superposition already puts 0.25 in the Awe-dominant states. The comparison the papers made, quantum against cold, was between a process with a mechanism for crossing and one without. `derived-under-assumptions`
+
+For computing the lesson is a general one, and it is the reason this chapter is in this book. Claims of quantum advantage are made against a baseline, and the baseline is usually where they fail: the history of quantum annealing benchmarks is largely a history of classical algorithms, simulated annealing first among them, catching up [@ronnow2014defining]. A fair comparison fixes the instance, the measure and the budget, and gives the classical side its best standard method. It does not demonstrate anything about quantum computing in general, or about what happens in a nervous system. What it shows is narrower and firmer: on QUANT-EXP-1's own instance the barrier is crossed by thermal activation more often than by the published anneal, so the instance does not separate the two. `interpretive`
+
+What follows for the programme is specific. The paper now says so at its source, in a section of its own. The Penrose-gap reading, that classical dynamics cannot traverse the landscape's barriers and quantum dynamics can, does not survive on this instance; the Formal Mathematics volume reaches the same place from the other side, where a phase slip crosses a winding barrier thermally as well as by tunnelling. A landscape that did separate them would need barriers tall and thin, where tunnelling wins and heat does not, and that is a test to register, not a claim to make. `open-hypothesis`
+
+## Ledger
+
+| Claim | Label | Source |
+|---|---|---|
+| On QUANT-EXP-1's own landscape, exact classical simulated annealing from the Fear state ends in the Awe-dominant states with probability 0.992, against the published quantum anneal's 0.408. | `simulated` | `ComputerScience.AnnealJudge` |
+| The classical anneal beats the quantum one from all five registered starting temperatures (0.68 to 0.99). Q1, the quantum advantage, refuted. | `simulated` | `ComputerScience.AnnealJudge` |
+| The cold baseline fails for lack of a temperature, not because the barrier resists classical crossing. | `derived-under-assumptions` | barrier height 1; Arrhenius rate |
+| A landscape separating thermal from quantum crossing would need tall, thin barriers; untested. | `open-hypothesis` | this chapter |
+
 # Swarm Propagators and Complexity Claims
 
 The swarm propagator is the computing volume's sharpest algorithmic object. The paper defines a swarm state $s\in\mathbb R^N$ and a propagator matrix $G\in\mathbb R^{N\times N}$. A single update computes $s'=G\cdot s$. This is deliberately close to linear algebra every ML researcher already uses. The novelty is the interpretation: $G$ is treated as a Green-function kernel encoding the response geometry of the collective field `derived-under-assumptions`.
@@ -461,6 +484,7 @@ That is the standard computer science can contribute: not reverence for a field 
 | AI-assisted discovery accelerates search but does not change justification. | `interpretive` | Mathematical co-identification paper |
 | Alignment as landscape compatibility is a research framing. | `open-hypothesis` | This book |
 | A generated claim graph is the natural next computing deliverable. | `open-hypothesis` | This book |
+| On QUANT-EXP-1's own landscape, exact classical simulated annealing ends in the Awe-dominant states with probability 0.992 against the published quantum anneal's 0.408, and beats it from all five registered starting temperatures. Q1 refuted; Q2, Q3 hold. | `simulated` | The Stronger Baseline; `ComputerScience.AnnealJudge` |
 
 ## The ledger against the model {.unnumbered}
 

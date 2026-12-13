@@ -14862,6 +14862,11 @@ as for every document. One book first, read by the author, then the rest.
       classical final is at least the quantum final for at least three of the five T0. Reported, not judged: the same
       with 50 sweeps. The script books/T-Theory/computer-science/anneal_baseline.py writes
       TTLib/Books/ComputerScience/Anneal.lean; the verdicts Lean's (AnnealJudge.lean); a failed one reported as failed.
+      (13 Dec 02:2x, Copilot) Judged (AnnealJudge.lean): Q1 REFUTED, Q2 and Q3 hold. Classical final Awe-dominant
+      occupancy, 400 sweeps: 0.679, 0.992, 0.986, 0.974, 0.956 (T0 = 0.25, 0.5, 1, 2, 4); 50 sweeps: 0.131, 0.743, 0.925,
+      0.889, 0.840. Quantum (published): final 0.408 = peak. The quantum paper gains Tested Since (its limitations item 6
+      had named simulated annealing as the untested stronger rival); the book: "The Stronger Baseline", after the Hopfield
+      chapter. Next to register (Future Work): a landscape with tall, thin barriers, where tunnelling should beat heat.
 - [ ] Formal Mathematics (from 12 Dec 21:3x; 13,400 own words, six Reading stubs). The book-gaps step: the chats
       (29 pending threads; the book predates TTLib: federated-to-one, books-as-dts, readable-model and equations are
       TTLib's claims, ledgers and {{Eq}} now, its own open route 5; diagnosis-proof to the clinical books; the rest

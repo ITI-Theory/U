@@ -9,6 +9,7 @@ import TTLib.Papers.P4
 import TTLib.Papers.P12
 import TTLib.Papers.P13
 import TTLib.Papers.P19
+import TTLib.Books.ComputerScience.AnnealJudge
 
 /-!
 # Computer science · the Fractal Thesis's book
@@ -17,7 +18,9 @@ A book restates the papers: each ledger row is chained to the chapter that carri
 programme's Lean as stated there (`type_of%`), or to the books' common claims. Row 8's benchmark
 (`Benchmark.lean`) is `noncomputable`: Lean cannot run it, so its output is not recorded here.
 
-Source: `books/T-Theory/computer-science/book-computer-science.md`. Includes: P19, P12, P4, P3, P1.
+Source: `books/T-Theory/computer-science/book-computer-science.md`. Includes: P19, P12, P4, P3, P1. Its own tests:
+`ComputerScience.AnnealJudge` (QUANT-EXP-1 against exact classical annealing on the same landscape), registered
+before it was judged (ISS-176).
 -/
 
 namespace TTLib.Books.ComputerScience
@@ -193,13 +196,15 @@ def ledger : List (List Label × Claim) :=
    ([sourced], c22),
    ([interpretive], c23),
    ([openHypothesis], c24),
-   ([openHypothesis], c25)]
+   ([openHypothesis], c25),
+   ([simulated], AnnealJudge.cQ2),
+   ([simulated], AnnealJudge.cQ3)]
 
 #labels ledger
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ Papers.P19.claims ++ Papers.P12.claims ++ Papers.P4.claims ++ Papers.P3.claims ++ Papers.P1.claims
+  ledger.map (·.2) ++ [AnnealJudge.cQ1] ++ Papers.P19.claims ++ Papers.P12.claims ++ Papers.P4.claims ++ Papers.P3.claims ++ Papers.P1.claims
 
 #status claims
 

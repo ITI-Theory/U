@@ -357,8 +357,8 @@ of a state space, not as a diagnosis.
    (total time 1); the smallest spectral gap on the way, about 0.009, means a slow, adiabatic
    anneal would need a total time of order $10^4$. The classical figure asks something else: a
    cold run started inside the Fear basin reaching Awe. Simulated annealing, the same Langevin
-   dynamics with the temperature lowered, is the stronger classical rival and is not tested
-   here: on this instance it reaches the Awe state in a few runs of forty, and on thirty random
+   dynamics with the temperature lowered, is the stronger classical rival and was not tested
+   here (it has been since: Tested Since): on this instance it reaches the Awe state in a few runs of forty, and on thirty random
    eight-mode landscapes it reaches the global minimum more often than the anneal (0.80 against
    0.60). An energy function also cannot represent one-way coupling between modes, which the
    classical dynamics can. The result is therefore a model result about occupancy under a fast
@@ -425,6 +425,20 @@ item 6 of the limitations sets out, and it is not an advantage over classical op
 
 ---
 
+# Tested Since (December 2026)
+
+The Computer Science book registered the test this paper names as missing (limitations, item 6) before running it,
+and decided it in Lean (`TTLib.Books.ComputerScience.AnnealJudge`):
+
+- **The stronger classical rival.** On this paper's own landscape (`experiment_hamiltonian`, the 256 states, the
+  Awe-dominant measure), classical simulated annealing, computed exactly as a Markov chain (random-scan single-spin
+  Metropolis, 400 sweeps, the temperature lowered linearly to zero) and started in the Fear state, ends in the
+  Awe-dominant states with probability 0.992 (from $T_0 = 0.5$), and above the quantum figure from every one of the
+  five starting temperatures tried (0.68 to 0.99); with 50 sweeps, 0.92. The published quantum anneal ends at 0.408.
+  The registered quantum advantage (at least 0.10 above the best classical anneal) is refuted. What remains is what
+  item 6 already said: the cold classical run is trapped, and both a thermal and a quantum process cross the barrier;
+  on this instance the thermal one crosses it more often.
+
 # Conclusions
 
 This paper presents QUANT-EXP-1: an exact 8-qubit statevector simulation demonstrating
@@ -432,8 +446,8 @@ that the exact statevector simulation reaches Awe-dominant model basins that
 low-noise classical Langevin dynamics started in the Fear basin cannot reach, across all tested barrier strengths;
 started from a random bitstring, as the anneal effectively is, the classical runs reach Awe in 46 of 64 cases.
 Awe-dominant occupancy rises from the 0.25 of the starting superposition to 0.41; the Awe
-state itself ends below 0.01, and classical simulated annealing, not tested here, is the
-stronger rival (limitations, item 6).
+state itself ends below 0.01, and classical simulated annealing, the stronger rival (limitations, item 6), tested since on
+the same 256 states, ends there with probability 0.99 (Tested Since).
 The effect is not a schedule artefact, a geometric accident, or a lucky seed: it is robust
 across n = 200 bootstrapped trials, survives both pre-registered negative controls, and
 holds for barriers ranging from $W = -6$ to $W = -14$.
