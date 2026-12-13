@@ -6558,7 +6558,7 @@ question again; small edits trigger none.
 | Complex Systems | 21,500 | 0 | tests done (incl. RG, RG on its own clock); H-AL review and re-check triaged (13 Dec); traffic and crowds chapters, 30k next |
 | Formal Mathematics | 21,800 | 6 | H-AL review triaged (13 Dec); chapters to 13 Dec: Library, Green pair, Network (Mathlib), Positions, Rosetta, Winding; next: OpenCyc in Lean, blueprint, axioms as hypotheses, Reading stubs, 30k |
 | Computer Science | 14,500 | 6 | started 13 Dec: The Stronger Baseline (QUANT-EXP-1's quantum advantage refuted by exact classical annealing) |
-| Neuroscience | 12,200 | 5 | started 13 Dec: chat sweep (11 threads) |
+| Neuroscience | 13,300 | 5 | started 13 Dec: The Memory in the Alpha Line (30 PhysioNet EEGs: a damped oscillator's line, but a memory of 0.29 s, not seconds) |
 | Clinical Psychology | 16,700 | 8 | |
 | Psychiatry and ASD | 17,200 | 7 | |
 | Music and Arts | 16,900 | 5 | |

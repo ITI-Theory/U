@@ -14,6 +14,9 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   Science started with a registered test: QUANT-EXP-1 against exact classical annealing on its own landscape, the
   quantum advantage refuted (0.992 vs 0.408), the quantum paper's Tested Since says so; Neuroscience's chat sweep
   done. Penrose 30-34 still rate-limited on the cold account (retry tomorrow).
+  Then (02:3x-03:1x): Neuroscience's first registered test on public data (PhysioNet EEGMMIDB, 30 subjects): the
+  alpha line is a damped oscillator's (21/30) but the temporal-dynamics paper's formula gives a memory of 0.29 s, not
+  seconds to minutes (refuted; the paper's Tested Since says so); Formal Mathematics gained "OpenCyc in Lean".
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
