@@ -14943,6 +14943,15 @@ as for every document. One book first, read by the author, then the rest.
       (14 Dec 00:4x, Copilot) Judged: A1 HOLDS (b1 0.531, b2 0.461), A2 HOLDS (R^2 0.614 -> 0.749). Diagnostic after
       the verdicts, labelled: within each run b2/b1 0.53-0.73, R^2 +0.03-0.07. Next: a two-gap delayed model with the
       weights and tau measured, its ring threshold against 0.56-0.51 m. Book: "Looking past the one ahead".
+      REGISTERED (14 Dec 00:5x, Copilot, after A1-A2; a small-theta estimate made first suggested stability, so this
+      is a check of a derivation, labelled so). The two-gap delayed model, linearised: dv_n(t) = b1 dh1_n(t - tau) +
+      b2 dh2_n(t - tau). On a ring of N, mode theta_k = 2 pi k/N, k = 1..N-1: z = A_k e^(-z tau), A_k = u_k (b1 + b2
+      e^(i theta_k)), u_k = e^(i theta_k) - 1; stable iff |A_k| tau < pi/2 - |arg(-A_k)| (the scalar delay equation's
+      exact condition; at b2 = 0 it gives CF's V' tau < theta/(4 sin(theta/2))). B1: with tau = 0.8125 s and A1's pooled
+      b1, b2, every mode of every ring N in {30, 47, 52, 55, 59} is stable. B2: the same with each run's own within-run
+      b1, b2 (the A diagnostic's). If both hold, the measured model has no pole crossing where people stop and go:
+      the stop-and-go is not a linear instability of the even flow. Script crowd_twogap.py writes
+      TTLib/Books/ComplexSystems/CrowdTwoGap.lean (the worst margin per ring, millionths); judge CrowdTwoGapJudge.lean.
 - [x] Complex Systems, H-AL's re-check (13 Dec 01:4x; answers private, Me/notebooklm/hal-answers/2026-12-13-complex-
       systems-recheck-q1/q2.md; source 802d12c9). Q2: all five findings of the 12 Dec review dealt with. Q1, triaged:
       (a) "irrelevant ... would do" overstated: reworded (a one-parameter fit's decay, not a flow; what "irrelevant"
