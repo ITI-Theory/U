@@ -15297,6 +15297,21 @@ as for every document. One book first, read by the author, then the rest.
       sudden): over every country and indicator whose fall from a running maximum to a later minimum (annual years)
       is at least 0.75, in at least half the cases the largest single annual fall is at least half the total fall.
       Script books/T-Theory/ppe/legitimacy.py writes TTLib/Books/PPE/Legitimacy.lean; judge LegitimacyJudge.lean.
+      Licence checked: CC BY 4.0 (the WGI's Data360 metadata). The 2026 release (estimates 1996-2025, the 2025
+      methodology revision recalculated back to 1996); the estimate column used, as registered, not the new 0-100 score.
+      VERDICTS (Lean kernel, TTLib/Books/PPE/LegitimacyJudge.lean): L1 REFUTED: falls of at least 0.5 outnumber rises in
+      Political Stability (61 to 50) and Rule of Law (21 to 17), but not in Voice and Accountability (9 to 15). L2 HOLDS
+      (Spearman 0.90 over 202 countries, 2002 to 2025; weak, as registered). L3 REFUTED: in 52 of 146 large falls (36%)
+      the largest single year carries at least half; most large falls are slides, not collapses. Reading: on the WGI,
+      legitimacy persists, but leaves its basin mostly by sliding, and voice and accountability rose abruptly more often
+      than it fell. Caveat: the WGI are smoothed composites of perception sources (an unobserved-components model), which
+      itself spreads a sudden change over years; a sharper test needs event data.
+      Also: TTLib/Theories/SocialChoice.lean: the summed landscape is total, transitive, Pareto, non-dictatorial, and
+      independent in energies, and breaks Arrow's ordinal IIA (an explicit two-profile counterexample): the escape is
+      Sen's, by cardinal comparable well-being, an open premise. Arrow's theorem itself is open in TTLib: a Lean 4
+      proof exists (github.com/ChihChengLiang/arrow, Apache-2.0, one file, no sorry) but docs/LEAN.md says libraries
+      are imported, never copied, and TTLib's closure allows only Mathlib, Physlib and std. For the author (desk): import
+      it as a dependency, vendor it with its licence, or write our own.
 - [ ] PPE, the kick-off (13 Dec 22:08, the author: "ppe is fine, looks like lawlean has two books already"). Defaults:
       (1) social choice in Lean: Arrow's theorem stated (Mathlib or ours) and the programme's claim that a well-being
       landscape escapes it made a checkable claim (which axiom it drops, at what cost); (2) legitimacy as a basin,

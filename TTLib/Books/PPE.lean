@@ -8,6 +8,8 @@ import TTLib.Papers.P3
 import TTLib.Papers.P4
 import TTLib.Papers.P7
 import TTLib.Books.Economics
+import TTLib.Books.PPE.LegitimacyJudge
+import TTLib.Theories.SocialChoice
 
 /-!
 # Philosophy, politics and economics · the Fractal Thesis's book
@@ -186,13 +188,18 @@ def ledger : List (List Label × Claim) :=
    ([derivedUnderAssumptions], cRegistry),
    ([empiricalResult], c20),
    ([interpretive], c21),
-   ([openHypothesis], c22)]
+   ([openHypothesis], c22),
+   ([kernelVerified], Theories.SocialChoice.cOrdering),
+   ([kernelVerified], Theories.SocialChoice.cNoDictator),
+   ([kernelVerified], Theories.SocialChoice.cDropsOrdinalIIA),
+   ([empiricalResult], LegitimacyJudge.cL2)]
 
 #labels ledger
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ Papers.P4.claims ++ Papers.P7.claims ++ Papers.P20.claims ++ Papers.P3.claims ++ Papers.P1.claims
+  ledger.map (·.2) ++ [LegitimacyJudge.cL1, LegitimacyJudge.cL3, Theories.SocialChoice.cArrow,
+    Theories.SocialChoice.cComparable] ++ Papers.P4.claims ++ Papers.P7.claims ++ Papers.P20.claims ++ Papers.P3.claims ++ Papers.P1.claims
 
 #status claims
 
