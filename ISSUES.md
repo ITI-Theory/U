@@ -14920,6 +14920,19 @@ as for every document. One book first, read by the author, then the rest.
       0.889, 0.840. Quantum (published): final 0.408 = peak. The quantum paper gains Tested Since (its limitations item 6
       had named simulated annealing as the untested stronger rival); the book: "The Stronger Baseline", after the Hopfield
       chapter. Next to register (Future Work): a landscape with tall, thin barriers, where tunnelling should beat heat.
+      REGISTERED (13 Dec 06:0x, Copilot, before any code is written; H-AL's CS review asked for capacity results and
+      the book's FM-HN chapter calls temperature "an affective control surface" for escaping traps). Computer Science,
+      temperature near capacity. A classical Hopfield network (Hopfield 1982): N = 400 binary units, P random patterns
+      stored by the Hebb rule (zero diagonal), load alpha = P/N in {0.05, 0.10, 0.12, 0.14, 0.16, 0.20}; ten seeds a load,
+      twenty retrievals a seed (a stored pattern with 10% of its units flipped). Zero temperature: asynchronous sign
+      updates in random order until no unit changes (at most 50 sweeps). Annealed: Glauber dynamics, T linear from
+      0.3 to 0 over 30 sweeps, then the zero-temperature updates. A retrieval succeeds if the final overlap with the
+      stored pattern is at least 0.95. H1, a check (the textbook): zero temperature retrieves at least 90% at alpha
+      0.10 and at most 10% at alpha 0.20. H2 (temperature helps near capacity): at alpha 0.14 the annealed rate exceeds
+      the zero-temperature rate by at least 0.10. H3 (it does not help far from capacity): at alpha 0.05 the annealed
+      rate is at least the zero-temperature rate minus 0.02. The script books/T-Theory/computer-science/
+      hopfield_capacity.py writes TTLib/Books/ComputerScience/Capacity.lean; the verdicts Lean's (CapacityJudge.lean);
+      a failed one reported as failed.
 - [ ] Formal Mathematics (from 12 Dec 21:3x; 13,400 own words, six Reading stubs). The book-gaps step: the chats
       (29 pending threads; the book predates TTLib: federated-to-one, books-as-dts, readable-model and equations are
       TTLib's claims, ledgers and {{Eq}} now, its own open route 5; diagnosis-proof to the clinical books; the rest
