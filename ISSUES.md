@@ -6556,7 +6556,7 @@ question again; small edits trigger none.
 | Philosophy | 95,000 | 0 | READY for the author's reading (12 Dec 21:0x: review, re-check, chat sweep done) |
 | Physics | 30,200 | 0 | READY for the author's reading (12 Dec 22:0x: re-check clean, chat sweep done) |
 | Complex Systems | 23,200 | 0 | tests: E, flock, ladder, size, pole, RG x2, the phantom jam; crowds chapter (13 Dec); re-check 2 triaged; crowd test, 30k next |
-| Formal Mathematics | 23,100 | 6 | review triaged; chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; Reading stubs, 30k next |
+| Formal Mathematics | 23,500 | 0 | review triaged; chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
 | Computer Science | 15,900 | 0 | review triaged; tests: the stronger baseline, temperature near capacity; The Tools as Languages (CSLib, 13 Dec); 30k next |
 | Neuroscience | 14,300 | 0 | review triaged; tests: the alpha line, the eyes open; Five Ways of Being Inside (13 Dec); 30k next |
 | Clinical Psychology | 16,700 | 8 | |
