@@ -15259,6 +15259,12 @@ as for every document. One book first, read by the author, then the rest.
       to 38, category VI's minimum at most twice category I's. P4 (record never outweighs seriousness): at every level
       from 15 to 34, category VI's minimum at most category I's minimum four levels higher. Script
       books/T-Theory/law/sentencing.py writes TTLib/Books/Law/Sentencing.lean; the judge SentencingJudge.lean.
+      VERDICTS (Lean kernel, TTLib/Books/Law/SentencingJudge.lean): P1 HOLDS (no range falls, all 43 levels, six
+      categories). P2 HOLDS (category I's minimum rises 5-20% per level, 15-38: the table is geometric, as
+      proportionality's spacing asks). P3 REFUTED: category VI's minimum exceeds twice category I's at 8 levels, 15-22
+      (2.28 at 15, falling to 2.05 at 22). P4 REFUTED: at all 20 levels from 15 to 34 the worst record outweighs four
+      levels of seriousness. Reading: the US table orders and spaces by seriousness as desert asks, but gives prior record
+      more weight than von Hirsch's limited-weight principle allows, most at the low-middle levels.
 - [ ] PPE, the kick-off (13 Dec 22:08, the author: "ppe is fine, looks like lawlean has two books already"). Defaults:
       (1) social choice in Lean: Arrow's theorem stated (Mathlib or ours) and the programme's claim that a well-being
       landscape escapes it made a checkable claim (which axiom it drops, at what cost); (2) legitimacy as a basin,
