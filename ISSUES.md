@@ -6556,7 +6556,7 @@ question again; small edits trigger none.
 | Philosophy | 95,000 | 0 | READY for the author's reading (12 Dec 21:0x: review, re-check, chat sweep done) |
 | Physics | 30,200 | 0 | READY for the author's reading (12 Dec 22:0x: re-check clean, chat sweep done) |
 | Complex Systems | 21,300 | 0 | tests done (E, flock, ladder, size, pole, RG and RG on its own clock); H-AL review triaged; traffic and crowds chapters, 30k, re-check next |
-| Formal Mathematics | 22,000 | 6 | kernel census; chapters: the Library, Green pair, Positions and Transitions, Rosetta (CSFT), Winding (13 Dec); Reading stubs, 30k, H-AL review next |
+| Formal Mathematics | 21,000 | 6 | kernel census; chapters: the Library, Green pair, Positions and Transitions, Rosetta (CSFT), Winding (13 Dec); Reading stubs, 30k, H-AL review next |
 | Computer Science | 13,600 | 6 | |
 | Neuroscience | 12,300 | 5 | |
 | Clinical Psychology | 16,700 | 8 | |
