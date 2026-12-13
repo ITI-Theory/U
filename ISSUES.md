@@ -6560,7 +6560,7 @@ question again; small edits trigger none.
 | Formal Mathematics | 25,100 | 0 | review triaged; A Verdict in the Kernel (13 Dec: how a registered test is judged); chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
 | Computer Science | 20,600 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2, FM-HN against the modern network; The Tools as Languages (CSLib, 13 Dec); the working model's cost measured (W9, 13 Dec); Information and Complexity (Lempel-Ziv: Z1, Z4 refuted, 13 Dec); 30k next |
 | Neuroscience | 21,800 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180, steps 1-4c: rhythms, memory 100/100 on 256 parcels, the eyes open, the folded sheet, the browser); Five Ways of Being Inside (13 Dec); 30k next |
-| Clinical Psychology | 18,000 | 8 | (the Trauma volume) kick-off 13 Dec (ISS-176): EMDR load-and-restore (pre-verbal, C-PTSD, DBR arms) in the memory network; the return of fear; polyvagal positive with its limits (Porges 2025), in Lean |
+| Clinical Psychology | 18,100 | 0 | (the Trauma volume) kick-off 13 Dec (ISS-176): EMDR load-and-restore (pre-verbal, C-PTSD, DBR arms) in the memory network; the return of fear; polyvagal positive with its limits (Porges 2025), in Lean |
 | Psychiatry and ASD | 17,200 | 7 | kick-off 13 Dec (ISS-176): double empathy on open data (fallback: the ballroom mechanism), E/I balance and the EEG slope, framed as difference; contested theories in Lean |
 | Music and Arts | 16,900 | 5 | kick-off 13 Dec: tests on BRECVEMA as dynamics and composition as attractor traversal (the author's two musts), more if possible, both in the DSL; the 71 chat threads swept |
 | Social Science | 17,500 | 6 | kick-off 13 Dec: tests on language and conventions (the author's most important) and non-verbal communication; both theories in the DSL |
@@ -15902,6 +15902,10 @@ in real time in the browser. Steps, each its own commit and verdict:
       vertices, dt 0.25 ms, kappa 16): G6 HOLDS (100/100); G7 REFUTED (97, 97); coexistence REFUTED (no alpha peak by
       the rule: f0 7.25 Hz, chi 1.105, DFA 0.547); W4' REFUTED (78.9%). Next: the diagnostic without memories on the
       fold (is the fold's rhythm lost with memory, or on this coarse mesh at all?). Book: a paragraph and a ledger row.
+      Diagnostic after the verdict, labelled so (bld/workingmodel/foldnomem.py): without memories the fold keeps its
+      rhythm (9.71 Hz, 111 ms, chi 0.712, DFA 0.477, eyes open 44%): the memories at kappa 16 drown the alpha on the
+      fold, where on the flat sheet they did not. Next to register: why (the parcels' sizes, the mesh), or a memory
+      strength that holds and leaves the rhythm.
       (13 Dec 18:4x, Copilot) Judged (ModesJudge.lean): W9' HOLDS (404 ms a simulated second, the field rebuilt at
       24,960 vertices 60 times; on the CPU); B2' HOLDS (10.25 Hz, 0.18 from 10.07); B1' REFUTED (0.084 dec over 60 s).
       Diagnostic after the verdict, labelled so: the bar was W8's, set for 180 s; 60 s of Welch's average scatters by
