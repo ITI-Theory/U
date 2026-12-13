@@ -15564,6 +15564,17 @@ in real time in the browser. Steps, each its own commit and verdict:
       equation's wording now says what the coupling acts on is open, with both results. Book: The memory layer, 3f and
       3g with two ledger rows. Next (to register first): what takes recall from 74 to 90 (larger parcels, less noise,
       or a better learning rule).
+      REGISTERED (13 Dec, Copilot, after 3g and because of it; labelled so; nothing below run or computed yet). Step 3h,
+      the ideal and the finer parcels. (I) The ideal: a discrete Hopfield network on the same 64 parcels, Hebb's W as
+      hebb() (diagonal 0), the same patterns and cue plans as W6 (M = 6, seed 101) and W7's cold run (M = 9, seed
+      202), zero temperature, units updated one at a time in fixed order 0 ... 63, sweeps until none changes (at most
+      100), recalled if the overlap with the cued pattern is at least 0.9. I1: the ideal recalls at least 90 of 100 at
+      M = 6 (if not, W6's bar lies above Hopfield's own reach at this load, 6/64, and the sheet is to be judged against
+      the ideal). I2: the sheet's 74 (3g) lies within 10 of the ideal's count at M = 6. (F) The finer parcels: 3g
+      exactly, but 16 x 16 parcels of 2 x 2 patches (load 6/256), kappa by 3d's margin rule on the grid 2 ... 64;
+      F6 = W6 (at least 90 of 100), F7 = W7, coexistence (W1, W2, W3, W5) and W4' as before. Scripts: hopfield_ideal.py
+      writes TTLib/Books/Neuroscience/IdealRun.lean; sheet_memory.py, mode f, writes MemoryRunF.lean; the judge
+      MemoryFJudge.lean.
 - [ ] 4. The folded sheet: a cortical surface whose licence allows release (to check before use), the cotangent
       Laplacian; the USM scene thinking-brain in WebGPU (W9).
 - [ ] 5. Verdicts in Lean, the book sections (Neuroscience, Computing), the monitor's decision.
