@@ -6558,7 +6558,7 @@ question again; small edits trigger none.
 | Complex Systems | 24,300 | 0 | tests: E, flock, ladder, size, pole, RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
 | Formal Mathematics | 23,500 | 0 | review triaged; chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
 | Computer Science | 17,000 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier; The Tools as Languages (CSLib, 13 Dec); 30k next |
-| Neuroscience | 14,800 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised; Five Ways of Being Inside (13 Dec); 30k next |
+| Neuroscience | 15,700 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm; Five Ways of Being Inside (13 Dec); 30k next |
 | Clinical Psychology | 16,700 | 8 | |
 | Psychiatry and ASD | 17,200 | 7 | |
 | Music and Arts | 16,900 | 5 | |
@@ -15005,6 +15005,12 @@ as for every document. One book first, read by the author, then the rest.
       least 60 s. M4, a check: a peak in at least 27 of the 40. The script
       books/T-Theory/neuroscience/hrv_linewidth.py writes TTLib/Books/Neuroscience/SlowLine.lean; the verdicts Lean's
       (SlowLineJudge.lean); a failed one reported as failed.
+      (13 Dec 10:1x, Copilot) Judged (SlowLineJudge.lean): M1, M2 hold; M3, M4 REFUTED. A line in 23 of 40 (young 15,
+      elderly 8); Lorentzian better in 16 of 23; tau_m median 5.0 s (4,998 ms), range 2.1-32 s (one record within a
+      factor two of a minute's 0.005 Hz). Book: "The Memory in the Body's Slow Rhythm" (after the eyes-open chapter):
+      seconds found in the body's slow loop, minutes in no line; a memory of minutes would be the scale-free background's
+      (Iyengar et al. 1996, the same records), which a linewidth cannot measure. The temporal-dynamics paper's Tested
+      Since gains a bullet.
 - [x] Computer Science, H-AL's review (13 Dec 05:5x; answers private, Me/notebooklm/hal-answers/2026-12-13-computer-
       science-q1..q4.md; source 5bc3fc2b). Q1: The Stronger Baseline accurate and disciplined; findings checked: the
       synthesis paper's Tested Since lacked the stronger baseline: added (and the phantom jam, so the poles bullet says

@@ -12,6 +12,7 @@ import TTLib.Papers.P18
 import TTLib.Books.Neuroscience.LinewidthJudge
 import TTLib.Books.Neuroscience.ArousalJudge
 import TTLib.Books.Neuroscience.AperiodicJudge
+import TTLib.Books.Neuroscience.SlowLineJudge
 
 /-!
 # Neuroscience · the Fractal Thesis's book
@@ -23,7 +24,8 @@ record.
 Source: `books/T-Theory/neuroscience/book-neuroscience.md`. Includes: P5, P13, P18, P1, P10. Its own tests:
 `Neuroscience.LinewidthJudge` (the memory timescale from the EEG alpha linewidth, PhysioNet EEGMMIDB),
 `Neuroscience.ArousalJudge` (the field's temperature with the eyes open: aperiodic slope and linewidth),
-`Neuroscience.AperiodicJudge` (the same slope with the spectrum parameterised, specparam, eight channels), registered
+`Neuroscience.AperiodicJudge` (the same slope with the spectrum parameterised, specparam, eight channels),
+`Neuroscience.SlowLineJudge` (the memory in heart rate's 0.1 Hz line, PhysioNet Fantasia), registered
 before it was judged (ISS-176).
 -/
 
@@ -199,13 +201,16 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], LinewidthJudge.cE1),
    ([empiricalResult], LinewidthJudge.cBelowSecond),
    ([empiricalResult], ArousalJudge.cSteeper),
-   ([empiricalResult], AperiodicJudge.cNoDirection)]
+   ([empiricalResult], AperiodicJudge.cNoDirection),
+   ([empiricalResult], SlowLineJudge.cM1),
+   ([empiricalResult], SlowLineJudge.cM2),
+   ([empiricalResult], SlowLineJudge.cWhatHolds)]
 
 #labels ledger
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ [LinewidthJudge.cE2, LinewidthJudge.cE3, ArousalJudge.cA1, ArousalJudge.cA2, ArousalJudge.cA3, AperiodicJudge.cR1, AperiodicJudge.cR2, AperiodicJudge.cR3] ++ Papers.P5.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P1.claims ++ Papers.P10.claims
+  ledger.map (·.2) ++ [LinewidthJudge.cE2, LinewidthJudge.cE3, ArousalJudge.cA1, ArousalJudge.cA2, ArousalJudge.cA3, AperiodicJudge.cR1, AperiodicJudge.cR2, AperiodicJudge.cR3, SlowLineJudge.cM3, SlowLineJudge.cM4] ++ Papers.P5.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P1.claims ++ Papers.P10.claims
 
 #status claims
 

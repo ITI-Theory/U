@@ -585,15 +585,20 @@ there, how long it stays, and what traces it leaves behind.
 
 # Tested Since (December 2026)
 
-The Neuroscience book registered a test of the first measurable prediction above before any data were downloaded,
-and decided it in Lean (`TTLib.Books.Neuroscience.LinewidthJudge`):
+The Neuroscience book registered tests of the first measurable prediction above before any data were downloaded,
+and decided them in Lean:
 
-- **The memory timescale from the EEG linewidth.** In thirty resting, eyes-closed EEGs (PhysioNet's EEG Motor
+- **The memory timescale from the EEG linewidth** (`TTLib.Books.Neuroscience.LinewidthJudge`). In thirty resting, eyes-closed EEGs (PhysioNet's EEG Motor
   Movement/Imagery Database, electrode Oz) the alpha peak, at a median 10.2 Hz, is fitted better by a damped
   oscillator's Lorentzian than by a Gaussian in 21. Its width gives, by $\tau_m = 2/\gamma$, a memory of 0.09 to
   0.85 s, median 0.29 s: not one subject reaches a second. The formula and the alpha band together give a
   percept's afterglow, not the "seconds to minutes" of short-term somatic memory; a memory that long would need an
   oscillation below 0.1 Hz with a line narrower than a tenth of a hertz, which hours of recording could test.
+- **The memory in the body's slow rhythm** (`TTLib.Books.Neuroscience.SlowLineJudge`). In two-hour resting heart-rate
+  records of forty healthy adults (PhysioNet Fantasia), the 0.1 Hz line stands above the background in 23 (15 of 20
+  young, 8 of 20 elderly) and is fitted better by a Lorentzian in 16 of them. The memory it gives has a median of
+  5.0 s and a range of 2.1 to 32 s: seconds, as this paper says, and about seventeen times the alpha line's, but not
+  minutes in any record. A memory of minutes would need a line narrower than about 0.005 Hz.
 
 # Conclusion
 
