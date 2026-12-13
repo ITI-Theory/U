@@ -15331,6 +15331,13 @@ as for every document. One book first, read by the author, then the rest.
       labelled so: filtered 1-40 Hz, open above closed in 20 of 30 (the bar exactly); the raw minutes' slow drifts and
       eye movements compress. To register next (the filtered measure, fixed in advance). Book: "Information and
       Complexity" (Lempel and Ziv 1976, Kaspar and Schuster 1987, Schartner et al. 2015; DOIs checked on Crossref).
+      REGISTERED (13 Dec 22:2x, Copilot, after Z1 and because of it; on unseen subjects). Computer Science, the
+      filtered measure on new data: PhysioNet EEGMMIDB S031-S060 (none read before), runs 1 and 2, the first 60 s at
+      Oz (O1 if absent), the mean removed, a 4th-order Butterworth band-pass 1-40 Hz applied forwards and backwards,
+      binarised at the median, Lempel-Ziv 1976 normalised, as lz_eeg.py. Subjects that do not load are left out. Z4:
+      the eyes-open complexity exceeds the eyes-closed in at least two thirds of the subjects that load. Z5, the same
+      done raw (as Z1), for comparison: fewer rises than filtered. lz_eeg.py with the argument new writes
+      TTLib/Books/ComputerScience/LzNew.lean; the judge LzNewJudge.lean.
 - [ ] Formal Mathematics (from 12 Dec 21:3x; 13,400 own words, six Reading stubs). The book-gaps step: the chats
       (29 pending threads; the book predates TTLib: federated-to-one, books-as-dts, readable-model and equations are
       TTLib's claims, ledgers and {{Eq}} now, its own open route 5; diagnosis-proof to the clinical books; the rest
