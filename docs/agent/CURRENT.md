@@ -77,6 +77,12 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   sits on hubs), the selection rule "the first spanning pole" (S1, S2 hold, fitted after looking), and its real test
   on Oregon (S3, S4 refuted: there the first pole is the threshold although localised; the rule is open again).
   Complex Systems 25,400 words.
+- **13 Dec late afternoon:** ISS-180 3g (memory on S(u): 74/100, W7 holds) and 3h (the ideal Hopfield on 64 parcels
+  recalls 72, so 74 was the ceiling; on 256 parcels 100/100, rhythms in range, eyes open 7.9%: the working model
+  passes W1-W6, W8; heat's cost only near capacity). Complex Systems: message passing (M2, M3 hold; M1 refuted on the
+  clique-rich network), bad apples (A1 refuted: no disruptor share breaks the flock; A2: order depends on history).
+  Convention agreed: mechanism and equation in the theory book, the specific case in Law/Society/PPE. Next: ISS-180
+  step 4 (the folded sheet, W9); the committed-restore test; books to 30k.
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
