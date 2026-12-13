@@ -15425,6 +15425,17 @@ in real time in the browser. Steps, each its own commit and verdict:
       64), 100 trials (each a random stored pattern and cue), cold. W7: M = 9 (0.14 of 64), 100 trials cold and 100
       hot, the same patterns and cues. The script books/T-Theory/neuroscience/sheet_memory.py writes
       TTLib/Books/Neuroscience/MemoryRun.lean (a WorkingModel.Memory); the judge MemoryJudge.lean.
+      (13 Dec 13:2x, Copilot) Judged (MemoryJudge.lean): W6 and W7 REFUTED as registered: with the readout through
+      the wave field (the parcels' mean phi_e) no kappa of the grid kept one pattern 2 s, so no trial was run (record
+      0, 0, 0). T0 0.1229. Diagnostics after the verdict, labelled so: the overlap read from phi_e settles at 0.62 for
+      kappa 4 and 16 alike (about 12 of 64 parcels the wrong sign: 62 mm parcels under the wave's 80 mm reach, the
+      field blurs them); read from the cortical source u the same run keeps the pattern exactly (overlap 1.0 at kappa
+      4; at kappa 0.5 it dips to 0.72); with no memory (kappa 0) the pattern fades to nothing. The memory is held in the
+      local firing, not in the spreading field, which is also what an EEG sees.
+      REGISTERED (13 Dec 13:2x, Copilot, after the verdict above and because of it; labelled so). Step 3b: everything
+      as in step 3 except the readout, which is the parcels' mean of the cortical source u (the local firing), for
+      kappa's calibration and the trials alike. W6, W7 as before. The script sheet_memory.py with readout u writes
+      TTLib/Books/Neuroscience/MemoryRunU.lean; the judge MemoryUJudge.lean.
 - [ ] 4. The folded sheet: a cortical surface whose licence allows release (to check before use), the cotangent
       Laplacian; the USM scene thinking-brain in WebGPU (W9).
 - [ ] 5. Verdicts in Lean, the book sections (Neuroscience, Computing), the monitor's decision.
