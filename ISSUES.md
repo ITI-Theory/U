@@ -14845,6 +14845,23 @@ as for every document. One book first, read by the author, then the rest.
       live minus playback against the acceleration. To register when the book comes up in the waterfall. The swarm's
       kinematics (what the ground hears: Doppler, the dictator's chord against the zero centre's glissando) are in
       Complex Systems, "The Orchestra in the Swarm".
+- [ ] Computer Science (from 13 Dec 01:5x; 13,600 own words, six Reading stubs). The chat sweep: 13 pending threads
+      (session file book-sweep-cs-neuro2.txt; private). The book's own ask (Hopfield chapter): "If the model claims
+      classical networks fail where FM-HN succeeds, one can test against stronger baselines."
+      REGISTERED (13 Dec 01:5x, Copilot, before any code is written; the author, 01:30: "go go go"). Computer Science,
+      the stronger baseline for QUANT-EXP-1. The landscape, start and measure exactly as published
+      (paper/soma/quantum-soma-penrose/quantum_experiment.py: `experiment_hamiltonian`, the 256 classical energies,
+      the Fear state as the start, success the final probability of the Awe-dominant states, Awe = 1 and Fear = 0).
+      The quantum side: `quantum_anneal` with its published defaults (Gamma 5 -> 0, 400 steps), its final Awe-dominant
+      occupancy (and its peak, reported). The classical side: simulated annealing on the same 256 states, computed
+      exactly as a Markov chain (no sampling): random-scan single-spin Metropolis (a spin chosen uniformly, its flip
+      accepted with min(1, exp(-dH/T)); at T = 0 accepted iff dH <= 0); 400 sweeps of 8 steps, the temperature linear
+      from T0 to 0 (T0 (1 - (k + 0.5)/400) in sweep k), T0 in {0.25, 0.5, 1, 2, 4}. Q1 (the quantum advantage as the
+      papers read it): the quantum final occupancy exceeds the best classical final by at least 0.10. Q2 (the
+      classical rival suffices): the best classical final is at least the quantum final. Q3 (not a lucky T0): the
+      classical final is at least the quantum final for at least three of the five T0. Reported, not judged: the same
+      with 50 sweeps. The script books/T-Theory/computer-science/anneal_baseline.py writes
+      TTLib/Books/ComputerScience/Anneal.lean; the verdicts Lean's (AnnealJudge.lean); a failed one reported as failed.
 - [ ] Formal Mathematics (from 12 Dec 21:3x; 13,400 own words, six Reading stubs). The book-gaps step: the chats
       (29 pending threads; the book predates TTLib: federated-to-one, books-as-dts, readable-model and equations are
       TTLib's claims, ledgers and {{Eq}} now, its own open route 5; diagnosis-proof to the clinical books; the rest
