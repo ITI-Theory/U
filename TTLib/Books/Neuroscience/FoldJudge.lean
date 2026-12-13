@@ -71,8 +71,8 @@ instance : Witness cFoldOpen := .of fun {h} => by rw [h.sheet]; decide
 def cF1 : Claim where
   id := "WorkingModel.f1-loop-sets-rhythm"
   text := "Registered F1: the loop, not the shape, sets the rhythm; the folded sheet's alpha peak within 0.25 Hz of \
-    the flat sheet's. It is 0.31 Hz higher (10.11 against 9.80): the geometry moves the peak, a little more than \
-    allowed."
+    the flat sheet's. It is 0.31 Hz higher (10.11 against 9.80), within a minute's scatter of the measured peak \
+    (up to 0.9 Hz): the bar was tighter than its measurement."
   statement := ∀ [Recorded], dist sheetObs.alphaPeak flatObs.alphaPeak ≤ 250
   denial := ∀ [Recorded], ¬ dist sheetObs.alphaPeak flatObs.alphaPeak ≤ 250
 

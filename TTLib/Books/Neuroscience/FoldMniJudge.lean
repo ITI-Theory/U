@@ -69,8 +69,8 @@ instance : Witness cFoldOpen := .of fun {h} => by rw [h.sheet]; decide
 def cF1 : Claim where
   id := "WorkingModel.f1-mni-loop-sets-rhythm"
   text := "Registered F1 again: the alpha peak within 0.25 Hz of the flat sheet's. It is 0.27 Hz higher (10.07 against \
-    9.80), as on the BodyParts3D surface (0.31): folding a finite sheet moves the peak about a third of a hertz, on \
-    both surfaces."
+    9.80), as on the BodyParts3D surface (0.31). Not a folding effect: a peak measured from one minute scatters by \
+    up to 0.9 Hz, and the noise-free analytic peaks differ by 0.08 Hz, the folded one lower (diagnostics, labelled)."
   statement := ∀ [Recorded], dist sheetObs.alphaPeak flatObs.alphaPeak ≤ 250
   denial := ∀ [Recorded], ¬ dist sheetObs.alphaPeak flatObs.alphaPeak ≤ 250
 

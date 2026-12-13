@@ -6558,8 +6558,8 @@ question again; small edits trigger none.
 | Physics | 30,200 | 0 | READY for the author's reading (12 Dec 22:0x: re-check clean, chat sweep done) |
 | Complex Systems | 26,600 | 0 | tests: E, flock, ladder, size, pole x5 (GrQc, Gnutella, the selection rule, Oregon: refuted; message passing), bad apples (A1 refuted), restoring (R1 holds), RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
 | Formal Mathematics | 25,100 | 0 | review triaged; A Verdict in the Kernel (13 Dec: how a registered test is judged); chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
-| Computer Science | 18,700 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2, FM-HN against the modern network; The Tools as Languages (CSLib, 13 Dec); 30k next |
-| Neuroscience | 20,900 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180, steps 1-4a: rhythms, memory 100/100 on 256 parcels, the eyes open, the folded sheet); Five Ways of Being Inside (13 Dec); 30k next |
+| Computer Science | 19,400 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2, FM-HN against the modern network; The Tools as Languages (CSLib, 13 Dec); the working model's cost measured (W9, 13 Dec); 30k next |
+| Neuroscience | 21,400 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180, steps 1-4c: rhythms, memory 100/100 on 256 parcels, the eyes open, the folded sheet, the browser); Five Ways of Being Inside (13 Dec); 30k next |
 | Clinical Psychology | 16,700 | 8 | (the Trauma volume) planned test: EMDR's working-memory account in the memory network (ISS-176) |
 | Psychiatry and ASD | 17,200 | 7 | |
 | Music and Arts | 16,900 | 5 | |
@@ -15726,6 +15726,15 @@ in real time in the browser. Steps, each its own commit and verdict:
       code's. The MNI notice added to public/anatomy/ATTRIBUTION.txt and CREDITS.md. A first GPU physics run (17:59)
       was killed 25 min in by the dev server reloading the page after an edit to it (Copilot's error); the checks'
       servers now run with hmr and watching off, and W9 is saved as soon as it is measured (browser-w9.json).
+      (13 Dec 20:0x, Copilot) Judged (BrowserJudge.lean), the run 18:2x-20:0x with the machine quiet: W9 REFUTED
+      (66,542 ms a simulated second; 66,565 at 18:1x); B0 HOLDS (24,960); B1 REFUTED (0.086 dec over 60 s); B2 REFUTED
+      (9.61 Hz, 0.46 from 10.07). Diagnostics after the verdicts, labelled so: a peak measured from one minute of the
+      modes' 180 s run is 10.25, 9.77, 9.38 Hz in successive minutes (up to 0.9 Hz apart); the noise-free analytic
+      peaks are 9.92 Hz flat and 9.84 Hz folded (MNI). So B1, B2 (and B1') failed on bars tighter than their one-minute
+      measurement, and the F1 refutations of 4a and 4a' (0.31, 0.27 Hz) are within that scatter: the books' reading
+      "folding raises the peak a third of a hertz" was wrong and is withdrawn (the verdicts stand; Neuroscience's "The
+      folded sheet", the judges' texts and the ledgers corrected). Lesson in docs/agent/HOWTO.md: set a bar against
+      its own measurement's scatter. Book: Computer Science, "The working model's cost"; Neuroscience, a paragraph.
       IDEA (13 Dec, the author's UAT: "equations for caverns, and how they would move when poked, say by music ...
       maybe just api now for scene markup"; not built). Found: cymatics.js has it for a plate (Rayleigh's modes, the
       resonance weights, LISTEN from the microphone; ISS-127, 1 and 3 Dec); the caverns (foam.js) and the voyage's
