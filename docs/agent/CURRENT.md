@@ -17,6 +17,9 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   Then (02:3x-03:1x): Neuroscience's first registered test on public data (PhysioNet EEGMMIDB, 30 subjects): the
   alpha line is a damped oscillator's (21/30) but the temporal-dynamics paper's formula gives a memory of 0.29 s, not
   seconds to minutes (refuted; the paper's Tested Since says so); Formal Mathematics gained "OpenCyc in Lean".
+  Then (03:1x-03:5x): Formal Mathematics, "Axioms as Hypotheses" (THERAPY-2 as a class: consequence, model,
+  counter-model, kernel-verified; the ledger against leanblueprint); Complex Systems, "The Phantom Jam" (Bando's model
+  on a ring: the jam is exactly the first pole's crossing; a large kick finds a thin fold beside it).
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
