@@ -45,6 +45,13 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   only ~300x (B3 refuted); the quantum paper's Tested Since says so. Neuroscience, the eyes-open slope with specparam:
   no consistent direction (R1-R3 refuted). CS's Tools as Languages had broken the book's build (a macro named in a
   code span expands): fixed, HOWTO notes it. All four books build.
+- **13 Dec 09:5x-11:xx (the author: "books for now, Penrose this evening"; then "the usm <-> theory links ... cross ref
+  as much as possible"):** Neuroscience, the memory in the body's slow rhythm (Fantasia: seconds, median 5 s, not
+  minutes); Computer Science, the step without N^2 (the swarm kernel's far blocks are low rank). The USM links:
+  registry/model.yaml's claims carry `tested:` (TTLib ids), generate.py resolves Lean's verdicts, the rooms' cards show
+  them (check:settings); trauma-well and limbic-heat say what was tested, memory-linewidth new; the valleys' and the way
+  up's captions. Scene tags (wanted/partial): heat-or-tunnel, thin-and-wide, afterglow, capacity-cliff,
+  fmhn-landscape, eeg-window, five-ways, neuro-atlas. Asked the author: heat out of FREEZE in the mini golf?
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
