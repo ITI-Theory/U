@@ -15467,6 +15467,11 @@ in real time in the browser. Steps, each its own commit and verdict:
       REFUTED with memory: 0.579 (0.323 linear, without memory); nonlinearity and memory confounded here. Book: "The
       memory layer", in A Working Model. Next design question: what widens a valley without runaway excitation (the
       excitation-inhibition balance; the typical brain's G_ei is -9); and separate nonlinearity from memory for W4'.
+      REGISTERED (13 Dec 14:0x, Copilot, after 3d and because of it). Step 3e, W4' unconfounded: the nonlinear sheet
+      without memory (kappa 0), otherwise exactly 3d's coexistence run (seeds 404 and 405, the data's eyes-open
+      setting, the same measure). W4'n: at most half the alpha power. If it holds, the memory holds the rhythm up in
+      3d; if not, the nonlinearity does. The script sheet_memory.py, mode n, writes
+      TTLib/Books/Neuroscience/MemoryRunN.lean (a Sheet); the judge in MemoryMJudge.lean's neighbour, NonlinJudge.lean.
 - [ ] 4. The folded sheet: a cortical surface whose licence allows release (to check before use), the cotangent
       Laplacian; the USM scene thinking-brain in WebGPU (W9).
 - [ ] 5. Verdicts in Lean, the book sections (Neuroscience, Computing), the monitor's decision.
