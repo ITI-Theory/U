@@ -6556,10 +6556,10 @@ question again; small edits trigger none.
 | Geophysics | 30,600 | 0 | READY for the author's reading (12 Dec); C2 judged since (20:4x) |
 | Philosophy | 95,000 | 0 | READY for the author's reading (12 Dec 21:0x: review, re-check, chat sweep done) |
 | Physics | 30,200 | 0 | READY for the author's reading (12 Dec 22:0x: re-check clean, chat sweep done) |
-| Complex Systems | 25,900 | 0 | tests: E, flock, ladder, size, pole x5 (GrQc, Gnutella, the selection rule, Oregon: refuted; message passing), RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
+| Complex Systems | 26,400 | 0 | tests: E, flock, ladder, size, pole x5 (GrQc, Gnutella, the selection rule, Oregon: refuted; message passing), bad apples (A1 refuted), RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
 | Formal Mathematics | 23,500 | 0 | review triaged; chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
 | Computer Science | 18,700 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2, FM-HN against the modern network; The Tools as Languages (CSLib, 13 Dec); 30k next |
-| Neuroscience | 20,200 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180, steps 1-3g: rhythms, memory at 74/100, heat's cost); Five Ways of Being Inside (13 Dec); 30k next |
+| Neuroscience | 20,500 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180, steps 1-3h: rhythms, memory 100/100 on 256 parcels, the eyes open); Five Ways of Being Inside (13 Dec); 30k next |
 | Clinical Psychology | 16,700 | 8 | (the Trauma volume) planned test: EMDR's working-memory account in the memory network (ISS-176) |
 | Psychiatry and ASD | 17,200 | 7 | |
 | Music and Arts | 16,900 | 5 | |
@@ -14934,6 +14934,10 @@ as for every document. One book first, read by the author, then the rest.
       check: at d = 0 the aligned start keeps P >= 0.9. A1 (the asymmetry): d_b exists and c_r >= 2 d_b (c_r missing
       counts as holding). A2 (a fold): some d on the grid with the aligned start's median P >= 0.5 and the disordered
       start's < 0.5. Script flock_break.py writes TTLib/Books/ComplexSystems/Break.lean; the judge BreakJudge.lean.
+      (13 Dec, Copilot) Judged (BreakJudge.lean): A0 HOLDS (0.909); A1 REFUTED (no share to 30% breaks the aligned
+      flock, medians 0.62-0.91; the restore arm therefore not run); A2 HOLDS at every share, d = 0 included (from
+      disorder medians 0.29-0.44 in 1,000 steps). The asymmetry is history, not bad apples. Book: "A few bad apples".
+      Next: how many committed restore a fragmented flock (to register), then a specific case in Law.
 - [x] Formal Mathematics, H-AL's re-check (13 Dec 08:xx; answers private, Me/notebooklm/hal-answers/2026-12-13-formal-
       mathematics-recheck-q1/q2.md; source 11fc17a3). Q1: the new chapters accurate. Q2: all eight findings of the review
       dealt with. The weakness it names, no distributional PDE infrastructure, is route 2 (the distributional Green
@@ -15604,6 +15608,10 @@ in real time in the browser. Steps, each its own commit and verdict:
       F6 = W6 (at least 90 of 100), F7 = W7, coexistence (W1, W2, W3, W5) and W4' as before. Scripts: hopfield_ideal.py
       writes TTLib/Books/Neuroscience/IdealRun.lean; sheet_memory.py, mode f, writes MemoryRunF.lean; the judge
       MemoryFJudge.lean.
+      (13 Dec, Copilot) Judged (MemoryFJudge.lean): I1 REFUTED (the ideal recalls 72); I2 HOLDS (74 vs 72). F6 HOLDS
+      (100/100, kappa 16); F7 REFUTED (97 cold, 97 hot); coexistence holds (9.0 Hz, 159 ms, chi 1.304, DFA 0.513); W4'
+      HOLDS (7.9%). The memory-layer equation's wording now says the coupling acts on S(u) (3g's registered condition,
+      met with 3g's coupling in 3h). Book: The memory layer, two paragraphs and two ledger rows. Next: step 4.
 - [ ] 4. The folded sheet: a cortical surface whose licence allows release (to check before use), the cotangent
       Laplacian; the USM scene thinking-brain in WebGPU (W9).
 - [ ] 5. Verdicts in Lean, the book sections (Neuroscience, Computing), the monitor's decision.

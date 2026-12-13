@@ -176,6 +176,8 @@ An exe in U's root package will not link here (its dependencies need a C compile
 - `decide` cannot reduce ℚ arithmetic (Rat's gcd sticks in the kernel): decide a computation over data in integers
   (scale by a power of ten, as `TTLib.Books.Physics.ZoomJudge` and `Landscape` do), and prove ℚ facts with `norm_num`;
 - `∀ n ∈ List.range 256, ...` by `decide` needs `set_option maxRecDepth 8000 in` before the theorem;
+- `decide` cannot evaluate `List.mergeSort` (well-founded recursion): for a median in a judge, write a structural
+  insertion sort (`ComplexSystems/BreakJudge.lean`, `isort`).
 - a module edited but not rebuilt is read stale by `lake env lean` on its importers: `lake build` the edited module
   first (the ledger printed old claim texts until it was);
 - a registered verdict on published or recorded numbers: `opaque` observations, a `class Published`/`Recorded` saying

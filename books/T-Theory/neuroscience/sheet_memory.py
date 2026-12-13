@@ -22,15 +22,16 @@ import sheet_flat as sf  # noqa: E402
 
 # the readout: "phi" (step 3, the parcels' mean wave field) or "u" (step 3b, the parcels' mean cortical source)
 MODE = sys.argv[1] if len(sys.argv) > 1 else "phi"
-NAME = {"phi": "MemoryRun", "u": "MemoryRunU", "h": "MemoryRunH", "m": "MemoryRunM", "n": "MemoryRunN", "e": "EIRun", "g": "MemoryRunG"}[MODE]
+NAME = {"phi": "MemoryRun", "u": "MemoryRunU", "h": "MemoryRunH", "m": "MemoryRunM", "n": "MemoryRunN", "e": "EIRun", "g": "MemoryRunG", "f": "MemoryRunF"}[MODE]
 # step 3g (g): the memory wired to the local firing S(u); every earlier mode reads the wave field phi_e
-COUPLE = "u" if MODE == "g" else "phi"
+# step 3h (f): as g, on 16 x 16 parcels of 2 x 2 patches
+COUPLE = "u" if MODE in ("g", "f") else "phi"
 OUT = sf.U / "TTLib" / "Books" / "Neuroscience" / f"{NAME}.lean"
-N, P, B = sf.N, 8, 4                  # patches a side, parcels a side, patches per parcel a side
+N, P, B = sf.N, (16 if MODE == "f" else 8), (2 if MODE == "f" else 4)  # patches a side, parcels a side, patches per parcel a side
 DT, GAMMA, RE = sf.DT, sf.GAMMA, sf.RE
 # step 3c (h): Hopfield's normalisation by the parcels, the grid a factor N_p up
 ELECTRODE = sf.electrode()
-KAPPAS = {"h": [8, 16, 32, 64, 128, 256], "m": [64, 96, 128, 192, 256, 384, 512], "e": [64, 96, 128, 192, 256, 384, 512], "g": [2, 4, 8, 16, 32, 64]}.get(MODE, [0.5, 1, 2, 4, 8, 16])
+KAPPAS = {"h": [8, 16, 32, 64, 128, 256], "m": [64, 96, 128, 192, 256, 384, 512], "e": [64, 96, 128, 192, 256, 384, 512], "g": [2, 4, 8, 16, 32, 64], "f": [2, 4, 8, 16, 32, 64]}.get(MODE, [0.5, 1, 2, 4, 8, 16])
 
 
 def parcels(x):
@@ -42,7 +43,7 @@ def to_patches(v):
 
 
 def hebb(patterns):
-    W = patterns.T @ patterns / (P * P if MODE in ("h", "m", "e", "g") else len(patterns))
+    W = patterns.T @ patterns / (P * P if MODE in ("h", "m", "e", "g", "f") else len(patterns))
     np.fill_diagonal(W, 0)
     return W
 
@@ -273,7 +274,7 @@ def main():
     one = rng.choice([-1.0, 1.0], size=(1, P * P))
     kappa = 0.0
     for kap in KAPPAS:
-        if MODE in ("m", "g"):
+        if MODE in ("m", "g", "f"):
             ok = True
             for sd in range(5):
                 traj, _ = run(p, 2.0, W=hebb(one), kappa=kap, start=0.5 * one[0], noise=T0, seed=1000 + sd)
@@ -309,7 +310,7 @@ def main():
         hot = trials(9, 1.0, 100, 202)
         print(f"W7: M = 9 cold {cold}/100, hot {hot}/100", flush=True)
     sheet = None
-    if MODE in ("m", "g"):
+    if MODE in ("m", "g", "f"):
         sheet = coexistence(p, kappa, T0)
     lean = f'''/-
 Copyright (c) 2026 Alistair Johnson. All rights reserved.
@@ -319,13 +320,13 @@ Authors: Alistair Johnson
 import TTLib.Books.Neuroscience.WorkingModel
 
 /-!
-# The working model, steps 2b and 3: the nonlinear sheet's memory, read through {'the wave field phi_e' if MODE == 'phi' else 'the cortical source u'}{', the memory wired to the local firing' if MODE == 'g' else ''} (ISS-180), written by books/T-Theory/neuroscience/sheet_memory.py on {datetime.date.today()}
+# The working model, steps 2b and 3: the nonlinear sheet's memory, read through {'the wave field phi_e' if MODE == 'phi' else 'the cortical source u'}{', the memory wired to the local firing' if MODE in ('g', 'f') else ''}{', on finer parcels' if MODE == 'f' else ''} (ISS-180), written by books/T-Theory/neuroscience/sheet_memory.py on {datetime.date.today()}
 
-Step 2's sheet with the cortical source through tanh, and the memory layer over 8 x 8 parcels (Hebbian W, kappa times
+Step 2's sheet with the cortical source through tanh, and the memory layer over {P} x {P} parcels (Hebbian W, kappa times
 W on the parcels' mean {'S(u), the local firing' if COUPLE == 'u' else 'phi_e'}). kappa {kappa} (the smallest of {KAPPAS} at which one stored pattern persists 2 s
-{'with the cold noise in 5 of 5 seeded runs' if MODE in ('m', 'g') else 'without noise'}; 0: none did); T0 {T0:.4g} (the linear sheet's rest RMS of u to 0.1). Recall of 100 cues (30% of signs flipped):
+{'with the cold noise in 5 of 5 seeded runs' if MODE in ('m', 'g', 'f') else 'without noise'}; 0: none did); T0 {T0:.4g} (the linear sheet's rest RMS of u to 0.1). Recall of 100 cues (30% of signs flipped):
 M = 6 cold; M = 9 cold and hot (T = 3 T0). Registered (ISSUES.md, ISS-180, commit
-{ {'phi': '9c0ec44a, before any code', 'u': 'b6bac890, after step 3 and because of it', 'h': '23f407dc, after steps 3 and 3b and because of them', 'm': '0db1b2b5, after step 3c and because of it', 'g': 'e4dab838, after step 3f and because of it'}[MODE] }); judged in `{ {'phi': 'MemoryJudge', 'u': 'MemoryUJudge', 'h': 'MemoryHJudge', 'm': 'MemoryMJudge', 'g': 'MemoryGJudge'}[MODE] }`. Generated: do not edit.
+{ {'phi': '9c0ec44a, before any code', 'u': 'b6bac890, after step 3 and because of it', 'h': '23f407dc, after steps 3 and 3b and because of them', 'm': '0db1b2b5, after step 3c and because of it', 'g': 'e4dab838, after step 3f and because of it', 'f': '12e847f7, after step 3g and because of it'}[MODE] }); judged in `{ {'phi': 'MemoryJudge', 'u': 'MemoryUJudge', 'h': 'MemoryHJudge', 'm': 'MemoryMJudge', 'g': 'MemoryGJudge', 'f': 'MemoryFJudge'}[MODE] }`. Generated: do not edit.
 -/
 
 namespace TTLib.Books.Neuroscience.{NAME}
@@ -334,7 +335,7 @@ namespace TTLib.Books.Neuroscience.{NAME}
 def kappa : Nat := {round(1000 * kappa)}
 
 def memory : WorkingModel.Memory := ⟨{low}, {cold}, {hot}⟩
-{'' if sheet is None else '''
+{'' if sheet is None else f'''
 /-- Rhythm and memory at once (mode {MODE}): the alpha peak, its memory, the background, the eyes-open ratio, the DFA
     exponent; the spectrum's error is not measured here (0). -/
 def sheet : WorkingModel.Sheet := ⟨''' + ', '.join(str(v) for v in sheet) + '''⟩

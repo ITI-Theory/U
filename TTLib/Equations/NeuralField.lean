@@ -74,10 +74,10 @@ def eqMemoryLayer : Equation where
     ⟨"M", "the number of patterns", ""⟩, ⟨"N_p", "the number of patches the patterns span", ""⟩]
   prose := "The memories are written into the sheet's own wiring, Hebb's rule laid over the field: a thought is a \
     pattern of activity the wiring holds, and the limbic layer heats and reshapes it. Normalised as Hopfield's, by the \
-    patches (corrected 13 Dec from 1/M, which weakened every pattern as more were stored: ISS-180). What the \
-    coupling acts on is open: as written, through the wave field (Robinson's nu_ee phi_e), it recalls 22 cues in \
-    100; acting on the local firing S(u) instead, 74, and heat then costs recall (ISS-180, steps 3d and 3g). \
-    Neither reaches the registered 90, so the formula is not yet changed."
+    patches (corrected 13 Dec from 1/M, which weakened every pattern as more were stored: ISS-180). The \
+    coupling acts on the local firing S(u), the parcels' mean, not on the wave field phi_e an EEG sees: through \
+    the field it recalls 22 cues in 100, through the firing 74 on 64 parcels (the ideal Hopfield network's own \
+    reach there, 72) and 100 of 100 on 256 (ISS-180, steps 3d, 3g, 3h)."
   sources := [.document "C2-book-05", .document "P13"]
 
 def all : List Equation := [eqCorticalWave, eqDendritic, eqFiring, eqLoopSpectrum, eqMemoryLayer]
