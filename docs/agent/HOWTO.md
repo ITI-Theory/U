@@ -192,6 +192,9 @@ imports from outside it.
 Where each id is cited: `make -C sherlock ttlib-index` (sherlock/report/TTLibIndex.lean) reads every document,
 fails on an id TTLib does not have, and writes bld/usc/ttlib-index.json (each id: the documents, lines, a displayed
 equation's link target `eq-<id>`, the built HTML and PDF), which the app's "?" and the Library read (ISS-168).
+A macro is expanded wherever it stands, inside a code span too (`` `{{When day}}` `` fails the build: "no event
+`day`"). To write about a macro in a document, name it without the double braces ("`When` and an event, between
+double braces"); there is no escape.
 
 The same for a count and a date: `{{Val levels | form=word}}` ("twenty-one"; `TTLib/Concepts/Scale.lean`) and
 `{{When sherlock-built}}` ("October 2026"; `form=day` "11 October 2026", `form=year`): an event of the programme's
