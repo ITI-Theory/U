@@ -14947,6 +14947,12 @@ as for every document. One book first, read by the author, then the rest.
       (13 Dec, Copilot) Judged (RestoreJudge.lean): R0, R1 HOLD (c_r(0) = 4%: median 0.740; 2% not); R2 REFUTED
       (c_r(10) = 4% too, median 0.640). Commitment mends fragmentation; disruptors barely raise the price. Book: "A few
       bad apples", two paragraphs and a ledger row. Next: a specific case in Law (history and commitment).
+      IDEA (13 Dec, the author: "a dancehall, eg my ballroom, it's not sync dancing, but same style and beat and
+      rhythm"; not registered). The ballroom as three layers: every couple locked to a common drive (the music; Kuramoto
+      with forcing) rather than to each other; lead and follow, the two-person coupling; the line of dance, a
+      leaderless ring flow (the phantom jam, the flock). Uses: Music & Arts (shared beat vs mutual coupling), Complex
+      Systems (jams on the line of dance), ASD (does a common drive lower the cost of coupling? with the
+      double-empathy test, matched vs mixed pairs). Data and licences to find first.
 - [x] Formal Mathematics, H-AL's re-check (13 Dec 08:xx; answers private, Me/notebooklm/hal-answers/2026-12-13-formal-
       mathematics-recheck-q1/q2.md; source 11fc17a3). Q1: the new chapters accurate. Q2: all eight findings of the review
       dealt with. The weakness it names, no distributional PDE infrastructure, is route 2 (the distributional Green
