@@ -15120,6 +15120,20 @@ as for every document. One book first, read by the author, then the rest.
       load of 2; whole at 1.5 and below); W2 holds trivially (the neutral memory softens under exposure alone); W3
       REFUTED (both within the first five). A cliff, not a slope: the binary network has no remembered-but-softer state,
       the state EMDR aims for; a graded memory is the next model's need. Book: a paragraph and a ledger row.
+      REGISTERED (13 Dec 23:5x, Copilot, before any code). Trauma, test 2: the return of fear (Vignette A). The network of
+      emdr_network.py (N = 400, Hebb, zero diagonal, 20 background patterns at weight 1); units 0-199 the cue (the
+      situation), 200-399 the response. The fear memory F = [C, A] (A an alarm response) at weight 2; S a safe response.
+      Extinction: ten sessions each adding 0.3 of E = [C, S] (a new competing memory). Reconsolidation-update: ten
+      reactivations each W <- W - rho w F F^T / N + rho w F' F'^T / N, F' = [C, S], rho 0.2, w 2 (the original
+      rewritten). Then time: in both arms every weight change since the fear memory was stored multiplied by 0.3 (the
+      recent fades; the same in both, so the arms differ only in competition against rewriting). The test: 50 cues [C,
+      a random response], zero-temperature dynamics (as the recall test), fear returned if the response's overlap with A
+      is at least 0.9; seeds 0-9, per cent. R1, a check: right after extinction (no fading) fear returns in at most 20%.
+      R2 (spontaneous recovery): after fading, in the extinction arm at least 50%. R3 (reconsolidation blocks the return):
+      after fading, in the update arm at most 20%. R4 (stress, reinstatement): in the extinction arm after fading, at
+      temperature 0.2 fear returns at least as often as cold. Script books/T-Theory/clinical-psychology/fear_return.py
+      writes TTLib/Books/ClinicalPsychology/FearReturn.lean; the judge FearReturnJudge.lean. Sources (Monfils et al.
+      2009, Schiller et al. 2010; Bouton on spontaneous recovery and renewal) to verify before the chapter cites them.
       Polyvagal (the author, 21:4x: "it is popular for a reason: its plausible and there isnt really anything else ...
       debated ... but useful ... i am positive about it, but with the obv restrictions"; he mentions a version "2"):
       the book positive about its clinical usefulness and plain about the contested physiology (Grossman 2023 and
