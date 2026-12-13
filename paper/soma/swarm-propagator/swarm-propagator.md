@@ -344,7 +344,8 @@ energy at once, which is false; corrected 28 November 2026.)
 
 # Tested Since (December 2026)
 
-The Complex Systems book registered two tests of this paper's protocol before running them, each decided in Lean:
+The Complex Systems and Computer Science books registered tests of this paper's protocol before running them, each
+decided in Lean:
 
 - **One step, against a dictator and against local rules** (`TTLib.Books.ComplexSystems.FlockJudge`). A flock of 400
   turning through a right angle: the precomputed Green kernel turned it faster than local rules (a median of 67.5
@@ -356,6 +357,12 @@ The Complex Systems book registered two tests of this paper's protocol before ru
   $e^{-d/\ell}$ has a fixed range; starling flocks' correlation length grows with the flock, $\xi \approx 0.35L$
   (Cavagna et al. 2010), and their turns travel as undamped waves (Attanasi et al. 2014). The fixed-range kernel is a
   design for engineered swarms, not a model of a natural flock.
+- **The step's cost** (`TTLib.Books.ComputerScience.KernelRankJudge`). The $O(N^2)$ above is the cost of applying $G$
+  densely. For this paper's kernel $e^{-d}$ the block of $G$ between two well-separated clusters of agents has
+  numerical rank (to $10^{-6}$) of 28 to 38 as the clusters grow from 64 agents to 4,096, and cut to that rank
+  reproduces its product to $2.2\times10^{-6}$; between touching clusters the rank grows (43 to 328). A hierarchical
+  (fast multipole or $\mathcal H$-matrix) step therefore costs about $rN\log N$, and the protocol beats $K$-round
+  message passing for far fewer rounds than $K > N$.
 
 # Conclusion
 
@@ -363,7 +370,7 @@ Classical multi-agent coordination pays a cost of O(N·K) for K rounds of
 message passing. In the idealised model where the propagator and source state
 are available, treating the swarm as a Macroscopic Brane Projection of a
 continuous field reduces the update to a single O(N²) Green's-function
-evaluation. The speedup factor is K/N,
+evaluation (applied densely; compressed hierarchically, about $rN\log N$: Tested Since). The speedup factor is K/N,
 reaching 50× at representative parameters (N=100, K=5000).
 
 The framework is formally type-checked in Lean 4, providing kernel-checked

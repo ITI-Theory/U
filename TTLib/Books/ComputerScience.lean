@@ -12,6 +12,7 @@ import TTLib.Papers.P19
 import TTLib.Books.ComputerScience.AnnealJudge
 import TTLib.Books.ComputerScience.CapacityJudge
 import TTLib.Books.ComputerScience.SpikeJudge
+import TTLib.Books.ComputerScience.KernelRankJudge
 import TTLib.Books.ComputerScience.Tours
 
 /-!
@@ -24,7 +25,8 @@ programme's Lean as stated there (`type_of%`), or to the books' common claims. R
 Source: `books/T-Theory/computer-science/book-computer-science.md`. Includes: P19, P12, P4, P3, P1. Its own tests:
 `ComputerScience.AnnealJudge` (QUANT-EXP-1 against exact classical annealing on the same landscape),
 `ComputerScience.CapacityJudge` (temperature near a Hopfield network's capacity),
-`ComputerScience.SpikeJudge` (the tall thin barrier: quantum adiabatic, thermal and semiclassical crossing), registered
+`ComputerScience.SpikeJudge` (the tall thin barrier: quantum adiabatic, thermal and semiclassical crossing),
+`ComputerScience.KernelRankJudge` (the swarm kernel's block ranks: does the propagator step need N^2?), registered
 before it was judged (ISS-176).
 -/
 
@@ -210,7 +212,10 @@ def ledger : List (List Label × Claim) :=
    ([simulated], SpikeJudge.cB1),
    ([simulated], SpikeJudge.cB2),
    ([simulated], SpikeJudge.cB4),
-   ([simulated], SpikeJudge.cWhatHolds)]
+   ([simulated], SpikeJudge.cWhatHolds),
+   ([simulated], KernelRankJudge.cH1),
+   ([simulated], KernelRankJudge.cH2),
+   ([simulated], KernelRankJudge.cH3)]
 
 #labels ledger
 

@@ -6557,7 +6557,7 @@ question again; small edits trigger none.
 | Physics | 30,200 | 0 | READY for the author's reading (12 Dec 22:0x: re-check clean, chat sweep done) |
 | Complex Systems | 24,300 | 0 | tests: E, flock, ladder, size, pole, RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
 | Formal Mathematics | 23,500 | 0 | review triaged; chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
-| Computer Science | 17,000 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier; The Tools as Languages (CSLib, 13 Dec); 30k next |
+| Computer Science | 17,700 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2; The Tools as Languages (CSLib, 13 Dec); 30k next |
 | Neuroscience | 15,700 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm; Five Ways of Being Inside (13 Dec); 30k next |
 | Clinical Psychology | 16,700 | 8 | |
 | Psychiatry and ASD | 17,200 | 7 | |
@@ -15099,6 +15099,11 @@ as for every document. One book first, read by the author, then the rest.
       epsilon-rank reproduces the block's product with a random vector to a relative error at most 1e-5. The script
       books/T-Theory/computer-science/kernel_rank.py writes TTLib/Books/ComputerScience/KernelRank.lean; the verdicts
       Lean's (KernelRankJudge.lean); a failed one reported as failed.
+      (13 Dec 10:4x, Copilot) Judged (KernelRankJudge.lean): H1, H2, H3 hold. Separated ranks 28, 37, 37, 38 (growth
+      10, the bound exactly); touching 43, 92, 175, 328; the truncated m = 4096 product's error 2.2e-6. Book: "The step
+      without N^2", in Swarm Propagators and Complexity Claims (stored at rank 38: 311,296 numbers against 16.8 million);
+      the swarm paper's Tested Since gains a bullet and its conclusion says dense. Not tested: a full hierarchical step
+      with its constants; the growing-range kernel.
 - [ ] Formal Mathematics (from 12 Dec 21:3x; 13,400 own words, six Reading stubs). The book-gaps step: the chats
       (29 pending threads; the book predates TTLib: federated-to-one, books-as-dts, readable-model and equations are
       TTLib's claims, ledgers and {{Eq}} now, its own open route 5; diagnosis-proof to the clinical books; the rest
