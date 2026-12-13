@@ -14922,6 +14922,18 @@ as for every document. One book first, read by the author, then the rest.
       at 2 T_sim); M2 HOLDS (6 of 6 against the configuration model); M3 HOLDS (0 below 0.9/lambda_B on all three).
       What holds (not registered as such): Gnutella and Oregon within 0.003 at both points. The pole marks the onset;
       the propagator gives the size, where loops are few. Book: "The propagator, not the pole".
+      REGISTERED (13 Dec 16:xx, Copilot, before any code; the author, 13 Dec: "a few bad apples can ruin things, whereas
+      you need X times good"; the mechanism here, its applications in Law/Society/PPE later). Complex Systems, breaking
+      and restoring order. flock_sim.py's flock (400 agents, disc radius 10, speed 0.1, noise sd 0.1) with the zero
+      centre's rule (itself and its 7 nearest, recounted every step) and no informed agents or target. Disruptors: a
+      share d of agents taking a fresh uniform heading every step, seen by their neighbours. Committed: a share c held at
+      heading 0, seen. Order P: the length of the ordinary agents' (neither kind) mean unit heading, averaged over steps
+      901-1000. Seeds 0-19 per cell; a cell's verdict by its median P. Break: from aligned (headings 0, sd 0.05), d on
+      0, 2, ..., 30%; d_b the least d with median P < 0.5. Restore: from disorder (uniform headings), d = d_b, c on 0,
+      2, ..., 30%; c_r the least c with median P >= 0.5. Hysteresis: from disorder, the same d grid, no committed. A0, a
+      check: at d = 0 the aligned start keeps P >= 0.9. A1 (the asymmetry): d_b exists and c_r >= 2 d_b (c_r missing
+      counts as holding). A2 (a fold): some d on the grid with the aligned start's median P >= 0.5 and the disordered
+      start's < 0.5. Script flock_break.py writes TTLib/Books/ComplexSystems/Break.lean; the judge BreakJudge.lean.
 - [x] Formal Mathematics, H-AL's re-check (13 Dec 08:xx; answers private, Me/notebooklm/hal-answers/2026-12-13-formal-
       mathematics-recheck-q1/q2.md; source 11fc17a3). Q1: the new chapters accurate. Q2: all eight findings of the review
       dealt with. The weakness it names, no distributional PDE infrastructure, is route 2 (the distributional Green
