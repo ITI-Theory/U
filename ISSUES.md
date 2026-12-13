@@ -15248,6 +15248,17 @@ as for every document. One book first, read by the author, then the rest.
       (offence level 1-43 by criminal history I-VI; public domain) checked for parity, rank-ordering and spacing, and
       for the weight of prior record against desert's limit; the UK Sentencing Council's guidelines (Open Government
       Licence) a second; the licence of each checked first.
+- [ ] Law: von Hirsch's proportionality against a sentencing scale, REGISTERED (14 Dec 23:5x, Copilot, before the
+      table is downloaded; the table's general shape known, as everyone's). The scale: the US Sentencing Commission's
+      Sentencing Table (Guidelines Manual 2024, Ch. 5 Pt. A; public domain, a US government work): offence levels 1-43
+      by criminal history categories I-VI, each cell a range of months (life as no upper bound). Von Hirsch's ordinal
+      proportionality (Crime and Justice 16, 1992; to verify) as four checks. P1 (rank-ordering): in every category the
+      range's minimum and maximum never fall as the offence level rises. P2 (spacing: equal steps of seriousness, equal
+      proportional steps of severity): in category I, for levels 15 to 38, every ratio of successive minimums lies in
+      [1.05, 1.20]. P3 (prior record's limited weight, desert's "progressive loss of mitigation"): at every level from 15
+      to 38, category VI's minimum at most twice category I's. P4 (record never outweighs seriousness): at every level
+      from 15 to 34, category VI's minimum at most category I's minimum four levels higher. Script
+      books/T-Theory/law/sentencing.py writes TTLib/Books/Law/Sentencing.lean; the judge SentencingJudge.lean.
 - [ ] PPE, the kick-off (13 Dec 22:08, the author: "ppe is fine, looks like lawlean has two books already"). Defaults:
       (1) social choice in Lean: Arrow's theorem stated (Mathlib or ours) and the programme's claim that a well-being
       landscape escapes it made a checkable claim (which axiom it drops, at what cost); (2) legitimacy as a basin,
