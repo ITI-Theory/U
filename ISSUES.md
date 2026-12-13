@@ -14876,6 +14876,10 @@ as for every document. One book first, read by the author, then the rest.
       FWHM) of the Lorentzian is at least 1 s. E3, a check: the median peak frequency lies in 8-13 Hz. The script
       books/T-Theory/neuroscience/eeg_linewidth.py writes TTLib/Books/Neuroscience/Linewidth.lean (the data cached in
       bld/, never committed); the verdicts Lean's (LinewidthJudge.lean); a failed one reported as failed.
+      (13 Dec 03:0x, Copilot) Judged (LinewidthJudge.lean): E1 holds (Lorentzian better in 21 of 30), E2 REFUTED
+      (median tau_m 0.29 s; range 0.09-0.85 s; none reaches 1 s), E3 holds (median peak 10.2 Hz); all 30 loaded and
+      kept. The book: "The Memory in the Alpha Line"; the temporal-dynamics paper gains Tested Since. Next to register:
+      the infra-slow band (< 0.1 Hz) on hours-long recordings, where a seconds-to-minutes memory would have to live.
 - [ ] Computer Science (from 13 Dec 01:5x; 13,600 own words, six Reading stubs). The chat sweep: 13 pending threads
       (session file book-sweep-cs-neuro2.txt; private). The book's own ask (Hopfield chapter): "If the model claims
       classical networks fail where FM-HN succeeds, one can test against stronger baselines."

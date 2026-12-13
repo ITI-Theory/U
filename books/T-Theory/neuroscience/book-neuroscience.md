@@ -248,6 +248,26 @@ A third output would be terminology discipline. The programme should reserve `ke
 
 The question "what would count as evidence?" therefore has a direct answer: reliable response functions, state-dependent predictions, body-brain convergence, perturbation recovery, longitudinal forecasting, comparative model performance, and eventually controlled parameter change. Anything less may still be interesting, but it should be labelled accordingly.
 
+# The Memory in the Alpha Line
+
+The last chapter asked what would count as evidence. This one takes the sharpest quantitative prediction the programme makes about the brain and puts it to public data. The temporal-dynamics paper states it plainly. The somatic memory timescale is the inverse of the linewidth of the dominant oscillation: a damped oscillation's spectral peak has a width $\gamma$, and the memory it carries lasts $\tau_m = 2/\gamma$. The paper places that oscillation in the cortical-limbic theta and alpha band, 4 to 12 Hz, and says its short-term somatic memory lasts seconds to minutes. Both statements cannot be checked in a clinic tonight, but their joint consequence can be checked on any resting EEG: is the alpha peak a damped oscillator's line, and does its width give a memory of seconds? The test was registered before any code was written or any data downloaded (ISSUES.md, ISS-176). `open-hypothesis`
+
+The data are PhysioNet's EEG Motor Movement/Imagery Database [@schalk2004bci2000; @goldberger2000physionet], the first thirty subjects' one-minute eyes-closed baseline, at the occipital electrode Oz where the alpha rhythm is strongest. For each subject the power spectrum was estimated by Welch's method, the aperiodic power-law background was fitted on either side of the alpha band and subtracted, and the remaining peak was fitted twice: by a Lorentzian, the line a damped oscillator produces, and by a Gaussian, the line a spread of undamped oscillators would. Three outcomes were registered. E1, the damped-oscillator reading: the Lorentzian fits better in at least two thirds of the subjects. E2, the paper's timescale: the median $\tau_m = 1/(\pi\,\mathrm{FWHM})$ is at least one second. E3, a check: the median peak lies in the alpha band, 8 to 13 Hz.
+
+The first and third hold; the second does not. All thirty recordings loaded and all thirty showed an alpha peak, at a median of 10.2 Hz. The Lorentzian fitted better than the Gaussian in 21 of them, just above the two thirds required: the alpha rhythm behaves like a damped oscillator, as the programme's response grammar says it should. But the lines are wide. Their full widths at half maximum run from 0.37 to 3.6 Hz, and the memory they imply runs from 0.09 to 0.85 seconds, with a median of 0.29 seconds. Not one subject reaches a second. The judge (`Neuroscience.Linewidth`, `Neuroscience.LinewidthJudge`) confirms E1 and E3 and refutes E2. `empirical-result`
+
+What fails is the joining of the paper's two statements, not either one alone. If the alpha line is the dominant oscillation, the formula gives a memory of a few hundred milliseconds, the timescale of a percept's afterglow, not of a mood. If the somatic memory lasts seconds to minutes, the oscillation that carries it is not the alpha rhythm: it must be far slower, in the infra-slow band below 0.1 Hz where respiration, the baroreflex and slow cortical potentials live, and its line would have to be narrower than a tenth of a hertz. Both are respectable hypotheses. The second is the more interesting for the programme, because it points at the body's slow rhythms rather than the cortex's fast ones, and it can be tested the same way on recordings long enough to resolve them: hours, not a minute. `interpretive`
+
+Two cautions belong beside the numbers. A Lorentzian fitting better than a Gaussian is consistent with a damped oscillator, but a population of oscillators with spread-out frequencies can produce Lorentzian-like tails too, so E1 is support, not proof. And one minute of data gives a frequency resolution of a quarter of a hertz, so the narrowest lines, those below half a hertz, are only roughly measured; that affects the longest memories, the ones closest to a second, and would not move the median across it. The temporal-dynamics paper now reports the result in a section of its own. `derived-under-assumptions`
+
+## Ledger
+
+| Claim | Label | Source |
+|---|---|---|
+| In thirty resting EEGs the alpha peak is fitted better by a damped oscillator's Lorentzian than by a Gaussian in 21. | `empirical-result` | `Neuroscience.LinewidthJudge` |
+| The memory timescale the paper's formula gives from the alpha linewidth is 0.09 to 0.85 s, median 0.29 s; E2 (at least 1 s) refuted. | `empirical-result` | `Neuroscience.LinewidthJudge` |
+| A somatic memory of seconds to minutes would need an oscillation below 0.1 Hz with a line narrower than a tenth of a hertz. | `derived-under-assumptions` | $\tau_m = 1/(\pi\,\mathrm{FWHM})$ |
+
 # Reading The Physical Substrate of the Soma-Field
 
 The first embedded paper asks what kind of living body could host a somatic field. For neuroscientists, its value is not the strongest claim that the soma-field is formally identical with a biofield. That remains speculative. The useful material is the substrate inventory: biotensegrity, fascial interoception, mechanotransduction, bodily continuity, autonomic physiology, and candidate electromagnetic or bioelectric correlates. Read it as an attempt to prevent an overly cranial neuroscience of affect `interpretive`.
@@ -378,6 +398,7 @@ The electromagnetic nervous system is therefore a proposal about scale. A neuron
 | Named Lean theorem statements are checked relative to definitions and axioms; they do not validate biological implementation. | `kernel-verified` | Lean 4 kernel; named proof files |
 | Field neuroscience should be tested by response functions, perturbation recovery, and multimodal prediction. | `open-hypothesis` | This volume's research programme |
 | The programme can fail if field variables add no predictive power beyond standard models. | `interpretive` | Falsification discipline of this volume |
+| The alpha line of thirty resting EEGs is a damped oscillator's in 21; the memory timescale it gives by the temporal-dynamics paper's formula is 0.09 to 0.85 s (median 0.29 s), not seconds to minutes. E1, E3 hold; E2 refuted. | `empirical-result` | The Memory in the Alpha Line; `Neuroscience.LinewidthJudge` |
 
 ## The ledger against the model {.unnumbered}
 

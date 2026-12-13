@@ -581,6 +581,18 @@ The field is now fully specified in both space and time. The attractor landscape
 tells us where the field goes; the temporal dynamics tell us how fast it gets
 there, how long it stays, and what traces it leaves behind.
 
+# Tested Since (December 2026)
+
+The Neuroscience book registered a test of the first measurable prediction above before any data were downloaded,
+and decided it in Lean (`TTLib.Books.Neuroscience.LinewidthJudge`):
+
+- **The memory timescale from the EEG linewidth.** In thirty resting, eyes-closed EEGs (PhysioNet's EEG Motor
+  Movement/Imagery Database, electrode Oz) the alpha peak, at a median 10.2 Hz, is fitted better by a damped
+  oscillator's Lorentzian than by a Gaussian in 21. Its width gives, by $\tau_m = 2/\gamma$, a memory of 0.09 to
+  0.85 s, median 0.29 s: not one subject reaches a second. The formula and the alpha band together give a
+  percept's afterglow, not the "seconds to minutes" of short-term somatic memory; a memory that long would need an
+  oscillation below 0.1 Hz with a line narrower than a tenth of a hertz, which hours of recording could test.
+
 # Conclusion
 
 In this proposed temporal model, the Universal Somatic Field is described with the
