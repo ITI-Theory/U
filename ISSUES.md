@@ -6559,8 +6559,8 @@ question again; small edits trigger none.
 | Complex Systems | 27,400 | 0 | tests: E, flock, ladder, size, pole x5 (GrQc, Gnutella, the selection rule, Oregon: refuted; message passing), bad apples (A1 refuted), restoring (R1 holds), the ballroom (D0-D3 hold), RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
 | Formal Mathematics | 25,100 | 0 | review triaged; A Verdict in the Kernel (13 Dec: how a registered test is judged); chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
 | Computer Science | 20,600 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2, FM-HN against the modern network; The Tools as Languages (CSLib, 13 Dec); the working model's cost measured (W9, 13 Dec); Information and Complexity (Lempel-Ziv: Z1, Z4 refuted, 13 Dec); 30k next |
-| Neuroscience | 21,600 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180, steps 1-4c: rhythms, memory 100/100 on 256 parcels, the eyes open, the folded sheet, the browser); Five Ways of Being Inside (13 Dec); 30k next |
-| Clinical Psychology | 17,300 | 8 | (the Trauma volume) kick-off 13 Dec (ISS-176): EMDR load-and-restore (pre-verbal, C-PTSD, DBR arms) in the memory network; the return of fear; polyvagal positive with its limits (Porges 2025), in Lean |
+| Neuroscience | 21,800 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180, steps 1-4c: rhythms, memory 100/100 on 256 parcels, the eyes open, the folded sheet, the browser); Five Ways of Being Inside (13 Dec); 30k next |
+| Clinical Psychology | 17,600 | 8 | (the Trauma volume) kick-off 13 Dec (ISS-176): EMDR load-and-restore (pre-verbal, C-PTSD, DBR arms) in the memory network; the return of fear; polyvagal positive with its limits (Porges 2025), in Lean |
 | Psychiatry and ASD | 17,200 | 7 | kick-off 13 Dec (ISS-176): double empathy on open data (fallback: the ballroom mechanism), E/I balance and the EEG slope, framed as difference; contested theories in Lean |
 | Music and Arts | 16,900 | 5 | kick-off 13 Dec: tests on BRECVEMA as dynamics and composition as attractor traversal (the author's two musts), more if possible, both in the DSL; the 71 chat threads swept |
 | Social Science | 17,500 | 6 | kick-off 13 Dec: tests on language and conventions (the author's most important) and non-verbal communication; both theories in the DSL |
@@ -15116,6 +15116,10 @@ as for every document. One book first, read by the author, then the rest.
       scales with the depth). W3: at that least load, the trauma memory takes more recalls than the neutral one at its
       own least load. Script emdr_network.py with the argument window writes TTLib/Books/ClinicalPsychology/
       EmdrWindow.lean; the judge EmdrWindowJudge.lean.
+      (13 Dec 23:4x, Copilot) Judged (EmdrWindowJudge.lean): W1 HOLDS (the trauma memory erased within 5 recalls at a
+      load of 2; whole at 1.5 and below); W2 holds trivially (the neutral memory softens under exposure alone); W3
+      REFUTED (both within the first five). A cliff, not a slope: the binary network has no remembered-but-softer state,
+      the state EMDR aims for; a graded memory is the next model's need. Book: a paragraph and a ledger row.
       Polyvagal (the author, 21:4x: "it is popular for a reason: its plausible and there isnt really anything else ...
       debated ... but useful ... i am positive about it, but with the obv restrictions"; he mentions a version "2"):
       the book positive about its clinical usefulness and plain about the contested physiology (Grossman 2023 and
@@ -15876,6 +15880,10 @@ in real time in the browser. Steps, each its own commit and verdict:
       geometry made a setting (its grid the default, every earlier mode unchanged). Tests as 3h's: G6 = W6 (M = 6, 100
       cues, at least 90), G7 = W7, coexistence (W1, W2, W3, W5) and W4'. Script sheet_fold_memory.py writes
       TTLib/Books/Neuroscience/MemoryRunFold.lean; the judge MemoryFoldJudge.lean.
+      (13 Dec 23:4x, Copilot) Judged (MemoryFoldJudge.lean; the mesh 2,041 vertices after the collapse, parcels 2-15
+      vertices, dt 0.25 ms, kappa 16): G6 HOLDS (100/100); G7 REFUTED (97, 97); coexistence REFUTED (no alpha peak by
+      the rule: f0 7.25 Hz, chi 1.105, DFA 0.547); W4' REFUTED (78.9%). Next: the diagnostic without memories on the
+      fold (is the fold's rhythm lost with memory, or on this coarse mesh at all?). Book: a paragraph and a ledger row.
       (13 Dec 18:4x, Copilot) Judged (ModesJudge.lean): W9' HOLDS (404 ms a simulated second, the field rebuilt at
       24,960 vertices 60 times; on the CPU); B2' HOLDS (10.25 Hz, 0.18 from 10.07); B1' REFUTED (0.084 dec over 60 s).
       Diagnostic after the verdict, labelled so: the bar was W8's, set for 180 s; 60 s of Welch's average scatters by

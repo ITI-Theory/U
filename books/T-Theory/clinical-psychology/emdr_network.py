@@ -124,5 +124,69 @@ end TTLib.Books.ClinicalPsychology.Emdr
     print("wrote", OUT)
 
 
+LAMBDAS = [0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0]
+
+
+def window_run(which, lam, seed):
+    """Registered in commit cafd5974: up to 40 recalls, R after every 5."""
+    rng = np.random.default_rng([seed, 7])
+    xi = rng.choice([-1.0, 1.0], size=(BG, N))
+    T, Q = rng.choice([-1.0, 1.0], N), rng.choice([-1.0, 1.0], N)
+    allm = np.ones(N, bool)
+    W = xi.T @ xi / N + WT * outer(T, allm) + outer(Q, allm)
+    np.fill_diagonal(W, 0)
+    p, w = (T, WT) if which == "T" else (Q, 1.0)
+    erng = np.random.default_rng([seed, 17, int(10 * lam), 0 if which == "T" else 1])
+    out = []
+    for e in range(1, 41):
+        x = episode(W, p, lam, 0.0, False, erng)
+        W = W - RHO * w * outer(p, allm) + RHO * w * outer(x, allm)
+        np.fill_diagonal(W, 0)
+        if e % 5 == 0:
+            out.append(recall(W, p, allm, np.random.default_rng([seed, 13, e])))
+    return out
+
+
+def main_window():
+    rows = []
+    for which in ("T", "Q"):
+        for lam in LAMBDAS:
+            runs = [window_run(which, lam, s) for s in range(SEEDS)]
+            sums = [int(sum(r[k] for r in runs)) for k in range(8)]
+            print(f"{which} lambda {lam}: mean R after 5..40 recalls {[s / SEEDS for s in sums]}", flush=True)
+            rows.append((which, round(10 * lam), sums))
+    out = U / "TTLib" / "Books" / "ClinicalPsychology" / "EmdrWindow.lean"
+    body = ",\n   ".join(f'⟨"{w}", {l}, {s}⟩' for w, l, s in rows)
+    out.write_text(f"""/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
+
+/-!
+# The Trauma volume: the EMDR window, the record (ISS-176), written by books/T-Theory/clinical-psychology/emdr_network.py on {datetime.date.today()}
+
+The network and episode of `Emdr`; the load lambda (tenths) on the trauma memory (T, weight {WT:g}) and the neutral one (Q,
+weight 1); up to 40 recalls; the sum over seeds 0-{SEEDS - 1} of R (per cent) after 5, 10, ..., 40 recalls. Registered
+before any code (ISSUES.md, ISS-176, commit cafd5974); judged in `EmdrWindowJudge`. Generated: do not edit.
+-/
+
+namespace TTLib.Books.ClinicalPsychology.EmdrWindow
+
+structure Row where
+  memory : String
+  load : Nat
+  sums : List Nat
+  deriving Repr, Inhabited
+
+def rows : List Row :=
+  [{body}]
+
+end TTLib.Books.ClinicalPsychology.EmdrWindow
+""", encoding="utf-8", newline="\n")
+    print("wrote", out)
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    main_window() if len(sys.argv) > 1 and sys.argv[1] == "window" else main()

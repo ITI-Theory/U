@@ -31,6 +31,8 @@ N, P, B = sf.N, (16 if MODE == "f" else 8), (2 if MODE == "f" else 4)  # patches
 DT, GAMMA, RE = sf.DT, sf.GAMMA, sf.RE
 # step 3c (h): Hopfield's normalisation by the parcels, the grid a factor N_p up
 ELECTRODE = sf.electrode()
+# the geometry, a setting (step 4b, sheet_fold_memory.py, sets a folded cortex; the grid is the default)
+SHAPE, LAP, EVERY = (N, N), sf.lap, sf.EVERY
 KAPPAS = {"h": [8, 16, 32, 64, 128, 256], "m": [64, 96, 128, 192, 256, 384, 512], "e": [64, 96, 128, 192, 256, 384, 512], "g": [2, 4, 8, 16, 32, 64], "f": [2, 4, 8, 16, 32, 64]}.get(MODE, [0.5, 1, 2, 4, 8, 16])
 
 
@@ -56,7 +58,7 @@ def run(p, seconds, W=None, kappa=0.0, start=None, noise=0.0, linear=False, seed
     D = max(1, int(round(p["t0"] / 2 / DT)))
     g = dict(ee=p["gee"], ei=p["gei"], es=1.0, se=p["gese"], sr=-1.0, re=-p["gesre"], rs=-p["gsrs"], sn=1.0)
     S = (lambda u: u) if linear else np.tanh
-    shape = (N, N)
+    shape = SHAPE
     y = np.zeros((8,) + shape)
     if start is not None:
         y[0] = to_patches(start)
@@ -73,7 +75,7 @@ def run(p, seconds, W=None, kappa=0.0, start=None, noise=0.0, linear=False, seed
         mem = to_patches(W @ parcels(src)) * kappa if W is not None and kappa else 0.0
         f = np.empty_like(y)
         f[0] = pe1
-        f[1] = GAMMA ** 2 * (S(u) - pe + RE ** 2 * sf.lap(pe)) - 2 * GAMMA * pe1
+        f[1] = GAMMA ** 2 * (S(u) - pe + RE ** 2 * LAP(pe)) - 2 * GAMMA * pe1
         f[2] = u1
         f[3] = a * b * (g["ee"] * pe + g["ei"] * S(u) + g["es"] * ds + mem - u) - (a + b) * u1
         f[4] = s1
@@ -93,9 +95,9 @@ def run(p, seconds, W=None, kappa=0.0, start=None, noise=0.0, linear=False, seed
         y = y + DT / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
         hist_e[(k + 1) % (D + 2)] = y[0]
         hist_s[(k + 1) % (D + 2)] = y[4]
-        if not np.isfinite(y[0, 0, 0]):
+        if not np.isfinite(y[0].flat[0]):
             return None, None
-        if eeg_out is not None and k % sf.EVERY == 0:
+        if eeg_out is not None and k % EVERY == 0:
             eeg_out.append(float(np.sum(ELECTRODE * y[0])))
         if k % sample_every == 0:
             traj.append(parcels(y[0]) if MODE == "phi" else parcels(y[2]))

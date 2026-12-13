@@ -12,6 +12,7 @@ import TTLib.Papers.P13
 import TTLib.Papers.P18
 import TTLib.Papers.P25
 import TTLib.Books.ClinicalPsychology.EmdrJudge
+import TTLib.Books.ClinicalPsychology.EmdrWindowJudge
 
 /-!
 # Clinical psychology · the Fractal Thesis's book
@@ -203,14 +204,16 @@ def ledger : List (List Label × Claim) :=
    ([interpretive], c22),
    ([simulated], EmdrJudge.cE3),
    ([simulated], EmdrJudge.cP1),
-   ([simulated], EmdrJudge.cC1)]
+   ([simulated], EmdrJudge.cC1),
+   ([simulated], EmdrWindowJudge.cW1),
+   ([simulated], EmdrWindowJudge.cW2)]
 
 #labels ledger
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
   ledger.map (·.2) ++ Papers.P7.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P4.claims ++ Papers.P12.claims ++ Papers.P1.claims
-  ++ Papers.P25.claims ++ [EmdrJudge.cE1, EmdrJudge.cE2, EmdrJudge.cD1]
+  ++ Papers.P25.claims ++ [EmdrJudge.cE1, EmdrJudge.cE2, EmdrJudge.cD1, EmdrWindowJudge.cW3]
 
 #status claims
 
