@@ -6560,8 +6560,8 @@ question again; small edits trigger none.
 | Formal Mathematics | 25,100 | 0 | review triaged; A Verdict in the Kernel (13 Dec: how a registered test is judged); chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
 | Computer Science | 20,600 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2, FM-HN against the modern network; The Tools as Languages (CSLib, 13 Dec); the working model's cost measured (W9, 13 Dec); Information and Complexity (Lempel-Ziv: Z1, Z4 refuted, 13 Dec); 30k next |
 | Neuroscience | 21,600 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180, steps 1-4c: rhythms, memory 100/100 on 256 parcels, the eyes open, the folded sheet, the browser); Five Ways of Being Inside (13 Dec); 30k next |
-| Clinical Psychology | 16,700 | 8 | (the Trauma volume) planned test: EMDR's working-memory account in the memory network (ISS-176) |
-| Psychiatry and ASD | 17,200 | 7 | |
+| Clinical Psychology | 16,700 | 8 | (the Trauma volume) kick-off 13 Dec (ISS-176): EMDR load-and-restore (pre-verbal, C-PTSD, DBR arms) in the memory network; the return of fear; polyvagal positive with its limits (Porges 2025), in Lean |
+| Psychiatry and ASD | 17,200 | 7 | kick-off 13 Dec (ISS-176): double empathy on open data (fallback: the ballroom mechanism), E/I balance and the EEG slope, framed as difference; contested theories in Lean |
 | Music and Arts | 16,900 | 5 | |
 | Social Science | 17,500 | 6 | |
 | Law | 17,700 | 6 | |
@@ -15089,7 +15089,23 @@ as for every document. One book first, read by the author, then the rest.
       Polyvagal (the author, 21:4x: "it is popular for a reason: its plausible and there isnt really anything else ...
       debated ... but useful ... i am positive about it, but with the obv restrictions"; he mentions a version "2"):
       the book positive about its clinical usefulness and plain about the contested physiology (Grossman 2023 and
-      others); find and verify the most recent formulation (a "2.0"?) before naming it.
+      others); the current formulation (the author, 21:52, not a "2.0"): Porges 2025, "Polyvagal Theory: Current
+      Status, Clinical Applications, and Future Directions", Clinical Neuropsychiatry 22(3):169-184,
+      doi 10.36131/cnfioritieditore20250301 (PMC12302812); it covers trauma and autism.
+      DECIDED (the author, 21:52: "so long as we are clear, fine by me ... maybe we can try and get some of these
+      theories into lean, where we can"). Contested theories as Lean modules where they can be: the core claims as
+      TTLib Claims (for polyvagal: the hierarchy of autonomic states as an order, dissolution as a statement about it,
+      neuroception as a map), the critiques as competing claims, the testable predictions judged as usual; "contested"
+      then a computed state, claim by claim. For the Trauma volume (polyvagal) and Psychiatry and ASD (E/I balance,
+      double empathy).
+- [ ] Psychiatry and ASD, the kick-off (13 Dec 21:5x, the author). Test 1, double empathy: synchrony set by the pair's
+      match, not either person's diagnosis; on an open dataset of interpersonal timing or synchrony with matched and
+      mixed pairs (OpenNeuro, OSF; the licence checked before use); if none, the mechanism in the ballroom model
+      (forced-kuramoto), labelled as simulation. Test 2, excitation-inhibition: the working model's E/I dial (3f: weaker
+      inhibition, steeper aperiodic slope) against an open resting-EEG dataset of autistic and non-autistic adults
+      (licence checked), the direction predicted in advance; framed strictly as difference, not deficit (the author:
+      "so long as we are clear, fine by me"). The seven Reading stubs into "What the Papers Contribute". The contested
+      theories (E/I, double empathy, polyvagal's autism claims, Porges 2025) as Lean claims where they can be.
 - [ ] Neuroscience (from 13 Dec 02:3x; 12,200 own words, five Reading stubs). The chat sweep: 11 pending threads (session
       file book-sweep-cs-neuro2.txt; private).
       REGISTERED (13 Dec 02:4x, Copilot, before any code is written or any data downloaded; the author, 02:31: "go go go").
