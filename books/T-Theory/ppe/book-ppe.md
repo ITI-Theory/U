@@ -137,6 +137,14 @@ Collective action also reveals the limits of individualistic welfare. If a city 
 
 A final political use of the programme is adversarial. It can ask of any institution: which basin does this deepen, who benefits from that depth, who pays the transition cost, which exits are blocked, what feedback is suppressed, and what would count as a legitimate perturbation? These questions are not new. PPE has asked them in other languages for a century. The contribution of [T]-Theory is to make them spatial and dynamical at once, so that law, policy, economics, and lived experience can be placed on one map while retaining separate evidence labels.
 
+## Legitimacy on the indicators
+
+The basin reading of legitimacy makes a prediction that can be checked against data. If a legitimate order sits in a valley, then losing legitimacy means falling over a barrier, which is abrupt. Regaining it means climbing back, which is slow. The flock and bad-apples models in the Complex Systems volume behave this way. So, in this reading, should states. The World Bank's Worldwide Governance Indicators give the nearest thing to a measurement [@worldbank2026wgi]. Each year, for more than two hundred economies, they combine some thirty-five surveys and expert assessments into estimates of six dimensions of governance. Three of the dimensions are close to legitimacy: voice and accountability, political stability and the absence of violence, and the rule of law. Three predictions were registered before the data were downloaded (ISSUES.md, ISS-176). L1: in all three dimensions, large annual falls (half a standard unit or more) outnumber large rises. L2, a weak one: the rule of law's rank order across countries persists over two decades. L3: in at least half of the large declines, the largest single year carries at least half of the fall.
+
+Only the weak prediction survives. The rank order persists: Spearman's correlation between 2002 and 2025, over 202 countries, is 0.90 `empirical-result`. But any slow process persists, and persistence is not a basin. The predictions that would distinguish a basin both fail. Large falls do outnumber large rises in political stability (61 to 50) and in the rule of law (21 to 17), but not in voice and accountability, where large rises outnumber falls 15 to 9. And of 146 large declines, the largest single year carries half the fall in only 52 (36 per cent). Most declines in the indicators are slides, not collapses `empirical-result` (`PPE.LegitimacyJudge`).
+
+Two readings are open, and the test cannot choose between them. The first is that legitimacy, at the scale of states, is not basin-like in this way: it erodes rather than breaks, and democratic openings come faster than closings. The second is that the instrument blurs the event. The indicators are smoothed composites of slow-moving perception sources, combined by a statistical model that itself spreads a sudden change over several years. A coup can register as a three-year slide. A sharper test needs event data, dated to the month, for instance coups, constitutional suspensions and mass protest. Until then the basin reading of legitimacy remains a reading `interpretive`.
+
 ## Programme mapping: politics
 
 | Political concept | Field reading | Mapping status | Caution |
@@ -197,6 +205,14 @@ Economic criticality, then, should mean more than dramatic crashes. It should na
 
 The strongest economics contribution of this volume is therefore methodological. It tells economists: keep equilibrium, incentives, and welfare analysis, but add landscapes, barriers, thresholds, and path-dependence. It tells philosophers: do not speak of well-being without mechanisms by which lives become feasible or blocked. It tells political theorists: do not design rights and institutions without understanding incentive gradients and resource constraints. And it tells [T]-Theory: do not claim that markets are fields in any strong sense until the mapping produces measurable variables, predictions, and disconfirmation rules.
 
+## Arrow, checked: what a landscape gives up
+
+The programme reads a person's well-being as a landscape, an energy over the alternatives with the better ones lower. The obvious way to make a social landscape is to add the members' landscapes. Does that escape Arrow? The question now has a proved answer (`TTLib.Theories.SocialChoice`). The summed landscape gives a social ordering that is complete and transitive. It satisfies weak Pareto: if everyone prefers x to y, so does society. No one dictates: for each of three people, there is a profile in which that person prefers x and society prefers y. And it is independent of irrelevant alternatives in one sense: society's comparison of x and y depends only on everyone's energies at x and y `kernel-verified`.
+
+What it breaks is Arrow's own independence condition, which is ordinal. Arrow lets society's comparison of x and y depend only on how each person *ranks* x and y, not on by how much. The model proves the break with two profiles of two people. In both, the first person prefers x and the second prefers y. In the first profile the first person prefers x by a little; in the second, by a lot. Everyone's rankings are the same in the two profiles, yet society ranks x and y oppositely `kernel-verified`. The landscape view does not refute Arrow. It steps outside his framework through the door Sen identified [@sen1970impossibility]: it uses cardinal well-being, comparable across people, which Arrow's framework rules out by assumption.
+
+That moves the burden onto a premise about the world: that people's well-being can be measured in one unit and added. The model records no such measurement, so the premise is open `open-hypothesis`. The PPE reader should see the trade plainly. If the programme's energies are comparable across people, collective choice over landscapes is possible and Arrow does not bite. If they are not, the sum is meaningless, and Arrow's theorem applies in full. Arrow's theorem itself has been proved in Lean by others [@liang2026arrow]. The programme's own library does not yet include a proof, so in this volume the theorem is cited, not checked.
+
 ## Programme mapping: economics
 
 | Economic concept | Field reading | Mapping status | Caution |
@@ -248,84 +264,53 @@ There is a final, uncomfortable methodological lesson. The field model will be m
 | A field diagram can serve as a PPE teaching workspace. | `open-hypothesis` | This chapter |
 | Normative validity does not follow from stability. | `interpretive` | This volume |
 
-# Reading The Soma-Field Research Programme
+# What the Papers Contribute
 
-{{AddPaper ../../paper/soma/soma-field-synthesis/soma-field-synthesis.md}}
+Seven papers carry this volume's argument, and seven are printed at the end in their own voice. What follows says what each contributes to a reader of philosophy, politics and economics, and where its claims are models and proposals rather than findings.
 
-{{AddPage}}
-
+## The Soma-Field Research Programme
 The synthesis paper is the programme's orientation device. PPE readers should not read it as a finished proof that mind, market, and mandate are one thing. They should read it as a map of method, model, simulation, lived case, and proposed extensions. Its strongest contribution to this volume is its insistence that claims be sorted: formal structure, computational experiment, testimony, and future empirical work do different jobs.
 
 The paper's rhetoric sometimes speaks more strongly than this book will. Phrases such as identity under relabelling are appropriate only when the co-identification checks pass. For PPE, the methodological value is the checklist: specify the type signature, import only the theorem that depends on that signature, and label the rest. The QUANT-EXP-1 material should be read as `simulated`: an exact 8-qubit statevector model showing reachability in a defined landscape, not hardware confirmation or clinical proof.
 
 The paper also introduces the lived-experience origin of the programme. PPE should neither dismiss that origin as anecdote nor inflate it into general evidence. It is testimony, provenance, and a source of hypotheses `interpretive`. Its political-economic lesson is that formal systems act on lives; its philosophical lesson is that first-person constraint can motivate model-building without replacing validation.
 
-# Reading Nash Equilibria as Hopfield Energy Minima
-
-{{AddPaper soma-game-theory/soma-game-theory.md}}
-
-{{AddPage}}
-
+## Nash Equilibria as Hopfield Energy Minima
 This anchor paper is the economics hinge of the volume. Its proposal is elegant: in a suitable strategic setting, the gradient of a Hopfield energy function can align with marginal incentives, so Nash equilibria correspond to stationary points and become local minima only when the relevant stability conditions hold `derived-under-assumptions`. PPE readers should immediately ask: suitable how? The result is most natural for potential games or games whose incentives can be represented by a shared energy-like function. It should not be assumed for arbitrary non-potential, asymmetric, discontinuous, or incomplete-information games.
 
 Read the paper, then, as a research programme for economic criticality. Coordination failures become multiple basins. Fragile equilibria become small spectral gaps. Crashes become possible phase transitions. Regulation becomes landscape redesign. These are productive mappings, especially for mechanism design and institutional economics. They require operational variables before they become empirical economics.
 
 The prisoner's dilemma discussion is philosophically important because it shows why individual rationality and collective welfare can diverge. But the topology must be handled carefully: cooperation, defection, saddle structure, and institutional source terms must be specified for each game. The paper is most valuable when it pushes economists and political theorists to state the landscape they have implicitly assumed.
 
-# Reading Law as Field Constraint
-
-{{AddPaper soma-law/soma-law.md}}
-
-{{AddPage}}
-
+## Law as Field Constraint
 The law paper supplies this volume's political vocabulary: prohibitions, permissions, mandates, remedies, rights, rule of law, constitutional constraints, and legal uncertainty all become operations on a social attractor landscape `derived-under-assumptions`. This is a useful translation for PPE because it connects jurisprudence to collective action and welfare. Law is not merely a command; it changes what actors expect, fear, attempt, and can contest.
 
 The strongest idea is rights as robust protection. In legal theory, rights are meant to block some ordinary optimisations. In field language, they protect basins against smooth deformation. That is a disciplined analogy `interpretive` unless a legal topology is actually defined. The same caution applies to rule-of-law-as-ergodicity and legal-certainty-as-spectral-gap. These are promising metrics, not established measurements.
 
 PPE readers should add legitimacy to every page of this paper. A constraint can be effective without being justified. A regulation can move the field while violating standing, voice, or equality. The paper becomes strongest when read with democratic theory: who may apply $J_{law}(t)$, under what authority, with which review, and subject to which rights?
 
-# Reading Field Notes from the Inside
-
-{{AddPaper ../../paper/soma/soma-field-patient-pov/soma-field-patient-pov.md}}
-
-{{AddPage}}
-
+## Field Notes from the Inside
 This paper is deliberately placed among the institutional and economic papers because PPE can become bloodless. It reminds the reader that policies, markets, laws, and theories are ultimately encountered by embodied people. Its claims about ASD, ADHD, CPTSD, trauma wells, memory kernels, and field modifications should be read as testimony and model-building from lived experience `interpretive`, not as diagnosis, treatment advice, or clinical efficacy.
 
 For philosophy, the paper matters because it challenges the neat separation between preference, reason, and bodily state. A person may be moved by subthreshold conditions they cannot name. For politics, it shows how institutions can either recognise vulnerability or compound it through disbelief, misclassification, and rigid procedure. For economics, it warns that welfare metrics can miss embodied costs such as vigilance, collapse, and narrowed agency.
 
 The paper's strongest PPE use is epistemological. Insider testimony can reveal phenomena that external measures overlook, while still needing independent validation. A mature PPE method should therefore include lived evidence without confusing it with population-level proof. That balance is exactly the evidence discipline this volume tries to model.
 
-# Reading The Universal Somatic Field
-
-{{AddPaper ../../paper/soma/universal-somatic-field/universal-somatic-field.md}}
-
-{{AddPage}}
-
+## The Universal Somatic Field
 The Universal Somatic Field paper provides the scale architecture behind the volume: a Green-function response grammar across approximately twenty pedagogical scales, and an 11-dimensional product decomposition whose formal status is type/product formalisation under definitions and assumptions `kernel-verified` for the formal statement, not physical M-theory derivation. PPE readers need this architecture mainly to understand why the book can move from person to institution to market without changing its diagram.
 
 This is also the paper whose consciousness claims most tempt overreach. This volume does not develop them. Consciousness, Russellian neutral monism, and the hard-problem interpretation belong to *[T]-Theory: Philosophy*. Here the relevant point is narrower: a scale-indexed propagator language can serve as a modelling scaffold for agency, social response, and collective decision `derived-under-assumptions`.
 
 The correct reading is therefore architectural. Ask which scale is being used, which variables change with scale, which assumptions are preserved, and which claims are merely carried by vocabulary. When the paper speaks of universality, PPE should translate that into a research demand: show the invariant, state the boundary conditions, and name the evidence label.
 
-# Reading Mathematical Co-identification
-
-{{AddPaper ../../paper/soma/mathematical-co-identification/mathematical-co-identification.md}}
-
-{{AddPage}}
-
+## Mathematical Co-identification
 This is the methodological spine of the PPE volume. It explains why analogy is not enough, why theorem transfer is possible only under matched type signatures, and why failure modes must be registered before a mapping is trusted `derived-under-assumptions`. PPE needs exactly this discipline because its objects are hybrid. A market is mathematical and institutional. A right is doctrinal and moral. A preference is behavioural and phenomenological.
 
 The paper should be read more cautiously than some of its own strongest formulations. Co-identification is not a magic wand. It does not turn every shared equation into shared ontology; it does not transfer substrate-specific facts; it does not settle values. Its value lies in forcing the writer to name the level of the claim. Nash-Hopfield may become co-identification under game assumptions. Rights-topology remains analogy until legal state spaces are formalised. Mandate-propagation is presently interpretive.
 
 For PPE teaching, this paper offers an excellent method seminar. Students can take one claim -- for example, rule of law as ergodicity -- and test the type signature, observables, imported theorem, failure condition, and evidence label. That exercise is more important than agreement with any single mapping.
 
-# Reading The Soma-Field
-
-{{AddPaper ../../paper/soma/soma-field-paper/soma-field-paper.md}}
-
-{{AddPage}}
-
+## The Soma-Field
 The Soma-Field paper is the base model from which much of the programme grows. It treats emotion as a distributed body-brain field, conscious emotion as thresholded excitation, and affective dynamics as movement through a Hopfield-like energy landscape `derived-under-assumptions`. PPE readers should use it to understand why the book speaks of gradients, basins, barriers, noise, memory, and source terms when discussing agency and institutions.
 
 The paper is not a clinical manual for this volume. Its clinical language should be read as model proposal and hypothesis, with lived-experience material treated respectfully and cautiously. The political-economic relevance lies elsewhere: if persons are field-bearing systems, then institutions and markets affect more than external choices. They alter stress, time horizons, perceived feasibility, bodily safety, and the capacity to deliberate.
@@ -614,6 +599,11 @@ Such studies would also protect the programme from its own language. Words like 
 | No real `sorry` remains in the programme's own Lean (five were closed in {{When no-real-sorry}}); axioms remain, so no global "everything is proved" claim is made. | `empirical-result` | Method chapter |
 | Consciousness and Russellian metaphysics are intentionally deferred to the philosophy volume. | `interpretive` | Scope note in this volume |
 | A PPE claim ledger is the recommended next research instrument. | `open-hypothesis` | Conclusion |
+| Adding members' landscapes gives a complete, transitive, Pareto, non-dictatorial social ordering, independent of irrelevant alternatives in energies. | `kernel-verified` | `Theories.SocialChoice` |
+| The summed landscape breaks Arrow's ordinal independence: the escape is Sen's, by cardinal, comparable well-being. | `kernel-verified` | `Theories.SocialChoice` |
+| People's well-being energies are comparable in one unit (the premise the escape needs). | `open-hypothesis` | `Theories.SocialChoice` |
+| On the Worldwide Governance Indicators, the rule of law's rank order persists from 2002 to 2025 (Spearman 0.90, 202 countries). | `empirical-result` | `PPE.LegitimacyJudge` |
+| Legitimacy leaves its basin abruptly: refuted on the WGI (voice and accountability's large rises outnumber falls; only 36% of large declines are mostly one year). | `empirical-result` | `PPE.LegitimacyJudge` |
 
 ## The ledger against the model {.unnumbered}
 
@@ -621,6 +611,38 @@ Each row of the Evidence Ledger: its labels against the state the Lean model com
 
 ::: {.model-ledger ledger="TTLib.Books.PPE.ledger"}
 :::
+
+# The Papers {.unnumbered}
+
+The papers the chapter "What the Papers Contribute" introduces, as published, each in its own voice. Their claims are read through this book's evidence labels and its ledger.
+
+{{AddPaper ../../paper/soma/soma-field-synthesis/soma-field-synthesis.md}}
+
+{{AddPage}}
+
+{{AddPaper soma-game-theory/soma-game-theory.md}}
+
+{{AddPage}}
+
+{{AddPaper soma-law/soma-law.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/soma-field-patient-pov/soma-field-patient-pov.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/universal-somatic-field/universal-somatic-field.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/mathematical-co-identification/mathematical-co-identification.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/soma-field-paper/soma-field-paper.md}}
+
+{{AddPage}}
 
 # [T]-Theory Cheatsheet
 
