@@ -83,6 +83,10 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   clique-rich network), bad apples (A1 refuted: no disruptor share breaks the flock; A2: order depends on history).
   Convention agreed: mechanism and equation in the theory book, the specific case in Law/Society/PPE. Next: ISS-180
   step 4 (the folded sheet, W9); the committed-restore test; books to 30k.
+- **13 Dec ~17:00:** restoring order (R1: 4% committed restore a fragmented flock; R2 refuted: disruptors barely
+  raise the price). ISS-180 step 4a, the folded sheet (BodyParts3D left hemisphere, cotangent eigenmodes): W1-W3,
+  W5, W8, W4' hold; F1 (peak moves 0.31 Hz) and G2 (Weyl 25%; area twice a hemisphere's) refuted. Next: a cleaner
+  cortical surface (licence first), 4b memory on the fold, 4c the browser (W9); Law's specific case.
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
