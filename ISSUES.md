@@ -14948,6 +14948,9 @@ as for every document. One book first, read by the author, then the rest.
       rate is at least the zero-temperature rate minus 0.02. The script books/T-Theory/computer-science/
       hopfield_capacity.py writes TTLib/Books/ComputerScience/Capacity.lean; the verdicts Lean's (CapacityJudge.lean);
       a failed one reported as failed.
+      (13 Dec 06:2x, Copilot) Judged (CapacityJudge.lean): H1 holds (199/200 at 0.10, 12/200 at 0.20), H2 REFUTED
+      (at 0.14 annealed 46 against 157 zero-temperature), H3 holds (200/200 both at 0.05). What holds (cHurts): annealing
+      lowers retrieval at every load 0.10-0.16. Book: a section of the Hopfield chapter, "Temperature near capacity".
 - [ ] Formal Mathematics (from 12 Dec 21:3x; 13,400 own words, six Reading stubs). The book-gaps step: the chats
       (29 pending threads; the book predates TTLib: federated-to-one, books-as-dts, readable-model and equations are
       TTLib's claims, ledgers and {{Eq}} now, its own open route 5; diagnosis-proof to the clinical books; the rest

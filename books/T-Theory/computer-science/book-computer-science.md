@@ -132,6 +132,14 @@ The same caution applies to differentiability. Many useful ML components survive
 
 FM-HN should therefore be understood as a hybrid pattern. It is continuous enough to speak to modern ML, discrete enough to expose modes and thresholds, and formal enough to carry Lean invariants. That hybridity is the point. The field language is not a substitute for ordinary model selection. It is a way to insist that affective state, contextual modulation, and transition barriers are architectural objects rather than after-the-fact explanations.
 
+## Temperature near capacity
+
+The chapter's claim that temperature is an affective control surface, a way to escape traps, can be tested where a Hopfield network's traps are best understood: near its capacity. A classical network of $N$ units storing $P$ random patterns by the Hebb rule retrieves them reliably while the load $P/N$ is small, and fails abruptly near 0.14, where the dynamics fall into spurious mixture states instead of stored memories [@amit1985storing]. If a little temperature, lowered slowly, lets the state climb out of those spurious minima, retrieval near capacity should improve. The test was registered before any code was written (ISSUES.md, ISS-176): 400 units, loads from 0.05 to 0.20, two hundred retrievals a load from patterns with a tenth of their units flipped, once at zero temperature and once annealed from $T=0.3$ to zero. Three outcomes were registered: H1, a check, that the zero-temperature network behaves as the textbook says; H2, that annealing raises retrieval at load 0.14 by at least a tenth; H3, that it does no harm far from capacity.
+
+The check holds and the hope does not. At zero temperature the network retrieved 199 of 200 at load 0.10 and 12 of 200 at 0.20, the textbook's cliff. Annealing did no harm at load 0.05 (200 of 200 both ways). But near capacity it hurt, and badly: 179 against 199 at load 0.10, 120 against 188 at 0.12, 46 against 157 at 0.14, 12 against 109 at 0.16. The judge (`ComputerScience.Capacity`, `ComputerScience.CapacityJudge`) confirms H1 and H3 and refutes H2 `simulated`.
+
+The reason is known from the statistical mechanics of these networks: temperature shrinks the retrieval basins before it removes the spurious states, so near capacity a warm network loses the memory before it finds it. For the field-modulated network the lesson is specific. Temperature modulation is a real control, but not a free escape route: where the landscape is crowded, raising it costs retrieval. A design that uses temperature to escape traps must say which traps, at what load, and what it costs, and should test it the way this section did `interpretive`.
+
 ## Ledger
 
 | Claim | Label | Source |
@@ -140,6 +148,7 @@ FM-HN should therefore be understood as a hybrid pattern. It is continuous enoug
 | Modern Hopfield attention is structurally relevant to propagator thinking. | `interpretive` | Ramsauer comparison |
 | FM-HN reduces to baseline Hopfield dynamics at zero limbic field in the encoded model. | `kernel-verified` | `LimbicHopfield.correspondence_principle` |
 | The four-model basin-crossing benchmark is a simulation, not a general ML result. | `simulated` | Experimental-validation paper; `Benchmark.lean` |
+| Near a Hopfield network's capacity, annealing from T = 0.3 lowers retrieval (46 against 157 of 200 at load 0.14); H2 refuted. | `simulated` | `ComputerScience.CapacityJudge` |
 | Alignment as landscape compatibility is a research framing, not a solved method. | `open-hypothesis` | This chapter |
 
 # The Stronger Baseline
@@ -457,6 +466,7 @@ That is the standard computer science can contribute: not reverence for a field 
 | Alignment as landscape compatibility is a research framing. | `open-hypothesis` | This book |
 | A generated claim graph is the natural next computing deliverable. | `open-hypothesis` | This book |
 | On QUANT-EXP-1's own landscape, exact classical simulated annealing ends in the Awe-dominant states with probability 0.992 against the published quantum anneal's 0.408, and beats it from all five registered starting temperatures. Q1 refuted; Q2, Q3 hold. | `simulated` | The Stronger Baseline; `ComputerScience.AnnealJudge` |
+| Near a Hopfield network's capacity, temperature hurts retrieval rather than helping it escape spurious states (load 0.14: 46 annealed against 157 at zero temperature, of 200); H1, H3 hold, H2 refuted. | `simulated` | Hopfield chapter, Temperature near capacity; `ComputerScience.CapacityJudge` |
 
 ## The ledger against the model {.unnumbered}
 
