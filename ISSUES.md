@@ -15086,6 +15086,23 @@ as for every document. One book first, read by the author, then the rest.
       original modified, then forgetting of the recent and heat; the prediction, return after extinction and not after
       reconsolidation (Monfils 2009, Schiller 2010: to verify). The eight Reading stubs into one "What the Papers
       Contribute"; each result written into the chapter it tests.
+      REGISTERED (13 Dec 22:3x, Copilot, before any code). Trauma, test 1: EMDR's working-memory account in the memory
+      network. A Hopfield network as CS's capacity test (N = 400, Hebb, zero diagonal): 20 background patterns (weight
+      1), a trauma pattern T at weight 3 (over-learned), a neutral pattern Q at weight 1 (the control); units 1-100
+      "verbal", 101-400 not, 101-140 "orienting". An episode: a cue (T, 20% of units flipped), Glauber dynamics at
+      temperature theta (0 cold) in random asynchronous order for 10 sweeps, during which a load acts as an external
+      field lambda L on the non-verbal units (L a fresh random pattern each episode: the eye movements' visuospatial
+      task); then reconsolidation, the trace labile and re-stored as recalled: W <- W - rho w xi xi^T / N + rho w x x^T /
+      N (rho 0.2, w the pattern's weight, x the final state; diagonal 0). Twenty episodes; after them, R: recall from 50
+      cues with 30% flipped (cold, zero temperature, success overlap >= 0.9), in per cent; seeds 0-9, means. Arms:
+      lambda 0 (exposure alone), 0.5, 1 (cold); Q with lambda 1 (the control); pre-verbal T (stored on units 101-400
+      only: its outer product zero on the verbal rows and columns) with lambda 0 and 1; C-PTSD (theta 0.3) with lambda 0
+      and 1; DBR (lambda 0, the orienting units held at a fresh random state for the first 2 sweeps of each episode).
+      E1: R(lambda 1) is at least 20 points below R(lambda 0). E2: R falls with lambda (0, 0.5, 1). E3: the neutral Q
+      softens too under load (its R(lambda 1) at least 20 below T's exposure-alone R): the account is not trauma-
+      specific. P1: the pre-verbal pattern's drop under load at least half the worded one's. C1: under load the hot arm
+      drops at least as much as the cold. D1: the DBR arm's R below exposure alone's. Script books/T-Theory/
+      clinical-psychology/emdr_network.py writes TTLib/Books/ClinicalPsychology/Emdr.lean; the judge EmdrJudge.lean.
       Polyvagal (the author, 21:4x: "it is popular for a reason: its plausible and there isnt really anything else ...
       debated ... but useful ... i am positive about it, but with the obv restrictions"; he mentions a version "2"):
       the book positive about its clinical usefulness and plain about the contested physiology (Grossman 2023 and
