@@ -159,6 +159,15 @@ The Soma Machine can teach this distinction visually. Entrainment selection shou
 
 For empirical work, the separation suggests factorial designs: stable pulse with expected harmony, stable pulse with violated harmony, unstable pulse with expected harmony, unstable pulse with violated harmony. Add movement permission as another factor, because entrainment can be suppressed by task constraints. The predicted response patterns should differ in phase locking, reported tension, transition timing, and post-event appraisal. If all four conditions collapse into a single arousal score, the field model adds little; if they separate in trajectory space, it earns its keep `open-hypothesis`.
 
+
+## The mechanisms' clocks, tested
+
+A dynamics has timescales, and BRECVEMA's mechanisms have different ones [@juslin2013]. A brainstem reflex answers a sudden loud chord within a fraction of a second; rhythmic entrainment builds over a few seconds; evaluative conditioning, episodic memory and aesthetic judgement work on the scale of a phrase or a piece. The fast mechanisms move mostly arousal, the slow ones mostly whether the music feels good or bad. If the field reading is right, listeners' felt arousal should change faster than their felt valence, and lead it.
+
+The test was registered before the data were downloaded (ISSUES.md, ISS-176), on DEAM, a public benchmark of 1,802 songs whose listeners moved a slider for arousal and another for valence as each song played, averaged per song twice a second [@aljanaki2017developing]. For each song: how long each rating took to forget itself, its decorrelation time; and whether changes in arousal came before changes in valence, the lag at which the two series' changes matched best. B1: arousal faster in at least six songs in ten. B2: arousal leading, by the median lag. Both fail. Arousal was the faster of the two in 760 songs of the 1,622 where they differed, 47 per cent, and its median decorrelation time was if anything the longer, nine samples against eight; the median lag between them was zero, 806 songs with arousal ahead and 829 behind (`MusicArts.Deam`, `MusicArts.DeamJudge`). `empirical-result`
+
+The result is about reports, and that matters. A slider moved by hand carries the listener's own inertia, and a listener asked for two dimensions at once may move them together; the mechanisms' clocks may be real and lost in the rating. What the test shows is that the separation the programme expected is not visible in people's continuous reports of music, at the resolution of half a second. Testing the mechanisms themselves needs measures that do not pass through a hand on a slider: the startle in the body, the heartbeat's entrainment, the slower drift of a self-reported mood. That is the instrument the Soma Machine's heart-rate link was built to be `open-hypothesis`.
+
 # Composition as Attractor Traversal
 
 Composers have always written trajectories. Even when notation presents simultaneities, the craft is temporal: prepare, withhold, release, thicken, thin, repeat, rupture, return. A field-theoretic account does not teach composers that music moves. They already know. It gives a new vocabulary for what kind of movement is being written. Instead of saying only that a section is tense, one can ask which basin is being approached, which barrier is being raised, whether noise is being increased, whether damping is being reduced, whether memory is being activated, and whether the return path is the same as the departure path `interpretive`.
@@ -511,6 +520,7 @@ The physics of music and affect, then, is not a reduction of art to equations. I
 | [T]-Theory art propagation is not validation of physical claims. | `interpretive` | This volume's labelled-practice argument |
 | Clinical or therapeutic uses require independent evidence beyond this volume. | `open-hypothesis` | Music-affect limitations; embedded trauma-material caution |
 | In Bach's chorales (2,121 phrases), harmonic energy (rarity) arches in the mean (middle 2.55, ends 2.30 and 2.34) but only 44% of phrases arch one by one (C1 refuted); ends are not deeper than starts (C2 refuted); 85% end on the tonic by music21's key analysis (C3 refuted). | `empirical-result` | `MusicArts.ChoraleJudge` |
+| In DEAM's continuous ratings (1,802 songs), arousal is not faster than valence (faster in 47% of songs; B1 refuted) and does not lead it (median lag zero; B2 refuted): BRECVEMA's timescale separation is not visible in continuous self-report. | `empirical-result` | `MusicArts.DeamJudge` |
 
 ## The ledger against the model {.unnumbered}
 
