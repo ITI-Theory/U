@@ -15698,6 +15698,12 @@ in real time in the browser. Steps, each its own commit and verdict:
       nanoseconds). Now: 4a''s step-1 surface remeshed by ACVD (pyacvd, MIT: subdivide 2, 25,000 clusters, clean), then
       every vertex whose lumped mass is under a tenth of the median collapsed into its nearest neighbour, repeated until
       none is (4 rounds): 24,960 vertices, 672 cm^2, lambda_max 1.69e7. Everything else as registered.
+      (13 Dec 17:5x, Copilot) No result yet. The first check run (16:52) recorded 252 ms a simulated second, but the
+      stage pipeline had never been created (10 storage buffers a stage against WebGPU's default 8; the error went
+      unlogged), so it timed nothing: its EEG was all zeros; discarded, the limit raised, errors now logged. The second
+      run (16:54-17:56) ran but slowly (the GPU at 100%, about 15 W: dispatch-bound), and was stopped for the
+      author's use of the machine, its timing contaminated by the author's load (Live, the desktop): no result. To
+      rerun when the author says the machine is free (CHECK_GPU=nvidia npm run check:cortex).
       IDEA (13 Dec, the author's UAT: "equations for caverns, and how they would move when poked, say by music ...
       maybe just api now for scene markup"; not built). Found: cymatics.js has it for a plate (Rayleigh's modes, the
       resonance weights, LISTEN from the microphone; ISS-127, 1 and 3 Dec); the caverns (foam.js) and the voyage's
