@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-complex-systems.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-complex-systems" "[T]-Theory: Complex Systems" document "BOOK-complex-systems"
-  source "books/T-Theory/complex-systems/book-complex-systems.md" frozen "3c69729e" blob "b58977990ca55de4c054923930f6613eea8fc7e8"
+  source "books/T-Theory/complex-systems/book-complex-systems.md" frozen "57510a3a" blob "ffa0ca406531bf5a77fd72582666836a5f1becb0"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-complex-systems.yaml"
 
   claim X1
@@ -20,35 +20,35 @@ affidavit "ttheory-complex-systems" "[T]-Theory: Complex Systems" document "BOOK
     disposition "none"
 
   claim X3
-    quote "A serious complex-systems book should say how the framework could fail. The first failure mode is triviality: if every system with a response can be called a USF instantiation, the claim loses content. To avoid triviality, the programme must require more than a loose propagator metaphor. It must demand matched operator form, specified boundary conditions, measurable observables, and predictions that would not be made by an unconstrained analogy `interpretive`." lines [277, 279, 281, 283, 285, 287] kind internalCount
+    quote "A serious complex-systems book should say how the framework could fail. The first failure mode is triviality: if every system with a response can be called a USF instantiation, the claim loses content. To avoid triviality, the programme must require more than a loose propagator metaphor. It must demand matched operator form, specified boundary conditions, measurable observables, and predictions that would not be made by an unconstrained analogy `interpretive`." lines [300, 302, 304, 306, 308, 310] kind internalCount
     finding "the failure-mode section enumerates six modes: triviality, overfitting, scale slippage, theorem-status drift, category error, and intervention overclaim"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "1", "6"]
     disposition "none"
 
   claim X4
-    quote "One particularly clean test would begin with a single domain rather than the whole universe. Choose a data-rich system, such as bird-flock perturbation data, linguistic feature diffusion, dyadic physiological synchrony, or multi-agent drone coordination. Define the state vector, kernel family, boundary conditions, and observables. Estimate parameters on training data. Pre-register predictions on held-out data. Compare with standard models. Only after such within-domain success should cross-scale claims be attempted `open-hypothesis`." lines [291, 293, 295, 297] kind internalCount
+    quote "One particularly clean test would begin with a single domain rather than the whole universe. Choose a data-rich system, such as bird-flock perturbation data, linguistic feature diffusion, dyadic physiological synchrony, or multi-agent drone coordination. Define the state vector, kernel family, boundary conditions, and observables. Estimate parameters on training data. Pre-register predictions on held-out data. Compare with standard models. Only after such within-domain success should cross-scale claims be attempted `open-hypothesis`." lines [314, 316, 318, 320] kind internalCount
     finding "the test section gives four tests: single-domain data, criticality, swarm propagator, and co-identification checklist"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "4"]
     disposition "none"
 
   claim X5
-    quote "A minimal measurement table would have seven columns: claim, system, state variable, operator, observable, competing model, and disconfirmation. For the dialect example, the observable could be feature frequency by locality and cohort; the competing models could be isotropic diffusion, mobility-network contagion, and sociolinguistic covariates. For active matter, the observable could be velocity-correlation response after perturbation; competitors could be Vicsek/Toner-Tu variants. For dyadic physiology, the observable could be lagged cross-correlation, phase locking, or recovery after a stressor; competitors could be ordinary coupled oscillator or state-space models. For swarm engineering, the observable could be coordination error under communication limits `interpretive`." lines [358] kind internalCount
+    quote "A minimal measurement table would have seven columns: claim, system, state variable, operator, observable, competing model, and disconfirmation. For the dialect example, the observable could be feature frequency by locality and cohort; the competing models could be isotropic diffusion, mobility-network contagion, and sociolinguistic covariates. For active matter, the observable could be velocity-correlation response after perturbation; competitors could be Vicsek/Toner-Tu variants. For dyadic physiology, the observable could be lagged cross-correlation, phase locking, or recovery after a stressor; competitors could be ordinary coupled oscillator or state-space models. For swarm engineering, the observable could be coordination error under communication limits `interpretive`." lines [381] kind internalCount
     finding "the measurement table is stated to have seven columns: claim, system, state variable, operator, observable, competing model, and disconfirmation"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "1", "1", "7"]
     disposition "none"
 
   claim X6
-    quote "A robust experimental pipeline could start with simulation. Simulations are not second-class; they are where assumptions become executable. The QUANT-EXP-1 result is useful because it states a landscape, dynamics, and outcome in a finite model. Similar simulations could be built for dialect diffusion, active-matter perturbations, dyadic synchrony, and swarm coordination. But simulation should be labelled `simulated`, and success in simulation should be followed by sensitivity analysis: how much depends on parameter choice, initial condition, noise, network topology, and threshold convention? `simulated`." lines [364, 366, 368, 370] kind internalCount
+    quote "A robust experimental pipeline could start with simulation. Simulations are not second-class; they are where assumptions become executable. The QUANT-EXP-1 result is useful because it states a landscape, dynamics, and outcome in a finite model. Similar simulations could be built for dialect diffusion, active-matter perturbations, dyadic synchrony, and swarm coordination. But simulation should be labelled `simulated`, and success in simulation should be followed by sensitivity analysis: how much depends on parameter choice, initial condition, noise, network topology, and threshold convention? `simulated`." lines [387, 389, 391, 393] kind internalCount
     finding "the experimental pipeline has four layers: simulation, data fitting, cross-scale prediction, and adversarial audit"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "4"]
     disposition "none"
 
   claim X7
-    quote "For teaching, this gives the volume a simple classroom use. Assign one embedded paper and ask students to build the operator table: variables, kernel, boundary conditions, observables, baseline models, and evidence label. Then ask which part of the paper would survive if the universal ontology were removed. The exercise usually leaves a substantial residue: a model of propagation, an attractor landscape, a formal theorem, a simulation, or a falsification protocol. That residue is the scientifically portable part of the programme." lines [501] kind internalCount
+    quote "For teaching, this gives the volume a simple classroom use. Assign one embedded paper and ask students to build the operator table: variables, kernel, boundary conditions, observables, baseline models, and evidence label. Then ask which part of the paper would survive if the universal ontology were removed. The exercise usually leaves a substantial residue: a model of propagation, an attractor landscape, a formal theorem, a simulation, or a falsification protocol. That residue is the scientifically portable part of the programme." lines [524] kind internalCount
     finding "the classroom operator table asks for six entries: variables, kernel, boundary conditions, observables, baseline models, and evidence label"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "1", "6"]
