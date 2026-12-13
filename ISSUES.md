@@ -6560,7 +6560,7 @@ question again; small edits trigger none.
 | Formal Mathematics | 25,100 | 0 | review triaged; A Verdict in the Kernel (13 Dec: how a registered test is judged); chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
 | Computer Science | 20,600 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2, FM-HN against the modern network; The Tools as Languages (CSLib, 13 Dec); the working model's cost measured (W9, 13 Dec); Information and Complexity (Lempel-Ziv: Z1, Z4 refuted, 13 Dec); 30k next |
 | Neuroscience | 21,600 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180, steps 1-4c: rhythms, memory 100/100 on 256 parcels, the eyes open, the folded sheet, the browser); Five Ways of Being Inside (13 Dec); 30k next |
-| Clinical Psychology | 16,700 | 8 | (the Trauma volume) kick-off 13 Dec (ISS-176): EMDR load-and-restore (pre-verbal, C-PTSD, DBR arms) in the memory network; the return of fear; polyvagal positive with its limits (Porges 2025), in Lean |
+| Clinical Psychology | 17,300 | 8 | (the Trauma volume) kick-off 13 Dec (ISS-176): EMDR load-and-restore (pre-verbal, C-PTSD, DBR arms) in the memory network; the return of fear; polyvagal positive with its limits (Porges 2025), in Lean |
 | Psychiatry and ASD | 17,200 | 7 | kick-off 13 Dec (ISS-176): double empathy on open data (fallback: the ballroom mechanism), E/I balance and the EEG slope, framed as difference; contested theories in Lean |
 | Music and Arts | 16,900 | 5 | kick-off 13 Dec: tests on BRECVEMA as dynamics and composition as attractor traversal (the author's two musts), more if possible, both in the DSL; the 71 chat threads swept |
 | Social Science | 17,500 | 6 | kick-off 13 Dec: tests on language and conventions (the author's most important) and non-verbal communication; both theories in the DSL |
@@ -15103,6 +15103,11 @@ as for every document. One book first, read by the author, then the rest.
       specific. P1: the pre-verbal pattern's drop under load at least half the worded one's. C1: under load the hot arm
       drops at least as much as the cold. D1: the DBR arm's R below exposure alone's. Script books/T-Theory/
       clinical-psychology/emdr_network.py writes TTLib/Books/ClinicalPsychology/Emdr.lean; the judge EmdrJudge.lean.
+      (13 Dec 23:0x, Copilot) Judged (EmdrJudge.lean): E1, E2 REFUTED (the trauma memory 100% recallable under every
+      load); E3 HOLDS (the neutral memory erased under load: 0%); P1, C1 hold only vacuously (no drop anywhere); D1
+      REFUTED (DBR's lever: 100%). The load's effect depends on the valley's depth; next registration: the window (loads
+      up to several times the depth, recalls needed). Book: "EMDR and evidence without mechanism inflation", three
+      paragraphs and two ledger rows.
       Polyvagal (the author, 21:4x: "it is popular for a reason: its plausible and there isnt really anything else ...
       debated ... but useful ... i am positive about it, but with the obv restrictions"; he mentions a version "2"):
       the book positive about its clinical usefulness and plain about the contested physiology (Grossman 2023 and
