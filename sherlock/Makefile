@@ -403,6 +403,7 @@ usm-links:
 	cd .. && $(PYTHON) sherlock/usm_links.py
 
 axioms:
+	cd .. && LEAN_NUM_THREADS=2 lake env lean TTLib/Tools/Axioms.lean
 	cd .. && $(PYTHON) sherlock/axioms.py
 	cd .. && pandoc sherlock/report/axioms.md --lua-filter=lib/format/axioms.lua --eol=lf -t gfm -s \
 	  --template=sherlock/report/gfm.template -V target=axioms --shift-heading-level-by=1 -o docs/AXIOMS.md

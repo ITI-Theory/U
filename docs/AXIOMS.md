@@ -202,246 +202,12 @@ The registry of the programme’s working hypotheses (CO-ID, THERAPY,
 METHOD, GAP, QUANT …), stated in Lean so that a claim resting on one
 names it; a lean_lib since 28 Nov.
 
-#### `EmotionState.nonempty`
-
-**Where:** `paper/FieldAxioms.lean:69` (FieldAxioms)
-
-```
-: Nonempty EmotionState
-```
-
-**Rests on it:**
-the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-18`, `Philosophy.ledger-19`.
-
-**Named in:** nothing
-
-#### `CouplingMatrix.nonempty`
-
-**Where:** `paper/FieldAxioms.lean:70` (FieldAxioms)
-
-```
-: Nonempty CouplingMatrix
-```
-
-**Rests on it:**
-the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-18`, `Philosophy.ledger-19`.
-
-**Named in:** nothing
-
-#### `Propagator.nonempty`
-
-**Where:** `paper/FieldAxioms.lean:71` (FieldAxioms)
-
-```
-: Nonempty Propagator
-```
-
-**Rests on it:**
-the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-18`, `Philosophy.ledger-19`.
-
-**Named in:** nothing
-
-#### `WindingNumber.nonempty`
-
-**Where:** `paper/FieldAxioms.lean:72` (FieldAxioms)
-
-```
-: Nonempty WindingNumber
-```
-
-**Rests on it:**
-the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-18`, `Philosophy.ledger-19`.
-
-**Named in:** nothing
-
-#### `TherapyOp.nonempty`
-
-**Where:** `paper/FieldAxioms.lean:73` (FieldAxioms)
-
-```
-: Nonempty TherapyOp
-```
-
-**Rests on it:**
-the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-18`, `Philosophy.ledger-19`.
-
-**Named in:** nothing
-
-#### `PerceptIsPropagatorPole`
-
-**Where:** `paper/FieldAxioms.lean:122` (FieldAxioms)
-
-```
-(W : CouplingMatrix) (e : EmotionState) : ∃ (ω₀ : ℂ), isPole (somaticPropagator W e) ω₀ ∧ ω₀ = percept e
-```
-
-> \[CO-ID-1\] The conscious emotional percept is the pole of the
-> soma-field propagator G̃(ω) — not an analogy, an identity. Typed
-> (Sherlock, ISS-063; registry/axiom-types.yaml): read literally, “a
-> percept is a pole” is a category error, since a percept is an event
-> (OpenCyc: Perceiving, a TemporalThing) and a pole a mathematical
-> object, and NextKB says the two are disjoint (kernel-checked in
-> CycReadings). The identity holds where the statement below puts it:
-> between numbers, `ω₀ = percept e`, the percept’s complex frequency is
-> the pole. So the percept is *modelled by* the pole; the identity is of
-> its frequency, not of the experience with a number. Veneziano
-> precedent: he found string theory by recognising the Euler beta
-> function in scattering amplitude data. This paper does the same: the
-> percept is recognised as a propagator pole, and all QFT propagator
-> machinery imports wholesale (Kramers-Kronig, Källén-Lehmann, optical
-> theorem). AI check: Does this claim appear in §2.5 of the main paper?
-> Does `src/SomaField.lean` contain a propagator definition?
-
-**Rests on it:**
-the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-16`.
-
-**Named in:**
-`books/T-Theory/formal-mathematics/book-formal-mathematics.md`, `books/T-Theory/formal-mathematics/booklet-formal-mathematics-body.md`, `books/T-Theory/philosophy/book-philosophy.md`, `books/T-Theory/philosophy/booklet-philosophy-body.md`
-
-#### `AttractorIsHopfieldMinimum`
-
-**Where:** `paper/FieldAxioms.lean:139` (FieldAxioms)
-
-```
-(W : CouplingMatrix) (b e : EmotionState) : isAttractor e ↔ isLocalMin (hopfieldH W b) e
-```
-
-> \[CO-ID-2\] The attractor landscape of emotional regulation IS the
-> Ising/Hopfield energy H(e) = ½eᵀWe − bᵀe. The four clinical attractors
-> (fight / flight / freeze / regulated calm) are local minima of H. This
-> is not analogy — the soma-field is a Hopfield network over the 16
-> BRECVEMA modes, and Hopfield capacity bounds (≈ 0.14N) apply directly:
-> the system can reliably store ~2 attractors per active mode. AI check:
-> Is `instrument/field.py` consistent with this formula? Are W and b
-> initialised correctly (W diagonal +0.8, b = W @ regulated_calm)?
-
-**Rests on it:**
-the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-13`, `Philosophy.ledger-17`.
-
-**Named in:**
-`books/T-Theory/formal-mathematics/book-formal-mathematics.md`, `books/T-Theory/formal-mathematics/booklet-formal-mathematics-body.md`, `books/T-Theory/philosophy/book-philosophy.md`
-
-#### `TherapyIsRGFlow`
-
-**Where:** `paper/FieldAxioms.lean:167` (FieldAxioms)
-
-```
-(W : CouplingMatrix) (μ_UV μ_IR : RGScale) (pre post : EmotionState) (h_scale : μ_IR < μ_UV) : ∃ (flow : CouplingMatrix → RGScale → CouplingMatrix), rgEvolve flow W μ_UV μ_IR pre = post
-```
-
-> \[THERAPY-1\] Therapy is renormalisation group (RG) flow from UV (raw
-> unprocessed traumatic material, high μ) to IR (integrated narrative,
-> regulated calm, low μ). Typed (Sherlock, ISS-063): read literally,
-> “therapy is an RG flow” is a category error, since therapy is an event
-> between people (OpenCyc: PsychologicalTherapy, a TemporalThing) and an
-> RG flow a mathematical object (kernel-checked in CycReadings). The
-> statement below says what is meant: the change from `pre` to `post` is
-> *modelled by* some RG flow of the couplings. Therapy is modelled by an
-> RG flow. The attractor *topology* (which basins exist) is RG-invariant
-> — this is why every modality (CBT, somatic, EMDR, relational) finds
-> the same attractors. The *coupling weights* W\_{ij} run with μ — this
-> is why they produce different intermediate phenomenology. The
-> Callan-Symanzik equation applies directly. AI check: Is this
-> consistent with §5.5 of the main paper? Does the c-theorem (monotone
-> complexity decrease) follow from this axiom?
-
-**Rests on it:**
-the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-18`.
-
-**Named in:**
-`books/T-Theory/formal-mathematics/book-formal-mathematics.md`, `books/T-Theory/formal-mathematics/booklet-formal-mathematics-body.md`, `books/T-Theory/philosophy/book-philosophy.md`
-
-#### `TopologicalTraumaRequiresTopologicalIntervention`
-
-**Where:** `paper/FieldAxioms.lean:193` (FieldAxioms)
-
-```
-(trauma : EmotionState) (n : WindingNumber) (h_nontrivial : n ≠ zeroWinding) (h_charge : windingNumber trauma = n) : ¬ ∃ (t : TherapyOp), isSmooth t ∧ windingNumber (applyTherapy t trauma) = zeroWinding
-```
-
-> \[THERAPY-2\] A trauma with non-zero winding number cannot be resolved
-> by any smooth (continuous, small-amplitude) intervention. Smooth
-> deformations preserve topological charge by definition. Cognitive
-> reframing, psychoeducation, and standard CBT are smooth operators —
-> they do not change the winding number. Large-amplitude interventions
-> (EMDR bilateral stimulation, somatic flooding, MDMA-AT, psilocybin-AT)
-> are candidate topological annihilation events: they temporarily raise
-> field energy above the topological barrier, permitting winding number
-> change. Stability of trauma is not psychological rigidity — it is
-> topological protection. Same mechanism as magnetic monopoles and
-> quantum Hall edge states. AI check: Is there a contradiction with
-> THERAPY-1? (No — RG flow is smooth *in coupling space*; topological
-> charge is a property of the field configuration, not the coupling.
-> These are orthogonal.)
-
-**Rests on it:**
-the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-19`.
-
-**Named in:**
-`books/T-Theory/formal-mathematics/book-formal-mathematics.md`, `books/T-Theory/philosophy/book-philosophy.md`, `paper/soma/quantum-soma-penrose/quantum-soma-penrose.md`
-
-#### `GoldstoneAfterimagePersists`
-
-**Where:** `paper/FieldAxioms.lean:218` (FieldAxioms)
-
-```
-(e_resolved : EmotionState) (h : isAtAttractor e_resolved) : ∃ (afterimage : EmotionState), masslessMode afterimage ∧ fieldEnergy afterimage = 0 ∧ isResidualOf afterimage e_resolved
-```
-
-> \[THERAPY-3\] After an emotion fully resolves (attractor reached,
-> continuous symmetry of the field equations broken by selection of a
-> ground state), a massless Goldstone mode persists at zero energy cost.
-> Phenomenology: the “tonal afterimage” — grief that is no longer acute
-> but never fully absent; joy that leaves a flavour even after fading.
-> The Goldstone mode costs zero energy to excite and therefore cannot be
-> eliminated by any finite therapeutic effort. This is not pathology; it
-> is the formal consequence of having resolved the emotion (broken the
-> symmetry) at all. AI check: Does Goldstone’s theorem apply here? (Yes
-> — whenever a continuous symmetry is broken, massless modes appear. The
-> soma-field has continuous rotational symmetry in the degenerate ground
-> state manifold; attractor selection breaks it.)
-
-**Rests on it:**
-the Lean: nothing; the model's claims: `Books.registry`.
-
-**Named in:**
-`books/T-Theory/formal-mathematics/book-formal-mathematics.md`
-
-#### `EmotionLangIsUniversal`
-
-**Where:** `paper/FieldAxioms.lean:255` (FieldAxioms)
-
-```
-{r₁ r₂ : Type} [inst₁ : EmotionLang r₁] [inst₂ : EmotionLang r₂] (term_name : String) : ∃ (t₁ : r₁) (t₂ : r₂), representsSameEmotion term_name t₁ t₂
-```
-
-> \[LEAN-1\] ✓ PROMOTED — see `src/FieldProofs.lean`. EmotionLang is a
-> Lean 4 typeclass (final tagless encoding). The term
-> `awe := blend fear surprise` is valid for *any* interpreter `r`
-> simultaneously — String, List EmotionLabel, Valence, or any future
-> one. Every theorem proved about `EmotionLang r` holds for the
-> neuroscience reading, the phenomenological reading, and the
-> computational reading *at once* by typeclass dispatch. This is
-> universality encoded as ad-hoc polymorphism. `deriving DecidableEq`
-> enables Aesop to close type-identity goals automatically. Proven in
-> `src/FieldProofs.lean`: `awe_is_universal` — proof: `rfl`
-> `awe_structural_universality` — proof: `⟨rfl, by decide, by decide⟩`
-> `nostalgia_requires_longing` — proof: `decide` `love_ne_awe` — proof:
-> `decide` AI check: Does `src/EmotionOntology.lean` contain
-> `class EmotionLang (r : Type)`? Are multiple instances defined for
-> different `r`?
-
-**Rests on it:**
-the Lean: nothing; the model's claims: `Books.registry`.
-
-**Named in:** nothing
-
 #### `AesopImplementsCoIdentification`
 
-**Where:** `paper/FieldAxioms.lean:284` (FieldAxioms)
+**Where:** `paper/FieldAxioms.lean:264` (FieldAxioms)
 
 ```
-(target : Type) : ∃ (candidate : Type) (iso : target ≃ candidate), True -- aesop closes this goal when iso is in the registered lemma set
+∀ (target : Type), ∃ candidate iso, True
 ```
 
 > \[LEAN-2\] The Lean 4 `aesop` tactic implements abductive inference
@@ -459,72 +225,65 @@ the Lean: nothing; the model's claims: `Books.registry`.
 > this axiom identifies a gap — register the lemma set.
 
 **Rests on it:**
-the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-22`.
+the Lean: `TTLib.Books.Philosophy.instWitnessC22`, `TTLib.Books.instWitnessCRegistry`; the model's claims: `Books.registry`, `Philosophy.ledger-22`.
 
 **Named in:**
 `books/T-Theory/formal-mathematics/book-formal-mathematics.md`, `books/T-Theory/formal-mathematics/booklet-formal-mathematics-body.md`, `books/T-Theory/philosophy/book-philosophy.md`, `paper/soma/mathematical-co-identification/mathematical-co-identification.md`
 
-#### `HypnopompicStateOptimisesCoIdentification`
+#### `AttractorIsHopfieldMinimum`
 
-**Where:** `paper/FieldAxioms.lean:313` (FieldAxioms)
+**Where:** `paper/FieldAxioms.lean:127` (FieldAxioms)
 
 ```
-: dmn_dominant ∧ pfc_inhibited → coIdRate_dmn > coIdRate_focused
+∀ (W : CouplingMatrix) (b e : EmotionState), isAttractor e ↔ isLocalMin (hopfieldH W b) e
 ```
 
-> \[METHOD-1\] The hypnopompic window (~45 min post-waking, default mode
-> network dominant, prefrontal inhibition still low) is the optimal
-> cognitive state for mathematical co-identification. Mechanism: focused
-> attention suppresses cross-domain associative scanning. The
-> slightly-unfocused post-sleep DMN state IS the search algorithm
-> running with reduced priors. Sleep rebuilds the search index
-> (consolidation, glymphatic clearance); the hypnopompic window delivers
-> the unsolicited results. Maps onto: Wallas (1926) incubation →
-> illumination; Buckner et al. (2008) default mode network; every
-> reported mathematical insight “in the shower”. Protocol: voice
-> recorder or open editor at bedside; capture within 5 min; formalise
-> later (this file is “formalise later”). AI check: Is there a citation
-> for DMN + creative insight in the methodology paper
-> (`paper/mathematical-co-identification.md`)?
+> \[CO-ID-2\] The attractor landscape of emotional regulation IS the
+> Ising/Hopfield energy H(e) = ½eᵀWe − bᵀe. The four clinical attractors
+> (fight / flight / freeze / regulated calm) are local minima of H. This
+> is not analogy — the soma-field is a Hopfield network over the 16
+> BRECVEMA modes, and Hopfield capacity bounds (≈ 0.14N) apply directly:
+> the system can reliably store ~2 attractors per active mode. AI check:
+> Is `instrument/field.py` consistent with this formula? Are W and b
+> initialised correctly (W diagonal +0.8, b = W @ regulated_calm)?
 
 **Rests on it:**
-the Lean: nothing; the model's claims: `Books.registry`.
+the Lean: `TTLib.Books.Philosophy.instWitnessC17`, `TTLib.Books.Philosophy.instWitnessC13`, `TTLib.Books.instWitnessCRegistry`; the model's claims: `Books.registry`, `Philosophy.ledger-13`, `Philosophy.ledger-17`.
 
-**Named in:** nothing
+**Named in:**
+`books/T-Theory/formal-mathematics/book-formal-mathematics.md`, `books/T-Theory/formal-mathematics/booklet-formal-mathematics-body.md`, `books/T-Theory/philosophy/book-philosophy.md`
 
-#### `HRVIsSomaFieldSpectralDensity`
+#### `CTheoremHoldsForSomaField`
 
-**Where:** `paper/FieldAxioms.lean:335` (FieldAxioms)
+**Where:** `paper/FieldAxioms.lean:406` (FieldAxioms)
 
 ```
-(W : CouplingMatrix) (e : EmotionState) : ∀ (ω : ℝ), hrvPowerSpectrum e ω = Complex.normSq (somaticPropagator W e (ω : ℂ))
+∀ (μ_UV μ_IR : RGScale), μ_IR < μ_UV → ∃ C, (∀ (μ₁ μ₂ : RGScale), μ₁ < μ₂ → C μ₁ < C μ₂) ∧ C μ_IR < C μ_UV
 ```
 
-> \[METHOD-2\] Heart rate variability (HRV) IS the soma-field propagator
-> \|G̃(ω)\|² measured non-invasively through the cardiac channel. BPM is
-> not a *correlate* of emotional state — it is the Fourier projection of
-> the soma-field onto the autonomic output channel. The HRV power
-> spectrum is the spectral density of the field directly. HRV
-> biofeedback is therefore not a proxy for emotional state — it is
-> direct measurement of the field. Corollary: the emotional de Broglie
-> relation λ_e = h_e / p_e holds, where p_e = d(HR)/dt (BPM rate of
-> change). Panic has short wavelength; grief has long. AI check: Is
-> there a corresponding measurement in `instrument/field.py`? Does
-> `server.py` log HRV-equivalent data? Currently: field logs `e[0..15]`
-> at 50 Hz — HRV projection is computable from e but not yet explicitly
-> extracted. Gap identified.
+> \[GAP-2\] The c-theorem (Zamolodchikov 1986) guarantees a
+> monotonically decreasing function C(μ) along any RG flow in 2D CFT.
+> Applied to the soma-field: C measures the complexity of the emotional
+> state; therapeutic processing strictly decreases C. This gives an
+> *arrow* to therapy — a formal proof that processing cannot increase
+> complexity at the IR fixed point. For the soma-field to satisfy the
+> c-theorem, the flow must be unitary and the fixed points must be CFTs.
+> Whether the soma-field satisfies these conditions is an open question
+> — this axiom is a research target. AI check: Is the c-theorem
+> mentioned in the main paper? If only informally: NEEDS-FORMALISATION —
+> add a section in §5.5.
 
 **Rests on it:**
-the Lean: nothing; the model's claims: `Books.registry`.
+the Lean: `TTLib.Books.instWitnessCRegistry`; the model's claims: `Books.registry`.
 
 **Named in:** nothing
 
 #### `CoIdentificationIsAbduction`
 
-**Where:** `paper/FieldAxioms.lean:376` (FieldAxioms)
+**Where:** `paper/FieldAxioms.lean:350` (FieldAxioms)
 
 ```
-: ∀ (observation : Type) (hypothesis : Type), typeSignatureMatches observation hypothesis → ∃ (proof : observation ≃ hypothesis), allTheoremsTransfer proof
+∀ (observation hypothesis : Type), typeSignatureMatches observation hypothesis → ∃ proof, allTheoremsTransfer proof
 ```
 
 > \[META-1\] Mathematical co-identification is abduction (Peirce, 1878)
@@ -547,17 +306,31 @@ the Lean: nothing; the model's claims: `Books.registry`.
 > METHOD-2.)
 
 **Rests on it:**
-the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-21`.
+the Lean: `TTLib.Books.Philosophy.instWitnessC21`, `TTLib.Books.instWitnessCRegistry`; the model's claims: `Books.registry`, `Philosophy.ledger-21`.
 
 **Named in:**
 `books/T-Theory/formal-mathematics/book-formal-mathematics.md`, `books/T-Theory/philosophy/book-philosophy.md`
 
-#### `DyadicPropagatorExists`
+#### `CouplingMatrix.nonempty`
 
-**Where:** `paper/FieldAxioms.lean:399` (FieldAxioms)
+**Where:** `paper/FieldAxioms.lean:70` (FieldAxioms)
 
 ```
-(W₁ W₂ W₁₂ : CouplingMatrix) (e₁ e₂ : EmotionState) : ∃ (G₁₂ : (ℂ → ℂ) × (ℂ → ℂ) × (ℂ → ℂ) × (ℂ → ℂ)), True -- placeholder: define DyadicPropagator in src/DyadicField.lean
+Nonempty CouplingMatrix
+```
+
+**Rests on it:**
+the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-18`, `Philosophy.ledger-19`.
+
+**Named in:**
+`books/T-Theory/formal-mathematics/book-formal-mathematics.md`
+
+#### `DyadicPropagatorExists`
+
+**Where:** `paper/FieldAxioms.lean:387` (FieldAxioms)
+
+```
+∀ (W₁ W₂ W₁₂ : CouplingMatrix) (e₁ e₂ : EmotionState), ∃ G₁₂, True
 ```
 
 > \[GAP-1\] The two-body soma-field (SQ / relational intelligence)
@@ -569,71 +342,186 @@ the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-21`.
 > any dyadic / two-person field code? If not: NEEDS-FORMALISATION.
 
 **Rests on it:**
-the Lean: nothing; the model's claims: `Books.registry`.
+the Lean: `TTLib.Books.instWitnessCRegistry`; the model's claims: `Books.registry`.
 
 **Named in:** nothing
 
-#### `CTheoremHoldsForSomaField`
+#### `EmotionLangIsUniversal`
 
-**Where:** `paper/FieldAxioms.lean:420` (FieldAxioms)
+**Where:** `paper/FieldAxioms.lean:234` (FieldAxioms)
 
 ```
-(μ_UV μ_IR : RGScale) (h : μ_IR < μ_UV) : ∃ (C : RGScale → ℝ), (∀ μ₁ μ₂, μ₁ < μ₂ → C μ₁ < C μ₂) ∧ -- monotone decreasing toward IR C μ_IR < C μ_UV
+∀ {r₁ r₂ : Type} [inst₁ : EmotionLang r₁] [inst₂ : EmotionLang r₂] (term_name : String), ∃ t₁ t₂, representsSameEmotion term_name t₁ t₂
 ```
 
-> \[GAP-2\] The c-theorem (Zamolodchikov 1986) guarantees a
-> monotonically decreasing function C(μ) along any RG flow in 2D CFT.
-> Applied to the soma-field: C measures the complexity of the emotional
-> state; therapeutic processing strictly decreases C. This gives an
-> *arrow* to therapy — a formal proof that processing cannot increase
-> complexity at the IR fixed point. For the soma-field to satisfy the
-> c-theorem, the flow must be unitary and the fixed points must be CFTs.
-> Whether the soma-field satisfies these conditions is an open question
-> — this axiom is a research target. AI check: Is the c-theorem
-> mentioned in the main paper? If only informally: NEEDS-FORMALISATION —
-> add a section in §5.5.
+> \[LEAN-1\] ✓ PROMOTED — see `src/FieldProofs.lean`. EmotionLang is a
+> Lean 4 typeclass (final tagless encoding). The term
+> `awe := blend fear surprise` is valid for *any* interpreter `r`
+> simultaneously — String, List EmotionLabel, Valence, or any future
+> one. Every theorem proved about `EmotionLang r` holds for the
+> neuroscience reading, the phenomenological reading, and the
+> computational reading *at once* by typeclass dispatch. This is
+> universality encoded as ad-hoc polymorphism. `deriving DecidableEq`
+> enables Aesop to close type-identity goals automatically. Proven in
+> `src/FieldProofs.lean`: `awe_is_universal` — proof: `rfl`
+> `awe_structural_universality` — proof: `⟨rfl, by decide, by decide⟩`
+> `nostalgia_requires_longing` — proof: `decide` `love_ne_awe` — proof:
+> `decide` AI check: Does `src/EmotionOntology.lean` contain
+> `class EmotionLang (r : Type)`? Are multiple instances defined for
+> different `r`?
 
 **Rests on it:**
-the Lean: nothing; the model's claims: `Books.registry`.
+the Lean: `TTLib.Books.instWitnessCRegistry`; the model's claims: `Books.registry`.
 
 **Named in:** nothing
 
-#### `SomaFieldIsQUBO`
+#### `EmotionState.nonempty`
 
-**Where:** `paper/FieldAxioms.lean:458` (FieldAxioms)
+**Where:** `paper/FieldAxioms.lean:69` (FieldAxioms)
 
 ```
-(W : CouplingMatrix) (b e : EmotionState) : ∃ (Q : CouplingMatrix) (h_vec : EmotionState), ∀ config : EmotionState, hopfieldH W b config = quboEnergy Q h_vec config
+Nonempty EmotionState
 ```
-
-> \[QUANT-1\] The soma-field Hamiltonian H(e) = ½eᵀWe − bᵀe is in QUBO
-> (Quadratic Unconstrained Binary Optimization) format — the exact input
-> format for D-Wave quantum annealers and quantum Boltzmann machines.
-> The classical model (Γ = 0) is the current instrument/field.py. The
-> quantum extension adds a transverse field Γ∑ᵢ σᵢˣ that enables quantum
-> tunneling between attractors. This is the same Hamiltonian with one
-> additional real parameter. Practical consequence: the attractor search
-> (finding regulated calm) can be run on a D-Wave quantum annealer
-> today, unchanged, by submitting the W matrix as a QUBO problem. No
-> code changes needed — the energy function is already in the right
-> format. Theoretical consequence: the quantum annealer finds the ground
-> state (regulated calm) by quantum tunneling, potentially exponentially
-> faster than classical gradient descent for large N (many emotional
-> modes). AI check: Is W diagonal-dominant? (Yes, +0.8 diagonal.) Is the
-> QUBO mapping W → Q\_{ij} = -W\_{ij}, b → h_i = -b_i correct? PASS —
-> standard Ising ↔ QUBO conversion, sign convention only.
 
 **Rests on it:**
-the Lean: nothing; the model's claims: `Books.registry`.
+the Lean: `TTLib.Books.ComplexSystems.claims`, `TTLib.Books.Economics.ledger`, `TTLib.Books.Philosophy.instWitnessC19`, `TTLib.Books.ComputerScience.ledger`, `TTLib.Books.Philosophy.c19`, `TTLib.Books.registryAxioms`, `TTLib.Books.Philosophy.instWitnessC18`, `TTLib.Books.PsychiatryASD.claims`, `TTLib.Books.PsychiatryASD.ledger`, `TTLib.Books.FormalMathematics.claims`, `TTLib.Books.Philosophy.ledger`, `TTLib.Books.Philosophy.claims`, `TTLib.Books.PPE.claims`, `TTLib.Books.FormalMathematics.ledger`, `TTLib.Books.ClinicalPsychology.ledger`, `TTLib.Books.ComplexSystems.ledger`, `TTLib.Books.Philosophy.c18`, `TTLib.Books.ComputerScience.claims`, `TTLib.Books.cRegistry`, `TTLib.Books.PPE.ledger`, `TTLib.Books.instWitnessCRegistry`, `TTLib.Books.Law.ledger`, `TTLib.Books.Gateway.ledger`, `TTLib.Books.Geophysics.claims`, `TTLib.Books.Law.claims`, `TTLib.Books.Economics.claims`, `TTLib.Books.Gateway.claims`, `TTLib.Books.Physics.ledger`, `TTLib.Books.Physics.claims`, `TTLib.Books.Geophysics.ledger`, `TTLib.Books.ClinicalPsychology.claims`; the model's claims: `Books.registry`, `Philosophy.ledger-18`, `Philosophy.ledger-19`.
+
+**Named in:**
+`books/T-Theory/formal-mathematics/book-formal-mathematics.md`
+
+#### `GoldstoneAfterimagePersists`
+
+**Where:** `paper/FieldAxioms.lean:202` (FieldAxioms)
+
+```
+∀ (e_resolved : EmotionState), isAtAttractor e_resolved → ∃ afterimage, masslessMode afterimage ∧ fieldEnergy afterimage = 0 ∧ isResidualOf afterimage e_resolved
+```
+
+> \[THERAPY-3\] After an emotion fully resolves (attractor reached,
+> continuous symmetry of the field equations broken by selection of a
+> ground state), a massless Goldstone mode persists at zero energy cost.
+> Phenomenology: the “tonal afterimage” — grief that is no longer acute
+> but never fully absent; joy that leaves a flavour even after fading.
+> The Goldstone mode costs zero energy to excite and therefore cannot be
+> eliminated by any finite therapeutic effort. This is not pathology; it
+> is the formal consequence of having resolved the emotion (broken the
+> symmetry) at all. AI check: Does Goldstone’s theorem apply here? (Yes
+> — whenever a continuous symmetry is broken, massless modes appear. The
+> soma-field has continuous rotational symmetry in the degenerate ground
+> state manifold; attractor selection breaks it.)
+
+**Rests on it:**
+the Lean: `TTLib.Books.instWitnessCRegistry`; the model's claims: `Books.registry`.
+
+**Named in:**
+`books/T-Theory/formal-mathematics/book-formal-mathematics.md`
+
+#### `HRVIsSomaFieldSpectralDensity`
+
+**Where:** `paper/FieldAxioms.lean:318` (FieldAxioms)
+
+```
+∀ (W : CouplingMatrix) (e : EmotionState) (ω : ℝ), hrvPowerSpectrum e ω = Complex.normSq (somaticPropagator W e ↑ω)
+```
+
+> \[METHOD-2\] Heart rate variability (HRV) IS the soma-field propagator
+> \|G̃(ω)\|² measured non-invasively through the cardiac channel. BPM is
+> not a *correlate* of emotional state — it is the Fourier projection of
+> the soma-field onto the autonomic output channel. The HRV power
+> spectrum is the spectral density of the field directly. HRV
+> biofeedback is therefore not a proxy for emotional state — it is
+> direct measurement of the field. Corollary: the emotional de Broglie
+> relation λ_e = h_e / p_e holds, where p_e = d(HR)/dt (BPM rate of
+> change). Panic has short wavelength; grief has long. AI check: Is
+> there a corresponding measurement in `instrument/field.py`? Does
+> `server.py` log HRV-equivalent data? Currently: field logs `e[0..15]`
+> at 50 Hz — HRV projection is computable from e but not yet explicitly
+> extracted. Gap identified.
+
+**Rests on it:**
+the Lean: `TTLib.Books.instWitnessCRegistry`; the model's claims: `Books.registry`.
 
 **Named in:** nothing
+
+#### `HypnopompicStateOptimisesCoIdentification`
+
+**Where:** `paper/FieldAxioms.lean:294` (FieldAxioms)
+
+```
+dmn_dominant ∧ pfc_inhibited → coIdRate_dmn > coIdRate_focused
+```
+
+> \[METHOD-1\] The hypnopompic window (~45 min post-waking, default mode
+> network dominant, prefrontal inhibition still low) is the optimal
+> cognitive state for mathematical co-identification. Mechanism: focused
+> attention suppresses cross-domain associative scanning. The
+> slightly-unfocused post-sleep DMN state IS the search algorithm
+> running with reduced priors. Sleep rebuilds the search index
+> (consolidation, glymphatic clearance); the hypnopompic window delivers
+> the unsolicited results. Maps onto: Wallas (1926) incubation →
+> illumination; Buckner et al. (2008) default mode network; every
+> reported mathematical insight “in the shower”. Protocol: voice
+> recorder or open editor at bedside; capture within 5 min; formalise
+> later (this file is “formalise later”). AI check: Is there a citation
+> for DMN + creative insight in the methodology paper
+> (`paper/mathematical-co-identification.md`)?
+
+**Rests on it:**
+the Lean: `TTLib.Books.instWitnessCRegistry`; the model's claims: `Books.registry`.
+
+**Named in:** nothing
+
+#### `PerceptIsPropagatorPole`
+
+**Where:** `paper/FieldAxioms.lean:103` (FieldAxioms)
+
+```
+∀ (W : CouplingMatrix) (e : EmotionState), ∃ ω₀, isPole (somaticPropagator W e) ω₀ ∧ ω₀ = percept e
+```
+
+> \[CO-ID-1\] The conscious emotional percept is the pole of the
+> soma-field propagator G̃(ω) — not an analogy, an identity. Typed
+> (Sherlock, ISS-063; registry/axiom-types.yaml): read literally, “a
+> percept is a pole” is a category error, since a percept is an event
+> (OpenCyc: Perceiving, a TemporalThing) and a pole a mathematical
+> object, and NextKB says the two are disjoint (kernel-checked in
+> CycReadings). The identity holds where the statement below puts it:
+> between numbers, `ω₀ = percept e`, the percept’s complex frequency is
+> the pole. So the percept is *modelled by* the pole; the identity is of
+> its frequency, not of the experience with a number. Veneziano
+> precedent: he found string theory by recognising the Euler beta
+> function in scattering amplitude data. This paper does the same: the
+> percept is recognised as a propagator pole, and all QFT propagator
+> machinery imports wholesale (Kramers-Kronig, Källén-Lehmann, optical
+> theorem). AI check: Does this claim appear in §2.5 of the main paper?
+> Does `src/SomaField.lean` contain a propagator definition?
+
+**Rests on it:**
+the Lean: `TTLib.Books.instWitnessCRegistry`, `TTLib.Books.Philosophy.instWitnessC16`; the model's claims: `Books.registry`, `Philosophy.ledger-16`.
+
+**Named in:**
+`books/T-Theory/formal-mathematics/book-formal-mathematics.md`, `books/T-Theory/formal-mathematics/booklet-formal-mathematics-body.md`, `books/T-Theory/philosophy/book-philosophy.md`, `books/T-Theory/philosophy/booklet-philosophy-body.md`
+
+#### `Propagator.nonempty`
+
+**Where:** `paper/FieldAxioms.lean:71` (FieldAxioms)
+
+```
+Nonempty Propagator
+```
+
+**Rests on it:**
+the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-18`, `Philosophy.ledger-19`.
+
+**Named in:**
+`books/T-Theory/formal-mathematics/book-formal-mathematics.md`
 
 #### `QuantumTunnelingChangesWindingNumber`
 
-**Where:** `paper/FieldAxioms.lean:498` (FieldAxioms)
+**Where:** `paper/FieldAxioms.lean:468` (FieldAxioms)
 
 ```
-(trauma : EmotionState) (n : WindingNumber) (h_nontrivial : n ≠ zeroWinding) (Γ : ℝ) (h_quantum : Γ > 0) : ∃ (t : TherapyOp), isQuantumTunneling t Γ ∧ windingNumber (applyTherapy t trauma) = zeroWinding
+∀ (trauma : EmotionState) (n : WindingNumber), n ≠ zeroWinding → ∀ Γ > 0, ∃ t, isQuantumTunneling t Γ ∧ windingNumber (applyTherapy t trauma) = zeroWinding
 ```
 
 > \[QUANT-2\] Topologically protected trauma (THERAPY-2) and topological
@@ -661,42 +549,120 @@ the Lean: nothing; the model's claims: `Books.registry`.
 > W.)
 
 **Rests on it:**
-the Lean: nothing; the model's claims: `Books.registry`.
+the Lean: `TTLib.Books.instWitnessCRegistry`; the model's claims: `Books.registry`.
 
-**Named in:** `books/T-Theory/philosophy/book-philosophy.md`
+**Named in:**
+`books/T-Theory/formal-mathematics/book-formal-mathematics.md`, `books/T-Theory/philosophy/book-philosophy.md`
 
-#### `classicalPhysicsField`
+#### `SomaFieldIsQUBO`
 
-**Where:** `paper/FieldAxioms.lean:544` (FieldAxioms)
+**Where:** `paper/FieldAxioms.lean:435` (FieldAxioms)
 
 ```
-: PhysicsField ClassicalSomaField
+∀ (W : CouplingMatrix) (b e : EmotionState), ∃ Q h_vec, ∀ (config : EmotionState), hopfieldH W b config = quboEnergy Q h_vec config
 ```
 
-**Rests on it:** nothing, in the Lean or in the model.
+> \[QUANT-1\] The soma-field Hamiltonian H(e) = ½eᵀWe − bᵀe is in QUBO
+> (Quadratic Unconstrained Binary Optimization) format — the exact input
+> format for D-Wave quantum annealers and quantum Boltzmann machines.
+> The classical model (Γ = 0) is the current instrument/field.py. The
+> quantum extension adds a transverse field Γ∑ᵢ σᵢˣ that enables quantum
+> tunneling between attractors. This is the same Hamiltonian with one
+> additional real parameter. Practical consequence: the attractor search
+> (finding regulated calm) can be run on a D-Wave quantum annealer
+> today, unchanged, by submitting the W matrix as a QUBO problem. No
+> code changes needed — the energy function is already in the right
+> format. Theoretical consequence: the quantum annealer finds the ground
+> state (regulated calm) by quantum tunneling, potentially exponentially
+> faster than classical gradient descent for large N (many emotional
+> modes). AI check: Is W diagonal-dominant? (Yes, +0.8 diagonal.) Is the
+> QUBO mapping W → Q\_{ij} = -W\_{ij}, b → h_i = -b_i correct? PASS —
+> standard Ising ↔ QUBO conversion, sign convention only.
+
+**Rests on it:**
+the Lean: `TTLib.Books.instWitnessCRegistry`; the model's claims: `Books.registry`.
+
+**Named in:** nothing
+
+#### `TherapyIsRGFlow`
+
+**Where:** `paper/FieldAxioms.lean:148` (FieldAxioms)
+
+```
+∀ (W : CouplingMatrix) (μ_UV μ_IR : RGScale) (pre post : EmotionState), μ_IR < μ_UV → ∃ flow, rgEvolve flow W μ_UV μ_IR pre = post
+```
+
+> \[THERAPY-1\] Therapy is renormalisation group (RG) flow from UV (raw
+> unprocessed traumatic material, high μ) to IR (integrated narrative,
+> regulated calm, low μ). Typed (Sherlock, ISS-063): read literally,
+> “therapy is an RG flow” is a category error, since therapy is an event
+> between people (OpenCyc: PsychologicalTherapy, a TemporalThing) and an
+> RG flow a mathematical object (kernel-checked in CycReadings). The
+> statement below says what is meant: the change from `pre` to `post` is
+> *modelled by* some RG flow of the couplings. Therapy is modelled by an
+> RG flow. The attractor *topology* (which basins exist) is RG-invariant
+> — this is why every modality (CBT, somatic, EMDR, relational) finds
+> the same attractors. The *coupling weights* W\_{ij} run with μ — this
+> is why they produce different intermediate phenomenology. The
+> Callan-Symanzik equation applies directly. AI check: Is this
+> consistent with §5.5 of the main paper? Does the c-theorem (monotone
+> complexity decrease) follow from this axiom?
+
+**Rests on it:**
+the Lean: `TTLib.Books.Philosophy.instWitnessC18`, `TTLib.Books.instWitnessCRegistry`; the model's claims: `Books.registry`, `Philosophy.ledger-18`.
+
+**Named in:**
+`books/T-Theory/formal-mathematics/book-formal-mathematics.md`, `books/T-Theory/formal-mathematics/booklet-formal-mathematics-body.md`, `books/T-Theory/philosophy/book-philosophy.md`
+
+#### `TherapyOp.nonempty`
+
+**Where:** `paper/FieldAxioms.lean:73` (FieldAxioms)
+
+```
+Nonempty TherapyOp
+```
+
+**Rests on it:**
+the Lean: nothing; the model's claims: `Books.registry`, `Philosophy.ledger-18`, `Philosophy.ledger-19`.
 
 **Named in:**
 `books/T-Theory/formal-mathematics/book-formal-mathematics.md`
 
-#### `quantumPhysicsField`
+#### `TopologicalTraumaRequiresTopologicalIntervention`
 
-**Where:** `paper/FieldAxioms.lean:546` (FieldAxioms)
+**Where:** `paper/FieldAxioms.lean:175` (FieldAxioms)
 
 ```
-: PhysicsField QuantumIsingField
+∀ (trauma : EmotionState) (n : WindingNumber), n ≠ zeroWinding → windingNumber trauma = n → ¬∃ t, isSmooth t ∧ windingNumber (applyTherapy t trauma) = zeroWinding
 ```
 
-**Rests on it:** nothing, in the Lean or in the model.
+> \[THERAPY-2\] A trauma with non-zero winding number cannot be resolved
+> by any smooth (continuous, small-amplitude) intervention. Smooth
+> deformations preserve topological charge by definition. Cognitive
+> reframing, psychoeducation, and standard CBT are smooth operators —
+> they do not change the winding number. Large-amplitude interventions
+> (EMDR bilateral stimulation, somatic flooding, MDMA-AT, psilocybin-AT)
+> are candidate topological annihilation events: they temporarily raise
+> field energy above the topological barrier, permitting winding number
+> change. Stability of trauma is not psychological rigidity — it is
+> topological protection. Same mechanism as magnetic monopoles and
+> quantum Hall edge states. AI check: Is there a contradiction with
+> THERAPY-1? (No — RG flow is smooth *in coupling space*; topological
+> charge is a property of the field configuration, not the coupling.
+> These are orthogonal.)
+
+**Rests on it:**
+the Lean: `TTLib.Books.Philosophy.instWitnessC19`, `TTLib.Books.instWitnessCRegistry`; the model's claims: `Books.registry`, `Philosophy.ledger-19`.
 
 **Named in:**
-`books/T-Theory/formal-mathematics/book-formal-mathematics.md`
+`books/T-Theory/formal-mathematics/book-formal-mathematics.md`, `books/T-Theory/philosophy/book-philosophy.md`, `paper/soma/quantum-soma-penrose/quantum-soma-penrose.md`
 
 #### `TopologyIsPhysicsLevelInvariant`
 
-**Where:** `paper/FieldAxioms.lean:565` (FieldAxioms)
+**Where:** `paper/FieldAxioms.lean:548` (FieldAxioms)
 
 ```
-{p q : Type} [hp : PhysicsField p] [hq : PhysicsField q] (e : EmotionState) : hp.topologicalInvariant e = hq.topologicalInvariant e
+∀ {p q : Type} [hp : PhysicsField p] [hq : PhysicsField q] (e : EmotionState), PhysicsField.topologicalInvariant p e = PhysicsField.topologicalInvariant q e
 ```
 
 > The winding number is independent of physics level. The same integer
@@ -713,16 +679,57 @@ the Lean: nothing; the model's claims: `Books.registry`.
 > but a quantum PROCESS can change it while a classical one cannot.)
 
 **Rests on it:**
-the Lean: nothing; the model's claims: `Books.registry`.
+the Lean: `TTLib.Books.instWitnessCRegistry`; the model's claims: `Books.registry`.
 
 **Named in:** nothing
 
-#### `classicalCSFT`
+#### `WindingFunctorPreservesTopology`
 
-**Where:** `paper/FieldAxioms.lean:628` (FieldAxioms)
+**Where:** `paper/FieldAxioms.lean:657` (FieldAxioms)
 
 ```
-: SomaCategory ClassicalSomaCategory
+∀ {C : Type} [sc : SomaCategory C] {A B : SomaCategory.StateSpace C} (p : SomaCategory.Process A B), csftSmooth p → csftWindingNumber A = csftWindingNumber B
+```
+
+**Rests on it:**
+the Lean: `TTLib.Books.instWitnessCRegistry`; the model's claims: `Books.registry`.
+
+**Named in:**
+`books/T-Theory/formal-mathematics/book-formal-mathematics.md`
+
+#### `WindingNumber.nonempty`
+
+**Where:** `paper/FieldAxioms.lean:72` (FieldAxioms)
+
+```
+Nonempty WindingNumber
+```
+
+**Rests on it:**
+the Lean: `TTLib.Books.ComplexSystems.claims`, `TTLib.Books.Economics.ledger`, `TTLib.Books.Philosophy.instWitnessC19`, `TTLib.Books.ComputerScience.ledger`, `TTLib.Books.Philosophy.c19`, `TTLib.Books.registryAxioms`, `TTLib.Books.PsychiatryASD.claims`, `TTLib.Books.PsychiatryASD.ledger`, `TTLib.Books.FormalMathematics.claims`, `TTLib.Books.Philosophy.ledger`, `TTLib.Books.Philosophy.claims`, `TTLib.Books.PPE.claims`, `TTLib.Books.FormalMathematics.ledger`, `TTLib.Books.ClinicalPsychology.ledger`, `TTLib.Books.ComplexSystems.ledger`, `TTLib.Books.ComputerScience.claims`, `TTLib.Books.cRegistry`, `TTLib.Books.PPE.ledger`, `TTLib.Books.instWitnessCRegistry`, `TTLib.Books.Law.ledger`, `TTLib.Books.Gateway.ledger`, `TTLib.Books.Geophysics.claims`, `TTLib.Books.Law.claims`, `TTLib.Books.Economics.claims`, `TTLib.Books.Gateway.claims`, `TTLib.Books.Physics.ledger`, `TTLib.Books.Physics.claims`, `TTLib.Books.Geophysics.ledger`, `TTLib.Books.ClinicalPsychology.claims`; the model's claims: `Books.registry`, `Philosophy.ledger-18`, `Philosophy.ledger-19`.
+
+**Named in:**
+`books/T-Theory/formal-mathematics/book-formal-mathematics.md`
+
+#### `classicalCSFT`
+
+**Where:** `paper/FieldAxioms.lean:629` (FieldAxioms)
+
+```
+SomaCategory ClassicalSomaCategory
+```
+
+**Rests on it:** nothing, in the Lean or in the model.
+
+**Named in:**
+`books/T-Theory/formal-mathematics/book-formal-mathematics.md`
+
+#### `classicalPhysicsField`
+
+**Where:** `paper/FieldAxioms.lean:545` (FieldAxioms)
+
+```
+PhysicsField ClassicalSomaField
 ```
 
 **Rests on it:** nothing, in the Lean or in the model.
@@ -735,7 +742,7 @@ the Lean: nothing; the model's claims: `Books.registry`.
 **Where:** `paper/FieldAxioms.lean:630` (FieldAxioms)
 
 ```
-: SomaCategory QuantumSomaCategory
+SomaCategory QuantumSomaCategory
 ```
 
 **Rests on it:** nothing, in the Lean or in the model.
@@ -743,15 +750,15 @@ the Lean: nothing; the model's claims: `Books.registry`.
 **Named in:**
 `books/T-Theory/formal-mathematics/book-formal-mathematics.md`
 
-#### `WindingFunctorPreservesTopology`
+#### `quantumPhysicsField`
 
-**Where:** `paper/FieldAxioms.lean:656` (FieldAxioms)
+**Where:** `paper/FieldAxioms.lean:546` (FieldAxioms)
 
 ```
-{C : Type} [sc : SomaCategory C] {A B : sc.StateSpace} (p : sc.Process A B) (h : csftSmooth p) : csftWindingNumber A = csftWindingNumber B
+PhysicsField QuantumIsingField
 ```
 
-**Rests on it:**
-the Lean: nothing; the model's claims: `Books.registry`.
+**Rests on it:** nothing, in the Lean or in the model.
 
-**Named in:** nothing
+**Named in:**
+`books/T-Theory/formal-mathematics/book-formal-mathematics.md`

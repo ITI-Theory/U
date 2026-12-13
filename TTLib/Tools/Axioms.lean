@@ -16,6 +16,11 @@ book asked for ("which named theorems depend on local axioms"). Run with `lake e
 
 K1: no TTLib declaration depends on `sorryAx`. K2: outside TTLib.Experiments, none depends on an axiom beyond
 `propext`, `Classical.choice` and `Quot.sound`. The walk is memoised (each constant's axioms computed once).
+
+It is also the axiom registry's source for `paper/FieldAxioms.lean` (ISS-141: Lean decides, Python lays out): every
+axiom declared there, as Lean has it (its statement, its doc comment, its line), and the TTLib declarations that rest
+on it, written to `bld/sherlock/field-axioms.json` for `sherlock/axioms.py` and docs/AXIOMS.md (`make -C sherlock
+axioms`). Until 13 Dec a regular expression found them, and missed the two `@[instance]` ones.
 -/
 
 namespace TTLib.Tools.Axioms
@@ -76,5 +81,22 @@ def isTTLib (m : Name) : Bool := (`TTLib).isPrefixOf m && !(`TTLib.Tools).isPref
   logInfo m!"axioms beyond the three: {others}"
   for (c, m, ax) in (sorried ++ beyond).take 40 do
     logInfo m!"{c} ({m}): {ax.toList.filter (!standard.contains ·)}"
+  let fieldAx := (env.constants.map₁.toList.filterMap fun (c, info) =>
+    match info with
+    | .axiomInfo _ => if moduleOf env c == some `FieldAxioms then some (c, info.type) else Option.none
+    | _ => Option.none).toArray.qsort fun a b => a.1.toString < b.1.toString
+  let mut entries : Array Json := #[]
+  for (c, ty) in fieldAx do
+    let stmt ← liftTermElabM do return toString (← Meta.ppExpr ty)
+    let doc ← findDocString? env c
+    let line := match ← findDeclarationRanges? c with
+      | some r => r.range.pos.line
+      | Option.none => 0
+    let users := rows.filterMap fun (d, _, ax) => if ax.contains c then some (toJson d.toString) else Option.none
+    entries := entries.push <| Json.mkObj [("name", toJson c.toString), ("line", toJson line),
+      ("statement", toJson stmt), ("doc", toJson (doc.getD "")), ("lean", Json.arr users.toArray)]
+  IO.FS.createDirAll "bld/sherlock"
+  IO.FS.writeFile "bld/sherlock/field-axioms.json" ((Json.mkObj [("axioms", Json.arr entries)]).pretty ++ "\n")
+  logInfo m!"FieldAxioms: {entries.size} axioms, as Lean has them -> bld/sherlock/field-axioms.json"
 
 end TTLib.Tools.Axioms

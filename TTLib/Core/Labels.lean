@@ -8,9 +8,9 @@ import TTLib.Core.Claims
 /-!
 # Evidence labels against computed states
 
-The papers and books label their claims (`docs/agent/THEORY-STATUS.md`): `kernel-verified`,
-`derived-under-assumptions`, `simulated`, `empirical-result`, `sourced`, `open-hypothesis`,
-`interpretive`. A label is what the document says of a claim; the state is what the model computes
+The papers and books label their claims: `kernel-verified`, `derived-under-assumptions`, `simulated`,
+`empirical-result`, `sourced`, `open-hypothesis`, `interpretive`. The labels and what each means are defined
+here, once (`Label`, `labels`); `docs/agent/THEORY-STATUS.md` points here and explains their use. A label is what the document says of a claim; the state is what the model computes
 (`#status`). `#labels ledger` sets them side by side, row by row, and says where they agree.
 
 What agrees with what:
@@ -35,6 +35,20 @@ namespace TTLib
 inductive Label where
   | kernelVerified | derivedUnderAssumptions | simulated | empiricalResult | sourced
   | openHypothesis | interpretive
+
+/-- Each label as the documents write it, and what it means: the one definition of the labels. -/
+def labels : List (Label × String × String) := [
+  (.kernelVerified, "kernel-verified",
+    "A named Lean theorem compiles without `sorry` or a programme axiom in the named proof surface."),
+  (.derivedUnderAssumptions, "derived-under-assumptions",
+    "A mathematical result follows from explicitly stated assumptions, axioms, or model choices."),
+  (.simulated, "simulated", "A computational model or numerical experiment produced the stated output."),
+  (.empiricalResult, "empirical-result", "A documented measurement or experiment produced the stated result."),
+  (.sourced, "sourced", "A named paper, book or dataset outside the programme states it; cited, not derived here."),
+  (.openHypothesis, "open-hypothesis", "A proposed claim with a stated path to formal or empirical discrimination."),
+  (.interpretive, "interpretive", "A conceptual mapping, explanatory reading, or philosophical position.")]
+
+#guard labels.length == 7
 
 open Lean Meta Elab Command
 

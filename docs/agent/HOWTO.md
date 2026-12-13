@@ -418,3 +418,20 @@ Atlas's levels missing from atlas-31, a level off the dial below a larger one, a
 is not the floors' rule: the dial puts the compact object after the stellar level. To check something new the app
 shows: add it to bridge.mjs's JSON and decide it in USMBridge.lean.
 
+## axioms: what the programme assumes, from Lean (ISS-179)
+
+Lean decides what is an axiom and what rests on it; nothing else does. `lake env lean TTLib/Tools/Axioms.lean` (on
+demand: one Lean process, about two minutes) walks every TTLib declaration's axioms (`collectAxioms`'s walk, memoised)
+and prints K1 (no `sorryAx`) and K2 (nothing beyond Lean's three outside Experiments). It also writes
+`bld/sherlock/field-axioms.json`: every axiom of `paper/FieldAxioms.lean` as Lean has it (statement, doc comment,
+line) and the TTLib declarations resting on it. `make -C sherlock axioms` runs it, then `sherlock/axioms.py` lays the
+registry out with the towers export's `paper/proofs` axioms (`make -C sherlock towers`, Lean) as docs/AXIOMS.md;
+the Python only moves data. A book cites the Lean (`FieldAxioms.lean`, the census), not the generated page. Until
+13 Dec a regular expression found FieldAxioms' axioms and missed the two `@[instance]` ones.
+
+## labels: the evidence labels, once (TTLib.labels)
+
+The seven labels and their meanings are `TTLib.labels` in `TTLib/Core/Labels.lean`, beside the rules `#labels` uses
+to set a document's label against the model's state. docs/agent/THEORY-STATUS.md explains their use and points
+there; a document that defines a label in prose should cite it instead (ISS-179 lists the copies left).
+

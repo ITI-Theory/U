@@ -3,14 +3,10 @@
 Use these labels in all proposals and drafts. A label describes the evidence
 state; it is not a rhetorical flourish.
 
-| Label | Meaning |
-|---|---|
-| `kernel-verified` | A named Lean theorem compiles without `sorry` in the named proof surface. |
-| `derived-under-assumptions` | A mathematical result follows from explicitly stated assumptions, axioms, or model choices. |
-| `simulated` | A computational model or numerical experiment produced the stated output. |
-| `empirical-result` | A documented measurement or experiment produced the stated result. |
-| `interpretive` | A conceptual mapping, explanatory reading, or philosophical position. |
-| `open-hypothesis` | A proposed claim with a stated path to formal or empirical discrimination. |
+The labels, seven of them, and what each means are defined once, in Lean: `TTLib.labels` in
+`TTLib/Core/Labels.lean`, beside the rules by which `#labels` sets a document's label against the state the
+model computes (agrees, understated, unrecorded, unbacked, contradicted). This page does not copy them; until
+13 Dec it kept its own table, which had drifted to six (no `sourced`).
 
 Visual Operator badges map onto these labels: `FORMAL` means
 `kernel-verified` with a named file and theorem; `SOURCED` means a named paper,

@@ -55,3 +55,5 @@ procedures:
   - { id: help, what: "a panel's help: its entry in registry/help.yaml (what, keys, cites, ask); its ? numbers the controls", run: ["make operator-generate"], doc: docs/agent/HOWTO.md#help }
   - { id: penrose-lean, what: "Penrose's baseline equations graded proved/held/ours/missing against Mathlib, Physlib and ours; Lean checks every name and proof", run: ["make ttlib"], doc: docs/agent/HOWTO.md#penrose-lean }
   - { id: usm-bridge, what: "what the app shows (elevators, panels, help) written down and decided against TTLib in Lean", run: ["make -C sherlock usm-bridge"], doc: docs/agent/HOWTO.md#usm-bridge }
+  - { id: axioms, what: "the programme's axioms and what rests on each, from Lean (FieldAxioms and the proofs); docs/AXIOMS.md laid out from it", run: ["lake env lean TTLib/Tools/Axioms.lean", "make -C sherlock axioms"], doc: docs/agent/HOWTO.md#axioms }
+  - { id: labels, what: "the seven evidence labels and their meanings, defined once in Lean (TTLib.labels)", run: ["make lean-seq MODULES=TTLib.Core.Labels"], doc: docs/agent/HOWTO.md#labels }

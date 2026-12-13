@@ -2,7 +2,8 @@
 """axioms.py (ISS-141): the programme's axioms as data, for the chapter on them (docs/AXIOMS.md, make -C sherlock axioms).
 
 For every axiom of paper/proofs (bld/sherlock/towers.json, `make -C sherlock towers`) and every named assumption of
-paper/FieldAxioms.lean: what it says (its statement, its own docstring), where it is, which documents name it, and
+paper/FieldAxioms.lean (as Lean lists them: TTLib/Tools/Axioms.lean writes bld/sherlock/field-axioms.json; no
+pattern here decides what an axiom is): what it says (its statement, its own docstring), where it is, which documents name it, and
 what rests on it: the Lean declarations whose proofs use it (the towers' own_axioms) and the model's claims whose
 computed state names it (bld/usc/model.json). Writes bld/sherlock/axioms.json; lib/format/axioms.lua lays it out.
 Nothing is judged here: an axiom that asserts only True is marked as the towers mark it.
@@ -18,7 +19,7 @@ U = Path(__file__).resolve().parents[1]
 TOWERS = U / "bld" / "sherlock" / "towers.json"
 MODEL = U / "bld" / "usc" / "model.json"
 OUT = U / "bld" / "sherlock" / "axioms.json"
-FIELD_AXIOMS = U / "paper" / "FieldAxioms.lean"
+FIELD = U / "bld" / "sherlock" / "field-axioms.json"  # written by Lean: TTLib/Tools/Axioms.lean
 
 
 def docstring(source: str, line: int) -> str:
@@ -56,13 +57,13 @@ def main() -> int:
                      "statement": d.get("statement", ""), "doc": docstring(src, d.get("line", 0)),
                      "trivial": bool(d.get("trivial")) or bool(re.fullmatch(r"(∀[^,]*,\s*)?True", d.get("statement", "").strip())),
                      "lean": sorted(x["name"] for _, x in decls if d["name"] in (x.get("own_axioms") or []) and x["name"] != d["name"])})
-    if FIELD_AXIOMS.exists():
-        src = FIELD_AXIOMS.read_text(encoding="utf-8")
-        for m in re.finditer(r"^\s*(?:@\[[^\]]*\]\s*)?axiom\s+([\w.]+)(.*?)(?=\n\s*\n|\n\s*/--|\n\s*(?:@\[[^\]]*\]\s*)?axiom\s|\Z)", src, re.M | re.S):
-            line = src[: m.start()].count("\n") + 1
-            rows.append({"name": m.group(1), "kind": "assumption", "module": "FieldAxioms", "file": "paper/FieldAxioms.lean",
-                         "line": line, "statement": re.sub(r"\s+", " ", m.group(2)).strip(), "doc": docstring(src, line),
-                         "trivial": False, "lean": []})
+    if not FIELD.exists():
+        print("axioms: no field-axioms.json (lake env lean TTLib/Tools/Axioms.lean: Lean lists FieldAxioms' axioms)")
+        return 1
+    for a in json.loads(FIELD.read_text(encoding="utf-8"))["axioms"]:
+        rows.append({"name": a["name"], "kind": "assumption", "module": "FieldAxioms", "file": "paper/FieldAxioms.lean",
+                     "line": a["line"], "statement": re.sub(r"\s+", " ", a["statement"]).strip(),
+                     "doc": re.sub(r"\s+", " ", a["doc"]).strip(), "trivial": False, "lean": a["lean"]})
     for r in rows:
         short = r["name"].split(".")[-1]
         r["claims"] = sorted(c["id"] for c in claims if re.search(rf"(?<![\w]){re.escape(short)}(?![\w])", c.get("state", "")))
