@@ -6557,8 +6557,8 @@ question again; small edits trigger none.
 | Physics | 30,200 | 0 | READY for the author's reading (12 Dec 22:0x: re-check clean, chat sweep done) |
 | Complex Systems | 22,500 | 0 | tests: E, flock, ladder, size, pole, RG x2, the phantom jam (13 Dec: the jam is the pole, exactly; a thin fold beside it); crowds chapter, 30k, re-check next |
 | Formal Mathematics | 23,100 | 6 | review triaged; chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); Reading stubs, 30k, re-check next |
-| Computer Science | 14,500 | 6 | started 13 Dec: The Stronger Baseline (QUANT-EXP-1's quantum advantage refuted by exact classical annealing) |
-| Neuroscience | 13,000 | 5 | started 13 Dec: The Memory in the Alpha Line (30 PhysioNet EEGs: a damped oscillator's line, but a memory of 0.29 s, not seconds) |
+| Computer Science | 16,900 | 0 | H-AL review triaged (13 Dec); tests: The Stronger Baseline (QUANT-EXP-1's advantage refuted), temperature near capacity (annealing hurts); papers chapter consolidated; next: The Tools as Languages (CSLib), 30k |
+| Neuroscience | 15,700 | 0 | H-AL review triaged (13 Dec); tests: the alpha line (memory 0.29 s, not seconds), the eyes open (background steeper, not flatter); papers chapter consolidated; next: Hurlburt's five modes, specparam, 30k |
 | Clinical Psychology | 16,700 | 8 | |
 | Psychiatry and ASD | 17,200 | 7 | |
 | Music and Arts | 16,900 | 5 | |

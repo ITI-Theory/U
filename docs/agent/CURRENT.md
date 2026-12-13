@@ -20,6 +20,12 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   Then (03:1x-03:5x): Formal Mathematics, "Axioms as Hypotheses" (THERAPY-2 as a class: consequence, model,
   counter-model, kernel-verified; the ledger against leanblueprint); Complex Systems, "The Phantom Jam" (Bando's model
   on a ring: the jam is exactly the first pole's crossing; a large kick finds a thin fold beside it).
+- **13 Dec 05:3x-07:1x (the author logged in again):** H-AL reviews of Computer Science and Neuroscience, triaged
+  (papers corrected at source: four papers no longer say simulated annealing is "not tested"; the temporal-dynamics
+  main text; the benchmark table labelled as intended output). Both books' Reading stubs consolidated. New tests:
+  temperature near a Hopfield network's capacity (annealing hurts retrieval, H2 refuted); the field's temperature
+  with the eyes open (the EEG background steepens, A1-A3 refuted). The cold NotebookLM account's login expired
+  (Penrose 30-34 waits on `notebooklm -p cold login`).
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
