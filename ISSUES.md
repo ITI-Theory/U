@@ -15685,4 +15685,11 @@ in real time in the browser. Steps, each its own commit and verdict:
       0.25 Hz of 4a''s (10.07 Hz). browser_record.py writes TTLib/Books/Neuroscience/BrowserRun.lean; the judge
       BrowserJudge.lean. If W9 fails, the modes (option 1) are registered then. The scene (the author, 16:42: "a glass
       skull"; dance as the whole brain locked to one beat) follows once W9 is judged.
+      IDEA (13 Dec, the author's UAT: "equations for caverns, and how they would move when poked, say by music ...
+      maybe just api now for scene markup"; not built). Found: cymatics.js has it for a plate (Rayleigh's modes, the
+      resonance weights, LISTEN from the microphone; ISS-127, 1 and 3 Dec); the caverns (foam.js) and the voyage's
+      chambers do not move with sound. To build after W9: one modes.js (a shape's modes and frequencies, a drive: a
+      frequency, the beat, LISTEN; the field out), for the plate (analytic), a dome (spherical harmonics), a cavern
+      (its box's room modes, labelled schematic) and the cortex (cortex_export.py's modes: the brain's Chladni
+      figures, Pang et al. 2023); the scene markup's {{Scene}} tag gains drive=listen|beat|<Hz>.
 - [ ] 5. Verdicts in Lean, the book sections (Neuroscience, Computing), the monitor's decision.
