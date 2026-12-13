@@ -25,16 +25,17 @@ A law plugs in as a `Scale`: the US Sentencing Table is judged against these req
 
 namespace TTLib.Theories.Proportionality
 
-/-- The law subset of OpenCyc the model uses: (relation, constant, collection). -/
-def cycSubset : List (String × String × String) :=
-  [("genls", "CriminalAct", "IllegalAction"),
-   ("genls", "CriminalAct", "HumanActivity"),
-   ("isa", "CriminalAct", "ActTypeCommonlyConsideredCriminal"),
-   ("genls", "Criminal", "Person"),
-   ("genls", "Punishment", "NormativeSpecification"),
-   ("genls", "LegalCode", "CodeOfConduct"),
-   ("genls", "Law", "GovernmentCOC"),
-   ("genls", "CourtCase", "LegalConflict")]
+/-- The law subset of OpenCyc the model uses, each fact as OpenCyc's native Lean names it (`A ⊑ B`: every A is a B;
+`A ∈ B`: A is one of the Bs), with the microtheory it comes from. -/
+def cycSubset : List (String × String) :=
+  [("CriminalAct ⊑ IllegalAction", "UniversalVocabularyMt"),
+   ("CriminalAct ⊑ HumanActivity", "UniversalVocabularyMt"),
+   ("CriminalAct ∈ ActTypeCommonlyConsideredCriminal", "HumanSocialLifeMt"),
+   ("Criminal ⊑ Person", "UniversalVocabularyMt"),
+   ("Punishment ⊑ NormativeSpecification", "UniversalVocabularyMt"),
+   ("LegalCode ⊑ CodeOfConduct", "UniversalVocabularyMt"),
+   ("Law ⊑ GovernmentCOC", "UniversalVocabularyMt"),
+   ("CourtCase ⊑ LegalConflict", "UniversalVocabularyMt")]
 
 /-- A sentencing law: for each offence and prior record, a sanction's severity. `O` carries the seriousness order. -/
 structure Scale (O R : Type) where

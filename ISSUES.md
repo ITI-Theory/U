@@ -15285,6 +15285,18 @@ as for every document. One book first, read by the author, then the rest.
       mixed (discharge, fine bands, community orders, custody) so a severity order over sanction kinds comes first; the
       UK keeps previous convictions out of the grid ("the starting point applies to all offenders irrespective of plea
       or previous convictions"), an aggravating factor at step 2, so P3/P4's question takes a different form there.
+- [ ] PPE: legitimacy as a basin, REGISTERED (15 Dec 00:5x, Copilot, before the data are downloaded; the WGI's licence
+      to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
+      (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
+      Stability and Absence of Violence (PV), Rule of Law (RL); annual years only (2002 to the release's latest year);
+      a country-year counts only where the estimate exists in both years compared. A basin predicts that leaving it is
+      a fall over a barrier (abrupt) and returning a climb (slow); the flock and bad-apples results predict the same.
+      L1 (abrupt falls outnumber abrupt rises): for each of VA, PV, RL, the annual changes of at most -0.5 outnumber
+      those of at least +0.5. L2 (persistence, weak: any slow process predicts it): for RL, the Spearman rank
+      correlation between 2002 and the latest year is at least 0.8, over countries with both. L3 (collapse is
+      sudden): over every country and indicator whose fall from a running maximum to a later minimum (annual years)
+      is at least 0.75, in at least half the cases the largest single annual fall is at least half the total fall.
+      Script books/T-Theory/ppe/legitimacy.py writes TTLib/Books/PPE/Legitimacy.lean; judge LegitimacyJudge.lean.
 - [ ] PPE, the kick-off (13 Dec 22:08, the author: "ppe is fine, looks like lawlean has two books already"). Defaults:
       (1) social choice in Lean: Arrow's theorem stated (Mathlib or ours) and the programme's claim that a well-being
       landscape escapes it made a checkable claim (which axiom it drops, at what cost); (2) legitimacy as a basin,
