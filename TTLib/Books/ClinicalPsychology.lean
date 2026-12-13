@@ -13,6 +13,7 @@ import TTLib.Papers.P18
 import TTLib.Papers.P25
 import TTLib.Books.ClinicalPsychology.EmdrJudge
 import TTLib.Books.ClinicalPsychology.EmdrWindowJudge
+import TTLib.Books.ClinicalPsychology.FearReturnJudge
 
 /-!
 # Clinical psychology · the Fractal Thesis's book
@@ -206,7 +207,11 @@ def ledger : List (List Label × Claim) :=
    ([simulated], EmdrJudge.cP1),
    ([simulated], EmdrJudge.cC1),
    ([simulated], EmdrWindowJudge.cW1),
-   ([simulated], EmdrWindowJudge.cW2)]
+   ([simulated], EmdrWindowJudge.cW2),
+   ([simulated], FearReturnJudge.cR1),
+   ([simulated], FearReturnJudge.cR2),
+   ([simulated], FearReturnJudge.cR3),
+   ([simulated], FearReturnJudge.cR4)]
 
 #labels ledger
 

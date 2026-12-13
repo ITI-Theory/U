@@ -6560,7 +6560,7 @@ question again; small edits trigger none.
 | Formal Mathematics | 25,100 | 0 | review triaged; A Verdict in the Kernel (13 Dec: how a registered test is judged); chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
 | Computer Science | 20,600 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2, FM-HN against the modern network; The Tools as Languages (CSLib, 13 Dec); the working model's cost measured (W9, 13 Dec); Information and Complexity (Lempel-Ziv: Z1, Z4 refuted, 13 Dec); 30k next |
 | Neuroscience | 21,800 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180, steps 1-4c: rhythms, memory 100/100 on 256 parcels, the eyes open, the folded sheet, the browser); Five Ways of Being Inside (13 Dec); 30k next |
-| Clinical Psychology | 17,600 | 8 | (the Trauma volume) kick-off 13 Dec (ISS-176): EMDR load-and-restore (pre-verbal, C-PTSD, DBR arms) in the memory network; the return of fear; polyvagal positive with its limits (Porges 2025), in Lean |
+| Clinical Psychology | 18,000 | 8 | (the Trauma volume) kick-off 13 Dec (ISS-176): EMDR load-and-restore (pre-verbal, C-PTSD, DBR arms) in the memory network; the return of fear; polyvagal positive with its limits (Porges 2025), in Lean |
 | Psychiatry and ASD | 17,200 | 7 | kick-off 13 Dec (ISS-176): double empathy on open data (fallback: the ballroom mechanism), E/I balance and the EEG slope, framed as difference; contested theories in Lean |
 | Music and Arts | 16,900 | 5 | kick-off 13 Dec: tests on BRECVEMA as dynamics and composition as attractor traversal (the author's two musts), more if possible, both in the DSL; the 71 chat threads swept |
 | Social Science | 17,500 | 6 | kick-off 13 Dec: tests on language and conventions (the author's most important) and non-verbal communication; both theories in the DSL |
@@ -15134,6 +15134,10 @@ as for every document. One book first, read by the author, then the rest.
       temperature 0.2 fear returns at least as often as cold. Script books/T-Theory/clinical-psychology/fear_return.py
       writes TTLib/Books/ClinicalPsychology/FearReturn.lean; the judge FearReturnJudge.lean. Sources (Monfils et al.
       2009, Schiller et al. 2010; Bouton on spontaneous recovery and renewal) to verify before the chapter cites them.
+      (14 Dec 00:0x, Copilot) Judged (FearReturnJudge.lean): R1-R4 HOLD (extinction now 0%; later 100%; the update later
+      0%; hot 100%). Caveat: the registered update subtracts a fixed amount per reactivation (the original overwritten
+      past zero after ten); a proportional rule to register next. Sources verified on Crossref (Monfils 2009, Schiller
+      2010, Bouton 2004). Book: "Memory reconsolidation, extinction, and kernel change", three paragraphs and a ledger row.
       Polyvagal (the author, 21:4x: "it is popular for a reason: its plausible and there isnt really anything else ...
       debated ... but useful ... i am positive about it, but with the obv restrictions"; he mentions a version "2"):
       the book positive about its clinical usefulness and plain about the contested physiology (Grossman 2023 and

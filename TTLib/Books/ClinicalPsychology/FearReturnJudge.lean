@@ -1,0 +1,62 @@
+/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
+import TTLib.Core.Claims
+import TTLib.Books.ClinicalPsychology.FearReturn
+
+/-!
+# The Trauma volume: the return of fear, judged (ISS-176)
+
+Registered before any code (ISSUES.md, ISS-176, commit 452c0507); the record `FearReturn` is written by
+books/T-Theory/clinical-psychology/fear_return.py. Each condition's ten seeds' per cent of cues from which fear
+returned; "at most 20% in the mean" is "at most 200 in the sum".
+-/
+
+namespace TTLib.Books.ClinicalPsychology.FearReturnJudge
+
+open TTLib FearReturn
+
+opaque condsObs : List Condition
+
+/-- The record, as the script wrote it. -/
+class Recorded : Prop where
+  conds : condsObs = FearReturn.conditions
+
+def total (cs : List Condition) (n : String) : Nat := ((cs.find? (·.name == n)).map (·.returns.sum)).getD 0
+
+def cR1 : Claim where
+  id := "ClinicalPsychology.r1-extinction-works"
+  text := "Registered R1, a check: right after extinction, fear returns from at most a fifth of the cues. From none."
+  statement := ∀ [Recorded], total condsObs "extinctionNow" ≤ 200
+
+instance : Witness cR1 := .of fun {h} => by rw [h.conds]; decide
+
+def cR2 : Claim where
+  id := "ClinicalPsychology.r2-spontaneous-recovery"
+  text := "Registered R2, spontaneous recovery: when the recent learning fades, fear returns after extinction from at \
+    least half the cues. From all of them: the old memory was never changed, only outcompeted."
+  statement := ∀ [Recorded], 500 ≤ total condsObs "extinctionLater"
+
+instance : Witness cR2 := .of fun {h} => by rw [h.conds]; decide
+
+def cR3 : Claim where
+  id := "ClinicalPsychology.r3-update-blocks-return"
+  text := "Registered R3: after a reconsolidation update, the same fading brings fear back from at most a fifth of the \
+    cues. From none: the original was rewritten, so fading the change leaves it rewritten in part."
+  statement := ∀ [Recorded], total condsObs "updateLater" ≤ 200
+
+instance : Witness cR3 := .of fun {h} => by rw [h.conds]; decide
+
+def cR4 : Claim where
+  id := "ClinicalPsychology.r4-stress"
+  text := "Registered R4: under heat (stress), fear returns after extinction at least as often as cold. As often: every \
+    time."
+  statement := ∀ [Recorded], total condsObs "extinctionLater" ≤ total condsObs "extinctionLaterHot"
+
+instance : Witness cR4 := .of fun {h} => by rw [h.conds]; decide
+
+def claims : List Claim := [cR1, cR2, cR3, cR4]
+
+end TTLib.Books.ClinicalPsychology.FearReturnJudge
