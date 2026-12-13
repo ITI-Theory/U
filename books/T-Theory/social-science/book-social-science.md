@@ -127,6 +127,15 @@ Measurement also raises privacy concerns. Physiological synchrony data can revea
 
 The best version of the rapport propagator (the social propagator between two people), then, is not a claim that society has finally been reduced to oscillators. It is a formal invitation: specify the oscillatory processes, estimate the coupling, respect the meaning of the interaction, distinguish synchrony from goodness, and test whether the operator predicts something that existing rapport measures do not. If it does, social science gains a useful bridge between body and relation. If it does not, the metaphor should be retired or narrowed `open-hypothesis`.
 
+
+## Synchrony and rapport, tested
+
+The chapter's central claim, that coupling raises rapport, is the most widely repeated in its literature, and it can be put to a dataset this programme has already used. Schnitzler, Perla and Korn recorded 32 pairs of adults, autistic, non-autistic and mixed, improvising "a conversation without words" in movement, measured their whole-body synchrony with inertial sensors, and asked each person before and after how positive they felt [@schnitzler2025wholebody]. The test was registered before the questionnaires were read (ISSUES.md, ISS-176): across the pairs, the more in step, the larger the rise in positive affect (N1), by a correlation of at least 0.3 (N2), and so among the non-autistic pairs alone (N3); the two measurement times in the data, labelled t0 and t1, were taken as before and after.
+
+All three fail, and in the wrong direction. The rank correlation between a pair's synchrony and the rise in its positive affect is -0.28 over all 32 pairs and -0.40 among the eleven non-autistic pairs: the pairs that moved most together gained least (`SocialScience.Rapport`, `SocialScience.RapportJudge`). `empirical-result`
+
+One study of 32 pairs, in an unusual task, settles nothing about rapport in general, and a negative correlation of this size could be chance. But it is a useful warning against the easy reading the chapter itself offered. Moving in step can be the easy, low-effort option, the dancers copying rather than conversing, and an improvisation that diverges and returns may be the more rewarding one. In the field language, a coupling that locks two people into one mode removes the very differences a conversation is made of; rapport may live near the edge of synchrony, not at its peak `open-hypothesis`.
+
 # Networks, Geography, and Organisational Coordination
 
 The geographic paper gives the social-science volume its spatial imagination. It treats the Thames Valley as a wave-guide for dialect propagation, ring-necked parakeet murmurations as active-matter field dynamics, and the Klöntalersee basin as an acoustic resonator. These examples are deliberately heterogeneous. For social scientists, the question is not whether they are all the same thing. They are not. The question is whether bounded media, propagators, and scale-specific substrates provide a useful comparative method `interpretive`.
@@ -462,6 +471,15 @@ Three routes follow from the issue's papers. All are proposals `open-hypothesis`
 
 The chapter claims a gap and proposes routes. The gap claim fails if a later reading finds the books do model language between people and the verdicts missed it; the table is public so that anyone can check. The routes fail separately: the second-channel route if linguistic and physiological alignment never dissociate; the scoped-context route if writing scripts as contexts helps no one (autistic or not) predict or repair a misunderstanding; the inner-speech route if no measurable field change follows from speaking to oneself. Until one of them succeeds, the book's social claims stop at the body, and the book should be read that way `interpretive`.
 
+
+## A committed minority, tested on people
+
+A language is a set of conventions, and conventions change when someone insists. The Complex Systems volume found, in a simulated flock, that a committed four per cent was enough to restore a shared heading the flock had lost. Does that number transfer to people? Centola, Becker, Brackbill and Baronchelli tested committed minorities directly [@centola2018experimental]: groups of about twenty to thirty people repeatedly paired off and tried to agree on a name for a face; once a name had become the group's convention, confederates who always used a new name were added. Their published data give every trial's committed share and the new name's adoption at the end. The test was registered as a transfer test, the paper's headline already known (ISSUES.md, ISS-176): L1, that every trial with at least four per cent committed overturned the convention, as the flock would suggest; L2, the paper's own threshold read from its rows; L3, that nothing tipped below twenty per cent.
+
+L1 fails and the others hold. Five trials with between 17 and 21 per cent committed left the established name in place, the new one used by at most one person in twelve at the end; five with between 25 and 31 per cent overturned it, the new name used by 70 to 100 per cent (`SocialScience.Conventions`, `SocialScience.ConventionsJudge`). People needed five or more times the flock's committed share. `empirical-result`
+
+The gap is the lesson. The flock was restoring an order that had been lost: the committed few pushed towards agreement on anything, and the scattered flock had no rival agreement to defend. The people were overturning an order they had: the committed few pushed against a convention everyone else shared and kept rewarding. Restoring and overturning are different problems, and the theory's grammar has a word for the difference, the depth of the basin the system sits in. A fragmented flock sits on a plateau; an established convention sits in a valley. A language, in this reading, is a deep valley, which is why it is so hard to change by insistence, and why a committed minority that changes it must be large `interpretive`.
+
 # Reading The Geographic Somatic Field
 
 *The Geographic Somatic Field* should be read as the volume's spatial anchor. Its central move is to take the Green's-function language from the USF architecture and ask what it looks like when the substrate is a human landscape rather than a nervous system. The Thames Valley becomes a bounded corridor; dialect variants become propagating states; transport nodes and class prestige become coupling and threshold parameters. For social scientists, this is not a proof that dialect is literally a physical wave. It is a proposal for modelling diffusion through geography with explicit boundary conditions `open-hypothesis`.
@@ -593,6 +611,8 @@ Society is not a pendulum clock, a flock, a magnet, or a neural network. It is m
 | Double empathy (a mutual mismatch, not a one-sided deficit) fits the dyadic operator for timing; for meaning it is not yet modelled. | `open-hypothesis` | This volume; Milton 2012; [T]-Theory: Rewiring |
 | A valid social extension requires independent operationalisation of variables such as trust, rapport, and coupling. | `open-hypothesis` | This volume |
 | A plural-method research programme is required: sensors, surveys, networks, experiments, ethnography, and history. | `interpretive` | This volume |
+| In improvised movement (32 pairs), synchrony and the rise in positive affect correlate negatively (rho -0.28; -0.40 among non-autistic pairs): coupling did not raise rapport (N1-N3 refuted). | `empirical-result` | `SocialScience.RapportJudge` |
+| In Centola et al.'s convention experiment, 17-21% committed failed and 25-31% overturned the convention (L2, L3 hold): the flock's 4% does not transfer to people (L1 refuted); overturning a convention is not restoring a lost order. | `empirical-result` | `SocialScience.ConventionsJudge` |
 
 ## The ledger against the model {.unnumbered}
 

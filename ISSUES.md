@@ -6563,7 +6563,7 @@ question again; small edits trigger none.
 | Clinical Psychology | 18,400 | 0 | (the Trauma volume) kick-off 13 Dec (ISS-176): EMDR load-and-restore (pre-verbal, C-PTSD, DBR arms) in the memory network; the return of fear; polyvagal positive with its limits (Porges 2025), in Lean |
 | Psychiatry and ASD | 17,700 | 0 | kick-off 13 Dec (ISS-176): double empathy on open data (fallback: the ballroom mechanism), E/I balance and the EEG slope, framed as difference; contested theories in Lean |
 | Music and Arts | 17,900 | 0 | kick-off 13 Dec: tests on BRECVEMA as dynamics and composition as attractor traversal (the author's two musts), more if possible, both in the DSL; the 71 chat threads swept |
-| Social Science | 17,500 | 6 | kick-off 13 Dec: tests on language and conventions (the author's most important) and non-verbal communication; both theories in the DSL |
+| Social Science | 18,200 | 6 | kick-off 13 Dec: tests on language and conventions (the author's most important) and non-verbal communication; both theories in the DSL |
 | Law | 17,700 | 6 | kick-off 13 Dec: law from OpenCyc (opencyc/OpenCycNative) trimmed to a T-T subset; von Hirsch's proportionality in the DSL; real sentencing scales plugged in and checked |
 | PPE | 16,900 | 7 | kick-off 13 Dec (defaults): Arrow in Lean and what the landscape drops; legitimacy as a basin (WGI, CC BY 4.0) in the DSL; collective action; reuses Law's OpenCyc law subset |
 | Economics | 16,300 | 6 | kick-off 13 Dec: potential games as Hopfield in Lean; markets near criticality on open data; mechanism design in the DSL; the equity default swap (the author's curve ball) |
@@ -15221,6 +15221,9 @@ as for every document. One book first, read by the author, then the rest.
       25% tips. L3: no trial tips below 20% committed (people need at least five times the flock's share). Script
       books/T-Theory/social-science/conventions.py writes TTLib/Books/SocialScience/Conventions.lean; the judge
       ConventionsJudge.lean.
+      (14 Dec, Copilot) Judged (ConventionsJudge.lean): L1 REFUTED (17-21% committed failed in five trials); L2, L3 HOLD
+      (25-31% tipped, 70-100% adoption). Overturning a convention is not restoring a lost order. Book: "A committed
+      minority, tested on people" (Language Between People), three paragraphs and a ledger row.
 - [ ] Social Science: non-verbal communication and rapport, REGISTERED (14 Dec, Copilot, before the questionnaire values
       are read). Schnitzler, Perla and Korn's whole-body synchrony (as the ASD test; OSF pvgwe; the author: "just use
       it"): per dyad, the observed synchrony (the ASD test's measure) and the dyad's mean change in positive affect,
@@ -15229,6 +15232,9 @@ as for every document. One book first, read by the author, then the rest.
       positive-affect change is positive. N2: rho at least 0.3. N3 (by kind): within the non-autistic dyads alone, rho
       positive. Script books/T-Theory/social-science/synchrony_affect.py writes TTLib/Books/SocialScience/Rapport.lean;
       the judge RapportJudge.lean.
+      (14 Dec, Copilot) Judged (RapportJudge.lean; t0, t1 taken as before and after): N1-N3 REFUTED (rho -0.284 over 32
+      dyads, -0.396 over 11 non-autistic): the more in step, the less positive affect gained. Book: "Synchrony and
+      rapport, tested" (Synchronisation, Rapport, and Interpersonal Fields), three paragraphs and a ledger row.
 - [ ] Law, the kick-off (13 Dec 22:05, the author: "way out on the edge of my comfort zone, happy to default ... we now
       have a pretty good model in lean ... model law, which we will massively already have in opencyc, and trim to a
       usable T-T subset ... then do the same as the others, by plugging in different laws ... eg ... proportionality in
