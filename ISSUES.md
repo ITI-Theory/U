@@ -15448,6 +15448,18 @@ in real time in the browser. Steps, each its own commit and verdict:
       unchanged but on the grid 8, 16, 32, 64, 128, 256 (a factor N_p from 3b's); trials as before. The script with
       readout u and the corrected normalisation writes TTLib/Books/Neuroscience/MemoryRunH.lean; the judge
       MemoryHJudge.lean. If 3c fails too, the book says the memory layer as built does not work, and why.
+      (13 Dec 13:2x, Copilot) Judged (MemoryHJudge.lean): W6, W7 REFUTED: kappa 64; recall 22/100 (M = 6), 0/100
+      cold and hot (M = 9). The memory layer as built does not recall: the calibration's least strength leaves shallow
+      valleys.
+      REGISTERED (13 Dec 13:3x, Copilot, after 3c and because of it, the author's yes at 13:26; labelled so). Step 3d,
+      memory with a margin, and coexistence. As 3c (Hopfield's normalisation, readout through u) but kappa is the
+      smallest of 64, 96, 128, 192, 256, 384, 512 at which one stored pattern, imposed as before, keeps an overlap of at
+      least 0.9 throughout 2 s with the cold noise (T0) in 5 of 5 seeded runs; none: W6, W7 fail. W6, W7 as before.
+      Coexistence (rhythm and memory at once): the nonlinear sheet with six patterns stored at that kappa, from rest
+      (no cue), cold noise, 65 s (5 discarded), the EEG through the electrode as in step 2; W1, W2, W3, W5 by the
+      chapters' methods on the 60 s; W4' with the data's eyes-open setting (OpenFit), the same measure. The script
+      sheet_memory.py, mode m, writes TTLib/Books/Neuroscience/MemoryRunM.lean (a Memory and a Sheet); the judge
+      MemoryMJudge.lean.
 - [ ] 4. The folded sheet: a cortical surface whose licence allows release (to check before use), the cotangent
       Laplacian; the USM scene thinking-brain in WebGPU (W9).
 - [ ] 5. Verdicts in Lean, the book sections (Neuroscience, Computing), the monitor's decision.
