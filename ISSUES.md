@@ -15087,6 +15087,18 @@ as for every document. One book first, read by the author, then the rest.
       the lowest temperatures (n = 256); a zero-probability move now adds nothing (method unchanged). Book: "The tall
       thin barrier, tested", in The Stronger Baseline; the quantum paper's Tested Since gains a bullet. Next rivals on
       the wide spike: fast (diabatic) spin-vector dynamics, quantum Monte Carlo of the anneal.
+      REGISTERED (13 Dec 10:2x, Copilot, before any code is written; the swarm paper's protocol, "a single matrix-vector
+      multiply: O(N^2) cost", against the stronger baseline numerical analysis has for dense kernel matrices,
+      hierarchical (H-) matrices: blocks between well-separated clusters have low numerical rank, so the product costs
+      about O(r N log N)). Computer Science, does the propagator step need N^2? The paper's kernel G_ij = e^(-d_ij)
+      (unit: the kernel's range). Two cubes of side 2, points uniform in each (seed 0), m = 64, 256, 1024, 4096 per
+      cube: well separated (centres 4 apart, a gap of 2) or touching (centres 2 apart). The epsilon-rank of the m x m
+      block between them: the number of singular values at least 1e-6 times the largest. H1 (far blocks are low rank):
+      separated, the rank at most 40 at every m and rank(4096) - rank(64) at most 10. H2 (near blocks are not):
+      touching, rank(4096) at least rank(64) + 20. H3, a check: for separated m = 4096, the block truncated to its
+      epsilon-rank reproduces the block's product with a random vector to a relative error at most 1e-5. The script
+      books/T-Theory/computer-science/kernel_rank.py writes TTLib/Books/ComputerScience/KernelRank.lean; the verdicts
+      Lean's (KernelRankJudge.lean); a failed one reported as failed.
 - [ ] Formal Mathematics (from 12 Dec 21:3x; 13,400 own words, six Reading stubs). The book-gaps step: the chats
       (29 pending threads; the book predates TTLib: federated-to-one, books-as-dts, readable-model and equations are
       TTLib's claims, ledgers and {{Eq}} now, its own open route 5; diagnosis-proof to the clinical books; the rest
