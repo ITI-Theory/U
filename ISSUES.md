@@ -14990,6 +14990,21 @@ as for every document. One book first, read by the author, then the rest.
       runs), >= 0.9 in 57. What holds (cNoDirection): no consistent direction; the simple fit's 19 of 30 steeper does
       not survive the parameterisation. Book: "The slope, parameterised", in The Temperature With the Eyes Open; the
       evidence ledger's row qualified. Next: one state against a measured arousal.
+      REGISTERED (13 Dec 09:5x, Copilot, before any code is written; only the database's description read; the alpha
+      chapter's own next step: "a somatic memory of seconds to minutes would need an oscillation below 0.1 Hz with a
+      line narrower than a tenth of a hertz ... tested the same way on recordings long enough to resolve them").
+      Neuroscience, the memory in the body's slow rhythm. PhysioNet Fantasia (Iyengar et al. 1996): 40 healthy adults,
+      20 young and 20 elderly, two hours supine at rest, beat annotations. Per record: RR intervals between consecutive
+      normal beats; an RR dropped if outside 0.3-2.0 s or more than 20% from the median of its 11 neighbours; heart rate
+      60/RR at each beat, interpolated linearly at 4 Hz, mean removed; Welch, 256 s Hann windows, half overlapping.
+      The LF line (the 0.1 Hz baroreflex rhythm): on 0.02-0.15 Hz, a power-law background plus a Lorentzian (centre
+      0.04-0.15 Hz, FWHM 0.004-0.2 Hz), and the same background plus a Gaussian, each by least squares; a peak if the
+      Lorentzian's height is at least the background at its centre; tau_m = 1/(pi FWHM), as in the alpha chapter.
+      M1 (a damped oscillator): the Lorentzian's residual smaller in at least two thirds of the records with a peak.
+      M2 (the paper's floor, seconds): the median tau_m at least 1 s. M3 (its upper reach, minutes): the median tau_m at
+      least 60 s. M4, a check: a peak in at least 27 of the 40. The script
+      books/T-Theory/neuroscience/hrv_linewidth.py writes TTLib/Books/Neuroscience/SlowLine.lean; the verdicts Lean's
+      (SlowLineJudge.lean); a failed one reported as failed.
 - [x] Computer Science, H-AL's review (13 Dec 05:5x; answers private, Me/notebooklm/hal-answers/2026-12-13-computer-
       science-q1..q4.md; source 5bc3fc2b). Q1: The Stronger Baseline accurate and disciplined; findings checked: the
       synthesis paper's Tested Since lacked the stronger baseline: added (and the phantom jam, so the poles bullet says
