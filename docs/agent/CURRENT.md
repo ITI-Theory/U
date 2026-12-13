@@ -31,6 +31,10 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   a Crowd Becomes a Medium" (the Hajj). Re-checks of Formal Mathematics and Complex Systems under way. Penrose 30-34:
   the cold login works but the asks are rejected; likely the conversation is too large: `--new --yes` (deletes the
   conversation) waits for the author's word.
+- **13 Dec 08:xx:** both re-checks triaged (ISS-176). Formal Mathematics: all eight review items dealt with; the
+  named weakness is route 2 (distributional Green pair); HAL's "unconstrained G" came from the book's own stale
+  sentence, now brought up to 9 Dec. Complex Systems: the fold is one grid point (h = 1.1), said so; "They stay blocks"
+  softened. Next: the crowd test (CS), Reading stubs (FM), then 30k for all four.
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
