@@ -343,6 +343,31 @@ What remains open is the identification. The theorem is about phases on a ring; 
 | Protection is a barrier, not an absolute: a phase slip crosses it, thermally as well as by tunnelling. | `derived-under-assumptions` | Kosterlitz and Thouless; Langer and Ambegaokar |
 | An emotional state's winding needs a defined carrier of phases before the theorem applies to it. | `interpretive` | this chapter |
 
+# Axioms as Hypotheses
+
+The kernel census found forty declarations resting on twenty-two of the programme's own axioms (What the Kernel Trusts). A reviewer who knows how Mathlib is written asked the natural next question: why are these axioms at all? Mathlib states almost nothing as an axiom. A theorem about groups does not assume that some particular object is a group; it takes the group structure as a hypothesis, `[Group G]`, and holds for every object that supplies one. The programme's `FieldAxioms.lean` does the opposite. It declares opaque types and asserts facts about them globally, so every declaration that touches them inherits the assertion, and nothing can test it. `interpretive`
+
+The difference is not style. A global axiom is trusted everywhere and examined nowhere. If it is inconsistent, every statement becomes provable, and the kernel cannot tell. A hypothesis is a class, a structure of assumptions that something may or may not satisfy. If it is inconsistent, nothing satisfies it, and theorems stated under it are vacuous but harmless; the damage stays inside, exactly as a contradictory OpenCyc microtheory stays inside its class (The Library the Book Asked For). The library already works this way for its own judges. Every registered test's verdict reads "kernel-verified in `Recorded`": the claim holds given the record the script wrote, and the class names that dependence instead of hiding it. `kernel-verified`
+
+`TTLib.Books.FormalMathematics.Hypotheses` takes THERAPY-2, the axiom that a state with non-zero winding cannot be unwound by smooth processes, and recasts it. A frame is anything with states, a winding number and a relation saying which moves are smooth. `Protected F` is the hypothesis that chains of smooth moves keep the winding. Three things then become checkable. The axiom's statement is a theorem about every protected frame: if a state's winding is not zero, no chain of smooth moves reaches zero winding (`unwinding_impossible`). The hypothesis is consistent, because a model satisfies it: the loops of phases of the winding chapter, with smoothness meaning every move and every step under a quarter turn (`loopFrame`, by `chain_preserves`). And the hypothesis says something, because a frame fails it: the same loops with every move counted smooth, where the loop once round the clock reaches the flat loop in a single move (`anyFrame_not_protected`). An axiom gives none of the three. `kernel-verified`
+
+The recast also changes what the clinical sentence would have to show. As an axiom, THERAPY-2 says that trauma is topologically protected. As a hypothesis, it says: if a person's affective state can be given a frame, a winding and a notion of smooth change such that `Protected` holds, then smooth interventions cannot resolve non-zero winding. The burden moves to where it belongs, to exhibiting the frame and checking the hypothesis on it, which is a question about data and definitions rather than about belief. The winding chapter showed what the check would involve, and that protection is a barrier rather than an absolute; the hypothesis form says precisely which part is mathematics and which part is a claim about people. `interpretive`
+
+The same recast applies to each of the twenty-two axioms the books rest on, and doing it would make the census's K2 hold in its letter: no declaration would rest on anything but Lean's three axioms, and every programme assumption would appear as a class in the state of the claims that use it. `FieldAxioms.lean` would stay as the record of what was once assumed. This is the next step for the library, and it is mechanical once each axiom's frame is named. `open-hypothesis`
+
+## The ledger and the blueprint
+
+The review also pointed at the standard tool of large formalisation projects, the Lean blueprint (Patrick Massot's leanblueprint), used by the polynomial Freiman–Ruzsa and Fermat's Last Theorem projects among others. A blueprint is a LaTeX document whose statements are linked to Lean declarations; it draws the dependency graph and colours each node by its state, stated, proved, or proved with all its dependencies. The programme's claim ledger is a cousin built for a different job. A blueprint serves a proof that is known to exist and is being written down; its nodes are mathematics, and a node does not become false. The ledger serves a programme whose claims are partly mathematics, partly simulation, partly measurement and partly interpretation, and some of whose claims turn out false: its states include refuted, and its `#labels` sets each document's own label against the state the kernel computes. What the ledger lacks is the blueprint's picture. Exporting the ledger as a blueprint-shaped graph, with the refuted and the open coloured as such, would give readers the familiar view of an unfamiliar kind of project. `open-hypothesis`
+
+## Ledger
+
+| Claim | Label | Source |
+|---|---|---|
+| THERAPY-2 recast as a hypothesis: its consequence holds on every frame satisfying it; a model satisfies it; a counter-model fails it. | `kernel-verified` | `Hypotheses.cHypothesis` |
+| A global axiom is trusted everywhere and testable nowhere; a hypothesis class confines an inconsistency to itself. | `interpretive` | this chapter |
+| Recasting all twenty-two programme axioms would make K2 hold in its letter. | `open-hypothesis` | the census; `FieldAxioms.lean` |
+| The claim ledger differs from a Lean blueprint by carrying refuted and non-mathematical claims; a blueprint-shaped export is a next step. | `open-hypothesis` | this chapter |
+
 # Proof Status as Mathematical Content
 
 The formal proof status is not an administrative detail appended to the science. In this repository it is itself mathematical content. The same English phrase can name at least five different proof situations: a definitional equality, an elementary arithmetic theorem, an imported library theorem, an axiom, or an unfinished proof. A reader who collapses those situations will misunderstand the programme even if every formula is copied correctly.
@@ -723,6 +748,7 @@ The book's answer to its title is therefore austere. There is not yet a complete
 | The transpose of a stochastic process need not be stochastic; its reversal against a positive stationary state is stochastic and undoes itself. | `kernel-verified` | `TTLib.Books.FormalMathematics.Rosetta` |
 | Two coupled 16-dimensional systems live on a 32-dimensional direct sum, not a 256-dimensional tensor product. | `kernel-verified` | `TTLib.Books.FormalMathematics.Rosetta` |
 | For every finite graph and every $k^2>0$, Mathlib's graph Laplacian plus $k^2$ has a Green matrix; with no mass there is none. | `kernel-verified` | `TTLib.Books.FormalMathematics.Network` |
+| THERAPY-2 recast as a hypothesis on a frame is consistent (the loops of phases satisfy it) and non-trivial (the same loops with every move smooth do not), and its statement follows from it. | `kernel-verified` | `TTLib.Books.FormalMathematics.Hypotheses` |
 | The ring operator is exactly Mathlib's cycle graph's Laplacian plus $k^2$ on three or more sites. | `kernel-verified` | `TTLib.Books.FormalMathematics.Network` |
 | A closed loop of phases on a clock of $m$ ticks turns a whole number of times. | `kernel-verified` | `TTLib.Books.FormalMathematics.Winding` |
 | Chains of deformations keeping every move and every step under a quarter turn preserve a loop's winding; once round eight ticks cannot be smoothed flat. | `kernel-verified` | `TTLib.Books.FormalMathematics.Winding` |
