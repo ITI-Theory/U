@@ -4106,6 +4106,10 @@ other work.
 
 ### To decide
 
+- [ ] (ISS-176, PPE; 15 Dec) ARROW'S THEOREM in TTLib: a clean Lean 4 proof exists (github.com/ChihChengLiang/arrow,
+      Apache-2.0, one 17.6 KB file, no sorry). docs/LEAN.md says libraries are imported, never copied; TTLib's closure
+      allows only Mathlib, Physlib, std. Choose: (a) a lake dependency, (b) vendor the file with its licence and
+      header, (c) our own proof. Until then `SocialChoice.arrow` is open; the landscape-sum results are proved.
 - [ ] (ISS-171, ISS-172; 11 Dec, after the release) STEAM and GOOGLE PLAY accounts when you choose to go ahead:
       Steamworks (the $100 fee, identity and tax, then a month's wait and two weeks of Coming Soon) and the Google Play
       developer account ($25, then 12 testers for 14 days). Nothing to do before Monday.
