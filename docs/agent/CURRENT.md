@@ -87,6 +87,13 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   raise the price). ISS-180 step 4a, the folded sheet (BodyParts3D left hemisphere, cotangent eigenmodes): W1-W3,
   W5, W8, W4' hold; F1 (peak moves 0.31 Hz) and G2 (Weyl 25%; area twice a hemisphere's) refuted. Next: a cleaner
   cortical surface (licence first), 4b memory on the fold, 4c the browser (W9); Law's specific case.
+- **13 Dec evening:** 4a' (the MNI template's cortex: G2 holds, rhythms hold); 4c, W9 in the browser: patch by
+  patch on WebGPU 66.5 s a simulated second (W9 refuted: the mesh's explicit step), in the 200 modes on the CPU 404 ms
+  (W9' holds, patches shown not simulated). Diagnostics: one minute's peak scatters up to 0.9 Hz, so the F1/B2 bars
+  were too tight and "folding raises the peak" is withdrawn (analytic: 9.92 flat, 9.84 folded). FM: A Verdict in
+  the Kernel (25,100). Ideas noted: ballroom and language (ISS-176), modes API and rubber gut (ISS-180), 3D H-AL
+  with the user's heartbeat (ISS-167). Ask the author before GPU timings. Next: books to 30k (CS 19,400, Neuro
+  21,400, FM 25,100, CS-complex 26,600); 4b memory on the fold; the scene.
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
