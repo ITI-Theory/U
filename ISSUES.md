@@ -14805,6 +14805,28 @@ as for every document. One book first, read by the author, then the rest.
       jam at h = 1.1 (margin -0.03), nowhere else on the stable side; no overtaking. The registration said "kicked back"
       but gave the effect, "its headway to the car ahead nearly closed": the code did the effect (displaced forward).
       Book: "The Phantom Jam", after The Threshold as a Pole; Scene tag phantom-jam (THE RING ROAD).
+      REGISTERED (13 Dec 09:xx, Copilot, before any analysis code; only the data's format read: runs, walkers, ring
+      length, frame rate). Complex Systems, the crowd test's first question (chapter "When a Crowd Becomes a Medium"):
+      does stop-and-go in people start where the measured even flow loses linear stability, as on the ring road? Data:
+      Juelich BaSiGo single-file experiment (DOI 10.34735/ped.2013.7; Ziemer, Seyfried, Schadschneider 2016): walkers
+      on an oval ring of centre length 26.5 m, width 1 m, six runs with N = 15, 30, 47, 52, 55, 59, tracked at 16 fps
+      (HDF5, cached in bld/data/basigo). Method: each position projected onto the ring's centre line (midway between
+      its walls) as arc length s, scaled to 26.5 m; only frames with every walker tracked; the first 10 s dropped; v
+      the centred difference of unwrapped s over +-8 frames (1 s), dv/dt the same of v; headway h the arc distance to
+      the walker ahead. The even flow's model, fitted on all runs pooled, each run weighted equally: V(h) = v0
+      (tanh((h - hc)/w) + tanh(hc/w)) by least squares of v on h; then a by least squares through the origin of dv/dt on
+      V(h) - v. Run r's linear margin m_r = 2 V'(hbar_r) cos^2(pi/N_r) - a, hbar_r = 26.5/N_r (the ring-road chapter's
+      criterion; positive: the even flow is linearly unstable). Observed stop-and-go in run r: at least 5% of
+      walker-frames slower than 0.1 m/s and at least 5% faster than 0.3 m/s. W1 (the pole, in people): the sign of
+      m_r matches observed stop-and-go in at least 5 of the 6 runs, with at least one run predicted on each side (if
+      all six fall on one side, W1 fails: no test). W2 (the fitted model reproduces it): the fitted model simulated on
+      each run's ring (N_r walkers, 26.5 m; RK4, dt 0.05 s, 300 s; from even flow, one walker moved forward by 1% of
+      its headway; judged on the last 100 s sampled at 16 Hz by the same criterion) gives stop-and-go in the same runs
+      as observed, at least 5 of 6. W3, a check on the projection: in each run the walkers' order along the ring
+      changes in fewer than 1% of the frames used. The chapter's second question (heavy-tailed bursts in a turbulent
+      crowd) is not tested: a single file does not become turbulent; it stays open. The script
+      books/T-Theory/complex-systems/crowd_singlefile.py writes TTLib/Books/ComplexSystems/Crowd.lean; the verdicts
+      Lean's (CrowdJudge.lean); a failed one reported as failed.
 - [x] Complex Systems, H-AL's re-check (13 Dec 01:4x; answers private, Me/notebooklm/hal-answers/2026-12-13-complex-
       systems-recheck-q1/q2.md; source 802d12c9). Q2: all five findings of the 12 Dec review dealt with. Q1, triaged:
       (a) "irrelevant ... would do" overstated: reworded (a one-parameter fit's decay, not a flow; what "irrelevant"
