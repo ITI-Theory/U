@@ -10,6 +10,7 @@ import TTLib.Papers.P10
 import TTLib.Papers.P13
 import TTLib.Papers.P18
 import TTLib.Books.Neuroscience.LinewidthJudge
+import TTLib.Books.Neuroscience.ArousalJudge
 
 /-!
 # Neuroscience · the Fractal Thesis's book
@@ -19,7 +20,8 @@ books' common claims; open rows are readings, hypotheses and sourced facts the m
 record.
 
 Source: `books/T-Theory/neuroscience/book-neuroscience.md`. Includes: P5, P13, P18, P1, P10. Its own tests:
-`Neuroscience.LinewidthJudge` (the memory timescale from the EEG alpha linewidth, PhysioNet EEGMMIDB), registered
+`Neuroscience.LinewidthJudge` (the memory timescale from the EEG alpha linewidth, PhysioNet EEGMMIDB),
+`Neuroscience.ArousalJudge` (the field's temperature with the eyes open: aperiodic slope and linewidth), registered
 before it was judged (ISS-176).
 -/
 
@@ -193,13 +195,14 @@ def ledger : List (List Label × Claim) :=
    ([openHypothesis], c19),
    ([interpretive], c20),
    ([empiricalResult], LinewidthJudge.cE1),
-   ([empiricalResult], LinewidthJudge.cBelowSecond)]
+   ([empiricalResult], LinewidthJudge.cBelowSecond),
+   ([empiricalResult], ArousalJudge.cSteeper)]
 
 #labels ledger
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ [LinewidthJudge.cE2, LinewidthJudge.cE3] ++ Papers.P5.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P1.claims ++ Papers.P10.claims
+  ledger.map (·.2) ++ [LinewidthJudge.cE2, LinewidthJudge.cE3, ArousalJudge.cA1, ArousalJudge.cA2, ArousalJudge.cA3] ++ Papers.P5.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P1.claims ++ Papers.P10.claims
 
 #status claims
 

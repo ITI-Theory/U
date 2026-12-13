@@ -14923,6 +14923,12 @@ as for every document. One book first, read by the author, then the rest.
       a peak in both runs. A3, a check: alpha power (the Lorentzian's height) is lower eyes open in at least 90% of the
       subjects with a peak in both (the Berger effect). The script books/T-Theory/neuroscience/eeg_arousal.py writes
       TTLib/Books/Neuroscience/Arousal.lean; the verdicts Lean's (ArousalJudge.lean); a failed one reported as failed.
+      (13 Dec 07:0x, Copilot) Judged (ArousalJudge.lean): A1, A2, A3 all REFUTED. chi smaller eyes open in 11 of 30
+      (steeper in 19); peak in both runs 18, broader open 11 (my hand count said 10; Lean's #eval said 11, the claim
+      corrected before it built); Berger check 16 of 18 (two eyes-open fits on narrow spikes). Caveats in the book: the
+      closed-eye alpha tail can flatten the closed slope (specparam would separate); the assumption "eyes open = more
+      aroused" may be the weak link: next, one state against a measured arousal (heart rate, skin conductance).
+      Book: "The Temperature With the Eyes Open".
 - [x] Computer Science, H-AL's review (13 Dec 05:5x; answers private, Me/notebooklm/hal-answers/2026-12-13-computer-
       science-q1..q4.md; source 5bc3fc2b). Q1: The Stronger Baseline accurate and disciplined; findings checked: the
       synthesis paper's Tested Since lacked the stronger baseline: added (and the phantom jam, so the poles bullet says

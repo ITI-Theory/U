@@ -268,6 +268,26 @@ Two cautions belong beside the numbers. A Lorentzian fitting better than a Gauss
 | The memory timescale the paper's formula gives from the alpha linewidth is 0.09 to 0.85 s, median 0.29 s; E2 (at least 1 s) refuted. | `empirical-result` | `Neuroscience.LinewidthJudge` |
 | A somatic memory of seconds to minutes would need an oscillation below 0.1 Hz with a line narrower than a tenth of a hertz. | `derived-under-assumptions` | $\tau_m = 1/(\pi\,\mathrm{FWHM})$ |
 
+# The Temperature With the Eyes Open
+
+The field-modulated network's central idea is that the body sets the brain's temperature. Its effective temperature is a baseline plus a term in the limbic field, so a more aroused organism runs hotter (`stress_raises_temp`). The book's review pointed at the obvious place to look for that temperature in an EEG: the aperiodic part of the spectrum, the $1/f$ background beneath the oscillations, whose slope is widely read as a sign of the balance between excitation and inhibition. A hotter, more excitable cortex should show a flatter background; and if temperature also shortens memory, its lines should be broader. The simplest contrast between two resting states of different arousal is in the same PhysioNet database as the last chapter: each subject was recorded for a minute with the eyes open, then for a minute with them closed. The test was registered before any code was written (ISSUES.md, ISS-176), with the assumption it rests on stated: the eyes-open state is the more aroused. `open-hypothesis`
+
+The same thirty subjects, the same electrode and the same spectra. The aperiodic exponent $\chi$ is minus the slope of the power law fitted below and above the alpha band; the alpha line is fitted as before wherever the peak rule finds one. Three outcomes were registered. A1, flatter when open: $\chi$ smaller with the eyes open in at least two thirds of the subjects. A2, broader when open: the line wider with the eyes open in at least two thirds of those with a peak in both runs. A3, a check: alpha weaker with the eyes open, the oldest result in the EEG, in at least nine in ten of them.
+
+None of the three holds. The background was flatter with the eyes open in 11 of the 30 subjects and steeper in 19, the opposite of the prediction. The alpha peak was found in both runs in 18 subjects; the line was broader with the eyes open in 11 of them, short of the two thirds. And the check failed narrowly: alpha was weaker with the eyes open in 16 of the 18, not the 17 required, because in two subjects the eyes-open fit locked onto a narrow spike rather than a line (one has a width of a tenth of a hertz). The judge (`Neuroscience.Arousal`, `Neuroscience.ArousalJudge`) refutes A1, A2 and A3 `empirical-result`.
+
+A failed check is a finding about the method before it is one about the brain. With the eyes open the alpha peak is small and the fit finds what it can, so A2's eleven of eighteen says little either way. A1 is more robust, since it needs no peak, but it has a known weak point: with the eyes closed a strong alpha tail can lift the background fit's upper flank and flatten the closed-eye slope, which would push the result in exactly the direction seen. Separating the two is the job of a dedicated method, the parameterisation of the spectrum into a periodic and an aperiodic part (specparam), and of more channels than one. Until that is done the result is this: by the simple fit, opening the eyes steepens the background in most subjects, and the programme's hotter-when-aroused reading of the slope is not supported `derived-under-assumptions`.
+
+What would rescue the reading is an independent measure that the eyes-open state is the hotter one. The registration assumed it, and the assumption may be the weak link: opening the eyes changes what the cortex is doing, not only how excited it is. A cleaner test would compare one state at two levels of a measured arousal, heart rate or skin conductance recorded alongside the EEG, and register the slope's change against it. That is the version to run next `open-hypothesis`.
+
+## Ledger
+
+| Claim | Label | Source |
+|---|---|---|
+| With the eyes open the aperiodic EEG background is steeper, not flatter, in 19 of 30 subjects (simple power-law fit at Oz); A1 refuted. | `empirical-result` | `Neuroscience.ArousalJudge` |
+| The eyes-open alpha line is broader in 11 of 18; A2 refuted; the Berger check fails narrowly (16 of 18) on two spike fits. | `empirical-result` | `Neuroscience.ArousalJudge` |
+| The slope result may be partly the closed-eye alpha tail lifting the fit's upper flank; specparam would separate them. | `derived-under-assumptions` | this chapter |
+
 # What the Papers Contribute
 
 Five papers carry this book's argument and are printed at the end, in their own voice. This chapter reads each for a neuroscientist: what it offers, what it assumes, and, where this book has tested it since, what the test found.
@@ -363,6 +383,7 @@ The electromagnetic nervous system is therefore a proposal about scale. A neuron
 | Field neuroscience should be tested by response functions, perturbation recovery, and multimodal prediction. | `open-hypothesis` | This volume's research programme |
 | The programme can fail if field variables add no predictive power beyond standard models. | `interpretive` | Falsification discipline of this volume |
 | The alpha line of thirty resting EEGs is a damped oscillator's in 21; the memory timescale it gives by the temporal-dynamics paper's formula is 0.09 to 0.85 s (median 0.29 s), not seconds to minutes. E1, E3 hold; E2 refuted. | `empirical-result` | The Memory in the Alpha Line; `Neuroscience.LinewidthJudge` |
+| Opening the eyes steepens the EEG's aperiodic background in 19 of 30 subjects rather than flattening it as the FM-HN's hotter-when-aroused reading predicts; A1-A3 refuted (the Berger check narrowly, on two spike fits). | `empirical-result` | The Temperature With the Eyes Open; `Neuroscience.ArousalJudge` |
 
 ## The ledger against the model {.unnumbered}
 
