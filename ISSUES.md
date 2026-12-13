@@ -14894,6 +14894,20 @@ as for every document. One book first, read by the author, then the rest.
       even with per-run a every margin is positive, largest at N = 30, where nobody stops. Next registration: the full
       velocity difference model (Jiang, Wu, Zhu 2001) with the lag measured. Book: "The single file, tested", in "When a
       Crowd Becomes a Medium"; Future Work.
+      REGISTERED (14 Dec 00:4x, Copilot, after W1-W3 and because of them; the data seen then, nothing new computed). The
+      full velocity difference model (FVD; Jiang, Wu and Zhu 2001): dv/dt = a (V(h) - v) + lam (v_ahead - v). Same data,
+      preprocessing and pooled even-flow fit V(h) as crowd_singlefile.py; a and lam by least squares through the origin
+      of dv/dt on (V(h) - v, v_ahead - v), pooled, each run weighted equally (no lag: the 0.7-0.9 s lag is not in the
+      model; a lag would be its own registration). The linear criterion on a ring of N (derived, 14 Dec, for mode
+      theta = 2 pi/N, c = 1 - cos theta; it reduces to the OV chapter's 2 V' cos^2(pi/N) > a at lam = 0 and to FVD's
+      long-wave V' > a/2 + lam as N grows): margin m_r = a (2 - c) V'(hbar_r) - a^2 - a lam (2 + c) - 2 lam^2 c,
+      positive: the even flow unstable. Observed stop-and-go, REVISED after W1 because no run met the first criterion
+      (labelled so): at least 10% of walker-frames slower than 0.1 m/s (from the record: N = 52-59 yes, N <= 47 no).
+      F1: a > 0 and lam >= 0 (relaxation towards V; the leader pulls). F2: the sign of m_r matches observed stop-and-go in
+      at least 5 of 6 runs, at least one run predicted on each side. F3: the fitted FVD simulated as W2 (RK4, dt 0.05 s,
+      300 s, the last 100 s at 16 Hz) gives stop-and-go by the same criterion in the same runs as observed, at least 5
+      of 6. Script books/T-Theory/complex-systems/crowd_fvd.py writes TTLib/Books/ComplexSystems/CrowdFvd.lean; judge
+      CrowdFvdJudge.lean.
 - [x] Complex Systems, H-AL's re-check (13 Dec 01:4x; answers private, Me/notebooklm/hal-answers/2026-12-13-complex-
       systems-recheck-q1/q2.md; source 802d12c9). Q2: all five findings of the 12 Dec review dealt with. Q1, triaged:
       (a) "irrelevant ... would do" overstated: reworded (a one-parameter fit's decay, not a flow; what "irrelevant"
