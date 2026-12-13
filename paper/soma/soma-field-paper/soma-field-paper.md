@@ -2458,6 +2458,13 @@ product $\otimes$: two separate wires carrying independent information, processe
 parallel. The distinction between the product and sequential composition is categorical,
 not merely notational.
 
+Which monoidal product depends on the model. In the classical field, where a state is a real
+vector of mechanism activations, two co-occurring states combine by the direct sum: dimensions
+add (8 + 8), and the joint state is always a pair of states. The Kronecker tensor, in which
+dimensions multiply (8 × 8) and joint states need not be pairs, belongs to the quantum dyadic
+field, where entanglement is possible. The Formal Mathematics volume checks the classical case in
+Lean (`TTLib.Books.FormalMathematics.Rosetta`, its chapter "The Rosetta Stone, Taken at Its Word").
+
 ```
   Tensor product (co-occurring, independent):
 

@@ -75,7 +75,18 @@ def formalMathematics : Spec :=
     ["Lean", "proof", "theorem", "axiom", "sorry", "type theory", "HoTT", "category", "Mathlib", "kernel",
     "dependent type", "topolog", "homotop", "isomorph", "formalis", "formaliz"]⟩
 
-def books : List Spec := [geophysics, physics, philosophy, complexSystems, musicArts, formalMathematics]
+def computerScience : Spec :=
+  ⟨"Computer Science", ["VSCodePlugin", "Lake", "Engineering"], ["algorithm", "compiler", "automat", "Turing",
+    "lambda", "type theory", "DSL", "neural net", "quantum comput", "qubit", "circuit", "logic gate", "complexity",
+    "machine learning", "transformer", "string diagram", "process calcul", "state machine", "Hopfield"]⟩
+
+def neuroscience : Spec :=
+  ⟨"Neuroscience", [], ["neuro", "brain", "cortex", "limbic", "amygdala", "thalamus", "interocept", "vagus", "vagal",
+    "EEG", "fMRI", "neuron", "synap", "dopamin", "Hopfield", "predictive", "Friston", "Damasio", "heart rate", "HRV",
+    "prefrontal", "insula", "hippocamp"]⟩
+
+def books : List Spec :=
+  [geophysics, physics, philosophy, complexSystems, musicArts, formalMathematics, computerScience, neuroscience]
 
 /-- The acceptance test: the author's helicopter orchestra (5 Jun 2026), queued and in no book, is found for the music
     book without being looked for. -/
