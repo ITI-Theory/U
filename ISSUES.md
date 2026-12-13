@@ -15620,4 +15620,21 @@ in real time in the browser. Steps, each its own commit and verdict:
       met with 3g's coupling in 3h). Book: The memory layer, two paragraphs and two ledger rows. Next: step 4.
 - [ ] 4. The folded sheet: a cortical surface whose licence allows release (to check before use), the cotangent
       Laplacian; the USM scene thinking-brain in WebGPU (W9).
+      REGISTERED (13 Dec 16:3x, Copilot, before the simulation's code; seen beforehand: welding at 0.5 mm joins 57,838
+      of 58,143 vertices). Step 4a, the linear field on the folded sheet. Surface: BodyParts3D 4.0 (DBCLS, CC BY 4.0,
+      the licence checked 30 Nov for the app's body; credited in the app), the left cerebral hemisphere (FMA61819, its
+      19 element meshes, the 99% set already in bld/anatomy/bp3d), vertices within 0.5 mm welded, degenerate and
+      repeated faces dropped, the largest component kept, millimetres to metres. The cotangent Laplacian L and the
+      lumped (barycentric) mass M; the 200 lowest eigenpairs of L psi = lambda M psi (M-orthonormal). Step 2's model
+      exactly (sheet_flat.py: the median of the thirty fits, RK4 at 0.5 ms, the half delay, white noise into the relay),
+      written in these modes instead of the flat sheet's Fourier modes, each mode its own lambda; noise independent per
+      mode. The electrode: a Gaussian of sd 1/K0 in straight-line distance, weighted by M, centred on the vertex
+      farthest along the direction from the left superior frontal gyrus's (FMA72654) centroid to the hemisphere's.
+      G1, a check: the largest component holds at least 99% of the vertices. G2, a check (Weyl's law): the 200th
+      eigenvalue within 15% of 4 pi 200 / area. W1, W2, W3, W5 as step 2 (180 s, the first 60 for W1-W3, W5); W8 the
+      simulated spectrum against the analytic one on the mesh's own modes (sum of |w_k|^2 / |lambda_k r_e^2 + q^2|^2),
+      2-40 Hz, within 0.05 decades; W4' with OpenFit's eyes-open setting. F1 (the loop, not the shape, sets the
+      rhythm): the alpha peak within 0.25 Hz of the flat sheet's (SheetRun). Script sheet_fold.py writes
+      TTLib/Books/Neuroscience/FoldRun.lean; the judge FoldJudge.lean. Then 4b, memory on the folded sheet, and 4c, the
+      browser (W9), each registered when reached.
 - [ ] 5. Verdicts in Lean, the book sections (Neuroscience, Computing), the monitor's decision.
