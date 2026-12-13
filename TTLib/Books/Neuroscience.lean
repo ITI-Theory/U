@@ -17,6 +17,7 @@ import TTLib.Books.Neuroscience.LoopJudge
 import TTLib.Books.Neuroscience.DfaJudge
 import TTLib.Books.Neuroscience.WorkingModel
 import TTLib.Books.Neuroscience.WorkingModelJudge
+import TTLib.Books.Neuroscience.OpenFitJudge
 
 /-!
 # Neuroscience · the Fractal Thesis's book
@@ -221,7 +222,11 @@ def ledger : List (List Label × Claim) :=
    ([simulated], WorkingModelJudge.cV2),
    ([simulated], WorkingModelJudge.cV3),
    ([simulated], WorkingModelJudge.cV5),
-   ([simulated], WorkingModelJudge.cV8)]
+   ([simulated], WorkingModelJudge.cV8),
+   ([empiricalResult], OpenFitJudge.cEO1),
+   ([empiricalResult], OpenFitJudge.cEO2),
+   ([simulated], OpenFitJudge.cW4'),
+   ([empiricalResult], OpenFitJudge.cSetting)]
 
 #labels ledger
 

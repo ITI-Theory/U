@@ -404,6 +404,8 @@ The numerics hold: over 2 to 40 Hz the simulated spectrum matches the analytic o
 
 Two readings of the failure, and a way to choose between them. Either the model's alpha is less sensitive to the loop than a brain's is, or opening the eyes is not, mainly, a weaker loop: it also brings visual input and desynchronises the cortex, which a gain change alone does not represent. The eyes-open recordings are in the same database, so the next registration fits the model to them as it was fitted to the eyes-closed ones and asks which parameters move; the eyes-open setting is then taken from the data rather than guessed. A further caution belongs to the typical brain itself: in the median of the fits the gain through the thalamic reticular nucleus is zero, because so many fits put it at a bound, so the typical brain's thalamus is simpler than any physiologist's `interpretive`.
 
+That next registration has been run (ISS-180). The loop model fits the thirty subjects' eyes-open minutes as well as their eyes-closed ones, to $R^2$ of 0.9 or better in 25 (E-O1), and opening the eyes weakens the loop between cortex and thalamus in exactly 20 of 30, the registered threshold (E-O2). Taken parameter by parameter, the data's own eyes-open setting is not the guessed 30 per cent: the loop falls to about a third, while the cortex's own excitation rises more than threefold and the thalamus's feedback strengthens; the delays and rates barely move. With that setting the typical brain's alpha power falls to 32 per cent of its eyes-closed value, past Berger's half (W4'). The judge (`Neuroscience.OpenFit`, `Neuroscience.OpenFitJudge`) confirms all three. So both readings of the first failure were partly right: the loop does weaken, more than guessed, and the cortex is driven harder at the same time. Opening the eyes, in this model, trades the loop's ringing for the cortex's own activity, the desynchronisation physiologists describe `simulated`.
+
 ## Ledger
 
 | Claim | Label | Source |
@@ -413,6 +415,7 @@ Two readings of the failure, and a way to choose between them. Either the model'
 | Passing would make the Soma Machine's brain a model rather than an illustration; it would not show that feelings are these dynamics. | `interpretive` | this chapter |
 | On a flat sheet with the median of the thirty fits, the simulated spectrum matches the analytic to 0.042 decades (W8); the alpha peak (9.8 Hz), its memory (111 ms), the background slope (0.48) and the amplitude's DFA exponent (0.59) lie within the subjects' ranges (W1-W3, W5). | `simulated` | `Neuroscience.WorkingModelJudge` |
 | A loop weakened by 30% leaves 65% of the alpha power: the registered eyes-open setting does not reproduce Berger's effect (W4 refuted). | `simulated` | `Neuroscience.WorkingModelJudge` |
+| Fitted to the eyes-open minutes (25 of 30 at R^2 0.9; E-O1), the loop weakens with the eyes open in 20 of 30 (E-O2); the data's setting (loop to a third, cortical excitation more than threefold) takes the sheet's alpha power to 32% (W4' holds). | `simulated` | `Neuroscience.OpenFitJudge` |
 
 # What the Papers Contribute
 

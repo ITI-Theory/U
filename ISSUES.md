@@ -6558,7 +6558,7 @@ question again; small edits trigger none.
 | Complex Systems | 24,300 | 0 | tests: E, flock, ladder, size, pole, RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
 | Formal Mathematics | 23,500 | 0 | review triaged; chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
 | Computer Science | 17,700 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2; The Tools as Languages (CSLib, 13 Dec); 30k next |
-| Neuroscience | 18,800 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180); Five Ways of Being Inside (13 Dec); 30k next |
+| Neuroscience | 19,000 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180); Five Ways of Being Inside (13 Dec); 30k next |
 | Clinical Psychology | 16,700 | 8 | (the Trauma volume) planned test: EMDR's working-memory account in the memory network (ISS-176) |
 | Psychiatry and ASD | 17,200 | 7 | |
 | Music and Arts | 16,900 | 5 | |
@@ -15403,6 +15403,10 @@ in real time in the browser. Steps, each its own commit and verdict:
       set; W4 re-run on the flat sheet with it (60 s, the same measure), as W4' (at most half the alpha power). The
       script books/T-Theory/neuroscience/eeg_open_fit.py writes TTLib/Books/Neuroscience/OpenFit.lean and appends to
       SheetRun; the judge OpenFitJudge.lean.
+      (13 Dec 13:0x, Copilot) Judged (OpenFitJudge.lean): E-O1 (25 of 30), E-O2 (exactly 20 of 30), W4' (0.323) all
+      hold. The setting (median ratios, open over closed): G_ee 3.30, G_ei 1.01, G_ese 0.31, G_esre 0.11 (the median
+      set's G_esre is 0), G_srs 1.76, alpha 1.00, beta 1.05, t0 1.04. One departure from the registration: W4' is
+      written in OpenFit.lean, not appended to SheetRun (one script, one record). Book: a paragraph in The flat sheet.
 - [ ] 3. The memory layer on a coarse parcellation of the sheet (W6, W7).
 - [ ] 4. The folded sheet: a cortical surface whose licence allows release (to check before use), the cotangent
       Laplacian; the USM scene thinking-brain in WebGPU (W9).
