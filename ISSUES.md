@@ -15314,6 +15314,18 @@ as for every document. One book first, read by the author, then the rest.
       0, 0 (M = 10, 50, 200). Book: "The modern network, and the limbic heat", in the Hopfield chapter; the
       missing-limbic-layer paper gains a Tested Since (capacity, this, the EEG slope); registry/model.yaml's
       limbic-heat names the test.
+      REGISTERED (13 Dec 21:5x, Copilot, before any code; the chats' thread theory-areas, 18 Nov: "complexity theory,
+      information theory", which the book lacks). Computer Science, information and complexity: does a coherent rhythm
+      make the brain's signal compressible, and does opening the eyes undo it? Lempel and Ziv's 1976 complexity
+      (Kaspar and Schuster's algorithm), normalised c log2(n) / n, of a minute's signal binarised at its median. Data:
+      the thirty subjects of the alpha chapter (PhysioNet EEGMMIDB S001-S030, Oz or O1 as eeg_linewidth.py), run 1
+      (eyes open) and run 2 (eyes closed), the first 60 s, the mean removed, at the recorded 160 Hz. Model: the flat
+      sheet (sheet_flat.py, the median of the thirty fits) for 65 s, the first 5 dropped, eyes closed (seed 0) and with
+      OpenFit's eyes-open setting (seed 1), resampled to 160 Hz, the same measure. Z1 (the data): the eyes-open
+      complexity exceeds the eyes-closed in at least 20 of the subjects that load. Z2 (the model): its eyes-open
+      complexity exceeds its eyes-closed. Z3: the model's eyes-closed complexity lies within the subjects' eyes-closed
+      range. Script books/T-Theory/computer-science/lz_eeg.py writes TTLib/Books/ComputerScience/Lz.lean; the judge
+      LzJudge.lean.
 - [ ] Formal Mathematics (from 12 Dec 21:3x; 13,400 own words, six Reading stubs). The book-gaps step: the chats
       (29 pending threads; the book predates TTLib: federated-to-one, books-as-dts, readable-model and equations are
       TTLib's claims, ledgers and {{Eq}} now, its own open route 5; diagnosis-proof to the clinical books; the rest
