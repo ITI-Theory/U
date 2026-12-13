@@ -480,77 +480,51 @@ L1 fails and the others hold. Five trials with between 17 and 21 per cent commit
 
 The gap is the lesson. The flock was restoring an order that had been lost: the committed few pushed towards agreement on anything, and the scattered flock had no rival agreement to defend. The people were overturning an order they had: the committed few pushed against a convention everyone else shared and kept rewarding. Restoring and overturning are different problems, and the theory's grammar has a word for the difference, the depth of the basin the system sits in. A fragmented flock sits on a plateau; an established convention sits in a valley. A language, in this reading, is a deep valley, which is why it is so hard to change by insistence, and why a committed minority that changes it must be large `interpretive`.
 
-# Reading The Geographic Somatic Field
+# What the Papers Contribute
 
+Six papers carry this volume's argument, and six are printed at the end in their own voice. What follows says what each contributes to a social scientist, and where its claims are models and proposals rather than findings.
+
+## The Geographic Somatic Field
 *The Geographic Somatic Field* should be read as the volume's spatial anchor. Its central move is to take the Green's-function language from the USF architecture and ask what it looks like when the substrate is a human landscape rather than a nervous system. The Thames Valley becomes a bounded corridor; dialect variants become propagating states; transport nodes and class prestige become coupling and threshold parameters. For social scientists, this is not a proof that dialect is literally a physical wave. It is a proposal for modelling diffusion through geography with explicit boundary conditions `open-hypothesis`.
 
 The paper is strongest as a generator of empirical designs. It asks the reader to stop treating geography as backdrop and to treat it as an active selector of modes: some cultural forms propagate because corridors, nodes, and institutions carry them; others decay because boundaries dissipate them. This is congenial to cultural geography, urban sociology, linguistic diffusion, and network epidemiology. Its examples should be handled as worked hypotheses, not as established measurements.
 
 The parakeet and Klöntalersee examples broaden the scale argument. They show that the same formal question can be asked of flocking and acoustics: what is the substrate, what is the propagator, what are the boundaries, and what observable pattern follows? The methodological value is comparative. The risk is over-extension. Human cultural diffusion contains reflexivity and meaning; parakeet murmurations do not contain linguistic prestige. Read the paper as a field-modelling template with domain-specific safeguards `interpretive`.
 
-{{AddPaper ../../paper/soma/geographic-somatic-field/geographic-somatic-field.md}}
-
-{{AddPage}}
-
-# Reading Single-Step Multi-Agent Coordination
-
+## Single-Step Multi-Agent Coordination
 The swarm propagator paper matters to social science because organisations are coordination machines. The paper's mathematical core is a cost comparison: iterative message passing costs $O(NK)$, while a single Green's-function matrix-vector update costs $O(N^2)$, so the propagator wins when $K>N$ `kernel-verified`. This is a real arithmetic result for the stated model. The social question is when an organisation resembles that model.
 
 The immediate applications are closer to engineered systems than to sociology: drones, sensors, distributed scheduling, and data-centre coordination. Yet the paper offers a useful organisational metaphor once labelled correctly. Shared protocols, routines, maps, norms, and training can act like a precomputed propagator. They allow many actors to coordinate without renegotiating every link. The analogy becomes a research programme if it predicts coordination speed, robustness, or failure better than ordinary network measures `open-hypothesis`.
 
 The reader should also attend to the proof boundary. The global optimality of the Green's-function update depends on assumptions; the paper notes an axiom pending fuller PDE scaffolding. Social scientists should therefore cite the arithmetic theorem narrowly and treat organisational generalisation as a hypothesis. The paper is valuable precisely because it shows how a formal claim can be useful while still carrying its assumptions in public `derived-under-assumptions`.
 
-{{AddPaper ../../paper/soma/swarm-propagator/swarm-propagator.md}}
-
-{{AddPage}}
-
-# Reading Social Intelligence as a Field Phenomenon
-
+## Social Intelligence as a Field Phenomenon
 The social-intelligence paper is the heart of this volume. It proposes that rapport is Huygens-like frequency locking between soma-fields; that the dyadic system has a block coupling matrix $W_{AB}$; that its propagator $G_{AB}(\lambda)$ has shared attractor modes; and that social intelligence can be associated with a spectral gap or Arnold tongue width. These are bold claims and should be read as a measurement agenda rather than a finished theory `open-hypothesis`.
 
 For social psychologists, the paper's value is that it connects several measurable domains: physiological synchrony, behavioural coordination, rapport, therapeutic alliance, group cohesion, and network coordination. It encourages the reader to ask what quantity changes when rapport forms. Is it phase-locking value, leading eigenvalue separation, reduced interaction energy, faster repair after rupture, or increased tolerance for perturbation? The paper's answer is spectral; future studies must compare that answer with existing rapport measures.
 
 The neurodivergence section should be read with particular care. It reframes social differences as coupling geometries rather than deficits. That is ethically and theoretically promising, but it remains a hypothesis. It should not be used to diagnose, rank, or prescribe. Its best use is to design respectful interaction studies that test whether different coupling bandwidths and initiation conditions predict lived reports of ease, strain, resonance, or overload `interpretive`.
 
-{{AddPaper soma-social-intelligence/soma-social-intelligence.md}}
-
-{{AddPage}}
-
-# Reading Gestalt Field Dynamics
-
+## Gestalt Field Dynamics
 The Gestalt paper gives this social-science volume its account of perception and relation. Its Russellian and Gestalt language should not distract from its sociological relevance: social worlds are perceived as organised wholes, not as lists of stimuli. In-group and out-group, warmth and threat, status and belonging, figure and ground are field-like achievements of perception. That makes the paper useful for social cognition, symbolic interaction, and the sociology of affect `interpretive`.
 
 The paper also helps prevent a crude reduction. If experience is treated through neutral events, type levels, and field organisation, then social meaning is not dismissed as unreal merely because it is modelled. The type hierarchy matters: physiological measures, somatic fields, and topological interpretations are not interchangeable. This is a valuable warning for any social field theory. Category errors are easy when equations travel between domains.
 
 Its clinical claims should remain bounded. Claims about psychotherapy, trauma loops, and topological resolution are hypotheses or derived model readings, not clinical evidence. For this volume, the durable contribution is the idea that social perception may be modelled as attractor organisation while still requiring phenomenological and interpretive description `interpretive`.
 
-{{AddPaper ../../paper/soma/gestalt-field-dynamics/gestalt-field-dynamics.md}}
-
-{{AddPage}}
-
-# Reading The Soma-Field Research Programme
-
+## The Soma-Field Research Programme
 The synthesis paper explains how the programme wants to work: mathematical co-identification, formal proof where possible, simulation where appropriate, and claim labels where claims exceed proof. Social scientists should read it less as a declaration of completion than as a methodological charter. Its most useful rule is that theorem import is conditional: type signatures, assumptions, boundaries, and observables must match before a result travels `derived-under-assumptions`.
 
 This matters because social science is full of tempting transfers. A spectral gap in a graph is clear; social trust is complex. A Kuramoto oscillator is clear; rapport is multi-layered. A Hopfield minimum is clear; a political identity is historical and symbolic. The synthesis paper's co-identification method provides a way to make those transfers responsibly: state the mapping, name the mismatch, specify the disconfirmation.
 
 The paper also reports QUANT-EXP-1 and other programme results, but those are not direct evidence for the social extension. They show that parts of the model have been simulated or formalised elsewhere. They do not prove rapport, trust, or cultural diffusion claims. The social-science task remains empirical: estimate the operators and test the predictions in social data `open-hypothesis`.
 
-{{AddPaper ../../paper/soma/soma-field-synthesis/soma-field-synthesis.md}}
-
-{{AddPage}}
-
-# Reading The Soma-Field
-
+## The Soma-Field
 The core Soma-Field paper supplies the affective substrate on which this volume depends. Its key social-science contribution is not a clinical conclusion but a dynamical vocabulary: affective states as fields, thresholds, attractors, memory kernels, body schema, interoception, and Hopfield energy. These ideas let social scientists connect embodied regulation to interactional and collective processes without reducing the social to private emotion `derived-under-assumptions`.
 
 Read the paper with the evidence boundary in mind. Its clinical and trauma language is hypothesis and testimony, not treatment guidance. Its Lean-adjacent and mathematical claims hold only under definitions and assumptions. For this volume, the relevant import is the formal grammar of coupled affect: $e(t)$, $W$, $H(e)$, $J(t)$, thresholds, and memory. Those are the components a social field model would need to estimate or approximate.
 
 The paper also helps social scientists avoid a false choice between bodies and meanings. The body is not outside culture; culture is enacted by bodies. A field model of affect can sit underneath symbolic interaction, ritual, institution, and discourse as a layer of constraint and possibility. Whether that layer is measurable in the required way is precisely the open research question `open-hypothesis`.
-
-{{AddPaper ../../paper/soma/soma-field-paper/soma-field-paper.md}}
-
-{{AddPage}}
 
 # Conclusion: Field-Theoretic Social Science Without Reduction
 
@@ -620,6 +594,34 @@ Each row of the Evidence Ledger: its labels against the state the Lean model com
 
 ::: {.model-ledger ledger="TTLib.Books.SocialScience.ledger"}
 :::
+
+# The Papers {.unnumbered}
+
+The papers the chapter "What the Papers Contribute" introduces, as published, each in its own voice. Their claims are read through this book's evidence labels and its ledger.
+
+{{AddPaper ../../paper/soma/geographic-somatic-field/geographic-somatic-field.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/swarm-propagator/swarm-propagator.md}}
+
+{{AddPage}}
+
+{{AddPaper soma-social-intelligence/soma-social-intelligence.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/gestalt-field-dynamics/gestalt-field-dynamics.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/soma-field-synthesis/soma-field-synthesis.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/soma-field-paper/soma-field-paper.md}}
+
+{{AddPage}}
 
 # [T]-Theory Cheatsheet
 
