@@ -71,59 +71,71 @@ def taus : List Nat := (Linewidth.subjects.filter (·.kept)).map (·.tau)
 def chis : List Int := Arousal.pairs.map (·.chiClosed)
 def dfas : List Nat := Dfa.eeg.map (·.alpha)
 
+/-- The acceptance tests as predicates on a stage's record; the claims below apply them to the record still to come,
+    and a stage's judge applies them to the record its run wrote. -/
+def w1 (r : Sheet) : Bool := decide (lo peaks ≤ r.alphaPeak) && decide (r.alphaPeak ≤ hi peaks)
+def w2 (r : Sheet) : Bool := decide (lo taus ≤ r.tauM) && decide (r.tauM ≤ hi taus)
+def w3 (r : Sheet) : Bool := decide (loI chis ≤ r.chi) && decide (r.chi ≤ hiI chis)
+def w4 (r : Sheet) : Bool := decide (r.openRatio ≤ 500)
+def w5 (r : Sheet) : Bool := decide (lo dfas ≤ r.dfa) && decide (r.dfa ≤ hi dfas)
+def w6 (r : Memory) : Bool := decide (90 ≤ r.recallLow)
+def w7 (r : Memory) : Bool := decide (r.recallHot < r.recallCold)
+def w8 (r : Sheet) : Bool := decide (r.specErr ≤ 50)
+def w9 (r : Browser) : Bool := decide (r.wallMs ≤ 1000)
+
 def cW1 : Claim where
   id := "WorkingModel.w1-alpha-peak"
   text := "Registered W1 (the rhythm): the working model's alpha peak at an occipital patch, eyes closed, lies within \
     the range of the thirty subjects' measured peaks."
-  statement := lo peaks ≤ sheetObs.alphaPeak ∧ sheetObs.alphaPeak ≤ hi peaks
+  statement := w1 sheetObs = true
 
 def cW2 : Claim where
   id := "WorkingModel.w2-alpha-line"
   text := "Registered W2 (its line): the model's alpha memory, 1/(pi FWHM) by the alpha chapter's method, lies within \
     the range of the thirty subjects'."
-  statement := lo taus ≤ sheetObs.tauM ∧ sheetObs.tauM ≤ hi taus
+  statement := w2 sheetObs = true
 
 def cW3 : Claim where
   id := "WorkingModel.w3-background"
   text := "Registered W3 (the background): the model's aperiodic exponent, eyes closed, lies within the range of the \
     thirty subjects'."
-  statement := loI chis ≤ sheetObs.chi ∧ sheetObs.chi ≤ hiI chis
+  statement := w3 sheetObs = true
 
 def cW4 : Claim where
   id := "WorkingModel.w4-eyes-open"
   text := "Registered W4 (Berger): with the eyes-open setting (the corticothalamic gains G_ese and G_esre times 0.7), \
     the model's alpha peak power falls to at most half."
-  statement := sheetObs.openRatio ≤ 500
+  statement := w4 sheetObs = true
 
 def cW5 : Claim where
   id := "WorkingModel.w5-memory-in-time"
   text := "Registered W5 (memory in time): the model's alpha amplitude has a DFA exponent over 2-10 s within the \
     range of the thirty subjects'."
-  statement := lo dfas ≤ sheetObs.dfa ∧ sheetObs.dfa ≤ hi dfas
+  statement := w5 sheetObs = true
 
 def cW6 : Claim where
   id := "WorkingModel.w6-recall"
   text := "Registered W6 (the memory layer): with patterns at a tenth of the sheet's patches, a cue at 30% noise is \
     recalled (overlap at least 0.9) in at least 90 of 100 trials."
-  statement := 90 ≤ memoryObs.recallLow
+  statement := w6 memoryObs = true
 
 def cW7 : Claim where
   id := "WorkingModel.w7-heat-near-capacity"
   text := "Registered W7 (the Computing book's capacity result, reproduced): at patterns 0.14 of the patches, raising \
     the limbic temperature lowers recall."
-  statement := memoryObs.recallHot < memoryObs.recallCold
+  statement := w7 memoryObs = true
 
 def cW8 : Claim where
   id := "WorkingModel.w8-propagator"
   text := "Registered W8 (the numerics): on a flat periodic sheet the simulated spectrum matches the analytic \
     loop spectrum to an RMS of at most 0.05 decades over 2-40 Hz."
-  statement := sheetObs.specErr ≤ 50
+  statement := w8 sheetObs = true
 
 def cW9 : Claim where
   id := "WorkingModel.w9-real-time"
   text := "Registered W9 (Computing, performance): a sheet of 20,000 patches runs in real time in the browser, a \
     simulated second in at most a second."
-  statement := browserObs.wallMs ≤ 1000
+  statement := w9 browserObs = true
 
 /-- The acceptance tests, open until the model is built and run. -/
 def claims : List Claim := [cW1, cW2, cW3, cW4, cW5, cW6, cW7, cW8, cW9]

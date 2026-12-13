@@ -16,6 +16,7 @@ import TTLib.Books.Neuroscience.SlowLineJudge
 import TTLib.Books.Neuroscience.LoopJudge
 import TTLib.Books.Neuroscience.DfaJudge
 import TTLib.Books.Neuroscience.WorkingModel
+import TTLib.Books.Neuroscience.WorkingModelJudge
 
 /-!
 # Neuroscience · the Fractal Thesis's book
@@ -215,13 +216,19 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], LoopJudge.cWhatHolds),
    ([empiricalResult], DfaJudge.cD2),
    ([empiricalResult], DfaJudge.cD3),
-   ([empiricalResult], DfaJudge.cWhatHolds)]
+   ([empiricalResult], DfaJudge.cWhatHolds),
+   ([simulated], WorkingModelJudge.cV1),
+   ([simulated], WorkingModelJudge.cV2),
+   ([simulated], WorkingModelJudge.cV3),
+   ([simulated], WorkingModelJudge.cV5),
+   ([simulated], WorkingModelJudge.cV8)]
 
 #labels ledger
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ [LinewidthJudge.cE2, LinewidthJudge.cE3, ArousalJudge.cA1, ArousalJudge.cA2, ArousalJudge.cA3, AperiodicJudge.cR1, AperiodicJudge.cR2, AperiodicJudge.cR3, SlowLineJudge.cM3, SlowLineJudge.cM4, LoopJudge.cN2, DfaJudge.cD1, DfaJudge.cD4] ++ WorkingModel.claims ++ Papers.P5.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P1.claims ++ Papers.P10.claims
+  ledger.map (·.2) ++ [LinewidthJudge.cE2, LinewidthJudge.cE3, ArousalJudge.cA1, ArousalJudge.cA2, ArousalJudge.cA3, AperiodicJudge.cR1, AperiodicJudge.cR2, AperiodicJudge.cR3, SlowLineJudge.cM3, SlowLineJudge.cM4, LoopJudge.cN2, DfaJudge.cD1, DfaJudge.cD4, WorkingModelJudge.cV4,
+    WorkingModel.cW6, WorkingModel.cW7, WorkingModel.cW9] ++ Papers.P5.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P1.claims ++ Papers.P10.claims
 
 #status claims
 

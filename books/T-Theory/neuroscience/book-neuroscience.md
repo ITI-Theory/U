@@ -396,6 +396,14 @@ What passing would show, and what it would not. It would show that the programme
 
 The model is built in steps, each its own registration: a flat sheet first, checked against the analytic spectrum; then the memory layer; then the folded sheet, from a cortical surface whose licence allows it to be released; then the run in the browser. `open-hypothesis`
 
+## The flat sheet
+
+The first step was the field alone, on the simplest ground: a flat sheet half a metre square, wrapped so that it has no edges, divided into 32 by 32 patches, driven by noise into the thalamus, and given not any one subject's parameters but the median of the thirty fits, a typical brain as the fits see it (registered in ISS-180 before any code). Two things were asked of it. Does the simulation do what the equations say, and does a typical brain built from them look like the thirty measured ones?
+
+The numerics hold: over 2 to 40 Hz the simulated spectrum matches the analytic one to 0.042 decades, inside the registered 0.05 (W8). And the typical brain looks like a brain on four measures of five. Its alpha peak sits at 9.8 Hz (W1). Its line's memory is 111 milliseconds, inside the subjects' range of 89 to 851 but near its short end (W2), as the loop chapter's pole would lead one to expect. Its eyes-closed background slope is 0.48, inside the subjects' range but near its flat end (W3). Its alpha amplitude's memory in time has a DFA exponent of 0.59, inside theirs (W5). The fifth fails: weakening the loop between cortex and thalamus by the registered 30 per cent leaves 65 per cent of the alpha power, not half or less as opening the eyes does (W4). The judge (`Neuroscience.SheetRun`, `Neuroscience.WorkingModelJudge`) confirms W1, W2, W3, W5 and W8 and refutes W4. `simulated`
+
+Two readings of the failure, and a way to choose between them. Either the model's alpha is less sensitive to the loop than a brain's is, or opening the eyes is not, mainly, a weaker loop: it also brings visual input and desynchronises the cortex, which a gain change alone does not represent. The eyes-open recordings are in the same database, so the next registration fits the model to them as it was fitted to the eyes-closed ones and asks which parameters move; the eyes-open setting is then taken from the data rather than guessed. A further caution belongs to the typical brain itself: in the median of the fits the gain through the thalamic reticular nucleus is zero, because so many fits put it at a bound, so the typical brain's thalamus is simpler than any physiologist's `interpretive`.
+
 ## Ledger
 
 | Claim | Label | Source |
@@ -403,6 +411,8 @@ The model is built in steps, each its own registration: a flat sheet first, chec
 | The working model: Robinson's corticothalamic field on the cortical sheet, the memory layer in its wiring, the limbic layer's heat; registered, not built. | `open-hypothesis` | ISS-180; `Neuroscience.WorkingModel` |
 | Its nine acceptance tests take their thresholds from the records of this book's own tests. | `kernel-verified` | `Neuroscience.WorkingModel` |
 | Passing would make the Soma Machine's brain a model rather than an illustration; it would not show that feelings are these dynamics. | `interpretive` | this chapter |
+| On a flat sheet with the median of the thirty fits, the simulated spectrum matches the analytic to 0.042 decades (W8); the alpha peak (9.8 Hz), its memory (111 ms), the background slope (0.48) and the amplitude's DFA exponent (0.59) lie within the subjects' ranges (W1-W3, W5). | `simulated` | `Neuroscience.WorkingModelJudge` |
+| A loop weakened by 30% leaves 65% of the alpha power: the registered eyes-open setting does not reproduce Berger's effect (W4 refuted). | `simulated` | `Neuroscience.WorkingModelJudge` |
 
 # What the Papers Contribute
 
@@ -506,6 +516,7 @@ The electromagnetic nervous system is therefore a proposal about scale. A neuron
 | In two-hour resting heart rate the 0.1 Hz line gives a memory of seconds (median 5.0 s, 2.1 to 32 s), about seventeen times the alpha line's, but not minutes; found in 23 of 40. M1, M2 hold; M3, M4 refuted. | `empirical-result` | The Memory in the Body's Slow Rhythm; `Neuroscience.SlowLineJudge` |
 | A mainstream propagator of the cortex-thalamus loop (Robinson's model) fits the resting spectrum, but its alpha pole decays about twice as fast as the line's width implies: the linewidth memory is a property of the spectrum, not the loop's damping. N1, N3 hold; N2 refuted. | `empirical-result` | The line and the loop; `Neuroscience.LoopJudge` |
 | Memory of minutes is measured in time in the heart (DFA, all 40 records persistent over 16-64 beats), not in any line; in a minute of EEG the alpha amplitude's memory beyond its spectrum is not shown. D2-D4 hold; D1 refuted. | `empirical-result` | Memory measured in time; `Neuroscience.DfaJudge` |
+| The working model's field on a flat sheet, built from the median of the thirty fits, reproduces the analytic spectrum and lands inside the subjects' ranges on four measures of five; the eyes-open setting fails. W1-W3, W5, W8 hold; W4 refuted. | `simulated` | A Working Model; `Neuroscience.WorkingModelJudge` |
 
 ## The ledger against the model {.unnumbered}
 

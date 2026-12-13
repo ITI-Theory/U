@@ -6558,7 +6558,7 @@ question again; small edits trigger none.
 | Complex Systems | 24,300 | 0 | tests: E, flock, ladder, size, pole, RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
 | Formal Mathematics | 23,500 | 0 | review triaged; chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
 | Computer Science | 17,700 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2; The Tools as Languages (CSLib, 13 Dec); 30k next |
-| Neuroscience | 18,300 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180); Five Ways of Being Inside (13 Dec); 30k next |
+| Neuroscience | 18,800 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180); Five Ways of Being Inside (13 Dec); 30k next |
 | Clinical Psychology | 16,700 | 8 | |
 | Psychiatry and ASD | 17,200 | 7 | |
 | Music and Arts | 16,900 | 5 | |
@@ -15371,6 +15371,12 @@ in real time in the browser. Steps, each its own commit and verdict:
       second 60 s run with G_se and G_re times 0.7 (G_ese and G_esre times 0.7); the Welch power in the closed run's
       peak +- 1 Hz, open over closed. The script books/T-Theory/neuroscience/sheet_flat.py writes
       TTLib/Books/Neuroscience/SheetRun.lean; the judge WorkingModelJudge.lean.
+      (13 Dec 13:0x, Copilot) Judged (WorkingModelJudge.lean): W1, W2, W3, W5, W8 hold; W4 REFUTED. The median set:
+      G_ee 0.44, G_ei -9.03, G_ese 6.53, G_esre 0 (the reticular path off: many fits at a bound), G_srs -0.63, alpha
+      174, beta 1331, t0 80.8 ms; stable. W8 0.042 decades; peak 9.80 Hz; tau_m 111 ms (range 89-851); chi 0.479 (range
+      0.403-1.849); DFA 0.588; eyes open 0.646 of the closed power. Python, 1,024 patches: 185 s simulated in 220 s.
+      Book: "The flat sheet", in A Working Model. Next for W4: fit the model to the eyes-open runs (EEGMMIDB run 1) and
+      take the eyes-open setting from the data. The sigmoid (the nonlinear sheet) still to do.
 - [ ] 3. The memory layer on a coarse parcellation of the sheet (W6, W7).
 - [ ] 4. The folded sheet: a cortical surface whose licence allows release (to check before use), the cotangent
       Laplacian; the USM scene thinking-brain in WebGPU (W9).
