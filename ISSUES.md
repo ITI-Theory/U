@@ -6558,7 +6558,7 @@ question again; small edits trigger none.
 | Complex Systems | 24,300 | 0 | tests: E, flock, ladder, size, pole, RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
 | Formal Mathematics | 23,500 | 0 | review triaged; chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
 | Computer Science | 17,700 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2; The Tools as Languages (CSLib, 13 Dec); 30k next |
-| Neuroscience | 19,000 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180); Five Ways of Being Inside (13 Dec); 30k next |
+| Neuroscience | 19,700 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180); Five Ways of Being Inside (13 Dec); 30k next |
 | Clinical Psychology | 16,700 | 8 | (the Trauma volume) planned test: EMDR's working-memory account in the memory network (ISS-176) |
 | Psychiatry and ASD | 17,200 | 7 | |
 | Music and Arts | 16,900 | 5 | |
@@ -15460,6 +15460,13 @@ in real time in the browser. Steps, each its own commit and verdict:
       chapters' methods on the 60 s; W4' with the data's eyes-open setting (OpenFit), the same measure. The script
       sheet_memory.py, mode m, writes TTLib/Books/Neuroscience/MemoryRunM.lean (a Memory and a Sheet); the judge
       MemoryMJudge.lean.
+      (13 Dec 14:0x, Copilot) Judged (MemoryMJudge.lean): W6, W7 REFUTED (kappa 64 again, as in 3c; recall 22/100,
+      0/100, 0/100: the memories hold through noise once reached, but a 30%-wrong cue does not flow in; the valleys are
+      narrow, not shallow; my diagnosis at 3c, shallow from the noiseless calibration, was wrong). Coexistence holds:
+      with six memories stored, peak 9.00 Hz, tau_m 159 ms, chi 0.487, DFA 0.545, all in range (W1, W2, W3, W5). W4'
+      REFUTED with memory: 0.579 (0.323 linear, without memory); nonlinearity and memory confounded here. Book: "The
+      memory layer", in A Working Model. Next design question: what widens a valley without runaway excitation (the
+      excitation-inhibition balance; the typical brain's G_ei is -9); and separate nonlinearity from memory for W4'.
 - [ ] 4. The folded sheet: a cortical surface whose licence allows release (to check before use), the cotangent
       Laplacian; the USM scene thinking-brain in WebGPU (W9).
 - [ ] 5. Verdicts in Lean, the book sections (Neuroscience, Computing), the monitor's decision.

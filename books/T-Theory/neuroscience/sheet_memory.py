@@ -22,11 +22,13 @@ import sheet_flat as sf  # noqa: E402
 
 # the readout: "phi" (step 3, the parcels' mean wave field) or "u" (step 3b, the parcels' mean cortical source)
 MODE = sys.argv[1] if len(sys.argv) > 1 else "phi"
-NAME = "MemoryRun" if MODE == "phi" else "MemoryRunU"
+NAME = {"phi": "MemoryRun", "u": "MemoryRunU", "h": "MemoryRunH", "m": "MemoryRunM"}[MODE]
 OUT = sf.U / "TTLib" / "Books" / "Neuroscience" / f"{NAME}.lean"
 N, P, B = sf.N, 8, 4                  # patches a side, parcels a side, patches per parcel a side
 DT, GAMMA, RE = sf.DT, sf.GAMMA, sf.RE
-KAPPAS = [0.5, 1, 2, 4, 8, 16]
+# step 3c (h): Hopfield's normalisation by the parcels, the grid a factor N_p up
+ELECTRODE = sf.electrode()
+KAPPAS = {"h": [8, 16, 32, 64, 128, 256], "m": [64, 96, 128, 192, 256, 384, 512]}.get(MODE, [0.5, 1, 2, 4, 8, 16])
 
 
 def parcels(x):
@@ -38,12 +40,12 @@ def to_patches(v):
 
 
 def hebb(patterns):
-    W = patterns.T @ patterns / len(patterns)
+    W = patterns.T @ patterns / (P * P if MODE in ("h", "m") else len(patterns))
     np.fill_diagonal(W, 0)
     return W
 
 
-def run(p, seconds, W=None, kappa=0.0, start=None, noise=0.0, linear=False, seed=0, sample_every=20):
+def run(p, seconds, W=None, kappa=0.0, start=None, noise=0.0, linear=False, seed=0, sample_every=20, eeg_out=None):
     """Integrate the sheet; return the parcel means of phi_e every `sample_every` steps (and u's patch values)."""
     rng = np.random.default_rng(seed)
     a, b = p["alpha"], p["beta"]
@@ -87,6 +89,8 @@ def run(p, seconds, W=None, kappa=0.0, start=None, noise=0.0, linear=False, seed
         hist_s[(k + 1) % (D + 2)] = y[4]
         if not np.isfinite(y[0, 0, 0]):
             return None, None
+        if eeg_out is not None and k % sf.EVERY == 0:
+            eeg_out.append(float(np.sum(ELECTRODE * y[0])))
         if k % sample_every == 0:
             traj.append(parcels(y[0]) if MODE == "phi" else parcels(y[2]))
             us.append(y[2].copy())
@@ -95,6 +99,44 @@ def run(p, seconds, W=None, kappa=0.0, start=None, noise=0.0, linear=False, seed
 
 def overlap(xi, pmeans):
     return float(np.mean(xi * np.sign(pmeans)))
+
+
+def coexistence(p, kappa, T0):
+    """Rhythm and memory at once: six patterns stored, from rest, cold noise, 65 s; W1-W3, W5 and W4' (mode m)."""
+    import re
+    from scipy.signal import welch
+    import eeg_corticothalamic as ct
+    import memory_dfa as md
+    if kappa == 0.0:
+        return (0, 0, 0, 999999, 0, 0)
+    W = hebb(np.random.default_rng(303).choice([-1.0, 1.0], size=(6, P * P)))
+    fs, skip = sf.FS, int(5 * sf.FS)
+    eeg = []
+    traj, _ = run(p, 65.0, W=W, kappa=kappa, noise=T0, seed=404, eeg_out=eeg)
+    if traj is None:
+        return (0, 0, 0, 999999, 0, 0)
+    x = np.array(eeg[skip:])
+    f, pw = welch(x, fs=fs, window="hann", nperseg=int(4 * fs), noverlap=int(2 * fs))
+    has = sf.peak_rule(f, pw)
+    f0, fwhm = ct.measured(f, pw)
+    chi = sf.chi_simple(f, pw)
+    sizes = np.unique(np.round(np.geomspace(2 * fs, 10 * fs, 8)).astype(int))
+    dfa = md.dfa(md.envelope(x, fs, f0), sizes)
+    txt = (sf.U / "TTLib" / "Books" / "Neuroscience" / "OpenFit.lean").read_text(encoding="utf-8")
+    setting = [int(v) / 1000 for v in re.search(r"def setting : List Int := \[([^\]]+)\]", txt).group(1).split(",")]
+    keys = ["gee", "gei", "gese", "gesre", "gsrs", "alpha", "beta", "t0"]
+    po_ = {k: p[k] * r for k, r in zip(keys, setting)}
+    eo = []
+    t2, _ = run(po_, 65.0, W=W, kappa=kappa, noise=T0, seed=405, eeg_out=eo)
+    ratio = 999999.0
+    if t2 is not None:
+        fo, po = welch(np.array(eo[skip:]), fs=fs, window="hann", nperseg=int(4 * fs), noverlap=int(2 * fs))
+        sel = (f >= f0 - 1) & (f <= f0 + 1)
+        ratio = float(po[sel].sum() / pw[sel].sum())
+    print(f"coexistence: peak rule {has} f0 {f0:.2f} Hz tau {1000 / (math.pi * fwhm):.0f} ms chi {chi:.3f} "
+          f"dfa {dfa:.3f} eyes-open ratio {ratio:.3f}", flush=True)
+    return (round(1000 * f0) if has else 0, round(1000 / (math.pi * fwhm)) if has else 0, round(1000 * chi),
+            round(1000 * ratio), round(1000 * dfa), 0)
 
 
 def main():
@@ -109,8 +151,14 @@ def main():
     one = rng.choice([-1.0, 1.0], size=(1, P * P))
     kappa = 0.0
     for kap in KAPPAS:
-        traj, _ = run(p, 2.0, W=hebb(one), kappa=kap, start=0.5 * one[0])
-        ok = traj is not None and min(overlap(one[0], t) for t in traj[1:]) >= 0.9
+        if MODE == "m":
+            ok = True
+            for sd in range(5):
+                traj, _ = run(p, 2.0, W=hebb(one), kappa=kap, start=0.5 * one[0], noise=T0, seed=1000 + sd)
+                ok = ok and traj is not None and min(overlap(one[0], t) for t in traj[1:]) >= 0.9
+        else:
+            traj, _ = run(p, 2.0, W=hebb(one), kappa=kap, start=0.5 * one[0])
+            ok = traj is not None and min(overlap(one[0], t) for t in traj[1:]) >= 0.9
         print(f"kappa {kap}: persists {ok}", flush=True)
         if ok:
             kappa = kap
@@ -138,6 +186,9 @@ def main():
         cold = trials(9, 0.0, 100, 202)
         hot = trials(9, 1.0, 100, 202)
         print(f"W7: M = 9 cold {cold}/100, hot {hot}/100", flush=True)
+    sheet = None
+    if MODE == "m":
+        sheet = coexistence(p, kappa, T0)
     lean = f'''/-
 Copyright (c) 2026 Alistair Johnson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE-APACHE.
@@ -149,10 +200,10 @@ import TTLib.Books.Neuroscience.WorkingModel
 # The working model, steps 2b and 3: the nonlinear sheet's memory, read through {'the wave field phi_e' if MODE == 'phi' else 'the cortical source u'} (ISS-180), written by books/T-Theory/neuroscience/sheet_memory.py on {datetime.date.today()}
 
 Step 2's sheet with the cortical source through tanh, and the memory layer over 8 x 8 parcels (Hebbian W, kappa times
-W on the parcels' mean phi_e). kappa {kappa} (the smallest of {KAPPAS} at which one stored pattern persists 2 s without
-noise; 0: none did); T0 {T0:.4g} (the linear sheet's rest RMS of u to 0.1). Recall of 100 cues (30% of signs flipped):
+W on the parcels' mean phi_e). kappa {kappa} (the smallest of {KAPPAS} at which one stored pattern persists 2 s
+{'with the cold noise in 5 of 5 seeded runs' if MODE == 'm' else 'without noise'}; 0: none did); T0 {T0:.4g} (the linear sheet's rest RMS of u to 0.1). Recall of 100 cues (30% of signs flipped):
 M = 6 cold; M = 9 cold and hot (T = 3 T0). Registered (ISSUES.md, ISS-180, commit
-{'9c0ec44a, before any code' if MODE == 'phi' else 'b6bac890, after step 3 and because of it'}); judged in `{'MemoryJudge' if MODE == 'phi' else 'MemoryUJudge'}`. Generated: do not edit.
+{ {'phi': '9c0ec44a, before any code', 'u': 'b6bac890, after step 3 and because of it', 'h': '23f407dc, after steps 3 and 3b and because of them', 'm': '0db1b2b5, after step 3c and because of it'}[MODE] }); judged in `{ {'phi': 'MemoryJudge', 'u': 'MemoryUJudge', 'h': 'MemoryHJudge', 'm': 'MemoryMJudge'}[MODE] }`. Generated: do not edit.
 -/
 
 namespace TTLib.Books.Neuroscience.{NAME}
@@ -161,7 +212,11 @@ namespace TTLib.Books.Neuroscience.{NAME}
 def kappa : Nat := {round(1000 * kappa)}
 
 def memory : WorkingModel.Memory := ⟨{low}, {cold}, {hot}⟩
-
+{'' if sheet is None else '''
+/-- Rhythm and memory at once (mode m): the alpha peak, its memory, the background, the eyes-open ratio, the DFA
+    exponent; the spectrum's error is not measured here (0). -/
+def sheet : WorkingModel.Sheet := ⟨''' + ', '.join(str(v) for v in sheet) + '''⟩
+'''}
 end TTLib.Books.Neuroscience.{NAME}
 '''
     OUT.write_text(lean, encoding="utf-8", newline="\n")
