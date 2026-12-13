@@ -11,6 +11,7 @@ import TTLib.Papers.P13
 import TTLib.Papers.P19
 import TTLib.Books.ComputerScience.AnnealJudge
 import TTLib.Books.ComputerScience.CapacityJudge
+import TTLib.Books.ComputerScience.Tours
 
 /-!
 # Computer science · the Fractal Thesis's book
@@ -202,7 +203,8 @@ def ledger : List (List Label × Claim) :=
    ([simulated], AnnealJudge.cQ2),
    ([simulated], AnnealJudge.cQ3),
    ([simulated], CapacityJudge.cH1),
-   ([simulated], CapacityJudge.cHurts)]
+   ([simulated], CapacityJudge.cHurts),
+   ([kernelVerified], Tours.cTours)]
 
 #labels ledger
 

@@ -22,6 +22,11 @@ git = "https://github.com/leanprover-community/physlib.git"
 rev = "v4.33.0"
 
 [[require]]
+name = "cslib"
+git = "https://github.com/leanprover/cslib"
+rev = "v4.33.0"
+
+[[require]]
 name = "OSforGFF"
 git = "https://github.com/mrdouglasny/OSforGFF.git"
 rev = "fef84a82937dfd2bb7f672108a72da329d3ef0fd"

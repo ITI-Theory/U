@@ -15140,11 +15140,13 @@ script that reads one):
       `{{Tour}}` DSL compiles to registry/tours in Lean (later, ISS-176 USM notes).
 - Not golden sources: docs/VERIFICATION.md (generated from the model's export), the front doors and guides (BUILD,
       LEAN, SHERLOCK, ...: how-to prose; usc.py checks the make targets they name), drafts, CURRENT.md and HOWTO.md.
-- [ ] CSLib (github.com/leanprover/cslib, the Lean Computer Science Library, Apache-2.0) as a pinned dependency
+- [x] CSLib (github.com/leanprover/cslib, the Lean Computer Science Library, Apache-2.0) as a pinned dependency
       (the author, 13 Dec 01:0x: "add it at the next convenient point. it part of lean ... all in"). Tag v4.33.0 pins
       Mathlib v4.33.0, ours: no toolchain bump. Uses: the Computer Science book's baseline (as Physlib for Physics),
       the USM's rules and site map as labelled transition systems, the DSLs (Sherlock's affidavits, {{Tour}}), and
       CSFT's processes (bisimulation: when two processes behave the same). TTLib's closure list gains it.
+      DONE (13 Dec 07:2x): lakefile require cslib v4.33.0, `lake update cslib` (manifest: only cslib added); first
+      use TTLib.Books.ComputerScience.Tours (the tour language on CSLib's LTS); Closure's allowed roots gain Cslib.
 - [ ] lean-vir (github.com/leanprover/lean-vir, Apache-2.0): runs selected Lean 4 code on WebAssembly engines. For
       the USM: the app could run the Lean itself in the browser (the flock's rules, THE RULES, Sherlock's queries)
       instead of JS ports such as flock-sim.js, which copy the rules and can drift (the one-golden-source point, for
