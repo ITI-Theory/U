@@ -15086,6 +15086,10 @@ as for every document. One book first, read by the author, then the rest.
       original modified, then forgetting of the recent and heat; the prediction, return after extinction and not after
       reconsolidation (Monfils 2009, Schiller 2010: to verify). The eight Reading stubs into one "What the Papers
       Contribute"; each result written into the chapter it tests.
+      Polyvagal (the author, 21:4x: "it is popular for a reason: its plausible and there isnt really anything else ...
+      debated ... but useful ... i am positive about it, but with the obv restrictions"; he mentions a version "2"):
+      the book positive about its clinical usefulness and plain about the contested physiology (Grossman 2023 and
+      others); find and verify the most recent formulation (a "2.0"?) before naming it.
 - [ ] Neuroscience (from 13 Dec 02:3x; 12,200 own words, five Reading stubs). The chat sweep: 11 pending threads (session
       file book-sweep-cs-neuro2.txt; private).
       REGISTERED (13 Dec 02:4x, Copilot, before any code is written or any data downloaded; the author, 02:31: "go go go").
