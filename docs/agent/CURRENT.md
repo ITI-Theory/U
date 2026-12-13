@@ -65,6 +65,12 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   the data's setting (the loop to a third, the cortex driven harder) passes (E-O1, E-O2, W4'). A planned Trauma test
   noted in ISS-176 (EMDR's working-memory account; variants pre-verbal, C-PTSD, and a Deep Brain Reorienting arm).
   Next in ISS-180: the nonlinear sheet (the sigmoid), then the memory layer (W6, W7), then the folded sheet (W9).
+- **13 Dec 13:1x-14:0x:** ISS-180 step 3, the memory layer, in four registrations (3, 3b, 3c, 3d): the wave field
+  blurs memories finer than its reach (memory lives in the local firing); the first memory equation's 1/M was wrong,
+  corrected in TTLib to Hopfield's 1/N; recall from 30%-wrong cues 22/100 (W6, W7 refuted: narrow valleys); but memory
+  and rhythm coexist (W1-W3, W5 hold with six memories stored); W4' fails with memory (58%). Next: what widens a
+  valley without runaway (excitation-inhibition balance); separate nonlinearity from memory for W4'; then the folded
+  sheet and the browser (W9). Neuroscience 19,700 words.
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
