@@ -22,7 +22,7 @@ import sheet_flat as sf  # noqa: E402
 
 # the readout: "phi" (step 3, the parcels' mean wave field) or "u" (step 3b, the parcels' mean cortical source)
 MODE = sys.argv[1] if len(sys.argv) > 1 else "phi"
-NAME = {"phi": "MemoryRun", "u": "MemoryRunU", "h": "MemoryRunH", "m": "MemoryRunM"}[MODE]
+NAME = {"phi": "MemoryRun", "u": "MemoryRunU", "h": "MemoryRunH", "m": "MemoryRunM", "n": "MemoryRunN"}[MODE]
 OUT = sf.U / "TTLib" / "Books" / "Neuroscience" / f"{NAME}.lean"
 N, P, B = sf.N, 8, 4                  # patches a side, parcels a side, patches per parcel a side
 DT, GAMMA, RE = sf.DT, sf.GAMMA, sf.RE
@@ -101,15 +101,15 @@ def overlap(xi, pmeans):
     return float(np.mean(xi * np.sign(pmeans)))
 
 
-def coexistence(p, kappa, T0):
+def coexistence(p, kappa, T0, memory=True):
     """Rhythm and memory at once: six patterns stored, from rest, cold noise, 65 s; W1-W3, W5 and W4' (mode m)."""
     import re
     from scipy.signal import welch
     import eeg_corticothalamic as ct
     import memory_dfa as md
-    if kappa == 0.0:
+    if memory and kappa == 0.0:
         return (0, 0, 0, 999999, 0, 0)
-    W = hebb(np.random.default_rng(303).choice([-1.0, 1.0], size=(6, P * P)))
+    W = hebb(np.random.default_rng(303).choice([-1.0, 1.0], size=(6, P * P))) if memory else None
     fs, skip = sf.FS, int(5 * sf.FS)
     eeg = []
     traj, _ = run(p, 65.0, W=W, kappa=kappa, noise=T0, seed=404, eeg_out=eeg)
@@ -139,6 +139,35 @@ def coexistence(p, kappa, T0):
             round(1000 * ratio), round(1000 * dfa), 0)
 
 
+def write_n(sheet, T0):
+    """Step 3e: the nonlinear sheet without memory, 3d's coexistence run otherwise (mode n)."""
+    lean = f'''/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
+import TTLib.Books.Neuroscience.WorkingModel
+
+/-!
+# The working model, step 3e: the nonlinear sheet without memory (ISS-180), written by books/T-Theory/neuroscience/sheet_memory.py on {datetime.date.today()}
+
+Step 3d's coexistence run with no memory stored (kappa 0): the nonlinear sheet (tanh), the median set, cold noise
+(T0 {T0:.4g}), seeds 404 and 405, the data's eyes-open setting. Registered after step 3d and because of it (ISSUES.md,
+ISS-180, commit a869a255); judged in `NonlinJudge`. Generated: do not edit.
+-/
+
+namespace TTLib.Books.Neuroscience.MemoryRunN
+
+/-- The alpha peak, its memory, the background, the eyes-open ratio, the DFA exponent; the spectrum's error not
+    measured here (0). -/
+def sheet : WorkingModel.Sheet := ⟨{', '.join(str(v) for v in sheet)}⟩
+
+end TTLib.Books.Neuroscience.MemoryRunN
+'''
+    OUT.write_text(lean, encoding="utf-8", newline="\n")
+    print("wrote", OUT)
+
+
 def main():
     p = sf.median_params()
     rng = np.random.default_rng(0)
@@ -147,6 +176,9 @@ def main():
     rms1 = float(np.sqrt(np.mean(us[len(us) * 2 // 7:] ** 2)))
     T0 = 0.1 / rms1
     print(f"T0 {T0:.4g} (unit-noise RMS of u {rms1:.4g})", flush=True)
+    if MODE == "n":
+        write_n(coexistence(p, 0.0, T0, memory=False), T0)
+        return
     # kappa: the smallest at which one stored pattern persists 2 s without noise
     one = rng.choice([-1.0, 1.0], size=(1, P * P))
     kappa = 0.0

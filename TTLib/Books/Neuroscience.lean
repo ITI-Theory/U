@@ -22,6 +22,7 @@ import TTLib.Books.Neuroscience.MemoryJudge
 import TTLib.Books.Neuroscience.MemoryUJudge
 import TTLib.Books.Neuroscience.MemoryHJudge
 import TTLib.Books.Neuroscience.MemoryMJudge
+import TTLib.Books.Neuroscience.NonlinJudge
 
 /-!
 # Neuroscience · the Fractal Thesis's book
@@ -232,7 +233,9 @@ def ledger : List (List Label × Claim) :=
    ([simulated], OpenFitJudge.cW4'),
    ([empiricalResult], OpenFitJudge.cSetting),
    ([simulated], MemoryHJudge.cRecall),
-   ([simulated], MemoryMJudge.cCoexist)]
+   ([simulated], MemoryMJudge.cCoexist),
+   ([simulated], NonlinJudge.cN4),
+   ([simulated], NonlinJudge.cMemoryHolds)]
 
 #labels ledger
 

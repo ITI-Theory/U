@@ -15472,6 +15472,9 @@ in real time in the browser. Steps, each its own commit and verdict:
       setting, the same measure). W4'n: at most half the alpha power. If it holds, the memory holds the rhythm up in
       3d; if not, the nonlinearity does. The script sheet_memory.py, mode n, writes
       TTLib/Books/Neuroscience/MemoryRunN.lean (a Sheet); the judge in MemoryMJudge.lean's neighbour, NonlinJudge.lean.
+      (13 Dec 14:1x, Copilot) Judged (NonlinJudge.lean): W4'n holds (0.345; peak 9.78 Hz, tau_m 124 ms, chi 0.430,
+      DFA 0.504). With 3d's 0.579: the memories hold the rhythm up against the eyes-open change, not the nonlinearity.
+      Book: a paragraph in The memory layer.
 - [ ] 4. The folded sheet: a cortical surface whose licence allows release (to check before use), the cotangent
       Laplacian; the USM scene thinking-brain in WebGPU (W9).
 - [ ] 5. Verdicts in Lean, the book sections (Neuroscience, Computing), the monitor's decision.
