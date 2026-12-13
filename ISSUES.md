@@ -14964,6 +14964,17 @@ as for every document. One book first, read by the author, then the rest.
       book?": language as the society's common drive, conventions grown from pairs, naming-game and committed-minority
       experiments; explicit language as a clear drive against costly mutual tuning, the ASD link). Data and licences to
       find first.
+      REGISTERED (13 Dec 21:0x, Copilot, before any code; the ballroom's mechanism, the theory book's part). Complex
+      Systems, the common drive and the coupling. N = 400 phase oscillators, natural frequencies normal (mean 0, sd 1)
+      in the drive's rotating frame; dtheta_i/dt = omega_i + K r sin(psi - theta_i) - F sin(theta_i) (Kuramoto's mean
+      field and a common drive; the forced Kuramoto model, Childs and Strogatz 2008), r e^(i psi) the order parameter;
+      RK4, dt 0.05, to t = 200 from uniform random phases; R the mean of r over t 100-200. K = 0, 0.2, ..., 4.0; F = 0,
+      0.25, 0.5, 1.0; seeds 0-9 a cell, a cell's verdict by its median R; K_half(F) the least K with median R >= 0.5.
+      D0, a check: at F = 0 the median R is below 0.3 at K = 1.0 and at least 0.5 at K = 3.0 (K_c = 2 / (pi g(0)), 1.60).
+      D1 (a common drive lowers the cost of coupling): K_half(0.5) <= K_half(0) / 2. D2 (the drive alone): at K = 0, F =
+      1, the median R >= 0.5. D3: K_half does not rise with F over the four drives. The equation in TTLib
+      (TTLib/Equations/Sync.lean); script kuramoto_drive.py writes TTLib/Books/ComplexSystems/Drive.lean; the judge
+      DriveJudge.lean.
 - [x] Formal Mathematics, H-AL's re-check (13 Dec 08:xx; answers private, Me/notebooklm/hal-answers/2026-12-13-formal-
       mathematics-recheck-q1/q2.md; source 11fc17a3). Q1: the new chapters accurate. Q2: all eight findings of the review
       dealt with. The weakness it names, no distributional PDE infrastructure, is route 2 (the distributional Green
