@@ -297,6 +297,18 @@ This also disciplines cross-country comparison. A credit market with recourse mo
 The practical rule is conservative: do not compare landscapes until the axes, walls, shocks, and observables have been named. Once they have been named, disagreement becomes productive, because economists can argue about a specified object rather than about an attractive metaphor. `interpretive`
 That conservatism is not retreat; it is how interdisciplinary models earn trust. `interpretive`
 
+## The Equity Default Swap: The Price of Falling Out of a Valley
+
+One financial contract prices almost exactly the event this volume keeps describing: a system leaving its basin over a barrier. JPMorgan introduced the equity default swap (EDS) around 2003 as a credit-like instrument written on a stock instead of a bond. The protection buyer pays a periodic premium, usually for five years. If the stock price ever falls to a barrier, usually 30 per cent of its price at the start, the premium stops and the seller pays a fixed amount, usually half the notional. As Medova and Smith describe it, the contract also pays on a credit event of the reference firm, as a credit default swap does [@medova2005pricing]. Read through this book's grammar, the 30 per cent barrier is a valley's rim drawn in the stock's own price, and the EDS spread is the market's price for the stock falling out over it `interpretive`.
+
+*An author's note.* I wrote the code for the trader model of the equity default swap as a contractor in JPMorgan's global equity derivatives group in 2002 and 2003. Nothing in this section draws on that model, its code or its parameters: the instrument and its pricing are described here from public sources only. Twenty-three years on, it is a pleasure to meet the contract again from the other side, as a test of a theory of valleys.
+
+**The contract as a model.** The EDS is written in the programme's proof assistant the way a quant would want it (`TTLib.Theories.EquityDefaultSwap`). A contract pays a fixed amount the first time a stock's price touches a level. The contract plugs into a market given as finitely many scenarios, each a weight and a price path. Its fair spread per period is the payout times the chance it pays by the horizon, divided by the premium leg, the expected number of periods the premium is paid. In a structural model, default is the equity price reaching zero. Then the EDS trigger contains default, because a path that reaches zero has passed 30 per cent on the way. The model proves the consequence for any such market. At equal payout (a CDS with 50 per cent recovery), the EDS pays at least as often as the CDS, its premium is paid for no longer, and so its fair spread is at least the CDS's `kernel-verified`. For the contract as Medova and Smith describe it, which also pays on a credit event, the containment holds by the contract's own terms. The theorem matters for the pure barrier form, where it rests on a premise about the world: firms do not default while their shares still trade above 30 per cent of an earlier price. The model records no default data, so that premise is open `open-hypothesis`. Published structural pricing agrees in direction. In Medova and Smith's worked example, a firm whose CDS spread is that of an investment-grade name has a five-year EDS, with a 30 per cent trigger, priced about where some speculative-grade firms' CDS spreads sit.
+
+**The barrier against the random walk.** The standard model of a stock price, geometric Brownian motion, says how often a stock should fall to 30 per cent of its starting price within five years, given its volatility. This volume's account of markets near criticality, with heavy tails and volatility that clusters, predicts that such falls happen more often than that. The prediction was registered before any prices were read (ISSUES.md, ISS-176). The data were twenty large US stocks, daily from 1982 to 2025, as curated by Al Ridhawi, Haj Ali and Al Osman [@alridhawi2026ohlcv]. For each stock, every quarter's first trading day started a five-year window, and an event was a close at or below 30 per cent of the window's start. Geometric Brownian motion's expected count came from each stock's own volatility and drift. E1 predicted more events than the random walk expects; E2, at least twice as many; E3, that more stocks fall more often than expected than less often.
+
+All three fail. The twenty stocks fell to the barrier in 39 windows; the random walk expected 40.1. Five stocks fell more often than expected (Apple, Boeing, Caterpillar, McDonald's and UnitedHealth), fifteen less often `empirical-result` (`Economics.EdsBarrierJudge`). The sample is biased against the prediction in two ways: it holds only survivors, today's large firms, and a firm whose shares fell 70 per cent and stayed there is less likely to be among them; and the check uses daily closes, which see fewer touches than continuous monitoring. Both biases are real, but neither rescues the registered claim, which was made knowing them. A third point cuts the other way, and it is the more instructive. The random walk was calibrated on each stock's whole history, crashes included, so its volatility already contains the heavy tails it is meant to lack. The test asked whether the falls exceed what a stock's own long-run volatility implies; they do not, but that long-run volatility is partly made of the falls. What the data do show is concentration. The falls sit in a few stocks, while the random walk spreads them across all of them. That is the shape clustered volatility would give, but it was not the registered test, and here it is a reading `interpretive`. A sharper test needs a survivorship-free universe of stocks, including the ones that delisted, and a random walk calibrated before each window rather than on all history.
+
 ## Ledger
 
 | Claim | Label | Source |
@@ -306,6 +318,9 @@ That conservatism is not retreat; it is how interdisciplinary models earn trust.
 | The swarm propagator complexity theorem is exact only under its stated $0<N<K$ condition. | `kernel-verified` | `paper/proofs/SwarmPropagator.lean::propagator_beats_classical` |
 | Market temperature, correlation length, and barrier height are model-dependent constructs. | `open-hypothesis` | This chapter |
 | No investment advice follows from criticality language. | `interpretive` | This chapter |
+| In a structural market, the equity default swap's trigger contains default: at equal payout its fair spread is at least the CDS's. | `kernel-verified` | `Theories.EquityDefaultSwap` |
+| Firms do not default while their equity is above 30% of an earlier price (the pure-barrier EDS's premise). | `open-hypothesis` | `Theories.EquityDefaultSwap` |
+| Twenty large US stocks, 1982-2025: 39 five-year falls to 30% against geometric Brownian motion's 40.1; more falls than GBM (E1), twice as many (E2) and most stocks above GBM (E3) refuted. | `empirical-result` | `Economics.EdsBarrierJudge` |
 
 # Behaviour, Institutions, and Mechanism Design as Landscape Engineering
 
@@ -402,77 +417,51 @@ For game theorists, the bad attractor problem connects to equilibrium refinement
 | Platform algorithms can be studied as operators that reshape economic attractors. | `open-hypothesis` | This chapter |
 | Laboratory games, agent-based models, and institutional natural experiments are candidate validation paths. | `open-hypothesis` | This chapter |
 
-# Reading Single-Step Multi-Agent Coordination
+# What the Papers Contribute
 
+Six papers carry this volume's argument, and six are printed at the end in their own voice. What follows says what each contributes to an economist, and where its claims are models and proposals rather than findings.
+
+## Single-Step Multi-Agent Coordination
 The swarm-propagator paper matters to economists because markets and institutions are coordination devices. Prices, rates, clearing mechanisms, public announcements, and platforms all try to compress dispersed local information into a usable global signal. The paper's formal core is a comparison between repeated local message passing and a single Green's-function update $G\cdot s$. Its Lean-backed arithmetic result is narrow: concrete cost $N^2$ beats $NK$ when $0<N<K$, with break-even at $K=N$. `kernel-verified` The file also contains a definitional one-step statement sometimes described as jam resistance after $G$ has been distributed; its economic significance is interpretive, not a theorem about actual communication networks. `interpretive`
 
 For economic readers, the paper should be read as an architecture claim, not as proof of market efficiency. A market rarely has a truthful precomputed $G$; agents may profit from hiding information; the network changes endogenously; communication has incentives as well as cost. Yet the comparison is fruitful. It asks when an institution can replace slow bilateral adjustment with a public kernel: a clearing price, auction result, benchmark, or rule that lets many agents update at once. The exact complexity theorem stays in computer science; the market interpretation is `interpretive`.
 
 The paper also warns against overclaiming examples. If a benchmark or historical analogy uses $K<N$, it cannot cite the $K>N$ inequality as raw operation proof. Economists should preserve the theorem's condition and reinterpret broad examples as latency, topology, or broadcast illustrations. That repair makes the result more credible, not less. It shows how a formal theorem can discipline economic metaphor.
 
-{{AddPaper ../../paper/soma/swarm-propagator/swarm-propagator.md}}
-
-{{AddPage}}
-
-# Reading Experimental Benchmarks
-
+## Experimental Benchmarks
 The experimental-validation paper collects computational demonstrations around attractor escape, WKB gating, synchronisation, and hysteresis. Its most important lesson for economics is evidential hygiene. A simulation can show that a mechanism works in a specified model class; it does not show that the mechanism governs financial markets, regulatory policy, or human therapy. The paper's QUANT-EXP-1 material is an exact 8-qubit statevector simulation, not hardware evidence and not market evidence. `simulated`
 
 Economists can nevertheless use the benchmark style. A good economic benchmark would define a game or market landscape, specify classical adjustment, specify a field or tunnelling update, pre-register success metrics, and compare outcomes under controlled shocks. The God-Knob hysteresis idea translates into economics as a test for asymmetric thresholds: does a market require more intervention to leave a panic basin than it required shock to enter it? That question is empirical. The benchmark paper supplies a template for asking it without pretending the answer is already known.
 
 The paper should also be read with the programme's evidence discipline in mind. Some theorem names refer to arithmetic or definitional facts; some global optimality claims depend on axioms pending PDE scaffolding; and current Lean files still contain explicit `sorry` placeholders. That does not invalidate the benchmarks. It locates them. Economics should inherit the same labels: proof where proof exists, simulation where simulation exists, and open hypothesis where market validation remains undone.
 
-{{AddPaper ../../paper/soma/experimental-validation/experimental-validation.md}}
-
-{{AddPage}}
-
-# Reading Nash Equilibria as Hopfield Energy Minima
-
+## Nash Equilibria as Hopfield Energy Minima
 The game-theory anchor paper is the volume's centre, and it needs the most careful reading. Its thesis is powerful: strategic equilibria can be understood as attractors in an energy landscape. For exact potential games this is mathematically right after the sign change $H=-\Phi$. For symmetric Hopfield-like interaction games, the descent dynamics are equally natural. For general games, the claim must be weakened. Not every Nash equilibrium is a Hopfield minimum, because not every game has a potential. `derived-under-assumptions`
 
 The paper is therefore best read as a research programme with an exact core. Its examples -- coordination, market crashes, regulatory thresholds, and the Prisoner's Dilemma -- should be sorted by evidence label. Coordination games and congestion games can be exact potential cases. Market crashes are `open-hypothesis` unless a state vector, potential, and validation protocol are supplied. The Prisoner's Dilemma requires repair: mutual cooperation is not a Nash equilibrium in the one-shot game; institutions can transform the game so cooperation becomes stable.
 
 Read charitably but mathematically. The slogan "the landscape is the theory" is the right instinct. The economist's task is to define the landscape, prove when it is a potential, measure the barriers, and test the transition predictions. If this anchor paper is developed further, the first formal deliverable should be a theorem stating exact assumptions for the Nash--Hopfield correspondence, plus negative examples showing where it fails.
 
-{{AddPaper soma-game-theory/soma-game-theory.md}}
-
-{{AddPage}}
-
-# Reading The Soma-Field Research Programme
-
+## The Soma-Field Research Programme
 The synthesis paper explains the wider programme from which the economics translation borrows its language. Its method is mathematical co-identification: find a shared type signature, then import theorems only under matching assumptions. For economics, the important part is not the strongest rhetoric about emotional fields. It is the audit rule: identity under relabelling requires preserved equations, boundary conditions, domains, codomains, symmetries, and assumptions. `interpretive`
 
 The paper also shows the source of the programme's attractor vocabulary: Hopfield energy, Langevin dynamics, memory kernels, thresholds, and WKB-style barrier crossing. Economists can use those ideas without accepting every clinical or physical interpretation. A market landscape is not an emotional landscape. But if both are represented by an energy function and stochastic dynamics, some mathematics may travel. The synthesis paper's value is to state the ambition; the economics volume's responsibility is to narrow it.
 
 Readers should watch the evidence labels. QUANT-EXP-1 is simulated reachability. Lean proofs hold under definitions and axioms. Clinical and lived-experience material is testimony and hypothesis. The economics translation should be judged by economic criteria: theorem correctness, model identification, empirical prediction, and comparison with existing economic models.
 
-{{AddPaper ../../paper/soma/soma-field-synthesis/soma-field-synthesis.md}}
-
-{{AddPage}}
-
-# Reading Mathematical Co-identification
-
+## Mathematical Co-identification
 This methodological paper is the safeguard against bad interdisciplinarity. Its central warning is that structural import is neither loose metaphor nor unrestricted ontology. A theorem travels only when the type signature and assumptions travel. Economics already knows this through Black--Scholes: the option-pricing equation inherits machinery from the heat equation because the PDE structure matches under transformation [@blackscholes1973]. The same discipline must govern Nash--Hopfield, market-criticality, and behavioural-landscape claims. `interpretive`
 
 The paper's failure modes are especially relevant. Unit coincidence, over-identification, boundary mismatch, and metaphor traps are common in economics imports from physics. A price is not a temperature because both are scalars. A correlation network is not a lattice because both have edges. A crash is not a phase transition because both are abrupt. Co-identification requires more: operator, dynamics, invariants, singularities, and empirical mapping.
 
 For this volume, the paper supplies the rulebook. Exact potential games qualify for strong transfer. General games require decomposition. Financial criticality requires operational order parameters. Behavioural economics requires preservation of known empirical constructs. Regulatory WKB requires a stochastic action model. The paper is therefore not decorative background; it is the standard by which the economics claims should be accepted or rejected.
 
-{{AddPaper ../../paper/soma/mathematical-co-identification/mathematical-co-identification.md}}
-
-{{AddPage}}
-
-# Reading The Soma-Field
-
+## The Soma-Field
 The Soma-Field paper is the scientific core of the wider programme. Its immediate subject is emotional dynamics, not economics. Economists should read it for three formal motifs: energy landscapes, thresholded awareness, and memory kernels. The finite model $H(e)=-\tfrac12 e^TWe-b^Te$ supplies the Hopfield template; stochastic dynamics supply transition and trapping; memory kernels supply path dependence. `derived-under-assumptions`
 
 The translation to economics must be selective. A market does not have a limbic system; an institution does not have a body schema; a crash is not trauma. But economic systems do have path dependence, reference points, lock-in, hysteresis, and coupled adjustment. The Soma-Field paper gives one vocabulary for such phenomena, provided the substrate differences are respected. Its clinical claims remain clinical hypotheses; its economic use is formal and interpretive.
 
 The most important caution is that Lean and equations do not validate a domain interpretation automatically. The paper's Hopfield and propagator mathematics can inspire economic modelling. The economic model must then stand on its own: specified variables, identified couplings, measured transitions, and falsifiable predictions. Read the Soma-Field paper as a source of formal grammar, not as an already completed economics proof.
-
-{{AddPaper ../../paper/soma/soma-field-paper/soma-field-paper.md}}
-
-{{AddPage}}
 
 # Conclusion: Economic Criticality Without Metaphysical Inflation
 
@@ -564,6 +553,34 @@ Each row of the Evidence Ledger: its labels against the state the Lean model com
 
 ::: {.model-ledger ledger="TTLib.Books.Economics.ledger"}
 :::
+
+# The Papers {.unnumbered}
+
+The papers the chapter "What the Papers Contribute" introduces, as published, each in its own voice. Their claims are read through this book's evidence labels and its ledger.
+
+{{AddPaper ../../paper/soma/swarm-propagator/swarm-propagator.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/experimental-validation/experimental-validation.md}}
+
+{{AddPage}}
+
+{{AddPaper soma-game-theory/soma-game-theory.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/soma-field-synthesis/soma-field-synthesis.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/mathematical-co-identification/mathematical-co-identification.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/soma-field-paper/soma-field-paper.md}}
+
+{{AddPage}}
 
 # [T]-Theory Cheatsheet
 

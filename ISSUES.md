@@ -15354,6 +15354,15 @@ as for every document. One book first, read by the author, then the rest.
       count. E2: observed at least twice expected. E3: more stocks with observed above expected than below. Overlapping
       windows: counts, not a significance test. Script books/T-Theory/economics/eds_barrier.py writes
       TTLib/Books/Economics/EdsBarrier.lean; judge EdsBarrierJudge.lean.
+      The README does not say Close is split-adjusted, so Adjusted Close (the registered rule); VIX left out (an index).
+      VERDICTS (Lean kernel, TTLib/Books/Economics/EdsBarrierJudge.lean): E1 REFUTED (39 events against GBM's 40.1),
+      E2 REFUTED, E3 REFUTED (5 stocks above GBM: AAPL, BA, CAT, MCD, UNH; 15 below). Reading: calibrated on each
+      stock's whole history (its crashes inside sigma), GBM gets the aggregate right and the distribution wrong: the
+      falls concentrate in a few stocks (clustering's shape, not registered). Next, sharper: a survivorship-free
+      universe and sigma from before each window. Also: TTLib/Theories/EquityDefaultSwap.lean (the contract plugs into
+      a finite market; the trigger contains default; at equal payout the EDS spread is at least the CDS's,
+      kernel-verified; the pure-barrier premise open). Book: "The Equity Default Swap: The Price of Falling Out of a
+      Valley", with the author's note (public sources only).
 - [ ] Psychiatry and ASD, the kick-off (13 Dec 21:5x, the author). Test 1, double empathy: synchrony set by the pair's
       match, not either person's diagnosis; on an open dataset of interpersonal timing or synchrony with matched and
       mixed pairs (OpenNeuro, OSF; the licence checked before use); if none, the mechanism in the ballroom model

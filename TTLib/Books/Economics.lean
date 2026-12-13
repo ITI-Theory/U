@@ -8,6 +8,8 @@ import TTLib.Papers.P3
 import TTLib.Papers.P4
 import TTLib.Papers.P12
 import TTLib.Papers.P19
+import TTLib.Books.Economics.EdsBarrierJudge
+import TTLib.Theories.EquityDefaultSwap
 
 /-!
 # Economics · the Fractal Thesis's book
@@ -184,13 +186,15 @@ def ledger : List (List Label × Claim) :=
    ([interpretive], c17),
    ([interpretive], c18),
    ([openHypothesis], c19),
-   ([interpretive], c20)]
+   ([interpretive], c20),
+   ([kernelVerified], Theories.EquityDefaultSwap.cContains)]
 
 #labels ledger
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ Papers.P19.claims ++ Papers.P12.claims ++ Papers.P4.claims ++ Papers.P3.claims ++ Papers.P1.claims
+  ledger.map (·.2) ++ [EdsBarrierJudge.cE1, EdsBarrierJudge.cE2, EdsBarrierJudge.cE3,
+    Theories.EquityDefaultSwap.cStructural] ++ Papers.P19.claims ++ Papers.P12.claims ++ Papers.P4.claims ++ Papers.P3.claims ++ Papers.P1.claims
 
 #status claims
 
