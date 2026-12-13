@@ -14905,6 +14905,16 @@ as for every document. One book first, read by the author, then the rest.
       (cFirstHere, a witness). Neither "the first pole" nor "the first spanning pole" picks the threshold on all three
       networks; the selection rule is open again (a guess, untested: reach, not participation). Book: "The first
       spanning pole", two paragraphs and a ledger row.
+      REGISTERED (13 Dec 15:3x, Copilot, after the Oregon verdict and because of it; nothing below computed yet; the
+      simulated giant shares at T_sim and 2 T_sim are already recorded and were seen). Complex Systems, the propagator,
+      not the pole: Karrer, Newman and Zdeborova's message passing (2014), which uses the whole non-backtracking
+      operator, against the simulated outbreak sizes on ca-GrQc, p2p-Gnutella08 and oregon1_010331 (each its largest
+      component, loaded as pole_network.py). Messages u_(i<-j) = 1 - T + T prod_(k in N(j) minus i) u_(j<-k), from u = 0,
+      iterated to a change below 1e-10 (at most 20,000 sweeps); S_MP = mean over i of 1 - prod_(j in N(i)) (1 - T + T
+      u_(i<-j)). The configuration model's S_CM from the degree sequence alone (generating functions, the same
+      iteration). Points: each network's recorded T_sim and 2 T_sim (six). M1: |S_MP - S_sim| at most 0.05 at all six.
+      M2: S_MP closer to S_sim than S_CM at at least five of six. M3, a check: S_MP below 0.001 at 0.9/lambda_B on all
+      three. Script pole_mp.py writes TTLib/Books/ComplexSystems/PoleMP.lean; the judge PoleMPJudge.lean.
 - [x] Formal Mathematics, H-AL's re-check (13 Dec 08:xx; answers private, Me/notebooklm/hal-answers/2026-12-13-formal-
       mathematics-recheck-q1/q2.md; source 11fc17a3). Q1: the new chapters accurate. Q2: all eight findings of the review
       dealt with. The weakness it names, no distributional PDE infrastructure, is route 2 (the distributional Green
