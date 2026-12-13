@@ -14956,6 +14956,16 @@ as for every document. One book first, read by the author, then the rest.
       Checked by simulating the linearised delayed ring (N = 30, 59: decays; one gap with V' = 1.04: grows). Reading:
       with the reaction time and the two-gap weights measured, the even flow of the single file has no linear
       instability where people stop and go; the stop-and-go is finite-amplitude (a body's stop), not a pole crossing.
+      REGISTERED (14 Dec 00:5x, Copilot, after B1-B2 and because of their reading; nothing computed). The fold test.
+      Model: v_n(t) = 0 if h1_n(t - tau) < d, else clip(b0 + b1 h1 + b2 h2 at t - tau, 0, v0); tau = 0.8125 s, b0, b1,
+      b2 A1's pooled fit (intercept included), v0 = the 99th percentile of observed speeds over all runs; d measured
+      first: the median gap in front of walker-frames slower than 0.1 m/s in the runs N = 52-59. Each ring N in {15, 30,
+      47, 52, 55, 59}, 26.5 m, Euler dt 1/16 s, from even flow; 300 s, the last 100 s judged by F's criterion (10% of
+      walker-frames slower than 0.1 m/s); a collision (a gap <= 0) counts as a runaway, which reproduces nothing. Small
+      kick: one walker moved forward by 1% of its headway. Large kick: one walker held at speed 0 for the first 2 s.
+      C1 (stable to small ripples): after the small kick no ring stops and goes. C2 (a fold): after the large kick the
+      rings stop and go exactly as observed (N = 52, 55, 59 yes; 15, 30, 47 no) in at least 5 of 6. Script
+      crowd_fold.py writes TTLib/Books/ComplexSystems/CrowdFold.lean; judge CrowdFoldJudge.lean.
 - [x] Complex Systems, H-AL's re-check (13 Dec 01:4x; answers private, Me/notebooklm/hal-answers/2026-12-13-complex-
       systems-recheck-q1/q2.md; source 802d12c9). Q2: all five findings of the 12 Dec review dealt with. Q1, triaged:
       (a) "irrelevant ... would do" overstated: reworded (a one-parameter fit's decay, not a flow; what "irrelevant"
