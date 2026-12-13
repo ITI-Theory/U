@@ -184,6 +184,10 @@ An exe in U's root package will not link here (its dependencies need a C compile
   registering, run the measurement on the model twice and look at the spread.
 - `decide` cannot evaluate `List.mergeSort` (well-founded recursion): for a median in a judge, write a structural
   insertion sort (`ComplexSystems/BreakJudge.lean`, `isort`).
+- `decide` times out at `whnf` (200000 heartbeats) on heavy but finite work (ranks over 200 rows, O(n²)):
+  `decide +kernel` skips the elaborator's evaluation and lets the kernel decide (`PPE/LegitimacyJudge.lean`, L2).
+- Never round-trip a file through PowerShell's `Get-Content ... | python` or `-replace`: it reads UTF-8 as cp1252 and
+  writes mojibake (`∀` became `âˆ€`). Edit in Python with `encoding="utf-8"`; to repair, `t.encode("cp1252").decode("utf-8")`.
 - a module edited but not rebuilt is read stale by `lake env lean` on its importers: `lake build` the edited module
   first (the ledger printed old claim texts until it was);
 - a registered verdict on published or recorded numbers: `opaque` observations, a `class Published`/`Recorded` saying
