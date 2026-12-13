@@ -6559,7 +6559,7 @@ question again; small edits trigger none.
 | Formal Mathematics | 23,500 | 0 | review triaged; chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
 | Computer Science | 17,700 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2; The Tools as Languages (CSLib, 13 Dec); 30k next |
 | Neuroscience | 18,800 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180); Five Ways of Being Inside (13 Dec); 30k next |
-| Clinical Psychology | 16,700 | 8 | |
+| Clinical Psychology | 16,700 | 8 | (the Trauma volume) planned test: EMDR's working-memory account in the memory network (ISS-176) |
 | Psychiatry and ASD | 17,200 | 7 | |
 | Music and Arts | 16,900 | 5 | |
 | Social Science | 17,500 | 6 | |
@@ -14944,6 +14944,17 @@ as for every document. One book first, read by the author, then the rest.
       runtime modulation architecture; chapter ideas weighed: the aperiodic slope under arousal now (registered), the
       rest (CSD modelling, pymdp bridge, MEG landscapes, elastography, hyperscanning) Future Work; its hyperscanning
       idea writes the dyad as a tensor product: the classical dyad is a direct sum (FM's Rosetta chapter).
+- [ ] Trauma (books/T-Theory/clinical-psychology), a PLANNED test, not yet registered (the author, 13 Dec 12:4x, asked
+      for it to be noted for when the waterfall reaches this book). EMDR and the model: its leading account is that the
+      eye movements tax working memory while the memory is held, so each recall is re-stored less vivid and less
+      charged (van den Hout and Engelhard); dismantling studies are mixed on what the eye movements add beyond
+      exposure. The test, in the memory network (and the working model's memory layer, ISS-180, when built): recall a
+      stored "trauma" pattern repeatedly with and without a competing working-memory load, re-storing it after each
+      recall (reconsolidation), and ask whether its basin gets shallower (depth, the pattern's recall from noise, the
+      barrier out of it) faster with the load. The model's pictures to cite: trauma-well (registry/model.yaml), the
+      valleys' BRIDGE (the resource; EMDR's resource installation), the window of tolerance as a warm, not hot, field
+      (CapacityJudge: heat near capacity hurts recall). The sources to verify when registering; the model's claims are
+      pictures, not clinical guidance, and the chapter says so.
 - [ ] Neuroscience (from 13 Dec 02:3x; 12,200 own words, five Reading stubs). The chat sweep: 11 pending threads (session
       file book-sweep-cs-neuro2.txt; private).
       REGISTERED (13 Dec 02:4x, Copilot, before any code is written or any data downloaded; the author, 02:31: "go go go").
