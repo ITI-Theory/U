@@ -20,7 +20,10 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sheet_flat as sf  # noqa: E402
 
-OUT = sf.U / "TTLib" / "Books" / "Neuroscience" / "MemoryRun.lean"
+# the readout: "phi" (step 3, the parcels' mean wave field) or "u" (step 3b, the parcels' mean cortical source)
+MODE = sys.argv[1] if len(sys.argv) > 1 else "phi"
+NAME = "MemoryRun" if MODE == "phi" else "MemoryRunU"
+OUT = sf.U / "TTLib" / "Books" / "Neuroscience" / f"{NAME}.lean"
 N, P, B = sf.N, 8, 4                  # patches a side, parcels a side, patches per parcel a side
 DT, GAMMA, RE = sf.DT, sf.GAMMA, sf.RE
 KAPPAS = [0.5, 1, 2, 4, 8, 16]
@@ -85,7 +88,7 @@ def run(p, seconds, W=None, kappa=0.0, start=None, noise=0.0, linear=False, seed
         if not np.isfinite(y[0, 0, 0]):
             return None, None
         if k % sample_every == 0:
-            traj.append(parcels(y[0]))
+            traj.append(parcels(y[0]) if MODE == "phi" else parcels(y[2]))
             us.append(y[2].copy())
     return np.array(traj), np.array(us)
 
@@ -143,23 +146,23 @@ Authors: Alistair Johnson
 import TTLib.Books.Neuroscience.WorkingModel
 
 /-!
-# The working model, steps 2b and 3: the nonlinear sheet's memory (ISS-180), written by books/T-Theory/neuroscience/sheet_memory.py on {datetime.date.today()}
+# The working model, steps 2b and 3: the nonlinear sheet's memory, read through {'the wave field phi_e' if MODE == 'phi' else 'the cortical source u'} (ISS-180), written by books/T-Theory/neuroscience/sheet_memory.py on {datetime.date.today()}
 
 Step 2's sheet with the cortical source through tanh, and the memory layer over 8 x 8 parcels (Hebbian W, kappa times
 W on the parcels' mean phi_e). kappa {kappa} (the smallest of {KAPPAS} at which one stored pattern persists 2 s without
 noise; 0: none did); T0 {T0:.4g} (the linear sheet's rest RMS of u to 0.1). Recall of 100 cues (30% of signs flipped):
-M = 6 cold; M = 9 cold and hot (T = 3 T0). Registered before any code was written (ISSUES.md, ISS-180, commit
-9c0ec44a); judged in `MemoryJudge`. Generated: do not edit.
+M = 6 cold; M = 9 cold and hot (T = 3 T0). Registered (ISSUES.md, ISS-180, commit
+{'9c0ec44a, before any code' if MODE == 'phi' else 'b6bac890, after step 3 and because of it'}); judged in `{'MemoryJudge' if MODE == 'phi' else 'MemoryUJudge'}`. Generated: do not edit.
 -/
 
-namespace TTLib.Books.Neuroscience.MemoryRun
+namespace TTLib.Books.Neuroscience.{NAME}
 
 /-- kappa, in thousandths. -/
 def kappa : Nat := {round(1000 * kappa)}
 
 def memory : WorkingModel.Memory := ⟨{low}, {cold}, {hot}⟩
 
-end TTLib.Books.Neuroscience.MemoryRun
+end TTLib.Books.Neuroscience.{NAME}
 '''
     OUT.write_text(lean, encoding="utf-8", newline="\n")
     print("wrote", OUT)

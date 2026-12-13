@@ -15436,6 +15436,18 @@ in real time in the browser. Steps, each its own commit and verdict:
       as in step 3 except the readout, which is the parcels' mean of the cortical source u (the local firing), for
       kappa's calibration and the trials alike. W6, W7 as before. The script sheet_memory.py with readout u writes
       TTLib/Books/Neuroscience/MemoryRunU.lean; the judge MemoryUJudge.lean.
+      (13 Dec 13:5x, Copilot) Judged (MemoryUJudge.lean): W6, W7 REFUTED again. kappa calibrated to 1 (0.5 failed);
+      recall 0/100 (M = 6), 0/100 cold and 0/100 hot (M = 9). Diagnostic after the verdict, labelled so: the memory
+      equation as written in TTLib (memory-layer) normalises by M, so each pattern is M times weaker with M stored;
+      kappa scaled by 6 for M = 6 recalls 4 of 10 cues exactly (overlap 0.91), the rest partial (0.31, 0.19): the
+      normalisation is one cause, and the sheet's own dynamics (delays, strong inhibition, smoothing) make it a weak
+      memory even so; a classical Hopfield network at this load recalls nearly all.
+      REGISTERED (13 Dec 13:5x, Copilot, after 3 and 3b and because of them; labelled so). Step 3c: the memory-layer
+      equation corrected at source to Hopfield's normalisation, by the number of parcels (kappa/N_p sum xi xi^T, N_p =
+      64): each stored pattern keeps its strength as more are stored. Readout through u; kappa's calibration rule
+      unchanged but on the grid 8, 16, 32, 64, 128, 256 (a factor N_p from 3b's); trials as before. The script with
+      readout u and the corrected normalisation writes TTLib/Books/Neuroscience/MemoryRunH.lean; the judge
+      MemoryHJudge.lean. If 3c fails too, the book says the memory layer as built does not work, and why.
 - [ ] 4. The folded sheet: a cortical surface whose licence allows release (to check before use), the cotangent
       Laplacian; the USM scene thinking-brain in WebGPU (W9).
 - [ ] 5. Verdicts in Lean, the book sections (Neuroscience, Computing), the monitor's decision.
