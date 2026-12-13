@@ -15143,6 +15143,9 @@ as for every document. One book first, read by the author, then the rest.
       the frequency of stocks falling to 30% of their price within five years against geometric Brownian motion's
       first-passage prediction (the programme's heavy tails predict more), on open price data, the licence first. In
       "Markets Near Criticality".
+      An author's note in that section (the author, 22:13: "be nice to add it"): the author wrote the trader model's code
+      for the equity default swap as a contractor at JPMorgan's global equity derivatives group, 2002-03. Only public
+      sources for the instrument and its pricing; nothing from the internal model, code or parameters.
 - [ ] Psychiatry and ASD, the kick-off (13 Dec 21:5x, the author). Test 1, double empathy: synchrony set by the pair's
       match, not either person's diagnosis; on an open dataset of interpersonal timing or synchrony with matched and
       mixed pairs (OpenNeuro, OSF; the licence checked before use); if none, the mechanism in the ballroom model
