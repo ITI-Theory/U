@@ -6555,7 +6555,7 @@ question again; small edits trigger none.
 | Geophysics | 30,600 | 0 | READY for the author's reading (12 Dec); C2 judged since (20:4x) |
 | Philosophy | 95,000 | 0 | READY for the author's reading (12 Dec 21:0x: review, re-check, chat sweep done) |
 | Physics | 30,200 | 0 | READY for the author's reading (12 Dec 22:0x: re-check clean, chat sweep done) |
-| Complex Systems | 23,200 | 0 | tests: E, flock, ladder, size, pole, RG x2, the phantom jam; crowds chapter (13 Dec); re-check 2 triaged; crowd test, 30k next |
+| Complex Systems | 24,300 | 0 | tests: E, flock, ladder, size, pole, RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
 | Formal Mathematics | 23,500 | 0 | review triaged; chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
 | Computer Science | 15,900 | 0 | review triaged; tests: the stronger baseline, temperature near capacity; The Tools as Languages (CSLib, 13 Dec); 30k next |
 | Neuroscience | 14,300 | 0 | review triaged; tests: the alpha line, the eyes open; Five Ways of Being Inside (13 Dec); 30k next |
@@ -14827,6 +14827,17 @@ as for every document. One book first, read by the author, then the rest.
       crowd) is not tested: a single file does not become turbulent; it stays open. The script
       books/T-Theory/complex-systems/crowd_singlefile.py writes TTLib/Books/ComplexSystems/Crowd.lean; the verdicts
       Lean's (CrowdJudge.lean); a failed one reported as failed.
+      (13 Dec 09:xx, Copilot) Judged (CrowdJudge.lean): W1, W2 refuted; W3 holds (4 order changes in 2,325 frames, run
+      N = 55; none elsewhere). The pooled fit: v0 0.599 m/s, hc 0.876 m, w 0.436 m, a -0.080 /s (negative): every
+      margin positive, W1 no test; the simulations run away (W2). No run met the registered stop-and-go criterion: the
+      dense runs' moving phases are slower than 0.3 m/s (90th percentile 0.17-0.22). What holds (cWhatHolds): runs
+      N = 52-59 stopped > 30% of the time, N = 15-47 < 3%; the change between mean headways 0.56 and 0.51 m. Diagnostics
+      after the verdicts, labelled so in the book: in N = 52-59 every walker alternates stopping and moving, and a
+      walker's speed follows the leader's by 0.7-0.9 s (stops travel backwards); none alternate in N <= 47. Per-run a:
+      0.09-0.16 /s (0.16-0.33 with a 0.5 s lag), negative in N = 15 (free walking, bends), which turns the pooled fit;
+      even with per-run a every margin is positive, largest at N = 30, where nobody stops. Next registration: the full
+      velocity difference model (Jiang, Wu, Zhu 2001) with the lag measured. Book: "The single file, tested", in "When a
+      Crowd Becomes a Medium"; Future Work.
 - [x] Complex Systems, H-AL's re-check (13 Dec 01:4x; answers private, Me/notebooklm/hal-answers/2026-12-13-complex-
       systems-recheck-q1/q2.md; source 802d12c9). Q2: all five findings of the 12 Dec review dealt with. Q1, triaged:
       (a) "irrelevant ... would do" overstated: reworded (a one-parameter fit's decay, not a flow; what "irrelevant"
