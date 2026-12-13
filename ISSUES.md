@@ -14787,6 +14787,17 @@ as for every document. One book first, read by the author, then the rest.
       the coupling (b = 4: 0.50 / 0.41 / 0.33 diffusive / ballistic / one step; b = 16: 0.20 / 0.079 / 0.030) but it
       falls with the block on every clock. Book: "The flock renormalised", two paragraphs added; Future Work: a flow
       (many b, z fitted, inertial flock).
+- [x] Complex Systems, H-AL's re-check (13 Dec 01:4x; answers private, Me/notebooklm/hal-answers/2026-12-13-complex-
+      systems-recheck-q1/q2.md; source 802d12c9). Q2: all five findings of the 12 Dec review dealt with. Q1, triaged:
+      (a) "irrelevant ... would do" overstated: reworded (a one-parameter fit's decay, not a flow; what "irrelevant"
+      would need). (b) "partly an artefact of the clock" overstated: reworded (an observation with z guessed; the fall
+      that remains is no artefact). (c) "Fatal flaw: fixed blocks scatter by step 50-100": checked, not so; a diagnostic
+      (session script rg_spread.py, seeds 0-2): the members' RMS spread grows 12-30% over 200 steps (b = 16: 1.5 to at
+      most 2.0, cell side 3.5; b = 64: 3.5 to at most 4.4, side 7.1); in the book, labelled a diagnostic. (d) Eulerian
+      blocks, z measured from space-time correlations, Toner-Tu fields: Future Work. Q2's weaknesses: analytic beta
+      functions and causal-emergence numbers are Future Work already; "the appended papers assert uncorrected claims":
+      five of six carry Tested Since (the geographic paper has none: nothing tested from it yet); the zoomable paper's
+      gains two bullets (the flock renormalised; the zoom factors as a cocycle, FM).
       (12 Dec 21:0x, Copilot) Judged (PoleJudge.lean): P1 refuted (T_sim 0.14 against 1/lambda_B 0.0225, six times off);
       P2 passes nominally (1/lambda_A 0.0219); what holds: T_sim more than five times the first pole and within 15% of
       1/<k> (0.155). N 4,158, edges 13,422, clustering 0.557. A diagnostic after the verdict, labelled so in the book:

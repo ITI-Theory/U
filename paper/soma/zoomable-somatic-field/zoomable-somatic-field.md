@@ -1280,6 +1280,16 @@ The Physics book registered a test of the zoom before deciding it in Lean (`TTLi
   step, 11.6% below the ladder's, unevenly: seventeen decades in the one step from the string boundary to the nucleus.
   A ladder of equal steps between fixed ends has its step fixed by the ends, so the step carries nothing beyond
   $H_0$. The repair is a step that depends on the level, a flow with a beta function (`ZoomJudge`).
+- **The same equation at the next scale, in a flock.** The Complex Systems book coarse-grained a simulated flock
+  of 1,600 into Kadanoff blocks of 4, 16 and 64 birds and asked whether the blocks obey the birds' alignment rule
+  with a renormalised coupling (`TTLib.Books.ComplexSystems.RGJudge`, `RGClockJudge`; six registered criteria, all
+  refuted). In one step the coupling falls from 0.854 to 0.030 at sixteen birds a block; given the block's own clock
+  it falls to 0.20. The rule weakens at every scale; it does not come back. A fitted decay at four sizes, not yet a
+  flow: the dynamic exponent was assumed, not measured.
+- **What the zoom's factors can be.** The Formal Mathematics book proved (`TTLib.Books.FormalMathematics.Positions`)
+  that zoom factors which compose are exactly the ratios $k(m)/k(n)$ of one wavenumber per level, fixed by the
+  twenty steps up to one overall scale no zoom can see, and that they form a groupoid, which coarse-graining, having
+  no inverse, does not.
 
 # Conclusion
 
