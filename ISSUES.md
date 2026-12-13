@@ -15182,6 +15182,17 @@ as for every document. One book first, read by the author, then the rest.
       DSL as an outside user would (Trauma: polyvagal; Music: BRECVEMA's mechanisms and composition as attractor
       traversal; Social Science: language and conventions, non-verbal communication; Law, PPE, Economics: theirs), each a
       DSL case study, its frictions logged in ISS-141, so the books grow the DSL as they go.
+- [ ] Music and Arts: composition as attractor traversal, REGISTERED (14 Dec 00:0x, Copilot, before any code; the
+      author's must). Bach's four-part chorales (music21's corpus, the chorales iterator; public domain scores, music21
+      BSD): each chorale's key by music21's analysis, chordified, one chord a beat, each named by its Roman numeral in
+      that key reduced to its figure without inversion or added tones (I, ii, V, V7 -> V, ...); phrases between the
+      soprano's fermatas, those of at least 6 beats. Energy E(chord) = -log of the figure's frequency over the whole
+      corpus (the landscape: rare chords high). For each phrase, the mean energy of its first fifth, its middle fifth
+      (40-60%) and its last fifth. C1 (departure and return, an arch): over all phrases the middle's mean energy exceeds
+      both the start's and the end's, and the middle exceeds both ends in at least 60% of phrases. C2 (the return lands
+      deeper than the departure): the end's mean below the start's. C3, a check: the last chord of the last phrase is
+      I or i in at least 90% of chorales. Script books/T-Theory/music-arts/chorale_energy.py writes
+      TTLib/Books/MusicArts/Chorale.lean; the judge ChoraleJudge.lean.
 - [ ] Law, the kick-off (13 Dec 22:05, the author: "way out on the edge of my comfort zone, happy to default ... we now
       have a pretty good model in lean ... model law, which we will massively already have in opencyc, and trim to a
       usable T-T subset ... then do the same as the others, by plugging in different laws ... eg ... proportionality in
