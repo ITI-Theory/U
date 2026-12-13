@@ -13,6 +13,7 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 """
 import datetime
 import gzip
+import sys
 import urllib.request
 from pathlib import Path
 
@@ -22,9 +23,13 @@ from scipy.sparse.csgraph import connected_components
 from scipy.sparse.linalg import eigs, eigsh
 
 U = Path(__file__).resolve().parents[3]
-DATA = U / "bld" / "complex" / "ca-GrQc.txt.gz"
-URL = "https://snap.stanford.edu/data/ca-GrQc.txt.gz"
-OUT = U / "TTLib" / "Books" / "ComplexSystems" / "Pole.lean"
+# the network: ca-GrQc (default; registered 12 Dec) or p2p-Gnutella08 (argument gnutella; registered 13 Dec, ff39faf1)
+NET = sys.argv[1] if len(sys.argv) > 1 else "grqc"
+FILE = {"grqc": "ca-GrQc.txt.gz", "gnutella": "p2p-Gnutella08.txt.gz"}[NET]
+NAME = {"grqc": "Pole", "gnutella": "PoleGnutella"}[NET]
+DATA = U / "bld" / "complex" / FILE
+URL = f"https://snap.stanford.edu/data/{FILE}"
+OUT = U / "TTLib" / "Books" / "ComplexSystems" / f"{NAME}.lean"
 TS = [round(0.005 * i, 3) for i in range(1, 81)]
 REALISATIONS = 100
 
@@ -37,7 +42,7 @@ def load():
         for line in f:
             if line.startswith("#"):
                 continue
-            a, b = map(int, line.split())
+            a, b = map(int, line.split()[:2])
             if a != b:
                 edges.add((min(a, b), max(a, b)))
     nodes = sorted({x for e in edges for x in e})
@@ -119,12 +124,12 @@ Authors: Alistair Johnson
 /-!
 # Complex Systems: the threshold as a pole, its record (ISS-176), written by books/T-Theory/complex-systems/pole_network.py on {datetime.date.today()}
 
-SNAP's ca-GrQc, its largest connected component; bond percolation at T = 0.005 to 0.400, {REALISATIONS} realisations
-each. Registered before the data were read (ISSUES.md, ISS-176, commit 2759377a); judged in `PoleJudge`. Thresholds and
+SNAP's {'ca-GrQc' if NET == 'grqc' else 'p2p-Gnutella08 (links undirected)'}, its largest connected component; bond percolation at T = 0.005 to 0.400, {REALISATIONS} realisations
+each. Registered before the data were read (ISSUES.md, ISS-176, commit {'2759377a' if NET == 'grqc' else 'ff39faf1'}); judged in `{NAME}Judge`. Thresholds and
 shares in ten-thousandths, degrees and clustering in thousandths. Generated: do not edit.
 -/
 
-namespace TTLib.Books.ComplexSystems.Pole
+namespace TTLib.Books.ComplexSystems.{NAME}
 
 def nodes : Nat := {n}
 def edges : Nat := {m}
@@ -142,7 +147,7 @@ def tSim : Nat := {q(tsim)}
 def giantAt : Nat := {q(float(giant[i]))}
 def giantAtTwice : Nat := {q(float(giant[j]))}
 
-end TTLib.Books.ComplexSystems.Pole
+end TTLib.Books.ComplexSystems.{NAME}
 '''
     OUT.write_text(lean, encoding="utf-8", newline="\n")
     print("wrote", OUT)

@@ -6556,7 +6556,7 @@ question again; small edits trigger none.
 | Geophysics | 30,600 | 0 | READY for the author's reading (12 Dec); C2 judged since (20:4x) |
 | Philosophy | 95,000 | 0 | READY for the author's reading (12 Dec 21:0x: review, re-check, chat sweep done) |
 | Physics | 30,200 | 0 | READY for the author's reading (12 Dec 22:0x: re-check clean, chat sweep done) |
-| Complex Systems | 24,300 | 0 | tests: E, flock, ladder, size, pole, RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
+| Complex Systems | 24,800 | 0 | tests: E, flock, ladder, size, pole, RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
 | Formal Mathematics | 23,500 | 0 | review triaged; chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
 | Computer Science | 18,700 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2, FM-HN against the modern network; The Tools as Languages (CSLib, 13 Dec); 30k next |
 | Neuroscience | 19,700 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180); Five Ways of Being Inside (13 Dec); 30k next |
@@ -14873,6 +14873,11 @@ as for every document. One book first, read by the author, then the rest.
       T_sim than 1/lambda_A. Q3, a check on the premise: the clustering coefficient below 0.05. The script
       pole_network.py with the argument gnutella writes TTLib/Books/ComplexSystems/PoleGnutella.lean; the judge
       PoleGnutellaJudge.lean.
+      (13 Dec 14:5x, Copilot) Judged (PoleGnutellaJudge.lean): Q1 REFUTED (T_sim 0.100, 1/lambda_B 0.0377), Q2 holds
+      (barely: 1/lambda_A 0.0352), Q3 holds (clustering 0.011). N 6,299, edges 20,776, <k> 6.60. Diagnostic after the
+      verdict: the non-backtracking leading mode's participation 141 of 6,299; half its weight on 45 nodes, degrees
+      80-97 (hub localisation; Pastor-Satorras and Castellano 2016); the adjacency's 126. The selection rule (the first
+      spanning pole) survives a second network. Book: "Without cliques", in The Threshold as a Pole.
 - [x] Formal Mathematics, H-AL's re-check (13 Dec 08:xx; answers private, Me/notebooklm/hal-answers/2026-12-13-formal-
       mathematics-recheck-q1/q2.md; source 11fc17a3). Q1: the new chapters accurate. Q2: all eight findings of the review
       dealt with. The weakness it names, no distributional PDE infrastructure, is route 2 (the distributional Green
