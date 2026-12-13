@@ -6556,7 +6556,7 @@ question again; small edits trigger none.
 | Geophysics | 30,600 | 0 | READY for the author's reading (12 Dec); C2 judged since (20:4x) |
 | Philosophy | 95,000 | 0 | READY for the author's reading (12 Dec 21:0x: review, re-check, chat sweep done) |
 | Physics | 30,200 | 0 | READY for the author's reading (12 Dec 22:0x: re-check clean, chat sweep done) |
-| Complex Systems | 25,400 | 0 | tests: E, flock, ladder, size, pole x4 (GrQc, Gnutella, the selection rule, Oregon: refuted), RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
+| Complex Systems | 25,900 | 0 | tests: E, flock, ladder, size, pole x5 (GrQc, Gnutella, the selection rule, Oregon: refuted; message passing), RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
 | Formal Mathematics | 23,500 | 0 | review triaged; chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
 | Computer Science | 18,700 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2, FM-HN against the modern network; The Tools as Languages (CSLib, 13 Dec); 30k next |
 | Neuroscience | 20,200 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180, steps 1-3g: rhythms, memory at 74/100, heat's cost); Five Ways of Being Inside (13 Dec); 30k next |
@@ -14918,6 +14918,10 @@ as for every document. One book first, read by the author, then the rest.
       AMENDED (13 Dec 15:4x, before any code or computation): the registered S_MP applied the edge's transmission twice;
       with these messages Karrer, Newman and Zdeborova's share is S_MP = 1 - mean over i of prod_(j in N(i)) u_(i<-j).
       The configuration model likewise u = 1 - T + T g1(u), S_CM = 1 - g0(u). Everything else unchanged.
+      (13 Dec, Copilot) Judged (PoleMPJudge.lean): M1 REFUTED (ca-GrQc: MP 0.194 vs sim 0.123 at T_sim, 0.506 vs 0.452
+      at 2 T_sim); M2 HOLDS (6 of 6 against the configuration model); M3 HOLDS (0 below 0.9/lambda_B on all three).
+      What holds (not registered as such): Gnutella and Oregon within 0.003 at both points. The pole marks the onset;
+      the propagator gives the size, where loops are few. Book: "The propagator, not the pole".
 - [x] Formal Mathematics, H-AL's re-check (13 Dec 08:xx; answers private, Me/notebooklm/hal-answers/2026-12-13-formal-
       mathematics-recheck-q1/q2.md; source 11fc17a3). Q1: the new chapters accurate. Q2: all eight findings of the review
       dealt with. The weakness it names, no distributional PDE infrastructure, is route 2 (the distributional Green
