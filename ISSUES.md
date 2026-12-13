@@ -15108,6 +15108,14 @@ as for every document. One book first, read by the author, then the rest.
       REFUTED (DBR's lever: 100%). The load's effect depends on the valley's depth; next registration: the window (loads
       up to several times the depth, recalls needed). Book: "EMDR and evidence without mechanism inflation", three
       paragraphs and two ledger rows.
+      REGISTERED (13 Dec 23:1x, Copilot, after E1 and because of it). Trauma, the window: emdr_network.py's network and
+      episode unchanged; the load lambda on 0, 0.5, 1, 1.5, 2, 3, 4, 6; the trauma memory (weight 3) and the neutral one
+      (weight 1); up to 40 recalls, R measured after every 5 (as before; seeds 0-9, means); K(lambda), the first count
+      of recalls at which the mean R is at most 50% (none if never). W1: some load softens the trauma memory within 40
+      recalls. W2: the least load that does is at least twice the least that softens the neutral memory (the load
+      scales with the depth). W3: at that least load, the trauma memory takes more recalls than the neutral one at its
+      own least load. Script emdr_network.py with the argument window writes TTLib/Books/ClinicalPsychology/
+      EmdrWindow.lean; the judge EmdrWindowJudge.lean.
       Polyvagal (the author, 21:4x: "it is popular for a reason: its plausible and there isnt really anything else ...
       debated ... but useful ... i am positive about it, but with the obv restrictions"; he mentions a version "2"):
       the book positive about its clinical usefulness and plain about the contested physiology (Grossman 2023 and
