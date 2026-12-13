@@ -15339,6 +15339,21 @@ as for every document. One book first, read by the author, then the rest.
       An author's note in that section (the author, 22:13: "be nice to add it"): the author wrote the trader model's code
       for the equity default swap as a contractor at JPMorgan's global equity derivatives group, 2002-03. Only public
       sources for the instrument and its pricing; nothing from the internal model, code or parameters.
+- [ ] Economics: the EDS barrier against geometric Brownian motion, REGISTERED (15 Dec 01:2x, Copilot, before the
+      archive is opened; its metadata read). Data: Al Ridhawi, Haj Ali and Al Osman's 20 S&P 500 equities, daily,
+      1982-2025 (Zenodo, doi 10.5281/zenodo.20192822, CC BY 4.0 for the curation; prices from Yahoo Finance): survivors
+      only, a bias AGAINST the prediction (stocks that fell and delisted are absent). Price: Close if the archive's
+      README says it is split-adjusted, else Adjusted Close (decided from the README before any price is read).
+      Windows: for each stock, starting on its first trading day of each calendar quarter, 1260 trading days long,
+      wholly inside its data. Event: within the window the price closes at or below 30% of the start (the EDS trigger).
+      GBM's prediction: per stock, nu and sigma the mean and standard deviation of its daily log returns over its whole
+      series; per window, the continuous-monitoring first-passage probability to ln 0.3 over 1260 days,
+      Phi((a - nu T)/(sigma sqrt T)) + exp(2 nu a / sigma^2) Phi((a + nu T)/(sigma sqrt T)), a = ln 0.3; summed over
+      windows (daily monitoring and survivorship both bias against the prediction). Heavy tails and volatility
+      clustering (the programme's markets near criticality) predict more. E1: observed events exceed GBM's expected
+      count. E2: observed at least twice expected. E3: more stocks with observed above expected than below. Overlapping
+      windows: counts, not a significance test. Script books/T-Theory/economics/eds_barrier.py writes
+      TTLib/Books/Economics/EdsBarrier.lean; judge EdsBarrierJudge.lean.
 - [ ] Psychiatry and ASD, the kick-off (13 Dec 21:5x, the author). Test 1, double empathy: synchrony set by the pair's
       match, not either person's diagnosis; on an open dataset of interpersonal timing or synchrony with matched and
       mixed pairs (OpenNeuro, OSF; the licence checked before use); if none, the mechanism in the ballroom model
