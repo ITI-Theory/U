@@ -432,6 +432,8 @@ A second registration repeated everything on a surface built for measurement: th
 
 The folded cortex was then put where the Soma Machine can show it, in the browser (ISS-180, step 4c), and the attempt belongs mostly to the Computer Science volume, which tells it under "The working model's cost". In short: simulated patch by patch on the graphics card, the 24,960-vertex cortex ran sixty-six times slower than real time (W9 refuted); simulated in its two hundred slowest modes on the ordinary processor, it ran in 404 milliseconds a simulated second, the whole surface redrawn sixty times a second (W9 holds in that form: the patches shown, not simulated). Both versions' physics checks were set with the same one-minute window and the same too-tight bars, and the same diagnostics apply (`Neuroscience.BrowserJudge`, `Neuroscience.ModesJudge`). `simulated`
 
+One prediction of the working model has failed against these same people, and it belongs here though it was tested in the Computer Science volume ("Information and Complexity"). If opening the eyes weakens the coherent alpha mode, the occipital signal should become less compressible, its Lempel-Ziv complexity higher. The model obeys: 0.725 with the eyes closed, 0.769 open. The thirty subjects of the alpha chapter do not, rising in fourteen and falling in sixteen; and when a filtered version of the measure, which seemed to show the rise in that first set, was registered on thirty subjects no one had read, it rose in fourteen again. Berger's effect is in the power of the rhythm, and the power falls as the model says. The compressibility of the whole signal does not follow it, perhaps because an open eye adds the structure of what it sees as well as removing the rhythm's. The model, with white noise where the visual input should be, cannot represent that, and the failure says where it is thinnest `empirical-result`.
+
 ## Ledger
 
 | Claim | Label | Source |
@@ -454,6 +456,7 @@ The folded cortex was then put where the Soma Machine can show it, in the browse
 | The folded sheet's measured peak sits 0.31 Hz above the flat sheet's (F1 refuted, within a minute's scatter of up to 0.9 Hz); its area, 2,079 cm^2, is about twice a real hemisphere's and its modes fit Weyl's law to 25% (G2 refuted): not yet a clean cortical sheet. | `simulated` | `Neuroscience.FoldJudge` |
 | On the MNI template's left mid-thickness cortex (700 cm^2; Weyl's law to 9%, G2 holds) the rhythms, W8 and W4' hold again; the measured peak is 0.27 Hz above the flat sheet's (F1 refuted again); the noise-free analytic peaks differ by 0.08 Hz, the folded lower: no folding effect shown. | `simulated` | `Neuroscience.FoldMniJudge` |
 | In the browser, the cortex simulated patch by patch on the GPU runs 66 times slower than real time (W9 refuted); in its 200 slowest modes on the CPU a simulated second takes 404 ms (W9' holds: the patches shown, not simulated). | `simulated` | `Neuroscience.BrowserJudge`, `Neuroscience.ModesJudge` |
+| The model's signal becomes less compressible with the eyes open (Lempel-Ziv 0.725 to 0.769); sixty subjects' occipital signals do not, raw or filtered (14 of 30 rising in both sets): the prediction fails on compressibility, though alpha power falls as predicted. | `empirical-result` | `ComputerScience.LzJudge`, `ComputerScience.LzNewJudge` |
 
 # What the Papers Contribute
 
