@@ -15177,6 +15177,22 @@ as for every document. One book first, read by the author, then the rest.
       without N^2", in Swarm Propagators and Complexity Claims (stored at rank 38: 311,296 numbers against 16.8 million);
       the swarm paper's Tested Since gains a bullet and its conclusion says dense. Not tested: a full hierarchical step
       with its constants; the growing-range kernel.
+      REGISTERED (13 Dec 14:2x, Copilot, before any code is written; the chats' own test, ISS-141: Phase Dot
+      20260516_11, "compare ... against the 2018 modern Hopfield network across identical complex datasets (e.g.
+      highly correlated patterns)"). Computer Science, FM-HN against the modern Hopfield network. FM-HN as the
+      programme defines it (paper/proofs/LimbicHopfield.lean): the modern (Ramsauer 2020) update xi' = X softmax(beta
+      X^T xi) with beta = 1/(T0 + sigma Phi); at Phi = 0 it is the modern network (correspondence_principle). Data,
+      seeded: N = 100 units; 5 prototypes, random +-1; each stored pattern a prototype with 15% of signs flipped, the
+      patterns shared evenly among the prototypes; M = 10, 50, 200. A cue: a stored pattern with 20% of signs flipped;
+      200 cues per M. Models: classical 1982 (W = (1/N) sum xi xi^T, zero diagonal, asynchronous sign updates in random
+      order, 10 sweeps), modern (beta0 = 0.1, one update and up to 10, until the sign stops changing), FM-HN (T0 =
+      1/beta0, sigma = T0, Phi = 0, 0.5, 1; the same updates). Exact retrieval: the final state's signs equal the
+      target's. F1 (the Phase Dot claim, "supersedes"): at some M and some Phi > 0 FM-HN retrieves more cues exactly
+      than the modern network. F2, a check (the correspondence principle): at Phi = 0 FM-HN's results equal the modern
+      network's at every M. F3: at M = 200 the modern network retrieves at least 20 more cues than the classical. F4
+      (heat blurs): at M = 200 FM-HN's retrieval never rises with Phi. The script
+      books/T-Theory/computer-science/modern_hopfield.py writes TTLib/Books/ComputerScience/Modern.lean; the judge
+      ModernJudge.lean.
 - [ ] Formal Mathematics (from 12 Dec 21:3x; 13,400 own words, six Reading stubs). The book-gaps step: the chats
       (29 pending threads; the book predates TTLib: federated-to-one, books-as-dts, readable-model and equations are
       TTLib's claims, ledgers and {{Eq}} now, its own open route 5; diagnosis-proof to the clinical books; the rest
