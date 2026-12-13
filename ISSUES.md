@@ -15028,6 +15028,22 @@ as for every document. One book first, read by the author, then the rest.
       (13 Dec 06:2x, Copilot) Judged (CapacityJudge.lean): H1 holds (199/200 at 0.10, 12/200 at 0.20), H2 REFUTED
       (at 0.14 annealed 46 against 157 zero-temperature), H3 holds (200/200 both at 0.05). What holds (cHurts): annealing
       lowers retrieval at every load 0.10-0.16. Book: a section of the Hopfield chapter, "Temperature near capacity".
+      REGISTERED (13 Dec 09:1x, Copilot, before any code is written; the Stronger Baseline chapter's open row: "a
+      landscape separating thermal from quantum crossing would need tall, thin barriers; untested"). Computer Science,
+      the tall thin barrier. Farhi, Goldstone and Gutmann's spike (2002): n bits, cost f(w) = w (w the Hamming weight)
+      plus a spike of height sqrt(n) at w = n/4 (thin: that one weight) or on every w with |w - n/4| < sqrt(n)/2 (wide);
+      n = 16, 32, 64, 128, 256, 512. Quantum: adiabatic H(s) = (1-s) sum_i (1 - X_i)/2 + s f, in the symmetric subspace
+      (n+1 Dicke states, tridiagonal); g(n) its minimum gap over s in [0, 1] (a grid of 2001, then a bounded refinement).
+      Thermal: Metropolis, one random bit flip a step, at the best fixed temperature for each n (a log grid of 400 from
+      0.02 to 5); tau(n) the exact expected steps from w = n/2 to w = 0 (the birth-death chain's hitting time).
+      Semiclassical: the spin-coherent energy E(theta, s) = (1-s)(n/2)(1 - sin theta) + s <f>, <f> the binomial mean of
+      f at p = sin^2(theta/2); its local minima counted on 4001 thetas, at 201 values of s. B1 (the quantum adiabatic
+      algorithm crosses a thin barrier): thin g(512) >= g(16) / 32^2 (the gap shrinks no faster than n^-2). B2 (thermal
+      annealing does not): thin tau(512) > tau(16) * 32^4 (faster than n^4). B3 (thinness is what matters): wide g(512)
+      < g(16) / 32^2. B4 (no tunnelling needed; Muthukrishnan, Albash and Lidar 2016): on the thin spike the
+      semiclassical energy has exactly one local minimum at every s and n, so a classical spin following it slowly
+      reaches the optimum. The script books/T-Theory/computer-science/spike_barrier.py writes
+      TTLib/Books/ComputerScience/Spike.lean; the verdicts Lean's (SpikeJudge.lean); a failed one reported as failed.
 - [ ] Formal Mathematics (from 12 Dec 21:3x; 13,400 own words, six Reading stubs). The book-gaps step: the chats
       (29 pending threads; the book predates TTLib: federated-to-one, books-as-dts, readable-model and equations are
       TTLib's claims, ledgers and {{Eq}} now, its own open route 5; diagnosis-proof to the clinical books; the rest
