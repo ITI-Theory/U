@@ -58,7 +58,7 @@ The word "rewiring" in the title is therefore not a promise to rewire autistic p
 
 The embedded papers should be read with this caution in mind. The Missing Limbic Layer paper supplies the formal architecture: a body-modulated Hopfield network with runtime temperature and weight changes. The Pre-Verbal Manifold paper supplies the developmental and testimonial problem: some early bodily histories do not fit clean onset-based categories. Field Notes from the Inside supplies first-person phenomenology and the reason subthreshold fields matter. The Autism/CPTSD operator paper supplies the boldest psychiatric proposal and therefore requires the strongest labels. The Experimental Benchmarks and Quantum Topology papers supply simulations and proof-linked computational tests; they are not clinical trials. The Physical Substrate paper asks what tissue or field correlates might host somatic dynamics; its fascia and biofield bridges remain hypotheses.
 
-The book's own chapters do three things around those papers. The first chapter explains operator language in terms psychiatrists and neurodivergence researchers can use without accepting ontological overreach. The second chapter treats the pre-verbal manifold and lived testimony, carefully separating developmental research questions from claims about autism's origin. The third chapter turns to clinical regimes and service design, again without giving treatment advice. The reading chapters then show how each embedded paper should be approached. The conclusion offers a research agenda and an ethics of modelling: if the field language is to help, it must increase respect, precision, and testability at once.
+The book's own chapters do three things around those papers. The first chapter explains operator language in terms psychiatrists and neurodivergence researchers can use without accepting ontological overreach. The second chapter treats the pre-verbal manifold and lived testimony, carefully separating developmental research questions from claims about autism's origin. The third chapter turns to clinical regimes and service design, again without giving treatment advice. The chapter "What the Papers Contribute" then shows how each paper printed at the end should be approached. The conclusion offers a research agenda and an ethics of modelling: if the field language is to help, it must increase respect, precision, and testability at once.
 
 One final caution governs every page. Psychiatry has a long history of turning difference into deficit and of turning people's own accounts into symptoms to be interpreted by others. A mathematical model can participate in that harm if it is used as a superior metalanguage that overrides testimony. The proper use is the opposite. The model should make testimony more legible, not less. It should allow a person to say, "This is not refusal; it is transition cost," or "This is not absence of social desire; it is synchronisation bandwidth," or "This is not a belief I can correct; it is a body state that has not received the present." Those statements remain the person's statements. The equation is only a scaffold.
 
@@ -376,8 +376,11 @@ A teacher of children with special educational needs, planning a master's thesis
 
 **What would falsify it.** The design is worth doing because each prediction can fail. If children with ADHD profiles switch no more often than their peers under matched conditions; if a visual timetable helps autistic children's transitions no more than their peers'; if recovery after a shutdown takes no longer than its onset; or if an adult's regulated presence makes no difference to recovery, then the corresponding reading is wrong, and the book should say so. A null result on the scaffold prediction would be especially informative, because it is the one the temperature model makes most sharply.
 
-# Reading The Missing Limbic Layer
+# What the Papers Contribute
 
+Seven papers carry this volume's argument, and 7 are printed at the end in their own voice. What follows says what each contributes to a psychiatric reader, and where it must be held back: the operator sketches are hypotheses about geometry, not diagnoses, and the first-person material is testimony, not evidence of mechanism.
+
+## The Missing Limbic Layer
 The Missing Limbic Layer paper should be read as the formal hinge of this volume. Its claim is that classical and modern Hopfield networks leave out the body: they model associative memory and energy descent but not runtime modulation by somatic state. The paper introduces the Field-Modulated Hopfield Network, in which limbic field amplitude changes temperature and weights while preserving a correspondence limit to baseline Hopfield dynamics `derived-under-assumptions`.
 
 For psychiatrists, the important point is not the novelty of the neural-network architecture but the clinical analogy it permits. A person's affective system may be stuck not because it lacks information, but because its current temperature and barriers make some transitions unreachable. For neurodivergence researchers, the paper offers a way to describe ASC, ADHD, and CPTSD as dynamical regimes rather than only symptom clusters `open-hypothesis`. For neurodivergent readers, it gives a non-moral language for stuckness, intensity, and exploration.
@@ -386,12 +389,7 @@ The Lean status must be read carefully. `LimbicHopfield.correspondence_principle
 
 Read this paper, then, as a bridge from connectionist psychiatry to embodied dynamics. It is strongest where it preserves mathematical discipline and weakest where clinical ontology outruns measurement. Its value for this book is the missing question: what if the body is not a disturbance added to cognition, but the runtime parameter without which cognition's attractor landscape is misdescribed?
 
-{{AddPaper ../../paper/soma/missing-limbic-layer/missing-limbic-layer.md}}
-
-{{AddPage}}
-
-# Reading The Pre-Verbal Manifold
-
+## The Pre-Verbal Manifold
 The Pre-Verbal Manifold paper is a case-based proposal about developmental time. Its core idea is that events before autobiographical language can enter the organism as structure rather than story: as altered coupling, autonomic baseline, interoceptive expectation, attachment pattern, movement, pain anticipation, and later diagnostic projections `interpretive`. The author's life supplies the material, and the paper is explicit that this is N=1 testimony rather than epidemiological evidence.
 
 The safety boundary is essential. This paper must not be read as saying that autism is caused by trauma. It should be read as asking whether some acquired or quasi-autistic phenotypes, including deprivation-related autism-like patterns reported in the institutional-deprivation literature, or some complex co-occurring presentations, require a model in which early bodily insult, familial loading, attachment environment, and later neurodevelopmental diagnosis are analysed together `open-hypothesis`. That is a research question, not a conclusion.
@@ -400,12 +398,7 @@ For psychiatrists, the paper challenges onset-based complacency. If clinical obs
 
 The paper's strongest contribution is methodological. It refuses the false choice between lived testimony and formal modelling. It shows how a person can use their own history as a source of hypotheses while still deferring general claims to replication `interpretive`. That combination is exactly what this book needs: respect for the inside view, discipline about what follows from it, and a refusal to turn one life into a universal law.
 
-{{AddPaper ../../paper/soma/preverbal-manifold/preverbal-manifold.md}}
-
-{{AddPage}}
-
-# Reading Field Notes from the Inside
-
+## Field Notes from the Inside
 Field Notes from the Inside is the phenomenological centre of the volume. It begins from a clinical scene many autistic, alexithymic, or trauma-affected readers may recognise: being asked what one feels and being unable to answer, while knowing that something is happening. The paper proposes that emotions can be present as subthreshold field activity before they become nameable states `interpretive`.
 
 For psychiatry, this is a useful corrective to over-reliance on verbal report. Verbal report matters, but it can fail when the register of experience is bodily, pre-verbal, dissociated, or below threshold. The field model expresses this as $|E_i(t)|>T_i$: conscious affect appears when amplitude exceeds a threshold `derived-under-assumptions`. That equation is not a proof of emotion. It is a formal way to respect the common report that a body can be affected before a person can say how.
@@ -414,12 +407,7 @@ The paper also introduces the Soma-Field Instrument, a proposed interface for re
 
 The reader should keep the evidence hierarchy clear. The author's testimony is primary source material about one life `interpretive`. The Hopfield and field equations are modelling choices `derived-under-assumptions`. The clinical generalisations remain unvalidated `open-hypothesis`. Read with those labels, the paper is not a confession and not a manual. It is an inside view made mathematically articulate.
 
-{{AddPaper ../../paper/soma/soma-field-patient-pov/soma-field-patient-pov.md}}
-
-{{AddPage}}
-
-# Reading Autism and CPTSD as Operator Modifications
-
+## Autism and CPTSD as Operator Modifications
 The anchor paper for this book is also the one requiring the most caution. Its title states the bold proposal: autism spectrum conditions and complex post-traumatic stress can be modelled as operator modifications of the Universal Somatic Field. ASC is described through high $\beta$ and narrow Arnold tongue; ADHD through lower $\beta$ and higher exploration; CPTSD through non-ergodicity and decoupling `open-hypothesis`.
 
 The respectful reading is not "autism is a disorder of field temperature" or "CPTSD is a theorem." It is that certain field parameters may provide a compact model of observed differences in specificity, transition cost, synchronisation, exploration, and trauma recapture. Autism remains a neurodevelopmental condition and identity for many people; trauma remains an acquired response to overwhelming experience. Their co-occurrence is an empirical and lived reality that deserves careful explanation without conflation.
@@ -428,12 +416,7 @@ The paper's clinical language should be softened wherever it implies treatment g
 
 The paper is most valuable as a falsifiable research scaffold. If Arnold tongue width can be operationalised, if somatic-cognitive decoupling can be measured, if operator stacking predicts support needs better than category count, the framework will have earned attention. Until then, its strongest contribution is conceptual: it lets psychiatry speak of neurodivergent difference as architecture rather than defect, while still naming real suffering and support needs.
 
-{{AddPaper soma-asd-unified/soma-asd-unified.md}}
-
-{{AddPage}}
-
-# Reading Experimental Benchmarks
-
+## Experimental Benchmarks
 The Experimental Benchmarks paper moves from proof language to executable model tests. It compares associative-memory models, maps basin escape tasks, invokes macroscopic synchronisation examples, and relates benchmark outputs to named Lean theorems. In this volume, its role is methodological. It shows that claims about reachability and barriers can be made concrete rather than left as metaphors `simulated`.
 
 For psychiatrists, the benchmark paper is not clinical evidence. A model that escapes a toy fear-to-awe basin does not show that a person will recover from trauma, or how. For neurodivergence researchers, however, it gives a template: define the state space, define the barrier, define the transition, specify the intervention, and measure whether the predicted transition occurs. That discipline is valuable even when the model is simplified.
@@ -442,12 +425,7 @@ The reader should be especially careful with words such as "proved" and "demonst
 
 Its relevance to ASC, ADHD, and CPTSD is indirect but important. Operator hypotheses should not remain poetic. If a narrow Arnold tongue is claimed, build a synchronisation benchmark. If transition cost is claimed, build a transition-cost task. If EC decoupling is claimed, build a coupling measure. The benchmark paper's lesson is that a theory earns clinical attention by becoming testable.
 
-{{AddPaper ../../paper/soma/experimental-validation/experimental-validation.md}}
-
-{{AddPage}}
-
-# Reading Quantum Topology and Trauma
-
+## Quantum Topology and Trauma
 Quantum Topology and Trauma is rhetorically powerful and therefore must be read with firm boundaries. The paper reports QUANT-EXP-1: an exact 8-qubit statevector simulation in which a quantum-style annealing process reaches an Awe basin across a barrier where cold classical dynamics do not `simulated`. This is a model-class reachability result, not a therapy result, not a quantum-hardware result, and not a proof of consciousness.
 
 The paper's safest psychiatric contribution is the concept of topological reachability. Some stuck states may not be well described by adding more ordinary effort along the same path. A different kind of perturbation, route, or state-space change may be needed `interpretive`. That is a familiar clinical intuition expressed in mathematical language. It does not license the phrase "quantum heals" as a clinical claim.
@@ -456,12 +434,7 @@ For neurodivergent readers, the paper can be useful if translated gently: some b
 
 Read the paper as a technical demonstration of one formal idea: reachability depends on landscape structure and allowed moves. Its value for this book is the insistence that "stuck" can be a property of topology rather than character. Its risk is overextension. The evidence label must govern the rhetoric.
 
-{{AddPaper ../../paper/soma/quantum-soma-penrose/quantum-soma-penrose.md}}
-
-{{AddPage}}
-
-# Reading The Physical Substrate of the Soma-Field
-
+## The Physical Substrate of the Soma-Field
 The Physical Substrate paper asks what bodily media could instantiate a somatic field. It discusses biotensegrity, fascia, interoception, coherent biological signals, and possible bridges between tissue stiffness and attractor depth `open-hypothesis`. This is the most bodily of the embedded papers and one of the most speculative.
 
 For psychiatry, the useful point is that the body is not an output channel for a brain-only process. Interoception, movement, pain, posture, autonomic state, and tissue condition shape experience. A field model that ignores substrate would repeat the cognitive error it criticises. The paper's fascia and biofield proposals are attempts to name candidate substrates, not settled facts.
@@ -469,10 +442,6 @@ For psychiatry, the useful point is that the body is not an output channel for a
 The strongest safe research question is measurement. Do changes in tissue stiffness, interoceptive accuracy, autonomic variability, sensory thresholds, and affective access correlate in predicted ways? Can elastography, physiological monitoring, and first-person report be combined without overclaiming? Such questions are testable `open-hypothesis`.
 
 The clinical caution is equally important. The paper must not be read as saying that myofascial work treats trauma, or that all trauma is stored in fascia, or that biofield physiology is established. Its value is to widen the model's substrate imagination while keeping evidence boundaries visible. The body matters; the exact medium remains under investigation.
-
-{{AddPaper ../../paper/soma/soma-physical-substrate/soma-physical-substrate.md}}
-
-{{AddPage}}
 
 # Conclusion: Different Geometry, Shared Responsibility
 
@@ -568,6 +537,38 @@ Each row of the Evidence Ledger: its labels against the state the Lean model com
 
 ::: {.model-ledger ledger="TTLib.Books.PsychiatryASD.ledger"}
 :::
+
+# The Papers {.unnumbered}
+
+The papers the chapter "What the Papers Contribute" introduces, as published, each in its own voice. Their claims are read through this book's evidence labels and its ledger.
+
+{{AddPaper ../../paper/soma/missing-limbic-layer/missing-limbic-layer.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/preverbal-manifold/preverbal-manifold.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/soma-field-patient-pov/soma-field-patient-pov.md}}
+
+{{AddPage}}
+
+{{AddPaper soma-asd-unified/soma-asd-unified.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/experimental-validation/experimental-validation.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/quantum-soma-penrose/quantum-soma-penrose.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/soma-physical-substrate/soma-physical-substrate.md}}
+
+{{AddPage}}
 
 # [T]-Theory Cheatsheet
 
