@@ -9,7 +9,7 @@
 -- Translated from registry/affidavits/quantum-soma-penrose.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "quantum-soma-penrose" "Quantum Topology and Trauma: From The Emperor's New Mind to a Testable Model of Attractor Reachability" document "P2"
-  source "paper/soma/quantum-soma-penrose/quantum-soma-penrose.md" frozen "75008bc8" blob "54ba03c276b8fb11be793c678b27091d1672f783"
+  source "paper/soma/quantum-soma-penrose/quantum-soma-penrose.md" frozen "6ccfa9e1" blob "0306164b046372576433a448a7723a8267a577c0"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/quantum-soma-penrose.yaml"
 
   claim Q1
