@@ -15762,6 +15762,16 @@ in real time in the browser. Steps, each its own commit and verdict:
       EEG's spectrum (65 s, the first 5 dropped) against the analytic one on the 200 modes within 0.05 decades; B2',
       its peak within 0.25 Hz of 4a''s. modes_record.py writes TTLib/Books/Neuroscience/ModesRun.lean; the judge
       ModesJudge.lean.
+      REGISTERED (13 Dec 21:5x, Copilot, before any code; 4b as 4a registered it: memory on the folded sheet). Step 4b.
+      The cortex: 4a''s MNI mid-thickness surface remeshed as 4c's (ACVD, slivers collapsed) but to 2,048 vertices;
+      256 parcels, ACVD's 256 clusters of that mesh; the mesh and parcels saved (bld/workingmodel/fold-memory.npz).
+      The model: step 3h exactly (sheet_memory.py mode g: the cortical source through tanh, the memory wired to the
+      parcels' mean of the local firing S(u), Hebb's W normalised by the 256 parcels, kappa by 3d's margin rule on the
+      grid 2, 4, 8, 16, 32, 64; T0 as there), on the mesh: the cotangent Laplacian with lumped mass, the electrode as
+      4a', the step the largest 0.5 ms / 2^k with gamma dt sqrt(1 + r_e^2 lambda_max) <= 2.5. sheet_memory.py's
+      geometry made a setting (its grid the default, every earlier mode unchanged). Tests as 3h's: G6 = W6 (M = 6, 100
+      cues, at least 90), G7 = W7, coexistence (W1, W2, W3, W5) and W4'. Script sheet_fold_memory.py writes
+      TTLib/Books/Neuroscience/MemoryRunFold.lean; the judge MemoryFoldJudge.lean.
       (13 Dec 18:4x, Copilot) Judged (ModesJudge.lean): W9' HOLDS (404 ms a simulated second, the field rebuilt at
       24,960 vertices 60 times; on the CPU); B2' HOLDS (10.25 Hz, 0.18 from 10.07); B1' REFUTED (0.084 dec over 60 s).
       Diagnostic after the verdict, labelled so: the bar was W8's, set for 180 s; 60 s of Welch's average scatters by
