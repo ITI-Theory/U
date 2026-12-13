@@ -125,5 +125,63 @@ end TTLib.Books.ComputerScience.Lz
     print("wrote", OUT, len(rows), "subjects")
 
 
+def fetch(s, run):
+    import urllib.request
+    path = el.CACHE / f"S{s:03d}R{run:02d}.edf"
+    if not path.exists():
+        el.CACHE.mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve(f"https://physionet-open.s3.amazonaws.com/eegmmidb/1.0.0/S{s:03d}/S{s:03d}R{run:02d}.edf", path)
+    return path
+
+
+def main_new():
+    """The filtered measure on unseen subjects (registered in commit 04b3e072): S031-S060, raw and 1-40 Hz."""
+    from scipy.signal import butter, sosfiltfilt
+    rows = []
+    for s in range(31, 61):
+        try:
+            xo, fo = minute(fetch(s, 1))
+            xc, fc = minute(fetch(s, 2))
+        except Exception as e:
+            print(f"S{s:03d}: not loaded ({e})")
+            continue
+        sos = butter(4, [1, 40], btype="band", fs=fo, output="sos")
+        r = [complexity(xo), complexity(xc), complexity(sosfiltfilt(sos, xo)), complexity(sosfiltfilt(sos, xc))]
+        print(f"S{s:03d}: raw open {r[0]:.3f} closed {r[1]:.3f}; 1-40 Hz open {r[2]:.3f} closed {r[3]:.3f}", flush=True)
+        rows.append((s, *[round(1000 * v) for v in r]))
+    out = U / "TTLib" / "Books" / "ComputerScience" / "LzNew.lean"
+    body = ",\n   ".join(f"⟨{s}, {a}, {b}, {c}, {d}⟩" for s, a, b, c, d in rows)
+    out.write_text(f"""/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
+
+/-!
+# Computer Science: information and complexity on unseen subjects, the record (ISS-176), written by books/T-Theory/computer-science/lz_eeg.py on {datetime.date.today()}
+
+PhysioNet EEGMMIDB S031-S060 (those that load), a minute at Oz, eyes open (run 1) and closed (run 2); Lempel-Ziv 1976
+complexity (normalised, thousandths), raw and band-passed 1-40 Hz. Registered before these subjects were read
+(ISSUES.md, ISS-176, commit 04b3e072); judged in `LzNewJudge`. Generated: do not edit.
+-/
+
+namespace TTLib.Books.ComputerScience.LzNew
+
+structure Subject where
+  id : Nat
+  openRaw : Nat
+  closedRaw : Nat
+  openBand : Nat
+  closedBand : Nat
+  deriving Repr, Inhabited
+
+def subjects : List Subject :=
+  [{body}]
+
+end TTLib.Books.ComputerScience.LzNew
+""", encoding="utf-8", newline="\n")
+    print("wrote", out, len(rows), "subjects")
+
+
 if __name__ == "__main__":
-    main()
+    main_new() if len(sys.argv) > 1 and sys.argv[1] == "new" else main()

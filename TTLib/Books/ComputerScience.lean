@@ -15,6 +15,7 @@ import TTLib.Books.ComputerScience.SpikeJudge
 import TTLib.Books.ComputerScience.KernelRankJudge
 import TTLib.Books.ComputerScience.ModernJudge
 import TTLib.Books.ComputerScience.LzJudge
+import TTLib.Books.ComputerScience.LzNewJudge
 import TTLib.Books.ComputerScience.Tours
 
 /-!
@@ -223,13 +224,14 @@ def ledger : List (List Label × Claim) :=
    ([simulated], ModernJudge.cF4),
    ([simulated], ModernJudge.cWhatHolds),
    ([simulated], LzJudge.cZ2),
-   ([simulated], LzJudge.cZ3)]
+   ([simulated], LzJudge.cZ3),
+   ([empiricalResult], LzNewJudge.cZ5)]
 
 #labels ledger
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ [AnnealJudge.cQ1, CapacityJudge.cH2, CapacityJudge.cH3, SpikeJudge.cB3, ModernJudge.cF1, ModernJudge.cF3, LzJudge.cZ1] ++ Papers.P19.claims ++ Papers.P12.claims ++ Papers.P4.claims ++ Papers.P3.claims ++ Papers.P1.claims
+  ledger.map (·.2) ++ [AnnealJudge.cQ1, CapacityJudge.cH2, CapacityJudge.cH3, SpikeJudge.cB3, ModernJudge.cF1, ModernJudge.cF3, LzJudge.cZ1, LzNewJudge.cZ4] ++ Papers.P19.claims ++ Papers.P12.claims ++ Papers.P4.claims ++ Papers.P3.claims ++ Papers.P1.claims
 
 #status claims
 
