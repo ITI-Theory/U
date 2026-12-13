@@ -14894,7 +14894,7 @@ as for every document. One book first, read by the author, then the rest.
       even with per-run a every margin is positive, largest at N = 30, where nobody stops. Next registration: the full
       velocity difference model (Jiang, Wu, Zhu 2001) with the lag measured. Book: "The single file, tested", in "When a
       Crowd Becomes a Medium"; Future Work.
-      REGISTERED (14 Dec 00:4x, Copilot, after W1-W3 and because of them; the data seen then, nothing new computed). The
+      REGISTERED (14 Dec 00:2x, Copilot, after W1-W3 and because of them; the data seen then, nothing new computed). The
       full velocity difference model (FVD; Jiang, Wu and Zhu 2001): dv/dt = a (V(h) - v) + lam (v_ahead - v). Same data,
       preprocessing and pooled even-flow fit V(h) as crowd_singlefile.py; a and lam by least squares through the origin
       of dv/dt on (V(h) - v, v_ahead - v), pooled, each run weighted equally (no lag: the 0.7-0.9 s lag is not in the
@@ -14908,6 +14908,13 @@ as for every document. One book first, read by the author, then the rest.
       300 s, the last 100 s at 16 Hz) gives stop-and-go by the same criterion in the same runs as observed, at least 5
       of 6. Script books/T-Theory/complex-systems/crowd_fvd.py writes TTLib/Books/ComplexSystems/CrowdFvd.lean; judge
       CrowdFvdJudge.lean.
+      (14 Dec 00:3x, Copilot) Judged (CrowdFvdJudge.lean): F1 REFUTED (a = -0.108/s, lam = 0.315/s), F2 REFUTED (2 of 6),
+      F3 REFUTED (every simulated ring ran away, walkers passing through each other; the registration had not said how
+      to count a runaway: counted against the claim, labelled so; 0 of 6). Diagnostic after the verdicts, labelled: fitted
+      without N = 15, a = 0.034, lam = 0.32 (physical); margins positive for N >= 30, including 30 and 47 where nobody
+      stops; simulated, no ring stops. Walkers match the leader's speed in ~3 s and space in ~30 s. Next registration:
+      a collision-free speed model with the reaction time measured (the 0.7-0.9 s lag), and a hard minimum distance.
+      Book: "The leader's pull, tested".
 - [x] Complex Systems, H-AL's re-check (13 Dec 01:4x; answers private, Me/notebooklm/hal-answers/2026-12-13-complex-
       systems-recheck-q1/q2.md; source 802d12c9). Q2: all five findings of the 12 Dec review dealt with. Q1, triaged:
       (a) "irrelevant ... would do" overstated: reworded (a one-parameter fit's decay, not a flow; what "irrelevant"

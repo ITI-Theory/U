@@ -18,6 +18,7 @@ import TTLib.Books.ComplexSystems.RGJudge
 import TTLib.Books.ComplexSystems.RGClockJudge
 import TTLib.Books.ComplexSystems.TrafficJudge
 import TTLib.Books.ComplexSystems.CrowdJudge
+import TTLib.Books.ComplexSystems.CrowdFvdJudge
 import TTLib.Books.ComplexSystems.PoleGnutellaJudge
 import TTLib.Books.ComplexSystems.PoleSelectJudge
 import TTLib.Books.ComplexSystems.PoleSelect3Judge
@@ -250,7 +251,8 @@ def claims : List Claim :=
     LadderJudge.cL1, LadderJudge.cL2, LadderJudge.cL3,
     PoleJudge.cP1, PoleJudge.cP2, SizeJudge.cG0, SizeJudge.cG1, SizeJudge.cG2,
     RGJudge.cR1, RGJudge.cR2, RGJudge.cR3, RGClockJudge.cT0, RGClockJudge.cT1, RGClockJudge.cT2,
-    RGClockJudge.cT3, TrafficJudge.cP3, CrowdJudge.cW1, CrowdJudge.cW2, CrowdJudge.cW3, PoleGnutellaJudge.cQ1,
+    RGClockJudge.cT3, TrafficJudge.cP3, CrowdJudge.cW1, CrowdJudge.cW2, CrowdJudge.cW3, CrowdFvdJudge.cF1, CrowdFvdJudge.cF2,
+    CrowdFvdJudge.cF3, PoleGnutellaJudge.cQ1,
     PoleSelect3Judge.cS3, PoleSelect3Judge.cS4, PoleMPJudge.cM1, BreakJudge.cA1, RestoreJudge.cR2] ++ Papers.P11.claims ++ Papers.P16.claims ++ Papers.P19.claims ++ Papers.P17.claims ++ Papers.P1.claims ++ Papers.P4.claims
 
 #status claims
