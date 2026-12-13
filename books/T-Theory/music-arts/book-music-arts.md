@@ -413,65 +413,44 @@ The third contribution is a boundary around care. Many artists work with trauma,
 
 Across all three audiences, the shared gain is a change of question. Instead of asking only "what emotion does this music express or induce?", ask: what mechanism is active, what parameter changes, what path opens, what path closes, what memory returns, what body locks, what judgement updates, what remains after the sound, and what evidence would change our mind? That is the book's practical discipline `interpretive`.
 
-# Reading A Dynamical Field Model of Music-Induced Affect
+# What the Papers Contribute
 
+Five papers carry this volume's argument, and five are printed at the end in their own voice. What follows says what each contributes to a musician or a music researcher, and where its claims are models and proposals rather than findings.
+
+## A Dynamical Field Model of Music-Induced Affect
 This paper is the technical hinge of the volume. It begins from a familiar dissatisfaction: the valence-arousal circumplex is powerful as a descriptive map but weak as an account of transition. It then proposes a 16-component finite affect state, an energy function, Langevin dynamics, thresholded conscious experience, and an instrument pipeline. Readers should attend to the paper's modesty as well as its ambition. It does not report a large confirmatory study. It specifies a model, a logging grammar, a demonstration protocol, hypotheses, disconfirmation criteria, baseline comparisons, and a pilot fill `derived-under-assumptions`.
 
 For music psychologists, the most important section is the BRECVEMA translation. The paper does not discard Juslin's taxonomy; it says the taxonomy needs dynamics. Rhythmic entrainment modulates damping; expectancy and resolution create transient wells and barriers; appraisal shifts bias; memory and conditioning alter the landscape. This is the volume's central bridge from mechanism list to field response. If future experiments fail, they will likely fail at this bridge, and that is precisely why the bridge is useful `open-hypothesis`.
 
 For composers, the instrument section matters because it turns the equation into a controllable practice. Controller gestures map to state variables; a field server computes energy, gradients, temperature, thresholds, and attractors; audio and visuals render those quantities. Even without adopting the hardware stack, a composer can read this as a specification for trajectory composition: which state variable is being changed, at what rate, and with which expected response? `interpretive`.
 
-{{AddPaper ../../paper/soma/music-affect-dynamics/music-affect-dynamics.md}}
-
-{{AddPage}}
-
-# Reading The Tensor
-
+## The Tensor
 *The Tensor* should be read as an artwork specification, not as empirical evidence. Its central innovation is to define a film by an emotional score $\mathbf{e}^{*}(t)$ rather than by dialogue, scene headings, or fixed audiovisual content. The rendering function turns the score, control parameters, and viewer state into actual sound and image. The score proposes; the viewer's field responds. That separation is the key to its ethics and aesthetics `derived-under-assumptions`.
 
 The paper is especially useful for composers because it generalises score-thinking beyond music. It asks what remains invariant when the same affective path is rendered as river journey, cave descent, therapy session, or abstract visual field. The answer is the trajectory, not the container. Artists should also notice the control knobs: depth, velocity, resonance, texture, mode mask, and coupling scale. These are not merely software parameters; they are compositional dimensions of affective traversal `interpretive`.
 
 The strongest claims in the text concern mirror and resonance modes. They are compelling as artistic and design concepts, but any comparison with therapy must be handled cautiously. This volume treats mirror mode as a proposed real-time emotional score calibrator, not as a clinically validated intervention. Its value for music and the arts is already substantial without that overreach: it gives artists a formal way to compose with viewer variability `open-hypothesis`.
 
-{{AddPaper ../../paper/soma/the-tensor/the-tensor.md}}
-
-{{AddPage}}
-
-# Reading A Voyage into Trauma
-
+## A Voyage into Trauma
 This accessible book is included because it supplies much of the programme's human-scale vocabulary: attractor landscape, threshold, developmental time, memory kernel, body-field, freeze, forward transformation, and the idea that the body can carry dynamics below reportable awareness. For the present volume, it should be read as background for the affective landscape model, not as a clinical manual. Its testimony and metaphors are powerful; its clinical generalisations remain labelled `open-hypothesis`.
 
 Music readers should pay particular attention to the passages where trance, threshold, and time meet. Extended rhythmic music and freeze are not claimed to be the same clinical event. The useful idea is narrower: both can be discussed with threshold and field-transition language. The book's landscape descriptions help artists understand why some trajectories feel easy, sticky, forbidden, delayed, or irreversible. But readers should not infer therapeutic efficacy from aesthetic resonance `interpretive`.
 
 For composers and artists, *A Voyage into Trauma* also explains why [T]-Theory treats return as asymmetrical. A listener who has passed through an artwork does not necessarily return to the same basin. This is the aesthetic thesis of guided attractor traversal in its most human form. It is also the place where care is needed: the body is not raw material for artistic conquest. A field art practice must distinguish invitation from intrusion `interpretive`.
 
-{{AddPaper ../../paper/soma/soma-field-book/soma-field-book.md}}
-
-{{AddPage}}
-
-# Reading The Soma-Field Research Programme
-
+## The Soma-Field Research Programme
 The synthesis paper places the music and art materials inside the wider [T]-Theory programme. It summarises mathematical co-identification, Hopfield landscapes, formalisation, simulations, and publication status. For this volume, its main value is methodological. It explains why the programme speaks in equations while still requiring labels: formal structure, simulation, pilot data, interpretation, and open hypotheses are not the same kind of evidence `derived-under-assumptions`.
 
 Music and arts readers should resist two opposite misreadings. The first is to dismiss the field vocabulary as metaphor because the domain is aesthetic. The second is to treat formal resemblance as proof that the aesthetic claims are established. The synthesis supports a middle path: co-identification can be productive when type signatures, assumptions, boundary conditions, and predictions are specified; it does not automatically turn every cross-domain analogy into ontology `interpretive`.
 
 This is also the paper that reminds the volume to keep its ambition testable. If music is a field perturbation, then mechanism profiles should predict trajectories better than static alternatives. If Tensor-like scores guide traversal, then measured response should show structured alignment or explainable divergence. If the Soma Machine is educational, users should be able to inspect the equation ledger and claim status. The synthesis is therefore not an ending but an audit frame `open-hypothesis`.
 
-{{AddPaper ../../paper/soma/soma-field-synthesis/soma-field-synthesis.md}}
-
-{{AddPage}}
-
-# Reading Compose Once, Play Live
-
+## Compose Once, Play Live
 *Compose Once, Play Live* is the build that *The Tensor* proposed. It takes the River Film's emotional score and compiles three works from it: a film in the Soma Machine, an orchestra of sixteen parts with an electronic layer, and a printed conductor's score in four movements. Read it after *The Tensor*: that paper says a film can be defined by its emotional path; this one shows what it takes to make the path the single source of picture and sound `simulated`.
 
 Composers should read it for its two times. Compose time decides everything that can be decided once, including the viewer's own baseline, which is compiled in so that a fearful viewer's film starts from where that viewer is; performance time adds only small live moves on one clock shared with the DAW. This is the old division between composer and performer made strict, and it makes a performance repeatable and its live part legible `interpretive`.
 
 Its limits are stated in the paper and matter here. The checks it reports (every note in range, the music's energy following the score's arousal) show that the realiser did what it was told, not that anyone feels the river. The paper ends with three studies that would test it: the arc heard, container independence, and the baseline compiled. It also answers the question its tools raise, whose music this is, in the way this volume would: the person writes the feeling and chooses among the options `open-hypothesis`.
-
-{{AddPaper ../../paper/soma/compose-once-play-live/compose-once-play-live.md}}
-
-{{AddPage}}
 
 # Conclusion: Composing with the Field
 
@@ -528,6 +507,30 @@ Each row of the Evidence Ledger: its labels against the state the Lean model com
 
 ::: {.model-ledger ledger="TTLib.Books.MusicArts.ledger"}
 :::
+
+# The Papers {.unnumbered}
+
+The papers the chapter "What the Papers Contribute" introduces, as published, each in its own voice. Their claims are read through this book's evidence labels and its ledger.
+
+{{AddPaper ../../paper/soma/music-affect-dynamics/music-affect-dynamics.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/the-tensor/the-tensor.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/soma-field-book/soma-field-book.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/soma-field-synthesis/soma-field-synthesis.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/compose-once-play-live/compose-once-play-live.md}}
+
+{{AddPage}}
 
 # [T]-Theory Cheatsheet
 
