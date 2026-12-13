@@ -295,6 +295,26 @@ Two things follow, one for the programme and one against a too-simple reading of
 | A ring mode $\theta$ grows iff $2V'(h)\cos^2(\theta/2) > a$. | `derived-under-assumptions` | linearisation of Bando's model |
 | On real roads (22 cars, 230 m) the jam forms without a bottleneck and travels backwards at about 20 km/h. | `sourced` | Sugiyama et al. 2008 |
 
+# When a Crowd Becomes a Medium
+
+On 12 January 2006, during the Hajj, a crowd of pilgrims on the Jamarat Bridge at Mina went through two sudden changes before a disaster in which hundreds died. Helbing, Johansson and Al-Abideen analysed the video [@helbing2007crowd]. The flow was laminar at first: people moved together, at a steady speed. Then, abruptly, it broke into stop-and-go waves travelling backwards through the crowd, the pedestrian version of the phantom jam two chapters back. Then, as the density rose further, a second abrupt change: the motion became what the authors called turbulent, with people pushed in all directions by forces that no one of them exerted, and pressure released in sudden eruptions they compared to earthquakes, which displaced people and made them fall. `sourced`
+
+The first transition is the case this book has already understood. Stop-and-go waves in a dense crowd are a pole crossing of the same kind as the ring road's: an even flow loses stability when people respond to the gap ahead faster than the gap can recover, and a backward-travelling wave grows. The ring-road chapter showed that in the simplest model the jam appears exactly where the first ring mode's pole crosses the axis. A crowd differs in having two dimensions and in people's response to contact, but the first transition belongs to the same family, and it is the one the programme's pole reading handles well `derived-under-assumptions`.
+
+The second transition is where the reading runs out. Crowd turbulence is not a single mode growing; it is a state in which forces are transmitted through bodies in contact, the crowd behaves as a granular medium rather than a flow of agents, and stress accumulates and is released in bursts. The comparison with earthquakes is apt in the Geophysics volume's sense: a slowly loaded medium that fails in events of all sizes, rather than at one threshold. In such a medium there is no first pole whose crossing is the event; the events are the release of stored stress along paths the medium itself creates. The programme's field language can describe the medium, a stress field and a response kernel, but its pole reading of thresholds, which worked on the ring road, would not predict when or where a turbulent crowd erupts `interpretive`.
+
+That distinction is the chapter's contribution to the programme, and it lines up with the others. Early warning in the ice found noise carrying a system over a barrier rather than a slow pole crossing. The network's epidemic threshold was a later, spanning pole rather than the first. The ring road found the first pole exactly, with a thin fold beside it. The crowd adds a fourth kind: a medium whose failures are bursts with no single threshold. A theory that calls every transition a pole crossing is right in one of the four; a theory that says which of the four a system is in, and how to tell from data, would be worth having `interpretive`.
+
+What should be tested is set by that question. The Hajj data showed that the onset of turbulence is marked by a rise in the local variance of velocity at high density, a measure the authors called crowd pressure and proposed as a warning signal that video analysis could watch for. A registered test of the programme would take public pedestrian trajectories at rising density and ask two things, fixed in advance: whether the onset of stop-and-go is predicted by the linear stability of the measured even flow, as on the ring road; and whether, beyond it, the distribution of sudden displacements has the heavy tail of earthquake sizes rather than the narrow one of a single growing mode. The first would extend the pole reading to two dimensions; the second would mark where it stops `open-hypothesis`.
+
+## Ledger
+
+| Claim | Label | Source |
+|---|---|---|
+| At Mina in 2006 the crowd passed abruptly from laminar to stop-and-go to turbulent flow, with earthquake-like pressure releases. | `sourced` | Helbing, Johansson and Al-Abideen 2007 |
+| Crowd stop-and-go belongs with the ring road's pole crossing; crowd turbulence is a medium failing in bursts, outside the pole reading. | `interpretive` | this chapter |
+| A registered test would ask whether stop-and-go onset follows linear stability and whether turbulent displacements are heavy-tailed. | `open-hypothesis` | this chapter |
+
 # How the Programme Could Fail
 
 A serious complex-systems book should say how the framework could fail. The first failure mode is triviality: if every system with a response can be called a USF instantiation, the claim loses content. To avoid triviality, the programme must require more than a loose propagator metaphor. It must demand matched operator form, specified boundary conditions, measurable observables, and predictions that would not be made by an unconstrained analogy `interpretive`.
