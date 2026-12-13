@@ -34,7 +34,10 @@ the other working documents are listed in [docs/agent/README.md](README.md).
 - **13 Dec 08:xx:** both re-checks triaged (ISS-176). Formal Mathematics: all eight review items dealt with; the
   named weakness is route 2 (distributional Green pair); HAL's "unconstrained G" came from the book's own stale
   sentence, now brought up to 9 Dec. Complex Systems: the fold is one grid point (h = 1.1), said so; "They stay blocks"
-  softened. Next: the crowd test (CS), Reading stubs (FM), then 30k for all four.
+  softened. Formal Mathematics' six Reading stubs consolidated into "What the Papers Contribute". Complex Systems, the
+  crowd test on public data (Juelich BaSiGo single file, six runs): the measured optimal-velocity model does not place
+  stop-and-go (pooled sensitivity negative; W1, W2 refuted, W3 holds); the onset is sharp (0.56-0.51 m headway) and
+  the stops travel backwards; next registration the full velocity difference model. Then 30k for all four.
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
