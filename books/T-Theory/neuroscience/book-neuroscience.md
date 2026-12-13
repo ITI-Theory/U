@@ -280,13 +280,21 @@ A failed check is a finding about the method before it is one about the brain. W
 
 What would rescue the reading is an independent measure that the eyes-open state is the hotter one. The registration assumed it, and the assumption may be the weak link: opening the eyes changes what the cortex is doing, not only how excited it is. A cleaner test would compare one state at two levels of a measured arousal, heart rate or skin conductance recorded alongside the EEG, and register the slope's change against it. That is the version to run next `open-hypothesis`.
 
+## The slope, parameterised
+
+The method the last paragraph asked for was run next, registered first (ISSUES.md, ISS-176). The same thirty subjects and the same spectra, now parameterised by specparam [@donoghue2020parameterizing], which fits the aperiodic background and the peaks together, so that a strong alpha peak is modelled as a peak instead of leaning on the background's slope. Its settings were fixed in advance (2 to 40 Hz, a fixed power law, peaks 1 to 8 Hz wide, at most six), and so was a second measure, the exponent averaged over eight occipital and parietal electrodes rather than read at one. R1: the background flatter with the eyes open at Oz in at least twenty of the thirty. R2: the same over the eight electrodes. R3, a check on the method: the fit's $R^2$ at least 0.95 in at least 54 of the 60 recordings.
+
+All three fail. At Oz the background is flatter with the eyes open in 13 subjects and steeper in 16, with one tie; over the eight electrodes, flatter in 16 and steeper in 14. And the fits are not as good as was required: $R^2$ reaches 0.95 in 47 of the 60 recordings, though 0.9 in 57, and ten of the thirteen that fall short are eyes-open runs, where the alpha peak is small and a minute of data leaves the spectrum noisy. The judge (`Neuroscience.Aperiodic`, `Neuroscience.AperiodicJudge`) refutes R1, R2 and R3. `empirical-result`
+
+The result changes the chapter's conclusion in a way the first test could not. By the simple fit, opening the eyes steepened the background in nineteen subjects of thirty, the opposite of the programme's prediction. With the peaks modelled, that majority dissolves into an even split: the direction varies from person to person, and neither the prediction nor its reverse holds. The suspicion that the closed-eye alpha tail had bent the simple fit is borne out, in the sense that the effect it produced does not survive a method that separates the two. What is left is not evidence against the hotter-when-aroused reading, and not evidence for it: on this contrast, between eyes open and closed, the aperiodic slope does not move consistently at all. That makes the contrast the wrong one for the question, as the paragraph above suspected, and the test with arousal measured rather than assumed the one that can decide it. `interpretive`
+
 ## Ledger
 
 | Claim | Label | Source |
 |---|---|---|
 | With the eyes open the aperiodic EEG background is steeper, not flatter, in 19 of 30 subjects (simple power-law fit at Oz); A1 refuted. | `empirical-result` | `Neuroscience.ArousalJudge` |
 | The eyes-open alpha line is broader in 11 of 18; A2 refuted; the Berger check fails narrowly (16 of 18) on two spike fits. | `empirical-result` | `Neuroscience.ArousalJudge` |
-| The slope result may be partly the closed-eye alpha tail lifting the fit's upper flank; specparam would separate them. | `derived-under-assumptions` | this chapter |
+| With the spectrum parameterised (specparam), opening the eyes flattens the background at Oz in 13 subjects and steepens it in 16 (eight electrodes: 16 and 14); R1, R2 and the fit check R3 refuted. The simple fit's majority for steeper does not survive. | `empirical-result` | `Neuroscience.AperiodicJudge` |
 
 # Five Ways of Being Inside
 
@@ -402,6 +410,7 @@ The electromagnetic nervous system is therefore a proposal about scale. A neuron
 | The programme can fail if field variables add no predictive power beyond standard models. | `interpretive` | Falsification discipline of this volume |
 | The alpha line of thirty resting EEGs is a damped oscillator's in 21; the memory timescale it gives by the temporal-dynamics paper's formula is 0.09 to 0.85 s (median 0.29 s), not seconds to minutes. E1, E3 hold; E2 refuted. | `empirical-result` | The Memory in the Alpha Line; `Neuroscience.LinewidthJudge` |
 | Opening the eyes steepens the EEG's aperiodic background in 19 of 30 subjects rather than flattening it as the FM-HN's hotter-when-aroused reading predicts; A1-A3 refuted (the Berger check narrowly, on two spike fits). | `empirical-result` | The Temperature With the Eyes Open; `Neuroscience.ArousalJudge` |
+| With the spectrum parameterised (specparam), the steepening dissolves: flatter in 13 and steeper in 16 at Oz, 16 and 14 over eight electrodes; R1-R3 refuted. Eyes open against closed does not move the slope consistently either way. | `empirical-result` | The slope, parameterised; `Neuroscience.AperiodicJudge` |
 
 ## The ledger against the model {.unnumbered}
 
