@@ -6555,10 +6555,10 @@ question again; small edits trigger none.
 | Geophysics | 30,600 | 0 | READY for the author's reading (12 Dec); C2 judged since (20:4x) |
 | Philosophy | 95,000 | 0 | READY for the author's reading (12 Dec 21:0x: review, re-check, chat sweep done) |
 | Physics | 30,200 | 0 | READY for the author's reading (12 Dec 22:0x: re-check clean, chat sweep done) |
-| Complex Systems | 21,300 | 0 | tests done (E, flock, ladder, size, pole, RG and RG on its own clock); H-AL review triaged; traffic and crowds chapters, 30k, re-check next |
-| Formal Mathematics | 21,000 | 6 | kernel census; chapters: the Library, Green pair, Positions and Transitions, Rosetta (CSFT), Winding (13 Dec); Reading stubs, 30k, H-AL review next |
-| Computer Science | 13,600 | 6 | |
-| Neuroscience | 12,300 | 5 | |
+| Complex Systems | 21,500 | 0 | tests done (incl. RG, RG on its own clock); H-AL review and re-check triaged (13 Dec); traffic and crowds chapters, 30k next |
+| Formal Mathematics | 21,800 | 6 | H-AL review triaged (13 Dec); chapters to 13 Dec: Library, Green pair, Network (Mathlib), Positions, Rosetta, Winding; next: OpenCyc in Lean, blueprint, axioms as hypotheses, Reading stubs, 30k |
+| Computer Science | 14,500 | 6 | started 13 Dec: The Stronger Baseline (QUANT-EXP-1's quantum advantage refuted by exact classical annealing) |
+| Neuroscience | 12,200 | 5 | started 13 Dec: chat sweep (11 threads) |
 | Clinical Psychology | 16,700 | 8 | |
 | Psychiatry and ASD | 17,200 | 7 | |
 | Music and Arts | 16,900 | 5 | |

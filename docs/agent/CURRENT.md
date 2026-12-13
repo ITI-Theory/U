@@ -8,6 +8,12 @@ the other working documents are listed in [docs/agent/README.md](README.md).
 
 ## Now (12-13 Dec 2026, the evening past midnight: three books ready, the flock renormalised twice, CSFT taken at its word, one golden source)
 
+- **13 Dec 01:3x-03:0x (the author logged in to NotebookLM; three lanes: builds, writing, reviews):**
+  Complex Systems re-check triaged (a "fatal flaw" about drifting blocks checked and answered: blocks spread 12-30%);
+  Formal Mathematics' first review triaged and a new chapter, the network's Green function from Mathlib; Computer
+  Science started with a registered test: QUANT-EXP-1 against exact classical annealing on its own landscape, the
+  quantum advantage refuted (0.992 vs 0.408), the quantum paper's Tested Since says so; Neuroscience's chat sweep
+  done. Penrose 30-34 still rate-limited on the cold account (retry tomorrow).
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
