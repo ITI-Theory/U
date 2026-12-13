@@ -1,0 +1,64 @@
+{
+ "generated_by": "books/T-Theory/neuroscience/cortex_export.py (ISS-180, step 4c)",
+ "source": "TemplateFlow tpl-MNI152NLin2009cAsym res-01 seg-aseg: the left mid-thickness surface",
+ "licence": "MNI",
+ "notice": "Copyright (C) 1993\u20132004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University.\nPermission to use, copy, modify, and distribute this software and its documentation for any purpose and without fee is \nhereby granted, provided that the above copyright notice appear in all copies. The authors and McGill University make \nno representations about the suitability of this software for any purpose. It is provided \u201cas is\u201d without express or \nimplied warranty. The authors are not responsible for any data loss, equipment damage, property loss, or injury to \nsubjects or patients resulting from the use or misuse of this software package.",
+ "vertices": 24960,
+ "faces": 49883,
+ "mesh": "ACVD 25000, 4 collapse rounds",
+ "lambdaMax": 16905569.971342333,
+ "dt": 6.25e-05,
+ "delaySteps": 646,
+ "alpha": 173.8435,
+ "beta": 1331.0075,
+ "gamma": 116.0,
+ "re": 0.08,
+ "gains": {
+  "ee": 0.4375,
+  "ei": -9.0325,
+  "es": 1.0,
+  "se": 6.5295,
+  "sr": -1.0,
+  "re": -0.0,
+  "rs": 0.6265,
+  "sn": 1.0
+ },
+ "fs": 500.0,
+ "layout": {
+  "positions": {
+   "offset": 0,
+   "length": 74880,
+   "type": "f32"
+  },
+  "faces": {
+   "offset": 299520,
+   "length": 149649,
+   "type": "u32"
+  },
+  "rowPtr": {
+   "offset": 898116,
+   "length": 24961,
+   "type": "u32"
+  },
+  "colIdx": {
+   "offset": 997960,
+   "length": 149696,
+   "type": "u32"
+  },
+  "weights": {
+   "offset": 1596744,
+   "length": 149696,
+   "type": "f32"
+  },
+  "diag": {
+   "offset": 2195528,
+   "length": 24960,
+   "type": "f32"
+  },
+  "electrode": {
+   "offset": 2295368,
+   "length": 24960,
+   "type": "f32"
+  }
+ }
+}

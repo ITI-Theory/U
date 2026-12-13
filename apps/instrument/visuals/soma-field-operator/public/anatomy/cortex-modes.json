@@ -1,0 +1,47 @@
+{
+ "source": "TemplateFlow tpl-MNI152NLin2009cAsym res-01 seg-aseg: the left mid-thickness surface",
+ "licence": "MNI",
+ "notice": "Copyright (C) 1993\u20132004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University.\nPermission to use, copy, modify, and distribute this software and its documentation for any purpose and without fee is \nhereby granted, provided that the above copyright notice appear in all copies. The authors and McGill University make \nno representations about the suitability of this software for any purpose. It is provided \u201cas is\u201d without express or \nimplied warranty. The authors are not responsible for any data loss, equipment damage, property loss, or injury to \nsubjects or patients resulting from the use or misuse of this software package.",
+ "vertices": 24960,
+ "alpha": 173.8435,
+ "beta": 1331.0075,
+ "gamma": 116.0,
+ "re": 0.08,
+ "gains": {
+  "ee": 0.4375,
+  "ei": -9.0325,
+  "es": 1.0,
+  "se": 6.5295,
+  "sr": -1.0,
+  "re": -0.0,
+  "rs": 0.6265,
+  "sn": 1.0
+ },
+ "fs": 500.0,
+ "generated_by": "books/T-Theory/neuroscience/modes_export.py (ISS-180, step 4c')",
+ "modes": 200,
+ "dt": 0.0005,
+ "delaySteps": 81,
+ "layout": {
+  "lambda": {
+   "offset": 0,
+   "length": 200,
+   "type": "f32"
+  },
+  "weights": {
+   "offset": 800,
+   "length": 200,
+   "type": "f32"
+  },
+  "scale": {
+   "offset": 1600,
+   "length": 200,
+   "type": "f32"
+  },
+  "modes": {
+   "offset": 2400,
+   "length": 4992000,
+   "type": "i8"
+  }
+ }
+}

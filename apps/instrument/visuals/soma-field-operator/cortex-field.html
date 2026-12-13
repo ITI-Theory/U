@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>The cortex field (ISS-180)</title>
+</head>
+<body>
+<p id="status">the working model's field on the folded cortex, in WebGPU or in its modes (scripts/cortex-check.mjs and cortex-modes-check.mjs drive it)</p>
+<script type="module">
+import { loadCortex, createField } from './cortex-field.js';
+window.cortexField = { loadCortex, createField };
+import { loadModes, createModes } from './cortex-modes.js';
+window.cortexModes = { loadModes, createModes };
+</script>
+</body>
+</html>

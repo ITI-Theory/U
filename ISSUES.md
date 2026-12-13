@@ -15719,6 +15719,13 @@ in real time in the browser. Steps, each its own commit and verdict:
       EEG's spectrum (65 s, the first 5 dropped) against the analytic one on the 200 modes within 0.05 decades; B2',
       its peak within 0.25 Hz of 4a''s. modes_record.py writes TTLib/Books/Neuroscience/ModesRun.lean; the judge
       ModesJudge.lean.
+      (13 Dec 18:4x, Copilot) Judged (ModesJudge.lean): W9' HOLDS (404 ms a simulated second, the field rebuilt at
+      24,960 vertices 60 times; on the CPU); B2' HOLDS (10.25 Hz, 0.18 from 10.07); B1' REFUTED (0.084 dec over 60 s).
+      Diagnostic after the verdict, labelled so: the bar was W8's, set for 180 s; 60 s of Welch's average scatters by
+      about 0.085 dec on its own (29 segments); the same code over 180 s gives 0.045. The registration's error, not the
+      code's. The MNI notice added to public/anatomy/ATTRIBUTION.txt and CREDITS.md. A first GPU physics run (17:59)
+      was killed 25 min in by the dev server reloading the page after an edit to it (Copilot's error); the checks'
+      servers now run with hmr and watching off, and W9 is saved as soon as it is measured (browser-w9.json).
       IDEA (13 Dec, the author's UAT: "equations for caverns, and how they would move when poked, say by music ...
       maybe just api now for scene markup"; not built). Found: cymatics.js has it for a plate (Rayleigh's modes, the
       resonance weights, LISTEN from the microphone; ISS-127, 1 and 3 Dec); the caverns (foam.js) and the voyage's
