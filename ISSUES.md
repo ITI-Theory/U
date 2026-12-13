@@ -6566,7 +6566,7 @@ question again; small edits trigger none.
 | Social Science | 17,500 | 6 | kick-off 13 Dec: tests on language and conventions (the author's most important) and non-verbal communication; both theories in the DSL |
 | Law | 17,700 | 6 | kick-off 13 Dec: law from OpenCyc (opencyc/OpenCycNative) trimmed to a T-T subset; von Hirsch's proportionality in the DSL; real sentencing scales plugged in and checked |
 | PPE | 16,900 | 7 | kick-off 13 Dec (defaults): Arrow in Lean and what the landscape drops; legitimacy as a basin (WGI, CC BY 4.0) in the DSL; collective action; reuses Law's OpenCyc law subset |
-| Economics | 16,300 | 6 | |
+| Economics | 16,300 | 6 | kick-off 13 Dec: potential games as Hopfield in Lean; markets near criticality on open data; mechanism design in the DSL; the equity default swap (the author's curve ball) |
 | Gateway | 12,900 | 3 | last (its frame done) |
 
 The order: the books one by one, each correcting its papers; the papers' last boxes (ISS-177, ISS-174); USC's release
@@ -15130,6 +15130,19 @@ as for every document. One book first, read by the author, then the rest.
       dependence and sudden collapse as the flock and bad-apples results predict; (3) collective action (public-goods
       experiments with open data) if not taken by Law. The institutions use Law's OpenCyc subset (authority, rule,
       sanction): one module, two books.
+- [ ] Economics, the kick-off (13 Dec 22:1x, the author: "thats all fine ... a curve ball ... equity default swap,
+      jpmorgan 2003 or 2004 ... could we play with that?"). Defaults: (1) potential games' equilibria as a Hopfield
+      energy's minima, a theorem in TTLib ("exact where exact"); (2) markets near criticality on open data, a prediction
+      registered first (the licence checked); (3) mechanism design in the DSL. And the equity default swap (JPMorgan,
+      about 2003: the premium paid until the stock first falls below a barrier, usually 30% of its start, then a fixed
+      payout, usually 50% of notional; Medova and Smith's structural pricing; Baaquie's group's CEV calibration, the
+      elasticity negative: volatility rises as the price falls; sources to verify): the market's price of falling out
+      of a valley over a barrier. (a) The contract in the DSL (a quant as the outside user; the plug-in pattern); (b) a
+      Lean theorem: in a structural model equity reaches the barrier before zero, so the EDS trigger contains default,
+      its probability at least default's, and at equal recovery its spread at least a CDS's; (c) a registered test:
+      the frequency of stocks falling to 30% of their price within five years against geometric Brownian motion's
+      first-passage prediction (the programme's heavy tails predict more), on open price data, the licence first. In
+      "Markets Near Criticality".
 - [ ] Psychiatry and ASD, the kick-off (13 Dec 21:5x, the author). Test 1, double empathy: synchrony set by the pair's
       match, not either person's diagnosis; on an open dataset of interpersonal timing or synchrony with matched and
       mixed pairs (OpenNeuro, OSF; the licence checked before use); if none, the mechanism in the ballroom model
