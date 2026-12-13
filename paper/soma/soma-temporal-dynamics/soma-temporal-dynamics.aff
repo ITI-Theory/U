@@ -6,7 +6,7 @@
 -- Translated from registry/affidavits/soma-temporal-dynamics.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "soma-temporal-dynamics" "Temporal Dynamics of the Universal Somatic Field: Retarded Propagators, Transition Rates, and the Memory of Feeling" document "P10"
-  source "paper/soma/soma-temporal-dynamics/soma-temporal-dynamics.md" frozen "7d4f00c5" blob "e81b0b80489314fdbf9a3b6c55ca8c33c66662e1"
+  source "paper/soma/soma-temporal-dynamics/soma-temporal-dynamics.md" frozen "f527cb55" blob "8605c445729bf6f835b1da9b26a3491da92d2a99"
   symbols ["k" ↦ "1/m", "ell" ↦ "m", "v_s" ↦ "m/s", "tau_m" ↦ "s"]
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/soma-temporal-dynamics.yaml"
 
