@@ -251,6 +251,15 @@ The converse is also true: researchers should not flatten artistic knowledge int
 
 This creates a productive division of labour. The artist asks: what traversal matters? The psychologist asks: what mechanism could plausibly mediate it? The mathematician asks: what model expresses it without contradiction? The engineer asks: what can be rendered and logged? The philosopher asks: what kind of claim is being made? The audience answers with response. [T]-Theory's music-arts volume exists at that junction `interpretive`.
 
+
+## Bach's chorales as a landscape
+
+The chapter's claim can be put to music written long before anyone spoke of attractors. The test was registered before any code (ISSUES.md, ISS-176). Bach's four-part chorales, 371 of them in the music21 corpus [@cuthbert2010music21], were reduced to one chord a beat, each named by its harmonic function in the chorale's key (I, V, ii and so on), and divided into phrases at the soprano's fermatas, the pauses that close each line of the hymn: 2,121 phrases of six beats or more. Each function was given an energy, the rarer the higher (minus the logarithm of its frequency across all the chorales), so that the tonic and dominant, the commonest, lie at the bottom of the landscape and the rare chords high on its slopes. If composition is traversal, a phrase should leave the basin and come back to it: low energy at its start and end, high in its middle. Three outcomes were registered: C1, the arch, in the mean over all phrases and in at least 60 per cent of phrases one by one; C2, the return deeper than the departure; C3, a check that at least nine chorales in ten end on the tonic.
+
+The arch is there in the mean and not in the rule. Averaged over all phrases, the middle fifth's energy (2.55) stands above the first fifth's (2.30) and the last fifth's (2.34). But only 943 phrases of 2,121, 44 per cent, are arches one by one; the rest rise to the end, fall from the start, or wander. The return is not deeper than the departure: phrases end, on average, a little higher than they began, because so many end on the dominant, a half close, rather than the tonic. And the check failed too: by music21's key analysis 314 chorales of 371 end on the tonic, 85 per cent, short of the registered nine in ten, a figure that mixes Bach's modal endings with the analysis's own mistakes (`MusicArts.Chorale`, `MusicArts.ChoraleJudge`). `empirical-result`
+
+What survives is the weaker, statistical form of the claim: Bach's phrases, taken together, leave the commonest harmonies and return towards them, and the departure is measurable. What fails is the stronger form, that each phrase is a single excursion from a basin and back; most are not, and a fifth of a phrase is too coarse a lens for the ones with two excursions or a half close. The landscape picture is right about the average and too simple for the individual piece, which is perhaps what a composer would have said `interpretive`.
+
 # The Soma Machine and Labelled Art Practice
 
 The Soma Machine returns [T]-Theory to its original practical question: emotions have names, but their dynamics are unclear; can a person alter a music-affect state and see the field response? The MVP answers with an educational interface rather than a therapeutic or diagnostic device. Its first route is human music-affect. It uses the Soma Field Operator's existing Three.js visual component and gives the user a visible response grammar: choose a scale and reading, select a mechanism, poke the system, watch propagation, damping, persistence, threshold, and return `derived-under-assumptions`.
@@ -501,6 +510,7 @@ The physics of music and affect, then, is not a reduction of art to equations. I
 | Cross-scale mirror profiles must not assert non-human human emotion. | `interpretive` | Soma Machine MVP |
 | [T]-Theory art propagation is not validation of physical claims. | `interpretive` | This volume's labelled-practice argument |
 | Clinical or therapeutic uses require independent evidence beyond this volume. | `open-hypothesis` | Music-affect limitations; embedded trauma-material caution |
+| In Bach's chorales (2,121 phrases), harmonic energy (rarity) arches in the mean (middle 2.55, ends 2.30 and 2.34) but only 44% of phrases arch one by one (C1 refuted); ends are not deeper than starts (C2 refuted); 85% end on the tonic by music21's key analysis (C3 refuted). | `empirical-result` | `MusicArts.ChoraleJudge` |
 
 ## The ledger against the model {.unnumbered}
 

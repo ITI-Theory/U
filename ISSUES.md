@@ -6562,7 +6562,7 @@ question again; small edits trigger none.
 | Neuroscience | 21,800 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180, steps 1-4c: rhythms, memory 100/100 on 256 parcels, the eyes open, the folded sheet, the browser); Five Ways of Being Inside (13 Dec); 30k next |
 | Clinical Psychology | 18,400 | 0 | (the Trauma volume) kick-off 13 Dec (ISS-176): EMDR load-and-restore (pre-verbal, C-PTSD, DBR arms) in the memory network; the return of fear; polyvagal positive with its limits (Porges 2025), in Lean |
 | Psychiatry and ASD | 17,700 | 0 | kick-off 13 Dec (ISS-176): double empathy on open data (fallback: the ballroom mechanism), E/I balance and the EEG slope, framed as difference; contested theories in Lean |
-| Music and Arts | 16,900 | 5 | kick-off 13 Dec: tests on BRECVEMA as dynamics and composition as attractor traversal (the author's two musts), more if possible, both in the DSL; the 71 chat threads swept |
+| Music and Arts | 17,400 | 5 | kick-off 13 Dec: tests on BRECVEMA as dynamics and composition as attractor traversal (the author's two musts), more if possible, both in the DSL; the 71 chat threads swept |
 | Social Science | 17,500 | 6 | kick-off 13 Dec: tests on language and conventions (the author's most important) and non-verbal communication; both theories in the DSL |
 | Law | 17,700 | 6 | kick-off 13 Dec: law from OpenCyc (opencyc/OpenCycNative) trimmed to a T-T subset; von Hirsch's proportionality in the DSL; real sentencing scales plugged in and checked |
 | PPE | 16,900 | 7 | kick-off 13 Dec (defaults): Arrow in Lean and what the landscape drops; legitimacy as a basin (WGI, CC BY 4.0) in the DSL; collective action; reuses Law's OpenCyc law subset |
@@ -15193,6 +15193,10 @@ as for every document. One book first, read by the author, then the rest.
       deeper than the departure): the end's mean below the start's. C3, a check: the last chord of the last phrase is
       I or i in at least 90% of chorales. Script books/T-Theory/music-arts/chorale_energy.py writes
       TTLib/Books/MusicArts/Chorale.lean; the judge ChoraleJudge.lean.
+      (14 Dec 00:3x, Copilot) Judged (ChoraleJudge.lean): 371 chorales, 2,121 phrases. C1 REFUTED (the arch in the mean:
+      middle 2.549 above start 2.299 and end 2.341; but 943 of 2,121 phrases, 44%, arch one by one); C2 REFUTED (the end
+      above the start); C3 REFUTED (314/371 end on I or i: modal endings and key-analysis errors). Book: "Bach's chorales
+      as a landscape" (Composition as Attractor Traversal), three paragraphs and a ledger row.
 - [ ] Law, the kick-off (13 Dec 22:05, the author: "way out on the edge of my comfort zone, happy to default ... we now
       have a pretty good model in lean ... model law, which we will massively already have in opencyc, and trim to a
       usable T-T subset ... then do the same as the others, by plugging in different laws ... eg ... proportionality in
