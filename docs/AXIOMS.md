@@ -248,7 +248,7 @@ the Lean: `TTLib.Books.Philosophy.instWitnessC22`, `TTLib.Books.instWitnessCRegi
 > initialised correctly (W diagonal +0.8, b = W @ regulated_calm)?
 
 **Rests on it:**
-the Lean: `TTLib.Books.Philosophy.instWitnessC17`, `TTLib.Books.Philosophy.instWitnessC13`, `TTLib.Books.instWitnessCRegistry`; the model's claims: `Books.registry`, `Philosophy.ledger-13`, `Philosophy.ledger-17`.
+the Lean: `TTLib.Books.Philosophy.instWitnessC13`, `TTLib.Books.Philosophy.instWitnessC17`, `TTLib.Books.instWitnessCRegistry`; the model's claims: `Books.registry`, `Philosophy.ledger-13`, `Philosophy.ledger-17`.
 
 **Named in:**
 `books/T-Theory/formal-mathematics/book-formal-mathematics.md`, `books/T-Theory/formal-mathematics/booklet-formal-mathematics-body.md`, `books/T-Theory/philosophy/book-philosophy.md`
@@ -384,7 +384,7 @@ Nonempty EmotionState
 ```
 
 **Rests on it:**
-the Lean: `TTLib.Books.ComplexSystems.claims`, `TTLib.Books.Economics.ledger`, `TTLib.Books.Philosophy.instWitnessC19`, `TTLib.Books.ComputerScience.ledger`, `TTLib.Books.Philosophy.c19`, `TTLib.Books.registryAxioms`, `TTLib.Books.Philosophy.instWitnessC18`, `TTLib.Books.PsychiatryASD.claims`, `TTLib.Books.PsychiatryASD.ledger`, `TTLib.Books.FormalMathematics.claims`, `TTLib.Books.Philosophy.ledger`, `TTLib.Books.Philosophy.claims`, `TTLib.Books.PPE.claims`, `TTLib.Books.FormalMathematics.ledger`, `TTLib.Books.ClinicalPsychology.ledger`, `TTLib.Books.ComplexSystems.ledger`, `TTLib.Books.Philosophy.c18`, `TTLib.Books.ComputerScience.claims`, `TTLib.Books.cRegistry`, `TTLib.Books.PPE.ledger`, `TTLib.Books.instWitnessCRegistry`, `TTLib.Books.Law.ledger`, `TTLib.Books.Gateway.ledger`, `TTLib.Books.Geophysics.claims`, `TTLib.Books.Law.claims`, `TTLib.Books.Economics.claims`, `TTLib.Books.Gateway.claims`, `TTLib.Books.Physics.ledger`, `TTLib.Books.Physics.claims`, `TTLib.Books.Geophysics.ledger`, `TTLib.Books.ClinicalPsychology.claims`; the model's claims: `Books.registry`, `Philosophy.ledger-18`, `Philosophy.ledger-19`.
+the Lean: `TTLib.Books.ClinicalPsychology.claims`, `TTLib.Books.ClinicalPsychology.ledger`, `TTLib.Books.ComplexSystems.claims`, `TTLib.Books.ComplexSystems.ledger`, `TTLib.Books.ComputerScience.claims`, `TTLib.Books.ComputerScience.ledger`, `TTLib.Books.Economics.claims`, `TTLib.Books.Economics.ledger`, `TTLib.Books.FormalMathematics.claims`, `TTLib.Books.FormalMathematics.ledger`, `TTLib.Books.Gateway.claims`, `TTLib.Books.Gateway.ledger`, `TTLib.Books.Geophysics.claims`, `TTLib.Books.Geophysics.ledger`, `TTLib.Books.Law.claims`, `TTLib.Books.Law.ledger`, `TTLib.Books.PPE.claims`, `TTLib.Books.PPE.ledger`, `TTLib.Books.Philosophy.c18`, `TTLib.Books.Philosophy.c19`, `TTLib.Books.Philosophy.claims`, `TTLib.Books.Philosophy.instWitnessC18`, `TTLib.Books.Philosophy.instWitnessC19`, `TTLib.Books.Philosophy.ledger`, `TTLib.Books.Physics.claims`, `TTLib.Books.Physics.ledger`, `TTLib.Books.PsychiatryASD.claims`, `TTLib.Books.PsychiatryASD.ledger`, `TTLib.Books.cRegistry`, `TTLib.Books.instWitnessCRegistry`, `TTLib.Books.registryAxioms`; the model's claims: `Books.registry`, `Philosophy.ledger-18`, `Philosophy.ledger-19`.
 
 **Named in:**
 `books/T-Theory/formal-mathematics/book-formal-mathematics.md`
@@ -497,7 +497,7 @@ the Lean: `TTLib.Books.instWitnessCRegistry`; the model's claims: `Books.registr
 > Does `src/SomaField.lean` contain a propagator definition?
 
 **Rests on it:**
-the Lean: `TTLib.Books.instWitnessCRegistry`, `TTLib.Books.Philosophy.instWitnessC16`; the model's claims: `Books.registry`, `Philosophy.ledger-16`.
+the Lean: `TTLib.Books.Philosophy.instWitnessC16`, `TTLib.Books.instWitnessCRegistry`; the model's claims: `Books.registry`, `Philosophy.ledger-16`.
 
 **Named in:**
 `books/T-Theory/formal-mathematics/book-formal-mathematics.md`, `books/T-Theory/formal-mathematics/booklet-formal-mathematics-body.md`, `books/T-Theory/philosophy/book-philosophy.md`, `books/T-Theory/philosophy/booklet-philosophy-body.md`
@@ -706,7 +706,7 @@ Nonempty WindingNumber
 ```
 
 **Rests on it:**
-the Lean: `TTLib.Books.ComplexSystems.claims`, `TTLib.Books.Economics.ledger`, `TTLib.Books.Philosophy.instWitnessC19`, `TTLib.Books.ComputerScience.ledger`, `TTLib.Books.Philosophy.c19`, `TTLib.Books.registryAxioms`, `TTLib.Books.PsychiatryASD.claims`, `TTLib.Books.PsychiatryASD.ledger`, `TTLib.Books.FormalMathematics.claims`, `TTLib.Books.Philosophy.ledger`, `TTLib.Books.Philosophy.claims`, `TTLib.Books.PPE.claims`, `TTLib.Books.FormalMathematics.ledger`, `TTLib.Books.ClinicalPsychology.ledger`, `TTLib.Books.ComplexSystems.ledger`, `TTLib.Books.ComputerScience.claims`, `TTLib.Books.cRegistry`, `TTLib.Books.PPE.ledger`, `TTLib.Books.instWitnessCRegistry`, `TTLib.Books.Law.ledger`, `TTLib.Books.Gateway.ledger`, `TTLib.Books.Geophysics.claims`, `TTLib.Books.Law.claims`, `TTLib.Books.Economics.claims`, `TTLib.Books.Gateway.claims`, `TTLib.Books.Physics.ledger`, `TTLib.Books.Physics.claims`, `TTLib.Books.Geophysics.ledger`, `TTLib.Books.ClinicalPsychology.claims`; the model's claims: `Books.registry`, `Philosophy.ledger-18`, `Philosophy.ledger-19`.
+the Lean: `TTLib.Books.ClinicalPsychology.claims`, `TTLib.Books.ClinicalPsychology.ledger`, `TTLib.Books.ComplexSystems.claims`, `TTLib.Books.ComplexSystems.ledger`, `TTLib.Books.ComputerScience.claims`, `TTLib.Books.ComputerScience.ledger`, `TTLib.Books.Economics.claims`, `TTLib.Books.Economics.ledger`, `TTLib.Books.FormalMathematics.claims`, `TTLib.Books.FormalMathematics.ledger`, `TTLib.Books.Gateway.claims`, `TTLib.Books.Gateway.ledger`, `TTLib.Books.Geophysics.claims`, `TTLib.Books.Geophysics.ledger`, `TTLib.Books.Law.claims`, `TTLib.Books.Law.ledger`, `TTLib.Books.PPE.claims`, `TTLib.Books.PPE.ledger`, `TTLib.Books.Philosophy.c19`, `TTLib.Books.Philosophy.claims`, `TTLib.Books.Philosophy.instWitnessC19`, `TTLib.Books.Philosophy.ledger`, `TTLib.Books.Physics.claims`, `TTLib.Books.Physics.ledger`, `TTLib.Books.PsychiatryASD.claims`, `TTLib.Books.PsychiatryASD.ledger`, `TTLib.Books.cRegistry`, `TTLib.Books.instWitnessCRegistry`, `TTLib.Books.registryAxioms`; the model's claims: `Books.registry`, `Philosophy.ledger-18`, `Philosophy.ledger-19`.
 
 **Named in:**
 `books/T-Theory/formal-mathematics/book-formal-mathematics.md`

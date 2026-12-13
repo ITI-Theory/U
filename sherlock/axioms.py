@@ -63,7 +63,7 @@ def main() -> int:
     for a in json.loads(FIELD.read_text(encoding="utf-8"))["axioms"]:
         rows.append({"name": a["name"], "kind": "assumption", "module": "FieldAxioms", "file": "paper/FieldAxioms.lean",
                      "line": a["line"], "statement": re.sub(r"\s+", " ", a["statement"]).strip(),
-                     "doc": re.sub(r"\s+", " ", a["doc"]).strip(), "trivial": False, "lean": a["lean"]})
+                     "doc": re.sub(r"\s+", " ", a["doc"]).strip(), "trivial": False, "lean": sorted(a["lean"])})
     for r in rows:
         short = r["name"].split(".")[-1]
         r["claims"] = sorted(c["id"] for c in claims if re.search(rf"(?<![\w]){re.escape(short)}(?![\w])", c.get("state", "")))
