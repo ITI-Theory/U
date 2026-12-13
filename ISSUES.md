@@ -14959,8 +14959,10 @@ as for every document. One book first, read by the author, then the rest.
       with and without a language component (the programme's pre-verbal channel: the Pre-Verbal Manifold paper, the
       chamber's PV dial below the language dial); does the load-and-restore cycle soften both, or only the worded ones?
       C-PTSD: each condition with P13's C-PTSD operator off and on (a hotter field, a narrower warm window). And a
-      therapy that works below the limbic hinge, on the brainstem's orienting before the emotional response (as Deep
-      Brain Reorienting does, Corrigan; the name to confirm), as a third arm in the body band.
+      therapy that works below the limbic hinge, on the brainstem's orienting before the emotional response, as a third
+      arm in the body band: Deep Brain Reorienting (Corrigan; its sequence orienting tension, shock, then affect), whose
+      question in the model is whether softening the orienting step before recall makes the pattern's valley shallower,
+      a different lever from EMDR's load on the recalled pattern; the two compared. Sources to verify when registering.
 - [ ] Neuroscience (from 13 Dec 02:3x; 12,200 own words, five Reading stubs). The chat sweep: 11 pending threads (session
       file book-sweep-cs-neuro2.txt; private).
       REGISTERED (13 Dec 02:4x, Copilot, before any code is written or any data downloaded; the author, 02:31: "go go go").
