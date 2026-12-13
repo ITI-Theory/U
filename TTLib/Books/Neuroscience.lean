@@ -27,6 +27,7 @@ import TTLib.Books.Neuroscience.EIJudge
 import TTLib.Books.Neuroscience.MemoryGJudge
 import TTLib.Books.Neuroscience.MemoryFJudge
 import TTLib.Books.Neuroscience.FoldJudge
+import TTLib.Books.Neuroscience.FoldMniJudge
 
 /-!
 # Neuroscience · the Fractal Thesis's book
@@ -249,7 +250,11 @@ def ledger : List (List Label × Claim) :=
    ([simulated], MemoryFJudge.cOpenFine),
    ([simulated], FoldJudge.cG1),
    ([simulated], FoldJudge.cFoldRhythms),
-   ([simulated], FoldJudge.cFoldOpen)]
+   ([simulated], FoldJudge.cFoldOpen),
+   ([simulated], FoldMniJudge.cG1),
+   ([simulated], FoldMniJudge.cG2),
+   ([simulated], FoldMniJudge.cFoldRhythms),
+   ([simulated], FoldMniJudge.cFoldOpen)]
 
 #labels ledger
 
@@ -259,7 +264,7 @@ def claims : List Claim :=
     MemoryJudge.cM6, MemoryJudge.cM7, MemoryUJudge.cU6, MemoryUJudge.cU7,
     MemoryHJudge.cH6, MemoryHJudge.cH7, MemoryMJudge.cR6, MemoryMJudge.cR7, MemoryMJudge.cOpenWithMemory,
     EIJudge.cV1, EIJudge.cV2, MemoryGJudge.cG6, MemoryGJudge.cOpenLocal,
-    MemoryFJudge.cI1, MemoryFJudge.cF7, FoldJudge.cG2, FoldJudge.cF1, WorkingModel.cW9] ++ Papers.P5.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P1.claims ++ Papers.P10.claims
+    MemoryFJudge.cI1, MemoryFJudge.cF7, FoldJudge.cG2, FoldJudge.cF1, FoldMniJudge.cF1, WorkingModel.cW9] ++ Papers.P5.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P1.claims ++ Papers.P10.claims
 
 #status claims
 

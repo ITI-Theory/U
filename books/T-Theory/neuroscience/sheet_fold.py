@@ -33,10 +33,17 @@ import memory_dfa as md  # noqa: E402
 import sheet_flat as sf  # noqa: E402
 
 U = sf.U
-OUT = U / "TTLib" / "Books" / "Neuroscience" / "FoldRun.lean"
+# the surface: BodyParts3D (default; step 4a, commit 98c8629c) or the MNI template (argument mni; step 4a', 4b0cdf3e)
+SRC = sys.argv[1] if len(sys.argv) > 1 else "bp3d"
+NAME = {"bp3d": "FoldRun", "mni": "FoldMniRun"}[SRC]
+OUT = U / "TTLib" / "Books" / "Neuroscience" / f"{NAME}.lean"
+MNI = U / "bld" / "anatomy" / "mni"
+INNER = [2, 4, 5, 10, 11, 12, 13, 17, 18, 26, 28, 30, 31]
 BP3D = U / "bld" / "anatomy" / "bp3d"
 HEMI, SFG, WELD, KMODES = "FMA61819", "FMA72654", 0.5, 200
 DT, FS, EVERY, RE, GAMMA, K0 = sf.DT, sf.FS, sf.EVERY, sf.RE, sf.GAMMA, sf.K0
+HEADER = {"bp3d": f"BodyParts3D 4.0's left cerebral hemisphere (DBCLS, CC BY 4.0), welded at {WELD} mm, the largest component",
+          "mni": "The ICBM 2009c template's left mid-thickness surface (TemplateFlow's seg-aseg; the MNI licence: Copyright (C)\n1993-2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University),\nthe largest component"}
 
 
 def elements(fma):
@@ -85,6 +92,38 @@ def surface():
     F = idx[F[np.all(keep[F], axis=1)]]
     V = V[keep] / 1000.0
     return V, F, n0, share, sfg.mean(axis=0) / 1000.0
+
+
+def surface_mni():
+    import nibabel as nib
+    from scipy.ndimage import gaussian_filter
+    from skimage.measure import marching_cubes
+    img = nib.load(MNI / "aseg.nii.gz")
+    d = np.asarray(img.dataobj)
+    ijk = np.indices(d.shape).reshape(3, -1).T
+    x = (ijk @ img.affine[:3, :3].T + img.affine[:3, 3])[:, 0].reshape(d.shape)
+    inner = np.isin(d, INNER) | ((np.isin(d, [77, 251, 252, 253, 254, 255])) & (x < 0))
+    outer = inner | (d == 3)
+    mid = (gaussian_filter(inner.astype(float), 1.0) + gaussian_filter(outer.astype(float), 1.0)) / 2
+    verts, F, _, _ = marching_cubes(mid, 0.5)
+    V = verts @ img.affine[:3, :3].T + img.affine[:3, 3]
+    n0 = len(V)
+    # marching cubes leaves zero-area triangles; drop them, and the vertices no face uses (amended 13 Dec, before results)
+    tri = 0.5 * np.linalg.norm(np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]), axis=1)
+    F = F[tri > 1e-6]
+    used = np.zeros(n0, bool)
+    used[F.ravel()] = True
+    remap = -np.ones(n0, int)
+    remap[used] = np.arange(used.sum())
+    V, F = V[used], remap[F]
+    n = len(V)
+    e = np.r_[F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]
+    _, comp = connected_components(sp.coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(n, n)), directed=False)
+    keep = comp == np.argmax(np.bincount(comp))
+    idx = -np.ones(n, int)
+    idx[keep] = np.arange(keep.sum())
+    F = idx[F[np.all(keep[F], axis=1)]]
+    return V[keep] / 1000.0, F, n0, float(keep.sum()) / n0
 
 
 def cotangent(V, F):
@@ -159,7 +198,10 @@ def analytic(f, p, lam, w):
 
 def main():
     t = time.time()
-    V, F, n0, share, sfg = surface()
+    if SRC == "mni":
+        V, F, n0, share = surface_mni()
+    else:
+        V, F, n0, share, sfg = surface()
     L, area = cotangent(V, F)
     A = float(area.sum())
     lam, psi = eigsh(L.tocsc(), k=KMODES, M=sp.diags(area).tocsc(), sigma=-1e-3, which="LM")
@@ -169,8 +211,11 @@ def main():
     print(f"surface: {n0} vertices, {len(V)} kept ({share:.4f}), {len(F)} faces, area {A * 1e4:.0f} cm^2; "
           f"lambda_1..3 {lam[:3].round(2)}, lambda_200 {lam[-1]:.0f} vs Weyl {weyl:.0f} ({time.time() - t:.0f} s)",
           flush=True)
-    axis = V.mean(axis=0) - sfg
-    pole = int(np.argmax((V - sfg) @ axis))
+    if SRC == "mni":
+        pole = int(np.argmin(V[:, 1]))
+    else:
+        axis = V.mean(axis=0) - sfg
+        pole = int(np.argmax((V - sfg) @ axis))
     d2 = ((V - V[pole]) ** 2).sum(axis=1)
     e = np.exp(-d2 * K0 ** 2 / 2)
     w = psi.T @ (area * e)
@@ -213,17 +258,16 @@ Authors: Alistair Johnson
 import TTLib.Books.Neuroscience.WorkingModel
 
 /-!
-# The working model, step 4a: the field on the folded sheet (ISS-180), written by books/T-Theory/neuroscience/sheet_fold.py on {datetime.date.today()}
+# The working model, step {"4a'" if SRC == "mni" else "4a"}: the field on the folded sheet (ISS-180), written by books/T-Theory/neuroscience/sheet_fold.py on {datetime.date.today()}
 
-BodyParts3D 4.0's left cerebral hemisphere (DBCLS, CC BY 4.0), welded at {WELD} mm, the largest component; the
-cotangent Laplacian and lumped mass, the {KMODES} lowest eigenmodes; step 2's model in those modes; the electrode over
-the occipital pole. Registered before this code (ISSUES.md, ISS-180, commit 98c8629c); judged in `FoldJudge`.
-Generated: do not edit.
+{HEADER[SRC]}; the cotangent Laplacian and lumped mass, the {KMODES} lowest eigenmodes; step 2's model in those modes;
+the electrode over the occipital pole. Registered before this code (ISSUES.md, ISS-180, commit
+{"4b0cdf3e" if SRC == "mni" else "98c8629c"}); judged in `{"FoldMniJudge" if SRC == "mni" else "FoldJudge"}`. Generated: do not edit.
 -/
 
-namespace TTLib.Books.Neuroscience.FoldRun
+namespace TTLib.Books.Neuroscience.{NAME}
 
-/-- The hemisphere's element vertices, and those (welded) in the largest component. -/
+/-- The surface's vertices, and those in the largest component. -/
 def vertices : Nat := {n0}
 def keptVertices : Nat := {int(round(share * n0))}
 
@@ -235,7 +279,7 @@ def weylTop : Nat := {round(weyl)}
 /-- The alpha peak, its memory, the background, the eyes-open ratio, the DFA exponent, W8's error. -/
 def sheet : WorkingModel.Sheet := ⟨{", ".join(str(v) for v in sheet)}⟩
 
-end TTLib.Books.Neuroscience.FoldRun
+end TTLib.Books.Neuroscience.{NAME}
 """, encoding="utf-8", newline="\n")
     print("wrote", OUT)
 

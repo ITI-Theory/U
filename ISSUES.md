@@ -15665,4 +15665,10 @@ in real time in the browser. Steps, each its own commit and verdict:
       largest component. Then exactly 4a: the cotangent Laplacian, 200 modes, step 2's model, the electrode centred on
       the vertex with the least y (the occipital pole). G1, G2, W1-W3, W5, W8, W4', F1 with 4a's bars. Script
       sheet_fold.py with the argument mni writes TTLib/Books/Neuroscience/FoldMniRun.lean; the judge FoldMniJudge.lean.
+      AMENDED (13 Dec, after a solver failure and before any result): zero-area faces from marching cubes, and the
+      vertices no face uses, dropped before the component is taken (they made the eigenproblem singular).
+      (13 Dec, Copilot) Judged (FoldMniJudge.lean): G1 HOLDS (101,639 of 102,451); G2 HOLDS (32,746 vs 35,925, 9%;
+      area 700 cm^2); W1-W3, W5, W8 HOLD (10.07 Hz, 113 ms, chi 0.663, DFA 0.714, 0.048 dec); W4' HOLDS (38.6%); F1
+      REFUTED again (0.27 Hz). On two cortices folding raises the peak about a third of a hertz. Book: "The folded
+      sheet", a paragraph and a ledger row. The MNI notice ships with any mesh made from it. Next: 4b, 4c.
 - [ ] 5. Verdicts in Lean, the book sections (Neuroscience, Computing), the monitor's decision.
