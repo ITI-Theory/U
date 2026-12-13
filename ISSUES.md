@@ -14858,6 +14858,24 @@ as for every document. One book first, read by the author, then the rest.
       kernel-verified); leanblueprint and axioms as class hypotheses: to write; "Sherlock is bespoke Python": wrong
       (Lean). Q4: golden nugget = proof status as machine-audited content (the book's thesis); its six chapter ideas
       weighed: the distributional Green pair and Mathlib monoidal instances (with #string_diagram) are the feasible ones.
+- [ ] Neuroscience (from 13 Dec 02:3x; 12,200 own words, five Reading stubs). The chat sweep: 11 pending threads (session
+      file book-sweep-cs-neuro2.txt; private).
+      REGISTERED (13 Dec 02:4x, Copilot, before any code is written or any data downloaded; the author, 02:31: "go go go").
+      Neuroscience, the memory timescale from the EEG linewidth. The soma-temporal-dynamics paper ("Measurable
+      Predictions"): the somatic memory timescale is the inverse of the spectral linewidth of the dominant oscillation,
+      tau_m = 2/gamma for a damped oscillation (gamma the peak's full width at half maximum in rad/s; tau_m = 1/(pi FWHM)
+      with the width in Hz), in the cortical-limbic theta/alpha band (4-12 Hz); and its short-term somatic memory is
+      "seconds to minutes". The data: PhysioNet's EEG Motor Movement/Imagery Database (Schalk et al. 2004), run 2
+      (baseline, eyes closed, one minute, 160 Hz), subjects S001-S030; channel Oz (O1 if absent); a file that fails to
+      load is reported and dropped. The spectrum: Welch, 4 s Hann windows, half overlap. The background: a power law
+      (a line in log power against log frequency) fitted on 3-6 Hz and 15-30 Hz, subtracted. The peak, fitted on 6-14
+      Hz to the residual by least squares, twice: a Lorentzian (the damped oscillator's line) and a Gaussian, each with
+      a height, a centre and a width; a subject with no peak (the residual's maximum on 7-13 Hz below the background
+      there) reported and dropped. E1 (the damped-oscillator reading): the Lorentzian fits better (smaller residual sum
+      of squares) in at least two thirds of the subjects kept. E2 (the paper's timescale): the median tau_m = 1/(pi
+      FWHM) of the Lorentzian is at least 1 s. E3, a check: the median peak frequency lies in 8-13 Hz. The script
+      books/T-Theory/neuroscience/eeg_linewidth.py writes TTLib/Books/Neuroscience/Linewidth.lean (the data cached in
+      bld/, never committed); the verdicts Lean's (LinewidthJudge.lean); a failed one reported as failed.
 - [ ] Computer Science (from 13 Dec 01:5x; 13,600 own words, six Reading stubs). The chat sweep: 13 pending threads
       (session file book-sweep-cs-neuro2.txt; private). The book's own ask (Hopfield chapter): "If the model claims
       classical networks fail where FM-HN succeeds, one can test against stronger baselines."
