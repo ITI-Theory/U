@@ -15226,6 +15226,17 @@ as for every document. One book first, read by the author, then the rest.
       (licence checked), the direction predicted in advance; framed strictly as difference, not deficit (the author:
       "so long as we are clear, fine by me"). The seven Reading stubs into "What the Papers Contribute". The contested
       theories (E/I, double empathy, polyvagal's autism claims, Porges 2025) as Lean claims where they can be.
+      REGISTERED (14 Dec 00:5x, Copilot, before any data are downloaded). Psychiatry and ASD, test 2: excitation and
+      inhibition in the resting EEG's background. Data: OpenNeuro ds008763 (Wu et al., "A Resting-state EEG Dataset for
+      Autism Related Traits", CC0, doi 10.18112/openneuro.ds008763.v2.0.0): 80 adults, the High-AQ group (AQ-10 >= 6)
+      and the Low-AQ group (AQ-10 <= 2), eyes closed, the authors' cleaned EEGLAB files; traits, not diagnoses, and the
+      chapter says so. Per subject: the mean of O1, Oz and O2 (those present), Welch (4 s Hann, half overlap), the
+      background slope chi by the working model's own measure (sheet_flat.chi_simple: the log-log fit over 3-6 and
+      15-30 Hz). Two rival predictions, registered together: X1 (the working model's E/I dial, step 3f: weaker
+      inhibition steepens the slope): the High-AQ group's median chi exceeds the Low-AQ group's. X2 (Gao, Peterson and
+      Voytek 2017's mapping: a higher E/I ratio flattens it): the High-AQ median below the Low-AQ. X3: the difference is
+      not trivially small: |median difference| at least 0.05. Script books/T-Theory/psychiatry-asd/ei_slope.py writes
+      TTLib/Books/PsychiatryAsd/EiSlope.lean; the judge EiSlopeJudge.lean.
 - [ ] Neuroscience (from 13 Dec 02:3x; 12,200 own words, five Reading stubs). The chat sweep: 11 pending threads (session
       file book-sweep-cs-neuro2.txt; private).
       REGISTERED (13 Dec 02:4x, Copilot, before any code is written or any data downloaded; the author, 02:31: "go go go").
