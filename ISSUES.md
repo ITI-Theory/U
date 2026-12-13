@@ -14934,6 +14934,12 @@ as for every document. One book first, read by the author, then the rest.
       CF3 REFUTED (every unstable ring's delayed simulation collides; 1 of 6). Reading (interpretive): the threshold
       (0.56-0.51 m) lies inside the linear zone; candidates anticipation (several ahead) and the body (a hard stop near
       0.5 m). Book: "The reaction time, tested".
+      REGISTERED (14 Dec 00:4x, Copilot, after CF2 and because of its reading; nothing computed). Anticipation: do walkers
+      look past the one ahead? Same data and preprocessing; tau = 13 frames (0.8125 s, CF1's). In the runs with N >= 30,
+      pooled, each run weighted equally: v(t) regressed by least squares on h1(t - tau) (the gap to the one ahead) and
+      h2(t - tau) (that one's gap to theirs), with a constant. A1: the coefficient on h2 is positive and at least a
+      quarter of h1's. A2: adding h2 raises the weighted R^2 by at least 0.02 over h1 alone. Script crowd_anticipation.py
+      writes TTLib/Books/ComplexSystems/CrowdAnticipation.lean; judge CrowdAnticipationJudge.lean.
 - [x] Complex Systems, H-AL's re-check (13 Dec 01:4x; answers private, Me/notebooklm/hal-answers/2026-12-13-complex-
       systems-recheck-q1/q2.md; source 802d12c9). Q2: all five findings of the 12 Dec review dealt with. Q1, triaged:
       (a) "irrelevant ... would do" overstated: reworded (a one-parameter fit's decay, not a flow; what "irrelevant"
