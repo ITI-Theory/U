@@ -6556,7 +6556,7 @@ question again; small edits trigger none.
 | Geophysics | 30,600 | 0 | READY for the author's reading (12 Dec); C2 judged since (20:4x) |
 | Philosophy | 95,000 | 0 | READY for the author's reading (12 Dec 21:0x: review, re-check, chat sweep done) |
 | Physics | 30,200 | 0 | READY for the author's reading (12 Dec 22:0x: re-check clean, chat sweep done) |
-| Complex Systems | 24,800 | 0 | tests: E, flock, ladder, size, pole, RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
+| Complex Systems | 25,300 | 0 | tests: E, flock, ladder, size, pole, RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
 | Formal Mathematics | 23,500 | 0 | review triaged; chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
 | Computer Science | 18,700 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2, FM-HN against the modern network; The Tools as Languages (CSLib, 13 Dec); 30k next |
 | Neuroscience | 19,700 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180); Five Ways of Being Inside (13 Dec); 30k next |
@@ -14888,6 +14888,10 @@ as for every document. One book first, read by the author, then the rest.
       T_sim than the first pole 1/lambda_B. None spanning among 50: S1, S2 fail there. The script
       books/T-Theory/complex-systems/pole_selection.py writes TTLib/Books/ComplexSystems/PoleSelect.lean; the judge
       PoleSelectJudge.lean.
+      (13 Dec 15:2x, Copilot) Judged (PoleSelectJudge.lean): S1, S2 hold. ca-GrQc: the first spanning pole 1/lambda_s
+      0.1238 (PR 208 of 4,158: barely over 207.9), T_sim 0.140, the first pole 0.0225 (PR 48); p2p-Gnutella08: 0.1203
+      (PR 1,429 of 6,299), T_sim 0.100, the first pole 0.0377 (PR 141). Book: "The first spanning pole". Next: a third
+      network, the bar fixed in advance (the rule's real test).
 - [x] Formal Mathematics, H-AL's re-check (13 Dec 08:xx; answers private, Me/notebooklm/hal-answers/2026-12-13-formal-
       mathematics-recheck-q1/q2.md; source 11fc17a3). Q1: the new chapters accurate. Q2: all eight findings of the review
       dealt with. The weakness it names, no distributional PDE infrastructure, is route 2 (the distributional Green

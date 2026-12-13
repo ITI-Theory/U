@@ -19,6 +19,7 @@ import TTLib.Books.ComplexSystems.RGClockJudge
 import TTLib.Books.ComplexSystems.TrafficJudge
 import TTLib.Books.ComplexSystems.CrowdJudge
 import TTLib.Books.ComplexSystems.PoleGnutellaJudge
+import TTLib.Books.ComplexSystems.PoleSelectJudge
 
 /-!
 # Complex systems · the Fractal Thesis's book
@@ -38,6 +39,7 @@ P4. Its own tests: `ComplexSystems.EarlyWarningJudge` (critical slowing before G
 `ComplexSystems.TrafficJudge` (the phantom jam on a ring road as a pole crossing, Bando's optimal-velocity model),
 `ComplexSystems.CrowdJudge` (stop-and-go in a single file of walkers against the measured even flow's linear stability),
 `ComplexSystems.PoleGnutellaJudge` (the threshold as a pole on a network without cliques),
+`ComplexSystems.PoleSelectJudge` (the selection rule: the first spanning pole),
 registered before they were judged (ISS-176).
 -/
 
@@ -210,7 +212,10 @@ def ledger : List (List Label × Claim) :=
    ([simulated], TrafficJudge.cExact),
    ([empiricalResult], CrowdJudge.cWhatHolds),
    ([empiricalResult], PoleGnutellaJudge.cQ2),
-   ([empiricalResult], PoleGnutellaJudge.cQ3)]
+   ([empiricalResult], PoleGnutellaJudge.cQ3),
+   ([empiricalResult], PoleSelectJudge.cS1),
+   ([empiricalResult], PoleSelectJudge.cS2),
+   ([empiricalResult], PoleSelectJudge.cMargin)]
 
 #labels ledger
 
