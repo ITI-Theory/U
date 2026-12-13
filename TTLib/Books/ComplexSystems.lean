@@ -24,6 +24,7 @@ import TTLib.Books.ComplexSystems.PoleSelect3Judge
 import TTLib.Books.ComplexSystems.PoleMPJudge
 import TTLib.Books.ComplexSystems.BreakJudge
 import TTLib.Books.ComplexSystems.RestoreJudge
+import TTLib.Books.ComplexSystems.DriveJudge
 
 /-!
 # Complex systems · the Fractal Thesis's book
@@ -48,6 +49,7 @@ P4. Its own tests: `ComplexSystems.EarlyWarningJudge` (critical slowing before G
 `ComplexSystems.PoleMPJudge` (the propagator, not the pole: message passing on the three),
 `ComplexSystems.BreakJudge` (breaking and restoring order: the bad-apple asymmetry),
 `ComplexSystems.RestoreJudge` (restoring order with committed members),
+`ComplexSystems.DriveJudge` (the common drive and the coupling: the ballroom),
 registered before they were judged (ISS-176).
 -/
 
@@ -232,7 +234,11 @@ def ledger : List (List Label × Claim) :=
    ([simulated], BreakJudge.cA2),
    ([simulated], BreakJudge.cEverywhere),
    ([simulated], RestoreJudge.cR0),
-   ([simulated], RestoreJudge.cR1)]
+   ([simulated], RestoreJudge.cR1),
+   ([simulated], DriveJudge.cD0),
+   ([simulated], DriveJudge.cD1),
+   ([simulated], DriveJudge.cD2),
+   ([simulated], DriveJudge.cD3)]
 
 #labels ledger
 

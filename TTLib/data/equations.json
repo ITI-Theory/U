@@ -2918,4 +2918,34 @@
   "family": "neural-field",
   "difference": "",
   "cases": [],
+  "baseline": ""},
+ {"where":
+  "where $\\theta_i$ is the phase of rhythm i in the drive's frame, $\\omega_i$ is its own frequency less the drive's, $K$ is the coupling between the rhythms, $F$ is the strength of the common drive, $r$ is how well the rhythms agree (0 to 1), and $\\psi$ is their mean phase.",
+  "tex":
+  "\\frac{d\\theta_i}{dt} = \\omega_i + K\\,r\\sin(\\psi - \\theta_i) - F\\sin\\theta_i, \\qquad r\\,e^{i\\psi} = \\frac{1}{N}\\sum_{j=1}^{N} e^{i\\theta_j}",
+  "symbols":
+  [{"tex": "\\theta_i",
+    "meaning": "the phase of rhythm i in the drive's frame",
+    "concept": ""},
+   {"tex": "\\omega_i",
+    "meaning": "its own frequency less the drive's",
+    "concept": ""},
+   {"tex": "K", "meaning": "the coupling between the rhythms", "concept": ""},
+   {"tex": "F", "meaning": "the strength of the common drive", "concept": ""},
+   {"tex": "r",
+    "meaning": "how well the rhythms agree (0 to 1)",
+    "concept": ""},
+   {"tex": "\\psi", "meaning": "their mean phase", "concept": ""}],
+  "sources":
+  [{"baseline":
+    "Kuramoto 1975; Strogatz 2000; Childs and Strogatz 2008 (the forced model)"}],
+  "prose":
+  "Each rhythm runs at its own pace, pulled towards the others' mean (the coupling, Kuramoto's) and towards a beat they all hear (the drive): couples in a ballroom keep time with the band without keeping time with each other. Without the drive the room agrees only above a critical coupling, 2 / (pi g(0)) for a spread of own frequencies g.",
+  "name": "Rhythms locked to each other and to a common drive",
+  "levels": [],
+  "lean": [],
+  "id": "forced-kuramoto",
+  "family": "synchronisation",
+  "difference": "",
+  "cases": [],
   "baseline": ""}]

@@ -6556,7 +6556,7 @@ question again; small edits trigger none.
 | Geophysics | 30,600 | 0 | READY for the author's reading (12 Dec); C2 judged since (20:4x) |
 | Philosophy | 95,000 | 0 | READY for the author's reading (12 Dec 21:0x: review, re-check, chat sweep done) |
 | Physics | 30,200 | 0 | READY for the author's reading (12 Dec 22:0x: re-check clean, chat sweep done) |
-| Complex Systems | 26,600 | 0 | tests: E, flock, ladder, size, pole x5 (GrQc, Gnutella, the selection rule, Oregon: refuted; message passing), bad apples (A1 refuted), restoring (R1 holds), RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
+| Complex Systems | 27,400 | 0 | tests: E, flock, ladder, size, pole x5 (GrQc, Gnutella, the selection rule, Oregon: refuted; message passing), bad apples (A1 refuted), restoring (R1 holds), the ballroom (D0-D3 hold), RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
 | Formal Mathematics | 25,100 | 0 | review triaged; A Verdict in the Kernel (13 Dec: how a registered test is judged); chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
 | Computer Science | 19,400 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2, FM-HN against the modern network; The Tools as Languages (CSLib, 13 Dec); the working model's cost measured (W9, 13 Dec); 30k next |
 | Neuroscience | 21,400 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180, steps 1-4c: rhythms, memory 100/100 on 256 parcels, the eyes open, the folded sheet, the browser); Five Ways of Being Inside (13 Dec); 30k next |
@@ -14975,6 +14975,11 @@ as for every document. One book first, read by the author, then the rest.
       1, the median R >= 0.5. D3: K_half does not rise with F over the four drives. The equation in TTLib
       (TTLib/Equations/Sync.lean); script kuramoto_drive.py writes TTLib/Books/ComplexSystems/Drive.lean; the judge
       DriveJudge.lean.
+      (13 Dec 21:3x, Copilot) Judged (DriveJudge.lean): D0-D3 HOLD. K_half 1.8, 1.4, 0.8, 0 for F = 0, 0.25, 0.5, 1
+      (D1 by one grid step: 0.8 against 0.9); F = 1 alone gives R 0.556. Seen in the numbers: the drive softens the
+      transition into a slope; alone it locks only the couples near the band's pace. Equation `forced-kuramoto` in
+      TTLib/Equations/Sync.lean. Book: "The ballroom: a beat everyone hears" (cites Strogatz 2000, Childs and Strogatz
+      2008, DOIs checked on Crossref).
 - [x] Formal Mathematics, H-AL's re-check (13 Dec 08:xx; answers private, Me/notebooklm/hal-answers/2026-12-13-formal-
       mathematics-recheck-q1/q2.md; source 11fc17a3). Q1: the new chapters accurate. Q2: all eight findings of the review
       dealt with. The weakness it names, no distributional PDE infrastructure, is route 2 (the distributional Green
