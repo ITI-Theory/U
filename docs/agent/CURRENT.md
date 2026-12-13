@@ -60,6 +60,11 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   Working Model" in Neuroscience, its cost in Computing). Next: step 2, the flat periodic sheet (W8, then W1-W5).
   ISS-141's external datasets checked: open ones are Computing's (modern Hopfield, BiqMac, QUANT-EXP-1 scaled) and
   Music's (Cowen's 13 dimensions).
+- **13 Dec 12:3x-13:1x:** ISS-180 step 2 judged: the flat sheet with the median of the thirty fits reproduces the
+  analytic spectrum (W8) and lands in the subjects' ranges (W1-W3, W5); the guessed eyes-open setting failed (W4),
+  the data's setting (the loop to a third, the cortex driven harder) passes (E-O1, E-O2, W4'). A planned Trauma test
+  noted in ISS-176 (EMDR's working-memory account; variants pre-verbal, C-PTSD, and a Deep Brain Reorienting arm).
+  Next in ISS-180: the nonlinear sheet (the sigmoid), then the memory layer (W6, W7), then the folded sheet (W9).
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
