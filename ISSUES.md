@@ -14911,6 +14911,18 @@ as for every document. One book first, read by the author, then the rest.
       (median tau_m 0.29 s; range 0.09-0.85 s; none reaches 1 s), E3 holds (median peak 10.2 Hz); all 30 loaded and
       kept. The book: "The Memory in the Alpha Line"; the temporal-dynamics paper gains Tested Since. Next to register:
       the infra-slow band (< 0.1 Hz) on hours-long recordings, where a seconds-to-minutes memory would have to live.
+      REGISTERED (13 Dec 06:4x, Copilot, before any code is written; H-AL's Neuroscience review, Q3/Q4: the aperiodic
+      1/f exponent as the field's temperature). Neuroscience, the field's temperature with the eyes open. The FM-HN
+      reading: a more aroused state is a hotter one (temperature T0 + sigma Phi, `stress_raises_temp`); hotter means a
+      flatter aperiodic spectrum and broader lines (shorter memory). Taken as the assumption tested: eyes open is the
+      more aroused of the two resting states. The data: the same 30 subjects, runs 1 (eyes open) and 2 (eyes closed),
+      Oz, the same Welch spectrum; the aperiodic exponent chi = minus the slope of the power-law fitted on 3-6 and
+      15-30 Hz (log power on log frequency); the alpha line's Lorentzian FWHM as before, in each run where a peak is
+      found by the same rule. A1 (flatter when open): chi is smaller eyes open than eyes closed in at least two thirds
+      of the subjects. A2 (broader when open): the FWHM is larger eyes open in at least two thirds of the subjects with
+      a peak in both runs. A3, a check: alpha power (the Lorentzian's height) is lower eyes open in at least 90% of the
+      subjects with a peak in both (the Berger effect). The script books/T-Theory/neuroscience/eeg_arousal.py writes
+      TTLib/Books/Neuroscience/Arousal.lean; the verdicts Lean's (ArousalJudge.lean); a failed one reported as failed.
 - [x] Computer Science, H-AL's review (13 Dec 05:5x; answers private, Me/notebooklm/hal-answers/2026-12-13-computer-
       science-q1..q4.md; source 5bc3fc2b). Q1: The Stronger Baseline accurate and disciplined; findings checked: the
       synthesis paper's Tested Since lacked the stronger baseline: added (and the phantom jam, so the poles bullet says
