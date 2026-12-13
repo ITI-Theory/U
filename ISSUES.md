@@ -15080,6 +15080,12 @@ as for every document. One book first, read by the author, then the rest.
       arm in the body band: Deep Brain Reorienting (Corrigan; its sequence orienting tension, shock, then affect), whose
       question in the model is whether softening the orienting step before recall makes the pattern's valley shallower,
       a different lever from EMDR's load on the recalled pattern; the two compared. Sources to verify when registering.
+      DECIDED (13 Dec 21:4x, the author: "yes, good"; the kick-off for the overnight run). Test 1 in the fast memory
+      network (the Hopfield network of CS's capacity test), the working model's memory layer as a later follow-up.
+      Test 2: the return of fear (Vignette A): extinction as a competing safe pattern against reconsolidation as the
+      original modified, then forgetting of the recent and heat; the prediction, return after extinction and not after
+      reconsolidation (Monfils 2009, Schiller 2010: to verify). The eight Reading stubs into one "What the Papers
+      Contribute"; each result written into the chapter it tests.
 - [ ] Neuroscience (from 13 Dec 02:3x; 12,200 own words, five Reading stubs). The chat sweep: 11 pending threads (session
       file book-sweep-cs-neuro2.txt; private).
       REGISTERED (13 Dec 02:4x, Copilot, before any code is written or any data downloaded; the author, 02:31: "go go go").
