@@ -6391,15 +6391,6 @@ Facts and Copilot's view:
       (29 Nov 22:xx, Copilot) Routed parked to ISS-082 (the voices; the author, 13 Oct: "all issues re my voice etc,
       they can be moved to someday"): it is that issue's voice training.
 
-- [ ] (13 Dec 17:0x, the author: "for the desktop hal ... user has heart rate monitor, a 3d HAL has a visual HR, link
-      the two, virtual Alistair") A 3D H-AL on the desktop whose visible heartbeat is the user's own, read from the
-      wearable (heart.js, Web Bluetooth). The May chat's idea (20260516_230924: "H-AL ... a holographic AI avatar whose
-      body is the fractal rendering of the live emotional field state") with a body signal driving it. The same
-      mechanism as the "rubber gut" (ISS-180): a figure that beats in sync with your own body is felt as partly yours,
-      the cardio-visual effect (Aspell et al. 2013, to check). Labels as the pitch's: synced to your heart rate, not
-      your mind; no claim that it reads feelings. The paid desktop app only (the web app has the bridges off, ISS-114's
-      decision of 12 Dec). A test to register later: identification with H-AL, its heart in sync vs delayed.
-
 ## ISS-112: A universe from a score: SpaceEngine, Ableton, one clock — ON-HOLD (after ISS-164, the audio architecture)
 
 {{Tags area.app, area.art}}
@@ -13985,6 +13976,14 @@ local-rag): a local AI model over the 20 books, e.g. to ask how the theory diffe
 prices. NotebookLM is H-AL over the books meanwhile.
 
 - [ ] When a GPU is affordable: choose the model and the index over the books and papers; H-AL's questions as its test.
+- [ ] (13 Dec 17:0x, the author: "for the desktop hal ... user has heart rate monitor, a 3d HAL has a visual HR, link
+      the two, virtual Alistair") A 3D H-AL on the desktop whose visible heartbeat is the user's own, read from the
+      wearable (heart.js, Web Bluetooth). The May chat's idea (20260516_230924: "H-AL ... a holographic AI avatar whose
+      body is the fractal rendering of the live emotional field state") with a body signal driving it. The same
+      mechanism as the "rubber gut" (ISS-180): a figure that beats in sync with your own body is felt as partly yours,
+      the cardio-visual effect (Aspell et al. 2013, to check). Labels as the pitch's: synced to your heart rate, not
+      your mind; no claim that it reads feelings. The paid desktop app only (the web app has the bridges off, ISS-114's
+      decision of 12 Dec); the heart link itself is ISS-111's wearable. A test to register later: identification with H-AL, its heart in sync vs delayed.
 
 ## ISS-168: Help everywhere, and the documents one click away — OPEN
 {{Tags area.app}}
