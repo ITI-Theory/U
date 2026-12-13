@@ -15704,6 +15704,21 @@ in real time in the browser. Steps, each its own commit and verdict:
       run (16:54-17:56) ran but slowly (the GPU at 100%, about 15 W: dispatch-bound), and was stopped for the
       author's use of the machine, its timing contaminated by the author's load (Live, the desktop): no result. To
       rerun when the author says the machine is free (CHECK_GPU=nvidia npm run check:cortex).
+      (13 Dec 18:1x, Copilot) The third run (the author's machine free, Live closed, 17:59): W9 measured, 66,565 ms a
+      simulated second (dispatch-bound: 64,000 dispatches a simulated second); W9 FAILS by 66 times. B1, B2 running
+      (about 72 min). To be judged in BrowserJudge.lean when the record is written.
+      REGISTERED (13 Dec 18:2x, Copilot, after W9's failure and because of it, as 4c registered: option 1). Step 4c',
+      the modes in the browser. The same mesh (public/anatomy/cortex.bin); its cotangent Laplacian and lumped mass
+      recomputed from it by modes_export.py, the 200 lowest modes (M-orthonormal) written to public/anatomy/
+      cortex-modes.bin: the eigenvalues and the electrode's weights in float32, the modes' values at the vertices in
+      int8 with a scale per mode (for display only). In the browser, on the CPU (cortex-modes.js): step 2's model in
+      the 200 modes exactly as sheet_fold.py, RK4 at 0.5 ms, noise per mode from a seeded generator; the EEG from the
+      weights at 500 Hz; the field at all 24,960 vertices rebuilt from the modes 60 times a simulated second. Measured
+      by scripts/cortex-modes-check.mjs on a quiet machine (the author's word): W9', the wall time of 10 simulated
+      seconds after 1 s, divided by 10, at most 1,000 ms (the patches shown, not simulated, as option 1 said); B1', the
+      EEG's spectrum (65 s, the first 5 dropped) against the analytic one on the 200 modes within 0.05 decades; B2',
+      its peak within 0.25 Hz of 4a''s. modes_record.py writes TTLib/Books/Neuroscience/ModesRun.lean; the judge
+      ModesJudge.lean.
       IDEA (13 Dec, the author's UAT: "equations for caverns, and how they would move when poked, say by music ...
       maybe just api now for scene markup"; not built). Found: cymatics.js has it for a plate (Rayleigh's modes, the
       resonance weights, LISTEN from the microphone; ISS-127, 1 and 3 Dec); the caverns (foam.js) and the voyage's
