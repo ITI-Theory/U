@@ -15237,6 +15237,17 @@ as for every document. One book first, read by the author, then the rest.
       Voytek 2017's mapping: a higher E/I ratio flattens it): the High-AQ median below the Low-AQ. X3: the difference is
       not trivially small: |median difference| at least 0.05. Script books/T-Theory/psychiatry-asd/ei_slope.py writes
       TTLib/Books/PsychiatryAsd/EiSlope.lean; the judge EiSlopeJudge.lean.
+      REGISTERED (13 Dec 23:2x, Copilot; only the file's column names and the dyad counts seen). Psychiatry and ASD, test
+      1: double empathy on data. Schnitzler, Perla and Korn, "Whole-body synchronization in autistic adults" (PsyArXiv
+      74zqp, CC BY; data and code public on OSF pvgwe, no licence stated: the author, 23:16, "i think just use it"):
+      33 autistic and 33 non-autistic adults in 11 autistic-autistic, 11 non-autistic and 10 mixed dyads, improvising a
+      "conversation without words". The measure, the authors' own: results/movement_synchrony/
+      interpersonal_session_synchrony.csv, mean_interpersonal_z per dyad, observed and shuffled-pair null. DE0, a check:
+      in at least two thirds of the dyads the observed synchrony exceeds its shuffled null. DE1 (double empathy: a
+      mismatch, not a deficit): the mixed dyads' median below both matched groups' medians. DE2 (the deficit account's
+      rival prediction): the autistic-autistic dyads' median the lowest of the three. Script
+      books/T-Theory/psychiatry-asd/double_empathy.py writes TTLib/Books/PsychiatryAsd/DoubleEmpathy.lean; the judge
+      DoubleEmpathyJudge.lean.
       BLOCKED (14 Dec 00:1x, no data seen): ds008763 is restricted on OpenNeuro despite its CC0 licence (the S3 objects
       and the API refuse downloads; the author's account has no access: "no access"). The backup, RIKEN's resting EEG
       with autistic-like traits (OSF 29qb5, Sase and Kitajo), is CC BY-NC-ND 4.0: excluded for a sold release without
