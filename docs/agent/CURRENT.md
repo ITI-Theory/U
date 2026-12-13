@@ -94,6 +94,18 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   the Kernel (25,100). Ideas noted: ballroom and language (ISS-176), modes API and rubber gut (ISS-180), 3D H-AL
   with the user's heartbeat (ISS-167). Ask the author before GPU timings. Next: books to 30k (CS 19,400, Neuro
   21,400, FM 25,100, CS-complex 26,600); 4b memory on the fold; the scene.
+- **13 Dec 21:4x-22:1x, the kick-off for the overnight run (the author, all recorded in ISSUES, ISS-176 and the
+  ISS-114 table):** the seven waiting books' decisions taken with the author, so the night needs no questions. The
+  theme (the author): the DSL lives where theories are verbal; each book's main theory written in the DSL as an outside
+  user would (polyvagal, Porges 2025; BRECVEMA and composition; language and conventions, non-verbal communication;
+  von Hirsch's proportionality with sentencing scales plugged in; legitimacy; mechanism design; the equity default
+  swap), frictions logged in ISS-141. OpenCyc's law (opencyc/OpenCycNative) trimmed into TTLib serves Law and PPE.
+- **The overnight order:** (1) 4b (memory on the fold; running detached, bld/workingmodel/foldmem.log; W6 100/100)
+  judged and written; (2) the four books in progress to 30k (CS 20.6k, Neuro 21.6k, FM 25.1k, Complex Systems 27.4k);
+  (3) the waiting books in order: Trauma, ASD, Music, Social Science, Law, PPE, Economics: each its Reading stubs into
+  "What the Papers Contribute", two tests registered before code, its DSL case study, the results written in, refrozen.
+  Rules for the night: long runs detached with a log; no GPU work; at most two Lean processes; H-AL only if the quota
+  allows (else queued); anything ambiguous parked and logged, not guessed; commit, push and HAL copilot save often.
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
