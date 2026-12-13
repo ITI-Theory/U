@@ -15475,6 +15475,14 @@ in real time in the browser. Steps, each its own commit and verdict:
       (13 Dec 14:1x, Copilot) Judged (NonlinJudge.lean): W4'n holds (0.345; peak 9.78 Hz, tau_m 124 ms, chi 0.430,
       DFA 0.504). With 3d's 0.579: the memories hold the rhythm up against the eyes-open change, not the nonlinearity.
       Book: a paragraph in The memory layer.
+      REGISTERED (13 Dec 14:2x, Copilot, after 3d and because of it; the author, 13:55: "go go"). Step 3f, the
+      excitation-inhibition dial: does weaker inhibition widen the valleys, and is there a window where memory and
+      rhythm both work? 3d's sheet (nonlinear, Hopfield's normalisation, readout through u), the cortical inhibition
+      G_ei scaled by 1, 0.75, 0.5, 0.25; at each level kappa recalibrated by 3d's margin rule (grid 64 ... 512), W6's
+      trials (M = 6, 100, cold, seed 101), and 3d's coexistence run without the eyes-open part (W1, W2, W3, W5). An
+      unstable level fails every test there. V1 (inhibition narrows the valleys): recall never falls as inhibition
+      weakens, and reaches at least 90 at 0.25. V2 (a window): some level has recall at least 90 and W1, W2, W3, W5 all
+      holding. The script sheet_memory.py, mode e, writes TTLib/Books/Neuroscience/EIRun.lean; the judge EIJudge.lean.
 - [ ] 4. The folded sheet: a cortical surface whose licence allows release (to check before use), the cotangent
       Laplacian; the USM scene thinking-brain in WebGPU (W9).
 - [ ] 5. Verdicts in Lean, the book sections (Neuroscience, Computing), the monitor's decision.
