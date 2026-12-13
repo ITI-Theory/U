@@ -15011,6 +15011,23 @@ as for every document. One book first, read by the author, then the rest.
       seconds found in the body's slow loop, minutes in no line; a memory of minutes would be the scale-free background's
       (Iyengar et al. 1996, the same records), which a linewidth cannot measure. The temporal-dynamics paper's Tested
       Since gains a bullet.
+      REGISTERED (13 Dec 11:1x, Copilot, before any code is written; the author, 11:09: "do the theory now, so whilst im
+      talking about visualisation, its steering the books"). Neuroscience, the alpha line as the cortex-thalamus loop's
+      pole. Robinson's corticothalamic neural field model (Robinson et al. 2001; the spectral form of Rowe, Robinson and
+      Rennie 2004): L = (1 - i w/alpha)^-1 (1 - i w/beta)^-1; q^2 r_e^2 = (1 - i w/gamma_e)^2 - [G_ee L + (G_ese L^2 +
+      G_esre L^3) e^(i w t0) / (1 - G_srs L^2)] / (1 - G_ei L); P(w) = P0 |L^2 / ((1 - G_srs L^2)(1 - G_ei L))|^2
+      sum_k exp(-k^2/k0^2) / |k^2 r_e^2 + q^2 r_e^2|^2, k on the 2D grid of a 0.5 m x 0.5 m cortex (m, n = -10..10).
+      Fixed: r_e 0.08 m, gamma_e 116 /s, k0 10 /m. Free (bounds): G_ee 0-20, G_ei -40-0, G_ese 0-40, G_esre -40-0, G_srs
+      -15-0, alpha 10-200 /s, beta/alpha 1-8, t0 40-140 ms, log P0. Data: the alpha chapter's 30 eyes-closed EEGs at Oz,
+      the same Welch spectra; fitted by least squares on log10 power, 1-40 Hz, from 8 starts (the nominal values, then
+      seven seeded perturbations), the best kept. The measured memory tau_m as in the alpha chapter (Lorentzian over a
+      power-law background). The pole: the root of q^2 r_e^2 (the uniform mode, k = 0) nearest the measured peak, from
+      w = 2 pi f0 - i pi FWHM; its decay time 1/|Im w|. N1 (the propagator describes the spectrum): R^2 of log10 power at
+      least 0.9 in at least 20 of 30. N2 (the bridge: the book's memory is the loop's damping): among subjects whose pole
+      lies within 2 Hz of the measured peak, the pole's decay time within a factor 1.5 of tau_m in at least two thirds.
+      N3, a check: the fitted t0 within 60-100 ms in at least 20 of 30. The script
+      books/T-Theory/neuroscience/eeg_corticothalamic.py writes TTLib/Books/Neuroscience/Loop.lean; the verdicts Lean's
+      (LoopJudge.lean); a failed one reported as failed.
 - [x] Computer Science, H-AL's review (13 Dec 05:5x; answers private, Me/notebooklm/hal-answers/2026-12-13-computer-
       science-q1..q4.md; source 5bc3fc2b). Q1: The Stronger Baseline accurate and disciplined; findings checked: the
       synthesis paper's Tested Since lacked the stronger baseline: added (and the phantom jam, so the poles bullet says
