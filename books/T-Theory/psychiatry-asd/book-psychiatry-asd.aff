@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-psychiatry-asd.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-psychiatry-asd" "[T]-Theory: Rewiring" document "BOOK-psychiatry-asd"
-  source "books/T-Theory/psychiatry-asd/book-psychiatry-asd.md" frozen "76adf7d1" blob "e9e457265fc8a9601d223facb2898d4501568e85"
+  source "books/T-Theory/psychiatry-asd/book-psychiatry-asd.md" frozen "0d4b174f" blob "7be0994cfefeb43ff66d8056cdb1da859299c017"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-psychiatry-asd.yaml"
 
   claim R1
@@ -62,7 +62,7 @@ affidavit "ttheory-psychiatry-asd" "[T]-Theory: Rewiring" document "BOOK-psychia
     disposition "none"
 
   claim R9
-    quote "A useful research programme should change practice only after it changes questions, measures, and evidence. For this volume, progress would first mean better descriptions. A clinic that distinguishes transition cost from refusal, sensory forcing from anxiety, social bandwidth from social motivation, bodily safety from verbal reassurance, and burnout from ordinary fatigue has already improved its epistemology `interpretive`. That improvement does not require accepting the whole Universal Somatic Field. It requires noticing dynamics." lines [483, 485, 487, 489, 491, 493, 495] kind internalCount
+    quote "A useful research programme should change practice only after it changes questions, measures, and evidence. For this volume, progress would first mean better descriptions. A clinic that distinguishes transition cost from refusal, sensory forcing from anxiety, social bandwidth from social motivation, bodily safety from verbal reassurance, and burnout from ordinary fatigue has already improved its epistemology `interpretive`. That improvement does not require accepting the whole Universal Somatic Field. It requires noticing dynamics." lines [452, 454, 456, 458, 460, 462, 464] kind internalCount
     finding "the progress section states seven meanings of progress"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "1", "1", "7"]
