@@ -23,6 +23,7 @@ import TTLib.Books.ComplexSystems.PoleSelectJudge
 import TTLib.Books.ComplexSystems.PoleSelect3Judge
 import TTLib.Books.ComplexSystems.PoleMPJudge
 import TTLib.Books.ComplexSystems.BreakJudge
+import TTLib.Books.ComplexSystems.RestoreJudge
 
 /-!
 # Complex systems · the Fractal Thesis's book
@@ -46,6 +47,7 @@ P4. Its own tests: `ComplexSystems.EarlyWarningJudge` (critical slowing before G
 `ComplexSystems.PoleSelect3Judge` (the rule's real test, a third network),
 `ComplexSystems.PoleMPJudge` (the propagator, not the pole: message passing on the three),
 `ComplexSystems.BreakJudge` (breaking and restoring order: the bad-apple asymmetry),
+`ComplexSystems.RestoreJudge` (restoring order with committed members),
 registered before they were judged (ISS-176).
 -/
 
@@ -228,7 +230,9 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], PoleMPJudge.cTreeLike),
    ([simulated], BreakJudge.cA0),
    ([simulated], BreakJudge.cA2),
-   ([simulated], BreakJudge.cEverywhere)]
+   ([simulated], BreakJudge.cEverywhere),
+   ([simulated], RestoreJudge.cR0),
+   ([simulated], RestoreJudge.cR1)]
 
 #labels ledger
 
@@ -241,7 +245,7 @@ def claims : List Claim :=
     PoleJudge.cP1, PoleJudge.cP2, SizeJudge.cG0, SizeJudge.cG1, SizeJudge.cG2,
     RGJudge.cR1, RGJudge.cR2, RGJudge.cR3, RGClockJudge.cT0, RGClockJudge.cT1, RGClockJudge.cT2,
     RGClockJudge.cT3, TrafficJudge.cP3, CrowdJudge.cW1, CrowdJudge.cW2, CrowdJudge.cW3, PoleGnutellaJudge.cQ1,
-    PoleSelect3Judge.cS3, PoleSelect3Judge.cS4, PoleMPJudge.cM1, BreakJudge.cA1] ++ Papers.P11.claims ++ Papers.P16.claims ++ Papers.P19.claims ++ Papers.P17.claims ++ Papers.P1.claims ++ Papers.P4.claims
+    PoleSelect3Judge.cS3, PoleSelect3Judge.cS4, PoleMPJudge.cM1, BreakJudge.cA1, RestoreJudge.cR2] ++ Papers.P11.claims ++ Papers.P16.claims ++ Papers.P19.claims ++ Papers.P17.claims ++ Papers.P1.claims ++ Papers.P4.claims
 
 #status claims
 

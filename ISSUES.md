@@ -6556,10 +6556,10 @@ question again; small edits trigger none.
 | Geophysics | 30,600 | 0 | READY for the author's reading (12 Dec); C2 judged since (20:4x) |
 | Philosophy | 95,000 | 0 | READY for the author's reading (12 Dec 21:0x: review, re-check, chat sweep done) |
 | Physics | 30,200 | 0 | READY for the author's reading (12 Dec 22:0x: re-check clean, chat sweep done) |
-| Complex Systems | 26,400 | 0 | tests: E, flock, ladder, size, pole x5 (GrQc, Gnutella, the selection rule, Oregon: refuted; message passing), bad apples (A1 refuted), RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
+| Complex Systems | 26,600 | 0 | tests: E, flock, ladder, size, pole x5 (GrQc, Gnutella, the selection rule, Oregon: refuted; message passing), bad apples (A1 refuted), restoring (R1 holds), RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
 | Formal Mathematics | 23,500 | 0 | review triaged; chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
 | Computer Science | 18,700 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2, FM-HN against the modern network; The Tools as Languages (CSLib, 13 Dec); 30k next |
-| Neuroscience | 20,500 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180, steps 1-3h: rhythms, memory 100/100 on 256 parcels, the eyes open); Five Ways of Being Inside (13 Dec); 30k next |
+| Neuroscience | 20,900 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180, steps 1-4a: rhythms, memory 100/100 on 256 parcels, the eyes open, the folded sheet); Five Ways of Being Inside (13 Dec); 30k next |
 | Clinical Psychology | 16,700 | 8 | (the Trauma volume) planned test: EMDR's working-memory account in the memory network (ISS-176) |
 | Psychiatry and ASD | 17,200 | 7 | |
 | Music and Arts | 16,900 | 5 | |
@@ -14944,6 +14944,9 @@ as for every document. One book first, read by the author, then the rest.
       median P >= 0.5. R0, a check: at d = 0, c = 0 the median stays below 0.5. R1 (a committed minority restores): c_r(0)
       exists and is at most 10%. R2 (bad apples raise the price): c_r(10) exists and c_r(10) > c_r(0). Script
       flock_restore.py writes TTLib/Books/ComplexSystems/Restore.lean; the judge RestoreJudge.lean.
+      (13 Dec, Copilot) Judged (RestoreJudge.lean): R0, R1 HOLD (c_r(0) = 4%: median 0.740; 2% not); R2 REFUTED
+      (c_r(10) = 4% too, median 0.640). Commitment mends fragmentation; disruptors barely raise the price. Book: "A few
+      bad apples", two paragraphs and a ledger row. Next: a specific case in Law (history and commitment).
 - [x] Formal Mathematics, H-AL's re-check (13 Dec 08:xx; answers private, Me/notebooklm/hal-answers/2026-12-13-formal-
       mathematics-recheck-q1/q2.md; source 11fc17a3). Q1: the new chapters accurate. Q2: all eight findings of the review
       dealt with. The weakness it names, no distributional PDE infrastructure, is route 2 (the distributional Green
@@ -15637,4 +15640,10 @@ in real time in the browser. Steps, each its own commit and verdict:
       rhythm): the alpha peak within 0.25 Hz of the flat sheet's (SheetRun). Script sheet_fold.py writes
       TTLib/Books/Neuroscience/FoldRun.lean; the judge FoldJudge.lean. Then 4b, memory on the folded sheet, and 4c, the
       browser (W9), each registered when reached.
+      (13 Dec, Copilot) Judged (FoldJudge.lean): G1 HOLDS (57,831 of 58,143); G2 REFUTED (lambda_200 15,145 vs Weyl
+      12,089: 25%; area 2,079 cm^2, about twice a hemisphere's cortex); W1-W3, W5, W8 HOLD (10.11 Hz, 111 ms, chi 0.675,
+      DFA 0.699, 0.047 dec); W4' HOLDS (37.8%); F1 REFUTED (0.31 Hz from the flat 9.80). Diagnostic after the verdict,
+      labelled so: only 2 of the 19 element meshes are closed; the doubled area's cause not known. Book: "The folded
+      sheet" (cites Robinson et al. 2016, Pang et al. 2023, DOIs checked on Crossref). Next: a cleaner cortical surface
+      (licence first), 4b memory, 4c the browser (W9).
 - [ ] 5. Verdicts in Lean, the book sections (Neuroscience, Computing), the monitor's decision.
