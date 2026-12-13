@@ -11143,6 +11143,20 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       ordered enumeration (`hierarchy`), a total map between enumerations (`map`), an antitone law between two orders
       (`reverses ... under ...`), a premise and its critique as a pair (`contested`). Not yet an .aff (frictions 1, 2).
       Book: "Autonomic state and the polyvagal debate", two paragraphs and two ledger rows.
+- [ ] The DSL's second outside user: von Hirsch's proportionality (Crime and Justice 16, 1992, doi 10.1086/449204;
+      ISS-176's Law kick-off). Written (15 Dec 00:3x, Copilot): TTLib/Theories/Proportionality.lean, a law as a `Scale`
+      (seriousness order, severity by offence and record), the requirements as predicates (parity, rank-ordering,
+      limited weight), three theorems (rank gives parity; anchoring free under monotone re-scaling; limited weight
+      bounds record), one open premise; the US Sentencing Table plugged in (Law.SentencingJudge). Frictions:
+      (4) OpenCyc's law constants (CriminalAct, Punishment, LegalCode, ...) exist, but TTLib may not import OpenCyc from
+      bld (TTLib/Closure.lean), so the trimmed subset is quoted as strings; it should be TTLib.Cyc terms (ISS-179),
+      checked like the vocabulary's anchors.
+      (5) A new theory shape, the socket: a structure a law plugs into, requirements as predicates over it. Template
+      wanted: `socket Scale ... requires Parity, RankOrdered ...`, each plug-in a finite instance.
+      (6) The bridge is missing: the theory's predicates quantify over all offences (Prop), a plugged-in law is finite,
+      so the judge restates each requirement as a Boolean over the table. The DSL should decide the theory's own
+      predicate on a finite plug-in (a Fintype instance and Decidable), so the law is judged by the theory, not by a
+      paraphrase of it.
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — CLOSED
 {{Tags area.app, area.sherlock, area.theory}}
 {{Fields date.created=2026-11-28, date.start=2026-11-28, date.end=2026-12-09, epic=ISS-132-big-bang}}
@@ -15265,6 +15279,12 @@ as for every document. One book first, read by the author, then the rest.
       (2.28 at 15, falling to 2.05 at 22). P4 REFUTED: at all 20 levels from 15 to 34 the worst record outweighs four
       levels of seriousness. Reading: the US table orders and spaces by seriousness as desert asks, but gives prior record
       more weight than von Hirsch's limited-weight principle allows, most at the low-middle levels.
+      (15 Dec 00:3x) The theory as a model: TTLib/Theories/Proportionality.lean (ISS-141's second outside user); book
+      chapter "Proportionality, Plugged In"; Reading stubs merged (18.9k words, 0 stubs). Next law, not yet registered:
+      the Sentencing Council's guidelines for England and Wales (OGL): grids of culpability A-C by harm 1-3, sanctions
+      mixed (discharge, fine bands, community orders, custody) so a severity order over sanction kinds comes first; the
+      UK keeps previous convictions out of the grid ("the starting point applies to all offenders irrespective of plea
+      or previous convictions"), an aggravating factor at step 2, so P3/P4's question takes a different form there.
 - [ ] PPE, the kick-off (13 Dec 22:08, the author: "ppe is fine, looks like lawlean has two books already"). Defaults:
       (1) social choice in Lean: Arrow's theorem stated (Mathlib or ours) and the programme's claim that a well-being
       landscape escapes it made a checkable claim (which axiom it drops, at what cost); (2) legitimacy as a basin,
