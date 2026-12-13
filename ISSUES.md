@@ -6555,10 +6555,10 @@ question again; small edits trigger none.
 | Geophysics | 30,600 | 0 | READY for the author's reading (12 Dec); C2 judged since (20:4x) |
 | Philosophy | 95,000 | 0 | READY for the author's reading (12 Dec 21:0x: review, re-check, chat sweep done) |
 | Physics | 30,200 | 0 | READY for the author's reading (12 Dec 22:0x: re-check clean, chat sweep done) |
-| Complex Systems | 22,500 | 0 | tests: E, flock, ladder, size, pole, RG x2, the phantom jam (13 Dec: the jam is the pole, exactly; a thin fold beside it); crowds chapter, 30k, re-check next |
+| Complex Systems | 23,200 | 0 | tests: E, flock, ladder, size, pole, RG x2, the phantom jam; crowds chapter (13 Dec); re-check 2 under way; 30k next |
 | Formal Mathematics | 23,100 | 6 | review triaged; chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); Reading stubs, 30k, re-check next |
-| Computer Science | 15,000 | 0 | H-AL review triaged (13 Dec); tests: The Stronger Baseline (QUANT-EXP-1's advantage refuted), temperature near capacity (annealing hurts); papers chapter consolidated; next: The Tools as Languages (CSLib), 30k |
-| Neuroscience | 13,500 | 0 | H-AL review triaged (13 Dec); tests: the alpha line (memory 0.29 s, not seconds), the eyes open (background steeper, not flatter); papers chapter consolidated; next: Hurlburt's five modes, specparam, 30k |
+| Computer Science | 15,900 | 0 | review triaged; tests: the stronger baseline, temperature near capacity; The Tools as Languages (CSLib, 13 Dec); 30k next |
+| Neuroscience | 14,300 | 0 | review triaged; tests: the alpha line, the eyes open; Five Ways of Being Inside (13 Dec); 30k next |
 | Clinical Psychology | 16,700 | 8 | |
 | Psychiatry and ASD | 17,200 | 7 | |
 | Music and Arts | 16,900 | 5 | |

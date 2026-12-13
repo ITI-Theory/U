@@ -26,6 +26,11 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   temperature near a Hopfield network's capacity (annealing hurts retrieval, H2 refuted); the field's temperature
   with the eyes open (the EEG background steepens, A1-A3 refuted). The cold NotebookLM account's login expired
   (Penrose 30-34 waits on `notebooklm -p cold login`).
+- **13 Dec 07:0x-07:4x:** CSLib added (v4.33.0; only it in the manifest); Computer Science "The Tools as Languages"
+  (the tour language in Lean on CSLib's LTS); Neuroscience "Five Ways of Being Inside" (Hurlburt); Complex Systems "When
+  a Crowd Becomes a Medium" (the Hajj). Re-checks of Formal Mathematics and Complex Systems under way. Penrose 30-34:
+  the cold login works but the asks are rejected; likely the conversation is too large: `--new --yes` (deletes the
+  conversation) waits for the author's word.
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
