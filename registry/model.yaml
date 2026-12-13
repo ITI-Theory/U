@@ -77,14 +77,16 @@ claims:
   memory-linewidth:
     say: "A felt state's memory lasts as long as its oscillation rings, the inverse of its spectral line's width.
       Measured: the alpha rhythm's line gives about 0.3 s, a percept's afterglow; the body's 0.1 Hz loop about
-      5 s; minutes are in no line."
+      5 s; minutes are in no line. In the cortex-thalamus loop's own model the alpha line's width is not its
+      ringing: the loop's pole decays about twice as fast, so the width is not yet a memory."
     label: derived-under-assumptions
     terms: [memory-kernel]
     levels: [human-vertebrate]
     papers: [P10]
     shown_at: [thought, body]
     tested: [Neuroscience.e1-damped-oscillator, Neuroscience.e2-memory-seconds, Neuroscience.m1-slow-line-damped,
-      Neuroscience.m2-slow-memory-seconds, Neuroscience.m3-slow-memory-minutes]
+      Neuroscience.m2-slow-memory-seconds, Neuroscience.m3-slow-memory-minutes, Neuroscience.n1-loop-fits-spectrum,
+      Neuroscience.n2-memory-is-loop-damping]
   dyad:
     say: "Two people are two coupled fields; coupling can lower the shared energy (co-regulation)."
     label: open-hypothesis

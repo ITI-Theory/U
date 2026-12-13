@@ -6558,7 +6558,7 @@ question again; small edits trigger none.
 | Complex Systems | 24,300 | 0 | tests: E, flock, ladder, size, pole, RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
 | Formal Mathematics | 23,500 | 0 | review triaged; chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
 | Computer Science | 17,700 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2; The Tools as Languages (CSLib, 13 Dec); 30k next |
-| Neuroscience | 15,700 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm; Five Ways of Being Inside (13 Dec); 30k next |
+| Neuroscience | 16,900 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop; Five Ways of Being Inside (13 Dec); 30k next |
 | Clinical Psychology | 16,700 | 8 | |
 | Psychiatry and ASD | 17,200 | 7 | |
 | Music and Arts | 16,900 | 5 | |
@@ -15028,6 +15028,14 @@ as for every document. One book first, read by the author, then the rest.
       N3, a check: the fitted t0 within 60-100 ms in at least 20 of 30. The script
       books/T-Theory/neuroscience/eeg_corticothalamic.py writes TTLib/Books/Neuroscience/Loop.lean; the verdicts Lean's
       (LoopJudge.lean); a failed one reported as failed.
+      (13 Dec 11:3x, Copilot) Judged (LoopJudge.lean): N1, N3 hold; N2 REFUTED. R^2 >= 0.9 in 24 of 30; t0 in 60-100 ms
+      in 29; the pole near the peak in 28, its decay within 1.5x of tau_m in 6, faster in 22. A fix before the verdict:
+      the near flag was a NumPy bool, written True (not Lean); bool() added, the run repeated, the same numbers.
+      Diagnostics after the verdict, labelled so: 16 of 30 fits with three or more of eight parameters at a bound; the
+      pole/measured ratio median 0.47; the least-damped weighted spatial mode median 0.50 (7 of 29 within 1.5x). Book:
+      "The line and the loop", in The Memory in the Alpha Line; Scene thinking-brain (the author's 3D brain, 11:0x);
+      the temporal-dynamics paper's Tested Since and registry/model.yaml's memory-linewidth say so. Next: fit eyes open
+      and closed together (Rowe's priors), and measure the ring-down in time.
 - [x] Computer Science, H-AL's review (13 Dec 05:5x; answers private, Me/notebooklm/hal-answers/2026-12-13-computer-
       science-q1..q4.md; source 5bc3fc2b). Q1: The Stronger Baseline accurate and disciplined; findings checked: the
       synthesis paper's Tested Since lacked the stronger baseline: added (and the phantom jam, so the poles bullet says

@@ -599,6 +599,11 @@ and decided them in Lean:
   young, 8 of 20 elderly) and is fitted better by a Lorentzian in 16 of them. The memory it gives has a median of
   5.0 s and a range of 2.1 to 32 s: seconds, as this paper says, and about seventeen times the alpha line's, but not
   minutes in any record. A memory of minutes would need a line narrower than about 0.005 Hz.
+- **The line's width and the loop's damping** (`TTLib.Books.Neuroscience.LoopJudge`). Robinson's corticothalamic
+  neural field model, a propagator of the cortex-thalamus loop, fits 24 of the same thirty resting spectra with a
+  physiological loop delay; but its alpha pole decays faster than the line's width implies in 22 of 28, about twice
+  as fast. In that model the width is made by damping and delay together, so $\tau_m = 2/\gamma$ read from the width
+  is a property of the spectrum, not the decay time of the oscillation; the decay is to be measured in time.
 
 # Conclusion
 

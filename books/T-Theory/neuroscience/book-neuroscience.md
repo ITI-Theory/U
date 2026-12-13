@@ -262,6 +262,18 @@ What fails is the joining of the paper's two statements, not either one alone. I
 
 Two cautions belong beside the numbers. A Lorentzian fitting better than a Gaussian is consistent with a damped oscillator, but a population of oscillators with spread-out frequencies can produce Lorentzian-like tails too, so E1 is support, not proof. And the four-second Welch windows give a frequency resolution of a quarter of a hertz, so the narrowest lines, those below half a hertz, are only roughly measured; that affects the longest memories, the ones closest to a second, and would not move the median across it. The temporal-dynamics paper now reports the result in a section of its own. `derived-under-assumptions`
 
+## The line and the loop
+
+The alpha line is not only a shape in a spectrum; there is a mainstream physical model of what makes it. In Robinson's corticothalamic neural field theory the cortex is a sheet over which activity spreads with a propagator, and the alpha rhythm is the ringing of a loop: cortex to thalamus and back, a round trip of about eighty milliseconds [@robinson2001prediction; @rowe2004estimation]. The model is a Green function of exactly the kind this programme writes everywhere, a response to a source with poles, and it predicts the whole resting spectrum from a handful of physiological quantities: the gains of the loop's connections, the delay, and the rates at which dendrites smooth their input. If the book's memory formula is right, the memory read from the line's width should be the damping of that loop's alpha pole. The test was registered before any code was written (ISSUES.md, ISS-176): the model in the spectral form of Rowe, Robinson and Rennie fitted to each of the thirty spectra, eight starting points each, and the alpha pole of its uniform mode found and compared with the memory measured above. N1: the model describes the spectrum, $R^2$ of log power at least 0.9, in at least twenty subjects. N2, the bridge: the pole's decay time within a factor of 1.5 of the measured memory in at least two thirds of the subjects whose pole lies near the peak. N3, a check: the fitted delay in the physiological 60 to 100 milliseconds in at least twenty.
+
+The model fits, and the bridge does not hold. It describes 24 of the 30 spectra to $R^2$ of 0.9 or better, with a loop delay in the physiological range in 29, and its alpha pole lies within two hertz of the measured peak in 28. But the pole's decay time matches the measured memory within a factor of 1.5 in only 6 of those 28; in 22 the pole decays faster than the line's width implies, typically in about half the time. The judge (`Neuroscience.Loop`, `Neuroscience.LoopJudge`) confirms N1 and N3 and refutes N2. `empirical-result`
+
+Two diagnostics after the verdicts, labelled so. The fits are loose: in 16 of the 30 subjects three or more of the eight parameters ended at a bound of their allowed range, so one spectrum does not pin the model down, and the pole's place is less certain than the fit's quality suggests. And the cortex's spatial modes do not rescue the bridge: taking, for each subject, the least-damped of the modes that carry weight, its decay time is still about half the measured memory, within a factor of 1.5 in 7 of 29. `empirical-result`
+
+So the result cuts both ways, as the chapter's other tests have. For the programme: the brain's best-known rhythm is described, in a mainstream physical model, as the resonance of a propagator with a delay, which is the programme's response grammar in its native setting, and it fits. Against the memory formula: in that model the line's width is made by damping and delay together, and is narrower than its nearest pole's damping alone. The width read as a memory, $\tau_m = 1/(\pi\,\mathrm{FWHM})$, is a property of the spectrum, not the decay time of the loop that makes it. The direct test is in time rather than frequency: kick the loop, with a flash of light for instance, and measure how long it rings, with the eyes-open and eyes-closed spectra fitted together to pin the model's parameters first `open-hypothesis`.
+
+{{Scene thinking-brain | THE BRAIN, in three dimensions | a translucent brain with the cortex as a folded glowing sheet and the thalamus beneath it: activity rolls across the sheet as waves, the loop between sheet and thalamus lights up as signals make the round trip, and the alpha rhythm is that loop ringing; a flash of light kicks it and the visitor watches it ring down; one press unfolds the sheet into the flat road map of the memory network, and back; the limbic hinge in the middle with its dial}}
+
 ## Ledger
 
 | Claim | Label | Source |
@@ -269,6 +281,8 @@ Two cautions belong beside the numbers. A Lorentzian fitting better than a Gauss
 | In thirty resting EEGs the alpha peak is fitted better by a damped oscillator's Lorentzian than by a Gaussian in 21. | `empirical-result` | `Neuroscience.LinewidthJudge` |
 | The memory timescale the paper's formula gives from the alpha linewidth is 0.09 to 0.85 s, median 0.29 s; E2 (at least 1 s) refuted. | `empirical-result` | `Neuroscience.LinewidthJudge` |
 | A somatic memory of seconds to minutes would need an oscillation below 0.1 Hz with a line narrower than a tenth of a hertz. | `derived-under-assumptions` | $\tau_m = 1/(\pi\,\mathrm{FWHM})$ |
+| Robinson's corticothalamic model fits 24 of 30 resting spectra (R^2 at least 0.9; N1) with a physiological loop delay in 29 (N3). | `empirical-result` | `Neuroscience.LoopJudge` |
+| Its alpha pole decays faster than the measured line implies in 22 of 28, within a factor of 1.5 in 6: the width is not the loop's damping (N2 refuted). | `empirical-result` | `Neuroscience.LoopJudge` |
 
 # The Temperature With the Eyes Open
 
@@ -442,6 +456,7 @@ The electromagnetic nervous system is therefore a proposal about scale. A neuron
 | Opening the eyes steepens the EEG's aperiodic background in 19 of 30 subjects rather than flattening it as the FM-HN's hotter-when-aroused reading predicts; A1-A3 refuted (the Berger check narrowly, on two spike fits). | `empirical-result` | The Temperature With the Eyes Open; `Neuroscience.ArousalJudge` |
 | With the spectrum parameterised (specparam), the steepening dissolves: flatter in 13 and steeper in 16 at Oz, 16 and 14 over eight electrodes; R1-R3 refuted. Eyes open against closed does not move the slope consistently either way. | `empirical-result` | The slope, parameterised; `Neuroscience.AperiodicJudge` |
 | In two-hour resting heart rate the 0.1 Hz line gives a memory of seconds (median 5.0 s, 2.1 to 32 s), about seventeen times the alpha line's, but not minutes; found in 23 of 40. M1, M2 hold; M3, M4 refuted. | `empirical-result` | The Memory in the Body's Slow Rhythm; `Neuroscience.SlowLineJudge` |
+| A mainstream propagator of the cortex-thalamus loop (Robinson's model) fits the resting spectrum, but its alpha pole decays about twice as fast as the line's width implies: the linewidth memory is a property of the spectrum, not the loop's damping. N1, N3 hold; N2 refuted. | `empirical-result` | The line and the loop; `Neuroscience.LoopJudge` |
 
 ## The ledger against the model {.unnumbered}
 
