@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-computer-science.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-computer-science" "[T]-Theory: Computing" document "BOOK-computer-science"
-  source "books/T-Theory/computer-science/book-computer-science.md" frozen "10fbcad4" blob "9567c8552b1205dd1009120889996d7cc958d212"
+  source "books/T-Theory/computer-science/book-computer-science.md" frozen "84e6cf02" blob "1b30bb39899bd9e73fcd4fd8e4a8a91f5e27a0b5"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-computer-science.yaml"
 
   claim CS1
@@ -34,7 +34,7 @@ affidavit "ttheory-computer-science" "[T]-Theory: Computing" document "BOOK-comp
     disposition "none"
 
   claim CS5
-    quote "The repository's five real `sorry`s, in three files, were closed in {{When no-real-sorry}}; \"no sorries\" is now true of the programme's own Lean, but \"everything is proved\" would still be wrong while the axioms stand." lines [261] kind ledger
+    quote "The repository's five real `sorry`s, in three files, were closed in {{When no-real-sorry}}; \"no sorries\" is now true of the programme's own Lean, but \"everything is proved\" would still be wrong while the axioms stand." lines [292] kind ledger
     finding "true of the source (five `sorry` markers, in BRECVEMAVariational 2, DyadicField 2, SomaNetwork 1) but incomplete as a measure, since the Lean export (towers.json) shows 20 declarations resting on sorry, including ScaleUniverse's, which depend on one transitively; the sentence should say both The sentence now says the five were closed and none remains, as count_sorries.py and the Lean export (towers.json) count; nothing rests on a sorry. Since 10 Dec the date cites TTLib's history (no-real-sorry)."
     consistent label kernelVerified
     ledger "bld/sherlock/towers.json"
@@ -42,7 +42,7 @@ affidavit "ttheory-computer-science" "[T]-Theory: Computing" document "BOOK-comp
 
 
   claim CS6
-    quote "The Soma Field Operator implements a parallel architecture in the visual layer. It is a Three.js app with modules for theory atlas entries, cheat-sheet registries, scale morphisms, zoom implementations, scene coverage, and runtime rendering. Its README states that new hard-coded theory, publication, scale, route, equation, G-ID, or claim tables should not be added to JavaScript. Authority remains outside the bundle: `Dist/PAPERS.yaml` owns publication metadata and G-IDs; `operator-theory.yaml` owns routes, visual contracts, scale transitions, and claim boundaries; paper Markdown and Lean proofs own scientific prose, equations, and proof status." lines [271] kind internalCount
+    quote "The Soma Field Operator implements a parallel architecture in the visual layer. It is a Three.js app with modules for theory atlas entries, cheat-sheet registries, scale morphisms, zoom implementations, scene coverage, and runtime rendering. Its README states that new hard-coded theory, publication, scale, route, equation, G-ID, or claim tables should not be added to JavaScript. Authority remains outside the bundle: `Dist/PAPERS.yaml` owns publication metadata and G-IDs; `operator-theory.yaml` owns routes, visual contracts, scale transitions, and claim boundaries; paper Markdown and Lean proofs own scientific prose, equations, and proof status." lines [302] kind internalCount
     finding "the Operator authority paragraph names three external sources of theory authority: Dist/PAPERS.yaml, operator-theory.yaml, and paper Markdown/Lean proofs"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "3"]
