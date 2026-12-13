@@ -6565,7 +6565,7 @@ question again; small edits trigger none.
 | Music and Arts | 16,900 | 5 | kick-off 13 Dec: tests on BRECVEMA as dynamics and composition as attractor traversal (the author's two musts), more if possible, both in the DSL; the 71 chat threads swept |
 | Social Science | 17,500 | 6 | kick-off 13 Dec: tests on language and conventions (the author's most important) and non-verbal communication; both theories in the DSL |
 | Law | 17,700 | 6 | kick-off 13 Dec: law from OpenCyc (opencyc/OpenCycNative) trimmed to a T-T subset; von Hirsch's proportionality in the DSL; real sentencing scales plugged in and checked |
-| PPE | 16,900 | 7 | |
+| PPE | 16,900 | 7 | kick-off 13 Dec (defaults): Arrow in Lean and what the landscape drops; legitimacy as a basin (WGI, CC BY 4.0) in the DSL; collective action; reuses Law's OpenCyc law subset |
 | Economics | 16,300 | 6 | |
 | Gateway | 12,900 | 3 | last (its frame done) |
 
@@ -15123,6 +15123,13 @@ as for every document. One book first, read by the author, then the rest.
       (offence level 1-43 by criminal history I-VI; public domain) checked for parity, rank-ordering and spacing, and
       for the weight of prior record against desert's limit; the UK Sentencing Council's guidelines (Open Government
       Licence) a second; the licence of each checked first.
+- [ ] PPE, the kick-off (13 Dec 22:08, the author: "ppe is fine, looks like lawlean has two books already"). Defaults:
+      (1) social choice in Lean: Arrow's theorem stated (Mathlib or ours) and the programme's claim that a well-being
+      landscape escapes it made a checkable claim (which axiom it drops, at what cost); (2) legitimacy as a basin,
+      written in the DSL, tested on the World Bank's Worldwide Governance Indicators (CC BY 4.0; to check): history
+      dependence and sudden collapse as the flock and bad-apples results predict; (3) collective action (public-goods
+      experiments with open data) if not taken by Law. The institutions use Law's OpenCyc subset (authority, rule,
+      sanction): one module, two books.
 - [ ] Psychiatry and ASD, the kick-off (13 Dec 21:5x, the author). Test 1, double empathy: synchrony set by the pair's
       match, not either person's diagnosis; on an open dataset of interpersonal timing or synchrony with matched and
       mixed pairs (OpenNeuro, OSF; the licence checked before use); if none, the mechanism in the ballroom model
