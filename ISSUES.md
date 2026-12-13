@@ -14878,6 +14878,16 @@ as for every document. One book first, read by the author, then the rest.
       verdict: the non-backtracking leading mode's participation 141 of 6,299; half its weight on 45 nodes, degrees
       80-97 (hub localisation; Pastor-Satorras and Castellano 2016); the adjacency's 126. The selection rule (the first
       spanning pole) survives a second network. Book: "Without cliques", in The Threshold as a Pole.
+      REGISTERED (13 Dec 15:1x, Copilot, before any eigenvector beyond the first is computed; the rule itself proposed
+      after both thresholds were seen, so it is fitted to their direction if not their size: labelled so). Complex
+      Systems, the selection rule. On ca-GrQc and p2p-Gnutella08 (as loaded by pole_network.py): the 50 eigenvalues of
+      largest real part of the non-backtracking matrix, in decreasing order of real part, real ones only; for each, the
+      node marginal of its eigenvector (the first N components' moduli) and its participation ratio PR = (sum w)^2 / sum
+      w^2. The spanning pole: the first with PR at least 0.05 N; 1/lambda_s its threshold. S1: on both networks T_sim
+      (0.140 and 0.100, the records Pole and PoleGnutella) within 20% of 1/lambda_s. S2: on both, 1/lambda_s closer to
+      T_sim than the first pole 1/lambda_B. None spanning among 50: S1, S2 fail there. The script
+      books/T-Theory/complex-systems/pole_selection.py writes TTLib/Books/ComplexSystems/PoleSelect.lean; the judge
+      PoleSelectJudge.lean.
 - [x] Formal Mathematics, H-AL's re-check (13 Dec 08:xx; answers private, Me/notebooklm/hal-answers/2026-12-13-formal-
       mathematics-recheck-q1/q2.md; source 11fc17a3). Q1: the new chapters accurate. Q2: all eight findings of the review
       dealt with. The weakness it names, no distributional PDE infrastructure, is route 2 (the distributional Green
