@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-clinical-psychology.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-clinical-psychology" "[T]-Theory: Trauma" document "BOOK-clinical-psychology"
-  source "books/T-Theory/clinical-psychology/book-clinical-psychology.md" frozen "dd4961e3" blob "2956cb0469c481f0e8d304f881094d28a0ef51cf"
+  source "books/T-Theory/clinical-psychology/book-clinical-psychology.md" frozen "409cf47b" blob "fe7f133eb60bf1f38467fe4f17c5eeb1ba3d5fd7"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-clinical-psychology.yaml"
 
   claim C1
@@ -48,7 +48,7 @@ affidavit "ttheory-clinical-psychology" "[T]-Theory: Trauma" document "BOOK-clin
     disposition "none"
 
   claim C7
-    quote "The clinical interest lies in the three operator sketches: ADHD, Autism Spectrum Condition, and C-PTSD. For this volume, the C-PTSD operator is the relevant one: high barriers, memory, and altered coupling model why self-organisation disturbances may persist beyond individual fear memories (`open-hypothesis`). The numerical parameters in the paper are model parameters, not biomarkers. The paper should inspire measurement design, not diagnostic classification. Its best use is to ask whether physiological and behavioural data can distinguish temperature-like volatility, low-temperature rigidity, and high-barrier capture in traumatised populations." lines [500] kind internalCount
+    quote "The clinical interest lies in the three operator sketches: ADHD, Autism Spectrum Condition, and C-PTSD. For this volume, the C-PTSD operator is the relevant one: high barriers, memory, and altered coupling model why self-organisation disturbances may persist beyond individual fear memories (`open-hypothesis`). The numerical parameters in the paper are model parameters, not biomarkers. The paper should inspire measurement design, not diagnostic classification. Its best use is to ask whether physiological and behavioural data can distinguish temperature-like volatility, low-temperature rigidity, and high-barrier capture in traumatised populations." lines [493] kind internalCount
     finding "the embedded psychiatry/neurodivergence reading names three operator sketches: ADHD, Autism Spectrum Condition, and C-PTSD"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "3"]
