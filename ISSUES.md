@@ -15197,6 +15197,16 @@ as for every document. One book first, read by the author, then the rest.
       middle 2.549 above start 2.299 and end 2.341; but 943 of 2,121 phrases, 44%, arch one by one); C2 REFUTED (the end
       above the start); C3 REFUTED (314/371 end on I or i: modal endings and key-analysis errors). Book: "Bach's chorales
       as a landscape" (Composition as Attractor Traversal), three paragraphs and a ledger row.
+- [ ] Music and Arts: BRECVEMA as dynamics, REGISTERED (14 Dec 00:4x, Copilot, before the data are downloaded; the
+      author's must). Juslin's mechanisms act on different timescales: the fast ones (brainstem reflex, rhythmic
+      entrainment) chiefly move arousal, the slow ones (evaluative conditioning, episodic memory, aesthetic judgement)
+      chiefly move valence; as a dynamics, arousal should change faster and lead. Data: DEAM (Aljanaki, Yang and
+      Soleymani; Zenodo 11400122, CC BY 4.0), the dynamic annotations averaged per song (arousal and valence, 2 Hz).
+      Per song with at least 30 samples, each series demeaned: tau, the first lag at which its autocorrelation falls
+      below 1/e; and the lag (-20 to 20 samples) at which the cross-correlation of the first differences of arousal and
+      valence is largest (positive: arousal leads). B0, a check: at least 1,000 songs. B1 (timescales): arousal's tau
+      shorter than valence's in at least 60% of the songs where they differ. B2 (order): the median lag positive. Script
+      books/T-Theory/music-arts/deam_dynamics.py writes TTLib/Books/MusicArts/Deam.lean; the judge DeamJudge.lean.
 - [ ] Law, the kick-off (13 Dec 22:05, the author: "way out on the edge of my comfort zone, happy to default ... we now
       have a pretty good model in lean ... model law, which we will massively already have in opencyc, and trim to a
       usable T-T subset ... then do the same as the others, by plugging in different laws ... eg ... proportionality in
