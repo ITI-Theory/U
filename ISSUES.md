@@ -4106,7 +4106,7 @@ other work.
 
 ### To decide
 
-- [ ] (ISS-176, PPE; 15 Dec) ARROW'S THEOREM in TTLib: a clean Lean 4 proof exists (github.com/ChihChengLiang/arrow,
+- [ ] (ISS-176, PPE; 14 Dec) ARROW'S THEOREM in TTLib: a clean Lean 4 proof exists (github.com/ChihChengLiang/arrow,
       Apache-2.0, one 17.6 KB file, no sorry). docs/LEAN.md says libraries are imported, never copied; TTLib's closure
       allows only Mathlib, Physlib, std. Choose: (a) a lake dependency, (b) vendor the file with its licence and
       header, (c) our own proof. Until then `SocialChoice.arrow` is open; the landscape-sum results are proved.
@@ -11128,7 +11128,7 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       (Neovim's :SherlockProve asks Lean about one declaration, apps/nvim; not the app).
 
 - [ ] The DSL's first outside user: polyvagal theory (Porges 2025; ISS-176's Trauma kick-off, 13 Dec 21:57). Frictions
-      found before a line is written (14 Dec 00:2x, Copilot), each a thing an academic would hit:
+      found before a line is written (13 Dec 22:4x, Copilot), each a thing an academic would hit:
       (1) The source must be frozen in one of our git repos, and a third-party paper's licence decides where: Porges
       2025 is CC BY-NC-SA 4.0, so its full text may live privately (Me) but not in U, which feeds a sold release. The
       DSL needs a "private source" form: the affidavit public, the frozen text private, the quotes checked against it.
@@ -11140,7 +11140,7 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       from inputs to states; a dose-response; a mechanism with a predicted direction), as Affidavits/Templates.lean has
       for numbers. The case study writes the polyvagal model as such templates would produce it, and records each
       template it wished it had.
-      (14 Dec 00:4x, Copilot) Written: TTLib/Theories/Polyvagal.lean (Porges 2025, mEDRA DOI resolved; Grossman 2023,
+      (13 Dec 22:5x, Copilot) Written: TTLib/Theories/Polyvagal.lean (Porges 2025, mEDRA DOI resolved; Grossman 2023,
       Crossref): the states, the hierarchy by age, neuroception, the cues by threat; dissolution and neuroception's
       injectivity proved (kernel-verified, a theorem about the theory's logic); three empirical premises as opaque
       propositions each beside Grossman's denial, all open (contested computed). The templates it wished it had: an
@@ -11148,7 +11148,7 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       (`reverses ... under ...`), a premise and its critique as a pair (`contested`). Not yet an .aff (frictions 1, 2).
       Book: "Autonomic state and the polyvagal debate", two paragraphs and two ledger rows.
 - [ ] The DSL's second outside user: von Hirsch's proportionality (Crime and Justice 16, 1992, doi 10.1086/449204;
-      ISS-176's Law kick-off). Written (15 Dec 00:3x, Copilot): TTLib/Theories/Proportionality.lean, a law as a `Scale`
+      ISS-176's Law kick-off). Written (14 Dec 00:0x, Copilot): TTLib/Theories/Proportionality.lean, a law as a `Scale`
       (seriousness order, severity by offence and record), the requirements as predicates (parity, rank-ordering,
       limited weight), three theorems (rank gives parity; anchoring free under monotone re-scaling; limited weight
       bounds record), one open premise; the US Sentencing Table plugged in (Law.SentencingJudge). Frictions:
@@ -15124,7 +15124,7 @@ as for every document. One book first, read by the author, then the rest.
       original modified, then forgetting of the recent and heat; the prediction, return after extinction and not after
       reconsolidation (Monfils 2009, Schiller 2010: to verify). The eight Reading stubs into one "What the Papers
       Contribute"; each result written into the chapter it tests.
-      REGISTERED (13 Dec 22:3x, Copilot, before any code). Trauma, test 1: EMDR's working-memory account in the memory
+      REGISTERED (13 Dec 22:2x, Copilot, before any code). Trauma, test 1: EMDR's working-memory account in the memory
       network. A Hopfield network as CS's capacity test (N = 400, Hebb, zero diagonal): 20 background patterns (weight
       1), a trauma pattern T at weight 3 (over-learned), a neutral pattern Q at weight 1 (the control); units 1-100
       "verbal", 101-400 not, 101-140 "orienting". An episode: a cue (T, 20% of units flipped), Glauber dynamics at
@@ -15141,12 +15141,12 @@ as for every document. One book first, read by the author, then the rest.
       specific. P1: the pre-verbal pattern's drop under load at least half the worded one's. C1: under load the hot arm
       drops at least as much as the cold. D1: the DBR arm's R below exposure alone's. Script books/T-Theory/
       clinical-psychology/emdr_network.py writes TTLib/Books/ClinicalPsychology/Emdr.lean; the judge EmdrJudge.lean.
-      (13 Dec 23:0x, Copilot) Judged (EmdrJudge.lean): E1, E2 REFUTED (the trauma memory 100% recallable under every
+      (13 Dec 22:2x, Copilot) Judged (EmdrJudge.lean): E1, E2 REFUTED (the trauma memory 100% recallable under every
       load); E3 HOLDS (the neutral memory erased under load: 0%); P1, C1 hold only vacuously (no drop anywhere); D1
       REFUTED (DBR's lever: 100%). The load's effect depends on the valley's depth; next registration: the window (loads
       up to several times the depth, recalls needed). Book: "EMDR and evidence without mechanism inflation", three
       paragraphs and two ledger rows.
-      REGISTERED (13 Dec 23:1x, Copilot, after E1 and because of it). Trauma, the window: emdr_network.py's network and
+      REGISTERED (13 Dec 22:2x, Copilot, after E1 and because of it). Trauma, the window: emdr_network.py's network and
       episode unchanged; the load lambda on 0, 0.5, 1, 1.5, 2, 3, 4, 6; the trauma memory (weight 3) and the neutral one
       (weight 1); up to 40 recalls, R measured after every 5 (as before; seeds 0-9, means); K(lambda), the first count
       of recalls at which the mean R is at most 50% (none if never). W1: some load softens the trauma memory within 40
@@ -15154,11 +15154,11 @@ as for every document. One book first, read by the author, then the rest.
       scales with the depth). W3: at that least load, the trauma memory takes more recalls than the neutral one at its
       own least load. Script emdr_network.py with the argument window writes TTLib/Books/ClinicalPsychology/
       EmdrWindow.lean; the judge EmdrWindowJudge.lean.
-      (13 Dec 23:4x, Copilot) Judged (EmdrWindowJudge.lean): W1 HOLDS (the trauma memory erased within 5 recalls at a
+      (13 Dec 22:3x, Copilot) Judged (EmdrWindowJudge.lean): W1 HOLDS (the trauma memory erased within 5 recalls at a
       load of 2; whole at 1.5 and below); W2 holds trivially (the neutral memory softens under exposure alone); W3
       REFUTED (both within the first five). A cliff, not a slope: the binary network has no remembered-but-softer state,
       the state EMDR aims for; a graded memory is the next model's need. Book: a paragraph and a ledger row.
-      REGISTERED (13 Dec 23:5x, Copilot, before any code). Trauma, test 2: the return of fear (Vignette A). The network of
+      REGISTERED (13 Dec 22:3x, Copilot, before any code). Trauma, test 2: the return of fear (Vignette A). The network of
       emdr_network.py (N = 400, Hebb, zero diagonal, 20 background patterns at weight 1); units 0-199 the cue (the
       situation), 200-399 the response. The fear memory F = [C, A] (A an alarm response) at weight 2; S a safe response.
       Extinction: ten sessions each adding 0.3 of E = [C, S] (a new competing memory). Reconsolidation-update: ten
@@ -15172,7 +15172,7 @@ as for every document. One book first, read by the author, then the rest.
       temperature 0.2 fear returns at least as often as cold. Script books/T-Theory/clinical-psychology/fear_return.py
       writes TTLib/Books/ClinicalPsychology/FearReturn.lean; the judge FearReturnJudge.lean. Sources (Monfils et al.
       2009, Schiller et al. 2010; Bouton on spontaneous recovery and renewal) to verify before the chapter cites them.
-      (14 Dec 00:0x, Copilot) Judged (FearReturnJudge.lean): R1-R4 HOLD (extinction now 0%; later 100%; the update later
+      (13 Dec 22:4x, Copilot) Judged (FearReturnJudge.lean): R1-R4 HOLD (extinction now 0%; later 100%; the update later
       0%; hot 100%). Caveat: the registered update subtracts a fixed amount per reactivation (the original overwritten
       past zero after ten); a proportional rule to register next. Sources verified on Crossref (Monfils 2009, Schiller
       2010, Bouton 2004). Book: "Memory reconsolidation, extinction, and kernel change", three paragraphs and a ledger row.
@@ -15200,7 +15200,7 @@ as for every document. One book first, read by the author, then the rest.
       DSL as an outside user would (Trauma: polyvagal; Music: BRECVEMA's mechanisms and composition as attractor
       traversal; Social Science: language and conventions, non-verbal communication; Law, PPE, Economics: theirs), each a
       DSL case study, its frictions logged in ISS-141, so the books grow the DSL as they go.
-- [ ] Music and Arts: composition as attractor traversal, REGISTERED (14 Dec 00:0x, Copilot, before any code; the
+- [ ] Music and Arts: composition as attractor traversal, REGISTERED (13 Dec 23:2x, Copilot, before any code; the
       author's must). Bach's four-part chorales (music21's corpus, the chorales iterator; public domain scores, music21
       BSD): each chorale's key by music21's analysis, chordified, one chord a beat, each named by its Roman numeral in
       that key reduced to its figure without inversion or added tones (I, ii, V, V7 -> V, ...); phrases between the
@@ -15211,11 +15211,11 @@ as for every document. One book first, read by the author, then the rest.
       deeper than the departure): the end's mean below the start's. C3, a check: the last chord of the last phrase is
       I or i in at least 90% of chorales. Script books/T-Theory/music-arts/chorale_energy.py writes
       TTLib/Books/MusicArts/Chorale.lean; the judge ChoraleJudge.lean.
-      (14 Dec 00:3x, Copilot) Judged (ChoraleJudge.lean): 371 chorales, 2,121 phrases. C1 REFUTED (the arch in the mean:
+      (13 Dec 23:3x, Copilot) Judged (ChoraleJudge.lean): 371 chorales, 2,121 phrases. C1 REFUTED (the arch in the mean:
       middle 2.549 above start 2.299 and end 2.341; but 943 of 2,121 phrases, 44%, arch one by one); C2 REFUTED (the end
       above the start); C3 REFUTED (314/371 end on I or i: modal endings and key-analysis errors). Book: "Bach's chorales
       as a landscape" (Composition as Attractor Traversal), three paragraphs and a ledger row.
-- [ ] Music and Arts: BRECVEMA as dynamics, REGISTERED (14 Dec 00:4x, Copilot, before the data are downloaded; the
+- [ ] Music and Arts: BRECVEMA as dynamics, REGISTERED (13 Dec 23:3x, Copilot, before the data are downloaded; the
       author's must). Juslin's mechanisms act on different timescales: the fast ones (brainstem reflex, rhythmic
       entrainment) chiefly move arousal, the slow ones (evaluative conditioning, episodic memory, aesthetic judgement)
       chiefly move valence; as a dynamics, arousal should change faster and lead. Data: DEAM (Aljanaki, Yang and
@@ -15225,11 +15225,11 @@ as for every document. One book first, read by the author, then the rest.
       valence is largest (positive: arousal leads). B0, a check: at least 1,000 songs. B1 (timescales): arousal's tau
       shorter than valence's in at least 60% of the songs where they differ. B2 (order): the median lag positive. Script
       books/T-Theory/music-arts/deam_dynamics.py writes TTLib/Books/MusicArts/Deam.lean; the judge DeamJudge.lean.
-      (14 Dec 01:0x, Copilot) Judged (DeamJudge.lean): B0 HOLDS (1,802 songs); B1 REFUTED (arousal faster in 760 of
+      (13 Dec 23:4x, Copilot) Judged (DeamJudge.lean): B0 HOLDS (1,802 songs); B1 REFUTED (arousal faster in 760 of
       1,622, 47%; median tau 9 against valence's 8); B2 REFUTED (median lag 0; 806 lead, 829 lag). The ratings carry the
       raters' inertia; the mechanisms' clocks need bodily measures. Book: "The mechanisms' clocks, tested" (BRECVEMA as a
       Dynamics), three paragraphs and a ledger row; Aljanaki et al. 2017 on Crossref.
-- [ ] Social Science: language and conventions, REGISTERED (14 Dec 00:4x local 23:4x, Copilot; the paper's headline known
+- [ ] Social Science: language and conventions, REGISTERED (13 Dec 23:4x, Copilot; the paper's headline known
       (failure at 21% committed, success at 25%) and trial 1's first rows seen; a transfer test, labelled so). Centola,
       Becker and Baronchelli 2018 (Science 360:1116), their complete trial data (ndg.asc.upenn.edu, the PDF; no licence
       stated; facts): ten trials of a naming game, N people, cm_count committed confederates pushing a new name; a
@@ -15239,10 +15239,10 @@ as for every document. One book first, read by the author, then the rest.
       25% tips. L3: no trial tips below 20% committed (people need at least five times the flock's share). Script
       books/T-Theory/social-science/conventions.py writes TTLib/Books/SocialScience/Conventions.lean; the judge
       ConventionsJudge.lean.
-      (14 Dec, Copilot) Judged (ConventionsJudge.lean): L1 REFUTED (17-21% committed failed in five trials); L2, L3 HOLD
+      (13 Dec 23:4x, Copilot) Judged (ConventionsJudge.lean): L1 REFUTED (17-21% committed failed in five trials); L2, L3 HOLD
       (25-31% tipped, 70-100% adoption). Overturning a convention is not restoring a lost order. Book: "A committed
       minority, tested on people" (Language Between People), three paragraphs and a ledger row.
-- [ ] Social Science: non-verbal communication and rapport, REGISTERED (14 Dec, Copilot, before the questionnaire values
+- [ ] Social Science: non-verbal communication and rapport, REGISTERED (13 Dec 23:4x, Copilot, before the questionnaire values
       are read). Schnitzler, Perla and Korn's whole-body synchrony (as the ASD test; OSF pvgwe; the author: "just use
       it"): per dyad, the observed synchrony (the ASD test's measure) and the dyad's mean change in positive affect,
       post minus pre, from data/questionnaire_observations.csv (PANAS positive affect, the participants of that dyad).
@@ -15250,7 +15250,7 @@ as for every document. One book first, read by the author, then the rest.
       positive-affect change is positive. N2: rho at least 0.3. N3 (by kind): within the non-autistic dyads alone, rho
       positive. Script books/T-Theory/social-science/synchrony_affect.py writes TTLib/Books/SocialScience/Rapport.lean;
       the judge RapportJudge.lean.
-      (14 Dec, Copilot) Judged (RapportJudge.lean; t0, t1 taken as before and after): N1-N3 REFUTED (rho -0.284 over 32
+      (13 Dec 23:4x, Copilot) Judged (RapportJudge.lean; t0, t1 taken as before and after): N1-N3 REFUTED (rho -0.284 over 32
       dyads, -0.396 over 11 non-autistic): the more in step, the less positive affect gained. Book: "Synchrony and
       rapport, tested" (Synchronisation, Rapport, and Interpersonal Fields), three paragraphs and a ledger row.
 - [ ] Law, the kick-off (13 Dec 22:05, the author: "way out on the edge of my comfort zone, happy to default ... we now
@@ -15266,7 +15266,7 @@ as for every document. One book first, read by the author, then the rest.
       (offence level 1-43 by criminal history I-VI; public domain) checked for parity, rank-ordering and spacing, and
       for the weight of prior record against desert's limit; the UK Sentencing Council's guidelines (Open Government
       Licence) a second; the licence of each checked first.
-- [ ] Law: von Hirsch's proportionality against a sentencing scale, REGISTERED (14 Dec 23:5x, Copilot, before the
+- [ ] Law: von Hirsch's proportionality against a sentencing scale, REGISTERED (13 Dec 23:4x, Copilot, before the
       table is downloaded; the table's general shape known, as everyone's). The scale: the US Sentencing Commission's
       Sentencing Table (Guidelines Manual 2024, Ch. 5 Pt. A; public domain, a US government work): offence levels 1-43
       by criminal history categories I-VI, each cell a range of months (life as no upper bound). Von Hirsch's ordinal
@@ -15283,13 +15283,13 @@ as for every document. One book first, read by the author, then the rest.
       (2.28 at 15, falling to 2.05 at 22). P4 REFUTED: at all 20 levels from 15 to 34 the worst record outweighs four
       levels of seriousness. Reading: the US table orders and spaces by seriousness as desert asks, but gives prior record
       more weight than von Hirsch's limited-weight principle allows, most at the low-middle levels.
-      (15 Dec 00:3x) The theory as a model: TTLib/Theories/Proportionality.lean (ISS-141's second outside user); book
+      (14 Dec 00:0x) The theory as a model: TTLib/Theories/Proportionality.lean (ISS-141's second outside user); book
       chapter "Proportionality, Plugged In"; Reading stubs merged (18.9k words, 0 stubs). Next law, not yet registered:
       the Sentencing Council's guidelines for England and Wales (OGL): grids of culpability A-C by harm 1-3, sanctions
       mixed (discharge, fine bands, community orders, custody) so a severity order over sanction kinds comes first; the
       UK keeps previous convictions out of the grid ("the starting point applies to all offenders irrespective of plea
       or previous convictions"), an aggravating factor at step 2, so P3/P4's question takes a different form there.
-- [ ] PPE: legitimacy as a basin, REGISTERED (15 Dec 00:5x, Copilot, before the data are downloaded; the WGI's licence
+- [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
       Stability and Absence of Violence (PV), Rule of Law (RL); annual years only (2002 to the release's latest year);
@@ -15339,7 +15339,7 @@ as for every document. One book first, read by the author, then the rest.
       An author's note in that section (the author, 22:13: "be nice to add it"): the author wrote the trader model's code
       for the equity default swap as a contractor at JPMorgan's global equity derivatives group, 2002-03. Only public
       sources for the instrument and its pricing; nothing from the internal model, code or parameters.
-- [ ] Economics: the EDS barrier against geometric Brownian motion, REGISTERED (15 Dec 01:2x, Copilot, before the
+- [ ] Economics: the EDS barrier against geometric Brownian motion, REGISTERED (14 Dec 00:1x, Copilot, before the
       archive is opened; its metadata read). Data: Al Ridhawi, Haj Ali and Al Osman's 20 S&P 500 equities, daily,
       1982-2025 (Zenodo, doi 10.5281/zenodo.20192822, CC BY 4.0 for the curation; prices from Yahoo Finance): survivors
       only, a bias AGAINST the prediction (stocks that fell and delisted are absent). Price: Close if the archive's
@@ -15371,7 +15371,7 @@ as for every document. One book first, read by the author, then the rest.
       (licence checked), the direction predicted in advance; framed strictly as difference, not deficit (the author:
       "so long as we are clear, fine by me"). The seven Reading stubs into "What the Papers Contribute". The contested
       theories (E/I, double empathy, polyvagal's autism claims, Porges 2025) as Lean claims where they can be.
-      REGISTERED (14 Dec 00:5x, Copilot, before any data are downloaded). Psychiatry and ASD, test 2: excitation and
+      REGISTERED (13 Dec 22:5x, Copilot, before any data are downloaded). Psychiatry and ASD, test 2: excitation and
       inhibition in the resting EEG's background. Data: OpenNeuro ds008763 (Wu et al., "A Resting-state EEG Dataset for
       Autism Related Traits", CC0, doi 10.18112/openneuro.ds008763.v2.0.0): 80 adults, the High-AQ group (AQ-10 >= 6)
       and the Low-AQ group (AQ-10 <= 2), eyes closed, the authors' cleaned EEGLAB files; traits, not diagnoses, and the
@@ -15382,7 +15382,7 @@ as for every document. One book first, read by the author, then the rest.
       Voytek 2017's mapping: a higher E/I ratio flattens it): the High-AQ median below the Low-AQ. X3: the difference is
       not trivially small: |median difference| at least 0.05. Script books/T-Theory/psychiatry-asd/ei_slope.py writes
       TTLib/Books/PsychiatryAsd/EiSlope.lean; the judge EiSlopeJudge.lean.
-      REGISTERED (13 Dec 23:2x, Copilot; only the file's column names and the dyad counts seen). Psychiatry and ASD, test
+      REGISTERED (13 Dec 23:1x, Copilot; only the file's column names and the dyad counts seen). Psychiatry and ASD, test
       1: double empathy on data. Schnitzler, Perla and Korn, "Whole-body synchronization in autistic adults" (PsyArXiv
       74zqp, CC BY; data and code public on OSF pvgwe, no licence stated: the author, 23:16, "i think just use it"):
       33 autistic and 33 non-autistic adults in 11 autistic-autistic, 11 non-autistic and 10 mixed dyads, improvising a
@@ -15393,12 +15393,12 @@ as for every document. One book first, read by the author, then the rest.
       rival prediction): the autistic-autistic dyads' median the lowest of the three. Script
       books/T-Theory/psychiatry-asd/double_empathy.py writes TTLib/Books/PsychiatryASD/DoubleEmpathy.lean; the judge
       DoubleEmpathyJudge.lean.
-      (13 Dec 23:4x, Copilot) Judged (DoubleEmpathyJudge.lean): DE0 HOLDS (observed above the shuffled null in 32 of 32);
+      (13 Dec 23:2x, Copilot) Judged (DoubleEmpathyJudge.lean): DE0 HOLDS (observed above the shuffled null in 32 of 32);
       DE1 REFUTED (the mixed median 0.107 below the autistic pairs' 0.110, above the non-autistic 0.093); DE2 REFUTED
       (the autistic pairs the highest). What holds (not registered): autistic > mixed > non-autistic, small against the
       spread. Book: "Double empathy, tested" (Operator Language for Psychiatry), three paragraphs and a ledger row;
       sources on Crossref (Milton 2012, Crompton 2020, the preprint 10.31234/osf.io/74zqp_v1).
-      BLOCKED (14 Dec 00:1x, no data seen): ds008763 is restricted on OpenNeuro despite its CC0 licence (the S3 objects
+      BLOCKED (13 Dec 23:1x, no data seen): ds008763 is restricted on OpenNeuro despite its CC0 licence (the S3 objects
       and the API refuse downloads; the author's account has no access: "no access"). The backup, RIKEN's resting EEG
       with autistic-like traits (OSF 29qb5, Sase and Kitajo), is CC BY-NC-ND 4.0: excluded for a sold release without
       the author's say-so. The test stays registered; its dataset to be replaced by an amendment before any data are
@@ -16085,7 +16085,7 @@ in real time in the browser. Steps, each its own commit and verdict:
       EEG's spectrum (65 s, the first 5 dropped) against the analytic one on the 200 modes within 0.05 decades; B2',
       its peak within 0.25 Hz of 4a''s. modes_record.py writes TTLib/Books/Neuroscience/ModesRun.lean; the judge
       ModesJudge.lean.
-      REGISTERED (13 Dec 21:5x, Copilot, before any code; 4b as 4a registered it: memory on the folded sheet). Step 4b.
+      REGISTERED (13 Dec 21:3x, Copilot, before any code; 4b as 4a registered it: memory on the folded sheet). Step 4b.
       The cortex: 4a''s MNI mid-thickness surface remeshed as 4c's (ACVD, slivers collapsed) but to 2,048 vertices;
       256 parcels, ACVD's 256 clusters of that mesh; the mesh and parcels saved (bld/workingmodel/fold-memory.npz).
       The model: step 3h exactly (sheet_memory.py mode g: the cortical source through tanh, the memory wired to the
@@ -16095,7 +16095,7 @@ in real time in the browser. Steps, each its own commit and verdict:
       geometry made a setting (its grid the default, every earlier mode unchanged). Tests as 3h's: G6 = W6 (M = 6, 100
       cues, at least 90), G7 = W7, coexistence (W1, W2, W3, W5) and W4'. Script sheet_fold_memory.py writes
       TTLib/Books/Neuroscience/MemoryRunFold.lean; the judge MemoryFoldJudge.lean.
-      (13 Dec 23:4x, Copilot) Judged (MemoryFoldJudge.lean; the mesh 2,041 vertices after the collapse, parcels 2-15
+      (13 Dec 22:3x, Copilot) Judged (MemoryFoldJudge.lean; the mesh 2,041 vertices after the collapse, parcels 2-15
       vertices, dt 0.25 ms, kappa 16): G6 HOLDS (100/100); G7 REFUTED (97, 97); coexistence REFUTED (no alpha peak by
       the rule: f0 7.25 Hz, chi 1.105, DFA 0.547); W4' REFUTED (78.9%). Next: the diagnostic without memories on the
       fold (is the fold's rhythm lost with memory, or on this coarse mesh at all?). Book: a paragraph and a ledger row.
