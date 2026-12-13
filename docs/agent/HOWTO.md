@@ -143,6 +143,9 @@ when the language changed, since every affidavit is rebuilt, else only the chang
   `make -C sherlock semtrans-check`); a constant the document invents goes in the header's `constants [...]`.
 - The YAML registry (registry/affidavits.OBSOLETE) and registry.py are retired (ISS-141, 10 Dec).
 
+- An edit to a sentence an affidavit quotes breaks it ("the quote is not in the frozen source"): change the quote in
+  the `.aff` to the new words, inner double quotes escaped as `\"`, then refreeze and `python sherlock/aff.py ID`.
+
 ## anymap: count what part of Any the Soma Machine shows
 
 `make -C sherlock anymap` (from Git Bash; about 8 minutes, the lexicon's 4 more: `lake exe lexicon` writes the words,
