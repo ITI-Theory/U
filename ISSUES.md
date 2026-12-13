@@ -14787,6 +14787,19 @@ as for every document. One book first, read by the author, then the rest.
       the coupling (b = 4: 0.50 / 0.41 / 0.33 diffusive / ballistic / one step; b = 16: 0.20 / 0.079 / 0.030) but it
       falls with the block on every clock. Book: "The flock renormalised", two paragraphs added; Future Work: a flow
       (many b, z fitted, inertial flock).
+      REGISTERED (13 Dec 03:3x, Copilot, before any code is written; the author asked, 12 Dec, that traffic start
+      from the model papers read properly: Bando et al. 1995, Sugiyama et al. 2008). Complex Systems, the phantom jam as
+      a pole. Bando's optimal-velocity model on a ring, dimensionless: N = 50 cars, headway h = L/N, a car's acceleration
+      a (V(h_n) - v_n) with V(h) = tanh(h - 2) + tanh 2 and a = 1. Linearised (derived for this registration, not
+      copied): ring mode theta_k = 2 pi k / N grows iff 2 V'(h) cos^2(theta_k / 2) > a; the uniform flow is linearly
+      unstable iff mode 1 grows. The run: h = 0.8, 0.9, ..., 3.4 (27 values); from uniform flow at V(h), one car kicked
+      back by 0.01 h (small) or by 0.9 h (large, its headway to the car ahead nearly closed); RK4, dt 0.05, t to 5000; a
+      jam if the cars' speed spread (standard deviation) at the end exceeds 0.1. P1 (the threshold is the pole, small
+      kicks): a jam iff linearly unstable, at every h except the two nearest each linear boundary. P2 (not only a
+      pole, large kicks): a jam at one or more h where the flow is linearly stable (metastability: a fold, not only a
+      pole crossing). P3, a check: no car overtakes another in any run. The script
+      books/T-Theory/complex-systems/traffic_ov.py writes TTLib/Books/ComplexSystems/Traffic.lean; the verdicts Lean's
+      (TrafficJudge.lean); a failed one reported as failed.
 - [x] Complex Systems, H-AL's re-check (13 Dec 01:4x; answers private, Me/notebooklm/hal-answers/2026-12-13-complex-
       systems-recheck-q1/q2.md; source 802d12c9). Q2: all five findings of the 12 Dec review dealt with. Q1, triaged:
       (a) "irrelevant ... would do" overstated: reworded (a one-parameter fit's decay, not a flow; what "irrelevant"
