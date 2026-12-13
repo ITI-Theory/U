@@ -20,6 +20,7 @@ import TTLib.Books.ComplexSystems.TrafficJudge
 import TTLib.Books.ComplexSystems.CrowdJudge
 import TTLib.Books.ComplexSystems.PoleGnutellaJudge
 import TTLib.Books.ComplexSystems.PoleSelectJudge
+import TTLib.Books.ComplexSystems.PoleSelect3Judge
 
 /-!
 # Complex systems · the Fractal Thesis's book
@@ -40,6 +41,7 @@ P4. Its own tests: `ComplexSystems.EarlyWarningJudge` (critical slowing before G
 `ComplexSystems.CrowdJudge` (stop-and-go in a single file of walkers against the measured even flow's linear stability),
 `ComplexSystems.PoleGnutellaJudge` (the threshold as a pole on a network without cliques),
 `ComplexSystems.PoleSelectJudge` (the selection rule: the first spanning pole),
+`ComplexSystems.PoleSelect3Judge` (the rule's real test, a third network),
 registered before they were judged (ISS-176).
 -/
 
@@ -215,7 +217,8 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], PoleGnutellaJudge.cQ3),
    ([empiricalResult], PoleSelectJudge.cS1),
    ([empiricalResult], PoleSelectJudge.cS2),
-   ([empiricalResult], PoleSelectJudge.cMargin)]
+   ([empiricalResult], PoleSelectJudge.cMargin),
+   ([empiricalResult], PoleSelect3Judge.cFirstHere)]
 
 #labels ledger
 
@@ -227,7 +230,8 @@ def claims : List Claim :=
     LadderJudge.cL1, LadderJudge.cL2, LadderJudge.cL3,
     PoleJudge.cP1, PoleJudge.cP2, SizeJudge.cG0, SizeJudge.cG1, SizeJudge.cG2,
     RGJudge.cR1, RGJudge.cR2, RGJudge.cR3, RGClockJudge.cT0, RGClockJudge.cT1, RGClockJudge.cT2,
-    RGClockJudge.cT3, TrafficJudge.cP3, CrowdJudge.cW1, CrowdJudge.cW2, CrowdJudge.cW3, PoleGnutellaJudge.cQ1] ++ Papers.P11.claims ++ Papers.P16.claims ++ Papers.P19.claims ++ Papers.P17.claims ++ Papers.P1.claims ++ Papers.P4.claims
+    RGClockJudge.cT3, TrafficJudge.cP3, CrowdJudge.cW1, CrowdJudge.cW2, CrowdJudge.cW3, PoleGnutellaJudge.cQ1,
+    PoleSelect3Judge.cS3, PoleSelect3Judge.cS4] ++ Papers.P11.claims ++ Papers.P16.claims ++ Papers.P19.claims ++ Papers.P17.claims ++ Papers.P1.claims ++ Papers.P4.claims
 
 #status claims
 

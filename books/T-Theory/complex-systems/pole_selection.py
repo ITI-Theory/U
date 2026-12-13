@@ -20,8 +20,11 @@ from scipy.sparse.linalg import eigs
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pole_network as pn  # noqa: E402
 
-OUT = pn.U / "TTLib" / "Books" / "ComplexSystems" / "PoleSelect.lean"
-NETS = [("grqc", "ca-GrQc.txt.gz"), ("gnutella", "p2p-Gnutella08.txt.gz")]
+# the two networks of the rule (registered 2d83d02d), or the third, its real test (argument oregon; fd61e226)
+THIRD = len(sys.argv) > 1 and sys.argv[1] == "oregon"
+NAME = "PoleSelect3" if THIRD else "PoleSelect"
+OUT = pn.U / "TTLib" / "Books" / "ComplexSystems" / f"{NAME}.lean"
+NETS = [("oregon", "oregon1_010331.txt.gz")] if THIRD else [("grqc", "ca-GrQc.txt.gz"), ("gnutella", "p2p-Gnutella08.txt.gz")]
 
 
 def poles(a, k=50):
@@ -67,14 +70,14 @@ Authors: Alistair Johnson
 /-!
 # Complex Systems: the pole selection rule, its record (ISS-176), written by books/T-Theory/complex-systems/pole_selection.py on {datetime.date.today()}
 
-Per network (ca-GrQc, p2p-Gnutella08): its name, N, 1/lambda_B (the first pole) and 1/lambda_s (the first real pole
+Per network ({'oregon1_010331' if THIRD else 'ca-GrQc, p2p-Gnutella08'}): its name, N, 1/lambda_B (the first pole) and 1/lambda_s (the first real pole
 of the non-backtracking matrix whose eigenvector's node marginal has participation at least 0.05 N; 0 if none among
 the 50 of largest real part), in ten-thousandths, and that pole's participation. Registered before any eigenvector
-beyond the first was computed (ISSUES.md, ISS-176, commit 2d83d02d); judged in `PoleSelectJudge`. Generated: do not
+beyond the first was computed (ISSUES.md, ISS-176, commit {'fd61e226' if THIRD else '2d83d02d'}); judged in `{NAME}Judge`. Generated: do not
 edit.
 -/
 
-namespace TTLib.Books.ComplexSystems.PoleSelect
+namespace TTLib.Books.ComplexSystems.{NAME}
 
 /-- One network: its name, N, the first pole's threshold, the spanning pole's threshold, its participation. -/
 structure Net where
@@ -88,7 +91,7 @@ structure Net where
 def nets : List Net :=
   [{body.lstrip()}]
 
-end TTLib.Books.ComplexSystems.PoleSelect
+end TTLib.Books.ComplexSystems.{NAME}
 '''
     OUT.write_text(lean, encoding="utf-8", newline="\n")
     print("wrote", OUT)

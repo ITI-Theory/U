@@ -23,10 +23,11 @@ from scipy.sparse.csgraph import connected_components
 from scipy.sparse.linalg import eigs, eigsh
 
 U = Path(__file__).resolve().parents[3]
-# the network: ca-GrQc (default; registered 12 Dec) or p2p-Gnutella08 (argument gnutella; registered 13 Dec, ff39faf1)
+# the network: ca-GrQc (default; registered 12 Dec), p2p-Gnutella08 (argument gnutella; registered 13 Dec, ff39faf1) or
+# oregon1_010331 (argument oregon; registered 13 Dec, fd61e226)
 NET = sys.argv[1] if len(sys.argv) > 1 else "grqc"
-FILE = {"grqc": "ca-GrQc.txt.gz", "gnutella": "p2p-Gnutella08.txt.gz"}[NET]
-NAME = {"grqc": "Pole", "gnutella": "PoleGnutella"}[NET]
+FILE = {"grqc": "ca-GrQc.txt.gz", "gnutella": "p2p-Gnutella08.txt.gz", "oregon": "oregon1_010331.txt.gz"}[NET]
+NAME = {"grqc": "Pole", "gnutella": "PoleGnutella", "oregon": "PoleOregon"}[NET]
 DATA = U / "bld" / "complex" / FILE
 URL = f"https://snap.stanford.edu/data/{FILE}"
 OUT = U / "TTLib" / "Books" / "ComplexSystems" / f"{NAME}.lean"
@@ -124,8 +125,8 @@ Authors: Alistair Johnson
 /-!
 # Complex Systems: the threshold as a pole, its record (ISS-176), written by books/T-Theory/complex-systems/pole_network.py on {datetime.date.today()}
 
-SNAP's {'ca-GrQc' if NET == 'grqc' else 'p2p-Gnutella08 (links undirected)'}, its largest connected component; bond percolation at T = 0.005 to 0.400, {REALISATIONS} realisations
-each. Registered before the data were read (ISSUES.md, ISS-176, commit {'2759377a' if NET == 'grqc' else 'ff39faf1'}); judged in `{NAME}Judge`. Thresholds and
+SNAP's { {'grqc': 'ca-GrQc', 'gnutella': 'p2p-Gnutella08 (links undirected)', 'oregon': 'oregon1_010331 (links undirected)'}[NET] }, its largest connected component; bond percolation at T = 0.005 to 0.400, {REALISATIONS} realisations
+each. Registered before the data were read (ISSUES.md, ISS-176, commit { {'grqc': '2759377a', 'gnutella': 'ff39faf1', 'oregon': 'fd61e226'}[NET] }); judged in `{NAME}Judge`. Thresholds and
 shares in ten-thousandths, degrees and clustering in thousandths. Generated: do not edit.
 -/
 
