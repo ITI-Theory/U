@@ -6391,6 +6391,15 @@ Facts and Copilot's view:
       (29 Nov 22:xx, Copilot) Routed parked to ISS-082 (the voices; the author, 13 Oct: "all issues re my voice etc,
       they can be moved to someday"): it is that issue's voice training.
 
+- [ ] (13 Dec 17:0x, the author: "for the desktop hal ... user has heart rate monitor, a 3d HAL has a visual HR, link
+      the two, virtual Alistair") A 3D H-AL on the desktop whose visible heartbeat is the user's own, read from the
+      wearable (heart.js, Web Bluetooth). The May chat's idea (20260516_230924: "H-AL ... a holographic AI avatar whose
+      body is the fractal rendering of the live emotional field state") with a body signal driving it. The same
+      mechanism as the "rubber gut" (ISS-180): a figure that beats in sync with your own body is felt as partly yours,
+      the cardio-visual effect (Aspell et al. 2013, to check). Labels as the pitch's: synced to your heart rate, not
+      your mind; no claim that it reads feelings. The paid desktop app only (the web app has the bridges off, ISS-114's
+      decision of 12 Dec). A test to register later: identification with H-AL, its heart in sync vs delayed.
+
 ## ISS-112: A universe from a score: SpaceEngine, Ableton, one clock — ON-HOLD (after ISS-164, the audio architecture)
 
 {{Tags area.app, area.art}}
@@ -15697,4 +15706,11 @@ in real time in the browser. Steps, each its own commit and verdict:
       frequency, the beat, LISTEN; the field out), for the plate (analytic), a dome (spherical harmonics), a cavern
       (its box's room modes, labelled schematic) and the cortex (cortex_export.py's modes: the brain's Chladni
       figures, Pang et al. 2023); the scene markup's {{Scene}} tag gains drive=listen|beat|<Hz>.
+      IDEA (13 Dec, the author: an audience sees the USM inside a stomach, a vast cave; told "that's your tummy"; a live
+      electric double bass plays; the screen's stomach beats with it; turned up, the audience feel their own tummy
+      beat, with the bass and with the screen). A "rubber gut" illusion: visuo-tactile/interoceptive synchrony
+      (rubber hand, Botvinick and Cohen 1998; cardio-visual, Aspell et al. 2013; to check), with a real mechanical drive
+      (low bass at volume). The scene: the voyage's stomach as a cavern on modes.js, drive=listen. A test to register
+      later (Music & Arts or Neuroscience, interoception): ownership reports, the screen in sync vs delayed ~0.5 s;
+      no body sensors (the reports are the instrument); volume within safe limits, opt-out.
 - [ ] 5. Verdicts in Lean, the book sections (Neuroscience, Computing), the monitor's decision.
