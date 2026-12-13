@@ -6561,7 +6561,7 @@ question again; small edits trigger none.
 | Computer Science | 20,600 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2, FM-HN against the modern network; The Tools as Languages (CSLib, 13 Dec); the working model's cost measured (W9, 13 Dec); Information and Complexity (Lempel-Ziv: Z1, Z4 refuted, 13 Dec); 30k next |
 | Neuroscience | 21,800 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180, steps 1-4c: rhythms, memory 100/100 on 256 parcels, the eyes open, the folded sheet, the browser); Five Ways of Being Inside (13 Dec); 30k next |
 | Clinical Psychology | 18,400 | 0 | (the Trauma volume) kick-off 13 Dec (ISS-176): EMDR load-and-restore (pre-verbal, C-PTSD, DBR arms) in the memory network; the return of fear; polyvagal positive with its limits (Porges 2025), in Lean |
-| Psychiatry and ASD | 17,200 | 7 | kick-off 13 Dec (ISS-176): double empathy on open data (fallback: the ballroom mechanism), E/I balance and the EEG slope, framed as difference; contested theories in Lean |
+| Psychiatry and ASD | 17,800 | 7 | kick-off 13 Dec (ISS-176): double empathy on open data (fallback: the ballroom mechanism), E/I balance and the EEG slope, framed as difference; contested theories in Lean |
 | Music and Arts | 16,900 | 5 | kick-off 13 Dec: tests on BRECVEMA as dynamics and composition as attractor traversal (the author's two musts), more if possible, both in the DSL; the 71 chat threads swept |
 | Social Science | 17,500 | 6 | kick-off 13 Dec: tests on language and conventions (the author's most important) and non-verbal communication; both theories in the DSL |
 | Law | 17,700 | 6 | kick-off 13 Dec: law from OpenCyc (opencyc/OpenCycNative) trimmed to a T-T subset; von Hirsch's proportionality in the DSL; real sentencing scales plugged in and checked |
@@ -15246,8 +15246,13 @@ as for every document. One book first, read by the author, then the rest.
       in at least two thirds of the dyads the observed synchrony exceeds its shuffled null. DE1 (double empathy: a
       mismatch, not a deficit): the mixed dyads' median below both matched groups' medians. DE2 (the deficit account's
       rival prediction): the autistic-autistic dyads' median the lowest of the three. Script
-      books/T-Theory/psychiatry-asd/double_empathy.py writes TTLib/Books/PsychiatryAsd/DoubleEmpathy.lean; the judge
+      books/T-Theory/psychiatry-asd/double_empathy.py writes TTLib/Books/PsychiatryASD/DoubleEmpathy.lean; the judge
       DoubleEmpathyJudge.lean.
+      (13 Dec 23:4x, Copilot) Judged (DoubleEmpathyJudge.lean): DE0 HOLDS (observed above the shuffled null in 32 of 32);
+      DE1 REFUTED (the mixed median 0.107 below the autistic pairs' 0.110, above the non-autistic 0.093); DE2 REFUTED
+      (the autistic pairs the highest). What holds (not registered): autistic > mixed > non-autistic, small against the
+      spread. Book: "Double empathy, tested" (Operator Language for Psychiatry), three paragraphs and a ledger row;
+      sources on Crossref (Milton 2012, Crompton 2020, the preprint 10.31234/osf.io/74zqp_v1).
       BLOCKED (14 Dec 00:1x, no data seen): ds008763 is restricted on OpenNeuro despite its CC0 licence (the S3 objects
       and the API refuse downloads; the author's account has no access: "no access"). The backup, RIKEN's resting EEG
       with autistic-like traits (OSF 29qb5, Sase and Kitajo), is CC BY-NC-ND 4.0: excluded for a sold release without
