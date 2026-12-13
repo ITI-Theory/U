@@ -6564,7 +6564,7 @@ question again; small edits trigger none.
 | Psychiatry and ASD | 17,200 | 7 | kick-off 13 Dec (ISS-176): double empathy on open data (fallback: the ballroom mechanism), E/I balance and the EEG slope, framed as difference; contested theories in Lean |
 | Music and Arts | 16,900 | 5 | kick-off 13 Dec: tests on BRECVEMA as dynamics and composition as attractor traversal (the author's two musts), more if possible, both in the DSL; the 71 chat threads swept |
 | Social Science | 17,500 | 6 | kick-off 13 Dec: tests on language and conventions (the author's most important) and non-verbal communication; both theories in the DSL |
-| Law | 17,700 | 6 | |
+| Law | 17,700 | 6 | kick-off 13 Dec: law from OpenCyc (opencyc/OpenCycNative) trimmed to a T-T subset; von Hirsch's proportionality in the DSL; real sentencing scales plugged in and checked |
 | PPE | 16,900 | 7 | |
 | Economics | 16,300 | 6 | |
 | Gateway | 12,900 | 3 | last (its frame done) |
@@ -15110,6 +15110,19 @@ as for every document. One book first, read by the author, then the rest.
       DSL as an outside user would (Trauma: polyvagal; Music: BRECVEMA's mechanisms and composition as attractor
       traversal; Social Science: language and conventions, non-verbal communication; Law, PPE, Economics: theirs), each a
       DSL case study, its frictions logged in ISS-141, so the books grow the DSL as they go.
+- [ ] Law, the kick-off (13 Dec 22:05, the author: "way out on the edge of my comfort zone, happy to default ... we now
+      have a pretty good model in lean ... model law, which we will massively already have in opencyc, and trim to a
+      usable T-T subset ... then do the same as the others, by plugging in different laws ... eg ... proportionality in
+      the philosophy of punishment ... a blueprint for a model ... adding value via law book, before we have even done
+      anything"). (1) The law subset from OpenCyc's native Lean (opencyc/OpenCycNative: CriminalAct, Punishment, the
+      human-activities and social-life microtheories), trimmed to what a T-T law model needs (offence, sanction,
+      authority, rule), in TTLib where it belongs (TTLib.Cyc). (2) Von Hirsch, "Proportionality in the Philosophy of
+      Punishment" (Crime and Justice 16, 1992; to verify): ordinal proportionality (parity, rank-ordering, spacing),
+      cardinal proportionality (the anchoring underdetermined), prior record's limited weight, written in the DSL as an
+      outside user would. (3) Laws plugged in, each a registered test: the US Federal Sentencing Guidelines' table
+      (offence level 1-43 by criminal history I-VI; public domain) checked for parity, rank-ordering and spacing, and
+      for the weight of prior record against desert's limit; the UK Sentencing Council's guidelines (Open Government
+      Licence) a second; the licence of each checked first.
 - [ ] Psychiatry and ASD, the kick-off (13 Dec 21:5x, the author). Test 1, double empathy: synchrony set by the pair's
       match, not either person's diagnosis; on an open dataset of interpersonal timing or synchrony with matched and
       mixed pairs (OpenNeuro, OSF; the licence checked before use); if none, the mechanism in the ballroom model
