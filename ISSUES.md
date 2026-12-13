@@ -14938,6 +14938,12 @@ as for every document. One book first, read by the author, then the rest.
       flock, medians 0.62-0.91; the restore arm therefore not run); A2 HOLDS at every share, d = 0 included (from
       disorder medians 0.29-0.44 in 1,000 steps). The asymmetry is history, not bad apples. Book: "A few bad apples".
       Next: how many committed restore a fragmented flock (to register), then a specific case in Law.
+      REGISTERED (13 Dec 16:1x, Copilot, after the bad-apples verdict and because of it; nothing below run). Complex
+      Systems, restoring order. flock_break.py's flock and measure exactly (run(seed, d, c, aligned=False)), from
+      disorder, committed c on 0, 2, ..., 30%, disruptors d = 0 and d = 10%, seeds 0-19 a cell; c_r(d) the least c with
+      median P >= 0.5. R0, a check: at d = 0, c = 0 the median stays below 0.5. R1 (a committed minority restores): c_r(0)
+      exists and is at most 10%. R2 (bad apples raise the price): c_r(10) exists and c_r(10) > c_r(0). Script
+      flock_restore.py writes TTLib/Books/ComplexSystems/Restore.lean; the judge RestoreJudge.lean.
 - [x] Formal Mathematics, H-AL's re-check (13 Dec 08:xx; answers private, Me/notebooklm/hal-answers/2026-12-13-formal-
       mathematics-recheck-q1/q2.md; source 11fc17a3). Q1: the new chapters accurate. Q2: all eight findings of the review
       dealt with. The weakness it names, no distributional PDE infrastructure, is route 2 (the distributional Green
