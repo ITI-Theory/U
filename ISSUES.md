@@ -14821,6 +14821,19 @@ as for every document. One book first, read by the author, then the rest.
       1/<k> (0.155). N 4,158, edges 13,422, clustering 0.557. A diagnostic after the verdict, labelled so in the book:
       the top six eigenvectors put 98-100% of their weight on about 50 nodes (the large collaborations' cliques): the
       first poles are local; the network's transition is a later pole's. "The Threshold as a Pole", after the flock.
+- [x] Formal Mathematics, H-AL's re-check (13 Dec 08:xx; answers private, Me/notebooklm/hal-answers/2026-12-13-formal-
+      mathematics-recheck-q1/q2.md; source 11fc17a3). Q1: the new chapters accurate. Q2: all eight findings of the review
+      dealt with. The weakness it names, no distributional PDE infrastructure, is route 2 (the distributional Green
+      pair), still open. Its "FieldEquation carries an unconstrained G" was the book's own stale sentence (the
+      three-forms passage, written before 9 Dec), not the code: G is a definition since 9 Dec; the passage now says so.
+- [x] Complex Systems, H-AL's re-check 2 (13 Dec 08:xx; answers private, Me/notebooklm/hal-answers/2026-12-13-complex-
+      systems-recheck2-q1/q2.md; source 38916b31, built before the crowds chapter). Q1: the phantom jam's derivation,
+      the unstable band 1.133 < h < 2.867 and the fold reading accepted. Two wordings, fixed: "a band of headways" was one
+      grid point (h = 1.1; 1.0 did not jam), now said so; "They stay blocks" now "keep their locality, approximately"
+      (the outer birds drift across a cell's edge). Q2: the four earlier items dealt with; the appended papers printed as
+      published with Tested Since is the design, declined. Its five gaps: crowds (chapter written since; its test is
+      next), analytic beta functions, Toner-Tu fields and causal-emergence numbers (Future Work already), multilayer
+      supra-Laplacians (noted, no chapter).
 - [x] Philosophy, the re-check (12 Dec 20:5x; answers private, Me/notebooklm/hal-answers/2026-12-12-philosophy-recheck-
       q1/q2.md; the new PDF is source 89285137): all seven new passages accurate, no overstatement; the last review's
       seven topics "dealt with adequately". Still missing for an expert: T_c's empirical calibration and the Hopfield to
