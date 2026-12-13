@@ -14864,6 +14864,15 @@ as for every document. One book first, read by the author, then the rest.
       1/<k> (0.155). N 4,158, edges 13,422, clustering 0.557. A diagnostic after the verdict, labelled so in the book:
       the top six eigenvectors put 98-100% of their weight on about 50 nodes (the large collaborations' cliques): the
       first poles are local; the network's transition is a later pole's. "The Threshold as a Pole", after the flock.
+      REGISTERED (13 Dec 14:4x, Copilot, before the data are read; the book's Future Work: "test the pole's selection
+      rule above on networks without dense cliques"). Complex Systems, the pole where its assumptions hold. SNAP's
+      p2p-Gnutella08 (a peer-to-peer file-sharing network, 2002; Leskovec, Kleinberg and Faloutsos 2007; Ripeanu,
+      Foster and Iamnitchi 2002), its links taken undirected, self-loops and duplicates dropped, its largest
+      connected component; everything else exactly as P1-P2 on ca-GrQc (pole_network.py, the same T grid, realisations
+      and seed). Q1 (the pole, on a network without cliques): T_sim within 20% of 1/lambda_B. Q2: 1/lambda_B closer to
+      T_sim than 1/lambda_A. Q3, a check on the premise: the clustering coefficient below 0.05. The script
+      pole_network.py with the argument gnutella writes TTLib/Books/ComplexSystems/PoleGnutella.lean; the judge
+      PoleGnutellaJudge.lean.
 - [x] Formal Mathematics, H-AL's re-check (13 Dec 08:xx; answers private, Me/notebooklm/hal-answers/2026-12-13-formal-
       mathematics-recheck-q1/q2.md; source 11fc17a3). Q1: the new chapters accurate. Q2: all eight findings of the review
       dealt with. The weakness it names, no distributional PDE infrastructure, is route 2 (the distributional Green
