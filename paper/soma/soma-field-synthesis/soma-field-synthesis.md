@@ -607,10 +607,14 @@ those bearing on this synthesis:
 
 - **QUANT-EXP-1** (the Physics book, `QuantumJudge`, `ScalingJudge`): with the classical run started where the quantum
   one starts, most classical runs reach the target basin, and on random landscapes of growing size classical dynamics
-  beat the anneal at every size tested. The contrast reported above belonged to the starting states.
+  beat the anneal at every size tested. The contrast reported above belonged to the starting states. And from the
+  Fear state itself, exact classical simulated annealing ends in the Awe-dominant states with probability 0.992,
+  against the anneal's 0.408 (the Computer Science book, `AnnealJudge`): thermal activation crosses the barrier.
 - **Thresholds and poles** (the Complex Systems book, `EarlyWarningJudge`, `PoleJudge`): Greenland's abrupt warmings
   showed no critical slowing (noise-induced crossings); a network's outbreak threshold was not its propagator's first
-  pole but a later one whose mode spans the network.
+  pole but a later one whose mode spans the network. On a ring road, where every mode spans the system, the
+  phantom jam appears exactly where the first pole crosses (`TrafficJudge`), with a thin fold beside it for large
+  kicks: the pole reading holds where the first mode is global.
 
 # Data and Code Availability
 

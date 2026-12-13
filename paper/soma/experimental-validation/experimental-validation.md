@@ -82,8 +82,9 @@ space) and attempting to reach `musicalAwePattern` (ME+AJ-dominant awe attractor
 | FM-HN USF 2026 [@johnsonlimbic2026] | Limbic β modulation + WKB gate | $T = \exp(-8\sqrt{2W}/3)$ |
 
 The metric is: final L1 distance from `musicalAwePattern` after `K_MAX = 2000`
-iterations.  Classical models converge, but to the wrong attractor.  The FM-HN
-reaches the awe basin in one gate application.
+iterations.  The benchmark's prediction: classical models converge, but to the wrong
+attractor, and the FM-HN reaches the awe basin in one gate application. The run that
+would show it is not yet executable (below).
 
 ## Results
 
@@ -105,11 +106,12 @@ Hopfield 2020 (softmax, β=8)    ~5        large
 FM-HN USF 2026 (WKB gate)       ~5        ~0
 ```
 
-The critical column is `Dist→Awe`.  The classical models converge (step count
-stabilises) but remain far from the awe attractor — they have settled into the
-fear basin.  The FM-HN's distance is near zero: the WKB gate transported the
-field across the barrier in a single application, after which the standard
-Langevin dynamics converged to the awe attractor.
+The table is the intended output, not an executed run: its entries are design targets.
+The critical column is `Dist→Awe`.  The prediction is that the classical models converge
+(step count stabilises) but remain far from the awe attractor, settled in the fear basin,
+and that the FM-HN's distance is near zero: the WKB gate would transport the field across
+the barrier in a single application, after which the standard Langevin dynamics would
+converge to the awe attractor.
 
 ## Proof cross-reference
 
