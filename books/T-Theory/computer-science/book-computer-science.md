@@ -254,6 +254,37 @@ The paper's theorem is untouched, and its reading changes. $N^2 < NK$ when $K > 
 | For the swarm kernel $e^{-d}$ the block between well-separated agent clusters has numerical rank 28 to 38 from 64 to 4,096 agents a side (H1); between touching clusters 43 to 328 (H2); cut to its rank the block reproduces its product to $2.2\times10^{-6}$ (H3). | `simulated` | `ComputerScience.KernelRankJudge` |
 | Compressed hierarchically, the propagator step costs about $rN\log N$, not $N^2$, and beats message passing once $K$ exceeds a few hundred rounds. | `derived-under-assumptions` | this chapter; Greengard and Rokhlin 1987; Hackbusch 1999 |
 
+# Information and Complexity
+
+Two branches of computer science have stood behind this volume without being named. Computational complexity theory asks what a computation costs as its input grows; the chapters on the swarm propagator and the working model's cost are exercises in it, and their lesson, that the cost is set by what a method represents rather than by what a problem needs, is a complexity-theoretic one. Information theory asks how much a signal says. That one the volume has not yet used, and the programme's language invites it. A field held in one coherent mode is, in information-theoretic terms, redundant: knowing one part tells you much about the rest. A field whose modes are independent says more and compresses less. If the programme's picture of a percept as an ordered mode is right, ordered states should be compressible ones.
+
+The ideal measure of how much a sequence says is its Kolmogorov complexity, the length of the shortest program that prints it, and it is uncomputable. What can be computed is an upper bound from a particular compressor. Lempel and Ziv's 1976 complexity counts the new phrases met when a sequence is read from left to right, each phrase the shortest string not seen before [@lempel1976complexity]; normalised by its value for a random sequence of the same length, it is near one for noise and near zero for a repeating pattern. Kaspar and Schuster gave the algorithm used everywhere since, twenty lines with no tables [@kaspar1987easily]. It has been used widely on the brain's signals; it falls, for example, under general anaesthesia [@schartner2015complexity], a state in which slow large-scale rhythms dominate. The working model gives the measure a sharper question: the alpha rhythm is a coherent mode of the cortex-thalamus loop, strongest with the eyes closed; opening the eyes weakens it. Does the eyes-open signal become less compressible, in the data and in the model?
+
+## The test
+
+It was registered before any code (ISSUES.md, ISS-176). The data are the thirty subjects of the Neuroscience volume's alpha chapter, PhysioNet's EEG Motor Movement/Imagery recordings, one minute with the eyes open and one closed, at the occipital electrode, 160 samples a second. Each minute was binarised at its median, the simplest choice and the commonest, and its Lempel-Ziv complexity computed. The model is the working model's flat sheet, with the median of the thirty fits, run with the eyes closed and with the eyes-open setting the Neuroscience volume fitted to these same subjects, resampled to the data's rate. Z1, the data: opening the eyes raises the complexity in at least twenty of the thirty. Z2, the model: it does in the model. Z3, a check that the model is in the data's world at all: its eyes-closed complexity lies within the subjects' range.
+
+## What came back
+
+Z2 and Z3 hold; Z1 fails. The model behaves as the reading predicts: 0.725 with the eyes closed, 0.769 with them open, and the closed value inside the subjects' range of 0.375 to 0.766. The data do not: opening the eyes raised the complexity in fourteen subjects and lowered it in sixteen, no direction at all (`ComputerScience.Lz`, `ComputerScience.LzJudge`). `empirical-result`
+
+A diagnostic after the verdict, labelled as such, finds where the effect hides. Filtered to the band from 1 to 40 Hz, where the rhythms live and where the volume's spectral chapters work, the same minutes give a rise in twenty subjects of thirty, exactly the registered bar. The raw minutes carry slow drifts and, with the eyes open, the large slow swings of eye movements, and a slow wave binarised at its median is a long run of ones and then of zeros: highly compressible. With the eyes open the alpha rhythm loses regularity and the eye movements add it back, and the median binarisation weighs the slow part heavily. The registered measure was the textbook one, and on raw scalp signals the textbook measure mixes the two. The filtered result was found after looking, so it is a hypothesis for the next registration, not a pass. `empirical-result`
+
+## What it means
+
+For the programme the result is a useful kind of failure. The direction its picture predicts appears in the model and, after the fact, in the band where the model lives; it does not appear in the raw signal, because a real head contains sources the model does not, and they carry information of their own. That is the general position of the working model: it is a cortex and a thalamus, not a face with eyes that move. Information-theoretic measures are honest about this in a way spectra are not, because they count every regularity, wanted or not. For computing the lesson is the one the volume keeps returning to: a measure is a choice of representation, and the choice decides what it sees. Compressibility is a good proxy for order only once the signal has been reduced to the order one means `interpretive`.
+
+The programme's other uses of information theory are still to come and should be registered when they are made: the mutual information between the body's signals and the field's state, which would make "the bracelet syncs the model to you" a measurable claim; the entropy of the limbic layer's heat, which in the field-modulated Hopfield network is literally a temperature; and the information a ledger row carries, which TTLib's census already counts in a cruder way `open-hypothesis`.
+
+## Ledger
+
+| Claim | Label | Source |
+|---|---|---|
+| An ordered field mode is redundant, so ordered states should compress; Lempel-Ziv complexity is a computable bound on how much a signal says. | `interpretive` | This chapter |
+| On raw one-minute EEG at Oz, opening the eyes raises Lempel-Ziv complexity in 14 of 30 subjects: no direction (Z1 refuted). | `empirical-result` | `ComputerScience.LzJudge` |
+| The working model's flat sheet is more complex with the eyes-open setting (0.769 against 0.725; Z2), its closed value within the subjects' range (Z3). | `simulated` | `ComputerScience.LzJudge` |
+| Filtered to 1-40 Hz, the rise appears in 20 of 30 subjects (a diagnostic after the verdict, to be registered). | `empirical-result` | ISS-176 |
+
 # Lean, Operator Data Architecture, and Sherlock
 
 Lean is a proof assistant, not a laboratory. Its kernel checks whether a term inhabits a type under the definitions, imports, and axioms in scope [@leanprover2021]. This is exactly what computer scientists should want from it, and no more. When the repository contains `theorem consciousness_dichotomy (φ) : isPreconscious φ ∨ isConscious φ`, Lean checks that the theorem follows from `lt_or_ge` over real numbers after unfolding the definitions. It does not check that a biological organism has a measurable limbic amplitude or that $\sqrt2$ is an empirically calibrated threshold `kernel-verified`.

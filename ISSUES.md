@@ -6558,7 +6558,7 @@ question again; small edits trigger none.
 | Physics | 30,200 | 0 | READY for the author's reading (12 Dec 22:0x: re-check clean, chat sweep done) |
 | Complex Systems | 27,400 | 0 | tests: E, flock, ladder, size, pole x5 (GrQc, Gnutella, the selection rule, Oregon: refuted; message passing), bad apples (A1 refuted), restoring (R1 holds), the ballroom (D0-D3 hold), RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
 | Formal Mathematics | 25,100 | 0 | review triaged; A Verdict in the Kernel (13 Dec: how a registered test is judged); chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
-| Computer Science | 19,400 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2, FM-HN against the modern network; The Tools as Languages (CSLib, 13 Dec); the working model's cost measured (W9, 13 Dec); 30k next |
+| Computer Science | 20,400 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2, FM-HN against the modern network; The Tools as Languages (CSLib, 13 Dec); the working model's cost measured (W9, 13 Dec); Information and Complexity (Lempel-Ziv, Z1 refuted, 13 Dec); 30k next |
 | Neuroscience | 21,400 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180, steps 1-4c: rhythms, memory 100/100 on 256 parcels, the eyes open, the folded sheet, the browser); Five Ways of Being Inside (13 Dec); 30k next |
 | Clinical Psychology | 16,700 | 8 | (the Trauma volume) planned test: EMDR's working-memory account in the memory network (ISS-176) |
 | Psychiatry and ASD | 17,200 | 7 | |
@@ -15326,6 +15326,11 @@ as for every document. One book first, read by the author, then the rest.
       complexity exceeds its eyes-closed. Z3: the model's eyes-closed complexity lies within the subjects' eyes-closed
       range. Script books/T-Theory/computer-science/lz_eeg.py writes TTLib/Books/ComputerScience/Lz.lean; the judge
       LzJudge.lean.
+      (13 Dec 22:1x, Copilot) Judged (LzJudge.lean): Z1 REFUTED (the raw minute: open above closed in 14 of 30); Z2
+      HOLDS (the model 0.769 open, 0.725 closed); Z3 HOLDS (0.725 within 0.375-0.766). Diagnostic after the verdict,
+      labelled so: filtered 1-40 Hz, open above closed in 20 of 30 (the bar exactly); the raw minutes' slow drifts and
+      eye movements compress. To register next (the filtered measure, fixed in advance). Book: "Information and
+      Complexity" (Lempel and Ziv 1976, Kaspar and Schuster 1987, Schartner et al. 2015; DOIs checked on Crossref).
 - [ ] Formal Mathematics (from 12 Dec 21:3x; 13,400 own words, six Reading stubs). The book-gaps step: the chats
       (29 pending threads; the book predates TTLib: federated-to-one, books-as-dts, readable-model and equations are
       TTLib's claims, ledgers and {{Eq}} now, its own open route 5; diagnosis-proof to the clinical books; the rest
