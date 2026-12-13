@@ -52,6 +52,14 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   them (check:settings); trauma-well and limbic-heat say what was tested, memory-linewidth new; the valleys' and the way
   up's captions. Scene tags (wanted/partial): heat-or-tunnel, thin-and-wide, afterglow, capacity-cliff,
   fmhn-landscape, eeg-window, five-ways, neuro-atlas. Asked the author: heat out of FREEZE in the mini golf?
+- **13 Dec 10:5x-12:2x (the author: "fix freeze, carry on books"; "do the theory now"; "split between the books, BUT
+  monitor it"):** the valleys' FREEZE has a heat climb over the ridge (check:explorer). Neuroscience: the alpha line
+  and the cortex-thalamus loop (Robinson's model fits, its pole is not the width: N2 refuted); memory in time (DFA:
+  the heart's minutes are a power law's; the alpha amplitude short of its control). ISS-180, the working model: step 1
+  done (TTLib neural-field equations, nine acceptance tests W1-W9 in Lean with thresholds from the records; "A
+  Working Model" in Neuroscience, its cost in Computing). Next: step 2, the flat periodic sheet (W8, then W1-W5).
+  ISS-141's external datasets checked: open ones are Computing's (modern Hopfield, BiqMac, QUANT-EXP-1 scaled) and
+  Music's (Cowen's 13 dimensions).
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
