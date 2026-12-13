@@ -38,6 +38,13 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   crowd test on public data (Juelich BaSiGo single file, six runs): the measured optimal-velocity model does not place
   stop-and-go (pooled sensitivity negative; W1, W2 refuted, W3 holds); the onset is sharp (0.56-0.51 m headway) and
   the stops travel backwards; next registration the full velocity difference model. Then 30k for all four.
+- **13 Dec 09:0x-10:3x (the author: "carry on", yes to the cold `--new`):** the cold account's fresh conversation is
+  rejected too: not size but its daily chat quota (about 60 asks since 18:15 yesterday); retry Penrose 30-34 this
+  evening. Computer Science, the tall thin barrier (Farhi's spike): quantum beats heat by far on a thin spike, but a
+  classical spin following the averaged energy crosses it too (B1, B2, B4 hold); on a wide spike the quantum gap falls
+  only ~300x (B3 refuted); the quantum paper's Tested Since says so. Neuroscience, the eyes-open slope with specparam:
+  no consistent direction (R1-R3 refuted). CS's Tools as Languages had broken the book's build (a macro named in a
+  code span expands): fixed, HOWTO notes it. All four books build.
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
