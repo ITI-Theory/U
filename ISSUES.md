@@ -14975,6 +14975,16 @@ as for every document. One book first, read by the author, then the rest.
       closed-eye alpha tail can flatten the closed slope (specparam would separate); the assumption "eyes open = more
       aroused" may be the weak link: next, one state against a measured arousal (heart rate, skin conductance).
       Book: "The Temperature With the Eyes Open".
+      REGISTERED (13 Dec 10:0x, Copilot, before any code is written; the chapter's own next step: "specparam would
+      separate them", "and of more channels than one"). Neuroscience, the eyes-open slope with the spectrum
+      parameterised. The same 30 subjects, runs 1 (open) and 2 (closed), the same Welch spectra (4 s Hann, 2 s overlap).
+      specparam as released (fooof 1.1.1; Donoghue et al. 2020): 2-40 Hz, aperiodic mode fixed, peak widths 1-8 Hz, at
+      most 6 peaks, minimum peak height 0.1, other settings default. R1 (the programme's reading, retested): the
+      aperiodic exponent smaller (flatter) with the eyes open at Oz in at least 20 of 30 subjects. R2 (the same, over
+      the occipito-parietal set O1, Oz, O2, PO7, PO3, POz, PO4, PO8, the exponent averaged over the eight): at least 20
+      of 30. R3, a check on the fits: R^2 at least 0.95 at Oz in at least 54 of the 60 subject-runs. The script
+      books/T-Theory/neuroscience/eeg_specparam.py writes TTLib/Books/Neuroscience/Aperiodic.lean; the verdicts Lean's
+      (AperiodicJudge.lean); a failed one reported as failed.
 - [x] Computer Science, H-AL's review (13 Dec 05:5x; answers private, Me/notebooklm/hal-answers/2026-12-13-computer-
       science-q1..q4.md; source 5bc3fc2b). Q1: The Stronger Baseline accurate and disciplined; findings checked: the
       synthesis paper's Tested Since lacked the stronger baseline: added (and the phantom jam, so the poles bullet says
