@@ -9,7 +9,8 @@
 // barrier tunnelling (WKB; QUANT-EXP-1 is a simulation: an open hypothesis; tested since, ISS-176: on its landscape
 // heat crosses the ridge far more often than the quantum anneal, TTLib ComputerScience.AnnealJudge, and tunnelling
 // beats heat only on thin barriers a classical spin also crosses, SpikeJudge; the card lists the verdicts from
-// registry/model.yaml's trauma-well). Every path has two
+// registry/model.yaml's trauma-well), and a CLIMB over the ridge that heat opens (the author, 13 Dec: "fix freeze";
+// shut when cold, wider than the tunnel when warm, as the stronger baseline found). Every path has two
 // lanes, one each way, of different widths: easy into FREEZE, hard out. Φ heats the field: the
 // ball hops more. THE WORRY BALLS (author): ghosts that run imagined paths; they never move the
 // real ball, but their pull is felt (BRECVEMA's V, visual imagery: an endogenous source,
@@ -49,12 +50,21 @@ export const PATHS = [
   ['FLIGHT', 'FREEZE', 'slide', 0.6, 0.06],
   ['FREEZE', 'SAFE', 'bridge', 0.5, 0.0],       // out of FREEZE: only with the resource
   ['FREEZE', 'AWE', 'tunnel', 0.12, 0.0],       // fear to awe by tunnelling (simulated, open; heat does better: AnnealJudge)
+  ['FREEZE', 'AWE', 'climb', 0.5, 0.0],         // fear to awe by heat, over the ridge: open with Phi (AnnealJudge)
   ['FIGHT', 'AWE', 'wire', 0.06, 0.15],         // the cold classical crossing: almost never (a warm one, often: AnnealJudge)
   ['AWE', 'GRIEF', 'fairway', 0.45, 0.1],       // "awe opens grief" (Movie.lean, +0.30)
   ['GRIEF', 'SAFE', 'wire', 0.2, 0.05],         // the slow way home; grief lingers
   ['AWE', 'SAFE', 'wire', 0.25, 0.04],
 ];
 const PULL_TO = new Set(['FIGHT', 'FREEZE', 'GRIEF']);   // where worries tend to run
+
+// How likely the ball takes a way, given its width and the heat Phi (0..1): a CLIMB is an Arrhenius crossing, its
+// weight falling as exp(-4 (1 - Phi)), shut when cold and full when hot; the tunnel is half-weighted (a rarer way);
+// every other way keeps its width.
+export function wayWeight(type, w, phi) {
+  if (type === 'climb') return w * Math.exp(-4 * (1 - Math.max(0, Math.min(1, phi))));
+  return w * (type === 'tunnel' ? 0.5 : 1);
+}
 
 function rand(seed) {
   let s = seed >>> 0;
@@ -166,6 +176,7 @@ export function buildGolf({ layout = 'flat', ground: withGround = true } = {}) {
     wire: { color: '#ff7ad9', tube: () => 0.025, opacity: 0.95 },
     bridge: { color: '#ffd166', tube: () => 0.09, opacity: 0.9 },
     tunnel: { color: '#a78bfa', tube: () => 0.06, opacity: 0.7 },
+    climb: { color: '#ff9f43', tube: () => 0.05, opacity: 0.8 },
   };
   const lanes = [];
   const up = new THREE.Vector3(0, 1, 0);
@@ -179,6 +190,7 @@ export function buildGolf({ layout = 'flat', ground: withGround = true } = {}) {
       const crossesRidge = chess && (A.z - RIDGE.z) * (B.z - RIDGE.z) < 0;
       if (type === 'tunnel') mid.y = chess ? (A.y + B.y) / 2 : Math.min(A.y, B.y) - 3.2;
       else if (type === 'bridge') mid.y = Math.max(A.y, B.y) + (chess ? 2 : 3.2);
+      else if (type === 'climb') mid.y = RIDGE.top + (chess ? 1.8 : 2.4);   // up over the ridge itself
       else if (crossesRidge) mid.y = RIDGE.top + 1.2;   // over the ridge: up first, the barrier
       else if (type === 'wire') mid.y = Math.max(A.y, B.y) + 1.6;
       else mid.y += type === 'slide' ? 0.4 : 0.8;
@@ -235,7 +247,7 @@ export function buildGolf({ layout = 'flat', ground: withGround = true } = {}) {
   function pickLane(id, s, kick = false) {
     const opts = out(id, s.resource);
     if (!opts.length) return null;
-    const ws = opts.map(l => l.w * (l.type === 'tunnel' ? 0.5 : 1) * (1 + 0.6 * pull(l.to)) * (kick && PULL_TO.has(l.to) ? 1.3 : 1));
+    const ws = opts.map(l => wayWeight(l.type, l.w, s.phi ?? 0.5) * (1 + 0.6 * pull(l.to)) * (kick && PULL_TO.has(l.to) ? 1.3 : 1));
     let r = rnd() * ws.reduce((a, b) => a + b, 0);
     for (let k = 0; k < opts.length; k++) { r -= ws[k]; if (r <= 0) return opts[k]; }
     return opts[opts.length - 1];
@@ -321,6 +333,7 @@ export function buildGolf({ layout = 'flat', ground: withGround = true } = {}) {
         l.dots.instanceMatrix.needsUpdate = true;
         if (l.type === 'bridge') l.mesh.material.opacity = s.resource ? 0.95 : 0.12;
         if (l.type === 'tunnel') l.mesh.material.opacity = 0.45 + 0.25 * Math.sin(clock * 2 + l.phase * 6);
+        if (l.type === 'climb') l.mesh.material.opacity = 0.08 + 0.85 * wayWeight('climb', 1, phi);   // glows as it opens
       }
       for (const [id, h] of Object.entries(holes)) {
         const here = !real.lane && real.at === id;

@@ -33,6 +33,7 @@ import { createSomaLoop } from '../somaloop.js';
 import { BARRIERS, transmission, exponent } from '../barrier.js';
 import { greenProfiles } from '../questions.js';
 import { createThread, topicOf } from '../mother-thread.js';
+import { PATHS, wayWeight } from '../minigolf3d.js';
 
 // the River Film score, parsed by hand from its keyframes (no YAML parser in the check)
 const scoreText = readFileSync(new URL('../../../../../registry/scores/river-film.yaml', import.meta.url), 'utf8');
@@ -358,6 +359,14 @@ const checks = [
   for (let r = 0; r < 20; r++) { if (run(0, false, 400) === 0) calm++; if (run(0.9, true, 1200) > 0) hot++; }
   checks.push(['the mind: calm, no burst (the state stays in FREEZE)', calm / 20, 0.95, 1]);
   checks.push(['the mind: hot with the resource, the state crosses (a burst)', hot / 20, 0.8, 1]);
+}
+// THE VALLEYS (the author, 13 Dec: "fix freeze"): out of FREEZE, without the resource, heat opens a climb over the ridge;
+// cold, the tunnel is likelier than the climb; warm, the climb is (the stronger baseline, AnnealJudge)
+{
+  const fromFreeze = (to, type) => PATHS.find(([a, b, t]) => a === 'FREEZE' && b === to && t === type)?.[3] ?? 0;
+  const climb = phi => wayWeight('climb', fromFreeze('AWE', 'climb'), phi), tunnel = phi => wayWeight('tunnel', fromFreeze('AWE', 'tunnel'), phi);
+  checks.push(['the valleys: cold, the climb out of FREEZE is shut (below the tunnel)', climb(0.1) < tunnel(0.1) ? 1 : 0, 1, 1]);
+  checks.push(['the valleys: warm, heat climbs out of FREEZE more often than the tunnel', climb(0.8) > 2 * tunnel(0.8) ? 1 : 0, 1, 1]);
 }
 // CLIENT (ISS-052): with a client the stereo depth is capped, the slider's own setting kept
 {
