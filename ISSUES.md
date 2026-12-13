@@ -6555,8 +6555,8 @@ question again; small edits trigger none.
 | Geophysics | 30,600 | 0 | READY for the author's reading (12 Dec); C2 judged since (20:4x) |
 | Philosophy | 95,000 | 0 | READY for the author's reading (12 Dec 21:0x: review, re-check, chat sweep done) |
 | Physics | 30,200 | 0 | READY for the author's reading (12 Dec 22:0x: re-check clean, chat sweep done) |
-| Complex Systems | 16,500 | 0 | tests done (E, flock, ladder); gates, H-AL review next |
-| Formal Mathematics | 14,400 | 6 | |
+| Complex Systems | 21,300 | 0 | tests done (E, flock, ladder, size, pole, RG and RG on its own clock); H-AL review triaged; traffic and crowds chapters, 30k, re-check next |
+| Formal Mathematics | 22,000 | 6 | kernel census; chapters: the Library, Green pair, Positions and Transitions, Rosetta (CSFT), Winding (13 Dec); Reading stubs, 30k, H-AL review next |
 | Computer Science | 13,600 | 6 | |
 | Neuroscience | 12,300 | 5 | |
 | Clinical Psychology | 16,700 | 8 | |
@@ -14985,8 +14985,9 @@ script that reads one):
 - [ ] docs/agent/board.md and docs/agent/views/*.md: hand data read by sherlock/kanban.py and issue_views.py (the
       kanban's columns, the views' filters). The issues already compile to Lean (Issues.lean, IssueQueries); the board
       and views could be Lean queries over them. The author's call: they are his desk, edited by moving lines.
-- [ ] docs/agent/DIFFERENCES.md (1 Oct, a hand claim ledger) and docs/agent/SOURCES.md (an authority order that
-      predates TTLib): no reference outside docs/; superseded by the TTLib model. To mark .OBSOLETE, the author agreeing.
+- [x] docs/agent/DIFFERENCES.md (1 Oct, a hand claim ledger) and docs/agent/SOURCES.md (an authority order that
+      predates TTLib): no reference outside docs/; superseded by the TTLib model. Marked .OBSOLETE (13 Dec 01:3x, the
+      author: "fully agree with all that"); docs/agent/README.md's index no longer lists them.
 - [ ] docs/TOUR-LANGUAGE.md: the tour language specified in prose, checked by generate.py (Python); the agreed
       `{{Tour}}` DSL compiles to registry/tours in Lean (later, ISS-176 USM notes).
 - Not golden sources: docs/VERIFICATION.md (generated from the model's export), the front doors and guides (BUILD,

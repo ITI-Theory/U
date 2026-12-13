@@ -6,7 +6,15 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Now (12-13 Dec 2026, the evening past midnight: three books ready, the flock renormalised twice, CSFT taken at its word)
+## Now (12-13 Dec 2026, the evening past midnight: three books ready, the flock renormalised twice, CSFT taken at its word, one golden source)
+
+- **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
+  bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
+  Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
+  Left: board/views (the author's desk), Clinical Psychology's label copy, registry/*.yaml's readers. CSLib (v4.33.0)
+  at the next convenient point; lean-vir when the toolchain moves.
+- **Formal Mathematics also:** A Winding Number That Is a Theorem (FieldAxioms' THERAPY-2 made exact on a loop of
+  phases; protection is a barrier; phase slips, thermal as well as quantum).
 
 The author from 18:00 ("sat night and I'm on fire"), on main; Copilot in the foreground, runs in the background.
 
