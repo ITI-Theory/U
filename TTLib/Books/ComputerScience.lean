@@ -11,6 +11,7 @@ import TTLib.Papers.P13
 import TTLib.Papers.P19
 import TTLib.Books.ComputerScience.AnnealJudge
 import TTLib.Books.ComputerScience.CapacityJudge
+import TTLib.Books.ComputerScience.SpikeJudge
 import TTLib.Books.ComputerScience.Tours
 
 /-!
@@ -22,7 +23,8 @@ programme's Lean as stated there (`type_of%`), or to the books' common claims. R
 
 Source: `books/T-Theory/computer-science/book-computer-science.md`. Includes: P19, P12, P4, P3, P1. Its own tests:
 `ComputerScience.AnnealJudge` (QUANT-EXP-1 against exact classical annealing on the same landscape),
-`ComputerScience.CapacityJudge` (temperature near a Hopfield network's capacity), registered
+`ComputerScience.CapacityJudge` (temperature near a Hopfield network's capacity),
+`ComputerScience.SpikeJudge` (the tall thin barrier: quantum adiabatic, thermal and semiclassical crossing), registered
 before it was judged (ISS-176).
 -/
 
@@ -204,13 +206,17 @@ def ledger : List (List Label × Claim) :=
    ([simulated], AnnealJudge.cQ3),
    ([simulated], CapacityJudge.cH1),
    ([simulated], CapacityJudge.cHurts),
-   ([kernelVerified], Tours.cTours)]
+   ([kernelVerified], Tours.cTours),
+   ([simulated], SpikeJudge.cB1),
+   ([simulated], SpikeJudge.cB2),
+   ([simulated], SpikeJudge.cB4),
+   ([simulated], SpikeJudge.cWhatHolds)]
 
 #labels ledger
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ [AnnealJudge.cQ1, CapacityJudge.cH2, CapacityJudge.cH3] ++ Papers.P19.claims ++ Papers.P12.claims ++ Papers.P4.claims ++ Papers.P3.claims ++ Papers.P1.claims
+  ledger.map (·.2) ++ [AnnealJudge.cQ1, CapacityJudge.cH2, CapacityJudge.cH3, SpikeJudge.cB3] ++ Papers.P19.claims ++ Papers.P12.claims ++ Papers.P4.claims ++ Papers.P3.claims ++ Papers.P1.claims
 
 #status claims
 

@@ -15044,6 +15044,13 @@ as for every document. One book first, read by the author, then the rest.
       semiclassical energy has exactly one local minimum at every s and n, so a classical spin following it slowly
       reaches the optimum. The script books/T-Theory/computer-science/spike_barrier.py writes
       TTLib/Books/ComputerScience/Spike.lean; the verdicts Lean's (SpikeJudge.lean); a failed one reported as failed.
+      (13 Dec 09:4x, Copilot) Judged (SpikeJudge.lean): B1, B2, B4 hold; B3 REFUTED. Thin: gap 0.480 (16) to 0.482
+      (512); thermal tau 9.8e2, 2.2e4, 2.7e6, 5.3e9, 7.9e14, 1.0e23 at best T 0.99 down to 0.44; one semiclassical
+      minimum throughout. Wide (width 3 to 23): gap 0.234 to 7.9e-4 (a factor ~300, not 1,024); thermal within 18% of
+      the thin; two semiclassical minima at every n. A fix before the verdict: the hitting time's 0 x inf gave NaN at
+      the lowest temperatures (n = 256); a zero-probability move now adds nothing (method unchanged). Book: "The tall
+      thin barrier, tested", in The Stronger Baseline; the quantum paper's Tested Since gains a bullet. Next rivals on
+      the wide spike: fast (diabatic) spin-vector dynamics, quantum Monte Carlo of the anneal.
 - [ ] Formal Mathematics (from 12 Dec 21:3x; 13,400 own words, six Reading stubs). The book-gaps step: the chats
       (29 pending threads; the book predates TTLib: federated-to-one, books-as-dts, readable-model and equations are
       TTLib's claims, ledgers and {{Eq}} now, its own open route 5; diagnosis-proof to the clinical books; the rest

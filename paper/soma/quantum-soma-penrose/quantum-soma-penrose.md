@@ -427,10 +427,10 @@ item 6 of the limitations sets out, and it is not an advantage over classical op
 
 # Tested Since (December 2026)
 
-The Computer Science book registered the test this paper names as missing (limitations, item 6) before running it,
-and decided it in Lean (`TTLib.Books.ComputerScience.AnnealJudge`):
+The Computer Science book registered the test this paper names as missing (limitations, item 6), and a second on a
+landscape built to separate the two, before running them, and decided them in Lean:
 
-- **The stronger classical rival.** On this paper's own landscape (`experiment_hamiltonian`, the 256 states, the
+- **The stronger classical rival** (`TTLib.Books.ComputerScience.AnnealJudge`). On this paper's own landscape (`experiment_hamiltonian`, the 256 states, the
   Awe-dominant measure), classical simulated annealing, computed exactly as a Markov chain (random-scan single-spin
   Metropolis, 400 sweeps, the temperature lowered linearly to zero) and started in the Fear state, ends in the
   Awe-dominant states with probability 0.992 (from $T_0 = 0.5$), and above the quantum figure from every one of the
@@ -438,6 +438,14 @@ and decided it in Lean (`TTLib.Books.ComputerScience.AnnealJudge`):
   The registered quantum advantage (at least 0.10 above the best classical anneal) is refuted. What remains is what
   item 6 already said: the cold classical run is trapped, and both a thermal and a quantum process cross the barrier;
   on this instance the thermal one crosses it more often.
+- **A landscape that does separate them** (`TTLib.Books.ComputerScience.SpikeJudge`). On Farhi, Goldstone and Gutmann's
+  spike (n bits, cost the Hamming weight plus $\sqrt n$ at $w = n/4$), the quantum adiabatic gap stays at 0.48 from 16
+  to 512 bits while thermal annealing at its best temperature needs from $10^3$ to $10^{23}$ steps. But a spike one
+  weight thin vanishes from the spin-coherent (averaged) energy, so a classical spin following that energy crosses it
+  as well: the advantage is over heat, not over classical computation. On a spike about $\sqrt n$ weights wide the
+  averaged energy has a barrier and the quantum gap still falls only by a factor of about 300 over the same sizes; the
+  registered claim that thinness is what matters is refuted. A barrier that separates quantum from classical crossing
+  must be a barrier in the averaged landscape, and faster classical rivals remain to be computed there.
 
 # Conclusions
 
