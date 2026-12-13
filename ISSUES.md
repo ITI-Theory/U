@@ -14898,6 +14898,21 @@ as for every document. One book first, read by the author, then the rest.
       (median tau_m 0.29 s; range 0.09-0.85 s; none reaches 1 s), E3 holds (median peak 10.2 Hz); all 30 loaded and
       kept. The book: "The Memory in the Alpha Line"; the temporal-dynamics paper gains Tested Since. Next to register:
       the infra-slow band (< 0.1 Hz) on hours-long recordings, where a seconds-to-minutes memory would have to live.
+- [x] Computer Science, H-AL's review (13 Dec 05:5x; answers private, Me/notebooklm/hal-answers/2026-12-13-computer-
+      science-q1..q4.md; source 5bc3fc2b). Q1: The Stronger Baseline accurate and disciplined; findings checked: the
+      synthesis paper's Tested Since lacked the stronger baseline: added (and the phantom jam, so the poles bullet says
+      where the pole holds); the experimental-validation paper's benchmark table read as results: labelled the intended
+      output, its prose made a prediction; the swarm paper's single-step claim is conditional and its Tested Since
+      already reports consensus_forces_average: declined; jam_resistant's statement is exact, only its name loud:
+      declined. Q2: the editors (apps/vscode, usc-vim), the tour language and OO-as-grammar (the vocative thread) are
+      missing: a chapter "The Tools as Languages" to write (with CSLib's transition systems); the book's Sherlock
+      notes described OpenCyc as the old deep embedding and its build as hours: updated to the native form (28 Nov).
+      Q3: distributed-complexity models (CONGEST/LOCAL) and sparse kernels (FMM), operational semantics and
+      bisimulation (CSLib), executable rational benchmarks, Hopfield capacity (registered: temperature near capacity),
+      BQP and hardware (out of scope; noted), tall-thin barriers (Future Work). Q4: golden nugget = an epistemic
+      software architecture (state, landscape, kernel, source, ledger, renderer; Lean the trusted kernel); its six
+      chapter ideas weighed: the tools-as-languages chapter and the capacity test now; FMM, autograd and drone
+      benchmarks are research programmes for Future Work.
 - [ ] Computer Science (from 13 Dec 01:5x; 13,600 own words, six Reading stubs). The chat sweep: 13 pending threads
       (session file book-sweep-cs-neuro2.txt; private). The book's own ask (Hopfield chapter): "If the model claims
       classical networks fail where FM-HN succeeds, one can test against stronger baselines."
