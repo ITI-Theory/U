@@ -22,6 +22,7 @@ import TTLib.Books.ComplexSystems.CrowdFvdJudge
 import TTLib.Books.ComplexSystems.CrowdCfsmJudge
 import TTLib.Books.ComplexSystems.CrowdAnticipationJudge
 import TTLib.Books.ComplexSystems.CrowdTwoGapJudge
+import TTLib.Books.ComplexSystems.CrowdFoldJudge
 import TTLib.Books.ComplexSystems.PoleGnutellaJudge
 import TTLib.Books.ComplexSystems.PoleSelectJudge
 import TTLib.Books.ComplexSystems.PoleSelect3Judge
@@ -230,6 +231,7 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], CrowdAnticipationJudge.cA2),
    ([empiricalResult], CrowdTwoGapJudge.cB1),
    ([empiricalResult], CrowdTwoGapJudge.cB2),
+   ([simulated], CrowdFoldJudge.cC1),
    ([empiricalResult], PoleGnutellaJudge.cQ2),
    ([empiricalResult], PoleGnutellaJudge.cQ3),
    ([empiricalResult], PoleSelectJudge.cS1),
@@ -260,7 +262,7 @@ def claims : List Claim :=
     PoleJudge.cP1, PoleJudge.cP2, SizeJudge.cG0, SizeJudge.cG1, SizeJudge.cG2,
     RGJudge.cR1, RGJudge.cR2, RGJudge.cR3, RGClockJudge.cT0, RGClockJudge.cT1, RGClockJudge.cT2,
     RGClockJudge.cT3, TrafficJudge.cP3, CrowdJudge.cW1, CrowdJudge.cW2, CrowdJudge.cW3, CrowdFvdJudge.cF1, CrowdFvdJudge.cF2,
-    CrowdFvdJudge.cF3, CrowdCfsmJudge.cCF2, CrowdCfsmJudge.cCF3, PoleGnutellaJudge.cQ1,
+    CrowdFvdJudge.cF3, CrowdCfsmJudge.cCF2, CrowdCfsmJudge.cCF3, CrowdFoldJudge.cC2, PoleGnutellaJudge.cQ1,
     PoleSelect3Judge.cS3, PoleSelect3Judge.cS4, PoleMPJudge.cM1, BreakJudge.cA1, RestoreJudge.cR2] ++ Papers.P11.claims ++ Papers.P16.claims ++ Papers.P19.claims ++ Papers.P17.claims ++ Papers.P1.claims ++ Papers.P4.claims
 
 #status claims

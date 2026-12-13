@@ -14966,6 +14966,10 @@ as for every document. One book first, read by the author, then the rest.
       C1 (stable to small ripples): after the small kick no ring stops and goes. C2 (a fold): after the large kick the
       rings stop and go exactly as observed (N = 52, 55, 59 yes; 15, 30, 47 no) in at least 5 of 6. Script
       crowd_fold.py writes TTLib/Books/ComplexSystems/CrowdFold.lean; judge CrowdFoldJudge.lean.
+      (14 Dec 00:5x, Copilot) Judged: d = 0.4375 m, v0 = 1.16 m/s. C1 HOLDS (no ring stops after the small kick; none
+      ran away). C2 REFUTED (3 of 6: 52, 55, 59 jam 78-86% vs observed 34-37%; 47 jams too (69% vs 2.5%); 15 and 30
+      collide). A fold, placed too sparse and too hard. Next: a smooth stop (speed falling with the gap) instead of a
+      hard one. Book: "The fold, tested".
 - [x] Complex Systems, H-AL's re-check (13 Dec 01:4x; answers private, Me/notebooklm/hal-answers/2026-12-13-complex-
       systems-recheck-q1/q2.md; source 802d12c9). Q2: all five findings of the 12 Dec review dealt with. Q1, triaged:
       (a) "irrelevant ... would do" overstated: reworded (a one-parameter fit's decay, not a flow; what "irrelevant"
