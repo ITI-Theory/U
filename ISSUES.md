@@ -6562,7 +6562,7 @@ question again; small edits trigger none.
 | Neuroscience | 21,600 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180, steps 1-4c: rhythms, memory 100/100 on 256 parcels, the eyes open, the folded sheet, the browser); Five Ways of Being Inside (13 Dec); 30k next |
 | Clinical Psychology | 16,700 | 8 | (the Trauma volume) kick-off 13 Dec (ISS-176): EMDR load-and-restore (pre-verbal, C-PTSD, DBR arms) in the memory network; the return of fear; polyvagal positive with its limits (Porges 2025), in Lean |
 | Psychiatry and ASD | 17,200 | 7 | kick-off 13 Dec (ISS-176): double empathy on open data (fallback: the ballroom mechanism), E/I balance and the EEG slope, framed as difference; contested theories in Lean |
-| Music and Arts | 16,900 | 5 | |
+| Music and Arts | 16,900 | 5 | kick-off 13 Dec: tests on BRECVEMA as dynamics and composition as attractor traversal (the author's two musts), more if possible; the 71 chat threads swept |
 | Social Science | 17,500 | 6 | |
 | Law | 17,700 | 6 | |
 | PPE | 16,900 | 7 | |
@@ -15098,6 +15098,13 @@ as for every document. One book first, read by the author, then the rest.
       neuroception as a map), the critiques as competing claims, the testable predictions judged as usual; "contested"
       then a computed state, claim by claim. For the Trauma volume (polyvagal) and Psychiatry and ASD (E/I balance,
       double empathy).
+      DECIDED (13 Dec 21:57, the author: "ive always wanted to give to a general academic a tool to do lean style
+      modelling, without really knowing lean ... the dsl is the base for that ... by doing polyvagal, we do 2 things: 1, a
+      new insight into PV, and 2, we test our DSL"). Polyvagal theory modelled as a third-party end user would: written
+      only in the DSL (Sherlock's Lean DSL, ISS-141), never raw Lean; every point where an outsider would have to drop
+      into Lean or got stuck logged in ISS-141 as a DSL issue (what the DSL must grow for an academic to use it). The
+      model: the hierarchy of autonomic states, dissolution, neuroception, co-regulation (Porges 2025) as claims; the
+      critiques (Grossman 2023 and others) beside them; the testable predictions judged where data exist.
 - [ ] Psychiatry and ASD, the kick-off (13 Dec 21:5x, the author). Test 1, double empathy: synchrony set by the pair's
       match, not either person's diagnosis; on an open dataset of interpersonal timing or synchrony with matched and
       mixed pairs (OpenNeuro, OSF; the licence checked before use); if none, the mechanism in the ballroom model
