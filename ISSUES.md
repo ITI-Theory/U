@@ -14929,6 +14929,11 @@ as for every document. One book first, read by the author, then the rest.
       forward by 1% of its headway, the last 100 s judged; a runaway reproduces nothing) stops and goes in the same runs
       as observed, at least 5 of 6. Script crowd_cfsm.py writes TTLib/Books/ComplexSystems/CrowdCfsm.lean; judge
       CrowdCfsmJudge.lean.
+      (14 Dec 00:4x, Copilot) Judged (CrowdCfsmJudge.lean): CF1 HOLDS (tau 0.8125 s, correlation 0.759; l 0.33 m,
+      T 0.96 s, v0 1.16 m/s); CF2 REFUTED (V' tau = 0.85 > 1/2: unstable at every N >= 30; 4 of 6, wrong at 30 and 47);
+      CF3 REFUTED (every unstable ring's delayed simulation collides; 1 of 6). Reading (interpretive): the threshold
+      (0.56-0.51 m) lies inside the linear zone; candidates anticipation (several ahead) and the body (a hard stop near
+      0.5 m). Book: "The reaction time, tested".
 - [x] Complex Systems, H-AL's re-check (13 Dec 01:4x; answers private, Me/notebooklm/hal-answers/2026-12-13-complex-
       systems-recheck-q1/q2.md; source 802d12c9). Q2: all five findings of the 12 Dec review dealt with. Q1, triaged:
       (a) "irrelevant ... would do" overstated: reworded (a one-parameter fit's decay, not a flow; what "irrelevant"
