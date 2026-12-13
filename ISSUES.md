@@ -15685,6 +15685,11 @@ in real time in the browser. Steps, each its own commit and verdict:
       0.25 Hz of 4a''s (10.07 Hz). browser_record.py writes TTLib/Books/Neuroscience/BrowserRun.lean; the judge
       BrowserJudge.lean. If W9 fails, the modes (option 1) are registered then. The scene (the author, 16:42: "a glass
       skull"; dance as the whole brain locked to one beat) follows once W9 is judged.
+      AMENDED (13 Dec 17:2x, before any browser code or result): the mesh. Marching cubes at step 2 and quadric
+      decimation both left sliver triangles (lambda_max 1.9e12 and 7e10 per m^2; the RK4 step would have been
+      nanoseconds). Now: 4a''s step-1 surface remeshed by ACVD (pyacvd, MIT: subdivide 2, 25,000 clusters, clean), then
+      every vertex whose lumped mass is under a tenth of the median collapsed into its nearest neighbour, repeated until
+      none is (4 rounds): 24,960 vertices, 672 cm^2, lambda_max 1.69e7. Everything else as registered.
       IDEA (13 Dec, the author's UAT: "equations for caverns, and how they would move when poked, say by music ...
       maybe just api now for scene markup"; not built). Found: cymatics.js has it for a plate (Rayleigh's modes, the
       resonance weights, LISTEN from the microphone; ISS-127, 1 and 3 Dec); the caverns (foam.js) and the voyage's
