@@ -71,6 +71,12 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   and rhythm coexist (W1-W3, W5 hold with six memories stored); W4' fails with memory (58%). Next: what widens a
   valley without runaway (excitation-inhibition balance); separate nonlinearity from memory for W4'; then the folded
   sheet and the browser (W9). Neuroscience 19,700 words.
+- **13 Dec afternoon:** ISS-180 3e (without memory the eyes-open halving holds: the memories hold the rhythm up),
+  3f (the E/I dial: V1, V2 refuted; a diagnostic: the coupling reads the blurred field, through S(u) recall 18/20),
+  3g (coupling through S(u), registered; running). Complex Systems, the poles: Gnutella (Q1 refuted: the first pole
+  sits on hubs), the selection rule "the first spanning pole" (S1, S2 hold, fitted after looking), and its real test
+  on Oregon (S3, S4 refuted: there the first pole is the threshold although localised; the rule is open again).
+  Complex Systems 25,400 words.
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.

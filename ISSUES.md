@@ -6559,7 +6559,7 @@ question again; small edits trigger none.
 | Complex Systems | 25,400 | 0 | tests: E, flock, ladder, size, pole x4 (GrQc, Gnutella, the selection rule, Oregon: refuted), RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
 | Formal Mathematics | 23,500 | 0 | review triaged; chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
 | Computer Science | 18,700 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2, FM-HN against the modern network; The Tools as Languages (CSLib, 13 Dec); 30k next |
-| Neuroscience | 19,700 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180); Five Ways of Being Inside (13 Dec); 30k next |
+| Neuroscience | 20,200 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180, steps 1-3g: rhythms, memory at 74/100, heat's cost); Five Ways of Being Inside (13 Dec); 30k next |
 | Clinical Psychology | 16,700 | 8 | (the Trauma volume) planned test: EMDR's working-memory account in the memory network (ISS-176) |
 | Psychiatry and ASD | 17,200 | 7 | |
 | Music and Arts | 16,900 | 5 | |
@@ -15558,6 +15558,12 @@ in real time in the browser. Steps, each its own commit and verdict:
       source if it passes, its wording if not); kappa by 3d's margin rule on the grid 2, 4, 8, 16, 32, 64; W6, W7 as
       before (100 trials each); coexistence (W1, W2, W3, W5) and W4' (the data's eyes-open setting) as in 3d. The
       script sheet_memory.py, mode g, writes TTLib/Books/Neuroscience/MemoryRunG.lean; the judge MemoryGJudge.lean.
+      (13 Dec, Copilot) Judged (MemoryGJudge.lean): W6 REFUTED (74/100, up from 22); W7 HOLDS (M = 9: 14 cold, 4 hot,
+      the first time heat costs recall here); coexistence holds (10.5 Hz, tau_m 159 ms, chi 1.028, DFA 0.569); W4'
+      REFUTED (55%). kappa 16. As registered, the formula is not changed (the bar not met); the memory-layer
+      equation's wording now says what the coupling acts on is open, with both results. Book: The memory layer, 3f and
+      3g with two ledger rows. Next (to register first): what takes recall from 74 to 90 (larger parcels, less noise,
+      or a better learning rule).
 - [ ] 4. The folded sheet: a cortical surface whose licence allows release (to check before use), the cotangent
       Laplacian; the USM scene thinking-brain in WebGPU (W9).
 - [ ] 5. Verdicts in Lean, the book sections (Neuroscience, Computing), the monitor's decision.

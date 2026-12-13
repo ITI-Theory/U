@@ -24,6 +24,7 @@ import TTLib.Books.Neuroscience.MemoryHJudge
 import TTLib.Books.Neuroscience.MemoryMJudge
 import TTLib.Books.Neuroscience.NonlinJudge
 import TTLib.Books.Neuroscience.EIJudge
+import TTLib.Books.Neuroscience.MemoryGJudge
 
 /-!
 # Neuroscience · the Fractal Thesis's book
@@ -237,7 +238,9 @@ def ledger : List (List Label × Claim) :=
    ([simulated], MemoryMJudge.cCoexist),
    ([simulated], NonlinJudge.cN4),
    ([simulated], NonlinJudge.cMemoryHolds),
-   ([simulated], EIJudge.cRhythmsSurvive)]
+   ([simulated], EIJudge.cRhythmsSurvive),
+   ([simulated], MemoryGJudge.cG7),
+   ([simulated], MemoryGJudge.cCoexistLocal)]
 
 #labels ledger
 
@@ -246,7 +249,7 @@ def claims : List Claim :=
   ledger.map (·.2) ++ [LinewidthJudge.cE2, LinewidthJudge.cE3, ArousalJudge.cA1, ArousalJudge.cA2, ArousalJudge.cA3, AperiodicJudge.cR1, AperiodicJudge.cR2, AperiodicJudge.cR3, SlowLineJudge.cM3, SlowLineJudge.cM4, LoopJudge.cN2, DfaJudge.cD1, DfaJudge.cD4, WorkingModelJudge.cV4,
     MemoryJudge.cM6, MemoryJudge.cM7, MemoryUJudge.cU6, MemoryUJudge.cU7,
     MemoryHJudge.cH6, MemoryHJudge.cH7, MemoryMJudge.cR6, MemoryMJudge.cR7, MemoryMJudge.cOpenWithMemory,
-    EIJudge.cV1, EIJudge.cV2, WorkingModel.cW9] ++ Papers.P5.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P1.claims ++ Papers.P10.claims
+    EIJudge.cV1, EIJudge.cV2, MemoryGJudge.cG6, MemoryGJudge.cOpenLocal, WorkingModel.cW9] ++ Papers.P5.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P1.claims ++ Papers.P10.claims
 
 #status claims
 
