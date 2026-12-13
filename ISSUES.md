@@ -14876,6 +14876,19 @@ as for every document. One book first, read by the author, then the rest.
       kernel-verified); leanblueprint and axioms as class hypotheses: to write; "Sherlock is bespoke Python": wrong
       (Lean). Q4: golden nugget = proof status as machine-audited content (the book's thesis); its six chapter ideas
       weighed: the distributional Green pair and Mathlib monoidal instances (with #string_diagram) are the feasible ones.
+- [x] Neuroscience, H-AL's review (13 Dec 06:2x; answers private, Me/notebooklm/hal-answers/2026-12-13-neuroscience-
+      q1..q4.md; source 895aa1d5). Q1: The Memory in the Alpha Line accurate (numbers, formula, verdicts); four findings,
+      all taken: the quarter-hertz resolution is the 4 s Welch window's, not "one minute of data" (fixed); "behaves like
+      a damped oscillator" overclaims a two-model comparison (softened); the temporal-dynamics paper's main text still
+      put seconds-to-minutes in the theta/alpha band (fixed at source, pointing to its Tested Since); several papers
+      still said simulated annealing was "not tested" (experimental-validation, zoomable, missing-limbic-layer: fixed
+      with the 0.99). Q2: Hurlburt's five modes (DES) missing from this book (the chats' five-modes thread, 6 Dec); the
+      body-to-score pipeline covered as the instrument only; active inference as analogy only. Q3: specparam (the
+      aperiodic 1/f exponent, read as the field's temperature), source-space reconstruction, empirical energy
+      landscapes (maximum-entropy models, HMMs), CSD/LFPy biophysics. Q4: golden nugget = the FM-HN as an organismic
+      runtime modulation architecture; chapter ideas weighed: the aperiodic slope under arousal now (registered), the
+      rest (CSD modelling, pymdp bridge, MEG landscapes, elastography, hyperscanning) Future Work; its hyperscanning
+      idea writes the dyad as a tensor product: the classical dyad is a direct sum (FM's Rosetta chapter).
 - [ ] Neuroscience (from 13 Dec 02:3x; 12,200 own words, five Reading stubs). The chat sweep: 11 pending threads (session
       file book-sweep-cs-neuro2.txt; private).
       REGISTERED (13 Dec 02:4x, Copilot, before any code is written or any data downloaded; the author, 02:31: "go go go").

@@ -283,8 +283,9 @@ $\Theta(W) = \exp(-8\sqrt{2W}/3)$, which is positive for every barrier
 Computational support for this prediction for $W \in \{8, 10, 12\}$ is documented
 in QUANT-EXP-1 [@johnson2026c]: a fast transverse-field anneal raised the occupancy of the
 Awe-dominant states from 0.25 to 0.41, while a cold classical Langevin run from the Fear
-basin reached Awe in 0 of 200 runs; classical simulated annealing, not tested there, is the
-stronger rival. This was an exact statevector simulation, not hardware or clinical evidence.
+basin reached Awe in 0 of 200 runs; exact classical simulated annealing on the same states, tested since, ends in them with probability 0.99
+(the Computer Science book, `AnnealJudge`). This was an exact statevector simulation, not hardware or
+clinical evidence.
 
 ---
 
@@ -414,7 +415,8 @@ The three neurodivergent operator modifications (ADHD, ASC, C-PTSD) are model-de
 The formal apparatus — field decomposition, correspondence proof, operator
 characterisation — is type-checked in Lean 4. The computational apparatus —
 Awe-dominant occupancy from 0.25 to 0.41 under a fast anneal, against 0 of 200 for a cold
-classical run — is documented in QUANT-EXP-1.
+classical run and 0.99 for classical simulated annealing — is documented in QUANT-EXP-1 and the
+test of it since.
 
 The limbic layer was not missing from the organism. It was missing from the model.
 

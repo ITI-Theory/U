@@ -237,8 +237,10 @@ phenomenologically distinct regimes:
 **Short-term somatic memory** ($\tau_m \sim$ seconds to minutes): This is the
 timescale of conscious emotional experience. A felt emotion influences the field
 for this duration before decaying if no further reinforcement occurs. The
-corresponding wavenumber $k$ is in the range associated with the
-cortical-limbic coupling frequency band (theta/alpha range, 4--12 Hz).
+corresponding wavenumber $k$ was placed in the cortical-limbic coupling band
+(theta/alpha range, 4--12 Hz); measured, the alpha line gives a memory of about
+0.3 seconds, not seconds to minutes (Tested Since), so a memory this long would need
+an infra-slow oscillation, below 0.1 Hz.
 
 **Medium-term somatic memory** ($\tau_m \sim$ hours to days): This is the
 timescale of mood and emotional state. A disrupted sleep, a difficult

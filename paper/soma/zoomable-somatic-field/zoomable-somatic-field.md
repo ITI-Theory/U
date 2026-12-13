@@ -562,8 +562,8 @@ state space.
 
 **Key result.** QUANT-EXP-1 [@johnson2026c]: a fast quantum anneal raises the occupancy of
 the Awe-dominant states from 0.25 to 0.41 (barrier $W \in \{8,10,12\}$), while a cold
-classical Langevin run from the trauma attractor escapes in 0 of 200 runs; classical simulated
-annealing, not tested there, is the stronger rival. WKB tunnelling probability:
+classical Langevin run from the trauma attractor escapes in 0 of 200 runs; exact classical simulated annealing on the same states, tested since, ends in them with probability 0.99
+(the Computer Science book, `AnnealJudge`). WKB tunnelling probability:
 $$\Theta(W) = \exp\!\left(-\frac{8\sqrt{2W}}{3}\right) > 0 \quad \forall W > 0 \tag{11}$$
 (proved: `LimbicTunnel.wkbProbability_pos`).
 
@@ -933,7 +933,8 @@ is strictly positive for all finite $W$ (proved: `LimbicTunnel.wkbProbability_po
 but exponentially small for large $W$. QUANT-EXP-1 is an exact 8-qubit
 statevector simulation: a fast anneal raises the occupancy of the Awe-dominant states from
 0.25 to 0.41 at $W \in \{8,10,12\}$, while a cold classical Langevin run achieves 0 of 200;
-simulated annealing is not tested. It is not a hardware or clinical result.
+simulated annealing, tested since, ends there with probability 0.99. It is not a hardware or
+clinical result.
 
 ![WKB tunnelling probability $\Theta(W)$ vs. barrier height $W$.
 QUANT-EXP-1 values ($W=8,10,12$) marked. Classical rate = 0;

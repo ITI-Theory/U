@@ -297,11 +297,12 @@ QUANT-EXP-1 (published in `quantum-soma-penrose`) is an exact 8-qubit statevecto
 simulation. It reports that a fast transverse-field anneal raises the occupancy of the
 Awe-dominant states from 0.25 to 0.41 at barriers $W \in \{8, 10, 12\}$, where a cold classical
 Langevin run started in the Fear basin reaches Awe in 0 of 200 runs. Classical simulated
-annealing, which it does not test, is the stronger rival.
+annealing, which it did not test, is the stronger rival: tested since on the same 256 states, it
+ends in the Awe-dominant states with probability 0.99 (Tested Since).
 
 Under the four-model framework, QUANT-EXP-1 is a comparison between:
 
-- **Hopfield 1982 + cold Langevin dynamics** (the 0 of 200 baseline; simulated annealing is not tested)
+- **Hopfield 1982 + cold Langevin dynamics** (the 0 of 200 baseline; simulated annealing, tested since, reaches 0.99)
 - **FM-HN USF 2026 + WKB Gate** (quantum-adjacent simulation branch)
 
 The simulation represents a WKB-like gate that samples amplitude through the
