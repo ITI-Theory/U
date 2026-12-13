@@ -598,57 +598,41 @@ This notation discipline is not pedantry. It is the condition under which the pr
 | Theorem names must be checked against theorem types. | `kernel-verified` | examples across proof files |
 | Consistent notation is a mathematical guardrail in cross-domain work. | `interpretive` | this volume's reading protocol |
 
-# Reading Mathematical Co-identification
+# What the Papers Contribute
 
-The paper "Mathematical Co-identification" should be read as a methodological proposal: a discipline for moving between mathematical domains without collapsing into metaphor. For this volume, its most important sentence is not the strongest claim that two objects are the same. It is the weaker and more useful rule: import only those theorems whose assumptions are preserved by the identified structure. That rule is compatible with dependent type theory, category theory, and ordinary model theory.
+Six papers carry this book's argument. Four are printed at the end, in their own voice. The Lean proofs appendix is a map of the proof files and is read here rather than reprinted; the two Osterwalder–Schrader papers are printed in the Physics volume. This chapter reads each for a type theorist: what it offers, what it assumes, and, where this book has tested it since, what the test found.
 
-Read the paper with a proof engineer's pencil. When it lists type signatures, ask which fields of the signature have Lean definitions. When it invokes historical precedents, ask what the transport map preserved. When it discusses Aesop or abductive search, distinguish between a search heuristic and a proof. The paper is most valuable as an epistemic protocol for the rest of the programme: every co-identification should become a table row with source, target, theorem class, assumptions, evidence label, and failure mode. `interpretive`
+## Mathematical Co-identification
 
-{{AddPaper ../../paper/soma/mathematical-co-identification/mathematical-co-identification.md}}
+The paper should be read as a methodological proposal: a discipline for moving between mathematical domains without collapsing into metaphor. For this volume its most important sentence is not the strongest claim that two objects are the same. It is the weaker and more useful rule: import only those theorems whose assumptions are preserved by the identified structure. That rule is compatible with dependent type theory, category theory, and ordinary model theory.
 
-{{AddPage}}
+Read it with a proof engineer's pencil. When it lists type signatures, ask which fields of the signature have Lean definitions. When it invokes historical precedents, ask what the transport map preserved. When it discusses Aesop or abductive search, distinguish between a search heuristic and a proof. Its value is as an epistemic protocol for the rest of the programme: every co-identification should become a table row with source, target, theorem class, assumptions, evidence label, and failure mode. The chapter on typed abduction above is that protocol applied, and the method itself now has a Lean form, Sherlock's, in which a co-identification is a record the kernel checks rather than a sentence `interpretive`.
 
-# Reading The Soma-Field
+## The Soma-Field
 
 The Soma-Field paper is the finite dynamical heart of the programme. It supplies the field vocabulary, Hopfield energy picture, sub-threshold activity, coupling matrix, thresholded conscious percept, and clinical language. A mathematician should not begin by accepting the clinical claims. Begin with the formal objects: an eight-dimensional vector, a symmetric rational matrix, an energy functional, thresholds, stored patterns, and a proposed resolvent.
 
-The Lean surface partly backs that reading. `SomaField.lean` proves matrix symmetry and Hermitian structure, defines spectral poles, and proves two concrete numerical facts about the matrix (a pattern residual and a contagion step); general spectral and dynamical claims are not formalised. `Hopfield.lean` gives the classical ancestor but deliberately does not prove general convergence. Therefore the paper should be read as a model proposal with partial finite formalisation. Its clinical language is an interpretation of the model, not a theorem. `derived-under-assumptions`
+The Lean surface partly backs that reading. `SomaField.lean` proves matrix symmetry and Hermitian structure, defines spectral poles, and proves two concrete numerical facts about the matrix (a pattern residual and a contagion step); general spectral and dynamical claims are not formalised. `Hopfield.lean` gives the classical ancestor but deliberately does not prove general convergence. So the paper is a model proposal with partial finite formalisation, and its clinical language is an interpretation of the model, not a theorem `derived-under-assumptions`. Two things have changed since it was written. Its categorical appendix now says what the Rosetta chapter proved: two co-occurring states combine by the direct sum, not the tensor product, in the classical model. And its Tested Since section reports two readings tested in the Complex Systems volume, thresholds as critical transitions and transitions as the propagator's first pole, both refuted as stated.
 
-{{AddPaper ../../paper/soma/soma-field-paper/soma-field-paper.md}}
+## The Universal Somatic Field
 
-{{AddPage}}
+This is where the programme scales from finite affective dynamics to Green functions, eleven-dimensional bookkeeping, and threshold consciousness. Its mathematical centre is the claim that the same response structure appears across scales and that the soma-field decomposition matches an eleven-dimensional product structure.
 
-# Reading The Universal Somatic Field
+Read it against `MTheoryIsomorphism.lean` and `UniversalSomaticField.lean`. The product and retraction facts are real. The threshold dichotomy is real but elementary. The scale-inhabitation theorem is real but weak: it says each level's type is inhabited, which any positive wavenumber achieves. The Green function is, since 9 Dec, a definition on the record rather than a free field, and the theorem proves the classical identity for it (the equation on each side of the source, continuity, and the unit jump in slope); the distributional identity is the open route 2, and the lattice Green pair shows what carrying the equation in the type looks like. The universe-as-organism definition inhabits a structure by construction; the cosmological interpretation is in the paper's argument, not in the Lean line `derived-under-assumptions`.
 
-The Universal Somatic Field paper is where the programme scales from finite affective dynamics to Green functions, eleven-dimensional bookkeeping, and threshold consciousness. Its mathematical centre is the claim that the same response structure appears across scales and that the soma-field decomposition matches an eleven-dimensional product structure.
+## The Zoomable Universal Somatic Field
 
-Read this paper against `MTheoryIsomorphism.lean` and `UniversalSomaticField.lean`. The product/retraction facts are real. The threshold dichotomy is real but elementary. The scale-inhabitation theorem is real but weak. The Green-function theorem proves the classical identity (the ODE on each side of the source, continuity, and the unit jump in slope); the distributional identity remains future work. The universe-as-organism definition inhabits a structure by construction; the cosmological interpretation is in the paper's argument, not in the Lean line. `derived-under-assumptions`
+The most ambitious statement of scale invariance. Its Lean counterpart is split between `ScaleUniverse.lean`, `UniversalSomaticField.lean`, and related files. For mathematicians the key object is the dependent scale family: a scale index selects a field-layer type, and the universe record packages substrate, field layer, coupling, and tensor rank. That is formal structure worth studying.
 
-{{AddPaper ../../paper/soma/universal-somatic-field/universal-somatic-field.md}}
+But the paper's broader claims must be disaggregated. The `Fin 21` scale index and `ScaleStep` constructors are formal. The assignment of physical meaning to each scale is a modelling choice. The dark-energy and dark-matter fractions are model-derived comparisons, not independent confirmation. The FM-HN and swarm results have local formal theorems but also axioms and gaps. The paper is best read as a research atlas with typed coordinates `open-hypothesis`. Its Tested Since section records three results from the series: the zoom's equal step does not match the dial's own lengths (Physics); a flock's alignment rule weakens under coarse-graining at every block size (Complex Systems); and, from this book's Positions chapter, zoom factors that compose are exactly ratios of one wavenumber per level and form a groupoid, which coarse-graining, having no inverse, does not.
 
-{{AddPage}}
+## The Lean Proofs Appendix
 
-# Reading The Zoomable Universal Somatic Field
+The appendix is a route into the proof files, and this book does not reprint it. Use it as an index, not as a blanket certificate. Check each named theorem against the current source. Do not rely on prose about proof status at all, including this paragraph: check the source, which at the time of writing has no real `sorry` and no theorem of `True`, but has axioms, and the kernel census in TTLib lists them. Do not treat an axiom as an established mathematical result.
 
-The Zoomable USF paper is the most ambitious statement of scale invariance. Its Lean counterpart is split between `ScaleUniverse.lean`, `UniversalSomaticField.lean`, and related files. For mathematicians, the key object is the dependent scale family: a scale index selects a field-layer type, and the universe record packages substrate, field layer, coupling, and tensor rank. That is formal structure worth studying.
+For a type theorist the appendix's value is practical. It tells you which files carry by-definition facts, which use imported libraries, which are finite matrix problems, which are axiomatic, and which are unfinished. The next mathematical work should happen in those source files, not in stronger prose around them `kernel-verified`.
 
-But the paper's broader claims must be disaggregated. The `Fin 21` scale index and `ScaleStep` constructors are formal. The assignment of physical meaning to each scale is a modelling choice. The dark-energy and dark-matter fractions are model-derived comparisons, not independent confirmation. The FM-HN and swarm results have local formal theorems but also axioms and gaps. The paper is best read as a research atlas with typed coordinates. `open-hypothesis`
-
-{{AddPaper ../../paper/soma/zoomable-somatic-field/zoomable-somatic-field.md}}
-
-{{AddPage}}
-
-# Reading Appendix: Formal Lean 4 Verifications
-
-The appendix is listed for the volume because readers need a route into the proof files. This book does not reproduce the appendix inline; the volume builder replaces the AddPaper line with a note. The correct way to use the appendix is as an index, not as a blanket certificate. Check each named theorem against the current source. In particular, do not rely on prose about proof status at all, including this paragraph: check the source, which at the time of writing has no real `sorry` and no theorem of `True`, but has axioms. Do not treat an axiom as an established mathematical result.
-
-For a type theorist, the appendix's value is practical. It tells you which files carry by-definition DSL facts, which use imported libraries, which are finite matrix problems, which are axiomatic, and which are unfinished. The next mathematical work should happen in those source files, not in stronger prose around them. `kernel-verified`
-
-{{AddPaper ../../paper/soma/lean-proofs-appendix/lean-proofs-appendix.md}}
-
-{{AddPage}}
-
-# Reading the Osterwalder–Schrader Papers
+## The Osterwalder–Schrader Papers
 
 Two papers printed in the Physics volume belong to this book's argument as well: *The Universal Somatic Field as a Euclidean Quantum Field Theory* and *Osterwalder–Schrader Axioms for the Interacting Universal Somatic Field*. They are the clearest case of the imported-theorem surface described above. The first applies the Lean 4 proof that the Gaussian free field satisfies the five Osterwalder–Schrader axioms to the free model at mass $k$; the applications are kernel-checked, and the identification of the model with the free field is the modelling step `derived-under-assumptions`. The second states the proof obligations for the interacting model as conjectures with a formalisation strategy `open-hypothesis`.
 
@@ -759,6 +743,26 @@ Each row of the Evidence Ledger: its labels against the state the Lean model com
 
 ::: {.model-ledger ledger="TTLib.Books.FormalMathematics.ledger"}
 :::
+
+# The Papers {.unnumbered}
+
+The four papers the chapter "What the Papers Contribute" introduces, as published, each in its own voice. Their claims are read through this book's evidence labels and its ledger.
+
+{{AddPaper ../../paper/soma/mathematical-co-identification/mathematical-co-identification.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/soma-field-paper/soma-field-paper.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/universal-somatic-field/universal-somatic-field.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/zoomable-somatic-field/zoomable-somatic-field.md}}
+
+{{AddPage}}
 
 # [T]-Theory Cheatsheet
 
