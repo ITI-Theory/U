@@ -268,65 +268,29 @@ Two cautions belong beside the numbers. A Lorentzian fitting better than a Gauss
 | The memory timescale the paper's formula gives from the alpha linewidth is 0.09 to 0.85 s, median 0.29 s; E2 (at least 1 s) refuted. | `empirical-result` | `Neuroscience.LinewidthJudge` |
 | A somatic memory of seconds to minutes would need an oscillation below 0.1 Hz with a line narrower than a tenth of a hertz. | `derived-under-assumptions` | $\tau_m = 1/(\pi\,\mathrm{FWHM})$ |
 
-# Reading The Physical Substrate of the Soma-Field
+# What the Papers Contribute
 
-The first embedded paper asks what kind of living body could host a somatic field. For neuroscientists, its value is not the strongest claim that the soma-field is formally identical with a biofield. That remains speculative. The useful material is the substrate inventory: biotensegrity, fascial interoception, mechanotransduction, bodily continuity, autonomic physiology, and candidate electromagnetic or bioelectric correlates. Read it as an attempt to prevent an overly cranial neuroscience of affect `interpretive`.
+Five papers carry this book's argument and are printed at the end, in their own voice. This chapter reads each for a neuroscientist: what it offers, what it assumes, and, where this book has tested it since, what the test found.
 
-The paper's central move is to connect body-wide mechanical continuity with field propagation. It treats fascia and connective tissue as architecture, interoceptive pathways as substrate, and coherent emissions as possible correlates. The strongest mainstream bridge is interoception: bodily signals reach the brain and influence affective state. The more speculative bridge is quantitative mapping from fascial stiffness to Hopfield barrier depth. That mapping would require elastography, pain and movement metrics, autonomic measures, and longitudinal affective modelling before it could be accepted `open-hypothesis`.
+## The Physical Substrate of the Soma-Field
 
-The paper should therefore be read in layers. Its architectural claims about continuous tissue and bodily signalling are plausible starting points. Its clinical and biofield claims should be treated as hypotheses. Its testable predictions are the most important part: they invite measurement rather than belief. The right neuroscientific response is not acceptance or dismissal, but protocol design: what measurements would show that bodily mechanical state contributes to affective attractor dynamics beyond known pain, arousal, and movement variables `open-hypothesis`?
+The first paper asks what kind of living body could host a somatic field. Its value is not the strongest claim, that the soma-field is formally identical with a biofield; that remains speculative. It is the substrate inventory: biotensegrity, fascial interoception, mechanotransduction, bodily continuity, autonomic physiology, and candidate bioelectric correlates, read as a guard against a too cranial neuroscience of affect `interpretive`. Its central move connects the body's mechanical continuity with field propagation. The strongest mainstream bridge is interoception: bodily signals reach the brain and shape affect. The speculative bridge is a quantitative map from fascial stiffness to the depth of a Hopfield barrier, which would need elastography, pain and movement measures, autonomic recordings and longitudinal affective modelling before it could be accepted. The right response is protocol design, not belief or dismissal: what measurement would show that the body's mechanical state shapes affective dynamics beyond known pain, arousal and movement variables `open-hypothesis`?
 
-{{AddPaper ../../paper/soma/soma-physical-substrate/soma-physical-substrate.md}}
+## The Missing Limbic Layer
 
-{{AddPage}}
+The second paper is the formal centre of this volume. It introduces the field-modulated Hopfield network and argues that classical and modern Hopfield models leave out the organismic state a living nervous system requires. Its formal result is modest and useful: with the limbic field at zero, the model reduces to standard Hopfield dynamics under its definitions `kernel-verified`. Its neuroscientific claim is broader and open: that a field compatible with electromagnetic theories of consciousness modulates the network's temperature and weights at runtime, giving a language for arousal, rigidity, flexibility and escape from traps. The biological identity of the field and the map from EEG, MEG and autonomic measures to the model's parameters are not established `open-hypothesis`. Its best use is experimental: does stress change an attractor's effective temperature, do body-state variables improve the prediction of affective transitions, can recovery from perturbation estimate a basin's depth?
 
-# Reading The Missing Limbic Layer
+## The Pre-Verbal Manifold
 
-The second embedded paper is the formal centre of this neuroscience volume. It introduces the Field-Modulated Hopfield Network and argues that classical and modern Hopfield models omit the organismic state variable that a living nervous system requires. Its formal correspondence result is modest but useful: when the limbic field term is zero, the model reduces to standard Hopfield dynamics under the definitions used `kernel-verified`.
+The third paper is a theoretical contribution grounded in a single case, and it needs particular care. It proves no population claim and proposes no diagnostic category. It proposes that early pre-verbal bodily events can configure later affective and interoceptive dynamics in ways that onset-based diagnostic narratives miss `open-hypothesis`. Its value for neuroscience is that it names a measurement problem: development before language cannot be reached through later autobiographical report; it must be inferred from records, behaviour, physiology, caregiving, pain, movement and sensory regulation. The proposed manifold represents that hidden coupling and invites prospective cohort work, not retrospective certainty. Lived experience can reveal variables standard instruments ignore; testimony is not generalisation `interpretive`.
 
-The neuroscientific claim is broader and open. FM-HN proposes that a CEMI-compatible field modulates inverse temperature and weight geometry at runtime. That gives a language for arousal, rigidity, flexibility, and escape from attractor traps. But it does not yet establish the biological identity of $\Phi(t)$, nor the empirical mapping between EEG/MEG variables, autonomic state, and Hopfield parameters. Read the paper as a model specification and a falsification challenge `open-hypothesis`.
+## The Soma-Field
 
-Its most productive use is experimental. Does stress alter effective attractor temperature? Do entrainment ranges narrow or widen with limbic state? Do body-state variables improve prediction of affective transitions? Can perturbation recovery estimate basin depth? Can source-space EM measures predict transitions beyond firing-rate or connectivity models? If such questions are made precise, the paper becomes a research programme rather than a metaphor `interpretive`.
+The fourth paper gives the original formulation: affect as a persistent field, conscious emotion as a threshold crossing, emotional modes as an attractor landscape, and therapy as a change of landscape. For this volume its contribution is the formal vocabulary: the body-neural field, the Hopfield energy, the threshold, and Langevin dynamics with noise and input `derived-under-assumptions`. Its rhetoric is at times stronger than its evidence. Its quantum material, QUANT-EXP-1, is simulation evidence about reachability in a model class, and the Computer Science volume has since shown that on its own landscape classical simulated annealing reaches the Awe states more often than the quantum anneal (0.992 against 0.408) `simulated`. The paper is the source grammar for the rest of the book: each of its terms becomes neuroscience only when attached to a measurement and a failure criterion.
 
-{{AddPaper ../../paper/soma/missing-limbic-layer/missing-limbic-layer.md}}
+## Temporal Dynamics of the Universal Somatic Field
 
-{{AddPage}}
-
-# Reading The Pre-Verbal Manifold
-
-The third embedded paper is an N=1 case-based theoretical contribution. It should be handled with particular care. It does not prove a population claim, a new diagnostic category, or a clinical mechanism. It proposes that early pre-verbal bodily events can configure later affective and interoceptive dynamics in ways that standard onset-based diagnostic narratives may miss `open-hypothesis`.
-
-For neuroscientists, the paper is valuable because it names a measurement problem. Development before language cannot be accessed through later autobiographical report alone. It must be inferred from records, behaviour, physiology, caregiver interaction, pain, movement, sensory regulation, and later projections. The proposed "manifold" is a way of representing this hidden developmental coupling structure. It invites prospective cohort work, not retrospective certainty `interpretive`.
-
-The paper also demonstrates why evidence labels matter. Lived experience can reveal variables that standard instruments ignore, especially around pain, interoception, freeze, and developmental timing. But testimony is not generalisation. The correct reading is sympathetic and sceptical at once: the case motivates hypotheses about sensitive periods, interoceptive weighting, autonomic baselines, and diagnostic projection; it does not settle them `interpretive`.
-
-{{AddPaper ../../paper/soma/preverbal-manifold/preverbal-manifold.md}}
-
-{{AddPage}}
-
-# Reading The Soma-Field
-
-The final embedded paper gives the original Soma-Field formulation: affect as a persistent field, conscious emotion as threshold crossing, emotional modes as an attractor landscape, and therapy as landscape transformation. In a neuroscience volume, its most important contribution is the formal vocabulary: $E(x,t)=E_{\text{body}}\otimes E_{\text{neural}}$, $H(e)=-\tfrac12 e^\top W e-b^\top e$, threshold $|E_i(t)|>T_i$, and Langevin-like dynamics with noise and input `derived-under-assumptions`.
-
-The paper's rhetoric is sometimes stronger than its evidence. Claims that emotional experience and propagator poles are in the same mathematical category should be read as co-identification under assumptions, not as established biological identity. The QUANT-EXP-1 material is simulation evidence for reachability in a model class, not therapy, hardware advantage, or consciousness `simulated`.
-
-The best way to read this paper is as the source grammar for the rest of the volume. It supplies terms that can be operationalised: subthreshold field activity, threshold crossing, attractor depth, coupling matrix, field temperature, memory kernel, and perturbation. Each becomes neuroscientifically meaningful only when attached to measurements and failure criteria. Without that attachment, the paper is philosophy and modelling. With it, it may become experimental affective neuroscience `open-hypothesis`.
-
-{{AddPaper ../../paper/soma/soma-field-paper/soma-field-paper.md}}
-
-{{AddPage}}
-
-# Reading Temporal Dynamics of the Universal Somatic Field
-
-The fifth embedded paper adds time. The other papers in this volume describe states, basins and thresholds; this one asks how fast the field moves between them. It derives a model retarded Green's function, ties the relaxation time of an attractor to the spectral gap of its coupling matrix, and gives a WKB estimate for the time needed to cross a barrier between emotional states `derived-under-assumptions`.
-
-For neuroscientists the central object is the Somatic Memory Kernel $K(t-t')$: an exponentially decaying weight on past field states, proposed as one modelling language for autobiographical memory, re-experiencing and the decay of conditioned responses. It is a kernel, not a mechanism. Its time constants would have to be estimated from physiology (autonomic recovery after a startle, the decay of conditioned skin-conductance responses, the time course of EEG/MEG coherence after a stimulus) before it explains anything `open-hypothesis`.
-
-Its clinical reading is the paper's most testable claim and should be read as a hypothesis: that trauma processing is slower than trauma formation because escape from a deep basin is exponentially slower than falling into it, and that the window of tolerance is a bandwidth limit on how fast the field can be driven. Both predict measurable asymmetries in recovery time; neither is established `open-hypothesis`.
-
-{{AddPaper ../../paper/soma/soma-temporal-dynamics/soma-temporal-dynamics.md}}
-
-{{AddPage}}
+The fifth paper adds time. It derives a retarded Green's function, ties an attractor's relaxation time to the spectral gap of its coupling matrix, and estimates the time to cross a barrier between states `derived-under-assumptions`. Its central object for neuroscience is the somatic memory kernel, an exponentially decaying weight on past field states: a kernel, not a mechanism, whose time constants must be measured. Its first measurable prediction has now been tested (The Memory in the Alpha Line): in thirty resting EEGs the alpha peak is a damped oscillator's line, but its width gives a memory of about 0.3 seconds, not the paper's seconds to minutes; the paper says so in a section of its own `empirical-result`. Its clinical reading, that trauma is slower to dissolve than to form because escape from a deep basin is exponentially slower than falling in, predicts measurable asymmetries in recovery time and is not established `open-hypothesis`.
 
 # Conclusion: Toward a Measurable Field Neuroscience
 
@@ -406,6 +370,30 @@ Each row of the Evidence Ledger: its labels against the state the Lean model com
 
 ::: {.model-ledger ledger="TTLib.Books.Neuroscience.ledger"}
 :::
+
+# The Papers {.unnumbered}
+
+The five papers the chapter "What the Papers Contribute" introduces, as published, each in its own voice. Their claims are read through this book's evidence labels and its ledger.
+
+{{AddPaper ../../paper/soma/soma-physical-substrate/soma-physical-substrate.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/missing-limbic-layer/missing-limbic-layer.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/preverbal-manifold/preverbal-manifold.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/soma-field-paper/soma-field-paper.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/soma-temporal-dynamics/soma-temporal-dynamics.md}}
+
+{{AddPage}}
 
 # [T]-Theory Cheatsheet
 

@@ -324,61 +324,33 @@ That separation also helps with reproducibility. A reader should be able to rebu
 | Claim badges should be generated from authority files rather than written by hand. | `open-hypothesis` | Operator architecture proposal |
 | Benchmarks should be stratified into formal, synthetic, task, and empirical layers. | `interpretive` | This chapter |
 
-# Reading Single-Step Multi-Agent Coordination
+# What the Papers Contribute
 
-The swarm propagator paper should be read as an algorithmic proposal with formal arithmetic support. Its central protocol is clear: distribute a Green matrix $G$, then update the swarm state by one matrix-vector product. The paper's value for computer science is that it makes coordination cost explicit and links that cost to a proof file. Readers should pay attention to the comparison regime: the propagator beats the simplified $O(NK)$ message-passing baseline only when $K>N$ and when the precomputed $G$ is valid for the task geometry `kernel-verified`.
+Six papers carry this book's argument. Five are printed at the end, in their own voice; the sixth, the Lean proofs appendix, is a map of the proof files and is read here rather than reprinted. This chapter reads each for a computer scientist: what it offers, what it assumes, and, where this book has tested it since, what the test found.
 
-Do not read the paper as a universal proof that every distributed system has an $O(N^2)$ lower bound. Its displayed formal result is narrower and more useful. It gives a clean crossover theorem, break-even condition, speedup ratio, and jam-resistance claim after matrix distribution. Its global minimum-energy assertion is currently axiomatic. The best way to extend the paper is to benchmark realistic systems and to formalise the PDE optimality obligation.
+## Single-Step Multi-Agent Coordination
 
-{{AddPaper ../../paper/soma/swarm-propagator/swarm-propagator.md}}
+The swarm propagator paper is an algorithmic proposal with formal arithmetic support. Its protocol is clear: distribute a Green matrix $G$, then update the swarm's state by one matrix-vector product. Its value for computer science is that it makes coordination cost explicit and ties that cost to a proof file. The comparison regime matters: the propagator beats the simplified $O(NK)$ message-passing baseline only when $K>N$ and when the precomputed $G$ is valid for the task's geometry `kernel-verified`. It is not a proof that every distributed system has an $O(N^2)$ lower bound. Its global minimum-energy assertion holds only under a named hypothesis. The Complex Systems volume has since run the protocol in a simulated flock: the kernel turns a flock faster than leaderless averaging and survives losses, but a few stubborn members hold it, and one step of exact consensus forces a uniform average in which the geometry plays no part (the paper's own `consensus_forces_average`) `simulated`.
 
-{{AddPage}}
+## Experimental Benchmarks for the USF Framework
 
-# Reading Experimental Benchmarks for the USF Framework
+The experimental-validation paper is a benchmark map rather than a finished suite. It compares Hopfield 1982, a dense polynomial variant, Hopfield 2020 softmax attention and the field-modulated network on stylised basin-crossing tasks, and relates the four-model frame to corruption tests, Kuramoto synchronisation, hysteresis, QUANT-EXP-1 and the Sherlock-Moriarty audit. Its concrete deliverable is `Benchmark.lean` and `#eval runBenchmark`, a place where model claims touch executable code `simulated`. Two filters apply. The small runs demonstrate model behaviour; they are not performance results, and some timing fields are illustrative. And QUANT-EXP-1 is exact statevector simulation, not hardware. This book has tested the second filter's subject directly. On QUANT-EXP-1's own landscape, exact classical simulated annealing ends in the Awe-dominant states with probability 0.992 against the quantum anneal's 0.408 (The Stronger Baseline); the paper now says so in a section of its own `simulated`.
 
-The experimental-validation paper is a benchmark map rather than a final benchmark suite. It compares Hopfield 1982, a dense/polynomial Hopfield variant, Hopfield 2020 softmax attention, and FM-HN on stylised basin-crossing tasks; it also relates the four-model framework to MNIST-like corruption, Kuramoto synchronisation, GHZ analogies, God-Knob hysteresis, QUANT-EXP-1, and Sherlock-Moriarty audit. For this volume, the key deliverable is the existence of `Benchmark.lean` and `#eval runBenchmark` as a concrete place where model claims touch executable code `simulated`.
+## The Soma-Field Research Programme
 
-Read the benchmark claims with two filters. First, treat the small runs as demonstrations of model behaviour, not performance results for production ML. Some timing fields in the paper are placeholders or illustrative rather than stable benchmark numbers. Second, treat the QUANT-EXP-1 material as exact statevector simulation evidence, not quantum hardware. The simulations are important because they make reachability claims precise; they are not clinical evidence, consciousness evidence, or runtime advantage evidence.
+The synthesis paper gives the programme's own account of why its pieces belong together. A computer scientist should read it as a requirements document with ambition: it defines the gap, explains co-identification, summarises the Hopfield and propagator model, reports QUANT-EXP-1, and situates case material and extensions. Its rhetoric is stronger than this book's labels, so its claims should be translated into the ledger's vocabulary while reading. Its useful engineering idea is the verification threshold: exploration ends when a statement is encoded, its assumptions named and its consequences checked. Its risky idea is to treat that threshold as if it settled what the substrate is. It is best used as an index of modules, each of which needs its own proof, benchmark or protocol `interpretive`.
 
-{{AddPaper ../../paper/soma/experimental-validation/experimental-validation.md}}
+## Mathematical Co-identification
 
-{{AddPage}}
+Mathematical co-identification is the method paper this volume most needs. Its discipline is one computer scientists recognise: extract a type signature, search known structures, import only the theorems whose assumptions match, and state what would disconfirm the match. It is stronger than analogy and weaker than reduction `interpretive`. For machine learning it resembles representation alignment with proof obligations, and its named failure modes (type coincidence, functors that do not commute, over-identification, the metaphor trap) are the failure modes of ambitious AI-assisted science. Its search loop is the precursor of the Sherlock audit the Lean chapter describes.
 
-# Reading The Soma-Field Research Programme
+## The Lean Proofs Appendix
 
-The synthesis paper gives the programme's own account of why its pieces belong together. Computer scientists should read it as a requirements document with ambition: it defines the gap, explains mathematical co-identification, summarises the Hopfield and propagator model, reports QUANT-EXP-1, and situates lived case material and extensions. Its rhetorical style is stronger than the evidence labels used in this book, so readers should translate claims into the ledger vocabulary as they go.
+The appendix maps the proof surface: what files exist, what kinds of statement they establish, and how to rebuild them. A computing reader should use it as a map and then read the theorems themselves, with their dependency shape in view. `propagator_beats_classical` is an arithmetic comparison; `correspondence_principle` an algebraic reduction at zero limbic field; `consciousness_dichotomy` a real-number dichotomy over a defined threshold; `greens_achieves_minimum_energy` holds under a named hypothesis. Those differences are the difference between proof, assumption and research programme. The library has since made them computable: the census and `#labels` state each claim's status from the kernel rather than from prose `kernel-verified`.
 
-The useful engineering idea is the "verification threshold": exploratory search ends when a formal statement is encoded, assumptions are named, and consequences are checked. The risky idea is to treat that threshold as if it settled substrate ontology. It does not. The synthesis is best used as an index of modules: Hopfield landscape, Green propagator, quantum reachability simulation, MCI method, instrument, and future validation tasks. Each module then needs its own proof, benchmark, or empirical protocol.
+## The Soma-Field
 
-{{AddPaper ../../paper/soma/soma-field-synthesis/soma-field-synthesis.md}}
-
-{{AddPage}}
-
-# Reading Mathematical Co-identification
-
-Mathematical co-identification is the method paper this volume most needs. It states a discipline that computer scientists can recognise: extract a type signature, search known structures, import only the theorems whose assumptions match, and state disconfirmation conditions. It is stronger than analogy and weaker than reduction. That is the right middle position for cross-domain computational modelling `interpretive`.
-
-For ML researchers, MCI resembles representation alignment with proof obligations. A latent structure in one domain may share a signature with a known mathematical object, but transfer is licensed only by the matched structure, not by name similarity. The paper's failure modes--type coincidence, non-commuting functors, over-identification, metaphor traps--are exactly the failure modes of ambitious AI science. Its Aesop/typeverse loop is also the most direct precursor to a future Sherlock audit system.
-
-{{AddPaper ../../paper/soma/mathematical-co-identification/mathematical-co-identification.md}}
-
-{{AddPage}}
-
-# Reading the Lean Proofs Appendix
-
-The Lean proofs appendix is part of the reading stack, but this book does not embed it. Its role here is to orient the proof surface: what files exist, what kinds of statements they establish, and how a reader can rebuild or inspect the project. A computing reader should use it as a map, then check theorem names in the `.lean` files themselves. The authoritative status is always the source: theorem, axiom, imported result, placeholder, or `sorry`.
-
-The most important habit is to read theorem names with their dependency shape. `propagator_beats_classical` is an arithmetic comparison. `correspondence_principle` is an algebraic reduction at zero limbic field. `consciousness_dichotomy` is a real-number dichotomy over a defined threshold. `greens_achieves_minimum_energy` holds under a named hypothesis. Those statuses are not rhetorical details; they are the difference between proof, assumption, and research programme.
-
-# Reading The Soma-Field Model
-
-The Soma-Field paper is the broadest source in this volume. It introduces persistent emotional fields, thresholds, coupling matrices, energy landscapes, clinical language, ontology, instrument design, and field-theoretic correspondences. Computer scientists should not try to accept or reject it as one block. Instead, read it as a large specification draft containing several separable modules: state representation, energy dynamics, threshold predicates, ontology mapping, UI/instrument ideas, and validation requirements.
-
-The paper's strongest computing material is the insistence that emotion representations should not be flat labels. Affective state is distributed, coupled, persistent, and thresholded. That is a plausible design lesson even for systems that make no claim about phenomenal experience. Its riskiest material is clinical and metaphysical; those claims require empirical protocols outside the scope of software proof. The paper therefore belongs in this volume as the domain model to be architected, not as the final verification of that model.
-
-{{AddPaper ../../paper/soma/soma-field-paper/soma-field-paper.md}}
-
-{{AddPage}}
+The Soma-Field paper is the broadest source. It introduces persistent emotional fields, thresholds, coupling matrices, energy landscapes, clinical language, ontology, instrument design and field-theoretic correspondences. It should not be accepted or rejected as one block. Read it as a specification draft with separable modules: state representation, energy dynamics, threshold predicates, ontology mapping, instrument ideas and validation requirements. Its strongest lesson for computing is that affective state should not be a flat label: it is distributed, coupled, persistent and thresholded. Its riskiest material is clinical and metaphysical, and needs protocols outside software proof. Its string-diagram appendix now says which monoidal product it means: the direct sum for the classical field, the tensor for the quantum one `interpretive`.
 
 # Operational Falsification and Research Roadmap
 
@@ -492,6 +464,30 @@ Each row of the Evidence Ledger: its labels against the state the Lean model com
 
 ::: {.model-ledger ledger="TTLib.Books.ComputerScience.ledger"}
 :::
+
+# The Papers {.unnumbered}
+
+The five papers the chapter "What the Papers Contribute" introduces, as published, each in its own voice. Their claims are read through this book's evidence labels and its ledger.
+
+{{AddPaper ../../paper/soma/swarm-propagator/swarm-propagator.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/experimental-validation/experimental-validation.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/soma-field-synthesis/soma-field-synthesis.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/mathematical-co-identification/mathematical-co-identification.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/soma-field-paper/soma-field-paper.md}}
+
+{{AddPage}}
 
 # [T]-Theory Cheatsheet
 

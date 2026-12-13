@@ -322,6 +322,17 @@ covers all W.
 
 ---
 
+# Tested Since (December 2026)
+
+The Computer Science book registered a test of this paper's QUANT-EXP-1 comparison before running it, and decided
+it in Lean (`TTLib.Books.ComputerScience.AnnealJudge`):
+
+- **The stronger classical rival.** On QUANT-EXP-1's own landscape, classical simulated annealing on the same 256
+  states, computed exactly and started in the Fear state, ends in the Awe-dominant states with probability 0.992
+  (400 sweeps), above the published quantum anneal's 0.408 from every starting temperature tried. The quantum
+  advantage as the papers read it is refuted on this instance; the cold classical baseline fails for want of a
+  temperature, not because the barrier resists classical crossing.
+
 # Discussion
 
 ## Model-Level Takeaways
