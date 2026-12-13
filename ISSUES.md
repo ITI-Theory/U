@@ -14915,6 +14915,9 @@ as for every document. One book first, read by the author, then the rest.
       iteration). Points: each network's recorded T_sim and 2 T_sim (six). M1: |S_MP - S_sim| at most 0.05 at all six.
       M2: S_MP closer to S_sim than S_CM at at least five of six. M3, a check: S_MP below 0.001 at 0.9/lambda_B on all
       three. Script pole_mp.py writes TTLib/Books/ComplexSystems/PoleMP.lean; the judge PoleMPJudge.lean.
+      AMENDED (13 Dec 15:4x, before any code or computation): the registered S_MP applied the edge's transmission twice;
+      with these messages Karrer, Newman and Zdeborova's share is S_MP = 1 - mean over i of prod_(j in N(i)) u_(i<-j).
+      The configuration model likewise u = 1 - T + T g1(u), S_CM = 1 - g0(u). Everything else unchanged.
 - [x] Formal Mathematics, H-AL's re-check (13 Dec 08:xx; answers private, Me/notebooklm/hal-answers/2026-12-13-formal-
       mathematics-recheck-q1/q2.md; source 11fc17a3). Q1: the new chapters accurate. Q2: all eight findings of the review
       dealt with. The weakness it names, no distributional PDE infrastructure, is route 2 (the distributional Green
