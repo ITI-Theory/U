@@ -14845,6 +14845,19 @@ as for every document. One book first, read by the author, then the rest.
       live minus playback against the acceleration. To register when the book comes up in the waterfall. The swarm's
       kinematics (what the ground hears: Doppler, the dictator's chord against the zero centre's glissando) are in
       Complex Systems, "The Orchestra in the Swarm".
+- [x] Formal Mathematics, H-AL's review (13 Dec 02:0x; answers private, Me/notebooklm/hal-answers/2026-12-13-formal-
+      mathematics-q1..q4.md; source 82a8b902). Q1, each checked against the files: K2's "right in its intent" a post-hoc
+      rescue: reworded (K2 failed; the labels' honesty an observation). The census's "none derived" against the 40
+      declarations: not a contradiction (all 40 are the books', none the papers'), clarified in the text. Green chapter
+      "FieldEquation has a free G": wrong since 9 Dec (G is a definition); declined. Positions "fixed by physics": the
+      uniform step is the dial's definition and Physics' ZoomJudge found the levels do not keep it: added. Rosetta
+      "classicalCSFT asserts a tensor": tensorObj is unconstrained (a direct sum is lawful); the comment is wrong:
+      clarified. Winding title: kept (the chapter states its scope first and last). Q2: the chats' topics covered, but
+      OpenCyc in Lean (sherlock's CycNative, cycids) is missing from the book: to write. Q3: graph Laplacians in Mathlib
+      -> new chapter "The Network's Green Function, from Mathlib" (netGreen, massless_no_green, ring_is_cycle,
+      kernel-verified); leanblueprint and axioms as class hypotheses: to write; "Sherlock is bespoke Python": wrong
+      (Lean). Q4: golden nugget = proof status as machine-audited content (the book's thesis); its six chapter ideas
+      weighed: the distributional Green pair and Mathlib monoidal instances (with #string_diagram) are the feasible ones.
 - [ ] Computer Science (from 13 Dec 01:5x; 13,600 own words, six Reading stubs). The chat sweep: 13 pending threads
       (session file book-sweep-cs-neuro2.txt; private). The book's own ask (Hopfield chapter): "If the model claims
       classical networks fail where FM-HN succeeds, one can test against stronger baselines."

@@ -13,6 +13,7 @@ import TTLib.Books.FormalMathematics.Green
 import TTLib.Books.FormalMathematics.Positions
 import TTLib.Books.FormalMathematics.Rosetta
 import TTLib.Books.FormalMathematics.Winding
+import TTLib.Books.FormalMathematics.Network
 
 /-!
 # Formal mathematics · the Fractal Thesis's book
@@ -205,6 +206,8 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Rosetta.cCoarse),
    ([kernelVerified], Rosetta.cReversal),
    ([kernelVerified], Rosetta.cDyadic),
+   ([kernelVerified], Network.cNetwork),
+   ([kernelVerified], Network.cRingIsCycle),
    ([kernelVerified], Winding.cWhole),
    ([kernelVerified], Winding.cProtected)]
 
