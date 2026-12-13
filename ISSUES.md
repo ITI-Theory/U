@@ -15410,6 +15410,21 @@ in real time in the browser. Steps, each its own commit and verdict:
       set's G_esre is 0), G_srs 1.76, alpha 1.00, beta 1.05, t0 1.04. One departure from the registration: W4' is
       written in OpenFit.lean, not appended to SheetRun (one script, one record). Book: a paragraph in The flat sheet.
 - [ ] 3. The memory layer on a coarse parcellation of the sheet (W6, W7).
+      REGISTERED (13 Dec 13:1x, Copilot, before any code). Steps 2b and 3 together: the sheet of step 2 (the median
+      set, 32 x 32, RK4 0.5 ms) made nonlinear and given its memory. The sigmoid: the cortical source enters the wave
+      as tanh(u), slope 1 at rest, so step 2's linear sheet is its small-signal limit. The memory layer
+      (memory-layer): 8 x 8 parcels of 4 x 4 patches; patterns xi in {-1,+1}^64 (seeded, independent, balanced); W =
+      (1/M) sum xi xi^T with a zero diagonal; the cortical source gets kappa * W applied to the parcels' mean phi_e
+      (each patch its parcel's row). kappa calibrated once, before any recall trial: the smallest of 0.5, 1, 2, 4, 8,
+      16 at which one stored pattern (M = 1), imposed as the initial parcel state with amplitude 0.5, keeps an overlap
+      of at least 0.9 for 2 s without noise; if none does, W6 and W7 fail. Temperature (limbic-temperature): the
+      noise into the relay scaled by T = T0 (1 + 2 Phi), T0 such that the linear sheet's rest fluctuation of u has RMS
+      0.1; cold Phi = 0, hot Phi = 1. A trial: the cue (the pattern with 30% of its signs flipped, seeded) imposed as
+      the initial parcel state with amplitude 0.5, then 1.5 s free with noise; recalled if the overlap of sign(the
+      parcel means of phi_e over the last 0.5 s) with the stored pattern is at least 0.9. W6: M = 6 (about a tenth of
+      64), 100 trials (each a random stored pattern and cue), cold. W7: M = 9 (0.14 of 64), 100 trials cold and 100
+      hot, the same patterns and cues. The script books/T-Theory/neuroscience/sheet_memory.py writes
+      TTLib/Books/Neuroscience/MemoryRun.lean (a WorkingModel.Memory); the judge MemoryJudge.lean.
 - [ ] 4. The folded sheet: a cortical surface whose licence allows release (to check before use), the cotangent
       Laplacian; the USM scene thinking-brain in WebGPU (W9).
 - [ ] 5. Verdicts in Lean, the book sections (Neuroscience, Computing), the monitor's decision.
