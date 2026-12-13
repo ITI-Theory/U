@@ -6530,7 +6530,8 @@ in a paper or in Sherlock is their UAT, and the fix goes back to the source (ISS
 A book is *dev-done* (before the author reads it) when: (1) no "Reading <paper>" stub is left, each paper argued in the
 book's own chapters and printed in its appendix; (2) its thesis is a TTLib claim and its Lean ledger has 0
 contradicted, 0 unbacked; (3) each honest test is registered before it is run and decided in Lean, a failure reported
-as one; (4) the gates pass: its affidavit, typed counts, the PDF, the citations; (5) what it found in the papers is
+as one, and every book has at least two such tests, the verbal ones too (the author, 13 Dec 14:1x: "yes, that rule
+seems good, and easily adjustable"; aggregate public data or model runs, never personal data); (4) the gates pass: its affidavit, typed counts, the PDF, the citations; (5) what it found in the papers is
 corrected in them; (6) its own text, the cheatsheet included and the papers' inserts excluded, is at least 30,000 words, about 100
 pages of our layout (the author, 15:5x: "a minimum content limit of 100 pages ... if there is more content then dont
 stop at 100"; it replaced 60,000-80,000). Length follows worth, not the reverse: each candidate chapter is done now
