@@ -15036,6 +15036,21 @@ as for every document. One book first, read by the author, then the rest.
       "The line and the loop", in The Memory in the Alpha Line; Scene thinking-brain (the author's 3D brain, 11:0x);
       the temporal-dynamics paper's Tested Since and registry/model.yaml's memory-linewidth say so. Next: fit eyes open
       and closed together (Rowe's priors), and measure the ring-down in time.
+      REGISTERED (13 Dec 11:4x, Copilot, before any code is written; the author, 11:39: "yes pls, go with that", the
+      memory measured in time). A note first: the signal's autocorrelation is the Fourier transform of its spectrum
+      (Wiener-Khinchin), so tau_m from the width already is the measured signal's coherence time; what is in doubt is
+      only reading it as the loop's damping. Memory the width cannot show is measured by detrended fluctuation analysis
+      (DFA; Peng et al. 1995; for alpha amplitude, Linkenkaer-Hansen et al. 2001). Neuroscience, memory in time. DFA:
+      the series mean-removed and integrated; windows of n samples (8 sizes, log-spaced), each linearly detrended; F(n)
+      the RMS of the residuals; the exponent the slope of log F on log n (0.5: no memory; above: persistent). EEG: the
+      alpha chapter's 30 eyes-closed minutes at Oz; band-passed at the subject's measured peak f0 +- 2 Hz (Butterworth,
+      order 4, forward and back), the Hilbert amplitude, DFA over windows of 2 to 10 s. Control: the same on a
+      phase-randomised copy of each raw signal (same spectrum, seed 0). Heart: Fantasia's 40 RR series (the slow-rhythm
+      chapter's cleaning), DFA over 16 to 64 beats. D1 (memory beyond the alpha line, in its amplitude): the EEG exponent
+      exceeds its control's by at least 0.05 in at least 20 of 30. D2: the EEG exponent at least 0.55 in at least 20 of
+      30. D3 (memory beyond the 0.1 Hz line, in the heart): the RR exponent at least 0.55 in at least 27 of 40. D4, a
+      check: the controls' median exponent within 0.40-0.65. The script books/T-Theory/neuroscience/memory_dfa.py writes
+      TTLib/Books/Neuroscience/Dfa.lean; the verdicts Lean's (DfaJudge.lean); a failed one reported as failed.
 - [x] Computer Science, H-AL's review (13 Dec 05:5x; answers private, Me/notebooklm/hal-answers/2026-12-13-computer-
       science-q1..q4.md; source 5bc3fc2b). Q1: The Stronger Baseline accurate and disciplined; findings checked: the
       synthesis paper's Tested Since lacked the stronger baseline: added (and the phantom jam, so the poles bullet says
