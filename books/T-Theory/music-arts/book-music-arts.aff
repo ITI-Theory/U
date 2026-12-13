@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-music-arts.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-music-arts" "[T]-Theory: Music and the Arts" document "BOOK-music-arts"
-  source "books/T-Theory/music-arts/book-music-arts.md" frozen "c8b332a0" blob "f1a48aa79edf0ce048b783d0e1fea37ee0a553f3"
+  source "books/T-Theory/music-arts/book-music-arts.md" frozen "bdb5831b" blob "53d5404e1024439980b483dd1bb4ad12094384a5"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-music-arts.yaml"
 
   claim A1
