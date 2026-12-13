@@ -14952,7 +14952,10 @@ as for every document. One book first, read by the author, then the rest.
       with forcing) rather than to each other; lead and follow, the two-person coupling; the line of dance, a
       leaderless ring flow (the phantom jam, the flock). Uses: Music & Arts (shared beat vs mutual coupling), Complex
       Systems (jams on the line of dance), ASD (does a common drive lower the cost of coupling? with the
-      double-empathy test, matched vs mixed pairs). Data and licences to find first.
+      double-empathy test, matched vs mixed pairs), Society (the author: "also is not related to language in society
+      book?": language as the society's common drive, conventions grown from pairs, naming-game and committed-minority
+      experiments; explicit language as a clear drive against costly mutual tuning, the ASD link). Data and licences to
+      find first.
 - [x] Formal Mathematics, H-AL's re-check (13 Dec 08:xx; answers private, Me/notebooklm/hal-answers/2026-12-13-formal-
       mathematics-recheck-q1/q2.md; source 11fc17a3). Q1: the new chapters accurate. Q2: all eight findings of the review
       dealt with. The weakness it names, no distributional PDE infrastructure, is route 2 (the distributional Green
