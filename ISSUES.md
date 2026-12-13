@@ -14955,6 +14955,12 @@ as for every document. One book first, read by the author, then the rest.
       valleys' BRIDGE (the resource; EMDR's resource installation), the window of tolerance as a warm, not hot, field
       (CapacityJudge: heat near capacity hurts recall). The sources to verify when registering; the model's claims are
       pictures, not clinical guidance, and the chapter says so.
+      Two variants to register with it (the author, 12:5x): pre-verbal memory and C-PTSD. Pre-verbal: patterns stored
+      with and without a language component (the programme's pre-verbal channel: the Pre-Verbal Manifold paper, the
+      chamber's PV dial below the language dial); does the load-and-restore cycle soften both, or only the worded ones?
+      C-PTSD: each condition with P13's C-PTSD operator off and on (a hotter field, a narrower warm window). And a
+      therapy that works below the limbic hinge, on the brainstem's orienting before the emotional response (as Deep
+      Brain Reorienting does, Corrigan; the name to confirm), as a third arm in the body band.
 - [ ] Neuroscience (from 13 Dec 02:3x; 12,200 own words, five Reading stubs). The chat sweep: 11 pending threads (session
       file book-sweep-cs-neuro2.txt; private).
       REGISTERED (13 Dec 02:4x, Copilot, before any code is written or any data downloaded; the author, 02:31: "go go go").
