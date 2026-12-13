@@ -38,7 +38,7 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   crowd test on public data (Juelich BaSiGo single file, six runs): the measured optimal-velocity model does not place
   stop-and-go (pooled sensitivity negative; W1, W2 refuted, W3 holds); the onset is sharp (0.56-0.51 m headway) and
   the stops travel backwards; next registration the full velocity difference model. Then 30k for all four.
-- **13 Dec 09:0x-10:3x (the author: "carry on", yes to the cold `--new`):** the cold account's fresh conversation is
+- **13 Dec 08:5x-09:4x (the author: "carry on", yes to the cold `--new`):** the cold account's fresh conversation is
   rejected too: not size but its daily chat quota (about 60 asks since 18:15 yesterday); retry Penrose 30-34 this
   evening. Computer Science, the tall thin barrier (Farhi's spike): quantum beats heat by far on a thin spike, but a
   classical spin following the averaged energy crosses it too (B1, B2, B4 hold); on a wide spike the quantum gap falls

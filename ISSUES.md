@@ -14805,7 +14805,7 @@ as for every document. One book first, read by the author, then the rest.
       jam at h = 1.1 (margin -0.03), nowhere else on the stable side; no overtaking. The registration said "kicked back"
       but gave the effect, "its headway to the car ahead nearly closed": the code did the effect (displaced forward).
       Book: "The Phantom Jam", after The Threshold as a Pole; Scene tag phantom-jam (THE RING ROAD).
-      REGISTERED (13 Dec 09:xx, Copilot, before any analysis code; only the data's format read: runs, walkers, ring
+      REGISTERED (13 Dec 08:3x, Copilot, before any analysis code; only the data's format read: runs, walkers, ring
       length, frame rate). Complex Systems, the crowd test's first question (chapter "When a Crowd Becomes a Medium"):
       does stop-and-go in people start where the measured even flow loses linear stability, as on the ring road? Data:
       Juelich BaSiGo single-file experiment (DOI 10.34735/ped.2013.7; Ziemer, Seyfried, Schadschneider 2016): walkers
@@ -14827,7 +14827,7 @@ as for every document. One book first, read by the author, then the rest.
       crowd) is not tested: a single file does not become turbulent; it stays open. The script
       books/T-Theory/complex-systems/crowd_singlefile.py writes TTLib/Books/ComplexSystems/Crowd.lean; the verdicts
       Lean's (CrowdJudge.lean); a failed one reported as failed.
-      (13 Dec 09:xx, Copilot) Judged (CrowdJudge.lean): W1, W2 refuted; W3 holds (4 order changes in 2,325 frames, run
+      (13 Dec 08:4x, Copilot) Judged (CrowdJudge.lean): W1, W2 refuted; W3 holds (4 order changes in 2,325 frames, run
       N = 55; none elsewhere). The pooled fit: v0 0.599 m/s, hc 0.876 m, w 0.436 m, a -0.080 /s (negative): every
       margin positive, W1 no test; the simulations run away (W2). No run met the registered stop-and-go criterion: the
       dense runs' moving phases are slower than 0.3 m/s (90th percentile 0.17-0.22). What holds (cWhatHolds): runs
@@ -14975,7 +14975,7 @@ as for every document. One book first, read by the author, then the rest.
       closed-eye alpha tail can flatten the closed slope (specparam would separate); the assumption "eyes open = more
       aroused" may be the weak link: next, one state against a measured arousal (heart rate, skin conductance).
       Book: "The Temperature With the Eyes Open".
-      REGISTERED (13 Dec 10:0x, Copilot, before any code is written; the chapter's own next step: "specparam would
+      REGISTERED (13 Dec 09:2x, Copilot, before any code is written; the chapter's own next step: "specparam would
       separate them", "and of more channels than one"). Neuroscience, the eyes-open slope with the spectrum
       parameterised. The same 30 subjects, runs 1 (open) and 2 (closed), the same Welch spectra (4 s Hann, 2 s overlap).
       specparam as released (fooof 1.1.1; Donoghue et al. 2020): 2-40 Hz, aperiodic mode fixed, peak widths 1-8 Hz, at
@@ -14985,7 +14985,7 @@ as for every document. One book first, read by the author, then the rest.
       of 30. R3, a check on the fits: R^2 at least 0.95 at Oz in at least 54 of the 60 subject-runs. The script
       books/T-Theory/neuroscience/eeg_specparam.py writes TTLib/Books/Neuroscience/Aperiodic.lean; the verdicts Lean's
       (AperiodicJudge.lean); a failed one reported as failed.
-      (13 Dec 10:2x, Copilot) Judged (AperiodicJudge.lean): R1, R2, R3 all REFUTED. Oz: flatter open 13, steeper 16,
+      (13 Dec 09:3x, Copilot) Judged (AperiodicJudge.lean): R1, R2, R3 all REFUTED. Oz: flatter open 13, steeper 16,
       one tie; the eight-channel mean: flatter 16, steeper 14; R^2 >= 0.95 in 47 of 60 (10 of the 13 short eyes-open
       runs), >= 0.9 in 57. What holds (cNoDirection): no consistent direction; the simple fit's 19 of 30 steeper does
       not survive the parameterisation. Book: "The slope, parameterised", in The Temperature With the Eyes Open; the
@@ -15043,7 +15043,7 @@ as for every document. One book first, read by the author, then the rest.
       (13 Dec 06:2x, Copilot) Judged (CapacityJudge.lean): H1 holds (199/200 at 0.10, 12/200 at 0.20), H2 REFUTED
       (at 0.14 annealed 46 against 157 zero-temperature), H3 holds (200/200 both at 0.05). What holds (cHurts): annealing
       lowers retrieval at every load 0.10-0.16. Book: a section of the Hopfield chapter, "Temperature near capacity".
-      REGISTERED (13 Dec 09:1x, Copilot, before any code is written; the Stronger Baseline chapter's open row: "a
+      REGISTERED (13 Dec 09:0x, Copilot, before any code is written; the Stronger Baseline chapter's open row: "a
       landscape separating thermal from quantum crossing would need tall, thin barriers; untested"). Computer Science,
       the tall thin barrier. Farhi, Goldstone and Gutmann's spike (2002): n bits, cost f(w) = w (w the Hamming weight)
       plus a spike of height sqrt(n) at w = n/4 (thin: that one weight) or on every w with |w - n/4| < sqrt(n)/2 (wide);
@@ -15059,7 +15059,7 @@ as for every document. One book first, read by the author, then the rest.
       semiclassical energy has exactly one local minimum at every s and n, so a classical spin following it slowly
       reaches the optimum. The script books/T-Theory/computer-science/spike_barrier.py writes
       TTLib/Books/ComputerScience/Spike.lean; the verdicts Lean's (SpikeJudge.lean); a failed one reported as failed.
-      (13 Dec 09:4x, Copilot) Judged (SpikeJudge.lean): B1, B2, B4 hold; B3 REFUTED. Thin: gap 0.480 (16) to 0.482
+      (13 Dec 09:1x, Copilot) Judged (SpikeJudge.lean): B1, B2, B4 hold; B3 REFUTED. Thin: gap 0.480 (16) to 0.482
       (512); thermal tau 9.8e2, 2.2e4, 2.7e6, 5.3e9, 7.9e14, 1.0e23 at best T 0.99 down to 0.44; one semiclassical
       minimum throughout. Wide (width 3 to 23): gap 0.234 to 7.9e-4 (a factor ~300, not 1,024); thermal within 18% of
       the thin; two semiclassical minima at every n. A fix before the verdict: the hitting time's 0 x inf gave NaN at
