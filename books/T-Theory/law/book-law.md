@@ -386,6 +386,38 @@ The legal-theory audience should therefore read the rest of the volume with two 
 | Emergency powers are a stress test for constitutional restoring forces. | `open-hypothesis` | This chapter |
 | Legal reform may fail when it perturbs slopes without crossing barriers. | `interpretive` | This chapter |
 
+# Proportionality, Plugged In {#proportionality-plugged-in}
+
+The chapters so far have offered readings. This one offers a model, and then plugs a real law into it. The theory is Andrew von Hirsch's account of proportionality in punishment [@vonhirsch1992proportionality]: the most worked-out statement of the desert view that a sentence should fit the seriousness of the crime. It is written in the programme's proof assistant the way any outside theory should be written there, as an outside user would write it: the theory's own vocabulary, its own requirements, its own premises, and nothing of the soma field `interpretive`.
+
+## The theory as a model
+
+Von Hirsch's account has a definite shape. Offences are ordered by seriousness (harm and culpability); sanctions are ordered by severity; and proportionality is a set of requirements tying the two orders together. He separates two kinds. *Ordinal* proportionality concerns how crimes are punished relative to one another: parity (equally serious crimes, equally severe sanctions), rank-ordering (the more serious crime never punished less severely) and spacing (how far apart the sanctions should be, according to how far apart the crimes are). *Cardinal* proportionality concerns the scale's anchoring: how harsh the whole scale is. His central claim about the second is that desert sets only loose outer limits on it. A third requirement concerns prior record: a first offender earns a discount, which is lost progressively over the first few convictions, after which the record adds nothing. He calls this the progressive loss of mitigation.
+
+In the model (`TTLib.Theories.Proportionality`), a sentencing law is a *scale*: a function from an offence and a prior record to a severity, with a seriousness order on the offences. The requirements are properties of a scale. Three of von Hirsch's claims about how they relate are theorems about the theory, checked by the kernel `kernel-verified`:
+
+- rank-ordering brings parity with it: a scale that never punishes the more serious offence less punishes equally serious offences equally;
+- anchoring is free: pass every severity of an ordinally proportionate scale through any order-preserving map (double everything, add a year to everything, take square roots) and the result is still ordinally proportionate. The ordinal requirements cannot say how harsh the scale should be. Von Hirsch argued this; in the model it is a proof of a few lines;
+- progressive loss of mitigation bounds the record: once the discount is lost, no further conviction raises the sentence.
+
+These are claims about the theory's logic, not about justice. The theory also has premises about the world, and the model keeps them apart, as opaque propositions with no witness. The one it needs most is that people rank offences' seriousness much alike, so that there is a seriousness order to scale against. The model records no survey, so the premise is open, and it is shown as open `open-hypothesis`.
+
+The vocabulary underneath is a trimmed subset of the common-sense knowledge base OpenCyc, which already has the law's furniture: a criminal act is an illegal action and a human activity; a criminal is a person; a punishment is a normative specification; a legal code is a code of conduct; a court case is a legal conflict. The model uses these eight facts and nothing else of OpenCyc's thousands of legal constants. That is the trim. The theory has used OpenCyc's terms, and so it can be read against everything else OpenCyc knows `derived-under-assumptions`.
+
+## Plugging in a law
+
+A theory written this way is a socket. Any sentencing law that can be written as a scale plugs into it, and the requirements become checks on that law. The first law plugged in is the United States Sentencing Commission's Sentencing Table [@ussc2024guidelines]: 43 offence levels by six criminal-history categories, each cell a range of months. It is a public-domain work of the US government. The offence level stands for seriousness; the category stands for prior record.
+
+Four checks were registered before the table was downloaded (ISSUES.md, ISS-176): P1, rank-ordering (no category's range ever falls as the level rises); P2, spacing (from level 15 to 38, each level raises the first offender's minimum by a roughly constant proportion, 5 to 20 per cent); P3, limited weight (from level 15 to 38, the worst record's minimum is at most twice the first offender's); P4, the worst record never outweighs four levels of seriousness. The Lean kernel decides each against the table as transcribed (`Law.Sentencing`, `Law.SentencingJudge`).
+
+The table passes the first two and fails the other two. Rank-ordering holds everywhere. Spacing holds: each level raises the minimum by about 12 per cent (never less than 10 or more than 17), so the minimum doubles roughly every six levels. In von Hirsch's terms that is a geometric scale, with equal steps of seriousness given equal proportional steps of severity `empirical-result`. But prior record weighs more than desert allows. At level 15 the worst record's minimum, 41 months, is 2.28 times the first offender's 18. The ratio falls with seriousness, but stays above two up to level 22. In terms of seriousness, the worst record is worth seven offence levels in the middle of the table and five at the top. A first offender at level 22 and a sixth-category offender at level 15 face the same minimum. No check passes at any of the twenty levels tested for P4 `empirical-result`.
+
+The reading is not that the guidelines are wrong. They were not written to von Hirsch's theory. The Commission's own introduction to criminal history gives four reasons for its weight: a repeat offender is more culpable than a first offender; deterrence needs a clear message that repeated crime is punished more; the public needs protection from the likely reoffender; and repeated crime shows that rehabilitation is unlikely. Only the first is desert's, and the other three give record its weight on purpose. The reading is narrower and checkable: on the requirements desert sets, the US table is ordinally proportionate in seriousness and disproportionate in record, and the disproportion is largest at the low-middle levels `interpretive`.
+
+## Why this matters for the volume
+
+The check cost a table, a transcription and four registered sentences. It needed no field theory at all, and that is the point. The programme's claim for law is not that legal theories need its physics. It is that a theory written as a model can be checked against any law that plugs into it, mechanically and in public. Change the law and the same requirements judge it again. The next laws in line are the Sentencing Council's guidelines for England and Wales (Open Government Licence), whose grids of culpability by harm ask the same questions of a different design. Change the theory, to a consequentialist account in which record matters for prediction, and the same law gives different verdicts `open-hypothesis`. The proportionality of a whole legal system becomes a computed property, not a matter of rhetoric.
+
 # Affidavits: Claims, Exhibits and Precedent
 
 Law has a mature technology for turning a story into checkable statements: the affidavit. A witness states facts, one to a paragraph, each within their own knowledge, and attaches the documents they rely on as exhibits; the statement is sworn, so a false one has consequences; and the court weighs it against other evidence under a stated standard of proof. The programme's checker, Sherlock, borrows the form deliberately (paper SH1). This chapter reads the borrowing in both directions: what the legal form gives a checker of research prose, and what the checker's results show about legal reasoning `interpretive`.
@@ -439,77 +471,51 @@ The sharpest limit is the oldest rule of natural justice: no one should be a jud
 | OpenCyc's work/showing distinction parallels copyright's work/copy distinction. | `interpretive` | This chapter; paper SH1 (Exhibit C) |
 | Sherlock is not a court, and its author is not independent of the programme it checks. | `interpretive` | This chapter; paper SH1 |
 
-# Reading the Soma-Field Research Programme
+# What the Papers Contribute
 
+Six papers carry this volume's argument, and six are printed at the end in their own voice. What follows says what each contributes to a lawyer or legal theorist, and where its claims are readings and proposals rather than findings.
+
+## The Soma-Field Research Programme
 The first embedded paper is the programme synthesis. Lawyers should read it less as a source of legal conclusions than as a methodological charter. It presents a sequence: identify a recurring mathematical structure, build a model, test a bounded computational prediction, and maintain a claim ledger. For legal theory, that sequence is more important than any particular physics claim. The law volume needs exactly this discipline because jurisprudential metaphors can travel too easily.
 
 The synthesis also introduces the programme's central risk: strong language about identity under relabelling. In law, such language must be handled with care. A legal right is not a particle; a constitution is not a compactification; a judgment is not a wave equation. The useful question is whether particular legal structures share enough formal features with attractor, topology, or control structures to permit carefully bounded theorem or model transfer `derived-under-assumptions`.
 
 Read the paper, then, as an invitation to build a legal claim registry. Each legal import should name its state space, assumptions, predicted observable, disconfirmation condition, and evidence label. "Rule of law as ergodicity" becomes a hypothesis about differential legal exposure. "Rights as invariants" becomes a hypothesis about persistence under stress. "Regulation as source term" becomes a hypothesis about policy trajectory and threshold effects.
 
-{{AddPaper ../../paper/soma/soma-field-synthesis/soma-field-synthesis.md}}
-
-{{AddPage}}
-
-# Reading the Universal Somatic Field
-
+## The Universal Somatic Field
 The Universal Somatic Field paper supplies the Green's-function frame. For lawyers, its central pedagogical value is the notion of response: what happens here if one perturbs there? Legal systems are response systems. A judicial decision in one court changes settlement behaviour elsewhere. A statute alters compliance departments, insurance pricing, administrative guidance, activism, and litigation strategy. A constitutional crisis propagates through institutions.
 
 The paper's physical claims must be read under the evidence boundaries used throughout this volume. The M-theory isomorphism is formal and structural, not a legal or physical proof of social ontology. The consciousness threshold theorem is arithmetic about a predicate, not a proof of phenomenology. The scale architecture is a proposed response grammar across scales `derived-under-assumptions`.
 
 The legal reader should extract a modest tool: the propagator as a way to ask about institutional impulse response. Which legal signals propagate, which decay, which amplify, and which reflect from institutional boundaries? Those questions can become empirical without requiring lawyers to accept the programme's cosmological claims.
 
-{{AddPaper ../../paper/soma/universal-somatic-field/universal-somatic-field.md}}
-
-{{AddPage}}
-
-# Reading Law as Field Constraint
-
+## Law as Field Constraint
 The anchor law paper states the volume's legal theses in their most compact form: norms are attractor constraints; rights are topological invariants; regulation is $J_{\text{law}}(t)$; rule of law is ergodicity; uncertainty is attractor fragmentation; constitutional law is meta-constraint. It should be read as a research manifesto rather than a completed jurisprudence.
 
 Its strongest contribution is vocabulary. Prohibition, permission, mandate, remedy, right, review, and uncertainty are given dynamic roles. This helps legal theorists ask what legal forms do over time. Its weakest point is operationalisation. The paper does not yet define a legal state space, compute a winding number, estimate a spectral gap, or test an ergodicity defect. Those are the necessary next steps `open-hypothesis`.
 
 The paper is most defensible when paired with Hart, Fuller, Dworkin, Raz, Hohfeld, rights theory, and law and economics. Hart prevents the model from ignoring validity and the internal point of view. Fuller prevents it from ignoring legality's guidance conditions. Dworkin prevents it from treating rights as mere costs. Raz prevents it from equating authority with force. Economics prevents it from ignoring incentives and transaction costs. Critical jurisprudence prevents it from calling stable domination justice.
 
-{{AddPaper soma-law/soma-law.md}}
-
-{{AddPage}}
-
-# Reading Mathematical Co-identification
-
+## Mathematical Co-identification
 The Mathematical Co-identification paper is the safeguard for this volume. Its message is that theorem transfer is legitimate only under matched type signatures. For law, this is a demanding standard. Legal type signatures include not only formal structure but authority, source, remedy, procedure, justification, temporality, and institutional role. A model that ignores these will import the wrong theorem.
 
 The paper distinguishes co-identification from analogy and reduction. Most legal readings in this book are not yet co-identifications; they are disciplined analogies or modelling hypotheses. Calling them otherwise would overstate the evidence. The legal programme should aspire to co-identification only in narrow domains where the state space and operator are specified well enough for assumptions to be checked `derived-under-assumptions`.
 
 Lawyers should pay particular attention to the paper's failure modes. Unit coincidence, metaphor traps, over-identification, and hidden boundary mismatches are common in interdisciplinary legal scholarship. The field language should earn its keep by making predictions or clarifying doctrine. If it merely renames familiar ideas, it should be retired.
 
-{{AddPaper ../../paper/soma/mathematical-co-identification/mathematical-co-identification.md}}
-
-{{AddPage}}
-
-# Reading the Soma-Field Model
-
+## The Soma-Field Model
 The Soma-Field paper gives the affective and attractor machinery from which the legal volume borrows its landscape language. It models emotional dynamics with Hopfield energy, thresholds, basins, and interventions. The legal import is not clinical. It is formal: social and institutional systems also show stable patterns, barriers, memory, and path-dependent transitions.
 
 The paper should be read with two protections. First, clinical and trauma claims are outside this volume's legal competence and remain bounded by their own evidence labels. Second, importing the attractor vocabulary into law does not imply that legal subjects are merely emotional particles. Persons reason, interpret, contest, and hold rights. Institutions deliberate and justify. The landscape is a model of constraints, not a reduction of agency `interpretive`.
 
 For jurisprudence, the most useful idea is below-threshold persistence. Some legal effects persist before they become visible as cases: chilling effects, compliance cultures, enforcement rumours, bureaucratic habits, professional expectations, and private ordering. Law's field often moves before doctrine notices. That is a legal insight worth testing.
 
-{{AddPaper ../../paper/soma/soma-field-paper/soma-field-paper.md}}
-
-{{AddPage}}
-
-# Reading the Physical Substrate
-
+## The Physical Substrate
 The Physical Substrate paper asks what material body could host the soma field. Its direct subject is biotensegrity, fascia, interoception, and biofield physiology, not law. Its legal relevance is analogical: no field propagates without a substrate. For legal systems, the substrate is institutional and social: records, offices, budgets, professions, courts, agencies, technologies, enforcement bodies, media, and public habits.
 
 This matters because legal theory often speaks as if rights and rules act once declared. In practice they require carriers. A judgment needs clerks, forms, enforcement, lawyers, interpreters, funding, compliance, publicity, and trust. If the substrate is damaged, the signal decays. A legal right without institutional substrate becomes symbolic. A legal duty without monitoring becomes aspirational. A remedy without enforcement becomes a paper basin `interpretive`.
 
 Read the physical paper, then, as a reminder to look for the medium. The legal field is not an abstraction floating above society. It is maintained by people, buildings, files, software, money, language, habit, and courage. Topology without substrate is diagrammatic; legality without institutions is promise without path.
-
-{{AddPaper ../../paper/soma/soma-physical-substrate/soma-physical-substrate.md}}
-
-{{AddPage}}
 
 # Conclusion: The Geometry of Justice, Kept Honest
 
@@ -575,6 +581,10 @@ The next legal task is not another slogan but a pilot study. Choose one right, o
 | The legal field programme needs negative controls and falsification criteria. | `open-hypothesis` | This volume |
 | Institutional substrate matters: rights require carriers, procedures, funding, and enforcement. | `interpretive` | Physical Substrate reading; this volume |
 | A legal propagator could be estimated as institutional impulse response. | `open-hypothesis` | USF reading; this volume |
+| On the US Sentencing Table, rank-ordering holds (P1) and spacing holds: each offence level raises the first offender's minimum by 10-17%, a geometric scale (P2). | `empirical-result` | `Law.SentencingJudge` |
+| Rank-ordering brings parity; anchoring is free under any order-preserving re-scaling; progressive loss of mitigation bounds the record. | `kernel-verified` | `Theories.Proportionality` |
+| The US table gives prior record more weight than desert's limit: the worst record's minimum is above twice the first offender's at levels 15-22 (P3 refuted), and worth five to seven offence levels at every level tested (P4 refuted). | `empirical-result` | `Law.SentencingJudge` |
+| People rank the seriousness of offences much alike (the premise an ordinal scale needs). | `open-hypothesis` | `Theories.Proportionality` |
 
 ## The ledger against the model {.unnumbered}
 
@@ -582,6 +592,34 @@ Each row of the Evidence Ledger: its labels against the state the Lean model com
 
 ::: {.model-ledger ledger="TTLib.Books.Law.ledger"}
 :::
+
+# The Papers {.unnumbered}
+
+The papers the chapter "What the Papers Contribute" introduces, as published, each in its own voice. Their claims are read through this book's evidence labels and its ledger.
+
+{{AddPaper ../../paper/soma/soma-field-synthesis/soma-field-synthesis.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/universal-somatic-field/universal-somatic-field.md}}
+
+{{AddPage}}
+
+{{AddPaper soma-law/soma-law.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/mathematical-co-identification/mathematical-co-identification.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/soma-field-paper/soma-field-paper.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/soma-physical-substrate/soma-physical-substrate.md}}
+
+{{AddPage}}
 
 # [T]-Theory Cheatsheet
 

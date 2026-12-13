@@ -9,6 +9,7 @@ import TTLib.Papers.P3
 import TTLib.Papers.P4
 import TTLib.Papers.P5
 import TTLib.Books.Law.SentencingJudge
+import TTLib.Theories.Proportionality
 
 /-!
 # Law · the Fractal Thesis's book
@@ -195,13 +196,16 @@ def ledger : List (List Label × Claim) :=
    ([interpretive], c23),
    ([openHypothesis], c24),
    ([empiricalResult], SentencingJudge.cP1),
-   ([empiricalResult], SentencingJudge.cP2)]
+   ([empiricalResult], SentencingJudge.cP2),
+   ([kernelVerified], Theories.Proportionality.cAnchoring),
+   ([kernelVerified], Theories.Proportionality.cParity),
+   ([kernelVerified], Theories.Proportionality.cPlateau)]
 
 #labels ledger
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ [SentencingJudge.cP3, SentencingJudge.cP4] ++ Papers.P4.claims ++ Papers.P20.claims ++ Papers.P3.claims ++ Papers.P1.claims ++ Papers.P5.claims
+  ledger.map (·.2) ++ [SentencingJudge.cP3, SentencingJudge.cP4, Theories.Proportionality.cConsensus] ++ Papers.P4.claims ++ Papers.P20.claims ++ Papers.P3.claims ++ Papers.P1.claims ++ Papers.P5.claims
 
 #status claims
 
