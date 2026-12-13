@@ -15211,6 +15211,24 @@ as for every document. One book first, read by the author, then the rest.
       1,622, 47%; median tau 9 against valence's 8); B2 REFUTED (median lag 0; 806 lead, 829 lag). The ratings carry the
       raters' inertia; the mechanisms' clocks need bodily measures. Book: "The mechanisms' clocks, tested" (BRECVEMA as a
       Dynamics), three paragraphs and a ledger row; Aljanaki et al. 2017 on Crossref.
+- [ ] Social Science: language and conventions, REGISTERED (14 Dec 00:4x local 23:4x, Copilot; the paper's headline known
+      (failure at 21% committed, success at 25%) and trial 1's first rows seen; a transfer test, labelled so). Centola,
+      Becker and Baronchelli 2018 (Science 360:1116), their complete trial data (ndg.asc.upenn.edu, the PDF; no licence
+      stated; facts): ten trials of a naming game, N people, cm_count committed confederates pushing a new name; a
+      trial tips if in its last round the alternative's adoption is at least 50%. L1 (the flock's numbers transfer: a
+      committed 4% restored order in Complex Systems' flock): every trial with at least 4% committed tips. L2 (the
+      paper's own threshold, checked from the rows): every trial below 25% committed fails and every trial at or above
+      25% tips. L3: no trial tips below 20% committed (people need at least five times the flock's share). Script
+      books/T-Theory/social-science/conventions.py writes TTLib/Books/SocialScience/Conventions.lean; the judge
+      ConventionsJudge.lean.
+- [ ] Social Science: non-verbal communication and rapport, REGISTERED (14 Dec, Copilot, before the questionnaire values
+      are read). Schnitzler, Perla and Korn's whole-body synchrony (as the ASD test; OSF pvgwe; the author: "just use
+      it"): per dyad, the observed synchrony (the ASD test's measure) and the dyad's mean change in positive affect,
+      post minus pre, from data/questionnaire_observations.csv (PANAS positive affect, the participants of that dyad).
+      N1 (coupling raises rapport, the rapport chapter's claim): Spearman's rho between dyad synchrony and the dyad's
+      positive-affect change is positive. N2: rho at least 0.3. N3 (by kind): within the non-autistic dyads alone, rho
+      positive. Script books/T-Theory/social-science/synchrony_affect.py writes TTLib/Books/SocialScience/Rapport.lean;
+      the judge RapportJudge.lean.
 - [ ] Law, the kick-off (13 Dec 22:05, the author: "way out on the edge of my comfort zone, happy to default ... we now
       have a pretty good model in lean ... model law, which we will massively already have in opencyc, and trim to a
       usable T-T subset ... then do the same as the others, by plugging in different laws ... eg ... proportionality in
