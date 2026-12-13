@@ -15237,6 +15237,11 @@ as for every document. One book first, read by the author, then the rest.
       Voytek 2017's mapping: a higher E/I ratio flattens it): the High-AQ median below the Low-AQ. X3: the difference is
       not trivially small: |median difference| at least 0.05. Script books/T-Theory/psychiatry-asd/ei_slope.py writes
       TTLib/Books/PsychiatryAsd/EiSlope.lean; the judge EiSlopeJudge.lean.
+      BLOCKED (14 Dec 00:1x, no data seen): ds008763 is restricted on OpenNeuro despite its CC0 licence (the S3 objects
+      and the API refuse downloads; the author's account has no access: "no access"). The backup, RIKEN's resting EEG
+      with autistic-like traits (OSF 29qb5, Sase and Kitajo), is CC BY-NC-ND 4.0: excluded for a sold release without
+      the author's say-so. The test stays registered; its dataset to be replaced by an amendment before any data are
+      seen, when a CC0 or CC BY dataset of autistic and non-autistic (or trait-grouped) resting EEG is found.
 - [ ] Neuroscience (from 13 Dec 02:3x; 12,200 own words, five Reading stubs). The chat sweep: 11 pending threads (session
       file book-sweep-cs-neuro2.txt; private).
       REGISTERED (13 Dec 02:4x, Copilot, before any code is written or any data downloaded; the author, 02:31: "go go go").
