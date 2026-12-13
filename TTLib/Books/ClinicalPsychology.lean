@@ -14,6 +14,7 @@ import TTLib.Papers.P25
 import TTLib.Books.ClinicalPsychology.EmdrJudge
 import TTLib.Books.ClinicalPsychology.EmdrWindowJudge
 import TTLib.Books.ClinicalPsychology.FearReturnJudge
+import TTLib.Theories.Polyvagal
 
 /-!
 # Clinical psychology · the Fractal Thesis's book
@@ -211,7 +212,8 @@ def ledger : List (List Label × Claim) :=
    ([simulated], FearReturnJudge.cR1),
    ([simulated], FearReturnJudge.cR2),
    ([simulated], FearReturnJudge.cR3),
-   ([simulated], FearReturnJudge.cR4)]
+   ([simulated], FearReturnJudge.cR4),
+   ([kernelVerified], Theories.Polyvagal.cDissolution)]
 
 #labels ledger
 
@@ -219,6 +221,7 @@ def ledger : List (List Label × Claim) :=
 def claims : List Claim :=
   ledger.map (·.2) ++ Papers.P7.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P4.claims ++ Papers.P12.claims ++ Papers.P1.claims
   ++ Papers.P25.claims ++ [EmdrJudge.cE1, EmdrJudge.cE2, EmdrJudge.cD1, EmdrWindowJudge.cW3]
+  ++ (Theories.Polyvagal.contested.flatMap fun p => [p.1, p.2])
 
 #status claims
 

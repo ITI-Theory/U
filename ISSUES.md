@@ -6560,7 +6560,7 @@ question again; small edits trigger none.
 | Formal Mathematics | 25,100 | 0 | review triaged; A Verdict in the Kernel (13 Dec: how a registered test is judged); chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
 | Computer Science | 20,600 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2, FM-HN against the modern network; The Tools as Languages (CSLib, 13 Dec); the working model's cost measured (W9, 13 Dec); Information and Complexity (Lempel-Ziv: Z1, Z4 refuted, 13 Dec); 30k next |
 | Neuroscience | 21,800 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180, steps 1-4c: rhythms, memory 100/100 on 256 parcels, the eyes open, the folded sheet, the browser); Five Ways of Being Inside (13 Dec); 30k next |
-| Clinical Psychology | 18,100 | 0 | (the Trauma volume) kick-off 13 Dec (ISS-176): EMDR load-and-restore (pre-verbal, C-PTSD, DBR arms) in the memory network; the return of fear; polyvagal positive with its limits (Porges 2025), in Lean |
+| Clinical Psychology | 18,400 | 0 | (the Trauma volume) kick-off 13 Dec (ISS-176): EMDR load-and-restore (pre-verbal, C-PTSD, DBR arms) in the memory network; the return of fear; polyvagal positive with its limits (Porges 2025), in Lean |
 | Psychiatry and ASD | 17,200 | 7 | kick-off 13 Dec (ISS-176): double empathy on open data (fallback: the ballroom mechanism), E/I balance and the EEG slope, framed as difference; contested theories in Lean |
 | Music and Arts | 16,900 | 5 | kick-off 13 Dec: tests on BRECVEMA as dynamics and composition as attractor traversal (the author's two musts), more if possible, both in the DSL; the 71 chat threads swept |
 | Social Science | 17,500 | 6 | kick-off 13 Dec: tests on language and conventions (the author's most important) and non-verbal communication; both theories in the DSL |
@@ -11136,6 +11136,13 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       from inputs to states; a dose-response; a mechanism with a predicted direction), as Affidavits/Templates.lean has
       for numbers. The case study writes the polyvagal model as such templates would produce it, and records each
       template it wished it had.
+      (14 Dec 00:4x, Copilot) Written: TTLib/Theories/Polyvagal.lean (Porges 2025, mEDRA DOI resolved; Grossman 2023,
+      Crossref): the states, the hierarchy by age, neuroception, the cues by threat; dissolution and neuroception's
+      injectivity proved (kernel-verified, a theorem about the theory's logic); three empirical premises as opaque
+      propositions each beside Grossman's denial, all open (contested computed). The templates it wished it had: an
+      ordered enumeration (`hierarchy`), a total map between enumerations (`map`), an antitone law between two orders
+      (`reverses ... under ...`), a premise and its critique as a pair (`contested`). Not yet an .aff (frictions 1, 2).
+      Book: "Autonomic state and the polyvagal debate", two paragraphs and two ledger rows.
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — CLOSED
 {{Tags area.app, area.sherlock, area.theory}}
 {{Fields date.created=2026-11-28, date.start=2026-11-28, date.end=2026-12-09, epic=ISS-132-big-bang}}
