@@ -206,7 +206,7 @@ const CAPTIONS = {
   tunnel: {
     title: 'THE WAY UP · a signal, body to cortex', label: 'simulated',
     4: 'A signal from the body, the ball, travels up a nerve tunnel towards the cortex, and each boundary is a gate on its way (the thalamus, for one, gates what reaches the cortex). A gate opens when Φ, the limbic field, is above its height (gold: closed, teal: open); a closed gate stops the signal. This is the physical road; thoughts themselves are not things in tubes: they pop in the MIND CHAMBER.',
-    8: 'POKE at a closed gate and the signal tries to tunnel through, with chance exp(−3 × the gap), never zero (LimbicTunnel.lean, wkbAmplitude_pos); RESOURCE lowers every gate a little (J(t)). Which way a signal gets through is set by which gates are open.',
+    8: 'POKE at a closed gate and the signal tries to tunnel through, with chance exp(−3 × the gap), never zero (LimbicTunnel.lean, wkbAmplitude_pos); RESOURCE lowers every gate a little (J(t)). Which way a signal gets through is set by which gates are open. Tested since (the Computer Science book): tunnelling beats heat on a thin gate, but there a classical spin following the averaged field gets through as well; only a wide gate, which the averaged field still shows, is where tunnelling alone gets through.',
     11: 'The walls are the fractal of the level: dendrites, or Menger cubes for networks (the city of code\'s towers); at the centre of the loop floats a Mandelbulb, the mind. Interpretive pictures around a simulated rule.',
   },
   ureter: {
@@ -809,7 +809,7 @@ const PLACE_CAPTIONS = {
   },
   golf: {
     title: 'THE VALLEYS', label: 'interpretive',
-    4: 'Six of the model\'s basins as holes: SAFE, FIGHT, FLIGHT and FREEZE (the four basins of the co-identification paper) and AWE and GRIEF (the ground state of the QUANT-EXP-1 simulation). The ball is the state. A fairway is a low barrier, crossed often; a wire a high one, crossed rarely; a slide runs one way, easy into FREEZE and hard out; the bridge out of FREEZE is there only with the resource (help); the tunnel to AWE is barrier tunnelling, an open hypothesis. Worry balls run imagined paths: they never move the ball, but it is drawn their way (BRECVEMA\'s V, visual imagery). The widths show the model\'s stated barriers, not computed rates.',
+    4: 'Six of the model\'s basins as holes: SAFE, FIGHT, FLIGHT and FREEZE (the four basins of the co-identification paper) and AWE and GRIEF (the ground state of the QUANT-EXP-1 simulation). The ball is the state. A fairway is a low barrier, crossed often; a wire a high one, crossed rarely; a slide runs one way, easy into FREEZE and hard out; the bridge out of FREEZE is there only with the resource (help); the tunnel to AWE is barrier tunnelling, an open hypothesis. Tested since (the Computer Science book): on the QUANT-EXP-1 landscape heat carries the state over the ridge far more often than the published quantum anneal, so the tunnel is not the only way out; and tunnelling beats heat only on thin barriers, which a classical spin rolling on the averaged ground crosses too. Worry balls run imagined paths: they never move the ball, but it is drawn their way (BRECVEMA\'s V, visual imagery). The widths show the model\'s stated barriers, not computed rates.',
   },
   focus: {
     title: 'A THOUGHT, FOCUSED', label: 'interpretive',
@@ -4509,7 +4509,11 @@ export function createExplorer(hooks = {}) {
     if (modelBox && modelBox.dataset.stop !== st.stop) {
       modelBox.dataset.stop = st.stop;
       modelBox.hidden = !here.length;
-      modelBox.querySelector('ul').innerHTML = here.map(([, c]) => `<li><span class="explorer__label" data-label="${c.label}">${c.label}</span> ${String(c.say).replace(/</g, '&lt;')}</li>`).join('');
+      // TESTED (ISS-176): the books' registered tests of the claim, each with its verdict as Lean computes it
+      const tests = c => (c.tested ?? []).length
+        ? `<ul class="explorer__tested">${c.tested.map(x => `<li data-verdict="${x.verdict}"><b>${x.verdict.toUpperCase()}</b> ${String(x.text).replace(/</g, '&lt;')} <small>(${x.id})</small></li>`).join('')}</ul>`
+        : '';
+      modelBox.querySelector('ul').innerHTML = here.map(([, c]) => `<li><span class="explorer__label" data-label="${c.label}">${c.label}</span> ${String(c.say).replace(/</g, '&lt;')}${tests(c)}</li>`).join('');
     }
   }
 
@@ -4676,7 +4680,7 @@ export function createExplorer(hooks = {}) {
     rows.push(['where', `${hooks.levelLabel?.(hooks.levelId?.()) ?? ''} · ${STOP_TITLES[st.stop] ?? st.stop} · ${dim()}D`]);
     const claims = Object.entries(modelClaims ?? {}).filter(([, c]) => (c.shown_at ?? []).includes(st.stop));
     const html = rows.map(([k, v]) => `<p><b>${esc(k)}</b> ${esc(v)}</p>`).join('')
-      + (claims.length ? `<h3>CLAIMED HERE (Sherlock, registry/model.yaml)</h3>${claims.map(([, c]) => `<p class="explorer__tele-claim"><i data-label="${esc(c.label)}">${esc(c.label)}</i> ${esc(String(c.say).split('.')[0])}.</p>`).join('')}` : '');
+      + (claims.length ? `<h3>CLAIMED HERE (Sherlock, registry/model.yaml)</h3>${claims.map(([, c]) => `<p class="explorer__tele-claim"><i data-label="${esc(c.label)}">${esc(c.label)}</i> ${esc(String(c.say).split('.')[0])}.${(c.tested ?? []).length ? ` <small>tested: ${c.tested.filter(x => x.verdict === 'holds').length} hold, ${c.tested.filter(x => x.verdict === 'refuted').length} refuted</small>` : ''}</p>`).join('')}` : '');
     teleDrawer.querySelector('.explorer__tele').innerHTML = html;
   }
 

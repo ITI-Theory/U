@@ -368,6 +368,16 @@ ok(starBeats === 0 && offBeats === 0, `HEART BEAT: none at the star (${starBeats
   ok(before > 2 && during <= 1 && veil === 'flex' && after > 2, `IDLE PAUSE: the drawing stops under a veil, a key goes on (frames ${before}, ${during} paused, ${after})`);
 }
 
+// THE MODEL HERE, tested (ISS-176): at the landscape the trauma-well claim lists the books' registered tests, each with
+// its verdict as Lean computes it (registry/model.yaml `tested`, resolved by generate.py from bld/usc/model.json)
+await page.goto(`${base}/index.html#voyage=landscape`);
+await page.waitForFunction(() => document.querySelector('.explorer__model ul')?.children.length > 0, null, { timeout: 30000 }).catch(() => {});
+const tested = await page.evaluate(() => [...document.querySelectorAll('.explorer__model .explorer__tested li')]
+  .map(li => [li.dataset.verdict, li.querySelector('small')?.textContent ?? '']));
+ok(tested.some(([v, id]) => v === 'refuted' && id.includes('ComputerScience.q1-quantum-advantage'))
+  && tested.some(([v, id]) => v === 'holds' && id.includes('ComputerScience.b4-no-tunnelling-thin')),
+  `THE MODEL HERE: the landscape's claims show their tests and verdicts (${tested.length} tests)`);
+
 // a hidden element is not drawn (a class's display once overrode `hidden`: the BOOK panel, the two screens' card and
 // the phone's tabs showed with their settings off, and the audit read their INTERPRETIVE at 4D; ISS-127)
 const drawnHidden = await page.evaluate(() => [...document.querySelectorAll('[hidden]')]

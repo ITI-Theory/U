@@ -175,6 +175,10 @@ The thin spike is the case the programme hoped for and it does not deliver what 
 
 The wide spike is where the test was wrong in the other direction, and it is the more interesting result. There the average landscape has a barrier, the slowly following classical spin is stuck behind it, thermal annealing is stuck, and the quantum gap still shrinks only by a power over these sizes. Of the landscapes in this test it is the only one on which the quantum algorithm beats both classical rivals computed. Six sizes do not settle whether that persists, and spin dynamics run fast rather than slowly, or a quantum Monte Carlo simulation of the anneal, are the next rivals to compute before any advantage is claimed. For the programme the conclusion is double. The Penrose-gap reading needs a barrier that heat cannot climb and an averaged classical spin cannot roll around, a wide barrier rather than a thin one; and even where such a barrier exists, the question of whether a nervous system keeps the coherence to use it is untouched here, and belongs to the Physics volume. `open-hypothesis`
 
+{{Scene heat-or-tunnel | THE VALLEYS, the mini golf in LANDSCAPE | the ball in FREEZE, AWE and GRIEF behind the ridge: cold, it stays; turn the field's heat up and it climbs out over the ridge, as the stronger baseline did on QUANT-EXP-1's own landscape, more often than the TUNNEL beside it carries it through; the card lists each tested claim with its verdict from Lean}}
+
+{{Scene thin-and-wide | THE WAY UP, the nerve tunnel's gates | two gates of the same height, one thin and one wide: heat climbs neither; a poke tunnels through the thin one, and so does a classical spin rolling on the averaged field, which never sees it; only the wide one, still there in the averaged field, needs the tunnel}}
+
 ## Ledger
 
 | Claim | Label | Source |

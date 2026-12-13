@@ -108,6 +108,13 @@ is built, add or update its entry there. Not `registry/scenes.yaml`, which holds
 its spoken words); a built scene can become one of those under the same id. First tags: Complex Systems,
 `flock-protocols` and `reef-school`.
 
+A test's verdict in a room: `registry/model.yaml`'s claims are what each stop shows ("THE MODEL HERE", `shown_at`);
+a claim's `tested:` lists the books' registered tests by TTLib claim id, and the app's card shows each with its
+verdict as Lean computes it (`generate.py` resolves the ids from bld/usc/model.json, `make -C sherlock export` first,
+and fails on an unknown one; `npm run check:settings` checks the landscape's). A tested result that changes a room's
+reading goes three ways: the claim's `say` and `tested`, the room's caption (explorer.js, no typed numbers), and a
+`{{Scene}}` tag in the book for what the room should show next (first: heat-or-tunnel, thin-and-wide, afterglow).
+
 ## sherlock: use Sherlock
 
 Sherlock is USC's checker: documents' claims as affidavits, checked against OpenCyc and the Lean model. Its tools,

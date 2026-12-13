@@ -308,6 +308,8 @@ So half the fork is taken. The paper's "seconds" is found where the alpha chapte
 
 Three cautions. The 0.1 Hz band in heart rate mixes the baroreflex with whatever slow breathing a person falls into at rest, so the line is a mixture's, and a Lorentzian that fits it better is consistent with a damped loop, not proof of one. In most of the seventeen records without a line the fits drifted to the edges of their allowed ranges, which is why the registered rule, a line taller than its background, was needed to set them aside. And these are healthy adults lying still: the paper's memory is about emotional states, which this test does not induce. What it establishes is a property of the body's own slow loop, the one an emotional state would ride on. `derived-under-assumptions`
 
+{{Scene afterglow | THE MIND CHAMBER, THOUGHT | a thought pops over the dome and its glow fades in about a third of a second, the alpha line's memory; beneath the dome the body's slow loop, a heartbeat's rise and fall every ten seconds, carries the feeling on for about five; nothing rings for minutes, and the long memory is drawn as the uneven, scale-free ground the rhythms stand on}}
+
 ## Ledger
 
 | Claim | Label | Source |

@@ -1016,6 +1016,11 @@ body.question-active .whereami__out { display: none; }
 .explorer__model summary { cursor: pointer; font: 700 9px/1.2 'Space Mono', monospace; letter-spacing: .1em; color: #5ee7ff; }
 .explorer__model ul { margin: 6px 0; padding-left: 14px; max-height: 30vh; overflow: auto; font-size: 11px; line-height: 1.45; }
 .explorer__model li { margin-bottom: 5px; }
+.explorer__tested { margin: 4px 0 0; padding-left: 10px; max-height: none; list-style: none; font-size: 10px; opacity: .85; }
+.explorer__tested li b { font: 700 9px/1.2 'Space Mono', monospace; letter-spacing: .08em; }
+.explorer__tested li[data-verdict="holds"] b { color: #7ef0a8; }
+.explorer__tested li[data-verdict="refuted"] b { color: #ff6b7a; }
+.explorer__tested small { opacity: .6; }
 .explorer__model li .explorer__label { display: inline-block; margin-right: 4px; font-size: 9px; }
 .explorer__model [data-model-tour] { font-size: 10px; }
 /* THE GUIDE: your companion (registry/users.yaml, ISS-108) */

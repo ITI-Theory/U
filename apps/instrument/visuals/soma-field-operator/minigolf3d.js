@@ -6,7 +6,10 @@
 // is a way from one basin to another, wide where the barrier is low and the crossing frequent
 // (a FAIRWAY), thin where it is high and rare (a WIRE), steep and one-way into FREEZE (a SLIDE),
 // a BRIDGE that is there only with the resource (J: help lowers the barrier), a TUNNEL for
-// barrier tunnelling (WKB; QUANT-EXP-1 is a simulation: an open hypothesis). Every path has two
+// barrier tunnelling (WKB; QUANT-EXP-1 is a simulation: an open hypothesis; tested since, ISS-176: on its landscape
+// heat crosses the ridge far more often than the quantum anneal, TTLib ComputerScience.AnnealJudge, and tunnelling
+// beats heat only on thin barriers a classical spin also crosses, SpikeJudge; the card lists the verdicts from
+// registry/model.yaml's trauma-well). Every path has two
 // lanes, one each way, of different widths: easy into FREEZE, hard out. Φ heats the field: the
 // ball hops more. THE WORRY BALLS (author): ghosts that run imagined paths; they never move the
 // real ball, but their pull is felt (BRECVEMA's V, visual imagery: an endogenous source,
@@ -45,8 +48,8 @@ export const PATHS = [
   ['FIGHT', 'FREEZE', 'slide', 0.6, 0.06],      // easy in, hard out
   ['FLIGHT', 'FREEZE', 'slide', 0.6, 0.06],
   ['FREEZE', 'SAFE', 'bridge', 0.5, 0.0],       // out of FREEZE: only with the resource
-  ['FREEZE', 'AWE', 'tunnel', 0.12, 0.0],       // fear to awe by tunnelling (simulated, open)
-  ['FIGHT', 'AWE', 'wire', 0.06, 0.15],         // the cold classical crossing: almost never
+  ['FREEZE', 'AWE', 'tunnel', 0.12, 0.0],       // fear to awe by tunnelling (simulated, open; heat does better: AnnealJudge)
+  ['FIGHT', 'AWE', 'wire', 0.06, 0.15],         // the cold classical crossing: almost never (a warm one, often: AnnealJudge)
   ['AWE', 'GRIEF', 'fairway', 0.45, 0.1],       // "awe opens grief" (Movie.lean, +0.30)
   ['GRIEF', 'SAFE', 'wire', 0.2, 0.05],         // the slow way home; grief lingers
   ['AWE', 'SAFE', 'wire', 0.25, 0.04],

@@ -5,7 +5,9 @@
 # Its label is the claim's, the weakest link deciding it (docs/agent/THEORY-STATUS.md): a Lean
 # theorem about a definition does not make the physical reading more than its own label.
 # Sherlock checks every pointer (`make -C sherlock model`, sherlock/model.py), and the app explains
-# itself from it (the guide, the card).
+# itself from it (the guide, the card). `tested` names the books' registered tests of a claim by their TTLib claim
+# ids (ISS-176); the app shows each with its verdict as Lean computes it (bld/usc/model.json; generate.py fails on an
+# id the model does not have).
 
 claims:
   one-field:
@@ -44,19 +46,26 @@ claims:
     shown_at: [landscape, network]
   limbic-heat:
     say: "The limbic field Φ heats the landscape: stress raises the temperature, and the model's neurotype
-      operators make it hotter or colder."
+      operators make it hotter or colder. Tested since: near a memory network's capacity heat hurts retrieval
+      rather than freeing it, and an EEG's background does not heat consistently when the eyes open."
     label: derived-under-assumptions
     terms: [limbic-field, neurotype]
     papers: [P13]
     shown_at: [landscape, thought]
+    tested: [ComputerScience.h2-temperature-helps, ComputerScience.temperature-hurts, Neuroscience.a1-flatter-open,
+      Neuroscience.aperiodic-no-direction]
   trauma-well:
-    say: "A trauma is a deep well behind a high barrier: cold descent stays trapped, and leaving needs the
-      resource or tunnelling through it."
+    say: "A trauma is a deep well behind a high barrier: cold descent stays trapped. Leaving takes heat, the
+      resource or tunnelling; on the model's own landscape heat leaves it far more often than the published
+      quantum anneal, and tunnelling beats heat only on thin barriers, which a classical spin crosses too."
     label: open-hypothesis
     concepts: [classical-trapping, limbic-tunnelling]
     terms: [barrier, tunnelling]
     papers: [P2]
     shown_at: [landscape, brain]
+    tested: [ComputerScience.q1-quantum-advantage, ComputerScience.q2-classical-suffices,
+      ComputerScience.b1-quantum-crosses-thin, ComputerScience.b2-thermal-fails-thin,
+      ComputerScience.b3-thinness-matters, ComputerScience.b4-no-tunnelling-thin]
   threshold:
     say: "Below a threshold the field is real but not felt; a crossing is a felt state. The Lean proves only
       the order split; that consciousness is such a crossing is open."
@@ -65,6 +74,17 @@ claims:
     terms: [threshold]
     papers: [P20]
     shown_at: [thought]
+  memory-linewidth:
+    say: "A felt state's memory lasts as long as its oscillation rings, the inverse of its spectral line's width.
+      Measured: the alpha rhythm's line gives about 0.3 s, a percept's afterglow; the body's 0.1 Hz loop about
+      5 s; minutes are in no line."
+    label: derived-under-assumptions
+    terms: [memory-kernel]
+    levels: [human-vertebrate]
+    papers: [P10]
+    shown_at: [thought, body]
+    tested: [Neuroscience.e1-damped-oscillator, Neuroscience.e2-memory-seconds, Neuroscience.m1-slow-line-damped,
+      Neuroscience.m2-slow-memory-seconds, Neuroscience.m3-slow-memory-minutes]
   dyad:
     say: "Two people are two coupled fields; coupling can lower the shared energy (co-regulation)."
     label: open-hypothesis

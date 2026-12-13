@@ -17,7 +17,8 @@ abstract: |
   anneal from the uniform superposition shifts occupancy towards the Awe basin. The two
   runs are measured differently and start differently: started like the anneal, from a
   random bitstring, the cold classical runs reach Awe in 46 of 64 cases; and classical
-  simulated annealing, the stronger rival, is not part of the comparison (see the limitations).
+  simulated annealing, the stronger rival, is not part of the comparison (see the limitations); tested since on the
+  same landscape, it reaches the Awe basin far more often than the anneal (Tested Since).
   The simulation QUANT-EXP-1 (May 2026) demonstrates this result on an 8-qubit
   Hopfield instance with analytic ground truth, running in under five seconds on
   commodity hardware with no quantum device required. The contribution is threefold:
