@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-computer-science.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-computer-science" "[T]-Theory: Computing" document "BOOK-computer-science"
-  source "books/T-Theory/computer-science/book-computer-science.md" frozen "75008bc8" blob "1687f38dffe9ad842b65b275abec2518433c9330"
+  source "books/T-Theory/computer-science/book-computer-science.md" frozen "f8fb055e" blob "06b19dbfe675314c4b6e8085cb4c61e86c27d4c3"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-computer-science.yaml"
 
   claim CS1

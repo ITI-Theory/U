@@ -11,7 +11,7 @@
 -- Translated from registry/affidavits/experimental-validation.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "experimental-validation" "Experimental Benchmarks for the Universal Somatic Field Framework: Four-Model Comparison, MNIST Prototype, Macroscopic Synchronisation Analogies, and the God-Knob Hysteresis Test" document "P12"
-  source "paper/soma/experimental-validation/experimental-validation.md" frozen "0385e822" blob "0c3a93e88bcfe6d71cddcd1bddecc6970ccbc402"
+  source "paper/soma/experimental-validation/experimental-validation.md" frozen "f8fb055e" blob "4086487b4665fcdc51bda302b0e284a6722268fd"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/experimental-validation.yaml"
 
   claim X1
@@ -78,7 +78,7 @@ affidavit "experimental-validation" "Experimental Benchmarks for the Universal S
     disposition "none"
 
   claim X9
-    quote "uses 20-dimensional representations" lines [159, 358] kind internalDuplicateMismatch
+    quote "uses 20-dimensional representations" lines [159, 369] kind internalDuplicateMismatch
     finding "the \"What has not been established\" section restates the MNIST prototype as \"20-dimensional\", matching the dimension given earlier for the 5×4 prototype (claim X1)"
     consistent label kernelVerified
     template "eq" ["20", "20"]
