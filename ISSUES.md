@@ -14915,6 +14915,20 @@ as for every document. One book first, read by the author, then the rest.
       stops; simulated, no ring stops. Walkers match the leader's speed in ~3 s and space in ~30 s. Next registration:
       a collision-free speed model with the reaction time measured (the 0.7-0.9 s lag), and a hard minimum distance.
       Book: "The leader's pull, tested".
+      REGISTERED (14 Dec 00:3x, Copilot, after F1-F3 and because of them; the lag 0.7-0.9 s known from W's diagnostic).
+      The collision-free speed model in one dimension (Tordeux, Chraibi and Seyfried 2016): dx/dt (t) = V(h(t - tau)),
+      V(h) = max(0, min(v0, (h - l)/T)). Same data and preprocessing. tau measured first: the lag in 0 to 2 s (steps of
+      1/16 s) maximising the mean over runs of the correlation between a walker's speed and the speed of the one ahead
+      that lag earlier, walker-frames pooled within each run. Then l, T, v0 by least squares of v(t) on h(t - tau),
+      pooled, each run weighted equally. The ring criterion (derived 14 Dec for mode theta = 2 pi/N): the even flow
+      unstable iff V'(hbar) tau > theta / (4 sin(theta/2)) (1/2 on a long ring); margin m_r = V'(hbar_r) tau -
+      theta/(4 sin(theta/2)), V' = 1/T inside the linear zone, else 0. Stop-and-go as F (10% of walker-frames slower
+      than 0.1 m/s). CF1: tau between 0.25 and 1.5 s and T > 0 (a reaction time; a time gap). CF2: the sign of m_r
+      matches observed stop-and-go in at least 5 of 6 runs, runs predicted on both sides. CF3: the fitted model
+      simulated on each ring (Euler, dt 1/16 s, the delay exact in steps, 300 s from even flow with one walker moved
+      forward by 1% of its headway, the last 100 s judged; a runaway reproduces nothing) stops and goes in the same runs
+      as observed, at least 5 of 6. Script crowd_cfsm.py writes TTLib/Books/ComplexSystems/CrowdCfsm.lean; judge
+      CrowdCfsmJudge.lean.
 - [x] Complex Systems, H-AL's re-check (13 Dec 01:4x; answers private, Me/notebooklm/hal-answers/2026-12-13-complex-
       systems-recheck-q1/q2.md; source 802d12c9). Q2: all five findings of the 12 Dec review dealt with. Q1, triaged:
       (a) "irrelevant ... would do" overstated: reworded (a one-parameter fit's decay, not a flow; what "irrelevant"
