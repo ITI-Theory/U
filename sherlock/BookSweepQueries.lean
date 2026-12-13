@@ -23,3 +23,5 @@ open BookSweep
 #eval sweepTopics Chats.all complexSystems
 #eval sweepTopics Chats.all musicArts
 #eval sweepTopics Chats.all formalMathematics
+#eval sweepTopics Chats.all computerScience
+#eval sweepTopics Chats.all neuroscience
