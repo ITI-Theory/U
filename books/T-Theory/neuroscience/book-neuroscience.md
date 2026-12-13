@@ -116,6 +116,8 @@ Lean contributes at the formal boundary. A named theorem can show that the calm 
 
 The FM-HN hypothesis therefore stands or falls as a neuroscientific model. It predicts state-dependent changes in effective temperature, gain, entrainment width, basin depth, transition probability, and perturbation recovery. It predicts that body-state measures improve model fit beyond neural measures alone. It predicts that CEMI-compatible field variables carry information relevant to affective transitions. It predicts that interventions altering arousal or bodily state shift attractor dynamics in lawful ways. These predictions can be wrong. That is why the hypothesis is useful `open-hypothesis`.
 
+{{Scene fmhn-landscape | LANDSCAPE, with THE LIMBIC HINGE beside it | the memory network's energy surface drawn from its own weights, not sketched, and the hinge's one dial, the limbic field, as its temperature: turn it up and the ball jitters, the valleys soften and it can leave; the network, the surface and the dial as three views of one model, each switching to the others}}
+
 # Development, Interoception, and Clinical Caution
 
 The body enters neuroscience first as physiology, then as development. A newborn nervous system is not an adult cortex awaiting content. It is a living organism regulating temperature, breathing, feeding, pain, touch, vestibular input, sleep, proximity, and distress before it can narrate any of these. The pre-verbal manifold paper gives [T]-Theory's most controversial developmental proposal: early bodily events may shape the coupling geometry of later affective life before explicit memory and language are available. The safe version is a hypothesis about sensitive-period configuration of interoceptive, autonomic, affective, and relational systems `open-hypothesis`.
@@ -288,6 +290,8 @@ All three fail. At Oz the background is flatter with the eyes open in 13 subject
 
 The result changes the chapter's conclusion in a way the first test could not. By the simple fit, opening the eyes steepened the background in nineteen subjects of thirty, the opposite of the programme's prediction. With the peaks modelled, that majority dissolves into an even split: the direction varies from person to person, and neither the prediction nor its reverse holds. The suspicion that the closed-eye alpha tail had bent the simple fit is borne out, in the sense that the effect it produced does not survive a method that separates the two. What is left is not evidence against the hotter-when-aroused reading, and not evidence for it: on this contrast, between eyes open and closed, the aperiodic slope does not move consistently at all. That makes the contrast the wrong one for the question, as the paragraph above suspected, and the test with arousal measured rather than assumed the one that can decide it. `interpretive`
 
+{{Scene eeg-window | THE BRAIN, the occipital electrode Oz | a window onto real recordings beside the model: the spectrum of a resting EEG from the public database, its alpha peak and the sloping background beneath; close the eyes and the peak rises, as Berger saw; open them and the background tilts one way in some people and the other way in others, while the model's heat dial beside it tilts the same way every time: model and measurement side by side, and where they part}}
+
 ## Ledger
 
 | Claim | Label | Source |
@@ -327,6 +331,8 @@ Five phenomena account for most of it. Inner speech, words spoken in the head; i
 For this book the catalogue matters in two ways. The first is measurement. The programme says that a feeling becomes conscious when field activity crosses a threshold; this book's last two chapters looked for the field's signatures in the EEG. Experience sampling is the instrument for the other side of that crossing: what was present at the moment, in which mode. A test of the threshold claim would pair the two, an EEG or a heart rate at the beep against the sampled moment's mode and content, and ask whether the physiological state predicts what crossed. Nobody has run that test for this programme; it is the natural design for one `open-hypothesis`. The second is a warning about the programme's own vocabulary. Its state vector is built from emotion mechanisms, the eight modes of the music-emotion framework it adopted, and it treats feeling as the currency of experience. Hurlburt's data say that feeling is one of five modes, dominant in some people and nearly absent in others. A field model of inner life that has only one channel describes some people well and others hardly at all `interpretive`.
 
 The author's design for the Soma Machine takes the five modes seriously in its own way. The machine's existing parts already speak three of them: words, in Sherlock's checked sentences; images, in the views; and the pure concept, unsymbolized, in the Lean model and OpenCyc beneath them. The other two, feeling and sensory awareness, it is to produce rather than to measure, consistent with its principle that it needs no sensors on the body: the person's own reports, through the knobs, are the instrument. The design question that follows is the one the experience-sampling data pose: whether the same content can be given in each mode in turn, so that a visitor whose inner life runs mainly in images, or mainly in feeling, meets it in their own mode. That is a design proposal, not a finding, and it is recorded here because it is the programme's most direct answer to the variation Hurlburt found `interpretive`.
+
+{{Scene five-ways | THE MIND CHAMBER, THOUGHT | the thoughts that pop over the dome come in Hurlburt's five kinds, inner speech, inner seeing, unsymbolised thinking, feeling and sensory awareness, each drawn differently; a beep at a random moment asks the visitor which kind was there, as the method does, and the chamber shows that the mix differs from person to person}}
 
 ## Ledger
 
@@ -405,6 +411,8 @@ The book therefore argues for measurable bridges, not premature closure `interpr
 It can be tested, narrowed, and rejected without losing its useful questions `interpretive`.
 
 The electromagnetic nervous system is therefore a proposal about scale. A neuron fires; a population synchronises; a field propagates; a body regulates; a person feels; a report is made. [T]-Theory asks whether these are separate descriptions of one response system. Neuroscience will decide by measurement.
+
+{{Scene neuro-atlas | THE BRAIN, the great hall | the book's tests lit where they were measured: the alpha line and the eyes-open slope at the back of the head, the slow rhythm in the loop from brainstem to heart, memory's capacity in the network, the limbic heat at the hinge; each light carries its verdict from Lean, held or refuted, and a door to the room that shows it}}
 
 # Evidence Ledger
 

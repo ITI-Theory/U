@@ -140,6 +140,8 @@ The check holds and the hope does not. At zero temperature the network retrieved
 
 The reason is known from the statistical mechanics of these networks: temperature shrinks the retrieval basins before it removes the spurious states, so near capacity a warm network loses the memory before it finds it. For the field-modulated network the lesson is specific. Temperature modulation is a real control, but not a free escape route: where the landscape is crowded, raising it costs retrieval. A design that uses temperature to escape traps must say which traps, at what load, and what it costs, and should test it the way this section did `interpretive`.
 
+{{Scene capacity-cliff | MEMORY NETWORK, in the brain | store memories one at a time in the network's 49 cells: recall stays clean until about seven, then collapses into blends of memories that were never stored; turn the limbic heat up near that edge and recall gets worse, not better, as the capacity test found}}
+
 ## Ledger
 
 | Claim | Label | Source |
