@@ -18,16 +18,16 @@ and weights cited (`limbic-temperature`, `limbic-weights`). Registered before an
 
 What it must reproduce is taken from the records of the book's own tests, not typed: the range of the thirty
 subjects' alpha peaks and memories (`Linewidth`), of their eyes-closed backgrounds (`Arousal`), of their alpha
-amplitudes' memory in time (`Dfa`). `Run` is what the model's run will record; until it is built `runObs` has no
-record and every claim here is open.
+amplitudes' memory in time (`Dfa`). `Sheet`, `Memory` and `Browser` are what
+each stage's run will record; until a stage is run its record does not exist and its claims are open.
 -/
 
 namespace TTLib.Books.Neuroscience.WorkingModel
 
 open TTLib
 
-/-- What a run of the working model records (written by its script when it exists). -/
-structure Run where
+/-- What a run of the sheet records (steps 2 and 4: the field, flat then folded). -/
+structure Sheet where
   /-- The alpha peak at an occipital patch, eyes closed (mHz). -/
   alphaPeak : Nat
   /-- Its memory, 1/(pi FWHM), by the alpha chapter's method (ms). -/
@@ -38,18 +38,28 @@ structure Run where
   openRatio : Nat
   /-- The alpha amplitude's DFA exponent over 2-10 s (thousandths). -/
   dfa : Nat
-  /-- Recall from a cue at 30% noise with M at a tenth of the patches, of 100 trials. -/
-  recallLow : Nat
-  /-- Recall at M = 0.14 of the patches, cold and hot (of 100). -/
-  recallCold : Nat
-  recallHot : Nat
   /-- On a flat periodic sheet, the RMS of log10(simulated / analytic) spectrum over 2-40 Hz (thousandths of a decade). -/
   specErr : Nat
+  deriving Repr, Inhabited
+
+/-- What a run of the memory layer records (step 3). -/
+structure Memory where
+  /-- Recall from a cue at 30% noise with patterns at a tenth of the patches, of 100 trials. -/
+  recallLow : Nat
+  /-- Recall at patterns 0.14 of the patches, cold and hot (of 100). -/
+  recallCold : Nat
+  recallHot : Nat
+  deriving Repr, Inhabited
+
+/-- What the browser run records (step 4). -/
+structure Browser where
   /-- Wall time per simulated second for a sheet of 20,000 patches in the browser (ms). -/
   wallMs : Nat
   deriving Repr, Inhabited
 
-opaque runObs : Run
+opaque sheetObs : Sheet
+opaque memoryObs : Memory
+opaque browserObs : Browser
 
 def lo (l : List Nat) : Nat := l.foldl min (l.headD 0)
 def hi (l : List Nat) : Nat := l.foldl max 0
@@ -65,55 +75,55 @@ def cW1 : Claim where
   id := "WorkingModel.w1-alpha-peak"
   text := "Registered W1 (the rhythm): the working model's alpha peak at an occipital patch, eyes closed, lies within \
     the range of the thirty subjects' measured peaks."
-  statement := lo peaks ≤ runObs.alphaPeak ∧ runObs.alphaPeak ≤ hi peaks
+  statement := lo peaks ≤ sheetObs.alphaPeak ∧ sheetObs.alphaPeak ≤ hi peaks
 
 def cW2 : Claim where
   id := "WorkingModel.w2-alpha-line"
   text := "Registered W2 (its line): the model's alpha memory, 1/(pi FWHM) by the alpha chapter's method, lies within \
     the range of the thirty subjects'."
-  statement := lo taus ≤ runObs.tauM ∧ runObs.tauM ≤ hi taus
+  statement := lo taus ≤ sheetObs.tauM ∧ sheetObs.tauM ≤ hi taus
 
 def cW3 : Claim where
   id := "WorkingModel.w3-background"
   text := "Registered W3 (the background): the model's aperiodic exponent, eyes closed, lies within the range of the \
     thirty subjects'."
-  statement := loI chis ≤ runObs.chi ∧ runObs.chi ≤ hiI chis
+  statement := loI chis ≤ sheetObs.chi ∧ sheetObs.chi ≤ hiI chis
 
 def cW4 : Claim where
   id := "WorkingModel.w4-eyes-open"
   text := "Registered W4 (Berger): with the eyes-open setting (the corticothalamic gains G_ese and G_esre times 0.7), \
     the model's alpha peak power falls to at most half."
-  statement := runObs.openRatio ≤ 500
+  statement := sheetObs.openRatio ≤ 500
 
 def cW5 : Claim where
   id := "WorkingModel.w5-memory-in-time"
   text := "Registered W5 (memory in time): the model's alpha amplitude has a DFA exponent over 2-10 s within the \
     range of the thirty subjects'."
-  statement := lo dfas ≤ runObs.dfa ∧ runObs.dfa ≤ hi dfas
+  statement := lo dfas ≤ sheetObs.dfa ∧ sheetObs.dfa ≤ hi dfas
 
 def cW6 : Claim where
   id := "WorkingModel.w6-recall"
   text := "Registered W6 (the memory layer): with patterns at a tenth of the sheet's patches, a cue at 30% noise is \
     recalled (overlap at least 0.9) in at least 90 of 100 trials."
-  statement := 90 ≤ runObs.recallLow
+  statement := 90 ≤ memoryObs.recallLow
 
 def cW7 : Claim where
   id := "WorkingModel.w7-heat-near-capacity"
   text := "Registered W7 (the Computing book's capacity result, reproduced): at patterns 0.14 of the patches, raising \
     the limbic temperature lowers recall."
-  statement := runObs.recallHot < runObs.recallCold
+  statement := memoryObs.recallHot < memoryObs.recallCold
 
 def cW8 : Claim where
   id := "WorkingModel.w8-propagator"
   text := "Registered W8 (the numerics): on a flat periodic sheet the simulated spectrum matches the analytic \
     loop spectrum to an RMS of at most 0.05 decades over 2-40 Hz."
-  statement := runObs.specErr ≤ 50
+  statement := sheetObs.specErr ≤ 50
 
 def cW9 : Claim where
   id := "WorkingModel.w9-real-time"
   text := "Registered W9 (Computing, performance): a sheet of 20,000 patches runs in real time in the browser, a \
     simulated second in at most a second."
-  statement := runObs.wallMs ≤ 1000
+  statement := browserObs.wallMs ≤ 1000
 
 /-- The acceptance tests, open until the model is built and run. -/
 def claims : List Claim := [cW1, cW2, cW3, cW4, cW5, cW6, cW7, cW8, cW9]

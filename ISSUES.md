@@ -15354,6 +15354,23 @@ in real time in the browser. Steps, each its own commit and verdict:
 - [x] 1. The theory: the equations in TTLib, the acceptance tests in Lean, the chapter's theory section (13 Dec).
 - [ ] 2. A flat periodic sheet (Python prototype, linear then with the sigmoid), checked against the analytic
       loop spectrum (W8), then W1-W5 with parameters inside the fitted ranges of the Loop record.
+      REGISTERED (13 Dec 12:3x, Copilot, before any code; the acceptance record split first into Sheet, Memory and
+      Browser, one per stage, thresholds unchanged, so a stage is judged only on what it recorded). Step 2, linear: a
+      0.5 m x 0.5 m periodic sheet, 32 x 32 patches, the 5-point Laplacian; populations e (the wave), the cortical
+      potential (e and i share it), relay s and reticular r; the gains split as G_es = 1, G_sr = -1, G_se = G_ese,
+      G_re = -G_esre, G_rs = -G_srs. Parameters: the median, parameter by parameter, of the thirty fits in TTLib's Loop
+      record (G_ee, G_ei, G_ese, G_esre, G_srs, alpha, beta, t0), with r_e 0.08 m and gamma_e 116 /s as in the fits;
+      if that set is unstable on the grid (a mode whose pole lies in the growing half-plane), the run says so and
+      W1-W5 and W8 fail, no other set tried. Noise: white, independent per patch, into the relay (G_sn = 1). RK4,
+      dt 0.5 ms, the half delay t0/2 rounded to a whole number of steps (stage values interpolated linearly); 5 s
+      discarded. The EEG: the sheet seen through the electrode's spatial filter exp(-k^2/(2 k0^2)) in amplitude (k0
+      10 /m, as in the fits), at one patch, sampled at 500 Hz. W8 on 180 s: the Welch spectrum (4 s windows) against
+      the analytic spectrum with the grid's own Laplacian eigenvalues, RMS of log10(sim/analytic) over 2-40 Hz after
+      removing the mean log offset. W1, W2, W3, W5 on the first 60 s (the subjects' length), by the chapters' own
+      methods (eeg_linewidth's peak and Lorentzian, eeg_arousal's simple slope fit, memory_dfa's envelope DFA). W4: a
+      second 60 s run with G_se and G_re times 0.7 (G_ese and G_esre times 0.7); the Welch power in the closed run's
+      peak +- 1 Hz, open over closed. The script books/T-Theory/neuroscience/sheet_flat.py writes
+      TTLib/Books/Neuroscience/SheetRun.lean; the judge WorkingModelJudge.lean.
 - [ ] 3. The memory layer on a coarse parcellation of the sheet (W6, W7).
 - [ ] 4. The folded sheet: a cortical surface whose licence allows release (to check before use), the cotangent
       Laplacian; the USM scene thinking-brain in WebGPU (W9).
