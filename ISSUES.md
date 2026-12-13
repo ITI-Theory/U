@@ -15646,4 +15646,14 @@ in real time in the browser. Steps, each its own commit and verdict:
       labelled so: only 2 of the 19 element meshes are closed; the doubled area's cause not known. Book: "The folded
       sheet" (cites Robinson et al. 2016, Pang et al. 2023, DOIs checked on Crossref). Next: a cleaner cortical surface
       (licence first), 4b memory, 4c the browser (W9).
+      REGISTERED (13 Dec 16:4x, Copilot, after 4a and because of it; nothing computed from the file yet). Step 4a', the
+      same on a clean cortical surface. Source: TemplateFlow's tpl-MNI152NLin2009cAsym res-01 seg-aseg (FreeSurfer's
+      labels on the ICBM 2009c template); licence checked 13 Dec: the template's LICENSE, the MNI notice (use, copy,
+      modify, distribute for any purpose, the notice in all copies); TemplateFlow records no other licence for its
+      files; the notice to be shipped with any mesh. The left hemisphere: inner = labels 2, 4, 5, 10, 11, 12, 13, 17,
+      18, 26, 28, 30, 31, and 77 and 251-255 where x < 0; outer = inner and label 3. Each smoothed (Gaussian, sd 1
+      voxel), averaged, the 0.5 isosurface by marching cubes (the mid-thickness surface), millimetres to metres, the
+      largest component. Then exactly 4a: the cotangent Laplacian, 200 modes, step 2's model, the electrode centred on
+      the vertex with the least y (the occipital pole). G1, G2, W1-W3, W5, W8, W4', F1 with 4a's bars. Script
+      sheet_fold.py with the argument mni writes TTLib/Books/Neuroscience/FoldMniRun.lean; the judge FoldMniJudge.lean.
 - [ ] 5. Verdicts in Lean, the book sections (Neuroscience, Computing), the monitor's decision.
