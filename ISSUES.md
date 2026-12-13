@@ -15519,6 +15519,18 @@ in real time in the browser. Steps, each its own commit and verdict:
       unstable level fails every test there. V1 (inhibition narrows the valleys): recall never falls as inhibition
       weakens, and reaches at least 90 at 0.25. V2 (a window): some level has recall at least 90 and W1, W2, W3, W5 all
       holding. The script sheet_memory.py, mode e, writes TTLib/Books/Neuroscience/EIRun.lean; the judge EIJudge.lean.
+      (13 Dec 15:0x, Copilot) Judged (EIJudge.lean): V1, V2 REFUTED; the rhythms survive every level. kappa 64 at
+      every level; recall 22, 22, 22, 28; peak 9.00, 9.00, 9.00, 9.25 Hz; tau_m 159 ms throughout; chi 0.487, 0.548,
+      0.565, 1.366; DFA 0.545, 0.528, 0.498, 0.678. Diagnostic after the verdict, labelled so: the memory coupling as
+      registered reads the wave field phi_e (memory-layer), blurred over 8 cm; read instead through the local firing
+      S(u), on 20 of the trials: 18/20 recalled at kappa 64, 17/20 at 16, 0/20 at 4, against 9/20 through phi_e. Pattern
+      completion cannot correct errors finer than the field's reach; the memory's wiring must act on the local firing.
+      REGISTERED (13 Dec 15:0x, Copilot, after 3f and because of it; labelled so). Step 3g, the memory wired to the
+      local firing: as 3d (nonlinear, Hopfield's normalisation, readout through u) but the memory term reads the
+      parcels' mean of the local firing S(u) instead of phi_e (the memory-layer equation's coupling corrected at
+      source if it passes, its wording if not); kappa by 3d's margin rule on the grid 2, 4, 8, 16, 32, 64; W6, W7 as
+      before (100 trials each); coexistence (W1, W2, W3, W5) and W4' (the data's eyes-open setting) as in 3d. The
+      script sheet_memory.py, mode g, writes TTLib/Books/Neuroscience/MemoryRunG.lean; the judge MemoryGJudge.lean.
 - [ ] 4. The folded sheet: a cortical surface whose licence allows release (to check before use), the cotangent
       Laplacian; the USM scene thinking-brain in WebGPU (W9).
 - [ ] 5. Verdicts in Lean, the book sections (Neuroscience, Computing), the monitor's decision.

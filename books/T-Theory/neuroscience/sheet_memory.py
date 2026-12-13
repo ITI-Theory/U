@@ -22,13 +22,13 @@ import sheet_flat as sf  # noqa: E402
 
 # the readout: "phi" (step 3, the parcels' mean wave field) or "u" (step 3b, the parcels' mean cortical source)
 MODE = sys.argv[1] if len(sys.argv) > 1 else "phi"
-NAME = {"phi": "MemoryRun", "u": "MemoryRunU", "h": "MemoryRunH", "m": "MemoryRunM", "n": "MemoryRunN"}[MODE]
+NAME = {"phi": "MemoryRun", "u": "MemoryRunU", "h": "MemoryRunH", "m": "MemoryRunM", "n": "MemoryRunN", "e": "EIRun"}[MODE]
 OUT = sf.U / "TTLib" / "Books" / "Neuroscience" / f"{NAME}.lean"
 N, P, B = sf.N, 8, 4                  # patches a side, parcels a side, patches per parcel a side
 DT, GAMMA, RE = sf.DT, sf.GAMMA, sf.RE
 # step 3c (h): Hopfield's normalisation by the parcels, the grid a factor N_p up
 ELECTRODE = sf.electrode()
-KAPPAS = {"h": [8, 16, 32, 64, 128, 256], "m": [64, 96, 128, 192, 256, 384, 512]}.get(MODE, [0.5, 1, 2, 4, 8, 16])
+KAPPAS = {"h": [8, 16, 32, 64, 128, 256], "m": [64, 96, 128, 192, 256, 384, 512], "e": [64, 96, 128, 192, 256, 384, 512]}.get(MODE, [0.5, 1, 2, 4, 8, 16])
 
 
 def parcels(x):
@@ -40,12 +40,13 @@ def to_patches(v):
 
 
 def hebb(patterns):
-    W = patterns.T @ patterns / (P * P if MODE in ("h", "m") else len(patterns))
+    W = patterns.T @ patterns / (P * P if MODE in ("h", "m", "e") else len(patterns))
     np.fill_diagonal(W, 0)
     return W
 
 
-def run(p, seconds, W=None, kappa=0.0, start=None, noise=0.0, linear=False, seed=0, sample_every=20, eeg_out=None):
+def run(p, seconds, W=None, kappa=0.0, start=None, noise=0.0, linear=False, seed=0, sample_every=20, eeg_out=None,
+        couple="phi"):
     """Integrate the sheet; return the parcel means of phi_e every `sample_every` steps (and u's patch values)."""
     rng = np.random.default_rng(seed)
     a, b = p["alpha"], p["beta"]
@@ -64,7 +65,9 @@ def run(p, seconds, W=None, kappa=0.0, start=None, noise=0.0, linear=False, seed
 
     def deriv(y, de, ds, n):
         pe, pe1, u, u1, s, s1, r, r1 = y
-        mem = to_patches(W @ parcels(pe)) * kappa if W is not None and kappa else 0.0
+        # the memory's coupling reads the wave field phi_e (the registered memory-layer) or the local firing S(u)
+        src = pe if couple == "phi" else S(u)
+        mem = to_patches(W @ parcels(src)) * kappa if W is not None and kappa else 0.0
         f = np.empty_like(y)
         f[0] = pe1
         f[1] = GAMMA ** 2 * (S(u) - pe + RE ** 2 * sf.lap(pe)) - 2 * GAMMA * pe1
@@ -101,7 +104,7 @@ def overlap(xi, pmeans):
     return float(np.mean(xi * np.sign(pmeans)))
 
 
-def coexistence(p, kappa, T0, memory=True):
+def coexistence(p, kappa, T0, memory=True, eyes=True):
     """Rhythm and memory at once: six patterns stored, from rest, cold noise, 65 s; W1-W3, W5 and W4' (mode m)."""
     import re
     from scipy.signal import welch
@@ -122,6 +125,10 @@ def coexistence(p, kappa, T0, memory=True):
     chi = sf.chi_simple(f, pw)
     sizes = np.unique(np.round(np.geomspace(2 * fs, 10 * fs, 8)).astype(int))
     dfa = md.dfa(md.envelope(x, fs, f0), sizes)
+    if not eyes:
+        print(f"coexistence: peak rule {has} f0 {f0:.2f} Hz tau {1000 / (math.pi * fwhm):.0f} ms chi {chi:.3f} dfa {dfa:.3f}", flush=True)
+        return (round(1000 * f0) if has else 0, round(1000 / (math.pi * fwhm)) if has else 0, round(1000 * chi), 999999,
+                round(1000 * dfa), 0)
     txt = (sf.U / "TTLib" / "Books" / "Neuroscience" / "OpenFit.lean").read_text(encoding="utf-8")
     setting = [int(v) / 1000 for v in re.search(r"def setting : List Int := \[([^\]]+)\]", txt).group(1).split(",")]
     keys = ["gee", "gei", "gese", "gesre", "gsrs", "alpha", "beta", "t0"]
@@ -137,6 +144,84 @@ def coexistence(p, kappa, T0, memory=True):
           f"dfa {dfa:.3f} eyes-open ratio {ratio:.3f}", flush=True)
     return (round(1000 * f0) if has else 0, round(1000 / (math.pi * fwhm)) if has else 0, round(1000 * chi),
             round(1000 * ratio), round(1000 * dfa), 0)
+
+
+def calibrate(p, T0):
+    """3d's margin rule: the least kappa of the grid that holds one pattern 2 s through the cold noise, 5 of 5."""
+    one = np.random.default_rng(0).choice([-1.0, 1.0], size=(1, P * P))
+    for kap in KAPPAS:
+        ok = True
+        for sd in range(5):
+            traj, _ = run(p, 2.0, W=hebb(one), kappa=kap, start=0.5 * one[0], noise=T0, seed=1000 + sd)
+            ok = ok and traj is not None and min(overlap(one[0], t) for t in traj[1:]) >= 0.9
+            if not ok:
+                break
+        if ok:
+            return kap
+    return 0.0
+
+
+def recall(p, kappa, T0, M, phi, n, seed):
+    """W6's trials: cues with 30% of signs flipped; recalled if the last 0.5 s overlap is at least 0.9."""
+    r = np.random.default_rng(seed)
+    pats = r.choice([-1.0, 1.0], size=(M, P * P))
+    W = hebb(pats)
+    plan = [(r.integers(M), r.random(P * P) < 0.3, int(r.integers(1 << 30))) for _ in range(n)]
+    hits = 0
+    for mu, flip, sd in plan:
+        cue = np.where(flip, -pats[mu], pats[mu])
+        traj, _ = run(p, 1.5, W=W, kappa=kappa, start=0.5 * cue, noise=T0 * (1 + 2 * phi), seed=sd)
+        if traj is not None:
+            hits += overlap(pats[mu], traj[-int(0.5 / (20 * DT)):].mean(axis=0)) >= 0.9
+    return hits
+
+
+def dial(p, T0):
+    """Step 3f (mode e): the cortical inhibition G_ei scaled; at each level kappa, recall (M = 6) and the rhythms."""
+    rows = []
+    for factor in (1.0, 0.75, 0.5, 0.25):
+        pf = dict(p)
+        pf["gei"] = p["gei"] * factor
+        kap = calibrate(pf, T0)
+        hits = recall(pf, kap, T0, 6, 0.0, 100, 101) if kap else 0
+        sheet = coexistence(pf, kap, T0, eyes=False) if kap else (0, 0, 0, 999999, 0, 0)
+        print(f"G_ei x {factor}: kappa {kap}, recall {hits}/100, sheet {sheet}", flush=True)
+        rows.append((round(1000 * factor), round(1000 * kap), hits, sheet))
+    body = ",\n".join(f"   ⟨{f}, {k}, {h}, ⟨{', '.join(str(v) for v in sh)}⟩⟩" for f, k, h, sh in rows)
+    lean = f'''/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
+import TTLib.Books.Neuroscience.WorkingModel
+
+/-!
+# The working model, step 3f: the excitation-inhibition dial (ISS-180), written by books/T-Theory/neuroscience/sheet_memory.py on {datetime.date.today()}
+
+Step 3d's sheet with the cortical inhibition G_ei scaled by 1, 0.75, 0.5, 0.25 (T0 {T0:.4g}). Per level: the factor
+(thousandths), kappa by 3d's margin rule (thousandths; 0: none held a pattern), recall of 100 cues among six patterns
+(cold), and the coexistence run's Sheet (no eyes-open part: its ratio 999999; the spectrum's error not measured: 0).
+Registered after step 3d and because of it (ISSUES.md, ISS-180, commit c2e74e7e); judged in `EIJudge`. Generated: do
+not edit.
+-/
+
+namespace TTLib.Books.Neuroscience.EIRun
+
+/-- One level of the dial. -/
+structure Level where
+  factor : Nat
+  kappa : Nat
+  recall : Nat
+  sheet : WorkingModel.Sheet
+  deriving Repr, Inhabited
+
+def levels : List Level :=
+  [{body.lstrip()}]
+
+end TTLib.Books.Neuroscience.EIRun
+'''
+    OUT.write_text(lean, encoding="utf-8", newline="\n")
+    print("wrote", OUT)
 
 
 def write_n(sheet, T0):
@@ -178,6 +263,9 @@ def main():
     print(f"T0 {T0:.4g} (unit-noise RMS of u {rms1:.4g})", flush=True)
     if MODE == "n":
         write_n(coexistence(p, 0.0, T0, memory=False), T0)
+        return
+    if MODE == "e":
+        dial(p, T0)
         return
     # kappa: the smallest at which one stored pattern persists 2 s without noise
     one = rng.choice([-1.0, 1.0], size=(1, P * P))
