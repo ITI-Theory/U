@@ -1,0 +1,121 @@
+/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
+import TTLib.Core.Claims
+import TTLib.Books.Neuroscience.Linewidth
+import TTLib.Books.Neuroscience.Arousal
+import TTLib.Books.Neuroscience.Dfa
+
+/-!
+# Neuroscience and Computing: the working model, its acceptance tests (ISS-180)
+
+The soma-field network as a working model (the author, 13 Dec: "does it work, performance, benefits"): Robinson's
+corticothalamic neural field on the cortical sheet (`cortical-wave`, `dendritic-response`, `firing-response`,
+`loop-spectrum`), the memory layer written into the sheet's wiring (`memory-layer`), the limbic layer's temperature
+and weights cited (`limbic-temperature`, `limbic-weights`). Registered before any of it is built (ISSUES.md, ISS-180).
+
+What it must reproduce is taken from the records of the book's own tests, not typed: the range of the thirty
+subjects' alpha peaks and memories (`Linewidth`), of their eyes-closed backgrounds (`Arousal`), of their alpha
+amplitudes' memory in time (`Dfa`). `Run` is what the model's run will record; until it is built `runObs` has no
+record and every claim here is open.
+-/
+
+namespace TTLib.Books.Neuroscience.WorkingModel
+
+open TTLib
+
+/-- What a run of the working model records (written by its script when it exists). -/
+structure Run where
+  /-- The alpha peak at an occipital patch, eyes closed (mHz). -/
+  alphaPeak : Nat
+  /-- Its memory, 1/(pi FWHM), by the alpha chapter's method (ms). -/
+  tauM : Nat
+  /-- The aperiodic exponent, eyes closed, by the eyes-open chapter's simple fit (thousandths). -/
+  chi : Int
+  /-- Alpha peak power with the eyes-open setting over that with the eyes closed (thousandths). -/
+  openRatio : Nat
+  /-- The alpha amplitude's DFA exponent over 2-10 s (thousandths). -/
+  dfa : Nat
+  /-- Recall from a cue at 30% noise with M at a tenth of the patches, of 100 trials. -/
+  recallLow : Nat
+  /-- Recall at M = 0.14 of the patches, cold and hot (of 100). -/
+  recallCold : Nat
+  recallHot : Nat
+  /-- On a flat periodic sheet, the RMS of log10(simulated / analytic) spectrum over 2-40 Hz (thousandths of a decade). -/
+  specErr : Nat
+  /-- Wall time per simulated second for a sheet of 20,000 patches in the browser (ms). -/
+  wallMs : Nat
+  deriving Repr, Inhabited
+
+opaque runObs : Run
+
+def lo (l : List Nat) : Nat := l.foldl min (l.headD 0)
+def hi (l : List Nat) : Nat := l.foldl max 0
+def loI (l : List Int) : Int := l.foldl min (l.headD 0)
+def hiI (l : List Int) : Int := l.foldl max (l.headD 0)
+
+def peaks : List Nat := (Linewidth.subjects.filter (·.kept)).map (·.peak)
+def taus : List Nat := (Linewidth.subjects.filter (·.kept)).map (·.tau)
+def chis : List Int := Arousal.pairs.map (·.chiClosed)
+def dfas : List Nat := Dfa.eeg.map (·.alpha)
+
+def cW1 : Claim where
+  id := "WorkingModel.w1-alpha-peak"
+  text := "Registered W1 (the rhythm): the working model's alpha peak at an occipital patch, eyes closed, lies within \
+    the range of the thirty subjects' measured peaks."
+  statement := lo peaks ≤ runObs.alphaPeak ∧ runObs.alphaPeak ≤ hi peaks
+
+def cW2 : Claim where
+  id := "WorkingModel.w2-alpha-line"
+  text := "Registered W2 (its line): the model's alpha memory, 1/(pi FWHM) by the alpha chapter's method, lies within \
+    the range of the thirty subjects'."
+  statement := lo taus ≤ runObs.tauM ∧ runObs.tauM ≤ hi taus
+
+def cW3 : Claim where
+  id := "WorkingModel.w3-background"
+  text := "Registered W3 (the background): the model's aperiodic exponent, eyes closed, lies within the range of the \
+    thirty subjects'."
+  statement := loI chis ≤ runObs.chi ∧ runObs.chi ≤ hiI chis
+
+def cW4 : Claim where
+  id := "WorkingModel.w4-eyes-open"
+  text := "Registered W4 (Berger): with the eyes-open setting (the corticothalamic gains G_ese and G_esre times 0.7), \
+    the model's alpha peak power falls to at most half."
+  statement := runObs.openRatio ≤ 500
+
+def cW5 : Claim where
+  id := "WorkingModel.w5-memory-in-time"
+  text := "Registered W5 (memory in time): the model's alpha amplitude has a DFA exponent over 2-10 s within the \
+    range of the thirty subjects'."
+  statement := lo dfas ≤ runObs.dfa ∧ runObs.dfa ≤ hi dfas
+
+def cW6 : Claim where
+  id := "WorkingModel.w6-recall"
+  text := "Registered W6 (the memory layer): with patterns at a tenth of the sheet's patches, a cue at 30% noise is \
+    recalled (overlap at least 0.9) in at least 90 of 100 trials."
+  statement := 90 ≤ runObs.recallLow
+
+def cW7 : Claim where
+  id := "WorkingModel.w7-heat-near-capacity"
+  text := "Registered W7 (the Computing book's capacity result, reproduced): at patterns 0.14 of the patches, raising \
+    the limbic temperature lowers recall."
+  statement := runObs.recallHot < runObs.recallCold
+
+def cW8 : Claim where
+  id := "WorkingModel.w8-propagator"
+  text := "Registered W8 (the numerics): on a flat periodic sheet the simulated spectrum matches the analytic \
+    loop spectrum to an RMS of at most 0.05 decades over 2-40 Hz."
+  statement := runObs.specErr ≤ 50
+
+def cW9 : Claim where
+  id := "WorkingModel.w9-real-time"
+  text := "Registered W9 (Computing, performance): a sheet of 20,000 patches runs in real time in the browser, a \
+    simulated second in at most a second."
+  statement := runObs.wallMs ≤ 1000
+
+/-- The acceptance tests, open until the model is built and run. -/
+def claims : List Claim := [cW1, cW2, cW3, cW4, cW5, cW6, cW7, cW8, cW9]
+
+end TTLib.Books.Neuroscience.WorkingModel

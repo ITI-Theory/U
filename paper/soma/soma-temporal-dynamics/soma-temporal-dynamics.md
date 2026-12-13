@@ -604,6 +604,11 @@ and decided them in Lean:
   physiological loop delay; but its alpha pole decays faster than the line's width implies in 22 of 28, about twice
   as fast. In that model the width is made by damping and delay together, so $\tau_m = 2/\gamma$ read from the width
   is a property of the spectrum, not the decay time of the oscillation; the decay is to be measured in time.
+- **Memory measured in time** (`TTLib.Books.Neuroscience.DfaJudge`). By detrended fluctuation analysis the forty
+  resting heart records all persist over 16 to 64 beats (exponents 0.79 to 1.25): a memory of a minute and more, in
+  the scale-free background rather than in any line. The "minutes" of somatic memory is there, but it needs a power
+  law, not the exponential of $\tau_m = 2/\gamma$. In a minute of EEG the alpha amplitude's memory does not clearly
+  exceed that of a phase-scrambled copy (19 of 30 by the registered margin, 20 needed).
 
 # Conclusion
 

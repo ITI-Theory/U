@@ -328,6 +328,14 @@ Three cautions. The 0.1 Hz band in heart rate mixes the baroreflex with whatever
 
 {{Scene afterglow | THE MIND CHAMBER, THOUGHT | a thought pops over the dome and its glow fades in about a third of a second, the alpha line's memory; beneath the dome the body's slow loop, a heartbeat's rise and fall every ten seconds, carries the feeling on for about five; nothing rings for minutes, and the long memory is drawn as the uneven, scale-free ground the rhythms stand on}}
 
+## Memory measured in time
+
+The alpha chapter's loop model showed that a line's width need not be its source's damping. That raises a fair worry about every memory this book has read from a width, and the obvious remedy, measuring memory in time instead, has a catch: a signal's autocorrelation is the Fourier transform of its spectrum, so it carries exactly the same information as the width (the Wiener–Khinchin theorem). The memory read from a width is therefore exactly how long the measured signal keeps its rhythm; what is in question is only reading it as the damping of the loop that makes the rhythm. Memory the width cannot show has to be sought elsewhere: in how fluctuations add up over long stretches of time, measured by detrended fluctuation analysis (DFA) [@peng1995quantification]. It asks how the spread of a record's running sum grows with the length of window it is taken over; an exponent of one half means no memory, and above a half, fluctuations persist. Two tests were registered before any code was written (ISSUES.md, ISS-176). For the brain, the alpha rhythm's amplitude, its waxing and waning, over windows of two to ten seconds in the thirty eyes-closed minutes, against a phase-scrambled copy of each recording that keeps its spectrum and loses everything else [@linkenkaer2001longrange]. For the heart, the beat-to-beat intervals of the forty Fantasia records over sixteen to sixty-four beats, about fifteen seconds to a minute, far beyond the 0.1 Hz line's five seconds. D1: the alpha amplitude's exponent above its scrambled copy's by at least 0.05 in at least twenty subjects. D2: the alpha exponent at least 0.55 in at least twenty. D3: the heart's exponent at least 0.55 in at least 27 of 40. D4, a check: the scrambled copies' median between 0.40 and 0.65.
+
+The heart's memory is there, in every record. Over a quarter-minute to a minute its exponent runs from 0.79 to 1.25, in young and elderly alike: fluctuations that persist across a minute and more, the scale-free memory Peng and Iyengar found in the same kind of record. The alpha amplitude's exponent is at least 0.55 in 26 of the 30 subjects, but its margin over the scrambled copy falls just short: at least 0.05 in 19, one short of the registered twenty, and above it at all in 20. The check holds, and says why the brain's result is weak: the scrambled copies' median is 0.63, not a half, and their spread is wide, because a minute of recording gives the method only a handful of windows. The judge (`Neuroscience.Dfa`, `Neuroscience.DfaJudge`) confirms D2, D3 and D4 and refutes D1. `empirical-result`
+
+So the fork the alpha chapter opened now has its second branch measured. The programme's "minutes" is in the body after all: not in any rhythm's line, but in the scale-free background of the heart, measured directly in time. In the brain, the alpha amplitude may carry such memory too, as longer recordings have shown, but a minute is too short to show it against a proper control. The memory formula of the temporal-dynamics paper describes the line; a memory of minutes needs a second kind of term, a power law rather than an exponential, and the paper's account of somatic memory should say so. `interpretive`
+
 ## Ledger
 
 | Claim | Label | Source |
@@ -335,6 +343,8 @@ Three cautions. The 0.1 Hz band in heart rate mixes the baroreflex with whatever
 | In two-hour resting heart rate (Fantasia, 40 adults) the 0.1 Hz line stands above the background in 23 (15 of 20 young, 8 of 20 elderly); M4 refuted. | `empirical-result` | `Neuroscience.SlowLineJudge` |
 | Where found, the line is fitted better by a Lorentzian in 16 of 23 (M1), and gives a memory of 2.1 to 32 s, median 5.0 s: seconds (M2 holds), not minutes (M3 refuted). | `empirical-result` | `Neuroscience.SlowLineJudge` |
 | A memory of minutes in the heart, if there is one, lives in the scale-free background, which a linewidth formula cannot measure. | `interpretive` | this chapter; Iyengar et al. 1996 |
+| Measured in time (DFA over 16-64 beats), every one of 40 resting heart records persists, exponent 0.79-1.25: memory over a minute (D3). | `empirical-result` | `Neuroscience.DfaJudge` |
+| The alpha amplitude's DFA exponent is at least 0.55 in 26 of 30 (D2) but beats its phase-scrambled copy by 0.05 in only 19 (D1 refuted): a minute of EEG is too short to show it. | `empirical-result` | `Neuroscience.DfaJudge` |
 
 # Five Ways of Being Inside
 
@@ -355,6 +365,44 @@ The author's design for the Soma Machine takes the five modes seriously in its o
 | Inner speech, inner seeing, unsymbolized thinking, feelings and sensory awareness each occur in about a quarter of sampled moments, with wide individual variation; most people have a dominant mode. | `sourced` | Heavey and Hurlburt 2008 |
 | A test of the threshold claim would pair physiology at the beep with the sampled moment's mode and content. | `open-hypothesis` | this chapter |
 | A one-channel model of inner life fits some people and not others. | `interpretive` | this chapter |
+
+# A Working Model
+
+The tests in this book have each asked one question of one recording. The programme's larger claim is that its pieces belong together: a field that spreads and rings, a landscape whose valleys are memories, a limbic layer that heats it. The way to test that claim is to build the whole thing and see whether it behaves like a brain. This chapter sets out the model and the tests it must pass, registered before any of it is built (ISSUES.md, ISS-180); the chapters that report its runs will follow it, and the Computing volume reports what it costs to run. `open-hypothesis`
+
+The model's ground is the cortex as it is: a sheet a few millimetres thick, folded into the skull. Over that sheet activity spreads as a damped wave, the cortex's version of the programme's master equation, driven by where the cells fire (Robinson's neural field [@robinson2001prediction]):
+
+{{Eq cortical-wave}}
+
+Each population of cells smooths its input in time and adds what arrives from the others after their delays; the longest delay is the round trip between cortex and thalamus, the loop whose ringing the last chapters met as the alpha rhythm:
+
+{{Eq dendritic-response}}
+
+{{Eq firing-response}}
+
+Linearised about rest, these equations are a propagator whose poles are the brain's rhythms, the form this book fitted to thirty resting spectra in "The line and the loop":
+
+{{Eq loop-spectrum}}
+
+Over the wave lies what is the programme's own. The memory network of the earlier chapters is written into the sheet's wiring: the coupling between two patches of cortex gets a Hebbian part from the patterns stored, so that a stored pattern is a valley of the sheet's dynamics and a thought is activity settling into one.
+
+{{Eq memory-layer}}
+
+And the limbic layer acts on both, as the field-modulated network has it: it heats the dynamics ({{Eq limbic-temperature}}) and reshapes the wiring ({{Eq limbic-weights}}). That is the whole model: Robinson's field for the rhythms, Hopfield's memory for the thoughts, the limbic layer for the feeling, on one folded sheet. Every part but the last two is mainstream; the claim is that they compose. `derived-under-assumptions`
+
+The tests are set by what this book has already measured, and their thresholds are taken from the records of those tests in Lean, not typed here (`Neuroscience.WorkingModel`). The model must put its alpha peak within the range of the thirty subjects' peaks (W1), its line's memory within the range of theirs (W2), and its eyes-closed background slope within theirs (W3). Its eyes-open setting, a weaker corticothalamic loop, must at least halve the alpha power, as Berger saw (W4). Its alpha amplitude must carry memory in time within the range the subjects' did (W5). Its memory layer must recall a pattern from a noisy cue when it holds few (W6), and must reproduce the Computing volume's finding that heat near capacity makes recall worse (W7). Two are engineering: on a flat sheet its simulated spectrum must match the analytic one (W8), and a sheet of twenty thousand patches must run in real time in a browser, for the Soma Machine (W9). Nine tests, nine ways to fail, each decided by the kernel once the model's run is recorded. `open-hypothesis`
+
+What passing would show, and what it would not. It would show that the programme's three pictures, rhythm, memory and heat, can live in one working system that matches measured brains on the measures this book has taken; it would make the Soma Machine's brain a model rather than an illustration (the scene `thinking-brain`). It would not show that feelings are these dynamics. Failing would be as useful: each test names the part that broke. `interpretive`
+
+The model is built in steps, each its own registration: a flat sheet first, checked against the analytic spectrum; then the memory layer; then the folded sheet, from a cortical surface whose licence allows it to be released; then the run in the browser. `open-hypothesis`
+
+## Ledger
+
+| Claim | Label | Source |
+|---|---|---|
+| The working model: Robinson's corticothalamic field on the cortical sheet, the memory layer in its wiring, the limbic layer's heat; registered, not built. | `open-hypothesis` | ISS-180; `Neuroscience.WorkingModel` |
+| Its nine acceptance tests take their thresholds from the records of this book's own tests. | `kernel-verified` | `Neuroscience.WorkingModel` |
+| Passing would make the Soma Machine's brain a model rather than an illustration; it would not show that feelings are these dynamics. | `interpretive` | this chapter |
 
 # What the Papers Contribute
 
@@ -457,6 +505,7 @@ The electromagnetic nervous system is therefore a proposal about scale. A neuron
 | With the spectrum parameterised (specparam), the steepening dissolves: flatter in 13 and steeper in 16 at Oz, 16 and 14 over eight electrodes; R1-R3 refuted. Eyes open against closed does not move the slope consistently either way. | `empirical-result` | The slope, parameterised; `Neuroscience.AperiodicJudge` |
 | In two-hour resting heart rate the 0.1 Hz line gives a memory of seconds (median 5.0 s, 2.1 to 32 s), about seventeen times the alpha line's, but not minutes; found in 23 of 40. M1, M2 hold; M3, M4 refuted. | `empirical-result` | The Memory in the Body's Slow Rhythm; `Neuroscience.SlowLineJudge` |
 | A mainstream propagator of the cortex-thalamus loop (Robinson's model) fits the resting spectrum, but its alpha pole decays about twice as fast as the line's width implies: the linewidth memory is a property of the spectrum, not the loop's damping. N1, N3 hold; N2 refuted. | `empirical-result` | The line and the loop; `Neuroscience.LoopJudge` |
+| Memory of minutes is measured in time in the heart (DFA, all 40 records persistent over 16-64 beats), not in any line; in a minute of EEG the alpha amplitude's memory beyond its spectrum is not shown. D2-D4 hold; D1 refuted. | `empirical-result` | Memory measured in time; `Neuroscience.DfaJudge` |
 
 ## The ledger against the model {.unnumbered}
 

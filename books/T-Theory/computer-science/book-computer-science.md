@@ -375,6 +375,10 @@ For example, `correspondence_principle` can be a Lean invariant. A Python or Lea
 
 That separation also helps with reproducibility. A reader should be able to rebuild the proof layer, rerun the simulation layer, inspect the benchmark layer, and audit the presentation layer independently. If any layer is missing, the claim should degrade to the highest supported label, not borrow credibility from a neighbouring layer. This is the engineering meaning of evidence labels.
 
+## The working model's cost
+
+The Neuroscience volume registers a working model of the soma-field network: Robinson's corticothalamic field on a folded cortical sheet, the memory network written into the sheet's wiring, and the limbic layer heating both (ISS-180). Its cost is this volume's question. A sheet of $N$ patches has local wiring, a few neighbours each, and long-range wiring between distant patches; the local part costs $O(N)$ a step, and the long-range part is a kernel matrix of the kind tested above, whose blocks between distant regions compress, so a step need not cost $N^2$. The delays need a ring buffer per connection type, the stiffest rate sets the time step, and the wave speed and patch size set the stability limit. The registered engineering test is plain: a sheet of twenty thousand patches must run in real time in a browser, a simulated second in at most a second (W9 in `Neuroscience.WorkingModel`), because the Soma Machine's brain is meant to be this model, running, not a picture of it. Until it is built and timed the estimate is only an estimate `open-hypothesis`.
+
 ## Ledger
 
 | Claim | Label | Source |

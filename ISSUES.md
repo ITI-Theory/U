@@ -6558,7 +6558,7 @@ question again; small edits trigger none.
 | Complex Systems | 24,300 | 0 | tests: E, flock, ladder, size, pole, RG x2, the phantom jam; crowds chapter, the single file tested (W1, W2 refuted); re-check 2 triaged; 30k next |
 | Formal Mathematics | 23,500 | 0 | review triaged; chapters to 13 Dec: Library (+ OpenCyc in Lean), Green pair, Network (Mathlib), Positions, Rosetta, Winding, Axioms as Hypotheses (+ blueprint); re-check triaged; papers read in one chapter (13 Dec); 30k next |
 | Computer Science | 17,700 | 0 | review triaged; tests: the stronger baseline, temperature near capacity, the tall thin barrier, the step without N^2; The Tools as Languages (CSLib, 13 Dec); 30k next |
-| Neuroscience | 16,900 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop; Five Ways of Being Inside (13 Dec); 30k next |
+| Neuroscience | 18,300 | 0 | review triaged; tests: the alpha line, the eyes open, the slope parameterised, the slow rhythm, the loop, memory in time; A Working Model (ISS-180); Five Ways of Being Inside (13 Dec); 30k next |
 | Clinical Psychology | 16,700 | 8 | |
 | Psychiatry and ASD | 17,200 | 7 | |
 | Music and Arts | 16,900 | 5 | |
@@ -15060,6 +15060,10 @@ as for every document. One book first, read by the author, then the rest.
       30. D3 (memory beyond the 0.1 Hz line, in the heart): the RR exponent at least 0.55 in at least 27 of 40. D4, a
       check: the controls' median exponent within 0.40-0.65. The script books/T-Theory/neuroscience/memory_dfa.py writes
       TTLib/Books/Neuroscience/Dfa.lean; the verdicts Lean's (DfaJudge.lean); a failed one reported as failed.
+      (13 Dec 12:0x, Copilot) Judged (DfaJudge.lean): D2, D3, D4 hold; D1 REFUTED (19 of 30 by 0.05, 20 needed; above
+      the control at all in 20). Heart: all 40 persistent over 16-64 beats, 0.785-1.25. Controls' median 0.633 (the
+      upper middle of 30): a minute of EEG leaves DFA a bias and a wide spread. Book: "Memory measured in time", in The
+      Memory in the Body's Slow Rhythm; the temporal-dynamics paper's Tested Since: the minutes are a power law's.
 - [x] Computer Science, H-AL's review (13 Dec 05:5x; answers private, Me/notebooklm/hal-answers/2026-12-13-computer-
       science-q1..q4.md; source 5bc3fc2b). Q1: The Stronger Baseline accurate and disciplined; findings checked: the
       synthesis paper's Tested Since lacked the stronger baseline: added (and the phantom jam, so the poles bullet says
