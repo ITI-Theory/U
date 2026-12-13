@@ -15377,6 +15377,15 @@ in real time in the browser. Steps, each its own commit and verdict:
       0.403-1.849); DFA 0.588; eyes open 0.646 of the closed power. Python, 1,024 patches: 185 s simulated in 220 s.
       Book: "The flat sheet", in A Working Model. Next for W4: fit the model to the eyes-open runs (EEGMMIDB run 1) and
       take the eyes-open setting from the data. The sigmoid (the nonlinear sheet) still to do.
+      REGISTERED (13 Dec 12:3x, Copilot, before any code; the author, 12:34: "go go go"). The eyes open, from the data.
+      The loop model (eeg_corticothalamic.py's fit, unchanged) fitted to the same thirty subjects' eyes-open minute at
+      Oz (EEGMMIDB run 1). E-O1 (the eyes-open fits are as good): R^2 at least 0.9 in at least 20 of 30. E-O2 (opening
+      the eyes weakens the corticothalamic loop, the registered W4 setting's premise): the loop gain G_ese + |G_esre|
+      lower with the eyes open in at least 20 of 30. Then, whatever E-O2 says, the eyes-open setting for the sheet is
+      the median ratio, open over closed, of each fitted parameter (subjects fitted in both), applied to the median
+      set; W4 re-run on the flat sheet with it (60 s, the same measure), as W4' (at most half the alpha power). The
+      script books/T-Theory/neuroscience/eeg_open_fit.py writes TTLib/Books/Neuroscience/OpenFit.lean and appends to
+      SheetRun; the judge OpenFitJudge.lean.
 - [ ] 3. The memory layer on a coarse parcellation of the sheet (W6, W7).
 - [ ] 4. The folded sheet: a cortical surface whose licence allows release (to check before use), the cotangent
       Laplacian; the USM scene thinking-brain in WebGPU (W9).
