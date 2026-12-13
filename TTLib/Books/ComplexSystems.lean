@@ -20,6 +20,7 @@ import TTLib.Books.ComplexSystems.TrafficJudge
 import TTLib.Books.ComplexSystems.CrowdJudge
 import TTLib.Books.ComplexSystems.CrowdFvdJudge
 import TTLib.Books.ComplexSystems.CrowdCfsmJudge
+import TTLib.Books.ComplexSystems.CrowdAnticipationJudge
 import TTLib.Books.ComplexSystems.PoleGnutellaJudge
 import TTLib.Books.ComplexSystems.PoleSelectJudge
 import TTLib.Books.ComplexSystems.PoleSelect3Judge
@@ -224,6 +225,8 @@ def ledger : List (List Label × Claim) :=
    ([simulated], TrafficJudge.cExact),
    ([empiricalResult], CrowdJudge.cWhatHolds),
    ([empiricalResult], CrowdCfsmJudge.cCF1),
+   ([empiricalResult], CrowdAnticipationJudge.cA1),
+   ([empiricalResult], CrowdAnticipationJudge.cA2),
    ([empiricalResult], PoleGnutellaJudge.cQ2),
    ([empiricalResult], PoleGnutellaJudge.cQ3),
    ([empiricalResult], PoleSelectJudge.cS1),

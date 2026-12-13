@@ -14940,6 +14940,9 @@ as for every document. One book first, read by the author, then the rest.
       h2(t - tau) (that one's gap to theirs), with a constant. A1: the coefficient on h2 is positive and at least a
       quarter of h1's. A2: adding h2 raises the weighted R^2 by at least 0.02 over h1 alone. Script crowd_anticipation.py
       writes TTLib/Books/ComplexSystems/CrowdAnticipation.lean; judge CrowdAnticipationJudge.lean.
+      (14 Dec 00:4x, Copilot) Judged: A1 HOLDS (b1 0.531, b2 0.461), A2 HOLDS (R^2 0.614 -> 0.749). Diagnostic after
+      the verdicts, labelled: within each run b2/b1 0.53-0.73, R^2 +0.03-0.07. Next: a two-gap delayed model with the
+      weights and tau measured, its ring threshold against 0.56-0.51 m. Book: "Looking past the one ahead".
 - [x] Complex Systems, H-AL's re-check (13 Dec 01:4x; answers private, Me/notebooklm/hal-answers/2026-12-13-complex-
       systems-recheck-q1/q2.md; source 802d12c9). Q2: all five findings of the 12 Dec review dealt with. Q1, triaged:
       (a) "irrelevant ... would do" overstated: reworded (a one-parameter fit's decay, not a flow; what "irrelevant"
