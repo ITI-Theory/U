@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-neuroscience.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-neuroscience" "[T]-Theory: Neuroscience" document "BOOK-neuroscience"
-  source "books/T-Theory/neuroscience/book-neuroscience.md" frozen "0bb1c5aa" blob "e325a712832e88fdb9b47fde6560b90c32bb066b"
+  source "books/T-Theory/neuroscience/book-neuroscience.md" frozen "20f7ab58" blob "f7f773706428055590d177a7fc95fe5e7c01b01f"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-neuroscience.yaml"
 
   claim N1
@@ -55,7 +55,7 @@ affidavit "ttheory-neuroscience" "[T]-Theory: Neuroscience" document "BOOK-neuro
     disposition "none"
 
   claim N8
-    quote "First, the electromagnetic claim must be narrowed to what can be measured. Brains generate fields; EEG and MEG measure aspects of them; ephaptic effects can occur; CEMI proposes that endogenous EM fields carry and causally integrate conscious information. SFT extends this by asking whether affective field state is visible in response functions, entrainment, perturbation recovery, and state-dependent attractor dynamics. The claim remains open until field variables predict something that local activity, anatomy, and standard connectivity do not `open-hypothesis`." lines [301, 303, 305, 307, 309, 311] kind internalCount
+    quote "First, the electromagnetic claim must be narrowed to what can be measured. Brains generate fields; EEG and MEG measure aspects of them; ephaptic effects can occur; CEMI proposes that endogenous EM fields carry and causally integrate conscious information. SFT extends this by asking whether affective field state is visible in response functions, entrainment, perturbation recovery, and state-dependent attractor dynamics. The claim remains open until field variables predict something that local activity, anatomy, and standard connectivity do not `open-hypothesis`." lines [321, 323, 325, 327, 329, 331] kind internalCount
     finding "the conclusion narrows the programme into six neuroscience claims/cautions"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "1", "6"]
