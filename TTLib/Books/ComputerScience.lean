@@ -13,6 +13,7 @@ import TTLib.Books.ComputerScience.AnnealJudge
 import TTLib.Books.ComputerScience.CapacityJudge
 import TTLib.Books.ComputerScience.SpikeJudge
 import TTLib.Books.ComputerScience.KernelRankJudge
+import TTLib.Books.ComputerScience.ModernJudge
 import TTLib.Books.ComputerScience.Tours
 
 /-!
@@ -26,7 +27,8 @@ Source: `books/T-Theory/computer-science/book-computer-science.md`. Includes: P1
 `ComputerScience.AnnealJudge` (QUANT-EXP-1 against exact classical annealing on the same landscape),
 `ComputerScience.CapacityJudge` (temperature near a Hopfield network's capacity),
 `ComputerScience.SpikeJudge` (the tall thin barrier: quantum adiabatic, thermal and semiclassical crossing),
-`ComputerScience.KernelRankJudge` (the swarm kernel's block ranks: does the propagator step need N^2?), registered
+`ComputerScience.KernelRankJudge` (the swarm kernel's block ranks: does the propagator step need N^2?),
+`ComputerScience.ModernJudge` (FM-HN against the modern Hopfield network on correlated patterns), registered
 before it was judged (ISS-176).
 -/
 
@@ -215,13 +217,16 @@ def ledger : List (List Label × Claim) :=
    ([simulated], SpikeJudge.cWhatHolds),
    ([simulated], KernelRankJudge.cH1),
    ([simulated], KernelRankJudge.cH2),
-   ([simulated], KernelRankJudge.cH3)]
+   ([simulated], KernelRankJudge.cH3),
+   ([simulated], ModernJudge.cF2),
+   ([simulated], ModernJudge.cF4),
+   ([simulated], ModernJudge.cWhatHolds)]
 
 #labels ledger
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ [AnnealJudge.cQ1, CapacityJudge.cH2, CapacityJudge.cH3, SpikeJudge.cB3] ++ Papers.P19.claims ++ Papers.P12.claims ++ Papers.P4.claims ++ Papers.P3.claims ++ Papers.P1.claims
+  ledger.map (·.2) ++ [AnnealJudge.cQ1, CapacityJudge.cH2, CapacityJudge.cH3, SpikeJudge.cB3, ModernJudge.cF1, ModernJudge.cF3] ++ Papers.P19.claims ++ Papers.P12.claims ++ Papers.P4.claims ++ Papers.P3.claims ++ Papers.P1.claims
 
 #status claims
 

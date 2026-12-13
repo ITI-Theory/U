@@ -396,6 +396,22 @@ Ramsauer et al. prove $E_{20}(\xi_{t+1}) \le E_{20}(\xi_t)$, and that is the for
 
 ---
 
+# Tested Since (December 2026)
+
+Three of this paper's readings were tested by the Computer Science and Neuroscience books, each registered before it
+was run and decided in Lean:
+
+- **Heat near capacity** (`TTLib.Books.ComputerScience.CapacityJudge`). Near a classical network's capacity, raising
+  the temperature lowers retrieval rather than freeing the state from spurious mixtures (at load 0.14, 46 of 200
+  annealed against 157 at zero temperature).
+- **FM-HN against the modern network** (`TTLib.Books.ComputerScience.ModernJudge`). On correlated patterns (five
+  prototypes) the classical network retrieves none; the modern network all at 10 patterns and 171 of 200 at 50; FM-HN,
+  the modern update at the limbic temperature, equals it calm (the correspondence principle above) and loses with
+  heat, to none at 50 patterns from $\Phi = 0.5$. The limbic layer is a cost to retrieval; its value, if any, is in
+  what the modulation represents, not in recall.
+- **The temperature in an EEG** (`TTLib.Books.Neuroscience.AperiodicJudge`). The hotter-when-aroused reading of the
+  aperiodic slope is not supported: opening the eyes moves the slope either way about equally.
+
 # Conclusion
 
 The Field-Modulated Hopfield Network addresses the isolation problem at the

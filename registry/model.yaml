@@ -53,7 +53,7 @@ claims:
     papers: [P13]
     shown_at: [landscape, thought]
     tested: [ComputerScience.h2-temperature-helps, ComputerScience.temperature-hurts, Neuroscience.a1-flatter-open,
-      Neuroscience.aperiodic-no-direction]
+      Neuroscience.aperiodic-no-direction, ComputerScience.f1-fmhn-supersedes, ComputerScience.modern-what-holds]
   trauma-well:
     say: "A trauma is a deep well behind a high barrier: cold descent stays trapped. Leaving takes heat, the
       resource or tunnelling; on the model's own landscape heat leaves it far more often than the published

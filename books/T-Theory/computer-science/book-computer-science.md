@@ -142,6 +142,14 @@ The reason is known from the statistical mechanics of these networks: temperatur
 
 {{Scene capacity-cliff | MEMORY NETWORK, in the brain | store memories one at a time in the network's 49 cells: recall stays clean until about seven, then collapses into blends of memories that were never stored; turn the limbic heat up near that edge and recall gets worse, not better, as the capacity test found}}
 
+## The modern network, and the limbic heat
+
+The programme's own name for its memory model is the Field-Modulated Hopfield Network, and its Lean definition is plain: the modern update of Ramsauer and colleagues, in which the state moves to a softmax-weighted average of the stored patterns, with the inverse temperature set by the limbic field, $\beta = 1/(T_0 + \sigma\Phi)$ [@ramsauer2020hopfield]. Calm, it is the modern network, a theorem of the file (`correspondence_principle`). An early chat claimed that it supersedes the modern network and proposed the test: the two side by side on identical datasets of highly correlated patterns. The test was registered as the chat wrote it (ISSUES.md, ISS-176). A hundred units; five random prototypes, each stored pattern a prototype with 15 per cent of its signs flipped, so that patterns of a prototype resemble each other; 10, 50 or 200 patterns; cues with a fifth of their signs flipped, 200 at each load. The classical network of 1982, the modern network, and FM-HN at three levels of limbic heat. F1, the chat's claim: at some load and some heat FM-HN retrieves more than the modern network. F2, a check: calm, the two are identical. F3: at 200 patterns the modern network beats the classical by at least twenty cues. F4: at 200 patterns heat never improves FM-HN.
+
+F1 fails; F2 holds; F3 fails; F4 holds trivially. The classical network retrieves nothing at any load: correlated patterns merge in its energy into their prototypes. The modern network retrieves every cue at 10 patterns and 171 of 200 at 50; at 200, when forty patterns share a prototype, they lie as close to each other as a cue to its target and neither network separates them. FM-HN is the modern network when calm and loses with heat: at 50 patterns, half again the temperature takes retrieval from 171 to none, because a softer softmax averages the target with its near neighbours into something like their prototype. The judge (`ComputerScience.Modern`, `ComputerScience.ModernJudge`) records it. `simulated`
+
+The result agrees with the capacity test above and with the working model's memory layer in the Neuroscience volume: in every memory the programme has built, heat costs recall. That is not a refutation of the limbic layer; it is a statement of what it is for. The modulation makes the memory depend on the organism's state, which the classical and modern networks cannot express; under stress it blurs patterns into their prototype, a generalisation that may be what a frightened organism needs and what a person with an intrusive memory suffers from. It does not make retrieval better, and a claim that it supersedes the modern network on recall should not be made. The early paper's own text now says so (Tested Since). `interpretive`
+
 ## Ledger
 
 | Claim | Label | Source |
@@ -152,6 +160,7 @@ The reason is known from the statistical mechanics of these networks: temperatur
 | The four-model basin-crossing benchmark is a simulation, not a general ML result. | `simulated` | Experimental-validation paper; `Benchmark.lean` |
 | Near a Hopfield network's capacity, annealing from T = 0.3 lowers retrieval (46 against 157 of 200 at load 0.14); H2 refuted. | `simulated` | `ComputerScience.CapacityJudge` |
 | Alignment as landscape compatibility is a research framing, not a solved method. | `open-hypothesis` | This chapter |
+| On correlated patterns the classical network retrieves none; the modern network 200 of 200 at 10 patterns and 171 at 50; FM-HN equals it calm (F2) and loses with heat (none at 50 from Phi 0.5); the claim that it supersedes the modern network (F1) is refuted. | `simulated` | `ComputerScience.ModernJudge` |
 
 # The Stronger Baseline
 
@@ -525,6 +534,7 @@ That is the standard computer science can contribute: not reverence for a field 
 | Near a Hopfield network's capacity, temperature hurts retrieval rather than helping it escape spurious states (load 0.14: 46 annealed against 157 at zero temperature, of 200); H1, H3 hold, H2 refuted. | `simulated` | Hopfield chapter, Temperature near capacity; `ComputerScience.CapacityJudge` |
 | On Farhi's spike the quantum adiabatic gap stays flat on a thin barrier while thermal annealing's time grows from $10^3$ to $10^{23}$ steps (16 to 512 bits), but the thin barrier vanishes from the spin-coherent energy, so a classical spin crosses it too; on a wide barrier the quantum gap falls only by a factor of about 300. B1, B2, B4 hold; B3 refuted. | `simulated` | The Stronger Baseline; `ComputerScience.SpikeJudge` |
 | The swarm propagator's step is not an $N^2$ operation: its kernel's blocks between separated clusters have numerical rank under 40 at any density (to $10^{-6}$), so a hierarchical step costs about $rN\log N$. H1-H3 hold. | `simulated` | The step without $N^2$; `ComputerScience.KernelRankJudge` |
+| FM-HN, the modern Hopfield update at the limbic temperature, never beats the modern network on correlated patterns; heat only lowers retrieval. F1, F3 refuted; F2, F4 hold. | `simulated` | The modern network, and the limbic heat; `ComputerScience.ModernJudge` |
 | The soma-tour language has a grammar and a validator in Lean; on CSLib's labelled transition systems every tour is an execution of the Soma Machine. | `kernel-verified` | The Tools as Languages; `ComputerScience.Tours` |
 
 ## The ledger against the model {.unnumbered}
