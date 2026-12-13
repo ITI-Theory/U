@@ -14892,6 +14892,14 @@ as for every document. One book first, read by the author, then the rest.
       0.1238 (PR 208 of 4,158: barely over 207.9), T_sim 0.140, the first pole 0.0225 (PR 48); p2p-Gnutella08: 0.1203
       (PR 1,429 of 6,299), T_sim 0.100, the first pole 0.0377 (PR 141). Book: "The first spanning pole". Next: a third
       network, the bar fixed in advance (the rule's real test).
+      REGISTERED (13 Dec 15:2x, Copilot, before the data are downloaded; the rule's real test). Complex Systems, the
+      selection rule on a third network. SNAP's oregon1_010331 (the Internet's autonomous systems, 31 Mar 2001; Leskovec,
+      Kleinberg and Faloutsos 2005), links undirected, self-loops and duplicates dropped, its largest connected
+      component. T_sim exactly as before (pole_network.py's percolation, grid, realisations, seed); the poles exactly as
+      pole_selection.py (50 of largest real part, real ones, the first with PR at least 0.05 N; the bar unchanged). S3:
+      T_sim within 20% of 1/lambda_s. S4: 1/lambda_s closer to T_sim than the first pole. The scripts with the
+      argument oregon write TTLib/Books/ComplexSystems/PoleOregon.lean and add a row to PoleSelect's successor
+      PoleSelect3.lean; the judge PoleSelect3Judge.lean.
 - [x] Formal Mathematics, H-AL's re-check (13 Dec 08:xx; answers private, Me/notebooklm/hal-answers/2026-12-13-formal-
       mathematics-recheck-q1/q2.md; source 11fc17a3). Q1: the new chapters accurate. Q2: all eight findings of the review
       dealt with. The weakness it names, no distributional PDE infrastructure, is route 2 (the distributional Green
