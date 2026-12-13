@@ -2891,9 +2891,9 @@
   "cases": [],
   "baseline": ""},
  {"where":
-  "where $\\nu_{ee}^{ij}$ is the excitatory coupling between patches i and j of the sheet, $\\kappa$ is the strength of the stored memories, $\\xi^{\\mu}$ is a stored pattern over the patches, and $M$ is the number of patterns.",
+  "where $\\nu_{ee}^{ij}$ is the excitatory coupling between patches i and j of the sheet, $\\kappa$ is the strength of the stored memories, $\\xi^{\\mu}$ is a stored pattern over the patches, $M$ is the number of patterns, and $N_p$ is the number of patches the patterns span.",
   "tex":
-  "\\nu_{ee}^{ij} = \\nu_{ee} + \\kappa\\,\\frac{1}{M}\\sum_{\\mu=1}^{M}\\xi_i^{\\mu}\\xi_j^{\\mu}",
+  "\\nu_{ee}^{ij} = \\nu_{ee} + \\frac{\\kappa}{N_p}\\sum_{\\mu=1}^{M}\\xi_i^{\\mu}\\xi_j^{\\mu}",
   "symbols":
   [{"tex": "\\nu_{ee}^{ij}",
     "meaning": "the excitatory coupling between patches i and j of the sheet",
@@ -2904,10 +2904,13 @@
    {"tex": "\\xi^{\\mu}",
     "meaning": "a stored pattern over the patches",
     "concept": ""},
-   {"tex": "M", "meaning": "the number of patterns", "concept": ""}],
+   {"tex": "M", "meaning": "the number of patterns", "concept": ""},
+   {"tex": "N_p",
+    "meaning": "the number of patches the patterns span",
+    "concept": ""}],
   "sources": [{"document": "C2-book-05"}, {"document": "P13"}],
   "prose":
-  "The memories are written into the sheet's own wiring, Hebb's rule laid over the field: a thought is a pattern of activity the wiring holds, and the limbic layer heats and reshapes it.",
+  "The memories are written into the sheet's own wiring, Hebb's rule laid over the field: a thought is a pattern of activity the wiring holds, and the limbic layer heats and reshapes it. Normalised as Hopfield's, by the patches (corrected 13 Dec from 1/M, which weakened every pattern as more were stored: ISS-180).",
   "name": "The memory layer on the sheet",
   "levels": [],
   "lean": [],

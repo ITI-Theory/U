@@ -68,12 +68,13 @@ def eqMemoryLayer : Equation where
   id := "memory-layer"
   name := "The memory layer on the sheet"
   family := "neural-field"
-  tex := "\\nu_{ee}^{ij} = \\nu_{ee} + \\kappa\\,\\frac{1}{M}\\sum_{\\mu=1}^{M}\\xi_i^{\\mu}\\xi_j^{\\mu}"
+  tex := "\\nu_{ee}^{ij} = \\nu_{ee} + \\frac{\\kappa}{N_p}\\sum_{\\mu=1}^{M}\\xi_i^{\\mu}\\xi_j^{\\mu}"
   symbols := [⟨"\\nu_{ee}^{ij}", "the excitatory coupling between patches i and j of the sheet", ""⟩,
     ⟨"\\kappa", "the strength of the stored memories", ""⟩, ⟨"\\xi^{\\mu}", "a stored pattern over the patches", ""⟩,
-    ⟨"M", "the number of patterns", ""⟩]
+    ⟨"M", "the number of patterns", ""⟩, ⟨"N_p", "the number of patches the patterns span", ""⟩]
   prose := "The memories are written into the sheet's own wiring, Hebb's rule laid over the field: a thought is a \
-    pattern of activity the wiring holds, and the limbic layer heats and reshapes it."
+    pattern of activity the wiring holds, and the limbic layer heats and reshapes it. Normalised as Hopfield's, by the \
+    patches (corrected 13 Dec from 1/M, which weakened every pattern as more were stored: ISS-180)."
   sources := [.document "C2-book-05", .document "P13"]
 
 def all : List Equation := [eqCorticalWave, eqDendritic, eqFiring, eqLoopSpectrum, eqMemoryLayer]

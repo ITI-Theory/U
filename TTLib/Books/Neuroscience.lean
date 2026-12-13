@@ -20,6 +20,7 @@ import TTLib.Books.Neuroscience.WorkingModelJudge
 import TTLib.Books.Neuroscience.OpenFitJudge
 import TTLib.Books.Neuroscience.MemoryJudge
 import TTLib.Books.Neuroscience.MemoryUJudge
+import TTLib.Books.Neuroscience.MemoryHJudge
 
 /-!
 # Neuroscience · the Fractal Thesis's book
@@ -228,14 +229,16 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], OpenFitJudge.cEO1),
    ([empiricalResult], OpenFitJudge.cEO2),
    ([simulated], OpenFitJudge.cW4'),
-   ([empiricalResult], OpenFitJudge.cSetting)]
+   ([empiricalResult], OpenFitJudge.cSetting),
+   ([simulated], MemoryHJudge.cRecall)]
 
 #labels ledger
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
   ledger.map (·.2) ++ [LinewidthJudge.cE2, LinewidthJudge.cE3, ArousalJudge.cA1, ArousalJudge.cA2, ArousalJudge.cA3, AperiodicJudge.cR1, AperiodicJudge.cR2, AperiodicJudge.cR3, SlowLineJudge.cM3, SlowLineJudge.cM4, LoopJudge.cN2, DfaJudge.cD1, DfaJudge.cD4, WorkingModelJudge.cV4,
-    MemoryJudge.cM6, MemoryJudge.cM7, MemoryUJudge.cU6, MemoryUJudge.cU7, WorkingModel.cW9] ++ Papers.P5.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P1.claims ++ Papers.P10.claims
+    MemoryJudge.cM6, MemoryJudge.cM7, MemoryUJudge.cU6, MemoryUJudge.cU7,
+    MemoryHJudge.cH6, MemoryHJudge.cH7, WorkingModel.cW9] ++ Papers.P5.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P1.claims ++ Papers.P10.claims
 
 #status claims
 
