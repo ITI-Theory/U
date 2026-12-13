@@ -3,7 +3,7 @@
 -- Translated from registry/affidavits/missing-limbic-layer.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "missing-limbic-layer" "The Missing Limbic Layer: A Somatic Field Extension of Hopfield Networks via the Correspondence Principle" document "P13"
-  source "paper/soma/missing-limbic-layer/missing-limbic-layer.md" frozen "0385e822" blob "75a480524382ce330fbe0fbcc5efdb4f3ba50d7b"
+  source "paper/soma/missing-limbic-layer/missing-limbic-layer.md" frozen "f3c57a64" blob "ee78a99a6690aedc33d204bc549be140b6615c45"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/missing-limbic-layer.yaml"
 
   claim M1
@@ -54,7 +54,7 @@ affidavit "missing-limbic-layer" "The Missing Limbic Layer: A Somatic Field Exte
     disposition "none"
 
   claim M7
-    quote "ADHD operates hotter than baseline; ASC operates colder" lines [253, 264, 289] kind internalArithmetic
+    quote "ADHD operates hotter than baseline; ASC operates colder" lines [253, 264, 290] kind internalArithmetic
     finding "the ADHD multiplier 1.8 exceeds the ASC multiplier 0.4, confirming adhd_hotter_than_autism's claim against the paper's own numbers"
     confirmed label kernelVerified
     template "lt" ["0.4", "1.8"]
@@ -68,7 +68,7 @@ affidavit "missing-limbic-layer" "The Missing Limbic Layer: A Somatic Field Exte
     disposition "none"
 
   claim M9
-    quote "Awe-dominant states from 0.25 to 0.41, while a cold classical Langevin run from the Fear basin reached Awe in 0 of 200 runs" lines [271, 272, 273, 397] kind internalDuplicateMismatch
+    quote "Awe-dominant states from 0.25 to 0.41, while a cold classical Langevin run from the Fear basin reached Awe in 0 of 200 runs" lines [271, 272, 273, 398] kind internalDuplicateMismatch
     finding "QUANT-EXP-1's figures (the Awe-dominant occupancy 0.25 to 0.41 under a fast anneal; 0 of 200 cold classical runs) stated alike in the Falsifiability section and the Conclusion"
     consistent label kernelVerified
     template "lt" ["0.25", "0.41"]
@@ -101,7 +101,7 @@ affidavit "missing-limbic-layer" "The Missing Limbic Layer: A Somatic Field Exte
     disposition "none"
 
   claim M13
-    quote "`softmax_limit_argmax` and `correspondence_limit`, not yet proved in `LimbicHopfield.lean` (the first limit is in the model, above);" lines [386] kind ledger
+    quote "`softmax_limit_argmax` and `correspondence_limit`, not yet proved in `LimbicHopfield.lean` (the first limit is in the model, above);" lines [387] kind ledger
     finding "the list names the obligations as not yet proved (softmax_limit_argmax's limit proved in the model, TTLib.Papers.P13.cold_limit, cited at line 247; energy_descent_modern restated as <=), and the ledger reads them so (planned, no declaration yet in LimbicHopfield.lean)"
     consistent label kernelVerified
     ledger "make -C sherlock ledger (bld/sherlock/ledger.md)"
