@@ -15671,4 +15671,18 @@ in real time in the browser. Steps, each its own commit and verdict:
       area 700 cm^2); W1-W3, W5, W8 HOLD (10.07 Hz, 113 ms, chi 0.663, DFA 0.714, 0.048 dec); W4' HOLDS (38.6%); F1
       REFUTED again (0.27 Hz). On two cortices folding raises the peak about a third of a hertz. Book: "The folded
       sheet", a paragraph and a ledger row. The MNI notice ships with any mesh made from it. Next: 4b, 4c.
+      REGISTERED (13 Dec 16:5x, Copilot, before any code; the author, 16:42: option 2, patches on the GPU, with the
+      modes as the fallback). Step 4c, W9 in the browser. Mesh: 4a''s MNI mid-thickness surface, marching cubes with
+      the largest integer step_size that leaves at least 20,000 vertices after 4a''s cleanup and component (B0, a
+      check: at least 20,000); the cotangent Laplacian in CSR, lumped masses, the electrode as 4a', written with the MNI
+      notice to the app's public/anatomy/cortex.json by cortex_export.py. Model: step 2's linear field in patch space,
+      RK4, the step the largest 0.5 ms / 2^k with gamma dt sqrt(1 + r_e^2 lambda_max) <= 2.5, the half delay rounded
+      to that step, white noise per patch into the relay from a counter-based hash (seeded), in WebGPU compute
+      (cortex-field.js). Measured by scripts/cortex-check.mjs (CHECK_GPU=nvidia, the laptop's NVIDIA T550, Chromium
+      with WebGPU): W9, the wall time of 10 simulated seconds after 1 s of warm-up, divided by 10, at most 1,000 ms; B1,
+      a check of the physics: 65 simulated seconds, the EEG at 500 Hz, the first 5 dropped, its Welch spectrum against
+      the analytic one on the mesh's 200 lowest modes within 0.05 decades (2-40 Hz, as W8); B2: its alpha peak within
+      0.25 Hz of 4a''s (10.07 Hz). browser_record.py writes TTLib/Books/Neuroscience/BrowserRun.lean; the judge
+      BrowserJudge.lean. If W9 fails, the modes (option 1) are registered then. The scene (the author, 16:42: "a glass
+      skull"; dance as the whole brain locked to one beat) follows once W9 is judged.
 - [ ] 5. Verdicts in Lean, the book sections (Neuroscience, Computing), the monitor's decision.
