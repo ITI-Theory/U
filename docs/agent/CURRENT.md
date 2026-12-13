@@ -106,6 +106,18 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   "What the Papers Contribute", two tests registered before code, its DSL case study, the results written in, refrozen.
   Rules for the night: long runs detached with a log; no GPU work; at most two Lean processes; H-AL only if the quota
   allows (else queued); anything ambiguous parked and logged, not guessed; commit, push and HAL copilot save often.
+- **The overnight run, 13 Dec 22:1x to 14 Dec 00:3x (the seven waiting books' tests; every verdict the Lean kernel's,
+  in ISSUES, ISS-176):** 4b judged (G6 holds; memories drown the fold's alpha). Trauma: EMDR (E3 only), the window
+  (a cliff), the return of fear (R1-R4 hold); polyvagal as a Lean model. ASD: double empathy (autistic pairs
+  synchronise most; DE1, DE2 refuted); E/I blocked (data restricted). Music: Bach's arch in the mean, not the rule;
+  DEAM's clocks (B1, B2 refuted). Social Science: conventions tip at 25-31% committed, not the flock's 4%; synchrony
+  is not rapport. Law: von Hirsch's proportionality as a model (TTLib/Theories/Proportionality.lean); the US
+  Sentencing Table ranks and spaces as desert asks, but weighs record past its limit (P3, P4 refuted). PPE: the summed
+  landscape escapes Arrow only by cardinal comparability (TTLib/Theories/SocialChoice.lean); legitimacy on the WGI
+  persists but slides (L1, L3 refuted). Economics: the equity default swap as a model (its trigger contains default;
+  spread at least the CDS's), the author's note; the barrier on 20 stocks matches GBM in aggregate (E1-E3 refuted).
+  All seven books' Reading stubs merged (0 stubs; 17-19k words each). On the desk: Arrow's import (ISS-081). Next:
+  the four books in progress to 30k; then the seven towards 30k; ASD's E/I with another dataset; UK sentencing.
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.

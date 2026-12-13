@@ -6568,9 +6568,9 @@ question again; small edits trigger none.
 | Psychiatry and ASD | 17,700 | 0 | kick-off 13 Dec (ISS-176): double empathy on open data (fallback: the ballroom mechanism), E/I balance and the EEG slope, framed as difference; contested theories in Lean |
 | Music and Arts | 17,900 | 0 | kick-off 13 Dec: tests on BRECVEMA as dynamics and composition as attractor traversal (the author's two musts), more if possible, both in the DSL; the 71 chat threads swept |
 | Social Science | 18,300 | 0 | kick-off 13 Dec: tests on language and conventions (the author's most important) and non-verbal communication; both theories in the DSL |
-| Law | 17,700 | 6 | kick-off 13 Dec: law from OpenCyc (opencyc/OpenCycNative) trimmed to a T-T subset; von Hirsch's proportionality in the DSL; real sentencing scales plugged in and checked |
-| PPE | 16,900 | 7 | kick-off 13 Dec (defaults): Arrow in Lean and what the landscape drops; legitimacy as a basin (WGI, CC BY 4.0) in the DSL; collective action; reuses Law's OpenCyc law subset |
-| Economics | 16,300 | 6 | kick-off 13 Dec: potential games as Hopfield in Lean; markets near criticality on open data; mechanism design in the DSL; the equity default swap (the author's curve ball) |
+| Law | 18,900 | 0 | 14 Dec: von Hirsch as a Lean model (TTLib/Theories/Proportionality.lean, OpenCyc law subset); the US Sentencing Table plugged in (P1, P2 hold; P3, P4 refuted); next the UK guidelines |
+| PPE | 17,700 | 0 | 14 Dec: what the summed landscape drops from Arrow (SocialChoice.lean; Arrow's import on the desk); legitimacy on the WGI (L2 holds; L1, L3 refuted); collective action next |
+| Economics | 17,100 | 0 | 14 Dec: the equity default swap (EquityDefaultSwap.lean; the author's note); the barrier on 20 stocks vs GBM (E1-E3 refuted); mechanism design in the DSL next |
 | Gateway | 12,900 | 3 | last (its frame done) |
 
 The order: the books one by one, each correcting its papers; the papers' last boxes (ISS-177, ISS-174); USC's release
