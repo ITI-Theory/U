@@ -16028,7 +16028,7 @@ as for every document. One book first, read by the author, then the rest.
       clear political crises, those whose cause ended recovered (Gambia 2017-18, Fiji after 2014), those whose cause
       persists did not (Venezuela, CAR, Burundi, Thailand). Hysteresis not supported at the level of expert perception.
       Book: "After a legal crisis".
-- [ ] Law: TRUST IN THE PROFESSIONS, A SLOW VARIABLE?, REGISTERED (14 Dec 21:3x, Copilot, before the data are read; the
+- [ ] Law: TRUST IN THE PROFESSIONS, A SLOW VARIABLE?, REGISTERED (14 Dec 21:2x, Copilot, before the data are read; the
       author's "we trust some groups more than others... lawyers... how would we even tell?" and "history can be
       negative"). The idea: two timescales. Governance ratings (fast: who governs now) recovered after crises (H1-H3
       refuted above); trust in a profession is learned over a lifetime (slow: the landscape, not the state), so its
@@ -16041,6 +16041,12 @@ as for every document. One book first, read by the author, then the rest.
       both are). T4 (risky, the slow variable): for each profession, its largest fall between consecutive surveys, where
       at least 5 points; fewer than half of these falls are half regained within five years. Script
       books/T-Theory/law/veracity.py writes TTLib/Books/Law/Veracity.lean; judged in VeracityJudge.lean.
+      DISCLOSED: the 2024 tables (PDF) downloaded but not used (a PDF table not read blind): the series is 1983-2017.
+      T1 read "generally" as every year. Judged (14 Dec 21:3x, VeracityJudge.lean, kernel; blind): T1 HOLDS (doctors
+      82-92, politicians 13-23); T2 HOLDS (13 professions, 1983 v 2017); T3 HOLDS (judges over lawyers 2015-17, 81 v
+      52); T4 REFUTED (10 of 16 large falls half regained within five years; politicians 21 -> 13 in 2009, 18 by 2013).
+      Diagnostic after the verdicts: the slow variable is the long drift (clergy 85 -> 65, civil servants 25 -> 59,
+      trade union officials 18 -> 45; politicians 18 and 17). Book: "Trust in the professions".
 - [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
