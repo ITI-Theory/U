@@ -28,6 +28,7 @@ import TTLib.Theories.PleaReduction
 import TTLib.Books.Law.VeracityJudge
 import TTLib.Books.Law.AgeRecordJudge
 import TTLib.Books.Law.PrisonOrderJudge
+import TTLib.Books.Law.RightsInvariantJudge
 
 /-!
 # Law · the Fractal Thesis's book
@@ -258,7 +259,10 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], AgeRecordJudge.cA3),
    ([empiricalResult], PrisonOrderJudge.cW1),
    ([empiricalResult], PrisonOrderJudge.cW2),
-   ([empiricalResult], PrisonOrderJudge.cW3)]
+   ([empiricalResult], PrisonOrderJudge.cW3),
+   ([empiricalResult], RightsInvariantJudge.cK1),
+   ([empiricalResult], RightsInvariantJudge.cK2),
+   ([empiricalResult], RightsInvariantJudge.cK3)]
 
 #labels ledger
 

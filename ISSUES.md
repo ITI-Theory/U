@@ -16079,7 +16079,7 @@ as for every document. One book first, read by the author, then the rest.
       territories without a WGI entry), reported. Judged (14 Dec 22:0x, PrisonOrderJudge.lean, kernel; blind): W1 HOLDS
       (27 to over 500 among 36); W2 HOLDS (rho about -0.64); W3 HOLDS (rho about 0.13 over 198). The US's latest Rule
       of Law 0.79 keeps it out of the strong group (542). Book: "Two ways to keep order".
-- [ ] Law: RIGHTS AS INVARIANTS, REGISTERED (14 Dec 22:1x, Copilot, before the data are downloaded; the volume's own
+- [ ] Law: RIGHTS AS INVARIANTS, REGISTERED (14 Dec 22:0x, Copilot, before the data are downloaded; the volume's own
       thesis, H-AL's golden nugget). Data: Comparative Constitutions Project, Characteristics of National Constitutions
       (the newest release on its download page; Elkins and Ginsburg), country-years with the constitution in force.
       Rights: ten, identified from the codebook by their descriptions before any value is read: expression, religion,
@@ -16090,6 +16090,12 @@ as for every document. One book first, read by the author, then the rest.
       just before are present just after. K3 (the discontinuity): per right exposed, removal is more frequent at a
       replacement than at an amendment. Script books/T-Theory/law/rights_invariant.py writes
       TTLib/Books/Law/RightsInvariant.lean; judged in RightsInvariantJudge.lean.
+      DISCLOSED: the page's v6.0 link is the Chronology of Constitutional Events (no rights); Characteristics v5.0 (2025),
+      the newest Characteristics release, used (small file). TORTURE has no "yes": present = any prohibition (1-3),
+      absent = explicitly allowed (4) or not specified (98), decided from the codebook before values were read.
+      Judged (14 Dec 22:1x, RightsInvariantJudge.lean, kernel; blind): K1 HOLDS (added 441, removed 147); K2 HOLDS
+      narrowly (1,608 of 1,749 kept, 91.9%); K3 HOLDS (removal 6 of 18,101 at amendment, 141 of 1,749 at replacement,
+      ~240x). Book: "Rights as invariants, tested"; the conclusion updated.
 - [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
