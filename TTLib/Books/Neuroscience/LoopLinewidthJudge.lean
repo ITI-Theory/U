@@ -7,6 +7,7 @@ import TTLib.Core.Claims
 import TTLib.Books.PsychiatryASD.EiSlopeJudge
 import TTLib.Books.Neuroscience.LoopLinewidth
 import TTLib.Books.Neuroscience.PeakWeighted
+import TTLib.Books.Neuroscience.MedoidBrain
 
 /-!
 # Neuroscience: is the brevity the fit's? judged (ISS-180)
@@ -23,6 +24,7 @@ opaque shefObs : List Row
 opaque mmiObs : List Row
 opaque wRows : List Row
 opaque wBrain : Bool × Int × Int × Int
+opaque mBrain : Bool × Int × Int × Int
 
 /-- The record, as the script wrote it. -/
 class Recorded : Prop where
@@ -30,6 +32,7 @@ class Recorded : Prop where
   mmi : mmiObs = LoopLinewidth.eegmmidb
   wrows : wRows = PeakWeighted.rows
   wbrain : wBrain = (PeakWeighted.stable, PeakWeighted.tauM, PeakWeighted.dfa, PeakWeighted.peak)
+  mbrain : mBrain = (MedoidBrain.stable, MedoidBrain.tauM, MedoidBrain.dfa, MedoidBrain.peak)
 
 def broader (l : List Row) : Nat := (l.filter fun r => r.measured < r.fitted).length
 def twoThirds (l : List Row) : Bool := decide (2 * l.length ≤ 3 * broader l)
@@ -101,5 +104,32 @@ def cP4 : Claim where
   denial := ∀ [Recorded], ¬ (wBrain.1 = true ∧ 9046 ≤ wBrain.2.2.2 ∧ wBrain.2.2.2 ≤ 10618)
 
 instance : Witness cP4 := .of fun {h} => by rw [h.wbrain]; decide
+
+/-! MD1-MD3, registered in commit 72d8d09f after P1-P4: the medoid typical brain (`MedoidBrain`). -/
+
+def cMD1 : Claim where
+  id := "Neuroscience.md1-medoid-memory"
+  text := "Registered MD1: the typical brain taken as the recording nearest the population's medians, rebuilt from its \
+    peak-weighted fit, has its line memory within the Sheffield interquartile range."
+  statement := ∀ [Recorded], mBrain.1 = true ∧ 179 ≤ mBrain.2.1 ∧ mBrain.2.1 ≤ 342
+  denial := ∀ [Recorded], ¬ (mBrain.1 = true ∧ 179 ≤ mBrain.2.1 ∧ mBrain.2.1 ≤ 342)
+
+instance : Refutation cMD1 := .ofDenial fun {h} => by rw [h.mbrain]; decide
+
+def cMD2 : Claim where
+  id := "Neuroscience.md2-medoid-dfa"
+  text := "Registered MD2: so its amplitude DFA."
+  statement := ∀ [Recorded], mBrain.1 = true ∧ 679 ≤ mBrain.2.2.1 ∧ mBrain.2.2.1 ≤ 813
+  denial := ∀ [Recorded], ¬ (mBrain.1 = true ∧ 679 ≤ mBrain.2.2.1 ∧ mBrain.2.2.1 ≤ 813)
+
+instance : Refutation cMD2 := .ofDenial fun {h} => by rw [h.mbrain]; decide
+
+def cMD3 : Claim where
+  id := "Neuroscience.md3-medoid-peak"
+  text := "Registered MD3: so its alpha peak."
+  statement := ∀ [Recorded], mBrain.1 = true ∧ 9046 ≤ mBrain.2.2.2 ∧ mBrain.2.2.2 ≤ 10618
+  denial := ∀ [Recorded], ¬ (mBrain.1 = true ∧ 9046 ≤ mBrain.2.2.2 ∧ mBrain.2.2.2 ≤ 10618)
+
+instance : Witness cMD3 := .of fun {h} => by rw [h.mbrain]; decide
 
 end TTLib.Books.Neuroscience.LoopLinewidthJudge
