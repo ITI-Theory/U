@@ -6576,8 +6576,8 @@ question again; small edits trigger none.
 | Music and Arts | 18,100 | 0 | chorales as a landscape, DEAM's clocks (13 Dec); 14 Dec: the cadence as a floor (S1 holds, S2 refuted) |
 | Social Science | 19,300 | 0 | conventions' tipping, synchrony vs rapport (13 Dec); 14 Dec: Lewis's conventions as a Lean model (the best-response threshold against Centola); memory as the basin's depth (C1-C3 hold: 4% without memory, 25% at 9-12) |
 | Law | 19,800 | 0 | von Hirsch as a Lean model; three laws plugged in: US (P1, P2 hold; P3, P4 refuted), England and Wales (U1, U2 hold), Minnesota (M1 holds; M3, M4 refuted) |
-| PPE | 18,200 | 0 | social choice over landscapes (cardinal unit comparability); legitimacy on the WGI (L2 holds; L1, L3 refuted); collective action in pairs (T1 holds; T2, T3 refuted) |
-| Economics | 18,200 | 0 | the EDS (E1-E3 refuted); stylised facts (C1-C3 hold); precursors (P1 holds, P2 refuted); mechanism design as a Lean model (Vickrey) |
+| PPE | 18,700 | 0 | social choice over landscapes (cardinal unit comparability); legitimacy on the WGI (L2 holds; L1, L3 refuted); collective action in pairs (T1 holds; T2, T3 refuted); in groups of four (G1, G3 hold; G2 refuted: punishment deepens a basin already there) |
+| Economics | 18,800 | 0 | the EDS (E1-E3 refuted); stylised facts (C1-C3 hold); precursors (P1 holds, P2 refuted); correlation before market-wide falls (K1, K2 hold, 4 of 6); mechanism design as a Lean model (Vickrey) |
 | Gateway | 12,800 | 0 | Reading stubs merged (14 Dec); last |
 
 The order: the books one by one, each correcting its papers; the papers' last boxes (ISS-177, ISS-174); USC's release
