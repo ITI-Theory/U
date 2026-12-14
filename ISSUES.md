@@ -6567,8 +6567,8 @@ question again; small edits trigger none.
 | Geophysics | 30,600 | 0 | READY for the author's reading (12 Dec); C2 judged since (20:4x) |
 | Philosophy | 95,000 | 0 | READY for the author's reading (12 Dec 21:0x: review, re-check, chat sweep done) |
 | Physics | 30,200 | 0 | READY for the author's reading (12 Dec 22:0x: re-check clean, chat sweep done) |
-| Complex Systems | 30,800 | 0 | READY for the author's reading (14 Dec 10:5x: H-AL re-check 3 triaged, three wordings fixed). Tests: E, flock, ladder, size, pole x5, bad apples, restoring, the ballroom, RG x2, the phantom jam, the single file x8 (OV, FVD, CFSM refuted; anticipation holds; two-gap stable; the fold placed too sparse; smooth stop and restart refuted) |
-| Formal Mathematics | 31,700 | 0 | READY for the author's reading (14 Dec 11:1x: H-AL re-check 3 triaged, one stale sentence fixed). Chapters to 14 Dec: A Verdict in the Kernel; Theories as Sockets; The Library Reading Itself (ISS-141 SHAPES: four shapes, the census) |
+| Complex Systems | 30,800 | 0 | READY for the author's reading (14 Dec 10:4x: H-AL re-check 3 triaged, three wordings fixed). Tests: E, flock, ladder, size, pole x5, bad apples, restoring, the ballroom, RG x2, the phantom jam, the single file x8 (OV, FVD, CFSM refuted; anticipation holds; two-gap stable; the fold placed too sparse; smooth stop and restart refuted) |
+| Formal Mathematics | 31,700 | 0 | READY for the author's reading (14 Dec 11:0x: H-AL re-check 3 triaged, one stale sentence fixed). Chapters to 14 Dec: A Verdict in the Kernel; Theories as Sockets; The Library Reading Itself (ISS-141 SHAPES: four shapes, the census) |
 | Computer Science | 23,500 | 0 | review triaged; tests to 13 Dec; 14 Dec: the cost of judging (K1-K2 refuted as tests, K3-K5 hold), kernel-reducible statistics (S1-S3 hold; the judges' sort is Mathlib's), Hopfield with Bach's chorales (H1 holds, H2-H3 refuted; distinct contours: H4 holds, H5 refuted); Compiling a Theory; 30k next |
 | Neuroscience | 24,500 | 0 | review triaged; tests to 13 Dec; ISS-180 4d (knife-edge, 64/100), 4e (area weighting: no change), 4f (the finer fold: a band, F1 holds; recall 64/100, F2 refuted); the alpha line replicated on Sheffield (R3 holds; R1, R2 refuted); the Sheffield-fitted brain (F4 holds; F1-F3 refuted); the fit draws the line 1.6x too broad (L1-L3 hold); the weighted fit (P1, P4 hold; P2, P3 refuted: medians of parameters); the medoid brain (MD3 holds; MD1, MD2 refuted: the fit's bounds); 30k next |
 | Clinical Psychology | 19,500 | 0 | (the Trauma volume) EMDR, the window, the return of fear (13 Dec); polyvagal as a Lean model; 14 Dec: the proportional update (R5 refuted: R3 rested on the overshoot; R7 holds; R8 refuted: recall and triggering are one act); the well claim against one person's daily life (WC1-WC4 refuted) |
@@ -15166,7 +15166,7 @@ as for every document. One book first, read by the author, then the rest.
       dealt with. The weakness it names, no distributional PDE infrastructure, is route 2 (the distributional Green
       pair), still open. Its "FieldEquation carries an unconstrained G" was the book's own stale sentence (the
       three-forms passage, written before 9 Dec), not the code: G is a definition since 9 Dec; the passage now says so.
-- [x] Formal Mathematics, H-AL's re-check 3 (14 Dec 11:1x; answers private, Me/notebooklm/hal-answers/2026-12-14-formal-
+- [x] Formal Mathematics, H-AL's re-check 3 (14 Dec 11:0x; answers private, Me/notebooklm/hal-answers/2026-12-14-formal-
       mathematics-recheck3-q1/q2.md; source 0af823d3, the 14 Dec build with "Theories as Sockets" and "The Library
       Reading Itself"). Q1: both chapters accurate; a type theorist would accept the four shapes as canonical
       abstractions and the two transferred results as genuine though elementary; Aesop's 0/10 and 6/10 reported
@@ -15183,7 +15183,7 @@ as for every document. One book first, read by the author, then the rest.
       published with Tested Since is the design, declined. Its five gaps: crowds (chapter written since; its test is
       next), analytic beta functions, Toner-Tu fields and causal-emergence numbers (Future Work already), multilayer
       supra-Laplacians (noted, no chapter).
-- [x] Complex Systems, H-AL's re-check 3 (14 Dec 10:5x; answers private, Me/notebooklm/hal-answers/2026-12-14-complex-
+- [x] Complex Systems, H-AL's re-check 3 (14 Dec 10:4x; answers private, Me/notebooklm/hal-answers/2026-12-14-complex-
       systems-recheck3-q1/q2.md; source 25ffdbe5, the 14 Dec 10:23 build with the crowds chapter and its eight test
       series). Q1: setups, numbers, verdicts and the derived ring criteria accurate; a pedestrian-dynamics researcher
       would accept the data and the refutations. Three wordings, fixed: the pooled negative sensitivity read as a trait
@@ -16679,7 +16679,7 @@ in real time in the browser. Steps, each its own commit and verdict:
       4d's single step). F2: at the smallest such kappa W6's recall is at least 90 of 100. If both hold, the coarse
       mesh caused 4d's knife-edge. sheet_fold_band.py --fine writes TTLib/Books/Neuroscience/MemoryFoldFine.lean;
       judged in MemoryFoldBandJudge.lean. CPU only, detached (bld/workingmodel/foldfine.log); hours.
-      (14 Dec 11:2x, Copilot; the run ended about 10:45) Judged: kappa 8 and 10 no (no persistence), 12 and 14 both
+      (14 Dec 11:0x, Copilot) Judged: kappa 8 and 10 no (no persistence), 12 and 14 both
       (f0 8.25, 11.0 Hz), 16 persists without a peak. F1 HOLDS (two strengths); F2 REFUTED (64/100 at 12). Diagnostic
       (labelled): 4d, 4e and 4f all record 64/100 because W6 uses the same seed-101 patterns, parcels (256), cues and
       chosen kappa (12): recall is the parcel-level network's, not the mesh's. The coarse mesh caused the knife-edge;
