@@ -747,6 +747,51 @@ To reproduce the inventory, build the modules one at a time from the repository 
 | The delayed ring's stability boundary is a theorem: every crossing has V' tau = (theta/2 + 2 pi m)/(2 sin(theta/2)), the first the criterion; the scalar delay equation's stability condition is not yet proved. | `kernel-verified` | `Theories.RingStability` |
 | A correlation threshold rho >= p/q is equivalent to the integer test cov >= 0 and p^2 vx vy <= q^2 cov^2 (the PPE judge's form). | `kernel-verified` | `Theories.DecidableStats` |
 
+# The Library Reading Itself {#library-reading-itself}
+
+The theories of the last chapter were written one at a time, each for its own book, each in its own module. Read side by side, several of them say the same thing. A convention survives a minority. A flock keeps its heading through a share of disruptors. A group of four keeps cooperating once punishment is allowed. A sentencing scale and a hierarchy of autonomic states both respond in order to a measure. A library that knows its theories only one by one cannot see this, and cannot carry a theorem proved in one discipline to another. This chapter makes the shared shapes explicit, places the theories under them, and then asks the library what it lacks. The question came from the author, moving between the books: if a swarm can tolerate bad actors up to a share, is a society the same, and where does its knowing live?
+
+## Four shapes, each with its theorems
+
+`TTLib.Core.Shapes` writes four shapes, each depending only on Mathlib, and proves each shape's theorems once.
+
+*Tipping.* A share $q$ of a population uses B, and B's advantage $\mathrm{gap}(q)$ is negative below a threshold strictly between 0 and 1 and positive above it. Three theorems follow for any such structure: both ends are basins; the threshold is the only share at which neither choice pays more; and a minority at or below the threshold never makes switching pay. The last is the formal content of riding out bad actors `kernel-verified`.
+
+*Deepening.* Two pulls on the same quantity share a centre, and the deeper one pulls further from it on both sides. Deepenings chain: if a third pull deepens the second, it deepens the first `kernel-verified`.
+
+*Monotone along a measure.* A response never falls as a measure rises. Equal measure then gives equal response, and passing the response through any monotone map keeps the shape `kernel-verified`.
+
+*Exact potential.* Every unilateral change of a player's payoff is the same change of one potential. In any such game a profile is a Nash equilibrium exactly when no single player's move raises the potential `kernel-verified`. That is the bridge the Economics volume names between games and the Hopfield energy. An equilibrium is a local maximum of the potential under single moves, as a stored memory is a local minimum of the energy under single flips.
+
+## The theories placed
+
+`TTLib.Theories.Shapes` proves each placement from the theory's own theorems. Lewis's conventions are a tipping point with threshold $a/(a+b)$, so the tolerance theorem applies to them. The memory added to them in the Social Science volume is a deepening: an agent remembering three names is pulled less by a minority than one remembering one, and five less than three. Polyvagal dissolution is monotone along threat, reversed. Von Hirsch's ordinal proportionality is monotone along seriousness, record by record. The equity default swap's chance of paying rises with its barrier while its premium leg shortens. The universal ladder's lengths rise with the level. And Lewis's game between two players is an exact potential game whose two equilibria are the potential's two local maxima `kernel-verified`.
+
+Two results came from the shapes that no module had stated. Chaining the two memory deepenings gives that five remembered names resist a minority better than one, a statement the Conventions module never makes. And the parity theorem of the monotone shape, which in law is von Hirsch's parity (equally serious offences, equally severe sentences), carried over to polyvagal theory says that equally threatening cues recruit the same autonomic state. Neither is deep. Both are theorems one discipline had and another lacked, transferred by the shape and checked by the kernel `kernel-verified`. One equation changed state. The Economics volume's exact potential game had been written in two books and held in Lean nowhere; it now names the shape's definition and theorem. Three theorems in the proportionality module turned out to restate Mathlib or a shape's theorem (parity, anchoring freedom, the record's monotonicity). They are kept, now cross-referenced.
+
+## What the census found missing
+
+`TTLib/Tools/ShapesCensus.lean` prints the matrix and what lies outside it; it computes its counts, and the compiler checks the equation counts against the stated ones. Four theories fit none of the four shapes. The ring-stability criteria describe an onset, a stable state losing stability as a parameter crosses a bound, which is not yet a shape. Social choice aggregates and has no threshold. Mechanism design compares payoffs. The decidable statistics are tooling.
+
+Ten results in the books have a shape and no Lean theory behind them, and they are the census's leads. Three are tipping points measured but not modelled: the flock restored by 4 per cent committed, Centola's groups tipping at 25 per cent, and the threshold public goods game's two basins. Two are deepenings measured but not modelled: the naming game's threshold rising with memory, of which only the single agent's pull is proved, and punishment deepening the cooperative basin in groups of four. Four are onsets: the phantom jam, the Hopfield network's retrieval cliff, the corticothalamic loop's alpha pole, and the Arnold tongue's locking range. One is the most interesting for the author's question, and it fits none of the four shapes. No share of disruptors up to 30 per cent broke an aligned flock, and at every share an aligned flock stayed ordered while a disordered one stayed disordered. That tolerance is not a threshold at all. It is history: two outcomes under the same rule, chosen by where the system started. So the library holds two ways of riding out bad actors and has a shape for only one of them. A convention tolerates a minority because the minority is below its threshold. A flock tolerates disruptors because it is already ordered and its order feeds itself. A society can do either. The second is the one that matters when the bad actors are those who govern, because history, unlike a threshold, can be rewritten from inside. Hysteresis is the first shape the library should add `interpretive`.
+
+The census also counts the equations. Of the programme's own 81, setting aside Penrose's baseline and the course's worked examples, 7 are held by a Lean statement. The 27 scale levels and 8 eras of the dial hold none, nor do the propagator's 6, nor the limbic layer's 4. Most of the programme's equations are written, cited and typeset, and not yet stated in the language that would check them `simulated`.
+
+## Can a proof search do the placing?
+
+Lean's proof-search tactic, Aesop, was tried first on each of ten placement obligations. With nothing but its default rules it closed none. Given the shape's definition to unfold and the theory's own key lemma, it closed six. The four it could not do needed an arithmetic step over a division, one conjunct of the Condorcet bound, or a lemma behind a class argument. So the search can do the bookkeeping once the shape and the key lemma are named. Choosing the shape is the judgement, and it was made by reading the books side by side, which is what the author's question did. Turned round, the same census can rank disciplines the programme has not yet written, by how many shapes each would take and whether open data exist to test them. That is left for the volume's last pages.
+
+## Ledger
+
+| Claim | Label | Source |
+|---|---|---|
+| Lewis's conventions are a tipping point: a convention rides out any minority at or below a/(a+b). | `kernel-verified` | `Theories.Shapes`, `Core.Shapes` |
+| Memory is a deepening and deepenings chain: five remembered names resist a minority better than one (not stated in Conventions). | `kernel-verified` | `Theories.Shapes` |
+| Polyvagal dissolution has the monotone shape of a sentencing scale, reversed; its parity says equally threatening cues recruit the same state (not stated in Polyvagal). | `kernel-verified` | `Theories.Shapes` |
+| Lewis's game between two players is an exact potential game; both conventions are equilibria because no single move raises the potential (the potential-game equation, now held). | `kernel-verified` | `Theories.Shapes`, `Core.Shapes` |
+| The census: 7 placements of 5 theories under 4 shapes; 4 theories under none; 10 results in the books with a shape and no Lean theory; 7 of the programme's 81 own equations held in Lean. | `simulated` | `Tools/ShapesCensus.lean` |
+| The flock's tolerance of disruptors is history, not a threshold: hysteresis is the first shape the library lacks. | `interpretive` | This chapter; Complex Systems, "A few bad apples" |
+
 # Notation Discipline for This Volume
 
 Notation is itself a historical achievement, and the programme's dependence on it is worth one paragraph. Around 820, al-Khwarizmi's treatise on calculation by completion and balancing gave algebra its name and its first systematic method: an unknown, a standard form, and operations (completing the square among them) that turn a problem into a procedure [@rosen1831algebra; @berggren1986islam] `sourced`. In 1202 Fibonacci's *Liber Abaci* carried the Hindu-Arabic numerals and their arithmetic into Latin Europe, with the rabbit problem whose recurrence still bears his name [@sigler2002fibonacci] `sourced`. Both are on the Soma Machine's time axis. What they share with this volume is the point of notation: a good symbol turns a judgement into a calculation that anyone can check. A Lean declaration is the latest step in the same line, a statement a machine can check `interpretive`.

@@ -5,6 +5,7 @@ Authors: Alistair Johnson
 -/
 import Mathlib.Tactic.Linarith
 import TTLib.Core.Shapes
+import TTLib.Core.Claims
 import TTLib.Core.Basic
 import TTLib.Theories.Conventions
 import TTLib.Theories.Polyvagal
@@ -146,5 +147,44 @@ theorem coordination_two_equilibria (g : Conventions.Game) :
     (ExactPotential.nash_iff (coordination_potential g) _).2 ?_⟩ <;>
   · intro i a
     fin_cases i <;> cases a <;> simp [coordination, Function.update, g.ha.le, g.hb.le]
+
+/-! ## The claims (the Formal Mathematics volume, "The library reading itself") -/
+
+def cTolerance : Claim where
+  id := "Shapes.conventions-tolerate"
+  text := "Lewis's conventions are a tipping point: a convention rides out any minority at or below a/(a+b), the \
+    shape's tolerance theorem applied."
+  statement := ∀ (g : Conventions.Game) (q : ℚ), q ≤ g.a / (g.a + g.b) →
+    ¬ Conventions.payA g q < Conventions.payB g q
+
+instance : Witness cTolerance := .of fun g _ h => conventions_tolerate g h
+
+def cMemoryChain : Claim where
+  id := "Shapes.memory-chain"
+  text := "Memory is a deepening, and deepenings chain: an agent remembering five names is pulled less by a minority \
+    than one remembering one (not stated in Conventions; the shape gives it)."
+  statement := ∀ c : ℚ, 0 < c → c < 1 / 2 → Conventions.maj5 c < Conventions.maj1 c
+
+instance : Witness cMemoryChain := .of fun _ h0 h => memory15_below h0 h
+
+def cPolyvagalParity : Claim where
+  id := "Shapes.polyvagal-parity"
+  text := "Polyvagal dissolution has the shape of a sentencing scale, reversed; the shape's parity then says equally \
+    threatening cues recruit the same state (not stated in Polyvagal; proportionality's parity, carried over)."
+  statement := ∀ c d : Polyvagal.Cue, Polyvagal.threat c = Polyvagal.threat d →
+    Polyvagal.neuroception c = Polyvagal.neuroception d
+
+instance : Witness cPolyvagalParity := .of fun _ _ e => polyvagal_parity e
+
+def cPotential : Claim where
+  id := "Shapes.coordination-potential"
+  text := "Lewis's game between two players is an exact potential game (the Economics volume's equation, now held in \
+    Lean), and both conventions are equilibria because no single move raises the potential."
+  statement := ∀ g : Conventions.Game, ExactPotential (fun _ : Fin 2 => coordination g) (coordination g) ∧
+    IsNash (fun _ : Fin 2 => coordination g) (fun _ => false) ∧ IsNash (fun _ : Fin 2 => coordination g) (fun _ => true)
+
+instance : Witness cPotential := .of fun g => ⟨coordination_potential g, coordination_two_equilibria g⟩
+
+def claims : List Claim := [cTolerance, cMemoryChain, cPolyvagalParity, cPotential]
 
 end TTLib.Theories.Shapes

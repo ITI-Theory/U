@@ -15,6 +15,7 @@ import TTLib.Books.FormalMathematics.Rosetta
 import TTLib.Books.FormalMathematics.Winding
 import TTLib.Books.FormalMathematics.Network
 import TTLib.Books.FormalMathematics.Hypotheses
+import TTLib.Theories.Shapes
 
 /-!
 # Formal mathematics · the Fractal Thesis's book
@@ -211,7 +212,11 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Network.cRingIsCycle),
    ([kernelVerified], Winding.cWhole),
    ([kernelVerified], Winding.cProtected),
-   ([kernelVerified], Hypotheses.cHypothesis)]
+   ([kernelVerified], Hypotheses.cHypothesis),
+   ([kernelVerified], Theories.Shapes.cTolerance),
+   ([kernelVerified], Theories.Shapes.cMemoryChain),
+   ([kernelVerified], Theories.Shapes.cPolyvagalParity),
+   ([kernelVerified], Theories.Shapes.cPotential)]
 
 #labels ledger
 
