@@ -16063,6 +16063,16 @@ as for every document. One book first, read by the author, then the rest.
       people, kept): A1 HOLDS (72 -> 42 per cent); A2 REFUTED, reversed (heaviest/lightest 1.5 at 18-22 rising every
       band to 3.2 at 48+); A3 HOLDS (57 < 61). Moffitt's adolescence-limited v life-course-persistent shape. Book: "Age
       against record".
+- [ ] Law: TWO WAYS TO KEEP ORDER, REGISTERED (14 Dec 22:0x, Copilot, before the prison data are downloaded; the author's
+      "Singapore/Switzerland" and Skinner). Is punitiveness what the rule of law requires, or a choice? Data: World
+      Prison Brief (ICPR, prisonstudies.org), prison population rate per 100,000 by country, its highest-to-lowest
+      table as it stands; WGI 2026 Rule of Law, the latest year (bld/data/wgi). Countries matched by name (a small alias
+      list for spellings; the unmatched reported and left out). Known (disclosed): roughly, the US near 500, Norway and
+      Switzerland under 100, Singapore near 200 (common knowledge); the full table not seen. W1 (check): among countries
+      with Rule of Law at least 1.0, the highest prison rate is at least four times the lowest. W2 (risky): among those,
+      more rule of law goes with less imprisonment (Spearman below zero). W3: across all matched countries the
+      relation is weak (Spearman between -0.3 and 0.3). Script books/T-Theory/law/prison_order.py writes
+      TTLib/Books/Law/PrisonOrder.lean; judged in PrisonOrderJudge.lean.
 - [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
