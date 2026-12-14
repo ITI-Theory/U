@@ -10,6 +10,7 @@ import TTLib.Papers.P16
 import TTLib.Papers.P17
 import TTLib.Papers.P19
 import TTLib.Books.SocialScience.ConventionsJudge
+import TTLib.Books.SocialScience.NamingMemoryJudge
 import TTLib.Books.SocialScience.RapportJudge
 import TTLib.Theories.Conventions
 
@@ -195,6 +196,9 @@ def ledger : List (List Label × Claim) :=
    ([interpretive], c20),
    ([empiricalResult], ConventionsJudge.cL2),
    ([empiricalResult], ConventionsJudge.cL3),
+   ([simulated], NamingMemoryJudge.cC1),
+   ([simulated], NamingMemoryJudge.cC2),
+   ([simulated], NamingMemoryJudge.cC3),
    ([kernelVerified], Theories.Conventions.cTwoBasins),
    ([kernelVerified], Theories.Conventions.cThreshold)]
 

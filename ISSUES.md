@@ -6570,7 +6570,7 @@ question again; small edits trigger none.
 | Clinical Psychology | 18,800 | 0 | (the Trauma volume) EMDR, the window, the return of fear (13 Dec); polyvagal as a Lean model; 14 Dec: the proportional update (R5 refuted: R3 rested on the overshoot; R7 holds; R8 refuted: recall and triggering are one act) |
 | Psychiatry and ASD | 18,100 | 0 | double empathy (DE1, DE2 refuted); E/I on Sheffield's open EEG (14 Dec: X1, X3 hold, X2 refuted; no group difference, AUC 0.51); the narrow tongue as a narrow line (N1-N4 refuted; the other way, AUC 0.27) |
 | Music and Arts | 18,100 | 0 | chorales as a landscape, DEAM's clocks (13 Dec); 14 Dec: the cadence as a floor (S1 holds, S2 refuted) |
-| Social Science | 18,500 | 0 | conventions' tipping, synchrony vs rapport (13 Dec); 14 Dec: Lewis's conventions as a Lean model (the best-response threshold against Centola) |
+| Social Science | 18,500 | 0 | conventions' tipping, synchrony vs rapport (13 Dec); 14 Dec: Lewis's conventions as a Lean model (the best-response threshold against Centola); memory as the basin's depth (C1-C3 hold: 4% without memory, 25% at 9-12) |
 | Law | 19,800 | 0 | von Hirsch as a Lean model; three laws plugged in: US (P1, P2 hold; P3, P4 refuted), England and Wales (U1, U2 hold), Minnesota (M1 holds; M3, M4 refuted) |
 | PPE | 18,200 | 0 | social choice over landscapes (cardinal unit comparability); legitimacy on the WGI (L2 holds; L1, L3 refuted); collective action in pairs (T1 holds; T2, T3 refuted) |
 | Economics | 18,200 | 0 | the EDS (E1-E3 refuted); stylised facts (C1-C3 hold); precursors (P1 holds, P2 refuted); mechanism design as a Lean model (Vickrey) |
@@ -15385,7 +15385,7 @@ as for every document. One book first, read by the author, then the rest.
       (13 Dec 23:4x, Copilot) Judged (ConventionsJudge.lean): L1 REFUTED (17-21% committed failed in five trials); L2, L3 HOLD
       (25-31% tipped, 70-100% adoption). Overturning a convention is not restoring a lost order. Book: "A committed
       minority, tested on people" (Language Between People), three paragraphs and a ledger row.
-      REGISTERED (14 Dec 05:5x, Copilot, after L1-L3 and the Lean model's threshold; nothing simulated). Memory as
+      REGISTERED (14 Dec 05:4x, Copilot, after L1-L3 and the Lean model's threshold; nothing simulated). Memory as
       the basin's depth: a naming game with finite memory. N = 24 agents, k of them committed (always the new name),
       the rest starting with the old name; each round every agent is paired at random once and each partner hears the
       other's name; an uncommitted agent remembers the last M names it heard (initially M old names) and says the most
@@ -15395,6 +15395,9 @@ as for every document. One book first, read by the author, then the rest.
       as the experiment's rows). C3: without memory (M = 1) one committed agent (4%) tips, the flock's number.
       social-science/naming_memory.py writes TTLib/Books/SocialScience/NamingMemory.lean; judged in
       NamingMemoryJudge.lean.
+      (14 Dec 05:5x, Copilot) Judged: c*(M) for M = 1..16: 1,1,3,3,4,4,5,5,6,6,6,6,7,7,7,7 (of 24). C1, C2, C3 HOLD.
+      Centola et al. fitted their subjects' memory at 9 <= M <= 13 and used M = 12 (verified in the paper): the
+      quarter falls at M = 9-12 here. Book: "Memory as the basin's depth".
 - [ ] Social Science: non-verbal communication and rapport, REGISTERED (13 Dec 23:4x, Copilot, before the questionnaire values
       are read). Schnitzler, Perla and Korn's whole-body synchrony (as the ASD test; OSF pvgwe; the author: "just use
       it"): per dyad, the observed synchrony (the ASD test's measure) and the dyad's mean change in positive affect,
