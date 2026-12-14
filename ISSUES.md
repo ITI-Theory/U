@@ -16164,7 +16164,7 @@ as for every document. One book first, read by the author, then the rest.
       square), Kalai-Smorodinsky the same point there; the product invariant to rescaling a party's unit, the sum not;
       Rubinstein's shares (1-d2)/(1-d1d2), within (1-d)/2 of Nash's half; Fehr-Schmidt ultimatum threshold a/(1+2a) < 1/2.
       Curved frontiers not in the library. H-AL q2 (chats) could not see the chats (source-scoped ask); no finding.
-    - PPE test REGISTERED (15 Dec 00:0x, before any data downloaded or seen): poverty as a basin. Proof first:
+    - PPE test REGISTERED (14 Dec 23:59, commit 8e8dcf8d, before any data downloaded or seen): poverty as a basin. Proof first:
       TTLib/Theories/Poverty.lean (Alkire-Foster M0 = H x A, decomposable; depth raises M0 not H; the cutoff a rim).
       Data: UNDP Human Development Report 2025 (or latest) multidimensional poverty table, one row per country, its
       latest survey: H (headcount), A (intensity), share vulnerable (score 20-33%), income poverty at the World
