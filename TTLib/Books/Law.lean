@@ -19,6 +19,7 @@ import TTLib.Theories.ProportionalityGrid
 import TTLib.Books.Law.UkExchangeJudge
 import TTLib.Theories.Fairness
 import TTLib.Books.Law.CompasJudge
+import TTLib.Theories.ProofStandard
 
 /-!
 # Law · the Fractal Thesis's book
@@ -231,7 +232,9 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], CompasJudge.cG2),
    ([empiricalResult], CompasJudge.cV1),
    ([empiricalResult], CompasJudge.cV3),
-   ([empiricalResult], CompasJudge.cV4)]
+   ([empiricalResult], CompasJudge.cV4),
+   ([kernelVerified], Theories.ProofStandard.cThreshold),
+   ([kernelVerified], Theories.ProofStandard.cRatio)]
 
 #labels ledger
 
