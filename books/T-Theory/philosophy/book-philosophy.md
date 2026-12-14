@@ -701,12 +701,12 @@ That is the point of placing this chapter in a philosophy book rather than in a 
 | Claim | Label | Source |
 |---|---|---|
 | A philosopher or doctrine can be read as a source current $J(t)$ in a social medium. | `interpretive` | Part II mapping; Russell method |
-| A society can be read as a structured response medium with memory, coupling, and delay. | `interpretive` | `books/T-Theory/soma-social-intelligence/soma-social-intelligence.md`; `books/T-Theory/soma-law/soma-law.md`; `books/T-Theory/kappas/kappa-ppe.md`; Temporal Dynamics (P10) |
+| A society can be read as a structured response medium with memory, coupling, and delay. | `interpretive` | `books/T-Theory/soma-social-intelligence/soma-social-intelligence.md`; `books/T-Theory/soma-law/soma-law.md`; `books/T-Theory/ppe/book-ppe.md`; Temporal Dynamics (P10) |
 | Reception as $G * J$ explains distortion, delay, and selective amplification. | `interpretive` | P10 response grammar transposed to social history |
 | P10's memory kernel is a derived model object within the USF temporal paper. | `derived-under-assumptions` | P10 Temporal Dynamics |
 | Social memory is an analogy to, not an empirical identity with, somatic memory. | `interpretive` | Chapter caution |
 | Cohesion as coupling and liberty as effective temperature are conceptual mappings. | `interpretive` | Russell theme; Society/PPE books |
-| The Society, Law, and PPE books provide layered social-field vocabularies but not calibrated social science. | `interpretive` | `books/T-Theory/soma-social-intelligence/soma-social-intelligence.md`; `books/T-Theory/soma-law/soma-law.md`; `books/T-Theory/kappas/kappa-ppe.md`; `books/T-Theory/conclusions/conclusion-ppe.md` |
+| The Society, Law, and PPE books provide layered social-field vocabularies but not calibrated social science. | `interpretive` | `books/T-Theory/soma-social-intelligence/soma-social-intelligence.md`; `books/T-Theory/soma-law/soma-law.md`; `books/T-Theory/ppe/book-ppe.md` (its conclusion, "a field grammar for PPE, not a master value") |
 | Fixed-point claims about [T]-Theory's own propagation remain programme-level until a social coupling matrix and spectral gap are formalised. | `open-hypothesis` | *The [T]-Theory Phenomena* (P23) |
 | Propagation cannot establish truth. | `interpretive` | Evidence-discipline principle |
 | Stronger social-field claims could fail through over-plasticity, metaphor slippage, or empirical mismatch. | `open-hypothesis` | Chapter failure analysis |
