@@ -3,6 +3,7 @@ Copyright (c) 2026 Alistair Johnson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
+import TTLib.Theories.Locking
 import TTLib.Core.Equation
 
 /-!
@@ -42,7 +43,8 @@ def all : List Equation := [
     sources := [.registry "level" "cosmic-web"], levels := ["cosmic-web"] },
   { id := "level-dyad", name := "The Dyad level's equation", family := "level",
     tex := "\\lvert\\omega_A-\\omega_B\\rvert<\\Delta\\omega_{\\mathrm{lock}}(\\kappa)",
-    sources := [.registry "level" "dyad"], levels := ["dyad"] },
+    sources := [.registry "level" "dyad"], levels := ["dyad"],
+    lean := [``TTLib.Theories.Locking.adler_locks] },
   { id := "level-flock", name := "The Flock level's equation", family := "level",
     tex := "\\partial_t\\mathbf v_b+\\lambda_b(\\mathbf v_b\\cdot\\nabla)\\mathbf v_b=-\\nabla P_b+D_b\\nabla^2\\mathbf v_b+\\mathbf f_{\\mathrm{aero}}",
     sources := [.registry "level" "flock"], levels := ["flock"] },

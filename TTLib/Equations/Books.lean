@@ -4,6 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Core.Shapes
+import TTLib.Papers.P9
+import TTLib.Equations.Hopfield
+import TTLib.Books.FormalMathematics.Winding
 import TTLib.Core.Equation
 
 /-!
@@ -35,6 +38,7 @@ def eqEscape : Equation where
     ⟨"T", "the effective temperature (the noise that drives the field)", ""⟩]
   prose := "Leaving an attractor is exponentially hard in the barrier's height and exponentially easier with noise."
   sources := [.document "C2-book-09"]
+  lean := [``TTLib.Papers.P9.warmer_escapes]
 
 def eqLinearUpdate : Equation where
   id := "linear-update"
@@ -85,6 +89,7 @@ def eqWinding : Equation where
   symbols := [⟨"n", "the winding number (an integer)", ""⟩, ⟨"\\theta", "the phase around a closed loop", ""⟩]
   prose := "How many times a phase turns around a loop: an integer, so it cannot change by small steps."
   sources := [.document "C2-book-13"]
+  lean := [``TTLib.Books.FormalMathematics.Winding.turning]
 
 def eqDevelopmentalWeight : Equation where
   id := "developmental-weight"
@@ -119,6 +124,7 @@ def eqHopfieldSpins : Equation where
     ⟨"b_i", "the unit's bias", ""⟩]
   prose := "With symmetric weights, asynchronous best responses descend it: a potential game's equilibria are its minima."
   sources := [.document "C2-book-15"]
+  lean := [``TTLib.Hopfield.energy]
 
 def eqPotentialGame : Equation where
   id := "potential-game"

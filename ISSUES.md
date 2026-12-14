@@ -6569,7 +6569,7 @@ question again; small edits trigger none.
 | Physics | 30,200 | 0 | READY for the author's reading (12 Dec 22:0x: re-check clean, chat sweep done) |
 | Complex Systems | 30,800 | 0 | READY for the author's reading (14 Dec 10:4x: H-AL re-check 3 triaged, three wordings fixed). Tests: E, flock, ladder, size, pole x5, bad apples, restoring, the ballroom, RG x2, the phantom jam, the single file x8 (OV, FVD, CFSM refuted; anticipation holds; two-gap stable; the fold placed too sparse; smooth stop and restart refuted) |
 | Formal Mathematics | 31,700 | 0 | READY for the author's reading (14 Dec 11:0x: H-AL re-check 3 triaged, one stale sentence fixed). Chapters to 14 Dec: A Verdict in the Kernel; Theories as Sockets; The Library Reading Itself (ISS-141 SHAPES: four shapes, the census) |
-| Computer Science | 23,500 | 0 | review triaged; tests to 13 Dec; 14 Dec: the cost of judging (K1-K2 refuted as tests, K3-K5 hold), kernel-reducible statistics (S1-S3 hold; the judges' sort is Mathlib's), Hopfield with Bach's chorales (H1 holds, H2-H3 refuted; distinct contours: H4 holds, H5 refuted); Compiling a Theory; 30k next |
+| Computer Science | 23,500 | 0 | review triaged; tests to 13 Dec; 14 Dec: the cost of judging (K1-K2 refuted as tests, K3-K5 hold), kernel-reducible statistics (S1-S3 hold; the judges' sort is Mathlib's), Hopfield with Bach's chorales (H1 holds, H2-H3 refuted; distinct contours: H4 holds, H5 refuted); Compiling a Theory; does a proof search generalise? (AG1 refuted: 4 of 12; AG2 holds); 30k next |
 | Neuroscience | 24,500 | 0 | review triaged; tests to 13 Dec; ISS-180 4d (knife-edge, 64/100), 4e (area weighting: no change), 4f (the finer fold: a band, F1 holds; recall 64/100, F2 refuted); the alpha line replicated on Sheffield (R3 holds; R1, R2 refuted); the Sheffield-fitted brain (F4 holds; F1-F3 refuted); the fit draws the line 1.6x too broad (L1-L3 hold); the weighted fit (P1, P4 hold; P2, P3 refuted: medians of parameters); the medoid brain (MD3 holds; MD1, MD2 refuted: the fit's bounds); 30k next |
 | Clinical Psychology | 19,500 | 0 | (the Trauma volume) EMDR, the window, the return of fear (13 Dec); polyvagal as a Lean model; 14 Dec: the proportional update (R5 refuted: R3 rested on the overshoot; R7 holds; R8 refuted: recall and triggering are one act); the well claim against one person's daily life (WC1-WC4 refuted) |
 | Psychiatry and ASD | 18,900 | 0 | double empathy (DE1, DE2 refuted); E/I on Sheffield's open EEG (14 Dec: X1, X3 hold, X2 refuted; no group difference, AUC 0.51); the narrow tongue as a narrow line (N1-N4 refuted; the other way, AUC 0.27) |
@@ -15606,6 +15606,12 @@ as for every document. One book first, read by the author, then the rest.
       Each tried with `aesop (rule_sets := [Shapes])` and, as the control, bare `aesop`. AG1: the rule set closes at
       least 8 of 12 (two thirds; tuned at 9 of 10). AG2 (the control): bare Aesop closes at most 3. The obligations
       are written to TTLib/Tools/AesopFresh.lean before the first run; the record and judge follow.
+      (14 Dec 12:4x, Copilot) Judged. DISCLOSED: the first run's script looked for "declaration uses 'sorry'" while this
+      Lean prints it with backticks, so every attempt read as closed (24 of 24); that record was discarded and the
+      pattern fixed before the record judged. Rules 4 of 12 (5, 6, 8, 12), bare 2 (5, 6). AG1 REFUTED, AG2 HOLDS.
+      Diagnostic (labelled): 5 misses need instance unfolding or division under a sign condition (absent from the
+      tuning ten), 1 the identity as a measure, 2 case split or induction. Overfitting; from now on tune on one set,
+      score on another. Book: Compiling a Theory, "Does a proof search learn, or memorise?".
 - [ ] Computer Science: Hopfield memory with real patterns, REGISTERED (14 Dec 02:4x, Copilot, before any code; the
       theory known: correlated patterns lower capacity, centring restores it). Patterns: Bach's chorales from music21's
       corpus (public domain), the soprano's melodic contour over its first 49 notes (48 steps: +1 up or same, -1

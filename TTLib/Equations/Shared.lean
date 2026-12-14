@@ -3,6 +3,13 @@ Copyright (c) 2026 Alistair Johnson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
+import TTLib.Papers.P1
+import TTLib.Papers.P11
+import TTLib.Papers.P13
+import TTLib.Papers.P6
+import LimbicHopfield
+import MTheoryIsomorphism
+import TTLib.Core.Basic
 import TTLib.Core.Equation
 
 /-!
@@ -26,6 +33,7 @@ def eqConsciousThreshold : Equation where
     ⟨"T_i", "its threshold of perception", ""⟩]
   prose := "A feeling is felt when its component of the field crosses its threshold; below it the field still acts."
   sources := [.document "P1", .document "P7", .document "C2-book-06"]
+  lean := [``TTLib.Papers.P1.Perceived]
 
 def eqBodyNeural : Equation where
   id := "body-neural-field"
@@ -36,6 +44,7 @@ def eqBodyNeural : Equation where
     ⟨"\\mathbf{E}_\\text{body}", "its bodily part", ""⟩, ⟨"\\mathbf{E}_\\text{neural}", "its neural part", ""⟩]
   prose := "Neither the body nor the nervous system alone: the field is their product."
   sources := [.document "P1", .document "P7"]
+  lean := [``TTLib.Core.Affect]
 
 def eqGradientFlow : Equation where
   id := "gradient-flow"
@@ -80,6 +89,7 @@ def eqDevelopmentalBlend : Equation where
     ⟨"f(\\tau_d)", "the developmental weight", ""⟩]
   prose := "The earlier the modification, the more of the coupling it shapes."
   sources := [.document "P1", .document "P6"]
+  lean := [``TTLib.Papers.P6.blend]
 
 def eqLimbicTemperature : Equation where
   id := "limbic-temperature"
@@ -90,6 +100,7 @@ def eqLimbicTemperature : Equation where
     ⟨"\\sigma", "the stress gain", ""⟩, ⟨"\\Phi_\\text{limbic}(t)", "the limbic field", ""⟩]
   prose := "Somatic stress heats the network: more noise and more basin-hopping."
   sources := [.document "P11", .document "P13"]
+  lean := [``LimbicHopfield.modulatedTemp]
 
 def eqLimbicWeights : Equation where
   id := "limbic-weights"
@@ -100,6 +111,7 @@ def eqLimbicWeights : Equation where
     ⟨"\\gamma", "the modulation gain", ""⟩, ⟨"J", "the modulation's pattern", ""⟩]
   prose := "Somatic stress reshapes the landscape itself, not only the noise on it."
   sources := [.document "P11", .document "P13"]
+  lean := [``LimbicHopfield.modulatedW]
 
 def eqLimbicBaseline : Equation where
   id := "limbic-baseline"
@@ -109,6 +121,7 @@ def eqLimbicBaseline : Equation where
   symbols := [⟨"T_0", "the baseline temperature", ""⟩, ⟨"W_0", "the baseline coupling", ""⟩]
   prose := "The correspondence principle: at $\\Phi = 0$ the limbic model is the plain Hopfield network."
   sources := [.document "P11", .document "P13"]
+  lean := [``LimbicHopfield.calm_temp_is_baseline, ``LimbicHopfield.calm_weight_is_baseline]
 
 def eqSoftmaxLimit : Equation where
   id := "softmax-limit"
@@ -118,6 +131,7 @@ def eqSoftmaxLimit : Equation where
   symbols := [⟨"\\beta", "the inverse temperature", ""⟩, ⟨"z", "the scores", ""⟩]
   prose := "Cold, the soft attention picks one winner."
   sources := [.document "P13", .document "P11"]
+  lean := [``TTLib.Papers.P13.softmax_tendsto, ``TTLib.Papers.P11.softmax_vanishes]
 
 def eqFeynmanPropagator : Equation where
   id := "feynman-propagator"
@@ -165,6 +179,7 @@ def eqElevenParts : Equation where
     ⟨"C_3", "the cortex", ""⟩]
   prose := "Four, three, one and three: eleven, built bottom up."
   sources := [.document "C2-book-02", .document "C2-book-06"]
+  lean := [``SomaField.MTheory.MTheory11D]
 
 def eqNucleation : Equation where
   id := "nucleation-tunnelling"
