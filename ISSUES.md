@@ -6568,7 +6568,7 @@ question again; small edits trigger none.
 | Philosophy | 95,000 | 0 | READY for the author's reading (12 Dec 21:0x: review, re-check, chat sweep done) |
 | Physics | 30,200 | 0 | READY for the author's reading (12 Dec 22:0x: re-check clean, chat sweep done) |
 | Complex Systems | 30,800 | 0 | READY for the author's reading (14 Dec 10:5x: H-AL re-check 3 triaged, three wordings fixed). Tests: E, flock, ladder, size, pole x5, bad apples, restoring, the ballroom, RG x2, the phantom jam, the single file x8 (OV, FVD, CFSM refuted; anticipation holds; two-gap stable; the fold placed too sparse; smooth stop and restart refuted) |
-| Formal Mathematics | 30,000 | 0 | review triaged; A Verdict in the Kernel; chapters to 13 Dec; Theories as Sockets (14 Dec: four verbal theories in Lean; the bridge; RingStability (FVD and delayed ring criteria proved); DecidableStats; the night's inventory; open routes 8-11); 30k reached 14 Dec 02:2x: an H-AL re-check of the new chapter next |
+| Formal Mathematics | 31,700 | 0 | READY for the author's reading (14 Dec 11:1x: H-AL re-check 3 triaged, one stale sentence fixed). Chapters to 14 Dec: A Verdict in the Kernel; Theories as Sockets; The Library Reading Itself (ISS-141 SHAPES: four shapes, the census) |
 | Computer Science | 23,500 | 0 | review triaged; tests to 13 Dec; 14 Dec: the cost of judging (K1-K2 refuted as tests, K3-K5 hold), kernel-reducible statistics (S1-S3 hold; the judges' sort is Mathlib's), Hopfield with Bach's chorales (H1 holds, H2-H3 refuted; distinct contours: H4 holds, H5 refuted); Compiling a Theory; 30k next |
 | Neuroscience | 24,500 | 0 | review triaged; tests to 13 Dec; ISS-180 4d (knife-edge, 64/100), 4e (area weighting: no change), 4f running (the finer fold); the alpha line replicated on Sheffield (R3 holds; R1, R2 refuted); the Sheffield-fitted brain (F4 holds; F1-F3 refuted); the fit draws the line 1.6x too broad (L1-L3 hold); the weighted fit (P1, P4 hold; P2, P3 refuted: medians of parameters); the medoid brain (MD3 holds; MD1, MD2 refuted: the fit's bounds); 30k next |
 | Clinical Psychology | 19,500 | 0 | (the Trauma volume) EMDR, the window, the return of fear (13 Dec); polyvagal as a Lean model; 14 Dec: the proportional update (R5 refuted: R3 rested on the overshoot; R7 holds; R8 refuted: recall and triggering are one act); the well claim against one person's daily life (WC1-WC4 refuted) |
@@ -15166,6 +15166,15 @@ as for every document. One book first, read by the author, then the rest.
       dealt with. The weakness it names, no distributional PDE infrastructure, is route 2 (the distributional Green
       pair), still open. Its "FieldEquation carries an unconstrained G" was the book's own stale sentence (the
       three-forms passage, written before 9 Dec), not the code: G is a definition since 9 Dec; the passage now says so.
+- [x] Formal Mathematics, H-AL's re-check 3 (14 Dec 11:1x; answers private, Me/notebooklm/hal-answers/2026-12-14-formal-
+      mathematics-recheck3-q1/q2.md; source 0af823d3, the 14 Dec build with "Theories as Sockets" and "The Library
+      Reading Itself"). Q1: both chapters accurate; a type theorist would accept the four shapes as canonical
+      abstractions and the two transferred results as genuine though elementary; Aesop's 0/10 and 6/10 reported
+      realistically; no wording to change. Q2: route 2 (distributional Green pair) still open, as the book says; one
+      stale sentence found and fixed: `scale_invariance_inhabited` "constructs a dummy equation with G=fun _ _ => 0"
+      (the Lean builds ⟨1, one_pos⟩; G is a definition since 9 Dec). Its five remaining points (continuous operator
+      types, RG beta functions, the 22 axioms still to recast as hypotheses, hysteresis and the delay equation, the flat
+      compact space) are all stated open in the book already: no change.
 - [x] Complex Systems, H-AL's re-check 2 (13 Dec 08:xx; answers private, Me/notebooklm/hal-answers/2026-12-13-complex-
       systems-recheck2-q1/q2.md; source 38916b31, built before the crowds chapter). Q1: the phantom jam's derivation,
       the unstable band 1.133 < h < 2.867 and the fold reading accepted. Two wordings, fixed: "a band of headways" was one
