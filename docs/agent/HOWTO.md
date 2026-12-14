@@ -191,6 +191,11 @@ An exe in U's root package will not link here (its dependencies need a C compile
 - The working model's scripts pass settings to each other through `sys.argv` (`sheet_fold_memory.py`, `cortex_export.py`,
   `modes_export.py` overwrite it on import): a script that imports them reads its own flags BEFORE those imports
   (`sheet_fold_band.py`'s `AREA`), or the flag is silently lost.
+- An idle `lean --server` with no tab open (VS Code's Lean extension keeps it after a `.lean` file is closed; its
+  parents are `lake serve -- <folder>`) counts against the two-Lean rule, and with no tab the author cannot stop it
+  from the editor. Find it: `Get-CimInstance Win32_Process -Filter "Name='lean.exe'"` (the command line says
+  `--server`); stop it and its two `lake serve` parents by `Stop-Process -Id` (14 Dec: PID 21888, from 20:25 the day
+  before, `sherlock`).
 - A `class Recorded` field may not be named `rec` (Lean generates `Recorded.rec`, the recursor: "constant has already
   been declared"); call it `values` (`ClinicalPsychology/EsmCaptureJudge.lean`). Build before committing: a chained
   `make lean-seq ...; git commit` commits even when the build fails.
