@@ -16159,6 +16159,11 @@ as for every document. One book first, read by the author, then the rest.
       left out by size alone (write-ins: 477 and 379 alternatives; cap 30), before any result. 401 elections. Judged
       (14 Dec, before 23:40, ElectoratesJudge.lean, kernel; blind): V1 HOLDS (397); V2 HOLDS (375; 22 of the 26 cycles in ERS,
       2 Glasgow, 2 of 279 NSW); V3 HOLDS (377 of 397). Book: "Do real electorates cycle?".
+    - PPE proof chapter "Bargaining as a single well" (15 Dec, from H-AL q4's proposed bargaining chapter):
+      TTLib/Theories/Bargaining.lean, over Q, kernel: Nash's product a single well on a linear frontier (shortfall a
+      square), Kalai-Smorodinsky the same point there; the product invariant to rescaling a party's unit, the sum not;
+      Rubinstein's shares (1-d2)/(1-d1d2), within (1-d)/2 of Nash's half; Fehr-Schmidt ultimatum threshold a/(1+2a) < 1/2.
+      Curved frontiers not in the library. H-AL q2 (chats) could not see the chats (source-scoped ask); no finding.
 - [ ] PPE: CONDITIONAL COOPERATION AS A CONTRACTION, REGISTERED (14 Dec 22:5x, Copilot, before any response slope is
       computed; H-AL's PPE expert review, q3: Fischbacher, Gaechter and Fehr 2001's conditional cooperators). The
       model: a linear response s' = a + b s with 0 <= b < 1 is a contraction to one fixed point (one basin; proved in the
