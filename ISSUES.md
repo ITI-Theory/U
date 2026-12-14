@@ -14996,6 +14996,13 @@ as for every document. One book first, read by the author, then the rest.
       TTLib/Books/ComplexSystems/CrowdFoldSmooth.lean; judged in CrowdFoldJudge.lean.
       (14 Dec 05:1x, Copilot) Judged: Z1 HOLDS; Z2 REFUTED (dense rings recover; 15 and 30 collide; 1 of 6). The fold
       came from the hard stop. Next: a stop-restart hysteresis (stop at d, restart only beyond a larger gap).
+      REGISTERED (14 Dec 05:1x, Copilot, after Z1-Z2 and because of them; nothing computed). Stop and restart: crowd_fold.py's
+      walker with the hard stop at d (0.4375 m, as measured) and a restart gap d_go measured first: in the runs N = 52-59,
+      the median gap in front of a walker (read 0.8125 s earlier, as the model reads it) at the frames where its speed
+      rises through 0.1 m/s. A walker that has stopped stays stopped until its gap exceeds d_go; otherwise the C model.
+      If d_go <= d, the run reports it and Y1-Y2 are judged on the model as it is. Y1: after the small kick no ring stops
+      and goes (none runs away). Y2: after the large kick the rings stop and go exactly as observed in at least 5 of 6.
+      crowd_fold.py --hysteresis writes TTLib/Books/ComplexSystems/CrowdFoldHyst.lean; judged in CrowdFoldJudge.lean.
 - [x] Complex Systems, H-AL's re-check (13 Dec 01:4x; answers private, Me/notebooklm/hal-answers/2026-12-13-complex-
       systems-recheck-q1/q2.md; source 802d12c9). Q2: all five findings of the 12 Dec review dealt with. Q1, triaged:
       (a) "irrelevant ... would do" overstated: reworded (a one-parameter fit's decay, not a flow; what "irrelevant"
