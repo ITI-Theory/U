@@ -15941,6 +15941,28 @@ as for every document. One book first, read by the author, then the rest.
       blind prediction. Judged (MinnesotaJudge.lean): M1 HOLDS; M3 REFUTED (levels 4-6: 2.5-2.7x); M4 REFUTED (level 1:
       19 > 18). The record's proportional weight is largest mid-scale (as federal), least at the top (level 11: 1.4x).
       Book: "A third law, and the weight of record again".
+- [ ] Law: THE EXCHANGE LAW on unseen grids, REGISTERED (14 Dec 20:1x, Copilot, before any of these pages is
+      downloaded). Known (disclosed): in five of the six grids judged above, one step down in harm lowers the starting
+      point exactly as one step down in culpability does (24 of 26 pairs); the drug grid is the exception (role weighs
+      more). Proved first (TTLib/Theories/ProportionalityGrid.lean): the axis checks decide rank-ordering on the two-axis
+      order (rank_of_axes); the theory leaves the harm/culpability exchange rate free (tradeoff_free); a grid obeying
+      the exchange law is one-dimensional, rank-ordered by the sum of its steps (sum_rank, exchange_ordinal). Data: the
+      Sentencing Council's guidelines (OGL v3.0), these 15, named now: non-domestic burglary; aggravated burglary;
+      handling stolen goods; theft from a shop or stall; robbery (dwelling); inflicting GBH / unlawful wounding (s20);
+      causing GBH with intent / wounding with intent (s18); common assault; arson (criminal damage by fire); money
+      laundering; blackmail; possession of an offensive weapon in a public place; harassment (fear of violence) /
+      stalking (fear of violence); and two DRUG grids, production of a controlled drug / cultivation of cannabis, and
+      fraudulent evasion of a prohibition (importation of a controlled drug). Rule: each page's first (main) grid, its
+      rows the harm categories from the most harmful and its columns culpability from the highest (or the leading
+      role); its size read from the page's own lists of culpability levels and harm categories, never from the
+      starting points; severity as before (uk_guidelines.py). A page not found, or with fewer than 2 x 2 or no
+      parsable grid, is left out and reported. BLIND: the script prints sizes and counts only; the grids are printed
+      after the verdicts. Pairs: every (h, c) with h + 1 and c + 1 inside the grid. E1 (check): every included grid
+      steps down along both axes (Axes). E2 (risky): the exchange law (f (h+1) c = f h (c+1)) holds in at least 2/3 of
+      the pooled pairs of the non-drug grids. E3: at least half of the non-drug grids obey it in every pair. E4: in the
+      drug grids, one step down in role lowers the starting point more than one step down in quantity
+      (f (h+1) c > f h (c+1)) in more than half of their pairs. Script books/T-Theory/law/uk_exchange.py writes
+      TTLib/Books/Law/UkExchange.lean; judged in UkExchangeJudge.lean.
 - [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
