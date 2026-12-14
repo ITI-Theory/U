@@ -15542,6 +15542,9 @@ as for every document. One book first, read by the author, then the rest.
       detrending), above 0.6 in at least 15 of 20. C3 (the control): the same DFA on each stock's returns shuffled once
       (numpy seed 5): median in [0.45, 0.55]. Script books/T-Theory/economics/criticality.py writes
       TTLib/Books/Economics/Criticality.lean; judge CriticalityJudge.lean.
+      (14 Dec 03:5x, Copilot) Judged: C1 HOLDS (Hill 2.53-3.68, median ~3.15), C2 HOLDS (20/20, DFA 0.78-0.95), C3
+      HOLDS (shuffled median ~0.51). Not specific to criticality (GARCH gives both); next: a registered precursor test
+      (autocorrelation and variance before the largest falls vs ordinary months). Book: "The stylised facts, checked".
 - [ ] Psychiatry and ASD, the kick-off (13 Dec 21:5x, the author). Test 1, double empathy: synchrony set by the pair's
       match, not either person's diagnosis; on an open dataset of interpersonal timing or synchrony with matched and
       mixed pairs (OpenNeuro, OSF; the licence checked before use); if none, the mechanism in the ballroom model

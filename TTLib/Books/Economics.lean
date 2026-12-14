@@ -9,6 +9,7 @@ import TTLib.Papers.P4
 import TTLib.Papers.P12
 import TTLib.Papers.P19
 import TTLib.Books.Economics.EdsBarrierJudge
+import TTLib.Books.Economics.CriticalityJudge
 import TTLib.Theories.EquityDefaultSwap
 
 /-!
@@ -187,7 +188,10 @@ def ledger : List (List Label × Claim) :=
    ([interpretive], c18),
    ([openHypothesis], c19),
    ([interpretive], c20),
-   ([kernelVerified], Theories.EquityDefaultSwap.cContains)]
+   ([kernelVerified], Theories.EquityDefaultSwap.cContains),
+   ([empiricalResult], CriticalityJudge.cC1),
+   ([empiricalResult], CriticalityJudge.cC2),
+   ([empiricalResult], CriticalityJudge.cC3)]
 
 #labels ledger
 
