@@ -6589,6 +6589,16 @@ TAKEN; (3) ephaptic coupling in a NEURON/LFPy column: DECLINED for this release 
 models). Computer Science: (1) dynamic swarm benchmark with packet loss and (2) FM-HN trained by autograd on MNIST:
 LATER (projects of their own); (3) computable rational field operators in Lean (an executable exp with a proved error
 bound, Benchmark.lean's #eval restored): TAKEN.
+(14 Dec 18:41, Copilot) REGISTERED, before any arousal analysis (Neuroscience; the repaired model's gain cascade: the
+number of distinct affective states rises with limbic gain, then falls as valleys merge). DIFFERENTIATION BY AROUSAL.
+Data: Kossakowski et al. 2017's ESM (one person, 1,478 beeps; already used for WC1-WC3 on the item "down" only; the
+arousal items restless and agitated never analysed; the taper phases ignored). Arousal A = mean of pat_restl and
+pat_agitate (1-7). Complete beeps (A and all twelve mood_* items present). Tertiles of A by rank (ties broken by beep
+order). Differentiation D(bin) = 1 - the mean over the 66 pairs of mood items of their Spearman correlation within the
+bin; an item constant within a bin is dropped from that bin's pairs (count reported). V1 (the inverted U): D(middle)
+> D(low) and D(middle) > D(high). V2 (the rising half): D(middle) > D(low). The mapping of differentiation to the
+number of valleys is the interpretive step, stated here. neuroscience/arousal_differentiation.py writes
+TTLib/Books/Neuroscience/ArousalDiff.lean; judged in ArousalDiffJudge.lean.
 (14 Dec 13:39, Copilot) DONE: Neuroscience "Free energy is a Hopfield energy" (TTLib/Theories/FreeEnergy.lean: with
 symmetric precisions F = H + c, J = -(W^T Pi_y W + Pi_mu), b = W^T Pi_y y + Pi_mu m; the reading: one basin only, so
 the many-basin landscape is the programme's own claim). Computer Science "Computing what the theorems are about"
@@ -6635,7 +6645,8 @@ boxes); a run the kernel cannot finish is reported as numerical only, labelled s
       for ever; by the author's naming (14 Dec) that valley is safety, fear's mirror, not awe. Method (disclosed): one
       123-step run as one decide used 8.5 GB in 15 minutes (each box replayed the history) and was stopped; a
       certificate chain (books/T-Theory/neuroscience/limbic_chains.py writes TTLib/Theories/LimbicChains.lean, packed
-      Nats; tanh bounds in the certificate) checked in one declaration grew past 13 GB and was stopped; split into
+      Nats; tanh bounds in the certificate) checked in one declaration grew past 13 GB and was stopped (that file also held
+      the slow low_gain_rest linarith, so the 13 GB is not the chain's alone; a probe: 30 links in one theorem, 3 GB); split into
       3-link theorems (LimbicChainChecks.lean, 41 + 133) it checks in 287 s; BoxChain.chain_segs composes them.
       low_gain_rest's (79/80)^1000 and a linarith over it were slow; staged ((79/80)^40 <= 61/100) and closed by
       le_trans. LEARNED FEAR (TTLib/Theories/LearnedFear.lean, Learning.lean): the mirror (every trajectory's mirror
