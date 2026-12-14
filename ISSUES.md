@@ -6582,8 +6582,9 @@ question again; small edits trigger none.
 
 H-AL's advice for the last stretch to 30k (14 Dec 13:3x; answers private, Me/notebooklm/hal-answers/2026-12-14-
 neuroscience-advice.md, -computer-science-advice.md; sources 5cb6b80f, ad445d58). Neuroscience: (1) arousal measured
-(HRV or skin conductance) against the EEG slope and alpha line: TAKEN if an open dataset is verified (its ids
-ds003828, ds004148 to check); (2) free energy and the Hopfield energy in Lean (Laplace/Gaussian, both quadratic forms):
+(HRV or skin conductance) against the EEG slope and alpha line: CHECKED, none qualifies yet (ds003828 deleted from
+OpenNeuro; ds004148 EEG only, no physiology, H-AL's description wrong; PhysioNet EEGMAT cleaned of cardiac activity,
+no physiology): waits for a dataset that measures arousal; (2) free energy and the Hopfield energy in Lean (Laplace/Gaussian, both quadratic forms):
 TAKEN; (3) ephaptic coupling in a NEURON/LFPy column: DECLINED for this release (tooling far from the programme's
 models). Computer Science: (1) dynamic swarm benchmark with packet loss and (2) FM-HN trained by autograd on MNIST:
 LATER (projects of their own); (3) computable rational field operators in Lean (an executable exp with a proved error
