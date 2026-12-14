@@ -16210,6 +16210,13 @@ in real time in the browser. Steps, each its own commit and verdict:
       rhythm (9.71 Hz, 111 ms, chi 0.712, DFA 0.477, eyes open 44%): the memories at kappa 16 drown the alpha on the
       fold, where on the flat sheet they did not. Next to register: why (the parcels' sizes, the mesh), or a memory
       strength that holds and leaves the rhythm.
+      REGISTERED (14 Dec 01:4x, Copilot, after 4b and its diagnostic, because of them). Step 4d, the band between:
+      the same fold, mesh, parcels, T0 and code (sheet_fold_memory.py's install, its persistence rule and
+      sm.coexistence), kappa in {10, 12, 14}. M1: at some kappa in the set, one pattern persists (5 of 5 runs, overlap
+      >= 0.9 for 2 s, 3d's rule) and the coexistence run has an alpha peak by 3d's peak rule. M2: at the smallest such
+      kappa, W6's recall (M = 6, cold, 100 cues with 30% flipped, seed 101) is at least 90 of 100 (if no kappa meets M1,
+      M2 fails). Script books/T-Theory/neuroscience/sheet_fold_band.py, run detached (bld/workingmodel/foldband.log),
+      writes TTLib/Books/Neuroscience/MemoryFoldBand.lean; judge MemoryFoldBandJudge.lean. CPU only.
       (13 Dec 18:4x, Copilot) Judged (ModesJudge.lean): W9' HOLDS (404 ms a simulated second, the field rebuilt at
       24,960 vertices 60 times; on the CPU); B2' HOLDS (10.25 Hz, 0.18 from 10.07); B1' REFUTED (0.084 dec over 60 s).
       Diagnostic after the verdict, labelled so: the bar was W8's, set for 180 s; 60 s of Welch's average scatters by
