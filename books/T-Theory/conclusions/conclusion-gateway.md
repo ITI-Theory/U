@@ -23,9 +23,17 @@ The second is **biological detail**. The framework derives the broad strokes —
 The third is **cosmological**. The derivation of the cosmological constant as the vacuum expectation value of the somatic tensor trace is tantalising and formally correct, but the numerical value requires a level of control over the compactification geometry that current string phenomenology cannot provide. This is not a refutation; it is an invitation to future work.
 
 The fourth is **reach**. Fifteen domains are written here; the framework's own logic, a field read at the scale where
-a discipline works, invites many more. Marketing, journalism, veterinary medicine, sales and acting were named early
-as candidates, and there are perhaps twenty-five to fifty such domains. Each would need what these books have: its
-scale on the dial, its claims labelled by evidence, its own ledger against the model. They are future work.
+a discipline works, invites many more. Thirty were named early as candidates, from marketing, journalism, veterinary
+medicine, sales and acting to ecology, public health and diplomacy. Each would need what these books have: its scale on
+the dial, its claims labelled by evidence, its own ledger against the model. They are future work, but the library can
+already say where to begin. Its census (the Formal Mathematics volume, "The Library Reading Itself") knows the shapes
+the written books share, tipping points, deepening, ordered responses and potential games, and it ranks the thirty by
+how many such shapes each discipline's own literature already shows and whether open data exist to test them. Public
+health comes first, then ecology, urban planning, sports, diplomacy, cardiology and anthropology. Twenty of the thirty
+need one of two shapes the library does not yet have: an onset, where a steady state loses its stability, and
+hysteresis, where history decides between two outcomes under the same rule. The shapes are a judgement, made by reading
+each field's textbook cases `interpretive`. What the ranking does say is that writing those two shapes would open more
+of the remaining disciplines than any single new book.
 
 ## The Invitation
 

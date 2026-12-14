@@ -11211,6 +11211,14 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       candidate disciplines, each ranked by the shapes it would take and whether open data exist for registered tests;
       the list ticked. Where it goes: the ranked list at the end of the Gateway ("Where next"), the method in Formal
       Mathematics' "The library reading itself", each pointing to the other.
+      (14 Dec 11:1x, Copilot) (1)-(4) DONE: Core/Shapes.lean (Tipping, Deepening, MonotoneAlong, ExactPotential);
+      Theories/Shapes.lean (7 placements of 5 theories; Polyvagal parity and the five-name memory chain come free; the
+      potential-game equation now held, 7 of 81); Tools/ShapesCensus.lean; Aesop 0/10 bare, 6/10 given the shape and
+      key lemma; Formal Mathematics, "The Library Reading Itself" (H-AL re-check 3: accurate). (5) DONE: the list found
+      (the 17 Aug chat, 30 domains; five already in the Gateway's conclusion) and ranked in the census by shapes and
+      open data: public health first (5), then ecology, urban planning, sports, diplomacy, cardiology, anthropology (4);
+      20 of 30 need onset or hysteresis, the two shapes not yet written. The Gateway's conclusion ("reach") now gives
+      the ranking. NEXT: the Onset and Hysteresis shapes (RingStability, the phantom jam and the flock's fold to place).
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — CLOSED
 {{Tags area.app, area.sherlock, area.theory}}
 {{Fields date.created=2026-11-28, date.start=2026-11-28, date.end=2026-12-09, epic=ISS-132-big-bang}}
