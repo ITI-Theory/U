@@ -15752,6 +15752,7 @@ as for every document. One book first, read by the author, then the rest.
       rival added (entrainment, gap 1.68, distance 1.0), e^(-1.44 b) + e^(-1.68 b) = 1/1000 gives b* about 4.98 for
       nostalgia. NT4: at beta 11/2 the 1/1000 ball about nostalgia is certified invariant. NT5: at beta 9/2 one real step
       from nostalgia lands outside it. In AttentionTemperature.lean.
+      (14 Dec 19:20, Copilot) Judged, kernel-verified: NT4 HOLDS, NT5 HOLDS: the two-term rule within a unit.
 - [ ] Computer Science: THE COST OF A CERTIFICATE CHECK, REGISTERED (14 Dec 18:51, Copilot, before any of these runs;
       known (disclosed): on the fb3 chain, links 0-10 in one declaration ~4 s and 0-30 ~22 s above the import time, a
       superlinear hint, measured while another Lean process ran). The learned-fear chain (LimbicChains.loss), links

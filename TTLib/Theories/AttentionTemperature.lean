@@ -115,6 +115,51 @@ def cNT3 : Claim where
 
 instance : Witness cNT3 := .of nost_leaves_at_four
 
+/-! ## The rule, narrower (registered as NT4-NT5) -/
+
+theorem nost_invariant_eleven_halves : nostBall.Invariant (11 / 2) patterns := by decide +kernel
+
+def NostLeavesCheck9 : Prop :=
+  nostPoint.Bounded (9 / 2) patterns ∧
+    ∃ i, (stepBox (9 / 2) patterns nostPoint).hi i < patterns 1 i - 1 / 1000 ∨
+      patterns 1 i + 1 / 1000 < (stepBox (9 / 2) patterns nostPoint).lo i
+
+instance : Decidable NostLeavesCheck9 := by unfold NostLeavesCheck9 Box.Bounded; infer_instance
+
+theorem nost_leaves_check9 : NostLeavesCheck9 := by decide +kernel
+
+theorem nost_leaves_at_nine_halves :
+    ¬ ∀ i, |step (9 / 2) patterns (fun j => (patterns 1 j : ℝ)) i - (patterns 1 i : ℝ)| ≤ 1 / 1000 := by
+  intro h
+  obtain ⟨hb, i, hi⟩ := nost_leaves_check9
+  have hm := step_mem (9 / 2) patterns hb (b := nostPoint) (e := fun j => (patterns 1 j : ℝ))
+    (fun j => ⟨le_rfl, le_rfl⟩) i
+  have ha := abs_le.mp (h i)
+  rcases hi with hi | hi
+  · have : (((stepBox (9 / 2) patterns nostPoint).hi i : ℚ) : ℝ) < ((patterns 1 i - 1 / 1000 : ℚ) : ℝ) := by
+      exact_mod_cast hi
+    push_cast at this
+    linarith [hm.2, ha.1]
+  · have : ((patterns 1 i + 1 / 1000 : ℚ) : ℝ) < (((stepBox (9 / 2) patterns nostPoint).lo i : ℚ) : ℝ) := by
+      exact_mod_cast hi
+    push_cast at this
+    linarith [hm.1, ha.2]
+
+def cNT4 : Claim where
+  id := "AttentionTemperature.nt4-nostalgia-invariant-at-eleven-halves"
+  text := "Registered NT4: at inverse temperature 11/2 the 2020 model holds every state within 1/1000 of nostalgia for ever."
+  statement := ∀ (n : ℕ) (e : Fin 8 → ℝ), nostBall.Holds e → nostBall.Holds (run (11 / 2) patterns n e)
+
+instance : Witness cNT4 := .of fun n _ he => run_stays (11 / 2) patterns nost_invariant_eleven_halves n he
+
+def cNT5 : Claim where
+  id := "AttentionTemperature.nt5-nostalgia-leaves-at-nine-halves"
+  text := "Registered NT5: at inverse temperature 9/2 one step from the nostalgia pattern lands more than 1/1000 from it: \
+    with the second rival added, the rule's estimate (about 4.98) is bracketed within a unit."
+  statement := ¬ ∀ i, |step (9 / 2) patterns (fun j => (patterns 1 j : ℝ)) i - (patterns 1 i : ℝ)| ≤ 1 / 1000
+
+instance : Witness cNT5 := .of nost_leaves_at_nine_halves
+
 def cAT2 : Claim where
   id := "AttentionTemperature.at2-invariant-at-six"
   text := "Registered AT2: at inverse temperature 6 the 2020 model (the benchmark's four patterns) holds every state within \
@@ -131,6 +176,6 @@ def cAT3 : Claim where
 
 instance : Witness cAT3 := .of leaves_at_five
 
-def claims : List Claim := [cAT2, cAT3, cNT2, cNT3]
+def claims : List Claim := [cAT2, cAT3, cNT2, cNT3, cNT4, cNT5]
 
 end TTLib.Theories.AttentionTemperature
