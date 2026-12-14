@@ -15971,7 +15971,7 @@ as for every document. One book first, read by the author, then the rest.
       E4 HOLDS narrowly (7 of 12; production 5 of 6, importation 2 of 6, with 3 exchanges). Diagnostic after the
       verdicts: in 11 of the 13 non-drug departures culpability weighs more (shop theft, arson, money laundering,
       handling); the other 2 at money laundering's lowest harm. Book: "The exchange rate between harm and culpability".
-- [ ] Law: THE FORWARD-LOOKING SOCKET, REGISTERED (14 Dec 20:3x, Copilot, before the data are downloaded; the author's
+- [ ] Law: THE FORWARD-LOOKING SOCKET, REGISTERED (14 Dec 20:2x, Copilot, before the data are downloaded; the author's
       prompt: Skinner, behaviour shaped by consequences, no desert). The theory: a sentence looks only forward, so prior
       record may weigh what it predicts and no more: at an offence level, the worst record's minimum over the first
       offender's is at most the worst category's rearrest rate over the first category's (risk-weighted). The same US
@@ -15983,6 +15983,21 @@ as for every document. One book first, read by the author, then the rest.
       (2.28) is at most the rearrest ratio VI/I: on the forward-looking theory the table is not over-weighted there.
       F3: at level 38 the table's VI/I ratio is below the rearrest ratio: record under-weighted at the top. Script
       books/T-Theory/law/forward.py writes TTLib/Books/Law/Forward.lean; judged in ForwardJudge.lean.
+      DISCLOSED (14 Dec 20:3x): the USSC site refuses scripted downloads (404 to curl); a web search's snippet showed
+      category VI's rate (80.1%) before the data were read; I's not seen. The PDF waits on the author's browser.
+- [ ] Law: FAIRNESS IMPOSSIBLE BY ARITHMETIC (COMPAS), REGISTERED (14 Dec 20:3x, Copilot, before any download; H-AL's
+      expert review, q3, named it the volume's main gap). Proved first (TTLib/Theories/Fairness.lean): Chouldechova's
+      identity on counts, FPR = p/(1-p) x (1-PPV)/PPV x (1-FNR), and its consequence: two groups with equal PPV and
+      equal FNR and different base rates have different FPRs. Data: ProPublica's compas-analysis (GitHub), Broward
+      County; groups African-American and Caucasian; a score counts as high at decile 5 or above (ProPublica's
+      medium-or-high). Known (disclosed): ProPublica's general-recidivism figures (FPR about 45% against 23%, PPV close),
+      so the general file is a CHECK: G1, the identity holds exactly on its counts per group (kernel); G2, the FPR gap
+      exceeds 0.15. The risky ones are on the VIOLENT file (compas-scores-two-years-violent.csv, score v_decile_score,
+      outcome two_year_recid there), whose figures I have not seen: V1, the FPRs differ by more than 0.10 (Black higher);
+      V2, the PPVs differ by less than 0.05; V3, the base rates differ by more than 0.05; V4, calibration by decile: in at
+      least 8 of the 10 deciles the two groups' reoffence rates differ by at most 0.10 (deciles with fewer than 20 people
+      in either group excluded, reported). Script books/T-Theory/law/compas.py writes TTLib/Books/Law/Compas.lean;
+      judged in CompasJudge.lean.
 - [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
