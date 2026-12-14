@@ -11,6 +11,7 @@ import TTLib.Papers.P19
 import TTLib.Books.Economics.EdsBarrierJudge
 import TTLib.Books.Economics.CriticalityJudge
 import TTLib.Books.Economics.PrecursorsJudge
+import TTLib.Theories.Mechanism
 import TTLib.Theories.EquityDefaultSwap
 
 /-!
@@ -193,13 +194,15 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], CriticalityJudge.cC1),
    ([empiricalResult], CriticalityJudge.cC2),
    ([empiricalResult], CriticalityJudge.cC3),
-   ([empiricalResult], PrecursorsJudge.cP1)]
+   ([empiricalResult], PrecursorsJudge.cP1),
+   ([kernelVerified], Theories.Mechanism.cVickrey),
+   ([kernelVerified], Theories.Mechanism.cFirst)]
 
 #labels ledger
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ [PrecursorsJudge.cP2, EdsBarrierJudge.cE1, EdsBarrierJudge.cE2, EdsBarrierJudge.cE3,
+  ledger.map (·.2) ++ [Theories.Mechanism.cPremise, PrecursorsJudge.cP2, EdsBarrierJudge.cE1, EdsBarrierJudge.cE2, EdsBarrierJudge.cE3,
     Theories.EquityDefaultSwap.cStructural] ++ Papers.P19.claims ++ Papers.P12.claims ++ Papers.P4.claims ++ Papers.P3.claims ++ Papers.P1.claims
 
 #status claims

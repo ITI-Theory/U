@@ -11174,6 +11174,11 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       two-convention coordination game; proved: two strict equilibria (two basins), switching a best response exactly
       past a/(a+b) (one half when equal); open: the premise that people best-respond to shares (Centola's 25% tipping
       counts against it). Shapes used: socket (the game), a threshold law. Book: "Conventions as a model" (Society).
+- [ ] The DSL's fourth outside user: mechanism design (14 Dec 04:4x, Copilot): TTLib/Theories/Mechanism.lean, the
+      second-price auction from one bidder's view (value, bid, highest rival bid); proved: truthful bidding weakly
+      dominant (Vickrey 1961), and in the first-price auction truthful bidding pays nothing; open: the premise that
+      bidders follow the payoff (laboratory overbidding, Kagel, Harstad and Levin 1987). Book: "Mechanism design as a
+      model" (Economics). The Economics kick-off's three items are done.
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — CLOSED
 {{Tags area.app, area.sherlock, area.theory}}
 {{Fields date.created=2026-11-28, date.start=2026-11-28, date.end=2026-12-09, epic=ISS-132-big-bang}}
