@@ -15838,6 +15838,12 @@ as for every document. One book first, read by the author, then the rest.
       target: points given (punish_g) with the authors' label for them (pun_type_g: antisocial or social). So a group's
       AP share is its points given under the label antisocial over all its points given, the authors' classification
       in place of the per-target definition. Near full: a last-three mean of at least 16.
+      (14 Dec 14:15, Copilot) Judged (the author's own download byte-identical, SHA-256 412AA9A5...). 24 groups, median
+      AP share 0.274, 12 a side. A1 REFUTED (low 9.68 vs high 13.56); A2 REFUTED (near full 3/12 vs 6/12); A3 REFUTED
+      (BC 0.402 low, 0.423 high). Noticed after the verdicts (labelled): the split follows enforcement (7 of 12 low
+      groups are p20); within p100 and p80 low 15.3 vs high 14.3; the AP share is partly made by cooperation (in a
+      full-contributing group any punishment counts as antisocial). The lead stays open. Book: "The lead, tested and
+      refuted" (PPE).
 - [ ] PPE, the kick-off (13 Dec 22:08, the author: "ppe is fine, looks like lawlean has two books already"). Defaults:
       (1) social choice in Lean: Arrow's theorem stated (Mathlib or ours) and the programme's claim that a well-being
       landscape escapes it made a checkable claim (which axiom it drops, at what cost); (2) legitimacy as a basin,

@@ -7,6 +7,7 @@ import TTLib.Core.Claims
 import TTLib.Books.PPE.PublicGoods
 import TTLib.Books.PPE.PublicGoodsGroups
 import TTLib.Books.PPE.PublicGoodsHerrmann
+import TTLib.Books.PPE.AntisocialBasins
 
 /-!
 # PPE: collective action, basins against a slide, judged (ISS-176)
@@ -22,6 +23,7 @@ open TTLib PublicGoods
 opaque gamesObs : List Game
 opaque groupsObs : List PublicGoodsGroups.Group × Int × Int
 opaque herrmannObs : List PublicGoodsGroups.Group × Int × Int
+opaque antiObs : List AntisocialBasins.Ending × List AntisocialBasins.Ending × Int × Int
 
 /-- The record, as the script wrote it. -/
 class Recorded : Prop where
@@ -30,6 +32,7 @@ class Recorded : Prop where
     PublicGoodsGroups.bcWith)
   herrmann : herrmannObs = (PublicGoodsHerrmann.withoutPunishment, PublicGoodsHerrmann.bcWithout,
     PublicGoodsHerrmann.bcWith)
+  anti : antiObs = (AntisocialBasins.lowAP, AntisocialBasins.highAP, AntisocialBasins.bcLow, AntisocialBasins.bcHigh)
 
 def game (gs : List Game) (n : String) : Game := (gs.find? (·.name == n)).getD ⟨n, 0, 0, 0⟩
 
@@ -131,5 +134,39 @@ def cHR : Claim where
 
 set_option maxRecDepth 40000 in
 instance : Refutation cHR := .ofDenial fun {h} => by rw [h.herrmann]; decide
+
+/-! A1-A3, the Herrmann lead (seen there per pool, after the verdicts) tested on data not yet looked at: Almeida's 24
+groups (`AntisocialBasins`), registered in commit bc2a5ab1 before the download, amended in commit 91dcf9a4 before any
+result. -/
+
+def sumL (es : List AntisocialBasins.Ending) : Int := (es.map (·.last3)).sum
+
+def cA1 : Claim where
+  id := "PPE.a1-antisocial-lower"
+  text := "Registered A1: groups whose punishment is less antisocial end with higher contributions (mean of the last \
+    three rounds) than groups whose punishment is more antisocial."
+  statement := ∀ [Recorded], (antiObs.2.1.length : Int) * sumL antiObs.1 > antiObs.1.length * sumL antiObs.2.1
+  denial := ∀ [Recorded], ¬ (antiObs.2.1.length : Int) * sumL antiObs.1 > antiObs.1.length * sumL antiObs.2.1
+
+instance : Refutation cA1 := .ofDenial fun {h} => by rw [h.anti]; decide
+
+def cA2 : Claim where
+  id := "PPE.a2-antisocial-fewer-full"
+  text := "Registered A2: a larger share of the less antisocial groups end near full contribution (16 of 20)."
+  statement := ∀ [Recorded], antiObs.1.countP (16000 ≤ ·.last3) * antiObs.2.1.length >
+    antiObs.2.1.countP (16000 ≤ ·.last3) * antiObs.1.length
+  denial := ∀ [Recorded], ¬ antiObs.1.countP (16000 ≤ ·.last3) * antiObs.2.1.length >
+    antiObs.2.1.countP (16000 ≤ ·.last3) * antiObs.1.length
+
+instance : Refutation cA2 := .ofDenial fun {h} => by rw [h.anti]; decide
+
+def cA3 : Claim where
+  id := "PPE.a3-antisocial-no-basin"
+  text := "Registered A3: the less antisocial groups' endings are bimodal (Sarle's coefficient above 0.555) and the more \
+    antisocial groups' are not."
+  statement := ∀ [Recorded], 555 < antiObs.2.2.1 ∧ antiObs.2.2.2 ≤ 555
+  denial := ∀ [Recorded], ¬ (555 < antiObs.2.2.1 ∧ antiObs.2.2.2 ≤ 555)
+
+instance : Refutation cA3 := .ofDenial fun {h} => by rw [h.anti]; decide
 
 end TTLib.Books.PPE.PublicGoodsJudge
