@@ -121,6 +121,10 @@ Sherlock is USC's checker: documents' claims as affidavits, checked against Open
 one table: docs/SHERLOCK.md, "Tools". Most used: `make -C sherlock aff`, `make -C sherlock ledger`,
 `python sherlock/lookup.py WORD` (the Cyc class for a word), `python sherlock/usc.py gaps` and `view`,
 `make -C sherlock anymap`.
+`make -C sherlock ledger` is slow by design: its judge (`ledger.py judge`) runs one fresh Lean process per cited
+module, each loading that module's environment (up to 5 GB), one after another. 37 modules took about three hours
+(14 Dec: 4-5 min each, 8-9 for TTLib's; longer while other Lean builds run). It holds one of the two Lean slots
+throughout; progress is the count of `bld/sherlock/ledger/*.json`. Start it before long work or overnight.
 
 ## aff: write, refreeze and check an affidavit
 
