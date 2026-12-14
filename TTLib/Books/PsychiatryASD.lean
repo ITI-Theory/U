@@ -11,6 +11,7 @@ import TTLib.Papers.P13
 import TTLib.Papers.P18
 import TTLib.Books.PsychiatryASD.DoubleEmpathyJudge
 import TTLib.Books.PsychiatryASD.EiSlopeJudge
+import TTLib.Books.PsychiatryASD.LineGroupsJudge
 
 /-!
 # Psychiatry and autism · the Fractal Thesis's book
@@ -219,7 +220,8 @@ def ledger : List (List Label × Claim) :=
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
   ledger.map (·.2) ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P7.claims ++ Papers.P12.claims ++ Papers.P2.claims ++ Papers.P5.claims
-  ++ [DoubleEmpathyJudge.cDE1, DoubleEmpathyJudge.cDE2, EiSlopeJudge.cX2]
+  ++ [DoubleEmpathyJudge.cDE1, DoubleEmpathyJudge.cDE2, EiSlopeJudge.cX2,
+    LineGroupsJudge.cN1, LineGroupsJudge.cN2, LineGroupsJudge.cN3, LineGroupsJudge.cN4]
 
 #status claims
 

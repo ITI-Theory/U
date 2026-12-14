@@ -6568,7 +6568,7 @@ question again; small edits trigger none.
 | Computer Science | 23,600 | 0 | review triaged; tests to 13 Dec; 14 Dec: the cost of judging (K1-K2 refuted as tests, K3-K5 hold), kernel-reducible statistics (S1-S3 hold; the judges' sort is Mathlib's), Hopfield with Bach's chorales (H1 holds, H2-H3 refuted; distinct contours: H4 holds, H5 refuted); Compiling a Theory; 30k next |
 | Neuroscience | 23,500 | 0 | review triaged; tests to 13 Dec; ISS-180 4d (knife-edge, 64/100), 4e (area weighting: no change), 4f running (the finer fold); the alpha line replicated on Sheffield (R3 holds; R1, R2 refuted); the Sheffield-fitted brain (F4 holds; F1-F3 refuted: the brevity is the model's); 30k next |
 | Clinical Psychology | 18,800 | 0 | (the Trauma volume) EMDR, the window, the return of fear (13 Dec); polyvagal as a Lean model; 14 Dec: the proportional update (R5 refuted: R3 rested on the overshoot; R7 holds; R8 refuted: recall and triggering are one act) |
-| Psychiatry and ASD | 18,100 | 0 | double empathy (DE1, DE2 refuted); E/I on Sheffield's open EEG (14 Dec: X1, X3 hold, X2 refuted; no group difference, AUC 0.51) |
+| Psychiatry and ASD | 18,100 | 0 | double empathy (DE1, DE2 refuted); E/I on Sheffield's open EEG (14 Dec: X1, X3 hold, X2 refuted; no group difference, AUC 0.51); the narrow tongue as a narrow line (N1-N4 refuted; the other way, AUC 0.27) |
 | Music and Arts | 18,100 | 0 | chorales as a landscape, DEAM's clocks (13 Dec); 14 Dec: the cadence as a floor (S1 holds, S2 refuted) |
 | Social Science | 18,500 | 0 | conventions' tipping, synchrony vs rapport (13 Dec); 14 Dec: Lewis's conventions as a Lean model (the best-response threshold against Centola) |
 | Law | 19,800 | 0 | von Hirsch as a Lean model; three laws plugged in: US (P1, P2 hold; P3, P4 refuted), England and Wales (U1, U2 hold), Minnesota (M1 holds; M3, M4 refuted) |
@@ -15714,6 +15714,10 @@ as for every document. One book first, read by the author, then the rest.
       exceeds theirs. N3: tau_m's rank AUC (autistic above neurotypical; ties half) is at least 0.60. N4: the same for
       DFA. A null (as X) refutes all four. sheffield_groups.py writes TTLib/Books/PsychiatryASD/LineGroups.lean;
       judged in LineGroupsJudge.lean.
+      (14 Dec 05:4x, Copilot) Judged: 42 recordings with a peak, 25 autistic, 17 neurotypical. N1-N4 REFUTED.
+      Diagnostic (labelled, after the verdicts): the other way. tau_m quartiles 142/212/317 vs 248/339/414 ms; DFA
+      0.665/0.697/0.800 vs 0.718/0.808/0.838; AUC 0.266 and 0.267, Mann-Whitney p 0.011 and 0.012. A lead for a
+      registered replication with the direction now known (book: "The narrow tongue as a narrow line").
 - [ ] Neuroscience (from 13 Dec 02:3x; 12,200 own words, five Reading stubs). The chat sweep: 11 pending threads (session
       file book-sweep-cs-neuro2.txt; private).
       REGISTERED (13 Dec 02:4x, Copilot, before any code is written or any data downloaded; the author, 02:31: "go go go").
