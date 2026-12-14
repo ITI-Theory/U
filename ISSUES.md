@@ -6569,14 +6569,14 @@ question again; small edits trigger none.
 | Physics | 30,200 | 0 | READY for the author's reading (12 Dec 22:0x: re-check clean, chat sweep done) |
 | Complex Systems | 30,800 | 0 | READY for the author's reading (14 Dec 10:4x: H-AL re-check 3 triaged, three wordings fixed). Tests: E, flock, ladder, size, pole x5, bad apples, restoring, the ballroom, RG x2, the phantom jam, the single file x8 (OV, FVD, CFSM refuted; anticipation holds; two-gap stable; the fold placed too sparse; smooth stop and restart refuted) |
 | Formal Mathematics | 31,700 | 0 | READY for the author's reading (14 Dec 11:0x: H-AL re-check 3 triaged, one stale sentence fixed). Chapters to 14 Dec: A Verdict in the Kernel; Theories as Sockets; The Library Reading Itself (ISS-141 SHAPES: four shapes, the census) |
-| Computer Science | 24,500 | 0 | review triaged; tests to 13 Dec; 14 Dec: the cost of judging (K1-K2 refuted as tests, K3-K5 hold), kernel-reducible statistics (S1-S3 hold; the judges' sort is Mathlib's), Hopfield with Bach's chorales (H1 holds, H2-H3 refuted; distinct contours: H4 holds, H5 refuted); Compiling a Theory; does a proof search generalise? (AG1 refuted: 4 of 12; AG2 holds); computable exp with a certified error (Lean); 30k next |
+| Computer Science | 25,100 | 0 | review triaged; tests to 13 Dec; 14 Dec: the cost of judging (K1-K2 refuted as tests, K3-K5 hold), kernel-reducible statistics (S1-S3 hold; the judges' sort is Mathlib's), Hopfield with Bach's chorales (H1 holds, H2-H3 refuted; distinct contours: H4 holds, H5 refuted); Compiling a Theory; does a proof search generalise? (AG1 refuted: 4 of 12; AG2 holds); computable exp with a certified error (Lean); 30k next; the 2020 model certified (fear_stays, Lean) |
 | Neuroscience | 25,600 | 0 | review triaged; tests to 13 Dec; ISS-180 4d (knife-edge, 64/100), 4e (area weighting: no change), 4f (the finer fold: a band, F1 holds; recall 64/100, F2 refuted); the alpha line replicated on Sheffield (R3 holds; R1, R2 refuted); the Sheffield-fitted brain (F4 holds; F1-F3 refuted); the fit draws the line 1.6x too broad (L1-L3 hold); the weighted fit (P1, P4 hold; P2, P3 refuted: medians of parameters); the medoid brain (MD3 holds; MD1, MD2 refuted: the fit's bounds); free energy = Hopfield energy (Lean); 30k next |
 | Clinical Psychology | 19,500 | 0 | (the Trauma volume) EMDR, the window, the return of fear (13 Dec); polyvagal as a Lean model; 14 Dec: the proportional update (R5 refuted: R3 rested on the overshoot; R7 holds; R8 refuted: recall and triggering are one act); the well claim against one person's daily life (WC1-WC4 refuted) |
 | Psychiatry and ASD | 18,900 | 0 | double empathy (DE1, DE2 refuted); E/I on Sheffield's open EEG (14 Dec: X1, X3 hold, X2 refuted; no group difference, AUC 0.51); the narrow tongue as a narrow line (N1-N4 refuted; the other way, AUC 0.27) |
 | Music and Arts | 18,600 | 0 | chorales as a landscape, DEAM's clocks (13 Dec); 14 Dec: the cadence as a floor (S1 holds, S2 refuted); whose clock? (R2, R3 hold, R1 refuted: the rater's, ICC 0.29 vs the song's 0.045) |
 | Social Science | 19,300 | 0 | conventions' tipping, synchrony vs rapport (13 Dec); 14 Dec: Lewis's conventions as a Lean model (the best-response threshold against Centola); memory as the basin's depth (C1-C3 hold: 4% without memory, 25% at 9-12) |
-| Law | 19,800 | 0 | von Hirsch as a Lean model; three laws plugged in: US (P1, P2 hold; P3, P4 refuted), England and Wales (U1, U2 hold), Minnesota (M1 holds; M3, M4 refuted) |
-| PPE | 19,900 | 0 | social choice over landscapes (cardinal unit comparability); legitimacy on the WGI (L2 holds; L1, L3 refuted); collective action in pairs (T1 holds; T2, T3 refuted); in groups of four (G1, G3 hold; G2 refuted); replicated on Herrmann's 16 pools (G1-G3 hold, so HR refuted: no basin before punishment in 269 groups) |
+| Law | 21,400 | 0 | von Hirsch as a Lean model; three laws plugged in: US (P1, P2 hold; P3, P4 refuted), England and Wales (U1, U2 hold), Minnesota (M1 holds; M3, M4 refuted); forensic: recidivism as a basin (R1-R3 hold, R4 refuted); the politics of care (I1, I2 hold; I3, I4 refuted) |
+| PPE | 20,400 | 0 | social choice over landscapes (cardinal unit comparability); legitimacy on the WGI (L2 holds; L1, L3 refuted); collective action in pairs (T1 holds; T2, T3 refuted); in groups of four (G1, G3 hold; G2 refuted); replicated on Herrmann's 16 pools (G1-G3 hold, so HR refuted: no basin before punishment in 269 groups); the antisocial-punishment lead on Almeida's groups (A1-A3 refuted) |
 | Economics | 18,800 | 0 | the EDS (E1-E3 refuted); stylised facts (C1-C3 hold); precursors (P1 holds, P2 refuted); correlation before market-wide falls (K1, K2 hold, 4 of 6); mechanism design as a Lean model (Vickrey) |
 | Gateway | 12,800 | 0 | Reading stubs merged (14 Dec); last |
 
@@ -6594,6 +6594,13 @@ symmetric precisions F = H + c, J = -(W^T Pi_y W + Pi_mu), b = W^T Pi_y y + Pi_m
 the many-basin landscape is the programme's own claim). Computer Science "Computing what the theorems are about"
 (TTLib/Theories/ComputableExp.lean: ratExp with ratExpErr certified from Real.exp_bound; exp_reduce; e to seven
 decimals decided over Q; the softmax, update and benchmark over Q listed as engineering still to do).
+(14 Dec 14:57, Copilot) DONE for the 2020 model: TTLib/Theories/CertifiedSoftmax.lean (exp on [-16, 16] by quartering
+four times, outward rounding to 2^-40; softmax enclosure; weighted sums; step_mem; an invariant box gives every step:
+fear_stays, the real model within 1/1000 of fear forever; decide +kernel on one box step, under 20 s; axioms propext,
+Classical.choice, Quot.sound). A first version ran ten box steps with Nat.find for the halvings: the kernel had not
+finished after 20 minutes (well-founded recursion); stopped. CS: "The benchmark, run with a certificate". Next (CS):
+a fair benchmark, every model given the same cue and target from a state none stores; certifying the FM-HN gate
+needs SomaField's field equations in TTLib.
 
 The order: the books one by one, each correcting its papers; the papers' last boxes (ISS-177, ISS-174); USC's release
 subset (ISS-141: TTLib closed, the SpaceTime clash, the public library, the comments, typed constants; the DSL,
