@@ -19,11 +19,13 @@ open TTLib EsmCapture
 
 opaque obs : Int × Int × Int
 opaque obs95d : Int
+opaque comp : Nat × Int × Int
 
 /-- The record, as the script wrote it. -/
 class Recorded : Prop where
   values : obs = (EsmCapture.bc, EsmCapture.meanRun, EsmCapture.surrogate95)
   discrete : obs95d = EsmCapture.surrogate95d
+  composite : comp = EsmCapture.composite
 
 def cWC1 : Claim where
   id := "ClinicalPsychology.wc1-mood-basins"
@@ -51,5 +53,14 @@ def cWC3 : Claim where
   denial := ∀ [Recorded], ¬ obs95d < obs.2.1
 
 instance : Refutation cWC3 := .ofDenial fun {h} => by rw [h.values, h.discrete]; decide
+
+def cWC4 : Claim where
+  id := "ClinicalPsychology.wc4-capture-composite"
+  text := "Registered WC4 (the last on this dataset): on the mean of seven negative-affect items, the runs above the \
+    median are longer than 95% of matched, rounded, detrended AR(1) surrogates'."
+  statement := ∀ [Recorded], comp.2.2 < comp.2.1
+  denial := ∀ [Recorded], ¬ comp.2.2 < comp.2.1
+
+instance : Refutation cWC4 := .ofDenial fun {h} => by rw [h.composite]; decide
 
 end TTLib.Books.ClinicalPsychology.EsmCaptureJudge

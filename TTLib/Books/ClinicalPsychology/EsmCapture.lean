@@ -23,5 +23,7 @@ def meanRun : Int := 2199
 def surrogate95 : Int := 2972
 /-- WC3 (registered in commit 20dd31c6): the discrete surrogates' 95th percentile. -/
 def surrogate95d : Int := 2212
+/-- WC4 (registered in commit 3a039fcd): the negative-affect composite's beeps, mean run and discrete surrogates' 95th. -/
+def composite : Nat × Int × Int := (1473, 2401, 2627)
 
 end TTLib.Books.ClinicalPsychology.EsmCapture

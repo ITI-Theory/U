@@ -6571,7 +6571,7 @@ question again; small edits trigger none.
 | Formal Mathematics | 30,000 | 0 | review triaged; A Verdict in the Kernel; chapters to 13 Dec; Theories as Sockets (14 Dec: four verbal theories in Lean; the bridge; RingStability (FVD and delayed ring criteria proved); DecidableStats; the night's inventory; open routes 8-11); 30k reached 14 Dec 02:2x: an H-AL re-check of the new chapter next |
 | Computer Science | 23,600 | 0 | review triaged; tests to 13 Dec; 14 Dec: the cost of judging (K1-K2 refuted as tests, K3-K5 hold), kernel-reducible statistics (S1-S3 hold; the judges' sort is Mathlib's), Hopfield with Bach's chorales (H1 holds, H2-H3 refuted; distinct contours: H4 holds, H5 refuted); Compiling a Theory; 30k next |
 | Neuroscience | 23,500 | 0 | review triaged; tests to 13 Dec; ISS-180 4d (knife-edge, 64/100), 4e (area weighting: no change), 4f running (the finer fold); the alpha line replicated on Sheffield (R3 holds; R1, R2 refuted); the Sheffield-fitted brain (F4 holds; F1-F3 refuted); the fit draws the line 1.6x too broad (L1-L3 hold); the weighted fit (P1, P4 hold; P2, P3 refuted: medians of parameters); the medoid brain (MD3 holds; MD1, MD2 refuted: the fit's bounds); 30k next |
-| Clinical Psychology | 18,800 | 0 | (the Trauma volume) EMDR, the window, the return of fear (13 Dec); polyvagal as a Lean model; 14 Dec: the proportional update (R5 refuted: R3 rested on the overshoot; R7 holds; R8 refuted: recall and triggering are one act) |
+| Clinical Psychology | 18,800 | 0 | (the Trauma volume) EMDR, the window, the return of fear (13 Dec); polyvagal as a Lean model; 14 Dec: the proportional update (R5 refuted: R3 rested on the overshoot; R7 holds; R8 refuted: recall and triggering are one act); the well claim against one person's daily life (WC1-WC4 refuted) |
 | Psychiatry and ASD | 18,100 | 0 | double empathy (DE1, DE2 refuted); E/I on Sheffield's open EEG (14 Dec: X1, X3 hold, X2 refuted; no group difference, AUC 0.51); the narrow tongue as a narrow line (N1-N4 refuted; the other way, AUC 0.27) |
 | Music and Arts | 18,100 | 0 | chorales as a landscape, DEAM's clocks (13 Dec); 14 Dec: the cadence as a floor (S1 holds, S2 refuted) |
 | Social Science | 18,500 | 0 | conventions' tipping, synchrony vs rapport (13 Dec); 14 Dec: Lewis's conventions as a Lean model (the best-response threshold against Centola); memory as the basin's depth (C1-C3 hold: 4% without memory, 25% at 9-12) |
@@ -15339,6 +15339,11 @@ as for every document. One book first, read by the author, then the rest.
       shows). WC4: as WC3, on the negative-affect composite, the beep's mean of mood_down, mood_irritat, mood_lonely,
       mood_anxious, mood_suspic, mood_guilty and mood_doubt (beeps with all seven), surrogates rounded to the
       composite's step (1/7). esm_capture.py --composite adds the composite's mean run and surrogate 95th to the record.
+      (14 Dec 06:5x, Copilot) Judged: WC4 REFUTED (1,473 beeps; mean run 2.401 vs discrete surrogate 95th 2.627, median
+      2.447; lag-1 0.451). Diagnostic (labelled): the composite's BC 0.242; its rolling median moves by 0.643. For this
+      person, negative affect behaves like linear persistence: the book's failure condition, for one person and this
+      measure. Book: "The well claim against one person's daily life" (Falsification). Kossakowski et al. 2017 on
+      Crossref.
       Polyvagal (the author, 21:4x: "it is popular for a reason: its plausible and there isnt really anything else ...
       debated ... but useful ... i am positive about it, but with the obv restrictions"; he mentions a version "2"):
       the book positive about its clinical usefulness and plain about the contested physiology (Grossman 2023 and

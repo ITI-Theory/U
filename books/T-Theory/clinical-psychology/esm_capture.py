@@ -8,7 +8,8 @@ series minus a centred rolling median over 70 beeps; the mean length of runs abo
 AR(1) surrogates matched to its mean, variance and lag-1 autocorrelation (numpy seed 0), each run length taken above the
 surrogate's own median. --discrete (WC3, registered in commit 20dd31c6 after WC2's flaw): each surrogate an AR(1) matched to
 the raw item's mean, variance and lag-1 autocorrelation, rounded to whole steps and clipped to the item's observed
-range, then detrended by the same rolling median; adds surrogate95d to the record. Writes TTLib/Books/ClinicalPsychology/EsmCapture.lean (judged in EsmCaptureJudge.lean). Moves
+range, then detrended by the same rolling median; adds surrogate95d to the record. --composite (WC4, registered in commit
+3a039fcd): the same as WC3 on the beep's mean of seven negative-affect items (steps of 1/7). Writes TTLib/Books/ClinicalPsychology/EsmCapture.lean (judged in EsmCaptureJudge.lean). Moves
 data; decides nothing.
 
 Copyright (c) 2026 Alistair Johnson. All rights reserved.
@@ -27,6 +28,29 @@ import public_goods as pg  # noqa: E402
 
 CSV = U / "bld" / "data" / "esm" / "ESMdata" / "ESMdata.csv"
 OUT = U / "TTLib" / "Books" / "ClinicalPsychology" / "EsmCapture.lean"
+
+
+NEG = ["mood_down", "mood_irritat", "mood_lonely", "mood_anxious", "mood_suspic", "mood_guilty", "mood_doubt"]
+
+
+def detrend(z):
+    return z - pd.Series(z).rolling(70, center=True, min_periods=1).median().to_numpy()
+
+
+def discrete_p95(x, step):
+    mx, vx = x.mean(), x.var()
+    px = float(np.corrcoef(x[:-1], x[1:])[0, 1])
+    rng = np.random.default_rng(0)
+    out = []
+    for _ in range(1000):
+        z = np.empty(len(x))
+        z[0] = rng.normal(0, np.sqrt(vx))
+        e = rng.normal(0, np.sqrt(vx * (1 - px ** 2)), len(x))
+        for t in range(1, len(x)):
+            z[t] = px * z[t - 1] + e[t]
+        z = np.clip(np.round((z + mx) / step) * step, x.min(), x.max())
+        out.append(mean_run(detrend(z)))
+    return px, float(np.percentile(out, 95)), float(np.median(out))
 
 
 def mean_run(x):
@@ -80,6 +104,13 @@ def main():
             surd.append(mean_run(z - pd.Series(z).rolling(70, center=True, min_periods=1).median().to_numpy()))
         p95d = float(np.percentile(surd, 95))
         print(f"WC3 raw lag-1 {px:.3f}; discrete surrogate 95th {p95d:.3f} (median {np.median(surd):.3f})")
+    comp = None
+    if "--composite" in sys.argv:
+        c = d[NEG].dropna().mean(axis=1).to_numpy(float)
+        pc, c95, cmed = discrete_p95(c, 1 / 7)
+        comp = (len(c), mean_run(detrend(c)), c95)
+        print(f"WC4 composite: {len(c)} beeps, lag-1 {pc:.3f}, mean run {comp[1]:.3f} vs discrete surrogate 95th {c95:.3f} "
+              f"(median {cmed:.3f}); rolling median range {np.ptp(c - detrend(c)):.3f}; BC {pg.bc(c):.3f}")
     print(f"WC1 BC {b:.3f} | WC2 lag-1 {phi:.3f}, mean run {obs:.3f} vs surrogate 95th {p95:.3f} "
           f"(median {np.median(sur):.3f})")
     OUT.write_text(f"""/-
@@ -105,7 +136,7 @@ def bc : Int := {round(1000 * b)}
 def lag1 : Int := {round(1000 * phi)}
 def meanRun : Int := {round(1000 * obs)}
 def surrogate95 : Int := {round(1000 * p95)}
-{f"/-- WC3 (registered in commit 20dd31c6): the discrete surrogates' 95th percentile. -/{chr(10)}def surrogate95d : Int := {round(1000 * p95d)}{chr(10)}" if p95d is not None else ""}
+{f"/-- WC3 (registered in commit 20dd31c6): the discrete surrogates' 95th percentile. -/{chr(10)}def surrogate95d : Int := {round(1000 * p95d)}{chr(10)}" if p95d is not None else ""}{f"/-- WC4 (registered in commit 3a039fcd): the negative-affect composite's beeps, mean run and discrete surrogates' 95th. -/{chr(10)}def composite : Nat × Int × Int := ({comp[0]}, {round(1000 * comp[1])}, {round(1000 * comp[2])}){chr(10)}" if comp is not None else ""}
 end TTLib.Books.ClinicalPsychology.EsmCapture
 """, encoding="utf-8", newline="\n")
     print("wrote", OUT)
