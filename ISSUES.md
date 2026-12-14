@@ -16620,8 +16620,8 @@ in real time in the browser. Steps, each its own commit and verdict:
       alpha 200 and ratio 8 (both upper bounds), G_ee 0 (lower). Sheet: 9.50 Hz, 159 ms, DFA 0.601. MD3 HOLDS; MD1, MD2
       REFUTED. Diagnostic (labelled): the fit's analytic FWHM 2.09 Hz (152 ms) against 1.29 measured: the fit, at its
       bounds, cannot draw the line. Next (to register): the bounds widened (alpha, ratio), or the model's limit shown.
-      NOTE (14 Dec 07:3x, Copilot; a secondary source, to verify against Rowe, Robinson and Rennie 2004's table, J Theor
-      Biol, doi 10.1016/j.jtbi.2004.07.004 to check): the Lefebvre lab's notes on Robinson's model give physiological
+      NOTE (14 Dec 07:2x, Copilot; a secondary source, to verify against Rowe, Robinson and Rennie 2004's table, J Theor
+      Biol 231:413-433, doi 10.1016/j.jtbi.2004.07.004, checked on Crossref): the Lefebvre lab's notes on Robinson's model give physiological
       ranges alpha 35-150 /s, beta/alpha 1-8, t0 60-100 ms. Our fit allows alpha to 200 (past them) and the ratio to 8
       (their limit): the medoid's fit already left physiology on alpha and still drew the line too wide. If the table
       confirms, the narrow alpha line is beyond the model's physiological reach, not a matter of tight bounds.
