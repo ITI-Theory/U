@@ -16217,6 +16217,9 @@ in real time in the browser. Steps, each its own commit and verdict:
       kappa, W6's recall (M = 6, cold, 100 cues with 30% flipped, seed 101) is at least 90 of 100 (if no kappa meets M1,
       M2 fails). Script books/T-Theory/neuroscience/sheet_fold_band.py, run detached (bld/workingmodel/foldband.log),
       writes TTLib/Books/Neuroscience/MemoryFoldBand.lean; judge MemoryFoldBandJudge.lean. CPU only.
+      (14 Dec 02:2x, Copilot) Judged: kappa 10 persists no, peak yes (9.39 Hz); 12 persists yes, peak yes (9.75 Hz);
+      14 persists yes, peak no. M1 HOLDS (12); M2 REFUTED (W6 at 12: 64/100). A knife-edge. Next: a fold with parcels
+      of equal area, run at the band's strength (uneven parcels vs the coarse mesh). Book: two paragraphs after 4b.
       (13 Dec 18:4x, Copilot) Judged (ModesJudge.lean): W9' HOLDS (404 ms a simulated second, the field rebuilt at
       24,960 vertices 60 times; on the CPU); B2' HOLDS (10.25 Hz, 0.18 from 10.07); B1' REFUTED (0.084 dec over 60 s).
       Diagnostic after the verdict, labelled so: the bar was W8's, set for 180 s; 60 s of Welch's average scatters by
