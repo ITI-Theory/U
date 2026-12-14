@@ -16532,6 +16532,13 @@ in real time in the browser. Steps, each its own commit and verdict:
       beta 1037, t0 87.1 ms. Diagnostic (labelled): the median parameters' analytic spectrum is 3.01 Hz wide (106 ms):
       the parameter-wise median falls off the narrow-line balance. Next (to register): the typical brain as the medoid
       fit (nearest the population's measured medians) or averaged in measured space.
+      REGISTERED (14 Dec 06:2x, Copilot, after P1-P4 and because of them; nothing computed). The medoid typical brain:
+      among the 42 Sheffield recordings with a peak, the one minimising the sum over line memory (LinewidthSheffield),
+      amplitude DFA (SheffieldDfa) and peak of |value - median| / IQR (numpy percentiles 25, 50, 75); its peak-weighted
+      fit (as peak_weighted.wfit); the flat sheet with those parameters, simulated and measured as sheffield_brain.py.
+      MD1 its line memory, MD2 its amplitude DFA, MD3 its alpha peak each within the Sheffield interquartile range
+      (179-342 ms; 0.679-0.813; 9.05-10.62 Hz, as SheffieldModelJudge's rule). Unstable refutes all.
+      neuroscience/medoid_brain.py writes TTLib/Books/Neuroscience/MedoidBrain.lean; judged in LoopLinewidthJudge.lean.
       REGISTERED (14 Dec 03:0x, Copilot, after 4e and because of it). Step 4f, the finer fold: 4d's code and rules
       (vertex-mean parcels), the fold remeshed by the same ACVD steps to 4,096 vertices (256 parcels, cached
       bld/workingmodel/fold-memory-4096.npz), dt by the same rule; kappa in {8, 10, 12, 14, 16}. F1: at two or more
