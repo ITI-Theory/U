@@ -11245,7 +11245,7 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       norm rules fired too early and could not backtrack; Monotone now stays folded behind unsafe intro rules, the
       memory lemmas read before simp rewrites 1/2). The 10th (the gap's sign below the threshold) stays a hand proof.
       The nine compile in Tools/ShapesCensus.lean; aesopScore (0, 6, 9). FM chapter updated.
-      (14 Dec 12:5x, Copilot) (9) batches 1-2: 44 of 81 held (was 7). Batch 1, links to Lean that already states the
+      (14 Dec 13:0x, Copilot) (9) batches 1-2: 44 of 81 held (was 7). Batch 1, links to Lean that already states the
       equation (12): conscious-threshold (P1.Perceived), escape-probability (P9.warmer_escapes), level-dyad (Locking),
       eleven-parts (MTheory11D), hopfield-spins (Hopfield.energy), softmax-limit (P13, P11), the three limbic
       (LimbicHopfield), developmental-blend (P6.blend), winding-number (the lattice form), body-neural-field
