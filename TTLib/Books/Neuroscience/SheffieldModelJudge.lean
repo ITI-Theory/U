@@ -10,6 +10,7 @@ import TTLib.Books.Neuroscience.LinewidthJudge
 import TTLib.Books.Neuroscience.LinewidthSheffield
 import TTLib.Books.PsychiatryASD.EiSlope
 import TTLib.Books.Neuroscience.SheffieldDfa
+import TTLib.Books.Neuroscience.SheffieldBrain
 
 /-!
 # Neuroscience: the working model's typical brain against a second population, judged (ISS-180)
@@ -27,6 +28,7 @@ opaque sheetObs : WorkingModel.Sheet
 opaque peopleObs : List Linewidth.Subject
 opaque slopesObs : List Books.PsychiatryASD.EiSlope.Subject
 opaque dfaObs : List Int
+opaque fitted : Int × Int × Int × Int
 
 /-- The records, as the scripts wrote them. -/
 class Recorded : Prop where
@@ -34,6 +36,7 @@ class Recorded : Prop where
   people : peopleObs = LinewidthSheffield.subjects
   slopes : slopesObs = Books.PsychiatryASD.EiSlope.subjects
   dfa : dfaObs = SheffieldDfa.dfa
+  fit : fitted = (SheffieldBrain.peak, SheffieldBrain.tauM, SheffieldBrain.chi, SheffieldBrain.dfa)
 
 def sorted (l : List Int) : List Int := l.insertionSort (· ≤ ·)
 def inRange (x : Int) (l : List Int) : Bool := decide ((sorted l).headD 0 ≤ x ∧ x ≤ (sorted l).getLastD 0)
@@ -115,5 +118,45 @@ def cQ5 : Claim where
 
 set_option maxRecDepth 20000 in
 instance : Refutation cQ5 := .ofDenial fun {h} => by rw [h.sheet, h.dfa]; decide
+
+def cF1 : Claim where
+  id := "Neuroscience.f1-fitted-memory-iqr"
+  text := "Registered F1: the typical brain built from the Sheffield fits' median parameters has its line memory within the \
+    Sheffield adults' interquartile range."
+  statement := ∀ [Recorded], inIqr fitted.2.1 (taus peopleObs) = true
+  denial := ∀ [Recorded], ¬ inIqr fitted.2.1 (taus peopleObs) = true
+
+set_option maxRecDepth 20000 in
+instance : Refutation cF1 := .ofDenial fun {h} => by rw [h.fit, h.people]; decide
+
+def cF2 : Claim where
+  id := "Neuroscience.f2-fitted-slope-iqr"
+  text := "Registered F2: the typical brain built from the Sheffield fits' median parameters has its background slope within the \
+    Sheffield adults' interquartile range."
+  statement := ∀ [Recorded], inIqr fitted.2.2.1 (chis slopesObs) = true
+  denial := ∀ [Recorded], ¬ inIqr fitted.2.2.1 (chis slopesObs) = true
+
+set_option maxRecDepth 20000 in
+instance : Refutation cF2 := .ofDenial fun {h} => by rw [h.fit, h.slopes]; decide
+
+def cF3 : Claim where
+  id := "Neuroscience.f3-fitted-dfa-iqr"
+  text := "Registered F3: the typical brain built from the Sheffield fits' median parameters has its DFA exponent within the \
+    Sheffield adults' interquartile range."
+  statement := ∀ [Recorded], inIqr fitted.2.2.2 (dfaObs) = true
+  denial := ∀ [Recorded], ¬ inIqr fitted.2.2.2 (dfaObs) = true
+
+set_option maxRecDepth 20000 in
+instance : Refutation cF3 := .ofDenial fun {h} => by rw [h.fit, h.dfa]; decide
+
+def cF4 : Claim where
+  id := "Neuroscience.f4-fitted-peak-iqr"
+  text := "Registered F4: the typical brain built from the Sheffield fits' median parameters has its alpha peak within the \
+    Sheffield adults' interquartile range."
+  statement := ∀ [Recorded], inIqr fitted.1 (peaks peopleObs) = true
+  denial := ∀ [Recorded], ¬ inIqr fitted.1 (peaks peopleObs) = true
+
+set_option maxRecDepth 20000 in
+instance : Witness cF4 := .of fun {h} => by rw [h.fit, h.people]; decide
 
 end TTLib.Books.Neuroscience.SheffieldModelJudge
