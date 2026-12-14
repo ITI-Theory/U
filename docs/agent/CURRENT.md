@@ -23,6 +23,17 @@ the other working documents are listed in [docs/agent/README.md](README.md).
 - Running: 4f (PID 19280, bld/workingmodel/foldfine.log; kappa 8 and 10 done, three more and W6 into late morning);
   when MemoryFoldFine.lean appears, judge F1/F2 in MemoryFoldBandJudge as E1/E2 and wire.
 
+## 14 Dec morning (10:0x-11:1x, with the author)
+
+- READY for the author's reading: Philosophy, Physics, Geophysics, Complex Systems (H-AL re-check 3, three wordings
+  fixed) and Formal Mathematics (re-check 3, one stale sentence). Next to 30k: Neuroscience, Computer Science (then 7
+  of 15, the hard half); then the softer books one at a time.
+- ISS-141 SHAPES (the author's idea, 10:1x): TTLib reading itself. Core/Shapes.lean (Tipping, Deepening,
+  MonotoneAlong, ExactPotential), Theories/Shapes.lean (7 placements), Tools/ShapesCensus.lean (`lake env lean
+  TTLib/Tools/ShapesCensus.lean`); FM "The Library Reading Itself"; the 30 future domains ranked (Gateway, "Where
+  next": public health first; 20 of 30 need onset or hysteresis). Next for SHAPES: the Onset and Hysteresis shapes.
+- 4f judged: F1 holds (a band at kappa 12 and 14), F2 refuted (64/100, the parcel network's own figure).
+
 ## Now (12-13 Dec 2026, the evening past midnight: three books ready, the flock renormalised twice, CSFT taken at its word, one golden source)
 
 - **13 Dec 01:3x-03:0x (the author logged in to NotebookLM; three lanes: builds, writing, reviews):**
