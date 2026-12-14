@@ -16096,6 +16096,17 @@ as for every document. One book first, read by the author, then the rest.
       Judged (14 Dec 22:1x, RightsInvariantJudge.lean, kernel; blind): K1 HOLDS (added 441, removed 147); K2 HOLDS
       narrowly (1,608 of 1,749 kept, 91.9%); K3 HOLDS (removal 6 of 18,101 at amendment, 141 of 1,749 at replacement,
       ~240x). Book: "Rights as invariants, tested"; the conclusion updated.
+- [ ] PPE: HISTORY AS A SLOW VARIABLE, REGISTERED (14 Dec 22:5x, Copilot, before the data are downloaded; H-AL's PPE
+      expert review, q3, named path dependence (Acemoglu, Johnson and Robinson) as missing; the author's "history can be
+      negative"). Data: Acemoglu, Johnson and Robinson (2001), maketable4 (the authors' archive), the base sample
+      (baseco = 1, 64 former colonies): log settler mortality (logem4) and average protection against expropriation
+      1985-95 (avexpr); WGI 2026 Rule of Law, the latest year (bld/data/wgi), matched by ISO3 code (AJR's shortnam).
+      Known (disclosed): AJR's negative relation between mortality and expropriation protection is their published
+      first stage; the settler mortality figures are contested (Albouy 2012). S1 (check): Spearman(logem4, avexpr) below
+      -0.4. S2 (risky): Spearman(logem4, Rule of Law in the latest year) below -0.4, thirty years after AJR's measure.
+      S3 (the slow variable): history's hold has not faded: |Spearman with the latest Rule of Law| is at least
+      |Spearman with avexpr| - 0.1. Script books/T-Theory/ppe/colonial_history.py writes
+      TTLib/Books/PPE/ColonialHistory.lean; judged in ColonialHistoryJudge.lean.
 - [ ] PPE: TRUST ON TWO TIMESCALES, REGISTERED (14 Dec 22:4x, Copilot, before the trust data are downloaded; the
       author's "is broken trust harder to repair?" and "history can be negative"; Law's H1-H3 and T4 found shocks
       recovering in expert ratings and professions' levels). Prediction: after a betrayal, experts' ratings of a
