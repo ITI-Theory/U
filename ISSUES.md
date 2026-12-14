@@ -15261,6 +15261,15 @@ as for every document. One book first, read by the author, then the rest.
       0%; hot 100%). Caveat: the registered update subtracts a fixed amount per reactivation (the original overwritten
       past zero after ten); a proportional rule to register next. Sources verified on Crossref (Monfils 2009, Schiller
       2010, Bouton 2004). Book: "Memory reconsolidation, extinction, and kernel change", three paragraphs and a ledger row.
+      REGISTERED (14 Dec 04:1x, Copilot, after R1-R4 and because of their caveat; nothing computed). The proportional
+      update: the same network, seeds, fading and test, the update arm's ten reactivations each moving a fraction rho
+      = 0.2 of the fear memory's remaining weight to F' (W <- W - rho w_k F F^T / N + rho w_k F' F'^T / N, w_k the fear
+      memory's weight before the k-th, starting 2): the fear memory keeps 2 x 0.8^10 = 0.21, never negative. R5 (the
+      update still blocks the return): after fading, fear returns in at most 20%. R7 ("remembered but softer", what the
+      EMDR window's W3 could not find): after fading, cued with the full fear memory F (cue and alarm), the network
+      rests within overlap 0.9 of F in at least 90% of 50 trials (the memory recallable when fully reinstated, not
+      when only the situation is met). fear_return.py --proportional adds the two to FearReturn.lean as conditions
+      "updatePropLater" and "fearRecalledProp"; judged in FearReturnJudge.lean.
       Polyvagal (the author, 21:4x: "it is popular for a reason: its plausible and there isnt really anything else ...
       debated ... but useful ... i am positive about it, but with the obv restrictions"; he mentions a version "2"):
       the book positive about its clinical usefulness and plain about the contested physiology (Grossman 2023 and
