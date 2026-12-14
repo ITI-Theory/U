@@ -16215,6 +16215,11 @@ as for every document. One book first, read by the author, then the rest.
       NIC VEN YEM; same year 3; after 9; never 3); W2 REFUTED (legislative first in 6 of 21; same 7; after 7);
       W3 HOLDS (10 of 16) but 8 of the 10 because judicial constraints never rose by 0.1 (only MDV, SYC truly
       index-first). Book: "Do the walls fall first?".
+    - PPE proof section "Mixed populations and the tipping point" (15 Dec 00:4x, from H-AL q4's heterogeneous public
+      goods chapter): TTLib/Theories/PublicGoodsMix.lean, kernel: free riders plus linear conditional cooperators
+      contract to one floor, lower with more free riders; threshold cooperators give a second rest point iff their
+      share reaches the threshold. Illustration only (numbers already seen): factor ~0.48 from C1's median and C2's 7%.
+      Testable next (not registered): fit step against line per subject on Herrmann's and Wang's data.
 - [ ] PPE: CONDITIONAL COOPERATION AS A CONTRACTION, REGISTERED (14 Dec 22:5x, Copilot, before any response slope is
       computed; H-AL's PPE expert review, q3: Fischbacher, Gaechter and Fehr 2001's conditional cooperators). The
       model: a linear response s' = a + b s with 0 <= b < 1 is a contraction to one fixed point (one basin; proved in the
