@@ -16079,6 +16079,17 @@ as for every document. One book first, read by the author, then the rest.
       territories without a WGI entry), reported. Judged (14 Dec 22:0x, PrisonOrderJudge.lean, kernel; blind): W1 HOLDS
       (27 to over 500 among 36); W2 HOLDS (rho about -0.64); W3 HOLDS (rho about 0.13 over 198). The US's latest Rule
       of Law 0.79 keeps it out of the strong group (542). Book: "Two ways to keep order".
+- [ ] Law: RIGHTS AS INVARIANTS, REGISTERED (14 Dec 22:1x, Copilot, before the data are downloaded; the volume's own
+      thesis, H-AL's golden nugget). Data: Comparative Constitutions Project, Characteristics of National Constitutions
+      (the newest release on its download page; Elkins and Ginsburg), country-years with the constitution in force.
+      Rights: ten, identified from the codebook by their descriptions before any value is read: expression, religion,
+      assembly, association, privacy, prohibition of torture, equality before the law, life, fair trial, property; a
+      right is present when coded present (the codebook's "yes"). Events: a new constitution (replacement) or an
+      amendment, as the data's event coding gives them. K1 (check): over all events, additions of these rights outnumber
+      removals. K2 (risky, the invariant): when a constitution is replaced, at least 90 per cent of these rights present
+      just before are present just after. K3 (the discontinuity): per right exposed, removal is more frequent at a
+      replacement than at an amendment. Script books/T-Theory/law/rights_invariant.py writes
+      TTLib/Books/Law/RightsInvariant.lean; judged in RightsInvariantJudge.lean.
 - [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
