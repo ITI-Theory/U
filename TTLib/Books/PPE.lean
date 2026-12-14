@@ -9,6 +9,7 @@ import TTLib.Papers.P4
 import TTLib.Papers.P7
 import TTLib.Books.Economics
 import TTLib.Books.PPE.LegitimacyJudge
+import TTLib.Books.PPE.TwoTimescalesJudge
 import TTLib.Theories.SocialChoice
 import TTLib.Theories.DecidableStats
 import TTLib.Books.PPE.PublicGoodsJudge
@@ -197,6 +198,9 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Theories.SocialChoice.cDropsOrdinalIIA),
    ([kernelVerified], Theories.SocialChoice.cCUC),
    ([empiricalResult], LegitimacyJudge.cL2),
+   ([empiricalResult], TwoTimescalesJudge.cD1),
+   ([empiricalResult], TwoTimescalesJudge.cD2),
+   ([empiricalResult], TwoTimescalesJudge.cD3),
    ([kernelVerified], Theories.DecidableStats.cCorr),
    ([empiricalResult], PublicGoodsJudge.cT1),
    ([empiricalResult], PublicGoodsJudge.cG1),

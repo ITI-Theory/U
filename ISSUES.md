@@ -16096,7 +16096,7 @@ as for every document. One book first, read by the author, then the rest.
       Judged (14 Dec 22:1x, RightsInvariantJudge.lean, kernel; blind): K1 HOLDS (added 441, removed 147); K2 HOLDS
       narrowly (1,608 of 1,749 kept, 91.9%); K3 HOLDS (removal 6 of 18,101 at amendment, 141 of 1,749 at replacement,
       ~240x). Book: "Rights as invariants, tested"; the conclusion updated.
-- [ ] PPE: TRUST ON TWO TIMESCALES, REGISTERED (14 Dec 22:3x, Copilot, before the trust data are downloaded; the
+- [ ] PPE: TRUST ON TWO TIMESCALES, REGISTERED (14 Dec 22:4x, Copilot, before the trust data are downloaded; the
       author's "is broken trust harder to repair?" and "history can be negative"; Law's H1-H3 and T4 found shocks
       recovering in expert ratings and professions' levels). Prediction: after a betrayal, experts' ratings of a
       government recover faster than citizens' own trust in it. Data: citizens' confidence in national government
@@ -16111,6 +16111,11 @@ as for every document. One book first, read by the author, then the rest.
       by 2019 than citizens' trust did. D3: on average over those countries, citizens' trust regained less than half
       of its fall by 2019. Script books/T-Theory/ppe/two_timescales.py writes TTLib/Books/PPE/TwoTimescales.lean; judged
       in TwoTimescalesJudge.lean.
+      Judged (14 Dec 22:4x, TwoTimescalesJudge.lean, kernel; blind): 5 countries with both series (Cyprus none,
+      Iceland no 2007). D1 HOLDS (4 of 5 fell >= 10 points); D2 HOLDS on 3 (Greece 29% v experts 63%, Spain 14% v 92%;
+      Ireland the exception, 88% v 66%); D3 HOLDS narrowly (44%). Diagnostic after the verdicts: in Portugal and Italy
+      the experts' rating rose while citizens' trust fell (Portugal 45 -> 21): a crisis of trust without one of
+      governance. A lead on three countries. Book: "Trust on two timescales".
 - [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
