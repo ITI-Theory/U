@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-ppe.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-ppe" "[T]-Theory: PPE" document "BOOK-ppe"
-  source "books/T-Theory/ppe/book-ppe.md" frozen "ffb6eaf9" blob "d72c8b012d6f9b37fb4348bf97abb74f427c86f2"
+  source "books/T-Theory/ppe/book-ppe.md" frozen "0d915c9a" blob "dca1674e05e3e2d9566899d573964584a32fa417"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-ppe.yaml"
 
   claim PPE1
@@ -27,35 +27,35 @@ affidavit "ttheory-ppe" "[T]-Theory: PPE" document "BOOK-ppe"
     disposition "none"
 
   claim PPE4
-    quote "A PPE mapping should pass five checks before it is treated as co-identification. First, the type signature must match: variables, domains, codomains, constraints, symmetry, boundary conditions, and admissible transformations. Second, the imported theorem must depend only on the shared structure, not on source-domain features absent from the target. Third, the target-domain interpretation must be stated separately. Fourth, failure conditions must be registered. Fifth, the evidence label must follow the weakest link: a Lean theorem about a definition does not become an empirical theorem about markets or rights merely because the same word appears in prose." lines [322] kind internalCount
+    quote "A PPE mapping should pass five checks before it is treated as co-identification. First, the type signature must match: variables, domains, codomains, constraints, symmetry, boundary conditions, and admissible transformations. Second, the imported theorem must depend only on the shared structure, not on source-domain features absent from the target. Third, the target-domain interpretation must be stated separately. Fourth, failure conditions must be registered. Fifth, the evidence label must follow the weakest link: a Lean theorem about a definition does not become an empirical theorem about markets or rights merely because the same word appears in prose." lines [330] kind internalCount
     finding "the co-identification checklist states five checks before treating a PPE mapping as co-identification"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "5"]
     disposition "none"
 
   claim PPE5
-    quote "The PPE synthesis should therefore distinguish four layers of social evaluation. The first layer is *choice*: what do persons or groups select under given conditions? The second is *welfare*: how well do those choices and conditions support lives going well? The third is *rights*: what may not be traded away by aggregate improvement? The fourth is *legitimacy*: how are collective decisions authorised, contested, and revised? A field diagram can display interactions among the layers. It cannot compress them into one number without losing the reason PPE exists." lines [511] kind internalCount
+    quote "The PPE synthesis should therefore distinguish four layers of social evaluation. The first layer is *choice*: what do persons or groups select under given conditions? The second is *welfare*: how well do those choices and conditions support lives going well? The third is *rights*: what may not be traded away by aggregate improvement? The fourth is *legitimacy*: how are collective decisions authorised, contested, and revised? A field diagram can display interactions among the layers. It cannot compress them into one number without losing the reason PPE exists." lines [519] kind internalCount
     finding "the social-evaluation synthesis distinguishes four layers: choice, welfare, legitimacy/authority, and rights/constraints"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "4"]
     disposition "none"
 
   claim PPE6
-    quote "The first seminar would introduce landscapes. Students would learn basins, barriers, gradients, temperature, noise, source terms, and hysteresis through ordinary examples: habits, queues, traffic norms, savings, voting, and institutional trust. The evidence label would be `interpretive`: these are analogies that organise thought. The task would be to identify where the analogy breaks." lines [533, 535, 537, 539, 541, 543, 545] kind internalCount
+    quote "The first seminar would introduce landscapes. Students would learn basins, barriers, gradients, temperature, noise, source terms, and hysteresis through ordinary examples: habits, queues, traffic norms, savings, voting, and institutional trust. The evidence label would be `interpretive`: these are analogies that organise thought. The task would be to identify where the analogy breaks." lines [541, 543, 545, 547, 549, 551, 553] kind internalCount
     finding "the course outline enumerates seven seminars"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "1", "1", "7"]
     disposition "none"
 
   claim PPE7
-    quote "The last task before closing is to say clearly how this PPE volume could be wrong. A programme that travels across mind, market, and mandate needs safeguards stronger than elegance. The first safeguard is domain sovereignty. Philosophical concepts are not waiting to be translated into physics; political concepts are not merely social mechanics; economic concepts are not psychological metaphors. Each has its own success conditions. A translation is worthwhile only if it preserves those conditions while adding clarity." lines [565, 567, 569, 571, 573] kind internalCount
+    quote "The last task before closing is to say clearly how this PPE volume could be wrong. A programme that travels across mind, market, and mandate needs safeguards stronger than elegance. The first safeguard is domain sovereignty. Philosophical concepts are not waiting to be translated into physics; political concepts are not merely social mechanics; economic concepts are not psychological metaphors. Each has its own success conditions. A translation is worthwhile only if it preserves those conditions while adding clarity." lines [573, 575, 577, 579, 581] kind internalCount
     finding "the safeguards section enumerates five safeguards"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "5"]
     disposition "none"
 
   claim PPE8
-    quote "| No real `sorry` remains in the programme's own Lean (five were closed in {{When no-real-sorry}}); axioms remain, so no global \"everything is proved\" claim is made. |" lines [679] kind ledger
+    quote "| No real `sorry` remains in the programme's own Lean (five were closed in {{When no-real-sorry}}); axioms remain, so no global \"everything is proved\" claim is made. |" lines [687] kind ledger
     finding "true: count_sorries.py and the Lean export (towers.json) count 0; the axioms remain, as the row says Since 10 Dec the date cites TTLib's history (no-real-sorry)."
     consistent label kernelVerified
     ledger "bld/sherlock/towers.json"
