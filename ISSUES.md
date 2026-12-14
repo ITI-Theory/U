@@ -15704,6 +15704,16 @@ as for every document. One book first, read by the author, then the rest.
       (labelled): quartiles 0.885/1.181/1.325 vs 0.879/1.111/1.432; AUC 0.511, Mann-Whitney p 0.905: no group
       difference. Ages are not in the released files: the promised age adjustment cannot be done. Book: "Excitation
       and inhibition, tested" (no difference, not deficit).
+      REGISTERED (14 Dec 05:4x, Copilot, after X1-X3; the pooled Sheffield line memory and DFA values seen in
+      LinewidthSheffield.lean and SheffieldDfa.lean, their split by group not looked at). The narrow tongue as a
+      narrow line. The book's Arnold-tongue account says autistic coupling has a narrower locking range; by Adler's
+      rule the range is about (omega0/2Q) x the injection ratio, so at like coupling a narrower tongue is a higher Q, a
+      narrower alpha line and a longer line memory tau_m; its high-beta account (deeper wells) says more persistence, a
+      higher amplitude DFA. Groups from each file's setname (ASD.., P..), joined to the existing records (no new
+      signal processing). N1: the autistic group's median tau_m exceeds the neurotypical group's. N2: its median DFA
+      exceeds theirs. N3: tau_m's rank AUC (autistic above neurotypical; ties half) is at least 0.60. N4: the same for
+      DFA. A null (as X) refutes all four. sheffield_groups.py writes TTLib/Books/PsychiatryASD/LineGroups.lean;
+      judged in LineGroupsJudge.lean.
 - [ ] Neuroscience (from 13 Dec 02:3x; 12,200 own words, five Reading stubs). The chat sweep: 11 pending threads (session
       file book-sweep-cs-neuro2.txt; private).
       REGISTERED (13 Dec 02:4x, Copilot, before any code is written or any data downloaded; the author, 02:31: "go go go").
