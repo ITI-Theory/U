@@ -8,6 +8,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import TTLib.Core.Claims
 
 /-!
@@ -77,18 +78,75 @@ theorem delay_boundary (V' θ ω τ : ℝ) (hs : 0 < Real.sin (θ / 2)) (hmod : 
   rw [hmod] at hph
   linarith
 
+section
+open Complex
+
+/-- e^{i theta} - 1 = 2 i sin(theta/2) e^{i theta/2}. -/
+theorem exp_sub_one_eq (θ : ℝ) :
+    exp (I * θ) - 1 = 2 * I * (Real.sin (θ / 2) : ℂ) * exp (I * (θ / 2 : ℝ)) := by
+  have hs : (Real.sin (θ / 2) : ℂ) = Complex.sin ((θ / 2 : ℝ) : ℂ) := by push_cast; rfl
+  rw [hs, Complex.sin]
+  have h2 : exp (I * θ) = exp (I * (θ / 2 : ℝ)) * exp (I * (θ / 2 : ℝ)) := by
+    rw [← Complex.exp_add]; congr 1; push_cast; ring
+  have h3 : exp (-((θ / 2 : ℝ) : ℂ) * I) * exp (I * (θ / 2 : ℝ)) = 1 := by
+    rw [← Complex.exp_add]; ring_nf; simp
+  rw [h2]
+  have h4 : ((θ / 2 : ℝ) : ℂ) * I = I * (θ / 2 : ℝ) := by ring
+  rw [h4]
+  linear_combination h3 + (exp (I * (θ / 2 : ℝ)) ^ 2 - exp (-((θ / 2 : ℝ) : ℂ) * I) * exp (I * (θ / 2 : ℝ))) * I_sq
+
+/-- The phase step: at the boundary, omega tau = theta/2 - 2 pi k for an integer k. -/
+theorem delay_boundary_phase (V' θ ω τ : ℝ) (hω : ω = 2 * V' * Real.sin (θ / 2)) (hω0 : ω ≠ 0)
+    (h : I * ω = V' * (exp (I * θ) - 1) * exp (-(I * ω * τ))) :
+    ∃ k : ℤ, ω * τ = θ / 2 - 2 * Real.pi * k := by
+  rw [exp_sub_one_eq] at h
+  have hE : (V' : ℂ) * (2 * I * (Real.sin (θ / 2) : ℂ) * exp (I * (θ / 2 : ℝ))) * exp (-(I * ω * τ)) =
+      I * ω * exp (I * ((θ / 2 - ω * τ : ℝ) : ℂ)) := by
+    have : I * ((θ / 2 - ω * τ : ℝ) : ℂ) = I * (θ / 2 : ℝ) + -(I * ω * τ) := by push_cast; ring
+    rw [this, Complex.exp_add, hω]; push_cast; ring
+  have h1 : I * ω * exp (I * ((θ / 2 - ω * τ : ℝ) : ℂ)) = I * ω := by rw [← hE, ← h]
+  have hI : I * (ω : ℂ) ≠ 0 := mul_ne_zero I_ne_zero (by exact_mod_cast hω0)
+  have h2 : exp (I * ((θ / 2 - ω * τ : ℝ) : ℂ)) = 1 := (mul_eq_left₀ hI).mp h1
+  obtain ⟨k, hk⟩ := Complex.exp_eq_one_iff.mp h2
+  refine ⟨k, ?_⟩
+  have := congrArg Complex.im hk
+  simp at this
+  linarith
+
+end
+
+/-- The whole boundary: every crossing has V' tau = (theta/2 + 2 pi m) / (2 sin(theta/2)) for a natural m, so the first
+(m = 0) is the criterion V' tau = theta / (4 sin(theta/2)) and no crossing comes earlier. -/
+theorem delay_boundary_full (V' θ ω τ : ℝ) (hV : 0 < V') (hω : 0 < ω) (hτ : 0 < τ) (hθ : 0 < θ)
+    (hθ2 : θ < 2 * Real.pi)
+    (h : Complex.I * ω = V' * (Complex.exp (Complex.I * θ) - 1) * Complex.exp (-(Complex.I * ω * τ))) :
+    ∃ m : ℕ, V' * τ = (θ / 2 + 2 * Real.pi * m) / (2 * Real.sin (θ / 2)) := by
+  have hmod := delay_boundary_modulus V' θ ω τ hV hω hθ hθ2 h
+  have hs : 0 < Real.sin (θ / 2) := Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
+  obtain ⟨k, hk⟩ := delay_boundary_phase V' θ ω τ hmod hω.ne' h
+  have hpos : 0 < ω * τ := mul_pos hω hτ
+  have hk0 : k ≤ 0 := by
+    by_contra hc
+    have h1 : (1 : ℝ) ≤ k := by exact_mod_cast (show (1 : ℤ) ≤ k by omega)
+    nlinarith [Real.pi_pos]
+  refine ⟨(-k).toNat, ?_⟩
+  have hm : (((-k).toNat : ℕ) : ℝ) = -(k : ℝ) := by
+    rw [show (((-k).toNat : ℕ) : ℝ) = (((-k).toNat : ℤ) : ℝ) by norm_cast, Int.toNat_of_nonneg (by omega)]
+    push_cast; ring
+  rw [hm, eq_div_iff (by positivity)]
+  rw [hmod] at hk
+  linarith
+
 def cDelay : Claim where
   id := "RingStability.delay-boundary"
-  text := "The delayed first-order ring's stability boundary: the modulus of its characteristic equation fixes \
-    omega = 2 V' sin(theta/2), and with the phase condition omega tau = theta/2 the criterion is V' tau = theta / \
-    (4 sin(theta/2)), used in the single-file reaction-time test. The phase condition itself is not proved here."
-  statement := ∀ (V' θ ω τ : ℝ), 0 < V' → 0 < ω → 0 < θ → θ < 2 * Real.pi →
+  text := "The delayed first-order ring's stability boundary, from its characteristic equation alone: every crossing \
+    has V' tau = (theta/2 + 2 pi m) / (2 sin(theta/2)) for a natural m, so the first is V' tau = theta / \
+    (4 sin(theta/2)), the criterion used in the single-file reaction-time test."
+  statement := ∀ (V' θ ω τ : ℝ), 0 < V' → 0 < ω → 0 < τ → 0 < θ → θ < 2 * Real.pi →
     Complex.I * ω = V' * (Complex.exp (Complex.I * θ) - 1) * Complex.exp (-(Complex.I * ω * τ)) →
-    ω * τ = θ / 2 → V' * τ = θ / (4 * Real.sin (θ / 2))
+    ∃ m : ℕ, V' * τ = (θ / 2 + 2 * Real.pi * m) / (2 * Real.sin (θ / 2))
 
-instance : Witness cDelay := .of fun V' θ ω τ hV hω hθ hθ2 h hph =>
-  delay_boundary V' θ ω τ (Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith))
-    (delay_boundary_modulus V' θ ω τ hV hω hθ hθ2 h) hph
+instance : Witness cDelay := .of delay_boundary_full
 
 def cBoundary : Claim where
   id := "RingStability.fvd-boundary"
