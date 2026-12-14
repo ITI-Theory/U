@@ -15345,6 +15345,18 @@ as for every document. One book first, read by the author, then the rest.
       (offence level 1-43 by criminal history I-VI; public domain) checked for parity, rank-ordering and spacing, and
       for the weight of prior record against desert's limit; the UK Sentencing Council's guidelines (Open Government
       Licence) a second; the licence of each checked first.
+- [ ] Computer Science: the cost of judging a law by its theory, REGISTERED (14 Dec 01:1x, Copilot, before any
+      code; one measurement known: the US table, n = 43 levels by 6, decided in ~10 s of `lake env lean`, imports
+      included). Synthetic monotone tables (levels n in {16, 32, 64, 128}, six categories, minimums strictly rising),
+      each written as a Lean file importing TTLib.Theories.Proportionality that decides (a) the theory's own predicate
+      `Ordinal` on the table as a `Scale (Fin n) (Fin 6)` by `decide +kernel` (all pairs: n^2 x 6), or (b) the adjacent
+      paraphrase (each level against the next: n x 6) by `decide +kernel`; and a baseline file (imports, a trivial
+      decide). Wall time of `lake env lean`, one process at a time, best of 2; cost = time - baseline. K1: (a)'s cost
+      grows as n^2: the least-squares slope of log cost on log n over the four sizes lies in [1.6, 2.4]. K2: (b)'s slope
+      lies in [0.6, 1.4]. K3: at n = 128, (b) is at least 10 times cheaper than (a). And a theorem, not a measurement:
+      the adjacent check implies `Ordinal` (so the cheap check decides the theory's predicate faithfully). Script
+      books/T-Theory/computer-science/decide_cost.py writes TTLib/Books/ComputerScience/DecideCost.lean; judge
+      DecideCostJudge.lean.
 - [ ] Law: von Hirsch's proportionality against a sentencing scale, REGISTERED (13 Dec 23:4x, Copilot, before the
       table is downloaded; the table's general shape known, as everyone's). The scale: the US Sentencing Commission's
       Sentencing Table (Guidelines Manual 2024, Ch. 5 Pt. A; public domain, a US government work): offence levels 1-43
