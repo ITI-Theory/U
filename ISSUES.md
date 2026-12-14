@@ -4113,7 +4113,7 @@ other work.
       Apache-2.0, one 17.6 KB file, no sorry). docs/LEAN.md says libraries are imported, never copied; TTLib's closure
       allows only Mathlib, Physlib, std. Choose: (a) a lake dependency, (b) vendor the file with its licence and
       header, (c) our own proof. Until then `SocialChoice.arrow` is open; the landscape-sum results are proved.
-- [ ] (ISS-176, PPE; 14 Dec 06:1x) DRYAD needs a login (ORCID) to download: open
+- [ ] (ISS-176, PPE; 14 Dec 06:0x) DRYAD needs a login (ORCID) to download: open
       https://datadryad.org/dataset/doi:10.5061/dryad.87301, log in, download HerrmannThoeniGaechter.zip (CC0, 578 KB)
       and its README into U/bld/data/herrmann/. Waiting on it: the registered test G1-G3 (public goods in groups of
       four), registered before any download.
@@ -15605,7 +15605,7 @@ as for every document. One book first, read by the author, then the rest.
       groups (in pairs it was 118 of 275). G2 (no basins in anonymous groups): in N, the groups' rounds 8-10 means have
       Sarle's bimodality coefficient at most 0.555 (pairs: 0.674). G3 (punishment makes basins): in P, above 0.555.
       ppe/public_goods_groups.py writes TTLib/Books/PPE/PublicGoodsGroups.lean; judged in PublicGoodsJudge.lean.
-      (14 Dec 06:1x) BLOCKED: Dryad's files need a login (an Anubis bot check, then "You must be logged in"); on the
+      (14 Dec 06:0x) BLOCKED: Dryad's files need a login (an Anubis bot check, then "You must be logged in"); on the
       desk (ISS-081). Nothing downloaded or read.
 - [ ] PPE, the kick-off (13 Dec 22:08, the author: "ppe is fine, looks like lawlean has two books already"). Defaults:
       (1) social choice in Lean: Arrow's theorem stated (Mathlib or ours) and the programme's claim that a well-being
