@@ -125,6 +125,12 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   predicate). Computer Science 21.8k (Compiling a Theory; the cost of judging, K4-K5 hold in-Lean). Neuroscience
   21.7k (4d: the fold's memory band is one step wide, recall 64/100). Next: CS and Neuro to 30k; H-AL re-checks of
   Complex Systems and Formal Mathematics; 4e (equal-area parcels).
+- **14 Dec 02:3x-04:0x:** NotebookLM's login expired (desk, ISS-081): the re-checks wait. Neuroscience: 4e (area
+  weighting changes nothing), 4f running detached (the fold at 4,096 vertices; bld/workingmodel/foldfine.log, hours);
+  the alpha line replicated on Sheffield's open EEG (peak and short memory replicate; the damped shape does not).
+  Psychiatry and ASD: E/I on the same data (no group difference). Computer Science: the judges' sort is Mathlib's;
+  medians in the kernel (S1-S3); Hopfield with chorale contours (repetition, not bias). Law: the UK grids (strictly
+  ordered; one culpability step = one harm step). Economics: stylised facts (hold) and precursors (no slowing down).
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
