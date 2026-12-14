@@ -22,6 +22,7 @@ import TTLib.Books.Law.CompasJudge
 import TTLib.Theories.ProofStandard
 import TTLib.Theories.ForwardLooking
 import TTLib.Books.Law.ForwardJudge
+import TTLib.Theories.Presumption
 
 /-!
 # Law · the Fractal Thesis's book
@@ -240,7 +241,9 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Theories.ForwardLooking.cIndependent),
    ([empiricalResult], ForwardJudge.cF1),
    ([empiricalResult], ForwardJudge.cF2),
-   ([empiricalResult], ForwardJudge.cF3)]
+   ([empiricalResult], ForwardJudge.cF3),
+   ([kernelVerified], Theories.Presumption.cBlinds),
+   ([kernelVerified], Theories.Presumption.cNumbers)]
 
 #labels ledger
 
