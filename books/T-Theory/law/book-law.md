@@ -396,7 +396,7 @@ Von Hirsch's account has a definite shape. Offences are ordered by seriousness (
 
 In the model (`TTLib.Theories.Proportionality`), a sentencing law is a *scale*: a function from an offence and a prior record to a severity, with a seriousness order on the offences. The requirements are properties of a scale. Three of von Hirsch's claims about how they relate are theorems about the theory, checked by the kernel `kernel-verified`:
 
-- rank-ordering brings parity with it: a scale that never punishes the more serious offence less punishes equally serious offences equally;
+- rank-ordering, read as "an offence no more serious is never punished more", brings parity with it: such a scale punishes equally serious offences equally (read strictly, as "the more serious is never punished less", it does not, and parity is a separate requirement, as von Hirsch lists it);
 - anchoring is free: pass every severity of an ordinally proportionate scale through any order-preserving map (double everything, add a year to everything, take square roots) and the result is still ordinally proportionate. The ordinal requirements cannot say how harsh the scale should be. Von Hirsch argued this; in the model it is a proof of a few lines;
 - progressive loss of mitigation bounds the record: once the discount is lost, no further conviction raises the sentence.
 
@@ -582,7 +582,7 @@ The next legal task is not another slogan but a pilot study. Choose one right, o
 | Institutional substrate matters: rights require carriers, procedures, funding, and enforcement. | `interpretive` | Physical Substrate reading; this volume |
 | A legal propagator could be estimated as institutional impulse response. | `open-hypothesis` | USF reading; this volume |
 | On the US Sentencing Table, rank-ordering holds (P1) and spacing holds: each offence level raises the first offender's minimum by 10-17%, a geometric scale (P2). | `empirical-result` | `Law.SentencingJudge` |
-| Rank-ordering brings parity; anchoring is free under any order-preserving re-scaling; progressive loss of mitigation bounds the record. | `kernel-verified` | `Theories.Proportionality` |
+| Rank-ordering read with ≤ brings parity; anchoring is free under any order-preserving re-scaling; progressive loss of mitigation bounds the record. | `kernel-verified` | `Theories.Proportionality` |
 | The US table gives prior record more weight than desert's limit: the worst record's minimum is above twice the first offender's at levels 15-22 (P3 refuted), and worth five to seven offence levels at every level tested (P4 refuted). | `empirical-result` | `Law.SentencingJudge` |
 | People rank the seriousness of offences much alike (the premise an ordinal scale needs). | `open-hypothesis` | `Theories.Proportionality` |
 

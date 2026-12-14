@@ -48,7 +48,8 @@ variable {O R : Type}
 def Parity (s : Scale O R) : Prop :=
   ∀ a b r, s.seriousness a = s.seriousness b → s.severity a r = s.severity b r
 
-/-- Rank-ordering: a more serious offence is never punished less severely, record held fixed. -/
+/-- Rank-ordering, read with `≤`: an offence no more serious is never punished more severely, record held fixed. (Read
+strictly, with `<`, it would not contain parity.) -/
 def RankOrdered (s : Scale O R) : Prop :=
   ∀ a b r, s.seriousness a ≤ s.seriousness b → s.severity a r ≤ s.severity b r
 
@@ -102,8 +103,8 @@ instance : Witness cAnchoring := .of fun s f hf h => anchoring_free s f hf h
 
 def cParity : Claim where
   id := "Proportionality.rank-gives-parity"
-  text := "Within the theory, rank-ordering brings parity with it: a scale that never punishes the more serious offence \
-    less punishes equally serious offences equally."
+  text := "Within the theory, rank-ordering read with ≤ (an offence no more serious is never punished more) brings \
+    parity with it: such a scale punishes equally serious offences equally. Read strictly it would not."
   statement := ∀ s : Scale Nat Nat, Ordinal s → Parity s
 
 instance : Witness cParity := .of fun s h => ordinal_parity s h
