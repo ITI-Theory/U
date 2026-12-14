@@ -358,6 +358,14 @@ by name rather than fixing it quietly: the ICS chart had two slips (GeoTimeQueri
 Film's copies a strict condition the prose does not have (ScoreChecks `conditions_hold_but_one`). Keep the licence
 on the generated file (CC BY 4.0 for NextKB and the ICS chart). A score that is an estimate stays marked unattested.
 
+Dryad (datadryad.org) needs a login and has a bot check (Anubis) on its download links. The author logs in with ORCID
+in a shared browser tab (the "Choose a partner" page that follows is for depositing; skip it). A fetch or a click from
+Playwright does not give the file, but `page.goto('https://datadryad.org/downloads/file_stream/<id>')` passes the check
+and redirects to a signed S3 link, valid a day, shown in the page's failed requests. `curl.exe -L -o <file> "<link>"`
+then downloads it into `bld/data/<name>/`; never commit the link. Check the size against the page's. Before any result,
+check the group key: a dataset's "group" column may be a matching group (Herrmann et al.'s `mgroupid`) and a session may
+be split across two ids.
+
 ## files: write files safely on Windows
 
 Write text with LF endings: Python `open(..., "w", encoding="utf-8", newline="\n")` (a PowerShell here-string piped
