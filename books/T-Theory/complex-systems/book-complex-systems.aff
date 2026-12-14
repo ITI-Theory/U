@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-complex-systems.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-complex-systems" "[T]-Theory: Complex Systems" document "BOOK-complex-systems"
-  source "books/T-Theory/complex-systems/book-complex-systems.md" frozen "6949ae1a" blob "2307bfa4a5de69a231247adfcebeff8cebee6884"
+  source "books/T-Theory/complex-systems/book-complex-systems.md" frozen "132719b1" blob "5030c3267789dedbc3853e1fd86d3fb0818e3059"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-complex-systems.yaml"
 
   claim X1
