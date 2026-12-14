@@ -16057,6 +16057,10 @@ as for every document. One book first, read by the author, then the rest.
       smaller in the oldest band than in the youngest. A3: age can outweigh record: the oldest band's heaviest-record
       rate is below the youngest band's lightest-record rate. Groups under 50 people reported and kept. Script
       books/T-Theory/law/age_record.py writes TTLib/Books/Law/AgeRecord.lean; judged in AgeRecordJudge.lean.
+      Judged (14 Dec 21:4x, AgeRecordJudge.lean, kernel; blind, sizes printed first; the youngest heaviest group 17
+      people, kept): A1 HOLDS (72 -> 42 per cent); A2 REFUTED, reversed (heaviest/lightest 1.5 at 18-22 rising every
+      band to 3.2 at 48+); A3 HOLDS (57 < 61). Moffitt's adolescence-limited v life-course-persistent shape. Book: "Age
+      against record".
 - [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
