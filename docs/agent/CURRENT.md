@@ -6,33 +6,25 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Morning handover (14 Dec 07:2x, the overnight run's end; details in the dated bullets below and in ISSUES)
+## Evening handover (14 Dec 19:3x; details in ISSUES, ISS-176 and ISS-141)
 
-- Every test registered before it was run and judged by the Lean kernel; all pushed. Words: Complex Systems and Formal
-  Mathematics 30k+; Neuroscience 24.5k; Computer Science 23.5k; Law 20.0k; Clinical Psychology 19.5k; Social
-  Science 19.3k; Psychiatry and ASD 18.9k; Economics 18.8k; PPE 18.7k; Music and Arts 18.6k; Gateway 12.8k.
-- Since 05:00: the lost memory in the typical brain traced to the fit, the parameter medians and the model's
-  range (ISS-180 F, L, P, MD); Hopfield on distinct chorales (H4, H5); ASD's narrow tongue (N1-N4 refuted, the other
-  way); memory as the basin's depth (C1-C3 hold; a Condorcet theorem in Conventions.lean); one person's daily life
-  against the well claim (WC1-WC4 refuted); correlation before market falls (K1, K2 hold); groups of four (G1, G3
-  hold); whose clock? (the rater's: R2, R3 hold).
-- For the author: (1) NotebookLM login (H-AL re-checks of Complex Systems and Formal Mathematics wait); (2) Dryad
-  login for Herrmann et al. (a replication of G1-G3); (3) Arrow's theorem: import, vendor or prove; (4) the loop's
-  bounds (are LO/HI physiological? a lead says alpha 35-150 /s); (5) Law's next grid needs a source not already
-  seen (Kansas and North Carolina leaked through search snippets).
-- Running: 4f (PID 19280, bld/workingmodel/foldfine.log; kappa 8 and 10 done, three more and W6 into late morning);
-  when MemoryFoldFine.lean appears, judge F1/F2 in MemoryFoldBandJudge as E1/E2 and wire.
-
-## 14 Dec morning (10:0x-11:1x, with the author)
-
-- READY for the author's reading: Philosophy, Physics, Geophysics, Complex Systems (H-AL re-check 3, three wordings
-  fixed) and Formal Mathematics (re-check 3, one stale sentence). Next to 30k: Neuroscience, Computer Science (then 7
-  of 15, the hard half); then the softer books one at a time.
-- ISS-141 SHAPES (the author's idea, 10:1x): TTLib reading itself. Core/Shapes.lean (Tipping, Deepening,
-  MonotoneAlong, ExactPotential), Theories/Shapes.lean (7 placements), Tools/ShapesCensus.lean (`lake env lean
-  TTLib/Tools/ShapesCensus.lean`); FM "The Library Reading Itself"; the 30 future domains ranked (Gateway, "Where
-  next": public health first; 20 of 30 need onset or hysteresis). Next for SHAPES: the Onset and Hysteresis shapes.
-- 4f judged: F1 holds (a band at kappa 12 and 14), F2 refuted (64/100, the parcel network's own figure).
+- 30k+: Philosophy, Physics, Geophysics, Complex Systems, Formal Mathematics (READY after H-AL re-checks), and today
+  Neuroscience (30.1k) and Computer Science (30.0k): 7 of 15, the hard half. Next: H-AL re-checks of Neuroscience and
+  CS (needs the author's NotebookLM login), then the softer books one at a time. Law 21.4k, PPE 20.4k.
+- Today's science (all registered first, judged in Lean, failures disclosed): SHAPES (Onset, Hysteresis, census, Aesop
+  rule set; 79/81 equations in Lean); PPE groups replicated on Herrmann (HR refuted) and the antisocial lead
+  (A1-A3 refuted); Law forensic psychiatry (recidivism R1-R4) and the politics of care (EIU, I1-I4); the
+  eight-mechanism model has no basins (W8 positive definite), repaired (c) with a limbic gain (one valley below 2/5,
+  four at 1); the author named the mirror valley SAFETY (calm = rest, awe = high-gain blend); certified benchmark,
+  fair benchmark FB1-FB3, learned fear/safety and "unlearning fear is not learning safety" (certificate chains,
+  BoxChain + generated LimbicChains/LimbicChainChecks); arousal differentiation (V2 holds, V1 refuted, measure flaw);
+  certificate cost (CC1, CC3 refuted: the book's lesson corrected); attention robustness thresholds (AT, NT, AW, EN,
+  AL2 hold; AL1 refuted, the exponential's range 16).
+- For the author: (1) NotebookLM login for the two re-checks; (2) Arrow's theorem: import, vendor or prove (open);
+  (3) toolchain bump v4.33 -> v4.36 after the books: fork OSforGFF, gaussian-field, bochner as PUBLIC ITI-Theory repos
+  (ISS-141); (4) the Lean 4 VS Code extension 0.0.244 -> 0.0.246 (restart VS Code after a session).
+- Open in Lean: the exponential's range (one more halving, for awe at beta 8); the SHAPES Hysteresis placement for
+  learned fear (needs the bias window); Tau Ceti's LDL certificate to replace EightMechanisms' when Mathlib pins align.
 
 ## Now (12-13 Dec 2026, the evening past midnight: three books ready, the flock renormalised twice, CSFT taken at its word, one golden source)
 
