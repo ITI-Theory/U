@@ -16220,6 +16220,18 @@ as for every document. One book first, read by the author, then the rest.
       contract to one floor, lower with more free riders; threshold cooperators give a second rest point iff their
       share reaches the threshold. Illustration only (numbers already seen): factor ~0.48 from C1's median and C2's 7%.
       Testable next (not registered): fit step against line per subject on Herrmann's and Wang's data.
+    - PPE test REGISTERED (15 Dec 00:4x, before any step is fitted or any P-experiment response computed): does
+      punishment bend responses into thresholds? Data: Herrmann, Thoeni and Gaechter 2008, already on disk
+      (bld/data/herrmann). DISCLOSED: the N experiment's linear slopes were seen in C1-C3; the P experiment's group
+      means were seen in G1-G3/HR; no individual P response and no step fit in either has been computed. Per subject
+      and experiment (N, P): points (x = the other three's total in round t-1, y = own contribution in round t),
+      t = 2..10. Line: least squares, its residual sum of squares (RSS). Step: y = l if x < c else h, the cut c
+      between two adjacent distinct x values (every such cut tried), l and h the side means; the least RSS. A subject
+      counts in an experiment if its x values are not all equal. "Step-like": step RSS < line RSS (the step has one
+      more parameter in both experiments).
+      K1 (risky): the share of step-like subjects is larger in P than in N.
+      K2 (risky): in P, more than half of subjects are step-like.
+      Python reads the points into TTLib/Books/PPE/Steps.lean; Lean fits and judges (StepsJudge.lean).
     - H-AL PPE re-check (15 Dec 00:3x, fixes 00:39, source 999a2f7e; Me/notebooklm/hal-answers/2026-12-15-ppe-recheck-q*.md),
       q1 triaged: FIXED AJR reduced form, not their IV design; FGF's strategy method against slopes fitted to play;
       Borda stays ordinal (orders by giving up IIA); PrefLib's sample limits the claim; Fehr-Schmidt's beta and the
