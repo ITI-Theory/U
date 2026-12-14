@@ -335,6 +335,16 @@ it in Lean (`TTLib.Books.ComputerScience.AnnealJudge`):
   (400 sweeps), above the published quantum anneal's 0.408 from every starting temperature tried. The quantum
   advantage as the papers read it is refuted on this instance; the cold classical baseline fails for want of a
   temperature, not because the barrier resists classical crossing.
+- **The four-model benchmark, run and certified** (the Computer Science book, "The benchmark, run with a certificate"
+  and "The fair benchmark"; ISSUES.md, ISS-141). The Hopfield 2020 row is a theorem: started in fear at $\beta = 8$,
+  the real-valued network stays within 1/1000 of fear for ever (`TTLib.Theories.CertifiedSoftmax`, `fear_stays`).
+  The FM-HN row cannot be run as written: after its gate the benchmark settles with $e + 0.05\, W_8 e$, and $W_8$ is
+  positive definite, so that step grows every nonzero state without bound (`TTLib.Theories.EightMechanisms`). The
+  table's design target for the FM-HN is withdrawn. A fair benchmark, registered before it ran, gave both memories
+  the same cue and no gate, using the saturating repair of the eight-mechanism model with the limbic gain as its dial
+  (`TTLib.Theories.LimbicGain`, `TTLib.Theories.FairBenchmark`). The 2020 model stays at fear. The repaired model,
+  with the gain lowered to rest and raised again after the cue, reaches the mirror image of fear, which the author
+  calls safety, not awe; no model has yet been shown to reach awe from fear.
 
 # Discussion
 
