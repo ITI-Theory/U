@@ -16620,6 +16620,11 @@ in real time in the browser. Steps, each its own commit and verdict:
       alpha 200 and ratio 8 (both upper bounds), G_ee 0 (lower). Sheet: 9.50 Hz, 159 ms, DFA 0.601. MD3 HOLDS; MD1, MD2
       REFUTED. Diagnostic (labelled): the fit's analytic FWHM 2.09 Hz (152 ms) against 1.29 measured: the fit, at its
       bounds, cannot draw the line. Next (to register): the bounds widened (alpha, ratio), or the model's limit shown.
+      NOTE (14 Dec 07:3x, Copilot; a secondary source, to verify against Rowe, Robinson and Rennie 2004's table, J Theor
+      Biol, doi 10.1016/j.jtbi.2004.07.004 to check): the Lefebvre lab's notes on Robinson's model give physiological
+      ranges alpha 35-150 /s, beta/alpha 1-8, t0 60-100 ms. Our fit allows alpha to 200 (past them) and the ratio to 8
+      (their limit): the medoid's fit already left physiology on alpha and still drew the line too wide. If the table
+      confirms, the narrow alpha line is beyond the model's physiological reach, not a matter of tight bounds.
       REGISTERED (14 Dec 03:0x, Copilot, after 4e and because of it). Step 4f, the finer fold: 4d's code and rules
       (vertex-mean parcels), the fold remeshed by the same ACVD steps to 4,096 vertices (256 parcels, cached
       bld/workingmodel/fold-memory-4096.npz), dt by the same rule; kappa in {8, 10, 12, 14, 16}. F1: at two or more

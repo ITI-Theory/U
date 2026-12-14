@@ -153,6 +153,8 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   forgets (P2, P3 refuted: the median parameters' spectrum is 3 Hz wide); the medoid brain (recording 52) gets 159 ms
   (MD1, MD2 refuted): its fit sits at the top of the allowed synaptic rates. For the author: are LO/HI in
   eeg_corticothalamic.py physiological limits (then the narrow line is the model's limit) or may they widen?
+  (07:3x: a secondary source puts alpha at 35-150 /s and beta/alpha at 1-8; our HI allows alpha 200, so the fit
+  already left physiology: likely the model's limit; to verify against Rowe et al. 2004's table; ISSUES, ISS-180.)
 - **14 Dec 06:3x-06:5x:** Clinical Psychology: the well claim against one person's daily life (Kossakowski et al.
   2017 ESM, CC BY; WC1-WC4 refuted: not bimodal; negative affect no stickier than matched AR(1), with the flaw (Likert
   ties) found and corrected by registered amendments; WC4 declared the last on that dataset). The book's own failure
