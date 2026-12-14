@@ -17,6 +17,8 @@ import TTLib.Books.Law.RecidivismJudge
 import TTLib.Books.Law.CarePoliticsJudge
 import TTLib.Theories.ProportionalityGrid
 import TTLib.Books.Law.UkExchangeJudge
+import TTLib.Theories.Fairness
+import TTLib.Books.Law.CompasJudge
 
 /-!
 # Law · the Fractal Thesis's book
@@ -222,13 +224,20 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], UkExchangeJudge.cE1),
    ([empiricalResult], UkExchangeJudge.cE2),
    ([empiricalResult], UkExchangeJudge.cE3),
-   ([empiricalResult], UkExchangeJudge.cE4)]
+   ([empiricalResult], UkExchangeJudge.cE4),
+   ([kernelVerified], Theories.Fairness.cIdentity),
+   ([kernelVerified], Theories.Fairness.cImpossibility),
+   ([empiricalResult], CompasJudge.cG1),
+   ([empiricalResult], CompasJudge.cG2),
+   ([empiricalResult], CompasJudge.cV1),
+   ([empiricalResult], CompasJudge.cV3),
+   ([empiricalResult], CompasJudge.cV4)]
 
 #labels ledger
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ [MinnesotaJudge.cM3, MinnesotaJudge.cM4, RecidivismJudge.cR4, CarePoliticsJudge.cI3, CarePoliticsJudge.cI4, SentencingJudge.cP3, SentencingJudge.cP4, Theories.Proportionality.cConsensus] ++ Papers.P4.claims ++ Papers.P20.claims ++ Papers.P3.claims ++ Papers.P1.claims ++ Papers.P5.claims
+  ledger.map (·.2) ++ [CompasJudge.cV2, MinnesotaJudge.cM3, MinnesotaJudge.cM4, RecidivismJudge.cR4, CarePoliticsJudge.cI3, CarePoliticsJudge.cI4, SentencingJudge.cP3, SentencingJudge.cP4, Theories.Proportionality.cConsensus] ++ Papers.P4.claims ++ Papers.P20.claims ++ Papers.P3.claims ++ Papers.P1.claims ++ Papers.P5.claims
 
 #status claims
 

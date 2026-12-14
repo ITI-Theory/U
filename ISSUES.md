@@ -15998,6 +15998,13 @@ as for every document. One book first, read by the author, then the rest.
       least 8 of the 10 deciles the two groups' reoffence rates differ by at most 0.10 (deciles with fewer than 20 people
       in either group excluded, reported). Script books/T-Theory/law/compas.py writes TTLib/Books/Law/Compas.lean;
       judged in CompasJudge.lean.
+      DISCLOSED (14 Dec 20:3x): no licence stated on the repository (aggregate counts only leave bld/). Rows filtered as
+      ProPublica's notebook does, decided after the registration, before any output (6172 general, 4020 violent, as
+      theirs). The violent file has a second two_year_recid column (.1); the first, as registered. Judged
+      (CompasJudge.lean, kernel): G1 HOLDS; G2 HOLDS (FPR 0.42 v 0.22); V1 HOLDS (0.31 v 0.15); V2 REFUTED (PPV 0.35 v
+      0.24, higher for Black defendants); V3 HOLDS (0.21 v 0.12); V4 HOLDS (8 of 9 deciles; decile 10 excluded, 6
+      White defendants). Diagnostic after the verdicts: the FPR ratio 2.01 = odds 1.97 x sensitivity 1.68 x PPV 0.60.
+      Book: "A fair risk score is impossible by arithmetic".
 - [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
