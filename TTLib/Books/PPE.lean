@@ -12,6 +12,7 @@ import TTLib.Books.PPE.LegitimacyJudge
 import TTLib.Books.PPE.TwoTimescalesJudge
 import TTLib.Books.PPE.ColonialHistoryJudge
 import TTLib.Books.PPE.ConditionalCooperationJudge
+import TTLib.Theories.Voting
 import TTLib.Theories.SocialChoice
 import TTLib.Theories.DecidableStats
 import TTLib.Books.PPE.PublicGoodsJudge
@@ -208,6 +209,9 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], ColonialHistoryJudge.cS3),
    ([kernelVerified], ConditionalCooperationJudge.cContraction),
    ([empiricalResult], ConditionalCooperationJudge.cC1),
+   ([kernelVerified], Theories.Voting.cCycle),
+   ([kernelVerified], Theories.Voting.cBorda),
+   ([kernelVerified], Theories.Voting.cManipulable),
    ([kernelVerified], Theories.DecidableStats.cCorr),
    ([empiricalResult], PublicGoodsJudge.cT1),
    ([empiricalResult], PublicGoodsJudge.cG1),
