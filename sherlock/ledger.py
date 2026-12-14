@@ -45,13 +45,23 @@ MODULES = {".".join(f.relative_to(d).with_suffix("").parts)
 
 def model_modules() -> set[str]:
     """The publications' Lean model (TTLib/): its modules and the namespaces they open, which a book cites as its
-    model (`TTLib.Books.SocialScience`, `...SocialScience.Dyadic`): a module, not a declaration to resolve."""
+    model (`TTLib.Books.SocialScience`, `...SocialScience.Dyadic`): a module, not a declaration to resolve.
+    The books' ledger tables cite modules short, relative to TTLib.Books or TTLib (`PPE.ElectoratesJudge`,
+    `Theories.Voting`); only modules that exist are added, so a misspelt one is still flagged."""
     out = set()
+
+    def add(name: str) -> None:
+        out.add(name)
+        for prefix in ("TTLib.Books.", "TTLib."):
+            if name.startswith(prefix):
+                out.add(name[len(prefix):])
+                break
+
     for f in (U / "TTLib").rglob("*.lean"):
         mod = ".".join(f.relative_to(U).with_suffix("").parts)
-        out.add(mod)
+        add(mod)
         for ns in re.findall(r"^\s*namespace\s+([\w.]+)", f.read_text(encoding="utf-8"), re.M):
-            out.add(ns if ns.startswith("TTLib.") else f"{mod}.{ns}")
+            add(ns if ns.startswith("TTLib.") else f"{mod}.{ns}")
     return out
 
 
@@ -78,7 +88,8 @@ def clause(text: str, name: str) -> str:
 
 TACTICS = {"fin_cases", "norm_num", "simp", "decide", "omega", "linarith", "nlinarith", "positivity",
            "aesop", "rfl", "field_simp", "ring", "ring_nf", "native_decide", "exact_mod_cast", "push_cast",
-           "interval_cases", "gcongr", "polyrith", "continuity", "measurability", "fun_prop", "fail_if_success"}
+           "interval_cases", "gcongr", "polyrith", "continuity", "measurability", "fun_prop", "fail_if_success",
+           "linear_combination"}
 
 
 def said_in(text: str) -> str | None:
@@ -280,8 +291,16 @@ def judge() -> int:
     # the publications' model (TTLib/, ISS-141): a module is judged when a citation names it (`TTLib.Papers.P13.cold_limit`);
     # bare names are looked for in paper/proofs only, so the hundred-odd TTLib modules are not all loaded
     ttheory = {".".join(f.relative_to(U).with_suffix("").parts) for f in (U / "TTLib").rglob("*.lean")}
+    # a declaration cited short (`Positions.cocycle_iff_ratios`, `ElectoratesJudge.cV1`) or bare: load the TTLib
+    # modules that declare its last component under a module or namespace path containing the cited prefix
+    tt_src = {".".join(f.relative_to(U).with_suffix("").parts): f.read_text(encoding="utf-8")
+              for f in (U / "TTLib").rglob("*.lean")}
+    tt_paths = {m: {c for ns in [m] + re.findall(r"^\s*namespace\s+([\w.]+)", s, re.M) for c in ns.split(".")}
+                for m, s in tt_src.items()}
     mods = set()
     for c in claims:
+        if c.get("said") in ("module", "tactic", "sherlock", "hypothetical"):
+            continue
         parts = c["name"].split(".")
         if len(parts) > 1 and parts[0] in sources:
             mods.add(parts[0])
@@ -289,8 +308,12 @@ def judge() -> int:
             if ".".join(parts[:k]) in ttheory and not parts[1] == "Books":  # the books' models: cited as models (above)
                 mods.add(".".join(parts[:k]))
                 break
-        decl = re.compile(rf"^\s*(?:private\s+|noncomputable\s+)*(?:theorem|lemma|def|abbrev|axiom|structure|inductive|instance)\s+(?:[\w.]*\.)?{re.escape(parts[-1])}\b", re.M)
-        mods.update(m for m, src in sources.items() if decl.search(src))
+        decl = re.compile(rf"^\s*(?:private\s+|noncomputable\s+|protected\s+)*(?:theorem|lemma|def|abbrev|axiom|structure|inductive|instance|class|opaque)\s+(?:[\w.]*\.)?{re.escape(parts[-1])}\b", re.M)
+        in_proofs = {m for m, src in sources.items() if decl.search(src)}
+        mods.update(in_proofs)
+        if len(parts) > 1 or not in_proofs:
+            mods.update(m for m, src in tt_src.items() if decl.search(src)
+                        and (len(parts) == 1 or parts[-2] in tt_paths[m]))
     if not mods:
         mods = {"UniversalSomaticField"}  # still resolve library names
     shutil.rmtree(OUT / LEDGER, ignore_errors=True)
