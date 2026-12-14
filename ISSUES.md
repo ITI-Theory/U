@@ -16275,6 +16275,14 @@ in real time in the browser. Steps, each its own commit and verdict:
       caught by the missing log line, fixed, rerun; HOWTO notes it). Parcel areas 6.1e-5 to 4.5e-4 (sevenfold). kappa 10:
       no / peak 9.35 Hz; 12: yes / peak 9.75 Hz; 14: yes / no peak. E1 HOLDS; E2 REFUTED (64/100, as 4d). The uneven
       parcels cleared; next: a finer fold (hours of CPU; for an unattended run).
+      REGISTERED (14 Dec 03:3x, Copilot, before any peak is computed; the files' slopes were measured for the ASD test).
+      Neuroscience, the alpha line replicated: eeg_linewidth.py's method exactly (Welch 4 s; background on 3-6 and
+      15-30 Hz; the peak on 6-14 Hz fitted by a Lorentzian and a Gaussian; a recording dropped if its residual maximum
+      on 7-13 Hz is below the background) on the 56 Sheffield recordings (Dickinson, Jeste and Milne, CC BY 4.0, eyes
+      closed, 512 Hz), channel Oz, else O1, else O2 (none: not loaded, counted). R1 (E1 again): the Lorentzian fits
+      better in at least two thirds of the kept recordings. R2 (E2 again, the paper's claim): the median tau_m is at least
+      1 s. R3 (E3 again): the median peak in 8-13 Hz. linewidth_replicate.py writes
+      TTLib/Books/Neuroscience/LinewidthSheffield.lean; judge LinewidthSheffieldJudge.lean (LinewidthJudge's functions).
       REGISTERED (14 Dec 03:0x, Copilot, after 4e and because of it). Step 4f, the finer fold: 4d's code and rules
       (vertex-mean parcels), the fold remeshed by the same ACVD steps to 4,096 vertices (256 parcels, cached
       bld/workingmodel/fold-memory-4096.npz), dt by the same rule; kappa in {8, 10, 12, 14, 16}. F1: at two or more
