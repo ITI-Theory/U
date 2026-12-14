@@ -15521,6 +15521,10 @@ as for every document. One book first, read by the author, then the rest.
       below the first-5 mean in at least two thirds of pairs. T3 (no basins in the linear game): the linear pairs'
       last-5 means have a bimodality coefficient at most 0.555. Script books/T-Theory/ppe/public_goods.py writes
       TTLib/Books/PPE/PublicGoods.lean; judge PublicGoodsJudge.lean.
+      (14 Dec 04:2x, Copilot) Judged: threshold 277 pairs, BC 0.801: T1 HOLDS. Linear 275 pairs, 118 declined: T2
+      REFUTED; BC 0.674: T3 REFUTED. Diagnostic (labelled): linear last-5: 41% at full contribution, 21% near zero;
+      threshold: most at 24 (the target, by the mode), 8% near zero. Reciprocity in pairs. Next: group data (anonymous
+      groups of 4+), the crowd against the pair.
 - [ ] PPE, the kick-off (13 Dec 22:08, the author: "ppe is fine, looks like lawlean has two books already"). Defaults:
       (1) social choice in Lean: Arrow's theorem stated (Mathlib or ours) and the programme's claim that a well-being
       landscape escapes it made a checkable claim (which axiom it drops, at what cost); (2) legitimacy as a basin,

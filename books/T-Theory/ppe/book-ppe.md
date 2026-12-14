@@ -145,6 +145,14 @@ Only the weak prediction survives. The rank order persists: Spearman's correlati
 
 Two readings are open, and the test cannot choose between them. The first is that legitimacy, at the scale of states, is not basin-like in this way: it erodes rather than breaks, and democratic openings come faster than closings. The second is that the instrument blurs the event. The indicators are smoothed composites of slow-moving perception sources, combined by a statistical model that itself spreads a sudden change over several years. A coup can register as a three-year slide. A sharper test needs event data, dated to the month, for instance coups, constitutional suspensions and mass protest. Until then the basin reading of legitimacy remains a reading `interpretive`.
 
+## Collective action in pairs
+
+Collective action is the third place the basin reading makes a prediction. In a public goods game each player decides how much to put into a common pot, which is multiplied and shared. In the linear version every unit contributed costs its giver more than they get back, so the textbook expectation, borne out in many groups, is a slide: contributions start generous and decay towards free riding. In the threshold version the pot pays only if the contributions reach a target, so there are two stable outcomes, meeting it or not, and the landscape has two basins. The test used Wang, Hilbe and Zhang's experiments, in which pairs played both versions over twenty rounds and more [@wang2025dynamics], and was registered before the data were downloaded (ISSUES.md, ISS-176). T1 predicted that the threshold pairs' final contributions are bimodal. T2 predicted that at least two thirds of the linear pairs end lower than they began. T3 predicted that the linear pairs' final contributions are not bimodal.
+
+T1 holds and T2 and T3 fail (`PPE.PublicGoods`, `PPE.PublicGoodsJudge`). The threshold pairs end bimodal, as predicted: most settle exactly at the level that meets the target, and a minority collapse towards nothing. But the linear pairs do not slide. Only 118 of 275 end lower than they began, and their outcomes are bimodal too `empirical-result`. A diagnostic after the verdicts, labelled so, shows how. Forty-one per cent of the linear pairs end contributing everything, every round, and 21 per cent end near nothing. The rest sit between.
+
+The basin reading survives, but the slide does not, and the reason is a familiar one in game theory. In a pair that plays repeatedly, each player can reward and punish the other next round, and reciprocity makes full cooperation stable. The textbook slide belongs to larger anonymous groups, where one player's free riding is diluted and cannot be answered. So the landscape of collective action depends on who can answer whom. A pair has two basins whatever the game, and a crowd of strangers in a linear game may have one. That is a prediction for a registered test on group data, and it would put the programme's reading of institutions, as what lets a crowd behave like a pair, to an honest check `open-hypothesis`.
+
 ## Programme mapping: politics
 
 | Political concept | Field reading | Mapping status | Caution |
@@ -603,6 +611,7 @@ Such studies would also protect the programme from its own language. Words like 
 | The summed landscape breaks Arrow's ordinal independence: the escape is Sen's, by cardinal, comparable well-being. | `kernel-verified` | `Theories.SocialChoice` |
 | People's well-being energies are comparable in one unit (the premise the escape needs). | `open-hypothesis` | `Theories.SocialChoice` |
 | On the Worldwide Governance Indicators, the rule of law's rank order persists from 2002 to 2025 (Spearman 0.90, 202 countries). | `empirical-result` | `PPE.LegitimacyJudge` |
+| In repeated two-player public goods games the threshold game ends in two basins (T1 holds), but the linear game neither slides (T2 refuted: 43% decline) nor stays unimodal (T3 refuted: 41% fully cooperate, 21% near zero): reciprocity makes a cooperative basin. | `empirical-result` | `PPE.PublicGoodsJudge` |
 | Legitimacy leaves its basin abruptly: refuted on the WGI (voice and accountability's large rises outnumber falls; only 36% of large declines are mostly one year). | `empirical-result` | `PPE.LegitimacyJudge` |
 
 ## The ledger against the model {.unnumbered}
