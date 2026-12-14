@@ -16194,7 +16194,7 @@ as for every document. One book first, read by the author, then the rest.
       R3 HOLDS (rho ~0.87). Described, not registered: all 9 high-third movers fell (HUN, IND, POL, MEX, IDN ...; TUR, NIC, SRB, VEN fell from the middle), 9 of 12
       low-third movers rose; 32 of 53 middle stayed middle. Next registration: walls (judicial independence, media
       freedom) ahead of the index, to separate a third basin from walls lowered from inside. Book: "Regimes as basins".
-    - PPE test REGISTERED (15 Dec 00:1x, before the walls data were downloaded or seen): walls before the index.
+    - PPE test REGISTERED (15 Dec 00:14, commit f84b5803, before the walls data were downloaded or seen): walls before the index.
       Walls: V-Dem's judicial and legislative constraints on the executive (OWID grapher
       judicial-constraints-on-the-executive-index, legislative-constraints-on-the-executive-index; the liberal
       component, not part of the electoral index). Index: the electoral democracy index already downloaded (R1-R3).
@@ -16206,6 +16206,12 @@ as for every document. One book first, read by the author, then the rest.
       W2 (risky): the same for legislative constraints.
       W3 (risky, the reverse): among risers, the index crosses strictly before judicial constraints in more than half.
       Python reads the CSVs into TTLib/Books/PPE/Walls.lean; Lean judges (WallsJudge.lean).
+      DISCLOSED: "19 countries" in the registration was a miscount of R2's table; the registered rule gives 22
+      fallers (9 high, 10 middle, 3 low third), and Lean applies the rule. 174 countries, index complete 2004-2024.
+      Judged (15 Dec 00:1x, WallsJudge.lean, kernel; blind): W1 REFUTED (judicial first in 7 of 22: AFG BOL HUN MEX
+      NIC VEN YEM; same year 3; after 9; never 3); W2 REFUTED (legislative first in 6 of 21; same 7; after 7);
+      W3 HOLDS (10 of 16) but 8 of the 10 because judicial constraints never rose by 0.1 (only MDV, SYC truly
+      index-first). Book: "Do the walls fall first?".
 - [ ] PPE: CONDITIONAL COOPERATION AS A CONTRACTION, REGISTERED (14 Dec 22:5x, Copilot, before any response slope is
       computed; H-AL's PPE expert review, q3: Fischbacher, Gaechter and Fehr 2001's conditional cooperators). The
       model: a linear response s' = a + b s with 0 <= b < 1 is a contraction to one fixed point (one basin; proved in the

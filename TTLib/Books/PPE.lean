@@ -17,6 +17,7 @@ import TTLib.Theories.Bargaining
 import TTLib.Theories.Poverty
 import TTLib.Books.PPE.PovertyJudge
 import TTLib.Books.PPE.RegimesJudge
+import TTLib.Books.PPE.WallsJudge
 import TTLib.Books.PPE.ElectoratesJudge
 import TTLib.Theories.SocialChoice
 import TTLib.Theories.DecidableStats
@@ -232,6 +233,7 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], RegimesJudge.cR1),
    ([empiricalResult], RegimesJudge.cR2),
    ([empiricalResult], RegimesJudge.cR3),
+   ([empiricalResult], WallsJudge.cW3),
    ([kernelVerified], Theories.DecidableStats.cCorr),
    ([empiricalResult], PublicGoodsJudge.cT1),
    ([empiricalResult], PublicGoodsJudge.cG1),
@@ -248,7 +250,7 @@ def ledger : List (List Label × Claim) :=
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
   ledger.map (·.2) ++ [ConditionalCooperationJudge.cC2, ConditionalCooperationJudge.cC3, PublicGoodsJudge.cT2, PublicGoodsJudge.cT3, PublicGoodsJudge.cG2, PublicGoodsJudge.cHR, PublicGoodsJudge.cA1, PublicGoodsJudge.cA2, PublicGoodsJudge.cA3, LegitimacyJudge.cL1, LegitimacyJudge.cL3, Theories.SocialChoice.cArrow,
-    Theories.SocialChoice.cComparable] ++ Papers.P4.claims ++ Papers.P7.claims ++ Papers.P20.claims ++ Papers.P3.claims ++ Papers.P1.claims
+    Theories.SocialChoice.cComparable, WallsJudge.cW1, WallsJudge.cW2] ++ Papers.P4.claims ++ Papers.P7.claims ++ Papers.P20.claims ++ Papers.P3.claims ++ Papers.P1.claims
 
 #status claims
 
