@@ -74,6 +74,14 @@ theorem social_cuc (E : Profile n α) (a b : ℤ) (ha : 0 < a) (x y : α) :
   · intro h; exact le_of_mul_le_mul_left ((add_le_add_iff_right _).mp h) ha
   · intro h; exact (add_le_add_iff_right _).mpr (mul_le_mul_of_nonneg_left h ha.le)
 
+/-- Levels need not be comparable: the social ordering survives shifting each person's energies by their own
+constant. Only the size of each person's differences enters, so the comparison the sum needs is of units, not levels. -/
+theorem social_shift (E : Profile n α) (b : Fin n → ℤ) (x y : α) :
+    SociallyWeak (fun i z => E i z + b i) x y ↔ SociallyWeak E x y := by
+  unfold SociallyWeak social
+  simp only [Finset.sum_add_distrib]
+  exact add_le_add_iff_right _
+
 /-- Two people, alternatives `x = 0`, `y = 1`. Person 0 prefers `x` by a little in `P`, by a lot in `Q`; person 1
 prefers `y` by the same amount in both. Everyone ranks `x` and `y` the same way in `P` and in `Q`. -/
 def P : Profile 2 (Fin 2) := ![![(0 : ℤ), 1], ![3, 0]]
@@ -153,6 +161,15 @@ def cCUC : Claim where
 
 instance : Witness cCUC := .of fun _ E a b ha x y => social_cuc E a b ha x y
 
-def claims : List Claim := [cOrdering, cNoDictator, cDropsOrdinalIIA, cCUC, cArrow, cComparable]
+def cLevels : Claim where
+  id := "SocialChoice.landscape-sum-levels-free"
+  text := "The summed landscape's verdicts survive shifting each person's energies by their own constant: it needs \
+    people's differences in a common unit, not their levels."
+  statement := ∀ (n : ℕ) (α : Type) (E : Profile n α) (b : Fin n → ℤ) (x y : α),
+    SociallyWeak (fun i z => E i z + b i) x y ↔ SociallyWeak E x y
+
+instance : Witness cLevels := .of fun _ _ E b x y => social_shift E b x y
+
+def claims : List Claim := [cOrdering, cNoDictator, cDropsOrdinalIIA, cCUC, cLevels, cArrow, cComparable]
 
 end TTLib.Theories.SocialChoice

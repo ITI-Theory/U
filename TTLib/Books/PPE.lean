@@ -230,6 +230,7 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Theories.Poverty.cDepth),
    ([kernelVerified], Theories.PublicGoodsMix.cSlide),
    ([kernelVerified], Theories.PublicGoodsMix.cTipping),
+   ([kernelVerified], Theories.SocialChoice.cLevels),
    ([empiricalResult], PovertyJudge.cM1),
    ([empiricalResult], PovertyJudge.cM2),
    ([empiricalResult], PovertyJudge.cM3),

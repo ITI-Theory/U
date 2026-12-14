@@ -16226,7 +16226,10 @@ as for every document. One book first, read by the author, then the rest.
       proposer not modelled; refuted claims now listed in the book, generated (model.lua's model-refuted, PPE and
       Law: H-AL found W1, W2 missing from the ledger table, which lists held rows only). DECLINED: trust sample
       (already "very few countries", "too thin"); MPI (a misquote: the book says the headcount rewards the rim, M0
-      sees depth); ledger column labels (explained under the table). q2 to triage.
+      sees depth); ledger column labels (explained under the table). q2: all five earlier points dealt with; of the
+      six chapters, bargaining, mixed populations and the walls done, poverty partly (capabilities), instantons and
+      the crash spectral gap recorded open. Its one remaining gap, a common unit across people: section "What a common
+      unit would need" (15 Dec 00:5x) with SocialChoice.social_shift (levels free, units needed), kernel.
 - [ ] PPE: CONDITIONAL COOPERATION AS A CONTRACTION, REGISTERED (14 Dec 22:5x, Copilot, before any response slope is
       computed; H-AL's PPE expert review, q3: Fischbacher, Gaechter and Fehr 2001's conditional cooperators). The
       model: a linear response s' = a + b s with 0 <= b < 1 is a contraction to one fixed point (one basin; proved in the
