@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-social-science.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-social-science" "[T]-Theory: Society" document "BOOK-social-science"
-  source "books/T-Theory/social-science/book-social-science.md" frozen "d10ac87e" blob "f50240259841dfbccb299e979e80bb7e6a73e432"
+  source "books/T-Theory/social-science/book-social-science.md" frozen "f041fc89" blob "32f41d01c61bd7f34b656b41ee4c436160b872d8"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-social-science.yaml"
 
   claim S1
@@ -69,7 +69,7 @@ affidavit "ttheory-social-science" "[T]-Theory: Society" document "BOOK-social-s
     disposition "none"
 
   claim S10
-    quote "The first empirical programme should be narrow. Begin with dyads, because dyads are measurable. Estimate coupling and synchrony across conversation, cooperation, conflict, and repair. Compare dyadic spectral measures with rapport ratings and behavioural outcomes. Include neurodivergent participants in designs that respect sensory and social preferences. Publish null results. Only then scale to groups, organisations, and cities `open-hypothesis`." lines [525, 527, 546, 548] kind internalCount
+    quote "The first empirical programme should be narrow. Begin with dyads, because dyads are measurable. Estimate coupling and synchrony across conversation, cooperation, conflict, and repair. Compare dyadic spectral measures with rapport ratings and behavioural outcomes. Include neurodivergent participants in designs that respect sensory and social preferences. Publish null results. Only then scale to groups, organisations, and cities `open-hypothesis`." lines [531, 533, 552, 554] kind internalCount
     finding "the empirical-programme section proposes four programmes: dyads, social trust, geographic propagation, and organisational propagators"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "4"]
