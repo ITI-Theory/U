@@ -15984,7 +15984,11 @@ as for every document. One book first, read by the author, then the rest.
       F3: at level 38 the table's VI/I ratio is below the rearrest ratio: record under-weighted at the top. Script
       books/T-Theory/law/forward.py writes TTLib/Books/Law/Forward.lean; judged in ForwardJudge.lean.
       DISCLOSED (14 Dec 20:3x): the USSC site refuses scripted downloads (404 to curl); a web search's snippet showed
-      category VI's rate (80.1%) before the data were read; I's not seen. The PDF waits on the author's browser.
+      category VI's rate (80.1%) before the data were read; I's not seen. The PDF saved by the author from his browser
+      (14 Dec 21:0x); read blind (digits masked to find the table). Judged (ForwardJudge.lean, kernel): F1 HOLDS (33.8,
+      54.3, 63.3, 74.6, 77.8, 80.1%); F2 HOLDS narrowly (2.28 <= 2.37); F3 HOLDS (1.53 < 2.37). Diagnostic after the
+      verdicts: over-weighted only at levels 9-14 (levels 1-8: first offender's minimum 0, no ratio). The verdicts
+      invert desert's. Book: "The same table, a different theory".
 - [ ] Law: FAIRNESS IMPOSSIBLE BY ARITHMETIC (COMPAS), REGISTERED (14 Dec 20:3x, Copilot, before any download; H-AL's
       expert review, q3, named it the volume's main gap). Proved first (TTLib/Theories/Fairness.lean): Chouldechova's
       identity on counts, FPR = p/(1-p) x (1-PPV)/PPV x (1-FNR), and its consequence: two groups with equal PPV and
