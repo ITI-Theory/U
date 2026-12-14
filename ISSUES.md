@@ -15830,6 +15830,14 @@ as for every document. One book first, read by the author, then the rest.
       groups. A3 (the lead's strong form): low-AP groups' last-three means are bimodal (Sarle's coefficient above
       0.555) and high-AP groups' are not (at most 0.555). ppe/antisocial_basins.py writes
       TTLib/Books/PPE/AntisocialBasins.lean; judged in PublicGoodsJudge.lean.
+      AMENDED (14 Dec 14:10, Copilot, after the download; only the columns, their value sets and the design read, no
+      outcome). figshare blocked every automated download; the author opened the page, the file came through the page
+      (258,044 bytes, as listed). The design: 24 groups of four, 8 per treatment, ten rounds, endowment 20; so P100 has
+      fewer than 20 groups and the three treatments are pooled, as registered (24 groups, about 12 a side: A3's
+      coefficient on so few groups is weak, kept as registered). Punishment is recorded per subject and round, not per
+      target: points given (punish_g) with the authors' label for them (pun_type_g: antisocial or social). So a group's
+      AP share is its points given under the label antisocial over all its points given, the authors' classification
+      in place of the per-target definition. Near full: a last-three mean of at least 16.
 - [ ] PPE, the kick-off (13 Dec 22:08, the author: "ppe is fine, looks like lawlean has two books already"). Defaults:
       (1) social choice in Lean: Arrow's theorem stated (Mathlib or ours) and the programme's claim that a well-being
       landscape escapes it made a checkable claim (which axiom it drops, at what cost); (2) legitimacy as a basin,
