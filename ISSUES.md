@@ -16220,6 +16220,13 @@ as for every document. One book first, read by the author, then the rest.
       contract to one floor, lower with more free riders; threshold cooperators give a second rest point iff their
       share reaches the threshold. Illustration only (numbers already seen): factor ~0.48 from C1's median and C2's 7%.
       Testable next (not registered): fit step against line per subject on Herrmann's and Wang's data.
+    - H-AL PPE re-check (15 Dec 00:4x, source 999a2f7e; Me/notebooklm/hal-answers/2026-12-15-ppe-recheck-q*.md),
+      q1 triaged: FIXED AJR reduced form, not their IV design; FGF's strategy method against slopes fitted to play;
+      Borda stays ordinal (orders by giving up IIA); PrefLib's sample limits the claim; Fehr-Schmidt's beta and the
+      proposer not modelled; refuted claims now listed in the book, generated (model.lua's model-refuted, PPE and
+      Law: H-AL found W1, W2 missing from the ledger table, which lists held rows only). DECLINED: trust sample
+      (already "very few countries", "too thin"); MPI (a misquote: the book says the headcount rewards the rim, M0
+      sees depth); ledger column labels (explained under the table). q2 to triage.
 - [ ] PPE: CONDITIONAL COOPERATION AS A CONTRACTION, REGISTERED (14 Dec 22:5x, Copilot, before any response slope is
       computed; H-AL's PPE expert review, q3: Fischbacher, Gaechter and Fehr 2001's conditional cooperators). The
       model: a linear response s' = a + b s with 0 <= b < 1 is a contraction to one fixed point (one basin; proved in the

@@ -807,6 +807,11 @@ The two columns answer different questions. For a test on data, the model's `ker
 ::: {.model-ledger ledger="TTLib.Books.Law.ledger"}
 :::
 
+The registered predictions that failed, as the model records them (generated):
+
+::: {.model-refuted modules="TTLib.Books.Law.,TTLib.Theories.Proportionality"}
+:::
+
 # The Papers {.unnumbered}
 
 The papers the chapter "What the Papers Contribute" introduces, as published, each in its own voice. Their claims are read through this book's evidence labels and its ledger.
