@@ -178,7 +178,7 @@ import TTLib.Theories.LimbicChains
 {datetime.date.today()}
 
 Each theorem checks {L} links of a chain (`BoxChain.chainCheck`, decided by the kernel); one declaration per segment
-keeps the kernel's memory small (a whole chain in one declaration grew past 13 GB). `BoxChain.chain_segs` composes them.
+keeps the kernel's memory small (thirty links in one declaration took 3 GB). `BoxChain.chain_segs` composes them.
 `fb3`: {ka} segments; `loss`: {kb} segments; `persist`: {kc} segments. Generated: do not edit.
 -/
 

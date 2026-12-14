@@ -6599,6 +6599,13 @@ bin; an item constant within a bin is dropped from that bin's pairs (count repor
 > D(low) and D(middle) > D(high). V2 (the rising half): D(middle) > D(low). The mapping of differentiation to the
 number of valleys is the interpretive step, stated here. neuroscience/arousal_differentiation.py writes
 TTLib/Books/Neuroscience/ArousalDiff.lean; judged in ArousalDiffJudge.lean.
+(14 Dec 18:50, Copilot) Judged: 1,473 complete beeps, 491 per tertile (A 1-1.5, 1.5-2.5, 2.5-5.5), no item dropped.
+D 0.978, 0.984, 0.996: V1 REFUTED (no fall at high arousal), V2 HOLDS. The registered measure was badly chosen
+(found on reading the result): signed correlations between positive and negative moods cancel, so D sits near 1.
+Diagnostic (labelled, after the verdict): 1 - mean |rho| (all twelve) 0.627, 0.659, 0.633; 1 - mean rho (seven
+negative moods) 0.658, 0.729, 0.710: both peak at middle arousal. A lead for a fresh registered test (same-valence
+measure fixed in advance, people reaching high arousal, unseen data), not a confirmation. Book: Neuroscience "Arousal
+and the number of states, tested".
 (14 Dec 13:39, Copilot) DONE: Neuroscience "Free energy is a Hopfield energy" (TTLib/Theories/FreeEnergy.lean: with
 symmetric precisions F = H + c, J = -(W^T Pi_y W + Pi_mu), b = W^T Pi_y y + Pi_mu m; the reading: one basin only, so
 the many-basin landscape is the programme's own claim). Computer Science "Computing what the theorems are about"

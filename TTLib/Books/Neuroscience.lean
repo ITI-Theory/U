@@ -39,6 +39,7 @@ import TTLib.Theories.FreeEnergy
 import TTLib.Theories.EightMechanisms
 import TTLib.Theories.FairBenchmark
 import TTLib.Theories.LearnedFear
+import TTLib.Books.Neuroscience.ArousalDiffJudge
 import TTLib.Theories.LimbicGain
 
 /-!
@@ -297,6 +298,7 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Theories.LearnedFear.cSafetyLost),
    ([kernelVerified], Theories.LearnedFear.cFearPersists),
    ([kernelVerified], Theories.LearnedFear.cSafetyLearned),
+   ([empiricalResult], ArousalDiffJudge.cV2),
    ([kernelVerified], Theories.FairBenchmark.cFB2),
    ([kernelVerified], Theories.FairBenchmark.cFB3)]
 
@@ -304,7 +306,7 @@ def ledger : List (List Label × Claim) :=
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ [LinewidthJudge.cE2, LinewidthJudge.cE3, ArousalJudge.cA1, ArousalJudge.cA2, ArousalJudge.cA3, AperiodicJudge.cR1, AperiodicJudge.cR2, AperiodicJudge.cR3, SlowLineJudge.cM3, SlowLineJudge.cM4, LoopJudge.cN2, DfaJudge.cD1, DfaJudge.cD4, WorkingModelJudge.cV4,
+  ledger.map (·.2) ++ [ArousalDiffJudge.cV1, LinewidthJudge.cE2, LinewidthJudge.cE3, ArousalJudge.cA1, ArousalJudge.cA2, ArousalJudge.cA3, AperiodicJudge.cR1, AperiodicJudge.cR2, AperiodicJudge.cR3, SlowLineJudge.cM3, SlowLineJudge.cM4, LoopJudge.cN2, DfaJudge.cD1, DfaJudge.cD4, WorkingModelJudge.cV4,
     MemoryJudge.cM6, MemoryJudge.cM7, MemoryUJudge.cU6, MemoryUJudge.cU7,
     MemoryHJudge.cH6, MemoryHJudge.cH7, MemoryMJudge.cR6, MemoryMJudge.cR7, MemoryMJudge.cOpenWithMemory,
     EIJudge.cV1, EIJudge.cV2, MemoryGJudge.cG6, MemoryGJudge.cOpenLocal,
