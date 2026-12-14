@@ -194,6 +194,8 @@ def ledger : List (List Label × Claim) :=
    ([openHypothesis], c20),
    ([empiricalResult], ChoraleJudge.cArchMean),
    ([empiricalResult], DeamJudge.cB0),
+   ([empiricalResult], DeamJudge.cR2),
+   ([empiricalResult], DeamJudge.cR3),
    ([empiricalResult], CadenceJudge.cS1),
    ([kernelVerified], Theories.DecidableStats.cKth)]
 
@@ -202,7 +204,7 @@ def ledger : List (List Label × Claim) :=
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
   ledger.map (·.2) ++ Papers.P9.claims ++ Papers.P8.claims ++ Papers.P6.claims ++ Papers.P4.claims ++ Papers.P26.claims
-  ++ [ChoraleJudge.cC1, ChoraleJudge.cC2, ChoraleJudge.cC3, DeamJudge.cB1, DeamJudge.cB2, CadenceJudge.cS2]
+  ++ [ChoraleJudge.cC1, ChoraleJudge.cC2, ChoraleJudge.cC3, DeamJudge.cB1, DeamJudge.cB2, DeamJudge.cR1, CadenceJudge.cS2]
 
 #status claims
 

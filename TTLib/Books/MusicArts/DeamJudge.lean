@@ -5,6 +5,7 @@ Authors: Alistair Johnson
 -/
 import TTLib.Core.Claims
 import TTLib.Books.MusicArts.Deam
+import TTLib.Books.MusicArts.DeamRaters
 
 /-!
 # Music and Arts: BRECVEMA as dynamics, judged (ISS-176)
@@ -20,10 +21,12 @@ namespace TTLib.Books.MusicArts.DeamJudge
 open TTLib Deam
 
 opaque songsObs : List Song
+opaque iccObs : Int × Int
 
 /-- The record, as the script wrote it. -/
 class Recorded : Prop where
   songs : songsObs = Deam.songs
+  icc : iccObs = (DeamRaters.icc, DeamRaters.iccRater)
 
 /-- The k-th smallest (from 0) of values in 0..40: the first value whose count of values at or below it exceeds k. -/
 def kth (l : List Nat) (k : Nat) : Nat :=
@@ -66,5 +69,33 @@ set_option maxRecDepth 20000 in
 instance : Refutation cB2 := .ofDenial fun {h} => by rw [h.songs]; decide
 
 def claims : List Claim := [cB0, cB1, cB2]
+
+/-! R1-R3, registered in commit 59d7e1fc (R3 added in commit 70382b56), before any value: whose clock?
+(`DeamRaters`; ICC(1) in thousandths). -/
+
+def cR1 : Claim where
+  id := "MusicArts.r1-music-sets-clock"
+  text := "Registered R1 (the music sets the clock): the song accounts for at least half the variance of the arousal \
+    ratings' timescale across raters (ICC(1) at least 0.5)."
+  statement := ∀ [Recorded], 500 ≤ iccObs.1
+  denial := ∀ [Recorded], ¬ 500 ≤ iccObs.1
+
+instance : Refutation cR1 := .ofDenial fun {h} => by rw [h.icc]; decide
+
+def cR2 : Claim where
+  id := "MusicArts.r2-raters-set-clock"
+  text := "Registered R2 (the raters' inertia sets it): the song accounts for less than a fifth of that variance."
+  statement := ∀ [Recorded], iccObs.1 < 200
+  denial := ∀ [Recorded], ¬ iccObs.1 < 200
+
+instance : Witness cR2 := .of fun {h} => by rw [h.icc]; decide
+
+def cR3 : Claim where
+  id := "MusicArts.r3-rater-over-song"
+  text := "Registered R3: the rater accounts for more of it than the song does."
+  statement := ∀ [Recorded], iccObs.1 < iccObs.2
+  denial := ∀ [Recorded], ¬ iccObs.1 < iccObs.2
+
+instance : Witness cR3 := .of fun {h} => by rw [h.icc]; decide
 
 end TTLib.Books.MusicArts.DeamJudge

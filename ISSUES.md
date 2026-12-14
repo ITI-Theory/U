@@ -6573,7 +6573,7 @@ question again; small edits trigger none.
 | Neuroscience | 24,500 | 0 | review triaged; tests to 13 Dec; ISS-180 4d (knife-edge, 64/100), 4e (area weighting: no change), 4f running (the finer fold); the alpha line replicated on Sheffield (R3 holds; R1, R2 refuted); the Sheffield-fitted brain (F4 holds; F1-F3 refuted); the fit draws the line 1.6x too broad (L1-L3 hold); the weighted fit (P1, P4 hold; P2, P3 refuted: medians of parameters); the medoid brain (MD3 holds; MD1, MD2 refuted: the fit's bounds); 30k next |
 | Clinical Psychology | 19,500 | 0 | (the Trauma volume) EMDR, the window, the return of fear (13 Dec); polyvagal as a Lean model; 14 Dec: the proportional update (R5 refuted: R3 rested on the overshoot; R7 holds; R8 refuted: recall and triggering are one act); the well claim against one person's daily life (WC1-WC4 refuted) |
 | Psychiatry and ASD | 18,900 | 0 | double empathy (DE1, DE2 refuted); E/I on Sheffield's open EEG (14 Dec: X1, X3 hold, X2 refuted; no group difference, AUC 0.51); the narrow tongue as a narrow line (N1-N4 refuted; the other way, AUC 0.27) |
-| Music and Arts | 18,100 | 0 | chorales as a landscape, DEAM's clocks (13 Dec); 14 Dec: the cadence as a floor (S1 holds, S2 refuted) |
+| Music and Arts | 18,100 | 0 | chorales as a landscape, DEAM's clocks (13 Dec); 14 Dec: the cadence as a floor (S1 holds, S2 refuted); whose clock? (R2, R3 hold, R1 refuted: the rater's, ICC 0.29 vs the song's 0.045) |
 | Social Science | 19,300 | 0 | conventions' tipping, synchrony vs rapport (13 Dec); 14 Dec: Lewis's conventions as a Lean model (the best-response threshold against Centola); memory as the basin's depth (C1-C3 hold: 4% without memory, 25% at 9-12) |
 | Law | 19,800 | 0 | von Hirsch as a Lean model; three laws plugged in: US (P1, P2 hold; P3, P4 refuted), England and Wales (U1, U2 hold), Minnesota (M1 holds; M3, M4 refuted) |
 | PPE | 18,700 | 0 | social choice over landscapes (cardinal unit comparability); legitimacy on the WGI (L2 holds; L1, L3 refuted); collective action in pairs (T1 holds; T2, T3 refuted); in groups of four (G1, G3 hold; G2 refuted: punishment deepens a basin already there) |
@@ -15421,6 +15421,9 @@ as for every document. One book first, read by the author, then the rest.
       row begins with the rater's worker id (a hash), so raters are identifiable across songs. R1, R2 unchanged
       (the id skipped). Added, R3 (whose clock, directly): ICC(1) of tau with the rater as the group (raters with at
       least 5 complete series) exceeds ICC(1) with the song as the group.
+      (14 Dec 07:1x, Copilot) Judged: 1,802 songs, 17,720 complete series: ICC(1) by song 0.045; 574 raters, 14,942
+      series: ICC(1) by rater 0.289. R1 REFUTED; R2 HOLDS; R3 HOLDS. The clock is the hand's. Book: two paragraphs after
+      "The mechanisms' clocks, tested".
 - [ ] Social Science: language and conventions, REGISTERED (13 Dec 23:4x, Copilot; the paper's headline known
       (failure at 21% committed, success at 25%) and trial 1's first rows seen; a transfer test, labelled so). Centola,
       Becker and Baronchelli 2018 (Science 360:1116), their complete trial data (ndg.asc.upenn.edu, the PDF; no licence
