@@ -15510,6 +15510,17 @@ as for every document. One book first, read by the author, then the rest.
       proof exists (github.com/ChihChengLiang/arrow, Apache-2.0, one file, no sorry) but docs/LEAN.md says libraries
       are imported, never copied, and TTLib's closure allows only Mathlib, Physlib and std. For the author (desk): import
       it as a dependency, vendor it with its licence, or write our own.
+- [ ] PPE: collective action, basins against a slide, REGISTERED (14 Dec 04:2x, Copilot, before the data are
+      downloaded; only the deposit's description read). Data: Wang, Hilbe and Zhang, "The dynamics of cooperation in
+      asymmetric public goods games" (Zenodo 10.5281/zenodo.16918146, CC BY 4.0): pairs over repeated rounds, five
+      treatments, a threshold game (20 rounds a session) and a linear game (22 rounds in session 1). Each session-1 pair
+      once: the "_Type 1" sheets, each block's first two rows (Player 1, Player 2), all treatments. Per pair: the total
+      contribution per round; its mean over the first 5 and the last 5 rounds. A threshold game has two stable outcomes
+      (coordinate or not), a linear one a slide (towards free riding). T1 (two basins): the threshold pairs' last-5 means
+      are bimodal, Sarle's bimodality coefficient above 0.555. T2 (the slide): in the linear game, the last-5 mean is
+      below the first-5 mean in at least two thirds of pairs. T3 (no basins in the linear game): the linear pairs'
+      last-5 means have a bimodality coefficient at most 0.555. Script books/T-Theory/ppe/public_goods.py writes
+      TTLib/Books/PPE/PublicGoods.lean; judge PublicGoodsJudge.lean.
 - [ ] PPE, the kick-off (13 Dec 22:08, the author: "ppe is fine, looks like lawlean has two books already"). Defaults:
       (1) social choice in Lean: Arrow's theorem stated (Mathlib or ours) and the programme's claim that a well-being
       landscape escapes it made a checkable claim (which axiom it drops, at what cost); (2) legitimacy as a basin,
