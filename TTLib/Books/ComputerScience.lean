@@ -245,7 +245,7 @@ def ledger : List (List Label × Claim) :=
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ [AnnealJudge.cQ1, CapacityJudge.cH2, CapacityJudge.cH3, SpikeJudge.cB3, ModernJudge.cF1, ModernJudge.cF3, LzJudge.cZ1, LzNewJudge.cZ4, DecideCostJudge.cK1, DecideCostJudge.cK2, HopfieldChoralesJudge.cH2] ++ Papers.P19.claims ++ Papers.P12.claims ++ Papers.P4.claims ++ Papers.P3.claims ++ Papers.P1.claims
+  ledger.map (·.2) ++ [AnnealJudge.cQ1, CapacityJudge.cH2, CapacityJudge.cH3, SpikeJudge.cB3, ModernJudge.cF1, ModernJudge.cF3, LzJudge.cZ1, LzNewJudge.cZ4, DecideCostJudge.cK1, DecideCostJudge.cK2, HopfieldChoralesJudge.cH2, HopfieldChoralesJudge.cH3] ++ Papers.P19.claims ++ Papers.P12.claims ++ Papers.P4.claims ++ Papers.P3.claims ++ Papers.P1.claims
 
 #status claims
 

@@ -19,5 +19,7 @@ def chorales : Nat := 161
 def capRandom : Nat := 6
 def capChorales : Nat := 5
 def capCentred : Nat := 4
+/-- H3 (registered in commit 6417d399): centred learning and centred input. -/
+def capCentredInput : Nat := 4
 
 end TTLib.Books.ComputerScience.HopfieldChorales

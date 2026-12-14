@@ -37,22 +37,22 @@ def contours():
     return np.array(pats)
 
 
-def stable_frac(X, centre=None):
+def stable_frac(X, centre=None, centred_input=False):
     Y = X if centre is None else X - centre
     W = Y.T @ Y / N
     np.fill_diagonal(W, 0.0)
-    h = X @ W.T
+    h = (Y if centred_input else X) @ W.T
     s = np.where(h >= 0, 1.0, -1.0)
     return float(np.mean(np.all(s == X, axis=1)))
 
 
-def capacity(pool, rng, centre=None, random=False):
+def capacity(pool, rng, centre=None, random=False, centred_input=False):
     best = 0
     for M in range(1, 31):
         fr = []
         for _ in range(20):
             X = rng.choice([-1.0, 1.0], size=(M, N)) if random else pool[rng.choice(len(pool), size=M, replace=False)]
-            fr.append(stable_frac(X, centre))
+            fr.append(stable_frac(X, centre, centred_input))
         if np.mean(fr) >= 0.9:
             best = M
     return best
@@ -65,7 +65,8 @@ def main():
     cr = capacity(pool, np.random.default_rng(11), random=True)
     cc = capacity(pool, np.random.default_rng(11))
     cz = capacity(pool, np.random.default_rng(11), centre=m)
-    print(f"capacity: random {cr}, chorales {cc}, chorales centred {cz}")
+    ci = capacity(pool, np.random.default_rng(11), centre=m, centred_input=True)
+    print(f"capacity: random {cr}, chorales {cc}, chorales centred {cz}, centred learning and input {ci}")
     OUT.write_text(f"""/-
 Copyright (c) 2026 Alistair Johnson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE-APACHE.
@@ -87,6 +88,8 @@ def chorales : Nat := {len(pool)}
 def capRandom : Nat := {cr}
 def capChorales : Nat := {cc}
 def capCentred : Nat := {cz}
+/-- H3 (registered in commit 6417d399): centred learning and centred input. -/
+def capCentredInput : Nat := {ci}
 
 end TTLib.Books.ComputerScience.HopfieldChorales
 """, encoding="utf-8", newline="\n")

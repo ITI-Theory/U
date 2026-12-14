@@ -20,12 +20,14 @@ open TTLib HopfieldChorales
 opaque randomObs : Nat
 opaque choralesObs : Nat
 opaque centredObs : Nat
+opaque centredInputObs : Nat
 
 /-- The record, as the script wrote it. -/
 class Recorded : Prop where
   random : randomObs = HopfieldChorales.capRandom
   chorales : choralesObs = HopfieldChorales.capChorales
   centred : centredObs = HopfieldChorales.capCentred
+  centredInput : centredInputObs = HopfieldChorales.capCentredInput
 
 def cH1 : Claim where
   id := "ComputerScience.h1-chorales-lower-capacity"
@@ -41,5 +43,14 @@ def cH2 : Claim where
   denial := ∀ [Recorded], ¬ 4 * randomObs ≤ 5 * centredObs
 
 instance : Refutation cH2 := .ofDenial fun {h} => by rw [h.random, h.centred]; decide
+
+def cH3 : Claim where
+  id := "ComputerScience.h3-centring-consistent"
+  text := "Registered H3 (after H2): centring both the learning and the input restores at least 80% of the random \
+    patterns' capacity."
+  statement := ∀ [Recorded], 4 * randomObs ≤ 5 * centredInputObs
+  denial := ∀ [Recorded], ¬ 4 * randomObs ≤ 5 * centredInputObs
+
+instance : Refutation cH3 := .ofDenial fun {h} => by rw [h.random, h.centredInput]; decide
 
 end TTLib.Books.ComputerScience.HopfieldChoralesJudge

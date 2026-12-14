@@ -15408,6 +15408,9 @@ as for every document. One book first, read by the author, then the rest.
       a stored pattern stable if sign(W (x - m)) = x (|m_i| < 1, so x - m has x's signs). Same corpus, draws (seed 11)
       and capacity rule. H3: the chorales' capacity so measured is at least 80% of the random patterns' (>= 5 of 6).
       hopfield_chorales.py --consistent adds capCentredInput to the record; judged in HopfieldChoralesJudge.lean.
+      (14 Dec 03:3x, Copilot) Judged: H3 REFUTED (4). Diagnostic (labelled): mean |overlap| chorales 0.126, centred
+      0.121, random 0.114; 16 pairs of identical contours (Bach reharmonised tunes): repetition, not bias. (The script
+      computes H3 without a flag: the record's fourth number.)
 - [ ] Law: von Hirsch's proportionality against a sentencing scale, REGISTERED (13 Dec 23:4x, Copilot, before the
       table is downloaded; the table's general shape known, as everyone's). The scale: the US Sentencing Commission's
       Sentencing Table (Guidelines Manual 2024, Ch. 5 Pt. A; public domain, a US government work): offence levels 1-43
