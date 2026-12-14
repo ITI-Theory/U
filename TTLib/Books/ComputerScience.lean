@@ -23,6 +23,7 @@ import TTLib.Books.ComputerScience.HopfieldChoralesJudge
 import TTLib.Books.ComputerScience.AesopFreshJudge
 import TTLib.Theories.ComputableExp
 import TTLib.Theories.CertifiedSoftmax
+import TTLib.Theories.EightMechanisms
 import TTLib.Theories.DecidableStats
 import TTLib.Theories.Proportionality
 
@@ -248,7 +249,9 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Theories.ComputableExp.cCertified),
    ([kernelVerified], Theories.ComputableExp.cE),
    ([kernelVerified], Theories.CertifiedSoftmax.cEnclosed),
-   ([kernelVerified], Theories.CertifiedSoftmax.cFearStays)]
+   ([kernelVerified], Theories.CertifiedSoftmax.cFearStays),
+   ([kernelVerified], Theories.EightMechanisms.cNoMinimum),
+   ([kernelVerified], Theories.EightMechanisms.cDiverges)]
 
 #labels ledger
 

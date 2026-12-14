@@ -6601,6 +6601,15 @@ Classical.choice, Quot.sound). A first version ran ten box steps with Nat.find f
 finished after 20 minutes (well-founded recursion); stopped. CS: "The benchmark, run with a certificate". Next (CS):
 a fair benchmark, every model given the same cue and target from a state none stores; certifying the FM-HN gate
 needs SomaField's field equations in TTLib.
+(14 Dec 15:14, Copilot) FOUND, kernel-verified: TTLib/Theories/EightMechanisms.lean. The library's W8 (TTLib.Core.W8,
+checked equal to W8q entry by entry) is positive definite: W8 - (3/10) I = L D L^T with eight positive pivots (decide
++kernel). So energy8 = -1/2 e W8 e has no minimum (no_minimum) and the step e + dt W8 e multiplies |e|^2 by at least
+1 + 3dt/5 (diverges): the fear and awe patterns are not basins; the benchmark's FM-HN settle loop never stops. P3's
+COID-ENG-2 (descent) stays true. Exploration (not a test): on +-1 states, 224 of 256 corners are fixed at
+self-coupling 6/5, 8 at 0. Books: Neuroscience "The eight-mechanism energy has no valleys"; CS benchmark paragraph;
+FM (energy8 paragraph). OPEN, the author's choice: the repair, (a) +-1 states and zero self-coupling, (b) +-1 at 6/5,
+(c) continuous with a saturating activation e' = e + dt(-e + W tanh(g e)), the gain as the limbic temperature
+(Copilot's recommendation), (d) leave as stated.
 
 The order: the books one by one, each correcting its papers; the papers' last boxes (ISS-177, ISS-174); USC's release
 subset (ISS-141: TTLib closed, the SpaceTime clash, the public library, the comments, typed constants; the DSL,
@@ -11250,6 +11259,16 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       hints made a standing rule set for the shapes; the ten placements re-run with the rule set alone; the score
       recorded. (9) All 81 of the programme's own equations held in Lean (each `lean` field naming a declaration that
       states it), in batches by family, the census's #guard rising to 81; a day's work or more, after (6)-(8).
+      (14 Dec 15:11, the author: "fine to add, if we need it, mathlib may have it all already") TAU CETI
+      (github.com/TauCetiProject/TauCeti, Apache-2.0; incubated by the Lean FRO and the Mathlib Initiative; AI-written,
+      human roadmaps) is an allowed root (TTLib/Tools/Closure.lean), added as a lake dependency only when Mathlib lacks
+      what a module needs. Candidates found (14 Dec): tempered distributions (Analysis/Pseudodifferential, Sobolev: FM
+      route 2 for the two delta kernels, level-cosmic-web and retarded-green-damped); Green's functions
+      (Analysis/PDE/GreenFunction); softmax and attention (Analysis/SpecialFunctions/Softmax) and rational certificates
+      for networks (Analysis/NeuralNetwork/Robustness) beside CertifiedSoftmax; LDL and PosSemidef (beside
+      EightMechanisms' certificate); interval numerics (Numerics/Interval). Its embeddings repository indexes Mathlib,
+      Tau Ceti and CSLib declarations for finding reuse. Caution: Tau Ceti follows Mathlib master hourly; a dependency
+      pins a Tau Ceti commit built on TTLib's Mathlib revision, or both move together.
       (14 Dec 11:4x, Copilot) (6) DONE: Core/Shapes gains Onset (margin_critical, crossing_unique; Tipping.toOnset)
       and Hysteresis (bistable, only_low, only_high). Theories/Locking.lean: Adler's theorem, proved (locks iff |Δ| <= K).
       Placed: the optimal-velocity ring's margin and locking (onsets), the walkers' stop/restart relay (hysteresis,

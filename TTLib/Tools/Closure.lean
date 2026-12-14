@@ -10,8 +10,9 @@ import TTLib
 
 A library is closed: what it needs and what it gives out are in its own tree, so a paper, Sherlock or the Soma
 Machine can require it as they require Mathlib, and none of it reaches back into this repository. A TTLib
-module may import TTLib, the standard libraries, Physlib and CSLib (the Lean Computer Science Library, added
-13 Dec 2026, ISS-179); OpenCyc becomes `TTLib.Cyc`. Run with
+module may import TTLib, the standard libraries, Physlib, CSLib (the Lean Computer Science Library, added
+13 Dec 2026, ISS-179) and Tau Ceti (the Lean FRO's and Mathlib Initiative's library downstream of Mathlib, allowed
+14 Dec 2026, ISS-141, when Mathlib lacks what is needed); OpenCyc becomes `TTLib.Cyc`. Run with
 `lake env lean TTLib/Tools/Closure.lean`: every import from outside, module by module, is the to-do list of the moves
 (the papers' proofs and Sherlock's fishing maths into TTLib; generated data into the library, committed). When
 the list is empty the `#guard` below is switched on and keeps it so.
@@ -23,7 +24,7 @@ namespace TTLib.Tools.Closure
 
 /-- The roots a TTLib module may import. -/
 def allowed : List Name :=
-  [`TTLib, `Mathlib, `Physlib, `Cslib, `Init, `Lean, `Std, `Batteries, `Aesop, `Qq, `ProofWidgets, `Plausible,
+  [`TTLib, `Mathlib, `Physlib, `Cslib, `TauCeti, `Init, `Lean, `Std, `Batteries, `Aesop, `Qq, `ProofWidgets, `Plausible,
    `LeanSearchClient, `ImportGraph, `Lake]
 
 /-- Each TTLib module's imports from outside the allowed roots. -/
