@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-formal-mathematics.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-formal-mathematics" "[T]-Theory: Mathematics" document "BOOK-formal-mathematics"
-  source "books/T-Theory/formal-mathematics/book-formal-mathematics.md" frozen "63beaea5" blob "fe89fd91a95157f01cfd59baa64811b167150639"
+  source "books/T-Theory/formal-mathematics/book-formal-mathematics.md" frozen "e8c43693" blob "c0479adf3e8ca697e7b813cff7866fd89dcf9d06"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-formal-mathematics.yaml"
 
   claim M1
