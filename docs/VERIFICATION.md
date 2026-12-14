@@ -121,24 +121,24 @@ Lean, or weaken the label); *contradicted*, a claim the model refutes.
 | Document           | Rows | Agree | Understated | Unrecorded | Unbacked | Contradicted |
 |--------------------|------|-------|-------------|------------|----------|--------------|
 | Background         | 29   | 28    | 0           | 1          | 0        | 0            |
-| ClinicalPsychology | 22   | 22    | 0           | 0          | 0        | 0            |
-| ComplexSystems     | 21   | 21    | 0           | 0          | 0        | 0            |
-| ComputerScience    | 25   | 22    | 0           | 3          | 0        | 0            |
-| Economics          | 20   | 20    | 0           | 0          | 0        | 0            |
-| FormalMathematics  | 22   | 20    | 0           | 2          | 0        | 0            |
+| ClinicalPsychology | 33   | 33    | 0           | 0          | 0        | 0            |
+| ComplexSystems     | 61   | 61    | 0           | 0          | 0        | 0            |
+| ComputerScience    | 73   | 70    | 0           | 3          | 0        | 0            |
+| Economics          | 29   | 29    | 0           | 0          | 0        | 0            |
+| FormalMathematics  | 44   | 42    | 0           | 2          | 0        | 0            |
 | Gateway            | 20   | 19    | 0           | 1          | 0        | 0            |
-| Geophysics         | 40   | 36    | 0           | 4          | 0        | 0            |
-| Law                | 24   | 23    | 0           | 1          | 0        | 0            |
-| MusicArts          | 20   | 19    | 0           | 1          | 0        | 0            |
-| Neuroscience       | 20   | 17    | 0           | 3          | 0        | 0            |
-| PPE                | 22   | 21    | 0           | 1          | 0        | 0            |
+| Geophysics         | 61   | 57    | 0           | 4          | 0        | 0            |
+| Law                | 73   | 72    | 0           | 1          | 0        | 0            |
+| MusicArts          | 26   | 25    | 0           | 1          | 0        | 0            |
+| Neuroscience       | 93   | 90    | 0           | 3          | 0        | 0            |
+| PPE                | 37   | 36    | 0           | 1          | 0        | 0            |
 | Philosophy         | 53   | 52    | 0           | 1          | 0        | 0            |
-| Physics            | 22   | 21    | 0           | 1          | 0        | 0            |
-| PsychiatryASD      | 22   | 21    | 0           | 1          | 0        | 0            |
-| SocialScience      | 19   | 19    | 0           | 0          | 0        | 0            |
+| Physics            | 52   | 51    | 0           | 1          | 0        | 0            |
+| PsychiatryASD      | 26   | 25    | 0           | 1          | 0        | 0            |
+| SocialScience      | 27   | 27    | 0           | 0          | 0        | 0            |
 | Course             | 76   | 52    | 0           | 24         | 0        | 0            |
 | Atlas              | 146  | 111   | 0           | 35         | 0        | 0            |
-| **All**            | 623  | 544   | 0           | 79         | 0        | 0            |
+| **All**            | 959  | 880   | 0           | 79         | 0        | 0            |
 
 ## Reproducing it
 
