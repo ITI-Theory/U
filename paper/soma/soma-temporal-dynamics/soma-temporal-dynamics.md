@@ -594,6 +594,10 @@ and decided them in Lean:
   0.85 s, median 0.29 s: not one subject reaches a second. The formula and the alpha band together give a
   percept's afterglow, not the "seconds to minutes" of short-term somatic memory; a memory that long would need an
   oscillation below 0.1 Hz with a line narrower than a tenth of a hertz, which hours of recording could test.
+- **The same, replicated** (`TTLib.Books.Neuroscience.LinewidthSheffieldJudge`, registered again before any peak was
+  computed). In 42 eyes-closed EEGs with an alpha peak from a second laboratory (Dickinson, Jeste and Milne's open
+  Sheffield recordings), the peak is at a median 9.98 Hz and the memory again a median 0.27 s, at most 0.59 s: the
+  short memory replicates. The damped-oscillator shape does not: the Lorentzian fits better in only 20 of 42.
 - **The memory in the body's slow rhythm** (`TTLib.Books.Neuroscience.SlowLineJudge`). In two-hour resting heart-rate
   records of forty healthy adults (PhysioNet Fantasia), the 0.1 Hz line stands above the background in 23 (15 of 20
   young, 8 of 20 elderly) and is fitted better by a Lorentzian in 16 of them. The memory it gives has a median of
