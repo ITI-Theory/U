@@ -146,6 +146,13 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   labelled, the other way: autistic adults' line memory 212 vs 339 ms, DFA 0.70 vs 0.81, AUC 0.27, p 0.01; a lead
   for a registered replication). Social Science: memory as the basin's depth (naming game with memory M; C1-C3 hold:
   4% at M = 1, 25% at M = 9-12, where Centola fitted people). Next for the Lewis model: a memory parameter.
+- **14 Dec 05:5x-06:3x:** Conventions.lean: memory shields a convention from a minority (Condorcet for a minority,
+  M = 1, 3, 5, proved; general odd M open). PPE G1-G3 (Herrmann's groups of four) registered but BLOCKED: Dryad
+  needs a login (desk, ISS-081). Neuroscience, where the lost memory went (ISS-180): the fit draws the alpha line 1.6x
+  too broad (L1-L3 hold); a peak-weighted fit draws each line right (P1) but the parameter-wise median brain still
+  forgets (P2, P3 refuted: the median parameters' spectrum is 3 Hz wide); the medoid brain (recording 52) gets 159 ms
+  (MD1, MD2 refuted): its fit sits at the top of the allowed synaptic rates. For the author: are LO/HI in
+  eeg_corticothalamic.py physiological limits (then the narrow line is the model's limit) or may they widen?
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
