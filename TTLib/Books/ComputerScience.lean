@@ -18,6 +18,8 @@ import TTLib.Books.ComputerScience.LzJudge
 import TTLib.Books.ComputerScience.LzNewJudge
 import TTLib.Books.ComputerScience.Tours
 import TTLib.Books.ComputerScience.DecideCostJudge
+import TTLib.Books.ComputerScience.MedianCostJudge
+import TTLib.Theories.DecidableStats
 import TTLib.Theories.Proportionality
 
 /-!
@@ -231,7 +233,11 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], DecideCostJudge.cK3),
    ([empiricalResult], DecideCostJudge.cK4),
    ([empiricalResult], DecideCostJudge.cK5),
-   ([kernelVerified], Theories.Proportionality.cAdjacent)]
+   ([kernelVerified], Theories.Proportionality.cAdjacent),
+   ([empiricalResult], MedianCostJudge.cS1),
+   ([empiricalResult], MedianCostJudge.cS2),
+   ([empiricalResult], MedianCostJudge.cS3),
+   ([kernelVerified], Theories.DecidableStats.cSort)]
 
 #labels ledger
 

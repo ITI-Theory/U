@@ -5,7 +5,9 @@ Authors: Alistair Johnson
 -/
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Data.List.Sort
 import TTLib.Core.Claims
+import TTLib.Books.ComplexSystems.BreakJudge
 
 /-!
 # Statistics the kernel can decide (ISS-176; Formal Mathematics, "Statistics the Kernel Can Decide")
@@ -49,5 +51,35 @@ def cCorr : Claim where
     (p / q * Real.sqrt (vx * vy) ≤ cov ↔ 0 ≤ cov ∧ p ^ 2 * (vx * vy) ≤ q ^ 2 * cov ^ 2)
 
 instance : Witness cCorr := .of corr_threshold_iff
+
+open TTLib.Books.ComplexSystems in
+/-- The judges' hand-written insertion is Mathlib's `orderedInsert`. -/
+theorem ins_eq (x : ℕ) (l : List ℕ) : BreakJudge.ins x l = l.orderedInsert (· ≤ ·) x := by
+  induction l with
+  | nil => rfl
+  | cons y ys ih => simp [BreakJudge.ins, List.orderedInsert, ih]
+
+open TTLib.Books.ComplexSystems in
+/-- The judges' hand-written structural sort is Mathlib's verified `List.insertionSort`. -/
+theorem isort_eq (l : List ℕ) : BreakJudge.isort l = l.insertionSort (· ≤ ·) := by
+  induction l with
+  | nil => rfl
+  | cons x xs ih => simp [BreakJudge.isort, List.insertionSort, ih, ins_eq]
+
+open TTLib.Books.ComplexSystems in
+/-- So the judges' sort is sorted and a permutation of its input, by Mathlib's lemmas. -/
+theorem isort_sorted_perm (l : List ℕ) :
+    (BreakJudge.isort l).Pairwise (· ≤ ·) ∧ (BreakJudge.isort l).Perm l := by
+  rw [isort_eq]
+  exact ⟨List.pairwise_insertionSort _ l, List.perm_insertionSort _ l⟩
+
+def cSort : Claim where
+  id := "DecidableStats.judges-sort-verified"
+  text := "The judges' hand-written structural insertion sort (used in five judges' medians) is Mathlib's verified \
+    List.insertionSort: its output is sorted and a permutation of its input."
+  statement := ∀ l : List ℕ, (TTLib.Books.ComplexSystems.BreakJudge.isort l).Pairwise (· ≤ ·) ∧
+    (TTLib.Books.ComplexSystems.BreakJudge.isort l).Perm l
+
+instance : Witness cSort := .of isort_sorted_perm
 
 end TTLib.Theories.DecidableStats

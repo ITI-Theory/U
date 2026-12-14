@@ -15373,7 +15373,7 @@ as for every document. One book first, read by the author, then the rest.
       DecideCostJudge.lean.
       (14 Dec 01:4x, Copilot) Judged: K4 HOLDS (slope 2.219: 0.78, 3.29, 15.2, 78.8 s), K5 HOLDS (slope 0.991: 0.019,
       0.033, 0.070, 0.146 s). At 256 levels the adjacent check is ~540 times cheaper.
-- [ ] Computer Science: kernel-reducible statistics, REGISTERED (14 Dec 02:4x, Copilot, before any code). A theorem:
+- [ ] Computer Science: kernel-reducible statistics, REGISTERED (14 Dec 02:3x, Copilot, before any code). A theorem:
       the judges' hand-written structural insertion sort (ComplexSystems.BreakJudge.isort, used in five judges) is
       Mathlib's List.insertionSort (· ≤ ·), so its output is sorted and a permutation of its input by Mathlib's lemmas.
       A measurement, inside Lean (the profiler's "type checking", best of 2, as K4-K5): lists of n values in 0..40
@@ -15383,6 +15383,9 @@ as for every document. One book first, read by the author, then the rest.
       [0.6, 1.4]. S3: at n = 1600, (b) at least 5 times cheaper. Script books/T-Theory/computer-science/median_cost.py
       writes TTLib/Books/ComputerScience/MedianCost.lean; judge MedianCostJudge.lean; the theorem in
       TTLib/Theories/DecidableStats.lean.
+      (14 Dec 02:5x, Copilot) Judged: S1 HOLDS (slope 1.939: 0.51, 1.99, 7.65, 28.5 s), S2 HOLDS (0.877: 0.36, 0.70,
+      1.44, 2.15 s), S3 HOLDS (13x at 1600); every decision also matched numpy's median. Theorem: DecidableStats.isort_eq
+      (the judges' isort is List.insertionSort), so its output is sorted and a permutation (Mathlib's lemmas).
 - [ ] Law: von Hirsch's proportionality against a sentencing scale, REGISTERED (13 Dec 23:4x, Copilot, before the
       table is downloaded; the table's general shape known, as everyone's). The scale: the US Sentencing Commission's
       Sentencing Table (Guidelines Manual 2024, Ch. 5 Pt. A; public domain, a US government work): offence levels 1-43
