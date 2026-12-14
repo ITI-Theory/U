@@ -16154,6 +16154,11 @@ as for every document. One book first, read by the author, then the rest.
       landscape) in at least 80 per cent. V3: where a Condorcet winner exists, it has the lowest Borda energy (unlisted
       alternatives at the mean of the positions left) in at least 80 per cent. Script books/T-Theory/ppe/
       electorates.py writes TTLib/Books/PPE/Electorates.lean; judged in ElectoratesJudge.lean.
+      DISCLOSED: 207 files with ties left out as registered, which removed most American city elections (burlington,
+      aspen, berkley, oakland, pierce, sf, sl, takomapark, vermont gave no strict-order file); two Minneapolis files
+      left out by size alone (write-ins: 477 and 379 alternatives; cap 30), before any result. 401 elections. Judged
+      (14 Dec, before 23:40, ElectoratesJudge.lean, kernel; blind): V1 HOLDS (397); V2 HOLDS (375; 22 of the 26 cycles in ERS,
+      2 Glasgow, 2 of 279 NSW); V3 HOLDS (377 of 397). Book: "Do real electorates cycle?".
 - [ ] PPE: CONDITIONAL COOPERATION AS A CONTRACTION, REGISTERED (14 Dec 22:5x, Copilot, before any response slope is
       computed; H-AL's PPE expert review, q3: Fischbacher, Gaechter and Fehr 2001's conditional cooperators). The
       model: a linear response s' = a + b s with 0 <= b < 1 is a contraction to one fixed point (one basin; proved in the
