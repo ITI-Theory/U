@@ -667,6 +667,24 @@ The night's purpose was partly to find out what an academic who is not a Lean us
 
 There were also two frictions of provenance, which a formal mathematician meets less often than a scientist. A source under a non-commercial licence can be quoted in a private affidavit but not frozen in the public library, so the DSL needs a form for private sources. And a third-party proof, such as Arrow's, raises the question whether a library may copy what it may not import. Neither is mathematics. Both decide what the mathematics may rest on `interpretive`.
 
+## A criterion derived at midnight, checked
+
+The same night produced a smaller example of the same principle, in the Complex Systems volume. Testing car-following models against walkers in a single file needed a stability criterion that the literature gives only in a limit. That was the full velocity difference model on a ring of $N$, not on an infinite road. It was derived by hand, in the middle of the night, by eliminating the frequency from the real and imaginary parts of the characteristic equation at the stability boundary. The result, $aV'(2-c) = a^2 + a\lambda(2+c) + 2\lambda^2c$ with $c = 1-\cos(2\pi/N)$, then decided a registered verdict. A hand derivation made at that hour is exactly the kind of mathematics that should not be trusted on its author's word.
+
+So it was checked (`TTLib.Theories.RingStability`). Stated as a theorem over the reals, the hypotheses are the two parts of the characteristic equation, $\sin^2\theta = c(2-c)$, and the non-vanishing of $aV'$ and of $c$. The conclusion is the criterion. The proof is four applications of `linear_combination`: one multiplies the real part by the square of $a + \lambda c$, one substitutes the imaginary part, one replaces $\sin^2$, and one cancels $c$. Its axioms are Lean's standard three `kernel-verified`. Two corollaries check the derivation against what was already known. At $\lambda = 0$ it gives the optimal velocity criterion the volume used for the ring road, $V'(2-c) = a$. On a long ring, $c \to 0$, it gives the model's published long-wave criterion, $V' = a/2 + \lambda$ `kernel-verified`.
+
+The mathematics is elementary. What matters is where it now sits. A verdict in an applied book (the full velocity difference model fails to place stop-and-go in people) rests on a criterion, and the criterion now rests on the kernel. If the algebra had been wrong, the elimination would not have closed and the proof would have failed. The book would then have had to report the derivation's error, not just a model's failure. A reader who doubts the verdict can dispute the data, the fit or the registration, but not the algebra. That is the division of labour this volume argues for throughout: the kernel takes the part of an argument that can be made certain, so that the argument about the rest can be had in the open.
+
+## Two errors the method caught, and one it could not
+
+The night's work also tested the method on its own author, and the results belong here because they show the method's reach and its edge.
+
+The first error was caught by the model. Every ledger row in the books carries a label typed by a person and a state computed by the kernel, and the model compares them. After the night's additions, 734 rows across eighteen ledgers agreed, 79 were unrecorded (open hypotheses and readings with no Lean object, as they should be), and one disagreed. It was the bridge described above, the law judged by the theory's own predicate. It was labelled an empirical result, but the kernel computed it as unconditionally verified. The comparison called that "understated". The claim had been stated over the transcribed table itself rather than over the observation that the table is the record. So the kernel verified a fact about a list of numbers, and the link to the world, the assumption that those numbers are the US Sentencing Commission's, had dropped out of the statement. Restated over the record, as every judge in the programme is, the claim became "kernel-verified in context", which an empirical label agrees with. The disagreement was small and the repair took minutes. But the error was a real one: a claim about the world had quietly become a claim about a list, and only the comparison of label and state could have noticed.
+
+The second error was caught by the repository. Every registration in the night's work carried a time written in the issue's text, and those times had drifted. Writing quickly, the author's assistant had labelled some registrations up to a day late, which on paper put registrations after the results they preceded. The commit history settled it, because every registration was committed before its analysis code, and a commit's time is recorded by git, not typed. The labels were corrected to the commits, and the method's statement was sharpened: a registration's time is its commit's, and the prose is only a pointer to it.
+
+The third error the method could not catch, and the book should say so plainly. A registration fixes what will count as success before the data are seen. It cannot fix what the registrant already knew. Several of the night's registrations were made after an earlier test on the same data and because of it, and some were made knowing the data's general shape. Each says so in its text. The kernel decides whether a recorded number satisfies a registered inequality. It cannot decide whether the inequality was chosen in ignorance of the number. That guarantee rests on the order of commits and on the registrant's honesty about what they had seen, and the method's only defence is to make both visible.
+
 ## Ledger
 
 | Claim | Label | Source |
@@ -678,6 +696,7 @@ There were also two frictions of provenance, which a formal mathematician meets 
 | In a finite structural market, a higher barrier is hit no later; the equity default swap's fair spread is at least the CDS's at equal payout. | `kernel-verified` | `Theories.EquityDefaultSwap` |
 | The US Sentencing Table, plugged into the theory as a finite scale, satisfies the theory's own ordinal predicate. | `kernel-verified` | `Law.SentencingTheory` |
 | Arrow's theorem is not proved in TTLib; a Lean 4 proof exists outside it. | `interpretive` | `Theories.SocialChoice`; ISS-081 |
+| The full velocity difference model's ring stability boundary, derived by hand for the single-file tests, is a theorem, with the optimal velocity and long-wave criteria as corollaries. | `kernel-verified` | `Theories.RingStability` |
 
 # Notation Discipline for This Volume
 
