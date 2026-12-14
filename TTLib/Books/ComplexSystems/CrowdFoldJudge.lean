@@ -5,6 +5,7 @@ Authors: Alistair Johnson
 -/
 import TTLib.Core.Claims
 import TTLib.Books.ComplexSystems.CrowdFold
+import TTLib.Books.ComplexSystems.CrowdFoldSmooth
 
 /-!
 # Complex Systems: the single file's fold, judged (ISS-176)
@@ -44,5 +45,31 @@ def cC2 : Claim where
   denial := ∀ [Recorded], ¬ largeMatches ringsObs = true
 
 instance : Refutation cC2 := .ofDenial fun {h} => by rw [h.rings]; decide
+
+opaque smoothObs : List CrowdFoldSmooth.Ring
+
+/-- The smooth-stop record, as the script wrote it. -/
+class RecordedSmooth : Prop where
+  rings : smoothObs = CrowdFoldSmooth.rings
+
+def cZ1 : Claim where
+  id := "ComplexSystems.z1-smooth-small-stable"
+  text := "Registered Z1: the measured two-gap walker with a smooth stop (no hard stop) is stable to a small ripple at \
+    every density."
+  statement := ∀ [RecordedSmooth], smoothObs.all (fun r => !r.awaySmall && decide (r.slowSmall < 1000)) = true
+
+instance : Witness cZ1 := .of fun {h} => by rw [h.rings]; decide
+
+def smoothMatches (rs : List CrowdFoldSmooth.Ring) : Bool :=
+  decide (5 ≤ rs.countP (fun r => !r.awayLarge && decide (1000 ≤ r.slowLarge) == decide (52 ≤ r.n)))
+
+def cZ2 : Claim where
+  id := "ComplexSystems.z2-smooth-large-kick"
+  text := "Registered Z2: with the smooth stop, a two-second stop jams the rings exactly where the walkers jammed, in at \
+    least 5 of 6."
+  statement := ∀ [RecordedSmooth], smoothMatches smoothObs = true
+  denial := ∀ [RecordedSmooth], ¬ smoothMatches smoothObs = true
+
+instance : Refutation cZ2 := .ofDenial fun {h} => by rw [h.rings]; decide
 
 end TTLib.Books.ComplexSystems.CrowdFoldJudge
