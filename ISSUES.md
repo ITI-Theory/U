@@ -11233,6 +11233,12 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       Placed: the optimal-velocity ring's margin and locking (onsets), the walkers' stop/restart relay (hysteresis,
       8 mm window). Census: 10 placements of 8 theories under 6 shapes; gaps 9 (the flock's fold still has no Lean
       model; the Arnold tongue's width formula not placed). FM chapter and Gateway "Where next" updated.
+      (14 Dec 11:5x, Copilot) (7) DONE: PPE, "Riding out bad actors" (after the groups of four): two tolerances, by
+      threshold (Tipping.tolerates; Centola, memory) and by history (Hysteresis; the flock); where the knowing lives
+      (distributed memory, common knowledge, institutions deepening); the hard edge, two new theorems in Conventions
+      (threshold_anti: rewarding B lowers the threshold; any_minority_tips: payoffs can be changed so any minority
+      tips): tolerance holds against shares, not against whoever sets the payoffs. Empirical: the WGI slides fit
+      erosion but cannot confirm it; next registered test: Herrmann et al. (on the desk, the Dryad login).
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — CLOSED
 {{Tags area.app, area.sherlock, area.theory}}
 {{Fields date.created=2026-11-28, date.start=2026-11-28, date.end=2026-12-09, epic=ISS-132-big-bang}}

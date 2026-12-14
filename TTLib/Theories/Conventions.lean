@@ -7,6 +7,7 @@ import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
 import TTLib.Core.Claims
 
 /-!
@@ -130,6 +131,38 @@ def cMemory : Claim where
 
 instance : Witness cMemory := .of fun _ => ⟨fun h0 h => memory_shields h0 h, fun h h1 => memory_amplifies h h1⟩
 
-def claims : List Claim := [cTwoBasins, cThreshold, cPremise, cMemory]
+/-! ## Who sets the payoffs (the PPE volume, "Riding out bad actors") -/
+
+/-- Rewarding B lowers the threshold: `a / (a + b)` falls as `b` rises. -/
+theorem threshold_anti {a b b' : ℚ} (ha : 0 < a) (hb : 0 < b) (h : b < b') : a / (a + b') < a / (a + b) := by
+  rw [div_lt_div_iff₀ (by linarith) (by linarith)]
+  nlinarith
+
+/-- No minority is safe from a change of payoffs: for any share `q > 0`, paying B `b = a / q` makes switching pay at
+that share. -/
+theorem any_minority_tips (a q : ℚ) (ha : 0 < a) (hq : 0 < q) :
+    ∃ g : Game, g.a = a ∧ payA g q < payB g q := by
+  refine ⟨⟨a, a / q, ha, div_pos ha hq⟩, rfl, ?_⟩
+  unfold payA payB
+  have e : q * (a / q) = a := by field_simp
+  rw [e]
+  nlinarith
+
+def cRewardLowers : Claim where
+  id := "Conventions.reward-lowers-threshold"
+  text := "Within Lewis's game, paying more for the rival convention lowers the share needed to tip to it."
+  statement := ∀ a b b' : ℚ, 0 < a → 0 < b → b < b' → a / (a + b') < a / (a + b)
+
+instance : Witness cRewardLowers := .of fun _ _ _ ha hb h => threshold_anti ha hb h
+
+def cAnyMinority : Claim where
+  id := "Conventions.any-minority-tips"
+  text := "Within Lewis's game, payoffs can always be changed so that any minority, however small, makes switching \
+    pay: a convention's tolerance holds against the people's shares, not against whoever sets the payoffs."
+  statement := ∀ a q : ℚ, 0 < a → 0 < q → ∃ g : Game, g.a = a ∧ payA g q < payB g q
+
+instance : Witness cAnyMinority := .of any_minority_tips
+
+def claims : List Claim := [cTwoBasins, cThreshold, cPremise, cMemory, cRewardLowers, cAnyMinority]
 
 end TTLib.Theories.Conventions
