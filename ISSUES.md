@@ -15589,6 +15589,23 @@ as for every document. One book first, read by the author, then the rest.
       (offence level 1-43 by criminal history I-VI; public domain) checked for parity, rank-ordering and spacing, and
       for the weight of prior record against desert's limit; the UK Sentencing Council's guidelines (Open Government
       Licence) a second; the licence of each checked first.
+- [ ] (ISS-176, Law and Psychiatry) FORENSIC PSYCHIATRY, recidivism as a basin (14 Dec 14:18, the author: "maybe do it
+      now, as we dont know for sure thats its just law"). Law's untested line ("Recidivism ... may all involve deep
+      basins", book-law.md:251) made a test. REGISTERED (14 Dec 14:19, Copilot, before the download; only NIJ's codebook
+      read, Appendix 2, 3/29/2021). Data: NIJ's Recidivism Forecasting Challenge full dataset (Georgia Department of
+      Community Supervision; about 26,000 people released on discretionary parole 2013-2015; a US government work,
+      public domain; nij.ojp.gov nij-challenge2021_full_dataset.csv). Re-arrest for a new felony or misdemeanour in
+      years 1, 2, 3 of supervision. Hazards: h1 = share arrested in year 1; h2 = share arrested in year 2 of those not
+      in year 1; h3 = share arrested in year 3 of those not in years 1-2. Rows with a missing outcome are dropped.
+      Known before (disclosed): most recidivism falls in the first year (the literature); the 3-year rate rises with
+      prior record. R1 (the desistance basin deepens; a known result, a check): h1 > h2 > h3. Its limit, stated now: a
+      falling hazard in a population is also what a mixture of fixed risks gives (the riskiest fail first), so R1 cannot
+      by itself tell a deepening basin from heterogeneity. R2 (history; a known result, a check): the 3-year rate rises
+      strictly across prior felony arrest episodes 0-2, 3-5, 6-9, 10+. R3 (the prediction: a deeper well is slower to
+      leave): the hazard falls more slowly where parole requires mental health or substance abuse programming:
+      h3/h1 is larger for Condition_MH_SA = 1 than for 0. R4 (R3's history version): h3/h1 is larger for 10+ prior
+      felony arrest episodes than for 0-2. law/recidivism.py writes TTLib/Books/Law/Recidivism.lean; judged in
+      TTLib/Books/Law/RecidivismJudge.lean.
 - [ ] Computer Science: the cost of judging a law by its theory, REGISTERED (14 Dec 01:1x, Copilot, before any
       code; one measurement known: the US table, n = 43 levels by 6, decided in ~10 s of `lake env lean`, imports
       included). Synthetic monotone tables (levels n in {16, 32, 64, 128}, six categories, minimums strictly rising),
