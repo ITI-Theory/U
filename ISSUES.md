@@ -15733,6 +15733,13 @@ as for every document. One book first, read by the author, then the rest.
       coefficients are computed by the script, as the bimodality coefficients are (a Lean rank correlation is still to
       be written: ISS-141). The author (14 Dec): the study is an angle, not a memory to check. Book: Law, "The
       politics of care" (after the recidivism section).
+- [ ] Computer Science: ATTENTION'S ROBUSTNESS AND TEMPERATURE, REGISTERED (14 Dec 19:09, Copilot, before any run; known:
+      at beta 8 the 1/1000 ball about fear is invariant (proved); an analytic estimate made before the run: the step from
+      fear moves it by about e^(-1.37 beta) x 1.4, which crosses 1/1000 near beta 5.3). The 2020 model, the benchmark's
+      four patterns. AT2: at beta 6 the 1/1000 ball about fear is certified invariant (one certified step from the whole
+      ball lands inside it). AT3: at beta 5 one step of the real model from the fear pattern itself lands outside that
+      ball (certified enclosure of the step, decided). Together: the robustness onset lies between beta 5 and 6.
+      TTLib/Theories/AttentionTemperature.lean, decided by the kernel (no data).
 - [ ] Computer Science: THE COST OF A CERTIFICATE CHECK, REGISTERED (14 Dec 18:51, Copilot, before any of these runs;
       known (disclosed): on the fb3 chain, links 0-10 in one declaration ~4 s and 0-30 ~22 s above the import time, a
       superlinear hint, measured while another Lean process ran). The learned-fear chain (LimbicChains.loss), links
