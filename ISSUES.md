@@ -16096,6 +16096,21 @@ as for every document. One book first, read by the author, then the rest.
       Judged (14 Dec 22:1x, RightsInvariantJudge.lean, kernel; blind): K1 HOLDS (added 441, removed 147); K2 HOLDS
       narrowly (1,608 of 1,749 kept, 91.9%); K3 HOLDS (removal 6 of 18,101 at amendment, 141 of 1,749 at replacement,
       ~240x). Book: "Rights as invariants, tested"; the conclusion updated.
+- [ ] PPE: TRUST ON TWO TIMESCALES, REGISTERED (14 Dec 22:3x, Copilot, before the trust data are downloaded; the
+      author's "is broken trust harder to repair?" and "history can be negative"; Law's H1-H3 and T4 found shocks
+      recovering in expert ratings and professions' levels). Prediction: after a betrayal, experts' ratings of a
+      government recover faster than citizens' own trust in it. Data: citizens' confidence in national government
+      (OECD from the Gallup World Poll, three-year averages, Our World in Data "oecd-average-trust-in-governments");
+      experts' rating: WGI 2026 Government Effectiveness (bld/data/wgi), in the same years. Known (disclosed): a web
+      search snippet showed some values (Greece 43.5, 28, 15 for 2007, 2010, 2013; Portugal 45 and 29 for 2007, 2010;
+      some Polish, Spanish, Swedish and Argentine values); nothing after 2013 for the crisis countries. Countries: the
+      European crisis countries Greece, Ireland, Portugal, Spain, Italy, Cyprus, Iceland, where present. Fall: 2007 to
+      the lower of 2010 and 2013; regained share: (2019 - low) / (2007 - low), on each measure; a measure that did not
+      fall is left out for that country. D1 (check): citizens' trust fell by at least 10 points in most of the countries
+      present. D2 (risky): in most countries where both fell, the experts' rating regained a larger share of its fall
+      by 2019 than citizens' trust did. D3: on average over those countries, citizens' trust regained less than half
+      of its fall by 2019. Script books/T-Theory/ppe/two_timescales.py writes TTLib/Books/PPE/TwoTimescales.lean; judged
+      in TwoTimescalesJudge.lean.
 - [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
