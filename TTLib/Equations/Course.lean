@@ -3,6 +3,7 @@ Copyright (c) 2026 Alistair Johnson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
+import TTLib.Equations.Statements
 import TTLib.Core.Equation
 
 /-!
@@ -35,6 +36,7 @@ def eqResponseGrammar : Equation where
 
 def eqCriticalDensity : Equation where
   id := "critical-density"
+  lean := [``TTLib.Statements.criticalDensity]
   name := "The critical density"
   family := "cosmology"
   tex := "\\rho_c=\\frac{3H_0^2}{8\\pi G}"
@@ -44,6 +46,7 @@ def eqCriticalDensity : Equation where
 
 def eqEnclosedMass : Equation where
   id := "enclosed-mass"
+  lean := [``TTLib.Statements.enclosedMass]
   name := "The mass inside an orbit"
   family := "cosmology"
   tex := "M(<r) = \\frac{v^2r}{G}"

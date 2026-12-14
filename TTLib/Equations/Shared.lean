@@ -10,6 +10,7 @@ import TTLib.Papers.P6
 import LimbicHopfield
 import MTheoryIsomorphism
 import TTLib.Core.Basic
+import TTLib.Equations.Statements
 import TTLib.Core.Equation
 
 /-!
@@ -59,6 +60,7 @@ def eqGradientFlow : Equation where
 
 def eqKramers : Equation where
   id := "kramers-escape-time"
+  lean := [``TTLib.Statements.kramersTime]
   name := "Kramers' mean escape time from a basin"
   family := "hopfield"
   tex := "\\langle T \\rangle = \\frac{2\\pi\\gamma}{\\omega_A \\omega_B}\\,e^{\\Delta V / D}"
@@ -71,6 +73,7 @@ def eqKramers : Equation where
 
 def eqTimeEvolution : Equation where
   id := "time-evolution"
+  lean := [``TTLib.Statements.timeEvolution]
   name := "The quantum time-evolution operator"
   family := "quantum"
   tex := "U(t) = e^{-i\\hat{H}t/\\hbar}"
@@ -135,6 +138,7 @@ def eqSoftmaxLimit : Equation where
 
 def eqFeynmanPropagator : Equation where
   id := "feynman-propagator"
+  lean := [``TTLib.Statements.feynmanPropagator]
   name := "The propagator in frequency"
   family := "propagator"
   tex := "G(\\omega) = \\frac{1}{\\omega^2 - m^2 + i\\epsilon}"

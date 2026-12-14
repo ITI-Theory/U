@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Theories.Locking
+import TTLib.Equations.Statements
 import TTLib.Core.Equation
 
 /-!
@@ -25,7 +26,8 @@ def all : List Equation := [
     sources := [.registry "level" "bird"], levels := ["bird"] },
   { id := "level-cellular-synaptic", name := "The Cellular / Synaptic level's equation", family := "level",
     tex := "(\\partial_x^2-\\lambda^{-2})V=I_{\\mathrm{inject}}",
-    sources := [.registry "level" "cellular-synaptic"], levels := ["cellular-synaptic"] },
+    sources := [.registry "level" "cellular-synaptic"], levels := ["cellular-synaptic"],
+    lean := [``TTLib.Statements.SolvesCable] },
   { id := "level-civilisational-solar", name := "The Civilisational / Solar level's equation", family := "level",
     tex := "\\nabla^2\\Phi=4\\pi G\\rho",
     sources := [.registry "level" "civilisational-solar", .registry "level" "galactic-disc"], levels := ["civilisational-solar", "galactic-disc"] },
@@ -59,7 +61,8 @@ def all : List Equation := [
     sources := [.registry "level" "geological"], levels := ["geological"] },
   { id := "level-human-group", name := "The Small Group / Crowd / Assembly level's equation", family := "level",
     tex := "\\dot\\theta_i=\\omega_i+\\frac{K}{N}\\sum_{j=1}^{N}\\sin(\\theta_j-\\theta_i)",
-    sources := [.registry "level" "human-group", .registry "example" "choir-synchrony"], levels := ["human-group"] },
+    sources := [.registry "level" "human-group", .registry "example" "choir-synchrony"], levels := ["human-group"],
+    lean := [``TTLib.Statements.kuramotoField] },
   { id := "level-human-vertebrate", name := "The Human / Vertebrate level's equation", family := "level",
     tex := "\\gamma\\dot{\\mathbf{e}}=-\\nabla H(\\mathbf{e})+\\sqrt{2D}\\,\\xi(t)+J(t)",
     sources := [.registry "level" "human-vertebrate"], levels := ["human-vertebrate"] },
@@ -68,13 +71,15 @@ def all : List Equation := [
     sources := [.registry "level" "local-circuit"], levels := ["local-circuit"] },
   { id := "level-molecular", name := "The Molecular level's equation", family := "level",
     tex := "H\\psi=E\\psi",
-    sources := [.registry "level" "molecular"], levels := ["molecular"] },
+    sources := [.registry "level" "molecular"], levels := ["molecular"],
+    lean := [``TTLib.Statements.IsEigenstate] },
   { id := "level-observable-universe", name := "The Observable Universe level's equation", family := "level",
     tex := "\\Box h_{\\mu\\nu}=-16\\pi G\\,T_{\\mu\\nu}",
     sources := [.registry "level" "observable-universe", .registry "level" "stellar-cluster"], levels := ["observable-universe", "stellar-cluster"] },
   { id := "level-orbital-system", name := "The Orbital System level's equation", family := "level",
     tex := "G_{12}(r)=-\\frac{Gm}{r}",
-    sources := [.registry "level" "orbital-system"], levels := ["orbital-system"] },
+    sources := [.registry "level" "orbital-system"], levels := ["orbital-system"],
+    lean := [``TTLib.Statements.orbitalGreen] },
   { id := "level-planetary", name := "The Planetary level's equation", family := "level",
     tex := "\\rho(D_t\\mathbf u)=-\\nabla P+\\eta\\nabla^2\\mathbf u+\\rho\\mathbf g",
     sources := [.registry "level" "planetary"], levels := ["planetary"] },
@@ -89,7 +94,8 @@ def all : List Equation := [
     sources := [.registry "level" "society-city"], levels := ["society-city"] },
   { id := "level-species-stellar", name := "The Species / Stellar level's equation", family := "level",
     tex := "\\omega^2=k/m",
-    sources := [.registry "level" "species-stellar"], levels := ["species-stellar"] },
+    sources := [.registry "level" "species-stellar"], levels := ["species-stellar"],
+    lean := [``TTLib.Statements.angularFrequency, ``TTLib.Statements.angularFrequency_sq] },
   { id := "level-stellar", name := "The Stellar level's equation", family := "level",
     tex := "(\\nabla^2+k_{13}^2)G_{13}=-\\delta",
     sources := [.registry "level" "stellar"], levels := ["stellar"] },
@@ -212,19 +218,24 @@ def all : List Equation := [
     sources := [.registry "example" "starling-murmuration-turn"], levels := ["animal-swarm"] },
   { id := "era-planck-epoch", name := "Planck epoch", family := "era",
     tex := "t_P=\\sqrt{\\hbar G/c^5}",
-    sources := [.registry "era" "planck-epoch"], levels := ["quantum-foam"] },
+    sources := [.registry "era" "planck-epoch"], levels := ["quantum-foam"],
+    lean := [``TTLib.Statements.planckTime] },
   { id := "era-gut-inflation", name := "GUT / inflationary era", family := "era",
     tex := "a(t)\\propto e^{Ht}",
-    sources := [.registry "era" "gut-inflation"], levels := ["string-boundary"] },
+    sources := [.registry "era" "gut-inflation"], levels := ["string-boundary"],
+    lean := [``TTLib.Statements.inflationScale] },
   { id := "era-electroweak", name := "Electroweak epoch", family := "era",
     tex := "V(\\phi)=\\lambda(\\phi^2-\\eta^2)^2",
-    sources := [.registry "era" "electroweak"], levels := ["string-boundary"] },
+    sources := [.registry "era" "electroweak"], levels := ["string-boundary"],
+    lean := [``TTLib.Statements.higgsPotential] },
   { id := "era-quark-epoch", name := "Quark epoch", family := "era",
     tex := "\\Lambda_{\\mathrm{QCD}}\\sim 200\\,\\mathrm{MeV}",
-    sources := [.registry "era" "quark-epoch"], levels := ["nuclear"] },
+    sources := [.registry "era" "quark-epoch"], levels := ["nuclear"],
+    lean := [``TTLib.Statements.lambdaQCDMeV] },
   { id := "era-hadron-epoch", name := "Hadron epoch", family := "era",
     tex := "G_Y(r)=e^{-m_\\pi r}/(4\\pi r)",
-    sources := [.registry "era" "hadron-epoch"], levels := ["nuclear"] },
+    sources := [.registry "era" "hadron-epoch"], levels := ["nuclear"],
+    lean := [``TTLib.Statements.yukawa] },
   { id := "era-neutrino-decoupling", name := "Neutrino decoupling", family := "era",
     tex := "T_\\nu<T_\\gamma",
     sources := [.registry "era" "neutrino-decoupling"], levels := ["nuclear"] },
@@ -233,7 +244,8 @@ def all : List Equation := [
     sources := [.registry "era" "big-bang-nucleosynthesis"], levels := ["nuclear"] },
   { id := "era-recombination", name := "Recombination / CMB release", family := "era",
     tex := "1+z_*\\approx 1090",
-    sources := [.registry "era" "recombination"], levels := ["atomic"] }
+    sources := [.registry "era" "recombination"], levels := ["atomic"],
+    lean := [``TTLib.Statements.onePlusZRecombination] }
 ]
 
 end TTLib.Registry

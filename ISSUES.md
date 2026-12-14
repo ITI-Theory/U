@@ -11245,6 +11245,14 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       norm rules fired too early and could not backtrack; Monotone now stays folded behind unsafe intro rules, the
       memory lemmas read before simp rewrites 1/2). The 10th (the gap's sign below the threshold) stays a hand proof.
       The nine compile in Tools/ShapesCensus.lean; aesopScore (0, 6, 9). FM chapter updated.
+      (14 Dec 12:5x, Copilot) (9) batches 1-2: 44 of 81 held (was 7). Batch 1, links to Lean that already states the
+      equation (12): conscious-threshold (P1.Perceived), escape-probability (P9.warmer_escapes), level-dyad (Locking),
+      eleven-parts (MTheory11D), hopfield-spins (Hopfield.energy), softmax-limit (P13, P11), the three limbic
+      (LimbicHopfield), developmental-blend (P6.blend), winding-number (the lattice form), body-neural-field
+      (Core.Affect). Batch 2, new statements in TTLib/Equations/Statements.lean (25): definitions, ODE predicates and
+      values. Not linked: nucleation-tunnelling (the Lean that exists is the limbic WKB, not the geophysics form).
+      Left (37): the PDEs with derivatives in space (levels, elastodynamics, cortical wave, loop spectrum), the Green
+      kernels with a delta, gradient flow with noise, the zoom map and tuple, two-point function, BBN, neutrino.
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — CLOSED
 {{Tags area.app, area.sherlock, area.theory}}
 {{Fields date.created=2026-11-28, date.start=2026-11-28, date.end=2026-12-09, epic=ISS-132-big-bang}}

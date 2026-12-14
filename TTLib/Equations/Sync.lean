@@ -3,6 +3,7 @@ Copyright (c) 2026 Alistair Johnson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
+import TTLib.Equations.Statements
 import TTLib.Core.Equation
 
 /-!
@@ -17,6 +18,7 @@ namespace TTLib.Sync
 
 def eqForcedKuramoto : Equation where
   id := "forced-kuramoto"
+  lean := [``TTLib.Statements.orderParameter, ``TTLib.Statements.forcedKuramotoField]
   name := "Rhythms locked to each other and to a common drive"
   family := "synchronisation"
   tex := "\\frac{d\\theta_i}{dt} = \\omega_i + K\\,r\\sin(\\psi - \\theta_i) - F\\sin\\theta_i, \\qquad r\\,e^{i\\psi} = \\frac{1}{N}\\sum_{j=1}^{N} e^{i\\theta_j}"

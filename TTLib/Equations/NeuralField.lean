@@ -3,6 +3,7 @@ Copyright (c) 2026 Alistair Johnson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
+import TTLib.Equations.Statements
 import TTLib.Core.Equation
 
 /-!
@@ -29,6 +30,7 @@ def eqCorticalWave : Equation where
 
 def eqDendritic : Equation where
   id := "dendritic-response"
+  lean := [``TTLib.Statements.SolvesDendritic]
   name := "The dendrites' response"
   family := "neural-field"
   tex := "\\left[\\frac{1}{\\alpha\\beta}\\frac{d^{2}}{dt^{2}} + \\left(\\frac{1}{\\alpha}+\\frac{1}{\\beta}\\right)\\frac{d}{dt} + 1\\right]V_a(t) = \\sum_b \\nu_{ab}\\,\\phi_b(t-\\tau_{ab})"
@@ -42,6 +44,7 @@ def eqDendritic : Equation where
 
 def eqFiring : Equation where
   id := "firing-response"
+  lean := [``TTLib.Statements.firingResponse]
   name := "Firing from potential"
   family := "neural-field"
   tex := "S(V) = \\frac{Q_{\\max}}{1 + e^{-(V-\\theta)/\\sigma'}}"
@@ -66,6 +69,7 @@ def eqLoopSpectrum : Equation where
 
 def eqMemoryLayer : Equation where
   id := "memory-layer"
+  lean := [``TTLib.Statements.memoryCoupling]
   name := "The memory layer on the sheet"
   family := "neural-field"
   tex := "\\nu_{ee}^{ij} = \\nu_{ee} + \\frac{\\kappa}{N_p}\\sum_{\\mu=1}^{M}\\xi_i^{\\mu}\\xi_j^{\\mu}"

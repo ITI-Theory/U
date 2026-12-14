@@ -7,6 +7,7 @@ import TTLib.Core.Shapes
 import TTLib.Papers.P9
 import TTLib.Equations.Hopfield
 import TTLib.Books.FormalMathematics.Winding
+import TTLib.Equations.Statements
 import TTLib.Core.Equation
 
 /-!
@@ -21,6 +22,7 @@ namespace TTLib.Books
 
 def eqScaleLength : Equation where
   id := "scale-length"
+  lean := [``TTLib.Statements.scaleLength]
   name := "The scale's length"
   family := "master"
   tex := "\\ell = 1/k"
@@ -42,6 +44,7 @@ def eqEscape : Equation where
 
 def eqLinearUpdate : Equation where
   id := "linear-update"
+  lean := [``TTLib.Statements.linearRun, ``TTLib.Statements.linearRun_succ]
   name := "One step of a propagator"
   family := "propagator"
   tex := "\\mathbf{x}(t+1) = G\\,\\mathbf{x}(t) + J(t)"
@@ -73,6 +76,7 @@ def eqAffectResponse : Equation where
 
 def eqStochasticUpdate : Equation where
   id := "stochastic-update"
+  lean := [``TTLib.Statements.logistic, ``TTLib.Statements.flipUpProb]
   name := "A unit's stochastic update"
   family := "hopfield"
   tex := "P(s_i \\to 1) = \\sigma\\Bigl(\\sum_j G_{ij}\\,s_j - \\theta_i\\Bigr)"
@@ -93,6 +97,7 @@ def eqWinding : Equation where
 
 def eqDevelopmentalWeight : Equation where
   id := "developmental-weight"
+  lean := [``TTLib.Statements.developmentalWeight]
   name := "The developmental weight"
   family := "trauma"
   tex := "f(\\tau_d) = \\tanh(\\tau_d/\\tau_c)"

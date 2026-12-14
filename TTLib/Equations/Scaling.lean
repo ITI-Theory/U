@@ -3,6 +3,7 @@ Copyright (c) 2026 Alistair Johnson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
+import TTLib.Equations.Statements
 import TTLib.Core.Equation
 
 /-!
@@ -32,6 +33,7 @@ private def row : Nat × Option Nat × String → String
 
 def eqMindRank : Equation where
   id := "mind-rank"
+  lean := [``TTLib.Statements.mindRank]
   name := "The mind rank by scale"
   family := "scaling"
   tex := "N(\\sigma) \\approx \\begin{cases} " ++ " \\\\ ".intercalate (mindRank.map row) ++ " \\end{cases}"

@@ -226,7 +226,7 @@ def held : List Equation := own.filter fun e => !e.lean.isEmpty
 
 #guard catalogue.length == 179
 #guard own.length == 81
-#guard held.length == 19
+#guard held.length == 44
 
 /-- Per family: (family, held in Lean, all). -/
 def byFamily : List (String × Nat × Nat) :=
