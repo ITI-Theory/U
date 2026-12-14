@@ -125,5 +125,74 @@ end TTLib.Books.ComputerScience.DecideCost
     print("wrote", OUT)
 
 
+PROFILE_OUT = U / "TTLib" / "Books" / "ComputerScience" / "DecideProfile.lean"
+PROFILE_SIZES = [32, 64, 128, 256]
+
+
+def profiled(name, text):
+    """Lean's own measure: the cumulative "type checking" time the profiler prints for the file (seconds)."""
+    text = text.replace("theorem t :", "set_option profiler true in\nset_option profiler.threshold 0 in\ntheorem t :")
+    f = WORK / f"prof_{name}.lean"
+    f.write_text(text, encoding="utf-8", newline="\n")
+    best = None
+    for _ in range(2):
+        r = subprocess.run(["lake", "env", "lean", str(f)], cwd=U, capture_output=True, text=True)
+        out = r.stdout + r.stderr
+        line = [l for l in out.splitlines() if l.strip().startswith("type checking ") and "took" not in l]
+        if r.returncode != 0 or not line:
+            raise SystemExit(f"{name} failed: {out[-300:]}")
+        v = line[0].split()[-1]
+        sec = float(v[:-2]) / 1000 if v.endswith("ms") else float(v[:-1])
+        best = sec if best is None else min(best, sec)
+    print(f"{name:12} type checking {best:8.3f} s", flush=True)
+    return best
+
+
+def profile():
+    WORK.mkdir(parents=True, exist_ok=True)
+    rows = [(n, round(1000 * profiled(f"full_{n}", full(n))), round(1000 * profiled(f"adjacent_{n}", adjacent(n))))
+            for n in PROFILE_SIZES]
+
+    def slope(col):
+        if any(r[col] <= 0 for r in rows):
+            return "none"
+        xs = [math.log(r[0]) for r in rows]
+        ys = [math.log(r[col]) for r in rows]
+        mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+        return f"some {round(1000 * sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs))}"
+    sf, sa = slope(1), slope(2)
+    print("slopes (x1000):", sf, sa, flush=True)
+    body = ",\n   ".join(f"⟨{n}, {a}, {b}⟩" for n, a, b in rows)
+    PROFILE_OUT.write_text(f"""/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
+
+/-!
+# Computer Science: the cost of judging a law by its theory, measured inside Lean, the record (ISS-176), written by
+books/T-Theory/computer-science/decide_cost.py --profile on {datetime.date.today()}
+
+The same synthetic tables; per n, Lean's profiler's cumulative "type checking" time for the file (milliseconds, best
+of 2): the theory's own `Ordinal`, the adjacent check; the slopes of log time on log n (thousandths). Registered in
+commit dddbc5f7; judged in `DecideCostJudge`. Generated: do not edit.
+-/
+
+namespace TTLib.Books.ComputerScience.DecideProfile
+
+def sizes : List (Nat × Int × Int) :=
+  [{body}]
+
+def slopeFull : Option Int := {sf}
+def slopeAdjacent : Option Int := {sa}
+
+end TTLib.Books.ComputerScience.DecideProfile
+""", encoding="utf-8", newline="\n")
+    print("wrote", PROFILE_OUT)
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "--profile":
+        profile()
+    else:
+        main()

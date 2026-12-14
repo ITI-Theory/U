@@ -229,6 +229,8 @@ def ledger : List (List Label × Claim) :=
    ([simulated], LzJudge.cZ3),
    ([empiricalResult], LzNewJudge.cZ5),
    ([empiricalResult], DecideCostJudge.cK3),
+   ([empiricalResult], DecideCostJudge.cK4),
+   ([empiricalResult], DecideCostJudge.cK5),
    ([kernelVerified], Theories.Proportionality.cAdjacent)]
 
 #labels ledger

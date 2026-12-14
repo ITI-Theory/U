@@ -5,6 +5,7 @@ Authors: Alistair Johnson
 -/
 import TTLib.Core.Claims
 import TTLib.Books.ComputerScience.DecideCost
+import TTLib.Books.ComputerScience.DecideProfile
 
 /-!
 # Computer Science: the cost of judging a law by its theory, judged (ISS-176)
@@ -59,5 +60,28 @@ def cK3 : Claim where
   statement := ∀ [Recorded], cheaper sizesObs = true
 
 instance : Witness cK3 := .of fun {h} => by rw [h.sizes]; decide
+
+opaque profFullObs : Option Int
+opaque profAdjacentObs : Option Int
+
+/-- The in-Lean record (the profiler's type-checking times), as the script wrote it. -/
+class Profiled : Prop where
+  full : profFullObs = DecideProfile.slopeFull
+  adjacent : profAdjacentObs = DecideProfile.slopeAdjacent
+
+def cK4 : Claim where
+  id := "ComputerScience.k4-full-quadratic-in-lean"
+  text := "Registered K4: measured inside Lean (the kernel's type-checking time), deciding the theory's own predicate \
+    costs as n^2: the slope in [1.6, 2.4]."
+  statement := ∀ [Profiled], inRange profFullObs 1600 2400 = true
+
+instance : Witness cK4 := .of fun {h} => by rw [h.full]; decide
+
+def cK5 : Claim where
+  id := "ComputerScience.k5-adjacent-linear-in-lean"
+  text := "Registered K5: measured inside Lean, deciding the adjacent check costs as n: the slope in [0.6, 1.4]."
+  statement := ∀ [Profiled], inRange profAdjacentObs 600 1400 = true
+
+instance : Witness cK5 := .of fun {h} => by rw [h.adjacent]; decide
 
 end TTLib.Books.ComputerScience.DecideCostJudge
