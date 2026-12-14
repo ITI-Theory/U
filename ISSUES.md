@@ -15743,6 +15743,11 @@ as for every document. One book first, read by the author, then the rest.
       (superlinear). CC2: (b)'s slope lies in [0.7, 1.3] (linear). CC3: at k = 48, (b) is at least twice as cheap as
       (a). computer-science/certificate_cost.py writes TTLib/Books/ComputerScience/CertCost.lean; judged in
       CertCostJudge.lean.
+      (14 Dec 19:07, Copilot) Judged (bld/certcost/run.log; baseline best 26.7 s, the first run's 39.0 s). One: 2.6, 3.2,
+      8.6, 22.6 s; split: 3.4, 4.0, 8.2, 18.3 s. CC1 REFUTED (slope 1.076); CC2 HOLDS (0.829); CC3 REFUTED (18.3 vs 22.6).
+      The CS text's "lesson three" (cost superlinear within a declaration), drafted from timings under load and a file
+      with the slow linarith, is corrected; memory (not measured) is what splitting bounds. Book: CS "The cost of a
+      certificate check, measured".
 - [ ] Computer Science: the cost of judging a law by its theory, REGISTERED (14 Dec 01:1x, Copilot, before any
       code; one measurement known: the US table, n = 43 levels by 6, decided in ~10 s of `lake env lean`, imports
       included). Synthetic monotone tables (levels n in {16, 32, 64, 128}, six categories, minimums strictly rising),

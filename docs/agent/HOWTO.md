@@ -212,7 +212,9 @@ An exe in U's root package will not link here (its dependencies need a C compile
   as one computation: a box whose ends are functions of the previous box makes every read replay the history (123
   steps: 8.5 GB after 15 minutes). Prove an invariant box (one step, then induction) or write a certificate chain: a
   script writes the intermediate boxes as numbers, the kernel checks each step locally (`BoxChain.chainCheck`), one
-  induction (`chain_sound`) carries the real model. Check `#print axioms` (propext, Classical.choice, Quot.sound).
+  induction (`chain_sound`) carries the real model. Split long chains into theorems of a few links: memory accumulates
+  within a declaration; time is roughly linear up to 48 links either way (CC1-CC3, registered, 14 Dec). Time Lean
+  only with no other Lean process running (timings under load misled once). Check `#print axioms` (propext, Classical.choice, Quot.sound).
 - Generated Lean data: integers, not fractions (each `a/b` literal costs an instance search; 6,400 of them timed
   out), over a fixed denominator divided once in Lean; lists in chunks of about 50 with `set_option maxHeartbeats
   2000000 in`, joined by `++`. A file without imports has no `ℚ` or `ℤ`: with autoImplicit `ℤ` silently becomes a type
