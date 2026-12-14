@@ -6,6 +6,7 @@ Authors: Alistair Johnson
 import TTLib.Core.Claims
 import TTLib.Books.PPE.PublicGoods
 import TTLib.Books.PPE.PublicGoodsGroups
+import TTLib.Books.PPE.PublicGoodsHerrmann
 
 /-!
 # PPE: collective action, basins against a slide, judged (ISS-176)
@@ -20,12 +21,15 @@ open TTLib PublicGoods
 
 opaque gamesObs : List Game
 opaque groupsObs : List PublicGoodsGroups.Group × Int × Int
+opaque herrmannObs : List PublicGoodsGroups.Group × Int × Int
 
 /-- The record, as the script wrote it. -/
 class Recorded : Prop where
   games : gamesObs = PublicGoods.games
   groups : groupsObs = (PublicGoodsGroups.withoutPunishment, PublicGoodsGroups.bcWithout,
     PublicGoodsGroups.bcWith)
+  herrmann : herrmannObs = (PublicGoodsHerrmann.withoutPunishment, PublicGoodsHerrmann.bcWithout,
+    PublicGoodsHerrmann.bcWith)
 
 def game (gs : List Game) (n : String) : Game := (gs.find? (·.name == n)).getD ⟨n, 0, 0, 0⟩
 
@@ -84,5 +88,48 @@ def cG3 : Claim where
   denial := ∀ [Recorded], ¬ 555 < groupsObs.2.2
 
 instance : Witness cG3 := .of fun {h} => by rw [h.groups]; decide
+
+/-! HR, the replication on Herrmann, Thoeni and Gaechter's 16 subject pools (`PublicGoodsHerrmann`), registered in commit
+24af837b before the download: G1-G3 as above, and the verdicts the same as on Arechar et al.'s data. -/
+
+def cHG1 : Claim where
+  id := "PPE.hg1-groups-slide-herrmann"
+  text := "G1 on Herrmann et al.: without punishment, the last three rounds' mean is below the first round's in at least \
+    two thirds of groups."
+  statement := ∀ [Recorded], 2 * herrmannObs.1.length ≤ 3 * herrmannObs.1.countP (fun g => g.last3 < g.first)
+  denial := ∀ [Recorded], ¬ 2 * herrmannObs.1.length ≤ 3 * herrmannObs.1.countP (fun g => g.last3 < g.first)
+
+set_option maxRecDepth 40000 in
+instance : Witness cHG1 := .of fun {h} => by rw [h.herrmann]; decide
+
+def cHG2 : Claim where
+  id := "PPE.hg2-groups-no-basins-herrmann"
+  text := "G2 on Herrmann et al.: without punishment, the groups' final contributions are not bimodal (Sarle's \
+    coefficient at most 0.555)."
+  statement := ∀ [Recorded], herrmannObs.2.1 ≤ 555
+  denial := ∀ [Recorded], ¬ herrmannObs.2.1 ≤ 555
+
+instance : Witness cHG2 := .of fun {h} => by rw [h.herrmann]; decide
+
+def cHG3 : Claim where
+  id := "PPE.hg3-punishment-basins-herrmann"
+  text := "G3 on Herrmann et al.: with punishment, the groups' final contributions are bimodal (Sarle's coefficient \
+    above 0.555)."
+  statement := ∀ [Recorded], 555 < herrmannObs.2.2
+  denial := ∀ [Recorded], ¬ 555 < herrmannObs.2.2
+
+instance : Witness cHG3 := .of fun {h} => by rw [h.herrmann]; decide
+
+def cHR : Claim where
+  id := "PPE.hr-replication"
+  text := "Registered HR: on Herrmann et al.'s data G1-G3 get the verdicts they got on Arechar et al.'s (G1 holds, G2 \
+    refuted, G3 holds)."
+  statement := ∀ [Recorded], 2 * herrmannObs.1.length ≤ 3 * herrmannObs.1.countP (fun g => g.last3 < g.first) ∧
+    ¬ herrmannObs.2.1 ≤ 555 ∧ 555 < herrmannObs.2.2
+  denial := ∀ [Recorded], ¬ (2 * herrmannObs.1.length ≤ 3 * herrmannObs.1.countP (fun g => g.last3 < g.first) ∧
+    ¬ herrmannObs.2.1 ≤ 555 ∧ 555 < herrmannObs.2.2)
+
+set_option maxRecDepth 40000 in
+instance : Refutation cHR := .ofDenial fun {h} => by rw [h.herrmann]; decide
 
 end TTLib.Books.PPE.PublicGoodsJudge

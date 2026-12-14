@@ -4113,7 +4113,7 @@ other work.
       Apache-2.0, one 17.6 KB file, no sorry). docs/LEAN.md says libraries are imported, never copied; TTLib's closure
       allows only Mathlib, Physlib, std. Choose: (a) a lake dependency, (b) vendor the file with its licence and
       header, (c) our own proof. Until then `SocialChoice.arrow` is open; the landscape-sum results are proved.
-- [ ] (ISS-176, PPE; 14 Dec 06:0x; G1-G3 since run on Arechar et al.'s data, so this is now for a replication) DRYAD needs a login (ORCID) to download: open
+- [x] (done 14 Dec 13:57: logged in, downloaded, HR judged) (ISS-176, PPE; 14 Dec 06:0x; G1-G3 since run on Arechar et al.'s data, so this is now for a replication) DRYAD needs a login (ORCID) to download: open
       https://datadryad.org/dataset/doi:10.5061/dryad.87301, log in, download HerrmannThoeniGaechter.zip (CC0, 578 KB)
       and its README into U/bld/data/herrmann/. Waiting on it: the registered test G1-G3 (public goods in groups of
       four), registered before any download.
@@ -6576,7 +6576,7 @@ question again; small edits trigger none.
 | Music and Arts | 18,600 | 0 | chorales as a landscape, DEAM's clocks (13 Dec); 14 Dec: the cadence as a floor (S1 holds, S2 refuted); whose clock? (R2, R3 hold, R1 refuted: the rater's, ICC 0.29 vs the song's 0.045) |
 | Social Science | 19,300 | 0 | conventions' tipping, synchrony vs rapport (13 Dec); 14 Dec: Lewis's conventions as a Lean model (the best-response threshold against Centola); memory as the basin's depth (C1-C3 hold: 4% without memory, 25% at 9-12) |
 | Law | 19,800 | 0 | von Hirsch as a Lean model; three laws plugged in: US (P1, P2 hold; P3, P4 refuted), England and Wales (U1, U2 hold), Minnesota (M1 holds; M3, M4 refuted) |
-| PPE | 18,700 | 0 | social choice over landscapes (cardinal unit comparability); legitimacy on the WGI (L2 holds; L1, L3 refuted); collective action in pairs (T1 holds; T2, T3 refuted); in groups of four (G1, G3 hold; G2 refuted: punishment deepens a basin already there) |
+| PPE | 19,900 | 0 | social choice over landscapes (cardinal unit comparability); legitimacy on the WGI (L2 holds; L1, L3 refuted); collective action in pairs (T1 holds; T2, T3 refuted); in groups of four (G1, G3 hold; G2 refuted); replicated on Herrmann's 16 pools (G1-G3 hold, so HR refuted: no basin before punishment in 269 groups) |
 | Economics | 18,800 | 0 | the EDS (E1-E3 refuted); stylised facts (C1-C3 hold); precursors (P1 holds, P2 refuted); correlation before market-wide falls (K1, K2 hold, 4 of 6); mechanism design as a Lean model (Vickrey) |
 | Gateway | 12,800 | 0 | Reading stubs merged (14 Dec); last |
 
@@ -15807,6 +15807,15 @@ as for every document. One book first, read by the author, then the rest.
       each group counted once per experiment. HR (the replication): each of G1, G2, G3 gets the same verdict as on
       Arechar et al. (G1 holds, G2 refuted, G3 holds). Diagnostic only (labelled, not judged): the same three per pool.
       ppe/public_goods_herrmann.py writes TTLib/Books/PPE/PublicGoodsHerrmann.lean; judged in PublicGoodsJudge.lean.
+      (14 Dec 13:57, Copilot) Judged (the author's Dryad login; the zip, 578,078 bytes, in bld/data/herrmann/). Before any
+      result: the authors' mgroupid lumps groups (16 or 24 subjects in eight Samara sessions), so a group is (city,
+      groupid), four subjects and ten rounds each; sessionid left out of the key because 061115NF's P experiment
+      continues as 061115Q3 from round 7 (seven groups); a first key with sessionid stopped on that assertion, no
+      result printed. 269 N groups, 280 P. G1 HOLDS (234/269); G2 HOLDS (BC 0.511); G3 HOLDS (BC 0.670): HR REFUTED
+      (G2 differs from Arechar's 0.595). Diagnostic (labelled): N last-three <= 4: 105, >= 16: 9; P: 25 and 137; per
+      pool, P bimodal in about half, not in Athens, Muscat, Riyadh, Minsk, Dnipropetrovs'k (strong antisocial
+      punishment in the original), seen after the verdicts, so a lead only. Book: "Replicated on sixteen cities"; the
+      "basin already there" reading withdrawn as a finding.
 - [ ] PPE, the kick-off (13 Dec 22:08, the author: "ppe is fine, looks like lawlean has two books already"). Defaults:
       (1) social choice in Lean: Arrow's theorem stated (Mathlib or ours) and the programme's claim that a well-being
       landscape escapes it made a checkable claim (which axiom it drops, at what cost); (2) legitimacy as a basin,
