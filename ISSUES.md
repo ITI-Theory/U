@@ -15409,6 +15409,14 @@ as for every document. One book first, read by the author, then the rest.
       1,622, 47%; median tau 9 against valence's 8); B2 REFUTED (median lag 0; 806 lead, 829 lag). The ratings carry the
       raters' inertia; the mechanisms' clocks need bodily measures. Book: "The mechanisms' clocks, tested" (BRECVEMA as a
       Dynamics), three paragraphs and a ledger row; Aljanaki et al. 2017 on Crossref.
+      REGISTERED (14 Dec 07:1x, Copilot, after B0-B2 and because of their reading; the per-rater files' layout seen
+      (a row per anonymous rater, 60 half-second samples), no values). Whose clock? DEAM's per-rater dynamic arousal
+      annotations (same deposit): per song, each rater's series with all samples present; tau as B1 (the first lag at
+      which the demeaned series' autocorrelation falls below 1/e; the series' length if never); songs with at least 5
+      such raters. ICC(1) of tau by one-way ANOVA (song as the group). R1 (the music sets the clock, as BRECVEMA's
+      dynamics read it): ICC(1) at least 0.5. R2 (the raters' inertia sets it, as B1-B2's reading): ICC(1) below 0.2.
+      Between them, both fail. music-arts/deam_raters.py writes TTLib/Books/MusicArts/DeamRaters.lean; judged in
+      DeamJudge.lean.
 - [ ] Social Science: language and conventions, REGISTERED (13 Dec 23:4x, Copilot; the paper's headline known
       (failure at 21% committed, success at 25%) and trial 1's first rows seen; a transfer test, labelled so). Centola,
       Becker and Baronchelli 2018 (Science 360:1116), their complete trial data (ndg.asc.upenn.edu, the PDF; no licence
