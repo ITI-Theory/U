@@ -6584,7 +6584,7 @@ question again; small edits trigger none.
 | Book 0: The Evolution | 2,400 + chronicle | 0 | ADDED (14 Dec 21:4x, the author: "book 0, def."): to the same standard before release (review, tests where it claims, the chat sweep); its length follows the chronicle, not the 30k rule; from Phase Dot, condensed (ISS-133) |
 | Background | 3,200 | 0 | ADDED (14 Dec 21:4x, the author: "background, not nec short primer ... book0 comes from phasedot ... but so does backround ... guitar IR ... thats where the idea came from...so is in evolution...but the guitar fx stuff...in background"): a full book; the chats by concept (ISS-134): Evolution tells where an idea came from (the story), Background teaches its substance (e.g. impulse responses, convolution, guitar FX and cabinet IRs, behind the Green's-function reading); later |
 
-Levels against the books (14 Dec 23:2x, the author: "do we have books that cover all the levels?"): no. From
+Levels against the books (14 Dec 23:1x, the author: "do we have books that cover all the levels?"): no. From
 `python sherlock/book_floors.py suggest` (930 ledger rows, Sherlock's word-matched floors, none confirmed) and a hand
 correction for what the word-matching misses (PPE's pairs are dyad, its groups of four human-group, Complex Systems'
 flocks flock, Neuroscience's columns local-circuit, Law's and PPE's countries regional-institutional): the astrophysical
