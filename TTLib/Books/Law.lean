@@ -15,6 +15,8 @@ import TTLib.Books.Law.UkGuidelinesJudge
 import TTLib.Books.Law.MinnesotaJudge
 import TTLib.Books.Law.RecidivismJudge
 import TTLib.Books.Law.CarePoliticsJudge
+import TTLib.Theories.ProportionalityGrid
+import TTLib.Books.Law.UkExchangeJudge
 
 /-!
 # Law · the Fractal Thesis's book
@@ -213,7 +215,14 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], RecidivismJudge.cR2),
    ([empiricalResult], RecidivismJudge.cR3),
    ([empiricalResult], CarePoliticsJudge.cI1),
-   ([empiricalResult], CarePoliticsJudge.cI2)]
+   ([empiricalResult], CarePoliticsJudge.cI2),
+   ([kernelVerified], Theories.Proportionality.TwoAxis.cAxes),
+   ([kernelVerified], Theories.Proportionality.TwoAxis.cTradeoff),
+   ([kernelVerified], Theories.Proportionality.TwoAxis.cExchange),
+   ([empiricalResult], UkExchangeJudge.cE1),
+   ([empiricalResult], UkExchangeJudge.cE2),
+   ([empiricalResult], UkExchangeJudge.cE3),
+   ([empiricalResult], UkExchangeJudge.cE4)]
 
 #labels ledger
 

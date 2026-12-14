@@ -15963,6 +15963,14 @@ as for every document. One book first, read by the author, then the rest.
       drug grids, one step down in role lowers the starting point more than one step down in quantity
       (f (h+1) c > f h (c+1)) in more than half of their pairs. Script books/T-Theory/law/uk_exchange.py writes
       TTLib/Books/Law/UkExchange.lean; judged in UkExchangeJudge.lean.
+      DISCLOSED (14 Dec 20:2x): 13 of 15 found (common assault, offensive weapon: no page at any slug tried; left out).
+      Two parser faults fixed by the registered rule before the verdicts: a doubled space in one shop-theft starting
+      point (its wording, "band b fine", seen); and "Leading/Lesser role in group" culpability factors read as roles
+      on s18, s20 and blackmail (roles now on the drug pages only). No grid seen before the verdicts. Judged
+      (UkExchangeJudge.lean, kernel): E1 HOLDS (13 of 13); E2 HOLDS (41 of 54 pairs, 76%); E3 HOLDS (7 of 11 exact);
+      E4 HOLDS narrowly (7 of 12; production 5 of 6, importation 2 of 6, with 3 exchanges). Diagnostic after the
+      verdicts: in 11 of the 13 non-drug departures culpability weighs more (shop theft, arson, money laundering,
+      handling); the other 2 at money laundering's lowest harm. Book: "The exchange rate between harm and culpability".
 - [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
