@@ -16,6 +16,7 @@ import TTLib.Theories.Voting
 import TTLib.Theories.Bargaining
 import TTLib.Theories.Poverty
 import TTLib.Books.PPE.PovertyJudge
+import TTLib.Books.PPE.RegimesJudge
 import TTLib.Books.PPE.ElectoratesJudge
 import TTLib.Theories.SocialChoice
 import TTLib.Theories.DecidableStats
@@ -228,6 +229,9 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], PovertyJudge.cM1),
    ([empiricalResult], PovertyJudge.cM2),
    ([empiricalResult], PovertyJudge.cM3),
+   ([empiricalResult], RegimesJudge.cR1),
+   ([empiricalResult], RegimesJudge.cR2),
+   ([empiricalResult], RegimesJudge.cR3),
    ([kernelVerified], Theories.DecidableStats.cCorr),
    ([empiricalResult], PublicGoodsJudge.cT1),
    ([empiricalResult], PublicGoodsJudge.cG1),
