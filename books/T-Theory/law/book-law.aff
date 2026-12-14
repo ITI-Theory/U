@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-law.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-law" "[T]-Theory: Law" document "BOOK-law"
-  source "books/T-Theory/law/book-law.md" frozen "0b6fd680" blob "f47f8482ad68b08498597ca6b067522db735c79e"
+  source "books/T-Theory/law/book-law.md" frozen "472ec53b" blob "d8809669610932263cc28660dfb1d20d800d02b0"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-law.yaml"
 
   claim L1
