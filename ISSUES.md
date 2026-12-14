@@ -6578,7 +6578,7 @@ question again; small edits trigger none.
 | Music and Arts | 18,600 | 0 | chorales as a landscape, DEAM's clocks (13 Dec); 14 Dec: the cadence as a floor (S1 holds, S2 refuted); whose clock? (R2, R3 hold, R1 refuted: the rater's, ICC 0.29 vs the song's 0.045) |
 | Social Science | 19,300 | 0 | conventions' tipping, synchrony vs rapport (13 Dec); 14 Dec: Lewis's conventions as a Lean model (the best-response threshold against Centola); memory as the basin's depth (C1-C3 hold: 4% without memory, 25% at 9-12) |
 | Law | 29,900 | 0 | von Hirsch as a Lean model; three laws plugged in: US (P1, P2 hold; P3, P4 refuted), England and Wales (U1, U2 hold), Minnesota (M1 holds; M3, M4 refuted); forensic: recidivism as a basin (R1-R3 hold, R4 refuted); the politics of care (I1, I2 hold; I3, I4 refuted); 14 Dec evening: H-AL review (q1-q4) triaged; the two-axis socket (proved) and the exchange law on 13 unseen grids (E1-E4 hold); COMPAS (V1, V3, V4 hold, V2 refuted; Chouldechova's identity proved); standards of proof and Horizon's presumption (proved); the forward-looking socket (F1-F3 hold: the verdicts invert desert's); plea reduction as code (proved); after a legal crisis (H1-H3 refuted); trust in the professions (T1-T3 hold, T4 refuted); age against record (A1, A3 hold, A2 reversed); two ways to keep order (W1-W3 hold); rights as invariants (K1-K3 hold); aversives, masking (interpretive); the conclusion's findings; ~30k; READY for the author's reading (14 Dec 22:2x: H-AL re-check triaged: Horizon's presumption stated as rebuttable (a burden that cannot be discharged works as a prior of zero), COMPAS's PPV gap attributed to the base rate, the plea incentive narrowed to the guideline's discount, the age ratios shown band by band, the prison cutoff moved as a diagnostic (US inside at 0.75: rho still about -0.59), the ledger's two columns explained; I1's noise and the post-hoc reframing already in the text; the defeasible-logic engine its largest remaining gap, recorded) |
-| PPE | 27,200 (15 Dec 00:3x) | 0 | social choice over landscapes (cardinal unit comparability); legitimacy on the WGI (L2 holds; L1, L3 refuted); collective action in pairs (T1 holds; T2, T3 refuted); in groups of four (G1, G3 hold; G2 refuted); replicated on Herrmann's 16 pools (G1-G3 hold, so HR refuted: no basin before punishment in 269 groups); the antisocial-punishment lead on Almeida's groups (A1-A3 refuted) |
+| PPE | 28,600 (15 Dec 00:44) | 0 | social choice over landscapes (cardinal unit comparability); legitimacy on the WGI (L2 holds; L1, L3 refuted); collective action in pairs (T1 holds; T2, T3 refuted); in groups of four (G1, G3 hold; G2 refuted); replicated on Herrmann's 16 pools (G1-G3 hold, so HR refuted: no basin before punishment in 269 groups); the antisocial-punishment lead on Almeida's groups (A1-A3 refuted) |
 | Economics | 18,800 | 0 | the EDS (E1-E3 refuted); stylised facts (C1-C3 hold); precursors (P1 holds, P2 refuted); correlation before market-wide falls (K1, K2 hold, 4 of 6); mechanism design as a Lean model (Vickrey) |
 | Gateway | 12,800 | 0 | Reading stubs merged (14 Dec); last |
 | Book 0: The Evolution | 2,400 + chronicle | 0 | ADDED (14 Dec 21:4x, the author: "book 0, def."): to the same standard before release (review, tests where it claims, the chat sweep); its length follows the chronicle, not the 30k rule; from Phase Dot, condensed (ISS-133). RENAME first when work starts (14 Dec 23:5x, the author: "when i see evolution...i think of darwin"): paths and IDs `the-evolution` (books/T-Theory/the-evolution/book-the-evolution.md, `ttheory-the-evolution`), Lean `TheEvolution`; title unchanged; touches the Makefile target, chats.py chronicle, ISS-133, the Gateway, the affidavit |
@@ -11752,7 +11752,7 @@ Findings, as the author meets them:
       a services VM.
       20260829_211312 neovim-keys: Neovim (barebone) under Arch in VirtualBox and on Windows; one key chord (PowerToys)
       to reach it.
-- [ ] LATER (15 Dec 00:3x, the author: "github.com/github/copilot.vim ... that would complete usm off ... not just
+- [ ] LATER (15 Dec 00:28, the author: "github.com/github/copilot.vim ... that would complete usm off ... not just
       'ai' interface, but self-coding too"): copilot.vim in nvim-usc (U.Dot/nvim-usc/lua/usc/plugins.lua), Copilot as
       the USM's AI interface and for the USM editing its own code. Not started; pick up when the author says.
 - [ ] (30 Nov evening; the author: "rather than do one huge import, lets do one, properly") From the neovim-rice chat
@@ -16215,12 +16215,12 @@ as for every document. One book first, read by the author, then the rest.
       NIC VEN YEM; same year 3; after 9; never 3); W2 REFUTED (legislative first in 6 of 21; same 7; after 7);
       W3 HOLDS (10 of 16) but 8 of the 10 because judicial constraints never rose by 0.1 (only MDV, SYC truly
       index-first). Book: "Do the walls fall first?".
-    - PPE proof section "Mixed populations and the tipping point" (15 Dec 00:4x, from H-AL q4's heterogeneous public
+    - PPE proof section "Mixed populations and the tipping point" (15 Dec 00:36, from H-AL q4's heterogeneous public
       goods chapter): TTLib/Theories/PublicGoodsMix.lean, kernel: free riders plus linear conditional cooperators
       contract to one floor, lower with more free riders; threshold cooperators give a second rest point iff their
       share reaches the threshold. Illustration only (numbers already seen): factor ~0.48 from C1's median and C2's 7%.
       Testable next (not registered): fit step against line per subject on Herrmann's and Wang's data.
-    - H-AL PPE re-check (15 Dec 00:4x, source 999a2f7e; Me/notebooklm/hal-answers/2026-12-15-ppe-recheck-q*.md),
+    - H-AL PPE re-check (15 Dec 00:3x, fixes 00:39, source 999a2f7e; Me/notebooklm/hal-answers/2026-12-15-ppe-recheck-q*.md),
       q1 triaged: FIXED AJR reduced form, not their IV design; FGF's strategy method against slopes fitted to play;
       Borda stays ordinal (orders by giving up IIA); PrefLib's sample limits the claim; Fehr-Schmidt's beta and the
       proposer not modelled; refuted claims now listed in the book, generated (model.lua's model-refuted, PPE and
@@ -16229,7 +16229,7 @@ as for every document. One book first, read by the author, then the rest.
       sees depth); ledger column labels (explained under the table). q2: all five earlier points dealt with; of the
       six chapters, bargaining, mixed populations and the walls done, poverty partly (capabilities), instantons and
       the crash spectral gap recorded open. Its one remaining gap, a common unit across people: section "What a common
-      unit would need" (15 Dec 00:5x) with SocialChoice.social_shift (levels free, units needed), kernel.
+      unit would need" (15 Dec 00:44) with SocialChoice.social_shift (levels free, units needed), kernel.
 - [ ] PPE: CONDITIONAL COOPERATION AS A CONTRACTION, REGISTERED (14 Dec 22:5x, Copilot, before any response slope is
       computed; H-AL's PPE expert review, q3: Fischbacher, Gaechter and Fehr 2001's conditional cooperators). The
       model: a linear response s' = a + b s with 0 <= b < 1 is a contraction to one fixed point (one basin; proved in the
