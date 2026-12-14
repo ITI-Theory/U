@@ -15300,6 +15300,16 @@ as for every document. One book first, read by the author, then the rest.
       middle 2.549 above start 2.299 and end 2.341; but 943 of 2,121 phrases, 44%, arch one by one); C2 REFUTED (the end
       above the start); C3 REFUTED (314/371 end on I or i: modal endings and key-analysis errors). Book: "Bach's chorales
       as a landscape" (Composition as Attractor Traversal), three paragraphs and a ledger row.
+- [ ] Music and Arts: the cadence as a basin's floor, REGISTERED (14 Dec 04:0x, Copilot, before any code; the
+      chorale-energy test's results known: the arch in the mean only, 314 of 371 ending on the tonic). Bach's chorales
+      from music21's corpus, as chorale_energy.py reads them (key by music21's analysis, phrases between the soprano's
+      fermatas, at least 6 notes). Each soprano note as its pitch class relative to the tonic (0-11); a bigram model of
+      successive relative pitch classes trained on every other chorale (leave one chorale out), add-one smoothing; the
+      surprisal of each note from the second of the phrase, -log2 P(note | previous). S1 (the cadence is predictable):
+      in at least two thirds of phrases the mean surprisal of the last two notes is below the mean of the phrase's
+      other notes. S2 (the floor is the end): in at least half of phrases the last note's surprisal is the phrase's
+      lowest (ties count). Script books/T-Theory/music-arts/cadence_surprisal.py writes
+      TTLib/Books/MusicArts/Cadence.lean; judge CadenceJudge.lean.
 - [ ] Music and Arts: BRECVEMA as dynamics, REGISTERED (13 Dec 23:3x, Copilot, before the data are downloaded; the
       author's must). Juslin's mechanisms act on different timescales: the fast ones (brainstem reflex, rhythmic
       entrainment) chiefly move arousal, the slow ones (evaluative conditioning, episodic memory, aesthetic judgement)
