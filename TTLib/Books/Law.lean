@@ -14,6 +14,7 @@ import TTLib.Books.Law.SentencingTheory
 import TTLib.Books.Law.UkGuidelinesJudge
 import TTLib.Books.Law.MinnesotaJudge
 import TTLib.Books.Law.RecidivismJudge
+import TTLib.Books.Law.CarePoliticsJudge
 
 /-!
 # Law · the Fractal Thesis's book
@@ -210,13 +211,15 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], MinnesotaJudge.cM1),
    ([empiricalResult], RecidivismJudge.cR1),
    ([empiricalResult], RecidivismJudge.cR2),
-   ([empiricalResult], RecidivismJudge.cR3)]
+   ([empiricalResult], RecidivismJudge.cR3),
+   ([empiricalResult], CarePoliticsJudge.cI1),
+   ([empiricalResult], CarePoliticsJudge.cI2)]
 
 #labels ledger
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ [MinnesotaJudge.cM3, MinnesotaJudge.cM4, RecidivismJudge.cR4, SentencingJudge.cP3, SentencingJudge.cP4, Theories.Proportionality.cConsensus] ++ Papers.P4.claims ++ Papers.P20.claims ++ Papers.P3.claims ++ Papers.P1.claims ++ Papers.P5.claims
+  ledger.map (·.2) ++ [MinnesotaJudge.cM3, MinnesotaJudge.cM4, RecidivismJudge.cR4, CarePoliticsJudge.cI3, CarePoliticsJudge.cI4, SentencingJudge.cP3, SentencingJudge.cP4, Theories.Proportionality.cConsensus] ++ Papers.P4.claims ++ Papers.P20.claims ++ Papers.P3.claims ++ Papers.P1.claims ++ Papers.P5.claims
 
 #status claims
 

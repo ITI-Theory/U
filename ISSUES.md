@@ -15630,6 +15630,13 @@ as for every document. One book first, read by the author, then the rest.
       rho(Governance, Opportunities) > rho(Access, Opportunities). I4 (the author's memory, a check): Switzerland's best
       and worst domain ranks differ by at least 15 places. law/care_politics.py writes TTLib/Books/Law/CarePolitics.lean;
       judged in TTLib/Books/Law/CarePoliticsJudge.lean.
+      (14 Dec 14:49, Copilot) Judged (Appendix I, page 35, parsed: 30 countries in all five columns; GE 2013 and HE
+      2012 for all 30). I1 HOLDS (rho 0.715 vs 0.604; rho(GE, HE) 0.840); I2 HOLDS (partial 0.480); I3 REFUTED (0.568
+      vs 0.664); I4 REFUTED (Switzerland's ranks 27, 20, 22, 21). Diagnostic (labelled): 2,000 bootstrap resamples of
+      the countries: I1's difference [-0.042, 0.279], positive in 92%; I2's partial [0.182, 0.764]. The Spearman
+      coefficients are computed by the script, as the bimodality coefficients are (a Lean rank correlation is still to
+      be written: ISS-141). The author (14 Dec): the study is an angle, not a memory to check. Book: Law, "The
+      politics of care" (after the recidivism section).
 - [ ] Computer Science: the cost of judging a law by its theory, REGISTERED (14 Dec 01:1x, Copilot, before any
       code; one measurement known: the US table, n = 43 levels by 6, decided in ~10 s of `lake env lean`, imports
       included). Synthetic monotone tables (levels n in {16, 32, 64, 128}, six categories, minimums strictly rising),
