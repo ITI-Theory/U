@@ -11183,6 +11183,28 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       dominant (Vickrey 1961), and in the first-price auction truthful bidding pays nothing; open: the premise that
       bidders follow the payoff (laboratory overbidding, Kagel, Harstad and Levin 1987). Book: "Mechanism design as a
       model" (Economics). The Economics kick-off's three items are done.
+- [ ] SHAPES: TTLib analysing itself (14 Dec 10:2x, the author: "this meta stuff should go in now ... before we start the
+      next 7 or 8 ... it just may find something, good or bad, worth fixing/adding ... a few hours work, not days").
+      The idea (the author, 10:1x): if a swarm tolerates bad actors up to a share, is society the same, and where does
+      the "knowing" live? Tonight's books already give one shape many times: two basins, a threshold, and something
+      that deepens a basin (Conventions: a/(a+b) and memory; Centola: 25%; the flock: 4%; punishment in groups of
+      four; the EDS barrier; the phantom jam's onset). TTLib records none of this: each theory is its own module, and
+      the equations' `family` says where an equation comes from, not its shape (14 Dec 10:2x: 6 of the 81 non-Penrose,
+      non-example equations have Lean holding them; `threshold` is one equation, conscious-threshold, with none).
+      Plan, timeboxed to about four hours (to 14:30), stopping at what is proved; leftovers stay here:
+      (1) TTLib/Core/Shapes.lean: a few shapes as classes, each with its shared theorems proved once: Tipping (an
+      order parameter's share, an advantage whose sign flips at a threshold strictly inside (0, 1): both ends stable,
+      the threshold the only crossing), Deepening (a family indexed by memory or group size fixing the threshold and
+      pushing away from it), Ordinal (Core.Ladder's and Proportionality's order-preserving scale), Onset (a stable state
+      losing stability as a parameter crosses a bound: RingStability). Each shape a Vocabulary constant under OpenCyc.
+      (2) Instances from the existing theories, by hand or by Aesop (try `aesop` first on each obligation; record
+      which it closed and which needed a hand proof): Conventions (Tipping, Deepening), Proportionality and Core.Ladder
+      (Ordinal), RingStability (Onset); the others (SocialChoice, Mechanism, EDS, Polyvagal) checked against each shape.
+      (3) TTLib/Tools/ShapesCensus.lean (`lake env lean`): the matrix theory x shape (an instance proved, stated, or
+      none), each shape's shared theorems and who gets them, and the equations with no Lean, by family; printed, and
+      exported for the Formal Mathematics book.
+      (4) Findings: each a fix, a registered test or a new instance, in this box; the Formal Mathematics book gets a
+      section "The library reading itself". Not a test of the theory: a census of the library.
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — CLOSED
 {{Tags area.app, area.sherlock, area.theory}}
 {{Fields date.created=2026-11-28, date.start=2026-11-28, date.end=2026-12-09, epic=ISS-132-big-bang}}
