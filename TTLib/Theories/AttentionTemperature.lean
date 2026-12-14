@@ -213,6 +213,54 @@ def cAllFour : Claim where
 instance : Witness cAllFour := .of ⟨fun n _ he => run_stays _ _ awe_invariant n he, leaves_real awe_leaves,
   fun n _ he => run_stays _ _ ent_invariant n he, leaves_real ent_leaves⟩
 
+/-! ## The rule, risky (registered as AL1-AL2) -/
+
+
+instance (β : ℚ) (k : Fin 4) : Decidable ((ballOf k).Bounded β patterns) := by
+  unfold Box.Bounded; infer_instance
+
+theorem three_at_eight :
+    (ballOf 0).Invariant 8 patterns ∧ (ballOf 1).Invariant 8 patterns ∧ (ballOf 3).Invariant 8 patterns := by
+  decide +kernel
+
+/-- At inverse temperature 8 awe's own score passes 16, outside the range where the exponential is certified: the
+certificate cannot be given for awe's ball (a limit of the tool, not a fact about the model). -/
+theorem awe_out_of_range : ¬ (ballOf 2).Bounded 8 patterns := by decide +kernel
+
+theorem ent_leaves_seven : LeavesAt 7 3 := by decide +kernel
+
+def cAL1 : Claim where
+  id := "AttentionTemperature.al1-all-four-at-eight"
+  text := "Registered AL1: at inverse temperature 8 all four balls are certified invariant. As worded it fails: awe's own \
+    score (16.42) passes the certified range of the exponential (16), so awe's ball cannot be certified with this tool; \
+    fear's, nostalgia's and entrainment's are."
+  statement := ∀ k : Fin 4, (ballOf k).Invariant 8 patterns
+  denial := ¬ ∀ k : Fin 4, (ballOf k).Invariant 8 patterns
+
+instance : Refutation cAL1 := .ofDenial fun h => awe_out_of_range (h 2).1
+
+def cThreeAtEight : Claim where
+  id := "AttentionTemperature.three-at-eight"
+  text := "At inverse temperature 8 the 2020 model holds every state within 1/1000 of fear, of nostalgia and of \
+    entrainment for ever (certified)."
+  statement := ∀ k ∈ [(0 : Fin 4), 1, 3], ∀ (n : ℕ) (e : Fin 8 → ℝ), (ballOf k).Holds e →
+    (ballOf k).Holds (run 8 patterns n e)
+
+instance : Witness cThreeAtEight := .of fun k hk n _ he => by
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hk
+  rcases hk with rfl | rfl | rfl
+  · exact run_stays _ _ three_at_eight.1 n he
+  · exact run_stays _ _ three_at_eight.2.1 n he
+  · exact run_stays _ _ three_at_eight.2.2 n he
+
+def cAL2 : Claim where
+  id := "AttentionTemperature.al2-entrainment-lost-at-seven"
+  text := "Registered AL2 (risky: the rule's margin about 6%): at inverse temperature 7 one step from the entrainment \
+    pattern lands more than 1/1000 from it."
+  statement := ¬ ∀ i, |step 7 patterns (fun j => (patterns 3 j : ℝ)) i - (patterns 3 i : ℝ)| ≤ 1 / 1000
+
+instance : Witness cAL2 := .of (leaves_real ent_leaves_seven)
+
 def cAT2 : Claim where
   id := "AttentionTemperature.at2-invariant-at-six"
   text := "Registered AT2: at inverse temperature 6 the 2020 model (the benchmark's four patterns) holds every state within \
@@ -229,6 +277,6 @@ def cAT3 : Claim where
 
 instance : Witness cAT3 := .of leaves_at_five
 
-def claims : List Claim := [cAT2, cAT3, cNT2, cNT3, cNT4, cNT5, cAllFour]
+def claims : List Claim := [cAT2, cAT3, cNT2, cNT3, cNT4, cNT5, cAllFour, cAL1, cThreeAtEight, cAL2]
 
 end TTLib.Theories.AttentionTemperature
