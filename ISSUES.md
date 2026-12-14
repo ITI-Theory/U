@@ -6584,6 +6584,16 @@ question again; small edits trigger none.
 | Book 0: The Evolution | 2,400 + chronicle | 0 | ADDED (14 Dec 21:4x, the author: "book 0, def."): to the same standard before release (review, tests where it claims, the chat sweep); its length follows the chronicle, not the 30k rule; from Phase Dot, condensed (ISS-133) |
 | Background | 3,200 | 0 | ADDED (14 Dec 21:4x, the author: "background, not nec short primer ... book0 comes from phasedot ... but so does backround ... guitar IR ... thats where the idea came from...so is in evolution...but the guitar fx stuff...in background"): a full book; the chats by concept (ISS-134): Evolution tells where an idea came from (the story), Background teaches its substance (e.g. impulse responses, convolution, guitar FX and cabinet IRs, behind the Green's-function reading); later |
 | Astrophysics and Cosmology | 0 | 0 | ADDED (14 Dec 23:2x, the author: "i found the missing book...only the cosmos", "in for a penny, in for a pound"): the levels no domain book covers (planetary, orbital-system, stellar, compact-object, galactic disc and halo, galaxy-cluster, cosmic-filaments, cosmic-web; the Atlas's stellar-cluster, species-stellar); its spine the author's long-asked diagram, gravity against the grammar level by level (standard equation from Physlib and the Penrose index, the grammar beside it, a verdict each); tests on public data (LIGO ringdowns as spacetime's impulse response, SPARC rotation curves, NANOGrav's background, asteroseismology, the dark sector carried from Physics' Sky's Verdict, the cosmic web); Physics' cosmology chapters stay and are cross-referenced |
+- [ ] (14 Dec 23:3x, the author: "look at penrose equations, and rank them per level...is Penrose a bathtub shape, ie
+      small and large?") Yes, at a first look: the Penrose catalogue (registry/catalogues/penrose-road-to-reality.yaml,
+      62 key equations over 34 chapters, each chapter's equations shared over its levels) is high at the small end
+      (quantum foam 10.8, atomic 7.5, nuclear 4.8), near empty in the middle (cellular 0.3, swarm 0.6, society 0.3) and
+      high again at the large end (observable universe 4.9, cosmic web 3.6, compact object 3.4); the books' ledger rows
+      are the inverse, crowded at the middle (whole brain, human, society). Difference classes follow: E/A at the ends,
+      B (new behaviour) in the middle. Caution: the levels are our catalogue's assignment, not Penrose's; numbers seen in
+      a Python look only. To do: compute both curves in TTLib from the catalogue and the ledgers (cited, not typed), as
+      the opening figure of Astrophysics and Cosmology or the Gateway ("two bathtubs"). Gateway "Where next" now names
+      the gaps (the cosmos book under way; biology, molecule to cell and the animal collectives, not begun).
 
 Levels against the books (14 Dec 23:1x, the author: "do we have books that cover all the levels?"): no. From
 `python sherlock/book_floors.py suggest` (930 ledger rows, Sherlock's word-matched floors, none confirmed) and a hand
