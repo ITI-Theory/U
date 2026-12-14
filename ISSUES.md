@@ -11253,7 +11253,7 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       values. Not linked: nucleation-tunnelling (the Lean that exists is the limbic WKB, not the geophysics form).
       Left (37): the PDEs with derivatives in space (levels, elastodynamics, cortical wave, loop spectrum), the Green
       kernels with a delta, gradient flow with noise, the zoom map and tuple, two-point function, BBN, neutrino.
-      (14 Dec 13:3x, Copilot) (9) batch 3: 79 of 81 held. TTLib/Equations/Fields.lean (Mathlib's Laplacian on R^3,
+      (14 Dec 13:2x, Copilot) (9) batch 3: 79 of 81 held. TTLib/Equations/Fields.lean (Mathlib's Laplacian on R^3,
       gradient, iterated derivatives): Poisson, Helmholtz away from its source, Klein-Gordon with a source, linearised
       gravity (-,+,+,+), the cosmological wave away from its source, the cortical wave, the loop spectrum,
       reaction-diffusion, continuity, the active flow (swarm, flock), Navier-Stokes, anisotropic and isotropic
