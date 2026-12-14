@@ -15417,6 +15417,10 @@ as for every document. One book first, read by the author, then the rest.
       dynamics read it): ICC(1) at least 0.5. R2 (the raters' inertia sets it, as B1-B2's reading): ICC(1) below 0.2.
       Between them, both fail. music-arts/deam_raters.py writes TTLib/Books/MusicArts/DeamRaters.lean; judged in
       DeamJudge.lean.
+      AMENDED (14 Dec 07:1x, Copilot, before any value computed; the script's first run stopped on the layout): each
+      row begins with the rater's worker id (a hash), so raters are identifiable across songs. R1, R2 unchanged
+      (the id skipped). Added, R3 (whose clock, directly): ICC(1) of tau with the rater as the group (raters with at
+      least 5 complete series) exceeds ICC(1) with the song as the group.
 - [ ] Social Science: language and conventions, REGISTERED (13 Dec 23:4x, Copilot; the paper's headline known
       (failure at 21% committed, success at 25%) and trial 1's first rows seen; a transfer test, labelled so). Centola,
       Becker and Baronchelli 2018 (Science 360:1116), their complete trial data (ndg.asc.upenn.edu, the PDF; no licence
