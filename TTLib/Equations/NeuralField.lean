@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Equations.Statements
+import TTLib.Equations.Fields
 import TTLib.Core.Equation
 
 /-!
@@ -18,6 +19,7 @@ namespace TTLib.NeuralField
 
 def eqCorticalWave : Equation where
   id := "cortical-wave"
+  lean := [``TTLib.Fields.SolvesCorticalWave]
   name := "The cortical wave"
   family := "neural-field"
   tex := "\\left[\\frac{1}{\\gamma_e^{2}}\\partial_t^{2} + \\frac{2}{\\gamma_e}\\partial_t + 1 - r_e^{2}\\nabla^{2}\\right]\\phi_e(\\mathbf{r},t) = S\\big(V_e(\\mathbf{r},t)\\big)"
@@ -56,6 +58,7 @@ def eqFiring : Equation where
 
 def eqLoopSpectrum : Equation where
   id := "loop-spectrum"
+  lean := [``TTLib.Fields.LoopSpectrum, ``TTLib.Fields.loopL]
   name := "The cortex-thalamus loop's response"
   family := "neural-field"
   tex := "q^{2}r_e^{2} = \\left(1 - \\frac{i\\omega}{\\gamma_e}\\right)^{2} - \\frac{G_{ee}L + (G_{ese}L^{2} + G_{esre}L^{3})\\,e^{i\\omega t_0}/(1 - G_{srs}L^{2})}{1 - G_{ei}L}"

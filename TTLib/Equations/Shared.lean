@@ -11,6 +11,7 @@ import LimbicHopfield
 import MTheoryIsomorphism
 import TTLib.Core.Basic
 import TTLib.Equations.Statements
+import TTLib.Equations.Fields
 import TTLib.Core.Equation
 
 /-!
@@ -49,6 +50,7 @@ def eqBodyNeural : Equation where
 
 def eqGradientFlow : Equation where
   id := "gradient-flow"
+  lean := [``TTLib.Fields.SolvesGradientFlow]
   name := "The emotional state's descent on its landscape"
   family := "hopfield"
   tex := "\\dot{\\mathbf{e}}(t) = -\\nabla H(\\mathbf{e}) + \\eta(t)"
@@ -159,6 +161,7 @@ def eqRetardedDamped : Equation where
 
 def eqRetardedType : Equation where
   id := "retarded-green-type"
+  lean := [``TTLib.Fields.RetardedGreenType]
   name := "The retarded Green's function as a Lean type"
   family := "kernel"
   tex := "G_R : (t\\,t' : \\mathrm{Time}) \\to (t' < t) \\to \\mathrm{Space} \\to \\mathrm{Space} \\to \\mathrm{Field}"
@@ -167,6 +170,7 @@ def eqRetardedType : Equation where
 
 def eqTwoPoint : Equation where
   id := "two-point-function"
+  lean := [``TTLib.Fields.twoPoint]
   name := "The field's two-point function"
   family := "propagator"
   tex := "G_{\\mu\\nu}(x, x') = \\langle \\Phi_\\mu(x)\\, \\Phi_\\nu(x') \\rangle_0"
@@ -187,6 +191,7 @@ def eqElevenParts : Equation where
 
 def eqNucleation : Equation where
   id := "nucleation-tunnelling"
+  lean := [``TTLib.Fields.nucleationProb]
   name := "The rupture's nucleation as tunnelling"
   family := "geophysics"
   tex := "P_\\text{nucl} \\approx \\exp\\left(-\\frac{2}{\\hbar_\\text{geo}}\\int_{q_1}^{q_2} \\sqrt{2m\\,(V(q) - E)}\\,dq\\right)"

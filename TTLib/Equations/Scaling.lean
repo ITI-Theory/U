@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Equations.Statements
+import TTLib.Equations.Fields
 import TTLib.Core.Equation
 
 /-!
@@ -46,6 +47,7 @@ def eqMindRank : Equation where
     indexed by the twenty steps, not the twenty-one levels (`TTLib.Step`); both read `Scale₂₀` until 9 Dec. -/
 def eqZoomMap : Equation where
   id := "zoom-map"
+  lean := [``TTLib.Fields.ZoomMap]
   name := "The zoom map"
   family := "scaling"
   tex := "\\Lambda : (\\sigma : \\mathrm{Step}) \\to \\mathrm{Substrate}(\\sigma) \\to \\mathrm{Substrate}(\\sigma + 1)"

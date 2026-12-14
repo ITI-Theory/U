@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
 import TTLib.Equations.Statements
+import TTLib.Equations.Fields
 import TTLib.Core.Equation
 
 /-!
@@ -17,6 +18,7 @@ namespace TTLib.Course
 
 def eqZoomTuple : Equation where
   id := "zoom-tuple"
+  lean := [``TTLib.Fields.ZoomTuple]
   name := "The zoom operator on a level's description"
   family := "scaling"
   tex := "Z_{a\\to b}: (D_a,V_a,L_a,B_a,J_a,O_a)\\longrightarrow(D_b,V_b,L_b,B_b,J_b,O_b)"
@@ -26,6 +28,7 @@ def eqZoomTuple : Equation where
 
 def eqResponseGrammar : Equation where
   id := "response-grammar"
+  lean := [``TTLib.Fields.responseGrammar]
   name := "The response grammar"
   family := "propagator"
   tex := "y=O\\left[\\int G_B(x,x')J(x')\\,dx'\\right]+\\epsilon"

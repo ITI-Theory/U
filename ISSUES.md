@@ -11253,6 +11253,17 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       values. Not linked: nucleation-tunnelling (the Lean that exists is the limbic WKB, not the geophysics form).
       Left (37): the PDEs with derivatives in space (levels, elastodynamics, cortical wave, loop spectrum), the Green
       kernels with a delta, gradient flow with noise, the zoom map and tuple, two-point function, BBN, neutrino.
+      (14 Dec 13:3x, Copilot) (9) batch 3: 79 of 81 held. TTLib/Equations/Fields.lean (Mathlib's Laplacian on R^3,
+      gradient, iterated derivatives): Poisson, Helmholtz away from its source, Klein-Gordon with a source, linearised
+      gravity (-,+,+,+), the cosmological wave away from its source, the cortical wave, the loop spectrum,
+      reaction-diffusion, continuity, the active flow (swarm, flock), Navier-Stokes, anisotropic and isotropic
+      elasticity, Newton for the bird, Langevin and gradient flow path by path, the quantum Hopfield Hamiltonian given
+      the Pauli operators, the ringdown, the string and foam kernels, the retarded Green type, convolution, the response
+      grammar, the two-point function, WKB nucleation, the zoom map and tuple; T_nu < T_gamma proved from
+      T_nu = (4/11)^(1/3) T_gamma; p + n -> 2H + gamma's charge and baryon balance proved. Stated away from the source
+      where the printed equation has -delta (5). Not stated: the cosmic web's light-cone kernel and the damped retarded
+      kernel, both deltas themselves (distributions: the Formal Mathematics volume's route 2). Item (9) DONE as far as
+      Mathlib allows.
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — CLOSED
 {{Tags area.app, area.sherlock, area.theory}}
 {{Fields date.created=2026-11-28, date.start=2026-11-28, date.end=2026-12-09, epic=ISS-132-big-bang}}

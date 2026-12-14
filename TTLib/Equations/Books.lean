@@ -8,6 +8,7 @@ import TTLib.Papers.P9
 import TTLib.Equations.Hopfield
 import TTLib.Books.FormalMathematics.Winding
 import TTLib.Equations.Statements
+import TTLib.Equations.Fields
 import TTLib.Core.Equation
 
 /-!
@@ -55,6 +56,7 @@ def eqLinearUpdate : Equation where
 
 def eqMemory : Equation where
   id := "memory-convolution"
+  lean := [``TTLib.Fields.memoryConvolution]
   name := "A response with memory"
   family := "propagator"
   tex := "\\phi(t) = \\int K(t-t')\\,J(t')\\,dt'"
@@ -65,6 +67,7 @@ def eqMemory : Equation where
 
 def eqAffectResponse : Equation where
   id := "affect-response"
+  lean := [``TTLib.Fields.memoryConvolution]
   name := "The affect's response to a stimulus"
   family := "propagator"
   tex := "\\delta\\mathbf{e}(t) = (G_{\\mathrm{affect}} * s)(t)"
@@ -112,6 +115,7 @@ def eqDevelopmentalWeight : Equation where
 
 def eqElastodynamics : Equation where
   id := "elastodynamics"
+  lean := [``TTLib.Fields.SolvesElastodynamics, ``TTLib.Fields.stress]
   name := "Linear elastodynamics"
   family := "geophysics"
   tex := "\\rho\\,\\ddot u_i = \\partial_j \\sigma_{ij} + f_i,\\qquad \\sigma_{ij} = \\lambda\\,\\delta_{ij}\\,\\partial_k u_k+\\mu(\\partial_i u_j+\\partial_j u_i)"
@@ -144,6 +148,7 @@ def eqPotentialGame : Equation where
 
 def eqQuantumHopfield : Equation where
   id := "quantum-hopfield"
+  lean := [``TTLib.Fields.quantumHopfield]
   name := "The Hopfield energy with a transverse field"
   family := "hopfield"
   tex := "\\hat H_Q=-\\frac12\\sum_{ij}W_{ij}\\hat\\sigma_i^z\\hat\\sigma_j^z-\\sum_i b_i\\hat\\sigma_i^z-\\Gamma\\sum_i\\hat\\sigma_i^x"
