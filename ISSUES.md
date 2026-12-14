@@ -15763,6 +15763,10 @@ as for every document. One book first, read by the author, then the rest.
       DISCLOSED (same session): AT's registered estimate for fear (5.3) used a distance of 1.4; the sup distance to
       nostalgia is 1.0; with the second rival the estimate is about 5.17, inside the proved bracket [5, 6]; no verdict
       changes.
+      REGISTERED (14 Dec 19:28, Copilot, before any run at these values): THE RULE, RISKY. AL1: at beta 8 (the benchmark's)
+      all four 1/1000 balls are certified invariant (every estimated threshold below 8). AL2: at beta 7 one step from
+      entrainment leaves its ball (two-term estimate 7.06: a margin of about 6% in the drift, which the rule's
+      approximations could miss either way). In AttentionTemperature.lean.
 - [ ] Computer Science: THE COST OF A CERTIFICATE CHECK, REGISTERED (14 Dec 18:51, Copilot, before any of these runs;
       known (disclosed): on the fb3 chain, links 0-10 in one declaration ~4 s and 0-30 ~22 s above the import time, a
       superlinear hint, measured while another Lean process ran). The learned-fear chain (LimbicChains.loss), links
