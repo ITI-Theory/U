@@ -15434,7 +15434,7 @@ as for every document. One book first, read by the author, then the rest.
       mixed (discharge, fine bands, community orders, custody) so a severity order over sanction kinds comes first; the
       UK keeps previous convictions out of the grid ("the starting point applies to all offenders irrespective of plea
       or previous convictions"), an aggravating factor at step 2, so P3/P4's question takes a different form there.
-      REGISTERED (14 Dec 03:4x, Copilot; seen first: the theft (general) grid in full, nothing else). The second law:
+      REGISTERED (14 Dec 03:3x, Copilot; seen first: the theft (general) grid in full, nothing else). The second law:
       the Sentencing Council's offence guidelines for England and Wales (OGL v3.0), six grids: theft (general), domestic
       burglary, assault occasioning actual bodily harm, fraud, robbery (street and less sophisticated commercial),
       supplying or offering to supply a class A drug. Each grid's starting points read from the guideline's page in
@@ -15446,6 +15446,12 @@ as for every document. One book first, read by the author, then the rest.
       reading, a more serious offence always punished more): every adjacent step raises it. Script
       books/T-Theory/law/uk_guidelines.py writes TTLib/Books/Law/UkGuidelines.lean; judged in UkGuidelinesJudge.lean,
       deciding Proportionality's own RankOrdered for U1 where the grid plugs in.
+      CLARIFIED (14 Dec 03:4x, before the verdicts were computed, but after the pages' cells were printed while fixing
+      the parser, so every grid was seen; the test is therefore a check, not a blind prediction, and the book says so):
+      each page lists further tables after its main grid (fraud's other offences, the drug classes B and C) or a stray
+      "Range" label, so the main grid is the first rows x columns starting points in document order, with the shapes
+      the guidelines define: theft 4x3, domestic burglary 3x3, ABH 3x3 (sentencingcouncil.org.uk without www; the www
+      address served a soft 404), fraud 5x3, robbery 3x3, class A supply 4x3 (roles leading, significant, lesser).
 - [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
