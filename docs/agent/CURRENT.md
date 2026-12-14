@@ -163,6 +163,8 @@ the other working documents are listed in [docs/agent/README.md](README.md).
 - **14 Dec 07:0x-07:1x:** PPE: G1-G3 amended (before download) to Arechar, Gaechter and Molleman 2018 (CC BY; the
   Springer supplement, no login): 80 groups of four; G1 holds (63/80 slide), G3 holds (BC 0.81 with punishment), G2
   refuted (0.60 without): punishment deepens a basin already there. A first mis-keyed run disclosed and discarded.
+- **14 Dec 07:1x-07:2x:** Music and Arts: whose clock? (DEAM per-rater traces: the rating's timescale is the rater's,
+  ICC 0.29, hardly the song's, 0.045; R2, R3 hold, R1 refuted). The mechanisms' clocks need measures past the hand.
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
