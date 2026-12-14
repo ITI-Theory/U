@@ -16107,6 +16107,9 @@ as for every document. One book first, read by the author, then the rest.
       S3 (the slow variable): history's hold has not faded: |Spearman with the latest Rule of Law| is at least
       |Spearman with avexpr| - 0.1. Script books/T-Theory/ppe/colonial_history.py writes
       TTLib/Books/PPE/ColonialHistory.lean; judged in ColonialHistoryJudge.lean.
+      DISCLOSED: AJR's ZAR (Zaire) matched to the WGI's COD (a code alias). Judged (14 Dec 22:5x,
+      ColonialHistoryJudge.lean, kernel; blind): S1 HOLDS (rho about -0.46); S2 HOLDS (about -0.48, the latest year);
+      S3 HOLDS (no fading; the institutions measures agree at about 0.67). Book: "History as a slow variable".
 - [ ] PPE: TRUST ON TWO TIMESCALES, REGISTERED (14 Dec 22:4x, Copilot, before the trust data are downloaded; the
       author's "is broken trust harder to repair?" and "history can be negative"; Law's H1-H3 and T4 found shocks
       recovering in expert ratings and professions' levels). Prediction: after a betrayal, experts' ratings of a
