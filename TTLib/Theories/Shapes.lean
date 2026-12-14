@@ -40,6 +40,23 @@ namespace TTLib.Theories.Shapes
 
 open TTLib.Shapes
 
+/-! ## The theories' key lemmas, as Aesop rules (rule set `Shapes`) -/
+
+attribute [aesop norm simp (rule_sets := [Shapes])] Conventions.switch_iff
+-- The memory lemmas read their hypotheses before simp rewrites `1 / 2` (negative penalty).
+attribute [aesop norm -1 forward (rule_sets := [Shapes])] Conventions.memory_shields Conventions.memory_amplifies
+attribute [aesop safe apply (rule_sets := [Shapes])] Conventions.Game.ha Conventions.Game.hb
+attribute [aesop safe apply (rule_sets := [Shapes])] Polyvagal.dissolution EquityDefaultSwap.probHit_mono
+  EquityDefaultSwap.annuity_anti TTLib.Core.Ladder.length_strictMono
+attribute [aesop norm unfold (rule_sets := [Shapes])] Proportionality.Ordinal Proportionality.RankOrdered
+
+/-- The universal ladder's characteristic lengths are its instance's lengths (so a search can apply the ladder's
+theorem). -/
+@[aesop norm simp (rule_sets := [Shapes])]
+theorem ladder_length :
+    SomaField.Universal.characteristicLength = (TTLib.Core.Ladder.length : SomaField.Universal.ScaleLevel → ℝ) :=
+  rfl
+
 /-! ## Tipping -/
 
 /-- Lewis's two-convention game as a tipping point. -/

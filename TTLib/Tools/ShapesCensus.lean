@@ -114,6 +114,32 @@ def restated : List (String × String) :=
    ("Proportionality.anchoring_free", "MonotoneAlong.comp, i.e. Mathlib's Monotone.comp (Shapes.anchoring_free)"),
    ("Proportionality.severity_mono", "Mathlib's monotone_nat_of_le_succ (Shapes.severity_monotone)")]
 
+/-! ## Aesop with the shapes' rule set (item 8)
+
+The ten placement obligations, tried with `aesop (rule_sets := [Shapes])` and no hints at the call: nine close (below,
+compiled with this file). Without the rule set none closed; with hand hints at each call, six. The tenth, Lewis's gap
+being negative exactly below the threshold, needs a division rewritten under a sign condition and stays a hand proof
+(`Theories.Shapes.conventions`). -/
+
+example (g : Conventions.Game) : 0 < g.a / (g.a + g.b) := by aesop (rule_sets := [Shapes])
+example (g : Conventions.Game) : g.a / (g.a + g.b) < 1 := by aesop (rule_sets := [Shapes])
+example (g : Conventions.Game) (q : ℚ) :
+    0 < Conventions.payB g q - Conventions.payA g q ↔ g.a / (g.a + g.b) < q := by aesop (rule_sets := [Shapes])
+example (c : ℚ) (h0 : 0 < c) (h : c < 1 / 2) : Conventions.maj3 c < Conventions.maj1 c := by
+  aesop (rule_sets := [Shapes])
+example : AntitoneAlong Polyvagal.threat (Polyvagal.age ∘ Polyvagal.neuroception) := by aesop (rule_sets := [Shapes])
+example {O R : Type} (s : Proportionality.Scale O R) :
+    Proportionality.Ordinal s ↔ ∀ r, MonotoneAlong s.seriousness (fun a => s.severity a r) := by
+  aesop (rule_sets := [Shapes])
+example {Ω : Type} [Fintype Ω] (m : EquityDefaultSwap.Market Ω) (T : ℕ) :
+    Monotone (fun b => EquityDefaultSwap.probHit m b T) := by aesop (rule_sets := [Shapes])
+example : Monotone SomaField.Universal.characteristicLength := by aesop (rule_sets := [Shapes])
+example {O : Type} (s : Proportionality.Scale O Nat) (hm : ∀ a r, s.severity a r ≤ s.severity a (r + 1)) (a : O) :
+    Monotone (s.severity a) := by aesop (rule_sets := [Shapes])
+
+/-- Aesop's score on the ten placements: bare, with hints at each call, with the rule set alone. -/
+def aesopScore : Nat × Nat × Nat := (0, 6, 9)
+
 /-! ## Candidate disciplines -/
 
 inductive Data
@@ -214,6 +240,7 @@ def byFamily : List (String × Nat × Nat) :=
   for (t, r) in checked do IO.println s!"  {t}: {r}"
   IO.println s!"gaps (a book's result with a shape, no Lean theory): {gaps.length}"
   for (b, s, r) in gaps do IO.println s!"  {b} : {repr s} : {r}"
+  IO.println s!"Aesop on the ten placements: bare {aesopScore.1}, hinted {aesopScore.2.1}, rule set alone {aesopScore.2.2}"
   IO.println s!"restated: {restated.length}"
   for (t, r) in restated do IO.println s!"  {t} = {r}"
   IO.println s!"candidates showing onset or hysteresis (shapes added 14 Dec): {needNewShape.length} of {candidates.length}"

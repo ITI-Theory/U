@@ -5,6 +5,9 @@ Authors: Alistair Johnson
 -/
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Order.Monotone.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import TTLib.Core.ShapesRules
 
 /-!
 # Shapes: what the theories have in common (ISS-141, SHAPES)
@@ -227,5 +230,40 @@ theorem only_high {p : P} (hp : h.upper ≤ p) : ¬ h.stable p h.low ∧ h.stabl
   ⟨fun hs => absurd ((h.low_iff p).1 hs) (not_lt.2 hp), (h.high_iff p).2 (lt_of_lt_of_le h.window hp)⟩
 
 end Hysteresis
+
+/-! ## The shapes' Aesop rules (rule set `Shapes`, declared in `TTLib.Core.ShapesRules`) -/
+
+/-- A quotient of a positive denominator is below one when the numerator is below the denominator. -/
+theorem div_lt_one_of_lt' {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {a b : K} (hb : 0 < b)
+    (h : a < b) : a / b < 1 :=
+  (div_lt_one hb).2 h
+
+/-- `Monotone` from its unfolding, as a rule a search can back out of. -/
+theorem monotone_intro {α β : Type*} [Preorder α] [Preorder β] {f : α → β} (h : ∀ a b, a ≤ b → f a ≤ f b) :
+    Monotone f :=
+  fun a b => h a b
+
+/-- `Antitone` from its unfolding. -/
+theorem antitone_intro {α β : Type*} [Preorder α] [Preorder β] {f : α → β} (h : ∀ a b, a ≤ b → f b ≤ f a) :
+    Antitone f :=
+  fun a b => h a b
+
+-- `Monotone` stays folded; every route to it can be backed out of (unsafe), the most specific tried first.
+attribute [aesop unsafe 70% apply (rule_sets := [Shapes])] monotone_nat_of_le_succ
+attribute [aesop unsafe 60% apply (rule_sets := [Shapes])] StrictMono.monotone
+attribute [aesop unsafe 40% apply (rule_sets := [Shapes])] monotone_intro antitone_intro
+attribute [aesop norm unfold (rule_sets := [Shapes])] MonotoneAlong AntitoneAlong
+attribute [aesop norm simp (rule_sets := [Shapes])] sub_pos sub_neg
+attribute [aesop safe apply (rule_sets := [Shapes])] div_pos add_pos lt_add_of_pos_right div_lt_one_of_lt'
+
+open Lean Elab Tactic in
+/-- Close a goal by linear arithmetic over the hypotheses. -/
+@[aesop unsafe 40% tactic (rule_sets := [Shapes])]
+def byLinarith : TacticM Unit := do evalTactic (← `(tactic| linarith))
+
+open Lean Elab Tactic in
+/-- Close a positivity goal. -/
+@[aesop unsafe 40% tactic (rule_sets := [Shapes])]
+def byPositivity : TacticM Unit := do evalTactic (← `(tactic| positivity))
 
 end TTLib.Shapes

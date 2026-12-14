@@ -11239,6 +11239,12 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       (threshold_anti: rewarding B lowers the threshold; any_minority_tips: payoffs can be changed so any minority
       tips): tolerance holds against shares, not against whoever sets the payoffs. Empirical: the WGI slides fit
       erosion but cannot confirm it; next registered test: Herrmann et al. (on the desk, the Dryad login).
+      (14 Dec 12:0x, Copilot) (8) DONE: Core/ShapesRules.lean declares the Aesop rule set `Shapes`; Core/Shapes and
+      Theories/Shapes register the shapes' unfolds, the theories' key lemmas, the games' positivity fields and two
+      finishers (linarith, positivity). With the rule set alone, no hints: 9 of 10 placements close (first version 4:
+      norm rules fired too early and could not backtrack; Monotone now stays folded behind unsafe intro rules, the
+      memory lemmas read before simp rewrites 1/2). The 10th (the gap's sign below the threshold) stays a hand proof.
+      The nine compile in Tools/ShapesCensus.lean; aesopScore (0, 6, 9). FM chapter updated.
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — CLOSED
 {{Tags area.app, area.sherlock, area.theory}}
 {{Fields date.created=2026-11-28, date.start=2026-11-28, date.end=2026-12-09, epic=ISS-132-big-bang}}
