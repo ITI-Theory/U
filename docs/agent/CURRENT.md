@@ -153,6 +153,10 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   forgets (P2, P3 refuted: the median parameters' spectrum is 3 Hz wide); the medoid brain (recording 52) gets 159 ms
   (MD1, MD2 refuted): its fit sits at the top of the allowed synaptic rates. For the author: are LO/HI in
   eeg_corticothalamic.py physiological limits (then the narrow line is the model's limit) or may they widen?
+- **14 Dec 06:3x-06:5x:** Clinical Psychology: the well claim against one person's daily life (Kossakowski et al.
+  2017 ESM, CC BY; WC1-WC4 refuted: not bimodal; negative affect no stickier than matched AR(1), with the flaw (Likert
+  ties) found and corrected by registered amendments; WC4 declared the last on that dataset). The book's own failure
+  condition, for one person with depression; the trauma claim stays open. 4f: kappa 8 and 10 done (06:30).
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
