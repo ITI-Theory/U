@@ -11,6 +11,7 @@ import TTLib.Papers.P5
 import TTLib.Books.Law.SentencingJudge
 import TTLib.Theories.Proportionality
 import TTLib.Books.Law.SentencingTheory
+import TTLib.Books.Law.UkGuidelinesJudge
 
 /-!
 # Law · the Fractal Thesis's book
@@ -201,7 +202,9 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Theories.Proportionality.cAnchoring),
    ([kernelVerified], Theories.Proportionality.cParity),
    ([kernelVerified], Theories.Proportionality.cPlateau),
-   ([empiricalResult], SentencingTheory.cOrdinal)]
+   ([empiricalResult], SentencingTheory.cOrdinal),
+   ([empiricalResult], UkGuidelinesJudge.cU1),
+   ([empiricalResult], UkGuidelinesJudge.cU2)]
 
 #labels ledger
 

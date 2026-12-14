@@ -11167,6 +11167,9 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       (14 Dec 01:0x, Copilot) (6) done for the US table: TTLib/Books/Law/SentencingTheory.lean plugs it in as a
       `Scale (Fin 43) (Fin 6)` and decides the theory's own `Ordinal` (decide +kernel, ~10 s); parity then follows by
       the theory's theorem. The pattern for every socket: a finite plug-in, `unfold` the predicate, Fintype decides.
+      (7) (14 Dec 03:5x) The UK guidelines order seriousness by harm and culpability, a partial order: the socket's
+      seriousness (one Nat, total) cannot take them. Template wanted: a socket over a preorder, with parity a separate
+      requirement (the strict reading of rank-ordering).
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — CLOSED
 {{Tags area.app, area.sherlock, area.theory}}
 {{Fields date.created=2026-11-28, date.start=2026-11-28, date.end=2026-12-09, epic=ISS-132-big-bang}}
@@ -15452,6 +15455,10 @@ as for every document. One book first, read by the author, then the rest.
       "Range" label, so the main grid is the first rows x columns starting points in document order, with the shapes
       the guidelines define: theft 4x3, domestic burglary 3x3, ABH 3x3 (sentencingcouncil.org.uk without www; the www
       address served a soft 404), fraud 5x3, robbery 3x3, class A supply 4x3 (roles leading, significant, lesser).
+      (14 Dec 03:5x, Copilot) Judged (UkGuidelinesJudge.lean): U1 HOLDS, U2 HOLDS (all six strictly ordered). Not
+      registered, labelled: one step of culpability equals one of harm (cell (A, k+1) = (B, k)) in 4/4 burglary, ABH,
+      robbery; 5/6 theft; 7/8 fraud; 0/6 drugs. The grids do not plug into Proportionality.Scale (two-dimensional
+      seriousness, a partial order): ISS-141 friction (7). Book: "A second law plugged in".
 - [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
