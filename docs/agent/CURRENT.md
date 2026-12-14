@@ -138,7 +138,7 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   Lean. Law: Minnesota's grid (record weight as federal). DecidableStats: the counting median proved. Gateway stubs
   merged. 4f (bld/workingmodel/foldfine.log): kappa 8 done after 100 min; four more kappas and W6 will run into the
   day; when MemoryFoldFine.lean appears, add F1/F2 to MemoryFoldBandJudge (as E1/E2, record MemoryFoldFine) and wire.
-- **14 Dec 05:1x-06:0x:** Neuroscience: the typical brain rebuilt from the Sheffield fits themselves (ISS-180 F1-F4;
+- **14 Dec 05:1x-05:4x:** Neuroscience: the typical brain rebuilt from the Sheffield fits themselves (ISS-180 F1-F4;
   sheffield_brain.py): peak in the middle half (F4 holds), memory, slope and DFA still below it (F1-F3 refuted): the
   brevity is the model's, not the population's. Computer Science: Hopfield on the distinct chorale contours (H4
   holds: the deficit was repetition; H5 refuted: centring hurts nearly unbiased patterns).

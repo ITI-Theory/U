@@ -15472,14 +15472,14 @@ as for every document. One book first, read by the author, then the rest.
       (14 Dec 03:3x, Copilot) Judged: H3 REFUTED (4). Diagnostic (labelled): mean |overlap| chorales 0.126, centred
       0.121, random 0.114; 16 pairs of identical contours (Bach reharmonised tunes): repetition, not bias. (The script
       computes H3 without a flag: the record's fourth number.)
-      REGISTERED (14 Dec 05:4x, Copilot, after H3 and because of its diagnostic; nothing computed on the subset). Is
+      REGISTERED (14 Dec 05:3x, Copilot, after H3 and because of its diagnostic; nothing computed on the subset). Is
       it repetition? The same corpus with repeated contours removed (a contour kept at its first occurrence in the
       corpus iterator's order); the same draws (seed 11), capacity rule and random baseline (recomputed, seed 11). H4:
       on the distinct contours the raw Hebb capacity is at least the random patterns'. H5: on the distinct contours
       centring done consistently (as H3) does not lower capacity (at least the distinct raw capacity).
       hopfield_chorales.py --distinct writes TTLib/Books/ComputerScience/HopfieldDistinct.lean; judged in
       HopfieldChoralesJudge.lean.
-      (14 Dec 05:5x, Copilot) Judged: 146 distinct contours; capacity random 6, distinct 6, distinct centred 4. H4
+      (14 Dec 05:3x, Copilot) Judged: 146 distinct contours; capacity random 6, distinct 6, distinct centred 4. H4
       HOLDS; H5 REFUTED. The deficit was repetition; centring's harm is separate.
 - [ ] Law: von Hirsch's proportionality against a sentencing scale, REGISTERED (13 Dec 23:4x, Copilot, before the
       table is downloaded; the table's general shape known, as everyone's). The scale: the US Sentencing Commission's
@@ -16455,7 +16455,7 @@ in real time in the browser. Steps, each its own commit and verdict:
       TTLib/Books/Neuroscience/SheffieldDfa.lean; judged in SheffieldModelJudge.lean.
       (14 Dec 05:2x, Copilot) Judged: 42 recordings, DFA 0.521-0.944 (IQR 0.681-0.813); model 0.588: W5s HOLDS, Q5
       REFUTED. The typical brain is briefer, flatter and less persistent than most adults.
-      REGISTERED (14 Dec 05:2x, Copilot, after W5s-Q5 and because of the Q pattern; nothing computed). Is it the
+      REGISTERED (14 Dec 05:1x, Copilot, after W5s-Q5 and because of the Q pattern; nothing computed). Is it the
       population? Robinson's loop model (eeg_corticothalamic.fit, 1-40 Hz, log power) fitted to each of the 42 Sheffield
       recordings with an alpha peak (Oz, else O1, else O2, in microvolts, Welch 4 s); the Sheffield typical brain = the
       median of each fitted parameter, as sheet_flat.median_params takes the EEGMMIDB fits' medians; then the flat
@@ -16464,7 +16464,7 @@ in real time in the browser. Steps, each its own commit and verdict:
       Sheffield interquartile range (the records LinewidthSheffield, EiSlope, SheffieldDfa). If F1-F3 hold, the
       typical brain's shortness was the population's, not the model's. sheffield_brain.py writes
       TTLib/Books/Neuroscience/SheffieldBrain.lean; judged in SheffieldModelJudge.lean.
-      VERDICT (14 Dec 05:4x; sheffield_brain.py, 42 fits): medians G_ee 2.53, G_ei -6.20, G_ese 3.87, G_esre 0
+      VERDICT (14 Dec 05:3x; sheffield_brain.py, 42 fits): medians G_ee 2.53, G_ei -6.20, G_ese 3.87, G_esre 0
       (the reticular gain fits to zero), G_srs -0.44, alpha 191, beta 1108, t0 75.5 ms; stable. Peak 9.79 Hz in IQR
       9.05-10.62 (F4 HOLDS). Line memory 96 ms vs IQR 179-342 (F1 REFUTED); slope 0.838 vs 0.852-1.369 (F2 REFUTED,
       narrowly; was 0.48); DFA 0.587 vs 0.679-0.813 (F3 REFUTED). The brevity is the model's, not the population's.
