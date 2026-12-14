@@ -4106,6 +4106,9 @@ other work.
 
 ### To decide
 
+- [ ] (ISS-114, ISS-176; 14 Dec 03:0x) NOTEBOOKLM LOGIN expired overnight: run
+      `apps/instrument/mother/.venv/Scripts/notebooklm login` (a browser). Waiting on it: H-AL re-checks of Complex
+      Systems and Formal Mathematics (both past 30k with new chapters; HOWTO "hal", a re-check is two questions each).
 - [ ] (ISS-176, PPE; 14 Dec) ARROW'S THEOREM in TTLib: a clean Lean 4 proof exists (github.com/ChihChengLiang/arrow,
       Apache-2.0, one 17.6 KB file, no sorry). docs/LEAN.md says libraries are imported, never copied; TTLib's closure
       allows only Mathlib, Physlib, std. Choose: (a) a lake dependency, (b) vendor the file with its licence and
