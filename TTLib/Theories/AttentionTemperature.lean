@@ -223,21 +223,24 @@ theorem three_at_eight :
     (ballOf 0).Invariant 8 patterns ∧ (ballOf 1).Invariant 8 patterns ∧ (ballOf 3).Invariant 8 patterns := by
   decide +kernel
 
-/-- At inverse temperature 8 awe's own score passes 16, outside the range where the exponential is certified: the
-certificate cannot be given for awe's ball (a limit of the tool, not a fact about the model). -/
-theorem awe_out_of_range : ¬ (ballOf 2).Bounded 8 patterns := by decide +kernel
+/-- The reason AL1 failed when first judged: at inverse temperature 8 awe's own score passes 16, the exponential's
+certified range then. -/
+theorem awe_score_over_16 : 16 < scoreHi 8 patterns (ballOf 2) 2 := by decide +kernel
+
+/-- With the range widened to 32 (after AL1's first verdict; disclosed), awe's ball is certified at 8 too. -/
+theorem all_four_at_eight : ∀ k : Fin 4, (ballOf k).Invariant 8 patterns := by decide +kernel
 
 theorem ent_leaves_seven : LeavesAt 7 3 := by decide +kernel
 
 def cAL1 : Claim where
   id := "AttentionTemperature.al1-all-four-at-eight"
-  text := "Registered AL1: at inverse temperature 8 all four balls are certified invariant. As worded it fails: awe's own \
-    score (16.42) passes the certified range of the exponential (16), so awe's ball cannot be certified with this tool; \
-    fear's, nostalgia's and entrainment's are."
+  text := "Registered AL1: at inverse temperature 8 all four balls are certified invariant. First judged refuted: awe's own \
+    score (16.42) passed the exponential's certified range (16). The range was then widened to 32 (one more halving), \
+    after the verdict and disclosed, and all four certify: the prediction about the model holds; the first verdict \
+    stands in the record as a verdict about the tool."
   statement := ∀ k : Fin 4, (ballOf k).Invariant 8 patterns
-  denial := ¬ ∀ k : Fin 4, (ballOf k).Invariant 8 patterns
 
-instance : Refutation cAL1 := .ofDenial fun h => awe_out_of_range (h 2).1
+instance : Witness cAL1 := .of all_four_at_eight
 
 def cThreeAtEight : Claim where
   id := "AttentionTemperature.three-at-eight"

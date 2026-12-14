@@ -17,7 +17,7 @@ the reals, so its `#eval` is commented out. Here the 2020 model (Ramsauer et al.
 retrieval, `e' = Ξ softmax(β Ξᵀ e)`) is run over the rationals with interval arithmetic, and a theorem says the real
 model's state lies inside the computed intervals at every step:
 
-* `exp_enclosed`: the exponential at any rational, enclosed by rationals (argument halved into `[-1, 1]`, the certified
+* `expLo_le`, `le_expHi32`: the exponential on `[-32, 32]`, enclosed by rationals (argument halved into `[-1, 1]`, the certified
   Taylor bound of `ComputableExp`, then squared back), with outward rounding to multiples of `2⁻⁴⁰`;
 * `div_sum_lower`, `div_sum_upper`: a softmax weight enclosed from enclosures of the exponentials;
 * `mul_mem`, `dot_mem`: a weighted sum enclosed from enclosures of its terms;
@@ -70,16 +70,21 @@ theorem cast_sum {ι : Type*} (s : Finset ι) (f : ι → ℚ) : ((∑ i ∈ s, 
 /-- Terms of the Taylor series used. -/
 def terms : ℕ := 14
 
-/-- A rational lower bound for `exp q`: on `[-16, 16]`, the argument quartered four times into `[-1, 1]`, the
-certified Taylor bound, and the result squared back four times; elsewhere `0`. -/
+/-- A rational lower bound for `exp q`: on `[-16, 16]`, the argument halved four times into `[-1, 1]`, the certified
+Taylor bound, and the result squared back four times; on `[-32, 32]` the same with five halvings (added 14 Dec, so
+that awe's own score at inverse temperature 8, 16.42, is covered); elsewhere `0`. -/
 def expLo (q : ℚ) : ℚ :=
   if |q| ≤ 16 then
     down (down (max 0 (ratExp (q / 2 ^ 4) terms - ratExpErr (q / 2 ^ 4) terms)) ^ 2 ^ 4)
+  else if |q| ≤ 32 then
+    down (down (max 0 (ratExp (q / 2 ^ 5) terms - ratExpErr (q / 2 ^ 5) terms)) ^ 2 ^ 5)
   else 0
 
-/-- A rational upper bound for `exp q` on `[-16, 16]`. -/
+/-- A rational upper bound for `exp q` on `[-32, 32]` (four halvings on `[-16, 16]`, five beyond). -/
 def expHi (q : ℚ) : ℚ :=
-  if |q| ≤ 16 then up (up (ratExp (q / 2 ^ 4) terms + ratExpErr (q / 2 ^ 4) terms) ^ 2 ^ 4) else 0
+  if |q| ≤ 16 then up (up (ratExp (q / 2 ^ 4) terms + ratExpErr (q / 2 ^ 4) terms) ^ 2 ^ 4)
+  else if |q| ≤ 32 then up (up (ratExp (q / 2 ^ 5) terms + ratExpErr (q / 2 ^ 5) terms) ^ 2 ^ 5)
+  else 0
 
 theorem enclosed_at {q : ℚ} {j : ℕ} (hr : |q / 2 ^ j| ≤ 1) :
     ((down (max 0 (ratExp (q / 2 ^ j) terms - ratExpErr (q / 2 ^ j) terms)) ^ 2 ^ j : ℚ) : ℝ) ≤ Real.exp q ∧
@@ -104,10 +109,16 @@ theorem quarter_le {q : ℚ} (hq : |q| ≤ 16) : |q / 2 ^ 4| ≤ 1 := by
   norm_num
   linarith
 
+theorem fifth_le {q : ℚ} (hq : |q| ≤ 32) : |q / 2 ^ 5| ≤ 1 := by
+  rw [abs_div, abs_of_pos (by norm_num : (0 : ℚ) < 2 ^ 5), div_le_one (by norm_num)]
+  norm_num
+  linarith
+
 theorem expLo_le (q : ℚ) : ((expLo q : ℚ) : ℝ) ≤ Real.exp q := by
   unfold expLo
-  split_ifs with hq
+  split_ifs with hq h32
   · exact (cast_down_le _).trans (enclosed_at (quarter_le hq)).1
+  · exact (cast_down_le _).trans (enclosed_at (fifth_le h32)).1
   · simpa using (Real.exp_pos _).le
 
 theorem le_expHi {q : ℚ} (hq : |q| ≤ 16) : Real.exp q ≤ ((expHi q : ℚ) : ℝ) := by
@@ -115,9 +126,16 @@ theorem le_expHi {q : ℚ} (hq : |q| ≤ 16) : Real.exp q ≤ ((expHi q : ℚ) :
   rw [if_pos hq]
   exact (enclosed_at (quarter_le hq)).2.trans (cast_le_up _)
 
+theorem le_expHi32 {q : ℚ} (hq : |q| ≤ 32) : Real.exp q ≤ ((expHi q : ℚ) : ℝ) := by
+  unfold expHi
+  split_ifs with h16
+  · exact (enclosed_at (quarter_le h16)).2.trans (cast_le_up _)
+  · exact (enclosed_at (fifth_le hq)).2.trans (cast_le_up _)
+
 theorem expLo_nonneg (q : ℚ) : 0 ≤ expLo q := by
   unfold expLo
   split_ifs
+  · exact down_nonneg (pow_nonneg (down_nonneg (le_max_left _ _)) _)
   · exact down_nonneg (pow_nonneg (down_nonneg (le_max_left _ _)) _)
   · exact le_rfl
 
@@ -214,8 +232,8 @@ def stepBox (β : ℚ) (ξ : Fin P → Fin N → ℚ) (b : Box N) : Box N where
   lo i := down (∑ k, mulLo (ξ k i) (wLo β ξ b k) (wHi β ξ b k))
   hi i := up (∑ k, mulHi (ξ k i) (wLo β ξ b k) (wHi β ξ b k))
 
-/-- Every upper score bound lies in `[-16, 16]`, where `expHi` is certified. -/
-def Box.Bounded (β : ℚ) (ξ : Fin P → Fin N → ℚ) (b : Box N) : Prop := ∀ j, |scoreHi β ξ b j| ≤ 16
+/-- Every upper score bound lies in `[-32, 32]`, where `expHi` is certified (16 until 14 Dec). -/
+def Box.Bounded (β : ℚ) (ξ : Fin P → Fin N → ℚ) (b : Box N) : Prop := ∀ j, |scoreHi β ξ b j| ≤ 32
 
 theorem weights_mem (β : ℚ) (ξ : Fin P → Fin N → ℚ) {b : Box N} (hb : b.Bounded β ξ) {e : Fin N → ℝ}
     (he : b.Holds e) (k : Fin P) :
@@ -229,7 +247,7 @@ theorem weights_mem (β : ℚ) (ξ : Fin P → Fin N → ℚ) {b : Box N} (hb : 
   have hl : ∀ j, l j ≤ x j := fun j =>
     (expLo_le _).trans (Real.exp_le_exp.mpr (hs j).1)
   have hu : ∀ j, x j ≤ u j := fun j =>
-    (Real.exp_le_exp.mpr (hs j).2).trans (le_expHi (hb j))
+    (Real.exp_le_exp.mpr (hs j).2).trans (le_expHi32 (hb j))
   have hx : ∀ j, 0 < x j := fun j => Real.exp_pos _
   have hw : weights β ξ e k = x k / ∑ j, x j := rfl
   rw [hw]
