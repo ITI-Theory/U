@@ -16446,6 +16446,15 @@ in real time in the browser. Steps, each its own commit and verdict:
       TTLib/Books/Neuroscience/SheffieldDfa.lean; judged in SheffieldModelJudge.lean.
       (14 Dec 05:2x, Copilot) Judged: 42 recordings, DFA 0.521-0.944 (IQR 0.681-0.813); model 0.588: W5s HOLDS, Q5
       REFUTED. The typical brain is briefer, flatter and less persistent than most adults.
+      REGISTERED (14 Dec 05:2x, Copilot, after W5s-Q5 and because of the Q pattern; nothing computed). Is it the
+      population? Robinson's loop model (eeg_corticothalamic.fit, 1-40 Hz, log power) fitted to each of the 42 Sheffield
+      recordings with an alpha peak (Oz, else O1, else O2, in microvolts, Welch 4 s); the Sheffield typical brain = the
+      median of each fitted parameter, as sheet_flat.median_params takes the EEGMMIDB fits' medians; then the flat
+      sheet exactly as step 2 (sheet_flat.simulate, 5 + 60 s eyes closed; the first 60 s measured by the same methods).
+      F1-F4: its line memory (F1), background slope (F2), amplitude DFA (F3) and alpha peak (F4) each within the
+      Sheffield interquartile range (the records LinewidthSheffield, EiSlope, SheffieldDfa). If F1-F3 hold, the
+      typical brain's shortness was the population's, not the model's. sheffield_brain.py writes
+      TTLib/Books/Neuroscience/SheffieldBrain.lean; judged in SheffieldModelJudge.lean.
       REGISTERED (14 Dec 03:0x, Copilot, after 4e and because of it). Step 4f, the finer fold: 4d's code and rules
       (vertex-mean parcels), the fold remeshed by the same ACVD steps to 4,096 vertices (256 parcels, cached
       bld/workingmodel/fold-memory-4096.npz), dt by the same rule; kappa in {8, 10, 12, 14, 16}. F1: at two or more
