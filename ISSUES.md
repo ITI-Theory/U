@@ -15434,6 +15434,18 @@ as for every document. One book first, read by the author, then the rest.
       mixed (discharge, fine bands, community orders, custody) so a severity order over sanction kinds comes first; the
       UK keeps previous convictions out of the grid ("the starting point applies to all offenders irrespective of plea
       or previous convictions"), an aggravating factor at step 2, so P3/P4's question takes a different form there.
+      REGISTERED (14 Dec 03:4x, Copilot; seen first: the theft (general) grid in full, nothing else). The second law:
+      the Sentencing Council's offence guidelines for England and Wales (OGL v3.0), six grids: theft (general), domestic
+      burglary, assault occasioning actual bodily harm, fraud, robbery (street and less sophisticated commercial),
+      supplying or offering to supply a class A drug. Each grid's starting points read from the guideline's page in
+      document order, rows the harm categories from the most harmful (category 1) down, columns culpability from the
+      highest (A, or the leading role) down; a grid not of that shape, or whose count of starting points is not rows x
+      columns, is reported and left out. Severity order: discharge 0; fine bands A-F 1-6; community orders low, medium,
+      high 10, 11, 12; custody 100 + weeks (a year 52 weeks, a month 52/12). U1 (rank-ordering with <=, the reading
+      that contains parity): in every grid no starting point falls as culpability or harm rises one step. U2 (the strict
+      reading, a more serious offence always punished more): every adjacent step raises it. Script
+      books/T-Theory/law/uk_guidelines.py writes TTLib/Books/Law/UkGuidelines.lean; judged in UkGuidelinesJudge.lean,
+      deciding Proportionality's own RankOrdered for U1 where the grid plugs in.
 - [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
