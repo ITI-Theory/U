@@ -15710,7 +15710,7 @@ as for every document. One book first, read by the author, then the rest.
       books/T-Theory/economics/precursors.py writes TTLib/Books/Economics/Precursors.lean; judge PrecursorsJudge.lean.
       (14 Dec 04:0x, Copilot) Judged: 196 events. P1 HOLDS (168, 86%); P2 REFUTED (104, 53%). Turbulence, not slowing
       down. Book: two paragraphs in "The stylised facts, checked".
-      REGISTERED (14 Dec 07:0x, Copilot, after P1-P2 and because of them; no correlation computed). Economics, the
+      REGISTERED (14 Dec 06:5x, Copilot, after P1-P2 and because of them; no correlation computed). Economics, the
       correlation-length signature (the book: "distant assets move together"). Same 20 stocks, daily log returns on
       the dates common to all; the equal-weight index (mean of each stock's price relative to its first common close).
       Events: a day the index closes at least 20% below its highest close of the previous 60 trading days, the first
@@ -15721,6 +15721,10 @@ as for every document. One book first, read by the author, then the rest.
       expected (market-wide falls), so the rule is weak; and correlation rises with turbulence, so a hold is not
       specific to criticality. economics/correlation_precursor.py writes TTLib/Books/Economics/CorrelationPrecursor.lean;
       judged in PrecursorsJudge.lean.
+      (14 Dec 07:0x, Copilot) Judged: common dates 2008-03-19 to 2025-03-28; six events (2008-10-07, 2011-09-22,
+      2016-02-08, 2018-11-23, 2020-03-12, 2022-01-21). K1 HOLDS, K2 HOLDS, both 4 of 6 (the boundary); baseline 0.257 and
+      0.319; 2011: 0.696 and 0.715; 2020 and 2022 below. Book: two paragraphs after the precursors ("exogenous" vs
+      "endogenous" a reading after the verdicts, labelled).
 - [ ] Psychiatry and ASD, the kick-off (13 Dec 21:5x, the author). Test 1, double empathy: synchrony set by the pair's
       match, not either person's diagnosis; on an open dataset of interpersonal timing or synchrony with matched and
       mixed pairs (OpenNeuro, OSF; the licence checked before use); if none, the mechanism in the ballroom model

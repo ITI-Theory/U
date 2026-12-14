@@ -5,6 +5,7 @@ Authors: Alistair Johnson
 -/
 import TTLib.Core.Claims
 import TTLib.Books.Economics.Precursors
+import TTLib.Books.Economics.CorrelationPrecursor
 
 /-!
 # Economics: precursors of large falls, judged (ISS-176)
@@ -18,10 +19,13 @@ namespace TTLib.Books.Economics.PrecursorsJudge
 open TTLib Precursors
 
 opaque eventsObs : List Event
+opaque marketObs : List CorrelationPrecursor.Event × Int × Int
 
 /-- The record, as the script wrote it. -/
 class Recorded : Prop where
   events : eventsObs = Precursors.events
+  market : marketObs = (CorrelationPrecursor.events, CorrelationPrecursor.baselineMeanCorr,
+    CorrelationPrecursor.baselineShare)
 
 def cP1 : Claim where
   id := "Economics.p1-variance-precursor"
@@ -41,5 +45,24 @@ def cP2 : Claim where
 
 set_option maxRecDepth 20000 in
 instance : Refutation cP2 := .ofDenial fun {h} => by rw [h.events]; decide
+
+/-! K1-K2, registered in commit 879f5db4 after P1-P2: correlation before market-wide falls (`CorrelationPrecursor`). -/
+
+def cK1 : Claim where
+  id := "Economics.k1-correlation-precursor"
+  text := "Registered K1 (correlation length grows): before at least two thirds of market-wide falls, the 20 stocks' \
+    mean pairwise correlation is above its ordinary median."
+  statement := ∀ [Recorded], 2 * marketObs.1.length ≤ 3 * marketObs.1.countP (fun e => marketObs.2.1 < e.meanCorr)
+  denial := ∀ [Recorded], ¬ 2 * marketObs.1.length ≤ 3 * marketObs.1.countP (fun e => marketObs.2.1 < e.meanCorr)
+
+instance : Witness cK1 := .of fun {h} => by rw [h.market]; decide
+
+def cK2 : Claim where
+  id := "Economics.k2-spectral-precursor"
+  text := "Registered K2 (spectral concentration): so the largest eigenvalue's share of their correlation matrix."
+  statement := ∀ [Recorded], 2 * marketObs.1.length ≤ 3 * marketObs.1.countP (fun e => marketObs.2.2 < e.share)
+  denial := ∀ [Recorded], ¬ 2 * marketObs.1.length ≤ 3 * marketObs.1.countP (fun e => marketObs.2.2 < e.share)
+
+instance : Witness cK2 := .of fun {h} => by rw [h.market]; decide
 
 end TTLib.Books.Economics.PrecursorsJudge

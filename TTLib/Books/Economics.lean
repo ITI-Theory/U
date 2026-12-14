@@ -195,6 +195,8 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], CriticalityJudge.cC2),
    ([empiricalResult], CriticalityJudge.cC3),
    ([empiricalResult], PrecursorsJudge.cP1),
+   ([empiricalResult], PrecursorsJudge.cK1),
+   ([empiricalResult], PrecursorsJudge.cK2),
    ([kernelVerified], Theories.Mechanism.cVickrey),
    ([kernelVerified], Theories.Mechanism.cFirst)]
 
