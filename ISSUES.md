@@ -15753,6 +15753,12 @@ as for every document. One book first, read by the author, then the rest.
       nostalgia. NT4: at beta 11/2 the 1/1000 ball about nostalgia is certified invariant. NT5: at beta 9/2 one real step
       from nostalgia lands outside it. In AttentionTemperature.lean.
       (14 Dec 19:20, Copilot) Judged, kernel-verified: NT4 HOLDS, NT5 HOLDS: the two-term rule within a unit.
+      REGISTERED (14 Dec 19:23, Copilot, before any run on these patterns): THE RULE ON ALL FOUR. Two-term estimates,
+      computed by hand before the run. Awe: rivals entrainment (gap 2.05 - 0.35 = 1.70, distance 1.0) and nostalgia (gap
+      2.77, distance 1.4): beta* about 4.07. Entrainment: rivals awe (gap 1.34 - 0.35 = 0.99, distance 1.0) and nostalgia
+      (gap 1.34, distance 1.0): beta* about 7.06. AW1: the 1/1000 ball about awe is certified invariant at 9/2; AW2: one
+      step from awe leaves it at 7/2. EN1: the ball about entrainment is certified invariant at 15/2; EN2: one step from
+      entrainment leaves it at 13/2. In AttentionTemperature.lean.
 - [ ] Computer Science: THE COST OF A CERTIFICATE CHECK, REGISTERED (14 Dec 18:51, Copilot, before any of these runs;
       known (disclosed): on the fb3 chain, links 0-10 in one declaration ~4 s and 0-30 ~22 s above the import time, a
       superlinear hint, measured while another Lean process ran). The learned-fear chain (LimbicChains.loss), links
