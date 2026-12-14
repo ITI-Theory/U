@@ -15540,6 +15540,14 @@ as for every document. One book first, read by the author, then the rest.
       with autistic-like traits (OSF 29qb5, Sase and Kitajo), is CC BY-NC-ND 4.0: excluded for a sold release without
       the author's say-so. The test stays registered; its dataset to be replaced by an amendment before any data are
       seen, when a CC0 or CC BY dataset of autistic and non-autistic (or trait-grouped) resting EEG is found.
+      AMENDED (14 Dec 03:1x, Copilot, before any data are downloaded; only the dataset's description read). The dataset:
+      Dickinson, Jeste and Milne's EEG for "Electrophysiological signatures of brain aging in autism spectrum disorder"
+      (University of Sheffield ORDA, doi 10.15131/shef.data.16840351, CC BY 4.0): 28 adults with an autism diagnosis and
+      28 neurotypical controls, aged 18-68, 150 s eyes closed, Biosemi, EEGLAB .set/.fdt. Groups now diagnoses, not
+      traits (X1: the autistic group's median chi exceeds the neurotypical group's; X2: below; X3: |difference| >= 0.05).
+      The measure, channels (O1, Oz, O2, those present) and script as registered; the group labels from the files'
+      names or the deposit's metadata, read before the EEG. Age matters for the slope (it flattens with age); the
+      chapter will report the groups' ages and, after the verdicts and labelled so, an age-adjusted comparison.
 - [ ] Neuroscience (from 13 Dec 02:3x; 12,200 own words, five Reading stubs). The chat sweep: 11 pending threads (session
       file book-sweep-cs-neuro2.txt; private).
       REGISTERED (13 Dec 02:4x, Copilot, before any code is written or any data downloaded; the author, 02:31: "go go go").
