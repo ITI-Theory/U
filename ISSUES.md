@@ -15003,6 +15003,8 @@ as for every document. One book first, read by the author, then the rest.
       If d_go <= d, the run reports it and Y1-Y2 are judged on the model as it is. Y1: after the small kick no ring stops
       and goes (none runs away). Y2: after the large kick the rings stop and go exactly as observed in at least 5 of 6.
       crowd_fold.py --hysteresis writes TTLib/Books/ComplexSystems/CrowdFoldHyst.lean; judged in CrowdFoldJudge.lean.
+      (14 Dec 05:2x, Copilot) Judged: d_go 0.4457 m (4,023 restarts) vs d 0.4375: almost no hysteresis in space. Y1
+      HOLDS; Y2 REFUTED (as C2: 47 jams too; 15, 30 collide). Next: a start-up delay in time, measured from the frames.
 - [x] Complex Systems, H-AL's re-check (13 Dec 01:4x; answers private, Me/notebooklm/hal-answers/2026-12-13-complex-
       systems-recheck-q1/q2.md; source 802d12c9). Q2: all five findings of the 12 Dec review dealt with. Q1, triaged:
       (a) "irrelevant ... would do" overstated: reworded (a one-parameter fit's decay, not a flow; what "irrelevant"

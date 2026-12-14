@@ -6,6 +6,7 @@ Authors: Alistair Johnson
 import TTLib.Core.Claims
 import TTLib.Books.ComplexSystems.CrowdFold
 import TTLib.Books.ComplexSystems.CrowdFoldSmooth
+import TTLib.Books.ComplexSystems.CrowdFoldHyst
 
 /-!
 # Complex Systems: the single file's fold, judged (ISS-176)
@@ -71,5 +72,31 @@ def cZ2 : Claim where
   denial := ∀ [RecordedSmooth], ¬ smoothMatches smoothObs = true
 
 instance : Refutation cZ2 := .ofDenial fun {h} => by rw [h.rings]; decide
+
+opaque hystObs : List CrowdFoldHyst.Ring
+
+/-- The stop-restart record, as the script wrote it. -/
+class RecordedHyst : Prop where
+  rings : hystObs = CrowdFoldHyst.rings
+
+def cY1 : Claim where
+  id := "ComplexSystems.y1-hysteresis-small-stable"
+  text := "Registered Y1: the walker that stops at one gap and restarts only beyond the measured restart gap is stable to \
+    a small ripple at every density."
+  statement := ∀ [RecordedHyst], hystObs.all (fun r => !r.awaySmall && decide (r.slowSmall < 1000)) = true
+
+instance : Witness cY1 := .of fun {h} => by rw [h.rings]; decide
+
+def hystMatches (rs : List CrowdFoldHyst.Ring) : Bool :=
+  decide (5 ≤ rs.countP (fun r => !r.awayLarge && decide (1000 ≤ r.slowLarge) == decide (52 ≤ r.n)))
+
+def cY2 : Claim where
+  id := "ComplexSystems.y2-hysteresis-large-kick"
+  text := "Registered Y2: with stop and restart, a two-second stop jams the rings exactly where the walkers jammed, in at \
+    least 5 of 6."
+  statement := ∀ [RecordedHyst], hystMatches hystObs = true
+  denial := ∀ [RecordedHyst], ¬ hystMatches hystObs = true
+
+instance : Refutation cY2 := .ofDenial fun {h} => by rw [h.rings]; decide
 
 end TTLib.Books.ComplexSystems.CrowdFoldJudge
