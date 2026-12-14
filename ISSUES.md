@@ -15545,6 +15545,15 @@ as for every document. One book first, read by the author, then the rest.
       (14 Dec 03:5x, Copilot) Judged: C1 HOLDS (Hill 2.53-3.68, median ~3.15), C2 HOLDS (20/20, DFA 0.78-0.95), C3
       HOLDS (shuffled median ~0.51). Not specific to criticality (GARCH gives both); next: a registered precursor test
       (autocorrelation and variance before the largest falls vs ordinary months). Book: "The stylised facts, checked".
+      REGISTERED (14 Dec 03:5x, Copilot, after C1-C3 and because of them; no precursor statistic computed). Economics,
+      precursors (critical slowing down). Same 20 stocks and returns. Events: a day on which the price closes at least
+      25% below its highest close of the previous 60 trading days, the first of an episode (no other event in the 250
+      days before). Precursor window: the 60 trading days ending 20 days before the event (so the fall itself is
+      excluded). Baseline: all of the stock's 60-day windows (stepping 20 days) that end at least 250 days away from any
+      event. P1 (variance rises): the precursor window's return variance exceeds the stock's baseline median in at
+      least two thirds of events. P2 (slowing down, the criticality-specific sign): its lag-1 autocorrelation of daily
+      returns exceeds the baseline median in at least two thirds of events. Script
+      books/T-Theory/economics/precursors.py writes TTLib/Books/Economics/Precursors.lean; judge PrecursorsJudge.lean.
 - [ ] Psychiatry and ASD, the kick-off (13 Dec 21:5x, the author). Test 1, double empathy: synchrony set by the pair's
       match, not either person's diagnosis; on an open dataset of interpersonal timing or synchrony with matched and
       mixed pairs (OpenNeuro, OSF; the licence checked before use); if none, the mechanism in the ballroom model
