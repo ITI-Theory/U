@@ -15747,6 +15747,7 @@ as for every document. One book first, read by the author, then the rest.
       smallest similarity gap), derived from fear, applied to nostalgia: g = 1.68 - 0.24 = 1.44 (fear the nearest rival),
       d = 1.0, so beta* about 4.8 at eps 1/1000. NT2: at beta 6 the 1/1000 ball about nostalgia is certified invariant.
       NT3: at beta 4 one real step from nostalgia lands outside it. In AttentionTemperature.lean.
+      (14 Dec 19:15, Copilot) Judged, kernel-verified: NT2 HOLDS, NT3 HOLDS: the rule placed nostalgia's threshold in [4, 6].
 - [ ] Computer Science: THE COST OF A CERTIFICATE CHECK, REGISTERED (14 Dec 18:51, Copilot, before any of these runs;
       known (disclosed): on the fb3 chain, links 0-10 in one declaration ~4 s and 0-30 ~22 s above the import time, a
       superlinear hint, measured while another Lean process ran). The learned-fear chain (LimbicChains.loss), links

@@ -60,6 +60,61 @@ theorem leaves_at_five : ¬ ∀ i, |step 5 patterns (fun j => (patterns 0 j : �
     push_cast at this
     linarith [hm.1, ha.2]
 
+/-! ## The rule out of sample: nostalgia (registered as NT2-NT3) -/
+
+/-- Everything within `1/1000` of the nostalgia pattern. -/
+def nostBall : Box 8 := ⟨fun i => patterns 1 i - 1 / 1000, fun i => patterns 1 i + 1 / 1000⟩
+
+instance (β : ℚ) : Decidable (nostBall.Invariant β patterns) := by
+  unfold Box.Invariant Box.Bounded; infer_instance
+
+theorem nost_invariant_six : nostBall.Invariant 6 patterns := by decide +kernel
+
+theorem nost_holds_at_six (n : ℕ) {e : Fin 8 → ℝ} (he : nostBall.Holds e) : nostBall.Holds (run 6 patterns n e) :=
+  run_stays 6 patterns nost_invariant_six n he
+
+/-- The nostalgia pattern as a box of width zero. -/
+def nostPoint : Box 8 := ⟨patterns 1, patterns 1⟩
+
+def NostLeavesCheck : Prop :=
+  nostPoint.Bounded 4 patterns ∧
+    ∃ i, (stepBox 4 patterns nostPoint).hi i < patterns 1 i - 1 / 1000 ∨
+      patterns 1 i + 1 / 1000 < (stepBox 4 patterns nostPoint).lo i
+
+instance : Decidable NostLeavesCheck := by unfold NostLeavesCheck Box.Bounded; infer_instance
+
+theorem nost_leaves_check : NostLeavesCheck := by decide +kernel
+
+theorem nost_leaves_at_four :
+    ¬ ∀ i, |step 4 patterns (fun j => (patterns 1 j : ℝ)) i - (patterns 1 i : ℝ)| ≤ 1 / 1000 := by
+  intro h
+  obtain ⟨hb, i, hi⟩ := nost_leaves_check
+  have hm := step_mem 4 patterns hb (b := nostPoint) (e := fun j => (patterns 1 j : ℝ)) (fun j => ⟨le_rfl, le_rfl⟩) i
+  have ha := abs_le.mp (h i)
+  rcases hi with hi | hi
+  · have : (((stepBox 4 patterns nostPoint).hi i : ℚ) : ℝ) < ((patterns 1 i - 1 / 1000 : ℚ) : ℝ) := by exact_mod_cast hi
+    push_cast at this
+    linarith [hm.2, ha.1]
+  · have : ((patterns 1 i + 1 / 1000 : ℚ) : ℝ) < (((stepBox 4 patterns nostPoint).lo i : ℚ) : ℝ) := by exact_mod_cast hi
+    push_cast at this
+    linarith [hm.1, ha.2]
+
+def cNT2 : Claim where
+  id := "AttentionTemperature.nt2-nostalgia-invariant-at-six"
+  text := "Registered NT2 (the rule out of sample): at inverse temperature 6 the 2020 model holds every state within \
+    1/1000 of nostalgia for ever."
+  statement := ∀ (n : ℕ) (e : Fin 8 → ℝ), nostBall.Holds e → nostBall.Holds (run 6 patterns n e)
+
+instance : Witness cNT2 := .of fun n _ he => nost_holds_at_six n he
+
+def cNT3 : Claim where
+  id := "AttentionTemperature.nt3-nostalgia-leaves-at-four"
+  text := "Registered NT3: at inverse temperature 4 one step from the nostalgia pattern lands more than 1/1000 from it, \
+    bracketing the rule's estimate of 4.8."
+  statement := ¬ ∀ i, |step 4 patterns (fun j => (patterns 1 j : ℝ)) i - (patterns 1 i : ℝ)| ≤ 1 / 1000
+
+instance : Witness cNT3 := .of nost_leaves_at_four
+
 def cAT2 : Claim where
   id := "AttentionTemperature.at2-invariant-at-six"
   text := "Registered AT2: at inverse temperature 6 the 2020 model (the benchmark's four patterns) holds every state within \
@@ -76,6 +131,6 @@ def cAT3 : Claim where
 
 instance : Witness cAT3 := .of leaves_at_five
 
-def claims : List Claim := [cAT2, cAT3]
+def claims : List Claim := [cAT2, cAT3, cNT2, cNT3]
 
 end TTLib.Theories.AttentionTemperature

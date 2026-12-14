@@ -260,7 +260,9 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Theories.FairBenchmark.cFB3),
    ([empiricalResult], CertCostJudge.cCC2),
    ([kernelVerified], Theories.AttentionTemperature.cAT2),
-   ([kernelVerified], Theories.AttentionTemperature.cAT3)]
+   ([kernelVerified], Theories.AttentionTemperature.cAT3),
+   ([kernelVerified], Theories.AttentionTemperature.cNT2),
+   ([kernelVerified], Theories.AttentionTemperature.cNT3)]
 
 #labels ledger
 
