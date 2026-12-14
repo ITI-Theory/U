@@ -188,6 +188,9 @@ An exe in U's root package will not link here (its dependencies need a C compile
   `decide +kernel` skips the elaborator's evaluation and lets the kernel decide (`PPE/LegitimacyJudge.lean`, L2).
 - Never round-trip a file through PowerShell's `Get-Content ... | python` or `-replace`: it reads UTF-8 as cp1252 and
   writes mojibake (`∀` became `âˆ€`). Edit in Python with `encoding="utf-8"`; to repair, `t.encode("cp1252").decode("utf-8")`.
+- The working model's scripts pass settings to each other through `sys.argv` (`sheet_fold_memory.py`, `cortex_export.py`,
+  `modes_export.py` overwrite it on import): a script that imports them reads its own flags BEFORE those imports
+  (`sheet_fold_band.py`'s `AREA`), or the flag is silently lost.
 - a module edited but not rebuilt is read stale by `lake env lean` on its importers: `lake build` the edited module
   first (the ledger printed old claim texts until it was);
 - a registered verdict on published or recorded numbers: `opaque` observations, a `class Published`/`Recorded` saying

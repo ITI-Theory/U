@@ -12,6 +12,8 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 """
 import datetime
 import sys
+
+AREA = "--area" in sys.argv  # read before the imports below, one of which rewrites sys.argv
 from pathlib import Path
 
 import numpy as np
@@ -24,8 +26,19 @@ OUT = fm.U / "TTLib" / "Books" / "Neuroscience" / "MemoryFoldBand.lean"
 KAPPAS = [10.0, 12.0, 14.0]
 
 
+if AREA:
+    OUT = fm.U / "TTLib" / "Books" / "Neuroscience" / "MemoryFoldArea.lean"
+
+
 def main():
     fm.install()
+    if AREA:
+        # step 4e: a parcel's value is the area-weighted mean of its vertices, not the vertex mean
+        V, F, labels = fm.geometry()
+        _, area = fm.sfo.cotangent(V, F)
+        parea = np.bincount(labels, weights=area, minlength=fm.PARCELS)
+        sm.parcels = lambda x: np.bincount(labels, weights=x * area, minlength=fm.PARCELS) / parea
+        print(f"area-weighted parcels: parcel areas {parea.min():.3g}-{parea.max():.3g}", flush=True)
     p = sf.median_params()
     _, us = sm.run(p, 7.0, noise=1.0, linear=True, seed=11)
     rms1 = float(np.sqrt(np.mean(us[len(us) * 2 // 7:] ** 2)))
@@ -68,10 +81,10 @@ books/T-Theory/neuroscience/sheet_fold_band.py on {datetime.date.today()}
 
 Per kappa (thousandths): whether one pattern persists (5 of 5, overlap >= 0.9 for 2 s), whether the six-pattern
 coexistence run has an alpha peak by 3d's rule, its f0 (mHz; 0 without a peak); W6's recall at the smallest kappa with
-both (0 if none). Registered in commit 1aa0e94e; judged in `MemoryFoldBandJudge`. Generated: do not edit.
+both (0 if none).{' Step 4e: parcels area-weighted, registered in commit 557ae079.' if AREA else ''} Registered in commit 1aa0e94e; judged in `MemoryFoldBandJudge`. Generated: do not edit.
 -/
 
-namespace TTLib.Books.Neuroscience.MemoryFoldBand
+namespace TTLib.Books.Neuroscience.{'MemoryFoldArea' if AREA else 'MemoryFoldBand'}
 
 structure Band where
   kappa : Nat
@@ -85,7 +98,7 @@ def bands : List Band :=
 
 def recall : Nat := {int(recall)}
 
-end TTLib.Books.Neuroscience.MemoryFoldBand
+end TTLib.Books.Neuroscience.{'MemoryFoldArea' if AREA else 'MemoryFoldBand'}
 """, encoding="utf-8", newline="\n")
     print("wrote", OUT, flush=True)
 
