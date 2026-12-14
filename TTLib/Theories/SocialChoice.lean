@@ -64,6 +64,16 @@ theorem social_iia_cardinal (E F : Profile n α) (x y : α) (hx : ∀ i, E i x =
   unfold SociallyWeak social
   rw [Finset.sum_congr rfl fun i _ => hx i, Finset.sum_congr rfl fun i _ => hy i]
 
+/-- The information the sum uses is cardinal unit comparability: the social ordering survives one common positive
+rescaling and shift of everyone's energies. -/
+theorem social_cuc (E : Profile n α) (a b : ℤ) (ha : 0 < a) (x y : α) :
+    SociallyWeak (fun i z => a * E i z + b) x y ↔ SociallyWeak E x y := by
+  unfold SociallyWeak social
+  simp only [Finset.sum_add_distrib, ← Finset.mul_sum]
+  constructor
+  · intro h; exact le_of_mul_le_mul_left ((add_le_add_iff_right _).mp h) ha
+  · intro h; exact (add_le_add_iff_right _).mpr (mul_le_mul_of_nonneg_left h ha.le)
+
 /-- Two people, alternatives `x = 0`, `y = 1`. Person 0 prefers `x` by a little in `P`, by a lot in `Q`; person 1
 prefers `y` by the same amount in both. Everyone ranks `x` and `y` the same way in `P` and in `Q`. -/
 def P : Profile 2 (Fin 2) := ![![(0 : ℤ), 1], ![3, 0]]
@@ -134,6 +144,15 @@ def cComparable : Claim where
     such measurement, and Arrow's framework forbids assuming it."
   statement := energiesComparable
 
-def claims : List Claim := [cOrdering, cNoDictator, cDropsOrdinalIIA, cArrow, cComparable]
+def cCUC : Claim where
+  id := "SocialChoice.landscape-sum-cuc"
+  text := "The summed landscape's verdicts survive one common positive rescaling and shift of everyone's energies \
+    (cardinal unit comparability), and, by the ordinal-independence counterexample, not one person's alone."
+  statement := ∀ (m : ℕ) (E : Profile m (Fin 3)) (a b : ℤ), 0 < a → ∀ x y : Fin 3,
+    (SociallyWeak (fun i z => a * E i z + b) x y ↔ SociallyWeak E x y)
+
+instance : Witness cCUC := .of fun _ E a b ha x y => social_cuc E a b ha x y
+
+def claims : List Claim := [cOrdering, cNoDictator, cDropsOrdinalIIA, cCUC, cArrow, cComparable]
 
 end TTLib.Theories.SocialChoice

@@ -192,6 +192,7 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Theories.SocialChoice.cOrdering),
    ([kernelVerified], Theories.SocialChoice.cNoDictator),
    ([kernelVerified], Theories.SocialChoice.cDropsOrdinalIIA),
+   ([kernelVerified], Theories.SocialChoice.cCUC),
    ([empiricalResult], LegitimacyJudge.cL2)]
 
 #labels ledger
