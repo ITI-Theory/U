@@ -16028,6 +16028,19 @@ as for every document. One book first, read by the author, then the rest.
       clear political crises, those whose cause ended recovered (Gambia 2017-18, Fiji after 2014), those whose cause
       persists did not (Venezuela, CAR, Burundi, Thailand). Hysteresis not supported at the level of expert perception.
       Book: "After a legal crisis".
+- [ ] Law: TRUST IN THE PROFESSIONS, A SLOW VARIABLE?, REGISTERED (14 Dec 21:3x, Copilot, before the data are read; the
+      author's "we trust some groups more than others... lawyers... how would we even tell?" and "history can be
+      negative"). The idea: two timescales. Governance ratings (fast: who governs now) recovered after crises (H1-H3
+      refuted above); trust in a profession is learned over a lifetime (slow: the landscape, not the state), so its
+      falls should persist. Data: Ipsos Veracity Index, Great Britain, share who trust each profession to tell the truth,
+      1983 on (ipsos.com, "Trust in professions: long-term trends", and the 2024 tables). Known (disclosed): a web search
+      snippet showed one row of 1983 values without column headings; doctors high and politicians low is common
+      knowledge. T1 (check): in every year measured, doctors are trusted by at least 70 per cent and politicians
+      generally by at most 30. T2: over the professions measured in both 1983 and the latest year, the rank order
+      persists (Spearman at least 0.8). T3: judges are trusted more than lawyers in every year both are measured (if
+      both are). T4 (risky, the slow variable): for each profession, its largest fall between consecutive surveys, where
+      at least 5 points; fewer than half of these falls are half regained within five years. Script
+      books/T-Theory/law/veracity.py writes TTLib/Books/Law/Veracity.lean; judged in VeracityJudge.lean.
 - [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
