@@ -15614,6 +15614,22 @@ as for every document. One book first, read by the author, then the rest.
       the rate of fall. First build: the field name `rec` (the recursor) again; renamed. Book: Law, "The record from
       the other side: recidivism as a basin" (after the Minnesota grid). Next, if wanted: place R1 in the SHAPES census
       (Deepening, with heterogeneity as its stated rival).
+      REGISTERED (14 Dec 14:38, Copilot, before any score is read; the author: "idea, could be no good ... the difference
+      in care ... was political ... it cuts across concerns"). THE POLITICS OF CARE. Data: the Economist Intelligence
+      Unit's Mental Health Integration Index (2014; "Mental health and integration: provision for supporting people with
+      mental illness: a comparison of 30 European countries", sponsored by Janssen; the full whitepaper, 43 pages, from
+      the Wayback Machine's 2014 snapshot of mentalhealthintegration.com; cited by Prof. Wulf Roessler, PUK Zurich, the
+      author recalls). Known before (disclosed): the author's memory (Switzerland 24th of 30; strong on access, weak on
+      the rest; the report's thesis that politics, not spending, decides) and that governance and wealth go together in
+      Europe. Variables: the overall score and the four domain scores (Environment, Access, Opportunities, Governance)
+      as the whitepaper tabulates them; GE, the World Bank's Government Effectiveness estimate for 2013
+      (bld/data/wgi/wgidataset-2026.xlsx, CC BY 4.0); HE, current health expenditure per capita, PPP, 2012 (World Bank
+      WDI SH.XPD.CHEX.PP.CD, CC BY 4.0; 2013 if 2012 is missing). Spearman correlations over the 30 countries. I1 (the
+      thesis, politics over money): rho(overall, GE) > rho(overall, HE). I2 (politics with money held fixed): the
+      partial rank correlation of overall with GE given HE exceeds 0.3. I3 (inside the index, policy over medicine):
+      rho(Governance, Opportunities) > rho(Access, Opportunities). I4 (the author's memory, a check): Switzerland's best
+      and worst domain ranks differ by at least 15 places. law/care_politics.py writes TTLib/Books/Law/CarePolitics.lean;
+      judged in TTLib/Books/Law/CarePoliticsJudge.lean.
 - [ ] Computer Science: the cost of judging a law by its theory, REGISTERED (14 Dec 01:1x, Copilot, before any
       code; one measurement known: the US table, n = 43 levels by 6, decided in ~10 s of `lake env lean`, imports
       included). Synthetic monotone tables (levels n in {16, 32, 64, 128}, six categories, minimums strictly rising),
