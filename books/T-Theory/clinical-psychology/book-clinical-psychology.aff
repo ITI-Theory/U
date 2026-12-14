@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-clinical-psychology.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-clinical-psychology" "[T]-Theory: Trauma" document "BOOK-clinical-psychology"
-  source "books/T-Theory/clinical-psychology/book-clinical-psychology.md" frozen "35217e83" blob "d2899e7154ede5a714790be972e23b1ec450c696"
+  source "books/T-Theory/clinical-psychology/book-clinical-psychology.md" frozen "154f9a7a" blob "a874c1ffb4dc2e630d7413ae8c5625fbd1b1d60e"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-clinical-psychology.yaml"
 
   claim C1
@@ -41,14 +41,14 @@ affidavit "ttheory-clinical-psychology" "[T]-Theory: Trauma" document "BOOK-clin
     disposition "none"
 
   claim C6
-    quote "Before any SFT-informed clinical decision support is built, there should be governance at five levels. First, scientific governance: preregistered hypotheses, independent statistics, and open negative results. Second, clinical governance: professional oversight, adverse-event procedures, and clear separation from treatment recommendation. Third, service-user governance: people with trauma histories and neurodivergent people involved in design and interpretation. Fourth, cultural governance: attention to race, class, migration, disability, gender, and institutional power. Fifth, formal governance: a claim ledger that states which claims are axioms, simulations, interpretations, and open hypotheses (`interpretive`)." lines [446] kind internalCount
+    quote "Before any SFT-informed clinical decision support is built, there should be governance at five levels. First, scientific governance: preregistered hypotheses, independent statistics, and open negative results. Second, clinical governance: professional oversight, adverse-event procedures, and clear separation from treatment recommendation. Third, service-user governance: people with trauma histories and neurodivergent people involved in design and interpretation. Fourth, cultural governance: attention to race, class, migration, disability, gender, and institutional power. Fifth, formal governance: a claim ledger that states which claims are axioms, simulations, interpretations, and open hypotheses (`interpretive`)." lines [450] kind internalCount
     finding "the governance paragraph states five levels and enumerates scientific, clinical, participant, data, and publication governance"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "5"]
     disposition "none"
 
   claim C7
-    quote "The clinical interest lies in the three operator sketches: ADHD, Autism Spectrum Condition, and C-PTSD. For this volume, the C-PTSD operator is the relevant one: high barriers, memory, and altered coupling model why self-organisation disturbances may persist beyond individual fear memories (`open-hypothesis`). The numerical parameters in the paper are model parameters, not biomarkers. The paper should inspire measurement design, not diagnostic classification. Its best use is to ask whether physiological and behavioural data can distinguish temperature-like volatility, low-temperature rigidity, and high-barrier capture in traumatised populations." lines [497] kind internalCount
+    quote "The clinical interest lies in the three operator sketches: ADHD, Autism Spectrum Condition, and C-PTSD. For this volume, the C-PTSD operator is the relevant one: high barriers, memory, and altered coupling model why self-organisation disturbances may persist beyond individual fear memories (`open-hypothesis`). The numerical parameters in the paper are model parameters, not biomarkers. The paper should inspire measurement design, not diagnostic classification. Its best use is to ask whether physiological and behavioural data can distinguish temperature-like volatility, low-temperature rigidity, and high-barrier capture in traumatised populations." lines [501] kind internalCount
     finding "the embedded psychiatry/neurodivergence reading names three operator sketches: ADHD, Autism Spectrum Condition, and C-PTSD"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "3"]
