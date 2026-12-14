@@ -16096,6 +16096,19 @@ as for every document. One book first, read by the author, then the rest.
       Judged (14 Dec 22:1x, RightsInvariantJudge.lean, kernel; blind): K1 HOLDS (added 441, removed 147); K2 HOLDS
       narrowly (1,608 of 1,749 kept, 91.9%); K3 HOLDS (removal 6 of 18,101 at amendment, 141 of 1,749 at replacement,
       ~240x). Book: "Rights as invariants, tested"; the conclusion updated.
+- [ ] PPE: CONDITIONAL COOPERATION AS A CONTRACTION, REGISTERED (14 Dec 22:5x, Copilot, before any response slope is
+      computed; H-AL's PPE expert review, q3: Fischbacher, Gaechter and Fehr 2001's conditional cooperators). The
+      model: a linear response s' = a + b s with 0 <= b < 1 is a contraction to one fixed point (one basin; proved in the
+      judge), FGF's explanation of decay without punishment. Data: Herrmann, Thoeni and Gaechter (2008), already on disk
+      and used for HR (group means seen; no individual response computed). The N experiment: per subject, own
+      contribution in rounds 2-10 against the other three's total in the round before; Lean computes each least-squares
+      slope (to the others' mean: 3 x the slope to their total). C1: the median subject's slope lies strictly between 0
+      and 1 (imperfect conditional cooperation). C2: at least a third of subjects have slope at least 0.5 (conditional
+      cooperators) and at least a tenth contribute 0 in at least 7 of rounds 2-10 (free riders). C3: across the 16
+      subject pools, a pool's median slope and its groups' mean last-three contribution are rank-correlated above 0.3.
+      Subjects whose others never varied (no slope) are left out and counted. Script books/T-Theory/ppe/
+      conditional_cooperation.py writes TTLib/Books/PPE/ConditionalCooperation.lean; judged in
+      ConditionalCooperationJudge.lean.
 - [ ] PPE: HISTORY AS A SLOW VARIABLE, REGISTERED (14 Dec 22:5x, Copilot, before the data are downloaded; H-AL's PPE
       expert review, q3, named path dependence (Acemoglu, Johnson and Robinson) as missing; the author's "history can be
       negative"). Data: Acemoglu, Johnson and Robinson (2001), maketable4 (the authors' archive), the base sample
