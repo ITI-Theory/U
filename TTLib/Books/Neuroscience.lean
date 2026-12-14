@@ -33,6 +33,7 @@ import TTLib.Books.Neuroscience.BrowserJudge
 import TTLib.Books.Neuroscience.MemoryFoldJudge
 import TTLib.Books.Neuroscience.MemoryFoldBandJudge
 import TTLib.Books.Neuroscience.LinewidthSheffieldJudge
+import TTLib.Books.Neuroscience.SheffieldModelJudge
 
 /-!
 # Neuroscience · the Fractal Thesis's book
@@ -266,7 +267,11 @@ def ledger : List (List Label × Claim) :=
    ([simulated], MemoryFoldJudge.cG6Fold),
    ([simulated], MemoryFoldBandJudge.cM1),
    ([simulated], MemoryFoldBandJudge.cE1),
-   ([empiricalResult], LinewidthSheffieldJudge.cR3)]
+   ([empiricalResult], LinewidthSheffieldJudge.cR3),
+   ([simulated], SheffieldModelJudge.cW1s),
+   ([simulated], SheffieldModelJudge.cW2s),
+   ([simulated], SheffieldModelJudge.cW3s),
+   ([simulated], SheffieldModelJudge.cQ1)]
 
 #labels ledger
 
@@ -279,7 +284,7 @@ def claims : List Claim :=
     MemoryFJudge.cI1, MemoryFJudge.cF7, FoldJudge.cG2, FoldJudge.cF1, FoldMniJudge.cF1, ModesJudge.cB1Modes,
     BrowserJudge.cW9Patches, BrowserJudge.cB1, BrowserJudge.cB2,
     MemoryFoldJudge.cG7Fold, MemoryFoldJudge.cCoexistFold, MemoryFoldJudge.cOpenFold, WorkingModel.cW9, MemoryFoldBandJudge.cM2, MemoryFoldBandJudge.cE2, LinewidthSheffieldJudge.cR1,
-    LinewidthSheffieldJudge.cR2] ++ Papers.P5.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P1.claims ++ Papers.P10.claims
+    LinewidthSheffieldJudge.cR2, SheffieldModelJudge.cQ2, SheffieldModelJudge.cQ3] ++ Papers.P5.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P1.claims ++ Papers.P10.claims
 
 #status claims
 

@@ -16355,13 +16355,16 @@ in real time in the browser. Steps, each its own commit and verdict:
       found from that before any verdict; rerun in microvolts. Judged: 47 loaded (9 lack O1/Oz/O2 labels), 42 with a
       peak. R1 REFUTED (Lorentzian better in 20 of 42), R2 REFUTED (median tau 266 ms, max 591), R3 HOLDS (9.98 Hz).
       The short memory replicates; the damped shape does not. Book: "The line, replicated".
-      REGISTERED (14 Dec 04:1x, Copilot; seen: the Sheffield medians of peak, tau and chi, and chi's quartiles, not the
+      REGISTERED (14 Dec 04:0x, Copilot; seen: the Sheffield medians of peak, tau and chi, and chi's quartiles, not the
       ranges or the other quartiles). The working model's typical brain against a second population: the flat sheet's
       record (SheetRun: peak 9.804 Hz, line memory 111 ms, slope 0.479) against the Sheffield records (LinewidthSheffield's
       kept peaks and taus, EiSlope's slopes; both groups, the E/I test having found no difference). W1s, W2s, W3s: each
       within the Sheffield range (min to max), as W1-W3 asked of the first thirty. Q1, Q2, Q3, stricter: each within the
       Sheffield interquartile range (Q3 known to fail: chi's quartiles were seen). Judged in Lean from the records
       (TTLib/Books/Neuroscience/SheffieldModelJudge.lean); no script.
+      (14 Dec 04:1x, Copilot) Judged: W1s, W2s, W3s HOLD (peak 9.804 in 7.24-13.98 Hz; tau 111 in 47-591 ms; chi 0.479 in
+      0.394-2.014); Q1 HOLDS (9.05-10.62 Hz); Q2 REFUTED (IQR 179-342 ms); Q3 REFUTED (IQR 0.852-1.369). Book: a
+      paragraph in "The flat sheet".
       REGISTERED (14 Dec 03:0x, Copilot, after 4e and because of it). Step 4f, the finer fold: 4d's code and rules
       (vertex-mean parcels), the fold remeshed by the same ACVD steps to 4,096 vertices (256 parcels, cached
       bld/workingmodel/fold-memory-4096.npz), dt by the same rule; kappa in {8, 10, 12, 14, 16}. F1: at two or more
