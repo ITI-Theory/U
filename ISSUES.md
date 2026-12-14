@@ -15311,6 +15311,18 @@ as for every document. One book first, read by the author, then the rest.
       (14 Dec 04:5x, Copilot) Judged: R8 REFUTED (from the situation 0%, full-cue recall 0%: the memory gone until the
       fading returns it). Recall and triggering are one act in an associative memory; a context gate is the model's
       next need. Book: two paragraphs after the proportional update.
+      REGISTERED (14 Dec 06:4x, Copilot, before the data are downloaded; only the deposit's description and licence
+      read; the paper's headline known: depressive symptoms rose after the antidepressant was tapered). The book's own
+      failure condition ("When the trauma-well claim fails": no recurrent state capture beyond what ordinary severity
+      predicts), applied to depressed mood as a transfer. Data: Kossakowski et al. 2017 (JOPD, doi 10.5334/jopd.29; OSF
+      j4fg8, ESMdata.zip, CC BY 4.0): one person, 1,478 momentary assessments over 239 days. The item: feeling down
+      (the codebook's "down" mood item). Beep-level series in time order, missing beeps dropped; minus a centred
+      rolling median over 70 beeps (about a week; the level shift removed). WC1 (basins): the beep-level item's raw
+      distribution has Sarle's bimodality coefficient above 0.555. WC2 (capture beyond linear persistence): the mean
+      length of runs above the detrended series' median exceeds the 95th percentile of the same statistic in 1,000
+      Gaussian AR(1) surrogates matched to the detrended series' mean, variance and lag-1 autocorrelation (numpy seed
+      0). clinical-psychology/esm_capture.py writes TTLib/Books/ClinicalPsychology/EsmCapture.lean; judged in
+      EsmCaptureJudge.lean.
       Polyvagal (the author, 21:4x: "it is popular for a reason: its plausible and there isnt really anything else ...
       debated ... but useful ... i am positive about it, but with the obv restrictions"; he mentions a version "2"):
       the book positive about its clinical usefulness and plain about the contested physiology (Grossman 2023 and
