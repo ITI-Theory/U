@@ -6628,7 +6628,7 @@ the repaired model, started at fear's valley centre, run at gain 3/10 for 1,000 
 puts it within 10^-4 of rest), then given the cue c, then run at gain 1: it enters awe's valley box and stays. Judged by
 certificates where the kernel can carry them (FB1, FB2 by invariant boxes; FB3's last phase by a certified run of
 boxes); a run the kernel cannot finish is reported as numerical only, labelled so.
-      (14 Dec 18:24, Copilot) Judged, all kernel-verified (TTLib/Theories/FairBenchmark.lean; axioms standard).
+      (14 Dec 18:25, Copilot) Judged, all kernel-verified (TTLib/Theories/FairBenchmark.lean; axioms standard).
       FB1 as worded REFUTED at step 0 by construction (the cue puts coordinate 6 at 1/2 from fear: the registration's
       wording at fault, disclosed); from step 1 on the 2020 model is within 1/1000 of fear for ever (fb1). FB2 HOLDS
       (the cued state lies in fear's invariant box). FB3 HOLDS: in the valley the awe pattern runs to, from step 123 on,
