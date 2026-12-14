@@ -9256,6 +9256,22 @@ Plan (each a box; the AUTHOR's are on the desk, ISS-081):
       labelled; nothing claimed beyond its label. Left: the rest of a media pack (the hero shot, `npm run publicity`; a
       one-page sheet; the tour recorded as a film, ISS-125's tools), when wanted.
 
+
+**The release play** (14 Dec 23:3x, Copilot's proposal; the author: "save that for now, and focus on the books")
+
+The two bathtubs: Penrose's catalogue is dense at the small and large ends of the ladder and thin in the middle; the
+books are the inverse, crowded at the middle (mind and body). The claim to make: physics stops writing equations in the
+middle; the programme offers a tested grammar there (not "nobody works there": active inference, IIT, complexity
+science are the nearest rivals, none with a proof library plus registered tests across fifteen fields).
+
+1. Lead with the picture, computed in TTLib from the catalogue and the ledgers, cautions printed beside it (Gateway).
+2. Lead with the method: registered predictions, published refutations, the kernel checking the arithmetic.
+3. A door per audience: three headline results on each book's first page (physicist: Physics' sky verdict and the
+   cosmos book; neuroscientist: certified attention, the limbic gain; lawyer: Horizon, COMPAS, rights as invariants;
+   economist: conditional cooperation, colonial history).
+4. Outside experts under embargo before the big bang, one per door.
+5. Close the gaps the picture exposes: the cosmos book (the large end); biology listed as next.
+
 ## ISS-133: The Evolution: the chats condensed, what actually happened (public) — IN-PROGRESS
 {{Tags area.sherlock, area.books}}
 {{Fields date.created=2026-11-27, date.start=2026-11-27, date.end=, epic=ISS-132-big-bang}}
@@ -16126,6 +16142,18 @@ as for every document. One book first, read by the author, then the rest.
       Judged (14 Dec 22:1x, RightsInvariantJudge.lean, kernel; blind): K1 HOLDS (added 441, removed 147); K2 HOLDS
       narrowly (1,608 of 1,749 kept, 91.9%); K3 HOLDS (removal 6 of 18,101 at amendment, 141 of 1,749 at replacement,
       ~240x). Book: "Rights as invariants, tested"; the conclusion updated.
+- [ ] PPE: DO REAL ELECTORATES CYCLE?, REGISTERED (14 Dec 23:3x, Copilot, before any ballot is read; the voting
+      section's closing question, after Voting.lean: a cyclic majority has no landscape). Data: PrefLib (Mattei and
+      Walsh; github.com/PrefLib/PrefLib-Data), the sixteen datasets of real ranked-ballot elections, named now: irish,
+      debian, burlington, ers, glasgow, aspen, berkley, minneapolis, oakland, pierce, sf, sl, takomapark, uklabor,
+      vermont, nswla; every .soc and .soi file (strict orders), .toc/.toi (ties) left out and counted; elections with
+      fewer than 3 alternatives left out. A ballot ranks a above b when it lists a before b, or lists a and not b. Known
+      (disclosed): that Condorcet winners are common in real elections is reported in the literature (and Burlington
+      2009's instant-runoff winner was not its Condorcet winner); no PrefLib file seen. V1 (check): a Condorcet winner
+      in at least 90 per cent of elections. V2 (risky): the strict majority relation is acyclic (majority has a
+      landscape) in at least 80 per cent. V3: where a Condorcet winner exists, it has the lowest Borda energy (unlisted
+      alternatives at the mean of the positions left) in at least 80 per cent. Script books/T-Theory/ppe/
+      electorates.py writes TTLib/Books/PPE/Electorates.lean; judged in ElectoratesJudge.lean.
 - [ ] PPE: CONDITIONAL COOPERATION AS A CONTRACTION, REGISTERED (14 Dec 22:5x, Copilot, before any response slope is
       computed; H-AL's PPE expert review, q3: Fischbacher, Gaechter and Fehr 2001's conditional cooperators). The
       model: a linear response s' = a + b s with 0 <= b < 1 is a contraction to one fixed point (one basin; proved in the
