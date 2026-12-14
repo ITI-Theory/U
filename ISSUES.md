@@ -15733,6 +15733,16 @@ as for every document. One book first, read by the author, then the rest.
       coefficients are computed by the script, as the bimodality coefficients are (a Lean rank correlation is still to
       be written: ISS-141). The author (14 Dec): the study is an angle, not a memory to check. Book: Law, "The
       politics of care" (after the recidivism section).
+- [ ] Computer Science: THE COST OF A CERTIFICATE CHECK, REGISTERED (14 Dec 18:51, Copilot, before any of these runs;
+      known (disclosed): on the fb3 chain, links 0-10 in one declaration ~4 s and 0-30 ~22 s above the import time, a
+      superlinear hint, measured while another Lean process ran). The learned-fear chain (LimbicChains.loss), links
+      starting at entry 100 (unseen in any timing), k in {6, 12, 24, 48}. (a) ONE: one file with one theorem deciding
+      chainCheck on links 100..100+k. (b) SPLIT: one file with k/3 theorems of 3 links each. A baseline file (the
+      imports, a trivial decide). Wall time of `lake env lean`, one Lean process at a time, nothing else running, best of
+      2; cost = time - baseline (floor 0.5 s). CC1: (a)'s least-squares slope of log cost on log k exceeds 1.3
+      (superlinear). CC2: (b)'s slope lies in [0.7, 1.3] (linear). CC3: at k = 48, (b) is at least twice as cheap as
+      (a). computer-science/certificate_cost.py writes TTLib/Books/ComputerScience/CertCost.lean; judged in
+      CertCostJudge.lean.
 - [ ] Computer Science: the cost of judging a law by its theory, REGISTERED (14 Dec 01:1x, Copilot, before any
       code; one measurement known: the US table, n = 43 levels by 6, decided in ~10 s of `lake env lean`, imports
       included). Synthetic monotone tables (levels n in {16, 32, 64, 128}, six categories, minimums strictly rising),
