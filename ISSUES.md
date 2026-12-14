@@ -11205,6 +11205,12 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       exported for the Formal Mathematics book.
       (4) Findings: each a fix, a registered test or a new instance, in this box; the Formal Mathematics book gets a
       section "The library reading itself". Not a test of the theory: a census of the library.
+      (5) (the author, 10:3x-10:4x: "what disciplines are missing, that would most benefit ... at least we can tick the
+      list ... esp to do it with ttlib") After (1)-(4): the census turned round. The author's list of possible new
+      thesis areas (to find: likely Me/chats/Inbox/20260808_181828_Rosetta_notes.md or the Rosetta Stone chats) as
+      candidate disciplines, each ranked by the shapes it would take and whether open data exist for registered tests;
+      the list ticked. Where it goes: the ranked list at the end of the Gateway ("Where next"), the method in Formal
+      Mathematics' "The library reading itself", each pointing to the other.
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — CLOSED
 {{Tags area.app, area.sherlock, area.theory}}
 {{Fields date.created=2026-11-28, date.start=2026-11-28, date.end=2026-12-09, epic=ISS-132-big-bang}}
