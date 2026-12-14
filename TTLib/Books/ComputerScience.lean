@@ -26,6 +26,7 @@ import TTLib.Theories.CertifiedSoftmax
 import TTLib.Theories.EightMechanisms
 import TTLib.Theories.FairBenchmark
 import TTLib.Books.ComputerScience.CertCostJudge
+import TTLib.Theories.AttentionTemperature
 import TTLib.Theories.DecidableStats
 import TTLib.Theories.Proportionality
 
@@ -257,7 +258,9 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Theories.FairBenchmark.cFB1Step),
    ([kernelVerified], Theories.FairBenchmark.cFB2),
    ([kernelVerified], Theories.FairBenchmark.cFB3),
-   ([empiricalResult], CertCostJudge.cCC2)]
+   ([empiricalResult], CertCostJudge.cCC2),
+   ([kernelVerified], Theories.AttentionTemperature.cAT2),
+   ([kernelVerified], Theories.AttentionTemperature.cAT3)]
 
 #labels ledger
 

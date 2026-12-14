@@ -1,0 +1,81 @@
+/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
+import TTLib.Theories.CertifiedSoftmax
+
+/-!
+# Attention's robustness and temperature (the Computer Science volume; registered as AT2-AT3)
+
+At inverse temperature 8 the 2020 model holds every state within `1/1000` of the fear pattern for ever
+(`CertifiedSoftmax.fear_stays`). Lower the inverse temperature and attention averages the stored patterns more evenly,
+so the retrieved state drifts from the pattern. Where the robustness at radius `1/1000` is lost:
+
+* `invariant_six`: at inverse temperature 6 the ball is still mapped into itself by a certified step, so it holds the
+  real model for ever (AT2);
+* `leaves_at_five`: at inverse temperature 5, one real step from the fear pattern itself lands outside the ball (AT3),
+  so the ball is not invariant there.
+
+The onset lies between 5 and 6, as an analytic estimate made before the run said (near 5.3).
+-/
+
+namespace TTLib.Theories.AttentionTemperature
+
+open Finset TTLib CertifiedSoftmax
+
+instance (β : ℚ) : Decidable (fearBall.Invariant β patterns) := by
+  unfold Box.Invariant Box.Bounded; infer_instance
+
+theorem invariant_six : fearBall.Invariant 6 patterns := by decide +kernel
+
+/-- At inverse temperature 6 the real model started anywhere within `1/1000` of fear stays there for ever. -/
+theorem holds_at_six (n : ℕ) {e : Fin 8 → ℝ} (he : fearBall.Holds e) : fearBall.Holds (run 6 patterns n e) :=
+  run_stays 6 patterns invariant_six n he
+
+/-- The fear pattern as a box of width zero. -/
+def fearPoint : Box 8 := ⟨patterns 0, patterns 0⟩
+
+/-- The certified step at inverse temperature 5 from the fear pattern leaves the ball in some coordinate. -/
+def LeavesCheck : Prop :=
+  fearPoint.Bounded 5 patterns ∧
+    ∃ i, (stepBox 5 patterns fearPoint).hi i < patterns 0 i - 1 / 1000 ∨
+      patterns 0 i + 1 / 1000 < (stepBox 5 patterns fearPoint).lo i
+
+instance : Decidable LeavesCheck := by unfold LeavesCheck Box.Bounded; infer_instance
+
+theorem leaves_check : LeavesCheck := by decide +kernel
+
+/-- At inverse temperature 5, one step of the real model from the fear pattern lands outside the ball about it. -/
+theorem leaves_at_five : ¬ ∀ i, |step 5 patterns (fun j => (patterns 0 j : ℝ)) i - (patterns 0 i : ℝ)| ≤ 1 / 1000 := by
+  intro h
+  obtain ⟨hb, i, hi⟩ := leaves_check
+  have hm := step_mem 5 patterns hb (b := fearPoint) (e := fun j => (patterns 0 j : ℝ)) (fun j => ⟨le_rfl, le_rfl⟩) i
+  have ha := abs_le.mp (h i)
+  rcases hi with hi | hi
+  · have : (((stepBox 5 patterns fearPoint).hi i : ℚ) : ℝ) < ((patterns 0 i - 1 / 1000 : ℚ) : ℝ) := by exact_mod_cast hi
+    push_cast at this
+    linarith [hm.2, ha.1]
+  · have : ((patterns 0 i + 1 / 1000 : ℚ) : ℝ) < (((stepBox 5 patterns fearPoint).lo i : ℚ) : ℝ) := by exact_mod_cast hi
+    push_cast at this
+    linarith [hm.1, ha.2]
+
+def cAT2 : Claim where
+  id := "AttentionTemperature.at2-invariant-at-six"
+  text := "Registered AT2: at inverse temperature 6 the 2020 model (the benchmark's four patterns) holds every state within \
+    1/1000 of fear for ever (a certified invariant box)."
+  statement := ∀ (n : ℕ) (e : Fin 8 → ℝ), fearBall.Holds e → fearBall.Holds (run 6 patterns n e)
+
+instance : Witness cAT2 := .of fun n _ he => holds_at_six n he
+
+def cAT3 : Claim where
+  id := "AttentionTemperature.at3-leaves-at-five"
+  text := "Registered AT3: at inverse temperature 5 one step of the 2020 model from the fear pattern itself lands more than \
+    1/1000 from it: the robustness at that radius is lost between 5 and 6."
+  statement := ¬ ∀ i, |step 5 patterns (fun j => (patterns 0 j : ℝ)) i - (patterns 0 i : ℝ)| ≤ 1 / 1000
+
+instance : Witness cAT3 := .of leaves_at_five
+
+def claims : List Claim := [cAT2, cAT3]
+
+end TTLib.Theories.AttentionTemperature

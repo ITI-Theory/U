@@ -15740,6 +15740,8 @@ as for every document. One book first, read by the author, then the rest.
       ball lands inside it). AT3: at beta 5 one step of the real model from the fear pattern itself lands outside that
       ball (certified enclosure of the step, decided). Together: the robustness onset lies between beta 5 and 6.
       TTLib/Theories/AttentionTemperature.lean, decided by the kernel (no data).
+      (14 Dec 19:14, Copilot) Judged, kernel-verified: AT2 HOLDS (invariant at 6), AT3 HOLDS (the step from fear leaves at
+      5): the onset lies between 5 and 6, as estimated. Book: CS "Robustness has a temperature".
 - [ ] Computer Science: THE COST OF A CERTIFICATE CHECK, REGISTERED (14 Dec 18:51, Copilot, before any of these runs;
       known (disclosed): on the fb3 chain, links 0-10 in one declaration ~4 s and 0-30 ~22 s above the import time, a
       superlinear hint, measured while another Lean process ran). The learned-fear chain (LimbicChains.loss), links
