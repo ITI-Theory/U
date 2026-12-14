@@ -15800,7 +15800,7 @@ as for every document. One book first, read by the author, then the rest.
       (city, session, group), each with 4 subjects. G1 HOLDS (63/80); G2 REFUTED (BC 0.595); G3 HOLDS (BC 0.813).
       Diagnostic (labelled): N first 14.1, last three 8.6 (of 20); N last-three <= 4: 27, >= 16: 15; P: 6 and 61.
       Punishment deepens a basin already there. Book: "The crowd against the pair, tested" (PPE).
-      REGISTERED (14 Dec 13:5x, Copilot, before the download; Arechar et al.'s results known: G1 holds, G2 refuted, G3
+      REGISTERED (14 Dec 13:43, Copilot, before the download; Arechar et al.'s results known: G1 holds, G2 refuted, G3
       holds). REPLICATION on Herrmann, Thoeni and Gaechter 2008 (Dryad 10.5061/dryad.87301, CC0): G1-G3 exactly as
       registered at 06:0x, with the amended rules (groups as the data record them, complete groups only, first round
       and last three rounds of each experiment as run, N and P in whichever order a session ran them). Pools pooled,
