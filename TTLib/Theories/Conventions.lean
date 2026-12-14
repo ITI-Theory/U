@@ -6,6 +6,7 @@ Authors: Alistair Johnson
 import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
 import TTLib.Core.Claims
 
 /-!
@@ -22,6 +23,12 @@ exceeds a / (a + b), one half when the conventions pay alike. The Social Science
 experiments found people tipping at 25 to 31 per cent committed: below the best-response threshold, so plain best
 response to the current shares is not what people did. The theory's empirical premise (that people best-respond to
 shares) is open.
+
+Memory (after the volume's naming-game test, ISS-176 C1-C3): an agent that says the majority of the last M names it
+heard, each the new one with chance c, switches with chance `maj M c`. For odd M = 1, 3, 5 this falls as M rises when
+c < 1/2 and rises when c > 1/2 (Condorcet's jury theorem, read for a minority): memory shields a convention from a
+minority's pull and amplifies a majority's. Proved for M = 1, 3, 5 through the identity
+maj (M + 2) - maj M = C(M, (M - 1)/2) (c (1 - c))^((M + 1)/2) (2c - 1); the general odd M is left open.
 -/
 
 namespace TTLib.Theories.Conventions
@@ -82,6 +89,47 @@ def cPremise : Claim where
     groups tipped at 25-31 per cent committed, below the symmetric threshold of one half."
   statement := bestRespondToShares
 
-def claims : List Claim := [cTwoBasins, cThreshold, cPremise]
+/-- The chance that the majority of the last 1, 3 or 5 names heard is the new one, each new with chance `c`. -/
+def maj1 (c : ℚ) : ℚ := c
+def maj3 (c : ℚ) : ℚ := c ^ 3 + 3 * c ^ 2 * (1 - c)
+def maj5 (c : ℚ) : ℚ := c ^ 5 + 5 * c ^ 4 * (1 - c) + 10 * c ^ 3 * (1 - c) ^ 2
+
+theorem maj3_sub (c : ℚ) : maj3 c - maj1 c = c * (1 - c) * (2 * c - 1) := by unfold maj3 maj1; ring
+theorem maj5_sub (c : ℚ) : maj5 c - maj3 c = 3 * (c * (1 - c)) ^ 2 * (2 * c - 1) := by unfold maj5 maj3; ring
+
+/-- A minority's pull weakens with memory: for 0 < c < 1/2, maj5 c < maj3 c < maj1 c. -/
+theorem memory_shields {c : ℚ} (h0 : 0 < c) (h : c < 1 / 2) : maj5 c < maj3 c ∧ maj3 c < maj1 c := by
+  have hc : 0 < c * (1 - c) := mul_pos h0 (by linarith)
+  have hn : 2 * c - 1 < 0 := by linarith
+  constructor
+  · have := maj5_sub c
+    have : 3 * (c * (1 - c)) ^ 2 * (2 * c - 1) < 0 := mul_neg_of_pos_of_neg (by positivity) hn
+    linarith
+  · have := maj3_sub c
+    have : c * (1 - c) * (2 * c - 1) < 0 := mul_neg_of_pos_of_neg hc hn
+    linarith
+
+/-- And a majority's pull strengthens: for 1/2 < c < 1, maj1 c < maj3 c < maj5 c. -/
+theorem memory_amplifies {c : ℚ} (h : 1 / 2 < c) (h1 : c < 1) : maj1 c < maj3 c ∧ maj3 c < maj5 c := by
+  have hc : 0 < c * (1 - c) := mul_pos (by linarith) (by linarith)
+  have hp : 0 < 2 * c - 1 := by linarith
+  constructor
+  · have := maj3_sub c
+    have : 0 < c * (1 - c) * (2 * c - 1) := mul_pos hc hp
+    linarith
+  · have := maj5_sub c
+    have : 0 < 3 * (c * (1 - c)) ^ 2 * (2 * c - 1) := mul_pos (by positivity) hp
+    linarith
+
+def cMemory : Claim where
+  id := "Conventions.memory-shields"
+  text := "Within the theory with memory: an agent who says the majority of the last 1, 3 or 5 names heard switches \
+    less often under a minority's pull (c < 1/2) and more often under a majority's (c > 1/2) as memory lengthens."
+  statement := ∀ c : ℚ, (0 < c → c < 1 / 2 → maj5 c < maj3 c ∧ maj3 c < maj1 c) ∧
+    (1 / 2 < c → c < 1 → maj1 c < maj3 c ∧ maj3 c < maj5 c)
+
+instance : Witness cMemory := .of fun _ => ⟨fun h0 h => memory_shields h0 h, fun h h1 => memory_amplifies h h1⟩
+
+def claims : List Claim := [cTwoBasins, cThreshold, cPremise, cMemory]
 
 end TTLib.Theories.Conventions

@@ -200,7 +200,8 @@ def ledger : List (List Label × Claim) :=
    ([simulated], NamingMemoryJudge.cC2),
    ([simulated], NamingMemoryJudge.cC3),
    ([kernelVerified], Theories.Conventions.cTwoBasins),
-   ([kernelVerified], Theories.Conventions.cThreshold)]
+   ([kernelVerified], Theories.Conventions.cThreshold),
+   ([kernelVerified], Theories.Conventions.cMemory)]
 
 #labels ledger
 
