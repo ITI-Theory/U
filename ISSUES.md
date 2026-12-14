@@ -6581,6 +6581,8 @@ question again; small edits trigger none.
 | PPE | 20,400 | 0 | social choice over landscapes (cardinal unit comparability); legitimacy on the WGI (L2 holds; L1, L3 refuted); collective action in pairs (T1 holds; T2, T3 refuted); in groups of four (G1, G3 hold; G2 refuted); replicated on Herrmann's 16 pools (G1-G3 hold, so HR refuted: no basin before punishment in 269 groups); the antisocial-punishment lead on Almeida's groups (A1-A3 refuted) |
 | Economics | 18,800 | 0 | the EDS (E1-E3 refuted); stylised facts (C1-C3 hold); precursors (P1 holds, P2 refuted); correlation before market-wide falls (K1, K2 hold, 4 of 6); mechanism design as a Lean model (Vickrey) |
 | Gateway | 12,800 | 0 | Reading stubs merged (14 Dec); last |
+| Book 0: The Evolution | 2,400 + chronicle | 0 | ADDED (14 Dec 21:4x, the author: "book 0, def."): to the same standard before release (review, tests where it claims, the chat sweep); its length follows the chronicle, not the 30k rule; from Phase Dot, condensed (ISS-133) |
+| Background | 3,200 | 0 | ADDED (14 Dec 21:4x, the author: "background, not nec short primer ... book0 comes from phasedot ... but so does backround ... guitar IR ... thats where the idea came from...so is in evolution...but the guitar fx stuff...in background"): a full book; the chats by concept (ISS-134): Evolution tells where an idea came from (the story), Background teaches its substance (e.g. impulse responses, convolution, guitar FX and cabinet IRs, behind the Green's-function reading); later |
 
 H-AL's advice for the last stretch to 30k (14 Dec 13:3x; answers private, Me/notebooklm/hal-answers/2026-12-14-
 neuroscience-advice.md, -computer-science-advice.md; sources 5cb6b80f, ad445d58). Neuroscience: (1) arousal measured
