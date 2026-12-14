@@ -15816,6 +15816,20 @@ as for every document. One book first, read by the author, then the rest.
       pool, P bimodal in about half, not in Athens, Muscat, Riyadh, Minsk, Dnipropetrovs'k (strong antisocial
       punishment in the original), seen after the verdicts, so a lead only. Book: "Replicated on sixteen cities"; the
       "basin already there" reading withdrawn as a finding.
+      REGISTERED (14 Dec 14:06, Copilot, before the download; the author: "lets do that"). ANTISOCIAL PUNISHMENT AND THE
+      SECOND BASIN, from the Herrmann lead (seen there per pool, after the verdicts) to data not yet looked at: Almeida
+      2023, "Punishment credibility and cooperation in public good games" (figshare 10.6084/m9.figshare.23680974, CC BY
+      4.0, pgg_dataset.csv; only its description read: treatments P100, P80, P20, the probability a punishment is
+      carried out). Pools become groups. Use P100 (the standard game); if it has fewer than 20 complete groups, pool the
+      three treatments, each group once. Groups as the data record them, complete groups only; last three rounds as run.
+      Antisocial punishment (Herrmann et al.'s definition): points a member assigns to another who contributed at least
+      as much as the punisher that round. A group's AP share: antisocial points over all its punishment points, all
+      rounds (0 if it punished nobody). High-AP groups: share above the groups' median (if the median is 0: share above
+      0); the rest low-AP. Near full: a last-three mean at least 80% of the endowment. A1: low-AP groups' mean
+      last-three contribution exceeds high-AP groups'. A2: the share of groups ending near full is larger among low-AP
+      groups. A3 (the lead's strong form): low-AP groups' last-three means are bimodal (Sarle's coefficient above
+      0.555) and high-AP groups' are not (at most 0.555). ppe/antisocial_basins.py writes
+      TTLib/Books/PPE/AntisocialBasins.lean; judged in PublicGoodsJudge.lean.
 - [ ] PPE, the kick-off (13 Dec 22:08, the author: "ppe is fine, looks like lawlean has two books already"). Defaults:
       (1) social choice in Lean: Arrow's theorem stated (Mathlib or ours) and the programme's claim that a well-being
       landscape escapes it made a checkable claim (which axiom it drops, at what cost); (2) legitimacy as a basin,
