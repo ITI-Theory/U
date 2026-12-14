@@ -16220,6 +16220,13 @@ in real time in the browser. Steps, each its own commit and verdict:
       (14 Dec 02:2x, Copilot) Judged: kappa 10 persists no, peak yes (9.39 Hz); 12 persists yes, peak yes (9.75 Hz);
       14 persists yes, peak no. M1 HOLDS (12); M2 REFUTED (W6 at 12: 64/100). A knife-edge. Next: a fold with parcels
       of equal area, run at the band's strength (uneven parcels vs the coarse mesh). Book: two paragraphs after 4b.
+      REGISTERED (14 Dec 02:3x, Copilot, after 4d and because of it). Step 4e, the parcels' weighting: the same fold,
+      mesh, parcels, code and kappa grid {10, 12, 14} as 4d, with one change: a parcel's value is the area-weighted mean
+      of its vertices' S(u) (np.bincount with weights x * area over the parcel's area), not the vertex mean (parcels
+      hold 2-15 vertices). E1: at some kappa in the set one pattern persists (5 of 5) and the coexistence run has an
+      alpha peak. E2: at the smallest such kappa W6's recall is at least 90 of 100 (fails if E1 does). If both fail, the
+      coarse mesh is the remaining suspect. sheet_fold_band.py --area writes TTLib/Books/Neuroscience/MemoryFoldArea.lean;
+      judged in MemoryFoldBandJudge.lean. CPU only, detached (bld/workingmodel/foldarea.log).
       (13 Dec 18:4x, Copilot) Judged (ModesJudge.lean): W9' HOLDS (404 ms a simulated second, the field rebuilt at
       24,960 vertices 60 times; on the CPU); B2' HOLDS (10.25 Hz, 0.18 from 10.07); B1' REFUTED (0.084 dec over 60 s).
       Diagnostic after the verdict, labelled so: the bar was W8's, set for 180 s; 60 s of Welch's average scatters by
