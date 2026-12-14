@@ -16109,6 +16109,11 @@ as for every document. One book first, read by the author, then the rest.
       Subjects whose others never varied (no slope) are left out and counted. Script books/T-Theory/ppe/
       conditional_cooperation.py writes TTLib/Books/PPE/ConditionalCooperation.lean; judged in
       ConditionalCooperationJudge.lean.
+      Judged (14 Dec 23:0x, ConditionalCooperationJudge.lean, kernel; blind; 1,060 of 1,076 subjects have a slope,
+      16 whose others never varied left out; the judge's median needed a structural insertion sort, the kernel cannot
+      run List.mergeSort): C1 HOLDS (median slope 0.52); C2 REFUTED (51% slope >= 0.5, but free riders 7% < 10%);
+      C3 REFUTED, reversed (Boston, Istanbul, Melbourne slopes 0.63-0.77 end 2-4.4; Muscat ~0 and Dnipropetrovs'k 0.37
+      end ~9). Caution: a shared decline inflates slopes. Book: "Why cooperation decays: conditional cooperators".
 - [ ] PPE: HISTORY AS A SLOW VARIABLE, REGISTERED (14 Dec 22:5x, Copilot, before the data are downloaded; H-AL's PPE
       expert review, q3, named path dependence (Acemoglu, Johnson and Robinson) as missing; the author's "history can be
       negative"). Data: Acemoglu, Johnson and Robinson (2001), maketable4 (the authors' archive), the base sample
