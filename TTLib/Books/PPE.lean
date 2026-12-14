@@ -10,6 +10,7 @@ import TTLib.Papers.P7
 import TTLib.Books.Economics
 import TTLib.Books.PPE.LegitimacyJudge
 import TTLib.Theories.SocialChoice
+import TTLib.Theories.DecidableStats
 
 /-!
 # Philosophy, politics and economics · the Fractal Thesis's book
@@ -193,7 +194,8 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Theories.SocialChoice.cNoDictator),
    ([kernelVerified], Theories.SocialChoice.cDropsOrdinalIIA),
    ([kernelVerified], Theories.SocialChoice.cCUC),
-   ([empiricalResult], LegitimacyJudge.cL2)]
+   ([empiricalResult], LegitimacyJudge.cL2),
+   ([kernelVerified], Theories.DecidableStats.cCorr)]
 
 #labels ledger
 
