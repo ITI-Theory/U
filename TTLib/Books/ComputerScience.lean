@@ -24,6 +24,7 @@ import TTLib.Books.ComputerScience.AesopFreshJudge
 import TTLib.Theories.ComputableExp
 import TTLib.Theories.CertifiedSoftmax
 import TTLib.Theories.EightMechanisms
+import TTLib.Theories.FairBenchmark
 import TTLib.Theories.DecidableStats
 import TTLib.Theories.Proportionality
 
@@ -251,13 +252,16 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Theories.CertifiedSoftmax.cEnclosed),
    ([kernelVerified], Theories.CertifiedSoftmax.cFearStays),
    ([kernelVerified], Theories.EightMechanisms.cNoMinimum),
-   ([kernelVerified], Theories.EightMechanisms.cDiverges)]
+   ([kernelVerified], Theories.EightMechanisms.cDiverges),
+   ([kernelVerified], Theories.FairBenchmark.cFB1Step),
+   ([kernelVerified], Theories.FairBenchmark.cFB2),
+   ([kernelVerified], Theories.FairBenchmark.cFB3)]
 
 #labels ledger
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ [AnnealJudge.cQ1, CapacityJudge.cH2, CapacityJudge.cH3, SpikeJudge.cB3, ModernJudge.cF1, ModernJudge.cF3, LzJudge.cZ1, LzNewJudge.cZ4, DecideCostJudge.cK1, DecideCostJudge.cK2, HopfieldChoralesJudge.cH2, HopfieldChoralesJudge.cH3, HopfieldChoralesJudge.cH5, AesopFreshJudge.cAG1] ++ Papers.P19.claims ++ Papers.P12.claims ++ Papers.P4.claims ++ Papers.P3.claims ++ Papers.P1.claims
+  ledger.map (·.2) ++ [Theories.FairBenchmark.cFB1, AnnealJudge.cQ1, CapacityJudge.cH2, CapacityJudge.cH3, SpikeJudge.cB3, ModernJudge.cF1, ModernJudge.cF3, LzJudge.cZ1, LzNewJudge.cZ4, DecideCostJudge.cK1, DecideCostJudge.cK2, HopfieldChoralesJudge.cH2, HopfieldChoralesJudge.cH3, HopfieldChoralesJudge.cH5, AesopFreshJudge.cAG1] ++ Papers.P19.claims ++ Papers.P12.claims ++ Papers.P4.claims ++ Papers.P3.claims ++ Papers.P1.claims
 
 #status claims
 

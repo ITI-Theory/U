@@ -6628,6 +6628,20 @@ the repaired model, started at fear's valley centre, run at gain 3/10 for 1,000 
 puts it within 10^-4 of rest), then given the cue c, then run at gain 1: it enters awe's valley box and stays. Judged by
 certificates where the kernel can carry them (FB1, FB2 by invariant boxes; FB3's last phase by a certified run of
 boxes); a run the kernel cannot finish is reported as numerical only, labelled so.
+      (14 Dec 18:24, Copilot) Judged, all kernel-verified (TTLib/Theories/FairBenchmark.lean; axioms standard).
+      FB1 as worded REFUTED at step 0 by construction (the cue puts coordinate 6 at 1/2 from fear: the registration's
+      wording at fault, disclosed); from step 1 on the 2020 model is within 1/1000 of fear for ever (fb1). FB2 HOLDS
+      (the cued state lies in fear's invariant box). FB3 HOLDS: in the valley the awe pattern runs to, from step 123 on,
+      for ever; by the author's naming (14 Dec) that valley is safety, fear's mirror, not awe. Method (disclosed): one
+      123-step run as one decide used 8.5 GB in 15 minutes (each box replayed the history) and was stopped; a
+      certificate chain (books/T-Theory/neuroscience/limbic_chains.py writes TTLib/Theories/LimbicChains.lean, packed
+      Nats; tanh bounds in the certificate) checked in one declaration grew past 13 GB and was stopped; split into
+      3-link theorems (LimbicChainChecks.lean, 41 + 133) it checks in 287 s; BoxChain.chain_segs composes them.
+      low_gain_rest's (79/80)^1000 and a linarith over it were slow; staged ((79/80)^40 <= 61/100) and closed by
+      le_trans. LEARNED FEAR (TTLib/Theories/LearnedFear.lean, Learning.lean): the mirror (every trajectory's mirror
+      is a trajectory), Hebbian learning blind to it, a bias the only breaker; with learned-fear bias 3/5, safety's
+      centre is in a deepened fear from step 399 on, for ever (certificate, 133 segments), apart from safety's box.
+      Books: CS "The fair benchmark"; Neuroscience learned safety, the learned-X family, safety lost.
 
 The order: the books one by one, each correcting its papers; the papers' last boxes (ISS-177, ISS-174); USC's release
 subset (ISS-141: TTLib closed, the SpaceTime clash, the public library, the comments, typed constants; the DSL,
@@ -11287,6 +11301,21 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       EightMechanisms' certificate); interval numerics (Numerics/Interval). Its embeddings repository indexes Mathlib,
       Tau Ceti and CSLib declarations for finding reuse. Caution: Tau Ceti follows Mathlib master hourly; a dependency
       pins a Tau Ceti commit built on TTLib's Mathlib revision, or both move together.
+      (14 Dec 16:3x, the author, fyi) SPINGLASS (github.com/or4nge19/SpinGlass, Apache-2.0, Lean v4.34.0-rc2, pushed
+      Sep 2026): Talagrand's Mean Field Models for Spin Glasses in Lean (SK, p-spin, perceptron, the Hopfield model with
+      fixed points and free energy, Guerra interpolation, Ghirlanda-Guerra, Parisi). The rigorous theory under the
+      CS/Neuroscience Hopfield work (capacity, retrieval, the mirror states behind Learning.lean); a reference and lemma
+      source, a dependency only for a specific need, then as a public pinned ITI-Theory fork (same risk as OSforGFF).
+      (14 Dec 15:59, the author: "we are going to have to fork and maintain ... not urgent, but will be") TOOLCHAIN
+      BUMP v4.33.0 -> v4.36.0, housekeeping after the 30k work. Mathlib, Physlib, CSLib all have v4.36.0 tags (not
+      blockers). Blockers: (1) OSforGFF (pinned fef84a8, 31 Aug, written for v4.33.0-rc1, our local patch
+      lean/patches/v4.33 = upstream PR #22, unmerged) and its deps gaussian-field and bochner (main, Aug; all
+      Apache-2.0); upstream quiet since Aug; PR #23 (or4nge19, Oct) reaches only v4.34.1 and converts to the module
+      system. Plan: fork the three under ITI-Theory, start from PR #23's pin-v4.34.1 branch (no module conversion),
+      carry to v4.36.0, offer upstream; keep licence and headers. The forks PUBLIC (the author, 14 Dec: "if anyone ever tries to build usm on github (or in steam ...) they need this somewhere for a full rebuild"): any outside build (GitHub CI, the Steam build, a reader rebuilding the USM) fetches every lake dependency, so each fork is a public ITI-Theory repository, pinned by commit in lake-manifest.json, never a local path or private repo. Only paper/proofs/USF_OSAxioms.lean imports it (via
+      OSforGFF.OS.Master; feeds P14 and Philosophy); it is also the source of the Physlib SpaceTime clash, so a
+      minimal extract is the fallback. (2) Our deprecations across TTLib, paper/proofs and sherlock (OpenCyc shares the
+      pins), one module at a time with make lean-seq; about a day. Tau Ceti, when adopted, pinned to the same Mathlib.
       (14 Dec 11:4x, Copilot) (6) DONE: Core/Shapes gains Onset (margin_critical, crossing_unique; Tipping.toOnset)
       and Hysteresis (bistable, only_low, only_high). Theories/Locking.lean: Adler's theorem, proved (locks iff |Δ| <= K).
       Placed: the optimal-velocity ring's margin and locking (onsets), the walkers' stop/restart relay (hysteresis,

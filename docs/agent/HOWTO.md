@@ -206,6 +206,17 @@ An exe in U's root package will not link here (its dependencies need a C compile
   first (`1 / 2` becomes `2⁻¹`); register a structure's positivity fields (`Game.ha`) as safe apply rules.
 - Writing LaTeX into a book from Python: use raw strings (`r\"\"\"...\"\"\"`). In a plain string `\t`, `\b`, `\f`, `\r`
   and `\n` are escapes: `\tfrac` and `\top` became a tab (14 Dec, Neuroscience); check `"\t" not in t` before writing.
+- Certified numerics (14 Dec; `Theories/CertifiedSoftmax`, `LimbicGain`, `BoxChain`): plain `decide` gets stuck on
+  rational division, use `decide +kernel`. The kernel cannot run well-founded recursion usefully (`Nat.find` in an
+  argument reduction never finished): use fixed parameters with a checked range (`|q| ≤ 16`). Never decide a long run
+  as one computation: a box whose ends are functions of the previous box makes every read replay the history (123
+  steps: 8.5 GB after 15 minutes). Prove an invariant box (one step, then induction) or write a certificate chain: a
+  script writes the intermediate boxes as numbers, the kernel checks each step locally (`BoxChain.chainCheck`), one
+  induction (`chain_sound`) carries the real model. Check `#print axioms` (propext, Classical.choice, Quot.sound).
+- Generated Lean data: integers, not fractions (each `a/b` literal costs an instance search; 6,400 of them timed
+  out), over a fixed denominator divided once in Lean; lists in chunks of about 50 with `set_option maxHeartbeats
+  2000000 in`, joined by `++`. A file without imports has no `ℚ` or `ℤ`: with autoImplicit `ℤ` silently becomes a type
+  variable ("failed to synthesize OfNat"); write `Int`.
 - A run-length test on a Likert item against Gaussian surrogates is unfair: ties at the median break runs. Round the
   surrogates to the scale's steps (`clinical-psychology/esm_capture.py`, WC3).
 - a module edited but not rebuilt is read stale by `lake env lean` on its importers: `lake build` the edited module

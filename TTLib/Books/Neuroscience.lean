@@ -37,6 +37,8 @@ import TTLib.Books.Neuroscience.SheffieldModelJudge
 import TTLib.Books.Neuroscience.LoopLinewidthJudge
 import TTLib.Theories.FreeEnergy
 import TTLib.Theories.EightMechanisms
+import TTLib.Theories.FairBenchmark
+import TTLib.Theories.LearnedFear
 import TTLib.Theories.LimbicGain
 
 /-!
@@ -289,7 +291,12 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Theories.EightMechanisms.cNoMinimum),
    ([kernelVerified], Theories.EightMechanisms.cDiverges),
    ([kernelVerified], Theories.LimbicGain.cOneValley),
-   ([kernelVerified], Theories.LimbicGain.cFourValleys)]
+   ([kernelVerified], Theories.LimbicGain.cFourValleys),
+   ([kernelVerified], Theories.Learning.cMirror),
+   ([kernelVerified], Theories.Learning.cBias),
+   ([kernelVerified], Theories.LearnedFear.cSafetyLost),
+   ([kernelVerified], Theories.FairBenchmark.cFB2),
+   ([kernelVerified], Theories.FairBenchmark.cFB3)]
 
 #labels ledger
 

@@ -14,11 +14,24 @@
     "files.trimTrailingWhitespace": true,
     // Show invisible characters (optional but helps debugging)
     "editor.renderWhitespace": "all",
-    // Kept for history only (T.Ops naming standard): hide from search
+    // Kept for history only (T.Ops naming standard): hide from search; build output (Lean's .lake, bld) too
     "search.exclude": {
         "**/*.OBSOLETE": true,
-        "**/*.OBSOLETE/**": true
+        "**/*.OBSOLETE/**": true,
+        "**/.lake/**": true,
+        "**/bld/**": true
     },
+    // Build output changes by the thousand file per Lean build: do not watch it, and do not scan the library
+    // clones in .lake/packages as Git repositories
+    "files.watcherExclude": {
+        "**/.lake/**": true,
+        "**/bld/**": true,
+        "**/node_modules/**": true
+    },
+    "git.repositoryScanIgnoredFolders": [
+        "node_modules",
+        ".lake"
+    ],
     "cSpell.words": [
         "Lonsdale",
         "MS-ATX-DICO-SQS"
