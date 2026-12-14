@@ -19,6 +19,7 @@ import TTLib.Books.ComputerScience.LzNewJudge
 import TTLib.Books.ComputerScience.Tours
 import TTLib.Books.ComputerScience.DecideCostJudge
 import TTLib.Books.ComputerScience.MedianCostJudge
+import TTLib.Books.ComputerScience.HopfieldChoralesJudge
 import TTLib.Theories.DecidableStats
 import TTLib.Theories.Proportionality
 
@@ -237,13 +238,14 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], MedianCostJudge.cS1),
    ([empiricalResult], MedianCostJudge.cS2),
    ([empiricalResult], MedianCostJudge.cS3),
-   ([kernelVerified], Theories.DecidableStats.cSort)]
+   ([kernelVerified], Theories.DecidableStats.cSort),
+   ([simulated], HopfieldChoralesJudge.cH1)]
 
 #labels ledger
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ [AnnealJudge.cQ1, CapacityJudge.cH2, CapacityJudge.cH3, SpikeJudge.cB3, ModernJudge.cF1, ModernJudge.cF3, LzJudge.cZ1, LzNewJudge.cZ4, DecideCostJudge.cK1, DecideCostJudge.cK2] ++ Papers.P19.claims ++ Papers.P12.claims ++ Papers.P4.claims ++ Papers.P3.claims ++ Papers.P1.claims
+  ledger.map (·.2) ++ [AnnealJudge.cQ1, CapacityJudge.cH2, CapacityJudge.cH3, SpikeJudge.cB3, ModernJudge.cF1, ModernJudge.cF3, LzJudge.cZ1, LzNewJudge.cZ4, DecideCostJudge.cK1, DecideCostJudge.cK2, HopfieldChoralesJudge.cH2] ++ Papers.P19.claims ++ Papers.P12.claims ++ Papers.P4.claims ++ Papers.P3.claims ++ Papers.P1.claims
 
 #status claims
 

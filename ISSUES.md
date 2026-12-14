@@ -15386,7 +15386,7 @@ as for every document. One book first, read by the author, then the rest.
       (14 Dec 02:5x, Copilot) Judged: S1 HOLDS (slope 1.939: 0.51, 1.99, 7.65, 28.5 s), S2 HOLDS (0.877: 0.36, 0.70,
       1.44, 2.15 s), S3 HOLDS (13x at 1600); every decision also matched numpy's median. Theorem: DecidableStats.isort_eq
       (the judges' isort is List.insertionSort), so its output is sorted and a permutation (Mathlib's lemmas).
-- [ ] Computer Science: Hopfield memory with real patterns, REGISTERED (14 Dec 02:5x, Copilot, before any code; the
+- [ ] Computer Science: Hopfield memory with real patterns, REGISTERED (14 Dec 02:4x, Copilot, before any code; the
       theory known: correlated patterns lower capacity, centring restores it). Patterns: Bach's chorales from music21's
       corpus (public domain), the soprano's melodic contour over its first 49 notes (48 steps: +1 up or same, -1
       down), every chorale with at least 49 soprano notes. Hebb's W = sum of outer products / N, zero diagonal; a
@@ -15397,6 +15397,9 @@ as for every document. One book first, read by the author, then the rest.
       as above, raises the chorales' capacity to at least 80% of the random patterns'. Script
       books/T-Theory/computer-science/hopfield_chorales.py writes TTLib/Books/ComputerScience/HopfieldChorales.lean;
       judge HopfieldChoralesJudge.lean.
+      (14 Dec 02:5x, Copilot) Judged: 161 chorales; capacity random 6, chorales 5, centred 4. H1 HOLDS; H2 REFUTED.
+      Diagnostic (labelled; stable fraction over 200 draws): M = 5: 0.991 / 0.981 / 0.89; M = 8: 0.833 / 0.756 / 0.601.
+      Centring learning but not recall was the registration's flaw; next: centred learning and recall with a threshold.
 - [ ] Law: von Hirsch's proportionality against a sentencing scale, REGISTERED (13 Dec 23:4x, Copilot, before the
       table is downloaded; the table's general shape known, as everyone's). The scale: the US Sentencing Commission's
       Sentencing Table (Guidelines Manual 2024, Ch. 5 Pt. A; public domain, a US government work): offence levels 1-43

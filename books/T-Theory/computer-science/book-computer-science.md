@@ -150,6 +150,15 @@ F1 fails; F2 holds; F3 fails; F4 holds trivially. The classical network retrieve
 
 The result agrees with the capacity test above and with the working model's memory layer in the Neuroscience volume: in every memory the programme has built, heat costs recall. That is not a refutation of the limbic layer; it is a statement of what it is for. The modulation makes the memory depend on the organism's state, which the classical and modern networks cannot express; under stress it blurs patterns into their prototype, a generalisation that may be what a frightened organism needs and what a person with an intrusive memory suffers from. It does not make retrieval better, and a claim that it supersedes the modern network on recall should not be made. The early paper's own text now says so (Tested Since). `interpretive`
 
+
+## Real patterns: Bach's chorales
+
+Capacity results for Hopfield networks are usually stated for random patterns, and the chapter's own tests used them. Real memories are not random. Their bits are biased and correlated, and theory has long said that correlation lowers capacity and that centring the patterns before learning restores much of it. The programme's affective memory would store real patterns, so the claim was tested on real data, with predictions registered before any code (ISSUES.md, ISS-176). The patterns are the melodic contours of Bach's chorales from music21's corpus: for each chorale with at least 49 soprano notes, 48 bits, up or same against down. That gives 161 chorales. Capacity was taken as the largest number of stored patterns at which, over twenty draws, at least 90% stay stable under the network's own update. H1 predicted the chorales' capacity below random patterns' of the same length. H2 predicted that Hebb's rule applied to centred patterns would restore at least 80% of the random capacity.
+
+H1 holds and H2 fails (`ComputerScience.HopfieldChorales`, `ComputerScience.HopfieldChoralesJudge`). Random patterns reach a capacity of 6, close to the classical $0.138N$. Chorale contours reach 5. Centred, they reach 4 `simulated`. A diagnostic after the verdicts, labelled so, shows the differences are not noise. It gives the fraction of stored patterns stable at fixed loads over 200 draws. At five patterns it is 0.991 random, 0.981 chorales and 0.89 centred; at eight, 0.83, 0.76 and 0.60. The chorale contours are only mildly biased, a mean bit of +0.10 with the most biased step +0.43, because melodies rise and fall almost equally. So the cost of their correlations is real but small.
+
+Centring failed for a reason the registration fixed in advance and should not have. It learned the centred patterns but tested stability on the raw ones, and a network trained on deviations from the mean does not hold the raw pattern as a fixed point when the mean is not small. The textbook remedy centres both the learning and the recall, with a threshold that absorbs the mean. Testing that is the obvious next registration. For the programme the result is a sober one. A memory of real emotional patterns, which will be far more biased than melodic contours (most moments are not crises), will hold fewer of them than the random-pattern figures in this chapter suggest. The figures quoted for the affective network should be read as upper bounds until they are measured on patterns with the right statistics `interpretive`.
+
 ## Ledger
 
 | Claim | Label | Source |
@@ -626,6 +635,7 @@ That is the standard computer science can contribute: not reverence for a field 
 | The adjacent check implies the theory's predicate (a verified optimisation). | `kernel-verified` | `Theories.Proportionality` |
 | Measured inside Lean, deciding the theory's predicate costs as n^2 (slope 2.22, K4 holds) and the adjacent check as n (0.99, K5 holds): ~540 times cheaper at 256 levels. | `empirical-result` | `ComputerScience.DecideCostJudge` |
 | The judges' hand-written sort is Mathlib's verified insertion sort; in the kernel a median by sorting costs as n^2 (1.94) and by counting as n (0.88), 13 times cheaper at 1,600 values (S1-S3 hold). | `empirical-result` | `ComputerScience.MedianCostJudge`; `Theories.DecidableStats` |
+| Hebb's network stores slightly fewer of Bach's chorale contours than random patterns (5 against 6; H1 holds); centring the learning alone makes it worse (4; H2 refuted). | `simulated` | `ComputerScience.HopfieldChoralesJudge` |
 
 ## The ledger against the model {.unnumbered}
 
