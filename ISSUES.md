@@ -16527,6 +16527,11 @@ in real time in the browser. Steps, each its own commit and verdict:
       (F1-F4): P2 its line memory, P3 its amplitude DFA, P4 its alpha peak each within the Sheffield interquartile
       range (179-342 ms; 0.679-0.813; 9.05-10.62 Hz). Unstable refutes P2-P4. neuroscience/peak_weighted.py writes
       TTLib/Books/Neuroscience/PeakWeighted.lean; judged in LoopLinewidthJudge.lean.
+      (14 Dec 06:2x, Copilot) Judged: P1 HOLDS (median ratio 1.08; 25/42 still broader), P4 HOLDS (9.70 Hz); P2 REFUTED
+      (104 ms), P3 REFUTED (0.587). Medians G_ee 0.65, G_ei -9.30, G_ese 8.20, G_esre -4.70, G_srs -0.43, alpha 143,
+      beta 1037, t0 87.1 ms. Diagnostic (labelled): the median parameters' analytic spectrum is 3.01 Hz wide (106 ms):
+      the parameter-wise median falls off the narrow-line balance. Next (to register): the typical brain as the medoid
+      fit (nearest the population's measured medians) or averaged in measured space.
       REGISTERED (14 Dec 03:0x, Copilot, after 4e and because of it). Step 4f, the finer fold: 4d's code and rules
       (vertex-mean parcels), the fold remeshed by the same ACVD steps to 4,096 vertices (256 parcels, cached
       bld/workingmodel/fold-memory-4096.npz), dt by the same rule; kappa in {8, 10, 12, 14, 16}. F1: at two or more

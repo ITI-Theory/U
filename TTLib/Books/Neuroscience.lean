@@ -277,7 +277,9 @@ def ledger : List (List Label × Claim) :=
    ([simulated], SheffieldModelJudge.cF4),
    ([empiricalResult], LoopLinewidthJudge.cL1),
    ([empiricalResult], LoopLinewidthJudge.cL2),
-   ([empiricalResult], LoopLinewidthJudge.cL3)]
+   ([empiricalResult], LoopLinewidthJudge.cL3),
+   ([empiricalResult], LoopLinewidthJudge.cP1),
+   ([simulated], LoopLinewidthJudge.cP4)]
 
 #labels ledger
 
@@ -291,7 +293,8 @@ def claims : List Claim :=
     BrowserJudge.cW9Patches, BrowserJudge.cB1, BrowserJudge.cB2,
     MemoryFoldJudge.cG7Fold, MemoryFoldJudge.cCoexistFold, MemoryFoldJudge.cOpenFold, WorkingModel.cW9, MemoryFoldBandJudge.cM2, MemoryFoldBandJudge.cE2, LinewidthSheffieldJudge.cR1,
     LinewidthSheffieldJudge.cR2, SheffieldModelJudge.cQ2, SheffieldModelJudge.cQ3, SheffieldModelJudge.cQ5,
-    SheffieldModelJudge.cF1, SheffieldModelJudge.cF2, SheffieldModelJudge.cF3] ++ Papers.P5.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P1.claims ++ Papers.P10.claims
+    SheffieldModelJudge.cF1, SheffieldModelJudge.cF2, SheffieldModelJudge.cF3,
+    LoopLinewidthJudge.cP2, LoopLinewidthJudge.cP3] ++ Papers.P5.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P1.claims ++ Papers.P10.claims
 
 #status claims
 

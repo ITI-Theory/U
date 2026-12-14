@@ -6,6 +6,7 @@ Authors: Alistair Johnson
 import TTLib.Core.Claims
 import TTLib.Books.PsychiatryASD.EiSlopeJudge
 import TTLib.Books.Neuroscience.LoopLinewidth
+import TTLib.Books.Neuroscience.PeakWeighted
 
 /-!
 # Neuroscience: is the brevity the fit's? judged (ISS-180)
@@ -20,11 +21,15 @@ open TTLib LoopLinewidth
 
 opaque shefObs : List Row
 opaque mmiObs : List Row
+opaque wRows : List Row
+opaque wBrain : Bool × Int × Int × Int
 
 /-- The record, as the script wrote it. -/
 class Recorded : Prop where
   shef : shefObs = LoopLinewidth.sheffield
   mmi : mmiObs = LoopLinewidth.eegmmidb
+  wrows : wRows = PeakWeighted.rows
+  wbrain : wBrain = (PeakWeighted.stable, PeakWeighted.tauM, PeakWeighted.dfa, PeakWeighted.peak)
 
 def broader (l : List Row) : Nat := (l.filter fun r => r.measured < r.fitted).length
 def twoThirds (l : List Row) : Bool := decide (2 * l.length ≤ 3 * broader l)
@@ -58,5 +63,43 @@ def cL3 : Claim where
 
 set_option maxRecDepth 20000 in
 instance : Witness cL3 := .of fun {h} => by rw [h.shef]; decide
+
+/-! P1-P4, registered in commit 27929d64 after L1-L3: the peak-weighted fit (`PeakWeighted`). The interquartile
+ranges are the Sheffield records' (`SheffieldModelJudge`'s rule): 179-342 ms, 679-813, 9046-10618 mHz. -/
+
+def cP1 : Claim where
+  id := "Neuroscience.p1-weighted-fit-width"
+  text := "Registered P1: weighting the alpha band tenfold, the loop's fit draws the Sheffield alpha lines no more than \
+    1.2 times their measured width (median)."
+  statement := ∀ [Recorded], PsychiatryASD.EiSlopeJudge.twiceMedian (ratios wRows) ≤ 2400
+  denial := ∀ [Recorded], ¬ PsychiatryASD.EiSlopeJudge.twiceMedian (ratios wRows) ≤ 2400
+
+set_option maxRecDepth 20000 in
+instance : Witness cP1 := .of fun {h} => by rw [h.wrows]; decide
+
+def cP2 : Claim where
+  id := "Neuroscience.p2-weighted-brain-memory"
+  text := "Registered P2: the typical brain built from the peak-weighted fits has its line memory within the \
+    Sheffield interquartile range."
+  statement := ∀ [Recorded], wBrain.1 = true ∧ 179 ≤ wBrain.2.1 ∧ wBrain.2.1 ≤ 342
+  denial := ∀ [Recorded], ¬ (wBrain.1 = true ∧ 179 ≤ wBrain.2.1 ∧ wBrain.2.1 ≤ 342)
+
+instance : Refutation cP2 := .ofDenial fun {h} => by rw [h.wbrain]; decide
+
+def cP3 : Claim where
+  id := "Neuroscience.p3-weighted-brain-dfa"
+  text := "Registered P3: so its amplitude DFA."
+  statement := ∀ [Recorded], wBrain.1 = true ∧ 679 ≤ wBrain.2.2.1 ∧ wBrain.2.2.1 ≤ 813
+  denial := ∀ [Recorded], ¬ (wBrain.1 = true ∧ 679 ≤ wBrain.2.2.1 ∧ wBrain.2.2.1 ≤ 813)
+
+instance : Refutation cP3 := .ofDenial fun {h} => by rw [h.wbrain]; decide
+
+def cP4 : Claim where
+  id := "Neuroscience.p4-weighted-brain-peak"
+  text := "Registered P4: so its alpha peak."
+  statement := ∀ [Recorded], wBrain.1 = true ∧ 9046 ≤ wBrain.2.2.2 ∧ wBrain.2.2.2 ≤ 10618
+  denial := ∀ [Recorded], ¬ (wBrain.1 = true ∧ 9046 ≤ wBrain.2.2.2 ∧ wBrain.2.2.2 ≤ 10618)
+
+instance : Witness cP4 := .of fun {h} => by rw [h.wbrain]; decide
 
 end TTLib.Books.Neuroscience.LoopLinewidthJudge
