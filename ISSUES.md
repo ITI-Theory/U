@@ -6580,6 +6580,15 @@ question again; small edits trigger none.
 | Economics | 18,800 | 0 | the EDS (E1-E3 refuted); stylised facts (C1-C3 hold); precursors (P1 holds, P2 refuted); correlation before market-wide falls (K1, K2 hold, 4 of 6); mechanism design as a Lean model (Vickrey) |
 | Gateway | 12,800 | 0 | Reading stubs merged (14 Dec); last |
 
+H-AL's advice for the last stretch to 30k (14 Dec 13:3x; answers private, Me/notebooklm/hal-answers/2026-12-14-
+neuroscience-advice.md, -computer-science-advice.md; sources 5cb6b80f, ad445d58). Neuroscience: (1) arousal measured
+(HRV or skin conductance) against the EEG slope and alpha line: TAKEN if an open dataset is verified (its ids
+ds003828, ds004148 to check); (2) free energy and the Hopfield energy in Lean (Laplace/Gaussian, both quadratic forms):
+TAKEN; (3) ephaptic coupling in a NEURON/LFPy column: DECLINED for this release (tooling far from the programme's
+models). Computer Science: (1) dynamic swarm benchmark with packet loss and (2) FM-HN trained by autograd on MNIST:
+LATER (projects of their own); (3) computable rational field operators in Lean (an executable exp with a proved error
+bound, Benchmark.lean's #eval restored): TAKEN.
+
 The order: the books one by one, each correcting its papers; the papers' last boxes (ISS-177, ISS-174); USC's release
 subset (ISS-141: TTLib closed, the SpaceTime clash, the public library, the comments, typed constants; the DSL,
 Moriarty, the Cyc functor, controlled English and the binary after the release); the USM's release subset (ISS-160,
