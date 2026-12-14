@@ -13561,6 +13561,10 @@ the rule "the app never hard-codes a list Lean writes"; four phases; the paper's
       axes in five families) through a personal matrix, clamped.
 - [ ] 20261206_230533 calm-down-transition: calming down as a damped relaxation of the emotions to the trait baseline,
       the FX following like a DJ's transition.
+      (14 Dec 20:0x, Copilot) Now a proved model to build on: the repaired eight-mechanism step with the limbic gain
+      (TTLib/Theories/LimbicGain.lean; Neuroscience, "The limbic gain makes the valleys"). Below g = 2/5 every state
+      relaxes to rest (calm), damped; turning the dial down is the calm-down. Safety (fear's mirror, full gain) is a
+      different place from calm.
 - [x] (6 Dec 23:4x) DECIDED (the author): FOLD ISS-127 (USM as a model), ISS-145 (the vessel: start in the ship) and
       ISS-151 (the crossroads: an RPG start) into this issue; their open boxes below. ISS-052's principle KEPT, reworded:
       a mind-body explorer, flown like a simulator. HANGAR as proposed (the vessel; the flight plan: a level, then a
