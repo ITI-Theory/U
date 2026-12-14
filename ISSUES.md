@@ -6570,7 +6570,7 @@ question again; small edits trigger none.
 | Complex Systems | 30,000 | 0 | tests: E, flock, ladder, size, pole x5 (GrQc, Gnutella, the selection rule, Oregon: refuted; message passing), bad apples (A1 refuted), restoring (R1 holds), the ballroom (D0-D3 hold), RG x2, the phantom jam; the single file x6 (OV, FVD, CFSM refuted; anticipation holds; two-gap stable; the fold placed too sparse); re-check 2 triaged; 30k reached 14 Dec 00:5x: an H-AL re-check of the new single-file chapters next |
 | Formal Mathematics | 30,000 | 0 | review triaged; A Verdict in the Kernel; chapters to 13 Dec; Theories as Sockets (14 Dec: four verbal theories in Lean; the bridge; RingStability (FVD and delayed ring criteria proved); DecidableStats; the night's inventory; open routes 8-11); 30k reached 14 Dec 02:2x: an H-AL re-check of the new chapter next |
 | Computer Science | 23,600 | 0 | review triaged; tests to 13 Dec; 14 Dec: the cost of judging (K1-K2 refuted as tests, K3-K5 hold), kernel-reducible statistics (S1-S3 hold; the judges' sort is Mathlib's), Hopfield with Bach's chorales (H1 holds, H2-H3 refuted; distinct contours: H4 holds, H5 refuted); Compiling a Theory; 30k next |
-| Neuroscience | 23,500 | 0 | review triaged; tests to 13 Dec; ISS-180 4d (knife-edge, 64/100), 4e (area weighting: no change), 4f running (the finer fold); the alpha line replicated on Sheffield (R3 holds; R1, R2 refuted); the Sheffield-fitted brain (F4 holds; F1-F3 refuted: the brevity is the model's); 30k next |
+| Neuroscience | 23,500 | 0 | review triaged; tests to 13 Dec; ISS-180 4d (knife-edge, 64/100), 4e (area weighting: no change), 4f running (the finer fold); the alpha line replicated on Sheffield (R3 holds; R1, R2 refuted); the Sheffield-fitted brain (F4 holds; F1-F3 refuted); the fit draws the line 1.6x too broad (L1-L3 hold); 30k next |
 | Clinical Psychology | 18,800 | 0 | (the Trauma volume) EMDR, the window, the return of fear (13 Dec); polyvagal as a Lean model; 14 Dec: the proportional update (R5 refuted: R3 rested on the overshoot; R7 holds; R8 refuted: recall and triggering are one act) |
 | Psychiatry and ASD | 18,100 | 0 | double empathy (DE1, DE2 refuted); E/I on Sheffield's open EEG (14 Dec: X1, X3 hold, X2 refuted; no group difference, AUC 0.51); the narrow tongue as a narrow line (N1-N4 refuted; the other way, AUC 0.27) |
 | Music and Arts | 18,100 | 0 | chorales as a landscape, DEAM's clocks (13 Dec); 14 Dec: the cadence as a floor (S1 holds, S2 refuted) |
@@ -16509,7 +16509,7 @@ in real time in the browser. Steps, each its own commit and verdict:
       (the reticular gain fits to zero), G_srs -0.44, alpha 191, beta 1108, t0 75.5 ms; stable. Peak 9.79 Hz in IQR
       9.05-10.62 (F4 HOLDS). Line memory 96 ms vs IQR 179-342 (F1 REFUTED); slope 0.838 vs 0.852-1.369 (F2 REFUTED,
       narrowly; was 0.48); DFA 0.587 vs 0.679-0.813 (F3 REFUTED). The brevity is the model's, not the population's.
-      REGISTERED (14 Dec 06:1x, Copilot, after F1-F4 and because of them; nothing computed). Is it the fit? The loop is
+      REGISTERED (14 Dec 06:0x, Copilot, after F1-F4 and because of them; nothing computed). Is it the fit? The loop is
       fitted to log power over 1-40 Hz, which weighs the narrow alpha peak little. Per recording (the 42 Sheffield with
       a peak, Oz/O1/O2 in uV; the 30 EEGMMIDB at Oz/O1, as eeg_corticothalamic.main): Welch 4 s; ct.fit on 1-40 Hz; the
       alpha FWHM by ct.measured on the measured spectrum and on the fitted spectrum (10^(log_shape + offset), the fit's
@@ -16517,6 +16517,9 @@ in real time in the browser. Steps, each its own commit and verdict:
       of the Sheffield recordings. L2: so in the EEGMMIDB. L3: the Sheffield median ratio fitted/measured is at least
       1.5. If they hold, the brevity is the fit's loss, and a peak-weighted fit is the next step.
       neuroscience/loop_linewidth.py writes TTLib/Books/Neuroscience/LoopLinewidth.lean; judged in LoopLinewidthJudge.lean.
+      (14 Dec 06:1x, Copilot) Judged: L1 HOLDS (34/42 broader), L2 HOLDS (24/30), L3 HOLDS (median ratio 1.60; EEGMMIDB
+      1.81); median FWHM 1.20 Hz measured vs 2.39 fitted (Sheffield). The brevity is largely the fit's. Next: a
+      peak-weighted fit and the typical brain rebuilt from it (to register).
       REGISTERED (14 Dec 03:0x, Copilot, after 4e and because of it). Step 4f, the finer fold: 4d's code and rules
       (vertex-mean parcels), the fold remeshed by the same ACVD steps to 4,096 vertices (256 parcels, cached
       bld/workingmodel/fold-memory-4096.npz), dt by the same rule; kappa in {8, 10, 12, 14, 16}. F1: at two or more

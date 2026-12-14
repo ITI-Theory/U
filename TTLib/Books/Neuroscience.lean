@@ -34,6 +34,7 @@ import TTLib.Books.Neuroscience.MemoryFoldJudge
 import TTLib.Books.Neuroscience.MemoryFoldBandJudge
 import TTLib.Books.Neuroscience.LinewidthSheffieldJudge
 import TTLib.Books.Neuroscience.SheffieldModelJudge
+import TTLib.Books.Neuroscience.LoopLinewidthJudge
 
 /-!
 # Neuroscience · the Fractal Thesis's book
@@ -273,7 +274,10 @@ def ledger : List (List Label × Claim) :=
    ([simulated], SheffieldModelJudge.cW3s),
    ([simulated], SheffieldModelJudge.cQ1),
    ([simulated], SheffieldModelJudge.cW5s),
-   ([simulated], SheffieldModelJudge.cF4)]
+   ([simulated], SheffieldModelJudge.cF4),
+   ([empiricalResult], LoopLinewidthJudge.cL1),
+   ([empiricalResult], LoopLinewidthJudge.cL2),
+   ([empiricalResult], LoopLinewidthJudge.cL3)]
 
 #labels ledger
 
