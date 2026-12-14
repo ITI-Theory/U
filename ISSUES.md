@@ -15548,6 +15548,12 @@ as for every document. One book first, read by the author, then the rest.
       The measure, channels (O1, Oz, O2, those present) and script as registered; the group labels from the files'
       names or the deposit's metadata, read before the EEG. Age matters for the slope (it flattens with age); the
       chapter will report the groups' ages and, after the verdicts and labelled so, an age-adjusted comparison.
+      (14 Dec 03:2x, Copilot) Judged (EiSlopeJudge.lean; medians by Mathlib's insertion sort): 28 autistic, 19
+      neurotypical measured (9 NT files label electrodes A1..B32, no standard O1/Oz/O2: excluded by the registered rule,
+      not remapped after the fact). Medians 1.181 vs 1.111: X1 HOLDS, X3 HOLDS (0.070), X2 REFUTED. Diagnostic
+      (labelled): quartiles 0.885/1.181/1.325 vs 0.879/1.111/1.432; AUC 0.511, Mann-Whitney p 0.905: no group
+      difference. Ages are not in the released files: the promised age adjustment cannot be done. Book: "Excitation
+      and inhibition, tested" (no difference, not deficit).
 - [ ] Neuroscience (from 13 Dec 02:3x; 12,200 own words, five Reading stubs). The chat sweep: 11 pending threads (session
       file book-sweep-cs-neuro2.txt; private).
       REGISTERED (13 Dec 02:4x, Copilot, before any code is written or any data downloaded; the author, 02:31: "go go go").
