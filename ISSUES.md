@@ -15174,6 +15174,16 @@ as for every document. One book first, read by the author, then the rest.
       published with Tested Since is the design, declined. Its five gaps: crowds (chapter written since; its test is
       next), analytic beta functions, Toner-Tu fields and causal-emergence numbers (Future Work already), multilayer
       supra-Laplacians (noted, no chapter).
+- [x] Complex Systems, H-AL's re-check 3 (14 Dec 10:5x; answers private, Me/notebooklm/hal-answers/2026-12-14-complex-
+      systems-recheck3-q1/q2.md; source 25ffdbe5, the 14 Dec 10:23 build with the crowds chapter and its eight test
+      series). Q1: setups, numbers, verdicts and the derived ring criteria accurate; a pedestrian-dynamics researcher
+      would accept the data and the refutations. Three wordings, fixed: the pooled negative sensitivity read as a trait
+      ("walkers do not, on average, close the gap"), now traced to the free run in the sentence itself; "In people ...
+      it is a fold" and "The threshold here is a fold, the data say so" claimed more than C2, Z2 and Y2 allow, now "not
+      a pole; a fold is the reading that remains / the tests support so far"; "the obvious repair", written before Z2
+      refuted it, now "a first candidate repair". Q2: both earlier wordings and the crowds gap dealt with; beta
+      functions, Toner-Tu, causal emergence and supra-Laplacians in Future Work as before (no change); the start-up
+      delay model already named open in the book (the next test, when Complex Systems is next opened).
 - [x] Philosophy, the re-check (12 Dec 20:5x; answers private, Me/notebooklm/hal-answers/2026-12-12-philosophy-recheck-
       q1/q2.md; the new PDF is source 89285137): all seven new passages accurate, no overstatement; the last review's
       seven topics "dealt with adequately". Still missing for an expert: T_c's empirical calibration and the Hopfield to
