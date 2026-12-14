@@ -331,41 +331,30 @@ That double commitment is also why the book remains readable. The reader is neve
 
 If that habit persists after the book closes, the Gateway has done its work: it has made a large theory examinable without making it small, and made a difficult experience speakable without making it simple. It also gives the next reader a shared vocabulary for careful disagreement, practical testing, and shared future work across disciplines worldwide.
 
-# Reading The Soma-Field Research Programme
+# What the Papers Contribute
 
+Three papers carry this introduction's argument, and three are printed at the end in their own voice. What follows says what each contributes to a reader meeting the programme for the first time, and where its claims are models and proposals rather than findings.
+
+## The Soma-Field Research Programme
 The first embedded paper, *The Soma-Field Research Programme: Method, Model, and Empirical Confirmation*, is the best place to see the programme assemble itself. Read it as a map of the argument rather than as a final verdict. It introduces mathematical co-identification, the Soma-Field model, QUANT-EXP-1, first-person testimony, music-affect dynamics, and artistic extension in one movement.
 
 The paper's strongest contribution for Gateway readers is methodological. It says that the programme is not merely borrowing metaphors from physics; it is attempting to match mathematical structures under strict criteria (`derived-under-assumptions`). That ambition should be taken seriously, but not inflated. Co-identification is valid only when type, dimensionality, symmetry, boundary conditions, and interpretation line up. Where they do not, the result is analogy or failed mapping.
 
 The paper also contains older rhetoric that should now be read through the evidence labels used in this book. QUANT-EXP-1 is `simulated`, not hardware. Lean results are formal statements under definitions and axioms, not a guarantee that every physical interpretation is true. Clinical and lived-experience material remains hypothesis-generating. If the reader keeps those boundaries in mind, the synthesis paper becomes a useful overview of why the programme exists.
 
-{{AddPaper ../../paper/soma/soma-field-synthesis/soma-field-synthesis.md}}
-
-{{AddPage}}
-
-# Reading A Voyage into Trauma
-
+## A Voyage into Trauma
 *A Voyage into Trauma* is the most personal text in this volume. It translates the formal Soma-Field model into the language of bodily memory, threshold, time, transformation, and music. It is author-written testimony as well as pedagogy. Its force comes from the attempt to describe pre-verbal structural learning without reducing it either to a clinical label or to a vague metaphor.
 
 Read it with care. The author's early medical history is not presented here as population-level evidence. It is the lived origin of a model and a source of constraints on what the model must explain (`interpretive`). The book's distinction between recovery and forward transformation is especially important. If some structures form before the narrative self exists, then the goal cannot always be a return to an untouched original. That is a humane idea, but in clinical terms it remains an `open-hypothesis` until tested with appropriate safeguards.
 
 The value of this paper for a general reader is that it keeps the theory answerable to experience. Equations can become weightless if they never touch the body. This text insists that any field theory of feeling must explain why the body holds what the mind cannot yet say.
 
-{{AddPaper ../../paper/soma/soma-field-book/soma-field-book.md}}
-
-{{AddPage}}
-
-# Reading The Soma-Field
-
+## The Soma-Field
 The third embedded paper, *The Soma-Field: A Wave-Based Model of Emotional Dynamics and Its Clinical Implications*, is the technical centre of the Gateway. It states the field model, the energy landscape, the threshold account, the attractor interpretation of emotional states, and the proposed clinical implications. It is where the popular images of wells, ripples, and thresholds meet the formal machinery.
 
 The safest way to read it is in layers. The Hopfield-style energy landscape is a mathematical model (`derived-under-assumptions`). The claim that emotional states behave like attractors is a modelling proposal with clinical motivation (`open-hypothesis`). The statement that sub-threshold activity can shape behaviour before awareness is a plausible bridge to interoception and affective neuroscience, but it still requires operational tests. The clinical implications are not treatment claims; they are ways the model might guide future research and careful interpretation.
 
 The paper matters because it gives the programme a body. Without it, [T]-Theory would risk becoming only cosmological speculation or formal architecture. With it, the reader can see the central wager: that lived affect has a geometry precise enough to model and humane enough to recognise.
-
-{{AddPaper ../../paper/soma/soma-field-paper/soma-field-paper.md}}
-
-{{AddPage}}
 
 # Conclusion: The Field Is the Territory
 
@@ -423,6 +412,22 @@ Each row of the Evidence Ledger: its labels against the state the Lean model com
 The foundation paper below is included because the Gateway should not end as only an accessible metaphor. It zooms out from the human-scale Soma-Field model to the cross-scale Green's-function architecture: the claim that a common response equation can be instantiated with different substrates, boundary conditions, and scale parameters (`derived-under-assumptions`). Read it as the formal bridge from this introductory volume to the specialist books. Its Lean and cosmological claims should be read with the same discipline used throughout this Gateway: type-level and arithmetic results where checked; physical interpretation under assumptions; cross-scale ontology as an open research programme.
 
 {{AddPaper ../../paper/soma/zoomable-somatic-field/zoomable-somatic-field.md}}
+
+{{AddPage}}
+
+# The Papers {.unnumbered}
+
+The papers the chapter "What the Papers Contribute" introduces, as published, each in its own voice. Their claims are read through this book's evidence labels and its ledger.
+
+{{AddPaper ../../paper/soma/soma-field-synthesis/soma-field-synthesis.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/soma-field-book/soma-field-book.md}}
+
+{{AddPage}}
+
+{{AddPaper ../../paper/soma/soma-field-paper/soma-field-paper.md}}
 
 {{AddPage}}
 
