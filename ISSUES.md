@@ -6618,6 +6618,16 @@ through the certified exp). Numerical (labelled): valleys from the four patterns
 0.5, 3 at 0.8, 4 at 1 and 1.5, 3 at 2; awe's valley = -fear's from 0.5 to 1.2 (tanh odd), not at 1.5. Book:
 Neuroscience "The limbic gain makes the valleys"; FM pointer. Next, if wanted: place the gain cascade in the SHAPES
 census (Onset); which pattern runs to which valley is numerical only.
+REGISTERED (14 Dec 15:31, Copilot, before any run of this protocol; known: the valleys at g = 1 and the one-valley
+theorem below 2/5, nothing about cues). THE FAIR BENCHMARK (CS; the hinge, Neuroscience): every model gets the same
+start, fear's state, and the same cue, half the awe pattern added once (c = awe/2), and its own dynamics only, no gate.
+FB1: the 2020 model (softmax retrieval, beta 8, the four stored patterns), started at fear + c, stays within 1/10 of
+fear in every coordinate for ever (it does not reach awe). FB2: the repaired model at fixed gain 1, started at fear's
+valley centre + c, stays in fear's valley box (radius 1/2) for ever: a valley holds against the cue. FB3 (the hinge):
+the repaired model, started at fear's valley centre, run at gain 3/10 for 1,000 steps (the one-valley theorem then
+puts it within 10^-4 of rest), then given the cue c, then run at gain 1: it enters awe's valley box and stays. Judged by
+certificates where the kernel can carry them (FB1, FB2 by invariant boxes; FB3's last phase by a certified run of
+boxes); a run the kernel cannot finish is reported as numerical only, labelled so.
 
 The order: the books one by one, each correcting its papers; the papers' last boxes (ISS-177, ISS-174); USC's release
 subset (ISS-141: TTLib closed, the SpaceTime clash, the public library, the comments, typed constants; the DSL,
