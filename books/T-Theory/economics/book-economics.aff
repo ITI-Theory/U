@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-economics.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-economics" "[T]-Theory: Economics" document "BOOK-economics"
-  source "books/T-Theory/economics/book-economics.md" frozen "382fde63" blob "b0affe8de0254b3f03f47d233213a8883473acdd"
+  source "books/T-Theory/economics/book-economics.md" frozen "62c886ae" blob "d1f44ce74d3dbd614a4f19356fa2f693dbc46329"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-economics.yaml"
 
   claim E1
@@ -41,21 +41,21 @@ affidavit "ttheory-economics" "[T]-Theory: Economics" document "BOOK-economics"
     disposition "none"
 
   claim E6
-    quote "A mechanism-design translation should ask five questions before drawing any energy diagram. First, what behaviour is intended to be stable? Truthful reporting, efficient matching, cooperation, liquidity provision, entry, innovation, or restraint are different target basins. Second, what deviations are locally profitable? The neighbourhood relation might be unilateral misreporting, bilateral blocking, coalition deviation, withdrawal, collusion, or manipulation of an algorithm. Third, what makes the target basin robust? It may be dominant strategy incentives, repeated-game punishment, reputation, verification, collateral, or legal sanction. Fourth, what undesirable basins remain? Fifth, who bears the cost of making the desired basin deep? `interpretive`" lines [363] kind internalCount
+    quote "A mechanism-design translation should ask five questions before drawing any energy diagram. First, what behaviour is intended to be stable? Truthful reporting, efficient matching, cooperation, liquidity provision, entry, innovation, or restraint are different target basins. Second, what deviations are locally profitable? The neighbourhood relation might be unilateral misreporting, bilateral blocking, coalition deviation, withdrawal, collusion, or manipulation of an algorithm. Third, what makes the target basin robust? It may be dominant strategy incentives, repeated-game punishment, reputation, verification, collateral, or legal sanction. Fourth, what undesirable basins remain? Fifth, who bears the cost of making the desired basin deep? `interpretive`" lines [372] kind internalCount
     finding "the mechanism-design translation says to ask five landscape questions"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "5"]
     disposition "none"
 
   claim E7
-    quote "The strongest immediate research path is theorem-first. Formalise the Nash--Hopfield claim for finite exact potential games. State the profile neighbourhood. Prove local equivalence. Extend to weighted and ordinal potential games with appropriate weakening. Give counterexamples: matching pennies, rock--paper--scissors, and games with antisymmetric payoff components. Then connect stochastic best-response dynamics to Gibbs-like stationary distributions where standard assumptions allow. This would turn the anchor slogan into a mathematical contribution. `open-hypothesis`" lines [465, 467, 469, 471] kind internalCount
+    quote "The strongest immediate research path is theorem-first. Formalise the Nash--Hopfield claim for finite exact potential games. State the profile neighbourhood. Prove local equivalence. Extend to weighted and ordinal potential games with appropriate weakening. Give counterexamples: matching pennies, rock--paper--scissors, and games with antisymmetric payoff components. Then connect stochastic best-response dynamics to Gibbs-like stationary distributions where standard assumptions allow. This would turn the anchor slogan into a mathematical contribution. `open-hypothesis`" lines [474, 476, 478, 480] kind internalCount
     finding "the conclusion gives four research paths: theorem-first, experiment-first, market-data-first, and mechanism-first"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "4"]
     disposition "none"
 
   claim E8
-    quote "A careful validation ladder would have five rungs. Rung one is formal: prove the exact potential-game correspondence and publish counterexamples. Rung two is computational: simulate known landscapes and show that the proposed estimators recover basin structure, barriers, and transition probabilities. Rung three is laboratory: test equilibrium selection and switching in controlled games. Rung four is institutional: apply the model to observed rule changes or market microstructure with pre-registered predictions. Rung five is comparative: show that the field model outperforms established economic baselines in a domain where the extra complexity is justified. `open-hypothesis`" lines [497] kind internalCount
+    quote "A careful validation ladder would have five rungs. Rung one is formal: prove the exact potential-game correspondence and publish counterexamples. Rung two is computational: simulate known landscapes and show that the proposed estimators recover basin structure, barriers, and transition probabilities. Rung three is laboratory: test equilibrium selection and switching in controlled games. Rung four is institutional: apply the model to observed rule changes or market microstructure with pre-registered predictions. Rung five is comparative: show that the field model outperforms established economic baselines in a domain where the extra complexity is justified. `open-hypothesis`" lines [506] kind internalCount
     finding "the validation ladder states five rungs: formal, computational, laboratory, institutional, and comparative"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "5"]
