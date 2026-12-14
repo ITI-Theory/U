@@ -15710,6 +15710,17 @@ as for every document. One book first, read by the author, then the rest.
       books/T-Theory/economics/precursors.py writes TTLib/Books/Economics/Precursors.lean; judge PrecursorsJudge.lean.
       (14 Dec 04:0x, Copilot) Judged: 196 events. P1 HOLDS (168, 86%); P2 REFUTED (104, 53%). Turbulence, not slowing
       down. Book: two paragraphs in "The stylised facts, checked".
+      REGISTERED (14 Dec 07:0x, Copilot, after P1-P2 and because of them; no correlation computed). Economics, the
+      correlation-length signature (the book: "distant assets move together"). Same 20 stocks, daily log returns on
+      the dates common to all; the equal-weight index (mean of each stock's price relative to its first common close).
+      Events: a day the index closes at least 20% below its highest close of the previous 60 trading days, the first
+      of an episode (none in the 250 days before). Precursor window: the 60 days ending 20 days before the event.
+      Baseline: the 60-day windows stepping 20 days that end at least 250 days from any event. K1: the precursor's
+      mean pairwise correlation of the 20 stocks' returns exceeds the baseline median in at least two thirds of
+      events. K2: so the largest eigenvalue's share of the correlation matrix (lambda_1 / 20). Few events are
+      expected (market-wide falls), so the rule is weak; and correlation rises with turbulence, so a hold is not
+      specific to criticality. economics/correlation_precursor.py writes TTLib/Books/Economics/CorrelationPrecursor.lean;
+      judged in PrecursorsJudge.lean.
 - [ ] Psychiatry and ASD, the kick-off (13 Dec 21:5x, the author). Test 1, double empathy: synchrony set by the pair's
       match, not either person's diagnosis; on an open dataset of interpersonal timing or synchrony with matched and
       mixed pairs (OpenNeuro, OSF; the licence checked before use); if none, the mechanism in the ballroom model
