@@ -16174,6 +16174,11 @@ as for every document. One book first, read by the author, then the rest.
       and falls with H among countries with H > 50% (Spearman < 0); both needed.
       M3 (risky): Spearman(H, income poverty) > 0.7.
       Python reads the table into TTLib/Books/PPE/Poverty.lean; Lean judges (PovertyJudge.lean).
+      Data: 2025 global MPI Table 1 (UNDP/OPHI, 2025_gMPI_Table1and2.xlsx), 109 countries, surveys 2013-2024; income
+      at PPP $3.00 a day, 93 countries with both. No deviation. Judged (15 Dec 00:0x, PovertyJudge.lean, kernel; blind):
+      M1 HOLDS (rho ~0.94, 109); M2 HOLDS (~0.85 on 64 below 20%, ~-0.57 on 21 above 50%; median vulnerable share
+      peaks ~22% at H 35-50%); M3 HOLDS (~0.82, 93; yet 30 of 93 differ by >15 points, 21 with MPI above income).
+      Book: "Poverty as a basin".
 - [ ] PPE: CONDITIONAL COOPERATION AS A CONTRACTION, REGISTERED (14 Dec 22:5x, Copilot, before any response slope is
       computed; H-AL's PPE expert review, q3: Fischbacher, Gaechter and Fehr 2001's conditional cooperators). The
       model: a linear response s' = a + b s with 0 <= b < 1 is a contraction to one fixed point (one basin; proved in the
