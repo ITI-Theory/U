@@ -21,7 +21,7 @@ opaque obs : Int × Int × Int
 
 /-- The record, as the script wrote it. -/
 class Recorded : Prop where
-  rec : obs = (EsmCapture.bc, EsmCapture.meanRun, EsmCapture.surrogate95)
+  values : obs = (EsmCapture.bc, EsmCapture.meanRun, EsmCapture.surrogate95)
 
 def cWC1 : Claim where
   id := "ClinicalPsychology.wc1-mood-basins"
@@ -30,7 +30,7 @@ def cWC1 : Claim where
   statement := ∀ [Recorded], 555 < obs.1
   denial := ∀ [Recorded], ¬ 555 < obs.1
 
-instance : Refutation cWC1 := .ofDenial fun {h} => by rw [h.rec]; decide
+instance : Refutation cWC1 := .ofDenial fun {h} => by rw [h.values]; decide
 
 def cWC2 : Claim where
   id := "ClinicalPsychology.wc2-capture-beyond-ar1"
@@ -39,6 +39,6 @@ def cWC2 : Claim where
   statement := ∀ [Recorded], obs.2.2 < obs.2.1
   denial := ∀ [Recorded], ¬ obs.2.2 < obs.2.1
 
-instance : Refutation cWC2 := .ofDenial fun {h} => by rw [h.rec]; decide
+instance : Refutation cWC2 := .ofDenial fun {h} => by rw [h.values]; decide
 
 end TTLib.Books.ClinicalPsychology.EsmCaptureJudge
