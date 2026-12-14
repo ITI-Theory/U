@@ -1,0 +1,161 @@
+/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Order.Monotone.Basic
+
+/-!
+# Shapes: what the theories have in common (ISS-141, SHAPES)
+
+The books' theories were written one at a time, each its own module. Several share a shape, and a theorem proved once
+on the shape holds in every discipline that has it. Three shapes, each with its shared theorems:
+
+* `Tipping`: a share `q` of a population uses B; B's advantage `gap q` is negative below a threshold strictly inside
+  (0, 1) and positive above it. Both ends are basins, the threshold is the only crossing, and a minority at or below it
+  never makes switching pay (`Tipping.tolerates`: how a population rides out a minority of bad actors).
+* `Deepening`: two pulls on the same quantity with a common centre; the deeper one pulls further from the centre on
+  both sides (memory, group size, punishment). Deepenings chain.
+* `MonotoneAlong`: a response that never falls as a measure rises (a ladder, a sentencing scale, a hierarchy of
+  states, a barrier's price). Equal measure then gives equal response (`MonotoneAlong.eq_of_eq`: proportionality's
+  parity, in any discipline), and re-scaling the response monotonically keeps the shape (`MonotoneAlong.comp`).
+* `ExactPotential`: every unilateral change of a player's payoff is the same change of one potential (the Economics
+  volume's `potential-game` equation). A profile is a Nash equilibrium exactly when no single player's move raises the
+  potential (`ExactPotential.nash_iff`): equilibria are the potential's local maxima under single moves, the Hopfield
+  energy's fixed points under single flips.
+
+Which theories have which shape is `TTLib.Theories.Shapes`; the census is `TTLib/Tools/ShapesCensus.lean`.
+-/
+
+namespace TTLib.Shapes
+
+/-! ## Tipping -/
+
+/-- A tipping point: B's advantage `gap q` at share `q` is negative below `threshold` and positive above it, the
+threshold strictly between 0 and 1. -/
+structure Tipping (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K] where
+  gap : K → K
+  threshold : K
+  pos : 0 < threshold
+  lt_one : threshold < 1
+  gap_pos_iff : ∀ q, 0 < gap q ↔ threshold < q
+  gap_neg_iff : ∀ q, gap q < 0 ↔ q < threshold
+
+namespace Tipping
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (t : Tipping K)
+
+/-- Nobody using B: staying with A pays strictly. -/
+theorem basin_zero : t.gap 0 < 0 := (t.gap_neg_iff 0).2 t.pos
+
+/-- Everybody using B: B pays strictly. Two basins. -/
+theorem basin_one : 0 < t.gap 1 := (t.gap_pos_iff 1).2 t.lt_one
+
+/-- The threshold is the only share at which neither pays more. -/
+theorem crossing_unique {q : K} (h : t.gap q = 0) : q = t.threshold := by
+  rcases lt_trichotomy q t.threshold with hq | hq | hq
+  · exact absurd ((t.gap_neg_iff q).2 hq) (by rw [h]; exact lt_irrefl 0)
+  · exact hq
+  · exact absurd ((t.gap_pos_iff q).2 hq) (by rw [h]; exact lt_irrefl 0)
+
+/-- Tolerance: a minority at or below the threshold never makes switching pay. -/
+theorem tolerates {q : K} (h : q ≤ t.threshold) : ¬ 0 < t.gap q :=
+  fun hp => absurd ((t.gap_pos_iff q).1 hp) (not_lt.2 h)
+
+end Tipping
+
+/-! ## Deepening -/
+
+/-- `deep` pulls further from `centre` than `shallow` does, on both sides, within `(lo, hi)`. -/
+structure Deepening (K : Type*) [LinearOrder K] where
+  shallow : K → K
+  deep : K → K
+  centre : K
+  lo : K
+  hi : K
+  below : ∀ c, lo < c → c < centre → deep c < shallow c
+  above : ∀ c, centre < c → c < hi → shallow c < deep c
+
+/-- Deepenings chain: if `e` deepens what `d` deepened to, then `e` deepens `d`'s start. -/
+def Deepening.trans {K : Type*} [LinearOrder K] (d e : Deepening K) (h : e.shallow = d.deep)
+    (hc : e.centre = d.centre) (hl : e.lo = d.lo) (hh : e.hi = d.hi) : Deepening K where
+  shallow := d.shallow
+  deep := e.deep
+  centre := d.centre
+  lo := d.lo
+  hi := d.hi
+  below c h1 h2 := by
+    have := e.below c (hl ▸ h1) (hc ▸ h2)
+    rw [h] at this
+    exact this.trans (d.below c h1 h2)
+  above c h1 h2 := by
+    have := e.above c (hc ▸ h1) (hh ▸ h2)
+    rw [h] at this
+    exact (d.above c h1 h2).trans this
+
+/-! ## Monotone along a measure -/
+
+/-- The response `f` never falls as the measure `μ` rises. -/
+def MonotoneAlong {α β γ : Type*} [Preorder β] [Preorder γ] (μ : α → β) (f : α → γ) : Prop :=
+  ∀ a b, μ a ≤ μ b → f a ≤ f b
+
+/-- The response `f` never rises as the measure `μ` rises. -/
+def AntitoneAlong {α β γ : Type*} [Preorder β] [Preorder γ] (μ : α → β) (f : α → γ) : Prop :=
+  ∀ a b, μ a ≤ μ b → f b ≤ f a
+
+namespace MonotoneAlong
+
+variable {α β γ δ : Type*} [Preorder β]
+
+/-- Parity: equal measure, equal response. -/
+theorem eq_of_eq [PartialOrder γ] {μ : α → β} {f : α → γ} (h : MonotoneAlong μ f) {a b : α} (e : μ a = μ b) :
+    f a = f b :=
+  le_antisymm (h a b e.le) (h b a e.ge)
+
+/-- Re-scaling the response by a monotone map keeps the shape. -/
+theorem comp [Preorder γ] [Preorder δ] {μ : α → β} {f : α → γ} {g : γ → δ} (h : MonotoneAlong μ f)
+    (hg : Monotone g) : MonotoneAlong μ (g ∘ f) :=
+  fun a b e => hg (h a b e)
+
+/-- Along the identity it is Mathlib's `Monotone`. -/
+theorem iff_monotone [Preorder γ] {f : β → γ} : MonotoneAlong id f ↔ Monotone f :=
+  ⟨fun h a b e => h a b e, fun h a b e => h e⟩
+
+end MonotoneAlong
+
+/-- Parity for the reversed shape: equal measure, equal response. -/
+theorem AntitoneAlong.eq_of_eq {α β γ : Type*} [Preorder β] [PartialOrder γ] {μ : α → β} {f : α → γ}
+    (h : AntitoneAlong μ f) {a b : α} (e : μ a = μ b) : f a = f b :=
+  le_antisymm (h b a e.ge) (h a b e.le)
+
+/-! ## Exact potential -/
+
+/-- An exact potential game: every unilateral change of a player's payoff is the same change of one potential. -/
+def ExactPotential {ι : Type*} [DecidableEq ι] {A : ι → Type*} {K : Type*} [AddCommGroup K]
+    (u : ι → (∀ i, A i) → K) (Φ : (∀ i, A i) → K) : Prop :=
+  ∀ i (s : ∀ i, A i) (a : A i), u i (Function.update s i a) - u i s = Φ (Function.update s i a) - Φ s
+
+/-- No player gains by deviating alone. -/
+def IsNash {ι : Type*} [DecidableEq ι] {A : ι → Type*} {K : Type*} [LE K] (u : ι → (∀ i, A i) → K)
+    (s : ∀ i, A i) : Prop :=
+  ∀ i (a : A i), u i (Function.update s i a) ≤ u i s
+
+/-- In an exact potential game, a profile is a Nash equilibrium exactly when no single move raises the potential. -/
+theorem ExactPotential.nash_iff {ι : Type*} [DecidableEq ι] {A : ι → Type*} {K : Type*} [AddCommGroup K]
+    [PartialOrder K] [IsOrderedAddMonoid K] {u : ι → (∀ i, A i) → K} {Φ : (∀ i, A i) → K}
+    (h : ExactPotential u Φ) (s : ∀ i, A i) :
+    IsNash u s ↔ ∀ i (a : A i), Φ (Function.update s i a) ≤ Φ s := by
+  constructor
+  · intro hn i a
+    have e := h i s a
+    have := sub_nonpos.2 (hn i a)
+    rw [e] at this
+    exact sub_nonpos.1 this
+  · intro hm i a
+    have e := h i s a
+    have := sub_nonpos.2 (hm i a)
+    rw [← e] at this
+    exact sub_nonpos.1 this
+
+end TTLib.Shapes

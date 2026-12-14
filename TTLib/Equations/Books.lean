@@ -3,6 +3,7 @@ Copyright (c) 2026 Alistair Johnson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
+import TTLib.Core.Shapes
 import TTLib.Core.Equation
 
 /-!
@@ -128,6 +129,7 @@ def eqPotentialGame : Equation where
     ⟨"s_{-i}", "the other players' strategies", ""⟩, ⟨"\\Phi", "the potential", ""⟩]
   prose := "Every unilateral change of payoff is the same change of one potential: no move raises a payoff exactly when none raises $\\Phi$."
   sources := [.document "C2-book-15"]
+  lean := [``TTLib.Shapes.ExactPotential, ``TTLib.Shapes.ExactPotential.nash_iff]
 
 def eqQuantumHopfield : Equation where
   id := "quantum-hopfield"

@@ -420,7 +420,8 @@
   "Every unilateral change of payoff is the same change of one potential: no move raises a payoff exactly when none raises $\\Phi$.",
   "name": "An exact potential game",
   "levels": [],
-  "lean": [],
+  "lean":
+  ["TTLib.Shapes.ExactPotential", "TTLib.Shapes.ExactPotential.nash_iff"],
   "id": "potential-game",
   "family": "game",
   "difference": "",
