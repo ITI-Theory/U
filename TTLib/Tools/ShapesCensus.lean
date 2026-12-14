@@ -36,9 +36,9 @@ inductive Shape
   | deepening
   | monotoneAlong
   | exactPotential
-  /-- Not yet a shape in `Core.Shapes`: a stable state losing stability as a parameter crosses a bound. -/
+  /-- A stable state losing stability as a parameter crosses a bound (a shape since 14 Dec 11:3x). -/
   | onset
-  /-- Not yet a shape: two outcomes under the same rule, chosen by history (a fold). -/
+  /-- Two outcomes under the same rule, chosen by history (a shape since 14 Dec 11:3x). -/
   | hysteresis
   deriving Repr, DecidableEq
 
@@ -75,11 +75,19 @@ def placed : List Placed :=
       ∀ g : Conventions.Game, ExactPotential (fun _ : Fin 2 => Shapes.coordination g) (Shapes.coordination g) ∧
         IsNash (fun _ : Fin 2 => Shapes.coordination g) (fun _ => false) ∧
         IsNash (fun _ : Fin 2 => Shapes.coordination g) (fun _ => true),
-      fun g => ⟨Shapes.coordination_potential g, Shapes.coordination_two_equilibria g⟩⟩]
+      fun g => ⟨Shapes.coordination_potential g, Shapes.coordination_two_equilibria g⟩⟩,
+   ⟨"Complex Systems' ring (optimal velocity)", .onset, "the phantom jam's margin changes sign at V' = a/(2c2)",
+      ∀ (a c2 : ℝ) (ha : 0 < a) (hc : 0 < c2), (Shapes.ovRing a c2 ha hc).margin ((Shapes.ovRing a c2 ha hc).critical) = 0,
+      fun a c2 ha hc => (Shapes.ovRing a c2 ha hc).margin_critical⟩,
+   ⟨"Locking (Adler)", .onset, "an oscillator locks exactly when its detuning is within the coupling",
+      ∀ Δ K : ℝ, 0 < K → ((∃ φ, Δ - K * Real.sin φ = 0) ↔ ¬ 0 < (Shapes.locking K).margin |Δ|),
+      Shapes.locks_iff_margin⟩,
+   ⟨"Complex Systems' single file (stop and restart)", .hysteresis, "the walkers' relay: an 8 mm window, history decides",
+      Shapes.walkers.stable (442 / 1000) false ∧ Shapes.walkers.stable (442 / 1000) true, Shapes.walkers_bistable⟩]
 
 /-- Checked against every shape, placed under none. -/
 def checked : List (String × String) :=
-  [("RingStability", "an onset (the FVD and delayed-ring boundaries are proved), but onset is not yet a shape"),
+  [("RingStability", "its boundary equalities (FVD, the delayed ring); the optimal-velocity margin is placed as an onset"),
    ("SocialChoice", "aggregation: no threshold, no ordering of a response along a measure"),
    ("Mechanism", "dominance of truthful bidding: a comparison of payoffs, none of the shapes"),
    ("DecidableStats", "tooling for the judges, not a theory")]
@@ -87,17 +95,18 @@ def checked : List (String × String) :=
 /-- Results in the books with a shape and no Lean theory behind them. -/
 def gaps : List (String × Shape × String) :=
   [("Complex Systems", .hysteresis, "the flock: no share of disruptors to 30% breaks an aligned flock, and at every \
-      share an aligned start stays ordered and a disordered one does not (A1 refuted, A2 holds): tolerance by history"),
+      share an aligned start stays ordered and a disordered one does not (A1 refuted, A2 holds): tolerance by history; \
+      the shape exists, the flock has no Lean model"),
    ("Complex Systems", .tipping, "the flock: 4% committed restore a fragmented flock (R1 holds)"),
    ("Social Science", .tipping, "Centola's groups tip at 25% committed, not at 21% (L1-L3)"),
    ("Social Science", .deepening, "the naming game's threshold rises with memory, 4% to 29% (C1-C3); only the \
       per-agent pull is proved (memory15), not the threshold's rise"),
    ("PPE", .deepening, "punishment deepens the cooperative basin of groups of four (G1-G3)"),
    ("PPE", .tipping, "the threshold public goods game's two basins (T1)"),
-   ("Complex Systems", .onset, "the phantom jam: a ring mode grows iff 2 V'(h) cos^2(theta/2) > a"),
    ("Computer Science", .onset, "the Hopfield network's retrieval cliff near load 0.14"),
    ("Neuroscience", .onset, "the corticothalamic loop's alpha pole; the memory fold's band (4d-4f)"),
-   ("Psychiatry and ASD, Music and Arts", .onset, "the Arnold tongue: locking iff detuning within the coupling's range")]
+   ("Psychiatry and ASD, Music and Arts", .onset, "the Arnold tongue's width from the oscillator's quality factor \
+      (Adler's rule, omega0/2Q times the pull): the locking condition is placed (Locking), the width formula is not")]
 
 /-- Theorems restating Mathlib or a shape's theorem. -/
 def restated : List (String × String) :=
@@ -175,7 +184,7 @@ def candidates : List Candidate :=
 
 #guard candidates.length == 30
 
-/-- The candidates whose literature shows a shape the library does not yet have (onset or hysteresis). -/
+/-- The candidates whose literature shows onset or hysteresis, the shapes added on 14 Dec. -/
 def needNewShape : List Candidate :=
   candidates.filter fun c => c.shapes.any fun s => s.1 == .onset || s.1 == .hysteresis
 
@@ -207,7 +216,7 @@ def byFamily : List (String × Nat × Nat) :=
   for (b, s, r) in gaps do IO.println s!"  {b} : {repr s} : {r}"
   IO.println s!"restated: {restated.length}"
   for (t, r) in restated do IO.println s!"  {t} = {r}"
-  IO.println s!"candidates needing onset or hysteresis: {needNewShape.length} of {candidates.length}"
+  IO.println s!"candidates showing onset or hysteresis (shapes added 14 Dec): {needNewShape.length} of {candidates.length}"
   IO.println s!"candidates, ranked (shapes + data):"
   for c in ranked do IO.println s!"  {c.score}  {c.domain}: {c.shapes.length} shapes, {repr c.data}"
   IO.println s!"equations: {held.length} of {own.length} of the programme's own held in Lean"

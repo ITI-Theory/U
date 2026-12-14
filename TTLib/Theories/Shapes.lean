@@ -11,6 +11,8 @@ import TTLib.Theories.Conventions
 import TTLib.Theories.Polyvagal
 import TTLib.Theories.Proportionality
 import TTLib.Theories.EquityDefaultSwap
+import TTLib.Theories.Locking
+import Mathlib.Tactic.Positivity
 
 /-!
 # The theories' shapes (ISS-141, SHAPES)
@@ -26,6 +28,10 @@ from the shape for free. Proved here, from each module's own theorems:
   theorems are the shape's `eq_of_eq` and `comp`.
 * Lewis's game between two players is an `ExactPotential` game (its potential the common payoff); both conventions are
   equilibria because neither is raised by one player's move: the Economics volume's potential-game equation, held.
+* Onsets: the optimal-velocity ring (the phantom jam) in the speed function's slope, and Adler's locking (the Arnold
+  tongue) in the detuning.
+* Hysteresis: a walker's stop and restart (the single file's Y test), a relay with a window between the stopping and
+  restarting gaps; the measured window is 8 mm.
 * The EDS's chance of paying is `Monotone` in the barrier and its premium leg `Antitone`; the universal ladder is
   `Monotone` (strictly).
 -/
@@ -148,6 +154,63 @@ theorem coordination_two_equilibria (g : Conventions.Game) :
   · intro i a
     fin_cases i <;> cases a <;> simp [coordination, Function.update, g.ha.le, g.hb.le]
 
+/-! ## Onset -/
+
+/-- The optimal-velocity ring's longest mode (the phantom jam): with `c2 = cos²(π/N) > 0` and sensitivity `a > 0`,
+its margin `2 V' c2 - a` changes sign at `V' = a / (2 c2)`. That the margin's sign is the mode's growth is Bando's
+linear analysis (the Complex Systems volume); the shape here is the margin's. -/
+noncomputable def ovRing (a c2 : ℝ) (ha : 0 < a) (hc : 0 < c2) : Onset ℝ ℝ where
+  margin v := 2 * v * c2 - a
+  critical := a / (2 * c2)
+  neg_iff v := by
+    have h2 : (0 : ℝ) < 2 * c2 := by positivity
+    rw [sub_neg, lt_div_iff₀ h2, show v * (2 * c2) = 2 * v * c2 by ring]
+  pos_iff v := by
+    have h2 : (0 : ℝ) < 2 * c2 := by positivity
+    rw [sub_pos, div_lt_iff₀ h2, show v * (2 * c2) = 2 * v * c2 by ring]
+
+/-- Locking as an onset: with coupling `K`, the margin `d - K` of a detuning of size `d` is negative exactly while the
+oscillator can lock. -/
+def locking (K : ℝ) : Onset ℝ ℝ where
+  margin d := d - K
+  critical := K
+  neg_iff _ := sub_neg
+  pos_iff _ := sub_pos
+
+/-- An oscillator with coupling `K > 0` locks exactly when its detuning's margin is not positive. -/
+theorem locks_iff_margin (Δ K : ℝ) (hK : 0 < K) :
+    (∃ φ, Δ - K * Real.sin φ = 0) ↔ ¬ 0 < (locking K).margin |Δ| := by
+  rw [Locking.adler_locks Δ K hK]
+  show |Δ| ≤ K ↔ ¬ 0 < |Δ| - K
+  rw [sub_pos, not_lt]
+
+/-! ## Hysteresis -/
+
+/-- A walker's stop and restart (the Complex Systems volume's Y test): standing (`false`) is kept while the gap is
+below the restarting gap; walking (`true`) is kept while it is above the stopping gap. -/
+def relayStable (dStop dRestart g : ℝ) : Bool → Prop
+  | false => g < dRestart
+  | true => dStop < g
+
+/-- The relay is hysteresis whenever the restarting gap exceeds the stopping gap. -/
+def relay (dStop dRestart : ℝ) (h : dStop < dRestart) : Hysteresis ℝ Bool where
+  stable := relayStable dStop dRestart
+  low := false
+  high := true
+  distinct := by decide
+  lower := dStop
+  upper := dRestart
+  window := h
+  low_iff _ := Iff.rfl
+  high_iff _ := Iff.rfl
+
+/-- The walkers measured: they stand at a gap of 0.438 m and move off at 0.446 m, a window of 8 mm. -/
+noncomputable def walkers : Hysteresis ℝ Bool := relay (438 / 1000) (446 / 1000) (by norm_num)
+
+/-- Within those 8 mm both standing and walking persist: history decides. -/
+theorem walkers_bistable : walkers.stable (442 / 1000) false ∧ walkers.stable (442 / 1000) true :=
+  walkers.bistable (by norm_num [walkers, relay]) (by norm_num [walkers, relay])
+
 /-! ## The claims (the Formal Mathematics volume, "The library reading itself") -/
 
 def cTolerance : Claim where
@@ -185,6 +248,22 @@ def cPotential : Claim where
 
 instance : Witness cPotential := .of fun g => ⟨coordination_potential g, coordination_two_equilibria g⟩
 
-def claims : List Claim := [cTolerance, cMemoryChain, cPolyvagalParity, cPotential]
+def cLocksOnset : Claim where
+  id := "Shapes.locking-onset"
+  text := "Locking is an onset: an oscillator with coupling K locks exactly when its detuning's margin |Δ| - K is not \
+    positive (Adler's theorem, placed under the shape)."
+  statement := ∀ Δ K : ℝ, 0 < K → ((∃ φ, Δ - K * Real.sin φ = 0) ↔ ¬ 0 < (locking K).margin |Δ|)
+
+instance : Witness cLocksOnset := .of locks_iff_margin
+
+def cWalkersWindow : Claim where
+  id := "Shapes.walkers-hysteresis"
+  text := "A walker's stop and restart is hysteresis: inside the measured window (0.438 to 0.446 m) both standing and \
+    walking persist and history decides; outside it only one does."
+  statement := walkers.stable (442 / 1000) false ∧ walkers.stable (442 / 1000) true
+
+instance : Witness cWalkersWindow := .of walkers_bistable
+
+def claims : List Claim := [cTolerance, cMemoryChain, cPolyvagalParity, cPotential, cLocksOnset, cWalkersWindow]
 
 end TTLib.Theories.Shapes

@@ -216,7 +216,10 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Theories.Shapes.cTolerance),
    ([kernelVerified], Theories.Shapes.cMemoryChain),
    ([kernelVerified], Theories.Shapes.cPolyvagalParity),
-   ([kernelVerified], Theories.Shapes.cPotential)]
+   ([kernelVerified], Theories.Shapes.cPotential),
+   ([kernelVerified], Theories.Locking.cAdler),
+   ([kernelVerified], Theories.Shapes.cLocksOnset),
+   ([kernelVerified], Theories.Shapes.cWalkersWindow)]
 
 #labels ledger
 

@@ -158,4 +158,74 @@ theorem ExactPotential.nash_iff {ι : Type*} [DecidableEq ι] {A : ι → Type*}
     rw [← e] at this
     exact sub_nonpos.1 this
 
+/-! ## Onset -/
+
+/-- An onset: the margin is negative (stable) below `critical` and positive (unstable) above it. -/
+structure Onset (P K : Type*) [LinearOrder P] [LinearOrder K] [Zero K] where
+  margin : P → K
+  critical : P
+  neg_iff : ∀ p, margin p < 0 ↔ p < critical
+  pos_iff : ∀ p, 0 < margin p ↔ critical < p
+
+namespace Onset
+
+variable {P K : Type*} [LinearOrder P] [LinearOrder K] [Zero K] (o : Onset P K)
+
+/-- At the critical parameter the margin is exactly zero. -/
+theorem margin_critical : o.margin o.critical = 0 :=
+  le_antisymm (not_lt.1 fun h => lt_irrefl _ ((o.pos_iff _).1 h))
+    (not_lt.1 fun h => lt_irrefl _ ((o.neg_iff _).1 h))
+
+/-- The critical parameter is the only one at which the margin vanishes. -/
+theorem crossing_unique {p : P} (h : o.margin p = 0) : p = o.critical := by
+  rcases lt_trichotomy p o.critical with hp | hp | hp
+  · exact absurd ((o.neg_iff p).2 hp) (by rw [h]; exact lt_irrefl 0)
+  · exact hp
+  · exact absurd ((o.pos_iff p).2 hp) (by rw [h]; exact lt_irrefl 0)
+
+/-- Stable at and below the critical parameter. -/
+theorem not_unstable {p : P} (h : p ≤ o.critical) : ¬ 0 < o.margin p :=
+  fun hp => absurd ((o.pos_iff p).1 hp) (not_lt.2 h)
+
+end Onset
+
+/-- A tipping point is an onset in the share. -/
+def Tipping.toOnset {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (t : Tipping K) : Onset K K where
+  margin := t.gap
+  critical := t.threshold
+  neg_iff := t.gap_neg_iff
+  pos_iff := t.gap_pos_iff
+
+/-! ## Hysteresis -/
+
+/-- Two outcomes: `low` stable below `upper`, `high` stable above `lower`, with `lower < upper`. -/
+structure Hysteresis (P S : Type*) [LinearOrder P] where
+  stable : P → S → Prop
+  low : S
+  high : S
+  distinct : low ≠ high
+  lower : P
+  upper : P
+  window : lower < upper
+  low_iff : ∀ p, stable p low ↔ p < upper
+  high_iff : ∀ p, stable p high ↔ lower < p
+
+namespace Hysteresis
+
+variable {P S : Type*} [LinearOrder P] (h : Hysteresis P S)
+
+/-- Inside the window both outcomes are stable: which one holds is decided by history. -/
+theorem bistable {p : P} (h1 : h.lower < p) (h2 : p < h.upper) : h.stable p h.low ∧ h.stable p h.high :=
+  ⟨(h.low_iff p).2 h2, (h.high_iff p).2 h1⟩
+
+/-- At or below the window's lower edge only `low` is stable. -/
+theorem only_low {p : P} (hp : p ≤ h.lower) : h.stable p h.low ∧ ¬ h.stable p h.high :=
+  ⟨(h.low_iff p).2 (lt_of_le_of_lt hp h.window), fun hs => absurd ((h.high_iff p).1 hs) (not_lt.2 hp)⟩
+
+/-- At or above the upper edge only `high` is stable. -/
+theorem only_high {p : P} (hp : h.upper ≤ p) : ¬ h.stable p h.low ∧ h.stable p h.high :=
+  ⟨fun hs => absurd ((h.low_iff p).1 hs) (not_lt.2 hp), (h.high_iff p).2 (lt_of_lt_of_le h.window hp)⟩
+
+end Hysteresis
+
 end TTLib.Shapes

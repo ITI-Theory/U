@@ -11228,6 +11228,11 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       hints made a standing rule set for the shapes; the ten placements re-run with the rule set alone; the score
       recorded. (9) All 81 of the programme's own equations held in Lean (each `lean` field naming a declaration that
       states it), in batches by family, the census's #guard rising to 81; a day's work or more, after (6)-(8).
+      (14 Dec 11:4x, Copilot) (6) DONE: Core/Shapes gains Onset (margin_critical, crossing_unique; Tipping.toOnset)
+      and Hysteresis (bistable, only_low, only_high). Theories/Locking.lean: Adler's theorem, proved (locks iff |Δ| <= K).
+      Placed: the optimal-velocity ring's margin and locking (onsets), the walkers' stop/restart relay (hysteresis,
+      8 mm window). Census: 10 placements of 8 theories under 6 shapes; gaps 9 (the flock's fold still has no Lean
+      model; the Arnold tongue's width formula not placed). FM chapter and Gateway "Where next" updated.
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — CLOSED
 {{Tags area.app, area.sherlock, area.theory}}
 {{Fields date.created=2026-11-28, date.start=2026-11-28, date.end=2026-12-09, epic=ISS-132-big-bang}}
