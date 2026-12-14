@@ -16509,6 +16509,14 @@ in real time in the browser. Steps, each its own commit and verdict:
       (the reticular gain fits to zero), G_srs -0.44, alpha 191, beta 1108, t0 75.5 ms; stable. Peak 9.79 Hz in IQR
       9.05-10.62 (F4 HOLDS). Line memory 96 ms vs IQR 179-342 (F1 REFUTED); slope 0.838 vs 0.852-1.369 (F2 REFUTED,
       narrowly; was 0.48); DFA 0.587 vs 0.679-0.813 (F3 REFUTED). The brevity is the model's, not the population's.
+      REGISTERED (14 Dec 06:1x, Copilot, after F1-F4 and because of them; nothing computed). Is it the fit? The loop is
+      fitted to log power over 1-40 Hz, which weighs the narrow alpha peak little. Per recording (the 42 Sheffield with
+      a peak, Oz/O1/O2 in uV; the 30 EEGMMIDB at Oz/O1, as eeg_corticothalamic.main): Welch 4 s; ct.fit on 1-40 Hz; the
+      alpha FWHM by ct.measured on the measured spectrum and on the fitted spectrum (10^(log_shape + offset), the fit's
+      own offset) on the same frequency grid (1-40 Hz). L1: the fitted FWHM exceeds the measured in at least two thirds
+      of the Sheffield recordings. L2: so in the EEGMMIDB. L3: the Sheffield median ratio fitted/measured is at least
+      1.5. If they hold, the brevity is the fit's loss, and a peak-weighted fit is the next step.
+      neuroscience/loop_linewidth.py writes TTLib/Books/Neuroscience/LoopLinewidth.lean; judged in LoopLinewidthJudge.lean.
       REGISTERED (14 Dec 03:0x, Copilot, after 4e and because of it). Step 4f, the finer fold: 4d's code and rules
       (vertex-mean parcels), the fold remeshed by the same ACVD steps to 4,096 vertices (256 parcels, cached
       bld/workingmodel/fold-memory-4096.npz), dt by the same rule; kappa in {8, 10, 12, 14, 16}. F1: at two or more
