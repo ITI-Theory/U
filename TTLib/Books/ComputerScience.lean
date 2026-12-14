@@ -264,7 +264,8 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Theories.AttentionTemperature.cNT2),
    ([kernelVerified], Theories.AttentionTemperature.cNT3),
    ([kernelVerified], Theories.AttentionTemperature.cNT4),
-   ([kernelVerified], Theories.AttentionTemperature.cNT5)]
+   ([kernelVerified], Theories.AttentionTemperature.cNT5),
+   ([kernelVerified], Theories.AttentionTemperature.cAllFour)]
 
 #labels ledger
 

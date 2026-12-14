@@ -160,6 +160,59 @@ def cNT5 : Claim where
 
 instance : Witness cNT5 := .of nost_leaves_at_nine_halves
 
+/-! ## The rule on all four patterns (registered as AW1-AW2, EN1-EN2): the general form -/
+
+/-- Everything within `1/1000` of pattern `k`. -/
+def ballOf (k : Fin 4) : Box 8 := ⟨fun i => patterns k i - 1 / 1000, fun i => patterns k i + 1 / 1000⟩
+
+/-- Pattern `k` as a box of width zero. -/
+def pointOf (k : Fin 4) : Box 8 := ⟨patterns k, patterns k⟩
+
+instance (β : ℚ) (k : Fin 4) : Decidable ((ballOf k).Invariant β patterns) := by
+  unfold Box.Invariant Box.Bounded; infer_instance
+
+/-- The certified step from pattern `k` at inverse temperature `β` leaves the ball about it. -/
+def LeavesAt (β : ℚ) (k : Fin 4) : Prop :=
+  (pointOf k).Bounded β patterns ∧
+    ∃ i, (stepBox β patterns (pointOf k)).hi i < patterns k i - 1 / 1000 ∨
+      patterns k i + 1 / 1000 < (stepBox β patterns (pointOf k)).lo i
+
+instance (β : ℚ) (k : Fin 4) : Decidable (LeavesAt β k) := by unfold LeavesAt Box.Bounded; infer_instance
+
+theorem leaves_real {β : ℚ} {k : Fin 4} (hc : LeavesAt β k) :
+    ¬ ∀ i, |step β patterns (fun j => (patterns k j : ℝ)) i - (patterns k i : ℝ)| ≤ 1 / 1000 := by
+  intro h
+  obtain ⟨hb, i, hi⟩ := hc
+  have hm := step_mem β patterns hb (b := pointOf k) (e := fun j => (patterns k j : ℝ)) (fun j => ⟨le_rfl, le_rfl⟩) i
+  have ha := abs_le.mp (h i)
+  rcases hi with hi | hi
+  · have : (((stepBox β patterns (pointOf k)).hi i : ℚ) : ℝ) < ((patterns k i - 1 / 1000 : ℚ) : ℝ) := by
+      exact_mod_cast hi
+    push_cast at this
+    linarith [hm.2, ha.1]
+  · have : ((patterns k i + 1 / 1000 : ℚ) : ℝ) < (((stepBox β patterns (pointOf k)).lo i : ℚ) : ℝ) := by
+      exact_mod_cast hi
+    push_cast at this
+    linarith [hm.1, ha.2]
+
+theorem awe_invariant : (ballOf 2).Invariant (9 / 2) patterns := by decide +kernel
+theorem awe_leaves : LeavesAt (7 / 2) 2 := by decide +kernel
+theorem ent_invariant : (ballOf 3).Invariant (15 / 2) patterns := by decide +kernel
+theorem ent_leaves : LeavesAt (13 / 2) 3 := by decide +kernel
+
+def cAllFour : Claim where
+  id := "AttentionTemperature.rule-all-four"
+  text := "Registered AW1-AW2, EN1-EN2: the two-term rule's thresholds bracketed for awe (about 4.07: invariant at 9/2, a \
+    step from awe leaves at 7/2) and entrainment (about 7.06: invariant at 15/2, leaves at 13/2)."
+  statement :=
+    (∀ (n : ℕ) (e : Fin 8 → ℝ), (ballOf 2).Holds e → (ballOf 2).Holds (run (9 / 2) patterns n e)) ∧
+    (¬ ∀ i, |step (7 / 2) patterns (fun j => (patterns 2 j : ℝ)) i - (patterns 2 i : ℝ)| ≤ 1 / 1000) ∧
+    (∀ (n : ℕ) (e : Fin 8 → ℝ), (ballOf 3).Holds e → (ballOf 3).Holds (run (15 / 2) patterns n e)) ∧
+    (¬ ∀ i, |step (13 / 2) patterns (fun j => (patterns 3 j : ℝ)) i - (patterns 3 i : ℝ)| ≤ 1 / 1000)
+
+instance : Witness cAllFour := .of ⟨fun n _ he => run_stays _ _ awe_invariant n he, leaves_real awe_leaves,
+  fun n _ he => run_stays _ _ ent_invariant n he, leaves_real ent_leaves⟩
+
 def cAT2 : Claim where
   id := "AttentionTemperature.at2-invariant-at-six"
   text := "Registered AT2: at inverse temperature 6 the 2020 model (the benchmark's four patterns) holds every state within \
@@ -176,6 +229,6 @@ def cAT3 : Claim where
 
 instance : Witness cAT3 := .of leaves_at_five
 
-def claims : List Claim := [cAT2, cAT3, cNT2, cNT3, cNT4, cNT5]
+def claims : List Claim := [cAT2, cAT3, cNT2, cNT3, cNT4, cNT5, cAllFour]
 
 end TTLib.Theories.AttentionTemperature

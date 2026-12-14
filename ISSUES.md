@@ -15759,6 +15759,10 @@ as for every document. One book first, read by the author, then the rest.
       (gap 1.34, distance 1.0): beta* about 7.06. AW1: the 1/1000 ball about awe is certified invariant at 9/2; AW2: one
       step from awe leaves it at 7/2. EN1: the ball about entrainment is certified invariant at 15/2; EN2: one step from
       entrainment leaves it at 13/2. In AttentionTemperature.lean.
+      (14 Dec 19:24, Copilot) Judged, kernel-verified: AW1, AW2, EN1, EN2 all HOLD: the rule bracketed all four patterns.
+      DISCLOSED (same session): AT's registered estimate for fear (5.3) used a distance of 1.4; the sup distance to
+      nostalgia is 1.0; with the second rival the estimate is about 5.17, inside the proved bracket [5, 6]; no verdict
+      changes.
 - [ ] Computer Science: THE COST OF A CERTIFICATE CHECK, REGISTERED (14 Dec 18:51, Copilot, before any of these runs;
       known (disclosed): on the fb3 chain, links 0-10 in one declaration ~4 s and 0-30 ~22 s above the import time, a
       superlinear hint, measured while another Lean process ran). The learned-fear chain (LimbicChains.loss), links
