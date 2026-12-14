@@ -15282,6 +15282,11 @@ as for every document. One book first, read by the author, then the rest.
       (14 Dec 04:2x, Copilot) Judged: R5 REFUTED (fear returns 100% in every seed); R7 HOLDS (100%). R3's success
       rested on the overshoot past zero (fading leaves an inverted memory); a merely weakening update lets the fading
       restore the original. The book withdraws R3's strong reading. R1-R4 rerun with the same seeds: unchanged.
+      REGISTERED (14 Dec 04:4x, Copilot, after R5-R7 and because of them). R8, the window before fading: right after the
+      proportional update (no fading), fear returns from the situation alone in at most 20% AND the fear memory cued in
+      full is recalled in at least 90% (remembered, not triggered: the state EMDR aims at, which the binary window test
+      could not find). Both parts must hold. fear_return.py --proportional adds "updatePropNow" and "fearRecalledPropNow";
+      judged in FearReturnJudge.lean.
       Polyvagal (the author, 21:4x: "it is popular for a reason: its plausible and there isnt really anything else ...
       debated ... but useful ... i am positive about it, but with the obv restrictions"; he mentions a version "2"):
       the book positive about its clinical usefulness and plain about the contested physiology (Grossman 2023 and
