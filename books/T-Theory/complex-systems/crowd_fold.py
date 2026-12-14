@@ -13,6 +13,8 @@ Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 """
 import datetime
 import sys
+
+SMOOTH = "--smooth" in sys.argv
 from pathlib import Path
 
 import numpy as np
@@ -22,7 +24,7 @@ import crowd_singlefile as cs  # noqa: E402
 import crowd_cfsm as cf  # noqa: E402
 import crowd_anticipation as ca  # noqa: E402
 
-OUT = cs.ROOT / "TTLib" / "Books" / "ComplexSystems" / "CrowdFold.lean"
+OUT = cs.ROOT / "TTLib" / "Books" / "ComplexSystems" / ("CrowdFoldSmooth.lean" if SMOOTH else "CrowdFold.lean")
 K = 13
 DT = 1 / cs.FPS
 SLOW = 0.1
@@ -70,7 +72,8 @@ def simulate(N, b, v0, d, kick):
         h1[-1] += cs.L
         h2 = np.roll(h1, -1)
         v = np.clip(b0 + b1 * h1 + b2 * h2, 0, v0)
-        v[h1 < d] = 0.0
+        if not SMOOTH:
+            v[h1 < d] = 0.0
         if kick == "large" and s * DT < 2.0:
             v[0] = 0.0
         x = x + DT * v
@@ -110,10 +113,10 @@ books/T-Theory/complex-systems/crowd_fold.py on {datetime.date.today()}
 A delayed two-gap model with a body's stop at d = {d:.4f} m (the median gap of standing walkers, N = 52-59), tau =
 0.8125 s, A1's pooled fit, v0 = {v0:.4f} m/s. Per ring: N; after a small kick, the fraction of walker-frames slower than
 0.1 m/s in the last 100 s (ten-thousandths) and whether it ran away; the same after a large kick. Registered in commit
-9a789cfc; judged in `CrowdFoldJudge`. Generated: do not edit.
+9a789cfc{' (the smooth stop, no hard stop: registered after C1-C2)' if SMOOTH else ''}; judged in `CrowdFoldJudge`. Generated: do not edit.
 -/
 
-namespace TTLib.Books.ComplexSystems.CrowdFold
+namespace TTLib.Books.ComplexSystems.{'CrowdFoldSmooth' if SMOOTH else 'CrowdFold'}
 
 structure Ring where
   n : Nat
@@ -128,7 +131,7 @@ def dMicro : Int := {round(1e6 * d)}
 def rings : List Ring :=
   [{body}]
 
-end TTLib.Books.ComplexSystems.CrowdFold
+end TTLib.Books.ComplexSystems.{'CrowdFoldSmooth' if SMOOTH else 'CrowdFold'}
 """, encoding="utf-8", newline="\n")
     print("wrote", OUT)
 

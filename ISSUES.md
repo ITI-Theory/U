@@ -14988,6 +14988,12 @@ as for every document. One book first, read by the author, then the rest.
       ran away). C2 REFUTED (3 of 6: 52, 55, 59 jam 78-86% vs observed 34-37%; 47 jams too (69% vs 2.5%); 15 and 30
       collide). A fold, placed too sparse and too hard. Next: a smooth stop (speed falling with the gap) instead of a
       hard one. Book: "The fold, tested".
+      REGISTERED (14 Dec 05:0x, Copilot, after C1-C2 and because of them; nothing computed). The smooth stop: crowd_fold.py's
+      model and runs exactly, without the hard stop (v = clip(b0 + b1 h1 + b2 h2 at t - tau, 0, v0) only, so speed falls
+      linearly to zero as the gaps close). Z1: after the small kick no ring stops and goes (and none runs away). Z2: after
+      the large kick (one walker held 2 s) the rings stop and go exactly as observed (52, 55, 59 yes; 15, 30, 47 no) in
+      at least 5 of 6, a runaway reproducing nothing. crowd_fold.py --smooth writes
+      TTLib/Books/ComplexSystems/CrowdFoldSmooth.lean; judged in CrowdFoldJudge.lean.
 - [x] Complex Systems, H-AL's re-check (13 Dec 01:4x; answers private, Me/notebooklm/hal-answers/2026-12-13-complex-
       systems-recheck-q1/q2.md; source 802d12c9). Q2: all five findings of the 12 Dec review dealt with. Q1, triaged:
       (a) "irrelevant ... would do" overstated: reworded (a one-parameter fit's decay, not a flow; what "irrelevant"
