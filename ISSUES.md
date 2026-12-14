@@ -16194,6 +16194,18 @@ as for every document. One book first, read by the author, then the rest.
       R3 HOLDS (rho ~0.87). Described, not registered: all 9 high-third movers fell (HUN, IND, POL, MEX, IDN ...; TUR, NIC, SRB, VEN fell from the middle), 9 of 12
       low-third movers rose; 32 of 53 middle stayed middle. Next registration: walls (judicial independence, media
       freedom) ahead of the index, to separate a third basin from walls lowered from inside. Book: "Regimes as basins".
+    - PPE test REGISTERED (15 Dec 00:1x, before the walls data were downloaded or seen): walls before the index.
+      Walls: V-Dem's judicial and legislative constraints on the executive (OWID grapher
+      judicial-constraints-on-the-executive-index, legislative-constraints-on-the-executive-index; the liberal
+      component, not part of the electoral index). Index: the electoral democracy index already downloaded (R1-R3).
+      DISCLOSED before any result: the groups are chosen from R1-R3's data, already seen: fallers (index fell 0.15 or
+      more, 2004 to 2024; 19 countries) and risers (rose 0.15 or more). What is unseen is the timing. A series
+      "crosses" in the first year after 2004 in which it is 0.1 or more below (fallers) or above (risers) its 2004
+      value; a series that never crosses has not crossed first; same-year crossings count for neither.
+      W1 (risky): among fallers with walls data, judicial constraints cross strictly before the index in more than half.
+      W2 (risky): the same for legislative constraints.
+      W3 (risky, the reverse): among risers, the index crosses strictly before judicial constraints in more than half.
+      Python reads the CSVs into TTLib/Books/PPE/Walls.lean; Lean judges (WallsJudge.lean).
 - [ ] PPE: CONDITIONAL COOPERATION AS A CONTRACTION, REGISTERED (14 Dec 22:5x, Copilot, before any response slope is
       computed; H-AL's PPE expert review, q3: Fischbacher, Gaechter and Fehr 2001's conditional cooperators). The
       model: a linear response s' = a + b s with 0 <= b < 1 is a contraction to one fixed point (one basin; proved in the
