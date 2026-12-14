@@ -142,6 +142,10 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   sheffield_brain.py): peak in the middle half (F4 holds), memory, slope and DFA still below it (F1-F3 refuted): the
   brevity is the model's, not the population's. Computer Science: Hopfield on the distinct chorale contours (H4
   holds: the deficit was repetition; H5 refuted: centring hurts nearly unbiased patterns).
+- **14 Dec 05:4x-05:5x:** Psychiatry and ASD: the narrow tongue as a narrow line (N1-N4 refuted; after the verdicts,
+  labelled, the other way: autistic adults' line memory 212 vs 339 ms, DFA 0.70 vs 0.81, AUC 0.27, p 0.01; a lead
+  for a registered replication). Social Science: memory as the basin's depth (naming game with memory M; C1-C3 hold:
+  4% at M = 1, 25% at M = 9-12, where Centola fitted people). Next for the Lewis model: a memory parameter.
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
