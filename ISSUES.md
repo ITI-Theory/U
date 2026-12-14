@@ -16377,6 +16377,8 @@ dial, and Clinical Psychology cites it. Word-count effect of a book of its own: 
 short of 30k instead of 5.5k), Computer Science 23.5k to 22.6k, the new volume starting near 7.7k. Proposed to the
 author (decision his): keep the split for this release and make the working model the first volume after it, or
 split now.
+DECIDED (14 Dec 13:2x, the author: "no no, thats fine as is, just monitoring"): the split stays; the monitor goes on,
+its reading recorded here at each new working-model section.
 
 REGISTERED (13 Dec 11:5x, Copilot, before any of it is built). The model: Robinson's corticothalamic neural field on
 the cortical sheet (TTLib/Equations/NeuralField.lean: cortical-wave, dendritic-response, firing-response,
