@@ -15533,6 +15533,15 @@ as for every document. One book first, read by the author, then the rest.
       a finite market; the trigger contains default; at equal payout the EDS spread is at least the CDS's,
       kernel-verified; the pure-barrier premise open). Book: "The Equity Default Swap: The Price of Falling Out of a
       Valley", with the author's note (public sources only).
+- [ ] Economics: markets near criticality, REGISTERED (14 Dec 03:4x, Copilot, before any return is computed; the
+      stylised facts known from the literature, so a check of the programme's reading against them, labelled so).
+      Data: the EDS test's 20 stocks (Zenodo 10.5281/zenodo.20192822, CC BY 4.0), Adjusted Close, daily log returns
+      over each stock's whole series. C1 (heavy tails, the "inverse cubic law"): per stock, the Hill estimator of the
+      tail exponent on the largest 5% of absolute returns; the median over stocks in [2, 4]. C2 (long memory in
+      volatility): per stock, the DFA exponent of |returns| (scales 16 to 1024 days, log-spaced, 10 sizes, linear
+      detrending), above 0.6 in at least 15 of 20. C3 (the control): the same DFA on each stock's returns shuffled once
+      (numpy seed 5): median in [0.45, 0.55]. Script books/T-Theory/economics/criticality.py writes
+      TTLib/Books/Economics/Criticality.lean; judge CriticalityJudge.lean.
 - [ ] Psychiatry and ASD, the kick-off (13 Dec 21:5x, the author). Test 1, double empathy: synchrony set by the pair's
       match, not either person's diagnosis; on an open dataset of interpersonal timing or synchrony with matched and
       mixed pairs (OpenNeuro, OSF; the licence checked before use); if none, the mechanism in the ballroom model
