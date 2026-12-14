@@ -16063,7 +16063,7 @@ as for every document. One book first, read by the author, then the rest.
       people, kept): A1 HOLDS (72 -> 42 per cent); A2 REFUTED, reversed (heaviest/lightest 1.5 at 18-22 rising every
       band to 3.2 at 48+); A3 HOLDS (57 < 61). Moffitt's adolescence-limited v life-course-persistent shape. Book: "Age
       against record".
-- [ ] Law: TWO WAYS TO KEEP ORDER, REGISTERED (14 Dec 22:0x, Copilot, before the prison data are downloaded; the author's
+- [ ] Law: TWO WAYS TO KEEP ORDER, REGISTERED (14 Dec 21:5x, Copilot, before the prison data are downloaded; the author's
       "Singapore/Switzerland" and Skinner). Is punitiveness what the rule of law requires, or a choice? Data: World
       Prison Brief (ICPR, prisonstudies.org), prison population rate per 100,000 by country, its highest-to-lowest
       table as it stands; WGI 2026 Rule of Law, the latest year (bld/data/wgi). Countries matched by name (a small alias
@@ -16073,6 +16073,12 @@ as for every document. One book first, read by the author, then the rest.
       more rule of law goes with less imprisonment (Spearman below zero). W3: across all matched countries the
       relation is weak (Spearman between -0.3 and 0.3). Script books/T-Theory/law/prison_order.py writes
       TTLib/Books/Law/PrisonOrder.lean; judged in PrisonOrderJudge.lean.
+      DISCLOSED: the WPB site moved (the page fetched redirected; cards, not a table); name matching took a second
+      pass (spellings, parentheses, "/" names; my first alias list wrongly mapped "russian federation"); the United
+      Kingdom's rate is England and Wales's (not a spelling); 198 matched, 16 unmatched (sub-jurisdictions,
+      territories without a WGI entry), reported. Judged (14 Dec 22:0x, PrisonOrderJudge.lean, kernel; blind): W1 HOLDS
+      (27 to over 500 among 36); W2 HOLDS (rho about -0.64); W3 HOLDS (rho about 0.13 over 198). The US's latest Rule
+      of Law 0.79 keeps it out of the strong group (542). Book: "Two ways to keep order".
 - [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
