@@ -15640,6 +15640,14 @@ as for every document. One book first, read by the author, then the rest.
       ppe/public_goods_groups.py writes TTLib/Books/PPE/PublicGoodsGroups.lean; judged in PublicGoodsJudge.lean.
       (14 Dec 06:0x) BLOCKED: Dryad's files need a login (an Anubis bot check, then "You must be logged in"); on the
       desk (ISS-081). Nothing downloaded or read.
+      AMENDED (14 Dec 07:0x, Copilot, before any data are downloaded; only the article's abstract and licence read).
+      The dataset: Arechar, Gaechter and Molleman 2018 ("Conducting interactive experiments online", Experimental
+      Economics, doi 10.1007/s10683-017-9527-2, CC BY 4.0; its electronic supplement ESM 2, the data): a repeated
+      public goods game without punishment (N) and with (P), in the laboratory and on MTurk. G1-G3 unchanged; groups
+      as the data record them, laboratory and online pooled, each group counted once per experiment; a group is used
+      only if its contributions are present in every round of that experiment; "round 1" and "rounds 8-10" become the
+      first round and the last three rounds of each experiment as run. Herrmann et al. stay on the desk for a later
+      replication.
 - [ ] PPE, the kick-off (13 Dec 22:08, the author: "ppe is fine, looks like lawlean has two books already"). Defaults:
       (1) social choice in Lean: Arrow's theorem stated (Mathlib or ours) and the programme's claim that a well-being
       landscape escapes it made a checkable claim (which axiom it drops, at what cost); (2) legitimacy as a basin,
