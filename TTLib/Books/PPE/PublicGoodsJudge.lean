@@ -5,6 +5,7 @@ Authors: Alistair Johnson
 -/
 import TTLib.Core.Claims
 import TTLib.Books.PPE.PublicGoods
+import TTLib.Books.PPE.PublicGoodsGroups
 
 /-!
 # PPE: collective action, basins against a slide, judged (ISS-176)
@@ -18,10 +19,13 @@ namespace TTLib.Books.PPE.PublicGoodsJudge
 open TTLib PublicGoods
 
 opaque gamesObs : List Game
+opaque groupsObs : List PublicGoodsGroups.Group × Int × Int
 
 /-- The record, as the script wrote it. -/
 class Recorded : Prop where
   games : gamesObs = PublicGoods.games
+  groups : groupsObs = (PublicGoodsGroups.withoutPunishment, PublicGoodsGroups.bcWithout,
+    PublicGoodsGroups.bcWith)
 
 def game (gs : List Game) (n : String) : Game := (gs.find? (·.name == n)).getD ⟨n, 0, 0, 0⟩
 
@@ -49,5 +53,36 @@ def cT3 : Claim where
   denial := ∀ [Recorded], ¬ (game gamesObs "linear").bimodality ≤ 555
 
 instance : Refutation cT3 := .ofDenial fun {h} => by rw [h.games]; decide
+
+/-! G1-G3, registered in commit e045a3f2 and amended to Arechar, Gaechter and Molleman's data in commit b9e04d87, both
+before any download: groups of four (`PublicGoodsGroups`). -/
+
+def cG1 : Claim where
+  id := "PPE.g1-groups-slide"
+  text := "Registered G1: without punishment, anonymous groups of four slide: the last three rounds' mean contribution \
+    is below the first round's in at least two thirds of groups."
+  statement := ∀ [Recorded], 2 * groupsObs.1.length ≤ 3 * groupsObs.1.countP (fun g => g.last3 < g.first)
+  denial := ∀ [Recorded], ¬ 2 * groupsObs.1.length ≤ 3 * groupsObs.1.countP (fun g => g.last3 < g.first)
+
+set_option maxRecDepth 20000 in
+instance : Witness cG1 := .of fun {h} => by rw [h.groups]; decide
+
+def cG2 : Claim where
+  id := "PPE.g2-groups-no-basins"
+  text := "Registered G2: without punishment, the groups' final contributions are not bimodal (Sarle's coefficient at \
+    most 0.555): no cooperative basin in anonymous groups."
+  statement := ∀ [Recorded], groupsObs.2.1 ≤ 555
+  denial := ∀ [Recorded], ¬ groupsObs.2.1 ≤ 555
+
+instance : Refutation cG2 := .ofDenial fun {h} => by rw [h.groups]; decide
+
+def cG3 : Claim where
+  id := "PPE.g3-punishment-basins"
+  text := "Registered G3: with punishment, the groups' final contributions are bimodal (Sarle's coefficient above \
+    0.555): punishment makes basins."
+  statement := ∀ [Recorded], 555 < groupsObs.2.2
+  denial := ∀ [Recorded], ¬ 555 < groupsObs.2.2
+
+instance : Witness cG3 := .of fun {h} => by rw [h.groups]; decide
 
 end TTLib.Books.PPE.PublicGoodsJudge

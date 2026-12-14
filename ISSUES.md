@@ -4113,7 +4113,7 @@ other work.
       Apache-2.0, one 17.6 KB file, no sorry). docs/LEAN.md says libraries are imported, never copied; TTLib's closure
       allows only Mathlib, Physlib, std. Choose: (a) a lake dependency, (b) vendor the file with its licence and
       header, (c) our own proof. Until then `SocialChoice.arrow` is open; the landscape-sum results are proved.
-- [ ] (ISS-176, PPE; 14 Dec 06:0x) DRYAD needs a login (ORCID) to download: open
+- [ ] (ISS-176, PPE; 14 Dec 06:0x; G1-G3 since run on Arechar et al.'s data, so this is now for a replication) DRYAD needs a login (ORCID) to download: open
       https://datadryad.org/dataset/doi:10.5061/dryad.87301, log in, download HerrmannThoeniGaechter.zip (CC0, 578 KB)
       and its README into U/bld/data/herrmann/. Waiting on it: the registered test G1-G3 (public goods in groups of
       four), registered before any download.
@@ -15648,6 +15648,12 @@ as for every document. One book first, read by the author, then the rest.
       only if its contributions are present in every round of that experiment; "round 1" and "rounds 8-10" become the
       first round and the last three rounds of each experiment as run. Herrmann et al. stay on the desk for a later
       replication.
+      (14 Dec 07:1x, Copilot) Judged (agm.csv, complete groups; the authors' sessions Boston 2014, New Haven, MTurk; 80
+      groups of four per experiment, 10 rounds each). DISCLOSED: a first run keyed groups by groupid, which lumps
+      MTurk's groups (24 "groups" of one subject id), and printed 33/42, BC 0.587 and 0.713; discarded; a group is
+      (city, session, group), each with 4 subjects. G1 HOLDS (63/80); G2 REFUTED (BC 0.595); G3 HOLDS (BC 0.813).
+      Diagnostic (labelled): N first 14.1, last three 8.6 (of 20); N last-three <= 4: 27, >= 16: 15; P: 6 and 61.
+      Punishment deepens a basin already there. Book: "The crowd against the pair, tested" (PPE).
 - [ ] PPE, the kick-off (13 Dec 22:08, the author: "ppe is fine, looks like lawlean has two books already"). Defaults:
       (1) social choice in Lean: Arrow's theorem stated (Mathlib or ours) and the programme's claim that a well-being
       landscape escapes it made a checkable claim (which axiom it drops, at what cost); (2) legitimacy as a basin,
