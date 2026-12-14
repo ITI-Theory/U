@@ -6,7 +6,7 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
-## Morning handover (14 Dec 07:3x, the overnight run's end; details in the dated bullets below and in ISSUES)
+## Morning handover (14 Dec 07:2x, the overnight run's end; details in the dated bullets below and in ISSUES)
 
 - Every test registered before it was run and judged by the Lean kernel; all pushed. Words: Complex Systems and Formal
   Mathematics 30k+; Neuroscience 24.5k; Computer Science 23.5k; Law 20.0k; Clinical Psychology 19.5k; Social
