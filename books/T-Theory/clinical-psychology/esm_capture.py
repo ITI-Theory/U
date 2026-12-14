@@ -6,7 +6,9 @@ momentary assessments over 239 days. The item mood_down ("I feel down"), beep-le
 number), missing beeps dropped. WC1: Sarle's bimodality coefficient of the raw item (ppe/public_goods.bc). WC2: the
 series minus a centred rolling median over 70 beeps; the mean length of runs above its median, against 1,000 Gaussian
 AR(1) surrogates matched to its mean, variance and lag-1 autocorrelation (numpy seed 0), each run length taken above the
-surrogate's own median. Writes TTLib/Books/ClinicalPsychology/EsmCapture.lean (judged in EsmCaptureJudge.lean). Moves
+surrogate's own median. --discrete (WC3, registered in commit 20dd31c6 after WC2's flaw): each surrogate an AR(1) matched to
+the raw item's mean, variance and lag-1 autocorrelation, rounded to whole steps and clipped to the item's observed
+range, then detrended by the same rolling median; adds surrogate95d to the record. Writes TTLib/Books/ClinicalPsychology/EsmCapture.lean (judged in EsmCaptureJudge.lean). Moves
 data; decides nothing.
 
 Copyright (c) 2026 Alistair Johnson. All rights reserved.
@@ -62,6 +64,22 @@ def main():
             z[t] = phi * z[t - 1] + e[t]
         sur.append(mean_run(z + mu))
     p95 = float(np.percentile(sur, 95))
+    p95d = None
+    if "--discrete" in sys.argv:
+        mx, vx = x.mean(), x.var()
+        px = float(np.corrcoef(x[:-1], x[1:])[0, 1])
+        rng = np.random.default_rng(0)
+        surd = []
+        for _ in range(1000):
+            z = np.empty(len(x))
+            z[0] = rng.normal(0, np.sqrt(vx))
+            e = rng.normal(0, np.sqrt(vx * (1 - px ** 2)), len(x))
+            for t in range(1, len(x)):
+                z[t] = px * z[t - 1] + e[t]
+            z = np.clip(np.round(z + mx), x.min(), x.max())
+            surd.append(mean_run(z - pd.Series(z).rolling(70, center=True, min_periods=1).median().to_numpy()))
+        p95d = float(np.percentile(surd, 95))
+        print(f"WC3 raw lag-1 {px:.3f}; discrete surrogate 95th {p95d:.3f} (median {np.median(surd):.3f})")
     print(f"WC1 BC {b:.3f} | WC2 lag-1 {phi:.3f}, mean run {obs:.3f} vs surrogate 95th {p95:.3f} "
           f"(median {np.median(sur):.3f})")
     OUT.write_text(f"""/-
@@ -87,7 +105,7 @@ def bc : Int := {round(1000 * b)}
 def lag1 : Int := {round(1000 * phi)}
 def meanRun : Int := {round(1000 * obs)}
 def surrogate95 : Int := {round(1000 * p95)}
-
+{f"/-- WC3 (registered in commit 20dd31c6): the discrete surrogates' 95th percentile. -/{chr(10)}def surrogate95d : Int := {round(1000 * p95d)}{chr(10)}" if p95d is not None else ""}
 end TTLib.Books.ClinicalPsychology.EsmCapture
 """, encoding="utf-8", newline="\n")
     print("wrote", OUT)

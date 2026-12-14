@@ -21,5 +21,7 @@ def bc : Int := 314
 def lag1 : Int := 436
 def meanRun : Int := 2199
 def surrogate95 : Int := 2972
+/-- WC3 (registered in commit 20dd31c6): the discrete surrogates' 95th percentile. -/
+def surrogate95d : Int := 2212
 
 end TTLib.Books.ClinicalPsychology.EsmCapture

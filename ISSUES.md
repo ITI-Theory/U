@@ -15332,6 +15332,13 @@ as for every document. One book first, read by the author, then the rest.
       each surrogate is an AR(1) matched to the raw item's mean, variance and lag-1 autocorrelation, rounded to whole
       steps and clipped to the item's observed range, then detrended by the same 70-beep rolling median; the observed
       mean run exceeds the surrogates' 95th percentile. esm_capture.py --discrete adds surrogate95d to the record.
+      (14 Dec 06:4x, Copilot) Judged: WC3 REFUTED, narrowly (2.199 vs 2.212; the discrete surrogates' median 2.041).
+      Diagnostic (labelled): the item sits at its neutral 0 in 985 of 1,474 beeps (-1: 151, 1: 260); the 70-beep
+      rolling median is 0 throughout, so the detrending removed nothing. One item on this scale hardly moves.
+      REGISTERED (14 Dec 06:4x, Copilot, after WC1-WC3 and the item's counts; the last test on this dataset, whatever it
+      shows). WC4: as WC3, on the negative-affect composite, the beep's mean of mood_down, mood_irritat, mood_lonely,
+      mood_anxious, mood_suspic, mood_guilty and mood_doubt (beeps with all seven), surrogates rounded to the
+      composite's step (1/7). esm_capture.py --composite adds the composite's mean run and surrogate 95th to the record.
       Polyvagal (the author, 21:4x: "it is popular for a reason: its plausible and there isnt really anything else ...
       debated ... but useful ... i am positive about it, but with the obv restrictions"; he mentions a version "2"):
       the book positive about its clinical usefulness and plain about the contested physiology (Grossman 2023 and
