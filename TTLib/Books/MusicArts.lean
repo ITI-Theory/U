@@ -12,6 +12,7 @@ import TTLib.Papers.P26
 import TTLib.Books.MusicArts.ChoraleJudge
 import TTLib.Books.MusicArts.DeamJudge
 import TTLib.Books.MusicArts.CadenceJudge
+import TTLib.Theories.DecidableStats
 
 /-!
 # Music and the arts · the Fractal Thesis's book
@@ -193,7 +194,8 @@ def ledger : List (List Label × Claim) :=
    ([openHypothesis], c20),
    ([empiricalResult], ChoraleJudge.cArchMean),
    ([empiricalResult], DeamJudge.cB0),
-   ([empiricalResult], CadenceJudge.cS1)]
+   ([empiricalResult], CadenceJudge.cS1),
+   ([kernelVerified], Theories.DecidableStats.cKth)]
 
 #labels ledger
 

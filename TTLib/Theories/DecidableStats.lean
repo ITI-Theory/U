@@ -8,6 +8,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Data.List.Sort
 import TTLib.Core.Claims
 import TTLib.Books.ComplexSystems.BreakJudge
+import TTLib.Books.MusicArts.DeamJudge
 
 /-!
 # Statistics the kernel can decide (ISS-176; Formal Mathematics, "Statistics the Kernel Can Decide")
@@ -81,5 +82,84 @@ def cSort : Claim where
     (TTLib.Books.ComplexSystems.BreakJudge.isort l).Perm l
 
 instance : Witness cSort := .of isort_sorted_perm
+
+/-- The k-th order statistic by counting, on a sorted list: more than k elements are at most v exactly when the
+k-th is. -/
+theorem countP_le_sorted : ∀ (s : List ℕ), s.Pairwise (· ≤ ·) → ∀ (v k : ℕ) (hk : k < s.length),
+    (k < s.countP (fun x => decide (x ≤ v)) ↔ s[k] ≤ v)
+  | [], _, v, k, hk => by simp at hk
+  | a :: t, hs, v, k, hk => by
+    have ht : t.Pairwise (· ≤ ·) := hs.of_cons
+    have ha : ∀ x ∈ t, a ≤ x := (List.pairwise_cons.mp hs).1
+    by_cases hav : a ≤ v
+    · rw [List.countP_cons_of_pos (by simpa using hav)]
+      cases k with
+      | zero => simp [hav]
+      | succ j =>
+        simp only [List.getElem_cons_succ]
+        have hj : j < t.length := by simpa using hk
+        rw [← countP_le_sorted t ht v j hj]
+        omega
+    · have h0 : (a :: t).countP (fun x => decide (x ≤ v)) = 0 := by
+        rw [List.countP_eq_zero]
+        intro x hx
+        rcases List.mem_cons.mp hx with rfl | hx
+        · simpa using hav
+        · have := ha x hx; simp; omega
+      rw [h0]
+      constructor
+      · intro h; omega
+      · intro h
+        exfalso
+        cases k with
+        | zero => exact hav (by simpa using h)
+        | succ j =>
+          have hj : j < t.length := by simpa using hk
+          have := ha t[j] (List.getElem_mem hj)
+          simp only [List.getElem_cons_succ] at h
+          omega
+
+/-- The same for any list, through its insertion sort. -/
+theorem countP_le_iff (l : List ℕ) (v k : ℕ) (hk : k < (l.insertionSort (· ≤ ·)).length) :
+    (k < l.countP (fun x => decide (x ≤ v)) ↔ (l.insertionSort (· ≤ ·))[k] ≤ v) := by
+  rw [← (List.perm_insertionSort (· ≤ ·) l).countP_eq]
+  exact countP_le_sorted _ (List.pairwise_insertionSort _ l) v k hk
+
+/-- The first v in 0..n-1 with x <= v is x. -/
+theorem find_range_le : ∀ (n x : ℕ), x < n → (List.range n).find? (fun v => decide (x ≤ v)) = some x
+  | 0, x, h => by omega
+  | n + 1, x, h => by
+    rw [List.range_succ, List.find?_append]
+    by_cases hx : x < n
+    · rw [find_range_le n x hx]; rfl
+    · have hxn : x = n := by omega
+      subst hxn
+      have : (List.range x).find? (fun v => decide (x ≤ v)) = none := by
+        rw [List.find?_eq_none]
+        intro v hv
+        simp at hv ⊢; omega
+      rw [this]; simp
+
+open TTLib.Books.MusicArts in
+/-- The music judge's counting median (values 0..40) is the sorted list's k-th element. -/
+theorem kth_eq (l : List ℕ) (k : ℕ) (hk : k < (l.insertionSort (· ≤ ·)).length)
+    (hb : (l.insertionSort (· ≤ ·))[k] ≤ 40) : DeamJudge.kth l k = (l.insertionSort (· ≤ ·))[k] := by
+  unfold DeamJudge.kth
+  have hf : (fun v => decide (k < (l.filter (· ≤ v)).length)) =
+      (fun v => decide ((l.insertionSort (· ≤ ·))[k] ≤ v)) := by
+    funext v
+    rw [← List.countP_eq_length_filter]
+    exact decide_eq_decide.mpr (countP_le_iff l v k hk)
+  rw [hf, find_range_le 41 _ (by omega)]
+  rfl
+
+def cKth : Claim where
+  id := "DecidableStats.counting-median"
+  text := "The music judge's median by counting (the least v in 0..40 with more than k values at most v) is the k-th \
+    element of the sorted list, for every list whose k-th sorted value is at most 40."
+  statement := ∀ (l : List ℕ) (k : ℕ) (hk : k < (l.insertionSort (· ≤ ·)).length),
+    (l.insertionSort (· ≤ ·))[k] ≤ 40 → TTLib.Books.MusicArts.DeamJudge.kth l k = (l.insertionSort (· ≤ ·))[k]
+
+instance : Witness cKth := .of fun l k hk hb => kth_eq l k hk hb
 
 end TTLib.Theories.DecidableStats
