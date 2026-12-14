@@ -11161,6 +11161,9 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       so the judge restates each requirement as a Boolean over the table. The DSL should decide the theory's own
       predicate on a finite plug-in (a Fintype instance and Decidable), so the law is judged by the theory, not by a
       paraphrase of it.
+      (14 Dec 01:0x, Copilot) (6) done for the US table: TTLib/Books/Law/SentencingTheory.lean plugs it in as a
+      `Scale (Fin 43) (Fin 6)` and decides the theory's own `Ordinal` (decide +kernel, ~10 s); parity then follows by
+      the theory's theorem. The pattern for every socket: a finite plug-in, `unfold` the predicate, Fintype decides.
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — CLOSED
 {{Tags area.app, area.sherlock, area.theory}}
 {{Fields date.created=2026-11-28, date.start=2026-11-28, date.end=2026-12-09, epic=ISS-132-big-bang}}
