@@ -15472,6 +15472,13 @@ as for every document. One book first, read by the author, then the rest.
       (14 Dec 03:3x, Copilot) Judged: H3 REFUTED (4). Diagnostic (labelled): mean |overlap| chorales 0.126, centred
       0.121, random 0.114; 16 pairs of identical contours (Bach reharmonised tunes): repetition, not bias. (The script
       computes H3 without a flag: the record's fourth number.)
+      REGISTERED (14 Dec 05:4x, Copilot, after H3 and because of its diagnostic; nothing computed on the subset). Is
+      it repetition? The same corpus with repeated contours removed (a contour kept at its first occurrence in the
+      corpus iterator's order); the same draws (seed 11), capacity rule and random baseline (recomputed, seed 11). H4:
+      on the distinct contours the raw Hebb capacity is at least the random patterns'. H5: on the distinct contours
+      centring done consistently (as H3) does not lower capacity (at least the distinct raw capacity).
+      hopfield_chorales.py --distinct writes TTLib/Books/ComputerScience/HopfieldDistinct.lean; judged in
+      HopfieldChoralesJudge.lean.
 - [ ] Law: von Hirsch's proportionality against a sentencing scale, REGISTERED (13 Dec 23:4x, Copilot, before the
       table is downloaded; the table's general shape known, as everyone's). The scale: the US Sentencing Commission's
       Sentencing Table (Guidelines Manual 2024, Ch. 5 Pt. A; public domain, a US government work): offence levels 1-43
