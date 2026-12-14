@@ -15357,6 +15357,14 @@ as for every document. One book first, read by the author, then the rest.
       the adjacent check implies `Ordinal` (so the cheap check decides the theory's predicate faithfully). Script
       books/T-Theory/computer-science/decide_cost.py writes TTLib/Books/ComputerScience/DecideCost.lean; judge
       DecideCostJudge.lean.
+      (14 Dec 01:2x, Copilot) Judged on the registered first run (bld/decide_cost_run1.log): baseline 12.51 s; full
+      costs 630, -1360, 1140, 12960 ms; adjacent -1020, -300, -1680, -1950 ms. K1, K2 REFUTED (slopes undefined: costs
+      within the import's jitter, some negative); K3 HOLDS (128: full 12.96 s, adjacent nothing measurable). A second
+      run, made to record the slopes and so after the first was seen, is a replication only (labelled): baseline
+      10.28 s, slopes 1.81 (full) and 1.66 (adjacent, within jitter). Diagnostic: n = 256, full 81 s over baseline (x5-6
+      the n = 128 cost), adjacent still nothing. The design's flaw: the decision measured as a small difference of two
+      large times; time it inside Lean next. Theorem: Proportionality.ordinal_of_adjacent (the adjacent check implies
+      Ordinal; a verified optimisation). Book: "Compiling a Theory".
 - [ ] Law: von Hirsch's proportionality against a sentencing scale, REGISTERED (13 Dec 23:4x, Copilot, before the
       table is downloaded; the table's general shape known, as everyone's). The scale: the US Sentencing Commission's
       Sentencing Table (Guidelines Manual 2024, Ch. 5 Pt. A; public domain, a US government work): offence levels 1-43

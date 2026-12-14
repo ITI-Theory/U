@@ -3,6 +3,7 @@ Copyright (c) 2026 Alistair Johnson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 Authors: Alistair Johnson
 -/
+import Mathlib.Order.Fin.Basic
 import TTLib.Core.Claims
 
 /-!
@@ -59,6 +60,15 @@ def Ordinal (s : Scale O R) : Prop := RankOrdered s
 theorem ordinal_parity (s : Scale O R) (h : Ordinal s) : Parity s := by
   intro a b r e
   exact Nat.le_antisymm (h a b r (Nat.le_of_eq e)) (h b a r (Nat.le_of_eq e.symm))
+
+/-- A finite law indexed by levels is ordinally proportionate as soon as each level is punished no more mildly than the
+one below: the adjacent check (linear) decides the theory's predicate (quadratic) faithfully. -/
+theorem ordinal_of_adjacent {n : ℕ} (s : Scale (Fin (n + 1)) R) (hs : ∀ a, s.seriousness a = a.val)
+    (h : ∀ (i : Fin n) r, s.severity i.castSucc r ≤ s.severity i.succ r) : Ordinal s := by
+  intro a b r hab
+  rw [hs, hs] at hab
+  have hm : Monotone (fun a => s.severity a r) := Fin.monotone_iff_le_succ.mpr fun i => h i r
+  exact hm (Fin.le_iff_val_le_val.mpr hab)
 
 /-- The same law, re-anchored: every severity passed through a monotone map (a harsher or milder scale). -/
 def reanchor (s : Scale O R) (f : Nat → Nat) : Scale O R :=
@@ -117,6 +127,15 @@ def cPlateau : Claim where
 
 instance : Witness cPlateau := .of fun s k h => limitedWeight_bounded s k h
 
+def cAdjacent : Claim where
+  id := "Proportionality.adjacent-decides-ordinal"
+  text := "A finite law indexed by levels is ordinally proportionate as soon as each level is punished no more mildly \
+    than the one below: the linear adjacent check decides the theory's quadratic predicate faithfully."
+  statement := ∀ (n : ℕ) (s : Scale (Fin (n + 1)) Nat), (∀ a, s.seriousness a = a.val) →
+    (∀ (i : Fin n) r, s.severity i.castSucc r ≤ s.severity i.succ r) → Ordinal s
+
+instance : Witness cAdjacent := .of fun _ s hs h => ordinal_of_adjacent s hs h
+
 /-- The theory's empirical premise, about the world: that people rank offences' seriousness much alike (the consensus
 the ordinal scale presupposes). Open: the model records no survey. -/
 opaque seriousnessConsensus : Prop
@@ -127,6 +146,6 @@ def cConsensus : Claim where
     Open: no survey is recorded here."
   statement := seriousnessConsensus
 
-def claims : List Claim := [cAnchoring, cParity, cPlateau, cConsensus]
+def claims : List Claim := [cAnchoring, cParity, cPlateau, cAdjacent, cConsensus]
 
 end TTLib.Theories.Proportionality
