@@ -15508,6 +15508,10 @@ as for every document. One book first, read by the author, then the rest.
       every severity level the score-6 duration is at most twice the score-0 duration. M4 (P4 for Minnesota): at levels
       1 to 7 the score-6 duration is at most the score-0 duration four levels higher. Script
       books/T-Theory/law/minnesota.py writes TTLib/Books/Law/Minnesota.lean; judged in MinnesotaJudge.lean.
+      DISCLOSED (14 Dec 05:0x): the grid was printed while the parser was checked, before the verdicts: a check, not a
+      blind prediction. Judged (MinnesotaJudge.lean): M1 HOLDS; M3 REFUTED (levels 4-6: 2.5-2.7x); M4 REFUTED (level 1:
+      19 > 18). The record's proportional weight is largest mid-scale (as federal), least at the top (level 11: 1.4x).
+      Book: "A third law, and the weight of record again".
 - [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
