@@ -16261,6 +16261,13 @@ in real time in the browser. Steps, each its own commit and verdict:
       caught by the missing log line, fixed, rerun; HOWTO notes it). Parcel areas 6.1e-5 to 4.5e-4 (sevenfold). kappa 10:
       no / peak 9.35 Hz; 12: yes / peak 9.75 Hz; 14: yes / no peak. E1 HOLDS; E2 REFUTED (64/100, as 4d). The uneven
       parcels cleared; next: a finer fold (hours of CPU; for an unattended run).
+      REGISTERED (14 Dec 03:0x, Copilot, after 4e and because of it). Step 4f, the finer fold: 4d's code and rules
+      (vertex-mean parcels), the fold remeshed by the same ACVD steps to 4,096 vertices (256 parcels, cached
+      bld/workingmodel/fold-memory-4096.npz), dt by the same rule; kappa in {8, 10, 12, 14, 16}. F1: at two or more
+      kappas in the set one pattern persists (5 of 5) and the coexistence run keeps an alpha peak (a band wider than
+      4d's single step). F2: at the smallest such kappa W6's recall is at least 90 of 100. If both hold, the coarse
+      mesh caused 4d's knife-edge. sheet_fold_band.py --fine writes TTLib/Books/Neuroscience/MemoryFoldFine.lean;
+      judged in MemoryFoldBandJudge.lean. CPU only, detached (bld/workingmodel/foldfine.log); hours.
       (13 Dec 18:4x, Copilot) Judged (ModesJudge.lean): W9' HOLDS (404 ms a simulated second, the field rebuilt at
       24,960 vertices 60 times; on the CPU); B2' HOLDS (10.25 Hz, 0.18 from 10.07); B1' REFUTED (0.084 dec over 60 s).
       Diagnostic after the verdict, labelled so: the bar was W8's, set for 180 s; 60 s of Welch's average scatters by
