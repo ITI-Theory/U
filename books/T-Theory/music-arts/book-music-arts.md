@@ -269,6 +269,14 @@ The arch is there in the mean and not in the rule. Averaged over all phrases, th
 
 What survives is the weaker, statistical form of the claim: Bach's phrases, taken together, leave the commonest harmonies and return towards them, and the departure is measurable. What fails is the stronger form, that each phrase is a single excursion from a basin and back; most are not, and a fifth of a phrase is too coarse a lens for the ones with two excursions or a half close. The landscape picture is right about the average and too simple for the individual piece, which is perhaps what a composer would have said `interpretive`.
 
+## The cadence as a floor
+
+Harmony is one landscape; melody is another, and its valleys can be measured by expectation. A note a listener expects costs little surprise. A note they do not expect costs more, and the listener's sense of arrival at a cadence is, in this reading, the melody settling into the floor of a valley. The test, registered before any code (ISSUES.md, ISS-176), measured surprise in the soprano lines of the same chorales. Each note was written as its pitch class relative to the key's tonic. A model of which note follows which was learned from every other chorale, never the one being measured, and each note's surprisal is how unlikely the model found it, in bits. S1 predicted that in at least two thirds of phrases the last two notes are less surprising than the rest. S2 predicted that in at least half the last note is the phrase's least surprising of all.
+
+S1 holds and S2 fails (`MusicArts.Cadence`, `MusicArts.CadenceJudge`). Over 2,045 phrases from 368 chorales, the last two notes were the less surprising in 1,412, 69 per cent, just over the registered two thirds. The last note was the phrase's least surprising in 513, a quarter `empirical-result`. Cadences are more predictable than the phrases they close, as the basin reading says. But the arrival is not the single lowest point. Much of a chorale melody moves by step, within the key, at least as predictably as the step into the final note.
+
+Read together with the harmony test, a consistent picture emerges, and it is subtler than the one the programme began with. Bach's phrases leave and return in the mean, in harmony, and their endings are more expected than their middles, in melody. But neither the arch nor the floor is a rule a single phrase obeys. The landscape describes the corpus. A phrase is a path across it with its own turns, and the composer's art is in the turns that the average flattens out `interpretive`.
+
 # The Soma Machine and Labelled Art Practice
 
 The Soma Machine returns [T]-Theory to its original practical question: emotions have names, but their dynamics are unclear; can a person alter a music-affect state and see the field response? The MVP answers with an educational interface rather than a therapeutic or diagnostic device. Its first route is human music-affect. It uses the Soma Field Operator's existing Three.js visual component and gives the user a visible response grammar: choose a scale and reading, select a mechanism, poke the system, watch propagation, damping, persistence, threshold, and return `derived-under-assumptions`.
@@ -499,6 +507,7 @@ The physics of music and affect, then, is not a reduction of art to equations. I
 | [T]-Theory art propagation is not validation of physical claims. | `interpretive` | This volume's labelled-practice argument |
 | Clinical or therapeutic uses require independent evidence beyond this volume. | `open-hypothesis` | Music-affect limitations; embedded trauma-material caution |
 | In Bach's chorales (2,121 phrases), harmonic energy (rarity) arches in the mean (middle 2.55, ends 2.30 and 2.34) but only 44% of phrases arch one by one (C1 refuted); ends are not deeper than starts (C2 refuted); 85% end on the tonic by music21's key analysis (C3 refuted). | `empirical-result` | `MusicArts.ChoraleJudge` |
+| In 2,045 chorale phrases the melody's last two notes are less surprising than the rest in 69% (S1 holds), but the last note is the phrase's least surprising in only 25% (S2 refuted). | `empirical-result` | `MusicArts.CadenceJudge` |
 | In DEAM's continuous ratings (1,802 songs), arousal is not faster than valence (faster in 47% of songs; B1 refuted) and does not lead it (median lag zero; B2 refuted): BRECVEMA's timescale separation is not visible in continuous self-report. | `empirical-result` | `MusicArts.DeamJudge` |
 
 ## The ledger against the model {.unnumbered}

@@ -11,6 +11,7 @@ import TTLib.Papers.P9
 import TTLib.Papers.P26
 import TTLib.Books.MusicArts.ChoraleJudge
 import TTLib.Books.MusicArts.DeamJudge
+import TTLib.Books.MusicArts.CadenceJudge
 
 /-!
 # Music and the arts · the Fractal Thesis's book
@@ -191,14 +192,15 @@ def ledger : List (List Label × Claim) :=
    ([interpretive], c19),
    ([openHypothesis], c20),
    ([empiricalResult], ChoraleJudge.cArchMean),
-   ([empiricalResult], DeamJudge.cB0)]
+   ([empiricalResult], DeamJudge.cB0),
+   ([empiricalResult], CadenceJudge.cS1)]
 
 #labels ledger
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
   ledger.map (·.2) ++ Papers.P9.claims ++ Papers.P8.claims ++ Papers.P6.claims ++ Papers.P4.claims ++ Papers.P26.claims
-  ++ [ChoraleJudge.cC1, ChoraleJudge.cC2, ChoraleJudge.cC3, DeamJudge.cB1, DeamJudge.cB2]
+  ++ [ChoraleJudge.cC1, ChoraleJudge.cC2, ChoraleJudge.cC3, DeamJudge.cB1, DeamJudge.cB2, CadenceJudge.cS2]
 
 #status claims
 

@@ -15310,6 +15310,8 @@ as for every document. One book first, read by the author, then the rest.
       other notes. S2 (the floor is the end): in at least half of phrases the last note's surprisal is the phrase's
       lowest (ties count). Script books/T-Theory/music-arts/cadence_surprisal.py writes
       TTLib/Books/MusicArts/Cadence.lean; judge CadenceJudge.lean.
+      (14 Dec 04:1x, Copilot) Judged: 368 chorales, 2,045 phrases. S1 HOLDS (1,412, 69%); S2 REFUTED (513, 25%). Book:
+      "The cadence as a floor".
 - [ ] Music and Arts: BRECVEMA as dynamics, REGISTERED (13 Dec 23:3x, Copilot, before the data are downloaded; the
       author's must). Juslin's mechanisms act on different timescales: the fast ones (brainstem reflex, rhythmic
       entrainment) chiefly move arousal, the slow ones (evaluative conditioning, episodic memory, aesthetic judgement)
