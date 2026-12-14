@@ -16179,6 +16179,15 @@ as for every document. One book first, read by the author, then the rest.
       M1 HOLDS (rho ~0.94, 109); M2 HOLDS (~0.85 on 64 below 20%, ~-0.57 on 21 above 50%; median vulnerable share
       peaks ~22% at H 35-50%); M3 HOLDS (~0.82, 93; yet 30 of 93 differ by >15 points, 21 with MPI above income).
       Book: "Poverty as a basin".
+    - PPE test REGISTERED (15 Dec 00:08, before any data downloaded or seen): regimes as basins, the middle a ridge.
+      Data: V-Dem's electoral democracy index (latest version) via Our World in Data's grapher
+      (ourworldindata.org/grapher/electoral-democracy-index.csv), country-years 2004 and 2024; countries only (an
+      ISO3 code, no OWID_ aggregates), with a value in both years. Thirds of [0,1]: low < 1/3 <= middle < 2/3 <= high.
+      R1 (risky, two basins): in 2024 the middle third holds fewer countries than the low third and fewer than the high.
+      R2 (risky, the ridge is unstable): the share of countries that moved by 0.15 or more between 2004 and 2024 is
+      larger among those in the middle third in 2004 than among those in the low third, and than among the high.
+      R3 (check, persistence): Spearman(2004, 2024) > 0.8.
+      Python reads the CSV into TTLib/Books/PPE/Regimes.lean; Lean judges (RegimesJudge.lean).
 - [ ] PPE: CONDITIONAL COOPERATION AS A CONTRACTION, REGISTERED (14 Dec 22:5x, Copilot, before any response slope is
       computed; H-AL's PPE expert review, q3: Fischbacher, Gaechter and Fehr 2001's conditional cooperators). The
       model: a linear response s' = a + b s with 0 <= b < 1 is a contraction to one fixed point (one basin; proved in the
