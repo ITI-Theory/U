@@ -16438,6 +16438,12 @@ in real time in the browser. Steps, each its own commit and verdict:
       (14 Dec 04:1x, Copilot) Judged: W1s, W2s, W3s HOLD (peak 9.804 in 7.24-13.98 Hz; tau 111 in 47-591 ms; chi 0.479 in
       0.394-2.014); Q1 HOLDS (9.05-10.62 Hz); Q2 REFUTED (IQR 179-342 ms); Q3 REFUTED (IQR 0.852-1.369). Book: a
       paragraph in "The flat sheet".
+      REGISTERED (14 Dec 05:1x, Copilot, before any Sheffield DFA is computed). W5s and Q5: the typical brain's alpha
+      amplitude memory in time (SheetRun: DFA exponent 0.588) against the Sheffield adults, measured as the sheet's was
+      (memory_dfa.dfa of memory_dfa.envelope at the recording's own alpha peak, sizes 8 log-spaced from 2 to 10 s;
+      channel Oz, else O1, else O2; recordings kept by the linewidth replication's peak rule, its peak as f0). W5s: the
+      model's exponent within the Sheffield range; Q5: within its interquartile range. sheffield_dfa.py writes
+      TTLib/Books/Neuroscience/SheffieldDfa.lean; judged in SheffieldModelJudge.lean.
       REGISTERED (14 Dec 03:0x, Copilot, after 4e and because of it). Step 4f, the finer fold: 4d's code and rules
       (vertex-mean parcels), the fold remeshed by the same ACVD steps to 4,096 vertices (256 parcels, cached
       bld/workingmodel/fold-memory-4096.npz), dt by the same rule; kappa in {8, 10, 12, 14, 16}. F1: at two or more
