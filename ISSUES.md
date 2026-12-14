@@ -11752,6 +11752,9 @@ Findings, as the author meets them:
       a services VM.
       20260829_211312 neovim-keys: Neovim (barebone) under Arch in VirtualBox and on Windows; one key chord (PowerToys)
       to reach it.
+- [ ] LATER (15 Dec 00:3x, the author: "github.com/github/copilot.vim ... that would complete usm off ... not just
+      'ai' interface, but self-coding too"): copilot.vim in nvim-usc (U.Dot/nvim-usc/lua/usc/plugins.lua), Copilot as
+      the USM's AI interface and for the USM editing its own code. Not started; pick up when the author says.
 - [ ] (30 Nov evening; the author: "rather than do one huge import, lets do one, properly") From the neovim-rice chat
       with Google's AI Mode (Me/chats/Inbox/20261130_182800_aimode_how_can_i_make_neovim_more_high_tech_looking_rice_it_up.md,
       30 Nov 18:28-18:59). Two of its seven threads are already built (barebones-first, key-memory: usc-vim and
