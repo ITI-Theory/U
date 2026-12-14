@@ -16370,6 +16370,13 @@ it, OR if you really think its a new book ... step by step". Split: the model an
 (chapter "A Working Model"), its cost in Computing, its picture in the USM (Scene thinking-brain). Monitor: if its
 chapters outgrow a chapter in each (more than about 6,000 words between them, or a third book wants it), propose a
 book of its own to the author.
+MONITOR (14 Dec 13:2x, Copilot, at the author's question; late: it should have been raised when 4d-MD added the
+Sheffield chapters): BOTH TRIGGERS FIRED. Neuroscience "A Working Model" 6,823 words, Computer Science "The working
+model's cost" 909 (7,700 between them, against 6,000); Psychiatry and ASD's E/I test (X1) is built on the model's
+dial, and Clinical Psychology cites it. Word-count effect of a book of its own: Neuroscience 24.5k to about 17.7k (12.3k
+short of 30k instead of 5.5k), Computer Science 23.5k to 22.6k, the new volume starting near 7.7k. Proposed to the
+author (decision his): keep the split for this release and make the working model the first volume after it, or
+split now.
 
 REGISTERED (13 Dec 11:5x, Copilot, before any of it is built). The model: Robinson's corticothalamic neural field on
 the cortical sheet (TTLib/Equations/NeuralField.lean: cortical-wave, dendritic-response, firing-response,
