@@ -15385,6 +15385,16 @@ as for every document. One book first, read by the author, then the rest.
       (13 Dec 23:4x, Copilot) Judged (ConventionsJudge.lean): L1 REFUTED (17-21% committed failed in five trials); L2, L3 HOLD
       (25-31% tipped, 70-100% adoption). Overturning a convention is not restoring a lost order. Book: "A committed
       minority, tested on people" (Language Between People), three paragraphs and a ledger row.
+      REGISTERED (14 Dec 05:5x, Copilot, after L1-L3 and the Lean model's threshold; nothing simulated). Memory as
+      the basin's depth: a naming game with finite memory. N = 24 agents, k of them committed (always the new name),
+      the rest starting with the old name; each round every agent is paired at random once and each partner hears the
+      other's name; an uncommitted agent remembers the last M names it heard (initially M old names) and says the most
+      frequent (a tie: the most recent). 100 rounds; a run tips if at least half the uncommitted say the new name at the
+      end; k tips if at least half of 40 seeded runs tip; c*(M) = the least k in 1..12 that tips (13 if none). C1
+      (check): c*(M) never falls as M rises over 1..16. C2: some M in 1..16 gives c* = 6 (25% tips, 5 = 21% does not,
+      as the experiment's rows). C3: without memory (M = 1) one committed agent (4%) tips, the flock's number.
+      social-science/naming_memory.py writes TTLib/Books/SocialScience/NamingMemory.lean; judged in
+      NamingMemoryJudge.lean.
 - [ ] Social Science: non-verbal communication and rapport, REGISTERED (13 Dec 23:4x, Copilot, before the questionnaire values
       are read). Schnitzler, Perla and Korn's whole-body synchrony (as the ASD test; OSF pvgwe; the author: "just use
       it"): per dyad, the observed synchrony (the ASD test's measure) and the dyad's mean change in positive affect,
