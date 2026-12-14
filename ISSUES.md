@@ -16047,6 +16047,16 @@ as for every document. One book first, read by the author, then the rest.
       52); T4 REFUTED (10 of 16 large falls half regained within five years; politicians 21 -> 13 in 2009, 18 by 2013).
       Diagnostic after the verdicts: the slow variable is the long drift (clergy 85 -> 65, civil servants 25 -> 59,
       trade union officials 18 -> 45; politicians 18 and 17). Book: "Trust in the professions".
+- [ ] Law: AGE AGAINST RECORD, REGISTERED (14 Dec 21:3x, Copilot, before age is crossed with record in these data). The
+      forward-looking socket (ForwardLooking; F1-F3) weighs record by the risk it predicts; the grids weigh record the
+      same at every age. Data: the NIJ Georgia parole records already used for R1-R4 (public domain, bld/data/nij);
+      Age_at_Release bands as given; prior felony arrest episodes banded as in R2 (0-2 lightest, 10 or more heaviest);
+      outcome the three-year re-arrest. Known (disclosed): the R2 rates by record (40 to 69 per cent) and that re-arrest
+      falls with age (the age-crime curve, common knowledge); never crossed. A1 (check): the three-year rate falls from
+      the youngest band to the oldest. A2 (risky): record matters less with age: the heaviest-to-lightest ratio is
+      smaller in the oldest band than in the youngest. A3: age can outweigh record: the oldest band's heaviest-record
+      rate is below the youngest band's lightest-record rate. Groups under 50 people reported and kept. Script
+      books/T-Theory/law/age_record.py writes TTLib/Books/Law/AgeRecord.lean; judged in AgeRecordJudge.lean.
 - [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
