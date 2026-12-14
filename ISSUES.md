@@ -15742,6 +15742,11 @@ as for every document. One book first, read by the author, then the rest.
       TTLib/Theories/AttentionTemperature.lean, decided by the kernel (no data).
       (14 Dec 19:14, Copilot) Judged, kernel-verified: AT2 HOLDS (invariant at 6), AT3 HOLDS (the step from fear leaves at
       5): the onset lies between 5 and 6, as estimated. Book: CS "Robustness has a temperature".
+      REGISTERED (14 Dec 19:14, Copilot, before any run on nostalgia): THE RULE OUT OF SAMPLE. The rule of thumb (hold a
+      pattern to precision eps when beta exceeds about ln(d/eps)/g; d the sup distance to the nearest rival, g the
+      smallest similarity gap), derived from fear, applied to nostalgia: g = 1.68 - 0.24 = 1.44 (fear the nearest rival),
+      d = 1.0, so beta* about 4.8 at eps 1/1000. NT2: at beta 6 the 1/1000 ball about nostalgia is certified invariant.
+      NT3: at beta 4 one real step from nostalgia lands outside it. In AttentionTemperature.lean.
 - [ ] Computer Science: THE COST OF A CERTIFICATE CHECK, REGISTERED (14 Dec 18:51, Copilot, before any of these runs;
       known (disclosed): on the fb3 chain, links 0-10 in one declaration ~4 s and 0-30 ~22 s above the import time, a
       superlinear hint, measured while another Lean process ran). The learned-fear chain (LimbicChains.loss), links
