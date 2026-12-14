@@ -6567,14 +6567,14 @@ question again; small edits trigger none.
 | Formal Mathematics | 30,000 | 0 | review triaged; A Verdict in the Kernel; chapters to 13 Dec; Theories as Sockets (14 Dec: four verbal theories in Lean; the bridge; RingStability (FVD and delayed ring criteria proved); DecidableStats; the night's inventory; open routes 8-11); 30k reached 14 Dec 02:2x: an H-AL re-check of the new chapter next |
 | Computer Science | 22,900 | 0 | review triaged; tests to 13 Dec; 14 Dec: the cost of judging (K1-K2 refuted as tests, K3-K5 hold), kernel-reducible statistics (S1-S3 hold; the judges' sort is Mathlib's), Hopfield with Bach's chorales (H1 holds, H2-H3 refuted); Compiling a Theory; 30k next |
 | Neuroscience | 22,300 | 0 | review triaged; tests to 13 Dec; ISS-180 4d (knife-edge, 64/100), 4e (area weighting: no change), 4f running (the finer fold); the alpha line replicated on Sheffield (R3 holds; R1, R2 refuted); 30k next |
-| Clinical Psychology | 18,400 | 0 | (the Trauma volume) kick-off 13 Dec (ISS-176): EMDR load-and-restore (pre-verbal, C-PTSD, DBR arms) in the memory network; the return of fear; polyvagal positive with its limits (Porges 2025), in Lean |
+| Clinical Psychology | 18,800 | 0 | (the Trauma volume) EMDR, the window, the return of fear (13 Dec); polyvagal as a Lean model; 14 Dec: the proportional update (R5 refuted: R3 rested on the overshoot; R7 holds; R8 refuted: recall and triggering are one act) |
 | Psychiatry and ASD | 18,100 | 0 | double empathy (DE1, DE2 refuted); E/I on Sheffield's open EEG (14 Dec: X1, X3 hold, X2 refuted; no group difference, AUC 0.51) |
-| Music and Arts | 17,900 | 0 | kick-off 13 Dec: tests on BRECVEMA as dynamics and composition as attractor traversal (the author's two musts), more if possible, both in the DSL; the 71 chat threads swept |
-| Social Science | 18,300 | 0 | kick-off 13 Dec: tests on language and conventions (the author's most important) and non-verbal communication; both theories in the DSL |
-| Law | 19,400 | 0 | 14 Dec: von Hirsch as a Lean model; the US table (P1, P2 hold; P3, P4 refuted; judged by the theory's own predicate); the UK grids (U1, U2 hold; culpability step = harm step in five) |
-| PPE | 17,700 | 0 | 14 Dec: what the summed landscape drops from Arrow (SocialChoice.lean; Arrow's import on the desk); legitimacy on the WGI (L2 holds; L1, L3 refuted); collective action next |
-| Economics | 17,800 | 0 | 14 Dec: the EDS (model; E1-E3 refuted); the stylised facts (C1-C3 hold); precursors (P1 holds, P2 refuted: turbulence, not slowing down); mechanism design in the DSL next |
-| Gateway | 12,900 | 3 | last (its frame done) |
+| Music and Arts | 18,100 | 0 | chorales as a landscape, DEAM's clocks (13 Dec); 14 Dec: the cadence as a floor (S1 holds, S2 refuted) |
+| Social Science | 18,500 | 0 | conventions' tipping, synchrony vs rapport (13 Dec); 14 Dec: Lewis's conventions as a Lean model (the best-response threshold against Centola) |
+| Law | 19,800 | 0 | von Hirsch as a Lean model; three laws plugged in: US (P1, P2 hold; P3, P4 refuted), England and Wales (U1, U2 hold), Minnesota (M1 holds; M3, M4 refuted) |
+| PPE | 18,200 | 0 | social choice over landscapes (cardinal unit comparability); legitimacy on the WGI (L2 holds; L1, L3 refuted); collective action in pairs (T1 holds; T2, T3 refuted) |
+| Economics | 18,200 | 0 | the EDS (E1-E3 refuted); stylised facts (C1-C3 hold); precursors (P1 holds, P2 refuted); mechanism design as a Lean model (Vickrey) |
+| Gateway | 12,800 | 0 | Reading stubs merged (14 Dec); last |
 
 The order: the books one by one, each correcting its papers; the papers' last boxes (ISS-177, ISS-174); USC's release
 subset (ISS-141: TTLib closed, the SpaceTime clash, the public library, the comments, typed constants; the DSL,

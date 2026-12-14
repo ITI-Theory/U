@@ -131,6 +131,13 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   Psychiatry and ASD: E/I on the same data (no group difference). Computer Science: the judges' sort is Mathlib's;
   medians in the kernel (S1-S3); Hopfield with chorale contours (repetition, not bias). Law: the UK grids (strictly
   ordered; one culpability step = one harm step). Economics: stylised facts (hold) and precursors (no slowing down).
+- **14 Dec 04:0x-05:0x:** Neuroscience: the typical brain against Sheffield (within range; outside the middle half
+  on memory and slope). Music: the cadence as a floor (S1 holds). Trauma: the proportional update withdraws R3's
+  strong reading (R5 refuted; R8: recall and triggering are one act, a context gate needed). PPE: collective action
+  in pairs (reciprocity makes a cooperative basin). Social Science: Lewis's conventions in Lean. Economics: Vickrey in
+  Lean. Law: Minnesota's grid (record weight as federal). DecidableStats: the counting median proved. Gateway stubs
+  merged. 4f (bld/workingmodel/foldfine.log): kappa 8 done after 100 min; four more kappas and W6 will run into the
+  day; when MemoryFoldFine.lean appears, add F1/F2 to MemoryFoldBandJudge (as E1/E2, record MemoryFoldFine) and wire.
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.

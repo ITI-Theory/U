@@ -88,7 +88,7 @@ books/T-Theory/neuroscience/sheet_fold_band.py on {datetime.date.today()}
 
 Per kappa (thousandths): whether one pattern persists (5 of 5, overlap >= 0.9 for 2 s), whether the six-pattern
 coexistence run has an alpha peak by 3d's rule, its f0 (mHz; 0 without a peak); W6's recall at the smallest kappa with
-both (0 if none).{' Step 4f: the fold at 4,096 vertices.' if FINE else ' Step 4e: parcels area-weighted, registered in commit 557ae079.' if AREA else ''} Registered in commit 1aa0e94e; judged in `MemoryFoldBandJudge`. Generated: do not edit.
+both (0 if none).{' Step 4f: the fold at 4,096 vertices, registered in commit 764b1e5d.' if FINE else ' Step 4e: parcels area-weighted, registered in commit 557ae079.' if AREA else ''} Registered in commit 1aa0e94e; judged in `MemoryFoldBandJudge`. Generated: do not edit.
 -/
 
 namespace TTLib.Books.Neuroscience.{'MemoryFoldFine' if FINE else 'MemoryFoldArea' if AREA else 'MemoryFoldBand'}
