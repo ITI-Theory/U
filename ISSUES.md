@@ -15971,6 +15971,18 @@ as for every document. One book first, read by the author, then the rest.
       E4 HOLDS narrowly (7 of 12; production 5 of 6, importation 2 of 6, with 3 exchanges). Diagnostic after the
       verdicts: in 11 of the 13 non-drug departures culpability weighs more (shop theft, arson, money laundering,
       handling); the other 2 at money laundering's lowest harm. Book: "The exchange rate between harm and culpability".
+- [ ] Law: THE FORWARD-LOOKING SOCKET, REGISTERED (14 Dec 20:3x, Copilot, before the data are downloaded; the author's
+      prompt: Skinner, behaviour shaped by consequences, no desert). The theory: a sentence looks only forward, so prior
+      record may weigh what it predicts and no more: at an offence level, the worst record's minimum over the first
+      offender's is at most the worst category's rearrest rate over the first category's (risk-weighted). The same US
+      Sentencing Table as P1-P4 (known: the VI/I minimum ratio is 2.28 at level 15, falling with level, about 1.5 at
+      level 38). Data: US Sentencing Commission, "Recidivism Among Federal Offenders: A Comprehensive Overview" (2016;
+      public domain): the 8-year rearrest rate by criminal history category I-VI, offenders released in 2005.
+      Known (disclosed): remembered roughly, about a third for I and four fifths for VI. F1 (check): the rearrest rate
+      rises with every category step. F2 (risky): at level 15, where desert's verdict was worst, the table's VI/I ratio
+      (2.28) is at most the rearrest ratio VI/I: on the forward-looking theory the table is not over-weighted there.
+      F3: at level 38 the table's VI/I ratio is below the rearrest ratio: record under-weighted at the top. Script
+      books/T-Theory/law/forward.py writes TTLib/Books/Law/Forward.lean; judged in ForwardJudge.lean.
 - [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
