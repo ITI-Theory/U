@@ -1,0 +1,44 @@
+/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
+import TTLib.Core.Claims
+import TTLib.Books.ClinicalPsychology.EsmCapture
+
+/-!
+# Clinical Psychology: state capture in one person's daily life, judged (ISS-176)
+
+Registered in commit cd97c11c before the data were downloaded; the record `EsmCapture` is written by
+books/T-Theory/clinical-psychology/esm_capture.py. Values in thousandths.
+-/
+
+namespace TTLib.Books.ClinicalPsychology.EsmCaptureJudge
+
+open TTLib EsmCapture
+
+opaque obs : Int × Int × Int
+
+/-- The record, as the script wrote it. -/
+class Recorded : Prop where
+  rec : obs = (EsmCapture.bc, EsmCapture.meanRun, EsmCapture.surrogate95)
+
+def cWC1 : Claim where
+  id := "ClinicalPsychology.wc1-mood-basins"
+  text := "Registered WC1 (the well claim's basins): one person's momentary feeling down, over 239 days, has a bimodal \
+    distribution (Sarle's coefficient above 0.555)."
+  statement := ∀ [Recorded], 555 < obs.1
+  denial := ∀ [Recorded], ¬ 555 < obs.1
+
+instance : Refutation cWC1 := .ofDenial fun {h} => by rw [h.rec]; decide
+
+def cWC2 : Claim where
+  id := "ClinicalPsychology.wc2-capture-beyond-ar1"
+  text := "Registered WC2 (capture beyond linear persistence): with the weekly level removed, its runs above the median \
+    are longer than 95% of matched Gaussian AR(1) surrogates'."
+  statement := ∀ [Recorded], obs.2.2 < obs.2.1
+  denial := ∀ [Recorded], ¬ obs.2.2 < obs.2.1
+
+instance : Refutation cWC2 := .ofDenial fun {h} => by rw [h.rec]; decide
+
+end TTLib.Books.ClinicalPsychology.EsmCaptureJudge

@@ -15311,7 +15311,7 @@ as for every document. One book first, read by the author, then the rest.
       (14 Dec 04:5x, Copilot) Judged: R8 REFUTED (from the situation 0%, full-cue recall 0%: the memory gone until the
       fading returns it). Recall and triggering are one act in an associative memory; a context gate is the model's
       next need. Book: two paragraphs after the proportional update.
-      REGISTERED (14 Dec 06:4x, Copilot, before the data are downloaded; only the deposit's description and licence
+      REGISTERED (14 Dec 06:3x, Copilot, before the data are downloaded; only the deposit's description and licence
       read; the paper's headline known: depressive symptoms rose after the antidepressant was tapered). The book's own
       failure condition ("When the trauma-well claim fails": no recurrent state capture beyond what ordinary severity
       predicts), applied to depressed mood as a transfer. Data: Kossakowski et al. 2017 (JOPD, doi 10.5334/jopd.29; OSF
@@ -15323,6 +15323,15 @@ as for every document. One book first, read by the author, then the rest.
       Gaussian AR(1) surrogates matched to the detrended series' mean, variance and lag-1 autocorrelation (numpy seed
       0). clinical-psychology/esm_capture.py writes TTLib/Books/ClinicalPsychology/EsmCapture.lean; judged in
       EsmCaptureJudge.lean.
+      (14 Dec 06:4x, Copilot) Judged: 1,474 beeps (2012-08-13 to 2013-04-08). WC1 REFUTED (BC 0.314); WC2 REFUTED (mean
+      run 2.199 vs surrogate 95th 2.972, median 2.802; lag-1 0.436). The registration's flaw, found on reading the
+      result: the item is a 7-point scale, so detrended values tie at the median and break runs; Gaussian surrogates
+      have no ties. The observed run below the surrogates' median says the comparison is unfair, not that there is no
+      capture.
+      REGISTERED (14 Dec 06:4x, Copilot, after WC1-WC2 and because of that flaw; WC2's numbers known). WC3: as WC2, but
+      each surrogate is an AR(1) matched to the raw item's mean, variance and lag-1 autocorrelation, rounded to whole
+      steps and clipped to the item's observed range, then detrended by the same 70-beep rolling median; the observed
+      mean run exceeds the surrogates' 95th percentile. esm_capture.py --discrete adds surrogate95d to the record.
       Polyvagal (the author, 21:4x: "it is popular for a reason: its plausible and there isnt really anything else ...
       debated ... but useful ... i am positive about it, but with the obv restrictions"; he mentions a version "2"):
       the book positive about its clinical usefulness and plain about the contested physiology (Grossman 2023 and
