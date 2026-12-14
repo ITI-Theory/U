@@ -11,6 +11,7 @@ import TTLib.Papers.P17
 import TTLib.Papers.P19
 import TTLib.Books.SocialScience.ConventionsJudge
 import TTLib.Books.SocialScience.RapportJudge
+import TTLib.Theories.Conventions
 
 /-!
 # Social science · the Fractal Thesis's book
@@ -193,14 +194,16 @@ def ledger : List (List Label × Claim) :=
    ([openHypothesis], c19),
    ([interpretive], c20),
    ([empiricalResult], ConventionsJudge.cL2),
-   ([empiricalResult], ConventionsJudge.cL3)]
+   ([empiricalResult], ConventionsJudge.cL3),
+   ([kernelVerified], Theories.Conventions.cTwoBasins),
+   ([kernelVerified], Theories.Conventions.cThreshold)]
 
 #labels ledger
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
   ledger.map (·.2) ++ Papers.P16.claims ++ Papers.P19.claims ++ Papers.P17.claims ++ Papers.P4.claims ++ Papers.P1.claims
-  ++ [ConventionsJudge.cL1, RapportJudge.cN1, RapportJudge.cN2, RapportJudge.cN3]
+  ++ [Theories.Conventions.cPremise, ConventionsJudge.cL1, RapportJudge.cN1, RapportJudge.cN2, RapportJudge.cN3]
 
 #status claims
 

@@ -11170,6 +11170,10 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       (7) (14 Dec 03:5x) The UK guidelines order seriousness by harm and culpability, a partial order: the socket's
       seriousness (one Nat, total) cannot take them. Template wanted: a socket over a preorder, with parity a separate
       requirement (the strict reading of rank-ordering).
+- [ ] The DSL's third outside user: Lewis's conventions (14 Dec 04:3x, Copilot): TTLib/Theories/Conventions.lean, a
+      two-convention coordination game; proved: two strict equilibria (two basins), switching a best response exactly
+      past a/(a+b) (one half when equal); open: the premise that people best-respond to shares (Centola's 25% tipping
+      counts against it). Shapes used: socket (the game), a threshold law. Book: "Conventions as a model" (Society).
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — CLOSED
 {{Tags area.app, area.sherlock, area.theory}}
 {{Fields date.created=2026-11-28, date.start=2026-11-28, date.end=2026-12-09, epic=ISS-132-big-bang}}
