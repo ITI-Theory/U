@@ -6,6 +6,23 @@ in git history and in `CURRENT-2026-10-01-to-06.md.OBSOLETE`; open items live
 in [ISSUES.md](../../ISSUES.md); how we work is in [README.md](../../README.md);
 the other working documents are listed in [docs/agent/README.md](README.md).
 
+## Morning handover (14 Dec 07:3x, the overnight run's end; details in the dated bullets below and in ISSUES)
+
+- Every test registered before it was run and judged by the Lean kernel; all pushed. Words: Complex Systems and Formal
+  Mathematics 30k+; Neuroscience 24.5k; Computer Science 23.5k; Law 20.0k; Clinical Psychology 19.5k; Social
+  Science 19.3k; Psychiatry and ASD 18.9k; Economics 18.8k; PPE 18.7k; Music and Arts 18.6k; Gateway 12.8k.
+- Since 05:00: the lost memory in the typical brain traced to the fit, the parameter medians and the model's
+  range (ISS-180 F, L, P, MD); Hopfield on distinct chorales (H4, H5); ASD's narrow tongue (N1-N4 refuted, the other
+  way); memory as the basin's depth (C1-C3 hold; a Condorcet theorem in Conventions.lean); one person's daily life
+  against the well claim (WC1-WC4 refuted); correlation before market falls (K1, K2 hold); groups of four (G1, G3
+  hold); whose clock? (the rater's: R2, R3 hold).
+- For the author: (1) NotebookLM login (H-AL re-checks of Complex Systems and Formal Mathematics wait); (2) Dryad
+  login for Herrmann et al. (a replication of G1-G3); (3) Arrow's theorem: import, vendor or prove; (4) the loop's
+  bounds (are LO/HI physiological? a lead says alpha 35-150 /s); (5) Law's next grid needs a source not already
+  seen (Kansas and North Carolina leaked through search snippets).
+- Running: 4f (PID 19280, bld/workingmodel/foldfine.log; kappa 8 and 10 done, three more and W6 into late morning);
+  when MemoryFoldFine.lean appears, judge F1/F2 in MemoryFoldBandJudge as E1/E2 and wire.
+
 ## Now (12-13 Dec 2026, the evening past midnight: three books ready, the flock renormalised twice, CSFT taken at its word, one golden source)
 
 - **13 Dec 01:3x-03:0x (the author logged in to NotebookLM; three lanes: builds, writing, reviews):**
