@@ -11217,8 +11217,9 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       key lemma; Formal Mathematics, "The Library Reading Itself" (H-AL re-check 3: accurate). (5) DONE: the list found
       (the 17 Aug chat, 30 domains; five already in the Gateway's conclusion) and ranked in the census by shapes and
       open data: public health first (5), then ecology, urban planning, sports, diplomacy, cardiology, anthropology (4);
-      20 of 30 need onset or hysteresis, the two shapes not yet written. The Gateway's conclusion ("reach") now gives
-      the ranking. NEXT: the Onset and Hysteresis shapes (RingStability, the phantom jam and the flock's fold to place).
+      20 of 30 need onset or hysteresis, the two shapes not yet written. The Gateway gives the ranking in a new
+      section "Where next" (end of its printed conclusion; conclusions/conclusion-gateway.md, the review's working
+      source, not printed, updated too). NEXT: the Onset and Hysteresis shapes (RingStability, the phantom jam and the flock's fold to place).
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — CLOSED
 {{Tags area.app, area.sherlock, area.theory}}
 {{Fields date.created=2026-11-28, date.start=2026-11-28, date.end=2026-12-09, epic=ISS-132-big-bang}}

@@ -370,6 +370,10 @@ If the framework succeeds, it will not be because it used physics words for psyc
 
 The invitation is therefore modest and serious: read the evidence, test the predictions, and decide what the field account explains. The equations are written down, the proofs are partial and labelled, the simulations have begun, and the empirical work remains open. What happens next depends on who reads this, what they test, and which claims survive contact with the world.
 
+## Where next
+
+Fifteen disciplines are written in these books. Thirty more were named early as candidates, from marketing, journalism, veterinary medicine, sales and acting to ecology, public health and diplomacy, and the library can already say where to begin. Its census, described in the Formal Mathematics volume ("The Library Reading Itself"), knows the shapes the written books share: tipping points, deepening, ordered responses and potential games. It ranks the thirty by how many of those shapes each discipline's own literature already shows, and by whether open data exist to test them. Public health comes first. Ecology, urban planning, sports, diplomacy, cardiology and anthropology follow. Twenty of the thirty need one of two shapes the library does not yet have. One is an onset, where a steady state loses its stability, as an epidemic takes off once each case infects more than one other. The other is hysteresis, where history decides between two outcomes under the same rule, as a lake once turned murky stays murky long after the cause is removed. Which shapes a discipline shows is a judgement, made from each field's textbook cases `interpretive`. What the ranking does say is that writing those two shapes would open more of the remaining disciplines than any single new book would.
+
 # Evidence Ledger
 
 | Claim | Label | Source |
@@ -395,6 +399,7 @@ The invitation is therefore modest and serious: read the evidence, test the pred
 | Music and art function as experiential explorations of perturbation and response, not proofs of the physics. | `interpretive` | Synthesis paper; music-affect work [@juslin2013] |
 | Clinical implications in this volume are hypotheses and interpretive tools, not treatment advice. | `open-hypothesis` | Soma-Field paper; Voyage into Trauma |
 | The Gateway's central public claim is that feeling can be approached as a field problem. | `interpretive` | This Gateway conclusion |
+| Of the thirty disciplines named as future work, public health ranks first by the shapes its literature shows and its open data; twenty of the thirty need onset or hysteresis, shapes the library does not yet have. | `interpretive` | Where next; `Tools/ShapesCensus.lean` |
 
 ## The ledger against the model {.unnumbered}
 
