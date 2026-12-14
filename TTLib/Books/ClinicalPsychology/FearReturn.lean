@@ -26,6 +26,8 @@ def conditions : List Condition :=
    ⟨"updateLater", [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]⟩,
    ⟨"extinctionLaterHot", [100, 100, 100, 100, 100, 100, 100, 100, 100, 100]⟩,
    ⟨"updatePropLater", [100, 100, 100, 100, 100, 100, 100, 100, 100, 100]⟩,
-   ⟨"fearRecalledProp", [100, 100, 100, 100, 100, 100, 100, 100, 100, 100]⟩]
+   ⟨"fearRecalledProp", [100, 100, 100, 100, 100, 100, 100, 100, 100, 100]⟩,
+   ⟨"updatePropNow", [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]⟩,
+   ⟨"fearRecalledPropNow", [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]⟩]
 
 end TTLib.Books.ClinicalPsychology.FearReturn

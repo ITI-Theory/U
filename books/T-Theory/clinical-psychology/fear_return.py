@@ -96,6 +96,8 @@ def run(seed):
             w = (1 - RHO) * w
         out["updatePropLater"] = test(fade(prop), C, A, trng(4))
         out["fearRecalledProp"] = test_full(fade(prop), F, trng(5))
+        out["updatePropNow"] = test(prop, C, A, trng(6))
+        out["fearRecalledPropNow"] = test_full(prop, F, trng(7))
     return out
 
 
@@ -103,7 +105,7 @@ def main():
     runs = [run(s) for s in range(SEEDS)]
     keys = ["extinctionNow", "extinctionLater", "updateLater", "extinctionLaterHot"]
     if PROP:
-        keys += ["updatePropLater", "fearRecalledProp"]
+        keys += ["updatePropLater", "fearRecalledProp", "updatePropNow", "fearRecalledPropNow"]
     for k in keys:
         print(f"{k}: fear returns {np.mean([r[k] for r in runs]):.1f}% ({[r[k] for r in runs]})", flush=True)
     body = ",\n   ".join(f'⟨"{k}", {[r[k] for r in runs]}⟩' for k in keys)

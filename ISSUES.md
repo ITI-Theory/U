@@ -15287,6 +15287,9 @@ as for every document. One book first, read by the author, then the rest.
       full is recalled in at least 90% (remembered, not triggered: the state EMDR aims at, which the binary window test
       could not find). Both parts must hold. fear_return.py --proportional adds "updatePropNow" and "fearRecalledPropNow";
       judged in FearReturnJudge.lean.
+      (14 Dec 04:5x, Copilot) Judged: R8 REFUTED (from the situation 0%, full-cue recall 0%: the memory gone until the
+      fading returns it). Recall and triggering are one act in an associative memory; a context gate is the model's
+      next need. Book: two paragraphs after the proportional update.
       Polyvagal (the author, 21:4x: "it is popular for a reason: its plausible and there isnt really anything else ...
       debated ... but useful ... i am positive about it, but with the obv restrictions"; he mentions a version "2"):
       the book positive about its clinical usefulness and plain about the contested physiology (Grossman 2023 and

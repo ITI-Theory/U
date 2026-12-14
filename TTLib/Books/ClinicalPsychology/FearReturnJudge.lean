@@ -74,6 +74,15 @@ def cR7 : Claim where
 
 instance : Witness cR7 := .of fun {h} => by rw [h.conds]; decide
 
-def claims : List Claim := [cR1, cR2, cR3, cR4, cR5, cR7]
+def cR8 : Claim where
+  id := "ClinicalPsychology.r8-remembered-not-triggered-now"
+  text := "Registered R8: right after the proportional update, before fading, fear returns from the situation in at most \
+    a fifth of cues and the memory cued in full is recalled in at least 90%: remembered, not triggered."
+  statement := ∀ [Recorded], total condsObs "updatePropNow" ≤ 200 ∧ 900 ≤ total condsObs "fearRecalledPropNow"
+  denial := ∀ [Recorded], ¬ (total condsObs "updatePropNow" ≤ 200 ∧ 900 ≤ total condsObs "fearRecalledPropNow")
+
+instance : Refutation cR8 := .ofDenial fun {h} => by rw [h.conds]; decide
+
+def claims : List Claim := [cR1, cR2, cR3, cR4, cR5, cR7, cR8]
 
 end TTLib.Books.ClinicalPsychology.FearReturnJudge
