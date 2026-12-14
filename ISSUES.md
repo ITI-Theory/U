@@ -15365,6 +15365,12 @@ as for every document. One book first, read by the author, then the rest.
       the n = 128 cost), adjacent still nothing. The design's flaw: the decision measured as a small difference of two
       large times; time it inside Lean next. Theorem: Proportionality.ordinal_of_adjacent (the adjacent check implies
       Ordinal; a verified optimisation). Book: "Compiling a Theory".
+      REGISTERED (14 Dec 01:4x, Copilot, after K1-K3 and because of their flaw; known first: the wall-time runs and one
+      profiler probe, full n = 64: type checking 3.24 s). The cost measured inside Lean: the same files with
+      `set_option profiler true` (threshold 0) on the deciding theorem; the cumulative "type checking" time Lean prints;
+      sizes n in {32, 64, 128, 256}; best of 2. K4: the full predicate's log-log slope in [1.6, 2.4]. K5: the adjacent
+      check's in [0.6, 1.4]. decide_cost.py --profile writes TTLib/Books/ComputerScience/DecideProfile.lean; judged in
+      DecideCostJudge.lean.
 - [ ] Law: von Hirsch's proportionality against a sentencing scale, REGISTERED (13 Dec 23:4x, Copilot, before the
       table is downloaded; the table's general shape known, as everyone's). The scale: the US Sentencing Commission's
       Sentencing Table (Guidelines Manual 2024, Ch. 5 Pt. A; public domain, a US government work): offence levels 1-43
