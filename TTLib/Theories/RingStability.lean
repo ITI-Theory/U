@@ -6,6 +6,8 @@ Authors: Alistair Johnson
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Data.Real.Basic
+import Mathlib.Analysis.Complex.Trigonometric
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import TTLib.Core.Claims
 
 /-!
@@ -51,6 +53,42 @@ theorem fvd_boundary_long (a l V' : ℝ) (ha : a ≠ 0)
   have : a * (2 * V' - a - 2 * l) = 0 := by linear_combination h
   have h2 := (mul_eq_zero.mp this).resolve_left ha
   linear_combination h2 / 2
+
+/-- The delayed first-order ring (a walker's speed set by the gap a reaction time tau earlier, slope V'): at the
+stability boundary z = i omega of the characteristic equation i omega = V' (e^{i theta} - 1) e^{-i omega tau}, the
+frequency is fixed by the modulus: omega = 2 V' sin (theta / 2). -/
+theorem delay_boundary_modulus (V' θ ω τ : ℝ) (hV : 0 < V') (hω : 0 < ω) (hθ : 0 < θ) (hθ2 : θ < 2 * Real.pi)
+    (h : Complex.I * ω = V' * (Complex.exp (Complex.I * θ) - 1) * Complex.exp (-(Complex.I * ω * τ))) :
+    ω = 2 * V' * Real.sin (θ / 2) := by
+  have hn := congrArg (‖·‖) h
+  simp only [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs] at hn
+  have he : ‖Complex.exp (-(Complex.I * ω * τ))‖ = 1 := by
+    rw [Complex.norm_exp]; simp
+  rw [he, mul_one, Complex.norm_exp_I_mul_ofReal_sub_one, Real.norm_eq_abs] at hn
+  have hs : 0 < Real.sin (θ / 2) := Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
+  rw [abs_of_pos hω, abs_of_pos hV, abs_of_pos (by linarith)] at hn
+  linarith
+
+/-- With the phase condition omega tau = theta / 2, the modulus gives the criterion V' tau = theta / (4 sin (theta/2))
+(one half on a long ring). -/
+theorem delay_boundary (V' θ ω τ : ℝ) (hs : 0 < Real.sin (θ / 2)) (hmod : ω = 2 * V' * Real.sin (θ / 2))
+    (hph : ω * τ = θ / 2) : V' * τ = θ / (4 * Real.sin (θ / 2)) := by
+  rw [eq_div_iff (by positivity)]
+  rw [hmod] at hph
+  linarith
+
+def cDelay : Claim where
+  id := "RingStability.delay-boundary"
+  text := "The delayed first-order ring's stability boundary: the modulus of its characteristic equation fixes \
+    omega = 2 V' sin(theta/2), and with the phase condition omega tau = theta/2 the criterion is V' tau = theta / \
+    (4 sin(theta/2)), used in the single-file reaction-time test. The phase condition itself is not proved here."
+  statement := ∀ (V' θ ω τ : ℝ), 0 < V' → 0 < ω → 0 < θ → θ < 2 * Real.pi →
+    Complex.I * ω = V' * (Complex.exp (Complex.I * θ) - 1) * Complex.exp (-(Complex.I * ω * τ)) →
+    ω * τ = θ / 2 → V' * τ = θ / (4 * Real.sin (θ / 2))
+
+instance : Witness cDelay := .of fun V' θ ω τ hV hω hθ hθ2 h hph =>
+  delay_boundary V' θ ω τ (Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith))
+    (delay_boundary_modulus V' θ ω τ hV hω hθ hθ2 h) hph
 
 def cBoundary : Claim where
   id := "RingStability.fvd-boundary"

@@ -234,6 +234,7 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], CrowdTwoGapJudge.cB2),
    ([simulated], CrowdFoldJudge.cC1),
    ([kernelVerified], Theories.RingStability.cBoundary),
+   ([kernelVerified], Theories.RingStability.cDelay),
    ([empiricalResult], PoleGnutellaJudge.cQ2),
    ([empiricalResult], PoleGnutellaJudge.cQ3),
    ([empiricalResult], PoleSelectJudge.cS1),
