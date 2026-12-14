@@ -6610,6 +6610,14 @@ self-coupling 6/5, 8 at 0. Books: Neuroscience "The eight-mechanism energy has n
 FM (energy8 paragraph). OPEN, the author's choice: the repair, (a) +-1 states and zero self-coupling, (b) +-1 at 6/5,
 (c) continuous with a saturating activation e' = e + dt(-e + W tanh(g e)), the gain as the limbic temperature
 (Copilot's recommendation), (d) leave as stated.
+(14 Dec 15:29, the author: "def c) pls") DONE: TTLib/Theories/LimbicGain.lean, kernel-verified. |tanh x| <= |x| (from
+sinh x <= x cosh x, not in Mathlib) and tanh monotone (via artanh); one_valley: below gain 2/5 every state flows to
+rest geometrically (row sums of |W8| <= 5/2); four_valleys: at gain 1, dt 1/20, four disjoint boxes (radius 1/2 about
+the numerically found fixed points of fear, nostalgia, awe, entrainment) each invariant under a certified step (tanh
+through the certified exp). Numerical (labelled): valleys from the four patterns 1 below 0.458 = 1/lambda_max, 2 at
+0.5, 3 at 0.8, 4 at 1 and 1.5, 3 at 2; awe's valley = -fear's from 0.5 to 1.2 (tanh odd), not at 1.5. Book:
+Neuroscience "The limbic gain makes the valleys"; FM pointer. Next, if wanted: place the gain cascade in the SHAPES
+census (Onset); which pattern runs to which valley is numerical only.
 
 The order: the books one by one, each correcting its papers; the papers' last boxes (ISS-177, ISS-174); USC's release
 subset (ISS-141: TTLib closed, the SpaceTime clash, the public library, the comments, typed constants; the DSL,
