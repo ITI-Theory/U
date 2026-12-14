@@ -50,10 +50,12 @@ def inside(lo, hi, centre, r=Fr(1, 2)):
     return all(c - r <= l and h <= c + r for l, h, c in zip(lo, hi, centre))
 
 
-def chain(lo, hi, bias, target, limit):
+def chain(lo, hi, bias, target, limit, links=3):
+    """Boxes from (lo, hi) until inside the target box, padded to a multiple of `links` steps (the target box is
+    invariant, so the padding stays inside; checked)."""
     boxes = [(lo, hi)]
     for _ in range(limit):
-        if inside(lo, hi, target):
+        if inside(lo, hi, target) and (len(boxes) - 1) % links == 0:
             return boxes
         a, b = step(np.array([float(x) for x in lo]), np.array([float(x) for x in hi]), np.array(bias, float))
         lo, hi = grid(a, b)
@@ -105,7 +107,8 @@ def chunks(name, doc, bs, size=50):
 def main():
     fb3 = chain(*outward([c - Fr(1, 10000) for c in CUE], [c + Fr(1, 10000) for c in CUE]), [0.0] * 8, SAFE_C, 1000)
     loss = chain(*outward(SAFE_C, SAFE_C), [0.6 * s for s in SIGNS], DEEP_C, 3000)
-    print(f"fb3: {len(fb3) - 1} steps; loss: {len(loss) - 1} steps")
+    persist = chain(*loss[-1], [0.0] * 8, FEAR_C, 1000)
+    print(f"fb3: {len(fb3) - 1} steps; loss: {len(loss) - 1} steps; persist: {len(persist) - 1} steps")
     body = lambda bs: ",\n    ".join(f"({nums(lo)}, {nums(hi)})" for lo, hi in bs)
     OUT.write_text(f"""/-
 Copyright (c) 2026 Alistair Johnson. All rights reserved.
@@ -120,6 +123,7 @@ books/T-Theory/neuroscience/limbic_chains.py on {datetime.date.today()}
 Each chain is a list of certificate entries, each packed as one natural number (`BoxChain.ofPacked`: a box's eight lower and eight upper ends, then bounds of `tanh` at them, thirty-two numerators over `2⁴⁰`, each shifted by `2⁴⁷`, in base `2⁴⁸`). `BoxChain.chainCheck` checks, step by
 step, that the certified box step takes each box inside the next. `fb3`: {len(fb3)} boxes from the cue to safety's
 valley, no bias. `loss`: {len(loss)} boxes from safety's centre to the deepened fear, learned-fear bias `3/5`.
+`persist`: {len(persist)} boxes from the end of `loss`, the bias removed, into fear's valley.
 Generated: do not edit.
 -/
 
@@ -129,13 +133,15 @@ namespace TTLib.Theories.LimbicChains
 
 {chunks("loss", "Learned fear without learned safety: from safety's centre.", loss)}
 
+{chunks("persist", "The learned fear removed: from the end of `loss`, no bias, into fear's valley.", persist)}
+
 /-- The deepened fear's centre under the learned-fear bias `3/5`, in hundredths (computed numerically). -/
 def deepFear100 : List Int := [{", ".join(str(int(x * 100)) for x in DEEP_C)}]
 
 end TTLib.Theories.LimbicChains
 """, encoding="utf-8", newline="\n")
     print("wrote", OUT, OUT.stat().st_size, "bytes")
-    checks(fb3, loss)
+    checks(fb3, loss, persist)
 
 
 CHECKS = U / "TTLib" / "Theories" / "LimbicChainChecks.lean"
@@ -155,9 +161,10 @@ def seg_theorems(name, bias, n):
     return "\n\n".join(lines), K
 
 
-def checks(fb3, loss):
+def checks(fb3, loss, persist):
     a, ka = seg_theorems("fb3", "0", len(fb3) - 1)
     b, kb = seg_theorems("loss", "lossBias", len(loss) - 1)
+    c, kc = seg_theorems("persist", "0", len(persist) - 1)
     CHECKS.write_text(f"""/-
 Copyright (c) 2026 Alistair Johnson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE-APACHE.
@@ -172,7 +179,7 @@ import TTLib.Theories.LimbicChains
 
 Each theorem checks {L} links of a chain (`BoxChain.chainCheck`, decided by the kernel); one declaration per segment
 keeps the kernel's memory small (a whole chain in one declaration grew past 13 GB). `BoxChain.chain_segs` composes them.
-`fb3`: {ka} segments; `loss`: {kb} segments. Generated: do not edit.
+`fb3`: {ka} segments; `loss`: {kb} segments; `persist`: {kc} segments. Generated: do not edit.
 -/
 
 namespace TTLib.Theories.LimbicChainChecks
@@ -183,9 +190,11 @@ open TTLib.Theories BoxChain
 
 {b}
 
+{c}
+
 end TTLib.Theories.LimbicChainChecks
 """, encoding="utf-8", newline="\n")
-    print("wrote", CHECKS, ka, kb)
+    print("wrote", CHECKS, ka, kb, kc)
 
 
 if __name__ == "__main__":

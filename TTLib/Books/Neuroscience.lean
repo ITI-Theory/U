@@ -295,6 +295,8 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Theories.Learning.cMirror),
    ([kernelVerified], Theories.Learning.cBias),
    ([kernelVerified], Theories.LearnedFear.cSafetyLost),
+   ([kernelVerified], Theories.LearnedFear.cFearPersists),
+   ([kernelVerified], Theories.LearnedFear.cSafetyLearned),
    ([kernelVerified], Theories.FairBenchmark.cFB2),
    ([kernelVerified], Theories.FairBenchmark.cFB3)]
 

@@ -12,7 +12,7 @@ import TTLib.Theories.LimbicChains
 
 Each theorem checks 3 links of a chain (`BoxChain.chainCheck`, decided by the kernel); one declaration per segment
 keeps the kernel's memory small (a whole chain in one declaration grew past 13 GB). `BoxChain.chain_segs` composes them.
-`fb3`: 41 segments; `loss`: 133 segments. Generated: do not edit.
+`fb3`: 41 segments; `loss`: 133 segments; `persist`: 3 segments. Generated: do not edit.
 -/
 
 namespace TTLib.Theories.LimbicChainChecks
@@ -720,5 +720,20 @@ theorem loss_segs : ∀ k < 133, chainCheck lossBias (((LimbicChains.loss.drop (
   | 131, _ => loss_seg_131
   | 132, _ => loss_seg_132
   | k + 133, h => absurd h (by omega)
+
+theorem persist_seg_0 : chainCheck 0 (((LimbicChains.persist.drop (3 * 0)).take (3 + 1)).map ofPacked) = true := by
+  decide +kernel
+
+theorem persist_seg_1 : chainCheck 0 (((LimbicChains.persist.drop (3 * 1)).take (3 + 1)).map ofPacked) = true := by
+  decide +kernel
+
+theorem persist_seg_2 : chainCheck 0 (((LimbicChains.persist.drop (3 * 2)).take (3 + 1)).map ofPacked) = true := by
+  decide +kernel
+
+theorem persist_segs : ∀ k < 3, chainCheck 0 (((LimbicChains.persist.drop (3 * k)).take (3 + 1)).map ofPacked) = true
+  | 0, _ => persist_seg_0
+  | 1, _ => persist_seg_1
+  | 2, _ => persist_seg_2
+  | k + 3, h => absurd h (by omega)
 
 end TTLib.Theories.LimbicChainChecks

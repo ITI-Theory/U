@@ -6642,6 +6642,11 @@ boxes); a run the kernel cannot finish is reported as numerical only, labelled s
       is a trajectory), Hebbian learning blind to it, a bias the only breaker; with learned-fear bias 3/5, safety's
       centre is in a deepened fear from step 399 on, for ever (certificate, 133 segments), apart from safety's box.
       Books: CS "The fair benchmark"; Neuroscience learned safety, the learned-X family, safety lost.
+      (14 Dec 18:38, Copilot) UNLEARNING FEAR IS NOT LEARNING SAFETY, kernel-verified (LearnedFear.lean): the bias removed
+      after learned fear, the state is in fear's valley 9 steps later, for ever (a third chain, persist, 3 segments);
+      learned safety (the opposite bias) carries fear's centre into the deepened safety (by the mirror: bstep1_neg,
+      iterate_neg, no new computation). The SHAPES Hysteresis placement needs the full bias window: open. Generator
+      now pads chains to a multiple of 3 steps. Book: Neuroscience "Unlearning fear is not learning safety".
 
 The order: the books one by one, each correcting its papers; the papers' last boxes (ISS-177, ISS-174); USC's release
 subset (ISS-141: TTLib closed, the SpaceTime clash, the public library, the comments, typed constants; the DSL,
