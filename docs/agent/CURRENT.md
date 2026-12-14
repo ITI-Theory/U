@@ -157,6 +157,9 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   2017 ESM, CC BY; WC1-WC4 refuted: not bimodal; negative affect no stickier than matched AR(1), with the flaw (Likert
   ties) found and corrected by registered amendments; WC4 declared the last on that dataset). The book's own failure
   condition, for one person with depression; the trauma claim stays open. 4f: kappa 8 and 10 done (06:30).
+- **14 Dec 06:5x-07:1x:** Economics: correlation before market-wide falls (K1, K2 hold, 4 of 6 on the boundary;
+  not before March 2020 or January 2022). Law: a blind grid test (Kansas) considered and left: a search snippet showed
+  two of its cells and the only copy found is unofficial; the official KSSC PDF is needed first.
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
