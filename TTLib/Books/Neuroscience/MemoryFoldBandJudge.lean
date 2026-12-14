@@ -5,6 +5,7 @@ Authors: Alistair Johnson
 -/
 import TTLib.Core.Claims
 import TTLib.Books.Neuroscience.MemoryFoldBand
+import TTLib.Books.Neuroscience.MemoryFoldArea
 
 /-!
 # The working model, step 4d: the memory band on the folded sheet, judged (ISS-180)
@@ -44,5 +45,33 @@ def cM2 : Claim where
   denial := ∀ [Recorded], ¬ (both bandsObs = true ∧ 90 ≤ recallObs)
 
 instance : Refutation cM2 := .ofDenial fun {h} => by rw [h.bands, h.recall]; decide
+
+opaque areaBandsObs : List MemoryFoldArea.Band
+opaque areaRecallObs : Nat
+
+/-- Step 4e's record (parcels area-weighted), as the script wrote it. -/
+class RecordedArea : Prop where
+  bands : areaBandsObs = MemoryFoldArea.bands
+  recall : areaRecallObs = MemoryFoldArea.recall
+
+def bothArea (bs : List MemoryFoldArea.Band) : Bool := bs.any fun b => b.persists && b.peak
+
+def cE1 : Claim where
+  id := "Neuroscience.e1-fold-area-band"
+  text := "Registered E1 (step 4e): with parcels area-weighted, some memory strength between 10 and 14 both holds a \
+    pattern and leaves the alpha rhythm on the fold."
+  statement := ∀ [RecordedArea], bothArea areaBandsObs = true
+  denial := ∀ [RecordedArea], ¬ bothArea areaBandsObs = true
+
+instance : Witness cE1 := .of fun {h} => by rw [h.bands]; decide
+
+def cE2 : Claim where
+  id := "Neuroscience.e2-fold-area-recall"
+  text := "Registered E2 (step 4e): with parcels area-weighted, at the smallest such strength six patterns are recalled \
+    from 30%-corrupted cues in at least 90 of 100 trials."
+  statement := ∀ [RecordedArea], bothArea areaBandsObs = true ∧ 90 ≤ areaRecallObs
+  denial := ∀ [RecordedArea], ¬ (bothArea areaBandsObs = true ∧ 90 ≤ areaRecallObs)
+
+instance : Refutation cE2 := .ofDenial fun {h} => by rw [h.bands, h.recall]; decide
 
 end TTLib.Books.Neuroscience.MemoryFoldBandJudge
