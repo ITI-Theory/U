@@ -15606,6 +15606,14 @@ as for every document. One book first, read by the author, then the rest.
       h3/h1 is larger for Condition_MH_SA = 1 than for 0. R4 (R3's history version): h3/h1 is larger for 10+ prior
       felony arrest episodes than for 0-2. law/recidivism.py writes TTLib/Books/Law/Recidivism.lean; judged in
       TTLib/Books/Law/RecidivismJudge.lean.
+      (14 Dec 14:25, Copilot) Judged (6,340,524 bytes; 25,835 people; the year columns are first arrests, none in two
+      years; within-3-years = any). R1 HOLDS (h 0.299, 0.252, 0.193); R2 HOLDS (0.401, 0.561, 0.626, 0.691); R3 HOLDS
+      (h3/h1 0.664 with MH/SA, 0.631 without); R4 REFUTED (0.659 for 10+, 0.693 for 0-2). Diagnostic (labelled, after
+      the verdicts): 2,000 bootstrap resamples, 95% intervals of the differences [-0.020, 0.084] (R3) and [-0.121,
+      0.051] (R4): both within noise. Finding: h3/h1 is 0.63-0.69 in every group; record and need set the level, not
+      the rate of fall. First build: the field name `rec` (the recursor) again; renamed. Book: Law, "The record from
+      the other side: recidivism as a basin" (after the Minnesota grid). Next, if wanted: place R1 in the SHAPES census
+      (Deepening, with heterogeneity as its stated rival).
 - [ ] Computer Science: the cost of judging a law by its theory, REGISTERED (14 Dec 01:1x, Copilot, before any
       code; one measurement known: the US table, n = 43 levels by 6, decided in ~10 s of `lake env lean`, imports
       included). Synthetic monotone tables (levels n in {16, 32, 64, 128}, six categories, minimums strictly rising),
