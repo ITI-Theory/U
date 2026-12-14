@@ -35,6 +35,7 @@ import TTLib.Books.Neuroscience.MemoryFoldBandJudge
 import TTLib.Books.Neuroscience.LinewidthSheffieldJudge
 import TTLib.Books.Neuroscience.SheffieldModelJudge
 import TTLib.Books.Neuroscience.LoopLinewidthJudge
+import TTLib.Theories.FreeEnergy
 
 /-!
 # Neuroscience · the Fractal Thesis's book
@@ -281,7 +282,8 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], LoopLinewidthJudge.cL3),
    ([empiricalResult], LoopLinewidthJudge.cP1),
    ([simulated], LoopLinewidthJudge.cP4),
-   ([simulated], LoopLinewidthJudge.cMD3)]
+   ([simulated], LoopLinewidthJudge.cMD3),
+   ([kernelVerified], Theories.FreeEnergy.cFreeEnergy)]
 
 #labels ledger
 

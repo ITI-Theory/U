@@ -204,6 +204,8 @@ An exe in U's root package will not link here (its dependencies need a C compile
   wrong goal sinks the search (unfolding `Monotone` blocked `StrictMono.monotone`). Keep a definition folded and give
   unsafe intro rules instead; give forward rules a negative norm penalty when simp would rewrite their hypotheses
   first (`1 / 2` becomes `2⁻¹`); register a structure's positivity fields (`Game.ha`) as safe apply rules.
+- Writing LaTeX into a book from Python: use raw strings (`r\"\"\"...\"\"\"`). In a plain string `\t`, `\b`, `\f`, `\r`
+  and `\n` are escapes: `\tfrac` and `\top` became a tab (14 Dec, Neuroscience); check `"\t" not in t` before writing.
 - A run-length test on a Likert item against Gaussian surrogates is unfair: ties at the median break runs. Round the
   surrogates to the scale's steps (`clinical-psychology/esm_capture.py`, WC3).
 - a module edited but not rebuilt is read stale by `lake env lean` on its importers: `lake build` the edited module

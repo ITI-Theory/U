@@ -6589,6 +6589,11 @@ TAKEN; (3) ephaptic coupling in a NEURON/LFPy column: DECLINED for this release 
 models). Computer Science: (1) dynamic swarm benchmark with packet loss and (2) FM-HN trained by autograd on MNIST:
 LATER (projects of their own); (3) computable rational field operators in Lean (an executable exp with a proved error
 bound, Benchmark.lean's #eval restored): TAKEN.
+(14 Dec 13:5x, Copilot) DONE: Neuroscience "Free energy is a Hopfield energy" (TTLib/Theories/FreeEnergy.lean: with
+symmetric precisions F = H + c, J = -(W^T Pi_y W + Pi_mu), b = W^T Pi_y y + Pi_mu m; the reading: one basin only, so
+the many-basin landscape is the programme's own claim). Computer Science "Computing what the theorems are about"
+(TTLib/Theories/ComputableExp.lean: ratExp with ratExpErr certified from Real.exp_bound; exp_reduce; e to seven
+decimals decided over Q; the softmax, update and benchmark over Q listed as engineering still to do).
 
 The order: the books one by one, each correcting its papers; the papers' last boxes (ISS-177, ISS-174); USC's release
 subset (ISS-141: TTLib closed, the SpaceTime clash, the public library, the comments, typed constants; the DSL,
