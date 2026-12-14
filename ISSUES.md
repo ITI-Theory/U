@@ -16164,6 +16164,16 @@ as for every document. One book first, read by the author, then the rest.
       square), Kalai-Smorodinsky the same point there; the product invariant to rescaling a party's unit, the sum not;
       Rubinstein's shares (1-d2)/(1-d1d2), within (1-d)/2 of Nash's half; Fehr-Schmidt ultimatum threshold a/(1+2a) < 1/2.
       Curved frontiers not in the library. H-AL q2 (chats) could not see the chats (source-scoped ask); no finding.
+    - PPE test REGISTERED (15 Dec 00:0x, before any data downloaded or seen): poverty as a basin. Proof first:
+      TTLib/Theories/Poverty.lean (Alkire-Foster M0 = H x A, decomposable; depth raises M0 not H; the cutoff a rim).
+      Data: UNDP Human Development Report 2025 (or latest) multidimensional poverty table, one row per country, its
+      latest survey: H (headcount), A (intensity), share vulnerable (score 20-33%), income poverty at the World
+      Bank's extreme line. Countries missing a value left out of that test only.
+      M1 (check): Spearman(H, A) > 0.8: where the basin is wider it is deeper.
+      M2 (risky, the rim is a ridge): the vulnerable share rises with H among countries with H < 20% (Spearman > 0)
+      and falls with H among countries with H > 50% (Spearman < 0); both needed.
+      M3 (risky): Spearman(H, income poverty) > 0.7.
+      Python reads the table into TTLib/Books/PPE/Poverty.lean; Lean judges (PovertyJudge.lean).
 - [ ] PPE: CONDITIONAL COOPERATION AS A CONTRACTION, REGISTERED (14 Dec 22:5x, Copilot, before any response slope is
       computed; H-AL's PPE expert review, q3: Fischbacher, Gaechter and Fehr 2001's conditional cooperators). The
       model: a linear response s' = a + b s with 0 <= b < 1 is a contraction to one fixed point (one basin; proved in the
