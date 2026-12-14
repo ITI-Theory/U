@@ -6584,6 +6584,25 @@ question again; small edits trigger none.
 | Book 0: The Evolution | 2,400 + chronicle | 0 | ADDED (14 Dec 21:4x, the author: "book 0, def."): to the same standard before release (review, tests where it claims, the chat sweep); its length follows the chronicle, not the 30k rule; from Phase Dot, condensed (ISS-133) |
 | Background | 3,200 | 0 | ADDED (14 Dec 21:4x, the author: "background, not nec short primer ... book0 comes from phasedot ... but so does backround ... guitar IR ... thats where the idea came from...so is in evolution...but the guitar fx stuff...in background"): a full book; the chats by concept (ISS-134): Evolution tells where an idea came from (the story), Background teaches its substance (e.g. impulse responses, convolution, guitar FX and cabinet IRs, behind the Green's-function reading); later |
 
+Levels against the books (14 Dec 23:2x, the author: "do we have books that cover all the levels?"): no. From
+`python sherlock/book_floors.py suggest` (930 ledger rows, Sherlock's word-matched floors, none confirmed) and a hand
+correction for what the word-matching misses (PPE's pairs are dyad, its groups of four human-group, Complex Systems'
+flocks flock, Neuroscience's columns local-circuit, Law's and PPE's countries regional-institutional): the astrophysical
+levels have no domain book (compact-object, stellar-cluster, galaxy-cluster, cosmic-filaments, species-stellar,
+civilisational-solar; stellar, galactic-disc, cosmic-web, planetary only in the Atlas, the Course and Background), and the
+animal levels (bird, colony-roost) none directly. A candidate missing book: astrophysics and cosmology (the
+soma-astrophysics draft, marked .OBSOLETE tonight, was an early attempt); a second: biology and ecology. For the author.
+- [x] (14 Dec 23:1x) books/T-Theory/soma-astrophysics marked .OBSOLETE (commit dcb140a6): no book included it, not a
+      registered paper; its content is the zUSF paper's (P11, not P20 as the commit message says) with stronger claims:
+      "LIGO/Virgo detections are measurements of the Green's function of spacetime" (the defensible form: the ringdown
+      measures quasi-normal frequencies, the poles of the remnant's perturbation Green's function; zUSF already says
+      the waves "probe the retarded response"); `cosmological_correspondence` presented as stating that gravity is
+      spacetime's impulse response (it proves only a scale-19 FieldEquation inhabited; Formal Mathematics names it
+      theorem-shaped documentation); "consciousness at the cosmological limit" (nowhere else). books/T-Theory/kappas and
+      conclusions are likewise built by nothing (only cited as sources in two Philosophy ledger rows) and carry drifted
+      claims (kappa-physics: "a D-Wave quantum annealer as the physical implementation", QUANT-EXP-1 was statevector
+      simulation; "demonstrated explicitly", "no free parameters"): marking them .OBSOLETE waits on the author.
+
 H-AL's advice for the last stretch to 30k (14 Dec 13:3x; answers private, Me/notebooklm/hal-answers/2026-12-14-
 neuroscience-advice.md, -computer-science-advice.md; sources 5cb6b80f, ad445d58). Neuroscience: (1) arousal measured
 (HRV or skin conductance) against the EEG slope and alpha line: CHECKED, none qualifies yet (ds003828 deleted from

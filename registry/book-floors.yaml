@@ -3,6 +3,4497 @@
 # `confirmed: true`; a confirmed row is kept on every rerun. floor: null spans the floors.
 schema: 1
 rows:
+  Background.usf-counts:
+    domain: tTheory
+    floor: string-boundary
+    matched:
+    - string-boundary
+    confirmed: false
+  Background.usf-reading:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Background.zoom-structure:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Background.zoom-grammar:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Background.televator:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Background.green-physics:
+    domain: tTheory
+    floor: nuclear
+    matched:
+    - nuclear
+    confirmed: false
+  Background.green-reading:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Background.kg-finding:
+    domain: tTheory
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Background.kg-memory:
+    domain: tTheory
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Background.kk:
+    domain: tTheory
+    floor: string-boundary
+    matched:
+    - string-boundary
+    - human-vertebrate
+    confirmed: false
+  Background.budget-arithmetic:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Background.budget-counting:
+    domain: tTheory
+    floor: observable-universe
+    matched:
+    - observable-universe
+    confirmed: false
+  Background.wkb:
+    domain: tTheory
+    floor: molecular
+    matched:
+    - molecular
+    - human-vertebrate
+    confirmed: false
+  Background.kramers:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Background.einstein-derivation:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Background.einstein-measurement:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Background.adler:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Background.clinical:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Background.fiedler:
+    domain: tTheory
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Background.nash:
+    domain: tTheory
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Background.gutenberg-richter:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Background.abduction-philosophy:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Background.abduction-model:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Background.falsification:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Background.structure:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Background.brecvema:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Books.lean:
+    domain: society
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Background.cyc:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Background.qp:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  ClinicalPsychology.ledger-1:
+    domain: trauma
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ClinicalPsychology.ledger-2:
+    domain: trauma
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ClinicalPsychology.ledger-3:
+    domain: trauma
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  ClinicalPsychology.ledger-4:
+    domain: trauma
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ClinicalPsychology.ledger-5:
+    domain: trauma
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ClinicalPsychology.ledger-6:
+    domain: trauma
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ClinicalPsychology.ledger-7:
+    domain: trauma
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ClinicalPsychology.ledger-8:
+    domain: trauma
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  ClinicalPsychology.ledger-9:
+    domain: trauma
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  ClinicalPsychology.ledger-10:
+    domain: trauma
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ClinicalPsychology.ledger-11:
+    domain: trauma
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ClinicalPsychology.ledger-12:
+    domain: trauma
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ClinicalPsychology.ledger-13:
+    domain: trauma
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ClinicalPsychology.ledger-14:
+    domain: trauma
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  ClinicalPsychology.ledger-15:
+    domain: trauma
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ClinicalPsychology.ledger-16:
+    domain: trauma
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Books.registry:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  Books.statevector:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  ClinicalPsychology.ledger-20:
+    domain: trauma
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  ClinicalPsychology.ledger-21:
+    domain: trauma
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ClinicalPsychology.ledger-22:
+    domain: trauma
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  ClinicalPsychology.e3-not-trauma-specific:
+    domain: trauma
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    - whole-brain-cemi
+    confirmed: false
+  ClinicalPsychology.p1-preverbal:
+    domain: trauma
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  ClinicalPsychology.c1-cptsd-heat:
+    domain: trauma
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  ClinicalPsychology.w1-window-exists:
+    domain: trauma
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    - human-vertebrate
+    confirmed: false
+  ClinicalPsychology.w2-load-scales:
+    domain: trauma
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    - human-vertebrate
+    confirmed: false
+  ClinicalPsychology.r1-extinction-works:
+    domain: trauma
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  ClinicalPsychology.r2-spontaneous-recovery:
+    domain: trauma
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  ClinicalPsychology.r3-update-blocks-return:
+    domain: trauma
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  ClinicalPsychology.r4-stress:
+    domain: trauma
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  ClinicalPsychology.r7-remembered-not-triggered:
+    domain: trauma
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Polyvagal.dissolution-follows:
+    domain: trauma
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ComplexSystems.ledger-1:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.ledger-2:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.ledger-3:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.ledger-4:
+    domain: complexSystems
+    floor: string-boundary
+    matched:
+    - string-boundary
+    confirmed: false
+  ComplexSystems.ledger-5:
+    domain: complexSystems
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    - human-vertebrate
+    confirmed: false
+  Books.threshold:
+    domain: tTheory
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  ComplexSystems.ledger-9:
+    domain: complexSystems
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Books.reachability:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ComplexSystems.ledger-12:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.ledger-13:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.ledger-14:
+    domain: complexSystems
+    floor: animal-swarm
+    matched:
+    - animal-swarm
+    confirmed: false
+  ComplexSystems.ledger-15:
+    domain: complexSystems
+    floor: animal-swarm
+    matched:
+    - animal-swarm
+    confirmed: false
+  ComplexSystems.ledger-16:
+    domain: complexSystems
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ComplexSystems.ledger-17:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.ledger-18:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.ledger-19:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.ledger-20:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.ledger-21:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.e-none:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.s-tradeoff:
+    domain: complexSystems
+    floor: animal-swarm
+    matched:
+    - animal-swarm
+    - society-city
+    confirmed: false
+  ComplexSystems.s2-mechanism:
+    domain: complexSystems
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ComplexSystems.l-commitment:
+    domain: complexSystems
+    floor: animal-swarm
+    matched:
+    - animal-swarm
+    confirmed: false
+  ComplexSystems.p-first-pole:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.g-sharpens:
+    domain: complexSystems
+    floor: animal-swarm
+    matched:
+    - animal-swarm
+    confirmed: false
+  ComplexSystems.rg-fades:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.rg-clock-helps:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.p1-jam-is-pole:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.p2-not-only-a-pole:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.traffic-exact:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.crowd-what-holds:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.cf1-reaction-time:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.a1-anticipation:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.a2-anticipation-explains:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.b1-two-gap-stable-pooled:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.b2-two-gap-stable-own:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.c1-fold-small-stable:
+    domain: complexSystems
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ComplexSystems.z1-smooth-small-stable:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.y1-hysteresis-small-stable:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  RingStability.fvd-boundary:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  RingStability.delay-boundary:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.q2-nonbacktracking-closer:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.q3-few-cliques:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.s1-spanning-pole:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.s2-spanning-beats-first:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.spanning-margin:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.first-pole-oregon:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.m2-message-passing-beats-degrees:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.m3-no-outbreak-below-pole:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.message-passing-unclustered:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.a0-flock-orders:
+    domain: complexSystems
+    floor: animal-swarm
+    matched:
+    - animal-swarm
+    confirmed: false
+  ComplexSystems.a2-order-remembers:
+    domain: complexSystems
+    floor: animal-swarm
+    matched:
+    - animal-swarm
+    confirmed: false
+  ComplexSystems.order-history-everywhere:
+    domain: complexSystems
+    floor: animal-swarm
+    matched:
+    - animal-swarm
+    confirmed: false
+  ComplexSystems.r0-disorder-stays:
+    domain: complexSystems
+    floor: animal-swarm
+    matched:
+    - animal-swarm
+    confirmed: false
+  ComplexSystems.r1-committed-few-restore:
+    domain: complexSystems
+    floor: animal-swarm
+    matched:
+    - animal-swarm
+    confirmed: false
+  ComplexSystems.d0-kuramoto:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.d1-drive-halves-coupling:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.d2-drive-alone:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComplexSystems.d3-drive-monotone:
+    domain: complexSystems
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.ledger-1:
+    domain: computing
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ComputerScience.ledger-2:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.ledger-3:
+    domain: computing
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    - human-vertebrate
+    confirmed: false
+  ComputerScience.ledger-4:
+    domain: computing
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  ComputerScience.ledger-5:
+    domain: computing
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ComputerScience.ledger-6:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.ledger-7:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.ledger-8:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.ledger-10:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.ledger-11:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.ledger-12:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.ledger-13:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.ledger-14:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  Books.calibrated:
+    domain: tTheory
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    - human-vertebrate
+    confirmed: false
+  Books.no-sorry:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.ledger-19:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.ledger-20:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.ledger-21:
+    domain: computing
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ComputerScience.ledger-22:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.ledger-23:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.ledger-24:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.ledger-25:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.q2-classical-suffices:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.q3-not-lucky:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.h1-textbook-capacity:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.temperature-hurts:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.tours-are-executions:
+    domain: computing
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ComputerScience.b1-quantum-crosses-thin:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.b2-thermal-fails-thin:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.b4-no-tunnelling-thin:
+    domain: computing
+    floor: molecular
+    matched:
+    - molecular
+    confirmed: false
+  ComputerScience.spike-what-holds:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.h1-far-blocks-low-rank:
+    domain: computing
+    floor: animal-swarm
+    matched:
+    - animal-swarm
+    confirmed: false
+  ComputerScience.h2-near-blocks-not:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.h3-truncation-exact-enough:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.f2-correspondence:
+    domain: computing
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ComputerScience.f4-heat-blurs:
+    domain: computing
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ComputerScience.modern-what-holds:
+    domain: computing
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ComputerScience.z2-model-complexity:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.z3-model-in-range:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.z5-raw-fewer:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.k3-adjacent-cheaper:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.k4-full-quadratic-in-lean:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.k5-adjacent-linear-in-lean:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  Proportionality.adjacent-decides-ordinal:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.s1-sort-quadratic:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.s2-count-linear:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.s3-count-cheaper:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  DecidableStats.judges-sort-verified:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.h1-chorales-lower-capacity:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.h4-distinct-capacity:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputerScience.ag2-bare-control:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputableExp.certified:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  ComputableExp.e:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  CertifiedSoftmax.step-enclosed:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  CertifiedSoftmax.fear-stays:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  EightMechanisms.no-minimum:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    - human-vertebrate
+    - society-city
+    confirmed: false
+  EightMechanisms.diverges:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  FairBenchmark.fb1-from-step-one:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  FairBenchmark.fb2:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  FairBenchmark.fb3:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  ComputerScience.cc2-split-linear:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  AttentionTemperature.at2-invariant-at-six:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  AttentionTemperature.at3-leaves-at-five:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  AttentionTemperature.nt2-nostalgia-invariant-at-six:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  AttentionTemperature.nt3-nostalgia-leaves-at-four:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  AttentionTemperature.nt4-nostalgia-invariant-at-eleven-halves:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  AttentionTemperature.nt5-nostalgia-leaves-at-nine-halves:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  AttentionTemperature.rule-all-four:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  AttentionTemperature.three-at-eight:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  AttentionTemperature.al2-entrainment-lost-at-seven:
+    domain: computing
+    floor: null
+    matched: []
+    confirmed: false
+  Economics.ledger-1:
+    domain: economics
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Economics.ledger-2:
+    domain: economics
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Economics.ledger-3:
+    domain: economics
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    - society-city
+    confirmed: false
+  Economics.ledger-4:
+    domain: economics
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Economics.ledger-5:
+    domain: economics
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Economics.ledger-6:
+    domain: economics
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Economics.ledger-7:
+    domain: economics
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Economics.ledger-8:
+    domain: economics
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Economics.ledger-9:
+    domain: economics
+    floor: molecular
+    matched:
+    - molecular
+    - society-city
+    confirmed: false
+  Economics.ledger-10:
+    domain: economics
+    floor: animal-swarm
+    matched:
+    - animal-swarm
+    confirmed: false
+  Economics.ledger-11:
+    domain: economics
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Economics.ledger-13:
+    domain: economics
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Economics.ledger-14:
+    domain: economics
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Economics.ledger-17:
+    domain: economics
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Economics.ledger-18:
+    domain: economics
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Economics.ledger-19:
+    domain: economics
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Economics.ledger-20:
+    domain: economics
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  EquityDefaultSwap.contains-default:
+    domain: economics
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Economics.c1-inverse-cubic:
+    domain: economics
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Economics.c2-volatility-memory:
+    domain: economics
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Economics.c3-shuffled-control:
+    domain: economics
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Economics.p1-variance-precursor:
+    domain: economics
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Economics.k1-correlation-precursor:
+    domain: economics
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Economics.k2-spectral-precursor:
+    domain: economics
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Mechanism.vickrey-truthful:
+    domain: economics
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Mechanism.first-price-truth-zero:
+    domain: economics
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Books.isomorphism:
+    domain: tTheory
+    floor: string-boundary
+    matched:
+    - string-boundary
+    confirmed: false
+  FormalMathematics.ledger-7:
+    domain: mathematics
+    floor: string-boundary
+    matched:
+    - string-boundary
+    confirmed: false
+  FormalMathematics.ledger-8:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  FormalMathematics.ledger-11:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  FormalMathematics.ledger-12:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  FormalMathematics.ledger-13:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  FormalMathematics.ledger-14:
+    domain: mathematics
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  FormalMathematics.ledger-15:
+    domain: mathematics
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  FormalMathematics.ledger-16:
+    domain: mathematics
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  FormalMathematics.ledger-17:
+    domain: mathematics
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  FormalMathematics.ledger-18:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  FormalMathematics.ledger-19:
+    domain: mathematics
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  FormalMathematics.ledger-21:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  FormalMathematics.ledger-22:
+    domain: mathematics
+    floor: molecular
+    matched:
+    - molecular
+    - human-vertebrate
+    confirmed: false
+  FormalMathematics.ledger-23:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  FormalMathematics.ledger-24:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  FormalMathematics.ledger-25:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  FormalMathematics.ledger-26:
+    domain: mathematics
+    floor: observable-universe
+    matched:
+    - observable-universe
+    confirmed: false
+  FormalMathematics.ledger-27:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  FormalMathematics.green-ring:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  FormalMathematics.zoom-positions:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  FormalMathematics.zoom-transitions:
+    domain: mathematics
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  FormalMathematics.zoom-gauge:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  FormalMathematics.zoom-groupoid:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  FormalMathematics.zoom-coherent:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  FormalMathematics.rosetta-dagger:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  FormalMathematics.rosetta-coarse:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  FormalMathematics.rosetta-reversal:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  FormalMathematics.rosetta-dyadic:
+    domain: mathematics
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  FormalMathematics.network-green:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  FormalMathematics.ring-is-cycle:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  FormalMathematics.winding-whole:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  FormalMathematics.winding-protected:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  FormalMathematics.therapy2-hypothesis:
+    domain: mathematics
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Shapes.conventions-tolerate:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Shapes.memory-chain:
+    domain: mathematics
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Shapes.polyvagal-parity:
+    domain: mathematics
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Shapes.coordination-potential:
+    domain: mathematics
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Locking.adler:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  Shapes.locking-onset:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  Shapes.walkers-hysteresis:
+    domain: mathematics
+    floor: null
+    matched: []
+    confirmed: false
+  Gateway.question:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Gateway.architecture:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Gateway.attractors:
+    domain: tTheory
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    - human-vertebrate
+    confirmed: false
+  Gateway.trauma-wells:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Gateway.testimony:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Gateway.fractions:
+    domain: tTheory
+    floor: observable-universe
+    matched:
+    - observable-universe
+    confirmed: false
+  Gateway.correlates:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Gateway.co-identification:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Gateway.cross-scale:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Gateway.art:
+    domain: tTheory
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Gateway.clinical:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Gateway.central:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Geophysics.ledger-1:
+    domain: geophysics
+    floor: geological
+    matched:
+    - geological
+    confirmed: false
+  Geophysics.ledger-2:
+    domain: geophysics
+    floor: geological
+    matched:
+    - geological
+    confirmed: false
+  Geophysics.ledger-3:
+    domain: geophysics
+    floor: geological
+    matched:
+    - geological
+    confirmed: false
+  Geophysics.ledger-4:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.ledger-5:
+    domain: geophysics
+    floor: geological
+    matched:
+    - geological
+    confirmed: false
+  Geophysics.ledger-6:
+    domain: geophysics
+    floor: geological
+    matched:
+    - geological
+    confirmed: false
+  Geophysics.ledger-7:
+    domain: geophysics
+    floor: geological
+    matched:
+    - geological
+    confirmed: false
+  Geophysics.ledger-8:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.ledger-9:
+    domain: geophysics
+    floor: nuclear
+    matched:
+    - nuclear
+    - whole-brain-cemi
+    - geological
+    confirmed: false
+  Geophysics.ledger-10:
+    domain: geophysics
+    floor: molecular
+    matched:
+    - molecular
+    - nuclear
+    - geological
+    confirmed: false
+  Geophysics.ledger-11:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.ledger-12:
+    domain: geophysics
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    - geological
+    confirmed: false
+  Geophysics.ledger-13:
+    domain: geophysics
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    - geological
+    confirmed: false
+  Geophysics.ledger-14:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.ledger-15:
+    domain: geophysics
+    floor: nuclear
+    matched:
+    - nuclear
+    - geological
+    confirmed: false
+  Geophysics.ledger-19:
+    domain: geophysics
+    floor: geological
+    matched:
+    - geological
+    confirmed: false
+  Geophysics.ledger-20:
+    domain: geophysics
+    floor: geological
+    matched:
+    - geological
+    - planetary
+    confirmed: false
+  Geophysics.thesis:
+    domain: geophysics
+    floor: geological
+    matched:
+    - geological
+    confirmed: false
+  Geophysics.data-mle:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.data-p1-fails:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.data-p2:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.data-p3:
+    domain: geophysics
+    floor: geological
+    matched:
+    - geological
+    confirmed: false
+  Geophysics.noise-n1:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.noise-n2:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.noise-n3:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.noise-speed:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.gap-direction:
+    domain: geophysics
+    floor: cellular-synaptic
+    matched:
+    - cellular-synaptic
+    confirmed: false
+  Geophysics.k-jump:
+    domain: geophysics
+    floor: geological
+    matched:
+    - geological
+    confirmed: false
+  Geophysics.k-recovery:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.k-omori:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.k-slow:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.w-quarter:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.w-thicker:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.w-rock:
+    domain: geophysics
+    floor: geological
+    matched:
+    - geological
+    confirmed: false
+  Geophysics.w-downstream:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.w-glarus:
+    domain: geophysics
+    floor: geological
+    matched:
+    - geological
+    confirmed: false
+  Geophysics.e-no-mass:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.e-rises:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.e-long-arrival:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.e-normal:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.c-causal:
+    domain: geophysics
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Geophysics.c-decay:
+    domain: geophysics
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Geophysics.c4-forecast:
+    domain: geophysics
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Geophysics.c-band:
+    domain: geophysics
+    floor: geological
+    matched:
+    - geological
+    confirmed: false
+  Geophysics.c2-c1-measured:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.c2-crust:
+    domain: geophysics
+    floor: geological
+    matched:
+    - geological
+    - whole-brain-cemi
+    confirmed: false
+  Geophysics.a-ring:
+    domain: geophysics
+    floor: nuclear
+    matched:
+    - nuclear
+    confirmed: false
+  Geophysics.a-undecided:
+    domain: geophysics
+    floor: nuclear
+    matched:
+    - nuclear
+    confirmed: false
+  Geophysics.sensitivity-s1:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.sensitivity-s2:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.sensitivity-s3-stability:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.sensitivity-s3-declustered:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.sensitivity-gft-undefined:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.sensitivity-mc:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.synthetic-d1:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.synthetic-d2:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.synthetic-d3:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Geophysics.synthetic-d4:
+    domain: geophysics
+    floor: geological
+    matched:
+    - home
+    confirmed: false
+  Law.ledger-1:
+    domain: law
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Law.ledger-2:
+    domain: law
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Law.ledger-3:
+    domain: law
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Law.ledger-4:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.ledger-5:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.ledger-6:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.ledger-7:
+    domain: law
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Law.ledger-8:
+    domain: law
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Law.ledger-9:
+    domain: law
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Law.ledger-10:
+    domain: law
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Law.ledger-11:
+    domain: law
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Law.ledger-12:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.ledger-13:
+    domain: law
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Law.ledger-14:
+    domain: law
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Law.ledger-15:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.ledger-16:
+    domain: law
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Law.ledger-17:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.ledger-22:
+    domain: law
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Law.ledger-23:
+    domain: law
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Law.ledger-24:
+    domain: law
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Law.p1-rank-ordering:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.p2-spacing:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Proportionality.anchoring-free:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Proportionality.rank-gives-parity:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Proportionality.limited-weight-bounded:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.us-table-ordinal-by-theory:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.u1-uk-rank-ordering:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.u2-uk-strict:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.m1-minnesota-rank:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.r1-desistance-deepens:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.r2-history:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.r3-deeper-well-slower:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.i1-politics-over-money:
+    domain: law
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Law.i2-politics-money-fixed:
+    domain: law
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Proportionality.axes-decide-grid:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Proportionality.tradeoff-free:
+    domain: law
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Proportionality.exchange-is-one-dimensional:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.e1-exchange-axes:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.e2-exchange-law:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.e3-exchange-exact:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.e4-role-heavier:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Fairness.chouldechova-identity:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Fairness.impossibility:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.g1-compas-identity:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.g2-compas-fpr-gap:
+    domain: law
+    floor: string-boundary
+    matched:
+    - string-boundary
+    confirmed: false
+  Law.v1-violent-fpr-gap:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.v3-violent-base-rates:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.v4-violent-calibrated:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  ProofStandard.threshold:
+    domain: law
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  ProofStandard.ratio-not-secured:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  ForwardLooking.verdicts-independent:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.f1-rearrest-rises:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.f2-forward-bounded-at-15:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.f3-forward-under-at-top:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Presumption.blinds:
+    domain: law
+    floor: geological
+    matched:
+    - geological
+    confirmed: false
+  Presumption.numbers-speak:
+    domain: law
+    floor: geological
+    matched:
+    - geological
+    confirmed: false
+  PleaReduction.preserves-rank:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  PleaReduction.floor-kills-incentive:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.t1-doctors-politicians:
+    domain: law
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Law.t2-order-persists:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.t3-judges-over-lawyers:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.a1-age-falls:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.a3-age-outweighs-record:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.w1-order-without-prisons:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.w2-more-law-less-prison:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.w3-weak-overall:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.k1-rights-accumulate:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.k2-rights-survive-replacement:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Law.k3-removal-is-discontinuous:
+    domain: law
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  MusicArts.ledger-1:
+    domain: musicArts
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  MusicArts.ledger-2:
+    domain: musicArts
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    - whole-brain-cemi
+    - society-city
+    confirmed: false
+  MusicArts.ledger-3:
+    domain: musicArts
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  MusicArts.ledger-4:
+    domain: musicArts
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  MusicArts.ledger-5:
+    domain: musicArts
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  MusicArts.ledger-6:
+    domain: musicArts
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  MusicArts.ledger-7:
+    domain: musicArts
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  MusicArts.ledger-8:
+    domain: musicArts
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  MusicArts.ledger-9:
+    domain: musicArts
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  MusicArts.ledger-10:
+    domain: musicArts
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  MusicArts.ledger-11:
+    domain: musicArts
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  MusicArts.ledger-12:
+    domain: musicArts
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  MusicArts.ledger-13:
+    domain: musicArts
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  MusicArts.ledger-14:
+    domain: musicArts
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  MusicArts.ledger-15:
+    domain: musicArts
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  MusicArts.ledger-16:
+    domain: musicArts
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  MusicArts.ledger-17:
+    domain: musicArts
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  MusicArts.ledger-18:
+    domain: musicArts
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  MusicArts.ledger-19:
+    domain: musicArts
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  MusicArts.ledger-20:
+    domain: musicArts
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  MusicArts.arch-in-the-mean:
+    domain: musicArts
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  MusicArts.b0-deam-songs:
+    domain: musicArts
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  MusicArts.r2-raters-set-clock:
+    domain: musicArts
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  MusicArts.r3-rater-over-song:
+    domain: musicArts
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  MusicArts.s1-cadence-predictable:
+    domain: musicArts
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  DecidableStats.counting-median:
+    domain: musicArts
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Neuroscience.ledger-1:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.ledger-2:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.ledger-3:
+    domain: neuroscience
+    floor: cellular-synaptic
+    matched:
+    - cellular-synaptic
+    confirmed: false
+  Neuroscience.ledger-4:
+    domain: neuroscience
+    floor: cellular-synaptic
+    matched:
+    - cellular-synaptic
+    - whole-brain-cemi
+    - human-vertebrate
+    confirmed: false
+  Neuroscience.ledger-5:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.ledger-6:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.ledger-7:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.ledger-8:
+    domain: neuroscience
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Neuroscience.ledger-9:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.ledger-10:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.ledger-11:
+    domain: neuroscience
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Neuroscience.ledger-13:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  Neuroscience.ledger-14:
+    domain: neuroscience
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Neuroscience.ledger-15:
+    domain: neuroscience
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.ledger-16:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  Neuroscience.ledger-17:
+    domain: neuroscience
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Neuroscience.ledger-19:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  Neuroscience.ledger-20:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  Neuroscience.e1-damped-oscillator:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  Neuroscience.linewidth-below-second:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.arousal-steeper:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  Neuroscience.aperiodic-no-direction:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  Neuroscience.m1-slow-line-damped:
+    domain: neuroscience
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Neuroscience.m2-slow-memory-seconds:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.slow-line-what-holds:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.n1-loop-fits-spectrum:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.n3-loop-delay-physiological:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.loop-what-holds:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  Neuroscience.d2-alpha-amplitude-persistent:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  Neuroscience.d3-heart-memory:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    - human-vertebrate
+    confirmed: false
+  Neuroscience.dfa-what-holds:
+    domain: neuroscience
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  WorkingModel.v1-alpha-peak-flat:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  WorkingModel.v2-alpha-line-flat:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  WorkingModel.v3-background-flat:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  WorkingModel.v5-memory-in-time-flat:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  WorkingModel.v8-propagator-flat:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  WorkingModel.eo1-open-fits:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  WorkingModel.eo2-loop-weakens:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  WorkingModel.w4-eyes-open-data:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  WorkingModel.eyes-open-setting:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  WorkingModel.memory-what-holds:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  WorkingModel.rhythm-with-memory:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  WorkingModel.n4-eyes-open-nonlinear:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  WorkingModel.memory-holds-the-rhythm:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  WorkingModel.ei-rhythms-survive:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  WorkingModel.g7-heat-local:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  WorkingModel.rhythm-with-local-memory:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  WorkingModel.i2-sheet-matches-ideal:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  WorkingModel.f6-recall-fine:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  WorkingModel.rhythm-with-fine-memory:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  WorkingModel.eyes-open-with-fine-memory:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  WorkingModel.g1-fold-connected:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  WorkingModel.fold-rhythms:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  WorkingModel.fold-eyes-open:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  WorkingModel.g1-mni-connected:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  WorkingModel.g2-mni-weyl:
+    domain: neuroscience
+    floor: string-boundary
+    matched:
+    - string-boundary
+    confirmed: false
+  WorkingModel.mni-rhythms:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  WorkingModel.mni-eyes-open:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  WorkingModel.w9-modes-real-time:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  WorkingModel.b2-modes-peak:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  WorkingModel.b0-patches:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  WorkingModel.g6-fold-recall:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.m1-fold-band:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.e1-fold-area-band:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.f1-fold-fine-band:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.r3-alpha-band-replicated:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  Neuroscience.w1s-peak-sheffield:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.w2s-memory-sheffield:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.w3s-slope-sheffield:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.q1-peak-iqr:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.w5s-dfa-sheffield:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.f4-fitted-peak-iqr:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.l1-fit-broader-sheffield:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  Neuroscience.l2-fit-broader-eegmmidb:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  Neuroscience.l3-fit-ratio:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  Neuroscience.p1-weighted-fit-width:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  Neuroscience.p4-weighted-brain-peak:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Neuroscience.md3-medoid-peak:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  FreeEnergy.hopfield:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  LimbicGain.one-valley:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  LimbicGain.four-valleys:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  Learning.mirror:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  Learning.bias-breaks-mirror:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  LearnedFear.safety-lost:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  LearnedFear.fear-persists:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  LearnedFear.safety-learned:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  Neuroscience.v2-arousal-rising:
+    domain: neuroscience
+    floor: whole-brain-cemi
+    matched:
+    - home
+    confirmed: false
+  PPE.ledger-1:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  PPE.ledger-2:
+    domain: ppe
+    floor: society-city
+    matched:
+    - society-city
+    - human-vertebrate
+    confirmed: false
+  PPE.ledger-3:
+    domain: ppe
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  PPE.ledger-4:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  PPE.ledger-5:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  PPE.ledger-6:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  PPE.ledger-7:
+    domain: ppe
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  PPE.ledger-8:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  PPE.ledger-9:
+    domain: ppe
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  PPE.ledger-10:
+    domain: ppe
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  PPE.ledger-11:
+    domain: ppe
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  PPE.ledger-12:
+    domain: ppe
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  PPE.ledger-13:
+    domain: ppe
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  PPE.ledger-14:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  PPE.ledger-15:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  PPE.ledger-16:
+    domain: ppe
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  PPE.ledger-20:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  PPE.ledger-21:
+    domain: ppe
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  PPE.ledger-22:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  SocialChoice.landscape-sum-ordering:
+    domain: ppe
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  SocialChoice.landscape-sum-no-dictator:
+    domain: ppe
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    - society-city
+    confirmed: false
+  SocialChoice.landscape-sum-drops-ordinal-iia:
+    domain: ppe
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  SocialChoice.landscape-sum-cuc:
+    domain: ppe
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  PPE.l2-persistence:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  PPE.d1-citizens-fell:
+    domain: ppe
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  PPE.d2-experts-recover-faster:
+    domain: ppe
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  PPE.d3-citizens-under-half:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  PPE.s1-mortality-institutions:
+    domain: ppe
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  PPE.s2-mortality-rule-of-law-today:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  PPE.s3-history-holds:
+    domain: ppe
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  PPE.linear-response-contracts:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  PPE.c1-imperfect-conditional:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  DecidableStats.corr-threshold:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  PPE.t1-threshold-two-basins:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  PPE.g1-groups-slide:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  PPE.g3-punishment-basins:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  PPE.hg1-groups-slide-herrmann:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  PPE.hg2-groups-no-basins-herrmann:
+    domain: ppe
+    floor: string-boundary
+    matched:
+    - string-boundary
+    confirmed: false
+  PPE.hg3-punishment-basins-herrmann:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Conventions.reward-lowers-threshold:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Conventions.any-minority-tips:
+    domain: ppe
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Philosophy.ledger-1:
+    domain: philosophy
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    - cellular-synaptic
+    confirmed: false
+  Philosophy.ledger-2:
+    domain: philosophy
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Philosophy.ledger-3:
+    domain: philosophy
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Philosophy.ledger-4:
+    domain: philosophy
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Philosophy.ledger-5:
+    domain: philosophy
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Philosophy.ledger-6:
+    domain: philosophy
+    floor: null
+    matched: []
+    confirmed: false
+  Philosophy.ledger-7:
+    domain: philosophy
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Philosophy.ledger-8:
+    domain: philosophy
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    - human-vertebrate
+    confirmed: false
+  Philosophy.ledger-9:
+    domain: philosophy
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Philosophy.ledger-10:
+    domain: philosophy
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    - human-vertebrate
+    confirmed: false
+  Philosophy.ledger-11:
+    domain: philosophy
+    floor: null
+    matched: []
+    confirmed: false
+  Philosophy.ledger-12:
+    domain: philosophy
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Philosophy.ledger-13:
+    domain: philosophy
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Philosophy.ledger-14:
+    domain: philosophy
+    floor: null
+    matched: []
+    confirmed: false
+  Philosophy.ledger-15:
+    domain: philosophy
+    floor: null
+    matched: []
+    confirmed: false
+  Philosophy.ledger-16:
+    domain: philosophy
+    floor: null
+    matched: []
+    confirmed: false
+  Philosophy.ledger-17:
+    domain: philosophy
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Philosophy.ledger-18:
+    domain: philosophy
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Philosophy.ledger-19:
+    domain: philosophy
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Philosophy.ledger-20:
+    domain: philosophy
+    floor: null
+    matched: []
+    confirmed: false
+  Philosophy.ledger-21:
+    domain: philosophy
+    floor: null
+    matched: []
+    confirmed: false
+  Philosophy.ledger-22:
+    domain: philosophy
+    floor: null
+    matched: []
+    confirmed: false
+  Philosophy.ledger-25:
+    domain: philosophy
+    floor: molecular
+    matched:
+    - molecular
+    confirmed: false
+  Philosophy.ledger-26:
+    domain: philosophy
+    floor: null
+    matched: []
+    confirmed: false
+  Philosophy.ledger-27:
+    domain: philosophy
+    floor: null
+    matched: []
+    confirmed: false
+  Philosophy.ledger-28:
+    domain: philosophy
+    floor: string-boundary
+    matched:
+    - string-boundary
+    confirmed: false
+  Philosophy.ledger-29:
+    domain: philosophy
+    floor: string-boundary
+    matched:
+    - string-boundary
+    confirmed: false
+  Philosophy.ledger-30:
+    domain: philosophy
+    floor: string-boundary
+    matched:
+    - string-boundary
+    confirmed: false
+  Philosophy.ledger-31:
+    domain: philosophy
+    floor: null
+    matched: []
+    confirmed: false
+  Philosophy.ledger-32:
+    domain: philosophy
+    floor: null
+    matched: []
+    confirmed: false
+  Philosophy.ledger-33:
+    domain: philosophy
+    floor: null
+    matched: []
+    confirmed: false
+  Philosophy.ledger-34:
+    domain: philosophy
+    floor: animal-swarm
+    matched:
+    - animal-swarm
+    confirmed: false
+  Philosophy.ledger-35:
+    domain: philosophy
+    floor: animal-swarm
+    matched:
+    - animal-swarm
+    confirmed: false
+  Philosophy.ledger-38:
+    domain: philosophy
+    floor: string-boundary
+    matched:
+    - string-boundary
+    - human-vertebrate
+    confirmed: false
+  Philosophy.ledger-39:
+    domain: philosophy
+    floor: null
+    matched: []
+    confirmed: false
+  Philosophy.ledger-40:
+    domain: philosophy
+    floor: string-boundary
+    matched:
+    - string-boundary
+    confirmed: false
+  Philosophy.ledger-41:
+    domain: philosophy
+    floor: observable-universe
+    matched:
+    - observable-universe
+    confirmed: false
+  Philosophy.ledger-42:
+    domain: philosophy
+    floor: galactic-halo
+    matched:
+    - galactic-halo
+    confirmed: false
+  Philosophy.ledger-43:
+    domain: philosophy
+    floor: observable-universe
+    matched:
+    - observable-universe
+    confirmed: false
+  Philosophy.ledger-44:
+    domain: philosophy
+    floor: null
+    matched: []
+    confirmed: false
+  Philosophy.ledger-45:
+    domain: philosophy
+    floor: null
+    matched: []
+    confirmed: false
+  Philosophy.ledger-46:
+    domain: philosophy
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Philosophy.ledger-47:
+    domain: philosophy
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Philosophy.ledger-48:
+    domain: philosophy
+    floor: null
+    matched: []
+    confirmed: false
+  Philosophy.ledger-49:
+    domain: philosophy
+    floor: null
+    matched: []
+    confirmed: false
+  Philosophy.ledger-50:
+    domain: philosophy
+    floor: null
+    matched: []
+    confirmed: false
+  Philosophy.ledger-51:
+    domain: philosophy
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Philosophy.ledger-53:
+    domain: philosophy
+    floor: null
+    matched: []
+    confirmed: false
+  Philosophy.ledger-54:
+    domain: philosophy
+    floor: null
+    matched: []
+    confirmed: false
+  Philosophy.ledger-55:
+    domain: philosophy
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.ledger-1:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.ledger-2:
+    domain: tTheory
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    - human-vertebrate
+    confirmed: false
+  Physics.ledger-4:
+    domain: tTheory
+    floor: string-boundary
+    matched:
+    - string-boundary
+    confirmed: false
+  Physics.ledger-5:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.ledger-6:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.ledger-7:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.ledger-12:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.ledger-13:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.ledger-14:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.ledger-15:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.ledger-16:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.ledger-17:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.ledger-18:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Physics.ledger-21:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Physics.ledger-22:
+    domain: tTheory
+    floor: observable-universe
+    matched:
+    - observable-universe
+    confirmed: false
+  Physics.c-yukawa:
+    domain: tTheory
+    floor: nuclear
+    matched:
+    - nuclear
+    confirmed: false
+  Physics.c-pion:
+    domain: tTheory
+    floor: nuclear
+    matched:
+    - nuclear
+    confirmed: false
+  Physics.p1-pact:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.p4-falsifier:
+    domain: tTheory
+    floor: observable-universe
+    matched:
+    - observable-universe
+    confirmed: false
+  Physics.p3-robust:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.sky:
+    domain: tTheory
+    floor: observable-universe
+    matched:
+    - observable-universe
+    confirmed: false
+  Physics.z-forced:
+    domain: tTheory
+    floor: quantum-foam
+    matched:
+    - quantum-foam
+    - observable-universe
+    confirmed: false
+  Physics.zoom:
+    domain: tTheory
+    floor: atomic
+    matched:
+    - atomic
+    - compact-object
+    confirmed: false
+  Physics.z-bohr:
+    domain: tTheory
+    floor: atomic
+    matched:
+    - atomic
+    confirmed: false
+  Physics.alpha-flow:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.alpha-leptons:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.slow-root:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.slow-bounds:
+    domain: tTheory
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Physics.slow-critical:
+    domain: tTheory
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Physics.slow-z2:
+    domain: tTheory
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Physics.critical-gap:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.critical-memory:
+    domain: tTheory
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Physics.g2-split:
+    domain: tTheory
+    floor: string-boundary
+    matched:
+    - string-boundary
+    - human-vertebrate
+    confirmed: false
+  Physics.g2-off-diagonal:
+    domain: tTheory
+    floor: string-boundary
+    matched:
+    - string-boundary
+    confirmed: false
+  Physics.q0-start:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.q-ground:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.q2-fast:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.q-basin:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.q-fear:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.f-classical:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.scale-span:
+    domain: tTheory
+    floor: nuclear
+    matched:
+    - nuclear
+    - atomic
+    - cellular-synaptic
+    confirmed: false
+  Physics.thesis:
+    domain: tTheory
+    floor: nuclear
+    matched:
+    - nuclear
+    - whole-brain-cemi
+    confirmed: false
+  Physics.gravity-newton:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Physics.gravity-massless:
+    domain: tTheory
+    floor: orbital-system
+    matched:
+    - orbital-system
+    - galactic-disc
+    - galactic-halo
+    confirmed: false
+  Physics.response-causal:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  PsychiatryASD.ledger-1:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  PsychiatryASD.ledger-2:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  PsychiatryASD.ledger-3:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  PsychiatryASD.ledger-4:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  PsychiatryASD.ledger-5:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  PsychiatryASD.ledger-6:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  PsychiatryASD.ledger-7:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  PsychiatryASD.ledger-8:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  PsychiatryASD.ledger-9:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  PsychiatryASD.ledger-10:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  PsychiatryASD.ledger-11:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  PsychiatryASD.ledger-12:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  PsychiatryASD.ledger-14:
+    domain: rewiring
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    - human-vertebrate
+    confirmed: false
+  PsychiatryASD.ledger-15:
+    domain: rewiring
+    floor: molecular
+    matched:
+    - molecular
+    confirmed: false
+  PsychiatryASD.ledger-16:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  PsychiatryASD.ledger-17:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  PsychiatryASD.ledger-18:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  PsychiatryASD.ledger-19:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  PsychiatryASD.ledger-20:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  PsychiatryASD.ledger-22:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  PsychiatryASD.de0-real-synchrony:
+    domain: rewiring
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  PsychiatryASD.synchrony-order:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  PsychiatryASD.x1-ei-steeper:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  PsychiatryASD.x3-ei-not-trivial:
+    domain: rewiring
+    floor: human-vertebrate
+    matched:
+    - home
+    confirmed: false
+  SocialScience.ledger-1:
+    domain: society
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  SocialScience.ledger-2:
+    domain: society
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  SocialScience.ledger-3:
+    domain: society
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    - human-vertebrate
+    - society-city
+    confirmed: false
+  SocialScience.ledger-4:
+    domain: society
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  SocialScience.ledger-6:
+    domain: society
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  SocialScience.ledger-7:
+    domain: society
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  SocialScience.ledger-8:
+    domain: society
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    - society-city
+    confirmed: false
+  SocialScience.ledger-9:
+    domain: society
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  SocialScience.ledger-10:
+    domain: society
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  SocialScience.ledger-11:
+    domain: society
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  SocialScience.ledger-12:
+    domain: society
+    floor: animal-swarm
+    matched:
+    - animal-swarm
+    confirmed: false
+  SocialScience.ledger-13:
+    domain: society
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  SocialScience.ledger-14:
+    domain: society
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  SocialScience.ledger-15:
+    domain: society
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  SocialScience.ledger-16:
+    domain: society
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  SocialScience.ledger-17:
+    domain: society
+    floor: society-city
+    matched:
+    - society-city
+    - observable-universe
+    confirmed: false
+  SocialScience.ledger-19:
+    domain: society
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  SocialScience.ledger-20:
+    domain: society
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  SocialScience.l2-centola-threshold:
+    domain: society
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  SocialScience.l3-five-times:
+    domain: society
+    floor: animal-swarm
+    matched:
+    - animal-swarm
+    confirmed: false
+  SocialScience.c1-memory-deepens:
+    domain: society
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  SocialScience.c2-memory-quarter:
+    domain: society
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  SocialScience.c3-memoryless-flock:
+    domain: society
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    - animal-swarm
+    confirmed: false
+  Conventions.two-basins:
+    domain: society
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Conventions.best-response-threshold:
+    domain: society
+    floor: society-city
+    matched:
+    - home
+    confirmed: false
+  Conventions.memory-shields:
+    domain: society
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Course.response-4:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Course.response-5:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Course.response-6:
+    domain: tTheory
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Course.frequencies-7:
+    domain: tTheory
+    floor: atomic
+    matched:
+    - atomic
+    confirmed: false
+  Course.frequencies-8:
+    domain: tTheory
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    confirmed: false
+  Course.frequencies-9:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Course.frequencies-10:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    - society-city
+    confirmed: false
+  Course.frequencies-11:
+    domain: tTheory
+    floor: geological
+    matched:
+    - geological
+    - planetary
+    confirmed: false
+  Course.frequencies-12:
+    domain: tTheory
+    floor: observable-universe
+    matched:
+    - observable-universe
+    confirmed: false
+  Course.frequencies-13:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Course.frequencies-14:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    - society-city
+    confirmed: false
+  Course.frequencies-15:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Course.zooming-17:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Course.zooming-18:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Course.zooming-19:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Course.zooming-20:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Course.zooming-22:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Course.atoms-23:
+    domain: tTheory
+    floor: atomic
+    matched:
+    - atomic
+    confirmed: false
+  Course.atoms-24:
+    domain: tTheory
+    floor: atomic
+    matched:
+    - atomic
+    confirmed: false
+  Course.atoms-25:
+    domain: tTheory
+    floor: atomic
+    matched:
+    - atomic
+    confirmed: false
+  Course.atoms-26:
+    domain: tTheory
+    floor: atomic
+    matched:
+    - atomic
+    confirmed: false
+  Course.atoms-27:
+    domain: tTheory
+    floor: atomic
+    matched:
+    - atomic
+    - human-vertebrate
+    confirmed: false
+  Course.atoms-28:
+    domain: tTheory
+    floor: atomic
+    matched:
+    - atomic
+    - human-vertebrate
+    confirmed: false
+  Course.molecules-29:
+    domain: tTheory
+    floor: molecular
+    matched:
+    - molecular
+    confirmed: false
+  Course.molecules-30:
+    domain: tTheory
+    floor: molecular
+    matched:
+    - molecular
+    - whole-brain-cemi
+    confirmed: false
+  Course.molecules-31:
+    domain: tTheory
+    floor: molecular
+    matched:
+    - molecular
+    confirmed: false
+  Course.molecules-32:
+    domain: tTheory
+    floor: molecular
+    matched:
+    - molecular
+    - whole-brain-cemi
+    confirmed: false
+  Course.molecules-33:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    - molecular
+    - whole-brain-cemi
+    confirmed: false
+  Course.human-34:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Course.human-35:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Course.human-36:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Course.human-37:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Course.human-38:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Course.human-39:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Course.human-40:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Course.two-people-42:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Course.two-people-44:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Course.two-people-45:
+    domain: tTheory
+    floor: society-city
+    matched:
+    - society-city
+    confirmed: false
+  Course.flocks-46:
+    domain: tTheory
+    floor: animal-swarm
+    matched:
+    - animal-swarm
+    confirmed: false
+  Course.flocks-47:
+    domain: tTheory
+    floor: animal-swarm
+    matched:
+    - animal-swarm
+    confirmed: false
+  Course.flocks-48:
+    domain: tTheory
+    floor: animal-swarm
+    matched:
+    - animal-swarm
+    confirmed: false
+  Course.flocks-49:
+    domain: tTheory
+    floor: animal-swarm
+    matched:
+    - animal-swarm
+    confirmed: false
+  Course.flocks-50:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    - animal-swarm
+    confirmed: false
+  Course.earth-51:
+    domain: tTheory
+    floor: planetary
+    matched:
+    - planetary
+    confirmed: false
+  Course.earth-52:
+    domain: tTheory
+    floor: planetary
+    matched:
+    - planetary
+    confirmed: false
+  Course.earth-53:
+    domain: tTheory
+    floor: planetary
+    matched:
+    - planetary
+    confirmed: false
+  Course.earth-54:
+    domain: tTheory
+    floor: whole-brain-cemi
+    matched:
+    - whole-brain-cemi
+    - geological
+    - planetary
+    confirmed: false
+  Course.earth-55:
+    domain: tTheory
+    floor: animal-swarm
+    matched:
+    - animal-swarm
+    - planetary
+    confirmed: false
+  Course.stars-56:
+    domain: tTheory
+    floor: stellar
+    matched:
+    - stellar
+    - compact-object
+    confirmed: false
+  Course.stars-57:
+    domain: tTheory
+    floor: galactic-disc
+    matched:
+    - galactic-disc
+    - stellar
+    confirmed: false
+  Course.stars-58:
+    domain: tTheory
+    floor: stellar
+    matched:
+    - stellar
+    confirmed: false
+  Course.stars-59:
+    domain: tTheory
+    floor: stellar
+    matched:
+    - stellar
+    - compact-object
+    - galactic-disc
+    confirmed: false
+  Course.cosmology-60:
+    domain: tTheory
+    floor: observable-universe
+    matched:
+    - observable-universe
+    confirmed: false
+  Course.cosmology-61:
+    domain: tTheory
+    floor: observable-universe
+    matched:
+    - observable-universe
+    confirmed: false
+  Course.cosmology-62:
+    domain: tTheory
+    floor: observable-universe
+    matched:
+    - observable-universe
+    confirmed: false
+  Course.cosmology-63:
+    domain: tTheory
+    floor: observable-universe
+    matched:
+    - observable-universe
+    confirmed: false
+  Course.cosmology-64:
+    domain: tTheory
+    floor: galactic-halo
+    matched:
+    - galactic-halo
+    - observable-universe
+    confirmed: false
+  Course.cosmology-65:
+    domain: tTheory
+    floor: observable-universe
+    matched:
+    - observable-universe
+    confirmed: false
+  Course.eleven-dimensions-67:
+    domain: tTheory
+    floor: observable-universe
+    matched:
+    - observable-universe
+    - string-boundary
+    confirmed: false
+  Course.eleven-dimensions-68:
+    domain: tTheory
+    floor: string-boundary
+    matched:
+    - string-boundary
+    confirmed: false
+  Course.eleven-dimensions-69:
+    domain: tTheory
+    floor: string-boundary
+    matched:
+    - string-boundary
+    confirmed: false
+  Course.eleven-dimensions-70:
+    domain: tTheory
+    floor: string-boundary
+    matched:
+    - string-boundary
+    confirmed: false
+  Course.eleven-dimensions-71:
+    domain: tTheory
+    floor: string-boundary
+    matched:
+    - string-boundary
+    confirmed: false
+  Course.dark-sectors-72:
+    domain: tTheory
+    floor: galactic-disc
+    matched:
+    - galactic-disc
+    - galactic-halo
+    confirmed: false
+  Course.dark-sectors-73:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Course.dark-sectors-74:
+    domain: tTheory
+    floor: galactic-halo
+    matched:
+    - galactic-halo
+    - observable-universe
+    confirmed: false
+  Course.dark-sectors-75:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Course.dark-sectors-76:
+    domain: tTheory
+    floor: observable-universe
+    matched:
+    - observable-universe
+    confirmed: false
+  Course.dark-sectors-77:
+    domain: tTheory
+    floor: galactic-halo
+    matched:
+    - galactic-halo
+    confirmed: false
+  Course.dark-sectors-79:
+    domain: tTheory
+    floor: observable-universe
+    matched:
+    - observable-universe
+    confirmed: false
+  Course.evidence-88:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Course.evidence-89:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Course.evidence-90:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
+  Course.evidence-91:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Course.evidence-92:
+    domain: tTheory
+    floor: human-vertebrate
+    matched:
+    - human-vertebrate
+    confirmed: false
+  Course.numbers-97:
+    domain: tTheory
+    floor: null
+    matched: []
+    confirmed: false
   Atlas.the-mind-palace-1:
     domain: tTheory
     floor: null
@@ -905,2423 +5396,6 @@ rows:
     floor: null
     matched: []
     confirmed: false
-  Background.usf-counts:
-    domain: tTheory
-    floor: string-boundary
-    matched:
-    - string-boundary
-    confirmed: false
-  Background.usf-reading:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Background.zoom-structure:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Background.zoom-grammar:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Background.televator:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Background.green-physics:
-    domain: tTheory
-    floor: nuclear
-    matched:
-    - nuclear
-    confirmed: false
-  Background.green-reading:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Background.kg-finding:
-    domain: tTheory
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  Background.kg-memory:
-    domain: tTheory
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  Background.kk:
-    domain: tTheory
-    floor: string-boundary
-    matched:
-    - string-boundary
-    - human-vertebrate
-    confirmed: false
-  Background.budget-arithmetic:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Background.budget-counting:
-    domain: tTheory
-    floor: observable-universe
-    matched:
-    - observable-universe
-    confirmed: false
-  Background.wkb:
-    domain: tTheory
-    floor: molecular
-    matched:
-    - molecular
-    - human-vertebrate
-    confirmed: false
-  Background.kramers:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Background.einstein-derivation:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Background.einstein-measurement:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Background.adler:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Background.clinical:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Background.fiedler:
-    domain: tTheory
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Background.nash:
-    domain: tTheory
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Background.gutenberg-richter:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Background.abduction-philosophy:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Background.abduction-model:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Background.falsification:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Background.structure:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Background.brecvema:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Books.lean:
-    domain: society
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  Background.cyc:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Background.qp:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  ClinicalPsychology.ledger-1:
-    domain: trauma
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  ClinicalPsychology.ledger-2:
-    domain: trauma
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  ClinicalPsychology.ledger-3:
-    domain: trauma
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  ClinicalPsychology.ledger-4:
-    domain: trauma
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  ClinicalPsychology.ledger-5:
-    domain: trauma
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  ClinicalPsychology.ledger-6:
-    domain: trauma
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  ClinicalPsychology.ledger-7:
-    domain: trauma
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  ClinicalPsychology.ledger-8:
-    domain: trauma
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  ClinicalPsychology.ledger-9:
-    domain: trauma
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  ClinicalPsychology.ledger-10:
-    domain: trauma
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  ClinicalPsychology.ledger-11:
-    domain: trauma
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  ClinicalPsychology.ledger-12:
-    domain: trauma
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  ClinicalPsychology.ledger-13:
-    domain: trauma
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  ClinicalPsychology.ledger-14:
-    domain: trauma
-    floor: human-vertebrate
-    matched:
-    - home
-    confirmed: false
-  ClinicalPsychology.ledger-15:
-    domain: trauma
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  ClinicalPsychology.ledger-16:
-    domain: trauma
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Books.registry:
-    domain: rewiring
-    floor: human-vertebrate
-    matched:
-    - home
-    confirmed: false
-  Books.statevector:
-    domain: rewiring
-    floor: human-vertebrate
-    matched:
-    - home
-    confirmed: false
-  ClinicalPsychology.ledger-20:
-    domain: trauma
-    floor: human-vertebrate
-    matched:
-    - home
-    confirmed: false
-  ClinicalPsychology.ledger-21:
-    domain: trauma
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  ClinicalPsychology.ledger-22:
-    domain: trauma
-    floor: human-vertebrate
-    matched:
-    - home
-    confirmed: false
-  ComplexSystems.ledger-1:
-    domain: complexSystems
-    floor: null
-    matched: []
-    confirmed: false
-  ComplexSystems.ledger-2:
-    domain: complexSystems
-    floor: null
-    matched: []
-    confirmed: false
-  ComplexSystems.ledger-3:
-    domain: complexSystems
-    floor: null
-    matched: []
-    confirmed: false
-  ComplexSystems.ledger-4:
-    domain: complexSystems
-    floor: string-boundary
-    matched:
-    - string-boundary
-    confirmed: false
-  ComplexSystems.ledger-5:
-    domain: complexSystems
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    - human-vertebrate
-    confirmed: false
-  Books.threshold:
-    domain: tTheory
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  ComplexSystems.ledger-9:
-    domain: complexSystems
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  Books.reachability:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  ComplexSystems.ledger-12:
-    domain: complexSystems
-    floor: null
-    matched: []
-    confirmed: false
-  ComplexSystems.ledger-13:
-    domain: complexSystems
-    floor: null
-    matched: []
-    confirmed: false
-  ComplexSystems.ledger-14:
-    domain: complexSystems
-    floor: animal-swarm
-    matched:
-    - animal-swarm
-    confirmed: false
-  ComplexSystems.ledger-15:
-    domain: complexSystems
-    floor: animal-swarm
-    matched:
-    - animal-swarm
-    confirmed: false
-  ComplexSystems.ledger-16:
-    domain: complexSystems
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  ComplexSystems.ledger-17:
-    domain: complexSystems
-    floor: null
-    matched: []
-    confirmed: false
-  ComplexSystems.ledger-18:
-    domain: complexSystems
-    floor: null
-    matched: []
-    confirmed: false
-  ComplexSystems.ledger-19:
-    domain: complexSystems
-    floor: null
-    matched: []
-    confirmed: false
-  ComplexSystems.ledger-20:
-    domain: complexSystems
-    floor: null
-    matched: []
-    confirmed: false
-  ComplexSystems.ledger-21:
-    domain: complexSystems
-    floor: null
-    matched: []
-    confirmed: false
-  ComputerScience.ledger-1:
-    domain: computing
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  ComputerScience.ledger-2:
-    domain: computing
-    floor: null
-    matched: []
-    confirmed: false
-  ComputerScience.ledger-3:
-    domain: computing
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    - human-vertebrate
-    confirmed: false
-  ComputerScience.ledger-4:
-    domain: computing
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  ComputerScience.ledger-5:
-    domain: computing
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  ComputerScience.ledger-6:
-    domain: computing
-    floor: null
-    matched: []
-    confirmed: false
-  ComputerScience.ledger-7:
-    domain: computing
-    floor: null
-    matched: []
-    confirmed: false
-  ComputerScience.ledger-8:
-    domain: computing
-    floor: null
-    matched: []
-    confirmed: false
-  ComputerScience.ledger-10:
-    domain: computing
-    floor: null
-    matched: []
-    confirmed: false
-  ComputerScience.ledger-11:
-    domain: computing
-    floor: null
-    matched: []
-    confirmed: false
-  ComputerScience.ledger-12:
-    domain: computing
-    floor: null
-    matched: []
-    confirmed: false
-  ComputerScience.ledger-13:
-    domain: computing
-    floor: null
-    matched: []
-    confirmed: false
-  ComputerScience.ledger-14:
-    domain: computing
-    floor: null
-    matched: []
-    confirmed: false
-  Books.calibrated:
-    domain: tTheory
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    - human-vertebrate
-    confirmed: false
-  Books.no-sorry:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  ComputerScience.ledger-19:
-    domain: computing
-    floor: null
-    matched: []
-    confirmed: false
-  ComputerScience.ledger-20:
-    domain: computing
-    floor: null
-    matched: []
-    confirmed: false
-  ComputerScience.ledger-21:
-    domain: computing
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  ComputerScience.ledger-22:
-    domain: computing
-    floor: null
-    matched: []
-    confirmed: false
-  ComputerScience.ledger-23:
-    domain: computing
-    floor: null
-    matched: []
-    confirmed: false
-  ComputerScience.ledger-24:
-    domain: computing
-    floor: null
-    matched: []
-    confirmed: false
-  ComputerScience.ledger-25:
-    domain: computing
-    floor: null
-    matched: []
-    confirmed: false
-  Economics.ledger-1:
-    domain: economics
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  Economics.ledger-2:
-    domain: economics
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  Economics.ledger-3:
-    domain: economics
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    - society-city
-    confirmed: false
-  Economics.ledger-4:
-    domain: economics
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Economics.ledger-5:
-    domain: economics
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  Economics.ledger-6:
-    domain: economics
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Economics.ledger-7:
-    domain: economics
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  Economics.ledger-8:
-    domain: economics
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Economics.ledger-9:
-    domain: economics
-    floor: molecular
-    matched:
-    - molecular
-    - society-city
-    confirmed: false
-  Economics.ledger-10:
-    domain: economics
-    floor: animal-swarm
-    matched:
-    - animal-swarm
-    confirmed: false
-  Economics.ledger-11:
-    domain: economics
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  Economics.ledger-13:
-    domain: economics
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  Economics.ledger-14:
-    domain: economics
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  Economics.ledger-17:
-    domain: economics
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Economics.ledger-18:
-    domain: economics
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Economics.ledger-19:
-    domain: economics
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Economics.ledger-20:
-    domain: economics
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Books.isomorphism:
-    domain: tTheory
-    floor: string-boundary
-    matched:
-    - string-boundary
-    confirmed: false
-  FormalMathematics.ledger-7:
-    domain: mathematics
-    floor: string-boundary
-    matched:
-    - string-boundary
-    confirmed: false
-  FormalMathematics.ledger-8:
-    domain: mathematics
-    floor: null
-    matched: []
-    confirmed: false
-  FormalMathematics.ledger-11:
-    domain: mathematics
-    floor: null
-    matched: []
-    confirmed: false
-  FormalMathematics.ledger-12:
-    domain: mathematics
-    floor: null
-    matched: []
-    confirmed: false
-  FormalMathematics.ledger-13:
-    domain: mathematics
-    floor: null
-    matched: []
-    confirmed: false
-  FormalMathematics.ledger-14:
-    domain: mathematics
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  FormalMathematics.ledger-15:
-    domain: mathematics
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  FormalMathematics.ledger-16:
-    domain: mathematics
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  FormalMathematics.ledger-17:
-    domain: mathematics
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  FormalMathematics.ledger-18:
-    domain: mathematics
-    floor: null
-    matched: []
-    confirmed: false
-  FormalMathematics.ledger-19:
-    domain: mathematics
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  FormalMathematics.ledger-21:
-    domain: mathematics
-    floor: null
-    matched: []
-    confirmed: false
-  FormalMathematics.ledger-22:
-    domain: mathematics
-    floor: molecular
-    matched:
-    - molecular
-    - human-vertebrate
-    confirmed: false
-  FormalMathematics.ledger-23:
-    domain: mathematics
-    floor: null
-    matched: []
-    confirmed: false
-  FormalMathematics.ledger-24:
-    domain: mathematics
-    floor: null
-    matched: []
-    confirmed: false
-  FormalMathematics.ledger-25:
-    domain: mathematics
-    floor: null
-    matched: []
-    confirmed: false
-  FormalMathematics.ledger-26:
-    domain: mathematics
-    floor: observable-universe
-    matched:
-    - observable-universe
-    confirmed: false
-  FormalMathematics.ledger-27:
-    domain: mathematics
-    floor: null
-    matched: []
-    confirmed: false
-  Gateway.question:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Gateway.architecture:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Gateway.attractors:
-    domain: tTheory
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    - human-vertebrate
-    confirmed: false
-  Gateway.trauma-wells:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Gateway.testimony:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Gateway.fractions:
-    domain: tTheory
-    floor: observable-universe
-    matched:
-    - observable-universe
-    confirmed: false
-  Gateway.correlates:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Gateway.co-identification:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Gateway.cross-scale:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Gateway.art:
-    domain: tTheory
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Gateway.clinical:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Gateway.central:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Geophysics.ledger-1:
-    domain: geophysics
-    floor: geological
-    matched:
-    - geological
-    confirmed: false
-  Geophysics.ledger-2:
-    domain: geophysics
-    floor: geological
-    matched:
-    - geological
-    confirmed: false
-  Geophysics.ledger-3:
-    domain: geophysics
-    floor: geological
-    matched:
-    - geological
-    confirmed: false
-  Geophysics.ledger-4:
-    domain: geophysics
-    floor: geological
-    matched:
-    - home
-    confirmed: false
-  Geophysics.ledger-5:
-    domain: geophysics
-    floor: geological
-    matched:
-    - geological
-    confirmed: false
-  Geophysics.ledger-6:
-    domain: geophysics
-    floor: geological
-    matched:
-    - geological
-    confirmed: false
-  Geophysics.ledger-7:
-    domain: geophysics
-    floor: geological
-    matched:
-    - geological
-    confirmed: false
-  Geophysics.ledger-8:
-    domain: geophysics
-    floor: geological
-    matched:
-    - home
-    confirmed: false
-  Geophysics.ledger-9:
-    domain: geophysics
-    floor: nuclear
-    matched:
-    - nuclear
-    - whole-brain-cemi
-    - geological
-    confirmed: false
-  Geophysics.ledger-10:
-    domain: geophysics
-    floor: molecular
-    matched:
-    - molecular
-    - nuclear
-    - geological
-    confirmed: false
-  Geophysics.ledger-11:
-    domain: geophysics
-    floor: geological
-    matched:
-    - home
-    confirmed: false
-  Geophysics.ledger-12:
-    domain: geophysics
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    - geological
-    confirmed: false
-  Geophysics.ledger-13:
-    domain: geophysics
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    - geological
-    confirmed: false
-  Geophysics.ledger-14:
-    domain: geophysics
-    floor: geological
-    matched:
-    - home
-    confirmed: false
-  Geophysics.ledger-15:
-    domain: geophysics
-    floor: nuclear
-    matched:
-    - nuclear
-    - geological
-    confirmed: false
-  Geophysics.ledger-19:
-    domain: geophysics
-    floor: geological
-    matched:
-    - geological
-    confirmed: false
-  Geophysics.ledger-20:
-    domain: geophysics
-    floor: geological
-    matched:
-    - geological
-    - planetary
-    confirmed: false
-  Law.ledger-1:
-    domain: law
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  Law.ledger-2:
-    domain: law
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Law.ledger-3:
-    domain: law
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Law.ledger-4:
-    domain: law
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  Law.ledger-5:
-    domain: law
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  Law.ledger-6:
-    domain: law
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  Law.ledger-7:
-    domain: law
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Law.ledger-8:
-    domain: law
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Law.ledger-9:
-    domain: law
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Law.ledger-10:
-    domain: law
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Law.ledger-11:
-    domain: law
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Law.ledger-12:
-    domain: law
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  Law.ledger-13:
-    domain: law
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Law.ledger-14:
-    domain: law
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Law.ledger-15:
-    domain: law
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  Law.ledger-16:
-    domain: law
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Law.ledger-17:
-    domain: law
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  Law.ledger-22:
-    domain: law
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Law.ledger-23:
-    domain: law
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Law.ledger-24:
-    domain: law
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  MusicArts.ledger-1:
-    domain: musicArts
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  MusicArts.ledger-2:
-    domain: musicArts
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    - whole-brain-cemi
-    - society-city
-    confirmed: false
-  MusicArts.ledger-3:
-    domain: musicArts
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  MusicArts.ledger-4:
-    domain: musicArts
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  MusicArts.ledger-5:
-    domain: musicArts
-    floor: human-vertebrate
-    matched:
-    - home
-    confirmed: false
-  MusicArts.ledger-6:
-    domain: musicArts
-    floor: human-vertebrate
-    matched:
-    - home
-    confirmed: false
-  MusicArts.ledger-7:
-    domain: musicArts
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  MusicArts.ledger-8:
-    domain: musicArts
-    floor: human-vertebrate
-    matched:
-    - home
-    confirmed: false
-  MusicArts.ledger-9:
-    domain: musicArts
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  MusicArts.ledger-10:
-    domain: musicArts
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  MusicArts.ledger-11:
-    domain: musicArts
-    floor: human-vertebrate
-    matched:
-    - home
-    confirmed: false
-  MusicArts.ledger-12:
-    domain: musicArts
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  MusicArts.ledger-13:
-    domain: musicArts
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  MusicArts.ledger-14:
-    domain: musicArts
-    floor: human-vertebrate
-    matched:
-    - home
-    confirmed: false
-  MusicArts.ledger-15:
-    domain: musicArts
-    floor: human-vertebrate
-    matched:
-    - home
-    confirmed: false
-  MusicArts.ledger-16:
-    domain: musicArts
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  MusicArts.ledger-17:
-    domain: musicArts
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  MusicArts.ledger-18:
-    domain: musicArts
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  MusicArts.ledger-19:
-    domain: musicArts
-    floor: human-vertebrate
-    matched:
-    - home
-    confirmed: false
-  MusicArts.ledger-20:
-    domain: musicArts
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Neuroscience.ledger-1:
-    domain: neuroscience
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  Neuroscience.ledger-2:
-    domain: neuroscience
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  Neuroscience.ledger-3:
-    domain: neuroscience
-    floor: cellular-synaptic
-    matched:
-    - cellular-synaptic
-    confirmed: false
-  Neuroscience.ledger-4:
-    domain: neuroscience
-    floor: cellular-synaptic
-    matched:
-    - cellular-synaptic
-    - whole-brain-cemi
-    - human-vertebrate
-    confirmed: false
-  Neuroscience.ledger-5:
-    domain: neuroscience
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  Neuroscience.ledger-6:
-    domain: neuroscience
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  Neuroscience.ledger-7:
-    domain: neuroscience
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  Neuroscience.ledger-8:
-    domain: neuroscience
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Neuroscience.ledger-9:
-    domain: neuroscience
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  Neuroscience.ledger-10:
-    domain: neuroscience
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  Neuroscience.ledger-11:
-    domain: neuroscience
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Neuroscience.ledger-13:
-    domain: neuroscience
-    floor: whole-brain-cemi
-    matched:
-    - home
-    confirmed: false
-  Neuroscience.ledger-14:
-    domain: neuroscience
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Neuroscience.ledger-15:
-    domain: neuroscience
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    - whole-brain-cemi
-    confirmed: false
-  Neuroscience.ledger-16:
-    domain: neuroscience
-    floor: whole-brain-cemi
-    matched:
-    - home
-    confirmed: false
-  Neuroscience.ledger-17:
-    domain: neuroscience
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Neuroscience.ledger-19:
-    domain: neuroscience
-    floor: whole-brain-cemi
-    matched:
-    - home
-    confirmed: false
-  Neuroscience.ledger-20:
-    domain: neuroscience
-    floor: whole-brain-cemi
-    matched:
-    - home
-    confirmed: false
-  PPE.ledger-1:
-    domain: ppe
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  PPE.ledger-2:
-    domain: ppe
-    floor: society-city
-    matched:
-    - society-city
-    - human-vertebrate
-    confirmed: false
-  PPE.ledger-3:
-    domain: ppe
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  PPE.ledger-4:
-    domain: ppe
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  PPE.ledger-5:
-    domain: ppe
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  PPE.ledger-6:
-    domain: ppe
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  PPE.ledger-7:
-    domain: ppe
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  PPE.ledger-8:
-    domain: ppe
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  PPE.ledger-9:
-    domain: ppe
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  PPE.ledger-10:
-    domain: ppe
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  PPE.ledger-11:
-    domain: ppe
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  PPE.ledger-12:
-    domain: ppe
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  PPE.ledger-13:
-    domain: ppe
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  PPE.ledger-14:
-    domain: ppe
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  PPE.ledger-15:
-    domain: ppe
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  PPE.ledger-16:
-    domain: ppe
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  PPE.ledger-20:
-    domain: ppe
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  PPE.ledger-21:
-    domain: ppe
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  PPE.ledger-22:
-    domain: ppe
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  Philosophy.ledger-1:
-    domain: philosophy
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    - cellular-synaptic
-    confirmed: false
-  Philosophy.ledger-2:
-    domain: philosophy
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Philosophy.ledger-3:
-    domain: philosophy
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  Philosophy.ledger-4:
-    domain: philosophy
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  Philosophy.ledger-5:
-    domain: philosophy
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  Philosophy.ledger-6:
-    domain: philosophy
-    floor: null
-    matched: []
-    confirmed: false
-  Philosophy.ledger-7:
-    domain: philosophy
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  Philosophy.ledger-8:
-    domain: philosophy
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    - human-vertebrate
-    confirmed: false
-  Philosophy.ledger-9:
-    domain: philosophy
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  Philosophy.ledger-10:
-    domain: philosophy
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    - human-vertebrate
-    confirmed: false
-  Philosophy.ledger-11:
-    domain: philosophy
-    floor: null
-    matched: []
-    confirmed: false
-  Philosophy.ledger-12:
-    domain: philosophy
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Philosophy.ledger-13:
-    domain: philosophy
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Philosophy.ledger-14:
-    domain: philosophy
-    floor: null
-    matched: []
-    confirmed: false
-  Philosophy.ledger-15:
-    domain: philosophy
-    floor: null
-    matched: []
-    confirmed: false
-  Philosophy.ledger-16:
-    domain: philosophy
-    floor: null
-    matched: []
-    confirmed: false
-  Philosophy.ledger-17:
-    domain: philosophy
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  Philosophy.ledger-18:
-    domain: philosophy
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Philosophy.ledger-19:
-    domain: philosophy
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Philosophy.ledger-20:
-    domain: philosophy
-    floor: null
-    matched: []
-    confirmed: false
-  Philosophy.ledger-21:
-    domain: philosophy
-    floor: null
-    matched: []
-    confirmed: false
-  Philosophy.ledger-22:
-    domain: philosophy
-    floor: null
-    matched: []
-    confirmed: false
-  Philosophy.ledger-25:
-    domain: philosophy
-    floor: molecular
-    matched:
-    - molecular
-    confirmed: false
-  Philosophy.ledger-26:
-    domain: philosophy
-    floor: null
-    matched: []
-    confirmed: false
-  Philosophy.ledger-27:
-    domain: philosophy
-    floor: null
-    matched: []
-    confirmed: false
-  Philosophy.ledger-28:
-    domain: philosophy
-    floor: string-boundary
-    matched:
-    - string-boundary
-    confirmed: false
-  Philosophy.ledger-29:
-    domain: philosophy
-    floor: string-boundary
-    matched:
-    - string-boundary
-    confirmed: false
-  Philosophy.ledger-30:
-    domain: philosophy
-    floor: string-boundary
-    matched:
-    - string-boundary
-    confirmed: false
-  Philosophy.ledger-31:
-    domain: philosophy
-    floor: null
-    matched: []
-    confirmed: false
-  Philosophy.ledger-32:
-    domain: philosophy
-    floor: null
-    matched: []
-    confirmed: false
-  Philosophy.ledger-33:
-    domain: philosophy
-    floor: null
-    matched: []
-    confirmed: false
-  Philosophy.ledger-34:
-    domain: philosophy
-    floor: animal-swarm
-    matched:
-    - animal-swarm
-    confirmed: false
-  Philosophy.ledger-35:
-    domain: philosophy
-    floor: animal-swarm
-    matched:
-    - animal-swarm
-    confirmed: false
-  Philosophy.ledger-38:
-    domain: philosophy
-    floor: string-boundary
-    matched:
-    - string-boundary
-    - human-vertebrate
-    confirmed: false
-  Philosophy.ledger-39:
-    domain: philosophy
-    floor: null
-    matched: []
-    confirmed: false
-  Philosophy.ledger-40:
-    domain: philosophy
-    floor: string-boundary
-    matched:
-    - string-boundary
-    confirmed: false
-  Philosophy.ledger-41:
-    domain: philosophy
-    floor: observable-universe
-    matched:
-    - observable-universe
-    confirmed: false
-  Philosophy.ledger-42:
-    domain: philosophy
-    floor: galactic-halo
-    matched:
-    - galactic-halo
-    confirmed: false
-  Philosophy.ledger-43:
-    domain: philosophy
-    floor: observable-universe
-    matched:
-    - observable-universe
-    confirmed: false
-  Philosophy.ledger-44:
-    domain: philosophy
-    floor: null
-    matched: []
-    confirmed: false
-  Philosophy.ledger-45:
-    domain: philosophy
-    floor: null
-    matched: []
-    confirmed: false
-  Philosophy.ledger-46:
-    domain: philosophy
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Philosophy.ledger-47:
-    domain: philosophy
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Philosophy.ledger-48:
-    domain: philosophy
-    floor: null
-    matched: []
-    confirmed: false
-  Philosophy.ledger-49:
-    domain: philosophy
-    floor: null
-    matched: []
-    confirmed: false
-  Philosophy.ledger-50:
-    domain: philosophy
-    floor: null
-    matched: []
-    confirmed: false
-  Philosophy.ledger-51:
-    domain: philosophy
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Philosophy.ledger-53:
-    domain: philosophy
-    floor: null
-    matched: []
-    confirmed: false
-  Philosophy.ledger-54:
-    domain: philosophy
-    floor: null
-    matched: []
-    confirmed: false
-  Philosophy.ledger-55:
-    domain: philosophy
-    floor: null
-    matched: []
-    confirmed: false
-  Physics.ledger-1:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Physics.ledger-2:
-    domain: tTheory
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    - human-vertebrate
-    confirmed: false
-  Physics.ledger-4:
-    domain: tTheory
-    floor: string-boundary
-    matched:
-    - string-boundary
-    confirmed: false
-  Physics.ledger-5:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Physics.ledger-6:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Physics.ledger-7:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Physics.ledger-12:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Physics.ledger-13:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Physics.ledger-14:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Physics.ledger-15:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Physics.ledger-16:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Physics.ledger-17:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Physics.ledger-18:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Physics.ledger-21:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Physics.ledger-22:
-    domain: tTheory
-    floor: observable-universe
-    matched:
-    - observable-universe
-    confirmed: false
-  PsychiatryASD.ledger-1:
-    domain: rewiring
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  PsychiatryASD.ledger-2:
-    domain: rewiring
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  PsychiatryASD.ledger-3:
-    domain: rewiring
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  PsychiatryASD.ledger-4:
-    domain: rewiring
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  PsychiatryASD.ledger-5:
-    domain: rewiring
-    floor: human-vertebrate
-    matched:
-    - home
-    confirmed: false
-  PsychiatryASD.ledger-6:
-    domain: rewiring
-    floor: human-vertebrate
-    matched:
-    - home
-    confirmed: false
-  PsychiatryASD.ledger-7:
-    domain: rewiring
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  PsychiatryASD.ledger-8:
-    domain: rewiring
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  PsychiatryASD.ledger-9:
-    domain: rewiring
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  PsychiatryASD.ledger-10:
-    domain: rewiring
-    floor: human-vertebrate
-    matched:
-    - home
-    confirmed: false
-  PsychiatryASD.ledger-11:
-    domain: rewiring
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  PsychiatryASD.ledger-12:
-    domain: rewiring
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  PsychiatryASD.ledger-14:
-    domain: rewiring
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    - human-vertebrate
-    confirmed: false
-  PsychiatryASD.ledger-15:
-    domain: rewiring
-    floor: molecular
-    matched:
-    - molecular
-    confirmed: false
-  PsychiatryASD.ledger-16:
-    domain: rewiring
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  PsychiatryASD.ledger-17:
-    domain: rewiring
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  PsychiatryASD.ledger-18:
-    domain: rewiring
-    floor: human-vertebrate
-    matched:
-    - home
-    confirmed: false
-  PsychiatryASD.ledger-19:
-    domain: rewiring
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  PsychiatryASD.ledger-20:
-    domain: rewiring
-    floor: human-vertebrate
-    matched:
-    - home
-    confirmed: false
-  PsychiatryASD.ledger-22:
-    domain: rewiring
-    floor: human-vertebrate
-    matched:
-    - home
-    confirmed: false
-  SocialScience.ledger-1:
-    domain: society
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  SocialScience.ledger-2:
-    domain: society
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    - society-city
-    confirmed: false
-  SocialScience.ledger-3:
-    domain: society
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    - human-vertebrate
-    - society-city
-    confirmed: false
-  SocialScience.ledger-4:
-    domain: society
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  SocialScience.ledger-6:
-    domain: society
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  SocialScience.ledger-7:
-    domain: society
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  SocialScience.ledger-8:
-    domain: society
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    - society-city
-    confirmed: false
-  SocialScience.ledger-9:
-    domain: society
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  SocialScience.ledger-10:
-    domain: society
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  SocialScience.ledger-11:
-    domain: society
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  SocialScience.ledger-12:
-    domain: society
-    floor: animal-swarm
-    matched:
-    - animal-swarm
-    confirmed: false
-  SocialScience.ledger-13:
-    domain: society
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  SocialScience.ledger-14:
-    domain: society
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  SocialScience.ledger-15:
-    domain: society
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  SocialScience.ledger-16:
-    domain: society
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  SocialScience.ledger-17:
-    domain: society
-    floor: society-city
-    matched:
-    - society-city
-    - observable-universe
-    confirmed: false
-  SocialScience.ledger-19:
-    domain: society
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  SocialScience.ledger-20:
-    domain: society
-    floor: society-city
-    matched:
-    - home
-    confirmed: false
-  Course.response-4:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Course.response-5:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Course.response-6:
-    domain: tTheory
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  Course.frequencies-7:
-    domain: tTheory
-    floor: atomic
-    matched:
-    - atomic
-    confirmed: false
-  Course.frequencies-8:
-    domain: tTheory
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    confirmed: false
-  Course.frequencies-9:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Course.frequencies-10:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    - society-city
-    confirmed: false
-  Course.frequencies-11:
-    domain: tTheory
-    floor: geological
-    matched:
-    - geological
-    - planetary
-    confirmed: false
-  Course.frequencies-12:
-    domain: tTheory
-    floor: observable-universe
-    matched:
-    - observable-universe
-    confirmed: false
-  Course.frequencies-13:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Course.frequencies-14:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    - society-city
-    confirmed: false
-  Course.frequencies-15:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Course.zooming-17:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Course.zooming-18:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Course.zooming-19:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Course.zooming-20:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Course.zooming-22:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Course.atoms-23:
-    domain: tTheory
-    floor: atomic
-    matched:
-    - atomic
-    confirmed: false
-  Course.atoms-24:
-    domain: tTheory
-    floor: atomic
-    matched:
-    - atomic
-    confirmed: false
-  Course.atoms-25:
-    domain: tTheory
-    floor: atomic
-    matched:
-    - atomic
-    confirmed: false
-  Course.atoms-26:
-    domain: tTheory
-    floor: atomic
-    matched:
-    - atomic
-    confirmed: false
-  Course.atoms-27:
-    domain: tTheory
-    floor: atomic
-    matched:
-    - atomic
-    - human-vertebrate
-    confirmed: false
-  Course.atoms-28:
-    domain: tTheory
-    floor: atomic
-    matched:
-    - atomic
-    - human-vertebrate
-    confirmed: false
-  Course.molecules-29:
-    domain: tTheory
-    floor: molecular
-    matched:
-    - molecular
-    confirmed: false
-  Course.molecules-30:
-    domain: tTheory
-    floor: molecular
-    matched:
-    - molecular
-    - whole-brain-cemi
-    confirmed: false
-  Course.molecules-31:
-    domain: tTheory
-    floor: molecular
-    matched:
-    - molecular
-    confirmed: false
-  Course.molecules-32:
-    domain: tTheory
-    floor: molecular
-    matched:
-    - molecular
-    - whole-brain-cemi
-    confirmed: false
-  Course.molecules-33:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    - molecular
-    - whole-brain-cemi
-    confirmed: false
-  Course.human-34:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Course.human-35:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Course.human-36:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Course.human-37:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Course.human-38:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Course.human-39:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Course.human-40:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Course.two-people-42:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Course.two-people-44:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Course.two-people-45:
-    domain: tTheory
-    floor: society-city
-    matched:
-    - society-city
-    confirmed: false
-  Course.flocks-46:
-    domain: tTheory
-    floor: animal-swarm
-    matched:
-    - animal-swarm
-    confirmed: false
-  Course.flocks-47:
-    domain: tTheory
-    floor: animal-swarm
-    matched:
-    - animal-swarm
-    confirmed: false
-  Course.flocks-48:
-    domain: tTheory
-    floor: animal-swarm
-    matched:
-    - animal-swarm
-    confirmed: false
-  Course.flocks-49:
-    domain: tTheory
-    floor: animal-swarm
-    matched:
-    - animal-swarm
-    confirmed: false
-  Course.flocks-50:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    - animal-swarm
-    confirmed: false
-  Course.earth-51:
-    domain: tTheory
-    floor: planetary
-    matched:
-    - planetary
-    confirmed: false
-  Course.earth-52:
-    domain: tTheory
-    floor: planetary
-    matched:
-    - planetary
-    confirmed: false
-  Course.earth-53:
-    domain: tTheory
-    floor: planetary
-    matched:
-    - planetary
-    confirmed: false
-  Course.earth-54:
-    domain: tTheory
-    floor: whole-brain-cemi
-    matched:
-    - whole-brain-cemi
-    - geological
-    - planetary
-    confirmed: false
-  Course.earth-55:
-    domain: tTheory
-    floor: animal-swarm
-    matched:
-    - animal-swarm
-    - planetary
-    confirmed: false
-  Course.stars-56:
-    domain: tTheory
-    floor: stellar
-    matched:
-    - stellar
-    - compact-object
-    confirmed: false
-  Course.stars-57:
-    domain: tTheory
-    floor: galactic-disc
-    matched:
-    - galactic-disc
-    - stellar
-    confirmed: false
-  Course.stars-58:
-    domain: tTheory
-    floor: stellar
-    matched:
-    - stellar
-    confirmed: false
-  Course.stars-59:
-    domain: tTheory
-    floor: stellar
-    matched:
-    - stellar
-    - compact-object
-    - galactic-disc
-    confirmed: false
-  Course.cosmology-60:
-    domain: tTheory
-    floor: observable-universe
-    matched:
-    - observable-universe
-    confirmed: false
-  Course.cosmology-61:
-    domain: tTheory
-    floor: observable-universe
-    matched:
-    - observable-universe
-    confirmed: false
-  Course.cosmology-62:
-    domain: tTheory
-    floor: observable-universe
-    matched:
-    - observable-universe
-    confirmed: false
-  Course.cosmology-63:
-    domain: tTheory
-    floor: observable-universe
-    matched:
-    - observable-universe
-    confirmed: false
-  Course.cosmology-64:
-    domain: tTheory
-    floor: galactic-halo
-    matched:
-    - galactic-halo
-    - observable-universe
-    confirmed: false
-  Course.cosmology-65:
-    domain: tTheory
-    floor: observable-universe
-    matched:
-    - observable-universe
-    confirmed: false
-  Course.eleven-dimensions-67:
-    domain: tTheory
-    floor: observable-universe
-    matched:
-    - observable-universe
-    - string-boundary
-    confirmed: false
-  Course.eleven-dimensions-68:
-    domain: tTheory
-    floor: string-boundary
-    matched:
-    - string-boundary
-    confirmed: false
-  Course.eleven-dimensions-69:
-    domain: tTheory
-    floor: string-boundary
-    matched:
-    - string-boundary
-    confirmed: false
-  Course.eleven-dimensions-70:
-    domain: tTheory
-    floor: string-boundary
-    matched:
-    - string-boundary
-    confirmed: false
-  Course.eleven-dimensions-71:
-    domain: tTheory
-    floor: string-boundary
-    matched:
-    - string-boundary
-    confirmed: false
-  Course.dark-sectors-72:
-    domain: tTheory
-    floor: galactic-disc
-    matched:
-    - galactic-disc
-    - galactic-halo
-    confirmed: false
-  Course.dark-sectors-73:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Course.dark-sectors-74:
-    domain: tTheory
-    floor: galactic-halo
-    matched:
-    - galactic-halo
-    - observable-universe
-    confirmed: false
-  Course.dark-sectors-75:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Course.dark-sectors-76:
-    domain: tTheory
-    floor: observable-universe
-    matched:
-    - observable-universe
-    confirmed: false
-  Course.dark-sectors-77:
-    domain: tTheory
-    floor: galactic-halo
-    matched:
-    - galactic-halo
-    confirmed: false
-  Course.dark-sectors-79:
-    domain: tTheory
-    floor: observable-universe
-    matched:
-    - observable-universe
-    confirmed: false
-  Course.evidence-88:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Course.evidence-89:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Course.evidence-90:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
-  Course.evidence-91:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Course.evidence-92:
-    domain: tTheory
-    floor: human-vertebrate
-    matched:
-    - human-vertebrate
-    confirmed: false
-  Course.numbers-97:
-    domain: tTheory
-    floor: null
-    matched: []
-    confirmed: false
   CompactSpace.betti:
     domain: mTheory
     floor: string-boundary
@@ -3383,6 +5457,13 @@ rows:
     floor: string-boundary
     matched:
     - string-boundary
+    confirmed: false
+  MTheoryWeb.implements:
+    domain: mTheory
+    floor: string-boundary
+    matched:
+    - string-boundary
+    - human-vertebrate
     confirmed: false
   MTheoryWeb.kaluza-klein:
     domain: mTheory
