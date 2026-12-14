@@ -15554,6 +15554,8 @@ as for every document. One book first, read by the author, then the rest.
       least two thirds of events. P2 (slowing down, the criticality-specific sign): its lag-1 autocorrelation of daily
       returns exceeds the baseline median in at least two thirds of events. Script
       books/T-Theory/economics/precursors.py writes TTLib/Books/Economics/Precursors.lean; judge PrecursorsJudge.lean.
+      (14 Dec 04:0x, Copilot) Judged: 196 events. P1 HOLDS (168, 86%); P2 REFUTED (104, 53%). Turbulence, not slowing
+      down. Book: two paragraphs in "The stylised facts, checked".
 - [ ] Psychiatry and ASD, the kick-off (13 Dec 21:5x, the author). Test 1, double empathy: synchrony set by the pair's
       match, not either person's diagnosis; on an open dataset of interpersonal timing or synchrony with matched and
       mixed pairs (OpenNeuro, OSF; the licence checked before use); if none, the mechanism in the ballroom model
