@@ -16009,7 +16009,7 @@ as for every document. One book first, read by the author, then the rest.
       0.24, higher for Black defendants); V3 HOLDS (0.21 v 0.12); V4 HOLDS (8 of 9 deciles; decile 10 excluded, 6
       White defendants). Diagnostic after the verdicts: the FPR ratio 2.01 = odds 1.97 x sensitivity 1.68 x PPV 0.60.
       Book: "A fair risk score is impossible by arithmetic".
-- [ ] Law: AFTER A LEGAL CRISIS, REGISTERED (14 Dec 21:2x, Copilot, before anything after a trough is computed; the
+- [ ] Law: AFTER A LEGAL CRISIS, REGISTERED (14 Dec 21:1x, Copilot, before anything after a trough is computed; the
       author's "a legal crisis?" and "is broken trust harder to repair?"). The model: the learned-fear theorems
       (safety_lost, fear_persists) predict hysteresis: removing what drove a state out of its valley does not bring it
       back. Data: the same WGI 2026 file as PPE's L1-L3 (CC BY 4.0, bld/data/wgi). Known (disclosed): PPE found the
@@ -16021,6 +16021,13 @@ as for every document. One book first, read by the author, then the rest.
       Rule of Law declines recover. H2: of those that recover, most (more than half) take longer from the trough to the
       half-recovery than the fall took from peak to trough. H3: H1 holds for Voice and Accountability too. Script
       books/T-Theory/law/after_crisis.py writes TTLib/Books/Law/AfterCrisis.lean; judged in AfterCrisisJudge.lean.
+      Judged (14 Dec 21:1x, AfterCrisisJudge.lean, kernel; blind, counts printed first): H1 REFUTED (13 of 19 Rule of Law
+      declines regain half); H2 REFUTED (recoveries mostly not slower than the falls); H3 REFUTED (6 of 8 Voice and
+      Accountability). Diagnostic after the verdicts: most declines are small territories with few sources (Anguilla,
+      Bermuda, Cayman, Cook Islands, Martinique, Macao, US Virgin Islands), likely source changes, not crises; of the
+      clear political crises, those whose cause ended recovered (Gambia 2017-18, Fiji after 2014), those whose cause
+      persists did not (Venezuela, CAR, Burundi, Thailand). Hysteresis not supported at the level of expert perception.
+      Book: "After a legal crisis".
 - [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political

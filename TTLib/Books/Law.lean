@@ -23,6 +23,7 @@ import TTLib.Theories.ProofStandard
 import TTLib.Theories.ForwardLooking
 import TTLib.Books.Law.ForwardJudge
 import TTLib.Theories.Presumption
+import TTLib.Books.Law.AfterCrisisJudge
 
 /-!
 # Law · the Fractal Thesis's book
@@ -249,7 +250,7 @@ def ledger : List (List Label × Claim) :=
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ [CompasJudge.cV2, MinnesotaJudge.cM3, MinnesotaJudge.cM4, RecidivismJudge.cR4, CarePoliticsJudge.cI3, CarePoliticsJudge.cI4, SentencingJudge.cP3, SentencingJudge.cP4, Theories.Proportionality.cConsensus] ++ Papers.P4.claims ++ Papers.P20.claims ++ Papers.P3.claims ++ Papers.P1.claims ++ Papers.P5.claims
+  ledger.map (·.2) ++ [AfterCrisisJudge.cH1, AfterCrisisJudge.cH2, AfterCrisisJudge.cH3, CompasJudge.cV2, MinnesotaJudge.cM3, MinnesotaJudge.cM4, RecidivismJudge.cR4, CarePoliticsJudge.cI3, CarePoliticsJudge.cI4, SentencingJudge.cP3, SentencingJudge.cP4, Theories.Proportionality.cConsensus] ++ Papers.P4.claims ++ Papers.P20.claims ++ Papers.P3.claims ++ Papers.P1.claims ++ Papers.P5.claims
 
 #status claims
 
