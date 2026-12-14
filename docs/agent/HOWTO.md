@@ -194,6 +194,11 @@ An exe in U's root package will not link here (its dependencies need a C compile
 - A `class Recorded` field may not be named `rec` (Lean generates `Recorded.rec`, the recursor: "constant has already
   been declared"); call it `values` (`ClinicalPsychology/EsmCaptureJudge.lean`). Build before committing: a chained
   `make lean-seq ...; git commit` commits even when the build fails.
+- Aesop rule sets (TTLib's `Shapes`, `Core/ShapesRules.lean`): declare the set in a module of its own and tag rules
+  in importing modules. Norm rules are committed (no backtracking): a norm `apply` or `unfold` that fires on the
+  wrong goal sinks the search (unfolding `Monotone` blocked `StrictMono.monotone`). Keep a definition folded and give
+  unsafe intro rules instead; give forward rules a negative norm penalty when simp would rewrite their hypotheses
+  first (`1 / 2` becomes `2⁻¹`); register a structure's positivity fields (`Game.ha`) as safe apply rules.
 - A run-length test on a Likert item against Gaussian surrogates is unfair: ties at the median break runs. Round the
   surrogates to the scale's steps (`clinical-psychology/esm_capture.py`, WC3).
 - a module edited but not rebuilt is read stale by `lake env lean` on its importers: `lake build` the edited module

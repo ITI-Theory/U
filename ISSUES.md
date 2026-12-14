@@ -11239,7 +11239,7 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       (threshold_anti: rewarding B lowers the threshold; any_minority_tips: payoffs can be changed so any minority
       tips): tolerance holds against shares, not against whoever sets the payoffs. Empirical: the WGI slides fit
       erosion but cannot confirm it; next registered test: Herrmann et al. (on the desk, the Dryad login).
-      (14 Dec 12:0x, Copilot) (8) DONE: Core/ShapesRules.lean declares the Aesop rule set `Shapes`; Core/Shapes and
+      (14 Dec 12:2x, Copilot) (8) DONE: Core/ShapesRules.lean declares the Aesop rule set `Shapes`; Core/Shapes and
       Theories/Shapes register the shapes' unfolds, the theories' key lemmas, the games' positivity fields and two
       finishers (linarith, positivity). With the rule set alone, no hints: 9 of 10 placements close (first version 4:
       norm rules fired too early and could not backtrack; Monotone now stays folded behind unsafe intro rules, the
