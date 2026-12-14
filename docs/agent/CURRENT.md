@@ -118,6 +118,13 @@ the other working documents are listed in [docs/agent/README.md](README.md).
   spread at least the CDS's), the author's note; the barrier on 20 stocks matches GBM in aggregate (E1-E3 refuted).
   All seven books' Reading stubs merged (0 stubs; 17-19k words each). On the desk: Arrow's import (ISS-081). Next:
   the four books in progress to 30k; then the seven towards 30k; ASD's E/I with another dataset; UK sentencing.
+- **14 Dec 00:3x-02:3x:** Complex Systems to 30k (the single file x6: FVD, CFSM refuted; walkers watch two ahead;
+  the measured two-gap walker is linearly stable, so stop-and-go is a fold, placed too sparse by a hard-stop model).
+  Formal Mathematics to 30k (Theories as Sockets; RingStability: the FVD and delayed ring criteria proved, phase step
+  included; DecidableStats; SocialChoice's cardinal unit comparability; the US table judged by the theory's own
+  predicate). Computer Science 21.8k (Compiling a Theory; the cost of judging, K4-K5 hold in-Lean). Neuroscience
+  21.7k (4d: the fold's memory band is one step wide, recall 64/100). Next: CS and Neuro to 30k; H-AL re-checks of
+  Complex Systems and Formal Mathematics; 4e (equal-area parcels).
 - **ISS-179, one golden source (13 Dec 00:5x-01:3x):** the axiom registry from Lean (TTLib/Tools/Axioms.lean writes
   bld/sherlock/field-axioms.json, with what rests on each axiom; axioms.py lays out); the labels and meanings once in
   Lean (`TTLib.labels`; THEORY-STATUS.md points, its table had lost `sourced`); DIFFERENCES.md, SOURCES.md obsolete.
