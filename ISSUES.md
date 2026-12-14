@@ -15723,8 +15723,8 @@ as for every document. One book first, read by the author, then the rest.
       judged in PrecursorsJudge.lean.
       (14 Dec 07:0x, Copilot) Judged: common dates 2008-03-19 to 2025-03-28; six events (2008-10-07, 2011-09-22,
       2016-02-08, 2018-11-23, 2020-03-12, 2022-01-21). K1 HOLDS, K2 HOLDS, both 4 of 6 (the boundary); baseline 0.257 and
-      0.319; 2011: 0.696 and 0.715; 2020 and 2022 below. Book: two paragraphs after the precursors ("exogenous" vs
-      "endogenous" a reading after the verdicts, labelled).
+      0.319; 2011: 0.696 and 0.715; 2020 and 2022 below. Book: two paragraphs after the precursors (2020's outside cause
+      noted; six events cannot separate walked-into from pushed falls; a wider test should classify causes first).
 - [ ] Psychiatry and ASD, the kick-off (13 Dec 21:5x, the author). Test 1, double empathy: synchrony set by the pair's
       match, not either person's diagnosis; on an open dataset of interpersonal timing or synchrony with matched and
       mixed pairs (OpenNeuro, OSF; the licence checked before use); if none, the mechanism in the ballroom model
