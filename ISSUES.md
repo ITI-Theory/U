@@ -11220,6 +11220,14 @@ mathlib and physlib ... T-theory, all of it, modelled in lean"):**
       20 of 30 need onset or hysteresis, the two shapes not yet written. The Gateway gives the ranking in a new
       section "Where next" (end of its printed conclusion; conclusions/conclusion-gateway.md, the review's working
       source, not printed, updated too). NEXT: the Onset and Hysteresis shapes (RingStability, the phantom jam and the flock's fold to place).
+      (14 Dec 11:2x, the author: "yes please ... also need the full 81 equ in lean ... def ... re my society q, is that
+      written up, should it? can aesop be improved") Four items, in order: (6) Onset and Hysteresis in Core/Shapes
+      (onsets: the optimal-velocity ring, Adler's locking (the Arnold tongue); hysteresis: the stop/restart relay of
+      the single-file Y test). (7) The society question written up in PPE: two ways of riding out bad actors, by
+      threshold (Tipping.tolerates) and by history (Hysteresis), formal where the shapes allow. (8) Aesop: the hand
+      hints made a standing rule set for the shapes; the ten placements re-run with the rule set alone; the score
+      recorded. (9) All 81 of the programme's own equations held in Lean (each `lean` field naming a declaration that
+      states it), in batches by family, the census's #guard rising to 81; a day's work or more, after (6)-(8).
 ## ISS-142: USM for two usages, and for others to extend [T]-Theory from inside it — CLOSED
 {{Tags area.app, area.sherlock, area.theory}}
 {{Fields date.created=2026-11-28, date.start=2026-11-28, date.end=2026-12-09, epic=ISS-132-big-bang}}
