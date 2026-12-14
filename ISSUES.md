@@ -15593,6 +15593,14 @@ as for every document. One book first, read by the author, then the rest.
       REFUTED; BC 0.674: T3 REFUTED. Diagnostic (labelled): linear last-5: 41% at full contribution, 21% near zero;
       threshold: most at 24 (the target, by the mode), 8% near zero. Reciprocity in pairs. Next: group data (anonymous
       groups of 4+), the crowd against the pair.
+      REGISTERED (14 Dec 06:0x, Copilot, before the data are downloaded; the paper's headline known: contributions
+      decay without punishment, antisocial punishment in some pools). The crowd against the pair. Data: Herrmann, Thoeni
+      and Gaechter 2008 (Science; Dryad doi 10.5061/dryad.87301): 16 subject pools, anonymous groups of four, ten
+      rounds without punishment (N) and ten with (P). Per group and experiment: the mean contribution in round 1 and
+      over rounds 8-10. G1 (the slide in groups): in N, the rounds 8-10 mean is below round 1 in at least two thirds of
+      groups (in pairs it was 118 of 275). G2 (no basins in anonymous groups): in N, the groups' rounds 8-10 means have
+      Sarle's bimodality coefficient at most 0.555 (pairs: 0.674). G3 (punishment makes basins): in P, above 0.555.
+      ppe/public_goods_groups.py writes TTLib/Books/PPE/PublicGoodsGroups.lean; judged in PublicGoodsJudge.lean.
 - [ ] PPE, the kick-off (13 Dec 22:08, the author: "ppe is fine, looks like lawlean has two books already"). Defaults:
       (1) social choice in Lean: Arrow's theorem stated (Mathlib or ours) and the programme's claim that a well-being
       landscape escapes it made a checkable claim (which axiom it drops, at what cost); (2) legitimacy as a basin,
