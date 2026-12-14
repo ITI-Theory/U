@@ -9,6 +9,7 @@ import TTLib.Books.Neuroscience.SheetRun
 import TTLib.Books.Neuroscience.LinewidthJudge
 import TTLib.Books.Neuroscience.LinewidthSheffield
 import TTLib.Books.PsychiatryASD.EiSlope
+import TTLib.Books.Neuroscience.SheffieldDfa
 
 /-!
 # Neuroscience: the working model's typical brain against a second population, judged (ISS-180)
@@ -25,12 +26,14 @@ open TTLib
 opaque sheetObs : WorkingModel.Sheet
 opaque peopleObs : List Linewidth.Subject
 opaque slopesObs : List Books.PsychiatryASD.EiSlope.Subject
+opaque dfaObs : List Int
 
 /-- The records, as the scripts wrote them. -/
 class Recorded : Prop where
   sheet : sheetObs = SheetRun.sheet
   people : peopleObs = LinewidthSheffield.subjects
   slopes : slopesObs = Books.PsychiatryASD.EiSlope.subjects
+  dfa : dfaObs = SheffieldDfa.dfa
 
 def sorted (l : List Int) : List Int := l.insertionSort (· ≤ ·)
 def inRange (x : Int) (l : List Int) : Bool := decide ((sorted l).headD 0 ≤ x ∧ x ≤ (sorted l).getLastD 0)
@@ -94,5 +97,23 @@ def cQ3 : Claim where
 
 set_option maxRecDepth 20000 in
 instance : Refutation cQ3 := .ofDenial fun {h} => by rw [h.sheet, h.slopes]; decide
+
+def cW5s : Claim where
+  id := "Neuroscience.w5s-dfa-sheffield"
+  text := "Registered W5s: the typical brain's alpha amplitude memory in time (DFA exponent) lies within the Sheffield \
+    adults' range."
+  statement := ∀ [Recorded], inRange (sheetObs.dfa : Int) dfaObs = true
+
+set_option maxRecDepth 20000 in
+instance : Witness cW5s := .of fun {h} => by rw [h.sheet, h.dfa]; decide
+
+def cQ5 : Claim where
+  id := "Neuroscience.q5-dfa-iqr"
+  text := "Registered Q5: the typical brain's DFA exponent lies within the Sheffield adults' interquartile range."
+  statement := ∀ [Recorded], inIqr (sheetObs.dfa : Int) dfaObs = true
+  denial := ∀ [Recorded], ¬ inIqr (sheetObs.dfa : Int) dfaObs = true
+
+set_option maxRecDepth 20000 in
+instance : Refutation cQ5 := .ofDenial fun {h} => by rw [h.sheet, h.dfa]; decide
 
 end TTLib.Books.Neuroscience.SheffieldModelJudge
