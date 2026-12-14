@@ -15596,6 +15596,16 @@ as for every document. One book first, read by the author, then the rest.
       (14 Dec 02:5x, Copilot) Judged: S1 HOLDS (slope 1.939: 0.51, 1.99, 7.65, 28.5 s), S2 HOLDS (0.877: 0.36, 0.70,
       1.44, 2.15 s), S3 HOLDS (13x at 1600); every decision also matched numpy's median. Theorem: DecidableStats.isort_eq
       (the judges' isort is List.insertionSort), so its output is sorted and a permutation (Mathlib's lemmas).
+- [ ] Computer Science: does a proof-search rule set generalise? REGISTERED (14 Dec 12:3x, Copilot, before any run; the
+      rule set's score on the ten obligations it was tuned on known: 9 of 10). The Aesop rule set `Shapes` frozen at
+      commit 742bc6d2 (Core/ShapesRules, Core/Shapes, Theories/Shapes). Twelve fresh obligations, none used while the
+      rules were tuned: (1-2) `locking K`'s two sign conditions; (3-4) `ovRing`'s two (with 0 < a, 0 < c2); (5-6) the
+      relay's two stability conditions; (7) `Conventions.threshold_anti`; (8) the EDS premium leg `Antitone`; (9) the
+      ladder as `MonotoneAlong id`; (10) Polyvagal parity (equal threat, equal state); (11) limited weight's bound
+      (severity at most the plateau's); (12) memory: five names amplify a majority more than one (1/2 < c < 1).
+      Each tried with `aesop (rule_sets := [Shapes])` and, as the control, bare `aesop`. AG1: the rule set closes at
+      least 8 of 12 (two thirds; tuned at 9 of 10). AG2 (the control): bare Aesop closes at most 3. The obligations
+      are written to TTLib/Tools/AesopFresh.lean before the first run; the record and judge follow.
 - [ ] Computer Science: Hopfield memory with real patterns, REGISTERED (14 Dec 02:4x, Copilot, before any code; the
       theory known: correlated patterns lower capacity, centring restores it). Patterns: Bach's chorales from music21's
       corpus (public domain), the soprano's melodic contour over its first 49 notes (48 steps: +1 up or same, -1
