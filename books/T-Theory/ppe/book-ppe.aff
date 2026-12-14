@@ -2,7 +2,7 @@
 -- Translated from registry/affidavits/ttheory-ppe.yaml (ISS-141); the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-ppe" "[T]-Theory: PPE" document "BOOK-ppe"
-  source "books/T-Theory/ppe/book-ppe.md" frozen "555124a9" blob "5bf8c689b2144ec8442d333722954a62459a4041"
+  source "books/T-Theory/ppe/book-ppe.md" frozen "00fc46e5" blob "c14fcf81571ea26970bc47a6ed301fb170c1ee3b"
   written "Copilot: translated on 10 Dec 2026 (ISS-141) from its YAML affidavit, registry/affidavits.OBSOLETE/ttheory-ppe.yaml"
 
   claim PPE1
@@ -34,28 +34,28 @@ affidavit "ttheory-ppe" "[T]-Theory: PPE" document "BOOK-ppe"
     disposition "none"
 
   claim PPE5
-    quote "The PPE synthesis should therefore distinguish four layers of social evaluation. The first layer is *choice*: what do persons or groups select under given conditions? The second is *welfare*: how well do those choices and conditions support lives going well? The third is *rights*: what may not be traded away by aggregate improvement? The fourth is *legitimacy*: how are collective decisions authorised, contested, and revised? A field diagram can display interactions among the layers. It cannot compress them into one number without losing the reason PPE exists." lines [573] kind internalCount
+    quote "The PPE synthesis should therefore distinguish four layers of social evaluation. The first layer is *choice*: what do persons or groups select under given conditions? The second is *welfare*: how well do those choices and conditions support lives going well? The third is *rights*: what may not be traded away by aggregate improvement? The fourth is *legitimacy*: how are collective decisions authorised, contested, and revised? A field diagram can display interactions among the layers. It cannot compress them into one number without losing the reason PPE exists." lines [587] kind internalCount
     finding "the social-evaluation synthesis distinguishes four layers: choice, welfare, legitimacy/authority, and rights/constraints"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "4"]
     disposition "none"
 
   claim PPE6
-    quote "The first seminar would introduce landscapes. Students would learn basins, barriers, gradients, temperature, noise, source terms, and hysteresis through ordinary examples: habits, queues, traffic norms, savings, voting, and institutional trust. The evidence label would be `interpretive`: these are analogies that organise thought. The task would be to identify where the analogy breaks." lines [595, 597, 599, 601, 603, 605, 607] kind internalCount
+    quote "The first seminar would introduce landscapes. Students would learn basins, barriers, gradients, temperature, noise, source terms, and hysteresis through ordinary examples: habits, queues, traffic norms, savings, voting, and institutional trust. The evidence label would be `interpretive`: these are analogies that organise thought. The task would be to identify where the analogy breaks." lines [609, 611, 613, 615, 617, 619, 621] kind internalCount
     finding "the course outline enumerates seven seminars"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "1", "1", "7"]
     disposition "none"
 
   claim PPE7
-    quote "The last task before closing is to say clearly how this PPE volume could be wrong. A programme that travels across mind, market, and mandate needs safeguards stronger than elegance. The first safeguard is domain sovereignty. Philosophical concepts are not waiting to be translated into physics; political concepts are not merely social mechanics; economic concepts are not psychological metaphors. Each has its own success conditions. A translation is worthwhile only if it preserves those conditions while adding clarity." lines [627, 629, 631, 633, 635] kind internalCount
+    quote "The last task before closing is to say clearly how this PPE volume could be wrong. A programme that travels across mind, market, and mandate needs safeguards stronger than elegance. The first safeguard is domain sovereignty. Philosophical concepts are not waiting to be translated into physics; political concepts are not merely social mechanics; economic concepts are not psychological metaphors. Each has its own success conditions. A translation is worthwhile only if it preserves those conditions while adding clarity." lines [641, 643, 645, 647, 649] kind internalCount
     finding "the safeguards section enumerates five safeguards"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "1", "1", "5"]
     disposition "none"
 
   claim PPE8
-    quote "| No real `sorry` remains in the programme's own Lean (five were closed in {{When no-real-sorry}}); axioms remain, so no global \"everything is proved\" claim is made. |" lines [741] kind ledger
+    quote "| No real `sorry` remains in the programme's own Lean (five were closed in {{When no-real-sorry}}); axioms remain, so no global \"everything is proved\" claim is made. |" lines [755] kind ledger
     finding "true: count_sorries.py and the Lean export (towers.json) count 0; the axioms remain, as the row says Since 10 Dec the date cites TTLib's history (no-real-sorry)."
     consistent label kernelVerified
     ledger "bld/sherlock/towers.json"
