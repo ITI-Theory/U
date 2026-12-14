@@ -16009,6 +16009,18 @@ as for every document. One book first, read by the author, then the rest.
       0.24, higher for Black defendants); V3 HOLDS (0.21 v 0.12); V4 HOLDS (8 of 9 deciles; decile 10 excluded, 6
       White defendants). Diagnostic after the verdicts: the FPR ratio 2.01 = odds 1.97 x sensitivity 1.68 x PPV 0.60.
       Book: "A fair risk score is impossible by arithmetic".
+- [ ] Law: AFTER A LEGAL CRISIS, REGISTERED (14 Dec 21:2x, Copilot, before anything after a trough is computed; the
+      author's "a legal crisis?" and "is broken trust harder to repair?"). The model: the learned-fear theorems
+      (safety_lost, fear_persists) predict hysteresis: removing what drove a state out of its valley does not bring it
+      back. Data: the same WGI 2026 file as PPE's L1-L3 (CC BY 4.0, bld/data/wgi). Known (disclosed): PPE found the
+      declines gradual, not abrupt (L1, L3 refuted; 146 large declines over three indicators, 21 large annual falls in
+      Rule of Law); what followed the troughs was never computed. Declines: by PPE's L3 rule (each country's largest
+      fall from a peak to a later trough, at least 0.75), here for Rule of Law (rl) and, as a replication, Voice and
+      Accountability (va), with the trough in 2020 or earlier (five years to recover). Recovered: the estimate later
+      regains at least half the fall (trough + fall/2) in some year up to the latest. H1 (risky): fewer than half of the
+      Rule of Law declines recover. H2: of those that recover, most (more than half) take longer from the trough to the
+      half-recovery than the fall took from peak to trough. H3: H1 holds for Voice and Accountability too. Script
+      books/T-Theory/law/after_crisis.py writes TTLib/Books/Law/AfterCrisis.lean; judged in AfterCrisisJudge.lean.
 - [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
