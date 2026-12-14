@@ -15479,6 +15479,8 @@ as for every document. One book first, read by the author, then the rest.
       centring done consistently (as H3) does not lower capacity (at least the distinct raw capacity).
       hopfield_chorales.py --distinct writes TTLib/Books/ComputerScience/HopfieldDistinct.lean; judged in
       HopfieldChoralesJudge.lean.
+      (14 Dec 05:5x, Copilot) Judged: 146 distinct contours; capacity random 6, distinct 6, distinct centred 4. H4
+      HOLDS; H5 REFUTED. The deficit was repetition; centring's harm is separate.
 - [ ] Law: von Hirsch's proportionality against a sentencing scale, REGISTERED (13 Dec 23:4x, Copilot, before the
       table is downloaded; the table's general shape known, as everyone's). The scale: the US Sentencing Commission's
       Sentencing Table (Guidelines Manual 2024, Ch. 5 Pt. A; public domain, a US government work): offence levels 1-43

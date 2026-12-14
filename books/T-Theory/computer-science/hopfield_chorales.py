@@ -6,13 +6,15 @@ Bach's chorales from music21's corpus (public domain): the soprano's melodic con
 diagonal; a stored pattern is stable if sign(W x) = x (sign(0) = +1). Capacity: the largest M in 1..30 at which, over 20
 draws of M patterns (numpy seed 11), at least 90% of the stored patterns are stable on average. Baseline: random
 unbiased patterns, N = 48. Centred: Hebb's rule on the patterns minus each bit's corpus mean, stability judged on the
-raw pattern. Writes TTLib/Books/ComputerScience/HopfieldChorales.lean (judged in HopfieldChoralesJudge.lean). Simulates;
+raw pattern. --distinct (H4-H5, registered in commit f44e5d49): repeated contours removed (the first occurrence kept), the
+centre the distinct set's mean; writes HopfieldDistinct.lean. Otherwise writes TTLib/Books/ComputerScience/HopfieldChorales.lean (judged in HopfieldChoralesJudge.lean). Simulates;
 decides nothing.
 
 Copyright (c) 2026 Alistair Johnson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 """
 import datetime
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -96,5 +98,46 @@ end TTLib.Books.ComputerScience.HopfieldChorales
     print("wrote", OUT)
 
 
+def main_distinct():
+    pool, seen = [], set()
+    for row in contours():
+        k = tuple(row)
+        if k not in seen:
+            seen.add(k)
+            pool.append(row)
+    pool = np.array(pool)
+    m = pool.mean(axis=0)
+    cr = capacity(pool, np.random.default_rng(11), random=True)
+    cc = capacity(pool, np.random.default_rng(11))
+    ci = capacity(pool, np.random.default_rng(11), centre=m, centred_input=True)
+    print(f"distinct contours {len(pool)}; capacity: random {cr}, distinct {cc}, distinct centred learning and input {ci}")
+    out = OUT.with_name("HopfieldDistinct.lean")
+    out.write_text(f"""/-
+Copyright (c) 2026 Alistair Johnson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+Authors: Alistair Johnson
+-/
+
+/-!
+# Computer Science: Hopfield memory with Bach's distinct chorale contours, the record (ISS-176), written by
+books/T-Theory/computer-science/hopfield_chorales.py --distinct on {datetime.date.today()}
+
+The {len(pool)} distinct contours (repeats removed). Capacity as in `HopfieldChorales`: random patterns, the distinct
+contours, the distinct contours with centred learning and input. Registered in commit f44e5d49; judged in
+`HopfieldChoralesJudge`. Generated: do not edit.
+-/
+
+namespace TTLib.Books.ComputerScience.HopfieldDistinct
+
+def contours : Nat := {len(pool)}
+def capRandom : Nat := {cr}
+def capDistinct : Nat := {cc}
+def capCentredInput : Nat := {ci}
+
+end TTLib.Books.ComputerScience.HopfieldDistinct
+""", encoding="utf-8", newline="\n")
+    print("wrote", out)
+
+
 if __name__ == "__main__":
-    main()
+    main_distinct() if "--distinct" in sys.argv else main()
