@@ -6,6 +6,7 @@ Authors: Alistair Johnson
 import TTLib.Core.Claims
 import TTLib.Books.Neuroscience.MemoryFoldBand
 import TTLib.Books.Neuroscience.MemoryFoldArea
+import TTLib.Books.Neuroscience.MemoryFoldFine
 
 /-!
 # The working model, step 4d: the memory band on the folded sheet, judged (ISS-180)
@@ -73,5 +74,33 @@ def cE2 : Claim where
   denial := ∀ [RecordedArea], ¬ (bothArea areaBandsObs = true ∧ 90 ≤ areaRecallObs)
 
 instance : Refutation cE2 := .ofDenial fun {h} => by rw [h.bands, h.recall]; decide
+
+opaque fineBandsObs : List MemoryFoldFine.Band
+opaque fineRecallObs : Nat
+
+/-- Step 4f's record (the fold at 4,096 vertices; registered in commit 764b1e5d), as the script wrote it. -/
+class RecordedFine : Prop where
+  bands : fineBandsObs = MemoryFoldFine.bands
+  recall : fineRecallObs = MemoryFoldFine.recall
+
+def bothFine (bs : List MemoryFoldFine.Band) : Nat := (bs.filter fun b => b.persists && b.peak).length
+
+def cF1 : Claim where
+  id := "Neuroscience.f1-fold-fine-band"
+  text := "Registered F1 (step 4f): on the finer fold (4,096 vertices), at two or more memory strengths in 8..16 one \
+    pattern persists and the alpha rhythm stays: a band, not 4d's single step."
+  statement := ∀ [RecordedFine], 2 ≤ bothFine fineBandsObs
+  denial := ∀ [RecordedFine], ¬ 2 ≤ bothFine fineBandsObs
+
+instance : Witness cF1 := .of fun {h} => by rw [h.bands]; decide
+
+def cF2 : Claim where
+  id := "Neuroscience.f2-fold-fine-recall"
+  text := "Registered F2 (step 4f): at the smallest such strength, six patterns are recalled from 30%-corrupted cues in \
+    at least 90 of 100 trials."
+  statement := ∀ [RecordedFine], 1 ≤ bothFine fineBandsObs ∧ 90 ≤ fineRecallObs
+  denial := ∀ [RecordedFine], ¬ (1 ≤ bothFine fineBandsObs ∧ 90 ≤ fineRecallObs)
+
+instance : Refutation cF2 := .ofDenial fun {h} => by rw [h.bands, h.recall]; decide
 
 end TTLib.Books.Neuroscience.MemoryFoldBandJudge

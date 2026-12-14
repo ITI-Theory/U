@@ -6570,7 +6570,7 @@ question again; small edits trigger none.
 | Complex Systems | 30,800 | 0 | READY for the author's reading (14 Dec 10:5x: H-AL re-check 3 triaged, three wordings fixed). Tests: E, flock, ladder, size, pole x5, bad apples, restoring, the ballroom, RG x2, the phantom jam, the single file x8 (OV, FVD, CFSM refuted; anticipation holds; two-gap stable; the fold placed too sparse; smooth stop and restart refuted) |
 | Formal Mathematics | 31,700 | 0 | READY for the author's reading (14 Dec 11:1x: H-AL re-check 3 triaged, one stale sentence fixed). Chapters to 14 Dec: A Verdict in the Kernel; Theories as Sockets; The Library Reading Itself (ISS-141 SHAPES: four shapes, the census) |
 | Computer Science | 23,500 | 0 | review triaged; tests to 13 Dec; 14 Dec: the cost of judging (K1-K2 refuted as tests, K3-K5 hold), kernel-reducible statistics (S1-S3 hold; the judges' sort is Mathlib's), Hopfield with Bach's chorales (H1 holds, H2-H3 refuted; distinct contours: H4 holds, H5 refuted); Compiling a Theory; 30k next |
-| Neuroscience | 24,500 | 0 | review triaged; tests to 13 Dec; ISS-180 4d (knife-edge, 64/100), 4e (area weighting: no change), 4f running (the finer fold); the alpha line replicated on Sheffield (R3 holds; R1, R2 refuted); the Sheffield-fitted brain (F4 holds; F1-F3 refuted); the fit draws the line 1.6x too broad (L1-L3 hold); the weighted fit (P1, P4 hold; P2, P3 refuted: medians of parameters); the medoid brain (MD3 holds; MD1, MD2 refuted: the fit's bounds); 30k next |
+| Neuroscience | 24,500 | 0 | review triaged; tests to 13 Dec; ISS-180 4d (knife-edge, 64/100), 4e (area weighting: no change), 4f (the finer fold: a band, F1 holds; recall 64/100, F2 refuted); the alpha line replicated on Sheffield (R3 holds; R1, R2 refuted); the Sheffield-fitted brain (F4 holds; F1-F3 refuted); the fit draws the line 1.6x too broad (L1-L3 hold); the weighted fit (P1, P4 hold; P2, P3 refuted: medians of parameters); the medoid brain (MD3 holds; MD1, MD2 refuted: the fit's bounds); 30k next |
 | Clinical Psychology | 19,500 | 0 | (the Trauma volume) EMDR, the window, the return of fear (13 Dec); polyvagal as a Lean model; 14 Dec: the proportional update (R5 refuted: R3 rested on the overshoot; R7 holds; R8 refuted: recall and triggering are one act); the well claim against one person's daily life (WC1-WC4 refuted) |
 | Psychiatry and ASD | 18,900 | 0 | double empathy (DE1, DE2 refuted); E/I on Sheffield's open EEG (14 Dec: X1, X3 hold, X2 refuted; no group difference, AUC 0.51); the narrow tongue as a narrow line (N1-N4 refuted; the other way, AUC 0.27) |
 | Music and Arts | 18,600 | 0 | chorales as a landscape, DEAM's clocks (13 Dec); 14 Dec: the cadence as a floor (S1 holds, S2 refuted); whose clock? (R2, R3 hold, R1 refuted: the rater's, ICC 0.29 vs the song's 0.045) |
@@ -16679,6 +16679,11 @@ in real time in the browser. Steps, each its own commit and verdict:
       4d's single step). F2: at the smallest such kappa W6's recall is at least 90 of 100. If both hold, the coarse
       mesh caused 4d's knife-edge. sheet_fold_band.py --fine writes TTLib/Books/Neuroscience/MemoryFoldFine.lean;
       judged in MemoryFoldBandJudge.lean. CPU only, detached (bld/workingmodel/foldfine.log); hours.
+      (14 Dec 11:2x, Copilot; the run ended about 10:45) Judged: kappa 8 and 10 no (no persistence), 12 and 14 both
+      (f0 8.25, 11.0 Hz), 16 persists without a peak. F1 HOLDS (two strengths); F2 REFUTED (64/100 at 12). Diagnostic
+      (labelled): 4d, 4e and 4f all record 64/100 because W6 uses the same seed-101 patterns, parcels (256), cues and
+      chosen kappa (12): recall is the parcel-level network's, not the mesh's. The coarse mesh caused the knife-edge;
+      the recall gap is the memory layer's own (start amplitude 0.5, 1.5 s).
       (13 Dec 18:4x, Copilot) Judged (ModesJudge.lean): W9' HOLDS (404 ms a simulated second, the field rebuilt at
       24,960 vertices 60 times; on the CPU); B2' HOLDS (10.25 Hz, 0.18 from 10.07); B1' REFUTED (0.084 dec over 60 s).
       Diagnostic after the verdict, labelled so: the bar was W8's, set for 180 s; 60 s of Welch's average scatters by

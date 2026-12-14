@@ -268,6 +268,7 @@ def ledger : List (List Label × Claim) :=
    ([simulated], MemoryFoldJudge.cG6Fold),
    ([simulated], MemoryFoldBandJudge.cM1),
    ([simulated], MemoryFoldBandJudge.cE1),
+   ([simulated], MemoryFoldBandJudge.cF1),
    ([empiricalResult], LinewidthSheffieldJudge.cR3),
    ([simulated], SheffieldModelJudge.cW1s),
    ([simulated], SheffieldModelJudge.cW2s),
@@ -292,7 +293,7 @@ def claims : List Claim :=
     EIJudge.cV1, EIJudge.cV2, MemoryGJudge.cG6, MemoryGJudge.cOpenLocal,
     MemoryFJudge.cI1, MemoryFJudge.cF7, FoldJudge.cG2, FoldJudge.cF1, FoldMniJudge.cF1, ModesJudge.cB1Modes,
     BrowserJudge.cW9Patches, BrowserJudge.cB1, BrowserJudge.cB2,
-    MemoryFoldJudge.cG7Fold, MemoryFoldJudge.cCoexistFold, MemoryFoldJudge.cOpenFold, WorkingModel.cW9, MemoryFoldBandJudge.cM2, MemoryFoldBandJudge.cE2, LinewidthSheffieldJudge.cR1,
+    MemoryFoldJudge.cG7Fold, MemoryFoldJudge.cCoexistFold, MemoryFoldJudge.cOpenFold, WorkingModel.cW9, MemoryFoldBandJudge.cM2, MemoryFoldBandJudge.cE2, MemoryFoldBandJudge.cF2, LinewidthSheffieldJudge.cR1,
     LinewidthSheffieldJudge.cR2, SheffieldModelJudge.cQ2, SheffieldModelJudge.cQ3, SheffieldModelJudge.cQ5,
     SheffieldModelJudge.cF1, SheffieldModelJudge.cF2, SheffieldModelJudge.cF3,
     LoopLinewidthJudge.cP2, LoopLinewidthJudge.cP3, LoopLinewidthJudge.cMD1, LoopLinewidthJudge.cMD2] ++ Papers.P5.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P1.claims ++ Papers.P10.claims
