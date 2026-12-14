@@ -15500,6 +15500,14 @@ as for every document. One book first, read by the author, then the rest.
       registered, labelled: one step of culpability equals one of harm (cell (A, k+1) = (B, k)) in 4/4 burglary, ABH,
       robbery; 5/6 theft; 7/8 fraud; 0/6 drugs. The grids do not plug into Proportionality.Scale (two-dimensional
       seriousness, a partial order): ISS-141 friction (7). Book: "A second law plugged in".
+      REGISTERED (14 Dec 04:5x, Copilot, before the grid is downloaded; the federal P3/P4 results known, Minnesota's
+      numbers not). A third law, with a record axis: the Minnesota Sentencing Guidelines Commission's 2025 Standard Grid
+      (felonies other than sex and drug offences; severity levels 1-11 by criminal history score 0 to 6 or more; each
+      cell's fixed duration in months, stayed or not; a public government document). M1 (rank-ordering): no duration
+      falls as the severity level or the history score rises. M3 (P3 for Minnesota, prior record's limited weight): at
+      every severity level the score-6 duration is at most twice the score-0 duration. M4 (P4 for Minnesota): at levels
+      1 to 7 the score-6 duration is at most the score-0 duration four levels higher. Script
+      books/T-Theory/law/minnesota.py writes TTLib/Books/Law/Minnesota.lean; judged in MinnesotaJudge.lean.
 - [ ] PPE: legitimacy as a basin, REGISTERED (14 Dec 00:0x, Copilot, before the data are downloaded; the WGI's licence
       to be checked first, CC BY 4.0 expected). Data: the World Bank's Worldwide Governance Indicators, the estimates
       (about N(0,1) across countries) of three indicators read as legitimacy: Voice and Accountability (VA), Political
