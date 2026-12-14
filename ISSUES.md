@@ -16520,6 +16520,13 @@ in real time in the browser. Steps, each its own commit and verdict:
       (14 Dec 06:1x, Copilot) Judged: L1 HOLDS (34/42 broader), L2 HOLDS (24/30), L3 HOLDS (median ratio 1.60; EEGMMIDB
       1.81); median FWHM 1.20 Hz measured vs 2.39 fitted (Sheffield). The brevity is largely the fit's. Next: a
       peak-weighted fit and the typical brain rebuilt from it (to register).
+      REGISTERED (14 Dec 06:1x, Copilot, after L1-L3 and because of them; nothing computed). The peak-weighted fit: as
+      ct.fit (same starts, bounds, offset), but each 6-14 Hz bin's residual weighted 10 (sqrt(10) on the residual),
+      others 1. On the 42 Sheffield recordings: P1: the median fitted/measured FWHM ratio is at most 1.2. Then the
+      Sheffield typical brain from the weighted fits' medians, simulated and measured exactly as sheffield_brain.py
+      (F1-F4): P2 its line memory, P3 its amplitude DFA, P4 its alpha peak each within the Sheffield interquartile
+      range (179-342 ms; 0.679-0.813; 9.05-10.62 Hz). Unstable refutes P2-P4. neuroscience/peak_weighted.py writes
+      TTLib/Books/Neuroscience/PeakWeighted.lean; judged in LoopLinewidthJudge.lean.
       REGISTERED (14 Dec 03:0x, Copilot, after 4e and because of it). Step 4f, the finer fold: 4d's code and rules
       (vertex-mean parcels), the fold remeshed by the same ACVD steps to 4,096 vertices (256 parcels, cached
       bld/workingmodel/fold-memory-4096.npz), dt by the same rule; kappa in {8, 10, 12, 14, 16}. F1: at two or more
