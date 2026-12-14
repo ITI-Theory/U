@@ -191,6 +191,11 @@ An exe in U's root package will not link here (its dependencies need a C compile
 - The working model's scripts pass settings to each other through `sys.argv` (`sheet_fold_memory.py`, `cortex_export.py`,
   `modes_export.py` overwrite it on import): a script that imports them reads its own flags BEFORE those imports
   (`sheet_fold_band.py`'s `AREA`), or the flag is silently lost.
+- A `class Recorded` field may not be named `rec` (Lean generates `Recorded.rec`, the recursor: "constant has already
+  been declared"); call it `values` (`ClinicalPsychology/EsmCaptureJudge.lean`). Build before committing: a chained
+  `make lean-seq ...; git commit` commits even when the build fails.
+- A run-length test on a Likert item against Gaussian surrogates is unfair: ties at the median break runs. Round the
+  surrogates to the scale's steps (`clinical-psychology/esm_capture.py`, WC3).
 - a module edited but not rebuilt is read stale by `lake env lean` on its importers: `lake build` the edited module
   first (the ledger printed old claim texts until it was);
 - a registered verdict on published or recorded numbers: `opaque` observations, a `class Published`/`Recorded` saying
