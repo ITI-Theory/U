@@ -213,13 +213,14 @@ def ledger : List (List Label × Claim) :=
    ([simulated], FearReturnJudge.cR2),
    ([simulated], FearReturnJudge.cR3),
    ([simulated], FearReturnJudge.cR4),
+   ([simulated], FearReturnJudge.cR7),
    ([kernelVerified], Theories.Polyvagal.cDissolution)]
 
 #labels ledger
 
 /-- The book's claims: its ledger, and the included papers'. -/
 def claims : List Claim :=
-  ledger.map (·.2) ++ Papers.P7.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P4.claims ++ Papers.P12.claims ++ Papers.P1.claims
+  ledger.map (·.2) ++ [FearReturnJudge.cR5] ++ Papers.P7.claims ++ Papers.P13.claims ++ Papers.P18.claims ++ Papers.P4.claims ++ Papers.P12.claims ++ Papers.P1.claims
   ++ Papers.P25.claims ++ [EmdrJudge.cE1, EmdrJudge.cE2, EmdrJudge.cD1, EmdrWindowJudge.cW3]
   ++ (Theories.Polyvagal.contested.flatMap fun p => [p.1, p.2])
 

@@ -15270,6 +15270,9 @@ as for every document. One book first, read by the author, then the rest.
       rests within overlap 0.9 of F in at least 90% of 50 trials (the memory recallable when fully reinstated, not
       when only the situation is met). fear_return.py --proportional adds the two to FearReturn.lean as conditions
       "updatePropLater" and "fearRecalledProp"; judged in FearReturnJudge.lean.
+      (14 Dec 04:2x, Copilot) Judged: R5 REFUTED (fear returns 100% in every seed); R7 HOLDS (100%). R3's success
+      rested on the overshoot past zero (fading leaves an inverted memory); a merely weakening update lets the fading
+      restore the original. The book withdraws R3's strong reading. R1-R4 rerun with the same seeds: unchanged.
       Polyvagal (the author, 21:4x: "it is popular for a reason: its plausible and there isnt really anything else ...
       debated ... but useful ... i am positive about it, but with the obv restrictions"; he mentions a version "2"):
       the book positive about its clinical usefulness and plain about the contested physiology (Grossman 2023 and

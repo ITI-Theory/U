@@ -13,6 +13,7 @@ Copyright (c) 2026 Alistair Johnson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE-APACHE.
 """
 import datetime
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -49,6 +50,26 @@ def test(W, C, A, rng, theta=0.0):
     return 2 * int(hits)
 
 
+PROP = "--proportional" in sys.argv
+
+
+def test_full(W, F, rng):
+    """R7: cued with the whole fear memory, does the network rest within overlap 0.9 of it?"""
+    hits = 0
+    for _ in range(50):
+        x = F.copy()
+        for sweep in range(50):
+            changed = False
+            for i in rng.permutation(N):
+                new = 1.0 if W[i] @ x >= 0 else -1.0
+                if new != x[i]:
+                    changed, x[i] = True, new
+            if not changed:
+                break
+        hits += float(np.mean(x * F)) >= 0.9
+    return 2 * int(hits)
+
+
 def run(seed):
     rng = np.random.default_rng([seed, 31])
     xi = rng.choice([-1.0, 1.0], size=(BG, N))
@@ -65,13 +86,24 @@ def run(seed):
         upd = upd - RHO * store(F, WF) + RHO * store(Fs, WF)
     fade = lambda W: W0 + FADE * (W - W0)
     trng = lambda k: np.random.default_rng([seed, 37, k])
-    return {"extinctionNow": test(ext, C, A, trng(0)), "extinctionLater": test(fade(ext), C, A, trng(1)),
-            "updateLater": test(fade(upd), C, A, trng(2)), "extinctionLaterHot": test(fade(ext), C, A, trng(3), 0.2)}
+    out = {"extinctionNow": test(ext, C, A, trng(0)), "extinctionLater": test(fade(ext), C, A, trng(1)),
+           "updateLater": test(fade(upd), C, A, trng(2)), "extinctionLaterHot": test(fade(ext), C, A, trng(3), 0.2)}
+    if PROP:
+        # the proportional update: each reactivation moves a fraction RHO of the fear memory's remaining weight to F'
+        prop, w = W0.copy(), WF
+        for _ in range(10):
+            prop = prop - RHO * store(F, w) + RHO * store(Fs, w)
+            w = (1 - RHO) * w
+        out["updatePropLater"] = test(fade(prop), C, A, trng(4))
+        out["fearRecalledProp"] = test_full(fade(prop), F, trng(5))
+    return out
 
 
 def main():
     runs = [run(s) for s in range(SEEDS)]
     keys = ["extinctionNow", "extinctionLater", "updateLater", "extinctionLaterHot"]
+    if PROP:
+        keys += ["updatePropLater", "fearRecalledProp"]
     for k in keys:
         print(f"{k}: fear returns {np.mean([r[k] for r in runs]):.1f}% ({[r[k] for r in runs]})", flush=True)
     body = ",\n   ".join(f'⟨"{k}", {[r[k] for r in runs]}⟩' for k in keys)

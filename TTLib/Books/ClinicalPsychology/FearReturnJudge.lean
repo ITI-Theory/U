@@ -57,6 +57,23 @@ def cR4 : Claim where
 
 instance : Witness cR4 := .of fun {h} => by rw [h.conds]; decide
 
-def claims : List Claim := [cR1, cR2, cR3, cR4]
+def cR5 : Claim where
+  id := "ClinicalPsychology.r5-proportional-update"
+  text := "Registered R5 (after R3's caveat): a proportional reconsolidation update, which never takes the fear memory \
+    below zero, still blocks the return of fear after fading, from at most a fifth of the cues."
+  statement := ∀ [Recorded], total condsObs "updatePropLater" ≤ 200
+  denial := ∀ [Recorded], ¬ total condsObs "updatePropLater" ≤ 200
+
+instance : Refutation cR5 := .ofDenial fun {h} => by rw [h.conds]; decide
+
+def cR7 : Claim where
+  id := "ClinicalPsychology.r7-remembered-not-triggered"
+  text := "Registered R7: after the proportional update and fading, the fear memory cued in full is still recalled, in \
+    at least 90% of trials."
+  statement := ∀ [Recorded], 900 ≤ total condsObs "fearRecalledProp"
+
+instance : Witness cR7 := .of fun {h} => by rw [h.conds]; decide
+
+def claims : List Claim := [cR1, cR2, cR3, cR4, cR5, cR7]
 
 end TTLib.Books.ClinicalPsychology.FearReturnJudge
