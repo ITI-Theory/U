@@ -15,10 +15,10 @@ steps:
   say: When two black holes merge, the new one rings once and falls silent, measured by LIGO in 2015.
   label: empirical-result
 - view: level=galactic-halo&lens=on&compare=1&contours=1
-  say: Rotation curves need unseen mass. The programme's proposal is three elevenths, about three per
-    cent above Planck's value.
-  label: open-hypothesis
+  say: Rotation curves need unseen mass. The programme's proposal was three elevenths of the budget;
+    tested against the latest surveys' own densities it lies more than five standard deviations high.
+  label: empirical-result
 - view: q=dark-energy-origin
-  say: 'Dark energy as seven elevenths of the budget: seven per cent below measurement, and independent
-    of the Hubble constant.'
-  label: derived-under-assumptions
+  say: 'Dark energy as seven elevenths of the budget: tested against the latest surveys it misses every
+    dataset, and the shares themselves change with cosmic time, which a fixed fraction cannot.'
+  label: empirical-result

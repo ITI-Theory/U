@@ -6597,7 +6597,7 @@ question again; small edits trigger none.
       tags; the rest belong to other books (Music, Philosophy) or infrastructure. Added: the blue rubber ball, cosmic
       collisions (the Bullet Cluster), the one-way window, the eleven at the largest scale (the author: "keep it
       real"), and the spine as Lean data (Spine.lean, {{Spine}}, TTLib.Astro equations).
-- [ ] (15 Dec 02:2x, Copilot, from the cosmos book) STALE IN THE USM: the gravity tour (registry/tours/gravity.yaml)
+- [x] (15 Dec 02:2x, Copilot, from the cosmos book; fixed 02:5x: the tour's two stops and the two questions now say what the tests found; the app's checks not run tonight) STALE IN THE USM: the gravity tour (registry/tours/gravity.yaml)
       still says 3/11 is "about three per cent above Planck's value" and 7/11 "seven per cent below measurement";
       registry/questions/dark-energy-origin.yaml says "within about 7%". The Physics volume's Sky's Verdict since found
       3/11 more than 5 sigma high against ACT's densities and 7/11 missing every dataset (SkyJudge). Per HOWTO ("A
