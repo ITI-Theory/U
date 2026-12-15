@@ -71,11 +71,13 @@
  {"verdict": "borrowed",
   "standard": ["astro-poisson"],
   "note":
-  "the programme's dark matter says nothing about how a halo follows its galaxy",
+  "a halo from standard relations, nothing fitted, describes 73% of SPARC's points, near the Hubble-rate scale's 78%: the data do not choose",
   "level": "galactic-halo",
   "grammar": [],
-  "backing": [],
-  "aspect": "the halo's mass"},
+  "backing":
+  ["AstrophysicsCosmology.c1-halo-describes",
+   "AstrophysicsCosmology.c2-halo-matches-scale"],
+  "aspect": "rotation: a cold dark matter halo"},
  {"verdict": "borrowed",
   "standard": ["astro-poisson", "astro-einstein-field"],
   "note":

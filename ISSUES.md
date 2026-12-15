@@ -6613,7 +6613,7 @@ question again; small edits trigger none.
       Caveats in the book: Milgrom's coincidence (1983), not a discovery; does not decide dark matter against
       modified dynamics (plug C next); tension with P22. The spine gains a fifth verdict, held.
       Book: "Rotation curves: laws in one socket".
-    - PLUG C REGISTERED (15 Dec 04:2x, Copilot, before any halo is computed; the plug A results and the points are
+    - PLUG C REGISTERED (15 Dec 04:07, commit 31a48fb1, Copilot, before any halo is computed; the plug A results and the points are
       known, the halo predictions are not): a cold dark matter halo with no freedom per galaxy. Stellar mass
       M* = 0.5 L[3.6] (SPARC's table total; bulges not separated, disclosed). Halo mass M200 from Moster, Naab and
       White 2013 at z = 0 (M*/M200 = 2N [(M200/M1)^-beta + (M200/M1)^gamma]^-1, N = 0.0351, log10 M1 = 11.590,
@@ -6624,6 +6624,9 @@ question again; small edits trigger none.
       parts in 10^6); Lean judges each point against the data with the same band and selection as S1-S3.
       C1 (risky): plug C puts at least two thirds of the 2,696 points within 0.15 dex.
       C2 (risky): plug C's share is no more than five percentage points below plug A's (c H0/2pi, 2,099).
+      Judged (15 Dec 04:0x, PlugCJudge.lean, kernel; the pairing checked point by point): C1 HOLDS (1,969 of 2,696,
+      73%; scatter 0.159 dex, mean -0.049); C2 HOLDS narrowly (4.8 points below plug A's 77.9%). Both plugs work;
+      the data do not choose. Next: plug F (the fuzzy field's cores) and clusters. Book: "Rotation curves".
 - [ ] (15 Dec 02:1x-02:4x, Copilot) ASTROPHYSICS AND COSMOLOGY, reviewed. H-AL (source 5af717d8; Me/notebooklm/
       hal-answers/2026-12-15-cosmos-q1..q3.md): FIXED the bathtubs' label (kernel-verified over recorded counts is
       `empirical-result`; it was UNBACKED); Hubble friction cannot act on bound systems (the reading concerns a field,
@@ -6651,7 +6654,7 @@ question again; small edits trigger none.
       1038/385 (11.6% -> 11.5% below the ladder; Z1-Z3 unchanged; prose updated); the bathtubs' thirds unchanged; the
       spine's two "dial's own extent" rows dropped. Order kept (the dial is by kind as well as size: compact objects
       already break a strict size order); a swap of positions 12 and 13 would be a separate decision.
-- [ ] (15 Dec 04:1x, Copilot) FOR THE AUTHOR, a second dial finding: a level holds a range of lengths but ONE response
+- [ ] (15 Dec 04:0x, Copilot) FOR THE AUTHOR, a second dial finding: a level holds a range of lengths but ONE response
       time. Kepler's red giants (Yu et al. 2018; VizieR's column ranges, seen before any test, so a check, not a test)
       fit the corrected stellar lengths (3.5-48 R_sun) but oscillate over ~1 h to ~3 days, never within a decade of
       the level's 5 minutes. Proposal: a response range (responseLo, responseHi) in TTLib.Levels.Extent, like the

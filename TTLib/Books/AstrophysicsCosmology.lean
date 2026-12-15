@@ -12,6 +12,7 @@ import TTLib.Books.Physics.Slowing
 import TTLib.Books.Physics.SkyJudge
 import TTLib.Books.AstrophysicsCosmology.Spine
 import TTLib.Books.AstrophysicsCosmology.RotationJudge
+import TTLib.Books.AstrophysicsCosmology.PlugCJudge
 import TTLib.Chapters.MTheoryWeb
 
 /-!
@@ -126,6 +127,8 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], RotationJudge.cS1),
    ([empiricalResult], RotationJudge.cS2),
    ([empiricalResult], RotationJudge.cS3),
+   ([empiricalResult], PlugCJudge.cC1),
+   ([empiricalResult], PlugCJudge.cC2),
    ([sourced], cRingdown),
    ([sourced], cAcousticRing),
    ([sourced], cEquivalence),
@@ -141,7 +144,7 @@ def claims : List Claim := ledger.map (·.2)
 /-- Every claim the spine cites as backing exists: in this book's ledger or the Physics volume's gravity and sky
 judges. -/
 def knownIds : List String :=
-  (claims ++ Physics.GravityJudge.claims ++ Physics.SkyJudge.claims ++ RotationJudge.claims).map (·.id)
+  (claims ++ Physics.GravityJudge.claims ++ Physics.SkyJudge.claims ++ RotationJudge.claims ++ PlugCJudge.claims).map (·.id)
 
 #guard Spine.rows.all fun r => r.backing.all (knownIds.contains ·)
 
