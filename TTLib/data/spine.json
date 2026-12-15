@@ -78,6 +78,24 @@
   ["AstrophysicsCosmology.c1-halo-describes",
    "AstrophysicsCosmology.c2-halo-matches-scale"],
   "aspect": "rotation: a cold dark matter halo"},
+ {"verdict": "refuted",
+  "standard": ["astro-radial-acceleration"],
+  "note":
+  "on Vikhlinin's relaxed clusters g† = cH₀/2π falls short by a factor of about 1.75: none of ten within 0.15 dex",
+  "level": "galaxy-cluster",
+  "grammar": ["master-screened"],
+  "backing": ["AstrophysicsCosmology.x1-scale-clusters"],
+  "aspect": "the mass: a scale from the Hubble rate"},
+ {"verdict": "borrowed",
+  "standard": ["astro-poisson"],
+  "note":
+  "the gas and stars times Ω_m/Ω_b describe eight of ten clusters: where the galaxies did not choose, the clusters do",
+  "level": "galaxy-cluster",
+  "grammar": [],
+  "backing":
+  ["AstrophysicsCosmology.x2-baryon-fraction",
+   "AstrophysicsCosmology.x3-plugs-part"],
+  "aspect": "the mass: the cosmic baryon fraction"},
  {"verdict": "borrowed",
   "standard": ["astro-poisson", "astro-einstein-field"],
   "note":
@@ -112,10 +130,13 @@
   "aspect": "the budget"},
  {"verdict": "open",
   "standard": ["astro-hubble-friction", "penrose-28-slow-roll-friedmann"],
-  "note": "frozen or oscillating by Hubble friction; no programme mass yet",
+  "note":
+  "frozen or oscillating by Hubble friction; not both at one mass; the galaxies' cores fix no mass, so none yet",
   "level": "cosmic-web",
   "grammar": ["retarded-green-damped"],
   "backing":
   ["AstrophysicsCosmology.friction-oscillates",
-   "AstrophysicsCosmology.levels-switch-on"],
+   "AstrophysicsCosmology.levels-switch-on",
+   "AstrophysicsCosmology.f0-cores-fix-mass",
+   "AstrophysicsCosmology.two-roles"],
   "aspect": "the dark sector's field"}]

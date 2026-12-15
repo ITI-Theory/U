@@ -63,6 +63,12 @@ def rows : List Row := [
   ⟨"galactic-halo", "rotation: a cold dark matter halo", ["astro-poisson"], [], .borrowed,
     ["AstrophysicsCosmology.c1-halo-describes", "AstrophysicsCosmology.c2-halo-matches-scale"],
     "a halo from standard relations, nothing fitted, describes 73% of SPARC's points, near the Hubble-rate scale's 78%: the data do not choose"⟩,
+  ⟨"galaxy-cluster", "the mass: a scale from the Hubble rate", ["astro-radial-acceleration"], ["master-screened"],
+    .refuted, ["AstrophysicsCosmology.x1-scale-clusters"],
+    "on Vikhlinin's relaxed clusters g† = cH₀/2π falls short by a factor of about 1.75: none of ten within 0.15 dex"⟩,
+  ⟨"galaxy-cluster", "the mass: the cosmic baryon fraction", ["astro-poisson"], [], .borrowed,
+    ["AstrophysicsCosmology.x2-baryon-fraction", "AstrophysicsCosmology.x3-plugs-part"],
+    "the gas and stars times Ω_m/Ω_b describe eight of ten clusters: where the galaxies did not choose, the clusters do"⟩,
   ⟨"galaxy-cluster", "collisions", ["astro-poisson", "astro-einstein-field"], [], .borrowed, [],
     "the Bullet Cluster: dark matter passes through; consistent with the programme, as with cold dark matter"⟩,
   ⟨"cosmic-filaments", "the acoustic ring", ["astro-sound-horizon"], ["master-klein-gordon"], .native,
@@ -74,8 +80,9 @@ def rows : List Row := [
     ["Physics.p3-dm", "Physics.p3-b", "Physics.sky"], "3/11 and 1/22 each miss ACT's densities by more than 5 sigma"⟩,
   ⟨"cosmic-web", "the dark sector's field", ["astro-hubble-friction", "penrose-28-slow-roll-friedmann"],
     ["retarded-green-damped"], .open,
-    ["AstrophysicsCosmology.friction-oscillates", "AstrophysicsCosmology.levels-switch-on"],
-    "frozen or oscillating by Hubble friction; no programme mass yet"⟩
+    ["AstrophysicsCosmology.friction-oscillates", "AstrophysicsCosmology.levels-switch-on",
+      "AstrophysicsCosmology.f0-cores-fix-mass", "AstrophysicsCosmology.two-roles"],
+    "frozen or oscillating by Hubble friction; not both at one mass; the galaxies' cores fix no mass, so none yet"⟩
 ]
 
 /-- Every row's level is on the dial. -/

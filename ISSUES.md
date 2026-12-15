@@ -6690,6 +6690,12 @@ question again; small edits trigger none.
       about a factor of two (Sanders 1999, 2003; Pointecouteau and Silk 2005), so X1 is expected to fail; simulations
       put the baryon fraction inside r500 near 0.9 of the cosmic value, and hydrostatic masses are thought 10-20% low
       (neither applied). Python moves the table into Lean; Lean judges (ClusterJudge.lean).
+      Judged (15 Dec 05:0x, ClusterJudge.lean, kernel): VizieR lacks the catalogue; the paper's table taken from its
+      arXiv source (astro-ph/0507092, clusters.py, digits as printed). DISCLOSED: 3 of 13 clusters lack M500 (A262,
+      RXJ 1159+5531, USGC S152) and are left out (not foreseen in the registration): 10 clusters. X1 REFUTED (plug A
+      0 of 10; short by 1.5-1.9, mean 1.75). X2 HOLDS (plug B 8 of 10; misses A133, MKW4, the least gas). X3 HOLDS.
+      Stars, reported not judged: none, A 0 and B 5 (X2 would fail); 0.3, A 1 and B 8. Spine: two cluster rows
+      (the scale refuted; the baryon fraction borrowed). Book: "Clusters: where the plugs part company".
 - [ ] (15 Dec 02:1x-02:4x, Copilot) ASTROPHYSICS AND COSMOLOGY, reviewed. H-AL (source 5af717d8; Me/notebooklm/
       hal-answers/2026-12-15-cosmos-q1..q3.md): FIXED the bathtubs' label (kernel-verified over recorded counts is
       `empirical-result`; it was UNBACKED); Hubble friction cannot act on bound systems (the reading concerns a field,
