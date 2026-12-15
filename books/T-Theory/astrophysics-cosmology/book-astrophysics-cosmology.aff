@@ -2,7 +2,7 @@
 -- Written 15 Dec 2026 with the book's first draft; the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-astrophysics-cosmology" "[T]-Theory: Astrophysics and Cosmology" document "BOOK-astrophysics-cosmology"
-  source "books/T-Theory/astrophysics-cosmology/book-astrophysics-cosmology.md" frozen "c00d47e9" blob "2b6362db856bcf4f2d3faba9dfefc1329b4e52bf"
+  source "books/T-Theory/astrophysics-cosmology/book-astrophysics-cosmology.md" frozen "8f20872d" blob "e1d4422789a43c3a2247518e70d55c3e6a484d12"
   written "Copilot: 15 Dec 2026, with the first draft (ISS-114)"
 
   claim AC1
