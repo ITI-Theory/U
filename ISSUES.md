@@ -6647,7 +6647,7 @@ textbook as authority, its local copy's licence read; sherlock/AnyMap/Areas.lean
       the ghost slider (the predicted path ahead); a sound per epoch (Ableton, not the app); the baryon fraction from
       the first second's CP violation (P21's open problem). THE APP: the theory atlas's FIRST SECOND route still says
       "timings require review" (the eras' times are standard) and its fourth stop, "atomic response", is
-      recombination's (380,000 years), not the first second's: to fix with the app's checks run.
+      recombination's (380,000 years), not the first second's. FIXED 13:3x (theory-atlas.js; curatedRoutes is imported nowhere, so no screen changed).
 - [ ] (15 Dec 13:30, the author) IDEA, the method as a model: "although i dont use the usm ... its helping me shape
       how i think ... the whereamo is more easily grounded, so rather than thinking on a giant bubble, its easy to
       think in 10 smaller bubbles, so the usm is helping me think about the usf, not because im using it, but because
@@ -16876,6 +16876,10 @@ as for every document. One book first, read by the author, then the rest.
       mean RT 522 vs 492 ms, AUC 0.64, p 0.07: a shift, not a tail. Proved (Starting.lean): heat speeds starting;
       the tilt speeds and directs it; heat lowers the chosen action's share. Book: "The chemistry of starting"
       (Operator Language for Psychiatry). Next to register: a dataset with medication recorded or a placebo design.
+      (15 Dec 13:4x) Found after, so SOURCED, not a test: Epstein et al. 2011 (Neuropsychopharmacology 36, 1060;
+      placebo-controlled, 93 children): methylphenidate reduced tau most reliably, "minimal, if any, effect" on speed:
+      the tilt's signature. In the book as sourced. A registered test still needs untreated trial-level data with
+      medication recorded (the ABCD stop-signal data via the NIMH Data Archive need an access request: the author's).
 - [ ] Neuroscience (from 13 Dec 02:3x; 12,200 own words, five Reading stubs). The chat sweep: 11 pending threads (session
       file book-sweep-cs-neuro2.txt; private).
       REGISTERED (13 Dec 02:4x, Copilot, before any code is written or any data downloaded; the author, 02:31: "go go go").
