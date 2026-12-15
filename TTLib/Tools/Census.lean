@@ -40,6 +40,7 @@ def books : List Claim :=
     Books.FormalMathematics.ledger.map (·.2) ++ Books.Neuroscience.ledger.map (·.2) ++
     Books.ComputerScience.ledger.map (·.2) ++ Books.Economics.ledger.map (·.2) ++
     Books.PPE.ledger.map (·.2) ++ Books.Geophysics.ledger.map (·.2) ++
+    Books.AstrophysicsCosmology.ledger.map (·.2) ++
     Books.Law.ledger.map (·.2) ++ Books.MusicArts.ledger.map (·.2) ++
     Books.ClinicalPsychology.ledger.map (·.2) ++ Books.ComplexSystems.ledger.map (·.2) ++
     Books.PsychiatryASD.ledger.map (·.2) ++ Books.SocialScience.ledger.map (·.2) ++

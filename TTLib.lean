@@ -47,6 +47,7 @@ import TTLib.Books.ComputerScience
 import TTLib.Books.Economics
 import TTLib.Books.PPE
 import TTLib.Books.Geophysics
+import TTLib.Books.AstrophysicsCosmology
 import TTLib.Books.Law
 import TTLib.Books.MusicArts
 import TTLib.Books.ClinicalPsychology
@@ -175,6 +176,7 @@ the book's own evidence labels against the computed states (`TTLib.Labels`).
 * `TTLib.Books.Economics`: economics.
 * `TTLib.Books.PPE`: philosophy, politics and economics (shares the economics rows).
 * `TTLib.Books.Geophysics`: geophysics.
+* `TTLib.Books.AstrophysicsCosmology`: astrophysics and cosmology, the levels above the planet (ISS-114).
 * `TTLib.Books.Law`: law.
 * `TTLib.Books.MusicArts`: music and the arts.
 * `TTLib.Books.ClinicalPsychology`: clinical psychology.

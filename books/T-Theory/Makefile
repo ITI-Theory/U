@@ -41,7 +41,7 @@ SOURCE_BOOK_IDS := gateway physics complex-systems formal-mathematics \
 SOURCE_BOOK_PDFS := $(SOURCE_BOOK_IDS:%=$(BLD)/book-%.pdf)
 ALL_BOOKLET_PAGES := $(foreach domain,$(BOOKLET_DOMAINS),$(addprefix $(BLD)/booklet-$(domain)-,$(addsuffix .pdf,1 2 3 4)))
 
-.PHONY: evolution background all pdf html booklets fractal-thesis omnibus vol1 vol2 vol3 \
+.PHONY: evolution background astrophysics-cosmology all pdf html booklets fractal-thesis omnibus vol1 vol2 vol3 \
         html-all check clean help FORCE $(DOMAINS:%=book-%)
 .SECONDARY: $(ALL_BOOKLET_PAGES)
 .SECONDEXPANSION:
@@ -157,6 +157,14 @@ background: $(BLD)/book-background.pdf
 
 $(BLD)/book-background.pdf: background/book-background.md defaults/background-pdf.yaml defaults/book-pdf.yaml filters/chronicle.lua ../../bld/sherlock/chronicle.json $(BOOK_TEX) $(PROGRAMME_REFS) | $(BLD)
 	$(PANDOC) $< --defaults=defaults/background-pdf.yaml --output=$@
+	@echo "Built: $@"
+
+# Astrophysics and Cosmology (ISS-114): the levels above the planet. Built on its own, without a booklet, until its
+# place in the series (number, volume, cheat sheet) is decided.
+astrophysics-cosmology: $(BLD)/book-astrophysics-cosmology.pdf
+
+$(BLD)/book-astrophysics-cosmology.pdf: astrophysics-cosmology/book-astrophysics-cosmology.md defaults/book-pdf.yaml $(BOOK_TEX) filters/ttheory-direct.lua ../../lib/format/macros.lua $(PROGRAMME_REFS) | $(BLD)
+	$(PANDOC) $< --defaults=defaults/book-pdf.yaml --toc --output=$@
 	@echo "Built: $@"
 
 # The chronicle is rebuilt when what it reads changes: the chats' affidavits (Me, beside U) and chats.py.
