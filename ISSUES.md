@@ -6738,6 +6738,11 @@ question again; small edits trigger none.
       as recalled their free-slope fits prefer gamma somewhat below 13/3; the amplitudes are not judged (the rate is
       the world's population). The book's earlier wording, "or turns over at a scale the dial would assign", is
       dropped: the dial assigns no such scale. Python moves the numbers; Lean judges (BackgroundJudge.lean).
+      Judged (15 Dec 05:3x, BackgroundJudge.lean, kernel; pta.py from the sources): NANOGrav 3.2 [2.6, 3.8] (90%),
+      EPTA DR2new 2.71 [1.98, 3.89] (90%), PPTA DR3 3.87 +- 0.47 (68%, doubled: [2.93, 4.81]). G1 REFUTED (13/3 only
+      in PPTA's). G2 HOLDS. DISCLOSED: the registration did not name which PPTA fit; the HD-correlated one is taken,
+      as for the other two; its uncorrelated fit (3.87 +- 0.36, doubled [3.15, 4.59]) gives the same verdict.
+      NANOGrav itself puts 13/3 at its 99% boundary. Book: "The background's slope".
 - [ ] (15 Dec 02:1x-02:4x, Copilot) ASTROPHYSICS AND COSMOLOGY, reviewed. H-AL (source 5af717d8; Me/notebooklm/
       hal-answers/2026-12-15-cosmos-q1..q3.md): FIXED the bathtubs' label (kernel-verified over recorded counts is
       `empirical-result`; it was UNBACKED); Hubble friction cannot act on bound systems (the reading concerns a field,

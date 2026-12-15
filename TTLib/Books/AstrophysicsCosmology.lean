@@ -18,6 +18,7 @@ import TTLib.Books.AstrophysicsCosmology.TwoRoles
 import TTLib.Books.AstrophysicsCosmology.ClusterJudge
 import TTLib.Books.AstrophysicsCosmology.RingdownJudge
 import TTLib.Books.AstrophysicsCosmology.Native
+import TTLib.Books.AstrophysicsCosmology.BackgroundJudge
 import TTLib.Chapters.MTheoryWeb
 
 /-!
@@ -144,6 +145,8 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], ClusterJudge.cX2),
    ([empiricalResult], ClusterJudge.cX3),
    ([empiricalResult], RingdownJudge.cFour),
+   ([empiricalResult], BackgroundJudge.cG2),
+   ([empiricalResult], BackgroundJudge.cOnlyPPTA),
    ([sourced], cRingdown),
    ([sourced], cAcousticRing),
    ([sourced], cEquivalence),
@@ -154,7 +157,7 @@ def ledger : List (List Label × Claim) :=
    ([interpretive], cLimbicGap),
    ([interpretive], cSpine)]
 
-def claims : List Claim := ledger.map (·.2) ++ [PlugFJudge.cF0, ClusterJudge.cX1, RingdownJudge.cR1, RingdownJudge.cR2]
+def claims : List Claim := ledger.map (·.2) ++ [PlugFJudge.cF0, ClusterJudge.cX1, RingdownJudge.cR1, RingdownJudge.cR2, BackgroundJudge.cG1]
 
 /-- Every claim the spine cites as backing exists: in this book's ledger or the Physics volume's gravity and sky
 judges. -/
