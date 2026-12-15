@@ -2,25 +2,25 @@
 -- Written 15 Dec 2026 with the book's first draft; the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-astrophysics-cosmology" "[T]-Theory: Astrophysics and Cosmology" document "BOOK-astrophysics-cosmology"
-  source "books/T-Theory/astrophysics-cosmology/book-astrophysics-cosmology.md" frozen "0143a682" blob "77d808cb9fc2e6b50b9e3c6dc193ddeb0d68a2b6"
+  source "books/T-Theory/astrophysics-cosmology/book-astrophysics-cosmology.md" frozen "0574d38a" blob "8a0df42977a5868c151581e2e335c65a5bf09428"
   written "Copilot: 15 Dec 2026, with the first draft (ISS-114)"
 
   claim AC1
-    quote "Three levels pass. At the galactic disc's recorded length one rotation at 230 kilometres a second lies within a decade of the recorded response" lines [142] kind internalCount
+    quote "Three levels pass. At the galactic disc's recorded length one rotation at 230 kilometres a second lies within a decade of the recorded response" lines [205] kind internalCount
     finding "the dial check names three passing levels: the galactic disc, the galaxy cluster and the observable universe"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "3"]
     disposition "none"
 
   claim AC2
-    quote "Two levels fail. The orbital system records a length of $10^9$ metres and a response time of one year." lines [144] kind internalCount
+    quote "Two levels fail. The orbital system records a length of $10^9$ metres and a response time of one year." lines [207] kind internalCount
     finding "the dial check names two failing levels: the orbital system and the stellar level"
     confirmed label kernelVerified
     template "sum" ["1", "1", "2"]
     disposition "none"
 
   claim AC3
-    quote "The matter share of seven twenty-seconds passed against the cosmic microwave background alone" lines [66] kind crossPaper
+    quote "The matter share of seven twenty-seconds passed against the cosmic microwave background alone" lines [73] kind crossPaper
     finding "the matter share is the dark-matter and baryon fractions of P22 together: 3/11 + 1/22 = 7/22"
     confirmed label kernelVerified
     template "sum" ["3/11", "1/22", "7/22"]
