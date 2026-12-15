@@ -162,3 +162,7 @@ Added as it comes up, dated.
 
 - 29 Nov: `usc-vim` was nowhere to be found; it is `HAL usc` now. A pasted line in Git Bash: `Shift+Insert`.
 - 29 Nov: in VS Code, `Ctrl+Shift+O` in ISSUES.md and the issue's number finds any issue.
+- 15 Dec: the terminal is WezTerm (installed with winget; config in U.Dot/wezterm/wezterm.lua, loaded by
+  `~/.wezterm.lua`, which `HAL1 init` writes). It opens Git Bash in U; `Alt+Space` lists the USC starts (`HAL usc`,
+  `issues`, `chat`), `Ctrl+Shift+U` opens usc-vim in a new tab; it shows images inside Neovim. Neovide stays a
+  possible later window for the same Neovim.
