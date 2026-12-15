@@ -16824,6 +16824,28 @@ as for every document. One book first, read by the author, then the rest.
       Diagnostic (labelled, after the verdicts): the other way. tau_m quartiles 142/212/317 vs 248/339/414 ms; DFA
       0.665/0.697/0.800 vs 0.718/0.808/0.838; AUC 0.266 and 0.267, Mann-Whitney p 0.011 and 0.012. A lead for a
       registered replication with the direction now known (book: "The narrow tongue as a narrow line").
+      (15 Dec 12:45, Copilot; the author, 12:38: "yes please" to the bio/chem angle, Psychiatry and ASD its home)
+      TEST REGISTERED, THE CHEMISTRY OF STARTING (before any reaction time is downloaded; the file list and one header
+      line read: onset, duration, trialid, cue_onset, arr_dir, cue_id, gng_id, corr_resp, response, correctness, rt).
+      The model (Lean, TTLib/Books/PsychiatryASD/Starting.lean): starting an action is an escape from a resting well;
+      noise (the effective temperature T) speeds every escape, toward the task or away from it; a tilt toward the
+      chosen action (dopamine's gain; what methylphenidate raises) lowers only the task's barrier. Heat alone predicts
+      shorter waits to start; a missing tilt predicts a longer, more variable wait: the slow tail of the reaction
+      times (the ex-Gaussian tau). Data: OpenNeuro ds005899 (ADHD Dualcontrol), its events.tsv per run and
+      participants.tsv (ADHD 1, typically developing 0); the licence read before use. Trials: go trials with no stop
+      signal (both cue types, as coded), a correct response, rt between 150 and 2,000 ms; children with at least 40.
+      Per child, from rt in whole ms, the mean and the third central moment m3; tau^3 = m3/2 (the ex-Gaussian's
+      third moment is 2 tau^3; m3 <= 0 counts as tau = 0). Python moves the trials; Lean computes and judges
+      (StartingJudge.lean).
+      S1 (risky, the tilt against heat alone): the ADHD group's median tau exceeds the typical group's.
+      S2 (risky, the tail more than the centre): the ADHD group's median tau/mean exceeds the typical group's.
+      S3 (risky, undirected escapes): the ADHD group's median rate of wrong-direction presses on go trials exceeds
+      the typical group's.
+      DISCLOSED, known before: a larger tau in ADHD is a reported finding (Leth-Steensen, Elbaz and Douglas 2000;
+      Kofler et al. 2013's meta-analysis, as recalled), so S1 is expected; the book's own model (ADHD hot, T = 1.8 T0)
+      predicts the opposite direction for the wait to start, so S1 holding says heat alone cannot be ADHD's account of
+      starting. No medication arm: the prediction for methylphenidate (the tilt restored: tau falls more than the mean)
+      is stated, not tested; the children's medication status, if recorded, reported.
 - [ ] Neuroscience (from 13 Dec 02:3x; 12,200 own words, five Reading stubs). The chat sweep: 11 pending threads (session
       file book-sweep-cs-neuro2.txt; private).
       REGISTERED (13 Dec 02:4x, Copilot, before any code is written or any data downloaded; the author, 02:31: "go go go").
