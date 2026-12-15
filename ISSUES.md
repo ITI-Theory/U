@@ -6585,7 +6585,7 @@ question again; small edits trigger none.
 | Book 0: The Evolution | 2,400 + chronicle | 0 | ADDED (14 Dec 21:4x, the author: "book 0, def."): to the same standard before release (review, tests where it claims, the chat sweep); its length follows the chronicle, not the 30k rule; from Phase Dot, condensed (ISS-133). RENAME first when work starts (14 Dec 23:5x, the author: "when i see evolution...i think of darwin"): paths and IDs `the-evolution` (books/T-Theory/the-evolution/book-the-evolution.md, `ttheory-the-evolution`), Lean `TheEvolution`; title unchanged; touches the Makefile target, chats.py chronicle, ISS-133, the Gateway, the affidavit |
 | Background | 3,200 | 0 | ADDED (14 Dec 21:4x, the author: "background, not nec short primer ... book0 comes from phasedot ... but so does backround ... guitar IR ... thats where the idea came from...so is in evolution...but the guitar fx stuff...in background"): a full book; the chats by concept (ISS-134): Evolution tells where an idea came from (the story), Background teaches its substance (e.g. impulse responses, convolution, guitar FX and cabinet IRs, behind the Green's-function reading); later |
 | Astrophysics and Cosmology | 5,500 (15 Dec 02:2x) | 0 | STARTED 15 Dec (books/T-Theory/astrophysics-cosmology, `make -C books/T-Theory astrophysics-cosmology`, standalone until its series place is decided; TTLib.Books.AstrophysicsCosmology): the two bathtubs computed in Lean (Bathtubs); gravity against the grammar level by level; pokes at the largest scale (the author's blue rubber ball; the acoustic ring at the filament level, kernel); Hubble friction (Friction, kernel; why-now; levels switching on, open); the dial checked (Dial: orbital and stellar lengths do not fit their responses, for the author); H-AL review and Sherlock's sweep under way. WAS: ADDED (14 Dec 23:2x, the author: "i found the missing book...only the cosmos", "in for a penny, in for a pound"): the levels no domain book covers (planetary, orbital-system, stellar, compact-object, galactic disc and halo, galaxy-cluster, cosmic-filaments, cosmic-web; the Atlas's stellar-cluster, species-stellar); its spine the author's long-asked diagram, gravity against the grammar level by level (standard equation from Physlib and the Penrose index, the grammar beside it, a verdict each); tests on public data (LIGO ringdowns as spacetime's impulse response, SPARC rotation curves, NANOGrav's background, asteroseismology, the dark sector carried from Physics' Sky's Verdict, the cosmic web); Physics' cosmology chapters stay and are cross-referenced |
-- [x] (15 Dec 04:3x, Copilot) H-AL cosmos re-check (source 8d3d10e2; Me/notebooklm/hal-answers/2026-12-15-cosmos-
+- [x] (15 Dec 04:21, Copilot) H-AL cosmos re-check (source 8d3d10e2; Me/notebooklm/hal-answers/2026-12-15-cosmos-
       recheck-q1.md), after the author's login. FIXED: the ekpyrotic mechanism (a bulk brane strikes our boundary
       world; the cyclic model's boundary worlds collide); the heterotic structure stated (the interval one of seven
       internal dimensions, the other six a Calabi-Yau, the programme's blocks there only as types); the Sun's radius
@@ -6641,6 +6641,30 @@ question again; small edits trigger none.
       Judged (15 Dec 04:0x, PlugCJudge.lean, kernel; the pairing checked point by point): C1 HOLDS (1,969 of 2,696,
       73%; scatter 0.159 dex, mean -0.049); C2 HOLDS narrowly (4.8 points below plug A's 77.9%). Both plugs work;
       the data do not choose. Next: plug F (the fuzzy field's cores) and clusters. Book: "Rotation curves".
+    - PLUG F REGISTERED (15 Dec 04:25, Copilot, before any core is computed; the points, plug A's and plug C's results
+      are known, no soliton prediction is): the oscillating field's cored halo, one mass for the whole field.
+      Halo: plug C's NFW halo (same M*, M200, c200, R200) with its centre replaced by the ground-state soliton of
+      Schive, Chiueh and Broadhurst 2014 (z = 0): rho(r) = 1.9e7 m22^-2 (rc/kpc)^-4 [1 + 0.091 (r/rc)^2]^-8
+      M_sun/kpc^3, and the core-halo relation of Schive et al. 2014b, rc = 1.6 m22^-1 (Mh / 1e9 M_sun)^-1/3 kpc,
+      Mh taken as M200 (their virial factor zeta not applied; disclosed). Glued at r_t = 3 rc: M(<r) = M_sol(<r)
+      inside r_t, M_sol(<r_t) + M_NFW(<r) - M_NFW(<r_t) outside (enclosed mass continuous, density not matched; if
+      r_t > R200 the soliton alone). g_pred = g_bar + G M(<r)/r^2. Same selection and band as S1-S3 and C1-C2.
+      The mass: one m22 = m / 1e-22 eV for all galaxies, from the grid 0.1, 0.3, 1, 3, 10, 30, 100, 300. The
+      galaxies in the record's order (by name) alternate: even positions TRAIN, odd positions TEST. The trained
+      mass is the grid value with the most TRAIN points within 0.15 dex (ties to the smaller mass). Python computes
+      the halo accelerations for every grid value (plug_f.py, a recorded model output, as plug C); Lean selects the
+      mass and judges (PlugFJudge.lean).
+      F0 (risky, the cores fix a mass): the trained mass is not the grid's top value, 300 (where the cores are a few
+      parsecs and plug F is plug C).
+      F1 (risky): with the trained mass, plug F puts at least two thirds of the TEST points within 0.15 dex.
+      F2 (risky): on the TEST points, plug F's share is no more than five percentage points below plug C's.
+      F3 (risky, other probes): the trained mass is at least m22 = 20, the Lyman-alpha forest's lower bound
+      (Irsic et al. 2017, m >= 2e-21 eV, as recalled).
+      DISCLOSED, known before: Bar, Blum, Eby and Sato 2018 (as recalled) found SPARC's well-measured rotation
+      curves in tension with the soliton-host halo relation for m22 near 1, the soliton's peak being absent; a
+      large trained mass is therefore expected, and F0 is the test of whether any mass is fixed at all. Not
+      registered: clusters (next), the field as dark energy (the friction chapter: a field heavy enough to oscillate
+      inside galaxies cannot also thaw today; to be shown as a proof, not a test).
 - [ ] (15 Dec 02:1x-02:4x, Copilot) ASTROPHYSICS AND COSMOLOGY, reviewed. H-AL (source 5af717d8; Me/notebooklm/
       hal-answers/2026-12-15-cosmos-q1..q3.md): FIXED the bathtubs' label (kernel-verified over recorded counts is
       `empirical-result`; it was UNBACKED); Hubble friction cannot act on bound systems (the reading concerns a field,
