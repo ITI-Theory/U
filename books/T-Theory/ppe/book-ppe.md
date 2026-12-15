@@ -263,16 +263,24 @@ The hypothesis of walls lowered from inside fails as a general law, at least at 
 
 For the programme, the refutation narrows the reading of "Riding out bad actors". The proved warning still stands: no threshold protects against actors who change the payoff matrix itself. But changing the rules is not always visible first in the courts. Often it shows first in the elections themselves, in media capture or in candidates barred from standing, and those are components of the electoral index, not its precursors. A sharper test would need a wall that is not part of the index and moves on a faster timescale than a year. The landscape reading that survives is the modest one from the last section: the middle of the scale is unstable, and both basins' edges have eroded toward it. The mechanism of the erosion is not settled by these data `interpretive`.
 
+## Two kinds of support
+
+Political science has a name for the distinction this chapter's tests keep returning to. Easton separated specific support, satisfaction with what the authorities produce, from diffuse support, a reservoir of goodwill toward the regime that lets it survive outputs people dislike [@easton1975reassessment]. Specific support moves with performance and can change in a year. Diffuse support is learned slowly, in childhood and over long experience, and is spent slowly too. In this volume's terms, specific support is a fast variable, the state moving on a landscape. Diffuse support is a slow one, the depth of the basin the state moves in.
+
+The tests read naturally in that frame, and the frame also marks their limits. Experts' ratings of government after the euro crisis recovered within a few years where citizens' trust did not. That fits a fast measure of outputs set beside a slower measure of goodwill, though only on two countries of three. The rule of law, democracy and colonial history all persist across decades, as slow variables should. When regimes changed, they mostly slid rather than collapsed, and the middle of the democracy scale moved most. A basin that is being drained, not jumped out of, would behave that way. Easton's theory adds something the tests did not measure. A reservoir can be drawn down by poor performance long before the regime falls, and the drawing down should show in diffuse support first. The walls test looked for an early sign in the wrong place: courts and parliaments are institutions, not attitudes. The right early sign, on Easton's account, would be falling trust in the regime itself among citizens, measured by surveys, years ahead of falling electoral scores. Barometer surveys hold such series for many of the twenty-two countries that fell, and a registered test could ask whether diffuse support led the index down `open-hypothesis`.
+
 ## Programme mapping: politics
 
 | Political concept | Field reading | Mapping status | Caution |
 |---|---|---|---|
 | Institution | Constraint architecture on social attractor space | Analogy / model proposal | Institutions also have meanings, histories, and legal forms |
-| Legitimacy | Accepted and justifiable landscape modification | Interpretive analogy | Not reducible to compliance or stability |
+| Legitimacy | Accepted and justifiable landscape modification | Interpretive analogy; on the WGI it persists (L2) but leaves by sliding (L1, L3 refuted) | Not reducible to compliance or stability |
 | Right | Protected basin or invariant against ordinary deformation | Analogy / open co-identification | Needs operational legal topology |
 | Rule of law | Ergodicity: no actor above the constraint field | Analogy / open hypothesis | Legal equality has doctrinal content beyond reachability |
 | Mandate | Collective signal propagated through authorised institutions | Interpretive analogy | Vote share is not enough for legitimacy |
-| Collective action | Multi-attractor coordination with barriers and expectations | Derived model under assumptions | Requires explicit game form and enforcement structure |
+| Collective action | Multi-attractor coordination with barriers and expectations | Derived model under assumptions; tested on three datasets (T, G, C, K) | Requires explicit game form and enforcement structure |
+| Trust and support | Fast state (specific support) on a slow landscape (diffuse support) | Empirical lead on three countries (D1-D3) | Two of three; diffuse support itself not yet measured |
+| Regime | Two basins with unstable ground between | Empirical result (R2; R1 weak); erosion from inside first refuted (W1, W2) | The middle persists more than a ridge would |
 
 ## Ledger
 
@@ -389,8 +397,9 @@ The hump in M2 is the result to keep. A cross-section of countries is not a hist
 |---|---|---|---|
 | Nash equilibrium | Local minimum of Hopfield-like energy in suitable games | Mathematical co-identification under strong assumptions | Not all games are potential games; boundary and mixed cases matter |
 | Welfare | Evaluation of outcomes, freedoms, transitions, and robustness | Interpretive synthesis | Cannot be reduced to energy minimisation |
-| Social choice | Construction of collective orderings from plural landscapes | Analogy | Arrow blocks simple aggregation |
-| Capability | Real option set as accessible valued basin family | Analogy | Requires social and normative observables |
+| Social choice | Construction of collective orderings from plural landscapes | Kernel-verified for the summed landscape; real majorities rarely cycle (V1-V3) | Needs comparable differences across people, unmeasured |
+| Bargaining | Nash's product as a single well, its floor the equal split of gains | Kernel-verified on a linear frontier | Curved frontiers not yet in the library |
+| Capability | Real option set as accessible valued basin family | Analogy; its absence measured as a basin with a rim (M1-M3) | Requires social and normative observables |
 | Market crash | Regime shift / phase transition in coupled economic field | Open hypothesis | Needs data, variables, and competing model tests |
 | Regulation | Source term or landscape redesign | Derived model under assumptions | Legitimacy and rights constrain optimisation |
 
