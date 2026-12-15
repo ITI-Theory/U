@@ -4,6 +4,7 @@ label: Compact Object
 sector: cosmological
 length_scale: 10^3 to 10^10 m
 response_time: 10^-3 s
+response_time_range: 10^-3 to 10^2 s  # 15 Dec, the author: a range per level; a millisecond pulsar or a stellar black hole's ringdown to a Sgr A*-sized hole's (AstrophysicsCosmology.Dial)
 response_time_basis: neutron-star spin or black-hole ringdown (milliseconds)
 substrate: compact object boundary
 medium: vacuum  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft

@@ -162,7 +162,7 @@ def main (args : List String) : IO UInt32 := do
     s!"- branches touched: {(bPhys.filter (·.shown > 0)).size} of {bPhys.size} under {physical}; {(bGeo.filter (·.shown > 0)).size} of {bGeo.size} under {places}",
     s!"- what Cyc has no class for (counted apart): {", ".intercalate extras}",
     s!"- named but unknown to Cyc: {", ".intercalate (unknown.map (fun c => s!"{c} (nearest: {", ".intercalate (nearest known c)})"))}", "",
-    "## The areas: the fifteen books and life, each its OpenCyc roots and open authority", "", "| area | roots | authority | classes | shown | % |", "|---|---|---|---:|---:|---:|"] ++
+    "## The areas: the books and life, each its OpenCyc roots and open authority", "", "| area | roots | authority | classes | shown | % |", "|---|---|---|---:|---:|---:|"] ++
     areaRows.map (fun (a, n, k, _) => s!"| {a.id} | {", ".intercalate a.roots} | {(a.authority.map (fun au => s!"{au.title} ({au.licence})")).getD "none yet"} | {n} | {k} | {pct k n} |") ++ ["",
     "## The grain: the authorities' chapters, covered when the machine shows one of their classes", ""] ++
     chapterRows.foldl (fun l (a, cs) => l ++ [s!"### {a.id}: {(cs.filter (·.2)).length} of {cs.length} chapters", "", "| chapter | classes | covered |", "|---|---|---|"] ++

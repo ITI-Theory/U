@@ -564,7 +564,7 @@ collections:
 
   - id: C2
     slug: ttheory-fractal-programme
-    title: "[T]-Theory: The Complete Fractal Thesis — Fifteen Domain Books on the Universal Somatic Field"
+    title: "[T]-Theory: The Complete Fractal Thesis — Sixteen Domain Books on the Universal Somatic Field"
     discipline: "Fractal Thesis collection"
     level: "masters-phd"
     doi: "10.5281/zenodo.21873721"
@@ -743,7 +743,7 @@ collections:
     hud_observable: "Mode spectrum, correlation length, and model-derived density comparisons"
     hud_status: "Formal model structure checks; physical identification needs measurement."
 
-  - id: C2-book-05
+  - id: C2-book-08
     slug: ttheory-book-neuroscience
     title: "[T]-Theory: Neuroscience"
     discipline: "Neuroscience"
@@ -755,7 +755,7 @@ collections:
     build: fractal
     lulu: ttheory-book-neuroscience
     lulu_page_limit: 800
-    lulu_spine_title: "[T] 5 Neuroscience"
+    lulu_spine_title: "[T] 8 Neuroscience"
     lulu_spine_author: "Alistair Johnson"
     lulu_linen: Black
     lulu_foil: Gold
@@ -765,7 +765,7 @@ collections:
     block_colour: Green
     green_id: "The Cortical EMF Propagator — macroscopic field from synchronised neural firing"
     spine_code: NEURO
-    book_number: 5
+    book_number: 8
     audience: "Neuroscientist"
     hud_scale: "4 levels, from level 4 Molecular to level 6 Whole Brain / CEMI (the local circuit and the whole brain)"
     hud_equation: "{{Eq scale-length}}"
@@ -774,7 +774,7 @@ collections:
     hud_observable: "EEG coherence, phase locking, and correlation length"
     hud_status: "CEMI/Hopfield bridge is a testable neurophysiology hypothesis."
 
-  - id: C2-book-09
+  - id: C2-book-10
     slug: ttheory-book-clinical-psychology
     title: "[T]-Theory: Trauma"
     discipline: "Clinical psychology; trauma studies"
@@ -786,7 +786,7 @@ collections:
     build: fractal
     lulu: ttheory-book-clinical-psychology
     lulu_page_limit: 800
-    lulu_spine_title: "[T] 9 Trauma"
+    lulu_spine_title: "[T] 10 Trauma"
     lulu_spine_author: "Alistair Johnson"
     lulu_linen: Black
     lulu_foil: Gold
@@ -796,7 +796,7 @@ collections:
     block_colour: Tan
     green_id: "Trauma-Well Resolution — escape probability from a somatic attractor basin"
     spine_code: TRAUMA
-    book_number: 9
+    book_number: 10
     audience: "Clinical Therapist"
     hud_scale: "Level 6 Whole Brain / CEMI, level 7 Human / Vertebrate and Dyad (the person, the nervous system, and therapeutic time)"
     hud_equation: "{{Eq escape-probability}}"
@@ -805,7 +805,7 @@ collections:
     hud_observable: "Recovery trajectory, basin-depth proxies, and intervention response"
     hud_status: "Clinical geometry is interpretive; care claims require validation."
 
-  - id: C2-book-07
+  - id: C2-book-04
     slug: ttheory-book-computer-science
     title: "[T]-Theory: Computing"
     discipline: "Computer science; formal verification"
@@ -817,7 +817,7 @@ collections:
     build: fractal
     lulu: ttheory-book-computer-science
     lulu_page_limit: 800
-    lulu_spine_title: "[T] 7 Computing"
+    lulu_spine_title: "[T] 4 Computing"
     lulu_spine_author: "Alistair Johnson"
     lulu_linen: Black
     lulu_foil: Gold
@@ -827,7 +827,7 @@ collections:
     block_colour: Green
     green_id: "Affective State Propagator — computational kernel for agent field dynamics"
     spine_code: CS
-    book_number: 7
+    book_number: 4
     audience: "Lean 4 Engineer"
     hud_scale: "5 levels, from level 5 Cellular / Synaptic to Small Group / Crowd / Assembly (proof kernels, software agents, and multi-agent networks)"
     hud_equation: "{{Eq linear-update}}"
@@ -836,7 +836,7 @@ collections:
     hud_observable: "Kernel-checked theorems, runtime cost, and coordination accuracy"
     hud_status: "Lean checks formal kernels; agent-alignment claims remain empirical."
 
-  - id: C2-book-04
+  - id: C2-book-03
     slug: ttheory-book-formal-mathematics
     title: "[T]-Theory: Mathematics"
     discipline: "Formal mathematics; type theory"
@@ -848,7 +848,7 @@ collections:
     build: fractal
     lulu: ttheory-book-formal-mathematics
     lulu_page_limit: 800
-    lulu_spine_title: "[T] 4 Mathematics"
+    lulu_spine_title: "[T] 3 Mathematics"
     lulu_spine_author: "Alistair Johnson"
     lulu_linen: Black
     lulu_foil: Gold
@@ -858,7 +858,7 @@ collections:
     block_colour: Black
     green_id: "Functorial Green’s Function — category-theoretic propagator between field spaces"
     spine_code: MATH
-    book_number: 4
+    book_number: 3
     audience: "Type Theorist"
     hud_scale: "All 31 levels of the Atlas (field configurations and the type hierarchy of the levels)"
     hud_line: "F : Cs -> Cs+1"
@@ -867,7 +867,7 @@ collections:
     hud_observable: "Lean proof dependencies and transition-map coherence"
     hud_status: "Typed structures check under stated axioms; readings remain interpretive."
 
-  - id: C2-book-06
+  - id: C2-book-09
     slug: ttheory-book-consciousness
     title: "[T]-Theory: Philosophy"
     discipline: "Philosophy; consciousness studies"
@@ -879,7 +879,7 @@ collections:
     build: fractal
     lulu: ttheory-book-consciousness
     lulu_page_limit: 800
-    lulu_spine_title: "[T] 6 Philosophy"
+    lulu_spine_title: "[T] 9 Philosophy"
     lulu_spine_author: "Alistair Johnson"
     lulu_linen: Black
     lulu_foil: Gold
@@ -889,7 +889,7 @@ collections:
     block_colour: Green
     green_id: "Conscious Percept Propagator Pole — threshold Tc (formal predicate kernel-verified; physical threshold open-hypothesis)"
     spine_code: MIND
-    book_number: 6
+    book_number: 9
     audience: "Philosopher"
     hud_scale: "4 levels, from level 5 Cellular / Synaptic to level 7 Human / Vertebrate (the whole brain; the time axis from the Big Bang to the history of philosophy)"
     hud_equation: "{{Eq memory-convolution}}"
@@ -898,7 +898,7 @@ collections:
     hud_observable: "Threshold crossing, reportable integration, and the social reception of ideas"
     hud_status: "Formal threshold is arithmetic; consciousness reading remains open."
 
-  - id: C2-book-03
+  - id: C2-book-05
     slug: ttheory-book-complex-systems
     title: "[T]-Theory: Complex Systems"
     discipline: "Complex systems"
@@ -910,7 +910,7 @@ collections:
     build: fractal
     lulu: ttheory-book-complex-systems
     lulu_page_limit: 800
-    lulu_spine_title: "[T] 3 Complex Systems"
+    lulu_spine_title: "[T] 5 Complex Systems"
     lulu_spine_author: "Alistair Johnson"
     lulu_linen: Black
     lulu_foil: Gold
@@ -920,7 +920,7 @@ collections:
     block_colour: Black
     green_id: "Scale-Invariant Propagator — G invariant under RG flow: a declared response form kept under coarse-graining, not an identity across substrates"
     spine_code: COMPLEX
-    book_number: 3
+    book_number: 5
     audience: "Network Researcher"
     hud_scale: "8 levels, from level 8 Animal Swarm to level 11 Planetary (swarms, flocks and colonies, crowds, cities and regions, the Earth and the planet)"
     hud_line: "Gs approximately Gs+1 near a renormalisation fixed point"
@@ -929,7 +929,7 @@ collections:
     hud_observable: "Kernel-checked theorems, coordination accuracy, and collective criticality"
     hud_status: "Kernel checks model structure; universality remains empirical."
 
-  - id: C2-book-08
+  - id: C2-book-12
     slug: ttheory-book-music-arts
     title: "[T]-Theory: Music and the Arts"
     discipline: "Music and arts; affective modelling"
@@ -941,7 +941,7 @@ collections:
     build: fractal
     lulu: ttheory-book-music-arts
     lulu_page_limit: 800
-    lulu_spine_title: "[T] 8 Music Arts"
+    lulu_spine_title: "[T] 12 Music Arts"
     lulu_spine_author: "Alistair Johnson"
     lulu_linen: Black
     lulu_foil: Gold
@@ -951,7 +951,7 @@ collections:
     block_colour: Tan
     green_id: "Aesthetic Field Perturbation — BRECVEMA impulse response to musical stimulus"
     spine_code: MUSIC
-    book_number: 8
+    book_number: 12
     audience: "The Musicologist"
     hud_scale: "4 levels, from level 6 Whole Brain / CEMI to Small Group / Crowd / Assembly (auditory stimulus, bodily response, memory, and affect)"
     hud_equation: "{{Eq affect-response}}"
@@ -960,7 +960,7 @@ collections:
     hud_observable: "Timing, bodily entrainment, and physiological response"
     hud_status: "Affect dynamics model; replication and calibration remain pending."
 
-  - id: C2-book-12
+  - id: C2-book-06
     slug: ttheory-book-geophysics
     title: "[T]-Theory: Geophysics"
     discipline: "Geophysics"
@@ -972,7 +972,7 @@ collections:
     build: fractal
     lulu: ttheory-book-geophysics
     lulu_page_limit: 800
-    lulu_spine_title: "[T] 12 Geophysics"
+    lulu_spine_title: "[T] 6 Geophysics"
     lulu_spine_author: "Alistair Johnson"
     lulu_linen: Black
     lulu_foil: Gold
@@ -982,7 +982,7 @@ collections:
     block_colour: Navy
     green_id: "Tectonic Memory Propagator — fault zone memory as field pattern"
     spine_code: GEO
-    book_number: 12
+    book_number: 6
     audience: "Geophysicist"
     hud_scale: "Level 10 Geological, level 11 Planetary and level 12 Orbital System (geological tectonic soma and rock strata memory)"
     hud_line: "Gutenberg-Richter b measured, not derived: Switzerland 0.80 to 0.94 by protocol"
@@ -991,7 +991,38 @@ collections:
     hud_observable: "Seismic shock distributions and rock-strata correlations"
     hud_status: "Geological soma is an analogy unless predictions discriminate."
 
-  - id: C2-book-11
+  - id: C2-book-07
+    slug: ttheory-book-astrophysics-cosmology
+    title: "[T]-Theory: Astrophysics and Cosmology"
+    discipline: "Astrophysics and cosmology"
+    level: "masters"
+    doi: ~
+    status: pending-review
+    notes: "The missing book, begun 15 Dec 2026: the levels above the planet, the spine, registered tests on public data."
+    file: papers/book-astrophysics-cosmology.pdf
+    build: fractal
+    lulu: ttheory-book-astrophysics-cosmology
+    lulu_page_limit: 800
+    lulu_spine_title: "[T] 7 Cosmos"
+    lulu_spine_author: "Alistair Johnson"
+    lulu_linen: Black
+    lulu_foil: Gold
+    lulu_title: "[T]-Theory: Astrophysics and Cosmology"
+    lulu_category: "Science & Medicine"
+    block_identity: "Collective Field"
+    block_colour: Navy
+    green_id: "Cosmic Response Propagator — gravity's static and ringing response, borrowed and checked level by level"
+    spine_code: COSMOS
+    book_number: 7
+    audience: "Astrophysicist or cosmologist"
+    hud_scale: "10 levels, from level 14 Compact Object to level 20 Cosmic Web (planets, stars, black holes, galaxies, clusters and the cosmic web)"
+    hud_equation: "{{Eq astro-hubble-friction}}"
+    hud_operator: "The damped master equation with Hubble friction; gravity's Green's function borrowed from general relativity"
+    hud_invariant: "A mode's shape (its quality factor, its slope) is fixed by the physics; its rate is the world's"
+    hud_observable: "Rotation curves, cluster masses, ringdowns, the gravitational-wave background, the dial's own extents"
+    hud_status: "Gravity borrowed; native where physics is already a response problem; the scale from the Hubble rate held on galaxies and failed on clusters."
+
+  - id: C2-book-13
     slug: ttheory-book-social-science
     title: "[T]-Theory: Society"
     discipline: "Social science"
@@ -1003,7 +1034,7 @@ collections:
     build: fractal
     lulu: ttheory-book-social-science
     lulu_page_limit: 800
-    lulu_spine_title: "[T] 11 Society"
+    lulu_spine_title: "[T] 13 Society"
     lulu_spine_author: "Alistair Johnson"
     lulu_linen: Black
     lulu_foil: Gold
@@ -1013,7 +1044,7 @@ collections:
     block_colour: Navy
     green_id: "The Social Propagator — Gᵢⱼ as the interaction kernel between agents"
     spine_code: SOC
-    book_number: 11
+    book_number: 13
     audience: "The Sociologist"
     hud_scale: "4 levels, from Dyad to Regional / Institutional (community trust networks and regional identity)"
     hud_equation: "{{Eq stochastic-update}}"
@@ -1022,7 +1053,7 @@ collections:
     hud_observable: "Synchronization rates, SQ (Social Intelligence) spectral gap, and cultural propagation speed"
     hud_status: "Social field model; agency/history remain necessary parameters."
 
-  - id: C2-book-15
+  - id: C2-book-14
     slug: ttheory-book-economics
     title: "[T]-Theory: Economics"
     discipline: "Economics"
@@ -1034,7 +1065,7 @@ collections:
     build: fractal
     lulu: ttheory-book-economics
     lulu_page_limit: 800
-    lulu_spine_title: "[T] 15 Economics"
+    lulu_spine_title: "[T] 14 Economics"
     lulu_spine_author: "Alistair Johnson"
     lulu_linen: Black
     lulu_foil: Gold
@@ -1044,7 +1075,7 @@ collections:
     block_colour: Red
     green_id: "The Market Propagator — G as the transmission of valuation"
     spine_code: ECON
-    book_number: 15
+    book_number: 14
     audience: "Quantitative Economist"
     hud_scale: "4 levels, from Small Group / Crowd / Assembly to Civilisational / Solar (the civilisational economic landscape)"
     hud_line: "Nash(G) corresponds to argmin H(e) only for potential games"
@@ -1053,7 +1084,7 @@ collections:
     hud_observable: "Systemic risk proximity (xi -> infinity), volatility clusters, and attractor dwell times"
     hud_status: "Potential-game link is assumption-bound; market claims remain testable."
 
-  - id: C2-book-13
+  - id: C2-book-15
     slug: ttheory-book-law
     title: "[T]-Theory: Law"
     discipline: "Law; legal theory"
@@ -1065,7 +1096,7 @@ collections:
     build: fractal
     lulu: ttheory-book-law
     lulu_page_limit: 800
-    lulu_spine_title: "[T] 13 Law"
+    lulu_spine_title: "[T] 15 Law"
     lulu_spine_author: "Alistair Johnson"
     lulu_linen: Black
     lulu_foil: Gold
@@ -1075,7 +1106,7 @@ collections:
     block_colour: Red
     green_id: "The Rights Invariant — topological stability of the legal landscape"
     spine_code: LAW
-    book_number: 13
+    book_number: 15
     audience: "Legal Scholar"
     hud_scale: "Level 9 Society / City, Regional / Institutional and Civilisational / Solar (the national institutional field)"
     hud_equation: "{{Eq winding-number}}"
@@ -1084,7 +1115,7 @@ collections:
     hud_observable: "Rule-of-law access, institutional blockage, and persistence of constraints"
     hud_status: "Topological rights model is interpretive; legal force is institutional."
 
-  - id: C2-book-14
+  - id: C2-book-16
     slug: ttheory-book-ppe
     title: "[T]-Theory: PPE"
     discipline: "Philosophy, politics, and economics"
@@ -1096,7 +1127,7 @@ collections:
     build: fractal
     lulu: ttheory-book-ppe
     lulu_page_limit: 800
-    lulu_spine_title: "[T] 14 PPE"
+    lulu_spine_title: "[T] 16 PPE"
     lulu_spine_author: "Alistair Johnson"
     lulu_linen: Black
     lulu_foil: Gold
@@ -1106,7 +1137,7 @@ collections:
     block_colour: Red
     green_id: "The Unified Mandate Propagator — cross-scale institutional coupling"
     spine_code: PPE
-    book_number: 14
+    book_number: 16
     audience: "PPE Researcher"
     hud_scale: "4 levels, from Small Group / Crowd / Assembly to Civilisational / Solar (from the mind to the market)"
     hud_equation: "{{Eq master-helmholtz}}"
@@ -1115,7 +1146,7 @@ collections:
     hud_observable: "Institutional stability, agent alignment, and cross-scale correlation"
     hud_status: "Shared vocabulary only; normative and institutional claims need argument."
 
-  - id: C2-book-10
+  - id: C2-book-11
     slug: ttheory-book-psychiatry-asd
     title: "[T]-Theory: Rewiring"
     discipline: "Psychiatry; neurodivergence and trauma"
@@ -1127,7 +1158,7 @@ collections:
     build: fractal
     lulu: ttheory-book-psychiatry-asd
     lulu_page_limit: 800
-    lulu_spine_title: "[T] 10 Rewiring"
+    lulu_spine_title: "[T] 11 Rewiring"
     lulu_spine_author: "Alistair Johnson"
     lulu_linen: Black
     lulu_foil: Gold
@@ -1137,7 +1168,7 @@ collections:
     block_colour: Tan
     green_id: "The Pre-Verbal Manifold — structural encoding of early life experience"
     spine_code: PSYCH
-    book_number: 10
+    book_number: 11
     audience: "Psychiatrist"
     hud_scale: "4 levels, from level 5 Cellular / Synaptic to Dyad (the pre-verbal sensitive window and the adult phenotype)"
     hud_equation: "{{Eq developmental-weight}}"

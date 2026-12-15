@@ -35,7 +35,7 @@ Status: draft for ISS-021 review. This defines the reader-facing model before an
 
 ## C2 Target
 
-- Each of the fifteen domain books is a `book` role with a part opening.
+- Each of the sixteen domain books is a `book` role with a part opening.
 - The default domain pattern is: part opening, registered four-page cheatsheet insert, book TOC, book body.
 - Gateway is an explicit exception: noir insert near the opening; its cheatsheet is the closing handout.
 - Volumes I/II are filtered views of the same C2 member model, not independent hierarchy logic.

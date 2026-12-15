@@ -4,14 +4,15 @@ fractal_manifest:
   volumes:
     vol1:
       title: '[T]-Theory: The Fractal Thesis — Volume I: Cosmos and Matter'
-      subtitle: Gateway · Physics · Mathematics · Complex Systems · Computing · Geophysics
+      subtitle: Gateway · Physics · Mathematics · Computing · Complex Systems · Geophysics · Cosmos
       domains:
       - gateway
       - physics
       - formal-mathematics
-      - complex-systems
       - computer-science
+      - complex-systems
       - geophysics
+      - astrophysics-cosmology
     vol2:
       title: '[T]-Theory: The Fractal Thesis — Volume II: Mind and Body'
       subtitle: Neuroscience · Philosophy · Trauma · Rewiring
@@ -33,23 +34,24 @@ fractal_manifest:
       closing_title: 'Closing: The Gateway to Phase 2'
     omnibus:
       title: '[T]-Theory: The Complete Fractal Thesis'
-      subtitle: Fifteen Domain Books on the Universal Somatic Field
+      subtitle: Sixteen Domain Books on the Universal Somatic Field
       domains:
       - gateway
       - physics
-      - neuroscience
-      - clinical-psychology
-      - computer-science
       - formal-mathematics
-      - consciousness
+      - computer-science
       - complex-systems
-      - music-arts
       - geophysics
+      - astrophysics-cosmology
+      - neuroscience
+      - consciousness
+      - clinical-psychology
+      - psychiatry-asd
+      - music-arts
       - social-science
       - economics
       - law
       - ppe
-      - psychiatry-asd
       opening: ttheory-opening.md
       closing_paper: c:ttheory-phenomena
       closing_part: The Gateway to Phase 2
@@ -192,6 +194,17 @@ fractal_manifest:
     - c:soma-field-synthesis
     - c:universal-somatic-field
     source_book: geophysics/book-geophysics.md
+  - id: astrophysics-cosmology
+    title: '[T]-Theory: Astrophysics and Cosmology'
+    subtitle: 'The Missing Book: Gravity Against the Grammar'
+    audience: astrophysicists and cosmologists
+    field: astrophysics, cosmology, gravitational waves, galaxy dynamics
+    papers:
+    - c:universal-somatic-field
+    - c:zoomable-somatic-field
+    - c:cosmological-constant-derivation
+    - c:dark-matter-spatial-vacuum
+    source_book: astrophysics-cosmology/book-astrophysics-cosmology.md
   - id: social-science
     title: '[T]-Theory: Society'
     subtitle: The Physics of Society

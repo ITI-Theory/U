@@ -14,25 +14,12 @@
   {"volume_title":
    "[T]-Theory: The Fractal Thesis — Volume I: Cosmos and Matter",
    "volume": 1,
-   "title": "[T]-Theory: Complex Systems",
-   "scope":
-   "swarms, flocks and colonies, crowds, cities and regions, the Earth and the planet",
-   "reader": "Network Researcher",
-   "question":
-   "Complex systems become more legible when many local interactions are read through response kernels.",
-   "number": 3,
-   "line": "Gs approximately Gs+1 near a renormalisation fixed point",
-   "folder": "complex-systems",
-   "equation": null},
-  {"volume_title":
-   "[T]-Theory: The Fractal Thesis — Volume I: Cosmos and Matter",
-   "volume": 1,
    "title": "[T]-Theory: Mathematics",
    "scope": "field configurations and the type hierarchy of the levels",
    "reader": "Type Theorist",
    "question":
    "A good formal system does more than describe an idea: it makes invalid moves impossible.",
-   "number": 4,
+   "number": 3,
    "line": "F : Cs -> Cs+1",
    "folder": "formal-mathematics",
    "equation": null},
@@ -44,10 +31,23 @@
    "reader": "Lean 4 Engineer",
    "question":
    "Software, proof, and coordination all depend on how information moves through a structured system.",
-   "number": 7,
+   "number": 4,
    "line": null,
    "folder": "computer-science",
    "equation": "linear-update"},
+  {"volume_title":
+   "[T]-Theory: The Fractal Thesis — Volume I: Cosmos and Matter",
+   "volume": 1,
+   "title": "[T]-Theory: Complex Systems",
+   "scope":
+   "swarms, flocks and colonies, crowds, cities and regions, the Earth and the planet",
+   "reader": "Network Researcher",
+   "question":
+   "Complex systems become more legible when many local interactions are read through response kernels.",
+   "number": 5,
+   "line": "Gs approximately Gs+1 near a renormalisation fixed point",
+   "folder": "complex-systems",
+   "equation": null},
   {"volume_title":
    "[T]-Theory: The Fractal Thesis — Volume I: Cosmos and Matter",
    "volume": 1,
@@ -56,11 +56,24 @@
    "reader": "Geophysicist",
    "question":
    "Tectonic memory can be read as a field configuration that conditions future rupture.",
-   "number": 12,
+   "number": 6,
    "line":
    "Gutenberg-Richter b measured, not derived: Switzerland 0.80 to 0.94 by protocol",
    "folder": "geophysics",
    "equation": null},
+  {"volume_title":
+   "[T]-Theory: The Fractal Thesis — Volume I: Cosmos and Matter",
+   "volume": 1,
+   "title": "[T]-Theory: Astrophysics and Cosmology",
+   "scope":
+   "planets, stars, black holes, galaxies, clusters and the cosmic web",
+   "reader": "Astrophysicist or cosmologist",
+   "question":
+   "The levels above the planet, where physics is strongest and the programme had said least.",
+   "number": 7,
+   "line": null,
+   "folder": "astrophysics-cosmology",
+   "equation": "astro-hubble-friction"},
   {"volume_title": "[T]-Theory: The Fractal Thesis — Volume II: Mind and Body",
    "volume": 2,
    "title": "[T]-Theory: Neuroscience",
@@ -68,7 +81,7 @@
    "reader": "Neuroscientist",
    "question":
    "Neural activity is not only a collection of neurons firing; it is also a field that integrates activity across tissue and time.",
-   "number": 5,
+   "number": 8,
    "line": null,
    "folder": "neuroscience",
    "equation": "scale-length"},
@@ -80,7 +93,7 @@
    "reader": "Philosopher",
    "question":
    "Russell wrote the history of philosophy as a history of effects: what philosophers did to the societies that received them.",
-   "number": 6,
+   "number": 9,
    "line": null,
    "folder": "philosophy",
    "equation": "memory-convolution"},
@@ -91,7 +104,7 @@
    "reader": "Clinical Therapist",
    "question":
    "A person is not their trauma; trauma can be modelled as a constrained path through an energy landscape.",
-   "number": 9,
+   "number": 10,
    "line": null,
    "folder": "clinical-psychology",
    "equation": "escape-probability"},
@@ -102,7 +115,7 @@
    "reader": "Psychiatrist",
    "question":
    "Neurodivergence and trauma need not be read only as failures of function; they can be modelled as changes in response grammar.",
-   "number": 10,
+   "number": 11,
    "line": null,
    "folder": "psychiatry-asd",
    "equation": "developmental-weight"},
@@ -114,7 +127,7 @@
    "reader": "The Musicologist",
    "question":
    "Music makes a field audible: rhythm, expectation, memory, and bodily response become one moving pattern.",
-   "number": 8,
+   "number": 12,
    "line": null,
    "folder": "music-arts",
    "equation": "affect-response"},
@@ -126,10 +139,21 @@
    "reader": "The Sociologist",
    "question":
    "Social dynamics can be modelled with propagation language when individual responses couple into group patterns.",
-   "number": 11,
+   "number": 13,
    "line": null,
    "folder": "social-science",
    "equation": "stochastic-update"},
+  {"volume_title":
+   "[T]-Theory: The Fractal Thesis — Volume III: Culture and Society",
+   "volume": 3,
+   "title": "[T]-Theory: Economics",
+   "scope": "the civilisational economic landscape",
+   "reader": "Quantitative Economist",
+   "question": "Markets exchange goods, signals, and affective expectations.",
+   "number": 14,
+   "line": "Nash(G) corresponds to argmin H(e) only for potential games",
+   "folder": "economics",
+   "equation": null},
   {"volume_title":
    "[T]-Theory: The Fractal Thesis — Volume III: Culture and Society",
    "volume": 3,
@@ -138,7 +162,7 @@
    "reader": "Legal Scholar",
    "question":
    "Justice is discussed through morals, rules, and institutions; it can also be modelled as constraints on reachable social states.",
-   "number": 13,
+   "number": 15,
    "line": null,
    "folder": "law",
    "equation": "winding-number"},
@@ -150,21 +174,10 @@
    "reader": "PPE Researcher",
    "question":
    "Philosophy, politics, and economics can be read as different resolutions on coupled valuation and constraint.",
-   "number": 14,
+   "number": 16,
    "line": null,
    "folder": "ppe",
-   "equation": "master-helmholtz"},
-  {"volume_title":
-   "[T]-Theory: The Fractal Thesis — Volume III: Culture and Society",
-   "volume": 3,
-   "title": "[T]-Theory: Economics",
-   "scope": "the civilisational economic landscape",
-   "reader": "Quantitative Economist",
-   "question": "Markets exchange goods, signals, and affective expectations.",
-   "number": 15,
-   "line": "Nash(G) corresponds to argmin H(e) only for potential games",
-   "folder": "economics",
-   "equation": null}],
+   "equation": "master-helmholtz"}],
  "source": "TTLib/Books/Doors.lean",
  "promise":
  "The same question links a guitar string, a felt emotion, a social encounter, and the night sky: if something happens here, what is felt there? [T]-Theory treats that question as a field problem and gives a reader one equation from which to enter the whole programme.",

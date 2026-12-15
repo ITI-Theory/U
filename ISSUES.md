@@ -4118,6 +4118,8 @@ other work.
       Mathematics.
       15 Dec 11:2x the author: "yes" (a new conversation). The first try failed at once: the LOGIN EXPIRED again;
       run `apps/instrument/mother/.venv/Scripts/notebooklm login`, then the three re-checks run.
+      15 Dec 11:3x: logged in; a new conversation started (573ea2df). The cosmos re-check ran (below, ISS-176);
+      Complex Systems and Formal Mathematics next.
 - [ ] (ISS-176, PPE; 14 Dec) ARROW'S THEOREM in TTLib: a clean Lean 4 proof exists (github.com/ChihChengLiang/arrow,
       Apache-2.0, one 17.6 KB file, no sorry). docs/LEAN.md says libraries are imported, never copied; TTLib's closure
       allows only Mathlib, Physlib, std. Choose: (a) a lake dependency, (b) vendor the file with its licence and
@@ -6573,6 +6575,16 @@ new chpater(s) must surely qualify"): the book's new PDF replaces its source, an
 chapters' accuracy against the rest of the book, and whether the last review's findings were dealt with. No bold
 question again; small edits trigger none.
 
+SERIES ORDER (15 Dec 11:2x-11:4x, the author: "yes pls", to Copilot's proposal of 14 Dec): Book 0 The Evolution;
+Volume I: 1 Gateway, 2 Physics, 3 Formal Mathematics, 4 Computer Science, 5 Complex Systems, 6 Geophysics,
+7 Astrophysics and Cosmology; Volume II: 8 Neuroscience, 9 Consciousness (Philosophy), 10 Clinical Psychology,
+11 Psychiatry and ASD; Volume III: 12 Music and Arts, 13 Social Science, 14 Economics, 15 Law, 16 PPE. TTLib
+(Books.Series) holds it; the ids follow the numbers (C2-book-NN renamed in U and Dist; nothing had a DOI); Lulu spines,
+the manifest, the Makefile's DOMAINS, the app's library regenerated. Not renamed: dated history (ISSUES, uat, the
+gallery's room of 8-9 Aug, FIELD-NOTES). FOLLOW-UPS: astro's AnyMap area (OpenCyc roots and an open astronomy
+textbook as authority, its local copy's licence read; sherlock/AnyMap/Areas.lean); the philosophy book's "Book 7"
+(lines ~2579, 2721) names an older draft's numbering, not the series's: to reword.
+
 | Book | Own words (12 Dec) | Stubs | State |
 |---|---|---|---|
 | Geophysics | 30,600 | 0 | READY for the author's reading (12 Dec); C2 judged since (20:4x) |
@@ -6592,7 +6604,54 @@ question again; small edits trigger none.
 | Gateway | 12,800 | 0 | Reading stubs merged (14 Dec); last |
 | Book 0: The Evolution | 2,400 + chronicle | 0 | ADDED (14 Dec 21:4x, the author: "book 0, def."): to the same standard before release (review, tests where it claims, the chat sweep); its length follows the chronicle, not the 30k rule; from Phase Dot, condensed (ISS-133). RENAME first when work starts (14 Dec 23:5x, the author: "when i see evolution...i think of darwin"): paths and IDs `the-evolution` (books/T-Theory/the-evolution/book-the-evolution.md, `ttheory-the-evolution`), Lean `TheEvolution`; title unchanged; touches the Makefile target, chats.py chronicle, ISS-133, the Gateway, the affidavit |
 | Background | 3,200 | 0 | ADDED (14 Dec 21:4x, the author: "background, not nec short primer ... book0 comes from phasedot ... but so does backround ... guitar IR ... thats where the idea came from...so is in evolution...but the guitar fx stuff...in background"): a full book; the chats by concept (ISS-134): Evolution tells where an idea came from (the story), Background teaches its substance (e.g. impulse responses, convolution, guitar FX and cabinet IRs, behind the Green's-function reading); later |
-| Astrophysics and Cosmology | 13,800 (15 Dec 05:41) | 0 | STARTED 15 Dec (books/T-Theory/astrophysics-cosmology, `make -C books/T-Theory astrophysics-cosmology`, standalone until its series place is decided; TTLib.Books.AstrophysicsCosmology): the two bathtubs computed in Lean (Bathtubs); gravity against the grammar level by level; pokes at the largest scale (the author's blue rubber ball; the acoustic ring at the filament level, kernel); Hubble friction (Friction, kernel; why-now; levels switching on, open); the dial checked (Dial: orbital and stellar lengths do not fit their responses, for the author); H-AL review and Sherlock's sweep under way. WAS: ADDED (14 Dec 23:2x, the author: "i found the missing book...only the cosmos", "in for a penny, in for a pound"): the levels no domain book covers (planetary, orbital-system, stellar, compact-object, galactic disc and halo, galaxy-cluster, cosmic-filaments, cosmic-web; the Atlas's stellar-cluster, species-stellar); its spine the author's long-asked diagram, gravity against the grammar level by level (standard equation from Physlib and the Penrose index, the grammar beside it, a verdict each); tests on public data (LIGO ringdowns as spacetime's impulse response, SPARC rotation curves, NANOGrav's background, asteroseismology, the dark sector carried from Physics' Sky's Verdict, the cosmic web); Physics' cosmology chapters stay and are cross-referenced |
+| Astrophysics and Cosmology | 14,800 (15 Dec 05:46) | 0 | BOOK 7, Volume I (15 Dec 11:4x, the author: "yes" to the series order); its booklet, Dist entries (C2-book-07, spine "[T] 7 Cosmos"), the manifest; H-AL re-check 2 clean (11:3x). Tests to 15 Dec: S1-S3, C1-C2, F0-F3 (F0 refuted), X1-X3 (X1 refuted), R1-R2 (refuted), G1-G2 (G1 refuted); proofs: TwoRoles, Native. STARTED 15 Dec (books/T-Theory/astrophysics-cosmology, `make -C books/T-Theory astrophysics-cosmology`; TTLib.Books.AstrophysicsCosmology): the two bathtubs computed in Lean (Bathtubs); gravity against the grammar level by level; pokes at the largest scale (the author's blue rubber ball; the acoustic ring at the filament level, kernel); Hubble friction (Friction, kernel; why-now; levels switching on, open); the dial checked (Dial: orbital and stellar lengths do not fit their responses, for the author); H-AL review and Sherlock's sweep under way. WAS: ADDED (14 Dec 23:2x, the author: "i found the missing book...only the cosmos", "in for a penny, in for a pound"): the levels no domain book covers (planetary, orbital-system, stellar, compact-object, galactic disc and halo, galaxy-cluster, cosmic-filaments, cosmic-web; the Atlas's stellar-cluster, species-stellar); its spine the author's long-asked diagram, gravity against the grammar level by level (standard equation from Physlib and the Penrose index, the grammar beside it, a verdict each); tests on public data (LIGO ringdowns as spacetime's impulse response, SPARC rotation curves, NANOGrav's background, asteroseismology, the dark sector carried from Physics' Sky's Verdict, the cosmic web); Physics' cosmology chapters stay and are cross-referenced |
+- [x] (15 Dec 12:xx, the author) THE DIAL'S ORDER, decided: no swap of 12 and 13. "order was originally by level,
+      but there are a few ... i dont think there is a perfect answer here, and some books are a spectrum, not just
+      one". The dial keeps its order of levels; the books (Series sheets list several levels each) and the cosmos book
+      say the order is the dial's own, not one of length (stellar and orbital overlap at 10^11 m; compact objects span
+      10^3 to 10^10 m).
+- [ ] (15 Dec 12:xx, the author) IDEA, the molecular level (bio/chem), across books: "in adhd, ritalin is king, and
+      that biochemistry. and dopamine.... people dont suddenly jump out of their chairs and do stuff...it needs a
+      chemical chain of reactions..... to actually do stuff ... this paragraph cuts through a load of books, howabout
+      we look at it from the bio/chem angle?". The dial's molecular level, like the cosmos before its book, has few
+      claims (the bathtubs). Shape and rate again: the grammar gives the landscape (an action as a barrier crossed),
+      the chemistry the rate (dopamine's gain; methylphenidate blocks the dopamine transporter). Homes: Psychiatry and
+      ASD (ADHD), Neuroscience (dopamine), Clinical; the chats' "anti-freeze" (ADHD's noise as an escape from wells,
+      June). First H-AL (what the chats said), then a Lean model (a Kramers rate with a dopamine gain) and a
+      registered test (methylphenidate and reaction-time variability, the literature disclosed).
+- [ ] (15 Dec 12:xx, the author) IDEA, pre-verbal trauma and the big bang: in the chats (June, Rosetta Stone: early, it is trauma;
+      later, noise; "trauma is relative") the outcome, as recalled,
+      was "not preverbal-trauma-ish, as its not permanent, so more like ptsd". Now the acoustic ring: laid down while
+      the universe was opaque (before anything could be seen: "pre-verbal"), frozen at decoupling, still in today's
+      galaxies at 147 Mpc: permanent, implicit (statistical, not recallable), shaping all later structure. Does the
+      pre-verbal metaphor now apply? Copilot's reading: its shape fits better than PTSD's; but the ring is universal,
+      so by the author's own rule ("trauma is relative") it is growth, not trauma; a local, non-universal permanent
+      imprint would be the trauma. H-AL asked (15 Dec) for the earlier conclusion; then an interpretive section in the
+      cosmos book's pokes and a pointer in Clinical.
+      H-AL (Me/notebooklm/hal-answers/2026-12-15-preverbal-adhd-chats.md; the mattress quote checked in the June
+      Rosetta chat): the chats split it. Spacetime curvature from a mass is elastic ("dropping a book onto your
+      mattress ... a good mattress at least will recover"): later trauma, PTSD-like. The big bang's early epoch is
+      structural, pre-verbal: "not a book dropped on a mattress - a modification to the density of the foam as the
+      mattress was being manufactured". The acoustic ring is the first measured, permanent early imprint that fits the
+      second reading (the chats' winding-number knot was a speculation). ADHD (same answer): dopamine as the clutch
+      ("the engine is purring, but the clutch won't engage", 12 Aug); ADHD as high temperature, T_eff = 1.8 T0, the
+      anti-freeze (20 May; in Lean, LimbicHopfield.adhd_hotter_than_autism); the rucksack protocol; the volitional
+      source J_user. To check against the files before use.
+- [ ] (15 Dec 11:4x, the author) IDEA, for the books to come, discussed in the chats too: "english boarding school,
+      in my day, had strict discipline, punishment regimes - prefects, corporal punishment (cane) ... good academic
+      results ... when the children leave at 18, with best grades, all they have to choose is a path, and they cant,
+      they havent been taught to that. add autism ... this is just masking for the masses ... you dont have to have
+      asd to be brainwashed for masking ... an angle we can use". Films: Scum (Clarke, 1979), If.... (Anderson, 1968),
+      A Clockwork Orange (Kubrick, 1971), "could be more". Homes: Psychiatry and ASD (masking beyond autism; the
+      camouflaging literature), Clinical (boarding-school syndrome: Schaverien; Duffell's The Making of Them), Law
+      (punishment regimes: the Law volume's sockets and its aversives/masking section), PPE (institutions that train
+      compliance, not choice), Music and Arts (the films). In the grammar: a strong external regulator damps the
+      person's own response; remove it at 18 and there is no internal set point to choose from. First: find the chat
+      threads (`make -C sherlock book-sweep`, H-AL), then decide which book and what a registered test could be.
+- [x] (15 Dec 11:3x, Copilot) H-AL cosmos re-check 2 (new conversation 573ea2df; source 3ca382b8; Me/notebooklm/
+      hal-answers/2026-12-15-cosmos-recheck2-q1.md): plug F, TwoRoles, clusters, ringdown found accurate; the ringdown
+      account fair (the refutation stands, not re-scored); all five earlier fixes confirmed. Its one caution, that
+      c H0/2pi is a parameterisation, not a derived mechanism, the book already concedes. Nothing to fix.
 - [x] (15 Dec 04:21, Copilot) H-AL cosmos re-check (source 8d3d10e2; Me/notebooklm/hal-answers/2026-12-15-cosmos-
       recheck-q1.md), after the author's login. FIXED: the ekpyrotic mechanism (a bulk brane strikes our boundary
       world; the cyclic model's boundary worlds collide); the heterotic structure stated (the interval one of seven

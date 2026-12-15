@@ -37,6 +37,9 @@ def pow10 (n : ℤ) : ℚ := if 0 ≤ n then (10 : ℚ) ^ n.toNat else 1 / (10 :
 /-- The level's recorded length and response, as rationals (`0` if the level were missing). -/
 def len (id : String) : ℚ := ((Levels.extent id).map fun e => pow10 e.lengthLo).getD 0
 def resp (id : String) : ℚ := ((Levels.extent id).map fun e => pow10 e.response).getD 0
+/-- The top of the level's ranges (15 Dec: a response range per level). -/
+def lenHi (id : String) : ℚ := ((Levels.extent id).map fun e => pow10 e.lengthHi).getD 0
+def respHi (id : String) : ℚ := ((Levels.extent id).map fun e => pow10 e.responseHi).getD 0
 
 /-- The Sun's gravitational parameter, m³/s² (IAU 2015 nominal, 1.3271244 × 10^20). -/
 def gmSun : ℚ := 13271244 * 10 ^ 13
@@ -60,6 +63,21 @@ instance (x y : ℚ) : Decidable (withinDecade x y) := by unfold withinDecade; i
 theorem orbital_kepler_agrees :
     resp "orbital-system" ^ 2 * gmSun ≤ 100 * fourPiSqLo * len "orbital-system" ^ 3 ∧
       fourPiSqHi * len "orbital-system" ^ 3 ≤ 100 * resp "orbital-system" ^ 2 * gmSun := by
+  decide +kernel
+
+/-- The orbital range's top: Kepler at the level's largest length lies within a decade of its longest recorded
+response. -/
+theorem orbital_kepler_range :
+    respHi "orbital-system" ^ 2 * gmSun ≤ 100 * fourPiSqLo * lenHi "orbital-system" ^ 3 ∧
+      fourPiSqHi * lenHi "orbital-system" ^ 3 ≤ 100 * respHi "orbital-system" ^ 2 * gmSun := by
+  decide +kernel
+
+/-- The compact range's top: a black hole whose horizon spans the level's largest length rings down for between 5
+and 14 light-crossing times of its horizon (Kerr's fundamental mode from no spin to near-maximal spin; Berti, Cardoso
+and Will 2006), which lies within a decade of the level's longest recorded response. -/
+theorem compact_ringdown_range :
+    withinDecade (5 * lenHi "compact-object" / c) (respHi "compact-object") ∧
+      withinDecade (14 * lenHi "compact-object" / c) (respHi "compact-object") := by
   decide +kernel
 
 /-- The Sun's p-modes peak at `νmax⊙ = 3090 μHz`; at the same mass and temperature `νmax ∝ R⁻²`, so at radius `R` the
@@ -112,6 +130,18 @@ def cAcoustic : Claim where
   statement := 100 * len "cosmic-filaments" ≤ 10 * 14709 * mpc ∧ 14709 * mpc ≤ 10 * 100 * len "cosmic-filaments"
 
 instance : Witness cAcoustic := .of acoustic_at_filaments
+
+def cRanges : Claim where
+  id := "AstrophysicsCosmology.dial-ranges"
+  text := "The response ranges recorded on 15 Dec fit their levels' laws at the top of their lengths: Kepler's period at \
+    10^13 m lies within a decade of 10^10 s, and a black hole whose horizon spans 10^10 m rings for between 5 and 14 \
+    light-crossing times, within a decade of 10^2 s."
+  statement := (respHi "orbital-system" ^ 2 * gmSun ≤ 100 * fourPiSqLo * lenHi "orbital-system" ^ 3 ∧
+      fourPiSqHi * lenHi "orbital-system" ^ 3 ≤ 100 * respHi "orbital-system" ^ 2 * gmSun) ∧
+    (withinDecade (5 * lenHi "compact-object" / c) (respHi "compact-object") ∧
+      withinDecade (14 * lenHi "compact-object" / c) (respHi "compact-object"))
+
+instance : Witness cRanges := .of ⟨orbital_kepler_range, compact_ringdown_range⟩
 
 def cCorrected : Claim where
   id := "AstrophysicsCosmology.dial-corrected"

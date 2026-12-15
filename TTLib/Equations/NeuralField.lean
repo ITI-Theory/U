@@ -28,7 +28,7 @@ def eqCorticalWave : Equation where
     ⟨"\\nabla^{2}", "the Laplacian on the folded sheet", ""⟩, ⟨"S(V_e)", "the firing rate at the soma", ""⟩]
   prose := "Activity spreads over the cortical sheet as a damped wave, driven by where the cells fire (Robinson's \
     neural field): the programme's master equation with the sheet as its space."
-  sources := [.document "C2-book-05"]
+  sources := [.document "C2-book-08"]
 
 def eqDendritic : Equation where
   id := "dendritic-response"
@@ -42,7 +42,7 @@ def eqDendritic : Equation where
     ⟨"\\tau_{ab}", "its delay (half the cortex-thalamus round trip between cortex and thalamus)", ""⟩]
   prose := "Each population smooths its input in time and adds what arrives from the others after their delays: \
     cortex to thalamus and back is the loop whose ringing is the alpha rhythm."
-  sources := [.document "C2-book-05"]
+  sources := [.document "C2-book-08"]
 
 def eqFiring : Equation where
   id := "firing-response"
@@ -54,7 +54,7 @@ def eqFiring : Equation where
     ⟨"\\sigma'", "the spread of thresholds over the population", ""⟩]
   prose := "A population fires more as its potential rises past threshold and saturates: the field's nonlinearity, \
     and where a temperature acts."
-  sources := [.document "C2-book-05"]
+  sources := [.document "C2-book-08"]
 
 def eqLoopSpectrum : Equation where
   id := "loop-spectrum"
@@ -68,7 +68,7 @@ def eqLoopSpectrum : Equation where
     ⟨"t_0", "the cortex-thalamus round trip", ""⟩]
   prose := "Linearised about rest the model is a propagator whose poles are the brain's rhythms; this is the form \
     fitted to the resting EEG in the Neuroscience book (Rowe, Robinson and Rennie)."
-  sources := [.document "C2-book-05"]
+  sources := [.document "C2-book-08"]
 
 def eqMemoryLayer : Equation where
   id := "memory-layer"
@@ -85,7 +85,7 @@ def eqMemoryLayer : Equation where
     coupling acts on the local firing S(u), the parcels' mean, not on the wave field phi_e an EEG sees: through \
     the field it recalls 22 cues in 100, through the firing 74 on 64 parcels (the ideal Hopfield network's own \
     reach there, 72) and 100 of 100 on 256 (ISS-180, steps 3d, 3g, 3h)."
-  sources := [.document "C2-book-05", .document "P13"]
+  sources := [.document "C2-book-08", .document "P13"]
 
 def all : List Equation := [eqCorticalWave, eqDendritic, eqFiring, eqLoopSpectrum, eqMemoryLayer]
 

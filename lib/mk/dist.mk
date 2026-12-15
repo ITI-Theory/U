@@ -6,7 +6,7 @@
 REGISTRY_PAPER_TARGETS := main quantum method synthesis substrate book pov tensor music temporal zsf exp limbic osqft intqft geo gestalt preverbal swarm usf cosconst darkmatter phenomena g2break pathsens sh1 film demo-case lean-appendix omnibus-a4
 REGISTRY_PAPER_ROYAL_TARGETS := omnibus-royal
 REGISTRY_FRACTAL_PREREQUISITES := 
-REGISTRY_FRACTAL_TARGETS := fractal-thesis vol1 vol2 vol3 evolution book-gateway book-physics book-neuroscience book-clinical-psychology book-computer-science book-formal-mathematics book-consciousness book-complex-systems book-music-arts book-geophysics book-social-science book-economics book-law book-ppe book-psychiatry-asd
+REGISTRY_FRACTAL_TARGETS := fractal-thesis vol1 vol2 vol3 evolution book-gateway book-physics book-neuroscience book-clinical-psychology book-computer-science book-formal-mathematics book-consciousness book-complex-systems book-music-arts book-geophysics book-astrophysics-cosmology book-social-science book-economics book-law book-ppe book-psychiatry-asd
 
 .PHONY: dist-papers papers-royal ttheory zenodo zenodo-papers zenodo-ttheory nlm nlm-papers nlm-ttheory lulu stuff dist manifest
 
@@ -62,6 +62,7 @@ ttheory: registry-fractal
 	cp -f $(BOOKS_BLD)/book-complex-systems.pdf                      $(DIST)/papers/book-complex-systems.pdf
 	cp -f $(BOOKS_BLD)/book-music-arts.pdf                           $(DIST)/papers/book-music-arts.pdf
 	cp -f $(BOOKS_BLD)/book-geophysics.pdf                           $(DIST)/papers/book-geophysics.pdf
+	cp -f $(BOOKS_BLD)/book-astrophysics-cosmology.pdf               $(DIST)/papers/book-astrophysics-cosmology.pdf
 	cp -f $(BOOKS_BLD)/book-social-science.pdf                       $(DIST)/papers/book-social-science.pdf
 	cp -f $(BOOKS_BLD)/book-economics.pdf                            $(DIST)/papers/book-economics.pdf
 	cp -f $(BOOKS_BLD)/book-law.pdf                                  $(DIST)/papers/book-law.pdf
@@ -159,6 +160,7 @@ lulu: registry-fractal
 	cp -f $(BOOKS_BLD)/book-complex-systems.pdf                      $(DIST)/lulu/ttheory-book-complex-systems.pdf
 	cp -f $(BOOKS_BLD)/book-music-arts.pdf                           $(DIST)/lulu/ttheory-book-music-arts.pdf
 	cp -f $(BOOKS_BLD)/book-geophysics.pdf                           $(DIST)/lulu/ttheory-book-geophysics.pdf
+	cp -f $(BOOKS_BLD)/book-astrophysics-cosmology.pdf               $(DIST)/lulu/ttheory-book-astrophysics-cosmology.pdf
 	cp -f $(BOOKS_BLD)/book-social-science.pdf                       $(DIST)/lulu/ttheory-book-social-science.pdf
 	cp -f $(BOOKS_BLD)/book-economics.pdf                            $(DIST)/lulu/ttheory-book-economics.pdf
 	cp -f $(BOOKS_BLD)/book-law.pdf                                  $(DIST)/lulu/ttheory-book-law.pdf
@@ -167,11 +169,6 @@ lulu: registry-fractal
 
 stuff: registry-fractal
 	cp -f $(BOOKS_BLD)/booklet-gateway.pdf                           $(DIST)/stuff/ttheory-cheatsheet.pdf
-	$(MAKE) -C lib/images/sticker
-	cp -f lib/images/sticker/tt-sticker-t-theory-org.png               $(DIST)/stuff/t-theory-sticker.png
-	cp -f lib/images/sticker/tt-label-symbol.png                       $(DIST)/stuff/t-theory-label-symbol.png
-	cp -f lib/images/sticker/tt-label-wordmark.png                     $(DIST)/stuff/t-theory-label-wordmark.png
-	cp -f lib/images/sticker/tt-label-strip.png                        $(DIST)/stuff/t-theory-label-strip.png
 
 dist: dist-papers ttheory zenodo nlm lulu stuff nlm-uat
 	$(MAKE) manifest

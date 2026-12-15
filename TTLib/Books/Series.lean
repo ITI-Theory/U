@@ -7,9 +7,9 @@ import TTLib.Concepts.Levels
 import TTLib.Equations
 
 /-!
-# The series: Book 0 to Book 15, its volumes, each book's cheat sheet
+# The series: Book 0 to Book 16, its volumes, each book's cheat sheet
 
-The fractal thesis as a hierarchy: the series holds its books in order (Book 0, The Evolution, then the fifteen
+The fractal thesis as a hierarchy: the series holds its books in order (Book 0, The Evolution, then the sixteen
 domain books); a book belongs to one of the three volumes (or none); a domain book has its cheat sheet, the
 booklet's field notes and its "why". Each sheet places its book on the dial by TTLib's level ids, never by a typed
 number: the author, 10 Dec ("bye bye yaml, hello lean"), after the sheets were found on an older 20-step ladder
@@ -116,7 +116,7 @@ structure Volume where
   deriving Repr
 
 def volumes : List Volume := [
-  ⟨1, "[T]-Theory: The Fractal Thesis — Volume I: Cosmos and Matter", "Gateway · Physics · Mathematics · Complex Systems · Computing · Geophysics"⟩,
+  ⟨1, "[T]-Theory: The Fractal Thesis — Volume I: Cosmos and Matter", "Gateway · Physics · Mathematics · Computing · Complex Systems · Geophysics · Cosmos"⟩,
   ⟨2, "[T]-Theory: The Fractal Thesis — Volume II: Mind and Body", "Neuroscience · Philosophy · Trauma · Rewiring"⟩,
   ⟨3, "[T]-Theory: The Fractal Thesis — Volume III: Culture and Society", "Music and the Arts · Society · Economics · Law · PPE"⟩
 ]
@@ -182,10 +182,10 @@ def physics : Book where
     gap := "Standard physics does not treat first-person experience as an operationally measured field variable."
     solution := "Use the somatic tensor Phi as a proposed modelling field with Lagrangian, propagator, and symmetry terms whose physical interpretation remains open." }
 
-/-- Book 3. -/
+/-- Book 5. -/
 def complexSystems : Book where
-  number := 3
-  id := "C2-book-03"
+  number := 5
+  id := "C2-book-05"
   folder := "complex-systems"
   pdf := "book-complex-systems"
   title := "[T]-Theory: Complex Systems"
@@ -206,10 +206,10 @@ def complexSystems : Book where
     gap := "Complex systems science has many recurring patterns but no settled law tying every case to one field."
     solution := "Use the Zoom Operator and renormalisation flow as a scale-map framework derived within the model assumptions." }
 
-/-- Book 4. -/
+/-- Book 3. -/
 def formalMathematics : Book where
-  number := 4
-  id := "C2-book-04"
+  number := 3
+  id := "C2-book-03"
   folder := "formal-mathematics"
   pdf := "book-formal-mathematics"
   title := "[T]-Theory: Mathematics"
@@ -230,10 +230,10 @@ def formalMathematics : Book where
     gap := "Standard formalisms rarely type experience-like claims by scale, substrate, and response rule."
     solution := "Represent proposed field layers as scale-indexed typed objects, then separate checked structure from interpretive readings of experience." }
 
-/-- Book 5. -/
+/-- Book 8. -/
 def neuroscience : Book where
-  number := 5
-  id := "C2-book-05"
+  number := 8
+  id := "C2-book-08"
   folder := "neuroscience"
   pdf := "book-neuroscience"
   title := "[T]-Theory: Neuroscience"
@@ -254,10 +254,10 @@ def neuroscience : Book where
     gap := "Neuro-instruments measure correlates of experience, not experience as a calibrated field variable."
     solution := "Model limbic dynamics as a Field-Modulated Hopfield Network that couples CEMI-like fields to attractor dynamics as a testable hypothesis." }
 
-/-- Book 6. -/
+/-- Book 9. -/
 def consciousness : Book where
-  number := 6
-  id := "C2-book-06"
+  number := 9
+  id := "C2-book-09"
   folder := "philosophy"
   pdf := "book-consciousness"
   title := "[T]-Theory: Philosophy"
@@ -279,10 +279,10 @@ def consciousness : Book where
     solution := "Separate one question into three: the formal threshold (checked in Lean), the physical threshold (open to measurement), and the intrinsic nature of the field (a Russellian, neutral-monist reading)."
     remark := some "Russell read philosophers as effects of their societies and causes of later ones." }
 
-/-- Book 7. -/
+/-- Book 4. -/
 def computerScience : Book where
-  number := 7
-  id := "C2-book-07"
+  number := 4
+  id := "C2-book-04"
   folder := "computer-science"
   pdf := "book-computer-science"
   title := "[T]-Theory: Computing"
@@ -304,10 +304,10 @@ def computerScience : Book where
     solution := "Use Lean-checked kernels and simulations to formalise proposed affective-state transitions while keeping motivation claims empirical."
     remark := some "AI has had a brain since 1943. Now it has a body." }
 
-/-- Book 8. -/
+/-- Book 12. -/
 def musicArts : Book where
-  number := 8
-  id := "C2-book-08"
+  number := 12
+  id := "C2-book-12"
   folder := "music-arts"
   pdf := "book-music-arts"
   title := "[T]-Theory: Music and the Arts"
@@ -328,10 +328,10 @@ def musicArts : Book where
     gap := "Music psychology often classifies affect more easily than it models transitions through time."
     solution := "Model music as a somatic field perturbation where BRECVEMA mechanisms serve as candidate forcing functions." }
 
-/-- Book 9. -/
+/-- Book 10. -/
 def clinicalPsychology : Book where
-  number := 9
-  id := "C2-book-09"
+  number := 10
+  id := "C2-book-10"
   folder := "clinical-psychology"
   pdf := "book-clinical-psychology"
   title := "[T]-Theory: Trauma"
@@ -352,10 +352,10 @@ def clinicalPsychology : Book where
     gap := "Clinical trauma models often use stuckness as a metaphor without a shared mathematical account of constrained transition."
     solution := "Treat trauma wells and winding numbers as candidate models for constrained recovery paths, not as established clinical mechanisms." }
 
-/-- Book 10. -/
+/-- Book 11. -/
 def psychiatryASD : Book where
-  number := 10
-  id := "C2-book-10"
+  number := 11
+  id := "C2-book-11"
   folder := "psychiatry-asd"
   pdf := "book-psychiatry-asd"
   title := "[T]-Theory: Rewiring"
@@ -376,10 +376,10 @@ def psychiatryASD : Book where
     gap := "Clinical psychiatry uses categories that can miss early developmental structure and individual response dynamics."
     solution := "Model condition-specific operator modifications to test a path from pathology language toward measurable dynamics." }
 
-/-- Book 11. -/
+/-- Book 13. -/
 def socialScience : Book where
-  number := 11
-  id := "C2-book-11"
+  number := 13
+  id := "C2-book-13"
   folder := "social-science"
   pdf := "book-social-science"
   title := "[T]-Theory: Society"
@@ -401,10 +401,10 @@ def socialScience : Book where
     solution := "Use scale-invariant Green-function language for social interaction kernels to test rapport, trust, and propagation as measurable analogues."
     remark := some "The radio reached forty million people. The field reached them all at once." }
 
-/-- Book 12. -/
+/-- Book 6. -/
 def geophysics : Book where
-  number := 12
-  id := "C2-book-12"
+  number := 6
+  id := "C2-book-06"
   folder := "geophysics"
   pdf := "book-geophysics"
   title := "[T]-Theory: Geophysics"
@@ -425,10 +425,35 @@ def geophysics : Book where
     gap := "Geophysics models rupture and memory, but the proposed bridge to somatic field language remains untested."
     solution := "Read the elastodynamic Green's tensor as the programme's propagator, test its claims on public catalogues under pre-registration, and treat barrier crossing as a model of when faults fail, not of how large." }
 
-/-- Book 13. -/
+/-- Book 7. -/
+def astrophysicsCosmology : Book where
+  number := 7
+  id := "C2-book-07"
+  folder := "astrophysics-cosmology"
+  pdf := "book-astrophysics-cosmology"
+  title := "[T]-Theory: Astrophysics and Cosmology"
+  spine := "COSMOS"
+  volume := some 1
+  sheet := some {
+    reader := "Astrophysicist or cosmologist"
+    gid := "Cosmic Response Propagator — gravity's static and ringing response, borrowed and checked level by level"
+    levels := ["planetary", "orbital-system", "stellar", "compact-object", "galactic-disc", "galactic-halo",
+      "galaxy-cluster", "cosmic-filaments", "observable-universe", "cosmic-web"]
+    scope := "planets, stars, black holes, galaxies, clusters and the cosmic web"
+    equation := some "astro-hubble-friction"
+    line := none
+    operator := "The damped master equation with Hubble friction; gravity's Green's function borrowed from general relativity"
+    invariant := "A mode's shape (its quality factor, its slope) is fixed by the physics; its rate is the world's"
+    observable := "Rotation curves, cluster masses, ringdowns, the gravitational-wave background, the dial's own extents"
+    status := "Gravity borrowed; native where physics is already a response problem; the scale from the Hubble rate held on galaxies and failed on clusters."
+    prose := "The levels above the planet, where physics is strongest and the programme had said least. The book sets each level's standard law beside the grammar, checks the dial's own data, and runs registered tests on public data."
+    gap := "The programme claims a dark sector of its own but states no mass for its field and no reason why its budget holds now."
+    solution := "Treat each law as a plug in one socket, judge every plug on the same data under pre-registration, and let the clusters and the galaxies choose." }
+
+/-- Book 15. -/
 def law : Book where
-  number := 13
-  id := "C2-book-13"
+  number := 15
+  id := "C2-book-15"
   folder := "law"
   pdf := "book-law"
   title := "[T]-Theory: Law"
@@ -449,10 +474,10 @@ def law : Book where
     gap := "Legal theory has many accounts of rights and power, but not a settled topological model of their stability."
     solution := "Use topological invariants and winding-number language as an interpretive model for legal constraints and institutional failure." }
 
-/-- Book 14. -/
+/-- Book 16. -/
 def ppe : Book where
-  number := 14
-  id := "C2-book-14"
+  number := 16
+  id := "C2-book-16"
   folder := "ppe"
   pdf := "book-ppe"
   title := "[T]-Theory: PPE"
@@ -473,10 +498,10 @@ def ppe : Book where
     gap := "PPE lacks a single formal bridge connecting subjective well-being, market signals, and institutional rules."
     solution := "Use the Zoom Operator to compare field configurations across individual, dyadic, and national scales as a modelling scaffold." }
 
-/-- Book 15. -/
+/-- Book 14. -/
 def economics : Book where
-  number := 15
-  id := "C2-book-15"
+  number := 14
+  id := "C2-book-14"
   folder := "economics"
   pdf := "book-economics"
   title := "[T]-Theory: Economics"
@@ -499,15 +524,16 @@ def economics : Book where
 
 /-- The series in order. -/
 def books : List Book :=
-  [evolution, gateway, physics, complexSystems, formalMathematics, neuroscience, consciousness, computerScience, musicArts, clinicalPsychology, psychiatryASD, socialScience, geophysics, law, ppe, economics]
+  [evolution, gateway, physics, formalMathematics, computerScience, complexSystems, geophysics, astrophysicsCosmology,
+   neuroscience, consciousness, clinicalPsychology, psychiatryASD, musicArts, socialScience, economics, law, ppe]
 
 /-- The counts the documents cite (`{{Val domain-books}}`, `{{Val volumes}}`, `{{Val atlas-levels}}`), computed here. -/
 def values : List Value := [
-  ⟨"domain-books", (books.filter (·.sheet.isSome)).length, "the fractal thesis's domain books, Book 1 to Book 15"⟩,
+  ⟨"domain-books", (books.filter (·.sheet.isSome)).length, "the fractal thesis's domain books, Book 1 to Book 16"⟩,
   ⟨"volumes", volumes.length, "the fractal thesis's volumes"⟩,
   ⟨"atlas-levels", Levels.atlas.length, "the Field Atlas's levels: the dial's and the ten off it"⟩]
 
-#guard values.map (·.value) == [15, 3, 31]
+#guard values.map (·.value) == [16, 3, 31]
 
 #guard law.sheet.map (·.scale) == some
   "Level 9 Society / City, Regional / Institutional and Civilisational / Solar (the national institutional field)"
@@ -515,7 +541,7 @@ def values : List Value := [
 -- Every G-ID is a name and a term, one dash between them.
 #guard books.all (fun b => b.sheet.all fun s => (s.gid.splitOn " — ").length == 2)
 
-theorem books_numbered : books.map (·.number) = List.range 16 := by decide
+theorem books_numbered : books.map (·.number) = List.range 17 := by decide
 
 theorem spines_distinct : (books.map (·.spine)).Nodup := by decide
 

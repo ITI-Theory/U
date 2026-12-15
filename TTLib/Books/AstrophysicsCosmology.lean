@@ -123,6 +123,7 @@ def ledger : List (List Label × Claim) :=
    ([empiricalResult], Physics.GravityJudge.cMassless),
    ([kernelVerified], Dial.cCorrected),
    ([kernelVerified], Dial.cAgree),
+   ([kernelVerified], Dial.cRanges),
    ([kernelVerified], Dial.cAcoustic),
    ([empiricalResult], Bathtubs.cBathtubs),
    ([kernelVerified], Physics.Slowing.cBounds),

@@ -4,6 +4,7 @@ label: Orbital System
 sector: systemic
 length_scale: 10^11 to 10^13 m  # 15 Dec: was 10^9 m; Kepler's year needs ~10^11 m (AstrophysicsCosmology.Dial)
 response_time: 10^7 s
+response_time_range: 10^7 to 10^10 s  # 15 Dec, the author: a range per level; Kepler's period over the level's lengths (AstrophysicsCosmology.Dial)
 response_time_basis: orbital period (one year)
 substrate: orbital-system graph
 medium: vacuum  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft

@@ -11,7 +11,7 @@ import TTLib.Books.Series
 The author, 12 Dec 2026: the Gateway first ("thats the weird one ... its a gateway"), its frame now and its prose last
 (once the rooms it opens onto are written). The frame is computed, never typed: the promise is the Gateway's own sheet
 (`Series.gateway`), and each door is a domain book's sheet: its reader, its question (the first sentence of the
-sheet's prose), its equation or its tagline, its scope. The walk goes volume by volume, Book 2 to Book 15. A sheet
+sheet's prose), its equation or its tagline, its scope. The walk goes volume by volume, Book 2 to Book 16. A sheet
 changed is a door changed on the next `make ttlib`; the book prints them with `{{Doors}}` (lib/format/ttlib.lua, from
 `gateway-doors.json`).
 -/

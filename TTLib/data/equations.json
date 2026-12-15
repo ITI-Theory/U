@@ -198,7 +198,7 @@
    {"tex": "k",
     "meaning": "the wavenumber of the master equation at that scale",
     "concept": ""}],
-  "sources": [{"document": "C2-book-05"}, {"document": "P11"}],
+  "sources": [{"document": "C2-book-08"}, {"document": "P11"}],
   "prose":
   "Each scale has its own length, the inverse of its wavenumber: the zoom moves $\\ell$ and $k$ together.",
   "name": "The scale's length",
@@ -219,7 +219,7 @@
    {"tex": "T",
     "meaning": "the effective temperature (the noise that drives the field)",
     "concept": ""}],
-  "sources": [{"document": "C2-book-09"}],
+  "sources": [{"document": "C2-book-10"}],
   "prose":
   "Leaving an attractor is exponentially hard in the barrier's height and exponentially easier with noise.",
   "name": "Escape from a basin",
@@ -239,7 +239,7 @@
     "meaning": "the propagator (one step of the response)",
     "concept": ""},
    {"tex": "J", "meaning": "the input at that step", "concept": ""}],
-  "sources": [{"document": "C2-book-07"}],
+  "sources": [{"document": "C2-book-04"}],
   "prose":
   "A system's next state is its propagated present plus what comes in.",
   "name": "One step of a propagator",
@@ -259,7 +259,7 @@
     "meaning": "the memory kernel (how long a past input still acts)",
     "concept": ""},
    {"tex": "J", "meaning": "the source", "concept": ""}],
-  "sources": [{"document": "C2-book-06"}],
+  "sources": [{"document": "C2-book-09"}],
   "prose":
   "The present response sums every past input, each weighted by how far back it lies.",
   "name": "A response with memory",
@@ -282,7 +282,7 @@
     "concept": ""},
    {"tex": "s", "meaning": "the stimulus (a sound or a scene)", "concept": ""},
    {"tex": "*", "meaning": "convolution in time", "concept": ""}],
-  "sources": [{"document": "C2-book-08"}],
+  "sources": [{"document": "C2-book-12"}],
   "prose":
   "What a piece does to a listener is its stimulus convolved with the affect's response.",
   "name": "The affect's response to a stimulus",
@@ -304,7 +304,7 @@
    {"tex": "G_{ij}", "meaning": "the coupling between units", "concept": ""},
    {"tex": "\\theta_i", "meaning": "the unit's threshold", "concept": ""},
    {"tex": "\\sigma", "meaning": "the logistic function", "concept": ""}],
-  "sources": [{"document": "C2-book-11"}],
+  "sources": [{"document": "C2-book-13"}],
   "prose":
   "A unit switches on with a probability set by its coupled neighbours against its own threshold.",
   "name": "A unit's stochastic update",
@@ -323,7 +323,7 @@
    {"tex": "\\theta",
     "meaning": "the phase around a closed loop",
     "concept": ""}],
-  "sources": [{"document": "C2-book-13"}],
+  "sources": [{"document": "C2-book-15"}],
   "prose":
   "How many times a phase turns around a loop: an integer, so it cannot change by small steps.",
   "name": "The winding number",
@@ -349,7 +349,7 @@
     "meaning":
     "the weight of the neurotypical coupling against the modified one",
     "concept": ""}],
-  "sources": [{"document": "C2-book-10"}, {"document": "P1"}],
+  "sources": [{"document": "C2-book-11"}, {"document": "P1"}],
   "prose":
   "The earlier the modification, the more of the coupling it shapes: $W(\\tau_d) = f(\\tau_d)\\,W_0 + (1 - f(\\tau_d))\\,W_{\\mathrm{trauma}}$.",
   "name": "The developmental weight",
@@ -375,7 +375,7 @@
    {"tex": "f_i", "meaning": "the body force", "concept": ""},
    {"tex": "\\lambda", "meaning": "the first Lamé parameter", "concept": ""},
    {"tex": "\\mu", "meaning": "the shear modulus", "concept": ""}],
-  "sources": [{"document": "C2-book-12"}],
+  "sources": [{"document": "C2-book-06"}],
   "prose":
   "Seismic waves in an isotropic elastic medium: its Green's tensor is the seismic propagator.",
   "name": "Linear elastodynamics",
@@ -395,7 +395,7 @@
     "concept": ""},
    {"tex": "W_{ij}", "meaning": "the symmetric coupling", "concept": ""},
    {"tex": "b_i", "meaning": "the unit's bias", "concept": ""}],
-  "sources": [{"document": "C2-book-15"}],
+  "sources": [{"document": "C2-book-14"}],
   "prose":
   "With symmetric weights, asynchronous best responses descend it: a potential game's equilibria are its minima.",
   "name": "The Hopfield energy of binary units",
@@ -415,7 +415,7 @@
    {"tex": "b_i", "meaning": "another", "concept": ""},
    {"tex": "s_{-i}", "meaning": "the other players' strategies", "concept": ""},
    {"tex": "\\Phi", "meaning": "the potential", "concept": ""}],
-  "sources": [{"document": "C2-book-15"}],
+  "sources": [{"document": "C2-book-14"}],
   "prose":
   "Every unilateral change of payoff is the same change of one potential: no move raises a payoff exactly when none raises $\\Phi$.",
   "name": "An exact potential game",
@@ -2475,7 +2475,7 @@
     "concept": ""},
    {"tex": "T_i", "meaning": "its threshold of perception", "concept": ""}],
   "sources":
-  [{"document": "P1"}, {"document": "P7"}, {"document": "C2-book-06"}],
+  [{"document": "P1"}, {"document": "P7"}, {"document": "C2-book-09"}],
   "prose":
   "A feeling is felt when its component of the field crosses its threshold; below it the field still acts.",
   "name": "The threshold of conscious perception",
@@ -2762,7 +2762,7 @@
    {"tex": "P_3", "meaning": "the propagator", "concept": ""},
    {"tex": "L_1", "meaning": "the limbic axis", "concept": ""},
    {"tex": "C_3", "meaning": "the cortex", "concept": ""}],
-  "sources": [{"document": "C2-book-02"}, {"document": "C2-book-06"}],
+  "sources": [{"document": "C2-book-02"}, {"document": "C2-book-09"}],
   "prose": "Four, three, one and three: eleven, built bottom up.",
   "name": "The eleven dimensions by their parts",
   "levels": [],
@@ -2786,7 +2786,7 @@
    {"tex": "V(q)",
     "meaning": "the barrier along the slip path",
     "concept": ""}],
-  "sources": [{"document": "C2-book-12"}],
+  "sources": [{"document": "C2-book-06"}],
   "prose":
   "A fault crosses its barrier the way a particle tunnels: the WKB exponent, read as a model.",
   "name": "The rupture's nucleation as tunnelling",
@@ -2811,7 +2811,7 @@
     "meaning": "the Laplacian on the folded sheet",
     "concept": ""},
    {"tex": "S(V_e)", "meaning": "the firing rate at the soma", "concept": ""}],
-  "sources": [{"document": "C2-book-05"}],
+  "sources": [{"document": "C2-book-08"}],
   "prose":
   "Activity spreads over the cortical sheet as a damped wave, driven by where the cells fire (Robinson's neural field): the programme's master equation with the sheet as its space.",
   "name": "The cortical wave",
@@ -2839,7 +2839,7 @@
     "meaning":
     "its delay (half the cortex-thalamus round trip between cortex and thalamus)",
     "concept": ""}],
-  "sources": [{"document": "C2-book-05"}],
+  "sources": [{"document": "C2-book-08"}],
   "prose":
   "Each population smooths its input in time and adds what arrives from the others after their delays: cortex to thalamus and back is the loop whose ringing is the alpha rhythm.",
   "name": "The dendrites' response",
@@ -2859,7 +2859,7 @@
    {"tex": "\\sigma'",
     "meaning": "the spread of thresholds over the population",
     "concept": ""}],
-  "sources": [{"document": "C2-book-05"}],
+  "sources": [{"document": "C2-book-08"}],
   "prose":
   "A population fires more as its potential rises past threshold and saturates: the field's nonlinearity, and where a temperature acts.",
   "name": "Firing from potential",
@@ -2884,7 +2884,7 @@
     "meaning": "the loop gains between cortex (e and i) and thalamus (s and r)",
     "concept": ""},
    {"tex": "t_0", "meaning": "the cortex-thalamus round trip", "concept": ""}],
-  "sources": [{"document": "C2-book-05"}],
+  "sources": [{"document": "C2-book-08"}],
   "prose":
   "Linearised about rest the model is a propagator whose poles are the brain's rhythms; this is the form fitted to the resting EEG in the Neuroscience book (Rowe, Robinson and Rennie).",
   "name": "The cortex-thalamus loop's response",
@@ -2913,7 +2913,7 @@
    {"tex": "N_p",
     "meaning": "the number of patches the patterns span",
     "concept": ""}],
-  "sources": [{"document": "C2-book-05"}, {"document": "P13"}],
+  "sources": [{"document": "C2-book-08"}, {"document": "P13"}],
   "prose":
   "The memories are written into the sheet's own wiring, Hebb's rule laid over the field: a thought is a pattern of activity the wiring holds, and the limbic layer heats and reshapes it. Normalised as Hopfield's, by the patches (corrected 13 Dec from 1/M, which weakened every pattern as more were stored: ISS-180). The coupling acts on the local firing S(u), the parcels' mean, not on the wave field phi_e an EEG sees: through the field it recalls 22 cues in 100, through the firing 74 on 64 parcels (the ideal Hopfield network's own reach there, 72) and 100 of 100 on 256 (ISS-180, steps 3d, 3g, 3h).",
   "name": "The memory layer on the sheet",

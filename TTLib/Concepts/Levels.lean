@@ -46,6 +46,10 @@ structure Extent where
   lengthLo : ℤ
   lengthHi : ℤ
   response : ℤ
+  /-- The longest response time at the level (15 Dec, the author: a range per level): the same as `response` where
+  the level records one time; a range where its objects span decades and its own law ties time to length (the orbital
+  system by Kepler, compact objects by the ringdown, the stellar level by Kepler's giants). -/
+  responseHi : ℤ
   substrate : String
   basis : String
   deriving Repr
@@ -53,47 +57,47 @@ structure Extent where
 /-- Each level's extent, in the dial's order. Translated once from registry/levels (11 Dec); TTLib holds them now, and
 `make ttlib-check` holds the registry's files to them (`TTLib/Tools/LevelsCheck.lean`). -/
 def extents : List (String × Extent) := [
-  ("quantum-foam", ⟨-35, -35, -44, "pre-geometric quantum fluctuations",
+  ("quantum-foam", ⟨-35, -35, -44, -44, "pre-geometric quantum fluctuations",
     "Planck time"⟩),
-  ("string-boundary", ⟨-32, -32, -41, "worldsheet and compactification boundary",
+  ("string-boundary", ⟨-32, -32, -41, -41, "worldsheet and compactification boundary",
     "light-crossing time of the string scale"⟩),
-  ("nuclear", ⟨-15, -15, -23, "quark, gluon, and hadron system",
+  ("nuclear", ⟨-15, -15, -23, -23, "quark, gluon, and hadron system",
     "strong-interaction time scale"⟩),
-  ("atomic", ⟨-10, -10, -16, "electron cloud and atomic orbital",
+  ("atomic", ⟨-10, -10, -16, -16, "electron cloud and atomic orbital",
     "electron orbital period (attoseconds)"⟩),
-  ("molecular", ⟨-9, -9, -13, "chemical bond and molecular conformation",
+  ("molecular", ⟨-9, -9, -13, -13, "chemical bond and molecular conformation",
     "bond vibration period (tens of femtoseconds)"⟩),
-  ("cellular-synaptic", ⟨-6, -6, -3, "membrane, ion channel, and synapse",
+  ("cellular-synaptic", ⟨-6, -6, -3, -3, "membrane, ion channel, and synapse",
     "action potential and synaptic transmission"⟩),
-  ("whole-brain-cemi", ⟨-1, -1, -1, "whole-brain neural and electromagnetic field",
+  ("whole-brain-cemi", ⟨-1, -1, -1, -1, "whole-brain neural and electromagnetic field",
     "large-scale cortical integration (hundreds of milliseconds)"⟩),
-  ("human-vertebrate", ⟨0, 0, 1, "biotensegrity body, nervous system, and cortex",
+  ("human-vertebrate", ⟨0, 0, 1, 1, "biotensegrity body, nervous system, and cortex",
     "bodily affective response (seconds to minutes)"⟩),
-  ("animal-swarm", ⟨0, 2, 0, "agents, animal flock, or active-matter swarm",
+  ("animal-swarm", ⟨0, 2, 0, 0, "agents, animal flock, or active-matter swarm",
     "turning wave crossing a flock or school"⟩),
-  ("society-city", ⟨3, 3, 6, "urban infrastructure and social network",
+  ("society-city", ⟨3, 3, 6, 6, "urban infrastructure and social network",
     "spread of behaviour through a city (weeks)"⟩),
-  ("geological", ⟨5, 5, 13, "tectonic plates and fault systems",
+  ("geological", ⟨5, 5, 13, 13, "tectonic plates and fault systems",
     "tectonic deformation (around a million years)"⟩),
-  ("planetary", ⟨6, 6, 3, "planetary interior, atmosphere, and magnetic system",
+  ("planetary", ⟨6, 6, 3, 3, "planetary interior, atmosphere, and magnetic system",
     "Earth free-oscillation period (0S2, about 54 minutes)"⟩),
-  ("orbital-system", ⟨11, 13, 7, "orbital-system graph",
+  ("orbital-system", ⟨11, 13, 7, 10, "orbital-system graph",
     "orbital period (one year)"⟩),
-  ("stellar", ⟨9, 11, 2, "stellar field",
+  ("stellar", ⟨9, 11, 2, 5, "stellar field",
     "solar p-mode oscillation (about five minutes)"⟩),
-  ("compact-object", ⟨3, 10, -3, "compact object boundary",
+  ("compact-object", ⟨3, 10, -3, 2, "compact object boundary",
     "neutron-star spin or black-hole ringdown (milliseconds)"⟩),
-  ("galactic-disc", ⟨20, 20, 16, "galaxy, gas, stars, and halo",
+  ("galactic-disc", ⟨20, 20, 16, 16, "galaxy, gas, stars, and halo",
     "galactic rotation period (about 230 million years)"⟩),
-  ("galactic-halo", ⟨22, 22, 17, "galactic halo mass distribution",
+  ("galactic-halo", ⟨22, 22, 17, 17, "galactic halo mass distribution",
     "halo dynamical time (billions of years)"⟩),
-  ("galaxy-cluster", ⟨23, 23, 17, "galaxy cluster",
+  ("galaxy-cluster", ⟨23, 23, 17, 17, "galaxy cluster",
     "cluster crossing time (around a billion years)"⟩),
-  ("cosmic-filaments", ⟨24, 24, 17, "cosmic filaments",
+  ("cosmic-filaments", ⟨24, 24, 17, 17, "cosmic filaments",
     "structure growth time (billions of years)"⟩),
-  ("observable-universe", ⟨26, 26, 17, "cosmic web, clusters, voids, and metric",
+  ("observable-universe", ⟨26, 26, 17, 17, "cosmic web, clusters, voids, and metric",
     "Hubble time (1/H0, about 14.5 billion years)"⟩),
-  ("cosmic-web", ⟨26, 26, 17, "full cosmological boundary",
+  ("cosmic-web", ⟨26, 26, 17, 17, "full cosmological boundary",
     "Hubble time"⟩)
 ]
 
@@ -102,6 +106,9 @@ theorem extents_order : extents.map (·.1) = order := by decide
 
 /-- Every length range runs upward. -/
 theorem extents_ranges : extents.all (fun (_, e) => decide (e.lengthLo ≤ e.lengthHi)) = true := by decide
+
+/-- Every response range runs upward. -/
+theorem extents_response_ranges : extents.all (fun (_, e) => decide (e.response ≤ e.responseHi)) = true := by decide
 
 /-- A level's extent. -/
 def extent (id : String) : Option Extent := (extents.find? (·.1 == id)).map (·.2)
@@ -122,7 +129,7 @@ def toJson : Json :=
     let str := fun (f : Extent → String) => Json.str ((e.map f).getD "")
     Json.mkObj [("id", Json.str id), ("coordinate", Json.num σ), ("code", Json.str ((p.map (·.code)).getD "")),
       ("name", Json.str ((p.map (·.name)).getD "")), ("length_lo", int (·.lengthLo)), ("length_hi", int (·.lengthHi)),
-      ("response", int (·.response)), ("substrate", str (·.substrate)), ("basis", str (·.basis))]).toArray
+      ("response", int (·.response)), ("response_hi", int (·.responseHi)), ("substrate", str (·.substrate)), ("basis", str (·.basis))]).toArray
 
 /-- A level of the Field Atlas that is not on the dial: its id, code, name and extent. The Atlas reads 31 levels (the
 dial's 21 and these 10, registry/levels); the books' zoom strips use them (the fractal manifest, ISS-083). -/
@@ -136,25 +143,25 @@ structure AtlasLevel where
 /-- The Atlas's ten levels off the dial. Translated once from registry/levels (11 Dec); `make ttlib-check` holds the
 registry's files to them. -/
 def atlasOnly : List AtlasLevel := [
-  ⟨"bird", "BD", "Bird", ⟨0, 0, -1, "avian body",
+  ⟨"bird", "BD", "Bird", ⟨0, 0, -1, -1, "avian body",
     "avian reaction time"⟩⟩,
-  ⟨"civilisational-solar", "CV", "Civilisational / Solar", ⟨6, 11, 10, "large social systems or orbital systems",
+  ⟨"civilisational-solar", "CV", "Civilisational / Solar", ⟨6, 11, 10, 10, "large social systems or orbital systems",
     "civilisational change (centuries)"⟩⟩,
-  ⟨"colony-roost", "CR", "Colony / Roost", ⟨3, 3, 5, "avian colony or roost network",
+  ⟨"colony-roost", "CR", "Colony / Roost", ⟨3, 3, 5, 5, "avian colony or roost network",
     "daily roosting cycle"⟩⟩,
-  ⟨"dyad", "DY", "Dyad", ⟨1, 1, 2, "two coupled organisms",
+  ⟨"dyad", "DY", "Dyad", ⟨1, 1, 2, 2, "two coupled organisms",
     "interpersonal coupling over a conversation"⟩⟩,
-  ⟨"flock", "FL", "Flock", ⟨0, 1, 0, "avian flock",
+  ⟨"flock", "FL", "Flock", ⟨0, 1, 0, 0, "avian flock",
     "turning wave crossing a flock"⟩⟩,
-  ⟨"human-group", "HG", "Small Group / Crowd / Assembly", ⟨1, 3, 3, "families, teams, audiences, ensembles, crowds, and ritual assemblies",
+  ⟨"human-group", "HG", "Small Group / Crowd / Assembly", ⟨1, 3, 3, 3, "families, teams, audiences, ensembles, crowds, and ritual assemblies",
     "group response, from a crowd wave in seconds to a meeting or ritual over hours"⟩⟩,
-  ⟨"local-circuit", "LC", "Local Circuit", ⟨-3, -1, -2, "axon, local circuit, and cortical column",
+  ⟨"local-circuit", "LC", "Local Circuit", ⟨-3, -1, -2, -2, "axon, local circuit, and cortical column",
     "gamma to beta oscillation period"⟩⟩,
-  ⟨"regional-institutional", "RI", "Regional / Institutional", ⟨4, 5, 8, "regional geography and institutional constraints",
+  ⟨"regional-institutional", "RI", "Regional / Institutional", ⟨4, 5, 8, 8, "regional geography and institutional constraints",
     "institutional change (years)"⟩⟩,
-  ⟨"species-stellar", "SP", "Species / Stellar", ⟨11, 16, 13, "evolutionary population or stellar neighborhood",
+  ⟨"species-stellar", "SP", "Species / Stellar", ⟨11, 16, 13, 13, "evolutionary population or stellar neighborhood",
     "speciation (around a million years)"⟩⟩,
-  ⟨"stellar-cluster", "SL", "Stellar / Cluster", ⟨16, 23, 13, "stars, stellar neighborhood, and cluster",
+  ⟨"stellar-cluster", "SL", "Stellar / Cluster", ⟨16, 23, 13, 13, "stars, stellar neighborhood, and cluster",
     "cluster crossing time (around a million years)"⟩⟩
 ]
 
@@ -177,7 +184,7 @@ def atlasToJson : Json :=
   let int := fun (n : ℤ) => Json.num (JsonNumber.fromInt n)
   Json.arr (atlasOnly.map fun l => Json.mkObj [("id", Json.str l.id), ("code", Json.str l.code),
     ("name", Json.str l.name), ("length_lo", int l.extent.lengthLo), ("length_hi", int l.extent.lengthHi),
-    ("response", int l.extent.response), ("substrate", Json.str l.extent.substrate),
+    ("response", int l.extent.response), ("response_hi", int l.extent.responseHi), ("substrate", Json.str l.extent.substrate),
     ("basis", Json.str l.extent.basis)]).toArray
 
 end TTLib.Levels

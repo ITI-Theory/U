@@ -1,6 +1,6 @@
 # [T]-Theory: Philosophy
 
-Source for the philosophy volume of the Fractal Thesis (Book 6, *Consciousness*, in
+Source for the philosophy volume of the Fractal Thesis (Book 9, *Consciousness*, in
 `TTLib/Books/Series.lean`): `book-philosophy.md` and `booklet-philosophy.md`. The build
 is described in `../README.md`.
 

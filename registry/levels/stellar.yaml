@@ -4,6 +4,7 @@ label: Stellar
 sector: cosmological
 length_scale: 10^9 to 10^11 m  # 15 Dec: was 10^11 m; five-minute modes belong to a Sun-sized star (AstrophysicsCosmology.Dial)
 response_time: 10^2 s
+response_time_range: 10^2 to 10^5 s  # 15 Dec, the author: a range per level; the Sun's five-minute modes to Kepler's red giants' days (Yu et al. 2018)
 response_time_basis: solar p-mode oscillation (about five minutes)
 substrate: stellar field
 medium: plasma  # ISS-158: the state of matter the vessel moves through here (gas, surface, liquid, solid, plasma, vacuum; particle below the molecule, where no state of matter exists): its movement, displays and craft

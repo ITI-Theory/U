@@ -36,7 +36,7 @@ const RULES = [
       const ch = want && a.chapters?.find(c => c.area === want);
       if (ch) return { read: `the chapters of ${want}`, evidence: ch.list.map(c => `${c.covered ? '✓' : c.classes.length ? '·' : '–'} ${c.title}${c.classes.length ? ` (${c.classes.join(', ')})` : c.shownBy?.length ? '' : ' (no located thing)'}${c.shownBy?.length ? ` · shown by ${c.shownBy.join(', ')}` : ''}`),
         verdict: `${ch.covered} of ${ch.total} chapters covered`, source: 'AnyMap.Areas · the authority\'s chapters (index facts) · NextKB (CC BY 4.0)' };
-      return { read: 'the areas: the fifteen books and life', evidence: a.areas.map(x => `${x.id}: ${x.shown} of ${x.classes} classes${x.chapters ? `, ${a.chapters.find(c => c.area === x.id)?.covered ?? 0} of ${x.chapters} chapters` : ''} · ${x.authority ?? 'no open authority yet'}`),
+      return { read: 'the areas: the books and life', evidence: a.areas.map(x => `${x.id}: ${x.shown} of ${x.classes} classes${x.chapters ? `, ${a.chapters.find(c => c.area === x.id)?.covered ?? 0} of ${x.chapters} chapters` : ''} · ${x.authority ?? 'no open authority yet'}`),
         verdict: 'an area enters with its roots, one open textbook and its chapters; finer is out of scope by rule', source: 'AnyMap.Areas · sherlock/Tools/AnyMap.lean' };
     } },
   { name: 'recipes', test: q => /\b(simulator|recipes?|ingredients?|coral reef|ice cave|deep ocean|forest|desert|volcano|crystal cave)\b/i.test(q),

@@ -58,11 +58,11 @@ theorem others_distinct : (others.map (·.id)).Nodup := by decide
 
 /-- The counts the documents cite. -/
 def values : List Value := [
-  ⟨"thesis-books", Series.books.length, "the Fractal Thesis's books, Book 0 to Book 15"⟩,
+  ⟨"thesis-books", Series.books.length, "the Fractal Thesis's books, Book 0 to Book 16"⟩,
   ⟨"other-books", others.length, "[T]-Theory's books outside the Fractal Thesis (the Atlas, the course, Background, the Gallery)"⟩,
   ⟨"all-books", Series.books.length + others.length, "all of [T]-Theory's books"⟩]
 
-#guard values.map (·.value) == [16, 4, 20]
+#guard values.map (·.value) == [17, 4, 21]
 
 def Work.toJson (w : Work) : Json :=
   let opt := fun (o : Option String) => (o.map Json.str).getD Json.null

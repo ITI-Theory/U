@@ -22,21 +22,21 @@
      "anchor": "eq-zoom-map"
     },
     {
-     "id": "C2-book-03",
+     "id": "C2-book-05",
      "title": "[T]-Theory: Complex Systems",
      "kind": "book",
      "cite": "Val levels",
      "anchor": null
     },
     {
-     "id": "C2-book-04",
+     "id": "C2-book-03",
      "title": "[T]-Theory: Mathematics",
      "kind": "book",
      "cite": "Val levels",
      "anchor": null
     },
     {
-     "id": "C2-book-06",
+     "id": "C2-book-09",
      "title": "[T]-Theory: Philosophy",
      "kind": "book",
      "cite": "Eq master-helmholtz",
@@ -57,7 +57,7 @@
    "keys": [],
    "docs": [
     {
-     "id": "C2-book-06",
+     "id": "C2-book-09",
      "title": "[T]-Theory: Philosophy",
      "kind": "book",
      "cite": "Eq master-helmholtz",
@@ -131,21 +131,21 @@
    "keys": [],
    "docs": [
     {
-     "id": "C2-book-09",
+     "id": "C2-book-10",
      "title": "[T]-Theory: Trauma",
      "kind": "book",
      "cite": "Eq hopfield-energy",
      "anchor": "eq-hopfield-energy"
     },
     {
-     "id": "C2-book-13",
+     "id": "C2-book-15",
      "title": "[T]-Theory: Law",
      "kind": "book",
      "cite": "Eq hopfield-energy",
      "anchor": "eq-hopfield-energy"
     },
     {
-     "id": "C2-book-06",
+     "id": "C2-book-09",
      "title": "[T]-Theory: Philosophy",
      "kind": "book",
      "cite": "Eq kernel-memory",
@@ -184,14 +184,14 @@
      "anchor": null
     },
     {
-     "id": "C2-book-03",
+     "id": "C2-book-05",
      "title": "[T]-Theory: Complex Systems",
      "kind": "book",
      "cite": "Val levels",
      "anchor": null
     },
     {
-     "id": "C2-book-04",
+     "id": "C2-book-03",
      "title": "[T]-Theory: Mathematics",
      "kind": "book",
      "cite": "Val levels",
@@ -205,14 +205,14 @@
    "keys": [],
    "docs": [
     {
-     "id": "C2-book-03",
+     "id": "C2-book-05",
      "title": "[T]-Theory: Complex Systems",
      "kind": "book",
      "cite": "Val levels",
      "anchor": null
     },
     {
-     "id": "C2-book-04",
+     "id": "C2-book-03",
      "title": "[T]-Theory: Mathematics",
      "kind": "book",
      "cite": "Val levels",
@@ -233,14 +233,14 @@
    "keys": [],
    "docs": [
     {
-     "id": "C2-book-03",
+     "id": "C2-book-05",
      "title": "[T]-Theory: Complex Systems",
      "kind": "book",
      "cite": "Val levels",
      "anchor": null
     },
     {
-     "id": "C2-book-04",
+     "id": "C2-book-03",
      "title": "[T]-Theory: Mathematics",
      "kind": "book",
      "cite": "Val levels",

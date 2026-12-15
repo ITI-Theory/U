@@ -29,14 +29,15 @@ else
 GS ?= gs
 endif
 
-DOMAINS := gateway physics complex-systems formal-mathematics \
-           neuroscience consciousness computer-science \
-           music-arts clinical-psychology psychiatry-asd \
-           social-science geophysics law ppe economics
+DOMAINS := gateway physics formal-mathematics computer-science \
+           complex-systems geophysics astrophysics-cosmology \
+           neuroscience consciousness clinical-psychology psychiatry-asd \
+           music-arts social-science economics law ppe
 BOOKLET_DOMAINS := $(subst consciousness,philosophy,$(DOMAINS))
-SOURCE_BOOK_IDS := gateway physics complex-systems formal-mathematics \
-                   neuroscience computer-science music-arts clinical-psychology \
-                   psychiatry-asd social-science geophysics law ppe economics \
+SOURCE_BOOK_IDS := gateway physics formal-mathematics computer-science \
+                   complex-systems geophysics astrophysics-cosmology \
+                   neuroscience clinical-psychology psychiatry-asd \
+                   music-arts social-science economics law ppe \
                    philosophy
 SOURCE_BOOK_PDFS := $(SOURCE_BOOK_IDS:%=$(BLD)/book-%.pdf)
 ALL_BOOKLET_PAGES := $(foreach domain,$(BOOKLET_DOMAINS),$(addprefix $(BLD)/booklet-$(domain)-,$(addsuffix .pdf,1 2 3 4)))
@@ -159,13 +160,8 @@ $(BLD)/book-background.pdf: background/book-background.md defaults/background-pd
 	$(PANDOC) $< --defaults=defaults/background-pdf.yaml --output=$@
 	@echo "Built: $@"
 
-# Astrophysics and Cosmology (ISS-114): the levels above the planet. Built on its own, without a booklet, until its
-# place in the series (number, volume, cheat sheet) is decided.
+# Astrophysics and Cosmology (ISS-114), Book 7 since 15 Dec: built as the other domain books are, with its booklet.
 astrophysics-cosmology: $(BLD)/book-astrophysics-cosmology.pdf
-
-$(BLD)/book-astrophysics-cosmology.pdf: astrophysics-cosmology/book-astrophysics-cosmology.md defaults/book-pdf.yaml $(BOOK_TEX) filters/ttheory-direct.lua ../../lib/format/macros.lua $(PROGRAMME_REFS) | $(BLD)
-	$(PANDOC) $< --defaults=defaults/book-pdf.yaml --toc --output=$@
-	@echo "Built: $@"
 
 # The chronicle is rebuilt when what it reads changes: the chats' affidavits (Me, beside U) and chats.py.
 CHRONICLE_SRC := $(wildcard ../../../../Me/chats/affidavits/*.aff) $(wildcard ../../../../Me/chats/affidavits/phase-dot/*.aff) ../../sherlock/chats.py

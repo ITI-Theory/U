@@ -20,7 +20,7 @@ Outputs are written to `bld/books/` at the repository root.
 
 ## Which books
 
-The series is TTLib's, not this README's: Book 0 to Book 15, their folders, PDF names, volumes and cheat sheets are
+The series is TTLib's, not this README's: Book 0 to Book 16, their folders, PDF names, volumes and cheat sheets are
 `TTLib/Books/Series.lean` (exported to `TTLib/data/books.json`); the other books (the Atlas, the course, Background,
 the Gallery) are `TTLib/Books/Works.lean`. A book's PDF is `book-<pdf>.pdf`, its cheat sheet `booklet-<folder>.pdf`;
 the volumes are `ttheory-vol1.pdf` to `ttheory-vol3.pdf` and `ttheory-omnibus.pdf`. Counts in prose cite TTLib

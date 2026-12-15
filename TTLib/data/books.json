@@ -113,48 +113,6 @@
   "id": "C2-book-02",
   "folder": "physics"},
  {"volume": 1,
-  "title": "[T]-Theory: Complex Systems",
-  "spine": "COMPLEX",
-  "sheet":
-  {"status": "Kernel checks model structure; universality remains empirical.",
-   "solution":
-   "Use the Zoom Operator and renormalisation flow as a scale-map framework derived within the model assumptions.",
-   "scope":
-   "swarms, flocks and colonies, crowds, cities and regions, the Earth and the planet",
-   "scale":
-   "8 levels, from level 8 Animal Swarm to level 11 Planetary (swarms, flocks and colonies, crowds, cities and regions, the Earth and the planet)",
-   "remark": null,
-   "reader": "Network Researcher",
-   "prose":
-   "Complex systems become more legible when many local interactions are read through response kernels. [T]-Theory treats emergence, criticality, and long-range coordination as a proposed shared grammar, not as a proved universal law.",
-   "placement": "8 levels, from level 8 Animal Swarm to level 11 Planetary",
-   "operator": "Functorial Green transformation",
-   "observable":
-   "Kernel-checked theorems, coordination accuracy, and collective criticality",
-   "line": "Gs approximately Gs+1 near a renormalisation fixed point",
-   "levels":
-   ["animal-swarm",
-    "flock",
-    "colony-roost",
-    "human-group",
-    "society-city",
-    "regional-institutional",
-    "geological",
-    "planetary"],
-   "invariant": "Typed proofs preserve declared field constraints",
-   "gid_term":
-   "G invariant under RG flow: a declared response form kept under coarse-graining, not an identity across substrates",
-   "gid_name": "Scale-Invariant Propagator",
-   "gid":
-   "Scale-Invariant Propagator — G invariant under RG flow: a declared response form kept under coarse-graining, not an identity across substrates",
-   "gap":
-   "Complex systems science has many recurring patterns but no settled law tying every case to one field.",
-   "equation": null},
-  "pdf": "book-complex-systems",
-  "number": 3,
-  "id": "C2-book-03",
-  "folder": "complex-systems"},
- {"volume": 1,
   "title": "[T]-Theory: Mathematics",
   "spine": "MATH",
   "sheet":
@@ -214,9 +172,172 @@
    "Standard formalisms rarely type experience-like claims by scale, substrate, and response rule.",
    "equation": null},
   "pdf": "book-formal-mathematics",
+  "number": 3,
+  "id": "C2-book-03",
+  "folder": "formal-mathematics"},
+ {"volume": 1,
+  "title": "[T]-Theory: Computing",
+  "spine": "CS",
+  "sheet":
+  {"status":
+   "Lean checks formal kernels; agent-alignment claims remain empirical.",
+   "solution":
+   "Use Lean-checked kernels and simulations to formalise proposed affective-state transitions while keeping motivation claims empirical.",
+   "scope": "proof kernels, software agents, and multi-agent networks",
+   "scale":
+   "5 levels, from level 5 Cellular / Synaptic to Small Group / Crowd / Assembly (proof kernels, software agents, and multi-agent networks)",
+   "remark": "AI has had a brain since 1943. Now it has a body.",
+   "reader": "Lean 4 Engineer",
+   "prose":
+   "Software, proof, and coordination all depend on how information moves through a structured system. [T]-Theory treats propagators as computational objects: they can be verified in Lean, tested in networks, and used to reason about collective action.",
+   "placement":
+   "5 levels, from level 5 Cellular / Synaptic to Small Group / Crowd / Assembly",
+   "operator": "Verified affective-state transition kernel",
+   "observable":
+   "Kernel-checked theorems, runtime cost, and coordination accuracy",
+   "line": null,
+   "levels":
+   ["cellular-synaptic",
+    "local-circuit",
+    "animal-swarm",
+    "flock",
+    "human-group"],
+   "invariant": "Typed proofs preserve declared constraints inside the model",
+   "gid_term": "computational kernel for agent field dynamics",
+   "gid_name": "Affective State Propagator",
+   "gid":
+   "Affective State Propagator — computational kernel for agent field dynamics",
+   "gap":
+   "Artificial intelligence lacks a settled formal account of valuation and motivation, which leaves alignment partly under-specified.",
+   "equation": "linear-update"},
+  "pdf": "book-computer-science",
   "number": 4,
   "id": "C2-book-04",
-  "folder": "formal-mathematics"},
+  "folder": "computer-science"},
+ {"volume": 1,
+  "title": "[T]-Theory: Complex Systems",
+  "spine": "COMPLEX",
+  "sheet":
+  {"status": "Kernel checks model structure; universality remains empirical.",
+   "solution":
+   "Use the Zoom Operator and renormalisation flow as a scale-map framework derived within the model assumptions.",
+   "scope":
+   "swarms, flocks and colonies, crowds, cities and regions, the Earth and the planet",
+   "scale":
+   "8 levels, from level 8 Animal Swarm to level 11 Planetary (swarms, flocks and colonies, crowds, cities and regions, the Earth and the planet)",
+   "remark": null,
+   "reader": "Network Researcher",
+   "prose":
+   "Complex systems become more legible when many local interactions are read through response kernels. [T]-Theory treats emergence, criticality, and long-range coordination as a proposed shared grammar, not as a proved universal law.",
+   "placement": "8 levels, from level 8 Animal Swarm to level 11 Planetary",
+   "operator": "Functorial Green transformation",
+   "observable":
+   "Kernel-checked theorems, coordination accuracy, and collective criticality",
+   "line": "Gs approximately Gs+1 near a renormalisation fixed point",
+   "levels":
+   ["animal-swarm",
+    "flock",
+    "colony-roost",
+    "human-group",
+    "society-city",
+    "regional-institutional",
+    "geological",
+    "planetary"],
+   "invariant": "Typed proofs preserve declared field constraints",
+   "gid_term":
+   "G invariant under RG flow: a declared response form kept under coarse-graining, not an identity across substrates",
+   "gid_name": "Scale-Invariant Propagator",
+   "gid":
+   "Scale-Invariant Propagator — G invariant under RG flow: a declared response form kept under coarse-graining, not an identity across substrates",
+   "gap":
+   "Complex systems science has many recurring patterns but no settled law tying every case to one field.",
+   "equation": null},
+  "pdf": "book-complex-systems",
+  "number": 5,
+  "id": "C2-book-05",
+  "folder": "complex-systems"},
+ {"volume": 1,
+  "title": "[T]-Theory: Geophysics",
+  "spine": "GEO",
+  "sheet":
+  {"status": "Geological soma is an analogy unless predictions discriminate.",
+   "solution":
+   "Read the elastodynamic Green's tensor as the programme's propagator, test its claims on public catalogues under pre-registration, and treat barrier crossing as a model of when faults fail, not of how large.",
+   "scope": "geological tectonic soma and rock strata memory",
+   "scale":
+   "Level 10 Geological, level 11 Planetary and level 12 Orbital System (geological tectonic soma and rock strata memory)",
+   "remark": null,
+   "reader": "Geophysicist",
+   "prose":
+   "Tectonic memory can be read as a field configuration that conditions future rupture. [T]-Theory uses rock strata and seismic zones as high-scale analogues of stored patterns, not as proven somatic subjects.",
+   "placement":
+   "level 10 Geological, level 11 Planetary and level 12 Orbital System",
+   "operator":
+   "Elastodynamic Green’s tensor (the observed law, Gutenberg-Richter, is a constraint, not derived)",
+   "observable": "Seismic shock distributions and rock-strata correlations",
+   "line":
+   "Gutenberg-Richter b measured, not derived: Switzerland 0.80 to 0.94 by protocol",
+   "levels": ["geological", "planetary", "orbital-system"],
+   "invariant":
+   "Fault geometry can be modelled as storing past rupture constraints",
+   "gid_term": "fault zone memory as field pattern",
+   "gid_name": "Tectonic Memory Propagator",
+   "gid": "Tectonic Memory Propagator — fault zone memory as field pattern",
+   "gap":
+   "Geophysics models rupture and memory, but the proposed bridge to somatic field language remains untested.",
+   "equation": null},
+  "pdf": "book-geophysics",
+  "number": 6,
+  "id": "C2-book-06",
+  "folder": "geophysics"},
+ {"volume": 1,
+  "title": "[T]-Theory: Astrophysics and Cosmology",
+  "spine": "COSMOS",
+  "sheet":
+  {"status":
+   "Gravity borrowed; native where physics is already a response problem; the scale from the Hubble rate held on galaxies and failed on clusters.",
+   "solution":
+   "Treat each law as a plug in one socket, judge every plug on the same data under pre-registration, and let the clusters and the galaxies choose.",
+   "scope":
+   "planets, stars, black holes, galaxies, clusters and the cosmic web",
+   "scale":
+   "10 levels, from level 14 Compact Object to level 20 Cosmic Web (planets, stars, black holes, galaxies, clusters and the cosmic web)",
+   "remark": null,
+   "reader": "Astrophysicist or cosmologist",
+   "prose":
+   "The levels above the planet, where physics is strongest and the programme had said least. The book sets each level's standard law beside the grammar, checks the dial's own data, and runs registered tests on public data.",
+   "placement":
+   "10 levels, from level 14 Compact Object to level 20 Cosmic Web",
+   "operator":
+   "The damped master equation with Hubble friction; gravity's Green's function borrowed from general relativity",
+   "observable":
+   "Rotation curves, cluster masses, ringdowns, the gravitational-wave background, the dial's own extents",
+   "line": null,
+   "levels":
+   ["planetary",
+    "orbital-system",
+    "stellar",
+    "compact-object",
+    "galactic-disc",
+    "galactic-halo",
+    "galaxy-cluster",
+    "cosmic-filaments",
+    "observable-universe",
+    "cosmic-web"],
+   "invariant":
+   "A mode's shape (its quality factor, its slope) is fixed by the physics; its rate is the world's",
+   "gid_term":
+   "gravity's static and ringing response, borrowed and checked level by level",
+   "gid_name": "Cosmic Response Propagator",
+   "gid":
+   "Cosmic Response Propagator — gravity's static and ringing response, borrowed and checked level by level",
+   "gap":
+   "The programme claims a dark sector of its own but states no mass for its field and no reason why its budget holds now.",
+   "equation": "astro-hubble-friction"},
+  "pdf": "book-astrophysics-cosmology",
+  "number": 7,
+  "id": "C2-book-07",
+  "folder": "astrophysics-cosmology"},
  {"volume": 2,
   "title": "[T]-Theory: Neuroscience",
   "spine": "NEURO",
@@ -248,8 +369,8 @@
    "Neuro-instruments measure correlates of experience, not experience as a calibrated field variable.",
    "equation": "scale-length"},
   "pdf": "book-neuroscience",
-  "number": 5,
-  "id": "C2-book-05",
+  "number": 8,
+  "id": "C2-book-08",
   "folder": "neuroscience"},
  {"volume": 2,
   "title": "[T]-Theory: Philosophy",
@@ -290,81 +411,9 @@
    "Physical description gives structure; it is silent on what that structure is like from the inside, and on when a system has a unified point of view.",
    "equation": "memory-convolution"},
   "pdf": "book-consciousness",
-  "number": 6,
-  "id": "C2-book-06",
+  "number": 9,
+  "id": "C2-book-09",
   "folder": "philosophy"},
- {"volume": 1,
-  "title": "[T]-Theory: Computing",
-  "spine": "CS",
-  "sheet":
-  {"status":
-   "Lean checks formal kernels; agent-alignment claims remain empirical.",
-   "solution":
-   "Use Lean-checked kernels and simulations to formalise proposed affective-state transitions while keeping motivation claims empirical.",
-   "scope": "proof kernels, software agents, and multi-agent networks",
-   "scale":
-   "5 levels, from level 5 Cellular / Synaptic to Small Group / Crowd / Assembly (proof kernels, software agents, and multi-agent networks)",
-   "remark": "AI has had a brain since 1943. Now it has a body.",
-   "reader": "Lean 4 Engineer",
-   "prose":
-   "Software, proof, and coordination all depend on how information moves through a structured system. [T]-Theory treats propagators as computational objects: they can be verified in Lean, tested in networks, and used to reason about collective action.",
-   "placement":
-   "5 levels, from level 5 Cellular / Synaptic to Small Group / Crowd / Assembly",
-   "operator": "Verified affective-state transition kernel",
-   "observable":
-   "Kernel-checked theorems, runtime cost, and coordination accuracy",
-   "line": null,
-   "levels":
-   ["cellular-synaptic",
-    "local-circuit",
-    "animal-swarm",
-    "flock",
-    "human-group"],
-   "invariant": "Typed proofs preserve declared constraints inside the model",
-   "gid_term": "computational kernel for agent field dynamics",
-   "gid_name": "Affective State Propagator",
-   "gid":
-   "Affective State Propagator — computational kernel for agent field dynamics",
-   "gap":
-   "Artificial intelligence lacks a settled formal account of valuation and motivation, which leaves alignment partly under-specified.",
-   "equation": "linear-update"},
-  "pdf": "book-computer-science",
-  "number": 7,
-  "id": "C2-book-07",
-  "folder": "computer-science"},
- {"volume": 3,
-  "title": "[T]-Theory: Music and the Arts",
-  "spine": "MUSIC",
-  "sheet":
-  {"status":
-   "Affect dynamics model; replication and calibration remain pending.",
-   "solution":
-   "Model music as a somatic field perturbation where BRECVEMA mechanisms serve as candidate forcing functions.",
-   "scope": "auditory stimulus, bodily response, memory, and affect",
-   "scale":
-   "4 levels, from level 6 Whole Brain / CEMI to Small Group / Crowd / Assembly (auditory stimulus, bodily response, memory, and affect)",
-   "remark": null,
-   "reader": "The Musicologist",
-   "prose":
-   "Music makes a field audible: rhythm, expectation, memory, and bodily response become one moving pattern. [T]-Theory treats art as an instrument for exploring affective propagation, not as decoration added after the science.",
-   "placement":
-   "4 levels, from level 6 Whole Brain / CEMI to Small Group / Crowd / Assembly",
-   "operator": "BRECVEMA impulse-response propagator",
-   "observable": "Timing, bodily entrainment, and physiological response",
-   "line": null,
-   "levels": ["whole-brain-cemi", "human-vertebrate", "dyad", "human-group"],
-   "invariant": "A stimulus couples through multiple affective pathways",
-   "gid_term": "BRECVEMA impulse response to musical stimulus",
-   "gid_name": "Aesthetic Field Perturbation",
-   "gid":
-   "Aesthetic Field Perturbation — BRECVEMA impulse response to musical stimulus",
-   "gap":
-   "Music psychology often classifies affect more easily than it models transitions through time.",
-   "equation": "affect-response"},
-  "pdf": "book-music-arts",
-  "number": 8,
-  "id": "C2-book-08",
-  "folder": "music-arts"},
  {"volume": 2,
   "title": "[T]-Theory: Trauma",
   "spine": "TRAUMA",
@@ -397,8 +446,8 @@
    "Clinical trauma models often use stuckness as a metaphor without a shared mathematical account of constrained transition.",
    "equation": "escape-probability"},
   "pdf": "book-clinical-psychology",
-  "number": 9,
-  "id": "C2-book-09",
+  "number": 10,
+  "id": "C2-book-10",
   "folder": "clinical-psychology"},
  {"volume": 2,
   "title": "[T]-Theory: Rewiring",
@@ -431,9 +480,42 @@
    "Clinical psychiatry uses categories that can miss early developmental structure and individual response dynamics.",
    "equation": "developmental-weight"},
   "pdf": "book-psychiatry-asd",
-  "number": 10,
-  "id": "C2-book-10",
+  "number": 11,
+  "id": "C2-book-11",
   "folder": "psychiatry-asd"},
+ {"volume": 3,
+  "title": "[T]-Theory: Music and the Arts",
+  "spine": "MUSIC",
+  "sheet":
+  {"status":
+   "Affect dynamics model; replication and calibration remain pending.",
+   "solution":
+   "Model music as a somatic field perturbation where BRECVEMA mechanisms serve as candidate forcing functions.",
+   "scope": "auditory stimulus, bodily response, memory, and affect",
+   "scale":
+   "4 levels, from level 6 Whole Brain / CEMI to Small Group / Crowd / Assembly (auditory stimulus, bodily response, memory, and affect)",
+   "remark": null,
+   "reader": "The Musicologist",
+   "prose":
+   "Music makes a field audible: rhythm, expectation, memory, and bodily response become one moving pattern. [T]-Theory treats art as an instrument for exploring affective propagation, not as decoration added after the science.",
+   "placement":
+   "4 levels, from level 6 Whole Brain / CEMI to Small Group / Crowd / Assembly",
+   "operator": "BRECVEMA impulse-response propagator",
+   "observable": "Timing, bodily entrainment, and physiological response",
+   "line": null,
+   "levels": ["whole-brain-cemi", "human-vertebrate", "dyad", "human-group"],
+   "invariant": "A stimulus couples through multiple affective pathways",
+   "gid_term": "BRECVEMA impulse response to musical stimulus",
+   "gid_name": "Aesthetic Field Perturbation",
+   "gid":
+   "Aesthetic Field Perturbation — BRECVEMA impulse response to musical stimulus",
+   "gap":
+   "Music psychology often classifies affect more easily than it models transitions through time.",
+   "equation": "affect-response"},
+  "pdf": "book-music-arts",
+  "number": 12,
+  "id": "C2-book-12",
+  "folder": "music-arts"},
  {"volume": 3,
   "title": "[T]-Theory: Society",
   "spine": "SOC",
@@ -464,43 +546,46 @@
    "Sociology has rich bridges between affect and collective emergence, but no single accepted field formalism for them.",
    "equation": "stochastic-update"},
   "pdf": "book-social-science",
-  "number": 11,
-  "id": "C2-book-11",
+  "number": 13,
+  "id": "C2-book-13",
   "folder": "social-science"},
- {"volume": 1,
-  "title": "[T]-Theory: Geophysics",
-  "spine": "GEO",
+ {"volume": 3,
+  "title": "[T]-Theory: Economics",
+  "spine": "ECON",
   "sheet":
-  {"status": "Geological soma is an analogy unless predictions discriminate.",
+  {"status":
+   "Potential-game link is assumption-bound; market claims remain testable.",
    "solution":
-   "Read the elastodynamic Green's tensor as the programme's propagator, test its claims on public catalogues under pre-registration, and treat barrier crossing as a model of when faults fail, not of how large.",
-   "scope": "geological tectonic soma and rock strata memory",
+   "Compare potential-game Nash equilibria with Hopfield minima and treat crashes as candidate critical transitions under stated assumptions.",
+   "scope": "the civilisational economic landscape",
    "scale":
-   "Level 10 Geological, level 11 Planetary and level 12 Orbital System (geological tectonic soma and rock strata memory)",
+   "4 levels, from Small Group / Crowd / Assembly to Civilisational / Solar (the civilisational economic landscape)",
    "remark": null,
-   "reader": "Geophysicist",
+   "reader": "Quantitative Economist",
    "prose":
-   "Tectonic memory can be read as a field configuration that conditions future rupture. [T]-Theory uses rock strata and seismic zones as high-scale analogues of stored patterns, not as proven somatic subjects.",
+   "Markets exchange goods, signals, and affective expectations. [T]-Theory models economic systems as high-scale fields where prices propagate valuation and stability can be studied as attractor residence.",
    "placement":
-   "level 10 Geological, level 11 Planetary and level 12 Orbital System",
-   "operator":
-   "Elastodynamic Green’s tensor (the observed law, Gutenberg-Richter, is a constraint, not derived)",
-   "observable": "Seismic shock distributions and rock-strata correlations",
-   "line":
-   "Gutenberg-Richter b measured, not derived: Switzerland 0.80 to 0.94 by protocol",
-   "levels": ["geological", "planetary", "orbital-system"],
-   "invariant":
-   "Fault geometry can be modelled as storing past rupture constraints",
-   "gid_term": "fault zone memory as field pattern",
-   "gid_name": "Tectonic Memory Propagator",
-   "gid": "Tectonic Memory Propagator — fault zone memory as field pattern",
+   "4 levels, from Small Group / Crowd / Assembly to Civilisational / Solar",
+   "operator": "Economic attractor operator",
+   "observable":
+   "Systemic risk proximity (xi -> infinity), volatility clusters, and attractor dwell times",
+   "line": "Nash(G) corresponds to argmin H(e) only for potential games",
+   "levels":
+   ["human-group",
+    "society-city",
+    "regional-institutional",
+    "civilisational-solar"],
+   "invariant": "Valuation signals may preserve structure across trades",
+   "gid_term": "G as the transmission of valuation",
+   "gid_name": "The Market Propagator",
+   "gid": "The Market Propagator — G as the transmission of valuation",
    "gap":
-   "Geophysics models rupture and memory, but the proposed bridge to somatic field language remains untested.",
+   "Some economic models idealize rational agency and under-model panic, exuberance, and herd behavior.",
    "equation": null},
-  "pdf": "book-geophysics",
-  "number": 12,
-  "id": "C2-book-12",
-  "folder": "geophysics"},
+  "pdf": "book-economics",
+  "number": 14,
+  "id": "C2-book-14",
+  "folder": "economics"},
  {"volume": 3,
   "title": "[T]-Theory: Law",
   "spine": "LAW",
@@ -533,8 +618,8 @@
    "Legal theory has many accounts of rights and power, but not a settled topological model of their stability.",
    "equation": "winding-number"},
   "pdf": "book-law",
-  "number": 13,
-  "id": "C2-book-13",
+  "number": 15,
+  "id": "C2-book-15",
   "folder": "law"},
  {"volume": 3,
   "title": "[T]-Theory: PPE",
@@ -570,43 +655,6 @@
    "PPE lacks a single formal bridge connecting subjective well-being, market signals, and institutional rules.",
    "equation": "master-helmholtz"},
   "pdf": "book-ppe",
-  "number": 14,
-  "id": "C2-book-14",
-  "folder": "ppe"},
- {"volume": 3,
-  "title": "[T]-Theory: Economics",
-  "spine": "ECON",
-  "sheet":
-  {"status":
-   "Potential-game link is assumption-bound; market claims remain testable.",
-   "solution":
-   "Compare potential-game Nash equilibria with Hopfield minima and treat crashes as candidate critical transitions under stated assumptions.",
-   "scope": "the civilisational economic landscape",
-   "scale":
-   "4 levels, from Small Group / Crowd / Assembly to Civilisational / Solar (the civilisational economic landscape)",
-   "remark": null,
-   "reader": "Quantitative Economist",
-   "prose":
-   "Markets exchange goods, signals, and affective expectations. [T]-Theory models economic systems as high-scale fields where prices propagate valuation and stability can be studied as attractor residence.",
-   "placement":
-   "4 levels, from Small Group / Crowd / Assembly to Civilisational / Solar",
-   "operator": "Economic attractor operator",
-   "observable":
-   "Systemic risk proximity (xi -> infinity), volatility clusters, and attractor dwell times",
-   "line": "Nash(G) corresponds to argmin H(e) only for potential games",
-   "levels":
-   ["human-group",
-    "society-city",
-    "regional-institutional",
-    "civilisational-solar"],
-   "invariant": "Valuation signals may preserve structure across trades",
-   "gid_term": "G as the transmission of valuation",
-   "gid_name": "The Market Propagator",
-   "gid": "The Market Propagator — G as the transmission of valuation",
-   "gap":
-   "Some economic models idealize rational agency and under-model panic, exuberance, and herd behavior.",
-   "equation": null},
-  "pdf": "book-economics",
-  "number": 15,
-  "id": "C2-book-15",
-  "folder": "economics"}]
+  "number": 16,
+  "id": "C2-book-16",
+  "folder": "ppe"}]

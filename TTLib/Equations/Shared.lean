@@ -34,7 +34,7 @@ def eqConsciousThreshold : Equation where
   symbols := [⟨"\\mathbf{E}_i(t)", "the field's i-th emotional component at time t", ""⟩,
     ⟨"T_i", "its threshold of perception", ""⟩]
   prose := "A feeling is felt when its component of the field crosses its threshold; below it the field still acts."
-  sources := [.document "P1", .document "P7", .document "C2-book-06"]
+  sources := [.document "P1", .document "P7", .document "C2-book-09"]
   lean := [``TTLib.Papers.P1.Perceived]
 
 def eqBodyNeural : Equation where
@@ -186,7 +186,7 @@ def eqElevenParts : Equation where
   symbols := [⟨"M_4", "spacetime", ""⟩, ⟨"P_3", "the propagator", ""⟩, ⟨"L_1", "the limbic axis", ""⟩,
     ⟨"C_3", "the cortex", ""⟩]
   prose := "Four, three, one and three: eleven, built bottom up."
-  sources := [.document "C2-book-02", .document "C2-book-06"]
+  sources := [.document "C2-book-02", .document "C2-book-09"]
   lean := [``SomaField.MTheory.MTheory11D]
 
 def eqNucleation : Equation where
@@ -198,7 +198,7 @@ def eqNucleation : Equation where
   symbols := [⟨"P_\\text{nucl}", "the probability that a rupture nucleates", ""⟩,
     ⟨"\\hbar_\\text{geo}", "the fault's effective noise scale", ""⟩, ⟨"V(q)", "the barrier along the slip path", ""⟩]
   prose := "A fault crosses its barrier the way a particle tunnels: the WKB exponent, read as a model."
-  sources := [.document "C2-book-12"]
+  sources := [.document "C2-book-06"]
   difference := .reinterpretation
 
 def all : List Equation := [eqConsciousThreshold, eqBodyNeural, eqGradientFlow, eqKramers, eqTimeEvolution,

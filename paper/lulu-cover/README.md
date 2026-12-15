@@ -39,7 +39,7 @@ The same identifier covers the complete Lulu set:
 - `03-ttheory-vol1-cosmos-matter`
 - `04-ttheory-vol2-mind-body`
 - `05-ttheory-vol3-culture-society`
-- `ttheory-book-*` for all 15 domain books
+- `ttheory-book-*` for all 16 domain books
 
 ## Configuration contract
 
