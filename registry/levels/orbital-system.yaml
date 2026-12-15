@@ -2,7 +2,7 @@ id: orbital-system
 code: OS  # the level's two letters (ISS-160): a place's code begins with them
 label: Orbital System
 sector: systemic
-length_scale: 10^9 m
+length_scale: 10^11 to 10^13 m  # 15 Dec: was 10^9 m; Kepler's year needs ~10^11 m (AstrophysicsCosmology.Dial)
 response_time: 10^7 s
 response_time_basis: orbital period (one year)
 substrate: orbital-system graph

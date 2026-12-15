@@ -14,11 +14,11 @@ Each level's extent (`TTLib.Levels.extents`) gives a length `10^L` metres and a 
 cosmic end each level has a law tying the two, so the pair can be checked against it. The lengths and times are read
 from `Levels.extent`, never typed; the constants are standard and cited in the book.
 
-* Orbital system: Kepler, `T² GM⊙ = 4π² a³`. At the recorded length (`10^9` m) a solar-mass orbit takes less than
-  a hundredth of the recorded response (a year): `orbital_kepler_fails`.
-* Stellar: the dynamical time `t² = R³ / GM⊙` (a star's p-modes are a few times shorter). At the recorded length
-  (`10^11` m) it exceeds the recorded response (five minutes, `10^2` s) more than a thousandfold:
-  `stellar_dynamical_fails`.
+* Orbital system: Kepler, `T² GM⊙ = 4π² a³`, within a decade of the recorded year (`orbital_kepler_agrees`).
+* Stellar: the peak oscillation period scales as `R²` at fixed mass and temperature (`νmax ∝ g`); within a decade of
+  the recorded five minutes (`stellar_numax_agrees`).
+* The correction's record: at the old extents (`10^9` m, `10^11` m) both missed by more than a hundredfold
+  (`old_extents_failed`), found by this check on 15 Dec and corrected in `TTLib.Levels`.
 * Galactic disc: one rotation `T = 2πR / v` at `v = 230` km/s lies within a decade of the recorded response.
 * Galaxy cluster: the crossing time `R / σ` at `σ = 1000` km/s lies within a decade of the recorded response.
 * Observable universe: the Hubble length `c/H₀` and time `1/H₀` (`H₀ = 67.4` km/s/Mpc) lie within a decade of the
@@ -55,22 +55,31 @@ def withinDecade (x y : ℚ) : Prop := y / 10 ≤ x ∧ x ≤ 10 * y
 
 instance (x y : ℚ) : Decidable (withinDecade x y) := by unfold withinDecade; infer_instance
 
-/-- Kepler at the recorded orbital length: the period is less than a hundredth of the recorded response,
-`(100 T_kepler)² < T_rec²`, i.e. `10^4 · 4π² a³ < T_rec² · GM⊙` (with 4π² bounded above). -/
-theorem orbital_kepler_fails :
-    10 ^ 4 * fourPiSqHi * len "orbital-system" ^ 3 < resp "orbital-system" ^ 2 * gmSun := by
+/-- Kepler at the recorded orbital length: a solar-mass orbit there takes within a decade of the recorded response
+(a year), `T_rec² GM⊙ / 100 ≤ 4π² a³` and `4π² a³ ≤ 100 T_rec² GM⊙` (4π² bounded either side). -/
+theorem orbital_kepler_agrees :
+    resp "orbital-system" ^ 2 * gmSun ≤ 100 * fourPiSqLo * len "orbital-system" ^ 3 ∧
+      fourPiSqHi * len "orbital-system" ^ 3 ≤ 100 * resp "orbital-system" ^ 2 * gmSun := by
   decide +kernel
 
-/-- The length a one-year orbit about one solar mass implies, `a³ = GM⊙ T² / 4π²`, is more than fifty times the
-recorded `10^9` m: `(50 · 10^9)³ · 4π² < GM⊙ · T²`. -/
-theorem orbital_length_implied :
-    50 ^ 3 * len "orbital-system" ^ 3 * fourPiSqHi < gmSun * resp "orbital-system" ^ 2 := by
+/-- The Sun's p-modes peak at `νmax⊙ = 3090 μHz`; at the same mass and temperature `νmax ∝ R⁻²`, so at radius `R` the
+peak period is `(R/R⊙)² / νmax⊙`, with `R⊙ = 6.957 × 10⁸ m` (IAU 2015 nominal). -/
+def rSun : ℚ := 6957 * 10 ^ 5
+def numaxSun : ℚ := 3090 / 10 ^ 6
+
+/-- At the recorded stellar length a solar-mass, solar-temperature star's peak oscillation period lies within a decade
+of the recorded response (five minutes). -/
+theorem stellar_numax_agrees :
+    resp "stellar" / 10 ≤ (len "stellar" / rSun) ^ 2 / numaxSun ∧
+      (len "stellar" / rSun) ^ 2 / numaxSun ≤ 10 * resp "stellar" := by
   decide +kernel
 
-/-- The dynamical time of a solar mass at the recorded stellar length exceeds the recorded response a thousandfold:
-`(1000 · t_rec)² < R³ / GM⊙`. -/
-theorem stellar_dynamical_fails :
-    (1000 * resp "stellar") ^ 2 < len "stellar" ^ 3 / gmSun := by
+/-- The record of the correction (15 Dec): the dial held `10^9` m for the orbital system and `10^11` m for the stellar
+level. At `10^9` m Kepler's period is more than a hundred times shorter than a year; at `10^11` m the peak period is
+more than ten thousand times the recorded response. Both were corrected in `TTLib.Levels.extents`. -/
+theorem old_extents_failed :
+    10 ^ 4 * fourPiSqHi * (10 : ℚ) ^ 27 < (10 : ℚ) ^ 14 * gmSun ∧
+      10000 * resp "stellar" < ((10 : ℚ) ^ 11 / rSun) ^ 2 / numaxSun := by
   decide +kernel
 
 /-- One rotation at the recorded disc length and 230 km/s lies within a decade of the recorded response. -/
@@ -104,15 +113,19 @@ def cAcoustic : Claim where
 
 instance : Witness cAcoustic := .of acoustic_at_filaments
 
-def cMismatch : Claim where
-  id := "AstrophysicsCosmology.dial-mismatch"
-  text := "Two cosmic levels' recorded lengths do not fit their recorded response times by their own physics: at the \
-    orbital system's 10^9 m a solar-mass orbit is more than a hundred times shorter than a year, and at the stellar \
-    level's 10^11 m a solar mass's dynamical time exceeds five minutes a thousandfold."
-  statement := 10 ^ 4 * fourPiSqHi * len "orbital-system" ^ 3 < resp "orbital-system" ^ 2 * gmSun ∧
-    (1000 * resp "stellar") ^ 2 < len "stellar" ^ 3 / gmSun
+def cCorrected : Claim where
+  id := "AstrophysicsCosmology.dial-corrected"
+  text := "The orbital system's and the stellar level's extents, corrected on 15 Dec, fit their own physics: Kepler's \
+    period at 10^11 m and a Sun-like star's peak period at 10^9 m lie within a decade of their recorded responses; at \
+    the old values (10^9 m and 10^11 m) they missed by more than a hundredfold."
+  statement := (resp "orbital-system" ^ 2 * gmSun ≤ 100 * fourPiSqLo * len "orbital-system" ^ 3 ∧
+      fourPiSqHi * len "orbital-system" ^ 3 ≤ 100 * resp "orbital-system" ^ 2 * gmSun) ∧
+    (resp "stellar" / 10 ≤ (len "stellar" / rSun) ^ 2 / numaxSun ∧
+      (len "stellar" / rSun) ^ 2 / numaxSun ≤ 10 * resp "stellar") ∧
+    (10 ^ 4 * fourPiSqHi * (10 : ℚ) ^ 27 < (10 : ℚ) ^ 14 * gmSun ∧
+      10000 * resp "stellar" < ((10 : ℚ) ^ 11 / rSun) ^ 2 / numaxSun)
 
-instance : Witness cMismatch := .of ⟨orbital_kepler_fails, stellar_dynamical_fails⟩
+instance : Witness cCorrected := .of ⟨orbital_kepler_agrees, stellar_numax_agrees, old_extents_failed⟩
 
 def cAgree : Claim where
   id := "AstrophysicsCosmology.dial-agrees"
@@ -126,6 +139,6 @@ def cAgree : Claim where
 
 instance : Witness cAgree := .of ⟨disc_agrees, cluster_agrees, universe_agrees⟩
 
-def claims : List Claim := [cMismatch, cAgree, cAcoustic]
+def claims : List Claim := [cCorrected, cAgree, cAcoustic]
 
 end TTLib.Books.AstrophysicsCosmology.Dial

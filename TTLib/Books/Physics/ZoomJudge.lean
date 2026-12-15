@@ -56,8 +56,8 @@ theorem near_ids : near.map (·.1) = ["quantum-foam", "string-boundary", "compac
 
 theorem near_count : near.length = 4 := by decide
 
-/-- The slope is 2073/770 ≈ 2.692. -/
-theorem slope_eq : slopeNum * 770 = 2073 * slopeDen ∧ 0 < slopeDen := by decide
+/-- The slope is 1038/385 ≈ 2.696 (2073/770 before the orbital and stellar extents were corrected, 15 Dec). -/
+theorem slope_eq : slopeNum * 385 = 1038 * slopeDen ∧ 0 < slopeDen := by decide
 
 theorem atomic_far : ("atomic", 3, (156505 : ℤ)) ∈ distances := by decide
 
@@ -101,10 +101,10 @@ def cZoom : Claim where
   id := "Physics.zoom"
   text := "What holds: only four levels lie within 2 decades of the zoom ladder, the two ends (fixed by construction), \
     the string boundary next to the first and the compact objects (whose range spans seven decades); the dial's \
-    log lengths rise with slope 2073/770 ≈ 2.69 per step, 11.6% below the ladder's; the atomic level is 15.7 decades \
+    log lengths rise with slope 1038/385 ≈ 2.70 per step, 11.5% below the ladder's; the atomic level is 15.7 decades \
     from it."
   statement := near.map (·.1) = ["quantum-foam", "string-boundary", "compact-object", "cosmic-web"] ∧
-    (slopeNum * 770 = 2073 * slopeDen ∧ 0 < slopeDen) ∧ ("atomic", 3, (156505 : ℤ)) ∈ distances
+    (slopeNum * 385 = 1038 * slopeDen ∧ 0 < slopeDen) ∧ ("atomic", 3, (156505 : ℤ)) ∈ distances
 
 instance : Witness cZoom := .of ⟨near_ids, slope_eq, atomic_far⟩
 

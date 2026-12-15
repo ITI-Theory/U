@@ -114,7 +114,7 @@ def cSpine : Claim where
 def ledger : List (List Label × Claim) :=
   [([kernelVerified], Physics.GravityJudge.cNewton),
    ([empiricalResult], Physics.GravityJudge.cMassless),
-   ([kernelVerified], Dial.cMismatch),
+   ([kernelVerified], Dial.cCorrected),
    ([kernelVerified], Dial.cAgree),
    ([kernelVerified], Dial.cAcoustic),
    ([empiricalResult], Bathtubs.cBathtubs),

@@ -2,7 +2,7 @@ id: stellar
 code: ST  # the level's two letters (ISS-160): a place's code begins with them
 label: Stellar
 sector: cosmological
-length_scale: 10^11 m
+length_scale: 10^9 to 10^11 m  # 15 Dec: was 10^11 m; five-minute modes belong to a Sun-sized star (AstrophysicsCosmology.Dial)
 response_time: 10^2 s
 response_time_basis: solar p-mode oscillation (about five minutes)
 substrate: stellar field

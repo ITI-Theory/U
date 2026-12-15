@@ -56,9 +56,10 @@ theorem below_hubble : 13 * characteristicLength 20 < hubbleRadius := by
   norm_num
 
 /-- The exponents `scaleNames` gives, levels 0 to 19 (UniversalSomaticField.lean; the universal model's since
-    11 Dec, each level's smallest length: `TTLib.Papers.P20.Dial` checks them against TTLib's extents). Until
+    11 Dec, each level's smallest length: `TTLib.Papers.P20.Dial` checks them against TTLib's extents; the orbital
+    system's and the stellar level's corrected on 15 Dec, 9 and 11 to 11 and 9). Until
     11 Dec, the dial of 16 Jul: -35, -32, -15, -10, -9, -6, -3, -1, 0, 1, 3, 5, 6, 11, 16, 20, 22, 23, 24, 26. -/
-def namedExp : List Int := [-35, -32, -15, -10, -9, -6, -1, 0, 0, 3, 5, 6, 9, 11, 3, 20, 22, 23, 24, 26]
+def namedExp : List Int := [-35, -32, -15, -10, -9, -6, -1, 0, 0, 3, 5, 6, 11, 9, 3, 20, 22, 23, 24, 26]
 
 /-- The exponents `characteristicLength` gives: 3n - 35. -/
 def lengthExp : List Int := (List.range 20).map fun n => 3 * (n : Int) - 35

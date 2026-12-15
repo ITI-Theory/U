@@ -399,7 +399,7 @@ One property of the line has to be stated before any data are read, because it l
 | Observable universe | {{Level observable-universe}} | $10^{26}$ m | $10^{23.1}$ | 2.9 decades |
 | Cosmic web | {{Level cosmic-web}} | $10^{26}$ m | $10^{26.1}$ | on it |
 
-**Z1 fails**, by a wide margin: the atomic level lies 15.7 decades from the line. **Z3 fails**: four levels of twenty-one lie within two decades, the two ends that are on it by construction, the string boundary one step from the first, and the compact objects, whose recorded range spans seven decades `kernel-verified`. **Z2 fails narrowly.** The dial's lengths do rise with its step, at $2073/770 \approx 2.69$ decades per step, 11.6 per cent below the zoom's 3.05 `kernel-verified`. The average climb is close to the law's; the climb itself is not even.
+**Z1 fails**, by a wide margin: the atomic level lies 15.7 decades from the line. **Z3 fails**: four levels of twenty-one lie within two decades, the two ends that are on it by construction, the string boundary one step from the first, and the compact objects, whose recorded range spans seven decades `kernel-verified`. **Z2 fails narrowly.** The dial's lengths do rise with its step, at $1038/385 \approx 2.70$ decades per step, 11.5 per cent below the zoom's 3.05 `kernel-verified`. (The figures were $2073/770$ and 11.6 per cent until 15 December, when the cosmos book's check found the orbital and stellar levels' lengths inconsistent with their own physics and they were corrected; the verdicts did not change.) The average climb is close to the law's; the climb itself is not even.
 
 The shape of the failure is the finding. Between the string boundary and the nucleus the dial jumps seventeen decades in one step; from the nucleus to the stars it climbs twenty-six decades in eleven steps, about two and a half each; and the compact objects, a branch beside the stars, step back down. A geometric ladder has none of these features. The dial is a list of the places where physics has found structure, and physics has found it unevenly. Between $10^{-32}$ and $10^{-15}$ metres, the range particle physicists call the desert, nothing is known to live at all.
 
@@ -423,7 +423,7 @@ The dial's span survives. Its two ends are the Planck length and the Hubble leng
 |---|---|---|
 | Twenty equal steps between fixed ends have their step fixed by the ends: $\Lambda_Z$ carries nothing beyond $H_0$. | `kernel-verified` | `ZoomJudge.lean` |
 | Z1, Z3 fail: four of the dial's levels lie within two decades of the zoom ladder; the atomic level 15.7 decades from it. | `kernel-verified` | `TTLib.Levels`; `ZoomJudge.lean` |
-| Z2 fails narrowly: the dial's log lengths rise at 2.69 decades per step, 11.6 per cent below 3.05. | `kernel-verified` | `TTLib.Levels`; `ZoomJudge.lean` |
+| Z2 fails narrowly: the dial's log lengths rise at 2.70 decades per step, 11.5 per cent below 3.05. | `kernel-verified` | `TTLib.Levels`; `ZoomJudge.lean` |
 | The Bohr radius $\hbar c/(m_e c^2 \alpha)$ is $5.29\times10^{-11}$ m: a scale set by a coupling. | `kernel-verified` | CODATA 2018; `ZoomJudge.lean` |
 
 # The Zoom Physics Already Has: The Running of $\alpha$
@@ -1098,7 +1098,7 @@ The third decisive document would be a measured perturbation experiment at organ
 | With P-ACT-LB's $\Omega_m$ error, $3/11$ is still more than $3.5\sigma$ from $\Omega_c$ (not registered). | `empirical-result` | ACT DR6; `SkyJudge.lean` |
 | The partition against the sky: $7/22$ agrees with the CMB alone and misses with DESI; $7/11$, $3/11$ and $1/22$ miss; $w=-1$ passes $5\sigma$, not $3\sigma$. | `empirical-result` | ACT DR6, DESI DR2; `SkyJudge.lean` |
 | Twenty equal steps between fixed ends have their step fixed by the ends: $\Lambda_Z$ carries nothing beyond $H_0$. | `kernel-verified` | `ZoomJudge.lean` |
-| The zoom against the dial: four levels within two decades of the ladder; the slope 2.69 decades per step, 11.6 per cent below 3.05. | `kernel-verified` | `TTLib.Levels`; `ZoomJudge.lean` |
+| The zoom against the dial: four levels within two decades of the ladder; the slope 2.70 decades per step, 11.5 per cent below 3.05. | `kernel-verified` | `TTLib.Levels`; `ZoomJudge.lean` |
 | The Bohr radius $\hbar c/(m_e c^2 \alpha)$ is $5.29\times10^{-11}$ m: a scale set by a coupling. | `kernel-verified` | CODATA 2018; `ZoomJudge.lean` |
 | The one-loop running of $\alpha$ solves its flow: the inverse coupling falls linearly in the log of the scale, its slope set by the particles lighter than the scale. | `kernel-verified` | `Running.lean` |
 | The charged leptons' leading-log share of $1/\alpha$'s fall to the Z lies between 4.7 and 4.9, about half of it. | `kernel-verified` | PDG; `Running.lean` |

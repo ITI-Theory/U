@@ -13,8 +13,8 @@ affidavit "ttheory-astrophysics-cosmology" "[T]-Theory: Astrophysics and Cosmolo
     disposition "none"
 
   claim AC2
-    quote "Two levels fail. The orbital system records a length of $10^9$ metres and a response time of one year." lines [207] kind internalCount
-    finding "the dial check names two failing levels: the orbital system and the stellar level"
+    quote "Two levels failed when the check was first run." lines [217] kind internalCount
+    finding "the dial check names two levels that failed at first, the orbital system and the stellar level, both corrected on 15 Dec"
     confirmed label kernelVerified
     template "sum" ["1", "1", "2"]
     disposition "none"

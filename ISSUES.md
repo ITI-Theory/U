@@ -6631,9 +6631,15 @@ question again; small edits trigger none.
       registry/questions/dark-energy-origin.yaml says "within about 7%". The Physics volume's Sky's Verdict since found
       3/11 more than 5 sigma high against ACT's densities and 7/11 missing every dataset (SkyJudge). Per HOWTO ("A
       test's verdict in a room"): the claims' `say` and `tested`, the captions, from the model. Not yet changed.
-- [ ] (15 Dec 02:2x, Copilot) FOR THE AUTHOR: the dial's orbital-system (10^9 m, one year) and stellar (10^11 m, five
+- [x] (15 Dec 02:2x, Copilot; DONE 03:5x, the author: "dials, what the proper fix?": correct the data) FOR THE AUTHOR: the dial's orbital-system (10^9 m, one year) and stellar (10^11 m, five
       minutes) extents fail their own physics (AstrophysicsCosmology.Dial, kernel): a year's orbit needs ~10^11 m, a
       five-minute star ~10^9 m. Swap, correct, or disclose? TTLib/Concepts/Levels.lean is the author's placement.
+      FIXED: orbital-system 10^11 to 10^13 m, stellar 10^9 to 10^11 m (TTLib.Levels.extents, registry/levels/*.yaml,
+      the paper proofs' scaleNames, Sherlock's Fishing.Scales mirror); the dial check passes both (Kepler; the
+      oscillations' peak scaling as R^2) and keeps the record of the old failure; Physics' zoom slope 2073/770 ->
+      1038/385 (11.6% -> 11.5% below the ladder; Z1-Z3 unchanged; prose updated); the bathtubs' thirds unchanged; the
+      spine's two "dial's own extent" rows dropped. Order kept (the dial is by kind as well as size: compact objects
+      already break a strict size order); a swap of positions 12 and 13 would be a separate decision.
 - [ ] (14 Dec 23:2x, the author: "look at penrose equations, and rank them per level...is Penrose a bathtub shape, ie
       small and large?") Yes, at a first look: the Penrose catalogue (registry/catalogues/penrose-road-to-reality.yaml,
       62 key equations over 34 chapters, each chapter's equations shared over its levels) is high at the small end
