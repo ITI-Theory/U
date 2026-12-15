@@ -6648,6 +6648,17 @@ textbook as authority, its local copy's licence read; sherlock/AnyMap/Areas.lean
       the first second's CP violation (P21's open problem). THE APP: the theory atlas's FIRST SECOND route still says
       "timings require review" (the eras' times are standard) and its fourth stop, "atomic response", is
       recombination's (380,000 years), not the first second's: to fix with the app's checks run.
+- [ ] (15 Dec 13:30, the author) IDEA, the method as a model: "although i dont use the usm ... its helping me shape
+      how i think ... the whereamo is more easily grounded, so rather than thinking on a giant bubble, its easy to
+      think in 10 smaller bubbles, so the usm is helping me think about the usf, not because im using it, but because
+      i designed it ... another reason why the 3 US* are ... one -> T-T. also, its an argument for doing this huge
+      project, against normal wisdom of 'one at a time, linear'. in music, we see that in the DAWs ... pro tools is
+      linear (they say), ableton live isnt ... we will need this modelled anyway". The angle: USF (the theory), USM
+      (the machine) and USC (the compiler) as one system whose parts shape each other (designing the machine
+      grounded the theory: ten small bubbles, not one big one); development as parallel tracks, launched and looped
+      (Ableton's session view), not one timeline (an arrangement). To model: the programme's own development as a
+      response system (the chats' timeline, ISS-133's chronicle, the issues' graph); homes The Evolution (Book 0),
+      Computer Science (theories as sockets, USC), the Gateway's method. Ask H-AL what the chats said first.
 - [ ] (15 Dec 11:4x, the author) IDEA, for the books to come, discussed in the chats too: "english boarding school,
       in my day, had strict discipline, punishment regimes - prefects, corporal punishment (cane) ... good academic
       results ... when the children leave at 18, with best grades, all they have to choose is a path, and they cant,

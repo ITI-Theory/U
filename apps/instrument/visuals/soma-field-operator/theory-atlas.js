@@ -157,12 +157,13 @@ export const curatedRoutes = [
   {
     id: 'first-second',
     label: 'FIRST SECOND',
-    scales: [0, 1, 2, 3],
+    scales: [0, 1, 2],
     defaultScale: 0,
     source: `${fieldAtlas}`,
-    purpose: 'A physics-first route through early-time equation regimes. Standard cosmology timings require review before display.',
+    // 15 Dec: the eras' times are registry/eras.yaml's (standard cosmology); the atomic level is recombination's, after the first second
+    purpose: 'A physics-first route through the first second: the eras climb the dial (the cosmos book, The first second).',
     lenses: ['physics', 'response'],
-    annotations: ['sigma 0: Planck boundary', 'sigma 1: worldsheet modes', 'sigma 2: nuclear response', 'sigma 3: atomic response'],
+    annotations: ['sigma 0: the Planck epoch', 'sigma 1: inflation and the electroweak epoch', 'sigma 2: the quark and hadron epochs to neutrino decoupling'],
   },
 ];
 
