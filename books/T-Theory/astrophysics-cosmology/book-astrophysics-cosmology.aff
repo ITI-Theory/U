@@ -2,18 +2,18 @@
 -- Written 15 Dec 2026 with the book's first draft; the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-astrophysics-cosmology" "[T]-Theory: Astrophysics and Cosmology" document "BOOK-astrophysics-cosmology"
-  source "books/T-Theory/astrophysics-cosmology/book-astrophysics-cosmology.md" frozen "e1dd9fcc" blob "9b30439b34331925cbbd25d0136468c6f335e1d2"
+  source "books/T-Theory/astrophysics-cosmology/book-astrophysics-cosmology.md" frozen "0143a682" blob "77d808cb9fc2e6b50b9e3c6dc193ddeb0d68a2b6"
   written "Copilot: 15 Dec 2026, with the first draft (ISS-114)"
 
   claim AC1
-    quote "Three levels pass. At the galactic disc's recorded length one rotation at 230 kilometres a second lies within a decade of the recorded response" lines [100] kind internalCount
+    quote "Three levels pass. At the galactic disc's recorded length one rotation at 230 kilometres a second lies within a decade of the recorded response" lines [142] kind internalCount
     finding "the dial check names three passing levels: the galactic disc, the galaxy cluster and the observable universe"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "3"]
     disposition "none"
 
   claim AC2
-    quote "Two levels fail. The orbital system records a length of $10^9$ metres and a response time of one year." lines [102] kind internalCount
+    quote "Two levels fail. The orbital system records a length of $10^9$ metres and a response time of one year." lines [144] kind internalCount
     finding "the dial check names two failing levels: the orbital system and the stellar level"
     confirmed label kernelVerified
     template "sum" ["1", "1", "2"]
