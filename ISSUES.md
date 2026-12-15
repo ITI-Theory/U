@@ -4110,6 +4110,12 @@ other work.
       `apps/instrument/mother/.venv/Scripts/notebooklm login` (a browser). Waiting on it: H-AL re-checks of Complex
       Systems and Formal Mathematics (both past 30k with new chapters; HOWTO "hal", a re-check is two questions each).
       Expired again 15 Dec 04:1x: also waiting, the Astrophysics and Cosmology re-check (its entry under ISS-176).
+      15 Dec 04:2x the author logged in; the cosmos re-check ran. 15 Dec 05:29: H-AL theory's (HAL-THEORY) conversation
+      is now TOO LARGE (RPC response over 50 MB): no ask can run there. DECIDE: may it start a new conversation
+      (`notebooklm.exe ask -n 73704e65... --new --yes`, which deletes the old conversation in NotebookLM; every answer
+      is already saved in Me/notebooklm/hal-answers)? Waiting on it: the second cosmos re-check (plug F, two roles,
+      clusters, ringdown; the PDF is source 3ca382b8, the prompt in the session's files), Complex Systems, Formal
+      Mathematics.
 - [ ] (ISS-176, PPE; 14 Dec) ARROW'S THEOREM in TTLib: a clean Lean 4 proof exists (github.com/ChihChengLiang/arrow,
       Apache-2.0, one 17.6 KB file, no sorry). docs/LEAN.md says libraries are imported, never copied; TTLib's closure
       allows only Mathlib, Physlib, std. Choose: (a) a lake dependency, (b) vendor the file with its licence and
