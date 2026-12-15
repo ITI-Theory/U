@@ -582,7 +582,7 @@ Running the form over the programme's 24 papers (12 October 2026) produced findi
 
 **The work and the copy.** One exhibit is a conversation: "Did you see the advert?" "Yes, on Tuesday." "I saw it on Thursday." OpenCyc keeps the advert, a work, apart from each showing of it, and taking a showing for the work is a contradiction in its terms. Copyright law draws the same line between the work and its copies or performances: the right attaches to the work, the infringement to a copy or a performance. Two very different traditions of making the world precise arrived at the same distinction `interpretive`.
 
-**Cross-examination.** Sherlock's adversarial mode, which the author called Moriarty, asks of each claim what single fact would collapse it. That is the cross-examiner's question. Its current form is narrow: the ledger asks the programme's proof library whether every theorem a paper cites exists and rests on the axioms the paper says it rests on, and finds seventeen that do not, one of them a theorem that proves nothing but `True` `kernel-verified`.
+**Cross-examination.** Sherlock's adversarial mode, which the author called Moriarty, asks of each claim what single fact would collapse it. That is the cross-examiner's question. Its current form is narrow: the ledger asks the programme's proof library whether every theorem a paper cites exists and rests on the axioms the paper says it rests on, At its first run it found seventeen that did not, one of them a theorem that proved nothing but `True`. At its run of 15 December 2026, after its own resolver was fixed to read the short names the books give their models, it checked 1,353 citations and found twenty-four that disagree with the Lean, none of them a placeholder `kernel-verified`.
 
 ## Precedent and versions
 
@@ -644,7 +644,7 @@ The sharpest limit is the oldest rule of natural justice: no one should be a jud
 |---|---|---|
 | A Sherlock affidavit lists a document's claims with quotes, lines, kinds, verdicts and evidence labels, the document frozen by commit and hash; since December 2026 it is itself checked by Lean, its proofs, quotes and falsifiers included. | `kernel-verified` | the affidavits (`*.aff`); paper SH1 |
 | Over the programme's 24 papers (12 October 2026): 248 claims, 42 problems in 16 papers; twelve are values stated twice differently. | `kernel-verified` | paper SH1 |
-| The ledger finds seventeen cited Lean declarations that disagree with the Lean. | `kernel-verified` | `bld/sherlock/ledger.md` |
+| At its run of 15 December 2026 the ledger checks 1,353 citations of Lean names and finds twenty-four that disagree with the Lean (seventeen at its first run). | `kernel-verified` | `bld/sherlock/ledger.md` |
 | Prior inconsistent statement, hearsay, judicial notice and cross-examination map onto Sherlock's checks. | `interpretive` | This chapter |
 | OpenCyc's work/showing distinction parallels copyright's work/copy distinction. | `interpretive` | This chapter; paper SH1 (Exhibit C) |
 | Sherlock is not a court, and its author is not independent of the programme it checks. | `interpretive` | This chapter; paper SH1 |
