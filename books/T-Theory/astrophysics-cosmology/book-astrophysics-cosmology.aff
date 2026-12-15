@@ -2,25 +2,25 @@
 -- Written 15 Dec 2026 with the book's first draft; the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-astrophysics-cosmology" "[T]-Theory: Astrophysics and Cosmology" document "BOOK-astrophysics-cosmology"
-  source "books/T-Theory/astrophysics-cosmology/book-astrophysics-cosmology.md" frozen "9476d40f" blob "73e1d710df5a0123c47e2bdedc144d1fb31a80a8"
+  source "books/T-Theory/astrophysics-cosmology/book-astrophysics-cosmology.md" frozen "d02a1d45" blob "b058ea6efb80f9e982cb4bce7cd718f51318a5d5"
   written "Copilot: 15 Dec 2026, with the first draft (ISS-114)"
 
   claim AC1
-    quote "Three levels pass. At the galactic disc's recorded length one rotation at 230 kilometres a second lies within a decade of the recorded response" lines [247] kind internalCount
+    quote "Three levels pass. At the galactic disc's recorded length one rotation at 230 kilometres a second lies within a decade of the recorded response" lines [253] kind internalCount
     finding "the dial check names three passing levels: the galactic disc, the galaxy cluster and the observable universe"
     confirmed label kernelVerified
     template "sum" ["1", "1", "1", "3"]
     disposition "none"
 
   claim AC2
-    quote "Two levels failed when the check was first run." lines [267] kind internalCount
+    quote "Two levels failed when the check was first run." lines [273] kind internalCount
     finding "the dial check names two levels that failed at first, the orbital system and the stellar level, both corrected on 15 Dec"
     confirmed label kernelVerified
     template "sum" ["1", "1", "2"]
     disposition "none"
 
   claim AC3
-    quote "The matter share of seven twenty-seconds passed against the cosmic microwave background alone" lines [73] kind crossPaper
+    quote "The matter share of seven twenty-seconds passed against the cosmic microwave background alone" lines [79] kind crossPaper
     finding "the matter share is the dark-matter and baryon fractions of P22 together: 3/11 + 1/22 = 7/22"
     confirmed label kernelVerified
     template "sum" ["3/11", "1/22", "7/22"]
