@@ -6696,6 +6696,22 @@ question again; small edits trigger none.
       0 of 10; short by 1.5-1.9, mean 1.75). X2 HOLDS (plug B 8 of 10; misses A133, MKW4, the least gas). X3 HOLDS.
       Stars, reported not judged: none, A 0 and B 5 (X2 would fail); 0.3, A 1 and B 8. Spine: two cluster rows
       (the scale refuted; the baryon fraction borrowed). Book: "Clusters: where the plugs part company".
+    - RINGDOWN REGISTERED (15 Dec 05:06, Copilot, before any ringdown table is downloaded or read): shape and rate in
+      a black hole's ringing. Data: the LVK GWTC-3 tests of general relativity (arXiv 2112.06861), its ringdown
+      table (pyRing): per event, the fundamental (2,2,0) mode's frequency f and damping time tau, median and 90%
+      bounds, from the fit that leaves them free; the remnant's mass and spin from the full-signal (IMR) analysis.
+      If the table gives only fractional deviations from Kerr (df, dtau), they are used instead, as stated below.
+      Q = pi f tau. Kerr's Q from the remnant spin a: Q = 0.7 + 1.4187 (1 - a)^-0.4990 (Berti, Cardoso and Will
+      2006, as recalled).
+      R1 (risky, the shape): in at least nine events of ten, Kerr's Q at the IMR spin lies within the measured Q's
+      90% bounds (Q's bounds from f's and tau's, taken as independent: the product of the lower bounds and of the
+      upper; disclosed as conservative). With deviations only: zero lies within both df's and dtau's 90% bounds.
+      R2 (shape and rate): across the events, the largest median f is more than twice the smallest, while every
+      median Q lies between 2 and 5 (the rate varies with the world's masses; the shape does not).
+      DISCLOSED, known before: LVK report the ringdown consistent with general relativity in GWTC-3; R1 is
+      therefore expected to hold and tests the grammar's reading as general relativity's; R2 restates the Kerr
+      spectrum's scaling, f proportional to 1/M at fixed spin, in the book's terms. Python moves the table into
+      Lean; Lean judges (RingdownJudge.lean).
 - [ ] (15 Dec 02:1x-02:4x, Copilot) ASTROPHYSICS AND COSMOLOGY, reviewed. H-AL (source 5af717d8; Me/notebooklm/
       hal-answers/2026-12-15-cosmos-q1..q3.md): FIXED the bathtubs' label (kernel-verified over recorded counts is
       `empirical-result`; it was UNBACKED); Hubble friction cannot act on bound systems (the reading concerns a field,
