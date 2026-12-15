@@ -6679,6 +6679,9 @@ question again; small edits trigger none.
       (TEST 965 of 1,321, 73.1%). F2 HOLDS (plug C on TEST: 965, the same). F3 HOLDS, emptily (the cores vanished).
       DISCLOSED: the registration's recalled authors were wrong: PRD 98, 083027 (2018) is Bar, Blas, Blum and
       Sibiryakov (arXiv 1805.00122); Bar, Blum, Eby and Sato is their 2019 sequel. Book: "Rotation curves".
+      (05:4x, description, not registered, Python outside Lean) mean residual log(obs/pred), all and inside 2 kpc, by
+      m22: 0.1 +0.008/+0.090 (too little inner pull), 1 -0.070/-0.153 (the soliton's peak, too much), 300 -0.049/-0.052
+      (plug C's). The book's first wording ("light fields' cores put too much mass") was wrong and is corrected.
     - CLUSTERS REGISTERED (15 Dec 04:53, Copilot, before any cluster table is downloaded or read): the socket on
       clusters of galaxies, where the plugs part company. Data: Vikhlinin et al. 2006 (ApJ 640, 691), Chandra's
       relaxed clusters, from its machine-readable table (VizieR J/ApJ/640/691 via the Harvard mirror; the paper's
