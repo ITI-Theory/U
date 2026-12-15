@@ -17,6 +17,7 @@ import TTLib.Books.AstrophysicsCosmology.PlugFJudge
 import TTLib.Books.AstrophysicsCosmology.TwoRoles
 import TTLib.Books.AstrophysicsCosmology.ClusterJudge
 import TTLib.Books.AstrophysicsCosmology.RingdownJudge
+import TTLib.Books.AstrophysicsCosmology.Native
 import TTLib.Chapters.MTheoryWeb
 
 /-!
@@ -126,6 +127,8 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Physics.Slowing.cBounds),
    ([kernelVerified], Friction.cOscillates),
    ([kernelVerified], TwoRoles.cTwoRoles),
+   ([kernelVerified], Native.cLinewidth),
+   ([kernelVerified], Native.cGrowth),
    ([sourced], cFuzzy),
    ([interpretive], cWhyNow),
    ([openHypothesis], cSwitchOn),

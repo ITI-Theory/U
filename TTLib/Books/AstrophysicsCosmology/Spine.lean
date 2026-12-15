@@ -41,8 +41,8 @@ structure Row where
   deriving Repr
 
 def rows : List Row := [
-  ⟨"planetary", "free oscillations", ["astro-free-oscillation"], ["retarded-green-damped"], .native, [],
-    "the Earth's normal modes are the elastic Green's function's poles (Geophysics)"⟩,
+  ⟨"planetary", "free oscillations", ["astro-free-oscillation"], ["retarded-green-damped"], .native, ["AstrophysicsCosmology.linewidth-is-damping"],
+    "the Earth's normal modes are the elastic Green's function's poles (Geophysics); each peak's width is its damping"⟩,
   ⟨"orbital-system", "the static pull", ["astro-poisson", "astro-kepler-third"], ["master-screened"],
     .native, ["Physics.gravity-newton"],
     "with no mass the static response is Newton's 1/r; G and the sign are inputs"⟩,
@@ -50,8 +50,8 @@ def rows : List Row := [
     ["Physics.g1-orbits", "Physics.g2-graviton", "Physics.gravity-massless"],
     "with the zoom's k as its mass, gravity would end at about sixty metres"⟩,
   ⟨"stellar", "structure", ["astro-hydrostatic"], [], .borrowed, [], "a balance, not a response"⟩,
-  ⟨"stellar", "oscillations", ["astro-acoustic-cavity"], ["master-helmholtz"], .native, [],
-    "the p-modes are the acoustic cavity's normal modes"⟩,
+  ⟨"stellar", "oscillations", ["astro-acoustic-cavity"], ["master-helmholtz"], .native, ["AstrophysicsCosmology.linewidth-is-damping"],
+    "the p-modes are the acoustic cavity's normal modes; a mode's linewidth is its damping, exactly"⟩,
   ⟨"compact-object", "the ringdown", ["astro-ringdown"], ["retarded-green-damped"], .native,
     ["AstrophysicsCosmology.ringdown-poles", "AstrophysicsCosmology.ringdown-four-of-five"],
     "the quasinormal modes are the perturbation Green's function's poles; four of five GWTC-3 ringdowns ring as Kerr's"⟩,
@@ -75,8 +75,8 @@ def rows : List Row := [
   ⟨"cosmic-filaments", "the acoustic ring", ["astro-sound-horizon"], ["master-klein-gordon"], .native,
     ["AstrophysicsCosmology.acoustic-green", "AstrophysicsCosmology.acoustic-at-filaments"],
     "the early plasma's Green's function: one poke's shell, frozen at 147 Mpc"⟩,
-  ⟨"observable-universe", "linear growth", ["astro-linear-growth"], ["retarded-green-damped"], .native, [],
-    "each mode's growth is a damped second-order response"⟩,
+  ⟨"observable-universe", "linear growth", ["astro-linear-growth"], ["retarded-green-damped"], .native, ["AstrophysicsCosmology.growth-modes"],
+    "each mode's growth is a second-order response with Hubble friction 2H: t^(2/3) and t^(-1)"⟩,
   ⟨"observable-universe", "the budget", ["penrose-27-friedmann-equation"], [], .refuted,
     ["Physics.p3-dm", "Physics.p3-b", "Physics.sky"], "3/11 and 1/22 each miss ACT's densities by more than 5 sigma"⟩,
   ⟨"cosmic-web", "the dark sector's field", ["astro-hubble-friction", "penrose-28-slow-roll-friedmann"],
