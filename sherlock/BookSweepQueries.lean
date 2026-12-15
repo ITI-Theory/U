@@ -25,3 +25,4 @@ open BookSweep
 #eval sweepTopics Chats.all formalMathematics
 #eval sweepTopics Chats.all computerScience
 #eval sweepTopics Chats.all neuroscience
+#eval sweepTopics Chats.all astrophysicsCosmology

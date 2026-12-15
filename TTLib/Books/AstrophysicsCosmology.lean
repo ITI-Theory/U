@@ -7,6 +7,8 @@ import TTLib.Books.Common
 import TTLib.Books.Physics.GravityJudge
 import TTLib.Books.AstrophysicsCosmology.Dial
 import TTLib.Books.AstrophysicsCosmology.Bathtubs
+import TTLib.Books.AstrophysicsCosmology.Friction
+import TTLib.Books.Physics.Slowing
 
 /-!
 # Astrophysics and Cosmology · the missing book (ISS-114)
@@ -50,6 +52,29 @@ def cInside : Claim where
     parallel, no causal link."
   statement := rowInside
 
+opaque rowFuzzy : Prop
+
+def cFuzzy : Claim where
+  id := "AstrophysicsCosmology.oscillating-dark-matter"
+  text := "An oscillating scalar field acts as pressureless dark matter (Turner 1983; fuzzy dark matter)."
+  statement := rowFuzzy
+
+opaque rowWhyNow : Prop
+
+def cWhyNow : Claim where
+  id := "AstrophysicsCosmology.why-now"
+  text := "Constant budget fractions can match the evolving observed shares at one epoch only: the programme owes an \
+    account of why now."
+  statement := rowWhyNow
+
+opaque rowSwitchOn : Prop
+
+def cSwitchOn : Claim where
+  id := "AstrophysicsCosmology.levels-switch-on"
+  text := "Each dial level switching on when the Hubble rate falls below its rate is a hypothesis; the top level's \
+    sitting at today's edge is built in, not evidence."
+  statement := rowSwitchOn
+
 opaque rowSpine : Prop
 
 def cSpine : Claim where
@@ -65,6 +90,11 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Dial.cAgree),
    ([kernelVerified], Dial.cAcoustic),
    ([kernelVerified], Bathtubs.cBathtubs),
+   ([kernelVerified], Physics.Slowing.cBounds),
+   ([kernelVerified], Friction.cOscillates),
+   ([sourced], cFuzzy),
+   ([interpretive], cWhyNow),
+   ([openHypothesis], cSwitchOn),
    ([sourced], cRingdown),
    ([sourced], cAcousticRing),
    ([sourced], cEquivalence),

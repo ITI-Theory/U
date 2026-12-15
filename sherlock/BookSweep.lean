@@ -85,8 +85,15 @@ def neuroscience : Spec :=
     "EEG", "fMRI", "neuron", "synap", "dopamin", "Hopfield", "predictive", "Friston", "Damasio", "heart rate", "HRV",
     "prefrontal", "insula", "hippocamp"]⟩
 
+def astrophysicsCosmology : Spec :=
+  ⟨"Astrophysics and Cosmology", ["Einstein", "EinsteinBacktest"], ["cosmos", "cosmic", "universe", "galax", "stellar",
+    "black hole", "LIGO", "gravitational wave", "gravity", "dark matter", "dark energy", "Big Bang", "rubber ball",
+    "planet", "orbit", "Hubble", "pulsar", "NANOGrav", "SpaceEngine", "observatory", "telescope", "nebula",
+    "supernova", "astro", "expansion", "redshift", "inflation", "Lambda", "galaxy"]⟩
+
 def books : List Spec :=
-  [geophysics, physics, philosophy, complexSystems, musicArts, formalMathematics, computerScience, neuroscience]
+  [geophysics, physics, philosophy, complexSystems, musicArts, formalMathematics, computerScience, neuroscience,
+   astrophysicsCosmology]
 
 /-- The acceptance test: the author's helicopter orchestra (5 Jun 2026), queued and in no book, is found for the music
     book without being looked for. -/

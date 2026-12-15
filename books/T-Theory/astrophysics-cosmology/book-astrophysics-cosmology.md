@@ -69,9 +69,19 @@ The table is plainer than the thesis it serves. At most levels above the planet 
 
 # Pokes at the largest scale
 
+## The blue rubber ball
+
+The author's picture of the universe, which opens a tour of the Soma Machine, is a solid blue rubber ball. Cut it anywhere and it is still blue: the field is defined at every point. The crystals in the rubber, the bits that make it heavy, are not foreign objects held in place by wires; they are made of the rubber itself. That is standard physics stated plainly. In quantum field theory a particle is an excitation of its field, not a thing added to it, and the field comes first.
+
+The ball replaces an older picture, the rubber sheet of popular gravity, where a heavy ball dents a stretched membrane and smaller balls roll towards it. The sheet is two-dimensional and needs an outside: it explains gravity by a dent that only gravity, pulling down from beneath the sheet, could make. The ball needs nothing beneath or outside it. It is three-dimensional, and everything that happens in it happens within it.
+
+The picture has three limits, agreed when it was first proposed, and each becomes a section of this chapter. Strike the ball and it rings: what is a strike at the largest scale, and what is the ring? Rubber suggests a medium at rest, a preferred frame, and the field has none: what is left of gravity when no frame is preferred? And a ball has an edge and an outside, while the universe has neither: what does it mean to observe from inside the rubber?
+
+## Strike the ball
+
 The grammar begins with a poke: a source, brief and local, whose effects the propagator carries outward. At the human scale a poke is a touch, a word or a shock. Above the planet the pokes are a supernova driving a shock into the gas around it, two black holes merging and setting spacetime ringing, a galaxy collision lasting a hundred million years, a quasar switching on. The first pokes of all were the small density ripples in the early universe, and they give the grammar its cleanest example at any scale.
 
-## The acoustic ring
+### The acoustic ring
 
 Before atoms formed, the universe was a hot plasma of photons, electrons and nuclei, in which sound travelled at more than half the speed of light. Each small overdensity was a poke. Its pressure pushed the plasma outward in a spherical sound wave, while its dark matter, which feels no pressure, stayed behind. About 380,000 years after the beginning, the plasma cooled into neutral gas, the photons escaped, and the sound waves stopped where they were. Each early overdensity was left with a shell of extra matter around it at one fixed radius, the distance sound had travelled. Galaxies later formed where matter was densest, so they are slightly more likely to be separated by that radius than by any other.
 
@@ -79,17 +89,49 @@ That is the baryon acoustic scale. It was detected in the clustering of galaxies
 
 The verdict is *native*. The physics is cosmology's, and the description was cosmologists' before it was the programme's. What it does for the programme is show that the grammar's picture, a poke and its ring, is how the largest structure in nature is understood by the people who measure it. It also gives the dial a check. The acoustic scale lies within a decade of the dial's cosmic-filament length (`AstrophysicsCosmology.Dial`) `kernel-verified`. The filament level is where the dial puts the web's largest coherent structures, and the frozen ring sits there.
 
-## Gravity as a point of view
+## No preferred frame: gravity as a point of view
 
 At the largest scales the poke and the medium are not separate. Sound in air disturbs a medium that does not itself make sound. Mass both bends spacetime and is moved by its bending, so the response to a poke becomes a source of further response. That is why gravity is a clean Green's-function problem only when it is weak, and why the ringdown after a merger is the grammar's while the merger itself is not.
 
 Einstein began from a change of viewpoint. A person falling freely feels no weight: in a small enough region, gravity disappears for the observer who falls with it. That is the equivalence principle, tested to about one part in $10^{15}$ [@will2014confrontation]. To that extent gravity is a matter of perspective. Change from the frame of the ground to the frame of the falling lift, and the force is gone. What no change of frame removes is the tidal part, the slow drift together or apart of two nearby falling bodies, and that remainder is spacetime's curvature. General relativity is the theory of what is left when every removable part of gravity has been removed by a change of viewpoint. It is physics, not a reinterpretation, and the programme borrows it.
 
-## The observer inside
+## No outside: the observer inside
 
 One feature of the largest scale has no counterpart at the human scale. Every source and every observer is inside the system. No one can stand outside the universe to poke it and watch it ring; the measurements are made from within, by matter that is itself part of the response. Cosmology lives with this as a practical fact: one universe, observed from one place, and the sample of cosmic history it gives cannot be repeated.
 
 The programme's reading, labelled as a reading, is a parallel with its own subject at the other end of the dial. The mind is also observed from inside, by the system whose responses are being described, and the programme's papers argue that this is what makes its first-person reports a kind of measurement. At both ends the observer cannot step outside. The parallel is structural, not physical. It claims no causal link between cosmology and consciousness, and it does not make the cosmos a mind. It notes that the grammar must work for an observer who is part of what it describes, at the largest scale as at the most personal `interpretive`.
+
+# Hubble friction: the oscillator at the edge
+
+## The term a new theory adds
+
+A new theory must reduce to the old one where the old one has been tested. This is the correspondence principle. In practice it means keeping the old law and adding a term that vanishes where the old law was checked. For gravity the classic added term is Yukawa's: Newton's $1/r$ multiplied by $(1 + \alpha e^{-r/\lambda})$, a mass for part of gravity, negligible at short range if $\alpha$ is small or $\lambda$ large. Reading the zoom's wavenumber as gravity's mass amounted to adding such a term with $\alpha = 1$ at every level, and the Physics volume found where it fails: at the orbital level it would cut gravity off at sixty metres. Gravity, where it is measured, keeps no mass term. If the programme adds a term at the cosmic end, it must be somewhere else.
+
+## The damped oscillator in an expanding universe
+
+There is a place where a mass term does work, and it is the grammar's own equation. A light scalar field filling an expanding universe obeys
+
+$$\ddot\phi + 3H\dot\phi + m^2\phi = 0,$$
+
+where $H$ is the Hubble rate and $m$ the field's mass. This is the damped master equation of the Physics volume, a damped harmonic oscillator, with the damping supplied by the expansion itself, $\gamma = 3H$: Hubble friction. Everything such a field does follows from which side of critical damping it is on.
+
+*Overdamped*, with $m$ below $3H/2, the field barely moves. The Physics volume proved that the slow mode's decay rate lies between $m^2/\gamma$ and $2m^2/\gamma$ (`Physics.Slowing`) `kernel-verified`. With $\gamma = 3H$ and $m \ll H$, that rate is far below the expansion rate. A field held almost still has almost constant energy density, and a constant energy density in an expanding universe acts as dark energy: its pressure is close to minus its density.
+
+*Underdamped*, with $m$ above $3H/2$, the field oscillates at $\omega = \sqrt{m^2 - \gamma^2/4}$ inside an envelope that decays at $\gamma/2$. The library proves both halves (`AstrophysicsCosmology.Friction`) `kernel-verified`. The complex root $-\gamma/2 + i\omega$ solves the characteristic equation. And with $\gamma = 3H$ and a scale factor growing as $e^{Ht}$, the envelope squared falls as the cube of the scale factor. An oscillation's energy goes as its amplitude squared, so an oscillating field's energy dilutes exactly as ordinary matter does. Averaged over its oscillations it has no pressure. It is dark matter. Turner showed this in 1983 [@turner1983coherent], and it is the basis of ultralight or "fuzzy" dark matter, a field so light that its wave nature shows on the scale of galaxies [@hu2000fuzzy] `sourced`.
+
+At critical damping, $m = 3H/2$, the slow rate equals the mass itself, as the Physics volume proved. That is the edge between the two behaviours.
+
+## Not static
+
+The Hubble rate falls as the universe ages. A field of fixed mass is therefore overdamped early, when $H$ is large, and frozen, acting as dark energy. It crosses the edge when $H$ falls to about its mass, and afterwards it oscillates, acting as dark matter. The same field changes its cosmological role with time. Caldwell and Linder classified the possibilities for dark energy built this way: "thawing" fields that were frozen and have begun to roll, and "freezing" fields that were rolling and are coming to rest [@caldwell2005limits]. A thawing field's equation of state starts at $-1$ and rises. DESI's second release, fitted with an equation of state allowed to change, prefers one whose value today lies above $-1$, by between about three and four standard deviations depending on the supernova sample combined with it. The Physics volume tested P21's constant $w = -1$ against that preference: it survives the paper's own five-sigma falsifier and fails the conventional three-sigma line in three combinations of four (`Physics.SkyJudge`) `empirical-result`.
+
+This bears directly on the programme's cosmological budget. Its fractions, seven elevenths for dark energy and three elevenths for dark matter, are constants. The observed shares are not. Dark energy's share was negligible when the universe was young and grows as matter dilutes. Dark matter's share was larger in the past. Constant fractions can match the observed ones at one epoch only, and the P22 paper concedes that the epoch of comparison is one of its discrete choices. The programme therefore owes an account of why its budget holds now, or a budget that changes with time. A damped field crossing its edge is one way to have the second `interpretive`.
+
+## A reading of the dial
+
+The oscillator suggests a reading of the dial, set out here as a hypothesis, not a result. Suppose each level's response rate were the mass of a field. Each level would then "switch on", change from frozen to oscillating, when the universe's Hubble rate fell below its rate. Small, fast levels would have switched on almost at once. The largest levels would be switching on in the present or the future. The dial's top level, the cosmic web, has the Hubble time as its response time, so it would sit at the edge today.
+
+That last point is not evidence, and it must not be mistaken for it. The dial's top was set to the Hubble scale by construction, as the Physics volume found, so its sitting at today's edge is built in. A real test needs a field whose mass the programme fixes independently of today's Hubble rate. It then needs the evolution of the equation of state that mass implies, compared with DESI's measurement. The programme has no such mass yet. Until it states one, the reading is an open hypothesis about a mechanism the grammar contains, the damped oscillator crossing its edge as the universe slows `open-hypothesis`.
 
 # The dial at the cosmic end, checked
 
@@ -127,6 +169,11 @@ The levels above are where the programme has said least and physics has said mos
 | The baryon acoustic peak is the Green's function of the early plasma: a point-like perturbation's expanding shell, frozen at decoupling. | `sourced` | Eisenstein, Seo and White 2007 |
 | Gravity is removable by a change of frame only locally; what no frame removes, the tidal part, is curvature (the equivalence principle). | `sourced` | Will 2014 |
 | At the largest and the most personal scales the observer is inside the system observed: a structural parallel, no causal link. | `interpretive` | Pokes at the largest scale |
+| Overdamped, the damped master equation's slow rate lies between m²/γ and 2m²/γ: with γ = 3H a light field is nearly frozen. | `kernel-verified` | `Physics.Slowing` |
+| Underdamped, the mode oscillates inside an envelope decaying at γ/2; with γ = 3H its energy dilutes as a⁻³, as matter's does. | `kernel-verified` | `AstrophysicsCosmology.Friction` |
+| An oscillating scalar field acts as pressureless dark matter (Turner 1983; fuzzy dark matter). | `sourced` | Turner 1983; Hu, Barkana and Gruzinov 2000 |
+| Constant budget fractions can match the evolving observed shares at one epoch only: the programme owes an account of why now. | `interpretive` | Hubble friction |
+| Each dial level switching on when the Hubble rate falls below its rate is a hypothesis; the top level's sitting at today's edge is built in, not evidence. | `open-hypothesis` | Hubble friction |
 | Penrose's key equations, shared over the Atlas's levels, are denser in the outer thirds than in the middle; the books' claims are densest in the middle third and, in the largest third, less than a third as dense as in the smallest and less than a quarter as dense as in the middle. | `kernel-verified` | `AstrophysicsCosmology.Bathtubs` |
 | Ringdowns are sums of quasinormal modes, the poles of the perturbation equation's Green's function; the grammar's description is general relativity's. | `sourced` | Leaver 1985; Berti, Cardoso and Starinets 2009 |
 | At most levels above the planet the grammar is physics' own language or silent; its own claims there (the zoom as mass, the budget's split) have failed so far. | `interpretive` | Gravity against the grammar |
