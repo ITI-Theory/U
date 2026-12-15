@@ -16846,6 +16846,14 @@ as for every document. One book first, read by the author, then the rest.
       predicts the opposite direction for the wait to start, so S1 holding says heat alone cannot be ADHD's account of
       starting. No medication arm: the prediction for methylphenidate (the tilt restored: tau falls more than the mean)
       is stated, not tested; the children's medication status, if recorded, reported.
+      Judged (15 Dec 13:0x, StartingJudge.lean, kernel; starting.py, 61 children: ADHD 26, typical 35, none dropped;
+      go trials by a defined correct response, gng_id's coding undocumented; rt in s, converted; medians the lower
+      middle, a convention the registration did not fix; no medication column). S1 REFUTED (median tau about 101 ms
+      ADHD vs 108 typical). S2 REFUTED (tau/mean smaller in ADHD). S3 REFUTED (wrong-direction 3.9% both).
+      Diagnostic after the verdicts (Python, labelled): MLE ex-Gaussian tau medians 85 vs 97 ms, AUC 0.56, p 0.46;
+      mean RT 522 vs 492 ms, AUC 0.64, p 0.07: a shift, not a tail. Proved (Starting.lean): heat speeds starting;
+      the tilt speeds and directs it; heat lowers the chosen action's share. Book: "The chemistry of starting"
+      (Operator Language for Psychiatry). Next to register: a dataset with medication recorded or a placebo design.
 - [ ] Neuroscience (from 13 Dec 02:3x; 12,200 own words, five Reading stubs). The chat sweep: 11 pending threads (session
       file book-sweep-cs-neuro2.txt; private).
       REGISTERED (13 Dec 02:4x, Copilot, before any code is written or any data downloaded; the author, 02:31: "go go go").

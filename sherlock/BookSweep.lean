@@ -89,7 +89,9 @@ def astrophysicsCosmology : Spec :=
   ⟨"Astrophysics and Cosmology", ["Einstein", "EinsteinBacktest"], ["cosmos", "cosmic", "universe", "galax", "stellar",
     "black hole", "LIGO", "gravitational wave", "gravity", "dark matter", "dark energy", "Big Bang", "rubber ball",
     "planet", "orbit", "Hubble", "pulsar", "NANOGrav", "SpaceEngine", "observatory", "telescope", "nebula",
-    "supernova", "astro", "expansion", "redshift", "inflation", "Lambda", "galaxy"]⟩
+    "supernova", "astro", "expansion", "redshift", "inflation", "Lambda", "galaxy", "first second",
+    "Planck epoch", "symmetry breaking", "cosmic string", "monopole", "CMB", "nucleosynthesis", "Penrose", "Weyl",
+    "entropy", "arrow of time", "time zero"]⟩
 
 def books : List Spec :=
   [geophysics, physics, philosophy, complexSystems, musicArts, formalMathematics, computerScience, neuroscience,
