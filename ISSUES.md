@@ -6613,6 +6613,17 @@ question again; small edits trigger none.
       Caveats in the book: Milgrom's coincidence (1983), not a discovery; does not decide dark matter against
       modified dynamics (plug C next); tension with P22. The spine gains a fifth verdict, held.
       Book: "Rotation curves: laws in one socket".
+    - PLUG C REGISTERED (15 Dec 04:2x, Copilot, before any halo is computed; the plug A results and the points are
+      known, the halo predictions are not): a cold dark matter halo with no freedom per galaxy. Stellar mass
+      M* = 0.5 L[3.6] (SPARC's table total; bulges not separated, disclosed). Halo mass M200 from Moster, Naab and
+      White 2013 at z = 0 (M*/M200 = 2N [(M200/M1)^-beta + (M200/M1)^gamma]^-1, N = 0.0351, log10 M1 = 11.590,
+      beta = 1.376, gamma = 0.608), solved for M200. Concentration from Dutton and Maccio 2014 (NFW, z = 0):
+      log10 c200 = 0.905 - 0.101 log10(M200 / (10^12 h^-1 M_sun)), h = 0.674. R200 from 200 times the critical
+      density at H0 = 67.4. g_pred = g_bar + G M_NFW(<r)/r^2. No contraction, no feedback, no fitting.
+      Computed in Python (a recorded model output, books/T-Theory/astrophysics-cosmology/plug_c.py, rounded to
+      parts in 10^6); Lean judges each point against the data with the same band and selection as S1-S3.
+      C1 (risky): plug C puts at least two thirds of the 2,696 points within 0.15 dex.
+      C2 (risky): plug C's share is no more than five percentage points below plug A's (c H0/2pi, 2,099).
 - [ ] (15 Dec 02:1x-02:4x, Copilot) ASTROPHYSICS AND COSMOLOGY, reviewed. H-AL (source 5af717d8; Me/notebooklm/
       hal-answers/2026-12-15-cosmos-q1..q3.md): FIXED the bathtubs' label (kernel-verified over recorded counts is
       `empirical-result`; it was UNBACKED); Hubble friction cannot act on bound systems (the reading concerns a field,
