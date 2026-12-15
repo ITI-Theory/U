@@ -39,10 +39,13 @@
   "aspect": "oscillations"},
  {"verdict": "native",
   "standard": ["astro-ringdown"],
-  "note": "the quasinormal modes are the perturbation Green's function's poles",
+  "note":
+  "the quasinormal modes are the perturbation Green's function's poles; four of five GWTC-3 ringdowns ring as Kerr's",
   "level": "compact-object",
   "grammar": ["retarded-green-damped"],
-  "backing": ["AstrophysicsCosmology.ringdown-poles"],
+  "backing":
+  ["AstrophysicsCosmology.ringdown-poles",
+   "AstrophysicsCosmology.ringdown-four-of-five"],
   "aspect": "the ringdown"},
  {"verdict": "borrowed",
   "standard": ["astro-einstein-field"],

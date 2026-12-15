@@ -6712,6 +6712,14 @@ question again; small edits trigger none.
       therefore expected to hold and tests the grammar's reading as general relativity's; R2 restates the Kerr
       spectrum's scaling, f proportional to 1/M at fixed spin, in the book's terms. Python moves the table into
       Lean; Lean judges (RingdownJudge.lean).
+      Judged (15 Dec 05:1x, RingdownJudge.lean, kernel; Kerr's non-rational power bracketed between 0.998 s and s,
+      s = (1-a)^-1/2, valid for a <= 0.87; every event decided inside or outside): the table holds five O3b events
+      with the free damped-sinusoid (DS) fit (ringdown.py, digits as printed). R1 REFUTED (4 of 5 inside; GW191109
+      outside, Q 3.7-7.1 against Kerr's 2.9 at a = 0.60; nine in ten needed five). R2 REFUTED (f spans 106-322 Hz,
+      but median Q 5.1, 6.4 and 21.6 for GW191109, GW191222, GW200311). DISCLOSED after: LVK exclude GW191109 from
+      their combined bounds (non-stationary noise) and note damping times fail first at low SNR; the medians of
+      barely measured damping times are not shape measurements; the book reports the refutations unchanged. Next
+      (not registered): the pSEOB deviations (df220, dtau220) and O4's louder events. Book: "A black hole's ringing".
 - [ ] (15 Dec 02:1x-02:4x, Copilot) ASTROPHYSICS AND COSMOLOGY, reviewed. H-AL (source 5af717d8; Me/notebooklm/
       hal-answers/2026-12-15-cosmos-q1..q3.md): FIXED the bathtubs' label (kernel-verified over recorded counts is
       `empirical-result`; it was UNBACKED); Hubble friction cannot act on bound systems (the reading concerns a field,
