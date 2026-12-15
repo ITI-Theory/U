@@ -6640,6 +6640,11 @@ question again; small edits trigger none.
       1038/385 (11.6% -> 11.5% below the ladder; Z1-Z3 unchanged; prose updated); the bathtubs' thirds unchanged; the
       spine's two "dial's own extent" rows dropped. Order kept (the dial is by kind as well as size: compact objects
       already break a strict size order); a swap of positions 12 and 13 would be a separate decision.
+- [ ] (15 Dec 04:1x, Copilot) FOR THE AUTHOR, a second dial finding: a level holds a range of lengths but ONE response
+      time. Kepler's red giants (Yu et al. 2018; VizieR's column ranges, seen before any test, so a check, not a test)
+      fit the corrected stellar lengths (3.5-48 R_sun) but oscillate over ~1 h to ~3 days, never within a decade of
+      the level's 5 minutes. Proposal: a response range (responseLo, responseHi) in TTLib.Levels.Extent, like the
+      lengths; it changes the data's shape (Levels, LevelsCheck, levels.json, the app's readers). Not done.
 - [ ] (14 Dec 23:2x, the author: "look at penrose equations, and rank them per level...is Penrose a bathtub shape, ie
       small and large?") Yes, at a first look: the Penrose catalogue (registry/catalogues/penrose-road-to-reality.yaml,
       62 key equations over 34 chapters, each chapter's equations shared over its levels) is high at the small end
