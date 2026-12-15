@@ -197,6 +197,8 @@ X1 is refuted (`AstrophysicsCosmology.ClusterJudge`) `empirical-result`. Plug A 
 
 So the socket's answer is now complete for these data. On galaxies both plugs work; on clusters only the halo does. The programme's scale, taken from the Hubble rate, is not its account of the dark sector. At most it is a regularity of galaxies, which cold dark matter must also explain, and the programme cannot claim it in place of dark matter. The pattern of shape and rate holds here in its strict form: the rate the world supplies set the scale of galaxies correctly, and failed as a law of gravity one level up `interpretive`.
 
+{{Scene cluster-socket | THE COSMOS | ten clusters of galaxies glowing in X-rays, each with its gas and stars weighed; plug in the acceleration scale and watch every cluster fall short, by nearly half; plug in the cosmic share of dark matter and watch eight of them fill}}
+
 {{Scene rotation-socket | THE COSMOS | a spiral galaxy spinning with its stars' and gas's pull drawn in, its outer stars flying off under Newton alone; plug in the acceleration scale taken from the Hubble rate and watch them settle into their observed orbits; then the 2,696 points of SPARC's galaxies falling onto one curve, with the plugs to switch between}}
 
 # The eleven at the largest scale
@@ -245,6 +247,8 @@ Both predictions are refuted as registered (`AstrophysicsCosmology.RingdownJudge
 
 The refutations stand, and the book does not re-score them. What they show is mostly about the measurements. The collaboration itself excludes GW191109 from its combined results, attributing its long ringing to non-stationary noise in the detectors at the time, and notes that damping times are the first thing to go wrong in faint signals. The three wild medians come from events whose damping times are barely measured, their bounds spanning a factor of a hundred. The registration was stricter than five faint ringdowns can bear: a median of a poorly measured damping time is not a measurement of shape. Where the damping time is well measured, the shape is Kerr's. The test to register next uses the collaboration's parametrised fits, which measure the deviation of each mode from Kerr directly, and the louder events of the fourth observing run `interpretive`.
 
+{{Scene ringdown-shape | THE COSMOS | two black holes merge and the remnant rings like a struck bell; slide the remnant's mass and the note drops while the number of swings before it fades stays the same; slide its spin and the ringing lasts longer}}
+
 ## The background's slope
 
 A second case of shape from physics and rate from the world lies at the other end of the gravitational-wave spectrum. Pulsar timing arrays time dozens of millisecond pulsars for decades, and in 2023 three of them reported a common signal with the correlation between pulsar pairs that a background of gravitational waves must show [@agazie2023nanograv; @epta2023second; @reardon2023search]. The expected source is the whole population of supermassive black-hole binaries in the universe. Its amplitude depends on how many there are and how heavy, which is the world's number. Its slope does not: if every binary is circular and shrinks only by radiating gravitational waves, the timing residuals' power falls with frequency as $f^{-13/3}$, whatever the population.
@@ -254,6 +258,8 @@ The test was registered before the papers' results were read (G1 and G2). G1 sai
 G1 is refuted (`AstrophysicsCosmology.BackgroundJudge`) `empirical-result`. NANOGrav's fifteen-year index is $3.2 \pm 0.6$ and the European array's newer data give $2.71$, from $1.98$ to $3.89$, both at ninety per cent: $13/3$ lies above both intervals. Only the Parkes array's interval, $3.87$ with its sixty-eight per cent half-width doubled, from $2.93$ to $4.81$, holds it. G2 holds: all three medians lie between two and five `empirical-result`. The background is steep and red, as a population of binaries makes it, but shallower than the idealised binaries give.
 
 The collaborations name the candidate causes themselves. A binary that is still being driven together by stars and gas in its galaxy's centre, rather than by its own radiation alone, or that moves on an eccentric orbit, loses energy faster at the lowest frequencies than radiation alone allows, and the spectrum flattens there. A finite population, dominated by a few loud binaries, can also bend the slope by chance. For the pattern of this chapter the result is a correction of its own wording. The slope of $13/3$ is a shape, but it is the shape of an idealisation, binaries alone in empty space, and the real binaries live in galaxies. A shape fixed by physics holds where the physics is complete. Where the environment enters, it changes the shape as well as the rate `interpretive`.
+
+{{Scene background-hum | THE COSMOS | dozens of pulsars ticking across the sky, their ticks drifting together as a slow gravitational wave passes; the hum's spectrum drawn from the binaries in every galaxy, steep for binaries alone in empty space and flatter where stars and gas still drive them}}
 
 # The dial at the cosmic end, checked
 
@@ -287,6 +293,23 @@ The fourth concerns what remains open, and it is most of the dark sector. The pr
 
 The tally so far is small and honest: sixteen registered predictions on galaxies, clusters, black holes and the gravitational-wave background, eleven held and five refuted: the hope that the field's cores would fix its mass, the scale from the Hubble rate on clusters, both ringdown predictions, on five faint signals, and the idealised binaries' slope in the background; four proofs, that an oscillating field's energy dilutes as matter's does, that one such field cannot be both dark matter and thawing dark energy, that a mode's linewidth is its damping, and that structure grows in two modes; four checks computed by the proof checker, the two bathtubs, the dial at five levels, the acoustic ring's place and the spine's backing; one error in the programme's own map found and fixed; one programme claim held on galaxies and refuted on clusters, and two refuted in the Physics volume and cited here. The chapters to come test the levels where the programme has yet to say anything at all `interpretive`.
 
+# What the programme owes
+
+The tests so far leave the programme with debts at the largest scales, and they are specific enough to list. Each is a claim the programme makes, or needs, that its own model does not yet back.
+
+**A mass for its field.** The programme's dark sector is an oscillating field, and everything the field would do, whether it is dark matter or dark energy, and when it changes from one to the other, follows from its mass. The programme does not state one. The galaxies' cores were the hoped-for route and fixed none; the field must merely not be very light. And a field heavy enough to be the galaxies' dark matter is proved unable to be thawing dark energy now, so a dark sector of both kinds needs two masses, which is two fields.
+
+**An epoch for its budget.** The budget's fractions are constants, while the observed shares of dark energy and dark matter change as the universe expands. Constant fractions can match the observed ones at one epoch only. The programme owes either a reason why that epoch is now, or a budget that changes with time. Its fractions have also failed against the surveys at the present epoch (the Physics volume), so the debt is double.
+
+**A dark matter that weighs clusters.** The acceleration scale taken from the Hubble rate described the galaxies and failed on the clusters. Whatever the programme's dark matter is, it must supply nearly twice the pull of a cluster's gas and stars, as the cosmic share of dark matter does. The scale is then a regularity of galaxies that the dark matter must reproduce, not a law that replaces it.
+
+**Gravity's constant and sign.** The grammar's massless static response is Newton's law in form, but Newton's constant and the attraction's sign are inputs. Physics also takes them as given, so this is no failure; but a theory that claims every level owes an account of where its strongest coupling comes from, or a plain statement that it has none.
+
+**A range of times at each level.** The dial gives each level a range of lengths but one response time. The stars show that a level spanning a factor of fifty in size spans a factor of thousands in time. The dial needs a response range, or a rule relating time to length within a level. This is for the author to decide; the data for the decision are in the chapter on the dial.
+
+**An order for its levels.** The corrected lengths put the orbital system ($10^{11}$ to $10^{13}$ metres) above the stellar level ($10^9$ to $10^{11}$) in size, while the dial numbers the orbital system twelfth and the stellar level thirteenth. Either the dial's order is not an order of length, and the programme should say what it is an order of, or the two levels' places should be swapped. This too is the author's decision.
+
+The list is short because the programme claims little at these levels, not because its claims are well backed. Each item is a place where a test could be registered once the programme states what it predicts `interpretive`.
 # What this book will test
 
 The levels above are where the programme has said least and physics has said most. The tests to come are chosen so that each could fail and each says something about the grammar beyond restating physics. Each will be registered in the programme's issue file before its data are downloaded. An outside review of this draft by the programme's own notebook proposed six, and they are adopted here with one reservation.
