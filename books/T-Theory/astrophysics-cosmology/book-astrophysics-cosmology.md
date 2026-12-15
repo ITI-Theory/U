@@ -33,6 +33,20 @@ That gap matters for two reasons. The first is coverage. A thesis about every le
 
 The method is the series'. Each claim carries an evidence label. Each test is registered before its data are downloaded, and the verdict is decided by Lean's kernel from the data as recorded. Failures are reported in full. Three commitments are specific to this book. Gravity is borrowed, not derived: general relativity is Einstein's and is being formalised in Physlib, the physics library the programme's Lean imports, and this book cites it as physics has it. The cosmological budget, the programme's eleven-dimensional partition of dark energy, dark matter and baryons, was tested in the Physics volume against the latest surveys and is cross-referenced here, not re-argued. And where the grammar merely restates standard physics, the verdict says so. Restating it is not adding to it.
 
+# The two bathtubs
+
+Where on the dial does physics have its equations, and where does the programme have its claims? Both can be counted. The programme's registry indexes Roger Penrose's *The Road to Reality*, a survey of the mathematics of physics, chapter by chapter: thirty-four chapters, sixty-two key equations, each chapter assigned to the levels its physics concerns. The level assignment is the catalogue's, not Penrose's, and is disclosed as such. The fifteen domain books each have a ledger of claims and a sheet naming the levels they work at. Spread each chapter's equations evenly over its levels, and each book's ledger rows evenly over its levels. That gives two densities for each of the Atlas's thirty-one levels, ordered from the smallest to the largest. The proof checker computes both from the catalogue and the ledgers, nothing typed, and compares the thirds of the Atlas: the ten smallest levels, the eleven in the middle and the ten largest (`AstrophysicsCosmology.Bathtubs`) `kernel-verified`.
+
+| Third of the Atlas | Penrose's equations per level | The books' claims per level |
+|:--|--:|--:|
+| Smallest ten (quantum foam to the animal swarm) | 3.4 | 29.1 |
+| Middle eleven (the bird to the civilisational and solar) | 0.9 | 34.0 |
+| Largest ten (the orbital system to the cosmic web) | 1.6 | 7.4 |
+
+Physics is a bathtub. Penrose's equations are dense at the small end, where quantum theory and particle physics live, and rise again at the large end, with relativity, black holes and cosmology. The middle, from organisms to societies, has almost none, even though the Atlas, which orders levels by their smallest length, puts the planet and the compact objects, which begin at a few kilometres, in the middle third too. The programme is the other way round, but not symmetrically. Its claims are densest in the middle third and almost as dense in the smallest, which in the Atlas's ordering includes cells, circuits and the brain. In the largest third they fall to less than a third of the smallest's density and less than a quarter of the middle's. Most of what the largest levels do get comes from the Physics volume, whose ledger is spread over its eleven levels; Formal Mathematics and the Gateway, which cover the whole Atlas, add a little.
+
+The figure explains two things. It explains why the programme could produce so much so fast: it worked where physics has written least, the levels of the mind, the body and society, where a response grammar meets little established competition. And it explains why this book was missing. The largest levels are where physics is densest after the quantum end, and where the programme had said least. The tests in the chapters that follow are aimed at that gap. The counts carry the catalogue's level assignment and the books' sheets, both the programme's own, and they change as the books grow `interpretive`.
+
 # Gravity against the grammar, level by level
 
 This chapter is the book's spine: the comparison the author has long asked for. For each level above the planet it sets the standard law beside the grammar's reading and gives a verdict. The verdicts use four words. *Native*: the standard physics already is a Green's-function response problem, and the grammar describes it correctly without adding to it. *Borrowed*: the physics is not a response problem, or not a linear one, and the programme takes it as physics has it. *Refuted*: a programme claim at that level failed a test. *Open*: a claim is stated and not yet tested.
@@ -52,6 +66,30 @@ This chapter is the book's spine: the comparison the author has long asked for. 
 **Filaments, the observable universe and the cosmic web (levels 18 to 20).** On the largest scales, small density perturbations grow under gravity against the expansion. In linear theory each mode's growth is the response of a second-order equation, the grammar's territory again, and the web of filaments and voids is its nonlinear continuation. The programme's claims here are its cosmological budget. The Physics volume tested them. The matter share of seven twenty-seconds passed against the cosmic microwave background alone and failed against the combination with the latest baryon acoustic oscillations. The split of dark matter and baryons failed by more than five standard deviations each (`Physics.SkyJudge`) `empirical-result`. Verdict: native in linear growth, refuted in the budget's split.
 
 The table is plainer than the thesis it serves. At most levels above the planet the grammar is either already physics' own language, ringdowns, oscillations and linear growth, or it is silent and borrows. Where the programme made its own claims, about the zoom as gravity's mass and about the budget's split, they have failed. What it might add is the subject of the tests that follow. The first is a check on the programme's own map `interpretive`.
+
+# Pokes at the largest scale
+
+The grammar begins with a poke: a source, brief and local, whose effects the propagator carries outward. At the human scale a poke is a touch, a word or a shock. Above the planet the pokes are a supernova driving a shock into the gas around it, two black holes merging and setting spacetime ringing, a galaxy collision lasting a hundred million years, a quasar switching on. The first pokes of all were the small density ripples in the early universe, and they give the grammar its cleanest example at any scale.
+
+## The acoustic ring
+
+Before atoms formed, the universe was a hot plasma of photons, electrons and nuclei, in which sound travelled at more than half the speed of light. Each small overdensity was a poke. Its pressure pushed the plasma outward in a spherical sound wave, while its dark matter, which feels no pressure, stayed behind. About 380,000 years after the beginning, the plasma cooled into neutral gas, the photons escaped, and the sound waves stopped where they were. Each early overdensity was left with a shell of extra matter around it at one fixed radius, the distance sound had travelled. Galaxies later formed where matter was densest, so they are slightly more likely to be separated by that radius than by any other.
+
+That is the baryon acoustic scale. It was detected in the clustering of galaxies in 2005 [@eisenstein2005bao], and Planck's measurement of the early universe puts it at 147.09 megaparsecs, about $4.5 	imes 10^{24}$ metres [@planck2018cosmology]. Eisenstein, Seo and White explained it in the grammar's own terms. They followed a single point-like initial perturbation through the plasma and showed that the acoustic peak in the galaxies' correlation function is that perturbation's response, a Green's function: an expanding spherical shell, frozen at decoupling and slightly blurred by later gravitational infall [@eisenstein2007robustness]. The real universe is the superposition of countless such responses, one for every initial ripple, which is the grammar's description of any linear field. The universe's largest standard ruler is a propagator's ring.
+
+The verdict is *native*. The physics is cosmology's, and the description was cosmologists' before it was the programme's. What it does for the programme is show that the grammar's picture, a poke and its ring, is how the largest structure in nature is understood by the people who measure it. It also gives the dial a check. The acoustic scale lies within a decade of the dial's cosmic-filament length (`AstrophysicsCosmology.Dial`) `kernel-verified`. The filament level is where the dial puts the web's largest coherent structures, and the frozen ring sits there.
+
+## Gravity as a point of view
+
+At the largest scales the poke and the medium are not separate. Sound in air disturbs a medium that does not itself make sound. Mass both bends spacetime and is moved by its bending, so the response to a poke becomes a source of further response. That is why gravity is a clean Green's-function problem only when it is weak, and why the ringdown after a merger is the grammar's while the merger itself is not.
+
+Einstein began from a change of viewpoint. A person falling freely feels no weight: in a small enough region, gravity disappears for the observer who falls with it. That is the equivalence principle, tested to about one part in $10^{15}$ [@will2014confrontation]. To that extent gravity is a matter of perspective. Change from the frame of the ground to the frame of the falling lift, and the force is gone. What no change of frame removes is the tidal part, the slow drift together or apart of two nearby falling bodies, and that remainder is spacetime's curvature. General relativity is the theory of what is left when every removable part of gravity has been removed by a change of viewpoint. It is physics, not a reinterpretation, and the programme borrows it.
+
+## The observer inside
+
+One feature of the largest scale has no counterpart at the human scale. Every source and every observer is inside the system. No one can stand outside the universe to poke it and watch it ring; the measurements are made from within, by matter that is itself part of the response. Cosmology lives with this as a practical fact: one universe, observed from one place, and the sample of cosmic history it gives cannot be repeated.
+
+The programme's reading, labelled as a reading, is a parallel with its own subject at the other end of the dial. The mind is also observed from inside, by the system whose responses are being described, and the programme's papers argue that this is what makes its first-person reports a kind of measurement. At both ends the observer cannot step outside. The parallel is structural, not physical. It claims no causal link between cosmology and consciousness, and it does not make the cosmos a mind. It notes that the grammar must work for an observer who is part of what it describes, at the largest scale as at the most personal `interpretive`.
 
 # The dial at the cosmic end, checked
 
@@ -76,7 +114,6 @@ The levels above are where the programme has said least and physics has said mos
 - **The gravitational-wave background.** From the pulsar-timing arrays' reported background, whether its spectrum is the response of a population of supermassive binaries, as physics expects, or carries a scale the programme's dial would assign.
 - **Stellar oscillations.** From asteroseismic catalogues of red giants, whether the scaling of oscillation frequency with density follows the cavity law across the population, and whether the dial's stellar level, corrected, sits where the stars are.
 - **The cosmic web.** From galaxy surveys, whether the web's statistics carry a preferred scale at the dial's filament level.
-- **The two bathtubs.** The figure that motivates this book, computed in the programme's Lean from the Penrose catalogue and the books' ledgers: where physics' equations lie on the dial, and where the programme's claims lie.
 
 # Evidence Ledger
 
@@ -86,6 +123,11 @@ The levels above are where the programme has said least and physics has said mos
 | The zoom's wavenumber is not gravity's mass: at the orbital level it would cut gravity off at about sixty metres. | `empirical-result` | `Physics.GravityJudge` |
 | Two cosmic levels' recorded lengths do not fit their recorded responses by their own physics (orbital system, stellar). | `kernel-verified` | `AstrophysicsCosmology.Dial` |
 | The galactic disc, galaxy cluster and observable universe fit their recorded responses within a decade. | `kernel-verified` | `AstrophysicsCosmology.Dial` |
+| The acoustic scale, the frozen ring of a single early overdensity's sound wave (147.09 Mpc), lies within a decade of the dial's cosmic-filament length. | `kernel-verified` | `AstrophysicsCosmology.Dial` |
+| The baryon acoustic peak is the Green's function of the early plasma: a point-like perturbation's expanding shell, frozen at decoupling. | `sourced` | Eisenstein, Seo and White 2007 |
+| Gravity is removable by a change of frame only locally; what no frame removes, the tidal part, is curvature (the equivalence principle). | `sourced` | Will 2014 |
+| At the largest and the most personal scales the observer is inside the system observed: a structural parallel, no causal link. | `interpretive` | Pokes at the largest scale |
+| Penrose's key equations, shared over the Atlas's levels, are denser in the outer thirds than in the middle; the books' claims are densest in the middle third and, in the largest third, less than a third as dense as in the smallest and less than a quarter as dense as in the middle. | `kernel-verified` | `AstrophysicsCosmology.Bathtubs` |
 | Ringdowns are sums of quasinormal modes, the poles of the perturbation equation's Green's function; the grammar's description is general relativity's. | `sourced` | Leaver 1985; Berti, Cardoso and Starinets 2009 |
 | At most levels above the planet the grammar is physics' own language or silent; its own claims there (the zoom as mass, the budget's split) have failed so far. | `interpretive` | Gravity against the grammar |
 

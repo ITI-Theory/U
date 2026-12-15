@@ -90,6 +90,20 @@ theorem universe_agrees :
       (67400 * resp "observable-universe" ≤ 10 * mpc ∧ mpc ≤ 10 * 67400 * resp "observable-universe") := by
   decide +kernel
 
+/-- Planck 2018's sound horizon at the drag epoch, the acoustic scale, 147.09 Mpc, lies within a decade of the cosmic
+filaments' recorded length (cross-multiplied: `rDrag = 14709/100 · Mpc`). -/
+theorem acoustic_at_filaments :
+    100 * len "cosmic-filaments" ≤ 10 * 14709 * mpc ∧ 14709 * mpc ≤ 10 * 100 * len "cosmic-filaments" := by
+  decide +kernel
+
+def cAcoustic : Claim where
+  id := "AstrophysicsCosmology.acoustic-at-filaments"
+  text := "The acoustic scale, the ring a single early overdensity's sound wave froze at (147.09 Mpc, Planck 2018), \
+    lies within a decade of the dial's cosmic-filament length."
+  statement := 100 * len "cosmic-filaments" ≤ 10 * 14709 * mpc ∧ 14709 * mpc ≤ 10 * 100 * len "cosmic-filaments"
+
+instance : Witness cAcoustic := .of acoustic_at_filaments
+
 def cMismatch : Claim where
   id := "AstrophysicsCosmology.dial-mismatch"
   text := "Two cosmic levels' recorded lengths do not fit their recorded response times by their own physics: at the \
@@ -112,6 +126,6 @@ def cAgree : Claim where
 
 instance : Witness cAgree := .of ⟨disc_agrees, cluster_agrees, universe_agrees⟩
 
-def claims : List Claim := [cMismatch, cAgree]
+def claims : List Claim := [cMismatch, cAgree, cAcoustic]
 
 end TTLib.Books.AstrophysicsCosmology.Dial
