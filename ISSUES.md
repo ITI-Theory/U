@@ -16220,7 +16220,7 @@ as for every document. One book first, read by the author, then the rest.
       contract to one floor, lower with more free riders; threshold cooperators give a second rest point iff their
       share reaches the threshold. Illustration only (numbers already seen): factor ~0.48 from C1's median and C2's 7%.
       Testable next (not registered): fit step against line per subject on Herrmann's and Wang's data.
-    - PPE test REGISTERED (15 Dec 00:4x, before any step is fitted or any P-experiment response computed): does
+    - PPE test REGISTERED (15 Dec 00:45, commit 1cf2c43e, before any step is fitted or any P-experiment response computed): does
       punishment bend responses into thresholds? Data: Herrmann, Thoeni and Gaechter 2008, already on disk
       (bld/data/herrmann). DISCLOSED: the N experiment's linear slopes were seen in C1-C3; the P experiment's group
       means were seen in G1-G3/HR; no individual P response and no step fit in either has been computed. Per subject
@@ -16232,6 +16232,11 @@ as for every document. One book first, read by the author, then the rest.
       K1 (risky): the share of step-like subjects is larger in P than in N.
       K2 (risky): in P, more than half of subjects are step-like.
       Python reads the points into TTLib/Books/PPE/Steps.lean; Lean fits and judges (StepsJudge.lean).
+      Judged (15 Dec 00:4x, StepsJudge.lean, kernel, heartbeats lifted for the two instances; blind): 2,196
+      subject-experiments, 16 N and 63 P with x never varying left out. K1 REFUTED (step-like N 904/1060, 85%; P 722/1057,
+      68%); K2 HOLDS (68% > half; weak: the step's extra parameter wins for most in both). Diagnostics (labelled):
+      without constant responders N 91%, P 81%; constant responders N 69 (28 at 20), P 218 (193 at 20): punishment
+      raised the constant, not the bend. Book: "Does punishment bend responses into steps?".
     - H-AL PPE re-check (15 Dec 00:3x, fixes 00:39, source 999a2f7e; Me/notebooklm/hal-answers/2026-12-15-ppe-recheck-q*.md),
       q1 triaged: FIXED AJR reduced form, not their IV design; FGF's strategy method against slopes fitted to play;
       Borda stays ordinal (orders by giving up IIA); PrefLib's sample limits the claim; Fehr-Schmidt's beta and the
