@@ -2,7 +2,7 @@
 -- Written 15 Dec 2026 with the book's first draft; the language: sherlock/Affidavits/DSL.lean.
 
 affidavit "ttheory-astrophysics-cosmology" "[T]-Theory: Astrophysics and Cosmology" document "BOOK-astrophysics-cosmology"
-  source "books/T-Theory/astrophysics-cosmology/book-astrophysics-cosmology.md" frozen "2791ac99" blob "b5f94b0813e93836028d020aed413cc02d85f96c"
+  source "books/T-Theory/astrophysics-cosmology/book-astrophysics-cosmology.md" frozen "f75ebf70" blob "6e4dce6c7f190995db22ebcb4e09904a57023912"
   written "Copilot: 15 Dec 2026, with the first draft (ISS-114)"
 
   claim AC1
@@ -13,7 +13,7 @@ affidavit "ttheory-astrophysics-cosmology" "[T]-Theory: Astrophysics and Cosmolo
     disposition "none"
 
   claim AC2
-    quote "Two levels failed when the check was first run." lines [235] kind internalCount
+    quote "Two levels failed when the check was first run." lines [249] kind internalCount
     finding "the dial check names two levels that failed at first, the orbital system and the stellar level, both corrected on 15 Dec"
     confirmed label kernelVerified
     template "sum" ["1", "1", "2"]
