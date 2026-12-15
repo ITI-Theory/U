@@ -6665,6 +6665,14 @@ question again; small edits trigger none.
       large trained mass is therefore expected, and F0 is the test of whether any mass is fixed at all. Not
       registered: clusters (next), the field as dark energy (the friction chapter: a field heavy enough to oscillate
       inside galaxies cannot also thaw today; to be shown as a proof, not a test).
+      Judged (15 Dec 04:4x, PlugFJudge.lean, kernel; pairing with the record and plug C checked point by point;
+      plug_f.py's soliton integral checked against scipy and Schive's total mass, 2.2e8 m22^-2 (rc/kpc)^-1, and a
+      coarse-step error at large radii fixed before Lean saw any output): TRAIN 74 galaxies, 1,375 points; within the
+      band per mass 790, 951, 1000, 1000, 1001, 1004, 1004, 1005 (plug C 1,004). Trained mass m22 = 300, the top.
+      F0 REFUTED (the cores fix no mass; light fields m22 <= 0.3 do worse, the rest are within 5 points). F1 HOLDS
+      (TEST 965 of 1,321, 73.1%). F2 HOLDS (plug C on TEST: 965, the same). F3 HOLDS, emptily (the cores vanished).
+      DISCLOSED: the registration's recalled authors were wrong: PRD 98, 083027 (2018) is Bar, Blas, Blum and
+      Sibiryakov (arXiv 1805.00122); Bar, Blum, Eby and Sato is their 2019 sequel. Book: "Rotation curves".
 - [ ] (15 Dec 02:1x-02:4x, Copilot) ASTROPHYSICS AND COSMOLOGY, reviewed. H-AL (source 5af717d8; Me/notebooklm/
       hal-answers/2026-12-15-cosmos-q1..q3.md): FIXED the bathtubs' label (kernel-verified over recorded counts is
       `empirical-result`; it was UNBACKED); Hubble friction cannot act on bound systems (the reading concerns a field,
