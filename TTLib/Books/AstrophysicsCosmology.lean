@@ -19,6 +19,7 @@ import TTLib.Books.AstrophysicsCosmology.ClusterJudge
 import TTLib.Books.AstrophysicsCosmology.RingdownJudge
 import TTLib.Books.AstrophysicsCosmology.Native
 import TTLib.Books.AstrophysicsCosmology.BackgroundJudge
+import TTLib.Books.AstrophysicsCosmology.FirstSecond
 import TTLib.Chapters.MTheoryWeb
 
 /-!
@@ -124,6 +125,9 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Dial.cCorrected),
    ([kernelVerified], Dial.cAgree),
    ([kernelVerified], Dial.cRanges),
+   ([kernelVerified], FirstSecond.cClimb),
+   ([kernelVerified], FirstSecond.cLadder),
+   ([kernelVerified], FirstSecond.cQuench),
    ([kernelVerified], Dial.cAcoustic),
    ([empiricalResult], Bathtubs.cBathtubs),
    ([kernelVerified], Physics.Slowing.cBounds),

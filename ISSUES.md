@@ -6619,8 +6619,8 @@ textbook as authority, its local copy's licence read; sherlock/AnyMap/Areas.lean
       ASD (ADHD), Neuroscience (dopamine), Clinical; the chats' "anti-freeze" (ADHD's noise as an escape from wells,
       June). First H-AL (what the chats said), then a Lean model (a Kramers rate with a dopamine gain) and a
       registered test (methylphenidate and reaction-time variability, the literature disclosed).
-- [ ] (15 Dec 12:xx, the author) IDEA, pre-verbal trauma and the big bang: in the chats (June, Rosetta Stone: early, it is trauma;
-      later, noise; "trauma is relative") the outcome, as recalled,
+- [x] (15 Dec 12:xx, the author; DONE 13:xx, the cosmos book's "The first second") IDEA, pre-verbal trauma and the big bang: in the chats (June, Rosetta Stone: "if it's an early time then it's trauma if it's
+      a later time it's noise"; "trauma is relative") the outcome, as recalled,
       was "not preverbal-trauma-ish, as its not permanent, so more like ptsd". Now the acoustic ring: laid down while
       the universe was opaque (before anything could be seen: "pre-verbal"), frozen at decoupling, still in today's
       galaxies at 147 Mpc: permanent, implicit (statistical, not recallable), shaping all later structure. Does the
@@ -6637,6 +6637,17 @@ textbook as authority, its local copy's licence read; sherlock/AnyMap/Areas.lean
       ("the engine is purring, but the clutch won't engage", 12 Aug); ADHD as high temperature, T_eff = 1.8 T0, the
       anti-freeze (20 May; in Lean, LimbicHopfield.adhd_hotter_than_autism); the rucksack protocol; the volitional
       source J_user. To check against the files before use.
+      (15 Dec 13:xx, Copilot; the author, 12:58: quote him, "you pick for the reader") DONE: the cosmos book's
+      chapter "The first second": the eras climb the dial to recombination, then the web before the stars
+      (FirstSecond.cClimb, kernel, from registry/eras.yaml via eras.py); the temperature clock (cLadder, five eras within
+      a decade); Kibble-Zurek, a faster passage leaves closer knots (cQuench, proved; lab-verified; no cosmic strings
+      found); the author's three rules applied: universal imprints are growth, elastic ripples PTSD, local permanent
+      defects the trauma, none seen. H-AL (Me/notebooklm/hal-answers/2026-12-15-first-second-chats.md) and Sherlock's
+      sweep (first-second words added; no new first-second thread) checked first. UNTAKEN, recorded in the chapter:
+      the ghost slider (the predicted path ahead); a sound per epoch (Ableton, not the app); the baryon fraction from
+      the first second's CP violation (P21's open problem). THE APP: the theory atlas's FIRST SECOND route still says
+      "timings require review" (the eras' times are standard) and its fourth stop, "atomic response", is
+      recombination's (380,000 years), not the first second's: to fix with the app's checks run.
 - [ ] (15 Dec 11:4x, the author) IDEA, for the books to come, discussed in the chats too: "english boarding school,
       in my day, had strict discipline, punishment regimes - prefects, corporal punishment (cane) ... good academic
       results ... when the children leave at 18, with best grades, all they have to choose is a path, and they cant,
