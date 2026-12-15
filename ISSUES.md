@@ -6726,6 +6726,18 @@ question again; small edits trigger none.
       their combined bounds (non-stationary noise) and note damping times fail first at low SNR; the medians of
       barely measured damping times are not shape measurements; the book reports the refutations unchanged. Next
       (not registered): the pSEOB deviations (df220, dtau220) and O4's louder events. Book: "A black hole's ringing".
+    - GW BACKGROUND REGISTERED (15 Dec 05:31, Copilot, before any PTA paper's results are read): the background's shape.
+      Data: the June 2023 papers' power-law fits of the background's timing-residual spectrum, P(f) ~ f^-gamma:
+      NANOGrav 15-year (arXiv 2306.16213), EPTA DR2 (2306.16214, its DR2new subset if it reports one, else the full
+      set), PPTA DR3 (2306.16215); gamma's median and credible interval as each reports it (a 90% interval if given,
+      else twice the reported 68% half-width about the median), from the papers' sources by script.
+      G1 (risky, shape from physics): gamma = 13/3, the slope of circular binaries driven by gravitational radiation,
+      lies within the interval in at least two of the three.
+      G2 (risky, against a flat or steeper source): every median lies between 2 and 5.
+      DISCLOSED, known before: the papers report evidence for a common spectrum with Hellings-Downs correlations, and
+      as recalled their free-slope fits prefer gamma somewhat below 13/3; the amplitudes are not judged (the rate is
+      the world's population). The book's earlier wording, "or turns over at a scale the dial would assign", is
+      dropped: the dial assigns no such scale. Python moves the numbers; Lean judges (BackgroundJudge.lean).
 - [ ] (15 Dec 02:1x-02:4x, Copilot) ASTROPHYSICS AND COSMOLOGY, reviewed. H-AL (source 5af717d8; Me/notebooklm/
       hal-answers/2026-12-15-cosmos-q1..q3.md): FIXED the bathtubs' label (kernel-verified over recorded counts is
       `empirical-result`; it was UNBACKED); Hubble friction cannot act on bound systems (the reading concerns a field,
