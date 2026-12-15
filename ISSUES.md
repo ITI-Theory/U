@@ -6673,6 +6673,23 @@ question again; small edits trigger none.
       (TEST 965 of 1,321, 73.1%). F2 HOLDS (plug C on TEST: 965, the same). F3 HOLDS, emptily (the cores vanished).
       DISCLOSED: the registration's recalled authors were wrong: PRD 98, 083027 (2018) is Bar, Blas, Blum and
       Sibiryakov (arXiv 1805.00122); Bar, Blum, Eby and Sato is their 2019 sequel. Book: "Rotation curves".
+    - CLUSTERS REGISTERED (15 Dec 04:53, Copilot, before any cluster table is downloaded or read): the socket on
+      clusters of galaxies, where the plugs part company. Data: Vikhlinin et al. 2006 (ApJ 640, 691), Chandra's
+      relaxed clusters, from its machine-readable table (VizieR J/ApJ/640/691 via the Harvard mirror; the paper's
+      table if VizieR lacks it): per cluster r500, the hydrostatic total mass M500 and the gas mass within r500 (or
+      M500 times the gas fraction), as tabulated (their h = 0.72, used as published). Stars: M* = 0.15 Mgas (the
+      stellar-to-gas ratio of massive clusters, Gonzalez et al. 2013, as recalled; 0 and 0.3 reported, not judged).
+      g_obs = G M500 / r500^2; g_bar = G (Mgas + M*) / r500^2; the band 0.15 dex (k = 1.4125) as S1-S3.
+      Plug A: the simple function with g_dagger = c H0 / 2pi, as S2. Plug B (the cosmic baryon fraction, cold dark
+      matter with no freedom per cluster): g_pred = g_bar Omega_m / Omega_b = 6.39 g_bar (Planck 2018: Omega_b h^2 =
+      0.02237, Omega_c h^2 = 0.1200, neutrinos 0.0006).
+      X1 (risky, the programme's scale): plug A puts at least two thirds of the clusters within 0.15 dex.
+      X2 (risky): plug B puts at least two thirds of the clusters within 0.15 dex.
+      X3 (risky, the plugs part company): plug B describes more clusters than plug A.
+      DISCLOSED, known before: modified dynamics with galaxies' scale is known to fall short of clusters' mass by
+      about a factor of two (Sanders 1999, 2003; Pointecouteau and Silk 2005), so X1 is expected to fail; simulations
+      put the baryon fraction inside r500 near 0.9 of the cosmic value, and hydrostatic masses are thought 10-20% low
+      (neither applied). Python moves the table into Lean; Lean judges (ClusterJudge.lean).
 - [ ] (15 Dec 02:1x-02:4x, Copilot) ASTROPHYSICS AND COSMOLOGY, reviewed. H-AL (source 5af717d8; Me/notebooklm/
       hal-answers/2026-12-15-cosmos-q1..q3.md): FIXED the bathtubs' label (kernel-verified over recorded counts is
       `empirical-result`; it was UNBACKED); Hubble friction cannot act on bound systems (the reading concerns a field,
