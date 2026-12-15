@@ -13,6 +13,7 @@ import TTLib.Equations.Course
 import TTLib.Equations.Shared
 import TTLib.Equations.NeuralField
 import TTLib.Equations.Sync
+import TTLib.Equations.Astro
 
 /-!
 # The programme's equations, all of them (TTLib)
@@ -23,7 +24,7 @@ One list of every `Equation`, family by family. Each id is unique; the export
 
 namespace TTLib
 
-def catalogue : List Equation := Master.all ++ Hopfield.all ++ Books.all ++ Scaling.all ++ Registry.all ++ Penrose.all ++ Course.all ++ Shared.all ++ NeuralField.all ++ Sync.all
+def catalogue : List Equation := Master.all ++ Hopfield.all ++ Books.all ++ Scaling.all ++ Registry.all ++ Penrose.all ++ Course.all ++ Shared.all ++ NeuralField.all ++ Sync.all ++ Astro.all
 
 -- Every id once.
 #guard (catalogue.map (·.id)).eraseDups.length == catalogue.length

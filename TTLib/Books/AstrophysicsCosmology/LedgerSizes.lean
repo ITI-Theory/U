@@ -13,7 +13,7 @@ Each ledger's name and row count, from the model's export (bld/usc/model.json). 
 namespace TTLib.Books.AstrophysicsCosmology.LedgerSizes
 
 def sizes : List (String × Nat) :=
-  [("TTLib.Books.AstrophysicsCosmology.ledger", 16),
+  [("TTLib.Books.AstrophysicsCosmology.ledger", 23),
    ("TTLib.Books.Background.ledger", 29),
    ("TTLib.Books.ClinicalPsychology.ledger", 33),
    ("TTLib.Books.ComplexSystems.ledger", 61),

@@ -9,6 +9,10 @@ import TTLib.Books.AstrophysicsCosmology.Dial
 import TTLib.Books.AstrophysicsCosmology.Bathtubs
 import TTLib.Books.AstrophysicsCosmology.Friction
 import TTLib.Books.Physics.Slowing
+import TTLib.Books.Physics.SkyJudge
+import TTLib.Books.AstrophysicsCosmology.Spine
+import TTLib.Books.AstrophysicsCosmology.RotationJudge
+import TTLib.Chapters.MTheoryWeb
 
 /-!
 # Astrophysics and Cosmology · the missing book (ISS-114)
@@ -75,6 +79,30 @@ def cSwitchOn : Claim where
     sitting at today's edge is built in, not evidence."
   statement := rowSwitchOn
 
+opaque rowVacuum : Prop
+
+def cVacuum : Claim where
+  id := "AstrophysicsCosmology.vacuum-everywhere"
+  text := "The compact seven's vacuum as dark energy fills all space on the programme's reading; its seven-elevenths \
+    share failed every dataset tested."
+  statement := rowVacuum
+
+opaque rowBelowThreshold : Prop
+
+def cBelowThreshold : Claim where
+  id := "AstrophysicsCosmology.below-threshold"
+  text := "By the programme's own threshold, a smooth vacuum amplitude is below awareness: the dimensions of mind \
+    everywhere, not a mind."
+  statement := rowBelowThreshold
+
+opaque rowLimbicGap : Prop
+
+def cLimbicGap : Claim where
+  id := "AstrophysicsCosmology.limbic-gap"
+  text := "In the ekpyrotic model the big bang is two boundary worlds colliding across M-theory's interval; read in \
+    the programme's labels, the universe's limbic flood. A likeness of shape, no causal link."
+  statement := rowLimbicGap
+
 opaque rowSpine : Prop
 
 def cSpine : Claim where
@@ -89,18 +117,32 @@ def ledger : List (List Label × Claim) :=
    ([kernelVerified], Dial.cMismatch),
    ([kernelVerified], Dial.cAgree),
    ([kernelVerified], Dial.cAcoustic),
-   ([kernelVerified], Bathtubs.cBathtubs),
+   ([empiricalResult], Bathtubs.cBathtubs),
    ([kernelVerified], Physics.Slowing.cBounds),
    ([kernelVerified], Friction.cOscillates),
    ([sourced], cFuzzy),
    ([interpretive], cWhyNow),
    ([openHypothesis], cSwitchOn),
+   ([empiricalResult], RotationJudge.cS1),
+   ([empiricalResult], RotationJudge.cS2),
+   ([empiricalResult], RotationJudge.cS3),
    ([sourced], cRingdown),
    ([sourced], cAcousticRing),
    ([sourced], cEquivalence),
    ([interpretive], cInside),
+   ([kernelVerified], Chapters.MTheoryWeb.cMap),
+   ([openHypothesis], cVacuum),
+   ([interpretive], cBelowThreshold),
+   ([interpretive], cLimbicGap),
    ([interpretive], cSpine)]
 
 def claims : List Claim := ledger.map (·.2)
+
+/-- Every claim the spine cites as backing exists: in this book's ledger or the Physics volume's gravity and sky
+judges. -/
+def knownIds : List String :=
+  (claims ++ Physics.GravityJudge.claims ++ Physics.SkyJudge.claims ++ RotationJudge.claims).map (·.id)
+
+#guard Spine.rows.all fun r => r.backing.all (knownIds.contains ·)
 
 end TTLib.Books.AstrophysicsCosmology

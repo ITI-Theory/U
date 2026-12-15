@@ -395,6 +395,46 @@ function Para(element)
     error("macros.lua: a Scene tag is {{Scene id | where | what}}: " .. text)
   end
 
+  -- {{Spine}}: the cosmos book's spine, gravity against the grammar level by level (TTLib/data/spine.json, from
+  -- TTLib.Books.AstrophysicsCosmology.Spine; equations from equations.json, level names from levels.json). The
+  -- verdicts' counts are computed here from the same data. Nothing typed.
+  if text == "{{Spine}}" then
+    local eqs, names = {}, {}
+    for _, e in ipairs(ttlib_data("equations.json")) do eqs[e.id] = e.tex end
+    for _, l in ipairs(ttlib_data("levels.json")) do names[l.id] = string.format("level %d %s", math.floor(l.coordinate), l.name) end
+    local function maths(ids)
+      local out = pandoc.List:new()
+      for i, id in ipairs(ids) do
+        if not eqs[id] then error("macros.lua: {{Spine}} names an equation TTLib does not hold: " .. id) end
+        if i > 1 then out:insert(pandoc.LineBreak()) end
+        out:insert(pandoc.Math("InlineMath", eqs[id]))
+      end
+      if #out == 0 then out:insert(pandoc.Str("—")) end
+      return { pandoc.Plain(out) }
+    end
+    local rows, counts, order = {}, {}, { "native", "borrowed", "held", "refuted", "open" }
+    for _, r in ipairs(ttlib_data("spine.json")) do
+      counts[r.verdict] = (counts[r.verdict] or 0) + 1
+      local where = pandoc.List:new({ pandoc.Strong(pandoc.Str(names[r.level] or r.level)), pandoc.LineBreak(),
+        pandoc.Str(r.aspect) })
+      local verdict = pandoc.List:new({ pandoc.Strong(pandoc.Str(r.verdict)), pandoc.LineBreak(), pandoc.Emph(pandoc.Str(r.note)) })
+      for _, b in ipairs(r.backing) do
+        verdict:insert(pandoc.LineBreak())
+        verdict:insert(pandoc.Code(b))
+      end
+      rows[#rows + 1] = { { pandoc.Plain(where) }, maths(r.standard), maths(r.grammar), { pandoc.Plain(verdict) } }
+    end
+    local header = { { pandoc.Plain(pandoc.Str("Level and aspect")) }, { pandoc.Plain(pandoc.Str("Standard physics")) },
+      { pandoc.Plain(pandoc.Str("The grammar")) }, { pandoc.Plain(pandoc.Str("Verdict")) } }
+    local simple = pandoc.SimpleTable({}, { "AlignLeft", "AlignLeft", "AlignLeft", "AlignLeft" }, { 0.2, 0.3, 0.2, 0.3 },
+      header, rows)
+    local parts = {}
+    for _, v in ipairs(order) do parts[#parts + 1] = v .. " " .. (counts[v] or 0) end
+    local tally = pandoc.Para({ pandoc.Emph(pandoc.Str("The verdicts, counted from the same data: " ..
+      table.concat(parts, ", ") .. ".")) })
+    return { pandoc.utils.from_simple_table(simple), tally }
+  end
+
   if text == "{{AddPage}}" then
     if FORMAT:match("latex") then
       return pandoc.RawBlock("latex", "\\clearpage")

@@ -6584,7 +6584,7 @@ question again; small edits trigger none.
 | Book 0: The Evolution | 2,400 + chronicle | 0 | ADDED (14 Dec 21:4x, the author: "book 0, def."): to the same standard before release (review, tests where it claims, the chat sweep); its length follows the chronicle, not the 30k rule; from Phase Dot, condensed (ISS-133). RENAME first when work starts (14 Dec 23:5x, the author: "when i see evolution...i think of darwin"): paths and IDs `the-evolution` (books/T-Theory/the-evolution/book-the-evolution.md, `ttheory-the-evolution`), Lean `TheEvolution`; title unchanged; touches the Makefile target, chats.py chronicle, ISS-133, the Gateway, the affidavit |
 | Background | 3,200 | 0 | ADDED (14 Dec 21:4x, the author: "background, not nec short primer ... book0 comes from phasedot ... but so does backround ... guitar IR ... thats where the idea came from...so is in evolution...but the guitar fx stuff...in background"): a full book; the chats by concept (ISS-134): Evolution tells where an idea came from (the story), Background teaches its substance (e.g. impulse responses, convolution, guitar FX and cabinet IRs, behind the Green's-function reading); later |
 | Astrophysics and Cosmology | 5,500 (15 Dec 02:2x) | 0 | STARTED 15 Dec (books/T-Theory/astrophysics-cosmology, `make -C books/T-Theory astrophysics-cosmology`, standalone until its series place is decided; TTLib.Books.AstrophysicsCosmology): the two bathtubs computed in Lean (Bathtubs); gravity against the grammar level by level; pokes at the largest scale (the author's blue rubber ball; the acoustic ring at the filament level, kernel); Hubble friction (Friction, kernel; why-now; levels switching on, open); the dial checked (Dial: orbital and stellar lengths do not fit their responses, for the author); H-AL review and Sherlock's sweep under way. WAS: ADDED (14 Dec 23:2x, the author: "i found the missing book...only the cosmos", "in for a penny, in for a pound"): the levels no domain book covers (planetary, orbital-system, stellar, compact-object, galactic disc and halo, galaxy-cluster, cosmic-filaments, cosmic-web; the Atlas's stellar-cluster, species-stellar); its spine the author's long-asked diagram, gravity against the grammar level by level (standard equation from Physlib and the Penrose index, the grammar beside it, a verdict each); tests on public data (LIGO ringdowns as spacetime's impulse response, SPARC rotation curves, NANOGrav's background, asteroseismology, the dark sector carried from Physics' Sky's Verdict, the cosmic web); Physics' cosmology chapters stay and are cross-referenced |
-- [ ] COSMOS TEST REGISTERED (15 Dec 02:5x, Copilot, before any SPARC file is downloaded; the author, 02:4x: "have
+- [ ] COSMOS TEST REGISTERED (15 Dec 02:50, commit f5b6859d, Copilot, before any SPARC file is downloaded; the author, 02:4x: "have
       both ... a function that we can plug in, as in lean ... see what works"): ROTATION LAWS IN ONE SOCKET. A rotation
       law takes a radius's baryonic acceleration g_bar to a predicted g_pred; plugs are judged on the same points.
       Data: SPARC (Lelli, McGaugh and Schombert 2016; astroweb.case.edu/SPARC: Rotmod_LTG.zip, SPARC_Lelli2016c.mrt).
@@ -6605,6 +6605,14 @@ question again; small edits trigger none.
       matter halo with no per-galaxy freedom: halo mass from stellar mass, concentration from halo mass) and plug F
       (the fuzzy field's cored halo, its mass to be fixed by the cores); each registered before its own run.
       Python moves the points into TTLib/Books/AstrophysicsCosmology/Sparc.lean; Lean judges (RotationJudge.lean).
+      DISCLOSED: the table's byte columns are offset from its header (parsed by field); 147 galaxies, 2,696 points
+      (published: 153, 2,693); 472 points over 10% error left out; no point has g_bar <= 0; the band uses
+      k = 1.4125, just under 10^0.15 (slightly tighter); pi as 355/113. Judged (15 Dec 02:5x, RotationJudge.lean,
+      kernel, heartbeats lifted; blind): S1 HOLDS (Newton 434 of 2,696, 16%; short by ~0.43 dex on average);
+      S2 HOLDS (c H0/2pi = 1.04e-10: 2,099, 78%, scatter 0.133 dex); S3 HOLDS (the fit 1.2e-10: 2,096).
+      Caveats in the book: Milgrom's coincidence (1983), not a discovery; does not decide dark matter against
+      modified dynamics (plug C next); tension with P22. The spine gains a fifth verdict, held.
+      Book: "Rotation curves: laws in one socket".
 - [ ] (15 Dec 02:1x-02:4x, Copilot) ASTROPHYSICS AND COSMOLOGY, reviewed. H-AL (source 5af717d8; Me/notebooklm/
       hal-answers/2026-12-15-cosmos-q1..q3.md): FIXED the bathtubs' label (kernel-verified over recorded counts is
       `empirical-result`; it was UNBACKED); Hubble friction cannot act on bound systems (the reading concerns a field,

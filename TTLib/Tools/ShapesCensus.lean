@@ -219,12 +219,13 @@ def ranked : List Candidate := candidates.insertionSort fun a b => b.score ≤ a
 
 /-! ## The equations -/
 
-/-- The programme's own equations: not Penrose's baseline, not the course's worked examples. -/
-def own : List Equation := catalogue.filter fun e => e.family != "penrose" && e.family != "example"
+/-- The programme's own equations: not Penrose's baseline, not the cosmos book's standard laws (`TTLib.Astro`), not
+the course's worked examples. -/
+def own : List Equation := catalogue.filter fun e => e.family != "penrose" && e.family != "astro" && e.family != "example"
 
 def held : List Equation := own.filter fun e => !e.lean.isEmpty
 
-#guard catalogue.length == 179
+#guard catalogue.length == 191
 #guard own.length == 81
 #guard held.length == 79
 
