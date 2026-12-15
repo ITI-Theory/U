@@ -16237,6 +16237,13 @@ as for every document. One book first, read by the author, then the rest.
       68%); K2 HOLDS (68% > half; weak: the step's extra parameter wins for most in both). Diagnostics (labelled):
       without constant responders N 91%, P 81%; constant responders N 69 (28 at 20), P 218 (193 at 20): punishment
       raised the constant, not the bend. Book: "Does punishment bend responses into steps?".
+    - H-AL PPE re-check 2 (15 Dec 01:1x, source 75484b02; Me/notebooklm/hal-answers/2026-12-15-ppe-recheck2-q1.md):
+      tally 36/22/14 confirmed. FIXED: "Mixed populations" stated punishment bends responses before K1 refuted it (now
+      a hypothesis, pointing to the refutation); Easton bridge names Ireland's quick refill; Harsanyi needs extended
+      sympathy; anchoring vignettes align categories, supply no unit. DECLINED: mapping-table cautions against
+      slogans (the cautions are the point). RECORDED: PPE.ledger-20 "unrecorded" (no real sorry) is systemic: the
+      same unbacked row in Law, Physics, CS, Gateway, Philosophy (Books.cNoSorry has no witness; the census checks
+      it outside the model): back it from the census or relabel, for all books at once.
     - H-AL PPE re-check (15 Dec 00:3x, fixes 00:39, source 999a2f7e; Me/notebooklm/hal-answers/2026-12-15-ppe-recheck-q*.md),
       q1 triaged: FIXED AJR reduced form, not their IV design; FGF's strategy method against slopes fitted to play;
       Borda stays ordinal (orders by giving up IIA); PrefLib's sample limits the claim; Fehr-Schmidt's beta and the
