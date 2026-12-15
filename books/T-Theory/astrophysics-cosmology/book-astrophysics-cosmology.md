@@ -279,6 +279,28 @@ The corrected stellar level was then held against the stars beyond the Sun. Yu a
 
 The check says something about the dial as a whole. Where a level's physics is simple and its law well known, the programme's recorded pair now agrees with it at every level tested: the orbital system, the stars, the galactic disc, the clusters and the observable universe. The dial is not a fit to these laws: its lengths and times were assigned level by level from descriptions of typical objects. Its earlier failures at two adjacent levels showed that it had never been checked against physics. It has been now, and the error the check found has been fixed where it lay, in the model the books cite, not in one book's prose `interpretive`.
 
+# The programme's words at the largest scales
+
+An astrophysicist reading the programme's other volumes meets its words, response, propagator, the dial, the dark sector's field, without their astrophysical counterparts. The table sets them side by side for the levels this book covers. Its third column says what kind of link each is, in the words the series uses: an identity where the grammar's form is the physics' own and the library proves it or the physics already says it; a borrowing where the programme takes the physics as physics has it; a held or refuted claim where a test decided; an open hypothesis or an interpretation where nothing yet has. The last column says what the link does not license.
+
+| Astrophysical concept | Programme reading | Mapping status | Caution |
+|---|---|---|---|
+| Newtonian gravity | The static response to a point mass with no mass term | Identity in form (proved, Physics volume) | Newton's constant and the attraction's sign are inputs |
+| Gravity's range | The zoom's wavenumber as gravity's mass | Refuted | It would end gravity at about sixty metres |
+| A planet's or star's normal modes | The response's poles; each peak's width its damping | Identity (proved) | The cavity's physics, the star's structure, is borrowed |
+| A black hole's ringdown | The damped quasinormal modes of the perturbed hole | Identity, general relativity's own | The registered Kerr test failed on five faint signals |
+| The acoustic ring | The early plasma's response to one poke | Identity (sourced; its level checked) | The physics is the standard model's, not the programme's |
+| Linear growth of structure | A second-order response with Hubble friction $2H$ | Identity (proved modes) | The nonlinear web is borrowed |
+| Hubble friction | The damped oscillator with $\gamma = 3H$ | Identity (proved; Turner 1983) | It acts on fields, not on bound systems |
+| Dark matter | The vacuum of the spatial sector; an oscillating field | Open hypothesis | No mass; cannot also be thawing dark energy |
+| Dark energy | A frozen field; seven elevenths of the budget | Budget refuted; field open | The budget's epoch is unexplained |
+| The galaxies' acceleration scale | $cH_0/2\pi$, from the dial's top rate | Held on galaxies, refuted on clusters | Milgrom's coincidence; not a law of gravity |
+| A cluster's mass | The cosmic share of dark matter | Borrowed (held as a plug) | Needs the stars counted |
+| The gravitational-wave background | A population's summed response; its slope a shape | Borrowed; the ideal slope refuted in two arrays of three | The galaxies' environment changes the shape |
+| The levels of the cosmos | The dial's lengths and response times | Checked; two lengths corrected | One time per level is too few; the order is not by length |
+| Eleven dimensions, the limbic gap | Heterotic M-theory's interval, in the programme's labels | Interpretation | Types only; no Calabi-Yau geometry |
+
+Most of the table's identities are physics' own, which the grammar restates. The programme's own claims at these levels are few: four have been tested, the zoom as gravity's mass, the budget, the acceleration scale and the cores fixing the field's mass, and each has failed somewhere; one, the scale, has also held. The table is a map of where to look, not a score `interpretive`.
 # What the book has established so far
 
 This book was begun to take the programme to the levels where physics is strongest and the programme had said least. Its first findings sort into four kinds.
